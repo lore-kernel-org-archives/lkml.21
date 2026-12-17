@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533364;
-	b=uz7333kteBj20ZDlCa+mpED4IVXv+yE/nJEtUapkVvTb1e5142w2EsA/ma+fgDg5Q+NB
-	 B+jiRy0fCnmFpHXny45WBls4ZjLFUuDFN5zZ1gCYPv0oF8db+4vsca34kw4B64clvc38d
-	 Mt2EyEeGtJ+xORg0XdZWXx/8ZbHwcGNsRcPRZAIxhH73/yz9QpcGM3vX/sPcW5I1xuN+X
-	 BoQ7VseCMM722JMMiJZUGn9Y/s8IsGydg6KH6Yv6LINkAYPxbXQeq6ZSc/11q8mDyFovC
-	 grchlNeeYu33Aw+KhatAzGMLhPo/lPPhA5BXuU3GErEE4LE5Uhut6q8bT9K7TDH8y8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533364;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=wijqTomqyXdgOi3UYbVaTBWwr99oMc7EMnCeVgtjxO0=;
-	b=ab9dMlcjnU9ebLXoJq/QZOLlOa2k/PF9b0vbDe1sBTWyTU0NKjbFBKjjrqd4Bsw4Z9RD
-	 8W6iyiJDe1O4dgbGd+/zgSGHnjXsfWxofxvcImALN7WdwSl9JNRj4uedGmlnTG8248Pt6
-	 UPTMVmxvG+EUvYYzVMDjJxFA3Pn0fisBQXgoKkdTzQLlyN7GX85f1EnFrIsBfi7gLw90V
-	 ezshjz8+z4CrdYGS6RKyazha3eYGGlcHnT9Kc/kJPsE5pHq2WReSaOrqim14jw8LAW/HW
-	 Dn25N/KrfbLEus2LsXxhVqBPpB5LvWnIj2rWzxJkqjr+JQFMTCxdDxznSXTQBA7dPSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail2.sysu.edu.cn;
-	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=2NHHVNdF;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797533371;
+	b=1+qUDLsnNU5yfhun1p2tkCTvLSxR3VUzGGaXaM8Jhjj74PhjRozpVRmaHyX0t5+Rbtr/
+	 +3ZZ2IHMP/gUQHwoZZ4gTOawLJOyLF8y4yaz5jBL+Z6oSuS01PLTOWh/VIikr+45fj+Wk
+	 QGwNxC4dFCHy5NyX8VCHUOXE3dZDGmCwpRS+/DuvtlLLO0I/56YvwIJtfy6LZT+HtD4WM
+	 F18yM7oGUC3+diVon3InDGV3fQ7nvpeqBAXjMAmWLpG58Eaon4YsxUrKn5ERU0sGQJWDK
+	 xJaOZEA8tFTTKDHhl+TtaqZD++KemnF7JRsr+sd0GcIROnZ929Y6j7tjqtzcMF2J3iA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533371;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sPrbZROvBq8Ve5FbwkpN2HKxQpIyzk88uBuurWRu2yo=;
+	b=Z3WTakYFRMIkxn5Gh3H/FPP9ZVAbA7lZE4nAE4TK5S7FE0i7+MzcZH1xDVMM37HqFPdd
+	 r2QmFVrl2v3rjVsDSISKZ3CoRtIvCfk1thQEzj5L1WUP2yiMPNqHZdpc5enGI9A4cocjv
+	 SQmjBl247U19SNKwkVhxeNqdmAJC5lkE09RpchBvvq5p0zHshoOz9EiBgM2zrvOoULZet
+	 SJx2Dow/jwxWBbbqUYZxHX5KuvhccDyPiyFFmWi/SJhM/YjzCP1LBvt7rHWyeGxiLr5PW
+	 S9+mqoTNpgyYZHo4UsfcmuMMjRQY25eDgE8ues6rV3stG29x3Hgp6iN6xsDx7Ic/2XA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I9/54m1b";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5A860A2614;
+	Thu, 17 Dec 2026 18:49:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9/54m1b
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797533371;
+	b=lexWw5liEwnWQTddKe6HsorvLkbHF6D6+U1+dB7ivdOdjvhqdh+CPPMeQofitSZpuG4c
+	 wXKYEyOEx0xfRpqZh65Hruhi+QyeSJ2jMrd4sDLb9mJI2Sz6eOxSEypuaLz1dSAlKhJJm
+	 XDfYeTJx2hPNNQ25Md8UIEqpxKR1i7/g8MMO21eBUP1kKyHGqRJx+uqdZwBGXwfwDHJ+r
+	 qNTow68yVMUzdvUXPK43G/LeFCBwuyqBCaH6dAElOrZP0IbupzrRPf6XHI3LoM2gO9Iwv
+	 HN6w1ztdj3MexqY/LbkJi9fKt8C3HVMD37z+XjkUajYX1T4LgfltohjI3gBKZMF+atQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797533371;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sPrbZROvBq8Ve5FbwkpN2HKxQpIyzk88uBuurWRu2yo=;
+	b=sGcELVi81hkV6vf483EDoiO1TiQx43PIqezMUfrAtIZrcH/8WWY3qWoLMnGmaQGYm+Fv
+	 urWG+rxGbroFNW97ipZKjNvmbiBYr3fQCZSpwDJmnHz1K0UhDns0HUArxATb0BELKYmoM
+	 AJ8c+kL2Ic3kxwVESo5GTjzQ8xD4p+k2gUOMF6voeh/OXlvVsYLHVBqMdWzpZnI7alDAv
+	 Nrfzscagl2EgLVD5qzsQZ6r3QDVOX8H6+KvDEIUldI4PWcAy/5ebSw4NWPXUJtfp0f/FE
+	 du+CeXWx+HKTjoU/G9nwV3OPDRwceGbeW/Vp+LBY4eNn7aldCRaNAYv+QgbuSSPYFvQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68BF7606A6B2;
-	Thu, 17 Dec 2026 18:49:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68BF7606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=2NHHVNdF
-Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 715571d1b;
-	Fri, 18 Dec 2026 02:49:17 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH v3 0/4] misc: fastrpc: fix allocation, overflow, overlap, and VMA bounds bugs
-Date: Fri, 18 Dec 2026 02:49:12 +0800
-Message-ID: <20261217184916.26987-1-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
+	by smtp.kernel.org (Postfix) with ESMTPS id B5C3E1F000D9;
+	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797533371;
+	bh=sPrbZROvBq8Ve5FbwkpN2HKxQpIyzk88uBuurWRu2yo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=I9/54m1bMMLe8bke/xCR0TmxXNnQh98conYEsZ8NWvp3fpfDoaQ/Gtu7tOiUUy/rO
+	 zr2O6Y1ixMmxT92UadCCgex981hNtHrgyL5lhuc+tgsgUlzJF3A4cxjTQav96VbhAs
+	 zK6Kw+rnKX/cieOM4HPhVsssMmtRZe8f98IKJfy42jboyCe9MFPeCE4NNGg0aEeChW
+	 tAz2lHR9BZdp01zpIYqivb9Cod5+1p8JQh+JfLYqR9pibl8DCXTyo/8RZFjeAfq0YC
+	 eaVG80rkOQlU5jmI3svalAkW8Sqp1psiIfbAQnh4p/aqt4nA8/maYQOLY3NqNHyx2x
+	 GgRhdb0KdWT/w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9CC6B4122B;
+	Thu, 17 Dec 2026 18:49:21 +0000 (UTC)
+From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
+Date: Thu, 17 Dec 2026 10:49:07 -0800
+Subject: [PATCH rdma-next v4 09/14] RDMA/uverbs: factor out the queue pair
+ attribute copy
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,79 +83,284 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2855655bb03a1kunm278146ac9e0a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSxlKVkkdT0tLSUwfSExOQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=2NHHVNdFKZgWowKcM2xrjr+oVxhq7tGFd2tM5jJVw1/jwuoK5fgXDQLlop4N7JBr0lBLNE0h6TR/wLv6D2LsdcREFf1lk7o2vNb2fI+RkLqU7f+fZgomelyk21/UvfnfzouqvdHMFVQ/Fk2x4+lLRX40NfEvpXVhJks/TaI7EVE=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=wijqTomqyXdgOi3UYbVaTBWwr99oMc7EMnCeVgtjxO0=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-uet-ib-core-v4-9-e4e3e9075b44@broadcom.com>
+References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
+In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=9500;
+ i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
+ bh=jlvR8tRFHWp6JTUScPiSrPxL7hJyYxJzW0dY/ypdAJU=;
+ b=JqcvEwOR84JT0ztMTM8KVfpwj82uOF4ruYhD/kBgN/AR/xwP2KQAd2yo0/YtfNaO34JABQ6oh
+ AZQiU81ujN4D/R7TPWC4Tj/o9QzoRoyaGtHyQA5Yu+kCfts2bQXDQDR
+X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
+ pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
+X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
+ auth_id=1186
+X-Original-From: Eric Davis <eric.davis@broadcom.com>
+Reply-To: eric.davis@broadcom.com
+Content-Transfer-Encoding: 7bit
 
-This series fixes four input validation and memory safety bugs in
-drivers/misc/fastrpc.c affecting FASTRPC_IOCTL_MMAP,
-FASTRPC_IOCTL_ALLOC_DMA_BUFF, and FASTRPC_IOCTL_INVOKE:
+From: Eric Davis <eric.davis@broadcom.com>
 
-1. Reject zero-size and PAGE_ALIGN()-overflowing buffer allocations in
-   __fastrpc_buf_alloc(), preventing a deterministic NULL pointer
-   dereference (ZERO_SIZE_PTR) in sg_alloc_append_table_from_pages()
-   on IOMMU-backed devices.
-2. Prevent 64-bit integer overflow in fastrpc_get_buff_overlaps() and
-   fastrpc_get_payload_size(), reject pkt_size < metalen, widen mlen,
-   and fix the silent err=0 return on rlen < mlen, preventing
-   undersized payload allocations and out-of-bounds copies.
-3. Exclude dma-buf-backed ("mapped") arguments from inline overlap
-   offset calculation in fastrpc_get_buff_overlaps(), and bound inline
-   copy spans in fastrpc_get_args() and fastrpc_put_args(), preventing
-   out-of-bounds kernel writes/reads when mapped and inline arguments
-   overlap in user virtual address space.
-4. Validate VMA and bounds for mapped invoke arguments in
-   fastrpc_get_args() (ptr + len - 1 overflow, vma->vm_end bounds,
-   and offset + len <= ctx->maps[i]->size), preventing arbitrary DSP
-   IOVA offsets derived from unrelated VMAs.
+modify_qp() validates a set of attributes that came from userspace and
+copies the ones its mask names into their kernel form. Queue pair
+creation needs the same work for a transport that is ready to send as
+soon as the pair exists, so move it into ib_uverbs_copy_qp_attr().
 
-All four patches are rebased onto linux-next (next-20261216), ordered
-to apply cleanly without context conflicts, build cleanly with W=1 on
-both arm64 and arm32 after every patch, and are suitable for stable
-backporting.
+No functional change.
 
-Changes in v3 (addressing Sashiko AI review feedback and linux-next rebase):
-- Patch 1: rebased onto next-20261216, no functional changes.
-- Patch 2: rebased onto next-20261216 and free ctx->args on
-  fastrpc_get_buff_overlaps() error in fastrpc_context_alloc().
-- Patch 3: use READ_ONCE() on rpra[i].buf.pv and rpra[i].buf.len in
-  fastrpc_put_args() to prevent compiler reloads against DSP-writable
-  DMA memory, exclude the metadata header from buf_start by adding
-  fastrpc_get_meta_size(ctx), bound len by ctx->args[i].length, and
-  skip zero-length inline arguments in fastrpc_get_payload_size().
-- Patch 4: drop the !vma->vm_file check so FASTRPC_MAP_FD_NOMAP users
-  passing sub-buffer offsets via anonymous VMAs are not broken, and use
-  round_down() instead of PAGE_MASK for 32-bit cleanliness.
+Signed-off-by: Eric Davis <eric.davis@broadcom.com>
+---
+ drivers/infiniband/core/uverbs.h     |   6 ++
+ drivers/infiniband/core/uverbs_cmd.c | 189 +++++++++++++++++++----------------
+ 2 files changed, 110 insertions(+), 85 deletions(-)
 
-Changes in v2:
-- Patch 1-2: no changes.
-- Patch 3: fix Fixes tag to cite 25e8dfb83cda ("misc: fastrpc: take into
-  account of overlapping buffers"), and compare rpra[i].buf.pv as u64 in
-  fastrpc_put_args() before casting on 32-bit builds.
-- Patch 4: drop vma->vm_pgoff handling, relax vma->vm_file equality
-  check, and avoid 32-bit PAGE_MASK truncation in pg_start/pg_end.
-
-v2: https://lore.kernel.org/linux-arm-msm/20261208132907.25686-1-hujt25@mail2.sysu.edu.cn/
-v1: https://lore.kernel.org/linux-arm-msm/20261208101641.11732-1-hujt25@mail2.sysu.edu.cn/
-
-Juntao Hu (4):
-  misc: fastrpc: reject zero-size and PAGE_ALIGN-overflow buffer
-    allocations
-  misc: fastrpc: prevent 64-bit overflow in fastrpc_get_payload_size()
-  misc: fastrpc: exclude mapped buffers from inline overlap calculation
-  misc: fastrpc: validate VMA and bounds for mapped invoke args
-
- drivers/misc/fastrpc.c | 146 +++++++++++++++++++++++++++++++++--------
- 1 file changed, 120 insertions(+), 26 deletions(-)
+diff --git a/drivers/infiniband/core/uverbs.h b/drivers/infiniband/core/uverbs.h
+index 1fe3520b597d..c8bd4f547ce4 100644
+--- a/drivers/infiniband/core/uverbs.h
++++ b/drivers/infiniband/core/uverbs.h
+@@ -319,6 +319,12 @@ struct ib_uverbs_flow_spec {
+ 	};
+ };
+ 
++int ib_uverbs_copy_qp_attr(struct uverbs_attr_bundle *attrs,
++			   struct ib_device *device,
++			   struct ib_qp_attr *attr,
++			   const struct ib_uverbs_ex_modify_qp *src,
++			   u32 mask);
++
+ int ib_uverbs_kern_spec_to_ib_spec_filter(enum ib_flow_spec_type type,
+ 					  const void *kern_spec_mask,
+ 					  const void *kern_spec_val,
+diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
+index 994a73e8239f..a00a584006e4 100644
+--- a/drivers/infiniband/core/uverbs_cmd.c
++++ b/drivers/infiniband/core/uverbs_cmd.c
+@@ -1784,7 +1784,7 @@ int copy_ah_attr_from_uverbs_ah(struct ib_device *dev,
+ 
+ static void copy_ah_attr_from_uverbs(struct ib_device *dev,
+ 				     struct rdma_ah_attr *rdma_attr,
+-				     struct ib_uverbs_qp_dest *uverb_attr)
++				     const struct ib_uverbs_qp_dest *uverb_attr)
+ {
+ 	rdma_attr->type = rdma_ah_find_type(dev, uverb_attr->port_num);
+ 	if (uverb_attr->is_global) {
+@@ -1805,6 +1805,106 @@ static void copy_ah_attr_from_uverbs(struct ib_device *dev,
+ 	rdma_ah_set_make_grd(rdma_attr, false);
+ }
+ 
++/* Validate a set of QP attributes that came from userspace and copy the ones
++ * the mask names into their kernel form. Shared by the modify command, and by
++ * queue pair creation which takes the same set of attributes for a transport
++ * that is ready to send as soon as the QP is created.
++ *
++ * Only the fields the mask names are written, so the caller passes attr
++ * zeroed. The caller limits the mask to the fields its command carries, and
++ * applies its own rules for IB_QP_AV and IB_QP_PORT. The mask check here is
++ * the one a caller without its own relies on.
++ */
++int ib_uverbs_copy_qp_attr(struct uverbs_attr_bundle *attrs,
++			   struct ib_device *device,
++			   struct ib_qp_attr *attr,
++			   const struct ib_uverbs_ex_modify_qp *src,
++			   u32 mask)
++{
++	/* Last bit is reserved for extending the attr_mask by using
++	 * another field.
++	 */
++	if (mask & ~(IB_QP_ATTR_STANDARD_BITS | IB_QP_RATE_LIMIT))
++		return -EOPNOTSUPP;
++
++	if ((mask & IB_QP_PORT) &&
++	    !rdma_is_port_valid(device, src->base.port_num))
++		return -EINVAL;
++
++	if ((mask & IB_QP_AV) &&
++	    !rdma_is_port_valid(device, src->base.dest.port_num))
++		return -EINVAL;
++
++	if ((mask & IB_QP_ALT_PATH) &&
++	    (!rdma_is_port_valid(device, src->base.alt_port_num) ||
++	     !rdma_is_port_valid(device, src->base.alt_dest.port_num) ||
++	     src->base.alt_port_num != src->base.alt_dest.port_num))
++		return -EINVAL;
++
++	if (((mask & IB_QP_CUR_STATE) && src->base.cur_qp_state > IB_QPS_ERR) ||
++	    ((mask & IB_QP_STATE) && src->base.qp_state > IB_QPS_ERR))
++		return -EINVAL;
++
++	if (mask & IB_QP_STATE)
++		attr->qp_state = src->base.qp_state;
++	if (mask & IB_QP_CUR_STATE)
++		attr->cur_qp_state = src->base.cur_qp_state;
++	if (mask & IB_QP_PATH_MTU)
++		attr->path_mtu = src->base.path_mtu;
++	if (mask & IB_QP_PATH_MIG_STATE)
++		attr->path_mig_state = src->base.path_mig_state;
++	if (mask & IB_QP_QKEY) {
++		if (src->base.qkey & IB_QP_SET_QKEY &&
++		    !(rdma_nl_get_privileged_qkey() ||
++		      rdma_uattrs_has_raw_cap(attrs)))
++			return -EPERM;
++		attr->qkey = src->base.qkey;
++	}
++	if (mask & IB_QP_RQ_PSN)
++		attr->rq_psn = src->base.rq_psn;
++	if (mask & IB_QP_SQ_PSN)
++		attr->sq_psn = src->base.sq_psn;
++	if (mask & IB_QP_DEST_QPN)
++		attr->dest_qp_num = src->base.dest_qp_num;
++	if (mask & IB_QP_ACCESS_FLAGS)
++		attr->qp_access_flags = src->base.qp_access_flags;
++	if (mask & IB_QP_PKEY_INDEX)
++		attr->pkey_index = src->base.pkey_index;
++	if (mask & IB_QP_EN_SQD_ASYNC_NOTIFY)
++		attr->en_sqd_async_notify = src->base.en_sqd_async_notify;
++	if (mask & IB_QP_MAX_QP_RD_ATOMIC)
++		attr->max_rd_atomic = src->base.max_rd_atomic;
++	if (mask & IB_QP_MAX_DEST_RD_ATOMIC)
++		attr->max_dest_rd_atomic = src->base.max_dest_rd_atomic;
++	if (mask & IB_QP_MIN_RNR_TIMER)
++		attr->min_rnr_timer = src->base.min_rnr_timer;
++	if (mask & IB_QP_PORT)
++		attr->port_num = src->base.port_num;
++	if (mask & IB_QP_TIMEOUT)
++		attr->timeout = src->base.timeout;
++	if (mask & IB_QP_RETRY_CNT)
++		attr->retry_cnt = src->base.retry_cnt;
++	if (mask & IB_QP_RNR_RETRY)
++		attr->rnr_retry = src->base.rnr_retry;
++	if (mask & IB_QP_ALT_PATH) {
++		attr->alt_port_num = src->base.alt_port_num;
++		attr->alt_timeout = src->base.alt_timeout;
++		attr->alt_pkey_index = src->base.alt_pkey_index;
++	}
++	if (mask & IB_QP_RATE_LIMIT)
++		attr->rate_limit = src->rate_limit;
++
++	if (mask & IB_QP_AV)
++		copy_ah_attr_from_uverbs(device, &attr->ah_attr,
++					 &src->base.dest);
++
++	if (mask & IB_QP_ALT_PATH)
++		copy_ah_attr_from_uverbs(device, &attr->alt_ah_attr,
++					 &src->base.alt_dest);
++
++	return 0;
++}
++
+ static int modify_qp(struct uverbs_attr_bundle *attrs,
+ 		     struct ib_uverbs_ex_modify_qp *cmd)
+ {
+@@ -1823,18 +1923,7 @@ static int modify_qp(struct uverbs_attr_bundle *attrs,
+ 		goto out;
+ 	}
+ 
+-	if ((cmd->base.attr_mask & IB_QP_PORT) &&
+-	    !rdma_is_port_valid(qp->device, cmd->base.port_num)) {
+-		ret = -EINVAL;
+-		goto release_qp;
+-	}
+-
+ 	if ((cmd->base.attr_mask & IB_QP_AV)) {
+-		if (!rdma_is_port_valid(qp->device, cmd->base.dest.port_num)) {
+-			ret = -EINVAL;
+-			goto release_qp;
+-		}
+-
+ 		if (cmd->base.attr_mask & IB_QP_STATE &&
+ 		    cmd->base.qp_state == IB_QPS_RTR) {
+ 		/* We are in INIT->RTR TRANSITION (if we are not,
+@@ -1883,80 +1972,10 @@ static int modify_qp(struct uverbs_attr_bundle *attrs,
+ 		}
+ 	}
+ 
+-	if ((cmd->base.attr_mask & IB_QP_ALT_PATH) &&
+-	    (!rdma_is_port_valid(qp->device, cmd->base.alt_port_num) ||
+-	    !rdma_is_port_valid(qp->device, cmd->base.alt_dest.port_num) ||
+-	    cmd->base.alt_port_num != cmd->base.alt_dest.port_num)) {
+-		ret = -EINVAL;
+-		goto release_qp;
+-	}
+-
+-	if ((cmd->base.attr_mask & IB_QP_CUR_STATE &&
+-	    cmd->base.cur_qp_state > IB_QPS_ERR) ||
+-	    (cmd->base.attr_mask & IB_QP_STATE &&
+-	    cmd->base.qp_state > IB_QPS_ERR)) {
+-		ret = -EINVAL;
++	ret = ib_uverbs_copy_qp_attr(attrs, qp->device, attr, cmd,
++				     cmd->base.attr_mask);
++	if (ret)
+ 		goto release_qp;
+-	}
+-
+-	if (cmd->base.attr_mask & IB_QP_STATE)
+-		attr->qp_state = cmd->base.qp_state;
+-	if (cmd->base.attr_mask & IB_QP_CUR_STATE)
+-		attr->cur_qp_state = cmd->base.cur_qp_state;
+-	if (cmd->base.attr_mask & IB_QP_PATH_MTU)
+-		attr->path_mtu = cmd->base.path_mtu;
+-	if (cmd->base.attr_mask & IB_QP_PATH_MIG_STATE)
+-		attr->path_mig_state = cmd->base.path_mig_state;
+-	if (cmd->base.attr_mask & IB_QP_QKEY) {
+-		if (cmd->base.qkey & IB_QP_SET_QKEY &&
+-		    !(rdma_nl_get_privileged_qkey() ||
+-		      rdma_uattrs_has_raw_cap(attrs))) {
+-			ret = -EPERM;
+-			goto release_qp;
+-		}
+-		attr->qkey = cmd->base.qkey;
+-	}
+-	if (cmd->base.attr_mask & IB_QP_RQ_PSN)
+-		attr->rq_psn = cmd->base.rq_psn;
+-	if (cmd->base.attr_mask & IB_QP_SQ_PSN)
+-		attr->sq_psn = cmd->base.sq_psn;
+-	if (cmd->base.attr_mask & IB_QP_DEST_QPN)
+-		attr->dest_qp_num = cmd->base.dest_qp_num;
+-	if (cmd->base.attr_mask & IB_QP_ACCESS_FLAGS)
+-		attr->qp_access_flags = cmd->base.qp_access_flags;
+-	if (cmd->base.attr_mask & IB_QP_PKEY_INDEX)
+-		attr->pkey_index = cmd->base.pkey_index;
+-	if (cmd->base.attr_mask & IB_QP_EN_SQD_ASYNC_NOTIFY)
+-		attr->en_sqd_async_notify = cmd->base.en_sqd_async_notify;
+-	if (cmd->base.attr_mask & IB_QP_MAX_QP_RD_ATOMIC)
+-		attr->max_rd_atomic = cmd->base.max_rd_atomic;
+-	if (cmd->base.attr_mask & IB_QP_MAX_DEST_RD_ATOMIC)
+-		attr->max_dest_rd_atomic = cmd->base.max_dest_rd_atomic;
+-	if (cmd->base.attr_mask & IB_QP_MIN_RNR_TIMER)
+-		attr->min_rnr_timer = cmd->base.min_rnr_timer;
+-	if (cmd->base.attr_mask & IB_QP_PORT)
+-		attr->port_num = cmd->base.port_num;
+-	if (cmd->base.attr_mask & IB_QP_TIMEOUT)
+-		attr->timeout = cmd->base.timeout;
+-	if (cmd->base.attr_mask & IB_QP_RETRY_CNT)
+-		attr->retry_cnt = cmd->base.retry_cnt;
+-	if (cmd->base.attr_mask & IB_QP_RNR_RETRY)
+-		attr->rnr_retry = cmd->base.rnr_retry;
+-	if (cmd->base.attr_mask & IB_QP_ALT_PATH) {
+-		attr->alt_port_num = cmd->base.alt_port_num;
+-		attr->alt_timeout = cmd->base.alt_timeout;
+-		attr->alt_pkey_index = cmd->base.alt_pkey_index;
+-	}
+-	if (cmd->base.attr_mask & IB_QP_RATE_LIMIT)
+-		attr->rate_limit = cmd->rate_limit;
+-
+-	if (cmd->base.attr_mask & IB_QP_AV)
+-		copy_ah_attr_from_uverbs(qp->device, &attr->ah_attr,
+-					 &cmd->base.dest);
+-
+-	if (cmd->base.attr_mask & IB_QP_ALT_PATH)
+-		copy_ah_attr_from_uverbs(qp->device, &attr->alt_ah_attr,
+-					 &cmd->base.alt_dest);
+ 
+ 	ret = ib_modify_qp_with_udata(qp, attr,
+ 				      modify_qp_mask(qp->qp_type,
 
 -- 
-2.34.1
+2.56.1
+
 
