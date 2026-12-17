@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500090;
-	b=vKYFLMC+8gf7BvV1PPHruT+wILMEGT6S4v3zkk0Xtok/FFkQKLheVDpjh3Ggi5j1/m6b
-	 LJE2FNYkN0aTAyY53aRSEgtFZ/sZ124F+Zr2Qf6Y7XWMbEC1x2uNMBhIJOz9m1cVTczUf
-	 49Xlsj/O1kuzZkKovqWXft4ZQDqySLnw3z9ZjU6bwPVx9FQJUAw6Ts7cvPMPMvcieM1Ck
-	 LYHpJA3bunRd6ux0Gr1OFFbcF+NP2HLMV4hi0u23T14nKtQt1rAZOaFraTZH3EGVAEfKd
-	 ypgDYiFWqWR2nfORCDGH23NHLRtaG2RrCvzAj2GMFBSdqN+cLPhxyxV43NBWd0eerTQ==
+	t=1797500093;
+	b=MzuQLQW3XRbrOsNziCU0QhiOzQidha4TpinS64E99AJTA9TlzeQwoTX9FjsjoRCXEuTG
+	 pn9wbjkG+jEoxn0W70FuI1OWu9CIg7NpMTFuaKjDd/Wk/Jzgwsee1xmD5eyTPfwT0M1i4
+	 2GJ3yi37UoxFR2hJzrmzdl6YfolXbUYwg4K4M6EF3ExvQCp9FoZviNdeFtSQprfhdDRcR
+	 DKOKDDD16y0WUu5BHX7mYOQAh4oA7K+ZO4QJ5E++msfw178QUf8dqteR2cd9VrR31padj
+	 iKvyXHsbr40686Zwnkvu9Syg7TfmcLOlWz5O0TEroOmVNxt0PedBTX+FEVJzqJB6f+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500090;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+qOXUW58IL/L+d0lu6ZmA7XKHNF5AiGkDiJ2COL9EeU=;
-	b=Tc8k5J3I0R0zCuOTvz7sfIrhEsgYmPW7FQVy4JFW8fqwT0DaBYbDkVZWmIBU1FIVqOnk
-	 rCwh6PmEzYodzvalblLMqd2CjDXTX6n520olJ62aDGNn4pkH7J3To/5vpwJMDzmfTara2
-	 vRezkYOtABZuozPBMm1mm8jG/V2evW9ypTLCcYIWcH8a/x+eQnjm97tHbMnMgmSG2TvTC
-	 I9NG6JiexeF1UtB/ocMT1/aYrXH6Iv+bW5xluzhmzPxxOStyBmIU84B1nyCy6y9uIOKsf
-	 GG7K9mx1CM6iJLGCxPiu6lBMt9Y1BSVNJUG5wbguMT6AY9HFllzYv70cA2iTGsJ+t2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500093;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=LmvX8LYOYIf4jJrrES0zM+uaBHKOBlPpjcB0heniuEU=;
+	b=avQa/effrbxhyaV7dSD9LeHAYS7YXEHaTfCyp9V7klp2QTGlKEZsl0PDQtU2uhgeA40y
+	 ZinCw1b7nJLX1nwNhP/9SCYM1eznBuFUC+YqcPg9w1psRzRZq67Je1GYKyNdSqNY1HWSW
+	 +5gge2Tyxq94Fu2e3R/c45AtoV04FiOPSKFs08yEcJDEpTDGAmqNsa/NPijMM322UYOq1
+	 /oozQ4Q8gUH/Mqj3g8C8Rz+USWYD5OAglZG/NhDAM07Sm3yFsMeUXbP9iKkS+/o/zZgXG
+	 AuQgo3q1vIqtnEsHwaEQ1nu1TABTaLk6bTLlRjmIPHbp3+DRZZc/sANQ+SRqgRmxBgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5h++ekv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="FN1/3sUn";
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C99606A336
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:34:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB6F606A695
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:34:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB6F606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5h++ekv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 818FA1F00936
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:34:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500089;
-	bh=+qOXUW58IL/L+d0lu6ZmA7XKHNF5AiGkDiJ2COL9EeU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=d5h++ekvkmEADsoFlOgM1wMSFwynMr+/9uWdsHWe2nCUrSzJH1fthVlvWBEvj4ei+
-	 TjPkG0qocRkel4HShBJFxYAMWcSHCbZ7S+xGUzWRU8NM5+/223JU8ujvrCos4ilgBj
-	 Gd63aUhi/A8ICxEuEoZiD4gZ+i56zkaR7AtiAeVWQU1nnKJZEGc1BnpZo041HfVDz0
-	 WiZTtJ5tsGzHhcpUx5qF8lymtGZMk+M787QjTEfeU9d+xWWCd9TYOmXC0GlG1zBZXS
-	 YbJTQ4WsO2oQjwV959IeDHD2w8yzukMlNEFCAowdVDQv9ETlJs4GMNbCImUgU68Zdm
-	 tQ3xoPYyMHaFA==
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c930481f2cso812782a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:34:49 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGAFO9HDZGOIA+GCzrfZtGnzccDw86rnd6Inbrhc7pEZgVU87BpMTvbv2J3wlQvuOV/mSI3+JVyul1Z6XU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqNNAns6sjXLxCsvxlqYmxsPIerouaPwM4wdIZKUkqtAv3eudZ
-	uqTzS0rKiqZWIJgvN0T6CqiWX56aL4XJKiMhS4ptCGR2bk24kdGgqGB+2lhSXlz/YtHeTf82DEm
-	sflLwsxRjO61erzN3PXDHfxLLIp+ha/o=
-X-Received: by 2002:a05:6402:5d3:b0:6b9:c43e:19df with SMTP id
- 4fb4d7f45d1cf-6cb350a74e8mr760990a12.41.1797500088171; Thu, 17 Dec 2026
- 01:34:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FN1/3sUn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797500092; x=1829036092;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=LmvX8LYOYIf4jJrrES0zM+uaBHKOBlPpjcB0heniuEU=;
+  b=FN1/3sUnysiyZN6tR9yGHk6vrQWKdLvt9YVzcVnfg/beW3fekE0F/eX0
+   EFItKlp5ef+5KXdKgC6q6VPMxZkLxDxaw2eYYwFucKaFLJfgH+TRjdV8P
+   HrIVurwU6kJhiZScamNXWtaKs2jT6HmDIPnExCfYRTXEkishKuOxh4Cf0
+   N5qusEryMi2id/QFu5EWfY29lKQ3msd9YJguL4pDF88/J2RDEtZPCbfIk
+   TNnTVEY9sh/g5GnSYavT6qbjIm8m0VUbRV+qHmOWBrtgZlLw9VsgtaZQK
+   V2emzt9qynftYjYX/neQJ6tWcTTHRqtPn39yJxbOzaMuSq0B+DPR8f64c
+   Q==;
+X-CSE-ConnectionGUID: fAoSBgmSRx2ab/x07yq4ZA==
+X-CSE-MsgGUID: NpzDzboMSmyRpwk+9AjLGQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6487842"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6487842"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 01:34:51 -0800
+X-CSE-ConnectionGUID: VmBr5rvrQ6SavAIpGUo5aw==
+X-CSE-MsgGUID: cCawMiE4QCGhosCMIHLgbg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17529570"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 01:34:48 -0800
+Date: Thu, 17 Dec 2026 17:34:44 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Valentin Schneider <valentin.schneider@arm.com>,
+	Connor O'Brien <connoro@google.com>,
+	John Stultz <jstultz@google.com>, linux-kernel@vger.kernel.org,
+	aubrey.li@linux.intel.com, yu.c.chen@intel.com, yi1.lai@intel.com
+Subject: [peterz-queue:sched/proxy] [sched/proxy]  0aabd2a8cd:
+ WARNING:at_kernel/sched/core.c:#ttwu_do_wakeup
+Message-ID: <20261217102619.b575c73e-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,91 +80,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201095106.468000-1-dongtai.guo@linux.dev> <13fabaf7-4c4e-6209-e78d-6486c465e889@loongson.cn>
-In-Reply-To: <13fabaf7-4c4e-6209-e78d-6486c465e889@loongson.cn>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 17 Dec 2026 17:34:35 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7cPQks8xgoVgk0NsAZJvw_fP8rrcqodMcT22u33gYEAw@mail.gmail.com>
-X-Gm-Features: Aa3M54riI7pKrDbS5gcCRGkvl8kfkM5zfDjh5l9cIoE3JJNobWVB8ZRSefRfBRs
-Message-ID: <CAAhV-H7cPQks8xgoVgk0NsAZJvw_fP8rrcqodMcT22u33gYEAw@mail.gmail.com>
-Subject: Re: [PATCH v4 0/6] LoongArch: BPF: Add private stack, exceptions,
- large stack and arena support
-To: Tiezhu Yang <yangtiezhu@loongson.cn>
-Cc: George Guo <dongtai.guo@linux.dev>, hengqi.chen@gmail.com, guodongtai@kylinos.cn, 
-	bpf@vger.kernel.org, loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Tue, Dec 8, 2026 at 11:06=E2=80=AFAM Tiezhu Yang <yangtiezhu@loongson.cn=
-> wrote:
->
-> On 12/1/26 5:51 PM, George Guo wrote:
-> > From: George Guo <guodongtai@kylinos.cn>
-> >
-> > This series adds the following features to the LoongArch BPF JIT:
-> >
-> >    - private stack
-> >    - 2 KiB of stack for programs, the same as on x86-64 and arm64
-> >    - exceptions (bpf_throw)
-> >    - sign-extending loads from arena (BPF_PROBE_MEM32SX)
-> >    - atomics on arena pointers (BPF_PROBE_ATOMIC)
-> >
-> > The series is based on 7.4-rc5 with the following patches applied:
-> >
-> >    1. My 1 fix patch:
-> >       LoongArch: BPF: Fix the offset of stptr.w and stptr.d stores
-> >       https://lore.kernel.org/loongarch/20261118071444.10258-1-dongtai.=
-guo@linux.dev/
-> >
-> >    2. Tiezhu's 1 optimization patch:
-> >       LoongArch: BPF: Optimize doubleword loads with ld.d and ldptr.d
-> >       https://lore.kernel.org/loongarch/20261118081201.10498-1-yangtiez=
-hu@loongson.cn/
-> >
-> >    3. Tiezhu's 4 feature patches:
-> >       LoongArch: BPF: Support instructions array, indirect jumps and ca=
-lls
-> >       https://lore.kernel.org/loongarch/20261123043907.20225-1-yangtiez=
-hu@loongson.cn/
-> >
-> > "LoongArch: BPF: Allow programs 2 KiB of stack" needs the stptr fix:
-> > stack stores beyond the signed 12-bit offset range use stptr.{w/d}.
->
-> I tested this series on Loongson-3A6000, all related
-> BPF selftests passed:
->
-> $ sudo ./test_progs -t struct_ops_private_stack | tail -1
-> Summary: 1/4 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t verifier_large_stack | tail -1
-> Summary: 1/18 PASSED, 1 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t tailcalls | tail -1
-> Summary: 1/43 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t exceptions | tail -1
-> Summary: 1/119 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t verifier_ldsx | tail -1
-> Summary: 1/24 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t arena_atomics | tail -1
-> Summary: 1/11 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t libarena | tail -1
-> Summary: 2/45 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t jit_insns | tail -1
-> Summary: 2/52 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> Tested-by: Tiezhu Yang <yangtiezhu@loongson.cn>
-> Acked-by: Tiezhu Yang <yangtiezhu@loongson.cn>
-Applied, thanks.
 
-Huacai
 
->
-> Thanks,
-> Tiezhu
->
->
+Hello,
+
+kernel test robot noticed "WARNING:at_kernel/sched/core.c:#ttwu_do_wakeup" on:
+
+commit: 0aabd2a8cd2f806c3836ed64780e9d7bd37eef7b ("sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()")
+https://git.kernel.org/cgit/linux/kernel/git/peterz/queue.git sched/proxy
+
+in testcase: rcutorture
+version: 
+with following parameters:
+
+	runtime: 300s
+	test: default
+	torture_type: tasks
+
+
+config: x86_64-randconfig-r2309-20261012
+compiler: gcc-14
+test machine: qemu-system-x86_64 -enable-kvm -cpu Broadwell-noTSX,enforce -smp 4 -m 16G
+
+(please refer to attached dmesg/kmsg for entire log/backtrace)
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/20261217102619.b575c73e-lkp@intel.com
+
+
+[   12.509907][   T15] ------------[ cut here ]------------
+[   12.511667][   T15] WARNING: kernel/sched/core.c:3886 at ttwu_do_wakeup+0x29/0x140, CPU#0: rcu_exp_gp_kthr/15
+[   12.514631][   T15] Modules linked in:
+[   12.515733][   T15] CPU: 0 UID: 0 PID: 15 Comm: rcu_exp_gp_kthr Tainted: G        W           7.4.0-rc6+ #1 PREEMPT
+[   12.518497][   T15] Tainted: [W]=WARN
+[   12.519451][   T15] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   12.522136][   T15] RIP: 0010:ttwu_do_wakeup (sched/core.c:3886 (discriminator 7))
+[   12.523502][   T15] Code: 90 55 83 3d 3c 31 a7 06 00 48 89 e5 41 55 41 54 53 48 89 fb 74 25 48 8b 97 f8 09 00 00 48 8d 87 f8 09 00 00 48 39 c2 74 04 90 <0f> 0b 90 48 83 bb 18 0a 00 00 00 74 04 90 0f 0b 90 80 7b 42 00 74
+All code
+========
+   0:	90                   	nop
+   1:	55                   	push   %rbp
+   2:	83 3d 3c 31 a7 06 00 	cmpl   $0x0,0x6a7313c(%rip)        # 0x6a73145
+   9:	48 89 e5             	mov    %rsp,%rbp
+   c:	41 55                	push   %r13
+   e:	41 54                	push   %r12
+  10:	53                   	push   %rbx
+  11:	48 89 fb             	mov    %rdi,%rbx
+  14:	74 25                	je     0x3b
+  16:	48 8b 97 f8 09 00 00 	mov    0x9f8(%rdi),%rdx
+  1d:	48 8d 87 f8 09 00 00 	lea    0x9f8(%rdi),%rax
+  24:	48 39 c2             	cmp    %rax,%rdx
+  27:	74 04                	je     0x2d
+  29:	90                   	nop
+  2a:*	0f 0b                	ud2		<-- trapping instruction
+  2c:	90                   	nop
+  2d:	48 83 bb 18 0a 00 00 	cmpq   $0x0,0xa18(%rbx)
+  34:	00 
+  35:	74 04                	je     0x3b
+  37:	90                   	nop
+  38:	0f 0b                	ud2
+  3a:	90                   	nop
+  3b:	80 7b 42 00          	cmpb   $0x0,0x42(%rbx)
+  3f:	74                   	.byte 0x74
+
+Code starting with the faulting instruction
+===========================================
+   0:	0f 0b                	ud2
+   2:	90                   	nop
+   3:	48 83 bb 18 0a 00 00 	cmpq   $0x0,0xa18(%rbx)
+   a:	00 
+   b:	74 04                	je     0x11
+   d:	90                   	nop
+   e:	0f 0b                	ud2
+  10:	90                   	nop
+  11:	80 7b 42 00          	cmpb   $0x0,0x42(%rbx)
+  15:	74                   	.byte 0x74
+[   12.528545][   T15] RSP: 0018:ffffc90000083ca8 EFLAGS: 00010002
+[   12.530109][   T15] RAX: ffff8881001be9f8 RBX: ffff8881001be000 RCX: 0000000000000000
+[   12.532146][   T15] RDX: ffff8881002b0a08 RSI: 0000000000000000 RDI: ffff8881001be000
+[   12.534185][   T15] RBP: ffffc90000083cc0 R08: 0000000000000000 R09: 0000000000000000
+[   12.536250][   T15] R10: 0000000000000000 R11: 0000000000000000 R12: ffff88842fc57800
+[   12.538292][   T15] R13: 0000000000000000 R14: 0000000000000001 R15: ffffc90000083d08
+[   12.540332][   T15] FS:  0000000000000000(0000) GS:ffff8884a6e24000(0000) knlGS:0000000000000000
+[   12.542621][   T15] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   12.544307][   T15] CR2: 00007fea822860ac CR3: 0000000007497002 CR4: 00000000003706f0
+[   12.546356][   T15] Call Trace:
+[   12.547178][   T15]  <TASK>
+[   12.547917][   T15]  try_to_wake_up (sched/core.c:4214 sched/core.c:4681)
+[   12.549175][   T15]  default_wake_function (sched/core.c:8086)
+[   12.550473][   T15]  autoremove_wake_function (sched/wait.c:398)
+[   12.551838][   T15]  __wake_up_common (sched/wait.c:111)
+[   12.553114][   T15]  ? kthread_worker_fn (kthread.c:999 (discriminator 1))
+[   12.554391][   T15]  __wake_up_common_lock (sched/wait.c:132)
+[   12.555695][   T15]  __wake_up (sched/wait.c:153)
+[   12.556726][   T15]  rcu_exp_wait_wake (rcu/tree_exp.h:713 (discriminator 1))
+[   12.557987][   T15]  wait_rcu_exp_gp (rcu/tree_exp.h:731 rcu/tree_exp.h:492)
+[   12.559154][   T15]  kthread_worker_fn (kthread.c:1023)
+[   12.560438][   T15]  ? __pfx_wait_rcu_exp_gp (rcu/tree.c:2865)
+[   12.561811][   T15]  ? __pfx_kthread_worker_fn (kthread.c:1485)
+[   12.563192][   T15]  kthread (kthread.c:436)
+[   12.564241][   T15]  ? __pfx_kthread (kthread.c:378)
+[   12.565430][   T15]  ret_from_fork (x86/kernel/process.c:158)
+[   12.566575][   T15]  ? __pfx_kthread (kthread.c:378)
+[   12.567739][   T15]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[   12.569030][   T15]  </TASK>
+[   12.569789][   T15] irq event stamp: 566
+[   12.570811][   T15] hardirqs last  enabled at (565): _raw_spin_unlock_irqrestore (linux/spinlock_api_smp.h:210 (discriminator 1) locking/spinlock.c:221 (discriminator 1))
+[   12.573448][   T15] hardirqs last disabled at (566): _raw_spin_lock_irqsave (linux/spinlock_api_smp.h:153 (discriminator 1) locking/spinlock.c:181 (discriminator 1))
+[   12.575927][   T15] softirqs last  enabled at (0): copy_process (fork.c:2263)
+[   12.578266][   T15] softirqs last disabled at (0): 0x0
+[   12.580087][   T15] ---[ end trace 0000000000000000 ]---
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261217/20261217102619.b575c73e-lkp@intel.com
+
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
+
