@@ -1,83 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.112.246.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524630;
-	b=OFpehaUk0355EpKK0fQ04MVJlwiIx7xHVenzyUHhD2c38FIwhLCTk26Lsg52MNbCOpDZ
-	 PGbfPYOuaXI6c5IF2fjb4i3Y08WuLmvBdsa4zEt8ED6N2DNQRxl2jzmRDpy6RZ1XkXp01
-	 DEWb8fvzMKDnqa6eYmXRYM22+p5P0/Th+EyBQPIuz0DSRP8cEcUOOaYqyxgwBCHbArpyA
-	 F4l5frE22o6gIjzo89Q5iLDnWxFLwQ5vPb9F4+cNvD/GURHnsyqMOiTlAf4FciKH+fnNz
-	 aLnRcjL3RUHlmpEJsVsj4BGSPbGUbEmaN/vZZOlQT64rzLPJlXBRoW9L8dbXgCLDjCg==
+	t=1797524636;
+	b=ACPo34EOYwXXJ2EUrGv+yhIEtGBZmI/2iaDAvbqPAWMoOOv+epua579p4oylsjpwbN0F
+	 EpyVYBotaShkT8lh13YTubISYvhVZQMJnFKofLMSNnfpCNlvg/bL7sQXw9hvpan0taXW1
+	 2wqQAgnbxBB+4msiSRDGSDTZzB+4AXBGjF4f8tDfndaEp/oGYp4bG69m64bNCU3Vbgc8n
+	 kI0j0WzG2teUNCnUUeukZmCOq6ex8K4Ct+fWTYbgOOykfHvmw4SkGX3ZRBpNwaHWQIviZ
+	 sOpvV0Ooxq3SttAokp7jhb6vnVaBsHPQEqQjnDC140O4YBWLYBO//nDIU1l/q8G1B/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524630;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=QPPBfc8SzzerTws+5QiUP7RDAvmljeY1lAKHOvh5G90=;
-	b=IajbVRWcsGPSGJp2GHCQGrgLYEa3wkldEU0yb8VAa9Fv/uj3TT/Leq4Dn3/jBQ35Ty6R
-	 qwU8zeYJjh7+YyAbPV4Lr1gideWhsYfCCgckC7SJcv71b8KKiiSMMh3cRlmbxvnoJX8aJ
-	 eAOVz4gVc8w2Xa0Or6GNANCAqTNtBC0aA3By0tuRt0oNfnN5QpVa4De5/yO+bfWH1NaoW
-	 +zxPYCg29Th+hQT4LbWhAX+YnYmycuBpXeb4KQ8EdzthkFvC3sP+aUwe/rIwTbYtFXn8g
-	 ZQMTIch17rsQJulZ5M/jcKl8Pi4bRsjAWUTTJHAz4BanAF2I6O1l06e0xQ8SZWBElYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524636;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=jYt4JT/E1acnMenWk0xz47qPWobnAJcPgpa1pPC16ZA=;
+	b=AX42CxEn+y9Z/aArtWh53ttMbvaOo18diMXHGtIpIjzx/faD868HRWCtWSA2t3G3ZIzX
+	 ulum+CwGhCdWucuUQ1hkcl46wcoHxg7D8bL+lX0Ma+IE1iccxbxniUnyiuxVKN2QThTUL
+	 DSDmYm6BX4BmePsfWcv7mVgRqkPYtLwUbEtaOBY47QA76dVQAVSfiO3FIpgyWCT2UhljA
+	 DA6Q4e7ahShyQyNCp4attsCA8cOLn8iOsTr7fwcXddRhwJH0AWlXQumQ2Jg3h3UyzpAWl
+	 AQLULvNbCvdicE5WudMZiU2fnxeLJAvEJmEp/y3gSKfZ5gEEp8buvQJyPXm0Gk5R2yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.co.uk;
-	spf=pass smtp.mailfrom=amazon.co.uk;
-	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=H1dFhasm;
-	arc=none smtp.remote-ip=50.112.246.219
-Received: from pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com [50.112.246.219])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xXd2ZzMu;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239EA606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 239EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF5D606A32E;
+	Thu, 17 Dec 2026 16:23:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDF5D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=H1dFhasm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
-  s=amazoncorp2; t=1797524630; x=1829060630;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=QPPBfc8SzzerTws+5QiUP7RDAvmljeY1lAKHOvh5G90=;
-  b=H1dFhasmipXrAPB/M/uD53aDByD0+IXhj+VS/2Ra8NhdIWH5kQr2Bx/L
-   +UVYmzjgne7+iagEp7GCFTEo1L6EJeE7ycYDUYhN9yKgAv7HTJT7eSnTs
-   WfXDVRh0XX8QAHWqIMYKgrJJhmUJQw4al0mBrlcHcMtDti+La0lOv8VQH
-   YE2mjTOaLLmQiBBswE4KJj8sBSKM9BFwmM/6S5s7uqWwbPD5EXGUQm1Mh
-   b40Ebl7XVcMJiG5QUzz1Er2ddEeMA1+TcayPcq25FAfjTgyGeMx2xFAlP
-   WHf4+N32WzuWsrSN0+5ZfiCEE/B6W9dGeXu5L6PHqUYh8khTK9ZEFH4ex
-   Q==;
-X-CSE-ConnectionGUID: L81gv5t1Qj24RbmO616HWg==
-X-CSE-MsgGUID: 7Tf9vhigRSSfUevXC7Z9Hg==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37098403"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:23:47 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:8466]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
- id 470ac196-2a7d-47d2-9737-c1a1bc985cdc; Thu, 17 Dec 2026 16:23:47 +0000 (UTC)
-X-Farcaster-Flow-ID: 470ac196-2a7d-47d2-9737-c1a1bc985cdc
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:23:46 +0000
-Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:23:44 +0000
-From: Jasper Wise <jaspwise@amazon.co.uk>
-To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
-CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
-	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
- Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
-	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 06/14] virtio: add the VIRTIO_F_DMB feature bit
-Date: Thu, 17 Dec 2026 16:19:16 +0000
-Message-ID: <20261217161924.1174113-7-jaspwise@amazon.co.uk>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
-References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xXd2ZzMu
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 6610E4E41A08;
+	Thu, 17 Dec 2026 16:23:54 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3CD6060439;
+	Thu, 17 Dec 2026 16:23:54 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6DC1D103C1FA9;
+	Thu, 17 Dec 2026 17:23:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797524633; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=jYt4JT/E1acnMenWk0xz47qPWobnAJcPgpa1pPC16ZA=;
+	b=xXd2ZzMumISGg2nbbXTwSzlqXX7Hi3ZQ+pmpilSB2kUN7HHuFampgDwBQLjoppI2/oZDEm
+	hK5uZhE6XSPRj5p2a5nlWJFwpYa5Sfx344TgJhlfZZ+k81CuqTp6GNBDRjoZ5KoaJ7P4eh
+	wzaVyVx5DfzrqJJlT/tbnldeCvZK/M0lsMrPQugBgf2gkgq5OEkJesrIJWEQJy6RAtjcMh
+	zK8X3A/JaG3ERRNqzCVNt12AnpG03zio6TFJjwDbG0CEVjq9+oOpZJIoZmK3hsTBRfGRaJ
+	2zju9uWAc/DDBa/9YgANN90ti+1zmbPgmZzjYQKAPnvfZPcFU1ukoer73x+5mw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+Date: Thu, 17 Dec 2026 17:22:54 +0100
+Subject: [PATCH v3 2/3] spi: ma35d1-qspi: Reschedule during long PIO
+ transfers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,89 +64,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v3-2-d3ed245d2435@bootlin.com>
+References: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v3-0-d3ed245d2435@bootlin.com>
+In-Reply-To: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v3-0-d3ed245d2435@bootlin.com>
+To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Mark Brown <broonie@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Steam Lin <stlin2@winbond.com>, linux-spi@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Miquel Raynal <miquel.raynal@bootlin.com>
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Alexander Graf <graf@amazon.com>
+The driver performs every transfer byte by byte in PIO mode, polling the
+FIFO status between each byte. Transfers can be long: spi-mem operations
+may span an entire block, and regular SPI messages larger than 4 KiB are
+split into 4 KiB chunks that are handled back to back without yielding
+until the whole message completes (eg. a firmware upload).
 
-In preparation to support VIRTIO_F_DMB, define the feature bit. A device
-that negotiates it holds its virtqueues, the buffers they reference and
-all memory a request refers to in a Device Memory Buffer, a shared memory
-region the device owns. The data DMA of such a device is routed through a
-per-device transparent IOMMU that maps each bus address from 16 up to the
-length of the region to that position in it and maps nothing else, so the
-device can reach nothing the driver has not published there. An address a
-device type uses as a message about guest memory, rather than as a pointer
-to data the device moves, keeps the meaning that device type gives it, and
-the mapping does not apply to it.
+On kernels without involuntary preemption, nothing would yield in
+between. Add a reschedule point every 4 KiB in the data loop for long
+spi-mem transfers, and one at the end of each full-size regular
+transfer.
 
-Define VIRTIO_F_DMB as 44 and raise VIRTIO_TRANSPORT_F_END to 45, so
-virtio_dev_probe() preserves the bit into finalize_features() where a
-transport can act on it. VIRTIO_DEVICE_F_MASK derives from the same bound
-and moves with it. vdpa reads the bound as VIRTIO_TRANSPORT_F_END + 1
-while vring_transport_features() stops below it, so the mask drops bits
-43 to 45 from the device_features vdpa reports over netlink, one bit
-beyond the last bit a transport can act on.
-
-Define VIRTIO_DMB_MEM_TYPE_COHERENT too. A device reports the memory
-type of its region, and this is the one type that says a write by either
-side becomes visible to the other with no cache maintenance by the
-driver. Every transport reports the same type, so the name belongs here
-beside the feature bit and not in the header of one of them.
-
-Link: https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspwise@amazon.co.uk/
-Assisted-by: Kiro:claude-opus-5 checkpatch sparse
-Signed-off-by: Alexander Graf <graf@amazon.com>
-Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
+Reviewed-by: Jacky Huang <ychuang3@nuvoton.com>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- include/uapi/linux/virtio_config.h | 27 ++++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+ drivers/spi/spi-ma35d1-qspi.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/include/uapi/linux/virtio_config.h b/include/uapi/linux/virtio_config.h
-index 2445f365bce7..ea6b81aaa9b8 100644
---- a/include/uapi/linux/virtio_config.h
-+++ b/include/uapi/linux/virtio_config.h
-@@ -52,7 +52,7 @@
-  * rest are per-device feature bits.
-  */
- #define VIRTIO_TRANSPORT_F_START	28
--#define VIRTIO_TRANSPORT_F_END		42
-+#define VIRTIO_TRANSPORT_F_END		45
- 
- #ifndef VIRTIO_CONFIG_NO_LEGACY
- /* Do we get callbacks when the ring is completely used, even if we've
-@@ -120,4 +120,29 @@
-  */
- #define VIRTIO_F_ADMIN_VQ		41
- 
-+/*
-+ * This feature indicates that the device offers a Device Memory Buffer: a
-+ * shared memory region, owned by the device, that holds the virtqueues, the
-+ * buffers they reference and all memory a request refers to, such as the
-+ * backing pages a driver attaches to a resource.  When this feature is
-+ * negotiated, the data DMA of the device is routed through a per-device
-+ * transparent IOMMU that maps each bus address from 16 up to the length of
-+ * the region to that position in it and maps nothing else, so the device can
-+ * reach nothing the driver has not published there.  An address a device type
-+ * uses as a message about guest memory, rather than as a pointer to data the
-+ * device moves, keeps the meaning that device type gives it, and the mapping
-+ * does not apply to it.  Notifications are unaffected.
-+ */
-+#define VIRTIO_F_DMB			44
+diff --git a/drivers/spi/spi-ma35d1-qspi.c b/drivers/spi/spi-ma35d1-qspi.c
+index 1ec631afa403..fcbd18163d22 100644
+--- a/drivers/spi/spi-ma35d1-qspi.c
++++ b/drivers/spi/spi-ma35d1-qspi.c
+@@ -328,6 +328,9 @@ static int nuvoton_qspi_txrx(struct nuvoton_qspi *qspi, const void *txbuf,
+ 		val = nuvoton_qspi_read(qspi, NUVOTON_QSPI_RX_OFFSET);
+ 		if (rxbuf)
+ 			nuvoton_qspi_rx_byte(rxbuf, i, val);
 +
-+/*
-+ * The memory type of a Device Memory Buffer region, as the device reports it.
-+ * VIRTIO_DMB_MEM_TYPE_COHERENT means a write by either side becomes visible to
-+ * the other with no cache maintenance by the driver.  Every other value is
-+ * reserved.  A device reports the type from the moment it offers
-+ * VIRTIO_F_DMB, and a driver must not accept the feature unless the type is
-+ * one it supports.
-+ */
-+#define VIRTIO_DMB_MEM_TYPE_COHERENT	0
++		if (i && !(i % NUVOTON_QSPI_MAX_TRANSFER_SIZE))
++			cond_resched();
+ 	}
+ 
+ 	ret = nuvoton_qspi_wait_ready(qspi);
+@@ -598,8 +601,13 @@ static int nuvoton_qspi_transfer_one(struct spi_controller *ctlr,
+ 
+ 	ret = nuvoton_qspi_txrx(qspi, xfer->tx_buf, xfer->rx_buf,
+ 				xfer->len);
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	if (xfer->len == NUVOTON_QSPI_MAX_TRANSFER_SIZE)
++		cond_resched();
 +
- #endif /* _UAPI_LINUX_VIRTIO_CONFIG_H */
++	return 0;
+ }
+ 
+ static int nuvoton_qspi_probe(struct platform_device *pdev)
+
 -- 
-2.50.1
+2.56.1
 
