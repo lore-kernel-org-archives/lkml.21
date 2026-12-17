@@ -1,63 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521973;
-	b=CX/p6nLEYjeJwLk5sjm/Za1aa43S/kX9ZfkjwkV+TvzXhrXjVnCN2Dr2v9/36K7EXTQ0
-	 ScBRDOJ6W77ZUzajy6+GUUg0BO9i4AmOdS6MmybcvdITmRhMEEGldwbrZMPxzYuJFwwlq
-	 MBgO2H6CCj9TMBHBLLg663yTECrpCIIU+SvDLYQMPTt7O3ryEEDZfjoX+f3dWpaYaG+Sf
-	 XyQENmFfMezahVSFCOryiZS5TgsnknAhA4wLgYnka/3xS0moR1+Xt75Z8KoEyg0dqFAK1
-	 qwBImndmXIkaQK/6P4Hn/IHxwWM1KPy057rUjXeBTYzUhYQKxJfkf/mGxVjIxs1Saqw==
+	t=1797522003;
+	b=OGGMtPkf1QE95qRrBSEkGmrYABFdFVMomykWXBrUJMemIinD4+Jv9oocnrdYpT6/6hYg
+	 xhTKjBck2b5oFRK8FLZlNd+rKu2vDeXZNPNPX0YhrI94vffLKwi+Br3BNyyfBoS2w21hy
+	 Q9T1qPMchMW13+PZTv8uwQ9wAShO57gQlYEiHLKwj3cfSKgy9SA/e0sw1zu+5Lj84x04U
+	 IeYtbkjitcg7qJMNJPlIESnhRWaNH5RIuR4k7Bc3Ed3FZbCk/TfmtoQb0TGSuJm9YN7Mz
+	 IiueoBuArbxUWxsKi2gphaCmn3m/57A9w4Xbvj+PfI/a9FcKf7GwMVNAlSsH6k1L6Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521973;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IKBxmqDCuVOaYynwCZd8yqcq8969xW57gbhGfCPHjtw=;
-	b=PSYVzRnyhKEQXnSoeWc0WMjkHXuB4bjZjW41smxHZyG/6tISWWB7EZj0yHZjGYvVbux5
-	 lo5b6q7SLrxj9dbevgDPruRKbEkHIFNlpr5t/T6TZfdrsiq67HsTuo/vYVj19W4JMQdAQ
-	 vvnGi8mwD5yCL7q3iB24QUV5uGLNAr4zMJtdQSw0CmQ6BBg0+yqmDmKZQkUsRscdnJRvo
-	 NJ/GIaUtbY96tH/MplfbLa7Ie38bOqyrZA3DZNfIipWkaGRRb6rAwM9f4NP3+Mt5sSF7g
-	 JjgSN9oD9nGF68SBSa+WOXdATDmaElKiaAEAV0M8pTtPz9P1UrjGsSM9WiU1JuJO34Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522003;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=r7Mp6DgObMa/Cqds0LVoQ6aZLsW3ZhjKKXaO9yLXvA0=;
+	b=PE0VcSjeReMro+Oh8AEAm6YLSxhI6NDvR/VTpQ+tdNyaw/troqpA3toh+HGjKrBYdmBe
+	 Dcno/0zbzX/Y2tCaehh4Ig4J2UZUZ0JI1vN1+08+GCKFP6OoYqwaujbRM37dwrXsxvJ01
+	 NDw03bWATLf3ZLVzjlcOWKCk1gUwJSCZylFcBI/oM6/lVf72nhKrZJsNZJ+dndJvQgxeF
+	 3MuBlS6iv0RfFHmMEN7O3JDHSQ5fsyHUdfgMzhaQzpAY3K4cigt7xLj746ahLpTYGb2cw
+	 dtR7wwCl1DCDc+OwfaJny48xCV/q9RXOkevRCdtQqlAzhVXovUtpba7eWgU4V2PoBTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLbZpa7T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw5pa3Aj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5770606A329;
-	Thu, 17 Dec 2026 15:39:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCBF606A31D;
+	Thu, 17 Dec 2026 15:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLbZpa7T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B37A31F000DA;
-	Thu, 17 Dec 2026 15:39:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw5pa3Aj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B711F000D9;
+	Thu, 17 Dec 2026 15:40:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521973;
-	bh=IKBxmqDCuVOaYynwCZd8yqcq8969xW57gbhGfCPHjtw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fLbZpa7TLrjcwJ4K6N4q9YKXU2SBgN36sKDrzvhwShq5pE8ZIj4/3wE39BH0fwSr5
-	 Q0kECp18YtOfhjLlMLqf2GBIOVwsOEHh/CIGvQy4KM+n8secW/hdK986Z7gEe42CBn
-	 TBYPXkYnk22R1zhA6TtzdcASaOy3c9+S+rEMzjzvMtchqRm39PebdSrsBfLB/JDWCD
-	 coyD0/s7tsRbTQYJczD1eibaSEUYul/kGh1HL4o4hmtfuk1Lj0xfSO7qeSGo1fAhXe
-	 e6WPlBqBk/jn45MHbbp9ddeqwQNcFkQPDBH6b6rf89hfQVdphtUn+Z86uULW1Fc8f6
-	 d6Z3VRhRzx3PQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Phil Blundell <pb@handhelds.org>,
-	Samuel Ortiz <sameo@openedhand.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Takeshi Saito <takeshi.saito.xv@renesas.com>,
-	linux-mmc@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 4/4] mmc: renesas_sdhi: Drop unused 4-tap division in manual tap correction
-Date: Thu, 17 Dec 2026 15:38:38 +0000
-Message-ID: <20261217153859.3079590-5-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261217153859.3079590-1-lee@kernel.org>
-References: <20261217153859.3079590-1-lee@kernel.org>
+	s=k20260515; t=1797522002;
+	bh=r7Mp6DgObMa/Cqds0LVoQ6aZLsW3ZhjKKXaO9yLXvA0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jw5pa3AjPEvB1wzpKVuyau64WvEWMSmah9uOAVZti2kUjwQEUG2YBuiR67/RQ93aJ
+	 bAaujskdhrP3bgknpUyinkZf5xJf34r6PF6C2xX9ekkLwGeZA9uikHENAJzfZGSVax
+	 JD9o9lX1rXi8sF9OLF45ei8IvkMUsDugx/t1mxLyDDMBcyaMaxecKbYZEpI7f76Tyd
+	 r4WJUDZIxT3pGG/7Ln3zlZPIYQFziPrMvIkPGZj7DYZ+CGud+U5RxXFPBS57hY0bMw
+	 2KzEK+YdF2Det6hvZ64xeLRowfE92CRklnnP3/VPo3Y/bxa6BDB8H8/2b0Eula/6P0
+	 1ccGnUQtm151g==
+Date: Thu, 17 Dec 2026 17:39:58 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <20261217153958.GC32164@unreal>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
+ <2026121705-math-reptilian-ef20@gregkh>
+ <20261217114236.GR32164@unreal>
+ <2026121707-cotton-shopping-d28e@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,64 +85,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026121707-cotton-shopping-d28e@gregkh>
 
-renesas_sdhi_check_scc_error() returns early whenever the controller is
-running in HS400 mode with the hs400_4taps quirk, so
-renesas_sdhi_manual_correction() is only ever called in 8-tap modes
-(SDR104, HS200, or 8-tap HS400).  Passing use_4tap into
-renesas_sdhi_manual_correction() and dividing priv->tap_set by two
-therefore programs half the intended tap position into
-SH_MOBILE_SDHI_SCC_TAPSET during 8-tap SDR104 or HS200 transfers on
-SoCs that have hs400_4taps set.
+On Thu, Dec 17, 2026 at 03:13:24PM +0100, Greg Kroah-Hartman wrote:
+> On Thu, Dec 17, 2026 at 01:42:36PM +0200, Leon Romanovsky wrote:
+> > On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
+> > > On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
+> > > > From: Leon Romanovsky <leonro@nvidia.com>
+> > > > 
+> > > > Manual attachment can race normal probing and removal, releasing another
+> > > > probe's resources. Callers cannot always acquire the device mutex under
+> > > > subsystem locks.
+> > > > 
+> > > > Add device_driver_attach_unrestricted() with a binding mutex shared by
+> > > > attachment, removal and deletion. Trylock it to reject competing
+> > > > transactions. Supplier-status reads must avoid sysfs lock inversion and
+> > > > private-state access after registration failure.
+> > > > 
+> > > > This compatibility API must not be used in any new code: it prevents use
+> > > > of the device trust authorization infrastructure. New code must use
+> > > > device_driver_attach().
+> > > 
+> > > I'm loath to add a compat function that will end up being used in
+> > > places, as we will get new users and we should not have multiple ways of
+> > > doing the same thing.  Why not just move all existing users of this to
+> > > device_driver_attach() instead, preventing the need for this at all?
+> > 
+> > I tried that approach, moving to a generic, common interface, in v1, but
+> > the maintainers responsible for the code objected.
+> > 
+> > My proposal to change the input:serio code:
+> > https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
+> > And the response:
+> > https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
+> > 
+> > My proposal to change the PHY code:
+> > https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
+> > And the response:
+> > https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
+> > 
+> > I'm not in a position to overrule their decision, but I'm happy to proceed :).
+> > If you ask me to use a single interface, device_driver_attach(), and
+> > convert them, I will do so. However, I need to know that someone will merge
+> > the changes.
+> 
+> Ok, the maintainers are right there, those are "tricky" things.
+> 
+> So, for your "compat" api, mark it as such, only export it under a
+> namespace that is horrid (i.e.
+> "DRIVER_CORE_THIS_IS_LEGACY_CODE_NEVER_CALL_THIS_IN_ANY_NEW_CODE_THIS_MEANS_YOU")
+> or something like that, and then I'll be glad to consider it :)
 
-Remove the use_4tap parameter from renesas_sdhi_manual_correction() and
-write priv->tap_set directly to SH_MOBILE_SDHI_SCC_TAPSET.
+Done. I added
++EXPORT_SYMBOL_FOR_MODULES(device_driver_attach_unrestricted,
++                         "gameport,serio,libphy,device-trust-test");
+to allow existing users in the trust_level series. The
+-DALLOW_DEVICE_DRIVER_ATTACH_UNRESTRICTED CFLAGS flag catches built-in
+users.
 
-Fixes: 11a219606a9b ("mmc: renesas_sdhi: Add manual correction")
-Closes: https://sashiko.dev/#/bug/linux-735317da-fe00-4630-b954-5dcc1052aaa8
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Thanks
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+https://lore.kernel.org/all/20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com/
 
- drivers/mmc/host/renesas_sdhi_core.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/mmc/host/renesas_sdhi_core.c b/drivers/mmc/host/renesas_sdhi_core.c
-index d36c8d45b679..3c0e5dd3001b 100644
---- a/drivers/mmc/host/renesas_sdhi_core.c
-+++ b/drivers/mmc/host/renesas_sdhi_core.c
-@@ -820,7 +820,7 @@ static int renesas_sdhi_execute_tuning(struct mmc_host *mmc, u32 opcode)
- 	return ret;
- }
- 
--static bool renesas_sdhi_manual_correction(struct tmio_mmc_host *host, bool use_4tap)
-+static bool renesas_sdhi_manual_correction(struct tmio_mmc_host *host)
- {
- 	struct renesas_sdhi *priv = host_to_priv(host);
- 	unsigned int new_tap = priv->tap_set, error_tap = priv->tap_set;
-@@ -881,8 +881,7 @@ static bool renesas_sdhi_manual_correction(struct tmio_mmc_host *host, bool use_
- 	}
- 
- 	priv->tap_set = (new_tap % priv->tap_num);
--	sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TAPSET,
--		       priv->tap_set / (use_4tap ? 2 : 1));
-+	sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TAPSET, priv->tap_set);
- 
- 	return false;
- }
-@@ -933,7 +932,7 @@ static bool renesas_sdhi_check_scc_error(struct tmio_mmc_host *host,
- 	    SH_MOBILE_SDHI_SCC_RVSCNTL_RVSEN)
- 		ret |= renesas_sdhi_auto_correction(host);
- 	else
--		ret |= renesas_sdhi_manual_correction(host, use_4tap);
-+		ret |= renesas_sdhi_manual_correction(host);
- 
- 	return ret;
- }
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+> 
+> thanks,
+> 
+> greg k-h
