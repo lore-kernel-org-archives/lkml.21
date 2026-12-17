@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496438;
-	b=TxHmmGI25R/V9lMnsQ35ZMmeaK7IXEU6axhn3TLPZsA2RE5MHkKfe3DLwNRsQBF1E4Bb
-	 1HWbamKnJAyxpFleMcUH467W4ujoNoGH1v7kRrHi8a5pEHql9Ss7K35f42aAoAh+iN67Q
-	 9g8FLT647m7EC8ht9uN720dlb69Q5SnR/qvDx3+EJcxlMYEJSfSxEUhxjQp03cRcPM1IX
-	 B6p2PEDNL3HmJe71RkIERBCk2G1ifVBz7NhGPB+4QUqoN5KaMWBfy9No0ezplfcZz1Tac
-	 DKNSgZeC6IThX5Jx6EVfVrGb2KHrnVv9pptM4HasK6oZX1SyU/xBN/kVOo2XIlX5TcA==
+	t=1797496436;
+	b=ewFkOmmPJVoYys6YVhN7jfNNyEQ6GuBkmf+0DOCvyhfhn5wbWfr86TPvU8IduPZyBw6w
+	 3zuaAMlfFeJ9JEal70y/9VKLue6kZa7FsYnRL6/qy17LkEC6zWhVStYyWpPOQV2G9iBds
+	 ilFgvVvC+uNp5loBtrQr1EiLOSaK3zXnd7rqHyIctelQsXYGX4Wzh1iReC3ciR28Zf6m2
+	 wivIrBy4J3ABDbO6pqnsVg6vVO7lo3vQcabgmpxV0GLAmXu9XmRsVgUx3+0ltciTPLa1c
+	 8buxpRmtPTOlpEriRrejAtpcCYZ7a4OZ0v9UKgJbUtw8GFmZoBxN8ikBj4MqT/H33Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496436;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:Sender:
 	 X-CM-SenderInfo;
-	bh=UjbpdIRiDAMe6MA2HdEEmmYxAd28sEvZsgsec1PzAkM=;
-	b=M2Bio8uM2TMJpo5H3EyIrmAgqOUdxy8MLgxaZhjqqBMYBqnnaoWiGEx21fu//PEKs92N
-	 9R183kAL8uIFUDRsqUsvpws4GEWJwJFhDvZz2BBpTfn9WWSjSatNR7NbOWSHq/aO0rz/r
-	 OZizfX/I3fn9F03QSCfRTpHRkQxmPb1J1SmsIlVwRk4NTJYMiSDrSGjqPeGiCf6h5G2yZ
-	 DrBofqOKYDutHWzhvInXdJRluFqn53eWGCdIOIws76ntyyGzs7yr5XkXuB4OPmp3daKaM
-	 g4NsO5a4RyRjtzOHxSEYY1TE2xksBtm+JnwouIQGQXwQVVjuONd+nVN7DtfGL1MbqRg==
+	bh=OgsazAUr4fmby8+rxYdkmnS3VHjN9SBu1cv2lxfuzM0=;
+	b=GZxkl8wiCqXeTS8F8qYOZWNmbFK6p5NYbtfRKgQ38Sx2V7FNwtkRmeJaTzLCd/REs7lS
+	 UsEuH49rgkur1jBp/tD4DqtMEfGp0XRBMXZy698MhW9ctOtm6qTLpMzKIA/L36xLNUSVK
+	 j+quON0uIEBhUVgrcLwxTLBJs0rgDtdnu7iSYaAGY6kMrQieDFUyW+FA8lnFKH8mUUvSK
+	 C3+YVPn/aKBVRnaAT9ATrDh6BJsAaEz34tGhNI7T9QAOojkWWNBk5DguHWoP/JrAC6EkV
+	 GdFu591fgLXwJyW9Vr1pO8DoJj1oTJxP0JLA+w+nv2mTHfff2d2oRH6kZmo5r39QjzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="JfJ/+jTs";
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bGdnKV1j;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9718E606A329;
-	Thu, 17 Dec 2026 08:33:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9718E606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20F8606A31D;
+	Thu, 17 Dec 2026 08:33:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D20F8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JfJ/+jTs
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bGdnKV1j
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Uj
-	bpdIRiDAMe6MA2HdEEmmYxAd28sEvZsgsec1PzAkM=; b=JfJ/+jTsM0UQmWngxd
-	5b3OtP7rYHmdnE+BIptUy61PndnPMGTGLAfw26LG8RJVFVYeTLnc3EboY8CBUPDV
-	Zu4syxhvLzW8glwQOzoJGxqvL8rkaog3p8GIwgJNnxhbO6QavNTso8Ko2chp41Ic
-	pckgNkHbzMmNRy9L/UhJC1ww8=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Og
+	sazAUr4fmby8+rxYdkmnS3VHjN9SBu1cv2lxfuzM0=; b=bGdnKV1j/94BS+M5yS
+	R/wx2LDXajnw++xkXBi3ULbSWEqbOWBwQgTs3hplOCPpS7uu8US9+DggkFpAbiVy
+	mCPABBwubMxhv0nrVwRVxB9DH7VWEg49UzGg6LS3UrHvCH6Wuv4DKR9HGr1/0mf3
+	A2npeKyYUtcEdtTDLneX9oIqI=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBHTpdHniNrRWDdOQ--.34552S3;
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBHTpdHniNrRWDdOQ--.34552S4;
 	Thu, 17 Dec 2026 16:33:13 +0800 (CST)
 From: Shida Zhang <zhangshida@kylinos.cn>
 To: Carlos Maiolino <cem@kernel.org>
@@ -52,9 +52,9 @@ Cc: linux-xfs@vger.kernel.org,
 	Brian Foster <bfoster@redhat.com>,
 	Eric Sandeen <sandeen@redhat.com>,
 	zhangshida2026@163.com
-Subject: [PATCH v4 1/2] xfs: reuse the refcount cursor in getbmap
-Date: Thu, 17 Dec 2026 16:33:10 +0800
-Message-Id: <20261217083311.2455975-2-zhangshida@kylinos.cn>
+Subject: [PATCH v4 2/2] xfs: step the getbmap refcount cursor forward
+Date: Thu, 17 Dec 2026 16:33:11 +0800
+Message-Id: <20261217083311.2455975-3-zhangshida@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261217083311.2455975-1-zhangshida@kylinos.cn>
 References: <20261217083311.2455975-1-zhangshida@kylinos.cn>
@@ -68,373 +68,481 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBHTpdHniNrRWDdOQ--.34552S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Cry8Kw1UCrWDKr1UJF4xJFb_yoWkKFWUpF
-	97KayDKrZYqFyDZrykZw4UWw1fW34kGa18Kry5Gr9ayay5JrySkr4vyr1FgF13A3ykJrW2
-	qF4kKF1rK3WjgFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jVpBfUUUUU=
+X-CM-TRANSID:_____wBHTpdHniNrRWDdOQ--.34552S4
+X-Coremail-Antispam: 1Uf129KBjvAXoWfJry5JF1fCFyftw13CF1Utrb_yoW8Wr47Go
+	WIkwn8tw40gw17Cr45KF9xJ3yUuFs0gFs7Gr4Ygr1Yv3Z3Ar15uw1qqa45X3y5XrsYkr1r
+	A34xX3yFqan7Z3yfn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUsoGHUUUUU
 Sender: zhangshida2026@163.com
-X-CM-SenderInfo: x2kd0wxvklvtasqslqqrwthudrp/xtbC5wldaWsjnkk-SAAA3y
+X-CM-SenderInfo: x2kd0wxvklvtasqslqqrwthudrp/xtbC5wldaWsjnkk-VwAA3t
 
-GETBMAPX reports a file's extent map: xfs_fsr defrag, xfsdump and
-xfs_io bmap call it, and on a reflinked file it must mark which extents
-are shared.
+The getbmap shared-extent walk now reuses one refcount btree cursor per
+AG, but every query still re-descends from the root via
+xfs_refcount_lookup_le() even when the answer is the next record.
 
-Every written extent pays two costs.  xfs_getbmap_report_one() calls
-xfs_reflink_trim_around_shared(), which allocates and frees a refcount
-btree cursor, and xfs_refcount_find_shared() searches the refcount btree
-from the root.  A fresh cursor re-reads the AGF and root block each time.
+Use the cursor's position instead: look up once, cache the record, then
+step forward with xfs_btree_increment() instead of re-searching from the
+root.  The walk visits extents in file offset order, which for freshly
+written or reflinked files is mostly increasing physical order, so the
+cursor mostly advances forward.
 
-Keep one cursor per AG: look up as before, but reuse the cursor, the AGF
-buffer and one empty transaction across the queries of the walk.  This
-does not change how a query is answered; it removes the per-extent
-cursor setup.  The cache is used only for a multi-entry data-fork walk of
-a reflinked, non-realtime inode; everything else takes the original
-one-shot path.  The empty transaction is allocated before the inode lock
-is taken: the transaction alloc is GFP_KERNEL without __GFP_NOLOCKDEP,
-unlike the btree cursor alloc, so allocating it under ILOCK would record
-an ILOCK -> fs_reclaim dependency under lockdep.
+The walk is implemented once, as xfs_refcount_find_shared_walk(): a
+small state struct holds the cursor, the record under it and the
+consumed/eof position, and xfs_refcount_find_shared() becomes a one-shot
+wrapper that passes a fresh state, so its callers keep their behavior.
+The getbmap policy (the advance bound, when to reposition) stays in
+xfs_reflink.c.
 
-The cursor and AGF buffer are released when the AG changes and at least
-every XFS_REFLINK_SHARED_BATCH (128) queries, so a long walk cannot hold
-the AGF buffer and cursor lock indefinitely.  128 bounds the hold to a
-bounded number of btree reads while keeping the re-acquire cost
-negligible.  Measured against a concurrent allocation-churn writer in the
-same AG (single-AG filesystem, 4K create/write/unlink, 3000 ops x 3
-interleaved runs, writer p99 in us):
+The forward advance is bounded by XFS_REFLINK_SHARED_ADVANCE (8
+fsblocks), measured from the end of the cached record so a shared record
+longer than the bound still advances.  On a fragmented file with a
+shared record per block, cursor cached on the record [102, 110):
 
-  original (per-extent cursor)   200-228
-  this patch (batch 128)         211-291
+  next query   gap from end(110)   action
+  106          within the record   cache hit, no step
+  114          4  (<= 8)           step forward
+  200          90 (> 8)            one lookup_le(), not 90 increments
+  50           backward            one lookup_le()
 
-The writer's p99 overlaps the original at every run; the multi-ms tail at
-p99.9 is present with and without the walk, i.e. the hold is below the
-churn workload's natural variability.
+Records are non-overlapping and at least one fsblock long, so the bound
+is at most 8 in-leaf steps - cheaper than one root-to-leaf descent.  An
+unbounded version regressed 7.2x on a scattered file.
 
-The empty transaction (as xfs_ioc_getfsmap uses) makes btree reads take
-the recursive buffer-lock path, so a corrupt refcount btree cycle is
-reported as -EFSCORRUPTED instead of self-deadlocking the reused cursor.
-xfs_reflink_shared_cache_destroy() releases the cache and cancels the
-transaction in one place at the end of the walk.
+When the extent starts unshared and the shared record begins later
+inside it, trim_around_shared() only reports the unshared prefix and
+re-queries at the shared start, so the find-end walk is skipped and the
+consumed watermark is set to the shared start; the next query then
+advances from the cached cursor instead of re-descending.  *flen is then
+the first record's overlap, not the merged run; the only caller that
+finds the end discards *flen in that case.
 
-Measured with a kernel-isolated GETBMAPX loop (mkfs -m rmapbt=1,reflink=1
--d agcount=4, v7.4-rc6, Kunpeng 920 + NVMe), mean of three interleaved A/B
-runs, srcversion verified per leg:
+Backward jumps always reposition: a symmetric variant that also steps
+backward within the bound measured ~4% slower on contiguous and equal on
+scattered - near-backward jumps are too rare to pay for the per-query
+direction logic.
 
-                      original    this patch
-  contiguous 10000    13242 us    4448 us  (3.0x)
+Worst case: every extent a backward or far-forward jump.  Every query
+then repositions with one descent and the advance never fires; the win
+comes from the cursor hoist alone.  Total work stays O(N log N), the
+same class as the original.
 
-bmap -v output is byte-identical to base.
+Measured with the same kernel-isolated GETBMAPX loop, mean of three
+interleaved A/B runs, srcversion verified per leg:
+
+                      original    series tip
+  contiguous 10000    13010 us    2314 us  (5.6x)
+  scattered 3000       3804 us    2286 us  (1.7x, no regression)
+
+On scattered layouts the advance rarely fires (backward and far jumps
+reposition), so that speedup comes from the hoist (patch 1); the
+advance's gain is on the forward, mostly-increasing pattern.
+
+The batch size trades lock-hold length against re-acquire cost.  A sweep
+of XFS_REFLINK_SHARED_BATCH sizes on the contiguous file, same method:
+
+  batch extents    8     16    32    64    128   1024
+  % of peak        54    71    86    91    97    100
+
+128 is the lowest size that keeps most of the win: ~97% of the peak
+here and ~98% on the scattered file, while 64 drops to ~91%.  It also
+bounds the AGF hold to 128 extent queries per release, whose effect on
+a concurrent writer was measured to be below the workload's own noise
+(previous patch).
 
 Signed-off-by: Shida Zhang <zhangshida@kylinos.cn>
 ---
- fs/xfs/xfs_bmap_util.c |  34 ++++++++++--
- fs/xfs/xfs_reflink.c   | 119 ++++++++++++++++++++++++++++++++++-------
- fs/xfs/xfs_reflink.h   |  22 ++++++++
- 3 files changed, 153 insertions(+), 22 deletions(-)
+ fs/xfs/libxfs/xfs_refcount.c | 192 ++++++++++++++++++++++++-----------
+ fs/xfs/libxfs/xfs_refcount.h |  19 ++++
+ fs/xfs/xfs_reflink.c         |  34 +++++--
+ fs/xfs/xfs_reflink.h         |   4 +-
+ 4 files changed, 184 insertions(+), 65 deletions(-)
 
-diff --git a/fs/xfs/xfs_bmap_util.c b/fs/xfs/xfs_bmap_util.c
-index 4808bb728a9..bb7e807a147 100644
---- a/fs/xfs/xfs_bmap_util.c
-+++ b/fs/xfs/xfs_bmap_util.c
-@@ -147,13 +147,18 @@ xfs_getbmap_report_one(
- 	struct getbmapx		*bmv,
- 	struct kgetbmap		*out,
- 	int64_t			bmv_end,
--	struct xfs_bmbt_irec	*got)
-+	struct xfs_bmbt_irec	*got,
-+	struct xfs_reflink_shared_cache *cache)
+diff --git a/fs/xfs/libxfs/xfs_refcount.c b/fs/xfs/libxfs/xfs_refcount.c
+index 6b67308fa59..ad5be8018b3 100644
+--- a/fs/xfs/libxfs/xfs_refcount.c
++++ b/fs/xfs/libxfs/xfs_refcount.c
+@@ -1626,23 +1626,46 @@ xfs_refcount_decrease_extent(
+ }
+ 
+ /*
+- * Given an AG extent, find the lowest-numbered run of shared blocks
+- * within that range and return the range in fbno/flen.  If
+- * find_end_of_shared is set, return the longest contiguous extent of
+- * shared blocks; if not, just return the first extent we find.  If no
+- * shared blocks are found, fbno and flen will be set to NULLAGBLOCK
+- * and 0, respectively.
++ * Check a btree record returned by xfs_refcount_get_rec() and mark the btree
++ * sick if it is malformed.
+  */
+-int
+-xfs_refcount_find_shared(
++static int
++xfs_refcount_check_rec(
+ 	struct xfs_btree_cur		*cur,
++	int				stat)
++{
++	if (XFS_IS_CORRUPT(cur->bc_mp, stat != 1)) {
++		xfs_btree_mark_sick(cur);
++		return -EFSCORRUPTED;
++	}
++	return 0;
++}
++
++/*
++ * Given an AG extent, find the lowest-numbered run of shared blocks within
++ * that range, starting from the walk state's cursor position.  The state
++ * caches the record under the cursor and the end of the consumed shared range
++ * between calls, so a caller that walks a file's extents can step forward
++ * instead of re-descending from the root every time.
++ *
++ * A zeroed state (positioned == false) performs one full lookup, which is
++ * exactly the one-shot xfs_refcount_find_shared() behavior.
++ *
++ * If the shared region starts after agbno, the find-end walk is skipped and
++ * *flen is only the first record's overlap, not the merged run: the caller
++ * discards *flen when *fbno > agbno and re-queries at the shared start.
++ */
++int
++xfs_refcount_find_shared_walk(
++	struct xfs_refcount_walk	*walk,
+ 	xfs_agblock_t			agbno,
+ 	xfs_extlen_t			aglen,
+ 	xfs_agblock_t			*fbno,
+ 	xfs_extlen_t			*flen,
+ 	bool				find_end_of_shared)
  {
- 	struct kgetbmap		*p = out + bmv->bmv_entries;
- 	bool			shared = false;
- 	int			error;
+-	struct xfs_refcount_irec	tmp;
++	struct xfs_btree_cur		*cur = walk->cur;
++	struct xfs_refcount_irec	*rc = &walk->rc_cur;
+ 	int				i;
+ 	int				have;
+ 	int				error;
+@@ -1653,62 +1676,80 @@ xfs_refcount_find_shared(
+ 	*fbno = NULLAGBLOCK;
+ 	*flen = 0;
  
--	error = xfs_reflink_trim_around_shared(ip, got, &shared);
-+	if (cache)
-+		error = xfs_reflink_trim_around_shared_cached(ip, got,
-+				&shared, cache);
-+	else
-+		error = xfs_reflink_trim_around_shared(ip, got, &shared);
- 	if (error)
- 		return error;
- 
-@@ -260,6 +265,8 @@ xfs_getbmap(
- 	struct xfs_bmbt_irec	got, rec;
- 	xfs_filblks_t		len;
- 	struct xfs_iext_cursor	icur;
-+	struct xfs_reflink_shared_cache cache = {};
-+	bool			use_cache = false;
- 
- 	if (bmv->bmv_iflags & ~BMV_IF_VALID)
- 		return -EINVAL;
-@@ -329,6 +336,18 @@ xfs_getbmap(
- 		else
- 			max_len = XFS_ISIZE(ip);
- 
-+		/*
-+		 * Allocate the empty transaction before taking ILOCK: the
-+		 * transaction alloc is GFP_KERNEL without __GFP_NOLOCKDEP,
-+		 * unlike the btree cursor alloc, and would otherwise record
-+		 * an ILOCK -> fs_reclaim dependency under lockdep.  Only a
-+		 * multi-entry walk of a reflinked non-realtime data fork uses
-+		 * the cache, so skip the transaction otherwise.
-+		 */
-+		if (xfs_has_reflink(mp) && xfs_is_reflink_inode(ip) &&
-+		    !XFS_IS_REALTIME_INODE(ip) && bmv->bmv_count > 2)
-+			cache.tp = xfs_trans_alloc_empty(mp);
+-	/* Try to find a refcount extent that crosses the start */
+-	error = xfs_refcount_lookup_le(cur, XFS_REFC_DOMAIN_SHARED, agbno,
+-			&have);
+-	if (error)
+-		goto out_error;
+-	if (!have) {
+-		/* No left extent, look at the next one */
+-		error = xfs_btree_increment(cur, 0, &have);
++	if (walk->eof_shared && agbno >= walk->consumed_end)
++		goto done;
 +
- 		lock = xfs_ilock_data_map_shared(ip);
- 		break;
- 	}
-@@ -347,6 +366,14 @@ xfs_getbmap(
- 		goto out_unlock_ilock;
- 	}
- 
 +	/*
-+	 * The cache is set up only for a multi-entry data-fork walk of a
-+	 * reflinked inode (cache.tp != NULL).  A single extent can still
-+	 * report many shared/unshared boundaries, so gate on the number of
-+	 * entries the caller can hold, not the extent count.
++	 * Reposition with a full lookup on the first query and whenever the
++	 * caller cleared ->positioned (a backward or far-forward jump).  The
++	 * lookup lands on the greatest SHARED start <= agbno and records do
++	 * not overlap, so every record before the cursor ends at or below
++	 * agbno.
 +	 */
-+	use_cache = (whichfork == XFS_DATA_FORK && cache.tp != NULL);
-+
- 	if (bmv->bmv_length == -1) {
- 		max_len = XFS_FSB_TO_BB(mp, XFS_B_TO_FSB(mp, max_len));
- 		bmv->bmv_length = max(0LL, max_len - bmv->bmv_offset);
-@@ -395,7 +422,7 @@ xfs_getbmap(
- 		rec = got;
- 		do {
- 			error = xfs_getbmap_report_one(ip, bmv, out, bmv_end,
--					&rec);
-+					&rec, use_cache ? &cache : NULL);
- 			if (error || xfs_getbmap_full(bmv))
- 				goto out_unlock_ilock;
- 		} while (xfs_getbmap_next_rec(&rec, bno));
-@@ -423,6 +450,7 @@ xfs_getbmap(
- 	xfs_iunlock(ip, lock);
- out_unlock_iolock:
- 	xfs_iunlock(ip, XFS_IOLOCK_SHARED);
-+	xfs_reflink_shared_cache_destroy(&cache, error);
++	if (!walk->positioned) {
++		error = xfs_refcount_lookup_le(cur, XFS_REFC_DOMAIN_SHARED,
++				agbno, &have);
+ 		if (error)
+ 			goto out_error;
+-		if (!have)
+-			goto done;
+-	}
+-	error = xfs_refcount_get_rec(cur, &tmp, &i);
+-	if (error)
+-		goto out_error;
+-	if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
+-		xfs_btree_mark_sick(cur);
+-		error = -EFSCORRUPTED;
+-		goto out_error;
++		if (!have) {
++			/* No left extent, look at the next one */
++			error = xfs_btree_increment(cur, 0, &have);
++			if (error)
++				goto out_error;
++			if (!have) {
++				walk->eof_shared = true;
++				goto done;
++			}
++		}
++		error = xfs_refcount_get_rec(cur, rc, &i);
++		if (error)
++			goto out_error;
++		error = xfs_refcount_check_rec(cur, i);
++		if (error)
++			goto out_error;
++		walk->positioned = true;
++		walk->eof_shared = false;
++		walk->consumed_end = agbno;
+ 	}
+-	if (tmp.rc_domain != XFS_REFC_DOMAIN_SHARED)
+-		goto done;
+ 
+-	/* If the extent ends before the start, look at the next one */
+-	if (tmp.rc_startblock + tmp.rc_blockcount <= agbno) {
++	/* Advance to the first SHARED record that ends after agbno. */
++	while (rc->rc_domain == XFS_REFC_DOMAIN_SHARED &&
++	       rc->rc_startblock + rc->rc_blockcount <= agbno) {
+ 		error = xfs_btree_increment(cur, 0, &have);
+ 		if (error)
+ 			goto out_error;
+-		if (!have)
++		if (!have) {
++			walk->eof_shared = true;
+ 			goto done;
+-		error = xfs_refcount_get_rec(cur, &tmp, &i);
++		}
++		error = xfs_refcount_get_rec(cur, rc, &i);
+ 		if (error)
+ 			goto out_error;
+-		if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
+-			xfs_btree_mark_sick(cur);
+-			error = -EFSCORRUPTED;
++		error = xfs_refcount_check_rec(cur, i);
++		if (error)
+ 			goto out_error;
+-		}
+-		if (tmp.rc_domain != XFS_REFC_DOMAIN_SHARED)
+-			goto done;
++	}
++	if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED) {
++		walk->eof_shared = true;
++		goto done;
+ 	}
+ 
+ 	/* If the extent starts after the range we want, bail out */
+-	if (tmp.rc_startblock >= agbno + aglen)
++	if (rc->rc_startblock >= agbno + aglen)
+ 		goto done;
+ 
+ 	/* We found the start of a shared extent! */
+-	if (tmp.rc_startblock < agbno) {
+-		tmp.rc_blockcount -= (agbno - tmp.rc_startblock);
+-		tmp.rc_startblock = agbno;
+-	}
+-
+-	*fbno = tmp.rc_startblock;
+-	*flen = min(tmp.rc_blockcount, agbno + aglen - *fbno);
+-	if (!find_end_of_shared)
++	*fbno = max(rc->rc_startblock, agbno);
++	*flen = min(rc->rc_blockcount - (*fbno - rc->rc_startblock),
++			agbno + aglen - *fbno);
++	/*
++	 * When the shared region starts inside the queried range, stop at its
++	 * start instead of merging the run: the only caller that finds the end
++	 * (trim_around_shared) discards *flen whenever *fbno > agbno, and
++	 * consuming the run here would force the follow-up query to reposition.
++	 * *flen is then the first record's overlap, not the merged run.
++	 */
++	if (!find_end_of_shared || *fbno > agbno)
+ 		goto done;
+ 
+ 	/* Otherwise, find the end of this shared extent */
+@@ -1716,25 +1757,35 @@ xfs_refcount_find_shared(
+ 		error = xfs_btree_increment(cur, 0, &have);
+ 		if (error)
+ 			goto out_error;
+-		if (!have)
++		if (!have) {
++			walk->eof_shared = true;
+ 			break;
+-		error = xfs_refcount_get_rec(cur, &tmp, &i);
++		}
++		error = xfs_refcount_get_rec(cur, rc, &i);
+ 		if (error)
+ 			goto out_error;
+-		if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
+-			xfs_btree_mark_sick(cur);
+-			error = -EFSCORRUPTED;
++		error = xfs_refcount_check_rec(cur, i);
++		if (error)
+ 			goto out_error;
+-		}
+-		if (tmp.rc_domain != XFS_REFC_DOMAIN_SHARED ||
+-		    tmp.rc_startblock >= agbno + aglen ||
+-		    tmp.rc_startblock != *fbno + *flen)
++		if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED ||
++		    rc->rc_startblock >= agbno + aglen ||
++		    rc->rc_startblock != *fbno + *flen) {
++			if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED)
++				walk->eof_shared = true;
+ 			break;
+-		*flen = min(*flen + tmp.rc_blockcount, agbno + aglen - *fbno);
++		}
++		*flen = min(*flen + rc->rc_blockcount, agbno + aglen - *fbno);
+ 	}
+ 
+ done:
++	if (*flen && *fbno > agbno)
++		walk->consumed_end = *fbno;
++	else if (*flen)
++		walk->consumed_end = *fbno + *flen;
++	else if (walk->consumed_end < agbno)
++		walk->consumed_end = agbno;
+ 	trace_xfs_refcount_find_shared_result(cur, *fbno, *flen);
++	return 0;
+ 
+ out_error:
+ 	if (error)
+@@ -1742,6 +1793,31 @@ xfs_refcount_find_shared(
  	return error;
  }
  
-diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
-index 466415a2fec..da5024fcd4e 100644
---- a/fs/xfs/xfs_reflink.c
-+++ b/fs/xfs/xfs_reflink.c
-@@ -125,14 +125,49 @@
-  * ioend, the better.
-  */
- 
 +/*
-+ * Release the cached cursor and AGF buffer, keeping cache->tp for reuse.
++ * Given an AG extent, find the lowest-numbered run of shared blocks
++ * within that range and return the range in fbno/flen.  If
++ * find_end_of_shared is set, return the longest contiguous extent of
++ * shared blocks; if not, just return the first extent we find.  If no
++ * shared blocks are found, fbno and flen will be set to NULLAGBLOCK
++ * and 0, respectively.
 + */
-+static void
-+xfs_reflink_shared_cache_drop(
-+	struct xfs_reflink_shared_cache *cache,
-+	int			error)
++int
++xfs_refcount_find_shared(
++	struct xfs_btree_cur		*cur,
++	xfs_agblock_t			agbno,
++	xfs_extlen_t			aglen,
++	xfs_agblock_t			*fbno,
++	xfs_extlen_t			*flen,
++	bool				find_end_of_shared)
 +{
-+	if (cache->cur) {
-+		xfs_btree_del_cursor(cache->cur, error);
-+		cache->cur = NULL;
-+	}
-+	if (cache->agf_bp) {
-+		xfs_trans_brelse(cache->tp, cache->agf_bp);
-+		cache->agf_bp = NULL;
-+	}
-+	cache->pag = NULL;
-+	cache->nr_queries = 0;
++	struct xfs_refcount_walk	walk = {
++		.cur			= cur,
++	};
++
++	return xfs_refcount_find_shared_walk(&walk, agbno, aglen, fbno,
++			flen, find_end_of_shared);
 +}
 +
+ /*
+  * Recovering CoW Blocks After a Crash
+  *
+diff --git a/fs/xfs/libxfs/xfs_refcount.h b/fs/xfs/libxfs/xfs_refcount.h
+index f2e299a716a..c17d66bb522 100644
+--- a/fs/xfs/libxfs/xfs_refcount.h
++++ b/fs/xfs/libxfs/xfs_refcount.h
+@@ -6,6 +6,8 @@
+ #ifndef __XFS_REFCOUNT_H__
+ #define __XFS_REFCOUNT_H__
+ 
++#include "xfs_types.h"
++
+ struct xfs_trans;
+ struct xfs_mount;
+ struct xfs_perag;
+@@ -90,6 +92,23 @@ extern int xfs_refcount_find_shared(struct xfs_btree_cur *cur,
+ 		xfs_agblock_t agbno, xfs_extlen_t aglen, xfs_agblock_t *fbno,
+ 		xfs_extlen_t *flen, bool find_end_of_shared);
+ 
 +/*
-+ * Release the cache and cancel its empty transaction once the walk is done.
++ * Cached position for a sequence of shared-extent queries on one refcount
++ * cursor.  A zeroed state makes xfs_refcount_find_shared_walk() behave like a
++ * single one-shot lookup; a caller that walks a range keeps it between calls.
 + */
-+void
-+xfs_reflink_shared_cache_destroy(
-+	struct xfs_reflink_shared_cache *cache,
-+	int			error)
-+{
-+	xfs_reflink_shared_cache_drop(cache, error);
-+	if (cache->tp) {
-+		xfs_trans_cancel(cache->tp);
-+		cache->tp = NULL;
-+	}
-+}
++struct xfs_refcount_walk {
++	struct xfs_btree_cur		*cur;
++	struct xfs_refcount_irec	rc_cur;
++	xfs_agblock_t			consumed_end;
++	bool				positioned;
++	bool				eof_shared;
++};
++
++int xfs_refcount_find_shared_walk(struct xfs_refcount_walk *walk,
++		xfs_agblock_t agbno, xfs_extlen_t aglen, xfs_agblock_t *fbno,
++		xfs_extlen_t *flen, bool find_end_of_shared);
++
+ void xfs_refcount_alloc_cow_extent(struct xfs_trans *tp, bool isrt,
+ 		xfs_fsblock_t fsb, xfs_extlen_t len);
+ void xfs_refcount_free_cow_extent(struct xfs_trans *tp, bool isrt,
+diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
+index da5024fcd4e..4e111a06825 100644
+--- a/fs/xfs/xfs_reflink.c
++++ b/fs/xfs/xfs_reflink.c
+@@ -133,15 +133,16 @@ xfs_reflink_shared_cache_drop(
+ 	struct xfs_reflink_shared_cache *cache,
+ 	int			error)
+ {
+-	if (cache->cur) {
+-		xfs_btree_del_cursor(cache->cur, error);
+-		cache->cur = NULL;
++	if (cache->walk.cur) {
++		xfs_btree_del_cursor(cache->walk.cur, error);
++		cache->walk.cur = NULL;
+ 	}
+ 	if (cache->agf_bp) {
+ 		xfs_trans_brelse(cache->tp, cache->agf_bp);
+ 		cache->agf_bp = NULL;
+ 	}
+ 	cache->pag = NULL;
++	memset(&cache->walk, 0, sizeof(cache->walk));
+ 	cache->nr_queries = 0;
+ }
+ 
+@@ -160,6 +161,13 @@ xfs_reflink_shared_cache_destroy(
+ 	}
+ }
+ 
++/*
++ * Maximum forward distance (in fsblocks) we advance the cached refcount cursor
++ * incrementally before re-descending from the root.  Bounds the per-query scan
++ * so a far forward jump on a scattered layout cannot degenerate to O(N).
++ */
++#define XFS_REFLINK_SHARED_ADVANCE	8
 +
  /*
   * Given a file mapping for the data device, find the lowest-numbered run of
   * shared blocks within that mapping and return it in shared_offset/shared_len.
-  * The offset is relative to the start of irec.
-  *
-- * If find_end_of_shared is true, return the longest contiguous extent of shared
-- * blocks.  If there are no shared extents, shared_offset and shared_len will be
-- * set to 0;
-+ * If find_end_of_shared is true, return the longest contiguous extent of
-+ * shared blocks.  If there are no shared extents, shared_offset and
-+ * shared_len will be set to 0;
-  */
- static int
- xfs_reflink_find_shared(
-@@ -141,7 +176,8 @@ xfs_reflink_find_shared(
- 	const struct xfs_bmbt_irec *irec,
- 	xfs_extlen_t		*shared_offset,
- 	xfs_extlen_t		*shared_len,
--	bool			find_end_of_shared)
-+	bool			find_end_of_shared,
-+	struct xfs_reflink_shared_cache *cache)
- {
- 	struct xfs_buf		*agbp;
- 	struct xfs_perag	*pag;
-@@ -152,15 +188,37 @@ xfs_reflink_find_shared(
- 	pag = xfs_perag_get(mp, XFS_FSB_TO_AGNO(mp, irec->br_startblock));
- 	orig_bno = XFS_FSB_TO_AGBNO(mp, irec->br_startblock);
+@@ -195,13 +203,27 @@ xfs_reflink_find_shared(
+ 			error = xfs_alloc_read_agf(pag, cache->tp, 0, &agbp);
+ 			if (error)
+ 				goto out;
+-			cache->cur = xfs_refcountbt_init_cursor(mp, cache->tp,
+-					agbp, pag);
++			cache->walk.cur = xfs_refcountbt_init_cursor(mp,
++					cache->tp, agbp, pag);
+ 			cache->agf_bp = agbp;
+ 			cache->pag = pag;
+ 		}
  
--	error = xfs_alloc_read_agf(pag, tp, 0, &agbp);
--	if (error)
--		goto out;
-+	if (cache) {
-+		/* Reuse the cached cursor while the extent stays in this AG. */
-+		if (cache->pag != pag) {
-+			xfs_reflink_shared_cache_drop(cache, 0);
-+			error = xfs_alloc_read_agf(pag, cache->tp, 0, &agbp);
-+			if (error)
-+				goto out;
-+			cache->cur = xfs_refcountbt_init_cursor(mp, cache->tp,
-+					agbp, pag);
-+			cache->agf_bp = agbp;
-+			cache->pag = pag;
-+		}
- 
--	cur = xfs_refcountbt_init_cursor(mp, tp, agbp, pag);
--	error = xfs_refcount_find_shared(cur, orig_bno, irec->br_blockcount,
--			&found_bno, shared_len, find_end_of_shared);
--	xfs_btree_del_cursor(cur, error);
--	xfs_trans_brelse(tp, agbp);
-+		error = xfs_refcount_find_shared(cache->cur, orig_bno,
-+				irec->br_blockcount, &found_bno, shared_len,
-+				find_end_of_shared);
-+		if (error)
-+			xfs_reflink_shared_cache_drop(cache, error);
-+		else if (++cache->nr_queries >= XFS_REFLINK_SHARED_BATCH)
-+			xfs_reflink_shared_cache_drop(cache, 0);
-+	} else {
-+		error = xfs_alloc_read_agf(pag, tp, 0, &agbp);
-+		if (error)
-+			goto out;
-+		cur = xfs_refcountbt_init_cursor(mp, tp, agbp, pag);
-+		error = xfs_refcount_find_shared(cur, orig_bno,
-+				irec->br_blockcount, &found_bno,
-+				shared_len, find_end_of_shared);
-+		xfs_btree_del_cursor(cur, error);
-+		xfs_trans_brelse(tp, agbp);
-+	}
- 
- 	if (!error && *shared_len)
- 		*shared_offset = found_bno - orig_bno;
-@@ -226,11 +284,12 @@ xfs_reflink_find_rtshared(
-  * start of the shared extent.  If there are no shared regions that
-  * overlap, just return the original extent.
-  */
--int
--xfs_reflink_trim_around_shared(
-+static int
-+__xfs_reflink_trim_around_shared(
- 	struct xfs_inode	*ip,
- 	struct xfs_bmbt_irec	*irec,
--	bool			*shared)
-+	bool			*shared,
-+	struct xfs_reflink_shared_cache *cache)
- {
- 	struct xfs_mount	*mp = ip->i_mount;
- 	xfs_extlen_t		shared_offset, shared_len;
-@@ -244,12 +303,14 @@ xfs_reflink_trim_around_shared(
- 
- 	trace_xfs_reflink_trim_around_shared(ip, irec);
- 
--	if (XFS_IS_REALTIME_INODE(ip))
-+	if (XFS_IS_REALTIME_INODE(ip)) {
-+		/* The RT refcount walk has no cache: one query per extent. */
- 		error = xfs_reflink_find_rtshared(mp, NULL, irec,
- 				&shared_offset, &shared_len, true);
--	else
-+	} else {
- 		error = xfs_reflink_find_shared(mp, NULL, irec,
--				&shared_offset, &shared_len, true);
-+				&shared_offset, &shared_len, true, cache);
-+	}
- 	if (error)
- 		return error;
- 
-@@ -278,6 +339,25 @@ xfs_reflink_trim_around_shared(
- 	return 0;
- }
- 
-+int
-+xfs_reflink_trim_around_shared(
-+	struct xfs_inode	*ip,
-+	struct xfs_bmbt_irec	*irec,
-+	bool			*shared)
-+{
-+	return __xfs_reflink_trim_around_shared(ip, irec, shared, NULL);
-+}
+-		error = xfs_refcount_find_shared(cache->cur, orig_bno,
++		/*
++		 * Reposition on a backward or far-forward jump; otherwise the
++		 * walk advances from the cached record.  The advance bound
++		 * keeps a scattered layout from degenerating to O(N) steps.
++		 */
++		if (cache->walk.positioned &&
++		    (orig_bno < cache->walk.consumed_end ||
++		     (orig_bno > cache->walk.rc_cur.rc_startblock +
++					cache->walk.rc_cur.rc_blockcount &&
++		      orig_bno - (cache->walk.rc_cur.rc_startblock +
++					cache->walk.rc_cur.rc_blockcount) >
++					XFS_REFLINK_SHARED_ADVANCE)))
++			cache->walk.positioned = false;
 +
-+int
-+xfs_reflink_trim_around_shared_cached(
-+	struct xfs_inode	*ip,
-+	struct xfs_bmbt_irec	*irec,
-+	bool			*shared,
-+	struct xfs_reflink_shared_cache *cache)
-+{
-+	return __xfs_reflink_trim_around_shared(ip, irec, shared, cache);
-+}
-+
- int
- xfs_bmap_trim_cow(
- 	struct xfs_inode	*ip,
-@@ -1803,7 +1883,8 @@ xfs_reflink_inode_has_shared_extents(
- 					&shared_offset, &shared_len, false);
- 		else
- 			error = xfs_reflink_find_shared(mp, tp, &got,
--					&shared_offset, &shared_len, false);
-+					&shared_offset, &shared_len,
-+					false, NULL);
++		error = xfs_refcount_find_shared_walk(&cache->walk, orig_bno,
+ 				irec->br_blockcount, &found_bno, shared_len,
+ 				find_end_of_shared);
  		if (error)
- 			return error;
- 
 diff --git a/fs/xfs/xfs_reflink.h b/fs/xfs/xfs_reflink.h
-index 683c1841e64..0c56db42dc1 100644
+index 0c56db42dc1..93461531bc9 100644
 --- a/fs/xfs/xfs_reflink.h
 +++ b/fs/xfs/xfs_reflink.h
-@@ -25,8 +25,30 @@ xfs_can_free_cowblocks(struct xfs_inode *ip)
- 	return true;
- }
+@@ -6,6 +6,8 @@
+ #ifndef __XFS_REFLINK_H
+ #define __XFS_REFLINK_H 1
  
-+/* Release the cached AGF/cursor after this many extents to bound lock hold. */
-+#define XFS_REFLINK_SHARED_BATCH	128
++#include "xfs_refcount.h"
 +
-+/* Cached refcount btree cursor for repeated shared-extent queries. */
-+struct xfs_reflink_shared_cache {
-+	struct xfs_btree_cur	*cur;		/* cached cursor */
-+	/*
-+	 * AGF buffer and AG.  agf_bp is the reference this cache owns (the
-+	 * cursor only points at it); pag is borrowed from the cursor, which
-+	 * holds the group reference, so it needs no reference of its own.
-+	 */
-+	struct xfs_buf		*agf_bp;
-+	struct xfs_perag	*pag;
-+	struct xfs_trans	*tp;		/* empty trans, caller-owned */
-+	unsigned int		nr_queries;	/* queries since last release */
-+};
-+
-+void xfs_reflink_shared_cache_destroy(struct xfs_reflink_shared_cache *cache,
-+		int error);
- int xfs_reflink_trim_around_shared(struct xfs_inode *ip,
- 		struct xfs_bmbt_irec *irec, bool *shared);
-+int xfs_reflink_trim_around_shared_cached(struct xfs_inode *ip,
-+		struct xfs_bmbt_irec *irec, bool *shared,
-+		struct xfs_reflink_shared_cache *cache);
- int xfs_bmap_trim_cow(struct xfs_inode *ip, struct xfs_bmbt_irec *imap,
- 		bool *shared);
+ /*
+  * Check whether it is safe to free COW fork blocks from an inode. It is unsafe
+  * to do so when an inode has dirty cache or I/O in-flight, even if no shared
+@@ -30,7 +32,7 @@ xfs_can_free_cowblocks(struct xfs_inode *ip)
  
+ /* Cached refcount btree cursor for repeated shared-extent queries. */
+ struct xfs_reflink_shared_cache {
+-	struct xfs_btree_cur	*cur;		/* cached cursor */
++	struct xfs_refcount_walk walk;	/* libxfs walk position */
+ 	/*
+ 	 * AGF buffer and AG.  agf_bp is the reference this cache owns (the
+ 	 * cursor only points at it); pag is borrowed from the cursor, which
 -- 
 2.34.1
 
