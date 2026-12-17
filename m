@@ -1,79 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797485336;
-	b=R75Ueld4xcrEpPYEfHCkYh8XH21ZtZi73nyv67O8R0s1NnxarLA5oBcsaqksS5HHJMRp
-	 FUxdgi+xAHGnwWeLVZlJ6019V36Ss/Iwd8HE7UHH1Ze7m0xU3vy504e2ja8egrD/dDVQI
-	 m9xhooc4kJYvVhFeicfQM9xj+e142QRUXchDhponrC0XNHsiywj84A1nEvgyKp3D0Bn9i
-	 VSRqDUZIwb2G72+8qmzG2Xk2uWRCI5zlMENi+Zz31XNwYLbcXfO44yotZw14Rfcb4bi2g
-	 +RBrYS4QwOp6q4xdy4CL0jsVsGMmOR+Cd2Z42XDKtehAFWDljBF6YdM6aC9xWObjsYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485336;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ckZg9baK4ZQvWfeI2JlxtE0wIANLf3P4i6jV81hoeNs=;
-	b=Va1FtcIZlcK4XNYIQolZ0EcRpfa82ISRPtdcus3XcAwLzIU82dAf5re1PJocF1qZUuMu
-	 3j4o7tG1zMmwuNFO3Zj5sq0RCDcl6KZg/cHYAm3mZTwvlaM4+njkgOEe5bFmHGhKassVD
-	 IwkuND1vDJJUBwSxj/MIA8axAoMRzVGQ4oP+Pl0fSTM9mc3oja2QLNL/lXwXm6n3xrer1
-	 4DlzDUeD379k4pBkYirpOw1pSEgwuMMbJuRPEz2+SZ8n9iW1FUcNluzdYNJ3p0IUb3ZUX
-	 sIeBBWVCudoH/tRz6bMmdRiBjWk+FzA5/YCkM1Lb3vlVsv92celVYba2b1uin2mHAkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8yvjM01;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AA6606A337;
-	Thu, 17 Dec 2026 05:28:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8yvjM01
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797485336;
-	b=dXEyTUI2wewrZfjX9Q9kUCIAkeQSh35pUYHkIuMxbH4QOZIX7rPN9LloLMFyI2MN/+3F
-	 A2j4/L+NRWYC9n8tFqqYDw1k+lyUtk1wf3V6/DseshMyeHM4SG737xIHX1wpD+xfdgLDK
-	 QHmZjM5qc8DIKQiynT6Fkyc8TjIdlA2YyaEEWxgjpMtatKcZd6ccdiq/ua1HlSMhc08oF
-	 Jqk7OPBkfw32cpQHleCkPe1V1JRidwVo3Tyh7g7IXwWCDNpdBx8jC6kIxDBHdg95FH1zW
-	 tMTyGvxpoDo4vgsUarhWTICRM0t+csxx49pkW1xmhyc0GECKH4uIycHnm+joeCKFBaA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797485336;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ckZg9baK4ZQvWfeI2JlxtE0wIANLf3P4i6jV81hoeNs=;
-	b=sG7dWsycrKvghvPHvGJSKZ4Rwy3a53x6Cw1JkFrUeZMGp0tggFY6uCJbjAF27GyNxd3/
-	 xzyiUT7yy4ALnI6bdn+o7OlQqJPSSlE07+s7tnoiuvUSTeavLyHPeTEtNOSMhbpQkMX+T
-	 on1AWy1T/iJSSnUx17+hbPB3bL51et6Ij1dbxxyc8DNF3gSLAKySoAd5YlMmWz/Zw7jPy
-	 Q85Y8AEmS0ELqXy9C8nVI4zQvwe6qegzSlNB9LtVOOnId7aW+YGpoFnUX1cx+zxH7un3e
-	 9f2HYvjJoeYedul8h8c7ERxNNNLWPbYuH/Ar2EuwhOZWT6WEemid13hl5McJfbp4iwQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797485358;
+	b=yVP1nHhd3xN/l4gFsHvvVlehJZ3vav/7l+rebC0Smyh/3fe2AtoUx8oM5w7doox4fyTj
+	 aXiJyx6i2AHXR8ydK4fQ8/X6MIRMV35LkRG25OK5jHkCjVxkLIKEALVLZk5q/nK7splXf
+	 Z/KRHoJ3oRVXtkKLAeOmxeu36qo+be0D5BjBQbgRagzhKnP2/3xGdv60ej5KAJrZd10Ax
+	 P5p4wh5/L73jNsa7ju+hHn55YJzJDs5gecLInvXQycCQimn+voaNfSXRiCF8po3hMAS0b
+	 qtO4WG8QA0BgQx4iCSjlcolfLhrw2NcmLHgB0poz+oxDvRbDtU57SnlN3b7jQz384Gg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485358;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info;
+	bh=Af9dd6p8BZSwX4j8BosIJrp0OxDgzLZ/Dq+sDixq/jU=;
+	b=0BAIKgoyHl+693xHwJA1gzkV79wafB7kd+oDu1c4vDoZYKMsiZ8/YRB+Oc57KvZuRiIl
+	 zyNQaT0YCwFE1A0Z413Xy6WfL/Fx5IOUVoBMtulWCT0qJqpunrQUulYYayQdv/YIyg8R+
+	 l5i8cUAwj9P0HcCycOz7bW4N6YHGIP+J7Z0hwPYYTKJb/u6A/KI427rOFtaLATz3g1NFL
+	 ZIoFqg0VYQJKwSoOizemncJOzxyqmYvlCOuZayqm3uFjsF/L8vZNeZON4ir/yVuhuTu2T
+	 LQVRE3ymsH41af4RGej+WIv+GAOAInv82Yc5uFKfyX0tWGV5Ill1Gk6VKlblauhnkOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Q1Gb5Ovx;
+	arc=none smtp.remote-ip=91.207.212.86
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F7131F01565;
-	Thu, 17 Dec 2026 05:28:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797485336;
-	bh=ckZg9baK4ZQvWfeI2JlxtE0wIANLf3P4i6jV81hoeNs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=M8yvjM01dugZwCcZGh0ioqsrMZlMwtixGFFzHKZTOGj5qrtGoSdLFN6fEd/62rZOR
-	 rdBBTiATHg21qm0lKwXWtyLcNEYg//8zKTMukhO50kddSZZv2bpK7Z4bNsW671pLEK
-	 V/UtaNK7O/xAabj1TDjLcd/BlInESAeVT6x++obHRQGzDDZmzdcbCJqFVR7vj7qaI9
-	 rZEXYhRt++Cy4WV/reRL5O6h+LaXTvD2D2NYBBhb849JIRiBHnEZk+PhvSvv506y98
-	 tTZG3tZ+F+D6Clu8qOLSsk4IFt1Zz3f+DSaK4A5UfYZ9BYySG+lW+YY7arYc5K+B/a
-	 fMAJ9wyXMQcKw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E189854A99;
-	Thu, 17 Dec 2026 05:28:54 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 17 Dec 2026 06:28:38 +0100
-Subject: [PATCH 2/3] libceph: don't pass on an OSD reply result that can't
- be right
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53914606A327;
+	Thu, 17 Dec 2026 05:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53914606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Q1Gb5Ovx
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BH5ECdP962246;
+	Thu, 17 Dec 2026 05:28:50 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=Af9dd6p8BZSwX4j8BosIJrp
+	0OxDgzLZ/Dq+sDixq/jU=; b=Q1Gb5OvxkrVKYm0ileFyIg9sbyluoXSCBHP/bP0
+	4eGMs1xEP/PJc/OKsGcS1iHMg7a/YHXwbrlIwufS7opzx1aSG40hmGUXGD6/dpNS
+	ZqGBPVwUIEa3UOC63D7cyD6unuh3lNoC3QpN+DbbUvZSBU4jCEXQy//gnMnfc55u
+	8zWwGZyQ6xpCE8DAv+KRpWOmjoCspZ5Zm84cFjeb6yYmIfoWuiHWxnZYLzWhiMqA
+	sCtFITJ5c6HfB4pU5dpjD+QiDyUPKQ7VpxbCJymMhIaf4n1ZZ2AS6D0QnvspmOb1
+	Qifu3ZWxp3McSNne2cBdw/EyEQIovpk9UJ6GCL7hqI0w98w==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jgwdwkx48-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Thu, 17 Dec 2026 05:28:50 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 05:28:48 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Subject: [PATCH v7 0/6] drm/imagination: Commonize firmware segment loading
+Date: Thu, 17 Dec 2026 07:28:31 +0200
+Message-ID: <20261217-b4-commonize-fw-segment-loading-v7-0-c114f4b61724@imgtec.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,116 +70,131 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-ceph-osd-read-result-v1-2-7267069bd580@clyso.com>
-References: <20261217-ceph-osd-read-result-v1-0-7267069bd580@clyso.com>
-In-Reply-To: <20261217-ceph-osd-read-result-v1-0-7267069bd580@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797485332; l=3704;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=KBi24CrfrV1F/HFvU3qMyKO8zW4Z6udMd1w5Il8hkFk=;
- b=ZiCKsjUab1yQt3B9G+ZlCENn2vsSQFEDvgXX7BEswc8/Novbu3dpJi5I0vzRa65byipAzP1uK
- lDf9gGY/oczDEcyYVvxUEGPpNmOCJjy8e3GPcqob8mC8oT9+6xBglQ7
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAP9yI2sC/43Pz26EIBAG8FfZcC4N4AzqnvoeTQ+Ag0tTtRFr/
+ 2x8947bQ2082AvkS4bfx1xFpjFRFufTVYw0p5yGnkN5dxLh4vqWZGo4C6OM1dqg9CDD0HVDn75
+ IxneZqe2on+TL4JrUt1JXVVOVMSKFUrDyOlJMH7eGx6efnN/8M4VpZdeJS8rTMH7evjDrde7/b
+ bOWStraYhkdGheKh9S1E4V7fiXWutn8gnwcg4ZBwNigxiIoUDuw2IJwDBYMVuABCozeFrADYQu
+ WxyAwiBCNB9Ka7x2IW7A+BpFB75w2XgE1Zr+y3YBaHYOWQRWdqZH39TH8AZdl+QaSvAw/dgIAA
+ A==
+X-Change-ID: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Paul Walmsley <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>,
+        Kees Cook <kees@kernel.org>,
+        "Gustavo A. R. Silva"
+	<gustavoars@kernel.org>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+        <linux-hardening@vger.kernel.org>,
+        Alexandru Dadu
+	<alexandru.dadu@imgtec.com>,
+        Matt Coster <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797485328; l=3165;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=hl/6ZDC20fFvUw2TybdjR5kXRAaKsRnqpsg8D8Oo3ME=;
+ b=iB8jYL/xn3rYOSu9kowZ9Dk+SycTP+Rye+sfEo7mGULhmSgK1lbY2GbtE+M9PWePOmrTPq6Me
+ DTSn7tu1KrCBpaoQvWIdcADPkMLFym3ctiychpdemUFjv6nubqScT5J
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Authority-Analysis: v=2.4 cv=W6+txhWk c=1 sm=1 tr=0 ts=6b237312 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=dbpyXHk-C4kwGCoxY4oA:9 a=QEXdDO2ut3YA:10
+ a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-ORIG-GUID: fJ8jcf7JSgaSgCaoZsI-vsT9TQhTu_pu
+X-Proofpoint-GUID: fJ8jcf7JSgaSgCaoZsI-vsT9TQhTu_pu
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyMSBTYWx0ZWRfX+/38RyoYVqDv
+ xxkTYS7ANiCSI6JGWqD7wM3aWZqILx7Y6QTdlc5hqlb18YWGdUjz6WlYyG0yo/HD7cUqJoGfLi/
+ 7eko9Aa5SxT9g+hniIcjewuv8Ks50NXlAlBwg2WphlIlTagXLKtoVMSii96W7DuLdpyIgEtNj59
+ ZTMVh8e7RkmrQN9f2iV26njbxdKXLw5CcLFDSq6YwxM2uD7yVeLhhgnHG5U+saGbNsEdHlIqbRZ
+ ENjwVq42b3RI8cQ451Ngk8vdfK6IzESNLSPtVEHNUgDGfWFbGPYyegeQp6eSl6nU43/PvbAH34K
+ BzRth9K3fTSCfFATpzz+Guv6hjBri42iauH/VBDHqL8UCFKmvlAJNGCOIH7MDdI+PNbvw5JD0rh
+ IVPJ9/uf6FkizmHro87uPeLMXJdMUR19XUWMxNyzCpdQ//6utMkYrmzczXtqZUihMqyKTohUSDP
+ xTgKNWB2Vs/BWfAu5Rg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyMSBTYWx0ZWRfX/T0dcFcswaFO
+ KH5NBePJRNVF/qTp4JN0gwGWUQtABYW8LYaHzPn3cDZA3vsYLKPPOW8ObzfjpyesNeaFZa0xgT+
+ oulZ/DG+rAD/g7HvFla0Bjyttl0tRlE=
 
-From: Xiubo Li <xiubo.li@clyso.com>
+- Clean up and refactor the PowerVR firmware-loading path.
+- Remove duplications in segment-loading logic and removes the firmware 
+  blob after processing.
+- Save firmware metadata at runtime in a kernel-internal format.
+- Fix the sizes of firmware header fields.
+- Remove duplicate GPU-address helper function.
+- Implement a direct lookup when configureing the segment MMU.
 
-handle_reply() passes a negative OSD result on as it is, and some
-values no OSD sends trip assertions or reach the VFS:
-
- - -EIOCBQUEUED BUGs in new_sync_read(), and other kernel-internal
-   codes reach userspace;
- - -EOLDSNAPC for an AIO read trips BUG_ON(!aio_req->write);
- - a value below -MAX_ERRNO makes read(2) return neither a count nor
-   an error;
- - -EAGAIN for a request not sent to a replica trips a WARN_ON.
-
-Fail the request with -EIO for -ERESTARTSYS and below, and for
--EOLDSNAPC without CEPH_OSD_FLAG_ORDERSNAP, which the client never
-sets.  Keep resending on -EAGAIN, but warn instead of the WARN_ON.
-
-Tested on a KASAN 7.4-rc2 kernel with a test-only hook that overrides
-the result of an OSD reply:
-
-  read, forced result      without this patch          with it
-  O_DIRECT read(),         kernel BUG at               -EIO
-   -EIOCBQUEUED            fs/read_write.c:494
-  O_DIRECT readv, -5000    Python: "[Errno 0] Error"   -EIO
-  AIO read, -EOLDSNAPC     kernel BUG at               -EIO
-                           fs/ceph/file.c:1387
-  O_DIRECT readv, -EAGAIN  WARNING, then 4096          4096, no WARNING
-
-Fixes: 5be0389dac66 ("ceph: re-send AIO write request when getting -EOLDSNAP error")
-Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
 ---
- net/ceph/osd_client.c | 27 ++++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+Changes in v7:
+- Remove the partial implementation around pvr_exp_fw_support.
+- Link to v6: https://patch.msgid.link/20261210-b4-commonize-fw-segment-loading-v6-0-0fa295634bfc@imgtec.com
 
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 4f058e6c63b3..6ee58c30bcdc 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -3858,6 +3858,28 @@ static int decode_MOSDOpReply(const struct ceph_msg *msg, struct MOSDOpReply *m)
- 
- static u64 sparse_data_requested(struct ceph_osd_request *req);
- 
-+/*
-+ * The result of an OSD reply ends up in r_result, which the callers act
-+ * on and pass up, to the VFS too.  Fail a request with -EIO instead of
-+ * passing on a result no OSD sends for it: a kernel-internal error code
-+ * (-ERESTARTSYS and below, which also covers anything below -MAX_ERRNO:
-+ * the client sends no op that reports an offset that way), or
-+ * -EOLDSNAPC for a request that didn't set CEPH_OSD_FLAG_ORDERSNAP.
-+ */
-+static int check_reply_result(struct ceph_osd *osd,
-+			      struct ceph_osd_request *req, int result)
-+{
-+	if (result >= 0)
-+		return result;
-+	if (result > -ERESTARTSYS &&
-+	    (result != -EOLDSNAPC || (req->r_flags & CEPH_OSD_FLAG_ORDERSNAP)))
-+		return result;
-+
-+	pr_warn_ratelimited("osd%d tid %llu unexpected result %d\n",
-+			    osd->o_osd, req->r_tid, result);
-+	return -EIO;
-+}
-+
- /*
-  * Handle MOSDOpReply.  Set ->r_result and call the callback if it is
-  * specified.
-@@ -3897,6 +3919,7 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
- 		ceph_msg_dump(msg);
- 		goto fail_request;
- 	}
-+	m.result = check_reply_result(osd, req, m.result);
- 	dout("%s req %p tid %llu flags 0x%llx pgid %llu.%x epoch %u attempt %d v %u'%llu uv %llu\n",
- 	     __func__, req, req->r_tid, m.flags, m.pgid.pool, m.pgid.seed,
- 	     m.epoch, m.retry_attempt, le32_to_cpu(m.replay_version.epoch),
-@@ -3944,7 +3967,9 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
- 		 */
- 		req->r_t.pgid.pool = 0;
- 		req->r_t.pgid.seed = 0;
--		WARN_ON(!req->r_t.used_replica);
-+		if (!req->r_t.used_replica)
-+			pr_warn_ratelimited("osd%d tid %llu EAGAIN for a request that wasn't sent to a replica\n",
-+					    osd->o_osd, req->r_tid);
- 		req->r_flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
- 				  CEPH_OSD_FLAG_LOCALIZE_READS);
- 		req->r_tid = 0;
+Changes in v6:
+- Rebase on a more recent drm-misc-next.
+- Link to v5: https://patch.msgid.link/20261209-b4-commonize-fw-segment-loading-v5-0-baa12b04ed20@imgtec.com
 
--- 
-2.53.0
+Changes in v5:
+- Use an already existing function to decode firmware bvnc instead of PVR_GPU_ID_ macros.
+- Fix stray closing parenthesis in some pvr_fw_info.c drm_err() messages.
+- Make pvr_fw_segment_descs static and move the struct pvr_fw_segment_desc definition in the .c file.
 
+- Link to v4: https://patch.msgid.link/20261207-b4-commonize-fw-segment-loading-v4-0-54f2b4e114f2@imgtec.com
+
+Changes in v4:
+- Remove ID field from pvr_fw_segment until it's actually needed.
+- Restore the original order of the function calls in pvr_remove().
+- Link to v3: https://patch.msgid.link/20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com
+
+Changes in v3:
+- Unplug the DRM device before freeing firmware metadata (issue pointed by Sashiko).
+- Link to v2: https://patch.msgid.link/20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com
+
+Changes in v2:
+- Added small updates to target some Sashiko remarks.
+- Link to v1: https://patch.msgid.link/20261125-b4-commonize-fw-segment-loading-v1-0-69657fa52ac3@imgtec.com
+
+---
+Alessio Belle (1):
+      drm/imagination: Avoid loop in configure_seg_mmu()
+
+Alexandru Dadu (2):
+      drm/imagination: Fix size of FW header members
+      drm/imagination: Save metadata from firmware
+
+Matt Coster (3):
+      drm/imagination: Remove get_fw_obj_gpu_addr()
+      drm/imagination: Release firmware after init
+      drm/imagination: Generalize FW segment loading
+
+ drivers/gpu/drm/imagination/Makefile       |   1 +
+ drivers/gpu/drm/imagination/pvr_device.c   |  64 ++--
+ drivers/gpu/drm/imagination/pvr_device.h   |  15 -
+ drivers/gpu/drm/imagination/pvr_fw.c       | 542 +++++++++--------------------
+ drivers/gpu/drm/imagination/pvr_fw.h       | 182 ++++++----
+ drivers/gpu/drm/imagination/pvr_fw_info.c  | 347 ++++++++++++++++++
+ drivers/gpu/drm/imagination/pvr_fw_info.h  |  16 +-
+ drivers/gpu/drm/imagination/pvr_fw_meta.c  | 117 +++----
+ drivers/gpu/drm/imagination/pvr_fw_mips.c  |  50 +--
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c |  44 ++-
+ drivers/gpu/drm/imagination/pvr_fw_util.c  |  17 +-
+ 11 files changed, 763 insertions(+), 632 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
+
+Best regards,
+--  
+Alexandru Dadu <alexandru.dadu@imgtec.com>
 
