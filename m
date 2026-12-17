@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515032;
-	b=D6a6/2ZExX/nyd4YwkrNSqsjXXqck6HR1jCo59eRlHOC0I/SO7bK5DbVy3NXZBi6K3hb
-	 xYKUyvf9s+3E7xPnsprZ+xG8lTMv0NihsLD9cSXo8B9Ae+Vr2JLk0erDezwNXvVyPeYlc
-	 nph3IMXQ5r4hZyAqxX1dOLWjqX5FBkbVDlJjmD1bQkWSdXo2S43nFk6Ay6Pp0f4Rem+ry
-	 9V843EDSXvv4ZuT1Q9ZpdCpPauCJCwgUlL5kR74ydTpCwxfmfQQccqwk6zcOIqlUXJiEC
-	 NhzIyxpG6MIjBibGkoiTtVvYxX29/21HTAbmrGvsuGZg7xCLOPPFx5vYW1lCTHbbnAQ==
+	t=1797515057;
+	b=OmXGwUaPD1dp/2z22HhaRyNTg8znUmXLY/f7GscYFP7pbaiqmCrGFmvxqrn7yytnz5u5
+	 hSl3e7Otg76xv34kUZSXH4p9S+7dkiA5TvjnH3cAfNN0wCc1ANx272iy45RycPXnF3Msv
+	 QRnektng+e0gk17XlVRFQ4GAKwqILKOHiM9Go5w2cp5j2STX7UhAjJhHtT+qkI66coTEy
+	 5x2wkxLHgf1NiuyfGLXME/FVeewnvGD1VtAeRHVBwFBm3DJJ6oaQCeVhXcqL05RbSW2qQ
+	 SmAFrlEu+YL9v9N3TAFyxRrDtucK+IPC5+YYvEglAan16tX1GEMUNJa1MqGKTksb7Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515032;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VTrv1rf7cYvPiYHxeMOBWsc0BfSv5yrNBV/KBFu3F90=;
-	b=tesl2gRyji6I1hwnAzwwtNVqoqx0Q7TiqffCN01AtuBUOAlMpTfKg83DojEOutt5NM7O
-	 vv7+ULTnBkvkHaKKnBwzRPLSZc23rCZSvqn8qDWNRStwJcxJMoecEv9W/VUGeEXHHFnJQ
-	 asIS3OFOqojmQ0oDX1Ay/3tCyfoZzBQ80CwSSw6nubpwROImmDzMstyY+zfbpgpzrvrse
-	 b55WPN6Qx6KzqUzGjexlGEIQ/d4Qj3D84aLRVEqSOmlq4okKEDgGyoHFXjWld+VvugFNB
-	 JuLwuMvQlbu1QzGLItZPcpc7OtUzBu6YVxyFDjI9O4WaohvAfzPGew82f4vXcL2MFOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515057;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jtN2Az5F1bZ8MFiT7ooPVFCtfYFL7iWKuOE9C0a9V5s=;
+	b=wHtXeBvmDPc1rVfaAjWwSyJo7aNNMM9mFhLSL904khpdRLgjFpmuLCoUdkjq694/l+nz
+	 0iaChvv4I90Q8DNqBc+WGo204GCAOeb3xhXj/bHjGpoI0wE0LzjaDKbIdx/shsxO3oJIS
+	 kJoVEDH0fcAjJPcOICoG7itYemuM7JeHEtCD+qz2L7uWw5f2V51E3JuySDbvmQgI1ZABE
+	 RHWTAxZEykoOtu6XR0VolyAKbuFB2CkloNPoP9SSznIp63REN/+O5X9prVn4PqIrkXP/I
+	 yjpqXJIUBa3ZTR3ue2tZ+/I/s6ww+sEbMCtYQMvdngL7QjwbAWCGZMZJ3Lg/uW8kYnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=BuC4gmbS;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+DBTRs1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A162606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:43:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A162606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70ED7606A31D;
+	Thu, 17 Dec 2026 13:44:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=BuC4gmbS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=VTrv1rf7cYvPiYHxeMOBWsc0BfSv5yrNBV/KBFu3F90=;
-  b=BuC4gmbSqxoWAP+m4ORRdXBstJPw62nGEq/RqlSPEBRAE5Ch0aHrxHbo
-   0iY6NaBzZ1Ib6oRhHkMqtqZX/6XV7+yK9UAeYw3OAbeXOkbmQls3XjVP4
-   j3H7UAFCgTw4UaD8ClieUsgOFaO1Zg+QxhjA2IIMjDaFDbot4jea1iuGx
-   g=;
-X-CSE-ConnectionGUID: 3YEdMCtlQUiVU9BhSgoMRw==
-X-CSE-MsgGUID: TAZZauhuS5WPrS5OETeSdw==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,107,1794870000"; 
-   d="scan'208";a="311020430"
-Received: from dt-aponte.paris.inria.fr (HELO [128.93.67.66]) ([128.93.67.66])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:43:42 +0100
-Message-ID: <ec5386fc-11c5-406d-9669-7e38b80695db@inria.fr>
-Date: Thu, 17 Dec 2026 14:43:42 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+DBTRs1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3BD31F00936;
+	Thu, 17 Dec 2026 13:44:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515057;
+	bh=jtN2Az5F1bZ8MFiT7ooPVFCtfYFL7iWKuOE9C0a9V5s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G+DBTRs1VYFlFuoaqOS7p5NLCtZErTJz8KIl4alEDQ6oZgr0SIgoxJ56CayEA/6+i
+	 xgTOCkxjhw9ayzDFc2xwWKndx9Fx6biHX2R78FjrgDZaUHQJMF3gkiE+L4BrTYd225
+	 d9zNvmdLt8eJ1qNJEvBBshnGLpPUEjkzMfTysSfXLRf9gS64JXrzbctUJaPGagySMo
+	 eCVbZ+yRBUV0dZ21FZ/Msfz72jtcC181V/CFxb89nMnP/wR9oQDj/04uz0tJbMqIJ7
+	 ePjNltakNMwidK5Wfz8Elq20dJLpWoM6+7snydoYc04hQzDFXi/wigjJ02XHWLbVHO
+	 DmgXvrQsx5CnQ==
+Date: Thu, 17 Dec 2026 15:44:08 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Mukesh Pilaniya <mpilaniy@redhat.com>, Jonathan Corbet <corbet@lwn.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	kexec@lists.infradead.org, kernel-team@meta.com
+Subject: Re: [PATCH] mm/memtest: don't overwrite KHO preserved memory
+Message-ID: <ayPnKKOKxFps9886@kernel.org>
+References: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
+ <17071821-3202-4010-9e69-11786b35192e@redhat.com>
+ <axmSHD658nhKrC8r@chrisdown.name>
+ <6ec93cc3-c6a0-42b1-9e01-23526ee7e13a@redhat.com>
+ <axxK87BxpolmhEgv@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,104 +66,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] sched/deadline: Use rd->online for DL affinity checks
-To: Juri Lelli <juri.lelli@redhat.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org
-References: <20261207144504.294612-1-keisuke.nishimura@inria.fr>
- <ayPi7bjXf-i_P5g1@jlelli-thinkpadt14gen4.remote.csb>
-Content-Language: en-US
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-In-Reply-To: <ayPi7bjXf-i_P5g1@jlelli-thinkpadt14gen4.remote.csb>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axxK87BxpolmhEgv@chrisdown.name>
 
-Hello Juri and Mathieu,
+On Fri, Dec 11, 2026 at 02:11:47PM -0500, Chris Down wrote:
+> Hi Mukesh,
+> 
+> Mukesh Pilaniya writes:
+> >I hadn't checked your other patch at the time. Feel free to use
+> >Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+> 
+> Thanks for the review!
+> 
+> We may also want to hold to see what people think about my other patch [0].
+> It makes for_each_free_mem_range() only walk memory that memblock itself
+> can allocate, so it fixes this for everything that uses the walk rather
+> than only for memtest, and then memtest.c doesn't need to know about KHO at
+> all.
+> 
+> If we go that way then this patch isn't needed, so I think it should wait
+> until Mike has said which way to go.
+>
+> The two do behave differently for users, but not in a way that matters too
+> much: with this patch memtest= is skipped on a KHO boot and with the other
+> it still runs, but it only tests the KHO bootmem.
 
-Thanks for the review. Your points (and Sashiko's findings) make sense to me, 
-and I am happy to have the fix included in Mathieu's series.
+I don't think it makes sense to memtest KHO bootmem, but OTOH a KHO
+condition in early_memtest goes against David's preferences.
 
-Is there anything I should do on my side?
+I like the idea to have a free memory iterator that walks the same regions
+as memblock uses for allocation, but I wasn't happy with the proposed
+implementation [1].
 
-Thanks,
-Keisuke
+Let's revisit it next year :)
 
-On 12/17/26 14:26, Juri Lelli wrote:
-> Hello,
-> 
-> On 07/12/26 15:45, Keisuke Nishimura wrote:
->> When creating a new DL task, its affinity needs to cover all the CPUs
->> in the root_domain. If a CPU goes offline and the CPU is moved to
->> def_root_domain, a new DL task cannot be created on the def_root_domain
->> (e.g., in an isolated cpuset partition); the span of def_root_domain
->> includes the offline CPU, but the CPU cannot be in the affinity of a
->> task in the partition.
->>
->> Check the online CPUs, instead of the span of a root domain. The same
->> applies to the affinity check of an existing DL task.
-> 
-> The direction makes sense to me: DEADLINE bandwidth of a root domain is
-> computed over its active CPUs (dl_bw_cpus()/__dl_bw_capacity() use
-> rd->span & cpu_active_mask), so the affinity check should look at the
-> same set. Please say that in the changelog, and make the scenario
-> precise: the task runs on an isolated CPU (isolated partition or
-> isolcpus=), so its rq is in def_root_domain, and some other CPU is
-> offline and parked there. This does not fix the two isolated partitions
-> case discussed in [1], please say so explicitly.
-> 
-> Sashiko reported two problems with using rd->online [2], and both hold
-> when checked against the code:
-> 
-> - A sleeping DEADLINE task keeps task_cpu() on a CPU that went offline,
->    so task_rq(p)->rd is def_root_domain, and with no isolated CPUs its
->    online mask is empty. The subset test then passes for any mask in
->    dl_task_check_affinity(), e.g. pinning the task to one CPU of its
->    real root domain. Worse, set_cpus_allowed_dl() then sees
->    dl_task_needs_bw_move() true (def_root_domain span only has the
->    offline CPU) and subtracts the task bandwidth from def_root_domain,
->    where it was never added, so total_bw wraps. Today the old check
->    returns -EBUSY there (wrongly, but harmlessly).
-> 
-> - rd->online lags cpu_active_mask when an isolated CPU comes back:
->    set_cpu_active() runs first, the rebuild does not reattach it to
->    def_root_domain, and set_rq_online() only happens at the end of
->    sched_cpu_activate(). In that window dl_bw_cpus() already counts the
->    CPU while the affinity check ignores it.
-> 
-> Comparing against rd->span & cpu_active_mask, i.e. the CPUs the
-> bandwidth is accounted over, closes the second one. The first comes
-> from testing the wrong root domain for such a task, see below.
-> 
-> Mathieu (Cc-ed), patch 16/58 of your v16 [3] changes the same two checks
-> to test the root domain from dl_task_admit_cpu(), which handles the
-> sleeping-on-an-offline-CPU case properly, and 21/58 stops the bandwidth
-> move in set_cpus_allowed_dl() from that path. It still tests rd->span,
-> so Keisuke's isolated case remains there. Since the two changes touch
-> the same lines and only make full sense together, would you be OK with
-> carrying this fix in your series, as you did with Andrea's affinity
-> check fix in the first set, on top of 16, testing
-> span & cpu_active_mask there (the empty set case then goes away)?
-> Keisuke, would that work for you, keeping your authorship?
-> 
-> ...
-> 
->> @@ -646,7 +646,7 @@ int __sched_setscheduler(struct task_struct *p,
->>   			 * the entire root_domain to become SCHED_DEADLINE. We
-> 
-> Please also update this comment, and the one in dl_task_check_affinity(),
-> to say active CPUs of the root domain.
-> 
-> Thanks,
-> Juri
-> 
-> 1 - https://lore.kernel.org/all/20261207144347.294504-1-keisuke.nishimura@inria.fr/
-> 2 - https://sashiko.dev/#/patchset/20261207144504.294612-1-keisuke.nishimura@inria.fr
-> 3 - https://lore.kernel.org/all/8c0f8b55fd9179bbb927cf019eb91850df9bc5fc.1797258820.git.mathieu.desnoyers@efficios.com/
-> 
+And I think there are other related issues that we need to solve so that we
+won't be piling fixes on fixes on fixes.
 
+- cma_declare_contiguous_multi() is quite a hack and we need to deal with
+  it so that we could abstract hugetlb_cma allocations similarly to how
+  Pratyush abstracted "normal" hugetlb.
+
+- It's not entirely clear what calc_nr_kernel_pages() should count. The
+  only user of the counters it sets is alloc_large_system_hash() that's
+  supposed to scale the large hashes according to system capacity. But that
+  capacity does not take into account things like hugetlb or ZONE_MOVABLE
+  that could significantly reduce the amount of memory available to the
+  kernel. I'm looking into cleanups in that area and will post something
+  after the merge window. This might eliminate memblock scan from
+  calc_nr_kernel_pages() or whatever it becomes.
+
+[1] https://lore.kernel.org/all/ax6gvorystz9ohV6@kernel.org/
+ 
+> Thanks!
+> 
+> Chris
+> 
+> [0]: https://lore.kernel.org/r/21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name
+
+-- 
+Sincerely yours,
+Mike.
