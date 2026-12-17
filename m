@@ -1,99 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797524696;
-	b=tdRUgKKQWuZ0JcqucJRD9+7nrzbEOEKU4SHuuG7OxRxFgZBYDovQu7wuWL01sAGlG3ut
-	 H5yVKMoQFX5X86ke5gRNUdCvE8ALi1m0O8UZxL3mO3IutzgQfwrPk3iEvmyJnRzQHvz5U
-	 VpIGVItkr8SwIoisVz4ws5tgIWIOTanhFpBp+ubZ9hspcxupavoixs8rjauY/+kpTEnZR
-	 kjX9wXReVEpEYsgvak9BbCZJcoLad/6rLP5M6d9s632wLKkzPXyzePMVouyRHQbSjTToh
-	 zNxcNsCyMNNdh40ROCnVjzGZSd+RW4GJ0Nm6Qc3C61aIgWkJ3CsbxJX5ha1AvM/fXsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524696;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=V0BdSgL9Us/XplUs3zBtIH/kwBbEKfXnAD5qmymR3Yg=;
-	b=Jof2YegQqG97l8l2EjzvUy0s8JbkDkqAXVMbIH9A69BQWdB8eVfOn1m+nWm7yywJ0DbZ
-	 8k0FC6kzm3JPNolpcAr1mFE0EV8LB3pqB4FyoBkjHh+eeD+TBFWtHtafFx3OmX3AH2B41
-	 8pNdG0wQf73dsB6gcq/kFnRyOS16QqstzLzRmMnqaFvRey7Em/KbPVEsrkInqIjXvn0KX
-	 gwqi+QwUkhVwCJdJELpFf+8q30PLU5Ae8OvbDukZHWu3UiHx1vDZs0Li9E8ICeTk2cLC+
-	 mDBPYrRbcOXmKyZMZFlSuyufOuOqZKLrxeTZQjmc5L2JQ0aRT6gczOTnbUfiYZ2d0EQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VUEshpA5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.66
-Received: from mail-ed1-f66.google.com (mail-ed1-f66.google.com [209.85.208.66])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797524702;
+	b=my/H1nB8sUl4GIH0W/d72p/WXt/Yg2DY+Prl6RQUIxredWHHS7fnaQey8OXVShRqO7t7
+	 4xZpSF/NTPPmvN8TlMva9qxO05rCcIoXCyqpyti3qM7bVOnfjnuVHoKjEL8GK+sR7+Zye
+	 PhBy53f2rk/frIMb9Nk9aayhTwnynjwQsIp3PdyAnfpTZJVL1K7eb3p3yx30VZfzsYyqv
+	 Xv27L8vj9NjoUM90wo4tyINM1jWo0ugkCciBnuI5cTMHZHNZset+aUMFqLP68ISI+No29
+	 GcoqT05scsS/d8t4IszgSU9purX59ktDIx4TtS3TYo8+h5RNW/EewTL2Lt7NOqaRLlg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524702;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=bxn2RtVVe2nQrHElaV7ACqhuqEgN7euqYoBfJk8naLI=;
+	b=zy1XW5opxdWq8/LEm4A8qxL2Qkn9CX8fqjFpLei0TiVwwYrZqZL7J0HTCFu0m4yQWGGt
+	 aOJco6YicpfmJ8DCKETgxpwkxHo3Vq+/m/IZ1xH2rkisba2bts4hNAldNrL08k4DRkJ6d
+	 8Av/MrtFn6tdFjQk4H3x1ggz5eA0SY6HrzXNw8+w1xuoVZNHwSpcZzLNLypVwi28OmH/B
+	 eIEgkE1XMAXviss16f/KqqqZRc4mUgvZ4xweiJZwfLYVS8iS+sWWxCsFRrfDpOqBFjMTS
+	 HEL0or7jnnXApid4CqwI3VMPmi16edrns1Kh4ol9AoiQ+YBvfEwTyuA51GeD7MZlpfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.co.uk;
+	spf=pass smtp.mailfrom=amazon.co.uk;
+	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b="DxJ2eoc/";
+	arc=none smtp.remote-ip=52.12.53.23
+Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A19606A689
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:24:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A19606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AADB606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:25:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AADB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VUEshpA5
-Received: by mail-ed1-f66.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so1470638a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:24:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797524695; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DhXjgtm1yMDV5G2KiIdx+EGqM2JfsuXQVKnobHoraJV7AxWtvCdG8uq6BAmY/y0X41
-         T8AEGyDY4Am2v93DzQQWdMGBtlgPzZ+bzlsCcLKE7lFFr9g0snEr4VmO00thBKX87ap3
-         PbcECWgfLdxWkYc3Lxa7zVlKcSTDBibCTJ8toDGDK0MaGY/VrWOKU6zVRUmrckmca7pm
-         kOxRcEp6U1WyEr0l6UpDPHUSJuwFFTMQUH+mFY5Z0+w8PvzhZL4NRg4zOc399EvKUuKz
-         4yGxQsbbl3El84ZNcMRzmeARS1nl61vLC25PWuCZJcy9gq/lZO2qskcKorzWdYXzlbW3
-         VZEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=V0BdSgL9Us/XplUs3zBtIH/kwBbEKfXnAD5qmymR3Yg=;
-        fh=xR4xZKp2GUw5DkiwbJkJPcrNXVVsPkLM01b8IHdleNI=;
-        b=TALarnDj3KOG/ATtGCFG4sBu9yMtgrC/Eaiiuf68oDidN8qapYQ6Wy67We0swo8AVi
-         f4H6WihNKnSbYD94HrNFtgDqlNvsJhrhyErN5pjoofGUiJnS8dVEZivzFhserG+aHziG
-         nyiCPxwAZhOp3jo4CvTFbZrQyad2GnWo5LUKMCcMk4oOqp50jXr9LFmH5aarSWBzq5ik
-         /8AQ/lvFGrmzShOf6A/SdYpCMcFFC2jXe5Ohaczm/hea1UAuF3749tC4ekZ5YAzyTBZG
-         4KihKQyb8Uhq/fwoe6R3HNrw00xwRfBYfidQrDao8vFDx+ZH/aeAulyt1cHb++xKWa52
-         rdoA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=DxJ2eoc/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797524695; x=1798129495; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V0BdSgL9Us/XplUs3zBtIH/kwBbEKfXnAD5qmymR3Yg=;
-        b=VUEshpA5t+3qR0zFEvAoTUkS2FVpvEBH9RwGg1sqK4S6yAaw9Zwx7alUP+e+EtZgaC
-         BEQi+1F7nYKbAgly0umVnjdeOg7kgMZsCCRLbgRA5AHjao+PyfSWQ8O1sqmcb0kkiLg4
-         a/nGzlvVWxNI8GOlUQGGI/STXMWm1FlU67LBrEMoqODu1ht1Z/D85b4c7o5ql8O+NG48
-         yjsmh7rHmau9UTq0psJ4J8enbQNZVCodnVLdNvCsK0hgWPUtddfC/TsjoF3yj+bvJSws
-         4iZNkuLCsyv6K1XM/m2p9tPjcLmLmxhAgnhynbqsFBFTlpViZAgSb1WpTIPCz8rf6Ige
-         P1Zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524695; x=1798129495;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=V0BdSgL9Us/XplUs3zBtIH/kwBbEKfXnAD5qmymR3Yg=;
-        b=kIe3J6Mw1ofruXIk1JfIs3dX46fgqrUW+aDZ8QhDwLyVwltzPgvkau9UE3LK+tsb9G
-         y+OUO8qvnDydg9ekwOu9gO5hadgjzSUoOATMdtmUPEmb36TNzKxdi+jO+lVHsfy0RuMM
-         Tzso1PWvvRg0YGzwC/jTH5qQn95PJGSKcmu6PvYyvXgJz19J6WfQItMc+Qj77Fze4L8X
-         CGAuaXWHZ/daJ/exkzf8L2u/jHHXxTRUwyX/Ed/aSejsYdJ1UguRjbmyAeYk5xEbXctK
-         tnvIx9npVKiIzZMXNwryji0JeWlJVbapq0USssFwwcb/PjtuGSMbIzOKWypUyM2GtyG5
-         FCxQ==
-X-Forwarded-Encrypted: i=1; AL+hErGeBOW/4sZCTq1j8py9pYon0KMhLwkK6muWYSXi8IvYSGw5adXu6xsHxiCvb5aCOksbdQ3YdO+gMLCNWMY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/OkCjEZxBkI1SIUx5xJ0D132m/etlG6KMrVcOv51nVjCkIAJr
-	A65GNq8WYxZmB4uBMkSOb2cKQtMF/DZM/ZwIBcrhON/n2zt5wqbwEueICjC4Osd62/KoRWlAkPk
-	0btLWtonuThv0Ik2od3ErTCWuG7nw2ew=
-X-Gm-Gg: AZFdTZefAxfHRf5PEiNc1o4VZU/9UaIFcjlwtmHaWWUYHQ5p2pbn6h+nhyFBV4AIAwL
-	SrN+xDRcqhsTevgFXhvtsMa7WzIRG/90JtYW556jS41pRam8tte6pk9a7tNbCj1ZUjMLoVx9+PZ
-	4wjd6DeRq4KUPauT/aYRDnlKllqiDi4YbnVb1mMIT1A6LQ+JiG5eL6uc744H2N1fLPDcp4SQvl+
-	b8bM0nf3yadLI0oKSg5ttp6NY8nL9wQjXEwH0xQcHCc6npxf8L6rulrrN3zpFpJ1j3+/+IZmA++
-	hF19sZyTfERLFdVguEm8qHEkvlYMnX0O1dsyc+sdiQ/73VVNAVITL4KA4jACuRW08Knrph84KVV
-	WdDyEh+L7Smv0n8Mi8SpLmqzjoweksVORaaX0AvHRdAD+Y/X0yK/qdLnmLQ==
-X-Received: by 2002:a05:6402:1ec4:b0:6b7:8b02:726e with SMTP id
- 4fb4d7f45d1cf-6ca959cbe55mr2426591a12.18.1797524693651; Thu, 17 Dec 2026
- 08:24:53 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 11:24:53 -0500
+  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
+  s=amazoncorp2; t=1797524702; x=1829060702;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=bxn2RtVVe2nQrHElaV7ACqhuqEgN7euqYoBfJk8naLI=;
+  b=DxJ2eoc/el2Xv5YBL9NJJBt4MYLvoqviW+SV7hpECO+ISP9ViNnCiJaC
+   mvWBE7NHMqk812tHyuMXMVPipCGmytgFlM61gCbDWBx/L32N030/RQxhJ
+   5OfG/oCIv28GYqabZAycbbCMF9zGxMCws4Pgiex+uFlK+MUosEEn7wuVk
+   kdCoVa61x/5Iyo6hY1xxRtdtom8mXFFDDdU4CSjzj+ds/3S2jRGziu/rd
+   53RLASiwmpOAuqVgWRrICfUL6SkKev0jbuBCV2LaekpFBUlCpTH13ClZ9
+   hqHEeGnvwker3Dym1IVMayJ4VWKxptxsbifRMwh0N+axESEYNHyXVP8LT
+   w==;
+X-CSE-ConnectionGUID: GRJdMPF5QL+b+bVhfTff0w==
+X-CSE-MsgGUID: 97YQvObDRzakucmMq+/yYQ==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37123763"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:25:02 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:9331]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
+ id 50ec46b7-6cc4-4a53-83d1-3ced28f9350b; Thu, 17 Dec 2026 16:25:01 +0000 (UTC)
+X-Farcaster-Flow-ID: 50ec46b7-6cc4-4a53-83d1-3ced28f9350b
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:25:01 +0000
+Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:24:59 +0000
+From: Jasper Wise <jaspwise@amazon.co.uk>
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
+CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
+	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
+ Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
+	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH v3 08/14] virtio_pci: create virtqueues with the device's mapping token
+Date: Thu, 17 Dec 2026 16:19:18 +0000
+Message-ID: <20261217161924.1174113-9-jaspwise@amazon.co.uk>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,48 +87,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Thu, 17 Dec 2026 11:24:53 -0500
-X-Gm-Features: Aa3M54rkJ6y1-HocY8V_G95XdGjOtCPGNHypI798swrrjY5FS8vjELVZo4PjA7M
-Message-ID: <CANiBRxftkXbQUJaWbf2FA17rcFCAGX46ckiPqp_HKoNh+=wKBg@mail.gmail.com>
-Subject: [PATCH] PCI: dwc: do not treat all-ones read as enabled outbound iATU
-To: jingoohan1@gmail.com, mani@kernel.org, lpieralisi@kernel.org, 
-	kwilczynski@kernel.org, bhelgaas@google.com
-Cc: robh@kernel.org, linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-dw_pcie_prog_outbound_atu() polls ATU_REGION_CTRL2 and returns success as
-soon as (val & ATU_ENABLE) is non-zero.
+From: Alexander Graf <graf@amazon.com>
 
-If the DBI or iATU register space is inaccessible (for example when the
-controller clock/power is gated or an aborted read returns 0xffffffff),
-U32_MAX has BIT(31) set, so (val & ATU_ENABLE) evaluates to true.
-dw_pcie_prog_outbound_atu() then returns 0 immediately, and callers
-proceed with downstream accesses through an unconfigured ATU.
+In preparation to support VIRTIO_F_DMB, create the modern PCI
+transport's virtqueues with the mapping token held on the
+virtio_device. Every mapping call for a virtqueue is handed a union
+virtio_map token, and vring_create_virtqueue() derives that token as
+{.dma_dev = vdev->dev.parent} without letting its callers choose.
 
-Detect an all-ones readback and fail with -EIO instead of reporting
-success.
+Set vdev->vmap.dma_dev in virtio_pci_modern_probe() and create the
+virtqueues through vring_create_virtqueue_map() instead. That covers
+both the virtqueues from vp_modern_find_vqs() and the admin virtqueue,
+which go through the same setup_vq(). virtio_pci_probe() assigns
+vdev->dev.parent first, so the token holds the pointer
+vring_create_virtqueue() would have derived.
 
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+The legacy transport keeps its own vring_create_virtqueue() call:
+vp_legacy_get_features() reads 32 feature bits, so VIRTIO_F_DMB cannot
+reach it.
+
+Assisted-by: Kiro:claude-opus-5 checkpatch sparse
+Signed-off-by: Alexander Graf <graf@amazon.com>
+Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
 ---
- drivers/pci/controller/dwc/pcie-designware.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/virtio/virtio_pci_modern.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware.c
-b/drivers/pci/controller/dwc/pcie-designware.c
-index 12f102f..fb2ded6 100644
---- a/drivers/pci/controller/dwc/pcie-designware.c
-+++ b/drivers/pci/controller/dwc/pcie-designware.c
-@@ -587,6 +587,10 @@ int dw_pcie_prog_outbound_atu(struct dw_pcie *pci,
- 	 */
- 	for (retries = 0; retries < LINK_WAIT_MAX_IATU_RETRIES; retries++) {
- 		val = dw_pcie_readl_atu_ob(pci, atu->index, ATU_REGION_CTRL2);
-+		if (val == U32_MAX) {
-+			dev_err(pci->dev, "Failed to read outbound iATU control\n");
-+			return -EIO;
-+		}
- 		if (val & ATU_ENABLE)
- 			return 0;
-
+diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
+index 28ccb2130e27..b9a19f504feb 100644
+--- a/drivers/virtio/virtio_pci_modern.c
++++ b/drivers/virtio/virtio_pci_modern.c
+@@ -716,10 +716,11 @@ static struct virtqueue *setup_vq(struct virtio_pci_device *vp_dev,
+ 	info->msix_vector = msix_vec;
+ 
+ 	/* create the vring */
+-	vq = vring_create_virtqueue(index, num,
+-				    SMP_CACHE_BYTES, &vp_dev->vdev,
+-				    true, true, ctx,
+-				    notify, callback, name);
++	vq = vring_create_virtqueue_map(index, num,
++					SMP_CACHE_BYTES, &vp_dev->vdev,
++					true, true, ctx,
++					notify, callback, name,
++					vp_dev->vdev.vmap);
+ 	if (IS_ERR(vq))
+ 		return vq;
+ 
+@@ -1290,6 +1291,14 @@ int virtio_pci_modern_probe(struct virtio_pci_device *vp_dev)
+ 	vp_dev->isr = mdev->isr;
+ 	vp_dev->vdev.id = mdev->id;
+ 
++	/*
++	 * The mapping token every virtqueue of this device is created with.
++	 * This is the same value vring_create_virtqueue() would derive from
++	 * vdev->dev.parent, kept here so that a transport feature can replace
++	 * it in one place.
++	 */
++	vp_dev->vdev.vmap.dma_dev = &pci_dev->dev;
++
+ 	spin_lock_init(&vp_dev->admin_vq.lock);
+ 	return 0;
+ }
 -- 
-2.56.1
+2.50.1
+
