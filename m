@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797549694;
-	b=hUsuKSWpbZuFETbo1a8vneR26QG6w+h6jQwln3imuvJ3kae9PSL23o4LVdO48+f2XI4T
-	 qFPEVNyYd4ogtxYrlW8UGszui4Dd4PuWgVzZ404u0EP5ECgZSN5x+2r5OZuIO307KVT7x
-	 Kkud1qUguP3f7SjGGfoLPIaafmz9uKM9y+LvRVEKfdfGQkj+CuWz7ZJD0tXqoJRWdBacw
-	 NZisMXnogTcR+xiRuKxLiAMbmM3qiTHTCbjwKM6oOUd63EdqJRQqi53aZxCPF9Ydvthzl
-	 HLh78twoEsUuAS2YhoBV84UZmseMGzOmlVBNAvGyJ0N4SBpzDtH+Mj/2pHq3ISmMKWg==
+	t=1797549699;
+	b=3cboLGLLyuyEcMT/bPBhrixqOr1FchIkh+b8uHtU/jEGv8bam81ecw/fDm++og5pXGG4
+	 9VqrikpfDPkNAq3IjET14B3MMUeoPBu9PeZOo5wUoxcC4oYlR9iScONENv7DdJZFHVIr3
+	 2yZ0X64vadfAsjj5/0z5dXgz16FKhx33cYCVUGVg1XxTTFlYQeC5e0iVfgsEP0z/8PBQr
+	 6iEQono5BDeO/VNM98sQibc3LVNehB0wF/ja8oZ9kcl3ZmCEmw2Ioa1BeLVpwv/dXneFN
+	 GhZIkvx6fcdrfwgu3TS41sBBrSJD81Syi9E/skexIQ++6ypGhnIZkXnGUdTiUZwc+mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797549694;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vOTT1ys79wNIp33rnt7/Ktsc4+FHAge+IfMC8R9q1n0=;
-	b=2SsXBfeDz+69k1Sufk3wiww0bgUBkl2HusgAbXldPbPalH+4T5Ke0lGZ7V9ZDBn29S8L
-	 b8Oyz9sw/A2TX3we4f0hP+MkL7vTNIKKNjK+51cHf/AU+WktqiVJsoTkqNc8WaWfLEOfO
-	 fidDJNA7mWaKBHo33/wVMoix5rqx1yVdc1QVaeyblC6Nr8s42oSBjlaLyJijGlIaYpor2
-	 uEtG/vVIyQqSaP9ApEn4oMa0UtUk35afu8xypgfQabXBWTPQHkPfeUK+koYJflZCbN/fp
-	 Z6CsPRupNPYikLSQ1VV0zgzKfWVMBNGzGbfFb8JL4NPu3nQihNZI+naGkFiYjHlQZcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549699;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=H9RHuiaI7mP7iM2mOyseCVPoqQCbYgj3832BFVjesik=;
+	b=a45pqDp9VZa+NzX6XK2AswCJCVrf1qDnAizNrt9JJvRE5D1tZArVN90LWnWoTFe/8zLY
+	 g7WsELrg3Ojakoto0Dfj0EkDI6qRBbRzdaj6HP0cY6tVNpQIFTEbHzmtbgDk1iyuLmMDj
+	 JG0E/vFyiSMYWN+QE+WdxLl9hkZ0LXV+yjkYY3/OycjWNmafCx9I4RGp8Ed2AOraGayy+
+	 8mpxmE1w83uATqUJqJJejY3599NA/5qbkOZNskvDSXK4vScQrCih75eW+606+HU9O68i7
+	 A9Sxt71P1WmPpCj8eRlAGZH5LD011gEs3+BCqxmSkQbEnaRiG2uuiU8X8oTqsLfqEkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em87IEMG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzWmt9Zh;
+	arc=none smtp.remote-ip=74.125.231.135
+Received: from mail-oo2-f7.google.com (mail-oo2-f7.google.com [74.125.231.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B29606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:21:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A7D606A32C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A7D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em87IEMG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DDEA1F008B3
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:21:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797549694;
-	bh=vOTT1ys79wNIp33rnt7/Ktsc4+FHAge+IfMC8R9q1n0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Em87IEMGXWHEo5XR5sXP7dNJIYDwSR89UTPh1Dp1RCM0uloxqZCc9Mp4S27xgQBGu
-	 KR4B9vnEOHGTxMRpEWXgo5YOkyOF+20j6gNsqBpXSDQp1ZIw116azChxuSRoHP6tU0
-	 ni+XXF1SFgartw8QgPbOo4/rzU4uPiV3aTrKGzEVAV6Dre0wp1aOzjJBJXqnkD9Kad
-	 DVZOwHxw3GoxomcW+uQeBAXO9zGas5oSiagWpsUpXOiBrtkPgAaJazrOejji41e1GP
-	 OQ7+lxYaebL8nLBhJtU/EIs+TlpTnjrGi8ql1tf7NKpxFb0jjZMjYm3am0wQdcuGqT
-	 W1dUqo+d97c+w==
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94b0803169eso151212285a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:21:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHVe8FuUofXYcZc0Pkz6AWiaOGFVqNk6W5hAMoXzSe1oX++00sMtyKD22cyYqFo2TJjk9XTwCFcJeW9sag=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGr44NIMWgF4mlagcdiKuFGMZFZjnP6ILs43mcyueSUCrf0GQ0g
-	DhJXQlSzGuH1orO9On3m5UvEOuL/JqzyDdbaXSfaiAPXh7TNOkoaGna50tOP/nsmddjVejK44zi
-	5Y7gnuUrqmK7ccKD6vXBVwvWFmSCbs5A=
-X-Received: by 2002:a05:620a:a29b:20b0:949:730b:53e9 with SMTP id
- af79cd13be357-94f11621837mr502968085a.31.1797549693800; Thu, 17 Dec 2026
- 15:21:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzWmt9Zh
+Received: by mail-oo2-f7.google.com with SMTP id 46e09a7af769-86622f4fb75so528951a34.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:21:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797549698; x=1798154498; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=H9RHuiaI7mP7iM2mOyseCVPoqQCbYgj3832BFVjesik=;
+        b=zzWmt9ZhYtOV7Ddkyozlr4c7kR4ZNycI7wvArWVFqZm5NcdaTw8OuuKgMFPYI5MjGX
+         z9D7LObVStjuYSFJTwR0w+6XTnKBc4v3oX6aboKpNabOOHmRqhfAZaafnGiVdTN0I9SV
+         lOTLRso2OaTN6o2NkIpH7+nLYYeWLNznD5P5Bf97j7l69FRLDHRRmHvdc79syr9ap6zM
+         Kz0rZ2k1745cNJj8l4NpDPSB/LH75VaFr9kZId+4TeyRTR9KYbHYDAtnVp99mTB2NjuQ
+         bqGSqhvBbxOZ5QsIdyy+2Ic+kxX7Lo+GR7Bev0K4ASlZMHBiLserEG2mAPzR+HCa0bhs
+         dS5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797549698; x=1798154498;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H9RHuiaI7mP7iM2mOyseCVPoqQCbYgj3832BFVjesik=;
+        b=Phm0nT5zhVSNzDHOMZwP42cARMHstNB4wUatCNZ3o5GnpZhV7zlNOwHKgIeRqsNSH3
+         NqXLLT/2jSr9uTOFifNf1YQxalpBWe4dtcho/yabJrY/90MqAOjdKM7DF63wodXTPYwM
+         MPDarOr0V/ycMAO7FOOU6qExhOeAEQLkDm3gQRLfYbDZrwSx2MlBdVAJjUaWQr7ZsY0B
+         U3CYyoANQUVQ/VFHhaZyl0NCdU1BRtPm9oG0yeiotKULQyAbNLVUmHtEQbz5gx2Rae3d
+         ShFG1318yop/XWRfk7xoI+nxZ4S+0pK49N7qpmINlmTgqdTSJMCLVeYHmYedMChtiLvz
+         Lqqw==
+X-Forwarded-Encrypted: i=1; AL+hErGaiAzEtVmcvkOqj0/45LGSduBa61zHrgVo5SgMTcPrHbz6R4EOO4Rr5Ogapfvi8cBrYanrfGtO1Xxm3bs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFn0wnsfNC7mSigcw5wnrA3Nb1iTALzr94lVaSJ6R6cTnwYXTvf
+	CYbSZBDie4hNR094r2lMbrnyCqyuTxVTp7SVRuXvW/9x+6JxWzTkkW9T
+X-Gm-Gg: AZFdTZcEAT1N/K9Y68BfAHvlZpwwW3ee7Imibf/nsDWFjzvrmbmyO+XinwV4fozS6IU
+	mfdZQE2abA61oOYx/Mf7iCcpUezriI8fRENm05EnAbR3QARfzNbquKCU9hQcqagET7tlhe8G+r4
+	RFXRvTeMzXejwKIq/B4nNQaIfPDGnQ77lxKUs5ILgvzWCiMp48lfSHYBSV/rh23SnKMDIUeNcv5
+	qNJSVsjHHzPVw772nRwJs8ElzXovk4Qn+BZuCaYJqY4VSudBN/o2USxx4GHUyDadNTvVW5YviZ/
+	m4eK5ot6OKfvYD9rPzqf/mcdp1enJ9sKYNfG9Oel3ANA2HCv2vs0yBf5hITTEjioI1b7QTL7ERk
+	+prA/Z+rwgepOA1YdVFa2Icz7anHiyeiQaLmt3QvxM+DskgXEsaOLy3B46LlXYJABHfWwpYSSzh
+	KxDgnwg23BBgroahTzJ/y6fwbRzjibiwUDJVBe+S+unY79wXvmnooQrX7RVgVYDoRDuKIFguMNd
+	vUkksYYW/LUrYwWg3XHIyAFv5Am0WHJ0JKHJ03mBwFbMSwFO5GsAh/JJrMOV4Vx5qzicvobo0az
+	XTHPbI19/StGMXeR+zyQx29k9rNgmNUzHDyZDDbbfbYKYQ6mTvxWI6Q/JwznRnb/owo=
+X-Received: by 2002:a05:6820:5284:b0:720:ab02:c5c2 with SMTP id 006d021491bc7-725dde2b1d8mr2144745eaf.31.1797549698457;
+        Thu, 17 Dec 2026 15:21:38 -0800 (PST)
+Received: from ?IPV6:2600:8804:5716:d800::591a? ([2600:8804:5716:d800::591a])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659617e1b6sm10035223a34.13.2026.12.17.15.21.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 15:21:37 -0800 (PST)
+Message-ID: <a207123a-197e-4dd3-af21-2097080c6f11@gmail.com>
+Date: Thu, 17 Dec 2026 17:21:33 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,82 +92,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1797540904.git.chris@chrisdown.name> <aecb4711f69942b318211b87becbd12accf42f87.1797540904.git.chris@chrisdown.name>
-In-Reply-To: <aecb4711f69942b318211b87becbd12accf42f87.1797540904.git.chris@chrisdown.name>
-From: Barry Song <baohua@kernel.org>
-Date: Fri, 18 Dec 2026 07:21:22 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4y_5wLjg9EXB4_K69R_r_Xz+HjvGQQ+LgiZ5ijNiErzRg@mail.gmail.com>
-X-Gm-Features: Aa3M54pMYiPASvQ_jYB5wJgEeSn9oTNCRIaOdMcn65ZQh3LfJ28CKtg7S1xwDHo
-Message-ID: <CAGsJ_4y_5wLjg9EXB4_K69R_r_Xz+HjvGQQ+LgiZ5ijNiErzRg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] mm/mglru: actually full walk on memcg_full_walk
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	"Liam R. Howlett (Google)" <liam@infradead.org>, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Michal Hocko <mhocko@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	David Stevens <stevensd@google.com>, Ridong Chen <ridong.chen@linux.dev>, 
-	Thomas Andersson <thomas.andersson@gmail.com>, Yuanchu Xie <yuanchu@google.com>, kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
+ resume
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+ Mika Westerberg <westeri@kernel.org>, Lyude Paul <lyude.paul@maintainer.cc>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>,
+ John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, stable@vger.kernel.org
+References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+ <sashiko-outbox-274606@kernel.org>
+ <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+ <20261217180611.1137866-1-rathodpriyank@google.com>
+ <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
+ <20261217214551.2086490-1-rathodpriyank@google.com>
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <20261217214551.2086490-1-rathodpriyank@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 5:01=E2=80=AFAM Chris Down <chris@chrisdown.name> w=
-rote:
+On 12/17/26 3:45 PM, Priyank Rathod wrote:
+> Hey Ryan,
 >
-> When direct reclaim has gone through all of its priorities without
-> reclaiming anything, do_try_to_free_pages() sets memcg_full_walk and
-> tries again. Only after that does it override memory.low or report
-> that it has failed. On the classic LRU the first attempt may have
-> walked only part of the memcg tree, and the second visits every memcg.
+> On Thu, 17 Dec 2026 13:57:49 -0600, Ryan Brue wrote:
+>> I did have to clear it in a small bounded loop, because the pending PME
+>> doesn't raise an interrupt here. If Root Status is 00030009 on resume,
+>> clearing it once gives 00010009, the port's interrupt count doesn't
+>> change, and the port keeps waking up. Clearing it again fixes that.
+>>
+>> One question though: pci_pm_bridge_power_up_actions() only runs when
+>> resuming from D3cold. From D3hot, could this lose a PME that the port
+>> reports on behalf of a conventional PCI device? If that matters, would
+>> you limit this to D3cold if it were you?
+> On 0x00030009: bit 17 is PME Pending (PCIe r7.0 7.5.3.14), so clearing
+> PME Status once lets hardware promote the queued PME into bit 16
+> immediately. Doing a small bounded loop under data->lock makes sense —
+> just re-check PCI_POSSIBLE_ERROR(rtsta) and
+> FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) == pci_dev_id(port) on each
+> pass so a queued downstream PME isn't swallowed.
 >
-> Under MGLRU, root reclaim instead takes its memcgs from the memcg LRU,
-> and the flag is completely ignored, so subsequent attempts simply repeat
-> the first.
+> For D3hot vs D3cold: pci_pm_default_resume_early() already sets
+> port->current_state to PCI_D0 before pm->runtime_resume runs, so
+> pcie_pme_runtime_resume() can't see prev_state directly anyway. If you
+> want to preserve conventional PCI PMEs from D3hot too, you could call
+> pcie_pme_walk_bus(port->subordinate) under down_read(&pci_bus_sem) right
+> after dropping data->lock (guarded by `if (port->subordinate)` since
+> RCECs also bind pcie_pme). It only touches non-PCIe children with
+> PMCSR.PME_Status set, doesn't clear port->pme_poll, and avoids any
+> async workqueue races.
 >
-> shrink_many() only walks the old generation, so a memcg which has been
-> moved to the young generation is out of reac. It also walks without
-> memcg_lru.lock, so it can find no memcg at all while
-> lru_gen_rotate_memcg() is moving the out of the old generation.
->
-> This is not so easy to hit right now, but the next patch will move every
-> memcg below memory.low to the young generation when it is skipped, so as
-> you can imagine this is fairly important to fix now :-)
->
-> Fixes: b82b530740b9 ("mm: vmscan: restore incremental cgroup iteration")
-> Cc: stable@vger.kernel.org # prerequisite for the next one
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+> Thanks,
+> Priyank
 
-Hi Chris,
 
-I'd prefer to avoid introducing shrink_all(), as it could hurt the
-tail latency of direct reclaim. The current memcg LRU is designed to
-reduce reclaim latency while maintaining fairness across memcgs.
-Having both kswapd and direct reclaim follow the same memcg LRU also
-keeps the design flat and simple.
+Thanks, that makes sense. v2 clears it in a bounded loop and then walks 
+the bus as you suggested, only when a PME was cleared. Resuming from 
+D3cold already takes pci_bus_sem in pci_bridge_wait_for_secondary_bus() 
+and pci_resume_bus() so this doesn't add a new kind of nesting. I'll 
+send it shortly, now that I've tested it fully.
 
-One question: we already have a memcg aging mechanism that advances
-the sequence when the old generation becomes empty:
+Best regards,
+Ryan Brue
 
-        if (!pgdat->memcg_lru.nr_memcgs[old] &&
-            old =3D=3D get_memcg_gen(pgdat->memcg_lru.seq))
-                WRITE_ONCE(pgdat->memcg_lru.seq, pgdat->memcg_lru.seq + 1);
-
-So I'm not quite sure how reclaim could get stuck with an empty old
-generation. Could you elaborate on the scenario where this happens?
-
-I'm aware that concurrent reclaim may delay the detection of generation
-changes, and David has a patch addressing this:
-
-[PATCH 1/3] mm/mglru: rotate memcgs as soon as aging is observed
-https://lore.kernel.org/all/20261208-mglru-aging-fixes-v1-1-7005cc8d3f9f@go=
-ogle.com/
-
-Does the problem still occur with David's series applied?
-
-I'd really prefer to address the forward progress issue within the
-existing memcg LRU rather than introduce a separate reclaim path.
-
-Thanks,
-Barry
