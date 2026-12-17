@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517421;
-	b=hu/ycJQ2bX1gSTzhDC8egQp00/MrVSGsxtPFMu5XpFOTNawI0dP3MHsTNATSpSvPAO3E
-	 M/OyG7CE0IcuS4Bc1Wp+mqlbkeBt/yOp8qodFo002Re4x3pgwYbLyis8WMQzWlTWvbMZl
-	 TE9OkefA1OkM05NO3LELkpmgQbC41F6oiS9dJwg6UECUI6FdFz8y2Y4uEKwjWJXKN/Bll
-	 s930RSWsFQkfy1XIKPePldQO1MlCY1M0qydsaCw41Dx3qZh7FbGb3yiKV1eMdslPCTlYP
-	 6Sel+626B8w1Kys9CTqzuaAehuER53zL3uYahtbc6wUTZ4dKYtnxn7Te7LAn+O+JCwA==
+	t=1797517427;
+	b=uCm743lMsOexBwZ91BRqfZil62rVQ+SgrmSNmfKYhd59msS8AMUtmnvfaaKvL/Zao+vs
+	 CTFmu2fHKYQOy1/GBbEAUaP1kCqEL8afZi4eO+sL3w0jjQLxUGPDRkxKpk3DTC7OkXbL0
+	 dVqdHkEtN/rmdsK1ReBo4YdNTHlZIy7f73gSRO5USo5rAcp70s0cXE3fC6UcBwAXp2Ddg
+	 4ivx81YFKzjlwvKSJKqhwtb5VTNE8/TEg7O4pqXZ978RVOd/z9A//ZT5znG2gFrssU+le
+	 hV78mcL8LT+IA0l5Ck6nWzzuBaJuM1sAWxzw422G4+Q2m7LKm+JkJuopbjT7piH+yDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517427;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=O+7CRQmMzCoXCWbqwa+6WlvsaNwYRMKj8uIYtN1coXY=;
-	b=2gN/Ib4oA7td1vmXHOCVgC9l386nu139BeCb66AQq2Xh1mgHCOrKiLCwx/8Z3g7iD61J
-	 1zRiPelR/1Pd7uj67l0/WGsR7PkBqGhX2UcwuVv8uqKm9cgwV5vVjk6BFt0+5COVDO+0C
-	 e/Z4ck2BgNDNZwM3caWQO0on1VE/lvet+2NkFXVn+x0x2gArpt692I9jZ4YuBsvOWFjsH
-	 GptrwME1h9tp5HkVGmXRXsWFE6y2kbmg96mxiUGigzfesX01saakFqEhtHDKBFsH0Mteg
-	 hGZKNQH9c0hf2fVuzWWUOdJU0NxHGES7zm3Hc02DYEaEIksrmzxUJuM4o96H2nuAPyA==
+	bh=C3WHhe7U22MS2oeUmigGZDeriGJBVQ8bpm2xib+HxiY=;
+	b=DQyKysq7Y4tpuNC7WmrKjpqhJrLhqrrxTO4WZzj9esYeziJWnZ4z+eUgP9S0oBClwtlI
+	 NOl+mlDEF5I3Fu4juYDVmy0Kc7WkFV2VR5FzzlfhkjgFyiecGTL3H+fx7L0drC4TxwtAG
+	 yQjZK0cdZLm+4RwbhehbGm/sB3ChTh9XOmJ00TAqBdeH2+CCKi5kEAfbMNQJ6H5RinkP6
+	 XX6EeUHDwaV9zpD/Aqzr0xefYMe3Vgfgr6ft9H/QnGYPxkmH0yqVFxp5Fai+CNpxNnwrW
+	 jnb+BpXnVGSohR8+7LqVK/3YkHXKhvBpUhaoO/x68o8foH0lqWFt/IukSIykh/eIwyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="OgvwC/Xf";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=aHKuByCg;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E835606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:23:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E835606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A91D606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:23:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A91D606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OgvwC/Xf
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=aHKuByCg
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id D4E97C072A5;
-	Thu, 17 Dec 2026 14:23:56 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id F3AE74E419FE;
+	Thu, 17 Dec 2026 14:23:45 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 46CF3604ED;
-	Thu, 17 Dec 2026 14:23:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D58B8103C110D;
-	Thu, 17 Dec 2026 15:23:31 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C6897604ED;
+	Thu, 17 Dec 2026 14:23:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D66E6103C1167;
+	Thu, 17 Dec 2026 15:23:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797517417; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797517423; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=O+7CRQmMzCoXCWbqwa+6WlvsaNwYRMKj8uIYtN1coXY=;
-	b=OgvwC/XfppAUpWINEegAGR1kBZ2jUj+WhS+p9PZawxmI/fgNjjHpSBiv05TOLVW/ArTvp8
-	NeK6m9wuTdjK8Cl1KB0/eLaM7BAr0a9Wdx5z6Pi1QtRumto0i1SkevQaxtagZHxHb8kveE
-	09lfXpBZI3gspHqLzVCOmld8CKY4jgkjx9OTr/lFF0LHOKcXwE2O9tT6A8ah2gJ2YPB7cK
-	7rm1FMDUePOtWk+kSe+2Y+GT3bB92pTEbkSuL1WMkiB0V98P2iyaUbkktUdYjfPIgZKLzv
-	pN25EPZfOelwI+X11WNWl6Fpe9fqhrDvkYe0xjp3ukpx88sIP/AY6Lg8Z+pzaA==
+	bh=C3WHhe7U22MS2oeUmigGZDeriGJBVQ8bpm2xib+HxiY=;
+	b=aHKuByCgaNNLS3AnuTrlH3mVur7rCSPOzcmtXGfHpOZUANxod0c6EGvY8sozyfSAhZZmmo
+	STwV5+uphhkH0DJ0H/J4Yfxh9sfQsWi+Kq+rBcpjFDCEt+xD2g0DfLSLz5lfzs3fEZFPQA
+	ppjO5qgA+WmLNFvbkNrgM+mxIyZPm1cgY371RlJ4fS0+o68390yfpuDvbc1rhpz8LTXFT8
+	ff//ehJhIK6WudjFyEKtXizPkvJuisVt/S29O49F1mNEn2iez5+jhqOR+wTZqEW4PNuHeK
+	FOoDYx8lyfriEM4o3e5NV3vnqFlZJViGG/3L+kMllV/6qymRZNIYTVaeLZI5mQ==
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Date: Thu, 17 Dec 2026 15:21:36 +0100
-Subject: [PATCH 17/23] drm/bridge: parade-ps8640: replace "panel [bridge]"
- naming with "next bridge"
+Date: Thu, 17 Dec 2026 15:21:37 +0100
+Subject: [PATCH 18/23] drm/bridge: tc358762: stop using
+ devm_drm_of_get_bridge(), handle bridge refcounting
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-17-ef065e26b301@bootlin.com>
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-18-ef065e26b301@bootlin.com>
 References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -94,88 +94,61 @@ Cc: Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The panel bridge abstraction is gone. Now panels are themsenves bridges,
-and bridges just refer to the next bridge.
+devm_drm_of_get_bridge() is deprecated and does not get a reference to the
+returned bridge. Switch to of_drm_get_bridge_by_endpoint() and ensure the
+returned bridge is put by using bridge.next_bridge.
 
-Adapt the naming.
-
-Also fix a typo in a comment.
-
-No functional changes, just renaming functions and updating comments.
+This allows to remove the @panel_bridge field, whose name is obsolete
+because the panel bridge abstraction is now gone.
 
 Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 ---
- drivers/gpu/drm/bridge/parade-ps8640.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ drivers/gpu/drm/bridge/tc358762.c | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/parade-ps8640.c b/drivers/gpu/drm/bridge/parade-ps8640.c
-index 9e8948e24d95..35ee01c89315 100644
---- a/drivers/gpu/drm/bridge/parade-ps8640.c
-+++ b/drivers/gpu/drm/bridge/parade-ps8640.c
-@@ -616,7 +616,7 @@ static int ps8640_bridge_get_dsi_resources(struct device *dev, struct ps8640 *ps
- 	return 0;
- }
- 
--static void ps8640_unlink_panel(void *data)
-+static void ps8640_unlink_next_bridge(void *data)
+diff --git a/drivers/gpu/drm/bridge/tc358762.c b/drivers/gpu/drm/bridge/tc358762.c
+index 4e9da4bf41d2..746032b6d0f6 100644
+--- a/drivers/gpu/drm/bridge/tc358762.c
++++ b/drivers/gpu/drm/bridge/tc358762.c
+@@ -96,7 +96,6 @@ struct tc358762 {
+ 	struct device *dev;
+ 	struct drm_bridge bridge;
+ 	struct regulator *regulator;
+-	struct drm_bridge *panel_bridge;
+ 	struct gpio_desc *reset_gpio;
+ 	bool pre_enabled;
+ 	int error;
+@@ -279,9 +278,7 @@ static int tc358762_attach(struct drm_bridge *bridge,
+ 			   struct drm_encoder *encoder,
+ 			   enum drm_bridge_attach_flags flags)
  {
- 	struct ps8640 *ps_bridge = data;
- 
-@@ -628,7 +628,7 @@ static void ps8640_unlink_panel(void *data)
- 	drm_bridge_clear_and_put(&ps_bridge->bridge.next_bridge);
+-	struct tc358762 *ctx = bridge_to_tc358762(bridge);
+-
+-	return drm_bridge_attach(encoder, ctx->panel_bridge,
++	return drm_bridge_attach(encoder, bridge->next_bridge,
+ 				 bridge, flags);
  }
  
--static int ps8640_bridge_link_panel(struct drm_dp_aux *aux)
-+static int ps8640_bridge_link_next_bridge(struct drm_dp_aux *aux)
+@@ -297,14 +294,14 @@ static const struct drm_bridge_funcs tc358762_bridge_funcs = {
+ 
+ static int tc358762_parse_dt(struct tc358762 *ctx)
  {
- 	struct ps8640 *ps_bridge = aux_to_ps8640(aux);
- 	struct device *dev = aux->dev;
-@@ -639,9 +639,9 @@ static int ps8640_bridge_link_panel(struct drm_dp_aux *aux)
- 	 * NOTE about returning -EPROBE_DEFER from this function: if we
- 	 * return an error (most relevant to -EPROBE_DEFER) it will only
- 	 * be passed out to ps8640_probe() if it called this directly (AKA the
--	 * panel isn't under the "aux-bus" node). That should be fine because
--	 * if the panel is under "aux-bus" it's guaranteed to have probed by
--	 * the time this function has been called.
-+	 * next bridge isn't under the "aux-bus" node). That should be fine
-+	 * because if the next bridge is under "aux-bus" it's guaranteed to
-+	 * have probed by the time this function has been called.
- 	 */
+-	struct drm_bridge *panel_bridge;
++	struct drm_bridge *next_bridge;
+ 	struct device *dev = ctx->dev;
  
- 	if (ps_bridge->bridge_registered) {
-@@ -662,7 +662,7 @@ static int ps8640_bridge_link_panel(struct drm_dp_aux *aux)
+-	panel_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
+-	if (IS_ERR(panel_bridge))
+-		return PTR_ERR(panel_bridge);
++	next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
++	if (IS_ERR(next_bridge))
++		return PTR_ERR(next_bridge);
  
- 	ret = devm_mipi_dsi_attach(dev, ps_bridge->dsi);
- 	if (ret)
--		ps8640_unlink_panel(ps_bridge);
-+		ps8640_unlink_next_bridge(ps_bridge);
+-	ctx->panel_bridge = panel_bridge;
++	ctx->bridge.next_bridge = next_bridge;
  
- 	return ret;
- }
-@@ -755,19 +755,19 @@ static int ps8640_probe(struct i2c_client *client)
- 	if (ret)
- 		return ret;
- 
--	ret = devm_add_action_or_reset(dev, ps8640_unlink_panel, ps_bridge);
-+	ret = devm_add_action_or_reset(dev, ps8640_unlink_next_bridge, ps_bridge);
- 	if (ret)
- 		return ret;
- 
--	ret = devm_of_dp_aux_populate_bus(&ps_bridge->aux, ps8640_bridge_link_panel);
-+	ret = devm_of_dp_aux_populate_bus(&ps_bridge->aux, ps8640_bridge_link_next_bridge);
- 
- 	/*
- 	 * If devm_of_dp_aux_populate_bus() returns -ENODEV then it's up to
--	 * usa to call ps8640_bridge_link_panel() directly. NOTE: in this case
-+	 * us to call ps8640_bridge_link_next_bridge() directly. NOTE: in this case
- 	 * the function is allowed to -EPROBE_DEFER.
- 	 */
- 	if (ret == -ENODEV)
--		return ps8640_bridge_link_panel(&ps_bridge->aux);
-+		return ps8640_bridge_link_next_bridge(&ps_bridge->aux);
- 
- 	return ret;
- }
+ 	/* Reset GPIO is optional */
+ 	ctx->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
 
 -- 
 2.56.1
