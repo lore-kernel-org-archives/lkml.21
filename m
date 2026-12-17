@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797531292;
-	b=vrcYMWjCKN5KGBfaec/IaIqVgZRqhFO+ile5sO9pjQQ5OmX+7I2n+iPZIBDkPwZhCFmG
-	 IUkeHiMoDNonut3fu4MxmPuyoOARbijtujdSmxVl721iDPakHkYIFlD/zH4HIdLZ2OpRZ
-	 sC24EardWDelCnzH45Q80WhY2ZE4OeRn7aTOUct6Q+yCnjhiQgrNV/uTmV0HTV23vYjw8
-	 tYdJP45lvSqS1bnh6k9vT+KJ8+Xmjttu5iXCLBJqYEXUxqGEKvavxJh+L7IeYLfFiS+Co
-	 Y49gqZMYME9wUyXSz4U0O7AjLG5JkvHpVTEews5Cb6u5IjLyya7Mdg20MeqYpMmrE+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531292;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=+sxOMeu3UCUJO6iRX3TWw5FcmAnUXJFtjk0byM+e+Fk=;
-	b=I6nMNoaryg3zOScPwyF6EfG3lCdAbnCp75OuqTNBAI+BCjTz7hbtxbHmd1m7y5e59xV7
-	 S5ByHTWv05rzMeYdZrilPt2WerpSf9zP8hEUH225U+IDKvYBRjSmy2EI0g52lJuNvS2nl
-	 tBMhuyvoWmXIpF/BqT64yCkm+7QUh1LkZ6FnIDMOscZfIldI7fi0eCE7FEiuRcfXlsBAQ
-	 qMAPEBMnHjHYnA/oWkKC6ZQyOYg/xnnnDMhkwoJE9JM3V/CQAgyS3eB99XkAlmjjFenya
-	 fV7PTfzB97swMR6ZYhzKRAuvGAOVfe+xOXhOzytTu/IZ3sybVdGB5uoMLzq5SABsR1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftmp2IvK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FE8606A329;
-	Thu, 17 Dec 2026 18:14:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftmp2IvK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797531292;
-	b=SBVcsYbCjpdxDBM7d0G4DkrV38NKrUDV76dPkSEGSKocP2pSNr0fLuOZWHMfHgJH/7RD
-	 p46PNRO8sxphe6NOsO9kN1derNce/4ISaC+IAGirWW19F3phW/93tc73K4U/rkzv3/bpV
-	 HGz8M7xKVqdXSOpzWCZz9zMYC6zTC/Qa4I2dggj3IieUogTQcTlD1oUIFpwjTqh9DCFEx
-	 j5P2pilCpDs9ut6zAEsktZAdX/qbwXtKdhI3Li9iBhbp9BNNlawAZhOk8XaIjv2LCKyS/
-	 ZHJ6gvvkuAypLCu2JE57EFwo2IbJb/GkT8lzNI49k3z6vsWwnbkNpeCD1N75cu50VUw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797531292;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=+sxOMeu3UCUJO6iRX3TWw5FcmAnUXJFtjk0byM+e+Fk=;
-	b=SOE6eSmDJKr3re3G+CCN2WA1C8UnpeF/6rNyuWN4MTCuWIPWRz+a8tD1eGCL8pxSK9yZ
-	 +vzCQxgU/2M3ezvMTT9ylZbj+QazNhFyy4nzV01lTWuKSJDXCd6PiePECpWWJZdnHEoyv
-	 KS8nR/NnYJiv2h9Q9SvngMCJ/4ZFxa5GQ882Ab8dQejps4fQgMxEoHLdd4c2mxmT9coCm
-	 rILH6CncHWkPEF7qPysgADQ3pITWZq97mpn6NIIsMyyk7Z/pKGc39USWKtRw3M1XKO3c6
-	 5lMNoPF9kDV5pMaPCQW/Pk6qceMCnQneCLGoQOZHjMAKjYEFYfU/17C+MfCBS/YLj5g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797531298;
+	b=An0MywpI+c4QF/o0vcKdfTql6Gw/cCywD+bEAKoTQ5PyBaeI8oMUVVUGqHE4uAWMNMnt
+	 3cRh+mLD6eX6E7J4IHh1HLkVb39y8g3E5zvMl3gW62ESh7RNJ5N4N/R0pZ3Y/f3DsVRzX
+	 Ogc8QmgtHoS+AtBfSG/iVXpq0ckCeNfzvlbE97nkBJKQK8vRmF9W7yDbdjudCuS5JdH8A
+	 mGgHlWP9zx0dvabMhM5z/1n+a3x5HLrvT9EWzrpFhBUgEIlchnnBnfP+Jty4pAUpQfUPF
+	 VMIm9one7pq91FIGmqr6V2rWluJktic3hwvpqPN1HIQEVSDrAl0NyoGboUaa3n5pcYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531298;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=OP6imk8wAZ+T75M68LvXfUVy5hs/4hYJvmqC5eMwBD0=;
+	b=2lCjogQHYAHIbdO9wvwn0EXuVFnyYi1ar2fxdFMsUhngJX9C0ifEE/pwAQP+dJiTcyjd
+	 wGoz5WMAo0HexDNyNsmXOsLCeYzgnrgbys9nUuD2M4c9Al+Ql5BntHF5do4U9hXWIU9CR
+	 0yw1pKx8QIzQcTElAG91qiig1RcvCov3NXWmVNFPG0P7d72h5ZMaW3ZUu53W9TfUbME17
+	 bB3vPlBYvuERzFTJrCpgGkjXWwxhjK3xaAcbISfZDlZOstuAk8+rdhy2WmYx5k/upexlv
+	 HgA7Zkw9al/UGMWdIlgwWSofHJWKVapoVn7epIJrBulxXW3z1v65hK0GsSZhgObhJAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N2wqHjKL;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D38C41F000DA;
-	Thu, 17 Dec 2026 18:14:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531292;
-	bh=+sxOMeu3UCUJO6iRX3TWw5FcmAnUXJFtjk0byM+e+Fk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ftmp2IvKilLJF63OxBcdI1gZXaUcRk5z6lQ7zI/H4ZH704X5+ac8mpDYPVtmFIUtr
-	 6QRxDs0ScY2WR4NQ124NDuSF+gL0tcWOHVttOkoK9nyGEmj4ZvoS/3xtKEbMlhjXqv
-	 GgpydTVZGcFdQ1rZM3ByPyDqhyytQG0VUyh9zuR7Q9UDXbCfqIkCPq5z+NbL0y6Ekl
-	 3M/KJ0ga0hm2ns+2WecQHEqI17ZJeZzcxSzsNlEQh58fi0YWkuyeeDf35zG/S4Sd2L
-	 NsOo2WAsqdNrPuENQ2pO9mWUkipp5QJkRioW4sA6L78Fi9YET6LJHSARxQHidOWvYh
-	 ncRwk8cy/m6cA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 640DA411A7;
-	Thu, 17 Dec 2026 18:14:51 +0000 (UTC)
-From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
-Subject: [PATCH 0/2] memory: Remove child devices on driver unbind
-Date: Fri, 18 Dec 2026 03:14:50 +0900
-Message-Id: <20261218-memory-remove-children-v1-0-5c248f734472@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89B97606A338
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:14:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89B97606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N2wqHjKL
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-851f720d7afso612748a34.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:14:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797531297; x=1798136097; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OP6imk8wAZ+T75M68LvXfUVy5hs/4hYJvmqC5eMwBD0=;
+        b=N2wqHjKLODhIUINYpUQB51Ot9d2mzaRYGjsORYfBJRDvIZV1brBRnx3iIvNlF+WEnJ
+         BBt/xgn3JJ/OgvMiw/lDH0TlCywFA2UQ/4N9+dh9H8Mi2puKpNg//lT4FkPm4zo4PMwn
+         PlaXNcZrXMZmLvUStVz0bn++tV0R+FCT4eNy/eLDN8tMPLJLthRJ/qGZm8AkSF3gKzEq
+         jrrcKu17HAs7lu64Il4ZCeOx4a6vUmubZAHwzxf6w+KsmjVD4oD8YsWAmUavL62AWe5I
+         ORIc6WciyIcvBkKHJZaXghfzvV/4ckCnj0P595w2s57FafGEKALPyScJl5St3Nf/v/Zl
+         OoLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797531297; x=1798136097;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OP6imk8wAZ+T75M68LvXfUVy5hs/4hYJvmqC5eMwBD0=;
+        b=2QTZjBk8LYuHzPrLEZIkYANvOWzQC2IZBnHJ5vILRqT6+pAiqpW0k4sOXx9j9nrNIW
+         R0vLTYZAvzXsCYJIT0nOJi4P2Jilnl+/2Is1RDDBFEKLAcQjTeoLuC+bw6CNlQcmIxzB
+         KPRj782nMTEyxKFHM8iAIj86TnvFO2wFag/b7vnVtpuLR38Z8OVHKz+kQoOHXxKob5mT
+         29wFG+JlZmnHp+NLISMqFxPns6FsduYnIjsowFv9/4s/IcewXUsp32HTlNUYx6oBeARG
+         E8Q9W6GL/Hu6rFpsPHZKBoalPEStlrDA2HxdPereCh7jE3MTWw/yCDnAfML45jPRtNaa
+         6BRg==
+X-Forwarded-Encrypted: i=1; AL+hErHmPKlZLWHwa4KxgfOxBB1uaefwphTID9cp1X1rOZ4ca9l+lMZsyqrVH9uGjJcdvXCN9QLSutXJloOw8RM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzEE0dOcCVLkyZY9LRDoAUs/D2XoVDQpFa76qsPbTfjxwVnm1E
+	/+KzihrBMlcFJDN5q2uF6/45ICH2Ii/Ftod/QLeqFlt9pM6Iet5Eg2B1b25hxSBXQ/sUYXb3gb9
+	uGDgkipvuQhrHTg==
+X-Received: from otgd2-n2.prod.google.com ([2002:a05:6830:70c2:20b0:865:81a4:64d8])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6830:b14:b0:863:6bf9:dde8 with SMTP id 46e09a7af769-86630498be4mr1886066a34.21.1797531297278;
+ Thu, 17 Dec 2026 10:14:57 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:14:53 GMT
+In-Reply-To: <1797531291.series_1_spi_aspeed.v2.00.elbadrym@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,58 +77,110 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMBCE4Vche3aTdkmI+CrGg7SDLJFitkg0h
- He36mnyHebfKMMUmU7VRoZVs86pwB8qCsM13cAai0mcNF78kSdMs73ZyqzgMOg9GhI7tHUvdXS
- dNFTOD0Ovr1/4fPk7P7sRYfnWaN8/D9of/3oAAAA=
-X-Change-ID: 20261218-memory-remove-children-0e93f23d0b26
-To: Santosh Shilimkar <ssantosh@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Minase Ray <nemu1.2500.o.o@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797531290; l=1158;
- i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=JciEls2jUMfbmCXOf5pSMorIXdNDDFchMyPNq0XE0TA=;
- b=bZBg7WpVnyiG1uoe/hOVO6BrVPgTKPlFjbdENW05+kVPvcP+zZP2NwsGJ8FCCrJX0TC0u/udb
- N6OLdD1DXiZA9ucK3nqV7PmXm/MJunjRmUpLf9ZFBKnci7x7davHxHo
-X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
- pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
-X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
- auth_id=1884
-X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
-Reply-To: nemu1.2500.o.o@gmail.com
+Mime-Version: 1.0
+References: <1797531291.series_1_spi_aspeed.v2.00.elbadrym@google.com>
+Message-ID: <1797531293.series_1_spi_aspeed.v2.02.elbadrym@google.com>
+Subject: [PATCH v2 2/2] spi: aspeed: Avoid 10x repeated reads per grid point
+ during AST2600 2D sweep
+From: Mo Elbadry <elbadrym@google.com>
+To: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>, 
+	"=?UTF-8?Q?C=C3=A9dric_Le_Goater?=" <clg@kaod.org>, Mark Brown <broonie@kernel.org>, 
+	Cooper Huang <cooper_huang@aspeedtech.com>
+Cc: Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	linux-spi@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The TI AEMIF and ARM PL172 memory controller drivers create a platform
-device for each chip select child, but their remove callbacks never
-remove them. After the controller driver is unbound, the children stay
-bound even though the controller has released its clocks and memory. On
-ti-aemif, davinci_nand can then use freed data.
+aspeed_spi_ast2600_calibrate() evaluates all 6 * 17 = 102 combinations of
+HCLK cycle delay and DI input delay, calling aspeed_spi_check_reads() at
+each grid point. Because aspeed_spi_check_reads() performs 10 consecutive
+16 KiB memcpy_fromio() reads (160 KiB per point), a single HCLK divider
+sweep reads up to 15.94 MiB from SPI NOR over AHB MMIO synchronously
+during probe, taking seconds per flash on real hardware.
 
-Remove the child devices before the controller resources are released.
-of_platform_depopulate() cannot be used because the devices come from
-the chip select subnodes rather than the controller node.
+Factor out aspeed_spi_check_reads_n() taking a repetition count, keeping
+aspeed_spi_check_reads() at 10 passes for AST2400/AST2500, and use a
+single 16 KiB pass per point during the AST2600/AST2700 2D window scan.
 
-Tested in User Mode Linux with emulated registers, not on hardware.
-Prepared with the help of Claude Code.
+Measured calibration time per flash on AST2600 EVB and AST2700 EVB
+(200 MHz HCLK, combined with descending divider search):
 
-Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+  AST2700 EVB,  50 MHz: 2.72-2.81 s -> 0.23 s
+  AST2700 EVB, 100 MHz: 3.67-3.75 s -> 0.38 s
+  AST2600 EVB,  50 MHz: 2.02-2.18 s -> 0.19 s
+  AST2600 EVB, 100 MHz: 3.12-3.26 s -> 0.15 s
+
+Comparing 16 KiB x 10 against 16 KiB x 1 across 1020 grid points on both
+boards showed only 1 differing point (which also varied between two
+baseline boots) and identical selected timing midpoints in every case.
+
+Signed-off-by: Mo Elbadry <elbadrym@google.com>
+Reviewed-by: Cooper Huang <cooper_huang@aspeedtech.com>
+Tested-by: Cooper Huang <cooper_huang@aspeedtech.com> # AST2600 EVB, AST2700 EVB
 ---
-Minase Ray (2):
-      memory: ti-aemif: Remove child devices on driver unbind
-      memory: pl172: Remove child devices on driver unbind
+Changes in v2:
+- Dropped the post-scan 10-pass verify-and-retry loop per Cooper's
+  suggestion for simplicity.
+- Added Cooper's AST2600/AST2700 EVB benchmark numbers and
+  Reviewed-by / Tested-by tags.
 
- drivers/memory/pl172.c    | 11 +++++++++++
- drivers/memory/ti-aemif.c | 11 +++++++++++
- 2 files changed, 22 insertions(+)
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261218-memory-remove-children-0e93f23d0b26
+ drivers/spi/spi-aspeed-smc.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-Best regards,
---  
-Minase Ray <nemu1.2500.o.o@gmail.com>
-
-
+diff --git a/drivers/spi/spi-aspeed-smc.c b/drivers/spi/spi-aspeed-smc.c
+index 8c7bdf24e..8f3be7802 100644
+--- a/drivers/spi/spi-aspeed-smc.c
++++ b/drivers/spi/spi-aspeed-smc.c
+@@ -1142,12 +1142,13 @@ static u32 aspeed_spi_segment_ast2700_reg(struct aspeed_spi *aspi,
+ 
+ #define CALIBRATE_BUF_SIZE SZ_16K
+ 
+-static bool aspeed_spi_check_reads(struct aspeed_spi_chip *chip,
+-				   const u8 *golden_buf, u8 *test_buf)
++static bool aspeed_spi_check_reads_n(struct aspeed_spi_chip *chip,
++				     const u8 *golden_buf, u8 *test_buf,
++				     unsigned int count)
+ {
+-	int i;
++	unsigned int i;
+ 
+-	for (i = 0; i < 10; i++) {
++	for (i = 0; i < count; i++) {
+ 		memcpy_fromio(test_buf, chip->ahb_base, CALIBRATE_BUF_SIZE);
+ 		if (memcmp(test_buf, golden_buf, CALIBRATE_BUF_SIZE) != 0) {
+ #if defined(VERBOSE_DEBUG)
+@@ -1160,6 +1161,12 @@ static bool aspeed_spi_check_reads(struct aspeed_spi_chip *chip,
+ 	return true;
+ }
+ 
++static bool aspeed_spi_check_reads(struct aspeed_spi_chip *chip,
++				   const u8 *golden_buf, u8 *test_buf)
++{
++	return aspeed_spi_check_reads_n(chip, golden_buf, test_buf, 10);
++}
++
+ #define FREAD_TPASS(i)	(((i) / 2) | (((i) & 1) ? 0 : 8))
+ 
+ /*
+@@ -1514,7 +1521,7 @@ static int aspeed_spi_ast2600_calibrate(struct aspeed_spi_chip *chip, u32 hdiv,
+ 
+ 		/* no DI input delay first  */
+ 		writel(fread_timing_val, TIMING_REG_AST2600(chip));
+-		pass = aspeed_spi_check_reads(chip, golden_buf, test_buf);
++		pass = aspeed_spi_check_reads_n(chip, golden_buf, test_buf, 1);
+ 		dev_dbg(aspi->dev,
+ 			"  * [%08x] %d HCLK delay, DI delay none : %s",
+ 			fread_timing_val, hcycle, pass ? "PASS" : "FAIL");
+@@ -1530,7 +1537,7 @@ static int aspeed_spi_ast2600_calibrate(struct aspeed_spi_chip *chip, u32 hdiv,
+ 			fread_timing_val |= delay_ns << (4 + shift);
+ 
+ 			writel(fread_timing_val, TIMING_REG_AST2600(chip));
+-			pass = aspeed_spi_check_reads(chip, golden_buf, test_buf);
++			pass = aspeed_spi_check_reads_n(chip, golden_buf, test_buf, 1);
+ 			dev_dbg(aspi->dev,
+ 				"  * [%08x] %d HCLK delay, DI delay %d.%dns : %s",
+ 				fread_timing_val, hcycle, (delay_ns + 1) / 2,
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
