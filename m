@@ -1,134 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496410;
-	b=Kirp9u29f4qpkJNqdVO0QCBCjs6VbA0c+FzO4ukb4zxkOaz/O4jTzW2iRMf36NbB6my7
-	 wMOK1Yfj2NKOGbawqNkayK1NJqONfxwXMLtE4c4of/LeXIQlSy66g0l8JfbYp7zAbIr0P
-	 BjyZ46G/Ft/8za4t7jycjHobbnOx28R69ISLF+roZhP8jtpx1ok9FqYea1ICPmC5RCmGF
-	 3kOxCcEWqDcRtbOqVSUw/hmMkSSzBf0On/i+5EFX+xYf5jHe8mnEyi5tbucdbyDKarZbC
-	 Xxm4Na0gJZMU5jmRnh/S/njYUveZ4AuW8S5C88GrzBJL1X8wILTDmLnnzrLokeOm0Ew==
+	t=1797496436;
+	b=IzMRLWdMBcTgjfcqK0bHWeS71thzDgz43MWcH1+EzjxTtn+GiWQgffYDG12GhNjE6HH8
+	 Pio4NoMG3J5BAAk68eBtzuTkLB69hU+wXfy1PQqWM6UCq0YpDGHsR9uD5/krvzKGtSZN5
+	 03tPhQOvK4hnEN4TPNWZYiwdks3p801pt2SRrWfXM1lQNlHgpGRZX08/2beH+LPqdS8Gn
+	 NqiVAc4eBsWbNL+OAUsIYh/Mm/JxRMeHZbDIkFWAjNN1nSkQiksPXrnJ9ffUIh/HtxcFY
+	 N12ZWpwrcmK20mzVSm0TLQ6FYMIkWAtkb4A5MuZogFBAKJ1k/otO1prZMjEi/tJpdcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496410;
-	h=DMARC-Filter:X-UUID:X-CID-CACHE:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:
-	 X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:
-	 X-CID-RHF:X-UUID:Received:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
-	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
-	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
-	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=kRsJaf6Lh49bg6n+/iAUBisWQ5vevkHlLUT8/DfyluQ=;
-	b=aUCACG1GN3i8KcgP+K70b7wfOBLe6Emnoxfv0BmMhwXrouoPgaujHfcRdIyXDkq8IEXF
-	 J2Dps2Z+j+l6nuShP+PKdNT7svXbRiq1L83Vdb4Oq7WjK2Fe2VSsR4NorJCn8gp4dHeVD
-	 Hcxaq86m3zFcJJBbbJ7KncbuKAj6LAO6FMdY2yCfLnhDvbVnRPOipivFMi5wSjfC08Iv1
-	 YQDBz0/FyrJYCZQLPHcxT3Jz9yz13k6u0QY6vNGluyV3YMqI569nwWLX9Arizr4MAmPE/
-	 5f1LBRp1p+Ogex6QcNQY5CgGRHy4KfUvdTELqytPw1A2r54/9IXSYNzqYhs7TD0cnkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496436;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:Sender:X-CM-SenderInfo;
+	bh=niSaiL1lb2VSjnkzDwOCeC4tKWVyZ1cFkRhS8hgWvMA=;
+	b=u3FlyoT7P+DDT0DX7uM5Lldv5KQQD6s/b7urAWMIV4Q9kGjTeJlRBjGDhvCcLLJ09NOD
+	 eJ7wYt0N/5We/nEMpiy4nojHr4Qj1BqQyuo8vo5zWEMdTJlMRWf/lISLmDK1PmVjjRVek
+	 XUXfg0JVzDFBR8zaRzpQ97nOKNPyHpTJOReu/ZAVZgai8zCF4U7mq/8ozAIZ9UUc01MaG
+	 vIqnDOlIs8SyIAG+R9A2Qxi/2eEPxROwBNYG8PiwKN2B9e9erJ7tFoNh+f64PbrzZRbMi
+	 8CDlxon9kd5U2VqTXu8GcM3BuD9p1m3hSDOroLA2bluDFidS1ubJczLDiupcWHXdS6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=compal.com;
-	spf=pass smtp.mailfrom=compal.com;
-	arc=none smtp.remote-ip=59.120.207.196
-Received: from tpecef21.compal.com (exmail3.compal.com [59.120.207.196])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UNZ9iy0q;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39CC606A32C;
-	Thu, 17 Dec 2026 08:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F39CC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
-X-UUID: 8092e192f9f411f1b2470fb4f881575f-20261217
-X-CID-CACHE: Type:Local,Time:202612171616+08,HitQuantity:6
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.20,REQID:2aac2310-2898-4265-8512-32db612818ef,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:291e20b,CLOUDID:eba7e8cc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
-	:0,Content:0|14|51|99|100|102|152,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:
-	0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,
-	BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 8092e192f9f411f1b2470fb4f881575f-20261217
-Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef21.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1496265366; Thu, 17 Dec 2026 16:33:14 +0800
-X-UUID: 7d5429b4f9f411f1907ca11d1ee29896-20261217
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.15,REQID:e10b29c7-baa5-4842-ab68-a83ec9977765,IP:0,U
-	RL:0,TC:0,Content:50,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:50
-X-CID-META: VersionHash:e276073,CLOUDID:0dcfe8cc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
-	888|898,TC:-5,Content:3|15|50|99|-30,EDM:-3,IP:nil,URL:0,File:130|132|133,
-	RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP
-	:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 7d5429b4f9f411f1907ca11d1ee29896-20261217
-Received: from sdbmbx13.tpe.compalcomm.com [(10.113.2.137)] by sdmg11.sdbg.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES128-SHA 128/128)
-	with ESMTP id 1603229327; Thu, 17 Dec 2026 16:33:09 +0800
-Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
- SDBMBX13.tpe.compalcomm.com (10.113.2.137) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Thu, 17 Dec 2026 16:33:05 +0800
-Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
- SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
- 15.02.2562.058; Thu, 17 Dec 2026 16:33:05 +0800
-From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
-To: =?big5?B?V2VuLVpoaSBIdWFuZyAotsCk5afTKQ==?= <Wen-Zhi.Huang@mediatek.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>, Sergey Ryazanov
-	<ryazanov.s.a@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, "Andrew
- Lunn" <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
-	"Jakub Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	=?big5?B?U2hpLXdlaSBZZWggKLitpGi9bik=?= <Shi-wei.Yeh@mediatek.com>,
-	=?big5?B?TWluYW5vIFRzZW5nICi0v7nFwkUp?= <Minano.Tseng@mediatek.com>,
-	"Matthias Brugger" <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
-	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>
-CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>
-Subject: RE: [PATCH net-next v15 1/6] net: wwan: t9xx: Add PCIe core
-Thread-Topic: [PATCH net-next v15 1/6] net: wwan: t9xx: Add PCIe core
-Thread-Index: AQHdjf1WTGhVBawUNki8vT/IsCid4rdg5B17
-Date: Thu, 17 Dec 2026 08:33:05 +0000
-Message-ID: <51aadd998831417fa3e4441b7c79dab8@compal.com>
-References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
- <20261209-t9xx_driver_v1-v15-1-14d1ca382e75@compal.com>,<JH0PR03MB780710484EDC7FF2C7DDFB59DA5D2@JH0PR03MB7807.apcprd03.prod.outlook.com>
-In-Reply-To: <JH0PR03MB780710484EDC7FF2C7DDFB59DA5D2@JH0PR03MB7807.apcprd03.prod.outlook.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30386.004
-x-tm-as-result: No-10--10.054000-8.000000
-x-tmase-matchedrid: tkB2VEODQ1cuv++HU7VXryRFbfQbCufdN0X64jGy2dbsEpKlvft9qgXQ
-	/FHYuDw+He/Upp/4ecRtVWnZex/TYtKRE65aapCPLCUZCoB5ayhMcXTtIy+r5LdQknz6f/hFSkz
-	4oiO7IAuXWGr9cJmgVFuz8RZ81JM9H+6T9yph9YRgFLgE7TxyQzrXh1RlDGfghE17EBM1S6J4rZ
-	uYvUmyxjf8MHPNq3cEyrzRjZhtElOvngkjHjojpGwZG2qI2OBsWa6vTkKxwrLRSbyPS2HFdyJsZ
-	0L4JGotA5sjMuzcYBZ5MplrLPgz95rNoit7uwW7rC9QjLSEp8Si1+hGBJaCT1+FZ6osY68QtexY
-	btI/Upg=
-x-tm-as-user-approved-sender: No
-x-tm-as-user-blocked-sender: No
-x-tmase-result: 10--10.054000-8.000000
-x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30386.004
-x-tm-snts-smtp: 1D3B574054A7F27A17AAD298C5B2A50E1D921653DC3240F4A263CAEF9254F4DD2000:8
-Content-Type: text/plain; charset="big5"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537C7606A684;
+	Thu, 17 Dec 2026 08:33:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 537C7606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UNZ9iy0q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ni
+	SaiL1lb2VSjnkzDwOCeC4tKWVyZ1cFkRhS8hgWvMA=; b=UNZ9iy0qMAyS4ikkCa
+	Vt2x4edjyMUMoQmW63BxEVlJXhStDe9sawJ8FcZmwZMi9yFqOlQUmDOdhwGxeduH
+	moAnJT8wCYbCCiQUdEIoWZfeN19hA6Ywc2Rv+SGQkbbwszehzv8AvO0WHElvZ24m
+	bTb+j4p76BxSaSLxczF6LGLI0=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBHTpdHniNrRWDdOQ--.34552S2;
+	Thu, 17 Dec 2026 16:33:11 +0800 (CST)
+From: Shida Zhang <zhangshida@kylinos.cn>
+To: Carlos Maiolino <cem@kernel.org>
+Cc: linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Christoph Hellwig <hch@infradead.org>,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Brian Foster <bfoster@redhat.com>,
+	Eric Sandeen <sandeen@redhat.com>,
+	zhangshida2026@163.com
+Subject: [PATCH v4 0/2] xfs: optimize getbmap shared-extent lookups
+Date: Thu, 17 Dec 2026 16:33:09 +0800
+Message-Id: <20261217083311.2455975-1-zhangshida@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,15 +64,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wBHTpdHniNrRWDdOQ--.34552S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAF4ktFyrGFy7Cry5Zw4DXFb_yoWrKrWkpF
+	Zakr45Kr4kta4fZ3s3Aw18Ar1fWws7GF45ur93Gr13Za43AF1xAw4S9F15u34UCry8Kr1Y
+	vr4q9w1v9F1UXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ulg4hUUUUU=
+Sender: zhangshida2026@163.com
+X-CM-SenderInfo: x2kd0wxvklvtasqslqqrwthudrp/xtbC6AldaWsjnklaGwAA3L
 
-T24gVGh1LCBEZWMgMTcsIDIwMjYgYXQgNDowNCBQTSBXZW4tWmhpIEh1YW5nDQo8V2VuLVpoaS5I
-dWFuZ0BtZWRpYXRlay5jb20+IHdyb3RlOg0KDQo+IEkgdGFrZSBpdCB0aGUgbGluayBjaGVjayBp
-cyBwbGFjZWQgaGVyZSwgcmF0aGVyIHRoYW4gYmVmb3JlIHRoZSBmaXJzdA0KPiBNTUlPIGFjY2Vz
-cywgc28gdGhhdCBpdCBjb25maXJtcyB0aGUgZGV2aWNlIHN1cnZpdmVkIHRoZSB3aG9sZSBpbml0
-DQo+IHNlcXVlbmNlICh0aGUgcG9zdGVkIE1NSU8gd3JpdGVzIGFib3ZlIGNhbid0IHJlcG9ydCBh
-IGxvc3QgbGluaykgYmVmb3JlDQo+IGJ1cyBtYXN0ZXJpbmcgYW5kIGludGVycnVwdHMgYXJlIGVu
-YWJsZWQuIE1ha2VzIHNlbnNlIHRvIG1lLg0KPg0KPiBSZXZpZXdlZC1ieTogV2VuemhpIEh1YW5n
-IDx3ZW4temhpLmh1YW5nQG1lZGlhdGVrLmNvbT4NCg0KWWVzLCB0aGF0IGlzIHRoZSBpbnRlbnQu
-IFRoZSBoYW5kbGVycyBhcmUgYWxyZWFkeSByZWdpc3RlcmVkIGF0IHRoYXQNCnBvaW50LCBidXQg
-ZXZlcnkgaW50ZXJydXB0IHNvdXJjZSBzdGF5cyBtYXNrZWQgdW50aWwgYWZ0ZXIgdGhlIGNoZWNr
-Lg0KDQpUaGFua3MgZm9yIHRoZSByZXZpZXcuDQoNCkphY2s=
+GETBMAPX reports a file's extent map.  On a reflinked file it must mark
+which extents are shared, and it asks that question once per written
+extent.  Every query pays a fresh refcount btree cursor and a root-to-leaf
+descent, so a full-map walk over a reflinked file spends most of its time
+in cursor setup and descents.
+
+The real users are xfs_fsr (defrag), xfsdump and xfs_io -c bmap.  This is
+a diagnostic path, not a hot one, and there is no production report behind
+it; the win is modest and isolated to GETBMAPX, and the hot iomap/CoW
+callers are untouched.  The per-extent cursor setup is clearly wasteful
+and the fix is contained, but we concede it is not a performance-critical
+path.
+
+The series:
+  1. reuse the refcount cursor in getbmap - hoist the cursor, AGF buffer
+     and one empty transaction across the walk; release at least every
+     128 queries to bound the AGF hold.
+  2. step the getbmap refcount cursor forward - step the cached cursor
+     with xfs_btree_increment() instead of re-descending, bounded by
+     XFS_REFLINK_SHARED_ADVANCE (8 fsblocks).  The walk is implemented once
+     in libxfs (xfs_refcount_find_shared_walk); xfs_refcount_find_shared()
+     becomes a one-shot wrapper.
+
+Performance (kernel-isolated GETBMAPX loop, mkfs -m rmapbt=1,reflink=1
+-d agcount=4, v7.4-rc6, Kunpeng 920 + NVMe, mean of three interleaved A/B
+runs, srcversion verified per leg):
+
+                      original    series tip
+  contiguous 10000    13010 us    2314 us  (5.6x)
+  scattered 3000       3804 us    2286 us  (1.7x, no regression)
+
+The hoist alone (patch 1) is 3.0x on the contiguous file; a CoW-fragmented
+reflinked file with many shared/unshared boundaries is 9.3x.  bmap -v
+output is byte-identical to base on every layout tested.  The AGF hold was
+measured against a concurrent allocation-churn writer in the same AG: the
+writer's p99 with the batch-128 hold overlaps the original, and the
+multi-ms tail is present with and without the walk (patch 1).
+
+Changes since v3:
+  - Gate the empty transaction and the cache on a multi-entry data-fork
+    walk of a reflinked, non-realtime inode (bmv_count > 2), so non-reflink,
+    single-entry and RT walks do not allocate an unused transaction (Eric,
+    Sashiko).  Use bmv_count rather than if_nextents so a single extent
+    with many CoW boundaries still benefits (Sashiko).
+  - Consolidate cache cleanup into xfs_reflink_shared_cache_destroy()
+    (release + cancel transaction in one place); rename _done to _drop
+    (Eric).
+  - Justify the batch size in patch 1 by the AGF-hold bound and the writer
+    p99, without referencing the advance (Eric).
+  - Comment the find-end asymmetry; move the walk doc comment onto its
+    function (Eric, Sashiko).
+  - Style: } else {, drop a stray blank line and the now-internal _drop
+    prototype from the header (Eric).
+
+Sashiko also flagged an out-of-bounds read when a reused cursor meets a
+corrupt refcount btree.  We confirmed it is real, but it is a pre-existing
+generic btree traversal bug: a wrong-level sibling/child block is accepted
+because the verifier checks bb_level only against the tree height, not the
+traversal level.  It was independently reported by David Lee (OpenAI
+Security / Trail of Bits) [1], and Dave Chinner's review [2] directs the
+fix to be centralized in xfs_btree_lookup_get_block() rather than added to
+the cursor descent.  That is a separate btree-core change, so it is not
+carried here; this cache is correct on a healthy filesystem.
+
+[1] https://lore.kernel.org/linux-xfs/20260731120344.558808-1-david.lee@trailofbits.com/
+[2] https://lore.kernel.org/linux-xfs/am0voArOlA31WBC3@dread/
+v3: https://lore.kernel.org/linux-xfs/20261216141454.1903868-1-zhangshida@kylinos.cn/
+v2: https://lore.kernel.org/linux-xfs/20261215140236.1182707-1-zhangshida@kylinos.cn/
+v1: https://lore.kernel.org/linux-xfs/20261208084307.33860-1-zhangshida@kylinos.cn/
+
+Testing:
+  - bmap -v byte-identical to base on contiguous, scattered and
+    CoW-fragmented layouts.
+  - xfstests reflink/clone/getbmap subset passes (only the pre-existing
+    xfs/588 fails); parallel unshare/re-reflink race and crash/recovery x3
+    clean; xfs_repair clean.
+  - Full xfstests -g auto on the series-tip binary (v7.4-rc6): 1166 tests,
+    29 failures - the exact environmental set that reproduces on the
+    unpatched base kernel; no regression.
+
+
+Shida Zhang (2):
+  xfs: reuse the refcount cursor in getbmap
+  xfs: step the getbmap refcount cursor forward
+
+ fs/xfs/libxfs/xfs_refcount.c | 192 ++++++++++++++++++++++++-----------
+ fs/xfs/libxfs/xfs_refcount.h |  19 ++++
+ fs/xfs/xfs_bmap_util.c       |  34 ++++++-
+ fs/xfs/xfs_reflink.c         | 141 +++++++++++++++++++++----
+ fs/xfs/xfs_reflink.h         |  24 +++++
+ 5 files changed, 330 insertions(+), 80 deletions(-)
+
+-- 
+2.34.1
+
