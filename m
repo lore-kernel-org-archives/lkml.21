@@ -1,65 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530740;
-	b=GIjQaUnQ7zPn2+ziQWW5yOg1kOJy071kZ+yPdc43Q8GbV0Sh/Lyb1d6AOPE3FK8kMWCr
-	 Z1y3QBzRtjQEo8/uZrRTHUVuBqUKQsmxJSUcLckGwv7zg8PO4+fNAXCtRzXv4Amdcea6l
-	 lzEYbddbwf5h6lr4ztTMSO/jevqZxXXaJ0o9MOucHYQ5N3yPJnDm6A/2ahUf07Lzt77sW
-	 KrS1bQkmaxi1C6zsDu7rosLT2NwaB9URdMW36udzlP4s7y2velaKGoWsCktbNHvsaOhWh
-	 4MTo0G+kVInSmx6+uIwNc/+/GJa1kXXuoDTZyCYqf2++GpYmNGWpa041lZXLuKsQGkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530740;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9Z7Zis2Ts4CH//1OAx2wdcGSplw13uLstzOtii0fdgM=;
-	b=YVHiPhaCZhqNbZKbr27yCWG7sbea1f3PYfPeErX2NEv/KJObJXGenrimRLQ/w9oHEEZU
-	 7pjv2zHUleKt9lX/MuML7UPL6n0EB5/nLpH56GPbK/q0E7tch3TivYM6SeTWpAXRKWgWs
-	 m8Aq9gUqAyolAMfvL+5GFSmU8AwoR+V01WSz38witu9nrhtyv92+E8R5LzlfHmZDfd3sf
-	 fJeRevCKIkMPmtDWqseJ+qoRVVW1TJ9B2J2RmzHMv5QhGjRWlI+BDbhXZjO8MVFKARMeQ
-	 TcJIuZzs8+Y/w74BJfcbKHunR7QXuxUhy0txmozrzSoT+6hQR7ocfL6L1lt7rnC8Nig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GroWVSwI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797530758;
+	b=NznJdjRfSrIjUxTuH+xyzzA5Zl5Ko0XuER7GgKHpHKSHcAtRp/Ij7V8tZxI13WDiX5aP
+	 HZxdWrYIn4BBlWq8Tdgc7see7nSc2qasp8sWvnHx4QxcHcg2OtDNXr2mSgOOXQ6ouwqAz
+	 qfc/XN5B0nFLhm1OB9cdqFPDCvOmrXqmKD//HFgedSWfAyf4LC+6r3F5QO5oLavMcWgQw
+	 inNa85g+0sLFwDugqOdkF28SZUs8QR8jomcqJZzueN3U4wuDeosRBck3Tbfbw8GX3ncsK
+	 8Wf7AtRhsTLClyW7F8zV3nOsHB0nzpAMXxmmcZicsnU9NBCm2DK7MNFG2VrKERxyWsA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530758;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
+	b=JuVkLS73B9lzaOEd6Foqx/lRZqMCHO8AlFoleLDkRzvJ248XVoFUDzHQPauhbafEK1MB
+	 mKIZEsr7sHpPDGqcyBDoSVwUyi/PsYYflWm9yYAutiV1kfMQoThJ8KgngS6cPviaLGyIZ
+	 vrqYltNy4vFauTH1bSzfFA1LUiICadDfzip55wcSekWyLI7EdXsVnrFvCc/ZlFCR+yoiB
+	 cyRXKzpM6SE/M+rBjWBwNq8PypITkdv8z+AUdrDoal+bEKgcO1fJuGHKxm/EgbpfE/hX/
+	 2Ppsa0P6nTjMtQRLJRxudItGY3BvC2dHxb4lVaUIBK+PTZ15ILAjcqPZoGvjktyjbdQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KXzXT6GW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3177B606A32F;
-	Thu, 17 Dec 2026 18:05:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD5C1606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:05:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD5C1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GroWVSwI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840071F000D9;
-	Thu, 17 Dec 2026 18:05:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530739;
-	bh=9Z7Zis2Ts4CH//1OAx2wdcGSplw13uLstzOtii0fdgM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GroWVSwIPgaU8r58E3WQoj4VohnAEiTNQy18CnXbBCsCcGDPntBHRY2b8p5wozMsJ
-	 LzeEPVNwPyYzvY5BX86/aHaC6I8jJ1pMAF17xnF7EqKRBXtE8182ce1qUnPI6G/R3S
-	 nRm79RMxwf/VjICn5SQ4q6pGQ+S4QdCPZCza6cm0KA1nSv0w5mMnEXA9BTRUr8Cm6C
-	 U1qvB6hfCd/nnpGo3C9Itqst9adPKGY2++bKinukhftYKVhqySkMtFFW0uCVAgK5X+
-	 jJED3d9L7fSe1O1sN1lNtrjUzK1SZMwViYvfn858+QOMoCQ5v4UI+gmXpwoKnsHSuD
-	 RGwGvjB+Tdo7Q==
-Date: Thu, 17 Dec 2026 12:05:33 -0600
-From: Rob Herring <robh@kernel.org>
-To: Karunika Choo <karunika.choo@arm.com>
-Cc: dri-devel@lists.freedesktop.org, nd@arm.com,
-	Boris Brezillon <boris.brezillon@collabora.com>,
-	Steven Price <steven.price@arm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>, linux-kernel@vger.kernel.org,
-	Akash Goel <akash.goel@arm.com>,
-	Lukas Zapolskas <lukas.zapolskas@arm.com>,
-	Chris Diamand <chris.diamand@arm.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 01/17] dt-bindings: gpu: panthor: Add v15
- virtualization driver schemas
-Message-ID: <20261217180533.GA343408-robh@kernel.org>
-References: <20261209161518.3540772-1-karunika.choo@arm.com>
- <20261209161518.3540772-2-karunika.choo@arm.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KXzXT6GW
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-560369c1dbbso3111cf.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:05:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797530757; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YnXbWTMX5iMDoa8Fk9iIegbDS9DOnUWIGKNd4ytwGEAJIPQm37Qdx/j7naLGaaYax6
+         2mhp7FNo2lqUEQJmXzdzzta8w47yYZ7mOKvpTil5itKNeSK8pCwkA6s3+rxAG4ZfMqPF
+         baS33U+MADDg55YiTlCkr1FzlPQ6OPuT4OB1bOZ6dUprpQdMeSdTGB73qkrRYP/n9/v0
+         ak2Cp7xdKWCRPNDtmSpusbcASlaDUWNvu9eCACHLCGUlM7EtGX3krnNA+djfy3YbYAHT
+         RpNpSgnsXhgTh4j7OoKMOKr7yqhNiD8qhapawftZjYSUXAbwQplm1H4S5xJijqNTEmjN
+         xRqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
+        fh=cglrZTjyQXUPL6G376nqIvI9TPAfMyD0GjkdOer7BHA=;
+        b=aNPVhrh/yNvDJxI1/Uu8Czp3qRUkddt5h6xZB29l+YE02EsVAj77nYVzMhb5PPxk5N
+         sqVmHmrMslDHQVwSyJuDg8YmPJkgf95i+yIFHYoKIr4vVpjIUVZzAC4N1z0q2gMKejEv
+         aL1NYkVuzqlVrSa+m1aegtByIKgu4SLtzHZAlqgAboYphYI/FjlR8inIMRz71KD8mes5
+         WzCeRjy5KIu8Qwi0NIYxKYGtSjctv0KEqBnABG1+wb6aQsOs9c1ieyZA/K9KEOcaCpwf
+         QFTurF07k5i1ALg61EiAt8p0tKKerqUN2Zbbo9A+aejg7YdAjAKm1bmdElLjNSpj9EIe
+         KG3w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797530757; x=1798135557; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
+        b=KXzXT6GWTZzpOEuJ2rtd0v1JH7NovUCB5RAC5CYFvXtRkZAnXWSUZUtegyaC48YuRk
+         EIpzNW+9umsXzftYSs9QysIxybeGCv83O2X8ljPLXZQL00bFsmXHiZoBkAXmjzGZaKqh
+         7Qw7Etytkyppi5h3vDds8vWfpGz93KtFniPQ/tk9ejLIch5ohuGpD7+rxCz4P6s5yJ24
+         15lBIAs7JUTKWpffe7+otCto9udakpZswTPNQuc+HU7XlSyc6xhZ72GI6l2o+yiVarsb
+         vP8jwHUNL10cg3aZKp+wknY+fywZdtD8M4JKXg1yV0W8f2HwFKdAZ5a75Wlv5MPoidSV
+         Hwyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797530757; x=1798135557;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
+        b=n/Jcsu3GfgKt3bhFPubEYqCQ0TozZDLBojWue7LsySDNqXjsbr0oc9XJRbmz1IegnN
+         rmjHlVZyX+SLtUE6fCcAW1XRgm4i4LEMoa72NZQ+NGyFXpIWvgElV0E086QTHQHmo9a6
+         KWuy+2FkrGYzdmriDW2BRHdnBrlFjQVbKuwA8r+XO+YsipPHVyFiqihn9LY5UijJgmLO
+         Ez5+6iVO2XDnAQz1qy+0jLbPKiGY3Lpz0aex69cN5l2d7tZoxxxi25dAs7btRw356e3s
+         o8fS7LV2Jvap4Wpa2AfroxzDfxZoZVFHcMBmDmYwlL50OMQIECZ3uhTLWKzclYmS4wtG
+         KodA==
+X-Forwarded-Encrypted: i=1; AL+hErH1CQvNB/PjsS1cs7LrMIXDjlIJtcrTWnu5FEcBBC8DIEEbr8dlxT53UQDkz5uutfLaG1qYMgqTCKLrod0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuHd5kkOfcTxghgwcMN/Jnx9B3sfrlzKpyDWBOhXUq2b9MBQjW
+	UJHRfxdhlOzdDdItBEnZuPGjUgFR8HAC/K/1M9YpuMZoGldEtV1/6E3LJ+9uSM1PVlyjExezdAy
+	wAF5TUA60JoUy2F8ZefoXC7u5z3wzK0ZqRew/JQVk
+X-Gm-Gg: AZFdTZfJw+Hjx15T4hkJ2iV/FE+YonipYgd26FDl7CiOVAuIR3TpzBODFhlxjinZvMx
+	gNWMRTLGOeCBmRxtbDMjXsCxBWfvxvrgp543mRu/xa9ONCLmC38ocrE4dQv1GkMm2HTwpvn/F4v
+	4f9vY6tEVWPV7PksjmY9QUiube8AOrK1C8cLJwIXD5uOBDxYPLNmoukRZaGEFY/tmcDnp57g4Lm
+	fPgBUzkjIhWOPowxIraKEWMrIEwqgJ8gCvPGnIBZa87uC7k5t6lqbH3gi547P/Id0ZBTnD5f6pW
+	tcQOtX6hSoFv3WShWIhpfhEVj4jeIj98Af/ZLA9ca6E3DpIZZHyTr+np/ou9/yiaLVLaENs6ohQ
+	qL7hwJ2I2rbjgj0N8QQwpTpk9lSaSmnxA7Ch5cZ1k9iseuZjZMkVV93TaXvA/TfqgiYgQuk9pbp
+	hLCCn7aQZweDH+
+X-Received: by 2002:a05:622b:3cb:10b0:531:282:6560 with SMTP id
+ d75a77b69052e-5605aa5c4f6mr1627751cf.15.1797530756333; Thu, 17 Dec 2026
+ 10:05:56 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,624 +105,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209161518.3540772-2-karunika.choo@arm.com>
+References: <20261217054630.1711222-1-irogers@google.com> <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
+ <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+ <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com> <20261217085607.24ae69f8@gandalf.local.home>
+ <20261217105937.13df4392@gandalf.local.home>
+In-Reply-To: <20261217105937.13df4392@gandalf.local.home>
+From: Ian Rogers <irogers@google.com>
+Date: Thu, 17 Dec 2026 10:05:44 -0800
+X-Gm-Features: Aa3M54oF9UaPOV2K_ILjc_RhiGFdV9-zZLFpET_u2QDRhJ883n39BTmCWUeo7Ew
+Message-ID: <CAP-5=fUD1XVa8s2i5pBSm+n1cjV5cLormcvBYUnUxvazK6PxFw@mail.gmail.com>
+Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Borislav Petkov <bp@alien8.de>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, jremus@linux.ibm.com, jpoimboe@kernel.org, 
+	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org, 
+	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, 
+	catalin.marinas@arm.com, will@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com, 
+	aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org, 
+	hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, 
+	borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org, 
+	luis.augenstein@tngtech.com, maximilian.huber@tngtech.com, 
+	gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org, 
+	shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org, 
+	namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com, 
+	dylanbhatch@google.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 04:14:53PM +0000, Karunika Choo wrote:
-> Mali 5th-Gen AM GPUs expose privileged register blocks outside the job
-> submission window. Add a system binding for AM_SYSTEM and for AM_ASSIGN
-> (on partition-capable GPUs). Add an arbitration binding that identifies
-> the PARTITION_CONTROL and RESOURCE_GROUP register ranges and interrupts
-> by hardware index.
-> 
-> Add a separate binding to describe GPU resource assignments.
-> 
-> - Static assignment of partition controls, slices, and access windows to
->   resource groups, as well as the AXI bus for each resource group.
-> - Initial assignment of access windows and slices to partitions.
-> 
-> The system node references resource group configurations through
-> arm,resource-assignments, and the arbitration node references partition
-> configurations through arm,partition-assignments. Each entry pairs a
-> phandle with the global resource-group or partition-control ID.
-> 
-> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
-> ---
-> v3:
-> - Squash the AM_SYSTEM and arbitration binding patches.
-> - Require the Zena CSS compatible followed by the generic Mali
->   compatible on system and arbitration nodes.
-> - Move resource-group and partition configurations into a separate
->   arm,mali-gen5-am-assignments binding. Each arm,resource-assignments
->   or arm,partition-assignments entry pairs a configuration phandle with
->   a global resource-group or partition-control ID, respectively.
-> - Document that a partition's slices and access windows must belong to
->   its resource group. Each nonzero partition slice mask must be
->   contiguous. A zero or omitted slice mask leaves that partition
->   inactive at boot.
-> - Document that the AM_SYSTEM and GPU nodes must describe the same DMA
->   coherency, either explicitly or through their DMA parents.
-> - Require matching reg and reg-names counts on the system node. Clarify
->   that arbitration reg-names and interrupt-names must contain the same
->   names, but may list them in different orders.
-> - Limit #address-cells and #size-cells on system and arbitration nodes
->   to one or two. Correct the GIC interrupt specifiers in the examples.
-> - Add a partitioned GPU example showing the system, arbitration and GPU
->   nodes together.
-> 
-> v2:
-> - Add an optional AM_ASSIGN register range and require it when the
->   assignments node is present.
-> - Describe resource-group assignments for AXI buses, partition controls,
->   slices and access windows. Add a four-resource-group example.
-> - Allow gpu-arbitration children under the system node and describe
->   #address-cells, #size-cells and ranges.
-> - Drop the panthor-system node-name restriction and remove gpu-supply
->   from the system schema and example.
-> - Use named register and interrupt arrays for arbitration resources,
->   with pc0 through pc3 and rg0 through rg3 on partition-capable GPUs.
-> - Add partition child nodes for initial access-window and slice masks.
->   Add a partition-capable arbitration example.
-> - Reference arm,mali-gen5-am.yaml for GPU child nodes and move the
->   MAINTAINERS update to the GPU binding patch.
-> 
->  .../gpu/arm,mali-gen5-am-arbitration.yaml     | 167 +++++++++++++
->  .../gpu/arm,mali-gen5-am-assignments.yaml     | 152 ++++++++++++
->  .../bindings/gpu/arm,mali-gen5-am-system.yaml | 229 ++++++++++++++++++
->  3 files changed, 548 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml
->  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-assignments.yaml
->  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-system.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml
-> new file mode 100644
-> index 0000000000000..c827197fe0d2f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml
-> @@ -0,0 +1,167 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +# Copyright 2026 ARM Limited. All rights reserved.
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/gpu/arm,mali-gen5-am-arbitration.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: ARM Mali 5th-Gen GPU Arbitration Device
-> +
-> +maintainers:
-> +  - Liviu Dudau <liviu.dudau@arm.com>
-> +  - Boris Brezillon <boris.brezillon@collabora.com>
-> +
-> +description:
-> +  The arbitration device manages GPU partition-control and resource-group
-> +  blocks. Register and interrupt names pcN and rgN identify their hardware
-> +  indices. reg-names and interrupt-names must contain the same set of names
-> +  but the order may differ.
-> +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - enum:
-> +          - arm,zena-css-mali-arbitration
-> +      - const: arm,mali-gen5-am-arbitration
-> +
-> +  reg:
-> +    minItems: 2
-> +    maxItems: 8
-> +
-> +  reg-names:
-> +    minItems: 2
-> +    maxItems: 8
-> +    items:
-> +      enum: [pc0, pc1, pc2, pc3, rg0, rg1, rg2, rg3]
-> +    allOf:
-> +      - contains:
-> +          enum: [pc0, pc1, pc2, pc3]
-> +      - contains:
-> +          enum: [rg0, rg1, rg2, rg3]
-> +
-> +  interrupts:
-> +    minItems: 2
-> +    maxItems: 8
-> +
-> +  interrupt-names:
-> +    minItems: 2
-> +    maxItems: 8
-> +    items:
-> +      enum: [pc0, pc1, pc2, pc3, rg0, rg1, rg2, rg3]
-> +    allOf:
-> +      - contains:
-> +          enum: [pc0, pc1, pc2, pc3]
-> +      - contains:
-> +          enum: [rg0, rg1, rg2, rg3]
-> +
-> +  arm,partition-assignments:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    minItems: 1
-> +    maxItems: 4
-> +    description:
-> +      Initial partition assignments. Partition-control IDs must be unique.
-> +    items:
-> +      items:
-> +        - description:
-> +            Phandle to an initial partition assignment configuration child of a
-> +            "arm,mali-gen5-am-assignments" compatible node.
-> +        - description: Global partition-control ID.
-> +          minimum: 0
-> +          maximum: 3
-> +
-> +  "#address-cells":
-> +    enum: [1, 2]
-> +
-> +  "#size-cells":
-> +    enum: [1, 2]
-> +
-> +  ranges: true
-> +
-> +patternProperties:
-> +  "^gpu@[0-9a-f]+$":
-> +    $ref: arm,mali-gen5-am.yaml#
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - interrupts
-> +  - interrupt-names
-> +
-> +allOf:
-> +  - if:
-> +      not:
-> +        patternProperties:
-> +          "^gpu@[0-9a-f]+$": false
-> +    then:
-> +      required:
-> +        - "#address-cells"
-> +        - "#size-cells"
-> +        - ranges
-> +
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    gpu-arbitration@50000 {
-> +        #address-cells = <1>;
-> +        #size-cells = <1>;
-> +
-> +        compatible = "arm,zena-css-mali-arbitration",
-> +                     "arm,mali-gen5-am-arbitration";
-> +        reg = <0x50000 0x10000>,
-> +              <0xc0000 0x10000>;
-> +        reg-names = "pc0", "rg0";
-> +        interrupts = <GIC_SPI 17 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 17 IRQ_TYPE_LEVEL_HIGH>;
-> +        interrupt-names = "pc0", "rg0";
-> +        arm,partition-assignments = <&pc0 0>;
-> +        ranges;
-> +
-> +        gpu@100000 {
-> +            compatible = "arm,zena-css-mali", "arm,mali-gen5-am";
-> +            reg = <0x100000 0x480000>;
-> +            interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>,
-> +                         <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>,
-> +                         <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-> +            interrupt-names = "job", "mmu", "gpu";
-> +            clocks = <&gpu_clk>;
-> +        };
-> +    };
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    gpu-arbitration@40000 {
-> +        compatible = "arm,zena-css-mali-arbitration",
-> +                     "arm,mali-gen5-am-arbitration";
-> +        reg = <0x40000 0x10000>,
-> +              <0x50000 0x10000>,
-> +              <0xc0000 0x10000>;
-> +        reg-names = "pc0", "pc1", "rg0";
-> +        interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 17 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 20 IRQ_TYPE_LEVEL_HIGH>;
-> +        interrupt-names = "pc0", "pc1", "rg0";
-> +        arm,partition-assignments = <&pc0 0>, <&pc1 1>;
-> +    };
-> +
-> +    gpu-arbitration@60000 {
-> +        compatible = "arm,zena-css-mali-arbitration",
-> +                     "arm,mali-gen5-am-arbitration";
-> +        reg = <0x60000 0x10000>,
-> +              <0x70000 0x10000>,
-> +              <0xd0000 0x10000>;
-> +        reg-names = "pc2", "pc3", "rg1";
-> +        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 19 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>;
-> +        interrupt-names = "pc2", "pc3", "rg1";
-> +        arm,partition-assignments = <&pc2 2>, <&pc3 3>;
+On Thu, Dec 17, 2026 at 7:59=E2=80=AFAM Steven Rostedt <rostedt@goodmis.org=
+> wrote:
+>
+> On Thu, 17 Dec 2026 08:56:07 -0500
+> Steven Rostedt <rostedt@goodmis.org> wrote:
+>
+> > Ian,
+> >
+> > If you do have changes before Christmas, I'd like you to send another
+> > revision. But perhaps trim the Cc list.
+>
+> If you want, just send them to LKML and linux-trace-kernel@vger.kernel.or=
+g
+> and leave off everyone else to not bother them. That way they will still =
+get
+> reviewed by sashiko and I'll have easy access to them via patchwork.
+>
+> I'm surprised that the x86 mailing list doesn't have a patchwork componen=
+t.
+> Well, I'm not really surprised, as I know the x86 maintainers hate web
+> interfaces ;-)
+>
+> But what is really nice about patchwork, is that it only displays the las=
+t
+> version, so if someone does send 10 versions in one day, only the last on=
+e
+> is displayed. Hence, I'm more immune to the multi-sends than others are. =
+:-)
 
-Do reg-names, interrupt-names, and arm,partition-assignments always 
-match (i.e. same pcN)? If so, that's a lot of redundant information.
+Ack. I will drop everything other than linux-trace-kernel@ and
+linux-perf-users@. Often times it is hard to know which exact list
+someone is subscribed to when they complain about volume. I'm not
+trying to flood anyone's inbox and care more about the content of the
+patches than their delivery mechanism.
 
-> +    };
+Thanks,
+Ian
 
-These examples are incomplete on their own, so please drop. Just one (or 
-more) complete example (so the system one).
-
-> +
-> +...
-> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-assignments.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-assignments.yaml
-> new file mode 100644
-> index 0000000000000..6eafdc98b4185
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-assignments.yaml
-> @@ -0,0 +1,152 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +# Copyright 2026 ARM Limited. All rights reserved.
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/gpu/arm,mali-gen5-am-assignments.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: ARM Mali 5th-Gen GPU HW Resource Assignments
-> +
-> +maintainers:
-> +  - Liviu Dudau <liviu.dudau@arm.com>
-> +  - Boris Brezillon <boris.brezillon@collabora.com>
-> +
-> +properties:
-> +  compatible:
-> +    const: arm,mali-gen5-am-assignments
-> +
-> +patternProperties:
-> +  "^resource-group-[0-9]+$":
-> +    type: object
-> +
-> +    description:
-> +      Resource-group assignment configuration. The target resource-group ID
-> +      is supplied by the referencing arm,resource-assignments property.
-> +
-> +    properties:
-> +      arm,axi-bus:
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        maximum: 1
-> +        default: 0
-> +        description:
-> +          Static resource-group to AXI bus assignment. Valid field values are 0
-> +          for AXI_A and 1 for AXI_B.
-> +
-> +      arm,partition-mask:
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        maximum: 0xf
-> +        default: 0
-> +        description:
-> +          Static partition-control to resource-group assignment. Bit N selects
-> +          partition control ID N. Mask must be disjoint across resource groups.
-> +          Unassigned partitions will be assigned to resource group 0 by default.
-> +
-> +      arm,slice-mask:
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        maximum: 0xff
-> +        default: 0
-> +        description:
-> +          Static slice to resource-group assignment. Bit N selects slice ID N.
-> +          Mask must be disjoint across resource groups. Unassigned slices will
-> +          be assigned to resource group 0 by default.
-> +
-> +      arm,access-window-mask:
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        maximum: 0xffff
-> +        default: 0
-> +        description:
-> +          Static access-window to resource-group assignment.  Bit N selects
-> +          access window ID N. Masks must be disjoint across resource groups.
-> +          Unassigned access-windows will be assigned to resource group 0 by
-> +          default.
-> +
-> +    additionalProperties: false
-> +
-> +  "^partition-[0-9]+$":
-> +    type: object
-> +
-> +    description:
-> +      Partition assignment configuration. The target partition ID is supplied by
-> +      the referencing arm,partition-assignments property. Access windows and
-> +      slices assigned to a partition must belong to the same resource group as
-> +      that partition.
-> +
-> +    properties:
-> +      arm,access-window-mask:
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        maximum: 0xffff
-> +        default: 0
-> +        description:
-> +          Initial access window assignment mask. Bit N selects global
-> +          access window ID N. Masks must be disjoint across partitions.
-> +          If omitted on partitioning-capable GPUs, no access windows are
-> +          assigned by default. Non-partitioning GPUs will have all AWs
-> +          assigned to pc0 if value is 0 or not defined.
-> +
-> +      arm,slice-mask:
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        maximum: 0xff
-> +        default: 0
-> +        description:
-> +          Initial slice assignment mask. Bit N selects global slice ID N.
-> +          The set bits in each nonzero mask must be contiguous. Masks for
-> +          different partitions must be disjoint. A zero or omitted mask leaves
-> +          this partition inactive at boot. Only partition-capable GPUs support
-> +          this property.
-> +
-> +    additionalProperties: false
-> +
-> +required:
-> +  - compatible
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    gpu-assignments {
-> +        compatible = "arm,mali-gen5-am-assignments";
-> +
-> +        partition-0 {
-> +            arm,access-window-mask = <0xf>;
-> +        };
-> +    };
-> +  - |
-> +    gpu-assignments {
-> +        compatible = "arm,mali-gen5-am-assignments";
-> +
-> +        resource-group-0 {
-> +            arm,axi-bus = <0>;
-> +            arm,partition-mask = <0x3>;
-> +            arm,slice-mask = <0x3>;
-> +            arm,access-window-mask = <0xff>;
-
-Looks to me like this is just the OR of partition-0 and partition-1 
-arm,access-window-mask, so it is redundant. Same for arm,slice-mask.
-
-> +        };
-> +
-> +        resource-group-1 {
-> +            arm,axi-bus = <0>;
-> +            arm,partition-mask = <0xc>;
-> +            arm,slice-mask = <0xc>;
-> +            arm,access-window-mask = <0xff00>;
-> +        };
-> +
-> +        partition-0 {
-> +            arm,access-window-mask = <0xf>;
-> +            arm,slice-mask = <0x1>;
-> +        };
-> +
-> +        partition-1 {
-> +            arm,access-window-mask = <0xf0>;
-> +            arm,slice-mask = <0x2>;
-> +        };
-> +
-> +        partition-2 {
-> +            arm,access-window-mask = <0xf00>;
-> +            arm,slice-mask = <0x4>;
-> +        };
-> +
-> +        partition-3 {
-> +            arm,access-window-mask = <0xf000>;
-> +            arm,slice-mask = <0x8>;
-> +        };
-> +    };
-> +
-> +...
-> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-system.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-system.yaml
-> new file mode 100644
-> index 0000000000000..69e4e71aa2062
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-system.yaml
-> @@ -0,0 +1,229 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +# Copyright 2026 ARM Limited. All rights reserved.
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/gpu/arm,mali-gen5-am-system.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: ARM Mali 5th-Gen GPU System Device
-> +
-> +maintainers:
-> +  - Liviu Dudau <liviu.dudau@arm.com>
-> +  - Boris Brezillon <boris.brezillon@collabora.com>
-> +
-> +description:
-> +  The AM_SYSTEM and GPU nodes must describe the same DMA coherency. On coherent
-> +  systems, specify dma-coherent on both nodes unless they already inherit
-> +  coherency from their DMA parents.
-> +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - enum:
-> +          - arm,zena-css-mali-system
-> +      - const: arm,mali-gen5-am-system
-> +
-> +  reg:
-> +    minItems: 1
-> +    maxItems: 2
-> +    description:
-> +      The "system" register region contains GPU system control registers.
-> +      Partition-capable GPUs additionally require the "assign" register
-> +      region for hardware resource assignment.
-
-The partition capable GPU binding is quite different. I think it should 
-be a different schema and compatible.
-
-> +
-> +  reg-names:
-> +    minItems: 1
-> +    items:
-> +      - const: system
-> +      - const: assign
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    maxItems: 1
-> +
-> +  dma-coherent: true
-> +
-> +  "#address-cells":
-> +    enum: [1, 2]
-> +
-> +  "#size-cells":
-> +    enum: [1, 2]
-> +
-> +  ranges: true
-> +
-> +  arm,resource-assignments:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    minItems: 1
-> +    maxItems: 4
-> +    description:
-> +      Resource-group assignments. Resource-group IDs must be unique.
-> +    items:
-> +      items:
-> +        - description:
-> +            Phandle to a resource-group configuration node whose parent is
-> +            compatible with "arm,mali-gen5-am-assignments".
-> +        - description: Global resource-group ID.
-> +          minimum: 0
-> +          maximum: 3
-> +
-> +patternProperties:
-> +  "^gpu-arbitration@[a-f0-9]+$":
-> +    $ref: arm,mali-gen5-am-arbitration.yaml#
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - interrupts
-> +  - clocks
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        reg-names:
-> +          minItems: 2
-> +    then:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +    else:
-> +      properties:
-> +        reg:
-> +          maxItems: 1
-> +  - if:
-> +      required:
-> +        - arm,resource-assignments
-> +    then:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        reg-names:
-> +          minItems: 2
-> +  - if:
-> +      not:
-> +        patternProperties:
-> +          "^gpu-arbitration@[a-f0-9]+$": false
-> +    then:
-> +      required:
-> +        - "#address-cells"
-> +        - "#size-cells"
-> +        - ranges
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    gpu-system@68000000 {
-> +        compatible = "arm,zena-css-mali-system", "arm,mali-gen5-am-system";
-> +        reg = <0x68000000 0x10000>;
-> +        reg-names = "system";
-> +        interrupts = <GIC_SPI 546 IRQ_TYPE_LEVEL_HIGH>;
-> +        clocks = <&mali_gpu_clk>;
-> +        dma-coherent;
-> +    };
-> +
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    / {
-> +        #address-cells = <2>;
-> +        #size-cells = <2>;
-> +
-> +        interrupt-parent = <&gic>;
-> +
-> +        gic: interrupt-controller {
-> +            interrupt-controller;
-> +            #interrupt-cells = <3>;
-> +        };
-> +
-> +        gpu-system@650800000 {
-> +            #address-cells = <2>;
-> +            #size-cells = <2>;
-> +
-> +            compatible = "arm,zena-css-mali-system", "arm,mali-gen5-am-system";
-> +            reg = <0x6 0x50800000 0x0 0x10000>,
-> +                  <0x6 0x50810000 0x0 0x10000>;
-> +            reg-names = "system", "assign";
-> +            interrupts = <GIC_SPI 546 IRQ_TYPE_LEVEL_HIGH>;
-> +            clocks = <&gpu_clk>;
-> +            arm,resource-assignments = <&rg0 0>, <&rg1 1>;
-
-Why can't these phandles just be child nodes here?
-
-> +            ranges = <0x0 0x0 0x6 0x50800000 0x0 0x4900000>;
-> +
-> +            gpu-arbitration@40000 {
-> +                #address-cells = <2>;
-> +                #size-cells = <2>;
-> +
-> +                compatible = "arm,zena-css-mali-arbitration",
-> +                             "arm,mali-gen5-am-arbitration";
-> +                reg = <0x0 0x40000 0x0 0x10000>,
-> +                      <0x0 0x50000 0x0 0x10000>,
-> +                      <0x0 0x60000 0x0 0x10000>,
-> +                      <0x0 0x70000 0x0 0x10000>,
-> +                      <0x0 0xc0000 0x0 0x10000>,
-> +                      <0x0 0xd0000 0x0 0x10000>;
-> +                reg-names = "pc0", "pc1", "pc2", "pc3",
-> +                            "rg0", "rg1";
-> +                interrupts = <GIC_SPI 558 IRQ_TYPE_LEVEL_HIGH>,
-> +                             <GIC_SPI 557 IRQ_TYPE_LEVEL_HIGH>,
-> +                             <GIC_SPI 556 IRQ_TYPE_LEVEL_HIGH>,
-> +                             <GIC_SPI 555 IRQ_TYPE_LEVEL_HIGH>,
-> +                             <GIC_SPI 550 IRQ_TYPE_LEVEL_HIGH>,
-> +                             <GIC_SPI 549 IRQ_TYPE_LEVEL_HIGH>;
-> +                interrupt-names = "pc0", "pc1", "pc2", "pc3",
-> +                                  "rg0", "rg1";
-> +                arm,partition-assignments = <&pc0 0>,
-> +                                            <&pc1 1>,
-> +                                            <&pc2 2>,
-> +                                            <&pc3 3>;
-
-Why can't these phandles just be child nodes here? Or put the properties 
-directly here.
-
-Overall, this binding looks overly complicated. It looks like if you 
-want different partitioning, then you have completely re-arrange the DT 
-nodes. But different partitioning isn't different h/w. It would be much 
-better if the partitioning could be changed with minimal DT changes. If 
-partitions are assigned into VMs, then the partitioning should perhaps 
-not even be in DT as it would be an OS/hypervisor decision.
-
-Rob
+> -- Steve
