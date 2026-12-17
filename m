@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480766;
-	b=px+sRRFUXC19r7KXperPpa0YpPrLU8HFIvYNBjCpOjs8YizOae5RvowycdqPVoorCk1S
-	 ZGtmA5JhegtljKi3cWKpx8vyvrjYpHJt+SI4y+uoyOCO7Z5AFTSDqjAwKeqgitb3MUiS5
-	 N6LYVNnspQ/+t2offX2UccpiGsPhFAG4pHINlC1OVRfzN1yA4HpLH5co6l8n/7dRRZ63l
-	 jJhY9HeD/9XUYd97rj5h1Yp5t9ypCG9xEJPooH3Guj5OpQXEhKFZyNSpk0/FAUHjMg2MP
-	 tbE/+cY7HS6GOAiMjrO8wim56U6c6o1vVFG0ThJSEF/L8p/gPSsPTCPiygc+M8+ETbg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480766;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=c0tL4WWkT2GhAjAn1yXkgb34JsTGRMvj6/yGPZ6nkCE=;
-	b=On5S/WXQQ7pub2FaHtUXrijAwAdY7ysGmwDgpC7zJWHpI2YwqMr3qij4/3KboEN1YMtH
-	 FRV2yEscPVbi6YfxPELb8/SVT1S7rEMdCCcWdMt9hG+lAiQuLTNke9hGqebGg+rGwxsg/
-	 74zJ59ujV4FoTNikVFXEc3TTpRW/BUaPVK0xFaiAQIoVhvG628jt6iAhitWvSYTA0uSGd
-	 pncdgwmrONiwq2YL0n7ej/QLlmEpZy1fFokV29AAEJ4C/jYcvUihJPkA3Wq+wju9KosK/
-	 S4Y4tl/wVyH/NUyuaQVPFrcvk/LmmVfsQU0WP/xOFByKZ3KAjTlegg5EX8XDqeD6ewg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AYadyIpP;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797480778;
+	b=afV/1hMoFrGFun6fnP46qvZ/Bnk2viCRycXbzR5bCAfoUSiqRqt+gzKwLoFUJj5fGBA2
+	 4GTTomoR+zmi7fK4oqqP1cwVwoQiF04h7YNHZ8NHqz35hzbUkA7NYc3stl6eMjK1i7QDg
+	 XZajgj+tMKBhvseJEN2zBNTfhndQn5FDL/jKkOJIBTNp+VAKIT09OH70jxIc5JyqcWSot
+	 wz18r2LxvZalR1wbSs4T21kCsL89fmbsoQfEb7XqMtUT+zabMhO2Yw4Ds7DO6/qdpIDgz
+	 4iKN4dkTyGHKhEov+462TA95NxdzwXaZOjNeo3malbxuSNMqyzsgHZs87rWPj4NgLEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480778;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1NrJ0Y61dAig9WTtCldIGqPkRm91/EaKDDuQK3eHkqk=;
+	b=rN9X8F+NhixgbyelKOSSFpdmMak6Gh9bM3jR9voGq3gJLaUrfH1zo/1/WJ7Nipx0zeZ3
+	 I1fWMbfv54WRsR8Rat0Wa01CszFE8EwEnLbLbpElrfXkIhi8XeYF/+eSjoKGRRyWHhKAi
+	 KQdqr9pmKaplJ4syQzKOKnqqaGEe5gItzyMV2PEVkKNhFoxx26mpA540RoMo61QMjuFY+
+	 us9zVIMKz6OTE4tAUYDcviDFPx9i7pch5sHJrHbGj3B79fQ3VhtqwV6z3j5Zwcaasr0jM
+	 7xFRa8JWlCYPtgZVkBdRuKijfeLnjb/jsD4H9btqSrrfm6Rtp8lDH6vWlN5PPNPjyzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=futuring-girl.com;
+	spf=pass smtp.mailfrom=futuring-girl.com;
+	dkim=pass header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=I12yIzwU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DA2606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:12:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18DA2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC74606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:12:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC74606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=futuring-girl.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=futuring-girl.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AYadyIpP
+	dkim=pass (2048-bit key) header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=I12yIzwU
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so349910a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:12:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797480776; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TvDOvi6RjOvQaaJtLWnl2DlObfjS2ps51dzk/7uvmod+NgLiI7Q5N88mafm4NviNOx
+         +93ZC/X31XDHM7wFm4+DbokHmxphTAbpLISD6qEynR1WK/IvSZtKAIRqmwTJZUSnHN3x
+         Hv8d7mTu3mKiblvr06Gk0FiGfzZR8muW5+YGY6UPXpG1ylhMwbl7dExdli2Uwq05r8Po
+         PwJuiwPhFL97YBpp3O1AdWt3r4kPJzuUAAR8dQWTyj6s3lFcI1nDuPfKdQ1ZA4Ouzw2c
+         IcK3IUkanQOt+Eyv31Eie+1rCAMW0vgPkmheu03+h6fbXKscYzMphN6ZFPwKvqSe/g6o
+         lwsQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=1NrJ0Y61dAig9WTtCldIGqPkRm91/EaKDDuQK3eHkqk=;
+        fh=OuqAPLbUaeegmpV9FDWmldyy2YTTI4mKUmUB+k5L+TU=;
+        b=B9eVYiSURoZ3IFAaSJUXxzHvTQ8bG1D1v1Bb+pV+UV7n5KKCZKVSnD6EagaXltXeSj
+         9x3qepZusm78uC7hJBJ7bC2VVuL0Dslx4PaxvcX+bx5TFraVzmN9NC44pnde07SYYWIh
+         Ho/q9k4QJXaka0GgYOPGTfWZ+JuDnN0djFJxYZqeFh86hNq53ReNnMaLgPDxdWmA0Xbp
+         wDjDB1bOBgRP/7MiK/NETmP6XHL1CHBfcDQHPTDgxKZOKQlij4gxRKPBkiKXFfHSGv/V
+         u8I+SCWYRD3HoUVCUPX2ctSqsvK9QyuS0pqqQrYcfRgpqk/6QDs+JNfU9UJe1yRI5F58
+         bksg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797480765; x=1829016765;
-  h=date:from:to:cc:subject:message-id;
-  bh=c0tL4WWkT2GhAjAn1yXkgb34JsTGRMvj6/yGPZ6nkCE=;
-  b=AYadyIpPFGgHLywMoDdjVT0IPkZ24aF11WUw0ryhWRV592QXkltPIaV3
-   4la7VepPvCsgk/LPojDK0vmP3gZETEu1xcbBH2D8aNJY/1k3oNrjExWiH
-   hZYG4h9nKVUdXe1xBKGa8F6YEaXKkhqbfUxGklDCZLxWEWaRfIIv9NjBU
-   IRHTsTuhf/2a8FHfGfKRBc68HgyQgwdWv/8zYkWwA0kpjOaBCOp52ejvn
-   yWa9l2pSCNmffgT0TI89wDbX6i9e6yufIz7feQQuMToY5aOLe8avreNl9
-   wK9qbwf/h7ieGtSy7BJRtRCnxiWel6sILtwwiFjNDovG/tp+z8wosqGJJ
-   g==;
-X-CSE-ConnectionGUID: D3PyiipxQWKhj7RFHOh81g==
-X-CSE-MsgGUID: nb3h9+EyTG2nI7uRuj8/lQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6560829"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6560829"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 20:12:44 -0800
-X-CSE-ConnectionGUID: 5KNf8ns8QZmNexq167qqZw==
-X-CSE-MsgGUID: NLVuXSFPQwaSOBs/A3eD7Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17602568"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 16 Dec 2026 20:12:42 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xe2rA-00000000425-0zaB;
-	Thu, 17 Dec 2026 04:12:40 +0000
-Date: Thu, 17 Dec 2026 05:12:10 +0100
-From: kernel test robot <lkp@intel.com>
-To: Tejun Heo <tj@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Andrea Righi <arighi@nvidia.com>
-Subject: kernel/sched/ext/ext.c:7890 scx_enable() warn: inconsistent
- indenting
-Message-ID: <20261217051127.tJ43Fbhf-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=futuring-girl.com; s=google; t=1797480776; x=1798085576; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1NrJ0Y61dAig9WTtCldIGqPkRm91/EaKDDuQK3eHkqk=;
+        b=I12yIzwU41a2MA+gPO3P/BTJkWMG7GrV2j407CeYRQEpongMvEa0PkMgRvnqMj2/cz
+         bT1ATCjENcrPtt7DQYvIle8wn31mJ6sOabJJm1zmRM9NK0mFBPE2dMDqeqGRQeu3Y4oq
+         lIglIsnvO65UxdWwyzm+ONTWpuwr9OCsV5d2xUaPh7GC3iJCLJWlJW/O8l54iL79lyOy
+         xT+koa8+wTcI/BLRIgrqoo1BViw3zsgC8cI6JIsnD6n7E8FIaOYIhT7I/VtKgUyEHdaW
+         Icc6L63pjT4CDLfXhsPWr8Xyh4E37KA6TMU+TMonhmS0aHJQVv4cPaDxoZQ+ws/2IAzK
+         AD5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797480776; x=1798085576;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1NrJ0Y61dAig9WTtCldIGqPkRm91/EaKDDuQK3eHkqk=;
+        b=iVYTiLmGykd4s0biSaMoA6pR5m1VGwokyu5Su7vwHEPqwmsN76shOdXeiNeKRx9chu
+         AClXsI40C4avt0jrNgAPrBD14CZ1/SFyueOEC307MwErlUrv6o/EI5mi7IR7h/3tJ9+q
+         IsPCBZh8BTrS3jxCZdX2dPrrmfgqXQmtaaa43sT5Fy69CL/vWum50qRpwehHk/3b+FFP
+         CKaCjPwgrd3hSttD+0zyTYAU35BscmULUcaFx/5kT/c+BfBCm5/O5vag9GH2vRCcuxJW
+         +v7QisisuwOEAt5FUU9WcyS+fnLWu55uGXtEtsEwKTscrSiFubu5MpGGJDTPEIpXcjrb
+         vgOQ==
+X-Forwarded-Encrypted: i=1; AL+hErGB/+WR/2frEi3QCWygEZgPLedRHd0Sj+po0uCqRdJoJyUrJEsbMgIc0zCPCbK7MvkhZI//Zb4stpqDgZ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWLNy2g7oTBKHe0N9l3Vk0QUmTel4U/jbQNixe91+ucXkh8X9t
+	x9/UDoTio8/I8VLdupHkBHauC1mC9Y753rAKwa58k9TDJu3zUbA6SeG1bM8jowz2Smoxkyt2nIx
+	YsFFj2K26jl/3unz9Q7HTQdVIiIUxm38y6PnwdCEbGw==
+X-Gm-Gg: AZFdTZfOmnIjp1zQHFigJ9G4NLSK+n/KOtW77kiYBObn7jQzKLoi6/36HUazTGGtGop
+	6L1pkq3YeYqw0Zfzc62pKG3Nk+uZftfo5hag/ZsOJrBKk5okpl4KSuzARebOSwFTcmgmI1cL1rJ
+	85J/wdz5Kj6Qq129Kw1MjHdeQvCaxLwz1TLM8O52eBAXeo3swbBQOzNRMdwAg/kFnRuv3tJXboS
+	nixLccCsNp63rciraClMhDVyG5H+FN4j/zGyZOwYcDmRxcZf+9GGQBDISkYSGrjpz+7wAFEgEKo
+	7VMBYhG3pmqQLN3plmN33adRi4xQFaIbbIr2bKp/APc9/HSVxSjNRf+QA57n30wVddPOMox54ZA
+	9/sSC6r4hob9wkGuXPVU5nRPhCw6ma4kXL3fvWWaBPJ+V30UQEGKS1ay8Kvw=
+X-Received: by 2002:a05:6402:a0cb:b0:6c9:1b63:eff0 with SMTP id
+ 4fb4d7f45d1cf-6cb3557d473mr248389a12.39.1797480776095; Wed, 16 Dec 2026
+ 20:12:56 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,71 +103,63 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261216145342.712504757@linuxfoundation.org>
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+From: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
+Date: Thu, 17 Dec 2026 13:12:39 +0900
+X-Gm-Features: Aa3M54rTo6KNOKG2BS-X2bNnMprfYCJ5bCseTqc1jgPxODbVPCV8o64KaRDXpzE
+Message-ID: <CAKL4bV54HQY3pCb3jN29CCeSpkBo5n4Q7-1UyXaeucQMAKU03Q@mail.gmail.com>
+Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, 
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, 
+	patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, 
+	jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, 
+	rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, 
+	achill@achill.org, sr@sladewatkins.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   db76e4b3b62c3466ba829ce49da26324be6ae1f2
-commit: bba2c3615bd6cfee7456d1130f2e6b01b3f4e9ba sched_ext: Move sources under kernel/sched/ext/
-date:   6 months ago
-config: sparc-randconfig-2200-20261217 (https://download.01.org/0day-ci/archive/20261217/20261217051127.tJ43Fbhf-lkp@intel.com/config)
-compiler: sparc-linux-gcc (GCC) 11.5.0
-smatch: v0.5.0-9187-g5189e3fb
+Hi Greg
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: bba2c3615bd6 ("sched_ext: Move sources under kernel/sched/ext/")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261217051127.tJ43Fbhf-lkp@intel.com/
+On Wed, Dec 16, 2026 at 11:54=E2=80=AFPM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> This is the start of the stable review cycle for the 7.3.10 release.
+> There are 1124 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+>
+> Responses should be made by Fri, 18 Dec 2026 14:51:41 +0000.
+> Anything received after that time might be too late.
+>
+> The whole patch series can be found in one patch at:
+>         https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-=
+7.3.10-rc1.gz
+> or in the git tree and branch at:
+>         git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable=
+-rc.git linux-7.3.y
+> and the diffstat can be found below.
+>
+> thanks,
+>
+> greg k-h
+>
 
-smatch warnings:
-kernel/sched/ext/ext.c:7890 scx_enable() warn: inconsistent indenting
+Linux version 7.3.10-rc1 tested.
 
-vim +7890 kernel/sched/ext/ext.c
+Build successfully completed.
+Boot successfully completed.
+No dmesg regressions.
+Video output normal.
+Sound output normal.
 
-ebeca1f930eac8 kernel/sched/ext.c Tejun Heo    2026-03-06  7859  
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7860  static s32 scx_enable(struct scx_enable_cmd *cmd, struct bpf_link *link)
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7861  {
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7862  	static struct kthread_worker *helper;
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7863  	static DEFINE_MUTEX(helper_mutex);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7864  
-6ae315d3792443 kernel/sched/ext.c Andrea Righi 2026-05-13  7865  	if (housekeeping_enabled(HK_TYPE_DOMAIN_BOOT)) {
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7866  		pr_err("sched_ext: Not compatible with \"isolcpus=\" domain isolation\n");
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7867  		return -EINVAL;
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7868  	}
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7869  
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7870  	if (!READ_ONCE(helper)) {
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7871  		mutex_lock(&helper_mutex);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7872  		if (!helper) {
-2fcfe5951eb2e8 kernel/sched/ext.c zhidao su    2026-03-09  7873  			struct kthread_worker *w =
-2fcfe5951eb2e8 kernel/sched/ext.c zhidao su    2026-03-09  7874  				kthread_run_worker(0, "scx_enable_helper");
-2fcfe5951eb2e8 kernel/sched/ext.c zhidao su    2026-03-09  7875  			if (IS_ERR_OR_NULL(w)) {
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7876  				mutex_unlock(&helper_mutex);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7877  				return -ENOMEM;
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7878  			}
-2fcfe5951eb2e8 kernel/sched/ext.c zhidao su    2026-03-09  7879  			sched_set_fifo(w->task);
-2fcfe5951eb2e8 kernel/sched/ext.c zhidao su    2026-03-09  7880  			WRITE_ONCE(helper, w);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7881  		}
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7882  		mutex_unlock(&helper_mutex);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7883  	}
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7884  
-ebeca1f930eac8 kernel/sched/ext.c Tejun Heo    2026-03-06  7885  #ifdef CONFIG_EXT_SUB_SCHED
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7886  	if (cmd->ops->sub_cgroup_id > 1)
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7887  		kthread_init_work(&cmd->work, scx_sub_enable_workfn);
-ebeca1f930eac8 kernel/sched/ext.c Tejun Heo    2026-03-06  7888  	else
-ebeca1f930eac8 kernel/sched/ext.c Tejun Heo    2026-03-06  7889  #endif	/* CONFIG_EXT_SUB_SCHED */
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29 @7890  		kthread_init_work(&cmd->work, scx_root_enable_workfn);
-b06ccbabe2506f kernel/sched/ext.c Tejun Heo    2026-03-03  7891  
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7892  	kthread_queue_work(READ_ONCE(helper), &cmd->work);
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7893  	kthread_flush_work(&cmd->work);
-c97ce728bcc43a kernel/sched/ext.c Tejun Heo    2026-04-29  7894  	return cmd->ret;
-f0e1a0643a59bf kernel/sched/ext.c Tejun Heo    2024-06-18  7895  }
-f0e1a0643a59bf kernel/sched/ext.c Tejun Heo    2024-06-18  7896  
+Lenovo ThinkPad X1 Carbon Gen10(Intel i7-1260P(x86_64) arch linux)
 
-:::::: The code at line 7890 was first introduced by commit
-:::::: c97ce728bcc43adcc861375f48433ac7adfd4e2e sched_ext: Make scx_enable() take scx_enable_cmd
+[    0.000000] [      T0] Linux version 7.3.10-rc1rv-g8542642e70b9
+(takeshi@ThinkPadX1Gen10J0764) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU
+Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC Thu Dec 17 12:15:34 JST 2026
 
-:::::: TO: Tejun Heo <tj@kernel.org>
-:::::: CC: Tejun Heo <tj@kernel.org>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Tested-by: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
