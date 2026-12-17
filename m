@@ -1,104 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533141;
-	b=DJDatZgkRpa0gcL1rTrCoLr8ynLGDBE5oq9SktsU7HBWhw4DmOVxE6iFwy340OuyPxGd
-	 u8u4TWnDCSlcPCip+Hly9p3eN0Bz/aQOZxCwvQPEx8XTCIrGsxod5SOif2EOsNYS4Z2Ig
-	 hwM+E9wuyfgTiLDH5dz0nx25oFkLfGWOvHmdNryCEoNMkgdJVwbeMWL/4Wef+mlkdu28i
-	 nGPwT4EudnZMU9yiBcARZgQgBwNYXGhp4/ndiSeQXIKMArKybcG0coo+KYO3Ab96zhdSk
-	 RmNF+vFAncomYM/3MjrTc9K7tMejnIMSvIuqnEOr9HxQIFYcgEfCkzKCMiX15oIMW1Q==
+	t=1797533182;
+	b=v/bTpa7uXp3zCYY0XO2KklYzQLEjHe357dEJJr+N2dURNdGSprBRrcfTtWv4kaELcKza
+	 YMyeSjt46iRbOWrWGYI3KxqdX/zvpvCauWwLnXBxZQc+J71TgoCLsiOqJ4J8xjwnC4Lx0
+	 8o2HWS4915APTxtyyIs6NBMdHPQPVNsmLjy6j+6UbyOC8cHVY0uhSgugjxQYq3OSGD1pn
+	 3CsjLt9TipH3M2Tpar6QljZbNJkVkzqSu5R8OZ25pMZG3dZOIir4qS/ESYPAOvPNUZIbN
+	 Ym6xuKgf4maBXLnRx8E1JttAYY6zYcQ9K++lw3GCBySBDiGKVyuPiE9tN9hcpSrYMaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533141;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533182;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=TsQagf9RdehTswxhu3KnpYAQuxKh2C41HoXlb9GdXTw=;
-	b=tg/NYZhho2rKAfmMU9XMwV6l2ugowfF/FA1WL8b+GWYHsQ3CzBgiKjYbDPPv3uy5JLIo
-	 jeaWQfCYayC5GljjYGS3ynfEhwvMh23LjVRUQdvqH6IG6dbHr/YWC38XKhtYQZukKzOmS
-	 LKDTnMzMe47bVe3wKd1UrrdNi8DiRVuzYL93I+XJqZ+Euy1iSdHmm8I6d9CUVJzk8Ux5d
-	 UenC7ZQwrF0O1RoNS6EwwLnWrVkMdCvbErdyM2Dd2VA/kAnBT85CkNcuhVNZKDWzoT2eM
-	 2SmrXpFdpwTt6OljYiYCuM38aSl5VRopbF2TX1fVmUWGH9sAgLOFH4jnv131xw8E83g==
+	bh=5XZdiKfn3ce9UjQGhNn31mbc7RcIBrYSEnT70vT9eGQ=;
+	b=dwpejvv0Gq1Izo1mQu1GpumUEumrPdACI8O3MfdqEymy2pIdGiecqep5T3/pV9ckZrGl
+	 sKRbqCuCYnOYb09ecY/aMJxZ1UEYkLBp70ZBtf02lBETyUjUXXjJmQru1wBzJlWnQYqC8
+	 IxMXCmtSElpYw1Gbk74DWb5HmDYV9clusYe08sxyhJAfx3TdXGzgBjqqSQZCvJwzBpCI4
+	 V03H9Gd6DQgNUbdrv6WD9jJNnC3sbzT7lZDuNUe2/050Cnj+MNr16GrAYQObxwDo3Xg3z
+	 9sYwRUCvMFIB2uYw1QSnxuFjXVcCwmbb8UQCXsXbQoMoqwb4ag6AXQgnGt4snitl4yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BsVIn5kV;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OUIoIRK0;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=qike5uZ9;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A73A4606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:45:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A73A4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9594E606A336
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:46:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9594E606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BsVIn5kV
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso1506090eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:45:40 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OUIoIRK0;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=qike5uZ9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797533180;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5XZdiKfn3ce9UjQGhNn31mbc7RcIBrYSEnT70vT9eGQ=;
+	b=OUIoIRK05m+RTX/7xbAYNKf98ZVvIFMnoxNf2XjfmRUDJ4jvXlZ5y9sxbnb8uBCTSi+t8Q
+	H0bKfzAWrwSSkTM4BbbzQNcs1JQxTUhJGzOTW4G/Uqm6do3m6z5jfq3Q/wsDxVF7uvonRZ
+	+yBszFIUvIAlR96r2sJpOxM+2C3Z2pc=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-650-xj4iyYAENCaB7h2VQuAp0Q-1; Thu, 17 Dec 2026 18:46:18 +0000
+X-MC-Unique: xj4iyYAENCaB7h2VQuAp0Q-1
+X-Mimecast-MFC-AGG-ID: xj4iyYAENCaB7h2VQuAp0Q_1797533177
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4e37b35f721so758115f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:46:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797533140; x=1798137940; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TsQagf9RdehTswxhu3KnpYAQuxKh2C41HoXlb9GdXTw=;
-        b=BsVIn5kVTs5wBrRrYyKQLQpc3omnRNGEEkP5MuUVjVtGV6ZWBaWuJa+by0crWKdP/2
-         V5vySPYx0bzrwDjyfvUTjYZNQ6FGMuEL9Kw8+jm2PircZv/p8uC4Hv+xQx8LJxc/7wZw
-         H6E8DCfp+bu6XqEITRyQbs4+5DGZDeYLEnZm713SrKKhEsPqLEuIaJwJIoSrIraYA6fJ
-         L2ft/TUNixj8PZTK6gaupyOUDD0zzYOi/JFEPc3rB3Vw5sx1vAsDLK5qnLULj/OQmK8d
-         JBoxEvKMYeBPzQLOivALmca3TemOB9RDdqRbrZRz5ZV7pIAcXvZND6d+n5YtHjBQnXO3
-         +3Ig==
+        d=redhat.com; s=google; t=1797533177; x=1798137977; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5XZdiKfn3ce9UjQGhNn31mbc7RcIBrYSEnT70vT9eGQ=;
+        b=qike5uZ9VUb1u8sXtDYo9jxP1vjqDyBoqjKKXZ1aj3/0Y2f/FMqjQg74YNw28/6O1y
+         mVLzfBR6hsXPbF3pSjtAeGkrwvbAIkNPnB78f31muYb/sla+WzM2bQ8236sWD+zWUfxK
+         /89QOPZbe40jXrwvy4VNx5J5ya3I0TzfrvulAGeR+ouWdrtEBXogI7xzSor56eQWDnrK
+         fvaSzvrKx2U579eu2qL1a/lZuoEF2TPpltc2D/EdSzJzy6q+C2AjbtA4IhtgLinhh5tA
+         OAt76uovJagizgpJibsUkIql4m3eCnhgIT/nMtXgQLrSrh7GwoC04faaBYejuAVjtS1n
+         1Pog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533140; x=1798137940;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797533177; x=1798137977;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TsQagf9RdehTswxhu3KnpYAQuxKh2C41HoXlb9GdXTw=;
-        b=b+gqBT+xVcqWeOqzWgDnaDW9mBweaelFTFWrqxJMPDaPPmhf4yyJQtRnZzvcA5wKRQ
-         LDUujFuFywf/ivoYVvbkvgCyOW1pSB1e2/vRIGzdgtLB0AB12BdxuIEzM/mFZL4G3i5l
-         ALpBIL32bqbm2IkZG340mYO3hqdaODayGOTP9Xq1djSXu47kHiAb5b6l0H+2ExcfIi81
-         skriL+G5Do6z6YiPzKqhf6cydXl2X+ZP7TEcYZHQLHm+fxAJT6YMRB4wQ9711bGAIxr8
-         AtUq0Jkug//DLqPtm2ZkloVxaGE9ruIF2fwVwFQPLiVu2pkZJKbq3y0c8gBShuz5jOVO
-         +rsQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3B+ROWhpmQkbAZagW/dXYpRsRDXhECkg3LAvQlQ6y3EOEPLf+iCmHMFrmFfR7SJwquhWlIA0Nz3cBIgI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoWM4zVuWjJoAYrZ+LZqWwxdrTjadN4voocJlL0FSqO0mZ8TBr
-	s0Tos4/QEQN0Z7E6J4vRh0AkPa8zGfgAon9u2aHYomI0KtQqxyQ1Ncvm
-X-Gm-Gg: AZFdTZeJ4xgr35VU/be50zXbTR9Ep7enQBA6cc/mcxadLvwyQmOuuhGxmO2R2CpXGIy
-	nwDN/fNuSweDC+K2IppLM7L8J30KCgoXPWP8Nu1Hb1BNz3QxD1fM0qLormNLSPuQ5gJO7QpNjPK
-	DXsolljvCXV5G6o+iIIyw0NWsllPVpb2EFpwX9Drv3S1WODOI6KhkzV4bm7Sko1ULj76eCu3Ebv
-	F39Ufxdzd0BT+TygVXTakIBwzHAwvkX6HlpaYwNH5bnGC5+TZ6iHygXAuTCFM1f5GEFFLW+DffY
-	GAxz+XBqQJgBhHVcdSNP5vo0JtR7Sth9/jaNE6Bj8eaVWJsqZevvBsFlkGI+u3EX9fEu5UfxfU0
-	kI809k9fSwgVYfSSsliXCxA2UiNDU1r4vtZ2jRIMc2vBzngwAIse2EmJOej5hGKRU5QVugQLKpm
-	tzL1ZVo169bVQ+W8VebLUp7lUhJr0+zWlSKfMfjhrlZugV1soleBf+0o8oPdt9q0JzbE01RC8sN
-	sbJLxUVBS2hUBAMxHrOwvEjEICfq7mMDkUlUwyH7tbFhOUCI5LOOZKo1tzv2LIrr9kGUXUV02I1
-	oumCexSB26BYzcdPOgafD8KC0uW4gGwxGw2P1eM8QyRwdmwD6Xpxnods/MhhL5gWFNDZd/mtFxv
-	4WayZGx9BzD/kjtNkUDHNeYA=
-X-Received: by 2002:a05:7300:d4c3:b0:389:a992:beeb with SMTP id 5a478bee46e88-38a725c2023mr3409160eec.14.1797533139701;
-        Thu, 17 Dec 2026 10:45:39 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a58a6dfcesm14941618eec.18.2026.12.17.10.45.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:45:39 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Peter Huewe <peterhuewe@gmx.de>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: linux-integrity@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	co+f1852cd9e7afa305@bugs.sh,
-	stable@vger.kernel.org
-Subject: [PATCH] tpm: ibmvtpm: Initialize waitqueue before enabling CRQ interrupts
-Date: Thu, 17 Dec 2026 10:45:06 -0800
-Message-ID: <20261217184504.3315792-3-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=5XZdiKfn3ce9UjQGhNn31mbc7RcIBrYSEnT70vT9eGQ=;
+        b=KgPKdM7vtHHnYB3qfCjuKQ5BW1ZsF0o75Rl6R7q7MHTP/BdSshe5RETBpyZxU5DZLX
+         25YEE+X6rxmAkWO8ROL+CWOgWIfZy5bN+CjxZEFyPE5JZF4XVhuB3o+5DHFy6w1N7qH2
+         1SDP9lNX9QhCxWLILX+T+Dw/PfXTqjkINfjFlHVOgNQeY2s40BcNtgG4axkrj3qeiwCq
+         H0I6qSsO5PkThYOLxfoQ5pPN+2pL8ZcI93q6qTHkrfMbxLxSW1l5er9snIskjF0T53Lh
+         rDho7RbsvNjCnigEXkHnNLRKnK07gNF0UDR8/H+5PFHuHVzyBo6pjh0j5b6bxNjJkoSe
+         wPBQ==
+X-Forwarded-Encrypted: i=1; AL+hErGmYMND/hUSSudG2SfRjPFOFRhMHoW+iivQkCJF9EjHhiqamrV5DVCxhO1RCC5aPnFGj+JohlfggWqBD/A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGx2R37YIjhbIRV17ZtLDsP2rTFsXrbokw3qo3l002sF9tFP3Wz
+	/xIquK2QWOgIauSqQrQiYEQWCukVWPhqxXOQ3fEr50j02mLqXqrEmWYIIM1C6rj5uQZZ3pTsRwX
+	kllHBw31nwZVgVoMfo6rw5NtT94MHNh36Qnn8MHm95d34y+pBtbXY/OuBbaQCz2lXrWFvtVTpng
+	==
+X-Gm-Gg: AZFdTZeqlbrkElPgH9yPsgi5sLJNjrHtepOg+H+k7zKXqeq8GKUsOclht+CGEGyFjKa
+	DE2WOVCtfhmHNE98kQK6gK0gMkbrAQReMRi8wtkTQ0QgxOWSC/BJTnz4mrvFd9cXbVjF1GOipRX
+	pe6WSz51VXVUfSN18tKS2sbEYZAgtb/0tTZuVhmofyOEK7f2gSg6IsoKTUmXE3Zb1Afq6dtp5ye
+	2Ae2qmVVLS33mc15j1s9fylsRpG0qsUshMT1QTbGtlepw7igqlYMcLJXU8y9h4UeQ9wa6mMC38I
+	DrYxPh1YLUWDfsZ0IJMHaOo/Vor3EEKCoZM5eaPTe7I8Bjm06bFHfR7HHpvdAoHVrULfYY+sr8x
+	Pou0/qhNXDfMORj8pkOCRfqJCjsQXUSYhGApbpENPOQ2UJvKK6GNzuYkiCD0vK//Ogjjqz+hXHR
+	CG3uI4WDCkoNDr5NhjyQBpy/0yvrWf/Nr1JIpo3XYTqLdtrkubr7ycrgE=
+X-Received: by 2002:a05:6000:4202:b0:4ec:5562:2014 with SMTP id ffacd0b85a97d-4ec55622151mr3914384f8f.3.1797533177288;
+        Thu, 17 Dec 2026 10:46:17 -0800 (PST)
+X-Received: by 2002:a05:6000:4202:b0:4ec:5562:2014 with SMTP id ffacd0b85a97d-4ec55622151mr3914333f8f.3.1797533176823;
+        Thu, 17 Dec 2026 10:46:16 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ab0csm15274239f8f.7.2026.12.17.10.46.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 10:46:16 -0800 (PST)
+Message-ID: <eea30cff-6992-487a-95fa-3f6911195f45@redhat.com>
+Date: Thu, 17 Dec 2026 19:46:15 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,85 +113,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Bluetooth: btusb: Fix broken HFP over HCI data path for
+ Intel 8087:0a2a
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Zijun Hu <zijun_hu@icloud.com>, Zijun Hu <zijun.hu@oss.qualcomm.com>,
+ Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+ linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Marcel Holtmann <marcel@holtmann.org>,
+ regressions@lists.linux.dev, Kiran K <kiran.k@intel.com>,
+ Adam Reeve <adreeve@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
+ Willem de Bruijn <willemb@google.com>
+References: <20261215-fix_hfp_0a2a-v1-1-c9462f4592d7@oss.qualcomm.com>
+ <24b3c354-8d55-4d8d-98e3-1ce91e572f55@redhat.com>
+ <CABBYNZKUhAXdLTjNWDGbdAo43nD5=c_s+8HQ56LjRxoE_L-nxw@mail.gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <CABBYNZKUhAXdLTjNWDGbdAo43nD5=c_s+8HQ56LjRxoE_L-nxw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-tpm_ibmvtpm_probe() registers the CRQ, installs ibmvtpm_interrupt(), and
-calls vio_enable_interrupts() before initializing ibmvtpm->wq. A
-VTPM_TPM_COMMAND_RES entry arriving in that window (such as a stale
-completion after ibmvtpm_reset_crq() re-registers the queue across
-kexec) makes ibmvtpm_crq_process() wake the zeroed waitqueue:
+On 12/17/26 19:43, Luiz Augusto von Dentz wrote:
+> Hi Paolo,
+> 
+> On Thu, Dec 17, 2026 at 1:37 PM Paolo Abeni <pabeni@redhat.com> wrote:
+>>
+>> Hi Luiz,
+>>
+>> On 12/16/26 03:31, Zijun Hu wrote:
+>>> Broken HFP over HCI data path is also reported for the Intel btusb
+>>> controller 8087:0a2a
+>>>
+>>> Core spec requires [Input|Output]_Transport_Unit_Size of
+>>> HCI_Enhanced_Setup_Synchronous_Connection to be 0 for HCI data path,
+>>> but this controller rejects 0 with "Invalid HCI Command Parameters".
+>>>
+>>> Fix by setting HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE for this
+>>> controller.
+>>>
+>>> Fixes: 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path")
+>>> Cc: stable@vger.kernel.org
+>>> Cc: regressions@lists.linux.dev
+>>> Cc: Kiran K <kiran.k@intel.com>
+>>> Reported-by: Adam Reeve <adreeve@gmail.com>
+>>> Closes: https://lore.kernel.org/all/20261216005717.114512-1-adreeve@gmail.com/
+>>> Closes: https://bugzilla.redhat.com/show_bug.cgi?id=2596766
+>>> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
+>> This fixes one of the few known 7.4 regressions. Since we are closing the net-rc8 PR
+>> right now, do you have any objections if we pick the fix directly in the net tree,
+>> with your ack?
+> 
+> Ack, please go ahead and pick this one. I assume the one from the
+> Fixes tag has also been merged for 7.4, right?
+Yes, we have 3efdadae3a252b14ca1f62b16e31a9aa7c5d30cf in 7.4-rc3
 
-  BUG: Kernel NULL pointer dereference on read at 0x00000000
-  Oops: Kernel access of bad area, sig: 11 [#1]
-  NIP: __wake_up (kernel/sched/wait.c:106 kernel/sched/wait.c:132 kernel/sched/wait.c:153)
-  Call Trace:
-   ibmvtpm_interrupt (drivers/char/tpm/tpm_ibmvtpm.c:551 drivers/char/tpm/tpm_ibmvtpm.c:579)
-   __handle_irq_event_percpu (kernel/irq/handle.c:209)
-   handle_irq_event (kernel/irq/handle.c:246 kernel/irq/handle.c:263)
-   handle_fasteoi_irq (kernel/irq/chip.c:768)
-   generic_handle_irq (include/linux/irqdesc.h:188 kernel/irq/irqdesc.c:687 kernel/irq/irqdesc.c:702)
-   __do_irq (arch/powerpc/kernel/irq.c:259)
-   do_IRQ (arch/powerpc/kernel/irq.c:269 arch/powerpc/kernel/irq.c:308 arch/powerpc/kernel/irq.c:315 arch/powerpc/kernel/irq.c:313)
-   hardware_interrupt_common_virt (arch/powerpc/kernel/exceptions-64s.S:1652)
-   ---- interrupt: 500 at plpar_hcall_norets (arch/powerpc/platforms/pseries/hvCall.S:126)
-   LR: vio_enable_interrupts (arch/powerpc/platforms/pseries/vio.c:1712)
-   tpm_ibmvtpm_probe (drivers/char/tpm/tpm_ibmvtpm.c:655)
-   vio_bus_probe (arch/powerpc/platforms/pseries/vio.c:1240)
-   really_probe (drivers/base/dd.c:707)
-   __driver_probe_device (drivers/base/dd.c:869)
-   device_driver_attach (drivers/base/dd.c:1211)
-   bind_store (drivers/base/bus.c:267)
-   drv_attr_store (drivers/base/bus.c:125)
-   sysfs_kf_write (fs/sysfs/file.c:145)
-   kernfs_fop_write_iter (fs/kernfs/file.c:351)
-   vfs_write (fs/read_write.c:575 fs/read_write.c:667)
-   ksys_write (fs/read_write.c:719)
-   system_call_exception (arch/powerpc/kernel/syscall.c:42)
-   system_call_common (arch/powerpc/kernel/interrupt_64.S:289)
-  Kernel panic - not syncing: Aiee, killing interrupt handler!
+I'll apply the fix, thanks!
 
-Initialize ibmvtpm->wq and crq_q->index alongside crq_q->wq before
-registering the CRQ, which also avoids resetting crq_q->index after an
-early interrupt advances it.
-
-This change was developed with assistance from an LLM.
-
-Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to support IBM vTPM")
-Fixes: b56665027008 ("drivers/char/tpm: remove tasklet and cleanup")
-Reported-by: <co+f1852cd9e7afa305@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Cc: stable@vger.kernel.org
----
- drivers/char/tpm/tpm_ibmvtpm.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
-index 51c7e2add3d2..08efc48a5a5c 100644
---- a/drivers/char/tpm/tpm_ibmvtpm.c
-+++ b/drivers/char/tpm/tpm_ibmvtpm.c
-@@ -625,7 +625,9 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	}
- 
- 	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
-+	crq_q->index = 0;
- 	init_waitqueue_head(&crq_q->wq);
-+	init_waitqueue_head(&ibmvtpm->wq);
- 	ibmvtpm->crq_dma_handle = dma_map_single(dev, crq_q->crq_addr,
- 						 CRQ_RES_BUF_SIZE,
- 						 DMA_BIDIRECTIONAL);
-@@ -658,10 +660,6 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 		goto init_irq_cleanup;
- 	}
- 
--	init_waitqueue_head(&ibmvtpm->wq);
--
--	crq_q->index = 0;
--
- 	dev_set_drvdata(&chip->dev, ibmvtpm);
- 
- 	spin_lock_init(&ibmvtpm->rtce_lock);
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-2.56.1
-
+/P
