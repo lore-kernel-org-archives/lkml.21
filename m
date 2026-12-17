@@ -1,72 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527070;
-	b=obLRpO0x/4XdRQxYoVcvBa41cYP9ErAWOKGHaJ73YQKM/tOgmLI3AHWaK3QvZfhP8Gww
-	 gHbJDxPGV7nTCnwgZDJQ/KkPSjvkTPPH8Y3ncnrlanphqdhQ7rkph25V1zZSXa+Iei285
-	 9u4g3s3o7s8kpJhVlUD3mDmZNuDWOv/xZzsQQhlrbM76MBtwlHlPROZD76DO1+dMaD9iX
-	 D2UPC/LZ8NUfrJXatPE6Hc6zICQ7dl6XZfDd9+ZpTZXmPV2YUbIsSYUgOYIi7WTGxfviI
-	 lN/PFl0fnRnV2TlOaJ8GfBtvRdzYmnnulqJ/tkRqH3cYP/r62qSva9fdPNC8nwcInMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527070;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=9RHwxCjuALD48+tF2vqID2zFWNydq1hpPiQcGO8FmW0=;
-	b=pJnRJRegK6uE0dyo11cRUaI5XSaAfTH03MENnRafQ8lQwWiH8VzKJZg1oQjgU83PJNyR
-	 s7uaPeKl+t4lTXVQLtlfEAjeVNlXgc2mLrvzT42ZAngHMP6m8WFgKnENSpuqqXlgUccXW
-	 y6FZ77oZJofWNCtzQCA5rDfGUoQJSMoPtqD9ahUwsEmnx5wA+hjnUm9TT0v+kwDxYktqN
-	 mnAk3dxSBrRnGXnEcJfpBFIgN5/LroQIQ47HNcExb8uCltv/KzLtNa6mMoSspje9Nm4VR
-	 akyMoUQlH55I3JNG2G5Ip34QNUHYkwmefDj9Qy3ynxv/0fhipQZ0gipj7rDq5QOUSGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dQ4kjtcB;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797527060;
+	b=3aywViHCrIY+WHRdi4qtCmGm+J3YSAenxronLLSg/yaLPAt7pCytLTa1D/1ANxmuvBwe
+	 6YRhhi/w6T3GEs3xno5DOzeLr95oCol0mBaihdqIjvhMidd460HfAYj9r2FN6yRKDM+9D
+	 n56mxdg33EI3jy/PqqCl2GjUsWGcvW4sjq2DZaNEPMUgvHASlWh2uwAfauq/j3ImRxXhp
+	 nfuUMi+daVuiw8Pjwo+w0X0E9COrc+zGQopmB6R7LsKxAAwSEpHryNvn4I5Pf4uYvGwiK
+	 BlTa/ha+hT/PT+YJPp/qNxS9zyTlrWI27JaLXQNF7p+tulOEl1wkZIf/7a8FzvLr7Aw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527060;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8HOPRSIComsnvArQbb3s8mV3FnUqYPZBEnueB7otf9A=;
+	b=LK6BGKsq99SS2l3HEh68E9moAyl9ZaMAfvnCGs4SMOtumFS5IsO48lAhHt+gBm8fNKye
+	 qVNqafvwoieTwWAYBJvY7nuzuwWU/yw0t6y6+tlZVRghtLydiWFat+Bb+bkX3eu8XlD1M
+	 Q0Z8OAaYnABnI9kZHMcP1JaxeY/UZUPZ/FoHLaVeiV5C8fSL8Jw20vjiZzNV5C6DsFMrF
+	 +ySaDwlhikWGUoUY23gd0x9oOsd8iWyATvnpcPb60mx4lRLTQTSviQJNGTNyWQkk5Vx+w
+	 hs0DoBEJmhPY5CWoFx5bOlpm7QCWKMFx3ttq98ZQ35DMzQpcjBqlcKxa2Zt8dF2i7JA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UEcMrZ3b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A0E606A332
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A0E606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73017606A336;
+	Thu, 17 Dec 2026 17:04:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73017606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dQ4kjtcB
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f5574bcc63so6368865ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:04:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797527069; x=1798131869; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9RHwxCjuALD48+tF2vqID2zFWNydq1hpPiQcGO8FmW0=;
-        b=dQ4kjtcBBF2F9Vvov9D9Wnuxsq9Ofn3hCIv8AqqzKq6qw2qmnbTRcI0HykbmT8Ds/y
-         xqkR3VgdhR8omDoKeSY7+6FaewtjpVM/utB7FylXDY+eWo1U4fHkXa7r/8Cn1CeH8Uaj
-         6L5+MlFLFzNgE49nxhgUy1oPZeIEU5Kx9tRrlgx0raH89+kijehhcfGNMEV6RQJhC2QU
-         nrmShDekppFnp/kT/C2v9pnJFUv3ecngARg4lNxtAQS/NqmjU5RwlkZSOLcEXbvtNyaB
-         Np/UFBQyczP8ggNdkSVkRVX+fGoU+zvk2cOZ8MR1gBH7hmQr/aDmp0vYQWileu1/Ji6Z
-         Jzrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527069; x=1798131869;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9RHwxCjuALD48+tF2vqID2zFWNydq1hpPiQcGO8FmW0=;
-        b=niMREanXGWboDSlVaXbc3KvvuhiBdBmQdPpI2ANr/gJNXIwDiv6PYYwEuV9B00+F48
-         BHsakkIzp1VItClsIUjovbtp63L6tOm64G+eAhSso0Jy0+f4EVjVl4CHSu9Z0bKcPxcl
-         qlu2C2pJEOj7dTXXbvQJSAxDI973nUyg22mNlX6DltnWo0WxxZlVo0QS6KPQU4ufaFeB
-         9XljeYDeN9SMJ6SgMwOXnC+qzI+M65+a+VM46uFPtSPy3EmH3O1e4E9gBHYv8UxtUsTm
-         fp3/v8ThZVr4phok0Kv1qnQYtQj9jfuwbqlrBep+Wq5m4H0XznywBrh2KB/XYxUqAwQA
-         CaUA==
-X-Forwarded-Encrypted: i=1; AL+hErHNRXelybFGHm72u41Fyq0oravXZ5RagGA2hV9CXRxyVPE/6CvLWd3JuAMSHo1oj+3dPbU9qr+vjmN10Qw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3JqwVQqD0yBcs9diloKpYG4gEyUv2ULIRX8iwtthmOpbOCjzU
-	UxWxmPgAmZq85KRQq43E/mrrG+looseor0ukF9xFEjExGHfJ8O2oOGFAu3NmqAwPkEgVpe+LZCH
-	XTeqtS3LQZ4TzFecGNmZR42SUSMOq/m7NNg==
-X-Received: from plpn10.prod.google.com ([2002:a17:902:968a:b0:2f0:4463:7c88])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:41c8:b0:2e4:adb3:c776 with SMTP id d9443c01a7336-2f548a2ed5fmr26155245ad.24.1797527068731;
- Thu, 17 Dec 2026 09:04:28 -0800 (PST)
-Date: Thu, 17 Dec 2026 17:04:28 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UEcMrZ3b
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 499AB205A82;
+	Thu, 17 Dec 2026 18:04:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797527051;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8HOPRSIComsnvArQbb3s8mV3FnUqYPZBEnueB7otf9A=;
+	b=UEcMrZ3bYA8adnCCUqvj2+RvgDhD9cUm12A3EG0ihXrI3behR1dwOiTkRu3Cx+sbEVuMrU
+	tD8W9h/5GDxp3hQ4+PChnMzemaBTCH5DrLA+QoBqCs56zWc/hecZFhrqaz+m/A+Yw1RbdS
+	s9N3HjJ5L2leAIjSKP0m24lAWpTeOU5nCcjmI/CxgiQ0WEQKjADxss2tXlHlR0DYqrk3yh
+	FKgXCxHL+pwg1Bn/MUGQr6k+raYyOz0NmXHTjCbnebmcpq3vyntZxTNWCZ63teXiqZYUNn
+	atWiumBXlqn5o/RCyRd22k4QBbsZmujsMlVYBmADV+9RdeFFDPNeou7YPON1cQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797527051; a=rsa-sha256;
+	cv=none;
+	b=fmULteoqpGUc3QBf6QFTKz0BvMRulBBToAy4T/zOnH59Zz03NNiVnTeUNoEztfqjFppHFY
+	Po8i9VXFx62FqvhPk1AI5aHPGKGWYU/QXz3kKFgY2/JD+skRabtGITKhtHwiWQVTeyK3C6
+	UAE9z1NgS9KanMXvd9WMUXTy3qC4akM30EuGtz9aagBGZmtV2PhEEKepQOGroXgvM5EbKl
+	Y76OOx6ywKJmNmcat87kWnK1MFTotnB9KLMOeYv/0AQfuGeLruovxWYoPvx+zLS1WMn9eF
+	BMlzpgaxu9pR+ZHtb6aBWNumCVU6cE6EDoM1y8EjTpQG7A9agLnz9i98sziXow==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797527051;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8HOPRSIComsnvArQbb3s8mV3FnUqYPZBEnueB7otf9A=;
+	b=hAQuAMxc2slanF2i3KUbIWCJ9RDXa03ErCDUgtvLoYVQ77yzuDXG8m63bhNgIbYMiJ+p6L
+	X6IEL68Kd5ZtWB960a5cIq3Ih3srFZP4ZtHy216jEsMAM8FhS7TAv/wFlvlzNHtMpLBX7E
+	3dqOgUiwjRfLzMofvAxwXdqUcmNEDm/hQdWpVzs6MVOvYZRvBsUXg8HW6i6CAQj38Jvn9+
+	YKXxcw3G2e+Jj2K/eoMmfZDNw/6y+yDmyk4a8C4o7aemRqy2X2c/GxCzaegNeYXYoXlMnw
+	zTpat6gZK+KArHN8apip7hLCUS5uEE1yOygdleNG4clHNfDpRDlbO+3XQZpkJQ==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
+	id 323871BF719; Thu, 17 Dec 2026 18:04:11 +0100 (CET)
+Date: Thu, 17 Dec 2026 18:04:11 +0100
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+To: Carlo Szelinsky <github@szelinsky.de>
+Cc: Kory Maincent <kory.maincent@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 1/4] net: pse-pd: pd692x0: check the firmware state
+ in get_pw_limit
+Message-ID: <ayQWC3fNRXcsN9dV@pengutronix.de>
+References: <20261212203813.2704048-1-github@szelinsky.de>
+ <20261212203813.2704048-2-github@szelinsky.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,130 +93,23 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217170427.754875-2-rathodpriyank@google.com>
-Subject: [PATCH] PCI/IOV: Add error handlers to pci-pf-stub
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Lukas Wunner <lukas@wunner.de>, 
-	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261212203813.2704048-2-github@szelinsky.de>
 
-pci-pf-stub binds to PFs that only need to enable VFs, but it has no
-pci_error_handlers.  On an uncorrectable error below the PF's port,
-report_error_detected() votes PCI_ERS_RESULT_NO_AER_DRIVER for the PF,
-so pcie_do_recovery() fails recovery for every device below that port,
-including VFs whose drivers do support error recovery.
+On Sat, Dec 12, 2026 at 09:38:10PM +0100, Carlo Szelinsky wrote:
+> All other PI ops that talk to the controller first check fw_state.
+> pd692x0_pi_get_pw_limit() does not. So reading the PI regulator's
+> current limit in sysfs during a firmware update sends a command to the
+> controller, and the update can fail.
+>
+> Add the same check as in the other ops. The check alone still races
+> with the start of an update. The commit
+> "net: pse-pd: pd692x0: set the firmware state under the PSE lock"
+> fixes that.
+>
+> Fixes: a87e699c9d33 ("net: pse-pd: pd692x0: Enhance with new current limit and voltage read callbacks")
+> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
 
-- Call pci_save_state() in pci_pf_stub_probe() so pci_restore_state() in
-  .slot_reset() restores a clean baseline captured when pci-pf-stub
-  claims the PF rather than stale config space (such as
-  PCI_COMMAND_MASTER) left behind by a previously bound driver.
-- Return PCI_ERS_RESULT_CAN_RECOVER for non-fatal errors, since the PF
-  has no MMIO activity of its own, NEED_RESET for frozen, and DISCONNECT
-  for permanent failure.
-- In .slot_reset(), restore config space and SR-IOV state with
-  pci_restore_state().  The PF precedes its VFs on the bus, so VF Enable
-  is restored before the VF drivers' .slot_reset() runs.
-- Provide a no-op .resume() callback so PowerPC EEH eeh_report_resume()
-  does not return early and skip the PCI_ERS_RESULT_RECOVERED uevent and
-  eeh_ops->notify_resume() (which unfreezes SR-IOV VFs on pSeries).
-
-VFs on a virtual bus (VF bus number different from the PF's) are not
-visited by pcie_do_recovery() today, because pci_walk_bus() only
-descends through bridges.  Recovering those VFs depends on a separate
-err.c change; this patch only makes the PF itself recoverable.
-
-Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
----
-
-I originally hit and reproduced this on real hardware with a
-multi-function SR-IOV endpoint behind a DPC-capable port where one PF
-was bound to pci-pf-stub alongside other functions and VFs whose
-drivers implement error handlers.  Without this patch,
-report_error_detected() votes PCI_ERS_RESULT_NO_AER_DRIVER for the
-stub PF and aborts DPC recovery for every device below the port.  With
-this patch, DPC recovery succeeds and restores the PF and its VFs
-cleanly.
-
-I also verified this exact patch on QEMU q35 (x86_64) with an Intel
-82576 igb PF behind a pcie-root-port unbound from igb (Command=0x0507
--> 0x0103), bound to pci-pf-stub via driver_override, and two igbvf
-VFs enabled and brought up.  Before this patch, both non-fatal
-(CmpltTO) and fatal (MalfTLP) AER injections fail with "can't recover
-(no error_detected callback)" and "AER: device recovery failed",
-leaving PF Command/SR-IOV Control cleared to 0x0000 and VFs
-inaccessible (0xffff) after fatal reset.  With this patch, both
-recover cleanly ("AER: device recovery successful") with PF
-Command=0x0103 (no stale Bus Master Enable from igb), SR-IOV
-Control=0x0019 (VFE and VF MSE restored), both VFs re-enabled and
-toggled cleanly, and zero kernel warnings.
-
- drivers/pci/pci-pf-stub.c | 41 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
-
-diff --git a/drivers/pci/pci-pf-stub.c b/drivers/pci/pci-pf-stub.c
-index da4db4928907..a60ae8169178 100644
---- a/drivers/pci/pci-pf-stub.c
-+++ b/drivers/pci/pci-pf-stub.c
-@@ -27,15 +27,56 @@ MODULE_DEVICE_TABLE(pci, pci_pf_stub_whitelist);
- static int pci_pf_stub_probe(struct pci_dev *dev,
- 			     const struct pci_device_id *id)
- {
-+	int ret;
-+
-+	ret = pci_save_state(dev);
-+	if (ret)
-+		return ret;
-+
- 	pci_info(dev, "claimed by pci-pf-stub\n");
- 	return 0;
- }
- 
-+static pci_ers_result_t pci_pf_stub_error_detected(struct pci_dev *dev,
-+						   pci_channel_state_t state)
-+{
-+	switch (state) {
-+	case pci_channel_io_normal:
-+		return PCI_ERS_RESULT_CAN_RECOVER;
-+	case pci_channel_io_frozen:
-+		return PCI_ERS_RESULT_NEED_RESET;
-+	default:
-+		return PCI_ERS_RESULT_DISCONNECT;
-+	}
-+}
-+
-+static pci_ers_result_t pci_pf_stub_slot_reset(struct pci_dev *dev)
-+{
-+	if (!pci_device_is_present(dev))
-+		return PCI_ERS_RESULT_DISCONNECT;
-+
-+	/* Restores config space and SR-IOV state, including VF Enable */
-+	pci_restore_state(dev);
-+
-+	return PCI_ERS_RESULT_RECOVERED;
-+}
-+
-+static void pci_pf_stub_resume(struct pci_dev *dev)
-+{
-+}
-+
-+static const struct pci_error_handlers pci_pf_stub_err_handler = {
-+	.error_detected	= pci_pf_stub_error_detected,
-+	.slot_reset	= pci_pf_stub_slot_reset,
-+	.resume		= pci_pf_stub_resume,
-+};
-+
- static struct pci_driver pf_stub_driver = {
- 	.name			= "pci-pf-stub",
- 	.id_table		= pci_pf_stub_whitelist,
- 	.probe			= pci_pf_stub_probe,
- 	.sriov_configure	= pci_sriov_configure_simple,
-+	.err_handler		= &pci_pf_stub_err_handler,
- };
- module_pci_driver(pf_stub_driver);
- 
-
-base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
