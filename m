@@ -1,73 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510315;
-	b=vOLNCIs4l5OlMCZRROfzdGQKDvO0rafI5W2S+8owe89sUiCZ49JUc6i53U1u+rQeTnKd
-	 eX5oOtwa5D91f4BsbcY9EbuoPgNQktOqn8duJcDPZ3udhjzP1MqUE20eQW2g7m+6bMh42
-	 v7bFbKneHJJ1PuITiUUkoIyQZ8ML3uWo/9mtiSWNuNEEjf+gBObYl4YKY35Q20RGAUhqs
-	 xOGi4QVS+BhXX5+PFAnNbRD9+yk3nMYdxuWpMRgo0bWFJLYzQwKakv7mJIynwH8Llu7lG
-	 6q93sXEnOZGRCaj3NZPbSVwG0v1rROfOT4zBfrtE35JsyIxe19+1Fv+Xlk20svkNWgQ==
+	t=1797510347;
+	b=KNprNKZtIOOOEYB5S8er1YIRfWEpu1irH/l6AQX3yDEB9EUBswzVLLCVtQpQE/yVFhLa
+	 h9qOUBoB1eAlCHgdjzVHabi6WeHz7aCErQS4mLG0GJT+mKUPQ2RKURIrBTSCdMcwETa19
+	 wuyKLv2bMQGlMM9mIfrNaNOITj/ZA0VmSMOg9YQiJfzLbIvfSzwy9Crw78kH8r3n0q0Dg
+	 d75pavOiS1K2g96XB5331TMXMq+Yq50NsQBxjFATGXzyZatnCU9Ic6jMGm3MD04cr0GWu
+	 JVeZOwuMos6F6BKvx2YI64ea1Jav7a7p4KB3LjJvraIhcVskc1It2BoX1ssrBRdB/1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510315;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=y2pBdZ8q508ou3FwVeRD+K/em6o2k64wcyO5BkHrZQs=;
-	b=BIbRNu8T21wLectFolty2LgsgEBXyUEZT+wET/5cMINV2TsZrkwBnAPybGx2lLTitt+5
-	 ppBxcmzvAFSCSCMVOcBzKZK5i+76sBaoxte6uYUWwckxeqMlIhLCAvop6Y+svvPDfRxM3
-	 FsKznFS8EXCwAN1a83Mo+hxIPi05QgVmEQ81vceXJWjr0CHzriQa9geZjZwRoOW4gHG3L
-	 vi5n5DeYk5fR0IfeBnwvTXvZ/2GmgMbHgqOIhyNTmgkCsY8h8tXtTeKPHQjy5JOwoC2rk
-	 NEfucse4wSWWr3EfWS6kp1XtQgYKFDwvNIOZD532rzXUsCyT7kK8f5AbxmlLNUXzLNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510347;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
+	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
+	b=TQ1N77MG843dwevv/KzEqXdWliA2SExa8Q3kYpVvy/yQ4qVNIG+fSiZz0nAIgHB1EUJ3
+	 F891Y4b8vKMv/XDAneaOy/QqqnsYF/TXTiwG0exIIihMBEj81jPIkmvz7dGfRo29H2KFc
+	 SS7CFwOFgMHoOo+w6ZmETCHNEG4j+bsMkrclM9yCN6pKAMsXIcHwYPkzsDBjz9TwR/ZO2
+	 xbUj9yBEwDAgFoXEcQ1cyWj/xfBmYQSB9L4UeYzLyvHkCzXNtumP5CNdo7dsYNajRhvL3
+	 I8yViZLYl7cR1YwV0EdSDqtV2LQccvqAs2FGFUwq42Xc2eWXrIyXALKaDQBofaT4ShQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UQuPOWQZ;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=morknet.de;
+	spf=pass smtp.mailfrom=morknet.de;
+	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43;
+	arc=none smtp.remote-ip=212.227.126.135
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A78606A31D;
-	Thu, 17 Dec 2026 12:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03A78606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981C4606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 981C4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UQuPOWQZ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 422C54E419FB;
-	Thu, 17 Dec 2026 12:25:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0F5AA604ED;
-	Thu, 17 Dec 2026 12:25:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 37B01103C10E0;
-	Thu, 17 Dec 2026 13:25:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797510312; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=y2pBdZ8q508ou3FwVeRD+K/em6o2k64wcyO5BkHrZQs=;
-	b=UQuPOWQZlh+HMNCYEIEuqtZ6S6OFOt+AXgvyfkxeGvxyNf5PYaoHgxEwukScv1JO6rgHfl
-	pJNrlOlhePLOyajTRunV+HbBeaKj9sam+1QBd5RKjOn0ut8GCEsYZlJ0HUBhkg73qoLJwP
-	eSXRgKrN+fbgOMCKWGqn5mAKqpTtGH0vgjzZ/UtpmY/BWGQVjwRDOtLnKbjuDtGSvqya1q
-	7/+vAdk7gYAIp/RsqkCXSib4tdvSvuw/KmqiSSiYQSbHrqJxHUM+D8JUvVPcSSDOl9DD+C
-	F3PTr8BhajjFl01InrZmaX6I9ZVitQToZAFQq9e/LTOfucJcwuG21kXRlCUx/w==
-Date: Thu, 17 Dec 2026 13:25:06 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
- Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
- Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v1 2/4] ASoC: codecs: gain-ranges: Support signed I/O
- values
-Message-ID: <20261217132506.74ed435a@bootlin.com>
-In-Reply-To: <e97798743dca7aebb567fa4716efc812037b5a4f.1797436020.git.chleroy@kernel.org>
-References: <cover.1797436020.git.chleroy@kernel.org>
-	<e97798743dca7aebb567fa4716efc812037b5a4f.1797436020.git.chleroy@kernel.org>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43
+DKIM2-Signature:  i=1; m=1; t=1797510338;
+ mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=morknet.de;
+ s=s1-ionos:rsa-sha256:hew2GLaxoYgz0vDW+YvNAGD+REiI
+   hwrDbLMzhrAmkFfW3VkEscRUgy0uRt54M+9NfPR0z/jJBuHOFh3a0RksfmQ0FQR+BnKzxetXSlY
+   oQiBuUWiLLhi+/UF7+FhXAgnKk97u1ZAQLA7YjuAh4bUbcLmOGHwXTguIV9uOZW47TV23xYvZYk
+   6+rV6y0OPyxzKLhvfjuWEKx1xQK7ELMbSrnCIgaxTMOTZKM13B/qpXdnAwVEbfYaNJmmd2IIlZC
+   5QZeJ2gg6mqP91UHI+Ye0BjABBRcFehPwHOJmD6rDv4wNk1DmlihshKbvBrXI/fi7zCKux4F0iP
+   5f1xWlOX2m7HhA==;
+Message-Instance:  m=1;
+ h=sha256:
+   6F95OckhkFjRJM6oKloZvtZUaAjoeRwdazn0/YVRNss=:
+   5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=,
+  sha512:
+   jMlnvkhP26akxzn4spf03sz55DiKk5XCPciI79UQcYvOrbfo6+KueVq8RscngAsJrGGxqL4gobaYBB26BquW1A==:
+   eG7YANGtKMZWCewMmOxrNq3+QcX3JVZvHZHL381OG87fOMhUQa81ZBCtJqjz/gK43fA2t8KV47pRXhMu5DS7Vw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
+	s=s1-ionos; t=1797510338; x=1798115138; i=linux-dev@morknet.de;
+	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=JMz7JN43XDFb6r0UuDkcijB0KT1roexResW9FlDWvb7DcQfiFj36zrM46q+DFwJd
+	 4/C7y7PEskqlbIOLJeiM7P/TZ+/Sm0DNrHNGhAA+5qnC/oDaoJxZLLfWGMWh66Dy8
+	 lbC7+7YJEZg9X3761CSldw5z1nLQ7U7pmZlIWpolRhrMmb5j0zHZEcdIC2DQi1bqT
+	 FUYhnKf0yJ+7VodDObV4VxvGRF9mTTMxqnSxzK3DJmAoF2pjR7YhunjRs8stBYRih
+	 C1dSHe2YBBn7a4KZrYlAQY/wBtRxGxFQrgyKuDLPceck6tSzb4EEYV4mGlHw/U1XZ
+	 YgSYzFCQ4njSX9TFXg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
+ [212.227.15.167]) with ESMTPSA (Nemesis) id 1M3D7V-1xhCQR0Eqz-001zUj; Thu, 17
+ Dec 2026 13:25:38 +0100
+Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
+	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6BHCPaZJ295431
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Thu, 17 Dec 2026 13:25:36 +0100
+Received: from sagittarius.morknet.de (localhost [127.0.0.1])
+	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTP id 6BHCPanX1587218;
+	Thu, 17 Dec 2026 13:25:36 +0100
+From: "Steffen A. Mork" <linux-dev@morknet.de>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: Daniel Palmer <daniel@0x0f.com>, linux-m68k@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+        "Steffen A. Mork" <linux-dev@morknet.de>
+Subject: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
+Date: Thu, 17 Dec 2026 13:25:18 +0100
+Message-ID: <20261217122518.1587192-1-linux-dev@morknet.de>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,63 +94,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: clamav-milter 1.5.5 at scorpius
+X-Virus-Status: Clean
+X-Provags-ID: V03:K1:HlKMrZD1+IqSkXBjBheyLet4h4ObDvdhkr8XYqMRTbwR/lubr9v
+ 3/Yt5fCnNuri+M6grRQ6HsS0G8WAM5EPfvnaf8DRLlvTVjmxnMspV+v8pRqpLA+VTnDNxX7
+ +V6uaFGdFwlWYzChJcH4wyyQyPffaylq1+rFdsK7FVCR0x4aG+Vbw1X0Lw7Jl+NEYhG671y
+ GAEi/CFUZpwCYYXH/QwzA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:yckAoira2xs=;JcDaea9LxgvtOg84j3vW2Ddk2X8
+ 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
 
-On Wed, 16 Dec 2026 17:06:08 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+On Debian/Sid, systemd is the preferred init system. It strictly
+requires CONFIG_CGROUPS support; without it, systemd will refuse to
+proceed with the operating system boot process. To prevent further
+warnings, the options CONFIG_CGROUP_PIDS and CONFIG_CGROUP_BPF are
+also enabled.
 
-> IIO channels can expose negative raw values, whereas the gain range
-> helpers currently handle unsigned GPIO values only.
-> 
-> Use signed I/O values and accept explicit minimum and maximum bounds.
-> Update simple-amplifier to retain its existing GPIO bounds.
-> 
-> Use 64-bit intermediates for range lengths, point accumulation and
-> index-to-value conversion to handle the full signed input domain.
-> Reject ranges whose point counts cannot be represented by the existing
-> unsigned fields.
-> 
-> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-> ---
->  sound/soc/codecs/gain-ranges.h      | 25 ++++++++++++-------------
->  sound/soc/codecs/simple-amplifier.c |  2 +-
->  2 files changed, 13 insertions(+), 14 deletions(-)
-> 
-> diff --git a/sound/soc/codecs/gain-ranges.h b/sound/soc/codecs/gain-ranges.h
-> index c16909d59f55..739fb1b80950 100644
-> --- a/sound/soc/codecs/gain-ranges.h
-> +++ b/sound/soc/codecs/gain-ranges.h
-> @@ -19,7 +19,7 @@
->  #include <sound/tlv.h>
->  
->  struct snd_soc_gain_point {
-> -	u32 io_val;
-> +	int io_val;
->  	int gain_db;
->  };
+Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
+Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3=
+000
+Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
+=2D--
+ arch/m68k/configs/amiga_defconfig | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-...
+diff --git a/arch/m68k/configs/amiga_defconfig b/arch/m68k/configs/amiga_d=
+efconfig
+index e2d474e8cb8f..c32c9627e331 100644
+=2D-- a/arch/m68k/configs/amiga_defconfig
++++ b/arch/m68k/configs/amiga_defconfig
+@@ -4,6 +4,9 @@ CONFIG_POSIX_MQUEUE=3Dy
+ CONFIG_BSD_PROCESS_ACCT=3Dy
+ CONFIG_BSD_PROCESS_ACCT_V3=3Dy
+ CONFIG_LOG_BUF_SHIFT=3D16
++CONFIG_CGROUPS=3Dy
++CONFIG_CGROUP_PIDS=3Dy
++CONFIG_CGROUP_BPF=3Dy
+ # CONFIG_UTS_NS is not set
+ # CONFIG_IPC_NS is not set
+ # CONFIG_PID_NS is not set
+@@ -552,8 +555,6 @@ CONFIG_CRYPTO_USER_API_AEAD=3Dm
+ CONFIG_PRIME_NUMBERS=3Dm
+ CONFIG_CRC_ENABLE_ALL_FOR_KUNIT=3Dm
+ CONFIG_CRC_BENCHMARK=3Dy
+-CONFIG_XOR_BENCHMARK=3Dy
+-CONFIG_RAID6_PQ_KUNIT_BENCHMARK=3Dy
+ CONFIG_XZ_DEC_TEST=3Dm
+ # CONFIG_SECTION_MISMATCH_WARN_ONLY is not set
+ CONFIG_MAGIC_SYSRQ=3Dy
+=2D-=20
+2.43.0
 
->  
-> -static inline u32 snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges *ranges,
-> +static inline int snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges *ranges,
->  					       unsigned int kctrl_val)
->  {
->  	unsigned int index = kctrl_val;
-> @@ -184,8 +183,8 @@ static inline u32 snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges
->  
->  		if (index < range->nb_points)
->  			return range->min.io_val <= range->max.io_val ?
-> -			       range->min.io_val + index :
-> -			       range->min.io_val - index;
-> +			       (s64)range->min.io_val + index :
-> +			       (s64)range->min.io_val - index;
-
-Why those casts?
-
-An int is returned anyway. Do I miss something?
-
-Best regards,
-Hervé
