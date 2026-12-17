@@ -1,69 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.159
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797479549;
-	b=2/O1+Ob0yzLflcSnzC/Q9VjkqMzQn/T4/G1Z62E5+tOUIO7eZTcVXup2obB7wbHDVM4K
-	 LatBH5nLh8A869XssUIixaUuTA+DtnnX2URDW1XcYhPcvLfzZMc+cCOCz2sqIym3e+hhn
-	 BQ6yLGNK/X391k37ZNY4mwzNxF1+wH1kGveQH8LW30emr1WTdGQ0slWtpu9b4fsaal2aw
-	 WPeogl0YX7/a5AexARHz6jBOHfw/HEeVqYh4uCzaWjJUNdA4Efbn1jCjq3O4AbbrHRFf7
-	 BF0z6ZdWjdfWuaWJbKXvDXvA4tRoliwK5x2mJk5OKc5TzDdEh2u+CaeJNHflB0HgKYg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479549;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=norJmv1PHl/ECy0uTgt3c2dJvnWGeRqS8/YZHnRF4B8=;
-	b=xpsH2fwJUEckA4HK/ifMA8fv35cuQkMejejs4P+N9K1LX/Y5WsCGfm7Jjhbdt28DSF1t
-	 q7uyU6tEsw60H9w73ovWkoRZxCBwGp1pgBcc3ltaUXaO/I+pl57RYjdYfRPTHLPyeY22b
-	 CUAEonlBDvUg1ylnmu5pfp2Rq5McY38UBlr5jKS/gbGKLV88mgF8Eq7FUNJMUXuTgU0hV
-	 hygnze4q0o0xyHjhwZcwAyB9s3zIJrmoPtcConGkng1Oe4Fj75cFJmayiICWpSwjJdauC
-	 P9px8ilGOvEDJMtYlGfKawwhmcr58Gp7IBqfBw/lyatp55gFmDLPduqzggfvjXwWkxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=S7mbMvWd;
-	arc=none smtp.remote-ip=95.215.58.159
-Received: from mta1.migadu.com (out-159.mta1.migadu.com [95.215.58.159])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797479562;
+	b=2OiI3v1o29DbkYTDKYcvOT/uMXmfvFY2dxGRs+uhihKatXD1QPXKlMW5klZHmeXY8KeX
+	 WMzKLx3qPUP9TgTgBPceFZf1JvZj0Lha5ZTNhdJZ2mtfa5Uv6Dso9tWp8lrlAu9HwVJ8R
+	 ZXn2VARnjbiWgfUn4ybM93ypKthuwWWAHa4SlvaLqdJ3kWtQBYu9SQhz0JTQkQltIblFr
+	 FQ5Xr9RHBxUmJTXzYSOJ2z1qkURW/Ccz3O90hIWRp2YpkM4P/bkZig6yo03mAswukYE8o
+	 Eue/y4htPJVFGV6mXaagd8u8ExviPGi+BJKuaV05bG3forHZxU/JvLWVjMzq8l1zZSQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797479562;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uVyPFPcBB/OftZbbbIt3dodH6FWTet98OQFowGmMo9w=;
+	b=J0lcLAG0MjseiHtELTGde/AYgAlhXilpOD3KZodZCEXYbK7/fftmIoBeiTYj3VN0KTGr
+	 LxPBJpfnFOyn6SLDpnraxtoSMtVr10Hd3UeEkzN3popTnPimP6tyvgVf57B/2EcsZbxm7
+	 EDP7ObFJifX7JN7KOAzLkeMsMexV4C+Ait1KFhY819xtZQxtHNOq6wJmPxA5a80JyvWMi
+	 5Ph25OWnGawmD/LryndXegjbNbPO/frHPBIKd0Yu+t9F6euLqBH2oKUBZoboKmm3pH3OE
+	 PrXMfnq2GlIpJHOphGsovXK05r7UaO/thQ3T18I7b4BKAVKuRakPLD3tqS2/eyBpDBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X763XU7a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B2F606A321
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:52:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14B2F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF29606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:52:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FF29606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=S7mbMvWd
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BYxXDkNXxnccETT7uuNy+ZeFSP+d7EfnnipKa2aHGuk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797479547; v=1; x=1798084347;
- b=S7mbMvWdBTA4E9gpFm2699jTKc8CzoB7inpUbqux+j0O/+LNuAkL748QURCFq6S7mvFS+D2s
- KXwH4YzgPImPb4t2fnfuSLTZvTqP0XATprY7uj9e/I8p9w0IXD+C1CfEwBYkD4KfX6bOiXnJjhJ
- lGxDg1zybl3T1W9bA6EfC2cE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b3564bac6368c4a7;
-	Thu, 17 Dec 2026 03:52:26 +0000
-X-Mizu-Trace-ID: b3564bac6368c4a7
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 17 Dec 2026 03:52:21 +0000
-From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, andy@kernel.org,
-	krzk+dt@kernel.org, robh@kernel.org, dlechner@baylibre.com,
-	nuno.sa@analog.com, conor+dt@kernel.org, joshua.crofts1@gmail.com,
-	siratul.islam@linux.dev, maxwell@maxwelld.cc,
-	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	akhileshpatilvnit@gmail.com, akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <20261217035221.GD2022537@u5ce4748bae3b54.ant.amazon.com>
-References: <cover.1796958811.git.akhilesh.patil@linux.dev>
- <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
- <axwoSf5fnPYJHDlm@ashevche-desk.local>
- <axwphVelkMnQDDK5@ashevche-desk.local>
- <20261213033436.7be360fe@jic23-hlaptop>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X763XU7a
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-54492d8a988so185001cf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:52:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797479560; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FmodDyLxpUXs+z5FPybETumeaVqhmgbxuUY0w4FfVcjuxgV3LGy6X35mbf5U7vb6sH
+         1f3N6+dbW3j8qvWEasM94jDQwrduu7Ivzw1szIKxUNagljUUZoM6SC2ReiO+pK37Mipg
+         WVr3ahhiabwElTKJEgaK2OrWCiHvE20s5wHEilbRja1S+f/sWvr9jXEovyK05PDdp3AQ
+         CafZz39xxSZYNzunXQD5mnmtREBjWMldP/7fBiNcNKwTm9MoXfONXHoxyTzj+W0b5jxA
+         UDEwUH7Snl1muUzb6tUwBzbEdE9BjILcA22IVvxYbFmS1fszYKPhjuo/soyPI1giUE1J
+         UqhA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uVyPFPcBB/OftZbbbIt3dodH6FWTet98OQFowGmMo9w=;
+        fh=TTV0OWdCS51EBtFQI00Ha8X+kJTEun9/UJrEI/mWqB4=;
+        b=Yr3H/Dsbfm9KcpUPcfvIze2HZEn6stmIpjVO/Gren2cwnTuV9P42bkCo3GhGpESBXx
+         YOWbdbNr0Ez1V/1ip6xTTQ3M94OLTNBGB0kF2xwoY+E1pz3XHQlRgs/eNx/Ol7b1bxcb
+         NmwthIvnlyx0hUHtoVrgBCLoYNb9VIs5XGQewj8nEm7Ru5CQkFWhVry57tG+pM95RppY
+         kse8SnR8+eOEROC5Q1zo5SPg1z0qp6U6XvPJ217VoMCzZu+CG9K658zhqwk9H1mrhxbJ
+         fwwYtqMIgak6JuZheR+rF1LXepRR+bIAnCW3zEOntiEGl7/29gJeMSopiBiu0qGachcH
+         ahlA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797479560; x=1798084360; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uVyPFPcBB/OftZbbbIt3dodH6FWTet98OQFowGmMo9w=;
+        b=X763XU7aymYY3ww/kZcJ8nlwLi1eGQS6iIc+Ir/X9bK669wz7zUyUQqj8J12YaZ2JD
+         Wf92qtLN25gkPTaC+bYfJJhZzoabOMf2l/ltrFswZBL8Bd2gdSrhtP745s0N0Pv+LjNQ
+         X4SxchUUVOErzXFia6DSr3PQhiqiRN+nurduJkW5j7hwTCAAX0KINXqd+MUsqNyiW574
+         JFlRhh9hs+nd3oMQvnLUbI04QRR9iy7L+LwGhlkZtL3O5hooG5NTHSq+OX/8reZt/1GC
+         vwp4ciVMQ83u8b549DbjeoSrUmA0Xmp5gTOGKkQ7OdKL46652KdnWMJSjEe3J9MiQFfv
+         Q6oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797479560; x=1798084360;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uVyPFPcBB/OftZbbbIt3dodH6FWTet98OQFowGmMo9w=;
+        b=Fd8MkFU04pKGho42S6ELTOyFmJZlc7tNRiy34MOuVY2bnckX/SewsBWK4O5FgOEA5T
+         rNq47ifkM13skWBy55o3921BGiuGD8UsZoaEwq0ETRYumGEEtO0iMMWIjTiJITl7zmxB
+         oBHsOulXV/O9evpds3m62W/4XGvU1t0xTnSNlat0z1JP5VxfggkrbJ81vAusVYXdNy7E
+         4WcNUUCPy6KdBo6Pa3Hj1nkJLY4JlerDzr1CbU0ffm2DDzU3T/4ts2ZIL0b43+1T7iPD
+         H5uQX/iC5qW6g+DuqiyXc4Hw0duP+E4z460hJ+5jQ9b7AvSqVQk7+WD3qRyaveIoKI2z
+         HSGw==
+X-Forwarded-Encrypted: i=1; AL+hErFaqhq1quelsicjJ18SeeU3UvEItHSJ1rL1j27HSo9fTbITywA2aWXh4VbWtYrU6scjam0Fq9Q91Tthgf4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBRdWd76qcKE029FVC65XJ36BNOO/R4GtLypX6TwCzmqnLQ2hY
+	kD+YdvEoiD/uF/DjguVt14f8bUTuriBXT6nYKTQONMX/CA/LeCm8703yhR+3sENwzHsjQMe5F1p
+	StRV8CuM1k8ODncXOOdEPGkGec2+6DIrviN4/bM/+
+X-Gm-Gg: AZFdTZeBXCfV2ex38LCS2LAacAjT3Vln9c+wxNYNsuFCE7s0A1A9Cpvb7A64qTG+U6k
+	FpES2vYKDdS0VSXwZ54SZfsuJqZli6qkQEOoDrqEyyfvH3kuUi7ASHoyDjBk7l2uNTYfjE3UDY+
+	95CD3CcDVwFBmAqCN7VV8sMTWQ8iFgAMMs1bADL/Mt9gi/0XpUCdNUPQechkvmoqA6dpTavQ21T
+	jIGkRgQLJJYdemTzCj+fQdhCZLC1m2Cn/jKVwV788mN7KksehTotrVjCt+nkhaZEkkxGgilAlm5
+	pTxODs74R4CqfcnC7iM7OR0BPCczoUl/LYYL9Egu7Zhekur54R911Dh/NyNwnAPs+C8GeEENY/c
+	jCRjIoqwzjz+bxgGVjaTPvK9f+D2xxxvG48sswQUIkah1IdD1LS+1qabTOA==
+X-Received: by 2002:a05:622a:5c10:b0:535:84ef:2e26 with SMTP id
+ d75a77b69052e-5604a199a65mr7362941cf.7.1797479560014; Wed, 16 Dec 2026
+ 19:52:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,57 +104,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213033436.7be360fe@jic23-hlaptop>
+References: <20261216210357.1287996-1-namhyung@kernel.org> <20261216210357.1287996-23-namhyung@kernel.org>
+In-Reply-To: <20261216210357.1287996-23-namhyung@kernel.org>
+From: Ian Rogers <irogers@google.com>
+Date: Wed, 16 Dec 2026 19:52:26 -0800
+X-Gm-Features: Aa3M54pXRXOVHZ_8g_n-OEF9lQMBu2CYl_pJG98BbBKMMGKQgRALud8J5ovPUhc
+Message-ID: <CAP-5=fUBDLnYO8-oJ5oGhaAHPmsqo6eVWy1QekX=k=JtLz565g@mail.gmail.com>
+Subject: Re: [PATCH v7 22/29] perf dso: Do not mark permanent error on EMFILE
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
+	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org, 
+	Alireza Haghdoost <haghdoost@uber.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 03:34:36AM +0000, Jonathan Cameron wrote:
-> On Fri, 11 Dec 2026 18:49:09 +0200
-> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
-> 
-> > On Fri, Dec 11, 2026 at 06:43:53PM +0200, Andy Shevchenko wrote:
-> > > On Fri, Dec 11, 2026 at 04:13:19AM +0000, Akhilesh Patil wrote:  
-> > 
-> > ...
-> > 
-> > > > +static int acd10_get_instrument_num(struct iio_dev *indio_dev)
-> > > > +{
-> > > > +	struct acd10_state *drv_state = iio_priv(indio_dev);
-> > > > +	struct device *dev = &indio_dev->dev;
-> > > > +	int ret;
-> > > > +
-> > > > +	guard(mutex)(&drv_state->lock);
-> > > > +
-> > > > +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_INS_NUM);
-> > > > +	if (ret)
-> > > > +		return ret;  
-> > >   
-> > > > +	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
-> > > > +	drv_state->inst_num[10] = '\0';
-> > > > +
-> > > > +	dev_dbg(dev, "Instrument number: %s\n", drv_state->inst_num);  
-> > > 
-> > > As Jonathan already pointed out, use %.10s.
-> > >   
-> > > > +	return 0;
-> > > > +}  
-> > 
-> > Ah, now I see what you have done with that. Why not use the same buf size as 10
-> > and use actually sizeof() instead of all these 10:s here and there?
-> > 
-> > So, it will be "%.*s", (int)sizeof(...), inst_num. You don't need to consider
-> > it as a NUL-terminated string at all.
-> > 
-> Ah. I missed the second use.  Why is the inst_num size 16 in the first place?
+On Wed, Dec 16, 2026 at 1:04=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
+wrote:
+>
+> Clear errno before dso__get_filename() in __open_dso(), return -err from
+> do_open(), and avoid immediately setting DSO_DATA_STATUS_ERROR when
+> open_dso() fails with -EMFILE, so transient file descriptor exhaustion
+> does not permanently prevent reopening the DSO data file later.
+>
+> Bound consecutive -EMFILE retries per entry via emfile_retries
+> (DSO_DATA_EMFILE_MAX_RETRIES) before falling back to
+> DSO_DATA_STATUS_ERROR, preventing unbounded retries in hot paths if
+> file descriptor exhaustion persists outside DSO data caching.
 
-Instrument number is 10 bytes ASCII.
-When NULL terminater added it needs 11 bytes, so I had rounded it up to 
-16, just to have some room initially during development.
+Scenarios like EMFILE are where the shrinking changes would be nice.
+We catch EMFILE, call shrink as a result, and retry after hopefully
+DSOs, ELF code, etc., were unloaded. I think it is okay to take this
+series first, but we should remember to add the shrinking calls for
+EMFILE.
 
-But, now, in v4, I will keep it 10, and we can use "%.*s" formatting.
+Thanks,
+Ian
 
-Regards,
-Akhilesh
-
-> 
-> 
+> Tested-by: Alireza Haghdoost <haghdoost@uber.com>
+> Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+> ---
+>  tools/perf/util/dso.c | 49 +++++++++++++++++++++++++------------------
+>  1 file changed, 29 insertions(+), 20 deletions(-)
+>
+> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> index 19bfd39da927ed26..661dc2aa0fd4bbd0 100644
+> --- a/tools/perf/util/dso.c
+> +++ b/tools/perf/util/dso.c
+> @@ -523,11 +523,14 @@ void dso__set_module_info(struct dso *dso, struct k=
+mod_path *m,
+>         dso__set_short_name(dso, strdup(m->name), true);
+>  }
+>
+> +#define DSO_DATA_EMFILE_MAX_RETRIES    3
+> +
+>  struct dso_data_entry {
+>         struct list_head        node;
+>         struct rb_root          cache;
+>         enum dso_binary_type    type;
+>         int                     fd;
+> +       u8                      emfile_retries;
+>         u64                     file_size;
+>  };
+>
+> @@ -602,9 +605,10 @@ static void close_first_dso(void);
+>
+>  static int do_open(char *name) __must_hold(&dso__data_open_lock)
+>  {
+> +       int err =3D 0;
+> +
+>         do {
+>                 int fd =3D open(name, O_RDONLY|O_CLOEXEC);
+> -               int err;
+>
+>                 if (fd >=3D 0)
+>                         return fd;
+> @@ -617,7 +621,7 @@ static int do_open(char *name) __must_hold(&dso__data=
+_open_lock)
+>                 close_first_dso();
+>         } while (1);
+>
+> -       return -1;
+> +       return err ? -err : -EINVAL;
+>  }
+>
+>  char *dso__filename_with_chroot(const struct dso *dso, const char *filen=
+ame)
+> @@ -753,6 +757,7 @@ static int __open_dso(struct dso *dso, struct machine=
+ *machine,
+>
+>         mutex_lock(dso__lock(dso));
+>
+> +       errno =3D 0;
+>         name =3D dso__get_filename(dso, machine ? machine->root_dir : "",=
+ &decomp,
+>                                  type);
+>         if (name) {
+> @@ -1100,19 +1105,31 @@ static void dso_data__set_status(struct dso *dso,=
+ enum dso_binary_type type,
+>         }
+>  }
+>
+> -static void try_to_open_dso(struct dso *dso, struct machine *machine,
+> -                           struct dso_data_entry *entry)
+> +static int try_to_open_dso(struct dso *dso, struct machine *machine,
+> +                          struct dso_data_entry *entry)
+>         __must_hold(&dso__data_open_lock)
+>  {
+>         int fd;
+> +       enum dso_data_status status;
+>
+>         if (entry->fd >=3D 0)
+> -               return;
+> +               return 0;
+>
+>         fd =3D open_dso(dso, machine, entry);
+> -       dso_data__set_status(dso, entry->type,
+> -                            fd >=3D 0 ? DSO_DATA_STATUS_OK :
+> -                                      DSO_DATA_STATUS_ERROR);
+> +       if (fd >=3D 0) {
+> +               entry->emfile_retries =3D 0;
+> +               status =3D DSO_DATA_STATUS_OK;
+> +       } else if (fd =3D=3D -EMFILE &&
+> +                  entry->emfile_retries < DSO_DATA_EMFILE_MAX_RETRIES) {
+> +               entry->emfile_retries++;
+> +               status =3D DSO_DATA_STATUS_UNKNOWN;
+> +       } else {
+> +               status =3D DSO_DATA_STATUS_ERROR;
+> +       }
+> +
+> +       dso_data__set_status(dso, entry->type, status);
+> +
+> +       return fd >=3D 0 ? 0 : fd;
+>  }
+>
+>  bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
+> @@ -1400,13 +1417,9 @@ static ssize_t file_read(struct dso *dso, struct m=
+achine *machine,
+>          * entry->fd might be closed if other thread opened another
+>          * file (dso) due to open file limit (RLIMIT_NOFILE).
+>          */
+> -       try_to_open_dso(dso, machine, entry);
+> -
+> -       if (entry->fd < 0) {
+> -               dso_data__set_status(dso, entry->type, DSO_DATA_STATUS_ER=
+ROR);
+> -               ret =3D entry->fd;
+> +       ret =3D try_to_open_dso(dso, machine, entry);
+> +       if (ret < 0)
+>                 goto out;
+> -       }
+>
+>         ret =3D pread(entry->fd, data, DSO__DATA_CACHE_SIZE, offset);
+>  out:
+> @@ -1552,13 +1565,9 @@ static int file_size(struct dso *dso, struct machi=
+ne *machine,
+>          * entry->fd might be closed if other thread opened another
+>          * file (dso) due to open file limit (RLIMIT_NOFILE).
+>          */
+> -       try_to_open_dso(dso, machine, entry);
+> -
+> -       if (entry->fd < 0) {
+> -               dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
+> -               ret =3D entry->fd;
+> +       ret =3D try_to_open_dso(dso, machine, entry);
+> +       if (ret < 0)
+>                 goto out;
+> -       }
+>
+>         if (fstat(entry->fd, &st) < 0) {
+>                 ret =3D -errno;
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
