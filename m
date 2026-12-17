@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797548840;
-	b=BY3cisHwrHjhzB944fTfJeJj0drBl6chUZY5Tb73ItQr2dxX+VrpksFuFXVUdogEwNoq
-	 rdgJsFVOwABWvTNrNfTlmN/yEVUMi879lmD+DOvk7mFfUJHbMaX8VsuKptMou+FcJp1xm
-	 3PTWTDJ2+HtKu3PW6k9agXhL5AK/xpaJsdxav1izbQYFfbBMNmOsFoS+SOeAEMqumDo+7
-	 HkvieS5WJXOaDTDS/OmclrhOfzXnbJerY9g38PUyY7syXGsrvDL+N6wIESNSQ62fYEFnf
-	 bdDoLZxMyvnfWheENiGqJdy6piGQncSNWe2fAMUftsmLAZZEPZHG+5JdxU1DT9y93gg==
+	t=1797548845;
+	b=eJA6ygEj70QsgfFJcX+b+f7G9OcG2hc4SQtMQNYZ4oKAI5nlLQh1PEAZYq4BUm90WhEE
+	 cDEC0oJ2FdSPj2YhCma1zZZNRkDZq35SoZ9bh0PpJInFAMumwNolOlmKL1Zyq6HCtneB9
+	 zmP/mhsXzavdxHiyIlIvNNzIoV+PtzXKfOW6gEiRyvbY1Yv4BtTYYk31NVGJ/ekUeXThU
+	 ihj3OTpyDrBGIAdYtz6INInwb+USVc/ka+vc2wY0YVjzmJ2nmO16SE3GZOw3P3xUoNPZ2
+	 mi9DNdFxgWxzw5sSVjceo/lRgrGXqIgxuu/B7UT9nJF7jbcnXSUaXQGy1/UzAfKBTfQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548840;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dCLREzGdu/9bQJEtqWhaLNQc2xWHN3k4eRHTXAVxbWM=;
-	b=wnIK9LrSNNJe7IzVCvVU7LeSmjJyRV8+NZzFdZ95mxpWf0xKKjSJYea2cp1JD9MhDMR2
-	 GpevAax443W3vryYpRq/uaZbCSR/p7SOmeLkrVdeME939J0/+6GCG1rALqrqCkACjTJje
-	 m65VYAcEZUGt6FCclgiEvXAC6zs7L7/JTbM3Xifv8yso1oJYnL3Ga1fU8GtytyNk7/cbT
-	 jUoe6RzMVDisbT78cM8LUeLdkNXrTYzp/awymC6BWjM56HsmgryEStkpUHls1xV9gPDHx
-	 Fn7L2am/EGkHR4/djzbue47R5zhgUEvX8dkxDxcUrPEdISWdsYMj+QphCRHJeNhOxAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548845;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lJCZZz65w1nGXMlJsLFy83o2A4E/DoWQRr2p23Gasas=;
+	b=Rr2dY3+mk/beUz8ooqD4bLXT852ci1DowUPP9CBzY7s3knlbV4gqk5/J1MozvL8UJLEx
+	 YxfDDLnhESyy7RaUCWuEory7O88uG14Ax2v+Fp9GA3fuHYDOF5uL5O2U3RsmE6kziXoao
+	 JvUgIsz83mDx/i5YZn52qdcukbFdarhDIA4EAl7F+CCmyaR0Q10kuKC3XuEzPRYJP45w+
+	 6LYVSBXTrdNSS2iIi+mKOgjIYvpqgqnXqEQMyAaT8PwfvXaWg0vX3Czl0c5Igsn+sx86H
+	 iNiLwdlfkqx8oCoCcPnIc0xKHBIeJYekxUfwzsDxLPblKIKdV0bvozHVrmqYR0FBDJQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="gvv/cfsK";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbYtrao6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED9B606A31D;
+	Thu, 17 Dec 2026 23:07:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbYtrao6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797548845;
+	b=T6fupeh5EcHYSWDiCM3eyWuhR5zI0GDqC3YkFML1Tn1ZOZC3ncEF5LXd1VMYbVUj4/4p
+	 ou3NW+V9HO9iTibI4wKssa+11hOje0VYgHO7rBKuCYQqdd/w8id0AhoMtWFqWXKxA/AaT
+	 wIk8vabMxU20GpdYbu+CE4XofQRbEJhve+xkrKDBFVy5uULhrPoPGithGkTK7K9dLrVCt
+	 iDN2UW3Fp+8j/Uq1IbTnnbhWOg+v6jIezGoG11CsGZBONcIAk7/ZUyRvIn4tM7G+fll0H
+	 M4UA1pOWU0zk1EVD9jo8YWM4CE1cTr0szVWE6cONLVP8pIaDiCUcN034Xg2LlXcnyCQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797548845;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lJCZZz65w1nGXMlJsLFy83o2A4E/DoWQRr2p23Gasas=;
+	b=D7M8KcUoj9jVafBKiI+0a0j251YW+ukMMs6ZgzyGBhK55GwQNxl4bbH70yhKR0CK/PPR
+	 ItPXz1mF933GgXcKn2eyFzujxw9N1oyFwg4JWqbLwVVz+L5M2LAVkvqNnb+I96xqImmmB
+	 IMdqLtkod6+Is6NSdfPxp8VTlBjL/TcUNGOjWqE+x1PT1udJyeO3tz5HCsd18PdqlpilN
+	 NUf0qmRmdTMYdd2o3tAXfoTRGADFa4tQo6H1OTbeHUr7xA6/ZQBHmD/opLtjlLt/PAhRp
+	 hON4WXcTZalEXZqk1HmYXvlmkp8g9IyUEloCXMe3G4TOh4HQPZA6F+Pm3lBpoTrdg4Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18BF8606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:07:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18BF8606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gvv/cfsK
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5605ae666fcso96361cf.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:07:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797548839; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EKGkIugTlMIeh8p3b0d0DTj6js+2ww6FIclVr4CTeKF99R0Ymqeda6O1QYIlAPeOph
-         YrAgkHukxinYPE6pVNBANGdFKQag8PZYnn/u4qZmtjhb9f9H0+hhOkAxTJGcW9olGYIn
-         SntfrkBXi6J4X607WutlYYfxVm759Kqf6XeeyamleOqf67PGkHeB7fBnnWTBeTPQ5M0i
-         spBMY7ncrvNhPx/x5PjGu6z4XHBYu8GZoOc4F814RfCYd6S7h05MlWn5AB/tYN8e31oh
-         EBeotk6EECmOxakd7dNde09fC9NYSUcFo5B0TexlBMGB09ClcedFCBduRmppxtlTxv/O
-         o/fA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dCLREzGdu/9bQJEtqWhaLNQc2xWHN3k4eRHTXAVxbWM=;
-        fh=oE0CxX38I9m/96o5+wqQgtcBd3U6AVLdzsbtlwaf4hQ=;
-        b=YNrmBPWDh2P6CbcMtt4eZWEya3MpX40EslJYWY22hHiTDyPVsvRyk0wYmZYbN2WMFb
-         XSPOsxCzntJsuwnfFFki1CNrele+FUODcgwNtn/JlJYrgY5rkpPDCdC9VKegpU6n5h0g
-         Ha44pwvRW6aQoJu0s5Z8zXOo3F3vQa6JXotcnTa/cHTdW//iiQEmWi2847dS7hVeMHY+
-         ETGLE8prpn2DCc+Ax3bg1PDasY6+u4m9vPfy5T1IUSFdXFdHa0ZIgaFG20skfP6t0p9I
-         8yccNUJP2EEnQD0lNJx3koFLV1FjWbRQkN+JTXDJzsH/u5AM9Sqd87ObL0FJwqBCB0Jk
-         W3Gg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797548839; x=1798153639; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dCLREzGdu/9bQJEtqWhaLNQc2xWHN3k4eRHTXAVxbWM=;
-        b=gvv/cfsKW8xdmh5CEqos8sLehFoQuPZ71RWym0pxZgIvO8ws3h0Q+BTZ9esFfPv2EM
-         spPyE/PgUxAOud7TsTddiDbCYtTwWPoROdENE8tlZwoiWUvntCiZw1aonXI8WReTHrt+
-         jU+5hxU6znS26E6W95SUs/klmYFQAOyQ0AvitoB55Xy8UX3/LkvTEZ3QehRYD0c70jDR
-         se7pEH1SSKkvia6IbU5QcDx6hPKrjfRbYdU1IDkfBrMCqnO5MuwK0nrxB9X/g1+DY3KB
-         EXmUYYCaRDGtsdtQaagAiqA9MkmopcSBP2aUXnuBgFLrpHz35obvLOwLkKqik0BjEm7Z
-         hsxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797548839; x=1798153639;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dCLREzGdu/9bQJEtqWhaLNQc2xWHN3k4eRHTXAVxbWM=;
-        b=bhn2yUJSF8mVQNBK8/4jVq4/vQsJB83sLQ6CSLh3ojK+aLp9uVyQNW0YI4xfoMEpPm
-         GhN83Hd5elLGQz8iCvISfCUvJW8ta3dM2opMTWItJmJZf8ZbBYR18ESsfZ/kqw/RfSnQ
-         qpi+ufhXoskBvTY2TyVRPZcyFj+NmoXfH29Mru4Ivv5cMG4w2Zqeafap3FFvOTaog97R
-         6NaeZJDxA0MIm24cPEqCdZTiQMUxX/1FHm8wCn1IkrgzNOhpPBG0v/WVU2J1NXGQqdpk
-         aFYb+KobuBdGlM+wntkpC6RuTqcIZ4Vem5BCq+iEMJVCBNo9kxwYW4jGMaXgDdAJPN6/
-         OiTQ==
-X-Forwarded-Encrypted: i=1; AL+hErGqvh1e1eUfVDA7K3GAF1jFuXWw/Ha7YekQAph8Wi1NwYLZJPsrGQyGmGiTi89Ac9ioVQ5tslVmja7/6wo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPdu1cR7UTjGojKhCcepMwcO8t/tOlZmFwH6FMqXwfG19JdWTB
-	QfEYWKLuHx8YeUXByt2nrhl/7Njj2fzK1egwuYV/TJFHuC7PDx5qZCT3f81I9kH+ybx0esGQ60l
-	YCQOB9EYwu4FhvvXfcGk8PjP8mE4er8dwstNkmaH8
-X-Gm-Gg: AZFdTZcRLmDrhkBu1kLrQ9Z/uHDdVVWpt6qPxbIbjCpf6rTZOIgN9ng4Lqay3B0g/Q2
-	MhMKY0BoOjKo64Iv31d3JMyGu+3McxdUtQPWfQAeX4VsU9NsCr1baGBZCOZP2QJzx0QnwwjXnSp
-	s7pv+WedsKIeyUInhECLmDiQDQbCXDs71LQMSE//scJZC/yuydiuu6USl9XOsrCsGi3UctNa4Fs
-	xvEcQoB+iPo3o6h+xrVJGSpK2DgDoA83P0WEbmJw56isaN5pmuIoX6NHcEizZEVkCjm2oLs/CVa
-	VYyqfBrOpY2ZdtuE4V0S2GvpBxOpOsP8zsskNpzAnkmmkT1NUYnL7zP7e4BZWjYYA9kfmqAu0eL
-	x4xdkk/n8Wry2wgRvXBD6IHZrYfisiU+Cwqh6/ZtPUJPsNxiBJfiFBXusehtDokh6Kvwj3PfyrH
-	2Cfm9rQ1PTUJTv
-X-Received: by 2002:a05:622a:8412:20b0:532:eff8:3491 with SMTP id
- d75a77b69052e-5605c33329amr3480571cf.14.1797548838310; Thu, 17 Dec 2026
- 15:07:18 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 589ED1F000D9;
+	Thu, 17 Dec 2026 23:07:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797548844;
+	bh=lJCZZz65w1nGXMlJsLFy83o2A4E/DoWQRr2p23Gasas=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nbYtrao6eHUTcUvDvgHAazvMXvmruvVdQwLjcMKlSsZvpkY9QatlDncysu3EokRV/
+	 FML0cD6ory4u4UjSgc678oddqNsKSrug53n/K/03LCsgK5kG0D/QdDunXkWQRbR+B6
+	 R6cFd2/hBwyFxbcDkYSBxM8ZbZ2S8NDFAErNYpqTxnAar6XCFGRwvVp78pMhdJ8cmZ
+	 IsbqGWyIR+1+vx/pqIgZjY/b/r0wfV5avN4Z9qLzKuAKATkUodZ+cBmmCLDMNoadtV
+	 x/gBjCJIMexo9JkBZPBZPeXil9+4RrgDOh2FacWzZIGOaA2Hw55CoJcA0X7X1XbOQy
+	 pnXarMZGKf1rw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A1F18412EB;
+	Thu, 17 Dec 2026 23:07:23 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Thu, 17 Dec 2026 18:07:21 -0500
+Subject: [PATCH mt76] wifi: mt76: mt7925: fail the hardware init when it
+ stops on a hung bus
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,125 +83,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217054630.1711222-1-irogers@google.com>
-In-Reply-To: <20261217054630.1711222-1-irogers@google.com>
-From: Ian Rogers <irogers@google.com>
-Date: Thu, 17 Dec 2026 15:07:06 -0800
-X-Gm-Features: Aa3M54roji017RTykC5_gWwkMaVdgQl1i_pr0SU4f9G0b8TQ7JMBesF8tlmGX2o
-Message-ID: <CAP-5=fUqyfM97Y4peZLE6kUQiHjTwRG+UKaw6cjhsdsnnB6E1g@mail.gmail.com>
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
-To: jremus@linux.ibm.com
-Cc: dylanbhatch@google.com, Steven Rostedt <rostedt@goodmis.org>, 
-	Linux Trace Kernel <linux-trace-kernel@vger.kernel.org>, linux-s390@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-b4-disp-38642e5c-v1-1-b15c52eff956@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvICNtS3+ytjDjHHLYCqNGwPx3
+ 9fNxzu428Akqxh01QZZ3mo6TwXcqQK+X6eboA6FgWoKjlzE3uOgtmCTgidpGUOkuuE0+sQeSrZ
+ kGfXzX57hucYAl8Paq38Ir78b7PsXgwuvO3oAAAA=
+X-Change-ID: 20261217-b4-disp-38642e5c-67203c8f48c4
+To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797548840; l=3826;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=d7SSKH0Lx31rUawnCPn1PldLobL13lvgstmqbHQzBSw=;
+ b=NX4geiTrblRAMxZnieiqkd4CVFRb6zpnvpo9e/n+HbQ1aBg0BjvWtFArYl6MqX/L2+65Dljje
+ JVjreXxiG+qAFIIXPtCiuz6B1gTtc+mCZ/24LVnTkCJ8EuUAWMm4Kv8
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 9:46=E2=80=AFPM Ian Rogers <irogers@google.com> wro=
-te:
->
-> Overview
-> =3D=3D=3D=3D=3D=3D=3D=3D
->
-> This RFC v6 series introduces Minimal DWARF Call Frame Information (CFI)
-> user-space stack unwinding (UNWIND_USER_TYPE_CFI) in the Linux kernel for
-> deferred user callchains (unwind_user / PERF_RECORD_CALLCHAIN_DEFERRED)
-> across x86 (64-bit and 32-bit IA-32 compat), ARM64 (AArch64 and AArch32
-> compat), RISC-V (RV64 and RV32 compat), and s390 (64-bit s390x).
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-Hi Jens,
+Since commit 7e87dc3b2157 ("wifi: mt76: mt7925: stop init retries on
+hung bus"), mt7925_init_hardware() leaves its retry loop as soon as the
+bus is marked hung. The error is in ret, but the loop counter is below
+the retry count, so the function returns 0. mt7925_init_work() goes on
+with a device that it cannot reach. If the NIC capabilities have not
+been read yet, no band is set up and ieee80211_register_hw() fails with
+a WARNING from wiphy_register().
 
-(Trimming the Cc list to keep inbox noise down.)
+Return the error whenever the loop ends with one. Only the USB code
+marks the bus hung for mt7925, so mt7925e behaves as before.
 
-Sashiko finished reviewing v6 [1] with 0 Critical / 0 High findings. On
-the patches I wrote there are a few small Low items I can fold into a
-future revision (handling -EINTR in unwind_user_next(), adding
-array_index_nospec() on the s390 FPR path in patch 12, and x32/i386
-timespec/syscall portability in the selftest in patch 13).
+Fixes: 7e87dc3b2157 ("wifi: mt76: mt7925: stop init retries on hung bus")
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+Found by reading, then run on a software model of the MT7925U
+(raw_gadget on dummy_hcd) with KASAN and lockdep. The mt76 modules
+were built from the mt76 tree at 5b05cc15b1f4, with and without the
+patch, for a 7.4-rc5 kernel (wireless-next at cf8d283d5db6). The model
+stops answering register requests at a chosen point in the init, and
+answers again after a USB reset:
 
-It also raised 4 questions on your patches 4 and 11 that I'd appreciate
-your input on before touching them, especially on the s390 specifics:
+  before:  "marking bus hung", no "hardware init failed". The init
+           work goes on: "registering led", the WARNING in
+           wiphy_register() (net/wireless/core.c:1158; no band was
+           set up) and "register device failed". The queued USB reset
+           then runs, and the probe after it registers the device
+  after:   "marking bus hung", "hardware init failed", and nothing
+           more from the init work. The USB reset runs once, and the
+           probe after it registers the device. No WARNING, KASAN or
+           lockdep report
 
-1. Patch 4 (unwind_user_next_common() SP monotonicity check):
+Same result at both hang points: the first register read after the
+firmware start, and the NIC capability query. At the second one the
+model does not answer the query, and a register read in
+mt792x_init_reset() marks the bus hung. With no hang, the device comes
+up and scans with and without the patch.
 
-   In kernel/unwind/user.c:
+In this tree the bus is marked hung when a vendor request fails all
+its tries. A timeout is the case I ran.
 
-       if (!signal && (state->ra_valid ? sp < state->sp : sp <=3D state->sp=
-))
-           return -EINVAL;
+Not covered: a hang that starts inside mt7925_mac_init(), the last
+step on MT7925. It only reads and writes registers, and a hung bus
+turns those into no-ops. It returns 0, so mt7925_init_hardware()
+returns 0 too, and the device is registered until the USB reset
+unbinds it. I ran that on the mt76 tree at b46b0a6506b6, without the
+patch: the reset came 0.25 s after the hang, with no WARNING. By
+reading, MT7927 has the same gap one step later: the error from
+mt7925_mcu_set_dbdc() is ignored. A bus_hung check after the loop
+would make that gap smaller but not close it: the bus can hang
+right after the check.
 
-   On architectures without a link register (e.g. x86),
-   unwind_user_init_regs() sets state->regs_valid =3D true while leaving
-   state->ra_valid =3D false. If a topmost frame has not changed SP
-   (sp =3D=3D state->sp) and recovers RA from a register via
-   UNWIND_USER_REG_REGISTER (for example an epilogue that popped the
-   return address into a scratch register with CFA =3D SP + 0), this check
-   rejects the frame with -EINVAL.
+mt7921_init_hardware() has no such exit from its loop and does not
+have this fault.
 
-   Since unwind_user_next_common() clears both state->ra_valid and
-   state->regs_valid after one step, should we allow sp =3D=3D state->sp
-   when state->regs_valid is set (or specifically when state->regs_valid
-   && frame->ra_rule =3D=3D UNWIND_USER_REG_REGISTER), or is there a reason
-   to keep strict sp > state->sp whenever !state->ra_valid?
+Not tested: real MT7925 hardware. For mt7925e the patch changes
+nothing. No code sets bus_hung there. Without bus_hung the loop ends
+with an error only when the retries run out, which is the old check.
+---
+ drivers/net/wireless/mediatek/mt76/mt7925/init.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-2. Patch 11 (per-frame get_user() on user .text in unwind_user_sigreturn())=
-:
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/init.c b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
+index d4edee36a727..88d3eecd89a1 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
+@@ -154,7 +154,7 @@ static int mt7925_init_hardware(struct mt792x_dev *dev)
+ 		mt792x_init_reset(dev);
+ 	}
+ 
+-	if (i == MT792x_MCU_INIT_RETRY_COUNT) {
++	if (ret) {
+ 		dev_err(dev->mt76.dev, "hardware init failed\n");
+ 		return ret;
+ 	}
 
-   unwind_user_next() calls unwind_user_sigreturn() before CFI on every
-   frame, so on s390 every aligned normal frame executes
-   get_user(insn, (unsigned short __user *)state->ip) to check for
-   svc __NR_sigreturn / svc __NR_rt_sigreturn.
+---
+base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
+change-id: 20261217-b4-disp-38642e5c-67203c8f48c4
 
-   In setup_frame() / setup_rt_frame(), the kernel installs
-   VDSO_SYMBOL(current, sigreturn) or VDSO_SYMBOL(current, rt_sigreturn)
-   unless SA_RESTORER is set. How common are custom SA_RESTORER stubs on
-   s390 in practice, and do they typically carry .eh_frame FDEs? Could
-   unwind_user_sigreturn() match state->ip against the two VDSO_SYMBOL
-   addresses first (avoiding get_user() on every normal frame), and
-   defer svc opcode probing for non-vDSO SA_RESTORER stubs to only when
-   CFI lookup fails?
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
 
-3. Patch 11 (raw svc opcode matching before CFI after noreturn calls):
 
-   Related to (2): because unwind_user_sigreturn() inspects the 2 bytes
-   at state->ip before CFI runs, for a non-topmost frame ending in a
-   noreturn call (such as abort()), state->ip points immediately past
-   the call instruction into whatever follows in .text (an adjacent stub
-   or literal pool). If those 2 bytes happen to be 0x0a77 or 0x0aad,
-   unwind_user_sigreturn() would misread the normal stack as a signal
-   frame (or hit bad_sigframe and terminate the walk via state->done)
-   before CFI can unwind state->ip - 1.
-
-   Splitting the vDSO address match (before CFI) from SA_RESTORER opcode
-   probing (after CFI miss) would seem to avoid this for any caller with
-   an FDE. Does that work on s390, or can non-vDSO SA_RESTORER stubs
-   also have empty/unusable FDEs that require running before CFI?
-
-4. Patch 11 (empty vDSO sigreturn FDE at UNWIND_USER_MAX_SIGNALS):
-
-   In arch/s390/kernel/vdso/vdso_user_wrapper.S, vdso_syscall wraps
-   __kernel_sigreturn and __kernel_rt_sigreturn with CFI_STARTPROC /
-   CFI_ENDPROC without .cfi_signal_frame. When state->nr_signals
-   reaches UNWIND_USER_MAX_SIGNALS, unwind_user_next() skips
-   unwind_user_sigreturn() and falls through to unwind_user_next_cfi().
-   If the context is at __kernel_sigreturn or __kernel_rt_sigreturn with
-   state->ra_valid set, the empty vDSO FDE has row.signal =3D=3D false, so
-   unwind_user_next_common() bypasses the UNWIND_USER_MAX_SIGNALS check,
-   accepts sp =3D=3D state->sp, and steps using state->ra instead of
-   stopping.
-
-   Would annotating __kernel_sigreturn / __kernel_rt_sigreturn with
-   .cfi_signal_frame in vdso_user_wrapper.S be safe for existing s390
-   userspace unwinders (libgcc / gdb), or would you prefer handling the
-   UNWIND_USER_MAX_SIGNALS limit inside unwind_user_sigreturn() (setting
-   state->done =3D true when it matches a sigreturn trampoline at the
-   limit)?
-
-No rush on this given the holidays =E2=80=94 just wanted to capture these
-clearly on the thread while they're fresh.
-
-Thanks,
-Ian
-
-[1] https://sashiko.dev/#/patchset/20261217054630.1711222-1-irogers@google.=
-com
