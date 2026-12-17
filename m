@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521027;
-	b=tg+5HtKDOWPBt7GBiaPvSMP8ji6yXS4IZX13t59n1845uCVpSJWjPz0g9hLFFZaqIcWl
-	 H1ZbZ9UNlc7P9yNM0BkjPb0nOrbKbexgnO+7zsXdAKZt4ItNP1YATkhvkA3pXRbcpdm26
-	 q7eNjRuesA7ZNP9LGfDMFwmoUd4qtam0SLSIRwPyySeIvjUUukkFjeJpzyAw7tSEexkEq
-	 U+S/5+vwGzkYUhXLwg9wKh5a/46m9hgG9xXMkgdcwED5gYH4myjG8h55OAKkR4/z3OqpZ
-	 8W1lxAhvVFHZIxJC+fYw1o46rYUrHUr4EndIcnx5p0Mp9OlZf2KECVj9VMh1LEvKszg==
+	t=1797521079;
+	b=QDY+GsFBa6rHUiFyd2MY+ExrPg6ZJojjWXLapt4OBdnNBqu5Hg1USgHT3wLhFLNzvthv
+	 pj0IChkUB9XyvAMKnnL8KoLPYmtuEMJ/T19QLvrAb7xAfpwILyP9HN0FxTJsl9NRcruuj
+	 GlWIIUs/EEQT5ckcKxQqa2tyzM2EDv8+Zz0KFo7fMnjv2iN/3y8y5hsQgrR+cyRvkFyDo
+	 /w5WTRm8bayWx8Ivqc+SpJX/W34W/JmKZbXJ3rnR9K1kaKTTjWGXgWj/MBcHDlPk/TAdv
+	 b8IAAWNXLrEpz5h6xNHtU8Y1+JnSnalwvJUKFvlF9tPfr5hNktJaP+FfNDwf5eaoK5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521027;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=XF1iOA3x65FutaAfrqc0wTR7nJMalP9+I/B44QLXHmc=;
-	b=bvUjDeJR1QMTLSdWCaJeGqUBoRl+w/lAyBIs6asX1HC7roBIkCp5d3em5RoztDTMbjY8
-	 LR6pSgaRsWqrjlW/vBoABF+N7aZpC+OaH98fDTcKyYf/tvTccjX4qYT82hwchbYY9fhuO
-	 KI+4BNRE1uUWA0tksEHiS0inmrkzGV0V4KC3Dpeja+ktKkzj6oFLshKqLw4kG7x5C+V7o
-	 9Z+PhnyePoz0A+PjpwYZKuHtDboyqkUZMNOAbaRpuY/xADNeNVGmrM/8mshNJ11PIOHcW
-	 ZxvK5zZQjt7hyFfjFZ9T6in0afxmauM7MhmKx7/vLllTV4Mxu3kn6GH+iKrmrM+2Hbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521079;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=wSiuOGe1A6uKW2Z52fZPPTZAdOiNpoKgJvBRtMaN5CY=;
+	b=c92c2z5gZ4n+7WSxpOkUhjZA6qpst/5t5Y3Ra9nQ8HPsWfqzSvYUgYaeTOjHFM3FBI8O
+	 4AMMQgD2nMb4GR8bobRgN2+9w7mOxiSRSfNxlFW4GAtJYHFsoQFPkg6J3gJ6V+ZpQARNL
+	 TLl/QpPPqEH4MpYJxbEi8xhN6JOt2CT7DvaB7fu6cjjmG9ljUS+OSDpL+EkuX8MZ2iJd6
+	 jmmd1Whkt5oCNInkmGkM4DSSlLHos/WVR6JCGQz1zLw5elcgujv8JEVaexPROUvhOL2l5
+	 HW9JUWtqbglE4kO/uOszuoTn1DB1X2j9+9ZFglIEDAasi4ZErVyKX/TCD+yukBcDr4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tBiGHS4u;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+gdMn8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E9B606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11E9B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCAC9606A31D;
+	Thu, 17 Dec 2026 15:24:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tBiGHS4u
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 99A5F4E419FF;
-	Thu, 17 Dec 2026 15:23:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 64459604ED;
-	Thu, 17 Dec 2026 15:23:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A25B7103C110D;
-	Thu, 17 Dec 2026 16:23:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797521024; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=XF1iOA3x65FutaAfrqc0wTR7nJMalP9+I/B44QLXHmc=;
-	b=tBiGHS4uT2v832+OdR96U3ncmkveTdnkfysed4mrE+PDgUpti7Mn6yzhmxfY1o23+xK/5J
-	+BWq38zjHwDNwHQEzk3XVoKFKkStM+uLTRQmhDM6SFkKYxPl37vr/4sYFjdGvfshiVlhB7
-	Cfrr32tTjNs/ehRNf7YeA8VEmWFaG9KzqY9E/ifhXlevpzW0wd15wHak28a0mZ2dAiaVWW
-	UDlh67CknuZYXVeQqwXBi4zINNwvcPjc1DXk8k8bTXEgtLda7TyzlvKDW9cao8tPk3UCTe
-	PwkZH1BDrJFMw9t6nIhouZBYyC1VRLc6g5zKP8Rq+oLDJwCIWv7rs1AxKtPFhA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Jacky Huang <ychuang3@nuvoton.com>,  Shan-Chun Hung
- <schung@nuvoton.com>,  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-  Steam Lin <stlin2@winbond.com>,  linux-spi@vger.kernel.org,
-  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] spi: ma35d1-qspi: Fix continuous reads
-In-Reply-To: <4b958fa7-deb0-4056-9be8-4ae2b1b44f19@sirena.org.uk> (Mark
-	Brown's message of "Thu, 17 Dec 2026 12:50:15 +0000")
-References: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v2-0-49a7b573eb40@bootlin.com>
-	<4b958fa7-deb0-4056-9be8-4ae2b1b44f19@sirena.org.uk>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 16:23:41 +0100
-Message-ID: <87y09oc4n6.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+gdMn8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A54841F000DC;
+	Thu, 17 Dec 2026 15:24:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797521079;
+	bh=wSiuOGe1A6uKW2Z52fZPPTZAdOiNpoKgJvBRtMaN5CY=;
+	h=Date:From:To:Cc:Subject;
+	b=ED+gdMn8uxfAR5ued1texSqhhTD8SA6A2JCTCB1I7Z0qkyBFjQO+C0ODVUOe+9dZ+
+	 7S4559SSrIHCb+xqpmOmIzezc8nyeQwzg/y4hA1jmug/BvxyQIiTIcRSASuPXb8FHT
+	 hL5oO1RR8u6SxU1Dwke+GW5SC/MN1ho5wbcBpX7TG2PP3qf48j99LSsr1kddZWFRKx
+	 pHmg0RlhJQibCB0m+50qrk5+dYJSp6MNw6WbUUjKVtKsBdr0n9uuLXgB3YSUHhlCpb
+	 6WzHsg7vH7CTBThnWqlK1ELlrOiFTirWTgwks4uKGcqFFIF6qKDvzO+GaHcisD6S1Z
+	 5Hmstn4qGP0Ag==
+Date: Thu, 17 Dec 2026 15:24:34 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Jason Gunthorpe <jgg@nvidia.com>,
+	sathyanarayanan.kuppuswamy@linux.intel.com, yilun.xu@intel.com,
+	sameo@rivosinc.com, aik@amd.com, suzuki.poulose@arm.com,
+	steven.price@arm.com, lukas@wunner.de
+Cc: Arnd Bergmann <arnd@arndb.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	soc@lists.linux.dev, Sudeep Holla <sudeep.holla@kernel.org>
+Subject: linux-next: manual merge of the tsm tree with the arm-soc tree
+Message-ID: <ayP-shFDNcbuanvZ@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,18 +60,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="LJmvG7fbjCurgFTv"
+Content-Disposition: inline
 
-On 17/12/2026 at 12:50:15 GMT, Mark Brown <broonie@kernel.org> wrote:
 
-> On Thu, Dec 17, 2026 at 12:44:29PM +0100, Miquel Raynal wrote:
->> The controller is arbitrarily limiting the size of the SPI
->> accesses. Patch 1 drops that limitation, which makes it suitable for
->> flash continuous reads.
->
-> This doesn't apply against current code, please check and resend.
+--LJmvG7fbjCurgFTv
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-That's moving fast :-)
+Hi all,
 
-Ack.
+Today's linux-next merge of the tsm tree got a conflict in:
+
+  MAINTAINERS
+
+between commit:
+
+  49c49ca0c4d02 ("firmware: arm: Group interface drivers under arm/")
+
+=66rom the arm-soc tree and commit:
+
+  140cd93e8f205 ("attestation: Move the ARM Realm Token tsm_report driver")
+
+=66rom the tsm tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc MAINTAINERS
+index 4e6eedbc63c2b,e1bffcecea65c..0000000000000
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@@ -4132,8 -4040,7 +4132,7 @@@ T:	git git://git.kernel.org/pub/scm/lin
+  F:	Documentation/ABI/testing/sysfs-firmware-cca
+  F:	Documentation/arch/arm64/
+  F:	arch/arm64/
+ -F:	drivers/firmware/arm_rmm/
+ +F:	drivers/firmware/arm/rmm/
+- F:	drivers/virt/coco/arm-cca-guest/
+  F:	drivers/virt/coco/pkvm-guest/
+  F:	include/linux/arm-rmi-cmds.h
+  F:	include/linux/arm-rsi-cmds.h
+
+--LJmvG7fbjCurgFTv
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj/rEACgkQJNaLcl1U
+h9DIkggAg4YD9mENxDliQIUD5GBRh0qVJanDSkLWAunzp4Gh6W1QChcl46W/1VqV
+9S4NOpDfzgdX7YHUYlBMkecQH3hoBPmLO1GMCD1Wspj/WS8TXh9NGHFAWb+Snph6
+FiAFgZb42M9VkUoczT21pIM71BHcC8IyrjI4MxJ+BAYZS3r6iweJ7w4VrW/8Gp/H
+Lu/f6TBMlcDXNGuppPunw9pALQSloPjhlg0Zoe/J++CCAXHnvaaZUKRCWXXpsXNW
+bWjCuF0HQm3o0/VzvHa1MOe/16NqVwM4sMN1QHUZb0wvkQf1Qu40z2fWWgr2KB4M
+3qYtkFzIvHJWqVB7tNbaBZBFKzv1dA==
+=nCuT
+-----END PGP SIGNATURE-----
+
+--LJmvG7fbjCurgFTv--
