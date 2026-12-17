@@ -1,62 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515057;
-	b=OmXGwUaPD1dp/2z22HhaRyNTg8znUmXLY/f7GscYFP7pbaiqmCrGFmvxqrn7yytnz5u5
-	 hSl3e7Otg76xv34kUZSXH4p9S+7dkiA5TvjnH3cAfNN0wCc1ANx272iy45RycPXnF3Msv
-	 QRnektng+e0gk17XlVRFQ4GAKwqILKOHiM9Go5w2cp5j2STX7UhAjJhHtT+qkI66coTEy
-	 5x2wkxLHgf1NiuyfGLXME/FVeewnvGD1VtAeRHVBwFBm3DJJ6oaQCeVhXcqL05RbSW2qQ
-	 SmAFrlEu+YL9v9N3TAFyxRrDtucK+IPC5+YYvEglAan16tX1GEMUNJa1MqGKTksb7Gw==
+	t=1797515096;
+	b=2s96tBaWB0w/ZQ5Pp8toXcj9k8NiDdhOnYFX+mWZdKzH6vrdlIGxM/7LDV3trzTHBu2J
+	 vSMMvKrtcrUd0DGUDI5UU9YqbH/U2cl3DMlJUCGoewZ9TiSRd9lA/aXw6bwjO/MiENXPF
+	 9H+nIQ4klh7JflkxEtFAntZhifwsyfPBHvrA/V4ZEFBTit38xVcAB6/jOD7vPKyWZ3Bdj
+	 /9IKxyGuh3FnxZVCT1jnrR6hlWMaofOmxYR7I0YI2I6xF1StDbG5r1yoCP8a+HiTosCL8
+	 yQrvx7OFaSpJwoaS2mjzvNwVllCGWZTcXJopajwOJPL0pJlQd9HfIWWO5R7jU5SudJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515057;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jtN2Az5F1bZ8MFiT7ooPVFCtfYFL7iWKuOE9C0a9V5s=;
-	b=wHtXeBvmDPc1rVfaAjWwSyJo7aNNMM9mFhLSL904khpdRLgjFpmuLCoUdkjq694/l+nz
-	 0iaChvv4I90Q8DNqBc+WGo204GCAOeb3xhXj/bHjGpoI0wE0LzjaDKbIdx/shsxO3oJIS
-	 kJoVEDH0fcAjJPcOICoG7itYemuM7JeHEtCD+qz2L7uWw5f2V51E3JuySDbvmQgI1ZABE
-	 RHWTAxZEykoOtu6XR0VolyAKbuFB2CkloNPoP9SSznIp63REN/+O5X9prVn4PqIrkXP/I
-	 yjpqXJIUBa3ZTR3ue2tZ+/I/s6ww+sEbMCtYQMvdngL7QjwbAWCGZMZJ3Lg/uW8kYnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515096;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=JOGNGKHx49Xp476KNMzi9+onT3KPJh71r+8xQqAssKM=;
+	b=XgSXnl0vVMmXxTz3PavBOTsHXG/2ceXVCh8JLtInhi1K352zfF0RHZg9QuE9XYyEEO8+
+	 XC5qTzKTa608Ecca+fjYRpFYkaOk3uk033A5hw588HyiCB8X3X2OgTBmRpymQaRVLyaRS
+	 ppLvLjh75cxeQj0iuCUTNyipgFEe05cmHs6/qdNe0VCREm3+WbrlSAh3qalWJSKnuk8Jc
+	 Xc/sp6IILQcMFryB6yy50to2Fm4qz69bhJKLsy0J2VcrM+5Wopc3Nlo53iKjcv9H7pGTu
+	 lCoHF9dPMBn0keTmFrfkCsmUY810j+qzFIdUK5QoqNG1P0v3cEwLQJZIsydyJNNEPCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+DBTRs1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hwL7h9tA;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ThLyZKt3;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70ED7606A31D;
-	Thu, 17 Dec 2026 13:44:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A5F606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:44:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4A5F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+DBTRs1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3BD31F00936;
-	Thu, 17 Dec 2026 13:44:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515057;
-	bh=jtN2Az5F1bZ8MFiT7ooPVFCtfYFL7iWKuOE9C0a9V5s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G+DBTRs1VYFlFuoaqOS7p5NLCtZErTJz8KIl4alEDQ6oZgr0SIgoxJ56CayEA/6+i
-	 xgTOCkxjhw9ayzDFc2xwWKndx9Fx6biHX2R78FjrgDZaUHQJMF3gkiE+L4BrTYd225
-	 d9zNvmdLt8eJ1qNJEvBBshnGLpPUEjkzMfTysSfXLRf9gS64JXrzbctUJaPGagySMo
-	 eCVbZ+yRBUV0dZ21FZ/Msfz72jtcC181V/CFxb89nMnP/wR9oQDj/04uz0tJbMqIJ7
-	 ePjNltakNMwidK5Wfz8Elq20dJLpWoM6+7snydoYc04hQzDFXi/wigjJ02XHWLbVHO
-	 DmgXvrQsx5CnQ==
-Date: Thu, 17 Dec 2026 15:44:08 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Mukesh Pilaniya <mpilaniy@redhat.com>, Jonathan Corbet <corbet@lwn.net>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	kexec@lists.infradead.org, kernel-team@meta.com
-Subject: Re: [PATCH] mm/memtest: don't overwrite KHO preserved memory
-Message-ID: <ayPnKKOKxFps9886@kernel.org>
-References: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
- <17071821-3202-4010-9e69-11786b35192e@redhat.com>
- <axmSHD658nhKrC8r@chrisdown.name>
- <6ec93cc3-c6a0-42b1-9e01-23526ee7e13a@redhat.com>
- <axxK87BxpolmhEgv@chrisdown.name>
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hwL7h9tA;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ThLyZKt3
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQWuQ3289461
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:44:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=JOGNGKHx49Xp476KNMzi9+on
+	T3KPJh71r+8xQqAssKM=; b=hwL7h9tAL/PVRgDeuMyMumJzg46X/wG5bll++nNd
+	tr12jH97JXEn5FSfNLK0I3VrsRrZUaj07Ev1zgWnLhLltB3FvzWU8NmfTbkPVzty
+	M3DDPMWRGXC4fKZOl6Jk9VJ4YwqavxUlSTQoMGzb9Wt+dNR9P+ZSrYfEOXHLFiNh
+	+L+N8wJMZb+1m1s3RY88YsxDmwrY8LR+q6/iJSAnjzn6LMQbf/qrhRfTJ0lXzI1w
+	kloBu6nHSfVVW9XlCxRZBLlFGJxoUN1lDa66B3Z8Bt2yepEJ/HSpsN80iCXZGM8q
+	krrpnBalr7mRAP3STY1JKbyxkYAgXVJCXaWZq1ymV5hxgQ==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmb0yherp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:44:54 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-947a607ec40so83215485a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:44:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797515094; x=1798119894; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JOGNGKHx49Xp476KNMzi9+onT3KPJh71r+8xQqAssKM=;
+        b=ThLyZKt3HjG7vy+Y5VMwemeahTsqLfZRRrrmLLSELc2JIN9TDqs9K+cxSpahlj5cBD
+         dO6F00923khx4yg/s3I/8rm9PW+Xwq4skobp3tGP9xlnmB9CwApNNqBGAFn6DSjFQgaN
+         eLtxWOTSfkQt/qmFpYJTwiD/Ru2p8JDVdBjHZPi5V4hELn+pV6jDLE/BDu/KZmHbhBor
+         ZW1LxQY8RHGHdBmPZZYWfPoIK5byBD34FGp1j/EYWhfujKfjoPnpRYzDloAe1xcxImqJ
+         H/vSlNVP7UWxPt/jxIqq2nFnZwbj9Lov3OkR1HU3VE0UQZI7zZ/oRSx97Zikm/uo/HGm
+         LZ3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797515094; x=1798119894;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JOGNGKHx49Xp476KNMzi9+onT3KPJh71r+8xQqAssKM=;
+        b=hOT0xC7YzuAl/tO9S9iPdniK1mXZ/mQy11vCQaC56BmI1lzitBMCw3o5ZlAH/pgU5a
+         PYVjhyobY9PWebN8KDF3qBQwLudoCe28Rp5ZZWPU7dLVL7aS11W0dh+uOU+bA7ChhSl4
+         bNFC6T51b1hBEtnQ6xrJojVQ11enJdjPJfl1McMWyGcPsFNPWcMGKUQPfRc0IBxUUSOI
+         uex0dUaOdhFK8Shwzkc7trjHpJiNzTqSJv9GAgzDBfCT/vG/aZhowtWFOQwaf8jQoZYN
+         OCtTXCvUEJoN96F0wq70CYZsdB1G35xSWMkCClUTEsZ9jR9zEkvHQW2x+v9EW1MoVWCg
+         6pWQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwnZHeYNixQJTiQ5Ib4aU32eRvfF4X2E+aXUVwICJA//gBE4ULVrahMyqsIOwG7Enm9AxQDFlHYF6Q4RE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHLAvhRNsooI7ucFhM7Kf1Q5je5pL+3lm4Xf5zrPEnBLrkMP/C
+	CS2woeBPml/KlvebbqP3LVex4Zuqr20lGwFdoZEMwdphXqwhB5xobY6nMW2eZ9vxi6P9TQ7tF2p
+	7DfEFQABepr7FVT0j16d+TIwn775PV2fIhVEWS3vdnmh7H0gWYRMGjdl1MjOUB4+tN8o=
+X-Gm-Gg: AZFdTZc7M/yB9CYC8sHq4s6qpmaYYyW0USQsqgvrEASQHP1J46NNPQ5OPIsNxHItbQE
+	NeeURzonpH+auYL66CWuj6au4AfC0FNfTsc3cEBe64JTMlRFfpy1+FYc3sllF8iV6Hj5AQWn0mo
+	pxnumWH7nTJshyftbxBtRFSSjYwrCpcEM+a5OOeEypd+bj0je66t1brARYwoMFUcv5h5Q95X0s8
+	K5zenzpg6SBFwE+XYiWVUUsVYLzOJLGUQgOa8qv8qhuwHCgWOrjfuZtiDcR9zrh9JUf/xcigOSk
+	oAYgbCZ2kpZFYrdUKjhSu/69RGBCe6tUotHJrfevgRNGItyCObfgMX8+PtOKK9XBZ7eG2e7G9qu
+	WikyEM7BiUW2IkxH5s2iY7wylQ0eZAszfod8F6uAuLHvjVUybOV5XaAn/LnfuplCmJ6lQQMTdQL
+	ui
+X-Received: by 2002:a05:620a:4116:b0:94c:b888:fdb7 with SMTP id af79cd13be357-94f124d799fmr313511985a.61.1797515093538;
+        Thu, 17 Dec 2026 05:44:53 -0800 (PST)
+X-Received: by 2002:a05:620a:4116:b0:94c:b888:fdb7 with SMTP id af79cd13be357-94f124d799fmr313501485a.61.1797515092766;
+        Thu, 17 Dec 2026 05:44:52 -0800 (PST)
+Received: from oss.qualcomm.com ([188.27.161.160])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93490ebdsm91363995e9.3.2026.12.17.05.44.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 05:44:51 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:44:50 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 06/12] clk: qcom: gpucc-glymur: Add support for Seca
+Message-ID: <jgp24fl4w7zhblv2p2drololpzrvbzd2pummhe4h24zwthudxl@mqmuhf5t7p3v>
+References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
+ <20261217-seca_clocks-v1-6-9ecfc2684fc9@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,63 +135,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axxK87BxpolmhEgv@chrisdown.name>
+In-Reply-To: <20261217-seca_clocks-v1-6-9ecfc2684fc9@oss.qualcomm.com>
+X-Authority-Analysis: v=2.4 cv=GdqCDgXL c=1 sm=1 tr=0 ts=6b23e756 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=bAt6GvX9gEzK4Qdt/lkjMw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=qr6-uHiU-5DLEAiY2ZgA:9 a=CjuIK1q_8ugA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1NCBTYWx0ZWRfX902lgTsCGFVz
+ A/c3ieVz4QuFRV9Fa7ikcpV2iz0D5EVfw/RJzmGfdjVRWitHsqtfhBpxxcPBXUsewrDjo8VKIsF
+ vQgg/kAIWRGOLNAsti0o5FpuDDVslRA=
+X-Proofpoint-ORIG-GUID: UVMfx5qzrH6sDCuSZLaYwAco6unAZTjG
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1NCBTYWx0ZWRfX4P9LIWyULips
+ x2XRNuRagMIi7M4Eck2tcbVS9TZ9rOlvwYp8y6SmAMwIdDRzpgImH+SGa79Y0NFCS8UVwrdhbmv
+ 4BGF0VTsF9zqj8LzLyFyrikDXqVFCL7Hs3yEUCFvDHxH0ZYGpkhlP23h5DLhCHkHlOMqif/kMZt
+ ZPDDJBypAp2H/zoz1aIX+MjqtIAmSJa6KDzpnM5NBfR2vsAATLCm1Wjc21dfLtPC9M88qGw7oEf
+ EP535mq/a0InEkhgBtRNQkGFemLsJSzokC19NCw7kQOJZnZsfEekF7tYJPqkpTE4JFr2T3aHvgk
+ hOvljm4C75zXErj20SpRH50oyShgb9k2KWk+CEk+Lefq62G8oAleXPoA/YxzHeFiHRPNAC8xlSf
+ 0jfVtjR6NDY6m4cDDIZqQkMyh9acE/8UBRY4Upvg6ffRP1mDCeXoK2qADKRuz/OThKanGo+XDV5
+ i5irEUwblScVzwTbxIQ==
+X-Proofpoint-GUID: UVMfx5qzrH6sDCuSZLaYwAco6unAZTjG
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 adultscore=0
+ bulkscore=0 clxscore=1015 lowpriorityscore=0 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170054
 
-On Fri, Dec 11, 2026 at 02:11:47PM -0500, Chris Down wrote:
-> Hi Mukesh,
+On 26-12-17 09:26:08, Taniya Das wrote:
+> The graphics clock controller on the Qualcomm Seca SoC is register and
+> topology compatible with the Glymur graphics clock controller, differing
+> only in the GPU_CC PLL (a Lucid OLE PLL running at 1050 MHz) and the GMU
+> and HUB RCG frequency plans. Teach the Glymur driver to also drive it,
+> applying these differences at probe time based on the compatible string.
 > 
-> Mukesh Pilaniya writes:
-> >I hadn't checked your other patch at the time. Feel free to use
-> >Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+> ---
+>  drivers/clk/qcom/Kconfig        | 11 ++++++++++
+>  drivers/clk/qcom/gpucc-glymur.c | 47 +++++++++++++++++++++++++++++++++++++++++
+>  2 files changed, 58 insertions(+)
 > 
-> Thanks for the review!
+> diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
+> index 0db68115a9ff45f4818be10693f5d53a71363ffb..b728ade0e3edbd65feb42d9c7bdc6a58dabd8c60 100644
+> --- a/drivers/clk/qcom/Kconfig
+> +++ b/drivers/clk/qcom/Kconfig
+> @@ -363,6 +363,17 @@ config CLK_SECA_TCSRCC
+>  	  eUSB2 PHYs and votes the QREF supplies of each path.
+>  	  Say Y or M if you want to use any of these PHYs.
+>  
+> +config CLK_SECA_VIDEOCC
+> +	tristate "Seca VIDEO Clock Controller"
+> +	depends on ARM64 || COMPILE_TEST
+> +	select CLK_GLYMUR_VIDEOCC
+> +	default m if ARCH_QCOM
+> +	help
+> +	  Support for the video clock controller on Qualcomm Seca
+> +	  devices.
+> +	  Say Y if you want to support video devices and functionality such as
+> +	  video encode/decode.
+> +
+
+VIDEOCC ? This probably belongs in some other patch.
+
+>  config CLK_SHIKRA_GCC
+>  	tristate "Shikra Global Clock Controller"
+>  	depends on ARM64 || COMPILE_TEST
+> diff --git a/drivers/clk/qcom/gpucc-glymur.c b/drivers/clk/qcom/gpucc-glymur.c
+> index cac51de20b2950733d6d48ceb14e60d6181665ab..de44626266a7fd3d72c8e7153222da92a4e519b7 100644
+> --- a/drivers/clk/qcom/gpucc-glymur.c
+> +++ b/drivers/clk/qcom/gpucc-glymur.c
+> @@ -592,14 +592,61 @@ static const struct qcom_cc_desc gpu_cc_glymur_desc = {
+>  	.driver_data = &gpu_cc_glymur_driver_data,
+>  };
+>  
+> +static const struct pll_vco lucid_ole_vco[] = {
+> +	{ 249600000, 2300000000, 0 },
+> +};
+> +
+> +/* 1050.0 MHz Configuration */
+> +static const struct alpha_pll_config gpu_cc_pll0_seca_config = {
+> +	.l = 0x36,
+> +	.alpha = 0xb000,
+> +	.config_ctl_val = 0x20485699,
+> +	.config_ctl_hi_val = 0x00182261,
+> +	.config_ctl_hi1_val = 0x82aa299c,
+> +	.test_ctl_val = 0x00000000,
+> +	.test_ctl_hi_val = 0x00000003,
+> +	.test_ctl_hi1_val = 0x00009000,
+> +	.test_ctl_hi2_val = 0x00000034,
+> +	.user_ctl_val = 0x00000400,
+> +	.user_ctl_hi_val = 0x00400005,
+> +};
+> +
+> +static const struct freq_tbl ftbl_gpu_cc_gmu_clk_src_seca[] = {
+> +	F(19200000, P_BI_TCXO, 1, 0, 0),
+> +	F(525000000, P_GPU_CC_PLL0_OUT_EVEN, 1, 0, 0),
+> +	F(625000000, P_GPU_CC_PLL0_OUT_EVEN, 1, 0, 0),
+> +	F(750000000, P_GPU_CC_PLL0_OUT_EVEN, 1, 0, 0),
+> +	{ }
+> +};
+> +
+> +static const struct freq_tbl ftbl_gpu_cc_hub_clk_src_seca[] = {
+> +	F(300000000, P_GPLL0_OUT_MAIN, 2, 0, 0),
+> +	F(400000000, P_GPLL0_OUT_MAIN, 1.5, 0, 0),
+> +	{ }
+> +};
+> +
+>  static const struct of_device_id gpu_cc_glymur_match_table[] = {
+>  	{ .compatible = "qcom,glymur-gpucc" },
+> +	{ .compatible = "qcom,seca-gpucc" },
+>  	{ }
+>  };
+>  MODULE_DEVICE_TABLE(of, gpu_cc_glymur_match_table);
+>  
+>  static int gpu_cc_glymur_probe(struct platform_device *pdev)
+>  {
+> +	if (of_device_is_compatible(pdev->dev.of_node, "qcom,seca-gpucc")) {
+> +		/* Seca drives PLL0 as a Lucid OLE PLL */
+> +		gpu_cc_pll0.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE];
+> +		gpu_cc_pll0.config = &gpu_cc_pll0_seca_config;
+> +		gpu_cc_pll0.vco_table = lucid_ole_vco;
+> +		gpu_cc_pll0.num_vco = ARRAY_SIZE(lucid_ole_vco);
+> +		gpu_cc_pll0_out_even.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE];
+> +
+> +		/* Seca uses SoC-specific GMU and HUB frequency plans */
+> +		gpu_cc_gmu_clk_src.freq_tbl = ftbl_gpu_cc_gmu_clk_src_seca;
+> +		gpu_cc_hub_clk_src.freq_tbl = ftbl_gpu_cc_hub_clk_src_seca;
+> +	}
+> +
+>  	return qcom_cc_probe(pdev, &gpu_cc_glymur_desc);
+>  }
+>  
 > 
-> We may also want to hold to see what people think about my other patch [0].
-> It makes for_each_free_mem_range() only walk memory that memblock itself
-> can allocate, so it fixes this for everything that uses the walk rather
-> than only for memtest, and then memtest.c doesn't need to know about KHO at
-> all.
+> -- 
+> 2.34.1
 > 
-> If we go that way then this patch isn't needed, so I think it should wait
-> until Mike has said which way to go.
->
-> The two do behave differently for users, but not in a way that matters too
-> much: with this patch memtest= is skipped on a KHO boot and with the other
-> it still runs, but it only tests the KHO bootmem.
-
-I don't think it makes sense to memtest KHO bootmem, but OTOH a KHO
-condition in early_memtest goes against David's preferences.
-
-I like the idea to have a free memory iterator that walks the same regions
-as memblock uses for allocation, but I wasn't happy with the proposed
-implementation [1].
-
-Let's revisit it next year :)
-
-And I think there are other related issues that we need to solve so that we
-won't be piling fixes on fixes on fixes.
-
-- cma_declare_contiguous_multi() is quite a hack and we need to deal with
-  it so that we could abstract hugetlb_cma allocations similarly to how
-  Pratyush abstracted "normal" hugetlb.
-
-- It's not entirely clear what calc_nr_kernel_pages() should count. The
-  only user of the counters it sets is alloc_large_system_hash() that's
-  supposed to scale the large hashes according to system capacity. But that
-  capacity does not take into account things like hugetlb or ZONE_MOVABLE
-  that could significantly reduce the amount of memory available to the
-  kernel. I'm looking into cleanups in that area and will post something
-  after the merge window. This might eliminate memblock scan from
-  calc_nr_kernel_pages() or whatever it becomes.
-
-[1] https://lore.kernel.org/all/ax6gvorystz9ohV6@kernel.org/
- 
-> Thanks!
-> 
-> Chris
-> 
-> [0]: https://lore.kernel.org/r/21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name
-
--- 
-Sincerely yours,
-Mike.
