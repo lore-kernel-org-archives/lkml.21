@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478120;
-	b=q4CXgMXLLVe0s514MJCg9R0sRW5UrYx2c0ur2W1h5fjmFztBxVdHKHweY5rtvQc5K++U
-	 xbEx1z3qX+fldxlS8LA8c34r4T8azty6FWkXFNFZS5gAgpHs4SuWkNlpJj1p/m7t9oH73
-	 nzu7OKbBr9OzvXW2rAdMh2HsKOiGAk9ezPv04boNLIr3IETWXpEL5rCQoj/dn2bMl4L4+
-	 YrKh7YLgbb6tN2OgCTV1CVoAb0gMGTHv6o3uaAo9TD1VYCcKHNQYfCeFvLb/t+KZTRzCF
-	 ebUmBsqewz6ZNJ3MfUECnGvHq77rwt+XZZoNIcuCrJGT1m3pbFB/5wkPaiil4gscivQ==
+	t=1797478125;
+	b=sBW4uPUHYgAgXV2ZLJnKvhjVR0tQkymwQLx7DzPXVHiSfuvzqLH3gRzYbHhn7uenXtED
+	 ogYQlu94IwJ8VnA8r9eklxymfwTV/uG6/xtDmGgp+2SNNfhIrN2HShtlkDeVXmi0035+w
+	 DZSXZlW6d7WvUNoMyswGWvMhyX8m/Xrmh5OyCWsWEScRX+lR4642MAg5xotvoYvST8xqq
+	 fdfnsF+qgQLxuMeEcFYPBmkHYqsGQg8dHUPYOI61SX5NS6xe/pxLqDrylnPpJJOy20Iy1
+	 bJRXIkf9ltF27rK6nsSFf71uF5KqWDg+0mlKb1ZTtQEku3gudoUXjBhYVmFYPFV0XAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478125;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
-	b=ubLdZ3x06SabjDoxvOrHjjzPvXo5yNakah6YJdoX3L05gI0/qP8BAYD4EV3vouwIuTlb
-	 QbEJBZOvDagC342aE6MUatDSKF1Vi3QlOuJhyvYxnLf8MRwHjiJxEyICETSFkfRVMvhJg
-	 5ZB21lsGMwg26Oc4zBJT/X/zr/d5n1KlGCBQ4T4XjOffrNhABYX3jyauePXG6wmsCeQ5d
-	 nWb9XnraxfIZU8REOtYEkowWBefMwFXvGq6OdlTJIm66MuVwFUDdtUjd8i08DoTMH4tEg
-	 XBysvMvOESknGzxKEWQW9Aci044fnZnr2rJajIHkoZk0VFIQx+Uxn+qEBkQtDO0vquw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=UfYhrZqUZ3EysmaritD5dtJN7G/nJkzJRDFaSuiN9LU=;
+	b=bIpxi1rKeEjhn837LYeh8703eR+Ot2HzRD6cIWFTaDq8fSkAU/mxwYv04WPUq1TxDFug
+	 63fy9SMDFjvmm8jiJ0AZD89GR7wXIwU1P4KWc625zLv9hEGW1/09kl3EgQhQKUXRquXqA
+	 0PcrIFvuXABEU7QOT3fropBmaP2vHFJexLXX2n4uAIaZSYZ2IeMorDfQMg0cRM1wuPmBL
+	 Zy+xk6MXqPn4mBz8cgtD44wLozDJAGfnFuA3lLDeu54ylXdkJOmTzeBjAgX48Bu0gWJi0
+	 9OonMXfGQUedU/eTz0iVrRceOFuLW/bKmekP5WEk0ek+zIr5UKsebMZijGAVXJfwW7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ER0odqfJ;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TfcJv8z4;
+	arc=none smtp.remote-ip=209.85.210.198
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F21A606A321
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:28:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F21A606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE5A606A322
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:28:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE5A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ER0odqfJ
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so373762a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:28:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TfcJv8z4
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e6cea06b1fso273928b3a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:28:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797478119; x=1798082919; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
-        b=ER0odqfJKmu7w/esNFNPRJV5YDJZz3zht85otknPsSZVKRfeIbz3x1w4LEK6nmr7tZ
-         39bGobI5qsj9bjwbe01xsnaCwZVqmieVlfzqOkToPwHIpye7SQ+b3XcjeA0VUNmMhltg
-         gYVaQOjzpXpjUGnjUPSY1EEyyZtklZKWchmXAWbS9jl/pBlFe+wnFEoilOGWG2Zss4XE
-         O3OOVqz2JAgIFayvzGjh8WU71l1Bec6lSo/tIlshsNfSXqv26mwigdnX6iGB3Wkh7zDY
-         NH7ZBjTiaGM++s4Umk9Z9NLGbvfrXlvE+C4kAt9+lQWkK131Bd01kFt4l95j10lAhvOy
-         ErgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478119; x=1798082919;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797478123; x=1798082923; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
-        b=KYpPs2XokvbOJzkhj42bSmre5xbjZxU834FcPnKZmPJrZWu/6gY4nDHZUfFml5sxhf
-         //a/mPV91I7qTECnsMLqWxiB/x/7e0FBTcmciCBBaPEZiYvasUmohf6CMG4Mh+j9q9r+
-         ecVtcDviQQnWmy8gmpU4qHjiGq15Pn1tQWlnsPVuWUJDVeC8IaM0SaTUTNgjY6d5/H+7
-         L/EyJFbsh8BrsjvCSdBFaEz8HUeq7fqiMfa8ojumCjzAX6fqajO9vbbN2NPAF6TXKIcO
-         1EA5yEIYRBlSC5QHNBG6qHZLqGv84s9i7TNuknPGjITs8t/w7MtFrItbhU8qRTOun/0Y
-         r83A==
-X-Forwarded-Encrypted: i=1; AL+hErGUiqHfDGTvEckcHAoA6g9xWPQ+8kcqU9RTCJwhHD+5KuJNfJe3BOo22mIsl/+zjU/LzwzbukueLWMgZLw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZFpwqTQCZu5/2kA+VQxDatAhOHXNw74H+dnamUux/JHTPPehY
-	iiV/r2H/+MQxHA9t/Pyw0FibjbUCQ3UhnwT18vXC2Z92N3E0+80hf0ByjtLjk0ucdyqvuN1NZNU
-	AV2BrZqyktqJZRiavjO4h86Y46A==
-X-Received: from pjbev9.prod.google.com ([2002:a17:90a:eac9:b0:3b0:97c3:9009])
+        bh=UfYhrZqUZ3EysmaritD5dtJN7G/nJkzJRDFaSuiN9LU=;
+        b=TfcJv8z4m4kb4L5UVs9bnZxq+kCStCkfaM2DH312NxQORy5766w57LAuFmVKbT2glf
+         z/trX+iswy6x24MifZu+vLY/VlBuC8+cuniYNO3AggS+D7q612aSr1TqulAIVQWRZk2G
+         l7v5hAUe6uOR5tg+PDbY9KWjfjxItejJe+ak9tBS3by+rNB7YJKKmCXRG1Pso2+yYKyW
+         2AqRRclQslDv0IpvnjLpwOeOA96jNCNFy3koUdWYQ2uMgaLd8lSoD6WDw+fSAQX+7Gj1
+         uMSsQXTBVDJ44JAh3kLyPXQRwjQvwnXyj4TAxrh06oFO9qfcJJoZNXurTXaReD6TU3jZ
+         Bngg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797478123; x=1798082923;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UfYhrZqUZ3EysmaritD5dtJN7G/nJkzJRDFaSuiN9LU=;
+        b=RCB7NUDI7L8Trwk5cwntx2WEJv1Qrh2s1Nh3LTe4csbP/sGenZP00hJgmDYf635XI2
+         q6mhr4xOVFIut812MJVtzKNHwl0rT4ZTK7vbtTWmm5YEPMt+d9rQAUCR1H1gj9PnYLD3
+         bZ3weVM6wYmkFr5Cnu00CnvNwA6cZklZJp8DWvalDoHIjfL9HEXyuEOJUOEKvQv8uoCg
+         FwT+ktdpI8KH1GoZUx+9sLh9t70PnGPd+iTRXSlPzliARj1JeCorAEmJu6eZWpx3I8Aq
+         6thTYeMirKfH4g+qcktjMOEdcYwuJvNzRVqqCW/aZfGwV+nno+X/wiqPby9gGM99X8OC
+         MXNg==
+X-Forwarded-Encrypted: i=1; AL+hErHD/pKKICetq1UMYAonf04ToSRgMTYEW8yHHnR5U7OR+WkahYVLex1K83tvQ1ZO1PsjACFhAWbycYSInus=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZ49QnngK14SLX1kkfItHDKcfuh/CIMVtDB3eqojOGMOnbnLnw
+	JnX/Mshv3DFKKO3+QnLtfjFdxG7Qg6vBUTGAnwSB18OrqwO25Iu8/XtVQeSs4UCOY2MgxO0Bgqo
+	NxBI7RLH96GChQYWeRlEqG7YhHg==
+X-Received: from pffj5-n1.prod.google.com ([2002:a05:6a00:c2c5:10b0:89d:3267:4348])
  (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:39ab:b0:3ab:3384:1a44 with SMTP id 98e67ed59e1d1-3b9701cc36dmr357238a91.12.1797478118499;
- Wed, 16 Dec 2026 19:28:38 -0800 (PST)
-Date: Thu, 17 Dec 2026 03:28:28 +0000
+ 2002:a05:6a00:3c8e:b0:8e1:ee46:aebb with SMTP id d2e1a72fcca58-8f211328939mr296924b3a.12.1797478123120;
+ Wed, 16 Dec 2026 19:28:43 -0800 (PST)
+Date: Thu, 17 Dec 2026 03:28:29 +0000
+In-Reply-To: <20261217032833.1541166-1-dylanbhatch@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261217032833.1541166-1-dylanbhatch@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217032833.1541166-1-dylanbhatch@google.com>
-Subject: [PATCH v3 0/5] sched, livepatch: Fix transition stall for CPU-bound tasks
+Message-ID: <20261217032833.1541166-2-dylanbhatch@google.com>
+Subject: [PATCH v3 1/5] livepatch: Check old_func in klp_check_stack_func()
 From: Dylan Hatch <dylanbhatch@google.com>
 To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
 	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
@@ -93,187 +97,90 @@ Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis
 	Jiri Kosina <jikos@kernel.org>, Ian Rogers <irogers@google.com>, live-patching@vger.kernel.org, 
 	linux-pm@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
 	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Dylan Hatch <dylanbhatch@google.com>
+	Dylan Hatch <dylanbhatch@google.com>, Sashiko <sashiko-bot@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
-Commit 676e8cf70cb0 ("sched,livepatch: Untangle cond_resched() and
-live-patching") moved klp_sched_try_switch() from cond_resched() into
-__schedule() and gated it on READ_ONCE(curr->__state) & TASK_FREEZABLE.
-This causes livepatch transitions to stall when CPU-bound kthreads,
-PF_USER_WORKER threads (such as vhost-<pid> or io_uring SQPOLL), or user
-tasks in long kernel loops spin with cond_resched():
+During an unpatch or stacked/cumulative-replace transition, a task in
+the previous patch state calling a patched function enters the ftrace
+trampoline (ftrace_caller) and klp_ftrace_handler(). After
+klp_ftrace_handler() selects the previous state's target (func->new_func
+or prev->new_func) and writes it into ftrace_regs via
+ftrace_regs_set_instruction_pointer(), ftrace_test_recursion_unlock()
+re-enables preemption via preempt_enable_notrace().
 
-1. Even when __schedule() is entered via preemption or an unfreezable
-   sleep (such as PF_NOFREEZE kthreads or PF_USER_WORKER threads
-   sleeping in TASK_INTERRUPTIBLE), curr->__state does not have
-   TASK_FREEZABLE set, so klp_sched_try_switch() skips the task.
-2. A sole runnable task spinning in the kernel never gets
-   TIF_NEED_RESCHED set during sched_tick(). In klp_send_signals(),
-   wake_up_state(task, TASK_INTERRUPTIBLE) is a no-op for a
-   TASK_RUNNING task, and set_notify_signal() sets TIF_NOTIFY_SIGNAL
-   without TIF_NEED_RESCHED, so the resulting reschedule IPI returns to
-   kernel mode without entering __schedule().
+On preemptible kernels, this can synchronously enter
+preempt_schedule_notrace() -> __schedule(SM_PREEMPT) (or an interrupt
+can trigger preempt_schedule_irq() in ftrace_caller before the return
+address slot is updated). Until ftrace_caller transfers control to the
+redirected target, the stack frame unwound by arch_stack_walk_reliable()
+still holds func->old_func + MCOUNT_INSN_SIZE rather than func->new_func
+or prev->new_func.
 
-During v2 review, it was asked whether aligning livepatch transitions
-strictly with freezer points (keeping TASK_FREEZABLE in
-klp_sched_try_switch() and adding hooks in try_to_freeze() /
-kthread_freezable_should_stop()) would be sufficient. Freezer and
-livepatch requirements diverge in several cases:
-- PF_NOFREEZE kthreads (the default for kthreads, including kworkers)
-  are skipped by the freezer but still must be livepatched.
-- PF_USER_WORKER threads (e.g. io_uring SQPOLL) wake on
-  TIF_NOTIFY_SIGNAL and return from get_signal() before reaching
-  try_to_freeze(), while still freezing cleanly on suspend.
-- Kthreads and user tasks spinning in cond_resched() loops while holding
-  locks cannot call try_to_freeze(), whereas livepatch only requires
-  that none of the patched functions are on the task's stack.
+Because klp_check_stack_func() only checks stack entries against
+func->new_func (when unpatching) or prev->new_func (when patching over a
+stacked patch), klp_check_stack() misses the pending redirect and
+transitions the task while it is preempted off-CPU (via
+klp_try_switch_task()) or inside __schedule() (via
+klp_sched_try_switch()). When the task resumes, ftrace_caller jumps into
+the old state's function with task->patch_state already switched,
+breaking per-task consistency and allowing klp_complete_transition() and
+module unload to proceed before the task enters func->new_func.
 
-At the same time, hooking try_to_freeze() and
-kthread_freezable_should_stop() is a useful complement because those
-sites switch tasks synchronously in normal process context without an
-in-kernel interrupt pt_regs frame on the stack.
+Fix this by also checking func->old_func in klp_check_stack_func(). An
+unswitched task during unpatching or stacked patching cannot legitimately
+execute inside func->old_func's body, so seeing func->old_func on its
+stack indicates it is still inside ftrace_caller / klp_ftrace_handler()
+and must not be transitioned yet.
 
-Patch 1 fixes a race in klp_check_stack_func() (pre-existing for tasks
-preempted off-CPU and widened when klp_sched_try_switch() runs on
-in-kernel preemption) where a task preempted inside klp_ftrace_handler()
-or ftrace_caller still has func->old_func on its stack after ftrace_regs
-has been redirected to func->new_func or prev->new_func.
-
-Patch 2 fixes a race between lockless __klp_sched_try_switch() readers
-and module load/unload (klp_module_coming() / klp_module_going()) by
-initializing ops->func_stack before linking ops onto klp_ops in
-klp_patch_func(), lazily pausing/synchronizing klp_sched_try_switch()
-under klp_mutex when loading or unloading a module targeted by an active
-patch, and ordering prior updates with smp_wmb() in klp_resched_enable()
-for !CONFIG_JUMP_LABEL builds.
-
-Patch 3 fixes the transition stalls by replacing the TASK_FREEZABLE
-check in klp_sched_try_switch() with TIF_PATCH_PENDING and restricting
-it to SM_NONE / SM_PREEMPT (skipping SM_IDLE and SM_RTLOCK_WAIT),
-kicking still-running unmigrated tasks via resched_cpu() in
-klp_send_signals(), skipping exiting tasks (current->exit_state != 0)
-in __klp_sched_try_switch() alongside a klp_synchronize_transition()
-barrier after klp_resched_disable() when unpatching/replacing, and
-adding explicit preemption guards in klp_copy_process() and
-klp_try_switch_task(current) for CONFIG_PREEMPT_RT.
-
-Patch 4 adds klp_try_to_freeze() to try_to_freeze() and
-kthread_freezable_should_stop() so freezable kthreads and kthread
-workers also get clean, exception-free transition points even when no
-freeze is active.
-
-Patch 5 adds a livepatch kselftest (test-cond-resched.sh) covering both
-the klp_try_to_freeze() path (try_to_freeze() and
-kthread_freezable_should_stop() freezable kthreads) and the
-klp_send_signals() reschedule path (CPU-bound kthreads and user tasks
-spinning in kernel cond_resched() loops).
-
-Note on reliable stacktraces across exception boundaries:
-The try_to_freeze and kthread_freezable subtests switch in normal
-process context without an in-kernel interrupt frame and pass on all
-architectures with reliable stacktraces. For the cond_resched()
-subtests, because _cond_resched() is a no-op under CONFIG_PREEMPTION=y,
-a sole runnable spinning task enters __schedule(SM_PREEMPT) from
-preempt_schedule_irq() with an in-kernel interrupt pt_regs frame on the
-stack. Switching the task in klp_sched_try_switch() therefore requires
-arch_stack_walk_reliable() to support unwinding across in-kernel
-exception frames. This works on x86_64 with CONFIG_UNWINDER_ORC=y, where
-all subtests of test-cond-resched.sh pass with this series.
-
-On architectures or configurations where arch_stack_walk_reliable()
-currently rejects in-kernel exception frames (arm64, powerpc, s390, or
-x86 with CONFIG_FRAME_POINTER=y), the kthread and usertask subtests
-expose this limitation and will fail until exception-boundary unwinding
-is supported. On arm64, they pass when combined with the proposed kernel
-SFrame unwinder series [1]; an in-kernel Minimal DWARF CFI (.eh_frame)
-unwinder has also been proposed [2].
-
-This series is also available on github [3].
-
-Ref:
-[1]: https://lore.kernel.org/all/20261117020648.323464-1-dylanbhatch@google.com/
-[2]: https://lore.kernel.org/all/20261125061523.1540234-1-irogers@google.com/
-[3]: https://github.com/dylanbhatch/linux/tree/stall-v3
-
+Fixes: d83a7cb375ee ("livepatch: change to a per-task consistency model")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261125041900.3243569-1-dylanbhatch%40google.com?part=1
+Signed-off-by: Dylan Hatch <dylanbhatch@google.com>
 ---
-Changes since v2:
-https://lore.kernel.org/all/20261125041900.3243569-1-dylanbhatch@google.com/
+ kernel/livepatch/transition.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
- - (Sashiko) Add prep patch 1 checking func->old_func in
-   klp_check_stack_func() so a task preempted inside klp_ftrace_handler()
-   or ftrace_caller before the stack return address is updated cannot be
-   transitioned while ftrace_regs still points at func->new_func or
-   prev->new_func.
- - (Sashiko) Add prep patch 2 initializing ops->func_stack before
-   linking onto klp_ops, pausing/synchronizing klp_sched_try_switch()
-   during klp_module_coming() / klp_module_going(), and adding smp_wmb()
-   in klp_resched_enable() so lockless readers cannot race with module
-   load/unload mutations on klp_ops or obj->patched.
- - (Sashiko) Restrict klp_sched_try_switch() in __schedule() to SM_NONE
-   and SM_PREEMPT (skipping SM_IDLE and SM_RTLOCK_WAIT), skip exiting
-   tasks (current->exit_state != 0) in __klp_sched_try_switch(), and
-   synchronize after klp_resched_disable() before unpatching/replacing
-   in klp_complete_transition().
- - (Sashiko) Keep resched_cpu() private (declared in
-   kernel/livepatch/transition.h like kernel/rcu/rcu.h) and avoid
-   duplicate kick_process() + resched_cpu() IPIs in klp_send_signals().
- - Keep PF_USER_WORKER tasks on the TIF_NOTIFY_SIGNAL path in
-   klp_send_signals() so sleeping io-wq workers still break out of
-   interruptible waits inside livepatched functions, while running
-   workers fall through to resched_cpu().
- - Guard klp_copy_process() and klp_try_switch_task(current) against
-   preemption under CONFIG_PREEMPT_RT where tasklist_lock is preemptible.
- - (Peter) Add patch 4 introducing klp_try_to_freeze() in
-   try_to_freeze() and kthread_freezable_should_stop() (with inline
-   TIF_PATCH_PENDING gating, static-key re-check under preempt disable,
-   and exported symbols for modular callers) as a complement to patch 3.
- - Extend test-cond-resched.sh / test_klp_cond_resched with
-   try_to_freeze and kthread_freezable subtests covering patch 4, and
-   harden the test harness (watchdog handling, PREEMPT_RT/threadirqs/
-   rcutree.use_softirq skips, housekeeping/non-contiguous CPU selection,
-   cpus_read_lock(), signal/refcnt/RV-reactor/O_APPEND cleanup, and
-   klp_patch_pending() + patch_state/deadline loop exit).
-
-Changes since v1:
-https://lore.kernel.org/all/20261117045254.1048298-1-dylanbhatch@google.com/
-
- - (Josh) Drop the sched_tick() hook and instead force still-running
-   tasks through __schedule() from klp_send_signals(), avoiding per-tick
-   preemption and reliable stack-walk overhead on unpatched tasks.
- - Use resched_cpu() rather than set_tsk_need_resched() + kick_process()
-   when kicking remote tasks in klp_send_signals(), and apply it to all
-   still-running tasks (including user tasks spinning in kernel mode).
- - Update test-cond-resched.sh to deterministically exercise the
-   klp_send_signals() reschedule path for both kthreads and user tasks
-   spinning in kernel mode.
- - (Sashiko) Bounds-check target_cpu against nr_cpu_ids before calling
-   cpu_online() in test_klp_cond_resched.
-
-Dylan Hatch (5):
-  livepatch: Check old_func in klp_check_stack_func()
-  livepatch: Synchronize klp_sched_try_switch() with module load/unload
-  sched, livepatch: Fix transition stall for CPU-bound tasks
-  freezer, livepatch: Try livepatch switch in freezer entry points
-  selftests/livepatch: Add cond_resched() and freezer transition tests
-
- include/linux/freezer.h                       |   8 +-
- include/linux/livepatch_sched.h               |  19 +-
- kernel/kthread.c                              |   3 +
- kernel/livepatch/core.c                       |  15 +
- kernel/livepatch/patch.c                      |   3 +-
- kernel/livepatch/transition.c                 | 167 ++++++--
- kernel/livepatch/transition.h                 |   9 +
- kernel/sched/core.c                           |   3 +-
- tools/testing/selftests/livepatch/Makefile    |   3 +-
- .../selftests/livepatch/test-cond-resched.sh  | 387 ++++++++++++++++++
- .../selftests/livepatch/test_modules/Makefile |   1 +
- .../test_modules/test_klp_cond_resched.c      | 235 +++++++++++
- 12 files changed, 816 insertions(+), 37 deletions(-)
- create mode 100755 tools/testing/selftests/livepatch/test-cond-resched.sh
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
-
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
+index 2351a19ac2a9e..22b2a81df3bd9 100644
+--- a/kernel/livepatch/transition.c
++++ b/kernel/livepatch/transition.c
+@@ -205,6 +205,8 @@ void klp_update_patch_state(struct task_struct *task)
+ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
+ 				unsigned int nr_entries)
+ {
++	unsigned long old_addr = (unsigned long)func->old_func;
++	unsigned long old_size = func->old_size;
+ 	unsigned long func_addr, func_size, address;
+ 	struct klp_ops *ops;
+ 	int i;
+@@ -225,8 +227,8 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
+ 
+ 		if (list_is_singular(&ops->func_stack)) {
+ 			/* original function */
+-			func_addr = (unsigned long)func->old_func;
+-			func_size = func->old_size;
++			func_addr = old_addr;
++			func_size = old_size;
+ 		} else {
+ 			/* previously patched function */
+ 			struct klp_func *prev;
+@@ -242,6 +244,16 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
+ 
+ 		if (address >= func_addr && address < func_addr + func_size)
+ 			return -EAGAIN;
++
++		/*
++		 * A task preempted inside klp_ftrace_handler() or ftrace_caller
++		 * before the return address slot is updated still has
++		 * func->old_func on its stack even after
++		 * ftrace_regs_set_instruction_pointer() redirected it to
++		 * func->new_func (or prev->new_func).
++		 */
++		if (address >= old_addr && address < old_addr + old_size)
++			return -EAGAIN;
+ 	}
+ 
+ 	return 0;
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
