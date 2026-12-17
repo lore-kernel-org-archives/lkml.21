@@ -1,74 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515570;
-	b=iWinPYz8zwY6GwzpAPXF1l8BPJlhF4GIpVNMYIiylGrkQb/QHTVOJau3Th+86BDcvDUU
-	 p68e3WsJlxE+68eGQsLCFghEwE93jrjF/6it0TARNPehKXxJdfASLUrWB6C1+VOn0H4AN
-	 m8J/PyJ5BzL2F2yRH/CPpqISyP3vtQfpOECdRAiqgIAZKM37GI+Eu4JnXFLzlzKIJ1RPd
-	 7fMfmg5rhmUsDC6Rxp7zoV81p3QTrqrGZ0gPDWaQ4vX2PPzr36iTGhcw2GZcyBwGBrWBD
-	 S/Qzg7HygIxSnxFRmMlh7mPXmq3tj4tbNncwAFBO6Yyk2J/6n9w4uW/5e1Dhl6aJGOw==
+	t=1797515643;
+	b=RXTFhzepa7RpKCehEEPG44v1jkFzT3DKxXDN23B+w9YscgR0its9vgpZzd43tHE2vZol
+	 gWsfvVijGMaWf5obUmcEAKOoweb/Cy41EH18rzDXXpqS4zEqbtNO/cUpdfAWyzzC/6tFe
+	 tqMSNCbxEVDl/IWYpPum/BicaODkvCBTA4bhlA1tC03ynMMRQRywxu+18ecIFOeCD2q0d
+	 GztxfKOqlG9vi+2TPh7TUWbYIFBU86ykeeP49L+uN7yY0vWb9lYrAq/SFCMRBxz2Xs6Mq
+	 fEmf9EziclUoIZb/cv2CC6iQmWvHWgSrCBS1q0+hyxTGZtcLTtz0lTBaM+i5KmUsGRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515570;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=7k4/ZnoUJO2xDlrmhPZNlGu2o6Q/T03oMYx4HekHjSg=;
-	b=kqrqgNcYeL9PF9/9GruSRO5d40zDt0IzcMbDoxIMLA7yHWPUnbTMnUvhSCsQfgkF0PFG
-	 eFlGKgitY3gn9bqVtUgHqTCYzzx84WpV0h3BKh25ptHrliLwKCkrdxNiy8rwpKKVWGZCk
-	 +fvlihA0EycpFS9SkD5LDMh2ghuI4kRrn1eigb48dat0/FRFikab8MzpDU/ERUj69jv9N
-	 b9H1Is45D/8Ls2BVq/Z2uUtq9zbRi5WcUXDh2FEAdfOexMEqdarWiO7muygVAHMrbsOZP
-	 x2CfVffoHRtU0vRu/w4VsY5GZDc9kXssupsQTAebmA+2bL5DgGTKgLhJ0cJioONRtTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515643;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1j3+RRQKHctTY7dNzp8Lj7SN40KvHLITHhYCzr8mjAc=;
+	b=kO7PuHlxlP/iMpSGA8BXfJDKBV3tGVaGWX2BSrc7q7mNXf5aqbe/QM6mBZNYNgfGWw/S
+	 t/CYyvn88goCuF0m5dO/h38r2+wnffhoh+ZyelC0xNxTpu51o99wtsvoseRf1AVd8Wwrp
+	 1FZlqWkjKRZk/e9ijDfMsKVorrs3jWf2DdwiVNpwi/PLtaxWjOXEoE/kVglHIPTatT/DU
+	 n6PeXvmH35k5gHAvzizl/FUfGa78DSrODfveIPdpQfFrahSyk4OmeAD9pUkvRrCYgFabT
+	 bRh9Bu9uecHcS/0RTsSknKujjgxl8MsoeBz5Uqc1cW5oX2hARKDcAA71HKM+699AtGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RXMOlxzQ;
-	arc=none smtp.remote-ip=209.85.208.69
-Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com [209.85.208.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2S55ZhQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D4A606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:52:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4D4A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51778606A31D;
+	Thu, 17 Dec 2026 13:54:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RXMOlxzQ
-Received: by mail-ed1-f69.google.com with SMTP id 4fb4d7f45d1cf-6c368d49aebso800228a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:52:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797515568; x=1798120368; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7k4/ZnoUJO2xDlrmhPZNlGu2o6Q/T03oMYx4HekHjSg=;
-        b=RXMOlxzQ+X8wcMNyBOp9ALk3A6eedMe7sQE1/FncpW3AN/84Mw+RzJiM2h1AvdNT1i
-         1v0pFsJoGRmVmSCzzQf7IXo4+9l6TpoRpndTenJQtPAFnNJO832U+FxpvSQr04zHsJn+
-         yiJW4AC0PjR4bYOkspwj+rlyd4DSJbbZR4h/pK+WRfMFrRGruxnN5go/+EAo2nGNPxiu
-         qYOmn3Xec7aHTXjTRcGYCFrVWfDo4hM8XSdsUTwQTL2WWglYGbo+D7SU2g4zPno8TfRh
-         sSGz3G0niBJHiUN4bvRS1P/g17x4FD7dP/J6KFfFSbpU0S9cCzBlFmgcOx0Fv3cKXb2A
-         sJug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797515568; x=1798120368;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7k4/ZnoUJO2xDlrmhPZNlGu2o6Q/T03oMYx4HekHjSg=;
-        b=ORfLVrQ7mnOvR3PeBFqWfKNxoWcGZeoOplangAKV7FWJfINl9FGoTrOA6I2DALg9EQ
-         X8KWbciaZ+C+ut0JBjXYxbRKLMgrr/G1KE9Jgje2Tt1yW04U5FDORnh7+O/Jw14h8g9Z
-         ad5J/4+kS6zQoS7uYaE4Wu7H3uYivLXa9zAV0nYlEtnVC8e82wTRTGhLM+hGq5uUyocD
-         GsjTerk0aA5f/IPSt8SluiO+jplEgvwTi+9b3ohi+1al2L6vnq+uj+1DQBAdtwJoNFVZ
-         VmiRUZ7jbZIBmRygkvn/apm1sHZ5nDnw6fnYLNWj/kQJS/wtaC+qF4QrUXntGqoCG7jk
-         Z/CQ==
-X-Forwarded-Encrypted: i=1; AL+hErGqDoMyMa9ZLDBlc4U2KiOB5CU1yaqXQmlve4ey7L7LPewLgHtre5q9ih630m3eUv6aRuv2uDJlGhQGCVc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH04SPO2flVoYWVjv9nTPWj6uwNjOpPUqlYO/F7GG+Mi6gdT7YO
-	qG/Q7bTr/ifAcNCnRqb5XWk13DlMO1hcaL1wXvrTE82GB7my3e3iF1ETT0S8gILYmWipF469oA8
-	W4GQV1QJBdOS1zxLeSg==
-X-Received: from edcqb14-n1.prod.google.com ([2002:a05:6402:c4ce:10b0:6bd:6f34:6fbd])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6402:1d4a:b0:6bd:2ed4:d0fd with SMTP id 4fb4d7f45d1cf-6cb3576c7dcmr1181398a12.26.1797515567284;
- Thu, 17 Dec 2026 05:52:47 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:52:46 +0000
-In-Reply-To: <f92620d2-8349-43e1-a1e5-8f5dd2a04ca4@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2S55ZhQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 193441F00936;
+	Thu, 17 Dec 2026 13:54:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515642;
+	bh=1j3+RRQKHctTY7dNzp8Lj7SN40KvHLITHhYCzr8mjAc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=g2S55ZhQ5YKp2tDp2qcrskrB77kDVZH+CrccrJ+6UjdWT4KvuC6GgcObk8uZKqaPl
+	 WiBAdUNQ8fct7G0r14MM2VY9XL9QFESrLB9G1ExKZqHKfuITDln1MiLFT4AQN5Sdv6
+	 uVQEfegKvGzsCxZ9JAfb1nom/YRYnQ23pOATAOMMqM5o/KLcOs2+5lWTqU2bCQqnXF
+	 jPApoesivuGhML4qENWbuk3N7iCm2SE0dZ/kBD9I2H9Ch5atGkK3LD20ud6pwyKKAJ
+	 Ca3Vqazc+NMX2hJBidMRu7yWUlg29DzVseZVP3EO4lxMJha2e/kIJFTZiXhEqnX37U
+	 0AOJSFEKZiLiw==
+Subject:
+ Re: [PATCH net v3] bonding: fix use-after-free in slave_kobj_release()
+From: netdev-bot+sashiko@kernel.org
+To: baoli.zhang@linux.intel.com
+Cc: netdev@vger.kernel.org, jv@jvosburgh.net, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ gregkh@linuxfoundation.org, jamie.iles@oss.qualcomm.com,
+ linux-kernel@vger.kernel.org, jiayuan.chen@linux.dev, horms@kernel.org,
+ liuhangbin@kylinos.cn
+Date: Thu, 17 Dec 2026 13:54:01 +0000
+Message-ID: <179751564147.3147.10963747181545446483@kernel.org>
+In-Reply-To: <20261216015133.1142601-1-baoli.zhang@linux.intel.com>
+References: <20261216015133.1142601-1-baoli.zhang@linux.intel.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,178 +64,103 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210074617.442306-1-tarunsahu@google.com> <f92620d2-8349-43e1-a1e5-8f5dd2a04ca4@redhat.com>
-Message-ID: <9huzjyl8t3o1.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH] mm/memfd_luo: avoid invoking OOM killer when migrating
- folios out of CMA
-From: tarunsahu@google.com
-To: Mukesh Pilaniya <mpilaniy@redhat.com>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Mike Rapoport <rppt@kernel.org>
-Cc: kexec@lists.infradead.org, chris@chrisdown.name, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-Mukesh Pilaniya <mpilaniy@redhat.com> writes:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> Hi Tarun,
->
-> I read the patch against linux-next; I did not run it.  The flag looks
-> right for the migration target, but the comment and changelog promise a
-> bit more than the patch does.
->
-> On 10/12/26 1:16 pm, Tarun Sahu wrote:
->> memfd_luo_migrate_folio() migrates existing folios out of ZONE_MOVABLE
->> and MIGRATE_CMA (including KHO bootmem) before preservation using
->> GFP_USER | __GFP_NOWARN.
->> 
->> Because neither __GFP_RETRY_MAYFAIL nor __GFP_NORETRY is set, an order-0
->> migration target allocation (including order-0 folios produced after
->> splitting a large folio) can enter __alloc_pages_may_oom() and invoke
->> the global OOM killer when non-CMA ZONE_NORMAL has no reclaimable pages
->> left.
->> 
->> Preservation is a recoverable control-plane operation. If non-CMA memory
->> cannot be freed through direct reclaim and compaction, failing
->> preservation with -ENOMEM allows userspace to handle the failure
->> gracefully instead of killing unrelated tasks.
-> I think that is true for the migration target, not for preservation as
-> a whole.  memfd_luo_get_folio() fills every hole with an order-0
-> shmem_get_folio(..., SGP_CACHE) allocation; under PF_MEMALLOC_PIN it is
-> GFP_HIGHUSER with direct reclaim and no __GFP_RETRY_MAYFAIL, so both
-> OOM paths are still reachable.
->
-> The vmalloc array/realloc and the KHO metadata allocations are
-> GFP_KERNEL and OOM-eligible too.  If OOM picks the caller there,
-> .preserve() never returns and a memfd that another task still has open
-> stays frozen (SHMEM_F_MAPPING_FROZEN).  Could the changelog be narrowed
-> to the migration target, or the other sites covered too?  Skipping holes
-> with SGP_NOALLOC would also remove the biggest source.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Good point. I will narrow the commit message to specifically cover the
-migration target allocation in memfd_luo_migrate_folio() rather than
-preservation as a whole.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Regarding hole-filling during preservation: rather than changing
-existing sparse-memfd preservation behavior with SGP_NOALLOC, I agree it
-would be better if hole allocations in memfd_luo_get_folio() also fail
-with -ENOMEM instead of invoking the OOM killer when no memory is
-available. Since memfd_luo.c already uses internal shmem helpers
-via mm/internal.h, we could expose shmem_get_folio_gfp() internally
-and pass __GFP_RETRY_MAYFAIL, e.g.:
+- [High] The fix is incomplete for the problem it names.
 
-diff --git a/mm/internal.h b/mm/internal.h
-index ...
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1463,6 +1463,9 @@ int shmem_add_to_page_cache(struct folio *folio,
- 			    pgoff_t index, void *expected, gfp_t gfp);
- int shmem_inode_acct_blocks(struct inode *inode, long pages);
- bool shmem_recalc_inode(struct inode *inode, long alloced, long swapped);
-+int shmem_get_folio_gfp(struct inode *inode, pgoff_t index, loff_t write_end,
-+			struct folio **foliop, enum sgp_type sgp, gfp_t gfp,
-+			struct vm_fault *vmf, vm_fault_t *fault_type);
+--
 
-diff --git a/mm/shmem.c b/mm/shmem.c
-index ...
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -2689,9 +2689,9 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
-  *
-  * vmf and fault_type are only supplied by shmem_fault: otherwise they are NULL.
-  */
--static int shmem_get_folio_gfp(struct inode *inode, pgoff_t index,
--		loff_t write_end, struct folio **foliop, enum sgp_type sgp,
--		gfp_t gfp, struct vm_fault *vmf, vm_fault_t *fault_type)
-+int shmem_get_folio_gfp(struct inode *inode, pgoff_t index, loff_t write_end,
-+			struct folio **foliop, enum sgp_type sgp, gfp_t gfp,
-+			struct vm_fault *vmf, vm_fault_t *fault_type)
+bonding: fix use-after-free in slave_kobj_release()
 
-diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
-index ...
---- a/mm/memfd_luo.c
-+++ b/mm/memfd_luo.c
-@@ -173,11 +173,13 @@ static int memfd_luo_migrate_folio(struct folio *folio)
- static int memfd_luo_get_folio(struct inode *inode, pgoff_t index,
- 			       struct folio **foliop)
- {
-+	gfp_t gfp = mapping_gfp_mask(inode->i_mapping) | __GFP_RETRY_MAYFAIL;
- 	int err, retries = 0;
- 	struct folio *folio;
- 
- 	for (;;) {
--		err = shmem_get_folio(inode, index, 0, &folio, SGP_CACHE);
-+		err = shmem_get_folio_gfp(inode, index, 0, &folio, SGP_CACHE,
-+					  gfp, NULL, NULL);
- 		if (err)
- 			return err;
+This patch removes the slave->bond dereference from slave_kobj_release().
+With CONFIG_DEBUG_KOBJECT_RELEASE, the deferred release can run after the
+bond has already been freed. ad_info is now freed unconditionally, which
+relies on it being NULL outside of 802.3ad mode.
 
->
-> FWIW, migrate_longterm_unpinnable_folios() in mm/gup.c uses the same
-> mask, and before that commit memfd_luo went through memfd_pin_folios(),
-> so this was OOM-eligible before the Fixes commit too.
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index 042d7c75548fa..a02d9c8218c22 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+> @@ -1732,11 +1732,9 @@ static void bond_upper_dev_unlink(struct bonding *bond, struct slave *slave)
+>  static void slave_kobj_release(struct kobject *kobj)
+>  {
+>  	struct slave *slave = to_slave(kobj);
+> -	struct bonding *bond = bond_get_bond_by_slave(slave);
+>  
+>  	cancel_delayed_work_sync(&slave->notify_work);
 
-I will remove the Fixes tag, Agree, It does not make sense.
+[Severity: High]
+Is this fix complete for the deferred release case it describes?
 
->> 
->> Add __GFP_RETRY_MAYFAIL to mtc.gfp_mask so the allocator still attempts
->> full direct reclaim, compaction, and retries, but skips the OOM killer
->> and returns -ENOMEM to the caller.
-> -ENOMEM is right, since migrate_pages() failing does return it. But the
-> comment makes reclaim sound more complete than it is;
-> __GFP_RETRY_MAYFAIL just retries while reclaim is making progress.
->
-Okay I will reword it. I am just trying to say
+This cancel_delayed_work_sync() is the only cancel of slave->notify_work.
+With CONFIG_DEBUG_KOBJECT_RELEASE it is deferred along with the rest of the
+release, but the notify work still targets the bond's workqueue.
 
-"__GFP_RETRY_MAYFAIL retries direct reclaim and compaction while
-progress is made, then fails with -ENOMEM when MAX retries are done with
-no progress instead of invoking the OOM killer."
+__bond_release_one() queues the work while it holds RTNL:
 
-So will also add it in inline msg.
+__bond_release_one()
+  bond_set_slave_inactive_flags(slave, BOND_SLAVE_NOTIFY_NOW)
+    bond_set_slave_state()
+      bond_queue_slave_event()
+        queue_delayed_work(slave->bond->wq, &slave->notify_work, 0);
 
->> 
->> Fixes: db8da4fd667e ("mm/memfd_luo: don't use memfd_pin_folios()")
->> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
->> ---
->>  mm/memfd_luo.c | 8 ++++++--
->>  1 file changed, 6 insertions(+), 2 deletions(-)
->> 
->> diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
->> index b8b995f65e8c..91aa938299b8 100644
->> --- a/mm/memfd_luo.c
->> +++ b/mm/memfd_luo.c
->> @@ -138,8 +138,12 @@ static int memfd_luo_migrate_folio(struct folio *folio)
->>  {
->>  	struct migration_target_control mtc = {
->>  		.nid = NUMA_NO_NODE,
->> -		/* Not movable, so the target is neither in ZONE_MOVABLE nor CMA. */
->> -		.gfp_mask = GFP_USER | __GFP_NOWARN,
->> +		/*
->> +		 * Not movable, so the target is neither in ZONE_MOVABLE nor
->> +		 * CMA. Exhaust reclaim and compaction, but fail with -ENOMEM
->> +		 * instead of invoking the OOM killer.
->> +		 */
->> +		.gfp_mask = GFP_USER | __GFP_NOWARN | __GFP_RETRY_MAYFAIL,
-> For an order-0 source this holds.  For a large one,
-> alloc_migration_target() swaps in GFP_TRANSHUGE, which carries
-> __GFP_MOVABLE; the target stays out of ZONE_MOVABLE/CMA only because the
-> memalloc_pin_save() scope in memfd_luo_preserve_folios() strips it.
-> Could the comment say so?  The OOM part still holds
-> (__GFP_RETRY_MAYFAIL is not in __GFP_RECLAIM), and moving the pin scope
-> here would be worse: the hole allocations before it need the same scope.
+RTNL is held, so bond_netdev_notify_work() fails rtnl_trylock() and
+re-arms itself:
 
-Good catch. I will update the comment to note that for large folios
-alloc_migration_target() ORs in GFP_TRANSHUGE (which includes
-__GFP_MOVABLE), and the caller's memalloc_pin_save() scope is what keeps
-the target out of ZONE_MOVABLE and CMA.
+	} else {
+		queue_delayed_work(slave->bond->wq, &slave->notify_work, 1);
+	}
 
-~Tarun
+After that, __bond_release_one() drops the last reference with
+kobject_put(&slave->kobj). It does not cancel the work first.
 
->>  		.reason = MR_LONGTERM_PIN,
->>  	};
->>  	LIST_HEAD(source);
->
-> -- 
-> Regards,
-> Mukesh Pilaniya
+When the bond is deleted, netdev_run_todo() drops RTNL and calls
+bond_destructor(), which does:
+
+	if (bond->wq)
+		destroy_workqueue(bond->wq);
+
+The kerneldoc for destroy_workqueue() says it does not wait for delayed
+work whose timer is still pending: "All delayed_work must, therefore, be
+canceled before calling this function." drain_workqueue() only checks
+pwq_is_empty(), so it does not see an armed 1-jiffy timer.
+
+The timer can still be armed at that point. That happens if the last retry
+failed rtnl_trylock() because another task held RTNL, or if the work
+re-armed itself during the drain. Can the timer then fire into the
+destroyed bond->wq?
+
+In that case delayed_work_timer_fn()->__queue_work() would hit this
+WARN_ONCE:
+
+	"workqueue: cannot queue %ps on wq %s\n"
+
+If the RCU-deferred free of the workqueue has already completed, it would
+read freed wq->flags instead.
+
+Would it make sense to also call
+cancel_delayed_work_sync(&slave->notify_work) in __bond_release_one()
+before kobject_put(&slave->kobj), while the bond and its workqueue are
+still alive? bond_netdev_notify_work() only uses rtnl_trylock(), so this
+should not deadlock under RTNL.
+
+> -	if (BOND_MODE(bond) == BOND_MODE_8023AD)
+> -		kfree(SLAVE_AD_INFO(slave));
+> +	kfree(SLAVE_AD_INFO(slave));
+>  
+>  	kfree(slave);
+>  }
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216015133.1142601-1-baoli.zhang%40linux.intel.com
