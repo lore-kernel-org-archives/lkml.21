@@ -1,47 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509812;
-	b=T/8co0xX/MleVjIixWYTlfMJI1D0d1e+dlEy7+9cFZO4KcwPLbDTS7nvi37cDcGUqU7E
-	 lApv8LMQtxCrdQvEq9M5UszlDWhkGPUjxYz47uyMpebHakm7uplQi4Uvw9QDVmplw+xns
-	 P1nJj6ph0WmmMbaNQTi/pZLxEHjFGFySXQLIhZWG5mJ2pkVd9zxc0Fr4yKljILPdBpqIv
-	 c11SAEOxTEcR8JreWH9b4CMefWdv0GLfUEe3B+08pWuUUiGc54qQtnPZ7XwaUEN53N7CZ
-	 Sta5letAIQVppa9BYmpGOQDpGR1MjldtlIYzNO9mq245xhlRZmgg4UMmu0qxRijd0Lg==
+	t=1797509852;
+	b=OUH8pTpnvfu5X9Gy2p72caD47aas/H7pHMq1HwF5pEwhpIaVEfR9pLJPIZSaXmiN72h8
+	 GUwhTl35T5ZQNEkbWYE/D7Z+j5EFYbe3jZPlJRDt52jWs+Vb6d5yrkYg2rqv4iNvTs/J7
+	 Qeta++hy28jWzVP+nqoyJeZnB/ksjBwo3jauSDEs1ZE8Oq/PB0Ai8jJrT0fevT6pnuHVU
+	 YdjyIKIGtjh4owVb90LoV/ZhbIObGOaRh2KUHB9TdC4waLY0WM6wtm1bsfxdBr5RMH/r1
+	 jwgTRePAe//4h8uagfURBYRDG+el62Qc/kAkZQewQALPjWyD8vxuUgmb1eLHOZAHd9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509812;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qNzD1Jiu1Ne5pJXMLUK8O3Lssjsfpt789dOLDxOdJ9c=;
-	b=YFOPFYXIdNFgcg1dbspD0XjZkeBFppvTaB5pFPaoLfcRPRmTSn1gc5+gqJ/Ufrkvu8ok
-	 qh2iouQTnYBSZWyOjk49BNyDwFH/GfKGT8gdgwaJXsk7NW+A7re+BNEeTDe9GpwXDmQp9
-	 MkRKjb1r9Sxw9wDOlekOoSdbCyZwPh3kxkQ75bbS8de01/MdM8e4nky1khdR/A5b3ZAqG
-	 PTJV3eV1MEWvHBAvOn8s0BWha8T+sZRGfycvvGRk7ShwFZiWlmvZBYucfHIAFDNHDwZmV
-	 08Lk0kLWEUjcZWci7WC7ROTZt7cyQTSjNV6E3lD7N09lX0D73fhMcEoSG/FYWp8oCTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509852;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=Z5GIbw81R/nh35+/iDQQDfWl9SKfAvgzjANQ9JiBZ1Q=;
+	b=eRJE/Jl7FGHpHg61gzolBo9ebSa+0A+OtnaLMMgc2s0eqkKK8QarYvJEUbkEYclE90G2
+	 uCZ17tDmRaLGmbcvkFMsSLkxxRJZ+hzOFfDPy4zcwqnLytAu9aO9ctVJHWWjviwASg+YB
+	 s2hYrQUp3pGd9Sr8VdCeJMdmat2CIfpam+NHZEpnyIdUgAzdTYGeM2B0O9LJklth+gmCH
+	 CRvV8QQz6EOX4/ESlCqIfksTL7Gsgdu5ZmdlzZxzN0af71Z9qogQqcy47O/t+rXHAYo0Z
+	 ckYy0uj28sW2gHZBc4gwiKT4yg8hPx05enI+WAdgxw2GGsM+1BauRan/m01cKkkf1+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAT1SNju;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZYxf5PKd;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74BF606A31D;
-	Thu, 17 Dec 2026 12:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D42D606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:17:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D42D606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAT1SNju
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01AC41F00936;
-	Thu, 17 Dec 2026 12:16:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797509812;
-	bh=qNzD1Jiu1Ne5pJXMLUK8O3Lssjsfpt789dOLDxOdJ9c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GAT1SNjuvJwFm587KSmuNkLO9/BGDMaTDeriRUfAnQnw0Rb2RLh0NAAL1TYv8vrAE
-	 UCqH0MBlmHJCDzLJLk9NUF921GZMrHQidIsMa1ljTIMGkZJ8QZCN+wVq+S2+ejm1pI
-	 YNfXaic6w+KxU6eaXjDFCreCKVhZWqlp8h+w5l9xlZ8/CfXOvXi1LEwKHo1c6b83B2
-	 nFdNslcsH642/g6j4BphW+NYRUWF4Zg5HaJ5nG98M7vF1ApVf6io0OGfMzP886A51a
-	 eaoxOIAYrO/qoKKIzP5nwPoKSAVu+9hsPzHbeKxkiE49QcKwFTvztA33kZgeYK6z+a
-	 4vHgRX0iCylBg==
-Message-ID: <56abfef7-b463-4800-97dc-f6f53204206c@kernel.org>
-Date: Thu, 17 Dec 2026 13:16:48 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZYxf5PKd
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b95681ea37so372556a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:17:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797509852; x=1798114652; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Z5GIbw81R/nh35+/iDQQDfWl9SKfAvgzjANQ9JiBZ1Q=;
+        b=ZYxf5PKdFi7xUI1E9mCIek4eabfeuQjYvU1Y/kB26oGJB37RH5W/YiuLKFN/PPlJDV
+         2IqwQDdPDsFecxb9eizb22Fe0hRTo6RM9vRnGTMufn+dDz0+d4uC2gBV3emgFOuA+m+s
+         yBsMljxAZkdM7O7yNH3yveZC5ayirjQRrL1I+mWaBLS9y0PPcm+/S3G/aFXJuKpC0/UM
+         5FLiIwKty7wdVKpLODljY2sHWUw/vQVRJmO3fVK5o0nBVe3MlcY9wh/WPeCwctsOOy9P
+         fO1En5eeH/5ZJ5ZqZp3AfFhJxclvky4k66me6pU1W/+eg12pN82CVeoNq09/Xh7YDPQZ
+         gU/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797509852; x=1798114652;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Z5GIbw81R/nh35+/iDQQDfWl9SKfAvgzjANQ9JiBZ1Q=;
+        b=fLd1i2T8KEa60gbcA22ayV5e/UPn27KAflC5TFzXbZIqBOnhypjs02xhTjVzk31uT8
+         TsWyIT6iGbB4NW2EJ5Ex5+BKCYOvIw12Z0H3LkNUotd4z5hl5BI9Aoh5mZ0O4g5pORna
+         /liWDFdZQWdofzMFQzgHHR6D4W+eET2HYvnmTyugvCd0kPFXanpOM3E4oCYHxlb57uuh
+         krPZQ8nXwgQ4QpHfiPQxBcU8ifmmZ6X+NQZx+wIvOm2BW+I5IMsH5ztZvUwTE/hSFH0m
+         Y84L5CsUFFwvd0PJPtM9ED7F37zlPGKHP6WUQsZwmHP0jvq5ThVJehOEo59WWlJonxOd
+         cOHw==
+X-Gm-Message-State: AB4q+uEjkLDWZFM0TjR4TpN5pv0QX15iPEhLU//6HaeSMXeiryNixb8n
+	7PVJG7DO8lR/9AkW0p/1doEIu8T0UNfNJGFg75dWDWIOYHVtfIZZLVuv
+X-Gm-Gg: AZFdTZcTCkTnjFh01RuvnD3uB8sFUE/Qk5pjV8UUujXscn1mB2pVUjnnRsg+S/UIbUG
+	n24pDvAfTKHeAY7LzXpg7SyNJ5rKH/niOMqhEi58U16dq3JwURcmGQCkcFjdgCJ7gnQ6sMOmnWa
+	gy8F6us5VpKoGEro/JRIJ1sFAdjS+FSClKT/OqVj7ZodBi1hP1aTdlomIhpUbbE+WhuegZGoCFB
+	c7EAmQM3JWpBCjUcyQlPPwoyKnIUWmRimfngLQXdQkNG5XS4y0vMDqIDU7h0z4Uc+8eKeeAPMgB
+	G9efiu2EeqFqEym6n9is4iUo1RsmlXjps330J2nhIFbUWN3OirWTmRoNPOXQ7v1ZoAVhDYtrPsm
+	OEiHUcM+wGJ/ip9yWSMh9ymDHVrkrqqTeLM8naW5cH7P5blJahelvhq2ZV/arhq4RZNymy7nNeq
+	0av1SssPL5O9nkD6UWMcj/LiwlFK64o+dL9YnRaff46oMfsxiKqPvGF3+yfoJk9jw6uuJJ0sRKV
+	9QIuo3LCPoNoS9Sd8dwRHvCyhennp2K36zMHTFyj0HUtR/XWqbMTOzUxKLd+ZnVbVLXv21krdWZ
+	5XHAjq+yPbLXgK4+qeU2Dvu56FPIC07Y7WI9iCmGrEFFHC832d8PkxBo4jNgMAc=
+X-Received: by 2002:a17:90b:4d86:b0:3b5:b5f3:52fa with SMTP id 98e67ed59e1d1-3b97013ddb2mr1301855a91.10.1797509851563;
+        Thu, 17 Dec 2026 04:17:31 -0800 (PST)
+Received: from [30.26.58.38] ([119.147.10.200])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d88esm6111913a12.1.2026.12.17.04.17.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:17:31 -0800 (PST)
+From: Olice Zou <zoucaox@gmail.com>
+X-Google-Original-From: Olice Zou <olicezou@tencent.com>
+Subject: [PATCH RFC 0/5] partial huge: early-reserved, lossless promotion
+ to huge pmd
+Date: Thu, 17 Dec 2026 20:17:01 +0800
+Message-Id: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,80 +93,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
-To: German Pacenza <germanp1982@gmail.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
- regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>
-References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
- <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info>
- <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
- <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAL3SI2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nz3YLEopLMxBzdjFKgnFFiSpKpRYp5qmWShRJQS0FRalpmBdi4aKU
+ gN2elWIhgcWlSVmpyCcggpdpaAH441aJ1AAAA
+X-Change-ID: 20261217-partial-huge-2adb58d7e9b8
+To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+ David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
+ Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Youngjun Park <youngjun.park@lge.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-trace-kernel@vger.kernel.org, Olice Zou <olicezou@tencent.com>
+X-Mailer: b4 0.15.2
 
-On 10-Dec-26 12:09, German Pacenza wrote:
-> Joshua Crofts <crofts@kernel.org> writes:
-> 
->> Hello German, thanks for bisecting,
->>
->> Any chance you could send the PipeWire messages from dmesg during boot?
-> 
-> Hi, there are no pipewire/wireplumber messages in dmesg.
-> According to the clanker:
-> 
->  The ~9.7-second delay reproduced cleanly on restart (07:29:39.398 →
-> 07:29:49.155). Rather than a single 10-second hang, every ALSA PCM
-> open (spa.alsa: pa_alsa_open_by_device_string and spa_alsa_open) is
-> taking ~205–220 ms each:
-> 
->  - WirePlumber probes ~40+ ALSA device strings (surround21:0,
-> surround40:0, surround41:0, surround50:0, surround51:0, surround71:0,
-> front:0, iec958:0, a52:0, hw:0,0, hw:0,1, hw:0,2, etc.), each taking
-> ~210 ms (~9.5s total).
->  - PipeWire also hits the same ~210 ms delay on each spa_alsa_open
-> call (front:0 playback/capture).
-> 
-> This is extracted from the wireplumber logs:
-> Dec 10 07:29:42.930873 KRONOS wireplumber[3615]: D spa.alsa
-> [alsa-mixer.c:5180:pa_alsa_profile_set_probe]: Looking at profile
-> output:analog-stereo
-> Dec 10 07:29:42.930894 KRONOS wireplumber[3615]: D spa.alsa
-> [alsa-mixer.c:5189:pa_alsa_profile_set_probe]: Checking for playback
-> on Analog Stereo (analog-stereo)
-> Dec 10 07:29:42.930910 KRONOS wireplumber[3615]: D spa.alsa
-> [alsa-util.c:714:pa_alsa_open_by_device_string]: Trying front:0 with
-> SND_PCM_NO_AUTO_FORMAT ...
-> Dec 10 07:29:43.146097 KRONOS wireplumber[3615]: I spa.alsa
-> [alsa-util.c:724:pa_alsa_open_by_device_string]: ALSA device open
-> 'front:0' playback: 0x55b99fa6a510
-> Dec 10 07:29:43.146295 KRONOS wireplumber[3615]: D spa.alsa
-> [alsa-util.c:327:pa_alsa_set_hw_params]: Maximum hw buffer size is
-> 21845 ms
-> Dec 10 07:29:43.158642 KRONOS wireplumber[3615]: D spa.alsa
-> [alsa-util.c:341:pa_alsa_set_hw_params]: Set buffer size first (to
-> 4800 samples), period size second (to 1200 samples).
-> Dec 10 07:29:43.158684 KRONOS wireplumber[3615]: D spa.alsa
-> [alsa-mixer.c:5237:pa_alsa_profile_set_probe]: Profile
-> output:analog-stereo supported.
-> 
-> 
+This patchset implements early allocation of 2M huge pages with deferred
+promotion. It was motivated by vLLM workloads where large amounts of memory
+get pinned, leading to severe memory fragmentation and eventually OOM. To
+address this problem, the following approach is taken:
 
-Hi German, sorry for the late reply.
+1. Aggregate huge pages early, instead of waiting until the khugepaged
+   conditions are met and then doing migration. When all 4K pages on the
+   machine are heavily consumed, khugepaged can no longer allocate 2M huge
+   pages.
+2. Promote to a 2M huge page losslessly, without sending TLB flush IPI
+   broadcasts, while still guaranteeing TLB coherency across multiple CPUs.
+3. When the machine is short on huge pages, perform a huge split after
+   memory shrink to reduce intra-page fragmentation.
+4. Compact multiple partial huge pages that are in a half-filled state to
+   free up 2M huge pages (TODO).
 
-Thanks for this. One last check - could you run the following commands on the bad kernel
-and the reverted kernel?
+Real-world test results in production:
+1. The supply rate of 2M huge pages increased by 30%.
+2. Machine-wide memory fragmentation dropped by 50%.
 
-grep . /sys/bus/hdaudio/devices/*/power/control /sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
-dmesg | grep -iE 'hda|snd|reconfig'
-cat /sys/module/snd_hda_intel/parameters/power_save
+Core implementation:
 
-Thanks!
+    write(0x200000, 0, 14)
+	     |
+	     V
+	------------
+	| pmd none | ---> partial fault -> 1. allocate pmd with partial flag
+	------------                       2. allocate huge folio
+	     |                             3. set pte0 with swap partial and
+	     V				      map folio index 0 page
+	other fault
+    -------------------------------------
+    |pte0 swap| null | null | ... | null| <=  512 ptes
+    -------------------------------------
+		    |   page fault in index 2
+		    V   folio_page()
+    ------------------------------------
+    |pte0 swap| null | pte | ... | null|  <=  partial folio fault map
+    ------------------------------------
+		    |   page fault in index 2
+		    V   map the offset page by folio_page(folio, index);
+    ------------------------------------
+    |pte0|pte1|pte2||pte3| ... | pte511| <=  512 pages of huge folio mapped
+    ------------------------------------
+		    |
+		    V  later it will be lazy transferred into a huge pmd
+                ----------
+                |huge pmd|
+                ----------
 
+Olice Zou (5):
+  mm: thp: add PARTIAL_THP base operation and configuration
+  mm:thp:partial: add partial large folio fault and partial huge pmd
+    transfer
+  mm:thp:partial: support transfer huge pmd
+  mm: thp: partial: support deferr split partial huge
+  mm: thp: partial: fixed some pte leaks of partial folio
+
+arch/x86/include/asm/pgalloc.h       |  18 +
+ arch/x86/include/asm/pgtable.h       |  21 +
+ arch/x86/include/asm/pgtable_types.h |   5 +
+ include/linux/huge_mm.h              |  31 ++
+ include/linux/page-flags.h           |  16 +
+ include/linux/rmap.h                 |   8 +
+ include/linux/swap.h                 |  10 +-
+ include/linux/swapops.h              |  20 +
+ include/trace/events/mmflags.h       |   9 +-
+ mm/Kconfig                           |  17 +
+ mm/huge_memory.c                     | 764 +++++++++++++++++++++++++++
+ mm/madvise.c                         |  14 +
+ mm/memory.c                          | 113 ++++
+ mm/mremap.c                          |  11 +
+ mm/rmap.c                            |  74 ++-
+ 15 files changed, 1127 insertions(+), 4 deletions(-)
 -- 
-Kind regards,
-Joshua Crofts
+2.34.1
+
+To: Thomas Gleixner <tglx@kernel.org>
+To: Ingo Molnar <mingo@redhat.com>
+To: Borislav Petkov <bp@alien8.de>
+To: Dave Hansen <dave.hansen@linux.intel.com>
+To: x86@kernel.org
+To: "H. Peter Anvin" <hpa@zytor.com>
+To: David Hildenbrand <david@kernel.org>
+To: Zi Yan <ziy@nvidia.com>
+To: Baolin Wang <baolin.wang@linux.alibaba.com>
+To: "Liam R. Howlett" <liam@infradead.org>
+To: Nico Pache <nico.pache@linux.dev>
+To: Ryan Roberts <ryan.roberts@arm.com>
+To: Dev Jain <dev.jain@arm.com>
+To: Barry Song <baohua@kernel.org>
+To: Lance Yang <lance.yang@linux.dev>
+To: Usama Arif <usama.arif@linux.dev>
+To: Kiryl Shutsemau <kas@kernel.org>
+To: Vlastimil Babka <vbabka@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>
+To: Michal Hocko <mhocko@suse.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: Chris Li <chrisl@kernel.org>
+To: Kairui Song <kasong@tencent.com>
+To: Kemeng Shi <shikemeng@huaweicloud.com>
+To: Nhat Pham <nphamcs@gmail.com>
+To: Baoquan He <baoquan.he@linux.dev>
+To: Youngjun Park <youngjun.park@lge.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+To: Masami Hiramatsu <mhiramat@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: Lorenzo Stoakes <ljs@kernel.org>
+To: Rik van Riel <riel@surriel.com>
+To: Harry Yoo <harry@kernel.org>
+To: Jann Horn <jannh@google.com>
+To: Suren Baghdasaryan <surenb@google.com>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+To: Pedro Falcato <pfalcato@suse.de>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-mm@kvack.org
+Cc: linux-trace-kernel@vger.kernel.org
+Signed-off-by: Olice Zou <olicezou@tencent.com>
+
+---
+Olice Zou (5):
+      mm: thp: add PARTIAL_THP base operation and configuration
+      mm: thp: partial: add partial large folio fault and huge pmd transfer
+      mm: thp: partial: support transfer to huge pmd
+      mm: thp: partial: support deferred split of partial huge
+      mm: thp: partial: fix some pte leaks of partial folio
+
+ arch/x86/include/asm/pgalloc.h       |  18 +
+ arch/x86/include/asm/pgtable.h       |  21 +
+ arch/x86/include/asm/pgtable_types.h |   5 +
+ include/linux/huge_mm.h              |  31 ++
+ include/linux/page-flags.h           |  16 +
+ include/linux/rmap.h                 |   8 +
+ include/linux/swap.h                 |  10 +-
+ include/linux/swapops.h              |  20 +
+ include/trace/events/mmflags.h       |   9 +-
+ mm/Kconfig                           |  16 +
+ mm/huge_memory.c                     | 764 +++++++++++++++++++++++++++++++++++
+ mm/madvise.c                         |  14 +
+ mm/memory.c                          | 113 ++++++
+ mm/mremap.c                          |  11 +
+ mm/rmap.c                            |  74 +++-
+ 15 files changed, 1126 insertions(+), 4 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261217-partial-huge-2adb58d7e9b8
+
+Best regards,
+--  
+Olice Zou <olicezou@tencent.com>
+
