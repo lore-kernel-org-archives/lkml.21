@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797530185;
-	b=pEvO2FrTzqCn2FtRBrIRnYajqE9gfB5sbnStFgj8zYvUe59csn/COA/OOqUJDeZ+qPfI
-	 JD/Nj4U5+eAoPUzmw9YDfgdnBLs4Mu1bWOvQ7rtXv62zVM6rcMvKJS3ih30WhoVTAhn3b
-	 5p5z7lo1Jrt58CQN3Sq0aLNpL06LD19pAUPk6HfNdJ3eN82Y8gL5UQxgETUhqedYNuKGK
-	 SKFmpQMPNkV3Z8/p3QyzBIXk7e4kgi/YfxkOG7AbbJ81iH2HbuhNMYoPgUPrLG8CJI1pw
-	 BBLvaGD5uKQEwZyyEY/iDSR4Hp7j9eGDakWZ5lCQ5nZkgACiOfg+67S4Hy4nzg/TRSQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797530279;
+	b=oXT8nLX0zZ0y1GH40s6tigfo+qe8e85ByPF5tnszJeUbNo3X1JTnvxt+Opee1hMrWspl
+	 wOOaCODmqQBM8AQPzoGvDnQQfCtadAh7gxpsHrEga6lBcCMwMn7DKOKST1xJzcSgHSmYX
+	 F/sGWCBA7NSvA9AYR1eKALDGXpX5D+mWooK+EkWeuwiDg0YCQ/xAuotO1yltut2LQjfzx
+	 sGrigN8dxtPSiLnpo1K4GTe5sjd3VoFeUhIleBckHhvAAXYE0/Guhj2LV2GDa2UmcBKAR
+	 I4GXWd666H8MZPmIsqGd3Sfdr3zOCJFpPfOJQS9p1Rh6bAEqbhRAk0LUXRHw8YSPUKA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530279;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VHtTGDxrHWeUoSYouP4MMSpLhAgxV3I1MnRB3xxbaSE=;
-	b=wiOohIWsVbT4MGz/R9iZtchl/qOZIEtLAnhDABgK5Rbgg+g7p/trP9oNr/QCLPb8RqBw
-	 kxzIOJAWm5YwTYolX0SrG3A3iyAYDGDAXrI/WWtAZqJuHgY8Fp6xx/60Bed9WlP3ItG04
-	 gFsoP1mxLIURDhjmfIa6+/ZLcyBcG/IqKo++ig0maG3nHwYjfGvjevIFzvskrSg1PNU7V
-	 S8aEgqWKwyzsRY7RPZ2xpnyZKKcMi/0jSJHfwepatHMLAwvrK7YOJs1Bl7O+dNTF1EC+L
-	 OidrXXlL3Dx1UKDNS/DsB6dZjH+3yIU83DDSpe6YcW2JQtQpwRt2IZbZg2GafYHAOYg==
+	bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=;
+	b=whN9UEHEurZ+B8YH+OD4bJXVf62DAZ3uY++dLrKpUzKNzvJe4cOBm6jAUmTxXWS/dSYy
+	 cXEMqiyaf4llnA6GqAxVhZvI05xM9GyTph5nPfYYQlEfhARTqDYymv20crIWpF5lFSTQp
+	 w47Lcgz3Ugg7CH9KvvdhmBAdof+5Qi8V8ojFROUQbsTR4AYfTKzgElYOU/4gdSgz2nBhI
+	 oqSrLlCXZYAdrA4Qv9y1OdoWDEZjIKdbJ1eoQXBa+wSkq8PZ6dMQcvzfLhVjoZ6/cB28C
+	 Wasd8BW2pxeALqxZ2tLIx1tQsFKCEmCjmWCRSvfQNkzH2A7SuONVq2Eszk1SIExwo3w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwWzddDX;
-	arc=fail smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SI5Rc/WI";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
+Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C800606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:56:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C800606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89CC606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:57:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C89CC606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwWzddDX
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ec2a0d4014so611804f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:56:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797530184; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SI5Rc/WI
+Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f17c2d9918so1194051e0c.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:57:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797530278; cv=none;
         d=google.com; s=arc-20260327;
-        b=D+S09GThnIRoy9C+aV8NdTB+nu1KBjzKVEfM55uv4VqsnsovgoBTaVhfTwouqWlMBr
-         SRz/NsOeBTF7FTQY+8556ChVAfm2mQ2joF6mTCW256OtbolNGC1FfjzFZYnt4UUmCkXh
-         Dfhr3YpbxOg0C5qq7Xc4/w5/eIOpB15QctMzYtWekT2ko+e8YYgTazZ0Tk6lrNg7+Zk4
-         +iewUJMEkGUU03YBNBziJT2UhagNpF315fzDdLlGWNf6DTWKO7QI9YcYe1GrgDW93Ax7
-         tnR9NyaVB4QoXQ4CTG65bUSxGZwBaVK9W4Rl/6MxkG42FpBRqIwMH0ysRZBhwTa6tMiG
-         4n/g==
+        b=p/3eBI0SKzUp6vARHGczP1Rs0N6+JT4jzcPwh/wPP4OJb/VXSAnrK5t5uAR81gpaOA
+         E/GPncoHlP2vrsh1+Mol0A+E/AK1bVt6Ln1OUxX8wikp3naWH6L1eR/mqaY/YkF//nW/
+         b58mz06qWBtklpQoJPsLco3Lx+RVqIeqZG9vxcMGmngZ1ygx/EmgagCIzWtpRjmh4QIa
+         GASDWkSCftWOBubbUgpRjFKS6xwmV8ebQgRDg+cGwxaSoV91zJs7A62zcLK8hqQ0Ac8p
+         f54nlcrtV+zmLyrlUb76KA7ekeBTOmK5AyqQletgYBZwFfBK7mvonh1vL6oe1VxYFiOk
+         g3Hw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=VHtTGDxrHWeUoSYouP4MMSpLhAgxV3I1MnRB3xxbaSE=;
-        fh=9M8oOakApiLIg6NDxgDDFPsL1HY/sDf3cyKyTzeQrH4=;
-        b=joTT0dddYGZpS2cNUgKu8Ru1ABJN6+QktnXQF8RVhGfi0TSxyRkqtwHocDlXwO6ae5
-         T5dI9225xNFhFQ1H9RgjBhigL8q+lCoJa7TrQtJQH7MIdD/sRy0vVZ5zA84OWB8rvDlx
-         mTIWIz5U+ZzFtkWKUlQKgFu6YUI5ar/8CMuTH8akIvSryDViK3LdffMdmTAXl7F/pdxC
-         fcPWp772ILi1jQ0jxgwSEAgh/iKzjrgnPjsRB5Fg7jHSzK1Xz2ei87vxLgahIRl+OTgv
-         6CgT5uQs6YKSOSWTiwAec5Sqbvxp8LLpOYnsiqCrKGo/Sg/ibBelWzdAKzoSgD/HdHgA
-         6m2Q==;
+        bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=;
+        fh=jeXIXMi5dRs8++YOlklNPLDNpZ9CiVPIcPYXIhv7VzI=;
+        b=pjYnmRCTNhLrQVtA5uk81wcplA+ijgkvtRHYB67uPEx4fKL62inunmCirB8Xz4bjCp
+         yp5GrBrmLKMXpK1DvCr7v6gjfvpR/PkAOLPQWOl7SGeU3O0Wb0xzDZF9wulDheusMUVl
+         VkCuntRgX3/+ac9lfh/Fl2JlhxMe9qtujYvZqR+XV3q+H3BvfolbrUAucWb5pYhJt44k
+         LCspG5HMP70sTAfchrDwh/kryeLforOLLX1GBgqIjBfyKor90jId1DadmRY7Tfo9e0MU
+         8AEgTGNd/o2JHc0cnbpcWCpxvpkDVSr4KKvmc2W9UIIQWp7tL8bIW/cJyS+CzAWSW+v9
+         0vUw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797530184; x=1798134984; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797530278; x=1798135078; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=VHtTGDxrHWeUoSYouP4MMSpLhAgxV3I1MnRB3xxbaSE=;
-        b=xwWzddDXR3nurgggxfWb9dEZl4XGMHLuYNYdzYwTQ4KnaEBwuyb5H/fl53H6NUu25d
-         i9U+c8jb5oBoStj0vsd82P4DW553LN0GKuwYko7InFob4lgkoDmgSlPj5xUwsDG7MJ+2
-         dAJT+Ql6wh4m9yrjaRDWOLgh0T6nz7pSDZCCI7Yy2QXCc3UUtCGyThMIK/v95owhMP+p
-         e4cdYyyUh63bY1sqfIwTPDKrjU6Zmtcke9pIIBgb/KvKpBQTpK1uLCTIXavvINwbxwgK
-         gZgwgYKAQEM5K07bohbnbLCuCV8SYrW0ASiwFtfhmaBn9PfyE8iEQi3IoFULCIbAapEL
-         7FGw==
+        bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=;
+        b=SI5Rc/WI+bc7SHTudCaGXmdIT/xfllxK+89AEPs+NkZpvnst7jCuv4BnIivRhJXHdV
+         Qku84cKkOYIIOOPQ+TdwyqO3YhYF2+fziNXgiOVaLuSSCep8ExGvhXtmwRrUxsUMGOIG
+         ItPXwrJZqimCv4QTA9/sfvmeWI2rfnFG5KTVSbHJiTp1u7iBHiWUNx/mAI/7TP4d9HGx
+         CTK1fKiyH36lBrojcnCpCVJoFnP1l0IjIp12JaIeLi+wBFrVhLW5c8u9xYnJphkX8XbS
+         Tr/46I4CQDHcSdzzzKj+OwhcJldv70GNdU4pZxt5aXL4PXVSPEjmJwkh2nk1T+Fk0YLl
+         Vm6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530184; x=1798134984;
+        d=1e100.net; s=20260707; t=1797530278; x=1798135078;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VHtTGDxrHWeUoSYouP4MMSpLhAgxV3I1MnRB3xxbaSE=;
-        b=SUbtdOYb3Mg8uapoz5qpKou1L2lHaACL09CZQ6V9Gn1maiutnqQS2uVwmzmvYvTlI7
-         IEPV19DsLao1oLfbrxulkG8Ss2x+xUaEB+RJzuUc8agHEZ40M3vU3R89ocTVDaEi9t+h
-         YTE6Sf+o4oNlFRrkVWaGAfZ0NCMC4LwZtWBOdmOcaM3MaOHBOIv8ldHuwASda7+wHSk1
-         5286YsHHwAvikokRVxN2FCVMubdNrXQ2A07Kn7ifdlCOfhpYi3GF0O6YtvU1j+IrV9VD
-         +FJKAppwK/qYyz8Kker/1XEXlK7gDeejJ3A1QJZIyWQGFRsvEPisgWgugd4wstWMy3ob
-         yo5g==
-X-Forwarded-Encrypted: i=1; AL+hErHid9N3ABcpt0oIxrcMw8dZX3ToznOqU7KTPXdvrD8EvYeMDFanUobx6k5qHtkyaemS1FdHgovgPOefWRo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHw6YOAvQny0StRs88C3urdv4hZiwMg1KS6A3ZZI+CjlJcCmHrt
-	cTztfLIrrMTQbzJbd0f9x/H11RNIWxJ0qxb/koeDqXG65kpEBJJ7hEbQc4G+6lq4fNkG/SkraYP
-	rGAjATRsmn4/QuTKOInyObrswoRZe77Y=
-X-Gm-Gg: AZFdTZe2dJPRi+T7UCRM9lkuAW199ZWUclsjUVn3ee5088tX5zZPRijwFET8qQ1DwiU
-	AjRgPHn0Rj2RtoVM4rQwAj81U4fpzw83USeS6GJGP6AdlRnaxUZ6JFbceuE8hIS3SkkUesar+jW
-	h8IACLuTch5g2OylNyEoXJUItfhQ2cOQBGviC9i7/p6K1Mr9MEY3euaXrETBa0fLn46PugtiTz0
-	BEajZeJqaT0gMDJClfetWPWp37crpebl/Yh47isLTGa8X4QN+08+fCDeBdfUnH8qcHfwfK9IXMC
-	HHMHa6J8gV9yukU/3fKMyPUFMb13Ol6sRnI5fn7D6QqH7OLLFG0Vvij1sK646JaT9/IAgHkGDdB
-	GtnmX30hcymnENU1fkKyzP4lmvEP7momW/QqcAr9aqC5RIn2TbKMh/URdm3dlu3zTdfjOZPkIOF
-	+S8GdaDz/nv5ZneQoV4Fy8RqELNZrUPvRkcXYYSA==
-X-Received: by 2002:a05:6000:2882:b0:4eb:1759:1cd4 with SMTP id
- ffacd0b85a97d-4ec1de58203mr5231252f8f.23.1797530183574; Thu, 17 Dec 2026
- 09:56:23 -0800 (PST)
+        bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=;
+        b=J11frAzcnm/CtIWUy9Bb9RMZfu7a77yMxGua3QPZkoHaUBnCF28FlFAuE2J/jaNnJF
+         ltMasvhisqweTxxkH6r1AK+GKFgR0P7yHoQpSdkZc8sWrLYhVPDWtqsZIoOFKlBwEW7I
+         r/jSufsc0vpTSrlAJEXtevizUcFPb8vCe3sDZ1JqitCaQW6N1DD0MxDpdbBiMNe+MYI4
+         13lHFN+xGT/bQZt3Yod1diuq+4rPKG3NRvJr45LdLrjvCdG/rYDfDLjQzZNMGlSK2GV2
+         biEmiLzegY5N2tIhLvE0HRwgKO0Co79y44jO9wg3na4fjr+NjachO1VWlK4rZ8xuKqOZ
+         iLrg==
+X-Forwarded-Encrypted: i=1; AL+hErHpY5PRGtvYmJBZzZDCsZDHKkeQ1aNt1avG1QBiAkFvNBDgBynvQv0RSBkaFJQUCpKFAonpt7YgQtwtPq4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLQionJ7BywCqIzFDH9FHOji8RJ7l4vWOqRO3Ec/HUr3P3QwTu
+	R2c9arELSMgdNp3uUcMszFmBSUvKl6Z3TFIZY4cTeTidWq3y9udmPjg5QSAvjdEg1cTseMLrlEu
+	r4R1IkNTnEb8aTC3fdJBPIhuhiQrZygM=
+X-Gm-Gg: AZFdTZf8ymcxIhBXVa++GIFgw9dOm5KDhqiHuTSvA34xpyiAp6LUOAav/uS2l4Z9EWi
+	e8xyUWCYbCzVS4mB4Cz6v+/DdbkULHLaqoxPQBrGcjB6RzEif/0mJqLfeMNVDqanLVn4VCJUhl3
+	1Dc2mxTfAHPBXRz5J4pXyaSFmvKIZy6Uv1EOZvtl9P+2RIMbTAFJyKOzLaE9Gr8Kz+Ouqyxzsl8
+	0QcFxVNdw4MaOGyrMyLlHbTQ23rZFheBI+jGdaNAHQwXm18Wl14U927woMwf3hur/hmYCalvAc+
+	XZO9PYv0SeHbJJy7xA3Qr7R/D3LWufI+viEa6fJaF61CMBJvNnRGFrsq0cBWYZAvCq0omudQ/rR
+	CTNJdR3FSYFk/HeDBMCAUXwXH4sEKFlx7pgyBt+wJ6r0+Gko2RhKCEUmDSEna9yCMx8OPM2/QFd
+	sWnerNl23e8Nds/bFM2GNu+NlGbRIDOUbJAr/Jlso1SL1BK4QTUAjfdXm38LZX1R/nr8Hjj8j78
+	UGMmPimaRFO4HJxSPUFe9kt51nOwuB/WWch6IWSENE2B5b6TDd9CZZh5fPFZiKvdZnkKg7psw==
+X-Received: by 2002:ac5:c910:0:b0:5f1:c7d9:b2ed with SMTP id
+ 71dfb90a1353d-5f1c7d9b422mr426801e0c.2.1797530277751; Thu, 17 Dec 2026
+ 09:57:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,74 +106,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-wpan-v2-0-c4688fefa57a@gmail.com> <20261214-wpan-v2-3-c4688fefa57a@gmail.com>
- <87bj6l9tr1.fsf@bootlin.com> <CA+X8SdiyX-zGXcr0CL3aq22jyZXbN-=1UZ1OQAA5JEPi=LcUow@mail.gmail.com>
- <874iccdjbz.fsf@bootlin.com>
-In-Reply-To: <874iccdjbz.fsf@bootlin.com>
-From: Wong Steve <shyckless@gmail.com>
-Date: Fri, 18 Dec 2026 01:56:10 +0800
-X-Gm-Features: Aa3M54oiQySkmh7xCexQDWy17cJLKLVb6nuMqV-ouMLsS2mUQlTcWusDDBUkCpg
-Message-ID: <CA+X8SdgWyTycCPU849SSQKJpWiboEQfDJZ5V+BJj--cD6=oEXA@mail.gmail.com>
-Subject: Re: [PATCH wpan v2 3/3] mac802154: Hold the RTNL while the scan
- worker restarts the device
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>, alex.aring@gmail.com, 
-	linux-wpan@vger.kernel.org, pabeni@redhat.com, edumazet@kernel.org, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, linux-kernel@vger.kernel.org, 
-	michael.hennerich@analog.com, horms@kernel.org, netdev@vger.kernel.org, 
-	kuba@kernel.org
+References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com>
+ <20261217084023.1714215-4-angelo.compagnucci@gmail.com> <CADvTj4ruU88c=v1ZCOmvLgGH1k0SVGFVddnoZRY+mZYqUpncXA@mail.gmail.com>
+ <20261217092503.2199825-1-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261217092503.2199825-1-angelo.compagnucci@gmail.com>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Thu, 17 Dec 2026 10:57:46 -0700
+X-Gm-Features: Aa3M54pSiIgMnWS20eapquljBlhshlGv0ltwlN65erVv2cF4kdDarTkZdlouGNM
+Message-ID: <CADvTj4p9_wJG9N3x6sJ0MAcPawo76uZMtXu-XYMimEbHvxW=FQ@mail.gmail.com>
+Subject: Re: [PATCH 3/3] riscv: dts: allwinner: d1s-t113: Add UART compatible
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
- Hi Miqu=C3=A8l,
-
-  Fair enough, I'll drop 3/3.
-
-  1/3 and 2/3 don't depend on it. Can they be applied as they are, or
-  should I resend them as a v3 without 3/3?
-
-  Thanks,
-  Suyuan
-
-Miquel Raynal <miquel.raynal@bootlin.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=88=
-17=E6=97=A5=E5=91=A8=E5=9B=9B 23:21=E5=86=99=E9=81=93=EF=BC=9A
+On Thu, Dec 17, 2026 at 2:25=E2=80=AFAM Angelo Compagnucci
+<angelo.compagnucci@gmail.com> wrote:
 >
-> On 17/12/2026 at 20:45:10 +08, Wong Steve <shyckless@gmail.com> wrote:
+> On Thu, Dec 17, 2026 at 10:03 AM James Hilliard
+> <james.hilliard1@gmail.com> wrote:
+> > This seems like it might overlap with what this series of mine does?:
+> > https://lore.kernel.org/all/20261215-submit-h616-uart-fifo-v1-v14-10-52=
+36b215cfdb@gmail.com/T/
 >
-> >  Hi Miqu=C3=A8l,
-> >
-> >   Thanks for the reviews.
-> >
-> >   On 3/3, I looked at waiting for the worker in the cleanup, but I don'=
-t
-> >   see how to do it there.
-> >
-> >   mac802154_scan_cleanup_locked() is reached from
-> >   mac802154_abort_scan_locked(), and both callers of that, the
-> >   nl802154 abort_scan op and mac802154_slave_close(), already hold the
-> >   RTNL when they get there. So the cleanup cannot wait for the worker
-> >   before the RTNL is taken. Waiting with the RTNL held, for example wit=
-h
-> >   cancel_delayed_work_sync(), would deadlock, because the worker takes
-> >   the RTNL itself to set the channel and to start the device again. It
-> >   already did that before this patch.
-> >
-> >   The worker also calls mac802154_scan_cleanup_locked() itself when the
-> >   scan ends, so a wait in there would have to skip that case.
-> >
-> >   The patch does not hold the RTNL over the whole worker. It takes it
-> >   before drv_stop() and drops it after drv_start(), so it only covers
-> >   the stop, set_channel and start sequence, where the worker already
-> >   took it twice before. Sending the beacon request and waiting for the
-> >   next channel still run without it.
-> >
-> >   Did I miss a way to do the wait there?
+> Yes, it does. Patch 2 gives the D1 a fixed configuration, like your
+> H616 patch, but without the RX trigger work.
 >
-> It's a complex situation. I understand there are downsides to the
-> current situation, but I haven't invested time in searching for a
-> solution myself. LLMs help a lot but tend to paper over the bugs rather
-> than fixing them, and I believe here it is one of these cases where the
-> locking is not ideal, but this patch makes it worse.
+> The D1/T113 UARTs also have the FCC register at 0xf0. On a T113-S3 it
+> reads 64 on UART0 and 256 on UART1 to UART5, so the D1 could use your
+> A523 setup as it is, with only a new compatible.
 >
-> Thanks,
-> Miqu=C3=A8l
+> Would you like to add the D1 to your series, or should I send it on top
+> of your series?
+
+I can add it to my series.
