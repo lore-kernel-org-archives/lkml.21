@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480925;
-	b=uzyJGIopOw7TwWgeG2bo6LGKJQzMmhXsQbjA5RvVX2MXk4y62FP0E9Wit3qO+u0uW4wb
-	 zxnQyx+l+f9f9B1ix/H5x7yxYLASEDV9fdi+QYu1hTNmgH1XevAAKpDNKPsKed0ml13vV
-	 h/M4kkEf8DBQYaqQbp2YwEZixhcuDLBwgVZZfwJ0AiTHER+1+0dxEbtc+2+zlQbF5E6OR
-	 KPxHpcOBmQu0M+HA4UtGIZGd2POBcZiFmOklV9yDjz60LXkFmjibjh/W0O4ASf5qONY8A
-	 hVxvkIfAb2S0IzTXzh51pRWBofcvj7EzL4wxYHiJsLiAmToFG1V7OjHcM6//CSjEiIQ==
+	t=1797480928;
+	b=Lo19ObGTJMquuDkHxNJZMdSK3egv/udikv7MFVjXZvoC1WiFVezjKWxxrIf/4S1AWrwi
+	 M0M41sxLmqTV1M/OivNSGikxrl6eMT8jYIzc4A1kARilZaSJ9NTv4Mx0FhFu8m7+Snqri
+	 AAg2YU5XPxzQdtV28pZJ2+N+tfA+YCobnt2RBeA57i3MkYcn2ApngHqbrc+GMOdvVU+hl
+	 WbQMLu231r6FRtTqlhupSFBWC0rSLE+sisDa37iaA5k6YohlZwQxB5K1zjllThm0RQQxQ
+	 Mt7l4yIoQ7cnzspykH9F5m7BMY9rFQh6PlKJg7p49SHWKysbT7i8Qt3wspMel2OMQuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480928;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
 	 X-Spam-Checker-Version;
-	bh=Akxr1sV4bYDgRSRQd0yb96v0MbwWz4GFZ6rcgXVUDOE=;
-	b=qydQgUFVt5eEFtc60A9L4d9H81sZzA33lgQfZlTVvRMtOiwwXBOvCuL+JxmQGyw6NFbf
-	 MuoJWKe5fRGk5hOEnsJO4adGyrBLytCNfHbUGol9qZ8OicjwDgPqol/7AdKo2FFI6qNgg
-	 WvCOZYmu+Gspuwybc6EjjbyHF9EwlDaLwk3CDXocpQxIhSUyUSPMFe8GqL78d3y2z9C5e
-	 H3sepxxzfLq52xpME1FQoqT6+7BmpBYo0O5jgQ7CUhdYHSzTMWxDbtObDyOkr2HHZaP6v
-	 jIEbnvqKGLXnAoPuNWb7ceFXyNSgB15sCAxi+R8ia1Lfzz4K23pO2+0Hkp1F+VINkKQ==
+	bh=GTabusRUh62lVXfzInncnS0w2NVJBAYiCfw0hSkzGs0=;
+	b=q18Bp2qnQIhgC2C2FCRRxz2IpU7tJup1iFHdIyMHjIEbOPpHb7pQfg6i80Cndi4Enpmm
+	 epf01BSOMEYrvuS6H1C8bZoHpIkdss5cd5XJglc3K9N844H0vAjFv/2MB2YyUyo/7KJrk
+	 6EIGH/bQ0XWzSGtaeRfo/ZWz5vOBSO/catcejeumVLolfbRBJoQxtC9hDLeWAlNzJHLSP
+	 fN8QzzkrmX00/n6Oba3b1Oj6p/XWVDj3PToqRRitV/FIT6xb0fZyJIBmBsSa4GqzYpSIZ
+	 UI5xMeC49W8bQ+jdEakVSHCKMQdsBXxjb4MGp4/Asd/OFwLIsjEZX9fYSWZAEVGAd0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eQpoqbzO;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jHzHG6PU;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CB59606A322;
-	Thu, 17 Dec 2026 04:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CB59606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C11D606A327;
+	Thu, 17 Dec 2026 04:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C11D606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eQpoqbzO
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jHzHG6PU
 Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 3352720B7169;
-	Wed, 16 Dec 2026 20:15:23 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3352720B7169
+	by linux.microsoft.com (Postfix) with ESMTPSA id DD0BE20B7175;
+	Wed, 16 Dec 2026 20:15:25 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DD0BE20B7175
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797480924;
-	bh=Akxr1sV4bYDgRSRQd0yb96v0MbwWz4GFZ6rcgXVUDOE=;
+	s=default; t=1797480926;
+	bh=GTabusRUh62lVXfzInncnS0w2NVJBAYiCfw0hSkzGs0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=eQpoqbzOmTfmROpOfBHi3+YmmI+0xAbppF3EHHqLca+G9by87RypcaSZzHggF6v5B
-	 gPgf4iWNsk2hVfpO+cCZ3G4ciVX2JGnIg72C7zgXaqbjm8sck0AR1r3ETylLesy7kM
-	 v0AjkcNHpDWYmVoNcVKgPJedNWxxLcJEClNPrKLw=
+	b=jHzHG6PUfqR5vGv+q70hnZzCFHxNnfDOIpYtyvL39YnqO7KY8LQzPZmBNtqjqTDJD
+	 NoEPBzohCc9mrpaOHvrQ76F7FTRXmZ0vdjf+Knd9YnETVPqkqPiGHSxt/7DqrTaXgZ
+	 BBl8qmUr32UNxRR3NWE0ZAZtTThBf5se60o1JzNc=
 From: Wei Hu <weh@linux.microsoft.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: longli@kernel.org,
@@ -65,12 +65,12 @@ Cc: longli@kernel.org,
 	linux-hyperv@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	weh@microsoft.com
-Subject: Re: [PATCH net-next v16 1/4] net: mana: track when the HWC has been handed to the PF
-Date: Thu, 17 Dec 2026 04:15:12 +0000
-Message-ID: <hwc-v16-sashiko-reply.e9f756a59a4d122febe8e801c2e5a622.p1@linux.microsoft.com>
+Subject: Re: [PATCH net-next v16 3/4] net: mana: support concurrent HWC requests
+Date: Thu, 17 Dec 2026 04:15:14 +0000
+Message-ID: <hwc-v16-sashiko-reply.e9f756a59a4d122febe8e801c2e5a622.p3@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179741781623.3136.14799115143441588271@kernel.org>
-References: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.1@linux.microsoft.com> <179741781623.3136.14799115143441588271@kernel.org>
+In-Reply-To: <179741782007.3136.4095936945373520615@kernel.org>
+References: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.3@linux.microsoft.com> <179741782007.3136.4095936945373520615@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -85,46 +85,70 @@ Content-Transfer-Encoding: 8bit
 
 Thanks for the review.
 
-> Does the "even if EQ IRQ deregistration exits early" part of this
-> comment hold?
+We will respin the series as v17 to address the healthy slot-waiter
+timeout regression and the timeout debug-log issue below.
 
-Agreed -- the comment and commit message overstated what the added
-synchronize_rcu() covers. If mana_gd_deregister_irq() returns early
-without unlinking the EQ (for example, in the pre-existing
-mana_gd_query_max_resources() failure path when num_msix_usable becomes
-0), a grace period before teardown cannot prevent a later interrupt on
-the still-linked EQ from reaching freed memory.
+> Can requests to a healthy device now fail here under contention?
 
-In v17, we will tighten the comment and commit message to state only
-what the grace period guarantees (draining EQ completion and throttle
-readers after unpublishing gc->cq_table and detaching the HWC CQ), and
-collapse teardown into a single synchronize_rcu() by having
-mana_gd_deregister_eq_irq() report whether it already waited for an RCU
-grace period (running a fallback synchronize_rcu() only if it did not).
-The pre-existing num_msix_usable == 0 teardown bug is outside this
-series and will be addressed separately.
+Agreed. Bounding healthy FIFO slot waiters with a single hwc_timeout
+budget starting at enqueue can return spurious -EBUSY under normal
+contention (especially at depth 1, and even more acutely after a late
+reply brings abandoned_msgs back to 0 while hwc_timeout remains clamped
+to 1 ms), and callers do not retry -EBUSY.
 
-> Does teardown actually run in the timeout case?
+In v17, mana_hwc_get_msg_index() will keep queued FIFO waiters sleeping
+unboundedly (schedule()) while hwc->abandoned_msgs == 0, matching the
+original blocking semantics on a healthy channel. When any in-flight
+request times out and transitions abandoned_msgs from 0 to non-zero, all
+queued waiters are woken immediately and switch to a bounded
+schedule_timeout() clamped to hwc_timeout (returning -ETIMEDOUT if slots
+remain quarantined). If a concurrent late reply brings abandoned_msgs
+back to 0, remaining waiters return to unbounded FIFO waiting.
 
-Keeping hwc->setup_active set when mana_smc_read_response() times out or
-sees an invalid header is intentional. If the PF remains wedged,
-teardown does pay an extra SMC poll wait, which we will note in the
-commit message in v17. If the PF finishes processing a delayed
-ESTABLISH_HWC and releases the SMC aperture before or during teardown,
-however, attempting DESTROY_HWC gives the PF a chance to cleanly tear
-down the HWC instead of skipping teardown silently.
+> Can the choice between -EBUSY and -ETIMEDOUT here race with the slot
+> holder?
 
-As noted, freeing the DMA rings after a failed DESTROY_HWC is
-pre-existing driver behavior; changing that broader teardown/DMA
-retention policy is out of scope for this series and will be considered
-separately.
+Agreed. With the v17 change above -- where waiters sleep unboundedly
+while abandoned_msgs == 0 and only enter bounded schedule_timeout() once
+abandoned_msgs > 0 -- this expiry race and the -EBUSY return path are
+eliminated.
 
-> Should this patch carry Fixes: tags?
+> Does this debug message still match what was applied?
 
-This patch prepares HWC ownership tracking and teardown ordering for the
-net-next concurrent-HWC and dynamic-depth reinitialization series rather
-than targeting net/stable as separate standalone backports. Keeping it
-intact in net-next avoids splitting tightly coupled prerequisites.
+Good catch. In v17, mana_hwc_set_timeout() will return a bool indicating
+whether hwc->hwc_timeout was actually updated, and
+mana_gd_verify_vf_version() will log the dev_dbg() message only when the
+update took effect.
+
+> What happens if the device never answers the timed-out request?
+
+Quarantining a timed-out msg_id until a late reply arrives or the
+channel is torn down is intentional. Reusing a timed-out slot while the
+PF may still deliver a late response for that msg_id risks copying the
+stale reply into a later caller's buffer and completing the wrong
+request. On PCI, the resulting -ETIMEDOUT triggers service-work recovery
+via mana_gf_stats_work_handler(); the absence of .schedule_serv_work on
+CDX is pre-existing bus behavior outside the scope of this series.
+
+> This isn't a bug, but the quarantine looks like a fix for an existing
+> problem, and the message only describes it as a mechanism.
+
+We are keeping slot quarantine integrated with the concurrent HWC
+request model in net-next rather than splitting it into a separate net
+patch, since the per-slot reference counting, waiter handoff, and
+channel-stop draining in Patches 2 and 3 are designed together.
+
+> This is a pre-existing issue, but the newly exported helper keeps the
+> old semantics. It reports hwc->max_req_msg_size, which sizes the RQ
+> buffers, as the request limit.
+
+As noted, at Patch 3 both bootstrap limits are 0x1000 so the two values
+agree, and Patch 4 updates mana_hwc_get_max_req_size() to return
+mana_hwc_tx_msg_limit(hwc) together with the rest of the PF-reported
+limit enforcement. Keeping the limit-semantics change in Patch 4 keeps
+Patch 3 focused on concurrency and lifetime serialization.
 
 Regards,
 Wei
+
+pw-bot: cr
