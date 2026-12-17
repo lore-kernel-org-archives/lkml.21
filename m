@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797528989;
-	b=mUcCT5dkcb383GObtBtJv4gAmQsDN9yxgA2tIezeHXhRpjLY66KMnEvZBIm6UK5H8BXL
-	 WlEOh+OUhyQuA9zoYVYcTKxN8/lIa5+JLVLz1rZBoFBITViAiiMjG0RmEb4dWevo1Rwoh
-	 bGrZ4eeehWnQ7VK+UxCE/l88lINlrqjUdHKj0ht+JB+fPo7XNnm9LT9tdPqJnvKgiSTpW
-	 U0cTMzEj5bamemfxKa0byUwpFcsjhPiXx9LhfOFYrJT2TMA3V3+U3626S2TvmMQQ+D/MN
-	 y96Kb5WtYQQuWqxMctBUHUwKMbcpvxzF4ae20TifRp7n53QDYt5kmnwX3kBJH1wivlA==
+	t=1797528994;
+	b=0Bcz5I6XAim5c7dMuvUAlT5i0hZAp/NH/HNGBWJYHVeHDXPFNSiBr8+kFEBgzLUhmKql
+	 ZtolUBTgvln8hUguEMazOWv2/vQiOgnjFgvMoKiFBX3PALCi0YKRLLV1uFf/0C8x+Kd+M
+	 TnaLMZrfNkNgvgUbxueotJGDiOpFKHPaxO7zNfQG5gGp4Q/odk8mRtqTD9GejovhoXdwj
+	 w8tk+FnIR87CL9+LOeqOHt4AyDssi9hNSkLhH/GQ4iW2NyawxxnVOTgLMmUZTEIQVe80T
+	 xamyg7oWYKaxJTaCRQYPeH3/Y604gUR+bSdvvw8/p4To483PkntbOF5rsM2sotMuw6w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528989;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
-	b=wVBpXoCRbfrlG2cOBbcdY9pM89lcxi12AQGHCRuJmzyN3bmxbdjc9NX3t4FMYHUMD6Cm
-	 jEdBjUAnIKUQEE4psfGod0KfTso9sahBbdBdPK6iXWAUvvZ3nIuH9wyYQLFgg9Knp5wZe
-	 zJIe9JPKT1Qxtg+zgJCz90etcP5mlysqe7novdjVd1WWpNEq+JWsiga99Iy6dPcYOipbW
-	 jN6sXD9LJo+QhsRMMC8qtJw6F8cBXWr8QNByC0mmUMncIORMAyIxIzcVGWFtwXk+mVVBu
-	 OycZ9Uv2n2+Jv8pLSdlzuitUyH9MYT9UOrlgRpyEXNcPsmCiwJUXq62Otxulot3kE3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528994;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=1Z3SA60V2lHJn2ZwoMhPAGUyYIsC8ZmKBetdhKf3sA8=;
+	b=35hYDpsXRXy5C8Ez4RIN2pSv+bsdnO/ATWcxFzQOVgH1KVuw2rW0PlKb/QgFsRr5QOIz
+	 sSHfqehA9sRHlV3lXP2QWE/pkSIWXyAIfYhNYtZwVtrmIedMUtmpZZBwraw5DtxxYPKEV
+	 6ocjjcC/8bbIOXTQWL8OdyZ+jVsUxp0fUFiJfVZo1ir47KlJ020v5yueePfkTUgddb7X8
+	 +bDGh4uDd94yJFuIHpD0br3t99vA7/uERNg8vVpVHdE7eeQX8i8tEfvGsJdn32GzYKUlI
+	 8fvDxIz9BwoiMMKPHwKpxHFMsmaK+Hz6UwPSwfR/V8iAX6PwKjDUO8tt02QMW6t6/RQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EG18vGVN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=bq32nQC1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376BE606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:36:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 376BE606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F695606A31D;
+	Thu, 17 Dec 2026 17:36:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F695606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EG18vGVN
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-71dfdc6c0a2so667935eaf.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:36:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797528988; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Y2WiXtRpuMaaYbKGrRf44FCrDfwu/8t1SzGRjON4p9Bh9WeevzI9q+AzHGkH1XxvuK
-         wE28e/Teyc4/DowOm87b0SiwGLZnbe0Mfi4SBjcgPvyDRibKeXCFEGbk5TIwDzcPyF/V
-         8+svGWbRfQ7JDJHKfkFabJk0sdVGrFoONjM/H3JkJjkHN3/GrX/OTAWMVW/ztXU6m7HP
-         6zVNkF7Jhyd8b04+R07yGOg83jjV0ZaKdPOI87wgCwJmJxBQEcpbBadSyR6Zp4ydFdc6
-         4iSHiqpoMjP/VVuZP0ew1eQuBjiWrI8evVgxJsPyGY6LQhhNY3Zn74OyXfVsulC3uvqI
-         z29w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
-        fh=yaCkhGxX4r7ghlhBPZsTyM4495uCHgWpZJBFxOP5P8U=;
-        b=bJyBux/5WhZu12Jamnvg5q0JDntyaIxvMRR41RTMOobVs1Sm1Vz9fov0pQA13lST0I
-         6+imUbtqBq9H6RaOShJaavaFpUHZx7uJODFBuIbBOpn+mFgj2thvz0PbwMMqF5gzmXCs
-         f1z960nH8b8dVmgKsvzWcvu8lEN0FsoPopQN7cr5dxQzZto9czzbdvbV4+QlwBmtoNd4
-         blefKDymUpT28cVhWP8Pfj8eIb0HFvZbYBQgy3KSlZsULE/u1FntUPTV/dwaydtbSAdg
-         /Fv5b4UM0okpRYPu6aCoaXjrefVWo3gTVesZ+y/m7hfxDUdfgwVVtsqxzZ3z0ego9kFN
-         Yzqw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797528988; x=1798133788; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
-        b=EG18vGVNTUSf3Bt4GCG9QCs/cC95YeFiFPcKLS+p+Wqg5T8BgeZLEqNa1c/a1kDk4g
-         bBIBkRz2F+O1RGd6PKO6w+rXkmFIDbWxLZH8X1pyWv9oqHGZgbu4+qehF9Sh0rWPI9Mh
-         caK63eWdkiVhyJJCw7eyCWOPyRKxPZvq0bj+9yhCEJcC7rVz28Dkk/Q95vdR+1VT5BUH
-         vfQQuj34fjSdD6XB2o7uotKeKUS1wu+ipguj1zh0dc/fxcOVXXz0+4Y3mxFUu8RKddOS
-         yBefX5EJ7f7z+rhvFInn+6TsyeqWYcqjP49Fnhz4kVPZYGHEdZ5KZWQqc7Y76x3SYspQ
-         /QXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528988; x=1798133788;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
-        b=0Wu9BH3CWkH0r50/cqiS9qgMawLuJGlncI+W9CnZK7aux14rpkqz/N9j3iXrrM0Zls
-         mAV+8v5FiODAPjJSn2thf8jD3vG4NkPziZHVipuJ3t+7OHJjkl+QbpFTJo1f+DgDRfPy
-         hLCoVaqmU0CB/qUSfgYU8/Qu3l1pj7cTyz+pSrJjjRSB+ATMdd7sDLUEiYGJ2aimHXLN
-         ikF4PYR9//GaloL/ry3ij4UTW2Q0mf9TVHH6gHZW08eoJU8ExsCikDF3SLkz38eEI4E4
-         +6F4kTB83/XFYfxbh4XPzUBVq59l2JQbutsmxz78cdUbpQQ53ZW32Vyl09BFlVgW4Ss+
-         Phrw==
-X-Forwarded-Encrypted: i=1; AL+hErH0PTclPpr+pRwu2kurBeD323Sj5FMNE8VLl4vuSlpsK1YzucvLzywyG1WrY68wWcobBH5XTrSYL/FbsJI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFW2nvKouyUHgI3ilw2RQJh5TXZ+s75+M7+remSQMTeWAMc32Ny
-	21mf0SAWL71jVYLtjoLn+gRbHUznxRc0g8wFgTp8GU907kbOy2MvlYFJN2lSmEp3/79BdEx4se6
-	J8Yuw2rK4TYwK0r/MoZLGmhi1X64dtPs=
-X-Gm-Gg: AZFdTZec3mCKUBgT/oAbccmjgW3XBs7w3BHXOz8qFB6aWDE4fNaDUQOI+5VO4MZiD+4
-	VPz2XDVrPF7zl88u7eKJ/uA9g35FCgiLuD5SBRTXjguRX45ZweNFH7hDcDMhOYoDU6FnZ88G2N9
-	OniCgCvDVOv9MfItPnglYcqW1kyBCKRDeS1jKEV6dZL4hfdKDdywfTnC52YnM87h1nVkNMU/cNt
-	hZdHj5utsrZ2jduZrzxAYRRrpGyQgoHMLeb/0NVXfB/EhkXGfyOcrI2Sm4Ylo6YRSt9ZIr+XsHn
-	h9NV2sJmOrSFnc/gCpgQ+fvkRcXTROR8Sy0lJdAdmRtf0nuRITWgD1wbQoEnbJqtha/0GKH0uHy
-	8kLOnRIJL/RLSEg1FNTur0hN2q5zE/M5+SQbQkVumuYxnfSJQXved8zeM236Dty9c/BOQxEnIoL
-	wS3rGrBbXbQvh9GZE7y52Z0G++Fy2qX80lc0S3y/sTMZK0c9U/YuOIX6IqPSETC1oKFSHy4D+Nb
-	DWVeNnyKWPuF/5dGn0vJLuteb/W8Yge6jTd/MOf8KXmWx6239M9cLIwuJqljuNNaQuxKjc95QpL
-	CQ==
-X-Received: by 2002:a05:6820:2913:b0:71a:ee76:d7cf with SMTP id
- 006d021491bc7-725d55312cemr1703844eaf.20.1797528988054; Thu, 17 Dec 2026
- 09:36:28 -0800 (PST)
-Received: from 1069041636629 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 09:36:27 -0800
-From: matti.paksula@gmail.com
-In-Reply-To: <ax_IN3a8rwffYnWP@black.igk.intel.com>
-References: <20261206100349.15-1-matti.paksula@gmail.com> <ax_IN3a8rwffYnWP@black.igk.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=bq32nQC1
+ARC-Seal: i=1; a=rsa-sha256; t=1797528983; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=XTQzq7hhFjGdz8Fl5i94pFYSsM5Cevdj/IC5DRCxhUSSpEQwityzTfeGVb/Nj3EfCAV8n6pFViVqti+qe6/4ApfQ2SRm6WcyUvceTDN/dwOkY6vme9i7QlEvbfxO8WF2+g/7IvPG5w+7GFiU7QzqcCdpoH7r70uCu0fDZmPIRes=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797528983; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=1Z3SA60V2lHJn2ZwoMhPAGUyYIsC8ZmKBetdhKf3sA8=; 
+	b=NFnkJMO7p1DLv5yJn/bMm1bHbUGG/q8KjmeLhzaKPWK7tNj4fKPIHBmibLkKN+dfRy3mKXNZH0SFX3vU1omL2eC3sKGAxROFa+A7QMBY6iDhN7Zn6VfgB5rquV4tSBU3IrIg4ujmmYnmyosr/SOBXZLyMEGp2+kRluG7j7dUSEk=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=bq32nQC1EDVsI+hJwYkhAeybakqMzcx6WPSx3gpfzCxom2rh0P579fWLI3/Su+4ovtqWRER+hLkQ4UhJYdSHoolJ6BpGIm5QS1xhnmzvL85fafhFlzDHKOVnl5zY74BcDSv66TW5hkhDoqmv1t0Sl8h7RMMGFNAmvsanSC+VwE/2AusAcR8SJ4LVmA0xWPDC1UunRh1z3Hen9ephUKW3adl4sGz5zU+NgDGB2nADrUTsD5veTFpGw0S1XBRtKnWwOw0fyxfwarTRQLNeitpu7J/mpFWos0pCsN6NG06Mj6kA0z8nbtkahctkSShhhCic9TNW3PPd9T+fdijm8xfMQA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=1Z3SA60V2lHJn2ZwoMhPAGUyYIsC8ZmKBetdhKf3sA8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797528980543289.57349191808066;
+	Thu, 17 Dec 2026 09:36:20 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Subject: [PATCH v3 0/6] platform/x86: ideapad-laptop: Report battery
+ temperature and manufacture date
+Date: Fri, 18 Dec 2026 01:35:32 +0800
+Message-Id: <20261218-ideapad-battery-temp-v3-0-b6f5feef30da@rong.moe>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,88 +61,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:36:27 -0800
-X-Gm-Features: Aa3M54o4H1nK78jJKyDOEhDAMxJIQvhXww8mKw6fqVw2IftSfFUPO-QTXUf8g7E
-Message-ID: <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com>
-Subject: [PATCH v2] usb: typec: ucsi: Limit ucsi_run_command() return value to
- buffer size
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WQQQ6CMBBFr0JmbQkt1oIr7mFcDGWQGqHYVqIh3
+ N2iLlzo8iV/3p+ZGTw5Qx72yQyOJuONHSLkmwR0h8OJmGkiQ9k2NZayiEg4YsNqDIHcgwXqR5a
+ hFFtSErXmEEdHR625v7SH45v9rT6TDqtrTXTGB+ser96JrzkQmdhxwfPfFRNnGcN2J8qGk8xqr
+ EZngx16NJdU2x7Wnkl8m9Qfk4gmrXJVYNHmUm0rZ4dT2luC4/Je1tH1Fl8RPhcsyxMpcXzOKAE
+ AAA==
+X-Change-ID: 9fdba958-ideapad-battery-temp-0a524e75acc1
+To: Ike Panhc <ikepanhc@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Sourajyoti Basak <wiz28@protonmail.com>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Rong Zhang <i@rong.moe>, stable@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.17-dev-106ec
+X-ZohoMailClient: External
 
-From: Matti Paksula <matti.paksula@gmail.com>
+The GSBI ACPI method on some IdeaPads reports battery details which the
+ACPI battery driver does not show. This series exposes the temperature
+and the manufacture date through a power supply extension.
 
-On a ThinkPad X1 Carbon Gen 14, the PPM reports 24 bytes in response to
-UCSI_GET_PDOS even though ucsi_get_pdos() asks for four PDOs into a
-16-byte buffer. Because ->read_message_in() only reads size bytes,
-ucsi_run_command() ends up returning a length larger than the data
-actually read into the caller's buffer.
+The leading patches build the battery power supply extension per battery
+from pre-defined feature descriptors and merge property lists only for
+supported features.
 
-ucsi_get_pdos() then counts six PDOs from the first request. If the
-second request returns two more, con->num_pdos becomes 8 on the 7-entry
-con->src_pdos array and the power supply driver reads past the end:
+With them, call GSBI with the battery number parsed from the ACPI
+battery object name "BATx" to probe and expose temperature and
+manufacture date per battery.
 
-  UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:122:23
-  index 7 is out of range for type 'u32 [7]'
-
-ucsi_register_altmodes() trusts the return value the same way over its
-2-entry alt array.
-
-Limit the length returned by ucsi_run_command() to size when a buffer
-was passed, and log a debug message when the CCI length is larger. Use
-dev_dbg() rather than a warning because a longer reply is not always a
-firmware bug: UCSI_GET_ERROR_STATUS returns 16 bytes while
-ucsi_read_error() intentionally reads only the first 2.
-
-Fixes: 1f4642b72be7 ("usb: typec: ucsi: Retrieve all the PDOs instead
-of just the first 4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
+Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
+Signed-off-by: Rong Zhang <i@rong.moe>
 ---
+Changes in v3:
+- Fix trailing backslash on the last line of IDEAPAD_BAT_EXT_PROPS()
+  (thanks Sashiko)
+- Adopt DECLARE_FLEX_ARRAY() to fix build failures (thanks Sashiko,
+  kernel test robot)
+- Link to v2: https://patch.msgid.link/20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe
+
 Changes in v2:
-Use dev_dbg() in ucsi_run_command() when a reply is larger than the
-buffer (since UCSI_GET_ERROR_STATUS legitimately returns 16 bytes into a
-2-byte buffer), drop the unrelated psy.c check, name ucsi_run_command()
-in the subject, and rewrite the commit message more plainly without the
-incorrect EPR > 7 claim.
+- Take over the patch.
+- Add new patches to build per-battery power supply extensions
+  dynamically from feature descriptors and track registered extensions
+  per battery.
+- Parse battery indexes and pass them to GSBI.
+- Probe GSBI per battery, instead of only extending BAT0.
+- Reject zero GSBI words as stubbed.
+- Probe and expose GSBI temperature and manufacture date independently.
+- Validate dates with rtc_valid_tm() instead of open-coded checks.
+- Reject years before 2016.
+- Link to v1: https://patch.msgid.link/20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com
 
- drivers/usb/typec/ucsi/ucsi.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+---
+Rong Zhang (4):
+      platform/x86: ideapad-laptop: Register battery hook after checking features
+      platform/x86: ideapad-laptop: Initialize ACPI method arguments during declaration
+      platform/x86: ideapad-laptop: Use switch statements for battery extension properties
+      platform/x86: ideapad-laptop: Allow choosing battery extension properties
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index 9e453d216..430348caf 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -130,6 +130,7 @@ static int ucsi_run_command(struct ucsi *ucsi, u64
-command, u32 *cci,
- 			    void *data, size_t size, void *msg_out,
- 			    size_t msg_out_size, bool conn_ack)
- {
-+	size_t len;
- 	int ret, err;
+Sourajyoti Basak (2):
+      platform/x86: ideapad-laptop: Report battery temperature
+      platform/x86: ideapad-laptop: Report battery manufacture date
 
- 	*cci = 0;
-@@ -163,7 +164,18 @@ static int ucsi_run_command(struct ucsi *ucsi,
-u64 command, u32 *cci,
- 	if (ret)
- 		return ret;
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 393 ++++++++++++++++++++++-----
+ 1 file changed, 331 insertions(+), 62 deletions(-)
+---
+base-commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
+change-id: 9fdba958-ideapad-battery-temp-0a524e75acc1
 
--	return err ?: UCSI_CCI_LENGTH(*cci);
-+	if (err)
-+		return err;
-+
-+	len = UCSI_CCI_LENGTH(*cci);
-+	if (data && len > size) {
-+		dev_dbg(ucsi->dev,
-+			"Command 0x%02x returned %zu bytes, using %zu\n",
-+			(unsigned int)UCSI_COMMAND(command), len, size);
-+		return size;
-+	}
-+
-+	return len;
- }
+Thanks,
+Rong
 
- static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
--- 
-2.56.1
