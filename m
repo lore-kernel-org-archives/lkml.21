@@ -1,75 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504101;
-	b=pyDmSmgK5Dp9HDVJiiJDW8m/3YwJIuAE9001DJTDFJBGVLOb/QaZ46SXP69KQcWvwTUE
-	 16dw/L2lmhYM1n/uMICsP9QA2fIGT0nMEUDe7WGLLkFTjYEdY2IDegdAxvVncBgenL0JR
-	 Q5ZmcwRCAya///ebmowpUhqcwitb7RMcDnGDqw8vt5C/HWSPeSzIXKrbNum7KYdrN1YKj
-	 fQxDD4fJmnwrhnSBUMI7b5MGo0jv25wQIjNqnlk5/hxvMFcRuLM55uL/RQ569dT+twAcO
-	 g8FTGtJPM8PgFSDESF1MT2/CCs2dol4WjzmLivNt7M0CzbQaJ8d8IAu/h81cj5YmUYw==
+	t=1797504214;
+	b=is/k7KtWKQ0OuHYk6lNUtjNGqs/O4Ls+CsL0+0fybNkbESx+flZEhdLp7djeyBxCNOlI
+	 IOL75i0v0Qh9zh+cF5ghr4CycI7+rWyRROYw0C1fFSLedwDm8CjpD/9Qa4Xi3Ggmeh8FK
+	 dwee5xFWtMSr/O/SYZhijro5XRSGp06VprCSTY1jwGK/bWq3/JlabtIVKshsVntXqzNXz
+	 J+S5c8hBCcrVwtfXncrgSyrb8whYh15GRnL50XkxEBc0hcIS7YEUWtjLezv1jbpQXKRjj
+	 ykHzwKXOL7RgHx8C+9M7RA/ltUFHCP6E80YEblXYIcMvVh/lilQIjXuJbb2yNkPcyxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504101;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=GuEKMA81x4UirGa++no2GEZk5rPCg+6rH7R+gWi/PS4=;
-	b=VxakypIMdo7DsC4W72AH/zGep58A+nSfps/0/gKJ0Mq0HhuTIptmVo4KJb8beb32p08H
-	 Um+gXk193YHnpUuIiP0TukpPIcOssQWwDvtM7J4dsBFmdLX0iIFDZcZsUH5R07KS3YNar
-	 8IkPf22g4cScFpg51Is58XhEc8CV+Ktow5g5kkUJrArCiP+JeaQiZ85r2uy2iJNU0p/F1
-	 wDmYx6Olgqd2zU2nzmL8PXPdqqFg81WsYpRC/IR9GUX812X9ZUlJ+Dt7N0c/kw/2Okn9h
-	 pwNQxIhIOH7a72lRejwgxUsjsN7mI7aIuffmycs22h0VTAXYUGfYutt/QbiBltvfRNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504214;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=OP8bjDzQ0NpBf2S5DilKvgjVTvhCPNeDZ/55Y9SaL4c=;
+	b=m5+K0YDV9ZGkuO6PE5xozpTz01aahZVfuyvjkxco3FA/YKm9ADlTZhk5HXTwdZCxmnVT
+	 A773THvRpDMO5PtAdDfWlBImz1nnN1+f8SvM4QpPl66HJFWbz8dokD8sA+ZRb+kxreckk
+	 HwisQSH6QpG3W/5KvpJV4pHMw93FyPTN1BmZpCTR9BYgVW4wKpUr+RfkQ7ndgayAViMjT
+	 l6TiXiQVqmlqmB3BYXn8UY1jDctz0lkQUWYbpQhvAi4ibOEUFHBrXBWn2ErKTmrM+JPTP
+	 bWQOLfm3doqnwZyhvEwGdrAE1kp5wZ+QlzST+6TwtbsflCOD543zE2sVnDdsxJRhNFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DlrY9SRM;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="I5fC/MiD";
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF66606A31D;
-	Thu, 17 Dec 2026 10:41:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCF66606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9623606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:43:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9623606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DlrY9SRM
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id AC8394E41A00;
-	Thu, 17 Dec 2026 10:41:38 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7ADE7604ED;
-	Thu, 17 Dec 2026 10:41:38 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1C7EB103C1F6E;
-	Thu, 17 Dec 2026 11:41:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797504097; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=GuEKMA81x4UirGa++no2GEZk5rPCg+6rH7R+gWi/PS4=;
-	b=DlrY9SRMGsrtDBoQ2gdgQGwV3ne+ra36LegVtl5T4xHUy9ix0BNmu0l2oDRbp+2UgumLVd
-	JF+LUrIsbIecPNr9YxtMJwqvpj96mEPWblMWO4K4YqlYq8FsWewqtfKi4t1jyHg9i3hgCH
-	kIh0qkfOcTmAVGqKROIRaOa7NFVXMBqllVxSh6dEsAzGmGrZE4MkwzDD1GrtoFqMiwzlLd
-	6SRcbWogyu3jxctgQNqvHuwsEuRmtuqnatI6HE2znDoVDJh4mG+9WcWv2Cz4VmdTA7btc7
-	arWEl8H1S3F/4FENxBz4sTJVx6bwe945mUDtVvoBNmQWPV9rpgIGYtGLx6cFog==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Jacky Huang <ychuang570808@gmail.com>,  Shan-Chun Hung
- <schung@nuvoton.com>,  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-  Steam Lin <stlin2@winbond.com>,  linux-spi@vger.kernel.org,
-  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/3] spi: ma35d1-qspi: reschedule during long PIO transfers
-In-Reply-To: <c352e98d-18d6-4fc2-aa06-76a31407d9f4@sirena.org.uk> (Mark
-	Brown's message of "Wed, 16 Dec 2026 12:00:55 +0000")
-References: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com>
-	<20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-2-e5066ad2efe3@bootlin.com>
-	<179692142444.176092.15328537165369399840.b4-review@b4>
-	<e04176cd-7539-4cf6-b4a3-081c37304c80@nuvoton.com>
-	<8e654b1f-061d-413a-8c75-267687cbda63@sirena.org.uk>
-	<874icdebg9.fsf@bootlin.com>
-	<c352e98d-18d6-4fc2-aa06-76a31407d9f4@sirena.org.uk>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 11:41:34 +0100
-Message-ID: <87jyl8fau9.fsf@bootlin.com>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=I5fC/MiD
+Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 905AD269;
+	Thu, 17 Dec 2026 11:40:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797504041;
+	bh=tbUyGRGvOZiXToVWg/r20zOafkw9H8r1RqBtasdMc2k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=I5fC/MiDVtJzduAvcwGpkJj5rJ3QNhDB+0vDANl6NVlh4zYUv2uM7hvtXUYdtA6EQ
+	 Bk0Fw/o38eZeMKYPpQr0X/Klv9s14uq1fIS7Ck5SzEuWsstYk6H3MhwvpijlFyZNGY
+	 uk/5UIhp3ALQlHxtGZTUUAIRMon8A4hMWyl7c1dk=
+Message-ID: <5bae156e-feda-4c7e-9e6c-7b2f672b438f@ideasonboard.com>
+Date: Thu, 17 Dec 2026 12:43:27 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,54 +54,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/bridge: lontium-lt8912b: Do not generate HFP
+To: max.oss.09@gmail.com, Max Krummenacher <max.krummenacher@toradex.com>,
+ Francesco Dolcini <francesco@dolcini.it>
+Cc: Adrien Grassein <adrien.grassein@gmail.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20250728150059.2642055-1-max.oss.09@gmail.com>
+Content-Language: en-US
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
+ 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
+In-Reply-To: <20250728150059.2642055-1-max.oss.09@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 16/12/2026 at 12:00:55 GMT, Mark Brown <broonie@kernel.org> wrote:
+Hi,
 
-> On Wed, Dec 16, 2026 at 12:01:26PM +0100, Miquel Raynal wrote:
->> On 11/12/2026 at 12:36:18 GMT, Mark Brown <broonie@kernel.org> wrote:
->> > On Fri, Dec 11, 2026 at 01:19:51PM +0800, Jacky Huang wrote:
->
->> >> For supported SPI-mem operations with native CS, spi_mem_exec_op()
->> >> calls the controller's ->exec_op() directly, bypassing that splitting.
->> >> With patch 1/3 applied, the driver passes the entire data phase to
->> >> nuvoton_qspi_txrx(),
->> >> so a data phase larger than 4 KiB can reach i =3D=3D 4096 and call
->> >> cond_resched().
->
->> >> Since that's the path this patch is meant to cover, I think the code =
-can
->> >> stay as is.
->
->> > You just need to pick a slightly different number (say subtract 1) her=
-e.
->
->> Are you sure about that? I tend to agree with Jacky. Regular SPI
->> transfers are not concerned by this, it is mostly to allow scheduling on
->> big spi-mem transfers (several pages, up to a block). In this path,
->> spi_split_transfers_maxsize() is not called. The only size limitation
->> that was enforced (through spi_mem_adjust_op_size()) has been dropped in
->> patch 1/3.
->
-> This is also called from _transfer_one() which will have an issue if you
-> get something like a firmware download going through the device.  It's
-> not going to be the common case, it's far more likely that a flash would
-> see large transfers, but for how simple the change would be it seems
-> reasonable.
+On 28/07/2025 18:00, max.oss.09@gmail.com wrote:
+> From: Max Krummenacher <max.krummenacher@toradex.com>
+> 
+> The datasheet of lontium-lt8912b doesn't require blanking during
+> the HFP period. Thus use LP during HFP.
+> 
+> Tested with a samsung-dsim (i.MX8 MM) and a tc358768 DPI to DSI bridge
+> as the DSI host.
 
-Ah yes, I now see what you mean!
+I'm a bit curious about this change. I started looking at this, as it 
+broke output with Renesas' DSI (rcar-dsi).
 
-Reducing by one the threshold in this helper does not work well, because
-it would lead to a double cond_resched() at the end of every spi-mem
-transfer, but I do agree that we could have one at the end of
-_transfer_one() directly (the existing one in the txrx helper would be
-kept, but never reached as you pointed out). With this approach, a big
-firmware transfer would also see those cond_resched(). A single 4kiB
-spi_transfer as well, but that is slightly less impacting, more
-readable, and anyway unavoidable. So I will go for this little change
-indeed.
+Studying the issue with a DSI analyzer showed me one issue with 
+rcar-dsi: it didn't support MIPI_DSI_MODE_NO_EOT_PACKET, and always sent 
+EoTp. lt8912b doesn't like EoTps, but looks like it didn't bother it 
+when the EoTps are only in the vertical blanking. But when HFP was 
+changed to LP blanking, we get EoTps after every line, and that wasn't 
+ok with lt8912b.
 
-Thanks,
-Miqu=C3=A8l
+Adding EoTp support to rcar-dsi helped there. However, I still see blank 
+screens with certain modes, and I can't see what's wrong with the DSI 
+transmission. So a few questions:
+
+Where does the lt8912b datasheet say it supports LP-11 for horizontal 
+blanking?
+
+tc358768 driver doesn't support MIPI_DSI_MODE_VIDEO_NO_HFP, so what is 
+the value of testing with tc358768?
+
+What video modes did you test? The EoTp fix on rcar helped with many 
+modes, but I still see multiple modes failing, which get fixed if I 
+change HFP blanking to blanking packet: 1680x1050@59.88, 
+1280x1024@75.02, 1280x1024@60.02.
+
+A quick look at samsung-dsim hints that it doesn't deal with the case 
+where HFP size is too small for LP-11 blanking. Did you try with short 
+HFPs to validate the functionality?
+
+And last, why was this change made? I feel using LP-11 blanking in 
+horizontal blanking is a bit tricky with DSI. It requires quite exact 
+timing calculations, involving analog HS-LP-HS times that are not at all 
+obvious on most platforms. Does it really help with saving power? How much?
+
+  Tomi
+
+> Signed-off-by: Max Krummenacher <max.krummenacher@toradex.com>
+> 
+> ---
+> 
+>   drivers/gpu/drm/bridge/lontium-lt8912b.c | 1 +
+>   1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/gpu/drm/bridge/lontium-lt8912b.c b/drivers/gpu/drm/bridge/lontium-lt8912b.c
+> index 3e49d855b364..760d89493276 100644
+> --- a/drivers/gpu/drm/bridge/lontium-lt8912b.c
+> +++ b/drivers/gpu/drm/bridge/lontium-lt8912b.c
+> @@ -494,6 +494,7 @@ static int lt8912_attach_dsi(struct lt8912 *lt)
+>   
+>   	dsi->mode_flags = MIPI_DSI_MODE_VIDEO |
+>   			  MIPI_DSI_MODE_LPM |
+> +			  MIPI_DSI_MODE_VIDEO_NO_HFP |
+>   			  MIPI_DSI_MODE_NO_EOT_PACKET;
+>   
+>   	ret = devm_mipi_dsi_attach(dev, dsi);
+
