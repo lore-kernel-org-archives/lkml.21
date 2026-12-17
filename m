@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494859;
-	b=Hh8STJFeGbEZHf7N3pe6TuBLMtjgwwms7OxslhFk/AOkfkdaXEnwwHH4T+sKWPsuk0nJ
-	 uhSWz/odZ+p6QGrNcebMf6sM1mnlxxWEe8Hncv7fHh1zAvM1NwJz/0NN+GjGtEW4ihiyT
-	 UAn0cu+wvZuRqxEMhxkY/lESwN6UtdodDZA0duGsLcv9mL4FXTHIBok4shOtE0QKzOkxl
-	 oXHAQn7auEd7C3ZaTBJsDu/fEHUjzV3R9enhzn4b4510I2r6s62IW/K75v2gr4eizqZi1
-	 b2EIhymP95QQDIqQnQUCB5EeZnYYv6J8LRTzINZHPgroBJAF7JJIZyWkKFlAiUgsdUw==
+	t=1797494880;
+	b=pmPp9/I2clqfuLCwDwVkR8666RX871l5Xv84GR3vtDuX5iDnmWFU3jBSZ2MlFY+Mq9TQ
+	 1AeKP9LaSeX23WpOBjsbkoNPvE+9UKT4aDIWzAj9hTEKl/iIdmDOd+dQC/wml2VIJ/n8H
+	 YOirXpEaG1ILXP+I7LJSZpud6aYTLiE7ZZpbk5+adXICyWqxPfO4ZXL1vyy4f1g5nqf8d
+	 yLxhXIep89Um/ZkX+bHM1S/ERoiGH2y1ippoNSxH5uWv+2/qFqmPFs8pqZe4KZFx4GHYt
+	 ImNWH9eyQ91g17CMYQeQmMN5N6KQ8OUoSuLvVgh7amt+BcMZ/YpyOkC+ChtmV9XRudw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494859;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=IPzRVMcFZHRb5f9TE4YktGL7/2WieQ/1CMs3pvol/cM=;
-	b=pXtj4gKMaWkfrdMkZ5lXUKcwiW8Fuw89v9Ibt5SvPppaxzbT+CdxH69mU/KLqD1Cbd66
-	 8HqMFAOA4K0Ck0gLyox5oAMsyeE9t6B0f4WhUv0XjKriayiZwHpcx8lwwTiIZ3yBHszLJ
-	 H8h9JlH27v4o4A6DtvcevIcQ4BqfhO6vNUQDJTKMvrehlAHiRjJGoaVKfuhxzW5+COj7M
-	 wUdIs2VtAdEseOBx49fvJ6sGGvChrqyONKnB5jSpBH36tDkJ0BJfthRYPMdbDRQ4BelAI
-	 gdQ+/f9Tr+EMygQn+Imw6H/egfjmDLrZMaOpcBdxWGXXFKR78KAz9yJS62DrbEcI8fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494880;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=jbDMv5q51skAITLA/svoNHkC0vFIK7FbevWAC388pKk=;
+	b=HsNNBm3C2VxWSXwdM6eYb0McGozj2y+qKvSxRUBFG4wW3MeiMurueLJlrRXV+2E0lphK
+	 kH1szIZq3ceBr25Ps4JHjFfxMX+aVsOhlXGMUh1HrwjaUM5MPHzJp662JiHZPaLM+nQPZ
+	 FfE0+FpAfwYmKMPxpWbNldNK0wWXonGHR5BqVX5RKAwhbftyjLIO/idIEI+5oBcwH/X2V
+	 9SNREQLna1UNLnytXtPxOMEBEc4j6PU4a3MGeHyuw6AYQI/2DW0G/39PlD/PI36W+kVCA
+	 2NJ7TkHygs8ReQJlcKo7fQUxhi/ecHwR/nvmyb/PCuy60ndMZmPkY7JXoUtnvy5YuaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ttuM6a71;
-	arc=none smtp.remote-ip=115.124.28.195
-Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Q5NFrrVH;
+	arc=none smtp.remote-ip=202.12.124.139
+Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1963606A336;
-	Thu, 17 Dec 2026 08:07:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1963606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F47606A32D;
+	Thu, 17 Dec 2026 08:07:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F47606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ttuM6a71
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797494850; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=IPzRVMcFZHRb5f9TE4YktGL7/2WieQ/1CMs3pvol/cM=;
-	b=ttuM6a71gimAYXqvA170DFYg4HQdq1tG7+1xuFMj9cLZkXrulveXi99fmguoBavbldcA8aINB4fZBfyuf3ivabN/RqRCDT9vrL83YIOlGM4vrho4TYtr8ugiNxVgKQvQJk1jDi2XfxpFdcVAIf0tuuXjMgDER6Su3Kasx3O5L5Y=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1164108|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0137383-0.000366727-0.985895;FP=11454567356773238390|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kPvswXx_1797494849;
-Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kPvswXx_1797494849 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 16:07:29 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: slicoss: reject transmit completions that name
- an invalid buffer
-Date: Thu, 17 Dec 2026 16:07:29 +0800
-Message-ID: <179749484909.2814839.6603652329288149469@xiaopeng.com>
-In-Reply-To: <179749242947.3303.3491775114715261469@kernel.org>
-References: <20261217072118.2322030-1-guozh23@xiaopeng.com>
- <179749242947.3303.3491775114715261469@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Q5NFrrVH
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 8D2591300175;
+	Thu, 17 Dec 2026 03:07:57 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 03:07:58 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797494876; x=
+	1797498476; bh=jbDMv5q51skAITLA/svoNHkC0vFIK7FbevWAC388pKk=; b=Q
+	5NFrrVHDJk3Bp7UexMOCqICrGkVD9jEKihDMTXxL7si6V87t2dPBNUzTptR7RWbx
+	1HJ1S6pArJHLhgWMMCAXz586r/rh98GhmTfbTHtAK8uH4WkoDb1yo+W+BZNpXdfB
+	FOxtGRmqaTiCPLjiWu3d2MrcXkZwC29cFBdpvR1Usi0om5duS1wEhEZ6dZlMBdPP
+	YyXlzyW+7EQUrGcNnsTE7lIBPXjdNfEtcxap3FdcILxghcTwxzwtsq14q9W5EghB
+	oODIzBYgViwfFprWmb/i74y6KrTPVrgvJRIHMmCcokZQGkDhAw9nmAwxhkt4YB3l
+	sg8akjjYCAnyXCYoEzOGw==
+X-ME-Sender: <xms:WJgja8Rium6a242ZfqOdKN8ItzOWL_PQovMJAwUQQC0W5Terp4lLHQ>
+    <xme:WJgja0n5VnpWhVrs_6q0Uq58C8dH4ivRsXvsIAO8d_a_VeApRFnm_KAHNeMF350eP
+    GOY-XrHibLdfpuOwhjdZbigcPgcE4rgPsIVyqnp6GbgzELq2g5BTuX6-Q>
+X-ME-Proxy-Cause: dmFkZTEtHoN89rC4Qx1iwy5B6CxawYPmzhBP7iQJaylyk5y6q8t2sK4DifJg0im3fni17P
+    1UZms8cUrgM3HevaYYaCKbJiF0OESjaLuLUlHL+nF/7u0dvgNOMeKKnE6DCtx/JAzdIxrt
+    ArNYlmniFzgZwLV1o8ceLuHENftm8rEuGwQdWEz7+AIFxWutiNbmt2Da7leM1kB7EBglx7
+    HGioqQM3VK2Ab5c0ArPJ6TYA0/72In4/gG8Ce1EG5Bw5FrdvHiNSpCSpRwlaP45Abd8CTh
+    Hg2q4nqHXSRdJHmeyNM6bAZXj8VJrf8OyBqbMKYZtn94O1DSCSoi1Q09fNyp+RdqPtfhM9
+    Zl0qCu19jBsys/BPGi9rU6URlxgsrQyLViAX9XGjDWxWj46Jh3XDA6DOwT0m3RO9jkpxmW
+    09BcWCjGr79MgmYjipu2NHDArjRMDvcNBRFt7gtk6KauoK2NH5veiXhgFcJL0UjFcN6jaj
+    6yAyZtjuAWLxQPwRNMmAm7fDeF6THloHSG9+daraSWYB9eaQ2tVi5Xx6yWP+4vVOFAlV9O
+    Oi+NWhie/vMD6iWSTdFT15LptTlQqsOQq+neiuX/d45api1J4aGxZj+lfC7srA2FRm650b
+    KaMVPC8HabS9MVsy6wJUmcF3QNM+L5gPF7EMzAy1tlHyP5x4Vo3J/vjYsHXA
+X-ME-Proxy: <xmx:Wpgja_BaDFZdSms0xaajtvAe8aZpiYraPQAXt_6T9D1IZXdmdU0MfQ>
+    <xmx:Wpgja4E46uQyBPPAj48OP9VZA8_Lq6Frd1FhOSeAVXD6KoS1YRnvwA>
+    <xmx:Wpgja-PJh2Kcp8B9EnmmoAMFL1Hlc54k2X6RR3CEQnwkQ-Pxi1dHsQ>
+    <xmx:Wpgjax6dA_iDggObmUwm1kzYOfqOIFozZ-gFr0WU1bV16QW_E8j6Hg>
+    <xmx:XJgja_DQ48Bo7tIlUHyI4Y-LwR11LSNaIMqwKFlgKZtre-8sGnv3RGH5>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 3C1D7F8009C; Thu, 17 Dec 2026 03:07:52 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,26 +83,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+X-ThreadId: AQsw_FCSXJDV
+Date: Thu, 17 Dec 2026 09:07:31 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: "Linux Next Mailing List" <linux-next@vger.kernel.org>,
+ "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>,
+ regressions@lists.linux.dev, "Arnd Bergmann" <arnd@arndb.de>,
+ "Thomas Huth" <thuth@redhat.com>, "Daniel Palmer" <daniel@0x0f.com>,
+ "Mark Brown" <broonie@kernel.org>
+Message-Id: <0209c9a1-30f9-4aa9-8527-748b5dfab110@app.fastmail.com>
+In-Reply-To: <0449b3f3-0195-4189-9a2e-06edd5c3457a@app.fastmail.com>
+References: <ayK0NugVhE9_u9Vt@sirena.org.uk> <ayLK_VgvwdSZITco@monoceros>
+ <0449b3f3-0195-4189-9a2e-06edd5c3457a@app.fastmail.com>
+Subject: Re: [REGRESSION] Re: linux-next: Tree for Dec 16
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi Uwe,
 
-Thanks for the reminder.  The two missing pieces of information:
+On Wed, Dec 16, 2026, at 20:26, Geert Uytterhoeven wrote:
+> On Wed, Dec 16, 2026, at 18:44, Uwe Kleine-K=C3=B6nig wrote:
+>> next-20261216 fails to build ARCH=3Dm68k allmodconfig. The culprit is
+   ^^^^^^^^^^^^^
+>>
+>> fafe6f4bfbb5 ("m68k: Add helpers to read and write the 68060's PCR")
+>>
+>> (from
+>> ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/geert/linux-m6=
+8k.git=20
+>> for-next
+>> )
+>>
+>> conflicting with
+>>
+>> 625b37748a14 ("treewide: Stop defining __ASSEMBLY__ for assembler fil=
+es")
+>>
+>> (from
+>> https://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic mast=
+er
+>> ). The first introduces a new section protected by `__ASSEMBLY__` and=
+ the
+>> second (together with it's parent) is changing `__ASSEMBLY__` to
+>> `__ASSEMBLER__`.
+>
+> Thanks for your report!
+>
+>> This can be fixed by using `__ASSEMBLER__` in the m68k tree without
+>> further coordination (as this is provided by the toolchain and doesn't
+>> rely on changes from Arnd's tree).
+>
+> I believe I have already fixed that yesterday?
 
- - How it was discovered: an internal static analysis scan of the kernel
-   tree flagged the missing bound on the completion index in
-   slic_next_compl_idx(), which was then confirmed by manual review
-   against torvalds master (db76e4b3b62c): the index comes straight from
-   the status descriptor written by the device and is used to index
-   txq->txbuffs[] in slic_xmit_complete().
+I double checked: commit fafe6f4bfbb5 is not present in next-20261216,
+but in earlier releases (up to next-20261215)>
+In next-20261216, it was replaced by commit 7a858fda92cad89a, which
+does use __ASSEMBLER__.
+M68k/allmodconfig builds fine for me in next-20261216.
 
- - Hardware: the change has not been tested on real hardware; no slicoss
-   adapter was available.  The out-of-bounds access was reproduced with
-   a userspace copy of slic_xmit_complete() built with AddressSanitizer:
-   a status descriptor with hnd = 0x101 makes the driver index
-   txbuffs[256], past the 256-entry array (heap-buffer-overflow, READ of
-   size 8).  The same copy with the bound check applied is clean.
+Gr{oetje,eeting}s,
 
-Thanks,
-Guo Zihao
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
+68k.org
+
+In personal conversations with technical people, I call myself a hacker.=
+ But
+when I'm talking to journalists I just say "programmer" or something lik=
+e that.
+                                                            -- Linus Tor=
+valds
