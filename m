@@ -1,88 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502105;
-	b=1mA1xUVM35jeK1t10AiIJjcxgjc/dN8Abf5BvLge4wouTCZBUGNOXR9ghZDBXVTVBMIx
-	 rpJ5qQPxXJoDPTcrmAfX/C2JgHQwVbmo5Ak+W+DXwgNnIRwWK2b1HTHsMvxuel9+ArNLb
-	 JmiLRKRrpLcTmpg135iKwhQ6dsEajb8lBoRjdtwJXKI2rjGckvtLMxzjqF8X//qPN2I32
-	 UTwSyufsXO5ynMDMQdqaX3KRDFNj4bPWb/nJnhUhSQu92nHMlem0MkqCxbgiWEStxHzUD
-	 EXtYWnFoVViXiEVVzi05g0w9IDRoAJW2WYaDmnxcZEG26CKFRv4JVFq7su7ncQ2yVCA==
+	t=1797502114;
+	b=NDjB3+KQBQ1Pr7KxLFooTFjqFByUHwj5gKB3J8hAev5SjQRP/0zeiElCExo3xvJ8DP/3
+	 rfdwmAFcR8oy0kaI910m9IrQq0ClJYhFRF+pIpMFlr8Ergbk4AiC9QN0e92wXthjkBtGZ
+	 gr2B/9uUwP94qvR+c7NlapDKY8+ScmuojGAcxVpzEPMfNOuyYsDe3tbUaQORvVKUmRbI0
+	 R6iZzxBJPJbRADF1EiYvaVlhr0ShTahQCRTdoojYsGxrdnQtUauESb4Xc1F2ULHKhVLKB
+	 pGOMVIPoTOJ85b4YOHJrKs4uJEeul+3kfVAQjpMvAUZ1oa5QH+G1XujvYfW2QRmtyXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502114;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=v+qU3Tf39H2UZ4wwQQcgFaaCZj6AUliaqMxlSEsg34I=;
-	b=0wvmNqRYLBbpRjRWKYPTqUVsQ+v+OET4dolWumr8TzPXpc3qEqA/2I8Qj0BRAia7va2A
-	 FyOODdxRXz7an/ocUxd0mg0nNO054Bz7tZzCcVU2HJHUPutkbZLm+vAP9f+Rwn4WDgRsh
-	 RWs0OT9EUFeShq94gpNPl1wD/Sy818yzvGHuxpyzDA41LZW2gHT7huY+Dlmr3yvzSIP9c
-	 0GITevixlfc0XRKbuTCLYDtaFVdqAjHcVLEGlcCq47oInE+rwydyOT/WDaLsGvL5uGeDk
-	 37afr0m7aOaCLia1X6LmUOhgJq2fKyiY1tF/czF/4BUB6s9s/f42XsoQ2kpyxNW5QnQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=x/vrWqklRL4CTArgF+trlLo1qJzC62ff5azSLutD/BA=;
+	b=Ee5D7N0rXkZq+uhgZRqXwMpd97/3WVQnJ60Rb2OjNMobFkPgHUJdOEe9lmudkK1a9J0S
+	 0sYmakQulynF2D7cL+7Uppu8kpa3v0c9rAOsgjcwnHkci+xNFiERp/TFdFOMCvdMp9eqH
+	 76VY115o4tw4PpBBQA3bRsZUMAs5+IMQg0ZCkGxgx00Dn7vs2n5pgBujQ4QhTwCy2e4zu
+	 Os7hCNDKgL1AX2oMw429TFsiA5mBq8bsJA2o+o5aKq/5HJoXWysSCwldF9BnuiD3ANwPB
+	 J8sKTLmQlpy+4xn0iptVvQsElfvvlwNkZeXSFWXOkWzcRAVkm/E0UkDShlhAbW1KJKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=OL16p01q;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ui48xVC9;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754EA606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:08:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 754EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF8D606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:08:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF8D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=OL16p01q
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f554371927so1397895ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:08:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ui48xVC9
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c52748f6330so84919466b.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:08:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1797502104; x=1798106904; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v+qU3Tf39H2UZ4wwQQcgFaaCZj6AUliaqMxlSEsg34I=;
-        b=OL16p01q0HfFdNze1SLJSaNXiOSBZvsfb4359Ea9YSTiBozgZavxiuFlqwcZbuO5nh
-         TBkSNGShdVtheU6H5rps4blY71zunaiS5/rxHqoHNMnVht4rCmFKceVIXEVZw7gycbXl
-         RVSkQvb8eG76oWMOhP6xoyKaE31nP5GL//lE0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502104; x=1798106904;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797502112; x=1798106912; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v+qU3Tf39H2UZ4wwQQcgFaaCZj6AUliaqMxlSEsg34I=;
-        b=sOvqSYCeD+9GO46ve3bLit1BZV8vaKPmAKVzeOlXtAC14viv62Y6OaJjAxPQRuLphG
-         ZTHe9lT9d3G2+3mOd17S4EXP6R2zhKE24QmnJa87UmAPbWnlqHvfsmv2ZzJIQT5UDvym
-         dzJTHtkW0Az4XCrPVJ+SYk+V4quHc4DY6w8DxlE/c1rKHzJlXy1BnFbxWOgWnfsg972U
-         M0JElhsPW1692I/Fxcy+d5ZxNmh1yMPE0xZ2nHCeNY+vY83nmhZyp+U9d/e7zoxltPoG
-         d22Tjr77YnvsD6+x2flmAK0wO21X3dRTx9ZPnVudBmNcVMetaAeCG5wfWGg5TulzPYx3
-         B/WA==
-X-Gm-Message-State: AB4q+uFHDr/rXghcz8cUF2v2G/G4mADUpX4D7kapqjy9QIyfxs1fo8HY
-	CWB6gQoTUtcjwtzXDHFqyiQTYKXOlBM32ImWCXrv8biYEDpT4imYNJ3GrS+MltGK4YGqeBLaTVz
-	d2Mevy8U=
-X-Gm-Gg: AZFdTZfAUhAxxM1F5wMs5E7FDx/LxT21WaXNZpdIefIoGyOQO4Hyhmbk20i2U92Xdrt
-	Ao8AgcPkFrO0WW7M5OUnwDAkIRfAvVjmqi+I88gKWwDfpBiZIqCkYzw8XbnwvoqFgUC88XiFFjW
-	f5lxeqcV6Op1JFWM/HgUwjypKBaFUbfDc1/B7qYWja1zMd8bz1h7TINmX1UBQj59cgsOtZ5BHuT
-	d67kEqP7REatLTD4/Ht4te4a7EKHCW+hUxXuMIf9lVBLJ35PiadWK8SQgmjbzD6AcBJF/aFbfB2
-	aL60zOOOCCklxBNXH07Cw0D+XIbUDuV4CiEdh679poVj8lvAjbL6ywfvaT/xTBp9PUmxx6aFmoq
-	7ivhxwb/0LeK2bKdAIzaxmY6MtYzowYl1BE4O3HrwPL1C7IOXWC6qFStrnmtqIrUPYXEeraIL/a
-	CCT9xpzNpMLT5S9ulkcl4qykM3lTe+cV7VjKquylvx7ls7YeACM7jYPxDFPYZOHsVJjGGdzMI/m
-	DOotDWXPP67IsmmuEHY9r0IWB9BykmLZ5bjJTy9vzJkSFyk4K5bWAwYQ4zaSRsIaCib4qW9zmly
-	FBxZQFoLq1xn/DEEMJz2gRHrDYFrYA2hqMLgMKpPdBi+M5wvU0aR1zhfC+fpuN5P56GccUsREdq
-	tZIXM9/X50gJOK8k=
-X-Received: by 2002:a17:90b:3911:b0:3b3:b8dc:5e0b with SMTP id 98e67ed59e1d1-3b95e47e418mr2139869a91.14.1797502103609;
-        Thu, 17 Dec 2026 02:08:23 -0800 (PST)
-Received: from shiro (p1780023-ipxg00e01sizuokaden.shizuoka.ocn.ne.jp. [153.207.120.23])
-        by smtp.googlemail.com with ESMTPSA id d2e1a72fcca58-8ef887666e9sm7815531b3a.22.2026.12.17.02.08.22
+        bh=x/vrWqklRL4CTArgF+trlLo1qJzC62ff5azSLutD/BA=;
+        b=Ui48xVC9qkFnXLHt6CMFvKvD5Ify94WsxWSrK49ZUpt18VIsMU+HTu+GosdHpeBIee
+         3TdbUdvA8L+0kIpFdLwJ6URm/mlWgArjIfXJO5Jw6XXHSZe5fIFIANYRAq1i30UdUaw+
+         K6KJHiGMlJBtsYaHakrlqpULWafLN0BawhG/wBDX2I2vqEOK21qz/Lhc6SIEEgoRTnLA
+         A77JNfYoqyc/ydSIjADvQoXM0plaGMdZBVRES9yYVKyI7GlpYy369zByIC/kF7pybOvb
+         zMLOFIcWonx/AUcNsgkIm8O3JSpt5G0GpBE+olaRd6iKmIzKYVy77a4yFyrcNg0JMByi
+         nGaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797502112; x=1798106912;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x/vrWqklRL4CTArgF+trlLo1qJzC62ff5azSLutD/BA=;
+        b=1MFC6emSHoB+59iw81vcH/X7FxDwZ9SRd5W5YB9NtrAROnp6t9t2Y9We0oiWXQ/hI6
+         4Ybc4WAh3Rsh+Woc24qC4pnPUsgTdzgVYnaMBm88953uJpjGsxlqZIf1iyPUfB3zTmKS
+         AYH8x3Z5AW06NfDWaiDOm6XH6ziqozR/wVlf63sARYWQbpVA/S1EA4y7Koq0jo9lRf0Y
+         bAv+tsm75s2qxAZ5aOBTRQxP0zv1bBy2lJK2+784ny7LA4dFLizqgyGIDuF/VqALujGY
+         WI3I0SdqMNYw3HzDf4ppWa8/t5HXTWi13PhvJ6Gws/nnFAtaZLqgBlNNvnhWsUdxdqOG
+         XtkA==
+X-Forwarded-Encrypted: i=1; AL+hErGePU45tvF4FaCFB5c89PAkNTAaC3KvYpNANJEdf6Nc8RAkS5QF0mjh1esfkXsYZw+I9PARwnlyXanTins=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFY7D4IvYZTgwh/FqNho6cmtvNAM9FE85dcYjxVVd7PolKoChOX
+	6va6cv2UYu3XQoijQPkuW+z5/LAWwP5/0FmQ/r3f76EI14nWQUj8KS0o
+X-Gm-Gg: AZFdTZehk99xSFytAVAqbJ5QfFFFHRWEUk4hSpybOAaxl9OPHne0pUYXTOQc6wtbIdB
+	t4ifj6Oyuwt3mCcitAqiiPJPHiEMJbrHfZTBDV2jeyfqWzxYfAbnUVLs0fsK6ErzsFJUwKdzXNz
+	eNCMreI7cpea5c+DG3SocAfUV65NAhoRva8b2WYmA0pDRIE5oX+eyIrhMPxpc4sfZdI0FD/jeVl
+	scha95LsYtv9KClXPSXNEB3dG5Q5K0AhR/pbYT7cr2x7zxvM+2rxZi/5p4dlfySBMULupzmQzSD
+	0STvCFg9vo2l4nqh2Pg6l3IGTznbO2siKQHYpz1V+BbSf5CWjmybIZ3ht+v/ZbZHuqfX1QSE3rl
+	a0+cYE43TY+SaFWKql5pCiNhRyvQOJrtRmvTYFu2jYeK7fgEljW9vyeiYTb3VAv/azipWKg9tJb
+	e61VdOW7msiC0a6ZxTnVUgUnWW00mrsBhO0skAPNMaNr+MypAS3CGrkSC0CfzkwPnWAzx0hs9I0
+	jNSog0w6FH0JFVEED93/u/B1VAco2c0Hvd1uMmiu+kk+UTDYfq3fQYTdUmCIvDfjXhPICmrDurH
+	gpT5nwLENnltKU17DAPY/GbMYQXN3191fP51vusHwIVE23tkcaK3OkAsCnaTXBV6NMkk+MDhFl6
+	nbIC6I0+sc+e77zB1Cr8mnwqwRqT8ariJQDuQwIPCV/+UmhDq1Pro6R+8RFPXtp2nESlboP/2Hy
+	NLlSCxsARxYoVz0A8ccBaJ8a1zgHdwGYG+plhGIni9a0Q495sxxtOs/u/Ab4fC1ylL5W+SHMtN7
+	Xg1ilmHNTBTrsD/YPgaKkd6
+X-Received: by 2002:a17:907:d16:b0:c56:8a24:7b8e with SMTP id a640c23a62f3a-c56a379e580mr90604466b.49.1797502111899;
+        Thu, 17 Dec 2026 02:08:31 -0800 (PST)
+Received: from Ubuntu.lan (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada2esm159715766b.1.2026.12.17.02.08.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:08:23 -0800 (PST)
-From: Daniel Palmer <daniel@0x0f.com>
-To: w@1wt.eu,
-	linux@weissschuh.net
-Cc: linux-kernel@vger.kernel.org,
-	Daniel Palmer <daniel@0x0f.com>
-Subject: [PATCH] tools/nolibc: Add a subsection for the crt code
-Date: Thu, 17 Dec 2026 19:08:15 +0900
-Message-ID: <20261217100815.4117519-1-daniel@0x0f.com>
-X-Mailer: git-send-email 2.55.0
+        Thu, 17 Dec 2026 02:08:31 -0800 (PST)
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
+	Christian Brauner <brauner@kernel.org>,
+	syzbot <syzbot@kernel.org>,
+	linux-usb@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	syzbot@lists.linux.dev
+Subject: Re: [PATCH] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
+Date: Thu, 17 Dec 2026 11:08:28 +0100
+Message-ID: <20261217100828.64336-1-krystianmkaniewski@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
+References: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,79 +109,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Each arch provides a little bit of entry code in asm to prepare entering
-_start_c() and jumping there.
+Hi,
 
-Currently the compiler/linker/flags decide where _start_c() ends up in
-the final binary and that might be too far away for the entry code to
-reach it.
+I reviewed and tested this version. Adding Neill, who maintains the
+gadget code now, and Christian and linux-fsdevel for the VFS side.
 
-On SH _start_c() is no longer reachable once it's >4K away. M68K is less
-bad at >32K away. SH is the most problematic one as it's very easy to get
-_start_c() too far away even in small programs. Other archs might have
-their own limits but I didn't do an exhaustive search.
+The fix looks right to me, and the syzbot reproducer no longer gives
+the lockdep report with it. Opening a resolved path with
+file_open_root(&path, "", ...) is what open_by_handle_at() and nsfs
+already do, and Runyu Xiao's nvmet series [1] uses the same kern_path()
+and file_open_root() sequence against the same configfs recursion.
+Xue Lei's earlier attempt [2] stalled after Alan Stern asked for VFS
+input.
 
-Define a subsection in .text for the crt code and put the entry code and
-_start_c() in there so they always end up close to each other unless you
-really try hard with the compiler/linker flags to force them apart.
+Two things to know before applying it.
 
-Suggested-by: Thomas Weissschuh <linux@weissschuh.net>
-Link: https://lore.kernel.org/lkml/20261022100159.525910-1-daniel@0x0f.com/
-Signed-off-by: Daniel Palmer <daniel@0x0f.com>
----
+It conflicts with 897b6ce67386 ("usb: gadget: f_mass_storage: refuse
+files on pseudo filesystems") in vfs.all and linux-next. The merge has
+to keep an error value in rc for the file_check_backing() failure, for
+example:
 
-Sorry for the delay on the follow up for this. I keep going back
-and checking if this is actually right or not and not actually sending it.
+	rc = file_check_backing(filp, FMODE_READ, S_IFBLK);
+	if (rc) {
+		LINFO(curlun, "invalid backing file: %s\n", filename);
+		goto out;
+	}
 
-This is a little spin on Thomas' idea to put the entry point and
-_start_c() into .text.sorted. From what I can tell we only need
-the "put it in a section" part and not the sorted part.
+Taking the vfs side of the hunk alone leaves rc at 0 from kern_path(),
+so a refused file would be reported as success.
 
-I don't think this is perfect but it seems good enough for Quake on SH. :)
+Sashiko's review [4] says that a configfs or sysfs attribute given as
+the backing file is still opened synchronously, so the configfs
+frag_sem or the kernfs active reference is taken a second time. That
+is right, but the base kernel does the same, because filp_open() opens
+the name before any type check runs. This patch neither adds nor
+removes it. With 897b6ce67386 such files are refused only after the
+open. vfs.all marks configfs and kernfs with SB_I_PSEUDO, and ecryptfs
+and overlayfs already test that flag on a resolved path. The same test
+right after kern_path() would refuse these names before the open,
+either in the merge or as a follow-up. Its remark about the empty name
+is answered above: open_by_handle_at() and nsfs rely on the same
+behavior.
 
- tools/include/nolibc/compiler.h | 12 ++++++++++--
- tools/include/nolibc/crt.h      |  2 +-
- 2 files changed, 11 insertions(+), 3 deletions(-)
+A store of a name that is not in the dcache no longer waits for a
+frozen backing filesystem. The wait came from the write access that
+path_openat() takes for lookup_open() and drops before ->open(). An
+open by an empty name never reaches lookup_open(). Neither does an
+open of a cached name, which is why a cached name never waited.
 
-diff --git a/tools/include/nolibc/compiler.h b/tools/include/nolibc/compiler.h
-index 375c45ce81c8..849d42f40982 100644
---- a/tools/include/nolibc/compiler.h
-+++ b/tools/include/nolibc/compiler.h
-@@ -21,11 +21,19 @@
- #define __nolibc_aligned(alignment) __attribute__((aligned(alignment)))
- #define __nolibc_aligned_as(type) __nolibc_aligned(__alignof__(type))
- 
-+/*
-+ * This is a special section for entry code so that arch specific entry
-+ * is always placed next to _start_c().
-+ */
-+#define __nolibc_entry_section ".text.nolibc_entry"
-+#define __nolibc_entry __attribute__((section(__nolibc_entry_section)))
-+
- #if __nolibc_has_attribute(naked)
--#  define __nolibc_entrypoint __attribute__((naked))
-+#  define __nolibc_entrypoint __attribute__((naked, section(__nolibc_entry_section)))
- #  define __nolibc_entrypoint_epilogue()
- #else
--#  define __nolibc_entrypoint __attribute__((optimize("Os", "omit-frame-pointer")))
-+#  define __nolibc_entrypoint __attribute__((optimize("Os", "omit-frame-pointer"), \
-+					     section(__nolibc_entry_section)))
- #  define __nolibc_entrypoint_epilogue() __builtin_unreachable()
- #endif /* __nolibc_has_attribute(naked) */
- 
-diff --git a/tools/include/nolibc/crt.h b/tools/include/nolibc/crt.h
-index 714256228914..fd185cd875a8 100644
---- a/tools/include/nolibc/crt.h
-+++ b/tools/include/nolibc/crt.h
-@@ -50,7 +50,7 @@ char *__nolibc_program_invocation_short_name(char *long_name)
- }
- #endif /* NOLIBC_IGNORE_ERRNO */
- 
--void _start_c(long *sp);
-+void _start_c(long *sp) __nolibc_entry;
- __attribute__((weak,used)) __nolibc_no_sanitize_undefined __nolibc_no_stack_protector
- void _start_c(long *sp)
- {
--- 
-2.55.0
+On ext4 with quota this exposes an existing ext4 problem in one more
+case. A writable open of a file whose user or group dquot is not
+active starts a journal handle in ext4_acquire_dquot() even on a
+frozen filesystem and hits the WARN_ON in ext4_journal_check_start().
+In a QEMU test with such a file on a frozen ext4, the base kernel
+blocked the store of an uncached name until the thaw. With the patch
+the store returns at once and ext4 warns, once for each quota type.
+With panic_on_warn=1 the first warning panics. A writable open(2) of
+a cached name gives the same warnings on the base kernel.
 
+Ye Bin's ext4 series [3] makes quota acquisition wait for the thaw. A
+deadlock reported against v3 is still open, and there is no newer
+version yet.
+
+[1] https://lore.kernel.org/all/20260927082011.638723-1-runyu.xiao@seu.edu.cn/
+[2] https://lore.kernel.org/all/20260729103245.3744500-1-Xue.Lei@windriver.com/
+[3] https://lore.kernel.org/all/20261126123611.2517017-1-yebin@huaweicloud.com/
+[4] https://lore.kernel.org/all/sashiko-outbox-274879@kernel.org/
+
+Thanks,
+Krystian
