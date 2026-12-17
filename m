@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480870;
-	b=fO+aT8FvFPcW4JUPg2+zF+PsH8n8Y4LVFGWjtMrjM0x0WxA8LiOBRxzbpRM3gehU4WVH
-	 VPNSIksAQqqJvGg2s2UhZxqYJI6/WhrpJbeEZoybDnBDrrKtPAKsVmt23zWmlqC94Nr0u
-	 R0qf9les3wYS94cwDwqCusO+NuRw0uuX212Ijpu8PY0aDqDBCNc6kBOlJFvR9nE26VSyy
-	 5Y5IxYSqHhHvxrNc2vX2zEYQ+elGk/xn2f/gez+2nSHxIAkAvhzaF3x/vhsRifUVF5Iap
-	 lLQ0wTFjclAPQqWN3euFvystG/EJ+GNZ4ScrFu6a2wo67yBYYqjlksmDzLE4OHvnpwQ==
+	t=1797480883;
+	b=qb/jtr34isQKSEYgKLTtoO+UXiLfZSUeJ7iG217ZVUrNIP75t0HBhWp/cS/V4IVYK7xe
+	 ITP/wd568DHkEZvYQZPBzQ6iL1IF6xz8Yl2WYWZUJUm8Sd3YioIPmQH6B7SUQgmqDTRMa
+	 WtpYhYLgrxJoQdb2KZZgBCgkS72eegRPf+Kn2wWroSf7iwrLaLM6v4xyfzckYthPElAGF
+	 kpfv6Rw51vpsw4GJ28j3U+KUCOa+Gdac2AVEYQDAJSFML6cGt28BwanKsdVNfGh6jAEmV
+	 8DoYo8S48ma0na9NvCpfrMzDDuOwxs3AMLaPK801p/YEQTFUs5l36FDaey+AaJykp6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480870;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=WQzD65CXlFwP8fl6bMc7mRN214tV08eGqnh+qhptgVI=;
-	b=HO1IG7mL20Wu89heRlpfQIdwGkgA94w5sM1EgvPAWvvAAXMbvb6GqILFfsd4HAgS178O
-	 zreRq9MgOBXpQTsWh7rPjFYnJKDei5hkEU0r18p7f+Zjk9u4+1Qn32yA0m29MOji8S5l1
-	 Wd+az5F91Oj0lEMfIMCNHfVd92RCCCPjdu9UCxBdvpkrC6xt5eqEDTyIaBa5wfI87CY45
-	 hGJnlw3QetRJ9OkBthIVxKGh/K3AYAQcSSsJO2i2Vpht1+eK8ChMc0Jqzeo3mCAMl0jgi
-	 WTwFLL8r0V+bJH6r33dH7LK7Tq5Zfuzar38VWdnF6E6Jy0DwNvwKiLfh/TCqbtSofCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480883;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Fxk4QCpJrUGZG4S9hTe9LB3jYSTTHAEkGlPJyb5VVqE=;
+	b=rt0bvfgqTzyr1X65J7K8FDmV6BDbZVqF1oJaRhDAa9c9H9DisEgMyRQgKDxk+yf6tt8V
+	 jbV+EWS82I6ihtYoftHyN0qV4nao1qZQt76+QZLXkXdivc9KsS3y9GJyh4JPRw/dNNyCV
+	 pR9kQ0wTo7kHhlNmUGy3gshaziWzEd4WjoFFGkKhyTKpLWnd6uoyNuMwV8P1BMWVWVlFu
+	 0K2oPWEiemyxXjSJp/EsQIzAsl1FIfi0Vbj2WRFx2DhIhkM5lcgS10nmSMWNl2v9ofLS5
+	 0JPqFqFsxZ+FX6QxUp4/zcPvrrOOuJ36x1VhY9KdrfvlwakD54PFV9GfsvNJZcX6FXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeSBiSCl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3dvX8VB;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9067E606A31D;
-	Thu, 17 Dec 2026 04:14:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B92606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:14:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B92606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeSBiSCl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82071F00936;
-	Thu, 17 Dec 2026 04:14:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797480870;
-	bh=WQzD65CXlFwP8fl6bMc7mRN214tV08eGqnh+qhptgVI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XeSBiSClobA8TL1dvxONfVR/Q1xU9uhIAgcvYzB4HGbWerSVUkbruqOKHHI4LHH2s
-	 6mAJYVyrVrSfbri0t8TsKsjt/+LD9zSXTjG55Ku8iXuN9yOpJ7y1qkkiDpECQF9LZc
-	 bq/1a5W4Ev0uCcVA34+b27n4cCm8kGJIPnMR05VX8Pg58oxwC1u8WujnN7sSjSolzL
-	 0ZN9nILyHfEoUiAUm4rHV/H/AmRLIcJapzyBrZB6Cr7Ak0cqwrXZVAbnRohWfq8oq/
-	 eNq/tyfoi6Hx3SKUYKk7nMXXJVffjZpi7JyeX7MUgHjsWENJNZiNMTmoQng+aNRlpZ
-	 R1g9pEO/2Nweg==
-Date: Wed, 16 Dec 2026 20:14:28 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: Re: [PATCH v7 01/29] perf dso: Add lockless fast path in
- dso__find_binary_type()
-Message-ID: <ayNhpKjem_g7M1zA@google.com>
-References: <20261216210357.1287996-1-namhyung@kernel.org>
- <20261216210357.1287996-2-namhyung@kernel.org>
- <CAP-5=fUeEKw2mHQ8zw6sW29HVsfw0qYy5YVUjVPO6kmcbevC1A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3dvX8VB
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso803825eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:14:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797480882; x=1798085682; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Fxk4QCpJrUGZG4S9hTe9LB3jYSTTHAEkGlPJyb5VVqE=;
+        b=Q3dvX8VBVu2ywPBUt1e0xewVay7BjuFZLXscpJGlKp1YmIsP1koQAka+f6xiMlKyiu
+         siNjLlee1K1z7rWA+zr/ExQUG7PnrYf92ZIP7uJ7ERLUnglfPiJZbJ04OjKu/BtcrfZr
+         t3P2IP0F8VP4Xt+vz2GcXpQa3h5pOP+Vu4IDXlzgD9JU10S2QMA151N4VBiMTcmNJUyN
+         dJp8FGmlEGmDX/jkcOld097K19wOQRIwFSCv30feRo01Z/dH1rSr4cwgaBW9HiQy0zLF
+         JxxqWPDcEObngUFSgcWTrxDTadAsAngsW98VefXoNrUNnRsTu7E0KJsiyD/sXJL7xCHn
+         y/aA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797480882; x=1798085682;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Fxk4QCpJrUGZG4S9hTe9LB3jYSTTHAEkGlPJyb5VVqE=;
+        b=CiEpdpDgJedd2TJwJYnx/No30tQWdAhzh6BgS31nsKsu6iBn3YRv79Fx3YTF55tb7n
+         R7RKrADIMC/hYTw5xupVwhcPU2EPjlUPKoOKKfXleNbxIiI35QjQdGkHLlPRQEGdu5N2
+         e2V3hsc3WO+ZlYBIHQEYcG3u2PSUqNMEymTi0wKlYbIbaXM5/NJsAhTEzMaTNo6Lr4gn
+         Ww8AUq6Vv82g5RhJTdEC4UURGZuHX2okxYnzOmbES31fICzgwUZ6Q7WJTGTRWQK6slhX
+         VR+6XqfE4NeS7xBFnsn9Kc7UwQQEQYS5PtW74TRztzXrYqmjEnjaFD8gPcCJuFH5LGlH
+         cvmg==
+X-Forwarded-Encrypted: i=1; AL+hErHjRP+HpkMpwkFhSjqfivN5DPYCM/nqlp5ty+JaZbB6+LooWPWjT3I+hrueBHND+pXlY5w9YS8PRRS73uA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFA13t8DRdZUANYWnhJdb6u5LCcOIHHzZNM5wV3NY932KX83Kkj
+	dzFS7mEdfWujL3VPcuqCO4bNAb7iVOCBeZdhse3RZPuRIsjRVSsAJPhi
+X-Gm-Gg: AZFdTZcs+fx6eAKsepL7ZApQXEm/eRLrmF1UPGh3eKmSnQ709xmerY6cvnDo0PWiuB4
+	QFmEu8NAIMV7AfJXsZjHjiXv7v4OHuU/XGEWmhyP7eR79Yc+JfgN0I/677PAfLEmYmow+INnzQK
+	YBxW4wr5nZkZl90tPGumCm0CRFeOzt2pSPCFx2/AAvqr1J59RBQhoJ5NJFsH3TdxVAoOlRggMtz
+	ES6vNJ/Qw0MUxYvNq6tgKdi/1jmynP2OJexQri3HGo4AzA1kJCIFU4+Q+deP+7silRKFkeBkbT4
+	5wJ06YcUHuYjC3hj6dU80nfxiudc5AB8cy2FcdzmGHFUrSicvm8AzjJFNFZZs+xoLDU277wUV1A
+	yNkjhuDWOHR1gqMcEjdPZlg8OInwz3uscL25uBkOniduBnQSgxWXshc0Hzp/tHmvMQGBdseIgCG
+	vZ4U4Hr/IO7u/P9lO+B4UrWX1nCumni0AzQ6PxHFguw5N4DZs+qjJgAnuoglS2V2hSWcSseWsAi
+	vHEYtBzw5xGRVyKJC1KRQixyEkljhXEP1bkrezycCmlPSzun38yM/eJrZlXQrMOJnJgshVsqsKL
+	6exyjapyqs/GnBdVk2iO9h8d+cL2cXbIbV5qQXQnBy/QIuqReH+hSZdUDCKyKYyeNytraPbYbxy
+	ES35SNLsGSwC+3A==
+X-Received: by 2002:a05:7300:2146:b0:387:4d80:eebf with SMTP id 5a478bee46e88-38a7258570emr706282eec.5.1797480881734;
+        Wed, 16 Dec 2026 20:14:41 -0800 (PST)
+Received: from aaron-m75q ([188.253.120.162])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm18143399eec.27.2026.12.16.20.14.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 20:14:41 -0800 (PST)
+From: Yaozhong Li <yaozhonguwl@gmail.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Joseph Chen <chenjh@rock-chips.com>,
+	Chris Zhong <zyw@rock-chips.com>,
+	Zhang Qing <zhangqing@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	mfd@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 0/3] Fix poweroff restarting the board on Firefly-RK3399
+Date: Thu, 17 Dec 2026 12:14:23 +0800
+Message-ID: <20261217041427.926-1-yaozhonguwl@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,245 +105,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fUeEKw2mHQ8zw6sW29HVsfw0qYy5YVUjVPO6kmcbevC1A@mail.gmail.com>
 
-Hi Ian,
+On Firefly-RK3399, poweroff can bring the board straight back up.
+U-Boot reports a power-on reset. The vendor kernel drives GPIO1_D0
+high during normal operation and drops it before requesting shutdown
+from the RK808. This series describes that line and the vendor's
+200 ms settling time in the device tree.
 
-Thanks a lot for your detailed review!
+GPIO1_D0 must stay asserted while the board runs. Releasing it
+prepares the board for the RK808 shutdown write. The PMIC still
+performs the power-off. A gpio-poweroff handler would pulse the
+line and expect that sequence itself to turn the board off.
+Keeping the GPIOs with the system power controller lets the driver
+acquire them at probe and release them in order before the write.
+The 200 ms delay follows the BSP. I have not measured the minimum.
 
-On Wed, Dec 16, 2026 at 07:42:25PM -0800, Ian Rogers wrote:
-> On Wed, Dec 16, 2026 at 1:04 PM Namhyung Kim <namhyung@kernel.org> wrote:
-> >
-> > dso__find_binary_type() unconditionally acquires dso__data_open_lock and
-> > dso__lock(dso) before checking whether dso__bintype_searched(dso) is
-> > already set.  It also marks bintype_searched before the search loop and
-> > updates dso->binary_type in place during each candidate check, which
-> > along with sharing the non-atomic bitfield word prevents a lockless
-> > check from being race-free.
-> 
-> Since a dso can later have many binary types it seems strange to have
-> an interface that returns a single binary type. Perhaps the API should
-> be more like this:
-> ```
-> for_each_binary_type(dso) {
->  ...
-> }
-> ```
+The vendor also releases GPIO1_B5. Mainline assigns that line to
+pwm-backlight, which deasserts it in device_shutdown() when bound.
+This series leaves that assignment alone.
 
-No, I think the naming is confusing.  We have enum dso_binary_type to
-represent what/where the file is.  Probably we need to rename it to
-dso_file_type or something.
+Changes since v6
+----------------
 
-And there are 3 types for a DSO:
- * binary: for raw binary contents (instructions or data)
- * symtab: for symbol table
- * debuginfo: for annotate, srcline or unwind
+* As Heiko pointed out, the final power-off callback runs with
+  interrupts disabled. Move the GPIO operations and settling delay
+  to SYS_OFF_MODE_POWER_OFF_PREPARE. Keep the PMIC register write
+  in SYS_OFF_MODE_POWER_OFF.
+* Shorten the comment in the probe path shared by I2C and SPI.
+  Declare the loop counter outside the loop. Register the prepare
+  handler only when the power controller has power-hold GPIOs.
+* Carry Rob's Reviewed-by forward. The binding and board diffs
+  are unchanged.
 
-They can be all the same or different.
+Testing
+-------
 
-And we have 3 different accessors for them like:
- * dso__binary_type()
- * dso__symtab_type()
- * dso__dbginfo_type()
+I built the arm64 Image and Firefly DTB and compiled the RK8xx core,
+I2C and SPI objects with W=1. I booted 7.4.0-rc3-firefly-v7-adb with
+CONFIG_DEBUG_ATOMIC_SLEEP=y on a Firefly-RK3399 with an RK808.
+I used a minimal initramfs and the installed Armbian DTB, which
+already describes the GPIO and delay from patch 3.
 
-So dso__find_binary_type() and bintype_searched are specific to the
-binary type.. but yeah, it's confusing.
+With DC power connected and USB Type-C disconnected, the test
+recorded the RK8xx driver bound and GPIO1_D0 held high by the
+power-hold consumer immediately before requesting power-off.
+The activity LED went out and stayed off. The board did not reappear
+on the network during a two-minute observation window. This was one
+power-off trial. The log ended before the power-off syscall, so I
+could not check for atomic-sleep warnings during the final callbacks.
 
-Thanks,
-Namhyung
+The v6 cover letter describes the earlier comparison with and without
+the GPIO on a downstream kernel. The previous versions and review
+history are linked there.
 
-> 
-> > Move binary_type (as u8) and bintype_searched out of the bitfield block
-> > in struct dso, defer setting them until the binary type search
-> > completes, and use acquire/release ordering on bintype_searched with
-> > relaxed atomic accesses on binary_type so dso__find_binary_type() can
-> > return locklessly without racing with post-search dso__load() writes.
-> > Also pass is_kallsyms=false to __dso__build_id_filename() for build-id
-> > cache lookups so deferring binary_type does not fall back to kallsyms
-> > for unloaded kernel DSOs, and guard the EMFILE fallback so it does not
-> > clobber a concurrently set binary_type.
-> >
-> > Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-> > ---
-> >  tools/perf/util/dso.c | 36 ++++++++++++++++++++++--------------
-> >  tools/perf/util/dso.h | 12 ++++++------
-> >  2 files changed, 28 insertions(+), 20 deletions(-)
-> >
-> > diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> > index 56fac827e0d4753d..9ac93fe3ab4e1c34 100644
-> > --- a/tools/perf/util/dso.c
-> > +++ b/tools/perf/util/dso.c
-> > @@ -165,12 +165,14 @@ int dso__read_binary_type_filename(const struct dso *dso,
-> >                 break;
-> >         }
-> >         case DSO_BINARY_TYPE__BUILD_ID_CACHE:
-> > -               if (dso__build_id_filename(dso, filename, size, false) == NULL)
-> > +               if (__dso__build_id_filename(dso, filename, size, false,
-> > +                                            /*is_kallsyms=*/false) == NULL)
-> >                         ret = -1;
-> >                 break;
-> >
-> >         case DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO:
-> > -               if (dso__build_id_filename(dso, filename, size, true) == NULL)
-> > +               if (__dso__build_id_filename(dso, filename, size, true,
-> > +                                            /*is_kallsyms=*/false) == NULL)
-> >                         ret = -1;
-> >                 break;
-> >
-> > @@ -857,6 +859,7 @@ static int dso__find_binary_type_locked(struct dso *dso)
-> >                 dso__symtab_type(dso),
-> >                 DSO_BINARY_TYPE__NOT_FOUND,
-> >         };
-> > +       enum dso_binary_type type;
-> >         int i = 0;
-> >         char *path;
-> >         bool found = false;
-> > @@ -865,9 +868,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
-> >
-> >         if (dso__bintype_searched(dso))
-> >                 return dso__binary_type(dso);
-> > -       dso__set_bintype_searched(dso);
-> >
-> > -       switch (dso__binary_type(dso)) {
-> > +       type = dso__binary_type(dso);
-> > +       switch (type) {
-> >         case DSO_BINARY_TYPE__KALLSYMS:
-> >         case DSO_BINARY_TYPE__GUEST_KALLSYMS:
-> >         case DSO_BINARY_TYPE__VMLINUX:
-> > @@ -876,13 +879,13 @@ static int dso__find_binary_type_locked(struct dso *dso)
-> >         case DSO_BINARY_TYPE__GUEST_KCORE:
-> >                 /* Nothing to do with kernel images */
-> >                 WARN_ON(!dso__kernel(dso));
-> > -               return dso__binary_type(dso);
-> > +               goto out;
-> >         case DSO_BINARY_TYPE__BPF_PROG_INFO:
-> >         case DSO_BINARY_TYPE__BPF_IMAGE:
-> >         case DSO_BINARY_TYPE__OOL:
-> >         case DSO_BINARY_TYPE__JAVA_JIT:
-> >                 /* Same for the special DSOs */
-> > -               return dso__binary_type(dso);
-> > +               goto out;
-> >         case DSO_BINARY_TYPE__GUEST_KMODULE:
-> >         case DSO_BINARY_TYPE__GUEST_KMODULE_COMP:
-> >         case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE:
-> > @@ -908,10 +911,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
-> >
-> >         do {
-> >                 struct nscookie nsc;
-> > -               enum dso_binary_type type = binary_type_data[i++];
-> >                 bool nsenter = false;
-> >
-> > -               dso__set_binary_type(dso, type);
-> > +               type = binary_type_data[i++];
-> >
-> >                 errno = 0;
-> >                 path = __dso__get_filename(dso, "", &decomp, type, &nsc, &nsenter);
-> > @@ -930,18 +932,19 @@ static int dso__find_binary_type_locked(struct dso *dso)
-> >                         nsinfo__mountns_exit(&nsc);
-> >
-> >                 if (found)
-> > -                       return type;
-> > +                       break;
-> >                 else if (saved_errno == EMFILE)
-> >                         goto open_err;
-> >
-> > -       } while (dso__binary_type(dso) != DSO_BINARY_TYPE__NOT_FOUND);
-> > +       } while (type != DSO_BINARY_TYPE__NOT_FOUND);
-> >
-> > -       return dso__binary_type(dso);
-> > +       dso__set_binary_type(dso, type);
-> > +out:
-> > +       dso__set_bintype_searched(dso);
-> > +       return type;
-> >
-> >  open_err:
-> >         /* Too many open files.  Allow retry after closing one. */
-> > -       RC_CHK_ACCESS(dso)->bintype_searched = 0;
-> > -       dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
-> >         return -1;
-> >  }
-> >
-> > @@ -966,8 +969,10 @@ static int __dso__find_binary_type(struct dso *dso)
-> >
-> >         if (ret == -1) {
-> >                 mutex_lock(dso__lock(dso));
-> > +               if (!dso__bintype_searched(dso) &&
-> > +                   dso__binary_type(dso) == DSO_BINARY_TYPE__NOT_FOUND)
-> > +                       dso__set_bintype_searched(dso);
-> >                 ret = dso__binary_type(dso);
-> > -               dso__set_bintype_searched(dso);
-> >                 mutex_unlock(dso__lock(dso));
-> >         }
-> >
-> > @@ -979,6 +984,9 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
-> >  {
-> >         int ret;
-> >
-> > +       if (dso__bintype_searched(dso))
-> > +               return dso__binary_type(dso);
-> > +
-> >         mutex_lock(&dso__data_open_lock);
-> >         ret = __dso__find_binary_type(dso);
-> >         mutex_unlock(&dso__data_open_lock);
-> > diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-> > index 75483598e093fb1b..1423a7348ae79993 100644
-> > --- a/tools/perf/util/dso.h
-> > +++ b/tools/perf/util/dso.h
-> > @@ -369,7 +369,6 @@ DECLARE_RC_STRUCT(dso) {
-> >          * the binary or the debug file.  Let's separate them.
-> >          */
-> >         enum dso_binary_type    symtab_type:8;
-> > -       enum dso_binary_type    binary_type:8;
-> >         enum dso_binary_type    dbginfo_type:8;
-> >         enum dso_space_type     kernel:2;
-> >         enum dso_swap_type      needs_swap:2;
-> > @@ -384,8 +383,9 @@ DECLARE_RC_STRUCT(dso) {
-> >         u8               short_name_allocated:1;
-> >         u8               long_name_allocated:1;
-> >         u8               is_64_bit:1;
-> > -       u8               bintype_searched:1;
-> >         u8               debuginfo_searched:1;
-> > +       u8               binary_type;
-> > +       bool             bintype_searched;
-> >         bool             loaded;
-> >         /* Under the DSO lock. */
-> >         enum dso_lazy_names lazy_names;
-> > @@ -979,22 +979,22 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso);
-> >
-> >  static inline enum dso_binary_type dso__binary_type(const struct dso *dso)
-> >  {
-> > -       return RC_CHK_ACCESS(dso)->binary_type;
-> > +       return __atomic_load_n(&RC_CHK_ACCESS(dso)->binary_type, __ATOMIC_RELAXED);
-> 
-> nit: Try to avoid compiler atomics and use stdatomic.h.
-> 
-> Thanks,
-> Ian
-> 
-> >  }
-> >
-> >  static inline void dso__set_binary_type(struct dso *dso, enum dso_binary_type bt)
-> >  {
-> > -       RC_CHK_ACCESS(dso)->binary_type = bt;
-> > +       __atomic_store_n(&RC_CHK_ACCESS(dso)->binary_type, (u8)bt, __ATOMIC_RELAXED);
-> >  }
-> >
-> >  static inline bool dso__bintype_searched(const struct dso *dso)
-> >  {
-> > -       return RC_CHK_ACCESS(dso)->bintype_searched;
-> > +       return __atomic_load_n(&RC_CHK_ACCESS(dso)->bintype_searched, __ATOMIC_ACQUIRE);
-> >  }
-> >
-> >  static inline void dso__set_bintype_searched(struct dso *dso)
-> >  {
-> > -       RC_CHK_ACCESS(dso)->bintype_searched = 1;
-> > +       __atomic_store_n(&RC_CHK_ACCESS(dso)->bintype_searched, true, __ATOMIC_RELEASE);
-> >  }
-> >
-> >  static inline bool dso__is_vmlinux(const struct dso *dso)
-> > --
-> > 2.98.0.rc1.278.g4ba0cf19fe-goog
-> >
+https://lore.kernel.org/all/20261101154053.3874-1-yaozhonguwl@gmail.com/
+
+Claude Code and OpenAI Codex assisted with the original analysis,
+patches and commit messages. For v7, Codex helped address the review
+comments, build the kernel, prepare the test harness and summarize
+the board results.
+
+Yaozhong Li (3):
+  dt-bindings: mfd: rk8xx: add board level power hold GPIOs
+  mfd: rk8xx: Release power hold GPIOs in power-off prepare
+  arm64: dts: rockchip: fix power-off on Firefly-RK3399
+
+ .../bindings/mfd/rockchip,rk801.yaml          |  5 +-
+ .../bindings/mfd/rockchip,rk805.yaml          |  3 +-
+ .../bindings/mfd/rockchip,rk806.yaml          |  1 +
+ .../bindings/mfd/rockchip,rk808.yaml          |  5 +-
+ .../bindings/mfd/rockchip,rk816.yaml          |  5 +-
+ .../bindings/mfd/rockchip,rk817.yaml          |  4 ++
+ .../bindings/mfd/rockchip,rk818.yaml          |  5 +-
+ .../mfd/rockchip,rk8xx-power-hold.yaml        | 42 +++++++++++++++++
+ .../boot/dts/rockchip/rk3399-firefly.dts      |  2 +
+ drivers/mfd/rk8xx-core.c                      | 46 ++++++++++++++++++-
+ include/linux/mfd/rk808.h                     |  4 ++
+ 11 files changed, 115 insertions(+), 7 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/mfd/rockchip,rk8xx-power-hold.yaml
+
+
+base-commit: 65e4fd942f72a9dba0e4e257290c4fa1aa756854
