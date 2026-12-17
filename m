@@ -1,59 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510632;
-	b=C2R9BFeygkbyQXi3SPvqiCoewFTiqYOGUcCZMjJ3/OB+fw5ShR94YYQiFsgNsp8VF1b4
-	 bR8eIGXViFIW8zoN0BWRJ/LEhnY7xPNIPWvtYiqVHy6z+LySlK48kHZNucgr3qtz7QZ87
-	 lIGa991vcU3D2j9e6M9rHACoTxEiPuJciH92DsvW1lEtKRhP8kjCQwBtWqJG8ogBlftrt
-	 M6VjHC1nT6sZRGpnJq++GU7C5kl9smSPxT1kCneVwfmixjeTx4mc3A96ccAnZBh4yoXcG
-	 icXm+W8fBeSLKQG82w8AeoicqAn362hIDHXu2N05ztMVmMhKThc+p5SggfjzcgD6bFA==
+	t=1797510639;
+	b=fFStyVTAW/rB2EJ/by6ZUaJD2ERGiAvmpGTdEkAgA/+6O3UmADRVfWk44b6tkci0VRkn
+	 DFevDlhgmTVpmw8u5KmSaNWz+FULTBZs6CgcBLtcjDTMtT6EkCALy2hNPoIqjdMkKG4xs
+	 fP58KRS/KQe9hjIkWsDOPIWBA4Yh1d/x6l82pyIefBJQBqjziF6c7e0U9wsPraRr2qd56
+	 PMkvt5TuVzr+Fy1FVFFs6ipUV9ftmQ69YK/Ni9/SZFOFUGbyQXjr4IkUfPtmb/CzvK+Ha
+	 WXLCCqHKNj2GUEpc6LmP/rFrhrTw68f/rzjlkAt35yODISgQFw9cyp2XpHHHf+ZdiiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510632;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Y4/LPKuBb0omGDeS5vMYBr+W/UwshkWFai48/1R20wk=;
-	b=bahDGhINgCpXRgQ4CvSf0vVW+t7RCisS6DX/jLi9X2Q3L0JI3KAcnKnB+YzFyltH94J6
-	 uuUr8g91ZctQvlArC0GliMk3JOHgK5Wkl/3684De8z20SsbBFlFmYl+V9XE1Z4WX1XaKG
-	 9EWkky4/qvxREPIlYu8UThlAlsYUSeG/wxJ6C2iPYx1ZoEKJPpFxBGI67VBT28zsuVO77
-	 FdC/jedJKliNnJr/3vIJ1h/cRKRfOm77un6PyjykmDIhe+3tFKvBrBC6m/0KNtG/24RO6
-	 W+YC0z8pdO/IGsaKj/Ko8LXnXrTpHt8LNWnbMHJ9X7hdjyXnEjJBXi4qEXgxy5Kf6FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510639;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pLdBmz65/T2bY7NkcsswysSVpYQN3SphV5hrDPy9GLQ=;
+	b=iwRfTuB1qfhhP6RxWxd3l8Om0sAf4SN24i3+apSv2PxQ9Hq9SE4wdkeF45jpdapf+8yy
+	 JtHDsXJf7OlBWE9OWzolekpyc35UFHtlrgcxePxnRNLu8qtR/IGclHpwuW9nnaEvvp/ew
+	 k/A6qm+wD7dMc/wV+DJqJUjG1Xx6JFNUxX+VmghRPJymPs8QpQv4EAIb2b26nEBc+8RO4
+	 wpclY0545E6Sd2hYYah+FyYc+E8y/4CTZHcSLQlQrxJt/6iTUXuMX33ZLogPwspB1ZKNf
+	 bR43SoygrCIIQPW+7vXept7Gfim6MP/jM0o/kIl77IQ0IzCrwiF5W60EywynWAYixeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYD4meOI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="JcusQ8/g";
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C5D606A31D;
-	Thu, 17 Dec 2026 12:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE27606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:30:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE27606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYD4meOI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7789D1F00936;
-	Thu, 17 Dec 2026 12:30:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510631;
-	bh=Y4/LPKuBb0omGDeS5vMYBr+W/UwshkWFai48/1R20wk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kYD4meOIsRxpOrHWd8TK4H7ZHcNAGY9m60cTN2tKyWwGeC9v02xIs7Bx4nRIrzaKe
-	 eNNR6doFLd7sUZmm5+W3owINRVVp1pTuTZasKYXLdQCsPimSbCF1qWoD5eUTUb++KY
-	 EB7aakDSK28XV5gXQ7gE6x4eG+ThnUkMPnYTI84rTXrRVdQKJSfNmbW5VKnxpE30E9
-	 U2aYmPP6o23S5a9kldQ6zfZnT5tYqkqCJOlaWhtS7zDNknSaJziEcUhlwBZe7GK7au
-	 6Zc88Qi8EQqsv9cuGZx/7aznRZRNDvJj3HU2K7szigNphtiNllqG3ivyXwGNYDsSdT
-	 GCsWSj12s8ubQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Maxim Krasnyansky <maxk@qualcomm.com>,
-	Jakub Pawlowski <jpawlowski@google.com>,
-	linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 4/9] Bluetooth: hci_conn: Acquire connection reference when reusing scanning conn
-Date: Thu, 17 Dec 2026 12:27:38 +0000
-Message-ID: <20261217122930.2573814-5-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261217122930.2573814-1-lee@kernel.org>
-References: <20261217122930.2573814-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JcusQ8/g
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b8b7bc139fso318291a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:30:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797510638; x=1798115438; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pLdBmz65/T2bY7NkcsswysSVpYQN3SphV5hrDPy9GLQ=;
+        b=JcusQ8/gLbbnVSytimDIh6XQ/p9UTXPdicZzqSR/KxlqqVSRtPENqlGUix+4K9vWF1
+         OaO8u7+dZ13lztsG+c6tRHhxR2RvjeQqXJekA9gF607qEVQuehyIcwF6ShFQbQxJpd11
+         CDAtAQpwDJOzGbN7Cw6FMS/tFq66eYPp63pCFTGTnulcqvpLZkeOG0y/qK2V5hwaA+A/
+         KruEZgalMHxsYWxZb1RD6SflLTFF8HMwllxM6vpleIk+ezjYD1QekUAHQDCXxEKdKMvy
+         QspT4uXpmof21/jOxxWC+UB/36yReR/A76f0D0548NYTma4aEmUhjCMVhm6ixwdIQfIf
+         rfXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797510638; x=1798115438;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pLdBmz65/T2bY7NkcsswysSVpYQN3SphV5hrDPy9GLQ=;
+        b=jH2kxxhrFRMFbR1zJEkp8g+j8py2emox/RFUlnMpfGdQLBNpFJb0ci9eYs4Wl6tsyt
+         QWSeGhlpqshpxHlkfgRWNpsj9cWSXCc2HpMvkk4AlXe53qX2Ag59GCADo+sroqhCGRCd
+         pZpU9Kv4/8cwpsauq0ucizn6cNHoDroMe2CJUq+Pyqi0CZYt1AqKhySciolJV441urvi
+         1wvE7wDA7mfrLJC0Fs65ekDAKSEC2JIjD4WPU3zL7L5PGWa6h5jtm9wyOwM53fmpkJmK
+         KI4k6QgO8O+OdpkRcXs9ZOt90JW78nfVlAi8BqljKtkWPkJTF5Xh7lNCW7tTRE5iHbve
+         Eu4A==
+X-Forwarded-Encrypted: i=1; AL+hErG/6QW7/wFF38qZTNlzx/ouzSjLgxNboNpJPxJrIFqBeNfAvuZpdpryojZHsYS1JJYf4QCar666QbQbktk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7xSyx25Y3p8ATxkDNhFbjefwC7tGYs+2vfxPKF70oxff/HamG
+	6DTyRVR4YiFBT6ZOUV6P3Xj2jlAau+g/1lBFttcn8vhAQmAMpoq3FmaQx0+thG7M
+X-Gm-Gg: AZFdTZcZTsUPMd+xs257T3vxl9ZCnx7FmsUBStSfBSQ3XeYj4T8njrtOB985mk4I76T
+	OAw14ZBlOgMdqNf/YMgkF2IpoDwL4sYaqBDwoWDvNBRUwe/uWhx3j8Z4ugPPPoiNneg0FD2ASam
+	zfT0Txhts2yYPFNYRgu6QZZjRFBaGdRv4Xas06pPE3J2tq4SIFh6DDrreOjndNaSnEvYdzGgRj3
+	R85x7mEkej8h1fxV7ykqbDu7nwFS5/zFudTlKqUa7/yOlwHZqmrn4+LZAZAqt8HVvbzflkL8uB6
+	wqN+KBhQ0/zUxy9avvKMd93bW5fufmNLel3MWQLOa2wrMrAfBo0dIjL83WNTRZWHYCGg4Ufltqb
+	eo6584tZ++3DkV2e0zJ8xGL+m+qQR1bb/gwpC20M13J+G1Vt1MgO2eiNAST96Ryf/7frbtO0bc9
+	8mMfzL7GFs9tHOv6GEDIwhELJy1ETIWQXlkUnxeUd2H1EDfbbZwXJSmf1ZPu6gg7fbrf97g4xWL
+	ZckQGLba/zErlTBwk0NLrKyRUeyfv+mxLXdMqJhyYR2n7q9GAP38Xxkx4JfmOp0fAq/qBhTF6Nn
+	3OWdWRFSe1Cx80dOrDrU3lLnJahkvUYqsGWF6WDFnPrxehELDDNG46gC92AFpbM9E+JFXA==
+X-Received: by 2002:a17:90b:5284:b0:3b8:b73b:7338 with SMTP id 98e67ed59e1d1-3b9702562acmr1345546a91.32.1797510637513;
+        Thu, 17 Dec 2026 04:30:37 -0800 (PST)
+Received: from Vicious.localdomain ([103.37.82.147])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970579fsm8350627b3a.20.2026.12.17.04.30.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:30:37 -0800 (PST)
+From: Ashmit Kumar <work.ashmitkumar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>
+Cc: Andy Shevchenko <andy@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Dan Carpenter <error27@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	linux@analog.com,
+	linux-iio@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Ashmit Kumar <work.ashmitkumar@gmail.com>
+Subject: [PATCH] staging: iio: addac: adt7316: convert to regmap
+Date: Thu, 17 Dec 2026 12:30:01 +0000
+Message-ID: <20261217123001.61079-1-work.ashmitkumar@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261215130347.3369-1-work.ashmitkumar@gmail.com>
+References: <20261215130347.3369-1-work.ashmitkumar@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,147 +110,900 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When hci_connect_le() reuses an existing HCI_CONN_SCANNING connection
-for an auto-connect entry (!params->explicit_connect), it returns conn
-without calling hci_conn_hold(conn).  check_pending_le_conn() then
-assigns params->conn = hci_conn_get(conn), and later teardown calls
-hci_conn_drop(params->conn) without a matching hold, prematurely
-dropping the reference owned by the original initiator.
+Replace the custom struct adt7316_bus abstraction (including the unused
+multi_read and multi_write callbacks) with regmap across adt7316,
+adt7316-i2c, and adt7316-spi:
 
-Conversely, check_pending_le_conn() can also be entered when
-params->conn is already set (on duplicate advertising reports before
-HCI_CONN_SCANNING clears) or with a stale params->explicit_connect flag
-surviving hci_pend_le_actions_clear() across an adapter power cycle,
-where dropping a freshly allocated connection's sole reference would
-immediately free it.  In addition, moving a pending auto-connect entry
-out of pend_le_conns in hci_conn_params_set() without releasing
-params->conn can leave params->conn stranded.
+- Update Kconfig to select REGMAP and REGMAP_I2C.
+- Pass struct regmap * and irq directly to adt7316_probe(), and convert
+  all chip->bus.read/write callers in adt7316.c to regmap_read/write().
+- Convert adt7316-i2c.c to devm_regmap_init_i2c().
+- Convert adt7316-spi.c to devm_regmap_init() using a custom regmap_bus
+  with a per-device devm_kzalloc()'d DMA-aligned buffer (tx_buf aligned to
+  IIO_DMA_MINALIGN, followed by rx_buf), replacing the stack-allocated
+  SPI buffers and removing spi_write_then_read().
 
-Always acquire a connection reference in hci_connect_le() so every
-caller receives a held reference, return early from
-check_pending_le_conn() if params->conn is already populated, drop the
-extra reference only when reusing an existing connection for an explicit
-connect, clear p->explicit_connect in hci_pend_le_actions_clear(), and
-release params->conn in hci_conn_params_set() when removing a
-non-explicit entry from pend_le_conns.
-
-Fixes: 28a667c9c279 ("Bluetooth: advertisement handling in new connect procedure")
-Closes: https://sashiko.dev/#/bug/linux-73a4d1d6-64ec-452e-ae95-08f24c0d2ebe
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
 ---
+Compile and sparse tested (make W=1 C=2) on x86_64.
+Link: https://lore.kernel.org/linux-iio/20261212120144.6836-1-work.ashmitkumar@gmail.com/
 
-v1 => v2:
- - Release any existing params->conn reference before overwriting it in
-   hci_conn_params_set() so a replaced scanning connection is not leaked
- - Rebase onto latest linux-next
+ drivers/staging/iio/addac/Kconfig       |   2 +
+ drivers/staging/iio/addac/adt7316-i2c.c |  95 ++--------------
+ drivers/staging/iio/addac/adt7316-spi.c | 118 ++++++++++++--------
+ drivers/staging/iio/addac/adt7316.c     | 142 ++++++++++++------------
+ drivers/staging/iio/addac/adt7316.h     |  16 +--
+ 5 files changed, 159 insertions(+), 214 deletions(-)
 
- net/bluetooth/hci_conn.c  |  3 ++-
- net/bluetooth/hci_event.c | 21 +++++++++++----------
- net/bluetooth/hci_sync.c  |  1 +
- net/bluetooth/mgmt.c      |  8 ++++++++
- 4 files changed, 22 insertions(+), 11 deletions(-)
-
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index 1556cc3a2cf9..22900a5199f2 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -1610,10 +1610,11 @@ struct hci_conn *hci_connect_le(struct hci_dev *hdev, bdaddr_t *dst,
- 		conn = hci_conn_add_unset(hdev, LE_LINK, dst, dst_type, role);
- 		if (IS_ERR(conn))
- 			return conn;
--		hci_conn_hold(conn);
- 		conn->pending_sec_level = sec_level;
- 	}
+diff --git a/drivers/staging/iio/addac/Kconfig b/drivers/staging/iio/addac/Kconfig
+index b7c3c4a7dfe4..77c41e322ab4 100644
+--- a/drivers/staging/iio/addac/Kconfig
++++ b/drivers/staging/iio/addac/Kconfig
+@@ -7,6 +7,7 @@ menu "Analog digital bi-direction converters"
+ config ADT7316
+ 	tristate "Analog Devices ADT7316/7/8 ADT7516/7/9 temperature sensor, ADC and DAC driver"
+ 	depends on GPIOLIB || COMPILE_TEST
++	select REGMAP
+ 	help
+ 	  Say yes here to build support for Analog Devices ADT7316, ADT7317, ADT7318
+ 	  and ADT7516, ADT7517, ADT7519 temperature sensors, ADC and DAC.
+@@ -28,6 +29,7 @@ config ADT7316_SPI
+ config ADT7316_I2C
+ 	tristate "support I2C bus connection"
+ 	depends on I2C && ADT7316
++	select REGMAP_I2C
+ 	help
+ 	  Say yes here to build I2C bus support for Analog Devices ADT7316/7/8
+ 	  and ADT7516/7/9.
+diff --git a/drivers/staging/iio/addac/adt7316-i2c.c b/drivers/staging/iio/addac/adt7316-i2c.c
+index 98f2e23c6a4b..c1d545e137ea 100644
+--- a/drivers/staging/iio/addac/adt7316-i2c.c
++++ b/drivers/staging/iio/addac/adt7316-i2c.c
+@@ -7,87 +7,19 @@
+  */
  
-+	hci_conn_hold(conn);
-+
- 	/* Do not report the security level here: conn->dst may still hold
- 	 * the peer's RPA instead of its identity address, and the connection
- 	 * is not established yet. le_conn_complete_evt() reports it once the
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 420015820e46..005b5d19e2b6 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -6879,6 +6879,7 @@ static struct hci_conn *check_pending_le_conn(struct hci_dev *hdev,
- {
- 	struct hci_conn *conn;
- 	struct hci_conn_params *params;
-+	bool existing;
+ #include <linux/device.h>
++#include <linux/err.h>
+ #include <linux/kernel.h>
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
+ #include <linux/module.h>
++#include <linux/regmap.h>
  
- 	/* If the event is not connectable don't proceed further */
- 	if (adv_type != LE_ADV_IND && adv_type != LE_ADV_DIRECT_IND)
-@@ -6902,7 +6903,7 @@ static struct hci_conn *check_pending_le_conn(struct hci_dev *hdev,
- 	 */
- 	params = hci_pend_le_action_lookup(&hdev->pend_le_conns, addr,
- 					   addr_type);
--	if (!params)
-+	if (!params || params->conn)
- 		return NULL;
+ #include "adt7316.h"
  
- 	if (!params->explicit_connect) {
-@@ -6928,21 +6929,21 @@ static struct hci_conn *check_pending_le_conn(struct hci_dev *hdev,
- 		}
- 	}
- 
-+	existing = !!hci_conn_hash_lookup_le(hdev, addr, addr_type);
-+
- 	conn = hci_connect_le(hdev, addr, addr_type, addr_resolved,
- 			      BT_SECURITY_LOW, hdev->def_le_autoconnect_timeout,
- 			      HCI_ROLE_MASTER, phy, sec_phy);
- 	if (!IS_ERR(conn)) {
--		/* If HCI_AUTO_CONN_EXPLICIT is set, conn is already owned
--		 * by higher layer that tried to connect, if no then
--		 * store the pointer since we don't really have any
--		 * other owner of the object besides the params that
--		 * triggered it. This way we can abort the connection if
--		 * the parameters get removed and keep the reference
--		 * count consistent once the connection is established.
-+		/* If an existing connection was reused for an explicit
-+		 * connect, the higher layer already owns a reference;
-+		 * otherwise params->conn takes ownership of the reference
-+		 * returned by hci_connect_le().
- 		 */
+-/*
+- * adt7316 register access by I2C
+- */
+-static int adt7316_i2c_read(void *client, u8 reg, u8 *data)
+-{
+-	struct i2c_client *cl = client;
+-	int ret;
 -
--		if (!params->explicit_connect)
-+		if (!existing || !params->explicit_connect)
- 			params->conn = hci_conn_get(conn);
-+		else
-+			hci_conn_drop(conn);
+-	ret = i2c_smbus_write_byte(cl, reg);
+-	if (ret < 0) {
+-		dev_err(&cl->dev, "I2C fail to select reg\n");
+-		return ret;
+-	}
+-
+-	ret = i2c_smbus_read_byte(client);
+-	if (ret < 0) {
+-		dev_err(&cl->dev, "I2C read error\n");
+-		return ret;
+-	}
+-
+-	*data = ret;
+-
+-	return 0;
+-}
+-
+-static int adt7316_i2c_write(void *client, u8 reg, u8 data)
+-{
+-	struct i2c_client *cl = client;
+-	int ret;
+-
+-	ret = i2c_smbus_write_byte_data(cl, reg, data);
+-	if (ret < 0)
+-		dev_err(&cl->dev, "I2C write error\n");
+-
+-	return ret;
+-}
+-
+-static int adt7316_i2c_multi_read(void *client, u8 reg, u8 count, u8 *data)
+-{
+-	struct i2c_client *cl = client;
+-	int i, ret;
+-
+-	if (count > ADT7316_REG_MAX_ADDR)
+-		count = ADT7316_REG_MAX_ADDR;
+-
+-	for (i = 0; i < count; i++) {
+-		ret = adt7316_i2c_read(cl, reg, &data[i]);
+-		if (ret < 0) {
+-			dev_err(&cl->dev, "I2C multi read error\n");
+-			return ret;
+-		}
+-	}
+-
+-	return 0;
+-}
+-
+-static int adt7316_i2c_multi_write(void *client, u8 reg, u8 count, u8 *data)
+-{
+-	struct i2c_client *cl = client;
+-	int i, ret;
+-
+-	if (count > ADT7316_REG_MAX_ADDR)
+-		count = ADT7316_REG_MAX_ADDR;
+-
+-	for (i = 0; i < count; i++) {
+-		ret = adt7316_i2c_write(cl, reg, data[i]);
+-		if (ret < 0) {
+-			dev_err(&cl->dev, "I2C multi write error\n");
+-			return ret;
+-		}
+-	}
+-
+-	return 0;
+-}
++static const struct regmap_config adt7316_i2c_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++};
  
- 		return conn;
- 	}
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 56eb51032f3f..cd015fec6774 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -6199,6 +6199,7 @@ static void hci_pend_le_actions_clear(struct hci_dev *hdev)
- 
- 	list_for_each_entry(p, &hdev->le_conn_params, list) {
- 		hci_pend_le_list_del_init(p);
-+		p->explicit_connect = false;
- 		if (p->conn) {
- 			hci_conn_drop(p->conn);
- 			hci_conn_put(p->conn);
-diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index f63899b49318..45b4a60da204 100644
---- a/net/bluetooth/mgmt.c
-+++ b/net/bluetooth/mgmt.c
-@@ -5456,6 +5456,14 @@ static struct hci_conn_params *hci_conn_params_set(struct hci_dev *hdev,
- 
- 	hci_pend_le_list_del_init(params);
- 
-+	if (!params->explicit_connect && params->conn &&
-+	    auto_connect != HCI_AUTO_CONN_DIRECT &&
-+	    auto_connect != HCI_AUTO_CONN_ALWAYS) {
-+		hci_conn_drop(params->conn);
-+		hci_conn_put(params->conn);
-+		params->conn = NULL;
-+	}
+ /*
+  * device probe and remove
+@@ -96,16 +28,13 @@ static int adt7316_i2c_multi_write(void *client, u8 reg, u8 count, u8 *data)
+ static int adt7316_i2c_probe(struct i2c_client *client)
+ {
+ 	const struct i2c_device_id *id = i2c_client_get_device_id(client);
+-	struct adt7316_bus bus = {
+-		.client = client,
+-		.irq = client->irq,
+-		.read = adt7316_i2c_read,
+-		.write = adt7316_i2c_write,
+-		.multi_read = adt7316_i2c_multi_read,
+-		.multi_write = adt7316_i2c_multi_write,
+-	};
++	struct regmap *regmap;
 +
- 	switch (auto_connect) {
- 	case HCI_AUTO_CONN_DISABLED:
- 	case HCI_AUTO_CONN_LINK_LOSS:
++	regmap = devm_regmap_init_i2c(client, &adt7316_i2c_regmap_config);
++	if (IS_ERR(regmap))
++		return PTR_ERR(regmap);
+ 
+-	return adt7316_probe(&client->dev, &bus, id->name);
++	return adt7316_probe(&client->dev, regmap, client->irq, id->name);
+ }
+ 
+ static const struct i2c_device_id adt7316_i2c_id[] = {
+diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
+index 459dd7416b1d..d1576294bbe2 100644
+--- a/drivers/staging/iio/addac/adt7316-spi.c
++++ b/drivers/staging/iio/addac/adt7316-spi.c
+@@ -7,9 +7,12 @@
+  */
+ 
+ #include <linux/device.h>
++#include <linux/err.h>
++#include <linux/iio/iio.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/interrupt.h>
++#include <linux/regmap.h>
+ #include <linux/spi/spi.h>
+ 
+ #include "adt7316.h"
+@@ -18,71 +21,86 @@
+ #define ADT7316_SPI_CMD_READ		0x91
+ #define ADT7316_SPI_CMD_WRITE		0x90
+ 
++struct adt7316_spi_state {
++	struct spi_device *spi;
++	/*
++	 * DMA (thus cache coherency maintenance) requires the
++	 * transfer buffers to live in their own cache lines.
++	 */
++	u8 tx_buf[3] __aligned(IIO_DMA_MINALIGN);
++	u8 rx_buf;
++};
++
+ /*
+  * adt7316 register access by SPI
+  */
+ 
+-static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
++static int adt7316_spi_regmap_read(void *context, unsigned int reg,
++				   unsigned int *val)
+ {
+-	struct spi_device *spi_dev = client;
+-	u8 cmd[2];
++	struct adt7316_spi_state *st = context;
++	struct spi_transfer xfers[2] = {
++		{
++			.tx_buf = st->tx_buf,
++			.len = 1,
++		},
++		{
++			.rx_buf = &st->rx_buf,
++			.len = 1,
++		},
++	};
+ 	int ret;
+ 
+-	if (count > ADT7316_REG_MAX_ADDR)
+-		count = ADT7316_REG_MAX_ADDR;
++	st->tx_buf[0] = ADT7316_SPI_CMD_WRITE;
++	st->tx_buf[1] = reg;
+ 
+-	cmd[0] = ADT7316_SPI_CMD_WRITE;
+-	cmd[1] = reg;
+-
+-	ret = spi_write(spi_dev, cmd, 2);
++	ret = spi_write(st->spi, st->tx_buf, 2);
+ 	if (ret < 0) {
+-		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
++		dev_err(&st->spi->dev, "SPI fail to select reg\n");
+ 		return ret;
+ 	}
+ 
+-	cmd[0] = ADT7316_SPI_CMD_READ;
++	st->tx_buf[0] = ADT7316_SPI_CMD_READ;
+ 
+-	ret = spi_write_then_read(spi_dev, cmd, 1, data, count);
++	ret = spi_sync_transfer(st->spi, xfers, ARRAY_SIZE(xfers));
+ 	if (ret < 0) {
+-		dev_err(&spi_dev->dev, "SPI read data error\n");
++		dev_err(&st->spi->dev, "SPI read data error\n");
+ 		return ret;
+ 	}
+ 
++	*val = st->rx_buf;
++
+ 	return 0;
+ }
+ 
+-static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
++static int adt7316_spi_regmap_write(void *context, unsigned int reg,
++				    unsigned int val)
+ {
+-	struct spi_device *spi_dev = client;
+-	u8 buf[ADT7316_REG_MAX_ADDR + 2];
+-	int i, ret;
+-
+-	if (count > ADT7316_REG_MAX_ADDR)
+-		count = ADT7316_REG_MAX_ADDR;
++	struct adt7316_spi_state *st = context;
++	int ret;
+ 
+-	buf[0] = ADT7316_SPI_CMD_WRITE;
+-	buf[1] = reg;
+-	for (i = 0; i < count; i++)
+-		buf[i + 2] = data[i];
++	st->tx_buf[0] = ADT7316_SPI_CMD_WRITE;
++	st->tx_buf[1] = reg;
++	st->tx_buf[2] = val;
+ 
+-	ret = spi_write(spi_dev, buf, count + 2);
++	ret = spi_write(st->spi, st->tx_buf, 3);
+ 	if (ret < 0) {
+-		dev_err(&spi_dev->dev, "SPI write error\n");
++		dev_err(&st->spi->dev, "SPI write error\n");
+ 		return ret;
+ 	}
+ 
+-	return ret;
++	return 0;
+ }
+ 
+-static int adt7316_spi_read(void *client, u8 reg, u8 *data)
+-{
+-	return adt7316_spi_multi_read(client, reg, 1, data);
+-}
++static const struct regmap_bus adt7316_spi_regmap_bus = {
++	.reg_read = adt7316_spi_regmap_read,
++	.reg_write = adt7316_spi_regmap_write,
++};
+ 
+-static int adt7316_spi_write(void *client, u8 reg, u8 val)
+-{
+-	return adt7316_spi_multi_write(client, reg, 1, &val);
+-}
++static const struct regmap_config adt7316_spi_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++};
+ 
+ /*
+  * device probe and remove
+@@ -90,14 +108,8 @@ static int adt7316_spi_write(void *client, u8 reg, u8 val)
+ 
+ static int adt7316_spi_probe(struct spi_device *spi_dev)
+ {
+-	struct adt7316_bus bus = {
+-		.client = spi_dev,
+-		.irq = spi_dev->irq,
+-		.read = adt7316_spi_read,
+-		.write = adt7316_spi_write,
+-		.multi_read = adt7316_spi_multi_read,
+-		.multi_write = adt7316_spi_multi_write,
+-	};
++	struct adt7316_spi_state *st;
++	struct regmap *regmap;
+ 
+ 	/* don't exceed max specified SPI CLK frequency */
+ 	if (spi_dev->max_speed_hz > ADT7316_SPI_MAX_FREQ_HZ) {
+@@ -106,6 +118,17 @@ static int adt7316_spi_probe(struct spi_device *spi_dev)
+ 		return -EINVAL;
+ 	}
+ 
++	st = devm_kzalloc(&spi_dev->dev, sizeof(*st), GFP_KERNEL);
++	if (!st)
++		return -ENOMEM;
++
++	st->spi = spi_dev;
++
++	regmap = devm_regmap_init(&spi_dev->dev, &adt7316_spi_regmap_bus,
++				  st, &adt7316_spi_regmap_config);
++	if (IS_ERR(regmap))
++		return PTR_ERR(regmap);
++
+ 	/*
+ 	 * The device powers up in I2C mode. Switching to SPI mode
+ 	 * requires sending a sequence of SPI writes as described in
+@@ -118,11 +141,12 @@ static int adt7316_spi_probe(struct spi_device *spi_dev)
+ 	 *
+ 	 * TL;DR: Do not change this!
+ 	 */
+-	adt7316_spi_write(spi_dev, 0, 0);
+-	adt7316_spi_write(spi_dev, 0, 0);
+-	adt7316_spi_write(spi_dev, 0, 0);
++	regmap_write(regmap, 0, 0);
++	regmap_write(regmap, 0, 0);
++	regmap_write(regmap, 0, 0);
+ 
+-	return adt7316_probe(&spi_dev->dev, &bus, spi_dev->modalias);
++	return adt7316_probe(&spi_dev->dev, regmap, spi_dev->irq,
++			     spi_dev->modalias);
+ }
+ 
+ static const struct spi_device_id adt7316_spi_id[] = {
+diff --git a/drivers/staging/iio/addac/adt7316.c b/drivers/staging/iio/addac/adt7316.c
+index 861261bf18fc..6622a51db2f9 100644
+--- a/drivers/staging/iio/addac/adt7316.c
++++ b/drivers/staging/iio/addac/adt7316.c
+@@ -15,6 +15,7 @@
+ #include <linux/kstrtox.h>
+ #include <linux/module.h>
+ #include <linux/pm.h>
++#include <linux/regmap.h>
+ #include <linux/string.h>
+ #include <linux/sysfs.h>
+ #include <linux/types.h>
+@@ -180,7 +181,8 @@
+  */
+ 
+ struct adt7316_chip_info {
+-	struct adt7316_bus	bus;
++	struct regmap		*regmap;
++	int			irq;
+ 	struct gpio_desc	*ldac_pin;
+ 	u16			int_mask;	/* 0x2f */
+ 	u8			config1;
+@@ -232,7 +234,7 @@ static ssize_t _adt7316_store_enabled(struct adt7316_chip_info *chip,
+ 	else
+ 		config1 = chip->config1 & ~ADT7316_EN;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG1, config1);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG1, config1);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -301,7 +303,7 @@ static ssize_t adt7316_store_select_ex_temp(struct device *dev,
+ 	if (val)
+ 		config1 |= ADT7516_SEL_EX_TEMP;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG1, config1);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG1, config1);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -342,7 +344,7 @@ static ssize_t adt7316_store_mode(struct device *dev,
+ 	if (!memcmp(buf, "single_channel", 14))
+ 		config2 |= ADT7316_AD_SINGLE_CH_MODE;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG2, config2);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG2, config2);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -435,7 +437,7 @@ static ssize_t adt7316_store_ad_channel(struct device *dev,
+ 
+ 	config2 |= data;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG2, config2);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG2, config2);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -500,7 +502,7 @@ static ssize_t adt7316_store_disable_averaging(struct device *dev,
+ 	if (val)
+ 		config2 |= ADT7316_DISABLE_AVERAGING;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG2, config2);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG2, config2);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -544,7 +546,7 @@ static ssize_t adt7316_store_enable_smbus_timeout(struct device *dev,
+ 	if (val)
+ 		config2 |= ADT7316_EN_SMBUS_TIMEOUT;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG2, config2);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG2, config2);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -587,7 +589,7 @@ static ssize_t adt7316_store_powerdown(struct device *dev,
+ 	if (val)
+ 		config1 |= ADT7316_PD;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG1, config1);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG1, config1);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -630,7 +632,7 @@ static ssize_t adt7316_store_fast_ad_clock(struct device *dev,
+ 	if (val)
+ 		config3 |= ADT7316_ADCLK_22_5;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG3, config3);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG3, config3);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -681,7 +683,7 @@ static ssize_t adt7316_store_da_high_resolution(struct device *dev,
+ 	if (val)
+ 		config3 |= ADT7316_DA_HIGH_RESOLUTION;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG3, config3);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG3, config3);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -732,7 +734,7 @@ static ssize_t adt7316_store_AIN_internal_Vref(struct device *dev,
+ 	else
+ 		config3 = chip->config3 | ADT7516_AIN_IN_VREF;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG3, config3);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG3, config3);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -776,7 +778,7 @@ static ssize_t adt7316_store_enable_prop_DACA(struct device *dev,
+ 	if (val)
+ 		config3 |= ADT7316_EN_IN_TEMP_PROP_DACA;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG3, config3);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG3, config3);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -820,7 +822,7 @@ static ssize_t adt7316_store_enable_prop_DACB(struct device *dev,
+ 	if (val)
+ 		config3 |= ADT7316_EN_EX_TEMP_PROP_DACB;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG3, config3);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG3, config3);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -863,7 +865,7 @@ static ssize_t adt7316_store_DAC_2Vref_ch_mask(struct device *dev,
+ 	dac_config = chip->dac_config & (~ADT7316_DA_2VREF_CH_MASK);
+ 	dac_config |= data;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_DAC_CONFIG, dac_config);
++	ret = regmap_write(chip->regmap, ADT7316_DAC_CONFIG, dac_config);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -923,7 +925,7 @@ static ssize_t adt7316_store_DAC_update_mode(struct device *dev,
+ 	dac_config = chip->dac_config & (~ADT7316_DA_EN_MODE_MASK);
+ 	dac_config |= data << ADT7316_DA_EN_MODE_SHIFT;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_DAC_CONFIG, dac_config);
++	ret = regmap_write(chip->regmap, ADT7316_DAC_CONFIG, dac_config);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -978,8 +980,7 @@ static ssize_t adt7316_store_update_DAC(struct device *dev,
+ 		ldac_config = chip->ldac_config & (~ADT7316_LDAC_EN_DA_MASK);
+ 		ldac_config |= data;
+ 
+-		ret = chip->bus.write(chip->bus.client, ADT7316_LDAC_CONFIG,
+-			ldac_config);
++		ret = regmap_write(chip->regmap, ADT7316_LDAC_CONFIG, ldac_config);
+ 		if (ret)
+ 			return -EIO;
+ 	} else {
+@@ -1025,7 +1026,7 @@ static ssize_t adt7316_store_DA_AB_Vref_bypass(struct device *dev,
+ 	if (val)
+ 		dac_config |= ADT7316_VREF_BYPASS_DAC_AB;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_DAC_CONFIG, dac_config);
++	ret = regmap_write(chip->regmap, ADT7316_DAC_CONFIG, dac_config);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -1069,7 +1070,7 @@ static ssize_t adt7316_store_DA_CD_Vref_bypass(struct device *dev,
+ 	if (val)
+ 		dac_config |= ADT7316_VREF_BYPASS_DAC_CD;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_DAC_CONFIG, dac_config);
++	ret = regmap_write(chip->regmap, ADT7316_DAC_CONFIG, dac_config);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -1129,8 +1130,7 @@ static ssize_t adt7316_store_DAC_internal_Vref(struct device *dev,
+ 			ldac_config = chip->ldac_config | ADT7316_DAC_IN_VREF;
+ 	}
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_LDAC_CONFIG,
+-			ldac_config);
++	ret = regmap_write(chip->regmap, ADT7316_LDAC_CONFIG, ldac_config);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -1148,7 +1148,7 @@ static ssize_t adt7316_show_ad(struct adt7316_chip_info *chip,
+ 			       int channel, char *buf)
+ {
+ 	u16 data;
+-	u8 msb, lsb;
++	unsigned int msb, lsb;
+ 	char sign = ' ';
+ 	int ret;
+ 
+@@ -1158,13 +1158,12 @@ static ssize_t adt7316_show_ad(struct adt7316_chip_info *chip,
+ 
+ 	switch (channel) {
+ 	case ADT7316_AD_SINGLE_CH_IN:
+-		ret = chip->bus.read(chip->bus.client,
+-			ADT7316_LSB_IN_TEMP_VDD, &lsb);
++		ret = regmap_read(chip->regmap, ADT7316_LSB_IN_TEMP_VDD, &lsb);
+ 		if (ret)
+ 			return -EIO;
+ 
+-		ret = chip->bus.read(chip->bus.client,
+-			ADT7316_AD_MSB_DATA_BASE + channel, &msb);
++		ret = regmap_read(chip->regmap,
++				  ADT7316_AD_MSB_DATA_BASE + channel, &msb);
+ 		if (ret)
+ 			return -EIO;
+ 
+@@ -1172,14 +1171,12 @@ static ssize_t adt7316_show_ad(struct adt7316_chip_info *chip,
+ 		data |= lsb & ADT7316_LSB_IN_TEMP_MASK;
+ 		break;
+ 	case ADT7316_AD_SINGLE_CH_VDD:
+-		ret = chip->bus.read(chip->bus.client,
+-			ADT7316_LSB_IN_TEMP_VDD, &lsb);
++		ret = regmap_read(chip->regmap, ADT7316_LSB_IN_TEMP_VDD, &lsb);
+ 		if (ret)
+ 			return -EIO;
+ 
+-		ret = chip->bus.read(chip->bus.client,
+-
+-			ADT7316_AD_MSB_DATA_BASE + channel, &msb);
++		ret = regmap_read(chip->regmap,
++				  ADT7316_AD_MSB_DATA_BASE + channel, &msb);
+ 		if (ret)
+ 			return -EIO;
+ 
+@@ -1187,13 +1184,12 @@ static ssize_t adt7316_show_ad(struct adt7316_chip_info *chip,
+ 		data |= (lsb & ADT7316_LSB_VDD_MASK) >> ADT7316_LSB_VDD_OFFSET;
+ 		return sysfs_emit(buf, "%d\n", data);
+ 	default: /* ex_temp and ain */
+-		ret = chip->bus.read(chip->bus.client,
+-			ADT7316_LSB_EX_TEMP_AIN, &lsb);
++		ret = regmap_read(chip->regmap, ADT7316_LSB_EX_TEMP_AIN, &lsb);
+ 		if (ret)
+ 			return -EIO;
+ 
+-		ret = chip->bus.read(chip->bus.client,
+-			ADT7316_AD_MSB_DATA_BASE + channel, &msb);
++		ret = regmap_read(chip->regmap,
++				  ADT7316_AD_MSB_DATA_BASE + channel, &msb);
+ 		if (ret)
+ 			return -EIO;
+ 
+@@ -1293,10 +1289,10 @@ static ssize_t adt7316_show_temp_offset(struct adt7316_chip_info *chip,
+ 					int offset_addr, char *buf)
+ {
+ 	int data;
+-	u8 val;
++	unsigned int val;
+ 	int ret;
+ 
+-	ret = chip->bus.read(chip->bus.client, offset_addr, &val);
++	ret = regmap_read(chip->regmap, offset_addr, &val);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -1325,7 +1321,7 @@ static ssize_t adt7316_store_temp_offset(struct adt7316_chip_info *chip,
+ 
+ 	val = (u8)data;
+ 
+-	ret = chip->bus.write(chip->bus.client, offset_addr, val);
++	ret = regmap_write(chip->regmap, offset_addr, val);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -1442,7 +1438,8 @@ static ssize_t adt7316_show_DAC(struct adt7316_chip_info *chip,
+ 				int channel, char *buf)
+ {
+ 	u16 data = 0;
+-	u8 msb, lsb, offset;
++	unsigned int msb, lsb;
++	u8 offset;
+ 	int ret;
+ 
+ 	if (channel >= ADT7316_DA_MSB_DATA_REGS ||
+@@ -1455,14 +1452,14 @@ static ssize_t adt7316_show_DAC(struct adt7316_chip_info *chip,
+ 	offset = chip->dac_bits - 8;
+ 
+ 	if (chip->dac_bits > 8) {
+-		ret = chip->bus.read(chip->bus.client,
+-			ADT7316_DA_DATA_BASE + channel * 2, &lsb);
++		ret = regmap_read(chip->regmap,
++				  ADT7316_DA_DATA_BASE + channel * 2, &lsb);
+ 		if (ret)
+ 			return -EIO;
+ 	}
+ 
+-	ret = chip->bus.read(chip->bus.client,
+-		ADT7316_DA_DATA_BASE + 1 + channel * 2, &msb);
++	ret = regmap_read(chip->regmap,
++			  ADT7316_DA_DATA_BASE + 1 + channel * 2, &msb);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -1501,15 +1498,15 @@ static ssize_t adt7316_store_DAC(struct adt7316_chip_info *chip,
+ 			lsb_reg = lsb << ADT7316_DA_12_BIT_LSB_SHIFT;
+ 		else
+ 			lsb_reg = lsb << ADT7316_DA_10_BIT_LSB_SHIFT;
+-		ret = chip->bus.write(chip->bus.client,
+-			ADT7316_DA_DATA_BASE + channel * 2, lsb_reg);
++		ret = regmap_write(chip->regmap,
++				   ADT7316_DA_DATA_BASE + channel * 2, lsb_reg);
+ 		if (ret)
+ 			return -EIO;
+ 	}
+ 
+ 	msb = data >> offset;
+-	ret = chip->bus.write(chip->bus.client,
+-		ADT7316_DA_DATA_BASE + 1 + channel * 2, msb);
++	ret = regmap_write(chip->regmap,
++			   ADT7316_DA_DATA_BASE + 1 + channel * 2, msb);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -1618,10 +1615,10 @@ static ssize_t adt7316_show_device_id(struct device *dev,
+ {
+ 	struct iio_dev *dev_info = dev_to_iio_dev(dev);
+ 	struct adt7316_chip_info *chip = iio_priv(dev_info);
+-	u8 id;
++	unsigned int id;
+ 	int ret;
+ 
+-	ret = chip->bus.read(chip->bus.client, ADT7316_DEVICE_ID, &id);
++	ret = regmap_read(chip->regmap, ADT7316_DEVICE_ID, &id);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -1636,10 +1633,10 @@ static ssize_t adt7316_show_manufactorer_id(struct device *dev,
+ {
+ 	struct iio_dev *dev_info = dev_to_iio_dev(dev);
+ 	struct adt7316_chip_info *chip = iio_priv(dev_info);
+-	u8 id;
++	unsigned int id;
+ 	int ret;
+ 
+-	ret = chip->bus.read(chip->bus.client, ADT7316_MANUFACTURE_ID, &id);
++	ret = regmap_read(chip->regmap, ADT7316_MANUFACTURE_ID, &id);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -1655,10 +1652,10 @@ static ssize_t adt7316_show_device_rev(struct device *dev,
+ {
+ 	struct iio_dev *dev_info = dev_to_iio_dev(dev);
+ 	struct adt7316_chip_info *chip = iio_priv(dev_info);
+-	u8 rev;
++	unsigned int rev;
+ 	int ret;
+ 
+-	ret = chip->bus.read(chip->bus.client, ADT7316_DEVICE_REV, &rev);
++	ret = regmap_read(chip->regmap, ADT7316_DEVICE_REV, &rev);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -1673,10 +1670,10 @@ static ssize_t adt7316_show_bus_type(struct device *dev,
+ {
+ 	struct iio_dev *dev_info = dev_to_iio_dev(dev);
+ 	struct adt7316_chip_info *chip = iio_priv(dev_info);
+-	u8 stat;
++	unsigned int stat;
+ 	int ret;
+ 
+-	ret = chip->bus.read(chip->bus.client, ADT7316_SPI_LOCK_STAT, &stat);
++	ret = regmap_read(chip->regmap, ADT7316_SPI_LOCK_STAT, &stat);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -1779,11 +1776,11 @@ static irqreturn_t adt7316_event_handler(int irq, void *private)
+ {
+ 	struct iio_dev *indio_dev = private;
+ 	struct adt7316_chip_info *chip = iio_priv(indio_dev);
+-	u8 stat1, stat2;
++	unsigned int stat1, stat2;
+ 	int ret;
+ 	s64 time;
+ 
+-	ret = chip->bus.read(chip->bus.client, ADT7316_INT_STAT1, &stat1);
++	ret = regmap_read(chip->regmap, ADT7316_INT_STAT1, &stat1);
+ 	if (!ret) {
+ 		if ((chip->id & ID_FAMILY_MASK) != ID_ADT75XX)
+ 			stat1 &= 0x1F;
+@@ -1832,7 +1829,7 @@ static irqreturn_t adt7316_event_handler(int irq, void *private)
+ 							    IIO_EV_DIR_EITHER),
+ 				       time);
+ 		}
+-	ret = chip->bus.read(chip->bus.client, ADT7316_INT_STAT2, &stat2);
++	ret = regmap_read(chip->regmap, ADT7316_INT_STAT2, &stat2);
+ 	if (!ret) {
+ 		if (stat2 & ADT7316_INT_MASK2_VDD)
+ 			iio_push_event(indio_dev,
+@@ -1851,7 +1848,7 @@ static int adt7316_setup_irq(struct iio_dev *indio_dev)
+ 	struct adt7316_chip_info *chip = iio_priv(indio_dev);
+ 	int irq_type, ret;
+ 
+-	irq_type = irq_get_trigger_type(chip->bus.irq);
++	irq_type = irq_get_trigger_type(chip->irq);
+ 
+ 	switch (irq_type) {
+ 	case IRQF_TRIGGER_HIGH:
+@@ -1867,7 +1864,7 @@ static int adt7316_setup_irq(struct iio_dev *indio_dev)
+ 		break;
+ 	}
+ 
+-	ret = devm_request_threaded_irq(&indio_dev->dev, chip->bus.irq,
++	ret = devm_request_threaded_irq(&indio_dev->dev, chip->irq,
+ 					NULL, adt7316_event_handler,
+ 					irq_type | IRQF_ONESHOT,
+ 					indio_dev->name, indio_dev);
+@@ -1916,7 +1913,7 @@ static ssize_t adt7316_set_int_mask(struct device *dev,
+ 	else
+ 		mask = ADT7316_INT_MASK2_VDD;	/* disable vdd int */
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_INT_MASK2, mask);
++	ret = regmap_write(chip->regmap, ADT7316_INT_MASK2, mask);
+ 	if (!ret) {
+ 		chip->int_mask &= ~ADT7316_VDD_INT_MASK;
+ 		chip->int_mask |= data & ADT7316_VDD_INT_MASK;
+@@ -1930,7 +1927,7 @@ static ssize_t adt7316_set_int_mask(struct device *dev,
+ 			/* mask in reg is opposite, set 1 to disable */
+ 			mask = (~data) & ADT7316_TEMP_AIN_INT_MASK;
+ 	}
+-	ret = chip->bus.write(chip->bus.client, ADT7316_INT_MASK1, mask);
++	ret = regmap_write(chip->regmap, ADT7316_INT_MASK1, mask);
+ 
+ 	chip->int_mask = mask;
+ 
+@@ -1944,7 +1941,7 @@ static inline ssize_t adt7316_show_ad_bound(struct device *dev,
+ 	struct iio_dev_attr *this_attr = to_iio_dev_attr(attr);
+ 	struct iio_dev *dev_info = dev_to_iio_dev(dev);
+ 	struct adt7316_chip_info *chip = iio_priv(dev_info);
+-	u8 val;
++	unsigned int val;
+ 	int data;
+ 	int ret;
+ 
+@@ -1952,7 +1949,7 @@ static inline ssize_t adt7316_show_ad_bound(struct device *dev,
+ 	    this_attr->address > ADT7316_EX_TEMP_LOW)
+ 		return -EPERM;
+ 
+-	ret = chip->bus.read(chip->bus.client, this_attr->address, &val);
++	ret = regmap_read(chip->regmap, this_attr->address, &val);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -2001,7 +1998,7 @@ static inline ssize_t adt7316_set_ad_bound(struct device *dev,
+ 
+ 	val = (u8)data;
+ 
+-	ret = chip->bus.write(chip->bus.client, this_attr->address, val);
++	ret = regmap_write(chip->regmap, this_attr->address, val);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -2037,7 +2034,7 @@ static ssize_t adt7316_set_int_enabled(struct device *dev,
+ 	if (val)
+ 		config1 |= ADT7316_INT_EN;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG1, config1);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG1, config1);
+ 	if (ret)
+ 		return -EIO;
+ 
+@@ -2172,8 +2169,8 @@ static const struct iio_info adt7516_info = {
+ /*
+  * device probe and remove
+  */
+-int adt7316_probe(struct device *dev, struct adt7316_bus *bus,
+-		  const char *name)
++int adt7316_probe(struct device *dev, struct regmap *regmap,
++		  int irq, const char *name)
+ {
+ 	struct adt7316_chip_info *chip;
+ 	struct iio_dev *indio_dev;
+@@ -2186,7 +2183,8 @@ int adt7316_probe(struct device *dev, struct adt7316_bus *bus,
+ 	/* this is only used for device removal purposes */
+ 	dev_set_drvdata(dev, indio_dev);
+ 
+-	chip->bus = *bus;
++	chip->regmap = regmap;
++	chip->irq = irq;
+ 
+ 	if (name[4] == '3')
+ 		chip->id = ID_ADT7316 + (name[6] - '6');
+@@ -2224,17 +2222,17 @@ int adt7316_probe(struct device *dev, struct adt7316_bus *bus,
+ 	indio_dev->name = name;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 
+-	if (chip->bus.irq > 0) {
++	if (chip->irq > 0) {
+ 		ret = adt7316_setup_irq(indio_dev);
+ 		if (ret)
+ 			return ret;
+ 	}
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG1, chip->config1);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG1, chip->config1);
+ 	if (ret)
+ 		return -EIO;
+ 
+-	ret = chip->bus.write(chip->bus.client, ADT7316_CONFIG3, chip->config3);
++	ret = regmap_write(chip->regmap, ADT7316_CONFIG3, chip->config3);
+ 	if (ret)
+ 		return -EIO;
+ 
+diff --git a/drivers/staging/iio/addac/adt7316.h b/drivers/staging/iio/addac/adt7316.h
+index f208f0d3583a..62f85f820378 100644
+--- a/drivers/staging/iio/addac/adt7316.h
++++ b/drivers/staging/iio/addac/adt7316.h
+@@ -11,20 +11,12 @@
+ #include <linux/types.h>
+ #include <linux/pm.h>
+ 
+-#define ADT7316_REG_MAX_ADDR		0x3F
+-
+-struct adt7316_bus {
+-	void *client;
+-	int irq;
+-	int (*read)(void *client, u8 reg, u8 *data);
+-	int (*write)(void *client, u8 reg, u8 val);
+-	int (*multi_read)(void *client, u8 first_reg, u8 count, u8 *data);
+-	int (*multi_write)(void *client, u8 first_reg, u8 count, u8 *data);
+-};
++struct device;
++struct regmap;
+ 
+ extern const struct dev_pm_ops adt7316_pm_ops;
+ 
+-int adt7316_probe(struct device *dev, struct adt7316_bus *bus,
+-		  const char *name);
++int adt7316_probe(struct device *dev, struct regmap *regmap,
++		  int irq, const char *name);
+ 
+ #endif
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.43.0
 
