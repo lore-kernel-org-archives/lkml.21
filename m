@@ -1,90 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797528147;
-	b=QeiBJq2J6ekw8iQgS0+/js3wVUIm29rZ6SX5Ku3jMw+O2hSAivUIWLad+nq9uAR+rV1j
-	 vMbJzAAR2f7SNCYUUMp5LcgS2apA23OMfuoey1pFK4sgyPgSJX12+MW23LM4ZzwUH5WT+
-	 n/IoGVpEJHuGVICnle9blsM2MSSLX63vUUglB+r8RWGFFooC/6wIv0SRSdxdf/yBR0CLH
-	 +Jq2ZlJ9v/SYgvc3EjBNryvUxMe1XxZZfB1ulY2xHccLCVbMCBxjHa2VDeojYCVs1QSKs
-	 MRBpaF4qG4BCvxPoOVsDxBThF0b8fJXignU7rwgXwAl1CGGAgiz4l486FN265PjPoVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528147;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=GC4kySxEOFFO2bUBu+wHNcmhazTON328nnjAnZO5e+s=;
-	b=foCtAIu0n3S9XIh5L7LV18H5MkbLotsE/lj3pm/6+oDMH0cSyFVdblHRZk4JzAVlFwbG
-	 Yhx3RwymsVLpWCIgBWPQ6VvG71BzA3WmrUXUoVkAXQKgOqpOA9OdIodi2Mnn6M4xO9n9J
-	 j2ilLFzv1zbsuIW41s6Y23x6qmMl/B4XMbvNSda+4naNjL81JTAicn2h3FNIC5Hh8qJ08
-	 3LHusyCegEr+p4VYyAxHMQLWpAvusgEuBK3dq0nsWD1bSaonDXrzndRLcehYtqZbm8qfz
-	 Z3m1V/82ceJLxvsqaBPefkJmzi/d1ktm3e9oGmevjfOGqAlgqEYaK1T9P9uuEK2MgCw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=P074sbVN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797528161;
+	b=Ts+rI/umM4X5cuXcd5PgC5EcukT8wUlFJEk6RfZvbeik64U0F8LVi911tR1rFQ8TbSba
+	 UDE40CdXyZb1GRBM6FjeJQEJQ34r64hQUcCwjBgcvSVNZcH5vF0ERGehJimskvh3J/Tjt
+	 PUtHwuFbef/aJwgrnySwNYqDYZoTgzFbFkUnqxWIZRMvIMuKXrkT06z6kbGb2kIabe9Bp
+	 NBkNn5j0PhTL1hoNJAk5WpJIteHeSCyYXz09rAY8+SwGUJB+ysANfv11lbokY0usd0W3n
+	 2HFWk/ROQtKu0PIUW28ls1mqHmQsqXs2jAQjtv+3oxlWvSIU3bq2seavCkSSU70tTvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528161;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Qn55dsP3vGNhrnRXjlnmPLzY2rmw0gs9ycKttnxmuuo=;
+	b=H66tG1q5Nt2652ct5BFc1F9rK+/f3kDDf/WEcRbcXqv3CWDYsVT2sGf6csHX8MzHZquH
+	 2dqvNM8DxcumGNQzbdnHFhIb9cOjjp3Xvq/Wrjm7fQgcn9JZWU98MaKUIp0AFa6qAoFTB
+	 wVuNfdPD44Kr4ZByPNrActSuWjdL7AMd+ws7lI/18UmrGmyldnetfHyvLGViYA/VSLZpM
+	 WWTzqOCSDN6/JbDmW2R1u2YdywP+vBiqM0N71XpgIODYae7OBvSNnCFi4SuJzI6S8+AFF
+	 eewInrSBQSGvH8Y1SwsF6gN/mjHXC+Dc59GrJfdQxsZcg6G7UOIgG06ICNwGKzcS6gg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I4JkKFf0;
+	arc=none smtp.remote-ip=95.215.58.171
+Received: from mta1.migadu.com (out-171.mta1.migadu.com [95.215.58.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62BBF606A681;
-	Thu, 17 Dec 2026 17:22:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62BBF606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124B8606A338
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:22:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 124B8606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=P074sbVN
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 7F3942020E6;
-	Thu, 17 Dec 2026 18:22:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797528140;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GC4kySxEOFFO2bUBu+wHNcmhazTON328nnjAnZO5e+s=;
-	b=P074sbVNKvuHJJTgPcioXkmGICYyr6OT1F5KFBfvD+8CwffrlcGH6mqib4fPXIp/VuuVad
-	0wdbFbIGTUqOB56ChMSaHy7sd4JTg0PSa9mc2rsZ8QTk9C0DfdQncDyk8hS69rFYkgUViS
-	bDHjOYlxw8k6rEj0c4e1YsTToKeTk7pCAmFiCISjJwBgWyvspHz2uyF1i03aLmPulftLOO
-	69vEnKv3pkGrurXK2MIEdPVMt4wIFtwVvknLIRxm1eBxw6lnHz4fcifswZjwr1B6uMbkIB
-	DcyZIKV5l/AdGORy5Os2RTHsrH0TSlGRm+sCkxBBF6+SfkhjOc9hOIapE2gPJQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797528140; a=rsa-sha256;
-	cv=none;
-	b=ChCT25C3TwZmFkVDTOmMaBuIgDxV5G+w1iUucNfGzaLCRpWtTB47jfAsSjZTOgrLvjBGUf
-	9KONfXNEIXmT1WIBRpyS22mKcGKg+iF8Yn4u/t2Bl5oSOx2M3pF43BHh1iVoqZQ692nXqV
-	CXhr0UTNKKFyZSPj0Db0l5u0Z97QUQo2noXXbH/ktQVx+vWRe9R5bsBuCCXU9//rr6cXcu
-	5rmj31HrjLJGbHhhw6XTyXy1NVFg3ZFaNSSFaT+Q/G2x28FPxgOTJ8kS2ZbyTf/d4iTLDS
-	7bwfWD83pYvTDEk0Q4N2ib9vq7cETSoBoTU6KSMVtA5QTji7NBe8RaQ5xZEdAA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797528140;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GC4kySxEOFFO2bUBu+wHNcmhazTON328nnjAnZO5e+s=;
-	b=ajMfHQD6CwsxL37CUMOkvXl/O+ljXh6Zbwv3SSScDFdp8LEoJLm0w/O3BSTnblp1Eoq14k
-	i19xIO0Lt304BHKW78EK4R7mGPAKVOz9GHiF6xhc2XI8NSKDCkZvoW4dA9JStP3UdGUQae
-	znqcyXWPCnxzIavRu/CqOia6ZRXqe8B8Fc87Vv3fEv/HBePsTGL+0LhYSGxhJ8ZRWZJ7y0
-	6qoL9VQqWJ46D/QTYJTBCmL7/Tftq/KJZ31b2o14qyQCfT79ks+u4TZe76d0JxY3g99wpO
-	+IOs1urEfM9aH7MqY/Q4OKRMiXl1FKxQnMo/iwOTuvGWaGPsRlLH5jVdVIrc8A==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 61D801BFABC; Thu, 17 Dec 2026 18:22:20 +0100 (CET)
-Date: Thu, 17 Dec 2026 18:22:20 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: github@szelinsky.de, kory.maincent@bootlin.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 4/4] net: pse-pd: pd692x0: restore the firmware state
- when prepare fails
-Message-ID: <ayQaTF6HLGEy-aFL@pengutronix.de>
-References: <20261212203813.2704048-5-github@szelinsky.de>
- <179742471675.3136.2831325888071336452@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I4JkKFf0
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xG088Bg+f55YJBSg5Y4mQY5eXUdS+F4cfSnRQbJufkA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797528157; v=1; x=1798132957;
+ b=I4JkKFf0OmPUYdgyO2yeJIh2vsk6juMAMfZ/4bkJY0Ae7/2IAdkuw8xcjy1PgAYS/BS8f120
+ 4lJYYKibWfMYvr0ya5JuhEe7WOW/roP6NYfC3jpRW684JYMoEyqEl+jOwj639UhGjBxss2SGpBK
+ kIri8RZTI7JKJV3N3LLBJRe8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 89f13267f0f0affe;
+	Thu, 17 Dec 2026 17:22:37 +0000
+X-Mizu-Trace-ID: 89f13267f0f0affe
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 09:22:32 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Michal Hocko <mhocko@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, David Rientjes <rientjes@google.com>, linux-mm@kvack.org, 
+	LKML <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>
+Subject: Re: [PATCH] oom: oom patches will be routed through a git tree
+Message-ID: <ayQaHTWYG0j9oAkR@linux.dev>
+References: <20261217153404.454039-1-mhocko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,27 +64,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179742471675.3136.2831325888071336452@kernel.org>
+In-Reply-To: <20261217153404.454039-1-mhocko@kernel.org>
 
-On Wed, Dec 16, 2026 at 12:38:36PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] In pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c), a
->   failed PD692X0_MSG_DOWNLOAD_CMD exchange (pd692x0_sendrecv_msg()…
+On Thu, Dec 17, 2026 at 04:34:04PM +0100, Michal Hocko wrote:
+> From: Michal Hocko <mhocko@suse.com>
+> 
+> related changes (those that are covered by "MEMORY MANAGEMENT - OOM KILLER"
+> entries) are maintained through a dedicated git branch in the memch git
+> tree (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git oom/for-next)
+> PRs will then be routed through David's mm tree.
+> 
+> There are not that many changes to warrant a dedicated tree so this will
+> piggy back on the memcg tree I have access to already.
+> 
+> This is effective since 7.4 release cycle concludes.
+> 
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
 
-The last paragraph of your commit message seems to answer it, so a short
-reply should be enough. No need to respin for it.
-
-Thank you!
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
