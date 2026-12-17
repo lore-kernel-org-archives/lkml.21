@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797548070;
-	b=IHgtz2en2mwG/yfpn9jtupsSKhU1Jy+Tnao5DbFNI37YTFkiZnw6Nkq4qx30UwqfuO6r
-	 OevQMDShF4sudWKqhWs21iw8+4iZDfCcsunniuQNGcrLdNRiEeG3H2D/4/MpmrLbSB4yP
-	 E9zwkXit8sTyEBUvbdJR1ovSpk3LhDLPIId8dPD/rizj3fbjtAlzxSqqOXSQFm79trgtr
-	 lVwRzClZfdo4hwUrlE9BfLaugrQdiq8VvLzUex38bWS4N6TPBuKsgQzZZwAyVmeR0uv9s
-	 7ac8qwR1vAjhiQlKW8B6P1mWVC2ae/TnLR3A1RCLZltdPHcsSEXG2VzGlQ79XWQKO4g==
+	t=1797548073;
+	b=cS+K6EiFH10nUsSUfo4bh1pgi4oydE27JqGcT8c4Xa1+9w7fyvyf42Z1fceeVxc5TdlL
+	 iB1+89mVqJ+InuBL/JZM/mQ8/GHgSx2maZnEQ4HQQ3G7sn9ptw/TlCEe5iDf/X+qabxuv
+	 iVuPftSnkrWGFLHbXitElaZsAAMOyOXEyV8LNVl+1qtk+XPSt1hijh9tCs2euE9NugUCT
+	 +iBcMxzoX2YrTNm5XwelYhgTl+WPcfRDgBC0uCVeA2bkLN/YyusX7lFZoG+FvHO0qKVTe
+	 SUsrU8j+ikvLcSadXcHTknjagMnDLsLsECrdat9N06/vjoqAwAWT5hkYd23Kbc9iOCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548073;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=1FXpnxsfN6lovt1OtPolYDElA3+QegumAzU+Fu8wPdc=;
-	b=rbl8ViTOrafzsf1jjrNuiqmQT7IkThs9rpVByVaiDBorqoc4Txpos/qc1IDwAgZsSF/E
-	 0HDzc1jyClzUvPBYlfTvRQJaFGW0V6PvoJXkbrg7J51B4mC4L8Fwz32Ap4zH+nukB4Y01
-	 AND7DkgAJr2cEPAem0oVNEn/qTVhtOBY/ZljeDG29j9jrEXJSXUle/tLlAqcULV/aVi3J
-	 7FcPEAMiMZf+jDQ0ZNUjP7whK+jHpVUoENBWnI6kIY5PY9UiMVdeS6NKGJyaRRT+sriKd
-	 hlLOG2ELnre1BOuPkLhVu6rYvHerA6x1d/4NuneLZUW2PgJ0egoHr6lJNgQxvI8lBaA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=j6kfgilt1BM68/F6UuMuTec1UPNVGp3fsFYdK1pMnzw=;
+	b=tQvpVArj589pSGzWPesis50YCwSj1JLnh3GNnzdPi5eyseQqg2WRVoj1QdMMbR+HX2GV
+	 m5SDwzZ+LNLnVx5T7CzzisX1sU7KoesMaAgABioTkiLxQ+CiTmfhFZMcAm/OIQ3tWDGm6
+	 qje/uiiy4XYNDvBQV08cIpR+r4jdblU+EOPAo/nWnoomas4DHPQqFtV3h+tH5KvQA/04u
+	 ANK5AIa+mEiBRJ2rISKZSubyrCzCCKb3zJ7zkVD2+Z/3DCbhHAscorKZbeggOKKoWAAjt
+	 Da6PBh/SSQAYklYumNcsAyd9K/iRdqBD8tRlePxM1eOIcRJ2NhV8/dt0YuTBzzBNj6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fnB7hQD9;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lMsRfDrs;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 689DF606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:54:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 689DF606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468F0606A682
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 468F0606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fnB7hQD9
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0329e57eeso11974135ad.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:54:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lMsRfDrs
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-85d630e451aso1398847a34.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:54:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797548070; x=1798152870; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1FXpnxsfN6lovt1OtPolYDElA3+QegumAzU+Fu8wPdc=;
-        b=fnB7hQD9m+9QtJntwfTXmx5VybD3pYpkVQDF7sQuvEUEd0U/bfeGckTvMNoCjuLnFW
-         wzYZx/Xqt4DnK3hUUZul5RcuVY/MT38w2e3Cj9T43gTYoJTZ2pb9MxAYBc31QNiNkFVn
-         5WAe9rNo5dx8QNUh5U0WGfU4xpWB3qCMb/q3GM33twn/huJKl6YZwwG6uXC0HTiHOzmq
-         xTsTdTcuBIC678yeW8jQfGyDFiy1XoG3sigFELPipj7hMbP7Y7yaLXCKp93E6jc+aYoI
-         lZfsxUaCoza8bC7eYziQVSI3E6ptcClRPBmJ2pT6x30FRIG+TeNDM7hNFjERAJKFlDVu
-         q5mA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797548070; x=1798152870;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797548072; x=1798152872; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1FXpnxsfN6lovt1OtPolYDElA3+QegumAzU+Fu8wPdc=;
-        b=s1n2boySS3N4vlKV6D1GsoDJOMJXgDSQOfizUJSotCABGY/B02GIcfQLg7vmDku8Xg
-         MI5YBYb9u7yyB4CqS3JpjQhsDlVR6UD+ACFommD2Tkz99f8L6ywlCRQsmUk4zriQ4itZ
-         YqHDLLfBmrcW3T0o6A3K3LsHt8FBP5W6/PFd4MJ1GiUlY+aKXyot/uhdOHvb3wes4hgL
-         pFi47OikkVK8mV7zTtcqFGa3vCUziZBtOZUFVxJ/HgpDuP6krqG/0pPm5NCNNntaL0zR
-         hEAwKX7qfVX/yDPyXOCpRKTBG83qjLLKXIXRmXOhvkvnHikvLrA5eBWDisMU+THB/djU
-         hMHg==
-X-Forwarded-Encrypted: i=1; AL+hErFkTsDqlmLKWGauhWvbSTk8ZdBo2nHs5rEsLLcxvwpWhBi1VRr4RP7+56HOmBNBnOh+JcPiLH8tfl8XdHI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTQAOnSh3TUnlxmDrIg73E8+zJpZCXwhvsXiIqQ9wmlbCORtKz
-	MpHqbL99y7eqZadmm58+Nam3UGMnXhVb/j7h/WkBiyG9EyORr7XCEWr6TySmmxpodV+CLUxcX2H
-	5Ky/sPvTxTFd4hNReej29w+IPOJvuPnKCQw==
-X-Received: from pjbse16.prod.google.com ([2002:a17:90b:5190:b0:3b9:4d8a:cd78])
+        bh=j6kfgilt1BM68/F6UuMuTec1UPNVGp3fsFYdK1pMnzw=;
+        b=lMsRfDrs/MQV0vCmFJryPgAgIW35o1/CWvCyA7w+rdud28E2XfM/9ajJU2Ff2LjCSZ
+         v1Tkmv2TnUXq1Pr1StGvsLuSBHwGP/DaU/Km96cS1etvCOgtz8Zv+7YS6UVEmZlCBgqF
+         AJbqscGd3VTKE75qvm5ylEusmNNvkKa/pLo0h41v6y5+bK9ve6KpTqmfbxIdfIyHCgVH
+         T2rCtLKX4J76aOsjxh4HwSKPo2/WYfX8nNHUsrjouB/Nv6sRG4diM7viuClVDz6LLwBa
+         jEFBpgMsO5T3yRjd2XaxQv2pWA+VDo1DEJ/OBBA0bXgqaKa5mWM5QUN4lrZJR5PZZPEP
+         8JPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797548072; x=1798152872;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=j6kfgilt1BM68/F6UuMuTec1UPNVGp3fsFYdK1pMnzw=;
+        b=BpHJ36q0Ws21A4MxFGTwFWFUCaOAOzuvlk2gUUXv9D15pddo0BfVz0OF2HTCZQkVn7
+         eNv8mSqyMsoWVn8DfROwr+2ZYGzR0pSO6JfHVkJO1xsDKY4LIlbN7/GZ25/BuskdgueX
+         PDkik/pxKDo4n9pJccm+8ulobsXXRiBOFk0kLeAGoKghv6iIpyMITCvLj6pApMIpClcn
+         fnSlUJ1FDUud42BkDFTn24Qf/HViTb/MwEg4PSkq8jBuc07GkbwLVglcI3ZTJ1veRUmn
+         Rms9U0T3SnrvIX/v3tNL9F7mdxzjPvEXD1KIS4IvGIiRNODE9iUTzwT5uYPt87nxAYmJ
+         Gz1g==
+X-Forwarded-Encrypted: i=1; AL+hErF+mvQmId3nTBLljj+ihgXizzGYMbtDKTj2NBFaeZdsxMX6EDGz59Ghl68iY11A9IHACTr/TrWTP9WsO1c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOjE7zbQO95nU61T8JUo6LGn1oxp4snfRG1S2edam2NIX6Dn4T
+	0IAP6RHFfVpGI053R7dFDUPnhzGkt1/Gz4ERjD39T/59IvGpQzvd/wH90PzZ9S1kKA2KbNUlxwG
+	5el4TfqFjJiUsVFWmDb6Khhq+ljNlSCEvgA==
+X-Received: from jaic19.prod.google.com ([2002:a05:6638:e0d3:b0:624:4795:b055])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:49:b0:3b4:1352:6ae with SMTP id 98e67ed59e1d1-3b970170333mr2527248a91.30.1797548069593;
- Thu, 17 Dec 2026 14:54:29 -0800 (PST)
-Date: Thu, 17 Dec 2026 22:54:26 +0000
+ 2002:a05:6808:15a4:b0:582:3f78:8def with SMTP id 5614622812f47-5827266c0cfmr2675460b6e.18.1797548071908;
+ Thu, 17 Dec 2026 14:54:31 -0800 (PST)
+Date: Thu, 17 Dec 2026 22:54:27 +0000
+In-Reply-To: <20261217225428.2470806-1-rathodpriyank@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,77 +79,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261217225428.2470806-1-rathodpriyank@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217225428.2470806-1-rathodpriyank@google.com>
-Subject: [PATCH 0/2] RDMA/irdma: Skip hardware teardown when PCI function is unreachable
+Message-ID: <20261217225428.2470806-2-rathodpriyank@google.com>
+Subject: [PATCH 1/2] RDMA/irdma: Make reset and vchnl_up flags plain bools
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
 	Leon Romanovsky <leon@kernel.org>
 Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-During DPC containment or surprise removal, irdma's auxiliary remove and
-teardown paths still issue BAR0 register accesses and adminq/virtchnl
-commands to an unreachable PCI function, resulting in Unsupported Request
-completions that firmware-first x86_64 platforms escalate to a machine
-check and arm64 root complexes can report as SError.
+rf->reset and sc_dev.vchnl_up are 1-bit bitfields written without a
+lock from several contexts: CQP timeout handling, the IIDC event
+handlers and the virtual channel timeout. A bitfield store is a
+read-modify-write of the whole storage unit, so it can race with stores
+to neighbouring flags:
 
-- Patch 1 converts rf->reset and sc_dev.vchnl_up from 1-bit bitfields to
-  plain bools so lockless updates cannot race with neighbouring flags.
-- Patch 2 probes PCI presence at coarse teardown, error, and timeout
-  boundaries, latches unreachability with release/acquire ordering, skips
-  hardware teardown and doorbell/MMIO writes once unreachable (while
-  keeping normal queue teardown for AER-only frozen-but-present recovery
-  and online function resets), and replaces the atomic AH create callback
-  with a refcounted completion path to avoid UAF on early abort/timeout.
+- rf->reset shares its byte with rf->hwqp1_rsvd, which QP create and
+  destroy update at runtime. A lost store can leave a reset unnoticed,
+  so CQP commands keep being posted, or corrupt the QP1 reservation.
+- sc_dev.vchnl_up shares its byte with sc_dev.ceq_valid, which CEQ 0
+  setup and teardown update.
 
-Reproduction steps:
-1. Bind the parent NIC driver (ice or idpf) and irdma to a device below a
-   DPC-capable Root Port or Downstream Port.
-2. Trigger DPC containment on the upstream port (e.g. via DPC Software
-   Trigger in ECAP_DPC+0x6, surprise link-down, or error injection):
-   - On ice, .error_detected() unplugs the auxiliary device before link
-     reset, running icrdma_remove() while the function is unreachable.
-   - After a failed recovery (or surprise removal), triggering sysfs
-     removal (`echo 1 > /sys/bus/pci/devices/<pf_bdf>/remove`) runs
-     irdma teardown (irdma_destroy_cqp(), IRQ/AEQ/CEQ/HMC teardown)
-     against an unreachable BAR0.
-3. Before this series, BAR0 reads/writes complete with Unsupported
-   Request, triggering a machine check on firmware-first x86_64 hosts or
-   SError on arm64.  After this series, unreachability is latched, BAR0
-   and adminq/virtchnl teardown accesses are skipped, and software/DMA
-   resources are freed cleanly.
+Make both flags standalone bools so their stores no longer touch other
+flags.
 
-Testing:
-- I reproduced the BAR0 UR teardown crash on real Gen3 RDMA NIC hardware
-  during DPC containment and post-failure sysfs removal, and validated an
-  earlier version of the teardown guard across x86_64 and arm64 servers.
-- I build-tested these exact commits with W=1 C=2 across default,
-  CONFIG_PCIE_DPC=n, and CONFIG_PCIEAER=n configs (0 new warnings) and
-  runtime-verified them with an out-of-tree KUnit suite on x86_64 QEMU
-  (CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y, CONFIG_PROVE_RAW_LOCK_NESTING=y,
-  CONFIG_DEBUG_ATOMIC_SLEEP=y): 8/8 passed with 0 KASAN, lockdep, or
-  kernel warnings.
+Fixes: d6ed4b69b8ea ("RDMA/irdma: Add GEN3 virtual QP1 support")
+Fixes: d5edd33364a5 ("RDMA/irdma: Add GEN3 core driver support")
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
+ drivers/infiniband/hw/irdma/main.h | 2 +-
+ drivers/infiniband/hw/irdma/type.h | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Priyank Rathod (2):
-  RDMA/irdma: Make reset and vchnl_up flags plain bools
-  RDMA/irdma: Skip hardware teardown when the PCI function is
-    unreachable
-
- drivers/infiniband/hw/irdma/cm.c         |   5 +-
- drivers/infiniband/hw/irdma/ctrl.c       |   8 +-
- drivers/infiniband/hw/irdma/hmc.c        |   5 +
- drivers/infiniband/hw/irdma/hw.c         | 102 ++++++++++++++-----
- drivers/infiniband/hw/irdma/i40iw_if.c   |   3 +-
- drivers/infiniband/hw/irdma/icrdma_if.c  |  24 ++++-
- drivers/infiniband/hw/irdma/ig3rdma_if.c |  15 ++-
- drivers/infiniband/hw/irdma/main.c       |   2 +
- drivers/infiniband/hw/irdma/main.h       |  91 ++++++++++++++++-
- drivers/infiniband/hw/irdma/puda.c       |   3 +
- drivers/infiniband/hw/irdma/type.h       |   2 +-
- drivers/infiniband/hw/irdma/utils.c      |  55 ++++++----
- drivers/infiniband/hw/irdma/verbs.c      | 123 +++++++++++++++++++----
- drivers/infiniband/hw/irdma/virtchnl.c   |  20 ++--
- 14 files changed, 363 insertions(+), 95 deletions(-)
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+diff --git a/drivers/infiniband/hw/irdma/main.h b/drivers/infiniband/hw/irdma/main.h
+index 8c17a201c1fd..0254cd925ab9 100644
+--- a/drivers/infiniband/hw/irdma/main.h
++++ b/drivers/infiniband/hw/irdma/main.h
+@@ -258,7 +258,7 @@ struct irdma_gen_ops {
+ };
+ 
+ struct irdma_pci_f {
+-	bool reset:1;
++	bool reset;
+ 	bool rsrc_created:1;
+ 	bool msix_shared:1;
+ 	bool hwqp1_rsvd:1;
+diff --git a/drivers/infiniband/hw/irdma/type.h b/drivers/infiniband/hw/irdma/type.h
+index 8b4d2c0b283f..5342e3e446d2 100644
+--- a/drivers/infiniband/hw/irdma/type.h
++++ b/drivers/infiniband/hw/irdma/type.h
+@@ -722,9 +722,9 @@ struct irdma_sc_dev {
+ 	u16 hmc_fn_id;
+ 	u16 vf_id;
+ 	bool privileged:1;
+-	bool vchnl_up:1;
+ 	bool ceq_valid:1;
+ 	bool is_pf:1;
++	bool vchnl_up;
+ 	u8 protocol_used;
+ 	struct mutex vchnl_mutex; /* mutex to synchronize RDMA virtual channel messages */
+ 	u8 pci_rev;
