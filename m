@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517325;
-	b=N6bUacDccegOu+ALoaVTxGZ+WtY+IDT3gVaMQM7P5xsIUDvHnKZquXBVxtOEIqTfYkkG
-	 FTron4Rh3+VIGEZpwN+wn3InE0MpZIbZ1GOWG6QC4IsQ2fFJz4fzROKOW+Bh877W1plz0
-	 pYwjeXAQTMbNKAfJsAALrSuHnB3/2qD+8IBrm6s6r6SF+dCML1aYFyHAHnPoPXURx7tAE
-	 GNkG6pi0yZig2tPFLGf8/Bog8cvmLsBoeMBgCOWFAFrCOZNGcD3TxojvQjS3McVPyJlny
-	 GDrnQVKzOyGeMfvSxC/PKU1la6jnuGM3Pz+iFurDc9fjTyfEaIdlHKJTPRzrXCuyXcA==
+	t=1797517334;
+	b=dzAL7ZaOYSSqCWV+GaNw3Sewe9XzAgAo6UGPZ7RX+04bnaz9L1rIU9xlpmGpGOTKHPi0
+	 H1mdMd6OfhmsVzkxCpvQNl8zDwsVQfJnbG8enZLcd87ghYfcLOWcp1W0f7E8oKPHqmyqD
+	 4TeA6c/k3zIg58WuSg0Q2BlbYKcOLz0dk3QxEjkXMEtHIBgL2JCbqdj1Qez5xJJIt7lma
+	 vmF5FMuvJreRJPcylXIcsanx63e2jAafLWe0ZpRsPzAPpdb6bOvTdi19VwlEIuhfgBESI
+	 Fr/vp45WJJRykZsGBz2iD0yI5MQglbkCtvmHRCZivC7trkwnpHt1r31LVuCWhAN3O9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517334;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=/7HmYJlWmbuOTGlEgvcRpkv+TnlR8uh2DOgOilFwhX8=;
-	b=IfWptqDOBsjq9LZc4oxawHkEYp+1+3aTc3yb1xWR+Mzgz4WBOecb93vyL9635nA1fFNW
-	 9GglhTUE7A0xIVlpmdDu4GI04aI9PaU1dRw77zaIFFMZcfRxNnOkJ3xifkGmAm+Y4iX4c
-	 EQ3cN6yWyyr33RxkDSsJX2fiNMBGX5vhFeXfeuSY0iJRYDKw/GoR8aUIf0Flh3SIKY9Ix
-	 yPA5MQDyhnXH3aZiDdzJg4tD7f3Peh47edSHVTWjhISFb8sihHmkclRsHjbR2pe//XfGf
-	 3v+D7Gfwkx/8il92IY4iKUuQ1N2eSPqMcdhd7EzYYygeHlrfhT0ePsrxHjL0gVEp7WQ==
+	bh=pZ5UBZ3AOS1KmgrS3gI7jcIUsFo1daTmQ+eoAARl6Ok=;
+	b=SMwpibuOV95yDG1yg8vNPAU/ArRndY2catnK+i9yCXTvLyC7KnhykfFN5s/qmqX5Sd+o
+	 pxpwfIpJiS47a88myo5e36UD1y/LVW8Z7H1/wy4QM2LiQ8FMiiQvSLjgZIz1UctZfbbNw
+	 8ziHQRw2SG0ifYXTAsiL/3kkYHb9SrjHuJY3nSf2CHzwbDhjxDpaO2BPDW5/nVJejonmw
+	 ca4Zy1FVDem6o29kLCOrWKX6HQt+caafUZW5O0wBAHSU1G4jwlmIjUubVcQOzSALciUOu
+	 rT4u/Gj34XQhr0WFawpZsyf/n0+4IEb9BamuFR0P1IM/jj/nCZx+HzN1coxrz9hMSAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iaNz5FIW;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Vm9afkQv;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC382606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:22:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC382606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C47D606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C47D606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iaNz5FIW
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Vm9afkQv
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 67B964E419FE;
-	Thu, 17 Dec 2026 14:22:03 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 21CA8C072A5;
+	Thu, 17 Dec 2026 14:22:30 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 321C2604ED;
-	Thu, 17 Dec 2026 14:22:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 40663103C1167;
-	Thu, 17 Dec 2026 15:21:52 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 87100604ED;
+	Thu, 17 Dec 2026 14:22:12 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C20AD103C110D;
+	Thu, 17 Dec 2026 15:22:01 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797517317; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797517326; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=/7HmYJlWmbuOTGlEgvcRpkv+TnlR8uh2DOgOilFwhX8=;
-	b=iaNz5FIWcgDJYmYgzfQTW5gDpXq7n/MqLHREDKVL4scNYOdWqp5IjFmFENsAK3+QaBatw8
-	rlve1OevAAAGWQqxLP18IOX7qOnnqIJQMroJnmrQYa0O7xxyxh0PjUAJ1ErGVqV3xfxFuF
-	p5NLhU3/qaQ3JGdDwUyFaaWWMzkVQYVSHoSebK5hACiLttVhaKROGaP17YVXoOU1MqjS/L
-	gzC1/LD3cRCChAsNAyDIlP+YcR6eQ/UEN5jvUvy4xH/R1nCo1TAWKsjoOlOSage38H2adn
-	Efn3fAwIAOVHTz+TnAw2Z0Qpl7tYjyyTb3M/hqy/Y6MafmJgpy3amCyjek8sZg==
+	bh=pZ5UBZ3AOS1KmgrS3gI7jcIUsFo1daTmQ+eoAARl6Ok=;
+	b=Vm9afkQvv19O7u2xsvT4cKUOicM4HmpVBpJPqYYTOkhu6FcLkr5PwX8aj4N+urDcSIPqkW
+	jQolZfxjuxR0+3YiN5L2xvXRBYTnCV7AVfDRQu728SpeLVLagLsXPMDFMe6Aiu2akfnd/4
+	WhkBa0Y+gq9yrYeTYtUpcTIqQE974iPl/8Dq/Slush2Ax5RMUMcSs3WjigFT1ckHPRxJ0G
+	ijrTN4sntY9CPVkrbz+o2kdVQ19UDoc8nhmDgj7dr/su6ezpu/blmsmiD/J1ma/qT5bsQt
+	nJrINWjqvvVD2NGJnI8GvERltXHS4e6u/riZ8qsDomIo/s/0DgE1gfI63hWFWg==
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Date: Thu, 17 Dec 2026 15:21:21 +0100
-Subject: [PATCH 02/23] drm/bridge: anx7625: stop using
+Date: Thu, 17 Dec 2026 15:21:22 +0100
+Subject: [PATCH 03/23] drm/bridge: aux-bridge: stop using
  devm_drm_of_get_bridge(), handle bridge refcounting
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-2-ef065e26b301@bootlin.com>
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-3-ef065e26b301@bootlin.com>
 References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -98,134 +98,47 @@ devm_drm_of_get_bridge() is deprecated and does not get a reference to the
 returned bridge. Switch to of_drm_get_bridge_by_endpoint() and ensure the
 returned bridge is put by using bridge.next_bridge.
 
-This allows to remove the @panel_bridge field, whose name is obsolete
-because the panel bridge abstraction is now gone.
-
-Adapt the anx7625_parse_dt_panel() parameters to the fact that the @bridge
-field is in struct anx7625_data, not struct anx7625_platform_data like the
-old @panel_bridge field was.
-
 Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 ---
- drivers/gpu/drm/bridge/analogix/anx7625.c | 34 ++++++++++++++++---------------
- drivers/gpu/drm/bridge/analogix/anx7625.h |  1 -
- 2 files changed, 18 insertions(+), 17 deletions(-)
+ drivers/gpu/drm/bridge/aux-bridge.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/analogix/anx7625.c b/drivers/gpu/drm/bridge/analogix/anx7625.c
-index e9b33e2d7264..685785e0747d 100644
---- a/drivers/gpu/drm/bridge/analogix/anx7625.c
-+++ b/drivers/gpu/drm/bridge/analogix/anx7625.c
-@@ -1683,7 +1683,7 @@ static int _anx7625_hpd_polling(struct anx7625_data *ctx,
+diff --git a/drivers/gpu/drm/bridge/aux-bridge.c b/drivers/gpu/drm/bridge/aux-bridge.c
+index 90f76bb529cc..92bcdf3a5b6b 100644
+--- a/drivers/gpu/drm/bridge/aux-bridge.c
++++ b/drivers/gpu/drm/bridge/aux-bridge.c
+@@ -86,7 +86,6 @@ EXPORT_SYMBOL_GPL(drm_aux_bridge_register);
  
- 	anx7625_start_dp_work(ctx);
+ struct drm_aux_bridge_data {
+ 	struct drm_bridge bridge;
+-	struct drm_bridge *next_bridge;
+ 	struct device *dev;
+ };
  
--	if (!ctx->pdata.panel_bridge && ctx->bridge_attached)
-+	if (!ctx->bridge.next_bridge && ctx->bridge_attached)
- 		drm_helper_hpd_irq_event(ctx->bridge.dev);
+@@ -101,7 +100,7 @@ static int drm_aux_bridge_attach(struct drm_bridge *bridge,
  
- 	return 0;
-@@ -1887,21 +1887,22 @@ static int anx7625_parse_dt(struct device *dev,
+ 	data = container_of(bridge, struct drm_aux_bridge_data, bridge);
+ 
+-	return drm_bridge_attach(encoder, data->next_bridge, bridge,
++	return drm_bridge_attach(encoder, data->bridge.next_bridge, bridge,
+ 				 DRM_BRIDGE_ATTACH_NO_CONNECTOR);
  }
  
- static int anx7625_parse_dt_panel(struct device *dev,
--				  struct anx7625_platform_data *pdata)
-+				  struct anx7625_data *ctx)
- {
- 	struct device_node *np = dev->of_node;
-+	struct drm_bridge *next_bridge;
+@@ -123,10 +122,10 @@ static int drm_aux_bridge_probe(struct auxiliary_device *auxdev,
+ 		return PTR_ERR(data);
  
--	pdata->panel_bridge = devm_drm_of_get_bridge(dev, np, 1, 0);
--	if (IS_ERR(pdata->panel_bridge)) {
--		if (PTR_ERR(pdata->panel_bridge) == -ENODEV) {
--			pdata->panel_bridge = NULL;
-+	next_bridge = of_drm_get_bridge_by_endpoint(np, 1, 0);
-+	if (IS_ERR(next_bridge)) {
-+		if (PTR_ERR(next_bridge) == -ENODEV)
- 			return 0;
--		}
+ 	data->dev = &auxdev->dev;
+-	data->next_bridge = devm_drm_of_get_bridge(&auxdev->dev, auxdev->dev.of_node, 0, 0);
+-	if (IS_ERR(data->next_bridge))
+-		return dev_err_probe(&auxdev->dev, PTR_ERR(data->next_bridge),
+-				     "failed to acquire drm_bridge\n");
++	data->bridge.next_bridge = of_drm_get_bridge_by_endpoint(auxdev->dev.of_node, 0, 0);
++	if (IS_ERR(data->bridge.next_bridge))
++		return dev_err_probe(&auxdev->dev, PTR_ERR(data->bridge.next_bridge),
++				     "failed to acquire next bridge\n");
  
--		return PTR_ERR(pdata->panel_bridge);
-+		return PTR_ERR(next_bridge);
- 	}
+ 	data->bridge.of_node = data->dev->of_node;
  
--	DRM_DEV_DEBUG_DRIVER(dev, "get panel node.\n");
-+	ctx->bridge.next_bridge = next_bridge;
-+
-+	DRM_DEV_DEBUG_DRIVER(dev, "get next bridge.\n");
- 
- 	return 0;
- }
-@@ -2337,9 +2338,9 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge,
- 		return err;
- 	}
- 
--	if (ctx->pdata.panel_bridge) {
-+	if (ctx->bridge.next_bridge) {
- 		err = drm_bridge_attach(encoder,
--					ctx->pdata.panel_bridge,
-+					ctx->bridge.next_bridge,
- 					&ctx->bridge, flags);
- 		if (err)
- 			return err;
-@@ -2438,7 +2439,7 @@ static bool anx7625_bridge_mode_fixup(struct drm_bridge *bridge,
- 	DRM_DEV_DEBUG_DRIVER(dev, "drm mode fixup set\n");
- 
- 	/* No need fixup for external monitor */
--	if (!ctx->pdata.panel_bridge)
-+	if (!ctx->bridge.next_bridge)
- 		return true;
- 
- 	hsync = mode->hsync_end - mode->hsync_start;
-@@ -2736,7 +2737,7 @@ static int __maybe_unused anx7625_runtime_pm_suspend(struct device *dev)
- 	mutex_lock(&ctx->lock);
- 
- 	anx7625_stop_dp_work(ctx);
--	if (!ctx->pdata.panel_bridge)
-+	if (!ctx->bridge.next_bridge)
- 		anx7625_remove_edid(ctx);
- 	anx7625_power_standby(ctx);
- 
-@@ -2774,6 +2775,7 @@ static void anx7625_unlink_bridge(void *data)
- 
- 	drm_bridge_remove(&platform->bridge);
- 	platform->bridge_registered = false;
-+	drm_bridge_clear_and_put(&platform->bridge.next_bridge);
- }
- 
- static int anx7625_link_bridge(struct drm_dp_aux *aux)
-@@ -2787,7 +2789,7 @@ static int anx7625_link_bridge(struct drm_dp_aux *aux)
- 		return 0;
- 	}
- 
--	ret = anx7625_parse_dt_panel(dev, &platform->pdata);
-+	ret = anx7625_parse_dt_panel(dev, platform);
- 	if (ret) {
- 		DRM_DEV_ERROR(dev, "fail to parse DT for panel : %d\n", ret);
- 		return ret;
-@@ -2797,9 +2799,9 @@ static int anx7625_link_bridge(struct drm_dp_aux *aux)
- 	platform->bridge.ops = 0;
- 	if (!anx7625_of_panel_on_aux_bus(dev))
- 		platform->bridge.ops |= DRM_BRIDGE_OP_EDID;
--	if (!platform->pdata.panel_bridge || !anx7625_of_panel_on_aux_bus(dev))
-+	if (!platform->bridge.next_bridge || !anx7625_of_panel_on_aux_bus(dev))
- 		platform->bridge.ops |= DRM_BRIDGE_OP_HPD | DRM_BRIDGE_OP_DETECT;
--	platform->bridge.type = platform->pdata.panel_bridge ?
-+	platform->bridge.type = platform->bridge.next_bridge ?
- 				    DRM_MODE_CONNECTOR_eDP :
- 				    DRM_MODE_CONNECTOR_DisplayPort;
- 	platform->bridge.support_hdcp = true;
-diff --git a/drivers/gpu/drm/bridge/analogix/anx7625.h b/drivers/gpu/drm/bridge/analogix/anx7625.h
-index f2f2f882e1dc..f3c82cf87b6e 100644
---- a/drivers/gpu/drm/bridge/analogix/anx7625.h
-+++ b/drivers/gpu/drm/bridge/analogix/anx7625.h
-@@ -439,7 +439,6 @@ struct anx7625_platform_data {
- 	struct gpio_desc *gpio_p_on;
- 	struct gpio_desc *gpio_reset;
- 	struct regulator_bulk_data supplies[3];
--	struct drm_bridge *panel_bridge;
- 	int intp_irq;
- 	int is_dpi;
- 	int mipi_lanes;
 
 -- 
 2.56.1
