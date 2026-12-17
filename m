@@ -1,49 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533315;
-	b=qdvdw6lQTwlNssEjbNg775TasGcLwz57CMWXULxCmmDgTbVUWSuBt6V9DhOuj59DHyIC
-	 nAjnvAVsX/Z9vr+TOkr3cfTxBPkt4M2HR3rRDZAJis8StV0ui9IDdIAFIbS+FquKeOgVi
-	 0x9grOqd+CZdKAiRpCLkraMIG32ZzIiCjQFXOi3iA4ze7yNOSxpFEPTwTKI5Vjp0wlTIx
-	 JMeOeu7LsqgJdHtoZSCl7RXJ43Y17qxgwDNYHbYNRv3rqU19VTtwsOfqRpuE3xxftBud9
-	 V13txjIfkcLT4Q1kuHi1KU63taRLsxZlVVit+U7aFG4QZVXoFaHMaeMEqTw83BF8iGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533315;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=IEYpWuE8ofdbN29LBjDZuSkXDo3I2I7w3XDEGNTY4pc=;
-	b=SGKnyjBNxhOlMJPYmMUl+0aQXTRRkth8VRkL6qQJtLujFxutM4oySGPJ1DdWqibRIHUa
-	 uug1a9v1xqsIpGVxq93t8JeHix2FSoV0yQr4X+84ojQzmixW1WKx7qZoopIvDLsbSkp2I
-	 3S53fKVjMO/WkIre/dAAs5bpCAEcOemvRsRCv5ZJ1YEnZcY1SZN3KySDcXlmFfDp095uk
-	 qksSQz06uNae54PtETl+R33IWu2WmUyOo58XYbxMHYHIqbr3yoYrp7aFIkvqgtbDDglZI
-	 Thiht07H7uA6IxHpDaAv8U6n5NThbxh3/2ipPlfRj3ISN7+KuQUJlIMZiP83ZiS1C5g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PCceB/Jb";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797533311;
+	b=ffZozs4kIZpNKzmMH+pMtIWHRiSG5eLyTMVHXbu6ZOJqiNzq1NScpYTWE/iw0NqOfzgU
+	 z5yXWiZsc4g1yYj6DYsfrinmib1MLgjog0DyfZvAnaa4LumDqzarXUm02wTs/04K6BpJn
+	 /yc7sw1APNMC7W0IcJ1HyPOpf7MSSyI4cAToQkVgV+mAyeN+Lr0wm92uSAv9ZToFfDV2W
+	 +uaQNVKEXCOoEAz729LAEoZ/99xE8osBa/6t3M9NAJZ3WeeQ+yY6Z9kFaaglP0BvwaezS
+	 jAYtTcCLgJLqcZZtM8Q8+9v93my+c+7hByqU2A3BuU7fYBLsRrCX300to2Rs0eMtbqg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533311;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=b8uYYC0OTzBgHemhBIBE9IWBvFFHYoewH+un96JOkjk=;
+	b=inyISYoJwZ5N20ltNJnGLbk2TEmzZGLtrIPC87J6f6viZrLtwbEUUFJx2CQLA1doKlAt
+	 lWFQG/RyKWu36sxFNYXe/Kb9JoN+fF0V5NFllKemeyOcjjLEQ3y+iGdtxtFVZuXm5y2GJ
+	 fw+9x0vLudihw175RMPpBfeYsn4piH4POvb+wcvQcQp+D+wTByIy7yQ8fFlKOjSsRMyhQ
+	 okX8Zj2r/2zj2cwX6l9vC5QODB0Mca25+xlczXbPtb3xUNtdUBZ1FfMXNijYA0xk22EcJ
+	 wHGH3dmf3Nz/yH9dTK6v8RMKXNTvUyQJz1faT/faK6vZMJHoS1W9XGG+/IpoPGYj1xA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DeJo1nxW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.3
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010003.outbound.protection.outlook.com [52.101.85.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27503606A69F;
-	Thu, 17 Dec 2026 18:48:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66349606A338;
+	Thu, 17 Dec 2026 18:48:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66349606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCceB/Jb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF5AB1F00AF2;
-	Thu, 17 Dec 2026 18:48:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533314;
-	bh=IEYpWuE8ofdbN29LBjDZuSkXDo3I2I7w3XDEGNTY4pc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=PCceB/JbOuovPeo/1NsnGVfsDvXhUP9USHVaFE+9XctZKR2JmIdAUapUzFP1ZviIH
-	 cMOgGdpiB9/H7mxug5RblnHDhiJgUQ3ZKia1xqXH1oN5QhYcVK6CGPj75d/b5Fenuu
-	 q6ux6WCVP7AvLwmzYck1BQuuAu1Lp/oWgd4FhWH8hrYcU0B8XckCiezp0A3/O/g2ky
-	 jgoHFgUfdVNhJTgnqAXXpR8wLLR5Y9Bb18kvXNfH/4b3IbvbOV2qr4Lsqy5Ef8BLXg
-	 37/xo4jzHJh5I3Wf07yMIDSrfmVkvySNwWgL4HnYSR3E9qHIvn2Gx8NRH6Jie4JE/i
-	 GNIkspRoKBSgQ==
-From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 17 Dec 2026 13:48:17 -0500
-Subject: [PATCH v3 1/8] nfsd: don't wait for a frozen filesystem when
- unlocking it
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DeJo1nxW
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=N35gNEAD5XEq3cl+qD9LKdsKHA4u7hE4VsVZrRmyJ/jyCnMBTqo1KMWPn8wI6DjdRiC8ODQvpPAabUvu8lLAAhioMxS7KX0MYWxz91D+XmxJQcT2BFUiQPGMDhUbe3eiMcB6fQAtT4DzPDBb3OLKBHkZIAsm/Ug5gc8L3UAAezCRyrKKdXrfo9iql0myrjaj6k6pXUazAWiplv884LCnfVsH7hlPY9lqhbpwqYXSb00hgwPvIGujJLpBeOr4Mltfk+XtRUuOGtpQ2f/18MlHS/rlXVYzLz/IN8PgYNAXZ4prPJ6cooeXYRYZRN7CkPShjT99wbxVTXSzXUSl/lCYGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=b8uYYC0OTzBgHemhBIBE9IWBvFFHYoewH+un96JOkjk=;
+ b=gmvEHkE9Pj13W/McLisPBH6qpuRZ/MbPxB9r2Ux2zedGo2Q+r2q8JK1PJJ7HpUa2+NG5WCnGjECQzfmZ31X6IxPY9glkAyuPZCTfjzQBFfoa1PYEYtX/oCaNxrebuFvsU0jziJJu933XEHI8JNJJya6W8BAPlVuhQNbvDagpUynyFx4cMQQ0Mn3gGwanGjiD/uZlOn3NPi+u8OEu94EYzITXD87bMSZtXl9UzpwMl8EJ7WTksSXjwKSJUhZIXJdqZmHCTEM6G0QX0fW4SkNNaGYGHxfUDmZWMXKEB47rPLvpUdc9q3q4gcBN5wXexPppsdDwg6rC84hdHpMwWWF7oA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=b8uYYC0OTzBgHemhBIBE9IWBvFFHYoewH+un96JOkjk=;
+ b=DeJo1nxWqeGu625ZgP5k4m1Z9H6RH9O2D09DGt5GymA8F89nF1UkeL230pXZlTvARhvyQzNRsKyyZ99QG3uJu9zceZPU2o1L09OTM/j6AQgW9QbBjMuFw9+qSKSncnzq42qDYnqRofMACofn+cKFsCBWXNhysg7iPF0djfX1kczjftsIhbj1qjwvChe2nzYhh68nBbgSkUpd4OEn2OCGVMjYC2LrS6GzFnGoZzFoetbPykL+TBKC9EQsQdUIWOkpVQ64ZJv1o9JRJAeaMgzUhLC0QT6GKWbPPkHS8Wj8i3bu20yxx0PFZ9Cm9xmvkCo282yZTOEIm6E4RIZBxxQO4Q==
+Received: from MW4P220CA0025.NAMP220.PROD.OUTLOOK.COM (2603:10b6:303:115::30)
+ by SA1PR12MB8095.namprd12.prod.outlook.com (2603:10b6:806:33f::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Thu, 17 Dec
+ 2026 18:48:24 +0000
+Received: from SJ1PEPF000037BA.namprd05.prod.outlook.com
+ (2603:10b6:303:115:cafe::b) by MW4P220CA0025.outlook.office365.com
+ (2603:10b6:303:115::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 18:48:22 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ SJ1PEPF000037BA.mail.protection.outlook.com (10.167.244.199) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:48:22 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 10:47:58 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 10:47:44 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v8 10/32] gpu: nova-core: mm: add VramRegion
+Date: Fri, 18 Dec 2026 00:14:18 +0530
+Message-ID: <8328bfe5b3f4e485f9366cb95cc66c58ffae7df0.1797530386.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
+References: <cover.1797530386.git.alkumar@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,687 +126,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-delegts-wt-v3-1-8381903a3380@kernel.org>
-References: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
-In-Reply-To: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
-To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
- Tom Talpey <tom@talpey.com>, Shuah Khan <shuah@kernel.org>
-Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=23763; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=O06rNAyE0TaRf0FM1r0OG/gRwfebjKarafzfBv6qoxQ=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJC5+yzl8MwEpns5kKQfvPm+TUE6EyzQQleWmx
- UdxD2SBbZqJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayQufgAKCRAADmhBGVaC
- FeduEAC33yF+hTYKiCTUCV2c+KVKDdW4PhgHtVd6TMQePHd5ro+qunR07GdVXc7xfZhJzlcbNCS
- Ab62pxEJMGaxNYWkwvUWLWW/eVB5LbxzcbouN1+VBACB9tZfDf4o+Wg2jGFWVMQgFfrkEHo+Sje
- NKp9HJ41rfRl/m3BiLAH+/dXuWoFP9nyYN8TCO6Snutgnc88szJRnhqVod1Q3OjfR2Ilmi8GOZR
- cl3wYHMAo1J1qL7T3nb08Cnt8j+de9h5xypQRFKAWcVlZ45V7q2eQI0s7zz38l6YQ4tISXedJlP
- X4x0bkWuVkU9syOEZnYtWWE1zL4ivlduwnKcbEmjlCFEHB8judAlW1wnwTZyYhxVArRL8Ns4ljX
- XH9EnlCovQkxdJYM21YEN2wG4OPfmwpcqxM1gZ+QOHa0e0a2JdpBuX1LhVT2LAlSjYkM5eGi28o
- 3HjQpmnrIumVe0iJJ7tPih5bCNz6BiwXDVoVdOdmFr9ICdtl0xPUQLLcxlxhPFyAtlsy9eVEsFo
- C7cSDcwi9HM7eTwF997Q6K0Q92dA/CgkZEBAOT7h7Rqe4vL8BXujkNcLDOIri+wBQau3xHg1JMK
- tG5AqMMvp16zSKw/uTcyyLdWpJCpDh0etEne+4PgOT9qBa+LKaKoIab44+35Kv5dri6QSeI7h1C
- NV87SvULt3/kSyg==
-X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
- fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037BA:EE_|SA1PR12MB8095:EE_
+X-MS-Office365-Filtering-Correlation-Id: ef049ab4-7895-480d-b943-08df5c6e5397
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|82310400026|23010399003|36860700016|7416014|376014|18002099003|22082099003|10067099003|261026140227099003|261021121427099003|261026121527099003|261022105027099003|261021135927099003|261028144727099003|261102123227099003|11063799006|56012099006|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	Gp13AJoHjdyhnWdZbbAgaICPSWaDIiwCzZDJCxcuIk8N5eqzctNGdFzSI5xB7GBoKziileYxURF/4hRiz/y4dVK779Nm72my9altNW0LyoEJDlE1UlEX+VNZiCg1sfE3JOkp6agGT/CECjfPj+XW2Gpjfwx3D7Z+oAMT1FMAMliWAZKk7ARegFnKx87JKyIUIJ998UJGn+OpPL2w3npUaC+lQzOBLjTzxwPyqGZJKHNCHI8kFVnuT40I76vyuBYK9CZauj9RhEXq2xRRPXHw6zhN1PxPtFjkj4Pob4rdR6LO6AwlZDsP+HBCUxViQGNrc5iyR7uB/mN4QcyC+uMM8E77FgX0/HXN6vLDQgKVfMpU3xYcxOvik+8P23K7pfSMOXMvP7TMYr9MjgeRru7BlbuBSeOtG8GxXrwLZBciqRZYbZ/B19OKoaWykE2V6CZupl0LwEsZqVL8DGF1bjbmPd3zlpOP/9fcZRU01HGgYltNZWasV0BSlPzm7q3K7PsZlBsFtHZHkpF93DRWoMbrOX8OsSGjauofxgrxyYM91Er+MXW2LTR6bOOEz2PkA7u72uDoxm42sYUiIXOPbv2Vmfi3t/XhrPMx9+khvQR/YYyWaheTBh25pRuS/r0VuuQTIkWfAiRE/BRyHO+Gs2PzJVPZonw7UQUIj5YJ4L1Py94cEywyC6Ngd71Rm1fFLdO5OVU+/Jfji2DEAylsvtZg/Q==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(23010399003)(36860700016)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261026140227099003)(261021121427099003)(261026121527099003)(261022105027099003)(261021135927099003)(261028144727099003)(261102123227099003)(11063799006)(56012099006)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	o7WNsDplyCmr5R5rkWzaH707COnN7rRReFMySFQnYXCa+UYI7edWg8G4HD9cbX+VQAo7qQNfRJ0yx2Q4DkNJPeHRNQl2qvm56G+Qt6FHda/+1SEibiaBOngBnwIYLjt+uWSgT2EFC3X9f625MT0QZ2X5rvGLi8GWu/dIQGubO9Be7+NT/14ajYGU8OVOsFFKsYxwVkw06i8jQBO2quVHByuMqKsXQCg7Wvp/RrF2+3dWLbULNAXCwSLflsE6LVM8AL+hj/9xlf3fXC9WxRaPNJwAYvvTSxzZOCyZrJMBgfw57a+RpYz7gEEFoGEFYB+n0+eUJCfuVEfQVnXHY1gvqlVahzGHGIbi9G+ThVJT2YJra5GNvtCmdxFz6QA0IO6ls/0Ytmw8gMyTHKF9o3XcNbm8gtQ/4gtWzOwtKhn82KkyLX3aLiwn6LbQliJ75wYk
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:48:22.8196
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ef049ab4-7895-480d-b943-08df5c6e5397
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037BA.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8095
 
-Revoking an open stateid can drop nfsd's last reference to an unlinked
-file. nfsd closes files with __fput_sync(), so the final iput runs in
-the revoking task, and ext4_evict_inode() waits in sb_start_intwrite()
-for the filesystem to thaw. Writing a path to
-/proc/fs/nfsd/unlock_filesystem while that path's filesystem is frozen
-then blocks until it thaws, holding nfsd_mutex and the stateid's
-st_mutex:
+From: Zhi Wang <zhiw@nvidia.com>
 
-  ext4_evict_inode
-  evict
-  __fput
-  nfsd_file_free
-  release_all_access
-  revoke_ol_stid
-  revoke_one_stid
-  nfsd4_revoke_states
-  write_unlock_fs
+BAR mappings do not necessarily cover an entire VRAM block. A region
+view lets a mapping select a byte range within an existing allocation.
 
-NFSD_CMD_UNLOCK_FILESYSTEM blocks the same way. NFSD_CMD_UNLOCK_EXPORT
-also closes cached files directly, in nfsd_file_close_export(). Before
-revoking anything, unlock_filesystem cancels async COPYs on the
-filesystem and waits for their threads, which may themselves be waiting
-in sb_start_write() for the thaw.
+For vGPU, communication buffers occupy only part of the management heap
+and need a BAR mapping of that range.
 
-Return -EBUSY instead when the filesystem is frozen:
+Add VramRegion as a bounds-checked view that borrows its backing
+VramBlock. Carry the backing borrow through subregions so Rust prevents
+these views from outliving the allocation. Creating or cloning a view
+does not acquire shared ownership of the reservation.
 
-- unlock_filesystem refuses up front if it can't get freeze
-  protection, before touching locks, COPYs or state.
-- nfsd4_revoke_states() and nfsd4_revoke_export_states() get freeze
-  protection before they look up each stateid, and hold it until they
-  have revoked it and put their reference, either of which can drop the
-  last reference to an unlinked file. That covers a freeze that starts
-  after the up-front check. If they can't get it, they stop and return
-  -EBUSY without a reference to put; stateids already revoked stay
-  revoked. While SB_FREEZE_WRITE is held, a freeze can't go on to
-  SB_FREEZE_FS, so neither the final iput nor a task holding st_mutex,
-  which takes at most SB_FREEZE_FS under it (an OPEN's truncate, the
-  final fput of a CLOSE), can wait for the thaw.
-- nfsd_file_close_export() holds freeze protection while it closes the
-  export's cached files, and returns -EBUSY if it can't get it.
-- nfsd4_cancel_copy_by_sb() cancels nothing, and returns -EBUSY, if an
-  async COPY on the filesystem has its other file on a frozen one: a
-  COPY between two filesystems can be waiting for the other's thaw.
+The owner remains responsible for ending device accesses before dropping
+the backing allocation.
 
-Holding freeze protection while revoking also lets a delegation's
-timestamps be finalized normally, instead of being skipped with a notice
-because the filesystem is frozen. Finalizing uses the revoker's freeze
-protection rather than taking it again, which would fail once a freeze
-is pending.
-
-Fixes: 39657c740644 ("nfsd: allow open state ids to be revoked and then freed")
-Fixes: 2eac189bb059 ("NFSD: Add NFSD_CMD_UNLOCK_EXPORT netlink command")
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
+Cc: Alistair Popple <apopple@nvidia.com>
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- fs/nfsd/filecache.c |  18 +++++-
- fs/nfsd/filecache.h |   2 +-
- fs/nfsd/nfs4proc.c  |  52 ++++++++++++++++-
- fs/nfsd/nfs4state.c | 165 +++++++++++++++++++++++++++++++++++++---------------
- fs/nfsd/nfsctl.c    |  43 +++++++++++---
- fs/nfsd/state.h     |  17 +++---
- 6 files changed, 230 insertions(+), 67 deletions(-)
+ drivers/gpu/nova-core/mm/vram.rs | 56 ++++++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
 
-diff --git a/fs/nfsd/filecache.c b/fs/nfsd/filecache.c
-index 1dd1eea41f6e..c07ba9fb8656 100644
---- a/fs/nfsd/filecache.c
-+++ b/fs/nfsd/filecache.c
-@@ -772,13 +772,24 @@ nfsd_file_close_inode_sync(struct inode *inode)
-  * Called from the NFSD_CMD_UNLOCK_EXPORT handler before revoking
-  * NFSv4 state, to ensure that cached file handles do not hold the
-  * filesystem busy.
-+ *
-+ * Closing a file can drop the last reference to an unlinked inode, and
-+ * the final iput then waits for a frozen filesystem to thaw. The caller
-+ * holds nfsd_mutex, so rather than wait, this gives up if it can't get
-+ * freeze protection.
-+ *
-+ * Return: 0, or -EBUSY if the filesystem is frozen.
-  */
--void nfsd_file_close_export(struct net *net, const struct path *path)
-+int nfsd_file_close_export(struct net *net, const struct path *path)
- {
-+	struct super_block *sb = path->dentry->d_sb;
- 	struct rhashtable_iter iter;
- 	struct nfsd_file *nf;
- 	LIST_HEAD(dispose);
+diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/vram.rs
+index 948ef0c2cfcd..7148ecef40dc 100644
+--- a/drivers/gpu/nova-core/mm/vram.rs
++++ b/drivers/gpu/nova-core/mm/vram.rs
+@@ -21,6 +21,21 @@
  
-+	if (!sb_start_write_trylock(sb))
-+		return -EBUSY;
+ use super::PAGE_SIZE;
+ 
++/// Rebases the nonempty range `rel`, relative to the start of `base`, onto `base`.
++///
++/// Returns `EINVAL` if `rel` is empty or does not fit within `base`.
++fn rebase(base: &Range<u64>, rel: Range<u64>) -> Result<Range<u64>> {
++    let start = base.start.checked_add(rel.start).ok_or(EINVAL)?;
++    let end = base.start.checked_add(rel.end).ok_or(EINVAL)?;
 +
- 	rhltable_walk_enter(&nfsd_file_rhltable, &iter);
- 	do {
- 		rhashtable_walk_start(&iter);
-@@ -788,8 +799,7 @@ void nfsd_file_close_export(struct net *net, const struct path *path)
- 			if (nf->nf_net == net &&
- 			    test_bit(NFSD_FILE_GC, &nf->nf_flags) &&
- 			    nf->nf_file &&
--			    file_inode(nf->nf_file)->i_sb ==
--					path->dentry->d_sb &&
-+			    file_inode(nf->nf_file)->i_sb == sb &&
- 			    is_subdir(nf->nf_file->f_path.dentry,
- 				      path->dentry))
- 				nfsd_file_cond_queue(nf, &dispose);
-@@ -801,6 +811,8 @@ void nfsd_file_close_export(struct net *net, const struct path *path)
- 	rhashtable_walk_exit(&iter);
- 
- 	nfsd_file_dispose_list(&dispose);
-+	sb_end_write(sb);
-+	return 0;
- }
- 
- static int
-diff --git a/fs/nfsd/filecache.h b/fs/nfsd/filecache.h
-index 0ad569277eba..8fdc2719747a 100644
---- a/fs/nfsd/filecache.h
-+++ b/fs/nfsd/filecache.h
-@@ -74,7 +74,7 @@ struct net *nfsd_file_put_local(struct nfsd_file __rcu **nf);
- struct nfsd_file *nfsd_file_get(struct nfsd_file *nf);
- struct file *nfsd_file_file(struct nfsd_file *nf);
- void nfsd_file_close_inode_sync(struct inode *inode);
--void nfsd_file_close_export(struct net *net, const struct path *path);
-+int nfsd_file_close_export(struct net *net, const struct path *path);
- void nfsd_file_net_dispose(struct nfsd_net *nn);
- bool nfsd_file_is_cached(struct inode *inode);
- __be32 nfsd_file_acquire_gc(struct svc_rqst *rqstp, struct svc_fh *fhp,
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 4b433794e6dc..64d350742776 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -1865,16 +1865,44 @@ static bool nfsd4_copy_on_sb(const struct nfsd4_copy *copy,
- 	return false;
- }
- 
-+/*
-+ * Is either file of @copy on a frozen filesystem? A copy between two
-+ * filesystems can write to a frozen one while the one being unlocked
-+ * isn't, and stopping it would wait for that thaw. Doesn't sleep.
-+ */
-+static bool nfsd4_copy_frozen(const struct nfsd4_copy *copy)
-+{
-+	struct nfsd_file *nfs[] = { copy->nf_src, copy->nf_dst };
-+	int i;
++    // Check that the rebased range on not empty and fits within `base`.
++    if start >= end || end > base.end {
++        return Err(EINVAL);
++    }
 +
-+	for (i = 0; i < ARRAY_SIZE(nfs); i++) {
-+		struct super_block *sb;
-+
-+		if (!nfs[i])
-+			continue;
-+		sb = file_inode(nfs[i]->nf_file)->i_sb;
-+		if (!sb_start_write_trylock(sb))
-+			return true;
-+		sb_end_write(sb);
-+	}
-+	return false;
++    Ok(start..end)
 +}
 +
- /**
-  * nfsd4_cancel_copy_by_sb - cancel async copy operations on @sb
-  * @net: net namespace containing the copy operations
-  * @sb: targeted superblock
-  *
-+ * Cancels nothing if a copy on @sb has a file on a frozen filesystem:
-+ * stopping that copy would wait for the thaw.
-+ *
-  * Context: Caller must hold nn->nfsd_mutex with NFSD_NET_UP set.  Outside
-  *          that window nn->conf_id_hashtbl is unallocated or freed,
-  *          so the walk would dereference a NULL or dangling pointer.
-+ *
-+ * Return: 0, or -EBUSY if a copy on @sb has a file on a frozen filesystem.
-  */
--void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
-+int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
- {
- 	struct nfsd_net *nn = net_generic(net, nfsd_net_id);
- 	struct nfsd4_async_copy *copy, *tmp;
-@@ -1887,6 +1915,27 @@ void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
- 	for (idhashval = 0; idhashval < CLIENT_HASH_SIZE; idhashval++) {
- 		struct list_head *head = &nn->conf_id_hashtbl[idhashval];
- 
-+		list_for_each_entry(clp, head, cl_idhash) {
-+			bool frozen = false;
+ /// A physically contiguous VRAM allocation.
+ ///
+ /// # Invariants
+@@ -81,4 +96,45 @@ pub(crate) fn new(
+     pub(crate) const fn range(&self) -> &Range<u64> {
+         &self.range
+     }
 +
-+			spin_lock(&clp->async_lock);
-+			list_for_each_entry(copy, &clp->async_copies, copies) {
-+				if (nfsd4_copy_on_sb(&copy->cp_copy, sb) &&
-+				    nfsd4_copy_frozen(&copy->cp_copy)) {
-+					frozen = true;
-+					break;
-+				}
-+			}
-+			spin_unlock(&clp->async_lock);
-+			if (frozen) {
-+				spin_unlock(&nn->client_lock);
-+				return -EBUSY;
-+			}
-+		}
-+	}
-+	for (idhashval = 0; idhashval < CLIENT_HASH_SIZE; idhashval++) {
-+		struct list_head *head = &nn->conf_id_hashtbl[idhashval];
-+
- 		list_for_each_entry(clp, head, cl_idhash) {
- 			spin_lock(&clp->async_lock);
- 			list_for_each_entry_safe(copy, tmp,
-@@ -1923,6 +1972,7 @@ void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
- 		nfs4_put_copy(copy);
- 		nfsd4_put_client(clp);
- 	}
-+	return 0;
- }
- 
- #ifdef CONFIG_NFSD_V4_2_INTER_SSC
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 45c105a1fd2b..734fa51a3eae 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -1477,8 +1477,15 @@ static void __nfsd_update_cmtime_attr(struct file *f, unsigned int flags)
- 		nfsd_cmtime_notice(inode, ret);
- }
- 
-+/* How nfsd4_finalize_deleg_timestamps() gets freeze protection */
-+enum nfsd4_freeze {
-+	NFSD4_FREEZE_TRY,	/* leave the times alone while frozen */
-+	NFSD4_FREEZE_WAIT,	/* wait for a thaw */
-+	NFSD4_FREEZE_HELD,	/* the caller holds it */
-+};
-+
- static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct file *f,
--					    bool may_wait)
-+					    enum nfsd4_freeze freeze)
- {
- 	/* don't do anything if FMODE_NOCMTIME isn't set */
- 	if ((READ_ONCE(f->f_mode) & FMODE_NOCMTIME) == 0)
-@@ -1500,42 +1507,54 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
- 	 * FMODE_NOCMTIME is clear now, so nothing later sets the times.
- 	 * DELEGRETURN waits for a thaw as the WRITEs did. The laundromat
- 	 * and NFSD shutdown may not, so they leave the times alone while
--	 * the filesystem is frozen.
-+	 * the filesystem is frozen. Revoking state to unlock a filesystem
-+	 * already holds freeze protection: taking it again could fail, or
-+	 * wait for a freeze that waits for the caller.
- 	 */
--	if (may_wait) {
-+	switch (freeze) {
-+	case NFSD4_FREEZE_WAIT:
- 		file_start_write(f);
--	} else if (!file_start_write_trylock(f)) {
--		nfsd_cmtime_notice(file_inode(f), -EBUSY);
--		return;
-+		break;
-+	case NFSD4_FREEZE_TRY:
-+		if (!file_start_write_trylock(f)) {
-+			nfsd_cmtime_notice(file_inode(f), -EBUSY);
-+			return;
-+		}
-+		break;
-+	case NFSD4_FREEZE_HELD:
-+		break;
- 	}
- 	/* Stamp everything to "now" */
- 	__nfsd_update_cmtime_attr(f, ATTR_ATIME);
--	file_end_write(f);
-+	if (freeze != NFSD4_FREEZE_HELD)
-+		file_end_write(f);
- }
- 
--static void nfs4_unlock_deleg_lease(struct nfs4_delegation *dp, bool may_wait)
-+static void nfs4_unlock_deleg_lease(struct nfs4_delegation *dp,
-+				    enum nfsd4_freeze freeze)
- {
- 	struct nfs4_file *fp = dp->dl_stid.sc_file;
- 	struct nfsd_file *nf = rcu_dereference_protected(fp->fi_deleg_file, 1);
- 
- 	WARN_ON_ONCE(!fp->fi_delegees);
- 
--	nfsd4_finalize_deleg_timestamps(dp, nf->nf_file, may_wait);
-+	nfsd4_finalize_deleg_timestamps(dp, nf->nf_file, freeze);
- 	kernel_setlease(nf->nf_file, F_UNLCK, NULL, (void **)&dp);
- 	nfsd_fsnotify_recalc_mask(nf);
- 	put_deleg_file(fp);
- }
- 
--static void __destroy_unhashed_deleg(struct nfs4_delegation *dp, bool may_wait)
-+static void __destroy_unhashed_deleg(struct nfs4_delegation *dp,
-+				     enum nfsd4_freeze freeze)
- {
- 	put_clnt_odstate(dp->dl_clnt_odstate);
--	nfs4_unlock_deleg_lease(dp, may_wait);
-+	nfs4_unlock_deleg_lease(dp, freeze);
- 	nfs4_put_stid(&dp->dl_stid);
- }
- 
- static void destroy_unhashed_deleg(struct nfs4_delegation *dp)
- {
--	__destroy_unhashed_deleg(dp, false);
-+	__destroy_unhashed_deleg(dp, NFSD4_FREEZE_TRY);
- }
- 
- /**
-@@ -1646,12 +1665,15 @@ static void destroy_delegation(struct nfs4_delegation *dp, bool may_wait)
- 	unhashed = unhash_delegation_locked(dp, SC_STATUS_CLOSED);
- 	spin_unlock(&nn->deleg_lock);
- 	if (unhashed)
--		__destroy_unhashed_deleg(dp, may_wait);
-+		__destroy_unhashed_deleg(dp, may_wait ? NFSD4_FREEZE_WAIT :
-+							NFSD4_FREEZE_TRY);
- }
- 
- /**
-  * revoke_delegation - dispose of a delegation the server has revoked
-  * @dp: delegation to dispose of
-+ * @freeze: NFSD4_FREEZE_HELD if the caller holds freeze protection on
-+ *	    @dp's filesystem, else NFSD4_FREEZE_TRY
-  *
-  * The caller holds a reference on @dp, which this function consumes.
-  * On NFSv4.1 and newer, @dp's sc_status must already carry
-@@ -1667,7 +1689,8 @@ static void destroy_delegation(struct nfs4_delegation *dp, bool may_wait)
-  * Context: Takes and releases the client's cl_lock; may sleep after
-  *          dropping it.
-  */
--static void revoke_delegation(struct nfs4_delegation *dp)
-+static void revoke_delegation(struct nfs4_delegation *dp,
-+			      enum nfsd4_freeze freeze)
- {
- 	struct nfs4_client *clp = dp->dl_stid.sc_client;
- 
-@@ -1693,14 +1716,14 @@ static void revoke_delegation(struct nfs4_delegation *dp)
- 		dp->dl_stid.sc_status |= SC_STATUS_CLOSED;
- 		spin_unlock(&clp->cl_lock);
- 		nfs4_put_stid(&dp->dl_stid);
--		destroy_unhashed_deleg(dp);
-+		__destroy_unhashed_deleg(dp, freeze);
- 		return;
- 	}
- 	list_add(&dp->dl_recall_lru, &clp->cl_revoked);
- 	dp->dl_stid.sc_status |= SC_STATUS_FREEABLE;
- out:
- 	spin_unlock(&clp->cl_lock);
--	destroy_unhashed_deleg(dp);
-+	__destroy_unhashed_deleg(dp, freeze);
- }
- 
- /*
-@@ -2109,6 +2132,17 @@ static void revoke_ol_stid(struct nfs4_client *clp,
- 		spin_unlock(&clp->cl_lock);
- }
- 
-+/*
-+ * Revoking @stid, or putting the caller's reference on it after, can drop
-+ * nfsd's last reference to an unlinked file, and the final iput then waits
-+ * for a frozen filesystem to thaw. The caller holds nfsd_mutex, so rather
-+ * than wait, it gets freeze protection on @stid's filesystem before it
-+ * looks @stid up (see revoke_walk_start()), and holds it until it has put
-+ * @stid. While SB_FREEZE_WRITE is held, a freeze can't go on to
-+ * SB_FREEZE_FS. Neither that iput nor a task holding st_mutex, which takes
-+ * at most SB_FREEZE_FS under it (an OPEN's truncate, the final fput of a
-+ * CLOSE), can then wait for a thaw.
-+ */
- static void revoke_one_stid(struct nfsd_net *nn, struct nfs4_client *clp,
- 			    struct nfs4_stid *stid)
- {
-@@ -2139,7 +2173,7 @@ static void revoke_one_stid(struct nfsd_net *nn, struct nfs4_client *clp,
- 			dp = NULL;
- 		spin_unlock(&nn->deleg_lock);
- 		if (dp) {
--			revoke_delegation(dp);
-+			revoke_delegation(dp, NFSD4_FREEZE_HELD);
- 			drop_stid_export(clp, stid);
- 		} else
- 			nfs4_put_stid(stid);
-@@ -2158,6 +2192,16 @@ static void revoke_one_stid(struct nfsd_net *nn, struct nfs4_client *clp,
- 	}
- }
- 
-+/*
-+ * Get freeze protection on @sb for revoking one state, before looking the
-+ * state up, so that a failure leaves no reference to put. Doesn't sleep:
-+ * the caller holds client_lock.
-+ */
-+static bool revoke_walk_start(struct super_block *sb)
-+{
-+	return sb_start_write_trylock(sb);
++    /// Creates a byte range relative to this allocation, borrowing its backing storage.
++    pub(crate) fn region(&self, range: Range<u64>) -> Result<VramRegion<'_>> {
++        Ok(VramRegion {
++            backing: self,
++            // INVARIANT: `rebase` returns a nonempty range.
++            range: rebase(&self.range, range)?,
++        })
++    }
 +}
 +
- /**
-  * nfsd4_revoke_states - revoke all nfsv4 states associated with given filesystem
-  * @nn:   used to identify instance of nfsd (there is one per net namespace)
-@@ -2175,11 +2219,15 @@ static void revoke_one_stid(struct nfsd_net *nn, struct nfs4_client *clp,
-  * Context: Caller must hold nn->nfsd_mutex with NFSD_NET_UP set.  Outside
-  *          that window nn->conf_id_hashtbl is unallocated or freed,
-  *          so the walk would dereference a NULL or dangling pointer.
-+ *
-+ * Return: 0, or -EBUSY if the filesystem is frozen. The walk stops when
-+ *         a freeze starts; states revoked before then stay revoked.
-  */
--void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
-+int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
- {
- 	unsigned int idhashval;
- 	unsigned int sc_types;
-+	int ret = 0;
- 
- 	lockdep_assert_held(&nn->nfsd_mutex);
- 
-@@ -2201,27 +2249,36 @@ void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
- 			 */
- 			if (is_client_expired(clp))
- 				continue;
-+			if (!revoke_walk_start(sb)) {
-+				ret = -EBUSY;
-+				goto out;
-+			}
- 			stid = find_one_sb_stid(clp, sb, sc_types);
--			if (stid) {
--				atomic_inc(&clp->cl_rpc_users);
--				spin_unlock(&nn->client_lock);
--				revoke_one_stid(nn, clp, stid);
--				nfs4_put_stid(stid);
--				spin_lock(&nn->client_lock);
--				if (clp->cl_minorversion == 0)
--					/* Allow cleanup after a lease period.
--					 * store_release ensures cleanup will
--					 * see any newly revoked states if it
--					 * sees the time updated.
--					 */
--					nn->nfs40_last_revoke =
--						ktime_get_boottime_seconds();
--				put_client_no_renew_locked(clp);
--				goto retry;
-+			if (!stid) {
-+				sb_end_write(sb);
-+				continue;
- 			}
-+			atomic_inc(&clp->cl_rpc_users);
-+			spin_unlock(&nn->client_lock);
-+			revoke_one_stid(nn, clp, stid);
-+			nfs4_put_stid(stid);
-+			sb_end_write(sb);
-+			spin_lock(&nn->client_lock);
-+			if (clp->cl_minorversion == 0)
-+				/* Allow cleanup after a lease period.
-+				 * store_release ensures cleanup will
-+				 * see any newly revoked states if it
-+				 * sees the time updated.
-+				 */
-+				nn->nfs40_last_revoke =
-+					ktime_get_boottime_seconds();
-+			put_client_no_renew_locked(clp);
-+			goto retry;
- 		}
- 	}
-+out:
- 	spin_unlock(&nn->client_lock);
-+	return ret;
- }
- 
- static struct nfs4_stid *find_one_export_stid(struct nfs4_client *clp,
-@@ -2263,11 +2320,16 @@ static struct nfs4_stid *find_one_export_stid(struct nfs4_client *clp,
-  * Context: Caller must hold nn->nfsd_mutex with NFSD_NET_UP set.  Outside
-  *          that window nn->conf_id_hashtbl is unallocated or freed,
-  *          so the walk would dereference a NULL or dangling pointer.
-+ *
-+ * Return: 0, or -EBUSY if the filesystem is frozen, as for
-+ *         nfsd4_revoke_states().
-  */
--void nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path)
-+int nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path)
- {
-+	struct super_block *sb = path->dentry->d_sb;
- 	unsigned int idhashval;
- 	unsigned int sc_types;
-+	int ret = 0;
- 
- 	lockdep_assert_held(&nn->nfsd_mutex);
- 
-@@ -2284,22 +2346,31 @@ void nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path)
- 			/* Skip or pin clp as in nfsd4_revoke_states(). */
- 			if (is_client_expired(clp))
- 				continue;
-+			if (!revoke_walk_start(sb)) {
-+				ret = -EBUSY;
-+				goto out;
-+			}
- 			stid = find_one_export_stid(clp, path, sc_types);
--			if (stid) {
--				atomic_inc(&clp->cl_rpc_users);
--				spin_unlock(&nn->client_lock);
--				revoke_one_stid(nn, clp, stid);
--				nfs4_put_stid(stid);
--				spin_lock(&nn->client_lock);
--				if (clp->cl_minorversion == 0)
--					nn->nfs40_last_revoke =
--						ktime_get_boottime_seconds();
--				put_client_no_renew_locked(clp);
--				goto retry;
-+			if (!stid) {
-+				sb_end_write(sb);
-+				continue;
- 			}
-+			atomic_inc(&clp->cl_rpc_users);
-+			spin_unlock(&nn->client_lock);
-+			revoke_one_stid(nn, clp, stid);
-+			nfs4_put_stid(stid);
-+			sb_end_write(sb);
-+			spin_lock(&nn->client_lock);
-+			if (clp->cl_minorversion == 0)
-+				nn->nfs40_last_revoke =
-+					ktime_get_boottime_seconds();
-+			put_client_no_renew_locked(clp);
-+			goto retry;
- 		}
- 	}
-+out:
- 	spin_unlock(&nn->client_lock);
-+	return ret;
- }
- 
- static inline int
-@@ -8129,7 +8200,7 @@ nfs4_laundromat(struct nfsd_net *nn)
- 					dl_recall_lru);
- 		clp = dp->dl_stid.sc_client;
- 		list_del_init(&dp->dl_recall_lru);
--		revoke_delegation(dp);
-+		revoke_delegation(dp, NFSD4_FREEZE_TRY);
- 		put_client_no_renew(clp);
- 	}
- 
-diff --git a/fs/nfsd/nfsctl.c b/fs/nfsd/nfsctl.c
-index 5d17b335f2ed..37a90caae533 100644
---- a/fs/nfsd/nfsctl.c
-+++ b/fs/nfsd/nfsctl.c
-@@ -250,6 +250,22 @@ static ssize_t write_unlock_ip(struct file *file, char *buf, size_t size)
- 	return nlmsvc_unlock_all_by_ip(sap);
- }
- 
-+/*
-+ * Refuse to unlock a frozen filesystem. Cancelling an async COPY waits
-+ * for its thread, which may be waiting for the thaw, and revoking state
-+ * can drop the last reference to an unlinked file, whose final iput
-+ * waits for the thaw too. Revocation also takes freeze protection for
-+ * each state, in case a freeze starts after this check, and cancelling
-+ * refuses a copy whose other file is on a frozen filesystem.
-+ */
-+static bool nfsd_unlock_sb_frozen(struct super_block *sb)
-+{
-+	if (!sb_start_write_trylock(sb))
-+		return true;
-+	sb_end_write(sb);
-+	return false;
++/// A byte range borrowing its backing VRAM allocation.
++///
++/// # Invariants
++///
++/// `range.start < range.end`, and `range` lies within the range of `backing`.
++#[derive(Clone)]
++pub(crate) struct VramRegion<'a> {
++    backing: &'a VramBlock,
++    range: Range<u64>,
 +}
 +
- /*
-  * write_unlock_fs - Release all locks on a local file system
-  *
-@@ -295,17 +311,22 @@ static ssize_t write_unlock_fs(struct file *file, char *buf, size_t size)
- 	 * 2.  Is that directory a mount point, or
- 	 * 3.  Is that directory the root of an exported file system?
- 	 */
-+	if (nfsd_unlock_sb_frozen(path.dentry->d_sb)) {
-+		error = -EBUSY;
-+		goto out;
-+	}
- 	error = nlmsvc_unlock_all_by_sb(path.dentry->d_sb);
- 	nn = net_generic(netns(file), nfsd_net_id);
- 	mutex_lock(&nn->nfsd_mutex);
- 	if (test_bit(NFSD_NET_UP, &nn->flags)) {
--		nfsd4_cancel_copy_by_sb(netns(file), path.dentry->d_sb);
--		nfsd4_revoke_states(nn, path.dentry->d_sb);
-+		if (nfsd4_cancel_copy_by_sb(netns(file), path.dentry->d_sb) ||
-+		    nfsd4_revoke_states(nn, path.dentry->d_sb))
-+			error = -EBUSY;
- 	} else {
- 		error = -EINVAL;
- 	}
- 	mutex_unlock(&nn->nfsd_mutex);
--
-+out:
- 	path_put(&path);
- 	return error;
++impl VramRegion<'_> {
++    /// Returns the range covered by this region.
++    pub(crate) const fn range(&self) -> &Range<u64> {
++        &self.range
++    }
++
++    /// Returns the length of this region in bytes.
++    pub(crate) const fn len(&self) -> u64 {
++        self.range.end - self.range.start
++    }
++
++    /// Creates a nonempty subregion relative to this view's start.
++    pub(crate) fn subregion(&self, range: Range<u64>) -> Result<Self> {
++        Ok(Self {
++            backing: self.backing,
++            // INVARIANT: `rebase` returns a nonempty range.
++            range: rebase(&self.range, range)?,
++        })
++    }
  }
-@@ -2884,17 +2905,22 @@ int nfsd_nl_unlock_filesystem_doit(struct sk_buff *skb,
- 	if (error)
- 		return error;
- 
-+	if (nfsd_unlock_sb_frozen(path.dentry->d_sb)) {
-+		error = -EBUSY;
-+		goto out;
-+	}
- 	error = nlmsvc_unlock_all_by_sb(path.dentry->d_sb);
- 
- 	mutex_lock(&nn->nfsd_mutex);
- 	if (test_bit(NFSD_NET_UP, &nn->flags)) {
--		nfsd4_cancel_copy_by_sb(net, path.dentry->d_sb);
--		nfsd4_revoke_states(nn, path.dentry->d_sb);
-+		if (nfsd4_cancel_copy_by_sb(net, path.dentry->d_sb) ||
-+		    nfsd4_revoke_states(nn, path.dentry->d_sb))
-+			error = -EBUSY;
- 	} else {
- 		error = -EINVAL;
- 	}
- 	mutex_unlock(&nn->nfsd_mutex);
--
-+out:
- 	path_put(&path);
- 	return error;
- }
-@@ -2935,8 +2961,9 @@ int nfsd_nl_unlock_export_doit(struct sk_buff *skb, struct genl_info *info)
- 
- 	mutex_lock(&nn->nfsd_mutex);
- 	if (test_bit(NFSD_NET_UP, &nn->flags)) {
--		nfsd_file_close_export(net, &path);
--		nfsd4_revoke_export_states(nn, &path);
-+		error = nfsd_file_close_export(net, &path);
-+		if (!error)
-+			error = nfsd4_revoke_export_states(nn, &path);
- 	} else
- 		error = -EINVAL;
- 	mutex_unlock(&nn->nfsd_mutex);
-diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 7afdf6ef6727..0b291826e225 100644
---- a/fs/nfsd/state.h
-+++ b/fs/nfsd/state.h
-@@ -998,21 +998,24 @@ static inline void get_nfs4_file(struct nfs4_file *fi)
- struct nfsd_file *find_any_file(struct nfs4_file *f);
- 
- #ifdef CONFIG_NFSD_V4
--void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb);
--void nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path);
--void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb);
-+int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb);
-+int nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path);
-+int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb);
- int nfsd_net_cb_init(struct nfsd_net *nn);
- void nfsd_net_cb_shutdown(struct nfsd_net *nn);
- #else
--static inline void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
-+static inline int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
- {
-+	return 0;
- }
--static inline void nfsd4_revoke_export_states(struct nfsd_net *nn,
--					      const struct path *path)
-+static inline int nfsd4_revoke_export_states(struct nfsd_net *nn,
-+					     const struct path *path)
- {
-+	return 0;
- }
--static inline void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
-+static inline int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb)
- {
-+	return 0;
- }
- static inline int nfsd_net_cb_init(struct nfsd_net *nn)
- {
-
--- 
-2.56.1
-
