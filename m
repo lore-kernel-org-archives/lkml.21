@@ -1,72 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529470;
-	b=q5HvaYMJhnnfwEnCFYnZm3ah/ugg22Ip24fFxewkwscXVFRBp/jaqAHGXp0XFtv9WDbf
-	 +4I118qfRzxTj42i1ahZTDGI/qH48gb0MOU0PHUX8Fo7XodEuCfX/E0i5oJXYeAsNByvT
-	 EP8gCwEAEqzFPrnTibQ/MrzVzpoicfhZn44YkFYmsyIt77VzvNhHz9aoKHobbLCxAu02d
-	 XU7Aag9ShpKiYbjq4fOKbM1//ztzL82miCavl5ZsJtKvFwgcKNnF2LNRpDFkZgK+FuYZ2
-	 vXBj9FwAP9NTTWi9ea0bqH7lHNrJYLSOmZVV3K00z5rSCamNGTAlT8ZUhZSCOQZwG9A==
+	t=1797529531;
+	b=BTpRQS6IeFGQlI5Qftt7XtPUryy/zpJj2a0E05OtdmCUPyOH4buMtevyF148s41VAFHb
+	 AokdqTBudV8BMQJL5nh+xd9m608ksQBFLdKAu9tTLfI8LAFLH0OJ+5YtBJah6XO7MNryI
+	 BWEF4jevow18TNKESXb8cY+EbCJ3fgR9UeW7cRFtVw8o1YGjakKkmZqJMUrvxaBPUYY4Q
+	 WE14N97ezQFFmBzXn8xUbBaXumhDnrB498siHebAWFLuzBp/qPUXIkxC/jkEvtBq/H2Yl
+	 cZu3a2V+pxV+U6wjRtorYWrjCkq0eY3nVrWlAVoWEkCA9+g/88IGHMSJdNW70xsuvKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529470;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=MEuXKf7ybxm+UXpBryxU4kU6KbdQTtg4xBaf0z2pjMo=;
-	b=w8L/xM22T87qFim5LpgIMCk2yNKemM3NF+6jSvpkGHjsw3AP2z1/j4TnAzuHtXeD7jGH
-	 qwELWNQrHErjcmtvisr/j60RL5N7jcCX4lBqlcrP+aZ0J1HiuKuLcK966TNOrh9EGmDyW
-	 J2PppLuiBbe7kUFGF61dtJ4ei9x2e5Ck76+ea7GqpG6XenzXCE4bJIOHSKAVd4pBvpgY7
-	 jKbPC5c6UywGcZEQgxGd7je11BancIzNQ2smw5Uhfj3/1UdDu6EafQHTRGA/aIzZ72gFz
-	 e4EixVYieSewUQzSHUTvIstEyjGkGowadFoHFP+sYIl1vUcBFDigMENE+R4455Rk3Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529531;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=cPNKGN3ILqU4Z2lQPVomAht0krFq7zrJLtKi0RMmFUM=;
+	b=wHanRAL+Rf8nvhi7ep9f2yCpgKAesf+f8XcTGgZ0o6EkT05z3FEA8aNThFeX5qbGb/aw
+	 nLjwa3HRW6l8GtUagEYEVT+kWzGzE0mJLonL5A8nMALsRbgXFvV3RJQ8C9n/yTGz1TQZb
+	 ktdbKR7njzKl4Q9GanoALxh1VGqAc0Umrl6mpj4cAkv5qHfLBFwHrUHZPejsgJphUdSFp
+	 Em4x5eiHtXd8CiFKT4dOoM+KJ8liqA1y4zSyCzQOAk2d+Zml1F6RzQ549E3AEln7jfF+U
+	 9Y+SBvZf70IRguy7uWc1hUH1G9T/wQ42BKHfIXvb2OXhz2AXJkNkBojZ4dQeP2o/NMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GPNy44z6;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLUkfZNU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868BF606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:44:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 868BF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FB6606A329;
+	Thu, 17 Dec 2026 17:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GPNy44z6
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4dc57e2a3f2so1380992b6e.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:44:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797529469; x=1798134269; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MEuXKf7ybxm+UXpBryxU4kU6KbdQTtg4xBaf0z2pjMo=;
-        b=GPNy44z69XWdTNCbzy677mAddcgQaj8hL2H9vqSiTH+9TNRqJdNNK+KRRcoojv2VBA
-         epO13/Gvk7XbMfjZDXqnynfojAvmoSAttVcQgeprSNvBr58DVWsGDq6cFI7VxqYAMlKr
-         Xz8plXhm7UYXUu7kkiCh52z4VVRXWOzk0H2DVE2H87ls4chNc33dROvsF3VLWXDNlyji
-         HsLL5cf9NZ4dgAHU6CC7TTwtkVtXD35Fx666JDvBqj4NO3HdOzIEHa7dY/ELpqAT6BS/
-         306Ekx+OIFnNXLWEup7CaQae9q1UOnzn/qkmHGJaGr/K/PzAGybwudY6pKJ9CfWBB0oV
-         wzEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529469; x=1798134269;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MEuXKf7ybxm+UXpBryxU4kU6KbdQTtg4xBaf0z2pjMo=;
-        b=e2+ZYSDuBBqJz5WH0nvcaV2TDRWrZvZ95F5zyfWmyyYKPaKhV8A3meb0tdyUaDCskl
-         AucUg5LXG/kTX2KoerQn36BsP9WgjmtNPuqOZ71+29zVQ6wfn0ArUt+E00MNZmmXPdsP
-         U9xVxHhfb5Zu0Y1pyzD3i2b/z+yxXz196gyk0t4vCff48Pzr/qgO3eYvhPxWNBEBw9Ca
-         S+UdMFNWHHXPrVmr2TJskYkI7yR2H2x2qvg4xqEHzYaffS62wnLOSaqUl9X/dMfGiHzZ
-         UeTA7UamR63AnuY5lA84wMLJmWFbUD5nt2PJql+3ZyVL7u3jUnFJOqj5JVkp8PnfGkMf
-         S65w==
-X-Forwarded-Encrypted: i=1; AL+hErHyb6L52l1HpLIJpAAkCZaQMXqUKsAWHwxUbEVCyiGydwZc29XSELfsr2KSrAALw+2CdEEkFC8o+xnmOEo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWcNmZ1tVzKERK8wM4v808E77t+lO3y25HZnk0sZNg0K9VWEvh
-	7HoaW1H58TXdXrW/vb1woy1mw18mMjEIum4wG8DweXdeIloRT72UzxopGYSmyTLKowuxLFEeFII
-	hE+sC/fNIGTTrIw==
-X-Received: from ilb14-n1.prod.google.com ([2002:a05:6e02:530e:10b0:555:310f:5580])
- (user=jmattson job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:4f61:b0:580:34f2:7f6c with SMTP id 5614622812f47-58273fd6b09mr2150964b6e.61.1797529469226;
- Thu, 17 Dec 2026 09:44:29 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:44:23 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLUkfZNU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338F11F000D9;
+	Thu, 17 Dec 2026 17:45:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797529530;
+	bh=cPNKGN3ILqU4Z2lQPVomAht0krFq7zrJLtKi0RMmFUM=;
+	h=From:Date:Subject:To:Cc;
+	b=QLUkfZNUU43VMv2OPiR5jsn0KqUQo54bz76KtzO8X8uBIVhdMOSGN+XM8qNrAlkQ8
+	 rjdNIfp2TnZ73YgEIZ8B5DaUFBF9k2cbTpJTDVLwNxi4smTwwkloK+FbevOwVYN219
+	 2ANC7x8GUGNGBLQ6It9Qdws5iCUFb5eCxfEV0tZKIxmcmja/Obau19CGWZiX7ghlQV
+	 vBp77hUf9/Af3SaDWzMZCc94f5MdaqLdxNR+6WRCovns9I1vmcY0i5FnH7XLkOsZjB
+	 aZBzbmDFiqZwWuuQssicOKj5ZvIBSRobzZth/Fbbfe0heZK5aZCXCBi1kPsevnivNJ
+	 eH9MssCkXEDrA==
+From: Nathan Chancellor <nathan@kernel.org>
+Date: Thu, 17 Dec 2026 10:45:13 -0700
+Subject: [PATCH v2] libceph: Avoid unsequenced accesses to jiffies in
+ dump_linger_request()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,111 +52,97 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217174423.3588836-1-jmattson@google.com>
-Subject: [PATCH v2] KVM: SVM: Clear stale V_IRQ when deactivating AVIC
-From: Jim Mattson <jmattson@google.com>
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: Suravee Suthikulpanit <Suravee.Suthikulpanit@amd.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Jim Mattson <jmattson@google.com>, 
-	Yosry Ahmed <yosry@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-ceph-wunsequenced-v2-1-ab00c1284ed9@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/32NQQ6CMBBFr0JmbU2nQhNceQ/DopQpVE3BKaCG9
+ O4C7l2+5P33F4jEniKcswWYZh99H1ZQhwxsZ0JLwjcrg5JKI2IhLA2deE0h0nOiYKkReW6UxLJ
+ xJ+dg3Q1Mzr/35rX6cZzqG9lxC21G5+PY82c/nXHz/vVnFCh0idIWWtamrC934kCPY88tVCmlL
+ 23je6DFAAAA
+X-Change-ID: 20261115-ceph-wunsequenced-44a2019df3ff
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+ Nathan Chancellor <nathan@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3134; i=nathan@kernel.org;
+ h=from:subject:message-id; bh=PTLv97Kc6CPea/ehr9a/JvG6GPAKJMkZEW/0up0fDsg=;
+ b=owGbwMvMwCUmm602sfCA1DTG02pJDNkq8lv2qT8w8+lr/Tnd2Gjt7OCwqtXfXEIFXFscV1fY7
+ aqdcDy8o5SFQYyLQVZMkaX6sepxQ8M5ZxlvnJoEM4eVCWQIAxenAEzkfDMjw0b/hKfnj7UtZ3ui
+ s+TQbBH+f4JpP9h37f5ntdHR+7FYoSAjQ08TS1r95gf3tgk/Uy5WnHBa5KLkVK2zxxkVg0o3NVe
+ XsQAA
+X-Developer-Key: i=nathan@kernel.org; a=openpgp;
+ fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
 
-Per APM Vol. 2 (Rev. 3.45, July 2026), section 15.6 ("#VMEXIT") and
-section 15.21.4 ("Injecting Virtual (INTR) Interrupts"), hardware writes
-V_IRQ back to the VMCB on #VMEXIT.  While section 15.29.8.3 ("Additional
-VMRUN Handling") states that V_IRQ, V_INTR_PRIO, V_INTR_VECTOR, and
-V_IGN_TPR in the VMCB are ignored on VMRUN when AVIC is enabled, it does
-not suppress V_IRQ writeback on #VMEXIT.  On AMD Zen 4 (Genoa) and Zen 5
-(Turin), hardware writes V_IRQ=1 back to vmcb01->control.int_ctl
-on #VMEXIT while AVIC is enabled when an AVIC backing-page IRR interrupt
-is pending and masked.
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appear in dump_linger_request(),
+which can break the build with CONFIG_WERROR=y / W=e:
 
-Leaving V_IRQ=1 in vmcb01 across AVIC deactivation violates KVM's
-invariant that V_IRQ on vmcb01 is only set when KVM has armed
-INTERCEPT_VINTR.  Although V_INTR_PRIO=0 and V_IGN_TPR=0 prevent
-architectural virtual interrupt injection (since V_INTR_PRIO=0 is never
-greater than V_TPR), stale V_IRQ=1 still pollutes vmcb01->control.int_ctl
-and would cause spurious interrupt delivery or misbehavior if any
-software or hardware path relies on V_IRQ being clear when no virtual
-interrupt is pending.
+  net/ceph/debugfs.c:269:42: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
+    267 |                    req ? jiffies_to_msecs(jiffies - req->r_start_stamp) : 0,
+        |                                           ~~~~~~~
+    268 |                    lreq->is_watch && lreq->committed && !lreq->last_error ?
+    269 |                         jiffies_to_msecs(jiffies - lreq->watch_valid_thru) : 0,
+        |                                          ^
 
-Clear V_IRQ_INJECTION_BITS_MASK in avic_deactivate_vmcb() whenever
-INTERCEPT_VINTR is not set on vmcb01, preserving any interrupt window
-armed by svm_set_vintr() prior to handling KVM_REQ_APICV_UPDATE.
+Per C11 5.1.2.3.p2, accessing a volatile object is a side effect. Per
+C11 6.5.p2, unsequenced side effects on the same scalar object are
+undefined behavior. Per C11 6.5.2.2.p10/p12, the evaluation of arguments
+in a function call are only indeterminately sequenced with regards to
+the function call, not each other.
 
-Also clear V_IRQ_INJECTION_BITS_MASK and INTERCEPT_VINTR in
-avic_activate_vmcb() so stale VINTR state cannot survive into AVIC mode
-and defeat the INTERCEPT_VINTR check on a later deactivation--for
-example, after nested_svm_vmexit() with vGIF enabled (where
-svm_set_gif(svm, false) skips svm_clear_vintr()), after svm_inject_irq()
-drops svm->avic_irq_window without an intervening SVM_EXIT_VINTR (e.g.,
-STI followed by an emulated instruction), or across an INIT reset.
+Add a local variable to hold the value of jiffies before the function
+call so that there are no unsequenced side effects, clearing up the
+warning.
 
-Fixes: 44a95dae1d22 ("KVM: x86: Detect and Initialize AVIC support")
-Reported-by: Yosry Ahmed <yosry@kernel.org>
-Signed-off-by: Jim Mattson <jmattson@google.com>
+Fixes: a407f9961902 ("libceph: include current latency in debugfs osdc dump")
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2200
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Reviewed-by: Alex Markuze <amarkuze@redhat.com>
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 ---
-v1 -> v2:
-- Clear V_IRQ_INJECTION_BITS_MASK and INTERCEPT_VINTR in
-  avic_activate_vmcb() so stale VINTR state (e.g., from
-  nested_svm_vmexit() with vGIF, svm_inject_irq() without
-  SVM_EXIT_VINTR, or INIT resets) cannot survive into AVIC mode and
-  bypass the INTERCEPT_VINTR guard in avic_deactivate_vmcb().
-- Clear V_IRQ_INJECTION_BITS_MASK (instead of only V_IRQ_MASK) in
-  avic_deactivate_vmcb() for symmetry with avic_activate_vmcb().
-- Drop the INTERCEPT_VINTR clear in init_vmcb(), as avic_activate_vmcb()
-  now handles stale VINTR state on AVIC activation.
+Changes in v2:
+- Update C standard references to be more accurate
+- Slightly reword commit message based on my improved understanding of
+  the standard
+- Pick up Alex's reviewed by, as there are no code changes
+- Link to v1: https://patch.msgid.link/20261115-ceph-wunsequenced-v1-1-6910c560ba9b@kernel.org
+---
+ net/ceph/debugfs.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-v1: https://lore.kernel.org/kvm/20261217140916.2942925-1-jmattson@google.com/
+diff --git a/net/ceph/debugfs.c b/net/ceph/debugfs.c
+index b068e25f2acc..82270f0e4d7e 100644
+--- a/net/ceph/debugfs.c
++++ b/net/ceph/debugfs.c
+@@ -259,14 +259,15 @@ static void dump_linger_request(struct seq_file *s,
+ 	struct ceph_osd_request *req =
+ 	    list_first_entry_or_null(&lreq->osd_reqs, struct ceph_osd_request,
+ 				     r_private_item);
++	unsigned long j = jiffies;
+ 
+ 	seq_printf(s, "%llu\t", lreq->linger_id);
+ 	dump_target(s, &lreq->t);
+ 
+ 	seq_printf(s, "\t%u\t%u\t%u\t%s%s/%d\n", lreq->register_gen,
+-		   req ? jiffies_to_msecs(jiffies - req->r_start_stamp) : 0,
++		   req ? jiffies_to_msecs(j - req->r_start_stamp) : 0,
+ 		   lreq->is_watch && lreq->committed && !lreq->last_error ?
+-                        jiffies_to_msecs(jiffies - lreq->watch_valid_thru) : 0,
++                        jiffies_to_msecs(j - lreq->watch_valid_thru) : 0,
+ 		   lreq->is_watch ? "W" : "N", lreq->committed ? "C" : "",
+ 		   lreq->last_error);
+ }
 
- arch/x86/kvm/svm/avic.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+---
+base-commit: a407f99619029b76548774af1006319f810bb345
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+change-id: 20261115-ceph-wunsequenced-44a2019df3ff
 
-diff --git a/arch/x86/kvm/svm/avic.c b/arch/x86/kvm/svm/avic.c
-index 1a184d167fb5..6024dc1f5c29 100644
---- a/arch/x86/kvm/svm/avic.c
-+++ b/arch/x86/kvm/svm/avic.c
-@@ -176,12 +176,19 @@ static void avic_activate_vmcb(struct vcpu_svm *svm)
- 	struct vmcb *vmcb = svm->vmcb01.ptr;
- 	struct kvm_vcpu *vcpu = &svm->vcpu;
- 
--	vmcb->control.int_ctl &= ~(AVIC_ENABLE_MASK | X2APIC_MODE_MASK);
-+	/*
-+	 * Clear any stale VINTR state before enabling AVIC; hardware ignores
-+	 * V_IRQ et al. while AVIC is active, and avic_deactivate_vmcb() relies
-+	 * on INTERCEPT_VINTR being clear when no IRQ window is armed.
-+	 */
-+	vmcb->control.int_ctl &= ~(AVIC_ENABLE_MASK | X2APIC_MODE_MASK |
-+				   V_IRQ_INJECTION_BITS_MASK);
- 	vmcb->control.avic_physical_id &= ~AVIC_PHYSICAL_MAX_INDEX_MASK;
- 	vmcb->control.avic_physical_id |= avic_get_max_physical_id(vcpu);
- 	vmcb->control.int_ctl |= AVIC_ENABLE_MASK;
- 
- 	svm_clr_intercept(svm, INTERCEPT_CR8_WRITE);
-+	svm_clr_intercept(svm, INTERCEPT_VINTR);
- 
- 	/*
- 	 * Flush the TLB when enabling (x2)AVIC and when transitioning between
-@@ -235,6 +242,15 @@ static void avic_deactivate_vmcb(struct vcpu_svm *svm)
- 	struct vmcb *vmcb = svm->vmcb01.ptr;
- 
- 	vmcb->control.int_ctl &= ~(AVIC_ENABLE_MASK | X2APIC_MODE_MASK);
-+
-+	/*
-+	 * AMD hardware may write V_IRQ=1 back to vmcb01 on #VMEXIT while AVIC
-+	 * is enabled.  Clear any stale VINTR state when no KVM interrupt window
-+	 * is armed on vmcb01.
-+	 */
-+	if (!vmcb_is_intercept(&vmcb->control, INTERCEPT_VINTR))
-+		vmcb->control.int_ctl &= ~V_IRQ_INJECTION_BITS_MASK;
-+
- 	vmcb->control.avic_physical_id &= ~AVIC_PHYSICAL_MAX_INDEX_MASK;
- 
- 	if (!is_sev_es_guest(&svm->vcpu))
-
-base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
--- 
-2.98.0.rc1.299.g237ac43ce3-goog
+Best regards,
+--  
+Cheers,
+Nathan
 
