@@ -1,103 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497234;
-	b=crPDT8nBH+WdVfUiSljUNIwRZsPDGgHZ05vGbR8CRbEsL//isHY/bHIvHho8ASwRiWNP
-	 /EAVtVjj88emHJijoSJdsTonl+Ljkzw5vM4oqk9Af5e5ZsipmY/p/Jtk+YYObyJ09Ukge
-	 LoVEONlDmRaShmqaZBfNcBAVfjrkcD6bfqlnamRXTgPcV9pZmT8jUzzGvY7CChDQhp/Z7
-	 RxeCP2ZDQMO6k12dwaDiPWAMgiC3HT/iybIkmpln7aoRkkSdG50kzx26fppg2/P9Outul
-	 OSSwntk/EMBvjMXA3937jFUdHgWV9HPxEsG4b1tKhC9HhIYf9nuTHgdU6rWB0UxDLPg==
+	t=1797497257;
+	b=4taxbdFmAZXIlv0Qhr9Rr1ivc0Xd66QxRjQxggVSL6FqYFvMOLczgmlt8iJnmvjs4oft
+	 bmHhHxq60SX4JTaNrJGKk4roG0c96KYg07UQaVexMKAz8OIewleQlpLdzY59DjxzUDrgh
+	 Wa8+Dzlo4hxtc/5b0ARIHOILYOaDTxQAbwgudOFhLFN0mYeTMLeDPyXkZ01jyTk6g+2tr
+	 +7yoJMuXMFWVGZOQKS8rvb1rXYQAlsa/uCSbH6uiXsUDTfMprSzpun9SstMv7aOX2BVjQ
+	 SCsjBGJtMys+atXGdKtcWAaHPeA7SSyeGKZugOqiqMciR/RRJRRX/qWMPkGoeYtnr3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497234;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/dJT2CHCnug5VEjuuvwWqK00hecgrkzJX3RvHS3B3wI=;
-	b=qOH+rNBjkg9Mw95afOpYLKWz5w5v1VtzdVUgjQxX/0mv4G72XjSI1VEdxZC2EOe+Urur
-	 TOvhIjmii+9gxku9AiN3i926cPhL93cFxwCQzvVDQyH9n/1haO9enqFE7yPo44XIYdu+8
-	 70VdeJQR0Wc2dySGsYhSexGRcT8d/GrTlVn4DP06VavSj7rJw9mvTBioihDWzgk+beYvq
-	 FcXp5Y9TWQG4XuzHvsnFeV1tyHRJ4UnKWI0Y1nJqzsK89iKhBr00stTeLOS4J4WUEvnGi
-	 J7neIVx/RUqSvlnOCxuXWsYW2cfMbcA1u4kG27R/kbPeqEahkmF/JdrECL7M6+YfSoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497257;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=uKwV0zLCfy0pShzxL3hkUrLCDMWuqcRTFKhahlkvxa8=;
+	b=pFZAD3LCquucvP1/WCt6L+aqX8r+5uwbCNxc0TqLUjxpT49v4r9iDElH7Ebq8gTt08dL
+	 0dDmyQ3vzqs210wxYphYmh0ZYVkvwwlRYwbykBs7tevYMN0bR3y9wmNaOyl6WCMmkEDEm
+	 RDwVKEoqNVBYKV/ea3FFJe6mu6eisUqO55BGBvVn1H3nxP7SdJxUgkasd4q9bjnqVb9VX
+	 N7+GV0fcJclZPAWRKsZnd8BixmQ2UT/A5u3xbUgM5NRkbIN1oKYRNmgiS9aZLkp5WtfH6
+	 nFKKZnh/owO9mvUAfABrJlb5BquCPkNFrjXF9+6IgLztl8GW0MXfrsJjLLNbsD/t8Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dws+JVn+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nVeoj3Yi;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B803D606A695;
-	Thu, 17 Dec 2026 08:47:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C2C4606A695;
+	Thu, 17 Dec 2026 08:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C2C4606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dws+JVn+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2268B1F00936;
-	Thu, 17 Dec 2026 08:47:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497234;
-	bh=/dJT2CHCnug5VEjuuvwWqK00hecgrkzJX3RvHS3B3wI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dws+JVn++zLpdF4ff1nBLAIGnij+rHzH5nmtgG1MNzmE+UzjR4wlpLPHzS4508Rhy
-	 3bb6mgyPV0fw2KtF/jYf7KDdB/MvwMxF9NpqGe13eTNCXMD7KvpS07mi4XcIwf6XHS
-	 eJnmEN/6Cxpv3nJrT5bU1yL34IZXy5xCuo9HbH8GwOswT5aypYrrWNpcUax6IkOTdd
-	 gKN/iwbvFAslUGgCnbXjKJv2QHUbaN8vsO8yPexLsJpJ0Fi4XFtDOpEpBhzI0SE/5E
-	 bmKPl/z2NwCBqoXS6DV167gqga4W0e29tguP4Dwn2ieWC52b4debWthD4U8M0V5udf
-	 LIIuWQl3BO0aw==
-Date: Thu, 17 Dec 2026 09:46:58 +0100
-From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Hongfu Li <lihongfu@kylinos.cn>,
-	Jinmeng Zhou <jinmengzhou22@gmail.com>,
-	Mina Almasry <almasrymina@google.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Andy Whitcroft <apw@canonical.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Andrea Arcangeli <aarcange@redhat.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
-	Guillaume Morin <guillaume@morinfr.org>,
-	Yang Shi <shy828301@gmail.com>,
-	James Houghton <jthoughton@google.com>,
-	Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
-	Hongbo Li <lihongbo22@huawei.com>,
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Andi Kleen <ak@linux.intel.com>,
-	David Rientjes <rientjes@google.com>,
-	Joern Engel <joern@lazybastard.org>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org,
-	linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v3 17/33] hugetlbfs: don't overflow the end of the unmap
- range on 32-bit
-Message-ID: <ayOhglQnosbZMmuR@localhost.localdomain>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nVeoj3Yi
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c3c5806589;
+	Thu, 17 Dec 2026 08:47:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=uKwV0zLCfy0pShzxL3hkUrLCDMWuqcRTFKh
+	ahlkvxa8=; b=nVeoj3YiRUKTrSlibmBMeMBJHabOd1uzDxtyJLV+RbnlrZWxfPU
+	glOW3/TK9aEGY64Sg5B/fSZztbtvXfudwwiTUNn1cUxBvpVahXE7lTNtkgtDPwJF
+	JQr0QsTmUrEeUW6tAqkYmjbdnoyP4IljlZuGjOK40GugFPwrTIuda3RQYEEQUk/w
+	/vDe1HBk4sjVu9XnLz5EA3/JncVyIEW/naHh2A6i/HyEIuUAHRVdWo3yp/D4DYol
+	JzVJ5V+L/K07oHiWFDK6aowfQehGIslcUG/UBO1QKO/GQqvStX2dZSUX/q0crLuT
+	8SGo2ifUL55hxURTK8TY0K/EAb4wAIbJCeQ==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9cv4np-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 08:47:35 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH8j8Mc305283;
+	Thu, 17 Dec 2026 08:47:32 GMT
+Received: from hu-devc-hyd-u24-a.qualcomm.com (hu-jthomasp-hyd.qualcomm.com [10.147.253.101])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BH8lWt6309592
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 08:47:32 +0000 (GMT)
+Received: by hu-devc-hyd-u24-a.qualcomm.com (Postfix, from userid 4845913)
+	id 25EBA21CB5; Thu, 17 Dec 2026 14:17:32 +0530 (+0530)
+From: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+To: gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+        prostitisgabriel@gmail.com,
+        Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+Subject: [PATCH] usb: gadget: f_fs: defer mm teardown during AIO completion
+Date: Thu, 17 Dec 2026 14:17:15 +0530
+Message-ID: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,40 +80,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=G+aJgNk5 c=1 sm=1 tr=0 ts=6b23a1a7 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=tfFCo6DTah99csKg0gsA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNCBTYWx0ZWRfX7CzU9yAbenLW
+ 9sAZdyBnArXGT9KIfkMZHg1TaRZpFevGur0bdUpEgNalu92vnuquw7PtRJI3gimop3F4RFt+uPj
+ R3ylb+lz/Ghn8OnNhjDd+OCviXCGSvk=
+X-Proofpoint-ORIG-GUID: 4HmxC7qM800ubn_qo4jAN08UL39PM0FU
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNCBTYWx0ZWRfX+yYFzrBiK55/
+ Op6BU2c7OzyP0vB6AzxgPduyJyb12/lJwrjKIrkiAUIKdbfmkXk0b3VdpxhGT2SKGVWpOdGNiTz
+ QiC8B1lvJiuwH9moKpC7w6f+KrHtILGGGVZGf3YWqv0/XP4Zgg06gpBvgCDyGHhuZrbaheICsr1
+ oKir1sxzyr3inHm/oa5I84vce9KD9yYmuJDg/sybVgBC51D2m62oQZYE+KDkamORMLS04SpRkLa
+ bCIW/LgDertZquMzcATrV7k5CNSZ3+90eVXeyTeP47712XkqhLpR1+xaW9NZuFIHWy68pSncjkP
+ 5F/j3CNqONuVsWAVyBueQa+T3/EakZ/IuQ63mE+dLbfw8z4p7SYtYa7QmXKszoeFgN0hvFLa6IR
+ yKKypqWQJAl4B5W/cdAbZ7M9G62zB0n9GWChZ4txadeAoXR7lc/5S2zHaYtBStk7CV58yApNne0
+ 3Py6jsMyHTcGpaMTJjw==
+X-Proofpoint-GUID: 4HmxC7qM800ubn_qo4jAN08UL39PM0FU
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1011 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612170034
 
-On Tue, Dec 08, 2026 at 03:50:09PM +0100, David Hildenbrand (Arm) wrote:
-> When truncating a file or punching a hole, hugetlb_vmdelete_list() uses
-> vma_offset_end() to translate the end of the range in the file to an
-> address in the VMA, limited to the end of the VMA.
-> 
-> However, the end of the range can lie far beyond the end of the VMA, and
-> on 32-bit, calculating the address can overflow before we limit it.
-> 
-> Consequently, we might unmap only part of the VMA, or nothing at all. For
-> example, when punching a hole covering the first 4.5 GiB of a file that
-> is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that VMA.
-> hugetlb_unmap_file_folio() later unmaps the page cache folios, but
-> anonymous folios in private mappings, and for example poison markers,
-> stay in the hole.
-> 
-> Let's fix it by checking whether the range ends beyond the VMA before
-> calculating the address, which also simplifies the code.
-> 
-> This has low urgency, as it requires 32-bit and punching a hole that
-> extends 4 GiB or more past the start of a mapping. No need to CC stable.
-> 
-> Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to take a range to delete")
-> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+FunctionFS supports asynchronous I/O requests that are completed
+through ffs_user_copy_worker(). For asynchronous reads, the worker
+temporarily accesses the submitting task's memory context to copy
+received USB data into the userspace buffer.
 
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+The FunctionFS memory-lifetime handling keeps the mm_struct valid
+while asynchronous requests are pending. During completion,
+mmget_not_zero() acquires an active reference to the address
+space, which is subsequently released using mmput() after the
+userspace copy operation.
 
- 
+If mmput() releases the final active reference, it can trigger
+synchronous memory teardown through __mmput(). This teardown
+calls exit_aio(), which may wait for outstanding asynchronous
+I/O operations to complete.
 
+If these operations require completion processing on the same
+ordered FunctionFS workqueue, the worker can become blocked
+waiting for work that cannot execute. During USB gadget teardown,
+ffs_func_unbind() waits for the FunctionFS workqueue to drain,
+potentially resulting in a deadlock.
+
+This condition was observed during USB gadget teardown, where
+ffs_user_copy_worker() was blocked in exit_aio() while
+ffs_func_unbind() was waiting for the workqueue to drain.
+
+Replace mmput() with mmput_async() in ffs_user_copy_worker()
+to defer final memory teardown to a separate kernel workqueue
+context. This allows the FunctionFS worker to continue processing
+AIO completions without synchronously waiting for memory teardown.
+
+Signed-off-by: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+---
+ drivers/usb/gadget/function/f_fs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+index fb485cbaa495..ae429f6479b7 100644
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -867,7 +867,7 @@ static void ffs_user_copy_worker(struct work_struct *work)
+ 			kthread_use_mm(io_data->mm);
+ 			ret = ffs_copy_to_iter(io_data->buf, ret, &io_data->data);
+ 			kthread_unuse_mm(io_data->mm);
+-			mmput(io_data->mm);
++			mmput_async(io_data->mm);
+ 		} else {
+ 			ret = -EFAULT;
+ 		}
 -- 
-Oscar Salvador
-SUSE Labs
+2.43.0
+
