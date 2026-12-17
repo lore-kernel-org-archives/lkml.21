@@ -1,138 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485141;
-	b=H6WRjEQdeqLZnlnFBgcKad6J0d0MLXCN2vpMM+YrAv6J+1Hie38MUpHfgcbHNwRfObJq
-	 C3QG7Kp2TMgh3Oyjh6P13asRPTIhB9MbwjbGTahN9sibwFKTKPsnk8RAZ7z4K7gwV2Ydn
-	 6ySZWkq/wrrixD2TbAdxBJnG0ga9bS1aUOLe/st+Vin1q5ZILSrGNevWAiq6VuBByWSZ4
-	 La1vB3xg+fh35QiO6yrr2cYEUaWqWaFExHYfArxjPR8yArUwQFMqDQXoY6BUPafSSf8TY
-	 2vRcAgKMqs5Ch4i78zLw0DgntWxGmuC4I425Bi+VPpOGXEDhogihqUDn+E8JX0T+rKA==
+	t=1797485173;
+	b=G/CQ7utub0tk+Z1j1dTuY4knya119N1EjxYarTQsvQS6oZ32tFj76+MmELLj7wA2SlRM
+	 G9MR7rrFr1rEGu2iSkt31UutBh5UBUy5D2wc/29JuJxQk8kmoOSXpKSefmgX1YaHeEpzT
+	 e9/NTkG3u+pBIm2N7zMaJrkrR3vLsleObMwh8F1r1j2xI0hGDwyEQpBA03qNHCOyQZnCn
+	 8wAgNqb9xgUzfNQgtAH2qPimP0RCmh20oE4PetUjOtebrbpTVxmHGPcRrhZtlu6CFRol1
+	 +CFLu3QMDv1UMukm+Px2hy8UJvfnet8an3oIbpE8wovLkNeXdO2/M9gbh73femtdZMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485141;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xhAT6OFg0cY/ZAPpXg3BsEDHeuBs+Co4/8QtsN5gsOY=;
-	b=hO1qrQXzSWzTEaXZO/yFC0kFF4C6PKeQLuaUVr1oK48jCMfxhjGgZHXtZe+/AXoOpWj1
-	 hh4Z90fQLFHmaE+xpO/7j9Zkvewcfq6AX30Yl2nPY9KiJO7orhBdJdEXVGqiMncR96aci
-	 liK687NImraxg8cc8SsFw4EzBe9G9jwYtoqH8a3pOdpguFmKVT7+jhRNvyrzi0OetP8f/
-	 voKSQA2cfURh7hqY4FTjxXPYA4F5u8VhunC6LTZEPfwN6QMKL6GYeVjW09WhhkcV787z7
-	 AChfj8uTaH9tauENYzTnblu4Bmyh8kUFbhPp89oy6LG8VXPsGdq2zLvVzRnPjeA3Ufw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485173;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=TvkzPrbDZCwpAQibTjUQqfJyqYui5SZZ9eUXEK/1+/4=;
+	b=0V0dFb2ltdxhsNUFc2ekdyRAaAddO6A3tm3/RcF/YryUu+gFr6JtMGvp4Mhk3j+9cyA+
+	 md7wUz6G3K2GED5O09tn8q5BR1GwkvAecct9gV4Uj7PsExzq9NcpfsDD9gB2fkXxtyMFp
+	 Vd5agyxVXZdKROZbwTBYcGX1oMdu5+EXlwYCQ2mLKFPWpaIFAEss5w/hJ+Hw6LiBVvhFq
+	 eS0f7tFHR6V9MVbSJwxzLYRupfd0Sx6d+KZ/4ZrZ9JSmoZcVF+ptxzgiiuyNz4zVB0J6V
+	 i2vE2d40nKh4BUvZWlTokYmfNpTqcIvecl4awN1ONdPHAFnEzv0SEVgQ5wJUPvDeJrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=fi3SgfnD;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=rFxamuTc;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=tle.id.au;
+	spf=none smtp.mailfrom=tle.id.au;
+	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=fK7KCb5o;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 198C0606A31D;
-	Thu, 17 Dec 2026 05:25:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 198C0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1180606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1180606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=fi3SgfnD;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=rFxamuTc
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1797485093; bh=xhAT6OFg0cY/ZAPpXg3BsED
-	HeuBs+Co4/8QtsN5gsOY=; b=fi3SgfnDqQQpN+5Ov3XVh1D4GCDLAVB79jF2UixSb2w489VC3c
-	EfyU9VZqGsmyemPc7iYFPd7Ix1RonNMndNBw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1797485093; bh=xhAT6OFg0cY/ZAPpXg3BsED
-	HeuBs+Co4/8QtsN5gsOY=; b=rFxamuTcAM2ITxB6iU2oEa+toPj5pG8iD/4q0nl3yp6LFxNvIa
-	Zbpca2xXpdPIaSiVodh97/rXmQn0sSH3XVGHqUX8hcTNlk3roZdO1DYCkxvr7FRjz8/X+OgbNlv
-	xAgRGoUDr+PYXFZ02lwZXQbLXJk41MxetsYnbHjaJu4hnTFNNrqb+/QtSdSCF1Qf7L+w/RFLCP5
-	FgQcNUpE9B+FSRkT5PdQ/aGwSZxDkU3vzLGCL5TfKhD9ihh7MPoYspGCvweRdVMszJtFWRvULvn
-	75DfiE5zCDnfWnoLblkY/l5hqq4X7qZqcKGpujkRPUWTMPvrZTCM9ESKeL/0diiUSKQ==;
-Message-Instance: m=1; h=sha256:oZ1KRELhh8otfLeHh1ux6GBUIHQWmRyoHdc4cGvB
-	psc=:nPxXTlsbY7itE4bEYDLzgp17dpovUh0p36ELPP17LkA=;
-DKIM2-Signature: i=1; m=1; t=1797485093; d=mainlining.org; mf=PGRhbmcuaHV5
-	bmhAbWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHJvYmluLm11cnBoeUBh
-	cm0uY29tPg==,PHNlYmFzdGlhbi5yZWljaGVsQGNvbGxhYm9yYS5jb20+,PGFpeWVuZ2FyMTk5
-	MEBnbWFpbC5jb20+,PHByYWFuQGdvb2dsZS5jb20+,PGNhc3NlbEBrZXJuZWwub3JnPg==,PGNv
-	bm9yK2R0QGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9y
-	Zz4=,PHdpbGxAa2VybmVsLm9yZz4=,PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFk
-	Lm9yZz4=,PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+,PGlvbW11QGxpc3Rz
-	LmxpbnV4LmRldj4=,PGZpbmxleS54aWFvQHJvY2stY2hpcHMuY29tPg==,PHNoYXduLmxpbkBy
-	b2NrLWNoaXBzLmNvbT4=,PHh4bUByb2NrLWNoaXBzLmNvbT4=,PGhlaWtvQHNudGVjaC5kZT4=,
-	PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5l
-	bC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:mm8Efe5WW/OjROJ7bS9DFKApBliX
-	LSXDFBvtst/LfSoTF2XeM1ufHgkJolEvUmrSMDhmczZeFpwQiCrVrg6fCg==|
-	v2-mldsa44-20261206:mldsa44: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
-	AAAAAAAAAAsWIzY=|v2-rsa-20261206:rsa-sha256:mqpaWHteUbepg+jILQokhxT2St2X
-	ZKB+TnLZM+/kR9hiRhVS3ZLa4mjzDE/hzBOa66E+og9Af6ftG2sBDiAjPIOoy/jtbfNoPVbT
-	w66iaXn3CAgMb66AzHqeDiGlnK1MTBrEjJX6f7Rg0TjQF7PGYdRneBnelIYHalwPrs+TU6fq
-	2HEHWdGA0bs54ZnrAmvHWrS/iQOZcN8hjNY+mAHZd7oXOlz6jD6+uMrnDA55g36Gh3/0W4Vg
-	9QT0Ue8d+46gwRuHzcyudsSMkjTUTJ1LN5I8oVsOGUuyxiRONdov6ArGk57lGeEMeTuxlm8F
-	K1In8mixDXcrmVzD9cHlarwi6g==;
-Date: Thu, 17 Dec 2026 12:24:44 +0700
-From: Dang Huynh <dang.huynh@mainlining.org>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Niklas Cassel <cassel@kernel.org>,
-	Pranjal Shrivastava <praan@google.com>,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Simon Xue <xxm@rock-chips.com>,
-	Finley Xiao <finley.xiao@rock-chips.com>
-Subject: Re: [PATCH v5 3/3] arm64: dts: rockchip: Add the clock and reset of
- the RK3588 PCIe SMMU
-Message-ID: <ayNyHA5hWQbqMWy9@melt-pi5>
-References: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
- <20261210-smmu-v3-pcie-pd-v5-3-05caafd9401b@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=fK7KCb5o
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b95681ea37so197350a91.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:26:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tle.id.au; s=google; t=1797485172; x=1798089972; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TvkzPrbDZCwpAQibTjUQqfJyqYui5SZZ9eUXEK/1+/4=;
+        b=fK7KCb5okCHEHokEhsS7PmJXtwlx4urT0vR3jl0G/oNZtp1b+J1IhfU+ZrSRbSqQG0
+         uUCl1sbcdmOKnBqO7y4GZoPG//CcGV2Z0PgrBgHIBZ8SDKQe6bbJ5PxeDrjye3DwqRHq
+         FScim/hdgYtlu7QThQpKC8qrNzYICxBXiCK6GK9LA0gjB+vigsKBo2sFPNcxZlo8ymAW
+         jm2B4MIiXO8cI8XWLLKdFZn8tFTzZMGaR1JLPdfsXvAdAqBbsAnTp45aiZXhKdbVKoVq
+         8lWniaTN26NNxBd8TenM5ZSavh1X7aD7znWmQ8qwvXKL/IkR7q+Dq1Oi52hXBmdQZUcy
+         PXgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797485172; x=1798089972;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TvkzPrbDZCwpAQibTjUQqfJyqYui5SZZ9eUXEK/1+/4=;
+        b=taKeTJGuVzt0Uy0EixUJInArtVS0d+A0+BZCsrGG1597V3/XePsahZSkzBxbIf89eV
+         sCR/rUueahO6AnnswatOfUpD1LvDL2QkjKtcbexKOCjM4DkBFu2kONo9IkHx8S9xAocf
+         oI/rtPB1UKnEM/kn8aF34kKawwu19RHRvUMthR5Z0617UOi9cHLr0wFMc9O2JhZ/yfRu
+         FF5Nmx2tswNzFQBvITPCmnSb6a64fzz4yVvSPtJlvRgXcOGnYlXukO/1euad9LAtY3mG
+         LZgUSFZEnH+T6H0ulWP1SfSje2iZacX4IilALptyAKwXWZhQZpbVlQBbjTrVML2tQquH
+         h6hQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5gh9ha9gySnbeGUV0HqlBsld2F++mkGpIZq7CluJhsMG92VTe98q1QQE5MhZgFImlspo9evoPVvEsDTY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6xm3Rdo2OUO7AGRpTtapXDKtL3AwrmSmK3akbUXkzxKHrOLKc
+	XF+98ZYkcRDZqdxz/bo31Js37lzP+VeVzrsD6E4aBalQLrZP66NLkd/xdi5K/F0Z/gOun8obqTe
+	yi/TIIwX4AA==
+X-Gm-Gg: AZFdTZdx1cww6AxKBfUZe/FrYoyh5nNMsgVk+L49jPL1LbiwraO0MazoBv5vvR2xxtn
+	KuKvE9JvT920g394uR6MBpyh5xtTUzOSebyXdU3TO4WBuJCzWs9ZkTchxwqTVXSqzhdPcnvLYoP
+	j3ae0LEpAJD4MMKnOFYRMhyCtNQbzAhLAQgCYjuyyEvoRozKokP/3JzWiUKWLfY+HR8R6NhpO0D
+	YYFDlh65ORESPXsCiNDpr4rSPeHKjZsxGx4gQXplRlab8IwPg4+/3PDLzome4Rf/1p4FxuQhxJU
+	0dwbnyUKWyPD4XJirdc7GxCX9vo2pqhr2qJ4LctDYFOWg/iZ2aK/lYavf43e5HxS/xnRg04UEmz
+	7fESiw0UGIPbXvNAcdxipKO9KcpWfcPo2ebew6lWBS9j6/+6ED4KomLqERNagVDA3Jdw5W40BHT
+	Ok6N6NKodzTKk0mWwxTLu16F1e5QFZakqmVr5cAGgmlOVBTF49Yg9SXdDIx2SYwQQMOCDaXPnHs
+	4L1WcWvvPCsSd3PfqNXWsFHMIA1uOe7KMkexX4upX7hV1qAbGDwaeDpsv6qrd/mV5zmazxgf3Hi
+	EFsQEke0+DgQk+/zk/tN+EdBs6FqNpRgsk0CxPVX7uLen9SZO16IpnPNvsYbcDw3uyHX8hS5ma1
+	QWDrv36d55eRFFTQyVIvy+gQrCj5asFSMeLdKhVBLEJPEjdXFaho7fYQnw+7S7MK8/VC66tzA8h
+	y/Z2Yn8FlUl5GlypU=
+X-Received: by 2002:a17:90a:d2c8:b0:3b9:4632:acb4 with SMTP id 98e67ed59e1d1-3b970174349mr491444a91.27.1797485171497;
+        Wed, 16 Dec 2026 21:26:11 -0800 (PST)
+Received: from MacBookPro.lan (2403-4800-34cf-9200-4424-8dd8-b447-91c9.sta.dodo.net.au. [2403:4800:34cf:9200:4424:8dd8:b447:91c9])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4c75sm16512699a91.9.2026.12.16.21.26.08
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 21:26:11 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>,
+	amd-gfx@lists.freedesktop.org,
+	Alex Deucher <alexander.deucher@amd.com>,
+	dri-devel@lists.freedesktop.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] drm/amdgpu: don't unload MP1 at shutdown on PowerNV before SMU 13
+Date: Thu, 17 Dec 2026 16:26:02 +1100
+Message-ID: <20261217052602.85177-1-8@tle.id.au>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <3cd7bef0-4ad2-4283-b4fa-a5277e476511@amd.com>
+References: <3cd7bef0-4ad2-4283-b4fa-a5277e476511@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -142,39 +105,195 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210-smmu-v3-pcie-pd-v5-3-05caafd9401b@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On 12/16/26 23:25, Christian König wrote:
+> What the driver should do on re-load is to cleanly reset the ASIC before
+> doing anything else.
+>
+> If that doesn't work we can look into it, but not apply a hack like not
+> telling the HW to stop processing things.
 
-On Thu, Dec 10, 2026 at 08:14:35PM +0000, Arun Iyengar wrote:
-> With no PCIe controller enabled (e.g. Orange Pi 5, M.2 in SATA mode),
-> ACLK_MMU_PCIE is gated as unused and reboot hangs in SMMU shutdown.
-Tested-by: Dang Huynh <dang.huynh@mainlining.org> (OPi5 v1.2)
+Hi Christian,
 
-> 
-> Fixes: da92d3dfc871 ("arm64: dts: rockchip: enable the mmu600_pcie IOMMU on the rk3588 SoC")
-> Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
->  arch/arm64/boot/dts/rockchip/rk3588-base.dtsi | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-> index aa69fd3793fd..45c1bb335447 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-> @@ -559,6 +559,8 @@ mmu600_pcie: iommu@fc900000 {
->  			     <GIC_SPI 374 IRQ_TYPE_EDGE_RISING 0>,
->  			     <GIC_SPI 367 IRQ_TYPE_EDGE_RISING 0>;
->  		interrupt-names = "eventq", "gerror", "priq", "cmdq-sync";
-> +		clocks = <&cru ACLK_MMU_PCIE>;
-> +		resets = <&cru SRST_A_MMU_PCIE>;
->  		#iommu-cells = <1>;
->  	};
->  
-> 
-> -- 
-> 2.55.0
-> 
+Thanks for the review. Fair enough, please drop this patch.
+
+I went and looked at the reset on re-load. The driver already does one
+on my machine, and that is the part that fails. After a warm reboot
+nv_need_reset_on_init() returns true, so amdgpu_device_init() calls
+amdgpu_asic_reset(), and I get this:
+
+  amdgpu 0000:03:00.0: MODE1 reset
+  amdgpu 0000:03:00.0: GPU mode1 reset
+  amdgpu 0000:03:00.0: SMU: No response msg_reg: 2 resp_reg: 0
+  amdgpu 0000:03:00.0: GPU psp mode1 reset
+  amdgpu 0000:03:00.0: psp reg (0x16080) wait timed out, mask: 8000ffff, read: 30000 exp: 80000000
+  amdgpu 0000:03:00.0: [drm] psp is not working correctly before mode1 reset!
+  amdgpu 0000:03:00.0: GPU mode1 reset failed
+  amdgpu 0000:03:00.0: asic reset on init failed
+
+MODE1 needs either the SMU or the PSP to answer, and neither does once
+the previous kernel has sent PrepareMp1ForUnload at shutdown.
+
+So I tried a reset that does not need anything from the GPU: a secondary
+bus reset from the bridge above it, done before amdgpu_asic_reset(). If
+the GPU no longer says it needs a reset afterwards, I just let it post
+like on a cold boot. Otherwise the existing reset runs as before.
+
+That works here. Same machine as before (Raptor Blackbird, POWER9,
+OPAL/skiboot, RX 6600 XT, Fedora kernel 7.3.9-300.fc45), driver bound at
+shutdown every time:
+
+  amdgpu 0000:03:00.0: resetting the GPU through bridge 0000:02:00.0
+  amdgpu 0000:03:00.0: GPU posting now...
+  amdgpu 0000:03:00.0: SMU is initialized successfully!
+  [drm] Initialized amdgpu 3.64.0 for 0000:03:00.0 on minor 1
+
+  - warm reboot, driver loaded from the initramfs as normal:  5 out of 5
+  - warm reboot, module loaded by hand after boot:            5 out of 5
+  - unbind then bind again, no reboot, HDA bound:             1 out of 1
+  - cold boot: no reset happens, nothing changes
+
+The diff is at the bottom, against 7.3.9. It is a prototype to show the
+idea, not something I am asking you to merge.
+
+A few things I ran into, which explain why it looks the way it does:
+
+1. I could not use pci_reset_bus(). From probe it returns -EAGAIN,
+   because it wants the device lock and probe already has it. And
+   pci_reset_function() will not do a bus reset, since the GPU shares
+   the bus with its HDMI audio function. So I call
+   pci_bridge_secondary_bus_reset() on the upstream bridge directly and
+   save/restore the config space of both functions myself.
+
+2. The audio function has to be kept quiet during the reset. My first
+   attempt did not do that and failed one time out of two:
+   snd_hda_intel runtime-resumed 03:00.1 in the middle of the reset,
+   found the device inaccessible, and EEH froze the slot. Holding a
+   runtime PM reference and the config access lock fixed it.
+
+3. The bus reset has to go first. I also tried it as a fallback only
+   (amdgpu_asic_reset() first, bus reset if that fails). That time
+   amdgpu_asic_reset() returned 0, so the fallback never ran, and init
+   died a bit later:
+
+     amdgpu 0000:03:00.0: MODE1 reset
+     amdgpu 0000:03:00.0: GPU mode1 reset
+     amdgpu 0000:03:00.0: GPU psp mode1 reset
+     amdgpu 0000:03:00.0: psp reg (0x16080) wait timed out, mask: 8000ffff, read: 70000 exp: 80000000
+     amdgpu 0000:03:00.0: PSP create ring failed!
+     amdgpu 0000:03:00.0: hw_init of IP block <psp> failed -22
+
+   After that, a bus reset does not bring the GPU back any more. The
+   link stays down ("Data Link Layer Link Active not set in 100 msec")
+   and I have to power cycle the machine. So on a GPU in this state the
+   MODE1 attempt makes things worse, whether it reports an error or not.
+
+Two questions before I clean this up into a real patch:
+
+- Is it OK for the driver to call pci_bridge_secondary_bus_reset()
+  itself, or is there a helper you would rather I use?
+
+- Right now it tries the bus reset whenever a reset on init is needed,
+  on any platform. I only have this one machine to test on. Would you
+  want it limited, e.g. only when the SMU does not respond, or only
+  where the firmware does not reset the slot on reboot?
+
+Thanks,
+Trung
+
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -1177,6 +1177,67 @@
+  * GPU helpers function.
+  */
+ /**
++ * amdgpu_device_bus_reset_on_init - reset the GPU through its upstream bridge
++ *
++ * @adev: amdgpu_device pointer
++ *
++ * A GPU that an earlier driver instance has left initialised has to be reset
++ * before it can be brought up again. The ASIC's own reset methods go through
++ * the SMU or the PSP. After the previous instance has told the SMU that the
++ * driver is unloading (amdgpu_pci_shutdown()), neither responds, and those
++ * resets fail. Platform firmware normally hides this by resetting the slot
++ * on a reboot; firmware that hands the device over untouched does not.
++ *
++ * A secondary bus reset from the bridge above the GPU needs nothing from
++ * the device. The GPU shares its bus with its audio function, so
++ * pci_reset_function() cannot do this.
++ *
++ * Returns 0 on success, negative error code on failure.
++ */
++static int amdgpu_device_bus_reset_on_init(struct amdgpu_device *adev)
++{
++	struct pci_dev *pdev = adev->pdev;
++	struct pci_dev *bridge = pci_upstream_bridge(pdev);
++	struct pci_dev *dev;
++	int r;
++
++	if (!bridge)
++		return -ENOTTY;
++
++	dev_info(adev->dev, "resetting the GPU through bridge %s\n",
++		 pci_name(bridge));
++
++	/*
++	 * Keep the other functions on the bus (the HDMI audio controller)
++	 * awake and quiet while the bus is in reset: a runtime resume that
++	 * lands in the reset finds the device inaccessible, which EEH on
++	 * powerpc takes for a failed slot.
++	 */
++	list_for_each_entry(dev, &pdev->bus->devices, bus_list) {
++		if (dev != pdev)
++			pm_runtime_get_sync(&dev->dev);
++		pci_cfg_access_lock(dev);
++		pci_save_state(dev);
++	}
++	pci_cfg_access_lock(bridge);
++
++	r = pci_bridge_secondary_bus_reset(bridge);
++
++	pci_cfg_access_unlock(bridge);
++	list_for_each_entry(dev, &pdev->bus->devices, bus_list) {
++		pci_restore_state(dev);
++		pci_cfg_access_unlock(dev);
++		if (dev != pdev)
++			pm_runtime_put(&dev->dev);
++	}
++
++	if (r)
++		dev_err(adev->dev, "bus reset failed (%d)\n", r);
++
++	return r;
++}
++
++/**
+  * amdgpu_device_need_post - check if the hw need post or not
+  *
+  * @adev: amdgpu_device pointer
+@@ -4053,6 +4114,15 @@
+ 			amdgpu_set_init_level(adev,
+ 					      AMDGPU_INIT_LEVEL_MINIMAL_XGMI);
+ 		} else {
++			/*
++			 * Try a reset that does not depend on the SMU or the
++			 * PSP first. If the GPU no longer reports itself as
++			 * initialised afterwards, it only needs posting.
++			 */
++			r = amdgpu_device_bus_reset_on_init(adev);
++			if (!r && !amdgpu_asic_need_reset_on_init(adev)) {
++				adev->has_hw_reset = true;
++			} else {
+ 				tmp = amdgpu_reset_method;
+ 				/* It should do a default reset when loading or reloading the driver,
+ 				 * regardless of the module parameter reset_method.
+@@ -4060,6 +4130,7 @@
+ 				amdgpu_reset_method = AMD_RESET_METHOD_NONE;
+ 				r = amdgpu_asic_reset(adev);
+ 				amdgpu_reset_method = tmp;
++			}
+ 		}
+ 
+ 		if (r) {
