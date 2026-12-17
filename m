@@ -1,52 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.36.144.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524603;
-	b=eaZbz5bwU5MzQQN5XvWjwcJFZ7Cf2fZQIkRXmmowBU36RJG0LxpbrZFlbrCS5RjUtODf
-	 cvR+i776zAk6+T9cugcoD+tU9nWfJcm5y3L9N/aJq91LcmGUkPt8du+Z7kyzM44BXx3lf
-	 pqqw9patsH4BIev4jCyAhVrjtzFTV+QH4fDVPLJz1MuHVRGwKHrCIzNTg3N831EGRmxp0
-	 cbbyazB8eG3RH6OVUC6Zkx2ldlWNeg7/nkptRTy5naklo4sOtlMrnigl8pKEoZZ3/j4HI
-	 oEfKdewsACf8vDG+izWJr4VAyyeaiMpoF+5tYj56GqbmShQmnjxtnGj8fT5JKeegj/Q==
+	t=1797524606;
+	b=V1Wlk0gtnGVauHyTl6rasgGeGMQLHBDKjupL2MWwaJcar2GZOlGWibMy97sAhohtMhiA
+	 plXb1JqiodjgoqONmtZixvFLIQNUW1FK7rY9TPOCAjg1UqJ6GMr3GA6qb3yQ/SNv5D6MS
+	 EYCcUXKH3VeJ4zXN0UhPmErPA2dnv/4AWvC1wek230pw9Ko7THodij/+4fIhmNtl1d0yo
+	 8NCwfYVh1d5mhE2bm88F0BG2ETcZhHrt9AzsPuHP22LfLdgjfQk3lgJRXYRtRwvNFZ8IP
+	 Tk26DNKXGV15379KTqkMOIG0U1cXNB/W44GRO0h1dg98vo4/yJP5icG6vcgr6j9447w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524603;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=VjZHG2H+75TdphJFspgeBk/o9dW/LYejnqmCYF79NAw=;
-	b=tmCl9T/7LYuA4Pe+3jisFIDJzycsVpybURM1f4EW1QxYF0IlUVfIV9/H80IXNeHkEWSc
-	 awpfU7Kqf6rZXPQyvYMfCUei7CgOyTm5YKgEXSi6qKpYYW/Y29N1d8WHWfovWrFkY69yp
-	 ZHn3x1yD9ynf7QMimwqhwB7FeFYcklUfnArtrA8H4ka8xgdkT885CdhOAHxIPmchs6M9r
-	 6f2nQ84lWqrtPiYJGsVvhFbWusfefzw+ysFyjlr+5ewoD3CaBsnaUngnsDL2RIstR3UgY
-	 krPFd/fGaFx7NcKxJIR5Zao7dYt9uT7sYCN8Pi5Ron5hcLfKN5OjLoC1yIogdGY5dfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524606;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jUg2t6hRGtD8ed4u/CNlF8IAqaJQ472syqhDaNagGCQ=;
+	b=Mdzb6DxxYSFIVth++MPVWqDBi/U125qIUyHewPAlHA23hW7rcSe3G3GDeHuS6ooymlHW
+	 I3HxEUiPw+4KR7J6GIHD+T+eezG4F00XhmibLZ2VGl6wcv9fa/YT6OU3KKatVD6abyoI1
+	 LL0QJpfGkgeC/zNsiaTrmjhC6Y5K3Jdu9pOCD8Hq7rmAttPG7WJvoHskxQf88yAQfj52I
+	 Iafw5AZnxA/0TxLAo1cEBBCUQrxHULoTugwaaLFXhEUpSTkJxvqdlNIZqShQGuxKjCDBc
+	 tPMCfatc+DkcRJOWmTc0dKQ7dj5P8idia5XNsLLL9eaStuksHgCjT5JqDXIXVqUPo/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yoxcu.de;
-	spf=pass smtp.mailfrom=yoxcu.de;
-	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=PBKTWyyM;
-	arc=none smtp.remote-ip=194.36.144.171
-Received: from morty.yoxcu.de (morty.yoxcu.de [194.36.144.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bK9vF93M;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5154606A323;
-	Thu, 17 Dec 2026 16:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5154606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yoxcu.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoxcu.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8943F606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8943F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=PBKTWyyM
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3AA941D86D70;
-	Thu, 17 Dec 2026 17:23:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
-	t=1797524594; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references:autocrypt;
-	bh=VjZHG2H+75TdphJFspgeBk/o9dW/LYejnqmCYF79NAw=;
-	b=PBKTWyyMr65VzmSgdX0w79TNI5QwOlFOxsu7IC6KlWt6FwM5zgrEKNbqCrRXr3pD51t+3o
-	Tg5GcMKP974YwnsR30gZVm0MICmKp+sGD1tPe4NK6uAhIStCiyaBFkHM/wFTEHxpnUVgzV
-	R8xxnWeuCm/hLE4G8OFWFwvzX56WxsVZt12BB014HtYNukIJ7TKnuHZ28pqw7Xb2zO/vVD
-	Tb73nLdvkMe2NVLKbudGW8dtKFXB+0/fSdP6aZXFbtYiHbW4KtSNmeZJ1xnlZ7+AOePeWi
-	jCeTc2TO2L178N/1/mJWSlAm/W4nCt/dxVRTcrrZxGdgC1GfG4XzRwTc/PXZrw==
-Message-ID: <72847498-a4da-4288-bbe9-9e652169137f@yoxcu.de>
-Date: Thu, 17 Dec 2026 17:23:07 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bK9vF93M
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f02f04a426so7026845ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:23:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797524605; x=1798129405; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jUg2t6hRGtD8ed4u/CNlF8IAqaJQ472syqhDaNagGCQ=;
+        b=bK9vF93Mca4zybktfO7XiYxMOmEfOQAjfJsQamOdjXLJjKW+hsjUU+rgY3GO3kRT7M
+         Xr8oHi1EwqoDTXo6wi0uIZ6ZF72HJyh+RarLgeroZauU3ztqBtsS85RNkhl7698EAYCW
+         m43y6cUxf9d6ZeDtNqFyyaGvtfnMF+LhJnlpW4ZFWP3kfIOka+7tITrrdShoHxbm5POK
+         dkjc3XteZ6Zj6uh5tDY1BdcTYhc/bAHZLZKUfyofZNE0+YWm2ZF0AMGajV1AEiJV3dei
+         ZQ/iIEZFNMkcEpLQiExgdDlWc+gn/vDjD0X9MOsC7kd6ptO387FB8kgu6ZGWFoEtYnQA
+         VUog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797524605; x=1798129405;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jUg2t6hRGtD8ed4u/CNlF8IAqaJQ472syqhDaNagGCQ=;
+        b=RXXA6CSV0U25nCnpzc/JNIUVRPw7X8dW+feDV1Gy/6XTVhfPhlgqBEPCR0xonuWfeV
+         y6lBlGuanqW5j3ActfCW/qDdd5s14V2HTqy28ABTwINNaKpvR5r0BoUh7fhfm6E1JAAQ
+         KhXYO8yhTxwYS4xw7IUQoYQJ7jtyHMN/5L6NCROSEYiUYmdsYQR1yhynwSCJz2Eh4hSY
+         Xwy87QH0Nm5CnfOTGLA9NKxdRCCGu/5BTDtHcmOJvgfvT3VOLoofanRP2T4aeF2qrhqE
+         9TRI5oKTciJ3Cu00MFarZEv1wCTY4RjxDI2HaBYcRhC2QKaXOa071A5PT0SoMVucR3Qi
+         ebSg==
+X-Forwarded-Encrypted: i=1; AL+hErHhlQLiW46iMO0iryBIKZ8it8NAc5vYE8CN2O4pTCBJb4iiB+nMub81pcb7/khvZIlZu3p8taJeJSPXqPg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdyqGgrMqnUc/wf8jFEE8dJbkXAB8m6LvObts3/+zTK6IOUfxx
+	5JiWFs1tgLv7PyQtFa9HxlJqk5MBQ5xs7iutaEdpGUgdFKjMK9TyFvVR
+X-Gm-Gg: AZFdTZfYe3cM/CZtl8hk/Cu3lSwK2Eg1KrFwqU+xPQyRkwASqUyH5AMeQvxdfXo2cmX
+	peCpvH1ImBwQ62FfpQhFp1rvO8Qk/m2KYnAaQ78MV+coH2SQZRKGLo9HAgVEHESyU0YYsPzorO5
+	CLyOYBcPBPSdOUT0dCxc1jzLQIV1wTACFzo1kltDCidlO+qkttup5rsAevG6/Jcik4fyhcF7sW+
+	jeOM+X9n09N+EVt52xB1E0XiXQuEuBFAKQ+6c2jywq/ceM44Eihb5qdWPMJ7/NjsxGcVnsHvSde
+	9g9rVlHnOE9xFTpCKHCDXolxZQRahdJtev2gXbLMmlyNK0wReOiKjSxWoBKTfUpG7sRjYUOMU96
+	uyh7HNy3oTXeKWm6twQEKiGlqyr6TDOZTD1F82DOsqlRB+3A2K4pof3sK06RIbs/mg++A/HnN5S
+	6I9CbzC9gXtl+s5+54pbseJNREqQ64hwpNgFp5leFGt3SMVE6fk0NXaQu9W3NJ4fc+Fjwa2uvKd
+	GiyN778N6TDe6piV0EQUTf9+lHh7zAT2gtZRCWpk9+A4696mYOscSYuZjXGZdmSvR/qcKkfkLGe
+	mSZ5YVtFN9TIbVpT3l1McyeSp/bLZ+Y+7DaHBIyjhZMtuwS7OVi/N9o=
+X-Received: by 2002:a17:902:ec92:b0:2ef:effd:4606 with SMTP id d9443c01a7336-2f5488dc30dmr22154905ad.2.1797524604724;
+        Thu, 17 Dec 2026 08:23:24 -0800 (PST)
+Received: from localhost ([116.73.142.157])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf900esm79172245ad.69.2026.12.17.08.23.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 08:23:24 -0800 (PST)
+Date: Thu, 17 Dec 2026 21:53:21 +0530
+From: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dan Williams <djbw@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Breno Leitao <leitao@debian.org>, Ira Weiny <iweiny@kernel.org>,
+	Li Ming <ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
+	linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, Oscar Salvador <osalvador@suse.de>,
+	Kiryl Shutsemau <kas@kernel.org>, Harry Yoo <harry@kernel.org>
+Subject: Re: [RFC PATCH 4/5] mm/page_alloc: Keep pre-online poison out of the
+ buddy allocator
+Message-ID: <ayQMeaxzDKZFWdeE@acer-nitro-anv15-41>
+References: <20261010162017.62506-1-shaikhkamal2012@gmail.com>
+ <20261010162017.62506-5-shaikhkamal2012@gmail.com>
+ <094479b1-a982-48f7-ac70-75260edc505f@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,166 +115,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/3] wifi: ath10k: report WoW wakeups to the PM core
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org,
- ath10k@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261209133448.1144601-1-mick@yoxcu.de>
- <20261209133448.1144601-4-mick@yoxcu.de>
- <CAFEp6-1+OAsTMesu_EUXfqBHjzZG3wUvktqfPCVwVHEwuFiGog@mail.gmail.com>
-From: Michael Auer <mick@yoxcu.de>
-Content-Language: en-US
-Autocrypt: addr=mick@yoxcu.de; keydata=
- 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
- ShbHn51QMVl4y3nkTQ==
-In-Reply-To: <CAFEp6-1+OAsTMesu_EUXfqBHjzZG3wUvktqfPCVwVHEwuFiGog@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <094479b1-a982-48f7-ac70-75260edc505f@kernel.org>
 
-Hi Loic,
-
-On Tue, Dec 15, 2026 at 3:20 PM Loic Poulain wrote:
- >> +    if (ev.wake_reason != WOW_REASON_UNSPECIFIED)
- >> +        pm_wakeup_event(ar->dev, 0);
- >
- > Do we also get this kind of wakeup event when resuming from the host
- > side?
-
-Yes, on every resume. ath10k_wow_op_resume() sends
-WMI_WOW_HOSTWAKEUP_FROM_SLEEP_CMDID and waits for this event in
-ath10k_wow_wakeup(). So the firmware sends it also when the host woke
-for another reason, and then the reason is WOW_REASON_UNSPECIFIED.
-
- > In that case, the wakeup is likely triggered by the device event IRQ.
- > So even if the device doesn't report a specific wakeup reason, this
- > IRQ is probably the underlying cause of the resume?
-
-In that case the IRQ only carries the reply to our own command, from
-the resume path, after the system has already woken up. When the
-firmware wakes the host, the wake IRQ (CE 2, armed in
-ath10k_snoc_hif_suspend()) ends the suspend, and the reply then
-carries the firmware's reason.
-
-I checked this in the wake logs of my phone (kprobes on
-pm_system_irq_wakeup() and on the parsed wake reason, one month, about
-14000 resumes):
-
-- 5892 resumes were woken by the WLAN wake IRQ. All of them reported a
-   reason, mostly 9 (PATTERN_MATCH_FOUND) and 38 (ACTION_FRAME_RECV).
-   None reported only UNSPECIFIED.
-- 3455 resumes reported UNSPECIFIED. They were woken by another device
-   (IPA, Bluetooth UART, RTC alarm, power key, USB), or no wake IRQ was
-   logged (for example aborted suspends).
-
-If we reported UNSPECIFIED too, the power key or an RTC alarm would
-count as a WLAN wakeup as well. And the wake IRQ itself is not counted
-for the device: pm_system_irq_wakeup() only records the IRQ number. So
-the reason is the only place where the driver can tell the two cases
-apart. I could only check this on WCN3990.
-
-Michael
-
-On 12/15/26 15:20, Loic Poulain wrote:
-> Hi Michael,
+On Thu, Nov 12, 2026 at 10:08:16AM +0100, David Hildenbrand (Arm) wrote:
+> On 10/10/26 18:20, Shaikh Kamaluddin wrote:
+> > The inherited-poison path checks initialized blocks before releasing
+> > them to the buddy allocator. CXL device poison discovered before
+> > hot-added memory is onlined is recorded separately in the pre-online
+> > poison registry.
+> > 
+> > Extend __free_pages_core() to send a block to free_poisoned_block() when
+> > it intersects either poison source. In free_poisoned_block(), withhold a
+> > page when its PFN is registered as pre-online poison or its physical
+> > address is present in the inherited-poison table.
+> > 
+> > Pages identified by either source continue through
+> > hwpoison_boot_page(), while clean pages are released through
+> > accept_and_free_block().
+> > 
+> > Signed-off-by: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
+> > ---
+> >  mm/page_alloc.c | 8 ++++++--
+> >  1 file changed, 6 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> > index cca67a2702a4..57843df01b2a 100644
+> > --- a/mm/page_alloc.c
+> > +++ b/mm/page_alloc.c
+> > @@ -33,6 +33,7 @@
+> >  #include <linux/cpuset.h>
+> >  #include <linux/folio_batch.h>
+> >  #include <linux/memory_hotplug.h>
+> > +#include <linux/memory-failure.h>
+> >  #include <linux/nodemask.h>
+> >  #include <linux/vmstat.h>
+> >  #include <linux/fault-inject.h>
+> > @@ -1601,12 +1602,14 @@ static void __meminit free_poisoned_block(struct page *page, unsigned int order,
+> >  					  enum meminit_context context)
+> >  {
+> >  	unsigned long i, nr_pages = 1UL << order;
+> > +	unsigned long pfn = page_to_pfn(page);
+> >  
+> >  	for (i = 0; i < nr_pages; i++) {
+> >  		struct page *p = page + i;
+> >  		phys_addr_t phys = page_to_phys(p);
+> >  
+> > -		if (range_contains_poisoned_memory(phys, PAGE_SIZE)) {
+> > +		if (range_contains_poisoned_memory(phys, PAGE_SIZE) ||
+> > +		    preonline_hwpoison_contains(pfn + i)) {
+> >  			hwpoison_boot_page(p, context);
+> >  			continue;
+> >  		}
+> > @@ -1652,7 +1655,8 @@ void __meminit __free_pages_core(struct page *page, unsigned int order,
+> >  
+> >  	/* First: a block parked by __free_unaccepted() never returns here. */
+> >  	if (range_contains_poisoned_memory(page_to_phys(page),
+> > -					   PAGE_SIZE << order)) {
+> > +					   PAGE_SIZE << order) ||
+> > +	    preonline_hwpoison_intersects(page_to_pfn(page), nr_pages)) {
+> 
+> That looks rather hacky as well.
+> 
+> I really don't want us to have various source of poison information that the
+> page allocator + core-mm has to mess with. It's just very bad design.
+> 
+> I made that clear in the last kexec attempt to do something similar.
+> 
+> This likely belongs into memory onlining, which could online only the relevant,
+> un-poisoned pageblocks.
+> 
+> Not sure how it would best retrieve that information, but we should definitely
+> not add more shaky hwpoison sources to random pieces of core kernel code.
 >
-> On Wed, Dec 9, 2026 at 2:35 PM Michael Auer <mick@yoxcu.de> wrote:
->> ath10k does not report a WoW wakeup to the PM core, so the wakeup
->> source of the device never counts it, and user space cannot tell a
->> network wakeup from other resumes. Plasma's powerdevil, for example,
->> checks the wakeup_count of each wakeup source after resume. It keeps
->> the display off after a network wakeup and turns it on otherwise.
->>
->> Call pm_wakeup_event() when the firmware reports a wake reason other
->> than WOW_REASON_UNSPECIFIED, which it uses when the host resumed for
->> another reason. iwlwifi does the same since commit 06ae2ad413d2
->> ("iwlwifi: mvm: report wakeup for wowlan").
->>
->> Report it before completing wow.wakeup_completed. Once the resume path
->> continues, the system resume can finish and stop counting wakeup
->> events before the report.
->>
->> On a OnePlus 6 the wakeup source of the WLAN device now counts WoW
->> wakeups, and powerdevil keeps the display off for them.
->>
->> Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c8-00050-QCAHLSWMTPLZ-1
->>
->> Signed-off-by: Michael Auer <mick@yoxcu.de>
->> ---
->> v3: unchanged
->> v2: report the wakeup before complete(), also on the parse error path
->>
->>   drivers/net/wireless/ath/ath10k/wmi.c | 13 ++++++++++---
->>   1 file changed, 10 insertions(+), 3 deletions(-)
->>
->> diff --git a/drivers/net/wireless/ath/ath10k/wmi.c b/drivers/net/wireless/ath/ath10k/wmi.c
->> index eca6bb189577..e12fdd5aabc8 100644
->> --- a/drivers/net/wireless/ath/ath10k/wmi.c
->> +++ b/drivers/net/wireless/ath/ath10k/wmi.c
->> @@ -4665,16 +4665,23 @@ void ath10k_wmi_event_wow_wakeup_host(struct ath10k *ar, struct sk_buff *skb)
->>          struct wmi_wow_ev_arg ev = {};
->>          int ret;
->>
->> -       complete(&ar->wow.wakeup_completed);
->> -
->>          ret = ath10k_wmi_pull_wow_event(ar, skb, &ev);
->>          if (ret) {
->>                  ath10k_warn(ar, "failed to parse wow wakeup event: %d\n", ret);
->> -               return;
->> +               goto out;
->>          }
->>
->>          ath10k_dbg(ar, ATH10K_DBG_WMI, "wow wakeup host reason %d %s\n",
->>                     ev.wake_reason, wow_reason(ev.wake_reason));
->> +
->> +       /* UNSPECIFIED: the host resumed for another reason. Report before
->> +        * the completion, so the system resume cannot finish first.
->> +        */
->> +       if (ev.wake_reason != WOW_REASON_UNSPECIFIED)
->> +               pm_wakeup_event(ar->dev, 0);
-> Do we also get this kind of wakeup event when resuming from the host
-> side? In that case, the wakeup is likely triggered by the device event
-> IRQ. So even if the device doesn't report a specific wakeup reason,
-> this IRQ is probably the underlying cause of the resume?
->
->> +
->> +out:
->> +       complete(&ar->wow.wakeup_completed);
->>   }
->>
->>   void ath10k_wmi_event_dcs_interference(struct ath10k *ar, struct sk_buff *skb)
->> --
->> 2.43.0
->>
+
+Hi David,
+
+Thanks for review.
+
+Agreed. I will move this into the memory onlining and drop the
+pre-oneline registry and __free_pages_core() hook, so the page allocator
+and core-mm will no longer need to know about CXL poison.
+
+Thanks,
+Shaikh
+
+> -- 
+> Cheers,
+> 
+> David
