@@ -1,69 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506747;
-	b=cyMpNvZdfBeHsf8GFo+cSsKumNTXih8qwAJ0mzbyPmB6fEh7XZIVwCEu7hcWyHfVNB5U
-	 sOUv+Ys+dlvANbik7Kcpvxp8zxMlorJTSWKGJTWdeyIi6wXhii+JQiSJJ5uKQYA5TD2SP
-	 lWdtVHbSclPzkUz9JebMrZxqow/BKI9Kenaru0ZMu8QQdTR7MInVky5O1E7lI75XMWCUx
-	 lGDdgruqZv9Iw4jhO1dZXP1DIZrDEqEHhTJFyoc6uBXpEz3800uXLf/CLrcxuadzPU/BM
-	 fFBnLcl/oUUh3DvMPMrJivyYJKPEX2waJFn+kZu5bW4wOgHrCbyWCVXgmCA5iiL2e7Q==
+	t=1797506753;
+	b=dAniWx02dP1ufoCFPWWx7Cddd+XQYWwEgiPiE/pgHviRfINHFIcrengVjFuP93Yumyyg
+	 BHvc1+m0HKaBoEI6PmmeLcIRqAGIJIulUmECqs05MnZXJEUeakGY0+rMpHAg6GwX5Z9aK
+	 DWFPHd1sgSC35/aG2KzM0nTwMa4Atn9gGWixT3xuT/nUUO3UaAdOrV7croRTCwZay00hb
+	 fiuhZfWF+OSccmOUVwiHbAGJ+BEJPBDY4KCmbf818UVms3+bsop2yGx2U1/25tIWnq2PP
+	 oVOSGwcWaoxDxaPD51Lwqh6TEyEef3Z4fTnQiNSQYl6NO6aiH8Ia6G+CasHQSI+TA8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506753;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=87SpafklmYrEy30y3yMZ7MbyjIZ1nRPRBoBcRwPXU94=;
-	b=Tt8hQQnITGJNC2wXuMY6VlZcbRguMDkjmDu2C5VkPJMoThQHUhOaNiNeENeUKBoC5td2
-	 8nNimDI2C5bnZFSOMvcMZRFM7txiv2E2R/Y+ssmwsFBAnmvNV/e2z0lTQRvzt2z4oU2gl
-	 zTi94XkL2fhIWs5jqZVA+2aMBUyxGTkP9setTXlZJE2Hi6D/E4upguTVwTko4kQuL6Z2Y
-	 2XsYb51vVPay4yWwm5CpV1bxiinjvwrwvSuiQOtJycCllR8bfOibPIZQVJnzMPjHCXenk
-	 7Xu4XXwEP4A5NnaLk0CJEvBw1UldC5oZfVNttRJetHi8F27xwiHru4SnaeqyVET2sig==
+	bh=2lA7SD5z/Kk7upZ0oFhAJRALdg/etQu0ZW9nfhM3nSg=;
+	b=1BZ/ASAUu8yva0tGMmb+zHJH7P5Gj+ae0vDa9FOG53fEt/RKyQ4Tekzs7I2C1dUEDypQ
+	 00pSEbrt/JWLD9dBE2g35VsViKmcDEDZ7oLGEV5xwhuzdZ4KnBaYUzoZtqOwiJDIyfAT9
+	 xA9hN5w6ztCIGyQX++6em2rJ01XzdBQGP7xfjtMFvoWPXP8r26Hl693EjMS284740qX92
+	 3deot2IDto8BYZ93x7/NJELOAz/ypq+9DNhJjYafgcbjOxTtxM5PQ5FPt66YmeI/6qXxq
+	 y3DRc6Sc17itmp4/fchLoHHGp8uFTFUoHtKN3ojEMrc1aCLHspZDtXCZ0XwMc9Pr38Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LnL3fAS3;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wRgEFxYY;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D02606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:25:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D02606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D9C606A31D;
+	Thu, 17 Dec 2026 11:25:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D9C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LnL3fAS3
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wRgEFxYY
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 3FC391A1AF8;
-	Thu, 17 Dec 2026 11:25:46 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id D54A24E4198B;
+	Thu, 17 Dec 2026 11:25:51 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 13718604ED;
-	Thu, 17 Dec 2026 11:25:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DCAB6103C1F89;
-	Thu, 17 Dec 2026 12:25:41 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A9488604ED;
+	Thu, 17 Dec 2026 11:25:51 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2554F103C0B34;
+	Thu, 17 Dec 2026 12:25:45 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797506744; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797506747; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=87SpafklmYrEy30y3yMZ7MbyjIZ1nRPRBoBcRwPXU94=;
-	b=LnL3fAS3WIA0Iy2YjpL1CvLpt6n0/MfOrVfKfVKYRIro/4N3UHUrwU577jNnahyPR3HNux
-	j0dj6I/5kdi1LEsMsUpOjzPNB44lviwH8a6UDL8P76voPVZcR15rvHN9Jt6KPVrl0Zft+H
-	LJlUKA03c0+yQXlzHKnGtJSpLCrm6IW6ah6yUdmnoMDHVZbHWbsBErgculc2G8gc/aTPRJ
-	6ZHHEfwep8/y1mBgHK9RodD8eNFWIG4WDu6p9OggIxuw8WMiZF2nnyuOEvgtkMknQ6m0gB
-	hpkvJnJBancZvHu7nRqrPfBUzoXOB3iuz3n52WHUL/QT77qyNzbt8mK3CrqtOw==
+	bh=2lA7SD5z/Kk7upZ0oFhAJRALdg/etQu0ZW9nfhM3nSg=;
+	b=wRgEFxYYFM1E2RbmmjGVv2baYu+DLcgYaIFkXbS8Q1WpIOSLXQdV8mzxEdTdtp5Fo+n/D3
+	zjZSl/WzgDpRhjBINDFyI8RHgR+D+9Ra7xt4dFk+F8do+0JO1m0UR02Ge/JMwm1X3UD/He
+	Z7cK0uYRK/nQOHGbrZM0MJaGcEjoJOeSvJazBa27zuWGEXRG/D03jgpJTjo77XpOf63sSA
+	nJy5+ainM+IlE1wuxelH+7c/BNwOnP5nNJxDfNn111uG8Emjo10C9UnsX0Zfmy3HM1ukmX
+	bLgvo0zN9EpBNT+PRCmGBXzFNalQKaPBh5Fg38Bl28qkz/w4rsmAsNwvgoIEhA==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: linux-mtd@lists.infradead.org, 
- Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Pengji Li <wjjsn@qq.com>, 
- Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261211103629.353092-1-angelo.compagnucci@gmail.com>
-References: <20261211103629.353092-1-angelo.compagnucci@gmail.com>
-Subject: Re: [PATCH 0/2] mtd: spinand: foresee: FS35ND01G-S1Y2 fix,
- FS35ND02G-S3Y2
-Message-Id: <179750674179.120437.9703463820094283566.b4-ty@bootlin.com>
-Date: Thu, 17 Dec 2026 12:25:41 +0100
+To: richard@nod.at, vigneshr@ti.com, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261212044222.2937531-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212044222.2937531-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH] mtd: rawnand: sh_flctl: fix NULL pdev deref in flste
+ IRQ handler
+Message-Id: <179750674502.120437.10364917016766368825.b4-ty@bootlin.com>
+Date: Thu, 17 Dec 2026 12:25:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,24 +75,20 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, 11 Dec 2026 11:36:27 +0100, Angelo Compagnucci wrote:
-> Two patches for the Foresee FS35ND family, on top of nand/next.
+On Sat, 12 Dec 2026 12:42:21 +0800, Yuanfu Xie wrote:
+> flctl_probe() registers flctl_handle_flste() as a shared interrupt
+> handler before flctl->pdev has been assigned.  The handler dereferences
+> flctl->pdev on its first line:
 > 
-> Patch 1 drops SPINAND_HAS_QE_BIT from the FS35ND01G-S1Y2 entry that
-> was just applied. The chip has no QE bit: bit 0 of its configuration
-> register is reserved.
-> 
-> Patch 2 adds the FS35ND02G-S3Y2, the 2 Gbit part of the same family.
-> It is the flash of the SigmaStar SSD202D boards.
+>     dev_err(&flctl->pdev->dev, "flste irq: %x\n",
+>             readl(FLINTDMACR(flctl)));
 > 
 > [...]
 
 Applied to nand/next, thanks!
 
-[1/2] mtd: spinand: foresee: Drop QE bit of FS35ND01G-S1Y2
-      commit: f69809805dd1d20ecd4ef72d60cab62fbefa6dd6
-[2/2] mtd: spinand: foresee: Add support for FS35ND02G-S3Y2
-      commit: f9d7b11709b3f5dfaabf2c564d93622accfaa333
+[1/1] mtd: rawnand: sh_flctl: fix NULL pdev deref in flste IRQ handler
+      commit: 89cdc469dfbf9e424b6f66fb38d677b9b556d616
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
