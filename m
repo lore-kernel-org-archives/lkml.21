@@ -1,47 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493072;
-	b=V5J19jhK7yHHwDBgU1OLf4einwNsDyIt+MA99RVXzaWvcrxWwICnBMZq78G1hbb8sWvj
-	 EdXPFXOL1iopkQHFTjIQAgdMVTGf2pHhyzYsS2Hs0Ug50r2oveUosBjHuLkcxa5h9CVqK
-	 hv6DQd13032/VSfxyXoSTUDfse7xflIt/wECRuVmM/X1NRVn0EvVRIYfwrYDjpLUXJRA2
-	 kv2pZW/PUk0Cca7qbYmOfNCO/BZd8/AkybD2fNJdMi+QltaObY0OwXvxsmAgfOpwm7Uun
-	 LzqCbvOaelqUNdbsjldUaqYbIKQGpwJ0FIk9PyPXCWdkR7vW9RvhBc2R5s1CCecLD0Q==
+	t=1797493196;
+	b=kwQJJYWInwdfZZ4J82dxzA0jz0fSopU+Rh79akDAF0WtDVjXpifKk0vH7miq8GrEWwvI
+	 kmjmN/NPse8Q0FUfqfH5KZ164Y+eh0R9TuG7A24asfHgHgsgeqYrAq2Og47pOcteS8Bf/
+	 saJ0/Wu5/Vn+QzfrOF5ZueRO1t8SvFCfxGJA0yaJ9Cztla2dnQ+0sxVcFCczOvTYy+MP5
+	 ReirI/bfnTYgrymBIRlerrU2fBN0z8a7kvEF0/Nrv84EonV8INkoNe2WEttnYRq+b8Utg
+	 BMfg5rs64386vUSoJZdtcThnYb56KgvtiJvlULClv1DKfUOzfHxf88TokuqxwDAiVow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493072;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+XKhS2W61oTkWeCJYhiCDYcTx7hJBErCBMHcrQ1GCGk=;
-	b=EhrvfBQlg4rNZN5+e+14VipcuY5Eoe9uTOlid43tW/G3gLo91JwHmR3T+DDFQ8+rrdIq
-	 LDaA3fmWItkmyLh5S+ieeSFavTNmuARfLwFfUcthKB1hm0GJNWA0n00fZzd8prurOHBkk
-	 NCjCVDnukSWIYAvLxs5FQdZ+wb6ssRGE9SMhv7GHcdFn3QttP2cSuMj5D49fOvsiLO0T/
-	 KfdhJKAmz4mwOa0eK6opoubTN7f0EquFl9z1yFtvGKRI7yLxLEvuYUzbiNhRh8yTbxVbj
-	 CTD+OkgZOdCWwn4q7AeVXSahtx9AGB+0N2td0sr70vfLudi0mf7zj+jiODpGOFU9qBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493196;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WlcAjZff0AtdBdudHOl/ROK7LUoDDVmQo45y1d1Ls38=;
+	b=E+G9UmEBeHgYK+zqIcjFogm4KIOcUqKGUrxP11eFVa6K642I4iiw4u7a9lKSTy0u9Qj7
+	 efXzBtZhLEYpxzxmRzdquo2NPhump0s80o3sz+QY4CoZ54iGU1/du4ltbfYFhT/zPhe2k
+	 0UiobK/XOm5DwidSwFB2Z/cCEcFVQrKh3kpNKb6TnSsaVdnBKE6+mFStLPMayHJP6PF6F
+	 OmOKDwzlS2kWeQ6KiC4n/YVDHRsCyZvbTMYmF8arXhjss6O2Vh8l2407E72EIZAsyjSV7
+	 zFsT0ZqZbwTjRefBvthzvKNv6GRkKeuPYIRiuW/cg/tSxyJU8hTOvnL2ItIdykCTJFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pcWyoI4W;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEbA3u7I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9796606A31D;
-	Thu, 17 Dec 2026 07:37:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9796606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7C3606A31D;
+	Thu, 17 Dec 2026 07:39:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pcWyoI4W
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=+XKhS2W61oTkWeCJYhiCDYcTx7hJBErCBMHcrQ1GCGk=;
-	b=pcWyoI4WL8PJExFeP54TvjjSRDAYi9reiwPK0mKiVWTKKVvm3nsAgT3pnIFqWE
-	J43MilItACrSqB8XrWwppRriHYI4LSeGacr8vvpMWQ+qIbaABBLFX4NkVwlo4Q62
-	DA0U8YOPNvSQiXy4tyhXNgFR7UgLKxsdWo9WNfKZDVfTM=
-Message-ID: <4d276807-4c10-4d94-bcef-c18c5e7892fd@163.com>
-Date: Thu, 17 Dec 2026 15:36:59 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEbA3u7I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D3C41F00936;
+	Thu, 17 Dec 2026 07:39:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797493196;
+	bh=WlcAjZff0AtdBdudHOl/ROK7LUoDDVmQo45y1d1Ls38=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JEbA3u7I4Py6FpoCsNJ39SsgIMJrFc9SMbp99UHzJh8yAi7wEKdkkf6J9+wttGcb4
+	 +dihvjWtDIHqICx5iNBgdCP3wlJood2hZwKS9vLDuFpfmlFZbg6TP3jlzIAaE15sa7
+	 XHhQkurc+5ogG4fj3xmrJOdQtlpAf9Ztgu6cJJPQm+cN7Qhm32p/CPrx2JIhVO+Hqu
+	 UXeyiLDncBoCKuwdfxqvg1OMzTqZ1gBvcKEgRdJjKpnekDeoVvaOKgB85k6YKKvSxC
+	 hFjxL1EG44oSKiWCeGmZFVGIgYTvGX5ilxSWr2di+d7tlttB4nRZw2YB+uFQ+BK87Y
+	 ngBg31jbRTiRw==
+Date: Thu, 17 Dec 2026 08:39:52 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net-next v2 1/2] dt-bindings: net: airoha: npu: add clock
+ and OPP property
+Message-ID: <20261217-vociferous-hog-of-glory-20ab75@quoll>
+References: <20261216063717.1771359-1-ansuelsmth@gmail.com>
+ <20261216063717.1771359-2-ansuelsmth@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,64 +63,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] kgdboc: Intermittent GDB connection failures with
- nokgdbroundup
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Daniel Thompson <daniel@riscstar.com>, jason.wessel@windriver.com,
- danielt@kernel.org, jirislaby@kernel.org, dianders@chromium.org,
- kgdb-bugreport@lists.sourceforge.net, linux-serial@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
- chenxionggui@lanxincomputing.com
-References: <20261216120825.1396323-1-evers_chen@163.com>
- <2026121620-gallery-stoppage-0cf0@gregkh> <ayKWIW18A2bZ9zjz@aspen.lan>
- <db423def-2a0c-4acf-a48a-6e1f6a74c663@163.com>
- <2026121704-grinning-reproach-5866@gregkh>
-Content-Language: en-US
-From: Xionggui Chen <evers_chen@163.com>
-In-Reply-To: <2026121704-grinning-reproach-5866@gregkh>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:PigvCgDnvTwbkSNrIR7gMQ--.65195S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Xr1kAF1xKrWUCF47uF1kAFb_yoWDJrbEy3
-	Wq9390ka9rAayjqFnrtr95XFZ2g3y09rn7J34jvrZayas7JrZxKa9FkrsYvF15JrZ5ZFsa
-	yr18Z397J3srWjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUjVT5JUUUUU==
-X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC6x0PGWsjkR3BcAAA3V
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216063717.1771359-2-ansuelsmth@gmail.com>
 
-Hi Greg,
+On Wed, Dec 16, 2026 at 07:37:11AM +0100, Christian Marangi wrote:
+> Permit to attach the NPU clock and OPP table to the NPU node to permit
+> scaling it with the 3 state of idle, nominal and turbo mode.
+> 
+> Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+> index aefa19c5b424..da47bb58ecfa 100644
+> --- a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+> +++ b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+> @@ -23,6 +23,9 @@ properties:
+>    reg:
+>      maxItems: 1
+>  
+> +  clocks:
+> +    maxItems: 1
+> +
+>    interrupts:
+>      items:
+>        - description: mbox host irq line
+> @@ -64,6 +67,8 @@ properties:
+>        - description: Firmware name of RiscV core
+>        - description: Firmware name of Data section
+>  
+> +  operating-points-v2: true
 
-Thanks! I'll send a documentation patch and place the note
-near the serial console sharing example.
+So you also need opp-table, no? And power domains?
 
-Thanks,
-Xionggui
-
-On 12/17/26 14:38, Greg KH wrote:
-> On Thu, Dec 17, 2026 at 10:10:57AM +0800, cxg wrote:
->> Hi Greg, Daniel,
->>
->> Thanks for the clarification.
->>
->> With the default CPU roundup enabled, sharing ttyS0 between
->> the console and kgdboc worked in all my tests on Linux
->> 7.4-rc1.
->>
->> With nokgdbroundup, I observed failures in 7 out of 8 runs
->> when the UART IRQ and KGDB ran on different CPUs, while all
->> 8 runs with both on the same CPU passed.
->>
->> I have not tested earlier kernel versions, so I cannot say
->> whether this is a regression.
->>
->> Your explanation is consistent with my observations.
->>
->> Would it be useful to submit a documentation patch to clarify
->> that a dedicated serial port should be used for kgdboc when
->> nokgdbroundup is enabled?
-> If you think someone will actually read it, sure, please do!
->
-> thanks,
->
-> greg k-h
+Best regards,
+Krzysztof
 
