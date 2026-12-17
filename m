@@ -1,101 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797467450;
-	b=dXsclnzpIidSuO4nyROcxMgZ1VOJjwiQFc+YJuBHxEGQZ8gh86iP6nutB1JneV+trk4Y
-	 DOtROaMsWTqiUlkM5pyM8ECGYAt7huqMACxuxqxqBQ7fH6dBjD0VjoDiCBUdkhI8JE6CM
-	 MjKH+H7t4qoug1lPU/l50ief2t6C7yw7jS9cFvFE9/F21vVvB9DX2j+pN08NvaXe6mfFe
-	 ckq4X4tabLyoxa5ZlxL5m8ji0DaSK6AbVEJ/lzF9pbFL7wPvaPy8x1GTb+1m3C7gsZpIx
-	 z6t5NOV4Te345NJFSJSQWxWVFNIGBzk/uR+F4OEhK0V7NIzR65ppDmpichbrTiUg0fQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797467450;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9hxkZjX87/pHnw1pZX8YTGtBkv4k9QplHkm/41aw0RQ=;
-	b=UuXOQEEK4glNQa5r16pCkKuv7VnYTs0mr6pSwVeKaKQxxNtOtMtsB5g5VT9lFZ5xnjrg
-	 lZWOaNMqTkC5GwQyqowZsB6Ysojio0Db5BtmdqpSLc94cnNNYK27GKxrinD0xD0Ww3mrR
-	 pJK2O6tD4rKH7hFmDKYRvu1zN/I2TJ5XqeKIlijmhIUVhEKqIurKObhTZWT3PGYgMBP/m
-	 HKBnH+CTvDOltoXvJDoKdJiA0Vvr+6lduSHAFAXEGA1/idxlErVvQ8rsby4Jmx3YQ7Q0H
-	 3YIBkexRim/vA3jXEk8Pm307SVCpvsoMAYnTO7fGjVC1njBWv+310YkSX3eJHe0s5cw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iwNO66Kg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797467580;
+	b=EvB02W8OOM5tVgBhmxsjKNpxoitL3YA3iQ9YgEIqsfETd2nYRhxK5An06liPaBywg3a8
+	 CV+FAJnHOufr2wLRmKdkwdICGag6mLbkeQty+9ipCCHRFzEBcL1z2WKYji7Q27xA/2Drx
+	 A8/MB5Tssb/sAu5aTkWLw8vC2fI5K4jLIQYO63IUgNxLADzKRt2ZszIqQ+2VkB9l2yDWS
+	 UlMJh60WoPHwnpf0DmJcmerwt3nPffmrGpgf+SALAZy9xP5F5DohAPTAMFjaMgnBLBhup
+	 dV15H0FTPxQXVCT9TYhSRJej1J5w3ISY3MKC1mNyz/4gEPhpKPf6x9xz/RmRDw/+raA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467580;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9ZdZkhWBMFUBW11Fo1OrNRuaRqKMDZ5X7nP/dDSi0Wk=;
+	b=0fBuk8KEeNXYq1+LOBIWmZix4stX8kNsLWFl7J3CYu2kWmMf3fu4N7bUEBBXTfoWqhi/
+	 HN4oG36MCDvl8V9MOh9IVtHXGLHQKZF1M3yqszKAo4iF4jQwvcdWb57Rplarv/Rnj4gwo
+	 eQBihWoxH6wAM/MphNs4E4Ov7023ZWGG2bqYZOiVl6JHuBewumvo5klgg6wT47nnxd00+
+	 38NBOSCVsOvX55BpHj9CcsgUdO+lnjlrp8XSaHMAS8bedAOvGLoXOuxjHh8Z2iKl0ASSJ
+	 hJFU1bhbZeZy1szhy2QfDw1m4yGF0+47mbglraX/3Q2Apm4UUuucAYzACpCk3zTeiRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=L12MD2Ba;
+	arc=none smtp.remote-ip=203.205.221.236
+Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF6F606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:30:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAF6F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C96E606A31D;
+	Thu, 17 Dec 2026 00:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C96E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iwNO66Kg
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c39bb7bfc0so77046e87.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:30:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797467448; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QjRpV8MmguEaCdldQnYGcU9qV4qhGP4tWB/IWF8EpSyyTCnDKU85TwbTWoBHcdXlPH
-         5969Kt0ecaZTx432+NM1z3WLOVqPqPAm39/pUckUl3RHO8QGT79aqKe81IkPU0OkcciA
-         5O7xC/cGv/45vHvVtMWKGjLUhRfF/5heWZYpeHZhhQEQTBtZFTkuSDdXT1agOedmXAV8
-         C6qpAOFwsJLaLjWXZ7BLa9okUVedvcIcQhKB0ZBg/vi1hLmM9cSFTnRybeqiTDaKYk6j
-         tDmnFv0rMryLc/YZN/O2Fd3kHQrcSFgVUuDrJoPytdfedKxuyGehfvQ1V7IaVisejaxf
-         NOhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9hxkZjX87/pHnw1pZX8YTGtBkv4k9QplHkm/41aw0RQ=;
-        fh=0njjuUPYX1d4IMwvy6/Uh3xheErkp7IAmhudRFQ4xdc=;
-        b=MFDiXxarrx70ONCdI5Mz3YT+h81Dxgct301YF5OEZKF5VDmQNRhYDP0lmJw1nVteOV
-         X2w0Y20XNDUuk0tdd64T+hPYhFwHt7BM+h17gcztdOBGYN7BRGnPDVYYD3J0HnlJHBEu
-         0f6TcadLQnDK6FYbTVXXiwC8d+pp8kf2rph+sr3NRU197QQ8rniPZPGQfTtWCMhdJkww
-         UFT0sum5quNttaXjUbMrmybeudYPVYlpX7QG2BrVmnVMm0V0axAmhZxrSsPmZvAame07
-         vMKJmuwTpPCbOT+VrMbXzHeJ+9YnNEE3oc9JYjFfZnkxd2d4SeDOtdPm7xkp5mM8NQR1
-         btnw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797467448; x=1798072248; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9hxkZjX87/pHnw1pZX8YTGtBkv4k9QplHkm/41aw0RQ=;
-        b=iwNO66KgwX1RYZ2kiiuOghyqfS/dZbrqfj+LJZxUKCZiWz7NTgv+DwpkPSLuJlfO3P
-         ix/QXzu4x0EKu62QhiRlMuxtq2RCIqc6y0t+I8ezfJwvTH3SPgd9jInsQvO0euCorkjL
-         u++707loO8GeCqbGbNEmX2dsYw4Qcu2t155tJ8+67mvvtnVj9LMpEuJ/YiskGeBpxOBk
-         ERZ75YAfL7xmBd8hu3KrZ0HZL7cjfyVnMAHiR+6de9mhm9aoWWmiAaOmNZRNyZr/4XZl
-         CZ3T+MjxN9nucL60nJSrUoOi76yAzBvxb0B4P78PU25ERnlKuJMDDb9ae00qlFWhb06I
-         tv7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797467448; x=1798072248;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9hxkZjX87/pHnw1pZX8YTGtBkv4k9QplHkm/41aw0RQ=;
-        b=K41R7xyOcbd9auorhSqWtj5HzEgcw2quO9d9hAnAXuk/MiPzsE+Ui6tzVJXPkaQCyS
-         lPDFY5Nxx97us7m9PDy57/4QXFgjVmAB0jLeiKOxeSRiMR0GrlPGhGXbrTOw08i+bJ2i
-         g7TmunNmQqGoXDJ1BuaG0pT7t1K1+15RnjmgwsjMwvaFHNtmKn5bxE2RnIjETEGFAsmI
-         1uVKPGOxW8gytrxgWoggkb5BwG2IOef5I2AEPo42fj7zva/yCmMatRB6DvI1qPQi2rjc
-         Z93rvH0WbAWuLoG9iXtdZbqVSGFAct7UDOWA7v6zAfM6Fuon/A7y0PRl7qBwFbDmwMc7
-         ikeA==
-X-Forwarded-Encrypted: i=1; AL+hErFlgLNfOX8HIDwsvXWOI6jKbjPH43xEATRmFChm28yNSp4pjxovaQzA+9ysnJO8E2pObOWYR6xf/wTeGyU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUhOKUEsh2XYFTNVfQg8y0l5OoBnBqwr5cE62ePv2tG7kP/lSe
-	8DqSi1RBfjl/tvSnBszTBm6sntAj9LwJAVIw1YoBrRhwfvTCTCSU8erM9S9MzBWw7JODo+Y9gBJ
-	KPVUmlwPQpM+Xto/93NSg5v6cfqGYOnQ=
-X-Gm-Gg: AZFdTZf3p+VIuplog3BlrAWpxc99PUWGY06ToAsgJzvIwOME8nnick1/RvwcdiZX8I7
-	Cz7i6mLyCuB4jK1RJJGpP7HfdOZPrxg5cQc+NFIQElcv4WDLsLLnbdE01X2G2GbMGWCkI06On6+
-	x0MqzjDyhWGRxRpQNucwZPrjylIsL68cwouWpBEzOEsm9WdMIdl4UwZ1C3kZ4TB5NLdrqrx6+Kk
-	IP4VTIj5W7BuIpISHgzz6ZNsz4DDhSpbCcsnpzoZaKkd2+VsmgcWhH/r041QzRZs6/pWThooYVG
-	7m/WaGTtMOPMpiAcN1nsQ38O1oSfDVs+naQtEH5r51kpe25BRsa7E5H2h3B5WpoKen6mocAUNOV
-	ko/HLfyvmSJJA/mRk5/nPn6RkychxQKXgdR6p7AaI/kLxX2kdKLmpLTpp1A4hklcPqjLTT0C3A7
-	vxvo4GYIgxBjQBw5OH
-X-Received: by 2002:ac2:4f16:0:b0:5bf:a89f:d46a with SMTP id
- 2adb3069b0e04-5c55ac81cdamr55925e87.7.1797467447622; Wed, 16 Dec 2026
- 16:30:47 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=L12MD2Ba
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797467569; bh=9ZdZkhWBMFUBW11Fo1OrNRuaRqKMDZ5X7nP/dDSi0Wk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=L12MD2Bavbdjh0Ib1B4Ca9IkS7iImLH2f6ko16bGZEsoQDPw7QBAT26aY3lQNp7+R
+	 /akyGOKNtC0M0eZ6tUNWWKku+CzTk6W4ViPHXsHN7U3SIfoVejIJ0N+xvz2y5a8bKl
+	 hITIiggLZzcmShNZu5PwY5PRq4x75nVOVnR61dGw=
+Received: from aosc-gaokun3.lan ([113.200.136.254])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 82F1F635; Thu, 17 Dec 2026 08:32:47 +0800
+X-QQ-mid: xmsmtpt1797467567tu2nod2jh
+Message-ID: <tencent_9779CE5048D3E2CEBC8B8BE1100F03AAFA09@qq.com>
+X-QQ-XMAILINFO: MsXRu/p5kTbfslRr0ggpifGKx5pg7T+GdOaXV9RNq0m52Wu4C1HHMYDIZPWm9M
+	 J6UjsYqeDNstEH7UH0B1T1GcX1tBEKd6np0Bm/cJpLB2ZnUatUX+fpF+n5opBBZY4pvKO+YVU/cW
+	 ihD+Q9vhWz/M/EwW3XaNCfEcfejpFByksSmLgWYGPC92RpjMSK0XQhBttp8qVMfz+JorJO5EBQAG
+	 IsO22A0m3NYqtjC5elchB1iqvDkfA80USnbSqQ78SOs95NUtvnmta1D42qajGV4R6TpQH0eOxoCm
+	 OT/YRc4WqONQ1fJud4ao/TEXJKI30U+gr3oVQKr1wg3FnWC/zWSAjgr+utG7AESu9h9XPb6JMOXA
+	 WHLEG1Im0relOxvzPXLX7+e8Kl1ipHhFmktFBzJqYuLRFjclgIO3dsHECYWNRRLlqyWIF/YEHx5A
+	 VYIEDkHd5PTO+x3EHiQYqInlGUXaYbFuNP+LRXGfVo16n0l+eBlBYE3ts/10MthMp7fCHASKRUG5
+	 grFFSUqZuyzad1TbpJAF9UYfFXF68RAEZcfNN9EvM2Ds908Lp+DFSkapKDPYQ65jP/v9jm07bOkH
+	 SEfxzYHoJYlsWZT87hfL+K+9ZuZpoSLP3qlWrSsYE/Oqs2XhUvif+XAJIbdjVmuf/BbhRldIXs0i
+	 3yNokSq0Dl9jMyZn4SE0qq+IDJKjSLV8TOXSd00cj9HbXhzUGo/46qU+uzligd9rsj9btRC+E5Vj
+	 i0iWyJ0mwAlE3+NfrmGujTvFLDV9LlyYitMnxQJKv4u9Geh4UUltQkRgPCMv5ls42Bnnat8y3aSz
+	 YzFg8eGboulgKCJQmbFhrsnhRKovkiIxRhlVjPTgXF8VbBxDRQ5G+PL5EiVHzGfZgqaP6eXcZp3P
+	 WYC9jcjns76hCQ7ryvcCoXAwY0rURebGCHrB3uq1jHfogF62SFSW4WINITbBprSDydE32bqdqx7C
+	 JFIhnGfjaMQl8Mahi2WvCIvtFWsa8WDKgKwYZ1N9er+rlzcf2RzXXOXjc8ldRQAU7ZWGEzu2gRSh
+	 Wl/GU1l+MKLEkfxzQ81st0Mnoy/qA=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Gray David <3059305632@qq.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	Xilin Wu <sophon@radxa.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] misc: fastrpc: cap SC8280XP CDSP IOVA below 0xf0000000
+Date: Thu, 17 Dec 2026 08:32:48 +0800
+X-OQ-MSGID: <20261217003249.3501-1-3059305632@qq.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <tencent_9324A0BD5FEC4C8F34258EC75BB4F80E7105@qq.com>
+References: <tencent_9324A0BD5FEC4C8F34258EC75BB4F80E7105@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,55 +86,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124012837.2071714-1-hanzhijian1991@gmail.com>
- <CA+fCnZc1qd7hpgp1sN00CHw3JzhkhBCtHMjQhw_OKbzfVMeEOw@mail.gmail.com>
- <20261201173001.3141592-1-hanzhijian1991@gmail.com> <2026120352-dimmed-coat-6660@gregkh>
-In-Reply-To: <2026120352-dimmed-coat-6660@gregkh>
-From: Andrey Konovalov <andreyknvl@gmail.com>
-Date: Thu, 17 Dec 2026 01:30:36 +0100
-X-Gm-Features: Aa3M54rXLbqhsq9a88TvgrmUuRj8dmoNaZdthNMh3fiarrPLgdiWTo23eZ6v9CU
-Message-ID: <CA+fCnZeSnr4Di_0F7U-8N7ircW8SuHpS1TwLOW3CJ9Y6UEjeGg@mail.gmail.com>
-Subject: Re: [PATCH v4] usb: gadget: raw_gadget: fix ep0 request leak on unbind
-To: hanzhijian1991@gmail.com
-Cc: Greg KH <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	syzbot+d83b3c49738aea97c0e5@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 4, 2026 at 4:25=E2=80=AFAM Greg KH <gregkh@linuxfoundation.org>=
- wrote:
->
-> On Wed, Dec 02, 2026 at 07:03:02AM +0800, hanzhijian1991@gmail.com wrote:
-> > From: Zhijian Han <hanzhijian1991@gmail.com>
-> >
-> > You're right, thanks. I re-checked the syzbot console log: it never
-> > prints "failed to queue connect event", so the reproducer does not hit
-> > the raw_queue_event() failure path my previous patch targeted. That
-> > path is also effectively unreachable: USB_RAW_EVENT_CONNECT is the
-> > first event ever queued for a freshly bound device, so
-> > raw_event_queue_add() can only fail there under OOM.
->
-> What is this in the changelog for?
->
-> Delete this whole thing and write it on your own, no LLM at all.
+Hi all,
 
-Just FYI: these Raw Gadget issues (along with [1] and [2]) don't seem
-to be a low-hanging fruit that an LLM can statically one-shot. Fixing
-them with an LLM is feasible, but expect to spend some hours having it
-set up a debugging environment and investigating/fixing. And then also
-please make sure you understand the issue and the fix yourself (your
-changelog for this patch looks like just an LLM response to my comment
-on v3). But if the goal is to easily score some Linux kernel
-contributions, you might want to try easier issues.
+I'd like to withdraw all revisions of this patch. Please drop it
+if it's already queued.
 
-For reference: [1] and [2] are also related to a bind/unbind sequence
-with Raw Gadget. There's also a patch for one of these other syzbot
-reports [3], to which I left some comments. I suspect that a proper
-patch should address all 3 reports at once (or, if they are separate
-issues, explain why that is, and address them separately).
+I rechecked the logs from 25 boots of Linux 7.4-rc6 on my Huawei
+MateBook E Go (SC8280XP) without this patch. On every boot, an
+unsigned CDSP user PD was created successfully and SenseVoice
+loaded on the Hexagon v68 HTP.
 
-[1] https://syzkaller.appspot.com/bug?extid=3Db7534c9b380f81a3b4be
-[2] https://syzkaller.appspot.com/bug?extid=3D596b59aea1a9deaaab67
-[3] https://lore.kernel.org/linux-usb/20261024190758.2526-1-igorpetindev@gm=
-ail.com/
+I also changed the DSP shell binary during my original tests.
+I didn't isolate that change from the IOVA change, and the logs
+from the successful runs don't show the allocated IOVAs. I can't
+substantiate my claim that the IOVA cap is required.
+
+I'll revisit this with a controlled test before considering
+resubmission.
+
+Sorry for the noise, and thanks for the review!
+
+Best regards,
+Gray David
+
