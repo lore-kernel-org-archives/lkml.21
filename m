@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533362;
-	b=s6yF/M7PRyNyQqJQSCIyQ1Cc/KWAC4CUwhU7dso+UX0NnKrkJ2sgPrB0XELDmeiUcO5F
-	 OIOMHKhQOt6ICSlpwaSjPA0iSAv7oWDP+a5T6qtsXcS4yQwFyTPB1o8ytKQWtJdIpxPd1
-	 5oOBZ8aWyt8xf8WSP2X/ITg77r3srqW+a4D85FzCuP0MTAUev87OKxqnHTq4ot2zEjStw
-	 Flmcfers8OYf+nZgoVMevBb9S15vwUK7sQL8I63/gURfHpq3FbF/ThMncpaDdc/82Xo5q
-	 63dJqhmd3+J2AcxXzyESCE+k7OefQOb+laBbjutccg7ILz2j3zddzdPd/iW0X+8BR2w==
+	t=1797533363;
+	b=KHvNZLOmrq547jsOHDKaoB01djY9y6MWv8cwH4g23X7PnW9FEK1s5WFgMQrjIt+pYQBF
+	 lFjnOwzFAzGljDqZNVo9GD1Wvu8HPo1RToXP9n7FvhpEasgBdc8G8a0dOX45Xr1d24wVb
+	 3X2CnrH2LLa6Aw0O5AC3E/L2sAINGs4Qpv3zUJW6UYoKGHHEZ2+pOJ7X3+Zd+OUg6J1qv
+	 JB/nGSnwYKFyDE3z7XSqyaKI88/qsGtmhlIUTeIcoy9v3JjVNnSTvgNcq+eysUGiH3MJM
+	 jOUAsa3Ysr+QhRvpfiLWlgUYaxYqNwXwZcAK0fFGiadegsIrjBo1eK9x18yDxLMy9xA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533362;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=75jXKT7sSsfUi3zCJLJkE1kwG550ZED2n3td0QebhEY=;
-	b=dxLcX+xEctjH1CP4gZqfnaRqstc7zlqtxHHEKllQWVbLb45ov13EQEuihhchM1X+3yk/
-	 0swwiWn3vu4hSkAkSiLGvLwFU4M068Od2167PewE1YYLFVCZ5aQ7UMu8w+bIDzTsngzBv
-	 Cx5DzgnpHy6PLr2sBYxkL1KRdUFbA2Ky1nj0YvYeox426Pnu6ED+7M2XScf4mdf/1ikWo
-	 YN7fEeYnQO/R+vwEVM+4cEN0EGbW+fqzOeoSbnkImJtKJNeOtq+LQ/yxCva44fFuNacR6
-	 vHdUo8mUxl4N7raFbU5X8RctLWXZRV/0BP1w63iIpe8Zaml6VybhpmukvVL2aZ8SblQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533363;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=4bt9S7JPRV7qDvZLL3/PFexwUHwW8ZukAjnJ4H2Kocc=;
+	b=h+kWKW3rzfeWyairL6Nu9AMmLAy78nIfdEw3XXkHVJ7uMyGspK3JehX4zWDeVHS5phV9
+	 X83Cdlws3pVYo58NgKmZ5kxK0CTVoZmrxEyBSRMBpSHJbKyw+ZI5JGGWAFmhuLcev1vhi
+	 P6MtUY8aSzEy+lLCkEYc1hE9twzwFsWkzUKuPfnmeaMR+YCSJutPtKsfoWowtLxPMFniA
+	 uw364iVYiypG+GIogEHo6YeeOfkzRBA+Yz5kKPskD8uR1yqg/YuWib4VloJn56OXGaek0
+	 ASdJ+qPN1bCZS0xsvItPiK5q9DQxGz2lLtADI3U4D4xwtHSuDhgraOtKezm3ksdpkBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7HAp3a1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g++8f1Vi;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB4C606B79B;
-	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D4C606B7BD;
+	Thu, 17 Dec 2026 18:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7HAp3a1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g++8f1Vi
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797533362;
-	b=nGsMTkMNJXWY2/l8q1H4TDuT/AixbyEcH0T/n7DiLMRNLGQtPPV/c/r8PnmcGU1X3854
-	 BjPG/K0vtyHN2Befyea1fAlWhouajLTbdYQVYcTmdrDtU+ncATQ8GhDHsw6zvyO6GhF31
-	 telCSqmCVNSq4kPsfTGj28Ly2czMGc/B+Xvy8uoLkmocW4uvePwWKeVd66+PE2BMmtw0a
-	 LI3FPez0EWzE9YZ8HVKWhKSUf/IIkCHvO4jSfbiEWqKNNbfsw4kFj9Pjfw1tvvjCwAZFR
-	 rnCk4t9fTzx3z0u2w7VYt80XVHhe/kSlH1RPyaAOMkqVFw08eU2d4fRZvqYLMaOE6KQ==
+	t=1797533363;
+	b=qDnngYy6oYFygKzwD5X04SJR3ahwxAVfbCzbo6nZA3q4qTrAbpkFqgGWuq6kIPQrO7gw
+	 2fmojMhh4L4g/od7gsB3lcXnJNEKzSlmwpKXsC8DtuMMLHsEdWTEJrZxMtxArq3BmY0WF
+	 Mm5NMa78e/YSlvU4g4dqkjJmtWrYUPcDhe5WRUM0D0fyiuSjv74o3hLWLfBa2l/lx6Z9y
+	 lqpL5BD0m9CYRN6jW99MmSKPfffGlvory2n0WezRQR5kEM3NAu67oaqS5MYnLfYsX1gue
+	 TLRZuOyT7J0NhN8um+HDlXI6AShUQ0rXFtC7bGsOJMmYAbQcI+zOcRAIS4bwmfgdigQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533362;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=75jXKT7sSsfUi3zCJLJkE1kwG550ZED2n3td0QebhEY=;
-	b=iFQnggiz7wWiaXy1GjG7Nd4+AjHZ7lLQWXDvJrszaKXAyEWtXTWqCtD5I9H2nxnrxlOt
-	 vyZNZvsj0DHNL9HG9IHAAaoLJbdmaHuV6ZLy49Ss42Fx7sou0ekQnvfLfUNkj89JEfOp8
-	 JoL8gQQJV/mmL5g8TphYcwuQWMBKsBTVPHD3OoDVsXoQTz3uU9BhUoA3ndEMEt/3c4bak
-	 Y+K9GpVI7R8zCflQfeBKHkZMJsjMVADnuXnYNHbFdsXQ8Vctryn1BPWDDBh9yVbeHpk1W
-	 rqzh5XdgiIZVGnOQ7fDTeKYkFSRy53wpCRQCfpfu946SnX9cj4VIA7Hl9Rx019L8Dtg==
+	c=relaxed/relaxed; t=1797533363;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=4bt9S7JPRV7qDvZLL3/PFexwUHwW8ZukAjnJ4H2Kocc=;
+	b=TQpX4ZgT/fiJv4P/TXe4bPJEbx9YvpfL56sit5crGMvEKhmm5DAIxInLjUFLOdb0dObB
+	 hUynGVfhqNiLU9EP5TsHoRz24Y/bJEudV09JFTyV5GKaHylzcuu5T0IzFEFNwpwzS4FQ6
+	 tIcDxF0q/E21owHV0PRhtasm/qo/ly41fWQRL76l40/bKyUGv5O8fXZDdq2SUkYEffIgQ
+	 +ZauPbch+Jtc2sT/TIL3+AfRfxSWiR/1cxuoMvTxYaH7/DtWEqK2S8lswKhls0yHwMyCC
+	 hERVMXPKKpARoloE4pf3M5OOF3yodlxaxJHXI6QUnNcWvKAFSowKJynhglZPrgc47bg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CE0C11F000DE;
-	Thu, 17 Dec 2026 18:49:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E98F01F000DA;
+	Thu, 17 Dec 2026 18:49:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533362;
-	bh=75jXKT7sSsfUi3zCJLJkE1kwG550ZED2n3td0QebhEY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k7HAp3a1nYcIY8fXLDXCHGlr+NbJTMBpb1q1zs04xmsBXCpLP1lWFvgGJ0j3x8hbF
-	 3yISm2XOrgD+K861tL+D8kQh6RxyFJ0u3ZWVxfzSnk7iixbFFbHLV00Vby93GNskez
-	 DbT2vnGNLWRlnCzQ/GGd0zX16KKT9D7K3Doxh3DK5msVF9nEtTVnJn6g8S6055OMP6
-	 eRFNIacN1kpUlATQSZMjx3PSEfqt6oBFfWW5YJBXW/eVJ44DtcRBfBd0VJ7G12pcSK
-	 XrE4mNM5BkPomh3NKsa3JLNMWCjBLlxpBzPsVhpClo9NEslAPyI/MpaDCgekVryKVg
-	 0i68TmG0olG1w==
+	s=k20260515; t=1797533363;
+	bh=4bt9S7JPRV7qDvZLL3/PFexwUHwW8ZukAjnJ4H2Kocc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=g++8f1Vim0hj70d1nPi2h+aXZpvgomzwq5P4T+J4G56wCRbQRBmpA5x2kvmEj2bbJ
+	 GiJOZ/3PafWGYXZuBRlkDvQoVEASYsOGoyj/+ElotFtpe62FF4N3MR+ER++/5XCaHX
+	 2dD6ed5kh/U/aBIXlDtGbqNomgi4w4AGwFxO6DROO/DZu3AobvfjH8C/WDmrIsWpAv
+	 69L7nf+FXdA6rFpuAZX3I9q4lq7iwfVSV6W9wUypSjxcet1uuVHz057rxNTVh+Ob2X
+	 UHwYm6Th+s6OBbmrqYzKT76cwvO3o7fSBlz4fk3gK+wdz/0yspb61ygq5hL62VXB/s
+	 NqS1H6eiVPnLA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5D7EA41218;
-	Thu, 17 Dec 2026 18:49:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 460774120C;
+	Thu, 17 Dec 2026 18:49:19 +0000 (UTC)
 From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
-Date: Thu, 17 Dec 2026 10:49:02 -0800
-Subject: [PATCH rdma-next v4 04/14] RDMA/core: report the reliable
- unconnected device capabilities
+Subject: [PATCH rdma-next v4 00/14] RDMA/core: Ultra Ethernet transport
+ verbs
+Date: Thu, 17 Dec 2026 10:48:58 -0800
+Message-Id: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,139 +85,237 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-uet-ib-core-v4-4-e4e3e9075b44@broadcom.com>
-References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
-In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23PTQ7CIBAF4KsY1mIY6K8r72FctGWwmLQYaElN0
+ 7tLcaFtXLCYDN97MBOHVqMj58NMLHrttOnDkBwPpGmr/o5UyzATznjGSl7SEQeqa9oYi1QWHMs
+ EVIopJ0E8LSo9xbQrsbKraI/TQG6flRvrBzbDmrZebrUbjH3FZg+RrCXAINmUeKCMVgyzsIMcQ
+ FxqayrZmO4UTgz3/Jdv3+h54EUtszRRPBU5+8PFlwPbcRG4wBxzpVCG7+74sixvwGTTMUQBAAA
+ =
+X-Change-ID: 20260929-uet-ib-core-d82e941f5e52
 To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
 Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=4825;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=10888;
  i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
- bh=eh4MqGNY+0Uz+NarvbfCv6vnINYp6NsZBNqS7R4D90M=;
- b=pdMeYlMeRMML/sNvEIKbbAqHyLbwWkS9fnpjZrRI739MPX0EOQHXoIUS7fDPthPFN/MmCnE7O
- pbqnQolJf2oDUg5rRl9gT19aMl0cJDOGS+41BYIPvXoh/jkayybCuCB
+ bh=miTdqCqHKtp5bCxC60hNepifGxucdGuAeX2qYCclQlM=;
+ b=fU4JLddWMTzNkY1+a+U7jrwCDXbmraKYOmc+aiLMMPPUgAjL6M/EaU3SaWqP+FrBzL2j4wZup
+ wmnXrc5iT/7ARdg6fPI31M73wOC74q/OghMSa2EFeOVIadHHL8u//tF
 X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
  pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
 X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
  auth_id=1186
 X-Original-From: Eric Davis <eric.davis@broadcom.com>
 Reply-To: eric.davis@broadcom.com
-Content-Transfer-Encoding: 7bit
 
-From: Eric Davis <eric.davis@broadcom.com>
+Ultra Ethernet defines a reliable unconnected transport. A queue pair
+sends to any peer in its job without a connection, incoming traffic is
+demultiplexed on a JobID rather than on a connection, and what a device
+orders is far weaker than IB or RoCE and varies between devices. None of
+that has a home in the current uverbs ABI.
 
-Add the capability bits a device uses to advertise reliable unconnected
-support alongside additional features: the transport itself, 64-bit
-immediate data, 64-bit memory keys, caller-chosen keys, and the four
-memory region access restrictions.
+This series adds the generic half. The objects, methods, and attributes
+any UET device implements. No driver is part of it, though two already
+exist against this ABI. A reference device model that implements all of
+it, and HPE's Slingshot driver implementing a large subset. That is the
+argument for ib_core carrying this. What is device specific should come
+from private interfaces per vendor.
 
-Report the job, job key, and address table limits through the extended
-query_device response so userspace can size against them.
+The reliable unconnected (RU) queue pair type is not specific to UET.
+EFA's SRD is another such transport, and was prototyped on v3. Jobs, job
+keys and the UET queue pair number layout are UET's, on top of the QP
+type. A device without jobs leaves out the job ops and reports
+max_job_ids as 0, and a driver validates the queue pair numbers its
+transport defines.
 
-Jobs are optional on top of the transport. A device without them reports
-max_job_ids as 0, so they need no capability bit of their own.
+Patch 1 fixes mthca, whose memory regions are not zeroed although core
+already relies on that.
+
+Patch 2 widens the uverbs object key. The three new core objects would
+otherwise leave drivers fewer object keys than mlx5 alone uses.
+
+Patches 3-5 expose the transport. The two UET encapsulations as GID
+types, the capabilities and limits a device advertises, and IB_QPT_RU
+with its 32-bit queue pair number. Queue pairs in different jobs may
+share a relative number, so restrack tracks an RU queue pair under an
+ID of its own.
+
+Patch 6 adds an ioctl to create an address handle, since the write()
+command can't grow. Its first new attribute is an optional remote queue
+pair number, for an RU peer named by both a network address and a queue
+pair number. A device whose address handle is only the network address
+can take the queue pair number per work request instead, which needs no
+kernel change.
+
+Patch 7 adds a query for what a queue pair type actually orders,
+including completion order, and how it receives an RDMA write with
+immediate.
+
+Patch 8 adds jobs and job keys, the objects an unconnected transport
+demultiplexes and authorizes on. A job is set up outside verbs. A
+privileged launcher allocates it and exports it to a file descriptor,
+which the job's unprivileged processes import.
+
+Patches 9-11 let a queue pair be created ready to send, since a
+transport with nothing to negotiate gains nothing from the modify
+sequence. Patch 9 is a no-functional-change refactor pulling the
+attribute copy out of modify_qp. Patch 10 lets create take those
+attributes for any queue pair type a driver supports it for. Patch 11
+adds the attributes a reliable unconnected transport needs.
+
+Patches 12-14 cover memory registration with a job binding, a chosen
+key, derived regions, 64-bit keys for devices whose keys do not fit
+in 32 bits, and attaching a region to one queue pair so the network
+reaches it only over that QP.
+
+New attributes are optional, so existing userspace is unaffected and a
+device without a feature reports it absent rather than failing. The
+attributes that restrict access are sent mandatory by userspace, so a
+kernel that does not know one refuses the request rather than creating
+an object with less protection than was asked for.
+
+Tested against a reference device implementing the ABI, and against rxe
+to confirm nothing already upstream regressed. The userspace half is a
+matching rdma-core series.
 
 Signed-off-by: Eric Davis <eric.davis@broadcom.com>
 ---
- drivers/infiniband/core/uverbs_cmd.c |  3 +++
- include/rdma/ib_verbs.h              | 14 ++++++++++++++
- include/uapi/rdma/ib_user_verbs.h    | 27 +++++++++++++++++++++++++++
- 3 files changed, 44 insertions(+)
+Changes in v4:
+- Rebase on rdma for-next
+- New patch 1, zeroing mthca's memory regions
+- Drop the NULL sets of the new ib_mr fields, and document that a driver
+  returns a zeroed ib_mr (12, 13, 14)
+- Report jobs by max_job_ids alone, IB_UVERBS_DEVICE_RU is the QP type
+  (4)
+- Track an RU QP under an allocated restrack ID, above the device's
+  SMI/GSI IDs, so QPs in different jobs may share a relative QPN. Look
+  up an LQPN among them too, returning -ENOTUNIQ if it isn't unique, and
+  list them one by one in an SRQ dump (5)
+- Move the UET QPN layout checks from core to the driver (5, 6, 8, 11)
+- Replace AH_EX_CREATE with a generic AH_CREATE taking the remote QPN as
+  an optional attribute and refusing reserved bytes, and move
+  ib_uverbs_ah_attr_ex to the job patch (6, 8)
+- Report send and receive completion order (7)
+- Report the RDMA_ and ATOMIC_ order a plain order bit covers, keeping
+  ATOMIC_ when its size is 0, and check a create against what the query
+  reports (7, 11)
+- Report the receive modes of an RDMA write with immediate, including
+  completing without a posted receive, and let create select one (7, 11)
+- Create any QP type ready to send when given the attributes, and refuse
+  it where the driver can't. Without them a QP starts in RESET, RU
+  included (10)
+- Take Q_Key, SQ PSN and RNR retry in an RU QP's attributes, and refuse
+  the current state in any QP's create attributes (10)
+- Apply modify's address vector and port rules, and its mask filter, to
+  the create attributes (10)
+- Give a QP not selecting an immediate data mode the device's default,
+  and refuse the receive-consuming mode where the device lacks it (11)
+- Pass the receive-consuming mode to the driver as IMM_DATA_RQ, however
+  it was asked for (11)
+- Check the ordering a QP ends up with, taking the advertised value for
+  a field not selected (11)
+- Refuse a requested MR key of 0 from the patch that adds it (12)
+- Require a driver attaching an MR to a QP to detach it too (14)
+- Link to v3: https://patch.msgid.link/20261109-uet-ib-core-v3-0-3e7e7ffed2e9@broadcom.com
 
-diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
-index 3e65dafbc89f..95f8c2ff53ab 100644
---- a/drivers/infiniband/core/uverbs_cmd.c
-+++ b/drivers/infiniband/core/uverbs_cmd.c
-@@ -3601,6 +3601,9 @@ static int ib_uverbs_ex_query_device(struct uverbs_attr_bundle *attrs)
- 	resp.cq_moderation_caps.max_cq_moderation_period =
- 		attr.cq_caps.max_cq_moderation_period;
- 	resp.max_dm_size = attr.max_dm_size;
-+	resp.max_job_ids = attr.max_job_ids;
-+	resp.max_job_keys = attr.max_job_keys;
-+	resp.max_addr_entries = attr.max_addr_entries;
- 	resp.response_length = uverbs_response_length(attrs, sizeof(resp));
- 
- 	return uverbs_response(attrs, &resp, sizeof(resp));
-diff --git a/include/rdma/ib_verbs.h b/include/rdma/ib_verbs.h
-index d6864669e6b1..18b4fd22c790 100644
---- a/include/rdma/ib_verbs.h
-+++ b/include/rdma/ib_verbs.h
-@@ -278,6 +278,14 @@ enum ib_device_cap_flags {
- 	IB_DEVICE_FLUSH_PERSISTENT = IB_UVERBS_DEVICE_FLUSH_PERSISTENT,
- 	IB_DEVICE_ATOMIC_WRITE = IB_UVERBS_DEVICE_ATOMIC_WRITE,
- 	IB_DEVICE_CC_DMA_BOUNCE = IB_UVERBS_DEVICE_CC_DMA_BOUNCE,
-+	IB_DEVICE_RU = IB_UVERBS_DEVICE_RU,
-+	IB_DEVICE_IMM64 = IB_UVERBS_DEVICE_IMM64,
-+	IB_DEVICE_KEY64 = IB_UVERBS_DEVICE_KEY64,
-+	IB_DEVICE_USER_RKEY = IB_UVERBS_DEVICE_USER_RKEY,
-+	IB_DEVICE_MR_UNRESTRICTED = IB_UVERBS_DEVICE_MR_UNRESTRICTED,
-+	IB_DEVICE_MR_JOB_RESTRICTED = IB_UVERBS_DEVICE_MR_JOB_RESTRICTED,
-+	IB_DEVICE_MR_QP_RESTRICTED = IB_UVERBS_DEVICE_MR_QP_RESTRICTED,
-+	IB_DEVICE_MR_QP_JOB_RESTRICTED = IB_UVERBS_DEVICE_MR_QP_JOB_RESTRICTED,
- };
- 
- enum ib_kernel_cap_flags {
-@@ -456,6 +464,12 @@ struct ib_device_attr {
- 	u64			max_dm_size;
- 	/* Max entries for sgl for optimized performance per READ */
- 	u32			max_sgl_rd;
-+	/* Jobs allocated at once, not the largest JobID; 0 without jobs */
-+	u32			max_job_ids;
-+	/* Job keys allocated at once */
-+	u32			max_job_keys;
-+	/* Largest address table a single job may have */
-+	u32			max_addr_entries;
- };
- 
- enum ib_mtu {
-diff --git a/include/uapi/rdma/ib_user_verbs.h b/include/uapi/rdma/ib_user_verbs.h
-index 565301594634..46da6d685080 100644
---- a/include/uapi/rdma/ib_user_verbs.h
-+++ b/include/uapi/rdma/ib_user_verbs.h
-@@ -300,6 +300,10 @@ struct ib_uverbs_ex_query_device_resp {
- 	__aligned_u64 max_dm_size;
- 	__u32 xrc_odp_caps;
- 	__u32 reserved;
-+	__u32 max_job_ids; /* jobs allocated at once, not a JobID */
-+	__u32 max_job_keys; /* job keys allocated at once */
-+	__u32 max_addr_entries; /* largest address table of one job */
-+	__u32 reserved2;
- };
- 
- struct ib_uverbs_query_port {
-@@ -1370,6 +1374,29 @@ enum ib_uverbs_device_cap_flags {
- 	IB_UVERBS_DEVICE_ATOMIC_WRITE = 1ULL << 40,
- 	/* CoCo guest with DMA bounce buffering required */
- 	IB_UVERBS_DEVICE_CC_DMA_BOUNCE = 1ULL << 41,
-+	/* Reliable unconnected QPs. Jobs are optional, see max_job_ids */
-+	IB_UVERBS_DEVICE_RU = 1ULL << 42,
-+	/* 64-bit immediate data on at least one QP type */
-+	IB_UVERBS_DEVICE_IMM64 = 1ULL << 43,
-+	/* An MR may carry 64-bit keys as a second name beside its 32-bit ones */
-+	IB_UVERBS_DEVICE_KEY64 = 1ULL << 44,
-+	/* MR registration with a caller-chosen rkey */
-+	IB_UVERBS_DEVICE_USER_RKEY = 1ULL << 45,
-+	/*
-+	 * MR access restrictions, meaningful only with IB_UVERBS_DEVICE_RU.
-+	 * Each names what an incoming request must match, and each is its own
-+	 * match: supporting two does not imply their combination. A region in
-+	 * a class the device does not advertise, such as one waiting to be
-+	 * attached to a QP or detached from one, is reachable by no peer.
-+	 */
-+	/* PD: any QP */
-+	IB_UVERBS_DEVICE_MR_UNRESTRICTED = 1ULL << 46,
-+	/* PD and JobID: any QP, one job */
-+	IB_UVERBS_DEVICE_MR_JOB_RESTRICTED = 1ULL << 47,
-+	/* PD and QP: the QP the MR is attached to */
-+	IB_UVERBS_DEVICE_MR_QP_RESTRICTED = 1ULL << 48,
-+	/* PD, QP and JobID: the attached QP, one job */
-+	IB_UVERBS_DEVICE_MR_QP_JOB_RESTRICTED = 1ULL << 49,
- };
- 
- enum ib_uverbs_raw_packet_caps {
+Changes in v3:
+- Rebase on rdma for-next
+- Never default RDMA-CM to a UET GID type (2)
+- Refuse an RU QP whose number another QP on the device already has,
+  until restrack keys RU QPs by more than their number (4)
+- Call uverbs_finalize_uobj_create() in AH_EX_CREATE (5), JOB_ALLOC
+  and JOB_IMPORT (7)
+- Refuse reserved bits in a remote QPN (5, 7)
+- Report only the semantics fields and bits uverbs defines, and refuse
+  the driver QP type (6)
+- Keep a job's address entries on its port, and refuse an import once
+  the exporting context is gone (7)
+- Release a queried address entry's sgid_attr when the query fails (7)
+- Keep the early attr_mask check in ex_modify_qp (8)
+- Refuse an RU QP on a device without RU support before any attribute
+  is read, and test only the QP type in the create helpers (9, 10)
+- Limit a modify of an RU QP to its create attributes, and auto-bind
+  its counter on create (9)
+- Check and copy only the QP semantics fields comp_mask selects (10)
+- Refuse an ordering whose data-ordering size is given as 0 (10)
+- Keep a derived region in its parent's job, and refuse a negative
+  dma-buf fd (11)
+- Order the attached MR's usecnt decrement after clearing attached_qp
+  on QP destroy (13)
+- Order the attach and detach usecnt updates before the MR's lock is
+  released (13)
+- Document driver duties for job lifetime, sgid_attr, JobID uniqueness,
+  derived regions, rereg of 64-bit keys, unattached regions and QPN
+  assignment (3, 4, 7, 11, 12, 13)
+- Link to v2: https://patch.msgid.link/20261019-uet-ib-core-v2-0-8bd654f25370@broadcom.com
 
--- 
-2.56.1
+Changes in v2:
+- Rebase on rdma for-next
+- Refuse the write post_send and post_recv commands on an RU QP (4)
+- Read the extended AH attribute with uverbs_copy_from_or_zero() (5, 7)
+- Export a job as a uverbs FD object, import it through a raw fd, and
+  drop the job revoke on device removal (7)
+- Drop the job and job key flags attributes, none was defined (7)
+- Require the address table size at job allocation and check each
+  index against it (7)
+- Use uverbs_finalize_uobj_create() in JKEY_CREATE and
+  uverbs_copy_to_struct_or_zero() in JOB_ADDR_QUERY (7)
+- Drop IS_ERR() checks on mandatory handles (5, 7)
+- Simplify the REG_MR optional attribute handling (11, 12)
+- Reword the commit messages of patches 1 and 6
+- Link to v1: https://patch.msgid.link/20261014-uet-ib-core-v1-0-a0e626117113@broadcom.com
+
+---
+Eric Davis (14):
+      RDMA/mthca: zero the MR allocations
+      RDMA/core: widen the uverbs object key
+      RDMA/core: add the UET GID types
+      RDMA/core: report the reliable unconnected device capabilities
+      RDMA/core: add the reliable unconnected queue pair type
+      RDMA/core: extended address handle attributes
+      RDMA/core: query the semantics a queue pair type guarantees
+      RDMA/core: job and job key objects
+      RDMA/uverbs: factor out the queue pair attribute copy
+      RDMA/core: create a queue pair ready to send
+      RDMA/core: queue pair attributes for unconnected transports
+      RDMA/core: extended memory registration
+      RDMA/core: 64-bit memory keys
+      RDMA/core: attach a memory region to a queue pair
+
+ drivers/infiniband/core/Makefile                  |   3 +-
+ drivers/infiniband/core/cache.c                   |  12 +-
+ drivers/infiniband/core/cma.c                     |  12 +-
+ drivers/infiniband/core/counters.c                |  27 +-
+ drivers/infiniband/core/device.c                  |  16 +-
+ drivers/infiniband/core/nldev.c                   |  63 ++-
+ drivers/infiniband/core/rdma_core.h               |   2 +
+ drivers/infiniband/core/restrack.c                | 104 ++++
+ drivers/infiniband/core/restrack.h                |   6 +
+ drivers/infiniband/core/roce_gid_mgmt.c           |   6 +-
+ drivers/infiniband/core/user_mad.c                |   4 +-
+ drivers/infiniband/core/uverbs.h                  |  98 ++++
+ drivers/infiniband/core/uverbs_cmd.c              | 272 +++++----
+ drivers/infiniband/core/uverbs_std_types.c        |  78 ++-
+ drivers/infiniband/core/uverbs_std_types_device.c |  77 ++-
+ drivers/infiniband/core/uverbs_std_types_job.c    | 645 ++++++++++++++++++++++
+ drivers/infiniband/core/uverbs_std_types_mr.c     | 229 +++++++-
+ drivers/infiniband/core/uverbs_std_types_qp.c     | 393 ++++++++++++-
+ drivers/infiniband/core/uverbs_uapi.c             |   2 +
+ drivers/infiniband/core/verbs.c                   | 115 +++-
+ drivers/infiniband/hw/mthca/mthca_provider.c      |   4 +-
+ include/rdma/ib_verbs.h                           | 247 ++++++++-
+ include/rdma/restrack.h                           |   8 +
+ include/rdma/uverbs_ioctl.h                       |   6 +-
+ include/uapi/rdma/ib_user_ioctl_cmds.h            | 116 ++++
+ include/uapi/rdma/ib_user_ioctl_verbs.h           | 119 ++++
+ include/uapi/rdma/ib_user_verbs.h                 |  27 +
+ 27 files changed, 2519 insertions(+), 172 deletions(-)
+---
+base-commit: 54d968ac9ab784aa537ba93b7732b1010904700e
+change-id: 20260929-uet-ib-core-d82e941f5e52
+
+Best regards,
+--  
+Eric Davis <eric.davis@broadcom.com>
 
 
