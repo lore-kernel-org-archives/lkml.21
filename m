@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533236;
-	b=C2gVtqYdRC2/s/ECmI/fshKUHOdGoBjrUjiCwAsOePvpjBgRzkp+iTJ6uI4etVV6EzTb
-	 cOU/WrsslpKODMTTP5pnU6hIv9KE9ZUCV23KbyO+CrvId18k21OoTwyNaUA0Ujoj8a0M0
-	 n565yYZWoUwiMEbRbYLigEHVbu3NlWy3m/2jsimg4znKAqYTfXLug3HEDAjQj7znHXGMP
-	 P9i7U8KdMpna+PLg0A3kXKtxG2eyN01WUspxB7sbqpCV+3QAek7FSbFJVwg6S/+kHHpv/
-	 27KdOKKFgmRp1AXFLRDx36kQaeMa7GlJ8XWH36XhXJnaCgBeKflJBoIclHaubJ71XNA==
+	t=1797533241;
+	b=ITFYohDkZx8pwaIwsfplj3mEMsnYmrWxmvQQmFfCXkGzVq0TNGcO13h46XsXkGnYtiq4
+	 V7kXpA5WXmbrBgYTYzKbUa4N8OE8m6NrSpfWTGXZnlS+rNKYedVrqYCjt9IALOiXWQpKC
+	 vG0Qb/tIYS7F5E0hUGZvz4LwZ2e2K0WTcnpEzlGIBpY8vh9CxvzYh8K5oMKH6l5ZF78eL
+	 1/uVxGytRybMAz3ZHIAtQXc+qY5YeRra96jKyuBiZXaFE4ms2bo5uthSd5SWpo0ZGkJLa
+	 GOoclgMZOZYiXFEZPqbX+HRipGRVeJUmSiVqSTZeKfzXFWgTN1/vTqjXDs+x4Ks5T9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533241;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
@@ -16,91 +16,91 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=10EIjmaHakzByoPckoALtjof28GBxND0MUQ+TD8JP2k=;
-	b=5X54ROpZ/9oLSWKJhIJKWyRkJTZo3cFfdh2ERnIR99FvywoJccydJCEuJlvpZMVGKzi6
-	 3EmCTOxT577vUX7N6dZOzVtehBK1R1mtFscPv+VJ6z4UOitAKGIw1JgF7nRHOwIHdS99I
-	 f47CATCYldVlVF+JiaLMV96PZl20iMlPolT6/vGQ/SKTRMikue1f3XlcsBG0+Hqg7DGQF
-	 ANR97g3FSBWevEr32XdJWqMZiicoswgYPyZr9UiNJrTrNAQnUjkX6zzmUaRhOwlnic701
-	 zo40bZEWl0ZQ4nfGo+4sxMepbJz/eECRf2KxSHBpwWZO8bzTgUOwbJgXNQqER1bbRkQ==
+	bh=cTdx/tEGISgpTfjCxc8cQwx5NmUYAESKp+rcaXs5j5Y=;
+	b=xG5FU61gejYdmjAYd0kM8IEUeJ8IcgXqdBL6XkhnUxr9xvK3NPTfq+sl3CCyT/uMuFoO
+	 l5/HkTD/qNICcGdTSSOI6g552oLxVWI/KB+htMZXgw7m2SgwT//BRI5Man/cgBQFnAEgJ
+	 W5Nq9p55VTNfVBtjCeBsJoBQ+4dupmHXM6/0qsweQ76dhzmUbtMc3UMG/vMZOWgainO6H
+	 f1ezJAY3vOOreIsP2SVWgCr4SWViS1srsfygc5qiUpIk49zupLovMNEnex5AKtPRq6lqw
+	 RX2QcVktrx0+IDdfHg6GmODGGojDPAoilCowgk3qQmQWPoWM1V70HedSvIcj5PC7ClA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iA+mZEL5;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=byxXVp1W;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aHcXs5df;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dWeJTeVi;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2530606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2530606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C280606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:47:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C280606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iA+mZEL5;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=byxXVp1W
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aHcXs5df;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dWeJTeVi
 Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8Sab891001
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:47:14 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8Ua0891127
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:47:19 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=10EIjmaHakz
-	ByoPckoALtjof28GBxND0MUQ+TD8JP2k=; b=iA+mZEL52CXoS0b8bTZ/VbaJgoK
-	7I8rtJCoP/WjL/VB1LLOHoa8qCwTQ4Y67aUG30Kj/s+zWRPwutB0/UOT+3YD/wFV
-	yN3Ixgghen44ma5ACsBLwsA0i8yvYueejSVZBsQjPqcWYFk1h9jzeOIyUiJ861h0
-	NXlExDdjFyerfK0KfarlnLSpo0JdwjH9x2w6ivI+tGaTDO2wryUs2ZJni8XpV5Oe
-	OPsr/CavghbNi2e0JLFzk6E/9n86n7MPM+ieKqAjg0C30p2aJQ8Rc70dCSPB/4rM
-	mw33tDN9sAvasjj7d0Vi33+4zWgc4RzMZmREGzprtTz6gQlRthbO3Kgoqqw==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=cTdx/tEGISg
+	pTfjCxc8cQwx5NmUYAESKp+rcaXs5j5Y=; b=aHcXs5dfLnvPr0RRVLKY9yhsNvU
+	PYZ8HdQXguuHeJP/ri/7Bv1e9MfGhFbQyP7BXVASuNk61MubE1d9BwdiZMrm/QoQ
+	t6lXGrP4uX3Zu95xt8jiayOk4xAFxRFK8urh8JM2PTnDDvnO5/sjTm+isfcDKFSS
+	wpo/sbEcUl6lmQds/e/YuxUqZlpVKx3OjkgKfs64no+z2a2GkHye+qvV/l42heX8
+	BVBFjfRnSWziI3teCiATSHY08l7gtcGT/42aeGyIA2SXtJDH9uDitsS0kcNCP7wE
+	VUUw1doEMTsvh9lpEcohZ9lBvE0YdGC1rLUPqRGon0wqDmEo6aRRRWU0e/g==
 Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jme8s20c0-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jme8s20cu-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:47:13 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f03a137f6aso10511915ad.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:47:13 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:47:19 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2edd25534afso11686085ad.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:47:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797533233; x=1798138033; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797533238; x=1798138038; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=10EIjmaHakzByoPckoALtjof28GBxND0MUQ+TD8JP2k=;
-        b=byxXVp1W3b7LSJ9jVcyFtL59GLfQuhTDbW/T+6naBkuN2R2WCaY/wgREvkGEhFusgB
-         0WGhbgvx88Dl7GL+JjzTskH5DJiD6Q1CLQWVsvdPHE9RpftsEjTLobLft8oSy07lI1/f
-         Mbk5WHiE23R3j8SoSLsFoBgzJaChr6MyzysFIkIbyKoquQWUDarAd5kyHjWeng9gjyLZ
-         iBGWACbVmBd0f5Y4bWvI7GhWP0klOfUt+GLz5oYLG6/oW2lp7OZZnRd+EzcARxyYVVxS
-         SQZDGvUuKsHShk0IU/WpA9rRY/n6D/MOSwvX6zO5zZhGdzpmUDtTOIOeuCDAw4FNUM14
-         vIng==
+        bh=cTdx/tEGISgpTfjCxc8cQwx5NmUYAESKp+rcaXs5j5Y=;
+        b=dWeJTeVinCgZw9hrLFp3RnFdVpISvjJdy2eHsbRg8nmdgRaLU9xAEgs8x44vt3IYRR
+         b+3aL7GMntoiZPheXapGo591Gb/FglCcwNEIYHEdksjqCtc0ovDB3TdpnTdZN5OhwC4q
+         y6r6ZqhEim6MKCytuMYJPYCzA0BmqBRRtOa102Vj6NmG6yJ44mIfVJWIMnVLXgnuPHQl
+         q6mwHl+QmIW9q5jy71v2iJ1JVIq/Xes+E1QC3EbA52bI+jASuQdjFDh2EN6ufRvbbCUA
+         m7vF41bxTTgEkuKvtfGLQJvkUg86BVaE1VCmMWZTfz42jJygM7ckBwX02FNZpHyODSdX
+         V2cA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533233; x=1798138033;
+        d=1e100.net; s=20260707; t=1797533238; x=1798138038;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=10EIjmaHakzByoPckoALtjof28GBxND0MUQ+TD8JP2k=;
-        b=23Fdm8pEgUUgYyvi4WtAjEoJZICHDN5M5pLdsNQZTiv5tHmainFJ1CMFRudsCVNN+S
-         cHUBEp0pvgooZhaWDMmllydOITKXHYjvxIvvyYoCGJmkisbqZF2Isq3ib8lYpc8uMCxu
-         SXSVLnZyh4t5PNMMxepzLbsMZXAE7e8THFe0oBU7CflFI0V5/aDCKob8b9cdP3x7lKoU
-         q0W8rruUvyD5iefYyLaOjpL/D54gnikaL2x4wCmmXu4ZpJDGKM3hGoqg6Ejhm7Z6cxiQ
-         YpSL7Vi7bcx/USLtf4quZkKMEgzYSa0TckJXhABiA3n+g1AfRjQ1+VkOIiCvVoXn/75A
-         OJCQ==
-X-Forwarded-Encrypted: i=1; AL+hErHf1RxeFZGlz6PpwDLAkntfYQ7fCEaPG4AsqOdn8okv0Djs8dgiFSpwSzSCOgOW435TS3lOcc6/+lZKkGs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwbZrdD3mGtdltQcj7FQ0OAs5IFlmpsbPtuxqTvqvk5gZ1G6zD
-	UcX8QzhduMSfGNP3Gent2D5nb6fsPyQ3cdnaSWaFW5xYmxHLzhztZE0kJKU937DSM5DFuuvoX1t
-	mqP+NHc1oIYnjcUQTAdw/2xeMKmjzh85Hp8N4xowg1Tah04X4EKQ4iRJ2K/pnW9+hlzM=
-X-Gm-Gg: AZFdTZcgHT7YeuskScHR/Xn3BIPG8RbCWsdPsYt962A4gttTpl3QtcZOb2QxD1UK3qf
-	/Jp2FUv1FBTBWU/Ff15dxC7tXKye5DjC7FUbyT9nOVpfNU+RecwNoZejuI/V2ZKSz61zX5ZcQh2
-	P/FD3j5gXdrcsbwdZO7lnLkKvGm8sfyWfRmkVIIzm8TQzBDi4UUF9H6BSRiER4a6EhTK4twbH/+
-	Wz1NhOZyy6aHWSXZVCLGQx2zMmv2uF8jhhvpfN90vn2jp91/eY1XDiz8SBcr/2m2bAI/+T17Q6j
-	cZxF0O4QKN7DYHOep/cKps+SxAuKxNUctWGtk/z9Cn9RGYhCp+qEakn//UPxDpITo/QsuYiBFBV
-	nQfaTgnGD1MrWpYq5WLksyJ7EerDUjhAytkCOx1EaEZaBz22olh7OF4sgU4VYqSI00aeLlBk1iX
-	DNAQj2GMdXbnp9
-X-Received: by 2002:a17:903:1a30:b0:2ef:d9b8:463 with SMTP id d9443c01a7336-2f549026da9mr25777505ad.35.1797533232842;
-        Thu, 17 Dec 2026 10:47:12 -0800 (PST)
-X-Received: by 2002:a17:903:1a30:b0:2ef:d9b8:463 with SMTP id d9443c01a7336-2f549026da9mr25777175ad.35.1797533232268;
-        Thu, 17 Dec 2026 10:47:12 -0800 (PST)
+        bh=cTdx/tEGISgpTfjCxc8cQwx5NmUYAESKp+rcaXs5j5Y=;
+        b=MtNjdChglc3jn5LOrjUCnhKF40DE+y2+KOhizoVN1N8V4OUJ5Xj42cKPkxS9BqyuWQ
+         g9YA6hAcr1mxPQ0GCSI2QPaw7gvfou9W/y9EnX9bL/icn3tDb9XoffF5c+CDOGV0Vfyu
+         S+NUIlncMRxtHYB2YESJ32Jah6dWHUYq+7eIt5mLpKDix34MrEFoYp9w1VdXCGiTbBE5
+         XgDs3JA8ODl3RlWktE9vWs/WspDiJOrFFUBiQdXdqgRDZ/drT9ATpFqwRh1ZGcb4URgP
+         zuj4PCV7s1JVIzXlP+Zu6hVB4T18iGox+ihqRkhxBlhQy+chPtUdU9VW9XKHzUra5XyR
+         DSgQ==
+X-Forwarded-Encrypted: i=1; AL+hErGixEdGG4RxFhzSHwE+HkKtCb2HBN4eRYXyGY5X9qmDr6QZjGvg9/WVxjrns026BxtzcseWXVJwEDOmGeo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpAVavDN9mcs+Ie16Y8mlY2szc9emsk/DEPLWb2v8CvNutI/pl
+	1VN1xVSty0ne09hDHyQ+WmfM8mhus8a6nKo1IeinzPRQRO2WUCED5voSYZVr1NHrK5ZuhVuQZja
+	53dPX77rMZGNfIbaHud9JyNFLJd5jkukf9NmlAVhhxQPCftVhLbE6h/Z4d6IcRvfo2BM=
+X-Gm-Gg: AZFdTZdKmj7dQbXX/2ozzSvEys1T56p68ZGqjwklscTQOLCyl1PQQ6xEy99GOSdPXaV
+	gtqAeaKiiKklZgbjoSS73BVwBN76vEm4hI15ei8GiWPhYIieZQs7FMm16pWi8OEtwtY7i4iZKqL
+	IbGpzLqyvVdD8FYLGuWMgNyOn7JDSTnB2iaCt34dcctzZ9T911/JwQOalVrfwtBkH+7QCCwepJC
+	xE1UYNxxQauxKRrxFBEy/EFir++dYXujEHgsrRcHDATLBmEipCX1tKVwnHxCjbj6p1HD97XZmvH
+	6cKMKibiO1lzbP4g+7+knJPkm1Xujf3983tkJ/6lirnBv6Sv3825qzjNWlt8IdWzQlFZY0sVltF
+	obWCqmypeZPwrzFt4FwHmlJVBUCnh27JfaTlgk8c0s4FiXZDsdWND8JIJCGc57Wm8mNOpujVyiC
+	FrVKvmPtj+8O0L
+X-Received: by 2002:a17:903:4405:b0:2f5:5142:bb5a with SMTP id d9443c01a7336-2f55142bc82mr22216205ad.52.1797533238460;
+        Thu, 17 Dec 2026 10:47:18 -0800 (PST)
+X-Received: by 2002:a17:903:4405:b0:2f5:5142:bb5a with SMTP id d9443c01a7336-2f55142bc82mr22215975ad.52.1797533237912;
+        Thu, 17 Dec 2026 10:47:17 -0800 (PST)
 Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.47.07
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.47.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:47:11 -0800 (PST)
+        Thu, 17 Dec 2026 10:47:17 -0800 (PST)
 From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
         conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
@@ -108,9 +108,9 @@ Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
         abelvesa@kernel.org, linux-media@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org
-Subject: [PATCH 01/36] dt-bindings: media: Add Qualcomm Glymur AV1E video encoder
-Date: Fri, 18 Dec 2026 00:15:49 +0530
-Message-ID: <20261217184700.2460913-2-dipayaan.roy@oss.qualcomm.com>
+Subject: [PATCH 02/36] media: qcom: av1e: Add the AV1E platform driver
+Date: Fri, 18 Dec 2026 00:15:50 +0530
+Message-ID: <20261217184700.2460913-3-dipayaan.roy@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
@@ -124,25 +124,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: ARusjPjQiteA1IL185BjZ124yBVI03v4
-X-Authority-Analysis: v=2.4 cv=abf0Dhot c=1 sm=1 tr=0 ts=6b242e31 cx=c_pps
+X-Proofpoint-ORIG-GUID: 5POZyVwWl16hvZWPnpviJWXstAoaOLY0
+X-Authority-Analysis: v=2.4 cv=abf0Dhot c=1 sm=1 tr=0 ts=6b242e37 cx=c_pps
  a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=gEfo2CItAAAA:8
- a=EUspDBNiAAAA:8 a=Xersh3f-FRkZC8O_QkEA:9 a=IM44j21dM8nSHsRx:21
- a=GvdueXVYPmCkWapjIL-Q:22 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-GUID: ARusjPjQiteA1IL185BjZ124yBVI03v4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX2wFJ870cW+xW
- 2vj+POIs7p7dkbNAupFdr9PNOju+4LXhrAyIN2qTK1fRU46mln2hPbRSnA8fE/6eRwlql7PCb9K
- izPpZB6qW6zafMc0olkSGAm5oB6BTPCrbokF5Y3wDo3S/nRN7xMz20m2iVxJFyFtcmQNxUkCf5V
- QjVePPJI4MK6J7vJ/5i+e5+BbaZwx5IIMjRj+E0wA28mTi1i609/KKJsEEVSKUx7G/OxPQTebfo
- AqPPSIldHqdDXBZ+L0bx2xYf7IA5lE9xmlaBYRToUWOoiFmuFDoexHUoJNUzQiUSLtcSpgVlCp1
- dDzW+jc/Pll42VixpPhtyjbMqeWCxMN8e2wnRyEuoUCJZwk6Ql3UtkO6R+gauVHlCe/RQM4d35E
- EFZtu/xy1tMLktW4bGjSfMxM4NJjtp5njv6veKn4ZXxT/Q13FpQeJEl6X39MZ1J28nWsh5fWqJh
- cs02J5QC3pVaQQZjkSA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX9Ar5vWugWfQl
- QzCbk8LPPocS7uazpCIhKLpwv8FPEPKayr5xf4QM9XjUTSXKaA4401AczZoY5UEOikea+5QYB7U
- vdfhJ5L7ATSYLcAjHHKjsHjxLqNxNBI=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
+ a=ALZ3QL705983GaaRn2IA:9 a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-GUID: 5POZyVwWl16hvZWPnpviJWXstAoaOLY0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX/2zAitzLQXIg
+ kdHHg20wQhfgrblChqj8jd7ycnDmMaQLM+UsVBukvr6CqYlxLpFqInNn7XZjW+Gy53P8hLuo/kS
+ qTIsMrN/bZATK26JacIiVywSHHtfitQ1eTknAbavZvYHUqCNqFw7ATGCXG0KWzZ0NRbRUj8E7Kl
+ VVKfWsnLQxPtpFv4mlXls6oDHfl/xsqfRrQLmPYfKNcSFgXzxwpZQjG9MM1Qu/am6W2MWv/qg0I
+ Evv3N59bfwsYkl9Tfcxk8wD0hIoU1if2cOnuuxbc+TUREsraDGkGlo3RvY0sNBj4A82p8q4Tss1
+ DjS71BIfua9emKsrbFrrb8cuDOJ09Pg1I0Ewt6wD/wjwoRABh2Wamj0kO3oFH1siEIO0EKkLlUs
+ 1Hb4PN+vP3nV/PUIvj4F1bfGrfBqR5dzTSDe5ip4VXoLdmxs9u/zfw8wZ9oOmP49P0w/0VG4MN3
+ YndzV8ztJ0VO0JQ5z/g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfXxL5nGT92KjtK
+ aC9yr42/Y3yWWcxI/v6ZD5oaYK4kkQiC9mc66ngqlyhbvtnCOD5FISoN8PD70lSnmhqzWVSWDkV
+ p83VRcaQBohm/2bZtd1QXjo0M/EUIZc=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
@@ -152,277 +151,192 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
 
-Glymur has an AV1 encode accelerator, AV1E. It has a clock controller
-of its own (qcom,glymur-av1ecc), its own GDSC and its own firmware,
-loaded and authenticated through the secure world, and is driven over
-a host interface of its own, so it gets a binding of its own.
+AV1E is the AV1 encode accelerator of Qualcomm Glymur: a Chips&Media
+Wave6 VPU in a Qualcomm wrapper, with its own clock controller, GDSC and
+firmware. The firmware is loaded and authenticated by the secure world
+and is driven over a host interface (HFI) of its own.
 
-The registers are three regions: the wrapper, top level and NoC
-registers, the UBWC read client and the encoder core. They cannot be
-merged into one, the AV1ECC block sits between them.
+This is the first patch of the driver. It adds the Kconfig symbol and a
+platform driver for qcom,glymur-av1e that maps the three register
+regions of the binding: "top-noc" (wrapper, top level and NoC
+registers), "ubwc-rd" (UBWC read client) and "ps" (Wave6 core). All
+register offsets used later are relative to the wrapper.
 
-The firmware runs on a stream ID of its own. It is described by a
-video-firmware child node, which gets its own IOMMU domain; a second
-iommus entry in the parent would share the domain used for the
-encoder's DMA buffers.
+The remaining resources, the V4L2 device, the firmware and the encoder
+follow in the next patches.
 
 Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- .../bindings/media/qcom,glymur-av1e.yaml      | 245 ++++++++++++++++++
- 1 file changed, 245 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/media/qcom,glymur-av1e.yaml
+ drivers/media/platform/qcom/Kconfig           |  1 +
+ drivers/media/platform/qcom/Makefile          |  1 +
+ drivers/media/platform/qcom/av1e/Kconfig      | 13 ++++
+ drivers/media/platform/qcom/av1e/Makefile     |  4 ++
+ drivers/media/platform/qcom/av1e/av1e_core.h  | 26 +++++++
+ drivers/media/platform/qcom/av1e/av1e_probe.c | 69 +++++++++++++++++++
+ 6 files changed, 114 insertions(+)
+ create mode 100644 drivers/media/platform/qcom/av1e/Kconfig
+ create mode 100644 drivers/media/platform/qcom/av1e/Makefile
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_core.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_probe.c
 
-diff --git a/Documentation/devicetree/bindings/media/qcom,glymur-av1e.yaml b/Documentation/devicetree/bindings/media/qcom,glymur-av1e.yaml
+diff --git a/drivers/media/platform/qcom/Kconfig b/drivers/media/platform/qcom/Kconfig
+index 4f4d3a68e6e5..c834aa12e226 100644
+--- a/drivers/media/platform/qcom/Kconfig
++++ b/drivers/media/platform/qcom/Kconfig
+@@ -2,6 +2,7 @@
+ 
+ comment "Qualcomm media platform drivers"
+ 
++source "drivers/media/platform/qcom/av1e/Kconfig"
+ source "drivers/media/platform/qcom/camss/Kconfig"
+ source "drivers/media/platform/qcom/iris/Kconfig"
+ source "drivers/media/platform/qcom/venus/Kconfig"
+diff --git a/drivers/media/platform/qcom/Makefile b/drivers/media/platform/qcom/Makefile
+index ea2221a202c0..f5835ae5cf26 100644
+--- a/drivers/media/platform/qcom/Makefile
++++ b/drivers/media/platform/qcom/Makefile
+@@ -1,4 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0-only
++obj-y += av1e/
+ obj-y += camss/
+ obj-y += iris/
+ obj-y += venus/
+diff --git a/drivers/media/platform/qcom/av1e/Kconfig b/drivers/media/platform/qcom/av1e/Kconfig
 new file mode 100644
-index 000000000000..add1829b91b4
+index 000000000000..2ae23ba452bc
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/media/qcom,glymur-av1e.yaml
-@@ -0,0 +1,245 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/qcom,glymur-av1e.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/media/platform/qcom/av1e/Kconfig
+@@ -0,0 +1,13 @@
++# SPDX-License-Identifier: GPL-2.0-only
++config VIDEO_QCOM_AV1E
++	tristate "Qualcomm AV1E V4L2 encoder driver"
++	depends on VIDEO_DEV
++	depends on ARCH_QCOM || COMPILE_TEST
++	help
++	  This is a V4L2 stateful memory-to-memory driver for the Qualcomm
++	  AV1E hardware AV1 video encoder found on Glymur SoCs. The driver
++	  translates V4L2 requests into the HFI protocol of the encoder
++	  firmware.
 +
-+title: Qualcomm Glymur SoC AV1 video encoder
++	  To compile this driver as a module, choose M here: the module
++	  will be called qcom-av1e.
+diff --git a/drivers/media/platform/qcom/av1e/Makefile b/drivers/media/platform/qcom/av1e/Makefile
+new file mode 100644
+index 000000000000..bc25d6a705c2
+--- /dev/null
++++ b/drivers/media/platform/qcom/av1e/Makefile
+@@ -0,0 +1,4 @@
++# SPDX-License-Identifier: GPL-2.0-only
++qcom-av1e-y += av1e_probe.o
 +
-+maintainers:
-+  - Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
++obj-$(CONFIG_VIDEO_QCOM_AV1E) += qcom-av1e.o
+diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
+new file mode 100644
+index 000000000000..a19088a09a2f
+--- /dev/null
++++ b/drivers/media/platform/qcom/av1e/av1e_core.h
+@@ -0,0 +1,26 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
 +
-+description:
-+  The AV1E block on Qualcomm Glymur SoC is an AV1 encode accelerator. It has
-+  its own clock controller, power domain and firmware, which runs on the block
-+  and is loaded and authenticated by the secure world.
++#ifndef __AV1E_CORE_H__
++#define __AV1E_CORE_H__
 +
-+properties:
-+  compatible:
-+    const: qcom,glymur-av1e
++struct device;
 +
-+  reg:
-+    items:
-+      - description: Wrapper, top level and NoC registers
-+      - description: UBWC read client registers
-+      - description: Encoder core registers
++/*
++ * struct av1e_core - AV1E core
++ *
++ * @reg_base: wrapper TOP + NOC registers (DT "top-noc", wrapper offset 0)
++ * @ubwc_base: UBWC_RD block (DT "ubwc-rd", wrapper offset 0x40000)
++ * @ps_base: Wave6 PS block (DT "ps", wrapper offset 0x100000). The register
++ *	offsets are all relative to the wrapper.
++ */
++struct av1e_core {
++	struct device *dev;
++	void __iomem *reg_base;
++	void __iomem *ubwc_base;
++	void __iomem *ps_base;
++};
 +
-+  reg-names:
-+    items:
-+      - const: top-noc
-+      - const: ubwc-rd
-+      - const: ps
++#endif
+diff --git a/drivers/media/platform/qcom/av1e/av1e_probe.c b/drivers/media/platform/qcom/av1e/av1e_probe.c
+new file mode 100644
+index 000000000000..b1cf075431fe
+--- /dev/null
++++ b/drivers/media/platform/qcom/av1e/av1e_probe.c
+@@ -0,0 +1,69 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
 +
-+  clocks:
-+    items:
-+      - description: GCC AXI clock of the encoder
-+      - description: GCC QMIP AHB clock of the encoder
-+      - description: Register interface clock
-+      - description: Encoder core clock
-+      - description: Encoder core AXI clock
-+      - description: NoC XO clock
-+      - description: GDSC NoC AHB clock
-+      - description: NoC core AXI clock
-+      - description: NoC AHB clock
-+      - description: Encoder core APB clock
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
 +
-+  clock-names:
-+    items:
-+      - const: axi
-+      - const: qmip-ahb
-+      - const: iface
-+      - const: core
-+      - const: core-axi
-+      - const: noc-xo
-+      - const: gdsc-noc-ahb
-+      - const: noc-core-axi
-+      - const: noc-ahb
-+      - const: core-apb
++#include "av1e_core.h"
 +
-+  interconnects:
-+    maxItems: 2
++/*
++ * Glymur DT splits the wrapper around the AV1ECC block at 0x20000:
++ * "top-noc", "ubwc-rd" and "ps".
++ */
++static int av1e_map_registers(struct platform_device *pdev, struct av1e_core *core)
++{
++	core->reg_base = devm_platform_ioremap_resource_byname(pdev, "top-noc");
++	if (IS_ERR(core->reg_base))
++		return PTR_ERR(core->reg_base);
 +
-+  interconnect-names:
-+    items:
-+      - const: cpu-cfg
-+      - const: video-mem
++	core->ubwc_base = devm_platform_ioremap_resource_byname(pdev, "ubwc-rd");
++	if (IS_ERR(core->ubwc_base))
++		return PTR_ERR(core->ubwc_base);
 +
-+  interrupts:
-+    maxItems: 1
++	core->ps_base = devm_platform_ioremap_resource_byname(pdev, "ps");
 +
-+  iommus:
-+    maxItems: 1
++	return PTR_ERR_OR_ZERO(core->ps_base);
++}
 +
-+  memory-region:
-+    maxItems: 1
-+    description: Carveout the firmware is loaded into.
++static int av1e_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct av1e_core *core;
++	int ret;
 +
-+  firmware-name:
-+    maxItems: 1
++	core = devm_kzalloc(dev, sizeof(*core), GFP_KERNEL);
++	if (!core)
++		return -ENOMEM;
++	core->dev = dev;
 +
-+  operating-points-v2: true
++	ret = av1e_map_registers(pdev, core);
++	if (ret)
++		return ret;
 +
-+  opp-table:
-+    type: object
++	platform_set_drvdata(pdev, core);
 +
-+  power-domains:
-+    items:
-+      - description: Encoder core GDSC
-+      - description: MMCX power domain
-+      - description: MXC power domain
++	return 0;
++}
 +
-+  power-domain-names:
-+    items:
-+      - const: core
-+      - const: mmcx
-+      - const: mxc
++static const struct of_device_id av1e_dt_match[] = {
++	{
++		.compatible = "qcom,glymur-av1e",
++	},
++	{ },
++};
++MODULE_DEVICE_TABLE(of, av1e_dt_match);
 +
-+  resets:
-+    items:
-+      - description: Encoder core clock reset
-+      - description: Encoder core AXI clock reset
-+      - description: GDSC NoC AHB clock reset
-+      - description: NoC core AXI clock reset
-+      - description: NoC XO clock reset
++static struct platform_driver qcom_av1e_driver = {
++	.probe = av1e_probe,
++	.driver = {
++		.name = "qcom-av1e",
++		.of_match_table = av1e_dt_match,
++	},
++};
 +
-+  reset-names:
-+    items:
-+      - const: core
-+      - const: core-axi
-+      - const: gdsc-noc-ahb
-+      - const: noc-core-axi
-+      - const: noc-xo
-+
-+  video-firmware:
-+    type: object
-+    additionalProperties: false
-+    description:
-+      Stream ID of the firmware. When the OS runs at EL2 it owns the SMMU and
-+      has to map the firmware carveout for this stream before the secure world
-+      takes the core out of reset. The stream needs a domain of its own, apart
-+      from the one the OS uses for the encoder's DMA buffers, which a second
-+      iommus entry in the parent cannot give, so it is described in this
-+      child node. Not needed when a hypervisor manages the SMMU.
-+    properties:
-+      iommus:
-+        maxItems: 1
-+    required:
-+      - iommus
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - clocks
-+  - clock-names
-+  - interconnects
-+  - interconnect-names
-+  - interrupts
-+  - iommus
-+  - memory-region
-+  - operating-points-v2
-+  - power-domains
-+  - power-domain-names
-+  - resets
-+  - reset-names
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/qcom,glymur-av1ecc.h>
-+    #include <dt-bindings/clock/qcom,glymur-gcc.h>
-+    #include <dt-bindings/interconnect/qcom,glymur-rpmh.h>
-+    #include <dt-bindings/interconnect/qcom,icc.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/power/qcom,rpmhpd.h>
-+
-+    video-codec@15200000 {
-+        compatible = "qcom,glymur-av1e";
-+        reg = <0x15200000 0xc200>,
-+              <0x15240000 0x4000>,
-+              <0x15300000 0x100000>;
-+        reg-names = "top-noc",
-+                    "ubwc-rd",
-+                    "ps";
-+
-+        clocks = <&gcc GCC_AV1E_AXI_CLK>,
-+                 <&gcc GCC_QMIP_AV1E_AHB_CLK>,
-+                 <&av1ecc AV1E_CC_AHB_CLK>,
-+                 <&av1ecc AV1E_CC_AV1E_CORE_CLK>,
-+                 <&av1ecc AV1E_CC_AV1E_CORE_AXI_CLK>,
-+                 <&av1ecc AV1E_CC_AV1E_NOC_XO_CLK>,
-+                 <&av1ecc AV1E_CC_AV1E_GDSC_NOC_AHB_CLK>,
-+                 <&av1ecc AV1E_CC_AV1E_NOC_CORE_AXI_CLK>,
-+                 <&av1ecc AV1E_CC_AV1E_NOC_AHB_CLK>,
-+                 <&av1ecc AV1E_CC_AV1E_CORE_APB_CLK>;
-+        clock-names = "axi",
-+                      "qmip-ahb",
-+                      "iface",
-+                      "core",
-+                      "core-axi",
-+                      "noc-xo",
-+                      "gdsc-noc-ahb",
-+                      "noc-core-axi",
-+                      "noc-ahb",
-+                      "core-apb";
-+
-+        interconnects = <&hsc_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+                         &config_noc SLAVE_AV1_ENC_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
-+                        <&mmss_noc MASTER_AV1_ENC QCOM_ICC_TAG_ALWAYS
-+                         &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
-+        interconnect-names = "cpu-cfg",
-+                             "video-mem";
-+
-+        interrupts = <GIC_SPI 739 IRQ_TYPE_LEVEL_HIGH>;
-+
-+        iommus = <&apps_smmu 0x1880 0x0>;
-+
-+        memory-region = <&av1e_mem>;
-+
-+        operating-points-v2 = <&av1e_opp_table>;
-+
-+        power-domains = <&av1ecc AV1E_CC_CORE_GDSC>,
-+                        <&rpmhpd RPMHPD_MMCX>,
-+                        <&rpmhpd RPMHPD_MXC>;
-+        power-domain-names = "core",
-+                             "mmcx",
-+                             "mxc";
-+
-+        resets = <&av1ecc AV1E_CC_AV1E_CORE_CLK_ARES>,
-+                 <&av1ecc AV1E_CC_AV1E_CORE_AXI_CLK_ARES>,
-+                 <&av1ecc AV1E_CC_AV1E_GDSC_NOC_AHB_CLK_ARES>,
-+                 <&av1ecc AV1E_CC_AV1E_NOC_CORE_AXI_CLK_ARES>,
-+                 <&av1ecc AV1E_CC_AV1E_NOC_XO_CLK_ARES>;
-+        reset-names = "core",
-+                      "core-axi",
-+                      "gdsc-noc-ahb",
-+                      "noc-core-axi",
-+                      "noc-xo";
-+
-+        av1e_opp_table: opp-table {
-+            compatible = "operating-points-v2";
-+
-+            opp-300000000 {
-+                opp-hz = /bits/ 64 <300000000 300000000 300000000>;
-+                required-opps = <&rpmhpd_opp_low_svs>,
-+                                <&rpmhpd_opp_low_svs>;
-+            };
-+
-+            opp-400000000 {
-+                opp-hz = /bits/ 64 <400000000 400000000 400000000>;
-+                required-opps = <&rpmhpd_opp_svs_l1>,
-+                                <&rpmhpd_opp_svs_l1>;
-+            };
-+
-+            opp-600000000 {
-+                opp-hz = /bits/ 64 <600000000 600000000 600000000>;
-+                required-opps = <&rpmhpd_opp_turbo>,
-+                                <&rpmhpd_opp_turbo>;
-+            };
-+        };
-+
-+        video-firmware {
-+            iommus = <&apps_smmu 0x1882 0x0>;
-+        };
-+    };
++module_platform_driver(qcom_av1e_driver);
++MODULE_DESCRIPTION("Qualcomm AV1 encoder driver");
++MODULE_LICENSE("GPL");
 -- 
 2.43.0
 
