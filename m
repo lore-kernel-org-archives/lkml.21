@@ -1,102 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797487503;
-	b=JHajT3JR/ZcxYerfu/vLt504WQLmkszgObMnUhMH/Bjjana2koCrfI/ASh+C2Y4MN5II
-	 OqIABUQLBLGTZH2zgBR1d65yQYqeMeJ6cfChtdKvpTBNM7Mn+uEnBxqnxAfnvrttXKq6N
-	 DXVWYvlaVvyi3AussZqgOORETlmrWP9LzN1SdSEnMAS91Od7q5if2flaUENaTBoXpvg1m
-	 yUOo4V0NrQO393+aQyRzwbGks8Y6cTJ2z7OvCMdd1qPuIZa6I6Xlpyz7xuKeKHRNRMTns
-	 x2N7j4uK3DcO5TxKEWjTXuWOEMQIdYPO/IxPTZUbDc7LNAAyWYRQ6hFgxZfKjkZswuw==
+	t=1797487776;
+	b=KT377lRMTszW5qeGm5OwimwqJoNwWJtAQI+KgXq7fYxCS8blFL1dVT4IF9RASLppCi8Q
+	 pWOJshCN1fBIP22Ue4c2qaVwSDX5+epFfxNvqbVpzkycCILmaR1UKVZ0yw/VtmLn2hW7C
+	 VT+JIiYSk0X60Luzfw2RXxc2LcwzIUcznmR2EXlutmZ03NuxM/s6Mb5XVfMrSJawcZmEC
+	 9SoACKmQxJ5JVshmmvrVIF8LFtRHUsYvuV9Vr5GEF6tbi56324OJMIu+MRqswlET/CfWQ
+	 S8hZYfuKe9Sp8SsVSdKobGCrhTQwOYpKA3amkHGPfifFrbNasf7PewR/lkvF9DjbEPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487776;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=QGuXZ5gh3qLh7ZRRDNloOvuWwXU6l4xssGLFTSY/dbo=;
-	b=MGt4hubly2xMvbXaKt2gtwHaTVu+HY6I2kGjN6UxIK+t3lftW9a7FBHz2D2tOF9gm0mO
-	 xFvFBi06pdD2lkH+h20Cqb1LfkFBVX7ooyfB3SlloK46kwS1Io1g4ezAuenpoqyqpt1hW
-	 J8fjMdvgSgyDd44DkI3wzOrDBNzzrI4i/soKgBRC5/lFiLLaeypPOOkoDPz5koaPPEK28
-	 mvGnt+rEeHcg7f6ByZKkFZToJSP2lMMtCCyZ0MbE8XhQdQ8H5DhcIw51Q0kDGGXi4WZ6i
-	 QVjXHMmVHRKBpszxm7+4wkv1UqFufq4s8s5E8n3KGaxd/syFxX5JjBpsoqR/mXbVTZg==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
+	b=Fz96L6gsF0kCk5pRBkYpPasbNB4NsD7l/paCYMl5AATs1Hwm0a2KsUEjijySCT1hXJQe
+	 JJqmVCsX3gYd6fYDfRrr/EmdAW+PmzAEOwyfFYremobpmLCgQhuDERgyestk5rURCEcXT
+	 LAAUk3cE400Mf3sZEm/LIjF0ffvIGvFVmcNVNt6V8SbfViLrvP0zqXZ9K/OSFD4ko2b6A
+	 8NAIwLudYu/o/aS9YZzioLg/G6mHxcB89qXdtfziTKJzbmeDv4j+lmhzmVw9lnqZQmVm8
+	 wu94BcTPIlZo56DCMqliAVkac3d6jVJJXKy92vFa5y4D9F/KAB4e4euH6Iu+saH0trQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EaTKSHhP;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3luuM5u;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804A4606A321
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804A4606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE412606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:09:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE412606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EaTKSHhP
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33fb4680717so1024153eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:05:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3luuM5u
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8654beabcaaso106445a34.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:09:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797487501; x=1798092301; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QGuXZ5gh3qLh7ZRRDNloOvuWwXU6l4xssGLFTSY/dbo=;
-        b=EaTKSHhPQZl7OKiZhxABiJsOxyBq5A+J7imkfCNiks6osgCDbH5ylgjzf7nVulIxH4
-         pfiR701E+lwy6CtD5ZFnGWwBN+xtqxe7EMxNLxwZQgacZSaJAGQ1gIlh7blgngjZbRgI
-         o42dfpmQ/Qp/oJy4ixjNuLDAlERJX8KHOiYKd10epRo8QmO3QA47SpxnPebYg1wjNGnT
-         8N7lbNc5C6ot1zFVpO+qfpi+hvQAwaRS0YOsPnv+tXtgjMDDQtPUoKsS+iFhKMh0698E
-         JdXlJUWvXxAM0H1DvcU1x3QjQCjox/fz5YrA+n0W4oSxx2aQMTDHJklS/RGgzmLT4uOI
-         Ga4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797487501; x=1798092301;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1797487775; x=1798092575; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=QGuXZ5gh3qLh7ZRRDNloOvuWwXU6l4xssGLFTSY/dbo=;
-        b=bD/FytXwRdugIP5Yqe0Sdb90/qw4YM1AU+9vra/hoyyk3ZSAxxt/3/dX3UDrj0dgd9
-         EVtA8rzYLOjjThE43HGqF8RMhOwISBR/t1ObfHuGm4j0r87kE2TFw9eCprdFX7SAi5Y+
-         OhDblMaAj4lHCTbLpstgTHqQR8Ibm31t7omMGoemj53g4ql/HwQ4kEKR89lwkaDjkkFE
-         bf7htsXLLD2j8z/TIngk0RxgZhuJYHNULWFndBm5+ZGLllqIt4f8/tzPK0Ivk3gqZkI8
-         ATL6wIcxVVkWqGNixFxyFwD8M+r4sLwnRzFOcDnGJOu5veDOGqX+8+pStIdTGtkiEhBD
-         Cm7g==
-X-Forwarded-Encrypted: i=1; AL+hErHBLgfmAzCZsMDZr6os3rsF2/SQEYWBTx4VgzTbGl2+1IIoDtRpkK9N+dRnPLQXb8jEpKcMYP394Xekdlk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0Vx619AVPxA8wIVLr1kw6oXltk3thi3m2RC7HAkhYF0NS9Wdn
-	V4X74+MIl3m51dNY3aStqn9xFjbOiPFujNtcWxc2VcBRFQG2830ye2WL
-X-Gm-Gg: AZFdTZeUlGHmc1ikLKah4TAM901NS/Q6q5eEfWRo6/urXiUkddpI31PRGbCmyw3WV4x
-	cWLUYMX1v2EwypkPHH1mUvMev0eCOqt8OXDpKjKJl6byFTfio2gvjWljAh3THFOqPdT0oAVRlq/
-	ugQgpdH45rrIxCH4F9IZLA+L1n0PiDWud4CWOnsLvh/GiePpnPhWbVAVwFuv9a98VX4sQkF1lM7
-	9wl6H6JnUzmb7ej5iyuYB76M1j5Dd99tEtL2gXhjPxTZbTFrcgg3Om8m6dOXFon+jmk7FMT1+4h
-	TLTVdmao8D5iIM8SE9KJUkubAwT4pT+ijqTSZeshfZ5p/B6u9zqK0uFOb2DdYFsQ8DnsMv7FmCn
-	QuGmJH0NqJi8Vt1fdQX+r/EaedR9b1vMGmR2bS+HZQNY1BUFHLY/2MTzS8mLhGXPvUcIlQ156qL
-	cVA2nUG37uvLrHarxT/X4Z4lXV7KR1RGOSClt8n2pVO/qc3fswMq/Kwf4Pq4qf/qmw7G1EjtCO/
-	702+kltqGSx8lJRm/oGISIVjUx+MRbwJXVq3HEvNB/OLj0zgMi4nL7lfMddqKXxazG+RAH6tR3y
-	3po1PECyuHqWmmpKP8I9HsHCNVfeS+itTyK1AHEanpqnbxBmhG2zB63px3DHNy9o2VEdOKyFfKo
-	vm0YN4m0GQ7ALwHw=
-X-Received: by 2002:a05:7301:5781:b0:38a:5166:88f5 with SMTP id 5a478bee46e88-38a72632852mr943490eec.28.1797487501318;
-        Wed, 16 Dec 2026 22:05:01 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:aebb:3d9a:cefc:f825])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a9308esm16864354eec.28.2026.12.16.22.05.00
+        bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
+        b=y3luuM5uHXHIfqK1hJcpu10manK2/9z9XXPUus8TTWVYSyDowj9l3qFF6FedgMlOdw
+         lwIphHjjx83fHYeoNhKXr/MZ6hiplMTw/HgQ9YCNJfiTl1dKpRqzks0951hd+AZ8aGhQ
+         /tnXJ0dv18RWEMcj8FnVjaKBMyheqIVQVWjKsIXq218TaPBNVRl21HDsYO7bqKD01A2d
+         gkqPJ5tJ0YtPiHp7azZgXA16as28DyOhGGm/OF59jCnfS0t0NoYqmgy1Mvaa9vEIRcz9
+         NwYOaavVWPogve+yEuFOUxbIcZg8qBwT+/aR07w7+F2VBKfhNFDWna2zmNWf8eb9wdOr
+         VZkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797487775; x=1798092575;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
+        b=NANUhXcyIBu8zl5AKIwfNJ1TC4jUuhirgFljBIVrx2T/FIRFfTTf3Jz6UnmWz5xMNs
+         6srTJd301OxFOCCSWpEzp8Wn3i8n2aKN6pxyknbcxhwwAyPIs2rupcqc3PpCg4ehTtZe
+         WGT3AFuL4AAGdRIDADCYZY9sOjtYsElqil2IMFIbF32kmxpFSABAbE5QqSQh5nwdxq05
+         Cku0zvuEM7UuPD+QJtztfdov+ILg0D3fVkJ758tiUNcQMV0RaGE0Ci+jY1NhqCqZuzIE
+         VrpLiJnafQfyoG9g13vbBvWs9aAoC/qhiSWM80AGylrLec66OVmOl2nSQySqVtJX9V7T
+         K2Vw==
+X-Forwarded-Encrypted: i=1; AL+hErEGEgeXUk5EcFU3lduM01TOWG6Kew/Msub7+SmHcj6qEHERPgoVUrZWSwn58/rMyeYMslO2T/ywz0SJ1nU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5RDxc+AEmsUVMbqaNMwsd6yscEuEKi2dDalaBzFhRJK6YPdUX
+	lfUGIi7p4Rd1uwXTldPmjGaPeI4OWEiK+a7CkjFx/F62rFr3W73TjMHj
+X-Gm-Gg: AZFdTZcL7GO4bIDrt8XHihSebDhXJAfj5G5i6OVFIoUw817F4QV1fDYwap13gGp+pY2
+	O5fDWv9UIlDYbdn6Fy9ijO6o/n71bEsnj0GlvBmGHZ/jXTYPMzfD7YoyV9UDuhapBY6ZMxT0ZkF
+	fju2kMq0N6EyLUih2aLAPa1Epjp72evbVbOD4KkUxld2+WB2NO/rdOq/RKF5qj3zlbT5NfHWDBk
+	jhgPjLIfwZDJRzXplxvWsEypFxeEjAWlgk3kyzlk+bUKFmV1aXbmOKxeaquXdxbOkf+adY7w1mO
+	KhdGBSFBpXspztqOGoIcARWGFN0jnG92INEvxc9UYT6rxEtba83Ya3X0FYf+IwPbk+1UzHA8rmK
+	CPHcf4JRSM6B0uEaGM1M/TwthQxAnMv46DgoALZKxH0XIQBVNjlLj62RLvhbw3oAEOPZk83NPh4
+	lqVXUwA1r3qmy0w0irbsrtSmih7xUFWgox264EP7wnV3LmZEoyXPsSwg+VlswnRBTLM4lN9HcAE
+	yQDHFh7j3rRzHFYqelc255m3NDNKrc16mZfLLHgIE88XYeONTOqPGwQ55vLa8LPxXkbX2jJaFZQ
+	1SZDnRntkEFfMwDprZpGn0v1LFD/IHVSLOeA78J36bIVig==
+X-Received: by 2002:a05:6820:2015:b0:70d:d3a7:24bd with SMTP id 006d021491bc7-725d7d63ab3mr556821eaf.49.1797487774938;
+        Wed, 16 Dec 2026 22:09:34 -0800 (PST)
+Received: from [192.168.18.110] ([2600:8804:5716:d800::236f])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71e01122e7bsm6303123eaf.7.2026.12.16.22.09.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 22:05:00 -0800 (PST)
-Date: Wed, 16 Dec 2026 22:05:00 -0800
-Message-ID: <2af4ce31dc8fabe50d7ce1c6c363a14a@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Zixun LI <admin@hifiphile.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Samuel Thibault <samuel.thibault@ens-lyon.org>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [BUG] vt: keyboard: kbd_start() resets the LEDs of every keyboard
-In-Reply-To: <ayLBOfO01IvIcyfv@google.com>
-References: <2026121639-surrender-nimbly-dc51@gregkh> <20261216161551.1120431-1-admin@hifiphile.com> <ayK-cabdeW4cXc6n@google.com> <ayLBOfO01IvIcyfv@google.com>
+        Wed, 16 Dec 2026 22:09:33 -0800 (PST)
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Date: Thu, 17 Dec 2026 00:09:27 -0600
+Subject: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
+ resume
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,232 +92,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Message-Id: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwG4KuE/9mArVi2XmXswaVxCzgrqYyBe
+ PfBvgN8B5q6aUOmA64fa1ZXZAodQV7T+lS2gkyIfUwhhsSy6OTste68vZXLIHUpLPPl+uhl1DE
+ N6Aib62zf/3u7n+cPK1K18mcAAAA=
+X-Change-ID: 20261216-clear-root-pme-d3cold-cf89b0c5e563
+To: Bjorn Helgaas <bhelgaas@google.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
+ Lyude Paul <lyude.paul@maintainer.cc>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
+ John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, stable@vger.kernel.org, 
+ Ryan Brue <ryanbrue.dev@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797487772; l=4530;
+ i=ryanbrue.dev@gmail.com; s=20261217; h=from:subject:message-id;
+ bh=apNJZ/vosM1qlkVsZzhbml6uvrRGRv9xgfaCuur4KSg=;
+ b=NlLXCdaTlD0MAdmXKct7KF14yVzfxL1hVYLWQh4hvC2p6/HXQvQUyRjMJSaiukgKtshHGvwuH
+ cTJqB2sLlF/A69OT8Qlc7YNyLD18o4XCVK8lnLK3blHvSVKebMA4Kro
+X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
+ pk=lHwLMCz2WUWpOw8xFJojfw46M6Y4vlnANWryXC4RZFw=
 
-On Wed, Dec 16, 2026 at 08:55:31AM -0800, Dmitry Torokhov wrote:
-> What we might need however is to suppress setting LED state when in
-> K_OFF mode so we do not disturb other parties.
+On some Lenovo Legion and LOQ laptops, powering up the Nvidia GPU's Root
+Port from D3cold sets its PME Status, with the port itself as the
+requester. No interrupt is raised, so nothing clears it. The next runtime
+suspend then triggers a wakeup right away, and the GPU never stays in
+D3cold again.
 
-I put together a patch below following this approach instead of scoping
-kbd_start() to a single device.
+Check for this on runtime resume, and let the existing work item handle it.
+Since this can happen on every resume, make the message about spurious PMEs
+a debug message.
 
-On a regular console the VT owns every ungrabbed keyboard and they are
-expected to share one LED state. Once a display server switches the
-foreground VT to K_OFF, the VT is no longer driving input and should
-not be pushing its stale LED state out when a keyboard connects, is
-uninhibited, or has a grab released.
-
-Scoping kbd_start() alone still lets kbd_start() and
-kbd_led_trigger_activate() reset the connected or ungrabbed keyboard
-back to the stale VT state. Skipping those updates in K_OFF leaves both
-the other keyboards and the started one alone, with or without LED
-triggers. When the foreground VT leaves K_OFF we schedule a forced
-refresh so that the LEDs catch up with the VT state. It also stays
-inside drivers/tty/vt/keyboard.c instead of poking at LED trigger
-internals or adding a new helper in drivers/leds/.
-
-I kept kbd_bh() active in K_OFF so that explicit KDSETLED/KDSKBLED
-ioctls, DECLL, console start/stop, and VT switches keep working as
-before. Your standalone test without K_OFF will still reset the
-ungrabbed keyboard because the VT owns it there; scoping kbd_start() on
-non-K_OFF consoles can be handled separately.
-
-I only compile-tested this with CONFIG_INPUT_LEDS and
-CONFIG_LEDS_TRIGGERS enabled. Zixun, could you please give the patch
-below a spin under Wayland and Xorg and let me know how it goes?
-
-Thanks.
-
--- 
-Dmitry
-
--- >8 --
-Subject: [PATCH] vt: keyboard: do not update LEDs on start in K_OFF mode
-
-When a display server owns the foreground VT and places it in K_OFF
-mode, it drives keyboard LEDs directly through evdev, leaving the VT's
-own LED state unchanged. Connecting, uninhibiting, or releasing an
-EVIOCGRAB on a keyboard invokes kbd_start(), and
-kbd_led_trigger_activate() on connect when triggers are enabled,
-pushing the stale VT LED state back out. With triggers enabled,
-kbd_start() broadcasts to all VT keyboard triggers and overwrites the
-LEDs on every other ungrabbed keyboard.
-
-Skip pushing VT LED state in kbd_start() and kbd_led_trigger_activate()
-while the foreground VT is in K_OFF mode, and schedule a forced LED
-refresh whenever the foreground VT leaves K_OFF mode so hardware LEDs
-are resynchronized with the VT state. Leave kbd_bh() active in K_OFF
-mode so explicit KDSETLED/KDSKBLED ioctls, DECLL, console start/stop,
-and VT switches continue working. Scoping kbd_start() to a single
-keyboard on non-K_OFF consoles, to avoid unnecessary broadcasts and
-match the non-trigger path, can be addressed separately.
-
-Serialize updates and clearing of vt_switch under led_lock to eliminate
-the unsynchronized data race now that callers without console_lock can
-also trigger a forced refresh. Hold the inverted old state in a local
-variable in kbd_bh() instead of temporarily writing it into global
-ledstate so lockless KDGETLED readers do not observe a transient
-inverted value. Because kbd_event_lock cannot be held across LED
-updates without inverting lock order, a narrow window remains when
-entering K_OFF where an in-flight caller can still push LEDs after
-KDSKBMODE returns, matching an already-scheduled keyboard_tasklet.
-
-Fixes: 5235552273e6 ("tty/vt/keyboard: define LED triggers for VT LED states")
-Reported-by: Zixun LI <admin@hifiphile.com>
-Link: https://lore.kernel.org/r/CA+GyqeZdUb0DVrXG5EA_A7kEK49f2jf8emX3tv4oyR6SPF3RPQ@mail.gmail.com
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+Cc: stable@vger.kernel.org
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
- drivers/tty/vt/keyboard.c | 71 +++++++++++++++++++++++++++++----------
- 1 file changed, 54 insertions(+), 17 deletions(-)
+This replaces the broken-GPE quirk I sent as v4 [1]. The GPE isn't really
+broken: it fires because the GPU's Root Port still has PME Status set from
+when it was powered up. Handling that fixes the problem without a list of
+laptop models.
 
-diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
-index 51d6d42519cf..e95a20443ac3 100644
---- a/drivers/tty/vt/keyboard.c
-+++ b/drivers/tty/vt/keyboard.c
-@@ -399,6 +399,32 @@ static void set_leds(void)
- 	tasklet_schedule(&keyboard_tasklet);
+I don't know why powering up the port sets PME Status.
+
+Tested on a Legion 16APH8 (RTX 4060 Mobile, Nvidia's open driver), on
+v7.4-rc7:
+- The GPU stays in D3cold after being woken, including after
+  suspend/resume (s2idle).
+- Skipping the new callback on the same kernel brings the problem back, and
+  enabling it again stops it.
+
+The other models from v4 haven't been tested with this patch yet. It needs
+native PME, which I've only confirmed on the 16APH8.
+
+Two limitations:
+- Nothing stops the port from suspending again before the work item runs.
+  In practice the autosuspend delay prevents it, and otherwise the next
+  resume tries again.
+- The work item clears pme_poll for the port, even though there was no
+  interrupt. pci_acpi_wake_dev() already does the same.
+
+The investigation and patch were done with the help of an LLM, and the
+patch was reviewed locally with Sashiko until only low items were
+remaining.
+
+I would appreciate testing from anyone with a Legion laptop experiencing
+this issue as well. Send me Tested-bys if working, otherwise let me know.
+
+[1] https://patch.msgid.link/20261110-broken-gpe-legion-v4-1-c672bb1c4d91@gmail.com
+---
+ drivers/pci/pcie/pme.c | 34 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
+index 4996cc4789f3..b6a26b692b52 100644
+--- a/drivers/pci/pcie/pme.c
++++ b/drivers/pci/pcie/pme.c
+@@ -204,7 +204,7 @@ static void pcie_pme_handle_request(struct pci_dev *port, u16 req_id)
+ 
+  out:
+ 	if (!found)
+-		pci_info(port, "Spurious native interrupt!\n");
++		pci_dbg(port, "Spurious PME!\n");
  }
  
-+static void kbd_refresh_leds(void)
-+{
-+	guard(spinlock_irqsave)(&led_lock);
-+	vt_switch = true;
-+	set_leds();
-+}
-+
-+/*
-+ * kbdmode is a bitfield sharing a byte with modeflags, so it is read
-+ * under kbd_event_lock. kbd_event_lock cannot be held across the
-+ * caller's LED update because kbd_event() acquires kbd_event_lock
-+ * under dev->event_lock while LED updates acquire dev->event_lock.
+ /**
+@@ -439,6 +439,31 @@ static int pcie_pme_resume(struct pcie_device *srv)
+ 	return 0;
+ }
+ 
++/**
++ * pcie_pme_runtime_resume - Runtime resume PCIe PME service device.
++ * @srv: PCIe service device to resume.
 + *
-+ * Callers disable keyboard_tasklet, so a stale "true" result while
-+ * leaving K_OFF or switching VTs is followed by a forced kbd_bh()
-+ * refresh. A narrow window remains when entering K_OFF where an
-+ * in-flight caller that already observed a non-K_OFF mode can still
-+ * push LEDs after KDSKBMODE returns, matching the existing behavior
-+ * of an already-scheduled keyboard_tasklet.
++ * Some root ports report a PME from themselves when powered up from D3cold,
++ * without raising an interrupt.  Handle it, or it wakes the port again on the
++ * next runtime suspend.
 + */
-+static bool kbd_is_off(void)
++static int pcie_pme_runtime_resume(struct pcie_device *srv)
 +{
-+	guard(spinlock_irqsave)(&kbd_event_lock);
-+	return kbd_table[fg_console].kbdmode == VC_OFF;
-+}
++	struct pcie_pme_service_data *data = get_service_data(srv);
++	u32 rtsta;
 +
- /*
-  * Called after returning from RAW mode or when changing consoles - recompute
-  * shift_down[] and shift_state from key_down[] maybe called when keymap is
-@@ -435,8 +461,7 @@ void vt_set_leds_compute_shiftstate(void)
- 	 * Ensure that after the switch is completed, the state of the
- 	 * keyboard LED is consistent with the state of the keyboard lock.
- 	 */
--	vt_switch = true;
--	set_leds();
-+	kbd_refresh_leds();
- 
- 	guard(spinlock_irqsave)(&kbd_event_lock);
- 	do_compute_shiftstate();
-@@ -1082,7 +1107,7 @@ static int kbd_led_trigger_activate(struct led_classdev *cdev)
- 		container_of(cdev->trigger, struct kbd_led_trigger, trigger);
- 
- 	tasklet_disable(&keyboard_tasklet);
--	if (ledstate != -1U)
-+	if (ledstate != -1U && !kbd_is_off())
- 		led_set_brightness(cdev, ledstate & trigger->mask ? LED_FULL : LED_OFF);
- 	tasklet_enable(&keyboard_tasklet);
- 
-@@ -1294,19 +1319,17 @@ void vt_kbd_con_stop(unsigned int console)
- static void kbd_bh(struct tasklet_struct *unused)
- {
- 	unsigned int leds;
-+	unsigned int old_state;
- 
- 	scoped_guard(spinlock_irqsave, &led_lock) {
- 		leds = getleds();
- 		leds |= (unsigned int)kbd->lockstate << 8;
--	}
--
--	if (vt_switch) {
--		ledstate = ~leds;
-+		old_state = vt_switch ? ~leds : ledstate;
- 		vt_switch = false;
- 	}
- 
--	if (leds != ledstate) {
--		kbd_propagate_led_state(ledstate, leds);
-+	if (leds != old_state) {
-+		kbd_propagate_led_state(old_state, leds);
- 		ledstate = leds;
- 	}
- }
-@@ -1671,7 +1694,7 @@ static void kbd_start(struct input_handle *handle)
- {
- 	tasklet_disable(&keyboard_tasklet);
- 
--	if (ledstate != -1U)
-+	if (ledstate != -1U && !kbd_is_off())
- 		kbd_update_leds_helper(handle, &ledstate);
- 
- 	tasklet_enable(&keyboard_tasklet);
-@@ -1883,29 +1906,37 @@ int vt_do_diacrit(unsigned int cmd, void __user *udp, int perm)
- int vt_do_kdskbmode(unsigned int console, unsigned int arg)
- {
- 	struct kbd_struct *kb = &kbd_table[console];
-+	unsigned char old_mode;
- 
- 	guard(spinlock_irqsave)(&kbd_event_lock);
--	switch(arg) {
-+	old_mode = kb->kbdmode;
++	/* The service is being removed. */
++	if (!data)
++		return 0;
 +
-+	switch (arg) {
- 	case K_RAW:
- 		kb->kbdmode = VC_RAW;
--		return 0;
-+		break;
- 	case K_MEDIUMRAW:
- 		kb->kbdmode = VC_MEDIUMRAW;
--		return 0;
-+		break;
- 	case K_XLATE:
- 		kb->kbdmode = VC_XLATE;
- 		do_compute_shiftstate();
--		return 0;
-+		break;
- 	case K_UNICODE:
- 		kb->kbdmode = VC_UNICODE;
- 		do_compute_shiftstate();
--		return 0;
-+		break;
- 	case K_OFF:
- 		kb->kbdmode = VC_OFF;
--		return 0;
-+		break;
- 	default:
- 		return -EINVAL;
- 	}
-+
-+	if (old_mode == VC_OFF && arg != K_OFF && console == fg_console)
-+		kbd_refresh_leds();
++	pcie_capability_read_dword(srv->port, PCI_EXP_RTSTA, &rtsta);
++	if (!PCI_POSSIBLE_ERROR(rtsta) && (rtsta & PCI_EXP_RTSTA_PME) &&
++	    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) == pci_dev_id(srv->port))
++		schedule_work(&data->work);
 +
 +	return 0;
- }
- 
++}
++
  /**
-@@ -2207,8 +2238,14 @@ int vt_do_kdgkbmeta(unsigned int console)
-  */
- void vt_reset_unicode(unsigned int console)
+  * pcie_pme_remove - Prepare PCIe PME service device for removal.
+  * @srv: PCIe service device to remove.
+@@ -447,10 +472,16 @@ static void pcie_pme_remove(struct pcie_device *srv)
  {
-+	struct kbd_struct *kb = &kbd_table[console];
+ 	struct pcie_pme_service_data *data = get_service_data(srv);
+ 
++	/* Keep pcie_pme_runtime_resume() from running until data is cleared. */
++	pm_runtime_get_sync(&srv->port->dev);
 +
- 	guard(spinlock_irqsave)(&kbd_event_lock);
--	kbd_table[console].kbdmode = default_utf8 ? VC_UNICODE : VC_XLATE;
+ 	pcie_pme_disable_interrupt(srv->port, data);
+ 	free_irq(srv->irq, srv);
+ 	cancel_work_sync(&data->work);
++	set_service_data(srv, NULL);
+ 	kfree(data);
 +
-+	if (kb->kbdmode == VC_OFF && console == fg_console)
-+		kbd_refresh_leds();
-+
-+	kb->kbdmode = default_utf8 ? VC_UNICODE : VC_XLATE;
++	pm_runtime_put(&srv->port->dev);
  }
  
- /**
+ static struct pcie_port_service_driver pcie_pme_driver = {
+@@ -461,6 +492,7 @@ static struct pcie_port_service_driver pcie_pme_driver = {
+ 	.probe		= pcie_pme_probe,
+ 	.suspend	= pcie_pme_suspend,
+ 	.resume		= pcie_pme_resume,
++	.runtime_resume	= pcie_pme_runtime_resume,
+ 	.remove		= pcie_pme_remove,
+ };
+ 
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261216-clear-root-pme-d3cold-cf89b0c5e563
+
+Best regards,
+-- 
+Ryan Brue <ryanbrue.dev@gmail.com>
+
