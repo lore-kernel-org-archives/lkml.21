@@ -1,84 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797471152;
-	b=PNhSHPlrMHaXOxcZajE4Z7maJ9/w0tPTkI3TtC8THLy8KDdiCIqcgSgcBTsy+nMAI9qM
-	 4+U4QFoR/FTE6r/4+TNvpqQ+RXKfAPqmKAf7ysSP0nwNnjd6VtrZCWMkAsdHqTvI+lDI4
-	 T6u5QnycBVW9xeQe4dp/OdeKuyAalBxbO1hbC9EarmZwxX0tlbhj26WStin7D3zdNRyV7
-	 nRTGbb/daiKmN5Jy72Pt/3ktgB7tq3YvnUnYYsC6fAprTKI/JAw7Lq5uGYvr780E8m4Hd
-	 e8BJwtlw/cmZePGf6qBDamEc31mqwXy/UMLlxzisBaVg+ET9VqxZ+cc+8ftH+EGNbJg==
+	b=LTnsRN+UCLDuP5uZB53BO4XVp5d2cyUDMXTzV0548bmLZ5GktS6uAGJ/A3xC8jc5wUCV
+	 1aY8917voECcXF0FqRLiboeiEmghpUbiRPqGZUDodGjIx1wHcM0PxHz4xROE/mjOZ9quS
+	 Wm5AbmeVy9PNuWacA2huxMdPlnkBAd7U64P7RkEXrIvhkAIXubVJ3zoebld9VxZnkmVp3
+	 syT2h+geq9eMg7k7+eCla2eBGU/uvqC6ao+8LF1BRN8bDSsnp/NTpqkJIlUHs3dzPK6v8
+	 QpmH3y4al/lHWtipgFX127K+Sj2zwhFYhkYC0nXzcWehM/tQR/WF5ZgZXC3UZO1TOug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797471152;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/8cQulg6+OW4KR/4lExDggZTE+bwJKqQLuy2eC0p0Wo=;
-	b=IwFaKlVwYlTHL3uiBe6YrglaD3144U+L7vql/1z5hNj2592iChOGH+q0TC1Hsb1p1Eg6
-	 /5njYu1Ny5/MoE5jHltC8+CLlqtXb9WqQAeet3lsy4+oBI2d4ZG6+cNQyAYZj7bP+LhKr
-	 1FJMtl2BjCqRnTJ5GFLsk27/lrL4cRQUlJxdrn0/jw4AbciWlT4XPC/l6P5mq7+arLFlr
-	 /McBO4q0cPNrkKZ+LRhSz1ZA3bm9ZxUBcDrUAmLvc+YJiZcgrua2/a/n4KDRzwP63hCt/
-	 EbfDRTcTVP5zdhwU2QHew35jduEKHDFuS/tkn+JvR1HHIECuwftu8jHQSHlCicAjE6A==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=AZQeazXUFCBHkZfEUxbsj4XVTiQs2103iuCaTOXtvGc=;
+	b=TiyeyNV4VnsrBHkZllxJOPcgFxM//bLEY0LBDDbysACNGHU9cTq/1INptIlhNL6pJTIL
+	 n1sWHQfcfdb8JT/BIOef7195LfGKPqmWfUjpw5km4p29Ytuv1JphFYKR3ydWSNgLNrMXh
+	 RW1GgiwtmSZTavuacZcyu4F4EgURWUelhU5A1z8kpE7XpB5eKv1w3Z+t2PklimaWGfH4r
+	 My0cFzbF5HNnrfM7sCO7UPsekq/rx4Pd+BW6t+KaOWhuQ2CDlRxzqltebZpz8Cm1URAfR
+	 aN4vzExi16vjCPFTNt+ui7XkChDX/a8uRm9YCv4S3x3X3lyTOsJgucmx/0h00UJmLjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FJCAXJMt;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=my91lUoA;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF9D606A336;
-	Thu, 17 Dec 2026 01:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CF9D606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C6B9606A339
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:32:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C6B9606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FJCAXJMt
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=my91lUoA
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b7d5547177so2053117b3.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:32:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797471152; x=1829007152;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=/8cQulg6+OW4KR/4lExDggZTE+bwJKqQLuy2eC0p0Wo=;
-  b=FJCAXJMta6Po1c7A2Y4YnVrjbByCYMQ3OUzxFMcuf697qoa8V+Laww9I
-   87YQ9Q76ONyO2TeKJPe0FmFjEsmSvQe6pOTRycv89RhJnq4Bq8aVI54pE
-   U9H2+T5sCWmAF5n30VKiOAnMr55x51ZMORWEMVZuTUW7PpsHPoAl7gKj5
-   yFAjSNEhbIGDPfnJk/eKCT7Q0YAqs5A2i+vMP/98A2udcB4m7001Hsxal
-   OLoFbpgU2CMsYTGww5d5Ld/CN0jr9mg2m+KI7vIl54VIQ1Ul4yANibKGE
-   u1mqwmDUV3yMOmh7VjuHDMnh2rUfJWxFopOwgED66P8VdN5s/CAmfPJ63
-   A==;
-X-CSE-ConnectionGUID: 0LKscrCLQKKdJygzomgTgA==
-X-CSE-MsgGUID: kjE8e3u0Qf2rVKHhM3DjRA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6607269"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6607269"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 17:32:31 -0800
-X-CSE-ConnectionGUID: m1wQPYW/QeOGynB4lHIcLA==
-X-CSE-MsgGUID: J2UdhHZsTfeg1iPSyzcrAw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17687508"
-Received: from emr-371.sh.intel.com ([10.112.106.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 17:32:28 -0800
-From: Baoli Zhang <baoli.zhang@linux.intel.com>
-To: intel-xe@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	matthew.brost@intel.com,
-	thomas.hellstrom@linux.intel.com,
-	rodrigo.vivi@intel.com,
-	himal.prasad.ghimiray@intel.com,
-	arvind.yadav@intel.com,
-	matthew.auld@intel.com,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	baoli.zhang@linux.intel.com,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/xe: Fix NULL sg table dereference when binding a DONTNEED VMA
-Date: Thu, 17 Dec 2026 09:32:24 +0800
-Message-ID: <20261217013224.2207406-1-baoli.zhang@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797471151; x=1798075951; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:date:cc:to:from:subject:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AZQeazXUFCBHkZfEUxbsj4XVTiQs2103iuCaTOXtvGc=;
+        b=my91lUoAWGk/C7IeXtLZwlZuWR0ChrQ+1Pvt6/D/D/Q7AV/2ebbIC+Wtj5Wy5nY39o
+         O03pKz7SwEecKQGfOTqgVauxDoz3isRv1n7438WbPVGWbeB1Yl8HSAcqox4WJiSAPEoe
+         4h9ZLy9OisB28IDjCaVLRwOuanx5XQCAT/KNWgkuou7QtycGRd1Jrge7jGA/zNpoYlw8
+         Q8s37rJH+2/jr626des1umVoF0WDLXtN8PSrjhhNz8IzMl+6ufI+MLRdOtfwqf9yQblP
+         JzcJbFC2eE8K/nRKDFGCG3puy4ItmP/OgIHCHKgZZHNEOZOYI8FwiB0ZSQhhnezGOu4A
+         RpTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797471151; x=1798075951;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AZQeazXUFCBHkZfEUxbsj4XVTiQs2103iuCaTOXtvGc=;
+        b=yrCyxkQaKc1TpdZLps5flfgXhwAlLVcS6HPC1o9EejHEB/GFJWV0QEnGbLem2jujxO
+         J9+nKG361/OO6KsroCjCRemJkTzTU72MsSFBcmdibYb/fiBLOaml/MhaBGiqWwL2QVYP
+         CM/DlzogYgEyhAsBEeVHQGXkpN5jqb7xzkIjK8G1ZWiz6X1MW0M26/XM6IMAwHlW0QRT
+         okcUYmrqZVkCSTjxZvCC+eti0NPObD0Ob6WO6ouQj5iFv5m7syvg/8McPZaEPWPww5qz
+         EvGEjhwCfqnsYQgR3lPttp3aKpFRgxpFX65GcrFU6sf/CDoTNuWcDB7hvYxWUfsSb2l7
+         JHcA==
+X-Forwarded-Encrypted: i=1; AL+hErGD8Lj97SBkmhUa0jMxOrtMDeCyRBxpiRgQpxJQ85qVTe917dyvUZ5BRSWeq4pNXNDwKbiv2Cu0VTN9RpA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvrdZwyq4BiOyJnNszrGRVDUmn9IGqvLnShIbjsZIgVJIsX39W
+	AVxXmnOrUkv2prGp/FXvg/t7uQuBCiU38Y73mnV0vWH2UB9its4vt0eVGYfnLwuRo28=
+X-Gm-Gg: AZFdTZc9EfBP58EW5R26CuuVC0RvWh9pHapYBbwlN58V2RZKruzpiG16GBBnZUaNCeE
+	XaujgT9ykI8F5darRb/65Xr42UDAD1md5pq/+JyzCM3flB2/DkYaaZCsxBzpOq+/eOLzM0l6FKe
+	QZsg8JGX2MBSBqjCOd+Z3LuwOVgXDEZUQJHTFJ1LELX6pHNsuWBgHIWI4G3g8LZS6Jsm2LsuVVP
+	4ztVhC/8e+bOIKQTBK4SsTDkSdD0qEfkEJ4nHJrJzlUMOiDFeGRAgu5WZpEOf/Mu3ZZQC7jVhjm
+	MvRsdXNzsj11BVIned3uq0FxCEbNmQPstqngKvy3ZPo/qPJuV+H1jE7oOf3kk9R6CTebNLVuwa0
+	eytqPV3WXIFM/xwMzCic8Ng76dQgRDKJx9TgihcVzpEQ+qFhZmspIZemJfHmCkuRZYxB9QAstaU
+	UhvCl+JQPNIsSazLG210tQJw+P0XhWg627UtCfj9xfUz0/+KLI9q8bHtFW2FNG4vSFsKo/KSYr8
+	VVl1e1IqEywlpLu63oiVCkiYZDHv/C8rY18WnAO/ticRROrf8o4mgJ9/O7U9DPV7AiRgV5XQf80
+	iNg0o2M1+hRgVr/xTn4d+V6cKUEG1iVogmO6aQf+XqwbfeAYgST7NnzYROvVbShGu9PiLndXc4i
+	MzX9jBRpYyOqq+t/WqxHBkCBL2REUf0dExMV1l6kb3Oap8c22ZpfE3QOMe+uxAKv9r0Iqk5r5Al
+	cWxztp/wOiOq0ia2w9VA4VxDDJ+Pf4vRdlkv1fixad
+X-Received: by 2002:a05:690c:a417:20b0:8b4:a39e:484a with SMTP id 00721157ae682-8b7d88d6530mr293187b3.3.1797471150600;
+        Wed, 16 Dec 2026 17:32:30 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:bb6a:76a6:480f:5b93? ([2600:1700:6476:1430:bb6a:76a6:480f:5b93])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8462fd7sm32771677b3.27.2026.12.16.17.32.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 17:32:29 -0800 (PST)
+Message-ID: <d32e6e6cf81f5d45f6e8d825f0b3f9e5cbf0077c.camel@dubeyko.com>
+Subject: [GIT PULL] hfs/hfsplus changes for 7.5-rc1
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: torvalds@linux-foundation.org
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	glaubitz@physik.fu-berlin.de, frank.li@vivo.com, vdubeyko@coreweave.com, 
+	ozgunkultekin@gmail.com, kyuwon.cho@skku.edu, thdwjdgkr123@gmail.com, 
+	mar@talkjune.com, guvenlik@noroxi.com, yangguikun19@qq.com,
+ kartikey406@gmail.com, 	750592120@qq.com, hengyul@cs.unc.edu,
+ maurycy@maurycy.com
+Date: Wed, 16 Dec 2026 17:32:27 -0800
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,139 +137,294 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Syzkaller hit a WARNING followed by a NULL pointer dereference in
-xe_pt_stage_bind() on a Nova Lake integrated GPU. It can be reproduced
-by binding a system memory BO, running the shrinker with
-"echo 2 > /proc/sys/vm/drop_caches", marking the BO's range DONTNEED
-with DRM_IOCTL_XE_MADVISE, and then unbinding part of that range:
+Hello Linus,
 
-  WARNING: drivers/gpu/drm/xe/xe_res_cursor.h:219 at xe_pt_stage_bind+0x1d31/0x20e0 [xe], CPU#1: xe275-repro/3494
-  ...
-  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
-  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-  RIP: 0010:xe_pt_stage_bind+0x1b0d/0x20e0 [xe]
-  Call Trace:
-   bind_op_prepare+0x345/0xae0 [xe]
-   op_prepare+0x941/0xab0 [xe]
-   xe_pt_update_ops_prepare+0x3ab/0x650 [xe]
-   ops_execute.part.0+0x2cf/0x1cc0 [xe]
-   ops_execute+0x2f0/0x470 [xe]
-   vm_bind_ioctl_ops_execute+0x39a/0x770 [xe]
-   xe_vm_bind_ioctl+0x1ebc/0x2460 [xe]
+This pull request contains fixes of syzbot and fuzzing reported
+issues in HFS/HFS+, fixes of xfstests failures, more strict
+validation of on-disk metadata of crafted images, and support of
+timestamps after February 2040 in both file systems.
 
-The shrinker moves the idle BO from XE_PL_TT to XE_PL_SYSTEM and unmaps
-its sg table. The partial unbind is a remap, and the new prev and next
-VMAs inherit the DONTNEED attribute. Since commit 23fb2ea56cb4f
-("drm/xe/madvise: Track purgeability with BO-local counters"),
-vma_lock_and_validate() doesn't validate the BO of a VMA that is not
-WILLNEED, so the BO stays in XE_PL_SYSTEM without an sg table.
-xe_pt_stage_bind() only skips the sg walk for a purged BO, and passes
-the NULL sg table to xe_res_first_sg().
+Ozgun Kultekin, Kyuwon Cho and Viacheslav Dubeyko have reworked
+the logic of reading keys in HFS/HFS+ b-tree code.
 
-vma_lock_and_validate() looks at the VMA's attribute, not at the BO's
-state, so this also happens when another VMA keeps the BO itself
-WILLNEED.
+Kyuwon Cho has fixed the slab-out-of-bounds read in hfs_strcmp().
+The HFS catalog key comparison trusted the embedded Pascal string
+lengths. Now, these lengths are clamped by the HFS_NAMELEN limit
+and the corruption is reported.
 
-Fix this by clearing the PTEs in xe_pt_stage_bind() when a VMA that is
-not WILLNEED is bound to a BO in XE_PL_SYSTEM, as is already done for a
-purged BO on a non-scratch VM. The move to XE_PL_SYSTEM marked the BO
-evicted, so these VMAs are rebound to its pages once it is validated
-again. Scratch PTEs can't be used instead: pte_encode_vma() sets
-XE_PTE_NULL only for a purged BO.
+Song Jeonghak has fixed the syzbot reported issue: HFS and HFS+
+force a volume read-only when they find a corrupted b-tree map at
+mount time, but "mount -o remount,rw" undid it. As a result, the
+following modification of the volume hit the BUG() in HFS case.
+Now, the corrupted volume stays read-only on remount.
 
-Fixes: 23fb2ea56cb4f ("drm/xe/madvise: Track purgeability with BO-local counters")
-Cc: stable@vger.kernel.org # v7.2+
-Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
----
-Tested on a Nova Lake (NVL-H, 8086:d742) RVP with a v7.3.7 based KASAN
-kernel: without this patch, the reproducer below hits the WARNING and
-the oops above every time. A variant that also maps the BO at a second
-address and leaves that VMA WILLNEED, so that the BO itself stays
-WILLNEED, hits them too. With this patch, both pass three runs each, and
-so does the reproducer on a fault-mode VM.
+Mar Dominguez has fixed the issue of HFS b-tree node size
+validation. HFS b-tree nodes are always 512 bytes, but
+hfs_btree_open() accepted any power of two node size. On a crafted
+image with nodes larger than PAGE_SIZE, the node modification
+methods could write up to 28 KiB beyond the page. Now, any node
+size other than 512 bytes is rejected. Also, Mar Dominguez has added
+KUnit tests for 512-byte b-tree node operations.
 
-Also with this patch: a test that marks the remnants WILLNEED again
-after the unbind and writes to them with MI_STORE_DWORD_IMM finds every
-value at the right offset in the BO, so the cleared range is rebound to
-the BO's pages on the next exec. 960 runs of the reproducers and that
-test in 4 parallel loops passed with nothing in dmesg. The IGT
-xe_madvise, xe_vm, xe_exec_store, xe_exec_basic, xe_exec_fault_mode,
-xe_exec_compute_mode, xe_exec_threads and xe_waitfence subtests (436 in
-all; xe_evict skips on this GPU) give the same results with and without
-this patch. Build tested on v7.4-rc7 with allmodconfig and W=1.
+Mahmut Emin Kurhan has fixed the B-tree node leak on the
+hfs_btree_open() error path in HFS and HFS+: the errored head node
+stayed in tree->node_hash and it was never freed.
 
-Reproducer, run as root (error handling trimmed):
+Yangguikun has fixed the issue of HFS B-tree inodes that were left
+with i_mode =3D=3D 0. A crafted catalog record with CNID 3 or 4 could
+return one of these inodes through hfs_iget() and trigger
+VFS_BUG_ON_INODE() in may_open(). Now, B-tree inodes are initialized
+before publishing them, and catalog CNIDs and record types are
+validated before the inode cache lookup. Also, hfs_iget() returns
+ERR_PTR() so that the callers can distinguish corruption (-EIO) from
+allocation failure (-ENOMEM).
 
-	int fd = open("/dev/dri/renderD128", O_RDWR);
-	struct drm_xe_vm_create vc = {};
-	ioctl(fd, DRM_IOCTL_XE_VM_CREATE, &vc);
+Deepanshu Kartikey has fixed the HFS+ issue of the hidden directory
+that was not created on remount read-write if the volume was
+mounted read-only. Also, the transition read-write -> read-only now
+marks the volume header as cleanly unmounted.
 
-	struct drm_xe_gem_create gc = {
-		.size = 0x10000,
-		.placement = 1 << 0,		/* system memory */
-		.cpu_caching = DRM_XE_GEM_CPU_CACHING_WC,
-	};
-	ioctl(fd, DRM_IOCTL_XE_GEM_CREATE, &gc);
+Lei Qiu has fixed the validation of uid and gid mount options in
+HFS/HFS+. After conversion to the new mount API, invalid ID
+4294967295 was accepted and IDs supplied through fsconfig() in a
+non-initial user namespace were not translated.
 
-	struct drm_xe_vm_bind b = {
-		.vm_id = vc.vm_id, .num_binds = 1,
-		.bind = { .obj = gc.handle, .range = 0x10000,
-			  .addr = 0x1a0000, .op = DRM_XE_VM_BIND_OP_MAP },
-	};
-	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+Hengyu Liang has fixed the HFS issue of extending a file by setattr:
+ftruncate() could return zero while the file remained not extended.
+Now, EFBIG or ENOSPC is reported. Also, the HFS+ listxattr() now
+preserves osx.com.apple.FinderInfo in the list of extended
+attributes. Maurycy Pawlowski-Wieronski has fixed the HFS+
+listxattr() that dropped the last character of every osx. name.
 
-	/* Shrink the idle BO: XE_PL_TT -> XE_PL_SYSTEM, sg table unmapped */
-	sleep(1);
-	int dc = open("/proc/sys/vm/drop_caches", O_WRONLY);
-	write(dc, "2", 1);
+Viacheslav Dubeyko has fixed several issues:
+- The mount of crafted images could loop forever (and mount(2)
+  could not be killed) if an HFS wrapper or an Apple partition map
+  had zero start value.
+- syzbot reported a lockdep "possible recursive locking" warning on
+  extents_lock in HFS+. It was fixed by rejecting special files larger
+  than their allocation at mount time.
+- s_maxbytes is set from the volume capacity, so the VFS returns
+  EFBIG instead of the long zero-filling that ends with ENOSPC.
+- Preallocated blocks are released on truncate, because the deleted
+  file could leave its blocks marked as used in the bitmap.
+- inode_lock is not taken in fsync anymore.
+- HFS+ takes the bitmap page lock for allocate/free operations.
+- The hidden directory name in HFS+ is independent from the nls of
+  the mount (with nls=3Dcp437, the hidden directory was created with
+  garbled name).
+- HFS+ holds vh_mutex while deleting an unlinked file on last close,
+  because the race corrupted the volume file count.
+- cgroup writeback support has been enabled for HFS/HFS+
+  (xfstests generic/563).
+- The fixes of HFS+ b-tree logic have been ported to HFS (logic of
+  alloc/free b-tree node, orphaned b-tree node in hfs_bnode_split()
+  (xfstests generic/013), and race conditions on tree_lock).
 
-	__u32 retained = 0;
-	struct drm_xe_madvise ma = {
-		.vm_id = vc.vm_id, .start = 0x1a0000, .range = 0x10000,
-		.type = DRM_XE_VMA_ATTR_PURGEABLE_STATE,
-		.purge_state_val.val = DRM_XE_VMA_PURGEABLE_STATE_DONTNEED,
-		.purge_state_val.retained_ptr = (uintptr_t)&retained,
-	};
-	ioctl(fd, DRM_IOCTL_XE_MADVISE, &ma);
+The following changes since commit
+6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-	/* Unbind the middle: the prev/next remnants get bound */
-	b.bind = (struct drm_xe_vm_bind_op){ .range = 0x4000,
-		.addr = 0x1a4000, .op = DRM_XE_VM_BIND_OP_UNMAP };
-	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
- drivers/gpu/drm/xe/xe_pt.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+are available in the Git repository at:
 
-diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-index aeeac0f1ab83e..fc1b36f49f55c 100644
---- a/drivers/gpu/drm/xe/xe_pt.c
-+++ b/drivers/gpu/drm/xe/xe_pt.c
-@@ -857,8 +857,21 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
- 
- 	xe_walk.target_leaf_level = xe_pt_target_leaf_level_from_bo(xe, vma);
- 	xe_walk.needs_64K = (vm->flags & XE_VM_FLAG_64K);
-+
-+	/*
-+	 * Binding a VMA that isn't WILLNEED, such as a remap remnant of a
-+	 * DONTNEED VMA, doesn't validate the BO. If the shrinker or an
-+	 * eviction moved the BO to system memory, it has no pages to map:
-+	 * clear the PTEs.
-+	 */
-+	if (bo && !is_purged &&
-+	    vma->attr.purgeable_state != XE_MADV_PURGEABLE_WILLNEED &&
-+	    xe_bo_is_mem_type(bo, XE_PL_SYSTEM))
-+		clear_pt = true;
-+
- 	if (clear_pt) {
- 		xe_assert(xe, !range);
-+		xe_walk.clear_pt = true;
- 		curs.size = xe_vma_size(vma);
- 		goto walk_pt;
- 	}
+  git://git.kernel.org/pub/scm/linux/kernel/git/vdubeyko/hfs.git
+tags/hfs-v7.5-tag1
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-2.43.0
+for you to fetch changes up to
+2c73838e66db9c6fd50f85cda6d1b1fc26b7ae83:
 
+  hfsplus: return the error of inserting a new extent record (2026-12-
+16 13:00:03 -0800)
+
+----------------------------------------------------------------
+hfs/hfsplus updates for v7.5
+
+- hfsplus: return the error of inserting a new extent record
+- hfsplus: validate attribute key name length on every read path
+- hfsplus: check the parent lookup after a node split
+- hfs: stop when hfs_bnode_read_key() finds an invalid key
+- hfs/hfsplus: name the node descriptor size and the first record
+offset
+- hfs: pass the key buffer size to hfs_bnode_read_key()
+- hfsplus: pass the key buffer size to hfs_bnode_read_key()
+- hfs: keep a corrupted volume read-only on remount
+- hfsplus: keep a corrupted volume read-only on remount
+- hfsplus: enable cgroup writeback support
+- hfs: enable cgroup writeback support
+- hfsplus: hold vh_mutex while deleting an unlinked file on last close
+- hfs: clamp catalog key name lengths during comparison
+- hfs: add KUnit tests for 512-byte b-tree node operations
+- hfs: reject b-tree node sizes other than 512 bytes
+- hfs: stop at the first matching entry of the old partition map
+- hfs: validate the partition map entry before following it
+- hfs: look for the MDB in the order of the on-disk layout
+- hfsplus: validate the partition map entry before following it
+- hfsplus: validate the HFS wrapper before following it
+- hfsplus: look for the volume header in the order of the on-disk
+layout
+- hfs: add KUnit tests for date/time conversion
+- hfs: store timestamps after February 2040 in spare catalog fields
+- hfs: fix timestamp wrapped issue
+- hfsplus: add KUnit tests for date/time conversion
+- hfsplus: store timestamps after February 2040 in xattrs
+- hfsplus: fix timestamp wrapped issue
+- hfsplus: name the constants of the allocation bitmap check
+- hfsplus: reject an allocation bitmap that does not cover the volume
+- hfsplus: give the special files their own extents_lock lockdep class
+- hfsplus: map the allocation file without the extents B-tree
+- hfsplus: reject special files larger than their allocation at mount
+- hfs/hfsplus: validate uid and gid mount options
+- hfs: don't take inode_lock in hfs_file_fsync()
+- hfsplus: don't take inode_lock in hfsplus_file_fsync()
+- hfs: release preallocated blocks in hfs_file_truncate()
+- hfsplus: release preallocated blocks in hfsplus_file_truncate()
+- hfsplus: take the bitmap page lock for allocate/free
+- hfs/hfsplus: exchange hardcoded number of extents on named constants
+- hfs: set s_maxbytes from the volume capacity
+- hfsplus: set s_maxbytes from the volume capacity
+- hfsplus: add KUnit check for hidden directory name
+- hfsplus: make hidden directory name independent from mount's nls
+- hfsplus: create hidden directory on remount read-write
+- hfs: fix potential race conditions in b-tree functionality
+- hfs: fix orphaned b-tree node in hfs_bnode_split()
+- hfs: fix logic of alloc/free b-tree node
+- hfsplus: fix truncated xattr names in listxattr()
+- hfsplus: preserve FinderInfo when listing extended attributes
+- hfs: report errors when extending files with setattr
+- hfs: return ERR_PTR() from hfs_iget()
+- hfs: initialize B-tree inodes and validate catalog CNIDs
+- hfs: fix B-tree node leak on hfs_btree_open() error path
+- hfsplus: fix B-tree node leak on hfs_btree_open() error path
+
+----------------------------------------------------------------
+Deepanshu Kartikey (1):
+      hfsplus: create hidden directory on remount read-write
+
+Hengyu Liang (2):
+      hfs: report errors when extending files with setattr
+      hfsplus: preserve FinderInfo when listing extended attributes
+
+Kyuwon Cho (4):
+      hfs: clamp catalog key name lengths during comparison
+      hfsplus: check the parent lookup after a node split
+      hfsplus: validate attribute key name length on every read path
+      hfsplus: return the error of inserting a new extent record
+
+Lei Qiu (1):
+      hfs/hfsplus: validate uid and gid mount options
+
+Mahmut Emin Kurhan (2):
+      hfsplus: fix B-tree node leak on hfs_btree_open() error path
+      hfs: fix B-tree node leak on hfs_btree_open() error path
+
+Mar Dominguez (2):
+      hfs: reject b-tree node sizes other than 512 bytes
+      hfs: add KUnit tests for 512-byte b-tree node operations
+
+Maurycy Pawlowski-Wieronski (1):
+      hfsplus: fix truncated xattr names in listxattr()
+
+Ozgun Kultekin (3):
+      hfsplus: pass the key buffer size to hfs_bnode_read_key()
+      hfs: pass the key buffer size to hfs_bnode_read_key()
+      hfs/hfsplus: name the node descriptor size and the first record
+offset
+
+Song jeonghak (2):
+      hfsplus: keep a corrupted volume read-only on remount
+      hfs: keep a corrupted volume read-only on remount
+
+Viacheslav Dubeyko (34):
+      hfs: fix logic of alloc/free b-tree node
+      hfs: fix orphaned b-tree node in hfs_bnode_split()
+      hfs: fix potential race conditions in b-tree functionality
+      hfsplus: make hidden directory name independent from mount's nls
+      hfsplus: add KUnit check for hidden directory name
+      hfsplus: set s_maxbytes from the volume capacity
+      hfs: set s_maxbytes from the volume capacity
+      hfs/hfsplus: exchange hardcoded number of extents on named
+constants
+      hfsplus: take the bitmap page lock for allocate/free
+      hfsplus: release preallocated blocks in hfsplus_file_truncate()
+      hfs: release preallocated blocks in hfs_file_truncate()
+      hfsplus: don't take inode_lock in hfsplus_file_fsync()
+      hfs: don't take inode_lock in hfs_file_fsync()
+      hfsplus: reject special files larger than their allocation at
+mount
+      hfsplus: map the allocation file without the extents B-tree
+      hfsplus: give the special files their own extents_lock lockdep
+class
+      hfsplus: reject an allocation bitmap that does not cover the
+volume
+      hfsplus: name the constants of the allocation bitmap check
+      hfsplus: fix timestamp wrapped issue
+      hfsplus: store timestamps after February 2040 in xattrs
+      hfsplus: add KUnit tests for date/time conversion
+      hfs: fix timestamp wrapped issue
+      hfs: store timestamps after February 2040 in spare catalog fields
+      hfs: add KUnit tests for date/time conversion
+      hfsplus: look for the volume header in the order of the on-disk
+layout
+      hfsplus: validate the HFS wrapper before following it
+      hfsplus: validate the partition map entry before following it
+      hfs: look for the MDB in the order of the on-disk layout
+      hfs: validate the partition map entry before following it
+      hfs: stop at the first matching entry of the old partition map
+      hfsplus: hold vh_mutex while deleting an unlinked file on last
+close
+      hfs: enable cgroup writeback support
+      hfsplus: enable cgroup writeback support
+      hfs: stop when hfs_bnode_read_key() finds an invalid key
+
+yangguikun (2):
+      hfs: initialize B-tree inodes and validate catalog CNIDs
+      hfs: return ERR_PTR() from hfs_iget()
+
+ fs/hfs/Makefile                                    |   2 +-
+ fs/hfs/bfind.c                                     |  11 +-
+ fs/hfs/bnode.c                                     |  31 +-
+ fs/hfs/brec.c                                      |  98 +++--
+ fs/hfs/btree.c                                     | 103 +++---
+ fs/hfs/btree.h                                     |   4 +-
+ fs/hfs/catalog.c                                   |  21 +-
+ fs/hfs/dir.c                                       |   2 -
+ fs/hfs/extent.c                                    |  13 +-
+ fs/hfs/hfs_bnode_test.c                            | 343
+++++++++++++++++++
+ fs/hfs/hfs_fs.h                                    |  88 ++++-
+ fs/hfs/hfs_time_test.c                             | 400
++++++++++++++++++++++
+ fs/hfs/inode.c                                     | 203 +++++++++--
+ fs/hfs/mdb.c                                       |  32 +-
+ fs/hfs/part_tbl.c                                  |  54 ++-
+ fs/hfs/super.c                                     |  29 +-
+ fs/hfsplus/Makefile                                |   2 +-
+ fs/hfsplus/attributes.c                            |  85 ++++-
+ fs/hfsplus/bfind.c                                 |   6 +-
+ fs/hfsplus/bitmap.c                                |  22 +-
+ fs/hfsplus/bnode.c                                 |  31 +-
+ fs/hfsplus/brec.c                                  | 232 +++++++++---
+ fs/hfsplus/btree.c                                 |  52 +--
+ fs/hfsplus/catalog.c                               | 191 ++++++++--
+ fs/hfsplus/dir.c                                   |  50 ++-
+ fs/hfsplus/extents.c                               | 158 +++++++-
+ fs/hfsplus/hfsplus_fs.h                            | 107 +++++-
+ fs/hfsplus/hfsplus_time_test.c                     | 354
+++++++++++++++++++
+ .../{unicode_test.c =3D> hfsplus_unicode_test.c}     |  55 +++
+ fs/hfsplus/inode.c                                 | 325
++++++++++++++++--
+ fs/hfsplus/options.c                               |   4 +-
+ fs/hfsplus/part_tbl.c                              |  48 ++-
+ fs/hfsplus/super.c                                 | 398
++++++++++++++++-----
+ fs/hfsplus/wrapper.c                               | 172 +++++++--
+ fs/hfsplus/xattr.c                                 | 222 ++++++++++--
+ fs/hfsplus/xattr.h                                 |  32 +-
+ include/linux/hfs_common.h                         |  53 ++-
+ 37 files changed, 3466 insertions(+), 567 deletions(-)
+ create mode 100644 fs/hfs/hfs_bnode_test.c
+ create mode 100644 fs/hfs/hfs_time_test.c
+ create mode 100644 fs/hfsplus/hfsplus_time_test.c
+ rename fs/hfsplus/{unicode_test.c =3D> hfsplus_unicode_test.c} (96%)
