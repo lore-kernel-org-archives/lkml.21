@@ -1,59 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523846;
-	b=rZkGzf4I5oyZhi68rCQXdj4It1j/EFutq3CU3RJv5d9S/exIDA3yWZfXCui1pWge5itQ
-	 YhYaQ/uyJqMi6Qwd/qyRick05Mo3V8gS0omUQqkIwTT5zHExN3m96cxjDmvEo3eLfzkkQ
-	 27fFebMTckLqiG8C20pKCRrME8M2TGQ/znSBLzHjjjcllDtMyjLtT2qFxzYihlwUj79cu
-	 XWy5BTrmCXVMD0jGjp80FKC/mAhNJCELBS1lO6JDcv65wF3S/i1vWruL/Mm+ledAPbPus
-	 3NG8uN1jKUAu5RbhyMl3N2TLwJRzmTYxYpUvL1GYIwg8sJ3JtLmSmYY3ZcSaVfA3Ahg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523846;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=i0pbfeWB4CO/T14Rt8MDYR3icEq72FydQZaeyGppMRg=;
-	b=Qv8og7IkC7FVFZACeGcBuX7EXEH21XMRw6hRABKDhFbSPWYy5300agyadjFwcERHVIbB
-	 GRHrwK+3/ht9UyysSZZ6q0RGCyvFAZwbz26aaQ+DxSV0NBsi/H2JkHwpeeAqKhYU5H5Z/
-	 A/QlEFHlSfzbUoxmswFoNrybI7xuS5STLJzrforaLxUm3vED25ZlSHiq5TO3YAQ9ZOCQv
-	 ISZuxU4Huaztyv8/norV6qBFEDdYVF53WalKBWde6EFmAy4QarA4JhCPu3GrUTjYC1/oi
-	 3mYyoyMrTCPVqY/jsTd3Uw9ZJibMEk9t58iOizhotUHRwCZQKbdvJZc3j4p9leIADKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0BDFJom;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797523851;
+	b=kxLl96MVZyFr8ajEB6VYnLoFJRe/e36Y7KXrcNRp4nasIQV9WMLXG6AsgvG01uQKKP66
+	 W7PUkvq28dBp0QVaGCNsCge3qTGEuo7jp0bcAachbVSw4pL99sN7/UWv72+W9flCJQhux
+	 D744RQZ77s9m5MKML6w1oTXhnfW8Hdi8vYgHIGCknXrEq9wMVXgHDprUxNgarG2lcujDd
+	 5MnaIA5xKFfYqFL7tXQl3Uwo6jXaQqtE3QYnMM3s2uKW8zHoRlTZLFxDzCj6763r5YOfL
+	 gSNFFLpOz2ghr0/7Db4xv1YKkAIlFVd5UPgpJH1MPvQSn/TCejyxSCq+y8Ewj3jzu9w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523851;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=j+Ngknkw4B1o9ADm9hDp6h9/wE33CnVZP5gMkcLlcIo=;
+	b=dT2DB3fRdT+ASgIWZPC8Sg6GbPIAINvc3IgzsbP9tZPJvpfwrEG/AbsDonUArddRfOa0
+	 imaod+ap9MwpqieDCeTyROKOjCNSzos9di++SchYDnScQfPQRmY+Vwz8CtdjuoEzMAds8
+	 gHT9/F9hIUVjHRr0BWAV84LPpsfI5MtdtmQDRD8ismiuMXVrKBqG6k288LJhg8Dh/D163
+	 6Tq8Ak3RG/vU7txw3YdPWPiiRebl5FXYxXJzkt1VwM3JiQ7MWh0Jm+68TNPxIKOqai+1I
+	 RyM4VEfoaipjT1nY8f2uXubr6oi8nLgf3rl1MoPfX+anYh6P91jX1sjkUTCzrdI3QaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JaBg+l2I;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.6
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013006.outbound.protection.outlook.com [52.101.83.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF98606A33F;
-	Thu, 17 Dec 2026 16:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA519606C27E
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:10:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA519606C27E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0BDFJom
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 010011F031CE;
-	Thu, 17 Dec 2026 16:04:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523464;
-	bh=i0pbfeWB4CO/T14Rt8MDYR3icEq72FydQZaeyGppMRg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i0BDFJomwvXfJPBuoLR6Jogno92RNf756u2HTR+d3MALhHLKq3nzJoFBJ+VskA6w7
-	 37u5xpMmyXwgYZExcwiDmUyNgNEhikAbR+x7e/zQ//04X+bc5k3L09kGouGlvK24vP
-	 MFdpE//rAMWS/OdMScDPYBt+QL4iTmDdHydfmmiFKX+4ewuH7Y9i5K6LXmTFPMxp3h
-	 /6YC07q9IsjOj+5nRbtjmLONeGIyCHix2FwRxo2HDlZnH7ZEeCEKaBT/pT8A/rbMho
-	 7yrKTOzV3E/PmHlhP1/nzLkdfALkAa0gCnbve6cGXzdJcf5VhXggajOjXbbADNVqwl
-	 h37wlBNcZRH2w==
-Subject: Re: [PATCH net v2 3/3] selftests: net: add VLAN over macsec MTU test
-From: netdev-bot+sashiko@kernel.org
-To: xiaolinkui@126.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
- netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
-Date: Thu, 17 Dec 2026 16:04:23 +0000
-Message-ID: <179752346354.3147.17765526596889702774@kernel.org>
-In-Reply-To: <20261214100406.2291385-4-xiaolinkui@126.com>
-References: <20261214100406.2291385-4-xiaolinkui@126.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JaBg+l2I
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wPeTuBNiuqEeCGLMS4PaaP+T3k0fNT+Ys34zem1kP3vO4WoDZXOXd0ZkvHCx2rYXwuJzv0C9vATMiAaZr4cRPDiNfKfBmOgublBKrkQ0tB0fFG0FHOhdWzb5/ssqMDm3zDcz/NsKE8glq8sSB9qlhiLbLJH1Y5JUxpXYqmvEOkhUt3FVKYCcDKnKXsqn5KW+6blLBRLcUs6SWOHXm3cHvXVhl37lI5hMm5Juxscm5FuYaDRlc3qDoHG4gFEnKg3xWyB06N8WURMW4+6XGKF7J6wOb0Kk6f819zVSJCKLK0zK5CuFTO5vJXIlGWMJUuSwTWryvbKwPd92fXtlvil0WQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=j+Ngknkw4B1o9ADm9hDp6h9/wE33CnVZP5gMkcLlcIo=;
+ b=gHUPS1vH5qwZNK49AHpWA6hTYwhCYtmxo2Suo7QR7IOuKU1rWEE9JQP4euL49VnMZM5tVebhSjVVmgm5ePZPWEUfTvUFAmIYX9zU1OCGOrncya70HcDr+LZqpQxCbHqCRaJdQcfDPCdBeqkMDWZsCI0OpsnOY3syxZeSpsVES1h+Wh+Gf68nA59MefRkGucLDZXOEdmM2z22APClVTp86xB/EkJ6naO0VZSjahUxqf3yakl7iz/Qra2MbrNqWdN+p87JpH/+ptRnmPi27dKf3Tthvu3rVcsLO2NwTvUBehSnMvYkxEmrVVRRGGJK2CdQ8oGJmA0qVDS9eQspEpl89A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=j+Ngknkw4B1o9ADm9hDp6h9/wE33CnVZP5gMkcLlcIo=;
+ b=JaBg+l2IuNakeryLNZEmN1mLXy/X6LeE8X9Dr9FwkS+fLvaL2+Aj559DaN0edhs4oLiYQlh5fCK/1IoPmzzPNp8kZNEhUrGjB7sIq3T/xva4WACDojrkLkrTsiVaghHkT+fv7toGaA79JdQAgvCxsWdZ7/SOcAkHNyRSDOEXw349Gql/T7ENwloBQZ70/OwY4cWhPW3pe0jUjM7Zb+Mx5OX8UrwIODqEzLTgUUT2gFhfGNTej3j8kcHQwNHwejkHGAPmW3dimE5RMfjWQPwvRNcRo7AVf0K7Nf+DnFoKYfz9sIo4DwoZud+lKY6vfIuM0q/wo1psciO7rO5+v86J8g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DB9PR04MB8252.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 16:10:47 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
+ 16:10:47 +0000
+Date: Thu, 17 Dec 2026 11:10:39 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Shubham Patil <shubhamsanjay.patil@amd.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, linux-i3c@lists.infradead.org,
+	linux-kernel@vger.kernel.org, michal.simek@amd.com, git@amd.com
+Subject: Re: [PATCH v6 2/2] i3c: master: amd: Add hot-join support
+Message-ID: <ayQJf4PrgqAfysQT@lizhi-Precision-Tower-5810>
+References: <20261217114818.3323126-1-shubhamsanjay.patil@amd.com>
+ <20261217114818.3323126-3-shubhamsanjay.patil@amd.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217114818.3323126-3-shubhamsanjay.patil@amd.com>
+X-ClientProxiedBy: PH7P223CA0023.NAMP223.PROD.OUTLOOK.COM
+ (2603:10b6:510:338::21) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,161 +95,224 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DB9PR04MB8252:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: bdd0b4f0-eeb6-4b0e-824e-26c2a6de482a
+request-id: df4db036-bcec-4a48-6c3d-08df5c584f81
+X-MS-Office365-Filtering-Correlation-Id: df4db036-bcec-4a48-6c3d-08df5c584f81
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|19092799006|366016|23010399003|5023799004|11063799006|4143699003|56012099006|261009223027099003|6133799003|3023799007|261009221227099003|18002099003|22082099003|261022105027099003|261022075727099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	tzNWNyftr57Pm69o/bHvlSB5LL4IBikCK4WQy1CT35Tyd2d4GRrmrieoO2vMp4i1QTY20vdeAXNIcND1z27IrAW+eIzx8SYLA3fKdpQQBMgtuOcKjMSUgP51JqcxngXjp/1x2MQTzm4GUHozJZsHkytj1Edz4nOEwcLv376EgKlK7MS/R1T5/b7Lhx+UxJTLA0/pxS8I5p8Lyi1SHQgLafl614iIUR13XhXXqeDeQcO9/YPv5+m3DO+JNW6NSzhf6lXlPiOWSe9ONX7id0FayHHDbJu3SDKeQe4vaurFCwT4qxLte8UM0WEG6tT39Jt9DwXl+fm3RErodbRyfoJsXi9yXIEHlx5q4cAuIbvKg+/bf7GJ6P82OEChRBSWHYp6Qf7m/W/m7teVk8SkLhPoerbwQaZ55KNbxX5SC/G9zZkxz5JY/XibyBHr3gTx6O4M5z16+tO+V9Q5OKnrMyfai1awGE26HFvgTdg7AWEjQ0vEcBdHUGovHKzj29KjAmbH9WNimPQwXywcNOYNuWwQlwJ60LsIp0kqkkmW+9dWHKqmEcO+se4GRWtaFaqGZHt63VwO92g+/0b9I1aUdjgXr/cPSQZU9kHExGHvNA2MpjD2hlgt8PNIXJNtTVPPlwqA2jQsjnnsVJvtKa6yN1yT41FnJWImh7AwqEIKtNyJY6o=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(19092799006)(366016)(23010399003)(5023799004)(11063799006)(4143699003)(56012099006)(261009223027099003)(6133799003)(3023799007)(261009221227099003)(18002099003)(22082099003)(261022105027099003)(261022075727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?mpFlTOnmypI+M7tNIleriYpyZn3h1aojwnsx5pjTpce8dSRRH+BOgNLrpamg?=
+ =?us-ascii?Q?CHkJL2GZ9NRfpPHr3UMdp6MMrs7fRDARZGSzjP0KQ+3kREVM7bO7ilWCVZSt?=
+ =?us-ascii?Q?8Gd5YijD/u2+Ot/RVG5N1pF9QfRwu6PGKvXboQzfqWhglqDbBU5trfJwG/X3?=
+ =?us-ascii?Q?S3OR3flKtmP4SO/kUDy+dIGGtAZ7MnD7rTyYXdzMYsoO58kqfyCubcuxqbYw?=
+ =?us-ascii?Q?OmZpHkyyR3EQourOvXBn+s5jFGmBG0eNaoopRnP2srAaOh8Lzag745UTXYJ3?=
+ =?us-ascii?Q?KtcQSthO/sgOXtcoCOmkxBwChI4sWjQrO2IKZ8Ab8jn0fuEfgxCixK2SiGBC?=
+ =?us-ascii?Q?dqy5F++FA0fvStKl2j92ncBNfR4yYRPPmGtaTZLDmOGgjdSdIyl6Jo4hVFk7?=
+ =?us-ascii?Q?OXGxx9jOx/lN2rY2XM0Vz21DbreJPCnsOPFHmOZpHxEOKJp6LHo+jircrID4?=
+ =?us-ascii?Q?tuAfyvFUAVyNc/Msg6dcjLfQghHECbqBvrJmtruS9KgPtT+DHgcZHWKMpKKj?=
+ =?us-ascii?Q?yStPiEwzSuShO2fnCuSC30V9jAUydj/aq1kGuWIg5rWeIktDe8Bir36H8osn?=
+ =?us-ascii?Q?LGs0QiCKnyCsD7E4cR+NGCY5aqM/31s/+v7DEFtqF/+2vfj+KWuZrKnTtP3M?=
+ =?us-ascii?Q?JgRQAxcEHgPoWKDbSaTI4J61wvE24ktYbJqkD/WIeLO5ALaPXKsNspHGX7jq?=
+ =?us-ascii?Q?foHN6JXhQjXkXijlX7UZjAl9Wvi/ocCA9GIW9D2PN8pDKbSHesbJ7imNr2El?=
+ =?us-ascii?Q?PtjByNDP++wDRBdUJwh8bSCHfiDToZXeJDNltws5eonFvajA7Hl2OhCY4nWA?=
+ =?us-ascii?Q?q1RXh5IeipKUGVxAhte/+kR+CW5H1yvs3aBbBLBlePY+Mhk+VRP0fHURx850?=
+ =?us-ascii?Q?VF4TCBmoVrL2GQ8iDgq2cc0Zz2JeDUVufyNBPoXbGnEibq7EotbfV39WdAn5?=
+ =?us-ascii?Q?KyEvk3B8EBputnxelN+YOaxWV9Wya6eooazKm86IAXlpADUQduNDsC+N8DpS?=
+ =?us-ascii?Q?o0W2jMV9OpqHw1hox5F5LKrWxITs703ylHSI2dpP4pHrwjX+RVYcEgg6jizR?=
+ =?us-ascii?Q?yMDxFI8TM153/ypvoTerDFwUEXt7WMhWvo3Z+EOLt5c2Cj5tv+FnpgV+6Pul?=
+ =?us-ascii?Q?gpvpbF1ThhdNh1evYnuY488YWO2JbPB6gVqvpeFAdPvsZ25WftZyyMGhGX4z?=
+ =?us-ascii?Q?pviAtrHQmAgVn4NKa2oIX7NoXD/bDClDeQbZzMJmwRq99ldBqAvRhFnvWgXo?=
+ =?us-ascii?Q?u6kQ87qquEOkw42WCipbKj4pcqQRJmIZ7ClUtOLGvDUm7vodU+0HmvnJdd7Q?=
+ =?us-ascii?Q?/5P9apMHKKg0Nw50QCl4Vc2Ob+48Ghrub3VCVHWI4HgWeqYDA9KGMeyjo+GI?=
+ =?us-ascii?Q?KfOqjEOxnlxSOuDDhIRBv3X5d3kGCem1V1rLQIY1FU0dNyRKcgBCUnKcJFS7?=
+ =?us-ascii?Q?28jxi1muCAebGjC3OhthhZA2fGHyHGoiZ7q01AgvbWyuMLSodiad2UIn2YX4?=
+ =?us-ascii?Q?32B0EN97uYZzAeQhY41slA6EmngSCeNl5UYckEtUqM0Nu9/dv0FACbJL0i2B?=
+ =?us-ascii?Q?9kkFwsOOY1dBFZauGYSEtQXG8ndZ6tO5L9Y5yoE74oyaXWH63q7zp1CVhDzf?=
+ =?us-ascii?Q?RGaTMpBQ7JLtk33rpdEuxIqf4bZYr3/N6x+nwgUkjLKdhrKxyOEhB3TNtgi+?=
+ =?us-ascii?Q?plZ4bnsWt7e4YGRMRvVqnUrD2RJwO89s2W/wWXhmMdlXfqF2zFZKZmsUl3ZU?=
+ =?us-ascii?Q?qgBhW4m0afMerf+joNz9mi46ofIqmy9cHh0YQELNk2MiEvB5kazo?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: df4db036-bcec-4a48-6c3d-08df5c584f81
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 16:10:47.1608
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: o1mV47fBB0Dh5j2pLQ09wdKfmkxh315ExrRGOyZhpqveM7CO3vCuXTm6W0mK3VIcqwFYxbdAy3IKXj9hZdVb9U13TlN3SZQt49E4MckHzsx/SWCNB97JqNDcthIJgkdy
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8252
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
-
-Low priority / nit picks for your consideration:
-
-- [Low] The commit message says mtu_shrink_below_vlan_hlen "Fails without
-  the propagation fix".
-- [Low] mtu_shrink_below_vlan_hlen locks in an inconsistent kernel
-  behaviour.
-- [Low] The VLAN_WORK_MTU comment in net/8021q/vlan.h, "clamp mtu to
-  vlan_max_mtu(real_dev)", describes an unconditional clamp.
-
---
-
-selftests: net: add VLAN over macsec MTU test
-
-This adds a selftest with four cases for the VLAN MTU limit and its
-propagation when a VLAN sits on top of a macsec device. A fourth case
-checks that a VLAN over a non-macsec lower device is still clamped to
-MTU 0. The deferred clamp work is synchronized with busywait instead
-of a fixed sleep.
-
->  - mtu_shrink_below_vlan_hlen: when the macsec MTU drops below
->    VLAN_HLEN there is no meaningful clamp target and the VLAN MTU must
->    be left alone. Fails without the propagation fix.
-
-[Severity: Low]
-Is the attribution to the propagation fix correct? This case seems to
-follow the saturation fix ("vlan: saturate VLAN_HLEN subtraction in
-the MTU limit"), not "vlan: fix MTU propagation over macsec".
-
-Suppose only the saturation patch is applied. The old
-vlan_device_event() check still schedules VLAN_WORK_MTU because
-1464 > 2. The old vlan_dev_work() then calls netif_set_mtu(vlan10, 2).
-
-dev_validate_mtu() accepts 2 because the VLAN min_mtu is 0. But
-vlan_dev_change_mtu() returns -ERANGE because vlan_max_mtu(macsec0)
-is 0.
-
-So vlan10 keeps 1464, and ((vlan_mtu == before)) passes even though
-the whole propagation patch is missing.
-
-The case only fails when the saturation fix is missing. In that state
-the unsigned max_mtu -= VLAN_HLEN wraps to 0xfffffffe, 2 is accepted,
-and vlan10 drops to 2. The comment in mtu_shrink_below_vlan_hlen()
-already says this:
-
-    # clamp target, so the VLAN MTU must be left alone. Without the fix
-    # the limit subtraction underflows and the VLAN MTU is clamped to
-
-The case does catch removing only the zero-skip from vlan_dev_work():
-
-    (max_mtu || !netif_reduces_vlan_mtu(real_dev))
-
-Without it, vlan10 would be clamped to 0.
-
-Could the per-case description say which fix each case actually
-validates?
-
-There is a smaller inaccuracy in the same part of the commit message:
-
-  "The other cases busywait on their positive target value."
-
-mtu_shrink_to_zero() busywaits for vlan30 to reach 0, so this is not
-quite accurate either.
-
-> diff --git a/tools/testing/selftests/net/vlan_macsec_mtu.sh b/tools/testing/selftests/net/vlan_macsec_mtu.sh
-> new file mode 100755
-> index 0000000000000..37cd685a69b85
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/vlan_macsec_mtu.sh
-> @@ -0,0 +1,199 @@
-
-[ ... ]
-
-> +mtu_shrink_below_vlan_hlen()
+On Thu, Dec 17, 2026 at 05:18:18PM +0530, Shubham Patil wrote:
+> Add hot-join support for the AMD AXI I3C master controller.
+> By default, the hot-join acknowledgment is disabled. Users can use the
+> sysfs entry to enable it. A hot-join event is handed to the i3c core
+> with i3c_master_queue_hotjoin(), which runs DAA from the core workqueue
+> so the new device is enumerated.
+>
+> Register Hot-Join callbacks only when a controller interrupt is
+> available and the Hot-Join ACK-enable bit reads back as set.
+> Runtime enable/disable stays on the controller ops / sysfs.
+>
+> Signed-off-by: Shubham Patil <shubhamsanjay.patil@amd.com>
+> ---
+> Changes in V6:
+> - Unmask the Hot-Join interrupt before enabling Hot-Join ACK. Disable
+>   ACK before masking the interrupt, so the controller only accepts
+>   requests while the interrupt is unmasked.
+>
+> Changes in V5:
+> - Detect Hot-Join support by writing the Hot-Join ACK-enable bit and
+>   reading it back. Register Hot-Join callbacks only when an IRQ is
+>   available and the bit reads back as 1.
+> - Update the commit desciption accordingly.
+>
+> Changes in V4:
+> - Probe "xlnx,hot-join-capable" again, matching the restored v2 binding.
+> - Update the commit desciption accordingly.
+>
+> Changes in V3:
+> - Probe "hot-join-capable" instead of the xlnx, property.
+> - Update the commit description accordingly.
+>
+> Changes in V2:
+> - Use the core's i3c_master_queue_hotjoin() instead of a private work
+>   item, and only queue when hj_capable is set; the core owns the work
+>   and cancels it on unregister.
+> - Update the commit description accordingly.
+> ---
+>  drivers/i3c/master/amd-i3c-master.c | 51 +++++++++++++++++++++++++----
+>  1 file changed, 44 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/i3c/master/amd-i3c-master.c b/drivers/i3c/master/amd-i3c-master.c
+> index 6ae28f9740e7..3c769a67dc8a 100644
+> --- a/drivers/i3c/master/amd-i3c-master.c
+> +++ b/drivers/i3c/master/amd-i3c-master.c
+> @@ -56,10 +56,12 @@
+>  #define XI3C_CR_EN_MASK				BIT(0)	/* Core Enable */
+>  #define XI3C_CR_RESUME_MASK			BIT(2)	/* Core Resume */
+>  #define XI3C_CR_IBI_MASK			BIT(3)	/* IBI ACK enable */
+> +#define XI3C_CR_HJ_MASK				BIT(4)	/* Hot-Join ACK enable */
+>  #define XI3C_SR_RESP_NOT_EMPTY_MASK		BIT(4)	/* Resp Fifo not empty status mask */
+>  #define XI3C_SR_IBI_STS_MASK			BIT(7)	/* IBI in progress */
+>  #define XI3C_RD_FIFO_NOT_EMPTY_MASK		BIT(15)	/* Read Fifo not empty status mask */
+>  #define XI3C_INTR_IBI_MASK			BIT(7)	/* IBI event (INTR status/enable) */
+> +#define XI3C_INTR_HJ_MASK			BIT(8)	/* Hot-Join event */
+>
+>  #define XI3C_BCR_MASK				GENMASK(23, 16)
+>  #define XI3C_DCR_MASK				GENMASK(31, 24)
+> @@ -190,10 +192,11 @@ struct xi3c_xfer {
+>   *		     been taken from the shared response FIFO. Guarded by @lock.
+>   * @xfer_resp: Response word claimed for the transfer in flight; valid while
+>   *	       @xfer_resp_valid is set. Guarded by @lock.
+> - * @irq: Controller interrupt line, used for IBI events; 0 when the controller
+> - *	 has none and runs in polling mode only.
+> + * @irq: Controller interrupt line, used for IBI/Hot-Join events; 0 when the
+> + *	 controller has none and runs in polling mode only.
+>   * @ops: Controller ops handed to the framework, assembled at probe time from
+> - *	 the base ops plus, when @irq is available, the IBI callbacks.
+> + *	 the base ops plus the supported IBI and Hot-Join callbacks when
+> + *	 @irq is available.
+>   * @ibi: In-Band Interrupt slot tracking.
+>   * @ibi.lock: Protects @ibi.slots against the IBI handler.
+>   * @ibi.slots: Per-device IBI registration, indexed by slot.
+> @@ -1268,14 +1271,15 @@ static void xi3c_master_bus_cleanup(struct i3c_master_controller *m)
+>  	struct xi3c_master *master = to_xi3c_master(m);
+>
+>  	/*
+> -	 * Disarm all interrupt sources and the IBI ACK so the controller can't
+> -	 * assert once disabled; reset the refcount that tracks them.
+> +	 * Disarm the interrupts and the IBI/Hot-Join ACKs so nothing is left
+> +	 * armed for a later bus_init(); reset the refcount that tracks them.
+>  	 */
+>  	scoped_guard(spinlock_irqsave, &master->reg_lock) {
+>  		iowrite32(0, master->membase + XI3C_INTR_FE_OFFSET);
+>  		iowrite32(0, master->membase + XI3C_INTR_RE_OFFSET);
+>  		iowrite32(ioread32(master->membase + XI3C_CR_OFFSET) &
+> -			  ~XI3C_CR_IBI_MASK, master->membase + XI3C_CR_OFFSET);
+> +			  ~(XI3C_CR_IBI_MASK | XI3C_CR_HJ_MASK),
+> +			  master->membase + XI3C_CR_OFFSET);
+>  		master->ibi.enabled_count = 0;
+>  	}
+>
+> @@ -1590,6 +1594,32 @@ static void xi3c_master_process_ibi(struct xi3c_master *master, u32 resp, u8 da)
+>  		xi3c_master_resume(master);
+>  }
+>
+> +static int xi3c_master_enable_hotjoin(struct i3c_master_controller *m)
 > +{
-> +	local overhead before vlan_mtu
+> +	struct xi3c_master *master = to_xi3c_master(m);
 > +
-> +	RET=0
-> +	create_stack
+> +	guard(spinlock_irqsave)(&master->reg_lock);
+> +	iowrite32(ioread32(master->membase + XI3C_INTR_RE_OFFSET) |
+> +		  XI3C_INTR_HJ_MASK, master->membase + XI3C_INTR_RE_OFFSET);
+> +	iowrite32(ioread32(master->membase + XI3C_CR_OFFSET) | XI3C_CR_HJ_MASK,
+> +		  master->membase + XI3C_CR_OFFSET);
 > +
-> +	# Shrink the lower device until the macsec MTU is below VLAN_HLEN:
-> +	# no room is left for the VLAN header and there is no meaningful
-> +	# clamp target, so the VLAN MTU must be left alone. Without the fix
-> +	# the limit subtraction underflows and the VLAN MTU is clamped to
-> +	# the macsec MTU instead.
+> +	return 0;
+> +}
+> +
+> +static int xi3c_master_disable_hotjoin(struct i3c_master_controller *m)
+> +{
+> +	struct xi3c_master *master = to_xi3c_master(m);
+> +
+> +	guard(spinlock_irqsave)(&master->reg_lock);
+> +	iowrite32(ioread32(master->membase + XI3C_CR_OFFSET) & ~XI3C_CR_HJ_MASK,
+> +		  master->membase + XI3C_CR_OFFSET);
+> +	iowrite32(ioread32(master->membase + XI3C_INTR_RE_OFFSET) &
+> +		  ~XI3C_INTR_HJ_MASK, master->membase + XI3C_INTR_RE_OFFSET);
+> +
+> +	return 0;
+> +}
+> +
+>  static irqreturn_t xi3c_master_irq_handler(int irq, void *dev_id)
+>  {
+>  	struct xi3c_master *master = dev_id;
+> @@ -1610,6 +1640,9 @@ static irqreturn_t xi3c_master_irq_handler(int irq, void *dev_id)
+>  			xi3c_master_handle_ibi(master);
+>  	}
+>
+> +	if (status & XI3C_INTR_HJ_MASK)
+> +		i3c_master_queue_hotjoin(&master->base);
+> +
+>  	return IRQ_HANDLED;
+>  }
+>
+> @@ -1632,6 +1665,10 @@ static void xi3c_master_init_event_ops(struct xi3c_master *master, u32 caps)
+>  		master->ops.disable_ibi = xi3c_master_disable_ibi;
+>  		master->ops.recycle_ibi_slot = xi3c_master_recycle_ibi_slot;
+>  	}
+> +	if (caps & XI3C_CR_HJ_MASK) {
+> +		master->ops.enable_hotjoin = xi3c_master_enable_hotjoin;
+> +		master->ops.disable_hotjoin = xi3c_master_disable_hotjoin;
+> +	}
+>  }
+>
+>  static int xi3c_master_probe(struct platform_device *pdev)
+> @@ -1690,7 +1727,7 @@ static int xi3c_master_probe(struct platform_device *pdev)
+>  					     "Failed to request IRQ\n");
+>
+>  		/* With the core disabled, read back which ACK bits exist. */
+> -		iowrite32(XI3C_CR_IBI_MASK,
+> +		iowrite32(XI3C_CR_HJ_MASK | XI3C_CR_IBI_MASK,
+>  			  master->membase + XI3C_CR_OFFSET);
 
-[Severity: Low]
-Should an existing VLAN really be "left alone" here? Once the macsec
-MTU is 4 or less, vlan_max_mtu() is 0. vlan_dev_change_mtu() then
-rejects any value from 1 to 1463 with -ERANGE, yet vlan10 is expected
-to keep about 1464.
+Did you set i3c_master_controller::hotjoin to true? if not, framework
+think your controller don't support hj.
 
-Setting 1464 again only works because of the new_mtu == dev->mtu early
-return in netif_set_mtu_ext().
+Frank
 
-Other cases in this test expect a different result for the same
-condition:
-
-  - mtu_limit_no_wrap() expects a new vlan20 on a macsec0 with MTU 2
-    to get MTU 0.
-  - mtu_shrink_to_zero() expects a VLAN over dummy to be clamped to 0.
-
-So 0 is treated as a valid clamp target in those cases.
-
-The behavior also jumps between macsec MTU 5 and 4. In vlan_dev_work():
-
-	if (vlandev->mtu > max_mtu &&
-	    (max_mtu || !netif_reduces_vlan_mtu(real_dev)))
-		netif_set_mtu(vlandev, max_mtu);
-
-At macsec MTU 5, max_mtu is 1 and the VLAN is clamped to 1. At macsec
-MTU 4, max_mtu is 0, the zero-skip fires, and the VLAN stays at about
-1464. The "no meaningful clamp target" reasoning applies just as much
-to 1.
-
-This case asserts the skip, so making the clamp consistent later
-(always clamping to vlan_max_mtu(), including 0) would need a test
-change.
-
-Could the commit message explain why existing and newly created VLANs
-should behave differently? Or should this case expect 0 instead?
-
-> +	before=$(mtu_get vlan10)
-> +	overhead=$((1500 - $(mtu_get macsec0)))
-> +	ip -n "$NS" link set dev lower0 mtu $((overhead + 2))
-> +	check_err $? "failed to shrink lower0"
-> +	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
-> +	check_err $? "macsec0 mtu $(mtu_get macsec0), expected 2"
-
-[ ... ]
-
-> +	vlan_mtu=$(mtu_get vlan10)
-> +	((vlan_mtu == before))
-> +	check_err $? "vlan10 mtu $vlan_mtu, expected unchanged $before"
-
-[Severity: Low]
-This assertion relies on the zero-skip in vlan_dev_work(). However,
-the VLAN_WORK_MTU comment in net/8021q/vlan.h, from "vlan: fix MTU
-propagation over macsec", describes an unconditional clamp:
-
-	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to vlan_max_mtu(real_dev) */
-
-Taken literally, that comment means vlan10 should be clamped to 0
-here, which is the result this test treats as a failure.
-
-That commit says it updates the comment "to match the new behavior".
-The enum's header comment does point to vlan_dev_work() for details.
-
-Should the VLAN_WORK_MTU comment mention that the clamp is skipped for
-netif_reduces_vlan_mtu() lower devices when vlan_max_mtu() saturates
-to 0?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214100406.2291385-1-xiaolinkui%40126.com
+>  		caps = ioread32(master->membase + XI3C_CR_OFFSET);
+>  		iowrite32(0, master->membase + XI3C_CR_OFFSET);
+> --
+> 2.34.1
+>
