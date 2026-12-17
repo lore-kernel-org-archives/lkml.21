@@ -1,102 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491925;
-	b=fCn98KxKd/HOE/03ZqRS/ImP1idql0m5/wgzHD6BUSIqsXilBoQJ0DqGaL5TA2F1Mi24
-	 ZCdTQLL6AqR1ExHIU+P+uXAeY0XeMhZnmPEUVEq3T8gWj3eB8WPs0oalUq7IzNG+4SJaW
-	 mHOHCxBNx7SpQLLEZ6O7wL/bIhyihGpcTe9IRkltI63pbTJ5CeOpGCXq//uYnmrvUxZ4l
-	 M/aoVF7HJz8NnTJmWIN/23eyoyeUjv/UzcEiIpHcsAT0tnLFYo/A1kVStxeALC6tBdmbc
-	 SnTgZKaE8WB9lQtIV/wYToQz+eEZtuaB0Ix6Dz7R2g5wfKvCJRjvz1QHgl0ZRHXLZ/w==
+	t=1797492085;
+	b=YkoFpbvEWpiktsDOD2/AALfBoqs76ZWFUqglFRB3jHjYuUG1eODJQnD4I53PdfWVo/qM
+	 IHWlGV3Dnd9BH4av3Q9PtxaikT2DOK0q2Ut+C86IBBtRPO+wCcFhmDY6Hsa9P+cgVTC/1
+	 e0oTczserMguWLYrajM2Ilek9ewUOIFO1pWftihpAuaPjrtgjEPX5bGD4cZxPFQEXObtJ
+	 UnEQHk4qsJ7F9Q4T8Pi1vlo8ENMIxy2q/+Xm1ec1yerl1c46QLa858rm/sM6Blg1/+ZjY
+	 NIVRAW7E5qJMADPVxBBSfnGbCzbH79ucqL3OXqavB9fgF1u/N4NGIRAeu9mXjaYMU+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491925;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7bKaP8623olGT9kMHTD+lZjxC+QlHP7d0NVBTPumi3A=;
-	b=5GEDIdqK2DaPK77udY2pQESgcf6rQWfhoNbxEtPfs2+vCJT/eBgPoXj82muSt4d0cfR3
-	 iwLJZyHSgz2n/06F36ViKCgiksPHpt57EuggQLEeBJFLCQUTuhHwtOjgKCocPl2BJ4G1N
-	 nZFZPFTarw1ZY2KTQ5paeeIhsaGM6LYpVttg+cin/bb3QUJPfy5eVFTPu6ItvWTpUEdXy
-	 6d4OExLga/jIDXoVZxNQWXuTHcX4iuU5beynZfywxjX8z+H6rPAKU8zSJdZANUiYOKCtU
-	 /9lQLspA7EKRxb+IXRXlJitavAVr4Uq3RBL2RW8kaMGceaNluLUVyTEj/fUbvMHCbzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492085;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BKp9mMYfIs3BE5bgAXcK8z80Xy4iDaDsYxSTWWJMkXE=;
+	b=gRk2a3YOr8X2ZfE3ZN9gMdoDBU+2ueiLe63Iu9ifK6dd5mCXllWE/ePilm20nSrWwwhd
+	 DszczCQgs59+1wujRHtsvUvFB0WjeaRLvCmRhBDBKTaqItcoYMvHZRhkPE+rWXCtBiPaa
+	 kSHgCXnuRjjN+nOs699gxV1xU/Dls7xzpsRg8dPBcKo4gW/efrqAL1A1KOx7smqyhjmJg
+	 8hcTqeWrURarqpOH7+STk5Q/i0/Jr4yRuoMIHP4LIofADTAlcboQHzJ2tw8E7y8yCdlDa
+	 4OCGE01kb99Sh/I64FyZYeaKKVsMF2A0ed8uYK/vypbIUqfFtqIueXkzssuWD5KbhTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dH6nv5gB;
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=g6FLVFuO;
+	arc=none smtp.remote-ip=115.124.28.145
+Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA5F606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:18:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA5F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC38D606A329;
+	Thu, 17 Dec 2026 07:21:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC38D606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dH6nv5gB
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-921cf98f9e4so1287536d6.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:18:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797491923; x=1798096723; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7bKaP8623olGT9kMHTD+lZjxC+QlHP7d0NVBTPumi3A=;
-        b=dH6nv5gBYN00fssmYJKhu+TevV4ZJ9MQiJhDrNFJI0Wgo8aN3c2W95OVba+t/UtVFa
-         ElCUa5lCjsx34Qa4UnYDhVlvFdVkAXd6czWiWRzqZmrQ1pJNnjBWDJmu9+wbucB4KeTq
-         a7/XJs06/e9L5O1zJzyd8BX8Zt1kVk7Wcl4/tkBH5Qan11piDDtZ5Qac61TpOCZcFmaT
-         DEAESUzbTx+hTjvBL70UmH+dZpq0mpL/Gtt/aVTsr4MjWoT6vPxKqdA+2PHQ20MmUPZh
-         +gK1C5ujj9SJil5JB5LyiV2zofmwTwyLjvKZGd/GAmfgfT7bW+j1bwXjyBhQqH2MyG8q
-         veYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797491923; x=1798096723;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7bKaP8623olGT9kMHTD+lZjxC+QlHP7d0NVBTPumi3A=;
-        b=wU2i5KhKRnqddq09ItC4mX7EEoyhXrRT7hYYdRtzG7fLcVWKEUaQ+TuF0NGItFSUwo
-         ehn9ky+qg92weZ0du3FC4lGI+tPlQ7/wkorniY319ClebiKIPWpkyFCN5riVjkmFtS62
-         UsRwb8lrX/yJ3pLd5vbAWgTlVxVSc4EIOmiXP31U1UW44qyV0Zp7Z0fTVXHcRGXJ0xMa
-         UMCUiDHAazcw4VG2dQBaB7jhlFfgV6j0IT4mo6i5sZ1umLFLJrs3p1QgUWfrSu59F/3Z
-         dxEAOXgNMZTB9u7shjJ3hESZa1buGlc7hygq950CO68A9cjYowdUxjvLsz41XhMkDVGU
-         TVpg==
-X-Forwarded-Encrypted: i=1; AL+hErFvlu6wtvTvWaUJhPGu0EdtrWEM68DNNGcg4zXiF+0+kl92LsBu9BsqEFZ383JviISIWqa7X4WUsqQAsEw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKBTckqtotnG4mFlB3Usa7j+h2U/M650y8ddDDHykUUuz4FP0z
-	Fm3KelArCOx2fHyNE4XU+p9XDC22VEQ292sSmB6PlEXfPIorZ7u1Reim9FngtUe3vgM=
-X-Gm-Gg: AZFdTZeeltFEon4L7OcjCbC7BCO59D8FXqqV6Vwwlx1HDWGfb8H53mLOl4GhkaWItH+
-	NOTg+y6r3OhAcywW0zkGT1nQgtCphgmbTffN1lsdD3H9CBmb8JA0XNf7ExIX6oG6vIc4ULE3pZm
-	348m+E4Dh/SB3ktlhB0IaexBuTd0t49e6ZcDU4Q2rR8ysXs769M7dL8Ul9vd0M33up3nVQBCHaY
-	YhAd2undDjKXV4BAlaZkZbDQ/WiwVLHmiSlsTAE57/4AWetvWMfexi44gNlVoXiaMHdpcjUvRQC
-	WJkt0SfeyBHRVzvX0qYprTgGqy7bAfoqEXtqeWP1tLtSYaBb8bQs3TAYVpI8iYtmiJZBPOZd5JC
-	YKqyWT/k1rEegSJ7irmhqhcB5ELL3ceH4GPyXSGxgVkXRBhwZ5YnzV/pQrR2tcfpapM48UU/lz2
-	5qp8JGKPDFXdnDBKfQJ9B7oD7AVRxjxjxiG+qKA7sxGJ7d9C3sLrwblZB4eU2jQIbI2gX14Uo58
-	BJ0lkNcxtFSUK2gFhjnD8JAAaTU3ENsawVejDgafxLz01Enk0VouIhQPZc6oQM2NJyFiMExdwy6
-	xwZ4Q3iE4ns2E9ITMU5dNnbp8ONLcq7Wsn7liQHkg8OHrT91Wn6pQjRdNN5CeKlXcaapS8CBppd
-	gGtWgEoE=
-X-Received: by 2002:a05:6214:434a:b0:921:1e1e:6b35 with SMTP id 6a1803df08f44-924532ceeebmr17717216d6.4.1797491923496;
-        Wed, 16 Dec 2026 23:18:43 -0800 (PST)
-Received: from [127.0.0.1] ([135.136.37.44])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm38094386d6.15.2026.12.16.23.18.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:18:43 -0800 (PST)
-From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-usb@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 0/9] drm: handle IRQ_HPD events correctly
-Date: Thu, 17 Dec 2026 12:18:32 +0500
-Message-ID: <20261217071832.28308-1-vladislav.poplavskiy2004@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=g6FLVFuO
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797492079; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=BKp9mMYfIs3BE5bgAXcK8z80Xy4iDaDsYxSTWWJMkXE=;
+	b=g6FLVFuOl2sJLluC1Eg23utPWoEF22thk7ijS8bOcqQ60fjbADya7XMywlXj9hlME44jNruHJzXZFy3JxwOKLfxWYLyF1m9TW/a1xffEMv8Vg50/ZMb6H2tbNkMYWoA2Qtk+96SiMaLvhZZ3TNm1y1Idk0jlfC5DzAMDV4vkJmk=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2843753|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00300176-0.000508656-0.99649;FP=10156884056515110854|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kPyUr8X_1797492078;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kPyUr8X_1797492078 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 15:21:19 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: slicoss: reject transmit completions that name an invalid buffer
+Date: Thu, 17 Dec 2026 15:21:18 +0800
+Message-ID: <20261217072118.2322030-1-guozh23@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261024-hpd-irq-events-v8-0-6ee949e7a384@oss.qualcomm.com>
-References: <20261024-hpd-irq-events-v8-0-6ee949e7a384@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,23 +67,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-I tested patches 1-7 on a Xiaomi Pad 6 (SM8250) running Linux 7.3.8,
-together with Yongxing Mou's "drm/msm/dp: skip sink requests while
-the mainlink clocks are off". DisplayPort goes through a USB-C hub.
-The port is driven by TCPM and the typec DisplayPort altmode driver,
-not pmic_glink.
+slic_next_compl_idx() derives the transmit buffer index from the status
+descriptor the device writes:
 
-The test was to pull the charger out of the hub. The hub dropped VBUS
-and the tablet took over as source. Shortly after, the hub sent
-Attention with IRQ_HPD, and msm_dp read a link status with clock
-recovery and channel EQ lost.
+	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
 
-Without the series, msm_dp only ran the plug path for a sink it
-already had, and the monitor stayed black until a modeset. With
-patches 1-7, msm_dp_irq_hpd_handle() retrained the link about two
-seconds after VBUS dropped and the picture came back by itself,
-3 of 3 times. Hotplugging the hub with the charger in it also worked.
+The value is only compared against SLIC_INVALID_STAT_DESC_IDX, so only a
+low field of zero is rejected.  Every other result up to 65534 is returned
+as an index into txq->txbuffs[], which holds SLIC_NUM_TX_DESCS entries, and
+slic_xmit_complete() then unmaps the DMA address stored there and frees the
+skb pointer stored there.
 
-Booting with the monitor attached also showed a picture (1 of 1).
+Treat an index that does not describe a ring entry as an invalid
+completion, the same way as the empty descriptor above.
 
-Tested-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com> # 1-7, SM8250, TCPM DP altmode
+A userspace copy of slic_xmit_complete(), given a status descriptor with
+hnd = 0x101, indexes txbuffs[256] and is reported by AddressSanitizer:
+
+  ERROR: AddressSanitizer: heap-buffer-overflow
+  READ of size 8
+  0 bytes to the right of 10240-byte region
+
+Fixes: 60c140df15db ("net: ethernet: slicoss: add slicoss gigabit ethernet driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+---
+ drivers/net/ethernet/alacritech/slicoss.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
+index c1949ca060ca..15e4e7a1bc3f 100644
+--- a/drivers/net/ethernet/alacritech/slicoss.c
++++ b/drivers/net/ethernet/alacritech/slicoss.c
+@@ -90,6 +90,8 @@ static unsigned int slic_next_compl_idx(struct slic_device *sdev)
+ 		return SLIC_INVALID_STAT_DESC_IDX;
+ 
+ 	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
++	if (idx >= SLIC_NUM_TX_DESCS)
++		idx = SLIC_INVALID_STAT_DESC_IDX;
+ 	/* reset desc */
+ 	stat->hnd = 0;
+ 	stat->status = 0;
+-- 
+2.50.1
+
