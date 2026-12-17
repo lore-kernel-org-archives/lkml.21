@@ -1,47 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498299;
-	b=g9VsfWA2Hn0cAfIaRn6hxoQXVVGQKQYiKx9fm3Mm0SETDmBMQBbEGF05+vAzQJnfGOIM
-	 oCUlCMtQ4Xu4J5IoxwIUNOZNGZ6gRDOce1YqRCB6jebuZoAni4KZdgK/0HH+Io+N1XIC1
-	 hpqqLsYfRAVRABdWs+v0edwO8OI4GVs83Fboc/7qm/jGy8OEvAX0tkINQk9a1L+2mcexC
-	 1TmCyR3XWQjwSbMMS03feRAJAxJ2CIDHGfP2hvEoWdhkQPYmJdbL2aA8z+VnuVPSb8aOP
-	 9DYr2FjmQMktIybMon00iY7iXBeIh7ycPAeh9B0+LXrvahBLUOANeZBMB9g7JNUEL6g==
+	t=1797498311;
+	b=d4rykJIQKbNJm3Qrt3fbuOzUwqtcZ9J61SPC7d77lO0DFLB48qz3T9wJKMIoxqv10XtA
+	 d5IwtwcI0HlDcKCYqPfuFmJj8A8Uq0s880ADFh3FcpANzg2ZRxOSetT+zRXAg4AErJjZr
+	 yizQSDx3XWt42G7q3YKzsY7QyuDtHMZTi4bYvHS28GY3UEzUCYrCbvOJnNNXSY6v3NEjW
+	 bGGvPhhX4HSHVBYFRiP8zyw4KF3ZYF/mb9KY3HzftplCaBA3DcxD7hHxFuNDSum106dYY
+	 lzx1cK3KJ8iqXmcDL3oQxABhPVNavRT7Q4qwEGIGnD4uvZpgUhMyzpwKQrrSvlRGIzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498299;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=00Vs2BTwX0xVgtOAm389XvAxYdu8G6ZWf22aAinDi3U=;
-	b=xN1txQtM090ILZNOxqhlBFE91rWFHLDNGHQewV8NcD1DAdjQCQyr/pxZDUH3E9ocKsAk
-	 mUF2iVS7drvMWTXdESc1GxpG4v/GYx4+fisdF82Xzx1QfsqZRh1jVHXwGSIqb2tjgCPLL
-	 grlPMW9tDCP3LFGdOt63du9W/33JPx5wk8Uky6jnPsNjIU3b0cy976c6BMJ4ovI+iL4tL
-	 rRvwxQyepAWOuSdgIsAIrFXZ4YnGSmP3bKqXXXpVyDFBitywS3k4/NUFcr7r09QPOnLEN
-	 JUUQFTcpwgIJyNaJB8mFBX70OYS82n7REdJj+Ohtb7PaH1EXtB62QI/TRfrGWy7sTcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498311;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=Ka69Up4AzJSvLX5vd1BQemIHUJfFsEPjHtysrSoHtGY=;
+	b=YMJTrgcLWS7WfeOn+fVTVjqDeNoZx9dvNq0AbXTkJrxhobS25zOGpoDJ7i41Kg9EMlsp
+	 VKHkoQ9BlmjIz2DehbGD1Gf99Z2tK8ZBtHpeS+TeIEmnQO6cQ765aKChd7uAMWEJsazaf
+	 683taYQd34NGQtL5qZygoFHt63LA9paRyRqS5D1xK0pmO8veDq/uVdDzN9zemowt2OUls
+	 m5TGOQwryz5A7EHDZZNwHCkqkYtjsIZxY84l/HiJmTc9wV8vubUvq5mpY44Tv1ZNsuFpL
+	 aCM7KYFB1d9LQbYdVbQdsH4Tnj1XA6hUqxLyVmq8hKd81HuNOW+C8KO6Foi5tGmgmsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zp/jD10N";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3PDdiiE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C18606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:04:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AACE9606A329;
+	Thu, 17 Dec 2026 09:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zp/jD10N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2745D1F01567;
-	Thu, 17 Dec 2026 09:04:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3PDdiiE
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E82CD1F00936;
+	Thu, 17 Dec 2026 09:05:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797498298;
-	bh=00Vs2BTwX0xVgtOAm389XvAxYdu8G6ZWf22aAinDi3U=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=Zp/jD10NDWLYEfJU4DpfkLkRHCKPPYnyE7ZMPJcc631fYUu7dWriECKtTkGq8B6UH
-	 GCn974LqL09aD73ej6aYZ1aECgaKF4dJZIzIXzZL9rNTgZqHF25E8XqLAR6UfRdNX7
-	 GYv5AJJA8Q1ycCphvsaQdfY6OEnz9HX+6Jk4szwf0PCGawZRD23dS7JxTiOpqY/fSR
-	 yYmCHr2OYj1QfwpNumfbJ9U4022qSW4sBr65Xm7gs0wegkZ7jhLYbeur0CEuOMx4vf
-	 /M3b1IvMO1a1H6HV3J3VZCdixY2vgnpdjriMibeXytjf1CXfhEHXJj44KLyTI+fyLc
-	 1D2/cOYwqFq9g==
-Message-ID: <e4e01cad-2e42-4ef6-be49-1d1e13c66290@kernel.org>
-Date: Thu, 17 Dec 2026 17:04:56 +0800
+	s=k20260515; t=1797498311;
+	bh=Ka69Up4AzJSvLX5vd1BQemIHUJfFsEPjHtysrSoHtGY=;
+	h=From:To:Cc:Subject:Date;
+	b=k3PDdiiEwFaG8b+V/IZUa3JKrUA/SGanzXl7ODmXZxt+lc+U+FVg0i6ZSuAcM++2A
+	 STbjKE6eq7IbuhOqGwCzilTrkvcyItSo7AbxJg//4g7nR416p4Dp4CVsfyJJSxhGxe
+	 9LtBrB3sU8GFgOq1GNX/uCu2O3tQe4rPRxMbg8jqYOnLizqJ/GZbtc2ybuvNj6Zv2k
+	 Y7YXtUFO+SXPumluH9xfBHHzZOwIqrSXkFbfDvpJAqfsZQdZLkgdiTghWZ6m7Lr4Lf
+	 tq2SXbsv2zOD85qJQcNxG5RAiNhSNZack1kCThjkyr5lbhO3tnWik+OHZKici0ux8b
+	 hTnj1zhGwintQ==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-bugs@googlegroups.com, Krystian Kaniewski <krystianmkaniewski@gmail.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, <linux-usb@vger.kernel.org>, "Andrzej Pietrasiewicz" <andrzej.p@samsung.com>
+Cc: linux-kernel@vger.kernel.org, syzbot@lists.linux.dev
+Subject: [PATCH] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
+Message-ID: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,87 +53,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org
-Subject: Re: [f2fs-dev] [PATCH 2/2 v2] f2fs: flush dirty nodes on FG_GC
- -ENODATA when free sections are low
-To: Jaegeuk Kim <jaegeuk@kernel.org>, linux-kernel@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
-References: <20261215041936.1504826-1-jaegeuk@kernel.org>
- <20261215041936.1504826-2-jaegeuk@kernel.org> <ayMM6U7FasDOUp09@google.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <ayMM6U7FasDOUp09@google.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 09:05:10 +0000 (UTC)
+
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+
+When a user writes a file path to a configfs attribute (such as the
+lun.0/file attribute of the USB mass storage gadget) and the path resolves
+to the same configfs filesystem, lockdep reports a recursive acquisition of
+the sb_writers lock on the same superblock. Because configfs attributes are
+regular files, vfs_write() acquires sb_writers via file_start_write() for
+the configfs superblock before invoking the store handler. The call chain
+vfs_write() into configfs_write_iter(), fsg_store_file(), fsg_lun_open(),
+filp_open(), and mnt_want_write() then attempts to acquire sb_writers again
+on the same superblock. Because configfs and sysfs cannot be frozen, this
+report is a lockdep violation rather than an actual hang.
+
+Fix this in fsg_lun_open() by resolving the filename up front with
+kern_path() and validating that the target inode is a regular file or block
+device before opening it. The resolved path is then opened with
+file_open_root() instead of filp_open() and released with path_put(), and
+rc is explicitly set to -EINVAL if the opened file is not readable.
+
+Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
+Link: https://syzkaller.appspot.com/ai_job?id=51bc4b0c-018c-49b6-ba27-c5a411bdae5b
+Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+
+---
+diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
+index 75831f2c7..aa0b70f7f 100644
+--- a/drivers/usb/gadget/function/storage_common.c
++++ b/drivers/usb/gadget/function/storage_common.c
+@@ -24,6 +24,7 @@
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/kstrtox.h>
++#include <linux/namei.h>
+ #include <linux/usb/composite.h>
+ 
+ #include "storage_common.h"
+@@ -180,23 +181,38 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
+ {
+ 	int				ro;
+ 	struct file			*filp = NULL;
+-	int				rc = -EINVAL;
++	int				rc;
+ 	struct inode			*inode = NULL;
++	struct path			path;
+ 	loff_t				size;
+ 	loff_t				num_sectors;
+ 	loff_t				min_sectors;
+ 	unsigned int			blkbits;
+ 	unsigned int			blksize;
+ 
++	rc = kern_path(filename, LOOKUP_FOLLOW, &path);
++	if (rc) {
++		LINFO(curlun, "unable to open backing file: %s\n", filename);
++		return rc;
++	}
++
++	inode = d_backing_inode(path.dentry);
++	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
++		LINFO(curlun, "invalid file type: %s\n", filename);
++		path_put(&path);
++		return -EINVAL;
++	}
++
+ 	/* R/W if we can, R/O if we must */
+ 	ro = curlun->initially_ro;
+ 	if (!ro) {
+-		filp = filp_open(filename, O_RDWR | O_LARGEFILE, 0);
++		filp = file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
+ 		if (PTR_ERR(filp) == -EROFS || PTR_ERR(filp) == -EACCES)
+ 			ro = 1;
+ 	}
+ 	if (ro)
+-		filp = filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
++		filp = file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
++	path_put(&path);
+ 	if (IS_ERR(filp)) {
+ 		LINFO(curlun, "unable to open backing file: %s\n", filename);
+ 		return PTR_ERR(filp);
+@@ -206,10 +222,6 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
+ 		ro = 1;
+ 
+ 	inode = filp->f_mapping->host;
+-	if ((!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))) {
+-		LINFO(curlun, "invalid file type: %s\n", filename);
+-		goto out;
+-	}
+ 
+ 	/*
+ 	 * If we can't read the file, it's no good.
+@@ -217,6 +229,7 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
+ 	 */
+ 	if (!(filp->f_mode & FMODE_CAN_READ)) {
+ 		LINFO(curlun, "file not readable: %s\n", filename);
++		rc = -EINVAL;
+ 		goto out;
+ 	}
+ 	if (!(filp->f_mode & FMODE_CAN_WRITE))
 
 
-
-On 12/17/26 06:12, Jaegeuk Kim via Linux-f2fs-devel wrote:
-> On small F2FS volumes under heavy small-file creation (such as xfstests
-> generic/204 on 16KB-page / 4KB-block configs with compression or
-> encryption where small files are not inline), f2fs_write_checkpoint()
-> can hit f2fs_bug_on(sbi, !pinning) in get_new_segment() during umount
-> or sync:
-> 
-> 1. Creating ~8,145 non-inline files fills user_block_count with ~8,146
->    inodes and ~8,144 delayed-allocated data blocks.
-> 2. An initial checkpoint (via background balance or kill_f2fs_super())
->    flushes all ~8,146 inodes into checkpointed CURSEG_WARM_NODE
->    segments while leaving the data blocks dirty. At this point
->    dirty_segments(sbi) == 0 and prefree_segments(sbi) == 0.
-> 3. Subsequent data writeback (e.g. sync_inodes_sb() during umount or
->    sync) allocates physical data segments, shrinking free_sections(sbi)
->    while updating i_addr[] and re-dirtying all ~8,144 inodes in the
->    node cache.
-> 4. Once free_sections(sbi) drops below reserved_sections(sbi) +
->    __get_secs_required(sbi), f2fs_balance_fs() invokes f2fs_gc() in
->    FG_GC mode. However, prefree_segments(sbi) is 0 (so the entry
->    checkpoint is skipped) and dirty_segments(sbi) is 0 (the old
->    checkpointed node segments still appear 100% valid until the
->    re-dirtied nodes are flushed), so __get_victim() returns -ENODATA
->    and f2fs_gc() exits without reclaiming anything.
-> 5. Data writeback continues consuming free sections until
->    f2fs_sync_fs() calls f2fs_write_checkpoint(), which tries to flush
->    all ~8,144 dirty nodes (needing ~16 sections) with fewer free
->    sections remaining. The old checkpointed node segments become
->    prefree during the checkpoint and cannot be reused until the
->    checkpoint finishes, exhausting all free sections and triggering
->    f2fs_bug_on(sbi, !pinning) in get_new_segment().
-> 
-> Commit 8fd5a37efa0b ("f2fs: avoid frequent checkpoint during f2fs_gc")
-> gated the FG_GC entry checkpoint on prefree_segments(sbi), assuming
-> dirty segments would otherwise be available for GC. When all obsolete
-> blocks are still masked by dirty checkpointable metadata caches, both
-> prefree_segments(sbi) and dirty_segments(sbi) can be zero.
-> 
-> Add has_not_enough_free_secs_for_cp() (excluding F2FS_DIRTY_DATA so LFS
-> mode with large dirty data does not trigger unnecessary checkpoints,
-> and requiring cp_secs > 0 so dirty blocks that fit in open current
-> segments do not trigger checkpoints when free_sections <
-> reserved_sections). When FG_GC gets -ENODATA from __get_victim() after
-> unpinning any pinned sections, with segno == NULL_SEGNO, checkpoint
-> enabled, and has_not_enough_free_secs_for_cp(sbi) true, write a
-> checkpoint once per GC progress cycle (tracked via a local checkpointed
-> flag) to flush dirty metadata caches under normal checkpoint locking
-> and reclaim or dirty obsolete segments. If free sections are still
-> insufficient (or GC still needs to make progress for err_gc_skipped /
-> nr_free_secs), loop back to go_gc_more so newly dirtied segments can be
-> collected immediately.
-> 
-> Root-cause analysis, patch drafting, and testing were assisted by an AI
-> coding assistant (Jetski). Verified with W=1 compilation and an arm64
-> 16KB-page / 4KB-block QEMU reproducer matching xfstests generic/204
-> (115 MiB image, 15,361 34-byte files) across 10 mount configurations
-> (compression, LZ4, encryption, LFS, active_logs=2/4, gc_merge, default)
-> plus sync-without-umount and scattered-overwrite stress runs (16/16
-> passing with clean fsck.f2fs). The full xfstests suite on GCE was not
-> run directly.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 8fd5a37efa0b ("f2fs: avoid frequent checkpoint during f2fs_gc")
-> Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
-
-Reviewed-by: Chao Yu <chao@kernel.org>
-
-Thanks,
+base-commit: 075b74841bd0065a3bda3440873c747938e69b68
+-- 
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+The person who has signed off on the patch is responsible for
+addressing comments.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
