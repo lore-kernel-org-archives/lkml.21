@@ -1,70 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505780;
-	b=N0CyG3xjPs7KPjzGJYW8d32TptWklTtCZXQUX7R+216ICIjBQkbngA3DER1VZ9MVXsps
-	 JcJFMZIEZW3o4dnTe8tEOPsfwx0vClZq2nEaavpS9DfavBNsct8sDlrB6h5ur74UC0Fzd
-	 Uuw5fo+Tw7xtO74w3n2Uer6X69oq+YaxHMRfHWWmyT3+ts5iqJPY7stHm6PblvOIvSR8g
-	 AFXIhFSU5vroTEpQm18sDz4CJFEi86awh6/bZCi9ihTYvz8EywSXi1RDdKNmFvZoAYd/D
-	 wtyfM01s6GfDI7rd32o0VIwH1tyAr/3nWccGtbRhyHKJOBtzhfD7qaBeH6xD5suihHQ==
+	t=1797505785;
+	b=RK5zov/abJEas4KxidMWoQqbLIQAheommSo+r+I0tpNSzDWc53gjSckGgC+PnUAmkTfF
+	 mpBaFe4LefXp8PjEecAt/pc2XQn+ITl97lPT7DvQoAiXWNoSvnup7ys0cT+kWUz1mfEVU
+	 BD0lQ2rA3a+IvAvUmiDHJCiimh0qpx7No7zA9Ev6bNc4MjQHDjpGfP1FfYtpbD+9GdAi2
+	 2m1sA0rUd88UERB6zyRxPrNxKbVQfpjgmjzCXQBO5JkEOf8OWCtwv2GLMoYMqIzB8VYYI
+	 mbsvaFsF4Dd8aTyJl6YDFm+Ghin7zCULmtPQqlIYTjJr299029l6NclAzgTRdfYzWuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505780;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=7Qs4b4BdlG3BtWVyl+pcFsb0UDWG37QqNfOvFE20yoo=;
-	b=yaNkizg+EjkZkbVoxiRshF0jvEWkr5DRuMUBcV8wejqGN80bMjZCo1iE6QeSsfFb4ytp
-	 fVXb4SEA5EvP4XzC/k166MX4Ha+MkBvBW67rqYO3Bgw2pY8MDNBYMZdJtJSCnVKYlYimS
-	 xqeLziG5FMGoB+7g6XZgD+U7XxS9uZWhrW0O97wk0auGyO2W8tX1U0azZk9JLbED3QpTi
-	 ppBjzqrfhL+SgMZvbWqIEvBx/Pb64sJtl5ZrpE6qPnXEjR6kohipt4XCaxnqBOmXjZqsE
-	 4C/IpaVgOctHhvhooe4hbVHTLaqh+b8CviVTvPOOp8wJoPwU1bJib7zrFUB0+ZS25Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505785;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=DU+Y0lox0JmztGrpj7v4ZAz3SG7SEDmB1gGPA8d336g=;
+	b=ILFaJptKdmZUc18M3Qv2tyX/UUjZxNRE1kzcWZc712cjET8z/9CswhWsmXHwByw0887D
+	 uBqEMv582MxNUqKRftoBDAQM6r/4emB5Gt/q2Chehyyb4a5ZgT5oCNV2XzoAQz/a0LU7i
+	 xZ9mZi4E/PO/Vuq+5ECDUsKjvUIKJy7FoLeZ3jUoCYdB8OgzyP0E8aPr5BAJ5Nj/FqRvS
+	 1LBVM4m2GYMdZgOwhumXBEfQXPZXJWo3Uqy3GFw8GIrhzyOjJi3hkvRfrFb1s7OfEqwpW
+	 myg59EPlEqmnZqxB79Jc+nqGRM9lzd547wCyRVgU4yyAtCDX/thmqLU4JcrjsqxXBuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MOT7juuz;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klTZ083u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF54606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:09:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF54606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36168606A31D;
+	Thu, 17 Dec 2026 11:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MOT7juuz
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id E5DED4E419FE;
-	Thu, 17 Dec 2026 11:09:37 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id AF5BC604ED;
-	Thu, 17 Dec 2026 11:09:37 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B649C103C1DBC;
-	Thu, 17 Dec 2026 12:09:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797505772; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=7Qs4b4BdlG3BtWVyl+pcFsb0UDWG37QqNfOvFE20yoo=;
-	b=MOT7juuzsSRPnMq0XK/0TuQNqdBmzoZBmbsmiwAu2hsq35PVwKp+vOq/tZ/Pfcl6NQC8e+
-	XBJ+6GvUBuzAMX2FLIP4tHx2lEA+5KRvtizIYfy5+GwrzhIgIAg7Swjib4LVSjjbziBeRt
-	68EQlx1Q/UEC8paICk9IBwb+8pFbaqkiFUKXCvWupkUCPLCqmuhnDTIiQv8LjFzIhkO2a9
-	XzlqLI09vGFtxeFz/GXdIIrYnv+hG6iEEdVIOkm65Mmz3BRJJkOtU7ED/LJTsSKDzmTCgD
-	uPc1Hi/AUK/4Y++4xnGYd0GCIqegde+N94xYwIaJc5o6R37t51EHGaTIrbNe5A==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>, 
- WeiXiong Liao <gmpy.liaowx@gmail.com>, linux-mtd@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261210233619.1830090-5-aambrozewicz@nvidia.com>
-References: <20261210233619.1830090-5-aambrozewicz@nvidia.com>
-Subject: Re: [PATCH 0/3] mtd: mtdpstore: Fix attaching to and detaching
- from MTD devices
-Message-Id: <179750576843.91323.530538958852734752.b4-ty@bootlin.com>
-Date: Thu, 17 Dec 2026 12:09:28 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klTZ083u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18951F00936;
+	Thu, 17 Dec 2026 11:09:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797505784;
+	bh=DU+Y0lox0JmztGrpj7v4ZAz3SG7SEDmB1gGPA8d336g=;
+	h=Date:From:To:Cc:Subject;
+	b=klTZ083uvc1ejBTiVg+KXZRv7cmFeds19VUGs9MjLAMHHR4LJr80e8kyAh5hH9BP4
+	 zZc0c25ENxNECZNX7BVDr2ALpR90DGcIr8fyBYHV09kdmve6Pg6ccHo4kQDeyfSjzh
+	 mag6W6LP+8z2UGIkmvrFh6PehzEBxayVNB/tKRd7DKQKK4dbTxZ6MrH9Qbn0BMRdGn
+	 a6xNLCUgVKLLsQot4Gg6W0l++3ALEVFijsEUEvTbkIZFXFvgbEeiZrf6TzSSBpE7FA
+	 MW2ubU7GgEEFMiA6BMmQG+7yrEJgdz+zelu5boAkuP2Ju6T7XGmWCyXHeSDXfKiXwC
+	 DtrBaOzkbdZKA==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xe9Mk-0000000Cptm-02sJ;
+	Thu, 17 Dec 2026 12:09:42 +0100
+Date: Thu, 17 Dec 2026 12:09:42 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] USB serial updates for 7.5-rc1
+Message-ID: <ayPC9mJ_MkcjXEwE@hovoldconsulting.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,33 +58,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Fri, 11 Dec 2026 00:36:20 +0100, Adrian Ambrozewicz wrote:
-> While a device is attached, a second device that matches
-> pstore_blk.blkdev, such as a second partition of the same name, takes
-> the index matched on removal and can replace the attached device's maps
-> before pstore/blk refuses it. Removing the second device first detaches
-> pstore from the first; removing the first device first leaves pstore on
-> the freed device. Patch 1 ignores such a device.
-> 
-> [...]
+The following changes since commit f11fe7603df07fbb9fa02b0d385c1696c87a6dab:
 
-Applied to mtd/next, thanks!
+  Merge tag 'usb-7.3-rc4' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb (2026-11-16 07:55:02 -0800)
 
-[1/3] mtd: mtdpstore: Ignore other matching MTD devices while one is attached
-      commit: 22b7dd34e9eb8e591f620e041108ab9e43c6c304
-[2/3] mtd: mtdpstore: Do not detach from an MTD device that was never attached
-      commit: 0dcbc4d7d551da02fb78fb0a49986795cacbe0f4
-[3/3] mtd: mtdpstore: Set the MTD device before registering with pstore/blk
-      commit: 187d4ee66cf21cfe9e1706951e4e920e1763518c
+are available in the Git repository at:
 
-Patche(s) should be available on mtd/linux.git and will be
-part of the next PR (provided that no robot complains by then).
+  https://git.kernel.org/pub/scm/linux/kernel/git/johan/usb-serial.git tags/usb-serial-7.5-rc1
 
-Kind regards,
-Miquèl
+for you to fetch changes up to f5fd97d3c99ff17af9ab045d5a007fea4e922767:
 
+  USB: serial: oti6858: restart polling after TX allocation failure (2026-11-27 14:15:40 +0100)
+
+----------------------------------------------------------------
+USB serial updates for 7.5-rc1
+
+Here are the USB serial updates for 7.5-rc1, including:
+
+ - io_edgeport: improve DTR/RTS handling
+ - io_edgeport: switch to synchronous (bulk) commands
+ - oti6858: restart interrupt URB after unlikely allocation failure
+ - sierra: fix runtime pm usage count leak on resume failure
+ - usb_wwan: fix NULL-deref after unlikely allocation failure
+
+Included are also various clean ups.
+
+All have been in linux-next with no reported issues.
+
+----------------------------------------------------------------
+Haowen Tu (1):
+      USB: serial: oti6858: restart polling after TX allocation failure
+
+Johan Hovold (8):
+      USB: serial: garmin_gps: explicitly stop read urb on unbind
+      USB: serial: usb_wwan: handle urb allocation failure
+      USB: serial: sierra: fix runtime pm leak on resume failure
+      USB: serial: io_edgeport: drop redundant sanity checks
+      USB: serial: io_edgeport: drop redundant open sanity checks
+      USB: serial: io_edgeport: deassert DTR/RTS on close() and B0
+      USB: serial: io_edgeport: replace atomic command allocations
+      USB: serial: io_edgeport: switch to synchronous commands
+
+Thorsten Blum (1):
+      USB: serial: console: use isdigit() in usb_console_setup()
+
+ drivers/usb/serial/console.c     |   3 +-
+ drivers/usb/serial/garmin_gps.c  |   1 +
+ drivers/usb/serial/io_edgeport.c | 183 +++++++++++----------------------------
+ drivers/usb/serial/oti6858.c     |  19 ++--
+ drivers/usb/serial/sierra.c      |   2 +
+ drivers/usb/serial/usb_wwan.c    |   9 +-
+ 6 files changed, 71 insertions(+), 146 deletions(-)
