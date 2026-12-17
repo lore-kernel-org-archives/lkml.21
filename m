@@ -1,83 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524871;
-	b=FDuMwtiav3p4NCdqeGmiixATyZhcYEv93ePoSAMdP3r0Gh2R/5Qm0w+82erF/1xPRdN8
-	 GiukDhkdrQ5c9TDDODYZbvBJG0WVOp7Z8B8YfPHLNQFk5Hayj0EPLRPagziSYw+jXO1GM
-	 E+RSHlJ11BtdunQwcVnQOPXc2wBbg12AIRGIpy/ReYremdUTf3CPwwUG0sV8f326ka1gr
-	 5SS2BAf9D5oyr6AXYy5/5vnTFCwF+11Ym92Xt5aB8+hMAeYc85H6zKeyFeRm/Pm0ELwES
-	 Z1arIuoXp8kEZEUPxtHJ96kWwEIT5LO5rQlqVo/ExBK3SD2b8omTYm7YqvsHHyuh/gA==
+	t=1797524905;
+	b=Mx39deHK69JRxiXY9RdG3G8Neup7/G3BRYT2r6Y4npsSjBZTYzi4HCCdh5nwe4wKryct
+	 3umGmJ6bWz6GMWgyWlQhrKbN8lh2awBtWCsDE1+uc38fTxlxC2gH9YgCn10Tdlbg/cgus
+	 7JxVpAD8iZc2H4hqgujkufnxm1DUzfFBhzCK7D0Yx1GPxWbPu/Oet8kjv3lfxIgvBIS2u
+	 P+8duxei/6+Q3UNANuK3GCI84kG3HqUaVkEdOVmIynTI5i4h4q217Mfhfc1CVo0StxHsj
+	 cvfJFKWTS68enkJhSGnc2IGryBiE19cWHCSajr37Tpe+UEdAmXHUWIZUKxGtfJyZMjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524871;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=VCclnxdEHP6Lc50LpfG61584/v693ZPZB6M59NOZK34=;
-	b=LdK0J1i6YO8SmfxLQCLTdWlPc4zK0vOK/W59z5mhpRPcitN07m5HMKFsRRKbMWSO2Rbp
-	 vW8kl1Q9siBzpdWSHwQoqgu1daGZnKXNwjnrdid6RBizxiscNwIT0j5He/l3dOvbEwBNq
-	 JEk58uGip6FqJ6L3zgjXKspc3qi+FbGB2MIJRiDrfSzOUCxH+R5aWsppAddjJWoA+o+Ep
-	 diIUb7xsxhhhtZ0LF2rsAOkN4RlAnkNhSwXeLwCahNqby4A7RNGGlZFndtJua4GSl9axR
-	 EQTjVZ6Z9nM2WmIAIAYdHiQTNTK5a40hIwEqFgWaxZKGKazMcxHmqDlLOetMTZ3Iz5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524905;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=mejEIVbL4yLPZOCYtEMGX4GDmujr2GFzds0qwIVZ19Y=;
+	b=dBIwlOrkF+DhYnUlJnnoCwLGAIXkPEOyNDy/s/fZJw5EBz2WvTmZGF2xCDzeMqAz2lQu
+	 bz/hFHdTe3Zbx7HIzOXoXQn4rXyPLKCoC5eUZsJQ0vhoVMupgXwczFtX4F3lnSvZ0U7Dt
+	 /JDGdrdwgnBU3wDVAT/Gfk+pEf9ipAI95XBRs9BN23DAITLDx9H/38WQi1/5LRq9Yv7T+
+	 gj4qCbEVKbaI+jjwGcwL0ocbIWUl0ti+MJBb8f1bKhQp6ZtV8n3QPs4bZqifGj2WD21vk
+	 QDTK+qneFFGH6yYIXkPIHfWpf/Zj2Uu841EU0lJRDXI4rC92FwEUrd0i5IjLoVGE+Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.co.uk;
-	spf=pass smtp.mailfrom=amazon.co.uk;
-	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=t4nw12aK;
-	arc=none smtp.remote-ip=44.245.243.92
-Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZPvqoyU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E487606A334
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:27:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E487606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D626E606A31D;
+	Thu, 17 Dec 2026 16:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=t4nw12aK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
-  s=amazoncorp2; t=1797524871; x=1829060871;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=VCclnxdEHP6Lc50LpfG61584/v693ZPZB6M59NOZK34=;
-  b=t4nw12aKmGgvNG0BCCo80zdXo9ui2+CAieCgu1e3dacic+bHuESPZf/9
-   DvL9osn65cjWLhJ9gk+Jd/7dj9PNwlEiQgo1QHie3KM5z4exkb4MkqLA5
-   fXQyK0pU+P8yi/6SUCE8JyLDItJ58lhd/Q80qIKwB6tCJdN8sD7RBZS2R
-   NISM87XN88OZifZRY30W0T/hPN6J+u8uI4WNrXRPE3b7HHUcFGhgdpLFm
-   Wkq8KRV3pyCo+CuATT+FTru/C/y0547U+K+x8pGaAkYIMGMc20uB8ZY3Z
-   4ijnMCbWv1sj2k2k9J06wcIqAIiZ/6OwFzmEyF5BspHhEkYgpaAOt0NIS
-   g==;
-X-CSE-ConnectionGUID: 9RXhBthfRr2247FdTu560A==
-X-CSE-MsgGUID: bSFd3lLISZGKTx/sB12qPA==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="36805287"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:27:50 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:9211]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
- id 20ee3e44-d286-4e9b-88a3-831779d39557; Thu, 17 Dec 2026 16:27:50 +0000 (UTC)
-X-Farcaster-Flow-ID: 20ee3e44-d286-4e9b-88a3-831779d39557
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:27:50 +0000
-Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:27:48 +0000
-From: Jasper Wise <jaspwise@amazon.co.uk>
-To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
-CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
-	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
- Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
-	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 14/14] virtio: expose device memory buffer occupancy over debugfs
-Date: Thu, 17 Dec 2026 16:19:24 +0000
-Message-ID: <20261217161924.1174113-15-jaspwise@amazon.co.uk>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
-References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZPvqoyU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D8E21F000D9;
+	Thu, 17 Dec 2026 16:28:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524905;
+	bh=mejEIVbL4yLPZOCYtEMGX4GDmujr2GFzds0qwIVZ19Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PZPvqoyUKDWCMzWmSCtXSI2m/yHn4LmJGEffqbw9QJPVgHz1tjuHMMesOu5NHtPFM
+	 EobRQsntfCrw/0f/RE+FTEQa6+0+qhTPxgFJ4AWqtTug7Q0T3Imr85O4vrEQz8bL1S
+	 /zn4ZfoX7HKoEG9PUx4UvWOpgcQNxJgRN3IUcJhANzUqJUIPvkSwvsd4JQ6zeeh0hl
+	 AkzO2q1egSRly2IkmCfcvGBgRDddDsFA/AdToY/uBHCHooLJ+gvb+fEG8mOi3TUODU
+	 9eWvcv/vt010p9WfZIoPowdOJ+rKb3yj54hEyfHsU40VI8debIu+MipArH6fWCGjNi
+	 nBRGsaxwT2n2Q==
+Date: Thu, 17 Dec 2026 08:28:23 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: Re: [PATCH v7 00/29] perf dso: Per-binary-type DSO data cache for
+ lazy symbols
+Message-ID: <ayQNpw8gkjS0cEOF@google.com>
+References: <20261216210357.1287996-1-namhyung@kernel.org>
+ <ayM7pgYnAnQ1eLXT@google.com>
+ <CAP-5=fU17B7=ZZX4TDqFR1yVdpZcD1DtAzCqJVeFovdXaRfhxA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,302 +66,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+In-Reply-To: <CAP-5=fU17B7=ZZX4TDqFR1yVdpZcD1DtAzCqJVeFovdXaRfhxA@mail.gmail.com>
 
-From: Alexander Graf <graf@amazon.com>
+On Wed, Dec 16, 2026 at 09:02:56PM -0800, Ian Rogers wrote:
+> On Wed, Dec 16, 2026 at 5:32 PM Namhyung Kim <namhyung@kernel.org> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 01:03:28PM -0800, Namhyung Kim wrote:
+> > > Hello,
+> > >
+> > > The DSO data cache currently keeps a single file descriptor, page cache,
+> > > file size, and error state per DSO, assuming all reads target the same
+> > > binary type.  In practice, a DSO may need cached access to more than one
+> > > backing file -- for example, the runtime binary for annotation or trace
+> > > decoding alongside a separate debuginfo/symtab file for lazy symbol name
+> > > loading.
+> > >
+> > > To avoid interfering with the cached runtime binary, lazy symbol loading
+> > > previously reopened, read, and closed the symbol table file on every
+> > > lookup.
+> > >
+> > > This series generalizes the DSO data cache to track independent state
+> > > per binary type and switches lazy symbol loading to use it:
+> > >
+> > > 1. Lockless type lookup and lighter cache locking (patches 1-4):
+> > >    Make binary-type lookups lockless once resolved, switch DSO data
+> > >    locking to a reader-writer lock to reduce contention, and include
+> > >    related prep fixes.
+> > >
+> > > 2. Data cache state encapsulation (patches 5-10):
+> > >    Hide DSO data status, size, and open state behind helper interfaces
+> > >    so callers do not reach into internal fields directly.
+> >
+> > Ok, I think it's ok to merge up to this point.  Will address other
+> > issues in v8.  Please tell me if you have concerns.
+> 
+> Sgtm. Other than nits, for 1 to 10:
+> 
+> Reviewed-by: Ian Rogers <irogers@google.com>
 
-A driver allocates from a pool bounded by the region a Device Memory
-Buffer device reports, so running out of room in it is routine: the
-mapping fails with -ENOMEM and the driver handles it, virtio_blk by
-requeueing the request and virtio_net by dropping the packet. The
-allocator must not log that at any level a working device prints, or an
-undersized region turns into a log flood. That leaves an operator nothing
-but unexplained throughput loss to go on.
+Applied 10 patches to perf-tools-next, thanks!
 
-swiotlb can afford dev_warn_ratelimited() because exhaustion there is a
-misconfiguration, and it exports io_tlb_used and io_tlb_used_hiwater
-through debugfs, which a log line cannot do for a sampled quantity.
-Follow it, plus one file swiotlb has no need for:
-
-  dmb/pages              pages the allocator can hand out
-  dmb/used_pages         pages allocated now
-  dmb/used_pages_hiwater the largest used_pages has been
-  dmb/alloc_failed       buffer mappings the pool had no room for
-
-used_pages comes from the allocator's own free count, so no counter is
-maintained alongside it and no read can report a torn total. Writing 0 to
-used_pages_hiwater restarts the measurement from zero, as swiotlb does.
-
-used_pages_hiwater is the number to size a region against, because a
-burst that fills the pool between two samples of used_pages leaves no
-other trace.
-
-unregister_virtio_device() removes the device's debugfs directory, and
-dmb/ with it, before the driver is unbound. Clear the pointer in
-virtio_debug_device_exit() and skip removing dmb/ once it is gone.
-
-Assisted-by: Kiro:claude-opus-5 checkpatch sparse
-Signed-off-by: Alexander Graf <graf@amazon.com>
-Assisted-by: ClaudeCode:claude-opus-5
-Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
----
-
-  - Describe a full pool as the -ENOMEM mapping failure it is
-
----
- drivers/virtio/virtio_debug.c |   1 +
- drivers/virtio/virtio_dmb.c   | 166 +++++++++++++++++++++++++++++++++-
- 2 files changed, 166 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/virtio/virtio_debug.c b/drivers/virtio/virtio_debug.c
-index ccf1955a1183..c46464ba53a6 100644
---- a/drivers/virtio/virtio_debug.c
-+++ b/drivers/virtio/virtio_debug.c
-@@ -101,6 +101,7 @@ EXPORT_SYMBOL_GPL(virtio_debug_device_filter_features);
- void virtio_debug_device_exit(struct virtio_device *dev)
- {
- 	debugfs_remove_recursive(dev->debugfs_dir);
-+	dev->debugfs_dir = NULL;
- }
- EXPORT_SYMBOL_GPL(virtio_debug_device_exit);
- 
-diff --git a/drivers/virtio/virtio_dmb.c b/drivers/virtio/virtio_dmb.c
-index d71168c358ac..ea76dd3c45d9 100644
---- a/drivers/virtio/virtio_dmb.c
-+++ b/drivers/virtio/virtio_dmb.c
-@@ -23,6 +23,8 @@
-  */
- 
- #include <linux/align.h>
-+#include <linux/atomic.h>
-+#include <linux/debugfs.h>
- #include <linux/dma-mapping.h>
- #include <linux/export.h>
- #include <linux/genalloc.h>
-@@ -86,6 +88,10 @@ struct virtio_dmb_alloc {
-  * @base_va: kernel address the pool starts at, inside the mapping
-  * @base_off: region address the pool starts at
-  * @nslots: pool size in PAGE_SIZE pages
-+ * @used_hiwater: the largest occupancy has been since the last reset through
-+ *	debugfs, or since init, in pages; CONFIG_VIRTIO_DEBUG
-+ * @alloc_failed: buffer mappings the pool had no room for; CONFIG_VIRTIO_DEBUG
-+ * @debugfs_dir: directory holding this region's debugfs files
-  * @shm_id: shared memory id the device reported for the region
-  */
- struct virtio_dmb {
-@@ -101,6 +107,11 @@ struct virtio_dmb {
- 	void			*base_va;
- 	u64			 base_off;
- 	unsigned int		 nslots;
-+#ifdef CONFIG_VIRTIO_DEBUG
-+	atomic_long_t		 used_hiwater;
-+	atomic_long_t		 alloc_failed;
-+#endif
-+	struct dentry		*debugfs_dir;
- 	u16			 shm_id;
- };
- 
-@@ -114,6 +125,52 @@ static size_t virtio_dmb_pool_size(const struct virtio_dmb *dmb)
- 	return (size_t)dmb->nslots << PAGE_SHIFT;
- }
- 
-+#ifdef CONFIG_VIRTIO_DEBUG
-+
-+/*
-+ * Pages allocated now.  gen_pool_avail() sums its chunks' free counts under
-+ * RCU, so this needs no counter of its own and no lock, and it is exact
-+ * between two claims rather than approximate.
-+ */
-+static unsigned long virtio_dmb_used(struct virtio_dmb *dmb)
-+{
-+	return (gen_pool_size(dmb->pool) - gen_pool_avail(dmb->pool))
-+		>> PAGE_SHIFT;
-+}
-+
-+/*
-+ * Raise the high-water mark to the occupancy a claim has just established.
-+ * Two racing claims each observe a real total and the larger wins, so the
-+ * figure is a occupancy the pool genuinely held rather than a sum of readings
-+ * taken at different moments.
-+ */
-+static void virtio_dmb_note_used(struct virtio_dmb *dmb)
-+{
-+	long old = atomic_long_read(&dmb->used_hiwater);
-+	long now = virtio_dmb_used(dmb);
-+
-+	while (now > old &&
-+	       !atomic_long_try_cmpxchg(&dmb->used_hiwater, &old, now))
-+		;
-+}
-+
-+static void virtio_dmb_inc_alloc_failed(struct virtio_dmb *dmb)
-+{
-+	atomic_long_inc(&dmb->alloc_failed);
-+}
-+
-+#else /* !CONFIG_VIRTIO_DEBUG */
-+
-+static void virtio_dmb_note_used(struct virtio_dmb *dmb)
-+{
-+}
-+
-+static void virtio_dmb_inc_alloc_failed(struct virtio_dmb *dmb)
-+{
-+}
-+
-+#endif /* CONFIG_VIRTIO_DEBUG */
-+
- /* Handle the driver publishes for the allocation starting at pool page @slot. */
- static dma_addr_t virtio_dmb_handle(const struct virtio_dmb *dmb,
- 				    unsigned int slot)
-@@ -181,6 +238,8 @@ static void *virtio_dmb_claim(struct virtio_dmb *dmb, size_t len,
- 	rec->len = len;
- 	rec->src = src;
- 
-+	virtio_dmb_note_used(dmb);
-+
- 	*out = rec;
- 	return (void *)va;
- }
-@@ -374,8 +433,22 @@ static dma_addr_t virtio_dmb_op_map_page(union virtio_map map,
- 		return DMA_MAPPING_ERROR;
- 
- 	va = virtio_dmb_claim(dmb, size, src, &slot, &rec);
--	if (!va)
-+	if (!va) {
-+		/*
-+		 * Counted here and not in virtio_dmb_claim(), which alloc()
-+		 * reaches as well.  A virtqueue area that does not fit is a
-+		 * step of vring_alloc_queue_split()'s search for a size that
-+		 * does, so counting it would have a correctly sized region boot
-+		 * with a failure for every attempt but the last, in the one
-+		 * file whose purpose is to answer whether the region is too
-+		 * small for the traffic.  A request over the per-mapping cap is
-+		 * not counted either: the cap is what max_mapping_size()
-+		 * advertises, so exceeding it is a caller bug rather than a
-+		 * property of the region.
-+		 */
-+		virtio_dmb_inc_alloc_failed(dmb);
- 		return DMA_MAPPING_ERROR;
-+	}
- 
- 	/*
- 	 * Copy in whatever the direction is, and without honouring
-@@ -451,6 +524,94 @@ static const struct virtio_map_ops virtio_dmb_map_ops = {
- 	.max_mapping_size	= virtio_dmb_op_max_mapping_size,
- };
- 
-+#ifdef CONFIG_VIRTIO_DEBUG
-+
-+static int virtio_dmb_used_get(void *data, u64 *val)
-+{
-+	struct virtio_dmb *dmb = data;
-+
-+	*val = virtio_dmb_used(dmb);
-+
-+	return 0;
-+}
-+DEFINE_DEBUGFS_ATTRIBUTE(virtio_dmb_used_fops, virtio_dmb_used_get, NULL,
-+			 "%llu\n");
-+
-+static int virtio_dmb_hiwater_get(void *data, u64 *val)
-+{
-+	struct virtio_dmb *dmb = data;
-+
-+	*val = atomic_long_read(&dmb->used_hiwater);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Restart the measurement from zero, as swiotlb's io_tlb_hiwater_set() does,
-+ * and let the next claim raise it again.  The occupancy now cannot be stored
-+ * here without racing a claim that raises the mark in between.
-+ */
-+static int virtio_dmb_hiwater_set(void *data, u64 val)
-+{
-+	struct virtio_dmb *dmb = data;
-+
-+	if (val)
-+		return -EINVAL;
-+
-+	atomic_long_set(&dmb->used_hiwater, 0);
-+
-+	return 0;
-+}
-+DEFINE_DEBUGFS_ATTRIBUTE(virtio_dmb_hiwater_fops, virtio_dmb_hiwater_get,
-+			 virtio_dmb_hiwater_set, "%llu\n");
-+
-+static int virtio_dmb_alloc_failed_get(void *data, u64 *val)
-+{
-+	struct virtio_dmb *dmb = data;
-+
-+	*val = atomic_long_read(&dmb->alloc_failed);
-+
-+	return 0;
-+}
-+DEFINE_DEBUGFS_ATTRIBUTE(virtio_dmb_alloc_failed_fops,
-+			 virtio_dmb_alloc_failed_get, NULL, "%llu\n");
-+
-+static void virtio_dmb_debugfs_init(struct virtio_dmb *dmb)
-+{
-+	struct dentry *dir;
-+
-+	dir = debugfs_create_dir("dmb", dmb->vdev->debugfs_dir);
-+	dmb->debugfs_dir = dir;
-+
-+	debugfs_create_u32("pages", 0400, dir, &dmb->nslots);
-+	debugfs_create_file("used_pages", 0400, dir, dmb,
-+			    &virtio_dmb_used_fops);
-+	debugfs_create_file("used_pages_hiwater", 0600, dir, dmb,
-+			    &virtio_dmb_hiwater_fops);
-+	debugfs_create_file("alloc_failed", 0400, dir, dmb,
-+			    &virtio_dmb_alloc_failed_fops);
-+}
-+
-+static void virtio_dmb_debugfs_exit(struct virtio_dmb *dmb)
-+{
-+	/* Removing the device's directory has already removed this one. */
-+	if (dmb->vdev->debugfs_dir)
-+		debugfs_remove_recursive(dmb->debugfs_dir);
-+	dmb->debugfs_dir = NULL;
-+}
-+
-+#else /* !CONFIG_VIRTIO_DEBUG */
-+
-+static void virtio_dmb_debugfs_init(struct virtio_dmb *dmb)
-+{
-+}
-+
-+static void virtio_dmb_debugfs_exit(struct virtio_dmb *dmb)
-+{
-+}
-+
-+#endif /* CONFIG_VIRTIO_DEBUG */
-+
- /*
-  * Whether the device still has virtqueues.  No caller here can race an adder,
-  * because every path that reaches this runs under the device lock, but the
-@@ -518,6 +679,7 @@ void virtio_dmb_destroy(struct virtio_device *vdev)
- 	 * virtqueue, and the refusal above establishes that none is left, which
- 	 * is also why the records are empty by now.
- 	 */
-+	virtio_dmb_debugfs_exit(dmb);
- 	gen_pool_destroy(dmb->pool);
- 	kvfree(dmb->allocs);
- 	memunmap(dmb->map_va);
-@@ -776,6 +938,8 @@ int virtio_dmb_init(struct virtio_device *vdev)
- 	vdev->vmap.dmb = dmb;
- 	vdev->map = &virtio_dmb_map_ops;
- 
-+	virtio_dmb_debugfs_init(dmb);
-+
- 	dev_info(&vdev->dev,
- 		 "device memory buffer %u at 0x%016llx, %u usable pages\n",
- 		 shm_id, region.addr, nslots);
--- 
-2.50.1
+Best regards
+Namhyung
 
