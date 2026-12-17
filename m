@@ -1,111 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534315;
-	b=HUsuXJt+CRbql40QN4aaZB7nSeG63GOxcrOzp1r8aUWbnJG4FFpOA3RPsTEzUMA6OlkL
-	 YC7kxSdDnA7VlCz+mv0hWujHRM3WGgWVnLtJbGw+Qd0LasF0HU3o3AjX5WEMA572uiu5S
-	 oVVlN5YF6ORzslKHDZnazDZrrLfSBZosV6+MO2gRMaLFea2IjsQIF/QuxAYv+k3l0edCc
-	 jfX2xtj7wKLwoauTCCKFNa6OR/hLU3b1By+87M1FBblRpPWwZlUP8PIWmK+bu24FKuv5x
-	 9mFMZN793fetXXQSabxdM2DVSruwYIhJ8Zm9yoeRiaexQmoyPabXYx01V/JGRpvx8Uw==
+	t=1797534329;
+	b=lZSoXvBmi3SUn/KtvY7IrCmE2yHY+Tiwkj22gVyyj+5JWhE3Tm9Z3g6OfIMaCk3N8gbD
+	 czpZa7GJh++0KlmHl9I67HzovDnkBzfGWvVbdywShLOh6rVcFIMqYdgiojht05EhtTrhE
+	 Ac9ivrORprAM86aZyS4zzTqEpqyrqSJoDzd2b2x/C/LBncfJBPUHgrPWJAxD1sN8SkyUR
+	 LiHiFJ2mL9cTKW646Jy9jf+OP2VlSPfSd0hoEg+SMBiFXVYrmIGgXMrqPV+0DAjVL5ziw
+	 ehc6NMyXzqPFOl94lSBTBwJxWhKmYGPXB7rA0w+qgQVF//FH9jjNcditf5VmcLNxmaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534315;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=A8EzpFKvVbZb4ZIYA8ilCSx628hhDJ1iFe9x4YMt2BE=;
-	b=HKxhVBt0Tmqu81m9XWVc6Z/OiQnZayPDlP5YOxNfvReuOluv7W+B5YScVQrO/17BoB0v
-	 5LFnANQ7HOQtp9Y2qVpN2VOFrcnDagWfq3zFIiARZL0M/yIO89BnNnxnxuRQohKgeL35h
-	 tUPO8imHye8tQ/HCV16uQ0C3eJUiNzohpFfyectBetwr3EERMWsHJRtHUDPDTqjmx8J/6
-	 meXA2De0icnv807YQqKXLjBTDCdUhyijCiP4LhbPhP+YvLEzxJ8Xtk21TydFPBUdEX+Tl
-	 jo8fd2X/ufWJT+sn1XsTZx/d/3v4q1pDRx6rj9b5ZKAqrdkScmqTje2MD3jtrWT1Dvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534329;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Xomi89wxsz6bFrn8IdDgsAuv4dca809dchGCMGxTf3E=;
+	b=StYNSLzr8zAVwIshg1JonNfoSTb64xvRZ5DaNC2N6QTCDi0qG3b5HPSi6GWVioyeFR7v
+	 skat3ijH/ZcPEERgP/P+V40WZSCMqega6WAuIafQeMP2TLt2ScBDH+VI75BhDvKhudN84
+	 bnvdrZalSXjbCoD+Zk1yLVG+nAPvbB/wJOqmEGDI0c4nuba4SoMMBR8zJpNqv/P/Sw+4O
+	 0jEx55kM3kioqpZ0vXTKYtklSAzHWegwBX7iicsIpox2LR6fdH4XEVntQ3FygT6tBBDKF
+	 U23Vy3TzFebwOceltuPE9JVRZFnmoHvttnEKcrnvlDZvY8JWx6ngOM1luQ6mGSiAJQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oX73RFGh;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGlofvzV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57244606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:05:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57244606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E3E606A334;
+	Thu, 17 Dec 2026 19:05:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oX73RFGh
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd82ab7a80so3035e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:05:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797534314; x=1798139114; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A8EzpFKvVbZb4ZIYA8ilCSx628hhDJ1iFe9x4YMt2BE=;
-        b=oX73RFGhzIxVTy/t5HzaTChclrOZOde4F8w0gy5vmgMRj6knetqi+8r1Qgb58kPR2c
-         wgMXgaGFPVAaD0ZEFwbnWqHICWLRwkHSyByLM6S7zBTN1cYs2uwm4rLjMLvhAIfn8XtR
-         g2nzNqmsnJd72rVDfhv31aodKcfYoQRDEfwGfmsvohGFIkiiWlFJR3Rp05fD9jV29Pb2
-         qD+8ZYpx2lOlNgIfGIUI6/odMrKL/RxOW9tovGhB9o8E4SeUYXfbtnqaHkXdf+NteKGr
-         gYuYje3lfbsVFoRV9azhoE6i95Dszr5E7MspIsWm9cTXeh5htn+uk2VeGY3tiS2pKHGv
-         Wnvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534314; x=1798139114;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A8EzpFKvVbZb4ZIYA8ilCSx628hhDJ1iFe9x4YMt2BE=;
-        b=RVpEc/zY5nytpJn4zKSQpEspNgyp3Mgn137O/nAbkSQS6FF4iGHQxA1dIPpviv45R9
-         PCSG0WG/aiFMsZE5CvZ9vnbe4ZOQf+SAcQEKyx53KssnDLIO/kanI32+vWQaqIJzw0Yd
-         ItNnYuGwSwXea47UMDWNRiQvdyugLxfxYAph07WANcC4bO2ZRjXl9HldTUhPI1srx4AL
-         PmrLdZLi3tvSzTKikT+ynSdJauzy07ZqZuSfz8kI9U3AWaImYBnRgTp4TS4Ze+U64E9j
-         AmoLnpnMxG+n52PJQ90iSBtVaweG6KjAyytsm6NGG2qU4HM7jEvGl9vn3oy8N87LXoBD
-         WuvQ==
-X-Forwarded-Encrypted: i=1; AL+hErFphioWMOxA1mnljWb0aQZRWyFerAfQRL0NydI5i/MWSpIFaoJv6YeQAA1GIWG16VekAuh9fVhsn7YN6x0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBrXXTpGGgg83j9LnyWlqesljoUdYJV4sVpfNdbcMJ4LrRo+h3
-	+W9KH7dfZYrovixXKrV7KF3tIldY7/oxi2wNn/MS5D5hY58Fh8vwQBXjNRrRMoiMlg==
-X-Gm-Gg: AZFdTZd1cuCcK1gZCSGE0nTiXLltdbZBefc0URKxlQjWXn+0Iw6T+VBQU1OZ57+YjPS
-	wEBwQJEiD2B2Gl81NSdT+0ZLt4rhn9Mj6jFppv4Hggp3jAA1nrnXqFsQMBrGbESZ0cxgARzPlUN
-	EpdOdWLtCcH6kgg0uYLNBegoc+y/hJQcdbiGUCR0q5ywsZG89UMFOjBXCQZuUX+II7zOfE8RBSG
-	5uM7aCxspBWqDoPeuOMaZJfkpb3EkRA+2KOrEEnJcESw6bneNoQs8oIdV9e3mpnCiZpg3WLiyTG
-	s0xc3dNWKpopxF7mskzf+Rt6ONtZ0sopP89wpwanoqzWYYA1672+KL7MOso2Y3KsQxGxS6WEaVS
-	NUCJJk7qI1s2cPOvE5ebCnWK+eiSjI4dIxtWrt4roeUqom1wPSNmf83DrO+BcoNyQx4pmyIVdYd
-	KSUWfmGoNuoGX/ufHGnlbemuA0RQy7u2Ne/ASw6D3AfwlwUMkJCHN3jE3bFmgbIV6cim5cGex1j
-	3CIVlqyNha/SQKOHmT5wbANeNvaqqwzntl+iJ8xX+L5RB9Ys53nMB6EZO5wQSft6aGYZW3c1AQu
-	bqaD+Usj5ZzQjIcf4g0y694O9feYo37ieEzrQd+FDgR9AvA7Ipu3fEn4vY8anDG3UmAIg5yFvpV
-	7IDa709sMcMprYQBf
-X-Received: by 2002:a05:600c:c088:b0:4bb:eb00:e0ea with SMTP id 5b1f17b1804b1-4bda485b11amr12995e9.22.1797534313247;
-        Thu, 17 Dec 2026 11:05:13 -0800 (PST)
-Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm222199055e9.0.2026.12.17.11.05.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:05:12 -0800 (PST)
-Date: Thu, 17 Dec 2026 19:05:08 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Nicolin Chen <nicolinc@nvidia.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
-	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	shameerali.kolothum.thodi@huawei.com
-Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
- VSMMU via RSI commands
-Message-ID: <ayQyZGV5zezIJVAy@google.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
- <ayLIW_pfXCMyldTX@google.com>
- <ayLb0nMus7Nw6dHx@nvidia.com>
- <ayLpwmTtdOXym2V_@google.com>
- <ayMLTHgvf+ujUe3h@nvidia.com>
- <ayPIwqfWpLVZYClX@google.com>
- <ayQbBpmBdgxUoymV@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGlofvzV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B254C1F000D9;
+	Thu, 17 Dec 2026 19:05:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797534329;
+	bh=Xomi89wxsz6bFrn8IdDgsAuv4dca809dchGCMGxTf3E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LGlofvzVMQ8tUL3TlNhdjTEq1R2X7LmWnno7+5Ou2Uybm1tIO5v9NOPrcmAqJsUaa
+	 qAZXVy6R2IbxDMYBDJarUvmMhhPQQdQggLgimEWqGeP5TI80Gn+V+G+OtVrHJTYNEu
+	 AYyl+ehzFBRtsysqq4As41C6bM6v4O6clq/CwspTE1E4UK4G74Cwt0igizEx9sK8CB
+	 hPRTvAsFq3p4Gyw5WRpuq5y4EhUUfipLE/FLlVhlR2Tgm7p/VpmPTv0qgWhLVq7XL6
+	 j1diufBq2EJ3ShY9jQn0b24BZVNy0Srt4aKK+K20KJXAerCglX9sJua6ZoWUSZ1hex
+	 MfFtXsL0rzP+Q==
+Subject: Re: [PATCH net v7 08/10] net: phy: smsc: wait for LAN83C183
+ power-down recovery
+From: netdev-bot+sashiko@kernel.org
+To: f.fainelli@gmail.com
+Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ hkallweit1@gmail.com, linux@armlinux.org.uk, shaojijie@huawei.com,
+ runyu.xiao@seu.edu.cn, mmyangfl@gmail.com, hvr@gnu.org,
+ danny.kukawka@bisect.de, mugunthanvnm@ti.com, sebastian.hesselbarth@gmail.com,
+ linux-kernel@vger.kernel.org, manuel.lauss@gmail.com
+Date: Thu, 17 Dec 2026 19:05:28 +0000
+Message-ID: <179753432831.3147.13834309926149047275@kernel.org>
+In-Reply-To: <20261215040455.33732-9-f.fainelli@gmail.com>
+References: <20261215040455.33732-9-f.fainelli@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,84 +66,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayQbBpmBdgxUoymV@nvidia.com>
 
-On Thu, Dec 17, 2026 at 09:25:26AM -0800, Nicolin Chen wrote:
-> On Thu, Dec 17, 2026 at 11:34:26AM +0000, Mostafa Saleh wrote:
-> > I agree the VMM is not trusted, but the FW must be trusted by the
-> > guest kernel along with the tables it provides.
-> > 
-> > In normal KVM, that's not a problem as the VMM can corrupt the guest
-> > in many ways as it can access its memory. For CoCo, the model is
-> > different as the VMM is not trusted, the hypervisor/guest bootloader
-> > have to be involved.
-> 
-> I agree on the your point at VMM.
-> 
-> But one can argue that FW (e.g. DTB) is supposed to describe the
-> HW accurately, as it's not a "config" to turn on and off certain
-> features. And the realm SMMU on NVIDIA chip does support CMDQV.
-> So, such a FW describing CMDQV is accurate.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-No, this is not about config vs HW, this is virtualization. The
-hypervisor provides a virtual platform (with device passthrough in
-some cases) and the HW description presented must match it, that
-includes IPA, virtual SID, GSIs and interrupt controller, supported
-features, CPU topology, etc... and many of those have nothing to do
-with the real HW.
+Low priority / nit picks for your consideration:
 
-For example, KVM hides many CPU features from the VM, or vfio-pci
-will trap and emulate the config space (vfio_pci_config.c) for the
-guest and it hides many capabilities (/* not yet */) as PASID, instead
-of the guest figuring out it is being virtualized and ignoring it
-from the PCI driver code.
+- [Low] In the configuration this series targets, the LAN83C183 recovery
+  delay can be skipped without any warning.
+- [Low] The new smsc_phy_driver[] entry (drivers/net/phy/smsc.c:705-708)
+  and smsc_tbl entry (line 916) match PHY ID 0x0016f840/0xfffffff0.
 
-> 
-> Instead, it's kernel's job to attest the HW. Since kernel hasn't
-> got a way to attest it via RSI, disabling it in the runtime is a
-> reasonable way.
-> 
-> > But the DSDT is still generated by FW or the VMM in that case, no?
-> > 
-> > And again this is beyond the cmdqv, will RSI provide a validation
-> > for each firmware property the driver consumes (as
-> > "arm,instdata-override")?
-> 
-> It's not really "beyond" because they are very different:
-> 
-> "arm,instdata-override" would end up in the STE in the IPA space
-> where RMM has the full access so RMM can validate it.
+--
 
-But how would the RMM deal with that, would it ignore the guest or
-throw an error? Anyway, this was just an example, there is still
-dma-coherent or in the future other bindings can be added that alter
-driver HW config, and in that case the RMM might not be aware of it.
+net: phy: smsc: wait for LAN83C183 power-down recovery
 
-> 
-> CMDQV's MMIO range would not be attested by the RMM since we are
-> missing the corresponding RSI. And it would be wrong that kernel
-> carries on with it staying in the shared space. And RMM wouldn't
-> validate either after that.
-> 
-> > We have to assume the firmware description is trusted, otherwise,
-> 
-> Robin's remarks on rejecting RMR in realm suggests differently.
-> 
+This adds a LAN83C183 entry to the smsc PHY driver. Its resume callback
+waits 500 ms after clearing BMCR_PDOWN, but only when the bit was
+actually set. The ID match also covers the LSI L80227, which uses the
+same OUI and model number.
 
-Robin says that the RMR is a firmware bug and should be rejected
-loudly which is different from assuming what features the RMM have
-based on is_realm_world().
+Link: https://pdf.dzsc.com/LAN/LAN83C183.pdf#page=44
+Link: https://datasheet.octopart.com/L80223-LSI-datasheet-11757091.pdf#page=73
 
-Thanks,
-Mostafa
+> diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
+> index 30e9d22c8d1a3..10466b2574eb4 100644
+> --- a/drivers/net/phy/Kconfig
+> +++ b/drivers/net/phy/Kconfig
+> @@ -421,7 +421,7 @@ config SMSC_PHY
+>  	tristate "SMSC PHYs"
+>  	select CRC16
+>  	help
+> -	  Currently supports the LAN83C185, LAN8187 and LAN8700 PHYs
+> +	  Currently supports the LAN83C183, LAN83C185, LAN8187 and LAN8700 PHYs
 
-> > we will need to add such defensive checks everywhere which breaks
-> > the point of virtualization.
-> 
-> I think that check is needed where FW could open a path that the
-> RMM can't see.
-> 
-> Thanks
-> Nicolin
+[Severity: Low]
+This isn't a bug, but should this help text also mention the LSI L80227?
+
+The new smsc_phy_driver[] entry and the new smsc_tbl entry match
+0x0016f840/0xfffffff0. The comment on that entry says the ID is shared
+with the L80227, so smsc.ko will now bind L80227 PHYs as well.
+
+Someone with an L80227 board who reads this help text would not learn
+that the "SMSC PHYs" option is needed to get the delay. In phylib, sysfs
+and dmesg, an L80227 would also appear under the name "SMSC LAN83C183".
+
+The help text was already incomplete before this patch. LAN911x,
+LAN8710/8720, LAN8740 and LAN8741/8742 are in smsc_tbl but are not
+listed here. Since this line is being edited anyway, could it be made
+complete?
+
+[ ... ]
+
+> @@ -684,8 +685,33 @@ int smsc_phy_probe(struct phy_device *phydev)
+>  }
+>  EXPORT_SYMBOL_GPL(smsc_phy_probe);
+>  
+> +static int lan83c183_resume(struct phy_device *phydev)
+> +{
+> +	int ret;
+> +
+> +	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	/* The PHY needs up to 500 ms to restore operation after power-down. */
+> +	if (ret)
+> +		msleep(500);
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Can lan83c183_resume() be skipped without any warning in a plausible
+MTX-1 configuration?
+
+The au1000 MAC attaches the PHY at platform probe time:
+
+au1000_probe()
+  au1000_mii_probe()
+    phy_connect()
+
+With CONFIG_MIPS_AU1X00_ENET=y and CONFIG_SMSC_PHY=m, smsc.ko cannot be
+loaded that early, so the generic PHY driver binds. Loading smsc.ko
+later does not rebind the device. phy_resume() would then call
+genphy_resume() with no 500 ms wait.
+
+arch/mips/configs/mtx1_defconfig sets CONFIG_SMSC_PHY=m and does not
+enable CONFIG_MIPS_AU1X00_ENET. A user who enables the built-in MAC on
+top of that defconfig would still see the reopen hang, even with both
+this patch and "net: au1000: keep the MAC stopped until the PHY link is
+ready" applied.
+
+The commit message documents the CONFIG_SMSC_PHY=y requirement. However,
+the MIPS_AU1X00_ENET entry in drivers/net/ethernet/amd/Kconfig only
+selects PHYLIB and CRC32, so nothing in the tree enforces that
+requirement:
+
+config MIPS_AU1X00_ENET
+	tristate "MIPS AU1000 Ethernet support"
+	depends on MIPS_ALCHEMY
+	select PHYLIB
+	select CRC32
+
+Would adding "imply SMSC_PHY" there, or updating mtx1_defconfig, be
+worth doing? No later patch in the series changes either file.
+
+> +
+>  static struct phy_driver smsc_phy_driver[] = {
+>  {
+> +	/* LSI/SEEQ OUI 00:a0:7d, model 4; shared with L80227. */
+> +	.phy_id		= 0x0016f840,
+> +	.phy_id_mask	= 0xfffffff0,
+> +	.name		= "SMSC LAN83C183",
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215040455.33732-1-f.fainelli%40gmail.com
