@@ -1,155 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.108
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797542695;
-	b=oGiDLs+C39eLkK0gXk9hUXm9x9CoPmFivauHorituoC2cKIRJ1ljzUc71hIZBFtPUjvF
-	 mYzm1Xw575ehwp4kw0kToda8nBxBZQUlt+AN0f1iOaUpdaX30DXCEoynTzaFDKkd5ewkj
-	 F7FQ49qDcRu7Highy4HI/qO2Tbzj0OdssNb2nYZpHmExBE9mH7kT2qqh03j2ysaESgMnV
-	 HqjIlixLTdIS7FyvLG/EZSAE9ZwCbo5Jmgl2RWvGIuc4BOvHs+Gt7XUPo448/121uOzf2
-	 D4hra/apwwCnM+32vnybSXm41UA/jGHk3lw7cb8TVSHOBevx/IGjX4cI9yna7R8nOuQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542695;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 dlp-product:dlp-version:dlp-reaction:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1+b8PUsMX4l0PKPH3DCD/UtghrSdqPWvCP+In8sl5L8=;
-	b=tvB8UxX6WsCpwrc4RiQovrwIBg7KTNbQMmSLqby6pDjWDkxkinzh/omHDgOgiBtaXYRI
-	 39UCZfhAc5BpDfSg96/A81+jAadsgB8IAgteJ+IpqVrZ/fWTSCwc9lGQFCdUoJ+TEXMKl
-	 WBXyVmQ+pdYQF47Fp6zRxCHriyslNphGOYpIS4/podiUEIPvvPDJlToDWXj/AmK1lWi96
-	 KX5BBFd8E3uAle1eGoLR/CUU4yKH5Ly5YK/WnoySndy3ESXawBmM8U6HUTZAaSTDhiGeY
-	 y0vD661ZIKfyTlXilLZrzhlNWgFvfNsA4a6dM/FMpILDspVUT3lMuh3Bo6dciR53LCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rambus.com;
-	spf=fail smtp.mailfrom=rambus.com;
-	dkim=pass header.d=rambus.com header.i=@rambus.com header.a=rsa-sha256 header.s=selector1 header.b=CU3HHlnX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.108
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11020108.outbound.protection.outlook.com [40.93.198.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797542737;
+	b=iOTkaeEetJkQVY2Ve+krMgf84MuFX5ZUgJzNamf/nRyVANsl2+/kDkHddOLvCFoDuhd1
+	 t1kxGlnu9WYMSvG3ECIcGSifTW5c2MieNkuMTC6u1sxcSUOC6usClsnZrivFZ/06Wd1mM
+	 n/X8ZS5jtR700b6o7bWZvvhjGER2ZcQA3P85grty/iibTY5BLkR/gI83Q0SH9jvgaogkX
+	 Uxi4e4IBossACL6L+7jfimFcty0N7A+1dQ1lkC+RBwT5ZIDQUIeOVNOVAsYClqKgc9VnA
+	 evYMnr06V3/8Tw7gEywosVGE7Z2QwvWBsumUZ+XtjRuxkqOQghYmKlm91pTdCqVRynw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542737;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=f+mtmrIIn8w4MmfArqQtSAstHmaYEm2SFjZ1hjdCUvI=;
+	b=41nRez/OWTDKzmYRz86vSPVbysb4Wk7bJZdzlGpw+PMtrw/wRtUxawQm+uTN/w2CoXwV
+	 K8qVS3JdShSBSaIdhd3+x/wa51MRSUMdB6uOijWSRK76Jc9p9K3HH8mHA8eRl6b18jyrE
+	 ueAwP0hXPscuguXFKQ3wxZaCtnsEQUIdcevqhWLw1JJ9IH3YsNgs+FLo+wpUz9KqmmU1Z
+	 MAA/jrQxQz8XD6jZa7UXjkgMBVvOVIFIPtJanZ2SToVUCT+mFf30vMGh4/oVaVHSf6Xgv
+	 F1b5aEmxJHwiAL2wcy2drsdbDXJulRZfytVPdxOpmkrIZRmu41tGT7iJBvlcRTNuRpg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EO6lgfla;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415B6606A337;
-	Thu, 17 Dec 2026 21:24:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 415B6606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rambus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=rambus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEA4606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:25:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFEA4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rambus.com header.i=@rambus.com header.a=rsa-sha256 header.s=selector1 header.b=CU3HHlnX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aaJVWOlIib6kC1W+ra8AozLCB50nIVG1w13wSKa2FEeQfs453Fvs6oTn1ChI851GJnEoNq7LqA48fjBQ7f9XEwd2Q9IC2ZNtgvO/7+cI2nvgV9fRlgK7dl38MPa0+S3BG+cUMDIMnHBR/zPaDN7+BqF2Ubv77oDzNLItw553ZMaYRA0YnanwWVrKOMuRBEnoTsU1ipYzhmnYeTchfeUF3l19spMnhMsAo1wuNE22XsIvLpC/OohzpvQY8Iq2KnqBF9LdRsTw3MPho4t9xahRkP/KMhjjx16UxT347eFaQWLx6Dxm8ARpbJaxNrD8yhmHTDz6Igc59OKMjHj+jWFjng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1+b8PUsMX4l0PKPH3DCD/UtghrSdqPWvCP+In8sl5L8=;
- b=b/2aVoIq2yAhPrd3Al6Akawd+byUgcdwaRevmUrc93ky4HovHOMg/wdLodqmLJlrIG4AdF1Px2BEYTtaFXGw9tcfKrCY1oA9s/qnOymuONxdBew9/S5oT7aah4j4I3zb1fy75cw2nfeF1EoGg/mzyP5CmoEMYO/7mbCqCqL/O1EH7rnKcc4L7YS75eyDd5Rks/wLb35mZ1STWVIzn0DS8bBvQLCetncapyEAlsgiHmLbuFyEYhPGl1v9hwqP7djnBKanU3/qiZcaoRUWFeVZeaTbTF7BNJOc105E1lwltvDQLrlCSFjDpyUj5f7vTk0RIscgSSfea9YHqlfRy8QFGQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=rambus.com; dmarc=pass action=none header.from=rambus.com;
- dkim=pass header.d=rambus.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambus.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1+b8PUsMX4l0PKPH3DCD/UtghrSdqPWvCP+In8sl5L8=;
- b=CU3HHlnXIMvcKiJxPqM28KIbfNjW6PWe2NnfjtSamrA56xufEMlG8wcMNpO/VmQzHQ0AmfSKyiis9w8SWCgBpNMmFEVZyDjoIhOZc+ZW19yQCNuRi4/3jAwG6mUbxM/NxyICEWj7Id+oA7oNTw+D381tA4+Y4JJna4YjVWaSs2nDnKP1WeSXsKdJu0Or5Z3YJqk/F2oPUMr8Zp33j1hw3Q6VEJStR7e21bX0F+R4E5OOdmyGDeCxkBKj5I+toJQ6XT2d3f+HDwpRdQnzRkz5xnBE2d6W5DIp0ZeIXXH4XmBZnj4M31KCqeUFV/dso6eysGdMnPd3fFz2pCyBkwQYdw==
-Received: from CO6PR04MB8347.namprd04.prod.outlook.com (2603:10b6:303:136::22)
- by CH9PR04MB10094.namprd04.prod.outlook.com (2603:10b6:610:345::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 21:24:50 +0000
-Received: from CO6PR04MB8347.namprd04.prod.outlook.com
- ([fe80::b435:8025:e6cc:5233]) by CO6PR04MB8347.namprd04.prod.outlook.com
- ([fe80::b435:8025:e6cc:5233%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 21:24:50 +0000
-From: "Ousherovitch, Alex" <aousherovitch@rambus.com>
-To: Eric Biggers <ebiggers@kernel.org>
-CC: "Krishnamoorthy, Saravanakrishnan" <skrishnamoorthy@rambus.com>,
-	"Wittenauer, Joel" <Joel.Wittenauer@cryptography.com>, "Nguyen, Thi"
-	<thin@rambus.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S.
- Miller" <davem@davemloft.net>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jonathan
- Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	<rdunlap@infradead.org>, "linux-crypto@vger.kernel.org"
-	<linux-crypto@vger.kernel.org>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>
-Subject: RE: [PATCH v10 0/5] crypto: cmh - add Rambus CryptoManager Hub core
- driver and AES
-Thread-Topic: [PATCH v10 0/5] crypto: cmh - add Rambus CryptoManager Hub core
- driver and AES
-Thread-Index: AQHdgePxFnj54r095EGt/Z0e4bZEm7daLGEAgARIkFA=
-Date: Thu, 17 Dec 2026 21:24:50 +0000
-Message-ID:
- <CO6PR04MB83470DD7BC01B15711EDBEE2D75D2@CO6PR04MB8347.namprd04.prod.outlook.com>
-References: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
- <20261213002248.GC114276@quark>
-In-Reply-To: <20261213002248.GC114276@quark>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-dlp-product: dlpe-windows
-dlp-version: 11.14.1.396
-dlp-reaction: no-action
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=rambus.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO6PR04MB8347:EE_|CH9PR04MB10094:EE_
-x-ms-office365-filtering-correlation-id: 3664512a-23c6-4371-12a7-08df5c842f00
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|7416014|1800799024|376014|56012099006|4143699003|11063799006|6133799003|38070700021|18002099003|22082099003|261021121427099003|261102123227099003|261021123027099003|261022075727099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|10067099003;
-x-microsoft-antispam-message-info:
- /e5T5HUKNwWC+2piDBwrOGw9MjHimrfs+QyPVMJ7/UoCH+aIhOzczexh1JF/mdqh9e6dpX3QdGdZakZdmjB3H+JJeQhxQbeui6bEjudqmkPMa/3fgomwuxhUkHyqpnUc0rzRPwIV4t70Nn6wEExPkowXqYafef111ytZlR03DsL+D1dzQl21VbtERzmo64yzJ65tMoMbOLTDfGjPDh64/jECrNjY2xA2tjI8mMa9GCnjkEq0BDbRkt7PXbQuQI/O/QY3f0ZtX8/RpU/ro+zSslEF7x4aBCCLlLT24MUgsOW+3N8E6IFfSSUZXOhF3SAUgsphTJZiJXD6oFrRG+PZnnv7GEcXP8HnDr+h6xlsqdTn2mdyQnwsxU8xTmkXZqItP5JoWHzOVTQScgodnz7OkGPdhVPmssDXDLsNSisAWARwyRqKEuat3ANkDjmu2AMy5mLDPb6kPV23aVnneD1aa28ODfhx6ff1PH4FA9V/+CFgvNF13RDDPM/sPJOa2bg0lfNWqfm5pL1TWXEO0iQ4IXdmBkinWxY0q9UirEv7jv1gIKh0PyBm4cN/hZhdbfeAmSLTbK9saY57LgeaEhKVa7pHmi2jMpxQAMgrNHzZJjoIydehrJGUv882W5KsVZWk3Wqo144uhAQvkz7wxWKi9GvJlSMgBtl3ZZsEXoHzXBhxoF4S2nNoJ9cxNFP52awyCb++3lKL90BSbVFmRIXvYbbDxEjsHRxWIocVnP9GNhE=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO6PR04MB8347.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(38070700021)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?IujrTCgai0TP8WgmcDc5qTFQoTs2/zI5u2avZCgf+rLaON0xrsXEG3bz0xgt?=
- =?us-ascii?Q?wBKH6jp1hOJsmzAwZ2pnobW9CWa2LDmGad091+0u/Bk4Zeu2F1kW326nvNYI?=
- =?us-ascii?Q?6TELHca8TiWwyxzIt3GLpzrBxxkxNeDq9DBDkejdhWGALXLmGOX5jQs50FLA?=
- =?us-ascii?Q?HEN7uGPdE0WOSCvVmxrE84GNF5fjkPQgLTQ7WkpEHiQuSXM03w4VqzkuXjm5?=
- =?us-ascii?Q?0yZ/qla+8z/Y3fLhU6ooukZ9Mfw4cHNIc2qGMJ9tLzi9MZSxzftbFY1RqvHA?=
- =?us-ascii?Q?vfHUDf7syNWeh+oeDsDrdPAEVbdxv/pBXfMeyI7yipti/fXSC44FReeOiV8b?=
- =?us-ascii?Q?A0wvn1MgK5bKSnrYWwjGq3h5o+DCnw23QMLdqvOLfE50aN3rgHni76LvrjVi?=
- =?us-ascii?Q?7h6B+IV3luldBUF3lAdZsfz+0w/ZfoV43HqTjGgr3Y4XqWnQPqdNPWCjYV+m?=
- =?us-ascii?Q?vxMBp9cljcjmLYY/13jcdYgpSntLqTdfbdwEFmo09+DIfNByN11szq6z2O6B?=
- =?us-ascii?Q?cCQbty2XjVf4gjaeH2d9GmtgXU3RVOTjSs+pT3z8kJ7vAvMgrnUsKk4zhmQr?=
- =?us-ascii?Q?ap3uXfoFwVn2W3qF8Zzr9ycYYJUMbqH12vQ3PYOma3vFAD1qtX6Hb00By5fK?=
- =?us-ascii?Q?IIzmN9XxPo2P1/yOxZIBh6Z7GAvhUDC0amaT3xQLmgiEc5WsM9G4I7AsX3YV?=
- =?us-ascii?Q?A9lQMMWseJ29OOr4PgS8eFlawxlWFbEWpWjztzrlgbcEE/1CC2YrH3Q2+3kl?=
- =?us-ascii?Q?HSsu6IDnERpP7khSviNlp7W5+86Lzo8AH0yKwy4bMmi2KmcDpWKV5XxtZcaW?=
- =?us-ascii?Q?DL6kJzR7y6pCjeOyZZNsJUoApqPlyyVWNK1u1C9sN1Z+uaqJ+gomHd3JYg+r?=
- =?us-ascii?Q?CJzcYW6Sbjap/yBOOhvdN8pPCSi2PPmoXmUDBEPrOFXiTzrmhZaeolmaCIsF?=
- =?us-ascii?Q?VOTzW4+2KrMRbEI8uAO5jqN4oTSAjt5Bjc4JT9XPfHA3yowPKyAejLsf1Bpk?=
- =?us-ascii?Q?CpP09jHbhlHB5qG1rDplmaGGp7GO5QZPZXAOViApv9y8cwnzNMH+n/vNf9bZ?=
- =?us-ascii?Q?yLYYrZHK3IwMNmljwlCdbMtACGG45NjCs1hZE+jCiy99S0Kg6kV0H6gpM6Gl?=
- =?us-ascii?Q?VJaGHD+T/UNBDlrPKSqpKhx5dwDyQFHeJO7O9Ea/XbgYtRuhne2cCX+LBPTA?=
- =?us-ascii?Q?annyjOH6CuAiBgEDjKRlTNfNBMPwd5Q5jQtyMBqafDcWEZVvFbQghrUGSCc2?=
- =?us-ascii?Q?zvOivDrveHsEu/u77f3/uAiAtsgZJeRMxHqwUXKxOEISQRtfg2vsmUa56lRp?=
- =?us-ascii?Q?Q7g9cMeGKDr0vQxEfHspDjVMeT6XQyV4Z/dImnKWg4bS4kb4xFPmAKhdC85i?=
- =?us-ascii?Q?3nSiJepr5EXcSUhuZVbcUXgb5GQk1CVumvdh1dr6O3eDPVCn/cXdJB1SP1PY?=
- =?us-ascii?Q?2BagCMAnDxk9gnFd/9ITAljbEyWTNQnKCc8AdolLWobG+uTb5TOESVrEQmyD?=
- =?us-ascii?Q?dh+MDpfEdE6ZO5EnV7vkfwanxLY+R9xQOUPUaub8M6DAhlVcmEC9NA486bIz?=
- =?us-ascii?Q?E7CByS0P/mswlj7H1nuyWaFMfVXPja9rTxCg8YZvPPwSdqik4TLJqUZHc6bT?=
- =?us-ascii?Q?6hNsr1DMld/6Qjjf0Y+icD//uRnukoa+tbSVPYfvHWwxNw0FSYNTUTcvBorn?=
- =?us-ascii?Q?MwxVtFpkHtv7uhUT6chI7aa3wDne4CGj2ETmHS5dENqnSz9jjVfMQev+FXI+?=
- =?us-ascii?Q?iAmJeTF9gQ=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EO6lgfla
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f02f04a426so9211575ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:25:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797542736; x=1798147536; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=f+mtmrIIn8w4MmfArqQtSAstHmaYEm2SFjZ1hjdCUvI=;
+        b=EO6lgflaewfwpWoX7RTarc/K3NFXPPtcBzU6V95YNeQ3SLkRnbciT7fZ2ueJXobPF0
+         hQZEmy/lOp3ZSRnJTY6o4puzPYpR8asYIPVe2rtvKYvZUyiAXtBHszXNHw2tdCFGfGgD
+         TVbno+JrWqRjZnQXo7BgwNCYALt2GOrqNnYO2nKvauv1+pNzAE5aH6ODbtEbyU1uh587
+         oXxlChlOpUgjPdGagpESG2cbz84ueGpMzaWN3VE62zmK1SNAXdQHfdcMqrErQ6sAOea/
+         eWu8jmp5JsZsWDgAK0ClC6YN+Gx9ZVPZ8xZmGqJ5sKyhgCwuMGvoqz1+f3j72+SZUnxC
+         LA6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797542736; x=1798147536;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=f+mtmrIIn8w4MmfArqQtSAstHmaYEm2SFjZ1hjdCUvI=;
+        b=e2jrgWBl/nb0VCYAeIU4RCHEUNDhEDFCdWBTC8UD3g3lGn1shKsKypOh8FMCoQ517+
+         IEpw1ELiyd6vvKOqRQrqGlS50hWRPxhZjtMglXuTfZqh3N1dPhCzRi4YsPK//6LMLAB3
+         M6xvTUtMJWEP7JexNl5DpFJ7821UuVU14BYtDCz1nnZXHjpfLsEOUL9I1eBlCE4NmJ/O
+         FR1fBlt86ZOxf+Js119f1sqnxI/Huh1gbnVZnvGRGVe/HLJRokeo4yiZSocTlWJD28Qa
+         J5v1Zvja2e5PKPxgPeMiJ+9NdzxfTBoqkBuLuU+jPR1LnHNoI7xjMD1HQPSu4LmF+ZIU
+         I8dQ==
+X-Forwarded-Encrypted: i=1; AL+hErHhrYWfoaNWYCOXP+UzIEW9Kzd6DopRV5x2Iy7txiIM9Xpi1+JqDfPRIBxftOudFEePuVqaXFTWJXhJr5g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0LLZZo6pKUn6vaC91Hh+vT/wj880Q5oW/8PDgSZraQcPy3Rgq
+	TPQihSbtv60TJ2zB2Ju0Ics30BAFBvSSruIdeSHh2Awf8WDTI7NUFGfvRmd7dI7ajg==
+X-Gm-Gg: AZFdTZd+aTvLGdXX7SzPEIwxxsOCsosNhUTMy8RICDvRGwKvziCG6PreKqhm6YDln12
+	3kHRl+nKgasgu0il0etbvk0ARyttQWRG2sYMDsQ31BCULKv17WxKz+swM9PgEZgNc1AyPA6rmPC
+	cjdwc1sImLdhNl6Cn1X2M1i9CpYJkAvUzxQga/vDDJapDPdQKAz2BjSJ9HzPjWWSX2dGlgHeqkA
+	PhdQP+zIMC2qZH1livbYfYK0juT8ITmdlOLZTFNOad2+GjNxJefptjzxj3F12PVvKT0vfqMoi94
+	OWWJJUNDwxHvooobpFk28kVPtHKhYZ5A6fZeU94In7z1o82KTRJl+c4PiPkVUhzJNzZr0zVPdom
+	7aVVjeVdhP8wISql+hPS0WvCaF0FJFHFhcRoFiFzetcCiHuFmjUKR7XQLW/Siov4hkcMZlu2EJK
+	ihd1I4MjUNtCHIWsG6tuZN4XEqnGbD7EdfhsEzmL+vuuI7J3PRvOu4nr21/pu9hSC95te31fhl0
+	ngTlvGjD5zEJesT3MuyQQ9USbbEMkjg0kHm63XlUj1zW9aX8boDl1G+cOt6kJSC1xYzw6ke/ZL8
+	2AU0wpJxtfYZAugvu1WxgGklqDPzOLOZKL7OvLCpAktIiwgwZWkrWgZ63Yx1QCXNJ0KadMeND0l
+	DGW0IOa3M6Q==
+X-Received: by 2002:a17:902:f792:b0:2f5:33a4:4671 with SMTP id d9443c01a7336-2f56b692cc5mr802555ad.52.1797542735506;
+        Thu, 17 Dec 2026 13:25:35 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56d11sm82262935ad.33.2026.12.17.13.25.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 13:25:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -158,102 +88,74 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-OriginatorOrg: rambus.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO6PR04MB8347.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3664512a-23c6-4371-12a7-08df5c842f00
-X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 21:24:50.3656
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: bd0ba799-c2b9-413c-9c56-5d1731c4827c
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: lpnpECYeMPECLp1a61dkT/CsaINn6PWY7Gdpk2dJEdFV5WKKOt6LJRCee8ZnxgIGPTuYa4sSOS3yGYesMXnVBPu7gBDRsd/LUs0pTCqjXsQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR04MB10094
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 13:25:33 -0800
+Message-Id: <DNNBPVNBB9C9.C8HJEKDYWXVK@google.com>
+Subject: Re: [PATCH v4 3/3] vfio: selftests: Test BAR write faults after
+ clear_refs
+From: "David Matlack" <dmatlack@google.com>
+To: "Mina Almasry" <almasrymina@google.com>, "Alex Williamson"
+ <alex@shazbot.org>, "Peter Xu" <peterx@redhat.com>, "Andrew Morton"
+ <akpm@linux-foundation.org>, <kvm@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
+Cc: "David Matlack" <dmatlack@google.com>, "Shuah Khan" <shuah@kernel.org>,
+ "James Houghton" <jthoughton@google.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
+ "Raghavendra Rao Ananta" <rananta@google.com>, "Simon Song"
+ <xinmengs@nvidia.com>, "Matt Evans" <matt@ozlabs.org>
+X-Mailer: aerc 0.21.0
+References: <20261211190049.1029532-1-almasrymina@google.com>
+ <20261211190049.1029532-4-almasrymina@google.com>
+In-Reply-To: <20261211190049.1029532-4-almasrymina@google.com>
 
-On Sat, Dec 12, 2026 at 04:22:48PM -0800, Eric Biggers wrote:
-> Is there any evidence showing this is actually useful, compared to just
-> using the existing well-tested and supported CPU-based crypto code?
->
-> In almost every other case, offloading the kernel's symmetric crypto
-> operations via drivers/crypto/ has been shown to not be worthwhile.
+On Fri Dec 11, 2026 at 11:00 AM PST, Mina Almasry wrote:
+> +static int read_hpage_pmd_size(u64 *size)
+> +{
+> +	unsigned long long val;
+> +	FILE *f;
+> +	int ret;
+> +
+> +	f =3D fopen("/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", "r");
 
-Thank you for the detailed review.
++1 to Vipin's suggestion to move this into lib/sysfs.c, following the
+sysfs_*_get() naming there.
 
-CMH is a hardware security IP block: its crypto cores implement
-side-channel (DPA) and fault-injection countermeasures that the CPU
-implementations do not provide.  The driver lets in-kernel users run
-their operations on those cores, with that protection.
+> +static int read_vma_smaps_info(void *vaddr, struct vma_smaps_info *info)
 
-> Most in-kernel users of symmetric crypto do not use or support this
-> obsolete style of offload at all
+[...]
 
-Kernel TLS, IPsec and MACsec accept asynchronous implementations, so
-they can use the driver.
+> +static void clear_soft_dirty_refs(void)
+> +{
+> +	int fd;
+> +
+> +	fd =3D open("/proc/self/clear_refs", O_WRONLY);
 
-> Is there any demand for this patchset from actual users, along with
-> benchmarking of it vs. the pre-existing code in a real use case?
+Same for the procfs accesses. Move read_vma_smaps_info() and
+clear_soft_dirty_refs() into a new lib/procfs.c (with libvfio/procfs.h),
+alongside lib/sysfs.c, so other tests can use them and the test itself
+stays focused on the fault sequences. Use a procfs_ prefix for them,
+like the sysfs_ helpers (e.g.  procfs_smaps_info_get() and
+procfs_clear_soft_dirty()).
 
-CMH is licensed as a security IP block.  A silicon manufacturer is
-integrating it into an SoC, planned for launch in Q1 2027; we will
-share the details when they are public.
+> +	/*
+> +	 * clear_soft_dirty_refs() stripped write permissions from
+> +	 * vma->vm_page_prot on the unpopulated BAR mapping. Fault it read-only
+> +	 * first, then write to exercise in-place write-upgrade
+> +	 * (wp_huge_pmd/wp_huge_pud).
+> +	 */
 
-> Note that at least one of the claimed use cases (dm-crypt) does not
-> actually work with this driver, so that must not have been tested.
-> Earlier versions of this patchset also falsely claimed fscrypt as a
-> user
+Don't refer to specific kernel functions or struct members (e.g.
+vma->vm_page_prot, wp_huge_pmd(), vmf_insert_pfn_pmd()) in selftest
+comments. They will get out of date as the kernel changes. Just describe
+the behavior being exercised, e.g.:
 
-Both mentions were an honest mistake, and they have been removed.
+	/*
+	 * Clearing soft-dirty write-protects the BAR mapping. Read from the
+	 * BAR first to fault in a read-only huge mapping, then write to it to
+	 * exercise upgrading that mapping to writable.
+	 */
 
-> Some of the proposed algorithms like "ecb(aes)" and "xts(aes)" are
-> effectively dead code.
-
-Agreed; the next version drops them.
-
-> Two other users, SMB3 and Ceph, that could
-> theoretically use this driver via "gcm(aes)" can pass messages > 1 MiB,
-> which this driver actually fails to handle correctly
-
-The next version handles them: requests the hardware path does not
-take, including those over its size limit, run on a software fallback,
-as Herbert asked on v10.
-
-> The driver also has a lot of overhead, such as excessive memory
-> allocations which can fail, global spinlocks, and global kthreads
-
-A request whose buffers cannot be allocated now runs on the software
-fallback rather than failing.  The driver copies requests into buffers
-it owns because the device has no DMA-stop primitive; after a failed
-recovery the driver must be able to keep every buffer the device may
-still access.
-
-> There's also an idle 200ms watchdog timer
-
-Fixed: the watchdog now runs only while a request is on the device or
-a mailbox is recovering.
-
-> There are a lot of indications that this was never tested with *any*
-> actual in-kernel user, besides maybe the crypto test suite.
-
-We now test the driver under kernel TLS and IPsec and check that their
-requests reach the device.  The tests pass on QEMU (riscv64 and arm64)
-and on an FPGA with the CMH IP.
-
-> There's also been no indication that this driver would work on any
-> upstream SoC -- which is a requirement for upstreaming too.
-
-CMH is being integrated into an SoC by a large semiconductor
-manufacturer; the SoC is not public yet.  Meanwhile we test the driver
-on QEMU, with a model of the CMH, and on an FPGA with the CMH IP.
-
-> This hardware may be useful in other contexts (e.g., firmware, secure
-> boot, or hardware-isolated key storage), but that does not mean it is
-> useful to expose it through the Linux kernel crypto API.
-
-The side-channel and fault-injection protection applies to the
-operation itself, so the crypto API is where an in-kernel user can
-benefit from it.
-
-Thanks,
-Alex
-
+Same for the comment below about zapping the mappings and faulting with
+an initial write. Referencing the kernel functions in the commit message
+is fine though.
