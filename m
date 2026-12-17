@@ -1,69 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540868;
-	b=ONTD1vYEUAEc71Kmk7QN7QcTZFZqUYRGVLdT/Fx0EJ86jku62aBVvkrjApPlLTmg8oBU
-	 DUWLTa343avS/Y7uCu1rSuAo0Mv+az3SBk+8/hHjMlTzsBA2gqzCswBbquFqcKkbQxI0H
-	 g22GeHTcN+U/cMxsf2JYK8+hc8Az1zGtyRoIOitHszfv8J6kS2hScQdDBkHtdJDNDzaU/
-	 4ZM83wDs2Ao+pGR5qsXOwdiXCCTQNb3dprhi6RJRE4LMnn8Xwnm2+phvAm6cAXip50ao0
-	 RwJ+mb3XaitBC97DL+DZU0TFpExbf1AUzSi0nS7p1QN/wL9WZLxwlG2GM4YY9EJJMgw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540868;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=z4Oq1pC8AyvYRFjoZMnPZ59R5ANz3BgHXtqUwnYpFrk=;
-	b=twWibnfk6bZf0+1Y8JHSgkqvzlZDns098jPYOx33KarzVxWw54Kzbl92VpXbkOFxpo0i
-	 uM3FvSBKf0MAaeVdJaGLuDsxSD5t6UF4pTKVFZwpzrZDNcS3cftBJ8UhRj/p+TK2yjqsU
-	 386Z3Xv1B5oMTjBKA5kEkgzKjvlovgrgG3EgAltyah55FuSJK2I9O11VnbXsSaskogsdL
-	 DU1hEQKLCDVcccT9LSnmPYQMoGM/Rq2h7aDqe2kbVU8bg8vCnvwFb8DLHxdHBwaJpOzAw
-	 54LI5u68+SN+aWyb4Imvk0o3BJUUaqBoF6468+qUUhCDXvWr4f8lH/s54CUPe0JMUtw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8SZkSb2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797540924;
+	b=ZCkialtpSBnK7D/xTRQWhOpcl7TniKMkylvGt1rjOEAKMuTLldGvpMK4AfyzZ/e/aUNN
+	 LOcR7bvHouVIzuR/l8w2wQh4oXCXshZLw/ThnLKR10JL+bGQp54qY1dpBveylRC0Fq4an
+	 hTzvJBSv7hSF7kjHf8/loY5wHIfF7IYai+Jxbh2fMjt8MKg51kxKLTweNBUkS3rRWeVvH
+	 nLVO076nED4SKP3NLgm4P2FXjif/b2V1D33+mBDWJNnM1rTURgpafSsqTuGiLE6Iennfv
+	 PwB+f0gfO1uET5eYF0Pr3TLAZh9kx38hXoJdf5Gs7PTHy3x8DebVBFkstKVWehGZEWQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
+	b=G+J5e2YU6Tl5MfvxLIcTBs1Lv8q7rX8axKJbVmp0463eUFsOPoY7OV+S+e+Ug3hGmxOS
+	 u/69tHSCAyplCTip9oD7VNDuDKTdJHkQLOH6pfs7crGHGu8VrnV2o3KXRKCpcd9G8ZrOo
+	 fgZqvVKV1QBHoSB8hyoBiItCm2RWr5PAfgImqAcd72CgzOR0ZYdix6Z9vJwipna+megnw
+	 hTPUwmhen8KPxTVO1rO/3D4S1q4tEXHtHuMweu9ZagxVhwU7UNDwv2NmK6fYLxeMrIi5G
+	 HXx7sBa1POn1U/RDjBrDUGcHvsz8Ni80BArxCZJSbhBMpgSt5DLpy/DMOYOcMlK+Xqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BmWvp/lh";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE518606A31D;
-	Thu, 17 Dec 2026 20:54:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39219606A332
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:55:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39219606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8SZkSb2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786D31F000D9;
-	Thu, 17 Dec 2026 20:54:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540868;
-	bh=z4Oq1pC8AyvYRFjoZMnPZ59R5ANz3BgHXtqUwnYpFrk=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=m8SZkSb2eGgSQy1xdBT98jTWRKw6kPcii9aVrFZ1JtnX6t5IXLLjVxfbpcqoNUXd0
-	 gv5WTDo1bhY+UGXIfGF35ui5rf4u0iBNHTCYzSOFvEOOPkxsb8EnWlCJiUh/mBnmgf
-	 DHxD3j3qGucyeeIJgt7jtzl+hgcXkx42t6ApSDCI7xgYs0FHIqqsXFcBmqZtFuZBkp
-	 BOe1Pqa8fYkIAuevjpa2W5qGwlEyuw4ubIHTz/WLVqU/KHgoA270QZdJd7Ohb+y3SY
-	 WKBOQeeQ60yqPpnH/OpZ43NZdpxHCokbo8eVs8a0ARCmUYz2SPgIxFb2Zt7MikiHvr
-	 QHfXWKFSOg9Fw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 2FF49CE0421; Thu, 17 Dec 2026 12:54:28 -0800 (PST)
-Date: Thu, 17 Dec 2026 12:54:28 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Fengnan Chang <changfengnan@bytedance.com>
-Cc: Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
-	Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
-	Christian Brauner <brauner@kernel.org>, willy@infradead.org,
-	linux-block@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an
- RCU-only fast path to bio_associate_blkg()
-Message-ID: <6c6ddd3a-e3f5-4127-9b34-01e39a4bd052@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <cover.1796614246.git.changfengnan@bytedance.com>
- <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com>
- <20261208092216.GC1809@lst.de>
- <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
- <20261211032049.455048-1-changfengnan@bytedance.com>
- <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
- <20261215090414.1567292-1-changfengnan@bytedance.com>
- <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
- <20261216072454.2659889-1-changfengnan@bytedance.com>
- <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmWvp/lh
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67db3a48dc6so1127809d50.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:55:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797540922; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eabu0iJ+fTjJUyLBtXibn1BPPFnF7+4KikrP14QL4fkrdJRhjGeaeDBby9iP8cYkgm
+         2gEa5vlJKBFsO0Yoi8tHna5bSQ+J1NViY9X64rBRzEPx4gN8/e2XJ+YcsI753S50CfJ5
+         KmyraBcthfyRATe6Rs2NabEwso+iGVcHu/3DhwvCtWjWsFDi/6WNQhIt5oQsziwzjbyi
+         exEJjPaBmvsmD9YvPQvneSI0irDUSEpjlcWoNHYBMRwEkvvtrgU6lnMIVZJ4NXSRyanE
+         jE+jO4YQdGx5N+HP3UI4U+YQlAKWN/6eXBXbSUNcUc+vCl9lRONTD2KfkksqQiXN5O0L
+         UHiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
+        fh=7d/LpETDYmzvUr0wF61Pgyik0FyEniSg3WxCctY8bBM=;
+        b=bKz2SUuH0xsX6/PZg5EtwWxxI9LM2ezRXrZM9TD94jfw9mLtcBI0OcVJyEyBu6RXaK
+         zfphXEbpCBsXxIi8IwrmeZt6FZtjbLkAroGMlTU2ksGCf/tL87UcqBHRG/RNhRHbnznL
+         oj2xNRIyHmiNcxRvMzXBETG880MLprTKt0nSSSV3Df90CxpUvz6TJcpb2F3mSPwyWrK5
+         /ScYrpzP3z8gXxWNqTrm4AQn1yveXMhhjTZ/b+HH/5wfJCpXs8kuMy5zjWQqxYApXEh5
+         TSszdllrbV7eYdZg+NEMFuSEVwxBhP101sHzAEvZca15Z6owN3HKvAJn1IJkQH/1/8JF
+         72gQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797540922; x=1798145722; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
+        b=BmWvp/lhXyovusqzi0NI9+F1PdUwKhGNpWWnK2M62oYoh/AqZS5Bj+2RTPRm91vSws
+         d4Py5Gu1ohiPXB7y/UTW+dT9AB2uNz5UL96FRcBtLSQrGfePMQzKGBzw11i9dLtx14ZZ
+         i69caT7WvXk+beTnIF6RpnWcjhH7wujDsBZldZpH9YdTiw3iMD2m/Epl6goPYNlw7mMM
+         Gwv72IsTwse19zhaMo1YBxB3B1XUjlVikEMmpgKLaZW7C5cCIH/40KJ4KAv+eWqFYDwB
+         sJEdIIW3vfgDZaJXcg88C9C5sZSbnH7dFmag2yVj+dZ/0B8S4Ml/yXdzj3nnRKKWEvlC
+         heyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797540922; x=1798145722;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
+        b=u2fKwlbRhrayQ1uGnvOki7sdRAKhc32fg+igavnqkQjf8un+mGPcvZoQC9tj0xipXF
+         Z20UtuyN7QpWU21NLRIg45+XDYAQ2LNjUW4i2SLiTD2D7uzw+yFgZdbpCiMPagdZhvCZ
+         +lRAw2kgJ1zcIpftUdzYQg0vlhOuR4XdK4pjQcN12B00b/Mbj2Job/aGCe3+R1RuonYT
+         xuMxmnxfCkf8cDgbT788hg/Gm/X8WrQDc97HDBxs3cbJKhGp8Zjp3VaIoiWK8Oz574Lm
+         GXQpNzU8dEPz3vuNX0Id/yjw7qvR/3M4xAdDdLfyTu0PBnW37JhN9LGO02KQwhLYYMwl
+         LDVg==
+X-Forwarded-Encrypted: i=1; AL+hErFDPJSKcuvxlyKwxarozCVMCtB9/D9rrFDlVnvH7yT7ngFMmb6bRtNphQ7+MmBLzXRLIqF2HtuNgqA0xB4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxk7YnhJDDGL37EjGfeo0fDUbpFrqP1t/Smedt+PQyJ8A/yGCF
+	3qpuZH0QQn7JmYVJIvj359qFd5uAzwdEDMlxD5uyqDgZaMPOWiei2LJuW8jstJrkOcPe3FIMzZ+
+	CNGUag9qWzPYh8dlytPdfjy8jNXEWKLY=
+X-Gm-Gg: AZFdTZcEgUT0ZUT1lI6TaUv+ElTmqUVzwF31aZkgNJq5QYm6Fj/HH7JYuMPi1OQVs9s
+	sj6PiqzD5lNr3bKavPrEwZPnIVJNxL3wueWEB/r69r8xeizUfzbhm6b/7ZrR33/qoCaMapxxFfA
+	SpbW9SU9NuNppsL9tHf7zYyqlUMdB2sN7RWOZM/6T8UsyBc/J/bN7N6q25wtcQMjTxq2pOsCtZx
+	ph1bGW63gctolZHfjoyQ+J/040NT8+4wBspB3EzIU8jMlbnP+Kc2VuAekEopiFyWL0uHx0N5JkP
+	51G+IHzRi4B/35+8R1jfl8f1aAGdRxIrudpFlgQuXlxS+n0QQD7U03/h1UQZnx5qLaYAS1Byhyg
+	fHsZe9Ct/+npJCUEPZ2RoylybN/QN3uRfcNM91TM/7KFeq8L9chdCyfyqUDIK66w5saUiKC5hTG
+	kHvetbPGSgctHYUt7Gf8ErJLTntKkKA9jHJKxtcmS0TWKeNW4YqpAkvtPNryH7tg99yQLq0rpAQ
+	fs0cXqj
+X-Received: by 2002:a05:690e:4199:b0:680:c94e:c2d9 with SMTP id
+ 956f58d0204a3-680c94ecc09mr412450d50.26.1797540922576; Thu, 17 Dec 2026
+ 12:55:22 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,106 +106,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop>
+References: <20261215-fix_hfp_0a2a-v1-1-c9462f4592d7@oss.qualcomm.com>
+ <24b3c354-8d55-4d8d-98e3-1ce91e572f55@redhat.com> <CABBYNZKUhAXdLTjNWDGbdAo43nD5=c_s+8HQ56LjRxoE_L-nxw@mail.gmail.com>
+ <6b5ebc6a-9aec-4cb3-a797-d332bec6343d@redhat.com> <90d678e0-c07a-4080-9bdc-c6ce3cf2e97e@redhat.com>
+In-Reply-To: <90d678e0-c07a-4080-9bdc-c6ce3cf2e97e@redhat.com>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Thu, 17 Dec 2026 15:55:10 -0500
+X-Gm-Features: Aa3M54rJ4yaYXjSvqjYuqSp2RZt2Bk1mgfQDJGW2NhefCtvteQqFFUTs-XfTlvY
+Message-ID: <CABBYNZL7cPwFFrf2EMRpswTrKOzHwL8gn9+EmUVz1TGYxGUZQQ@mail.gmail.com>
+Subject: Re: [PATCH] Bluetooth: btusb: Fix broken HFP over HCI data path for
+ Intel 8087:0a2a
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: Zijun Hu <zijun_hu@icloud.com>, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, linux-bluetooth@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Marcel Holtmann <marcel@holtmann.org>, regressions@lists.linux.dev, 
+	Kiran K <kiran.k@intel.com>, Adam Reeve <adreeve@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 10:03:32AM -0800, Paul E. McKenney wrote:
-> On Wed, Dec 16, 2026 at 07:24:54AM +0000, Fengnan Chang wrote:
-> > Hi Paul,
-> > 
-> > On Tue, Dec 15, 2026 at 02:35:04PM -0800, Paul E. McKenney wrote:
-> > > On Tue, Dec 15, 2026 at 09:04:14AM +0000, Fengnan Chang wrote:
-> > > > That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
-> > > > already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
-> > > > be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
-> > > > for PREEMPT_RT) looks like a low-risk, small change with a direct win
-> > > > for server deployments that are fine with non-preemptible RCU.
-> > >
-> > > Fair enough, and please see below for an alleged (untested) patch.
-> > > As you say, the actual patch is straightforward, but it does increase
-> > > RCU's Kconfig space and is also provides another way for users to mess
-> > > up their kernel builds.
-> > >
-> > > But if this change helps real users running real workloads, and the
-> > > inlining we discuss below (which does not increase RCU's Kconfig space)
-> > > does not suffice, we definitely need to look into this.
-> > 
-> > Agreed -- improving the default PREEMPT_RCU fast path via inlining
-> > avoids adding another Kconfig combination, so it makes sense to look
-> > at that first.
-> > 
-> > One small note on the Kconfig diff below in case it is needed later:
-> > since PREEMPT_RT does not currently "select PREEMPT_RCU", exposing
-> > PREEMPT_RCU with just "if RCU_EXPERT" would allow disabling it under
-> > PREEMPT_RT=y && RCU_EXPERT=y.  It would likely need
-> > "if RCU_EXPERT && !PREEMPT_RT" (or having PREEMPT_RT select
-> > PREEMPT_RCU).
-> 
-> Good catch, thank you!
-> 
-> In addition, PREEMPT_LAZY needs special handling, so please see the
-> updated patch below.  I am getting a bit concerned about the amount of
-> hair on this simple change.  ;-)
+Hi Paolo,
 
-And a bit of testing confirmed my concerns with the previous patch.
-Please see below for an allegedly improved (but still experimental) patch.
+On Thu, Dec 17, 2026 at 2:21=E2=80=AFPM Paolo Abeni <pabeni@redhat.com> wro=
+te:
+>
+> On 12/17/26 20:01, Paolo Abeni wrote:
+> > On 12/17/26 19:43, Luiz Augusto von Dentz wrote:
+> >> Hi Paolo,
+> >>
+> >> On Thu, Dec 17, 2026 at 1:37=E2=80=AFPM Paolo Abeni <pabeni@redhat.com=
+> wrote:
+> >>>
+> >>> Hi Luiz,
+> >>>
+> >>> On 12/16/26 03:31, Zijun Hu wrote:
+> >>>> Broken HFP over HCI data path is also reported for the Intel btusb
+> >>>> controller 8087:0a2a
+> >>>>
+> >>>> Core spec requires [Input|Output]_Transport_Unit_Size of
+> >>>> HCI_Enhanced_Setup_Synchronous_Connection to be 0 for HCI data path,
+> >>>> but this controller rejects 0 with "Invalid HCI Command Parameters".
+> >>>>
+> >>>> Fix by setting HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE for this
+> >>>> controller.
+> >>>>
+> >>>> Fixes: 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Un=
+it_Size for HCI data path")
+> >>>> Cc: stable@vger.kernel.org
+> >>>> Cc: regressions@lists.linux.dev
+> >>>> Cc: Kiran K <kiran.k@intel.com>
+> >>>> Reported-by: Adam Reeve <adreeve@gmail.com>
+> >>>> Closes: https://lore.kernel.org/all/20261216005717.114512-1-adreeve@=
+gmail.com/
+> >>>> Closes: https://bugzilla.redhat.com/show_bug.cgi?id=3D2596766
+> >>>> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
+> >>> This fixes one of the few known 7.4 regressions. Since we are closing=
+ the net-rc8 PR
+> >>> right now, do you have any objections if we pick the fix directly in =
+the net tree,
+> >>> with your ack?
+> >>
+> >> Ack, please go ahead and pick this one. I assume the one from the
+> >> Fixes tag has also been merged for 7.4, right?
+> > BTW the fix does not apply cleanly to net, because we don't have:
+> >
+> >      { USB_DEVICE(0x8087, 0x0a2b), .driver_info =3D BTUSB_INTEL_COMBINE=
+D |
+> >                           BTUSB_BROKEN_HCI_TU_SIZE },
+> > //                                          this ^^^^
+> >      { USB_DEVICE(0x8087, 0x0aa7), .driver_info =3D BTUSB_INTEL_COMBINE=
+D |
+> >                               BTUSB_BROKEN_HCI_TU_SIZE |
+> > //                         and this ^^^
+> >
+> > are that somewhat related fixes or we can ignore?
+> ah it looks like it depends (builds fails otherwise) on:
+>
+> https://lore.kernel.org/all/20261213-fix_hfp-v2-0-2c796cdbe391@oss.qualco=
+mm.com/
+>
+> I guess we would need a small PR with all the tree patches, directly pick=
+ them
+> all, or eventually accept the regression.
 
-							Thanx, Paul
+Yeah, it needs 8ea8d85924c3 ("Bluetooth: btusb: Fix broken HFP over
+HCI data path for Intel controllers"), it looks like that we missed it
+as a Fixes tag, anyway I would carry both since there are 3 hardware
+variant affected, first 2 were fixed by the commit above and then
+latter another variant was found with the same problem.
 
-------------------------------------------------------------------------
-
-commit f4d00e4ecaca55a85a89ee4fe6b474d84f933c90
-Author: Paul E. McKenney <paulmck@kernel.org>
-Date:   Tue Dec 15 21:26:10 2026 -0800
-
-    EXP rcu: Allow kernels with PREEMPT_DYNAMIC and !PREEMPT_RCU
-    
-    This commit permits manual control of the preemptible-RCU
-    (CONFIG_PREEMPT_RCU=y) Kconfig option in kernels built without
-    full preemption (CONFIG_PREEMPT_RT=n) and with lazy preemption
-    (CONFIG_PREEMPT_LAZY=y), independent of the setting of dynamic preemption
-    (CONFIG_PREEMPT_DYNAMIC).  Building a kernel with lazy preemption,
-    but also with dynamic preemption, still defaults to a kernel that uses
-    preemptible RCU, even when lazy preemption is dynamically selected.
-    The difference is that you can now manually override the preemptible-RCU
-    Kconfig option at kernel-build time.
-    
-    Building kernels with CONFIG_PREEMPT_RCU=n combination permits measurably
-    reduced RCU-reader overhead for some situations, albeit with longer
-    latencies that are not necessarily compatible with real-time use (and
-    hence the special treatment of CONFIG_PREEMPT_RT).
-    
-    [ paulmck: Apply Fengnan Chang feedback. ]
-    
-    Link: https://lore.kernel.org/all/cover.1796614246.git.changfengnan@bytedance.com/
-    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
-
-diff --git a/kernel/rcu/Kconfig b/kernel/rcu/Kconfig
-index b413ac69f3125..adeba20423822 100644
---- a/kernel/rcu/Kconfig
-+++ b/kernel/rcu/Kconfig
-@@ -17,7 +17,7 @@ config TREE_RCU
- 	  smaller systems.
- 
- config PREEMPT_RCU
--	bool
-+	bool "Force preemptible RCU" if RCU_EXPERT && !PREEMPT_RT && PREEMPT_LAZY
- 	default y if (PREEMPT || PREEMPT_RT || PREEMPT_DYNAMIC)
- 	select TREE_RCU
- 	help
-@@ -27,7 +27,13 @@ config PREEMPT_RCU
- 	  is also required.  It also scales down nicely to
- 	  smaller systems.
- 
--	  Select this option if you are unsure.
-+	  Manual control of this Kconfig option is permitted for
-+	  kernels built with lazy preemption but not full preemption.
-+	  This permits users to build kernels with PREEMPT_DYNAMIC,
-+	  but also with the lower-cost (but higher-latency) RCU readers
-+	  from !PREEMPT_RCU.
-+
-+	  Take the default if you are unsure.
- 
- config TINY_RCU
- 	bool
+--=20
+Luiz Augusto von Dentz
