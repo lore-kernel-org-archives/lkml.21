@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797477100;
-	b=3BVNRXMErc4GE2RG/mF5NCcU/y5T/vl425YNw6pNfAT4sRDnuRqXOOnHdCwzR3UBMF4P
-	 YRVd5hMenRcf2kCBV3cjBo/SyPs5bVES9pzmCKrxH4S5MKoKKw3nphXk2/LEtNd6QjnV+
-	 tOO+egVNGlcESUGDamfgsx00UGc1lYpf7pjD7TE4X7DnDfeMO7Xdx4yw2L5RpAxo8Bieb
-	 HmNBsof/X5OhKjSEmPk7oaPmY8XIfabM0LldFIM9eiOx5o9Nvrilb1bpOu4H1idhEzpoo
-	 OEjOyWLjcuVqqjv7uFibMGenqux8KOdXS9/bMqhn55mcdOG6geZO+Z3M2kz9aLCNTBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477100;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/vm8/T8AS/Sou8OXTVdSv3jZWLHHiXQAjWabSmE9eVg=;
-	b=yXlkCeKDcYEYPode3tDHKKuvSte3HKtWy1V879bzRiSvylBUOiDXyiE5ZBGYtKXMbkZ/
-	 UPzYcGfwptbro+D/mTWK6FBV+eIf1ygG+T4t2xNV7N8He669B5Oevr/mTxxqf98dZJUrG
-	 Qgv4ycAopO1IN62KGPE2ID020cUFFiN+AmOWJ+N0wOExGkEyo1+shpGRCeaFPQK6+ynK4
-	 aWRWSaznxe6rUJsaz9DWfRgf8sqlvuwex1A9wiGrqpiFa9gqMgV0vxzbLrQJ57XEL5XhA
-	 LDOL3FImcQ/LG5byKSAUkXq2QMkj86fX4t4izY9jTDj4F28m1uRw00DglLpTjThU3kg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S83fGaU7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797477122;
+	b=eVxfmu1ZgfWPKksN8yt4/CQI2qrou3TdSY1hdlj4HJMI5XCAHMy5c5y+x2/i2Rts1Uq8
+	 0POZ2I9FrT0k6gxnW1tA/P3LQzs/d5VqrvPBHZozs7nwSNlkTYGs5UaNPZwvBeJZXruxe
+	 tEjp3prtEoC1q83GzklY4+CJdWsH4x2kvcixi3iGSIxKMZt55z7YkVvT6OoM2rKtYjGni
+	 WLc8RJy4kxW1assYpyKcoN8GbzhixxODSqRYh9FC1nu1TWSwJ4YtKQKkZvtta6wgvqrR8
+	 MCMfQd4+VrAqgAmJT4fIOGOXNjZ+Uxn9a7T2vHLZJFtHOE/AOOzK0e0S1aHZ0QlYvyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477122;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=dBKwznMbzu3B57lI8ry7aBhF8Q9kJddUyo1HUc3lapk=;
+	b=m7EMrKYyWxy1nkPyiO7rWEJbquUJwOpT0eA38kzSW76CmWSUZQJ3bLswlh+zSDtx3cDl
+	 mvFGS/F15ha3m9ko5hj9N4xVwGq/8khPOneYqRND0QdVuXIF/c8SE+xCwLXSn4t51tHN7
+	 tloj6XUUm13g6ClK/3Rp2dLUrFtpjx08K57zUBvd8cpeYJiYxqYoo2v4Mcuvxlp2cyEeT
+	 +MebKsfm2F/BlZD8/BOkoan58woMZife8SOHAaAgNtcBkUo1O4hKVJI3eyrKEvFdO/msF
+	 L/sl25MjAehWzA6dkELliOUVQoWbFs9N9uDVQrI5V9AY7Hig0QHW5qmCVno3eT6E+Ag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoI3aHNi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83652606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:11:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83652606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78288606A31D;
+	Thu, 17 Dec 2026 03:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S83fGaU7
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-54492d8a988so175961cf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:11:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797477098; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J7uRkViCrLnFGrEZa/ErcRnq4U8O4H4sR9qehI4IuwsN+6hXZ6jAhsXV6Nu/eCaX2w
-         3X+Lv5gBUsZcqhtT1PQAJkoRgWHETNvNHgAZTdXZwE0jDxLpbGzZsLebhu0cqG838S4j
-         eSThB/2lWciBl2VOV0X79nTD6z70qHyXMIWSQf3X06AsM2kaMCpASb0WyIU85ZDq5JeY
-         UdtsMyF593Ke/1j+FPptYJ3iYrOfZscLax+G8n2/ztrDlKYhrwksfGntcyH3AOacKOVk
-         Ulte2N05btlFHimbbzS5qaXQ+CEj85uhbVgA2Nw+eQYniBEBODfvnsby6Eglb7OaLmVA
-         I9/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/vm8/T8AS/Sou8OXTVdSv3jZWLHHiXQAjWabSmE9eVg=;
-        fh=IQqtB+nF7mPeWh3H27ZLVVy4jv/vj17fxKxVye9ofMY=;
-        b=dqGwA8Ao6HA4dpdWMhlVHgo/oP30rqBzmTDBXzjvRsTm+paq2ThA4JHF9x2E8vOycP
-         NGfBCLWl10qy4ZC2ariYJT/tg6o3GY/oJoXbhTRLcEOC7JMXCIVywwm1ou3qSTmnyL4a
-         yJNrIauzVbp1w+vqcFcJSEmaPQBZr7N38s75q7QQVddh2nxaoR+cbXFtQtfT22MbjH6o
-         c8HvKRiVrEu5XFymF4XANRGm+SqhEQ33tkfC44NNkx8lzNFo4Ngxob2HHZnHP0ntOHY4
-         PWkk0RreVFHQiC8MIadyKlazuibQZfG3jhmKSp5Esxm8tQ/G15W0X5nuJvGwPw+c35HH
-         MfBA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797477098; x=1798081898; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/vm8/T8AS/Sou8OXTVdSv3jZWLHHiXQAjWabSmE9eVg=;
-        b=S83fGaU7d636N6pyx8XcEv9ECOo11D11KR8mUx6DbVoUXfIZvoPiYtLpn0l3GD1bZI
-         TGEZvhetuGg8vvkIoc6Fqe9917Hxfb7pNdppSugwQTh52FjbUoGSFvci0sQCfKhInRey
-         +tyTUD566U4bfRhLlwVbMF2fG4khzn5L82z4KoQZ9Bu3W1iVWFL9IMRhqKhdjTaUdc2n
-         nJoNEL3+6fhCbdPFbjhQbhF7RS2Rd6d2HAppjmZv8DATyWYiuhbgRedV602fHmsCTCIZ
-         BXNOkO2oeazAcM/TOLspstPwixQvaRoxXRK6hOCxftmWN/4TJPuwUidId3Deyt8VgcGc
-         3oeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797477098; x=1798081898;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/vm8/T8AS/Sou8OXTVdSv3jZWLHHiXQAjWabSmE9eVg=;
-        b=JXBRQLViVcpY33iiA+PgTkcIokpmIzGY8ZfH01aDd/r0Liyaj/ydXaNwfmxd4q6WLu
-         oFllVQ/jg/voBhUDV+AYBzKtntPzWrWIxZ6+zR2WNZMNOpawYboVExP+SNUL7rNfEiGM
-         tWM7PNHx6/thudpufvQN7Te6K0GgnQnsqZPjF7Mtj6oZm1wTfqE0UYoAZyu6ObD/G8XX
-         Mq4Cp3ChMWi0eW5D+MrrwlMrweLIUi4s9p5ruRetymzAviyhuruWKk5RnVujgypvfehZ
-         Hvxdi7r7swV8mbfttoKw2sGAzC1jH46GiDxSJqe3+Iquaia6iscMwVz2YBSK6PpneOas
-         8e+A==
-X-Forwarded-Encrypted: i=1; AL+hErFXAfTZCHBE1dWXBJ0tXazrRth+xJhLGOXueyhQHn5Iob9MnTOe76V3MEFBprDOirYLLJon4lz7Wb/2Li4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJwz+g3YLpyIkmozEbHa6zwisMoSkui7xhoWgg3slz5ppbroqT
-	R31WMe4O7RJ4g4Fe2wW7Qkb6twXyQKC/qidqIPJA9da/SeQG61F2g56nGF4knoQrYfSo/Zr7STm
-	QuiwxtQlgWW3CXfGY7H1ubyEhV5T5KHGL7+MvJulL
-X-Gm-Gg: AZFdTZdPi+SCy4IkJylQjCVbzWksVPmh5WFOkuBAfjyuFlTepXwvcT+K5F4phjFjZb7
-	jqRXTdfAmWz1ByMTYfst6/J3eZXGN8RdPPDDcwwcT5mv6elqto8ZLeTuTYGJquVVn+aK/yG6B4h
-	oWLk4YCbA11qEc+kR9s9uySMZrZ4ARGMZWkk2Xe3ZAFpNJBXKfBnY6/f4G4XaqhHAHteOyfq1Yi
-	zdJUwvZeWaz2j8bErXjHt2fN2DITs4jHw9mihJ/6viGC+CRc/zQWzJE7rGrR/GYCQB2+n0UQ9c7
-	pQKJ8jNyzW0/EaGn/dPhX1Dy1THZwojJr+lDhgCwziqq2l/2JuJ5TmDJMUggg2iBMw+Jxd2D7SL
-	SXmRJ/zf9cwi8mVi7Z7H0zJjIeGKleA6FkaiT8IGQEqTF5Sd4OjVrfFkQwTExTEbdTFW79XnpYf
-	E6WXaa
-X-Received: by 2002:a05:622a:410a:b0:560:2907:1a61 with SMTP id
- d75a77b69052e-5604af6eecdmr6025881cf.31.1797477097424; Wed, 16 Dec 2026
- 19:11:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoI3aHNi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44CA71F00936;
+	Thu, 17 Dec 2026 03:12:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797477122;
+	bh=dBKwznMbzu3B57lI8ry7aBhF8Q9kJddUyo1HUc3lapk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IoI3aHNiwcf7wpWZ69oxlEivw02l9XoVvZcI6VAtJZVYyExJWL4B6kLUHMpKLnlUf
+	 PoKV9NtaLuSgocMzr9y/AV4gIPNx0qLAyADecM4gDeZ5933RkyzUQgyfx64O2Of6Hs
+	 K7MFDZC8j10n4pP3UkKdL7EuFpeL+XFBjZfUd378soFJZ4IQx7dyBrSZWApU9o+sTy
+	 NJDIinRTqCSp57MgXSOj5yFnHvp5Lw4MOn0g3ewma4m/hSxlLM+HegqW58FGx/ZN2c
+	 9jRwz4n84wl0/kRMJisBGK0cYYHFmb4SCikXGiqJ7b+ez9axL5JWuWWf976N2y4l+J
+	 TNhT9Z1lv6xsA==
+Subject: Re: [PATCH net 1/9] sctp: send a FORWARD TSN for the unsent rest of
+ an abandoned message
+From: netdev-bot+sashiko@kernel.org
+To: austin.linux@gmail.com
+Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
+ linux-sctp@vger.kernel.org, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 03:12:00 +0000
+Message-ID: <179747712078.3147.15012062240315640166@kernel.org>
+In-Reply-To: <20261213211121.1036527-2-austin.linux@gmail.com>
+References: <20261213211121.1036527-2-austin.linux@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,906 +65,218 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216210357.1287996-1-namhyung@kernel.org> <20261216210357.1287996-13-namhyung@kernel.org>
-In-Reply-To: <20261216210357.1287996-13-namhyung@kernel.org>
-From: Ian Rogers <irogers@google.com>
-Date: Wed, 16 Dec 2026 19:11:25 -0800
-X-Gm-Features: Aa3M54p8g1WP78gqA2k2snLTyfRzZq7yTDaZgt6PNjvrVIGqvAPdH-LP0VWuEvs
-Message-ID: <CAP-5=fVaQ1a51=up6KHbRaghpNFE29r=BPxJ1vDCx+nMptai0A@mail.gmail.com>
-Subject: Re: [PATCH v7 12/29] perf dso: Maintain separate fd and cache per
- binary type
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
-	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org, 
-	Alireza Haghdoost <haghdoost@uber.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 1:04=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
-wrote:
->
-> Move the per-file state (fd, cache rb-tree, and file_size) from struct
-> dso_data into a list of struct dso_data_entry keyed by enum
-> dso_binary_type, protected by dso_data->lock (rw_semaphore).  This
-> allows a single DSO to maintain separate file descriptors and data
-> caches for different binary types (e.g., runtime binary vs
-> debuginfo/symtab) without 64-bit atomics or dso__lock(dso) contention.
->
-> When closing a DSO due to hitting the open file descriptor limit or on
-> dso__data_close(), close all open entries on that DSO and update
-> dso__data_open_cnt accordingly.  Run check_data_close() before
-> recording the newly opened fd and adding it to dso__data_open so
-> eviction cannot close the new descriptor itself.
->
-> Also return -ENOMEM from dso__data_set_file_size() when entry
-> allocation fails and propagate it in machine__process_ksymbol_register().
->
-> Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-> Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-> ---
->  tools/perf/util/dso.c     | 386 +++++++++++++++++++++++++++-----------
->  tools/perf/util/dso.h     |   6 +-
->  tools/perf/util/machine.c |   6 +-
->  3 files changed, 279 insertions(+), 119 deletions(-)
->
-> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> index 749eebfb09943d69..368ac76a568587be 100644
-> --- a/tools/perf/util/dso.c
-> +++ b/tools/perf/util/dso.c
-> @@ -523,6 +523,14 @@ void dso__set_module_info(struct dso *dso, struct km=
-od_path *m,
->         dso__set_short_name(dso, strdup(m->name), true);
->  }
->
-> +struct dso_data_entry {
-> +       struct list_head        node;
-> +       struct rb_root          cache;
-> +       enum dso_binary_type    type;
-> +       int                     fd;
-> +       u64                     file_size;
-> +};
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-nit: 'data' and 'entry' are somewhat generic terms, I think some
-kernel-doc would be useful. The commit message describes what's
-happening but I'm imagining looking at the code without that context.
-For example, `type` could describe the file type for the entry, such
-as the executable, debug information, etc. The file_size could say a
-bit about the file it is the size for. IIRC the cache is for
-maintaining a limit on the number of FDs and node will be for the list
-of entries for a dso.
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-Thanks,
-Ian
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> +
->  /*
->   * Global list of open DSOs and the counter.
->   */
-> @@ -533,18 +541,60 @@ static long dso__data_open_cnt __guarded_by(&dso__d=
-ata_open_lock);
->
->  static void dso__list_add(struct dso *dso) __must_hold(&dso__data_open_l=
-ock)
->  {
-> -       list_add_tail(&dso__data(dso)->open_entry, &dso__data_open);
-> -       /* Assume the dso is part of dsos, holding it live while on dso__=
-data_open. */
-> -       assert(dso__dsos(dso));
-> +       struct dso_data *dso_data =3D dso__data(dso);
-> +
-> +       if (list_empty(&dso_data->open_entry)) {
-> +               /* Assume the dso is part of dsos, holding it live while =
-on dso__data_open. */
-> +               assert(dso__dsos(dso));
-> +               list_add_tail(&dso_data->open_entry, &dso__data_open);
-> +       } else {
-> +               list_move_tail(&dso_data->open_entry, &dso__data_open);
-> +       }
->         dso__data_open_cnt++;
+- [High] The fix only covers one of the four places that abandon a sent
+  fragment, so the hang it claims to fix can still happen.
+- [Medium] sctp: assigning TSNs to all unsent fragments jumps next_tsn
+  past TSN map
+
+--
+
+sctp: send a FORWARD TSN for the unsent rest of an abandoned message
+
+When a SACK abandons the sent fragments of a partly sent message,
+sctp_check_transmitted() now also assigns TSNs to the unsent fragments
+and puts them on the abandoned list, so the FORWARD TSN that follows
+skips the whole message. The FORWARD TSN and I-FORWARD-TSN generators
+are limited to the peer's TSN map size. SCTP_SEND_FAILED now reports
+sent or unsent from sent_count instead of has_tsn.
+
+> diff --git a/net/sctp/outqueue.c b/net/sctp/outqueue.c
+> index 3dafa6e6cab3b..8523b6663e0af 100644
+> --- a/net/sctp/outqueue.c
+> +++ b/net/sctp/outqueue.c
+
+[ ... ]
+
+> @@ -1466,6 +1499,7 @@ static void sctp_check_transmitted(struct sctp_outq *q,
+>  		if (sctp_chunk_abandoned(tchunk)) {
+>  			/* Move the chunk to abandoned list. */
+>  			sctp_insert_list(&q->abandoned, lchunk);
+> +			sctp_outq_abandon_unsent(q, tchunk->msg);
+
+[Severity: High]
+Is sctp_check_transmitted() the only place that needs this call? The
+commit message says:
+
+  The other places that abandon sent chunks only see ones above the
+  cumulative TSN, so a FORWARD TSN is sent for those already.
+
+Three other sites move sent fragments onto q->abandoned without calling
+sctp_outq_abandon_unsent():
+
+  sctp_prsctp_prune_sent()
+  sctp_retransmit_mark()
+  __sctp_outq_flush_rtx()
+
+Those fragments are usually still in flight when they are abandoned, so
+the next SACK can cum-ack them. generate_ftsn() is only called from
+sctp_outq_sack() and from the T3 case in sctp_retransmit():
+
+    if (reason == SCTP_RTXR_T3_RTX)
+        q->asoc->stream.si->generate_ftsn(q, q->asoc->ctsn_ack_point);
+
+Take SCTP_PR_SCTP_PRIO with a full send buffer as an example:
+
+sctp_sendmsg_to_asoc()
+  sctp_prsctp_prune()
+    sctp_prsctp_prune_sent()    <- sent fragments moved to q->abandoned
+    sctp_prsctp_prune_unsent()  <- unsent rest freed without TSNs
+
+Then the next SACK does this:
+
+sctp_outq_sack()
+  sctp_check_transmitted()  <- never sees chunks already on q->abandoned
+  sctp_generate_fwdtsn()
+      if (TSN_lte(tsn, ctsn)) {
+          list_del_init(lchunk);
+          sctp_chunk_free(chunk);
+      }
+
+adv_peer_ack_point stays equal to ctsn, so no FORWARD TSN is built. The
+peer is left holding the first fragments of the message.
+
+The PMTUD, T1 and FAST_RTX reasons in sctp_retransmit_mark() look the
+same. They skip generate_ftsn(), and the flush that follows frees the
+unsent rest in sctp_outq_flush_data():
+
+    if (sctp_chunk_abandoned(chunk)) {
+        sctp_sched_dequeue_done(ctx->q, chunk);
+        sctp_chunk_fail(chunk, 0);
+        sctp_chunk_free(chunk);
+        continue;
+    }
+
+__sctp_outq_flush_rtx() has the same problem. It can move expired
+chunks from q->retransmit to q->abandoned before any SACK arrives.
+
+Once another path has freed the tail, sctp_outq_abandon_unsent() returns
+early here, so it can't recover the message later:
+
+    if (chunk->has_tsn || list_empty(&chunk->list))
+        return;
+
+The T3 path has a weaker form of the problem. Suppose a spurious T3
+sends its single FORWARD TSN, that packet is lost, and the fragments were
+in fact received. The next SACK then cum-acks and frees them, and nothing
+sends the FORWARD TSN again. If the unsent rest had TSNs above ctsn,
+every later SACK would generate it again.
+
+Can the stream stall this patch fixes still happen through these paths?
+The later patches in the series seem to add only sctp_chunk_stop_rtt()
+at these sites, plus receiver-side changes. Neither helps when no
+FORWARD TSN is sent.
+
+Would it make sense to call sctp_outq_abandon_unsent() from every site
+that abandons sent chunks? Could the commit message also be corrected,
+so stable backporters know which cases are covered?
+
+>  
+>  			/* If this chunk has not been acked, stop
+>  			 * considering it as 'outstanding'.
+
+[ ... ]
+
+> @@ -342,6 +342,39 @@ static void sctp_insert_list(struct list_head *head, struct list_head *new)
+>  		list_add_tail(new, head);
 >  }
->
-> -static void dso__list_del(struct dso_data *dso_data) __must_hold(&dso__d=
-ata_open_lock)
-> +static struct dso_data_entry *
-> +dso_data__find_entry(struct dso *dso, enum dso_binary_type type)
->  {
-> -       list_del_init(&dso_data->open_entry);
-> -       WARN_ONCE(dso__data_open_cnt <=3D 0,
-> -                 "DSO data fd counter out of bounds.");
-> -       dso__data_open_cnt--;
-> +       struct dso_data_entry *entry;
-> +
-> +       list_for_each_entry(entry, &dso__data(dso)->entries, node) {
-> +               if (entry->type =3D=3D type)
-> +                       return entry;
-> +       }
-> +       return NULL;
-> +}
-> +
-> +static struct dso_data_entry *
-> +dso_data__get_entry(struct dso *dso, enum dso_binary_type type)
-> +{
-> +       struct dso_data_entry *entry, *existing;
-> +
-> +       down_read(&dso__data(dso)->lock);
-> +       entry =3D dso_data__find_entry(dso, type);
-> +       up_read(&dso__data(dso)->lock);
-> +       if (entry)
-> +               return entry;
-> +
-> +       entry =3D zalloc(sizeof(*entry));
-> +       if (!entry)
-> +               return NULL;
-> +
-> +       down_write(&dso__data(dso)->lock);
-> +       existing =3D dso_data__find_entry(dso, type);
-> +       if (existing) {
-> +               up_write(&dso__data(dso)->lock);
-> +               free(entry);
-> +               return existing;
-> +       }
-> +
-> +       entry->cache =3D RB_ROOT;
-> +       entry->type =3D type;
-> +       entry->fd =3D -1;
-> +       list_add_tail(&entry->node, &dso__data(dso)->entries);
-> +       up_write(&dso__data(dso)->lock);
-> +
-> +       return entry;
->  }
->
->  static void close_first_dso(void);
-> @@ -723,50 +773,66 @@ static void check_data_close(void);
->   * open_dso - Open DSO data file
->   * @dso: dso object
->   * @machine: machine object
-> - * @type: binary type of DSO data file
-> + * @entry: DSO data entry for the target binary type
->   *
->   * Open @dso's data file descriptor and updates
->   * list/count of open DSO objects.
->   */
->  static int open_dso(struct dso *dso, struct machine *machine,
-> -                   enum dso_binary_type type)
-> +                   struct dso_data_entry *entry)
->         __must_hold(&dso__data_open_lock)
->  {
->         int fd;
->         struct nscookie nsc;
-> -       bool nsenter =3D dso_binary_type__needs_ns(type);
-> +       bool nsenter =3D dso_binary_type__needs_ns(entry->type);
->
->         if (nsenter) {
->                 mutex_lock(dso__lock(dso));
->                 nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
->                 mutex_unlock(dso__lock(dso));
->         }
-> -       fd =3D __open_dso(dso, machine, type);
-> +       fd =3D __open_dso(dso, machine, entry->type);
->         if (nsenter)
->                 nsinfo__mountns_exit(&nsc);
->
->         if (fd >=3D 0) {
-> -               dso__list_add(dso);
->                 /*
-> -                * Check if we crossed the allowed number
-> -                * of opened DSOs and close one if needed.
-> +                * Check if adding the new descriptor crosses the allowed=
- open
-> +                * DSO limit before updating entry->fd or dso__data_open.
->                  */
->                 check_data_close();
-> +               entry->fd =3D fd;
-> +               dso__list_add(dso);
-> +               return entry->fd;
->         }
->
->         return fd;
->  }
->
-> -static void close_data_fd(struct dso_data *dso_data) __must_hold(&dso__d=
-ata_open_lock)
-> +static void close_entry_fd(struct dso_data_entry *entry) __must_hold(&ds=
-o__data_open_lock)
->  {
-> -       if (dso_data->fd >=3D 0) {
-> -               close(dso_data->fd);
-> -               dso_data->fd =3D -1;
-> -               dso_data->file_size =3D 0;
-> -               dso__list_del(dso_data);
-> +       if (entry->fd >=3D 0) {
-> +               close(entry->fd);
-> +               entry->fd =3D -1;
-> +               entry->file_size =3D 0;
-> +               WARN_ONCE(dso__data_open_cnt <=3D 0,
-> +                         "DSO data fd counter out of bounds.");
-> +               dso__data_open_cnt--;
->         }
->  }
->
-> +static void close_data_fd(struct dso_data *dso_data) __must_hold(&dso__d=
-ata_open_lock)
-> +{
-> +       struct dso_data_entry *entry;
-> +
-> +       down_write(&dso_data->lock);
-> +       list_for_each_entry(entry, &dso_data->entries, node)
-> +               close_entry_fd(entry);
-> +       up_write(&dso_data->lock);
-> +
-> +       list_del_init(&dso_data->open_entry);
-> +}
-> +
->  /**
->   * dso_close - Close DSO data file
->   * @dso: dso object
-> @@ -783,6 +849,9 @@ static void close_first_dso(void) __must_hold(&dso__d=
-ata_open_lock)
->  {
->         struct dso_data *dso_data;
->
-> +       if (list_empty(&dso__data_open))
-> +               return;
-> +
->         dso_data =3D list_first_entry(&dso__data_open, struct dso_data, o=
-pen_entry);
->         close_data_fd(dso_data);
->  }
-> @@ -827,7 +896,7 @@ static bool may_cache_fd(void) __must_hold(&dso__data=
-_open_lock)
->         if (fd_limit =3D=3D RLIM_INFINITY)
->                 return true;
->
-> -       return fd_limit > (rlim_t) dso__data_open_cnt;
-> +       return fd_limit > (rlim_t)(dso__data_open_cnt + 1);
->  }
->
->  /*
-> @@ -1031,61 +1100,79 @@ static void dso_data__set_status(struct dso *dso,=
- enum dso_binary_type type,
->  }
->
->  static void try_to_open_dso(struct dso *dso, struct machine *machine,
-> -                           enum dso_binary_type type)
-> +                           struct dso_data_entry *entry)
->         __must_hold(&dso__data_open_lock)
->  {
-> -       struct dso_data *dso_data =3D dso__data(dso);
-> +       int fd;
->
-> -       if (dso_data->fd >=3D 0)
-> +       if (entry->fd >=3D 0)
->                 return;
->
-> -       dso_data->fd =3D open_dso(dso, machine, type);
-> -       dso_data__set_status(dso, type,
-> -                            dso_data->fd >=3D 0 ? DSO_DATA_STATUS_OK :
-> -                                                DSO_DATA_STATUS_ERROR);
-> +       fd =3D open_dso(dso, machine, entry);
-> +       dso_data__set_status(dso, entry->type,
-> +                            fd >=3D 0 ? DSO_DATA_STATUS_OK :
-> +                                      DSO_DATA_STATUS_ERROR);
->  }
->
-> -bool dso__data_is_open(struct dso *dso, enum dso_binary_type type __mayb=
-e_unused)
-> +bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
->  {
-> +       struct dso_data_entry *entry;
->         bool open;
->
->         mutex_lock(&dso__data_open_lock);
-> -       open =3D dso__data(dso)->fd >=3D 0;
-> +       down_read(&dso__data(dso)->lock);
-> +       entry =3D dso_data__find_entry(dso, type);
-> +       open =3D entry && entry->fd >=3D 0;
-> +       up_read(&dso__data(dso)->lock);
->         mutex_unlock(&dso__data_open_lock);
->
->         return open;
->  }
->
-> -/**
-> - * dso__data_get_fd - Get dso's data file descriptor
-> - * @dso: dso object
-> - * @machine: machine object
-> - *
-> - * External interface to find dso's file, open it and
-> - * returns file descriptor.  It should be paired with
-> - * dso__data_put_fd() if it returns non-negative value.
-> - */
-> -bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
-> +static bool __dso__data_get_fd(struct dso *dso, struct machine *machine,
-> +                              enum dso_binary_type type, int *fd)
-> +       __cond_acquires(true, &dso__data_open_lock)
->  {
-> -       enum dso_binary_type type;
-> +       struct dso_data_entry *entry;
->
->         *fd =3D -1;
-> -       type =3D dso__find_binary_type(dso);
->         if (dso__data_status(dso, type) =3D=3D DSO_DATA_STATUS_ERROR)
->                 return false;
->
->         mutex_lock(&dso__data_open_lock);
->
-> -       try_to_open_dso(dso, machine, type);
-> +       if (dso__data_status(dso, type) =3D=3D DSO_DATA_STATUS_ERROR)
-> +               goto out_unlock;
-> +
-> +       entry =3D dso_data__get_entry(dso, type);
-> +       if (!entry)
-> +               goto out_unlock;
-> +
-> +       try_to_open_dso(dso, machine, entry);
->
-> -       *fd =3D dso__data(dso)->fd;
-> +       *fd =3D entry->fd;
->         if (*fd >=3D 0)
->                 return true;
->
-> +out_unlock:
->         mutex_unlock(&dso__data_open_lock);
->         return false;
->  }
->
-> +/**
-> + * dso__data_get_fd - Get dso's data file descriptor
-> + * @dso: dso object
-> + * @machine: machine object
-> + *
-> + * External interface to find dso's file, open it and
-> + * returns file descriptor.  It should be paired with
-> + * dso__data_put_fd() if it returns non-negative value.
+>  
+> +/* RFC 3758 A3: abandon the unsent rest of a message along with what was
+> + * sent, giving it TSNs so that a FORWARD TSN can skip the whole message.
 > + */
-> +bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
+> +static void sctp_outq_abandon_unsent(struct sctp_outq *q,
+> +				     struct sctp_datamsg *msg)
 > +{
-> +       return __dso__data_get_fd(dso, machine, dso__find_binary_type(dso=
-), fd);
+> +	struct sctp_stream *stream = &q->asoc->stream;
+> +	struct sctp_chunk *chunk;
+> +
+> +	/* Fragments are sent in order: nothing to do if the last one has a
+> +	 * TSN, or was already freed unsent by another path.
+> +	 */
+> +	chunk = list_last_entry(&msg->chunks, struct sctp_chunk, frag_list);
+> +	if (chunk->has_tsn || list_empty(&chunk->list))
+> +		return;
+> +
+> +	if (stream->out_curr == SCTP_SO(stream, sctp_chunk_stream_no(chunk)))
+> +		stream->out_curr = NULL;
+> +
+> +	q->sched->unsched_all(stream);
+> +	list_for_each_entry(chunk, &msg->chunks, frag_list) {
+> +		if (chunk->has_tsn || list_empty(&chunk->list))
+> +			continue;
+> +
+> +		sctp_sched_dequeue_common(q, chunk);
+> +		sctp_chunk_fail(chunk, 0);
+> +		sctp_chunk_assign_tsn(chunk);
+> +		/* Newest TSN, so it goes last. */
+> +		list_add_tail(&chunk->transmitted_list, &q->abandoned);
+> +	}
+> +	q->sched->sched_all(stream);
 > +}
 > +
->  void dso__data_put_fd(struct dso *dso __maybe_unused)
->  {
->         mutex_unlock(&dso__data_open_lock);
-> @@ -1120,7 +1207,7 @@ enum dso_data_status dso__data_status(struct dso *d=
-so,
->  }
->
->  #ifdef HAVE_LIBBPF_SUPPORT
-> -static ssize_t bpf_read(struct dso *dso, enum dso_binary_type type,
-> +static ssize_t bpf_read(struct dso *dso, struct dso_data_entry *entry,
->                         u64 offset, char *data)
->  {
->         struct bpf_prog_info_node *node;
-> @@ -1131,13 +1218,13 @@ static ssize_t bpf_read(struct dso *dso, enum dso=
-_binary_type type,
->
->         node =3D perf_env__find_bpf_prog_info(dso_bpf_prog->env, dso_bpf_=
-prog->id);
->         if (!node || !node->info_linear) {
-> -               dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
-> +               dso_data__set_status(dso, entry->type, DSO_DATA_STATUS_ER=
-ROR);
->                 return -1;
->         }
->
->         /* jited_prog_insns is only valid if bpil_offs_to_addr() converte=
-d it */
->         if (!(node->info_linear->arrays & (1UL << PERF_BPIL_JITED_INSNS))=
-) {
-> -               dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
-> +               dso_data__set_status(dso, entry->type, DSO_DATA_STATUS_ER=
-ROR);
->                 return -1;
->         }
->
-> @@ -1152,10 +1239,16 @@ static ssize_t bpf_read(struct dso *dso, enum dso=
-_binary_type type,
->         return size;
->  }
->
-> -static int bpf_size(struct dso *dso, enum dso_binary_type type)
-> +static int bpf_size(struct dso *dso, enum dso_binary_type type,
-> +                   struct dso_data_entry **entry_out, u64 *size_out)
->  {
->         struct bpf_prog_info_node *node;
->         struct dso_bpf_prog *dso_bpf_prog =3D dso__bpf_prog(dso);
-> +       struct dso_data_entry *entry;
-> +
-> +       entry =3D dso_data__get_entry(dso, type);
-> +       if (!entry)
-> +               return -ENOMEM;
->
->         node =3D perf_env__find_bpf_prog_info(dso_bpf_prog->env, dso_bpf_=
-prog->id);
->         if (!node || !node->info_linear) {
-> @@ -1163,19 +1256,20 @@ static int bpf_size(struct dso *dso, enum dso_bin=
-ary_type type)
->                 return -1;
->         }
->
-> -       dso__data(dso)->file_size =3D node->info_linear->info.jited_prog_=
-len;
-> +       *size_out =3D node->info_linear->info.jited_prog_len;
-> +       down_write(&dso__data(dso)->lock);
-> +       entry->file_size =3D *size_out;
-> +       up_write(&dso__data(dso)->lock);
-> +       *entry_out =3D entry;
->         return 0;
->  }
->  #endif // HAVE_LIBBPF_SUPPORT
->
-> -static void
-> -dso_cache__free(struct dso *dso)
-> +static void dso_cache__free_entry(struct dso_data_entry *entry)
->  {
-> -       struct rb_root *root =3D &dso__data(dso)->cache;
-> -       struct rb_node *next;
-> +       struct rb_root *root =3D &entry->cache;
-> +       struct rb_node *next =3D rb_first(root);
->
-> -       down_write(&dso__data(dso)->lock);
-> -       next =3D rb_first(root);
->         while (next) {
->                 struct dso_cache *cache;
->
-> @@ -1184,12 +1278,26 @@ dso_cache__free(struct dso *dso)
->                 rb_erase(&cache->rb_node, root);
->                 free(cache);
->         }
-> +}
-> +
-> +static void dso_cache__free(struct dso *dso)
-> +{
-> +       struct dso_data_entry *entry, *tmp;
-> +
-> +       down_write(&dso__data(dso)->lock);
-> +       list_for_each_entry_safe(entry, tmp, &dso__data(dso)->entries, no=
-de) {
-> +               dso_cache__free_entry(entry);
-> +               list_del(&entry->node);
-> +               free(entry);
-> +       }
->         up_write(&dso__data(dso)->lock);
->  }
->
-> -static struct dso_cache *__dso_cache__find(struct dso *dso, u64 offset)
-> +static struct dso_cache *__dso_cache__find(struct dso *dso,
-> +                                          struct dso_data_entry *entry,
-> +                                          u64 offset)
->  {
-> -       const struct rb_root *root =3D &dso__data(dso)->cache;
-> +       const struct rb_root *root =3D &entry->cache;
->         struct rb_node * const *p =3D &root->rb_node;
->         const struct rb_node *parent =3D NULL;
->         struct dso_cache *cache;
-> @@ -1216,9 +1324,10 @@ static struct dso_cache *__dso_cache__find(struct =
-dso *dso, u64 offset)
->  }
->
->  static struct dso_cache *
-> -dso_cache__insert(struct dso *dso, struct dso_cache *new)
-> +dso_cache__insert(struct dso *dso, struct dso_data_entry *entry,
-> +                 struct dso_cache *new)
->  {
-> -       struct rb_root *root =3D &dso__data(dso)->cache;
-> +       struct rb_root *root =3D &entry->cache;
->         struct rb_node **p =3D &root->rb_node;
->         struct rb_node *parent =3D NULL;
->         struct dso_cache *cache;
-> @@ -1276,25 +1385,25 @@ static ssize_t dso_cache__memcpy(struct dso_cache=
- *cache, u64 offset, u8 *data,
->  }
->
->  static ssize_t file_read(struct dso *dso, struct machine *machine,
-> -                        enum dso_binary_type type, u64 offset, char *dat=
-a)
-> +                        struct dso_data_entry *entry, u64 offset, char *=
-data)
->  {
->         ssize_t ret;
->
->         mutex_lock(&dso__data_open_lock);
->
->         /*
-> -        * dso__data(dso)->fd might be closed if other thread opened anot=
-her
-> +        * entry->fd might be closed if other thread opened another
->          * file (dso) due to open file limit (RLIMIT_NOFILE).
->          */
-> -       try_to_open_dso(dso, machine, type);
-> +       try_to_open_dso(dso, machine, entry);
->
-> -       if (dso__data(dso)->fd < 0) {
-> -               dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
-> -               ret =3D dso__data(dso)->fd;
-> +       if (entry->fd < 0) {
-> +               dso_data__set_status(dso, entry->type, DSO_DATA_STATUS_ER=
-ROR);
-> +               ret =3D entry->fd;
->                 goto out;
->         }
->
-> -       ret =3D pread(dso__data(dso)->fd, data, DSO__DATA_CACHE_SIZE, off=
-set);
-> +       ret =3D pread(entry->fd, data, DSO__DATA_CACHE_SIZE, offset);
->  out:
->         mutex_unlock(&dso__data_open_lock);
->         return ret;
-> @@ -1302,7 +1411,7 @@ static ssize_t file_read(struct dso *dso, struct ma=
-chine *machine,
->
->  static struct dso_cache *dso_cache__populate(struct dso *dso,
->                                              struct machine *machine,
-> -                                            enum dso_binary_type type,
-> +                                            struct dso_data_entry *entry=
-,
->                                              u64 offset, ssize_t *ret)
->  {
->         u64 cache_offset =3D offset & DSO__DATA_CACHE_MASK;
-> @@ -1315,14 +1424,14 @@ static struct dso_cache *dso_cache__populate(stru=
-ct dso *dso,
->                 return NULL;
->         }
->  #ifdef HAVE_LIBBPF_SUPPORT
-> -       if (type =3D=3D DSO_BINARY_TYPE__BPF_PROG_INFO)
-> -               *ret =3D bpf_read(dso, type, cache_offset, cache->data);
-> +       if (entry->type =3D=3D DSO_BINARY_TYPE__BPF_PROG_INFO)
-> +               *ret =3D bpf_read(dso, entry, cache_offset, cache->data);
->         else
->  #endif
-> -       if (type =3D=3D DSO_BINARY_TYPE__OOL)
-> +       if (entry->type =3D=3D DSO_BINARY_TYPE__OOL)
->                 *ret =3D DSO__DATA_CACHE_SIZE;
->         else
-> -               *ret =3D file_read(dso, machine, type, cache_offset, cach=
-e->data);
-> +               *ret =3D file_read(dso, machine, entry, cache_offset, cac=
-he->data);
->
->         if (*ret <=3D 0) {
->                 free(cache);
-> @@ -1332,7 +1441,7 @@ static struct dso_cache *dso_cache__populate(struct=
- dso *dso,
->         cache->offset =3D cache_offset;
->         cache->size   =3D *ret;
->
-> -       old =3D dso_cache__insert(dso, cache);
-> +       old =3D dso_cache__insert(dso, entry, cache);
->         if (old) {
->                 /* we lose the race */
->                 free(cache);
-> @@ -1344,23 +1453,23 @@ static struct dso_cache *dso_cache__populate(stru=
-ct dso *dso,
->
->  static struct dso_cache *dso_cache__find(struct dso *dso,
->                                          struct machine *machine,
-> -                                        enum dso_binary_type type,
-> +                                        struct dso_data_entry *entry,
->                                          u64 offset,
->                                          ssize_t *ret)
->  {
-> -       struct dso_cache *cache =3D __dso_cache__find(dso, offset);
-> +       struct dso_cache *cache =3D __dso_cache__find(dso, entry, offset)=
-;
->
-> -       return cache ? cache : dso_cache__populate(dso, machine, type, of=
-fset, ret);
-> +       return cache ? cache : dso_cache__populate(dso, machine, entry, o=
-ffset, ret);
->  }
->
->  static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
-> -                           enum dso_binary_type type, u64 offset,
-> +                           struct dso_data_entry *entry, u64 offset,
->                             u8 *data, ssize_t size, bool out)
->  {
->         struct dso_cache *cache;
->         ssize_t ret =3D 0;
->
-> -       cache =3D dso_cache__find(dso, machine, type, offset, &ret);
-> +       cache =3D dso_cache__find(dso, machine, entry, offset, &ret);
->         if (!cache)
->                 return ret;
->
-> @@ -1373,7 +1482,7 @@ static ssize_t dso_cache_io(struct dso *dso, struct=
- machine *machine,
->   * by cached data. Writes update the cache only, not the backing file.
->   */
->  static ssize_t cached_io(struct dso *dso, struct machine *machine,
-> -                        enum dso_binary_type type, u64 offset,
-> +                        struct dso_data_entry *entry, u64 offset,
->                          u8 *data, ssize_t size, bool out)
->  {
->         ssize_t r =3D 0;
-> @@ -1382,7 +1491,7 @@ static ssize_t cached_io(struct dso *dso, struct ma=
-chine *machine,
->         do {
->                 ssize_t ret;
->
-> -               ret =3D dso_cache_io(dso, machine, type, offset, p, size,=
- out);
-> +               ret =3D dso_cache_io(dso, machine, entry, offset, p, size=
-, out);
->                 if (ret < 0)
->                         return ret;
->
-> @@ -1403,32 +1512,60 @@ static ssize_t cached_io(struct dso *dso, struct =
-machine *machine,
->  }
->
->  static int file_size(struct dso *dso, struct machine *machine,
-> -                    enum dso_binary_type type)
-> +                    enum dso_binary_type type,
-> +                    struct dso_data_entry **entry_out, u64 *size_out)
->  {
->         int ret =3D 0;
->         struct stat st;
-> +       struct dso_data_entry *entry;
-> +       u64 size;
->
->         mutex_lock(&dso__data_open_lock);
->
-> +       if (dso__data_status(dso, type) =3D=3D DSO_DATA_STATUS_ERROR) {
-> +               ret =3D -1;
-> +               goto out;
-> +       }
-> +
-> +       entry =3D dso_data__get_entry(dso, type);
-> +       if (!entry) {
-> +               ret =3D -ENOMEM;
-> +               goto out;
-> +       }
-> +
-> +       down_read(&dso__data(dso)->lock);
-> +       size =3D entry->file_size;
-> +       up_read(&dso__data(dso)->lock);
-> +
-> +       if (size) {
-> +               *entry_out =3D entry;
-> +               *size_out =3D size;
-> +               goto out;
-> +       }
-> +
->         /*
-> -        * dso__data(dso)->fd might be closed if other thread opened anot=
-her
-> +        * entry->fd might be closed if other thread opened another
->          * file (dso) due to open file limit (RLIMIT_NOFILE).
->          */
-> -       try_to_open_dso(dso, machine, type);
-> +       try_to_open_dso(dso, machine, entry);
->
-> -       if (dso__data(dso)->fd < 0) {
-> +       if (entry->fd < 0) {
->                 dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
-> -               ret =3D dso__data(dso)->fd;
-> +               ret =3D entry->fd;
->                 goto out;
->         }
->
-> -       if (fstat(dso__data(dso)->fd, &st) < 0) {
-> +       if (fstat(entry->fd, &st) < 0) {
->                 ret =3D -errno;
->                 pr_err("dso cache fstat failed: %m\n");
->                 dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
->                 goto out;
->         }
-> -       dso__data(dso)->file_size =3D st.st_size;
-> +       *size_out =3D st.st_size;
-> +       down_write(&dso__data(dso)->lock);
-> +       entry->file_size =3D *size_out;
-> +       up_write(&dso__data(dso)->lock);
-> +       *entry_out =3D entry;
->
->  out:
->         mutex_unlock(&dso__data_open_lock);
-> @@ -1436,24 +1573,48 @@ static int file_size(struct dso *dso, struct mach=
-ine *machine,
->  }
->
->  static int __dso__data_file_size(struct dso *dso, struct machine *machin=
-e,
-> -                                enum dso_binary_type type)
-> +                                enum dso_binary_type type,
-> +                                struct dso_data_entry **entry_out,
-> +                                u64 *size_out)
->  {
-> -       if (dso__data(dso)->file_size)
-> -               return 0;
-> +       struct dso_data_entry *entry;
-> +       u64 size =3D 0;
->
->         if (dso__data_status(dso, type) =3D=3D DSO_DATA_STATUS_ERROR)
->                 return -1;
-> +
-> +       down_read(&dso__data(dso)->lock);
-> +       entry =3D dso_data__find_entry(dso, type);
-> +       if (entry)
-> +               size =3D entry->file_size;
-> +       up_read(&dso__data(dso)->lock);
-> +
-> +       if (entry && size) {
-> +               *entry_out =3D entry;
-> +               *size_out =3D size;
-> +               return 0;
-> +       }
-> +
->  #ifdef HAVE_LIBBPF_SUPPORT
->         if (type =3D=3D DSO_BINARY_TYPE__BPF_PROG_INFO)
-> -               return bpf_size(dso, type);
-> +               return bpf_size(dso, type, entry_out, size_out);
->  #endif
-> -       return file_size(dso, machine, type);
-> +       return file_size(dso, machine, type, entry_out, size_out);
->  }
->
-> -void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type =
-__maybe_unused,
-> -                            u64 size)
-> +int dso__data_set_file_size(struct dso *dso, enum dso_binary_type type,
-> +                           u64 size)
->  {
-> -       dso__data(dso)->file_size =3D size;
-> +       struct dso_data_entry *entry;
-> +
-> +       entry =3D dso_data__get_entry(dso, type);
-> +       if (!entry)
-> +               return -ENOMEM;
-> +
-> +       down_write(&dso__data(dso)->lock);
-> +       entry->file_size =3D size;
-> +       up_write(&dso__data(dso)->lock);
-> +       return 0;
->  }
->
->  /**
-> @@ -1465,31 +1626,38 @@ void dso__data_set_file_size(struct dso *dso, enu=
-m dso_binary_type type __maybe_
->   */
->  off_t dso__data_size(struct dso *dso, struct machine *machine)
->  {
-> -       if (__dso__data_file_size(dso, machine, dso__find_binary_type(dso=
-)))
-> +       struct dso_data_entry *entry;
-> +       u64 size;
-> +
-> +       if (__dso__data_file_size(dso, machine, dso__find_binary_type(dso=
-),
-> +                                 &entry, &size))
->                 return -1;
->
->         /* For now just estimate dso data size is close to file size */
-> -       return dso__data(dso)->file_size;
-> +       return size;
->  }
->
->  static ssize_t data_read_write_offset(struct dso *dso, struct machine *m=
-achine,
->                                       enum dso_binary_type type, u64 offs=
-et,
->                                       u8 *data, ssize_t size, bool out)
->  {
-> +       struct dso_data_entry *entry;
-> +       u64 fsize;
-> +
->         if (dso__data_status(dso, type) =3D=3D DSO_DATA_STATUS_ERROR)
->                 return -1;
->
-> -       if (__dso__data_file_size(dso, machine, type))
-> +       if (__dso__data_file_size(dso, machine, type, &entry, &fsize))
->                 return -1;
->
->         /* Check the offset sanity. */
-> -       if (offset > dso__data(dso)->file_size)
-> +       if (offset > fsize)
->                 return -1;
->
->         if (offset + size < offset)
->                 return -1;
->
-> -       return cached_io(dso, machine, type, offset, data, size, out);
-> +       return cached_io(dso, machine, entry, offset, data, size, out);
->  }
->
->  /**
-> @@ -1644,20 +1812,13 @@ uint16_t dso__e_machine_endian(struct dso *dso, s=
-truct machine *machine, uint32_
->                 return EM_NONE;
->         }
->
-> -       mutex_lock(&dso__data_open_lock);
-> -
-> -       /*
-> -        * dso__data(dso)->fd might be closed if other thread opened anot=
-her
-> -        * file (dso) due to open file limit (RLIMIT_NOFILE).
-> -        */
-> -       try_to_open_dso(dso, machine, dbt);
-> -       fd =3D dso__data(dso)->fd;
-> -       if (fd >=3D 0)
-> +       if (__dso__data_get_fd(dso, machine, dbt, &fd)) {
->                 e_machine =3D dso__read_e_machine_endian(dso, fd, e_flags=
-, is_big_endian);
-> -       else if (e_flags)
-> +               dso__data_put_fd(dso);
-> +       } else if (e_flags) {
->                 *e_flags =3D 0;
-> +       }
->
-> -       mutex_unlock(&dso__data_open_lock);
->         return e_machine;
->  }
->
-> @@ -1981,9 +2142,8 @@ struct dso *dso__new_id(const char *name, const str=
-uct dso_id *id)
->                 refcount_set(&dso->refcnt, 1);
->                 data =3D &dso->data;
->                 init_rwsem(&data->lock);
-> -               data->cache =3D RB_ROOT;
-> -               data->fd =3D -1;
->                 INIT_LIST_HEAD(&data->open_entry);
-> +               INIT_LIST_HEAD(&data->entries);
->         }
->         return res;
->  }
-> diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-> index d0b86793a9fb795e..9824649796617b65 100644
-> --- a/tools/perf/util/dso.h
-> +++ b/tools/perf/util/dso.h
-> @@ -305,13 +305,11 @@ struct dso_cache {
->
->  struct dso_data {
->         struct rw_semaphore lock;
-> -       struct rb_root   cache;
->         struct list_head open_entry;
-> -       int              fd;
-> +       struct list_head entries;
->         u32              status_seen;
->         u32              status_ok;
->         u32              status_error;
-> -       u64              file_size;
->  #ifdef HAVE_LIBUNWIND_SUPPORT
->         u64              elf_base_addr;
->         u64              debug_frame_offset;
-> @@ -947,7 +945,7 @@ bool dso__data_get_fd(struct dso *dso, struct machine=
- *machine, int *fd)
->  void dso__data_put_fd(struct dso *dso) __releases(&dso__data_open_lock);
->  void dso__data_close(struct dso *dso) __must_not_hold(&dso__data_open_lo=
-ck);
->
-> -void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type,=
- u64 size);
-> +int dso__data_set_file_size(struct dso *dso, enum dso_binary_type type, =
-u64 size);
->  off_t dso__data_size(struct dso *dso, struct machine *machine);
->  ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
->                               u64 offset, u8 *data, ssize_t size);
-> diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-> index 3bcb8b34939d15ea..f11bb87c99245ad5 100644
-> --- a/tools/perf/util/machine.c
-> +++ b/tools/perf/util/machine.c
-> @@ -799,8 +799,10 @@ static int machine__process_ksymbol_register(struct =
-machine *machine,
->                 }
->                 if (event->ksymbol.ksym_type =3D=3D PERF_RECORD_KSYMBOL_T=
-YPE_OOL) {
->                         dso__set_binary_type(dso, DSO_BINARY_TYPE__OOL);
-> -                       dso__data_set_file_size(dso, DSO_BINARY_TYPE__OOL=
-,
-> -                                               event->ksymbol.len);
-> +                       err =3D dso__data_set_file_size(dso, DSO_BINARY_T=
-YPE__OOL,
-> +                                                     event->ksymbol.len)=
-;
-> +                       if (err)
-> +                               goto out;
->                         dso__set_loaded(dso);
->                 } else if (event->ksymbol.ksym_type =3D=3D PERF_RECORD_KS=
-YMBOL_TYPE_BPF &&
->                            is_bpf_image(event->ksymbol.name)) {
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+>  static int sctp_prsctp_prune_sent(struct sctp_association *asoc,
+>  				  struct sctp_sndrcvinfo *sinfo,
+>  				  struct list_head *queue, int msg_len)
+
+[Severity: Medium]
+Does giving every unsent fragment its own TSN here move next_tsn
+further than the FORWARD TSN is allowed to follow?
+
+For a message with K unsent fragments, this loop advances
+asoc->next_tsn by K in one step. The new limit in
+sctp_generate_fwdtsn() and sctp_generate_iftsn() only lets each
+FORWARD TSN or I-FORWARD-TSN reach ctsn + SCTP_TSN_MAP_SIZE - 1.
+
+Right after sctp_outq_sack() returns, sctp_outq_flush() queues the
+capped FORWARD TSN. sctp_outq_flush_data() then dequeues the next
+message on the queue. That message gets TSN ctsn + K + 1 from the
+advanced next_tsn and goes out immediately. On a Linux peer,
+sctp_eat_data() checks it with sctp_tsnmap_check():
+
+    if (!TSN_lt(tsn, map->base_tsn + SCTP_TSN_MAP_SIZE))
+        return -1;
+
+Once the FORWARD TSN has been processed, base_tsn is ctsn + 4096. Any
+DATA or I-DATA chunk at ctsn + 8192 or above is then silently dropped.
+If that FORWARD TSN is lost, reordered behind the DATA, or sent on
+another path, the threshold falls to ctsn + 4097. The unsent_tail_long
+cases in this series already use an unsent rest longer than the TSN
+map, so K this large is not hypothetical.
+
+The peer never gap-acks a chunk it dropped this way, so the sender
+has to wait for T3-rtx, and cwnd collapses on a link with no loss.
+If the following message has a short PR-SCTP lifetime, or uses
+SCTP_PR_SCTP_RTX with no retransmissions allowed, it is abandoned
+instead of resent. That message is then lost too, which is the kind
+of stall this patch is trying to fix.
+
+While this drains, each SACK only lets the FORWARD TSN advance by
+another 4096. All K skbs therefore stay on q->abandoned for several
+round trips. sctp_sack_update_unack_data() also derives a __u16 from
+next_tsn - ctsn_ack_point, which a large K can wrap.
+
+SCTP_TSN_MAP_SIZE is also only the Linux receiver's map size. The
+sender cannot know it for an arbitrary peer, so a peer with a smaller
+map could still drop the FORWARD TSN or the data that follows.
+
+The SSN or MID was already assigned to every fragment when the first
+one was sent. Would it be enough to give a TSN to only one of the
+unsent fragments and free the rest here with sctp_chunk_free()? The
+FORWARD TSN skip entry or the I-FORWARD-TSN MID would still cover the
+whole message, and next_tsn would advance by only one. This case
+would then no longer need the TSN map limit at all. Or is there a
+reason the peer has to see a TSN skipped for each unsent fragment?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213211121.1036527-1-austin.linux%40gmail.com
