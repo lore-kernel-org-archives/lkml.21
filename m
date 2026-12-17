@@ -1,108 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.191.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535592;
-	b=2vISLzD8W3tGRKbJBQBtuHyHlE/90Ss2xQftu8FgEh9inHa6i4+50vivapiwQ8sSUntN
-	 2LXWCSuiLg7OcOnhGOKhfjWKoZuAKWNqgvQ6E9sGA+33eYzDeVavNWZKOn+r+BsX3CmTe
-	 pdmuDnvpT/8SOlVjkD5cmk2a22dgB5kQtAGuk4x1w7MaIcNeN4JFV+iIHl7BftNwZ1HrH
-	 SiEr7YbNigT3AlBRbC85qLKKMjK0oDA3daPyWmB7me2NbTMISyUY9iLYOWplxPjy/K5q4
-	 4ba6/DS6fwtnI095OlRCbrX7G24Mu9Lx9WV+D7iYz1Qa4pkPwuC+MUL1WEe3YDOnEhw==
+	t=1797535672;
+	b=p7ADIBXOGw0V69ldBpMay35kg260i/MqSrFTnugjGoPsLZMeKRe4HrBdGiUF3AqApenE
+	 0CU4MJ8by73aRWhU5Kw4NGjSTk2o4gBQZlXYx7yLd70uet4pism36CSuUIjNOkLfLQL7V
+	 upwVoSmyPEengTCOMoyPQg2OoL5bi4xDbp8qCMGuwz030SbUzT6WfESRxawgLEov6WHTv
+	 5p6py9QesipjUq/F1lB2ffPMqrDVZZ2C16/Y1UFhimG3fHkV8nBcYFDoq/lgRUjzDzDFW
+	 jnSmCFmPT0duVbWp/3H+IgNb+JiTdWePrkXf9maeYw5gPA5rljmjpWojY9eqB97xl7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=u6Ok1Ceg3BGT4oSqk+ZkUGmTSJdUt7i4HyG3dxtEAPE=;
-	b=CyNLB793BXeS6mSL006wwQX3ROKWaU5eDiOyHtcuVklYWyF0w/3N8XGVyqKmI/yW2clr
-	 X9oMj36qlCFiUmZHumwWeuVe3XicQJk+y2Se92u+gyQTAvHpcGeWx87pkB7y3a7g5gEya
-	 h4UoTCsWufv/ybzhj6K9ZD570G2RwPvWCoprVmks+S06bkZtZ1yEma7HAqDxn5Bna8jFr
-	 7/UTQaYSuBL+8r63cTiyx7Uj7HYvesZ5l4PzDIMBw9WwJtxZ8Ks/Hnu2NtvcVX+j9ZbkW
-	 CM/lWkUPGvEP+0rAbNCtfgxuaSa7ARj4ieCvLvQIxl6VxaOLI7IdCdP5lPumHJ2dMCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535672;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Content-Language:To:Cc:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:References:X-Mailer;
+	bh=X0zF7h6YSgUO4wRuXClg01akZPfXSiu5uORJCWh9kjg=;
+	b=q1zOYGscdcmirxzNsuHZXKKG2BlfFMxYPoHGTrG4bvDkpMLmn/wdiVn5C7HtusI5wahi
+	 xM75HfUcgGzMzwy6Qs7AD2+jc4GaabDFViz7nwUrn2NTQDJKmgQGXMW7R6vPc1iMbvXPf
+	 2QhFbVq1n56lZWX19acWiLIeU5BkO3/hF20SGv5pMatjUalV2fsnd3dZrpr1N266hJQZe
+	 Oo4TLKS/GIizDTzFHMWqxrxXk4tIsAt+LCUc+aLtQMk7loWOs3GRnEzMrlAN1RbiwAkz8
+	 Vx61mYJl5zA3GWK/HofW7DJv1Cms5zyURtKxGe+LI/9WPIo9nVeRjCmM42C8rwHJ+oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HYuVGCnl;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dmarc=pass header.from=schaufler-ca.com;
+	spf=pass smtp.mailfrom=schaufler-ca.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=DxfBTm0j;
+	arc=none smtp.remote-ip=66.163.191.211
+Received: from sonic312-30.consmr.mail.ne1.yahoo.com (sonic312-30.consmr.mail.ne1.yahoo.com [66.163.191.211])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5CA606A6A5
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:26:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E5CA606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797F0606A69A
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:27:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 797F0606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HYuVGCnl
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f146d5607aso18425ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:26:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797535592; x=1798140392; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=u6Ok1Ceg3BGT4oSqk+ZkUGmTSJdUt7i4HyG3dxtEAPE=;
-        b=HYuVGCnl9mSEppMwZ8WsnJ1KftqRRl9wc9tQHA07M3LjVOTEC/hDSZdpYNkkZtimUq
-         cArKUvM3c+3YEcer+skK1JU46sDw32cXeW3KZri77reXD6TulVWB5V1yQ0KplboZCpFW
-         +QIF1hOKraDc3UIwd+kLAdYnZxf1khBLaS/jWb1PKvg8fIo/jWq3rORwbxZlPuQT5Ps4
-         pQ9Mqi5A/ZS05DyQ2HqHRn3aarvu5NktAMghCCe+xmrzs9ldM15MqPLpu1hI7lLx3WQz
-         g+LyM7027eFfolvkcls7Koe4xi1oMMmasYmg+czwChmECjPoJp5HJsLAvD8H6hXWrzWp
-         eHCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797535592; x=1798140392;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u6Ok1Ceg3BGT4oSqk+ZkUGmTSJdUt7i4HyG3dxtEAPE=;
-        b=1jkWqOdibj5fKEjzRS7dFcwdfENqXT1DWRb8baW0IwC1Nlbh8pxoTBiItx5xWxG6Qz
-         aamAVb6jhG1fO7j3lpgzjjV6VTuAh76yY9I8M172Z4X9M0YbewbxWYzjT92/A/KraTtW
-         3DxWn4IDdJz1lpdMinzWZV5MRReJ3aiy6S074h8VtWlJRpPY9ySUxNnt82DETW2eekdd
-         t7wnM4ldsfm4MALajzKPWTwPY940xweT7nh1M4Np9E/Qm+HYpuoqxJ1Dy7fFA9z1+R5w
-         +BtLnSJnLRF8pIg4S97mYU6ybthcXVKJ4SIm3lxyD8UPT1Ta/Do51P6JOQtL59Jfw1I2
-         7wnQ==
-X-Gm-Message-State: AB4q+uEvXhc5amWIv5UqBaq7irr5gvFPHtLxP4Ueb32wuSc02x0Wr04g
-	cHEqtOzpb2EXjQpGx7pslMqkJWrxqzPqEqnoFjg8i6YTSrjuqlum4NZdJTP6aP/65Q==
-X-Gm-Gg: AZFdTZeWtG20+O36OsOwOuyETW38PDbrfK3y31ax5JiL625zeWThpmHN5liI+jn4N43
-	TmVTKkrY+ktztgY+4ZbiNLxHwVhU2aIh1Y9Task/ZHyHUoT98M5fXwDjPjfs80r5NTHQTReFCn7
-	YOKdtKLzgjLFCHSlMD+HGT8gKAUthy+Vmd4gTJnxLKK+Q008GUcphc5+JLMpzWCj11ZfeO/d0mT
-	C6VlA1NY9u9S2TBGFkGTT5/MRPSpRJ4sLpsDNMbrgRUGqARMe0E2+4G0yxjsBiMZ5c3ruohlejX
-	2dPHAyEk439P/wf12vcxhpYH5SxiWP0Gooo8UYxO/J9a7RwNQawXVpYXS8vmavAt+ohh8DMnepe
-	jFEvD9jqm5I9ELXS6iuh2t/v8WW4Qry2ucllLrx+W7M7izpc+Yyk6nUxEA0fdLbiog6X+Ub7Qyp
-	rjT6ZkZJdv9MApodae0blVVLm+jYcafvaZA8SAILSPWrbx+yhbtMm7W8Rxtp4h7Y75rjsTaQL94
-	ioGsHjYJD6yCoobs7E8F6dIw9Havrj3M0A2nSGdGOqSbB7w+dQ4kthk66koBf05NAJAf4VIKHXL
-	Kbghp0kTWQ95P+QCDTUJDHX4j5O4oHJzZUVxkYALeYuwp7I6PejJyBLTd2xGkDeBM4WL9D8+soZ
-	cshUxOZwVH5WHjw==
-X-Received: by 2002:a17:903:32c5:b0:2f5:4c3d:de6d with SMTP id d9443c01a7336-2f56723de63mr523525ad.18.1797535591389;
-        Thu, 17 Dec 2026 11:26:31 -0800 (PST)
-Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b95e13sm17413905a91.5.2026.12.17.11.26.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:26:31 -0800 (PST)
-Date: Thu, 17 Dec 2026 19:26:22 +0000
-From: Pranjal Shrivastava <praan@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org,
-	liveupdate@lists.linux.dev, Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jordan Richards <jordanrichards@google.com>,
-	Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>,
-	Mike Rapoport <rppt@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Parav Pandit <parav@nvidia.com>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 03/18] selftests/liveupdate: Build objects in $(OUTPUT)
-Message-ID: <ayQ3XpRDQaapCKli@google.com>
-References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-4-dmatlack@google.com>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=DxfBTm0j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797535667; bh=X0zF7h6YSgUO4wRuXClg01akZPfXSiu5uORJCWh9kjg=;
+ h=Date:To:Cc:From:Subject:Content-Type:References:From:Subject:Reply-To:Content-Type;
+ b=DxfBTm0jDRgSGeHJZdvEwqEa08x9g6SNjs+pi96AexkfPEwtO2AV+P9DL/M4AYLrVqH/oVXQdAT
+ Jc9nZP1mTSsfRqdHB3hR0fgApXV6QL0OQpT2aCq53GQKACxbUcjN4+ARUHBUec7tieoK+3y1WvI5U
+ trXdxwE5ZO6WAl70kKxJTKOCWIOupibHqwKh0qwQ9FcKzLrGFhNMQKLD8K93+Vb6nLACfit96pZ8p
+ dv7ZOn4bG436JtBcCfy174Xt82B6x50TyiNpad0/mO9c9FBEQrG3zYrRxYS419q0ZlPoIJl++gnTW
+ 8vcRGnBhQxiVeHDhiG4OdNVF+pWM6xXcwb+Q==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797535667; bh=rlO1KxlKn0Mjo4U+t9er8/SVPP0ZkDTBug5thisxBik=;
+ h=X-Sonic-MF:Date:To:From:Subject:From:Subject; b=GHkf7p4tCuD6KDOOXvzPOWkNeYs
+ rfMBBHu1uzxbGcPlatQf/Qe80gdp2yhpPHfke1FBP1Rh/TK9aRlNtHjdZnWPMbngOSWmeo0oJLmCY
+ w9cJyjZTiXZLIG5Y+ONJvlLsrCAmUiHgB/VHIeZAKp3b/PYDTXSMjMQgF3pCRhKcKBFl5147zi8tr
+ H9Vp8Lhy6NsuZ/hchjIz8qORJc4BurrQYw/Owcw/1Lttl51tTj1HBGsOk0kwoq9X0iCnvGaSvVoy+
+ gVqCIXs6AWGrGqD8n0M+6o5Gt5Juxc75DYvOKhzTT4NaR/u5wVcswGUx8QB7/eA4ke03LViyXMQaL
+ 4sYK0qg==
+X-YMail-OSG: P_K.t_cVM1n8jo1JKv2PcHg9f6.26auK0In.tTgMqFlIgqbIjZ6MtyFmhdSCBP5
+ zQiuX3IuHH3KP3_Pi0jBxddXZ0K3ioj9zqONAuLKuvSMpwvqVf0C4tSRLjC1sjv0TRen5W0Q5o0O
+ U3djBogiIQPrSWCLyN9FFz0V7uLgNd8MGqtJ73ECTJvdMTqo0KabyNDMo9SVvA2sPBwV4hlzJgFa
+ a0O3HpQ5zetJJywZgDeYlMgPNwoqmOtGF3ryYW4kJGYD155q6mU8ZgfzzUMu7gamErUBLszcD824
+ PNJ3UM8HLhNYuxGSioxYsbeEviNitCgYwQNL1FrheNfMrYknuLq_yCtgC4glW1AL17FsKn1SYGau
+ q_FCp2rIXPLWlPgZ1ihd3Pj1qGmidu98nYjhWISGscnUR_TllvFJXORZKks9ErYhzGEJSZtGvX.7
+ rGLLGkzmbpskQlCQ5IJlfGExxt_0LJyMxvoX0YLinDepJGHaL_HGxHqhfbsLK0YOQWOwvKEhAim5
+ guy6o57Da0gI5kqVXI2ak9N251WSqmoxl4WRPQDOADrjMVG9dbDs.VY4Ec4w3G5C2xi32HhmlhAi
+ GAesI388o1M2SNaeKD671kI3OMtgBoOtYMCtqr8dmDPibl1HEvn5c1punUSKyX3fqG349_ohl69b
+ SE5yornPaPkiHtfSlStjJBX62HYtAWkQIuBsew8RkdoSywRZkQalQ6uBf9reL6mOBLOUtH2gCaWE
+ B3.uGlJGy6pAGBNq3BU4Wvk47aA8PHHTQF6TNDmS2nAdtTh9zo5.L1lmWy30F34HnBQCn.hN.HkF
+ WJ0zdrdsU3Jm2Y7Es5I7IhpkVmMJbn5SF2wD130a8vOVZ3HjxTji5dsJTqO1tB0HLuVeQFpHUmDz
+ 03I1a1SBcdDzrsGK5HKjm1BHebgXFcxMjrXIfodrAxZNjOsPPWaYhtg2TQmShNXCo.QlkKxcixJN
+ WdXgcLNbCtblJrugzQzV7toz4O0dERflYSZhQ6aXAEHuoxTwKYwdj152lo_.W5V3GxQMiF2ts.rn
+ kR.NREX7fWZtLiPr0eHEnZhAYcpw9dieMtJZw3lHEnqeAsscVk1gDiuJcLlsK519ufSlDgrI.djH
+ M29UdX_5pMf6u5.7xJEGPUZVaYHQK5WGmGtKnileobHGz2GkrH8kZWxTbMg1CR0BCdPJk8xZBP6H
+ AEwPW7SFfvKmwb0dj8Q7BXdOESLW38no7a9WpAq7HrtR7JFI7L8XJHDJpbf7EsWG6jsTcwrO37bQ
+ QiHpEgpP1YkumUTG3V0hq0sWn.e39HHIXp98gfo8xMOz_xbQBYZh5egxMzIlC2WpmUpMIwu9PB9G
+ raVS8wi48h1v7CIqXAdB9taazDQVXpUOgnrmY146LHp970PdENPPG0j087ZkkhWVlTQKk7aFvFFq
+ 3yq7UyF1ToQMxztB5qLLVFatIYOsBQ7Xb7F3QJBfqCvz0fi1YoFvosZ3sj5JKxz_uJwhoNzHu5ah
+ k5VviORHPBPgEpza.qFaNkK5mWEQFQPQRPO4FxQ3XX_3RxD8aJZ1milBfwC3efH3Ui2boYThflse
+ FDAw3Qj30s9GxYFeSgDaAxtJz7F_i3_vn53.1zcalKPVpQmjrMOG5JFW6O7gsD8m0h5EkR.sDqNB
+ NYSfYa3gWXkgdt3FY4FcmFt05tiap68G63..aL4lv71YstqZczyIm9FCWm2vxyyZ7pJonb8omYI6
+ raLmnqbsff3Hjg4GJl9h1ENQttG6Aj80cEaFhPU6ku4xZPm9ofa78e5yG75PH5Kv.yon4wVAym1W
+ Fa9SfksipESIWb9nkCDlt7hWIS8HrrR9w6Oec_9EJPaQF7fv6M7Dl.f8bbWKDKo0KCiCrOAFpvzZ
+ zbsJc2jhhrpzuJ27XQhRwprOIECq0YeTAXgbde5iehKVjyzysxXWcrP1NBu58ZP4GLNEZNhtuVl7
+ fTxipsbqi3zw.DUqjkcR25SGNH1w3hUBYoqJxFNKMN9_mDq7gXc_PZwox8TljMYpSFvKOYDZH9DJ
+ Wm2j7syZPUleCyHeq7lfvb6_kNecZj8nEUpnx0WQ9zSvJ9kKoo7ACmuatDvo2H896i3aLozKJR88
+ 0eKVH2rqyBQtZaMjyNgNXZriltYdNofI43Bncho4Wo2PnqyoDSNlaNeJsJ4w7bVKmhPWCeBIejVM
+ lBD5jIhgoCmlkt5VDnPnTtPBWuhei6wCI2VQCYGxWLAEwvYpw_FwoteVE.BR76DUzycOqyRwSXv6
+ zazzpqdz0o928jti5eHI0xby2YBRLekstDvNGLNFHfJYeSk7seeFx_XI77hdMNmBy0eXK8y71Gfe
+ kZap2uL7Eca0v10Jv7BJsKeyV5Lj62vk-
+X-Sonic-MF: <casey@schaufler-ca.com>
+X-Sonic-ID: 3836ad38-ed92-4ee2-8cd0-2ac4bdfc81d5
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.ne1.yahoo.com with HTTP; Thu, 17 Dec 2026 19:27:47 +0000
+Received: by hermes--production-gq1-7c58b65db6-8mw5p (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 8b2cad7a94148f8fd07e9b3e00c92a18;
+          Thu, 17 Dec 2026 19:27:41 +0000 (UTC)
+Message-ID: <8f53ecb1-c41c-4457-9637-ec748e665267@schaufler-ca.com>
+Date: Thu, 17 Dec 2026 11:27:39 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,25 +98,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214182938.3188494-4-dmatlack@google.com>
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: LSM List <linux-security-module@vger.kernel.org>,
+ Linux kernel mailing list <linux-kernel@vger.kernel.org>,
+ Paul Moore <paul@paul-moore.com>, Casey Schaufler <casey@schaufler-ca.com>,
+ Hongjian Dai <daihongjian@kylinsec.com.cn>,
+ Manuel Ebner <manuelebnerli@mailbox.org>,
+ Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>, shaos <shawnq1@163.com>
+From: Casey Schaufler <casey@schaufler-ca.com>
+Subject: [GIT PULL] Smack patches for 7.5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+References: <8f53ecb1-c41c-4457-9637-ec748e665267.ref@schaufler-ca.com>
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-On Mon, Dec 14, 2026 at 06:29:22PM +0000, David Matlack wrote:
-> Build the objects of the test programs in $(OUTPUT), next to the
-> programs, rather than in the source directory.
-> 
-> The programs depend on %.o, which is relative to the source directory,
-> so make builds the objects there with its implicit rule even when
-> building with O= or OUTPUT=. Make the programs depend on
-> $(OUTPUT)/%.o instead, and add an explicit rule for it that also
-> creates the object's directory, so that programs can live in
-> subdirectories.
-> 
-> Signed-off-by: David Matlack <dmatlack@google.com>
-> Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+Hello Linus,
 
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
+Here is the Smack pull request for v7.5.
 
-Thanks,
-Praan
+Everything has been in next. There are a pair of range check fixes in
+smackfs. There is a typo fix in a kernel doc. These are all minor.
+
+There are two significant changes. The first fixes a flaw in process
+labeling in the face of io_uring. The second adds smack hooks for the
+file xattr system calls, which should have been done when those calls
+were added. 
+
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
+
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+
+are available in the Git repository at:
+
+  https://github.com/cschaufler/smack-next tags/Smack-for-7.5
+
+for you to fetch changes up to e99d9a18bade7b49e2aa94ad8f4688398edbab74:
+
+  smack: mediate file attribute syscalls (2026-12-01 12:57:53 -0800)
+
+----------------------------------------------------------------
+Smack updates for v7.5
+
+----------------------------------------------------------------
+Hongjian Dai (2):
+      smackfs: reject out-of-range IPv4 octets in netlabel writes
+      smackfs: fix IPv6 netlabel prefix mask for non-16-aligned lengths
+
+Manuel Ebner (1):
+      security: smack: fix typo in kernel-doc
+
+Nguyen Ngoc Thang (1):
+      smack: reject relabel-self writes from io_uring workers
+
+Shawn Shao (1):
+      smack: mediate file attribute syscalls
+
+ security/smack/smack_access.c |  2 +-
+ security/smack/smack_lsm.c    | 44 +++++++++++++++++++++++++++++++++++++++++++
+ security/smack/smackfs.c      | 24 ++++++++++++++++++-----
+ 3 files changed, 64 insertions(+), 6 deletions(-)
+
