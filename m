@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507330;
-	b=gr4iU2s8Iv50CS9DM+o0LhbJXLYL0o7GGDMPP8CVnG/S49dvA5+orG5fiDU+61PfudP7
-	 hP5s0q1zEo7f1X8PyLbCbCTy9MHWAgZ0sUuPXxaWthLLNnbd8pzNAgoax1AALa55Eaw0L
-	 NiALjF0vheQR9FCMsV8a34k54K0T4hyr9GnZ6lr3HMD6kZtPA9Jz5f62CLusmNivKRws7
-	 /urVD9bCkLBurRbsXtyhlKfM/M3hy844dzAmYK0N43/LM+aQ9CzE+tc7ws6NwHfzjYTVk
-	 MhfCm/ldN7E//nJD9uVaVkJnAAR085IPnnX8jLi6LYcN8Deo/iNpOQt9MIB3mgm4JVA==
+	t=1797507365;
+	b=5ribvAutRqkaird6Ny6Krx9Qiw2Cx6UFIskCT8dXzLoRZ8Wls5kNOiHj5IDrnwrwGcFW
+	 k1FnvTctodNUJ/pYr9u6DjzC5B2Q+Dpez0FIaD/TLTemNbv3u3lwYkhhMnBjyGM39px0v
+	 DYekTIp43BhmYiCpwD5Zgjv1S8XaJp8HGKuWDBhmzE5WalScESTgtf+0rUJ2SN6ymY8Qa
+	 fo0A5i04TD8fiLWA7b2Kz+ONFIYlupNHATlgPYfa2VVjZHhGeRX6qJ2gO8jNgjsjb1/0g
+	 /Otlrncdw28o/AJsLsNQToD1xaONK5J8ONHAzCXUPLrKskmMOFLfsk2Gc+aCKpIAKog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507330;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lNT2Yh5jzMdAI0uZC9J3XVbuV1G6wLDdTdIkJPRbKkE=;
-	b=ujVG/eyfakUg2WHLhH9K8Aayr9B9EYMcasGDdoLjrG8qXNosuZ0KvMTeAcGzvzdqd1a2
-	 OAyuxEK5jmNWOBszyvG+aYeS+VAIXnSULCO2dh7ZgDGo7SSyOLDaq7rwuCKpQsAHQ7w/T
-	 fbvPOUSLerejshmkD36P7qWzId6D+ntZA3oAgCR2P3jLuOb733y26Qyt8BT/usckCNtXk
-	 ptCgsQLmoKtruSqegN0DMfAVXHqXwPh6Ueh67K83lxPWHx97OtVUKAJxecJIMNvkCWfRi
-	 lgHAn85OXNZDNhmlN2DcogV1Eg2YortppsISg+X+eyfEJ4lbAS1UbqJzyXhc7XtmH2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507365;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BhafasSparKkB9cr5D5/GbxF/tl85kG5oDH1bAXzlSE=;
+	b=IT8nJ0P2N4O5EC5Z1pcrafZ5+B8PWNwE+5Eus9m7gzntxkWgvcOjNO8N1CjBzwMHQ2wA
+	 FOgKVh2vS5fepsNcd35RIN31oU9bDy49V7wOGYFBdCsVa4uEsI7awLvIk1itFxGRvyG8d
+	 WdVJAoJdQQmuUyka33Y75lIHdoUfjAEzeBNmKZSMlR63rMbxFkgpT/WmtISuFastJcoCN
+	 nKGEqTng3gwlcGDxLjbKpn7oFEdlXw8bK+0xBeqjIqPxUNNOLu9eY9PB+7CXsd8ac/3/e
+	 U+Jlk92SvYmdzhjRGAzPMnwZ+lN+mIGnwXhtlkyqRzHCWLZJs+vBiaF4OFuyBRglJ3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLpfwto9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D419B606A329;
-	Thu, 17 Dec 2026 11:35:30 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e1n2NBhY;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18151606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18151606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLpfwto9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0126D1F01564;
-	Thu, 17 Dec 2026 11:35:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507330;
-	bh=lNT2Yh5jzMdAI0uZC9J3XVbuV1G6wLDdTdIkJPRbKkE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fLpfwto9cvCUWLVoT8qwf42S1aIIpmg/xA685uqIUR/NXCApZWLTzUxczBye3xZc/
-	 sd08oqEDY+JqzSGdQIE+x9NrfH7P+Ec/3b+/sOdXqzg6Ofj3osNiBe2ld8Wh/otmkj
-	 7jsTHMGiyikdCgBQbV32guup0OLCMaFsNNuy/kEgq8CUB+19yjt9G45lkqPP+KJDDY
-	 +2Mu9Bv4bd8Egve4yRRvbLVa1qPgPN4sG9quEGpik/1HwmVDt3haXHibPj1XEufznD
-	 Q+xVguV0u94RmPn9vccYpHcfqNE0H3OlvX2mQq8SInr3k3l64C42uUs8q++7Z/ipqx
-	 SQUpASVobPV6w==
-Message-ID: <3ae6b477-44bd-48a2-a7e8-50351eed30dd@kernel.org>
-Date: Thu, 17 Dec 2026 12:35:26 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e1n2NBhY
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 909C81476;
+	Thu, 17 Dec 2026 03:36:01 -0800 (PST)
+Received: from [10.57.35.237] (unknown [10.57.35.237])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A8F7C3F86F;
+	Thu, 17 Dec 2026 03:36:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797507364; bh=6LhZ4+bLXGwt5vInaZD/7NVTt3mW25tzrJOMGWenLQU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=e1n2NBhYF5aACsWDFAISxxiXsCd10n6n0l6BWd2Rdv1NSMHi7C2SNdZMf2MfMR2eG
+	 x/iZW0lUJgHZq/T5b3b3gEzixAsAcOVU4oc6vXUb4YynXExcvbyL8TRCuL29M6qOGY
+	 teO+ZuJ6v3VhiR/28Uf3rbX0ZoFF+ylZyUcrmz20=
+Message-ID: <f94d9af4-bb61-4867-a6a3-07fff3fa129f@arm.com>
+Date: Thu, 17 Dec 2026 11:36:01 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,44 +53,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH] documentation: iio: Add temperature scale
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
- Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
- Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <ec8e39723be806468f66b0b9c5ce2adb97d90715.1797318584.git.mazziesaccount@gmail.com>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <ec8e39723be806468f66b0b9c5ce2adb97d90715.1797318584.git.mazziesaccount@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/prime: Respect the max segment size in
+ drm_prime_pages_to_sg()
+To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Bagus Hanindhito <hanindhito@bagus.my.id>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>
+References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
+ <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
+ <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
+ <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
+ <e972f065-e896-4080-8d9e-ce92f4e5b2aa@amd.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <e972f065-e896-4080-8d9e-ce92f4e5b2aa@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 15-Dec-26 8:11, Matti Vaittinen wrote:
-> From: Matti Vaittinen <mazziesaccount@gmail.com>
+On 2026-12-17 9:02 am, Christian König wrote:
 > 
-> While drafting some IIO guide, I noticed the scaling file for raw
-> temperature values is not listed. This was a bit confusing and for a
-> second I was thinking that I may have misunderstood something. It is
-> reasonable to assume, that while I am unique, there may be others who
-> are somewhat similar, and can thus end up having that second of
-> confusion as well.
 > 
-> Prevent accumulating more confusing seconds and add the missing
-> temperature scale file to the list of documented files.
+> On 12/16/26 21:27, Bagus Hanindhito wrote:
+>> On Wed, Dec 16, 2026 at 05:08:05PM +0000, Robin Murphy wrote:
+>>> On 16/12/2026 12:14 pm, Christian König wrote:
+>>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+>> [...]
+>>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
+>>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
+>>>>> can have more and smaller segments than before.
+>>>>
+>>>> Yeah that is clearly a no-go.
+>>> TBH, for the regularity with which this seems to come up, if we don't
+>>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
+>>> controller, I wonder whether we shouldn't just do something like the
+>>> below...
+>>
+>> Thanks, that would solve the 64 KiB problem. For PCI devices the
+>> default boundary of 0xffffffff gives 2 GiB, which also keeps a segment
+>> plus its boundary padding below 4 GiB, so drm_prime_pages_to_sg() could
+>> then use dma_get_max_seg_size() without hurting drivers that never set
+>> it.
 > 
-> Ps.
-> I still have a nagging feeling that maybe there is a reason for omitting
-> this file, and maybe I missed something. So second of confusion has
-> already become a good minute of feeling unsure!
+> I think drm_prime_pages_to_sg() should *not* use dma_get_max_seg_size() in the first place.
+> 
+> As far as I understand it that function is really only for >20 year old HW and affects how the sg table should be used and *not* how it should be constructed. See arch/x86/kernel/amd_gart_64.c for an example.
 
-This should probably go under the ---.
+How it is constructed is an inherent part of how it is used. If you're 
+building a scatterlist for a DMA operation, you have to take the 
+constraints of that DMA operation into account. Yes, the dma_map_sg() 
+implementation may merge multiple physical segments into a single DMA 
+segment within the given device's segment size/boundary limits, but it 
+cannot do the opposite. If you pass a scatterlist of a single 128KB 
+segment while also saying that no DMA segment may be more than 64KB long 
+or cross a 64KB boundary, there is nothing that any dma_map_sg() 
+implementation can do to correctly satisfy that impossible request, and 
+this is why dma-debug warns about it.
 
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
+See how max_segment_size is used all through the block layer when 
+constructing requests, e.g. bvec_split_segs() - yes it uses its own 
+internal queue_limits representation of the value, but that is synced to 
+dma_parms in scsi_init_limits().
 
--- 
-Kind regards,
-Joshua Crofts
+Sure you can say "oh but that doesn't matter for DRM because no 
+supported DRM device would have such limitations", but for as long as 
+DRM continues to use dma_map_sg(), the way to communicate that to the 
+DMA layer is by setting the limits to large-enough-to-not-really-matter 
+values, either in every individual driver, and/or as some centralised 
+policy.
+
+Note that in practice it's only IOMMU-based DMA API implementations 
+which bother with segment merging, so yes, at a glance the 20-year-old 
+"legacy" architectures might appear overrepresented in this respect, but 
+only because all the modern ones have now converged on iommu-dma.
+
+> We should either have a static limit which prevents sg->length from overflowing in drm_prime_pages_to_sg(), similar to what i915, amdgpu and pretty much all other drivers do.
+> 
+> See function i915_sg_segment_size() as example: size_t max = min_t(size_t, UINT_MAX, dma_max_mapping_size(dev));
+> 
+> As an alternative we could change dma_max_mapping_size() to not return SIZE_MAX by default when iommu_dma_map_sg() can't handle it. That should most likely be UINT_MAX instead.
+
+It's not really about overflow in one particular DMA API implementation, 
+this is a fundamental aspect of the scatterlist design. Sure it's a bit 
+of a pain, and certainly one of the many reasons why nobody likes 
+scatterlists much any more, but it is what it is.
+
+Thanks,
+Robin.
+
+> 
+> Regards,
+> Christian.
+> 
+>>
+>> One detail: drm_prime_pages_to_sg() uses drm_dev_dma_dev(dev), which is
+>> dev->dma_dev for drivers like udl and gud, so the check would need to
+>> look at that device rather than dev->dev.
+>>
+>> Christian, thanks for the swiotlb note. I will drop that comment.
+>>
+>> If you are both fine with this direction, I can send a v2 as a series
+>> with Robin's change first and the drm_prime change on top, and test it
+>> on the B70 setup again. Robin, would you rather send your patch
+>> yourself, or may I include it with your Signed-off-by?
+>>
+>> Thanks,
+>> Bagus
+>>
+>> On Wed, Dec 16, 2026 at 11:08 AM Robin Murphy <robin.murphy@arm.com> wrote:
+>>>
+>>> On 16/12/2026 12:14 pm, Christian König wrote:
+>>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+>>>>> From: Bagus Hanindhito <hanindhito@bagus.my.id>
+>>>>>
+>>>>> drm_prime_pages_to_sg() limits the segments of the sg table it builds
+>>>>> with dma_max_mapping_size(). That is the largest mapping the DMA backend
+>>>>> can handle, and the direct and IOMMU backends return SIZE_MAX for it
+>>>>> unless swiotlb bounce buffering is used. The segment size limit that
+>>>>> drivers set with dma_set_max_seg_size() is not used, so physically
+>>>>> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
+>>>>>
+>>>>> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
+>>>>> padding that iommu_dma_map_sg() adds for the segment boundary can
+>>>>> overflow the 32-bit sg->length. Its dma-buf exports of system memory
+>>>>> BOs did not get the limit, and a second GPU behind an IOMMU failed to
+>>>>> import BOs larger than 4 GiB. A pending xe fix builds that sg table
+>>>>> itself [1].
+>>>>>
+>>>>> Use the smaller of the two limits, min_not_zero() of
+>>>>> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
+>>>>> the same code in videobuf2 [2].
+>>>>>
+>>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
+>>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
+>>>>> can have more and smaller segments than before.
+>>>>
+>>>> Yeah that is clearly a no-go.
+>>> TBH, for the regularity with which this seems to come up, if we don't
+>>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
+>>> controller, I wonder whether we shouldn't just do something like the
+>>> below...
+>>>
+>>> Cheers,
+>>> Robin.
+>>>
+>>>
+>>> diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
+>>> index 0cdc606af8d1..d52be252fc31 100644
+>>> --- a/drivers/gpu/drm/drm_drv.c
+>>> +++ b/drivers/gpu/drm/drm_drv.c
+>>> @@ -29,6 +29,7 @@
+>>>    #include <linux/bitops.h>
+>>>    #include <linux/cgroup_dmem.h>
+>>>    #include <linux/debugfs.h>
+>>> +#include <linux/dma-mapping.h>
+>>>    #include <linux/export.h>
+>>>    #include <linux/fs.h>
+>>>    #include <linux/module.h>
+>>> @@ -1055,6 +1056,22 @@ static void remove_compat_control_link(struct drm_device *dev)
+>>>          kfree(name);
+>>>    }
+>>>
+>>> +/* Drivers forgetting to set max_seg_size is a common issue */
+>>> +static void drm_dev_check_dma_parms(struct device *dev)
+>>> +{
+>>> +       size_t sz;
+>>> +
+>>> +       if (!dev->dma_parms || dma_get_max_seg_size(dev) != SZ_64K)
+>>> +               return;
+>>> +
+>>> +       sz = rounddown_pow_of_two(dma_get_seg_boundary(dev));
+>>> +       if (sz == SZ_64K)
+>>> +               return;
+>>> +
+>>> +       dma_set_max_seg_size(dev, sz);
+>>> +       dev_warn(dev, "max_seg_size apparently not set by driver; adjusted to %zu\n", sz);
+>>> +}
+>>> +
+>>>    /**
+>>>     * drm_dev_register - Register DRM device
+>>>     * @dev: Device to register
+>>> @@ -1126,6 +1143,8 @@ int drm_dev_register(struct drm_device *dev, unsigned long flags)
+>>>          drm_panic_register(dev);
+>>>          drm_client_sysrq_register(dev);
+>>>
+>>> +       drm_dev_check_dma_parms(dev->dev);
+>>> +
+>>>          DRM_INFO("Initialized %s %d.%d.%d for %s on minor %d\n",
+>>>                   driver->name, driver->major, driver->minor,
+>>>                   driver->patchlevel,
+>>>
+>>
+>> Bagus sent from smartphone; Apologize for brevity.
+> 
 
