@@ -1,89 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499043;
-	b=PizcXcPRI0Y3zfjWkQ+A097AESJtY/89Oik7WL7mMqSkKbA62sj+zO3cX2/A3b8FoI9f
-	 dyr5V/ehWaKKABmstrTGEuC3HWMqByBCUragRsKG4sm+uLE+4p8977k6cDxMmdrJkOeT5
-	 KFu8EnqspgARhh0PLvmD/v+nN2UgGTRtbrmv2LrNFRgZXyngnGKeE3/y76LAG0+wiBvw9
-	 hyrJzoDdRs+uHyOyHhnlS9iCYVhL8v3nNUjFtFbyTZABdf8MghmdD0DnmdIrf5Q9hgSBS
-	 7g37IwnM9nxeS8u2dlNjYWI+bF/R0voTHVPGcboOb9Ox4abR2ap+5DTm0b6CPMPM40Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499043;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=0/TxWZgbqwnrVVDHjMdeXUuG1MiunzeOum2j2I8Y6DE=;
-	b=zZfQ6yjqEsMyce2aSD6IcYGAfa8ccte18v/EsR6j9UZHG/ws+aQXxrPsel+7s9YvnHs9
-	 T1UdGN2BRH4Bcnmu6eINS+tMU2G02vYwTPiEnlvuSxCkFQHEVYa8hqTkgjq607tUAsjOv
-	 BK8MEsReP14xMIfR3uXr9MCiCupjqjHh0VPj1tJyG7EBv81qX6eHprMW1CHMa5TQMdBe/
-	 JXcA2RjehXkBaVZDr2yx98nsomHEjc+NlxRpBFziw+WcTIivuxq3kSKMYgyDToC9Nvv4u
-	 zdRPUDhVRcTBoaNuojFOFBsNB55jahlzJHNfKnnYBfKe5x5L7ZrbbMwqX3N+w6q7WZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tWrl5Ypk;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797499045;
+	b=TjjBSlkLfhvmBafd+mNs8eMt3NkGgFencoUWwu18VaZi/8Jyyj1yRP7oMMPsksES9sLP
+	 AArTdzKD5oEt5s4xi8FJ4dxvlAbTwNzNUSuTbLK6MoM4ss4f89zdK/p6JxlKjFtkc97Mo
+	 wB5P1p66xT4ssMYGWD8vEb93D7cEL0b/EBulXZsbMlT4Vdlf5ebBrkO3tZeXgiXyRxOwS
+	 UTVcsEIuhqLqIVs8Kkv5lSGyAv+hKFYCTyDBXtYFFiCfLJX4lozDecJvpibKXU7G7mEsj
+	 10JhrvMmfBuKe/G7sfHXA8692weB5397M/SQXQ9ijufaJxJp5tBMmkfBA1VvwRmBS3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499045;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=diZ9Mfv/fvXDA/s4dogaH898duEsESl3uZp+jw4gdQk=;
+	b=g4Ztl0Oas7y+3vPgjs/835eSges2XKglKEbP6n0AZPYsgRRkLVDIBNgatDyMS2Z55MyU
+	 z2nHOcgtoDC3zFhdh9cKdUGI9kYs8FL4scwbxKzLO8k3jbY8sdzAiMDtZNfwcb8pKavbu
+	 pAQbWIJaxOdatat/xXzzKjVIhPvWybAH31uUMy34VP+Cc1victaF/0xxz5BBXhWNDdOSC
+	 XZBWD1p8sIXjHyI+S3rcXcDhhwdAaU+ie9c7MaLF5QxeX3lmdnaAfMsrQo77pnl21PrQJ
+	 Bz0zTInlESCcbNo1YhFk1Ofqy8RSj/W+FFfatZlRPNr223A93hx3ihy6p6qSlP5yAEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="K/DeBsrs";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.16
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012016.outbound.protection.outlook.com [52.101.53.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794B4606A6B6
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:17:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 794B4606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936B760A2610;
+	Thu, 17 Dec 2026 09:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 936B760A2610
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tWrl5Ypk
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso485469a12.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:17:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797499042; x=1798103842; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0/TxWZgbqwnrVVDHjMdeXUuG1MiunzeOum2j2I8Y6DE=;
-        b=tWrl5YpksAxheP/h930wGiRNw/PfcSkaBm1TMo854NlbFcKn99cMuhXunpLong/qBt
-         1qXn0XooKUanGJgPMIJ9iXBctM/xX5+X4d57gjLZQftTzyZcmAcG1ES4z5RaXA1z4ZSF
-         cwtofV6NiRF7uVaWiBnOkSLCuhFNalJTl+f8HO9pWslGI7DQr2PNkgOZ8ir5w7CJdMYk
-         2Iw3Mz8+yOqaQIpMJpv/1ERH1ppud/XNk3eavaDDn4GWfsA8CtlKBuef23oom79cm7GW
-         uRXkLP6M2q24bZWhH7+bJ6QQDz9h6PE8rlVahA8CkGFTT9v4XkHvSwzRhLi71VS/myD9
-         ZsJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499042; x=1798103842;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0/TxWZgbqwnrVVDHjMdeXUuG1MiunzeOum2j2I8Y6DE=;
-        b=ZRQ3ODcJ382Z2rQvZUdLf3M02BkoYUxlO1aWUlkY+4sVTKwPFv6m9hEmAkJzHd6nL5
-         dZAAu58226NuqI3bDFNI4di+kgEXkgt60aYlAQrManjNC3x7w+fMD89wca63AlogoJuc
-         1yuYppHUUT2DBEcHp7IX3MwMBUrG9bPPWNlRGbJhGpa//apJI1mF8+neu/VzEKn5Rh7I
-         Uc6bZ0vvPLWaV+gryQ0s3I5qQe2nB+OBcJFM8MwqlYcsTeYTChY9ItC38TK4eutykHjY
-         jquFPPWgawBQ5JJ7HF9F3kSecpS3H/1NHLi+zJ/mtfoe9R6V4c/HdASzYAWnNgL0zK8A
-         8UmA==
-X-Forwarded-Encrypted: i=1; AL+hErHGm0FbBEgXmMTv6WnnHFL2eBFLZo4SBmrcZiD8nmZaJ1mMEspq7kEZPQLZk6XGVK6mRhPmEdMlrFfeZI8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+ftdRNVaXPOOZ/sTiW4L84jJ/LShj1T4RuGcOwgOUpYhXpPzT
-	/rayTyHIBO9hAD1tm8mn+mDuyslooYpzt14VJ1FDtZDCVkI+SUSV4uj6VAvEclYOvIs=
-X-Gm-Gg: AZFdTZe8rcmJfYRovkzcyIFrimb12KnbuItBRu4NdaC0zLWXFY6pJ6Y9YpiKXolx+qQ
-	31UIKpIwze/0I2epsZZxfrVG5MdC6gV/QCQ8AQIPwkaS0mUB5HpZXfTA53MTjSXUpw/FyI7MeVN
-	BS/VPEJhltDO0HGqdO8pIxqNA7hHg3KjGPJd3u5iZvSKGOZGI+uzrPUzBl/siUOvG7+/bdrRtmK
-	BPQHfdcyHc1AAv1+hew+8MTObczToqNQzqXV8iTB2TRcwhXPr31cZc/YHLjpx0ZJoTVSlW82VNH
-	92KXh/261eVtCAPHHEPagzohEhFo7qCSzTAMVVfcECS/Ev11AdajSqfyyXQ/vBiQ2d0se26hicB
-	EjoAW9bW6KRB8uN7galRauuBGR5aPZ/edAybVbM8bFDxM4L+bjzlOb1Ck8Bczi/g9kvrvivqNuY
-	uJBDA6ArSH4YECz4uq6a+kTz28BSQ12PqRRU5TxYpsNwxY3gep2qwITuUg2ugHB8qXAOjxPNhJy
-	erbNCrA8Wyc8whC3t0y2LfWV0hh2VgBvFDw24GJQZ8iqViCI6YkZ3qAmogQ0yEVJk2v9V1il4/X
-	xQ9ztDGrqX8B1d8HaoUM6zi9A1a+1eqJguqdku/61PZ6G48XdNviE03pHW/Ml2yaf4cgd2dUjGW
-	3yjv7YbQN
-X-Received: by 2002:a05:6402:4598:b0:6c4:3497:40e0 with SMTP id 4fb4d7f45d1cf-6cb36342160mr605061a12.27.1797499041701;
-        Thu, 17 Dec 2026 01:17:21 -0800 (PST)
-Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:43a9:ca72:f45c:1602])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm11072681f8f.48.2026.12.17.01.17.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:17:21 -0800 (PST)
-From: Stephan Gerhold <stephan.gerhold@linaro.org>
-Date: Thu, 17 Dec 2026 10:16:24 +0100
-Subject: [PATCH v2 3/3] clocksource/drivers/arm_arch_timer: Allow ARMv7
- timer without interrupt
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K/DeBsrs
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vJzuilQi30bdojmumOzTWdlP35TAE0nAjWDl2wNRTvn0CWxVbAymSxm+s28RJCy5mElQKEnllkUFjqmi5039t8ErV4lk9Rw2Esxv7kv5dcorXhtJTFREwQoEMqQjgsekEkHH9RfrveEAWd5Vu4cQvJD5MouetHSPSIR+a43qmWi/eq1neu4OtMRLJAuTToptu0eT/fyIz504VxJnqccxIJytYZXTQ+gIOw77PfJ83pUtzNwEwt/cPy2uFs02HWozUsWlQb8dxUziH1E3ExsYDDGDIMoWv8g2q1PvBlxCXd+k+j9XRgttBBP8cybBqT0YGsacJ9pCFlnuTxDeZd7iiQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=diZ9Mfv/fvXDA/s4dogaH898duEsESl3uZp+jw4gdQk=;
+ b=ho/bDQiQFuRw6NOpjKT6ewy5YQgR90pYfWofVFRLn/9B0WVygJwf52WcGRg+V5n0hskKKFr+6DymzuJoddUSpb985zJsAgnRtqiFIHtOrvoyiydeZMoUGpNBMBTNSD57Q+zYlWrIzc22JYVQBkFjBrVetqFu2RKTRt2Z3Hmq3ObpZYLRxTwiY2SBa45mF6DmOPP2BlaK/qHiWYCC4uhRsTinMVUq7nTnel4NVzQshyDjhalvliDBXApHicVjMFA1riiGAYqdAOo71j0OqEEiB4P359/eBEBaFoy+sJ4gtugmkTAb/ZAYq+R+UggBZPBP9+MZKQyfTnY6GQEzQcceUw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=diZ9Mfv/fvXDA/s4dogaH898duEsESl3uZp+jw4gdQk=;
+ b=K/DeBsrsEqeq5BzzhmLrir4LpA0/eGEQy/CNjAG9SXpu12CRl7lSovEgLBdoM9DlfA0czQr9OkKh1lAQu286d0m74HsGGGVnYRs3cOzmk9Oml/HL87YJUVVo8kdegCBiA8l7MiCLtMm86NGgXfDftxeFsygNHRRKeXdzQHF+ayQ1Fg9ZJ1JDVdmJiCs/0C+n6HGH2bzVuEbYeYdrkp7JOe8p9klxve6F+Zmn88SxG6TcR36VatYEDYmRf3j/K9Mwx+bOTyNGfInuL7Tzh/W0xPBIH0sPYJ9MXwYjEj61ZHfsYYGz9VrL5iga5SP73solCdzuLSkAWGCMS0d6qV06Zw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22) by BY5PR12MB4099.namprd12.prod.outlook.com
+ (2603:10b6:a03:20f::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 09:17:19 +0000
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 09:17:19 +0000
+From: Richard Cheng <icheng@nvidia.com>
+To: bhelgaas@google.com,
+	dave@stgolabs.net,
+	jic23@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	vishal.l.verma@intel.com,
+	djbw@kernel.org,
+	karol.wachowski@linux.intel.com,
+	andrzej.kacprowski@linux.intel.com,
+	ogabbay@kernel.org,
+	yangxingui@huawei.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	jeff.hugo@oss.qualcomm.com
+Cc: iweiny@kernel.org,
+	ming.li@zohomail.com,
+	carl.vanderlip@oss.qualcomm.com,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-cxl@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-msm@vger.kernel.org,
+	mhi@lists.linux.dev,
+	linux-crypto@vger.kernel.org,
+	qat-linux@intel.com,
+	dmaengine@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-wireless@vger.kernel.org,
+	linux-nvme@lists.infradead.org,
+	linux-scsi@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	newtonl@nvidia.com,
+	kristinc@nvidia.com,
+	kaihengf@nvidia.com,
+	kobak@nvidia.com,
+	Richard Cheng <icheng@nvidia.com>
+Subject: [PATCH v4 7/7] accel/qaic: Skip MHI restart on PCI state restoration failure
+Date: Thu, 17 Dec 2026 17:16:17 +0800
+Message-ID: <20261217091617.24097-8-icheng@nvidia.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217091617.24097-1-icheng@nvidia.com>
+References: <20261217091617.24097-1-icheng@nvidia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: KU2P306CA0044.MYSP306.PROD.OUTLOOK.COM
+ (2603:1096:d10:3c::16) To LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,259 +134,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-arm-arch-timer-mmio-early-v2-3-2e3365a99012@linaro.org>
-References: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
-In-Reply-To: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
-To: Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, Jack Matthews <jack@jackmatthe.ws>
-X-Mailer: b4 0.15.2
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|BY5PR12MB4099:EE_
+X-MS-Office365-Filtering-Correlation-Id: ce1f7643-e4d1-4d51-44f7-08df5c1e8cbd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|22082099003|18002099003|921020|10067099003|56012099006|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	i+ozMT+f+WMTJliCeuc+fnTihluDkvsB+UJuPj+tDYkQD9XhkwwocYedBk2FMXPAcMQylxuzvbCyQuC5/cmIYZ2djn2HNzIhQTkOnOHl/kl85HE/pUOjrBAMXWZJRwyut3CsQKTLflhTrv8L4sMnaF1jKnkn6uoHio6SDbjZmusse0vVyn9k4Vx7u4gyTbyWdnOauXzVUVJaQsCAKCPhlG9KST/+9Bsgm5sEBnOaj2V9JCR2e+j7NC06YS0eCNOtJtj7yO1qjmPf2nVOojQ4mQDNAmRjacZampb69cARsXLVkChbRHsgHjQx1tbXngYy5ucOXnC3bFJBwD7D8rFznYtccdz8VIDL69U9xCwFUOwRXaTwV1D1KidbQDQTN9PU2qm0V8MBsTyFz9MFY+ZsyD7+MX6uEqi73vUCrAX9jz87MqvoYaAO2RoS5SKY20T0yEQLEsbBk+3Y7+26p8KSQfQ1LVD1mQx7ay6W7v4C6qAnMWMcpQ7+wOOnP6qqnfXt1Z0d8WC50eBANGhqZIbuh+GrIIr3LK+RHI0lZCer7Ptzm0d9qZXkKV8kfoCLsYbvx6PCm9oOlRJcQg3aunv1BifGh7Pd3BVOXl89CBH1eH6S4z3KNtNXHEl+11gHqdgbAh5pdqsOzLJ2UZdhZLM2NoRi52qIq/u99GFxbpW3atHt+y5DSQTNPqURv/srTAcVmfdySpI5BLG5S5Cz91Ch2Q==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Eh1wHsy/rntjTVv8Q59/V5vcFSZSuA9CJ51sw5PzP0qBhwTjyk+vMpAPhL+s?=
+ =?us-ascii?Q?SxVm3zqY9Xgxac2FJNprQ423x8Razgds/vM8hcpWolcxaQ2vJSkkJRgNJXZn?=
+ =?us-ascii?Q?/XCLDvTBbUu+2lHsvBoiyY9qJDWP2Z/7RLk68mubsoKXSAJYY64FBbVM5Kms?=
+ =?us-ascii?Q?WnxthH50flB3PJ5jwb/udNiBAibE5P8aGfSxW+cyvS3gMPGNNugd9Z6Q1FFA?=
+ =?us-ascii?Q?35d/lQXDE1rlph2llwBIzvzj1nYTg096U23x/UMG4UNEfEtCJcef1Y+bOL8f?=
+ =?us-ascii?Q?3Blbp3drh22AKUXPbfuGxu0ks04vWyR9FZWTTN6fPNEIB1XlSiAcUlHRW3ff?=
+ =?us-ascii?Q?nlWyTSM2d2WoZxjEMICjfX1/pxJ20sH8n86QX+Apgk7CEzLFmvl6gHkwf8RZ?=
+ =?us-ascii?Q?M0qjI8Ha1OV7Ak9r/o9W4dOF5Mwm/Ikr35NzWq10V8ad/MYAXI7rCFyx/axU?=
+ =?us-ascii?Q?OxvJY5LHBC6RDFoQ3OILQ7QjNU2L0ktA4II/kjseWU2mr5M9+g3o4mBFhmEa?=
+ =?us-ascii?Q?MIg8tcVdXoHkqGHReJHiqUfJTfmspWFMY/qKPQAN51ovBfSVAgZVI8zIgDCE?=
+ =?us-ascii?Q?J9wNgk2zwVqupOAaPJ8rPjNEr1uvCPu03hks5xfkqIoCiQZAAWryspkO1PHv?=
+ =?us-ascii?Q?u9tIMDjmYbqU2Lawn0J+gNTFhAKvlCap8F5jE0cZIExOGsfOnlHA8N8eVmv9?=
+ =?us-ascii?Q?3UsdpNOS/x/v7qF//ayY07yb/EW632tDDopE4pQiCk5L6taJkYYRnHbGKJn5?=
+ =?us-ascii?Q?sDJ5r3VqDJM8O6TBN32iFihWvEiFPa+jYgampxDB+m//H8BFEQxg/pO+d/SU?=
+ =?us-ascii?Q?V3J62wQrsK+kXVUFcFU8ElbIDUosWPWRdrr0LQ86hl7tsTWajnjdDa6HT4rK?=
+ =?us-ascii?Q?G9KMOwPbLfS5+ZcpdEzkA3oRF2sLVI6SkvM1kyvQVYS5PEmKrd6HbRD9dpCe?=
+ =?us-ascii?Q?7sJ4dsDuoc0fQjyw/AM5FL84Rdcm+m41VYF0+5UNmw9VlIXiGz8zcLWHCQxd?=
+ =?us-ascii?Q?KLnaygtzZcR2JMRyurUZNnsg2gzJDZOGyF6ujRnRWlgdQdXaIfkc7O5z4I9B?=
+ =?us-ascii?Q?SMuYmrrth1wvN36g39CtCdo42sL4CcuBi5tgZ0Cqq9s/VmUp95cxtcbEjSk7?=
+ =?us-ascii?Q?ASftg6C0WmoUDz9weiXbNVyO+GT9fH4UwrEU9XA2E2b5XF5Ujed3nT5JUhdQ?=
+ =?us-ascii?Q?rQJ+jNpgjUz4iBwKjIR7O0aZgvP6YysabAMsnsshuVVJm+fmO27DNajIOFOQ?=
+ =?us-ascii?Q?WQ9nQnUzcX58+p5xHtKuTKsukFFKZPzPquIa3/Xhq7zmYBCCwGXMlxNYuzyW?=
+ =?us-ascii?Q?XnSa0D8tQkjSV20B/Kpu40a100gWuBitEQ/LguzImKq9dOnIlEMrImX3SPxz?=
+ =?us-ascii?Q?K38tzeWL5ncRRRFs0Cjdrq5FjJjHCQGv4bIkIBLh6wSgPVA31kLrzcbXe0Ju?=
+ =?us-ascii?Q?nOVWItMSRBx3JU8aBGY5H7aEpYHhLNGUa7fv1feACBCoO4hc0kN9ighd9PZF?=
+ =?us-ascii?Q?Z/D+lW8GeLKIyDr+nQfKTB0WBFnx+57dKCWoJswxGDnZhNaxuVz88zdL0fDi?=
+ =?us-ascii?Q?hSgmaKUSppZXtO0jDSnkTnk60uGW1XcbM4iTglO+PnfzwC1Fbok+w3bnbP46?=
+ =?us-ascii?Q?AUsI6fvpc3OxhBP2rS4oQuqMgGQ0KtZ9V0ZQJFP/8qIh5kaWGd1h6hoPJaUb?=
+ =?us-ascii?Q?eaxz/HM4YSCJaYnLgQnwMD6k5/AP/DaHVuCgy2qtlmC2O/e5?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ce1f7643-e4d1-4d51-44f7-08df5c1e8cbd
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:17:19.2757
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: v6FC/xvmVcFaOys+Ss7HKXUYQaHXpd9tTsN7ErxWglxIGVfhyeae7svogtwPygNnYSNj9UeQGUZwInuySOAs6A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4099
 
-On Qualcomm MDM9607 the architected timer is present in the ARM Cortex-A7
-CPU core, but testing shows no corresponding timer interrupt at the GIC.
-The vendor software uses the memory-mapped architected timer for
-interrupts and does not describe the per-core timer.
+qaic_pci_reset_done() attempts to power up the MHI controller even
+when PCI state restoration fails and the device may be inaccessible.
 
-The architected timer itself is functional (CNTV_CTL has ISTATUS asserted
-when the timer condition triggers), but it cannot be used as clock-event
-device without an IRQ at the GIC.
+Skip MHI restart on restoration failure. Also propagate restoration
+errors in qaic_pm_resume() before attempting to enable the device.
 
-Nevertheless, allowing the timer to operate in "counter-only" mode without
-interrupt has multiple advantages for Linux:
-
- 1. Calibrating the delay loop during early boot requires a timer
-    interrupt, but the memory-mapped architected timer on MDM9607 that
-    provides the interrupt is probed too late. With the CP15 timer
-    available as counter, the calibration is skipped and the counter is
-    used as delay timer.
-
- 2. Userspace programs can access the counter directly through the vDSO.
-
- 3. Event stream generation can be enabled for periodically waking up CPUs
-    from WFE loops.
-
-Refactor the driver and add checks where necessary to allow operation
-without interrupt. Register the clocksource, but skip per-CPU clock event
-setup. Keep the CPU hotplug and power-management setup for counter access
-and event stream support.
-
-Link: https://lore.kernel.org/r/akKN8EKAOT7GTzdV@linaro.org/
-Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
+Signed-off-by: Richard Cheng <icheng@nvidia.com>
 ---
- drivers/clocksource/arm_arch_timer.c | 75 ++++++++++++++++++++++++------------
- 1 file changed, 51 insertions(+), 24 deletions(-)
+ drivers/accel/qaic/qaic_drv.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/clocksource/arm_arch_timer.c b/drivers/clocksource/arm_arch_timer.c
-index cc9a8b399004..f5e4d30ca6b4 100644
---- a/drivers/clocksource/arm_arch_timer.c
-+++ b/drivers/clocksource/arm_arch_timer.c
-@@ -52,6 +52,7 @@ static const char *arch_timer_ppi_names[ARCH_TIMER_MAX_TIMER_PPI] = {
- };
- 
- static struct clock_event_device __percpu *arch_timer_evt;
-+static bool arch_timer_probed __initdata;
- 
- static enum arch_timer_ppi_nr arch_timer_uses_ppi __ro_after_init = ARCH_TIMER_VIRT_PPI;
- static bool arch_timer_c3stop __ro_after_init;
-@@ -766,7 +767,7 @@ static int arch_timer_evtstrm_dying_cpu(unsigned int cpu)
- 
- static int __init arch_timer_evtstrm_register(void)
+diff --git a/drivers/accel/qaic/qaic_drv.c b/drivers/accel/qaic/qaic_drv.c
+index 52ac1b906171..383f2b1d2eb3 100644
+--- a/drivers/accel/qaic/qaic_drv.c
++++ b/drivers/accel/qaic/qaic_drv.c
+@@ -653,7 +653,8 @@ static void qaic_pci_reset_done(struct pci_dev *pdev, int restore_status)
  {
--	if (!arch_timer_evt || !evtstrm_enable)
-+	if (!arch_timer_probed || !evtstrm_enable)
- 		return 0;
+ 	struct qaic_device *qdev = pci_get_drvdata(pdev);
  
- 	return cpuhp_setup_state(CPUHP_AP_ARM_ARCH_TIMER_EVTSTRM_STARTING,
-@@ -820,7 +821,7 @@ static u32 check_ppi_trigger(int irq)
- 	return flags;
+-	qaic_mhi_reset_done(qdev->mhi_cntrl);
++	if (!restore_status)
++		qaic_mhi_reset_done(qdev->mhi_cntrl);
  }
  
--static int arch_timer_starting_cpu(unsigned int cpu)
-+static void arch_timer_setup_irq(void)
+ static const struct mhi_device_id qaic_mhi_match_table[] = {
+@@ -754,18 +755,20 @@ static int qaic_pm_suspend(struct device *dev)
+ static int qaic_pm_resume(struct device *dev)
  {
- 	struct clock_event_device *clk = this_cpu_ptr(arch_timer_evt);
- 	u32 flags;
-@@ -835,6 +836,12 @@ static int arch_timer_starting_cpu(unsigned int cpu)
- 		enable_percpu_irq(arch_timer_ppi[ARCH_TIMER_PHYS_NONSECURE_PPI],
- 				  flags);
+ 	struct qaic_device *qdev = pci_get_drvdata(to_pci_dev(dev));
+-	int ret, restore_status;
++	int ret;
+ 
+ 	dev_dbg(dev, "Resuming..\n");
+ 	pci_set_power_state(qdev->pdev, PCI_D0);
+-	restore_status = pci_restore_state(qdev->pdev);
++	ret = pci_restore_state(qdev->pdev);
++	if (ret)
++		return ret;
+ 	ret = pci_enable_device(qdev->pdev);
+ 	if (ret) {
+ 		dev_err(dev, "pci_enable_device failed on resume %d\n", ret);
+ 		return ret;
  	}
-+}
-+
-+static int arch_timer_starting_cpu(unsigned int cpu)
-+{
-+	if (arch_timer_evt)
-+		arch_timer_setup_irq();
- 
- 	arch_counter_set_user_access();
- 
-@@ -958,9 +965,8 @@ static void arch_timer_stop(struct clock_event_device *clk)
- 
- static int arch_timer_dying_cpu(unsigned int cpu)
- {
--	struct clock_event_device *clk = this_cpu_ptr(arch_timer_evt);
--
--	arch_timer_stop(clk);
-+	if (arch_timer_evt)
-+		arch_timer_stop(this_cpu_ptr(arch_timer_evt));
+ 	pci_set_master(qdev->pdev);
+-	qaic_pci_reset_done(qdev->pdev, restore_status);
++	qaic_pci_reset_done(qdev->pdev, 0);
  	return 0;
  }
  
-@@ -1007,6 +1013,24 @@ static void __init arch_timer_cpu_pm_deinit(void)
- }
- #endif
- 
-+static int __init arch_timer_setup_pm(void)
-+{
-+	int err;
-+
-+	err = arch_timer_cpu_pm_init();
-+	if (err)
-+		return err;
-+
-+	/* Register and immediately configure the timer on the boot CPU */
-+	err = cpuhp_setup_state(CPUHP_AP_ARM_ARCH_TIMER_STARTING,
-+				"clockevents/arm/arch_timer:starting",
-+				arch_timer_starting_cpu, arch_timer_dying_cpu);
-+	if (err)
-+		arch_timer_cpu_pm_deinit();
-+
-+	return err;
-+}
-+
- static int __init arch_timer_register(void)
- {
- 	int err;
-@@ -1051,21 +1075,12 @@ static int __init arch_timer_register(void)
- 		goto out_free;
- 	}
- 
--	err = arch_timer_cpu_pm_init();
-+	err = arch_timer_setup_pm();
- 	if (err)
- 		goto out_unreg_notify;
- 
--	/* Register and immediately configure the timer on the boot CPU */
--	err = cpuhp_setup_state(CPUHP_AP_ARM_ARCH_TIMER_STARTING,
--				"clockevents/arm/arch_timer:starting",
--				arch_timer_starting_cpu, arch_timer_dying_cpu);
--	if (err)
--		goto out_unreg_cpupm;
- 	return 0;
- 
--out_unreg_cpupm:
--	arch_timer_cpu_pm_deinit();
--
- out_unreg_notify:
- 	free_percpu_irq(arch_timer_ppi[arch_timer_uses_ppi], arch_timer_evt);
- 	if (arch_timer_has_nonsecure_ppi())
-@@ -1081,6 +1096,7 @@ static int __init arch_timer_register(void)
- 
- static int __init arch_timer_common_init(void)
- {
-+	arch_timer_probed = true;
- 	arch_timer_banner();
- 	arch_counter_register();
- 	return arch_timer_arch_init();
-@@ -1109,6 +1125,8 @@ static bool __init has_broken_el2_vtimer(void)
- 
- /**
-  * arch_timer_select_ppi() - Select suitable PPI for the current system.
-+ * @counter_only: True if the result is only used to select which counter
-+ *                register to access.
-  *
-  * On AArch32, if HYP mode is available, we know that the physical
-  * timer has been configured to be accessible from PL1. Use it, so
-@@ -1129,7 +1147,7 @@ static bool __init has_broken_el2_vtimer(void)
-  *
-  * Return: a suitable PPI type for the current system.
-  */
--static enum arch_timer_ppi_nr __init arch_timer_select_ppi(void)
-+static enum arch_timer_ppi_nr __init arch_timer_select_ppi(bool counter_only)
- {
- 	if (is_kernel_in_hyp_mode()) {
- 		if (arch_timer_ppi[ARCH_TIMER_HYP_VIRT_PPI] &&
-@@ -1140,7 +1158,8 @@ static enum arch_timer_ppi_nr __init arch_timer_select_ppi(void)
- 		return ARCH_TIMER_HYP_PPI;
- 	}
- 
--	if (!is_hyp_mode_available() && arch_timer_ppi[ARCH_TIMER_VIRT_PPI])
-+	if (!is_hyp_mode_available() &&
-+	    (arch_timer_ppi[ARCH_TIMER_VIRT_PPI] || counter_only))
- 		return ARCH_TIMER_VIRT_PPI;
- 
- 	if (IS_ENABLED(CONFIG_ARM64))
-@@ -1158,15 +1177,18 @@ static void __init arch_timer_populate_kvm_info(void)
- 
- static int __init arch_timer_of_init(struct device_node *np)
- {
-+	bool counter_only, has_names;
- 	int i, irq, ret;
- 	u32 rate;
--	bool has_names;
- 
--	if (arch_timer_evt) {
-+	if (arch_timer_probed) {
- 		pr_warn("multiple nodes in dt, skipping\n");
- 		return 0;
- 	}
- 
-+	counter_only = IS_ENABLED(CONFIG_ARM) &&
-+		       !of_property_present(np, "interrupts") &&
-+		       !of_property_present(np, "interrupts-extended");
- 	has_names = of_property_present(np, "interrupt-names");
- 
- 	for (i = ARCH_TIMER_PHYS_SECURE_PPI; i < ARCH_TIMER_MAX_TIMER_PPI; i++) {
-@@ -1196,9 +1218,9 @@ static int __init arch_timer_of_init(struct device_node *np)
- 	    of_property_read_bool(np, "arm,cpu-registers-not-fw-configured"))
- 		arch_timer_uses_ppi = ARCH_TIMER_PHYS_SECURE_PPI;
- 	else
--		arch_timer_uses_ppi = arch_timer_select_ppi();
-+		arch_timer_uses_ppi = arch_timer_select_ppi(counter_only);
- 
--	if (!arch_timer_ppi[arch_timer_uses_ppi]) {
-+	if (!counter_only && !arch_timer_ppi[arch_timer_uses_ppi]) {
- 		pr_err("No interrupt available, giving up\n");
- 		return -EINVAL;
- 	}
-@@ -1207,7 +1229,12 @@ static int __init arch_timer_of_init(struct device_node *np)
- 	arch_counter_suspend_stop = of_property_read_bool(np,
- 							 "arm,no-tick-in-suspend");
- 
--	ret = arch_timer_register();
-+	if (!counter_only) {
-+		ret = arch_timer_register();
-+	} else {
-+		pr_warn("No interrupt available, registering clocksource only\n");
-+		ret = arch_timer_setup_pm();
-+	}
- 	if (ret)
- 		return ret;
- 
-@@ -1221,7 +1248,7 @@ static int __init arch_timer_acpi_init(struct acpi_table_header *table)
- {
- 	int ret;
- 
--	if (arch_timer_evt) {
-+	if (arch_timer_probed) {
- 		pr_warn("already initialized, skipping\n");
- 		return -EINVAL;
- 	}
-@@ -1247,7 +1274,7 @@ static int __init arch_timer_acpi_init(struct acpi_table_header *table)
- 		return ret;
- 	}
- 
--	arch_timer_uses_ppi = arch_timer_select_ppi();
-+	arch_timer_uses_ppi = arch_timer_select_ppi(false);
- 	if (!arch_timer_ppi[arch_timer_uses_ppi]) {
- 		pr_err("No interrupt available, giving up\n");
- 		return -EINVAL;
-
 -- 
-2.54.0
+2.43.0
 
