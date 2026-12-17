@@ -1,61 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797549439;
-	b=ogmh7dyy0MIueU5h+ds0VuC/M9nxC1VIfGwmTOIy1VNICX8yY4A8nKe93IiOMLE5qWct
-	 7HnGaNFfgGdZve3RceuDSAXL1t02V35/9gwuUbvRuZ1pIzo9f0YLfLmvIMkDVnXRJKY72
-	 utkaeGfHhGPUlTm47Op4sZUBeg61aZrDY+aprVb2Ggwf5BU7UnI6x1z3l8pEF3uk61sxs
-	 MCjDAVFZ+qMemXVnWttN6n9Opae50HKBmUrTWSjwKHeqdyjVMg9kNJyPCGivy256oUsdc
-	 XrQXh1lvQXmsyNa5fSwy+OALTPkzL+/wgDsx5DWoPYrxOySmkqN+XqG5JaQ8wyaCqVQ==
+	t=1797549605;
+	b=4K4arijwhjQS5tFL0Hk9+b7nav0gC4scF9OUhpIcZJIsD6wS97JIAk0o3Ol1bgPfdd2Q
+	 VLofstaBbwqbJlhPJEh1N8pryp3PN8+zFulxCHBTLbeRhZNIpBogmU8Kj3s1sbL63G1EM
+	 OgmbjMKBRBiX997P9TwJtIxEdTN4oztALVxstfYUcTEUg+N/84/RW7uA1s6y893IEsxzA
+	 sB+TYlNW6+C/gmim1nVaJpOLJa5lfEFszZ0rGyb8SFuqbBIaBZccmUO3hrcz3Q9JskhvK
+	 yOe/GRmcnUzYPHe29IB8095BQFqSdQ8cJ5uqrQhqdy2Mh6OIs7b8SkCRlGeG5Xz+GTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797549439;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qLsXXRMQfUDCWH0YaU4bVtgQ3UmnUoSqnxNBRkkxy2w=;
-	b=bonYUTRo2ICJEqlJebjpgGJfVbVfTIBwVOPThks0Kp/aTf57WTo7C+qf9mdBlXXy8JOZ
-	 lZbMUgxkeS1ONviz7IuaKYMSi0q36RxwB3UW3yL35fzbkYEnmpxctIlnoodqX8qRZ0VHi
-	 NbdEOhyH55EGF26UI3qLDMm9SWY4QJ39HbPweE0Ryhu/BSin11tu4Pe/bPJ2fMJxBcF2s
-	 dW1ADFxHGmre9+QYJga7DGl7UIiSoMlEpKBWf9P8kl4UgQ4q9V60tHkUjivg1V+DIExoe
-	 N49Mj+5HqGouhcJ+0AVQkdkxJc3Q8MjKc66h5JtL18RGafzmplS6rwnuptmtFop7Sxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549605;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xuUFpJDHXH2ehD80kKhpUhH5GuctBTBtWmLw1D5bmJw=;
+	b=ytmT1EWSIe8Zz4QPoTIBx6SwO4DFL//YnF0k4fB1PEvWNDHnCZIddJgU4FgW47l1FzMt
+	 I+uXUOCvU9m0FkssumjsgXjx/TrPYZO4r7j6l2bVfRhipoOZH4P+XqmWIkN8Db7odz0TI
+	 ibMJc+KZSke6hv8E/R6JC46scA1a18cZp8dsPvIs5K8pk7xEUOCWzpSsET+HmoIT/FbC9
+	 knnUJwCBzTBSf33ZZ2yrijQZ0PkuWmq/J94CBeIUjIvoWyFnDIrr5FYc8chl2UrdkX5F2
+	 GxQBI6fZCWvb+2THn8E5vOruoT/6iDgWy4AQwGwP26Z9hyvElV9h45V626X8FF9W24g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVLFTZm+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=ClkeZNrO;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3DA60A3839;
-	Thu, 17 Dec 2026 23:17:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C4E606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:20:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C4E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVLFTZm+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FF8F1F008B5;
-	Thu, 17 Dec 2026 23:17:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797549438;
-	bh=qLsXXRMQfUDCWH0YaU4bVtgQ3UmnUoSqnxNBRkkxy2w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DVLFTZm+QaGd8H8cV9pxiMK4w0ft8p/2riUNFEG51bu7smU3jfYzm1MP+RBfVDvQU
-	 /PObYTEpTqendviIni2X4BKchP+bT8yaFbyLBg/lX4p2j15fQoCZnDGjMb4a0+5c7e
-	 ibgSmndSVOZeFTvMOa9jLEPDMaSYhL0BDMhOjefuYljUC+1t8Xx26cEp7HxBllbwHk
-	 o87rKBqZmM9CSwc76F20Yv6Su7Zz48tBiViP5g/nWedhBvLc0OTdqDqpcEUoaId2kB
-	 8MJOx3bEttBBKBPxnh9tzh4lSvB4mJOeW4Bi5EtZZOJLQJSnqnl/KdbOeEoDLg848c
-	 pricL/VjzmdCw==
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v8 18/19] perf dso: Hold dso_data lock across dso_cache__memcpy()
-Date: Thu, 17 Dec 2026 15:17:02 -0800
-Message-ID: <20261217231703.1736290-19-namhyung@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261217231703.1736290-1-namhyung@kernel.org>
-References: <20261217231703.1736290-1-namhyung@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=ClkeZNrO
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b9619b0d0bso669209a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:20:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington.com; s=google; t=1797549604; x=1798154404; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xuUFpJDHXH2ehD80kKhpUhH5GuctBTBtWmLw1D5bmJw=;
+        b=ClkeZNrO37dnub+EyJlWvv8z0Lhp4cMISpO79OIL+Vd1Stj3GJtdiIlf8Xc/GpRQBN
+         lphAGt2ZoN9wqZB/dFxo91qAl4+U+kVmRnmGeuwhP7mqUpXYYLJPzjC/eTdY394Tbeec
+         hfwFPjgP7LezNOv+1suj6eSp08+B9zN+8pj6mDAyr1K4xlzuKuzbb3tyqg3dhl9lWjj7
+         0UISRaCqGHNttHP+yniZhEhGz2Krbs6i2Xy50hHe/oi8lbQvIaXmKLJA3eb+nlgMsZMA
+         g8TacjevXitArCNxsbbR+hGaQgqtoozddCur4tJR7/Jrl9MQ5+JgQ1DRWE7OKut6FZEe
+         N1yA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797549604; x=1798154404;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xuUFpJDHXH2ehD80kKhpUhH5GuctBTBtWmLw1D5bmJw=;
+        b=LLu/xlRXRrG7iUChIV2tPU8K+rzBxeJvEZoOy2OClLYbw+1sfe2ypDHuRAMdqWJbhO
+         HGw3DkOuCZKWoIMMMAKdpwWmn9LxGzEQc76xxr1fviTYTL9qY2JioYUyD7JlcRuvNY1J
+         kOJurcLs6o6BfWVqv9SwWaejtjaexru8vOKvKZPVqMW6KwvRSSY+sIXy3xhzZlJUwaV3
+         y6Kgj0aWyz7p9JTcqecjXQRiRVtjQtp1f6s0FFIefJek9kl8D7uopBVDDpfzqlICzkha
+         Xy+TgTErvOD0cUZQnj3rkroREABA14vYso9HgKVKRPPSAKCP200Zeb2Ks7mCAF4etEIT
+         K+6Q==
+X-Forwarded-Encrypted: i=1; AL+hErGFKswq2horYitd7c+H/u5A+fpa6C2M2Ymq4eTBkPFh0ybVylpOtZKiOpiGytFIS1m1gFz8vpcWvNWSlDA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErERFqf8lYmCpxhPgHm25Y2e/UaejnzCz09PaPUODZHQfewNH/
+	ZTmdan+3BoI0CCw1LbFpAgTiw2CQbo0Bw2p0IuVzLTUOYcvGRW8xMiunZq9U0RsZ8oU=
+X-Gm-Gg: AZFdTZfPaeW28DxUKrXigvhrPe1xhhThRwPz+GqMExllCDc6AAL2cdEwd77hqjh2cKt
+	oawDFoxzWCOUCC/s6Kol1bTvsWoJCCK+axGfZYbvRGc8GKVtzbNyZ9gEwW/ykc0yuJ8vEjXyU8z
+	1G9ua5CsOrE8oMLckzMhaCwqGy0AtpirkbcvQDO8cBynDR2H3RpFH18qTTio0Rw2PX5ziJP5W0X
+	yRGgmyfBeTBNiVHavW+3qb9mYa0hzkFftPyS3i01nQeYaxHa13blsxjJbhvZjn5Ynje2R3z/jAR
+	K1JvEomcSZ2M3C0HPObaamHuIb07NTFV1bxFCgpSTeh9trX/4I76MVVC+4NUMNYoNVZ71wI+QMO
+	seJZnDd3HEOPR+pJOL/6wUHyCjuSpyiTpljy4HFVwSoXiesLVuSMCIAnfZkO2SNQNaADU4re+vA
+	iIMAVKKkBPmKtQiw/YtryW6Qh89U8pQ8CZhKkALZ3T17eIrgfbFwIIRYGsP1vfY8aH3gMwh9VaE
+	l4jXSu1EV3Bnj0AQyDYUsWaPSuIp9vY2BV7KWhDkFn/4WGlXouClH/Rq3bEpOTNTcO6EFc6+8dQ
+	/+rjm59UU4DoFt/fSvQbSmI/MRmOUrxbPtZqJzS07lcoy7vo8Gmb5EKYXqzHZKr0cHpwKc5cDgo
+	VIm4BxMVo/r2okbZOgD5fsozziicCdwecQts=
+X-Received: by 2002:a17:90b:2782:b0:3b1:832b:bb3d with SMTP id 98e67ed59e1d1-3b97000dc7amr2454551a91.57.1797549604136;
+        Thu, 17 Dec 2026 15:20:04 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f8337sm9662121b3a.21.2026.12.17.15.20.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 15:20:03 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Joel Stanley <joel@jms.id.au>
+Cc: Corey Minyard <corey@minyard.net>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	openipmi-developer@lists.sourceforge.net,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	openbmc@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	"William A. Kennington III" <william@wkennington.com>
+Subject: Re: [PATCH v2 0/5] ipmi: kcs_bmc: Fix probe, remove, and unbind handling
+Date: Thu, 17 Dec 2026 23:20:02 +0000
+Message-ID: <20261217232002.2324723-1-william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+In-Reply-To: <cover.1796936388.git.william@wkennington.com>
+References: <cover.1796936388.git.william@wkennington.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,286 +114,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hold dso__data(dso)->lock across dso_cache__memcpy() (read lock on read
-hits, write lock on write hits and insert) so cache accesses are
-properly serialized with cache teardown and concurrent writers.
+Hi Andrew and Joel,
 
-Also simplify dso_cache__free() to use postorder traversal via
-dso_cache__free_root().
+Gentle ping on v2. Corey mentioned on v1 that he wanted feedback from
+users of this code (especially patch 5) before picking it up, and patch 3
+(kcs_bmc_aspeed) is still build-tested only. If either of you has a BMC
+handy to review or give this a spin, I'd appreciate it.
 
-Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
-Signed-off-by: Namhyung Kim <namhyung@kernel.org>
----
- tools/perf/util/dso.c | 182 +++++++++++++++++++-----------------------
- 1 file changed, 83 insertions(+), 99 deletions(-)
-
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 9cd4dbde4729d963..15876b8155ebb865 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -1338,19 +1338,13 @@ static int bpf_size(struct dso *dso, enum dso_binary_type type,
- }
- #endif // HAVE_LIBBPF_SUPPORT
- 
--static void dso_cache__free_entry(struct dso_data_entry *entry)
-+static void dso_cache__free_root(struct rb_root *root)
- {
--	struct rb_root *root = &entry->cache;
--	struct rb_node *next = rb_first(root);
--
--	while (next) {
--		struct dso_cache *cache;
-+	struct dso_cache *cache, *tmp;
- 
--		cache = rb_entry(next, struct dso_cache, rb_node);
--		next = rb_next(&cache->rb_node);
--		rb_erase(&cache->rb_node, root);
-+	rbtree_postorder_for_each_entry_safe(cache, tmp, root, rb_node)
- 		free(cache);
--	}
-+	*root = RB_ROOT;
- }
- 
- static void dso_cache__free(struct dso *dso)
-@@ -1359,7 +1353,7 @@ static void dso_cache__free(struct dso *dso)
- 
- 	down_write(&dso__data(dso)->lock);
- 	list_for_each_entry_safe(entry, tmp, &dso__data(dso)->entries, node) {
--		dso_cache__free_entry(entry);
-+		dso_cache__free_root(&entry->cache);
- 		list_del(&entry->node);
- 		free(entry);
- 	}
-@@ -1393,27 +1387,44 @@ __dso_cache__find_locked(struct dso *dso __maybe_unused,
- 	return NULL;
- }
- 
--static struct dso_cache *__dso_cache__find(struct dso *dso,
--					   struct dso_data_entry *entry,
--					   u64 offset)
-+static ssize_t dso_cache__memcpy(struct dso_cache *cache, u64 offset, u8 *data,
-+				 u64 size, bool out)
- {
--	struct dso_cache *cache;
-+	u64 cache_offset = offset - cache->offset;
-+	u64 cache_size;
- 
--	down_read(&dso__data(dso)->lock);
--	cache = __dso_cache__find_locked(dso, entry, offset);
--	up_read(&dso__data(dso)->lock);
--	return cache;
-+	/*
-+	 * The RB tree matches using DSO__DATA_CACHE_SIZE, but a short
-+	 * pread may leave cache->size smaller.  For a regular file a
-+	 * short pread only happens at end-of-file, so an offset past
-+	 * the valid data is EOF: return 0, matching what a direct
-+	 * pread() at that offset would return, and cached_io() then
-+	 * stops its read loop.
-+	 */
-+	if (cache_offset >= cache->size)
-+		return 0;
-+
-+	cache_size = min(cache->size - cache_offset, size);
-+
-+	if (out)
-+		memcpy(data, cache->data + cache_offset, cache_size);
-+	else
-+		memcpy(cache->data + cache_offset, data, cache_size);
-+	return cache_size;
- }
- 
--static struct dso_cache *
--dso_cache__insert(struct dso *dso, struct dso_data_entry *entry,
--		  struct dso_cache *new)
-+static ssize_t dso_cache__insert_and_io(struct dso *dso,
-+					struct dso_data_entry *entry,
-+					struct dso_cache *new,
-+					u64 offset, u8 *data, ssize_t size,
-+					bool out)
- {
- 	struct rb_root *root = &entry->cache;
- 	struct rb_node **p = &root->rb_node;
- 	struct rb_node *parent = NULL;
- 	struct dso_cache *cache;
--	u64 offset = new->offset;
-+	u64 new_offset = new->offset;
-+	ssize_t ret;
- 
- 	down_write(&dso__data(dso)->lock);
- 	while (*p != NULL) {
-@@ -1423,47 +1434,23 @@ dso_cache__insert(struct dso *dso, struct dso_data_entry *entry,
- 		cache = rb_entry(parent, struct dso_cache, rb_node);
- 		end = cache->offset + DSO__DATA_CACHE_SIZE;
- 
--		if (offset < cache->offset)
-+		if (new_offset < cache->offset)
- 			p = &(*p)->rb_left;
--		else if (offset >= end)
-+		else if (new_offset >= end)
- 			p = &(*p)->rb_right;
- 		else
--			goto out;
-+			goto found;
- 	}
- 
- 	rb_link_node(&new->rb_node, parent, p);
- 	rb_insert_color(&new->rb_node, root);
--
--	cache = NULL;
--out:
-+	cache = new;
-+	new = NULL;
-+found:
-+	ret = dso_cache__memcpy(cache, offset, data, size, out);
- 	up_write(&dso__data(dso)->lock);
--	return cache;
--}
--
--static ssize_t dso_cache__memcpy(struct dso_cache *cache, u64 offset, u8 *data,
--				 u64 size, bool out)
--{
--	u64 cache_offset = offset - cache->offset;
--	u64 cache_size;
--
--	/*
--	 * The RB tree matches using DSO__DATA_CACHE_SIZE, but a short
--	 * pread may leave cache->size smaller.  For a regular file a
--	 * short pread only happens at end-of-file, so an offset past
--	 * the valid data is EOF: return 0, matching what a direct
--	 * pread() at that offset would return, and cached_io() then
--	 * stops its read loop.
--	 */
--	if (cache_offset >= cache->size)
--		return 0;
--
--	cache_size = min(cache->size - cache_offset, size);
--
--	if (out)
--		memcpy(data, cache->data + cache_offset, cache_size);
--	else
--		memcpy(cache->data + cache_offset, data, cache_size);
--	return cache_size;
-+	free(new);
-+	return ret;
- }
- 
- static ssize_t file_read(struct dso *dso, struct machine *machine,
-@@ -1488,61 +1475,41 @@ static ssize_t file_read(struct dso *dso, struct machine *machine,
- 	return ret;
- }
- 
--static struct dso_cache *dso_cache__populate(struct dso *dso,
--					     struct machine *machine,
--					     struct dso_data_entry *entry,
--					     u64 offset, ssize_t *ret,
--					     try_open_fn try_open)
-+static ssize_t dso_cache__populate_and_io(struct dso *dso,
-+					  struct machine *machine,
-+					  struct dso_data_entry *entry,
-+					  u64 offset, u8 *data, ssize_t size,
-+					  bool out, try_open_fn try_open)
- {
- 	u64 cache_offset = offset & DSO__DATA_CACHE_MASK;
- 	struct dso_cache *cache;
--	struct dso_cache *old;
-+	ssize_t ret;
- 
- 	cache = zalloc(sizeof(*cache) + DSO__DATA_CACHE_SIZE);
--	if (!cache) {
--		*ret = -ENOMEM;
--		return NULL;
--	}
-+	if (!cache)
-+		return -ENOMEM;
-+
- #ifdef HAVE_LIBBPF_SUPPORT
- 	if (entry->type == DSO_BINARY_TYPE__BPF_PROG_INFO)
--		*ret = bpf_read(dso, entry, cache_offset, cache->data);
-+		ret = bpf_read(dso, entry, cache_offset, cache->data);
- 	else
- #endif
- 	if (entry->type == DSO_BINARY_TYPE__OOL)
--		*ret = DSO__DATA_CACHE_SIZE;
-+		ret = DSO__DATA_CACHE_SIZE;
- 	else
--		*ret = file_read(dso, machine, entry, cache_offset, cache->data,
--				 try_open);
-+		ret = file_read(dso, machine, entry, cache_offset, cache->data,
-+				try_open);
- 
--	if (*ret <= 0) {
-+	if (ret <= 0) {
- 		free(cache);
--		return NULL;
-+		return ret;
- 	}
- 
- 	cache->offset = cache_offset;
--	cache->size   = *ret;
--
--	old = dso_cache__insert(dso, entry, cache);
--	if (old) {
--		/* we lose the race */
--		free(cache);
--		cache = old;
--	}
--
--	return cache;
--}
--
--static struct dso_cache *dso_cache__find(struct dso *dso,
--					 struct machine *machine,
--					 struct dso_data_entry *entry,
--					 u64 offset,
--					 ssize_t *ret,
--					 try_open_fn try_open)
--{
--	struct dso_cache *cache = __dso_cache__find(dso, entry, offset);
-+	cache->size   = ret;
- 
--	return cache ? cache : dso_cache__populate(dso, machine, entry, offset,
--						   ret, try_open);
-+	return dso_cache__insert_and_io(dso, entry, cache, offset, data, size,
-+					out);
- }
- 
- static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
-@@ -1551,13 +1518,30 @@ static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
- 			    try_open_fn try_open)
- {
- 	struct dso_cache *cache;
--	ssize_t ret = 0;
-+	ssize_t ret;
- 
--	cache = dso_cache__find(dso, machine, entry, offset, &ret, try_open);
--	if (!cache)
--		return ret;
-+	if (out) {
-+		down_read(&dso__data(dso)->lock);
-+		cache = __dso_cache__find_locked(dso, entry, offset);
-+		if (cache) {
-+			ret = dso_cache__memcpy(cache, offset, data, size, true);
-+			up_read(&dso__data(dso)->lock);
-+			return ret;
-+		}
-+		up_read(&dso__data(dso)->lock);
-+	} else {
-+		down_write(&dso__data(dso)->lock);
-+		cache = __dso_cache__find_locked(dso, entry, offset);
-+		if (cache) {
-+			ret = dso_cache__memcpy(cache, offset, data, size, false);
-+			up_write(&dso__data(dso)->lock);
-+			return ret;
-+		}
-+		up_write(&dso__data(dso)->lock);
-+	}
- 
--	return dso_cache__memcpy(cache, offset, data, size, out);
-+	return dso_cache__populate_and_io(dso, machine, entry, offset, data,
-+					  size, out, try_open);
- }
- 
- /*
--- 
-2.98.0.rc1.299.g237ac43ce3-goog
-
+Thanks,
+William
