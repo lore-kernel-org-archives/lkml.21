@@ -1,97 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797481827;
-	b=eogfskXjNNBZp7HSFb104zMHDDTAVlGXa4Jx3+qxxJ7dlMGWmFLGL6N7PBjyJsZz4Nn8
-	 yq3sl02Z65qDVivFeg6XfdJjwFOQEQmSZ3Eu7TejoeS1qF/ImFVJZJJIiaqIns6vwG5LC
-	 MeHtdhhNjcKAFLGvVWveBZW7MN9PhVpyW1XpKnH2WE12fgntNAVis1gFKkGcReJH3t547
-	 pckNiyvtmSF+vqeSYtCXodiQZJxGLQIV0IO+1CXI7Mf905Xreof7Y04ySAjj6wZYT923C
-	 73k9TA2wQNIvDlF4RTKg2Gz88w1+AjFuc2n700HTd1AH6aU7EXISD1otiFikhPw3A1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797481827;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZbnV5LMb9jrA9h222ASxM9SxMtf95tDRuGVJzc4AH90=;
-	b=eK2w82La1egiL8pliq48KseBPEVLvNAuvbDNgah+5u5+NW9HzCASD5VAciKBcAqijnoC
-	 Jy4yrgX/l58BFGxEezGOn2zhymcqNVn1bri/fIj1MEPlQklmfGEvk8DHuhbF4Vg99QiM9
-	 53G/X1KvwRiSalIku7mHtlm8ecjwzdYvi+PKbpCO/aXRNP5/HAl40Xv4iqQ5A2asVSQyo
-	 y4LiyJyIrKFv4FZF1W3uc4VVEJmeGoGznHmYcw3tSvv1yBhxmQBNe0fhqcpR6TB9eqkir
-	 hrGz0X4rgLGa5g3V/VXGAy17CcqSzfFQvckmnp6icCr45gQaa74iLEjLdrHQrr0G3XQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SIunxP9O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.30
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011030.outbound.protection.outlook.com [40.107.208.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.63
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797481829;
+	b=wtTwEqm5V9c/9U7HVUa4hM/tWei584Ovbmu/i00IyLpbsUzfh37SQdAJQJM3N6kh1vnq
+	 dOFIw4hKQ/anEJ8mt95WU47FB7hl+Y60xBLH0oAC2iyfU5bDPhvsUFqYFGhGI5B47/U8F
+	 uSDWaIE3ojoZfkce8khtVBabTas55crFmPZCRaAAbJyl1gzixYHxKGYfkHTXG3KDeN7bb
+	 jsyfPyOUTxPrf4XGJNaI4XV6Bhytkoh+MlYpMsGoy19TZgMdjil+PQ1ET3xMjqwwio4Bt
+	 POzQl19lspLUjtiMvOvMVky6p2CW1tkNW2LiCWHUnCRlskueWi0w5MotJ9T/OvgK9sQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797481829;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gULzWdrUU9/r8pG8Jo51e5BmHCys1+fDGMwkIDFsACY=;
+	b=wsAerJ2dkBF18D9UQn3mwMqef0UMH9BoYjjXW0L3HNDTn81X5KHAqP03WGGLZbsWkIug
+	 /fAJsyfABN5aeOMREmQjyl8oucq+SPlcpT5xVEy48EpsmmYUVaK1MV7mwbDZ/7+X1+l41
+	 tDMZY+Z0ePUYRTw+8oOBTbOjOA2O6nzH05NJjvtIRTTgS96P+wuDya3GnZ9e7xDSkKw7K
+	 ID0LPQ6FGkzZc18yaSnM+mR9/qBvEHf95ERi3RKUULaqBsTgWx5CZqB42VZMQxsTUMS6B
+	 2Joaz1nf6FcqCG57IAMetEiMmQoL4rQSRUxJx1qA+m0huvoKkyoAwZ4TJs7D5gD8Ptg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o1B7XTEL;
+	arc=none smtp.remote-ip=91.218.175.63
+Received: from mta0.migadu.com (out-63.mta0.migadu.com [91.218.175.63])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88608606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:30:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88608606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BBD606A332
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:30:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12BBD606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SIunxP9O
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=W/41faNDCJ1RwnYhDntf71JDqFIycVbDYacva6ZESJINfWmZnYey3mjUnGdk4Q8JBT8E6zb/pUmSz0kNy//hPGFDFoCyo7FET9vE/EpnNpH+FTp6cHp/P3vidSS2X1E6Qp5fZ9udzMgnsqezyec3WN6tZ05tOuz5LCV5evLLZSpoNxQqnzHD4rhdo3+QOilJ8vYKx1ZyIpwE6XpmvT9rHnOLffVEZkY4kTuzu6aGJJfqAsXf7rRd5plmKTo3FqQ7MmQnyVaxDj/1BjcaG0PZ8Hbr9aQjNE3KaSMrKbjzXiVvxJxKLCzW3JyuEjtIcMWRNRCOWk5Mk3aerDhHonYZ6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZbnV5LMb9jrA9h222ASxM9SxMtf95tDRuGVJzc4AH90=;
- b=sLuX57RaCvSx3Ev8VrB8bsgdHPRgE2SZxyIOyXuqu/JDWZ5hSxOcHtSrt/zrO9zHuA6OLoZPyqBBL8hzyo0tPiBK+lt6iokG8N1vhUfcoC4QI44q4OEzOTGRSwjSskTFwQfIFT9vjkH/ykLkgWdCKYohvynk70CsofrwvuwHThhElg/oo2SpoC4Qt1xMH8qa2hzEOeONSGzz9QtAUN7YKOTYZqiQyIOdoDUK5NaVJmT2cDFsJrN2GbID/zS3BFPphak+ZPbNHQ8tino3wl7Da4zysEvB7RdNwjgqYKyLBTcZvtf/PYqdsh9NYBTOuwhiUK/KTfMtE3E8bsIfLhrQpw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZbnV5LMb9jrA9h222ASxM9SxMtf95tDRuGVJzc4AH90=;
- b=SIunxP9OGDnxFRPIIPneavbiWM7R4U2vDYo5dMNtboVvF/KWm9SsHnvURCU6iJoihnXMWCFnxfW2Avm4cJttDMZ7jrRsF3jnodMPAEuLovnQ9zdG6NjTEuEpjQKr5DKftHYvkbZWa/FDIqyTYRsRzbp8AhtimY9hdO2SBeyoY+w=
-Received: from PH7P220CA0007.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:326::13)
- by DS0PR12MB8415.namprd12.prod.outlook.com (2603:10b6:8:fc::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
- 2026 04:30:17 +0000
-Received: from BY1PEPF0002695A.namprd05.prod.outlook.com
- (2603:10b6:510:326:cafe::31) by PH7P220CA0007.outlook.office365.com
- (2603:10b6:510:326::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 04:30:16 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BY1PEPF0002695A.mail.protection.outlook.com (10.167.244.171) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 04:30:16 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 22:30:16 -0600
-Received: from [172.19.71.207] (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 16 Dec 2026 22:30:15 -0600
-Message-ID: <cbc84a15-5a45-a211-60e5-bab77ad202ef@amd.com>
-Date: Wed, 16 Dec 2026 20:30:14 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o1B7XTEL
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=RE+o9zSZJ+qtE6xOUD717rlbuDW1lNC4CurD4Qhm+fs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797481827; v=1; x=1798086627;
+ b=o1B7XTELYyfEtVqfqz6iFeUr1+x4/lhQqxI84M2EhWljbJvl7uSJZvYSjkYOB/Sz4ZmJy33J
+ zzZum4K4eGCSUPGs+phKfYp8a0Wfsa4eLG7eUiPVQG61sn67eT8Ks4s8tGm1jLGLi2gd6PeWAyM
+ Idjw5DGGGomMIgYjg03vxki8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2b0521762a3af334;
+	Thu, 17 Dec 2026 04:30:25 +0000
+X-Mizu-Trace-ID: 2b0521762a3af334
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 04:30:18 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: [PATCH v4 2/2] iio: chemical: acd10: Add driver for ACD10 CO2 sensor
+Message-ID: <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
+References: <cover.1797475662.git.akhilesh.patil@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,539 +67,464 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.11.0
-Subject: Re: [PATCH V1] accel/amdxdna: Flush buffer caches after faulting user
- mappings for a job
-Content-Language: en-US
-To: Max Zhen <max.zhen@amd.com>, <ogabbay@kernel.org>,
-	<quic_jhugo@quicinc.com>, <dri-devel@lists.freedesktop.org>,
-	<mario.limonciello@amd.com>, <karol.wachowski@linux.intel.com>
-CC: <linux-kernel@vger.kernel.org>, <sonal.santan@amd.com>,
-	<stable+noautosel@kernel.org>
-References: <20261216214807.1622207-1-lizhi.hou@amd.com>
- <8e8cb810-6205-467b-b814-ab904e694064@amd.com>
-From: Lizhi Hou <lizhi.hou@amd.com>
-In-Reply-To: <8e8cb810-6205-467b-b814-ab904e694064@amd.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF0002695A:EE_|DS0PR12MB8415:EE_
-X-MS-Office365-Filtering-Correlation-Id: b39e6f75-6e81-4116-0247-08df5bf6737c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|82310400026|23010399003|22082099003|18002099003|261021121427099003|10067099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261102123227099003|261022075727099003|261021123027099003|261009223027099003|6133799003|4143699003|56012099006|5023799004|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	KA80A3S11gSZ/VcWa4wVYkAgyEtLZdHTw/tR1HzsK5nTGB9Jf40Ard8Qzz38sKas3QxP+5kZH8bgy5+cBe7efWjKbNIYCTm4VtPmcizmVRvrLEbwM3mUOzVaO/duBamdWXvpj6QLsdi3/0iTNOdpVGzxP2TYQJzFBQz2r22lqE5Jm20WwUC4Is3y+BOzLiMdfCpsarMwFZ191Zs9MTNw21z3un+tYzVgbLIIrhSHLbnDinSp9NVt+TlyLyffUoDzNEbXn4Benmnmj3jwHJq/U8sf+DiEc0uI7xuljOvzJ3ZNsU3NLspn75qP1z5brV5+rXfXNIkHDGo4Ypam3TbI8++TN/hvKvSZhwA312umjlwAA/tq8hlOqQtBcASBzA33IY2VCYWj79811ZooBVxMYNkdn5E/Ff+91gabL85jWCsKoH6RS/o7nzYjM6xaPDbBMoJOs/rAJhmsAFv7SvsQ3FcKjREvOadyI/tQ9JmDyo5aT94am6TSjx46i/nAlTX0D3ZE4y3N4d2lFN3pxhgso6Hv4ghcXmi9astywSetMwQFfyoda9gJnMGHI3emLn/5xHLZyK5WtpizwfR8mXB3ovA82VTe1xMMDXpl//Fa2MqU9PRKJSBzedE8T1AgUq+ZspCFRQ6CTQzEfWbhVEpQvHGsKFyF1efc72YUqBH0WeixWcm6jm+H8Pv4KFYXeU2ovqxsDhJ0sqwgXGpWrerpIw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(82310400026)(23010399003)(22082099003)(18002099003)(261021121427099003)(10067099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261102123227099003)(261022075727099003)(261021123027099003)(261009223027099003)(6133799003)(4143699003)(56012099006)(5023799004)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	66HreX+2vESdJgBxt9QJmnU3Kpw3kniuATeIAcaiKccBfNdDq5big262IJd3i7+o1WQF5hjPkF9vBTxfrxJvOQ47PT/CKXKhka2YM+lDVgulGnDuJz55OKOEqOE9S0+Iwe7xIsZFq/cP8oF9uzTybwqWe8VCi4fcy6A7vZN+/I/gVi/yax3rTfeBLrBp4t9+Evg74cjkRVYgKxOvl329bmQl5pH6ESsYGByq2VoEJgQEu8idO+D/o4j/z4hhL4PsQLD8RMxWmr6eEGZpyg07GGSXLfWnKqfcHFhkccXLk91/JzQPpD0/NE6rqUWjXaDMfltz+wKinwYHyOK+tMbbLaPgIRnTiDKTfyu6imkH34pxlgnucNC+wy1qza5HzS9CM/MGA2VhJRrMj8rnKyjiZxfFrQ1I0t+ZhRh1PlAskJXt2st26b7O4cuc6clXSITl
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 04:30:16.6755
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b39e6f75-6e81-4116-0247-08df5bf6737c
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BY1PEPF0002695A.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8415
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1797475662.git.akhilesh.patil@linux.dev>
 
+Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
+Use serdev interface to communicate with sensor over UART.
+Implement read co2, get software revision, get instrument number
+commands.
 
-On 12/16/26 14:35, Max Zhen wrote:
->
->
-> On 12/16/2026 Wed 13:48, Lizhi Hou wrote:
->> The AIE2 device requires the driver to flush buffer caches before
->> accessing buffers.
->>
->> Flush the pages of a user mapping after faulting them in.
->>
->> Fixes: ac49797c1815 ("accel/amdxdna: Add GEM buffer object management")
->> Cc: <stable+noautosel@kernel.org> # requires 41b5458595c6, unlikely 
->> to happen in most cases
->> Signed-off-by: Lizhi Hou <lizhi.hou@amd.com>
->> ---
->>   drivers/accel/amdxdna/amdxdna_gem.c     | 174 ++++++++++++++++++++----
->>   drivers/accel/amdxdna/amdxdna_gem.h     |  18 ++-
->>   drivers/accel/amdxdna/amdxdna_pci_drv.h |   5 +
->>   drivers/accel/amdxdna/npu1_regs.c       |   1 +
->>   drivers/accel/amdxdna/npu4_regs.c       |   1 +
->>   drivers/accel/amdxdna/npu5_regs.c       |   1 +
->>   drivers/accel/amdxdna/npu6_regs.c       |   1 +
->>   7 files changed, 170 insertions(+), 31 deletions(-)
->>
->> diff --git a/drivers/accel/amdxdna/amdxdna_gem.c 
->> b/drivers/accel/amdxdna/amdxdna_gem.c
->> index 3de8e1b55aea..ebabbccd6ef2 100644
->> --- a/drivers/accel/amdxdna/amdxdna_gem.c
->> +++ b/drivers/accel/amdxdna/amdxdna_gem.c
->> @@ -14,7 +14,10 @@
->>   #include <linux/dma-direct.h>
->>   #include <linux/dma-resv.h>
->>   #include <linux/iosys-map.h>
->> +#include <linux/mm.h>
->>   #include <linux/pagemap.h>
->> +#include <linux/sched/mm.h>
->> +#include <linux/sched/signal.h>
->>   #include <linux/swap.h>
->>   #include <linux/vmalloc.h>
->>   @@ -165,9 +168,19 @@ void amdxdna_gem_heap_free(struct 
->> amdxdna_client *client, struct amdxdna_gem_obj
->>       mutex_unlock(&client->mm_lock);
->>   }
->>   -void amdxdna_gem_destroy_obj(struct amdxdna_gem_obj *abo)
->> +/*
->> + * Undo amdxdna_gem_create_obj(), for the callers which do not own 
->> the memory
->> + * of the BO and cannot call amdxdna_gem_destroy_obj().
->> + */
->> +static void amdxdna_gem_fini_obj(struct amdxdna_gem_obj *abo)
->>   {
->> +    mutex_destroy(&abo->fault_lock);
->>       mutex_destroy(&abo->lock);
->> +}
->> +
->> +void amdxdna_gem_destroy_obj(struct amdxdna_gem_obj *abo)
->> +{
->> +    amdxdna_gem_fini_obj(abo);
->>       kfree(abo);
->>   }
->>   @@ -244,6 +257,8 @@ static bool amdxdna_hmm_invalidate(struct 
->> mmu_interval_notifier *mni,
->>         down_write(&xdna->gpusvm.notifier_lock);
->>       mmu_interval_set_seq(mni, cur_seq);
->> +    if (abo->mem.faultable)
->> +        WRITE_ONCE(abo->mem.map_invalid, true);
->>       /*
->>        * Flag the mapping as gone before the wait below, so that a 
->> submission
->>        * racing with the unmap does not try to fault it in again.
->> @@ -293,15 +308,74 @@ static bool amdxdna_umap_stale(struct 
->> drm_gpusvm *gpusvm,
->>                      struct amdxdna_umap *mapp)
->>   {
->>       /*
->> -     * The pages of a BO whose mappings mmap() populated upfront are 
->> never
->> -     * faulted in. Neither are the ones of a mapping which is gone: 
->> device
->> +     * The pages of a mapping which is gone are never faulted in: 
->> device
->>        * accesses through it are rejected by the IOMMU, so there is 
->> nothing
->>        * to fault in for it.
->>        */
->> -    return mapp->abo->mem.map_invalid && !mapp->pages.flags.unmapped &&
->> +    return !mapp->pages.flags.unmapped &&
->>           drm_gpusvm_pages_read_retry(gpusvm, &mapp->pages, 
->> &mapp->notifier);
->>   }
->>   +#define AMDXDNA_FLUSH_NPAGES    512
->> +
->> +/*
->> + * amdxdna_umap_flush() - Flush the CPU caches over the pages of a 
->> mapping
->> + *
->> + * What this covers is the content the fault itself produced, which 
->> the kernel
->> + * wrote on behalf of the application: a zero page, the copy of a 
->> COW break, a
->> + * page read back from the page cache. The application cannot flush 
->> those, they
->> + * do not exist until the fault. What it writes into the buffer 
->> afterwards is
->> + * its own to flush, and it needs nothing from the driver to do so: 
->> the memory
->> + * is its own and CLFLUSH is available to it. A BO is therefore not 
->> flushed
->> + * again on every submission, only when a fault made new pages present.
->> + *
->> + * Return: 0 on success, negative error code on failure.
->> + */
->> +static int amdxdna_umap_flush(struct amdxdna_umap *mapp)
->> +{
->> +    struct mm_struct *mm = mapp->notifier.mm;
->> +    unsigned long addr = mapp->start;
->> +    struct page **pages;
->> +    int ret = 0;
->> +
->> +    pages = kvmalloc_objs(*pages, AMDXDNA_FLUSH_NPAGES);
->> +    if (!pages)
->> +        return -ENOMEM;
->> +
->> +    /*
->> +     * Nothing can reach the mapping once the address space is gone, 
->> the
->> +     * notifier has either run or is about to.
->> +     */
->> +    if (!mmget_not_zero(mm))
->> +        goto free_pages;
->> +
->> +    while (addr < mapp->end) {
->> +        unsigned long npages = min((mapp->end - addr) >> PAGE_SHIFT,
->> +                       (unsigned long)AMDXDNA_FLUSH_NPAGES);
->> +        long got;
->> +
->> +        mmap_read_lock(mm);
->> +        got = get_user_pages_remote(mm, addr, npages, 0, pages, NULL);
->> +        mmap_read_unlock(mm);
->> +        if (got <= 0) {
->> +            ret = got ? got : -EFAULT;
->> +            break;
->> +        }
->> +
->> +        drm_clflush_pages(pages, got);
->> +        release_pages(pages, got);
->> +
->> +        addr += (unsigned long)got << PAGE_SHIFT;
->> +        cond_resched();
->> +    }
->> +
->> +    mmput(mm);
->> +free_pages:
->> +    kvfree(pages);
->> +
->> +    return ret;
->> +}
->> +
->>   static void amdxdna_hmm_unregister(struct amdxdna_gem_obj *abo,
->>                      struct vm_area_struct *vma)
->>   {
->> @@ -362,8 +436,8 @@ static void amdxdna_hmm_unreg_work(struct 
->> work_struct *work)
->>       amdxdna_hmm_unreg_umaps(abo, false);
->>   }
->>   -/**
->> - * amdxdna_gem_umap_populate() - Fault in the invalidated user 
->> mappings of a BO
->> +/*
->> + * amdxdna_umap_fault_locked() - Fault in the invalidated user 
->> mappings of a BO
->>    * @abo: The BO.
->>    * @deadline: Jiffies after which to give up.
->>    *
->> @@ -373,17 +447,19 @@ static void amdxdna_hmm_unreg_work(struct 
->> work_struct *work)
->>    * must check amdxdna_gem_umap_stale() under the notifier lock 
->> before using
->>    * the mappings and retry if it fails.
->>    *
->> - * Two hardware contexts may fault the same mapping at the same 
->> time. That is
->> - * left unserialized: with &drm_gpusvm_ctx.no_dma_map the only state 
->> recorded
->> - * for a mapping is its notifier sequence, and the loser of such a 
->> race can
->> - * only store an older sequence, which makes 
->> amdxdna_gem_umap_stale() report
->> - * stale and the caller fault again.
->> + * Two hardware contexts may fault the same mapping at the same 
->> time, so this
->> + * runs with &amdxdna_gem_obj.fault_lock held, taken across both the 
->> fault and
->> + * the flush of a mapping. The fault publishes the notifier sequence 
->> of a
->> + * mapping before its pages are flushed, so a second context would 
->> otherwise
->> + * find the mapping no longer stale and submit against pages which 
->> have not
->> + * reached memory yet. The lock also keeps it from repeating work 
->> the first
->> + * context is already doing.
->>    *
->>    * Return: 0 on success, -ETIME if @deadline passed, negative error 
->> code on
->>    * other failures.
->>    */
->> -int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
->> -                  unsigned long deadline)
->> +static int amdxdna_umap_fault_locked(struct amdxdna_gem_obj *abo,
->> +                     unsigned long deadline)
->>   {
->>       struct amdxdna_dev *xdna = to_xdna_dev(to_gobj(abo)->dev);
->>       struct drm_gpusvm *gpusvm = &xdna->gpusvm;
->> @@ -396,12 +472,16 @@ int amdxdna_gem_umap_populate(struct 
->> amdxdna_gem_obj *abo,
->>             found = false;
->>           drm_gpusvm_notifier_lock(gpusvm);
->> -        list_for_each_entry(mapp, &abo->mem.umap_list, node) {
->> -            if (amdxdna_umap_stale(gpusvm, mapp) &&
->> -                kref_get_unless_zero(&mapp->refcnt)) {
->> -                found = true;
->> -                break;
->> +        if (READ_ONCE(abo->mem.map_invalid)) {
->> +            list_for_each_entry(mapp, &abo->mem.umap_list, node) {
->> +                if (amdxdna_umap_stale(gpusvm, mapp) &&
->> +                    kref_get_unless_zero(&mapp->refcnt)) {
->> +                    found = true;
->> +                    break;
->> +                }
->>               }
->> +            if (!found)
->> +                WRITE_ONCE(abo->mem.map_invalid, false);
->>           }
->>           drm_gpusvm_notifier_unlock(gpusvm);
->>           if (!found)
->> @@ -422,6 +502,16 @@ int amdxdna_gem_umap_populate(struct 
->> amdxdna_gem_obj *abo,
->>               drm_gpusvm_notifier_unlock(gpusvm);
->>               if (unmapped)
->>                   ret = 0;
->> +        } else if (!ret && xdna->dev_info->need_flush) {
->> +            ret = amdxdna_umap_flush(mapp);
->> +            if (ret) {
->> +                drm_gpusvm_notifier_lock(gpusvm);
->> +                mapp->pages.notifier_seq = LONG_MAX;
->> +                drm_gpusvm_notifier_unlock(gpusvm);
->> +
->> +                if (!fatal_signal_pending(current))
->> +                    ret = 0;
->> +            }
->>           }
->>           amdxdna_umap_put(mapp);
->>           if (ret)
->> @@ -429,6 +519,24 @@ int amdxdna_gem_umap_populate(struct 
->> amdxdna_gem_obj *abo,
->>       }
->>   }
->>   +int amdxdna_gem_umap_populate(struct amdxdna_gem_obj *abo,
->> +                  unsigned long deadline)
->> +{
->> +    int ret;
->> +
->> +    if (!READ_ONCE(abo->mem.map_invalid))
->> +        return 0;
->> +
->> +    ret = mutex_lock_interruptible(&abo->fault_lock);
->> +    if (ret)
->> +        return ret;
->> +
->> +    ret = amdxdna_umap_fault_locked(abo, deadline);
->> +    mutex_unlock(&abo->fault_lock);
->> +
->> +    return ret;
->> +}
->> +
->>   /**
->>    * amdxdna_gem_umap_stale() - Check whether a BO needs its user 
->> mappings faulted
->>    * @abo: The BO.
->> @@ -436,21 +544,28 @@ int amdxdna_gem_umap_populate(struct 
->> amdxdna_gem_obj *abo,
->>    * Must be called with the notifier lock held, which must be kept 
->> held until
->>    * the fences of the jobs using @abo are published in its 
->> reservation object.
->>    *
->> + * What is reported is &amdxdna_mem.map_invalid, not the notifier 
->> sequences of
->> + * the individual mappings. A fault publishes the sequence of a 
->> mapping before
->> + * the flush of its pages runs, so a submission which found @abo 
->> valid before
->> + * an invalidation, and therefore never entered 
->> amdxdna_gem_umap_populate() for
->> + * the fault another context is running, would find the mapping no 
->> longer stale
->> + * and arm its job against pages which have not reached memory yet. 
->> map_invalid
->> + * covers the fault and the flush both, see 
->> amdxdna_gem_umap_populate().
->> + *
->>    * Return: True if amdxdna_gem_umap_populate() must be called for 
->> @abo.
->>    */
->>   bool amdxdna_gem_umap_stale(struct amdxdna_gem_obj *abo)
->>   {
->>       struct amdxdna_dev *xdna = to_xdna_dev(to_gobj(abo)->dev);
->> -    struct amdxdna_umap *mapp;
->>         lockdep_assert_held(&xdna->gpusvm.notifier_lock);
->>   -    list_for_each_entry(mapp, &abo->mem.umap_list, node) {
->> -        if (amdxdna_umap_stale(&xdna->gpusvm, mapp))
->> -            return true;
->> -    }
->> -
->> -    return false;
->> +    /*
->> +     * Everything which makes a mapping stale sets map_invalid under 
->> the
->> +     * notifier lock: the notifier bumping the sequence of a 
->> mapping, and
->> +     * amdxdna_hmm_register() adding one which was never faulted.
->> +     */
->> +    return READ_ONCE(abo->mem.map_invalid);
->>   }
->>     int amdxdna_hmm_register(struct amdxdna_gem_obj *abo, struct 
->> vm_area_struct *vma,
->> @@ -519,6 +634,9 @@ int amdxdna_hmm_register(struct amdxdna_gem_obj 
->> *abo, struct vm_area_struct *vma
->>       if (list_empty(&abo->mem.umap_list))
->>           abo->mem.uva = addr;
->>       list_add_tail(&mapp->node, &abo->mem.umap_list);
->> +
->> +    if (abo->mem.faultable)
->> +        WRITE_ONCE(abo->mem.map_invalid, true);
->>       up_write(&xdna->gpusvm.notifier_lock);
->>         return 0;
->> @@ -536,6 +654,7 @@ amdxdna_gem_create_obj(struct drm_device *dev, 
->> size_t size)
->>       abo->pinned = false;
->>       abo->assigned_hwctx = AMDXDNA_INVALID_CTX_HANDLE;
->>       mutex_init(&abo->lock);
->> +    mutex_init(&abo->fault_lock);
->>         abo->mem.dma_addr = AMDXDNA_INVALID_ADDR;
->>       abo->mem.uva = AMDXDNA_INVALID_ADDR;
->> @@ -574,7 +693,8 @@ void amdxdna_mark_map_invalid(struct 
->> amdxdna_gem_obj *abo)
->>       struct amdxdna_dev *xdna = to_xdna_dev(to_gobj(abo)->dev);
->>         down_write(&xdna->gpusvm.notifier_lock);
->> -    abo->mem.map_invalid = true;
->> +    abo->mem.faultable = true;
->> +    WRITE_ONCE(abo->mem.map_invalid, true);
->>       up_write(&xdna->gpusvm.notifier_lock);
->>   }
->>   @@ -824,7 +944,7 @@ static void amdxdna_gem_obj_free(struct 
->> drm_gem_object *gobj)
->>         amdxdna_dma_unmap_bo(xdna, abo);
->>       amdxdna_gem_vunmap(abo);
->> -    mutex_destroy(&abo->lock);
->> +    amdxdna_gem_fini_obj(abo);
->>         if (is_import_bo(abo))
->>           amdxdna_imported_obj_free(abo);
->> diff --git a/drivers/accel/amdxdna/amdxdna_gem.h 
->> b/drivers/accel/amdxdna/amdxdna_gem.h
->> index b55c5f11cbb1..2272aa4d19aa 100644
->> --- a/drivers/accel/amdxdna/amdxdna_gem.h
->> +++ b/drivers/accel/amdxdna/amdxdna_gem.h
->> @@ -27,11 +27,15 @@ struct amdxdna_mem {
->>       u64                dma_addr;
->>       size_t                size;
->>       struct list_head        umap_list;
->> +    bool                faultable;
->
-> Not sure if you can do without introducing "faultable"? It seems you 
-> can just blindly fault in the buffer and fail the I/O request if you 
-> can't do it?
+Tested on TI am62x sk board on UART5 with 1200 baud rate.
 
-Sounds reasonable. I will remove it in V2 patch.
+Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
+---
+ MAINTAINERS                   |   1 +
+ drivers/iio/chemical/Kconfig  |  10 +
+ drivers/iio/chemical/Makefile |   3 +
+ drivers/iio/chemical/acd10.c  | 384 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 398 insertions(+)
+ create mode 100644 drivers/iio/chemical/acd10.c
 
-Lizhi
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 3c8018002a72..d4ee3df0a61f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3747,6 +3747,7 @@ AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
+ M:	Akhilesh Patil <akhilesh.patil@linux.dev>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
++F:	drivers/iio/chemical/acd10.c
+ 
+ AOSONG AGS02MA TVOC SENSOR DRIVER
+ M:	Anshul Dalal <anshulusr@gmail.com>
+diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
+index b22afa1f6d59..c6010210eb09 100644
+--- a/drivers/iio/chemical/Kconfig
++++ b/drivers/iio/chemical/Kconfig
+@@ -5,6 +5,16 @@
+ 
+ menu "Chemical Sensors"
+ 
++config ACD10
++	tristate "Aosong ACD10 CO2 gas sensor driver"
++	depends on SERIAL_DEV_BUS
++	help
++	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
++	  sensor driver.
++
++	  To compile this ACD10 driver as a loadable kernel module,
++	  choose M here: the module will be called acd10
++
+ config AOSONG_AGS02MA
+ 	tristate "Aosong AGS02MA TVOC sensor driver"
+ 	depends on I2C
+diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
+index 2287a00a6b75..2187f596728c 100644
+--- a/drivers/iio/chemical/Makefile
++++ b/drivers/iio/chemical/Makefile
+@@ -3,7 +3,10 @@
+ # Makefile for IIO chemical sensors
+ #
+ 
++CONTEXT_ANALYSIS_acd10.o := y
++
+ # When adding new entries keep the list in alphabetical order
++obj-$(CONFIG_ACD10)	+= acd10.o
+ obj-$(CONFIG_AOSONG_AGS02MA)	+= ags02ma.o
+ obj-$(CONFIG_ATLAS_PH_SENSOR)	+= atlas-sensor.o
+ obj-$(CONFIG_ATLAS_EZO_SENSOR)	+= atlas-ezo-sensor.o
+diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
+new file mode 100644
+index 000000000000..8a290974d4d2
+--- /dev/null
++++ b/drivers/iio/chemical/acd10.c
+@@ -0,0 +1,384 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Aosong ACD10 CO2 gas sensor driver
++ *
++ * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
++ *
++ * Datasheet:
++ * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
++ *
++ * TODO additional features:
++ *	1) single-point calibration feature.
++ *	2) Sensor preheat wait feature.
++ */
++
++#include <linux/array_size.h>
++#include <linux/bits.h>
++#include <linux/cleanup.h>
++#include <linux/completion.h>
++#include <linux/dev_printk.h>
++#include <linux/errno.h>
++#include <linux/iio/iio.h>
++#include <linux/iio/sysfs.h>
++#include <linux/jiffies.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/regulator/consumer.h>
++#include <linux/serdev.h>
++#include <linux/string.h>
++#include <linux/sysfs.h>
++#include <linux/types.h>
++#include <linux/unaligned.h>
++
++#define ACD10_SERIAL_BAUDRATE		1200
++#define ACD10_SERDEV_TIMEOUT		msecs_to_jiffies(500)
++#define ACD10_FRAME_START		0xFE
++#define ACD10_FRAME_FIXED_CODE		0xA6
++#define ACD10_FRAME_START_IDX		0U
++#define ACD10_FRAME_FIXED_CODE_IDX	1U
++#define ACD10_FRAME_DATA_LEN_IDX	2U
++#define ACD10_FRAME_CMD_CODE_IDX	3U
++#define ACD10_FRAME_DATA_START_IDX	4U
++#define ACD10_FRAME_DATA_LEN_MAX	11U
++
++struct acd10_state {
++	struct serdev_device *serdev;
++
++	/* Lock to acquire during CMD/RESP sequence */
++	struct mutex lock;
++	struct completion buf_ready;
++
++	/* Single buffer to hold tx and rx data */
++	u8 buf[16];
++	u8 buf_idx;
++	u8 rx_expected_len;
++
++	u8 inst_num[10];
++};
++
++enum acd10_cmds {
++	ACD10_CMD_READ_CO2 = 0,
++	ACD10_CMD_CAL = 1,
++	ACD10_CMD_READ_SWREV = 2,
++	ACD10_CMD_READ_INS_NUM = 3,
++};
++
++struct acd10_cmd_info {
++	u8 cmd_code;
++	u8 tx_frame_len;
++	u8 tx_data_len;
++	u8 rx_frame_len;
++};
++
++static const struct acd10_cmd_info cmd_info[] = {
++	[ACD10_CMD_READ_CO2] = {
++		.cmd_code = 0x01,
++		.tx_frame_len = 5,
++		.tx_data_len = 0,
++		.rx_frame_len = 9,
++	},
++
++	[ACD10_CMD_CAL] = {
++		.cmd_code = 0x03,
++		.tx_frame_len = 7,
++		.tx_data_len = 2,
++		.rx_frame_len = 5,
++	},
++
++	[ACD10_CMD_READ_SWREV] = {
++		.cmd_code = 0x1E,
++		.tx_frame_len = 5,
++		.tx_data_len = 0,
++		/*
++		 * Note: datasheet says sw rev response is D1-D11 with D11 reserved.
++		 * However, sensor actually sends only D1-D10 (10 bytes).
++		 * Hence, rx_frame_len is 15 and not 16.
++		 */
++		.rx_frame_len = 15,
++	},
++
++	[ACD10_CMD_READ_INS_NUM] = {
++		.cmd_code = 0x1F,
++		.tx_frame_len = 5,
++		.tx_data_len = 0,
++		.rx_frame_len = 15,
++	}
++};
++
++static u8 acd10_get_checksum(u8 *buf, u8 len)
++{
++	u8 checksum = 0;
++
++	for (u8 i = ACD10_FRAME_FIXED_CODE_IDX; i < len - 1; i += 1)
++		checksum += buf[i];
++
++	return checksum;
++}
++
++/*
++ * Do transfer based on command and fill drv_state->buf with received data.
++ * Caller of this function should use mutex drv_state->lock.
++ */
++static int acd10_serdev_transfer(struct acd10_state *drv_state, enum acd10_cmds cmd)
++				 __must_hold(&drv_state->lock)
++{
++	struct serdev_device *serdev = drv_state->serdev;
++	struct device *dev = &serdev->dev;
++	int ret;
++
++	/* Prepare transmit buffer along with checksum and send over serial */
++	drv_state->buf[ACD10_FRAME_START_IDX] = ACD10_FRAME_START;
++	drv_state->buf[ACD10_FRAME_FIXED_CODE_IDX] = ACD10_FRAME_FIXED_CODE;
++	drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] = cmd_info[cmd].tx_data_len;
++	drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] = cmd_info[cmd].cmd_code;
++	drv_state->buf[cmd_info[cmd].tx_frame_len - 1] =
++		acd10_get_checksum(drv_state->buf, cmd_info[cmd].tx_frame_len);
++	drv_state->buf_idx = 0;
++	drv_state->rx_expected_len = cmd_info[cmd].rx_frame_len;
++	reinit_completion(&drv_state->buf_ready);
++
++	ret = serdev_device_write(serdev, drv_state->buf, cmd_info[cmd].tx_frame_len,
++				  ACD10_SERDEV_TIMEOUT);
++	if (ret < 0)
++		return ret;
++	if (ret != cmd_info[cmd].tx_frame_len)
++		return -EIO;
++
++	/* Wait till we receive expected number of bytes for sent cmd */
++	ret = wait_for_completion_interruptible_timeout(&drv_state->buf_ready,
++							ACD10_SERDEV_TIMEOUT);
++	if (ret < 0)
++		return ret;
++	if (!ret)
++		return -ETIMEDOUT;
++
++	if (drv_state->buf[ACD10_FRAME_START_IDX] != ACD10_FRAME_START ||
++	    drv_state->buf[ACD10_FRAME_FIXED_CODE_IDX] != ACD10_FRAME_FIXED_CODE) {
++		dev_err(dev, "RX frame invalid\n");
++		return -EIO;
++	}
++
++	if (drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] > ACD10_FRAME_DATA_LEN_MAX)
++		return -EIO;
++
++	/* Validate command echo in the frame received from the sensor */
++	if (drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] != cmd_info[cmd].cmd_code)
++		return -EIO;
++
++	if (drv_state->buf[cmd_info[cmd].rx_frame_len - 1] !=
++	    acd10_get_checksum(drv_state->buf, cmd_info[cmd].rx_frame_len)) {
++		dev_err(dev, "Checksum error\n");
++		return -EIO;
++	}
++
++	return 0;
++}
++
++static int acd10_get_sw_rev(struct iio_dev *indio_dev)
++{
++	struct acd10_state *drv_state = iio_priv(indio_dev);
++	struct device *dev = &indio_dev->dev;
++	int ret;
++
++	guard(mutex)(&drv_state->lock);
++
++	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_SWREV);
++	if (ret)
++		return ret;
++
++	dev_dbg(dev, "Software revision: %.10s\n", &drv_state->buf[ACD10_FRAME_DATA_START_IDX]);
++
++	return 0;
++}
++
++static int acd10_get_instrument_num(struct iio_dev *indio_dev)
++{
++	struct acd10_state *drv_state = iio_priv(indio_dev);
++	struct device *dev = &indio_dev->dev;
++	int ret;
++
++	guard(mutex)(&drv_state->lock);
++
++	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_INS_NUM);
++	if (ret)
++		return ret;
++
++	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START_IDX],
++	       sizeof(drv_state->inst_num));
++
++	dev_dbg(dev, "Instrument number: %.*s\n", (int)sizeof(drv_state->inst_num),
++		drv_state->inst_num);
++
++	return 0;
++}
++
++static size_t acd10_receive_buf(struct serdev_device *serdev,
++				const u8 *data, size_t len)
++{
++	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
++	struct acd10_state *acd10 = iio_priv(indio_dev);
++	size_t consume;
++
++	consume = min3(len, acd10->rx_expected_len, sizeof(acd10->buf) - acd10->buf_idx);
++	for (unsigned int i = 0; i < consume; i++)
++		acd10->buf[acd10->buf_idx++] = data[i];
++
++	acd10->rx_expected_len -= consume;
++
++	if (acd10->rx_expected_len == 0) {
++		acd10->buf_idx = 0;
++		complete(&acd10->buf_ready);
++	}
++
++	return len;
++}
++
++static int acd10_read_raw(struct iio_dev *indio_dev,
++			  struct iio_chan_spec const *chan,
++			  int *val, int *val2, long mask)
++{
++	struct acd10_state *drv_state = iio_priv(indio_dev);
++
++	switch (mask) {
++	case IIO_CHAN_INFO_RAW: {
++		int ret;
++
++		guard(mutex)(&drv_state->lock);
++
++		ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_CO2);
++		if (ret)
++			return ret;
++
++		*val = get_unaligned_be16(&drv_state->buf[ACD10_FRAME_DATA_START_IDX]);
++
++		return IIO_VAL_INT;
++	}
++
++	case IIO_CHAN_INFO_SCALE:
++		*val = 0;
++		*val2 = 100;
++		return IIO_VAL_INT_PLUS_MICRO;
++
++	default:
++		return -EINVAL;
++	}
++}
++
++static ssize_t serialnumber_show(struct device *dev,
++				 struct device_attribute *attr,
++				 char *buf)
++{
++	struct acd10_state *drv_state = iio_priv(dev_to_iio_dev(dev));
++
++	return sysfs_emit(buf, "%.*s\n", (int)sizeof(drv_state->inst_num),
++			  drv_state->inst_num);
++}
++
++static IIO_DEVICE_ATTR_RO(serialnumber, 0);
++
++static struct attribute *acd10_attrs[] = {
++	&iio_dev_attr_serialnumber.dev_attr.attr,
++	NULL
++};
++
++static const struct attribute_group acd10_attrs_group = {
++	.attrs = acd10_attrs,
++};
++
++static const struct iio_info acd10_info = {
++	.attrs	  = &acd10_attrs_group,
++	.read_raw = &acd10_read_raw,
++};
++
++static const struct iio_chan_spec acd10_channels[] = {
++	{
++		.type = IIO_CONCENTRATION,
++		.channel2 = IIO_MOD_CO2,
++		.modified = 1,
++		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
++				      BIT(IIO_CHAN_INFO_SCALE),
++	},
++};
++
++static const struct serdev_device_ops acd10_ser_ops = {
++	.receive_buf = &acd10_receive_buf,
++	.write_wakeup = serdev_device_write_wakeup,
++};
++
++static int acd10_probe(struct serdev_device *serdev)
++{
++	struct device *dev = &serdev->dev;
++	struct acd10_state *drv_state;
++	struct iio_dev *indio_dev;
++	unsigned int baudrate;
++	int ret;
++
++	indio_dev = devm_iio_device_alloc(dev, sizeof(*drv_state));
++	if (!indio_dev)
++		return -ENOMEM;
++
++	indio_dev->name = "acd10";
++	indio_dev->channels = acd10_channels;
++	indio_dev->num_channels = ARRAY_SIZE(acd10_channels);
++	indio_dev->info = &acd10_info;
++
++	serdev_device_set_drvdata(serdev, indio_dev);
++
++	drv_state = iio_priv(indio_dev);
++	drv_state->serdev = serdev;
++
++	init_completion(&drv_state->buf_ready);
++
++	ret = devm_mutex_init(dev, &drv_state->lock);
++	if (ret)
++		return ret;
++
++	ret = devm_regulator_get_enable(dev, "vcc");
++	if (ret)
++		return ret;
++
++	serdev_device_set_client_ops(serdev, &acd10_ser_ops);
++	ret = devm_serdev_device_open(dev, serdev);
++	if (ret)
++		return dev_err_probe(dev, ret, "ACD10: serial device open failed\n");
++
++	baudrate = serdev_device_set_baudrate(serdev, ACD10_SERIAL_BAUDRATE);
++	dev_dbg(dev, "baud rate set to: %u\n", baudrate);
++	if (baudrate != ACD10_SERIAL_BAUDRATE)
++		return dev_err_probe(dev, -EIO, "baud rate expected: %u, got: %u\n",
++				     ACD10_SERIAL_BAUDRATE, baudrate);
++
++	serdev_device_set_flow_control(serdev, false);
++	ret = serdev_device_set_parity(serdev, SERDEV_PARITY_NONE);
++	if (ret)
++		return ret;
++
++	ret = acd10_get_sw_rev(indio_dev);
++	if (ret)
++		return ret;
++
++	ret = acd10_get_instrument_num(indio_dev);
++	if (ret)
++		return ret;
++
++	return devm_iio_device_register(dev, indio_dev);
++}
++
++static const struct of_device_id acd10_of_match_table[] = {
++	{ .compatible = "aosong,acd10" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, acd10_of_match_table);
++
++static struct serdev_device_driver acd10_driver = {
++	.driver = {
++		.name = "acd10",
++		.of_match_table = acd10_of_match_table,
++	},
++	.probe = acd10_probe,
++};
++module_serdev_device_driver(acd10_driver);
++
++MODULE_AUTHOR("Akhilesh Patil");
++MODULE_DESCRIPTION("Aosong ACD10 CO2 gas sensor driver");
++MODULE_LICENSE("GPL");
+-- 
+2.47.3
 
->
-> Thanks,
-> Max
->
->>       /*
->> -     * True, if the pages of the user mappings have to be faulted in 
->> before
->> -     * the device accesses them. A mapping which mmap() populated 
->> upfront,
->> -     * which is a VM_PFNMAP one, must not be faulted in: 
->> hmm_range_fault()
->> -     * rejects such a VMA.
->> +     * True, if a user mapping of the BO may have to be faulted in: 
->> it has
->> +     * never been faulted, or an MMU notifier invalidated it since 
->> it was,
->> +     * or a fault of it is still in progress. Only ever set for a 
->> faultable
->> +     * BO. This is what gates a submission, see 
->> amdxdna_gem_umap_stale().
->> +     * Protected by the gpusvm notifier lock, see
->> +     * amdxdna_gem_umap_populate() for the clearing side. Marked on 
->> both
->> +     * sides, as amdxdna_gem_umap_populate() also reads it locklessly.
->>        */
->>       bool                map_invalid;
->>       /*
->> @@ -47,6 +51,12 @@ struct amdxdna_gem_obj {
->>       u8                type;
->>       bool                pinned;
->>       struct mutex            lock; /* Protects: pinned, mem.kva, 
->> open_ref */
->> +    /*
->> +     * Serializes amdxdna_gem_umap_populate(), so that the pages of a
->> +     * mapping are flushed before anything can observe the fault which
->> +     * made them present.
->> +     */
->> +    struct mutex            fault_lock;
->>       struct amdxdna_mem        mem;
->>       int                open_ref;
->>       struct work_struct        hmm_unreg_work;
->> diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.h 
->> b/drivers/accel/amdxdna/amdxdna_pci_drv.h
->> index 8a19ac7812fa..5a7d03c5114f 100644
->> --- a/drivers/accel/amdxdna/amdxdna_pci_drv.h
->> +++ b/drivers/accel/amdxdna/amdxdna_pci_drv.h
->> @@ -95,6 +95,11 @@ struct amdxdna_dev_info {
->>       int                doorbell_bar;
->>       int                device_type;
->>       int                first_col;
->> +    /*
->> +     * True, if the device requires the driver to flush the CPU 
->> caches of
->> +     * a buffer before the device accesses it.
->> +     */
->> +    bool                need_flush;
->>       u32                dev_mem_buf_shift;
->>       u64                dev_mem_base;
->>       size_t                dev_mem_size;
->> diff --git a/drivers/accel/amdxdna/npu1_regs.c 
->> b/drivers/accel/amdxdna/npu1_regs.c
->> index 0b45375ea110..ba1f9e808492 100644
->> --- a/drivers/accel/amdxdna/npu1_regs.c
->> +++ b/drivers/accel/amdxdna/npu1_regs.c
->> @@ -143,6 +143,7 @@ const struct amdxdna_dev_info dev_npu1_info = {
->>       .default_vbnv      = "RyzenAI-npu1",
->>       .dev_heap_max_size = AIE2_DEVM_SIZE,
->>       .device_type       = AMDXDNA_DEV_TYPE_KMQ,
->> +    .need_flush        = true,
->>       .dev_priv          = &npu1_dev_priv,
->>       .fw_feature_tbl    = npu1_fw_feature_table,
->>       .ops               = &aie2_ops,
->> diff --git a/drivers/accel/amdxdna/npu4_regs.c 
->> b/drivers/accel/amdxdna/npu4_regs.c
->> index 624c1babdff8..39f048b9d7e3 100644
->> --- a/drivers/accel/amdxdna/npu4_regs.c
->> +++ b/drivers/accel/amdxdna/npu4_regs.c
->> @@ -206,6 +206,7 @@ const struct amdxdna_dev_info dev_npu4_info = {
->>       .default_vbnv      = "RyzenAI-npu4",
->>       .dev_heap_max_size = AIE2_DEVM_MAX_SIZE,
->>       .device_type       = AMDXDNA_DEV_TYPE_KMQ,
->> +    .need_flush        = true,
->>       .rev_vbnv_tbl      = npu4_rev_vbnv_tbl,
->>       .dev_priv          = &npu4_dev_priv,
->>       .fw_feature_tbl    = npu4_fw_feature_table,
->> diff --git a/drivers/accel/amdxdna/npu5_regs.c 
->> b/drivers/accel/amdxdna/npu5_regs.c
->> index 306b359d0cd3..67ab2b0a2087 100644
->> --- a/drivers/accel/amdxdna/npu5_regs.c
->> +++ b/drivers/accel/amdxdna/npu5_regs.c
->> @@ -109,6 +109,7 @@ const struct amdxdna_dev_info dev_npu5_info = {
->>       .default_vbnv      = "RyzenAI-npu5",
->>       .dev_heap_max_size = AIE2_DEVM_MAX_SIZE,
->>       .device_type       = AMDXDNA_DEV_TYPE_KMQ,
->> +    .need_flush        = true,
->>       .rev_vbnv_tbl      = npu4_rev_vbnv_tbl,
->>       .dev_priv          = &npu5_dev_priv,
->>       .fw_feature_tbl    = npu4_fw_feature_table,
->> diff --git a/drivers/accel/amdxdna/npu6_regs.c 
->> b/drivers/accel/amdxdna/npu6_regs.c
->> index e68637d2a228..54458767bdb6 100644
->> --- a/drivers/accel/amdxdna/npu6_regs.c
->> +++ b/drivers/accel/amdxdna/npu6_regs.c
->> @@ -110,6 +110,7 @@ const struct amdxdna_dev_info dev_npu6_info = {
->>       .default_vbnv      = "RyzenAI-npu6",
->>       .dev_heap_max_size = AIE2_DEVM_MAX_SIZE,
->>       .device_type       = AMDXDNA_DEV_TYPE_KMQ,
->> +    .need_flush        = true,
->>       .rev_vbnv_tbl      = npu4_rev_vbnv_tbl,
->>       .dev_priv          = &npu6_dev_priv,
->>       .fw_feature_tbl    = npu4_fw_feature_table,
->
