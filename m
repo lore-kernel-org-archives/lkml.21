@@ -1,94 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542204;
-	b=ewr7EK9xTjVavMO0+AlIeG1V83i4Lkf7U+cgIiUZ4CAGeLpcX0h7tn69PsHcC0C4Ckbf
-	 X52/eHjy10rNHP3WEvWzykdNDL95ZiWyoYtVVZfuN3toRh1IelfMuHGeebiNUluSpIk8Z
-	 xKXXt8zwSYaJ0ojcdhTgTecIuxWtN+4y5SZUrk9Dvn1cFYAxgcR5cxLsbRezI3ZzY80hB
-	 oDeRQqsBv4QMkMrsEi3g8NTee2Z3eaTtcFSKISdsNKG6h1AxrzNBBcrHpUKw6UHIvxTmu
-	 EwRHecvY3sIoUPmysvH3zbWkkIvlz0l2xuelwLUy7M/iLmn/cmuCsAHzui9hN+nJn9g==
+	t=1797542207;
+	b=pbkJCiHQDw6DDKAc4SRIlqCTb/l4yX3r/oX1+j64CUuuXVYj8hm6M0LrRz3XVu+sZNH1
+	 3keYP4Co0fyzICKpZ8Nlve3JUG3Rp+N6HTtgVVHVk/A9rMK+uTjx65XBYPE4VcyaNRj9h
+	 ORvjQT+aRligVXE7dZaXjQpmp9pyLYhSGOqMgTsHcqPHcL834KAwINzjzZ48rSlKZW89l
+	 dYEPL4KCLJXOPR/pOKQUTVn4sWxekTij6QIctmvQ6o7TGStxvdGSFbAVXEVsAXVYeh1MC
+	 qPEBBYVj+Fe3iUbwEMPMsr4QlBgViOS5Qnn3aNo6UB+bIxolniba8TFeWlFj7W3VzKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542204;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ry0Fp9wpNmGKe6gv+IdMoVPiTdVYR7DFvXEWaA55htA=;
-	b=KWXH8WJjDIpxcAAS3jbbZF2zObIXVT9c2n24pREhoZ6YEi2PBYX/hvT7WxnIj5f6CN3X
-	 rbYku9LJdzI0jPhvF7axR7LrbcHUwdMGxvjywBigm1vttVyr1iF6wHmAOaBvM8QqnobsR
-	 QiUxvYUsyffN/3qWUWQqlWjLpsgchzXiRJrLNfJQDU6jVYv5XJW2xVosptdy9woHhIdoV
-	 wlmyqXWe8FUN9cFU7dgSdEy8fI5f+0tZZzFRA/eDhcWSPsDP2bTJgJqUiwDvFyBxAe+Lh
-	 sozKtxC69Ect+9jG1MXLR7XLmd19KOaAXh9wqcQ2hmafusHCHvomlRZ26xuxnZgiRNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542207;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=YyK2PMo21ld1L74dHzOolCzUDHjsfM2AGImw89lt+Mo=;
+	b=DPH5RZaiRecZr8Q3jtJvWBchDpBUp5qMA+JEr+zbLevCUqVYnBD+HNqvO6mipEtRmEsr
+	 shqs5Xk7FX5VvnoMPyM2+w1dRZYdsOKHje/RxuSwpccn89na3uYvfybF45wC565ZXPuRv
+	 BAHSkVMK/n7qwmb19KeIgEHsz3jYkJqikVerYxHuJCbx8bTRXIeWtpySgtoDBcgwqLLsj
+	 Se4OL0Yd01rR2ZFq5/3wZLFmA7O3KXnQ43ANhCK1VMWV34vdbxMFPesEX5czwIAA4TCpI
+	 5lv4w4/MPa/BCio63CcKAr+G2vrlOkgdkcM4UJm3tp2mGmBT7TiqFNTC4zMN0cpmavw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QY8EYJoH;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LSI/cZlr";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60403606A334
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:16:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60403606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314CC606A68C;
+	Thu, 17 Dec 2026 21:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QY8EYJoH
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so857911a91.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:16:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797542204; x=1798147004; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ry0Fp9wpNmGKe6gv+IdMoVPiTdVYR7DFvXEWaA55htA=;
-        b=QY8EYJoHn7ud9PmJHtLvhNfSKJaDabsghDfn892R6s/JIDYAYDk5FNmTTNqG3PgSqj
-         osaloqwpKE2dU4XF8lKPLzozVG8/plIe8hH9CTcs5fWEfOHoI2B3/qOBGYKoIjRHpJ92
-         iL37ps4FfjDElqE8CJaL3qMIegg08Io3VhgdDDorJ/zlM1/Dcm7cyn7gOBbhMsSd7SwO
-         J78mXByiiGNwelGCZqwE+lc1+E1VghPn3t0m1K/DJOPAEJsU3UfMKMyc91XJ1NwBYAHD
-         8jdbxVFR+nYs/nhD1Pqoh99lliI+J/uU0O0vI3LN+CFtdCXQpq4wNDYVAdVuaan6hgIz
-         7fiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797542204; x=1798147004;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ry0Fp9wpNmGKe6gv+IdMoVPiTdVYR7DFvXEWaA55htA=;
-        b=jyq4ML06I3gtQ+atKcrGQK7zy/vpw76Ian3HQxdlbzUV3hCSHXK/tXAsCkWP8ZC6DV
-         iQnbYnrZpAimGWk0naE6HVAOe4TLMvB/NfU4iUOK2ExnlXGZZnK5wL93NNuokWvK93g1
-         LTVLiAd9QFEQYYaZ6+JCw4dB4aPtJByjPSqb6pTCmjwCx1P7lBE6ZQAc89hkA9cxfCv4
-         JOFnfhTz/nj4W3EkeMO2RMpxpok4WtAxYkFnkwJggF5YmZCKM0zUCJMHezkUF0ODzvBk
-         0rL+8HcQZojV5wvsGWZYK3V/D2p64aEC/ZM2l0m7X1oBhqgxgg7fRSvr7BSrq/CmCnwz
-         CSaw==
-X-Gm-Message-State: AB4q+uE5K1Vm0/0BjHkFyay7OMULG/sQA3nksnI7qYoz0OzVSVhAFLzT
-	TDZt1/svniBwVb1iUV56KhQNRU3hF4rAI/PkefqgndAw+gpJQIj1C0aC
-X-Gm-Gg: AZFdTZfM3ytWsmZw6pFl5hMhaJEbIDv9I3U+fZqeCsesMUvf8PXxsd9Xq9BmwGmVkyx
-	/xrJzNEFUuTGoov8Ly/hU+g4fAPANsY6NnqNK+G8tDLKFsNW8XVV6dNZH01ABf4joO021ojei4q
-	SwzAan//gWJ4Agh5aJKMNax0R6E7d7Zh61J4jHVajNugVyFR5cRsB2Ej+dE3AN/sbT8Ge5MVcb5
-	JBtfoZ8dzezbHlziP8JwDUZSfaMWceewmYlKfkF8b6Rq2eZf3/uWDO0juRYkP5R9AjGRgpzOV+6
-	pUl3/78V90h72aTIxK8iAH1AxkzzwbiXuFRRM+WKHx1UQoDAe1x29vaOR/oHPwOh6jej7ysje+h
-	IqxNy1hX8gfShq6ExeVvrozyGg3Fzfxw2w2ODrR+pgwAQa3Y4EpMg++GulTmUIG2OdWyJ0YzaPd
-	NW01gl9hfM4qCLQTGQovEK6i/n2JVS9Bk3yjtR7WEOsLd9zRN7H5k65MZKjraaQA3EYCj1XZIog
-	T2ausIU7y4BWRbU3ACZVhG5VXy1HjbKIhVTGnneOJzW5b+PGi/W0YSdPKac0SglrGhx0ql3pRBM
-	EL9UWyWyPRfiHZaz3wmb1K8V8qvW6M1EgwLeO1901Gx+2h43acqSnkVdfZotgncJayrPy95i
-X-Received: by 2002:a17:90b:3ec6:b0:3a0:d7f2:5a58 with SMTP id 98e67ed59e1d1-3b96fac3cb8mr1646339a91.3.1797542203600;
-        Thu, 17 Dec 2026 13:16:43 -0800 (PST)
-Received: from localhost.localdomain ([2409:40e2:13:cd9a:4afa:989b:9f70:8364])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b95c7c6955sm8729601a91.6.2026.12.17.13.16.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 13:16:43 -0800 (PST)
-From: Sourav Nayak <nonameblank007@gmail.com>
-To: ilpo.jarvinen@linux.intel.com
-Cc: linux-kernel@vger.kernel.org,
-	nonameblank007@gmail.com,
-	platform-driver-x86@vger.kernel.org
-Subject: [PATCH v2 1/2] platform/x86: hp-wmi: introduce board specific quirk params
-Date: Fri, 18 Dec 2026 02:46:01 +0530
-Message-ID: <20261217211602.24441-2-nonameblank007@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217211602.24441-1-nonameblank007@gmail.com>
-References: <20261025073406.10085-1-nonameblank007@gmail.com>
- <20261217211602.24441-1-nonameblank007@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSI/cZlr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B7FB1F000E7;
+	Thu, 17 Dec 2026 21:16:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797542206;
+	bh=YyK2PMo21ld1L74dHzOolCzUDHjsfM2AGImw89lt+Mo=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=LSI/cZlr3+osyWLIa7HIO7On8ZG97jLmmRaDHgvD7FOfshEKzIaNT8T166Fd2HQgb
+	 NvVjt1sAsZ2NqH9tNTuNDVUbq/ObfsWKkSbSGNUvp5NyqbzkEs8az6/u2BP7KA+Gbw
+	 wglBdHFWap3DE8qSn1m/WST+rIm1kyndF5w8BK41KnhxcHKtQly1SpwFYCHuUUysJ1
+	 a47JMOSTA9/Qza4u902lIgKiFUthxJPpkm42lPEy5NtX1PC6gS/Js6RsIzZy6tVvtm
+	 q4JlTXwjFp2ioPIKxagb1FdKUps+5CG6Iorn6Vq+ihi3LO9sxjjkrp+wrkLILhi18A
+	 Zxb+8V3JXakrg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 9A1ADF40069;
+	Thu, 17 Dec 2026 16:16:45 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Thu, 17 Dec 2026 16:16:45 -0500
+X-ME-Sender: <xms:PVEka-IxD3-JGwh2o6KYG8N4APB_wtkfwhNbRuBHeEBUFNSgWgeCgg>
+    <xme:PVEkaw8dMJQR679jhw1K-ZjrudjNLMtNgI1vZGwqJqCW6RWJdxu3EtnE8zt_CVnEI
+    -4NZ38dlvfhC7Z-JSx4w35SmVvb9Iu-Yw29vAoPBHOxGw4YQfBFAA1q>
+X-ME-Proxy-Cause: dmFkZTF+nVnyUooPHUlr3UcTOQjtIoN6MtE0rNnicffVz8dmVYN1JeBRY0z8MUvf5ZHLzB
+    v95i5z1kWi2LduEgnNfRs6MMzBO1D7t5aeqOrWdxNrpjedX3B/zW0xqWB9itJe8bSyx6zF
+    FyeFH5m/WJHsywr319O9zeXUnVTOJI+8cvJ4aHIW9GzhsnBlzGv5QeoNV6k8x4dsbKP1fR
+    lhEcCNJP5A506fkgTTOdPQs5XIDnAmscmYUkHI2f5m0Lr+MzfTQHj+5PuD4ly00PAO964T
+    /HyOOThmmaCdNZZ6XoXfbrqrZxP0bOp8DQcwblysJ+KVnAmqChwFRYNAdzSvIsG4o01FEJ
+    kf4GU8yP3xmOpcZqJl/ByTjT00+3H6Q+Bn7ANIMQ5KIj/hrZ+Xkpd5z7XIwsSwZyaYiLjR
+    NnSCeChdS8jEcaA9x1oiTSLeJP5Ko+gVkxKvHW2NzLMDss4ENzPG/NqesPLN4d3l6ISse1
+    IC+s6YQw9FTW6ISC2+OwSDz5BkJww8aKOZ7Tr4QWPMtHi1UrBLOFiU3ujHfSz7L+g+tSoG
+    JZedhoqnaenfXcVrot/+4+QXCcgWoekDv6XXvpRY30QXdvszHllzqpKJxfpwKoI69hcoLb
+    m94n9eRluh++hhzYB/7RwjVBG2KKwUe32//K3Q7FWlz20g2+vCt+RH8s2mjQ
+X-ME-Proxy: <xmx:PVEkawqsCHTfPYIb9evMPNXipuXtpgBOJt_kjRB6uFCJX5JEDh9LnA>
+    <xmx:PVEkazMjRu_e5qEOgBYcN-YDR6KG7uipbfJ0pkeJPBK6gMxNTYhJcg>
+    <xmx:PVEka5oHJwXlTjUUS95I5UXhPamsDTwyqp1Gr1jnSppdvsy4AGR3Eg>
+    <xmx:PVEka-uZ3wCzoQd6gddzi-KUsz0MITPgoMfn_MSl5Y5dAWu18s7oFA>
+    <xmx:PVEkaw2DP04mkelRPa7UslXnC11ah6yVLvaBPzbC9n1s7cIcVJWcsVK5>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 75387780070; Thu, 17 Dec 2026 16:16:45 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,185 +77,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A7qP0WizZUco
+Date: Thu, 17 Dec 2026 16:16:25 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
+ "Tom Talpey" <tom@talpey.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Message-Id: <06b9edae-f89c-48e1-9602-66963463813e@app.fastmail.com>
+In-Reply-To: <20261217-delegts-wt-v3-1-8381903a3380@kernel.org>
+References: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
+ <20261217-delegts-wt-v3-1-8381903a3380@kernel.org>
+Subject: Re: [PATCH v3 1/8] nfsd: don't wait for a frozen filesystem when unlocking it
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Currently, board firmware flags are stored directly on issue
-based hp_wmi_*{} structs. While this approach is fine adding
-more flags overtime makes it messier.
 
-So, move flags into a dedicated hp_wmi_board_quirk_params referenced
-via hp_wmi_board_params.quirks, drop the redundant
-victus_s_ec_fan_profile_params variant, and access the flags
-through hp_wmi_board_quirks_*() helpers.
+On Thu, Dec 17, 2026, at 1:48 PM, Jeff Layton wrote:
+> Revoking an open stateid can drop nfsd's last reference to an unlinked
+> file. nfsd closes files with __fput_sync(), so the final iput runs in
+> the revoking task, and ext4_evict_inode() waits in sb_start_intwrite()
+> for the filesystem to thaw. Writing a path to
+> /proc/fs/nfsd/unlock_filesystem while that path's filesystem is frozen
+> then blocks until it thaws, holding nfsd_mutex and the stateid's
+> st_mutex:
+>
+>   ext4_evict_inode
+>   evict
+>   __fput
+>   nfsd_file_free
+>   release_all_access
+>   revoke_ol_stid
+>   revoke_one_stid
+>   nfsd4_revoke_states
+>   write_unlock_fs
+>
+> NFSD_CMD_UNLOCK_FILESYSTEM blocks the same way. NFSD_CMD_UNLOCK_EXPORT
+> also closes cached files directly, in nfsd_file_close_export(). Before
+> revoking anything, unlock_filesystem cancels async COPYs on the
+> filesystem and waits for their threads, which may themselves be waiting
+> in sb_start_write() for the thaw.
+>
+> Return -EBUSY instead when the filesystem is frozen:
+>
+> - unlock_filesystem refuses up front if it can't get freeze
+>   protection, before touching locks, COPYs or state.
+> - nfsd4_revoke_states() and nfsd4_revoke_export_states() get freeze
+>   protection before they look up each stateid, and hold it until they
+>   have revoked it and put their reference, either of which can drop the
+>   last reference to an unlinked file. That covers a freeze that starts
+>   after the up-front check. If they can't get it, they stop and return
+>   -EBUSY without a reference to put; stateids already revoked stay
+>   revoked. While SB_FREEZE_WRITE is held, a freeze can't go on to
+>   SB_FREEZE_FS, so neither the final iput nor a task holding st_mutex,
+>   which takes at most SB_FREEZE_FS under it (an OPEN's truncate, the
+>   final fput of a CLOSE), can wait for the thaw.
+> - nfsd_file_close_export() holds freeze protection while it closes the
+>   export's cached files, and returns -EBUSY if it can't get it.
+> - nfsd4_cancel_copy_by_sb() cancels nothing, and returns -EBUSY, if an
+>   async COPY on the filesystem has its other file on a frozen one: a
+>   COPY between two filesystems can be waiting for the other's thaw.
 
-No functional changes intended.
+If a freeze starts before kthread_stop() returns, the copy thread can
+still block in file_start_write().
 
-Signed-off-by: Sourav Nayak <nonameblank007@gmail.com>
----
- drivers/platform/x86/hp/hp-wmi.c | 70 +++++++++++++++++++++-----------
- 1 file changed, 46 insertions(+), 24 deletions(-)
+Also, nlm_fclose() defers the final fput() to syscall exit, so a freeze
+starting after the check can stall the caller. nfsd_mutex isn't held by
+then... Is there a plan for dealing with lockd?
 
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index 7f203d761c80..5fc6820c3cab 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -121,7 +121,6 @@ struct thermal_profile_params {
- 	u8 balanced;
- 	u8 low_power;
- 	u8 ec_tp_offset;
--	bool restore_on_resume;
- };
- 
- static const struct thermal_profile_params victus_s_thermal_params = {
-@@ -136,7 +135,6 @@ static const struct thermal_profile_params victus_s_ec_thermal_params = {
- 	.balanced	= HP_VICTUS_THERMAL_PROFILE_DEFAULT,
- 	.low_power	= HP_VICTUS_THERMAL_PROFILE_QUIET,
- 	.ec_tp_offset	= HP_OMEN_EC_THERMAL_PROFILE_OFFSET,
--	.restore_on_resume = true,
- };
- 
- static const struct thermal_profile_params omen_v1_thermal_params = {
-@@ -162,19 +160,24 @@ static const struct thermal_profile_params omen_v1_no_ec_thermal_params = {
- 
- struct hp_wmi_fan_profile_params {
- 	int (*get_fan_speed)(int fan);
--	bool fan_speed_auto_reapply;
- 	bool fan_table;
- };
- 
--struct hp_wmi_board_params {
--	const struct thermal_profile_params *thermal_profile;
--	const struct hp_wmi_fan_profile_params *fan_profile;
-+struct hp_wmi_board_quirk_params {
-+	bool fan_speed_auto_reapply;
- 	/*
- 	 * Set when SET_POWER_LIMITS applies HP_POWER_LIMIT_DEFAULT as a literal
- 	 * 0 W CPU limit instead of restoring the defaults, so the power limits
- 	 * must not be refreshed on power source changes.
- 	 */
- 	bool no_power_limit_reset;
-+	bool restore_on_resume;
-+};
-+
-+struct hp_wmi_board_params {
-+	const struct thermal_profile_params *thermal_profile;
-+	const struct hp_wmi_fan_profile_params *fan_profile;
-+	const struct hp_wmi_board_quirk_params *quirks;
- };
- 
- static int hp_wmi_get_fan_speed_victus_s(int fan);
-@@ -184,10 +187,13 @@ static const struct hp_wmi_fan_profile_params victus_s_fan_profile_params = {
- 	.fan_table	= true,
- };
- 
--static const struct hp_wmi_fan_profile_params victus_s_ec_fan_profile_params = {
--	.get_fan_speed	= hp_wmi_get_fan_speed_victus_s,
--	.fan_speed_auto_reapply = true,
--	.fan_table	= true,
-+static const struct hp_wmi_board_quirk_params victus_s_ec_board_quirks = {
-+	.fan_speed_auto_reapply	= true,
-+	.restore_on_resume	= true,
-+};
-+
-+static const struct hp_wmi_board_quirk_params omen_v1_legacy_no_pl_reset_quirks = {
-+	.no_power_limit_reset	= true,
- };
- 
- static const struct hp_wmi_board_params victus_s_board_params = {
-@@ -197,7 +203,8 @@ static const struct hp_wmi_board_params victus_s_board_params = {
- 
- static const struct hp_wmi_board_params victus_s_ec_board_params = {
- 	.thermal_profile	= &victus_s_ec_thermal_params,
--	.fan_profile		= &victus_s_ec_fan_profile_params,
-+	.fan_profile		= &victus_s_fan_profile_params,
-+	.quirks				= &victus_s_ec_board_quirks,
- };
- 
- static const struct hp_wmi_board_params omen_v1_board_params = {
-@@ -213,7 +220,7 @@ static const struct hp_wmi_board_params omen_v1_legacy_board_params = {
- static const struct hp_wmi_board_params omen_v1_legacy_no_pl_reset_board_params = {
- 	.thermal_profile	= &omen_v1_legacy_thermal_params,
- 	.fan_profile		= &victus_s_fan_profile_params,
--	.no_power_limit_reset	= true,
-+	.quirks				= &omen_v1_legacy_no_pl_reset_quirks,
- };
- 
- static const struct hp_wmi_board_params omen_v1_no_ec_board_params = {
-@@ -231,9 +238,31 @@ static const struct thermal_profile_params *hp_wmi_thermal_profile(void)
- 	return active_board_params->thermal_profile;
- }
- 
--static bool hp_wmi_thermal_profile_restore_on_resume(void)
-+static const struct hp_wmi_board_quirk_params *hp_wmi_board_quirks(void)
-+{
-+	if (!active_board_params)
-+		return NULL;
-+
-+	return active_board_params->quirks;
-+}
-+
-+static bool hp_wmi_board_quirks_fan_speed_auto_reapply(void)
-+{
-+	const struct hp_wmi_board_quirk_params *params = hp_wmi_board_quirks();
-+
-+	return params && params->fan_speed_auto_reapply;
-+}
-+
-+static bool hp_wmi_board_quirks_no_power_limit_reset(void)
- {
--	const struct thermal_profile_params *params = hp_wmi_thermal_profile();
-+	const struct hp_wmi_board_quirk_params *params = hp_wmi_board_quirks();
-+
-+	return params && params->no_power_limit_reset;
-+}
-+
-+static bool hp_wmi_board_quirks_restore_on_resume(void)
-+{
-+	const struct hp_wmi_board_quirk_params *params = hp_wmi_board_quirks();
- 
- 	return params && params->restore_on_resume;
- }
-@@ -2351,13 +2380,6 @@ static bool hp_wmi_fan_control_supported(void)
- 	return params && params->get_fan_speed;
- }
- 
--static bool hp_wmi_fan_speed_auto_reapply(void)
--{
--	const struct hp_wmi_fan_profile_params *params = hp_wmi_fan_profile();
--
--	return params && params->fan_speed_auto_reapply;
--}
--
- static bool hp_wmi_fan_table_supported(void)
- {
- 	const struct hp_wmi_fan_profile_params *params = hp_wmi_fan_profile();
-@@ -2724,7 +2746,7 @@ static int victus_s_powersource_event(struct notifier_block *nb,
- 	 */
- 
- 	if (actual_profile == PLATFORM_PROFILE_PERFORMANCE &&
--	    !active_board_params->no_power_limit_reset) {
-+	    !hp_wmi_board_quirks_no_power_limit_reset()) {
- 		pr_debug("Triggering CPU PL1/PL2 actualization\n");
- 		err = victus_s_set_cpu_pl1_pl2(HP_POWER_LIMIT_DEFAULT,
- 					       HP_POWER_LIMIT_DEFAULT);
-@@ -2983,7 +3005,7 @@ static int hp_wmi_resume_handler(struct device *device)
- 				  hp_wmi_get_hw_state(HPWMI_WWAN));
- 
- 	if (!IS_ERR_OR_NULL(platform_profile_device) &&
--	    hp_wmi_thermal_profile_restore_on_resume()) {
-+	    hp_wmi_board_quirks_restore_on_resume()) {
- 		int err;
- 
- 		guard(mutex)(&active_platform_profile_lock);
-@@ -3049,7 +3071,7 @@ static int hp_wmi_apply_fan_settings(struct hp_wmi_hwmon_priv *priv)
- 		 * the active platform profile, so the EC firmware
- 		 * thermal curves regain control.
- 		 */
--		if (hp_wmi_fan_speed_auto_reapply()) {
-+		if (hp_wmi_board_quirks_fan_speed_auto_reapply()) {
- 			ret = hp_wmi_fan_speed_max_set(0);
- 			if (ret < 0)
- 				return ret;
+It might be easier if you split this patch into smaller pieces.
+
+
 -- 
-2.56.1
-
+Chuck Lever
