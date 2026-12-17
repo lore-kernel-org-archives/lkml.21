@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797470717;
-	b=lIajBfk9WV2o2KqYod4RhTTFClo4YXPHv9/LV4d6g9YFyS5D4mdP9snrh6bh2/mh6Dk5
-	 l5J83al3W87TPh/XAcDdm3SAcle32txE916XsLlnTzkli4EJeUHnADuaidBAayZNVcX6M
-	 412yTbz7L3KeJoepOosmby+2j1qrpwwPd8dC7ojScfZgDyL1mzjkvGqxmM14KuBMDuS0C
-	 EubyNmG7pwJ5EXR+yWdi7f9s2CR6I5oIg95xZ0HcDvlLE3DMAwLj37Ls5PgxG+pGiAvdn
-	 X4mZUGuB85JOAcWSOsnLH/1pIO1we14GdFZReIEfOBdzqzkCK6twf2rIzx3ukHDjLlg==
+	t=1797470869;
+	b=Rqjbob9P8poFzFdkvenoP9qobAAbNBgXhyNyNxoFBfF2Squ0W3LMBUUSdUQf/6SN2di9
+	 pckPuvAcZYJixt4cqgqaKYxnuBaV7+aQpoDwb/tuTjJn3qWLMwzhFEqv6A303bgDpBUvQ
+	 v3bFVAK03uMLhCBza9wCi/gesxQbRaRPghHPq94z4wzBJJFyJaLMJBWCPqgFZzDpqF46a
+	 RYeVSFX0BRJji5FUiulgKnoylK4l5J+3V7a6jSpHg4yhyeIxJArM77AVkhO2wOvMj0K/i
+	 tZk7fkYKCztoevobMXmSH26FRP+N8I96VcIdYRO4Rls5phgfxFY/xt3QyrY7PQjAi2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797470717;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=aDZLtibfAA6SIh6MT9X/QLLn9rufv8O9XON1ugd2MOc=;
-	b=onYtHQzzOjKbv/kVAvb7OmlZ0+0CUwn/FRL36NsI4229uv5J6lrJo2eehy0A2jFOoLkw
-	 BXfxzK/5ub4ndjBHYOv1oA5PazP3wOj4tvt/G0pAN40Bju0Xj+p7AX2/R7qaD4Wq820tM
-	 8iyAAi5WUtW23yz2kjTMMUHqZ7596ZRRNdf3J/Wt9C+0+dEyRCecjN/fsAu9s9efX3OY4
-	 Q9kiIzbTCIu/QI1Y+0EXpKHvRDgBV4vhXsTSqso47v0kJ5ImAhJklCPsPW5f44+MdTbK9
-	 NqJJq9FaUlF1XGdEzv4x27fmGyBRE8PQ/lzmdzPD2LZGQulYtIvNHgzwVHMixE8vtAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797470869;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wG3m0H1f7Dh3O0dllbkuKVjW75gjOJCJppOy28FMMzc=;
+	b=RHZVIOyxG0NU2Q0Zkjggc4g9HVhIOW3p3XSsEEDQwYiCfe3sKtLQMKBXFF0TxH3tzQFR
+	 ig8YYC9sntkUvcdxTqBMZZvf080oaDhExzPZfUWWFcekmrcYfTEqnT268sO4n1EwbCVJM
+	 d8kqAXRt2ZCwbRvAcIAF7cpWSgO0IW4hWmrZxc7oGcGXNu0wop+b80W2SeMdZPrA0Kiky
+	 ZvvsJNQtG9Zff+C0DACgArBiKUq4zXmPr5WM96DNDZmtr5PqLSdzDMw+0Sqi6pI+Lxk1f
+	 1j9gpAMTxcah+Nwr7BhAKVE/lGfRY1641R7LLG8x+GmolISICHw8zB6IDuV19el4Mjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LAfgA7IG;
-	arc=none smtp.remote-ip=95.215.58.71
-Received: from mta1.migadu.com (out-71.mta1.migadu.com [95.215.58.71])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="GL/AX6k7";
+	arc=none smtp.remote-ip=209.85.160.197
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D67E606A321
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:25:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D67E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4F0606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:27:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4F0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LAfgA7IG
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=doKgeDlIwuZfClrBp8n49u6JZWC8D6b3VmH6d6UL8Y0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797470715; v=1; x=1798075515;
- b=LAfgA7IGPwGcPJM0Svav+KNqWng11Y2wcE/hqNMVjxLKWnSxzUSmmSWPjJfghEmkzq7m2WMz
- 9Y9Taeb6rxYTsFDOa6cAVm7bE8ecOAZENXxwJLeJDW+UdAC1hk4x8AkJ2MxUvBIFXUeApifb+xv
- tg3hUlKL3pXJHD8gbGZj4k+I=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 628353227a7281f4;
-	Thu, 17 Dec 2026 01:25:11 +0000
-X-Mizu-Trace-ID: 628353227a7281f4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev>
-Date: Wed, 16 Dec 2026 17:25:05 -0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GL/AX6k7
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55eaf4e4f92so4130151cf.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:27:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797470868; x=1798075668; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wG3m0H1f7Dh3O0dllbkuKVjW75gjOJCJppOy28FMMzc=;
+        b=GL/AX6k7XHLCMXsSnpYgOwllh8nudD886F7yBlx4CH5odl5v5oJu3DaUI5Hp284gmP
+         0ysnUrvB/Pb+MrZoBDU7n68bheUAdVWJmX7Yk/7XAQSCqXqEyjF6+wmcsbqoSK5WnBsw
+         6GJEpu3diE2fbKnxEkYjYCj2ov0EMgEWKPwyetu9QHnJwLlLEDT+LSOcRaiAlnOKHWKL
+         YOa2SttkcxqzZ8DLd2mUstYT6zbmmEoheJ4E7dp6c9KS+SsoRFRlk13bm6e+RHarTBdF
+         rgStnHy/7jNRKkYbPY4vdDdl3N39t/PjfjZ6P+SK7gTLq6QYnG27n3ZdJkmeFMWrsg4d
+         qZuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797470868; x=1798075668;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wG3m0H1f7Dh3O0dllbkuKVjW75gjOJCJppOy28FMMzc=;
+        b=NIKaZz6/sJCtfpBjo7zLkcc2K98aLww/2LI3ajUDhMU4QIpTeoeH3IL4LFzTsSPCAB
+         Y3eVya0XKtLyUHuDYWhhyuu80YTZlM+HOpu3q5nFBPB68yfSkNS9b0EF3CQhuPyRSiE3
+         kIDwIractuPpL2MbIgVRV5B+52+djoG2HQ6kdGPhYt30tFJLJR3dS1YDugt7EA4XYfZS
+         LWoFa4ijv4wNp26tFCbTcLOCwdkcm1wzjux11gp0YuNPX2qFzpd2EvlGqOxmc5OOBR4R
+         Z9Gox6jRMBJT4sa/DI+e+o+LDSHa7rZVmAuQEGdKhMx/HnZUI7h347H/HnE3ujx2yYDX
+         S3xQ==
+X-Forwarded-Encrypted: i=1; AL+hErEiStg0Y4HoVbCYeu+h+n2TkP5a/z4S3dO+2bxsxw8IEqyOA7xt/n75GmwRfpgqs+zZgPO5tzp9frB7PkI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESlOrBf1SR4oClqlEYTNTpDTRbbaioEpfwZdVGPcE325yp9Pbu
+	Ohhi9z9K/ndAYL9AbGpwydP/rSivPhovLeDN9SgGVrd+6mINt0Gwbkv1xPNCxgD5wht2Mke7TYG
+	/0imHh9OQ8A==
+X-Received: from qtcg6-n1.prod.google.com ([2002:a05:622a:e9c6:10b0:560:25c7:f92])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1791:b0:55e:b02a:12ae
+ with SMTP id d75a77b69052e-56050aa3994mr1341781cf.35.1797470867406; Wed, 16
+ Dec 2026 17:27:47 -0800 (PST)
+Date: Wed, 16 Dec 2026 20:27:46 -0500
+In-Reply-To: <CADCevRabdoOGVY+Lrf23_kZf7HjYpLcrunHw7kNnj53emF4WFw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,35 +77,48 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
- mmap_lock is busy
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
- peterz@infradead.org, ljs@kernel.org, jannh@google.com
-Cc: eddyz87@gmail.com, memxor@gmail.com, mhiramat@kernel.org,
- jolsa@kernel.org, akpm@linux-foundation.org, liam@infradead.org,
- surenb@google.com, david@kernel.org, vbabka@kernel.org, hughd@google.com,
- kees@kernel.org, mingo@redhat.com, tglx@kernel.org, x86@kernel.org,
- gourry@gourry.net, martin.kelly@crowdstrike.com,
- andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
-Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <CADCevRabdoOGVY+Lrf23_kZf7HjYpLcrunHw7kNnj53emF4WFw@mail.gmail.com>
+Message-ID: <willemb.2dc6115655dc1@google.com>
+Subject: Re: [PATCH net] veth: check active features in veth_gro_requested()
+From: Willem de Bruijn <willemb@google.com>
+To: yy d <dangyuyan0427@gmail.com>, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, aisec@cuc.edu.cn, 
+	namangulati@google.com
+Content-Type: text/plain; charset="utf-8"
 
-On 12/16/26 2:08 PM, Alexei Starovoitov wrote:
-> On Tue, Dec 15, 2026 at 07:41 PM JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev> wrote:
->> Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
->> I can rebase onto another tree if preferred.
+yy d wrote:
+> veth_gro_requested() currently checks dev->wanted_features & NETIF_F_GRO
+> instead of dev->features & NETIF_F_GRO.
 > 
-> Once you respin the patches 1-3 should probably go via tip tree.
-> Later selftest/bpf can be applied via bpf-next.
+> When userspace attempts to enable NETIF_F_GRO on a running veth device,
+> __netdev_update_features() updates dev->wanted_features before invoking
+> veth_set_features(). If veth_napi_enable() fails (e.g. under memory
+> pressure with -ENOMEM), dev->features does not get NETIF_F_GRO set and
+> the per-queue NAPI structures remain uninitialized, while
+> dev->wanted_features still has NETIF_F_GRO set.
+> 
+> Subsequent paths that rely on veth_gro_requested(), such as veth_close(),
+> veth_enable_xdp(), and veth_disable_range_safe(), then wrongly assume
+> NAPI is active and call veth_napi_del() -> napi_disable() on
+> uninitialized NAPI instances, causing a NULL pointer dereference in
+> netdev_lock() / napi_disable() (or a permanent rtnl_lock deadlock if
+> napi->dev was already populated).
+> 
+> Since commit d7db7775ea2e ("net: veth: do not manipulate GRO when using
+> XDP"), XDP no longer modifies NETIF_F_GRO in dev->features. Check
+> dev->features & NETIF_F_GRO in veth_gro_requested() so that it accurately
+> reflects whether GRO is actually enabled on the device.
+> 
+> Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+> Reported-by: syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
+> Closes: https://lore.kernel.org/netdev/6b19f674.032c4f57.1554a0.0007.GAE@google.com/
+> Signed-off-by: Yuyan Dang <dangyuyan0427@gmail.com>
 
-Ack. Will do.
+This is being addressed by
+
+[PATCH net v2] veth: check NETIF_F_GRO in dev->features instead of wanted_features
+https://lore.kernel.org/netdev/20261216174203.783953-1-namangulati@google.com/#r
+
+pw-bot: cr
