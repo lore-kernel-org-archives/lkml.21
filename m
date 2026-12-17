@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527118;
-	b=rOMyM1fpHiJeo614+x5c+mHlKwfW0kumj7whuBWMiep4MGfyn6mKZeRmUhTHPBno4Oyj
-	 K26c4ftu1cgJFc0Yrz3tYg28A7KIcejLD6zmQDGXSMex95XHitIXFiaPR9vWwAvqeXwg6
-	 K8jzf9TDFYMvRY7+mRc9WR71ZZhcVHlmekQEacUkYSEpxyZorpcmN7nJfd0nCR9o0+9an
-	 H3s6M4ibbeO4ODIFGPrpTpfUEj5rwDIuiy0hmwOLCthR/AVuDPqSUMa7kp3kqNIV04e63
-	 ZVXD7sbd5yRi2vtVQrUmMnPldDRi4XxJylqcUNufb49dpYisTIUodx3I1WHEaFqbSHQ==
+	t=1797527167;
+	b=AFYFGhZdastfCQoMgc+M1f0L/+2Bzack1K0KVtJZ7M5pnGgFpZkYDp5IgQHlIC7B5jV0
+	 ruH3fWarI2lI+xj4vr/B+6qojyRgknK2APMlY/k4GegQXEev49H/PFROLoiaR/Nbm3Dc4
+	 0Wvt8GqhWPpObKx5gzWpTHgXF6Wb+9I4z65rFyxxVPInUsL30E4Y6tmj6BG2Z04J4q+33
+	 c4eG9lYYaQySku9VupmHqe9/eIzeK7QzfRKmog1X/7gDuHsswVTxqlZ7ahaXExvxyBUno
+	 myJKOsyD3aceRGSNh55YNNHUsDE+s9luVLUP1FlVEKSnl0c/KQSRpA4jFXSJWbLsglw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527167;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ngPbT3OL6vbSmMw7p+6myiEBcTQ9xvMKgUUR4nioS5U=;
-	b=NOXJPB7wCa8j/E1+j/OBOmrCZ98eUaJzXOAbmrml1EX4ByNyVMuSeH7ByOsG9ULNVwS6
-	 pvu5D9NYfJQl6OUNyg1fBz/PalYmgLDnfQ7p2K9LbW5XdehD9lZ97BZyafSjE4teYGZ8i
-	 sWZEwJEFMX+yaY4kempnyHtzdVosBx4nVaHvl4r/+UyRXc6lc0LKieqjiPej0S90zg5Ew
-	 JR6clLRxv33U1kKmDoFeHVhh++u90qZD5cb8hwtqSRS1bKir1Q+72RC3l716HLx5Hdt+r
-	 TNLh/mcuu1WdJ5RhBqLmzAwqkHcMGG5jXDwcAgOwkfhSTnpIxJuBk6R8OEKDmeZMisA==
+	bh=1sfqGy41vzvuzN0j3nr09rnwx0buMvRn87rQonLl+HY=;
+	b=gszUsGpzem91+GVJGNLt7xAwF6CWvD0qIM8Onk5ZPdOwiolAYUt4EzPKTQ5kLX9DxoT2
+	 qXT2G5QRMd7h8XdjpaAVcDc8lxhK1Y4rJyVq6GzBw4nxySYpPjehO2qAP3ytcZ7Sq6yIW
+	 84gzGRPzuOilM+v+CrnDBWcHdFt5mfxOtdctVH7lWqzltHHvsjiCISIIm1J+qPy3+E4o7
+	 O6Zk28rqWm09ucw29QsmSoicIWflIR3asthN7Ba8Z7NkgPbeNZCPAY9c1pGvTOcWV3z0S
+	 tRfHVWRsSyB35gzXiy8OoWpDYC/lq0ki4DPm68asx0bb3uOEEDnCK8FbroZoK+0MxZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lQeWwi/1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXJVRUYg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593CB606A337;
-	Thu, 17 Dec 2026 17:05:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED75E606A31D;
+	Thu, 17 Dec 2026 17:06:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQeWwi/1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787241F000D9;
-	Thu, 17 Dec 2026 17:05:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXJVRUYg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C4671F000D9;
+	Thu, 17 Dec 2026 17:06:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527118;
-	bh=ngPbT3OL6vbSmMw7p+6myiEBcTQ9xvMKgUUR4nioS5U=;
+	s=k20260515; t=1797527166;
+	bh=1sfqGy41vzvuzN0j3nr09rnwx0buMvRn87rQonLl+HY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lQeWwi/1dz0mjnWi8ZR6OU4LaWlKQ+1WQeuXyV/ahpE4pr4xFHFdWqRr5nthVRy/6
-	 mHo+gjSLIvyLSnh7oxRcu3xhC0xN0nRYdcSwoXeOpTn7Af3EFCEtTS5nyxIwKOXxLa
-	 lZ6+mGB2/Qzm39oTNNphif4WiISkUYXnFRgGXPAsZAiqk9Owf1TTYNcfYKi5cIuWwu
-	 4zaZQXwo7vK/rV4hjMGA2dbN2YCrR63LDlwxTsX3tqrMf9bfX4Uo6EoYGvqgqMEsu6
-	 YbP4Cza7RSXyw/FAsl6+RsKJlhVwEzZbCoH0fpokTIwU4x2VXrIaEN8NZbE0BecbKN
-	 e9XIOyyc+pnBQ==
-Date: Thu, 17 Dec 2026 17:05:12 +0000
+	b=IXJVRUYghiKHvaaejN0b47XlvqpiIl0XclTfwJspQUH2w646sZKzRWl2AdILG4sSA
+	 YIst4N5pUNMdBXSlHNgCjyVPlYRvvcb8KTfTdvEIC8GxFLjNGBzbMwM82PH78ZSiC+
+	 UzHlhJQNklzUjnD5ZcjXKkRQczP/Rm+b8vzKF8NmlCwsXAcruHG12Hvk4EMOSQCFTk
+	 ZobzIfzrlxvXIwubd7Jev5gavw52uj4PbA/h9FImYTpKv4GY95fkA6u3vPRth8v/+o
+	 z0dI9Vqp+BV7CbWQBhNKrigYV3a2M9aTkFqKrYDCB0f9cjoNpjl6VzB9eGZnQ4JPpR
+	 BOlpI/d+BgH5Q==
+Date: Thu, 17 Dec 2026 17:06:01 +0000
 From: Lee Jones <lee@kernel.org>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-kernel@vger.kernel.org,
-	"Gustavo F. Padovan" <gustavo@padovan.org>,
-	Andrei Emeltchenko <andrei.emeltchenko@intel.com>,
-	Gustavo Padovan <gustavo.padovan@collabora.co.uk>,
-	Jakub Pawlowski <jpawlowski@google.com>,
-	Johan Hedberg <johan.hedberg@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Masatake YAMATO <yamato@redhat.com>,
-	Maxim Krasnyansky <maxk@qualcomm.com>,
-	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
-Subject: Re: [PATCH v2 0/9] Bluetooth: Fix L2CAP, SMP, and HCI issues (batch
- 2)
-Message-ID: <20261217170512.GZ87716@kernel.org>
-References: <20261217122930.2573814-1-lee@kernel.org>
- <CABBYNZJ5NxUmbLNOcTA9YqqbuYNO6_PTW=A4gNf2R0dRutv1oQ@mail.gmail.com>
+To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
+Cc: Joshua Crofts <crofts@kernel.org>,
+	Sai Masarapu <Sai.Masarapu@imgtec.com>,
+	Andrew Bresticker <abrestic@chromium.org>,
+	Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>,
+	Naidu Tellapati <naidu.tellapati@gmail.com>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] pwm: img: Unregister PWM chip before disabling
+ runtime PM and clocks
+Message-ID: <20261217170601.GA87716@kernel.org>
+References: <20261217131719.2704773-1-lee@kernel.org>
+ <ayQMOhT2nKDvH1Ob@monoceros>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,104 +65,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CABBYNZJ5NxUmbLNOcTA9YqqbuYNO6_PTW=A4gNf2R0dRutv1oQ@mail.gmail.com>
+In-Reply-To: <ayQMOhT2nKDvH1Ob@monoceros>
 
-On Thu, 17 Dec 2026, Luiz Augusto von Dentz wrote:
+On Thu, 17 Dec 2026, Uwe Kleine-König wrote:
 
-> Hi Lee,
+> Hello Lee,
 > 
-> On Thu, Dec 17, 2026 at 7:29â€¯AM Lee Jones <lee@kernel.org> wrote:
-> >
-> > These issues were reported by Sashiko.
-> >
-> > This v2 series addresses the review findings on the second Bluetooth
-> > batch, rebased onto latest linux-next.
-> >
-> > v1 => v2:
-> >  - Rebase onto latest linux-next
-> >  - hci_conn (patch 4): release params->conn before overwriting it in
-> >    hci_conn_params_set() so a replaced scanning connection reference is
-> >    not leaked
-> >  - hci_debugfs (patch 5): hold hdev->lock around the HCI_UNREGISTER
-> >    check and HCI_QUIRK_NON_PERSISTENT_DIAG handling in
-> >    vendor_diag_write()
-> >  - hci_sync (patch 7): keep routing BIS/PA links through
-> >    hci_disconnect_sync(), fall back to local cleanup for non-BIS/PA
-> >    connections with an unset handle, and disconnect connections that
-> >    acquired a handle while cancelling or rejecting
-> >  - SMP IRK list (patch 8): update existing IRK entries in place under
-> >    irks_lock (mirroring link_keys_lock in commit e428ab70fb33) so
-> >    readers holding hdev->lock across sleeping points cannot observe a
-> >    freed entry, make hci_add_irk() void, and call hci_remove_irk()
-> >    after releasing l2cap_chan_lock
-> >  - SMP LTK list (patch 9): make hci_add_ltk() void, copy immutable LTK
-> >    fields under ltks_lock, remove the newly added LTK on OOM in
-> >    smp_notify_ltk(), unlink active SMP LTKs and run hci_remove_ltk()
-> >    after l2cap_chan_unlock(), return key encryption size by value from
-> >    hci_conn_key_enc_size() under rcu_read_lock(), drop stale
-> >    identity-address duplicates, use kfree_sensitive(), and document the
-> >    locking rules
-> >
-> > Cc: "Gustavo F. Padovan" <gustavo@padovan.org>
-> > Cc: Andrei Emeltchenko <andrei.emeltchenko@intel.com>
-> > Cc: Gustavo Padovan <gustavo.padovan@collabora.co.uk>
-> > Cc: Jakub Pawlowski <jpawlowski@google.com>
-> > Cc: Johan Hedberg <johan.hedberg@intel.com>
-> > Cc: linux-bluetooth@vger.kernel.org
-> > Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-> > Cc: Marcel Holtmann <marcel@holtmann.org>
-> > Cc: Masatake YAMATO <yamato@redhat.com>
-> > Cc: Maxim Krasnyansky <maxk@qualcomm.com>
-> > Cc: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
-> >
-> > Lee Jones (9):
-> >   Bluetooth: L2CAP: Set LE flow control mode for unbound LE CoC
-> >     connect()
-> >   Bluetooth: L2CAP: Unlink BT_OPEN child sockets during teardown
-> >   Bluetooth: SMP: Protect conn->smp lookup in smp_conn_security()
-> >   Bluetooth: hci_conn: Acquire connection reference when reusing
-> >     scanning conn
-> >   Bluetooth: hci_debugfs: Reject vendor_diag_write() on unregistering
-> >     devices
-> >   Bluetooth: Cache parent socket inode for bt_seq_show()
-> >   Bluetooth: hci_sync: Validate conn by pointer in hci_abort_conn_sync()
-> >   Bluetooth: SMP: Serialise identity_resolving_keys writers with
-> >     irks_lock
-> >   Bluetooth: SMP: Serialise long_term_keys writers with ltks_lock
-> >
-> >  include/net/bluetooth/bluetooth.h |   1 +
-> >  include/net/bluetooth/hci_core.h  |  26 +++-
-> >  include/net/bluetooth/l2cap.h     |   2 +
-> >  net/bluetooth/af_bluetooth.c      |   4 +-
-> >  net/bluetooth/hci_conn.c          |  47 +++++--
-> >  net/bluetooth/hci_core.c          | 138 ++++++++++++++++---
-> >  net/bluetooth/hci_debugfs.c       |  16 ++-
-> >  net/bluetooth/hci_event.c         |  57 ++++----
-> >  net/bluetooth/hci_sync.c          |  48 +++++--
-> >  net/bluetooth/l2cap_core.c        |  57 +++++---
-> >  net/bluetooth/l2cap_sock.c        |  24 ++--
-> >  net/bluetooth/mgmt.c              |   8 ++
-> >  net/bluetooth/smp.c               | 219 ++++++++++++++++++++----------
-> >  13 files changed, 474 insertions(+), 173 deletions(-)
-> >
-> > --
-> > 2.98.0.rc1.278.g4ba0cf19fe-goog
-> >
+> On Thu, Dec 17, 2026 at 01:17:08PM +0000, Lee Jones wrote:
+> > img_pwm_remove() disables runtime PM and gates the PWM clocks via
+> > img_pwm_runtime_suspend() before calling pwmchip_remove().  While the
+> > PWM chip is still registered, a concurrent consumer calling
+> > img_pwm_apply() can access the controller registers with clocks gated
+> > and runtime PM disabled.
+> > 
+> > Call pwmchip_remove() first so all active consumers finish before
+> > disabling runtime PM and suspending the clocks.  Because the PWM chip
+> > and its driver data are allocated with devm_pwmchip_alloc(), they
+> > remain valid across pm_runtime_disable() and img_pwm_runtime_suspend()
+> > until devres cleanup runs after img_pwm_remove() returns.
+> > 
+> > Fixes: 277bb6a29e00 ("pwm: Imagination Technologies PWM DAC driver")
+> > Closes: https://sashiko.dev/#/bug/linux-b06bab8d-dbf2-4ba2-9f5d-c5e141076abd
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
 > 
-> Sashiko flagged more problems:
+> Applied to
+> https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git pwm/for-next
+> with Joshua's R-b.
 > 
-> https://sashiko.dev/#/patchset/20261217122930.2573814-1-lee%40kernel.org
+> Thanks for going through Sashiko's reports and address the issues. Very
+> welcome.
 > 
-> I suggest you to move the clean ones to be in the beginning in next
-> version so we can start merging them since it takes quite a few tries
-> to clean everything with sashiko nowadays.
+> Will you attend FOSDEM? If yes, I'll bring some German chocolate cookies
+> to eat together.
 
-This is all very frustrating.  Sorry for this.
-
-Sashiko runs clean locally before every submission!
+Sadly not.  However, I look forward to this at Plumbers. :)
 
 -- 
 Lee Jones
