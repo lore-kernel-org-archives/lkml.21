@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520687;
-	b=volcCNl6KqFB0/RtLIXN/PzJxXeBtcZa6Y/mTq6emLH3pFwmSvIn3tlr7z4YM/A4xqf6
-	 YMagJKphGOQZjoRNGNKBQQk47fzOT8YB89yK5qICf4QzIAOlYhfuxFSzAbOVQU+H6kQlB
-	 zuD6yKkwKTUuXHl2X2SUqDAl269vKwWi7cRpXk8DCFxqJ5pBBSHtOdcBsI9wrbmpWTjbR
-	 a0F/2Pdk5NHTxR8LMOv9PZriWdt6Y2GKY4rJgHpOVOTNAhIBlE/nbebCcNfcS4uVWglkE
-	 bQ1RvOlJi5NKrKM7CJVsCpkSWDC3eE46FbdYlh9QX3SZy9w5eF4u1qbqYr4JQxUFpig==
+	t=1797520684;
+	b=NiSNqR/3tm2A71rI0ZI1y3d0uGlcW4i6Bl3rmil2bDQxlRvm38Ei/USdKv3OmlYow/c2
+	 CNC54ItS/LUN++YCWJv2CFokEU/AgfZm67trM5qS+0HGd32if29HJfmWROsQpuh0eNCyT
+	 rV2grIeSb8wB+N0wPSZZgvNhHW4G9nheVnMPCvPQzkKupklqsB6zam8Eyuvg9xyzFt5zz
+	 NJdFDas6rLga1cXniwKaq/0xlPPLtE40ToE8/PFUrlpOMo6qXHcnzdhOz+WhmcFnbmXeG
+	 Wpcxfnf0YJPtITalNy/01egsPSHxDhgtQBxLOmFpk6cxML+kR7mcy5OUW+UKPfZpKog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520687;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=l00XvfpGT9JYOMunv+u5YVnDVHzolfyS98iclH2cXtQ=;
-	b=kesCxzZ82ju+tGficNesQzi1BW+9IDFkMNN1tuLa0rjZ5FXfDfk/Cf7DHVaZS/GcCEOY
-	 fdFRZYI32GDJyGY1shN841VxRCH3d+P7cSdYz7NNgP2tHOuxzzATzCDqphMflapgiYnwX
-	 9/2GDLUSc82bPKqEtaX5wx7C5Ebq9J084DGY6iiNrY9O0D36PhR3gO8VYEdnHIHgfkgVn
-	 52+XQpDi7b4D6QyD95A6DlQP0PNHFnyvbYKmufzgmlpIuuVv3tUQlUVBW/YHCnN81xHwW
-	 EI/xNLbP07wrtPoNt5Au3LFXDCv0cWOSWF7bVVrHNsKPI0qL+eSwBZbgPguqyA9f50g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520684;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=wrBQmMI+WbBRvNmtoMWE/Fmf3wx+cpGyDVNUA3bnoBo=;
+	b=TCnK4XMc8NuO26TKNE1zMXcR9zSCnUpxUDY/Z2M6Y6RE/V/e7QWAqeetLhh8QHZWcBev
+	 Jf5zFERi1NiqmDMpE1ue1x8KJ0F2CFQVW7LL++SlTTGUN053AoZtoLkjlcomtJX5TZDVJ
+	 Q63emSXXRK/+3aGp0hTIcgX4awq8ZCDMOwxAuJ0sWt0rWBkpDYTnZ709mRQgzL8aljHwa
+	 ax12fZY4cGnoo7y1Hkg/7998aAxmqpqrF3vIVtsn39xDyVrglZtbaS0TWwWHjhoFyZeUL
+	 +EOF69nENAq4SkJvrzUjkWy2qun8siw7Pb97J81bCrb+RH5KcL4wK+o082Mcz7ss+hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jd8gGZDr;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 48B55606A32C;
-	Thu, 17 Dec 2026 15:18:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B55606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lDgRGStg;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B03606A69D;
+	Thu, 17 Dec 2026 15:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42B03606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jd8gGZDr
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 374151476;
-	Thu, 17 Dec 2026 07:18:04 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 947CD3F632;
-	Thu, 17 Dec 2026 07:18:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797520686; bh=3W5B2brNsOG3Z58h89hMKn55XUje151VRUdvOhP4vbw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Jd8gGZDrC8LcnRubKHLiMkHhIC5xfOKzKn3Q9lkywQafU3QsHlE+54/hJDrXecFFs
-	 LmERJDGM7wrUcmQrJ+jWBINc8izrfKlJTqLMgO1UGlhlObvSe+S/iKWlVrQGjDMD5r
-	 EETDiXPSJ5NJOjKM53luP52Mhhb5RHg7zLWqm+vs=
-Date: Thu, 17 Dec 2026 15:17:55 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Guanglei Zhu <zhugl3@xiaopeng.com>
-Cc: sudeep.holla@arm.com, guozh23@xiaopeng.com, arm-scmi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Liu Chao <liuc63@xiaopeng.com>,
-	cristian.marussi@arm.com
-Subject: Re: [PATCH] firmware: arm_scmi: check the number of update intervals
- of a sensor
-Message-ID: <ayP9I9U3Ea17O1nw@pluto>
-References: <20261211101642.1859582-1-zhugl3@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lDgRGStg
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 82190C072A4;
+	Thu, 17 Dec 2026 15:18:20 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E609D604ED;
+	Thu, 17 Dec 2026 15:18:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 18A62103C1249;
+	Thu, 17 Dec 2026 16:17:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797520681; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=wrBQmMI+WbBRvNmtoMWE/Fmf3wx+cpGyDVNUA3bnoBo=;
+	b=lDgRGStgVVrxHfuEeI/mee+2gqNb4XU61GLGugnuMrZXdSLD7VhygYKRan/X8EuP+wsuU5
+	XHRwu+x4o2aNDFVJB5Uez+hLjDfkc9iSY8utcrKYe71SudWsAqCHlO5p4EPO9Reyt5zFBN
+	M79D0HWy6xQ0AlqXRt9jAO4IP7aSUfdtrh1j600w5ocf/3zVhmK9aknGQtYDjZzoMWuLVT
+	sXxUzAppvFeSlVsN0pwj6sdphCjrcoyQmLdxDaefWXE3jpBe/aHP+0C9NEJ+TFgoAnFjro
+	SvYXCOjOoAMERQE2wS0/oTQ9GNnna3PyEbUac+1i7ld4Cn2+d8Vc67I6ngC7Qw==
+From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
+Date: Thu, 17 Dec 2026 16:17:30 +0100
+Subject: [PATCH bpf-next 8/8] samples/bpf: drop the lathist sample
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,67 +63,334 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211101642.1859582-1-zhugl3@xiaopeng.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261217-drop_kprobe_samples-v1-8-561ac9b1a3b9@bootlin.com>
+References: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
+In-Reply-To: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Rong Tao <rongtao@cestc.cn>, 
+ "Daniel T. Lee" <danieltimlee@gmail.com>
+Cc: ebpf@linuxfoundation.org, 
+ Bastien Curutchet <bastien.curutchet@bootlin.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, bpf@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, Dec 11, 2026 at 06:16:42PM +0800, Guanglei Zhu wrote:
-> From: Liu Chao <liuc63@xiaopeng.com>
-> 
-> The reply to the update intervals request carries a count of the
-> intervals it holds, and the driver walks that many entries of the reply
-> to fill the interval array of the sensor.  The count is taken from the
-> reply itself and is only limited by the number of intervals the sensor
-> announced, not by the length of the reply, so a reply with a count larger
-> than its payload makes the driver read past the data that came back.
+The lathist sample showcases how to measure scheduling latency due to
+preemption being disabled. It attaches kprobe programs on
+trace_preempt_on/trace_preempt_off and record off/on duration in an
+array map, allowing userspace to reconstruct the corresponding data as
+histograms.
 
-Hi,
+The bpf features exposed in this sample are already covered in bpf
+selftests:
+- kprobe/kretprobe programs are used as a base for plenty of selftests,
+  either for kprobes testing or for other features
+- basic helpers (map lookup/update on a simple array map,
+  get_smp_processor_id, ktime_get_ns) are also used in many selftests.
+  That's also true for the atomic increment used in the second program
 
-> 
-> Reject replies whose interval count does not fit into their payload.
-> 
-> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-> Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
-> ---
->  drivers/firmware/arm_scmi/sensors.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
-> 
-> Verified by compiling an x86-64 allmodconfig kernel with this
-> change applied (zero warnings).
-> Requires an SCMI platform firmware behind a mailbox transport; not exercised at runtime.
-> diff --git a/drivers/firmware/arm_scmi/sensors.c b/drivers/firmware/arm_scmi/sensors.c
-> index b14bb1146356..df61d63215d6 100644
-> --- a/drivers/firmware/arm_scmi/sensors.c
-> +++ b/drivers/firmware/arm_scmi/sensors.c
-> @@ -299,6 +299,18 @@ static int iter_intervals_update_state(struct scmi_iterator_state *st,
->  	st->num_returned = NUM_INTERVALS_RETURNED(flags);
->  	st->num_remaining = NUM_INTERVALS_REMAINING(flags);
->  
-> +	/*
-> +	 * The number of intervals is used to walk the reply, so it has
-> +	 * to be covered by the length of the reply itself.
-> +	 */
-> +	if (st->rx_len < sizeof(*r) ||
+Drop this sample, as it overlaps with existing selftests.
 
-This check is late here since you already accessed r->num_interval_flags in
-the NUM_INTERVALS_* calls, BUT it is also unneeded really after this recent
-commit (queud for v7.5 I think):
+Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
+---
+ samples/bpf/.gitignore     |   1 -
+ samples/bpf/Makefile       |   3 --
+ samples/bpf/lathist_kern.c |  99 ----------------------------------
+ samples/bpf/lathist_user.c | 130 ---------------------------------------------
+ 4 files changed, 233 deletions(-)
 
-	b1c9f9dc3527 firmware: arm: scmi: Harden iterators state parsing
+diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
+index 6bb9a3c31f1b..fd6ae73b19f6 100644
+--- a/samples/bpf/.gitignore
++++ b/samples/bpf/.gitignore
+@@ -3,7 +3,6 @@ cpustat
+ fds_example
+ hbm
+ ibumad
+-lathist
+ lwt_len_hist
+ map_perf_test
+ per_socket_stats_example
+diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
+index 540085e16cc9..58c4a413a89a 100644
+--- a/samples/bpf/Makefile
++++ b/samples/bpf/Makefile
+@@ -12,7 +12,6 @@ tprogs-y += fds_example
+ tprogs-y += sockex1
+ tprogs-y += sockex2
+ tprogs-y += sockex3
+-tprogs-y += lathist
+ tprogs-y += spintest
+ tprogs-y += map_perf_test
+ tprogs-y += xdp_router_ipv4
+@@ -44,7 +43,6 @@ fds_example-objs := fds_example.o
+ sockex1-objs := sockex1_user.o
+ sockex2-objs := sockex2_user.o
+ sockex3-objs := sockex3_user.o
+-lathist-objs := lathist_user.o
+ spintest-objs := spintest_user.o $(TRACE_HELPERS)
+ map_perf_test-objs := map_perf_test_user.o
+ tc_l2_redirect-objs := tc_l2_redirect_user.o
+@@ -69,7 +67,6 @@ always-y += sockex2_kern.o
+ always-y += sockex3_kern.o
+ always-y += tcbpf1_kern.o
+ always-y += tc_l2_redirect_kern.o
+-always-y += lathist_kern.o
+ always-y += spintest.bpf.o
+ always-y += map_perf_test.bpf.o
+ always-y += parse_varlen.o parse_simple.o parse_ldabs.o
+diff --git a/samples/bpf/lathist_kern.c b/samples/bpf/lathist_kern.c
+deleted file mode 100644
+index 4adfcbbe6ef4..000000000000
+--- a/samples/bpf/lathist_kern.c
++++ /dev/null
+@@ -1,99 +0,0 @@
+-/* Copyright (c) 2013-2015 PLUMgrid, http://plumgrid.com
+- * Copyright (c) 2015 BMW Car IT GmbH
+- *
+- * This program is free software; you can redistribute it and/or
+- * modify it under the terms of version 2 of the GNU General Public
+- * License as published by the Free Software Foundation.
+- */
+-#include <linux/version.h>
+-#include <linux/ptrace.h>
+-#include <uapi/linux/bpf.h>
+-#include <bpf/bpf_helpers.h>
+-
+-#define MAX_ENTRIES	20
+-#define MAX_CPU		4
+-
+-/* We need to stick to static allocated memory (an array instead of
+- * hash table) because managing dynamic memory from the
+- * trace_preempt_[on|off] tracepoints hooks is not supported.
+- */
+-
+-struct {
+-	__uint(type, BPF_MAP_TYPE_ARRAY);
+-	__type(key, int);
+-	__type(value, u64);
+-	__uint(max_entries, MAX_CPU);
+-} my_map SEC(".maps");
+-
+-SEC("kprobe/trace_preempt_off")
+-int bpf_prog1(struct pt_regs *ctx)
+-{
+-	int cpu = bpf_get_smp_processor_id();
+-	u64 *ts = bpf_map_lookup_elem(&my_map, &cpu);
+-
+-	if (ts)
+-		*ts = bpf_ktime_get_ns();
+-
+-	return 0;
+-}
+-
+-static unsigned int log2(unsigned int v)
+-{
+-	unsigned int r;
+-	unsigned int shift;
+-
+-	r = (v > 0xFFFF) << 4; v >>= r;
+-	shift = (v > 0xFF) << 3; v >>= shift; r |= shift;
+-	shift = (v > 0xF) << 2; v >>= shift; r |= shift;
+-	shift = (v > 0x3) << 1; v >>= shift; r |= shift;
+-	r |= (v >> 1);
+-
+-	return r;
+-}
+-
+-static unsigned int log2l(unsigned long v)
+-{
+-	unsigned int hi = v >> 32;
+-
+-	if (hi)
+-		return log2(hi) + 32;
+-	else
+-		return log2(v);
+-}
+-
+-struct {
+-	__uint(type, BPF_MAP_TYPE_ARRAY);
+-	__type(key, int);
+-	__type(value, long);
+-	__uint(max_entries, MAX_CPU * MAX_ENTRIES);
+-} my_lat SEC(".maps");
+-
+-SEC("kprobe/trace_preempt_on")
+-int bpf_prog2(struct pt_regs *ctx)
+-{
+-	u64 *ts, cur_ts, delta;
+-	int key, cpu;
+-	long *val;
+-
+-	cpu = bpf_get_smp_processor_id();
+-	ts = bpf_map_lookup_elem(&my_map, &cpu);
+-	if (!ts)
+-		return 0;
+-
+-	cur_ts = bpf_ktime_get_ns();
+-	delta = log2l(cur_ts - *ts);
+-
+-	if (delta > MAX_ENTRIES - 1)
+-		delta = MAX_ENTRIES - 1;
+-
+-	key = cpu * MAX_ENTRIES + delta;
+-	val = bpf_map_lookup_elem(&my_lat, &key);
+-	if (val)
+-		__sync_fetch_and_add((long *)val, 1);
+-
+-	return 0;
+-
+-}
+-
+-char _license[] SEC("license") = "GPL";
+-u32 _version SEC("version") = LINUX_VERSION_CODE;
+diff --git a/samples/bpf/lathist_user.c b/samples/bpf/lathist_user.c
+deleted file mode 100644
+index 7d8ff2418303..000000000000
+--- a/samples/bpf/lathist_user.c
++++ /dev/null
+@@ -1,130 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-only
+-/* Copyright (c) 2013-2015 PLUMgrid, http://plumgrid.com
+- * Copyright (c) 2015 BMW Car IT GmbH
+- */
+-#include <stdio.h>
+-#include <unistd.h>
+-#include <stdlib.h>
+-#include <signal.h>
+-#include <bpf/libbpf.h>
+-#include <bpf/bpf.h>
+-
+-#define MAX_ENTRIES	20
+-#define MAX_CPU		4
+-#define MAX_STARS	40
+-
+-struct cpu_hist {
+-	long data[MAX_ENTRIES];
+-	long max;
+-};
+-
+-static struct cpu_hist cpu_hist[MAX_CPU];
+-
+-static void stars(char *str, long val, long max, int width)
+-{
+-	int i;
+-
+-	for (i = 0; i < (width * val / max) - 1 && i < width - 1; i++)
+-		str[i] = '*';
+-	if (val > max)
+-		str[i - 1] = '+';
+-	str[i] = '\0';
+-}
+-
+-static void print_hist(void)
+-{
+-	char starstr[MAX_STARS];
+-	struct cpu_hist *hist;
+-	int i, j;
+-
+-	/* clear screen */
+-	printf("\033[2J");
+-
+-	for (j = 0; j < MAX_CPU; j++) {
+-		hist = &cpu_hist[j];
+-
+-		/* ignore CPUs without data (maybe offline?) */
+-		if (hist->max == 0)
+-			continue;
+-
+-		printf("CPU %d\n", j);
+-		printf("      latency        : count     distribution\n");
+-		for (i = 1; i <= MAX_ENTRIES; i++) {
+-			stars(starstr, hist->data[i - 1], hist->max, MAX_STARS);
+-			printf("%8ld -> %-8ld : %-8ld |%-*s|\n",
+-				(1l << i) >> 1, (1l << i) - 1,
+-				hist->data[i - 1], MAX_STARS, starstr);
+-		}
+-	}
+-}
+-
+-static void get_data(int fd)
+-{
+-	long key, value;
+-	int c, i;
+-
+-	for (i = 0; i < MAX_CPU; i++)
+-		cpu_hist[i].max = 0;
+-
+-	for (c = 0; c < MAX_CPU; c++) {
+-		for (i = 0; i < MAX_ENTRIES; i++) {
+-			key = c * MAX_ENTRIES + i;
+-			bpf_map_lookup_elem(fd, &key, &value);
+-
+-			cpu_hist[c].data[i] = value;
+-			if (value > cpu_hist[c].max)
+-				cpu_hist[c].max = value;
+-		}
+-	}
+-}
+-
+-int main(int argc, char **argv)
+-{
+-	struct bpf_link *links[2];
+-	struct bpf_program *prog;
+-	struct bpf_object *obj;
+-	char filename[256];
+-	int map_fd, i = 0;
+-
+-	snprintf(filename, sizeof(filename), "%s_kern.o", argv[0]);
+-	obj = bpf_object__open_file(filename, NULL);
+-	if (libbpf_get_error(obj)) {
+-		fprintf(stderr, "ERROR: opening BPF object file failed\n");
+-		return 0;
+-	}
+-
+-	/* load BPF program */
+-	if (bpf_object__load(obj)) {
+-		fprintf(stderr, "ERROR: loading BPF object file failed\n");
+-		goto cleanup;
+-	}
+-
+-	map_fd = bpf_object__find_map_fd_by_name(obj, "my_lat");
+-	if (map_fd < 0) {
+-		fprintf(stderr, "ERROR: finding a map in obj file failed\n");
+-		goto cleanup;
+-	}
+-
+-	bpf_object__for_each_program(prog, obj) {
+-		links[i] = bpf_program__attach(prog);
+-		if (libbpf_get_error(links[i])) {
+-			fprintf(stderr, "ERROR: bpf_program__attach failed\n");
+-			links[i] = NULL;
+-			goto cleanup;
+-		}
+-		i++;
+-	}
+-
+-	while (1) {
+-		get_data(map_fd);
+-		print_hist();
+-		sleep(5);
+-	}
+-
+-cleanup:
+-	for (i--; i >= 0; i--)
+-		bpf_link__destroy(links[i]);
+-
+-	bpf_object__close(obj);
+-	return 0;
+-}
 
-If you want you can re-post this as a fix for older kernels only BUT it
-this first check has to happen before the NUM_INTERVALS_RETURNED/REMAINING calls.
+-- 
+2.56.1
 
-> +	    st->num_returned >
-> +			(st->rx_len - sizeof(*r)) / sizeof(r->intervals[0])) {
-
-This second one is fine and needed but I'd express it in a more clear way as:
-
-	if (st->rx_len < (sizeof(*r) + sizeof(r->intervals[0]) * st->num_returned))
-                return -EINVAL;
-
-and this is needed for old AND current kernels. (but I would be tempted
-to move it into the core SCMI iterators too...)
-
-Thanks,
-Cristian
