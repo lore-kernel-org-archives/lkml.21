@@ -1,70 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.188
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510827;
-	b=xjU+qDRwBfwahkwLjwrMcYyOl1n7BNvRd/PJaJArJrnX4c/9LOyquGO1K431uaPdLlRp
-	 xaB/LvCudCro8IA4HzgCXLoyvtZAodMt5TGUqVfp6CQqmlJJNs4tQsABgZzSEv9YQ3omu
-	 m6VPJbEhQ9eRc7wKuIRxXZa4wGZ4HJR+Be94W8VydWM6GiXj84s+adAqmPJsueS0c/wOd
-	 rpALwGdcdT5NQgbcluwZ1Lcvfw+N3yZdXGRai85vtfV2DGuVWKPJGJemQF1mQJNL7IrzP
-	 bLwXVXpHxMbc/OYOUXZgISGQMT/lI+mTbZYK7xPIiH8D+lpWzMjAh1iW5JDtKCv2rvg==
+	t=1797510828;
+	b=RP9Hen0LPrXLaTb9t9n46jMXkM0sTSDcvE9NDffmNinW7IOiUF08umm8f+gW6KJTCJ9n
+	 WNnU/PJAGGK3JxPDsI+CTsxv9KbliGjs/1QfTuJz6MinJwJGkjcFRx/9WCZLDqZ4XekVa
+	 VRXrn/DcTChmvZxYTHkT+P3UM8inSuxKaryDVX3U6lrthejXCcKC1JDKYw8JFKNqJ+SRe
+	 MGoFGHnv/hMtcqAMlzPJJ9+rHa/nGBlNSdCbC+8lgJJWrD2rlzKP6r3y1cYhZ4KYOHmOL
+	 MIBnfuNqpF2qywWWvaCB99kQxoG5Cw4Xcq6NgSTAiU4ik534mlbaJGKLNP1TSjJ2EQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510827;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=O4y1Raq2ClXUwVbDKRwv1lwErwX0haNheg4zzohFkTA=;
-	b=LlhRAF3fhdeJhOygJ9P3WpbmsLGdF0D+04dweQquNLOS11DfJ/KP5kVYRQi0FVmzPvOU
-	 xue0bKp6sjtM5xqHKpElFkh99iM8CYzmPjlASiWHGjfaftYDdpor+yz0g20PmLHlW1XqH
-	 DJykniHT4V1VRy/uMe0iYIxp5K8+0OW5wZoSQSDn+LDv4IRos6C9VSN0oa8Od0SpWP6sD
-	 lpZaWIAcRDxxtGwiCN7LB/vBeE1wdoofBADBDYLerqJrZkPLK5yWi0UxZXN0rPSzPZlcX
-	 PBIfj+fK8SdVYnp6o9UPfnLVCcAQfYhe7OLzhyRJCmjnRQXaJjIAGiJ/0ngTpyJKSQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510828;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=3fSLBRMTgKPlTGVXYB3+sx78hRYHRN9bdMBhtDaYLCs=;
+	b=lVIpLij54iA07YZRJ/Cme2V5TbQppLJwOu+uUsgT7XuMmlDWdB2f/LSJWwEL1cCw9ySh
+	 vK2JkGzgjy4vyRGZEHHGrWfnp/hMO6TX5O0ksljEq0BXcGC0NIeEC8nmv8fAAtFdt2TBl
+	 JxKcCLOagUgw45oJeVtN3vAXIKPa7LjGac6KAbYifmAeDa/M2hNHZb0frw2lC8juQXxSW
+	 fvW8r4iVJ/a+1iJ5ZpuBGdB2upPsC/1pN91xJ3sep2UASx7chLT3t33VsOkavN9IdlKf8
+	 SJYe23UpzLvKB/Vlb+PWNaaIcteNq0emAqwF/4wHr+RiBvuzodgjzjfh4ICgaAjxnHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=daika.dev;
-	spf=pass smtp.mailfrom=daika.dev;
-	dkim=pass header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=mHew6QEi;
-	arc=none smtp.remote-ip=95.215.58.188
-Received: from mta1.migadu.com (out-188.mta1.migadu.com [95.215.58.188])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1DD5606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:33:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1DD5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=daika.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=daika.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=mHew6QEi
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vCN2W35p4wmO+ul7P6QXsq8u0PXsnX4YsOzc1PSAWug=;
- c=simple/simple; d=daika.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797510824; v=1; x=1798115624;
- b=mHew6QEidLMTFm/LpCHkYFt3cLAwoGvliFdtBtmgnkbmyzxFXfaYpeFH/yVMd+9bp3E6iXrn
- uyTnlbxRcoIMrFyf3+vQP4Z9RpVH73FOAhzLj9TntSAIG7UMYFw2aJGLB29fWEg35UyblwkFKM4
- STjyhzGXCvvkbS3Vt+W/W06UlKRv8CmaMg8MsQLMgU6nnYovpn4Z24eifFLJqgCCb7y2E9ujRWG
- z3rwumV4scxWQcV6zWv50gE6ngEMP/E4pkkcgWvZ2/2SEUxDlvyY7KFTFjSZfefyyJOAsamkp34
- ICCpQr5LIEdotTMBpfMBwKlx/80lw0TIKUUxAwpMKK1lw==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id c1ba010690d5fad4;
-	Thu, 17 Dec 2026 12:33:43 +0000
-X-Mizu-Trace-ID: c1ba010690d5fad4
-X-Migadu-Flow: FLOW_OUT
-From: David Lishchyshen <david@daika.dev>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Cc: David Lishchyshen <david@daika.dev>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: [PATCH 0/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K (soul)
-Date: Thu, 17 Dec 2026 14:33:12 +0200
-Message-ID: <20261217123324.454337-1-david@daika.dev>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D48E606A333
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:33:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D48E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57f046962e9so397508b6e.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:33:48 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797510827; x=1798115627;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3fSLBRMTgKPlTGVXYB3+sx78hRYHRN9bdMBhtDaYLCs=;
+        b=A65izHG46SbJM4RvTrmGhYPYcGjyNtTMYD9q5Dae0k4ziXaCKZ8oRD0V55S+MK96Ci
+         ugN+iGgJXd8N/UiqA7RrJHpWGv8B7glYG0z+PsJ4ZTkXNbWbeVMRybVPnrS+gnb5XK5m
+         WtbEKwrWaR4BeaE2M7kmTebd9qWDt0LkXog5DkywSkz4IuZ3FKzMue9hfBmoWXgFoqJR
+         Doq9KW3knDlnBcYC/yb5ryAJoyIxe8/YLpmPFPPeyVZyO0PDQVpIhDTGY7I/BqbcSqf9
+         rH9o2hu5MDSRIt28n/oHRGklyKKQOCZlIo4lfHRNZ6EYCH6A5lk1Rl+bdyYdwOSv/en0
+         7eOQ==
+X-Forwarded-Encrypted: i=1; AL+hErFblUMbz4NsFXUmK3RNV5F2PUOZMN1L4F2U1CABCM4PAYJfF8JsbIJ3Hruky3gCFodkwr1zUxBbj37L6II=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdlMRO5frz9c8Kcyr6xHpP53fFYY3HFu1aNVEjGoXp5Las42WS
+	Z/YWCPk2dI7bHRffgybuiy4iA4VjkwsIT/vJ+5BMsAxK5ttVs+QY/m67zKrWy18RuPzi5Ysjyej
+	8LeVqv4z7p/p3isdne1S9a1cHbPPjsFAEx8K7+fOzEP3G5JGlWx+fSGw71cc=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,51 +58,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:13d3:b0:4e5:2f2e:45b4 with SMTP id
+ 5614622812f47-582729786fbmr1093795b6e.21.1797510827292; Thu, 17 Dec 2026
+ 04:33:47 -0800 (PST)
+Date: Thu, 17 Dec 2026 04:33:47 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b23d6ab.85da8077.280ac3.0007.GAE@google.com>
+Subject: [syzbot] Monthly dri report (Dec 2026)
+From: syzbot <syzbot+list11b04fbb4fc2bc264697@syzkaller.appspotmail.com>
+To: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-This series adds initial Device Tree binding and board support for the
-Xiaomi TV Stick 4K (codename "soul", model MDZ-27-AA), based on the
-Amlogic Meson S4 S905Y4 SoC.
+Hello dri maintainers/developers,
 
-Device specifications:
-- Amlogic S905Y4 (Meson S4) quad-core Cortex-A35 SoC
-- 2 GiB LPDDR4 RAM
-- 8 GiB eMMC storage
-- Onboard MediaTek MT7663U USB2 Wi-Fi 5 / Bluetooth 5.0 combo chip
-- White PWM status LED (PWM_G)
-- Micro-USB power/OTG port and HDMI output
+This is a 31-day syzbot report for the dri subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/dri
 
-Notes on testing and limitations:
-- Bindings and the compiled DTB were validated cleanly with
-  dt_binding_check, dt-validate (full kernel schema), and checkpatch.pl
-  --strict.
-- Hardware configuration (eMMC, memory layout, PWM regulators/LED, and
-  GPIOD_6 / GPIOD_10 Wi-Fi/BT power and reset lines) was derived from the
-  vendor DTB and verified on real Xiaomi TV Stick 4K hardware running a
-  downstream 6.18 Amlogic kernel that carries out-of-tree S4 USB nodes.
-- Because S4 USB/xHCI nodes are not yet present in upstream
-  meson-s4.dtsi, this mainline DTB has not been boot-tested end-to-end on
-  mainline yet (the stick boots external Linux installations over USB
-  OTG). For reference, once upstream S4 USB support lands, the Corigine
-  xHCI controller node will also need "usb2-lpm-disable" to prevent
-  MT7663U bulk endpoint timeouts during firmware download.
+During the period, 0 new issues were detected and 0 were fixed.
+In total, 9 issues are still open and 46 have already been fixed.
+There are also 8 low-priority issues.
 
-Tooling disclosure (per Documentation/process/generated-content.rst):
-An AI coding assistant was used during vendor DTB analysis, hardware
-bring-up debugging (including USB LPM diagnosis via usbmon), and drafting
-the initial DTS and commit text. All changes were reviewed and verified
-by the submitter.
+Some of the still happening issues:
 
-David Lishchyshen (2):
-  dt-bindings: arm: amlogic: add Xiaomi TV Stick 4K
-  arm64: dts: amlogic: add Xiaomi TV Stick 4K
+Ref Crashes Repro Title
+<1> 8428    Yes   WARNING in drm_mm_takedown
+                  https://syzkaller.appspot.com/bug?extid=d93b9064fe5f74af3aa3
+<2> 169     Yes   KASAN: slab-use-after-free Read in drm_atomic_helper_wait_for_vblanks (2)
+                  https://syzkaller.appspot.com/bug?extid=0f999d26a4fd79c3a23b
+<3> 98      Yes   general protection fault in drm_object_attach_property
+                  https://syzkaller.appspot.com/bug?extid=1944765c3659f63d3777
+<4> 3       No    KASAN: slab-use-after-free Read in drm_sysfs_hotplug_event (2)
+                  https://syzkaller.appspot.com/bug?extid=f5ecf25277b844fd38f2
+<5> 3       Yes   kernel BUG in sync_timeline_signal
+                  https://syzkaller.appspot.com/bug?extid=cba1a1f459230395a076
 
- .../devicetree/bindings/arm/amlogic.yaml      |   1 +
- arch/arm64/boot/dts/amlogic/Makefile          |   1 +
- .../amlogic/meson-s4-s905y4-xiaomi-soul.dts   | 192 ++++++++++++++++++
- 3 files changed, 194 insertions(+)
- create mode 100644 arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
--- 
-2.56.1
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
 
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
+
+You may send multiple commands in a single email message.
