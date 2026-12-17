@@ -1,70 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535728;
-	b=IYsdsIe/YjpdBRm6U6smxyJHwS/j6pfvi5c/lUAgoJOtjRaUcux4Se2yGvxeBXJKDNpZ
-	 aZF+oX8bM94QuTdkfTO3SkBaot2z0WUtDGh4oDxLB7C8yc9K5NcH2KtjLwZ2E38+sXi03
-	 /nkdXLe2F5SJuSngrhFh3+Z1J4BCM7+Rb27/wDLnYtHp88B3+25VTsVbqSenzBlKSDtR6
-	 OAVf+IOo6ohM0sMr5lpOq1E8OQfNR9wYVNSdT4C198U6DgxUrVASsamylB4XGStMgVYxD
-	 ilY3DnIm43ben1XMzlfzQrfdYUtLOMvvC5MjfbfPnu+mxnzHkaS1h16s4eLEOvsJzWA==
+	t=1797535758;
+	b=iXnazYP3NAOOMctE5JLw1WZ70bWAyMDPpPj4MkduuLQEn4cvu/IdCZGPMBywAiEo3sH3
+	 zDWFD+RRpvdkPA9Nm43XOEHR90eSI374a6B5USm8orrCgT0hmeXDn2wygEYZG+GMjso6u
+	 iN4inFJR+Jgq3QolxvxuL1uR5X0ClzS79A5mzNyVvzpS/B45rTJkiRo6anrS834QRZyrO
+	 txHi85BdFiozpQSpyrcPDza+bic45kItOPhvjHe5ypDQ80s/2CebfqTeJjfe/Bz1Z3qvt
+	 5JybJfpliVZ1iO4mxXInJggXfUtfVcnG5Cb8VHxGqPAkiuWnhULsdZif3cIKIByrTKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535728;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=gFtWxNRS7o67b2W76qr+29HoqVYtWAy+LKBzKSVu8aI=;
-	b=41wdhcT6g1ZacsqM7mPouzXgNbQlnieGqbkiS826qtlV3vNavITdkAWRLXKCzS4rpuFX
-	 KseQ3Wi19Z7tXHdjD1CK4eAv2cP7txQK+MSZ3AzkP9sDzHcDzpFmuPxUMpcX/9MiYow9c
-	 CigmnQQKi2A/VK+x61mIvlDSG8T0cMNgtQUSiRQbPAbuZuhkPtNBcCK6DTain8ESZaBao
-	 F2bz/MHAwByaGGDx0phWoLmUJwOF3m5FB4g+hK3H61muNV347zSF69pdp7JQP8w24ipJb
-	 /KAkFn2Vmt5voQFSL5IPWDh+Uwib1iUefFacvEV4tQBWQqosncT0XffAtob/PSo7d8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535758;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=j1Jt/xrZrSYtPW6mHDupgXNHQXpI/FuIbwu+voxdHzM=;
+	b=2DJUjaPxX9cY6UZkTwkNWV5yLbd+CxNphOUbeTqQp1hDsnENPRxqP8q0lX8a8+Fm98nU
+	 pEGJW7swNMhzXkxqXyV2np/ZGaRismjFz3aSsez+ZJb/a7mXkA6Hn6RYDqvJMAvrF3pwy
+	 iWY0nhi6tt3Dd1g2BD+AA2bZpxKDeGzlWgv04TFIheycDqDKXAI97qUja9Fl3jNZmTLKr
+	 f83oZCrJpm7Qiz4Fg7Xf9uRn17OdMRaZSIqlJffvLhkmHovW2bo4hR+S2QRtNhKhj24N1
+	 +dApcAiLZ4ytuZKaYVVmr+iL16dwPr28KdqnODL73N/RaA/KEbnw20kc8AFmD2bZkeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=k6A13VNh;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiiHgPZX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14484606A6A2;
-	Thu, 17 Dec 2026 19:28:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14484606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB4A1606A69C;
+	Thu, 17 Dec 2026 19:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=k6A13VNh
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 2B0604065D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1797535727; bh=gFtWxNRS7o67b2W76qr+29HoqVYtWAy+LKBzKSVu8aI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=k6A13VNhseNxuniugou3CuI2lORIRuc8hkc1svRPFy3Cgc1uxVno8a4YFmrjt3Bw5
-	 1r5ftQ+7PhvwaMJHai2ethoK+jAw1o8u2hsR54MmBVeckO7Uv/UgFOai+/FTUVnAic
-	 Vhzb3M3eVjsSozClF3SRl2ECm8Yz0h2xCs9e2gh8K/7UwZg1UcIydFDy7XIpLI2jTo
-	 QERDqsQS34PkhEqgJMup72H7lbhrjn7xzkZIP2O6uB+0XyCO5pUs7fiMfJg9Jtj2Gz
-	 pRUqYSXicJnYMNHVijXSZYgMQ+M7WC5RDlwGSEJIzOCIZwSr5PYQGmH7sAT7O1rAxo
-	 /5mG3XrnKUW4g==
-Received: from localhost (unknown [67.162.132.96])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 2B0604065D;
-	Thu, 17 Dec 2026 19:28:47 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Kees Cook <kees@kernel.org>
-Cc: Daniel Pereira <danielmaraboo@gmail.com>, Carlos Bilbao
- <carlos.bilbao@kernel.org>, Alex Shi <alexs@kernel.org>, Yanteng Si
- <si.yanteng@linux.dev>, Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan
- <wy@wyuan.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Nick
- Desaulniers <ndesaulniers@google.com>, linux-hardening@vger.kernel.org,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Dongliang Mu <dzm91@hust.edu.cn>,
- workflows@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Documentation: embargoed-hardware-issues.rst: Remove
- myself
-In-Reply-To: <20261217071707.2135364-1-kees@kernel.org>
-References: <20261217071707.2135364-1-kees@kernel.org>
-Date: Thu, 17 Dec 2026 12:28:46 -0700
-Message-ID: <8733rvpuz5.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiiHgPZX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F1BF1F000D9;
+	Thu, 17 Dec 2026 19:29:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797535758;
+	bh=j1Jt/xrZrSYtPW6mHDupgXNHQXpI/FuIbwu+voxdHzM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QiiHgPZXuCdh1VvZymBg+aHKsufkxves6jfQ6CswHm+X5wGG6Qkp9Wg7vEgKYYUIA
+	 xHrq70THmw5vXv6m0ymUl4fTprY+Rhj5qFD/6JUQag+S/mvHMKEuRwrCbFSNTnkjDk
+	 74BifL9xFggTEOHXj1nUFdUlsy3kPrUT4WTfRN7cpRpJzx7uBEw0on3s6TcnA9tIZn
+	 qPfIONNiUFTgOn/YEzC+vdYmXGOQf8WFts9zLYIwHztSGD8wsDVFic1FERguSCgiIg
+	 YeekhOlhtnpw2MdItUSWqL7S62SD23jLshNonqCerSwsvo8qIOz7bAkivVEQjSiECz
+	 gFkMTWL95rJyA==
+Date: Thu, 17 Dec 2026 19:29:13 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Weihong Guan <weihong.guan@gmail.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
+	Zhang Yinkui <yinkui.zhang@nanocode.cn>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: vendor-prefixes: Add YourLand
+Message-ID: <20261217-moisten-provable-1ba66fd90543@spud>
+References: <20261216135757.2179563-1-weihong.guan@gmail.com>
+ <20261216135757.2179563-2-weihong.guan@gmail.com>
+ <20261216-scotch-richness-b5003fe6564e@spud>
+ <20261217020610.2225085-1-weihong.guan@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,23 +68,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="C2LdtsnqN2NNNVL5"
+Content-Disposition: inline
+In-Reply-To: <20261217020610.2225085-1-weihong.guan@gmail.com>
 
-Kees Cook <kees@kernel.org> writes:
+--C2LdtsnqN2NNNVL5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> Remove myself as Google's ambassador for embargoed hardware issues, also
-> from the translations. Leave Google's entry empty until somebody else is
-> named, as was just done for Oracle.
->
-> Signed-off-by: Kees Cook <kees@kernel.org>
-> ---
->  Documentation/process/embargoed-hardware-issues.rst             | 2 +-
->  .../translations/pt_BR/process/embargoed-hardware-issues.rst    | 2 +-
->  .../translations/sp_SP/process/embargoed-hardware-issues.rst    | 2 +-
->  .../translations/zh_CN/process/embargoed-hardware-issues.rst    | 2 +-
->  .../translations/zh_TW/process/embargoed-hardware-issues.rst    | 2 +-
->  5 files changed, 5 insertions(+), 5 deletions(-)
+On Thu, Dec 17, 2026 at 02:06:06AM +0000, Weihong Guan wrote:
+> On Wed, Dec 16, 2026 at 06:44:43PM +0000, Conor Dooley wrote:
+> > Compatibles should be for the company, not the brand.
+> > Company appears to be called "Gedu Information Technology (Shanghai)"
+> > not GEDU Tech.
+> > We typically use the website url for compatibles in these kinds of
+> > situations, so this would become "nanoland,.*"
+>=20
+> Thanks, that makes sense. The website is nanocode.cn, so I take it you
+> mean "nanocode,.*"? Then v2 would have:
 
-Applied, thanks.
+Yup, I meant nanocode of course.. Sorry.
 
-jon
+>=20
+>   "^nanocode,.*":
+>     description: <registered English name> (YourLand)
+>=20
+> with the company's exact registered name, which I'm checking with them.
+> 2/4 and 4/4 change accordingly: "nanocode,codebook" as the board
+> compatible and rk3588-nanocode-codebook.dts; the model string stays
+> "YourLand CodeBook", as that is the product's name.
+>=20
+> I'll wait for the rest of the review before sending v2.
+>=20
+> Thanks,
+> Weihong
+
+--C2LdtsnqN2NNNVL5
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayQ4BgAKCRB4tDGHoIJi
+0mp4AQDT7aXGYIca54v+VqbBxKNyh81HQte0RHRUnrdklYLHygEAlcjE0knY/U9m
+BRUEpLOGbEm6VpDUSpxOxhd7PoN0hAU=
+=Opyy
+-----END PGP SIGNATURE-----
+
+--C2LdtsnqN2NNNVL5--
