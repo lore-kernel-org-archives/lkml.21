@@ -1,81 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500974;
-	b=o2vi1Xz8oi4TR1hI51ePjRz/giU3A9dFL6tuxmqzvdoMHzeANKzuz7JsqoUgyryam89B
-	 /1V4tNdF+F6G1dHiZcd2719Jq/VtCA4yEylJZEhU7R9+ZMsa4qgJ4E4K7IQw8lXjNAYDP
-	 lLGtF9Ob88nGFnGg6Db/i9hbaXjHYOdo8m1t/ohh7NoOyt6y2FLWyyIvqSkMon/FNrb0s
-	 ub43VgB59WGmzm3VgocItx9QwUJjdiWAuBkJ14jVxe4ozmLSZKNYWjBVFzcigntjENOKX
-	 hisZeRMWFY5ZKAKVTm21Y0YBQBZprEbqQ1LJ/9opUPbquoo4qrG355E3D+3cddDNLKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500974;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=REDwFwi5EsDD30fkY1I9u4anQKraB+dNt5W7QGT5wJo=;
-	b=al9MbK5/BlHqR7U/P4cx/Z0BV+cWA5BMB3MAYzyzmvZVI6hpQVwe0EQj5j0VUkwF0/7U
-	 L1Hj5++4N1H8WsuWuKbRZqpfgMZT62GuDRJVc7vElXJvnei13/HyNsrzwmAGLDM5nnbD4
-	 SZrW2NaCrCOxAc/Oqdy5EeMZthB88SD0Z01kzqt89X8lZemQuGKJyGuKsk+UTMfgg7R+I
-	 QP+IE1axGsXDSH3d5QnHZDxqHkqZOhd8j5/IYmQGkkpw9Z45HKTVSmlO45L/zb9QMvfuZ
-	 h7YtqMW4eePHy/DlJFlMkMlZnFLva96PCM4yXHgaklVsHyVeI4DY5ZLUNCY69xhomLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=NNCjmL4j;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797500981;
+	b=VzLoL4jQmKjzd+JSzOr3H0yJr0+RWQR4gRNwr5rErG4ehcv4yFBLfdyDbcmQgLXQvmWK
+	 YkifMcfgbMYoOGb6koe+jhp3aHOTX0plbENis5OtyEdEhV/vegWKP3/z85poSFpPznWub
+	 2mpk2pTPlM7MpVf9f8hvFdhmgAgM77E+RNyL2lCawHLfm7SaAFUIUjzQSaGCvTqCAVI0f
+	 4zF7zVIdhdFLBZ5oavNxXCFjBKUwhIfE42JeL5v8XKiESbt5rMx4KgkuzWNhP9mZTIHSd
+	 Xi+ZQa+28+49dZASTxMAUP0B47cYy2AeRU1K9bMVP/PhLq1VhlGkmJglm3ttPN62+hA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500981;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RSRjF0kNIMyVhE3OZIdYZhnXWtzB6nq+UFTyv/FHeO8=;
+	b=5cU3qm92nhSIxU3/dIwIAdB1HUSSttsBjZzE3YTpFPPSvXoojEDjiWLCyOGG8YYXRlJE
+	 WlwzxzZBxzuvb0YwNYHs7SDh9Z2yDsHAflhgWZzVs6y2qrKk+HQB9gJlZzhCRIB3ZF4Rq
+	 we/lydMwsXdsBNzoZb50DuzAD2wX2coNDODJ65thg6EgYMBTNozeJxjiTKiEpTSIEGAzH
+	 Ry5feq/9ytgKWoqJJPfdbsQILw1unOWG6sjYSUxw3nT/w7Vyj5HPkwZnvZVj2vau8mQXG
+	 YYJTxcHHXY4lvZm5yqEZS5a76OvBxzagX9HQR5/u73vNi2pV+Tg6es8agV3n3hVn92Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JHo+TunJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.51
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013051.outbound.protection.outlook.com [40.93.196.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62AC606A334;
-	Thu, 17 Dec 2026 09:49:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E62AC606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FD7606A687;
+	Thu, 17 Dec 2026 09:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82FD7606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=NNCjmL4j
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797500971;
-	bh=LMjqxCKwr0Vg3gCPsGwlvvmrMUDPyeEYs2Vk9cZVzPs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=NNCjmL4jW0UgadoRizw9ZYU1tJm140dYWCzBzHitK85RDnLni442k5wa/bZy1lw4v
-	 YEQEO3T5e6aGy/elCti1da5AukLUQ0YS2tTw3Zf5r1ROtOMlwUY3lruJl1u27IaWtt
-	 esfZoHTG56xiPU4x2TpejkHPTNv5Pvs3xOkisiGvOuTbBsendKE0ZUcfxWKQkKhaBe
-	 DzMI+HC4HGUrvSitsfPWSerjYGJHmhgeXwhV0lmGAkRp+1WTVDo08ku+lhwz0iOKpW
-	 RKnHwKqFlnUAzlCOFOr4bUtJB95HM+VkelF0KUOPhfwokMWUH2Njy+CJ+QNwvOgz5W
-	 vZn9758hUXL4A==
-Received: from vignesh-thinkpad.. (unknown [100.64.0.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: vignesh)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id ADB1A17E03CA;
-	Thu, 17 Dec 2026 10:49:27 +0100 (CET)
-From: Vignesh Raman <vignesh.raman@collabora.com>
-To: dri-devel@lists.freedesktop.org
-Cc: daniels@collabora.com,
-	valentine.burley@collabora.com,
-	helen.fornazier@gmail.com,
-	airlied@gmail.com,
-	simona.vetter@ffwll.ch,
-	dmitry.baryshkov@oss.qualcomm.com,
-	lumag@kernel.org,
-	robdclark@gmail.com,
-	robin.clark@oss.qualcomm.com,
-	linux-mediatek@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	amd-gfx@lists.freedesktop.org,
-	linux-arm-msm@vger.kernel.org,
-	freedreno@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 1/2] drm/ci: Remove rk3399 jobs
-Date: Thu, 17 Dec 2026 15:19:10 +0530
-Message-ID: <20261217094916.3260449-2-vignesh.raman@collabora.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217094916.3260449-1-vignesh.raman@collabora.com>
-References: <20261217094916.3260449-1-vignesh.raman@collabora.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JHo+TunJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=C+T8vUuOCakjV2IK6ysRR+yiWyQ5Pi8GlJM16VeDOXFRxi14oe+ZCj9Fmp10XQxo8/et8rle6Vo3EKwkaXWie+u+SpZcTogS9sn3qAcm1gfaZx8gMATESC1kwXtuzluwHpgNHn4rQKuaNgiLEiaHX23oW3xZFVHSM7Wha7+QySP5zQSeF+FHU5bzLY0HSo5ZELXdUPLb8JnoN7Gn3AKjJonYNqGFmucuKw7MDLVbBo/lQoerxu3DD/xDBOpNVZQA27Z1WuA3ELuG5VBs/0f50jK1sBXK40oNcU0X4mOHUOkOhVThKh703vYfPMPi1hTUZI9aAaucGNOEAjFWOL7MXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RSRjF0kNIMyVhE3OZIdYZhnXWtzB6nq+UFTyv/FHeO8=;
+ b=HKqRtrnwYd/KTZ9ULjBZXEPRo9erqZj5bOMPSAVqXjDF7/78gQW6+Jd7vaoS+sZ1GuaXjMK8Vde+3875BaGEnWeTSQmzRdGOKgUEMBG4lyFog988Yi3Q5F2ucD8SUMIAflQu6BD0dT8ADbS0CsaHTGZVrd2PaYQ9WCbV6LY2mwTHUz6TfAFLmCpuzt29jxLLN3jBQ5BVGZIDzH62wOnNTukfYSE6ef3x5wV1CkthcpZHrPBnDRL3kiSREpsNOf6hCbD+naJkTAWsi1g7DDN+nNAzfPfQI9JZWuPLKLLqpghDfBh3LrFiOil+KMESVIqjbTaXeo/g3NSTo/YJpF4Pwg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RSRjF0kNIMyVhE3OZIdYZhnXWtzB6nq+UFTyv/FHeO8=;
+ b=JHo+TunJDlYghfDEVdJ3xOYTTHUsCK2OttAHFMFyEL/pgNvGcbVbWJhEFUMM+qpLo8yINRL9sWxJBmPRHOSmPFU6OdbZx7dFZfr/el6qe41JR09euUfPT++L2fb6wUcPLMpTVVJf2vQw5BSQeilzD6umiLHLTVpiDKJaPv/Nw0I=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by PH7PR12MB5735.namprd12.prod.outlook.com (2603:10b6:510:1e2::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 09:49:36 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
+ 09:49:36 +0000
+Message-ID: <3b2d50c7-d1c9-4364-931d-bfc8fee082ca@amd.com>
+Date: Thu, 17 Dec 2026 10:49:31 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] dma-buf/udmabuf: serialize sg_table init and map
+ bidirectionally
+To: luob87709@gmail.com, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>,
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261217033751.512-1-luob87709@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261217033751.512-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: LV3P220CA0040.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:408:2c7::7) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,438 +100,235 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH7PR12MB5735:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5d6b19d8-6a94-4d01-c30c-08df5c230f98
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|23010399003|366016|376014|5023799004|56012099006|6133799003|11063799006|22082099003|18002099003|261022075727099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261102130727099003|261021121427099003|261009223027099003|261102123227099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	f5k1/mAbxHi+nr+u3DmSCgrOM4t5a3wvBRqb4TsEwLXOsoqT48UwpeLeAUk6VukdvA3fbeYz019Z9Z7mwG9R1XZuapjfczAdZJwqlM571kQ6xk2FvPyRwOL3QGN1xNShiIXWRisL+a7Gg6iPWqpwdGqGRWAQ8Lgbrd5nNxACjb1XqQsjfSTzkYURTp9hbwfbBLmv3gqThbDlXk9+5h/hwY30sEK7d8ewhKFBLhyaNH8ZApzUISHDplcmSUBv1Tk1uWQuvEyHze2XlTWTbk7Nc+nwewUF/zAl1gwQx/NVQq/QURzcfvepUCz1F1+13sETcqABbihGrv//S2t6KoIfge7OeCYrVYqwr+h4JA96r1bYI82tdI0cW2+98M186r+oonALClsoJszhb1DQEr2kAy4yNmnVCbBgUuuQq2c0OxJ+zPNDVBBjZ2oJgXL8X5b+btLl+ex5ymp8vaLBVfVDsrP/2R4joDsX/6R9qlM8xVzH5f27/MWYKd91gvsE+F6I4hPk649jvO81C1dwDMNYCVdf8uXP7KUpTVqT8Ob8tI0j+yhuujwufBt30OY0bZEkcm3bytk6ZkWK+MsOWfdZdRMESvGpfAkVVadpAvqnuhEU6H6VhQkAa1d6zx6pHqB+oxERNTPAYLamz9rOBLlaV+XiEWPTjuLC62gtPTWiKss=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(23010399003)(366016)(376014)(5023799004)(56012099006)(6133799003)(11063799006)(22082099003)(18002099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102130727099003)(261021121427099003)(261009223027099003)(261102123227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?d1gyL1RTYlJja2h6YzJ3WEF1SVV3dVY5RkxLeVhNZkRrd1REZCs2dGtHNEFS?=
+ =?utf-8?B?VVNhTG9FYVdlK3JHNmhqWTFhaDMvak45Vy9ZTGZXdFBCUnU5eStnWVpaM3Jy?=
+ =?utf-8?B?TUtVc2ZWaHlRMFBjTFZDbld6MllLeHVkQmRZaHFWa29KVHdYZVRYTlQ3eTg1?=
+ =?utf-8?B?QlVhQk1wRERiMnhOZVBKOGQ2bUd3Y29JUG1EcHdWSUdoOUxrVEt6cXZlZ1dp?=
+ =?utf-8?B?TDRPb29qVUVqdmt4K0d0NEU1VExaMDFBaWtnNmJtYkFwZnU2eThlekdnVUNs?=
+ =?utf-8?B?MENuWWM3b2xMc0dmWldFYkJ2dzcvaFF2UlpjRmlkRlNjRk9iK1U2Q3BoaWNw?=
+ =?utf-8?B?dTRVOGlBVGVtMS9BdGsyNTVBMXZTelBhOThSaStqU3ZyQis1WW1jaUNjRFlY?=
+ =?utf-8?B?Q1NWK243Z0Jub0o1bExrTjQ3bXR1L3ZzWSt0OGFjZFBvblA2dFV5bHpvVXRm?=
+ =?utf-8?B?WXU3dzlTR2pWZkhHdUZiS0J4SjRLZEQvN2pydmdQQlhGb3dzOHc3cEF0YWJJ?=
+ =?utf-8?B?YTg2UERPL3VLaHhiNmlQL1NhNHpWYkZKVTYwallObWVFQzlmWWE5K05DbW1S?=
+ =?utf-8?B?LzgrS3BYU1p3Y0F3SWdTZElqSHRqL0RoRElFQlBEbmxiSTZHNkgwTFFWMmNC?=
+ =?utf-8?B?dXhFU3VkU0NrTEkzcm0zUHAzakwwdU1aM1FFWHJPVExmSXkyNFE1eERTVE95?=
+ =?utf-8?B?QXgwVjMwYUZxMmdJR1RBWWdLZFlDa2FHZGV3Z0hDZXQ1Z1AzdjI5SUVoTUNB?=
+ =?utf-8?B?ZzJGNncxQ3ZQYk9GRVE1bnFOS3lRblJpNlg5THh1bGNCdWkrcWJBWDd3Qld0?=
+ =?utf-8?B?LzdIWU1ic2hEMnROVkduVTN0eFgyeW4yMnZBZmRCRHkrREFVQ1orTlJQTUUx?=
+ =?utf-8?B?SDZxTTJnNHZ3eElEYXo5MDZDK1ZmM3hEcWV4ZU1kV0dFL2pnK1hMNld6dTU0?=
+ =?utf-8?B?ZU9WdUNTZXZXUS9LRFVXUTQ0VWxWbHh4cy9ERU5TT1BLK1pqWk40NExDQUls?=
+ =?utf-8?B?K0MrY2dsTEwvU1dPRXhHWFBkK0hCS3hwRWY5ZHhGdGc0UDgrMHR1M1ErNmsv?=
+ =?utf-8?B?emJJU0pMNkJhWTdwV1dJVEh2RmpZb2ZObG1FcFhMRGFpS28xaHk2eDB0STd5?=
+ =?utf-8?B?ejF2YTV0Wko2K0Z6dnZRK3R0MHg3cGxiK1BZd2tDVEJ4U3lmV2RIcEh4MWdo?=
+ =?utf-8?B?VExWbjJ5NkNmWVcyMTBzWXppTld5bm16cWxvb0J6NVhhV0hZejRjb1djc0F2?=
+ =?utf-8?B?LytvT0RFc1ppa3cwZERPVlFvdFg2bU1KVm5vZ0gva1dGOVp3TTVvdHpwZ3RT?=
+ =?utf-8?B?UFI1TXdUSmRCZHo1U0F5VVlSWkJQTXNVT3NyNHlzczExWlV4NDFjMUpxT2k5?=
+ =?utf-8?B?RWJtUlBLL2ZQd0hhVGtYelIyTGk1a0ZPQXFtWHdtbFR4RjcweDVFQm9UYnhl?=
+ =?utf-8?B?cktHZTRrd3RtVk1wbFZsQlFLb2xydlAvblpyaFAvV0hRWGFsaHZ4Q0N4Skpn?=
+ =?utf-8?B?NDBoWXAzYUV0OThkSGdUQ3pTUUlrSGorQ1dWanN5a01namc3dHlHWEdIS1B3?=
+ =?utf-8?B?QXgyQ2gyMkx5MGdkK29iTFRJVlhNWWZ2U1pBQ1E4K05MWXRGSlBUNEtFSDBC?=
+ =?utf-8?B?azJKL0l4YUxqV3REUmVNd25vc2VZQ1BYc1V3cWpoY0htc2RjVmhFSkZhV2k0?=
+ =?utf-8?B?RVQ3b1BHN0hkU09qeFRMODNyVnd1cXo2cktaTnQ2MjQzaVRWTWhQaHB5bEY4?=
+ =?utf-8?B?S251eUtIcThYdFI2azZvUVh6dzhoOUl2a3h5dGlMTy9iZzVIRGFNc1ltNW0v?=
+ =?utf-8?B?OUphMTllNWtpLzdUYXBkUmFtWFBaajNJd3RDRnBsSE1GK0tid3lZUmVwQkVP?=
+ =?utf-8?B?ZlE0VWdkemJ4RTd6VExCTDZIa1VhTGE3eEFISTNCalRHRHYwQVJDQ0dCUnZ3?=
+ =?utf-8?B?SUdLbzV3bEgzQ3BtM3dLUGhPMWZSa05HaWtUOHpHT1JPMU1PTnUwRFRXa3Z6?=
+ =?utf-8?B?QUkrZjJYb3A2TEk4bjdRN2c5Q2tOS3g0bmJ0Ym1LQUE4T2IweVovTzJBM215?=
+ =?utf-8?B?VXQzKzBUaXNuU1Y4OFBmNHRBSDdOUTdEWkN6TUNzZzg1NTI1c1FjR3JhMFps?=
+ =?utf-8?B?ZkcvZS93bk9OTHBPd1RVcW1NVVBBZWM4MmFsUUtGeiswTlAyaEtXOG5RUnRa?=
+ =?utf-8?B?MDZMcFBuVXdBdk5KZ3NsRm5NbWpBa3lvaTUrQ1BZVDVVayt3ci82OGhwb3Fy?=
+ =?utf-8?B?ay9BRGVPRDc3M0lZNENKTkZpMGcrQkJrV0lGa3BDZDczZUlYMGI4eG9VbDAz?=
+ =?utf-8?Q?Td4lqHd1BsXYA/lgnM?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5d6b19d8-6a94-4d01-c30c-08df5c230f98
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:49:36.7421
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +YGe1apPSkp2TopvdyAQZMS2jNWq7EoIV/E0fE+vIvxrx5baUeiGPGIA1HY++v2A
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5735
 
-rk3399-gru-kevin devices in the LAVA lab have been retired.
-So remove the corresponding jobs from CI.
+On 12/17/26 04:37, Bin Luo via B4 Relay wrote:
+> From: Bin Luo <luob87709@gmail.com>
+> 
+> dma_buf_begin_cpu_access() and dma_buf_end_cpu_access() invoke the
+> exporter's .begin_cpu_access() and .end_cpu_access() callbacks without
+> holding any lock.  In udmabuf, begin_cpu_udmabuf() lazily allocates and
+> DMA-maps ubuf->sg without synchronization, causing three issues:
+> 
+> 1. Concurrent DMA_BUF_IOCTL_SYNC (DMA_BUF_SYNC_START) calls on a fresh
+>    udmabuf race on `if (!ubuf->sg)` and concurrently call get_sg_table().
+>    The overlapping writes to ubuf->sg leak both the displaced sg_table
+>    allocations and their active DMA mappings, and trigger overlapping
+>    cacheline warnings under CONFIG_DMA_API_DEBUG=y:
+> 
+>    DMA-API: exceeded 7 overlapping mappings of cacheline 0x000000000028a0c0
+>    WARNING: kernel/dma/debug.c:465 at add_dma_entry+0x312/0x3d0
+>     debug_dma_map_sg+0x51b/0xcb0
+>     dma_map_sgtable+0x6a/0xe0
+>     get_sg_table.isra.0+0xcc/0x150
+>     begin_cpu_udmabuf+0x161/0x230
+> 
+> 2. Assigning `ubuf->sg = get_sg_table(...)` before checking IS_ERR()
+>    transiently exposes an ERR_PTR() in ubuf->sg to concurrent
+>    begin_cpu_udmabuf() and end_cpu_udmabuf() callers.
+> 
+> 3. Mapping the cached buffer-wide ubuf->sg with the first caller's
+>    unidirectional direction (e.g., DMA_FROM_DEVICE) triggers a DMA-API
+>    direction-mismatch warning as soon as a subsequent sync uses a
+>    different direction (e.g., DMA_TO_DEVICE or DMA_BIDIRECTIONAL):
+> 
+>    DMA-API: misc udmabuf: device driver syncs DMA memory with different
+>    direction [mapped with DMA_FROM_DEVICE] [synced with DMA_BIDIRECTIONAL]
+>    WARNING: kernel/dma/debug.c:1183 at check_sync+0xd7b/0x1bd0
+>     end_cpu_udmabuf+0x13e/0x1a0
+> 
+> Because ubuf->sg is write-once (allocated once in begin_cpu_udmabuf() and
+> freed only in release_udmabuf()), use smp_load_acquire() on the fast path
+> in both begin_cpu_udmabuf() and end_cpu_udmabuf(), and take a per-buffer
+> mutex only on the one-time NULL initialization path in begin_cpu_udmabuf(),
+> publishing the mapped table via smp_store_release() only after
+> get_sg_table() succeeds.  Map and unmap the cached ubuf->sg with
+> DMA_BIDIRECTIONAL (keeping DMA_ATTR_SKIP_CPU_SYNC in get_sg_table() so
+> each sync still performs only the caller-requested direction).
+> 
+> Fixes: 284562e1f348 ("udmabuf: implement begin_cpu_access/end_cpu_access hooks")
+> Fixes: fb7b1a0ab25a ("udmabuf: fix DMA direction mismatch in release_udmabuf()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
+> ---
+> Changes in v2:
+> - Use lock-free smp_load_acquire()/smp_store_release() on the steady-state
+>   fast path of begin_cpu_udmabuf() and end_cpu_udmabuf() so ubuf->lock is
+>   only acquired during one-time ubuf->sg initialization (suggested by Sashiko).
+> - Re-tested with W=1, checkpatch --strict, and 500-iteration concurrent KVM
+>   regression with CONFIG_DMA_API_DEBUG=y (delta=0, BAD_COUNT=0).
+> 
+>  drivers/dma-buf/udmabuf.c | 41 +++++++++++++++++++++++++--------------
+>  1 file changed, 26 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+> index df6dd00..544a7f9 100644
+> --- a/drivers/dma-buf/udmabuf.c
+> +++ b/drivers/dma-buf/udmabuf.c
+> @@ -9,6 +9,7 @@
+>  #include <linux/memfd.h>
+>  #include <linux/miscdevice.h>
+>  #include <linux/module.h>
+> +#include <linux/mutex.h>
+>  #include <linux/shmem_fs.h>
+>  #include <linux/hugetlb.h>
+>  #include <linux/slab.h>
+> @@ -39,8 +40,8 @@ struct udmabuf {
+>  	pgoff_t nr_pinned;
+>  	struct folio **pinned_folios;
+>  
+> +	struct mutex lock; /* protects one-time sg initialization */
 
-Signed-off-by: Vignesh Raman <vignesh.raman@collabora.com>
-Reviewed-by: Valentine Burley <valentine.burley@collabora.com>
----
- drivers/gpu/drm/ci/build.sh                   |   3 +-
- drivers/gpu/drm/ci/test.yml                   |  21 --
- .../drm/ci/xfails/panfrost-rk3399-fails.txt   |   3 -
- .../drm/ci/xfails/panfrost-rk3399-flakes.txt  |   6 -
- .../drm/ci/xfails/panfrost-rk3399-skips.txt   |  27 ---
- .../drm/ci/xfails/rockchip-rk3399-fails.txt   |  76 --------
- .../drm/ci/xfails/rockchip-rk3399-flakes.txt  | 181 ------------------
- .../drm/ci/xfails/rockchip-rk3399-skips.txt   |  26 ---
- 8 files changed, 1 insertion(+), 342 deletions(-)
- delete mode 100644 drivers/gpu/drm/ci/xfails/panfrost-rk3399-fails.txt
- delete mode 100644 drivers/gpu/drm/ci/xfails/panfrost-rk3399-flakes.txt
- delete mode 100644 drivers/gpu/drm/ci/xfails/panfrost-rk3399-skips.txt
- delete mode 100644 drivers/gpu/drm/ci/xfails/rockchip-rk3399-fails.txt
- delete mode 100644 drivers/gpu/drm/ci/xfails/rockchip-rk3399-flakes.txt
- delete mode 100644 drivers/gpu/drm/ci/xfails/rockchip-rk3399-skips.txt
+Please don't add a new lock for this, use the dma_resv lock instead.
 
-diff --git a/drivers/gpu/drm/ci/build.sh b/drivers/gpu/drm/ci/build.sh
-index fdaa26ad79d6..6f4dfd745a1a 100644
---- a/drivers/gpu/drm/ci/build.sh
-+++ b/drivers/gpu/drm/ci/build.sh
-@@ -15,8 +15,7 @@ apt-get install -y python3-lxml
- if [[ "$KERNEL_ARCH" = "arm64" ]]; then
-     GCC_ARCH="aarch64-linux-gnu"
-     DEBIAN_ARCH="arm64"
--    DEVICE_TREES="arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtb"
--    DEVICE_TREES+=" arch/arm64/boot/dts/rockchip/rk3588-rock-5b.dtb"
-+    DEVICE_TREES="arch/arm64/boot/dts/rockchip/rk3588-rock-5b.dtb"
-     DEVICE_TREES+=" arch/arm64/boot/dts/amlogic/meson-gxl-s805x-libretech-ac.dtb"
-     DEVICE_TREES+=" arch/arm64/boot/dts/allwinner/sun50i-h6-pine-h64.dtb"
-     DEVICE_TREES+=" arch/arm64/boot/dts/amlogic/meson-gxm-khadas-vim2.dtb"
-diff --git a/drivers/gpu/drm/ci/test.yml b/drivers/gpu/drm/ci/test.yml
-index 3777189e9737..fed30377936c 100644
---- a/drivers/gpu/drm/ci/test.yml
-+++ b/drivers/gpu/drm/ci/test.yml
-@@ -185,17 +185,6 @@ msm:sm8350-hdk:
-     KERNEL_IMAGE_TYPE: "zimage"
-     RUNNER_TAG: mesa-ci-x86-64-lava-rk3288-veyron-jaq
- 
--.rk3399:
--  extends:
--    - .lava-igt:arm64
--    - .rockchip-device
--  parallel: 2
--  variables:
--    DEVICE_TYPE: rk3399-gru-kevin
--    GPU_VERSION: rk3399
--    KERNEL_IMAGE_TYPE: ""
--    RUNNER_TAG: mesa-ci-x86-64-lava-rk3399-gru-kevin
--
- .rk3588:
-   extends:
-     - .lava-igt:arm64
-@@ -219,16 +208,6 @@ panfrost:rk3288:
-     - .rk3288
-     - .panfrost-gpu
- 
--rockchip:rk3399:
--  extends:
--    - .rk3399
--    - .rockchip-display
--
--panfrost:rk3399:
--  extends:
--    - .rk3399
--    - .panfrost-gpu
--
- rockchip:rk3588:
-   extends:
-     - .rk3588
-diff --git a/drivers/gpu/drm/ci/xfails/panfrost-rk3399-fails.txt b/drivers/gpu/drm/ci/xfails/panfrost-rk3399-fails.txt
-deleted file mode 100644
-index cc5f7fe98dd7..000000000000
---- a/drivers/gpu/drm/ci/xfails/panfrost-rk3399-fails.txt
-+++ /dev/null
-@@ -1,3 +0,0 @@
--core_setmaster@master-drop-set-user,Fail
--panfrost/panfrost_prime@gem-prime-import,Fail
--panfrost/panfrost_submit@pan-submit-error-bad-requirements,Fail
-diff --git a/drivers/gpu/drm/ci/xfails/panfrost-rk3399-flakes.txt b/drivers/gpu/drm/ci/xfails/panfrost-rk3399-flakes.txt
-deleted file mode 100644
-index ac4f8f7244d4..000000000000
---- a/drivers/gpu/drm/ci/xfails/panfrost-rk3399-flakes.txt
-+++ /dev/null
-@@ -1,6 +0,0 @@
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/5cc34a8b-c1fa-4744-9031-2d33ecf41011@collabora.com/T/#u
--# Failure Rate: 50
--# IGT Version: 1.28-g0df7b9b97
--# Linux Version: 6.9.0-rc7
--panfrost/panfrost_submit@pan-unhandled-pagefault
-diff --git a/drivers/gpu/drm/ci/xfails/panfrost-rk3399-skips.txt b/drivers/gpu/drm/ci/xfails/panfrost-rk3399-skips.txt
-deleted file mode 100644
-index af99ac54c3a5..000000000000
---- a/drivers/gpu/drm/ci/xfails/panfrost-rk3399-skips.txt
-+++ /dev/null
-@@ -1,27 +0,0 @@
--# Suspend to RAM seems to be broken on this machine
--.*suspend.*
--
--# Skip driver specific tests
--^amdgpu.*
--^msm.*
--nouveau_.*
--^v3d.*
--^vc4.*
--^vmwgfx*
--
--# Skip intel specific tests
--gem_.*
--i915_.*
--tools_test.*
--kms_dp_link_training.*
--
--# Panfrost is not a KMS driver, so skip the KMS tests
--kms_.*
--
--# Skip display functionality tests for GPU-only drivers
--dumb_buffer.*
--fbdev.*
--
--# Currently fails and causes coverage loss for other tests
--# since core_getversion also fails.
--core_hotunplug.*
-diff --git a/drivers/gpu/drm/ci/xfails/rockchip-rk3399-fails.txt b/drivers/gpu/drm/ci/xfails/rockchip-rk3399-fails.txt
-deleted file mode 100644
-index 5110ce2dc56e..000000000000
---- a/drivers/gpu/drm/ci/xfails/rockchip-rk3399-fails.txt
-+++ /dev/null
-@@ -1,76 +0,0 @@
--core_setmaster@master-drop-set-user,Fail
--kms_atomic_transition@modeset-transition,Fail
--kms_atomic_transition@modeset-transition-fencing,Fail
--kms_atomic_transition@plane-toggle-modeset-transition,Fail
--kms_cursor_crc@async-cursor-crc-framebuffer-change,Fail
--kms_cursor_crc@async-cursor-crc-position-change,Fail
--kms_cursor_crc@cursor-alpha-opaque,Fail
--kms_cursor_crc@cursor-alpha-transparent,Fail
--kms_cursor_crc@cursor-dpms,Fail
--kms_cursor_crc@cursor-offscreen-32x10,Fail
--kms_cursor_crc@cursor-offscreen-32x32,Fail
--kms_cursor_crc@cursor-offscreen-64x21,Fail
--kms_cursor_crc@cursor-offscreen-64x64,Fail
--kms_cursor_crc@cursor-onscreen-32x10,Fail
--kms_cursor_crc@cursor-onscreen-32x32,Fail
--kms_cursor_crc@cursor-onscreen-64x21,Fail
--kms_cursor_crc@cursor-onscreen-64x64,Fail
--kms_cursor_crc@cursor-random-32x10,Fail
--kms_cursor_crc@cursor-random-32x32,Fail
--kms_cursor_crc@cursor-random-64x21,Fail
--kms_cursor_crc@cursor-random-64x64,Fail
--kms_cursor_crc@cursor-rapid-movement-32x10,Fail
--kms_cursor_crc@cursor-rapid-movement-32x32,Fail
--kms_cursor_crc@cursor-rapid-movement-64x21,Fail
--kms_cursor_crc@cursor-rapid-movement-64x64,Fail
--kms_cursor_crc@cursor-size-change,Fail
--kms_cursor_crc@cursor-size-hints,Fail
--kms_cursor_crc@cursor-sliding-32x10,Fail
--kms_cursor_crc@cursor-sliding-32x32,Fail
--kms_cursor_crc@cursor-sliding-64x21,Fail
--kms_cursor_crc@cursor-sliding-64x64,Fail
--kms_cursor_edge_walk@64x64-left-edge,Fail
--kms_cursor_legacy@basic-flip-before-cursor-atomic,Fail
--kms_cursor_legacy@basic-flip-before-cursor-legacy,Fail
--kms_cursor_legacy@cursor-vs-flip-atomic,Fail
--kms_cursor_legacy@cursor-vs-flip-atomic-transitions,Fail
--kms_cursor_legacy@cursor-vs-flip-legacy,Fail
--kms_cursor_legacy@cursor-vs-flip-toggle,Fail
--kms_cursor_legacy@flip-vs-cursor-atomic,Fail
--kms_cursor_legacy@flip-vs-cursor-crc-atomic,Fail
--kms_cursor_legacy@flip-vs-cursor-crc-legacy,Fail
--kms_cursor_legacy@flip-vs-cursor-legacy,Fail
--kms_cursor_legacy@long-nonblocking-modeset-vs-cursor-atomic,Fail
--kms_flip@basic-flip-vs-dpms,Fail
--kms_flip@basic-flip-vs-wf_vblank,Fail
--kms_flip@blocking-wf_vblank,Fail
--kms_flip@flip-vs-dpms-on-nop,Fail
--kms_flip@flip-vs-dpms-on-nop-interruptible,Fail
--kms_flip@flip-vs-modeset-vs-hang,Fail
--kms_flip@flip-vs-panning,Fail
--kms_flip@flip-vs-panning-interruptible,Fail
--kms_flip@flip-vs-panning-vs-hang,Fail
--kms_flip@modeset-vs-vblank-race,Fail
--kms_flip@plain-flip-fb-recreate,Fail
--kms_flip@plain-flip-fb-recreate-interruptible,Fail
--kms_flip@plain-flip-ts-check,Fail
--kms_flip@wf_vblank-ts-check-interruptible,Fail
--kms_invalid_mode@int-max-clock,Fail
--kms_invalid_mode@overflow-vrefresh,Fail
--kms_lease@lease-uevent,Fail
--kms_lease@page-flip-implicit-plane,Fail
--kms_pipe_crc_basic@compare-crc-sanitycheck-nv12,Fail
--kms_pipe_crc_basic@compare-crc-sanitycheck-xr24,Fail
--kms_pipe_crc_basic@disable-crc-after-crtc,Fail
--kms_pipe_crc_basic@nonblocking-crc,Fail
--kms_pipe_crc_basic@nonblocking-crc-frame-sequence,Fail
--kms_pipe_crc_basic@read-crc,Fail
--kms_pipe_crc_basic@read-crc-frame-sequence,Fail
--kms_plane_cursor@primary,Fail
--kms_plane@pixel-format,Fail
--kms_plane@pixel-format-source-clamping,Fail
--kms_plane@plane-panning-bottom-right,Fail
--kms_plane@plane-panning-top-left,Fail
--kms_plane@plane-position-covered,Fail
--kms_plane@plane-position-hole,Fail
--kms_universal_plane@universal-plane-functional,Fail
-diff --git a/drivers/gpu/drm/ci/xfails/rockchip-rk3399-flakes.txt b/drivers/gpu/drm/ci/xfails/rockchip-rk3399-flakes.txt
-deleted file mode 100644
-index 918dd33c2092..000000000000
---- a/drivers/gpu/drm/ci/xfails/rockchip-rk3399-flakes.txt
-+++ /dev/null
-@@ -1,181 +0,0 @@
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/linux-rockchip/3e267d0c-fde4-4533-b001-6ab7d7c03546@collabora.com/T/#u
--# Failure Rate: 50
--# IGT Version: 1.28-gf13702b8e
--# Linux Version: 6.10.0-rc5
--kms_bw@linear-tiling-1-displays-2560x1440p
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/linux-rockchip/3e267d0c-fde4-4533-b001-6ab7d7c03546@collabora.com/T/#u
--# Failure Rate: 50
--# IGT Version: 1.28-gf13702b8e
--# Linux Version: 6.10.0-rc5
--kms_cursor_legacy@nonblocking-modeset-vs-cursor-atomic
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/linux-rockchip/3e267d0c-fde4-4533-b001-6ab7d7c03546@collabora.com/T/#u
--# Failure Rate: 50
--# IGT Version: 1.28-gf13702b8e
--# Linux Version: 6.10.0-rc5
--kms_flip@dpms-vs-vblank-race-interruptible
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/linux-rockchip/3e267d0c-fde4-4533-b001-6ab7d7c03546@collabora.com/T/#u
--# Failure Rate: 50
--# IGT Version: 1.28-gf13702b8e
--# Linux Version: 6.10.0-rc5
--kms_flip@flip-vs-absolute-wf_vblank-interruptible
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/linux-rockchip/3e267d0c-fde4-4533-b001-6ab7d7c03546@collabora.com/T/#u
--# Failure Rate: 50
--# IGT Version: 1.28-gf13702b8e
--# Linux Version: 6.10.0-rc5
--kms_flip@flip-vs-wf_vblank-interruptible
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/linux-rockchip/3e267d0c-fde4-4533-b001-6ab7d7c03546@collabora.com/T/#u
--# Failure Rate: 50
--# IGT Version: 1.28-gf13702b8e
--# Linux Version: 6.10.0-rc5
--kms_setmode@basic
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/linux-rockchip/3e267d0c-fde4-4533-b001-6ab7d7c03546@collabora.com/T/#u
--# Failure Rate: 50
--# IGT Version: 1.28-gf13702b8e
--# Linux Version: 6.10.0-rc5
--kms_bw@connected-linear-tiling-1-displays-2560x1440p
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/linux-rockchip/7505ac00-29ef-4ad9-8904-94b4c024c02b@collabora.com/T/#t
--# Failure Rate: 50
--# IGT Version: 1.28-ga73311079
--# Linux Version: 6.11.0-rc2
--kms_flip@wf_vblank-ts-check
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/linux-rockchip/7505ac00-29ef-4ad9-8904-94b4c024c02b@collabora.com/T/#t
--# Failure Rate: 50
--# IGT Version: 1.28-ga73311079
--# Linux Version: 6.11.0-rc5
--kms_flip@dpms-vs-vblank-race
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/linux-rockchip/7505ac00-29ef-4ad9-8904-94b4c024c02b@collabora.com/T/#t
--# Failure Rate: 50
--# IGT Version: 1.28-ga73311079
--# Linux Version: 6.11.0-rc5
--kms_bw@linear-tiling-2-displays-2160x1440p
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/linux-rockchip/7505ac00-29ef-4ad9-8904-94b4c024c02b@collabora.com/T/#t
--# Failure Rate: 50
--# IGT Version: 1.28-ga73311079
--# Linux Version: 6.11.0-rc5
--kms_flip@flip-vs-expired-vblank
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/f944dd08-c88c-49ae-aff0-274374550a93@collabora.com/T/#u
--# Failure Rate: 40
--# IGT Version: 1.29-g33adea9eb
--# Linux Version: 6.13.0-rc2
--kms_bw@linear-tiling-1-displays-2160x1440p
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/afa2d3bf-29f2-488d-8cc9-f30d461444b0@collabora.com/T/#u
--# Failure Rate: 80
--# IGT Version: 1.29-g33adea9eb
--# Linux Version: 6.13.0-rc2
--kms_plane_multiple@tiling-none
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/6fdaa97f-c1a5-4216-831f-dbb7c5f90498@collabora.com/T/#u
--# Failure Rate: 100
--# IGT Version: 1.29-g33adea9eb
--# Linux Version: 6.13.0-rc2
--kms_bw@linear-tiling-1-displays-1920x1080p
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/616aa015-9574-4527-9d07-d8d698bbcc3c@collabora.com/T/#u
--# Failure Rate: 100
--# IGT Version: 1.29-g33adea9eb
--# Linux Version: 6.13.0-rc2
--kms_plane@plane-position-hole-dpms
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/7a1b888f-d7db-4ed7-96cd-3975ace837fb@collabora.com/T/#u
--# Failure Rate: 100
--# IGT Version: 1.29-g33adea9eb
--# Linux Version: 6.13.0-rc2
--kms_flip@flip-vs-absolute-wf_vblank
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/f17fffb6-abc4-464e-8465-395311b01f6a@collabora.com/T/#u
--# Failure Rate: 100
--# IGT Version: 1.29-g33adea9eb
--# Linux Version: 6.13.0-rc2
--kms_flip@flip-vs-blocking-wf-vblank
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/9b590b26-1bf9-4951-b6a3-ef6c67e6a1c6@collabora.com/T/#u
--# Failure Rate: 60
--# IGT Version: 1.29-g33adea9eb
--# Linux Version: 6.13.0-rc2
--kms_bw@linear-tiling-2-displays-1920x1080p
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/059545fa-65b1-4f5c-a13e-4d2898679f51@collabora.com/T/#u
--# Failure Rate: 20
--# IGT Version: 1.29-g33adea9eb
--# Linux Version: 6.13.0-rc2
--kms_flip@modeset-vs-vblank-race-interruptible
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/eece9a80-42f3-41f4-86cc-69d8a51b976a@collabora.com/T/#u
--# Failure Rate: 20
--# IGT Version: 1.30-g04bedb923
--# Linux Version: 6.14.0-rc4
--kms_bw@connected-linear-tiling-1-displays-2160x1440p
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/63dfd5b7-8a54-44a3-9530-f8dcd77a21d1@collabora.com/T/#u
--# Failure Rate: 20
--# IGT Version: 1.30-g04bedb923
--# Linux Version: 6.14.0-rc4
--kms_bw@linear-tiling-1-displays-3840x2160p
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/7b6e2e3b-2ea2-4cd7-92a5-68d23a63e426@collabora.com/T/#u
--# Failure Rate: 60
--# IGT Version: 2.1-g26ddb59c1
--# Linux Version: 6.16.0-rc2
--kms_color@gamma
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/e29c2892-08f2-423f-af72-e4d8b207fd1c@collabora.com/T/#u
--# Failure Rate: 60
--# IGT Version: 2.1-g26ddb59c1
--# Linux Version: 6.16.0-rc2
--kms_bw@connected-linear-tiling-1-displays-3840x2160p
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/ad9ce463-c803-4502-ae89-381a6b6eb19f@collabora.com/T/#u
--# Failure Rate: 40
--# IGT Version: 2.1-g26ddb59c1
--# Linux Version: 6.16.0-rc2
--kms_color@legacy-gamma
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/59724e10-12ca-4481-b0e4-72d7b6e4dae0@collabora.com/T/#u
--# Failure Rate: 40
--# IGT Version: 2.1-g26ddb59c1
--# Linux Version: 6.16.0-rc2
--kms_flip@plain-flip-ts-check-interruptible
--
--# Board Name: rk3399-gru-kevin
--# Bug Report: https://lore.kernel.org/dri-devel/d790db5f-a1ba-47f9-9af0-d3287ef3274c@collabora.com/T/#u
--# Failure Rate: 20
--# IGT Version: 2.1-g26ddb59c1
--# Linux Version: 6.16.0-rc2
--kms_bw@linear-tiling-2-displays-3840x2160p
-diff --git a/drivers/gpu/drm/ci/xfails/rockchip-rk3399-skips.txt b/drivers/gpu/drm/ci/xfails/rockchip-rk3399-skips.txt
-deleted file mode 100644
-index b83ec75161b2..000000000000
---- a/drivers/gpu/drm/ci/xfails/rockchip-rk3399-skips.txt
-+++ /dev/null
-@@ -1,26 +0,0 @@
--# Suspend to RAM seems to be broken on this machine
--.*suspend.*
--
--# Skip driver specific tests
--^amdgpu.*
--^msm.*
--nouveau_.*
--^panfrost.*
--^v3d.*
--^vc4.*
--^vmwgfx*
--
--# Skip intel specific tests
--gem_.*
--i915_.*
--tools_test.*
--kms_dp_link_training.*
--
--# Currently fails and causes coverage loss for other tests
--# since core_getversion also fails.
--core_hotunplug.*
--
--# IGT issue. is_joiner_mode() should return false for non-Intel hardware.
--# https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/issues/162
--kms_display_modes@extended-mode-basic
--kms_display_modes@mst-extended-mode-negative
--- 
-2.47.3
+And in general comments either above the member or for the whole structure and preferable as kerneldoc.
+
+>  	struct sg_table *sg;
+> -	enum dma_data_direction sg_dir;
+>  	struct miscdevice *device;
+>  };
+>  
+> @@ -213,7 +214,7 @@ static void release_udmabuf(struct dma_buf *buf)
+>  	struct device *dev = ubuf->device->this_device;
+>  
+>  	if (ubuf->sg)
+> -		put_sg_table(dev, ubuf->sg, ubuf->sg_dir);
+> +		put_sg_table(dev, ubuf->sg, DMA_BIDIRECTIONAL);
+>  
+>  	deinit_udmabuf(ubuf);
+>  	kfree(ubuf);
+> @@ -224,21 +225,26 @@ static int begin_cpu_udmabuf(struct dma_buf *buf,
+>  {
+>  	struct udmabuf *ubuf = buf->priv;
+>  	struct device *dev = ubuf->device->this_device;
+> +	struct sg_table *sg;
+>  
+> -	if (!ubuf->sg) {
+> -		ubuf->sg = get_sg_table(dev, buf, direction);
+> -		if (IS_ERR(ubuf->sg)) {
+> -			int ret;
+> -
+> -			ret = PTR_ERR(ubuf->sg);
+> -			ubuf->sg = NULL;
+> -			return ret;
+> -		} else {
+> -			ubuf->sg_dir = direction;
+> +	/* Pairs with smp_store_release() below */
+> +	sg = smp_load_acquire(&ubuf->sg);
+
+Please stop such hacks and just properly grab the lock.
+
+This is not something which needs to run in paralel.
+
+Regards,
+Christian.
+
+> +	if (!sg) {
+> +		mutex_lock(&ubuf->lock);
+> +		sg = ubuf->sg;
+> +		if (!sg) {
+> +			sg = get_sg_table(dev, buf, DMA_BIDIRECTIONAL);
+> +			if (IS_ERR(sg)) {
+> +				mutex_unlock(&ubuf->lock);
+> +				return PTR_ERR(sg);
+> +			}
+> +			/* Publish mapped sg_table before lockless readers see it */
+> +			smp_store_release(&ubuf->sg, sg);
+>  		}
+> +		mutex_unlock(&ubuf->lock);
+>  	}
+>  
+> -	dma_sync_sgtable_for_cpu(dev, ubuf->sg, direction);
+> +	dma_sync_sgtable_for_cpu(dev, sg, direction);
+>  	return 0;
+>  }
+>  
+> @@ -247,11 +253,14 @@ static int end_cpu_udmabuf(struct dma_buf *buf,
+>  {
+>  	struct udmabuf *ubuf = buf->priv;
+>  	struct device *dev = ubuf->device->this_device;
+> +	struct sg_table *sg;
+>  
+> -	if (!ubuf->sg)
+> +	/* Pairs with smp_store_release() in begin_cpu_udmabuf() */
+> +	sg = smp_load_acquire(&ubuf->sg);
+> +	if (!sg)
+>  		return -EINVAL;
+>  
+> -	dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
+> +	dma_sync_sgtable_for_device(dev, sg, direction);
+>  	return 0;
+>  }
+>  
+> @@ -363,6 +372,8 @@ static long udmabuf_create(struct miscdevice *device,
+>  	if (!ubuf)
+>  		return -ENOMEM;
+>  
+> +	mutex_init(&ubuf->lock);
+> +
+>  	pglimit = ((u64)size_limit_mb * 1024 * 1024) >> PAGE_SHIFT;
+>  	for (i = 0; i < head->count; i++) {
+>  		pgoff_t subpgcnt;
 
