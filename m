@@ -1,93 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506949;
-	b=YKRftftgwBAZ7agGMSJitzEm3D5LXpG0DaAhAww+IAvQLjepDETWoKP9UOakjkhpdP2t
-	 Ihav8+P5slJe3NC3h0rd4ca5zG0R5hZHsypj0HhaUwaj6BEhZlGvT0aefvqe7pmsrYfqO
-	 FwJWQEy6ZsLLsow9cSB1knx+DLiQW/r96/GUXFcP4jODeUv0waJ/sHoMK5ZqhY4ZwtLSW
-	 sTb+07XQosLJhR+HYla/oV7LUiRDG3TJrvllZVQ84CLn5Q7bfDl/BAEukc4nz05yCxroW
-	 8r+B8e+plvWrdX9JjZnWDiGM8tGa06w32eFE3VaITV84V8ahK0Xk/oDsuEy851xdrsg==
+	t=1797506954;
+	b=4dL4OC4kck35GaBroKsv5NdP5EKAjAZWvRL9Xq+i15A4HWcGkeB35/Z2mq+uX+MINf0m
+	 /uZa4iRsBgW0VN0hbNmar8YuWJEVycUR+coX8FtbMEfttQtilAL9eGQy4OIE9EyWQaTbU
+	 co0+yptnxYVLAc6siRaGq84JYS4DA33XcnfyxkTjaoryf/wjIfBGrNigzKbqhFmsWWmls
+	 5L07/0zwJ07uUR6TVLPNcSVwXe/22vibT/GW8H5scIHfNTOpiA60wg0ayEB0JW7sHnfjn
+	 bcAcEiHokIS1sl5S1A866IhMbp4bctrtBEEAnY1SijfRjtgiQis83kfAk8Gk725guBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506954;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:From:To:Cc:Subject:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=bRPhCemxxk9nKu0fJsYwfdKy54W74qJBzzzH/Z7amME=;
-	b=GqFgnRX/o5Bjg31OSKgPvh5Np36EuaSUCp8TzPVQHCRsAYvWKe4jWA4UGOQUHFtFq1W9
-	 ueDQxuiXo6buNVtUFS75e0BV1erIQmAyB0Al6ATWwWMyg9js/306ARzIv58AFVC5TLgZx
-	 G+LioiJ+f3737+EY92CiRo6pw82LWFZfWWj71UaAsfQE316xIJbdVJExeAdlWSngIpYrq
-	 tQmc6ow/hwMFeXQlhK1/syDvW/MJFWfeAvg4NR5NvCppgKhxDcuwgXwe95QoGhL8FQMKC
-	 WZwzaupFoO+AoIhh9zrIxFpTqB/1wM7uZWm8v4FMG+CVbn6WIjwx/2tYWipiTjhVLcw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mRwUEYTwBitbZX0JDWNkzLHpACd2DzJRteADbBYNjc0=;
+	b=cjJIhbcaZdB4v0djSrqzexOexqtsiEau0tL/7FbrhogipJ/nGXPbGQUMfb5F1ytvBPtN
+	 aKLFS8yqteF5iZ0K5iYKAMq15Uflpj0qwl++hqDlboek4znIzgkLkyQrq59ojOF0L2bHW
+	 M9lBKwHVIamHUvUr3/TyV3tXjU1QsR8yN1hPKmsrk+4HGgRwSQqYTXbhRScjPY76r1fk2
+	 wEje5DAkOftsRfnVgVyRRWf8JBUl6hzHJ4mc+44wBQ7ULtjiihfrBhA6rUHxd/l0KXkgz
+	 146LA3rKLQVl6GdNWpF1Q6SmLe2RuVuI1WEdIhzIr+6dXqAjWxVYiC4kPB1nmaq9JoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SoKOa5R1;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avCC13Qw;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82582606A338
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:29:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82582606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E981B606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:29:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E981B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SoKOa5R1
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso11052f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:29:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avCC13Qw
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94caa6bc4d1so96426085a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:29:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797506948; x=1798111748; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bRPhCemxxk9nKu0fJsYwfdKy54W74qJBzzzH/Z7amME=;
-        b=SoKOa5R19PZyVt+BgeumdBAaf3ncXMTgZu8R4ak4zl6KzfRdLAPg6BvdQcjE2KTh+W
-         d+fodRi1VIF/7l1g3UJZ9ov3F16CqfaA9c4jBGVYWZcy2QqPMEDMP9R0wQOQzZXaH+db
-         1AWtZUfesCZnA6Iw7lXxvKynpIIjXDq6tWFiiirLemFYwQGoYNPl5nBjswdam9mGMiDv
-         DCxmoH6nFQqYdoKyRFnkPQKUn83J4jyAFt+6BSQ3X3iHax9V/gVFDtGAk/CfDyhhosqA
-         TiWIQkM9CwyelevrV/QDpvScSfm7bJEtGdoelDSXfR2tpdIMKXvMh29p1hPVPfDxl/0m
-         yNpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797506948; x=1798111748;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797506953; x=1798111753; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=bRPhCemxxk9nKu0fJsYwfdKy54W74qJBzzzH/Z7amME=;
-        b=Qsa7pnFI9rLLnQ/sg0SJlivaTrExu+SUf3a1gBSyxjqdBC52jXLZHXOR+3kDAjnJ8J
-         bTJ1OgFwI55nIHLHvTou+NPzrMBNzYMGgy2t0fXmz299cwMnMR8uhEhoIDSLwgieUthg
-         tmiCsr9Vp2J9WYI1VGX3kwlqMZavi8nohW8By3kfBnc9sC1tuJf31R2Y4O+xauCJ6+sf
-         2GxQQ3gvz0W9BcCTp9tquo//NYW/pQnblBi03iRa9g7RdODT5fxm2iKxvv3iF/C79QQE
-         qD84O+vFv7o6GPOi6hN426UMtJzEDtlfNp56uAqskEC3W++TQEHXnzAQbEMUk1Uk6xje
-         Ln8A==
-X-Forwarded-Encrypted: i=1; AL+hErEX00MEnC7WidfeytTomoM/wXK72c9qNISuvB/XRGmpTW2YDYDdcEwd6GUBLJPQdQ5WLmCzm450QNnV6Rs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcJ9rHvYJV4UHF4k0UVxJC4h9PN35OYtbRxS0MfVjJXZ68XvaU
-	LSm7/YmAVKzZPRqQsKLCu5k+lvMbcWrYZqKyH8uH5Tse59e5Cw6lqVPykNrAttgqcWE=
-X-Gm-Gg: AZFdTZdnMpW8Nx+rw2B8Pq1iuCTkL8B2WAocJglHtLIse2Z7FsEmRr7tSHDQDcsDp+1
-	gL6/BygBtQddpQ6xG129uhz+scwsQoIAeHFDK6ZACErMkb+UAMQOqwHIzAqJB/mctxrpiK8y4dZ
-	ks/f48WsHw54dxFYaT8IJyyL3Sdydu2r4fehV9ZsIjqbJMMLtovw1V8qT2Zf4xpkQKHdD9wOxCT
-	SxR5KLFSB3bHRL+FpAPzWqjShCw6We86z85GmWvTE2mZfnY2JIONGh2fPkU4u13YbpfRlSzq109
-	kMq1oPS2x1oyfZLh/Uc1+WqUvyEIuqsI4S7iSvD1bMesp1yrrGeN1glTuXQ6uD2+SvydcMRFLM7
-	LkYRKqsrSOJqJTCeF6gpJ8tx7V5Em/8Ob7ATlJIm2TQzfOlUAkTn18r6CKqRwWAXJWikMWhyrAu
-	pbfZjf55pr6TxKsftXVHMtIuHVEEAntdt5AEF5dqv+jszGBBa8v34kyACOwkN+JZjuupVmVFD0R
-	6OHxbTVaiAocyr4QyWKV9TG4DYqFNP64hAiHBmA7ye1KwWuIHgwRhJ0wxpD/c0uTd9ENP0n9+g3
-	DWfTm8Uq1S/ExqqTcMro+oHK1ToPCMtrGvCTXqWLTQb4KAeoMoZHu4e8OZaGSdTMbK0voYh0xYM
-	=
-X-Received: by 2002:a05:6000:22c6:b0:4a6:e1ed:771 with SMTP id ffacd0b85a97d-4ec1d5ac680mr2603764f8f.34.1797506947719;
-        Thu, 17 Dec 2026 03:29:07 -0800 (PST)
-Received: from SurHub.localdomain ([196.188.114.14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb41f07ccdsm7605076f8f.3.2026.12.17.03.29.06
+        bh=mRwUEYTwBitbZX0JDWNkzLHpACd2DzJRteADbBYNjc0=;
+        b=avCC13QwOI4u77tSc7TeaJudcYoi1ZbXKDGNLkPvZGSrbtgwzpedEP0dD6fhsNOtiQ
+         9tkXO6WwmuPw4tyicEk77Cwzi4CRUxsn3x7keT0BCrw07xL0BZ2+cUyV0TGNxfepPy+v
+         XUz52YB2U1NBq2wYQ0FEz8kOzLqVvtZU+0bCM+lzfk0r6/jQkjsD9cMOfqMd+CxK1Egb
+         2v/eIb3sl6F98GfWyo1zFqELsfdO1u+pTGD7iyjNSXMzZFBVE1UKxhY0W58YNvVS6pXj
+         gRQkaD8tY0D5Z/G/RcID/L4sFt+SUMb4BlRzqCMB8k7yeynhVLYcDQ8En/pgeCxEejls
+         DzyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797506953; x=1798111753;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mRwUEYTwBitbZX0JDWNkzLHpACd2DzJRteADbBYNjc0=;
+        b=YIjZg4B5hApb0DIpHTxI5BuEN4aHxA7w4XIb2+RnrijINVGZLC23exkrrb5t7T8a6X
+         /UiolNZgLiswVxWead4eNHRCUkWAGIQBxlMtYVEvJ1vm5YW5gxnDnC5k4f+7qlhK6bmR
+         1yPVF1hyMZlYvkph+Sdf5iypOm4TY3rSOIjiFeJpP1ry7P6vOl/B1vjla5tMossdVDJ5
+         M4848jTehGab7hVyiI+8yiV/Sc3gZ9kf/gilQ+BZCTXSR3EFyXsLICylURp1O1us5oPL
+         YZGLoF/6YpP+00btDnevgl1r3MUejWx+PQL49g5WH4gKxjYDc7zZ8hncm+ex3MzHVT+Q
+         M2JA==
+X-Forwarded-Encrypted: i=1; AL+hErHVkOZtLnRUK/y4UlZQ2CTiGKSAFjI8BuItHRiY+xjZqeuMKtF+qTiyl4cKQ9bheg7EvDSp6CDEZL+D+zg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZZd0Xnk82Rn1akGHz1uF8eTBjQ+C/FUtgPnolozydtPvjzCSV
+	DOYMhZv7se4zogQqOg+cz2X8H69Pekmbu07Zj/4mbRhhqZeRUXRH1DCW
+X-Gm-Gg: AZFdTZevmmasJTnCJ8vxxIKJEPGUZIf2BCD5lNqp06Jeyvr9KctfwcOhs5/6k/cRstk
+	aV76a/m8GxQad2CqH2x0cDoc2leQB/cFvmkRS4CyWzuAUsL2txOElsiidqpCOVyqHsMcXVUoBnv
+	M1R24BucA4yifOTyCYoKt3tGdNk/M5HBXQFcEOkO0kJv4/EI2LxUXoNYVhQyLekKktKC2vihNAn
+	fhj5JYrICKtnH7TlWyOgqLp16wdbn3KLrisP/WCcXat6BnXOMc2xfN3k1mWf99HYGm8NTNZZZ1E
+	In1+H9EOXXCG3kz0qazNfqyeAfTQRhKZe308sy6o6/0vqsdyOJIEKoSeIt+bgVZBzYx9fnApuEl
+	RIzsu+Vocefx59tXR5Pi0Ug/U9VBx/osmrko3OUADwcWC5EiByVEtVC0VcoMgKo2AZ7FLsKHctD
+	tka6CZ0dQNw7BAsaCSQVTsbxy1N02+LNruHvF41tWHPKz2xHz8+NMc+ZrV4Y/iakWKPhUlgr+7T
+	e1vu+5QlF6ZLOm/cTrp06gPRmTPEurwRoRIVq3ijDWYMrTYVoOyegqHJwhyw1/PH5FESyngaSlf
+	1hrNQwGK/Nz7gUhNUMB469c2P91kLPGcJUYWU5ZuKk4HDJbIbH2Hww49wnfugDR7h+rOxrZUGOw
+	Af7b7
+X-Received: by 2002:a05:620a:28cd:b0:94c:a8dc:78b9 with SMTP id af79cd13be357-94f13e1bf5dmr251998685a.74.1797506952611;
+        Thu, 17 Dec 2026 03:29:12 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:2::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3eb8c53asm398106685a.32.2026.12.17.03.29.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:29:07 -0800 (PST)
-Message-ID: <6b23c783.5a7bf041.188c97.0766@mx.google.com>
-Date: Thu, 17 Dec 2026 03:29:07 -0800 (PST)
-From: Abdifatah Suruur <suruurism@gmail.com>
-To: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org, dwmw2@infradead.org
-Subject:
- [PATCH net] ptp: vmclock: prevent read-only mappings from becoming writable
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        Thu, 17 Dec 2026 03:29:12 -0800 (PST)
+Date: Thu, 17 Dec 2026 03:29:11 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Rakie Kim <rakie.kim@sk.com>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3] mm/vmscan: don't demote in memcg limit reclaim while
+ the node has room
+Message-ID: <20261217112253.500509-8-joshua.hahnjy@gmail.com>
+References: <20261208121446.2571154-1-joshua.hahnjy@gmail.com>
+ <065F777D-EA6E-4583-A673-00F562584988@nvidia.com>
+ <20261210163132.3155944-18-joshua.hahnjy@gmail.com>
+ <DNH83K426X9I.33KS6PN9IK5VO@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,35 +108,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNH83K426X9I.33KS6PN9IK5VO@nvidia.com>
 
-vmclock_miscdev_mmap() rejects writable mappings of the shared vmclock
-ABI page with -EROFS, but leaves VM_MAYWRITE set.  Userspace can map the
-page read-only and then upgrade it to writable with mprotect(), after
-which the guest can corrupt the host-written timekeeping data (sequence
-counter, UTC time, TSC offset) that the vmclock ABI defines as read-only.
+On Thu, Dec 10, 2026 at 12:19:21PM -0500, Zi Yan wrote:
+> On Thu Dec 10, 2026 at 11:46 AM EST, Joshua Hahn wrote:
+> > On Thu, Dec 10, 2026 at 11:11:16AM -0500, Zi Yan wrote:
+> >> On 8 Dec 2026, at 7:14, Joshua Hahn wrote:
+> >> 
+> >> > When a memcg hits a memory limit, reclaim demotes folios from toptier
+> >> > nodes and only swaps out the ones it fails to demote. This is so that
+> >> > limit reclaim participates in the cross-node LRU aging process.
+> >> >
+> >> > But demoted folios still stay charged, so it does not bring the memcg
+> >> > closer to the limit. It still counts towards reclaim progress though:
+> >> > - try_to_free_mem_cgroup_pages(): if demotion can satisfy nr_pages,
+> >> >   the pages are not swapped out.
+> >> > - try_charge_memcg(): Demoted pages count towards progress, so retries
+> >> >   are not used up.
+> >> >
+> >> > When toptier nodes have room, this is the undercommit case that commit
+> >> > 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
+> >> > describes at the end. A memcg at its limit keeps demoting its own memory
+> >> > to the lower tier with no bound, as long as demotion target nodes have
+> >> > capacity to take the demotions. This leads to memcg-limit bound
+> >> > workloads on otherwise empty machines to run mostly out of the lower
+> >> > tier. If NUMA balancing tiering mode is on, the demotions constantly
+> >> > churn against promotion that then brings those pages back to DRAM.
+> >> >
+> >> > This has been observed in Meta production workloads, where we see
+> >> > pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
+> >> > continuously being hammered while DRAM still has 60% of its memory free.
+> >> >
+> >> > In can_demote(), for non-proactive cgroup reclaim, don't demote from a
+> >> > node whose free pages are above WMARK_PROMO plus a watermark step, as
+> >> > long as memcg can swap. WMARK_PROMO is where kswapd stops reclaiming in
+> >> > tiering mode. The extra step keeps a node that kswapd has just balanced
+> >> > from immediately counting as having room.
+> >> >
+> >> > The tradeoff is that while the toptier node has room, cold pages that
+> >> > the memcg already has on the lower tier (e.g. from proactive reclaim
+> >> > or earlier pressure on the node) can stay resident while warmer toptier
+> >> > pages get swapped out first.
+> >> 
+> >> This approach looks like a hack to me. A proper solution should make
+> >> memcg memory tiering aware and use a proper policy, e.g., counting
+> >> lower tier memory usage as N% of the actual memory size. With that,
+> >> demoting actually reducing the memory usage below the memory limit.
+> >
+> > Hi Zi, thanks for your feedback!
+> >
+> > Hmm, are you suggesting that we have a weighted charging system where
+> > a gigabyte of real memory footprint usage in a lower tier is only
+> > charged a fraction of the memory footprint?
+> 
+> Yes.
 
-Clear VM_MAYWRITE on the read-only path so the mapping cannot be
-upgraded, as i915 does for its read-only objects and as fixed in drm/vc4
-(CVE-2026-68445) and drm/panthor (CVE-2024-53071).
+Hi Zi! Sorry for the late reply. I sat down and tried to think of a good
+solution but I could not, so I will just try to address your questions
+here the best I can.
 
-Reported-by: Abdifatah Suruur <suruurism@gmail.com>
+I am on board with making improvements to the cross-NUMA LRU aging
+pipeline. I think I would also like to hear the opinion of memcg and
+reclaim maintainers on whether it makes sesne to have a weighted memory
+footprint charging system. 
 
-Fixes: 2050327242269 ("ptp: Add support for the AMZNC10C vmclock device")
-Cc: stable@vger.kernel.org
-Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
+> > This to me seems like a pretty big change to a lot of things, most
+> > importantly interpretability for users in terms of their workload's
+> > total memory footprint, among other things.
+> 
+> I know, but with LLMs, a prototype is much easier than before. Based on
+> your patch, it is obvious that current memcg infrastructure can no
+> longer accommodate the memory tiering needs. Instead of adding a proper
+> support, it just tries to fix an incapable system.
+> 
+> >
+> >> Otherwise, someone in the future will come up with a patch trying to
+> >> work around this tradeoff and the code is going to be a mess.
+> >
+> > Obviously I am biased ; -) but I think the tradeoff here is bounded,
+> > since cold pages that are already in CXL get the same reclaim pressure
+> > as before (see my reply to Ying [2]) and what this patch does instead is
+> > just stops adding to them.
+> 
+> Like you said above, pages in a lower tier can be colder than the
+> swapped out pages. Are you sure you will not come back in several months
+> and present another patch that tries to squeeze more performance due to
+> this suboptimal choice? Why is WMARK_PROMO plus a step a good threshold?
+> Do you have before and after performance numbers to back it up?
 
----
---- a/drivers/ptp/ptp_vmclock.c
-+++ b/drivers/ptp/ptp_vmclock.c
-@@ -372,6 +372,12 @@
- 	if ((vma->vm_flags & (VM_READ|VM_WRITE)) != VM_READ)
-  		return -EROFS;
-  
-	/*
-	 * Restrict the read-only mapping so it cannot be upgraded to
-	 * writable later with mprotect().
-	 */
-	vm_flags_clear(vma, VM_MAYWRITE);
+The real threshold is WMARK_PROMO and I used it because this is where
+kswapd stops reclaiming in tiering mode, so it is already where the
+kernel would consider the node as not being under pressure. I think we
+can make the "step" a bit more interpretable, it's to prevent hysteresis
+so that a node that kswapd just balanced doesn't count as having room
+right away.
 
-	if (vma->vm_end - vma->vm_start != PAGE_SIZE || vma->vm_pgoff)
-		return -EINVAL;
+> Why not take a step back and think about a proper solution? The partial
+> charging idea might be a big change, how about adding a mechanism to
+> trigger swapping out pages from a lower tier when the memory limit is
+> reached?
+
+I have done several iterations of this (reclaiming from lower tiers
+before moving to higher tiers) and it has always led to performance
+regressions :/ I think there should be a better way to do this, though.
+I think I'll have to think about this a bit more before I can have a
+good answer on what the right thing to do is.
+
+> I am not trying to block this, but since we have too many "I am special"
+> code in the kernel and that makes the code not maintainable, I just want
+> to reduce some of the new ones.
+
+That's fair. I think though, that in this case this was something that
+was explicitly called out in the patch that enabled demotions in limit
+reclaim ( see 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg
+reclaim"") ) where there may need to be a way for the kernel to bypass
+this aging when it hurts the system instead.
+
+I'll stew on this some more. 
+
+Thanks for your time, Zi! Have a great day : -)
+Joshua
