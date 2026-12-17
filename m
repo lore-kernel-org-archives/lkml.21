@@ -1,86 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508928;
-	b=gIkBqnXkFLcY1ieapkbeHPZLZjftv/4vayVN3hMeGYVeoXdKYmh+UqiTgdjD6IXEGQyu
-	 wn5NV9PUxkmD5Tn4puceWYzkO2BhhjtNzL179yjnmEss2D/cjCB435WJ03WuzxS/Ugfvl
-	 8WhyWsU7ILxE0y4Ga9/+Z4OevnDMIPO4qJg6tK/ZNBCbdJjyt3xVcH+Ieb8lHP7zR4E/l
-	 wCBoMLNGDORcCSX+VGnS1Ur27VdRBwFgRvBjKjKylWLpA9mtAsv0aQ0pw703+QUzKtglR
-	 SbNcTucKjV4U24HqgOpMkbHzJ2mxhC6qGKKLRmeoxMk5i8fAjmf3n5m4Xmb4lHVyEjg==
+	t=1797508927;
+	b=b2Ue6gyFvNt35ZV082AGwqXqXjXK5gW/ytuIIQ41YKOtZJcQ1AEtmTn3pB5pqqgzqdT8
+	 I97WNJvYSyg0xEytRfxwOIQkCtPmmx79XkiGBdtdOPSbV/mO/YMK5srlSRjrHgtJ80tKi
+	 fUNzcbSTmPSIXfiyKb0UDCSQZHuTMKBLeIYfncW3jlb3PAGcVWa06KsaV6Og0O1S7g3xw
+	 BnVe/s4L4EhNB0r9hxbZlqORxq3L9HiaptvjfcMVnIqNxQHvl5y2Zn8UrkQhnfKcCVvnq
+	 rKkQ4MutpSuDQj9ORz+2++/7Ag8MjP2ZUZ24q99IJ0iZA80YBLmfTeiYteDUs4rUeew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508928;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
-	b=4MvUhnU3yJpvtuN1TTD19xfT1F7GmNIxuuMLziynmi2Jx7oHglqC0HQRNuBXTmpIu+mf
-	 pxAY0y0QwE3LJsaoUeF5ExgFMuw9hNjQKKmGJ4XrZWYy27PfiLrELv3PCIa6Hfuv8OzQE
-	 mOTteo/JPuD390YxipTmt7PWDpj03hfudWVZ5nhEK0IJJasSC+jNaxKvAypLwOAolb+Vi
-	 Mmii3OrsGwblKxgDTMJCnkKaXSwseNxUPGnJLuNc1Vx/7ZBCSk+gdxDHRRZGKchT4BKiX
-	 mVQQOKWdUiKNVgRSAF+kukRuDxSFCbquXS6n2MwRnkmFwZwDlQ1bDXliOD54+5M2rJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508927;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=45/ueFsz6Lbd56G4IXXWvrQ63Jh7W6WCpXhGDt8Pz7o=;
+	b=kVxcacAd7/2TTv3hgGISycFhd8Dgrp05rWONEAs5Wu9gxADH950bLSZPh/2iWdZ8xZ0k
+	 Li7+Zw/ckvk9iNHSbgF0UEBwUn8uawxO9vUV67O64ML3Tmz/mrj1aMKlD+izFJfTw7qtQ
+	 yW7oHYwAxe1uelvxI6JHDum+ZBb2FfwhGSlrvJFKjvVZUIlgbsDZ1zTHgGfzVqRA/B/oN
+	 rZbbRRXx82nAdtwuQvYXsWkxy5iG28Q3oUoBsdFNqg1HlM9wS6eIge7yvqvggswmoPuyh
+	 hrpcJgvLREm8fBwE4A3wwwxK4dkPbetggnXjprdmY9bHhKrevyGD5EbXYYJ2yyg6vMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="v7Kyz/V5";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PhP4P+pV;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=u+rKJyXZ;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52055606A337;
-	Thu, 17 Dec 2026 12:02:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52055606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E5D3606A31D;
+	Thu, 17 Dec 2026 12:02:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E5D3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=v7Kyz/V5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PhP4P+pV
-Date: Thu, 17 Dec 2026 13:02:03 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797508925;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
-	b=v7Kyz/V5pRbeNwk2fsV2amyFoj3X9NM+hTyG2xyELqRL2lHoXokPM0WU9SY5nEJ6fS6WTS
-	NOGa9Ltmeuqh2zt+xkepyy3w6NTT1CyqseWAcm7UPK9J0L7VxdVYB1TRC3XCpQZ9Rcy3qg
-	6Nm335VqEH7Qyi+/Ty1qla6RfXYjyx3tMUJJIXA0+qz8bq00quBP/+1Hlmhvn8L22pump4
-	yrgUFr1uMELnI3r8x4NNgXvmCoG7+A+17dOxlAjDPZAPXrLFDI71erGN2uBLCkIg8RqbKa
-	rKPipWDWdDUDKQIDIfC3EPIADO/5I0bSB+CC2pCSwoWIS0SiDZzt7Sj9cO/6OA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797508925;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
-	b=PhP4P+pVmj0mtozTjzlyk5ufqAYXS12LoAHXO4K3qebX7LazohsAnEIgcw1k88R+a/fs2L
-	WW5ecn0UT487cVCg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>,
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org,
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org,
-	linux-rt-devel@lists.linux.dev,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
- locks
-Message-ID: <20261217120203.TVg4xz6O@linutronix.de>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
- <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
- <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
- <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
- <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
- <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
- <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
- <20261215-degradieren-barrikaden-beflissen-1e23cab20140@brauner>
- <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
+	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=u+rKJyXZ
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CD349A143F;
+	Thu, 17 Dec 2026 13:02:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1797508924; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=45/ueFsz6Lbd56G4IXXWvrQ63Jh7W6WCpXhGDt8Pz7o=;
+	b=u+rKJyXZQJMhH9GfRkmADZSpvVvvGHWg4SrLnMIcH4P954HMPyLKeo0YBfPO3BA1PMX98F
+	ER4ys36BfUGOjduiIxD+W/WXg9zqtSucJ3IjYKDa4HPVlI5NVOeiBurnPOPafr9uE8eHBG
+	vJYVMInbin7f1Nug42JeGfjUvaNI8H4vXPT7fNZnr1oCKN2Q063Ums+mEWxKLV2eQIBadn
+	yS+6rKJa/wqZ11cozaGzGTzIZNVw0MUDYveoj2T2Hpq7rocjIpdcB5rUN5ntSNbC45NDEZ
+	C+Z12k5Q2Wav9b8H75Indy7+2RZP2/dbqAbbofs3oArvo0q8UGLF9kOsjLQoDQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,24 +53,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
+Date: Thu, 17 Dec 2026 13:02:03 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: theo.lebrun@bootlin.com, Andrew Lunn <andrew+netdev@lunn.ch>, Conor
+ Dooley <conor.dooley@microchip.com>, davem@davemloft.net, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Madalin Bucur <madalin.bucur@nxp.com>, Marcin Wojtas
+ <marcin.s.wojtas@gmail.com>, Alexander Duyck <alexanderduyck@fb.com>,
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ kernel-team@meta.com, Stanislav Fomichev <sdf.kernel@gmail.com>, Bobby
+ Eshleman <bobbyeshleman@meta.com>, bjorn@kernel.org, Dimitri Daskalakis
+ <dimitri.daskalakis1@gmail.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next 4/5] net: dsa: Let phylink manage the carrier
+ state for user ports
+In-Reply-To: <20261216105015.599270-5-maxime.chevallier@bootlin.com>
+References: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
+ <20261216105015.599270-5-maxime.chevallier@bootlin.com>
+Message-ID: <8984cf76cae02306bc1b71b85f95532a@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 2026-12-16 17:07:32 [+0100], Christian Brauner wrote:
-> Fwiw, I've PoCed another approach that allows us to catch this at
-> compile time using clang 23's context analysis. It's quite obviously
-> limited to one compiler right now and a rather new one at that but it
-> does catch it during compilation which I find quite appealing. I guess
-> we could also do this via the script though.
+On 16.12.2026 11:50, Maxime Chevallier wrote:
+> The carrier state is set to off on user ports, right before setting
+> phylink up for the port in question. phylink_create() will set the
+> carrier off too, so let it do so.
+> 
+> This should have no visible effect.
+> 
+> Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> ---
+>  net/dsa/user.c | 2 --
+>  1 file changed, 2 deletions(-)
+> 
+> diff --git a/net/dsa/user.c b/net/dsa/user.c
+> index 041f9060c8ef..d4c855271e9c 100644
+> --- a/net/dsa/user.c
+> +++ b/net/dsa/user.c
+> @@ -2816,8 +2816,6 @@ int dsa_user_create(struct dsa_port *port)
+>  	port->user = user_dev;
+>  	dsa_user_setup_tagger(user_dev);
+> 
+> -	netif_carrier_off(user_dev);
+> -
+>  	ret = dsa_user_phy_setup(user_dev);
+>  	if (ret) {
+>  		netdev_err(user_dev,
 
-I was about to suggest this while started to read the thread but you did
-already. I take this as we don't proceed the lockep approach any
-further.
-While context analysis is clang only it is a bit better than what sparse
-did and generally the preferred way.
-That lockdep suggestion would be probably limited to architectures
-supporting PREEMPT_RT (due to PROVE_RAW_LOCK_NESTING) while this
-(context analysis) does not have this limitation.
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de
 
-Sebastian
+Thanks,
+Nicolai
