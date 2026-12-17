@@ -1,122 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533547;
-	b=O8CcxN5YecGYlmHfWYFLtYniI/zBCl53verEnTzWLMlr+RKWWBaCu9Faig9dciiwznVC
-	 Miw6oGeZKCV/x4FNR2YIsHU+UmUvufSdeWvu8dsknpbeIQuZNJa5PVIo5vTMRraJ9a01/
-	 3Yd0rXIY7nTbOHW46ZRG71X6IZqmbkB4BSHeQEMYQjXYqEa6YvSAOEtGfa7UuNJuogKJR
-	 O8w8fBCfcxVBV7JUasAPvFht0BGToUMb6yHqsMJAAfeQ7nWaDuO5NKAZShmRP8jF+ZqPY
-	 vNm1Q6fsOpc+57MHHm/tJRBfyUfpDsph88eCDQImovvjlRC+e9NDaMovYZ/R2Y4c8QQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533547;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hgG5StQcJuCNBdGPwJ7wtd7uvZDW4EGOL7HWfFSmt/0=;
-	b=zqiVaK9fxBT8zW6SS38+h3tVSSHzVd1nfEkEvMa0+OnSfuMWLnQflDlrBiiB+VmbC/OV
-	 kUNrbVTfN3cfqA/gON5nL+G9PoeQt2U/HMaMMcagMfR5RMe/kM6p6hC0nsCQAmOEF25eO
-	 /phvVJRwmtsMOplLeV/tE5J4xD4XbsnYV8isxDUXux3kWwYrwO+Scn3xJx/hyo1k3iRMf
-	 b9Lx9WqrL1Em873f15vEhunBH+6qWML2F5NQIF5u+kqVNCrXxesphBE568Wtvmu1aTkqg
-	 BYWHtIVr5W8SeynPEu5FpYBYH85s02DtAJCT5lsEcTgR2Mtx+G59zkh73XrtP3MN7Nw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RRxWQbYA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.24
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013024.outbound.protection.outlook.com [40.93.201.24])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797533560;
+	b=bGmnnVr+bMWKYsl2Z7807k9pHzQAuhYSE1WCB0FpfWR6h2H7SKtf0GWJAw2zurHACVdk
+	 2znOxL2fnJRc+U1vvGGD1YnXzmQL3W15F5Vpyv3vo51KXN23V6BvLoe/Pst9HdXXAd4EJ
+	 hpWEogoSOStawIg+X3482LFB+zclM4OeWoEFGX2flg4qkSdzhZvS3+7ebFC5aHB5mDkH/
+	 oaP3H+LDiqpjyBiAAPfyCTP7jRP9sCweZ+59h0UFRIimoYKuhaiHH526Ek1TzTLzPkCJ4
+	 y7chBXNpjYooAVCsnFoyYGjDIykcTnoXCh1kV7jMejdkXADEoHwH/U5iq0EWFHbk1Ng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533560;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:In-Reply-To:References:Subject:From:Cc:To:
+	 Date:Message-ID:User-Agent;
+	bh=UDuE5c/lhwuR7Zjs7ThfrgsJKLwsKkaga2ZFnCxwQCY=;
+	b=dujzIE879FEHMb0yPLQmK3kFb8dmyettXse0dmCOGVzRNk4dumou/TEMap5pS2FDSqzJ
+	 15ndk92UFcHDYr1pC0WeNPggJMw8VxO2SzxlDgE0V5hdEBBbVR1Qh7Pxri7RmWkCya0ul
+	 c5wRpilqaP4dkITO4AXtECiwO+jBP34F/JmLebIVSJ4iQTee7Mry7iNaiIcZmI4T1YE+k
+	 gDtFwCUKfAtNlnc47FJcRj4SC9yXWL2eSQBwWWOJ75YfIu6/sT+hx2rS0H/CiqmZMgg4C
+	 eHYyZV9FHwCdfZ/Ugd+AIH9cQBMA56gepIlR7xqTSXElFI6p5ZFlexkPBlhfiMOFijQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=BtPaS0qA;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477F9606A329;
-	Thu, 17 Dec 2026 18:52:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 477F9606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346FC606A329;
+	Thu, 17 Dec 2026 18:52:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 346FC606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RRxWQbYA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ACIDll1hgxPS0YejaHHqACsChrVmPHJcpJG6WBSDm/CiGSRVJfTrioXZj8iSzHF8KXvjBvI+paftKPrDcRPLB3rbWKmgXSCGYfBcCpQ4xHiiSoeo8xNVPiXuoKZDPvXDnjfQ46WftU31bS+KgRfcfjQ1FirsBbdXYjmxmSmjliyuU4O6vQ6dxwb9NY5VtjMlSpAoV7clTU7ik9fOHo1ELBYg3KQVwzE6KcgWn3z45RlfL2WTIesI8oq8I3rt0pdGgP4OhNdptS+vNLdbNqVtPq0t2D+gq9lYANcitvE7lpWTS4TQD3hNPSm0c2OuvGNAJecosvRlNl17ubRGIZiOuQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hgG5StQcJuCNBdGPwJ7wtd7uvZDW4EGOL7HWfFSmt/0=;
- b=TKCjtJ7hjSUoGfkZDUylWo2t+GnVDP8Bzj2WmW0+1+YvHKpsRgfbpEdumwemoZKdVYRhvhWy4POa11EiPVEFwUpFuyRe6Kl9e+hVkF4xOk8L211p9FGTsQE6rM7EdicocVl/DwUB1rHdJNsmPtNIZ/hGWEchxp8+n3Pw4pGnKPYbckaUEduvRwxJX8BtiwaJNlaOWvvEJIAzbeA54inkeaJRo+sc3yvBBGrykMDNIfOROop63xU5OYyb8/nAeNThPDaUn9fDxCs/mb4GFQo1w7DNAANj3mH+zVkz5NsKhaBev2l/VSrTSrXhxHh+ovUMIdEkJLlW1HObWvVB69RllA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hgG5StQcJuCNBdGPwJ7wtd7uvZDW4EGOL7HWfFSmt/0=;
- b=RRxWQbYAXDJ+U9EYWUkN/MYYZxKVmRhSzqIkyCqUlZV7abf/+k4MI4baP33MkYHuKbXN+scmpWqO6bmFYN0NE2o8NPq4lS3qEjHVFPvqJUDek0ADJaF5Ff+QQWfCZGzEWHQwni1nAPdF/OtlPAqAHWQFPPqXwqU8NiwzBE3HRwu9jn068zXW6/wmXur9tN+/9HdaEyQTp2qGZh3GXqUa55/mpjzWmyqYecuOQ7cbzVLTcKMz5O0YxQxDmsgEWfECuY3GpilRvY18I0lPPhdA1/cDo4waE/Fkc6XPGQ4g5pqnMTaMnuOOt2XByOpDq6rsoToGNgdudVq5ZDoeY2Lv8g==
-Received: from SJ0PR13CA0218.namprd13.prod.outlook.com (2603:10b6:a03:2c1::13)
- by BL1PR12MB5732.namprd12.prod.outlook.com (2603:10b6:208:387::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 18:52:19 +0000
-Received: from BY1PEPF0002695B.namprd05.prod.outlook.com
- (2603:10b6:a03:2c1:cafe::7f) by SJ0PR13CA0218.outlook.office365.com
- (2603:10b6:a03:2c1::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
- Dec 2026 18:52:19 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- BY1PEPF0002695B.mail.protection.outlook.com (10.167.244.169) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:52:19 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:51:56 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:51:41 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v8 26/32] gpu: nova-core: vgpu: negotiate the GSP plugin RPC version
-Date: Fri, 18 Dec 2026 00:14:34 +0530
-Message-ID: <48bb7839f33d762715ca2d5d00fb9826dcdf2354.1797530386.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
-References: <cover.1797530386.git.alkumar@nvidia.com>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=BtPaS0qA
+Received: from mail.ideasonboard.com (unknown [IPv6:2401:4900:1c31:3f3e:cf6e:7423:f24d:a1ef])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 31B3FC59;
+	Thu, 17 Dec 2026 19:49:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797533385;
+	bh=/zbcHTVNG6PHOt8SRi58akk4vm+i+TAoSDBVv9qiSZg=;
+	h=In-Reply-To:References:Subject:From:Cc:To:Date:From;
+	b=BtPaS0qAB+5dB8B6K78lS1+5d1Fw3iJ8rpyYqV46HdVRuu6iBc1YpMQvMUZjb+vtn
+	 lBOXMPtrhEzs9sflcMAFV6U93KxqSyOLGP0rMQ2zqWirknFNzjijfG/V6KHYsXn0sH
+	 2ES2q/rAG00mQgqlKYXS+8X9W17GwRn/8NazQkcQ=
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,143 +53,559 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF0002695B:EE_|BL1PR12MB5732:EE_
-X-MS-Office365-Filtering-Correlation-Id: 77f373fa-a537-4d5f-ff25-08df5c6ee0ad
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|7416014|36860700016|82310400026|376014|11063799006|56012099006|261009223027099003|6133799003|3023799007|22082099003|18002099003|261022105027099003|261102123227099003|261026121527099003|261021123027099003|261028144727099003|261026140227099003|261022075727099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	GXb4Dp1wOleCii2kuLp1c+nO3CTpCWf6G/l/MDXEZ98yf6MC03YB2rqcGfRLl0jGyWdBs+npW1H+rl16OLsnxDfEKNZzSeM7a6BT2YncyEruQsKpk4Ge8IMVDHnBOXyv/QIfIZsJZZ1/NYpoXsCnxte82M5unqcJzLgjZiu0BPYRSQUmfbQhFDNyGqabFTX8qReKHubaIDTG9X5ByNQVRjEAMNcuJSRykNQbDa+gxX+ako8WRYjTytD0KERUUXlMrVbje7kZcRds2+Tqlmk/Ayd3Y8foGq1O4XTQy/Hk8PvIEoBbg3qPRr/eV3/HG04XAPk7leytgpynSnJnXSoudJzCAVYZnY23Rce3IZ97Fa3B2+xcgp5M2+k1npBZlQRmfE4A3sWMLNeSKZVkCWqgRHrhVY+2KQ5Rm6gWiTKBR0GvJoZypbIgpdumK6Ftw2nSprZOhwwnEkdTV1+GCXZLANdr7iOTXi1ZtJJk5zWu8nRHkjfwwVqTmkxXUY/NfK+Uocv+xGMy9F+L4kqfhml12Kn6sHeVm62Eg6ZtnWD5bKimz61HVAhg4dQNVbLSl3cIX4vYL6J6sD1gjap7Ul8K4MgXA5dDt2+iyXHK72ewbUYv5kGdsc44lWf57RBPyqXagUFi3rt8+oqpr/ikHJuDuXWlEa82UgAtgNoMf+c2oEucsMfG36YcZbwEXTHuJmlbKgqNQXqvPpcD/dC3kos5vQ==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(36860700016)(82310400026)(376014)(11063799006)(56012099006)(261009223027099003)(6133799003)(3023799007)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261026121527099003)(261021123027099003)(261028144727099003)(261026140227099003)(261022075727099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	09y5a/QO2vjU4UqBCKtcb5TUpWrEk+zXBtKiL3b5AxXl8vaYpVZcbia88DfAuxIBNqzBrMjFsYKZH07O01cnruPJUItd+y9zJyRCuSMgSVojGDymCkjNpTI4J1n8wFTE9s8GgSga2CNh81ZbKhOqwwTxbEMtZiEwpOjZ4EWq1p8exVayUN4eOx/O8wmmIS8o+H24ILYY/AT0l8znJXd9R/XkBLeGGZr5CEg18mpqvrStUUKpET5HQGzastbAXx1UBobwr4sO3a3ac45O6fwY0k8YakA3VsJfD5NGJNC21RtyZO0w8ny6EVDdqswB9mlHXlgzBoP8zxfF4x52xBNyxgKtzsy0vd1F3daWypWETeHEo/17Kmct4touzsc0FUW2WY6CG13fIKkVJc37oMPJoHsbonloPfNJhZC0gXIu2O/5zC915F5Th3eclyIVL0Gq
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:52:19.5281
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 77f373fa-a537-4d5f-ff25-08df5c6ee0ad
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BY1PEPF0002695B.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5732
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <ax-rbSt2rNoq3bYY@zed>
+References: <20261118-b4-vchiq-isp-v7-0-b8c81d193abf@ideasonboard.com> <20261118-b4-vchiq-isp-v7-4-b8c81d193abf@ideasonboard.com> <ax-rbSt2rNoq3bYY@zed>
+Subject: Re: [PATCH v7 4/5] media: platform: broadcom: Add bcm2835-isp driver
+From: Jai Luthra <jai.luthra@ideasonboard.com>
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>, Tomasz Figa <tfiga@chromium.org>, Marek Szyprowski <m.szyprowski@samsung.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, Hans Verkuil <hans@jjverkuil.nl>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Kieran Bingham <kieran.bingham@ideasonboard.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>, Naushir Patuck <naush@raspberrypi.com>, Stefan Wahren <wahrenst@gmx.net>, Paul Elder <paul.elder@ideasonboard.com>, linux-media@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Date: Fri, 18 Dec 2026 00:22:29 +0530
+Message-ID: <179753354930.199878.6617830684316040779@freya>
+User-Agent: alot/0.13.dev36+g0928cd14e
 
-From: Zhi Wang <zhiw@nvidia.com>
+Hi Jacopo,
 
-The host must negotiate the RPC protocol with the booted GSP plugin
-before sending instance configuration.
+Quoting Jacopo Mondi (2026-12-14 15:44:50)
+> Hi Jai, a few more nitpicks while having worked a bit more on the
+> driver
+>=20
 
-After observing the plugin's ready marker, initialize the shared RPC
-buffers and submit the existing typed version-negotiation request
-through the instance's PluginRpc channel.
+Thanks for the second-pass of review. I've fixed most of the nits, except
+some, mostly those that deal with the firmware. Only quoting those below:
 
-Co-developed-by: Eliot Courtney <ecourtney@nvidia.com>
-Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
----
- drivers/gpu/nova-core/vgpu/commands.rs       | 20 ++++++++++++++++----
- drivers/gpu/nova-core/vgpu/fw/commands.rs    |  1 -
- drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs |  2 --
- drivers/gpu/nova-core/vgpu/instance.rs       |  3 +++
- 4 files changed, 19 insertions(+), 7 deletions(-)
+> On Wed, Nov 18, 2026 at 11:38:17PM +0530, Jai Luthra wrote:
+> > From: Naushir Patuck <naush@raspberrypi.com>
+> >
+> > The BCM2835 ISP is a fixed-function hardware block that performs image
+> > processing on Bayer, RGB, and YUV frames. It produces two processed
+> > video outputs at different resolutions and can generate statistics for
+> > Bayer inputs. The hardware is not accessible directly, so this driver
+> > programs it through the VCHIQ MMAL interface.
+> >
+> > As the topology cannot be represented as a simple V4L2 M2M device, we
+> > register a media device with 5 video nodes: one output (sink), two
+> > capture (processed frames), one metadata capture (statistics), and one
+> > metadata output (config parameters). The VCHIQ firmware supports two
+> > concurrent users, so instantiate two identical media graphs.
+> >
+> > ISP configuration uses the V4L2 extensible parameters framework through
+> > the dedicated params node, allowing userspace to batch multiple
+> > parameter blocks (black level, gamma, CCM, lens shading, etc.) in a
+> > single buffer that is applied on the next frame boundary.
+> >
+> > Signed-off-by: Naushir Patuck <naush@raspberrypi.com>
+> > Co-developed-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> > Co-developed-by: Jai Luthra <jai.luthra@ideasonboard.com>
+> > Signed-off-by: Jai Luthra <jai.luthra@ideasonboard.com>
+> > Tested-by: Paul Elder <paul.elder@ideasonboard.com>
+> > Reviewed-by: Paul Elder <paul.elder@ideasonboard.com>
+> > ---
+> > Changes in v6:
+> > - Update usage of vc_sm_cma_int_handle() which is now renamed to
+> >   vc_sm_cma_get_vc_handle()
+> > Changes in v5:
+> > - Fix warnings reported by media-ci (coccinelle, smatch etc.)
+> >   - Use struct_group() around the fields we want to memcpy from UAPI pa=
+ram
+> >     struct to the anonymous structs inside mmal_parameter_isp_parameters
+> >   - Don't use complicated pointer arithmetic and instead write
+> >     mmal_param->_mmal_substruct.update =3D 1 explicitly
+> >   - Only check for IS_ERR and not IS_ERR_OR_NULL for output of
+> >     vb2_core_expbuf_dmabuf()
+> >   - Check node->id against array bounds
+> > Changes in v4:
+> > - Set ISP_NUM_INSTANCES to 1 until we have proper support for
+> >   multiplexing ISP instances (Laurent)
+> > - Add a new struct mmal_parameter_isp_parameters {} in mmal-parameters.h
+> >   to send combined updates the firmware (Dave)
+> > - Rework bcm2835-isp-params.c to use the above and save expensive
+> >   messages over IPC boundary (Dave)
+> > - Test if the firmware supports the single struct, and fail with an
+> >   error message asking the user to update their firmware if not (Dave)
+> > - Check for retval of isp_set_param() and print error messages if it
+> >   fails
+> > - Various cleanups and suggestions (Paul)
+> > ---
+> >  Documentation/admin-guide/media/bcm2835-isp.dot    |   14 +
+> >  Documentation/admin-guide/media/bcm2835-isp.rst    |   78 +
+> >  Documentation/admin-guide/media/v4l-drivers.rst    |    1 +
+> >  .../userspace-api/media/v4l/meta-formats.rst       |    1 +
+> >  .../media/v4l/metafmt-bcm2835-isp.rst              |  108 ++
+> >  MAINTAINERS                                        |    9 +
+> >  drivers/media/platform/broadcom/Kconfig            |    1 +
+> >  drivers/media/platform/broadcom/Makefile           |    1 +
+> >  .../media/platform/broadcom/bcm2835-isp/Kconfig    |   15 +
+> >  .../media/platform/broadcom/bcm2835-isp/Makefile   |    4 +
+> >  .../broadcom/bcm2835-isp/bcm2835-isp-common.h      |   50 +
+> >  .../broadcom/bcm2835-isp/bcm2835-isp-fmts.h        |  558 ++++++++
+> >  .../broadcom/bcm2835-isp/bcm2835-isp-params.c      |  516 +++++++
+> >  .../broadcom/bcm2835-isp/bcm2835-v4l2-isp.c        | 1494 ++++++++++++=
+++++++++
+> >  drivers/media/v4l2-core/v4l2-ioctl.c               |    2 +
+> >  include/linux/raspberrypi/mmal-parameters.h        |  155 +-
+> >  include/uapi/linux/media/broadcom/bcm2835-isp.h    |  530 +++++++
+> >  include/uapi/linux/videodev2.h                     |    2 +
+> >  18 files changed, 3527 insertions(+), 12 deletions(-)
+> >
+> > diff --git a/Documentation/admin-guide/media/bcm2835-isp.dot b/Document=
+ation/admin-guide/media/bcm2835-isp.dot
+> > new file mode 100644
+> > index 000000000000..cda3defe2d99
+> > --- /dev/null
+> > +++ b/Documentation/admin-guide/media/bcm2835-isp.dot
 
-diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-core/vgpu/commands.rs
-index 54285cace160..fa41f6943c2d 100644
---- a/drivers/gpu/nova-core/vgpu/commands.rs
-+++ b/drivers/gpu/nova-core/vgpu/commands.rs
-@@ -39,11 +39,15 @@
-     },
-     sbuffer::SBufferIter,
-     vgpu::{
--        fw::commands::{
--            AssignedVfVgpuType,
--            VgpuProperties,
--            VgpuPropertiesSchema, //
-+        fw::{
-+            commands::{
-+                AssignedVfVgpuType,
-+                VgpuProperties,
-+                VgpuPropertiesSchema, //
-+            },
-+            RpcMessage,
-         },
-+        gsp_plugin_rpc::PluginRpc,
-         instance::Gfid,
-         Dbdf,
-     },
-@@ -271,3 +275,11 @@ pub(super) fn send_cleanup(dev: &device::Device, cmdq: &Cmdq<'_>, gfid: Gfid) ->
-     dev_dbg!(dev, "cleanup: gfid={} done\n", gfid.get());
-     Ok(())
- }
-+
-+/// Negotiate the host protocol with a bootloaded GSP plugin.
-+pub(super) fn negotiate_plugin_version(
-+    dev: &device::Device,
-+    rpc: &mut PluginRpc<'_, '_>,
-+) -> Result {
-+    rpc.rpc_call(dev, RpcMessage::VersionNegotiation, &[])
-+}
-diff --git a/drivers/gpu/nova-core/vgpu/fw/commands.rs b/drivers/gpu/nova-core/vgpu/fw/commands.rs
-index d8aab1419696..48acc54a467b 100644
---- a/drivers/gpu/nova-core/vgpu/fw/commands.rs
-+++ b/drivers/gpu/nova-core/vgpu/fw/commands.rs
-@@ -34,7 +34,6 @@
- use super::bindings;
- 
- /// Message types supported by the nova-core plugin RPC channel.
--#[expect(dead_code)]
- #[derive(Clone, Copy)]
- #[repr(u32)]
- pub(crate) enum RpcMessage {
-diff --git a/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs b/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
-index 13e18bf77f9a..92cb21aac96f 100644
---- a/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
-+++ b/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
-@@ -65,7 +65,6 @@ pub(super) fn comm(&self) -> &CommBufferRegion<'pool, 'gpu> {
-     }
- 
-     /// Initialize the control and response buffers for the first RPC.
--    #[expect(dead_code)]
-     pub(super) fn init_rpc(&mut self) -> Result {
-         self.comm.initialize()?;
-         self.message_sequence = 0;
-@@ -82,7 +81,6 @@ fn next_sequence(&self) -> u32 {
-     }
- 
-     /// Write one RPC message, ring the VF doorbell, and wait for its response.
--    #[expect(dead_code)]
-     pub(super) fn rpc_call(
-         &mut self,
-         dev: &device::Device,
-diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-core/vgpu/instance.rs
-index f360e8329833..6ddd7ebb2b60 100644
---- a/drivers/gpu/nova-core/vgpu/instance.rs
-+++ b/drivers/gpu/nova-core/vgpu/instance.rs
-@@ -31,6 +31,7 @@
- 
- use super::{
-     commands::{
-+        negotiate_plugin_version,
-         send_bootload,
-         send_cleanup,
-         send_shutdown,
-@@ -161,6 +162,8 @@ impl<'res> VgpuInstance<'_, 'res> {
-     fn activate(&mut self, vgpu: &VgpuManagerInner<'res>) -> Result {
-         let dev = vgpu.dev;
-         self.bootload(dev, vgpu.cmdq, vgpu.fifo_engine_list)?;
-+        self.plugin_rpc.init_rpc()?;
-+        negotiate_plugin_version(dev, &mut self.plugin_rpc)?;
- 
-         Ok(())
-     }
+...
+
+>=20
+> > +V4L2 extensible parameters framework using a dedicated params node.
+> > +
+> > +The media topology registered by the driver is represented below:
+> > +
+> > +.. _bcm2835-isp-topology:
+> > +
+> > +.. kernel-figure:: bcm2835-isp.dot
+> > +    :alt:   Diagram of the default media pipeline topology
+> > +    :align: center
+> > +
+> > +The media graph registers the following video device nodes:
+> > +
+> > +- bcm2835-isp-output0: output device that queues frames to the ISP inp=
+ut.
+> > +- bcm2835-isp-capture0: capture device for the main processed output.
+> > +- bcm2835-isp-capture1: capture device for the secondary processed out=
+put.
+> > +- bcm2835-isp-stats2: metadata capture device for ISP statistics.
+>=20
+> why is this 'stats2' ? where are stats0 and stats1 ?
+>=20
+> Same question for output0, there are no other outputs what does the 0
+> means ?
+>=20
+
+The numbers are mostly to match with the MMAL instance port numbers, but I
+agree stats2 is a bit odd. Ah maybe I should directly set node->name and
+drop node->id altogether.
+
+> Also, and this might be just me, yes it's a V4L2 output device, but
+> naming the node where frames are input to 'output' is not ideal imho.
+> I would be fine with 'input' here, but I'll let you decide if it's
+> worth it or not
+>=20
+
+I see for PiSP we use the input/output terminology for userspace, so I
+think we can switch it to that here too for consistency.
+
+While I am avoiding changes that break userspace between downstream and
+upstream, but in this case we have already diverged for the node names
+before. (And unicam is also using different node names)
+
+>=20
+> > +- bcm2835-isp-params: metadata output device for ISP configuration par=
+ameters.
+> > +
+> > +bcm2835-isp-output0
+> > +-------------------
+> > +
+> > +Frames to be processed by the ISP are queued to `bcm2835-isp-output0`.=
+ Supported
+> > +input formats include Bayer, RGB, and YUV.
+> > +
+> > +bcm2835-isp-capture0, bcm2835-isp-capture1
+> > +------------------------------------------
+> > +
+> > +The two capture devices return processed images in YUV or RGB formats.=
+ The
+> > +secondary output is typically used for a lower-resolution stream.
+> > +
+> > +bcm2835-isp-stats2
+> > +------------------
+> > +
+> > +The `bcm2835-isp-stats2` node provides per-frame statistics for Bayer =
+inputs as
+> > +metadata buffers. The metadata format is described at
+> > +:ref:`v4l2-meta-fmt-bcm2835-isp-stats`.
+> > +
+> > +bcm2835-isp-params
+> > +------------------
+> > +
+> > +The `bcm2835-isp-params` node accepts configuration buffers that defin=
+e the ISP
+> > +processing parameters to apply on the next frame boundary. The metadat=
+a format
+> > +is described at :ref:`v4l2-meta-fmt-bcm2835-isp-params`.
+
+...
+
+> > +/*
+> > + * Maximum frame dimension of 16384 pixels.  Even though the ISP runs =
+in tiles,
+> > + * have a sensible limit so that we do not create an excessive number =
+of tiles
+> > + * to process.
+> > + */
+> > +#define MAX_DIM 16384U
+>=20
+> I would make this explicit _WIDTH and _HEIGHT
+>=20
+
+Why? I don't see the point given this is anyway arbitrary.
+If there were some hardware constraints for width or height specifically it
+would make more sense.
+
+> > +/*
+> > + * Minimum frame dimension of 64 pixels.  Anything lower, and the tili=
+ng
+> > + * algorithm may not be able to cope when applying filter context.
+> > + */
+> > +#define MIN_DIM 64U
+> > +
+> > +/* Timeout for stop_streaming to allow all buffers to return */
+> > +#define COMPLETE_TIMEOUT (2 * HZ)
+>=20
+> That's quite a timeout, but if it involves firmware, I won't bother
+> asking the reasons behind it
+>=20
+
+Everything involves the firmware, the driver is mostly a V4L2 abstraction
+layer :-)
+
+> > +
+> > +/* Per-queue, driver-specific private data */
+> > +struct bcm2835_isp_q_data {
+>=20
+> This really is the node format
+>=20
+> > +	/*
+> > +	 * These parameters should be treated as gospel, with everything else
+> > +	 * being determined from them.
+> > +	 */
+>=20
+> I fail to get what this actually means
+>=20
+
+I'm of course not the original author, but I guess this means we derive all
+MMAL port settings using the values popoulated in this struct as the
+ultimate source of truth.
+
+I'll drop the existing comments and replace it with this on top:
+
+/* Current active V4L2 format for the node, used to configure the MMAL port=
+. */
+
+As for renaming the struct, if Raspberry Pi folks call this q_data
+consistently, which they do, I'm happy with that. Bikeshedding on naming
+of an internal struct for a decade old device seems a bit pointless :-)
+
+> > +	unsigned int bytesperline;
+> > +	unsigned int width;
+> > +	unsigned int height;
+> > +	unsigned int sizeimage;
+> > +	enum v4l2_colorspace colorspace;
+> > +	enum v4l2_ycbcr_encoding ycbcr_enc;
+> > +	enum v4l2_xfer_func xfer_func;
+> > +	enum v4l2_quantization quantization;
+> > +	const struct bcm2835_isp_fmt *fmt;
+> > +};
+
+...
+
+> > +
+> > +	for (i =3D 0; i < ARRAY_SIZE(translations); i++) {
+> > +		if (color_space =3D=3D translations[i].v4l2_value)
+> > +			return translations[i].mmal_value;
+> > +	}
+> > +
+> > +	return MMAL_COLOR_SPACE_UNKNOWN;
+> > +}
+> > +
+> > +static void setup_mmal_port_format(struct bcm2835_isp_node *node,
+> > +				   struct vchiq_mmal_port *port)
+> > +{
+> > +	struct bcm2835_isp_q_data *q_data =3D &node->q_data;
+> > +
+> > +	port->format.encoding =3D q_data->fmt->mmal_fmt;
+> > +	/* Raw image format - set width/height */
+> > +	port->es.video.width =3D (q_data->bytesperline << 3) / q_data->fmt->d=
+epth;
+>=20
+> Reading get_bytesperline() and this I'm not sure I understand the fw
+> expectations on the image size, but that's unrelated to the driver,
+> I'm just curious
+>=20
+
+I know as much as you do :-)
+
+> > +	port->es.video.height =3D q_data->height;
+> > +	port->es.video.crop.width =3D q_data->width;
+> > +	port->es.video.crop.height =3D q_data->height;
+> > +	port->es.video.crop.x =3D 0;
+> > +	port->es.video.crop.y =3D 0;
+> > +	port->es.video.color_space =3D translate_color_space(q_data->colorspa=
+ce);
+> > +};
+> > +
+> > +static int setup_mmal_port(struct bcm2835_isp_node *node)
+> > +{
+> > +	struct bcm2835_isp_dev *dev =3D node_get_dev(node);
+> > +	unsigned int enable =3D 1;
+> > +	int ret;
+> > +
+> > +	v4l2_dbg(2, debug, &dev->v4l2_dev, "%s: setup %s[%d]\n", __func__,
+> > +		 node->name, node->id);
+> > +
+> > +	vchiq_mmal_port_parameter_set(dev->mmal_instance, node->port,
+> > +				      MMAL_PARAMETER_ZERO_COPY, &enable,
+> > +				      sizeof(enable));
+> > +	setup_mmal_port_format(node, node->port);
+> > +	ret =3D vchiq_mmal_port_set_format(dev->mmal_instance, node->port);
+> > +	if (ret < 0) {
+> > +		v4l2_dbg(1, debug, &dev->v4l2_dev,
+> > +			 "%s: vchiq_mmal_port_set_format failed\n",
+> > +			 __func__);
+> > +		return ret;
+> > +	}
+> > +
+> > +	if (node->q_data.sizeimage < node->port->minimum_buffer.size) {
+> > +		v4l2_err(&dev->v4l2_dev,
+> > +			 "buffer size mismatch sizeimage %u < min size %u\n",
+> > +			 node->q_data.sizeimage,
+> > +			 node->port->minimum_buffer.size);
+> > +		return -EINVAL;
+> > +	}
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static int bcm2835_isp_mmal_buf_cleanup(struct mmal_buffer *mmal_buf)
+> > +{
+> > +	mmal_vchi_buffer_cleanup(mmal_buf);
+> > +
+> > +	if (mmal_buf->dma_buf) {
+> > +		dma_buf_put(mmal_buf->dma_buf);
+> > +		mmal_buf->dma_buf =3D NULL;
+> > +	}
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static int bcm2835_isp_node_queue_setup(struct vb2_queue *q,
+> > +					unsigned int *nbuffers,
+> > +					unsigned int *nplanes,
+> > +					unsigned int sizes[],
+> > +					struct device *alloc_devs[])
+> > +{
+> > +	struct bcm2835_isp_node *node =3D vb2_get_drv_priv(q);
+> > +	unsigned int size;
+> > +
+> > +	if (setup_mmal_port(node))
+> > +		return -EINVAL;
+> > +
+> > +	size =3D node->q_data.sizeimage;
+> > +	if (size =3D=3D 0) {
+>=20
+> This is not possible as setup_mmal_port() checks that
+>=20
+>=20
+> 	if (node->q_data.sizeimage < node->port->minimum_buffer.size) {
+> 		return -EINVAL;
+>=20
+
+node->port->minimum_buffer.size and node->q_data.sizeimage (for stats) are
+all populated by values that come from firmware messages.
+
+It may be a good idea to keep these around as sanity checks, even if the
+firmware might not see much changes these days that could break it.
+
+...
+
+> > +static void bcm2835_isp_node_stop_streaming(struct vb2_queue *q)
+> > +{
+> > +	struct bcm2835_isp_node *node =3D vb2_get_drv_priv(q);
+> > +	struct bcm2835_isp_dev *dev =3D node_get_dev(node);
+> > +	int ret;
+> > +
+> > +	v4l2_dbg(1, debug, &dev->v4l2_dev, "%s: node %s[%d], mmal port %p\n",
+> > +		 __func__, node->name, node->id, node->port);
+> > +
+> > +	init_completion(&dev->frame_cmplt);
+> > +
+> > +	/* Disable MMAL port - this will flush buffers back */
+> > +	ret =3D vchiq_mmal_port_disable(dev->mmal_instance, node->port);
+> > +	if (ret)
+> > +		v4l2_err(&dev->v4l2_dev,
+> > +			 "%s: Failed disabling %s port, ret %d\n", __func__,
+> > +			 node_is_output(node) ? "i/p" : "o/p",
+> > +			 ret);
+> > +
+> > +	while (atomic_read(&node->port->buffers_with_vpu)) {
+> > +		v4l2_dbg(1, debug, &dev->v4l2_dev,
+> > +			 "%s: Waiting for buffers to be returned - %d outstanding\n",
+> > +			 __func__, atomic_read(&node->port->buffers_with_vpu));
+> > +		ret =3D wait_for_completion_timeout(&dev->frame_cmplt,
+> > +						  COMPLETE_TIMEOUT);
+> > +		if (ret <=3D 0) {
+> > +			v4l2_err(&dev->v4l2_dev,
+> > +				 "%s: Timeout waiting for buffers to be returned - %d outstanding\=
+n",
+> > +				 __func__,
+> > +				 atomic_read(&node->port->buffers_with_vpu));
+> > +			break;
+> > +		}
+> > +	}
+> > +
+> > +	atomic_dec(&dev->num_streaming);
+>=20
+> I understand it's tiny but I guess there might be a window here
+>=20
+> thread 1                thread 2
+>=20
+> atomic_dec =3D 1
+>                         atomic_dec =3D 0
+>=20
+> atomic_read =3D 0         atomic_read =3D 0
+>=20
+> I would rather use a spinlock here to protect access to
+> num_streaming by caching its value
+>=20
+>         unsigned int num_streaming;
+>         scoped_guard(spinlock_irq, &dev->lock) {
+>                 atomic_dec(&dev->num_streaming);
+>                 num_streaming =3D atomic_read(&dev->num_streaming);
+>         }
+>=20
+>         if (num_streaming =3D=3D 0) {
+>=20
+>         }
+>=20
+> If you always protect num_streaming with the spinlock I guess you can
+> even avoid using atomic_t
+>=20
+
+Spinlocks seem to be an overkill, I found out about `atomic_dec_and_test`
+which seems well suited here.
+
+> > +	/* If all ports disabled, then disable the component */
+> > +	if (atomic_read(&dev->num_streaming) =3D=3D 0) {
+> > +		ret =3D bcm2835_isp_params_drop_ls_ref(dev->params);
+> > +		if (ret) {
+> > +			v4l2_err(&dev->v4l2_dev,
+> > +				 "%s: Failed dropping LS buffer, ret %d\n",
+> > +				 __func__, ret);
+> > +		}
+
+...
+
+> > +	v4l2_dbg(1, debug, &dev->v4l2_dev,
+> > +		 "%s: Calculated bpl as %u, size %u\n", __func__,
+> > +		 q_data->bytesperline, q_data->sizeimage);
+> > +
+> > +	setup_mmal_port_format(node, node->port);
+> > +	ret =3D vchiq_mmal_port_set_format(dev->mmal_instance, node->port);
+> > +	if (ret) {
+> > +		v4l2_err(&dev->v4l2_dev,
+> > +			 "%s: Failed vchiq_mmal_port_set_format on port, ret %d\n",
+> > +			 __func__, ret);
+> > +		ret =3D -EINVAL;
+> > +	}
+> > +
+> > +	if (q_data->sizeimage < node->port->minimum_buffer.size) {
+>=20
+> Can this happen ?
+>=20
+
+<It may be a good idea to keep these around as sanity checks, even if the
+firmware doesn't really change much these days>
+
+> > +		v4l2_err(&dev->v4l2_dev,
+> > +			 "%s: Current buffer size of %u < min buf size %u - driver mismatch=
+ to MMAL\n",
+> > +			 __func__,
+> > +			 q_data->sizeimage,
+> > +			 node->port->minimum_buffer.size);
+> > +		ret =3D -EINVAL;
+> > +	}
+> > +
+> > +	v4l2_dbg(1, debug, &dev->v4l2_dev,
+> > +		 "%s: Set format for type %d, wxh: %dx%d, fmt: %08x, size %u\n",
+> > +		 __func__, f->type, q_data->width, q_data->height,
+> > +		 q_data->fmt->fourcc, q_data->sizeimage);
+> > +
+> > +	return ret;
+> > +}
+
+...
+
+> > +	switch (queue->type) {
+> > +	case V4L2_BUF_TYPE_VIDEO_OUTPUT:
+> > +		vfd->device_caps =3D V4L2_CAP_VIDEO_OUTPUT | V4L2_CAP_STREAMING;
+> > +		node->id =3D index;
+> > +		node->vfl_dir =3D VFL_DIR_TX;
+> > +		node->name =3D "output";
+> > +		if (node->id >=3D ARRAY_SIZE(dev->component->input))
+> > +			return -EINVAL;
+>=20
+> How is this possible ?
+>=20
+
+While the number of ISP inputs and outputs are assumed to be fixed by the
+driver, the arrays for input/output nodes in dev->component are populated
+by the firmware on runtime.
+
+Of course, I am not aware of a different number of input or output nodes
+exposed by any firmware variant for BCM2835 derivative SoCs, but I am not
+the best person on firmware questions. I will keep this around though as it
+doesn't hurt.
+
+> > +		node->port =3D &dev->component->input[node->id];
+> > +		break;
+> > +	case V4L2_BUF_TYPE_VIDEO_CAPTURE:
+> > +		vfd->device_caps =3D V4L2_CAP_VIDEO_CAPTURE | V4L2_CAP_STREAMING;
+> > +		/* First Capture node starts at id 0, etc. */
+> > +		node->id =3D index - BCM2835_ISP_NUM_OUTPUTS;
+> > +		node->vfl_dir =3D VFL_DIR_RX;
+> > +		node->name =3D "capture";
+> > +		if (node->id >=3D ARRAY_SIZE(dev->component->output))
+> > +			return -EINVAL;
+> > +		node->port =3D &dev->component->output[node->id];
+> > +		break;
+> > +	case V4L2_BUF_TYPE_META_CAPTURE:
+> > +		vfd->device_caps =3D V4L2_CAP_META_CAPTURE | V4L2_CAP_STREAMING;
+> > +		node->id =3D index - BCM2835_ISP_NUM_OUTPUTS;
+> > +		node->vfl_dir =3D VFL_DIR_RX;
+> > +		node->name =3D "stats";
+> > +		if (node->id >=3D ARRAY_SIZE(dev->component->output))
+> > +			return -EINVAL;
+> > +		node->port =3D &dev->component->output[node->id];
+> > +		break;
+> > +	}
+> > +
+...
+
+> > +/* Unregister one of the /dev/video<N> nodes associated with the ISP. =
+*/
+> > +static void bcm2835_unregister_node(struct bcm2835_isp_node *node)
+> > +{
+> > +	struct bcm2835_isp_dev *dev =3D node_get_dev(node);
+> > +
+> > +	v4l2_dbg(2, debug, &dev->v4l2_dev,
+> > +		 "Unregistering node %s[%d] device node /dev/video%d\n",
+> > +		 node->name, node->id, node->vfd.num);
+> > +
+> > +	if (node->registered) {
+> > +		video_unregister_device(&node->vfd);
+> > +		vb2_queue_release(&node->queue);
+>=20
+> Or use
+>                 vb2_video_unregister_device();
+>=20
+> That's it, mostly nitpicking, hope it's not too much of it before your
+> next version.
+>=20
+> Thanks
+>   j
+>=20
+
+Thanks,
+    Jai
