@@ -1,100 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495756;
-	b=DIkwox4ZLsHsSIuzrD02y0BqhY+T/UGhRSnJxZOntEAZ9GONwN3duJoHsOM9unkftil1
-	 bAWBxJWjroJv88sGh8gzNCQxRYRMtHkuHnC7RAOAlkvBe4UrCMlAZazrGTFzmw33A0ilt
-	 zRCxaf+tJQs0mm9GarG6VF+7lUNhmUy8bihwgXb0Z2LGopSDW3fheKq+ScAqHghWZWEU9
-	 fdxY7GFWURyAmmtVR1s2gi0qzgOlQRtpQ6jBnwBmPg0h+DcRYvD6Jcm2dhbyx9YckFF2b
-	 jx3BumAuMTxrxLnbFtwTt0bfpMhIikkxZV3KbSSuW/IsWOlDp7IfQ09Q9h5KtuQN8Bw==
+	t=1797495775;
+	b=FjP0iTnxpEAp/OJAQ/UaFZftgIpqSyeoNeZztwMcmksCZoQkITv9TcgZmzdAG9chfjrL
+	 wPiGGQOfwnJE7wI0gaK/JVQgDdcoag60oCkdxhUxIJpQkXc1OFSjOnLVkjZ0whUtowFeN
+	 8jan1JvavcEz5dSHmXEkJJeH8yHskrOE4HuP46stadQc9TfzxSiXxZ05lytkFKUlAGxrZ
+	 zP8QnOz8UOfncpfHbSxQNsLktyd0jC97FTIIyyXrEWOCjO9F9s0qowt7KACFmIZ8WiNxc
+	 1jomnpB/24SyYE7W3T/NEoYZR0drIFivPqI2udeymaHMv78Ss/tTapgU0pEo4QjyXRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495756;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2Fzx0Qk0UC/dHxG9qELZ5WiADHzh4ICZy/XCqwOVhHo=;
-	b=MgbS/IEsysH0ZTb6yERrL4sRzY2+Xe3RIIa7p/i8+GMUVOeCqfTqcbQbI6QVUSbKM4KJ
-	 pECZpZ1z6TxEyGhLSZKJpOBpOtAyLi1cWmymOzis3xmq3EC9C1ZBWAdhUQkpmz1ImlAga
-	 7PprDapXd7a6s+XcjXAHHpZ4OVdX3pf8cKzPmOLqwI/f3cyDD9oPk3wXEL3eZcpi+KoK5
-	 v8qw4dyq2zXPiZ2HwJ9kYnlH0PfaisnY5311tIkksKsT4tdYg9Wz/gPqw59q4f89BCWzY
-	 MECQuDvkbJp6W5YKrMMX+DtDyfkY0Tc+iZ4BVxpnkFTiHlYZA6Q4jT06Fh59raTkKWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495775;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qAiR/svYRRDEbyk1TaCUBYw9Toiw5WJlJ4xWeleqmZQ=;
+	b=F33R7jU5t8gbi2UgE/LEhrKA/TB7MevJKaUBKpgKYIC/255IDdbbVufucfDx6sD6n8jQ
+	 jdp2nhuroi1tv9U/K/jvcfpUtU9wDwSnmgvROPU459ZvKMPtrlOWijPO8YlEfeEjzQ3DJ
+	 iPkVIirF5VVSZXOYm9GkcRrXh4r86JowlT/oJNY8J+onLwzjF6m4mF0CvCIF9T6fvydrG
+	 6xELiJhKWhwSYbIfGDSzyDSH993lkqsTvFl0b/Nb0E8P8kNA9b31upVkB80gWBNxmdh5N
+	 /nLvDkS6WjyB7BFViJeSGjTmJojxni+efBdOW+7nUA4xE8yt+WVy+UxUz6anGeeba0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyPoogHJ;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.149
+Received: from out28-149.mail.aliyun.com (out28-149.mail.aliyun.com [115.124.28.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54256606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54256606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyPoogHJ
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e06f5f4816so14097b3a.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:22:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797495756; x=1798100556; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2Fzx0Qk0UC/dHxG9qELZ5WiADHzh4ICZy/XCqwOVhHo=;
-        b=zyPoogHJgx5Ap58kclBepD+1TOXpnhIs1+sMO9zxDzJCHaqC5wDKHKy5XUQaSEXPEQ
-         uLER7jc8B+uQZstPDoioUyE8/t4Plf7UsLeB3yVDQHSBRBIot4ijq5qNyX150KcAFZ0p
-         0k6LbI1mjVCX8IfTfW6piyYEEiQv+A5NP/uS9PMUsYTrMYrnD43dp7xIZysvUgHvfxIv
-         axtmRk4vBeWSCdpVF93s5twyt0ruOYKyEdttMGMbZESCWYreMjo/pSYQ3Zsff4+YkD7I
-         WQ83pikhKCUU730bqJfToIZcvsc3zqvBXOZuWiT+gTbuLJyv8nAP4uUu5A+U/KyGSqTR
-         qZQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797495756; x=1798100556;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2Fzx0Qk0UC/dHxG9qELZ5WiADHzh4ICZy/XCqwOVhHo=;
-        b=Qdct4AXayZd+QztkeFZCbFQTnRfP1CP3HYXiBNLqtcOqCz2vsa6UpUJXtIFNMby1Kz
-         llP3tNsweWdmVr1K/C1BZClqEFy45qfNVxZU1rG/QiiXFdaWFNbjKvLcv4665Jgq2S47
-         yioK9Y2jkW46Dxbtf0OQ4F7vO93RVT/e39XBIhM4mWpP7LCLuGZ1HuMO+Mlvoth2m0zi
-         c6vNNpUYEMFYH3UHrs8FIu4EkFf+Pjw4DTi0poIRPjCBhO0YhekBKnkanEyQQffaAc+6
-         MeelI34OVqBmcNgMR7fJDqee7cLHndJNff1OWVeHz20XtCVzb8OTNEzYYWlmDdka+twq
-         JaCA==
-X-Forwarded-Encrypted: i=1; AL+hErFuxaLbraYb6Xz3EUBbbTmX4vJMbVYQxZac4t8yd/zu0XqddeAoU3oUHB9peUb7mkfA8SoanEh31P4Th5c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhWBSVbB0H1rVAIXEGdA20tWjPlZlkHokClsq2tethQFWGwmVT
-	CsQY7K0fHcH42IurUaZQG4+9vcSWqokUfXqdWbKZrvQ7TLN52vtIemKM
-X-Gm-Gg: AZFdTZfiag+XdE82nb0Y/C+x5pmTpjb9Q0pePgPbc7gw0V1onzjrUP9TT2rrEvqJh70
-	UA2wiccvnDXAsLE0rJhI2dLiXOCJJrDUISgPTEayHu4DXnk4wclE/bTXn8HLtYU/LjORVvHZ2Bc
-	SFiV5sqr9s0FLxjtFJJjtFBb8nh9325oUtLsVb6ZYsnJuZmu94snMeZFVJ1HZq9fw8O/hbrcEg8
-	ntn6orJPmuJK9rKxifprW211K/phdq9IxwZXbnKhPGliW+5a0/jCQ+Xymj2J8ARyCEPkhtuUNxf
-	DiGdftBbXb4IS1rl77W3gYlf9ae3DfhN73G+uPpuGTjJ6T/Q/p/EGlMLWEjazEpWnygVpd1GGsh
-	ZJ21XlN9BmMHJXb5oSfmyKQBwibm91Y5H/mhfYvK+uPMphVxXtcO5cgLh7PPfwilYLtzWb4/CeW
-	PNZICG7kG97tNt9M6EceVY7MtK64gePtCzh6BkF7dgMewok1B7JgkYZW8IHMEj3ewpRt4n0Ad8X
-	CRc4sx1uf130zZ4W00azf0Qm2h8337lN9CxdSxbjhdRQMAJGlxfoLDDO6aM0PiRN8rdMLWekXDy
-	rjam7PrnfqyD6f+mQhS1+gev4sqQDXa5FPVGexrg43f4ummiJrWk1g==
-X-Received: by 2002:a05:6a00:c2c2:10b0:8a0:8863:4427 with SMTP id d2e1a72fcca58-8f210f2d2d6mr1007013b3a.3.1797495755563;
-        Thu, 17 Dec 2026 00:22:35 -0800 (PST)
-Received: from localhost.localdomain ([240e:36d:b07:b1e0::a60])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c3esm7417094b3a.11.2026.12.17.00.22.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:22:35 -0800 (PST)
-From: Jianfeng Liu <liujianfeng1994@gmail.com>
-To: linux-usb@vger.kernel.org,
-	devicetree@vger.kernel.org
-Cc: lujianhua000@gmail.com,
-	fshao@chromium.org,
-	Jianfeng Liu <liujianfeng1994@gmail.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] dt-bindings: usb: describe the Xiaomi Elish keyboard MCU
-Date: Thu, 17 Dec 2026 16:21:56 +0800
-Message-ID: <20261217082218.451648-2-liujianfeng1994@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217082218.451648-1-liujianfeng1994@gmail.com>
-References: <20261217082218.451648-1-liujianfeng1994@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E005606A31D;
+	Thu, 17 Dec 2026 08:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E005606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07877432|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.388862-0.000781421-0.610357;FP=9425964596267146334|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=27;RT=27;SR=0;TI=SMTPD_---.kPy-rIe_1797495762;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kPy-rIe_1797495762 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 16:22:43 +0800
+Message-ID: <f35ec225-0db4-4380-b873-64d6b47ed46d@open-hieco.net>
+Date: Thu, 17 Dec 2026 16:22:42 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,88 +45,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/20 v4] sched/eevdf: Add min slice check when selecting
+ CPU
+To: Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com,
+ peterz@infradead.org, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org,
+ lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org,
+ tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
+ sched-ext@lists.linux.dev
+Cc: qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com,
+ sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
+ elif.topuz@arm.com, qiliang.yuan@linux.dev
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-8-vincent.guittot@linaro.org>
+Content-Language: en-US
+From: Li kunyu <likunyu@open-hieco.net>
+In-Reply-To: <20261211141119.1442608-8-vincent.guittot@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The Xiaomi Mi Pad 5 Pro connects its detachable keyboard cover through
-a Nanosic WN8031F MCU hard wired to a USB host port. The MCU firmware
-enumerates as 3206:3ffc.
+Hi Vincent,
 
-Describe its 3.3 V and 1.8 V supplies and optional notification
-interrupt. Use the common pinctrl properties for board pin states.
+On 12/11/2026 10:11 PM, Vincent Guittot wrote:
+> @@ -9096,14 +9119,14 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
+>  
+>  	for_each_cpu_wrap(cpu, cpus, target + 1) {
+>  		if (has_idle_core) {
+> -			i = select_idle_core(p, cpu, cpus, &idle_cpu);
+> +			i = select_idle_core(p, cpu, cpus, &idle_cpu, &slice_cpu);
+>  			if ((unsigned int)i < nr_cpumask_bits)
+>  				return i;
+>  
+>  		} else {
+>  			if (--nr <= 0)
+> -				return -1;
+> -			idle_cpu = __select_idle_cpu(cpu, p);
+> +				goto abort_idle_cpu;
+> +			idle_cpu = __select_idle_cpu(cpu, p, &slice_cpu);
+>  			if ((unsigned int)idle_cpu < nr_cpumask_bits)
+>  				break;
+>  		}
+> @@ -9112,6 +9135,10 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
+>  	if (has_idle_core)
+>  		set_idle_cores(target, false);
+>  
+> +abort_idle_cpu:
 
-Signed-off-by: Jianfeng Liu <liujianfeng1994@gmail.com>
----
+I'd like to share my view. When we cannot select an idle CPU, we could try using
+idle CPUs in the nohz mask of the LLC scheduling domain. The code is as follows:
 
-Changes in v2:
-- Identify the Nanosic WN8031F MCU.
-- Use common pinctrl properties, order interrupts after reg, and simplify
-  the example.
++#ifdef CONFIG_NO_HZ_COMMON
++	if (idle_cpu == -1) {
++		int nohz_idle_cpu = 0;
++		struct sched_domain *sd = highest_flag_domain(target, SD_SHARE_LLC);
++		struct cpumask *nohz_cpumask;
++               if (sd)
++                       nohz_cpumask = sched_domain_span(sd);
++               else
++                       nohz_cpumask = nohz.idle_cpus_mask;
++
++               /* Look for idle CPUs within the LLC sched domain. */
++               for_each_cpu_and(nohz_idle_cpu, nohz.idle_cpus_mask, nohz_cpumask) {
++                       if (!available_idle_cpu(nohz_idle_cpu))
++                               continue;
++
++                       if (!cpumask_test_cpu(nohz_idle_cpu, p->cpus_ptr))
++                               continue;
++
++                       idle_cpu = nohz_idle_cpu;
++			break;
++               }
++	}
++#endif /* CONFIG_NO_HZ_COMMON */
 
- .../usb/xiaomi,elish-keyboard-mcu.yaml        | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml
+As mentioned above, if the code performs one final idle CPU lookup in
+select_idle_cpu when NOHZ is supported, do you think this final attempt is
+necessary?
 
-diff --git a/Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml b/Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml
-new file mode 100644
-index 0000000000000..081270f488ec5
---- /dev/null
-+++ b/Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml
-@@ -0,0 +1,55 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/usb/xiaomi,elish-keyboard-mcu.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Xiaomi Elish keyboard MCU
-+
-+maintainers:
-+  - Jianfeng Liu <liujianfeng1994@gmail.com>
-+
-+description:
-+  The Nanosic WN8031F MCU on the Xiaomi Mi Pad 5 Pro is hard wired to a USB
-+  host port and connects the detachable keyboard cover to the host.
-+
-+allOf:
-+  - $ref: usb-device.yaml#
-+
-+properties:
-+  compatible:
-+    const: usb3206,3ffc
-+
-+  reg: true
-+
-+  interrupts:
-+    maxItems: 1
-+    description: MCU notification on KB_AP_I2C_INT_N.
-+
-+  dvddh-supply:
-+    description: Switched 1.8 V supply connected to the DVDDH_BE1 pin.
-+
-+  vddh-supply:
-+    description: 3.3 V supply connected to the VDDH pin.
-+
-+required:
-+  - compatible
-+  - reg
-+  - dvddh-supply
-+  - vddh-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    usb {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        keyboard@1 {
-+            compatible = "usb3206,3ffc";
-+            reg = <1>;
-+            dvddh-supply = <&vreg_s4a_1p8_mcu>;
-+            vddh-supply = <&vreg_kb_3p3>;
-+        };
-+    };
+> +	if (idle_cpu == -1 && !choose_sched_slice_rq(cpu_rq(target), p) && slice_cpu != -1)
+> +		*best = slice_cpu;
+> +
+>  	return idle_cpu;
+>  }
+>  
+
 -- 
-2.47.3
+thanks,
+kunyu
 
