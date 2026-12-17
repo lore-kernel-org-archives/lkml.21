@@ -1,50 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524624;
-	b=ncX0D6lgkJGGSiTk7CX2h5CpYwpf/xMqI85iVbLTpXgEZ7meFyE16XIq6vi3Ww7F/hNY
-	 yLEzUAZhsF5IZAsZScvrNRG+OeIlTGHhZYveXoK/RkuNZNt3prPwwb0+CyiAsdRg32Txw
-	 6IipFQUWzAwH0v8JLrQXawQe54vYj06AeRKw+4gWtc7/GSsCPSKad1wwe2MDPtHW9o4QK
-	 Lqk9iEQbQvGaydCAz1/0vwlqOi03oa3e7FWN8EFExs8MljhbAUZw2Hic/eq6PiFnEogAL
-	 wV8quRI5/I03xrvriiPhkyHiz79jLkNm71WD1ik/35VayVzLBu4enUIsJLyjPOrOpxw==
+	t=1797524632;
+	b=oanpNN+XYuxF1Ol54qJ7dq/rbC9z83lbguqVqGg8exVBXaLdZYDD13Y+834+ehYRSvio
+	 ksSUHTthsKusT+o9AplRLtiDL3LR10igFjZ2ToVPorjs/HKcArcRzHNcDsH5u4tXsvc35
+	 rAyxqtiAb4b/uPvTXoIAuA/vobHBgmqBz6iHGkHvyK07c7XG3KnUbYD9jc87jIQZgh2Rx
+	 ULLdXNH4nrcOEm4xBNCqJcYKttzZ3idTL0hpWTq5FKEslkAchwkzp5/tlWdqNfO5cO7UQ
+	 5s4Y82QfoQYosSO7vXwl/Sn/yEtc5M/hr6CASAbvKF3bofsbHUmtH+Uaj9gduXNtmHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524624;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=puqSg6bbAadN39vHP91k0yA42cPnqFVG4r8EdnY2yAQ=;
-	b=1GLtbzeUPFCIH2PISPGBGyy488RTTfysiFiGz2XBWwS/xJey4zib/adfH53dhp3LnA6Q
-	 BJE5WTIGs/0bJvx3iabt/qpPEASnhRB5RSxYuLU901TRallafjh7WOnoCKHnvarpFFF0Y
-	 H6JGMOGR2SsgVIvH2No0VEjcCaGLieiH6dXzd1Fs969m3Umnmq3Fj07iVR4nQFZjbqDlB
-	 Ofek4qrcgWyh560jgy1ZbapL5GY/LuTXTR1Uxixyx6gTSqQs66J5SHj818tqRSkRfbugv
-	 nBr3W1f9Bb0ORJFLazRmx2qwRPZZA/ajyR5kwLBVwZ9346Fl0lgAjMUJe4yNa/fhNUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524632;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=emv3A+U9dyZvGvgCSNCSdLJ2yloKzch4Gken/iHW4EQ=;
+	b=ACKnzp1ag5DcJIeRt7F5E5K1JBUqkxEeKE8GnlUKvLEHqQva6owHv2WmVifhGeggDZy/
+	 1V3zpADmaPHvh3kEIrjcyD+7NQttDkIyq0vzYYHyIeUyMXBP7lZP621N+H4Zm+UrZqc9N
+	 vYxOCKVkkU6Yd8xZWUFLYHVnr3WV6bUqCqC+hlWEQcgpCZNLOR9f4l0ajUX/1HOp2ePOL
+	 bBDYHiOJ1X8PV8LqwuXlC1dlQwwv+mWX9ocd+SgpwBgPhOGSYB/Q5wic0vvSYod7HGeF7
+	 7xRw3OObCX7oVP7UiGbNQpMdokTVljoRVNAGpBFE7Eo8bA+rr4l4qqXyS9rHkY8+2DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdOKBNkt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u5U5+hbM;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B19606A332;
-	Thu, 17 Dec 2026 16:23:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EDD7606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:23:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EDD7606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdOKBNkt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A92D1F000DE;
-	Thu, 17 Dec 2026 16:23:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524623;
-	bh=puqSg6bbAadN39vHP91k0yA42cPnqFVG4r8EdnY2yAQ=;
-	h=Date:From:To:Cc:Subject;
-	b=FdOKBNktIdlvxB0+tA8nL/ahfABntTMqPuqekEyJ3cwustXmflJloQmP7da3bE/St
-	 jCLIamLlK8LyEcDWPD/TfiiDeGzOgRalB4G4lxpRYY5BnH6MOvUBaUDajWvMCRMoX+
-	 4PipcNnTwXXeqc3NOqrbAhJUWgHILTsYAFD9yeZGk5pjkeD1FAwhk7JFdzXSSnj+hY
-	 FZx940271C8FLVNuTrASrvuJCxZ+16+Pe+qTJomX5c3Iq05xZ+dIsCjnBm18Pjt9Sk
-	 GT+299hxD8K1ekT/SdhNimwtbuCrXD5cgcKyxVBLIvpHsBAhPh9uqxWatZeKQ/FT3d
-	 d7KEgrL17qSTQ==
-Date: Thu, 17 Dec 2026 16:23:40 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linux Next Mailing List <linux-next@vger.kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: linux-next: Tree for Dec 17
-Message-ID: <ayQMjGIEeOVZulZ8@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u5U5+hbM
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id AB6DF1A1B03;
+	Thu, 17 Dec 2026 16:23:50 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 770EF60439;
+	Thu, 17 Dec 2026 16:23:50 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9CD11103C1F87;
+	Thu, 17 Dec 2026 17:23:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797524629; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=emv3A+U9dyZvGvgCSNCSdLJ2yloKzch4Gken/iHW4EQ=;
+	b=u5U5+hbM2SIuIbIpYbhCrZocP+vEvHgnOBQcL05PAJEzkdiista9QMXexS6E1aeA5APY0H
+	TxEkkIOwKk7ygoFJYU7DXeyKPW/AK3ocvZ+RkZzdXnKfoWNXFRrueLx4JiT2/P5gKecr/l
+	2uQbqO7Z8/0enBpPF+fHnbfB1BR3/xrv1iRaEDlOI8omMspUwGqd1DqvjOIRIdDAXOAqtR
+	1WgAmqqX+jofBv1z8TkVCL3zpx/r3Tzl3vhT83/dyYGNsNIxC+7rpBW+VS4Hy56H6XK81D
+	0q2Wd6Ptk6Qug09cIjOZ5NNCbZfXjErRjKeddaXrtO4D0toYpSnpnW1w/KKkxw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+Subject: [PATCH v3 0/3] spi: ma35d1-qspi: Fix continuous reads
+Date: Thu, 17 Dec 2026 17:22:52 +0100
+Message-Id: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v3-0-d3ed245d2435@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,83 +62,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="lEN5EaNgX2ouh9xD"
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/52NwQ6CMBAFf4X07BraAkVP/ofxUOgCm0iLLaKG8
+ O8WLsajHue9ZGZmAT1hYMdkZh4nCuRsBLlLWN1p2yKQicxEKgrOeQkPspWzBu5DGD3qnmwLvZa
+ 54XALA0Ht7AjxMNDQEwTqUiqsNaqCRefgMc5b73yJ3FEYnX9t+Ymv67+liUMKmKdFoY3ABuWpc
+ m68kt3XrmdraxIfv+DqV7+I/uygVZUriVWWfvuXZXkDCCRhQkwBAAA=
+X-Change-ID: 20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-2ea837ecae76
+To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Mark Brown <broonie@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Steam Lin <stlin2@winbond.com>, linux-spi@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Miquel Raynal <miquel.raynal@bootlin.com>
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
+The controller is arbitrarily limiting the size of the SPI
+accesses. Patch 1 drops that limitation, which makes it suitable for
+flash continuous reads.
 
---lEN5EaNgX2ouh9xD
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Patch 2 is a general improvement follow-up.
 
-Hi all,
+Patch 3 is a proposal to step up as co-maintainer of the MA35D1 SPI
+controller driver, because I do care about it at the moment and
+constantly seeing it break is a bit annoying.
 
-I will be on holiday for the last two weeks of the year, I might do some
--next runs if I'm near a suitable computer (I expect things to be quiet)
-but there will doubtless be some missing ones.
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+---
+Changes in v3:
+- Rebased on linux-spi/next
+- Link to v2: https://lore.kernel.org/r/20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v2-0-49a7b573eb40@bootlin.com
 
-Note that github downtime meant most if not all github trees were not
-updated today.
+Changes in v2:
+- Collect tags.
+- Add a second yielding point upon 4kiB transfers through the regular
+  SPI API.
+- Link to v1: https://lore.kernel.org/r/20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com
 
-Changes since 20261216:
+---
+Miquel Raynal (3):
+      spi: ma35d1-qspi: Drop a pure software limitation
+      spi: ma35d1-qspi: Reschedule during long PIO transfers
+      MAINTAINERS: Add myself as Nuvoton MA35D1 SPI controller driver maintainer
 
-The alpha-magnus tree acquired a conflict with the perf tree.
+ MAINTAINERS                   |  7 +++++++
+ drivers/spi/spi-ma35d1-qspi.c | 23 +++++++++--------------
+ 2 files changed, 16 insertions(+), 14 deletions(-)
+---
+base-commit: 2ba66b26621dbe9fb204975cc4b6c6d5f6202bc3
+change-id: 20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-2ea837ecae76
 
-The arm-soc tree acquired a conflict with Linus' tree.
+Best regards,
+-- 
+Miquel Raynal <miquel.raynal@bootlin.com>
 
-The nand tree acquired a conflict with the mtd tree.
-
-The crypto tree acquired a conflict with the origin tree.
-
-The crypto tree acquired a conflict with the arm-soc tree.
-
-Non-merge commits (relative to Linus' tree): 20989
-
-
-----------------------------------------------------------------------------
-
-I have created today's linux-next tree at
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
-are tracking the linux-next tree using git, you should not use "git pull"
-to do so as that will try to merge the new linux-next release with the
-old one.  You should use "git fetch" and checkout or reset to the new
-master.
-
-You can see which trees have been included by looking in the Next/Trees
-file in the source.  There is also the merge.log file in the Next
-directory.  Between each merge, the tree was built with a defconfig
-for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
-an arm64 build of various kselftests, a KUnit build and run on arm64,
-and a native build of tools/perf.  After the final fixups (if any), I do
-an x86_64 modules_install followed by builds for x86_64 allnoconfig,
-arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
-ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
-sparc64 defconfig and htmldocs.
-
-Below is a summary of the state of the merge.
-
-I am currently merging 435 trees (counting Linus' and 132 trees of bug
-fix patches pending for the current release).
-
-Stats about the size of the tree over time can be seen at
-http://neuling.org/linux-next-size.html .
-
-Thanks to Paul Gortmaker for triage and bug fixes.
-
---lEN5EaNgX2ouh9xD
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmskDIsACgkQJNaLcl1U
-h9BdJQf/YRMzihNtpAllU2VzhDZzhn5an2M0mb3fPp9n/nmBaDIL18cg+J2eXahF
-rA8DOosMghVkzh3AjPfGWy980g8jLUcI1EcqyYyFOB5fpO32Kwek7ImW8lvrcmRN
-YwFbeVemZSojkYi3M7MkgcRTFtlUBqHq0ITLONfoLQ54H4t41fMcZ1qBKzTfX/sn
-jJ9/dIGiddQvZEDDona81W5zQyulOhfJ/Rr5ezqzPzU4wTEc68VSmg7lQh+YHobp
-+WpHIrrdkOLJCM6WQJ3wEcuw3pcwWKLRYtjz71pAXPajJnVEd3H/89JTSosrErJS
-oJSBcTpbUuM6o46/ya+hpHylSgr3/A==
-=KnAQ
------END PGP SIGNATURE-----
-
---lEN5EaNgX2ouh9xD--
