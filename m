@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532429;
-	b=GFNvWMTYWEPEXFYYmaurpWlyUbc8KgQ6ZH3x17TjYHFpOIfI++Pu+TTOQHuZpKaM9C59
-	 0ElrLhdKVK/VsvZB3jzuYBGGmCgaT5oLdFH7inAtNhQ1jAaxR8pzo1QvtPy/B3QFMnijO
-	 FJnzJAb+Jcl8Xx0ROVC3w5ufkY6iZzZ81U4x7dX0PGJuRYlim1wdgVwcvcqTWl2LgDlMX
-	 RlLr8YxjQ4thid86EpgJe7OPv93WY7fCM0nLr2h2JpAvKLttU47sO3Omg0jIO/C9ewNQ/
-	 CkkHceX6loaoh7R3ktIme5SQ86ndDbi9FJ+J+pdf18AqF3AYBztdNZzwBpcg9B+WKow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532429;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6JVQ0S4mdsRAT9wcZa17c9hGuwjFhdC1cj/BeX5w1Kc=;
-	b=Lxlfg84tpu0Fy7Hod3MlBK92mpGnxWe20b+v5rbaHN+36at9/8Q1VRPIyoyKBaI8MXDn
-	 vDA1m2nA73T50fc/ccT1TLgpN9lz9b8XS728ODQmF1LLMQ2XoN3xOBtOyknZFIDUos0+1
-	 uZKnBDIeGJIkP929u4onsra4cLyPmn2DLnlBXaAD77E5illqB9J+4MoTMke7rcUQ8ivjq
-	 MDEQBelwj3V8fNx+5WkUPRw/xD028wzo+/rdDqMxEs7Lcip8MI3LhBPZmZ3Q22Kxs1a47
-	 JeMoN2PU5+OkZ9mq77hRu4NqVZF4IbEECbAL+sSk9XsQit1gNsCkOBY13edijvnbxoA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IGZY6pVd;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797532466;
+	b=zXG2sxCqbVjKWn/TGRPALbmtXsusDaXQ3tu2DiNvGJV8Xzg0GL7BqmmsDMcJKqG9/kyq
+	 nKcoHHugk21VJS1gFN6NKrjxSRauwAj9ZfA4qOugtZHzYnqwufCwItuHcbvHNIRkU6DXd
+	 UeYJXwHcf0D+Zm5Jr7qpWA9OwSA2q7/R9kD3uqQ4bfUYNBpmbiDSxy5BjyLLIMsGz84UJ
+	 pxDNrvmYnai5jGyU9y/+AyMXklBA+AfWTYFpOlaxIjYOhqgWdg82amQdxTzcjR04VDVkc
+	 +lg23XCT2E4hNEQBlinFO4GsaanLDPBOKzMC+yxiCGFb8uaMFXFJC5v/oR6lPJ9X0Dw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532466;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=zHHlv5JK0tQJweMbSenk8FN7eYq/3XukeR6dQPG86JQ=;
+	b=EyrXY3Mx+nL0DumQ6h4eFVuY7RjMxijTA4C8EVjdECcfcFnMQgQETXcPOmitFvqsGews
+	 bhnPeWp+r6jg0CzjDz1pvcurwp53KevCYB7Ee+jWiuGQ7//FMqXr8100Hk88Cr97i0D1y
+	 b/cn00pQyO6Xe5zMC/CdDp12PxNbMfVp4DSN10eosrU1sesGF0f7xSU6wfjWSUD6QTVhn
+	 C+6MfBv2kt2XeSDy1epPSN6A0tuV9vvbFV1HWGbduoQKkt3HZzNejohlsbyyahg22ZToJ
+	 dL1b9NXvnkWgDjMVX0i7vnEjJFqoRzXqUYwZZAQB0NjG99fSaHgexBV2wzvN4skcHNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZEqQ9KN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3087606A323;
+	Thu, 17 Dec 2026 18:34:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZEqQ9KN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797532466;
+	b=VThl76hiy/NshxENY4TQEXwN+F5znDHQoD673O10XFv0BjtwYdL1x9kXk0/JjtgB2IMT
+	 5Zp7no9JC63BQ/igFDvRflD3OXPQXPpPArvMWUawr9Tk+0ItPoVXLLzwo3XLUSnKcYD2d
+	 VdbGk0XHBLSG0iS6O9OHdi7KVs5+odTeYUO2TpVtJ4y4PV2EueByvdh++74S49amCjK5D
+	 DjcLAFGX81rwGLy4nfIhaGcHxotjT/NjhuDD85NCCIYzNKWNFeUWtuxOizmJoZeTvCz/p
+	 jwI1AkE4ju2QUHgzL/2WpdXgO3yMMkzLTdqiuZ1Z7HRFETe+7TCR16StoYVBeRg5Lbw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797532466;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=zHHlv5JK0tQJweMbSenk8FN7eYq/3XukeR6dQPG86JQ=;
+	b=pIw/WS51l0xHo9mbVjwiRfvKTJ6IQRAuAEf4kciikyJirxbGCb5fjE96CmGZj+spBOlq
+	 faYRjbjl+ibJCi8ZHinCqU94XvJqa1qzEIbJrv20TNaG1Vf3Gn1ctuUWZyMyRWQ6dCPw/
+	 Fl/wBLo1DWauwNBncpOZUuIko/HrPsdRFOaRIZzamfifas5KmCwCz88j3Dwwqy9L4OxMw
+	 8WQ+UZqXmT1BljlxWskxe+7zTIRq+Sv2RjAFgrerI2bNrytCFlP3KJYTDbPb7CUInHpaH
+	 1Q+tFpfu5Lq0XaDBSxcaPjI51dRRbzDRBVlZ1JZKkdOmw2Tkxrv4shUjhElFJ0SyQfA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 095C2606A32D;
-	Thu, 17 Dec 2026 18:33:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 095C2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IGZY6pVd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797532427;
-	bh=DuJz13r90PpQj6co2et72iliMpaxRe5nelrNQg7YEeg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=IGZY6pVd2TfzjO+a4nHiMh0TQgGTcKgrtmwm0P3NmZhyQ0cz3ZRI/1sIVH4pdrs6T
-	 gjwb86QkOwdtHK8Bx8qDvr5InShuctF6AQtOCgRsyAkoOjDN/wcrplO21KsH8oo1tn
-	 EFAC1OKz38MMVSl+0mpLH5sMP0lMJ2Pg8mgDgjXcAYqUVmjF6+SPfgzPDX+w1dzAI5
-	 2Y5OS8rwgF3BX3f2zokxAGMKgTY7nNfxUSvIN5xgGTGoNLNUTPnEJihZ9oXvxXtLlt
-	 w5lRf9vrvXnSS2rbQuPbGUk6us7ribiX9fr/iWXz15WTXDcHENrFAneyahwLWFSfIE
-	 /js4sQRxiK7+A==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3BCD617E0183;
-	Thu, 17 Dec 2026 19:33:45 +0100 (CET)
-Message-ID: <fa65db7a-1752-4ef7-8618-97f7b88b11d9@collabora.com>
-Date: Thu, 17 Dec 2026 20:33:44 +0200
+	by smtp.kernel.org (Postfix) with ESMTPS id 0AF4D1F000DA;
+	Thu, 17 Dec 2026 18:34:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797532466;
+	bh=zHHlv5JK0tQJweMbSenk8FN7eYq/3XukeR6dQPG86JQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DZEqQ9KNclC+idAmIwxs8ueVmLbqIFSUVGU/xgieQzPkGepM2lslpjvbs8aedg9Xa
+	 G10Cksmo3C2TxUM+GG0PD+6weNtT0Se0cUkPhgMXdwtO/nlbRJN51TbKfRqXmjb75t
+	 maKI1nLBGhwotPJ9FpC1Dx7qgxmK6xXHuZXNvxhEYf9/8/TjCInYIyPFSXkQewbAgk
+	 KG4CM+4S2OL3wkGi7Ki7EDbhmgHkPoZ7g3YezlwltWjGR2gEWjNwWq2I8+srCDykeE
+	 Rir7tZyLRqzyFtSdc1hxv9721hOrWBGa1loTqPQkPkNMEidf13BALeTNI1xSJVTkn2
+	 GQZgaMxtBpBiA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8A7F241200;
+	Thu, 17 Dec 2026 18:34:25 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 18:34:24 +0000
+Subject: [PATCH wpan v3 2/2] mac802154: Fix the cleanup after a failed
+ start
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,107 +83,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 68/74] drm/connector: Remove
- drmm_connector_hdmi_ini2()
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Andrzej Hajda
- <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>,
- Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
- =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
- Raphael Gallais-Pou <rgallaispou@gmail.com>, Sandy Huang
- <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Andy Yan <andy.yan@rock-chips.com>, Algea Cao <algea.cao@rock-chips.com>,
- Daniel Stone <daniels@collabora.com>, Liu Ying <victor.liu@nxp.com>,
- Phong LE <ple@baylibre.com>, Helge Deller <deller@gmx.de>
-Cc: kernel@collabora.com, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org,
- linux-fbdev@vger.kernel.org, Diederik de Haas <diederik@cknow-tech.com>
-References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
- <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
- <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
- <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
- <DNN7GWGWVQ9U.2RVJH0YD8D4TH@bootlin.com>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <DNN7GWGWVQ9U.2RVJH0YD8D4TH@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-wpan-v3-2-dd4004475a78@gmail.com>
+References: <20261217-wpan-v3-0-dd4004475a78@gmail.com>
+In-Reply-To: <20261217-wpan-v3-0-dd4004475a78@gmail.com>
+To: miquel.raynal@bootlin.com, alex.aring@gmail.com
+Cc: davem@davemloft.net, linux-wpan@vger.kernel.org, 
+ michael.hennerich@analog.com, linux-kernel@vger.kernel.org, 
+ pabeni@redhat.com, horms@kernel.org, kuba@kernel.org, edumazet@kernel.org, 
+ netdev@vger.kernel.org, andrew+netdev@lunn.ch
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797532463; l=5393;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=DIBTufzqTOIudut3QiiWuY9kB6gU4JnkCpbXktUCt+w=;
+ b=MR4ymTZ6hmp5zq//8mMhuJauz1RpSqFaX6alm92C2AXRHJUhEDYmfl8YnkW3WSFVElrNNFzzG
+ mw03EaXkfJ5ByN+8zwjPn4x8RSrgvSjV/js2jDSllB/4tO+6mVf2r3U
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-Hi Luca,
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-On 12/17/26 8:05 PM, Luca Ceresoli wrote:
-> Hi Cristian,
-> 
-> On Fri Dec 11, 2026 at 6:43 PM CET, Cristian Ciocaltea wrote:
->> Hi Luca,
->>
->> On 12/11/26 4:30 PM, Luca Ceresoli wrote:
->>> Hello Cristian,
->>>
->>> On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
->>>> All callers have been converted to the new drmm_connector_hdmi_init()
->>>> signature.  Remove the transitional drmm_connector_hdmi_ini2() function,
->>>> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
->>>>
->>>> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
->>>> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
->>>
->>> Any news about removing the old drmm_connector_hdmi_ini2()?
->>>
->>> As of current drm-misc-next it is used only by tests, so I guess the test
->>> need to be converted to the new _init() API first. After all, testing a
->>> function that is unused outside of testing is pretty useless, isn't it? :)
->>>
->>> So I was wondering whether you have a specific series to do that.
->>
->> Yes, this is handled in [1].  We could merge the first 20 patches if Maxime is
->> happy with:
->>
->>   [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject connectors lacking HDMI funcs
->>
->> The remaining 5 patches are just tests that need R-b/A-b, and some of them have
->> a runtime dependency on a couple of commits from drm-misc-fixes that haven't
->> been merged back to drm-misc-next yet.
->>
->> Now I'm wondering why b4 didn't pick you among the target email recipients. The
->> only bridge-related changes in that series are for
->> drivers/gpu/drm/tests/drm_bridge_test.c, so I've just done a quick test:
->>
->>   $ scripts/get_maintainer.pl --file drivers/gpu/drm/tests/drm_bridge_test.c
->>   Maarten Lankhorst <maarten.lankhorst@linux.intel.com> (maintainer:DRM DRIVERS AND MISC GPU PATCHES)
->>   Maxime Ripard <mripard@kernel.org> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:7/10=70%,authored:4/10=40%,removed_lines:114/120=95%)
->>   Thomas Zimmermann <tzimmermann@suse.de> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:3/10=30%)
->>   David Airlie <airlied@gmail.com> (maintainer:DRM DRIVERS)
->>   Simona Vetter <simona@ffwll.ch> (maintainer:DRM DRIVERS)
->>   Luca Ceresoli <luca.ceresoli@bootlin.com> (commit_signer:5/10=50%,authored:2/10=20%)
->>   [...]
->>
->> So you are not listed as maintainer, and b4 seems to trigger separate
->> invocations, and both exclude non-maintainers:
->>
->>   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nol
->>   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nom
->>
->> I added you manually to the recipients list in the cover letter so you won't
->> miss the next revision(s).
-> 
-> And indeed I got the v3 in my inbox, and reviewed it. Thanks! :)
+at86rf230_start(), adf7242_start() and mcr20a_start() enable the
+interrupt and then do more work that can fail. They return the error
+with the interrupt still enabled. adf7242 also leaves its RX calibration
+work queued.
 
-Thanks for your quick review!
+mac802154 does not handle a failed start() the same way everywhere. When
+the interface is opened, it returns the error and does not call stop().
+The interrupt stays enabled, and the next start() enables it again. When
+the scan worker restarts the device, the scan cleanup calls stop() after
+the failed start().
 
-I'm preparing v4 addressing some (minor) findings from Sashiko, and if there are
-no objections I'm going to merge the first 19 patches (the one mentioned above
-has been dropped).
+Let start() clean up after itself when it fails, as atusb_start()
+already does, and do not call stop() for it:
 
-Regards,
-Cristian
+ - Clear local->started in drv_start() if start() fails, so that
+   drv_stop() returns early.
+ - Disable the interrupt on the error paths of the three drivers, and
+   cancel the calibration work in adf7242.
+
+Both parts are in one patch, because each of them alone would leave the
+interrupt unbalanced when a restart fails during a scan.
+
+Calling stop() from drv_start() instead would not be safe for at86rf230.
+When its state change times out, at86rf230_start() returns while an
+asynchronous recovery still uses lp->state, and at86rf230_stop() would
+use the same object again right away.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: e6f7ed9dc116 ("at86rf230: add support for sleep state")
+Fixes: 7302b9d90117 ("ieee802154/adf7242: Driver for ADF7242 MAC IEEE802154")
+Fixes: 22e8860cf8f7 ("net: ieee802154: fix missing checks for regmap_update_bits")
+Cc: stable@vger.kernel.org
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+ drivers/net/ieee802154/adf7242.c   | 10 +++++++++-
+ drivers/net/ieee802154/at86rf230.c |  7 ++++++-
+ drivers/net/ieee802154/mcr20a.c    |  8 ++++++--
+ include/net/mac802154.h            |  2 ++
+ net/mac802154/driver-ops.h         |  4 ++++
+ 5 files changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ieee802154/adf7242.c b/drivers/net/ieee802154/adf7242.c
+index cc7ddc40020f..47e71788b1ed 100644
+--- a/drivers/net/ieee802154/adf7242.c
++++ b/drivers/net/ieee802154/adf7242.c
+@@ -697,13 +697,21 @@ static int adf7242_ed(struct ieee802154_hw *hw, u8 *level)
+ static int adf7242_start(struct ieee802154_hw *hw)
+ {
+ 	struct adf7242_local *lp = hw->priv;
++	int ret;
+ 
+ 	adf7242_cmd(lp, CMD_RC_PHY_RDY);
+ 	adf7242_clear_irqstat(lp);
+ 	enable_irq(lp->spi->irq);
+ 	set_bit(FLAG_START, &lp->flags);
+ 
+-	return adf7242_cmd_rx(lp);
++	ret = adf7242_cmd_rx(lp);
++	if (ret) {
++		disable_irq(lp->spi->irq);
++		cancel_delayed_work_sync(&lp->work);
++		clear_bit(FLAG_START, &lp->flags);
++	}
++
++	return ret;
+ }
+ 
+ static void adf7242_stop(struct ieee802154_hw *hw)
+diff --git a/drivers/net/ieee802154/at86rf230.c b/drivers/net/ieee802154/at86rf230.c
+index f1adca942e3d..416ed8e210d8 100644
+--- a/drivers/net/ieee802154/at86rf230.c
++++ b/drivers/net/ieee802154/at86rf230.c
+@@ -913,11 +913,16 @@ static int
+ at86rf230_start(struct ieee802154_hw *hw)
+ {
+ 	struct at86rf230_local *lp = hw->priv;
++	int ret;
+ 
+ 	at86rf230_awake(lp);
+ 	enable_irq(lp->spi->irq);
+ 
+-	return at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
++	ret = at86rf230_sync_state_change(lp, STATE_RX_AACK_ON);
++	if (ret)
++		disable_irq(lp->spi->irq);
++
++	return ret;
+ }
+ 
+ static void
+diff --git a/drivers/net/ieee802154/mcr20a.c b/drivers/net/ieee802154/mcr20a.c
+index d7e076397550..7d4a7f8f6e07 100644
+--- a/drivers/net/ieee802154/mcr20a.c
++++ b/drivers/net/ieee802154/mcr20a.c
+@@ -533,16 +533,20 @@ mcr20a_start(struct ieee802154_hw *hw)
+ 	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL2,
+ 				 DAR_PHY_CTRL2_SEQMSK, 0x0);
+ 	if (ret < 0)
+-		return ret;
++		goto err_disable_irq;
+ 
+ 	/* Start the RX sequence */
+ 	dev_dbg(printdev(lp), "start the RX sequence\n");
+ 	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL1,
+ 				 DAR_PHY_CTRL1_XCVSEQ_MASK, MCR20A_XCVSEQ_RX);
+ 	if (ret < 0)
+-		return ret;
++		goto err_disable_irq;
+ 
+ 	return 0;
++
++err_disable_irq:
++	disable_irq(lp->spi->irq);
++	return ret;
+ }
+ 
+ static void
+diff --git a/include/net/mac802154.h b/include/net/mac802154.h
+index d72006a85f02..5aa5de396ebc 100644
+--- a/include/net/mac802154.h
++++ b/include/net/mac802154.h
+@@ -134,6 +134,8 @@ enum ieee802154_hw_flags {
+  *
+  * start: Handler that 802.15.4 module calls for device initialization.
+  *	  This function is called before the first interface is attached.
++ *	  If it fails, it must undo what it did, because stop is
++ *	  not called after a failed start.
+  *
+  * stop:  Handler that 802.15.4 module calls for device cleanup.
+  *	  This function is called after the last interface is removed.
+diff --git a/net/mac802154/driver-ops.h b/net/mac802154/driver-ops.h
+index 1f5fe1df3e10..4e6c5c6d920e 100644
+--- a/net/mac802154/driver-ops.h
++++ b/net/mac802154/driver-ops.h
+@@ -209,6 +209,10 @@ static inline int drv_start(struct ieee802154_local *local,
+ 	smp_mb();
+ 	ret = local->ops->start(&local->hw);
+ 	trace_802154_drv_return_int(local, ret);
++	/* A failed start() cleans up after itself, do not call stop() for it */
++	if (ret)
++		local->started = false;
++
+ 	return ret;
+ }
+ 
+
+-- 
+2.34.1
+
+
