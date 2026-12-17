@@ -1,85 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542737;
-	b=iOTkaeEetJkQVY2Ve+krMgf84MuFX5ZUgJzNamf/nRyVANsl2+/kDkHddOLvCFoDuhd1
-	 t1kxGlnu9WYMSvG3ECIcGSifTW5c2MieNkuMTC6u1sxcSUOC6usClsnZrivFZ/06Wd1mM
-	 n/X8ZS5jtR700b6o7bWZvvhjGER2ZcQA3P85grty/iibTY5BLkR/gI83Q0SH9jvgaogkX
-	 Uxi4e4IBossACL6L+7jfimFcty0N7A+1dQ1lkC+RBwT5ZIDQUIeOVNOVAsYClqKgc9VnA
-	 evYMnr06V3/8Tw7gEywosVGE7Z2QwvWBsumUZ+XtjRuxkqOQghYmKlm91pTdCqVRynw==
+	t=1797542813;
+	b=eYWCdAF3rfU3Z7ABAQVWXH1BjkEtc64t46DGMcaJzqrc1LkddcPOO2AimksELMYUZGXB
+	 DAKbI8uTXyTjzovkVSUm6ga8ozKnR6WH/KdrzH7fwwLk8R7IaC0SRu6cbiEaO/Gxkqyhm
+	 oGPeU/6/PIcu7hp/yHzcKW8+LyK2faYSLfa2KijAr8M3UCuhDvxJdQM+YciGXbC3oHQcI
+	 SwWWB7NBFOxF/lm7+6J8BxH1qdaQaM1RyHLPFFuYiDdw5cJKgnWU2lRf2DmX87RRa7Bl4
+	 RtjSqTGaOUINrhX+z87oIH5SUlpXU29eNRt/T/DlIMZ0VmflpfX/yvlTgxMVY3hx9qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542737;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=f+mtmrIIn8w4MmfArqQtSAstHmaYEm2SFjZ1hjdCUvI=;
-	b=41nRez/OWTDKzmYRz86vSPVbysb4Wk7bJZdzlGpw+PMtrw/wRtUxawQm+uTN/w2CoXwV
-	 K8qVS3JdShSBSaIdhd3+x/wa51MRSUMdB6uOijWSRK76Jc9p9K3HH8mHA8eRl6b18jyrE
-	 ueAwP0hXPscuguXFKQ3wxZaCtnsEQUIdcevqhWLw1JJ9IH3YsNgs+FLo+wpUz9KqmmU1Z
-	 MAA/jrQxQz8XD6jZa7UXjkgMBVvOVIFIPtJanZ2SToVUCT+mFf30vMGh4/oVaVHSf6Xgv
-	 F1b5aEmxJHwiAL2wcy2drsdbDXJulRZfytVPdxOpmkrIZRmu41tGT7iJBvlcRTNuRpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542813;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=7zrJ2EFQNF/TDtJFoNPZ0xBMWm7V9KrEob16OHgjTlg=;
+	b=DVd1pMCyiCLPGXZPJ9zlvAGgIRbpsRBY3U4rI+Kr/5Rs3H6lUyrd/Fx4rxp8INtbY3YK
+	 XSkrPAa2CwsNEmZz4ouJwRAy6VcUA5YMqZEmX+M2yDoC6qF/d+vefQ+0d5Uaj8m76pNru
+	 6BGzyZ7coarUHyWY4gDiGTQrNiwVCTNP7WPW8+FKca2jxjnONCr28VpHsdrcmpZ/3rpTL
+	 wslU4fivg447HNb4yhjP47AZSs96akeJEGKua7HhkKxfCKWP7Ile1VIoJIjjtNFaizQ4C
+	 vOZXweCIZUhZkXXq8sPE3+QRsYfrqZzP5tas53bKdfQLWAvEO/EnmWwxX+NIcEkGICw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EO6lgfla;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XViyNiOL;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEA4606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFEA4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7195606A31D;
+	Thu, 17 Dec 2026 21:26:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7195606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EO6lgfla
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f02f04a426so9211575ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:25:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797542736; x=1798147536; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=f+mtmrIIn8w4MmfArqQtSAstHmaYEm2SFjZ1hjdCUvI=;
-        b=EO6lgflaewfwpWoX7RTarc/K3NFXPPtcBzU6V95YNeQ3SLkRnbciT7fZ2ueJXobPF0
-         hQZEmy/lOp3ZSRnJTY6o4puzPYpR8asYIPVe2rtvKYvZUyiAXtBHszXNHw2tdCFGfGgD
-         TVbno+JrWqRjZnQXo7BgwNCYALt2GOrqNnYO2nKvauv1+pNzAE5aH6ODbtEbyU1uh587
-         oXxlChlOpUgjPdGagpESG2cbz84ueGpMzaWN3VE62zmK1SNAXdQHfdcMqrErQ6sAOea/
-         eWu8jmp5JsZsWDgAK0ClC6YN+Gx9ZVPZ8xZmGqJ5sKyhgCwuMGvoqz1+f3j72+SZUnxC
-         LA6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797542736; x=1798147536;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f+mtmrIIn8w4MmfArqQtSAstHmaYEm2SFjZ1hjdCUvI=;
-        b=e2jrgWBl/nb0VCYAeIU4RCHEUNDhEDFCdWBTC8UD3g3lGn1shKsKypOh8FMCoQ517+
-         IEpw1ELiyd6vvKOqRQrqGlS50hWRPxhZjtMglXuTfZqh3N1dPhCzRi4YsPK//6LMLAB3
-         M6xvTUtMJWEP7JexNl5DpFJ7821UuVU14BYtDCz1nnZXHjpfLsEOUL9I1eBlCE4NmJ/O
-         FR1fBlt86ZOxf+Js119f1sqnxI/Huh1gbnVZnvGRGVe/HLJRokeo4yiZSocTlWJD28Qa
-         J5v1Zvja2e5PKPxgPeMiJ+9NdzxfTBoqkBuLuU+jPR1LnHNoI7xjMD1HQPSu4LmF+ZIU
-         I8dQ==
-X-Forwarded-Encrypted: i=1; AL+hErHhrYWfoaNWYCOXP+UzIEW9Kzd6DopRV5x2Iy7txiIM9Xpi1+JqDfPRIBxftOudFEePuVqaXFTWJXhJr5g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0LLZZo6pKUn6vaC91Hh+vT/wj880Q5oW/8PDgSZraQcPy3Rgq
-	TPQihSbtv60TJ2zB2Ju0Ics30BAFBvSSruIdeSHh2Awf8WDTI7NUFGfvRmd7dI7ajg==
-X-Gm-Gg: AZFdTZd+aTvLGdXX7SzPEIwxxsOCsosNhUTMy8RICDvRGwKvziCG6PreKqhm6YDln12
-	3kHRl+nKgasgu0il0etbvk0ARyttQWRG2sYMDsQ31BCULKv17WxKz+swM9PgEZgNc1AyPA6rmPC
-	cjdwc1sImLdhNl6Cn1X2M1i9CpYJkAvUzxQga/vDDJapDPdQKAz2BjSJ9HzPjWWSX2dGlgHeqkA
-	PhdQP+zIMC2qZH1livbYfYK0juT8ITmdlOLZTFNOad2+GjNxJefptjzxj3F12PVvKT0vfqMoi94
-	OWWJJUNDwxHvooobpFk28kVPtHKhYZ5A6fZeU94In7z1o82KTRJl+c4PiPkVUhzJNzZr0zVPdom
-	7aVVjeVdhP8wISql+hPS0WvCaF0FJFHFhcRoFiFzetcCiHuFmjUKR7XQLW/Siov4hkcMZlu2EJK
-	ihd1I4MjUNtCHIWsG6tuZN4XEqnGbD7EdfhsEzmL+vuuI7J3PRvOu4nr21/pu9hSC95te31fhl0
-	ngTlvGjD5zEJesT3MuyQQ9USbbEMkjg0kHm63XlUj1zW9aX8boDl1G+cOt6kJSC1xYzw6ke/ZL8
-	2AU0wpJxtfYZAugvu1WxgGklqDPzOLOZKL7OvLCpAktIiwgwZWkrWgZ63Yx1QCXNJ0KadMeND0l
-	DGW0IOa3M6Q==
-X-Received: by 2002:a17:902:f792:b0:2f5:33a4:4671 with SMTP id d9443c01a7336-2f56b692cc5mr802555ad.52.1797542735506;
-        Thu, 17 Dec 2026 13:25:35 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56d11sm82262935ad.33.2026.12.17.13.25.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 13:25:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XViyNiOL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797542810;
+	bh=WSVV2U9zJ2nKgfs59gztLoksV6nOKkuTmdccQTTmKNs=;
+	h=From:Subject:Date:To:Cc:From;
+	b=XViyNiOL/y68fE6hVjNDMOmr3JtECCLce+hpasfSIF+gT74zgyTHDube9eJXKixWE
+	 4ZQckj5xn68NFVUpixnRryfg8iHCYsDC2Nw1WSt6/2Hy/oYULh3sjxDS05Q0dD/4EL
+	 97DEfrKffbNB4hQhV9yIxz1GxvegoXzEKXcdQuqWXrZ9c8AKfORgSBIk2kUR5uUh9S
+	 ZhE23zT0B5fIvG/9/+4rpp9nEtT1DbGzb5h2BD9wIlgbm5AOxXgz8BINCDuHedEOf9
+	 39rfd151an2QDu39mvjvaAktLNug0+CmX19pxJBBLHvJXhGE69VQRmZhHF/7RHLLdy
+	 ITH6ZlnA0xCcQ==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7796D17E0474;
+	Thu, 17 Dec 2026 22:26:50 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Subject: [PATCH v4 00/24] drm: HDMI connector API cleanup and HDMI 2.0 test
+ coverage
+Date: Thu, 17 Dec 2026 23:26:33 +0200
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,74 +63,218 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 17 Dec 2026 13:25:33 -0800
-Message-Id: <DNNBPVNBB9C9.C8HJEKDYWXVK@google.com>
-Subject: Re: [PATCH v4 3/3] vfio: selftests: Test BAR write faults after
- clear_refs
-From: "David Matlack" <dmatlack@google.com>
-To: "Mina Almasry" <almasrymina@google.com>, "Alex Williamson"
- <alex@shazbot.org>, "Peter Xu" <peterx@redhat.com>, "Andrew Morton"
- <akpm@linux-foundation.org>, <kvm@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
-Cc: "David Matlack" <dmatlack@google.com>, "Shuah Khan" <shuah@kernel.org>,
- "James Houghton" <jthoughton@google.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
- "Raghavendra Rao Ananta" <rananta@google.com>, "Simon Song"
- <xinmengs@nvidia.com>, "Matt Evans" <matt@ozlabs.org>
-X-Mailer: aerc 0.21.0
-References: <20261211190049.1029532-1-almasrymina@google.com>
- <20261211190049.1029532-4-almasrymina@google.com>
-In-Reply-To: <20261211190049.1029532-4-almasrymina@google.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WQy07EMAxFf6XKmkBefUxX/AdikYehQU0yk7TVo
+ NH8O24rNAgxYmP5Sva59r2QAtlDIX11IRkWX3yKKNRDReyg4ztQ71ATwUTDOVfU5UBtipEOLnh
+ qR9BxPlJ3cAdlO+4sGIK7xwxv/rxxX153XWbzAXZaYevE4MuU8udmvPB17j+PhVNGBYNOS6mF6
+ Jpnm8ZRm5T1o02BrD6LuJGw3CMJJBndOinqmoFWf5HkDxJv75EkkiR0snNCSG7Eb9J1fz7DacZ
+ spz2RW7R9tT/N1M4t1lksWQdDtwBpW7Na1VrIhskeg0Ke0QXwlhD81FfrXcEX+/Td0AjnCY2vX
+ 9SqKcDcAQAA
+X-Change-ID: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb
+To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Diederik de Haas <diederik@cknow-tech.com>, 
+ =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
+ Igor Paunovic <royalnet026@gmail.com>
+X-Mailer: b4 0.15.2
 
-On Fri Dec 11, 2026 at 11:00 AM PST, Mina Almasry wrote:
-> +static int read_hpage_pmd_size(u64 *size)
-> +{
-> +	unsigned long long val;
-> +	FILE *f;
-> +	int ret;
-> +
-> +	f =3D fopen("/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", "r");
+This is the remaining part of "[PATCH v11 00/74] Add HDMI 2.0 support to
+DW HDMI QP TX" [1], to clean up the DRM HDMI connector infrastructure
+and extend the KUnit coverage of the HDMI connector, bridge and
+probe-helper code.
 
-+1 to Vipin's suggestion to move this into lib/sysfs.c, following the
-sysfs_*_get() naming there.
+Patch series structure
+======================
 
-> +static int read_vma_smaps_info(void *vaddr, struct vma_smaps_info *info)
+Patches 1-2 fix the SPD InfoFrame vendor/product copies by using
+strtomem_pad(), so that non-NUL-terminated data is no longer read past
+its end, and define the related field lengths.
 
-[...]
+Patch 3 drops drm_atomic_helper_connector_hdmi_force(), which has no
+users left now that drivers use .force_ctx().
 
-> +static void clear_soft_dirty_refs(void)
-> +{
-> +	int fd;
-> +
-> +	fd =3D open("/proc/self/clear_refs", O_WRONLY);
+Patches 4-6 convert the connector and HDMI tests to
+drmm_connector_hdmi_init() and remove the transitional
+drmm_connector_hdmi_ini2().
 
-Same for the procfs accesses. Move read_vma_smaps_info() and
-clear_soft_dirty_refs() into a new lib/procfs.c (with libvfio/procfs.h),
-alongside lib/sysfs.c, so other tests can use them and the test itself
-stays focused on the fault sequences. Use a procfs_ prefix for them,
-like the sysfs_ helpers (e.g.  procfs_smaps_info_get() and
-procfs_clear_soft_dirty()).
+Patches 7-11 drop the redundant HDMI vendor/product, supported_formats
+and max_bpc fields from the connector, use the SPD InfoFrame field
+length defines, and fix a comment in drmm_connector_hdmi_init().
 
-> +	/*
-> +	 * clear_soft_dirty_refs() stripped write permissions from
-> +	 * vma->vm_page_prot on the unpopulated BAR mapping. Fault it read-only
-> +	 * first, then write to exercise in-place write-upgrade
-> +	 * (wp_huge_pmd/wp_huge_pud).
-> +	 */
+Patches 12-14 fix the conformity of two existing EDID test blobs and add
+a 4K@60Hz EDID with a 600MHz TMDS limit.
 
-Don't refer to specific kernel functions or struct members (e.g.
-vma->vm_page_prot, wp_huge_pmd(), vmf_insert_pfn_pmd()) in selftest
-comments. They will get out of date as the kernel changes. Just describe
-the behavior being exercised, e.g.:
+Patches 15-21 add connector and HDMI state helper tests:
+max_tmds_char_rate initialization and limits, the source-side scrambling
+decision, SPD InfoFrame vendor/product generation, HDMI 2.0 scrambling
+helpers and SCDC resync on hotplug.
 
-	/*
-	 * Clearing soft-dirty write-protects the BAR mapping. Read from the
-	 * BAR first to fault in a read-only huge mapping, then write to it to
-	 * exercise upgrading that mapping to writable.
-	 */
+Patches 22-23 set the supported HDMI version in the bridge tests and add
+HDMI 2.0 bridge connector coverage.
 
-Same for the comment below about zapping the mappings and faulting with
-an initial write. Referencing the kernel functions in the commit message
-is fine though.
+Patch 24 adds .force_ctx() connector callback coverage to the probe
+helper tests.
+
+KUnit runtime dependency
+========================
+
+Please note that a few unit tests are expected to fail until the
+following commits from drm-misc-fixes land in drm-misc-next:
+
+- 59d532e39ea7 ("drm/display: hdmi: Use committed state to decide on SCDC resync")
+- b4146c6155b1 ("drm/display: hdmi: Reset sink scrambling on non-scrambled modesets")
+
+For now I added them as a dependency in b4 to help with Sashiko's review.
+
+[1] https://lore.kernel.org/all/20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com/
+
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+---
+Changes in v4:
+- Collected R-b and A-b tags from Luca
+- Corrected the helper name in "drm/connector: Remove
+  drmm_connector_hdmi_ini2()" commit message (Sashiko)
+- Referred to YCbCr 4:2:0 Capability Map Data Block instead of Video
+  Data Block in "drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz
+  EDID" commit message (Sashiko)
+- Addressed Sashiko findings in "drm/tests: edid: Add 4K@60Hz EDID with
+  600MHz TMDS":
+  * Kept HDMI 1.4b VSDB Max_TMDS_Clock at 340 MHz, as required by spec
+  * Updated commit message to reflect the actual delta from the parent
+    EDID
+- Partially handled Sashiko report on "drm/tests: hdmi: Add HDMI 2.0
+  scrambling helpers coverage"
+  * Used .xfer instead of the deprecated .master_xfer in fake DDC algos
+  * Registered the fake DDC adapter only when a DDC algo is provided
+  * Replaced racy work_busy() checks with flush_delayed_work() and
+    stopped the SCDC work before inspecting the fake sink registers
+- Fixed Sashiko findings in "drm/tests: probe-helper: Add .force_ctx()
+  callback coverage"
+  * Handled -EDEADLK injected by CONFIG_DEBUG_WW_MUTEX_SLOWPATH in the
+    contender kthread
+  * Collected the contender result and wait for its exit via
+    kthread_stop_put(), to avoid UAF on timeout, module text UAF on exit
+    and a data race on the shared result field
+- Link to v3: https://patch.msgid.link/20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com
+
+Changes in v3:
+- Dropped patch "drm/display: hdmi-state-helper: Reject connectors
+  lacking HDMI funcs" (Maxime)
+- Updated "drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage"
+  * Moved fake DDC adapter registration to a dedicated function and
+    called it unconditionally in __connector_hdmi_init()
+  * Replaced dummy accept_scrambler_{enable,disable}() callbacks with
+    count_scrambler_{enable,disable}()
+  * Reused connector states in test cases instead of creating new ones
+  * Created dedicated set of functions to avoid modifying input data,
+    including an alternative DDC algorithm where .master_xfer() is
+    always failing
+- Reworked sync_scdc_test_init() helper in "drm/tests: hdmi: Verify SCDC
+  resync on hotplug") to make use of the alternative DDC algo for
+  testing the IO error conditions
+- Added the aforementioned patches required for the KUnit runtime as b4
+  dependencies to help with Sashiko's review
+- Rebased onto the most recent drm-misc-next
+- Link to v2: https://patch.msgid.link/20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com
+
+Changes in v2:
+- Collected R-b and A-b trailers from Maxime
+- Pointed the Fixes tag in "video/hdmi: Copy SPD vendor/product with
+  strtomem_pad()" to the actual commit introducing the unbounded
+  strlen() calls (Sashiko)
+- Reworked "drm/display: hdmi-state-helper: Reject connectors lacking
+  HDMI funcs" to bail out in hdmi_compute_format_bpc() instead of
+  drm_atomic_helper_connector_hdmi_check() (Maxime)
+- Rebased series onto latest drm-misc-next; note the two fixes from
+  drm-misc-fixes still didn't show up, so Sashiko will continue to
+  complain about a few unit tests in the last patches
+- Link to v1: https://patch.msgid.link/20261114-drm-conn-hdmi-cleanup-v1-0-20e8a33a2286@collabora.com
+
+Changes since [1]:
+- Added new patch 'drm/display: hdmi-state-helper: Reject connectors
+  lacking HDMI funcs'
+- Split 'video/hdmi: Define SPD InfoFrame field lengths and use
+  strtomem_pad()' into
+  * Copy SPD vendor/product with strtomem_pad()
+  * Define SPD InfoFrame vendor/product field lengths
+- Fixed comment block in drmm_connector_hdmi_init()
+- Dropped the now redundant !connector->hdmi.funcs check in
+  'drm/connector: Drop redundant hdmi supported_formats field'
+- Updated some of the existing test cases
+  * connector: test NULL hdmi_funcs rejection, max_tmds_char_rate
+    inference for all HDMI versions, HDMI 2.0 rate capping, and
+    scrambler callbacks being ignored below HDMI 2.0
+  * hdmi_state_helper: verify the scrambling decision accounts for
+    output format and bpc, and gets cleared when switching to a low TMDS
+    rate mode
+  * SPD InfoFrame: also check the packed buffer handed over to
+    .write_infoframe(), and drop the redundant atomic check that
+    triggered drm_WARN_ON(state->checked)
+- New patch adding HDMI 2.0 scrambling helpers coverage, using a fake
+  SCDC sink on the DDC bus: drm_hdmi_mode_needs_scrambling(),
+  drm_connector_hdmi_{enable,disable}_scrambling() including error paths
+  and rollback, and the SCDC status monitoring work
+- New patch adding SCDC resync on hotplug coverage, i.e.
+  drm_connector_hdmi_sync_scdc() via the hotplug and .force_ctx()
+  helpers
+- New patch adding probe helper .force_ctx() coverage, including the
+  -EDEADLK backoff and retry path
+- New patch adding HDMI 2.0 bridge connector coverage: scrambler
+  callback forwarding, missing ops rejection, and version and max TMDS
+  character rate propagation
+
+---
+Cristian Ciocaltea (24):
+      video/hdmi: Copy SPD vendor/product with strtomem_pad()
+      video/hdmi: Define SPD InfoFrame vendor/product field lengths
+      drm/display: hdmi-state-helper: Drop drm_atomic_helper_connector_hdmi_force()
+      drm/tests: connector: Convert to drmm_connector_hdmi_init()
+      drm/tests: hdmi: Convert to drmm_connector_hdmi_init()
+      drm/connector: Remove drmm_connector_hdmi_ini2()
+      drm/connector: Drop redundant hdmi vendor/product fields
+      drm/connector: Drop redundant hdmi supported_formats field
+      drm/connector: Drop redundant max_bpc field
+      drm/connector: Use the SPD InfoFrame field length defines
+      drm/connector: Fix comment in drmm_connector_hdmi_init()
+      drm/tests: edid: Fix conformity for 1080p+4K YUV420 200MHz EDID
+      drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz EDID
+      drm/tests: edid: Add 4K@60Hz EDID with 600MHz TMDS
+      drm/tests: connector: Add HDMI max_tmds_char_rate init coverage
+      drm/tests: connector: Add HDMI source-side scrambler coverage
+      drm/tests: hdmi: Cover mode validation against connector max_tmds_char_rate
+      drm/tests: hdmi: Verify scrambler_needed computation
+      drm/tests: hdmi: Add SPD InfoFrame vendor/product coverage
+      drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage
+      drm/tests: hdmi: Verify SCDC resync on hotplug
+      drm/tests: bridge: Set supported HDMI version
+      drm/tests: bridge: Add HDMI 2.0 bridge connector coverage
+      drm/tests: probe-helper: Add .force_ctx() callback coverage
+
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c    |   27 +-
+ drivers/gpu/drm/drm_connector.c                    |  123 +-
+ drivers/gpu/drm/tests/drm_bridge_test.c            |  185 +-
+ drivers/gpu/drm/tests/drm_connector_test.c         |  643 ++++--
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 2038 ++++++++++++++++++--
+ drivers/gpu/drm/tests/drm_kunit_edid.c             |  251 ++-
+ drivers/gpu/drm/tests/drm_kunit_edid.h             |    1 +
+ drivers/gpu/drm/tests/drm_probe_helper_test.c      |  310 +++
+ drivers/video/hdmi.c                               |   31 +-
+ include/drm/display/drm_hdmi_state_helper.h        |    1 -
+ include/drm/drm_connector.h                        |   38 +-
+ include/linux/hdmi.h                               |    7 +-
+ 12 files changed, 3081 insertions(+), 574 deletions(-)
+---
+base-commit: 57df5570d4f04579ff125a095b1dfedc80d9f3c2
+change-id: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb
+prerequisite-change-id: 20261104-hdmi-scdc-scramb-fixes-750545a23603:v1
+prerequisite-patch-id: acfccd9b8cd0a20c56afa2a8f6fa48a82078ea87
+prerequisite-patch-id: fee8a647b129c5f7e8e5d193c24904853c7caad3
+prerequisite-patch-id: 0b96a56fb3874c7912914d8fb5f31a12819dfa02
+
