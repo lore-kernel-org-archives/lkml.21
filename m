@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524202;
-	b=Z1ugWS34j9bIiCt9uOcoXjz5tUWR+6LqV5/7jvWPn9DfXmgRBDop33oOswMar6XKqpJE
-	 euhbTZ95SqjKWIq36RhlJCZV3KcXyb2piq1ei6VtcgY5EdR+YtfJGHvgqXLqWzPf3V0gk
-	 iV2cW2tZpztXtryPPYaJt4ZaizuRxo88Bh1PdUxSgjDfTT94yjdC6J0BLYdXhJFFSMlNB
-	 s5qOEsXO3oK3YBPfibGEC8oCu2tkuSlP4BMvhyIMp+Sul41xKxmJOtQNQ7JxH6V/ek2nk
-	 FOGp3tCzp3R78rbYkjDfE/j0pIc4fbyJOK+ONilYF8CQu9t/K1ZRgCqSEkYEOyURgNw==
+	t=1797524199;
+	b=juniSfjwzjKJ29WPRefwcFauzkXo/MMvndycnqG/alSGFz3zBTLOYU8H5MoVh3zcgS0J
+	 lRmbxyuk9MnZq/zYkjqgPqoHOEhob3Btt2hqM6OsFwaYNP6XXkI5Xfv0mkhtkNSHMJLlL
+	 gfbUnZ6rjQSR2SqzAv0IjsLP343DFgDDVY3YfXqp2UiwZuL0Pe/UPIP0S7DtwjQnri1pw
+	 /E2E5qZjFDX7mpap9uU9WGnVA8k6ZvfTSAY9+8HaZ5nQBsJ29sIORiiRmcZA9nUeA8mjj
+	 n2WPVhTOnkkO16+34DtjbXkC7VAKa0BtWHQgyK2+so+ksv0+q/cGzgI10ri9ItKWxOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524202;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Scanned-By;
-	bh=Gn976Z3Ia37b07ZlFeXfcj6Cm6HnemZ/6cjKmTF0MmE=;
-	b=MmZDYWKUR+lLWOY6FlDApSeuYAYGViB4UEvIHHTv4z3P9YtsIb6hCzN7G4Dx8we8YA4i
-	 eBira8jHTebUOzKE5wMFaji97dnz/7TD0AKcLkeAWt5kdgwb8n8EOYKGZE/8IP71qEgZ0
-	 MMk55joETuIKV5YS7raH+qUlzQgRHFviulWCM95C48V3uiCk0ULFExuiJK8abppQKL0cs
-	 JoA8mD0EciEfu7Q1RLUEF2QK3ixnM1JZUZbj+CjpGVa/kipBDHd6oHFc/GaOlz5l2Kt61
-	 fRtAgx18XdiYFkibqUdPzyVy1YP00dpG2rCV5hBw0ahzVa5EAxwEQCxH2T0qrV0xNkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524199;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=g6FrbNJT0CMIdvdmKb7i9m2AHVSpopaOxWiOZUCAgsI=;
+	b=sf0ElL8/aZbP6Y9n9FB5LUrB6fb2n8/1thJGjyjwdxelSrtYRzkXVy12YVfrtZKF2Hsz
+	 8zfEY4PY3K7t4xwNSlKsCR4nYaFQiRAFmshDDiLpETclECIJutu2BTM+tN7c/Aju8nM/F
+	 VUtQ4VFK+VJfb80NNQI8mKmQfonXu8aD0WtPM/92DVEQUhCDlpZepxy4XFQqKu90TDG+b
+	 Q3k3/u750YfK0izB52oJc3PlGAAwDW1hNRYiLw0cDgx56Z4Y8t6+yRt022PLvwomheWLU
+	 VeeHyU3mbM08mLa/u83x/jPxDLHKXdVh80DLdXTqJG0k603Asuulu4AdyfOSoA9gzGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="F/F62Rsq";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C14B606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:16:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C14B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iHSRqQR4;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 083F0606A334;
+	Thu, 17 Dec 2026 16:16:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 083F0606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F/F62Rsq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797524200;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Gn976Z3Ia37b07ZlFeXfcj6Cm6HnemZ/6cjKmTF0MmE=;
-	b=F/F62RsqLtNaXTTGTiDn9ncnEaB4/iNbkZIt0lGMRNlGXH8LNcM0r8vVllV0c3HUpdV1BS
-	ZVQdyBnc4pX8r4qOVtahCAKW35riIQrDaJVV44eVmNpoqk+NByjbZgFxKALob+zWl5LAjE
-	13f1oFQPim9liDO/dtssVsCwDeJMwPU=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-85-0vyUQipUM3CahqTiYr11Mg-1; Thu,
- 17 Dec 2026 16:16:36 +0000
-X-MC-Unique: 0vyUQipUM3CahqTiYr11Mg-1
-X-Mimecast-MFC-AGG-ID: 0vyUQipUM3CahqTiYr11Mg_1797524195
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id EA8F719560AF;
-	Thu, 17 Dec 2026 16:16:34 +0000 (UTC)
-Received: from eperezma-thinkpadp1gen7.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A5F4830000E7;
-	Thu, 17 Dec 2026 16:16:31 +0000 (UTC)
-From: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-To: mst@redhat.com
-Cc: virtualization@lists.linux.dev,
-	Jason Wang <jasowangio@gmail.com>,
-	kdutta@redhat.com,
-	Yongji Xie <xieyongji@bytedance.com>,
-	lvivier@redhat.com,
-	Maxime Coquelin <mcoqueli@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Dragos Tatulea DE <dtatulea@nvidia.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] virtio_net/vduse: allow the virtio-net control virtqueue in VDUSE
-Date: Thu, 17 Dec 2026 17:16:26 +0100
-Message-ID: <20261217161629.2443530-1-eperezma@redhat.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iHSRqQR4
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7E608143D;
+	Thu, 17 Dec 2026 08:16:34 -0800 (PST)
+Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 00DBD3F628;
+	Thu, 17 Dec 2026 08:16:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797524197; bh=GolL4fGOgMW4X9B0tsrML1wwLK3Udf69Yab2zoRcm+I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=iHSRqQR4oGn5xz5sDmTtAo8uXanUUsKNEGmSb8pGK80GSmB2r0FhP1QaTBZqSTO8Y
+	 Jtyl7Yr3Nr8EvzKqVcYdT0+nQgXOH9R2xC8Iuk+GRIzlBUdryfzlgLVZWp/6Enfz7n
+	 VUj1CXEyUVuWI603IrdUEyHCB2MXkZOlNvHZ4h2s=
+Message-ID: <6df3a9c6-6b59-415b-8459-15d6c3546e0a@arm.com>
+Date: Thu, 17 Dec 2026 16:16:29 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,41 +53,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-8-steven.price@arm.com>
+ <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-VDUSE rejects VIRTIO_NET_F_CTRL_VQ because virtio-net waits for a control
-command without a timeout, often while holding rtnl_lock, so a device that
-never answers can hang the kernel.  This series allows the announce ack
-feature with some changes to allow unbinding the driver if needed.
+On 17/12/2026 11:11, Suzuki K Poulose wrote:
+> Hi Steven
+> 
+> On 16/12/2026 16:17, Steven Price wrote:
+>> The RMM owns the stage 2 page tables for a realm, and KVM must request
+>> that the RMM creates/destroys entries as necessary. The physical pages
+>> to store the page tables are delegated to the realm as required, and can
+>> be undelegated when no longer used.
+>>
+>> Creating new RTTs is the easy part, destroying them is a little more
+>> tricky. The result of realm_rtt_destroy() can be used to effectively
+>> walk the tree and destroy the entries (undelegating pages that were
+>> given to the realm).
+>>
+>> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. During
+>> stage-2 teardown, mark a NEW or ACTIVE Realm DYING and unmap the
+>> protected
+>> IPA half. Also unmap it when failed activation has already marked the
+>> Realm DEAD. After the RECs have been destroyed, use REALM_TERMINATE to
+>> move the Realm to ZOMBIE, then destroy non-root RTTs before destroying
+>> the RD. Unprotected entries are not live and need no explicit unmap.
+>> On successful teardown, undelegate the root RTTs only after the RD has
+>> gone away. If teardown fails, retain references to root RTT pages that
+>> may still be delegated while releasing host bookkeeping.
+> 
+> The patch looks good to me overall. Since we have to repost this in the
+> next cycle, one minor nit below.
+> 
+> 
+>>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+>>
+> 
+> ...
+> 
+>> +
+>>   void kvm_uninit_stage2_mmu(struct kvm *kvm)
+>>   {
+>> -    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>> +    if (kvm_realm_is_created(kvm))
+>> +        kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>> +    else
+>> +        kvm_free_stage2_pgd(&kvm->arch.mmu);
+> 
+> 
+> ^^^ Could we free the stage2 pgd for Realm in a single place, in
+> kvm_destroy_realm() ? See below.
+> 
+>     if (kvm_vm_is_realm(kvm))
+>         kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>     else
+>         kvm_free_stage2_pgd(&kvm->arch.mmu);
+> 
 
-A VDUSE device also needs a way to know if it can offer a CVQ without
-being rejected.  VDUSE_F_NET_CTRL_VQ is exposed for that reason.
+That doesn't handle the cases where kvm_arch_init_vm() can fail after
+allocating the stage2 tables (but before kvm_init_realm()) - in that
+case we don't call kvm_destroy_realm() and it would seem a little odd to
+do so.
 
-A series adding tests under tools/virtio is on the way.
+Obviously we could further special case in kvm_arch_init_vm(), but what
+I've got seems neater overall.
 
-The series applies on top of
-https://lore.kernel.org/lkml/20261210162851.743693-1-eperezma@redhat.com/
+>>       kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+>>   }
+>>   
+> 
+> ...
+> 
+>> @@ -351,26 +484,58 @@ void kvm_destroy_realm(struct kvm *kvm)
+>>   {
+>>       struct realm *realm = &kvm->arch.realm;
+>>       size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
+>> +    phys_addr_t pgd_phys;
+>> +    phys_addr_t phys;
+>> +
+>> +    /*
+>> +     * Serialize final Realm destruction with Realm creation and
+>> stage-2 unmapping,
+> 
+> minor nit: s/stage-2 unmapping/stage-2 tear down/ ?
+> 
+> This could be confused with stage2 unmapping triggered by other things
+> (e.g., conversions)
 
-And implements part of this RFC, solving some of its issues:
-https://lore.kernel.org/all/20261209164104.205631-1-eperezma@redhat.com/
+Ack.
 
-This patch is also convenient, as fixes the sending of a message without
-checking that proper feature flags have been negotiated
-https://lore.kernel.org/lkml/20261214161049.1401125-1-eperezma@redhat.com/
+Thanks,
+Steve
 
-Eugenio Pérez (3):
-  virtio_net: drain the control virtqueue on removal
-  virtio_net: break the device if an announcement blocks removal
-  vduse: allow the virtio-net control virtqueue for link announcements
-
- Documentation/userspace-api/vduse.rst |  5 +++
- drivers/net/virtio_net.c              | 18 ++++++++---
- drivers/vdpa/vdpa_user/vduse_dev.c    | 46 +++++++++++++++++++++++----
- include/uapi/linux/vduse.h            |  3 ++
- 4 files changed, 62 insertions(+), 10 deletions(-)
-
--- 
-2.56.1
+> 
+>> +     * which also access Realm state under config_lock.
+>> +     */
+>> +    mutex_lock(&kvm->arch.config_lock);
+>>         if (!kvm_realm_is_created(kvm))
+>>           goto out_free_sro;
+> 
+> goto out_free_pgd;
+> 
+> ...
+> 
+>> +out_free_pgd:
+>> +    /* Release host bookkeeping and any unreferenced root RTT pages. */
+>> +    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>>   out_free_sro:
+>>       kfree(realm->sro);
+>>       realm->sro = NULL;
+>> +    mutex_unlock(&kvm->arch.config_lock);
+>>   }
+>>     int kvm_init_realm(struct kvm *kvm)
+> 
+> With that
+> 
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> 
 
