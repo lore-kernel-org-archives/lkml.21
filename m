@@ -1,60 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499750;
-	b=XhipZUwA0r60pyagedIq1w1CVRHJIQITRgdYU8zflk6qXLRSuvVWhSpazJTwc+sKh8An
-	 H8+h6ddq/ZNH/6nwGl7sUUYp3DkA5hET647bUvBgQfrtYYr13dA5ZpjD8w+a1pxooXSNe
-	 BeI+8cg7n2JV4j/j4Ngf2bDhRslvtGcw/gFvqEUfNULiUxQVl2iRdVrH+4V/XlJOABpFE
-	 iQ1H7JxoQNBFHXbeRz+YTN9kG3yJeOOkH8ma3Wp4VNnA+lM+QNtC62LK3OYWxEcwZ7SqG
-	 x9IMuy30FEOIdtyflHcLC/h/6rRNu0PBKBRHJZ6JCStA8jSAIyeFrJLeYkO/m9m1u9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499750;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=O3tfh1Ghv51/6gVHR+QGcDRILmCsED2i/1ecxgPwJiE=;
-	b=asheUdOD/zX9yOXuWBWZ4QYRiCBp7eET/aY7E1UrKZ9pRmKuLM1SOJXeXEA8g/4f8xmz
-	 relPhG/iHnsbRuT/jYqFkwobcrCY6V5glPp4XfZHGGRbuOvyfoJBqQFaAHl4HeKHO166x
-	 Mur+AeLQYCpPb25THT1QimwjBFUs06tHU2bV06RiqblMGgKC7HmX17exNW5Oyj/3c0RZS
-	 e6usmwU1U/B9nSBCem/81cmun9BqXOcMCEyd9ngcSNPDEpGBN6VOXX8rxkDQqY1vawhAM
-	 Yc51E9BSFUx9XwWa6ISBICrBAcUGMatnwnmcWROh4FddSnwIIciuWShR2Cxbs2lL7Dg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAqRfL0S;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797499755;
+	b=wJOq3ShkCcAoa6sqZHorHwLfHZCNc0BZnFL5Tx1UgEMFumacuL06JgrlT/eoQ2+2m1I1
+	 mUxAPtUYoJyVEc9G4MgnUWO8NHVkbWDn3NNfRgUf6kZmphFCUqP2/BoT+6RKYVgs4JTaW
+	 UBL2bXD/4K0spOPmb7RJZ3OuLH8wew3bIQEg7jCjP/+droNl90pSTRCOA/5ZYKrquxdTw
+	 z7G18VjBPKimiWn5KP9+xJ7E5Ehg5pqTkag7lJiBdEzcSzr7b8pinlVakQpX+Fz1DK2VK
+	 VcSYWY7bQw5XNJUN3QBkSo4Usb935UNxGtTt0HsDVPnoXG0cLAl2NjI795TcMx7fwyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499755;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=UbDgnTOyLPG/4woOT7RPEKkM8yyPgzs/qE+LbaOoUyk=;
+	b=s6sgzwpxa2vDFu46dGwUuPjwH6IDE2kBx+mdvD6g78/HbgpQU6UInx4++AO3ZMtSzSmY
+	 VvC4QwG14t2YfnqxlvGWUTbffniESF689Q2sS0v8Xd1U3+4KoeWfH6lcuXZ8WSSLREocj
+	 n41el1DnNnn/Dm8BaEn2896VtciTKKo0FrUZyHxAJAswfmtkpl5TdfvLLxVTtTWOgiYBd
+	 AOz/M6ntKZCPH+UDb46tm5wlQ/BZy1JlntFYI/HYHAxNEDBPvc8r3Cv5XDf/mAspzjhcH
+	 ZY9X6s16+iWKBqE8KPdOhDdtkzM49jKWBfj6Uciza7+JVmFitDUvOq5/j+/dhqSKqpw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xy5yzhjC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2AF606A686;
-	Thu, 17 Dec 2026 09:29:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6775460A2606
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:29:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6775460A2606
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAqRfL0S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 454FA1F01567;
-	Thu, 17 Dec 2026 09:29:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499749;
-	bh=O3tfh1Ghv51/6gVHR+QGcDRILmCsED2i/1ecxgPwJiE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SAqRfL0Sx+h6WzA6InBxIQxG2oI3g0dVQeMx5Ud/3f9zGCLu1DW2CPS4M3DTa4LNH
-	 vrPhk7ztatTgxBdsHXk52/jdez9J0J3wWq25Nm23/D34mg+KnJa2q7JFvsUdgmL+oj
-	 07JrCJAqQ9EslcQ8C2It1S2LqPanIyfDRr4SW+wW+4nDjt1P93fYUUAblp5nhYrBzR
-	 CGRR+mpTS0FK+MPUMfbFE3gtQsKr/ofYT1mBKJGyEybMzehlua5FPN3fvbzYi8ESVj
-	 Y8U2WkLvEdO6/D0ztmm3Pk5BCtPH05hxdRc1+YHwRWNZWf4BbV264aQXeWTT02lWj3
-	 58w74MKy623/w==
-Subject: Re: [net-next v3 2/7] net: z87: add register and buffer descriptor
- definitions
-From: netdev-bot+sashiko@kernel.org
-To: dev-josejavier.rodriguez@duagon.com
-Cc: netdev@vger.kernel.org, dev-Felipe.Jensen@duagon.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, mohsin.bashr@gmail.com,
- linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 09:29:08 +0000
-Message-ID: <179749974882.3147.8078436140464072288@kernel.org>
-In-Reply-To: <20261214152855.68066-3-dev-josejavier.rodriguez@duagon.com>
-References: <20261214152855.68066-3-dev-josejavier.rodriguez@duagon.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xy5yzhjC
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c516a574bffso101141966b.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:29:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797499754; cv=none;
+        d=google.com; s=arc-20260327;
+        b=apVgAkmW3skaaZ7LEBpeDfaxLG9o2z7h7SoiwHN82otvrYl776/Xv6uX0YKG4ljy93
+         8YUtKikSLxNXZPAkIAh/npeTE79y6xuJ7+uXytxzMgRTWE7eoGLCIvZV2FcGxc1XE1Ud
+         ljYW1q+AxseiPIm8VYbaM4Fp33Z0epSytcJOpTdqjhTHkXj3iPe48THHhpNANpSqoNJI
+         R9E4NsL9aOZMBuYYSqYy22/+wSkN3LA/F64HaOParTOfL6N8gkf0ndL9se3TaLuP3s5j
+         asWIkoxs+Lw7Gp1RucIqgNsnG4Cw5cWQ5XDuXzfxmT2AdCoQI5mfSYfZTcve9HkNvHoB
+         wdNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=UbDgnTOyLPG/4woOT7RPEKkM8yyPgzs/qE+LbaOoUyk=;
+        fh=BvjK1ZLoJl0zocEeFmPVgglwi11ULCyuTneLlDn3HCI=;
+        b=Fkd3t3Q3/VHniG6K6nDidzwuIhaP05s5d1D67fD2K2awVNkJc0iGk1UhBv8SWU7ygz
+         d6v52ngQv0kudvUEuRvqMxwxcUn/qSm9hngnKD3wApG0h5UccACRKkwdLRrbqdTjB2z3
+         3mc4N+owSk0pLPy789aMluQ6gt5kGAW3vs04b/uVDETAa7MUqHEI8OrYaHjdWgpR/Uw0
+         i7tAXeY1ghSsRgsQdxiQWpqHqeQUXBIsbFc8qvWCY7eJtMVTh+5NGRrOnz8yWoI8TvuZ
+         HKipZNjq+NbkdD+aX3/t6ZTGRhzKDa3jqojT4n14gqICJscpT1KQXdTl+AXsfN3sBU9V
+         zL6w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797499754; x=1798104554; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UbDgnTOyLPG/4woOT7RPEKkM8yyPgzs/qE+LbaOoUyk=;
+        b=Xy5yzhjCjjT2t7Sbcq9zsSkI6rQ46GblcRV8tCWhLMNGi4+0gcgxYTgcxZXJSywQtc
+         XoMeKqG9Po0Q0eazsQfyjYARaB+sZXbMhL4FUpKADUOPWTwl8H04jmjCCBYh9epkFLrE
+         G/0QVZSg5UO5LETYw/nqeiv3YaXSJQHRGvrQb9TDD/kKvgFonFJpH8KVUMMVpoCo9chx
+         OTi6OR1CRYIf1r+4V6svEpe03S+BdWptF422oyMHEX7EfnL8UBvx/+PhBlAFo8NFPtU8
+         0IY/HB5C5kzWnuXChxrA6B7CbVNG60YHRtDb1SG1WwdEnHmT8NTxmyMLh6bK/PHJRb7Y
+         LG6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797499754; x=1798104554;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=UbDgnTOyLPG/4woOT7RPEKkM8yyPgzs/qE+LbaOoUyk=;
+        b=fM4IqbO+TaZvzcixuLqsywtOyaQIzcxOitoT7RIruZbFYmTJolkfTy2sqqi/ImYPEh
+         WW+2YuUG8ygPVtLF8axhdP6MXN3D6wdz48kCdBRw4/VfFpLfiwmm+jsmOn28C9jDY1H/
+         ZRlXEoE/uZG8laLdWQf3X8PPaPTAJysay8ToiHU7PKzMDDsY4ASwzpnYUyysLTiBDn0R
+         TCKZNToRKINhsMaQgpvPtSsf0rSS8EbffFgfITzgPb70SkzPoLvEFOUciW+pd2A41nA6
+         cAqhRtuDxN/GZgWEGNMrMxC/rspM32A9EzXL45bE7vDTvma6Rr7+NPYDyQRMm/miFt+q
+         2/dg==
+X-Forwarded-Encrypted: i=1; AL+hErEWyreIX4x1z10QmH/B2YxaVVAA6q/eT0TcdntN1hdh5rvBDG/qeQib4u5deXBmYw0oHyY3NSfQl1vUDpo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGi92mqDVzSWkvZtGV7THPZ65PTEnNpneFi8SbjbX6LdXAsMjLC
+	nAKmDnRZOFnjmZXtE5/R1xbCrvYlUVnsUFnRZVz5fEEau1B45E5nJEx2NzXVu6xZwY1ZCblJf2a
+	1hcgs3ccCxLOp8EHvy2mRZSobK+QyOFk=
+X-Gm-Gg: AZFdTZeaDrrjoxUQn80rlJTqYaZ+oBK7M3ANn1gkjqihgY2HUqGmZn8xOPeOPk6Uhx3
+	dVZ8GQsRQass6HkCQINyCDV0n/fPd3jK8ng7oFMXimBKtPhiZPJjAAkRCo9GsZ2ARC439iM95w9
+	OuZatAYcMS6iFN8zoyKoWXrlu4+nTC3SXzBcmcoRAOQu5m7GPXhV+VKlJf44Ngdl5OQhtqUfeNK
+	jwl2i5Qvg6T5v2Zsqakg2UsG/EEwbawGUyUKdPjdGMZNBLSJ87BOGBHZ2UwgOtbm/SfGujq8OcS
+	eCdFkZeP+7h+78VkpW/MdIy0Rc/Nato7aJHFx6Dk73CjFdc1/uU5R/qnHDV9Lb1YBwjXcBHs7gB
+	3+q/u9AehEKbzMfzaCl0K1z0SR0dPFdWJBD7vNRE4yXaRqQjfUB29VFBB6DFTKea1MogQzAjJ5x
+	/qOMWOWPLbkEJUX9bnC2Smc4rWW3NW81JB1dCNdFJnJmsXnvF8XrdSZNSiLEP2cSjw9MenWtv4W
+	mc=
+X-Received: by 2002:a17:906:c14a:b0:c53:c75d:762f with SMTP id
+ a640c23a62f3a-c56a3788a41mr79970466b.43.1797499753718; Thu, 17 Dec 2026
+ 01:29:13 -0800 (PST)
+Received: from 665971131155 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 01:29:12 -0800
+Received: from 665971131155 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 01:28:52 -0800
+From: Wessel Pannebakker <w.pannebakker@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,142 +108,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 01:29:12 -0800
+X-Gm-Features: Aa3M54q13YilcvZqXOjoyzhN0E6AqmEKgtVGxHi1XvsvOm29MDtNpHO46W0_DAU
+Message-ID: <CAMsnJWxcaqvcEh3E3OHQ9_n3ioUSW5gsfxV0oo0vDci23sGXnw@mail.gmail.com>
+Subject: [PATCH v2] seccomp: do not roll back a replied notification on RECV fault
+To: Kees Cook <kees@kernel.org>
+Cc: Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
+	Andrea Parri <parri.andrea@gmail.com>, Bradley Morgan <bradley.morgan@linux.dev>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+If SECCOMP_IOCTL_NOTIF_RECV faults while copying the notification to
+userspace, seccomp_notify_recv() retakes notify_lock and resets the
+notification to SECCOMP_NOTIFY_INIT without checking its current state.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+If another supervisor thread concurrently answered the notification with
+SECCOMP_IOCTL_NOTIF_SEND (or SECCOMP_IOCTL_NOTIF_ADDFD with
+SECCOMP_ADDFD_FLAG_SEND), the state is already SECCOMP_NOTIFY_REPLIED
+and SEND has returned 0. Unconditionally rolling back moves the REPLIED
+notification back to INIT, discarding the accepted reply, handing the
+same id out again to the next RECV, and (with
+SECCOMP_FILTER_FLAG_RESTART_BEFORE_RECV) allowing a signal to restart a
+syscall whose reply was already accepted.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Only roll back the notification (and complete it) if it is still in
+SECCOMP_NOTIFY_SENT. Plain SECCOMP_IOCTL_NOTIF_ADDFD (without
+SECCOMP_ADDFD_FLAG_SEND) leaves the state SENT and will be handled
+separately.
 
-- [Medium] OETH_MODER_BRO (MODER bit 3) in
-  drivers/net/ethernet/men/z87/men_z87_regs.h is commented "Broadcast…
-- [Low] The register map in men_z87_regs.h repeats the OpenCores 10/100
-  ethmac layout that drivers/net/ethernet/ethoc.c already drives.
-- [Low] This patch adds Z087_REG_BDSTART (0x5c, "Startaddr of TxRx BDs").
+Fixes: 6a21cc50f0c7f ("seccomp: add a return code to trap to userspace")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/CAMsnJWwwAyF-tprKnnwY8sCVVSBvSQEs=3JKevstZXCWAvRhiA@mail.gmail.com/
+Signed-off-by: Wessel Pannebakker <w.pannebakker@gmail.com>
+---
+Changes in v2:
+- Re-sent as a standalone plain-text patch without Gmail web composer
+  whitespace/line-wrap corruption or From: name mismatch.
+- Updated Fixes: to 6a21cc50f0c7f and added Link: to the original report.
+- Noted the SECCOMP_FILTER_FLAG_RESTART_BEFORE_RECV consequence and that
+  plain ADDFD will be handled separately.
 
---
+Tested on 741be8d29b7e (v7.4-rc7+), x86_64 defconfig + kvm_guest.config,
+QEMU/KVM with -smp 8, using the reproducer from the original report
+(run as an unprivileged user):
 
-net: z87: add register and buffer descriptor definitions
+  unpatched: ./r faulting 2000 -> 3 re-deliveries after a successful
+             SEND in the first 3 tries; the target's getppid() returned
+             the second reply (2222) instead of the first (1111)
+  patched:   ./r faulting 2000 -> 0 re-deliveries in 2000 tries; a
+             counting variant shows RECV returned -EFAULT in all 2000,
+             SEND returned 0 in all 2000, and the target got 1111 in
+             all 2000
+  both:      ./r control 6 (writable RECV buffer) -> 6/6 clean
 
-This commit adds men_z87_regs.h. The header defines the Z87 register
-offsets, the MODER, interrupt and MII register bits, and the TX/RX buffer
-descriptor status bits that the rest of the series uses.
+tools/testing/selftests/seccomp/seccomp_bpf gives the same result before
+and after: 139 pass, 0 fail, 3 skip (no CONFIG_CHECKPOINT_RESTORE).
 
-> diff --git a/drivers/net/ethernet/men/z87/men_z87_regs.h b/drivers/net/ethernet/men/z87/men_z87_regs.h
-> new file mode 100644
-> index 0000000000000..8f5b50c2ef0a1
-> --- /dev/null
-> +++ b/drivers/net/ethernet/men/z87/men_z87_regs.h
-> @@ -0,0 +1,94 @@
+Applies cleanly to v7.3.9, v6.18.68, v6.12.122, v6.6.165 and v6.1.195.
 
-[ ... ]
+ kernel/seccomp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> +/* Z087_REGISTERS */
-> +#define Z087_REG_MODER		0x00	        /* Mode control */
-> +#define Z087_REG_INT_SRC	0x04	        /* IRQ source */
-> +#define Z087_REG_INT_MASK	0x08	        /* IRQ Masking */
-
-[Severity: Low]
-This isn't a bug, but the registers from Z087_REG_MODER through
-Z087_REG_TXCTRL appear to repeat the OpenCores 10/100 ethmac layout. That
-layout is already handled by drivers/net/ethernet/ethoc.c:
-
-drivers/net/ethernet/ethoc.c:
-#define	MODER		0x00
-#define	INT_SOURCE	0x04
-#define	INT_MASK	0x08
-...
-
-The two maps match exactly over 0x00-0x50, from PACKETLEN at 0x18 to
-TXCTRL at 0x50. The MODER, INT_SOURCE, MIICOMMAND, MIISTATUS and TX/RX BD
-status bit positions are identical too. The OETH_ prefix comes from the
-OpenCores open_eth.h.
-
-Neither this commit message nor the rest of the series mentions ethoc.
-
-Could the series explain why a separate driver is needed instead of
-extending ethoc with the MEN-specific parts? Those parts are BDSTART for
-descriptors in host DMA memory, the RX/TXEMPTY bitmaps, RXBDSTAT, SMBCTRL,
-COREREV, the error counters, and MODER bits 17-19.
-
-Keeping a separate copy of these definitions may also be how the
-OETH_MODER_BRO polarity question below came about.
-
-[ ... ]
-
-> +#define Z087_REG_TXCTRL		0x50	        /* TX control */
-> +#define Z087_REG_BDSTART	0x5c	        /* Startaddr of TxRx BDs */
-
-[Severity: Low]
-Later in the series, the driver loads this register with the DMA handle
-of a descriptor table that dma_alloc_coherent() allocates in host RAM:
-
-drivers/net/ethernet/men/z87/men_z87_main.c:
-	z87_write32(dev, Z087_REG_BDSTART, np->bd_hw);
-
-The comments that "net: z87: add the driver header" adds to
-men_z87_main.h describe a fixed MMIO window instead:
-
-drivers/net/ethernet/men/z87/men_z87_main.h:
- * (0x80) BD location = base + 0x400 - base + 0x7ff ( =0x400 )
-
-Both struct z87_bd and struct z87_desc are also described as "located
-between z87_base+0x400 and z87_base+0x800". That is the ethoc on-chip BD
-window.
-
-Are the men_z87_main.h comments stale? They are still there at the end
-of the series. They contradict BDSTART and the DMA-allocated BD table,
-and a reader could take them to mean the BDs are MMIO.
-
-[ ... ]
-
-> +/* MODER Register bits description */
-> +#define OETH_MODER_RXEN		BIT(0)		/* Receive Enable */
-> +#define OETH_MODER_TXEN		BIT(1)		/* Transmit Enable */
-> +#define OETH_MODER_BRO		BIT(3)		/* Broadcast Enable*/
-
-[Severity: Medium]
-Is the polarity in this comment correct? The rest of this header matches
-the OpenCores ethmac. On that core, setting MODER bit 3 with PRO clear
-makes the MAC reject broadcast frames.
-
-The in-tree driver for the same IP treats the bit that way:
-
-drivers/net/ethernet/ethoc.c:ethoc_set_multicast_list() {
-    ...
-	/* receive broadcast frames if requested */
-	if (dev->flags & IFF_BROADCAST)
-		mode &= ~MODER_BRO;
-	else
-		mode |=  MODER_BRO;
-    ...
-}
-
-Later in the series, the Z87 probe path follows this header's comment and
-always sets the bit:
-
-drivers/net/ethernet/men/z87/men_z87_main.c:
-	np->features = OETH_MODER_IFG | OETH_MODER_EXDFREN | OETH_MODER_CRCEN |
-		       OETH_MODER_BRO | OETH_MODER_PAD | OETH_MODER_RECSMALL;
-
-The open path writes this value to MODER via
-z87_set_mode_flags(dev, np->features). The rx-mode handler never clears
-the bit and never checks IFF_BROADCAST.
-
-If Z87 keeps the OpenCores meaning of this bit, won't the interface drop
-every incoming broadcast frame unless it is in promiscuous mode? That
-would include ARP requests from peers and broadcast DHCP offers and acks.
-
-Outgoing traffic would still seem to work, because peers learn the MAC
-from the host's own ARP request and reply unicast.
-
-If MEN inverted this bit in Z87, could the comment say so? As written, it
-contradicts the IP core this header is based on.
-
+diff --git a/kernel/seccomp.c b/kernel/seccomp.c
+index 3eecba5ccdef..e89796d13f26 100644
+--- a/kernel/seccomp.c
++++ b/kernel/seccomp.c
+@@ -1614,7 +1614,7 @@ static long seccomp_notify_recv(struct
+seccomp_filter *filter,
+ 		 */
+ 		mutex_lock(&filter->notify_lock);
+ 		knotif = find_notification(filter, unotif.id);
+-		if (knotif) {
++		if (knotif && knotif->state == SECCOMP_NOTIFY_SENT) {
+ 			/* Reset the process to make sure it's not stuck */
+ 			if (should_sleep_killable(filter, knotif))
+ 				complete(&knotif->ready);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214152855.68066-1-dev-josejavier.rodriguez%40duagon.com
+2.47.3
