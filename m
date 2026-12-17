@@ -1,86 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.138
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797468436;
-	b=kLIRr9Y3xtCNcmKDlyD/BhZAt5xPNC5vBTb3dBeYbx2U384CySyz+wvHc0IGLxurma2x
-	 74DelJsf38MVilkdKIUGTP2eA2jyuZ4rZOulIc46UUK9FIxqjBNkMXundRxieopZ3GNY3
-	 HcTPUjaSAvefDvAROY5iLbQbZiZj7Sfe8Si6bEx7fMfESnjW49010CsEUziI5p5IbMwXA
-	 zpiptt3mur0fMwRJZY7Tu6M4k+t/AuwBLkHJ/MAgfSKGk9sKmGBBcva2NQ69i07OA2rWH
-	 DNmcUWYc54CjwWDvyvtYWfTn3txbRQWm33Tl0BFnXCCnlV11tOkEXYMuFWiW0Dr4DGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468436;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ONVD6ClgDrH+HDCbDg+3W7w62CEwZdiWk0b8e8l/HyM=;
-	b=qxVJDLd/be6cD0QWSPYMpH3gv0W2d+Id2YFYfC3zBhTMaE9ffgaPdYf5JjGbo2qZWOuy
-	 /RHItOmuYMyUu0gt2/GnZTvdvryCc9R36fed1/Pc7OsPmB16B0pt/y2hz/o4L47mX/abl
-	 0TkpsbMznLLlgXpLilCRoRCmLh7sN+OoAxpPBU+o79EQ54gepOEyliDZu1tbyyThQsuEV
-	 slE7JRje4ohYY0yq1Bdnv5u5TDNtcPf6O+iljDA2qRPwsfm+dkTsUV3SYnekAiD1KA1aw
-	 +t7B6hYyAhAbae9NY/k058e9zmYtfJux+Kkw5R6yqEErDy1iRjajfmYbHTrOkW12Vug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.138
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2138.outbound.protection.partner.outlook.cn [139.219.17.138])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797468512;
+	b=NSppOVfZI93jce83x7ht2wq1kW4LhftKJkKAoAmzqVI1dmmGq7d1/Y3y5WZQKq+/Tpf7
+	 Cqw1JVeY+wNkFepa1lLK6R2PAkSX0rqnTYB/FcsLe+NVXI2FzAYBzVzXxG3a5vTRyq0Ue
+	 Arm5Tm+i3PJfRCWjL+Vs0qIDr8ivl3x4v0baB0r5Y53G5FqfFtpVzPmwzCcWLoQ0LhzyG
+	 rvVBMCPjus33ltXa8nBSzs4cUkEsZYahS9K6wPgKylRwlK2GpkPI3CEUFm976ff6L33uj
+	 TsBACm1cbMjV+r23UmgbOMujzHwGBhkI66mOzyRvYaXlhC9FcnMszmaolkpvXuV7VAQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468512;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NprCms4chX0YJf2d/5HVSyF/FfYxJMqoBC1+L70Yx3Q=;
+	b=Ixyk5EqbQvEMMQ0qUP+qXHu0DnB1frZWheOyRwwSk4eITOVEDhlqpbJbVUb4vHaWT1GQ
+	 y5p+qoun47ZZaaFtiHWXrxiAI8e7GKW6bejaxOhzpQZCMofc6zx2kzqQDnPuCcfxSvWW3
+	 M1BPzgBPN/hx+ulDJoBIrdHQrrUE+OX53q4YD+FKUBOJW/lHjQCMoAOp9pfsYlaSsCVSG
+	 pO3fXgZ7Ks7nsbe29MbX8X5LD5DSoAOjvM5mx1G4m2n16r+rBiNDWqVJxV3H4YhK99gg2
+	 3wSJbXCFGDb+Z/s2n/wqDA5caN2u7O0JCUN+qFCtZnw7+XhEAtb4secaRSMqLN1XKGQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CIQjVGpK;
+	arc=none smtp.remote-ip=209.85.160.197
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82C1606A32A;
-	Thu, 17 Dec 2026 00:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B82C1606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=cIZvLutDrOg4dXNAgwzDSyCOJZyBSNWM04TgzZXdW3n/CaRW3IjrA0DxNvLzTYy6wT7MCqh4zPKSVP0fC7Q4rPcdWhAfF71gSIe4g4CF0AyWNQ/ZNGLCzJbEK58SmYq57K/SfG6T3xFABmfJiTWeCfpKVVnNWip2hVSkVWdR1Y9SLs+qTs0CfL9jukB68y2nPftnYa87XQMyHwBlpKjIwbkkiG1Gc0U+sKcKMRrD8Z+UkqspYxYcCGayR037sW15dfRXqNyeMBhK6EEIDgzOt2mqakLRzXzXzMuOoOn/oDxR6SwFqXtuUcH/0piM9Zqn0J/uSDEt61r9rTgaqqW1ZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ONVD6ClgDrH+HDCbDg+3W7w62CEwZdiWk0b8e8l/HyM=;
- b=ktgCMXNMIE1drBWYmUJyfjIexz3lRsRuA08Eh5GcMcY8WKlY56XGdSXyRfRSue8vaQ68LGqgolD/74hrCfDWOlnE/pfSILqXJiPJN1eMr93uSuYI9WCbmE163c0LHeLgf+TGBN9bmmmBaFZ0TqWBil7hS2ltIsZwTd087cws+hK4W/oaBcHAWqF0UiMxBrtbnbvvutrEd8KQLGBBKss90XlaX+u4M9il5bgIDms7Hk1hEBzz3rQY/qP/L/rIcy4TaBzLOEFAhnhKSkvihr9qH3mKFAsJhVLlbn7jL/VuUtl+gqNbOp6l5WIdo1cyXwRAYALyEZ1xRIJgOdFDnn48EA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12) by BJSPR01MB0548.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:10::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Thu, 17 Dec
- 2026 00:47:03 +0000
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- ([fe80::c362:8d6f:de71:524d]) by
- BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
- with mapi id 15.21.0688.018; Thu, 17 Dec 2026 00:47:03 +0000
-From: Mason Huo <mason.huo@starfivetech.com>
-To: Lee Jones <lee@kernel.org>,
-	Corey Minyard <corey@minyard.net>
-Cc: mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	openipmi-developer@lists.sourceforge.net,
-	Mason Huo <mason.huo@starfivetech.com>
-Subject: [PATCH v1 1/2] mfd: starfive-jhb100-sio: Add the BT channels
-Date: Thu, 17 Dec 2026 08:46:50 +0800
-Message-ID: <20261217004651.3318830-2-mason.huo@starfivetech.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217004651.3318830-1-mason.huo@starfivetech.com>
-References: <20261217004651.3318830-1-mason.huo@starfivetech.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: ZQ0PR01CA0017.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:5::18) To BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574DF606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574DF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CIQjVGpK
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55f25154c37so4676491cf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:48:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797468511; x=1798073311; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NprCms4chX0YJf2d/5HVSyF/FfYxJMqoBC1+L70Yx3Q=;
+        b=CIQjVGpKLcjz5DrIVGFIfHE9kYP3u38WaWVILajlex3xQriVnjdoUCiNOmClfK+pL7
+         eDdOPJv4VQEr2oXLIPRYXXQuVmWyyTNOEdX5fjIXVgqN1OtheQvSgeUNT0tZEu69pNhQ
+         6knlgx/Pq3gq3GtaAVz4mZ98xX37dlRV4/REPhyvD85nIusl7HJ+WUroq8353/4r+gVa
+         /5ivNEprvdM4skKadUq/qDCWTFEr1BWkyu7Nxtkg37VCwiA3SsZjy7SyFV/CKpDgD0W+
+         nzZRGZi4iMfzBEyVq2gbhlyikrapWyAPCnOMDc5zYKu2CYLhz0bax6CHOcTXekxFUVfU
+         ZjiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797468511; x=1798073311;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NprCms4chX0YJf2d/5HVSyF/FfYxJMqoBC1+L70Yx3Q=;
+        b=EJL5iyUA6K/UvIZC87vUNWFQOCCHNWDX6Rj15uIVtUdkf65Kh0uJHbQEjOJ2rSqeTX
+         z+D2pya0brCNIoQV6Z1GB0r5PnQUtc5KXxCL45XD1xOcwxFq3jv8KV3FMJHZOO/QOvoe
+         vNLpu4tsuOGyw2X9tiiasjy9FEX7cJVu7wDtRPrsXdUplc7LZp/4WTyS+U8RTzQQ02ii
+         EuRhuCjqlqtImpA42F59ymC6Dqmz7gNI0QqOG5zhhJtNdq0UjVuZLZPC9i4BuF+N7e5e
+         2Ykpf8ynMkoNPEtyu4AZFgoFfRQLNp/rg3tPO+/GF8MQPRPdcFQoG2YTHOG64ZlI2nhO
+         x2tw==
+X-Forwarded-Encrypted: i=1; AL+hErHbJO8QOSvc8mc9BKYU0GZR9sE1Xmqbic9zwwH5cjAi8MOMWb+sjmDKQEnt1gE374TjpsD0hA15PvPIFmU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE23i9kjmsavZ+ONmn9KfKxvD97LkNxj67aLnZ+wAK9XlEgciVd
+	n0s0SgEWi325fhv3B6bWm/2GKiuicbGCKGsPanj5gCW4Qlc1PZED+Q49Kx0YQ6vMUgmdH9CoV9w
+	MKkOdArtI6A==
+X-Received: from qvcu15.prod.google.com ([2002:a05:6214:1c0f:b0:91e:a381:33f5])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:7a8c:b0:533:2c5b:d668
+ with SMTP id d75a77b69052e-5603fe272f6mr55130091cf.30.1797468511024; Wed, 16
+ Dec 2026 16:48:31 -0800 (PST)
+Date: Wed, 16 Dec 2026 19:48:30 -0500
+In-Reply-To: <20261209172046.715934-1-sdf.kernel@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,122 +79,120 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0548:EE_
-X-MS-Office365-Filtering-Correlation-Id: ddf25bfb-481b-430f-229c-08df5bd7447c
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|376014|23010399003|366016|1800799024|18002099003|22082099003|38350700014|10067099003|261022075727099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|6133799003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	TNwSDemMkWzCTRLBGpT7VzjZFtohreSv2LgzagNJOcCaA+zOYAJXiKy1CaHoyQI8YKIHWjIzYnDD/4Ov8P97IVWIefl3Y2HIapbf61QuLZh82O4EI8qvN4cQG2NCAM25i++Uv21CkK+2yjBDa3M61DnbZpus2Aa7IcF8B8Wp0tPMI7R90/BeB9usrYWLOcVWnGUFiYf1pxalI2COqRlL/FOgYsr3fL8oQ6EZd1HmU6OBALD1iyvFO22R1G3m2SVTWS86vh5W1cdLnQLhTsdcnvHLtKhlxO1QH8iMK//8Vc3rzJ5C8WAcOwXysWi7/0hF/nnzl1Cf0HypijbhAGEdfMg28vS4yfIvnDbZ6Or6HnIcU6JGcH94Xzde/gTvLE5htbqBCjK/0+vlsgO6jMdzPQpq1VxEE3FseaTonLhwRny1Rh1Bm+3YyOaOnpbQtDc7x3FH5TEEWp6t86FBgafQ9dXDHA85h7zRpACQcodkI04FNWtjX6Pmgjqh7auM8XJDrlm0w49BC2lqXkP71SDHn0Jy/YqaGDL6Pa4WTrZpfFkCQydorGWQRNcOjLnTC004
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(52116014)(376014)(23010399003)(366016)(1800799024)(18002099003)(22082099003)(38350700014)(10067099003)(261022075727099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?/FCnvLUUb6okaHylR7WDcsSHW0mUP8Ln5yofzGAxqHKESKORD/CzpemqoOzm?=
- =?us-ascii?Q?jkcVrrTN2rhoL2+hKK6IUwMNDkZ6hTAtOqW+DDosLGMLKgHi7rddIlz8+eM/?=
- =?us-ascii?Q?cukVqATY0V+TXwokE+/GVJz3lg5mYtabQOqltFxr9iIQRJFwosM51IE9gSgq?=
- =?us-ascii?Q?4RU+hIjSUgbuXE4MjAAu9louQ92lYuGvaBXKHpCh2pL+4M/HDowJgx0jnGdP?=
- =?us-ascii?Q?etU3v7TNssEwSPwmLfQx7j0yAE8BxZ3Bb49J4cT2omIiUEj8stkoeh2nGgyk?=
- =?us-ascii?Q?1GwI3loRnhSKDmsX7/1crt1oZBeEYQlQePEqrndJfHmRi7BGzN5SIgouf3Nk?=
- =?us-ascii?Q?qH6mvIw39/eceXXiFB/JBenZTXkwndzIGjJqBsEmBU2zSHS0qFaefYVr96Fq?=
- =?us-ascii?Q?UQCoZM9q4IUqI7jR/tnb48hP83e4IRmFfEKNettpPioLE4N+DL3zus4S8PZv?=
- =?us-ascii?Q?N9zNDhl9SPkO+h+MDbLc9VIYRDXOzxziAcXGrjI6yOyWSst87Uxq473AtYDI?=
- =?us-ascii?Q?FMX4e2wXz6VEj6UXzJ9F4E2GscX6i+uuu5vUFPvaf419dlCyHwyGBI0VG77N?=
- =?us-ascii?Q?U8qviRN/55wkinLrdRT68NJ91ZpwbKs/G0SeZoBfyyI0QXrI6jBTiIAfwD+r?=
- =?us-ascii?Q?x5A94amw8HMyXzxWr5XVYbmEa+6JXx4S3DmeHpS46sdGD/n3q9r0NJX4hsT6?=
- =?us-ascii?Q?bZRgXw3rGQZ8hRY0+Tm5GODaYK0oMB8Iz+Jh5plNUC9yMGGpmMEM53DU7x0M?=
- =?us-ascii?Q?bmFzSXeaZ22iHg0hdmwyuDSQamyQUqE963avQzQsiK0TiaGWgx2sDrarmyNF?=
- =?us-ascii?Q?ARlExpPrdEoPh/KeHqthwg1eYvndZFcLgZs3O5bjx5ZVPsehw06wHXjY1riE?=
- =?us-ascii?Q?9tQoCWwFmslN35mLa3jJ4biCMDZdBh/rBaTKhnm0n9fIx8j5w+FwCOjROh2H?=
- =?us-ascii?Q?/WgoZACoA9R75wLankX1zEkyBdpCgbFhuHXbvR6ZJ2WAUPeE2/bNbWLJHbKg?=
- =?us-ascii?Q?iZ/Xajc/1y/Oxudn90n8rH/dRRz/Zh8AhYqdk3jAemzdvbtvQ76iYLRE5Xui?=
- =?us-ascii?Q?/5gqC+T6fvHsxrD336mfG8K26RsJimrU5x7joFsNtoXv3qeqCYGZZtnADH1d?=
- =?us-ascii?Q?W6gaHjFyQJ59TvKRhfYNUvA0+3hNeSkfD7p3U17+Pid9ozacd9/8PIHveP8x?=
- =?us-ascii?Q?IT+2ckGhQodSgtrlMWh4Gb/YsDCcI0R7sDoMIVxlNsfa4//2Ht/wJkMppQGT?=
- =?us-ascii?Q?DeWVmqZ1MEurXMdfPaNTt+RdiIeXf2v4zeiuadVHhTdrwCFf0VD/1Umfw++I?=
- =?us-ascii?Q?zzKvorHFej4s9+A0WlsbsJ0Taj21Mj/PoTQiFr20xoozn4r4bsb8FZY+1Mtv?=
- =?us-ascii?Q?I7a2PSDzdjyVchYC2jTgE9idUfmdQ1xKOXVemtTNtx6GrRffI1qNAaMRQrhd?=
- =?us-ascii?Q?0QeL7eFIG+vri8RvNVo0zKP8Nsbe/YJTGTwsbtDFfewokVggrQBdBEhVXu8I?=
- =?us-ascii?Q?W+qShxrsjB7sXbJmQi5GwpH9+Pzj3kg29vLqEnQspkLKHeiTls7dGiNYCfq/?=
- =?us-ascii?Q?hqed/MAgn485QkfzLAfwq8E9XsfPXnNkAU9UQsIJ1S7b8a6HTz8V0geyethA?=
- =?us-ascii?Q?UEq7w8nN4/NrweGFn3kxWYV0EE2eGyKiO+ve3rCMtn5DcEShEai7cIu/xqc2?=
- =?us-ascii?Q?J+0eCYmtOU2euhLZ5ubUryUAG+Pd4cuXHbZvIUv78oFJ+BQ10WwmA8n0ZoiD?=
- =?us-ascii?Q?zHrwqbmfAy/F5/io02xoma1D3JHa7/0=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ddf25bfb-481b-430f-229c-08df5bd7447c
-X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 00:47:03.5993
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +9LvBVZlOv6dt3TMnWe4+VdDK9Znk+/SlUC3pk7rdjnkExyg3ES4GsYfPPNkeZwitWYHCXpDecV0fEYQ1kzOOg1+fq4ykLbhpl/rfmD90NY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0548
+Mime-Version: 1.0
+References: <20261209172046.715934-1-sdf.kernel@gmail.com>
+Message-ID: <willemb.1e0237b31d9e9@google.com>
+Subject: Re: [PATCH net-next v3 0/4] selftests: replace iperf with kperf and
+ add RR
+From: Willem de Bruijn <willemb@google.com>
+To: Stanislav Fomichev <sdf.kernel@gmail.com>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
+	pabeni@redhat.com, andrew+netdev@lunn.ch, edumazet@kernel.org, 
+	shuah@kernel.org, bjorn@kernel.org, sdf@fomichev.me, 
+	maciej.fijalkowski@intel.com, willemb@google.com, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Every SIO block of the JHB100 SoC provides two IPMI Block Transfer (BT)
-channels, at offsets 0x000 and 0x100 of the block. Register them as
-cells, numbered consecutively over all SIO blocks like the KCS channels,
-so the platform device id of a BT cell is its channel number.
+Stanislav Fomichev wrote:
+> From: Stanislav Fomichev <sdf@fomichev.me>
+>=20
+> Recently added iperf throughput runs (918696-924166) have not been stable=
+:
+>=20
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":99.60508=
+305201279}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":90.65816=
+851430006}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.02795=
+621872379}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":98.78863=
+365714747}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.3815=
+7195808748}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":93.64137=
+239021106}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":101.7357=
+8035463773}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":78.15304=
+223077422}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.7953=
+6587818043}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":91.48843=
+017237692}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":75.27885=
+187718259}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.5323=
+033205535}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.04284=
+599832805}
+>=20
+> Compared to kperf devmem:
+>=20
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.588}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.606}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.54}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.552}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.561}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.616}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.532}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.62}
+>=20
+> This is most likely due to --pin-off we are doing with kperf. So replace
+> iperf with kperf (add regular and zerocopy variants).
+>=20
+> At the same time, add closed loop RR stats to estimate the amount PPS
+> we can take (so I can follow up with open loop RR).
+>=20
+> v3:
+> - rebase on net-next, pass sw_test rather than nsim_test to
+>   NetDrvEpEnv in rr.py and stream.py, as commit 4a8b57fed52a
+>   ("selftests: drv-net: rename nsim_test to sw_test") renamed it
+>   (Willem)
+> - add Bj=C3=B6rn's Reviewed-by
+>=20
+> v2:
+> - fix the ruff UP045 warnings (Willem)
+> - send with matching From and Signed-off-by addresses (Willem)
+> - say that the first value kperf reports for each metric is kept, rather
+>   than the values of the first flow (Sashiko)
+>=20
+> Stanislav Fomichev (4):
+>   selftests: drv-net: kperf: support request-response tests
+>   selftests: drv-net: add a closed-loop request-response test
+>   selftests: drv-net: add a kperf stream test
+>   selftests: drv-net: remove the iperf performance test
+>=20
+>  .../selftests/drivers/net/lib/py/kperf.py     | 33 ++++++++++++-
+>  .../selftests/drivers/net/perf/Makefile       |  3 +-
+>  .../selftests/drivers/net/perf/iperf.py       | 23 ---------
+>  .../testing/selftests/drivers/net/perf/rr.py  | 47 +++++++++++++++++++
+>  .../selftests/drivers/net/perf/stream.py      | 40 ++++++++++++++++
+>  5 files changed, 120 insertions(+), 26 deletions(-)
+>  delete mode 100755 tools/testing/selftests/drivers/net/perf/iperf.py
+>  create mode 100755 tools/testing/selftests/drivers/net/perf/rr.py
+>  create mode 100755 tools/testing/selftests/drivers/net/perf/stream.py
+>=20
+> --=20
+> 2.53.1-Meta
+>=20
 
-Signed-off-by: Mason Huo <mason.huo@starfivetech.com>
----
- drivers/mfd/Kconfig               |  4 ++--
- drivers/mfd/starfive-jhb100-sio.c | 16 +++++++++++++++-
- 2 files changed, 17 insertions(+), 3 deletions(-)
+How serious are the Sashiko Medium findings. Fix in v4, fix separately,
+or safe to ignore? In particular zerocopy test while falling back onto
+copy when prereqs are not met.
 
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 3ffa1c2ed81e..34cd3c9845e7 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -1640,8 +1640,8 @@ config MFD_STARFIVE_JHB100_SIO
- 	help
- 	  Support for the SuperIO (SIO) blocks of the StarFive JHB100 BMC SoC.
- 	  The host accesses them over the eSPI bus. This driver registers the
--	  functions of each block, e.g. the IPMI KCS channels, which are
--	  handled by their own drivers.
-+	  functions of each block, e.g. the IPMI BT and KCS channels, which
-+	  are handled by their own drivers.
- 
- 	  This support is also available as a module. If so, the module
- 	  will be called starfive-jhb100-sio.
-diff --git a/drivers/mfd/starfive-jhb100-sio.c b/drivers/mfd/starfive-jhb100-sio.c
-index 7efc9135705a..395d4375f8e2 100644
---- a/drivers/mfd/starfive-jhb100-sio.c
-+++ b/drivers/mfd/starfive-jhb100-sio.c
-@@ -26,6 +26,19 @@
-  * one instance of the function, and "espi", the eSPI bus reset interrupt, which
-  * all functions of the block share.
-  */
-+static const struct resource jhb100_sio_bt0_resources[] = {
-+	DEFINE_RES_MEM(0x000, JHB100_SIO_FUNC_SIZE),
-+};
-+
-+static const struct resource jhb100_sio_bt1_resources[] = {
-+	DEFINE_RES_MEM(0x100, JHB100_SIO_FUNC_SIZE),
-+};
-+
-+static const struct mfd_cell jhb100_sio_bt_cells[] = {
-+	MFD_CELL_BASIC("starfive-bt-bmc", jhb100_sio_bt0_resources, NULL, 0, 0),
-+	MFD_CELL_BASIC("starfive-bt-bmc", jhb100_sio_bt1_resources, NULL, 0, 1),
-+};
-+
- static const struct resource jhb100_sio_kcs0_resources[] = {
- 	DEFINE_RES_MEM(0x200, JHB100_SIO_FUNC_SIZE),
- };
-@@ -63,8 +76,9 @@ struct jhb100_sio_func {
- 	unsigned int num_cells;
- };
- 
--/* Only the KCS channels are supported so far */
-+/* Only the BT and KCS channels are supported so far */
- static const struct jhb100_sio_func jhb100_sio_funcs[] = {
-+	{ jhb100_sio_bt_cells, ARRAY_SIZE(jhb100_sio_bt_cells) },
- 	{ jhb100_sio_kcs_cells, ARRAY_SIZE(jhb100_sio_kcs_cells) },
- };
- 
--- 
-2.43.0
+1. Patch 2/4 (rr.py): _report() passes optional KperfResult RR fields
+(defaulting to None) directly to ksft_metric(), so a parse miss silently
+passes with eight null metrics and no kperf log dump. Please validate the
+expected RR metrics before calling ksft_metric().
 
+2. Patch 3/4 (stream.py): tcp.zerocopy passes --zerocopy-rx without
+configuring the can_map_frag() prerequisites (tcp-data-split,
+hds-thresh=3D0, rx-gro-hw/MTU) or checking mapped pages, and ran slower
+than copy in v2 NIPA. Please either configure/verify those prerequisites
+(skipping when unsupported) or drop the zerocopy variant until the
+follow-up setup/kernel fix is ready.
