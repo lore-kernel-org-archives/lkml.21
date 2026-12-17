@@ -1,62 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531517;
-	b=xJPRvOH/vUUZCfe5nYnStrt3FLsxiwEuRVqKgIzQWY5Nc2C9ZMKPXiRf1co2OVZ4RCg+
-	 N0Ey2Kb5b0ruD0wwxWJBDUWez79po7bTG9b59RtQvtSi4mBNzXq85BAWJDOA3oukhArYc
-	 O11miVfMrz3Sna2heFPPjB1XYFXIt3gO/MdNlIt2fKsVFd5OvtWO/8ZSiSS4pnBtdGyYY
-	 shnG3P1zF+nk2ZDI4pMYwJ2moPTV3qKPNBEQeWhXI4UCLICyORa25I8p/QUteVO+UCOw3
-	 QYwLfRdBRYNmGj/TaXSvzlMxHsQRobrxScRU6oVUo0yiCFuDgdDrsnZJba3GAGzTeTw==
+	t=1797531532;
+	b=AI0Pgb6ngFKYHuC7+uXAddD77FTMtq4up1LSR8AscHrYkYDmkmd6T9Wqj0JdtZbA0epP
+	 ILaS8iFCYYIh6ItBd9C3N+gEJvuCExEa+dLL5A4N/fsJoEId88BhlFuNIxxbD0/KE6KDw
+	 jOZMTMJXGKV4OUhNzKeBAQ47NiksFT2yI/oaD3VoLtNerOqQ6gsrBXUDzNl2OfG21Cfi/
+	 I6f7mG3eynzu0iXx9Bz6+mK3NgvSXVtnCtXgeMeIn7BAFahUQ5fQV82ORRTompxsRKsLx
+	 RU6FQ44gzNTCoJuAgAjpce+tDzxYdNscnUes4ZD2HqVpgf6m2bNAisZeJVYzrpmDq8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531517;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=OSxUQbfZsHqn33nzMhrrEgBH2b22jE9wICVah6NhsWc=;
-	b=BbAwblltjF/trK72yhx92JmYW6NyiqMmGTq/cPIA5Rr/aSfg32GIbGjBi9XR1Lr1ELUr
-	 HpBcsfXq/KvcK3hB7PzbnvOXx8uA0Ao08Cxd2e/kGB8k1BkG1j9Bgik1z66GBWE/7IzF2
-	 7xhvJHxeYKLtj3zDO2UfqY5uVC4BJyiL6HMXCEKl6mIBc1DaadRe5rdCmdx3lHVSs/iVn
-	 JNRymRMud4rnnBIE0o9uyyPxXgS77uKnlhQa9WAZLusCVtOsDIbK6deT3GnLsEAUUvWdF
-	 tglpc7LwgO75yO8hPTFjhs9VT4Kn6eSUgiIUh0h4X/98wJmz98KxZl1s6yfWCoU1LgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531532;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=5iRV/apt8s9NetcwAo89i/AjEig3MAnfpyvHCotrbRI=;
+	b=kX3LULo1jFh5JzU8bAp6iOTSDV8R0C/PgM4/RqNQE+Q3Gwlf8igFjqWKsDJZTbhBbmgM
+	 2vNBcv+PI0ZCITn+Y9Jmea3o9LpRgrRM7f6TwCTr39YLryQMEwGi+zHDPwKsFsTnZR85j
+	 w/7Be3NhrflPDq/ILop2Hsvp2oyeXMsLfaPGNA1mR5sBJUzSymoHflW4kN4Yzt/BvTCaP
+	 UxGtPsnLC6zFEkN2OORfnfZAgIywwEzOmAybeegwLQrbCOSGmmuWAR5Pm3PMJ6dEQ41e+
+	 z7BfkHVnP1F8JUlrC79feWIRt7YDpoJAkN3Yqv/2RAq17Srbdbc7Gb1p+gr/miTWXSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkasEbdP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iLFM3qSk;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Er+qE12j;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1CE9606A31D;
-	Thu, 17 Dec 2026 18:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 498B2606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:18:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 498B2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkasEbdP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331501F000D9;
-	Thu, 17 Dec 2026 18:18:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531517;
-	bh=OSxUQbfZsHqn33nzMhrrEgBH2b22jE9wICVah6NhsWc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DkasEbdPRn6lqyYfnDU3yeXpW4ikXhW4N3m++PcEr5WXYDMxXEM5U3VunaGNYXorV
-	 dnQ5Idx/BwS6YHYYBLRSv0kuArRAIfdiQ2WmbKzFAFjwXFoxSV/URvp07tjz0anwyT
-	 MoM+e+9xNFQof5i+jhbyTU0c5LDAmRtRJLqNvuJ3gjdTRopraYPwm0T7Z3E0sRNYfO
-	 9eerkxy1uKry9BtPyka9gTvTF+U8D6w9zqnWwbsZvQvDv/lSzND8UpexPeBDF8gEGt
-	 t0d+O0+vg/rERIwpCzLuscWeBIHJ8O7gZGQs8uGJnFNCGrQ6c92IyKP4qOk1b2t2yc
-	 EqKUj7m+sBudw==
-Subject: Re: [PATCH net-next 2/2] octeontx2-pf: handle XDP prog attach and XSK
- pool enable/disable in any order
-From: netdev-bot+sashiko@kernel.org
-To: nshettyj@marvell.com
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sgoutham@marvell.com,
- gakula@marvell.com, rkannoth@marvell.com, sbhatta@marvell.com,
- bbhushan2@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me
-Date: Thu, 17 Dec 2026 18:18:35 +0000
-Message-ID: <179753151575.3147.18048799019302233800@kernel.org>
-In-Reply-To: <20261215001650.323570-3-nshettyj@marvell.com>
-References: <20261215001650.323570-3-nshettyj@marvell.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iLFM3qSk;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Er+qE12j
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8fhb891395
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:18:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=5iRV/apt8s9NetcwAo89i/
+	AjEig3MAnfpyvHCotrbRI=; b=iLFM3qSkea07eF2oeOFWn7fmzOxiK6BrRGIKeG
+	cVZ9yj7AYvLKqTMcF2D40/robi3CLGCb6Q2jXUriL+J5ODE242Fhsa3+2RbDmE2X
+	fo+h0Ik/wi2XKBOu4XsHEiOwfK13CNLCfuRWztm2a6cB7UK0LAX3aFU8jY4HRDev
+	6geXv3/VaO4yvQe6ZbiOg4ZQJWzw9eCf6qQs3v2vkqpX7rSZDMrKmS3DaMKQPzH1
+	da9zo7ubCea9OCrgHMOy1KqzedMnt4vC35GvA1ybss3tzEaGr95bm2FDjybC6DvB
+	64KDuF3J5fa7YTuqgaR5gX90OEEsUJGb4bHCeqWQMsk2fnlw==
+Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jme8s1vh3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:18:51 +0000 (GMT)
+Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-9a137c61bccso162708241.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:18:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797531530; x=1798136330; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5iRV/apt8s9NetcwAo89i/AjEig3MAnfpyvHCotrbRI=;
+        b=Er+qE12jOqdEmLjZKz6jFQRIkI1+o/2dqGEmjcI3h4roQkxoh78lWFHl4/YInWAnE3
+         hR8VmsgfqSx61FcvGHgbwC0FhgSXkV4eAn04C7VxoHZAe/t5U3MzwAqyFK25Ucff9yLY
+         PjyxbgcDS0iqaQ3DyV+DaWHoBK7q6dvZVgqi67vlklTuRBB7uoxGNoaD6ULL310u5yul
+         JHFHm3zMJoaswEla8FZCttQtqJmYjep9PiD3TsjEeL0VkhUbyHeV89Y/bwTmym+EsZtE
+         rgLeCG2JsgndhhRt/5m6RR6DOdOLLjYQp8fO8hZaFy4NjtSNYnWpl/JSvyHUEu1aUHUI
+         iUoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797531530; x=1798136330;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5iRV/apt8s9NetcwAo89i/AjEig3MAnfpyvHCotrbRI=;
+        b=j0CL50zo1Bw2L1xmcdF2d0zmqS3CEh9sLCnATSKyEg/Ym7w2VeKzJjqyhDx4GmUylW
+         DrFbKh6W4J65WrwAFpfF65uA/mjVe/5Lh8as7XKUMu1338fonvapZsPf54k4mL+tCaz/
+         ABwxICgQIfDixoTBWZORpQjjuoV/9X2kIIG8N0D1O5ThjKpj48haB+1T8Uo0XZ9nsPUO
+         w1wdj/8/Kl1vq1p08JoBDprdH0DsGF/smF4aEoklLUYX+DxiEhUYNHq3o8t556T31qdC
+         jlpYQA1kxz72YpOwBvqmi3UPBAlcTAiIElQQrBazDcq9DnyN/EBdaUHxz4MnbSSO4qrv
+         tSQQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9RKX0+EolnbLWU/enGOmszXQ2EVs2s85Y2CXsbBdvWXTS7gWYhf8HJvRafp64pDRijcW4OXknKT4pC+Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHiAqqTxNnEsh4Zue1lxcHb9McI/9vDTRCsL9MY8OOjU/FTLm9X
+	kHOSOMkhZj9OI1WbI+QfAIOWhpnqAfGmMn4+zfb4afhHY2aeot1ittnI1vhAFEOkoFebTRIPE3v
+	1eqZIvBv9aPlqtssD+y9dt5kT83RAygpRvALJvdJ12lFaSVhg9hfl5g3KrtpoasOZSHY=
+X-Gm-Gg: AZFdTZe37P4kOIuyRNZLdQd3rXXxu3teoN+WoVP4Zj+VnNUytJGQf/frRbuRp4tZsRY
+	7qfwFGENettorKIhLc4mTJ9QcP2qmMLR1NaBa103n3aGmuMonaZFREu+aVX2vZCgaLGUlcxX2Ad
+	h95DqIfVJvBENcAHkAaS4hFrsgpPpNGEDvh46yJcGpsGqHluQk0PwPT8U0gQGJB8AmSM+fnTN3B
+	DECq0qa2q3ocQ7/5LODnxKeGAg3aMFotZ3buu5g3Sjsuyei4gSVLR2f4mmQvl89dvHbv2AgsPYx
+	aoW4yjrYCjlu8Ri6oW0yz2u5ySZAgzhSiLsGcjS1cJk0idZ2Gq5aJf51NRGBHsOA692aRx8gs8X
+	XREysKxeebA03KSB7Pn0yxpsK8+HfjasMu70JW/Ey9xZlH8EIFtR0+5ffjCwM1IZ4yD6hxQfeZH
+	a7BkUYz9DVUwl6ZXMouscexizpDZMqQTNMJVtwjtM6Mdph6Q==
+X-Received: by 2002:a05:6122:e46e:b0:5f0:1bea:339a with SMTP id 71dfb90a1353d-5f1bfb6c7aemr1354469e0c.7.1797531530341;
+        Thu, 17 Dec 2026 10:18:50 -0800 (PST)
+X-Received: by 2002:a05:6122:e46e:b0:5f0:1bea:339a with SMTP id 71dfb90a1353d-5f1bfb6c7aemr1354448e0c.7.1797531529787;
+        Thu, 17 Dec 2026 10:18:49 -0800 (PST)
+Received: from ?IPV6:2a05:6e02:1041:c10:1b69:b1d6:184c:685f? ([2a05:6e02:1041:c10:1b69:b1d6:184c:685f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm14809805f8f.8.2026.12.17.10.18.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 10:18:49 -0800 (PST)
+Message-ID: <fcb8091b-7755-4b69-8cb6-39971e93bb30@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 19:18:48 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,328 +113,192 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
+        Christian Loehle <christian.loehle@arm.com>,
+        Christopher Hoover <ch@murgatroid.com>, Cunhao Lu <1579567540@qq.com>,
+        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+        Ilia Snezhkov <iasnezhkov@gmail.com>,
+        Julian Braha <julianbraha@gmail.com>,
+        Julius Bairaktaris <julius@bairaktaris.de>, Lee Jones <lee@kernel.org>,
+        Patrick Fischer <admin@tsv-stahl-riesa.de>,
+        Pengpeng Hou <hppiscas@163.com>,
+        Sreeshankar K <sreeshankar0910@gmail.com>,
+        Stanislav Aleksandrov <lightofmysoul@gmail.com>,
+        Svyatoslav Ryhel <clamor95@gmail.com>,
+        Tudor Ambarus <tudor.ambarus@linaro.org>,
+        Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
+        Xianwei Zhao <xianwei.zhao@amlogic.com>,
+        Yaohan Li
+ <shunsheng1218@gmail.com>,
+        Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+Subject: [GIT PULL] timer drivers for v7.5-rc1
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: fxYfV7wwrdv0-FjUL7N1GrIa0mxx8R5I
+X-Authority-Analysis: v=2.4 cv=abf0Dhot c=1 sm=1 tr=0 ts=6b24278b cx=c_pps
+ a=KB4UBwrhAZV1kjiGHFQexw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=o4wGJvneB8a_RNSrq7oA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=o1xkdb1NAhiiM49bd1HK:22
+X-Proofpoint-GUID: fxYfV7wwrdv0-FjUL7N1GrIa0mxx8R5I
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3MiBTYWx0ZWRfXz3OINw7O6as0
+ PIu9ZleJH7XQ2pvOoQJCM/206Hk0pIoAjLJqEPEcGViCeunWDUROO0sbreL3Z8bQe7sP7baSKzW
+ MmsR6Aw6cFFmth4LwVdO2T/ZVEA76PRZ/2r+0F+JPj5xb46cQj/OWOU/yizN03ZJLJfpeVdBj+8
+ qbkcZx0EwSl1iEdCKhLi+b26K+afFlXj3PRx47rZ7EYaE3wTRgTd6yX0VjzHmVKSMAycmuKLMaX
+ nswhym+3uYG3qFVnUAbjUrj6dJnEE9ar6PM+jj++I8tTx+jmIRD2W8xO9f1grSo9X0CRd41TlEP
+ pqzT3nk7pxNGETOz42Er2/Be9iU+8hzi1k77UNQ71F2HF30jiT6ywtxh2DQtmnys8L9gRQj436E
+ ikcNmnGT+6PomB9CdlCV4BEOCobcUyafYw7V0H1Hjyj2nr/xXw2vmAKWe4wGb1nQX1jwz44pUYZ
+ EZQ5Oh7PCbQhd6XBrPg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3MiBTYWx0ZWRfXwiS/3zpt8pTK
+ UpHjcpFooLhnUzPBMz4KUwOazgm1Bn06siBBTse2T0QLC+GDk9OuRB+RFBF93dii2Fz8NgsvN0c
+ kjRMveqCcV/u9nr/H8ugAh31IM4eOjw=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ clxscore=1015 phishscore=0 impostorscore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170072
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
 
-Critical: 1 · High: 1 · Medium: 2 · Low: 2
+Hi Thomas,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+please consider the following changes since commit 
+aebb7274476403040d582c61478df8f4a7bf9cd3:
 
-- [Critical] Every bind or unbind of an XSK pool while an XDP program is
-  loaded now runs a full otx2_stop(), which tears down every live zero-…
-- [High] The patch leans on otx2_stop()/otx2_open() to "set up ... XDP
-  send queues again for the new pool type".
-- [Medium] In otx2_xsk_pool_enable() (otx2_xsk.c:51-63), when the
-  interface is up and an XDP program is loaded, the code calls…
-- [Medium] Now that every XSK bind and unbind runs a full otx2_stop(),
-  otx2_xsk_wakeup() races with interface teardown for every other live…
-- [Low] Several pool-related errors in the octeontx2 driver came in with
-  commit efabce290151 ("octeontx2-pf: AF_XDP zero copy receive support").
-- [Low] When the XSK fill ring cannot supply every RQ buffer,
-  otx2_rq_aura_pool_init() (otx2_common.c:1659-1665) stores the…
+   Linux 7.4-rc3 (2026-11-15 14:30:11 -0800)
 
---
+are available in the Git repository at:
 
-octeontx2-pf: handle XDP prog attach and XSK pool enable/disable in any order
+   git://git.kernel.org/pub/scm/linux/kernel/git/daniel.lezcano/linux 
+tags/timers-v7.5-rc1
 
-This commit allows an XDP program to be attached and an AF_XDP pool to be
-bound or unbound in any order. Zero-copy is active only when both are
-present. If the interface is up and a program is loaded, pool enable and
-disable now run a full otx2_stop()/otx2_open(). RQ setup now tolerates a
-short fill ring, and NAPI is kicked at the end of otx2_open().
+for you to fetch changes up to f9cff208a8a7337d5627f14b907f30e76a845aef:
 
-> Add support for attaching an XDP program and enabling or disabling an
-> AF_XDP pool in any order. A queue runs in zero-copy mode only when an
-> AF_XDP pool is bound to it and an XDP program is loaded.
+   clocksource/drivers/timer-npcm7xx: Register timer1 as sched_clock 
+(2026-12-17 11:37:57 +0100)
 
-[Severity: Low]
-This isn't a bug, but is this new support, or a fix for problems that
-came in with commit efabce290151 ("octeontx2-pf: AF_XDP zero copy receive
-support")?
+----------------------------------------------------------------
+- Reject a malformed samsung,local-timers property instead of silently
+   ignoring it in the Exynos MCT driver (Zhiqi Zhang)
 
-The code being removed has these failures:
+- Use NOIRQ suspend/resume in the Tegra186 timer driver to keep the
+   watchdog active during the normal and late suspend/resume phases
+   (Pohsun Su)
 
-- Binding a pool with the interface up and a program loaded went through
-  otx2_clean_up_rq()->otx2_xsk_ctx_disable(). That wrote ena=0 to the RQ,
-  aura and pool contexts and nothing turned them back on, so the queue
-  stayed dead.
+- Register the MediaTek GPT as sched_clock only when the ARM architected
+   timer is absent, as the late platform driver probing made it replace
+   the arch timer sched_clock (Chen-Yu Tsai)
 
-- otx2_xsk_pool_disable() disabled the RQ and then put it back into RSS
-  with otx2_set_rss_table(), so flows were steered to a disabled RQ.
+- Check the match data in the MediaTek timer probe function, fixing a
+   "no-cfi indirect call" objtool warning (Luca Leonardo Scorcia)
 
-- otx2_xsk_pool_disable() always did sq = &pf->qset.sq[...];
-  sq->xsk_pool = NULL. qset->sq is NULL after otx2_stop(), so closing an
-  AF_XDP socket after ifdown could oops via
-  xp_release_deferred()->xp_disable_drv_zc()->ndo_bpf.
+- Enable the GPT interrupt before registering the clockevent in the
+   MediaTek timer driver, fixing a boot hang when idle CPUs are waiting
+   for the broadcast timer to wake them up (Ryan Brue)
 
-- An unfilled fill ring made otx2_open() fail with -ENOMEM, and
-  otx2_xdp_setup() ignored that error.
+- Convert the sh_cmt, sh_tmu, sh_mtu2 and em_sti drivers to the
+   subsys_platform_driver() macro (Brian Masney)
 
-Would it make sense to add a Fixes: tag and describe these failures in the
-commit message, so stable picks this up?
+- Fix the size of the IRQ name buffer in the sh_mtu2 driver to silence
+   a format-overflow warning (xujiahao)
 
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> index 7e8f7519830fb..5c205373da692 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+- Register sched_clock only once in the NXP STM driver, preventing the
+   timestamps from jumping forward when several instances are probed
+   (Juhee Kang)
 
-[ ... ]
+- Fix the max_delta overflow on 64-bit platforms and the overshoot
+   detection in set_next_event(), and arm the compare channel from the
+   state callbacks to prevent missed events in the NXP STM driver
+   (Enric Balletbo i Serra)
 
-> @@ -1652,11 +1653,16 @@ int otx2_rq_aura_pool_init(struct otx2_nic *pfvf)
->  		for (ptr = 0; ptr < num_ptrs; ptr++) {
->  			err = otx2_alloc_rbuf(pfvf, pool, &bufptr, pool_id, ptr);
->  			if (err) {
-> -				if (pool->xsk_pool) {
-> -					while (ptr)
-> -						xsk_buff_free(pool->xdp[--ptr]);
-> -				}
-> -				return -ENOMEM;
-> +				if (!pool->xsk_pool)
-> +					return -ENOMEM;
-> +
-> +				refill = min_t(u32, num_ptrs - ptr, U16_MAX);
-> +				if (refill < num_ptrs - ptr)
-> +					netdev_warn(pfvf->netdev,
-> +						    "RQ %d: %d buffers missing, refilling at most %u\n",
-> +						    pool_id, num_ptrs - ptr, refill);
-> +				pfvf->qset.cq[pool_id].pool_ptrs = refill;
-> +				break;
+- Fix a clock refcount leak in the clps711x driver (Alexander A. Klimov)
 
-[Severity: Low]
-cq->pool_ptrs is a u16, so refill is clamped to U16_MAX. ethtool -G
-accepts RX rings of 64K and larger (rx_max_pending allows up to 1M), so
-the shortfall can be more than 65535.
+- Allow power domains in the ARM TWD timer DT bindings (Linus Walleij)
 
-Does anything ever post the part above the clamp? NAPI refill in
-otx2_refill_pool_ptrs()/cn10k_refill_pool_ptrs() posts only pool_ptrs
-buffers, and after that it only replaces consumed ones. The aura was set
-up with count = limit = num_ptrs.
+- Remove the remaining CONFIG_GENERIC_GETTIMEOFDAY ifdeffery in the
+   MIPS GIC timer driver (Thomas Weißschuh)
 
-As far as I can tell, the remainder stays unposted for the life of the RQ.
-That doesn't match "let NAPI refill the rest" in the commit message.
+- Add the SH7305 compatible string to the Renesas TMU DT bindings
+   (Artem Novak)
 
-The practical impact is small. XSK with rqe_cnt >= 64K already has
-problems from the u16 xdp_cnt and xdp_top fields in struct otx2_pool.
+- Fix a spurious warning when the optional timer1 clock is missing and
+   register timer1 as sched_clock in the NPCM7xx timer driver to get
+   fine-grained scheduler timestamps (William A. Kennington III)
 
->  			}
->  
->  			pfvf->hw_ops->aura_freeptr(pfvf, pool_id,
+----------------------------------------------------------------
+Alexander A. Klimov (1):
+       clocksource/drivers/clps711x: Fix clk refcount leak
 
-[ ... ]
+Artem Novak (1):
+       dt-bindings: timer: renesas,tmu: Add SH7305 support
 
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
-> index ba10480523229..04e7f4a20aadc 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
+Brian Masney (1):
+       clocksource/drivers: Convert to subsys_platform_driver() sh_cmt, 
+sh_tmu, sh_mtu2 and em_sti
 
-[ ... ]
+Chen-Yu Tsai (1):
+       clocksource/drivers/timer-mediatek: Don't override the arch timer 
+sched_clock
 
-> @@ -130,30 +47,50 @@ int otx2_xsk_pool_enable(struct otx2_nic *pf, struct xsk_buff_pool *pool, u16 qi
->  		return err;
->  
->  	set_bit(qidx, pf->af_xdp_zc_qidx);
-> -	otx2_clean_up_rq(pf, qidx);
-> -	/* Reconfigure RSS table as 'qidx' cannot be part of RSS now */
-> -	otx2_set_rss_table(pf, DEFAULT_RSS_CONTEXT_GROUP, NULL);
-> -	/* Kick start the NAPI context so that receiving will start */
-> -	return otx2_xsk_wakeup(pf->netdev, qidx, XDP_WAKEUP_RX);
-> +
-> +	if (!(pf->flags & OTX2_FLAG_INTF_DOWN) && pf->xdp_prog) {
-> +		otx2_stop(pf->netdev);
-> +		err = otx2_open(pf->netdev);
+Enric Balletbo i Serra (3):
+       clocksource/drivers/nxp-stm: Fix max_delta overflow on 64-bit 
+platforms
+       clocksource/drivers/nxp-stm: Fix overshoot detection in 
+set_next_event
+       clocksource/drivers/nxp-stm: Arm the compare channel from the 
+state callbacks
 
-[Severity: Critical]
-This tears down every RQ, including other queues whose AF_XDP sockets are
-still open. Can the teardown return an XSK buffer to the pool while
-userspace still owns it?
+Juhee Kang (1):
+       clocksource/drivers/nxp-stm: Register sched_clock once
 
-otx2_stop()->otx2_free_hw_resources()->otx2_free_aura_ptr() frees every
-non-NULL slot up to xdp_cnt:
+Linus Walleij (1):
+       dt-bindings: timer: arm,twd-timer: Allow power domains
 
-otx2_free_aura_ptr() {
-    ...
-		for (idx = 0 ; idx < pool->xdp_cnt; idx++) {
-			if (!pool->xdp[idx])
-				continue;
+Luca Leonardo Scorcia (1):
+       clocksource/drivers/timer-mediatek: Fix "no-cfi indirect call" 
+warning
 
-			xsk_buff_free(pool->xdp[idx]);
-		}
-    ...
-}
+Pohsun Su (1):
+       clocksource/drivers/timer-tegra186: Use NOIRQ suspend/resume
 
-The RX path takes buffers without clearing the slot:
+Ryan Brue (1):
+       clocksource/drivers/timer-mediatek: Enable the GPT irq before 
+registering
 
-otx2_xdp_rcv_pkt_handler() {
-    ...
-	if (pool->xsk_pool) {
-		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
-    ...
-}
+Thomas Weißschuh (1):
+       clocksource/drivers/mips-gic-timer: Remove remaining 
+CONFIG_GENERIC_GETTIMEOFDAY ifdeffery
 
-Sometimes the refill deficit is non-zero, for example when the fill ring
-lags, which this patch now allows on purpose. Then the slots between
-xdp_top and xdp_cnt still point to buffers already handed off: redirected
-to the user RX ring, dropped, or queued for XDP_TX. The extra
-xsk_buff_free() puts these buffers back on pool->free_list.
+William A. Kennington III (2):
+       clocksource/drivers/timer-npcm7xx: Fix spurious timer1 clock warning
+       clocksource/drivers/timer-npcm7xx: Register timer1 as sched_clock
 
-The next otx2_open()->otx2_rq_aura_pool_init()->xsk_buff_alloc() takes from
-free_list first and posts that chunk to the NIC. Could the hardware then
-DMA into a frame the application is still reading? In unaligned mode,
-could duplicates also be pushed into free_heads[] past heads_cnt?
+Zhiqi Zhang (1):
+       clocksource/drivers/exynos_mct: Reject malformed local-timers 
+property
 
-otx2_free_aura_ptr() already behaved this way before this patch. However,
-a bind or unbind on one queue never used to tear down other queues. Now
-every bind, and every socket close through xp_release_deferred(), reaches
-this code for all live zero-copy queues.
+xujiahao (1):
+       clocksource/drivers/sh_mtu2: Fix the size for the irq name buffer
 
-> +		if (err) {
-> +			netdev_err(pf->netdev,
-> +				   "Failed to reopen interface after binding XSK pool on queue %u: %d, interface is down\n",
-> +				   qidx, err);
-> +			clear_bit(qidx, pf->af_xdp_zc_qidx);
-> +			xsk_pool_dma_unmap(pool, DMA_ATTR_SKIP_CPU_SYNC |
-> +					   DMA_ATTR_WEAK_ORDERING);
-> +			return err;
-> +		}
-
-[Severity: Medium]
-Suppose otx2_open() fails here, for example on an allocation, mbox or
-request_irq failure. All hardware resources are freed and
-OTX2_FLAG_INTF_DOWN stays set, but netif_running() is still true. Should
-this path try to reopen the interface in its previous non-zero-copy
-configuration?
-
-The failure also looks hidden from userspace. In xp_assign_dev():
-
-err_unreg_pool:
-	if (!force_zc)
-		err = 0; /* fallback to copy mode */
-
-So a bind without XDP_ZEROCOPY succeeds in copy mode. Meanwhile every queue
-on the port, including normal stack traffic, stays down until someone
-cycles the link by hand.
-
-otx2_xsk_pool_disable() and otx2_xdp_setup() use the same stop/open
-pattern. Both return 0 and leave the interface down if the reopen fails.
-The commit message only mentions a short carrier drop.
-
-> +	}
-> +
-> +	return 0;
->  }
->  
->  int otx2_xsk_pool_disable(struct otx2_nic *pf, u16 qidx)
->  {
-> -	struct net_device *netdev = pf->netdev;
-> -	struct xsk_buff_pool *pool;
-> -	struct otx2_snd_queue *sq;
-> +	struct xsk_buff_pool *xsk_pool;
-> +	int err;
->  
-> -	pool = xsk_get_pool_from_qid(netdev, qidx);
-> -	if (!pool)
-> +	xsk_pool = xsk_get_pool_from_qid(pf->netdev, qidx);
-> +	if (!xsk_pool)
->  		return -EINVAL;
->  
-> -	sq = &pf->qset.sq[qidx + pf->hw.tx_queues];
-> -	sq->xsk_pool = NULL;
-> -	otx2_clean_up_rq(pf, qidx);
-
-[Severity: High]
-With this removed, only otx2_open()->otx2_sq_init() sets up the XDP SQ
-xsk_pool. Does otx2_sq_init() attach the pool to the right SQ?
-
-otx2_sq_init() {
-    ...
-	/* Attach XSK_BUFF_POOL to XDP queue */
-	if (qidx > pfvf->hw.xdp_queues)
-		otx2_attach_xsk_buff(pfvf, sq, (qidx - pfvf->hw.xdp_queues));
-    ...
-}
-
-Here xdp_queues equals rx_queues. The datapath, however, puts the XDP SQ
-for RX queue q at sq[tx_queues + q]:
-
-otx2_xdp_rcv_pkt_handler() {
-    ...
-	case XDP_TX:
-		qidx += pfvf->hw.tx_queues;
-    ...
-}
-
-otx2_tx_napi_handler() {
-    ...
-	qidx = cq->cq_idx - pfvf->hw.rx_queues;
-	sq = &pfvf->qset.sq[qidx];
-    ...
-}
-
-In the default case tx_queues == rx_queues == N, so queue 0's XDP SQ is
-sq[N]. N > N is false, so that SQ never gets an xsk_pool. Would zero-copy
-TX on queue 0 then never send anything?
-
-With tx_queues != rx_queues (for example ethtool -L rx 4 tx 8), sq[5..7]
-are regular stack TX SQs, yet they would get the pools for queues 1..3.
-The real XDP SQs, sq[8..11], would look up pools for queues 4..7, which
-don't exist.
-
-otx2_tx_napi_handler() would then push AF_XDP descriptors onto a stack SQ
-via otx2_xsk_sq_append_pkt(). Nothing serialises that against
-ndo_start_xmit on the same SQ. Can that corrupt the SQ ring?
-
-The condition was already there before this patch. However, the commit
-message says stop/open "sets up the pools, auras, RQs and XDP send queues
-again for the new pool type", and that is now the only setup path.
-
-[ ... ]
-
-> @@ -178,6 +115,9 @@ int otx2_xsk_wakeup(struct net_device *dev, u32 queue_id, u32 flags)
->  	if (queue_id >= pf->hw.rx_queues || queue_id >= pf->hw.tx_queues)
->  		return -EINVAL;
->  
-> +	if (!otx2_xsk_zc_active(pf, queue_id))
-> +		return -EINVAL;
-> +
->  	cq_poll = &qset->napi[queue_id];
->  	if (!cq_poll)
->  		return -EINVAL;
-
-[Severity: Medium]
-Every bind and unbind now runs otx2_stop(). Can otx2_xsk_wakeup(), called
-from another live socket, race with that teardown?
-
-xsk_sendmsg(), xsk_recvmsg() and xsk_poll() call ndo_xsk_wakeup() under
-rcu_read_lock() only. The OTX2_FLAG_INTF_DOWN and otx2_xsk_zc_active()
-checks take no lock, and they are followed by:
-
-	if (!napi_if_scheduled_mark_missed(&cq_poll->napi)) {
-		otx2_write64(pf, NIX_LF_CINTX_ENA_W1S(cq_poll->cint_idx), BIT_ULL(0));
-		otx2_write64(pf, NIX_LF_CINTX_INT_W1S(cq_poll->cint_idx), BIT_ULL(0));
-	}
-
-A caller could pass the INTF_DOWN check and then be delayed, for example
-by preemption inside its RCU section. If it resumes after otx2_stop() has
-done NIX_LF_CINTX_ENA_W1C, synchronize_irq() and napi_synchronize() for
-each CINT, it can re-enable and raise the interrupt.
-
-At that point the IRQ is still requested and NAPI is still enabled.
-otx2_cq_intr_handler() calls napi_schedule_irqoff() without checking
-INTF_DOWN.
-
-Could otx2_napi_handler() then run alongside otx2_free_hw_resources()?
-That function cleans CQEs, frees the CQE rings in otx2_free_cq_res() and
-frees qset.pool in otx2_aura_pool_free().
-
-The kfree of qset->napi itself looks safe, because netif_napi_del() calls
-synchronize_net() first. The same window also existed for ifdown and XDP
-program changes. With this patch, though, every bind and every deferred
-socket release can trigger it.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215001650.323570-1-nshettyj%40marvell.com
+  .../devicetree/bindings/timer/arm,twd-timer.yaml   |   3 +
+  .../devicetree/bindings/timer/renesas,tmu.yaml     |   2 +
+  drivers/clocksource/clps711x-timer.c               |   5 +-
+  drivers/clocksource/em_sti.c                       |  13 +--
+  drivers/clocksource/exynos_mct.c                   |  11 +-
+  drivers/clocksource/mips-gic-timer.c               |   3 -
+  drivers/clocksource/sh_cmt.c                       |  13 +--
+  drivers/clocksource/sh_mtu2.c                      |  15 +--
+  drivers/clocksource/sh_tmu.c                       |  13 +--
+  drivers/clocksource/timer-mediatek.c               |  24 ++++-
+  drivers/clocksource/timer-npcm7xx.c                |  23 ++++-
+  drivers/clocksource/timer-nxp-stm.c                | 114 
++++++++++++++--------
+  drivers/clocksource/timer-tegra186.c               |   5 +-
+  13 files changed, 137 insertions(+), 107 deletions(-)
