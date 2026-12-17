@@ -1,72 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525035;
-	b=wtwTA7AhbgxHM5ynw9BTLV5Pn88ThwnMcsVU1oh9ojmcDXV9XHdrjPKGsA8/2u/Llt92
-	 0DyCLUkqeALghhsZlPglbGPvZogP+/2onNf6FvgR3g/A46DuGL/IfgWgBjOGn6hwFcHj2
-	 ROSiPMCTiYLUc2NxKiteSuIJEbfgoaM4nRYT8Je4xVv0aSSP1l831KwZB3Z3hAT9CW8h3
-	 +SESMWKbMlNpnhyHl9uDTEpS0HT6lvLOOaw3OE5yZtfTgfyVj3RaNS0gQwOxi6e3jkPW7
-	 I3uHwkVNY0GOlBxzeUFARCSrqRUi1WiSnt+MhkSxMc1PHSnzUiR8DFzZs0VNfo6Bjfw==
+	t=1797525086;
+	b=0JflBJZXIN4u0lzgYOfYC8CxhFGi82N6LARBm6FmgGZhd4ZDQLYcPJR7hznF3ZR40Kcd
+	 y2CZ55YP2IAWZzdRh+qOLX1YLWCV7r2Qj0+f634E/wzS4CB/ZJzBQ1QDE1BTmwtpP9adF
+	 cgR/OvvjccW5+/NlOUXkMpTFsUz3khrMQYudBmYhTB/CqxSN7UFEm8DYogCmBgmR1ql46
+	 mLUFmmxSUnglg9PQ8NgX1ogXFEj/IDEU+8zN2TeN4IetyyFH2m4FAp9Y+cn4/vrPNy5/i
+	 3DHlI4rw7ZMD3RvA5rJ1tYGCi5Siur2+nw4ioOu4E6+HokawbaGYTQCkGLuYd2wArfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525035;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=sDI2/O94GoKR/bKHfZ9jrWiAOZToTju5Bi7vmVeGvXw=;
-	b=AcmJYqUieU7soqDCvk684jfwEDmfCGEl1meof9uNx1M0nnd6a6CLYFuTFW5YW8U2uqv/
-	 87/JuDeFmMnuaXwcLFr6pJ4zyEBV/AfrDjEMFESxNLgjLRSAG/Dlqp22jNayNvOXTLp//
-	 gjS2GcO+Ry6eALg+2qg/ACmIUaSTIuSFWV0c9yi6ccH0KXe57mTSVd62fQdowdp4RNAek
-	 yF+5Kbv7pz8wa72HG1CMudtDDa12Ef+je52q2JUHS1ZXKt8kmkOrZFPDcmtPv4GQphFfn
-	 q/DvcDXBoMRrGJWhj+TslkKw0fNxZ5jVclvUQ/Tx6xdONq/mhLLS4rSnoDT0rpRb+1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525086;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=cuNcoQ5AFcyVDJquNeIbJzIiAz3Id3UYSOyviI3DIOA=;
+	b=O0n/VmrobkLuPGZ4GWhtHZY1zYIN483kfH49A9DLWd+HkALDq3lQQKtXZX7BIbMhD65I
+	 Zrztyht8EOCk08l/6bo+4bjIyiW4221DuvA6mRreYuK5SIA5fzPHshcNTOLqogLabjgdC
+	 LyBTiZ0Gj723aYbTLnaLw5jBZNUcNknSoNA9SnyM2Xb84B/+XFlYJgKWr0QEYnq4XX7VW
+	 vBogWYfYGLKccmbxmkpZdi6Ev+c9n+uiLx5WpMZLxd4MluJsCpXdmK/NCKDfKeUb582kX
+	 EnaEl0o3MPkiNCe9ZJ2JsMoFDiSE8XA+9ZwbniDPEplTpgoh2LuvGLy8mxSeaiwh7xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pJkqN6U8;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fuvjfIpq;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4E1606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:30:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC4E1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72FB3606A31D;
+	Thu, 17 Dec 2026 16:31:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72FB3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pJkqN6U8
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a009f82bedso7994645e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:30:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fuvjfIpq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797525033; x=1798129833; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sDI2/O94GoKR/bKHfZ9jrWiAOZToTju5Bi7vmVeGvXw=;
-        b=pJkqN6U8rxL0OIDsGq5+2CnT1zSl1NQlH0TnapEwi8PPqi6OCzYIZQuq9A0PQaOEMK
-         8qYQdtCgtECV4RVXcepc7wqtD9ptka+n9kq5vJR18cGPooBPWBHjvsYoZPwoNhXfcGqJ
-         MPE4H8zktgbkVMqr/oSM5cD2x71sqLb4tBokw0C+K97G508XGKc6pXVGODLTcfjfNnC5
-         n7fBJLhuRdITgywWwxn9rilsi0j/HT/Rd1VBy00OxxANgJgCVuAIDz2psF9Zktl31KRr
-         VwkO7NOTYjm3ox38hWdjUxgRtWi6ln4abEduHc5UX0ne8w4s53nKsWNWaExMJG0jJPzu
-         peGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797525033; x=1798129833;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sDI2/O94GoKR/bKHfZ9jrWiAOZToTju5Bi7vmVeGvXw=;
-        b=YevdyjbAla2bFfxOSiYpZtDuZf40A3K22U3khfsUnqho5YLi2EW3pHBK7DJECBDOgw
-         lJE4Ix5sVCUfEE/IxwYZzmfk7OoWB8zBhow6snYyN9gu7UA/QrTc0TCDfInRuO/pP3td
-         EC8cFFQ8P7R7zDtBjdt32sZE4UMOh1m9TaewEUU+/NW06BqQtEj1fmK9So6fRqS6g6fe
-         VbuKrCKicem8EYl8JWL/6fnUVi0LCSyFCaADDVh3xKPuqHdr+llhO1VhphxplBrYDSKM
-         yGx93Fkahmvk4nVXQyjCW4NE4zsJsvlCJ11OMHwLzqj64aLdCLBYaD98r6AzZO2HVoe2
-         Tuzw==
-X-Forwarded-Encrypted: i=1; AL+hErF2eUlgpzQZQVuPt/e0dT80/jQLP57+47DwKIkUpyyjz391WHP4AAL5hi4X+YF3ez66BMfx147mBQ28lNk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjhX2WhErgXYq7R3PBk3N2Q3Yw3Z6IJEvuaVMt2A0kakl9gUQM
-	BGN4Sep0jiZowGBPbvXXy1SLkIPC/7oo54gmAgKRbRZ6Keea/1FwT6aNKuJ7ucF1vORV1DgipLm
-	nSOOtiZaFhZ3aZw==
-X-Received: from wmbz18.prod.google.com ([2002:a05:600c:c092:b0:4bc:1d3f:4e3a])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:e553:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bd9e069903mr41935905e9.1.1797525032911;
- Thu, 17 Dec 2026 08:30:32 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:30:32 +0000
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797525086; x=1829061086;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cuNcoQ5AFcyVDJquNeIbJzIiAz3Id3UYSOyviI3DIOA=;
+  b=fuvjfIpqTrbdQw1RHz5KXrtUaFtE9J79ugcXluKKPnsB8XtmKg5YL8+m
+   5AiIJcEFkMDJ5bMtXhxwnCMmsS7UzWOZq+u7J9PiZ03moyt6cIvefinGY
+   ZIFAHKB0aMNPEVbaYfnxBAZVF2qKksaHZTmBVRcYTjNMiHmLoMEN/4IIs
+   NqLndxaOrWDLvR/BoGzdkPUwBgJWJwK8mTAY0PVaDYy3Ky1hUcmPzSid9
+   FHjT4E5A6Hv5HFUyNzzobFuQWwzFCLo4J+dmuT7WWpdLVRxgcaO3ZkTed
+   VTpXygK7yWDCeKvofnxY8G4QVBeGrHD33fjQQF5ub5dkoPqekvBqdIgVg
+   A==;
+X-CSE-ConnectionGUID: w9qPPHoDQcGNBl/4UAifkQ==
+X-CSE-MsgGUID: VWKJZlZcRx2TnuzQ0tenJw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6662727"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6662727"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:31:25 -0800
+X-CSE-ConnectionGUID: X9RfZgNuQ7+EV9Sb2RQMJg==
+X-CSE-MsgGUID: C3X42YtRQQG6t5jmqg/SYg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="9246846"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.243])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:31:22 -0800
+Date: Thu, 17 Dec 2026 18:31:19 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nikhil Gautam <nikhilgtr@gmail.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org
+Subject: Re: [PATCH v8] iio: chemical: ccs811: Make sampling frequency
+ configurable
+Message-ID: <ayQOV-xHRBHwEJxD@ashevche-desk.local>
+References: <20261217122254.13881-1-nikhilgtr@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,64 +79,94 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217162921.665049-1-jpiecuch@google.com>
-Subject: [PATCH sched_ext/for-7.5] sched/core: Renumber WF_MIGRATED and
- WF_RQ_SELECTED consecutively
-From: Kuba Piecuch <jpiecuch@google.com>
-To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>
-Cc: Kuba Piecuch <jpiecuch@google.com>, Ingo Molnar <mingo@redhat.com>, sched-ext@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217122254.13881-1-nikhilgtr@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-__ttwu_queue_wakelist() and sched_ttwu_pending() propagate WF_MIGRATED
-and WF_RQ_SELECTED via the adjacent task_struct::sched_remote_wakeup:1
-and sched_rq_selected:1 bitfields.
+On Thu, Dec 17, 2026 at 05:52:54PM +0530, Nikhil Gautam wrote:
+> Allow userspace to configure the CCS811 IAQ measurement rate through
+> the IIO sampling_frequency attribute.
+> 
+> Support the three IAQ measurement modes with sampling frequencies of
+> 1 Hz, 0.1 Hz, and approximately 0.016667 Hz, corresponding to
+> measurement intervals of 1, 10, and 60 seconds.
+> 
+> The drive mode in MEAS_MODE sets the measurement interval of the whole
+> device. ALG_RESULT_DATA and RAW_DATA are both updated at that interval,
+> so it applies to all four channels, and it also sets the data-ready
+> trigger rate. Hence expose it as the device-wide sampling_frequency and
+> sampling_frequency_available attributes via info_mask_shared_by_all,
+> set on every channel so in-kernel consumers can also query it on any
+> of them.
+> 
+> Preserve unrelated bits in the MEAS_MODE register when updating the
+> drive mode, and cache the selected mode after a successful register
+> write.
+> 
+> Scale the time ccs811_get_measurement() waits for new data with the
+> selected measurement period instead of the hardcoded 1 second, which
+> would otherwise make direct reads fail in the 10 and 60 second modes.
 
-Renumber WF_CURRENT_CPU (0x40 -> 0x20) and WF_MIGRATED (0x20 -> 0x40) so
-that WF_MIGRATED and WF_RQ_SELECTED (0x80) occupy consecutive bits in the
-same order as the task_struct bitfields. This allows Clang to fold the
-flag extraction and packing at both sites into single shift+mask or
-bitfield instructions, while keeping WF_RQ_SELECTED at bit 7 avoids a GCC
-code-generation regression in ttwu_queue_wakelist().
+...
 
-No functional change.
+> Changes in v8:
+> - Convert the data-ready polling loop in ccs811_get_measurement() to
+>   do {} while (), and drop the + 1 from the tries calculation : Andy
 
-Link: https://lore.kernel.org/all/20261217144841.GK2160990@noisy.programming.kicks-ass.net/
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
----
-This patch targets sched_ext/for-7.5 since it depends on "sched/core:
-Preserve WF_RQ_SELECTED across queued wakeups" (77a227669756).
+I believe I expected to see this in a separate patch.
+But I don't remember if Jonathan expressed his opinion here.
 
-This patch was written with the help of an AI coding assistant. I have
-reviewed the patch and verified the tests run by the tool.
+> - Make tries unsigned and declare it on its own line : Andy
 
- kernel/sched/sched.h | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+This may go to the above mentioned patch.
 
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index d14e5d776b3c..3ccf890935b5 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -2567,8 +2567,12 @@ static inline int task_on_rq_migrating(struct task_struct *p)
-  * preserve CPU locality or make the wakee run next.
-  */
- #define WF_SYNC			0x10
--#define WF_MIGRATED		0x20 /* Internal use, task got migrated */
--#define WF_CURRENT_CPU		0x40 /* Prefer to move the wakee to the current CPU. */
-+#define WF_CURRENT_CPU		0x20 /* Prefer to move the wakee to the current CPU. */
-+/*
-+ * Keep WF_MIGRATED and WF_RQ_SELECTED consecutive in the same order as
-+ * task_struct::{sched_remote_wakeup,sched_rq_selected} for better codegen.
-+ */
-+#define WF_MIGRATED		0x40 /* Internal use, task got migrated */
- #define WF_RQ_SELECTED		0x80 /* ->select_task_rq() was called */
- #define WF_TTWU_RQ		0x100 /* Wakeup completed through ttwu_runnable() */
- 
+> - Check i2c_smbus_write_byte_data() results with if (ret) in
+>   ccs811_setup() and ccs811_update_sampling_freq(), as it only returns
+>   0 or a negative error code : Andy
 
-base-commit: 822f7ebbcd14c02358029ac72d5a2f1cedcdaab4
+...
+
+>  static int ccs811_get_measurement(struct ccs811_data *data)
+>  {
+> -	int ret, tries = 11;
+> +	unsigned int period_ms = ccs811_meas_period_ms[data->mode_idx];
+> +	unsigned int tries = period_ms / 100;
+> +	int ret;
+
+With that, in the first patch you will end up with
+
+	unsigned int tries = 10;
+	int ret;
+
+And then update only 'tries' in this patch (+ a new variable).
+
+>  	ccs811_set_wakeup(data, true);
+>  
+> -	/* Maximum waiting time: 1s, as measurements are made every second */
+> -	while (tries-- > 0) {
+> +	/* Wait for up to one measurement period of the selected drive mode */
+> +	do {
+>  		ret = i2c_smbus_read_byte_data(data->client, CCS811_STATUS);
+>  		if (ret < 0)
+>  			return ret;
+> @@ -203,7 +291,8 @@ static int ccs811_get_measurement(struct ccs811_data *data)
+>  		if ((ret & CCS811_STATUS_DATA_READY) || tries == 0)
+>  			break;
+>  		msleep(100);
+> -	}
+> +	} while (tries--);
+> +
+>  	if (!(ret & CCS811_STATUS_DATA_READY))
+>  		return -EIO;
+
+>  	return ret;
+>  }
+
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+With Best Regards,
+Andy Shevchenko
+
 
