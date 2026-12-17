@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501005;
-	b=IPcbHWIXX/eNbgVsZiwurru7ZBQUOrFZhaLNrkdatK6LewdC6dgFpk+AT3fRXPCa6WA2
-	 Tflr3nRxspMnJFeOqadMD+sZe6Cmnw6yS1DcfbBIPzpeX4DBXO82GaLURwGQp6qChrSqo
-	 pFS4zayUlAhiujRwmiano/19jH5MWMBWRvLMHXdxcmYoOnJW9c/jJOurItED8T4xdQ53j
-	 5phqNbxYVvNRimYQ9pAGbtKtFUjWugEsGSkC6rqn0DZtoBBG2tMfsPvANyd+luWbVrAJz
-	 lIGqxN7YLsqNumhkpAkBA2267GR4aQDEoyijKNUB+Qmg37xCi3FL9m3fPr9wotf3FYQ==
+	t=1797501028;
+	b=OnReepURR3eFJw9oBj4B2l9iJ2Us7kiCR9Xl66y4qxFowUZ0gjUp/ZWX8HwHnzL9/O3B
+	 6Prkv3ziembdDgqb1x+3E4is/AMEj4K/Ao7Hh8wIJ/P7OZK5QAchbJYPOq5mzYGOgqYIR
+	 jx9Z5vsKaSBKSO5hP5eb7dfCRh1mAT3E+5jCbHA3fwADeoAIcCbC+Sx2BNspO1WPHmsL7
+	 /1HmKPj7UXL8Mx3zJA7jTKgrkUnjYvGCt4QvA0n4RSzrPlJ2lF0Os90uLZijY3dit5Al9
+	 f2DngOCSbmZRBl6bDxbWikMKwkawxuUN5qpUTcValymNr8RfFdaHmRxVMB3kyWao61g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501005;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=KtFpDeKm7IbCBUF86GQNgkxZYn4JuxPQWdfhNNWYM8g=;
-	b=sFPJ/hyn8ppLdUgXB0IMLXMYr0D6BYH+PEkAvWQdLA+MsYEYPWZsXicaiW2iTUqN44Al
-	 R7Htt9O2xRlvVxUzPFwUIl/2zuaKZbkkpSxrNrO4y7fMt2QUKb5HZj6Hcket7CxFfYJU3
-	 AqO8nHF53VGIuizNInLPOeUA5fjUVTrFTO2QiT5L0C8R57xjVutlT1QL28aazuV/RzziG
-	 ZkmplQ/cw4fcs2bl5MBgXelk2MqR87/Z16c4m5+t6elKtlX7yM71Vgi4Y0rno5iHePLwG
-	 RrKp4EV/jxzUqropHyBd6/RbasX/Ci8Zc7Aujl3CkJ8oMVArqM30cMnGsLOZgeFnZSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501028;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=uzMsUtRTihZgfBlXElW6D/IS+1C2sAulJQfj04MBOjE=;
+	b=kq6zBZX3u1CWJGPXWtnA36w3d7WOY9s4iCCyiIdKtUYis1VVynSqoFlMvMFZ0OSEc3PJ
+	 7Oc+JGUAbfWUwLFGFHbfVYU2PwzuP+jG60SV7pnf3DTaRBLXTfq+AE0FfhdNG/ZQTCXnL
+	 DRdoQDYJoUXqA5iqXoTo4RfpOfUGylsCNt7s/W8HWHoOj5/OdqvYudROdtUJYSJMdc4Rv
+	 WAaGPX5z6znOujvuOmO8AMGCDq61IKLr98xZ8FJAVGCz6QHbbrWAGn3US84APvV6jZRSp
+	 VM/REUEY5nCHxs02WZjxkanp4vwlYCVXexafe3LvOj7ivpSnH754PHbqSKpjAh4cH4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hioKE9eT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="a/ELf/TM";
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCC0606A33F;
-	Thu, 17 Dec 2026 09:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F32606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:50:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F32606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hioKE9eT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61A5E1F00936;
-	Thu, 17 Dec 2026 09:50:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797501005;
-	bh=KtFpDeKm7IbCBUF86GQNgkxZYn4JuxPQWdfhNNWYM8g=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hioKE9eTLnEa894g/5qpWVurui4CwZMWWlycu6K98Q5ZwZwh00k69YUR1F7VRvKg9
-	 FedF9lxLtgKfFcYXiZaDn2kCVEhezC/SO6nrgu53iafbKIsTPqCkBIf8Eg+nr74HrN
-	 AZTtCU+pey/Xtf+cv6Sztc10Nds9EyVmePQheo4VLWb4VvMFiDtVg0voikhU5BOWJK
-	 1hsfKJq2c2QKc724k4Rq4eDbedo8MO9yoD9jkQEYhNpR1Or6RUGqLkpPwESu3GZOYB
-	 o8khXnzaNmmFVycVFHCo5655+m9HjA4/qUNqRUHHsvOpe3q3411muS8ijz+gIQ8Yea
-	 5MxC0mJqRRKfQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 599CE3809A90;
-	Thu, 17 Dec 2026 09:50:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=a/ELf/TM
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso621522f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:50:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797501026; x=1798105826; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uzMsUtRTihZgfBlXElW6D/IS+1C2sAulJQfj04MBOjE=;
+        b=a/ELf/TMUA9CUWCez5HhWlOIbNYypZXkmbkMprendKi9ai3Cj3taMHjUrwPme8Tun7
+         wrsrCjC5JKK2ltfRK/dAteDy6ccTnVp8eqKwBDWV2n6FuuDa9Iwf6CQgJC/h70Z/AeOs
+         smDRS+MeI7kRyF2yXGTIuitVqE0D93ViUlmkqR/AChssa9EA55C9lIomH5lKhaWN1yft
+         OtFpC45UbwTS939p1mLwhPvXAx2WZc44Hy6RGxhOqwFEpQy/vZ0WlShkqA4rtr7QNBQa
+         KFycvFLJ8pbuA0IZidLZ5CcB/moo0rVDr+RfhUSKvuVTZeSXY1OReFnQBVnH3ic8UxwA
+         YMoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797501026; x=1798105826;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uzMsUtRTihZgfBlXElW6D/IS+1C2sAulJQfj04MBOjE=;
+        b=E8LS25lVa+N/+Ur4Md9eit+zGgy9cwVgyn4PNef4TJhMkoO6qiUHVtY+/b1eFvk/Fk
+         3gXvFL2pndWJBx6kgaGHokoR7iHoJczPV/zdx/3piWFdI6J8mbMFzeQILI+PhWJ2JFM1
+         rR63W2OsYUZmBfMINvh78vAG5QBoCAw7M5U2syrKxH3LjVMV6qCojuYIcXXv/KkgrLsA
+         jxqxc20kRUJLm9Y4MYGBl3n9+kgTomtBPMvh7yIZ9njFcnRVZcqnOHWrm1fWJkb9z1WH
+         SGmtqDce5QZEL2D+eDWIhMzTxQNb+cPCiveJibgnzhNX35WRNE0Qh3Bt1vWmhmrw+3fX
+         h3uQ==
+X-Forwarded-Encrypted: i=1; AL+hErFxjlbOHGZQGbVlL2/qNkppINDITYOobzAXAAIOhtiWrKy6tVFgS1UZ07FDvphN3r+e4hihsABzapLmLWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8+f/Yp0SWW6FPmABVafzP+cUxgCo9vEHILzqWIMr1XCtFvoBW
+	Puf2Hsvvdb+OVtR9FiQ+E7sJjAE+etGAKiT4Gny+Lshi4XT6lk9G+6EQ9FHyVCVbMJo=
+X-Gm-Gg: AZFdTZdj2xQjVdXy+9l46h6d8Fafq5DiwekHWFWM27I3BSKyWwz5vepYd7wlQ1JPgcq
+	rKJ5qQAvqDdmTOB5MnMPjHd7ZW433lGaDWYUiN8Pd9eZAPgkKBkr+HPjXUdgAdpeSc16sDP4erc
+	cy7EiTAe5j1t3ZyfNsgQUIzLqb36/hAEqCPLbAppXJ8EaQbzFQWRus2IxEqHt55UYUus+3cnAgY
+	cFhWECzjGd5yc59mj5Y5nu/nzPESBDxJnkTMOwnYTaC95s4t3K0xRRmnHlq4bEJQZDcUPObrjAT
+	JIB5BItPG0dY+foubXLi7luFzbVO1JnxtwEwiwQuUn1ZmIKmn+3XeQ0UDEe7tqqjovGMhrrq+3T
+	Tl0m7bIoApdfyaa6N3lhzeKbrg705iGwVVNtVmbgGkg8J15gWpjo+f8IFO8WapbnVuvSlQ+0303
+	RgOGBQPDPBBfx6hktfK/P4oW9DbBeHBfekBhiJ8afJULQ6Jmqhf/ErZTH4gI1am2lNq1T5G7scr
+	oxjIEXiHAMs70IsjouQZPNj0AEBJrZDju+gFzJqMe29vIHn2mhi+sDJnquyl7jcYv6hofDU3irp
+	ctKNM+K4AnmQ+/bsGx+cBRK+pMFUkZPUV4f4zI+5HSTZxdcohEPgB1nISIwKmA==
+X-Received: by 2002:a05:6000:2613:b0:492:aff5:da4d with SMTP id ffacd0b85a97d-4eb83cae129mr5659291f8f.7.1797501026525;
+        Thu, 17 Dec 2026 01:50:26 -0800 (PST)
+Received: from linaro.org ([2a02:2454:ff25:4f10:43a9:ca72:f45c:1602])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm10830969f8f.43.2026.12.17.01.50.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:50:26 -0800 (PST)
+Date: Thu, 17 Dec 2026 10:50:11 +0100
+From: Stephan Gerhold <stephan.gerhold@linaro.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, Jack Matthews <jack@jackmatthe.ws>
+Subject: Re: [PATCH v2 2/3] dt-bindings: timer: arm,arch_timer: Allow ARMv7
+ timer without interrupt
+Message-ID: <ayOvyILqoa710rGH@linaro.org>
+References: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
+ <20261217-arm-arch-timer-mmio-early-v2-2-2e3365a99012@linaro.org>
+ <sashiko-outbox-274884@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,48 +104,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] l2tp: hold module reference for session and netlink
- ops
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179750100422.2274015.242341481423906992.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 09:50:04 +0000
-References: <20261210074911.501-1-luob87709@gmail.com>
-In-Reply-To: <20261210074911.501-1-luob87709@gmail.com>
-To: Bin Luo <luob87709@gmail.com>
-Cc: jchapman@katalix.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-274884@kernel.org>
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Thu, 10 Dec 2026 15:49:11 +0800 you wrote:
-> From: Bin Luo <luob87709@gmail.com>
+On Thu, Dec 17, 2026 at 09:26:37AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] dt-bindings: timer: generic arm,armv7-timer allows missing
+>   interrupts
+> - [Low] dt-bindings: timer: interrupt-less branch omits interrupt-names:
+>   false
+> --
 > 
-> Pseudowire modules (l2tp_ppp, l2tp_eth) register callbacks in struct
-> l2tp_session (recv_skb, session_close, show) and in l2tp_nl_cmd_ops, but
-> their module lifetime is not properly pinned:
+> commit 7c0c52f65871d380e893ca37c4e491dbed520e50
+> Author: Stephan Gerhold <stephan.gerhold@linaro.org>
 > 
-> 1. l2tp_ppp takes no module reference at all for sessions created via
->    netlink (pppol2tp_session_create()) or during asynchronous
->    l2tp_session_del_work() after a PPPoL2TP socket closes. Unloading
->    l2tp_ppp while an L2TPv3 PPP session exists succeeds immediately; the
->    next tunnel teardown, debugfs read, or received packet then jumps into
->    unloaded module code and panics the kernel:
+> dt-bindings: timer: arm,arch_timer: Allow ARMv7 timer without interrupt
 > 
-> [...]
+> This commit adds a oneOf branch to the ARM architected timer binding schema
+> so that nodes with the standalone arm,armv7-timer compatible are allowed to
+> omit both interrupts and interrupts-extended.
+> 
+> Link: https://lore.kernel.org/r/akKN8EKAOT7GTzdV@linaro.org/
+> 
+> > diff --git a/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml b/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
+> > index c65e48a155ab6..34364b78fa184 100644
+> > --- a/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
+> > +++ b/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
+> > @@ -108,6 +108,15 @@ oneOf:
+> >    - required:
+> >        - interrupts-extended
+> >
+> > +  # Some ARMv7 SoCs (e.g. Qualcomm MDM9607) have a functional architected timer,
+> > +  # but there is no visible interrupt in the GIC. The timer can be only used as
+> > +  # a counter, so the SoC must have another working timer to function properly.
+> > +  - properties:
+> > +      compatible:
+> > +        const: arm,armv7-timer
+> > +      interrupts: false
+> > +      interrupts-extended: false
+> 
+> [Severity: Medium]
+> Should the interrupt-less exception be gated on an SoC-specific compatible
+> rather than the generic arm,armv7-timer?
+> 
+> Allowing missing interrupts on standalone arm,armv7-timer weakens dtbs_check
+> for 76 in-tree ARMv7 DTS files using that compatible, letting omitted
+> interrupts pass silently.  It also conflicts with the binding's top-level
+> description, which states the per-core timer delivers per-CPU interrupts.
+> 
+> Existing kernels and other OSes matching arm,armv7-timer fail
+> arch_timer_of_init() with -EINVAL without an interrupt, while older kernels
+> still enable vDSO clock symbols in cntvct_functional().
+> 
+> Scoping this mode to an SoC-specific compatible such as
+> qcom,mdm9607-armv7-timer (without an arm,armv7-timer fallback) would keep
+> strict validation and backwards compatibility intact.
+> 
 
-Here is the summary with links:
-  - [net] l2tp: hold module reference for session and netlink ops
-    https://git.kernel.org/netdev/net-next/c/21bb17ea170e
+Yes, this is a valid question. I justified my choice in the patch notes,
+but also mentioned I'm happy to change it:
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> My thought to make interrupts optional for arm,armv7-timer instead of
+> a custom compatible was that the timer itself works as intended, only
+> the integration in the SoC omits the interrupt. This is somewhat
+> comparable to a generic I2C touchscreen or sensor without the
+> interrupt line connected where we need to fall back to polling.
+>
+> I'm happy to make this conditional to a qcom,mdm9607-armv7-timer
+> compatible though if you prefer.
 
+I don't think we guarantee compatibility of newer DTBs with older
+kernels though, questioning that seems strange to me. Taking the I2C
+touchscreen/sensor example again, if I modify an existing binding to
+make the interrupt optional, I wouldn't expect having to add a new
+"myvendor,i2c-sensor-polled" compatible. It's still the same sensor that
+can be alternatively used with polling, even if that's suboptimal.
 
+> [Severity: Low]
+> Should this branch also set interrupt-names: false?
+> 
+> interrupt-names is declared in the top-level properties without a dependency
+> on interrupts or interrupts-extended, so an interrupt-less node with an
+> orphaned interrupt-names property would still pass schema validation.
+> 
+
+This is a false-positive as far as I can tell. The core interrupt schema
+already covers this. When interrupt-names is present, it requires either
+interrupts or interrupts-extended:
+
+  timer (arm,armv7-timer): 'oneOf' conditional failed, one must be fixed:
+      'interrupts' is a required property
+      'interrupts-extended' is a required property
+      from schema $id: http://devicetree.org/schemas/interrupts.yaml
+
+Adding interrupt-names: false would duplicate the common check.
+
+Thanks,
+Stephan
