@@ -1,67 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530012;
-	b=hLC5RAWu5uM1UZ0dEzwwWvmo4P+tvhN/cskRAfebMDOxB7DAVmdfZkayri9qOhsSt1eb
-	 1L4mp+jBo8min2JAbCv7J/h8bN5RkuQLwatKS9e2WYtW3qIj11X9HXv2D/tcD5MWFXv7p
-	 wwthbDhNyIZjYNeGXcq+hS7c4DujsswJQRgXf1itO4GDa4EmrTggttCaOvA67jJz5bI1i
-	 1XiOwRj6mJeVH3cRpKDRBBwS9z9vycUSLCyjhhwQcvQUkvwKqEit3dis5KckwKZ082b6z
-	 rwSchIUP2FsgzvQy5ux4hxRee17UJLupkGtut5lbUNjacCv4m0QwfpVN4Kop1hzjLMQ==
+	t=1797530091;
+	b=Htp5z+sa9HEElTtw28DBl47UbKdvkRRUXl6mqpR1XQTLhAy1pof0k97vl0rz7QgCe330
+	 t+RltQt/Umnb+6+PbeEyBSCItJ2MtL5owsVrd33XMHevwmuHVhs+Wjy9FsKFWIATE+AEd
+	 6VPNiBN1QlUj8TVqQKH/vl5s5FSPXuOplc9bsjlvMJjMMG3MbuCI/gL6aran4uQncODG8
+	 wVH9nLwo+/AmcweFLzAJlo027ge620utTyJi7WQN1U52EDuXNZYH86rxgVn36VkMVviQt
+	 uVxClIAhoWqjFN1eQry0JTfnZWlmwiQCtmq0luPsUfv2um6EnsEYT11AUezzHCx0JvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530012;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=mN+rovzQgjWiD4HSUXgaat2aHlUIZfyaUsxabq+4oEA=;
-	b=0SdMe2GAtCwpjYexsfpSnR3E8wi/gdM6Pw/WewefaeNzwF+NobxojlvX/LAc3gll5Spu
-	 k9kpyTfh//sqEg3be2oYMFqfRizih/efihKjKEj6HZW6FhUBT9xLzR+skIyaaw4RiYqo2
-	 2nyn6c5NARJ+ltyYPbasKCbZNFXdfmSWnsm59nVYrtSQynXYZaU+11VVyShu7ZQVH1IEO
-	 RB5hA1QxbfPiqbqIgmFyKsncnLuw8fBLpv6RE/pcvDF88TDwyzQ5ZOTOmzfW0Re9ec2ai
-	 1wpiopSbyb/T1RPNXsJYcN7SLZLh2XdRI/gNBcCCetgdR5+AcXKIqwYklE+QVwI3cMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530091;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Lmm5WnPDNpW5upUphNUxhcKDpPo7jCehFzhRr/KFsLI=;
+	b=kYHs0dV4rH4LQjYHNe34C97FRcqxnIpFoSHBoQe5oAJqm6fujxKtcpkDzC0zwI+e0Wu0
+	 cycp3T3WRT2A/Tg/aEAW4aItLB4FTahthWG/OnwnGTLb4xQ5loI7vLsRzaBytMHYTLzwL
+	 W0yRSyKqVgCpZi/uLUXqHK7xzaduFZqJ3GSqXAVA0w4zFMe9QMxoypWZQ0hPmZ8Q8yTh2
+	 gxEIB4KLGTEgFLVnqFA34M5DNptyDzfObaW0QlRF8uiKglAXzgTd0xpOk77mbxzyhBsr4
+	 xAjF1ZEIZhgzgvAGLyJQqqgKdo2VUw70v9Jg2mYlM2V5litLdqq69AoLwDllerFnrjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEtTVemh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JNRtC+i+;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B44B606A32D;
-	Thu, 17 Dec 2026 17:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B53F606A31D;
+	Thu, 17 Dec 2026 17:54:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B53F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEtTVemh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7ECC1F00AE8;
-	Thu, 17 Dec 2026 17:53:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530012;
-	bh=mN+rovzQgjWiD4HSUXgaat2aHlUIZfyaUsxabq+4oEA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iEtTVemha1wbTqyzIVPYOaJqSFHHTT4m0xFRmwtTG7oStQc/YTfw7i/R7Cq+Nlx65
-	 uxwQwKqTWVH+vt5J76nMgQ0COxPEg3B9VvG+nwtOY5D9NUt+nTyGktRspM8tzsxHmj
-	 0E267aa9H88WfDWmCrm+ziaGvxlo05vcScKjLUEcNoJSmjUS8MS2FUgw0IW0SNE8Rf
-	 saJ+w1QG+SFsEkwn1ysnsXnfm9QlnzQEccO8FXSQiExp1Yb2MjuewyuSuulfIzX0VT
-	 qBwxjJWWo5t4dBvkWE2L282D7AMu6HmrxgXfQtKitWk2Gd9fzwRRF8AoGi+rbG0PH1
-	 i8mDcakoEcLPA==
-Subject: Re: [PATCH net-next v5 10/10] net: stmmac: qcom-ethqos: add QCS615
- EMAC support
-From: netdev-bot+sashiko@kernel.org
-To: mohd.anwar@oss.qualcomm.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, afd@ti.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, richardcochran@gmail.com, andersson@kernel.org,
- konradybcio@kernel.org, alexandre.torgue@foss.st.com, peppe.cavallaro@st.com,
- joabreu@synopsys.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-Date: Thu, 17 Dec 2026 17:53:30 +0000
-Message-ID: <179753001043.3147.16777378647282291897@kernel.org>
-In-Reply-To: <20261214-shikra_ethernet-v5-10-ea0221089a80@oss.qualcomm.com>
-References: <20261214-shikra_ethernet-v5-10-ea0221089a80@oss.qualcomm.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JNRtC+i+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797530091; x=1829066091;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Lmm5WnPDNpW5upUphNUxhcKDpPo7jCehFzhRr/KFsLI=;
+  b=JNRtC+i+HAL5NVF2i2nesLIvhaSQxBg1G7aUSNnZAGVXF2dv1o3qkZlH
+   B5VJDPURIavmOwb+zSpM1dxnrvTckRngspr85Lb9Mt53igRMxJ26KOd1V
+   mO7HcIf3cPlT5OCvOKHyfnGVP6aeED4DxQlQl15sWBezctb14HHh7qEHk
+   68wtjixVOfcBD5iP28vNhbdZByBFQMG9ObElS67+E5Zu1HjSu2h7GZHug
+   GJrBKLA1Vq2KZ9ys1vG68kXCTZ2dD1xWOyeuDXh/ARtpQcVfXo1wcYrO9
+   QT8iTN9IGJWMUlI4ADvhCWbU6RDHcjK3gZkMSPXumd4O9IExS1wOqHiT+
+   A==;
+X-CSE-ConnectionGUID: tWct2fuaT1aKUj9mPfxzrg==
+X-CSE-MsgGUID: uXOCaXHBQNuH5Sg48yBzyA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6573187"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6573187"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 09:54:50 -0800
+X-CSE-ConnectionGUID: nVV2S4LHS0OHzxim15Hyww==
+X-CSE-MsgGUID: kEtN0r6ESaOG5WkKReQeFQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17865425"
+Received: from unknown (HELO WEBAPTLH032.iind.intel.com) ([10.49.96.116])
+  by orviesa007.jf.intel.com with ESMTP; 17 Dec 2026 09:54:47 -0800
+From: Ajay KV <ajay.k.v@intel.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: chandrashekar.devegowda@intel.com,
+	kiran.k@intel.com,
+	linux-kernel@vger.kernel.org,
+	luiz.dentz@gmail.com,
+	marcel@holtmann.org,
+	stable@vger.kernel.org,
+	chethan.tumkur.narayan@intel.com,
+	lakshmipathi.k@intel.com,
+	Ajay KV <ajay.k.v@intel.com>
+Subject: [PATCH v1] Bluetooth: btintel_pcie: Retry dbgc buffer allocation at minimum size
+Date: Thu, 17 Dec 2026 23:24:43 +0530
+Message-ID: <20261217175443.86724-1-ajay.k.v@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,152 +84,315 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+A failed dbgc buffer allocation fails the probe. Now with
+this change, retry once is added with a single fragment of
+the minimum buffer size from the buffer allocation tlv, or use
+32 KiB without yoyo.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Also report the allocated fragment count and size back and use
+them for the firmware fragment table and the dump path instead
+of the request.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The tlv parser compared the minimum, which is one whole buffer,
+with a single requested fragment. Compare it with the total
+request instead.
 
-- [Medium] The new `qcs615_data` descriptor
-  (drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c, lines…
+Signed-off-by: Ajay KV <ajay.k.v@intel.com>
+---
+ drivers/bluetooth/btintel_pcie.c       | 120 +++++++++++++++++--------
+ drivers/bluetooth/btintel_pcie_debug.c |   8 +-
+ 2 files changed, 92 insertions(+), 36 deletions(-)
 
---
-
-net: stmmac: qcom-ethqos: add QCS615 EMAC support
-
-This commit adds a dedicated qcom,qcs615-ethqos match entry and a
-qcs615_data descriptor with phy_managed_delays enabled. With it, rgmii-id
-on QCS615 uses the DLL-bypass configuration. The new descriptor does not
-carry the QCS404 POR table.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index 0201ba2e3158e..d6dd0d510f09c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> @@ -251,6 +251,13 @@ static const struct ethqos_emac_driver_data emac_v2_3_0_data = {
->  	.setup = ethqos_hlos_setup,
->  };
->  
-> +static const struct ethqos_emac_driver_data qcs615_data = {
-> +	.rgmii_config_loopback_en = true,
-> +	.phy_managed_delays = true,
-> +	.has_emac_ge_3 = false,
-> +	.setup = ethqos_hlos_setup,
-> +};
-
-[Severity: Medium]
-
-Does leaving out .rgmii_por and .num_rgmii_por change behaviour for
-QCS615 boards that use rgmii, rgmii-rxid or rgmii-txid?
-
-The binding in qcom,ethqos.yaml requires QCS615 nodes to use
-"qcom,qcs615-ethqos", "qcom,qcs404-ethqos". It does not restrict
-phy-mode.
-
-Before this patch those nodes matched the qcs404 fallback and got
-emac_v2_3_0_data, which carries emac_v2_3_0_por. The new qcs615 entry
-in qcom_ethqos_match is more specific, so those nodes now get
-qcs615_data instead.
-
-There don't seem to be any in-tree DTS users of qcs615-ethqos yet.
-DTBs built against the binding would still be affected.
-
-For the non-ID RGMII modes, qcom_ethqos_probe() only warns:
-
-    if (data->phy_managed_delays &&
-        phy_interface_mode_is_rgmii(ethqos->phy_mode) &&
-        ethqos->phy_mode != PHY_INTERFACE_MODE_RGMII_ID)
-        dev_warn(dev, "Only rgmii-id is supported with PHY-managed delays; configured %s\n",
-                 phy_modes(ethqos->phy_mode));
-
-ethqos_fix_mac_speed_rgmii() then runs the full DLL and IO macro
-sequence for these modes. The POR reset loop now runs zero times:
-
-    /* Reset to POR values and enable clk */
-    for (i = 0; i < ethqos->data->num_rgmii_por; i++)
-        rgmii_writel(ethqos, ethqos->data->rgmii_por[i].value,
-                     ethqos->data->rgmii_por[i].offset);
-
-So none of these registers are reset to a known value:
-
-    RGMII_IO_MACRO_CONFIG
-    SDCC_HC_REG_DLL_CONFIG
-    SDCC_HC_REG_DDR_CONFIG
-    SDCC_HC_REG_DLL_CONFIG2
-    SDCC_USR_CTL
-    RGMII_IO_MACRO_CONFIG2
-
-Much of the rest of the sequence only sets bits and relies on that reset
-to clear them. In ethqos_rgmii_macro_init():
-
-    if (speed != SPEED_1000) {
-        ...
-        rgmii_setmask(ethqos, SDCC_DDR_CONFIG_EXT_PRG_RCLK_DLY_EN,
-                      SDCC_HC_REG_DDR_CONFIG);
-    } else {
-        ...
-        rgmii_setmask(ethqos, SDCC_DDR_CONFIG_PRG_DLY_EN,
-                      SDCC_HC_REG_DDR_CONFIG);
-    }
-
-Neither branch clears the enable that the other branch sets.
-
-Other bits behave the same way:
-
-- At 1G, ethqos_fix_mac_speed_rgmii() sets DLL_EN, CK_OUT_EN and
-  SDCC_USR_CTL[26:24]. Nothing clears them at 10/100.
-
-- The CDR_EN, CDR_EXT_EN and DDR_CAL_EN settings from
-  ethqos_dll_configure() are only undone by the POR write.
-
-- RGMII_CONFIG_MAX_SPD_PRG_2 and RGMII_CONFIG_MAX_SPD_PRG_9 are written
-  only at 100M and 10M.
-
-After a renegotiation between 1G and 10/100, could both RX delay
-mechanisms end up enabled at once, with the DLL still enabled at 10/100?
-The first link-up would also depend on whatever state the bootloader
-left.
-
-The commit message says:
-
-    The
-    existing compatible binding and qcom,qcs404-ethqos fallback remain
-    unchanged.
-
-The binding text is unchanged. At runtime, though, these modes used to
-get a POR-baselined setup through emac_v2_3_0_data, and now they run
-without that baseline.
-
-The RGMII_ID bypass in ethqos_fix_mac_speed_rgmii() returns before the
-POR loop. Would adding this to qcs615_data leave the tested rgmii-id
-path untouched and restore the previous behaviour for the other modes?
-
-    .rgmii_por = emac_v2_3_0_por,
-    .num_rgmii_por = ARRAY_SIZE(emac_v2_3_0_por),
-
-Failing probe for the unsupported modes would be another option.
-
-> +
->  static const struct ethqos_emac_por emac_v2_1_0_por[] = {
->  	{ .offset = RGMII_IO_MACRO_CONFIG,	.value = 0x40C01343 },
->  	{ .offset = SDCC_HC_REG_DLL_CONFIG,	.value = 0x2004642C },
-
-[ ... ]
-
-> @@ -1124,6 +1131,7 @@ static int qcom_ethqos_probe(struct platform_device *pdev)
->  
->  static const struct of_device_id qcom_ethqos_match[] = {
->  	{ .compatible = "qcom,qcs404-ethqos", .data = &emac_v2_3_0_data},
-> +	{ .compatible = "qcom,qcs615-ethqos", .data = &qcs615_data},
->  	{ .compatible = "qcom,sa8255p-ethqos", .data = &emac_v4_0_0_scmi_data},
->  	{ .compatible = "qcom,sa8775p-ethqos", .data = &emac_v4_0_0_data},
->  	{ .compatible = "qcom,sc8280xp-ethqos", .data = &emac_v3_0_0_data},
-
+diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
+index aaec2dc650c8..07e1f1dd885f 100644
+--- a/drivers/bluetooth/btintel_pcie.c
++++ b/drivers/bluetooth/btintel_pcie.c
+@@ -291,6 +291,10 @@ static inline bool btintel_pcie_dbg_to_wifi(struct btintel_pcie_data *data)
+  * @frag: pointer to fragment buffer array
+  * @buf_index: buffer index (for error messages)
+  * @buf_count: number of buffers to allocate
++ * @per_buf_size: requested size of one fragment, in bytes
++ * @min_buf_size: size of the single fragment to fall back to, in bytes
++ * @out_count: receives the number of fragments that were allocated
++ * @out_buf_size: receives the fragment size that was allocated
+  */
+ static int btintel_pcie_alloc_dbgc_buf(struct btintel_pcie_data *data,
+ 				       struct data_buf **buf,
+@@ -299,8 +303,12 @@ static int btintel_pcie_alloc_dbgc_buf(struct btintel_pcie_data *data,
+ 				       struct btintel_pcie_dbgc_ctxt_buf *frag,
+ 				       u32 buf_index,
+ 				       u32 buf_count,
+-				       u32 per_buf_size)
++				       u32 per_buf_size,
++				       u32 min_buf_size,
++				       u32 *out_count,
++				       u32 *out_buf_size)
+ {
++	u32 try_count, try_size;
+ 	struct data_buf *b;
+ 	int i;
+ 
+@@ -311,33 +319,62 @@ static int btintel_pcie_alloc_dbgc_buf(struct btintel_pcie_data *data,
+ 		return -ENOMEM;
+ 	}
+ 
++	try_count = buf_count;
++	try_size = per_buf_size;
+ 	*v_addr = dmam_alloc_coherent(&data->pdev->dev,
+-				      buf_count * per_buf_size,
+-					p_addr,
+-					GFP_KERNEL | __GFP_NOWARN);
++				      try_count * try_size,
++				      p_addr,
++				      GFP_KERNEL | __GFP_NOWARN);
++
++	/* The requested buffers are one allocation, so a failed one leaves
++	 * nothing behind to release. As on Windows, fall back once to a single
++	 * fragment of the minimum size, whatever the requested fragment count,
++	 * which keeps a smaller trace buffer rather than none.
++	 */
++	if (!*v_addr && min_buf_size &&
++	    (min_buf_size < per_buf_size || buf_count > 1)) {
++		BT_WARN("dbgc buf %u: %u x %u failed, retrying with 1 x %u",
++			buf_index + 1, buf_count, per_buf_size, min_buf_size);
++
++		try_count = 1;
++		try_size = min_buf_size;
++		*v_addr = dmam_alloc_coherent(&data->pdev->dev, try_size,
++					      p_addr,
++					      GFP_KERNEL | __GFP_NOWARN);
++	}
++
+ 	if (!*v_addr) {
+-		BT_ERR("Failed to allocate dbgc buf: %u DMA", buf_index + 1);
++		BT_ERR("Failed to allocate dbgc buf: %u DMA (tried %u x %u, then 1 x %u)",
++		       buf_index + 1, buf_count, per_buf_size, min_buf_size);
+ 		return -ENOMEM;
+ 	}
+ 
+-	for (i = 0; i < buf_count; i++) {
++	for (i = 0; i < try_count; i++) {
+ 		b = &(*buf)[i];
+-		b->data_p_addr = *p_addr + i * per_buf_size;
+-		b->data = *v_addr + i * per_buf_size;
++		b->data_p_addr = *p_addr + i * try_size;
++		b->data = *v_addr + i * try_size;
+ 		frag[i].buf_addr_lsb = lower_32_bits(b->data_p_addr);
+ 		frag[i].buf_addr_msb = upper_32_bits(b->data_p_addr);
+-		frag[i].buf_size = per_buf_size;
++		frag[i].buf_size = try_size;
+ 	}
+ 
++	/* The caller caches these for the firmware and the dump path, which
++	 * walks that many fragments of that size; stale request values would
++	 * read past the buffer.
++	 */
++	*out_count = try_count;
++	*out_buf_size = try_size;
++
+ 	BT_INFO("dbgc buf %u allocated: frag_num=%u per_buf_size=%u total_size=%u",
+-		buf_index + 1, buf_count, per_buf_size, buf_count * per_buf_size);
++		buf_index + 1, try_count, try_size, try_count * try_size);
+ 
+ 	return 0;
+ }
+ 
+ /* Returns false if YoYo is enabled and @alloc_id is not configured */
+ static bool btintel_pcie_get_mdbgc_cfg(struct btintel_pcie_data *data,
+-				       u32 alloc_id, u32 *count, u32 *size)
++				       u32 alloc_id, u32 *count, u32 *size,
++				       u32 *min_size)
+ {
+ 	const struct btintel_pcie_buf_alloc *ba;
+ 
+@@ -345,6 +382,8 @@ static bool btintel_pcie_get_mdbgc_cfg(struct btintel_pcie_data *data,
+ 	if (ba) {
+ 		*count = ba->max_num_frags;
+ 		*size = ba->req_buf_size / ba->max_num_frags;
++		/* The fallback is one fragment of this size, not a split */
++		*min_size = ba->min_buf_size;
+ 		return true;
+ 	}
+ 
+@@ -353,6 +392,7 @@ static bool btintel_pcie_get_mdbgc_cfg(struct btintel_pcie_data *data,
+ 
+ 	*count = BTINTEL_PCIE_DBGC_BUFFER_COUNT;
+ 	*size = BTINTEL_PCIE_DBGC_BUFFER_SIZE;
++	*min_size = BTINTEL_PCIE_MIN_BUF_SIZE;
+ 	return true;
+ }
+ 
+@@ -365,7 +405,7 @@ static int btintel_pcie_setup_mdbgc(struct btintel_pcie_data *data)
+ 	struct btintel_pcie_mdbgc_ctxt db_frag;
+ 	u32 frag_size = sizeof(db_frag);
+ 	void *frag_v_addr;
+-	u32 buf_count, buf_size;
++	u32 buf_count, buf_size, min_buf_size;
+ 	int err;
+ 
+ 	/* Allocate fragment context structure */
+@@ -387,11 +427,8 @@ static int btintel_pcie_setup_mdbgc(struct btintel_pcie_data *data)
+ 
+ 	/* Allocate DBGC buffer 1 */
+ 	if (btintel_pcie_get_mdbgc_cfg(data, BTINTEL_PCIE_ALLOC_ID_DBGC1,
+-				       &buf_count, &buf_size)) {
++				       &buf_count, &buf_size, &min_buf_size)) {
+ 		db_frag.buf1_index = BTINTEL_PCIE_MDBGC_ALLOCATIONID_1;
+-		data->mdbgc.buf1_count = buf_count;
+-		data->mdbgc.buf1_size = buf_size;
+-		db_frag.buf1_count = buf_count;
+ 
+ 		err = btintel_pcie_alloc_dbgc_buf(data,
+ 						  &data->mdbgc.buf1,
+@@ -400,18 +437,20 @@ static int btintel_pcie_setup_mdbgc(struct btintel_pcie_data *data)
+ 						  db_frag.buf1,
+ 						  0,
+ 						  buf_count,
+-						  buf_size);
++						  buf_size,
++						  min_buf_size,
++						  &data->mdbgc.buf1_count,
++						  &data->mdbgc.buf1_size);
+ 		if (err)
+ 			return err;
++
++		db_frag.buf1_count = data->mdbgc.buf1_count;
+ 	}
+ 
+ 	/* Allocate DBGC buffer 2 */
+ 	if (btintel_pcie_get_mdbgc_cfg(data, BTINTEL_PCIE_ALLOC_ID_DBGC2,
+-				       &buf_count, &buf_size)) {
++				       &buf_count, &buf_size, &min_buf_size)) {
+ 		db_frag.buf2_index = BTINTEL_PCIE_MDBGC_ALLOCATIONID_2;
+-		data->mdbgc.buf2_count = buf_count;
+-		data->mdbgc.buf2_size = buf_size;
+-		db_frag.buf2_count = buf_count;
+ 
+ 		err = btintel_pcie_alloc_dbgc_buf(data,
+ 						  &data->mdbgc.buf2,
+@@ -420,18 +459,20 @@ static int btintel_pcie_setup_mdbgc(struct btintel_pcie_data *data)
+ 						  db_frag.buf2,
+ 						  1,
+ 						  buf_count,
+-						  buf_size);
++						  buf_size,
++						  min_buf_size,
++						  &data->mdbgc.buf2_count,
++						  &data->mdbgc.buf2_size);
+ 		if (err)
+ 			return err;
++
++		db_frag.buf2_count = data->mdbgc.buf2_count;
+ 	}
+ 
+ 	/* Allocate DBGC buffer 3 */
+ 	if (btintel_pcie_get_mdbgc_cfg(data, BTINTEL_PCIE_ALLOC_ID_DBGC3,
+-				       &buf_count, &buf_size)) {
++				       &buf_count, &buf_size, &min_buf_size)) {
+ 		db_frag.buf3_index = BTINTEL_PCIE_MDBGC_ALLOCATIONID_3;
+-		data->mdbgc.buf3_count = buf_count;
+-		data->mdbgc.buf3_size = buf_size;
+-		db_frag.buf3_count = buf_count;
+ 
+ 		err = btintel_pcie_alloc_dbgc_buf(data,
+ 						  &data->mdbgc.buf3,
+@@ -440,9 +481,14 @@ static int btintel_pcie_setup_mdbgc(struct btintel_pcie_data *data)
+ 						  db_frag.buf3,
+ 						  2,
+ 						  buf_count,
+-						  buf_size);
++						  buf_size,
++						  min_buf_size,
++						  &data->mdbgc.buf3_count,
++						  &data->mdbgc.buf3_size);
+ 		if (err)
+ 			return err;
++
++		db_frag.buf3_count = data->mdbgc.buf3_count;
+ 	}
+ 
+ 	/* Copy fragment to DMA coherent memory */
+@@ -463,7 +509,7 @@ static int btintel_pcie_setup_dbgc(struct btintel_pcie_data *data)
+ 	struct btintel_pcie_dbgc_ctxt db_frag;
+ 	u32 frag_size = sizeof(db_frag);
+ 	const struct btintel_pcie_buf_alloc *ba;
+-	u32 buf_count, buf_size;
++	u32 buf_count, buf_size, min_buf_size, alloc_count;
+ 	int err;
+ 
+ 	ba = btintel_pcie_yoyo_get_buf_alloc(&data->yoyo,
+@@ -471,13 +517,12 @@ static int btintel_pcie_setup_dbgc(struct btintel_pcie_data *data)
+ 	buf_count = ba ? ba->max_num_frags : BTINTEL_PCIE_DBGC_BUFFER_COUNT;
+ 	buf_size = ba ? ba->req_buf_size / ba->max_num_frags :
+ 		BTINTEL_PCIE_DBGC_BUFFER_SIZE;
++	/* The fallback is one fragment of this size, not a split */
++	min_buf_size = ba ? ba->min_buf_size : BTINTEL_PCIE_MIN_BUF_SIZE;
+ 
+ 	BT_INFO("dbgc setup: frag_num=%u per_buf_size=%u total_size=%u",
+ 		buf_count, buf_size, buf_count * buf_size);
+ 
+-	data->dbgc.count = buf_count;
+-	data->dbgc.buf_size = buf_size;
+-
+ 	/* Allocate fragment context structure */
+ 	data->dbgc.frag_v_addr = dmam_alloc_coherent(&data->pdev->dev,
+ 						     frag_size,
+@@ -494,9 +539,6 @@ static int btintel_pcie_setup_dbgc(struct btintel_pcie_data *data)
+ 	memset(&db_frag, 0, sizeof(db_frag));
+ 	db_frag.magic_num = BTINTEL_PCIE_MAGIC_NUM;
+ 	db_frag.ver = BTINTEL_PCIE_DBGC_FRAG_VERSION;
+-	db_frag.total_size = sizeof(db_frag.num_buf) +
+-			     buf_count * sizeof(db_frag.bufs[0]);
+-	db_frag.num_buf = buf_count;
+ 
+ 	/* Allocate DBGC buffers */
+ 	err = btintel_pcie_alloc_dbgc_buf(data,
+@@ -506,10 +548,18 @@ static int btintel_pcie_setup_dbgc(struct btintel_pcie_data *data)
+ 					  db_frag.bufs,
+ 					  0,
+ 					  buf_count,
+-					  buf_size);
++					  buf_size,
++					  min_buf_size,
++					  &alloc_count,
++					  &data->dbgc.buf_size);
+ 	if (err)
+ 		return err;
+ 
++	data->dbgc.count = alloc_count;
++	db_frag.total_size = sizeof(db_frag.num_buf) +
++			     alloc_count * sizeof(db_frag.bufs[0]);
++	db_frag.num_buf = alloc_count;
++
+ 	/* Copy fragment to DMA coherent memory */
+ 	memcpy(data->dbgc.frag_v_addr, &db_frag, sizeof(db_frag));
+ 	return 0;
+diff --git a/drivers/bluetooth/btintel_pcie_debug.c b/drivers/bluetooth/btintel_pcie_debug.c
+index 47ceb422b7ed..07f7a33328b8 100644
+--- a/drivers/bluetooth/btintel_pcie_debug.c
++++ b/drivers/bluetooth/btintel_pcie_debug.c
+@@ -395,12 +395,18 @@ static int btintel_pcie_yoyo_parse_buf_alloc(struct btintel_pcie_yoyo_ctx *ctx,
+ 		return -EINVAL;
+ 	}
+ 
++	/* req_buf_size is the total split over max_num_frags fragments, each
++	 * at least 32 KiB. min_buf_size is the size of the single fragment the
++	 * allocation falls back to, so it is never split and must itself fit
++	 * within the request.
++	 */
+ 	if (!max_num_frags || max_num_frags > BTINTEL_PCIE_MAX_BUF_FRAGS ||
+ 	    min_buf_size < BTINTEL_PCIE_MIN_BUF_SIZE ||
+ 	    min_buf_size > BTINTEL_PCIE_MAX_BUF_SIZE ||
+ 	    req_buf_size > BTINTEL_PCIE_MAX_BUF_SIZE ||
+ 	    req_buf_size % max_num_frags ||
+-	    req_buf_size / max_num_frags < min_buf_size) {
++	    req_buf_size / max_num_frags < BTINTEL_PCIE_MIN_BUF_SIZE ||
++	    req_buf_size < min_buf_size) {
+ 		BT_WARN("YoYo: buf allocation id=%u req size=%u max frags=%u min size=%u",
+ 			alloc_id, req_buf_size, max_num_frags, min_buf_size);
+ 		return -EINVAL;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-shikra_ethernet-v5-0-ea0221089a80%40oss.qualcomm.com
+2.53.0
+
