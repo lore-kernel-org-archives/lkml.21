@@ -1,50 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797546554;
-	b=yLGtTunOUTvqoAP1D7bAOCart0pXgnJPpL7giV6e+AXKBppwfBbsnWfyHrAiN/uJgBC1
-	 KWMUW2nmoqRGF7kkAnCbmQjjvqUy8mSSsQSzsXQEcaAHkHDqgHK+TTwV30vY+5+myUZRW
-	 uTkv4mBA/LNoXrokAW8xPCkK50uffmnpTDXuVLMUqb4vQVzvsgaU27pn4LWDdYHazNzqV
-	 LGdCTodeSr103j7D5BpeqB73GjUsAdbqJ0bxSgW9TtMZRDKDlqHLo3/BuDk0wMqBmzeb1
-	 I2EvBXXNZLN2W4ezfbFloSZAgwNVRhaJ3Xa4sYpkHYXYYgsZzyKRNvhlH2I+kKGY0Rw==
+	t=1797546680;
+	b=jiEHGN06hfJWNT6dXMeVP/qouB9F0APg01bbL5y4AtlHSBUn5rckeE0nNxtcqGweij/A
+	 tkpntXldkKl4glME289rsDRwdxrkDx28ePRqPxwfQsJ0CCovKPqp6F0P0AjlxcfuuOPL5
+	 64F8L3C8SPpvR9snMcJzlvfhuLmgQAsBe7fVYJ4NcDAdzTNX4AyqYxgR2GpOAG8owXblk
+	 K3RtobqWBiYV3lOMrrncuC4rLTlz6E74LOpZa81ZhFmm/lGBy9xl89MiFkUIBd58rr6l4
+	 LNVNyrdgGIWWhz27PorOV+pdM7cn5QPOK7T+wjNWH7AClQT4ZY7YbBXsGnMUgkJuuVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797546554;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=NP4I2wxu26u/VMZtxpJLWJXGMgPBJIyaQtO5DZh0aKg=;
-	b=lw2YcHKhzmMxxOjsNyMnonFmR4hszyi+hiI/v8OyoE8WvlBLJ84KotOIBq1MZD4D8Pg2
-	 nKT0PY7Sq/1NossS9lIGIK8REe5nWm9ZyA4mda/myourSkEzb2Ck/HyZ75Woqbg6Qz17o
-	 2Ob2UvKgowos8JPcGIkDaD8tcERLLhDF7nSzEFPAI6ExtljrTZV6qHbqNxpwHo0bST2Ew
-	 fSzwrfiNEqPBES9n4m4RUFWyGtdyaZ+oqNlwBIdsfT7mC/Sa0msbvoyj9+sNEdxgzD28r
-	 nKF4XA1IcNaDOd+/1gv3UVkx3gIQ0bjEQzAqibNrgIGA2jzvGepv1fGa1vKxQ8QInhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797546680;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SwnDepMAaYICx81ST3+lueK0rTHR9xJ6/tpCni0gBNE=;
+	b=fY1T+oSetjM71BsfU4G2v25ZK8wSsHTOnZU/AcqnIczcZnEqKEX8YXnBq/6ANiX5CY4w
+	 qa+nlJy60uyeyI5ABj8JlZK7ix69vOy1JC5PXFrZWXcHOrQK5m7CJbzetcRialvVxu3s5
+	 kdBouyuzMbagVAq5wDL0++Q3HPTg9FO460jfHwnyVPT3Uj/wMe/kMVnpA9ZIf0sMARNdE
+	 1ckxnV7olk4iM6gUCvPO3mcQbUBGPx59uNpcBfUreXWrURMJn6ctmjMOV7MmXDt1dDd6T
+	 6qqyvg5e7RaIsstbMCa003oJC1zUoXXQ3CrfdDtRude0O0G7QeFNf0syTnV9EDdGWNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BAG/+jtt";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ24rFRb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6D5606A683;
-	Thu, 17 Dec 2026 22:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA49606A31D;
+	Thu, 17 Dec 2026 22:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAG/+jtt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8361F000D9;
-	Thu, 17 Dec 2026 22:29:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ24rFRb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C20C11F000D9;
+	Thu, 17 Dec 2026 22:31:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797546553;
-	bh=NP4I2wxu26u/VMZtxpJLWJXGMgPBJIyaQtO5DZh0aKg=;
-	h=Date:From:To:cc:Subject;
-	b=BAG/+jttzLIruVbGcwAEdhGkSVsljZt7AU+baYlE/qvEU10P2VpWMm5oPVxE7Eu0N
-	 al8pkd7c7ATu7M4hfX9ASp4t+uMr1yqsJuNS4LpBeS2APuqFVwBUWXLZa+ygnN76pk
-	 DJXKs5iP5VwUub6o9RJAq1V6D/9upXP6YUGx2cz2iAS5awsMuN450TbKjrpmrBG1l0
-	 KvCkYppJ4qvvO4u+q5j4CxzQM5M8Q7Rto66OBmbCLsswRywH5P6oYAr9gFDCQcPU8w
-	 Fsx3XWiQWuYYQT7ZBxW75JqAVDObdel635m6qaG8s0STFKuAWg/NBRvIOaFLMcneVh
-	 xIJ3L/dp8Oupg==
-Date: Thu, 17 Dec 2026 23:29:10 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: linux-input@vger.kernel.org
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-kernel@vger.kernel.org
-Subject: [PATCH] HID: core: fix divide error in hid_calculate_multiplier()
-Message-ID: <153s6850-0r15-7oo8-1r6n-nppsnsr25592@xreary.bet>
+	s=k20260515; t=1797546680;
+	bh=SwnDepMAaYICx81ST3+lueK0rTHR9xJ6/tpCni0gBNE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MQ24rFRb/oLh/h/vzi7HWdvy2wtOTG4VQvn0ySuGcXVn8f07hwMaXxITj1YVMzQl/
+	 25008dqQlPs4Umav4dTP+045MuauOlAKdOuMihE0vgdSra70JMQzbehsvUdnHRdzRE
+	 f5ZSBN0eQ4/+gLY/Ghxj4MHY9yflPAfTXQbvS3rnz2Z+F+D8klrgIna6q6x+XspOm1
+	 Kv7IUHrzzBezrM8IuHJGXuhihrkblNrPcPRSxRPOwd6+BvGZ6wWZmBTEFsV9joXoDm
+	 +u6MZJjGhw4sgPGzKLHqTo/nRHNnTfO8K/Hc1UqGgNt7u075maaoYFn/iaJVxYdVwO
+	 mOPw2E3NQtSHQ==
+Date: Thu, 17 Dec 2026 22:31:18 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: "Ousherovitch, Alex" <aousherovitch@rambus.com>
+Cc: "Krishnamoorthy, Saravanakrishnan" <skrishnamoorthy@rambus.com>,
+	"Wittenauer, Joel" <Joel.Wittenauer@cryptography.com>,
+	"Nguyen, Thi" <thin@rambus.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>
+Subject: Re: [PATCH v10 0/5] crypto: cmh - add Rambus CryptoManager Hub core
+ driver and AES
+Message-ID: <20261217223118.GA1493153@google.com>
+References: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
+ <20261213002248.GC114276@quark>
+ <CO6PR04MB83470DD7BC01B15711EDBEE2D75D2@CO6PR04MB8347.namprd04.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,78 +72,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CO6PR04MB83470DD7BC01B15711EDBEE2D75D2@CO6PR04MB8347.namprd04.prod.outlook.com>
 
-A report descriptor containing Logical Min 0 and Logical Max 0xffffffff 
-would make (lmax - lmin) evaluate to -1, and a device reporting 0x80000000 
-for the Resolution Multiplier would then trigger INT_MIN / -1, which would 
-e.g. trap on x86 as idiv can't represent the result and would yield #DE. 
+Hi Alex,
 
-Some other architectures would deal with it with more grace, but at the 
-end of the day it's still undefined C.
+On Thu, Dec 17, 2026 at 09:24:50PM +0000, Ousherovitch, Alex wrote:
+> On Sat, Dec 12, 2026 at 04:22:48PM -0800, Eric Biggers wrote:
+> > Is there any evidence showing this is actually useful, compared to just
+> > using the existing well-tested and supported CPU-based crypto code?
+> >
+> > In almost every other case, offloading the kernel's symmetric crypto
+> > operations via drivers/crypto/ has been shown to not be worthwhile.
+> 
+> Thank you for the detailed review.
+> 
+> CMH is a hardware security IP block: its crypto cores implement
+> side-channel (DPA) and fault-injection countermeasures that the CPU
+> implementations do not provide.  The driver lets in-kernel users run
+> their operations on those cores, with that protection.
 
-No sane device would report such values, so this is a fix for hypothetical 
-broken device.
+The only mention of this in your patchset is in the dt-bindings, where
+side-channel protection is admitted to not be present in all
+configurations.  How are users meant to know which is the case?  Suppose
+it's a configuration without side-channel protection; won't users need
+to use the CPU's crypto instructions in that case to at least get
+timing-attack protection?
 
-Fix it by doing the calculation in 64 bits.
+Meanwhile, everywhere else in this patchset the benefit of this driver
+is claimed to be that it's an "accelerator".  That implies that
+performance is the primary motivation.  Yet no benchmarks were given.
 
-Fixes: 5a4abb36f312 ("HID: core: process the Resolution Multiplier")
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
----
- drivers/hid/hid-core.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+Longer term, note also that CPUs will eventually be able to protect from
+additional side channels including DPA (e.g., by implementing the RISC-V
+High Assurance Cryptography extension).  So I still don't expect that
+the possibility of gaining these protections will end up being a reason
+to resurrect this obsolete and problematic style of offload in Linux.
 
-diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-index 32b3c11a7ce6..50953973207b 100644
---- a/drivers/hid/hid-core.c
-+++ b/drivers/hid/hid-core.c
-@@ -18,6 +18,7 @@
- #include <linux/init.h>
- #include <linux/kernel.h>
- #include <linux/list.h>
-+#include <linux/math64.h>
- #include <linux/mm.h>
- #include <linux/spinlock.h>
- #include <linux/unaligned.h>
-@@ -1090,12 +1091,12 @@ EXPORT_SYMBOL_GPL(hid_validate_values);
- static int hid_calculate_multiplier(struct hid_device *hid,
- 				     struct hid_field *multiplier)
- {
--	int m;
--	__s32 v = *multiplier->value;
--	__s32 lmin = multiplier->logical_minimum;
--	__s32 lmax = multiplier->logical_maximum;
--	__s32 pmin = multiplier->physical_minimum;
--	__s32 pmax = multiplier->physical_maximum;
-+	s64 m;
-+	s64 v = *multiplier->value;
-+	s64 lmin = multiplier->logical_minimum;
-+	s64 lmax = multiplier->logical_maximum;
-+	s64 pmin = multiplier->physical_minimum;
-+	s64 pmax = multiplier->physical_maximum;
- 
- 	/*
- 	 * "Because OS implementations will generally divide the control's
-@@ -1110,7 +1111,7 @@ static int hid_calculate_multiplier(struct hid_device *hid,
- 	 * Handling the unit exponent is left as an exercise to whoever
- 	 * finds a device where that exponent is not 0.
- 	 */
--	m = ((v - lmin)/(lmax - lmin) * (pmax - pmin) + pmin);
-+	m = div64_s64(v - lmin, lmax - lmin) * (pmax - pmin) + pmin;
- 	if (unlikely(multiplier->unit_exponent != 0)) {
- 		hid_warn(hid,
- 			 "unsupported Resolution Multiplier unit exponent %d\n",
-@@ -1119,7 +1120,7 @@ static int hid_calculate_multiplier(struct hid_device *hid,
- 
- 	/* There are no devices with an effective multiplier > 255 */
- 	if (unlikely(m == 0 || m > 255 || m < -255)) {
--		hid_warn(hid, "unsupported Resolution Multiplier %d\n", m);
-+		hid_warn(hid, "unsupported Resolution Multiplier %lld\n", m);
- 		m = 1;
- 	}
- 
+> Kernel TLS, IPsec and MACsec accept asynchronous implementations, so
+> they can use the driver.
 
--- 
-Jiri Kosina
-SUSE Labs
+Do people want to use this in those specific use cases, and will they
+get a real-world benefit from it?  If the motivation is protection from
+DPA in a case where that is in the threat model, will the full stack
+actually be protected?
 
+> > Is there any demand for this patchset from actual users, along with
+> > benchmarking of it vs. the pre-existing code in a real use case?
+> 
+> CMH is licensed as a security IP block.  A silicon manufacturer is
+> integrating it into an SoC, planned for launch in Q1 2027; we will
+> share the details when they are public.
+
+That only says that someone is adding the hardware to their SoC, not
+that they want this Linux driver.  So it does not answer my question.
+
+- Eric
