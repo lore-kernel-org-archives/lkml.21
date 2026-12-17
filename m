@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517253;
-	b=kn7KF+q033F6jAkXxB41ExYsTIv4+lmzDBUkCRpMXje4W+wqfSlqmQEG3ve8Qv3AdKqt
-	 bfp9i3y9Ny/by3j5dMvXoFGr8NkgyWL+mbSH/xqKZZpS1WnG7Vb9DPdDSbuhTYenGDL5V
-	 Xzp85Qz3ANLe6TpEt/D3ROsszs4ZGBDei0M/UCavWPCQzxLZnXqedtlRFQegmbY2O6JAC
-	 Qhl5GNcb7pvEYtkmTZflPMOzi4qMJL4PTwdKprQNJzDGb0YuVRa/kkrUDRURfg0trC4Uc
-	 dD21AgyB80ZGMCMjXqnmRrPJkHtQbxDr+fP0Ak5IciUyDJNGn4ZdU5mhKbmxTdQti0w==
+	t=1797517293;
+	b=jWUSA6okLyZBcnU6mdrJNBJPXDTqCupng/Bw6ID5E4Up4fHRVHiO8ALi2BE4UO8cS549
+	 ykURBmIl6ZBUlTNOltIw3GmDgnF3tP2pEQjfjUMbI2lvEZpsA889sBipbhAXzQ/oR0wRn
+	 PBdWpCpCCc6EXXnyrVwWSd0nqhMZzUZLw4A3SwTSH5N/XqA0d22yDU/jKwCYEFvbRvEI3
+	 +t5CK0DAeyzHh/WpoQ7YSwtsdZT1a5Lgd42T/5v22gtRHcWjuWLojur62d/TMHAvEYliq
+	 PDAizCANG3My7W8gGT+wti9hpUVqBzWjMomxurF0Hwjoeo5miXQwqpM2iM1m/SXEmcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517253;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=60Xd68XyiTwofTmwe52AEBQb+c7SQ3wn/LKSqIC+Rx8=;
-	b=W0PR6TNF4kIjh5xVV+/ct3jLaGr4fDGTP0ukyUg6sGuWVHZOxLK7pLDSOw8RuAgms7B1
-	 6cLzjrXYz8vCKDN3Q7mmfHTrKVIy/kGP8xmqEZ9kGg8DZ8mTdK4+zFhiVJW01nhyJoyGK
-	 0j6NvREMatqUSte8AQaUIiFwTzSgTOk1vmzxsX10V1Bam7xzOQ2cz277SIXQeW/G4KL5C
-	 BSBEnIILgVxKyuwwnueMl+JUy4whzz1gB3Q1QD6icku8jpp4m3aPHqCgEbywMdYMkWocJ
-	 /M40EIBO+1dnaOwN/gqZx9BYPq9joVGPTCsJH+xD9PIWzGaSbLLVCzOO0M2UGWxg+ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517293;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GLjmriTBFWXZF43H2WkQ0uRfTTkTqlfyUHkhi3T0juA=;
+	b=JY8YhEiGg29m67Y6DiAgOguv2dL2vb1S8Khj1sn7kfqqyWCzlhAIKcPHRoyKSm/bAR5q
+	 3rSfhDX7n+TX+5rYUAWGPThHPnOwNumbQN5hF6KAsXM7HlmPUv2q7qPfN+l94LyHYBq11
+	 4TYApty7v7WBf6XMl9CoUkqMV5lgUjU3JjDsLOEYMkXXvWkbLOay68VCXZggZ4kg8ENu7
+	 Yhhkd6o6jfgE/+ud+N6hmMgrWtZNrOycdZydK91C1+BBdysuzrLmyhuOEy0MLqP81q1M+
+	 irU2OJN/SOp+/Yducop0SWbVil3Spqy/zMpSwKHyMJQGefJsYaKyyEATPdZ6RCq5GeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=(null) smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b="YIi7hBx/";
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0WmicIR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47838606A31D;
-	Thu, 17 Dec 2026 14:20:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47838606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E933B606A31D;
+	Thu, 17 Dec 2026 14:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=YIi7hBx/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797517249; bh=KvmSZOHXO7eV8UPL1BXvpZkD7yxS4ZvUz7xzviIUiP0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=YIi7hBx/71bESBX6Tpm5AlBkciycR7eX3oSMQbbtqrX5s2lIIXMTEPswMqh8TtKpZ
-	 LytrAKoVFQYb2/xK0al1MLf3bVNNQL9GIPfu8yP5lCRmLfqtCjcU3aD2Ha3fuAARcq
-	 jDeFdYX3Hdc2gekIT6x2PcfJzEy6pHqYe8tlOqlhdtAHkE697o6ID3QAwzWUeL2Z6c
-	 gs/mBxvUd5zgKLEzdQkIqOwWQ7u/EwutbhCeNbN5jQYq/Qo88YppRJttkMTXWeEIUe
-	 ptjtV0aCG5qgb+YP2OGzryfNDWQMv3Ce2e6aUIo60UTf4lBJmxkRD+dUBLbQozEg0B
-	 /9iKTRfoPmV4w==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id 0C826623; Thu, 17 Dec 2026 08:20:48 -0600 (CST)
-Date: Thu, 17 Dec 2026 08:20:48 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	linux-security-module@vger.kernel.org, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] lsm: skip the vm_enough_memory hooks outside
- OVERCOMMIT_NEVER
-Message-ID: <ayPvwEzBZzxFbqTt@hallyn.com>
-References: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0WmicIR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22C001F01564;
+	Thu, 17 Dec 2026 14:21:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797517292;
+	bh=GLjmriTBFWXZF43H2WkQ0uRfTTkTqlfyUHkhi3T0juA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=X0WmicIRqUZSoEY7S3IzSQIgduuaL6ZwyLXZj75ZDCV82NC0US/8zMexmXIGNESoZ
+	 Y8W1ThGxEh5dmSy/7sPxCAaIePgMok+bu61UK0GfasHJo7BPUTSVvBy1RN131uC2wz
+	 JBuTRqY3h0pnhTu8YqJiUKVDt2RVX9Qsds0IEbPzrbpBl0/8xFUChI9yO6gkc/8DsB
+	 Lf07M1PMOCNClUS/A4rc+iVKvabS6SBcwJNlZmYT9imBfmi5IJqE5LLw+QiRHo/jRx
+	 6Exv4L/UXbzf6hiNrNU5ncvszvmFnYxeYSXMvg1GUfd768coix9M4vshV6S1QWd2li
+	 zJ4hzXSChiyJA==
+Message-ID: <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org>
+Date: Thu, 17 Dec 2026 15:21:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,88 +51,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
+To: Chuanhua Han <hanchuanhua802@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
+Cc: Chuanhua Han <hanchuanhua@xiaomi.com>,
+ Suren Baghdasaryan <surenb@google.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Mike Rapoport
+ <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Michal Hocko <mhocko@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>,
+ Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>,
+ Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 03:57:10AM -0500, Qiliang Yuan wrote:
-> security_vm_enough_memory_mm() runs the vm_enough_memory hook of every
-> LSM, which commoncap, SELinux and Landlock use to check CAP_SYS_ADMIN,
-> and passes the result to __vm_enough_memory().  The result only decides
-> whether the caller may use the admin reserve, which only
-> vm.overcommit_memory=2 (OVERCOMMIT_NEVER) keeps.
+> Series layout> =============
 > 
-> The default heuristic mode and OVERCOMMIT_ALWAYS still run the
-> capability checks, and shmem charges NORESERVE files such as memfds one
-> page at a time, so allocating 4 GiB of a memfd runs them a million
-> times.  This takes about a tenth of a memfd fallocate().
+>  1.   Preparation, no functional change: should_skip_vma() takes the
+>       VMA and the walk, so that the new walk can call it directly.
 > 
-> Run the hooks only with OVERCOMMIT_NEVER.  For the other modes, withhold
-> the reserve in case the mode changes to OVERCOMMIT_NEVER meanwhile.  BPF
-> LSM programs cannot attach to this hook and the checks are not audited,
-> so the cap_capable tracepoint no longer firing for them is the only
-> visible change.
+>  2.   Walk each mm under per-VMA locks instead of mmap_lock.
 > 
-> Allocating 4 GiB of a memfd with fallocate(), or with
-> MADV_POPULATE_WRITE on a mapping of it followed by process exit, on a
-> 32 vCPU VM with the capability and SELinux LSMs and
-> vm.overcommit_memory=0, median of the per-boot medians of 10 runs over
-> 3 boots of each kernel, range of the per-boot medians in parentheses:
+>  3.   Keep the PTE lock across a handoff at the PTE level, instead of
+>       dropping and retaking it for each VMA in the table.
 > 
->   step                before (ms)             after (ms)             change
->   fallocate()          895.1 (885.5-900.0)     798.4 (786.6-814.0)   -10.8%
->   populate and exit   2881.8 (2853.6-2973.6)  2687.2 (2660.5-2743.4)  -6.8%
-> 
-> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-Acked-by: Serge Hallyn <serge@hallyn.com>
+There is a lot of hand-crafted VMA lookup+walking code in there that makes me a
+bit uneasy.
 
-> ---
->  security/security.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
-> 
-> diff --git a/security/security.c b/security/security.c
-> index c50f833d55a6a..20d83458a6619 100644
-> --- a/security/security.c
-> +++ b/security/security.c
-> @@ -30,6 +30,7 @@
->  #include <linux/overflow.h>
->  #include <linux/perf_event.h>
->  #include <linux/fs.h>
-> +#include <linux/mman.h>
->  #include <net/flow.h>
->  #include <net/sock.h>
->  
-> @@ -741,7 +742,8 @@ int security_settime64(const struct timespec64 *ts, const struct timezone *tz)
->   * Check permissions for allocating a new virtual mapping.  If all LSMs return
->   * a positive value, __vm_enough_memory() will be called with cap_sys_admin
->   * set. If at least one LSM returns 0 or negative, __vm_enough_memory() will be
-> - * called with cap_sys_admin cleared.
-> + * called with cap_sys_admin cleared.  The LSMs are only consulted with
-> + * OVERCOMMIT_NEVER, the only mode that uses cap_sys_admin.
->   *
->   * Return: Returns 0 if permission is granted by the LSM infrastructure to the
->   *         caller.
-> @@ -752,6 +754,14 @@ int security_vm_enough_memory_mm(struct mm_struct *mm, long pages)
->  	int cap_sys_admin = 1;
->  	int rc;
->  
-> +	/*
-> +	 * This runs for every page charged to a NORESERVE shmem file.  Withhold
-> +	 * the admin reserve in case the mode changes to OVERCOMMIT_NEVER
-> +	 * meanwhile.
-> +	 */
-> +	if (READ_ONCE(sysctl_overcommit_memory) != OVERCOMMIT_NEVER)
-> +		return __vm_enough_memory(mm, pages, 0);
-> +
->  	/*
->  	 * The module will respond with 0 if it thinks the __vm_enough_memory()
->  	 * call should be made with the cap_sys_admin set. If all of the modules
-> 
-> ---
-> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-> change-id: 20261217-feat-lsm-vm-enough-memory-b01be8d27164
-> 
-> Best regards,
-> -- 
-> Qiliang Yuan <qiliang.yuan@linux.dev>
+Does it really make sense that vmscan.c implements all that itself?
+
+I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
+
+From a quick glimpse this is open-coding too much in vmscan.c
+
+VMA (lock) maintainers, please have a look if/how it should be done cleanly.
+
+
+Last but not least, it was raised in the past that we don't want to make MGLRU
+ever more special. What's the plan here?
+
+-- 
+Cheers,
+
+David
