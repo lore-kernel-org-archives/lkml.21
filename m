@@ -1,101 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797479269;
-	b=HG6Yki/X1IqDeph6zk8e6RPGgDo5ZHr/LkB+j4xCGFk4ddFFwdK2ngpWCmf91J1X8IQH
-	 0KCPEOfRxk3mIvt2Ag6uhQpsYneB8bEXJKgq0UXenEluKLsuZ1oJjuXuh66IuPvlxm/Du
-	 0q3NQ1HI326I1y0U2cvnpbWNqYR4C1LV2A0ZxiLtAUJdmhICMDG8lvBkl9t5EXsIy9yY7
-	 e2N5fAY0y4QP6BM03rYZ2L/0OB8oaEbZO6S2hYcV2ADISrSiP9F9Be0mY/tZyYBzVezB8
-	 OqxrNQC+pMo2e2pLvnIUvOoluWmuZ/1IvACXOt49ufV+UWxOMpKfNU3mA7X72Mn9a3w==
+	t=1797479270;
+	b=jyXneYobtPtM6/C5eJkI88kYVehJdS69pwClxeq+mbFWsXimHNltlsVsUspnnX/ZE1Zi
+	 Q3KSbrP7VULXk+YW03glsEvohQ5flZdKUg7tkYaPG6e5iIFT6lCHhOMOhpz8ImTt4Ecqw
+	 44WilerysbmaSc/XNGcXNL/audd+w/0TuFfhuKl4CGb6woAYzEo/x59ZDCYGl7FFtdAga
+	 yaoucNHFNRroU6+u0jsS7BeNNOdQanwN+H9vEfTGpu3gEcpC/SMMIGfQx4a32qzIgirnc
+	 RWE+ifluqPr+O+vP33t/HRMPEqpIqNVX+l+wCcfAaT97lNiW2V35gKcN2ZTYi+mKMwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479269;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JK0ekGsii7SFVdNtp57zb9dJsoa7Md57Lrxyq6rTCkw=;
-	b=fkl8QdbnCVGyhY3Kbe6V8gWFtv1EzxaZAXVbVCg/idmEn6NcaMBXP9dSoqC0k5vPSpdL
-	 NaMFtJ6uZPiRRqRrwvOy0yz4+mcLXvEUXpC2w2gQ4bca7Yyes2pkXL/fXSaQBEoOkyhCL
-	 hjYLdFhdpFNTOCHm+UbgHPJUJ/l04WD003CpbMCqpxjP9OEK8yj0+r36qmGMM1CuD3b+6
-	 3USKLKCwylTog+jyp20HhktFi3v0gxQQ2oYmza1qenHPvJOC68HCwOfZ+R/9kAqUdXx6s
-	 LzOFmXS4BHzTyIjtmzzinl5/KZ7CzIXrN8XO8P5K40j+B64K89pjmYaqH4X1NtLEjUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797479270;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/UbO6iHj+Q6WY03svd0j+iDS48vI/XVLxt66aoco910=;
+	b=l/6kvPX0HORnNL1HiLln4spPvOLUCAWZVhD6BkTNMhly2g8D94YAygG8Dj2N8yRKJVMn
+	 dCqWweoAKh5+E12nv/OP7k2rWlq3/WspAYrQKGm9Brz8WNbewiwaUnMCrV3NilVpB2kkZ
+	 5dtwfw06la4JNgUoO75V6YA5RgSkH1dXWS80tRU0bKgsSI0AbBOclV4nCLOkir6OmOI03
+	 QGtEpwPk+5fwM/8SSdiBz19lGlk3E9R40FUqWlcLei/cccRQPOPolDvp7LTpwSYSd03ac
+	 /Qt3DOqyCS47MoWBysgMh5N91dluxWf/rYIE2WOXg64uUvaWXJOJfWbD0KfMxAqsU+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plwOT466;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jxRPRhlw;
+	arc=none smtp.remote-ip=95.215.58.125
+Received: from mta1.migadu.com (out-125.mta1.migadu.com [95.215.58.125])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C69606A321
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:47:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2C69606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA8D606A32C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:47:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FA8D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plwOT466
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so161455a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:47:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797479268; x=1798084068; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JK0ekGsii7SFVdNtp57zb9dJsoa7Md57Lrxyq6rTCkw=;
-        b=plwOT466X4BdUONxnWBfvClX/deLv3WnBwvFWcVGCnNE6kV524GOCAQs4I9TuiJU0E
-         1hYwmJLryGIx46/YQ72Svub7j6YMkooASNmiImc68XrJLvWHnFdiDAj+u3Vq6gY1Jt5Y
-         F0gAWS3BgkVvZ4kXPuMr0MDhj/fzb/x+ITgWGwFrG5rrTWKiDrhnaMXGm8HHP9DoWT6S
-         P87FArTdF29z/nuJUnRCJpzi0EuKKiv8/VQdAWaEXsXqstn/I+xHXUEPIqXsjFICPqLi
-         Ct5SgzpNJWeGKBgelx8LNYBw197DL+O0DzpdDK0kSv2bKciSbu4O2ZTv9VsaM/oXQzyS
-         tbFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797479268; x=1798084068;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JK0ekGsii7SFVdNtp57zb9dJsoa7Md57Lrxyq6rTCkw=;
-        b=BKrRF/TqH9gMB+k2o/sUSHmT7UoXEu6MiPvyu5GnUqhHB4bunhclEprEXd3zFXkTWv
-         OQG9nvyeTmeZ3c7+S+VL/b4HUw/xQo2+sMxjn5vh8NaZFSUwI2rz2I0cHYVlUsjNf9cD
-         YzH+Pr6mNWmPiJJiYoRtZTso4fiQ7W1tY0nryrxjjv3t6dgpHZqEG0rWjOk2vY0J16UB
-         yvwf/9EdfvMhK4caQbnJJGoBeiwJUIA7tU7vc1BpKk4cpAlCVjdRMmjjYdnCI5JcVf7U
-         xyRHBoMp5OV3m7QoJ3kOUcACcZ5mW6kckERi4QXtxILUQti/Mcg87W0FonjXeayJxTo7
-         IROQ==
-X-Forwarded-Encrypted: i=1; AL+hErFawOFQKeqWS2IUpCsk78XERANZGfD6CMuGlf5410+p8Mn2xo4/W/IswnD9GRWrMiy8S7m6qNMhakPoKv8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGB6F95BvHHVb4DC1CU59xwELTd5RlCA9VdnmILYQyjOidCrV7d
-	OMfcRLNPSENXJBNqwIn/zCVNPKxznfzJQfdZO/+XlyPbMNlOmxwXiLo+
-X-Gm-Gg: AZFdTZdpqPoPiSqGsnnjEchmhCXuKRpyzIaOEf/lbEw5wirAT0h8/qi0bdJs1s0+byB
-	+l3DuPrMcPi176FpKmM3FQx93+Pj9CGb8oi8fuNdhHo+tBcNJM7UblGMANbXkURnO1HK+aJnIZ6
-	sMm+fZ41fZvxxnV9/ILMQhA5eu7U2ElTun/q+kQ7Zklo5d2fgU1yg/rPMG0FwQlw95B45s3UCcZ
-	Q1E2589RcsY1Yfc8oAV+9DZw5SqcLJTDPxgS4V4s5RM6lIV0D6UDN5Dnwo/h+FA5BAo8I3MA3pk
-	nbOWp3yUws540ihfv8nPOFYeXhdqFyR9Z9nZOFO65iTeB4d59RyAIpXDz2zjInYWcA3jJK3XXct
-	mBXLTfqoChk+uuXBYRErOnErSz1fU2JC6PilFfAwzwn/HFfneMIMCAzBkqYsVw2zUZpXNLx8Hud
-	GT9m1IlXsxL9CPS8TUuvbNUE/0INKb0b1jiyDW+cWV83nCMgs5xj8sXCXjXwBNt6SYSYzg4vNfP
-	zqpZ8B+dzXTb5rxvLdGbfTBGf5ushrYvGf7Lu7MiyJXm50PjRRniCEEinkHAS5mPJ/BxKfyeqPv
-	3PNiuOEPSJuQ9V+M8SFzMLu/fQpyjjp9AZgjyBctUJhUQtm8s8j0+KotXnNsgqXuNv9qclC2bSr
-	zBAlzZ6u/WA==
-X-Received: by 2002:a05:6a20:a109:b0:425:6871:483f with SMTP id adf61e73a8af0-429e58fce80mr659571637.11.1797479267925;
-        Wed, 16 Dec 2026 19:47:47 -0800 (PST)
-Received: from jmaxwell-thinkpadp1gen4i.redhat.corp ([210.185.90.163])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf69568sm4207474a12.14.2026.12.16.19.47.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:47:47 -0800 (PST)
-From: Jon Maxwell <jmaxwell37@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Neal Cardwell <ncardwell@google.com>
-Cc: Jon Maxwell <jmaxwell37@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jian Johnston <jian.johnston@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] tcp: fix tp->retrans_out leak after non-SACK undo
-Date: Thu, 17 Dec 2026 14:47:30 +1100
-Message-ID: <20261217034734.253531-1-jmaxwell37@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jxRPRhlw
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4Ems78FtN/lQWEWbRhOBHegx1ipJ1niNkMxpyiDR+DQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797479267; v=1; x=1798084067;
+ b=jxRPRhlwWd/nXGDt74mFnww+JZhU1JqVkPJmGe1yAAZfFAS0MtHHGDsDuWP7BR6EmEn6Cz3g
+ erU2HUP3SzELxCKV7HeDJ9ck/Om+tuCVcA2peLXWqD1M+5T8fBFAxpOK8hgTwL+wge+J05oSPkA
+ RqcWpRcCUWSPs3RiIb9Tgvy8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1b64832c5df7cb00;
+	Thu, 17 Dec 2026 03:47:47 +0000
+X-Mizu-Trace-ID: 1b64832c5df7cb00
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 03:47:38 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
+Message-ID: <20261217034738.GB2022537@u5ce4748bae3b54.ant.amazon.com>
+References: <cover.1796958811.git.akhilesh.patil@linux.dev>
+ <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
+ <axwoSf5fnPYJHDlm@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,85 +71,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axwoSf5fnPYJHDlm@ashevche-desk.local>
 
-tcp_mark_skb_lost() only reconciles tp->retrans_out when the skb is
-already marked TCPCB_LOST.  A spurious-RTO undo, however, clears
-TCPCB_LOST on every skb in the retransmit queue
-(tcp_undo_cwnd_reduction(), unmark_loss=true) while leaving
-TCPCB_SACKED_RETRANS set and the skb still accounted in
-tp->retrans_out.
+On Fri, Dec 11, 2026 at 06:43:53PM +0200, Andy Shevchenko wrote:
+> On Fri, Dec 11, 2026 at 04:13:19AM +0000, Akhilesh Patil wrote:
+> > Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
+> > Use serdev interface to communicate with sensor over UART.
+> > Implement read co2, get software revision, get instrument number
+> > commands.
 
-If such a skb is later declared lost again (e.g. by the next RTO via
-tcp_enter_loss() -> tcp_timeout_mark_lost() -> tcp_mark_skb_lost()),
-the function takes the "newly lost" branch, which does not clear
-TCPCB_SACKED_RETRANS and does not decrement tp->retrans_out.  The
-subsequent tcp_retransmit_skb() then increments tp->retrans_out for the
-same segment a second time (and, since the previous retrans_stamp was
-cleared after the prior RTO episode, records a new retrans_stamp).
+Hi Andy,
+Thanks for spending time reviewing this series.
+Addressed these comments with best of my understanding and posting v4.
 
-When that retransmission is ACKed, tcp_clean_rtx_queue() removes only
-one reference and frees the skb, so tp->retrans_out remains leaked and
-forward progress continues.  On non-SACK (Reno) connections nothing
-later clears TCPCB_SACKED_RETRANS or corrects the count (the only forced
-reap in tcp_clean_rtx_queue() is gated on tcp_is_sack()).  Because
-tcp_any_retrans_done() stays true, tcp_is_non_sack_preventing_reopen()
-never zeroes tp->retrans_stamp, so retransmits_timed_out() keeps
-measuring from that retransmission and reports a premature ETIMEDOUT.
+> 
+> ...
+> 
+> > +config ACD10
+> > +	tristate "Aosong ACD10 CO2 gas sensor"
+> 
+> Make this text to be the same with top comment in the driver and MODULE_DESCRIPTION().
 
-Fix this by dropping the stale retransmit accounting in the "newly
-lost" branch as well when TCPCB_SACKED_RETRANS is still set, so the
-segment is counted exactly once across the undo/retransmit cycle.
+Sure.
 
-Note that the reconciliation is deliberately not done in
-tcp_undo_cwnd_reduction(): at undo time those retransmissions genuinely
-are still in flight, so tp->retrans_out is correct there.  The missing
-reconcile belongs at the point the segment is re-marked lost.
+Using "Aosong ACD10 CO2 gas sensor driver" here as well as in 
+MODULE_DESCRIPTION() and in comment on top of the driver.
 
-Before commit 686989700cab ("tcp: simplify tcp_mark_skb_lost") this
-reconciliation was performed unconditionally, independent of whether
-TCPCB_LOST was already set; that commit moved it inside the
-"if (sacked & TCPCB_LOST)" branch and so lost the
-SACKED_RETRANS-without-LOST case.
+> 
+> > +	depends on SERIAL_DEV_BUS
+> > +	help
+> > +	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
+> > +	  sensor driver.
+> > +
+> > +	  To compile this ACD10 driver as a loadable kernel module,
+> > +	  choose M here: the module will be called acd10
+> 
+> ...
+> 
+> > +#include <linux/array_size.h>
+> > +#include <linux/bits.h>
+> > +#include <linux/cleanup.h>
+> > +#include <linux/completion.h>
+> > +#include <linux/dev_printk.h>
+> > +#include <linux/errno.h>
+> 
+> > +#include <linux/iio/iio.h>
+> > +#include <linux/iio/sysfs.h>
+> 
+> > +#include <linux/iio/types.h>
+> 
+> No need, iio.h guarantees that.
 
-Thanks to Jian Johnston for diagnosing the leaked tp->retrans_out and 
-testing and verifying this fix.
+OK. Removed iio/types.h
 
-Fixes: 686989700cab ("tcp: simplify tcp_mark_skb_lost")
-Cc: stable@vger.kernel.org
-Tested-by: Jian Johnston <jian.johnston@gmail.com>
-Signed-off-by: Jon Maxwell <jmaxwell37@gmail.com>
----
- net/ipv4/tcp_input.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+> 
+> 
+> > +#include <linux/jiffies.h>
+> > +#include <linux/module.h>
+> > +#include <linux/mutex.h>
+> > +#include <linux/regulator/consumer.h>
+> > +#include <linux/serdev.h>
+> > +#include <linux/string.h>
+> > +#include <linux/sysfs.h>
+> > +#include <linux/types.h>
+> > +#include <linux/unaligned.h>
+> 
+> ...
+> 
+> > +static int acd10_get_instrument_num(struct iio_dev *indio_dev)
+> > +{
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > +	struct device *dev = &indio_dev->dev;
+> > +	int ret;
+> > +
+> > +	guard(mutex)(&drv_state->lock);
+> > +
+> > +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_INS_NUM);
+> > +	if (ret)
+> > +		return ret;
+> 
+> > +	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
+> > +	drv_state->inst_num[10] = '\0';
+> > +
+> > +	dev_dbg(dev, "Instrument number: %s\n", drv_state->inst_num);
+> 
+> As Jonathan already pointed out, use %.10s.
 
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 61f42203dd29..92e2d2584d90 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -1384,6 +1384,20 @@ void tcp_mark_skb_lost(struct sock *sk, struct sk_buff *skb)
- 	} else {
- 		tp->lost_out += tcp_skb_pcount(skb);
- 		TCP_SKB_CB(skb)->sacked |= TCPCB_LOST;
-+		if (sacked & TCPCB_SACKED_RETRANS) {
-+			/* A (spurious) undo cleared TCPCB_LOST but left this
-+			 * skb accounted in tp->retrans_out. Drop that stale
-+			 * retransmit accounting before the skb is retransmitted
-+			 * again, otherwise tcp_retransmit_skb() doubles
-+			 * tp->retrans_out, the leak keeps
-+			 * tcp_any_retrans_done() true and tp->retrans_stamp is
-+			 * never cleared, causing a premature RTO timeout.
-+			 */
-+			TCP_SKB_CB(skb)->sacked &= ~TCPCB_SACKED_RETRANS;
-+			tp->retrans_out -= tcp_skb_pcount(skb);
-+			NET_ADD_STATS(sock_net(sk), LINUX_MIB_TCPLOSTRETRANSMIT,
-+				      tcp_skb_pcount(skb));
-+		}
- 		tcp_notify_skb_loss_event(tp, skb);
- 	}
- }
+Used "%.*s" 
 
-base-commit: 11c49aab69561fecbf7640c5e0bd6c5d74f5fa84
--- 
-2.56.1
+> 
+> > +	return 0;
+> > +}
+> 
+> ...
+> 
+> > +static size_t acd10_receive_buf(struct serdev_device *serdev,
+> > +				const u8 *data, size_t len)
+> > +{
+> > +	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> 
+> You may make this shorter by calling it simply acd10.
 
+OK. Changed drv_state --> acd10 variable naming in this function.
+
+> 
+> > +	size_t consume = len;
+> 
+> Don't assign variables here that may be altered later on.
+
+ACK.
+
+> 
+> > +	int i = 0;
+> 
+> Why signed? Also it can be gotten rid of.
+
+Nothing specific, just needed a iterator variable.
+Anyways, I am now using snipper suggested by you.
+
+> 
+> > +	while (drv_state->rx_expected_len && consume > 0 &&
+> > +	       drv_state->buf_idx < sizeof(drv_state->buf)) {
+> > +		drv_state->buf[drv_state->buf_idx++] = data[i++];
+> > +		consume -= 1;
+> > +		drv_state->rx_expected_len -= 1;
+> > +	}
+> 
+> 	consume = min3(len, acd10->rx_expected_len, sizeof(acd10->buf) - acd10->buf_idx);
+> 	for (unsigned int i = 0; i < consume; i++)
+> 		acd10->buf[acd10->buf_idx++] = data[i];
+> 
+> 	acd10->rx_expected_len -= consume;
+> 
+
+Thanks. This looks clean and simplified now.
+Improved this section of the code as per this snippet.
+
+> > +	if (drv_state->rx_expected_len == 0) {
+> > +		drv_state->buf_idx = 0;
+> > +		complete(&drv_state->buf_ready);
+> > +	}
+> > +
+> > +	return len;
+> > +}
+> 
+> ...
+> 
+> > +	init_completion(&drv_state->buf_ready);
+> 
+> + blank line.
+
+Fixed.
+
+> 
+> > +	ret = devm_mutex_init(dev, &drv_state->lock);
+> > +	if (ret)
+> > +		return ret;
+> 
+> -- 
+> With Best Regards,
+> Andy Shevchenko
+> 
+> 
