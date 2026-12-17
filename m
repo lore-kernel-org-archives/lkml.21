@@ -1,115 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513182;
-	b=d9BrkgIkGWQ6uKDgse/tunarYjuNHkGYZil5l+DVw9ekI8gWs/+iPjqP7gQaiIrfw2ma
-	 e+qDrgOk+p/uZR8VsocrvMwtk06Dcl6gFwx7zFckWY+wNTHvYQxzZPBNnfKThj4KZ6dR0
-	 x6SYOZmfrH57hn6ZupJSTKoDRf1gULR6aod8IScwTCrPl2/0O4LRciy8sOTwiEPhvFZKP
-	 LDgJKqW7r9F4kP9eKVTjQFyypnzN70Aq6umoKZXCLe9gYAMzsT6oEavcy6QbYE+trSzIj
-	 k03hBaPsMNKRiv3G+4+gwxmz5T7JGaKRScpPn3YdPz90skwIpy8mwUwAlBwsMSXm1fQ==
+	t=1797513202;
+	b=P+CTpvgo0vzYvvkeD6+alaRd6usnLH6myPblTkX3Ubj4J5rLPsq0Urfh5s38xsd+5Pla
+	 j18+fjojWkxgiiaW9Nq7BAvramGSyTrskKmqWNAbNGB4klcypdSKhnvy+x1AKu+4oN3Fn
+	 2y4hB2lsEwj1s0J/iSdG6ZSmXJMa5AMMva2kJsjCFGExX6lkx+DP7cjSg2UzG8kkJCrBh
+	 d3zmi7z/ifDObMvHUW5d/B84NT4w4o3PXyfpuNe+uYZJ2qq8ozVt/6XUwn/GPtXY+q8vR
+	 WmjCK1BSkS1Cf9/QOWFhkeJ2EBY45w0Jl1W9SPhb/lZmwis/0ZF//qr54LGDaZy4p7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513182;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=;
-	b=2Vtt6Fk7Q8ZtsZlqJzwwBooD3eAlxW0SE/QD0TEtOBL6Z+CvR7s6C7eCAdHxlwPoZzxE
-	 C62L2f/v7BgYNaIrry0KwKbfju0bEzyzI4fszP9+6sFqosSBIHPsQ8H7y8YWZk7VqQie4
-	 9ofyujhZnnLcipoCC8Y1YX5dzme+dkw+q/f6J/WeSdxL6ZToy/LhClkOcFkdUXonfM0uv
-	 5DSA8UOFVInKWVcuW4vG8XUOR03d0xl/z0UgDePLl/QWp5S/IEkYJxvrrVoP2x80AKII6
-	 gYvsZU3zXmMAbMMz82YMEVD6LyQWhYkRH7UDXKBzbqQAb8Ag8hBGOs+VsMSFcBQMCOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513202;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=j0Q0P1WrZSFlzo7dgojJ2glsYPZkm9eOg3Jt6jJzME8=;
+	b=3Jed567S8GywzYgEv2UVSmdQ2SG7X0Yy6pJekrOYZ6c0rGvMvv/afSPm2X3caiMS4vTw
+	 /0nTjtBaLP/tGgktvvMzO+s4QClqbGsB4bpIUi6eSsnjELtCQ3SONPSDZkHyK/zcqk5JD
+	 RkkcoZXfQeD91Uu6AhC4QZM2piDZo2q5V1ufxG0W+ldgdtUquDM6Z1wUoOtIwyRXYYBVk
+	 IXXX5uPAOERNpXF8KdDFBIQMU94eLORFdCfHn0SAkR1bpphR1rv0t9hbh3jkQHZ480GgU
+	 XOh4gifFYeARXkkmXfXpg3Oyk2KwsrfjNzKiJMcuKBOBiz4TG04cObB2AeeCqiB0R7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="phZGp5/c";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fYLDxaFY;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=lX4LcGKu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+EtNXGgN;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6113B606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:13:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6113B606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EDF6606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EDF6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=phZGp5/c;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fYLDxaFY
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.stl.internal (Postfix) with ESMTP id CFED81D000E4
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:13:00 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-01.internal (MEProxy); Thu, 17 Dec 2026 08:13:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797513180;
-	 x=1797599580; bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=; b=
-	phZGp5/cF5/f4bODY7h9sBaA1KdXKa6dSNJnYYyO0zcRw4/iMA0oqTP3bLpsHLcW
-	xUZWSvYuut8NOZ7mgWbE+atEfSjuiMXzSF1QVsxNaprhjsyIY430VEA2hO+ko0vB
-	46AixFVzrrmwHHshaKN3RXgEh+pmYRrCk0HtbbCDyfhHIVq9dwU/caYUAlyUwsT4
-	kwUM5eJoHCctwxWD49EvmgplonA5hmwjgDDFhT/nz+BNSGgKsDtSVtlXggBWUCYh
-	1ndk9mmsVJ/hHxoupnEwPZZ1QlGObgzY1TJammeevW/amHx5fZ58o1yOoupkaLhR
-	GvDYQ3S0UimGni6LnUUUig==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797513180; x=
-	1797599580; bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=; b=f
-	YLDxaFYilqQaCKtc3knioE8ErxCW1LF2MNeYsZUxhaN5WMIyiStbsd19p+FJIVtW
-	SMJOa66dDB48/8U/E9a3ArkiACcY0r4gTLwJkceSvnWwYclkTqo38RcTNOm6YSjT
-	OV1FBb8TKnQop3HezliiYzp0ZrODUOGlRDLlpsv8uRCNapCwqL8o+3cqIeRCsZmd
-	fjZvFhCNvJ3bnmWAnq16JYAylo4y7vplhNm8425QMc7rigaPcDUd4J4FjGyv3q19
-	BWctKjtwp3gB9atOnt8QF+ojColNYndwWyzE5hyDYGRRibhhUoLT7P/XY1ESLqhD
-	LCCyR0daiZ7+u4pORIjhg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797513180; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:LJo44ttGhOMg+YdIfh8yBZlnvbOvWShy4TQnnLAl+tVcXEc
-	CEyHUK0e3XCFAFhXR/6+1cqUMHVjnaei+3A59ZSRQvHk8yfBScFBwRumXe+3XQj/
-	1Mq+Cva+qRgSch+eGYMDKKvJLlAaoc1yb5c77cpx8nB8toshufn5Ne4DBMXMOWhk
-	ow7inJ7wXQuU9jVofePmzxM4ag0IMRX2cq3gs3Iqi3pYL0OYADPvkKME5Q1J91yv
-	alpUcKWmlwLyb2AyaOZAgGVaMpZVbDspwbJKsmSfgFp6asErb4dfazD6NRpV9A/C
-	G08k2a5K+veWI1dSj6R3NdrpirD+LgQqZ6Te0xw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:dLX7RQCPEmBHZE6RkCCq+IZCzAbFFdBDgh9FBNtqMaQ=:7xFKlIHRzffpdNT0zpYCdVQYtpzav+J/y0Zv+N1ustM=;
-X-ME-Sender: <xms:298ja24G4uuO7WZm7LEK_k_kVxK8oDo-vA_wyK2T0mPZLDR0T81IHA>
-    <xme:298ja7zfbq7xAVns8fIbHSs5GSzp5NoQALG_GnZJCFH-nLEbFeaFTur-20Sz8Gr-1
-    PZB-ji-a-Nrnk7G_4chdFy4Hncuh6UE1nRzip-ZgzptsCxlEVwKTvww>
-X-ME-Received: <xmr:298jaw8SnDSjtz3mpANFf1qnnScbQYPU1DRYIJHCLOK-x08gS8Gb2RQIXYjpl9RNNLVUzL04CphvoWI8lgvQzlqMblV18h63>
-X-ME-Proxy-Cause: dmFkZTFCkj9PFS90+Z4XzrZdiHpdgd43T4Iu9K/m/WGxB+B9nYZam480VvLz+mD5YCf8GB
-    JO6ggtFG/0OHfY7M5zaDsw5bo9xR0c1T/yuXbl5dglmZOdzmH2xFh3HUEpgWNFbIp7v/qa
-    oJFz2F1olVUL6RqWzjfCjG78yIi4ufjzdCYgx7kddqtYRc7BAxxLjCCXucGecf13kaG/WU
-    Dtce+X8Szb1F2hRAz8aQtXYmQLMFlaaigfhoXe97ATKvaHvHaSsy2KnjMwYas2GY9k4EWk
-    QssAZbOVh+utNKW1FL27c1ar+wtqJwBbyJ/6FA9c9ck5d6iUwHrbdYxKNbQUoSKNX0Idb1
-    9HIMvC+PD3YoXFFSJdq94noGqdSjXWy0C1ZOSlB4Kzg9Mr8Y+pmtszmERKfj9p47AsSxGL
-    zckeWLFcV3PMLw4TdXhbqlDjHq1Pc81n01OiXoYUC6rhKmbZEt3+2Ec5RwVOJo3dPk2Bih
-    /hlPv1mkwvED+7MG564/TvSno/CLluzXHxh70YoQX5x5ijj/cXmISubK3cWi9Q4Kd0iWJP
-    FbTUmG00hrPQF8lk/yYQzGCi5pbH29Ye4gjmJaWi9W4r7VhvzbuihaFt2qewb40qIolCrg
-    N2iwd4XcTz4zOO6P/gJdgzW5wHGQ/ud1YPb0M63Fii7emrobEDeiiCtiSgzQ
-X-ME-Proxy: <xmx:298ja3EU9Jl-apACfoyzajeCH26MyL4GLVy6g_NwMq_kCV3QFQPm5w>
-    <xmx:298jayDz4SjGYEmmqd7jA5lId5y-pb14SiFW-Qn2SbzuOqXUHXJ0wg>
-    <xmx:298jaznbfgr_5ASF4oL0rRrt1yMKNETifz9yglZuU2X4xcOU0zrDgA>
-    <xmx:298ja9SuTgGNAioTjaZ1pMGHVO1T4AZ5gbetrcSWzX2I9CyLKOMR6w>
-    <xmx:3N8ja_N5CkV8_tyRXuCVIE8mBOrDEhGFD4cD9tSCo-miBEGd71udw-1F>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 08:12:57 -0500 (EST)
-Message-ID: <ccd1c97e-17d3-4f5d-a882-26d4aacf1021@pobox.com>
-Date: Thu, 17 Dec 2026 05:12:56 -0800
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=lX4LcGKu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+EtNXGgN
+Date: Thu, 17 Dec 2026 14:13:18 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797513200;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j0Q0P1WrZSFlzo7dgojJ2glsYPZkm9eOg3Jt6jJzME8=;
+	b=lX4LcGKuzZvVvNeAdlEGmMqSeEYRDM4ATZG6B6V6YyZL+SozmDQaoEDIEtCUc8wMbrGMTh
+	IAWZsLrIZfrRXOElw4fS16hDAPL2Mz0jXvkRHWUyvM9WfJkeoDESctm+x/qbUaTIQhF9w0
+	x1B6A44HYfsdGWmLSmo2gSbxk/BFqBadXQwlaZtS+HWmiqPke3GkCY8Zd6T5gbK7L5ABGu
+	JFS8D16VaZbc9N/IWxn5aeRr50oPa2c+GbjTaqW49gJP9RiCnxHCh2wdeZ0YBhtIzy6R2T
+	3wvwGEpo9B2qigtLdBqPbiJlBt9zNYDgi5y5HiRAPyRxLCti6/zS2hWgEWvc3Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797513200;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j0Q0P1WrZSFlzo7dgojJ2glsYPZkm9eOg3Jt6jJzME8=;
+	b=+EtNXGgN/K0YRzNuaWO33bXVof7ElE5CkzvWgTCZwWrQ4DAoDMfWOE4na49sUGT7J0mQA3
+	1f6ehCO3pz2Jm7Cg==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] timekeeping: Force upper bound for auxiliary clock
+ offset injection
+Message-ID: <20261217140757-37bc33ef-11a2-42e1-87bf-9eb258d1e0de@linutronix.de>
+References: <20261209222638.86697-1-dennylin0707@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,50 +73,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145305.510565757@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209222638.86697-1-dennylin0707@gmail.com>
 
-On 12/16/26 6:41 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.12.123 release.
-> There are 747 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+On Wed, Dec 09, 2026 at 10:26:38PM +0000, Hungyu Lin wrote:
+> __timekeeping_inject_offset() rejects an auxiliary clock offset only when
+> the resulting time becomes negative. The core timekeeper branch and
+> aux_clock_set() validate the new time with timespec64_valid_settod(), but
+> the auxiliary clock branch has no upper bound.
 > 
-> Responses should be made by Fri, 18 Dec 2026 14:51:45 +0000.
-> Anything received after that time might be too late.
+> So clock_adjtime(ADJ_SETOFFSET) can move an auxiliary clock close to
+> KTIME_MAX, which clock_settime() refuses. Once the clock advances past
+> KTIME_MAX, ktime_get_aux() overflows and clock_gettime() returns a
+> negative time, while the VDSO, which keeps the seconds separately,
+> returns a positive one.
 > 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.123-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
-> and the diffstat can be found below.
+> Validate the resulting time with timespec64_valid_settod() as
+> aux_clock_set() does, which also rejects a negative result.
 > 
-> thanks,
+> Fixes: 2c8aea59c206 ("timekeeping: Add auxiliary clock support to __timekeeping_inject_offset()")
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+> Cc: stable@vger.kernel.org
+> ---
+>  kernel/time/timekeeping.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 > 
-> greg k-h
+> diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+> index c5fe88f32076..14110d04d73e 100644
+> --- a/kernel/time/timekeeping.c
+> +++ b/kernel/time/timekeeping.c
+> @@ -1865,8 +1865,9 @@ static int __timekeeping_inject_offset(struct tk_data *tkd, const struct timespe
+>  		/* Add the relative offset change */
+>  		offs = ktime_add(tks->offs_aux, timespec64_to_ktime(*ts));
 
-I tested 6.12.122 + stable-queue as of commit
-07859b74e53236b6364d6d210db8794dacc63c49 ("fix up xhci patches in 6.18").
-This includes all of the changes after 6.12.123-rc1, as of this writing.
+There is an overflow bug here. ts.tv_sec < KTIME_SEC_MIN will overflow
+the multiplication in timespec64_to_ktime() -> ktime_set().
+The whole validation path should probably stick to timespec64 to avoid
+all these issues.
+It would avoid the need for this patch and also commit c1b96ba87e3c
+("timekeeping: Refresh auxiliary base before offset validation"),
+currently in tip/timers/urgent.
 
-Tested on a Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
-Working well, no regressions observed.
+As a quickfix, timespec64_to_ktime() could switch to timespec64_to_ns()
+which does the negative overflow check. Changing ktime_set() globally
+will be a larger change.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+> -		/* Prevent that the resulting time becomes negative */
+> -		if (ktime_add(now, offs) < 0) {
+> +		/* Make sure the proposed value is valid */
+> +		tmp = ktime_to_timespec64(ktime_add(now, offs));
+> +		if (!timespec64_valid_settod(&tmp)) {
 
--- 
--Barry K. Nathan  <barryn@pobox.com>
+>  			timekeeping_restore_shadow(tkd);
+>  			return -EINVAL;
+>  		}
+> 
+> base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+> -- 
+> 2.43.0
