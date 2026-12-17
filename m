@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542822;
-	b=wG9rgZeTze++3qvGRjsYYSTvoGAGE0EEpR1LHRp/5GXMj/nrJmCVy/AibRLcYyLZ5zUw
-	 yB3vziwts40VpvJ879l4HnW9k6mi7/Qt3G4pPBDmy9KDnWFaJfigerUuB2KWRfNmZFI1/
-	 vUeQKc15HDFX9u+T5n/0kzk3SArpjKpFyZf80TiP8Za6P3n7eoMW0rcvVrWFcuG6y2ycM
-	 7L9tPWlG7DvRTr+PwD2d9IabyVna36/jRK0rnKW/Y0dX/si6UcRJ21sArbcfb0FLD3tNx
-	 5hjeDrIoJyVS39i3DpgPuo/zqSDegdrrDTLhVdQ1vY3eLlAvWVuw+HRATUTAPtPejog==
+	t=1797542832;
+	b=GHIOoSdt2kQ4bLKZ5Ka1ZLUaChYEkb9dT8lkbNAhR1H7zeoCWQCcTbOjw+mrCO2/A6wJ
+	 9WJ/j7N/QxacjJQ8Zugif+eq/8XDNbVIfTF+sPggvyolcnIJzMhfawEm/IG4qxLi7tmy1
+	 9f2FgCHI/LHMfjUlSnX8N9QpnC89/dQeUMlEVLKeoxmEcKcg5OLIkEkA3GVvF9kfeCLbP
+	 1y9I9X6Ydimts1BzD9r5/pwPUCD1tEaEqYrbDhEF4nElw+sme6EOVYUG4OSOMeFecGb8Z
+	 t61k6odHVYKOekDXa5fZ+uIqeegVavlJ2Jj3Vje/r/uNvaxiqxDkYIZQDFK9g9x4DUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542832;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=W4XzFxRErxNJZQqdj0VL/7bt1z2o+4S63OxhCuJ7yGQ=;
-	b=OKcuh+rlSg7HnU410UrTKiUSmyzCeRrvAXJvRHql5yqqJaCCUPs//0ywWz41QcWELM6E
-	 3d/U86CngIvJ4CvUqDtmhwWCIRSIw1/rNCqTzmBF/u7BHRPO3zvDbV/9G7SuvzQF4eHaH
-	 hJxqtrJqjALEPamLyIq670TMb9Na03SlrgIrt+F1lvwqyqHGPBgZDihuIKFP890ezmnT4
-	 AbjSZylcPdCew70j3gAnhUDWC/ly1rbqUODea4/kYfeaVxba/InjgeRz9SCExAiiIEy64
-	 yQ0hzTd4B1iCzHgX9xprO5LTBvca5b8keTj7W0P5tstPz1SSZ/rmpirC2KSAJEf2yRw==
+	bh=DPGTdukMXFUwjLVXORobxhUY3Fv2gHRixJ6hnGTwJnw=;
+	b=xlnqbai4/TSRZFTTHU8+AmyXwEMMPXayoRGYhAwMG82YGTsU4qyJcJ512rrldFac9uWW
+	 FBaoQd6NyGRGbHng/jrTEq5rRjWR8Gdvlq68ND4T9XoIJQiYX92il1O0Gnj4VpggJNtIO
+	 /xy+jdSnnqXeqImk8+lbj8DBx1e5OOMoPMKB1Rv0xDH5oE64YcY+EEEpr7MLzC9jMMCCa
+	 yYcUhLb1HuIjm5a8BR0F7GdrCiJgch2g64N9DswIVUuUpHw3zB56WAPxMOZVe1gctWfIm
+	 UHQcolDA7V8XycEZD3cExeHJDHAFCdJ08Rh4hpAuKwMSst/f9sczKqSfnzPC3/d1AQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=QGluc1Ts;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=fk8OKoEQ;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A29606A337;
-	Thu, 17 Dec 2026 21:27:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A29606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4322C606A685;
+	Thu, 17 Dec 2026 21:27:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4322C606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=QGluc1Ts
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=fk8OKoEQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797542820;
-	bh=fsXoJaNf2xqdRIFb3hAu9OOyC/qISR9wfPmgAy48EFw=;
+	s=mail; t=1797542830;
+	bh=w0F+GPWBJRI65INBGsdr63P4dZ0LtgPXV9d0LSBhuGE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=QGluc1TsbCbK+82yOh3oY2kMzcJFDNxnJ39QK1CcDpEhoe9F2EYMo8l082ErVo6qY
-	 LQVEMKMAZpE7zv1GZa5sQp0yLyWmErdUY7p+DbiCSkb9H8KsBhKMA0JC4/a7tYLyEO
-	 dwe/V/7qgowvkW57wSOiaW3JQ9Uq4Rs8kDGGf8niHJ8g2V9/M3cRV5T9RdugRoQ9BM
-	 8+99tUg2C78FXCPUlia5Bj42HJu1PZXdjXZ3PtpE+HH14q2u2x+2YcJkpbPRmfC/ZL
-	 sghCfyjNZCKep49P17a9535JR+msHXrucspKbU/8/oKvQI1joAYiHuBLQebIjNB3yh
-	 BZOxvypQi47Yw==
+	b=fk8OKoEQ83wVvJswRzmtvr1ZxsM6bppL0c4K+OPHQvw5hpghHbJEa6ocIPuQudOoX
+	 Rq1VdV8MosQZfKYIo9GNHeXN3/jGTbjwf5jB/Do4QDy4/jJ3MeAyiqJEjs7JriC5cc
+	 AjllLWnUfQ0/J+ylsEhZQVRdTwGmYX92bD1yoEc7c57OBgTtrMptmfs7a5bMedHEQR
+	 3v1g4helzcNwyyt01U3P+Lx32dfB7lLvdjNg+xbQ8llxoPdq+uDbHa0cg4imflqlVe
+	 epB3j0iC2IxY2Kpo2ud4rmdUXFHlUyoeFUZWUmLN3qfKIPsQ+xiNnT1yPkTYIdFDxn
+	 2Vl8ug4N3I9mg==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4BB2717E0939;
-	Thu, 17 Dec 2026 22:27:00 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 8B54917E1003;
+	Thu, 17 Dec 2026 22:27:10 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 23:26:45 +0200
-Subject: [PATCH v4 12/24] drm/tests: edid: Fix conformity for 1080p+4K
- YUV420 200MHz EDID
+Date: Thu, 17 Dec 2026 23:26:57 +0200
+Subject: [PATCH v4 24/24] drm/tests: probe-helper: Add .force_ctx()
+ callback coverage
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-12-47945d3f6b71@collabora.com>
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-24-47945d3f6b71@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -77,205 +77,373 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The test EDID added by commit 58fe1d78605e ("drm/tests: hdmi: Provide
-EDID supporting 4K@30Hz with YUV420 only") fails 'edid-decode --check'
-(v1.33.0) with the following issues:
+The .force_ctx() connector helper callback takes precedence over the
+.force() connector callback when probing a forced connector.
 
-  Warnings:
+Add tests to make sure that:
 
-  Block 1, CTA-861 Extension Block:
-    IT Video Formats are overscanned by default, but normally this should be underscanned.
-    YCbCr 4:2:0 Video Data Block: Some YCbCr 4:2:0 timings are invalid for HDMI 2.1
-      (which requires an RGB timings pixel rate >= 590 MHz).
-  EDID:
-    Base EDID: Some timings are out of range of the Monitor Ranges:
-      Maximum Clock: 297.000 MHz (Monitor: 170.000 MHz)
-    CTA-861: Multiple native progressive timings are defined.
+- .force_ctx() is called instead of .force(), with the forced status
+  already set and the connection_mutex held through the acquire context
+- errors other than -EDEADLK don't prevent the connector from being
+  probed
+- .force() is still called when .force_ctx() is not provided
+- -EDEADLK makes the probe back off and retry, while restoring the
+  connector status beforehand, so that the status change gets detected
 
-  Failures:
+For the latter, a genuine deadlock is needed, since
+drm_modeset_backoff() expects a contended lock.  Create one with an
+older acquire context in a kthread, which wounds the probe context by
+requesting the connection_mutex while holding a lock that the probe
+context tries to take from .force_ctx().
 
-  Block 0, Base EDID:
-    Vendor & Product Identification: EDID 1.3 does not support week 0xff.
-  Block 1, CTA-861 Extension Block:
-    Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8: Max TMDS rate is > 0 and <= 340 or > 600.
-    YCbCr 4:2:0 Capability Map Data Block: Empty Capability Map.
-    YCbCr 4:2:0 Video Data Block: YCbCr 4:2:0-only VIC 95 is also a regular VIC.
-    Missing VCDB, needed for Set Selectable RGB Quantization to avoid interop issues.
-  EDID:
-    CTA-861: The maximum HDMI TMDS clock is 200000 kHz, but one or more video timings go up to 297000 kHz.
-
-Address them while preserving the advertised maximum resolutions, BPC
-and TMDS clock used by the existing KUnit tests:
-
-- Week 0xff is not valid for EDID 1.3; set it to 0x00 so that the Model
-  year field becomes a regular Year of Manufacture.
-- The HDMI Forum VSDB Max TMDS Character Rate must be 0 when no rate
-  above 340 MHz is supported.  The HDMI VSDB still advertises 200 MHz as
-  Max TMDS Clock.
-- VIC 95 (3840x2160@30Hz) was reported as YUV420-only but was listed in
-  both the regular Video Data Block and the YCbCr 4:2:0 Video Data
-  Block.  Drop it from the regular VDB (so it stays advertised in the
-  4:2:0 VDB only) and remove the now unnecessary empty YCbCr 4:2:0
-  Capability Map Data Block.
-- Add a Video Capability Data Block advertising selectable RGB and YCC
-  quantization range plus underscan for IT/CE formats; also set the 'IT
-  Video Formats Underscanned' bit in the CTA-861 extension header to
-  match.
-- Bump the Display Range Limits max pixel clock from 170 MHz to 300 MHz
-  so it covers the 297 MHz pixel rate of VIC 95.
-- Drop the 'native' flag from VIC 16 in the Video Data Block so it is no
-  longer flagged as a second native progressive timing alongside the
-  preferred DTD.
-
-The only remaining warning is HDMI 2.1 related and can be ignored, as it
-requires that any mode listed in the YCbCr 4:2:0 Video Data Block must
-have a corresponding RGB pixel clock >= 590 MHz.
-
-Acked-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_kunit_edid.c | 65 +++++++++++++++++++++-------------
- 1 file changed, 41 insertions(+), 24 deletions(-)
+ drivers/gpu/drm/tests/drm_probe_helper_test.c | 310 ++++++++++++++++++++++++++
+ 1 file changed, 310 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.c b/drivers/gpu/drm/tests/drm_kunit_edid.c
-index c807ae0d9faa..cf28f3c0f844 100644
---- a/drivers/gpu/drm/tests/drm_kunit_edid.c
-+++ b/drivers/gpu/drm/tests/drm_kunit_edid.c
-@@ -766,22 +766,22 @@ EXPORT_SYMBOL(test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz);
-  * edid-decode (hex):
-  *
-  * 00 ff ff ff ff ff ff 00 31 d8 34 00 00 00 00 00
-- * ff 23 01 03 80 60 36 78 0f ee 91 a3 54 4c 99 26
-+ * 00 23 01 03 80 60 36 78 0f ee 91 a3 54 4c 99 26
-  * 0f 50 54 20 00 00 01 01 01 01 01 01 01 01 01 01
-  * 01 01 01 01 01 01 02 3a 80 18 71 38 2d 40 58 2c
-  * 45 00 c0 1c 32 00 00 1e 00 00 00 fc 00 54 65 73
-  * 74 20 45 44 49 44 0a 20 20 20 00 00 00 fd 00 18
-- * 55 18 5e 11 00 0a 20 20 20 20 20 20 00 00 00 10
-- * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 bb
-+ * 55 18 5e 1e 00 0a 20 20 20 20 20 20 00 00 00 10
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 ad
-  *
-- * 02 03 29 31 42 90 5f 6c 03 0c 00 10 00 78 28 20
-- * 00 00 01 03 6d d8 5d c4 01 28 80 07 00 00 00 00
-- * 00 00 e3 0f 00 00 e2 0e 5f 00 00 00 00 00 00 00
-+ * 02 03 27 b1 41 10 6c 03 0c 00 10 00 78 28 20 00
-+ * 00 01 03 6d d8 5d c4 01 00 80 07 00 00 00 00 00
-+ * 00 e2 00 ca e2 0e 5f 00 00 00 00 00 00 00 00 00
-  * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-- * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ca
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 9a
-  *
-  * ----------------
-  *
-@@ -790,7 +790,7 @@ EXPORT_SYMBOL(test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz);
-  *   Vendor & Product Identification:
-  *     Manufacturer: LNX
-  *     Model: 52
-- *     Model year: 2025
-+ *     Made in: 2025
-  *   Basic Display Parameters & Features:
-  *     Digital display
-  *     Maximum image size: 96 cm x 54 cm
-@@ -813,21 +813,21 @@ EXPORT_SYMBOL(test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz);
-  *                  Vfront    4 Vsync   5 Vback   36 Vpol P
-  *     Display Product Name: 'Test EDID'
-  *     Display Range Limits:
-- *       Monitor ranges (GTF): 24-85 Hz V, 24-94 kHz H, max dotclock 170 MHz
-+ *       Monitor ranges (GTF): 24-85 Hz V, 24-94 kHz H, max dotclock 300 MHz
-  *     Dummy Descriptor:
-  *   Extension blocks: 1
-- * Checksum: 0xbb
-+ * Checksum: 0xad
-  *
-  * ----------------
-  *
-  * Block 1, CTA-861 Extension Block:
-  *   Revision: 3
-+ *   Underscans IT Video Formats by default
-  *   Supports YCbCr 4:4:4
-  *   Supports YCbCr 4:2:2
-  *   Native detailed modes: 1
-  *   Video Data Block:
-- *     VIC  16:  1920x1080   60.000000 Hz  16:9     67.500 kHz    148.500000 MHz (native)
-- *     VIC  95:  3840x2160   30.000000 Hz  16:9     67.500 kHz    297.000000 MHz
-+ *     VIC  16:  1920x1080   60.000000 Hz  16:9     67.500 kHz    148.500000 MHz
-  *   Vendor-Specific Data Block (HDMI), OUI 00-0C-03:
-  *     Source physical address: 1.0.0.0
-  *     DC_48bit
-@@ -838,40 +838,57 @@ EXPORT_SYMBOL(test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz);
-  *     Extended HDMI video details:
-  *   Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
-  *     Version: 1
-- *     Maximum TMDS Character Rate: 200 MHz
-  *     SCDC Present
-  *     Supports 16-bits/component Deep Color 4:2:0 Pixel Encoding
-  *     Supports 12-bits/component Deep Color 4:2:0 Pixel Encoding
-  *     Supports 10-bits/component Deep Color 4:2:0 Pixel Encoding
-- *   YCbCr 4:2:0 Capability Map Data Block:
-- *     Empty Capability Map
-+ *     VRRmin: 0 Hz
-+ *     VRRmax: 0 Hz
-+ *   Video Capability Data Block:
-+ *     YCbCr quantization: Selectable (via AVI YQ)
-+ *     RGB quantization: Selectable (via AVI Q)
-+ *     PT scan behavior: No Data
-+ *     IT scan behavior: Always Underscanned
-+ *     CE scan behavior: Always Underscanned
-  *   YCbCr 4:2:0 Video Data Block:
-  *     VIC  95:  3840x2160   30.000000 Hz  16:9     67.500 kHz    297.000000 MHz
-- * Checksum: 0xca
-+ * Checksum: 0x9a  Unused space in Extension Block: 88 bytes
-+ *
-+ * ----------------
-+ *
-+ * edid-decode 1.33.0
-+ *
-+ * Warnings:
-+ *
-+ * Block 1, CTA-861 Extension Block:
-+ *   YCbCr 4:2:0 Video Data Block: Some YCbCr 4:2:0 timings are invalid for HDMI 2.1
-+ *     (which requires an RGB timings pixel rate >= 590 MHz).
-+ *
-+ * EDID conformity: PASS
+diff --git a/drivers/gpu/drm/tests/drm_probe_helper_test.c b/drivers/gpu/drm/tests/drm_probe_helper_test.c
+index ebc0392585e7..e84bbb2e497a 100644
+--- a/drivers/gpu/drm/tests/drm_probe_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_probe_helper_test.c
+@@ -3,6 +3,10 @@
+  * Kunit test for drm_probe_helper functions
   */
- const unsigned char test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz[] = {
- 	0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x31, 0xd8, 0x34, 0x00,
--	0x00, 0x00, 0x00, 0x00, 0xff, 0x23, 0x01, 0x03, 0x80, 0x60, 0x36, 0x78,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x23, 0x01, 0x03, 0x80, 0x60, 0x36, 0x78,
- 	0x0f, 0xee, 0x91, 0xa3, 0x54, 0x4c, 0x99, 0x26, 0x0f, 0x50, 0x54, 0x20,
- 	0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
- 	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x02, 0x3a, 0x80, 0x18, 0x71, 0x38,
- 	0x2d, 0x40, 0x58, 0x2c, 0x45, 0x00, 0xc0, 0x1c, 0x32, 0x00, 0x00, 0x1e,
- 	0x00, 0x00, 0x00, 0xfc, 0x00, 0x54, 0x65, 0x73, 0x74, 0x20, 0x45, 0x44,
- 	0x49, 0x44, 0x0a, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x18,
--	0x55, 0x18, 0x5e, 0x11, 0x00, 0x0a, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+	0x55, 0x18, 0x5e, 0x1e, 0x00, 0x0a, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
- 	0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
--	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0xbb, 0x02, 0x03, 0x29, 0x31,
--	0x42, 0x90, 0x5f, 0x6c, 0x03, 0x0c, 0x00, 0x10, 0x00, 0x78, 0x28, 0x20,
--	0x00, 0x00, 0x01, 0x03, 0x6d, 0xd8, 0x5d, 0xc4, 0x01, 0x28, 0x80, 0x07,
--	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xe3, 0x0f, 0x00, 0x00, 0xe2, 0x0e,
--	0x5f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0xad, 0x02, 0x03, 0x27, 0xb1,
-+	0x41, 0x10, 0x6c, 0x03, 0x0c, 0x00, 0x10, 0x00, 0x78, 0x28, 0x20, 0x00,
-+	0x00, 0x01, 0x03, 0x6d, 0xd8, 0x5d, 0xc4, 0x01, 0x00, 0x80, 0x07, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0xe2, 0x00, 0xca, 0xe2, 0x0e, 0x5f, 0x00,
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
--	0x00, 0x00, 0x00, 0xca
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x9a,
- };
- EXPORT_SYMBOL(test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
  
++#include <linux/completion.h>
++#include <linux/kthread.h>
++#include <linux/sched/task.h>
++
+ #include <drm/drm_atomic_state_helper.h>
+ #include <drm/drm_connector.h>
+ #include <drm/drm_device.h>
+@@ -11,14 +15,24 @@
+ #include <drm/drm_mode.h>
+ #include <drm/drm_modes.h>
+ #include <drm/drm_modeset_helper_vtables.h>
++#include <drm/drm_modeset_lock.h>
+ #include <drm/drm_probe_helper.h>
+ 
+ #include <kunit/test.h>
+ 
++struct drm_probe_helper_contender;
++
+ struct drm_probe_helper_test_priv {
+ 	struct drm_device *drm;
+ 	struct device *dev;
+ 	struct drm_connector connector;
++
++	unsigned int force_count;
++	unsigned int force_ctx_count;
++	int force_ctx_ret;
++	bool force_ctx_locked;
++	enum drm_connector_status force_ctx_status;
++	struct drm_probe_helper_contender *contender;
+ };
+ 
+ static const struct drm_connector_helper_funcs drm_probe_helper_connector_helper_funcs = {
+@@ -212,6 +226,302 @@ static struct kunit_suite drm_test_connector_helper_tv_get_modes_suite = {
+ 
+ kunit_test_suite(drm_test_connector_helper_tv_get_modes_suite);
+ 
++/*
++ * Runs an acquire context older than the probe one, which first takes @lock,
++ * then waits to be told to also request the connection_mutex held by the
++ * probe context.  Being older, it wounds the probe context, which will get
++ * -EDEADLK as soon as it tries to take @lock.
++ */
++struct drm_probe_helper_contender {
++	struct drm_device *drm;
++	struct drm_modeset_lock lock;
++	struct completion locked;
++	struct completion go;
++};
++
++static int drm_probe_helper_contender_fn(void *data)
++{
++	struct drm_probe_helper_contender *contender = data;
++	struct drm_modeset_acquire_ctx ctx;
++	int ret;
++
++	drm_modeset_acquire_init(&ctx, 0);
++
++	ret = drm_modeset_lock(&contender->lock, &ctx);
++	complete(&contender->locked);
++	if (ret)
++		goto out;
++
++	if (!wait_for_completion_timeout(&contender->go, 5 * HZ)) {
++		ret = -ETIMEDOUT;
++		goto out;
++	}
++
++	/*
++	 * Being the older context, only a deadlock injected by
++	 * CONFIG_DEBUG_WW_MUTEX_SLOWPATH may happen here, which still needs
++	 * a proper backoff.
++	 */
++retry:
++	ret = drm_modeset_lock(&contender->drm->mode_config.connection_mutex,
++			       &ctx);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry;
++	}
++
++out:
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++
++	return ret;
++}
++
++static struct drm_probe_helper_test_priv *
++connector_to_probe_priv(struct drm_connector *connector)
++{
++	return container_of(connector, struct drm_probe_helper_test_priv, connector);
++}
++
++static void drm_probe_helper_test_force(struct drm_connector *connector)
++{
++	connector_to_probe_priv(connector)->force_count++;
++}
++
++static int drm_probe_helper_test_force_ctx(struct drm_connector *connector,
++					   struct drm_modeset_acquire_ctx *ctx)
++{
++	struct drm_probe_helper_test_priv *priv = connector_to_probe_priv(connector);
++	struct drm_probe_helper_contender *contender = priv->contender;
++	int ret;
++
++	priv->force_ctx_count++;
++	priv->force_ctx_status = connector->status;
++	priv->force_ctx_locked =
++		drm_modeset_is_locked(&connector->dev->mode_config.connection_mutex);
++
++	if (contender && priv->force_ctx_count == 1) {
++		complete(&contender->go);
++
++		ret = drm_modeset_lock(&contender->lock, ctx);
++		if (ret)
++			return ret;
++	}
++
++	return priv->force_ctx_ret;
++}
++
++static int drm_probe_helper_test_get_modes(struct drm_connector *connector)
++{
++	return 0;
++}
++
++static const struct drm_connector_helper_funcs drm_probe_helper_force_ctx_helper_funcs = {
++	.get_modes	= drm_probe_helper_test_get_modes,
++	.force_ctx	= drm_probe_helper_test_force_ctx,
++};
++
++static const struct drm_connector_helper_funcs drm_probe_helper_force_helper_funcs = {
++	.get_modes	= drm_probe_helper_test_get_modes,
++};
++
++static const struct drm_connector_funcs drm_probe_helper_force_connector_funcs = {
++	.force			= drm_probe_helper_test_force,
++	.atomic_create_state	= drm_atomic_helper_connector_create_state,
++	.atomic_destroy_state	= drm_atomic_helper_connector_destroy_state,
++	.atomic_duplicate_state	= drm_atomic_helper_connector_duplicate_state,
++};
++
++static int drm_probe_helper_force_test_init(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv;
++	int ret;
++
++	priv = kunit_kzalloc(test, sizeof(*priv), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++	test->priv = priv;
++
++	priv->dev = drm_kunit_helper_alloc_device(test);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->dev);
++
++	priv->drm = __drm_kunit_helper_alloc_drm_device(test, priv->dev,
++							sizeof(*priv->drm), 0,
++							DRIVER_MODESET | DRIVER_ATOMIC);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->drm);
++
++	ret = drmm_connector_init(priv->drm, &priv->connector,
++				  &drm_probe_helper_force_connector_funcs,
++				  DRM_MODE_CONNECTOR_HDMIA,
++				  NULL);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	drm_connector_helper_add(&priv->connector,
++				 &drm_probe_helper_force_ctx_helper_funcs);
++
++	priv->connector.force = DRM_FORCE_ON;
++
++	return 0;
++}
++
++static int drm_probe_helper_test_probe(struct drm_probe_helper_test_priv *priv)
++{
++	int count;
++
++	mutex_lock(&priv->drm->mode_config.mutex);
++
++	count = drm_helper_probe_single_connector_modes(&priv->connector, 1920, 1080);
++
++	mutex_unlock(&priv->drm->mode_config.mutex);
++
++	return count;
++}
++
++/*
++ * Test that probing a forced connector calls .force_ctx(), in favour of
++ * .force(), with the forced status already set and the connection_mutex held
++ * through the acquire context.
++ */
++static void drm_test_probe_helper_force_ctx(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
++
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_GT(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->force_count, 0);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
++	KUNIT_EXPECT_TRUE(test, priv->force_ctx_locked);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++}
++
++/*
++ * Test that probing a connector forced off calls .force_ctx() with the
++ * disconnected status set.
++ */
++static void drm_test_probe_helper_force_ctx_off(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
++
++	priv->connector.force = DRM_FORCE_OFF;
++
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_EQ(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_disconnected);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_disconnected);
++}
++
++/*
++ * Test that a .force_ctx() error other than -EDEADLK doesn't prevent the
++ * forced connector from being probed.
++ */
++static void drm_test_probe_helper_force_ctx_error(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
++
++	priv->force_ctx_ret = -EIO;
++
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_GT(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++}
++
++/*
++ * Test that a .force_ctx() returning -EDEADLK makes the probe back off and
++ * retry, while restoring the connector status beforehand, so that the status
++ * change still gets detected.
++ */
++static void drm_test_probe_helper_force_ctx_deadlock(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	struct drm_probe_helper_contender *contender;
++	struct task_struct *task;
++	int count, ret;
++
++	KUNIT_ASSERT_EQ(test, priv->connector.status, connector_status_unknown);
++	KUNIT_ASSERT_FALSE(test, priv->drm->mode_config.delayed_event);
++
++	contender = kunit_kzalloc(test, sizeof(*contender), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, contender);
++
++	contender->drm = priv->drm;
++	drm_modeset_lock_init(&contender->lock);
++	init_completion(&contender->locked);
++	init_completion(&contender->go);
++
++	task = kthread_create(drm_probe_helper_contender_fn, contender,
++			      "drm-probe-contender");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, task);
++
++	/* Required by kthread_stop_put(), in case the contender exits early */
++	get_task_struct(task);
++	wake_up_process(task);
++
++	/* Make sure the contender context is the older one */
++	wait_for_completion(&contender->locked);
++
++	priv->contender = contender;
++	count = drm_probe_helper_test_probe(priv);
++
++	/*
++	 * The contender must be gone before releasing its resources, which
++	 * also ensures it doesn't run module code past this point.
++	 */
++	ret = kthread_stop_put(task);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	KUNIT_EXPECT_GT(test, count, 0);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 2);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++	KUNIT_EXPECT_TRUE(test, priv->drm->mode_config.delayed_event);
++}
++
++/*
++ * Test that probing a forced connector still calls .force() when no
++ * .force_ctx() is provided.
++ */
++static void drm_test_probe_helper_force(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
++
++	drm_connector_helper_add(&priv->connector,
++				 &drm_probe_helper_force_helper_funcs);
++
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_GT(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 0);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++}
++
++static struct kunit_case drm_test_probe_helper_force_tests[] = {
++	KUNIT_CASE(drm_test_probe_helper_force_ctx),
++	KUNIT_CASE(drm_test_probe_helper_force_ctx_off),
++	KUNIT_CASE(drm_test_probe_helper_force_ctx_error),
++	KUNIT_CASE(drm_test_probe_helper_force_ctx_deadlock),
++	KUNIT_CASE(drm_test_probe_helper_force),
++	{ }
++};
++
++static struct kunit_suite drm_test_probe_helper_force_suite = {
++	.name = "drm_probe_helper_force",
++	.init = drm_probe_helper_force_test_init,
++	.test_cases = drm_test_probe_helper_force_tests,
++};
++
++kunit_test_suite(drm_test_probe_helper_force_suite);
++
+ MODULE_AUTHOR("Maxime Ripard <maxime@cerno.tech>");
+ MODULE_DESCRIPTION("Kunit test for drm_probe_helper functions");
+ MODULE_LICENSE("GPL");
 
 -- 
 2.56.0
