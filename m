@@ -1,80 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797532466;
-	b=pxwguJhEiqLEoKCnx/EDTD5Wv7hSYCJuxvTlxEOStTxUbCyeJudAH/UtBKD84YLW2BBS
-	 2kor/Az2W21W1lvun7SUsCkrK3KHJFwjWoyyRFDlaVeGx4DSWQKoPL7eozA3DqnHiexoo
-	 /KmM/rULBaYI5r3fLrMz2rmO3FLvzHOaPsN/0hIk6PsI6sGtFgTfUPsp2kZZ1XdzJisiX
-	 cE5UHxL/l2e3wwFC0TQPQb3YZiV2DENU6a7m5eYZolEAoEU37okSCJc18SpItnI9wb4QZ
-	 JZT4MoGDzP4YT9YLG+8/EOjCLgkhWM0xW1h4x3vD7jdlFx9TuVGFrYZjjKw0Bo9GA6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532466;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=SMqrRTi49xuehU1LYash9F/9L8szNxuH653rPNWV9KY=;
-	b=cwwNXup30fR4T3b866qhgNdsuB/2bNM8o39JZ+0eEwCYtkg17POhWr7C+PbnBK+Y0//N
-	 f/mIoqyqPYMHZJ0oTHQ+6xYlGqySRMC5/Sg/t3L1Pg6RJN4Hwq6DLx6IaezgURpfMspj4
-	 1njYcOmh0CRq47Xe72daNVckPpwd45TtnsTUthGPmlzcP+/2hNgfvGMG5kRRGhlK5GLGm
-	 EkdVAyDY/EljAT5facrd1bapXPmywBjpb9gH3SMVZ/HwtIrKWOXXYhKCNTFN28+6Wmw9o
-	 F+XDBIL2MFtwG5PiN2xAk3ie84wHwAnER1CeRt5n9RrRKM9j6Tc50JKbOawDad57IbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PIZz/Zg8";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9587606A31D;
-	Thu, 17 Dec 2026 18:34:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIZz/Zg8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797532466;
-	b=LfWH+6/GwO69/KEtH4gZXTa1OxbGDWEV4mm4tTJImYThPX9+6KANXgcV9cEmPZ2wi1mp
-	 +uL4TRHNtD4AAGY3PbckVWecwnF9Xm2ZsnDdzB1uq+pCpLp6KP3SA4U0/b/C4lkC+CZQ/
-	 d9l9s4JwG4SK3GBWxaDw66BId2KDy4ryC6jU6VA6oocWxfY0vBN/r5OXN2U0kHtbd5q9b
-	 Tf5tn4oyuDQxfuPrMq+OBYmr7uALKkJHRsjZ3OSwqapQse0A/BqZzK08ciP/7epQOiLL+
-	 safFuQp0LZRtL3s3OPzfbE+f1yf+0xwxL2Lh7YzR7BsaG8mnE8aSfnVU0xNjcgpXJhQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797532466;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=SMqrRTi49xuehU1LYash9F/9L8szNxuH653rPNWV9KY=;
-	b=o+d01u7Ahj9UlJAurfei9UQ17CLcsj7wD49C/zHovP4H1/QZOCL3YtzalqwFxfw/623q
-	 Ue7vo8zW3MnzKfKdnHqNOYcpAbvkmE8K9PXzm8G5GyLXdQLHWIfrgaHp5JeI9dVfyrTYh
-	 0W+nGy38PrmA8vc67GNSddWTmy5yAdX1qKyu2OQwo6l15+fNhOomFQKB6+0hVUc59lof1
-	 lvrLrESjyXL4ZCvrKtxXmS9iJDayM8ofr5xe3EsOS+S8g7ysfVoCuCx2n2GDAhfaAx7tK
-	 VnHjZcd1c3I34I2prgdMzfW9pGNyVw49a8IQexXT+X5kDVSieSZvlC3eVbr5pUC60Ug==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.98
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797532498;
+	b=mGl/vwNjKOhSkP1x2TkVpR6MR0JkCcwg1HZCh2TEYT7in0XabexVy+A3/ovyQrt5F4su
+	 pxxo9nAThIK6Br7AFs9OkUy+DEa/7QdpzrJ8QuAbg6680bBV2easfSLRRTuiFJNhlib4w
+	 iDgDjHT3N78hD85sTNcgyCx8QhLI7cQ/fNLZ4NGAU2h1sEAsZnRvu2rQwn7l7MS2iBohV
+	 P0ddpeYGgyOEZlv1IbzzOE+k2M1/cRJfyEZWaxwl5qJdYCXoF3TBFyvmnRu+157jm/QZ9
+	 Ht0uCkJuIt6lTb5YDNwAvkYjXLkSYQ7EyMsNzCyBwBtTn98s9oP66Kqm3rrbYodpkoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532498;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:Organization:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-PPP-Message-ID:X-NC-CID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id;
+	bh=sFPkqxpXgZfHIzz/o/EOjoyvIS1kB1Rs8L+IkW/lVZk=;
+	b=T+35tibLxprhotYYygd2JAoZX9IxE6EqKwBO7IxFdQid7vO3IL1bBlEXgnAAyrlicQQL
+	 g143VYw4GeShGn5VtGWI3TJTjUZ2ejoQ4CxYmvFzomB4/Dlh2YzUSRji+UEmVQP4KYhKr
+	 Nrz9sWgYJYE8tT07cLe0+61WBObmYAEWTu8IFeziDa9goHq9kQ9TXIAxiOBnUdfQP27WE
+	 3y+v19DzFpLaoxOI48Hf413abItiDNAfYipFKPHX8EanTgUgdpI69YrXBu57V+rG4JjC8
+	 KcbCCyniUCXECFIL/xXhXyYXS2XabmJ3cp2CrGTg5pIVSB27hxwH3vHpRhg1GqQD3Aw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=colorcube.de;
+	spf=pass smtp.mailfrom=colorcube.de;
+	dkim=pass header.d=colorcube.de header.i=@colorcube.de header.a=rsa-sha256 header.s=key2 header.b=jjCBkqdR;
+	arc=none smtp.remote-ip=188.68.63.98
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A97131F000D9;
-	Thu, 17 Dec 2026 18:34:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797532466;
-	bh=SMqrRTi49xuehU1LYash9F/9L8szNxuH653rPNWV9KY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=PIZz/Zg8DIN3FNoaZToflRsfckao3/XNN6xn4lfL/qt1IC8iZCeE8Ogi6HKz/iLgn
-	 AOkR5iVaMmqiSxU/xlDsJuy4LSOVI9DxqEithQ0Tx92XNI9+lwYHeC6uNUmFLHQxKM
-	 fm/9Z5eBbfwKqI4+TXTVWx2Euq8DrlrwRX9FnJ6FyV0mLkqX2obssqN+fdc5WFflsp
-	 QfQGP1ogNelbjKlQ6Z69vS2rWZ37kYbAxVtcJAtHgIdtqZXVRFgRznjmFs3vmD7Egs
-	 xkUa93nywExAhCKwfT1IZMkMS2goizAMhTQ+jmapSLR+xQQd9wetajQLsVsRZ1SBd0
-	 k/0GNCdTxYvgw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 08371411F4;
-	Thu, 17 Dec 2026 18:34:25 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Subject: [PATCH wpan v3 0/2] mac802154: Keep starting and stopping the
- device balanced
-Date: Thu, 17 Dec 2026 18:34:22 +0000
-Message-Id: <20261217-wpan-v3-0-dd4004475a78@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FE0606A31D;
+	Thu, 17 Dec 2026 18:34:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14FE0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=colorcube.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=colorcube.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=colorcube.de header.i=@colorcube.de header.a=rsa-sha256 header.s=key2 header.b=jjCBkqdR
+Received: from mors-relay-2501.netcup.net (localhost [127.0.0.1])
+	by mors-relay-2501.netcup.net (Postfix) with ESMTPS id 4jqzvg6VWSz6QWP;
+	Thu, 17 Dec 2026 19:34:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=colorcube.de; s=key2;
+	t=1797532447; bh=Ceb4IHfXop51m4b9dcShriTH9hadomjssar+Ry6JS68=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=jjCBkqdRAAhQgdLF0nQk4aYxzOmTEu13PlHJlz1t2VycM/CHWtOX4d9SCnu54nfBP
+	 OzUY5tX4GkLapxLClCrp1BD3KAXSN/ExYMY0w4QNq0BjxIP8kUNWSnss4GA1RTSjLc
+	 lDiU/oubgkDKQ9ws9RIt6pQpccN2933CasnllbRyhIo7pTKTThvG+r9TLS54MNTAEQ
+	 ZcOge3++Nvhv8wB6S4v2XsQCHwUbCn+jpGJROr5qve1qzLnljrzX7LqORosIm4iPOY
+	 RvCeq265Q4duZaC2QTIWG5pqiMy+r3xTZOBFmPOyfA4dRrr6Z+NMJQ8d0VJ+nt2RN9
+	 f9nA632LZRI8A==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-2501.netcup.net (Postfix) with ESMTPS id 4jqzvf6qRwz4yRc;
+	Thu, 17 Dec 2026 19:34:06 +0100 (CET)
+Received: from mxe8c3.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jqzvX5KdMz8sZd;
+	Thu, 17 Dec 2026 19:34:00 +0100 (CET)
+Received: from eiron.localnet (unknown [IPv6:2001:9e8:6c69:3200:93d8:b8d9:876b:2da0])
+	by mxe8c3.netcup.net (Postfix) with ESMTPSA id 010091C4CAF;
+	Thu, 17 Dec 2026 19:33:55 +0100 (CET)
+Authentication-Results: mxe8c3;
+        spf=pass (sender IP is 2001:9e8:6c69:3200:93d8:b8d9:876b:2da0) smtp.mailfrom=rf@colorcube.de smtp.helo=eiron.localnet
+Received-SPF: pass (mxe8c3: connection is authenticated)
+From: =?UTF-8?B?UmVuw6k=?= Fritz <rf@colorcube.de>
+To: Ilpo =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+ Hans de Goede <hansg@kernel.org>, Fuwei Xie <12313607@mail.sustech.edu.cn>
+Cc: Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Eren =?UTF-8?B?w5Z6ZW4=?= <erenozen@protonmail.com>,
+ Zheng Shuyang <yhshzh0@gmail.com>,
+ Christoph =?UTF-8?B?TcO8bGxuZXI=?= <christophm30@gmail.com>,
+ Denis Yakovlev <mfthesun@vivaldi.net>, Cian Ruane <cian.ruane1@gmail.com>
+Subject: 
+ Re: [PATCH v6 0/6] platform/x86: huawei-wmi: Expose native firmware power
+ profiles
+Date: Thu, 17 Dec 2026 19:33:55 +0100
+Message-ID: <G01kECeiQLChnOp7LBAwtQ@colorcube.de>
+Organization: Colorcube
+In-Reply-To: 
+ <39A69CF5840A09EE+20261217082746.230332-1-12313607@mail.sustech.edu.cn>
+References: 
+ <39A69CF5840A09EE+20261217082746.230332-1-12313607@mail.sustech.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,74 +90,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAC8rJGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nz3fKCxDxdS+OkFAND01RzY3MDJaDSgqLUtMwKsDHRSiAVSrEQ0eL
- SpKzU5BKQCUq1tQAANJo/bgAAAA==
-X-Change-ID: 20261217-wpan-93bd015e7370
-To: miquel.raynal@bootlin.com, alex.aring@gmail.com
-Cc: davem@davemloft.net, linux-wpan@vger.kernel.org, 
- michael.hennerich@analog.com, linux-kernel@vger.kernel.org, 
- pabeni@redhat.com, horms@kernel.org, kuba@kernel.org, edumazet@kernel.org, 
- netdev@vger.kernel.org, andrew+netdev@lunn.ch
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797532463; l=2060;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=Ncy9JLx1wLMXzrXGqXV8apXIT7w8vYxhO39lfbltc4k=;
- b=C+HQtn9rSouhbX1LR6nD8mMx1t1b/SD+dbstGgkWlkHHM1ZoLi744NQVi4jmFzqoDmj8jnyVl
- tAFj2So0FQHAbp0OBsTb740zjDjgv2W6OKgp69fUrpf6AGcXl9LdapX
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+X-PPP-Message-ID: <179753243632.15280.12349535495092178462@mxe8c3.netcup.net>
+X-NC-CID: sE2Qn8kduVQdIOpBC6ZZH1tVuCpNa0BQ4laqkVPGkQ==
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 010091C4CAF
 
-Several drivers enable their interrupt in start() and disable it in
-stop(). mac802154 does not always call the two in pairs, and then the
-interrupt stays disabled or is enabled twice:
+Hi Fuwei,
 
- - a scan that runs to its end stops the device twice (patch 1);
- - a failed start() is not undone when the interface is opened
-   (patch 2).
+I retested v6 on the same FMB-P (global unit, Core Ultra 9 285H,
+BIOS 1.13), Fedora 45, kernel 7.3.8. huawei-wmi.c from
+pdx86/review-ilpo-next at bc1e05a16227 with v6 1-6 applied, built out
+of tree with W=3D1 (no warnings). No extra keymap this time.
 
-Tested in QEMU with mac802154_hwsim. For the test I changed hwsim to
-count enables and disables as a driver with an interrupt would, and to
-fail start() on request. Without the series, the count is wrong after
-a full scan and after a failed open. With the series, it is right in
-both cases, and lockdep and KASAN report nothing. The changes to
-at86rf230, adf7242 and mcr20a are only compile tested, because I don't
-have the hardware.
+=2D platform_profile_choices is "balanced performance" (handler
+  huawei-wmi)
+=2D direct writes of balanced and performance, also repeated ones,
+  return 0 and switch the EC (\GTUB 0x00/0x01, PL1 65/75 W)
+=2D with tuned-ppd and honor-fmbp-perf 0.1.4, the KDE power applet,
+  tuned-ppd, Fn+P and \GTUB stay in sync, with one desktop notification
+  per change
+=2D s2idle on AC in performance: still performance after resume
+  (\GTUB 0x01)
+=2D on battery (89%): writing performance returns 0, the EC stays in
+  Smart Mode and platform_profile reads balanced, as Zheng saw. Fn+P
+  is refused and nothing changes
+=2D debugfs: call returns the flat list, e.g. GTUB
+  {0x00,0x00,0x00,0x00,0x00,0x01,...} and GBCM
+  {0x00,0x00,0x00,0x00,0x00,0x02,0x00,0x46,0x5a,...}. honor-fmbp-perf
+  0.1.4 and the install script of our FMB-P fix collection read it
+  without errors
+=2D charge_control_thresholds and the BAT0 thresholds read 70 90,
+  fn_lock_state reads 1
+=2D no unknown keys, no warnings in dmesg
 
-Aborting a scan while the scan worker restarts the device can still
-leave the count wrong. v2 tried to fix that by holding the RTNL in the
-worker, but that is not the right approach, so it is dropped here.
+Tested-by: Ren=C3=A9 Fritz <rf@colorcube.de>
 
-Changes in v3:
-- Drop patch 3 (Miquel).
-- Add Miquel's Reviewed-by to patches 1 and 2.
-- Rebase on next-20261211.
-- Link to v2: https://lore.kernel.org/linux-wpan/20261214-wpan-v2-0-c4688fefa57a@gmail.com/
-
-Changes in v2:
-- Fix the repeated stop() in the core instead of adding a check to each
-  driver.
-- Keep the cleanup after a failed start() in the drivers, do the same
-  for at86rf230, and tell the core that the device is not started.
-- Add patch 3 for the race between the scan worker and an abort.
-- Link to v1: https://lore.kernel.org/linux-wpan/20261212-ieee802154-start-v1-0-ef74692a0b69@gmail.com/
-
----
-Suyuan Wang (2):
-      mac802154: Do not stop a device that is already stopped
-      mac802154: Fix the cleanup after a failed start
-
- drivers/net/ieee802154/adf7242.c   | 10 +++++++++-
- drivers/net/ieee802154/at86rf230.c |  7 ++++++-
- drivers/net/ieee802154/mcr20a.c    |  8 ++++++--
- include/net/mac802154.h            |  2 ++
- net/mac802154/driver-ops.h         |  8 ++++++++
- 5 files changed, 31 insertions(+), 4 deletions(-)
+Thanks,
+Ren=C3=A9
 
 
