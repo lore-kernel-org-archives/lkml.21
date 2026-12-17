@@ -1,63 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797481768;
-	b=mNBC7Q5TmY5PFCh9cRR7AKtGYmvP/pgTyIai3s7TOKE4DapjEPYmPFwtsYVbLyXw8rNz
-	 qnmmLen0OqMUVYUw1nodD+uH/DBlmzSb5kVmEL9thiftpHPKILXv6IJXnAgIwWgYZ6QMu
-	 S0Tvif5FLwYtOx0zAEzkd5j8eTOXmGQjhOCSOngbGQpmywlotwrHh+gE5qVlzO+QVez4o
-	 Y5pX0ZqzDpfJEh5r9g9krXpZTx4ytJF6YOOtwI8vv2p7g3SvDfcchQmMDi85VSKcMI7YY
-	 EQEwY0BZVryxjD+2f4EdyXznOQcuq11p+yct4P9FPKBCGn9id4KDIVUtrY3N9IcLkmg==
+	t=1797481778;
+	b=I3jBUwhpIBFksE5D71QuIllFF+1XBuqD1qOQl0yV+uIouSIbo4kg7vJ63dk9K7u/uMcq
+	 72WCQkoFCCt/qPMBxxmKc4tVHVCiAdJAkA4stbXvdYD5zkImUs6gXwFEuasxBQFSI+DJc
+	 Fw5fGXB/tNxIK4m1SfOKv8+zpPz3vo0J0ekxCaxa2kup1QiXCgs0UfZAPIQdVFAxmGIQO
+	 goLRidbT/F4lG22ncJGuCW2BsNJkj+7BOk3FxoWL9h2c2Bn2HhsBi7yO3TYkJ/jNrjcrt
+	 6lhjjj7OGnttRKQ+P/Cul6Ejs5rQ5AjRKxibssDotFfY6kjrUwxeTM+QOcq0BnmRmsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797481768;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZL7bax4bUckBskAyCiNSd5nbVAlE7q0I8dAyhXIpJbA=;
-	b=kh4rLfTtGOEsyKlWxutiMPlvAzcZKUjp4LGNDXKMfSD14x1AMGxRQbMg/XudLxQJWQMT
-	 PA3TTzVgcfrWgqC1HQK1f1hHX0Tr59RbGph977FHNVbpMsyFh8aC/EA5CDJkQIMYKFjxD
-	 TH6Zm3YPhi7Nwydqc9ceui3vvI9qwzwAGOvC9T63Yi6OFG87T8KqTMlZi2NQwomWCSEXx
-	 cxfYEzKjTul7J9on85fpmR0OSgPyRaKJKDKRtupckFzUQfG7mmT/hzeYqXkmM7TlQyphR
-	 ohKF203VFCTr4NBKGhUEoEWAmciyybZ2jem4NaXkM3fdBicLQEN+vhoS5WEt8N4PKcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797481778;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=228Vi4Rx61uNvidE6ZiLcnDscfR9YITL5IgJc3B2AYc=;
+	b=wKoKhxTtBbxcQzZ6pd0cVmMuk9SvquXSlZxx6h0N8GVLZ4AD9uNuJ31Ifpxp1l1yGkAa
+	 /0a82DSt+Vzdxz8RcgbPgz8JYTs1SZqz2JTlbXAuR8fjTfujoMBEoPMWDwy2AhDJzRBwp
+	 sdrmFxPCautb9+UB80Mqb8H/LR+WOgD1pvwdwzTASVuuQNxESlH+DvkoGMzIaqVhCljGk
+	 ioXe7KjFXJOkADIZGClxY2XPK4bD7uYwTJ23NdfEGt01Tmr+qESc+HRTzVy2i8yc3qCIF
+	 RcbiwSHzEC9xPbrtVJzCzLES7qfRb55PVgnEOBALi2dg4E3v/PLMZEc8mWIpZTdYIuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QKA+Xvi2;
-	arc=none smtp.remote-ip=91.218.175.51
-Received: from mta0.migadu.com (out-51.mta0.migadu.com [91.218.175.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D27Oy6qG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 898EC606A321
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:29:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 898EC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC7D606A31D;
+	Thu, 17 Dec 2026 04:29:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QKA+Xvi2
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=srLFlQAIz9LqrxsYAwaAw1U6yXNIjyK1ngAiUf0d4UM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797481765; v=1; x=1798086565;
- b=QKA+Xvi2a983FLocT0SgAAmKto8V0AFWaS1m/u50LjtiKCX4v8eKoWGfZSMnYywFSr19Tiv7
- Rrs0wiFN7O9Uk9XyT1UvRSsLV5f2Sz6e4BKKax/pKcLh8JGYMcQvv7rzA7UP9n/GYtxOHJXoaDQ
- ufQsS0IbeStxzSpxAt++ECeo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9aa643b78ecba85d;
-	Thu, 17 Dec 2026 04:29:25 +0000
-X-Mizu-Trace-ID: 9aa643b78ecba85d
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 17 Dec 2026 04:29:10 +0000
-From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: [PATCH v4 1/2] dt-bindings: iio: chemical: Add aosong acd10
-Message-ID: <7a740caba51bce5a6015d679829b993fe5ed047c.1797475662.git.akhilesh.patil@linux.dev>
-References: <cover.1797475662.git.akhilesh.patil@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D27Oy6qG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 023781F00936;
+	Thu, 17 Dec 2026 04:29:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797481778;
+	bh=228Vi4Rx61uNvidE6ZiLcnDscfR9YITL5IgJc3B2AYc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=D27Oy6qGfyVJQLKTnVyY/k7Ya6rCZxybyIQmU6xqTxWFkNoZRCtsErGwbG8fwTUEf
+	 m/hbRNy/lTMDpWMgRTrJVAZg1KlAQY4rUHaoMdMmyhOceVo2DK/JwnmR3lPsTiE5HJ
+	 w9TCTYUVxP/N3lNLTR4jKb2NJTwfShW04dxqkvmdS4CdfvrHfPLpIUl82o/5fw9RS6
+	 23kURMU/QRXdzx+sPQQht4uMD1ewCj2YPrn56GJazYuSU+ITkH8ScBE91AXaLM6F/a
+	 TwgXwH4YpXQLIOXndHyQOsdJFa0EQhqqVnrMeSpuOZrqMvsqFJzEmmqVDAzA12W3nk
+	 jZLqyL0RAd9wA==
+Date: Wed, 16 Dec 2026 20:29:36 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: Re: [PATCH v7 12/29] perf dso: Maintain separate fd and cache per
+ binary type
+Message-ID: <ayNlMATDKiVgLrhC@google.com>
+References: <20261216210357.1287996-1-namhyung@kernel.org>
+ <20261216210357.1287996-13-namhyung@kernel.org>
+ <CAP-5=fVaQ1a51=up6KHbRaghpNFE29r=BPxJ1vDCx+nMptai0A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,81 +66,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <cover.1797475662.git.akhilesh.patil@linux.dev>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fVaQ1a51=up6KHbRaghpNFE29r=BPxJ1vDCx+nMptai0A@mail.gmail.com>
 
-Add bindings for acd10 CO2 sensor. This sensor has UART serial interface
-with 1200 baudrate and can measure CO2 concentrations in the range of 400
-to 5000 ppm.
+On Wed, Dec 16, 2026 at 07:11:25PM -0800, Ian Rogers wrote:
+> On Wed, Dec 16, 2026 at 1:04 PM Namhyung Kim <namhyung@kernel.org> wrote:
+> >
+> > Move the per-file state (fd, cache rb-tree, and file_size) from struct
+> > dso_data into a list of struct dso_data_entry keyed by enum
+> > dso_binary_type, protected by dso_data->lock (rw_semaphore).  This
+> > allows a single DSO to maintain separate file descriptors and data
+> > caches for different binary types (e.g., runtime binary vs
+> > debuginfo/symtab) without 64-bit atomics or dso__lock(dso) contention.
+> >
+> > When closing a DSO due to hitting the open file descriptor limit or on
+> > dso__data_close(), close all open entries on that DSO and update
+> > dso__data_open_cnt accordingly.  Run check_data_close() before
+> > recording the newly opened fd and adding it to dso__data_open so
+> > eviction cannot close the new descriptor itself.
+> >
+> > Also return -ENOMEM from dso__data_set_file_size() when entry
+> > allocation fails and propagate it in machine__process_ksymbol_register().
+> >
+> > Tested-by: Alireza Haghdoost <haghdoost@uber.com>
+> > Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+> > ---
+> >  tools/perf/util/dso.c     | 386 +++++++++++++++++++++++++++-----------
+> >  tools/perf/util/dso.h     |   6 +-
+> >  tools/perf/util/machine.c |   6 +-
+> >  3 files changed, 279 insertions(+), 119 deletions(-)
+> >
+> > diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> > index 749eebfb09943d69..368ac76a568587be 100644
+> > --- a/tools/perf/util/dso.c
+> > +++ b/tools/perf/util/dso.c
+> > @@ -523,6 +523,14 @@ void dso__set_module_info(struct dso *dso, struct kmod_path *m,
+> >         dso__set_short_name(dso, strdup(m->name), true);
+> >  }
+> >
+> > +struct dso_data_entry {
+> > +       struct list_head        node;
+> > +       struct rb_root          cache;
+> > +       enum dso_binary_type    type;
+> > +       int                     fd;
+> > +       u64                     file_size;
+> > +};
+> 
+> nit: 'data' and 'entry' are somewhat generic terms, I think some
+> kernel-doc would be useful. The commit message describes what's
+> happening but I'm imagining looking at the code without that context.
+> For example, `type` could describe the file type for the entry, such
+> as the executable, debug information, etc. The file_size could say a
+> bit about the file it is the size for. IIRC the cache is for
+> maintaining a limit on the number of FDs and node will be for the list
+> of entries for a dso.
 
-Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
----
- .../bindings/iio/chemical/aosong,acd10.yaml   | 37 +++++++++++++++++++
- MAINTAINERS                                   |  5 +++
- 2 files changed, 42 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+Sure, as dso data was switched to a list, we need to have an 'entry' for
+each 'type'.  Note that, as I said before, the type represents a file
+location, it can be shared for binary and symbol table if the file
+contains both.
 
-diff --git a/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-new file mode 100644
-index 000000000000..ae80ef1ee3c8
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-@@ -0,0 +1,37 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/chemical/aosong,acd10.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: aosong acd10 carbon dioxide sensor
-+
-+maintainers:
-+  - Akhilesh Patil <akhilesh.patil@linux.dev>
-+
-+description:
-+  aosong acd10 is NDIR CO2 sensor with measurement range of 400 to 5000 ppm.
-+  It provides serial interface over UART communication with fixed baud rate
-+  of 1200.
-+
-+properties:
-+  compatible:
-+    const: aosong,acd10
-+
-+  vcc-supply: true
-+
-+required:
-+  - compatible
-+  - vcc-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    serial {
-+        co2-sensor {
-+            compatible = "aosong,acd10";
-+            vcc-supply = <&vcc_5v0>;
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index e8f06145fb54..3c8018002a72 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -3743,6 +3743,11 @@ S:	Supported
- W:	http://www.akm.com/
- F:	drivers/iio/magnetometer/ak8974.c
- 
-+AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
-+M:	Akhilesh Patil <akhilesh.patil@linux.dev>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-+
- AOSONG AGS02MA TVOC SENSOR DRIVER
- M:	Anshul Dalal <anshulusr@gmail.com>
- L:	linux-iio@vger.kernel.org
--- 
-2.47.3
+The 'cache' is a RB-tree containing the file contents for a given
+offset.  And 'fd' and 'file_size' is to access the file.  When it hits
+the file open limit, it'd close the 'fd' of entries in the first DSO in
+the list.
+
+Thanks,
+Namhyung
 
