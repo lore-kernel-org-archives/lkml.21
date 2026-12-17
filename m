@@ -1,64 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508105;
-	b=tJzYjDi2ZNRstlgTcW6A/J2hgzbLNYbYN1w2vzW/SKnzRVUo/DEydtQtDW41twzGbj2p
-	 5MNUoIgl3pgGe/m+IE0DYdUqH3yKK85pXteMs6Twv4sPDr9TN5Z1xRLv1ZOpw82L+KTr2
-	 gkMXEeT19n/cNGbhKjpo1LhuXGs1xig1wMJ0buWU33r6rHrYpiddHFLeigKz0hJzpEjIH
-	 Jvf2gxv2CQl+NwDsCF+TAm8KTt8VNN0bKU4UAkdYrCzEGfbxHninu/2lD7yJNWzKnhUKB
-	 riT9AcyATuyLQDq+V+9K5Wm+xFvgmzjmowfuoK+ZbG6P42102egPk0Emu3Wiqz74T2g==
+	t=1797508106;
+	b=hGOdM+FWcLBX0HJPA3vCZT73D8GLw6W8gbJH0be2eAYanFC0GRe0aqpFtyuCLTzA7eHy
+	 LwPBQ2/5ePOoH/tYKqx7ZkUg/ZOnYUzFARAxhA4QAuqrckSXQIsIUyklCHc0UrBKGhJkW
+	 GOsa3c6kZcvzBrucTg51Hk1P4FR7Gp0Bd7yw2wHP4O/9u110XWpd9Z9xXswdKP67j+PyE
+	 tYP0w4v2UGt8w+oAblcRXfcClO3bmcKYvlrUYGUx3eTUhL+k8sq5hn7muNd9Qog9d00eX
+	 gOqwHebVQcjhH20BuwQRqh1dUtbI78ek0qgPkoXlcSsFQcmnsZiL0MMEX0qQcSxPA1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508105;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lPbSCNEwTfZ43yCNmblsGC3VQssZ/8JbjaRjL2c2xA8=;
-	b=Wh6MDwTff7/e4dGbbMFj3J7Ou04TuEQ0FX4VVgzCyHZIUxG4PCsuJDKclJqSuxIIUTBv
-	 OtlX7RM3dS3TkCiOP4Vmr1LtMkb+RPuCH5wCmASAyW2e5AuwVFk8vQ6hwrFuWJzc4Hllo
-	 CMsQ+FP5dv4jHyb9KBMtNjg26CGhoRP7ovb1aBToDh1TptyIXFNu4M63xf8NaSP/k1S5P
-	 N5s/ndMyFce/flzfjBDYw5Z+O2cdim9JF501qFSdnltE5p8mdD/QHk98Kq6B4u1Qq8KYe
-	 G9ueg6MzKX1f5j0f3MRacmTKNYddZGX2Wx51M21UA0b9A5YkvkHFB0jgvWd562ihzDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508106;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
+	bh=fEzyui1QgG3kHH8RD/Uh1PJUiSu9jwti4G91anRFq5c=;
+	b=0HkW1rRX+yxqHcw1xsPSdvUJDPCFxtWv9vHUpctkzfBaS2QT0tjXnI04QVu9Mn8BYqIn
+	 jOVL3qXQFiltvf1s+l55iURXyOkScWFNrspqZvmxacyGUz6IS5VTNkFAFYoKeBsuwfp8j
+	 wVr9baQ2JA5Gh6eGZQO1gOhGrbK7+XtvY4peZNke6EFRFjQwFZ3NH0okXmsvRbwJ0Dp8f
+	 bzJgzJouAzS/lfLcYcrn8oR21MwxmNJ6XWH08KkKhJTOzuu5tY/Hf1wdLT2ky72hS6j7i
+	 ZZw4PKVu1OrZLkoH6eU1LE1Oy2owYcf54LoJtIvPYRl4Ed+VXGF8erbYJfWkkuVE5Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tYErYICZ;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b="oITEhj/s";
+	arc=none smtp.remote-ip=185.132.180.163
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C8D1606A31D;
-	Thu, 17 Dec 2026 11:48:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C8D1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EADB606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EADB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tYErYICZ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797508096; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=lPbSCNEwTfZ43yCNmblsGC3VQssZ/8JbjaRjL2c2xA8=;
-	b=tYErYICZOQybJ4uU1mfIm4gOHmU6JwIOMrelqSoXjx/9A2rWdstdrf3VkFRO9DdfteQFbSKvX/0z0o8xuOz2DETRCSmnhCnVBW+ETQe2FZ8AXrIhNy/0M66zz8baMiPV9VdexSWEN2fNNtoks3pp4Y5r4hLoq1i/hDgXsMTrRyA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XHbYoBq_1797508080;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHbYoBq_1797508080 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 19:48:15 +0800
-From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-To: yi.l.liu@intel.com
-Cc: baolu.lu@linux.intel.com,
-	dwmw2@infradead.org,
-	guanghuifeng@linux.alibaba.com,
-	iommu@lists.linux.dev,
-	joro@8bytes.org,
-	linux-kernel@vger.kernel.org,
-	robin.murphy@arm.com,
-	stable@vger.kernel.org,
-	will@kernel.org
-Subject: [PATCH v2] iommu/vt-d: Drop the PD flag in the IQE recovery wait descriptor
-Date: Thu, 17 Dec 2026 19:47:50 +0800
-Message-ID: <20261217114750.356258-1-guanghuifeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <b5cbd142-e0ac-4f2b-9531-e673c96c46cf@intel.com>
-References: <b5cbd142-e0ac-4f2b-9531-e673c96c46cf@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=oITEhj/s
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BH8FKDs1437108;
+	Thu, 17 Dec 2026 11:48:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=f
+	Ezyui1QgG3kHH8RD/Uh1PJUiSu9jwti4G91anRFq5c=; b=oITEhj/sBw3OSqW3i
+	7V+xjk9XujIA/c/3JDPWbSzrUgXlLY3yFl7khUOeFr0cVf9yyQEZjFIhQNU8XdhN
+	5JSglZHbkn06QmIM2tOS60aQ/EuCHRYxmkDBxiL/PzzTgG7heoN1IIZ0oniUh/GM
+	CCEUnRSeKVg5q3MlxmCyov0+XUbzXmQCf+HABHW7x105KE58ZwihPrclijYncJSn
+	7tq63GWVGOLdDY1Pdq3r057QtzTVJNNI0wtAG/je2Szswe1rvgtyarQufI9q6bbk
+	n937fRkxFMsPpzlPmcvzp/ssBplf9+tBIBGQeyUelTkBJLqUo8wJuYDssAU28YmC
+	Ro5qA==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80ckpw-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Thu, 17 Dec 2026 11:48:09 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 11:48:08 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Date: Thu, 17 Dec 2026 13:47:52 +0200
+Subject: [PATCH v2 3/7] drm/imagination: Make reset framework header
+ arch-independent
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,50 +70,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261217-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v2-3-41c2905cd75c@imgtec.com>
+References: <20261217-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v2-0-41c2905cd75c@imgtec.com>
+In-Reply-To: <20261217-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v2-0-41c2905cd75c@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>,
+        Alexandru Dadu <alexandru.dadu@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797508085; l=2641;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=ED0FaOq1eayfJg/CFhd8imNyS0njrln984jqJUgxtY4=;
+ b=gmKkC4AoOedmL2YH56EQeuf1ZP5i5L3U3SqYC/E6IPJauEGLQ6BNY+H+FmGXoISYRCYoKNXyL
+ W/GTWMQmGVnCVrRENr6G/sEC+hv2itMNY/C/j2SKk0OYijL5REYfMtM
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b23cbf9 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=r_1tXGB3AAAA:8 a=TZheWmTMPUmU5gFYX_UA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-GUID: FvKHiuVXK0ks8fctaphEYnQO87kKNuG-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0NiBTYWx0ZWRfX4hyHtibvzjER
+ 6ym61JYIKJd0EIeK2eXDNL7d63ZqRElChp5ZQRs3Nc0JbuPecWjzlMdNdTqnYcwlaL6JAcUMfxY
+ FeURejrwxNhfsBqvZ4eAo+zxa4suGZKznRocnDVhHd37y4+5dz0pdLqvHeAKuaaiZGZqJFSYiVo
+ H5hChyQX/ozZ9ENpxZ5LpRibhUfzvGUPKw/yPfbyUoFdme4MIA46gtBiHRPDxLa+FiGFZJsN+gr
+ GMFNY7iRmFCJUUL85vzhl6aXEwso4Dsa1DkEN4OM8hy1t9l8RCcvTAU3vKFeupM9Glb7Q9fqzaa
+ 79IPQfxsW1PIcjLuUXl3FFafk9NyQ0RZzRlj5yib0PChN/MAmUng7IO4dHWWS1H8BUq2MWnYnBa
+ jkkn2LeNIu8wVyVcdnPCfahBNg5xYBStooH7o0AKrjfQYpZ+vQVecbQUYvHreCknnGrlSns5ceP
+ t9OgWC70K9jH+/KmXbw==
+X-Proofpoint-ORIG-GUID: FvKHiuVXK0ks8fctaphEYnQO87kKNuG-
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0NiBTYWx0ZWRfXzZykIRFxlu/g
+ DFG62g7L7rWG+dw5dxiK+xWmiZKDofkFESNOKexV2ckIGkGjUp8bs6a1IVkyJ7Aa/eWcATMVruc
+ gdiLfMlHDV6zxt7PV8IX7VZmcGIbFms=
 
-qi_drain_remaining_descs() unconditionally sets the PD flag in the
-wait descriptor used to recover from an Invalidation Queue Error
-(IQE). When ECAP.PDS=0 the PD field is reserved (VT-d Rev 5.0,
-section 6.5.2.9) and software must program reserved fields as zero
-(section 6.5.2). On implementations that validate reserved fields,
-the recovery wait descriptor triggers a second IQE (IQEI=4); the
-recovery poll then times out after 10 seconds with FSTS.IQE still
-set, leaving the invalidation queue permanently stalled.
+From: Alessio Belle <alessio.belle@imgtec.com>
 
-The goal of recovery is to let hardware skip the failed batch
-properly and roll up the error to the upper level caller of
-qi_submit_sync(). So the recovery wait descriptor does not need any
-flag other than FN and SW. So drop the PD flag.
+This header file contains definitions common to all PowerVR
+architectures starting from Rogue, so rename both the file and its
+contents to reflect this.
 
-Fixes: 754d07b940c4 ("iommu/vt-d: Fix IQE handling to cover all descriptors in submission range")
-Cc: stable@vger.kernel.org
-Reviewed-by: Yi Liu <yi.l.liu@intel.com>
-Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
 ---
-v2: Simplify the commit message and use 'Drop' in the subject per Yi
-Liu's review. Collect Reviewed-by. Message-only change, no code change.
+ drivers/gpu/drm/imagination/pvr_context.c                |  2 +-
+ ...e_fwif_resetframework.h => pvr_fwif_resetframework.h} | 16 +++++++---------
+ 2 files changed, 8 insertions(+), 10 deletions(-)
 
- drivers/iommu/intel/dmar.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+diff --git a/drivers/gpu/drm/imagination/pvr_context.c b/drivers/gpu/drm/imagination/pvr_context.c
+index 4ef1ef4744dd..db3fb0015f91 100644
+--- a/drivers/gpu/drm/imagination/pvr_context.c
++++ b/drivers/gpu/drm/imagination/pvr_context.c
+@@ -6,11 +6,11 @@
+ #include "pvr_device.h"
+ #include "pvr_drv.h"
+ #include "pvr_fwif_common.h"
++#include "pvr_fwif_resetframework.h"
+ #include "pvr_gem.h"
+ #include "pvr_job.h"
+ #include "pvr_power.h"
+ #include "pvr_rogue_fwif.h"
+-#include "pvr_rogue_fwif_resetframework.h"
+ #include "pvr_stream.h"
+ #include "pvr_stream_defs.h"
+ #include "pvr_vm.h"
+diff --git a/drivers/gpu/drm/imagination/pvr_rogue_fwif_resetframework.h b/drivers/gpu/drm/imagination/pvr_fwif_resetframework.h
+similarity index 50%
+rename from drivers/gpu/drm/imagination/pvr_rogue_fwif_resetframework.h
+rename to drivers/gpu/drm/imagination/pvr_fwif_resetframework.h
+index 1db1f4c532bc..f39a0632f2a6 100644
+--- a/drivers/gpu/drm/imagination/pvr_rogue_fwif_resetframework.h
++++ b/drivers/gpu/drm/imagination/pvr_fwif_resetframework.h
+@@ -1,15 +1,13 @@
+ /* SPDX-License-Identifier: GPL-2.0-only OR MIT */
+ /* Copyright (c) 2023 Imagination Technologies Ltd. */
+ 
+-#ifndef PVR_ROGUE_FWIF_RESETFRAMEWORK_H
+-#define PVR_ROGUE_FWIF_RESETFRAMEWORK_H
++#ifndef PVR_FWIF_RESETFRAMEWORK_H
++#define PVR_FWIF_RESETFRAMEWORK_H
+ 
+ #include <linux/bits.h>
+ #include <linux/types.h>
+ 
+-#include "pvr_rogue_fwif_shared.h"
+-
+-struct rogue_fwif_rf_registers {
++struct pvr_fwif_rf_registers {
+ 	union {
+ 		u64 cdmreg_cdm_cb_base;
+ 		u64 cdmreg_cdm_ctrl_stream_base;
+@@ -18,11 +16,11 @@ struct rogue_fwif_rf_registers {
+ 	u64 cdmreg_cdm_cb;
+ };
+ 
+-struct rogue_fwif_rf_cmd {
++struct pvr_fwif_rf_cmd {
+ 	/* THIS MUST BE THE LAST MEMBER OF THE CONTAINING STRUCTURE */
+-	struct rogue_fwif_rf_registers fw_registers __aligned(8);
++	struct pvr_fwif_rf_registers fw_registers __aligned(8);
+ };
+ 
+-#define ROGUE_FWIF_RF_CMD_SIZE sizeof(struct rogue_fwif_rf_cmd)
++#define PVR_FWIF_RF_CMD_SIZE sizeof(struct pvr_fwif_rf_cmd)
+ 
+-#endif /* PVR_ROGUE_FWIF_RESETFRAMEWORK_H */
++#endif /* PVR_FWIF_RESETFRAMEWORK_H */
 
-diff --git a/drivers/iommu/intel/dmar.c b/drivers/iommu/intel/dmar.c
-index 6377ba97a9ea..e42fc02625b2 100644
---- a/drivers/iommu/intel/dmar.c
-+++ b/drivers/iommu/intel/dmar.c
-@@ -1355,8 +1355,8 @@ static int qi_drain_remaining_descs(struct intel_iommu *iommu, int head,
- 
- 	nop_desc.qw0 = QI_IWD_FENCE | QI_IWD_TYPE;
- 
--	wait_desc.qw0 = QI_IWD_STATUS_DATA(QI_DONE) | QI_IWD_PRQ_DRAIN |
--			QI_IWD_STATUS_WRITE | QI_IWD_FENCE | QI_IWD_TYPE;
-+	wait_desc.qw0 = QI_IWD_STATUS_DATA(QI_DONE) | QI_IWD_STATUS_WRITE |
-+			QI_IWD_FENCE | QI_IWD_TYPE;
- 	wait_desc.qw1 = virt_to_phys(&qi->desc_status[wait_index]);
- 
- 	while (head != wait_index) {
-
-base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
 -- 
-2.43.7
+2.43.0
 
