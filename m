@@ -1,101 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523509;
-	b=cqtMh0NsbbAtJrXJXvJHlVtEtb66zPkp/uLZePBa0LTe/8LPBbi1teQO4IYqroVpvqUa
-	 ts6uP42731OMXQEYJwJ+o4kTxQXtGkpt5Fqslx2lvL/yIFVLKFoOdzT6cXZK/r5WC+wgK
-	 tIzD19V2gG0abmfohV3JJG/wqaghWLsB36JViu7q7Pg5AxBKFVHrUoOWeUfcSXe+y23kI
-	 h9L3U3fpR1ZzsJ+snxQLs5VCiLy9T4LpU3UoNA/3eXSPtd8GzHb93He0cRlTN86Kp9ejr
-	 B6JUCDb8YBlpJHreIb5s1ct9m0LCPVEMdIp8Z+5p4YwnYf5m2fYc/CbAuNUU6xMEyTA==
+	t=1797523515;
+	b=qq7+rsPTa0KvOW7/pClsoTLwrefLyQf+E8wLSjb8rF/V9UDniD4yyRw1F/u8dtz9Vyqn
+	 /TVS4wtbd060cPjGCic4RxTAomZkqj6ovpWF4oe7narZlYBeMzTtVBOtWvrtVmDnkE1yT
+	 KUlXDblzaEFitP9/GBWSBYC0o0SEgnBFA37WGfs9eogJS/c54r4dP1GuUVNOwGw9QvHnk
+	 fa2OGeFmh77BEZBdMopyd002nzNboDmd5XZiUvG3EZySjMLcnDZ1HrY4zcRF6+VckzvqZ
+	 57TSoAJRG0j4bDD0t99UHqYoQsMI2Z/NtHet8K7akkrZgnmM91Z+geDO3bn5BLHpw/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523509;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=n2ybMu97HFnN7Ue9LU3u0cnkibFfyB9cOZtNQZKsKF4=;
-	b=s3exDyJWNWKIDU/HtPbIHjkssnnl+rb38CImWJIwYKPHVYqGC7rDAPgknluKpg2eFRUE
-	 zMV6OROtl92wTR06dyRWG4zWUMYretn/W/EuNQZcZxV4H7sgW7TaKkhVynWuc1gwGR9qF
-	 N0xQGLlUYXgjLVxoSPInkw5Okp3TD8YXtBdVAsUEs8pMy1gxt5aZorEBrb3JR1KgPtTZW
-	 /J9FEvWKc5BPCAQLKrwzMDKdvr7pR0YJKgcI1dEw2fMoL7vCDEWl7thvq7JualXbWp6ee
-	 xEQ5DHW6REBNSWDUQqzLrH6HrvNJaFWv4tSfj0O+gAavxIFbGWSvqJ7kQwqZW51HAuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523515;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=qCrpZOSQ4kPirI6/pJrn1/P77CyQd8Ezr3H031SxgJo=;
+	b=pF3EgCX28ym767U4yp6uv7l/u7lWxuN6BFXQR9o4Nm4xozkhCxftpaewMZ13AIn1Conf
+	 6ZSbrvooSTC1VK/hSNGMq2rfjSx5UasqE7V4mgWzbT17g9fQ0cj/hlOSkZlYxMR5pfUuW
+	 qxzAOk4BGG6dNPlQCdPIcba0voYnHl/fuDoDW9n3YUJXJS1mTNgXvfApALRG1lI8kJO0W
+	 0FoZXBQ7JhhszIlMkQEDKElm340P90mXMzMymDSD/OgKJDJZwRFVy9PIjsVYvdYTegttH
+	 qGtlBFMRkOKScqWIc8DWqoiF2qJckvhtLaw87kqxG5LHIumX2gRb13fPt71T8/bQnrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JgjmFTNO;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hFUm58D8;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B2F606B7EA
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9B2F606B7EA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23202606B7E9;
+	Thu, 17 Dec 2026 16:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23202606B7E9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JgjmFTNO
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ebd4ef7f83so114348f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:05:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hFUm58D8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797523507; x=1798128307; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=n2ybMu97HFnN7Ue9LU3u0cnkibFfyB9cOZtNQZKsKF4=;
-        b=JgjmFTNOPwEzEKnNG4duQXqfqGGOSJR+T2cWJgQtJL+wjWXM8UZYjaJmqXJX4v0YkG
-         RoCSTAgkOCu4c5znMeYu7YpK8jRpp5SvpI2eZWfKlyAQnrXUBWgmIg5GZnuDjQqzGZnv
-         vLt+h8rSQll1l8gUM9VHSHulLOwsLZqOc+kjgvse2zEyq/RVlzTefqHMRSgYSm7OqISc
-         iSw6+VkTQw2AYiQzrgI94zylzflcz254MjkBh9E8LRmVAj8dD79zjUAcPW5uhdHrr9ga
-         +nzvGfi1+NfpwcQuaLql0GhWR8tkdr+sttGPamU+2H2XsEqLK/DGHcI1p/bc/IX8DOl+
-         w9+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797523507; x=1798128307;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=n2ybMu97HFnN7Ue9LU3u0cnkibFfyB9cOZtNQZKsKF4=;
-        b=Dq1zQMSfHJC3KSAlafyZKhQsNK8WABZ5JZjbFSf/1O5QxjpA6yLdGhrnNB2389xRiV
-         9xqht8TzRpZb2Ts+xhhJhP2S/QsNDjkhsNQ/vLE3tH5H8GlkfLkwWlkNg0pFoui1sVbb
-         01AZls8dke+cr/Kop95tRx10RLecl8n1uQiiAzdPGCuIgubnzlsL6oFhTGOAKNs+hOJb
-         DH6RrZMNDit/p365CQloqzgC2/bRZzqGx97Ov+9TIjpy00Fz55Clfkhqlj3mE5dQUaKi
-         IRxR3XEl3JKYm0n86qAqHMGvj/+XlHEfFTXcIU4T6nN6OYg7DVMUpHRavx2sGr7RqOsR
-         oYjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEG601vlcFm2vNTubiDTXsUig1CBjlQkDn7ZpT7/M1Yux1MB3PawyuIkGFilC9RJZs30SSy3OXmQaUEc2E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmtdLbt7wB2eNJtR6u1Nyy7S3Tvt7eKlLoa8hZmT2zLTttH72Y
-	qX200PtZ4FZMhlGfL+V7udLc2Q+2umzvS0UT1g7A1DE4zsdlUoaRbZbL
-X-Gm-Gg: AZFdTZeFeAgcXVCXu3C4XjZWaw3tzjO117F7cXiRNkYcKkxk6h3qDeuXRWVgBehrHaC
-	ZUlgSz83JzvGsGJO1wDTN+AvlCmeaXklhOHgXGNuI2Vi2+3+qAJUf5ktxcnluyyG2bXxPpPdzoa
-	npPxbhBYjANSPBu8RV0cEqLZFdgrS0rl3lZLEUMxKbzxXL2huXI/wPnvoEiTKQrXYb8Ix7dU87P
-	KRmkU1TVOucxeSdr1uKU/tS7geD5UYxG/ei2aOcMgmfnxyGZ9SxHzjZYfV7mGIicSKO3eqf/DEK
-	ITcUZElr2aD6WW/4uh6UV+L+HTTLarafmcyZhsgm/HyYGLKgycOjwn51wbyMUkxl6vBB4Co8WQv
-	PR68HSsF2+tknfb4GaxOPnDMFW2/UK3PrH1FAbCM1lgKA6l2sJidqSjskeMOfLlgs6v/yU2czp2
-	NP16CvM6SboL/ddAVtPc/f2anRJ0lYv0Ov1Y5QMdM3Qnqe+0uuMJVSG829qWRc2vdqG8TdlOxQ5
-	LidchV+wFlyQrZij5QUzMuvS+PYUKqDiDfW6wVqV7IaYXr7SEu+JnmRH6ZecmXO26VeUs1qb1jF
-	E6aArrMuV0gZ+8ZWsfcRmDpRSkJduLmj81rtwHY1vca5YmYokwk8/BfGAgxrTh2GQHDk/XpXQPv
-	6heme//+ljQ==
-X-Received: by 2002:a05:6000:2410:b0:4eb:f2c0:1d49 with SMTP id ffacd0b85a97d-4ec1b02ec9bmr4379104f8f.2.1797523506511;
-        Thu, 17 Dec 2026 08:05:06 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:9810:4a82:66e7:5b51])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e6asm14210046f8f.35.2026.12.17.08.05.05
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 08:05:06 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: netdev@vger.kernel.org
-Cc: david@ixit.cz,
-	oe-linux-nfc@lists.linux.dev,
-	kuba@kernel.org,
-	krzk@kernel.org,
-	johan@kernel.org,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-Subject: [PATCH net-next v2 1/2] nfc: nfcmrvl: free skb on nfcmrvl_usb_nci_send() errors
-Date: Thu, 17 Dec 2026 19:04:59 +0300
-Message-ID: <20261217160500.27476-2-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261217160500.27476-1-ahmetbilalyazicioglu@gmail.com>
-References: <20261217160500.27476-1-ahmetbilalyazicioglu@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797523514; x=1829059514;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=qCrpZOSQ4kPirI6/pJrn1/P77CyQd8Ezr3H031SxgJo=;
+  b=hFUm58D8Tsbk3qmOybe/bAZ3H3m+Z8lVcuVI5deh73Tf2+U38d+qC1H3
+   K5RHWOiEWo1tha0kl5JlfaWhx5rXnitqv0OUYTqEJgYH2vhqR3slE1N1G
+   9ZA5AYZAFz3XtqEquiBOi/6hccrtGF/9riFvFgw8zZsJxaGofjKVbjAeU
+   r3xv+oLnEEnI+QYN6g1ADEp0tjz85DGZafBZDnfHTWTH9LLCZFejZhdkU
+   5rub5LAcMRFYqeY8EJQZLKwYWxbBDxS+PhnvkQ+hf8eVvCP1PGWOYyWjH
+   zuMITTpngeOBq2sOmhIM0fHaWGIsncx1Z6HSokwjkcwMCMftICLw7opgl
+   g==;
+X-CSE-ConnectionGUID: llSYHE0fTWKqjYMRyYtTQg==
+X-CSE-MsgGUID: rQ/wD9rHSI+5LHZ+3zZfGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6561059"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6561059"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:05:13 -0800
+X-CSE-ConnectionGUID: z9CFlpFdT6u5R6h1pTIfig==
+X-CSE-MsgGUID: AcqX3wBFR7SwqbKTdbiKIw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17968674"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.243])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:05:10 -0800
+Date: Thu, 17 Dec 2026 18:05:07 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Akhilesh Patil <akhilesh.patil@linux.dev>
+Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
+Message-ID: <ayQIM-vAKuE6MoCT@ashevche-desk.local>
+References: <cover.1796958811.git.akhilesh.patil@linux.dev>
+ <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
+ <axwoSf5fnPYJHDlm@ashevche-desk.local>
+ <20261217034738.GB2022537@u5ce4748bae3b54.ant.amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,87 +87,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217034738.GB2022537@u5ce4748bae3b54.ant.amazon.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The NCI core hands the skb to the driver's send callback and does not
-touch it again, also when the callback fails. nfcmrvl_i2c_nci_send()
-frees the skb on its error paths for this reason.
+On Thu, Dec 17, 2026 at 03:47:38AM +0000, Akhilesh Patil wrote:
+> On Fri, Dec 11, 2026 at 06:43:53PM +0200, Andy Shevchenko wrote:
+> > On Fri, Dec 11, 2026 at 04:13:19AM +0000, Akhilesh Patil wrote:
 
-nfcmrvl_usb_nci_send() returns an error without freeing the skb in
-three places: when there is no bulk TX endpoint, when usb_alloc_urb()
-fails, and when usb_submit_urb() fails. In the last case the URB never
-completes, so nfcmrvl_tx_complete(), which normally frees the skb,
-does not run either. The skb is leaked in all three cases.
+...
 
-Free the skb with kfree_skb() on these paths. The function is only
-called from the NCI TX and command work and from the firmware download
-work, so it runs in process context.
+> > > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > 
+> > You may make this shorter by calling it simply acd10.
+> 
+> OK. Changed drv_state --> acd10 variable naming in this function.
 
-Found by Sashiko while reviewing an earlier nfcmrvl patch. Compile
-tested only, with W=1 and sparse.
+Why only here? Be consistent across the whole code base.
 
-Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
----
- drivers/nfc/nfcmrvl/usb.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
-index c9a6b59606cf..3a1aba39c592 100644
---- a/drivers/nfc/nfcmrvl/usb.c
-+++ b/drivers/nfc/nfcmrvl/usb.c
-@@ -224,12 +224,16 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
- 	unsigned int pipe;
- 	int err;
- 
--	if (!drv_data->bulk_tx_ep)
--		return -ENODEV;
-+	if (!drv_data->bulk_tx_ep) {
-+		err = -ENODEV;
-+		goto err_kfree_skb;
-+	}
- 
- 	urb = usb_alloc_urb(0, GFP_ATOMIC);
--	if (!urb)
--		return -ENOMEM;
-+	if (!urb) {
-+		err = -ENOMEM;
-+		goto err_kfree_skb;
-+	}
- 
- 	pipe = usb_sndbulkpipe(drv_data->udev,
- 				drv_data->bulk_tx_ep->bEndpointAddress);
-@@ -241,7 +245,6 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
- 	if (err) {
- 		usb_anchor_urb(urb, &drv_data->deferred);
- 		schedule_work(&drv_data->waker);
--		err = 0;
- 		goto done;
- 	}
- 
-@@ -254,12 +257,19 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
- 				"urb %p submission failed (%d)\n", urb, -err);
- 		kfree(urb->setup_packet);
- 		usb_unanchor_urb(urb);
--	} else {
--		usb_mark_last_busy(drv_data->udev);
-+		goto err_usb_free_urb;
- 	}
- 
-+	usb_mark_last_busy(drv_data->udev);
-+
- done:
- 	usb_free_urb(urb);
-+	return 0;
-+
-+err_usb_free_urb:
-+	usb_free_urb(urb);
-+err_kfree_skb:
-+	kfree_skb(skb);
- 	return err;
- }
- 
 -- 
-2.56.0
+With Best Regards,
+Andy Shevchenko
+
 
