@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511876;
-	b=RY0dB2NpGkAL1z617diD+nndx3evopjJG+ymHk5II1b3gcFAs8ZOebK2SpZIASj4dgad
-	 5p1r0ygUhwblCbOZbmBUMfJ8zFo8YHmfewpHIFMVjJzhhkjYfHsnCeB9Wh3GvvVVqlWqc
-	 cAzIXjT05nNEkixSWa7NsOe2hBHwwJbkfvIeFqEdQGOUL5kPwWHRlreEkvsWDn1ju6/Tw
-	 j78grpkdLRNHcjn/rRtK4e9DX+uISDt+NeQl9GOMpbvERVAXAzl/qmR1ayPMn0goOz1Cs
-	 IJBhN7rR8ezC9a3Tb/d8vBtM9r+iZl+4WicKLjrrBZQ6SsN3MlW2dJj/P4xxM9/G4Qg==
+	t=1797511887;
+	b=vuF34hGfZPvBarE4e9adqxfTbT4uj6BrocqzhUgZsDdPQkmXDFMqjiJEWI3pg682MRm2
+	 gSZE+V8UFqkxytkdmcbmfp+tLE0Q4SthmQEK/oU31q2gonv+w9qiCnl0SsM/Mtg2KMmYJ
+	 SWM/qK42WUMLGfb+0cWLkfJJP6ie0YLpS2AmkpaunKbOEdTFKFz9D7Vpe+PEgJqvWVb4s
+	 HbSJQ4HZ8tZFC3Z9qzrYit14WYRwr7Imo4Q8LT0+pMcPxNfzQpqbAtnj2uDk0bLWEw7og
+	 A4Z5JSc6+W4ffH+NI3Ezq5P4PJWRyBr+c9zvC6Ut8r+RZJAwhQwOn6EH6ftLaz8uoKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511887;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=836sShdEJycaPsl8KmUebwE3Vxo4pW0NRc5hx05XW+E=;
-	b=QMbLzWEVwY9oVJGM3hCJgJy4GKhP++P/qjKP4fIvs9xEdHCVJnU4qtr38XAekr+FbiMH
-	 D1QrZsMWE1pJlLPOwMzMTT0+qjQdzdu/HyNMCixFJ01XYrq/4QaSkv9OrSeMFwEDU0kjE
-	 EtTO76ZNiq0V9a5QfO7O57tewERaExnWlUfj2iQVeFTXHBBN+1SnUXf6t1b5FSdecego5
-	 2KkYLvm84Uw73NDUebXaEYwIoLkwPcqKyUXDJRQ5zOBUm54PLOeUXyZExFuw7HvKBduAK
-	 2xHVEo8PX7P/AQaVPhmP6AXhnKjdeMJgUBs4gMpBOSooJawZ3rqAH1fH8sBbrnUQANg==
+	bh=UHpRxnUYsFincG87QiA0RI9Q17g2pkyNUKZbOsihbM0=;
+	b=bAMkeBS4SWsmEOnPm2DouAd77FNgT5f9V1JQQhARX/EOsV9NP8ZblRkLXa+1pkLEd/cm
+	 XAl6lLNHVazRPih2/Ba0Q9C7zcQNSRtKqOZyKzSUO6ld86WSH9ZE2Su4eygwoMr/+Ah6Z
+	 QpU4QBm6SCl+5C8doHL5Tx2Ia+TVin7cDo+VfYx+L2K8N8LLrRfrzEssJTSIhD4zugalC
+	 ZDz91o9oEgD8kFeckv5c10WC+rxpkxKNeFc+EAAGhJ4cFuYZfH9z/2AXrgCP2V4B7tZQW
+	 paM/qIttUT+V+6ja4GKW6L7NZGtYT6EIMqpgCZEx2c5lCJEdXIts34NBZp1/diV+nPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UT5+7RB1;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Luaq302Z;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F41F606A69A
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:51:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F41F606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E48606A69C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:51:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E48606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UT5+7RB1
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491971ac844so557440f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:51:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Luaq302Z
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ebe34a780dso429480f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:51:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797511874; x=1798116674; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797511884; x=1798116684; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=836sShdEJycaPsl8KmUebwE3Vxo4pW0NRc5hx05XW+E=;
-        b=UT5+7RB1ch5zO7dPgI6CV6lAvV8Pup+qlQZGqiPwbcXc/h8B/lKGRUyf6HSV1Lpu6a
-         wXfuMUyoQSQZ70/tjS3bLt0w0j/jATN1zXtNGDPHOu2JtGav25mNxXpllMlwhPtVC1L+
-         PrlGqFQSXI0VzQIsCZEZGa8IX8dloRNgYW+rbi20gD918gEWiFSb0DpFI6oU+IAbHyJq
-         sRl5QIzSi5aymfozl4+fyGu+nwLyOWNJ6o6QAqnfxWvOAevqlraOahA5sJO4TuGO4O2g
-         Jfxn1oz7MGGudBQ5h5LEgX5eR4IPehsgEhANxZTdEPjxjfu+WyBi5yoo2j+VtLxImRT7
-         HLfA==
+        bh=UHpRxnUYsFincG87QiA0RI9Q17g2pkyNUKZbOsihbM0=;
+        b=Luaq302Zt/qPWpzV+Qpp6e4jvYbRWCSw6uMgpAlqFrW5nZZmlLW1DQf8Xz7CiB9H8m
+         d2PJ0irSvuZhJ3S7f9TtHyGgzu/kxNrk4Xt5c0p5N+7uVq0z6no/8te7YV9HdtCmEelO
+         WE6EMoTdUjotTjLLRVdnOFTxN5gV7Ou1HOamSOCEmPx2KRmXveOlsXOQTVuzDhkfXLil
+         m7ABSvHxWdCf6r5E3dbOtGtm6aJZ182NGhoWuTiBGUsF4HUl1wVYU/8ojYp9zP32wjcH
+         y605ycyJO5D6tjjMM3jPEbR9VuIkF3YQ/x1dhbzxNE7Mq/KKC0fDRN3kzHHoeZosYhzx
+         OZ9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797511874; x=1798116674;
+        d=1e100.net; s=20260707; t=1797511884; x=1798116684;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=836sShdEJycaPsl8KmUebwE3Vxo4pW0NRc5hx05XW+E=;
-        b=xCCBAoEwYjfiRzx5HM9sL4WD6GFZXQr6DpaxfOPgIVc+4VzFKqAblZ6LlkABzgnPMd
-         sQPG/QD05nGWHhxETeb+/8YA905hzz0utD5Bj9PEM87aMf7mgLMbrATiagGe2ak0KLAs
-         4d2ObcdfliV6iNE43indqcvt5FjGdiD7u6A2GG3/PFFFlP33RquvsLshLyhOGl4iuwXb
-         mS/75b/9Azn/jf78QqS8G/qvI4mEEMG9QZLl5os4C1n4vkejN9xNfK0sh8Cb+GIEcAlQ
-         71sDMHsNewFq6XjocgNVmYBjrYel15qbjtK3ZjHez/NmZTvl41YeoRsxylbriWocUUE8
-         OB0g==
-X-Forwarded-Encrypted: i=1; AL+hErFWHUf24zzAVT7WGrh8HaWsiVGhobkmXsXXoyfTO3lGyhXJEraYWsMy9oqdwZ1Yms6oS2Ou4QDCWkzKcZ4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7iIkLsuCDVLsQz8CINDOVZfZUzINBczWW9kuGploi8aOeLZ10
-	IzV+nkdYZ7cFWScI/dKq8keWWI2EBdoVN+IY2Bvse9ZJYmvF4Kq5LVYR
-X-Gm-Gg: AZFdTZd344iUsnrCjLF4NjjyVHrhgPZ/nCvo9W4I29x+z2haxwBSpoy7XJH9eWTODPB
-	Gw3qXNXQIf+gSM6MsDKtmACUCHXaiXUyHrzXEsxGXRY6m5w0tXTkti7iD+O9/Re/p3ZMmeNswqg
-	kpON7mrT05WTxmPiOn9t+QGWLjaKxRE2B87JrPZYezZzUwq95ap1Czj2+7gLyfkO8lGKgVuq68J
-	GGw7bFe8iXil/FYp5l9eWjVwAWR0FbqBkPnwTn+DDGR72gI/VDBYQwOqEphFC6oy3gI7N9cnLoq
-	cfBn9mWLfZWmhmsLBt09Rj49NShOgv5UbqVzsMocypX0D1tGlYoDLDPaH8lqyT2Kya4aU5yBQdf
-	lF4egrTUaTC2u7vV8OIdyBd1U0R5WrHQ7XwfIqmJVxa76F4GDtD9HCFAgTjMYvau5J8nR/4nn6T
-	YSiUkj+jisMAqVYVLTWj8FTVbkert6IZxyEEyBXaeSermuaRGZ3L9SN80lDvoZBKfSxh9pgahY0
-	b0wPB4UoSzC/cQ7rRhXN3eMmV6ETowcdAR9CzR6IN6X4QEDFL3o/hp1tlPsTflxbE9ylPz/E7lU
-	CjD6bde5KzjsqHG5inlv6LRUqClB5EgYRAK0nSSRWolZHAY7suQuV2Y8rYK2gzzC1sA1VbaJ9rI
-	9xotBEaY3ZxbPL65/6jxJ44CvMS78ngSZkGWp7pwxXkVy4ceiO8RD0Xv3VCi0zBPT2QdfXyEmQL
-	AJtDi5267WHXs=
-X-Received: by 2002:a05:6000:22c9:b0:4aa:323a:d7b7 with SMTP id ffacd0b85a97d-4ec1fa54ba6mr3215964f8f.23.1797511873721;
-        Thu, 17 Dec 2026 04:51:13 -0800 (PST)
+        bh=UHpRxnUYsFincG87QiA0RI9Q17g2pkyNUKZbOsihbM0=;
+        b=FW4m7t9wcVJjXq42Ko0s09bW59TnAaoQwc1MuzK6lXta/YMw00bkoafBvH/kRKnrtg
+         UQlvHhPexigvV6d6ztvL+ZH58aQJmGvZFaAb6GlmADX7ZKEoGXOp614MK5TRigaSObv5
+         5vaoWixjPRSSTnRxsI3OwxExkymJDgsWReR2luzVLNNCbO7zusaA+Fy4Kzi3XHbqTPgM
+         Co6n7nH5ud5tiNOPSZhj+P95uv/0RAeczGNMIVVWM20YeCAZ++Gpiy6yUg3BNeDuDUT3
+         HuLdQmPZFsKJ1BiduVlbk1zWwdagb1LYg4n+nmiI4jCgkU+oCrKn5wXDGdHNErFHSfK0
+         GR6A==
+X-Forwarded-Encrypted: i=1; AL+hErE8kgMzd9hXJsKGHy4dERN/p1Rs7LjzC0YBsaSpLWrlJh1fZkSZtS7l5hxFIkRuxkquiedI7qLiocx5iyg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHr+QNiMkSq81CarRGbn65sKlOSC1UVIMe3UDi8A9j4leBFAgCu
+	54xz1MPX/nYDNAzrVGP6hHyMmC7typMADE8Hz7bnuujz3OgvPKjURLbT
+X-Gm-Gg: AZFdTZeI0fCl2d9JfxsF+p2W+Wz3zKyK9hU+zjtBq3yarU9Zbzd6xoBvaTNZN/itt6I
+	UsskT7BmRzHJMVVuLE+NvR/EJE6sm7r1jhcz1DgydRqHEmj+MsSXTw/JXJwd1puJK7fEFzhT+KG
+	1h5/icsiqG0dKwKyz/rRZ4Qj36rp0eDEOU5Uxe4guZ+jVBxSNqIX0G+hH6rMJPE0WSdO6dP1jzq
+	1buUHOM7Q5om8AIQnVczgI6Bfzr/J8bzWnqOuh1UgAbbeKreHkJPGYf63x8sNjlisKVK9sjNhu9
+	V2E+mcqhQmnI7L/4lxTPwxz76pYKRsYCR7361Y4V3bKOmFZPDCzqFTUMH3UjB31BOqUz0ODix5d
+	TkqwxAQM9H8bBvUw5ASjfjs6rf1BvSEJj7hQOp36Issg6a5EX/HE5hvA3OZtJARKtMQXDsDemA2
+	T6E0X+nrHTC4yphgKydpVbSNkCWlKQ0INzqunNsJRXa5rzoVixb5Bo4PLIuioc5aLtcVk8Z8pNL
+	p5s7hqlSc5mE2YjM472yUzSkG1fAAZu+ffXRabB4Eqd3w+sYCj86iONw6vC8nDtJu8DP9GyuYkV
+	EPZauSXToB2/9yLV1+aExLZlSgvk4tLghyF2VPmPQbVwT9FelvQdsqkQj+JBjfMKHmg0bqX6Ceu
+	pDUJXrItoyaXz5g4KWoWdTXgghxpD7TYTnYluk8PgwCaikSBdPRvHuinjhcMmrM/xMcXc+naXVK
+	4DpWh9Wc494n0=
+X-Received: by 2002:a05:6000:2c02:b0:4b7:8178:f7ea with SMTP id ffacd0b85a97d-4ec1e9f0d1fmr3408700f8f.51.1797511883738;
+        Thu, 17 Dec 2026 04:51:23 -0800 (PST)
 Received: from bojack.localdomain ([187.13.215.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm12870195f8f.40.2026.12.17.04.51.12
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm12870195f8f.40.2026.12.17.04.51.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:51:13 -0800 (PST)
+        Thu, 17 Dec 2026 04:51:23 -0800 (PST)
 From: Stefano Radaelli <stefano.radaelli21@gmail.com>
 X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
 To: Frank Li <Frank.Li@nxp.com>,
@@ -109,9 +109,9 @@ Cc: pierluigi.p@variscite.com,
 	Qiu Guochang <guochang.qiu@cn.bosch.com>,
 	Shawn Guo <shawnguo@kernel.org>,
 	Antonin Godard <antonin.godard@bootlin.com>
-Subject: [PATCH v7 13/19] ARM: dts: imx6ul: Add WM8904 audio to VAR-SOM-6UL and DART-6UL
-Date: Thu, 17 Dec 2026 13:50:09 +0100
-Message-ID: <e469015df8b06a181f614a159069c68e845da585.1797508448.git.stefano.r@variscite.com>
+Subject: [PATCH v7 19/19] ARM: dts: imx6ulz: Add Variscite i.MX6ULZ board variants
+Date: Thu, 17 Dec 2026 13:50:15 +0100
+Message-ID: <32d03a1bdd8319dea58e4badcd29d9a24ec9ca1e.1797508448.git.stefano.r@variscite.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797508448.git.stefano.r@variscite.com>
 References: <cover.1797508448.git.stefano.r@variscite.com>
@@ -128,308 +128,1102 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefano Radaelli <stefano.r@variscite.com>
 
-Connect the WM8904 to SAI2 and configure I2C2 with GPIO bus
-recovery on VAR-SOM-6UL. Share the codec and sound card between
-the two modules. Set the audio PLL rate for SAI2 and add the
-microphone routes on DART-6UL.
+Add the VAR-SOM-6UL module with i.MX6ULZ on Concerto and Symphony
+and the remaining DART-6UL configurations on VAR-6ULCustomBoard.
+Omit the display and disable the unavailable peripherals.
 
 Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
 ---
 v6->v7:
- - Keep the WM8904 and its clock setup together. Add the WM8731 with
-   the first boards that use it.
- - Drop the CPU supply properties already present in the SoC DTSI.
+ - Add the i.MX6ULZ VAR-SOM-6UL and Concerto files alongside their
+   first users. Move the wireless pin groups here as well.
 
 v5->v6:
- - Move the VAR-SOM-6UL CPU supplies, ADC reference and I2C2 setup to
-   the codec patch.
+ - Move the first DART board to the module patch. Keep the other 29
+   i.MX6ULZ boards here and include the i.MX6ULZ Symphony wrapper with
+   the boards that use it.
 
 v4->v5:
- - Reuse the existing SAI2 file and enable the WM8904 on all four
-   existing Concerto boards.
+ - Reuse the existing SD and kernel-managed Broadcom option files
+   through the updated module and carrier wrappers. Omit display files.
+ - Put fsl,imx6ulz before fsl,imx6ull in every new board's compatible
+   list to match the updated binding. No DTB target changes.
+
+v3->v4:
+ - Add sorted DTB Makefile targets alongside the board DTS files.
+ - Drop the redundant -board suffix from new Concerto and Symphony
+   compatibles, keeping the SoM options before the carrier name.
+
+v2->v3:
+ - Use the shared storage and wireless option DTSI files.
 
 v1->v2:
- - Share the WM8904 description and keep the DART microphone routing in
-   a separate file.
+ - Update audio includes for the shared WM8904 and WM8731 files.
 
- .../imx/imx6ul-imx6ull-var-dart-wm8904.dtsi   | 17 +++++
- .../dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi  |  5 ++
- .../nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi    | 68 +++++++++++++++++++
- ...l-var-dart-emmc-sd-card-6ulcustomboard.dts |  3 +-
- .../dts/nxp/imx/imx6ul-var-som-common.dtsi    | 24 +++++++
- .../nxp/imx/imx6ul-var-som-concerto-full.dts  |  2 +-
- .../dts/nxp/imx/imx6ul-var-som-concerto.dts   |  2 +-
- ...l-var-dart-emmc-sd-card-6ulcustomboard.dts |  3 +-
- .../nxp/imx/imx6ull-var-som-concerto-full.dts |  2 +-
- .../dts/nxp/imx/imx6ull-var-som-concerto.dts  |  2 +-
- ...z-var-dart-emmc-sd-card-6ulcustomboard.dts |  3 +-
- 11 files changed, 124 insertions(+), 7 deletions(-)
- create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-wm8904.dtsi
- create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi
+ arch/arm/boot/dts/nxp/imx/Makefile            | 31 ++++++++++-
+ ...art-emmc-sd-card-wm8731-6ulcustomboard.dts | 21 ++++++++
+ ...var-dart-emmc-wifi-brcm-6ulcustomboard.dts | 21 ++++++++
+ ...t-emmc-wifi-brcm-wm8731-6ulcustomboard.dts | 21 ++++++++
+ ...ar-dart-emmc-wifi-iw61x-6ulcustomboard.dts | 21 ++++++++
+ ...z-var-dart-nand-sd-card-6ulcustomboard.dts | 21 ++++++++
+ ...art-nand-sd-card-wm8731-6ulcustomboard.dts | 21 ++++++++
+ ...var-dart-nand-wifi-brcm-6ulcustomboard.dts | 21 ++++++++
+ ...t-nand-wifi-brcm-wm8731-6ulcustomboard.dts | 21 ++++++++
+ ...ar-dart-nand-wifi-iw61x-6ulcustomboard.dts | 21 ++++++++
+ .../boot/dts/nxp/imx/imx6ulz-var-dart.dtsi    | 20 ++++++++
+ .../imx/imx6ulz-var-som-concerto-board.dtsi   | 38 ++++++++++++++
+ ...lz-var-som-emmc-sd-card-concerto-board.dts | 21 ++++++++
+ ...lz-var-som-emmc-sd-card-symphony-board.dts | 21 ++++++++
+ ...som-emmc-sd-card-wm8731-concerto-board.dts | 21 ++++++++
+ ...som-emmc-sd-card-wm8731-symphony-board.dts | 21 ++++++++
+ ...-var-som-emmc-wifi-brcm-concerto-board.dts | 21 ++++++++
+ ...-var-som-emmc-wifi-brcm-symphony-board.dts | 21 ++++++++
+ ...m-emmc-wifi-brcm-wm8731-concerto-board.dts | 21 ++++++++
+ ...m-emmc-wifi-brcm-wm8731-symphony-board.dts | 21 ++++++++
+ ...var-som-emmc-wifi-iw61x-concerto-board.dts | 21 ++++++++
+ ...var-som-emmc-wifi-iw61x-symphony-board.dts | 21 ++++++++
+ ...lz-var-som-nand-sd-card-concerto-board.dts | 21 ++++++++
+ ...lz-var-som-nand-sd-card-symphony-board.dts | 21 ++++++++
+ ...som-nand-sd-card-wm8731-concerto-board.dts | 21 ++++++++
+ ...som-nand-sd-card-wm8731-symphony-board.dts | 21 ++++++++
+ ...-var-som-nand-wifi-brcm-concerto-board.dts | 21 ++++++++
+ ...-var-som-nand-wifi-brcm-symphony-board.dts | 21 ++++++++
+ ...m-nand-wifi-brcm-wm8731-concerto-board.dts | 21 ++++++++
+ ...m-nand-wifi-brcm-wm8731-symphony-board.dts | 21 ++++++++
+ ...var-som-nand-wifi-iw61x-concerto-board.dts | 21 ++++++++
+ ...var-som-nand-wifi-iw61x-symphony-board.dts | 21 ++++++++
+ .../imx/imx6ulz-var-som-symphony-board.dtsi   | 30 +++++++++++
+ .../arm/boot/dts/nxp/imx/imx6ulz-var-som.dtsi | 51 +++++++++++++++++++
+ 34 files changed, 778 insertions(+), 1 deletion(-)
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-brcm-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-brcm-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-iw61x-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-sd-card-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-sd-card-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-brcm-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-brcm-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-iw61x-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-concerto-board.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-iw61x-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-iw61x-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-iw61x-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-iw61x-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-symphony-board.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som.dtsi
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-wm8904.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-wm8904.dtsi
-new file mode 100644
-index 000000000000..236022f3da10
---- /dev/null
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-wm8904.dtsi
-@@ -0,0 +1,17 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
-+ */
-+
-+#include "imx6ul-imx6ull-var-wm8904.dtsi"
-+
-+&sound_wm8904 {
-+	simple-audio-card,routing =
-+		"Headphone Jack", "HPOUTL",
-+		"Headphone Jack", "HPOUTR",
-+		"IN1L", "Line In Jack",
-+		"IN1R", "Line In Jack",
-+		"IN2L", "Microphone Jack",
-+		"IN2R", "Microphone Jack",
-+		"Microphone Jack", "MICBIAS";
-+};
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
-index e4c3ffff8176..4d9662fb3a5a 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
-@@ -37,6 +37,11 @@ touch_3v3_regulator: regulator-touch-3v3 {
- 	};
- };
+diff --git a/arch/arm/boot/dts/nxp/imx/Makefile b/arch/arm/boot/dts/nxp/imx/Makefile
+index a601f145d35b..22cf739806ca 100644
+--- a/arch/arm/boot/dts/nxp/imx/Makefile
++++ b/arch/arm/boot/dts/nxp/imx/Makefile
+@@ -700,7 +700,36 @@ dtb-$(CONFIG_SOC_IMX6UL) += \
+ 	imx6ulz-14x14-evk.dtb \
+ 	imx6ulz-bsh-smm-m2.dtb \
+ 	imx6ulz-bsh-smm-m2b.dtb \
+-	imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dtb
++	imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dtb \
++	imx6ulz-var-dart-emmc-sd-card-wm8731-6ulcustomboard.dtb \
++	imx6ulz-var-dart-emmc-wifi-brcm-6ulcustomboard.dtb \
++	imx6ulz-var-dart-emmc-wifi-brcm-wm8731-6ulcustomboard.dtb \
++	imx6ulz-var-dart-emmc-wifi-iw61x-6ulcustomboard.dtb \
++	imx6ulz-var-dart-nand-sd-card-6ulcustomboard.dtb \
++	imx6ulz-var-dart-nand-sd-card-wm8731-6ulcustomboard.dtb \
++	imx6ulz-var-dart-nand-wifi-brcm-6ulcustomboard.dtb \
++	imx6ulz-var-dart-nand-wifi-brcm-wm8731-6ulcustomboard.dtb \
++	imx6ulz-var-dart-nand-wifi-iw61x-6ulcustomboard.dtb \
++	imx6ulz-var-som-emmc-sd-card-concerto-board.dtb \
++	imx6ulz-var-som-emmc-sd-card-symphony-board.dtb \
++	imx6ulz-var-som-emmc-sd-card-wm8731-concerto-board.dtb \
++	imx6ulz-var-som-emmc-sd-card-wm8731-symphony-board.dtb \
++	imx6ulz-var-som-emmc-wifi-brcm-concerto-board.dtb \
++	imx6ulz-var-som-emmc-wifi-brcm-symphony-board.dtb \
++	imx6ulz-var-som-emmc-wifi-brcm-wm8731-concerto-board.dtb \
++	imx6ulz-var-som-emmc-wifi-brcm-wm8731-symphony-board.dtb \
++	imx6ulz-var-som-emmc-wifi-iw61x-concerto-board.dtb \
++	imx6ulz-var-som-emmc-wifi-iw61x-symphony-board.dtb \
++	imx6ulz-var-som-nand-sd-card-concerto-board.dtb \
++	imx6ulz-var-som-nand-sd-card-symphony-board.dtb \
++	imx6ulz-var-som-nand-sd-card-wm8731-concerto-board.dtb \
++	imx6ulz-var-som-nand-sd-card-wm8731-symphony-board.dtb \
++	imx6ulz-var-som-nand-wifi-brcm-concerto-board.dtb \
++	imx6ulz-var-som-nand-wifi-brcm-symphony-board.dtb \
++	imx6ulz-var-som-nand-wifi-brcm-wm8731-concerto-board.dtb \
++	imx6ulz-var-som-nand-wifi-brcm-wm8731-symphony-board.dtb \
++	imx6ulz-var-som-nand-wifi-iw61x-concerto-board.dtb \
++	imx6ulz-var-som-nand-wifi-iw61x-symphony-board.dtb
  
-+&clks {
-+	assigned-clocks = <&clks IMX6UL_CLK_PLL4_AUDIO_DIV>;
-+	assigned-clock-rates = <786432000>;
-+};
-+
- &fec1 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_enet1>, <&pinctrl_enet1_gpio>, <&pinctrl_enet1_mdio>;
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi
+ imx7d-colibri-emmc-aster-tdx-panel-cap-touch-7inch-parallel-dtbs := \
+ 	imx7d-colibri-emmc-aster.dtb \
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-wm8731-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-wm8731-6ulcustomboard.dts
 new file mode 100644
-index 000000000000..c95dbf3824af
+index 000000000000..94e744be4955
 --- /dev/null
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi
-@@ -0,0 +1,68 @@
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-wm8731-6ulcustomboard.dts
+@@ -0,0 +1,21 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
 + */
 +
-+#include "imx6ul-var-som-audio.dtsi"
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-dart.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-dart-6ulcustomboard.dtsi"
++#include "imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi"
 +
 +/ {
-+	sound_wm8904: sound {
-+		compatible = "simple-audio-card";
-+		simple-audio-card,bitclock-master = <&sound_master>;
-+		simple-audio-card,format = "i2s";
-+		simple-audio-card,frame-master = <&sound_master>;
-+		simple-audio-card,name = "wm8904audio";
-+		simple-audio-card,routing =
-+			"Headphone Jack", "HPOUTL",
-+			"Headphone Jack", "HPOUTR",
-+			"IN1L", "Line In Jack",
-+			"IN1R", "Line In Jack";
-+		simple-audio-card,widgets =
-+			"Microphone", "Microphone Jack",
-+			"Headphone", "Headphone Jack",
-+			"Line", "Line In Jack";
-+		simple-audio-card,mclk-fs = <256>;
-+
-+		simple-audio-card,cpu {
-+			sound-dai = <&sai2>;
-+		};
-+
-+		sound_master: simple-audio-card,codec {
-+			sound-dai = <&codec>;
-+		};
-+	};
++	model = "Variscite DART-6UL with i.MX6ULZ, eMMC, SD card & WM8731 support on VAR-6ULCustomBoard";
++	compatible = "variscite,dart-6ul-imx6ulz-emmc-sd-card-wm8731-6ulcustomboard",
++		     "variscite,dart-6ul-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
 +};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-brcm-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-brcm-6ulcustomboard.dts
+new file mode 100644
+index 000000000000..11e2e69fb645
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-brcm-6ulcustomboard.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
 +
-+&i2c2 {
-+	codec: audio-codec@1a {
-+		compatible = "wlf,wm8904";
-+		reg = <0x1a>;
-+		#sound-dai-cells = <0>;
-+		clocks = <&clks IMX6UL_CLK_SAI2>;
-+		clock-names = "mclk";
-+		AVDD-supply = <&reg_3p3v>;
-+		CPVDD-supply = <&reg_3p3v>;
-+		DBVDD-supply = <&reg_3p3v>;
-+		DCVDD-supply = <&reg_3p3v>;
-+		MICVDD-supply = <&reg_3p3v>;
-+		wlf,drc-cfg-names = "default", "peaklimiter", "tradition",
-+				    "soft", "music";
-+		/*
-+		 * Config registers per name, respectively:
-+		 * KNEE_IP = 0,   KNEE_OP = 0,     HI_COMP = 1,   LO_COMP = 1
-+		 * KNEE_IP = -24, KNEE_OP = -6,    HI_COMP = 1/4, LO_COMP = 1
-+		 * KNEE_IP = -42, KNEE_OP = -3,    HI_COMP = 0,   LO_COMP = 1
-+		 * KNEE_IP = -45, KNEE_OP = -9,    HI_COMP = 1/8, LO_COMP = 1
-+		 * KNEE_IP = -30, KNEE_OP = -10.5, HI_COMP = 1/4, LO_COMP = 1
-+		 */
-+		wlf,drc-cfg-regs = /bits/ 16 <0x01af 0x3248 0x0000 0x0000>,
-+				   /bits/ 16 <0x04af 0x324b 0x0010 0x0408>,
-+				   /bits/ 16 <0x04af 0x324b 0x0028 0x0704>,
-+				   /bits/ 16 <0x04af 0x324b 0x0018 0x078c>,
-+				   /bits/ 16 <0x04af 0x324b 0x0010 0x050e>;
-+	};
-+};
++/dts-v1/;
 +
-+&sai2 {
-+	assigned-clock-rates = <0>, <11565177>;
-+};
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-sd-card-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-sd-card-6ulcustomboard.dts
-index 6c87e3ad8c94..418ec6d0a4ed 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-sd-card-6ulcustomboard.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-sd-card-6ulcustomboard.dts
-@@ -8,12 +8,13 @@
- #include "imx6ul.dtsi"
- #include "imx6ul-var-dart.dtsi"
- #include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-dart.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
 +#include "imx6ul-imx6ull-var-dart-wm8904.dtsi"
- #include "imx6ul-var-dart-6ulcustomboard.dtsi"
- #include "imx6ul-var-dart-lvds-panel.dtsi"
- #include "imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi"
- 
- / {
--	model = "Variscite DART-6UL with i.MX6UL, eMMC, SD card on VAR-6ULCustomBoard";
-+	model = "Variscite DART-6UL with i.MX6UL, eMMC, SD card & WM8904 support on VAR-6ULCustomBoard";
- 	compatible = "variscite,dart-6ul-imx6ul-emmc-sd-card-6ulcustomboard",
- 		     "variscite,dart-6ul-imx6ul",
- 		     "fsl,imx6ul";
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
-index 14357015dc90..48660fa34647 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
-@@ -53,6 +53,16 @@ &clks {
- 	assigned-clock-rates = <786432000>;
++#include "imx6ulz-var-dart-6ulcustomboard.dtsi"
++
++/ {
++	model = "Variscite DART-6UL with i.MX6ULZ, eMMC, WiFi BRCM & WM8904 support on VAR-6ULCustomBoard";
++	compatible = "variscite,dart-6ul-imx6ulz-emmc-wifi-brcm-6ulcustomboard",
++		     "variscite,dart-6ul-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-brcm-wm8731-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-brcm-wm8731-6ulcustomboard.dts
+new file mode 100644
+index 000000000000..288f6c37dd01
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-brcm-wm8731-6ulcustomboard.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-dart.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-dart-6ulcustomboard.dtsi"
++
++/ {
++	model = "Variscite DART-6UL with i.MX6ULZ, eMMC, WiFi BRCM & WM8731 support on VAR-6ULCustomBoard";
++	compatible = "variscite,dart-6ul-imx6ulz-emmc-wifi-brcm-wm8731-6ulcustomboard",
++		     "variscite,dart-6ul-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-iw61x-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-iw61x-6ulcustomboard.dts
+new file mode 100644
+index 000000000000..a1c973d8c56f
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-iw61x-6ulcustomboard.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-dart.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-imx6ull-var-wifi-iw61x.dtsi"
++#include "imx6ul-imx6ull-var-dart-wm8904.dtsi"
++#include "imx6ulz-var-dart-6ulcustomboard.dtsi"
++
++/ {
++	model = "Variscite DART-6UL with i.MX6ULZ, eMMC, WiFi IW61x & WM8904 support on VAR-6ULCustomBoard";
++	compatible = "variscite,dart-6ul-imx6ulz-emmc-wifi-iw61x-6ulcustomboard",
++		     "variscite,dart-6ul-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-sd-card-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-sd-card-6ulcustomboard.dts
+new file mode 100644
+index 000000000000..2f83b765fccd
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-sd-card-6ulcustomboard.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-dart.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-imx6ull-var-dart-wm8904.dtsi"
++#include "imx6ulz-var-dart-6ulcustomboard.dtsi"
++#include "imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi"
++
++/ {
++	model = "Variscite DART-6UL with i.MX6ULZ, NAND flash, SD card & WM8904 support on VAR-6ULCustomBoard";
++	compatible = "variscite,dart-6ul-imx6ulz-nand-sd-card-6ulcustomboard",
++		     "variscite,dart-6ul-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-sd-card-wm8731-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-sd-card-wm8731-6ulcustomboard.dts
+new file mode 100644
+index 000000000000..e6e4a0d99f8f
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-sd-card-wm8731-6ulcustomboard.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-dart.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-dart-6ulcustomboard.dtsi"
++#include "imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi"
++
++/ {
++	model = "Variscite DART-6UL with i.MX6ULZ, NAND flash, SD card & WM8731 support on VAR-6ULCustomBoard";
++	compatible = "variscite,dart-6ul-imx6ulz-nand-sd-card-wm8731-6ulcustomboard",
++		     "variscite,dart-6ul-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-brcm-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-brcm-6ulcustomboard.dts
+new file mode 100644
+index 000000000000..cbb15bc96739
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-brcm-6ulcustomboard.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-dart.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
++#include "imx6ul-imx6ull-var-dart-wm8904.dtsi"
++#include "imx6ulz-var-dart-6ulcustomboard.dtsi"
++
++/ {
++	model = "Variscite DART-6UL with i.MX6ULZ, NAND flash, WiFi BRCM & WM8904 support on VAR-6ULCustomBoard";
++	compatible = "variscite,dart-6ul-imx6ulz-nand-wifi-brcm-6ulcustomboard",
++		     "variscite,dart-6ul-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-brcm-wm8731-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-brcm-wm8731-6ulcustomboard.dts
+new file mode 100644
+index 000000000000..0435202f9413
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-brcm-wm8731-6ulcustomboard.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-dart.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-dart-6ulcustomboard.dtsi"
++
++/ {
++	model = "Variscite DART-6UL with i.MX6ULZ, NAND flash, WiFi BRCM & WM8731 support on VAR-6ULCustomBoard";
++	compatible = "variscite,dart-6ul-imx6ulz-nand-wifi-brcm-wm8731-6ulcustomboard",
++		     "variscite,dart-6ul-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-iw61x-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-iw61x-6ulcustomboard.dts
+new file mode 100644
+index 000000000000..821c870b99db
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-iw61x-6ulcustomboard.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-dart.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-imx6ull-var-wifi-iw61x.dtsi"
++#include "imx6ul-imx6ull-var-dart-wm8904.dtsi"
++#include "imx6ulz-var-dart-6ulcustomboard.dtsi"
++
++/ {
++	model = "Variscite DART-6UL with i.MX6ULZ, NAND flash, WiFi IW61x & WM8904 support on VAR-6ULCustomBoard";
++	compatible = "variscite,dart-6ul-imx6ulz-nand-wifi-iw61x-6ulcustomboard",
++		     "variscite,dart-6ul-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart.dtsi
+index 8b4fa4e77586..b6a3518a3769 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart.dtsi
+@@ -23,9 +23,29 @@ &tsc {
  };
  
-+&i2c2 {
-+	clock-frequency = <100000>;
-+	pinctrl-names = "default", "gpio";
-+	pinctrl-0 = <&pinctrl_i2c2>;
-+	pinctrl-1 = <&pinctrl_i2c2_gpio>;
-+	scl-gpios = <&gpio4 20 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+	sda-gpios = <&gpio4 19 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+	status = "okay";
-+};
+ &iomuxc_snvs {
++	pinctrl_brcm_bt: brcm-bt-grp {
++		fsl,pins = <
++			MX6ULL_PAD_SNVS_TAMPER4__GPIO5_IO04	0x1b0b0 /* BT_REG_ON */
++		>;
++	};
 +
- &iomuxc {
- 	pinctrl_i2c1: i2c1grp {
++	pinctrl_brcm_wifi: brcm-wifi-grp {
++		fsl,pins = <
++			MX6ULL_PAD_SNVS_TAMPER2__GPIO5_IO02	0x1b0b0 /* WL_PWR */
++			MX6ULL_PAD_SNVS_TAMPER6__GPIO5_IO06	0x1b0b0 /* WL_REG_ON */
++		>;
++	};
++
+ 	pinctrl_enet1_gpio: enet1-gpio-grp {
  		fsl,pins = <
-@@ -61,6 +71,20 @@ MX6UL_PAD_CSI_MCLK__I2C1_SDA		0x4001b8b0
+ 			MX6ULL_PAD_SNVS_TAMPER0__GPIO5_IO00	0x1b0b0
  		>;
  	};
- 
-+	pinctrl_i2c2: i2c2-grp {
++
++	pinctrl_wifi: wifi-grp {
 +		fsl,pins = <
-+			MX6UL_PAD_CSI_HSYNC__I2C2_SCL		0x4001b8b0
-+			MX6UL_PAD_CSI_VSYNC__I2C2_SDA		0x4001b8b0
++			MX6ULL_PAD_SNVS_TAMPER2__GPIO5_IO02	0x1b0b0
++			MX6ULL_PAD_SNVS_TAMPER6__GPIO5_IO06	0x03029
++		>;
++	};
+ };
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-concerto-board.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-concerto-board.dtsi
+new file mode 100644
+index 000000000000..5a11e43027a4
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-concerto-board.dtsi
+@@ -0,0 +1,38 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++#include "imx6ul-var-som-concerto-common.dtsi"
++
++&can1 {
++	status = "disabled";
++};
++
++&fec2 {
++	status = "disabled";
++};
++
++&lcdif {
++	status = "disabled";
++};
++
++&iomuxc_snvs {
++	pinctrl_enet2_gpio: enet2-gpiogrp {
++		fsl,pins = <
++			MX6ULL_PAD_SNVS_TAMPER5__GPIO5_IO05	0x1b0b0
 +		>;
 +	};
 +
-+	pinctrl_i2c2_gpio: i2c2-gpio-grp {
++	pinctrl_ft5x06_ts_gpio: ft5x06-ts-gpio-grp {
 +		fsl,pins = <
-+			MX6UL_PAD_CSI_HSYNC__GPIO4_IO20		0x1b0b0
-+			MX6UL_PAD_CSI_VSYNC__GPIO4_IO19		0x1b0b0
++			MX6ULL_PAD_SNVS_TAMPER9__GPIO5_IO09	0x80000000
 +		>;
 +	};
 +
- 	pinctrl_tsc: tscgrp {
- 		fsl,pins = <
- 			MX6UL_PAD_GPIO1_IO01__GPIO1_IO01	0xb0
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-index c6aa4de365d7..7288122c26da 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-@@ -14,7 +14,7 @@
- #include "imx6ul-var-som-wifi.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
- #include "imx6ul-var-som-enet1.dtsi"
--#include "imx6ul-var-som-audio.dtsi"
++	pinctrl_gpio_key_wakeup: gpio-keys-wakeupgrp {
++		fsl,pins = <
++			MX6ULL_PAD_SNVS_TAMPER8__GPIO5_IO08	0x17059
++		>;
++	};
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-concerto-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-concerto-board.dts
+new file mode 100644
+index 000000000000..a3865e00e72d
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-concerto-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
 +#include "imx6ul-imx6ull-var-wm8904.dtsi"
- #include "imx6ul-var-som-lvds-panel.dtsi"
- 
- / {
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-index c7b06de38859..98cd3895b20c 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-@@ -14,7 +14,7 @@
- #include "imx6ul-var-som-concerto-board.dtsi"
- #include "imx6ul-var-som-sd.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
--#include "imx6ul-var-som-audio.dtsi"
++#include "imx6ulz-var-som-concerto-board.dtsi"
++#include "imx6ul-var-som-sd.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, eMMC, SD card & WM8904 support on Concerto-Board";
++	compatible = "variscite,var-som-imx6ulz-emmc-sd-card-concerto",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-symphony-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-symphony-board.dts
+new file mode 100644
+index 000000000000..6598f081201d
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-symphony-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
 +#include "imx6ul-imx6ull-var-wm8904.dtsi"
- #include "imx6ul-var-som-lvds-panel.dtsi"
- 
- / {
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-sd-card-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-sd-card-6ulcustomboard.dts
-index aa0a7eade4da..42ff7e589f54 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-sd-card-6ulcustomboard.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-sd-card-6ulcustomboard.dts
-@@ -8,12 +8,13 @@
- #include "imx6ull.dtsi"
- #include "imx6ull-var-dart.dtsi"
- #include "imx6ul-imx6ull-var-emmc.dtsi"
-+#include "imx6ul-imx6ull-var-dart-wm8904.dtsi"
- #include "imx6ull-var-dart-6ulcustomboard.dtsi"
- #include "imx6ul-var-dart-lvds-panel.dtsi"
- #include "imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi"
- 
- / {
--	model = "Variscite DART-6UL with i.MX6ULL, eMMC, SD card on VAR-6ULCustomBoard";
-+	model = "Variscite DART-6UL with i.MX6ULL, eMMC, SD card & WM8904 support on VAR-6ULCustomBoard";
- 	compatible = "variscite,dart-6ul-imx6ull-emmc-sd-card-6ulcustomboard",
- 		     "variscite,dart-6ul-imx6ull",
- 		     "fsl,imx6ull";
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-index 22524f1522eb..62ff3a50951f 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-@@ -14,7 +14,7 @@
- #include "imx6ul-var-som-wifi.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
- #include "imx6ul-var-som-enet1.dtsi"
--#include "imx6ul-var-som-audio.dtsi"
++#include "imx6ulz-var-som-symphony-board.dtsi"
++#include "imx6ul-var-som-sd.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, eMMC, SD card & WM8904 support on Symphony-Board";
++	compatible = "variscite,var-som-imx6ulz-emmc-sd-card-symphony",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-wm8731-concerto-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-wm8731-concerto-board.dts
+new file mode 100644
+index 000000000000..7573a410ce67
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-wm8731-concerto-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-som-concerto-board.dtsi"
++#include "imx6ul-var-som-sd.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, eMMC, SD card & WM8731 support on Concerto-Board";
++	compatible = "variscite,var-som-imx6ulz-emmc-sd-card-wm8731-concerto",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-wm8731-symphony-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-wm8731-symphony-board.dts
+new file mode 100644
+index 000000000000..22e331a2fd10
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-wm8731-symphony-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-som-symphony-board.dtsi"
++#include "imx6ul-var-som-sd.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, eMMC, SD card & WM8731 support on Symphony-Board";
++	compatible = "variscite,var-som-imx6ulz-emmc-sd-card-wm8731-symphony",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-concerto-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-concerto-board.dts
+new file mode 100644
+index 000000000000..db6ff37f3e3d
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-concerto-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
 +#include "imx6ul-imx6ull-var-wm8904.dtsi"
- #include "imx6ul-var-som-lvds-panel.dtsi"
- 
- / {
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-index 04e6dd6bb329..82d4c5f1f213 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-@@ -13,7 +13,7 @@
- #include "imx6ull-var-som-concerto-board.dtsi"
- #include "imx6ul-var-som-sd.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
--#include "imx6ul-var-som-audio.dtsi"
++#include "imx6ulz-var-som-concerto-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, eMMC, WiFi BRCM & WM8904 support on Concerto-Board";
++	compatible = "variscite,var-som-imx6ulz-emmc-wifi-brcm-concerto",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-symphony-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-symphony-board.dts
+new file mode 100644
+index 000000000000..402b64305353
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-symphony-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
 +#include "imx6ul-imx6ull-var-wm8904.dtsi"
- #include "imx6ul-var-som-lvds-panel.dtsi"
- 
- / {
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dts
-index 3b541625d76d..58deb9e27364 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dts
-@@ -8,11 +8,12 @@
- #include "imx6ulz.dtsi"
- #include "imx6ulz-var-dart.dtsi"
- #include "imx6ul-imx6ull-var-emmc.dtsi"
-+#include "imx6ul-imx6ull-var-dart-wm8904.dtsi"
- #include "imx6ulz-var-dart-6ulcustomboard.dtsi"
- #include "imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi"
- 
- / {
--	model = "Variscite DART-6UL with i.MX6ULZ, eMMC, SD card on VAR-6ULCustomBoard";
-+	model = "Variscite DART-6UL with i.MX6ULZ, eMMC, SD card & WM8904 support on VAR-6ULCustomBoard";
- 	compatible = "variscite,dart-6ul-imx6ulz-emmc-sd-card-6ulcustomboard",
- 		     "variscite,dart-6ul-imx6ulz",
- 		     "fsl,imx6ulz",
++#include "imx6ulz-var-som-symphony-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, eMMC, WiFi BRCM & WM8904 support on Symphony-Board";
++	compatible = "variscite,var-som-imx6ulz-emmc-wifi-brcm-symphony",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-wm8731-concerto-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-wm8731-concerto-board.dts
+new file mode 100644
+index 000000000000..94b155bd4ffc
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-wm8731-concerto-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-som-concerto-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, eMMC, WiFi BRCM & WM8731 support on Concerto-Board";
++	compatible = "variscite,var-som-imx6ulz-emmc-wifi-brcm-wm8731-concerto",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-wm8731-symphony-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-wm8731-symphony-board.dts
+new file mode 100644
+index 000000000000..d615c4f052a7
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-wm8731-symphony-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-som-symphony-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, eMMC, WiFi BRCM & WM8731 support on Symphony-Board";
++	compatible = "variscite,var-som-imx6ulz-emmc-wifi-brcm-wm8731-symphony",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-iw61x-concerto-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-iw61x-concerto-board.dts
+new file mode 100644
+index 000000000000..c4a4e6493b98
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-iw61x-concerto-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-imx6ull-var-wifi-iw61x.dtsi"
++#include "imx6ul-imx6ull-var-wm8904.dtsi"
++#include "imx6ulz-var-som-concerto-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, eMMC, WiFi IW61x & WM8904 support on Concerto-Board";
++	compatible = "variscite,var-som-imx6ulz-emmc-wifi-iw61x-concerto",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-iw61x-symphony-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-iw61x-symphony-board.dts
+new file mode 100644
+index 000000000000..019991d038ce
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-iw61x-symphony-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-imx6ull-var-wifi-iw61x.dtsi"
++#include "imx6ul-imx6ull-var-wm8904.dtsi"
++#include "imx6ulz-var-som-symphony-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, eMMC, WiFi IW61x & WM8904 support on Symphony-Board";
++	compatible = "variscite,var-som-imx6ulz-emmc-wifi-iw61x-symphony",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-concerto-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-concerto-board.dts
+new file mode 100644
+index 000000000000..386bdc0c7601
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-concerto-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-imx6ull-var-wm8904.dtsi"
++#include "imx6ulz-var-som-concerto-board.dtsi"
++#include "imx6ul-var-som-sd.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, NAND flash, SD card & WM8904 support on Concerto-Board";
++	compatible = "variscite,var-som-imx6ulz-nand-sd-card-concerto",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-symphony-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-symphony-board.dts
+new file mode 100644
+index 000000000000..82771a7e9c4a
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-symphony-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-imx6ull-var-wm8904.dtsi"
++#include "imx6ulz-var-som-symphony-board.dtsi"
++#include "imx6ul-var-som-sd.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, NAND flash, SD card & WM8904 support on Symphony-Board";
++	compatible = "variscite,var-som-imx6ulz-nand-sd-card-symphony",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-wm8731-concerto-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-wm8731-concerto-board.dts
+new file mode 100644
+index 000000000000..a0c8c02a363b
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-wm8731-concerto-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-som-concerto-board.dtsi"
++#include "imx6ul-var-som-sd.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, NAND flash, SD card & WM8731 support on Concerto-Board";
++	compatible = "variscite,var-som-imx6ulz-nand-sd-card-wm8731-concerto",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-wm8731-symphony-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-wm8731-symphony-board.dts
+new file mode 100644
+index 000000000000..0ddc01fdb4c4
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-wm8731-symphony-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-som-symphony-board.dtsi"
++#include "imx6ul-var-som-sd.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, NAND flash, SD card & WM8731 support on Symphony-Board";
++	compatible = "variscite,var-som-imx6ulz-nand-sd-card-wm8731-symphony",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-concerto-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-concerto-board.dts
+new file mode 100644
+index 000000000000..826c56f6e7b2
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-concerto-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
++#include "imx6ul-imx6ull-var-wm8904.dtsi"
++#include "imx6ulz-var-som-concerto-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, NAND flash, WiFi BRCM & WM8904 support on Concerto-Board";
++	compatible = "variscite,var-som-imx6ulz-nand-wifi-brcm-concerto",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-symphony-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-symphony-board.dts
+new file mode 100644
+index 000000000000..be4442fbd269
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-symphony-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
++#include "imx6ul-imx6ull-var-wm8904.dtsi"
++#include "imx6ulz-var-som-symphony-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, NAND flash, WiFi BRCM & WM8904 support on Symphony-Board";
++	compatible = "variscite,var-som-imx6ulz-nand-wifi-brcm-symphony",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-wm8731-concerto-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-wm8731-concerto-board.dts
+new file mode 100644
+index 000000000000..39182b40c7b4
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-wm8731-concerto-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-som-concerto-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, NAND flash, WiFi BRCM & WM8731 support on Concerto-Board";
++	compatible = "variscite,var-som-imx6ulz-nand-wifi-brcm-wm8731-concerto",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-wm8731-symphony-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-wm8731-symphony-board.dts
+new file mode 100644
+index 000000000000..fb74b81dca4f
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-wm8731-symphony-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-var-som-wifi-brcm.dtsi"
++#include "imx6ul-imx6ull-var-wm8731.dtsi"
++#include "imx6ulz-var-som-symphony-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, NAND flash, WiFi BRCM & WM8731 support on Symphony-Board";
++	compatible = "variscite,var-som-imx6ulz-nand-wifi-brcm-wm8731-symphony",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-iw61x-concerto-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-iw61x-concerto-board.dts
+new file mode 100644
+index 000000000000..963cc17e9350
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-iw61x-concerto-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-imx6ull-var-wifi-iw61x.dtsi"
++#include "imx6ul-imx6ull-var-wm8904.dtsi"
++#include "imx6ulz-var-som-concerto-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, NAND flash, WiFi IW61x & WM8904 support on Concerto-Board";
++	compatible = "variscite,var-som-imx6ulz-nand-wifi-iw61x-concerto",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-iw61x-symphony-board.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-iw61x-symphony-board.dts
+new file mode 100644
+index 000000000000..9865f4660c5a
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-iw61x-symphony-board.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ulz.dtsi"
++#include "imx6ulz-var-som.dtsi"
++#include "imx6ul-imx6ull-var-nand.dtsi"
++#include "imx6ul-imx6ull-var-wifi-iw61x.dtsi"
++#include "imx6ul-imx6ull-var-wm8904.dtsi"
++#include "imx6ulz-var-som-symphony-board.dtsi"
++
++/ {
++	model = "Variscite VAR-SOM-6UL with i.MX6ULZ, NAND flash, WiFi IW61x & WM8904 support on Symphony-Board";
++	compatible = "variscite,var-som-imx6ulz-nand-wifi-iw61x-symphony",
++		     "variscite,var-som-imx6ulz",
++		     "fsl,imx6ulz",
++		     "fsl,imx6ull";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-symphony-board.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-symphony-board.dtsi
+new file mode 100644
+index 000000000000..b20a67dcea7a
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-symphony-board.dtsi
+@@ -0,0 +1,30 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++#include "imx6ul-imx6ull-var-som-symphony-board.dtsi"
++
++&can1 {
++	status = "disabled";
++};
++
++&fec1 {
++	status = "disabled";
++};
++
++&fec2 {
++	status = "disabled";
++};
++
++&iomuxc_snvs {
++	pinctrl_extcon: extcon-grp {
++		fsl,pins = <
++			MX6ULL_PAD_SNVS_TAMPER3__GPIO5_IO03	0x1b0b0
++		>;
++	};
++};
++
++&lcdif {
++	status = "disabled";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som.dtsi
+new file mode 100644
+index 000000000000..01087cfd504a
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-som.dtsi
+@@ -0,0 +1,51 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Common dtsi for Variscite VAR-SOM-6ULZ
++ *
++ * Link: https://variscite.com/system-on-module-som/i-mx-6/i-mx-6ul/var-som-6ul/
++ *
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com/
++ *
++ */
++
++#include "imx6ul-var-som-common.dtsi"
++
++&fec1 {
++	status = "disabled";
++};
++
++&pxp {
++	status = "disabled";
++};
++
++&tsc {
++	status = "disabled";
++};
++
++&iomuxc_snvs {
++	pinctrl_brcm_bt: brcm-bt-grp {
++		fsl,pins = <
++			MX6ULL_PAD_SNVS_TAMPER4__GPIO5_IO04	0x1b0b0 /* BT_REG_ON */
++		>;
++	};
++
++	pinctrl_brcm_wifi: brcm-wifi-grp {
++		fsl,pins = <
++			MX6ULL_PAD_SNVS_TAMPER2__GPIO5_IO02	0x1b0b0 /* WL_PWR */
++			MX6ULL_PAD_SNVS_TAMPER6__GPIO5_IO06	0x1b0b0 /* WL_REG_ON */
++		>;
++	};
++
++	pinctrl_enet1_gpio: enet1-gpio-grp {
++		fsl,pins = <
++			MX6ULL_PAD_SNVS_TAMPER0__GPIO5_IO00	0x1b0b0
++		>;
++	};
++
++	pinctrl_wifi: wifi-grp {
++		fsl,pins = <
++			MX6ULL_PAD_SNVS_TAMPER2__GPIO5_IO02	0x1b0b0
++			MX6ULL_PAD_SNVS_TAMPER6__GPIO5_IO06	0x03029
++		>;
++	};
++};
 -- 
 2.47.3
 
