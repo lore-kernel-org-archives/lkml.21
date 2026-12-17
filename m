@@ -1,77 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478940;
-	b=ZlTxz5oy1EHP1Qt682/bAnokpXDGN3/9NgLgHx+AfPmyMuNuSpw+C0xiCRKNTposgHVU
-	 Uthq92kOQlzd+OYVfz1RrdIIr2AyIEJPSd3FWvU4fZAYFLrB3dNSeC32eSKm0MyOhRd0u
-	 Ma6R6MJ9Crwr4HBVIqdpNANYOgM+KFKS/H4x5/QRKSIvtN+Lza6+TLcLYVH5Ule1hIZEy
-	 rykPb1oj9tnL5djZCBKInkQBs+oXJmcaIKYoIIrUrKf7oNU+mEIrD0fb5glQiKJa5SsfR
-	 z2Zr2ukRIiqOcwwmGBDGBzifYajijNz6BrmN6CKkgX+DJs3iydevuvyfpFZhtHQ3SOg==
+	t=1797478944;
+	b=Q/5/k/kQFz20DeH1I+uPJblZpIXAxj5haYzj/iV8P7sTK09MG0aOoavnVXZPanS7ST5+
+	 0o1ftlSJeM3b/bSJ03sz63J1sGpapjjongDzN1MAb0IL13XHb4MW2fR+5e7X0EFAni/G4
+	 81r+4tc+sij81RVHuyZ6zA7fZtNvFdcW15m1xZRweixZk/BggxSJJsjC7kXhDgDuuvfgc
+	 y+YH7pkiSi1isjPTHsuHTCVlTTHdyAiI4gtkKr0nbMfSNUOg8HKq9u8jhwnZtCvw7roK8
+	 S3m9BMhq3kWZgQxhRo5Lp3fubZsnrszIrAfG0nG0od6a/KfJShWVh5o2a8/651XQOEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478940;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-MTK;
-	bh=FU1cMyppcBoBc9KJcB9HSk5ooo5MegcVEKKfd927Z5Q=;
-	b=sTnfgu1GNF6c9yAc/ZAZqlFMFOV2h1zaiQ8bWSMS5gugODmnux8i27P03E0RNyz//YAF
-	 sVMhN9ubbXln0KQZ1OzvmvbFmPvCLz+Ad9E8sEBY5Aeg/+TeYH9ohl6iGC3NcZsDzK9P3
-	 cNIi2zsN/2bo05iK4HL1tG3cYo1Is0hRPIhF/vdQZfzUD4N2nx191WM1E7xekWfklc8f6
-	 61ZVhO930m//3TOLq6n3iBrpUIHHZGda2hfQCOyffbnwAKgY2qtSmPCFBT4eAdqPU/Zso
-	 R9UYvZWE+Zssmr7TwZ2V4FpgVMLKR8BhSxBsGdCzyYkgAcJdGXG6/ZJHWnIaP0RU0Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478944;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jnFuL8XmOfexwrtOo2pXXiaiU8CO0aql2dNCGRdQ5NI=;
+	b=IZMBPn5KTI1mP4H4iNmrrJTl0pExMkmbwr2/l46uCPZzIbgbp8jBZE8Y3XGsKjIcsGeI
+	 RoLeV3KH1hF3pPxUGxqyIespDLkhD4FTKA/xPBvkoHDdLMF9mVR1n0LKEzbE1njcnwBnQ
+	 3ZHPKjMQ5DAERRATHxr1TVQSn1aIPoqy9iLVI+/cPZBUBCvWTe3Ph2QCvwJMirkKB4yfJ
+	 SLEOZE/xW9nA3p+0pQzrRsWgH16ir0HNz7tZZpX9qM43fb/JFGVBJaKGRcr36piyf8Cu/
+	 hHfVEp4Q07WxucjR2BgTcKvaawK6x6X5ursGUj9/3Q05yYXaw3RdHGbzxT7BpDMYl4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=rQw45wai;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bgyN0hJa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753D6606A31D;
-	Thu, 17 Dec 2026 03:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 753D6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F0A606A324;
+	Thu, 17 Dec 2026 03:42:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=rQw45wai
-X-UUID: d7c871daf9cb11f1a7aecdb2598be72c-20261217
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=FU1cMyppcBoBc9KJcB9HSk5ooo5MegcVEKKfd927Z5Q=;
-	b=rQw45waiA6CxxjR6f/N/XQEqfZEfw+c+dLTJvvRzDeSST6h+4r/jkQAGbCzSR5l8Y20WcGyVQehX5E8ObbRtDDn+yyBBVBmhl8CaQ4UgNhqTpYmjj/o9ZMhMMyDo4Dp/r3LemekY9Nuf7q+O00gyya2ybiEXNaPdunH7BK5c4Ro=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:9ef7f81a-9a20-4329-aaa6-1b96f809cad1,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:a1d8aa4a-84be-47d5-8163-313ba852bcee,B
-	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
-	99,EDM:-3,IP:nil,URL:99|1,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,CO
-	L:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: d7c871daf9cb11f1a7aecdb2598be72c-20261217
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw02.mediatek.com
-	(envelope-from <qian.hu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1490840304; Thu, 17 Dec 2026 11:42:11 +0800
-Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 17 Dec 2026 11:42:10 +0800
-Received: from gcnsap22.gcn.mediatek.inc (10.17.81.23) by
- mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Thu, 17 Dec 2026 11:42:10 +0800
-From: Qian Hu <qian.hu@mediatek.com>
-To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>, Simon Horman <horms@kernel.org>
-CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<srv_heupstream@mediatek.com>, <chuanbing.xiang@mediatek.com>
-Subject: [PATCH net v2] ipv4: protect skb->dev access in ip_mc_output()
-Date: Thu, 17 Dec 2026 11:42:06 +0800
-Message-ID: <179747892670.67561.5549392180937640002@mediatek.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bgyN0hJa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A253D1F01565;
+	Thu, 17 Dec 2026 03:42:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797478943;
+	bh=jnFuL8XmOfexwrtOo2pXXiaiU8CO0aql2dNCGRdQ5NI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bgyN0hJaVciU4e1FSVz+v1/kbNJM30RBW9DtJYZOvqoytaXE+GqQ2grMTfL3IDvEA
+	 LS7FOu7+dV6N/0B48x+cQYbZqUY0LEcDTgFJ+vfuU/VINrsaN7mt7JpKnjZVJuJ8ts
+	 DUjPYEvwSssXatOMARfM+scRpB4VYr+sHI3kVSwMtMTnMfTAOIzxYrE4q4/gcpr79u
+	 6eQ0JlZi3clpucC6kmd2TiobjT8Yxo1KyP5p+QRGfDXr+x8KDHD+urR/dlILmxnBUD
+	 DLi6urMj0szB68HdZYhvBLWf0/rN1/oWX1CCaUY524HWRSmjAFf5dPy4wq/wB3rHz+
+	 JFO7JOHGlWj4A==
+Message-ID: <sashiko-outbox-274416@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/5] sched, livepatch: Fix transition stall for
+ CPU-bound tasks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dylan Hatch" <dylanbhatch@google.com>, "Josh Poimboeuf" <jpoimboe@kernel.org>, "Miroslav
+ Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>, "Joe Lawrence" <joe.lawrence@redhat.com>, "Song
+ Liu" <song@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Shuah
+ Khan" <shuah@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Sebastian
+ Andrzej Siewior" <bigeasy@linutronix.de>, "Thomas Gleixner" <tglx@kernel.org>, "Clark
+ Williams" <clrkwllms@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Len
+ Brown" <lenb@kernel.org>, "Jiri Kosina" <jikos@kernel.org>, "Ian Rogers" <irogers@google.com>, live-patching@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261217032833.1541166-4-dylanbhatch@google.com>
+References: <20261217032833.1541166-1-dylanbhatch@google.com>
+ <20261217032833.1541166-4-dylanbhatch@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,105 +70,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-X-MTK: N
+Date: Thu, 17 Dec 2026 03:42:22 +0000
 
-In ip_mc_output(), skb->dev is assigned directly from rt->dst.dev without
-holding an RCU read lock. During concurrent device unregistration, the
-route's device pointer can be replaced with blackhole_netdev and its
-reference to the old net_device dropped while ip_mc_output() is still
-using skb->dev.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] livepatch: non-preemptible stack unwinds in __schedule()
+  during transitions
+--
 
-In the multicast and broadcast loopback paths, ip_mc_finish_output()
-replaces the cloned skb's dst with a loopback route while keeping the
-original skb->dev, and passes the skb to dev_loopback_xmit() -> netif_rx().
-With RPS enabled, get_rps_cpu() then accesses dev->_rx on the stale or
-freed net_device, leading to a kernel panic.
+commit d63c188aeb64d29a5061aac55b4ee86e7abcebf2
+Author: Dylan Hatch <dylanbhatch@google.com>
 
-The following NULL pointer dereference at offset 0x48 was observed on a
-6.1 kernel during concurrent UDP broadcast transmission and AP interface
-unregistration:
+sched, livepatch: Fix transition stall for CPU-bound tasks
 
-  Call trace:
-   get_rps_cpu+0x48/0x244
-   netif_rx_internal+0x13c/0x174
-   netif_rx+0x4c/0x14c
-   dev_loopback_xmit+0x110/0x128
-   ip_mc_finish_output+0x80/0x138
-   ip_mc_output+0x170/0x308
-   ip_send_skb+0x68/0x100
-   udp_send_skb+0x1c4/0x384
-   udp_sendmsg+0x7c0/0x8a8
-   udpv6_sendmsg+0x1e8/0xb74
-   inet6_sendmsg+0x5c/0x7c
-   __sys_sendto+0x178/0x1e8
-   __arm64_sys_sendto+0x28/0x3c
+This commit removes the TASK_FREEZABLE check from klp_sched_try_switch(),
+restricting it to SM_NONE and SM_PREEMPT schedules when TIF_PATCH_PENDING
+is set, and calls resched_cpu() in klp_send_signals() to force running
+tasks through __schedule().
 
-Use skb_dst_dev_rcu() under an RCU read lock covering the synchronous
-loopback and output paths (including the ttl == 0 early return), matching
-the read-side protection added to ip_output() in commit 1dbf1d590d10
-("net: Add locking to protect skb->dev access in ip_output"), and already
-present for IPv6 multicast loopback via ip6_output().
+> diff --git a/include/linux/livepatch_sched.h b/include/linux/livepatch_sc=
+hed.h
+> index 065c185f27638..2ab45b090e3f0 100644
+> --- a/include/linux/livepatch_sched.h
+> +++ b/include/linux/livepatch_sched.h
+> @@ -11,15 +11,18 @@ void __klp_sched_try_switch(void);
+> =20
+>  DECLARE_STATIC_KEY_FALSE(klp_sched_try_switch_key);
+> =20
+> -static __always_inline void klp_sched_try_switch(struct task_struct *cur=
+r)
+> +static __always_inline void klp_sched_try_switch(struct task_struct *cur=
+r,
+> +						 bool try_switch)
+>  {
+>  	if (static_branch_unlikely(&klp_sched_try_switch_key) &&
+> -	    READ_ONCE(curr->__state) & TASK_FREEZABLE)
+> +	    try_switch &&
+> +	    unlikely(test_tsk_thread_flag(curr, TIF_PATCH_PENDING)))
+>  		__klp_sched_try_switch();
+>  }
 
-Fixes: 4a6ce2b6f2ec ("net: introduce a new function dst_dev_put()")
-Signed-off-by: Qian Hu <qian.hu@mediatek.com>
----
-v2:
- - Add Fixes: tag (Willem de Bruijn).
+[ ... ]
 
-v1: https://lore.kernel.org/r/179739371847.2042252.6746823699297904987@mediatek.com
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index 514c4b5290244..58582bfe7201c 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -7269,7 +7269,8 @@ static void __sched notrace __schedule(int sched_mo=
+de)
+> =20
+>  	schedule_debug(prev, preempt);
+> =20
+> -	klp_sched_try_switch(prev);
+> +	klp_sched_try_switch(prev,
+> +			     sched_mode =3D=3D SM_NONE || sched_mode =3D=3D SM_PREEMPT);
+> =20
+>  	local_irq_disable();
+>  	rcu_note_context_switch(preempt);
 
- net/ipv4/ip_output.c | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+[Severity: Medium]
+Can running klp_sched_try_switch() on every SM_NONE and SM_PREEMPT entry to
+__schedule() inflate preemption latency for RT tasks and burn CPU on
+repeated failed unwinds during a livepatch transition?
 
-diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
-index 94a40e7ed..5c60c1b49 100644
---- a/net/ipv4/ip_output.c
-+++ b/net/ipv4/ip_output.c
-@@ -367,12 +367,13 @@ static int ip_mc_finish_output(struct net *net, struct sock *sk,
- int ip_mc_output(struct net *net, struct sock *sk, struct sk_buff *skb)
- {
- 	struct rtable *rt = skb_rtable(skb);
--	struct net_device *dev = rt->dst.dev;
-+	int ret;
- 
- 	/*
- 	 *	If the indicated interface is up and running, send the packet.
- 	 */
--	skb->dev = dev;
-+	rcu_read_lock();
-+	skb->dev = skb_dst_dev_rcu(skb);
- 	skb->protocol = htons(ETH_P_IP);
- 
- 	/*
-@@ -406,7 +407,8 @@ int ip_mc_output(struct net *net, struct sock *sk, struct sk_buff *skb)
- 
- 		if (ip_hdr(skb)->ttl == 0) {
- 			kfree_skb(skb);
--			return 0;
-+			ret = 0;
-+			goto out_unlock;
- 		}
- 	}
- 
-@@ -418,10 +420,13 @@ int ip_mc_output(struct net *net, struct sock *sk, struct sk_buff *skb)
- 				ip_mc_finish_output);
- 	}
- 
--	return NF_HOOK_COND(NFPROTO_IPV4, NF_INET_POST_ROUTING,
--			    net, sk, skb, NULL, skb->dev,
--			    ip_finish_output,
--			    !(IPCB(skb)->flags & IPSKB_REROUTED));
-+	ret = NF_HOOK_COND(NFPROTO_IPV4, NF_INET_POST_ROUTING,
-+			   net, sk, skb, NULL, skb->dev,
-+			   ip_finish_output,
-+			   !(IPCB(skb)->flags & IPSKB_REROUTED));
-+out_unlock:
-+	rcu_read_unlock();
-+	return ret;
- }
- 
- int ip_output(struct net *net, struct sock *sk, struct sk_buff *skb)
+Because __klp_sched_try_switch() runs non-preemptibly before
+pick_next_task(), an RT or SCHED_DEADLINE task preempting an unmigrated
+task waits for a full stack unwind and an O(F * |klp_ops|) scan via
+klp_find_ops() before it can run.
 
-base-commit: 11c49aab69561fecbf7640c5e0bd6c5d74f5fa84
+When klp_check_stack() fails, TIF_PATCH_PENDING stays set with no backoff,
+so an unswitchable task repeats the unwind and klp_ops scan on every
+schedule.  On arm64, s390, powerpc, and x86 with CONFIG_FRAME_POINTER,
+every preempt_schedule_irq() repeats a failing unwind on the exception fram=
+e.
+
+In __exit_to_user_mode_loop(), _TIF_NEED_RESCHED calls schedule() before
+_TIF_PATCH_PENDING calls klp_update_patch_state(), forcing rescheduled user
+tasks returning to userspace through a full stack unwind and klp_ops scan
+right before they would switch in O(1).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217032833.1541=
+166-1-dylanbhatch@google.com?part=3D3
