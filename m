@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530614;
-	b=iTiQZlCmcmlpw4Oek2V+otmqfPcJCFNd4VaphK966cpEEUeaNyjyKcjnyF/W/8SYLjrk
-	 AQKgNw9S1niLkdFySHO3nQcbP7FqyS0LyJHYrN2uLshgwmWeKEh0/hLpf8lX6P61lNxuQ
-	 DgaUFQlent+J1UkkBQrW/vKaE+ZzI6zTFDqejQRQOG03sBXZH0atKuqwLRYb6mmnrnca3
-	 7T9Y6HdWoY8dHeU/KEzyp0E0aVyA82kSlsuHeWYhwZwqoAIJ6w3btwB68pOBR9iKXkeaA
-	 2/g7lhf/9E69yJq70SGUYpR/iLRYgztMvHOwUtom+AU0jGTu2Cs3EiSDSZaSECATQQA==
+	t=1797530615;
+	b=esQ2RZNyaZOlQcDLeKZkAN1+jh3dUCg13Ocwk3hdiYnw5twYNRylx6oitQFchCg/lNjT
+	 IgsWISaL/ahrO2RgFrT3CJgWZ+4LTgcbv3zn2Es5kocMecFCq1JrejTvYPfy+IfDWfAfO
+	 Dz8oFED5x//WuU3gj+TwDmY2YyZhP8xNy7rFm1F1hYZ+QCqKRugEURlihnMfMNSuT75+B
+	 bzaUZygNy3CL9r2Entx6wBEsmyC2oYpuIzIqvoWpUNE5SlVRpwNqNt9bp8RCBQUdAU1xB
+	 LVphJNusni6WBexqgui1RZ6fXyaD3/Ka6Ia2DYUkVU3ctqaonm1rP5vbJ8Avt8Qf5FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530614;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=7P1OxhlmFGvZRMt2/2KDlBf2KYLOI3GulI+U5Iv9YzU=;
-	b=NdZvogK0tST3Z4mY/VMi7R1JChKOaXiRIftdenXlIhtulysil3FVtivxbEGPDGH7PDSm
-	 ZpKG30ZhJoj3tD4kAw5hPTGFvZgHkQ7tuT+dIIGgyVRDlCsFNDAql/Q3dagxo2T4pjb+n
-	 OMT3s49HMriznMUSkoxh41WyDHBwtAJlDhMNLVw+kHYiTKrWE8gLYivDg0p8m9Ailiv+x
-	 /WuMwaWcEzmMlsnmF3+hmZPMbJUunRQmJE3HtVWj4AvLbAnHfSuWEJfAM76RQ4hy+zsrp
-	 3Yxbub1RSowRdkUqswm9XxHeQSjI9GX1pqKrktbkZpOX5frurWWKBPyFoDxfDyuPHaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530615;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=BV4XTiotw24fLkhXESO5iuoh/jUReCxYLkwAimvg/OE=;
+	b=gkTA4fbF+QLC97VIg4Ut1A4sHTLJ29PvCfkTd3wSD6mN/DpkJDIx7lFqP/rU68UGLCzq
+	 DwH7Ycjs82zDZiwn3qbIDJv3MVAJmYP0nXVu4ZIdDfj+2jUdPIkNNHkmIp9W+5mAkAV37
+	 BVMhaVYWHClbmjK1T293x7kAcntjg26PwKEawdJdFfQf0R8mcA64W5+fwUzecWzKXFcS8
+	 6fGaskdZiQqyZ3diBiGmQ5gWWNeD9ASH8MAWMnKnqljRHzpnV57Q9HSX2YKIll/jHMtYk
+	 LS6z2eir4xUl/RmNGnuTSrkEzInYsceRTSZzLtQbAV85tOD0h1vFScyXOLcdwpvPhgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ot1d5ydf;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMEDhwCw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0AC606A6B9
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:03:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0AC606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B58A60A2603;
+	Thu, 17 Dec 2026 18:03:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ot1d5ydf
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id AB8AB1A1B0F;
-	Thu, 17 Dec 2026 18:03:32 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7B7AC60439;
-	Thu, 17 Dec 2026 18:03:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 32BB0103C1285;
-	Thu, 17 Dec 2026 19:03:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797530611; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=7P1OxhlmFGvZRMt2/2KDlBf2KYLOI3GulI+U5Iv9YzU=;
-	b=Ot1d5ydfOVOGFXfUDE0AeNiqJkaH/Gf4Nh3fxTI8+sfMd8SHDMjg+pQOSxuNUe9N7nmaw3
-	5GcfOuKAfuEUQCMvjkF5YQ+oz+4Q9Dxua1spQJmNKhR5QuSFQpsBYU/uZcTaMlqbjo6g5j
-	H7lxDzeo9EbbQ0SWKuPuCdc6X18pccqd0H+01Id7AETTdlKFiUqhDj0xJDocbaO56zRc59
-	ZkOC1EtBR/sAbYG5pFd9CRJcrlG+rB0q8sCBAnhI2XLsqQ5HK7fciOQKCeqiIUJiiGAXNG
-	IStrr5XDxZrlyY7wBXG1UjcFwDuWNdqT/OTg0iVsPkedxInUT6yn0BnFG3yVxQ==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMEDhwCw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAF101F000DA;
+	Thu, 17 Dec 2026 18:03:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797530615;
+	bh=BV4XTiotw24fLkhXESO5iuoh/jUReCxYLkwAimvg/OE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JMEDhwCwmcpECibiHYSYVH87Jp5wCZxfVCdeP5A0arJHZnTi91xHDfrttJ/fzFDLJ
+	 vZq5tgs3CFTHTCYhWRPZFkuLpsHwAl774doEZbDiBWCXtyYpDbbayQR09b/NW2srM2
+	 +yV4+CYZ0gJj8PNDp8CiLOX22dzeIxtLyGiCD1C/3n1vo9aAEG/NOouy12OTJY1U5f
+	 QmzksplaFAgVidqtImb/7yLz9GwfiAJhgpa/aMTpvPWF3eJqhTbpqMvyYQJcTzrw8u
+	 kEGqZpdX6nZgKHf4VW2LDiJm29tgvtdv8LxugiKdegq0ZJ0olehB8st7Y7VMs/JE5b
+	 0TLTgitIPiKAw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Douglas Gilbert <dgilbert@interlog.com>,
+	linux-scsi@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 02/12] scsi: scsi_debug: Abort COMPARE AND WRITE on short data-out fetch
+Date: Thu, 17 Dec 2026 18:01:43 +0000
+Message-ID: <20261217180314.3449707-3-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+In-Reply-To: <20261217180314.3449707-1-lee@kernel.org>
+References: <20261217180314.3449707-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,42 +62,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 11/24] drm/connector: Fix comment in
- drmm_connector_hdmi_init()
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-11-3e838d2231b2@collabora.com>
-References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
- <20261217-drm-conn-hdmi-cleanup-v3-11-3e838d2231b2@collabora.com>
-Date: Thu, 17 Dec 2026 19:02:41 +0100
-Message-Id: <179753056176.816964.2875101421285055443.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On Thu, 17 Dec 2026 15:08:44 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
-> The comment related to the computation of maximum TMDS character rate
-> refers to a non-existent caps->max_tmds_char_rate, a left-over from the
-> early stages of development.
-> 
-> Update the statement to reference hdmi_funcs->supported_tmds_char_rate.
-> While at it, replace the incorrect "determinate" with "determine" in the
-> same comment block.
-> 
-> [...]
+resp_comp_write() allocates a zeroed buffer for the compare and write
+payloads and fetches host data via do_dout_fetch().  If fewer bytes than
+expected are transferred, it logs a message only when verbose mode is
+enabled and proceeds into comp_write_worker(), silently overwriting
+target blocks with trailing zeroes.
 
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Fail the command with DID_ERROR and jump to cleanup_free whenever
+do_dout_fetch() returns fewer than dnum * lb_size bytes.
 
+Fixes: 38d5c8336e60 ("scsi_debug: add Report supported opcodes+tmfs; Compare and write")
+Closes: https://sashiko.dev/#/bug/linux-9c53eaf2-85e9-4f3c-bca9-408b926e71e2
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+
+v2 => v3:
+ - Rebase onto updated patch 1 and latest linux-next
+
+v1 => v2:
+ - Rebase onto scsi/for-next (no functional change)
+
+ drivers/scsi/scsi_debug.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
+index 3c8852cc2af7..cd15fc6c120d 100644
+--- a/drivers/scsi/scsi_debug.c
++++ b/drivers/scsi/scsi_debug.c
+@@ -5787,10 +5787,14 @@ static int resp_comp_write(struct scsi_cmnd *scp,
+ 	if (ret == -1) {
+ 		retval = DID_ERROR << 16;
+ 		goto cleanup_free;
+-	} else if (sdebug_verbose && (ret < (dnum * lb_size)))
+-		sdev_printk(KERN_INFO, scp->device, "%s: compare_write: cdb "
+-			    "indicated=%u, IO sent=%d bytes\n", my_name,
+-			    dnum * lb_size, ret);
++	} else if (ret < (dnum * lb_size)) {
++		if (sdebug_verbose)
++			sdev_printk(KERN_INFO, scp->device,
++				    "%s: compare_write: cdb indicated=%u, IO sent=%d bytes\n",
++				    my_name, dnum * lb_size, ret);
++		retval = DID_ERROR << 16;
++		goto cleanup_free;
++	}
+ 
+ 	sdeb_meta_write_lock(sip);
+ 	if (sdebug_dev_is_zoned(devip)) {
 -- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
