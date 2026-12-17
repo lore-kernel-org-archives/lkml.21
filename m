@@ -1,100 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797480778;
-	b=afV/1hMoFrGFun6fnP46qvZ/Bnk2viCRycXbzR5bCAfoUSiqRqt+gzKwLoFUJj5fGBA2
-	 4GTTomoR+zmi7fK4oqqP1cwVwoQiF04h7YNHZ8NHqz35hzbUkA7NYc3stl6eMjK1i7QDg
-	 XZajgj+tMKBhvseJEN2zBNTfhndQn5FDL/jKkOJIBTNp+VAKIT09OH70jxIc5JyqcWSot
-	 wz18r2LxvZalR1wbSs4T21kCsL89fmbsoQfEb7XqMtUT+zabMhO2Yw4Ds7DO6/qdpIDgz
-	 4iKN4dkTyGHKhEov+462TA95NxdzwXaZOjNeo3malbxuSNMqyzsgHZs87rWPj4NgLEA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480778;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1NrJ0Y61dAig9WTtCldIGqPkRm91/EaKDDuQK3eHkqk=;
-	b=rN9X8F+NhixgbyelKOSSFpdmMak6Gh9bM3jR9voGq3gJLaUrfH1zo/1/WJ7Nipx0zeZ3
-	 I1fWMbfv54WRsR8Rat0Wa01CszFE8EwEnLbLbpElrfXkIhi8XeYF/+eSjoKGRRyWHhKAi
-	 KQdqr9pmKaplJ4syQzKOKnqqaGEe5gItzyMV2PEVkKNhFoxx26mpA540RoMo61QMjuFY+
-	 us9zVIMKz6OTE4tAUYDcviDFPx9i7pch5sHJrHbGj3B79fQ3VhtqwV6z3j5Zwcaasr0jM
-	 7xFRa8JWlCYPtgZVkBdRuKijfeLnjb/jsD4H9btqSrrfm6Rtp8lDH6vWlN5PPNPjyzQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=futuring-girl.com;
-	spf=pass smtp.mailfrom=futuring-girl.com;
-	dkim=pass header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=I12yIzwU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.27
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797480812;
+	b=yB5ZAOnqrCYjjPlUnKacqzGRSkjMFkhkbUGr2oLRDF8t0tmIS0VChekCR+gGo9lXYbbi
+	 +Hg8f27vvKpKPsIB0UhwGo4ziIOCb0OQ565nagd9s3PUSO0DrSiMzsEThuxmILDOhRzXU
+	 aSY7b02AaJWJvvqgbWMaTFqC99if+nCLK7jzOEYJeBWcLUFX3oMQBbaAjNwxqNMeT6zUK
+	 WETbu+0MDPLgje1y2VUAau1AXfYFf3wlD8oh1ER1tcmV/wqDbR8bZl1/Za5Nex7pWKlAc
+	 R3XGHO5lLZbmq/SC34DaWJKi+Kq3lO9GO9MGkc79hIFHcXTi+y9kPbBH/UK3HnIAb4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480812;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
+	b=C/mI9I3ZrjD7Oeyfqw1RnweAudSuF9ldF+WrhCEc9/kpidSszEMwhnLLXCky2hacZ4D5
+	 Y3iPK7CMmW89KEetUjL/rU7cnQHYFiod7t7jRBMH7RZmW2uN5EyHX+Kfugv+M0GiltR3Q
+	 g4benkx9sz222FILvFIE9ZbofEqbkNP3BLQ1XzHQPv1GlQiYM/ECSQqmaP4TTtM+u7Vke
+	 S1EFwdExQRUUTlUEbpbKjWOxPN4OKsahfOIZY9ifqJUHZtUaE3soPChPd4IxA1Tqiz+yY
+	 xIU0cJCuUsTYQjAtzS9gxtRlumCr7RfRJHSPo+miCDXmEqMF08KcaJatVXTEQ8A6DrA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	arc=none smtp.remote-ip=95.215.58.27
+Received: from mta1.migadu.com (out-27.mta1.migadu.com [95.215.58.27])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC74606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:12:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC74606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=futuring-girl.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=futuring-girl.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=I12yIzwU
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so349910a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:12:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797480776; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TvDOvi6RjOvQaaJtLWnl2DlObfjS2ps51dzk/7uvmod+NgLiI7Q5N88mafm4NviNOx
-         +93ZC/X31XDHM7wFm4+DbokHmxphTAbpLISD6qEynR1WK/IvSZtKAIRqmwTJZUSnHN3x
-         Hv8d7mTu3mKiblvr06Gk0FiGfzZR8muW5+YGY6UPXpG1ylhMwbl7dExdli2Uwq05r8Po
-         PwJuiwPhFL97YBpp3O1AdWt3r4kPJzuUAAR8dQWTyj6s3lFcI1nDuPfKdQ1ZA4Ouzw2c
-         IcK3IUkanQOt+Eyv31Eie+1rCAMW0vgPkmheu03+h6fbXKscYzMphN6ZFPwKvqSe/g6o
-         lwsQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1NrJ0Y61dAig9WTtCldIGqPkRm91/EaKDDuQK3eHkqk=;
-        fh=OuqAPLbUaeegmpV9FDWmldyy2YTTI4mKUmUB+k5L+TU=;
-        b=B9eVYiSURoZ3IFAaSJUXxzHvTQ8bG1D1v1Bb+pV+UV7n5KKCZKVSnD6EagaXltXeSj
-         9x3qepZusm78uC7hJBJ7bC2VVuL0Dslx4PaxvcX+bx5TFraVzmN9NC44pnde07SYYWIh
-         Ho/q9k4QJXaka0GgYOPGTfWZ+JuDnN0djFJxYZqeFh86hNq53ReNnMaLgPDxdWmA0Xbp
-         wDjDB1bOBgRP/7MiK/NETmP6XHL1CHBfcDQHPTDgxKZOKQlij4gxRKPBkiKXFfHSGv/V
-         u8I+SCWYRD3HoUVCUPX2ctSqsvK9QyuS0pqqQrYcfRgpqk/6QDs+JNfU9UJe1yRI5F58
-         bksg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=futuring-girl.com; s=google; t=1797480776; x=1798085576; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1NrJ0Y61dAig9WTtCldIGqPkRm91/EaKDDuQK3eHkqk=;
-        b=I12yIzwU41a2MA+gPO3P/BTJkWMG7GrV2j407CeYRQEpongMvEa0PkMgRvnqMj2/cz
-         bT1ATCjENcrPtt7DQYvIle8wn31mJ6sOabJJm1zmRM9NK0mFBPE2dMDqeqGRQeu3Y4oq
-         lIglIsnvO65UxdWwyzm+ONTWpuwr9OCsV5d2xUaPh7GC3iJCLJWlJW/O8l54iL79lyOy
-         xT+koa8+wTcI/BLRIgrqoo1BViw3zsgC8cI6JIsnD6n7E8FIaOYIhT7I/VtKgUyEHdaW
-         Icc6L63pjT4CDLfXhsPWr8Xyh4E37KA6TMU+TMonhmS0aHJQVv4cPaDxoZQ+ws/2IAzK
-         AD5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797480776; x=1798085576;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1NrJ0Y61dAig9WTtCldIGqPkRm91/EaKDDuQK3eHkqk=;
-        b=iVYTiLmGykd4s0biSaMoA6pR5m1VGwokyu5Su7vwHEPqwmsN76shOdXeiNeKRx9chu
-         AClXsI40C4avt0jrNgAPrBD14CZ1/SFyueOEC307MwErlUrv6o/EI5mi7IR7h/3tJ9+q
-         IsPCBZh8BTrS3jxCZdX2dPrrmfgqXQmtaaa43sT5Fy69CL/vWum50qRpwehHk/3b+FFP
-         CKaCjPwgrd3hSttD+0zyTYAU35BscmULUcaFx/5kT/c+BfBCm5/O5vag9GH2vRCcuxJW
-         +v7QisisuwOEAt5FUU9WcyS+fnLWu55uGXtEtsEwKTscrSiFubu5MpGGJDTPEIpXcjrb
-         vgOQ==
-X-Forwarded-Encrypted: i=1; AL+hErGB/+WR/2frEi3QCWygEZgPLedRHd0Sj+po0uCqRdJoJyUrJEsbMgIc0zCPCbK7MvkhZI//Zb4stpqDgZ4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWLNy2g7oTBKHe0N9l3Vk0QUmTel4U/jbQNixe91+ucXkh8X9t
-	x9/UDoTio8/I8VLdupHkBHauC1mC9Y753rAKwa58k9TDJu3zUbA6SeG1bM8jowz2Smoxkyt2nIx
-	YsFFj2K26jl/3unz9Q7HTQdVIiIUxm38y6PnwdCEbGw==
-X-Gm-Gg: AZFdTZfOmnIjp1zQHFigJ9G4NLSK+n/KOtW77kiYBObn7jQzKLoi6/36HUazTGGtGop
-	6L1pkq3YeYqw0Zfzc62pKG3Nk+uZftfo5hag/ZsOJrBKk5okpl4KSuzARebOSwFTcmgmI1cL1rJ
-	85J/wdz5Kj6Qq129Kw1MjHdeQvCaxLwz1TLM8O52eBAXeo3swbBQOzNRMdwAg/kFnRuv3tJXboS
-	nixLccCsNp63rciraClMhDVyG5H+FN4j/zGyZOwYcDmRxcZf+9GGQBDISkYSGrjpz+7wAFEgEKo
-	7VMBYhG3pmqQLN3plmN33adRi4xQFaIbbIr2bKp/APc9/HSVxSjNRf+QA57n30wVddPOMox54ZA
-	9/sSC6r4hob9wkGuXPVU5nRPhCw6ma4kXL3fvWWaBPJ+V30UQEGKS1ay8Kvw=
-X-Received: by 2002:a05:6402:a0cb:b0:6c9:1b63:eff0 with SMTP id
- 4fb4d7f45d1cf-6cb3557d473mr248389a12.39.1797480776095; Wed, 16 Dec 2026
- 20:12:56 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8310C606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:13:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8310C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797480804; v=1; x=1798085604;
+ b=VNEht9RJVvSDxZpXJ9nTCORkwPighlRSqoYf1oEW7hsZQmm/yF7O45DMML+0z1qOu6/GUo3o
+ 4AEbYucT2/ksL2jXeHRFjb7lIL0KaiC3OA8RbVKLSpOX+bnWb7AtcU+az8YKcwpjf2N/+4M5Zvh
+ u9ScctVvsW2D0EuXuF2GBvqk=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 931437447141a998;
+	Thu, 17 Dec 2026 04:13:23 +0000
+X-Mizu-Trace-ID: 931437447141a998
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,63 +54,218 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261216145342.712504757@linuxfoundation.org>
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-From: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
-Date: Thu, 17 Dec 2026 13:12:39 +0900
-X-Gm-Features: Aa3M54rTo6KNOKG2BS-X2bNnMprfYCJ5bCseTqc1jgPxODbVPCV8o64KaRDXpzE
-Message-ID: <CAKL4bV54HQY3pCb3jN29CCeSpkBo5n4Q7-1UyXaeucQMAKU03Q@mail.gmail.com>
-Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, 
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, 
-	patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, 
-	jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, 
-	rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, 
-	achill@achill.org, sr@sladewatkins.com
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
+ and their pages
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
+Date: Thu, 17 Dec 2026 12:12:45 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Alistair Popple <apopple@nvidia.com>,
+ Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>,
+ Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>,
+ Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>,
+ Ryan Roberts <ryan.roberts@arm.com>,
+ Usama Arif <usama.arif@linux.dev>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org,
+ kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org,
+ amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev,
+ linux-mips@vger.kernel.org,
+ linux-sh@vger.kernel.org,
+ linux-doc@vger.kernel.org,
+ Phillip Lougher <phillip@squashfs.org.uk>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>,
+ David Sterba <dsterba@suse.com>,
+ Chris Mason <mason@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Dan Williams <djbw@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>,
+ Jan Kara <jack@suse.cz>,
+ Vishal Verma <vishal.l.verma@intel.com>,
+ Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>,
+ Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Pasha Tatashin <tatashin@kernel.org>,
+ Lyude Paul <lyude.paul@maintainer.cc>
 Content-Transfer-Encoding: quoted-printable
+Message-Id: <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+ <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
+ <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
+To: Zi Yan <ziy@nvidia.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Hi Greg
 
-On Wed, Dec 16, 2026 at 11:54=E2=80=AFPM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
->
-> This is the start of the stable review cycle for the 7.3.10 release.
-> There are 1124 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Fri, 18 Dec 2026 14:51:41 +0000.
-> Anything received after that time might be too late.
->
-> The whole patch series can be found in one patch at:
->         https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-=
-7.3.10-rc1.gz
-> or in the git tree and branch at:
->         git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable=
--rc.git linux-7.3.y
-> and the diffstat can be found below.
->
-> thanks,
->
-> greg k-h
->
 
-Linux version 7.3.10-rc1 tested.
+> On Dec 17, 2026, at 12:03, Zi Yan <ziy@nvidia.com> wrote:
+>=20
+> On 16 Dec 2026, at 22:20, Muchun Song wrote:
+>=20
+>>> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
+>>>=20
+>>> This series uses the PG_folio page flag (reserved by commit =
+b26c65bedbff4
+>>=20
+>> Hi Zi Yan,
+>>=20
+>> I'd like to understand the semantics of the PG_folio page flag, both
+>> currently and in the future.
+>>=20
+>> Judging by its name, my impression is that it marks whether a page =
+(or
+>> a contiguous memory block) is part of a folio. I understand that's =
+not
+>> what it does today =E2=80=94 it seems more narrowly scoped. Is the =
+intent that
+>> it will become a general "this page belongs to a folio" marker in the
+>> future, or will it remain a specialized flag for a specific subset of
+>> folios?
+>=20
+> I want to clarify the definition of =E2=80=9Cfolio=E2=80=9D first. =
+folio was added by
+> willy to represent a chunk of memory managed as a whole (order-0 or
+> compound pages), but as willy converted more and more struct page,
+> we discovered that the initial definition of folio is too broad and
+> wanted to limit it to only rmappable memory, i.e., anonymous memory
+> and pagecache memory and give other kinds of folio different names.
+> More details can be found at: =
+https://kernelnewbies.org/MatthewWilcox/Memdescs.
+>=20
+> To answer your question, PG_folio is going to identify rmappable =
+memory
+> only. For other types of pages, we are planning to have different
+> structs for them. For example, we already have struct slab and
+> struct ptdesc, where the former can be a compound page. There will be
+> more struct page types coming.
 
-Build successfully completed.
-Boot successfully completed.
-No dmesg regressions.
-Video output normal.
-Sound output normal.
+Thank you very much for sharing.
 
-Lenovo ThinkPad X1 Carbon Gen10(Intel i7-1260P(x86_64) arch linux)
+>=20
+>>=20
+>>> "mm/page-flags: remove PG_private") to identify pages belonging to
+>>> non-hugetlb rmappable folios, and stops calling into rmap for =
+user-mapped
+>>> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
+>>> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+>>>=20
+>>> It is on top of mm-next-2026-12-16.
+>>>=20
+>>> It is almost the end of the year, but I would like to push this out, =
+so
+>>> that people are aware of the fundamental changes in MM.
+>>>=20
+>>> Happy New Year! :)
+>>>=20
+>>> Background and design
+>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>>=20
+>>> User-mapped driver/kernel pages have no anon_vma or page-cache =
+mapping for
+>>> reverse-mapping walks; calling into rmap only maintains mapcount,
+>>> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
+>>> rmappable-folio invariants in rmap (see the TODO in
+>>> __folio_rmap_sanity_checks() in the base tree).
+>>>=20
+>>> For ordinary buddy-allocated folios, PG_folio is set at allocation =
+time in
+>>> page_rmappable_folio() on every page of a non-hugetlb rmappable =
+folio
+>>=20
+>> This is really frustrating. HugeTLB is getting singled out for =
+special
+>> treatment again. I haven't looked deeply into the code =
+implementation, so
+>> I just wanted to ask: can't we really unify this?
+>=20
+> It is the other way around. HugeTLB has its own code path in rmap =
+code,
+> that is why it does not get PG_folio. HugeTLB even does not have
+> PG_large_rmappable set in current code base, so a lot more effort will
+> be required to bring PG_folio, which can be seen as PG_rmappable for
+> any order, to hugetlb.
+>=20
+> There were discussions on removing hugetlb special code and merging =
+hugetlb
+> into core-mm, but none got into real code changes. Adding PG_folio
 
-[    0.000000] [      T0] Linux version 7.3.10-rc1rv-g8542642e70b9
-(takeshi@ThinkPadX1Gen10J0764) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU
-Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC Thu Dec 17 12:15:34 JST 2026
+This is a wonderful vision.
 
-Tested-by: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
+> to hugetlb in current code base would add more !folio_test_hugetlb()
+> checks in core-mm.
+
+Again, this is really frustrating.
+
+>=20
+> Why do you want hugetlb to get PG_folio?
+
+Just curious. Because as you said PG_folio is meant to rmappable memory, =
+but
+hugetlb is also rmappable.
+
+Thanks.
+
+>=20
+>=20
+> Best Regards,
+> Yan, Zi
+
+
