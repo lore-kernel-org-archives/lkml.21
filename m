@@ -1,61 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507845;
-	b=q4nqwx0P33eNPKL84r5D0zerQrCNfi83cIdrDHaQr4QtG9W26DCnE3If4D20vdCe+byh
-	 pdX4db7joy0oKaW4I4mw3pWzfyb3bXRDWCCJSX3Y+TCZkWh0zr919wt5ONZvtYeO2jcSk
-	 9geU2+SsFwsuDwsV8uNDPXJDAzfoPTRmc69B1mOXyrooHnn2aAFxwMLlpIAwjfkGWiTo2
-	 gwZi2vuYAheHsZOCS2Qny/U9yQT0b12S1SugOI/Njx+QdeqEL2fWFyIg5Q4WydxDxrtdY
-	 9lTVKAWvq/nKaIb/JLspTdE6Dl17o9W9OAz9UKcDmfWSJ0guZzh5Da1G5fvi0C3MLew==
+	t=1797507844;
+	b=ULc6QG+aNkDPNOc3HVBax/O20DaH/+A5z24v3JTeMCrkmIpaKpmxA60KfF0VDVsXSGMH
+	 dp/GNmWM8+NF+uDSwrHv+k5ZTuxY6L2/tCu/OHojomRfWaj9EBe5cGuF6X6aTDy0KRipc
+	 z/6CLly82ApGsHBgHQCH1+LFDVumD29llGaedSPER4s8FJTpibqp+Lcph5Xp4jnCTu0si
+	 myrzt2/gchpqXJXqKxciLc0lM5NukqD0idX4wOh2MXk6YXoXlUavPgle7Iwl6TVOAkwgJ
+	 HVIjkvTxKDLYYiXPGR/2ww2us3kTz07T6CuBSKbPsI/hVTxxfAY3/Q3p6h91I+zub8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507845;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zP7dpl5irFNeuKrQXPS0biMr7c1I1Ndq2YpbRd+xXV8=;
-	b=Ho2JdgKqaLFMRJk2MPDhWtHaiyq35jFdpVJHIe8gAF4RvY+1oM8w3TO9moU8vuHaW8MF
-	 E9lwxTOQ4bBuaedTkRHp2MQylhtCAr32s2gDaGrXHHa6IQpn87gWJ+d7+8X89xlgDJo8k
-	 AVfyb1Nbig2tka/+6w/bZYuyoYv4HHB70KqsC5ovCOJrgzBbB/ECdIBCYSMGpP2v6lEjP
-	 JElSU8BbhuPpUkZezDpIhIqT7LwbJiX2SZ3yIX0aspPX0i6zMQAocPop0ZdIapZQ07n4R
-	 pRd+fNGn1R3liAFlYTVFukOjqcZBsesY8jHo8dsfhbHj5+lKz+feX6ij0jxkq4JC/sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507844;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9LDvFJb/hMoUHiPh1I1yLvRcuLJhLu64wdyfRUt00IE=;
+	b=ShtcZdbKxitC50kMmPcLVfw30jnH5pFWVXPA8oddRbMPtKCAULTKugYI+AneQulWnnI5
+	 WUo1h/wujv4gORB9cIY1qj0i8ri5GNyErfnZr7YZWUVosiZeuVPO24n6+zGPZwh9VsX5e
+	 6PxAbX6qFIiDekDj5Iv09HFiN/SlxC2Wm+ilXuoHvx0aTAjbtlH1INsFna/p83jVQjM6w
+	 8qJZK5QegNWUi1ogcBEgOO/o9p6kOUpSTk6RqhQvq6G6VU7J+TUeekc8PYZSHifZHyjTs
+	 sM5eAgydQw2tmRu2b42RiNIXCTV/WvXhlWopiVVx58dFv4Cg/5vOuk04kYQSX79OlEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUdrriQG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9JT6T6B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9141606A338;
-	Thu, 17 Dec 2026 11:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B3C606A31D;
+	Thu, 17 Dec 2026 11:44:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUdrriQG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28E91F01564;
-	Thu, 17 Dec 2026 11:44:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9JT6T6B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50CE71F00936;
+	Thu, 17 Dec 2026 11:44:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507845;
-	bh=zP7dpl5irFNeuKrQXPS0biMr7c1I1Ndq2YpbRd+xXV8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PUdrriQG/xEXDr51Wgqe13kAH6fj6QRP2HYnva/03XDGewIzBXHdmWlKHEtoC5qS4
-	 C+Srfo+Up4VT4JnMo/Ej0+q/OBEzR3LSaTKtnQxyXfxBwCKhvogNdrTnbrbjCE0NT7
-	 BMZ3jIaLZyARrntcWNZKH5bYMeS5wSFLuSrydGLsB82SD4/lFmai4AS44gZXLMgou7
-	 CDDuRvv9BD48d5znHhwBIlrrU+qaHJGHHFmB5mEq75axotC5pJUOOh12Jn4buXBBZJ
-	 nkSh/UJGqZByPzyoR65G3Eiv9FDSstoUHyTYXj9akJaXRB1jpC+hXdrK05HaBYe9yr
-	 vplSssi5U5yWw==
-Date: Thu, 17 Dec 2026 11:44:00 +0000
-From: Simon Horman <horms@kernel.org>
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Daniel Golle <daniel@makrotopia.org>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net v2] net: ethernet: mtk_eth_soc: Free netdevs when
- mtk_add_mac() fails
-Message-ID: <20261217114400.GR192805@horms.kernel.org>
-References: <179696477524.2232737.1081229942572447236@gmail.com>
+	s=k20260515; t=1797507844;
+	bh=9LDvFJb/hMoUHiPh1I1yLvRcuLJhLu64wdyfRUt00IE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=l9JT6T6BODFsdMqlJCAfzjqAsR9xa+KwWFh+uSnQENXjVjguCh2IzSCtNtwv1eqwU
+	 fHkjPEkZUJackJ62yWZ/uYqhkq/I1wIphwXHSAJ5dfJ02z9HifsHpv/kHjYJ3F+l5v
+	 wUjoqLwmahx2sZYyWC0xaQje4QUuxiM3jKFOZbTnL/JFN2QAtlKSh35rXTP20ZG5bD
+	 DeT7MN1WIznnVVbGFXwRoUw2MjAykoVQp1W2FpNZ58C38uuFFlIvo+/KB5QuiXNiuc
+	 AFmqNt4m11LnTaRyKWkaR8B8A5CDj/PJn6fKZjZPSMzFA370MJ3JqiFegLadvBBRLd
+	 o5kDzEr0LqUMA==
+Message-ID: <559b12e6-5c3a-421b-8c04-4aefacf03c53@kernel.org>
+Date: Thu, 17 Dec 2026 12:43:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,52 +51,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179696477524.2232737.1081229942572447236@gmail.com>
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH mptcp-next] selftests: mptcp: sockopt: mask ECN bits when
+ comparing IP_TOS
+Content-Language: fr
+To: Yuanhe Shu <xiangzao@linux.alibaba.com>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, Florian Westphal <fw@strlen.de>,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 04:52:55AM +0000, Alex Guo wrote:
-> mtk_add_mac() allocates a net_device and returns -EPROBE_DEFER from
-> of_get_ethdev_address() without freeing it, unlike its other error exits,
-> which go through the free_netdev label. In addition, mtk_probe() jumps to
-> err_deinit_hw when mtk_add_mac() fails, which is below err_free_dev, so
-> the net_devices of MACs added by earlier loop iterations are never freed.
-> This happens on every probe deferral, for example when the nvmem cell
-> with the MAC address is not ready yet.
+Hi Yuanhe Shu,
+
+On 09/12/2026 08:51, Yuanhe Shu wrote:
+> test_ip_tos_sockopt() sets a random DSCP value (rand() & 0xfc) with
+> setsockopt(IP_TOS) and expects getsockopt(IP_TOS) to return the same
+> byte. For SOCK_STREAM sockets __ip_sock_set_tos() preserves the ECN
+> bits already held by the socket.
 > 
-> Freeing those net_devices is not enough on its own:
+> mptcp_init_sock() marks the meta socket ECT through mptcp_ca_reset()
+> -> tcp_assign_congestion_control() whenever the default congestion
+> control sets TCP_CONG_NEEDS_ECN. That path does not consult
+> net.ipv4.tcp_ecn. The returned TOS then carries ECN bits that were not
+> part of the input, and the full-byte comparison fails:
 > 
-> - Each MAC registers a netdevice notifier embedded in its private area,
->   but only mtk_unreg_dev() unregisters it. The other probe failures that
->   jump to err_free_dev (IRQ requests, mtk_mdio_init(), which can also
->   return -EPROBE_DEFER) skip mtk_unreg_dev(), so mtk_free_dev() frees
->   net_devices whose notifier is still on the netdev chain.
-> - Each MAC has a phylink that points into its net_device and may be
->   registered as the upstream of an SFP bus, but the driver never calls
->   phylink_destroy(). Once the net_device is freed, a later SFP event
->   would write to the freed memory through the stale phylink.
+>   tos 5c != 5e socklen_t 1
 > 
-> Make the -EPROBE_DEFER exit use the free_netdev label, and clear
-> eth->netdev[id] and eth->mac[id] there so that the device is not freed a
-> second time. Move the notifier unregistration from mtk_unreg_dev() into
-> mtk_free_dev() and destroy the phylink there, so that every path that
-> frees the net_devices, including mtk_remove() through mtk_cleanup(),
-> does both first. In mtk_probe(), jump to err_free_dev when mtk_add_mac()
-> fails.
+> Compare only the DSCP bits. Mask tos_out with 0xfc, the mask already
+> applied to tos_in at generation time.
 > 
-> Fixes: 1d6d537dc55d ("net: ethernet: mtk_eth_soc: handle probe deferral")
-> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+> Fixes: edb596e80cee ("selftests: mptcp: check IP_TOS in/out are the same")
+> Signed-off-by: Yuanhe Shu <xiangzao@linux.alibaba.com>
 > ---
 > 
->     Changes in v2:
->     - Destroy each MAC's phylink before freeing its net_device; v1 started
->       freeing the earlier net_devices while their phylink, possibly bound
->       to an SFP bus, stayed alive (Sashiko review).
->     - Unregister the netdevice notifiers in mtk_free_dev(), so the other
->       probe failures that jump to err_free_dev also drop them (Sashiko
->       review). mtk_add_mac() failures now jump to err_free_dev instead of
->       err_unreg_netdev.
->     - v1: https://lore.kernel.org/r/179665778498.1183099.8246812044237467973@gmail.com
+> Reproduced on 7.4.0-rc6 with net.ipv4.tcp_ecn left at its default
+> value of 2, by making DCTCP the default congestion control (needs
+> CONFIG_MPTCP and CONFIG_TCP_CONG_DCTCP):
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+Thank you for this fix, it looks good to me:
+
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
+
+@net maintainers: if it is not too late, please apply this in net-next
+directly (non-urgent fix).
+
+
+@Yuanhe Shu: please next time use the 'net-next' (or 'net') prefix with
+the same people in cc. Or ;for more complex fixes or new features, keep
+the 'mptcp-*' prefix, but only send the patch to the MPTCP ML, without
+netdev@ and net maintainers in cc.
+
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
 
