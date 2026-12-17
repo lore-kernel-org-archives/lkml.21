@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797470603;
-	b=hrOoWgLLrrlSUDXGUfrvAfR8YCHFw3fZDZbG40VHBqsGo8jAy6As09hN0CpG80jDubkb
-	 bAMX5ONbREUrH+rFyfKoz1oqi5WjHs+KOYhpcChBpg5Q3xY1fdYfjBwG3qQB5wRbQikgJ
-	 h/fOm5cn9316pCypFx6jPF510T3q7PvKWR5q22BnE052vYVXCPqjzLLtJaHBWMFItDK4k
-	 XQxsQHxvtvVpgLCskqlo6q+DN9x2UisuUStnmWub9xXsd7urxS+iOsXtHBPsboqvIeXzK
-	 fZYyriW0jBma5BXf/9HOV9cMUZ/Gd1pj6pzgzijtYqRxp/Xchb6AVDhdzO1nOTugFHw==
+	b=5nsI92P69vIcehfuvInRwfIi5DLkCAbFalmzxBOgaTTEmZ0iZw6CfgHeuGNrUL9O2Kop
+	 kjliplI3WNBaLRI1uiZXwJHLbXRUkbJFXA9NgI1ZEeTvuUFvMBx8EpjBztNDDYLJpzvDP
+	 NrHPchtyDWnJCUnnlogAqQ1wtQ3yt8brzTTsDYXGUZaXZLBvP02uzxy04tzqdIdLu17zJ
+	 isWn1K0GhF28KPzSC7wYF4lju1to+uBAY25vDMpXYwudKO3XwREhGBhlXcHjIaE9ukPcG
+	 nC8nwwTJO95P+BCmaCttdoHbx2lZl1wO1qUN2YZUNNefWAx815uyrGwtRH2kSHYuSZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797470603;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Nw0V2TuC0GMc5hUpidJ/yF0LJ0gfNlhTxYQGtqWQVi8=;
-	b=MKlRzYTd5RDduSzzVJvJDulAWCwLo4QD95dCAZWxtU8pDR2gJCWWl9EnCE/dAbATQzSG
-	 Fr5OfqZrUvqVnCvYlaMQHrdy8sYPK3U6OCYzpPzKx0yKIYDQquCkoRIUETP4rnjBRC5lZ
-	 nC4RxUy1clvjxHPDNQdMNOZgDMPW3FBAEIRdM6Ae6TWB5XpLT+Yov0bK5ZqL3/NfOpUDf
-	 PjdpqlrvQzyE1fJOetyAZ/rMHOdY4gjpikPYzMyNcj4vUHXTAi7HolfZpzuGsetQZKffd
-	 JY0MruI/P5P/k2MPqqch3ma0HvTyKlU+DpEa6h4viBA/2aYi7mqx/m5gHJaajDGhUug==
+	bh=dY5COxn7SMbBLxY/xfjjZ3UrplRH0/k8QX4INgKYpNI=;
+	b=2H1zc8zlFZFMWpaNUOO79tJWLket6S0RU+UXvBFpYvXGKJusjzomWviTLa5MKU7VOD5w
+	 sCjv+/YVPjbt+AqQUjj5ve9I9hXTWPriJjiL8zjs6kQUU1iSm8qIE7637oMF/sjvA/396
+	 VejTtrxWlowFd4fXI+JuWeDzNxtNUgriE3U7BkeG/tcFTDYw1oOyCoRSxkE55CvQO9N8t
+	 7+9tk7ZM3UYhR3CfMBAyGTttXXneQTrfiGvr0qHfGW6sTA3NiWdFT4TSYTnSZSLUsNDPX
+	 4sToYiRfLmzy+iLFdgzRzn4yH2mfnjciA0+1gqx9LkfH2Wf6TVXRgrIV9XxjM1cqB3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--avagin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nUe9F8K4;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TqIwC5zD;
 	arc=none smtp.remote-ip=209.85.167.200
 Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B377606A338
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B377606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51306606A681
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:23:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51306606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nUe9F8K4
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4b2d1eb484aso210734b6e.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:23:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TqIwC5zD
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57eb946e261so301626b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:23:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797470601; x=1798075401; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797470602; x=1798075402; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Nw0V2TuC0GMc5hUpidJ/yF0LJ0gfNlhTxYQGtqWQVi8=;
-        b=nUe9F8K4BBlyN0PzjTAKD6pqUrH43xeBXJmVyIDPrkCjruQrKKEznsBv03grx/F5fM
-         JOkaay/DQznqk4gcMPDh/mz4aFfJECqFoZyrAcqB+xOLpofyOguxJorRygXzn7O2dkel
-         hqLsQxKItz0jnCWs/H6Zz/Ng9HOrkOOuDgCKg8M4D0VMA9BWltxeEiZc5YyzRM18mdcT
-         fTfiwz6zeJxf+eCC63jTNXjLHLwDI3mAA5b6lJVY6V76mo/1+5WTKk29UFnNy2tPw4Lf
-         Ki6nKqwdu/SQ3KMkVOi+jy9XySWjmiO1NG4ZbY8neJC0nLFbYifQTr2CTUa/97AQK2eM
-         hVOg==
+        bh=dY5COxn7SMbBLxY/xfjjZ3UrplRH0/k8QX4INgKYpNI=;
+        b=TqIwC5zDo4HxNel7HHJBuQd0yanIZmBQdJVfI+rpWe++/KOFfStXfyKxac1BFh0v94
+         wn5oVLobq6pIh79l1lattRbHs2z0CKCcyLsUlLzk8c2xvGN1ttuMa1JMCGbu9139Nf36
+         5gM+ckrxaruSr4RDzEZuvlUeqNIPgWKZHHeTuQp3YRoqaNkfRaLvPY1kYcvNfX+YakKj
+         TWqOjf68QGIsxrsbDIJ+BeO0PrVKvyQ6vuSCfs+q2J5zk3/gMMS7NkuBj8koWUv5DqJV
+         braY1yd4+6y/wyg9ZIWITFm+5W7Yjrn5YnvkP2zULz6bcjQ3k8Ww5jhhfr9d9houxICu
+         w10Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797470601; x=1798075401;
+        d=1e100.net; s=20260707; t=1797470602; x=1798075402;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Nw0V2TuC0GMc5hUpidJ/yF0LJ0gfNlhTxYQGtqWQVi8=;
-        b=H9qEDkdeqRUtfMzy6mcMSCue6aoY6v9YorHmszUrngZeNiKEoh6qtMuCkucwDYeN92
-         n4tfZjxruU+Ts5kTTuYEG9+5FFve0FIb96XLTSsdicVYDqVrVKo36BUxpnOWbzoGhR9m
-         qHWFFlgKyM0g4hZE3wTBVXQiwlWRkZfRNC7eq/vDc7kWJaMZkFM5ExlLU2QJVG2n3tSG
-         oK2EKDuDNjBqjLnKrfkg+aP+YQc5HrdLpNCeq5dGt7wtePHniCG6xx/DK4zgNQthHeLU
-         L8s/PHA548Z6pzTDOPn2Ee9dVbdtUq5pdKgcq5N7omOZduyAzhLRfTgpU9a+FrVBt0N+
-         EXYA==
-X-Gm-Message-State: AB4q+uG9ztoaYAh3hc4JqsMH6y5kCIwCN3T+wr5cIADqghNW/jyAq5Ec
-	7vO+C+cmbjbq+POyFTgT+yESvW7MSH9gTJ715/tKIX1Pp8U1XbYBvVsopjiKPTeyebOHr/q57+8
-	EGzgG0w==
-X-Received: from ioit15-n2.prod.google.com ([2002:a05:6602:89cf:20b0:9eb:369f:34e7])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c12d:b0:580:36ec:ef5b
- with SMTP id 5614622812f47-582732c1b39mr140641b6e.29.1797470601340; Wed, 16
- Dec 2026 17:23:21 -0800 (PST)
-Date: Thu, 17 Dec 2026 01:23:05 +0000
+        bh=dY5COxn7SMbBLxY/xfjjZ3UrplRH0/k8QX4INgKYpNI=;
+        b=E2fPTbwWZx/SKw7rwFPmqGTxDOIIrdWy/bP2tdTPaVkN1LLKbNfvBnUU4zhNuy4PB6
+         /YI5NOzLkKh8fQ9FSht7Yzm/+xN4dCt4sAPTMp28v0UPBF9nJLMC2jdOT0Db/B+VVdFg
+         m7Awhxl94iTMeYQbERUCR8aebWeYPFGZQzO/tsWF6aiqZlqpnOuoasxyrT8Ae8EZ+W5b
+         344U8ggQ+Y7bIcGlg8qbJW3aExJsICphtJi1/tZ99Nc5HGxNtU1MbBo7EDGf9cozVzWn
+         Hf5M6UGUqtczcAq1VMC2IgDfDlkBRU1uX9OwaTXVeGJnI3jqJ+UqNLV9iF+qKaXC/wkR
+         yPKg==
+X-Gm-Message-State: AB4q+uHh1PcN2aP6PujH70qvEC9k2GYXK3CtBOYpfkoO+F6CZrl+/JtQ
+	je/ueogXx+TpqR3nN5XU4NWLiaya4TBO5VYzPzebYRswTUzbJq2e08Sdnb/f0akohtezHdYNr1e
+	Oe28CdQ==
+X-Received: from jabh5.prod.google.com ([2002:a05:6638:c305:b0:620:5afe:8b1b])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1512:b0:57f:56ad:54ba
+ with SMTP id 5614622812f47-5827255b5f3mr174105b6e.25.1797470602162; Wed, 16
+ Dec 2026 17:23:22 -0800 (PST)
+Date: Thu, 17 Dec 2026 01:23:06 +0000
 In-Reply-To: <20261217012307.1618576-1-avagin@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -79,9 +79,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217012307.1618576-1-avagin@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217012307.1618576-3-avagin@google.com>
-Subject: [PATCH 2/3] selftests/mm: include linux/mman.h in map_fixed_noreplace
- and mremap_test
+Message-ID: <20261217012307.1618576-4-avagin@google.com>
+Subject: [PATCH 3/3] selftests/mm: disable THP in madv_populate test_softdirty()
 From: Andrei Vagin <avagin@google.com>
 To: Shuah Khan <shuah@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
 	David Hildenbrand <david@kernel.org>
@@ -91,48 +90,40 @@ Cc: linux-kernel@vger.kernel.org, Andrei Vagin <avagin@google.com>,
 	linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-map_fixed_noreplace.c and mremap_test.c use MAP_FIXED_NOREPLACE and
-MREMAP_DONTUNMAP, which aren't defined by glibc's <sys/mman.h> before
-versions 2.28 and 2.32, respectively. The tests fail to build with older
-glibc.
+test_softdirty() expects a range to stay clean after MADV_POPULATE_READ.
 
-Include <linux/mman.h>, as other mm selftests already do.
+With THP enabled and transparent_hugepage/use_zero_page set to 0, a read
+fault on the range allocates a new PMD THP instead of mapping the huge
+zero folio. The new PMD is mapped dirty, and on x86 pmd_mkdirty() also
+sets the soft-dirty bit, so the test fails.
 
-No Fixes: tag is added, because this is a test build issue that has
-existed since v5.14 and that only affects builds with old glibc versions
-(2.28 was released in 2018 and 2.32 in 2020), so anyone affected has most
-likely already worked around it.
+Disable THP for the test range with MADV_NOHUGEPAGE, so that
+MADV_POPULATE_READ maps the shared zeropage.
 
+Fixes: e5bfac53e310 ("selftests/vm: add test for MADV_POPULATE_(READ|WRITE)")
 Signed-off-by: Andrei Vagin <avagin@google.com>
 ---
- tools/testing/selftests/mm/map_fixed_noreplace.c | 1 +
- tools/testing/selftests/mm/mremap_test.c         | 1 +
- 2 files changed, 2 insertions(+)
+ tools/testing/selftests/mm/madv_populate.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/tools/testing/selftests/mm/map_fixed_noreplace.c b/tools/testing/selftests/mm/map_fixed_noreplace.c
-index 11241edde7fe..899ae8202e26 100644
---- a/tools/testing/selftests/mm/map_fixed_noreplace.c
-+++ b/tools/testing/selftests/mm/map_fixed_noreplace.c
-@@ -8,6 +8,7 @@
-  */
+diff --git a/tools/testing/selftests/mm/madv_populate.c b/tools/testing/selftests/mm/madv_populate.c
+index 7fce5d0b622b..84b374cab70f 100644
+--- a/tools/testing/selftests/mm/madv_populate.c
++++ b/tools/testing/selftests/mm/madv_populate.c
+@@ -244,6 +244,13 @@ static void test_softdirty(void)
+ 	if (addr == MAP_FAILED)
+ 		ksft_exit_fail_msg("mmap failed\n");
  
- #include <sys/mman.h>
-+#include <linux/mman.h>
- #include <errno.h>
- #include <stdio.h>
- #include <stdlib.h>
-diff --git a/tools/testing/selftests/mm/mremap_test.c b/tools/testing/selftests/mm/mremap_test.c
-index 31b484517bda..aeb6170d8e36 100644
---- a/tools/testing/selftests/mm/mremap_test.c
-+++ b/tools/testing/selftests/mm/mremap_test.c
-@@ -12,6 +12,7 @@
- #include <string.h>
- #include <sys/ioctl.h>
- #include <sys/mman.h>
-+#include <linux/mman.h>
- #include <syscall.h>
- #include <time.h>
- #include <stdbool.h>
++	/*
++	 * Disable THP, so that MADV_POPULATE_READ maps the shared zeropage
++	 * rather than allocating a writable, soft-dirty PMD THP when
++	 * /sys/kernel/mm/transparent_hugepage/use_zero_page is 0.
++	 */
++	madvise(addr, SIZE, MADV_NOHUGEPAGE);
++
+ 	/* Clear any softdirty bits. */
+ 	clear_softdirty();
+ 	ksft_test_result(range_is_not_softdirty(addr, SIZE),
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
