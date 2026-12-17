@@ -1,74 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534184;
-	b=mQJTH3GNR8vCtATlo4NrFn6AdpKiZ5eE1sOLSyuajHPLxmxf58R3ESLZaT6lVaiu00Os
-	 Qgcav2JBhXlU9+vqtOEhd2k0oFkfyuMtSq4wznJyZzwGvXEpWkpzIfHkJdArzXfXdgWW8
-	 3EDbdthJsr9nEIuo2U4qCYWeC/iycLM4CxNew9lN6yH5cUGMVFNr3GG6pn9RMCu8bnnUK
-	 piaoGG6A7m71oyb0vDZCQzU5larYQoPnMnQT9kYbmRh1Kz7yBNd7wgVPA9i8cDoQbqVsN
-	 rDuofvUgClQF5ooGJ4bXWQQ9RXh2fFz6q7EtAxeB7HUd6Zgxn0cS+Y74ldP9rBjUKkw==
+	t=1797534315;
+	b=HUsuXJt+CRbql40QN4aaZB7nSeG63GOxcrOzp1r8aUWbnJG4FFpOA3RPsTEzUMA6OlkL
+	 YC7kxSdDnA7VlCz+mv0hWujHRM3WGgWVnLtJbGw+Qd0LasF0HU3o3AjX5WEMA572uiu5S
+	 oVVlN5YF6ORzslKHDZnazDZrrLfSBZosV6+MO2gRMaLFea2IjsQIF/QuxAYv+k3l0edCc
+	 jfX2xtj7wKLwoauTCCKFNa6OR/hLU3b1By+87M1FBblRpPWwZlUP8PIWmK+bu24FKuv5x
+	 9mFMZN793fetXXQSabxdM2DVSruwYIhJ8Zm9yoeRiaexQmoyPabXYx01V/JGRpvx8Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534315;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=rrdv0MiEuDxkCIXQ/BM4NNTtRctGx2OI5gVZ06V75gY=;
-	b=dO++yRxhrrBSE/07Y38/8UyjyDcgv12LH2uW4bkVOUcAsJPclSPBRRiK0SLhS2W9fa/8
-	 VBpFWhaC5E/JLfmUJ6cf+pe9C8wTiElneKvspFf+ygUijJ/SEsh8qcsjCwWJaB2JosTS/
-	 rTzvyHc4VP8+DQlxIA43Arco67XbQ1ubLMi/m57f05BQGCb8n1Pq74x4y+NcjbUskCNNw
-	 6NuwxQLVnYcwMVK8JTLeiGe7hs02TWdkZH3F0caMKK7WtkKn47e8NVHyo7PIED79JPU5n
-	 T0tVi6e9NH1uUQiiL4KIdNlVkkHZZQebUGe+Vv58xM74pQs+wQKFlmWqnCdYhpYLM9Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=A8EzpFKvVbZb4ZIYA8ilCSx628hhDJ1iFe9x4YMt2BE=;
+	b=HKxhVBt0Tmqu81m9XWVc6Z/OiQnZayPDlP5YOxNfvReuOluv7W+B5YScVQrO/17BoB0v
+	 5LFnANQ7HOQtp9Y2qVpN2VOFrcnDagWfq3zFIiARZL0M/yIO89BnNnxnxuRQohKgeL35h
+	 tUPO8imHye8tQ/HCV16uQ0C3eJUiNzohpFfyectBetwr3EERMWsHJRtHUDPDTqjmx8J/6
+	 meXA2De0icnv807YQqKXLjBTDCdUhyijCiP4LhbPhP+YvLEzxJ8Xtk21TydFPBUdEX+Tl
+	 jo8fd2X/ufWJT+sn1XsTZx/d/3v4q1pDRx6rj9b5ZKAqrdkScmqTje2MD3jtrWT1Dvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OF+Tef+D;
-	arc=none smtp.remote-ip=209.85.208.72
-Received: from mail-ed1-f72.google.com (mail-ed1-f72.google.com [209.85.208.72])
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oX73RFGh;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C82606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:03:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1C82606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57244606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:05:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57244606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OF+Tef+D
-Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6c69c71b515so1213113a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:03:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oX73RFGh
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd82ab7a80so3035e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:05:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797534182; x=1798138982; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rrdv0MiEuDxkCIXQ/BM4NNTtRctGx2OI5gVZ06V75gY=;
-        b=OF+Tef+DAzNZbOdKl7hQ0C66UKgp/pI+2GoftRidCdkyGbRP3VIR8OmNDE8PnN97tc
-         H55/0f1EKJGLWAOgg6j18iC3RqwYCxgzpBI3YquVROTvZQadsId8plS9CD2AKJn3BKC3
-         o3khzC5ZaQebQ+6UTLdWlM0royi20qzZ7YdDaeXk5HA6H5KByew5I5aD9fWT3Ci9cCb0
-         vPY5yTce4StwlwydxoNFB0YoMOEbrKj/dsIgMmbIlfLb2+mee14FOJN9gyYLI4c3Nz2l
-         fXqFJZQOie+mKX5QOjvUuGnd33Npwq4ifOFmim894eZxXsNTrkcImRCdsLstQGxS57+5
-         FSCQ==
+        d=google.com; s=20260707; t=1797534314; x=1798139114; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=A8EzpFKvVbZb4ZIYA8ilCSx628hhDJ1iFe9x4YMt2BE=;
+        b=oX73RFGhzIxVTy/t5HzaTChclrOZOde4F8w0gy5vmgMRj6knetqi+8r1Qgb58kPR2c
+         wgMXgaGFPVAaD0ZEFwbnWqHICWLRwkHSyByLM6S7zBTN1cYs2uwm4rLjMLvhAIfn8XtR
+         g2nzNqmsnJd72rVDfhv31aodKcfYoQRDEfwGfmsvohGFIkiiWlFJR3Rp05fD9jV29Pb2
+         qD+8ZYpx2lOlNgIfGIUI6/odMrKL/RxOW9tovGhB9o8E4SeUYXfbtnqaHkXdf+NteKGr
+         gYuYje3lfbsVFoRV9azhoE6i95Dszr5E7MspIsWm9cTXeh5htn+uk2VeGY3tiS2pKHGv
+         Wnvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534182; x=1798138982;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rrdv0MiEuDxkCIXQ/BM4NNTtRctGx2OI5gVZ06V75gY=;
-        b=P9RLSEP36US3UJ27QDnNqKjluoRUTmt4pmKd3jKKpDqaL91vrU8VSEmvSADeaZwU42
-         5XgIw7eNQN3kM4pXaNmPNFFyU4Z53/u8NwWt1v1CXDVdwNty3MZpGiGacoHMRtk8QoAa
-         qHyH1ohARULwei5Hv8Wybg4syU4sKKlaGFlK6SdOyrLDy70JZSIiezq1eYJFyw/o2VwU
-         NPkl4rvQkl1mbhj6fO5WB4wxai2poyREzhy6Fbh1omkRYA/M2K7DEHYEB/YltKJVd3qF
-         8T6KaFxHO37maOgitk9oUoNJLTYo18XqY+6T+f24f0r0TDj2QtrhC3AzezdA0NKr4mKu
-         cj3A==
-X-Forwarded-Encrypted: i=1; AL+hErGySWa0JcPOHhxwNgTmzNZrucJJFxB4FvUGJYhb2rmJBlFozpvz9g3utzNlsZvjUK4D4ZZFGYzrCrKYm8U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdyUFGSrfYlaeqzOg/R4zTOxwy2P7zUVShJO/NGJZTs+TMXhLI
-	JkSzJ32URKHM0G5PkhhLun6wYMP2Rmd5Ukvx9vROuqYGKtpQ+uejpr8Lv0QywrUmMyV/cFJX4r/
-	YAh/QFlrtkO34205S1g==
-X-Received: from edfg4-n2.prod.google.com ([2002:a05:6402:a244:20b0:6cc:60a1:19f6])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6402:2747:b0:6c6:292f:53d2 with SMTP id 4fb4d7f45d1cf-6cb35f2aa4fmr1752137a12.26.1797534181973;
- Thu, 17 Dec 2026 11:03:01 -0800 (PST)
-Date: Thu, 17 Dec 2026 19:03:01 +0000
-In-Reply-To: <CAJBmuSizR_UREyFTY-rcRpA0D2Wj7LaCXZTJD3hmdcCJkGjP3Q@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1797534314; x=1798139114;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A8EzpFKvVbZb4ZIYA8ilCSx628hhDJ1iFe9x4YMt2BE=;
+        b=RVpEc/zY5nytpJn4zKSQpEspNgyp3Mgn137O/nAbkSQS6FF4iGHQxA1dIPpviv45R9
+         PCSG0WG/aiFMsZE5CvZ9vnbe4ZOQf+SAcQEKyx53KssnDLIO/kanI32+vWQaqIJzw0Yd
+         ItNnYuGwSwXea47UMDWNRiQvdyugLxfxYAph07WANcC4bO2ZRjXl9HldTUhPI1srx4AL
+         PmrLdZLi3tvSzTKikT+ynSdJauzy07ZqZuSfz8kI9U3AWaImYBnRgTp4TS4Ze+U64E9j
+         AmoLnpnMxG+n52PJQ90iSBtVaweG6KjAyytsm6NGG2qU4HM7jEvGl9vn3oy8N87LXoBD
+         WuvQ==
+X-Forwarded-Encrypted: i=1; AL+hErFphioWMOxA1mnljWb0aQZRWyFerAfQRL0NydI5i/MWSpIFaoJv6YeQAA1GIWG16VekAuh9fVhsn7YN6x0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBrXXTpGGgg83j9LnyWlqesljoUdYJV4sVpfNdbcMJ4LrRo+h3
+	+W9KH7dfZYrovixXKrV7KF3tIldY7/oxi2wNn/MS5D5hY58Fh8vwQBXjNRrRMoiMlg==
+X-Gm-Gg: AZFdTZd1cuCcK1gZCSGE0nTiXLltdbZBefc0URKxlQjWXn+0Iw6T+VBQU1OZ57+YjPS
+	wEBwQJEiD2B2Gl81NSdT+0ZLt4rhn9Mj6jFppv4Hggp3jAA1nrnXqFsQMBrGbESZ0cxgARzPlUN
+	EpdOdWLtCcH6kgg0uYLNBegoc+y/hJQcdbiGUCR0q5ywsZG89UMFOjBXCQZuUX+II7zOfE8RBSG
+	5uM7aCxspBWqDoPeuOMaZJfkpb3EkRA+2KOrEEnJcESw6bneNoQs8oIdV9e3mpnCiZpg3WLiyTG
+	s0xc3dNWKpopxF7mskzf+Rt6ONtZ0sopP89wpwanoqzWYYA1672+KL7MOso2Y3KsQxGxS6WEaVS
+	NUCJJk7qI1s2cPOvE5ebCnWK+eiSjI4dIxtWrt4roeUqom1wPSNmf83DrO+BcoNyQx4pmyIVdYd
+	KSUWfmGoNuoGX/ufHGnlbemuA0RQy7u2Ne/ASw6D3AfwlwUMkJCHN3jE3bFmgbIV6cim5cGex1j
+	3CIVlqyNha/SQKOHmT5wbANeNvaqqwzntl+iJ8xX+L5RB9Ys53nMB6EZO5wQSft6aGYZW3c1AQu
+	bqaD+Usj5ZzQjIcf4g0y694O9feYo37ieEzrQd+FDgR9AvA7Ipu3fEn4vY8anDG3UmAIg5yFvpV
+	7IDa709sMcMprYQBf
+X-Received: by 2002:a05:600c:c088:b0:4bb:eb00:e0ea with SMTP id 5b1f17b1804b1-4bda485b11amr12995e9.22.1797534313247;
+        Thu, 17 Dec 2026 11:05:13 -0800 (PST)
+Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm222199055e9.0.2026.12.17.11.05.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 11:05:12 -0800 (PST)
+Date: Thu, 17 Dec 2026 19:05:08 +0000
+From: Mostafa Saleh <smostafa@google.com>
+To: Nicolin Chen <nicolinc@nvidia.com>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	shameerali.kolothum.thodi@huawei.com
+Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
+ VSMMU via RSI commands
+Message-ID: <ayQyZGV5zezIJVAy@google.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
+ <ayLIW_pfXCMyldTX@google.com>
+ <ayLb0nMus7Nw6dHx@nvidia.com>
+ <ayLpwmTtdOXym2V_@google.com>
+ <ayMLTHgvf+ujUe3h@nvidia.com>
+ <ayPIwqfWpLVZYClX@google.com>
+ <ayQbBpmBdgxUoymV@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,120 +114,85 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <9huzfqwent4i.fsf@tarunix.c.googlers.com> <66478b7e-d265-4842-b20e-76985341fb56@kernel.org>
- <CAJBmuSizR_UREyFTY-rcRpA0D2Wj7LaCXZTJD3hmdcCJkGjP3Q@mail.gmail.com>
-Message-ID: <9huzecbfu3ve.fsf@tarunix.c.googlers.com>
-Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
- non-CMA -> CMA migration)
-From: tarunsahu@google.com
-To: Jin Jo <jinjooo0321@gmail.com>, david@kernel.org
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com, 
-	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org, 
-	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>, 
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Kairui Song <kasong@tencent.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayQbBpmBdgxUoymV@nvidia.com>
 
-Jin Jo <jinjooo0321@gmail.com> writes:
+On Thu, Dec 17, 2026 at 09:25:26AM -0800, Nicolin Chen wrote:
+> On Thu, Dec 17, 2026 at 11:34:26AM +0000, Mostafa Saleh wrote:
+> > I agree the VMM is not trusted, but the FW must be trusted by the
+> > guest kernel along with the tables it provides.
+> > 
+> > In normal KVM, that's not a problem as the VMM can corrupt the guest
+> > in many ways as it can access its memory. For CoCo, the model is
+> > different as the VMM is not trusted, the hypervisor/guest bootloader
+> > have to be involved.
+> 
+> I agree on the your point at VMM.
+> 
+> But one can argue that FW (e.g. DTB) is supposed to describe the
+> HW accurately, as it's not a "config" to turn on and off certain
+> features. And the realm SMMU on NVIDIA chip does support CMDQV.
+> So, such a FW describing CMDQV is accurate.
 
-> Hi David,
->
->
->> BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
->> movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
->> unmovable memory?
->>
->> Or is this really only a CMA problem?
->
-> This does not appear to be specific to CMA.
->
-> A similar issue was reproduced on an unmodified v7.4-rc7
-> kernel with CMA disabled (x86-64 QEMU, 3 GiB RAM, one NUMA
-> node, movablecore=1G, no swap and THP disabled).
->
-> After anonymous allocations fell back to ZONE_NORMAL, the
-> initial allocations in ZONE_MOVABLE were released. Memory
-> pressure was then induced through page table allocations.
+No, this is not about config vs HW, this is virtualization. The
+hypervisor provides a virtual platform (with device passthrough in
+some cases) and the HW description presented must match it, that
+includes IPA, virtual SID, GSIs and interrupt controller, supported
+features, CPU topology, etc... and many of those have nothing to do
+with the real HW.
 
-Sorry for the late replies. I am on leave and only checking mail
-occasionally in my spare time.
+For example, KVM hides many CPU features from the VM, or vfio-pci
+will trap and emulate the config space (vfio_pci_config.c) for the
+guest and it hides many capabilities (/* not yet */) as PASID, instead
+of the guest figuring out it is being virtualized and ignoring it
+from the PCI driver code.
 
-Thanks Jin for reproducing the ZONE_MOVABLE case.
-Here is my $2 cents on this:
+> 
+> Instead, it's kernel's job to attest the HW. Since kernel hasn't
+> got a way to attest it via RSI, disabling it in the runtime is a
+> reasonable way.
+> 
+> > But the DSDT is still generated by FW or the VMM in that case, no?
+> > 
+> > And again this is beyond the cmdqv, will RSI provide a validation
+> > for each firmware property the driver consumes (as
+> > "arm,instdata-override")?
+> 
+> It's not really "beyond" because they are very different:
+> 
+> "arm,instdata-override" would end up in the STE in the IPA space
+> where RMM has the full access so RMM can validate it.
 
-OOM case is indeed the same underlying problem for both
-ZONE_MOVABLE and MIGRATE_CMA, just reached in slightly different ways:
+But how would the RMM deal with that, would it ignore the guest or
+throw an error? Anyway, this was just an example, there is still
+dma-coherent or in the future other bindings can be added that alter
+driver HW config, and in that case the RMM might not be aware of it.
 
-Movable allocations always try ZONE_MOVABLE first and only spill into
-ZONE_NORMAL once ZONE_MOVABLE is full. Once ZONE_MOVABLE is freed
-or when a user (perhaps via automated memory manager which observes
-low-memory counters) hot-plugs new memory into ZONE_MOVABLE on a
-running system expecting to increase the system memory. But movable
-pages that already reside in ZONE_NORMAL stay there because there is
-no path to migrate them to ZONE_MOVABLE. So subsequent unmovable
-allocations can still hit OOM even with plenty of free
-ZONE_MOVABLE. New movable allocation will land in FREE ZONE_MOVABLE
-so Pressure on CMA will be released for MOVABLE allocation.
+> 
+> CMDQV's MMIO range would not be attested by the RMM since we are
+> missing the corresponding RSI. And it would be wrong that kernel
+> carries on with it staying in the shared space. And RMM wouldn't
+> validate either after that.
+> 
+> > We have to assume the firmware description is trusted, otherwise,
+> 
+> Robin's remarks on rejecting RMR in realm suggests differently.
+> 
 
-With MIGRATE_CMA, Having ZONE_MOVABLE, the OOM problem is completely
-due to above issue. CMA must be last resort for movable page
-migration. But if there is no ZONE_MOVABLE (mostly case) available
-or it is full, then we must rely on CMA for migration.
+Robin says that the RMR is a firmware bug and should be rejected
+loudly which is different from assuming what features the RMM have
+based on is_realm_world().
 
->
-> All three runs hit OOM during an order-0 page table allocation.
-> The last complete samples before OOM showed:
->
->  - ZONE_NORMAL free:               2-3 MiB
->  - ZONE_MOVABLE free:          953-966 MiB
->  - Tracked anon in ZONE_NORMAL:  ~500 MiB
->
-> No migration of the tracked anonymous pages to ZONE_MOVABLE
-> was observed via /proc/self/pagemap.
->
-> Georgi recently proposed an RFC [1] addressing a similar zone
-> imbalance after memory hotplug. The above reproduces a similar
-> imbalance without memory hotplug.
->
-> [1] https://lore.kernel.org/linux-mm/20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com/
->
-I agree to David, This is Core MM migration issue should not depend on
-something (like DAMON) which is default N and not everybody uses it.
+Thanks,
+Mostafa
 
-~Tarun
-
-> Thanks,
-> Jin Jo
->
->
->
-> On Mon, 07 Dec 2026 10:36:42 +0100, "David Hildenbrand (Arm)"
-> <david@kernel.org> wrote:
->> On 12/3/26 18:58, tarunsahu@google.com wrote:
->> >
->> > Hi all,
->>
->> Hi,
->>
->> >
->> > I would like to start a discussion on whether migration of movable
->> > memory to CMA area support is useful for others or not.
->>
->> BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
->> movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
->> unmovable memory?
->>
->> Or is this really only a CMA problem?
->>
->> --
->> Cheers,
->>
->> David
+> > we will need to add such defensive checks everywhere which breaks
+> > the point of virtualization.
+> 
+> I think that check is needed where FW could open a path that the
+> RMM can't see.
+> 
+> Thanks
+> Nicolin
