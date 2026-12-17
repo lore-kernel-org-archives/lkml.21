@@ -1,49 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797544808;
-	b=MibTO7a7oic75nenFAkxcJxeJO3IkNb5np/lcsWGR/PvCrbMmRwHFZrSQHF1q2WWUGMW
-	 FFMuotNXSkinutK++aONiwSERZ8rcOW1uk7waPzz9DV2vsDKzfa/fF/PzSzi6toOOUM+/
-	 1c6U+kixcdN5s9CNvoSbl0Y0nt2l+/tRAqTALspYHIJmT4z0R0XvUvH5TH7jemrJ8h6Yt
-	 4soO8gkXNIaOdaWuwCsLiGk3cgnbW9Ak/JHZAo1h61O3NKhCZe46z9rieaw5zERCMqZ5R
-	 5h2ukiIRn6+ix6s3fVnNFrzy2fP1zfuF7Xf9OeVngaB1Lj8oTt1hvMb4MNqgO1Vya6g==
+	t=1797545074;
+	b=pTEhNDmuBFRyeiKaa61qoSqftt0wh68UVlArYMaaXGdoM75FzCSGBYWAGThbNFY3q9GD
+	 Uq78CP2mxFzTDjs6HRxi07STFcUXCPCIQ2D0p2ehOIW7A1RTVP/H+k+0Ds7Jy3YkEpNkV
+	 7wkW4dTDtNsYBzEFQWFSAYrzOvQY2RCMA6Tk/Ry2y8hafuSEwhM6Hv+Ewk4GopSGtnHnA
+	 huZ8nPPEcTlU1HlM1ISew325sU/tpT0o3wMi0X1F4EFvU7uMFF+CJEL61IiJiB4nk7TpY
+	 Y5W9GtDBDsIpW3TzEO4Jh3cfCZ+uMYhF+u2oRocY4Y6YGZ7FvO9Ny/sJbW9PEurFYCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797544808;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=xN7ZSc/8Vruu7flrnzDLX4Ke/n+HGuwfGPllkvCbiuY=;
-	b=X3AAJR/ycG9YJzxO7fPK7Q9/vyQqfBtCchCehKW76//jwCkR43Ll+IM56eVo4P0WE6Ik
-	 GrMRh7rSkmBnPBkSZs/ZCe2j7hSq138oROqov+UUsHoXrPIO7gk/YZ79ThtOlBYc6PkfF
-	 t6eKfclxWNtFNCYuhlcc5O1mXlgiUQQD8vVLNc43UAV4m6FxwjrTkdw7ipBPJq7dK1U0X
-	 8g2ThULz53UZTTXEkcyrvSgrEljueJdIW3bnjVvze4JiCiGnK9gSAtpV2KkP2C1KWPxaR
-	 UPNwCe9rS0sXPeXKJ7rtImFkXY+UUzx4VysNxgsjCNltmlh9pe3Br0hGU6N72YEXkRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545074;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 Date:Message-ID:References:User-Agent:MIME-Version:Content-Type;
+	bh=IVqR1TuESoxu0LwPur30/Z6qmdcR/Hl5MvgizrVKuZM=;
+	b=gursrR8T7JwI7v6wEmwqLVB0coyGJpqloQLGKLIZZWjPcYUWQS34mnfIAEuKKACKOweo
+	 GXTbBIiaXkGGzaOcbYsTW4TepP+zwETSXJK389WjVwXl6cnp7HOet97RYNnAfUCD+h27S
+	 HejJrs1obIINu15+G8/l54Stf1HkSTq438ou/y/VQv+FTjZ8A+SFwDXh0zyrbihpiLeH5
+	 UFzuXF1AVktEU2zRt1UHwIsyje79eKN3ZC/V+9NoGlgW1WOtyYlmJADC1fzsX2DcGE4Xr
+	 AQeOMi5X/LGv8Rz6OFJklcVm3X4FjeTFogqUXsUI/7l5kHwzl33mIYiFxgydvGAUs6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4lrKpxw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gnu.org;
+	spf=pass smtp.mailfrom=gnu.org;
+	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=LnUgO+eD;
+	arc=none smtp.remote-ip=209.51.188.92
+Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A95606A339;
-	Thu, 17 Dec 2026 22:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E85F606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E85F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4lrKpxw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029F11F000DA;
-	Thu, 17 Dec 2026 22:00:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797544808;
-	bh=xN7ZSc/8Vruu7flrnzDLX4Ke/n+HGuwfGPllkvCbiuY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=L4lrKpxw8L0DFxOvCiRKoSLlLygkHbYQ0wIw/dPaB+GLid/PG6TyNhz3dw1tEzZfl
-	 SFzwN6pA2n6RDVjIJreuqJI8zeCaBuGHHETYoguyrihZkfKktrDPLQdMatSGoqtKOb
-	 gu4TaMC3iliD67ZQTzKvjNtZ4sA233gUckK6PNPDfTZDcjz1Vpj+G5GkjKoo45h4cT
-	 JfSuD/fzK3tS1fUJAEwLUwE1pXXo/r9LrpMioovB493+ucuDCUR8JGT6rwAkD7L/RI
-	 stzu+kGECDz4ZX3p9sEzP6qYHlMYlmlYRmi7am2s4CAH3NH59754viQYj/gK6HD/my
-	 GLINaOgsEP1wA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9EE8380823D;
-	Thu, 17 Dec 2026 22:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=LnUgO+eD
+Received: from fencepost.gnu.org ([2001:470:142:3::e])
+	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.90_1)
+	(envelope-from <j@gnu.org>)
+	id 1xeJaP-0000EM-11; Thu, 17 Dec 2026 17:04:30 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
+	s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
+	From; bh=IVqR1TuESoxu0LwPur30/Z6qmdcR/Hl5MvgizrVKuZM=; b=LnUgO+eDqsB0lDhIhRKU
+	z769cpCiTSvldcD5wufq5iTD4k8lQlYZC/aSs7uDDEE+e0oDKlphRi56cy9t604Ne6E92VKfbBYdo
+	jYQoxB/uW0I1cmKcuqYFFK6HerEsQJy/QvkrauY9nP3hD5SYQXe1b+ZVsvHw8Dagz2sblYGmp4sDb
+	7+DApfVEzSy1/w/QYd8+ljXtJL+zSupFECf/1VVOW8pPWRL0spAvq1M/hMThrzmT/aGHemZBqAMkI
+	CuUqv5mDrROhJTCVxbErRfC29Y6uyDS41nTi7VST9/gBZOY+PA7tM2zXf9HyYMSK/E5I9xbXj4fKT
+	7yjUyVoaXAvyiQ==;
+From: Anush V <j@gnu.org>
+To: Scott Wells <gscottwells@protonmail.com>
+Cc: "tzimmermann@suse.de" <tzimmermann@suse.de>,
+  "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>,
+  "mripard@kernel.org" <mripard@kernel.org>,  "airlied@gmail.com"
+ <airlied@gmail.com>,  "simona@ffwll.ch" <simona@ffwll.ch>,
+  "robin.clark@oss.qualcomm.com" <robin.clark@oss.qualcomm.com>,
+  "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+  "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v4] drm/fb-helper: Keep blanked outputs off across
+ restore, hotplug and pan
+In-Reply-To: <jxSZB-mm5RDRBSJ5T_QZQ8fpytL0-9CGfU5YvGulxWrGAzaMem1KF_NacZXs49bsxONzoAZYNecuH4CEno9hFmQ3iqXnT1CCN4gs0vVUv_Q=@protonmail.com>
+Date: Fri, 18 Dec 2026 03:33:44 +0530
+Message-ID: <87v74r5zun.fsf@gnu.org>
+References: <CV2Njm3wqTLeAsIZWEetxayGjYbUTDFRF7lE3IvQHY03GT9XP763niFFa6-N-3YbDrH-Z5i3Vb_eQ-eg4UKhwwWArayW_cenGEs_e_grLQU=@protonmail.com>
+	<yKgOejz9xMMf4TSFg4JImQjsWZbEaXTD2H6DhBrxN0reUgwPgdG7c5FTt6kfmxbFhK7uNmRKsl7Kc7OavS-LQAxkqv7c6wEpXXpOQ5sb2mM=@protonmail.com>
+	<jxSZB-mm5RDRBSJ5T_QZQ8fpytL0-9CGfU5YvGulxWrGAzaMem1KF_NacZXs49bsxONzoAZYNecuH4CEno9hFmQ3iqXnT1CCN4gs0vVUv_Q=@protonmail.com>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,50 +71,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v8 0/2] net: stmmac: add SL2610 ethernet support
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179754480648.737902.5864702009285769277.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 22:00:06 +0000
-References: <20261215130541.17085-1-jszhang@kernel.org>
-In-Reply-To: <20261215130541.17085-1-jszhang@kernel.org>
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- richard.genoud@bootlin.com
+Content-Type: text/plain
 
-Hello:
+> From: Scott Wells <gscottwells@protonmail.com>
+> Date: Fri, 11 Dec 2026 18:14:13 +0000
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+Hi Scott,
 
-On Tue, 15 Dec 2026 21:05:39 +0800 you wrote:
-> This series add Synaptics SL2610 ethernet support.
-> 
-> A consolidated MAINTAINERS update will follow once the subsystem series
-> have merged, avoiding overlapping changes to the Synaptics entry.
-> 
-> since v7:
->   - update the description to address the latest netdev-bot+sashiko
->     issues.
-> 
-> [...]
+> I remain available to test a revised or backported correction and
+> provide additional diagnostics if useful.
 
-Here is the summary with links:
-  - [net-next,v8,1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
-    https://git.kernel.org/netdev/net-next/c/d01dbe76fed3
-  - [net-next,v8,2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
-    https://git.kernel.org/netdev/net-next/c/74620ee31890
+Thank you. No more measurements on an unpatched kernel are needed:
+your close after the sysfs blank is the restore at last close, which
+the patch keeps dark, since it records a blank through sysfs as it
+does fbcon's.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+I'll Cc you on v5. Your open and close test on it, with the CRTC
+states before and after, would be the test on real hardware the patch
+still lacks, and a Tested-by from it would be welcome.
 
-
+Anush
