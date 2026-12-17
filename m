@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507947;
-	b=0zaTHaeQqPvn1xHf+X6O/8Jb4t0ibUeegh60gep1h8vsoqRfxZ9aevTSGYcYXEN0CzVi
-	 a122Wec590/RzP/rNbikgCKJRsZXej7EYaUkHT5AdzeVnKEJDKsR5EI80hvU/J6q96Izz
-	 nrkUaW6cY/GT2XXIO0YJN+CEqq6dIn0+9pBz22w7zOrkr0SpJYZ0F9cuXV5Gj85/2MSHv
-	 GyAYFIoi01hFUFPSHHgrBBdhMIIA2o32KiIPWqqvwpgaQRg74SJH1q3bo05Y2hbVaw/PK
-	 gS70vSuk8EmTDPwyDlX0tdNfR2P4TozSBx9+zzvjq+T16+Iq+t1DLV+24+wPz3a+HUg==
+	t=1797508068;
+	b=ZCshFgmCWsKbswXIXFX50WquIwb5e/doCBVgVQcG+naWXQxn8ZN71kd6gv8lTYTyEYAt
+	 g7KwFB+V3UZJCR+gwEj1XSULPRJbXS1Q9AwUu/gMTbNekV/W8vdYyVEPiCTydJFgtB29f
+	 8COTQJG0HQLy9JZ6iZvQw3PiE6iDeL/YHgEVDZtoFp+ipNpF9ywLa6eju4CLpJh6L7ibu
+	 5L87WJzsqCkLwiotEGY7QegUeLXPFll4KfWKWu3caXtj4Hs+s698cXPvL7n6SUSors/3B
+	 eyWAtVVyqCJLC4h6iG7NzQW/461sNHy5O34Wkzim1xxi3zRfUFPHtjLnJ2XkvE++BTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507947;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=S+23DuAu+DXOrw0DTUI2B45KXY9Hcfhe/c3PokCjlBc=;
-	b=y+G+PW9g7bkUJU2XP4pNZkBlUYKu8vlDpHsto+3YwqyS3SU8HdaiDu4fZ2m6TXpuOR0H
-	 CxY3EASNYncJBHcdF8aYvePRkoT9x2Ys2Q4J4hPBUuwdyw4Xk7odKtT2gzczmHAVg0lly
-	 sBhB3fd0jqwfeQArrfurMKyemE+VVfAHVySelI16g6ilVreO6kS0MYTfXxe2SRbw94OS6
-	 TKHDGFDY9GM5QMya4wGTvrNDfjdCEVioRLjRNyFWRbWuXNp083Scy0dQ7c9e2PD3OSSq3
-	 bGEU1nSpKVx8KHLMiwynyNQdCPFEuoIxPdUHVl2sLV8XsjM5aga2M0lLbqbXjVjucWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508068;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 Content-Transfer-Encoding;
+	bh=XmevXOGcII9w73fvG1ZLc2aG1g4XExds7t6D304Kp58=;
+	b=5rcNN7GjfO7ocK7RmToJuqnvGd6zPTuJqlhklQBB1734eFaVbmck3lpX3SwLSdX4AR7g
+	 edXSk0c0k2UNwMGbtMottYv0kmYfA81VAB1CxayWQXN9g4eqAqTmWZUwPpos/zqOQtZ9/
+	 bp9CiXGt/eJ7JGAMYcG/FJk7g2yxtplF/Gr6tK6/9xe35Cu9Z1I79BzoK8IxIt6peFiIh
+	 +x3nll/2NE74ycFGUReAHKWYcKauSVoOWn8fstHYZgmSto/lqWzSmuvyQm7krIc1vhOtH
+	 to8Vio6Rds6qNMF/PmHRuJiHHK4MoFo1Y+7MtM6qGeinl3C7wBK1TcVtbgxAygEgPUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c7Pl/2LK";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2upfMxe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C1C606A31D;
-	Thu, 17 Dec 2026 11:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A3F606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7Pl/2LK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB2D1F00936;
-	Thu, 17 Dec 2026 11:45:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2upfMxe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 146461F00936;
+	Thu, 17 Dec 2026 11:47:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507946;
-	bh=S+23DuAu+DXOrw0DTUI2B45KXY9Hcfhe/c3PokCjlBc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c7Pl/2LKrOCiaaIsOhX88VfmbJ8BIQ0j5aABtdoDZHi0rbuyCV+GfSzm8PVH2iYD2
-	 DksM/cQCCEdScRjz/okAqL8VMF/s1s4HiC0pbHpwDcpNR62jck+AtiEqL+2HGN1bXw
-	 1Gp/lEiyFjHBbCM3D1KlKn7hBGNrPUBfDTsQFeq+XaCORH+q/FAvtIsOjY1qDe2VUf
-	 XoZSwbbNRUG0zf9c9gGjzkWgMg8+2gQkvA6hdzLCMWgb3APm/CoamnQLR+NwCP9Lj7
-	 EYWT5AzYUFiKerx7qp8R/tWijx0hIiqGrgjNwhvBOqgYL+lLL7wZyDOvSUk5MYI28T
-	 zS7m3Gwc8SeQA==
-Date: Thu, 17 Dec 2026 12:45:41 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Pavee <pavee.zheng@gmail.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Tejun Heo <tj@kernel.org>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Liz Fong-Jones <lizf@honeycomb.io>, linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] writeback: pin bdi in inode_switch_wbs_work_fn() for
- root wb
-Message-ID: <ayPGASnT_q_8MzVm@so61>
-References: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
- <20261216-unmoralisch-fehlalarm-hierbei-247a9f159fc9@brauner>
- <CA+razEM8aBaEDTk-rt9J3FCSkrV9gfHVNgMCxppiJkZtZBjaNw@mail.gmail.com>
+	s=k20260515; t=1797508067;
+	bh=XmevXOGcII9w73fvG1ZLc2aG1g4XExds7t6D304Kp58=;
+	h=From:To:Cc:Subject:Date;
+	b=Q2upfMxe1Z9dmBmF2dUKAdXMBMMBG2wf3k5CVwC81Nc7KEMK5jkw6eOS6URXwEh53
+	 QMgfzLjm6hkj5szvE9obwmC8PJSynujCpjM6/gc2i2EIiOswHj0CBQ+mtucFOrjl8d
+	 ZpCi2F0U3wQFJYaETKx6MJrwvCcrXq9OUne8gWAd/bwXh2/aE9N7Y37ZCOeKS16o+J
+	 A4lz4bO23Nk93Ayl913jfR0dHUTtmIZZ7oEBPk17w2cK4VuXjmsh5ICUMaVoI53qDC
+	 XPET9wTlD4z6xtL1dz4xiwIP//gKXTd+PBUDE5+HYPKWHNRMBfXwaRdxt2fgbn84KD
+	 hbNrHH/VaU2Fg==
+From: Leon Romanovsky <leon@kernel.org>
+To: Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH] cdx: Propagate DMA configuration errors
+Date: Thu, 17 Dec 2026 13:47:40 +0200
+Message-ID: <20261217-cdx-fix-dma-v1-1-32fea07e71ea@nvidia.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,17 +59,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CA+razEM8aBaEDTk-rt9J3FCSkrV9gfHVNgMCxppiJkZtZBjaNw@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261217-cdx-fix-dma-d46647b6d341
+X-Mailer: b4 0.17-dev-d2b70
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 11:30:23AM +0800, Pavee wrote:
-> Mind updating it to:
->
->   Fixes: e1b849cfa6b6 ("writeback: Avoid contention on wb->list_lock
-> when switching inodes")
->
-> so v6.18+ gets it too? Happy to send a v2 if you'd like the commit
-> message updated as well.
+From: Leon Romanovsky <leonro@nvidia.com>
 
-Done. No need for a v2.
+CDX reports successful DMA configuration when firmware setup defers or
+default-domain acquisition fails. Driver probing can then proceed without
+the required DMA setup or IOMMU ownership.
+
+Return the configuration result so driver core stops or defers probing
+instead of allowing a driver to use a rejected domain.
+
+Fixes: 2959ab247061 ("cdx: add the cdx bus driver")
+Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+---
+ drivers/cdx/cdx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/cdx/cdx.c b/drivers/cdx/cdx.c
+index a118a89a7779..0a030bf52269 100644
+--- a/drivers/cdx/cdx.c
++++ b/drivers/cdx/cdx.c
+@@ -367,7 +367,7 @@ static int cdx_dma_configure(struct device *dev)
+ 			arch_teardown_dma_ops(dev);
+ 	}
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static void cdx_dma_cleanup(struct device *dev)
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+change-id: 20261217-cdx-fix-dma-d46647b6d341
+
+Best regards,
+--  
+Leon Romanovsky <leonro@nvidia.com>
+
