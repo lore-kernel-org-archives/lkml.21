@@ -1,96 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515950;
-	b=PtLyAQpYmE4+hn3MErsh5Ws7OXXc9Hx1jfcEeM58zYWmiXyg3O37BWd60Td9Z/W2LEgX
-	 9oB+P0cas/nko9pVC1vqMIL9hjM8KGEW22ZyGLVsn6kH5g6zF5rlEq7zJ7LbeLwUM9sTo
-	 NfOuYRCxi5fFDFPP2HUDOaXLLz7NRfs7/Xu0WPP4wbw4Z5SDgEBqydgzODrEAdbUwyIe/
-	 N0SWNf30qaX3h1MZWBH7IeH5o8MwMg3SQiX++JQMEGFYBr3fzI38zzovJcFLoyksonrKj
-	 UfYSBm3/Dtnheu10iVWxj4Jn1BmlOI4qaeifkZpnVfPDfbKfTiFijSklHr4Rcr48soQ==
+	t=1797515966;
+	b=tkgPYrCTtGVF5p2AAi7oPYWgZ3u/F5jP3JQbzEffrqWY0u5C7uGWxuwhpxNus5Qui5Qu
+	 pJHDv6HVeLNMjbRBezWTg7kVsbnKbSgPSF2RS4MDLfI2TXlxTqEFq8b0ZgrMUy64A4JPv
+	 5PyPdz7dHFJI8Zo3P2Fdxlby++QKGFsxYqXMQ1095tM9dcFAxDsT8Gh0XqjLVM+kWGnd1
+	 ELFv2LHGdGAhmGRTlDGXQIBMJP7dU2fRKqgRQXyMcvEDYfnhXmLdxw+7Do7RF/KTvG0dP
+	 2YZTB8aSPnP1ENpg/ByW86ldny99VDUB28Ry3dQ1q7IWEqgmFfOsbxk4ks2CU4Nau+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515950;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=V1ywPJoRigY3F3nESdP0kkzLnep8kY8OrB4oy6TR910=;
-	b=q0srZOIRq4AL5HNguvgMIxQ+EkR7W+YIrSFG2UavkTHnUJgIYFa2TbXQY82hrors1DwK
-	 qS9+pXuzX82uCqgH3BuhMfmYxTZh4anlDKIdFgj1oGWtxLQZlZbRjj1dpMVfgkjcGT+dV
-	 0Xw0e3KzJnROIGjpJ3NvWDSJa37kRbjVNW+r3uEhYbrxFtywck7YIgwlJgdvhF7do3sTn
-	 3t9WfPJRxZGiGPMb+Vg1YmDDWbT8ucSIarqgavvMB/Ep+qHGOLUkAGRg7sOeMJyA2wMHI
-	 gTnN9zdSMIncY6cEV6H6Fqsasgj7+7iaZRjUcF6/AY9jE15P36aU0OUYRKiszNJExRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515966;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=hPKi99mj7JvzrmTMYj8kn/OxZ5FlrLNoHmG4DbqKkvg=;
+	b=2BM/4O665byByVhXabO9v43DXsBoAQX4cl1Ag27ndJh/96ZK5FUh+VjZ3K2WiOfAXt5W
+	 bRlba0InZI8Y3H/+all3OXnAsyyjqfZZ695FFT9q0INnRLWXK07/5etEq29ZZ0A0xE36n
+	 RGTfVm0zXwh+jIzxUlprdIaitIXK+offyl0Tg38JojJYY8tWOAy/x4p6HO6sNgqcdQAA5
+	 aPtuuzbLQFHJqd3MQqUfMzIDt00IOziY2U8lDgKgRg0Yy8lVHkPL19GBxqC4b19wkKzel
+	 mNtadJjGWXIm7yz8+dzNjaCR0MPKKAeAPdJ+hJXcvUM2Zbtz6fcO6DoieTTd/vwcxPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fB0adwky;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HHicMWH1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=j7QNYqMw;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF22B606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:59:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF22B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA33D606A31D;
+	Thu, 17 Dec 2026 13:59:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA33D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fB0adwky
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797515950; x=1829051950;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=V1ywPJoRigY3F3nESdP0kkzLnep8kY8OrB4oy6TR910=;
-  b=fB0adwkyIKSJI7JRr0VkzNN09yuYY1YfwNcKXmMiMJOCy7arTeLRLkAI
-   67seafGwM+wvTLi9LZDJl4pP5geCNJaXc6XbOTShdT1ewVvoLvVCcCitn
-   HzkThsUwFxFjKH5q/8OiKJ4PnzxeczI5J70lpQiPJMDLUo7fCREokhOaN
-   m58PzHG76R1e8NvIolJwmfJWFPJqAmgZn6vCJM2OMx1BF5lVPEZLVAd+Q
-   ymmGhxSG6EL75PxOqeukwTfwgyFjmWzXZfUIITATbGD2XEBjiHVCnsObe
-   VnKF39kuSt+z2dMJsbonT3wvj2lRg+m08fUrFAxc4MimYqpg4o7FchP6W
-   w==;
-X-CSE-ConnectionGUID: IL8nep76Rc6M/7XF1y9TMA==
-X-CSE-MsgGUID: P1UlOGY3TmWdM27jYbon1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6555013"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6555013"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 05:59:10 -0800
-X-CSE-ConnectionGUID: OjbBryFvT/etiZLSGn3mOw==
-X-CSE-MsgGUID: C8A2uxsTRqqgzJ1Te4oO9g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18373999"
-Received: from gklab-096-123.igk.intel.com ([10.91.96.123])
-  by fmviesa010.fm.intel.com with ESMTP; 17 Dec 2026 05:59:05 -0800
-From: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
-To: Baolu Lu <baolu.lu@linux.intel.com>
-Cc: Ning Sun <ning.sun@intel.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	x86@kernel.org,
-	iommu@lists.linux.dev,
-	tboot-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Mateusz Mowka <mateusz.mowka@intel.com>,
-	Adam Pawlicki <adamx.pawlicki@intel.com>,
-	Pawel Randzio <pawel.randzio@intel.com>,
-	Ranjan Dutta <ranjan.dutta@intel.com>,
-	Periyakaruppan Kumaran Kalaiyappan <periyakaruppan.kumaran.kalaiyappan@intel.com>,
-	Tian Teck Chong <tian.teck.chong@intel.com>,
-	Lili Li <lili.li@intel.com>,
-	Chun Yee Kong <chun.yee.kong@intel.com>,
-	Stanislaw Remizowicz <stanislaw.remizowicz@intel.com>,
-	Prabu Renganathan <prabu.renganathan@intel.com>,
-	Ramanan Ganesan <ramanan.ganesan@intel.com>,
-	Paul Mei <paul.mei@intel.com>,
-	Baoli Zhang <baoli.zhang@intel.com>,
-	Mirza S S Ilias <mirza.s.s.ilias@intel.com>,
-	Rabindra Paikaray <rabindra.paikaray@intel.com>
-Subject: Re: [PATCH v8 2/2] iommu/vt-d: Disable TXT TPRs before enabling queued invalidation
-Date: Thu, 17 Dec 2026 14:55:18 +0100
-Message-ID: <20261217135518.699554-1-michal.camacho.romero@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com>
-References: <20261029134149.3498677-1-michal.camacho.romero@intel.com> <c7c6a9e88e0ce6ef0e4bf868b87e1f388b04bc9e.1793357321.git.michal.camacho.romero@linux.intel.com> <5c1bbc21-d148-4d56-b540-28ff32d67035@linux.intel.com> <20261215102528.672366-1-michal.camacho.romero@linux.intel.com> <204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HHicMWH1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=j7QNYqMw
+Date: Thu, 17 Dec 2026 13:59:22 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797515963;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hPKi99mj7JvzrmTMYj8kn/OxZ5FlrLNoHmG4DbqKkvg=;
+	b=HHicMWH19oCJguanF3nlDnZf91WLcmRvUChsvo/g715f8Dcp10KFYTSuIT2ap1uuZE5tX7
+	m+tkUjmIVMQGiAXXrVF5etFPZZZIA3QtagT5LyQajdZ4oWk/M8PuWu1y5APcBHfBthPoqr
+	/2Sdqg0HGphyW2W+Rhu8jLGFNKC+6O5uAk0lDNKVVvgrkhPC/yV8kkqYPkTNvrlw93VswA
+	Q4YFK03yQ368bNzPiiQEW44WwEtKpJ8cKigqO/yJjec4lsDsA3c2d9fhEjJHQwFUv3Nmq+
+	MvrbFtKD7kRDSDKnFkpcsstw6cxccLmdPAdVzea9dWC8znwNG4PzSYMCpwJ0mA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797515963;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hPKi99mj7JvzrmTMYj8kn/OxZ5FlrLNoHmG4DbqKkvg=;
+	b=j7QNYqMwPtyczOHT86B3q+BhIY201u0KnVFojVai7N/LmF0tUdM2NOG4sOjdb54BKLSQBa
+	E/KZFMxL42uRC1Cw==
+From: "tip-bot2 for Ingo Molnar" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject:
+ [tip: sched/core] sched/cpufreq: Improve update_hw_load_avg() comments
+Cc: Ingo Molnar <mingo@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Lukasz Luba <lukasz.luba@arm.com>, Qais Yousef <qyousef@layalina.io>,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <179750475403.3929465.9360280146344342216.tip-bot2@tip-bot2>
+References: <179750475403.3929465.9360280146344342216.tip-bot2@tip-bot2>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,39 +80,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Message-ID: <179751596300.3929465.7101548033126894498.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Baolu,
+The following commit has been merged into the sched/core branch of tip:
 
-On 12/17/2026 2:37 PM, Baolu Lu wrote:
-> Overall, this direction looks promising. However, since this would be
-> the first time the Intel iommu driver enables abort dma mode, it needs
-> careful review of the details - particularly around hardware capability
-> checks, cache consistency across mode switches, compatibility with the
-> existing boot flow, and even RMRR handling.
->
-> Because of that, I'd suggest splitting the Intel iommu changes out of
-> this mixed (x86 and iommu) series. That way, we can take the abort dma
-> mode support first, and then build the TXT TPR handoff on top of it.
+Commit-ID:     225ee624ae3a8f070d51f99429a895faa3de765c
+Gitweb:        https://git.kernel.org/tip/225ee624ae3a8f070d51f99429a895faa3d=
+e765c
+Author:        Ingo Molnar <mingo@kernel.org>
+AuthorDate:    Thu, 17 Dec 2026 11:43:23 +01:00
+Committer:     Ingo Molnar <mingo@kernel.org>
+CommitterDate: Thu, 17 Dec 2026 14:54:00 +01:00
 
-Thank you for the review. I agree, and I will split the work into three
-parts:
+sched/cpufreq: Improve update_hw_load_avg() comments
 
-1. The TBOOT patch ("x86/tboot: Add support for parsing DTPR table and
-   disabling TPRs") goes upstream on its own, without the IOMMU part.
+Fix typos, grammar, capitalization, spacing and phrasing. Also
+remove an unnecessary newline between comment and function
+definition.
 
-2. Abort-dma mode support for the Intel IOMMU driver becomes a new,
-   separate patch with no TBOOT dependency. I will send it to the IOMMU
-   list for its own review.
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Lukasz Luba <lukasz.luba@arm.com>
+Cc: Qais Yousef <qyousef@layalina.io>
+Link: https://patch.msgid.link/179750475403.3929465.9360280146344342216.tip-b=
+ot2@tip-bot2
+---
+ kernel/sched/pelt.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-3. Once abort-dma mode support is merged, I will send the last patch,
-   which uses the abort-dma mode functions to keep DMA protected after
-   the TPRs are disabled.
-
-Neither I nor anyone on my team knows the IOMMU driver well. Could you
-and your team help us with the development and validation of part 2, in
-particular in the areas you listed above?
-
-Thanks,
-Michal
+diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
+index d10d57b..cc3c1c6 100644
+--- a/kernel/sched/pelt.c
++++ b/kernel/sched/pelt.c
+@@ -387,20 +387,20 @@ int update_dl_rq_load_avg(u64 now, struct rq *rq, int r=
+unning)
+=20
+ #ifdef CONFIG_SCHED_HW_PRESSURE
+ /*
+- * hardware:
++ * Hardware:
+  *
+  *   load_sum =3D \Sum se->avg.load_sum but se->avg.load_sum is not tracked
+  *
+- *   util_avg and runnable_load_avg are not supported and meaningless.
++ *   util_avg is not supported and is meaningless.
+  *
+- * Unlike rt/dl utilization tracking that track time spent by a cpu
+- * running a rt/dl task through util_avg, the average HW pressure is
+- * tracked through load_avg. This is because HW pressure signal is
+- * time weighted "delta" capacity unlike util_avg which is binary.
+- * "delta capacity" =3D  actual capacity  -
+- *			capped capacity a cpu due to a HW event.
++ * Unlike RT/DL utilization tracking that track time spent by a CPU
++ * running a RT/DL task through util_avg, the average HW pressure is
++ * tracked through load_avg. This is because the HW pressure signal is
++ * a time weighted "delta" capacity, unlike util_avg, which is binary.
++ *
++ *   "delta capacity" =3D  actual capacity  -
++ *			 capped capacity of a CPU due to a HW event.
+  */
+-
+ int update_hw_load_avg(u64 now, struct rq *rq, u64 capacity)
+ {
+ 	if (___update_load_sum(now, &rq->avg_hw,
