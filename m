@@ -1,51 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797537820;
-	b=w7KHSBezo6xUflzpN8pTIqg0SixG4kMbcpW2XA7DV32FprHei530eOMsSD9U2qIw5FgJ
-	 7Jvxq1CgRjdVOP/MwrVJH4+jPKlo/AkpD57BZ09dYoV2Kq782Z4ENd5dQVr8kK+LPJ/6I
-	 3FHajTKrBvwqBoY7QPLJw9/IGwNB5GX9kHqcJv+d5lS7eYwRTMdYitimNt42zXV4spK9b
-	 ml6vz42G9NAtO8fMHAhGMDZQKd9+s4ogA/kmuP3hjQwpxsgjQC5YJ6nP4ECeNaaLdV28r
-	 f/PuIeOnNkQtkRGwiNCCcZF9/YjbGB9U3NOBbaeNwSs60JMrWz+B1imSpfAZgw3efuw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537820;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ngVJNDrS71EiHqh7UL9ChTBLT4cJjauLI9v2FJZH85I=;
-	b=t+U5b7xmnYKnanKbM4Bi4tSnOfHWIKmpcex2CaGWi99xd0GcCPodvDeds4ysf1iRoGa3
-	 yrDoVxh7sqllRgLfxJP4thbfTiYVYSbnLihs3SBtcBe2Om23CkIzTdojeBaBPnkYsGxid
-	 mgYhepjMt6d4jqhSHZn86IWBXsO3ZMA/DN613lPqoKC87O2m94vFMck+ffEaBNxbSA06Y
-	 aC2i+SpjY4ekKzueHmp+c13NZKgKNyLsF3tKJa1D3cl5flxlaNEKtXKR/ZH25arjpFGV2
-	 8dufK8D6GhiBXSiTd7NxyIzH5/KZmrNlpaywxFVrtHyBNhfAwCA/d+AJjSq1KfgsjoA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ho9uC/wy";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.69
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797537845;
+	b=bg46RdA+xsJwac4F14+I9etAVx7GyCEuHXEy0LHbFzPHdnutAX5nwWliuiIsrDOMmAlH
+	 w1odk8ybT4ZkKe07gecph6m1+3HcIjXklz6Xcwgp6KmJc1ggQDyFzCQnJlT9uh/KrMXbt
+	 rxqzIGmljLtd0Ig7Or63AOWVKVSewQ7EF442OEEzr14nrgWjnpsaS3e9NsCfMzNsgHWqT
+	 wby4DgByWRLuY5drgzdq+jqQHk4UfAkyyV3xWaUmpIbDLN7wkTZXL1yeywgTB4mnq4h+T
+	 9H2LAewNlCLW8N9oBgOa0TRtC1eugfcPxPb4n2pTlFFho2kzUWZGXGni1jrnHq8dqtg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537845;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=k88qw+hvdm8fPDfJzeVBd9yizkG3igORpEf5ctu96Ak=;
+	b=i22nRXphFbd0D2XDhN6VXIKc7Z+i4m4Xb12L2WicG4U+ea2dhrN1/5oMvXBwg5IpM49N
+	 SGW9P3f0HTFnFsoNlxMDG5kS48OGE+RqafSIbpwPBbA/w8SbjBfPJsMlpCa63AdRzSuWn
+	 amFRV7SVE5p5SeqeZnl5oIPzZnl8BKzK81iAaczAzeMfWkNEM3Wuk+eXw92ueqY5X/PWW
+	 c7kTdH8fU4hrx8l0hQEgOwy00CNAPLV/fF0kmo3lmldpfxu/numndpV2lsPTkO5VXVgY0
+	 HqpR+YUOpjCwsKLh3GpO1WVstiIUViiwpQWUKapYfZIXhews2Z4iI35f8e7tKYxtx4g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="qvd/KnEe";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.69
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010069.outbound.protection.outlook.com [40.93.198.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73ABF606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:03:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEDA606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:04:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAEDA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ho9uC/wy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3221F000D9;
-	Thu, 17 Dec 2026 20:03:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797537820;
-	bh=ngVJNDrS71EiHqh7UL9ChTBLT4cJjauLI9v2FJZH85I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ho9uC/wyPWsis6Zdjt5XpUxYdkeW5T7Ub0u3GHOsWnO9Oga7wTRot9rYd5ZUY73xk
-	 S+8IDR23AiXqQMrkFP0gWKSoN2Y7zQBKUn+8AbT+FceR/e8gDyOsc8PDlJJzw+3SZS
-	 HyA0ZFkvZ7GstjkcOt2YEpetnwtUrGdKIwia1fdY=
-Date: Thu, 17 Dec 2026 21:01:35 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Alexander Usyskin <alexander.usyskin@intel.com>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Karol Wachowski <karol.wachowski@linux.intel.com>,
-	Vitaly Lubart <lubvital@gmail.com>, linux-kernel@vger.kernel.org,
-	Baoli Zhang <baoli.zhang@linux.intel.com>
-Subject: Re: [PATCH] issei: Don't take client_lock in the wait conditions
-Message-ID: <2026121723-unbutton-dreamy-de5d@gregkh>
-References: <20261215-issei_no_lock-v1-1-e78b5cf98e02@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qvd/KnEe
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KD4wrU+egeKptn2yZR37OrIt6HVeqmnuSNaIJmMS/AG8oHqEF2ncYiz/TF+Rm/ojx2M9gaIf+Lgwt6BCzgbBrh7/vfLuOuxi1RbeZlgYKhgfa/vkoEx+f9SdlyZ9ilI/jXbZoeUASv+vWbGAbxNSpjvF63m+HgwgLO5k4w0O9qo9+rkXWc9K+GcNLcErZLXJI7TCcBxcJLx6TomUyXm5/THUlCXWCbYCk45NKsVVLSi0W8YeOTQQt92KBl9WyQ5a1kaDrPYeUdI89g3XpDi3Td6zNbV3Ui8NjLsqjiNZU/iqvHphKCXWt8iZr82g5rn2MAGuQu43d8YUwZtXyfUmxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=k88qw+hvdm8fPDfJzeVBd9yizkG3igORpEf5ctu96Ak=;
+ b=tnLsSo5bEijcbZoJWOCPXFXLUXV2PZiObemsG5evhN51GVTslV9kVxTyNQOxfpOn6pEReBWQ2DQ4iJFQWvO0NScgkcar0Jr39Rv6tnXd0P5aUOUn/kF4MqZq1AEutmAfUFHDxpi9S02F62/dmp8a71FmupVCxHWuHYknNtqKYEvxtiRtn9omKR1yw4SolAubwfxH+38sNbbVjkVkCglxOMkh0hFfuTTf0sJEhuuXsZjzhGObjMycpXT6tqbVU2bZ5qtpOqUGxJyb1QJovOOdBMZGW+0n35MzM8mQHF2hCvONIxfHo+334eXUswMYprj0tgVc9CaQkKkd4LwDDXxOsQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=google.com smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=k88qw+hvdm8fPDfJzeVBd9yizkG3igORpEf5ctu96Ak=;
+ b=qvd/KnEeH9oE1fz/prjhDltNtCzBTM3R13fOYCPO2UufY3ce2ZjvRsEde88xvntUuwctQD84yLVTbYWbohmt0YfXDWLJZ7KLlRcDEjirugkJ3b1YnIgjZpAJZ5ua0OkJPaYKF4pIFglDfRaWJPL2UXhjo85zdux6LHdl4oT8P/2Vy9bQR19a0q0AKOGeP83oPCyysDD3ErgEiFKtPI2Yd0gp8lH/L2azgRrz4wzFdVUaBbACOsWWXaQK9U9cn1k7pnIcaepVc7AitI9M/lSsGqAyfIY4ZbAhm0Z4Lcjy/LDZ7wTi0OOd/W2hUdYxC274VbIZFGfF6ttjm0lFvSoNKw==
+Received: from SJ0PR13CA0117.namprd13.prod.outlook.com (2603:10b6:a03:2c5::32)
+ by SA1PR12MB6679.namprd12.prod.outlook.com (2603:10b6:806:252::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 20:03:50 +0000
+Received: from PH7PEPF0000000A.namprd04.prod.outlook.com
+ (2603:10b6:a03:2c5:cafe::f) by SJ0PR13CA0117.outlook.office365.com
+ (2603:10b6:a03:2c5::32) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
+ Dec 2026 20:03:50 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ PH7PEPF0000000A.mail.protection.outlook.com (10.167.243.41) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 20:03:50 +0000
+Received: from rnnvmail203.nvidia.com (10.129.68.9) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 12:03:27 -0800
+Received: from rnnvmail205.nvidia.com (10.129.68.10) by rnnvmail203.nvidia.com
+ (10.129.68.9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 12:03:27 -0800
+Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
+ Transport; Thu, 17 Dec 2026 12:03:25 -0800
+Date: Thu, 17 Dec 2026 12:03:23 -0800
+From: Nicolin Chen <nicolinc@nvidia.com>
+To: Mostafa Saleh <smostafa@google.com>
+CC: Jason Gunthorpe <jgg@nvidia.com>, <joro@8bytes.org>, Will Deacon
+	<will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, Catalin Marinas
+	<catalin.marinas@arm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	<rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
+	<johan@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
+ Shrivastava" <praan@google.com>, <linux-kernel@vger.kernel.org>,
+	<iommu@lists.linux.dev>, <driver-core@lists.linux.dev>, Sonang Patel
+	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+	<shameerali.kolothum.thodi@huawei.com>
+Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
+ VSMMU via RSI commands
+Message-ID: <ayRACzgxSzcBSYUi@nvidia.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
+ <ayLIW_pfXCMyldTX@google.com>
+ <ayLb0nMus7Nw6dHx@nvidia.com>
+ <ayLpwmTtdOXym2V_@google.com>
+ <ayMLTHgvf+ujUe3h@nvidia.com>
+ <ayPIwqfWpLVZYClX@google.com>
+ <ayQbBpmBdgxUoymV@nvidia.com>
+ <ayQyZGV5zezIJVAy@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,216 +130,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <20261215-issei_no_lock-v1-1-e78b5cf98e02@intel.com>
+In-Reply-To: <ayQyZGV5zezIJVAy@google.com>
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PEPF0000000A:EE_|SA1PR12MB6679:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5c04d8b9-c4ab-480f-88f9-08df5c78de5f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|82310400026|7416014|376014|18002099003|22082099003|10067099003|261021135927099003|261021121427099003|261102123227099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|6133799003|56012099006|11063799006|5023799004|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	LcJacAzLYu9NoEjjBw12vLMxaSnHHHtaupc1kilhZwQ4s8TrCTdd+lzTWRUw0FiDoxMUq83fB/RA7to0XBrF7IyvAb5JN3KY+8TcLYtvPM3U5f4YK+WrEQj214LmeTQ4Tzp85YFsIPsqx9vkhzNxGinPcKxt8fIRy63aqMg4JDBZGiC6/eOYX4YcMGoiOudHFB/u70Ocl0iapg7Klpi6xIorBX8/rgv4srpDqp+sKJrOLEV/8kGX1KTAms6MB/Wgee2R5oXSB0ibcUlK4n0JFRxpx29D1HyCPos3iKST4L35ZDHemRZ1wqMKE93KMUrQ7Uzn3k0xdgqSqHKwkehWa9yggB9NrgBYHrOQJre0kSbsZRhYrd54w5MJYl8/puPfRPW/TrRZ4DOLfUWExSPQbYwOT4FMsmFf+DbYljoBVOicEHFiDO3zkBs2NOnngfMjrdCAnfIEeGoQw0bNaJuSWN64sAhDSBXw7ArIzchlRpIdEvbftgQ8Nx2Bw4ManvHvqPmUXOyBXAnD9kqUTHQH+UzR6OUzXikuuf/9PFu2A1P5VGTXrYa7KsEblSRdod9ZOvRClMs5tUX+5JdgYOQ7PlrtaTp8eonWB7L2AINNWEAsquBMUsuOV+Cu9Je6DhUmmHFHeFLX85+pjPueCT77P8sIssIN13nllXgmpDuwzOJfNnhMwc9OxmQd8t1TGlHgE4xC1C/vtXx9fghbJHH/jg==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(82310400026)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021135927099003)(261021121427099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(6133799003)(56012099006)(11063799006)(5023799004)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	IoV9PcrESq2VRkcCK+LcmNRa48Hm+ET/cq6ek0FZEZChKizqaZhj0J+yIODiUSv44NZghbOOXcSsPzJ/d1OrKTV0TWjPOkbLBGEmvli8D3ebbKM5h5kB7pcCWhbBOvCRKyfdn0YylUcIxtkdE70ms1tKf1WiFlDnN664LhsXL7+OIoRBcNWWkktIcGjEICjB4shSEl+vK8bu4mJvgmrRdpvYbueSwoxYY3atF+fCMFe9/S4VFWS6YcMrwRRpY0oZmOZ6qEhLNQZTsQomRCL3d3adQcihc32UFWb3yJ452ffB9k22tq1tzRwTGdE/6MWrbWs/6BzVu24WJYnLzYWliovqXtVN7Bqw2UbaExTc2m6K7om7FMojsEHBLWlicCekj+eewjfnlw0lU4JLfWxLaoWJ9CRc6MStbvYC33VB41zV02unrwyMR/PSWGdxrXr/
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 20:03:50.6105
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5c04d8b9-c4ab-480f-88f9-08df5c78de5f
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH7PEPF0000000A.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6679
 
-On Tue, Dec 15, 2026 at 08:36:39AM +0200, Alexander Usyskin wrote:
-> From: Baoli Zhang <baoli.zhang@linux.intel.com>
+On Thu, Dec 17, 2026 at 07:05:08PM +0000, Mostafa Saleh wrote:
+> On Thu, Dec 17, 2026 at 09:25:26AM -0800, Nicolin Chen wrote:
+> > But one can argue that FW (e.g. DTB) is supposed to describe the
+> > HW accurately, as it's not a "config" to turn on and off certain
+> > features. And the realm SMMU on NVIDIA chip does support CMDQV.
+> > So, such a FW describing CMDQV is accurate.
 > 
-> issei_read() and issei_write() use issei_cl_check_read() and
-> issei_cl_check_write() as wait_event_interruptible() conditions. Both
-> take client_lock, which may sleep while the task is already in
-> TASK_INTERRUPTIBLE:
-> 
->   do not call blocking ops when !TASK_RUNNING; state=1
->   WARNING: kernel/sched/core.c:9187 at __might_sleep+0xec/0x160
->   ...
->    issei_cl_check_read+0x4a/0x100 [issei]
->    issei_read+0x3df/0x6c0 [issei]
-> 
-> The lock isn't needed there. The result only decides whether to keep
-> waiting, and issei_cl_read() checks again under the lock.
-> 
-> The wakers, however, use waitqueue_active() and rely on the waiter
-> holding client_lock for ordering. Switch them to wq_has_sleeper() so
-> a wakeup can't be missed now that the condition is checked locklessly.
-> 
-> Use READ_ONCE() and WRITE_ONCE() for the fields that are now read
-> outside of the lock, so the compiler can't tear or re-read those
-> accesses.
-> 
-> Take client_lock around issei_cl_check_read() and
-> issei_cl_check_write() in issei_poll(), so poll keeps reading the
-> client state under the lock.
-> 
-> Fixes: 2207e8d48088 ("issei: add firmware and host clients implementation, finish character device")
-> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
-> Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
-> ---
->  drivers/misc/issei/cdev.c        | 24 +++++++++++---------
->  drivers/misc/issei/host_client.c | 48 ++++++++++++++--------------------------
->  2 files changed, 31 insertions(+), 41 deletions(-)
-> 
-> diff --git a/drivers/misc/issei/cdev.c b/drivers/misc/issei/cdev.c
-> index b7d65e2d0813..fbb45e470111 100644
-> --- a/drivers/misc/issei/cdev.c
-> +++ b/drivers/misc/issei/cdev.c
-> @@ -226,20 +226,24 @@ static __poll_t issei_poll(struct file *file, poll_table *wait)
->  
->  	if (req_events & (EPOLLIN | EPOLLRDNORM)) {
->  		poll_wait(file, &cl->read_wait, wait);
-> -		ret = issei_cl_check_read(cl);
-> -		if (ret == 1)
-> -			mask |= EPOLLIN | EPOLLRDNORM;
-> -		else if (ret < 0)
-> -			mask |= EPOLLERR;
-> +		scoped_guard(mutex, &idev->client_lock) {
-> +			ret = issei_cl_check_read(cl);
-> +			if (ret == 1)
-> +				mask |= EPOLLIN | EPOLLRDNORM;
-> +			else if (ret < 0)
-> +				mask |= EPOLLERR;
-> +		}
->  	}
->  
->  	if (req_events & (EPOLLOUT | EPOLLWRNORM)) {
->  		poll_wait(file, &cl->write_wait, wait);
-> -		ret = issei_cl_check_write(cl);
-> -		if (ret == 0)
-> -			mask |= EPOLLOUT | EPOLLWRNORM;
-> -		else if (ret < 0)
-> -			mask |= EPOLLERR;
-> +		scoped_guard(mutex, &idev->client_lock) {
-> +			ret = issei_cl_check_write(cl);
-> +			if (ret == 0)
-> +				mask |= EPOLLOUT | EPOLLWRNORM;
-> +			else if (ret < 0)
-> +				mask |= EPOLLERR;
-> +		}
->  	}
->  
->  	return mask;
-> diff --git a/drivers/misc/issei/host_client.c b/drivers/misc/issei/host_client.c
-> index 8f36d1c319ec..6ddcaa9d07c8 100644
-> --- a/drivers/misc/issei/host_client.c
-> +++ b/drivers/misc/issei/host_client.c
-> @@ -50,7 +50,7 @@ static void __issei_cl_clean_wbuf(struct issei_write_buf *wbuf)
->  
->  static void __issei_cl_release_rbuf(struct issei_host_client *cl)
->  {
-> -	cl->read_data = NULL;
-> +	WRITE_ONCE(cl->read_data, NULL);
->  	cl->read_data_size = 0;
->  }
->  
-> @@ -72,9 +72,8 @@ static void __issei_cl_clean_all_wbuf(struct issei_device *idev, struct issei_ho
->  			break;
->  		}
->  	}
-> -	cl->write_in_progress = false;
-> -	/* synchronized under host client mutex */
-> -	if (waitqueue_active(&cl->write_wait))
-> +	WRITE_ONCE(cl->write_in_progress, false);
-> +	if (wq_has_sleeper(&cl->write_wait))
->  		wake_up_interruptible(&cl->write_wait);
->  }
->  
-> @@ -100,12 +99,11 @@ static void __issei_cl_disconnect(struct issei_device *idev, struct issei_host_c
->  		issei_fw_cl_disconnect(cl->fw_cl);
->  		cl->fw_cl = NULL;
->  	}
-> -	cl->state = ISSEI_HOST_CL_STATE_DISCONNECTED;
-> +	WRITE_ONCE(cl->state, ISSEI_HOST_CL_STATE_DISCONNECTED);
->  
->  	if (cl->read_data)
->  		__issei_cl_clean_rbuf(cl);
-> -	/* synchronized under host client mutex */
-> -	if (waitqueue_active(&cl->read_wait))
-> +	if (wq_has_sleeper(&cl->read_wait))
->  		wake_up_interruptible(&cl->read_wait);
->  	cl_dbg(idev, cl, "Disconnected\n");
->  }
-> @@ -228,7 +226,7 @@ int issei_cl_connect(struct issei_host_client *cl, const uuid_t *uuid, u32 *mtu,
->  	}
->  
->  	cl->fw_cl = fw_cl;
-> -	cl->state = ISSEI_HOST_CL_STATE_CONNECTED;
-> +	WRITE_ONCE(cl->state, ISSEI_HOST_CL_STATE_CONNECTED);
->  
->  	*mtu = fw_cl->mtu;
->  	*ver = fw_cl->ver;
-> @@ -307,7 +305,7 @@ ssize_t issei_cl_write(struct issei_host_client *cl, const u8 *buf, size_t buf_s
->  	wbuf->data = buf;
->  	wbuf->data_size = buf_size;
->  	list_add_tail(&wbuf->list, &idev->write_queue);
-> -	cl->write_in_progress = true;
-> +	WRITE_ONCE(cl->write_in_progress, true);
->  	cl_dbg(idev, cl, "Write queued %zu bytes\n", buf_size);
->  
->  	issei_poke_process_thread(idev);
-> @@ -352,9 +350,8 @@ int issei_cl_write_from_queue(struct issei_device *idev)
->  		return ret;
->  	if (ret >= 0)
->  		idev->ops->irq_write_generate(idev);
-> -	cl->write_in_progress = false;
-> -	/* synchronized under host client mutex */
-> -	if (waitqueue_active(&cl->write_wait))
-> +	WRITE_ONCE(cl->write_in_progress, false);
-> +	if (wq_has_sleeper(&cl->write_wait))
->  		wake_up_interruptible(&cl->write_wait);
->  	cl_dbg(idev, cl, "Write %zu bytes\n", wbuf->data_size);
->  	__issei_cl_clean_wbuf(wbuf);
-> @@ -421,11 +418,10 @@ int issei_cl_read_buf(struct issei_device *idev, u16 fw_id, u16 host_id, u8 *buf
->  		return PTR_ERR(cl);
->  	}
->  
-> -	cl->read_data = buf;
-> +	WRITE_ONCE(cl->read_data, buf);
->  	cl->read_data_size = buf_size;
->  
-> -	/* synchronized under host client mutex */
-> -	if (waitqueue_active(&cl->read_wait))
-> +	if (wq_has_sleeper(&cl->read_wait))
->  		wake_up_interruptible(&cl->read_wait);
->  	cl_dbg(idev, cl, "Read %zu bytes\n", buf_size);
->  
-> @@ -478,15 +474,10 @@ ssize_t issei_cl_read(struct issei_host_client *cl, u8 **buf, size_t buf_size)
->   */
->  int issei_cl_check_read(struct issei_host_client *cl)
->  {
-> -	struct issei_device *idev = cl->idev;
-> -
-> -	guard(mutex)(&idev->client_lock);
-> -
-> -	if (cl->state != ISSEI_HOST_CL_STATE_CONNECTED)
-> +	if (READ_ONCE(cl->state) != ISSEI_HOST_CL_STATE_CONNECTED)
->  		return -ENOTCONN;
-> -	if (!cl->read_data)
-> -		return 0;
-> -	return 1;
-> +
-> +	return !!READ_ONCE(cl->read_data);
->  }
->  
->  /**
-> @@ -498,15 +489,10 @@ int issei_cl_check_read(struct issei_host_client *cl)
->   */
->  int issei_cl_check_write(struct issei_host_client *cl)
->  {
-> -	struct issei_device *idev = cl->idev;
-> -
-> -	guard(mutex)(&idev->client_lock);
-> -
-> -	if (cl->state != ISSEI_HOST_CL_STATE_CONNECTED)
-> +	if (READ_ONCE(cl->state) != ISSEI_HOST_CL_STATE_CONNECTED)
->  		return -ENOTCONN;
-> -	if (cl->write_in_progress)
-> -		return 1;
-> -	return 0;
-> +
-> +	return READ_ONCE(cl->write_in_progress);
->  }
->  
->  void issei_cl_clean_all_wbuf(struct issei_host_client *cl)
-> 
-> ---
-> base-commit: fda08e0e718d446ff637878cf3d32d46e6cf35e6
-> change-id: 20261214-issei_no_lock-b29fe5284536
-> 
-> Best regards,
-> -- 
-> Alexander Usyskin <alexander.usyskin@intel.com>
-> 
+> No, this is not about config vs HW, this is virtualization. The
+> hypervisor provides a virtual platform (with device passthrough in
+> some cases) and the HW description presented must match it, that
+> includes IPA, virtual SID, GSIs and interrupt controller, supported
+> features, CPU topology, etc... and many of those have nothing to do
+> with the real HW.
 
-Does not apply on top of my char-misc-testing branch right now :(
+Again. The "HW description" is written by VMM. Neither kernel nor
+RMM could control. Letting it probe in the guest kernel does not
+sound safe per CC standard. So, kernel must do something about it.
+
+> For example, KVM hides many CPU features from the VM, or vfio-pci
+> will trap and emulate the config space (vfio_pci_config.c) for the
+> guest and it hides many capabilities (/* not yet */) as PASID, instead
+> of the guest figuring out it is being virtualized and ignoring it
+> from the PCI driver code.
+
+Both of the examples hide a feature in the device's own registers,
+not in a firmware table. On the other hand, CMDQV isn't detectable
+via any VSMMU register.
+
+> > "arm,instdata-override" would end up in the STE in the IPA space
+> > where RMM has the full access so RMM can validate it.
+> 
+> But how would the RMM deal with that, would it ignore the guest or
+> throw an error?
+
+RMM can and should abort the STE in such case.
+
+> Anyway, this was just an example, there is still
+> dma-coherent or in the future other bindings can be added that alter
+> driver HW config, and in that case the RMM might not be aware of it.
+
+And we should be careful with those. Otherwise, how can we ensure
+the CC VM is safe?
+
+> > CMDQV's MMIO range would not be attested by the RMM since we are
+> > missing the corresponding RSI. And it would be wrong that kernel
+> > carries on with it staying in the shared space. And RMM wouldn't
+> > validate either after that.
+> > 
+> > > We have to assume the firmware description is trusted, otherwise,
+> > 
+> > Robin's remarks on rejecting RMR in realm suggests differently.
+> > 
+> 
+> Robin says that the RMR is a firmware bug and should be rejected
+> loudly which is different from assuming what features the RMM have
+> based on is_realm_world().
+
+It's not an assumption. But I think you made a good point: maybe
+we should put a rejection instead of a silent skip.
+
+Thanks
+Nicolin
