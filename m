@@ -1,59 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512941;
-	b=CPS40mYELPq60GUxNY1ipauDGbqpU6o2Pj6ii5FAhfOrSSDAjQj9Z8V/afR/jBFBbUc/
-	 gc/jyLqsT/lGkzKRQudnuLD+FkxWtMOVnLcFluulW/KYeKWzN0b6EejpCdsPPg+Z0Wsn1
-	 R4e16b8m2Msh6Pv70aMRYF4HpcjnZx7+jRqmdlutOMTPqnq3swDCQsbWwTUmZZje7n7f+
-	 GpXdoknScbodpcNJEsSCFHIE4yw/S3mqxY+iueGDQpcNJEOW8dJKo5kWzYSXE04k/hx1X
-	 cwsUlZJlH02X7KkR5cdgE4icPvMA4yHqfdCTFdQLgpPambHzUwWUipSKz82o4b3VKwA==
+	t=1797512969;
+	b=M8VYFMlOJLrI0N+m3wXpnLh9Vr1vlT9hz6vPhrnFYWQ3MzPlXq6T0F0g33oXjrYacqot
+	 ++mu8B2KsewaC7JVKysfwOygv1vRlOo237LHB5FOUcGsZkgTCRh227HBDK8qiHS9iz5NB
+	 e/tSMm6UN2VrvzmaptiZIb+KGRQMPLrkaJuq+qKQCalinswc8D532zNscEk6NEjTaNr5B
+	 RoJLi8vP1/mxyEatoVokmBQ7FfPexE7SDjFM+z3EZiJGIZOWEGEHn8Tbex1bYXE9/Vs8R
+	 BXc46bsmQBOVMJdk+4qsCUPGLogGDIIXjjrpnfumV1UaZbOslMkcBwev2NC/haFQWMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512941;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=9xWNcgw6YuR9IuwMX4nyxyLyVpZsg/6DnbfmANkjnUQ=;
-	b=2JwgGnXWmAQMCl85hYXOPIwKPQAcee9CGycvPDPvIjuu1K9pYdFUizE4L9zJi2yPXDq+
-	 iOfLx0pc4z/ntGT3KyoCtljVk0JobWVLIRNO6pRsFCB1k4Pr/Suq9FEWO7qi3k45dFJSg
-	 bIK81LQyLmVaUsrhvBAHz+ohPc2c2gzZ2le39/KBnzdTnH+Bs8wrBUcFoGRaVvKZk58qx
-	 sKVSOYLovrO6wll//pM7FY4u95OZnmMtYtymTJHS3FTaupgDObtKT2+IdhnHKEgS5svgx
-	 0ef4faQ+IYM3tMYHEoGXyi2jQ9AtppDHReTj0IAJe9MOmm87h1VAeSHB6uRWe5nxUMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512969;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=UUzGNcVgJk63hdd6JqF3mZnKWhq5nKNqeaSJlDLTfug=;
+	b=qzem4IrvDRakvHkUJytrmFqUdB3gSQ4J3gY9wVzLXHvrSBft8GzQAojXGb5O0r/6xcV5
+	 Nds2LyAa9gz8el/R19S46cHVwuemLBKfchUbzilJnzjTEZIvcguabRht0m0bkDxxg4Rdt
+	 M+VV6VpGiMsObRzXvkMCG/Q7neGHmXxPmZE4Vi2UUrr1CzcO1Y03xMCXTQZATQyysKont
+	 ljl2thhTsde0L33M9uDeKzR0XeE/uVYQgaK5MYgHQ1z6YerzQmvnCFfh1HEKf0DAf1ANb
+	 auBCFzc+SqPoo8wA04BKYVFBcgZvnqPGB4mL/5y6wv81sZPlzexLeslHS9ArvCvRSLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=hMDqKOsN;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=obzIHyzO;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 320ED60A5BE2;
-	Thu, 17 Dec 2026 13:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 320ED60A5BE2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D41606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:09:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40D41606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=hMDqKOsN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797512939;
-	bh=stVIDxqMKCmK2io0IGGv6iIlpSCqqOIku5Aq919o4oY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=hMDqKOsNYfpLdXE28zy+o+HFaSnoyNVXyBaaelZyxVUNB5dAgMIsXe/+EaF3bhJlW
-	 wHNgQo5B5Bk0pi3q2ItrDYzmpqcIrPKbf2/s5tQ5/m9+8NWtFk/P8Nu1neWayt1s8M
-	 QMbl+MaIxOaRfXa1taKTDE5mqOdfyosZyRbcv4pdOpLlb6zVIi1xVEVTbRgIFsOYYc
-	 vsmOpbzC6ju40/qWInbBxUFWEIDfXrtte5fcyY4ZBqj77GT0ARkDMOu4oQ9IBFXYaW
-	 x8ZJ0hJ0C2DjGZzrXC9ZfK7WHmrvd7SDnSKskgoQnF6Ga6HMUY3R5TmaJzz7QMdsLt
-	 bXddPHlHVF9Pg==
-Received: from localhost (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 85C8C17E0E6F;
-	Thu, 17 Dec 2026 14:08:59 +0100 (CET)
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 15:08:56 +0200
-Subject: [PATCH v3 23/24] drm/tests: bridge: Add HDMI 2.0 bridge connector
- coverage
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=obzIHyzO
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 0D2261A1969;
+	Thu, 17 Dec 2026 13:09:27 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C5DD4604ED;
+	Thu, 17 Dec 2026 13:09:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 52918103C1CBC;
+	Thu, 17 Dec 2026 14:09:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797512962; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=UUzGNcVgJk63hdd6JqF3mZnKWhq5nKNqeaSJlDLTfug=;
+	b=obzIHyzOlI5rnjRbVyxtgo8hfLpIBx4t9WYYxikSjOGPyvN4aXWzGbBBT/G5y+TLUnH40T
+	g1rM9JaPzlUtS+/wFbIwny0w1JkpPDk/xPN02dFkPQgrvHwSXQOmvd3fF3mmwvYyKC/Wkz
+	a+2Zwi3d11vcXusS0ZxTSZmH6NHzkrase5ZFr5wObyzd/n/Ee4Qo+9hsQqMz8+ezjQIHuP
+	Yu+BVWDURPKM1mtS7GjkCiJ3xBickBBRflaVD2yCY8+i56PHaAgXB2rTWsdXcEjGPghq39
+	qyq22EJPtZbufkHMMc7GHYUVciSW8NheBHE94KuFeD3mhQ8sVvdN5P6Zc5PEag==
+Date: Thu, 17 Dec 2026 14:09:18 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Krystian Kaniewski <krystian.kaniewski@canonical.com>
+Cc: Michal Simek <michal.simek@amd.com>, Harini T <harini.t@amd.com>,
+	Tomas Melin <tomas.melin@vaisala.com>, linux-rtc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rtc: zynqmp: reprogram an implausible calibration at
+ probe
+Message-ID: <2026121713091867da8df0@mail.local>
+References: <20261217115204.3539127-1-krystian.kaniewski@canonical.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,271 +68,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-23-3e838d2231b2@collabora.com>
-References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
-To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217115204.3539127-1-krystian.kaniewski@canonical.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-The bridge connector derives the HDMI connector scrambling capability
-and max TMDS character rate from the HDMI bridge, and forwards the
-scrambler callbacks to it.
+On 17/12/2026 12:52:04+0100, Krystian Kaniewski wrote:
+> On boards without an RTC battery, RTC_CALIB_RD holds an arbitrary value
+> after a cold power-on instead of the reset value 0 given in the Xilinx
+> RTC driver headers. On KV260, 0x001fffff and 0x001fffbf were read, i.e.
+> max_tick close to 0xffff. Since commit 07dcc6f9c762 ("rtc: zynqmp: Add
+> calibration set and get support") probe programs the calibration only
+> when the register reads 0, so such a value is kept. The RTC then
+> increments its seconds counter about every 65536 cycles of the 32768 Hz
+> oscillator instead of every 32768 cycles and runs at about half speed.
+> 
+> Keep a retained calibration only when its max_tick is within 1% of the
+> nominal value, derived from the rtc clock or the calibration property,
+> which is far beyond crystal compensation, and program the nominal value
+> otherwise. A calibration set through set_offset within that range is
+> still preserved across reboots.
+> 
+> Fixes: 07dcc6f9c762 ("rtc: zynqmp: Add calibration set and get support")
+> Signed-off-by: Krystian Kaniewski <krystian.kaniewski@canonical.com>
+> ---
+> 
+> Notes:
+>     Tested on KV260 with this change backported to a 6.8-based kernel: after
+>     a cold power-on without a battery, probe reported "Invalid calibration
+>     0x1fffbf, setting 0x7fff" and the RTC advanced 60 s per minute instead
+>     of 30 s. The mainline version is build-tested only.
+>     
+>     The 1% limit is a judgement call: set_offset accepts any max_tick from 1
+>     to 0xffff, so a deliberate offset beyond 1% would no longer survive a
+>     reboot. Crystal tolerances are in the ppm range, so 1% leaves a wide
+>     margin while rejecting the observed values.
+> 
 
-Let the HDMI bridge init helper take the supported HDMI version and max
-TMDS character rate, and add tests to make sure that:
+And so the question becomes: why aren't you setting the proper
+calibration from userspace instead of encoding policy in the kernel?
+You are going to have to set the time anyway.
 
-- an HDMI 2.0 bridge results in a scrambling capable connector, limited
-  to the HDMI 2.0 max TMDS character rate, whose scrambler callbacks are
-  forwarded to the bridge
-- an HDMI 1.4 bridge results in a connector without scrambling support,
-  even when the bridge provides scrambler callbacks
-- the bridge max TMDS character rate overrides the version-inferred one
-- the connector creation fails for an HDMI 2.0 bridge missing any of the
-  scrambler callbacks
-
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
----
- drivers/gpu/drm/tests/drm_bridge_test.c | 185 +++++++++++++++++++++++++++++++-
- 1 file changed, 182 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/tests/drm_bridge_test.c b/drivers/gpu/drm/tests/drm_bridge_test.c
-index 0a0e7a67a886..000c23d55a86 100644
---- a/drivers/gpu/drm/tests/drm_bridge_test.c
-+++ b/drivers/gpu/drm/tests/drm_bridge_test.c
-@@ -30,6 +30,8 @@
- struct drm_bridge_priv {
- 	unsigned int enable_count;
- 	unsigned int disable_count;
-+	unsigned int scrambler_enable_count;
-+	unsigned int scrambler_disable_count;
- 	struct drm_bridge bridge;
- 	void *data;
- };
-@@ -546,8 +548,10 @@ drm_test_bridge_chain_init(struct kunit *test, unsigned int num_bridges,
- }
- 
- static struct drm_bridge_init_priv *
--drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
--			  unsigned int supported_formats, int max_bpc)
-+__drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
-+			    unsigned int supported_formats, int max_bpc,
-+			    enum hdmi_version hdmi_ver,
-+			    unsigned long long max_tmds_char_rate)
- {
- 	struct drm_bridge_init_priv *priv;
- 	struct drm_encoder *enc;
-@@ -602,7 +606,8 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
- 	bridge->ops |= DRM_BRIDGE_OP_HDMI;
- 	bridge->vendor = "LNX";
- 	bridge->product = "KUnit";
--	bridge->supported_hdmi_ver = HDMI_VERSION_1_4;
-+	bridge->supported_hdmi_ver = hdmi_ver;
-+	bridge->max_tmds_char_rate = max_tmds_char_rate;
- 
- 	ret = drm_kunit_bridge_add(test, bridge);
- 	if (ret)
-@@ -625,6 +630,14 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
- 	return priv;
- }
- 
-+static struct drm_bridge_init_priv *
-+drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
-+			  unsigned int supported_formats, int max_bpc)
-+{
-+	return __drm_test_bridge_hdmi_init(test, funcs, supported_formats,
-+					   max_bpc, HDMI_VERSION_1_4, 0);
-+}
-+
- /*
-  * Test that drm_bridge_get_current_state() returns the last committed
-  * state for an atomic bridge.
-@@ -1379,11 +1392,177 @@ static struct kunit_suite drm_bridge_bus_fmt_test_suite = {
- 	.test_cases = drm_bridge_bus_fmt_tests,
- };
- 
-+static int drm_test_bridge_hdmi_scrambler_enable(struct drm_bridge *bridge)
-+{
-+	bridge_to_priv(bridge)->scrambler_enable_count++;
-+
-+	return 0;
-+}
-+
-+static int drm_test_bridge_hdmi_scrambler_disable(struct drm_bridge *bridge)
-+{
-+	bridge_to_priv(bridge)->scrambler_disable_count++;
-+
-+	return 0;
-+}
-+
-+#define DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(_enable, _disable)				\
-+	{										\
-+		.atomic_destroy_state	= drm_atomic_helper_bridge_destroy_state,	\
-+		.atomic_duplicate_state	= drm_atomic_helper_bridge_duplicate_state,	\
-+		.atomic_create_state	= drm_atomic_helper_bridge_create_state,	\
-+		.hdmi_write_avi_infoframe	= dummy_write_infoframe,		\
-+		.hdmi_write_hdmi_infoframe	= dummy_write_infoframe,		\
-+		.hdmi_clear_avi_infoframe	= dummy_clear_infoframe,		\
-+		.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,		\
-+		.hdmi_scrambler_enable		= (_enable),				\
-+		.hdmi_scrambler_disable		= (_disable),				\
-+	}
-+
-+static const struct drm_bridge_funcs drm_test_bridge_hdmi_scrambler_funcs =
-+	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(drm_test_bridge_hdmi_scrambler_enable,
-+					     drm_test_bridge_hdmi_scrambler_disable);
-+
-+static const struct drm_bridge_funcs drm_test_bridge_hdmi_no_scrambler_enable_funcs =
-+	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(NULL,
-+					     drm_test_bridge_hdmi_scrambler_disable);
-+
-+static const struct drm_bridge_funcs drm_test_bridge_hdmi_no_scrambler_disable_funcs =
-+	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(drm_test_bridge_hdmi_scrambler_enable,
-+					     NULL);
-+
-+/*
-+ * Test that the connector created for an HDMI 2.0 bridge reports the
-+ * scrambling capability along with the HDMI 2.0 max TMDS character rate,
-+ * and forwards the scrambler callbacks to the bridge.
-+ */
-+static void drm_test_bridge_connector_hdmi_scrambler(struct kunit *test)
-+{
-+	struct drm_bridge_init_priv *priv;
-+	struct drm_connector *connector;
-+	int ret;
-+
-+	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_2_0, 0);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	connector = priv->connector;
-+	KUNIT_EXPECT_TRUE(test, drm_connector_hdmi_scrambler_supported(connector));
-+	KUNIT_EXPECT_EQ(test, connector->hdmi.max_tmds_char_rate,
-+			HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, connector->hdmi.funcs->scrambler_enable);
-+	ret = connector->hdmi.funcs->scrambler_enable(connector);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_enable_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_disable_count, 0);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, connector->hdmi.funcs->scrambler_disable);
-+	ret = connector->hdmi.funcs->scrambler_disable(connector);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_enable_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_disable_count, 1);
-+}
-+
-+/*
-+ * Test that the connector created for an HDMI 1.4 bridge doesn't report the
-+ * scrambling capability and ignores the bridge scrambler callbacks.
-+ */
-+static void drm_test_bridge_connector_hdmi_no_scrambler(struct kunit *test)
-+{
-+	struct drm_bridge_init_priv *priv;
-+	struct drm_connector *connector;
-+
-+	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_1_4, 0);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	connector = priv->connector;
-+	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_scrambler_supported(connector));
-+	KUNIT_EXPECT_EQ(test, connector->hdmi.max_tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_EXPECT_NULL(test, connector->hdmi.funcs->scrambler_enable);
-+	KUNIT_EXPECT_NULL(test, connector->hdmi.funcs->scrambler_disable);
-+}
-+
-+/*
-+ * Test that the max TMDS character rate of an HDMI bridge overrides the
-+ * one inferred from the supported HDMI version.
-+ */
-+static void drm_test_bridge_connector_hdmi_max_tmds_char_rate(struct kunit *test)
-+{
-+	struct drm_bridge_init_priv *priv;
-+
-+	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_2_0,
-+					   HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	KUNIT_EXPECT_EQ(test, priv->connector->hdmi.max_tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+}
-+
-+struct drm_bridge_connector_hdmi_missing_scrambler_test {
-+	const char *desc;
-+	const struct drm_bridge_funcs *funcs;
-+};
-+
-+static const struct drm_bridge_connector_hdmi_missing_scrambler_test
-+drm_bridge_connector_hdmi_missing_scrambler_params[] = {
-+	{ "hdmi_scrambler_enable", &drm_test_bridge_hdmi_no_scrambler_enable_funcs },
-+	{ "hdmi_scrambler_disable", &drm_test_bridge_hdmi_no_scrambler_disable_funcs },
-+};
-+
-+static void
-+drm_bridge_connector_hdmi_missing_scrambler_desc(const struct drm_bridge_connector_hdmi_missing_scrambler_test *t,
-+						 char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_bridge_connector_hdmi_missing_scrambler,
-+		  drm_bridge_connector_hdmi_missing_scrambler_params,
-+		  drm_bridge_connector_hdmi_missing_scrambler_desc);
-+
-+/*
-+ * Test that creating the connector for an HDMI 2.0 bridge fails when any of
-+ * the bridge scrambler callbacks is missing.
-+ */
-+static void drm_test_bridge_connector_hdmi_missing_scrambler(struct kunit *test)
-+{
-+	const struct drm_bridge_connector_hdmi_missing_scrambler_test *params =
-+		test->param_value;
-+	struct drm_bridge_init_priv *priv;
-+
-+	priv = __drm_test_bridge_hdmi_init(test, params->funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_2_0, 0);
-+	KUNIT_EXPECT_EQ(test, PTR_ERR_OR_ZERO(priv), -EINVAL);
-+}
-+
-+static struct kunit_case drm_bridge_connector_hdmi_tests[] = {
-+	KUNIT_CASE(drm_test_bridge_connector_hdmi_scrambler),
-+	KUNIT_CASE(drm_test_bridge_connector_hdmi_no_scrambler),
-+	KUNIT_CASE(drm_test_bridge_connector_hdmi_max_tmds_char_rate),
-+	KUNIT_CASE_PARAM(drm_test_bridge_connector_hdmi_missing_scrambler,
-+			 drm_bridge_connector_hdmi_missing_scrambler_gen_params),
-+	{ }
-+};
-+
-+static struct kunit_suite drm_bridge_connector_hdmi_test_suite = {
-+	.name = "drm_bridge_connector_hdmi",
-+	.test_cases = drm_bridge_connector_hdmi_tests,
-+};
-+
- kunit_test_suites(
- 	&drm_bridge_get_current_state_test_suite,
- 	&drm_bridge_helper_reset_crtc_test_suite,
- 	&drm_bridge_alloc_test_suite,
- 	&drm_bridge_bus_fmt_test_suite,
-+	&drm_bridge_connector_hdmi_test_suite,
- );
- 
- MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
+>  drivers/rtc/rtc-zynqmp.c | 29 +++++++++++++++++++++++++++--
+>  1 file changed, 27 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/rtc/rtc-zynqmp.c b/drivers/rtc/rtc-zynqmp.c
+> index 5bcb7536e973..9d063b9c1fa9 100644
+> --- a/drivers/rtc/rtc-zynqmp.c
+> +++ b/drivers/rtc/rtc-zynqmp.c
+> @@ -44,6 +44,8 @@
+>  #define RTC_FR_MASK		0xF0000
+>  #define RTC_FR_MAX_TICKS	16
+>  #define RTC_PPB			1000000000
+> +/* A retained max_tick may differ from the nominal one by up to 1% */
+> +#define RTC_CALIB_TOLERANCE_DIV	100
+>  
+>  struct xlnx_rtc_dev {
+>  	struct rtc_device	*rtc;
+> @@ -273,6 +275,23 @@ static irqreturn_t xlnx_rtc_interrupt(int irq, void *id)
+>  	return IRQ_HANDLED;
+>  }
+>  
+> +/*
+> + * The calibration register is kept across reboots and, with a battery, across
+> + * power cycles, so a value set through set_offset survives. Without a battery
+> + * it can come up with an arbitrary value instead of the reset value 0. Keep a
+> + * retained value only if its max_tick is close to the nominal value.
+> + */
+> +static bool xlnx_rtc_calib_valid(struct xlnx_rtc_dev *xrtcdev, u32 calibval)
+> +{
+> +	int max_tick = calibval & RTC_TICK_MASK;
+> +	int freq = xrtcdev->freq;
+> +
+> +	if (calibval & ~RTC_CALIB_MASK)
+> +		return false;
+> +
+> +	return abs(max_tick - freq) <= freq / RTC_CALIB_TOLERANCE_DIV;
+> +}
+> +
+>  static int xlnx_rtc_probe(struct platform_device *pdev)
+>  {
+>  	struct xlnx_rtc_dev *xrtcdev;
+> @@ -280,6 +299,7 @@ static int xlnx_rtc_probe(struct platform_device *pdev)
+>  	u32 pending_alrm_irq;
+>  	u32 current_time;
+>  	u32 alarm_time;
+> +	u32 calibval;
+>  	int ret;
+>  
+>  	xrtcdev = devm_kzalloc(&pdev->dev, sizeof(*xrtcdev), GFP_KERNEL);
+> @@ -352,9 +372,14 @@ static int xlnx_rtc_probe(struct platform_device *pdev)
+>  		return -EINVAL;
+>  	}
+>  
+> -	ret = readl(xrtcdev->reg_base + RTC_CALIB_RD);
+> -	if (!ret)
+> +	calibval = readl(xrtcdev->reg_base + RTC_CALIB_RD);
+> +	if (!xlnx_rtc_calib_valid(xrtcdev, calibval)) {
+> +		if (calibval)
+> +			dev_warn(&pdev->dev,
+> +				 "Invalid calibration 0x%x, setting 0x%x\n",
+> +				 calibval, xrtcdev->freq);
+>  		writel(xrtcdev->freq, (xrtcdev->reg_base + RTC_CALIB_WR));
+> +	}
+>  
+>  	xlnx_init_rtc(xrtcdev);
+>  
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> -- 
+> 2.53.0
+> 
 
 -- 
-2.56.0
-
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
