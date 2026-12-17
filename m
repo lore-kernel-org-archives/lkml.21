@@ -1,68 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.44.14.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539759;
-	b=w/eBxdJPz7kxAO9casXJefZL4OI/2QKyRg8/hfA4RlL4dMXe5OUpBxq9Qs8P+v6h6mY1
-	 w53BgvuJaEQYcEdJzRwzaOiXX3/mEdzuFnIwX9v9BPgvI2/DWvpYcqDuTp8dncGOa2DFS
-	 M197TPDHIaEhDBvCmQ/gfcBQZCvQYZD/Q6/AKsUyMkMJia/pQjcBOL+gCrZVdGwBEVnBz
-	 lLDfpts+4Zrgdz1u25uxU7k9OYgwIE0tRbQ1EjS1+E/zKYL1YCKNYBr0abqWajru+6nzK
-	 EkkgAHgtv8LceIAWULfxX14RzDF5IdQSJd72Yoo/gUCaeE26dq8Ll7Gj8dmNeZ1RHVQ==
+	t=1797539761;
+	b=5txu8PwGMaY9aTpfp+BAwZ+q+0Khnizdfz8QQ+BtTDfFXKGwzjd5ZuA11mFOFgGqsYyV
+	 CxLR2cZt8DwKIgiPdHPHDg+FndzIkQ/texAmQ3oUFlFWlBSJKkLEPfeBFwt7p2HW3GtvF
+	 Wj1mKFJe90JlGBbg7pfuNjG/5cFEFbBjwpppUIKyOCg4nciGhEdd2H8h7kGC+B/2jY1xq
+	 hi2Kxw8mz3WBSn/Ull73ihhAAAC3ItYDJRLfTHN5CPpNyclH706oE219etH2mrENeOpYB
+	 Piw2j3xJe0A91req+ehXoLh8Nv4Eu0umj5AP5cS9KwMzkFydNDH4HnpZS1kTHuXzdYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539759;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5D74Il5+iVnUUklrYaDcXQf6+UXUe6siVI+aCtwXsdw=;
-	b=GL1Ph/oTgqW65EM4hZTczcgcVlTW4udkLTaevgy5zKhT2Lk2Pp3LML0Adup2wWgtoY/L
-	 CUWA0FuvD5Uce5CQzfrlimuPgIXznuYx9UojbmZWrH9rb8l5qRUN2yJMb1I6oUhyl9iD0
-	 qlZ2e2DbJbc3vjuRU0r96xbBSwG3hbQ5nFTDGmP8w6erGCH3dS100X6bcNawNPbWMFG4f
-	 QmfVdlccpfy/JH+3dX25/85RiC5Un9JxszuT3NwGlrztkpNKDGO1Mfo/5BqxsD/RsAQVU
-	 z4pngoO1ZugCcPGIurNnqoFhK08hhEt2mQAUfclzWZian3p5F3XP/zJJ0wqZ/6kHfFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539761;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5hIu2UwSe/s19fZmUvT1J+7OPTJeVCPgZ5xV4j6Dcl0=;
+	b=Jg62rm67Bjr5Ex1KdHnrZQaOb4elNmH7LrfimZZjw+FmUaYHE3iDKsTWVVvW0gvkwGNL
+	 COjvuiMVnM7tPoU4tk3mkxk111FGABvigiVf/KTKf8zAeOw1O/dqk8wTlN+Tnu7tO8V2k
+	 pBhukmdDpJWXWYogTvKimONMBHxq8/q+kz+pHpT7lSsSWaQK6ma12HvOyYjb03p9y/onZ
+	 i7Bu6yxRhfJ90Azjm0Y4CAVBAHDVS52R9/1fy0X4ey4dS/DA8kil/wVrW4RpVdt/cFSha
+	 NpVY2OfKSO5XOCrylQU0HokPNTZ/stSQ3vzxJQhg6q3Bj1PxAPLox92Wvyimd5I9b4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mfthesun.ru;
-	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=RCzBYVs6;
-	arc=none smtp.remote-ip=31.44.14.19
-Received: from forward503d.mail.yandex.net (forward503d.mail.yandex.net [31.44.14.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lo/aHCkP";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0860606A31D;
-	Thu, 17 Dec 2026 20:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0860606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC42606A32F;
+	Thu, 17 Dec 2026 20:36:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=RCzBYVs6
-Received: from mail-nwsmtp-smtp-production-main-14 (mail-nwsmtp-smtp-production-main-14.yp-c.yandex.net)
-	by forward503d.mail.yandex.net (postfix) with ESMTPS id AC499100065;
-	Thu, 17 Dec 2026 23:35:45 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-14 with ESMTPSA id eZhl9e6g7iE0-sUR09R7I;
-	Thu, 17 Dec 2026 23:35:44 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797539744; bh=5D74Il5+iVnUUklrYaDcXQf6+UXUe6siVI+aCtwXsdw=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=RCzBYVs6kzppnQ67wnQq9FG9bifGiY3B/SIWqBYXf8EPHDvrCrtA4RqgCPS4mha3f
-	 7Ql+ARflpLR7KCUJ4AzZoaawFplZAXZsqILoFUo5MfJds7hCCbGAsEsamrSebTP436
-	 +Fm7Jo3bk7cOCUpzrW/BGiDAil2q34c+4InmmDYE=
-Authentication-Results: mail-nwsmtp-smtp-production-main-14; dkim=pass header.i=@mfthesun.ru
-From: Denis Yakovlev <denis@mfthesun.ru>
-To: Fuwei Xie <12313607@mail.sustech.edu.cn>
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Armin Wolf <W_Armin@gmx.de>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zheng Shuyang <yhshzh0@gmail.com>,
-	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>,
-	Cian Ruane <cian.ruane1@gmail.com>,
-	=?UTF-8?q?Ren=C3=A9=20Fritz?= <rf@colorcube.de>
-Subject: Re: [PATCH v6 0/6] platform/x86: huawei-wmi: Expose native firmware power profiles
-Date: Thu, 17 Dec 2026 23:35:40 +0300
-Message-ID: <20261217203540.346246-1-denis@mfthesun.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <39A69CF5840A09EE+20261217082746.230332-1-12313607@mail.sustech.edu.cn>
-References: <39A69CF5840A09EE+20261217082746.230332-1-12313607@mail.sustech.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lo/aHCkP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB24D1F000DA;
+	Thu, 17 Dec 2026 20:35:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797539761;
+	bh=5hIu2UwSe/s19fZmUvT1J+7OPTJeVCPgZ5xV4j6Dcl0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Lo/aHCkP4nQWgXREYrOt8RpZvHXxuitzqs4VsYJfXvfKzT798rGyxwWq9++ruwAlJ
+	 VFtEcyE5bM2JZg2H5LBEFKADDmkE6Qaasnm2ldw12fSX7Nt6/SuE5v0r70PKPqI1YB
+	 KDp9lYe3AvbIeNpz4VD7hPVxOVDjTyUOEGnh3bOnoau/vQUfZ1YBTkPKes9t7m/VRD
+	 giiRpvrotU0qt6gHXsnKu/KBnvZ1VJn02NSGe4nKkA10yxJlFzQj7dDtChc80IkL86
+	 gHb9e320XSEAhFk6cPhk5hAQACjs4a1sXFQmoOBiSyKhGniT1QC0TMG4Ni2/Y4S2n3
+	 caE8xyrwyNqTQ==
+Date: Thu, 17 Dec 2026 20:35:55 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Michal Gorlas <michal.gorlas@9elements.com>
+Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Po-Yu Chuang <ratbert@faraday-tech.com>,
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next v4 1/6] dt-bindings: reset: add HPE GXP reset
+ controller
+Message-ID: <20261217-shove-stifle-2f40e783ec9a@spud>
+References: <20261217-umac-v4-0-5b09ed224277@9elements.com>
+ <20261217-umac-v4-1-5b09ed224277@9elements.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,26 +71,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="6Yn5woljCA02D0PA"
+Content-Disposition: inline
+In-Reply-To: <20261217-umac-v4-1-5b09ed224277@9elements.com>
 
-Hi Fuwei,
+--6Yn5woljCA02D0PA
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Tested v6 on HONOR MagicBook Pro 16 (2024, DRA-XX, iGPU-only):
-- platform_profile_choices reports "balanced performance"; switching
-  balanced <-> performance via sysfs and Fn+P on AC works cleanly.
-- Fn+P on battery is handled cleanly (0x2a6 is no longer logged as an
-  unknown key) and keeps the profile at balanced.
-- Writing performance via sysfs on battery returns 0 on DRA-XX (the
-  firmware does not return -ENODEV from \STUB), and the profile
-  immediately syncs back to balanced via the EC event rather than
-  leaving the cache stale.
-- When the EC is in HUNTER (mode 3), platform_profile reads
-  performance, and writing performance again keeps raw \GTUB at 0x03
-  (does not downgrade it to 0x01).
-- One minor note: entering HUNTER (mode 3) emits WMI event 0x02a8
-  ("Unknown key pressed, code: 0x02a8"), which isn't currently handled
-  alongside 0x2a0/0x2a1/0x2a5/0x2a6.
-- Existing fn_lock_state, charge_control_thresholds, platform::micmute
-  LED, and hotkeys continue to work with no regressions.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Tested-by: Denis Yakovlev <mfthesun@vivaldi.net>
+--6Yn5woljCA02D0PA
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRHqwAKCRB4tDGHoIJi
+0g99AP9SGy0D0GFGL+E0IaGNMyt1SEwMVNBrLKWPwYDxx2AYtwEAzrPAyg2m1eDo
+T0YmBMtfzyWkHFllbyYdsDepZr9GLwE=
+=k5ki
+-----END PGP SIGNATURE-----
+
+--6Yn5woljCA02D0PA--
