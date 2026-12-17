@@ -1,86 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512667;
-	b=15bCvzbYVjAlSGECtpTPaEFnUKEcQomsoi0jqHB1YORYK0XMqSkn1fKeLJjJsrY6u4wp
-	 rObOdGtFOf+olAEzcLqhFizTC3PEGWjy3N0ZC8ew/I4z5B+EfvbAkLDMnkoz6I3Yi9rLg
-	 KwwQ5dK6mgjLFE3Ouu1DeeXUlQpjdnwBk/1riz4r05kwbMlemC6J7rnzuaB0OCIfrdj6k
-	 F0sjNKFeHQbiVYs61dlXtJvurPOVh1yxmmM2KdlgRkniVYJzZ6T4y/uEr0lqcVCdWHC2m
-	 n9gTJiP+WkdnqjpmyvwBGa5cN3jUFmsKMf6KxlJyeI5dakMvtZiCT55fnzFTxvB32bw==
+	t=1797512705;
+	b=WZ8yjsV2erO3MspnWd3nW0jgQTphgEpYtn2Y0C+q3e8+jW+5mkU++CrQBMLwKM5xcpp+
+	 Gz930US6Qose8d+2/3I7OgB0f/8beeGVWgQrt8P8U64yjaXKAN6eIz8mpMj4xKVIdoaSx
+	 EQ/aIimKUtbLEk7w2asPMwylgw+2f6T5tBMGkmxNuAZJxVa33SH4lTrsTAgxNbwLDVxbV
+	 Tuq4U6Ly3zRXvH94OK7/BfgimOd/WSoqS8Xk1yb2BLs383ZYaXQCPLQuqpfpTKfZDX75j
+	 i9XdvOi8zWwPymtM6w2QVhj/yDAPV6GTHI4ddROe4toV8D1bkL8VQ91CKxotPwKUDcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512667;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:Autocrypt:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=1aKv4bDpbeZgMbzWWKbGxbWskmeXKG3kC48kxQBRR/I=;
-	b=q8vB/zULquu8wleuSzqxv+jEjGiB5yy38m6or+Pxkjib7FO6JS7iSHWB7Myo8X8cpgn0
-	 ZIpYNtX8riSXjCYFMV4SHl2RmHF/OeJgj+plEgFGg4E9b4UIu76+lITJ0B2YAsl/AjsZi
-	 MQFnnmp6PbdquUGb0MNRwbNqk2rC2w5Clc129qt6k0bnhqPw5yWQauSLRZlNaEZVVc7nE
-	 r4W6kozP1q3jROgwZrNwMWN8dpkcUB7MyN9nNPsyx75C6x14GBLJy3MxlZdM2bGjDlqJK
-	 bzK3reX9kl1ht7odRmj4++pFjL7dZvcYajqdm4DfhiKiztNoaQfmF0n6GM8b1OOFIcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512705;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=MNthOYm1/Dd9BINd30F0vhICIXmbXINUgl0q2b5Cs+w=;
+	b=vAb6m+DilmpbweF9haCUSykz2EuKb4VerUssY/z0RVXJGEYRMhCJp1fiiw2lltacka3B
+	 165uLNvZ9JUUzKniYfiTrUs00LsLLVNT5yV3j9hpjm0jVrDyXKUMkCzXNCMWZFoo96UtN
+	 ALmL9YH+c+ty4ehY62RaPLUxjd4kYdgBhJQJmGSiLIZa5C94La2a1d/0wnWIOBgQbwr7f
+	 bKlODljheb8NI6S8Jg0hE0nVZOt33LqfqUUfkarUdvmRxoX1r6aDTWeVv6f4VS/JM+zAq
+	 sYKxcljrjJ/Nb6BPmShSnuk5Qh/ls5IQ85gKkrbVcagVL8p26B/HRfSCF/UXo8e32yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morknet.de;
-	spf=pass smtp.mailfrom=morknet.de;
-	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=ibkdwctO;
-	arc=none smtp.remote-ip=212.227.17.24
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.17.24])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=MTLeoUMp;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A37606A339
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:04:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2A37606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8005D606A323;
+	Thu, 17 Dec 2026 13:05:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8005D606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=ibkdwctO
-DKIM2-Signature:  i=1; m=1; t=1797512658;
- mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=morknet.de;
- s=s1-ionos:rsa-sha256:Ztg/bS+5v5pDaSVFTbBe5dwirxsX
-   qKPh+d07VXipQVUxpFFKK37SX82x1Ck49774gvIdSEk/yeE3lMbP25Jj/3eTlX9st/FkkMDttdS
-   Ti0EcZ33mrB5nxKHE615aAM8AnCROFw3RImzGel5WMK44eJELXEBLRt2MaCAoWtCSPyXVskP7fc
-   weLyqIrJ36ucME+1Th92k8ekZt4crx7TBg5GSQ+gQ38mO2VZFHOG/qkvzN2F4MxEWbPLX265yOL
-   Lr2i+PXY0P4+9NlIcDWe6NRzahj8qIYxLkcuYC6s1CGX2baJ5vL6iMEk3M7pAQ+PqsBQ+Qjl6M4
-   P3aWsb3iwBz3HA==;
-Message-Instance:  m=1;
- h=sha256:
-   NU7+L4NZzWIaj4wZKJ+TlWvxdA/7UgMaA/3e4x3GGaM=:
-   1aKv4bDpbeZgMbzWWKbGxbWskmeXKG3kC48kxQBRR/I=,
-  sha512:
-   /51Pm3nxWQMyR3YQiPb9kxV/S0LyQmb8Fb0BP3QxVbIV8Ev1RMEjaAx3dlks9/miDZ/4FRUbQM+BmpBK4lTsDA==:
-   YroRy9ZwKLNxmGNNpTpJ7yrrFmH0fDNenPB2+s44SY2Uyrjnh9uhqYuEBTfN4Xk3eHZtNEcD5xpp5/H3zc+MjQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
-	s=s1-ionos; t=1797512657; x=1798117457; i=linux-dev@morknet.de;
-	bh=1aKv4bDpbeZgMbzWWKbGxbWskmeXKG3kC48kxQBRR/I=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=ibkdwctOeI9mFesKJa4L5YOuQPyskHu9OU/moxrXgh5HZ5UQCzrXBmh6xCuE6mM2
-	 Lgo82iHWJGNw3eETBfRWsOodh2IAtvnp01ioxHlrMIcXgZsn87ltpGmwAH5HAi0Fr
-	 biTA4d8ry5vmKn8XanjDKFyIQRQYXeG1TuxqX6qsjisUXuO7yWkXS0r6wE8SGuFC9
-	 2dcpEr7qHFeaNEGdzXDpgLL0iBAaksTliyDBJuyFGOQ2KZTcyOhFCJijPUwcBU+4M
-	 9OfikNA8nHa4D0laLW2LloMJZLT5OYwGQ1jj1MuQ58taTsWzUi1xkthElJsLFT7SW
-	 HupXWKa5TQY3d0+cOg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue108
- [212.227.15.183]) with ESMTPSA (Nemesis) id 1MGQf5-1xco7I2V7V-00EXWq; Thu, 17
- Dec 2026 14:04:17 +0100
-Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
-	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6BHD4GGi310963
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Thu, 17 Dec 2026 14:04:16 +0100
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTPS id 6BHD4G6e1633683
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NO);
-	Thu, 17 Dec 2026 14:04:16 +0100
-Message-ID: <887d029a-64e0-4b97-8a64-b3b6dabfe5d6@morknet.de>
-Date: Thu, 17 Dec 2026 14:04:15 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=MTLeoUMp
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=MNthOYm1/Dd9BINd30F0vhICIXmbXINUgl0q2b5Cs+w=; b=MTLeoUMpR3nzQ7PJjrFPAlB0AD
+	09VecQ4ykOjjIMeBdN6Dv7e4LIY4nipJVy1vswZ4TRt5ALIEaEtNbF2d0rRM0vRF5Ufp/Iv9hRNNj
+	6rqvQp3JN9JPysntUxFb6PS9gSNyqRdLB1pSpxyiB4wwrOxSDXyYlCgM2ztrQNoImes2VE1sv/MT6
+	yGGOcwUWvyOdQC882JwVFoyrii2x/xB4w8j0E7e9Xsv+HR1/s2WmTKeqG2KGofyNJ3vQxVP7AA7m3
+	0lic+7oRaUBRdhy1hrDsM1EGQtPA31YyZ279w507JihglfDYjQiIz+/GiN5gu+c40n2yGflIbgv/I
+	99XMig3Q==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xeBA9-0061vm-34;
+	Thu, 17 Dec 2026 13:04:51 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Even Xu <even.xu@intel.com>,
+	Xinpeng Sun <xinpeng.sun@intel.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v9 0/2] HID: intel-thc-hid: PRD tables after DMA reset
+Date: Thu, 17 Dec 2026 21:04:41 +0800
+Message-ID: <20261217130443.11-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,144 +69,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
-To: Daniel Palmer <daniel@0x0f.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261217122518.1587192-1-linux-dev@morknet.de>
- <CAFr9PXmFag0S02kRssZyejamCKD8G8UWtsD2OoXbqERPw82jeg@mail.gmail.com>
-From: "Steffen A. Mork" <linux-dev@morknet.de>
-Autocrypt: addr=linux-dev@morknet.de; keydata=
- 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
-Content-Language: en-US
-In-Reply-To: <CAFr9PXmFag0S02kRssZyejamCKD8G8UWtsD2OoXbqERPw82jeg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: clamav-milter 1.5.5 at scorpius
-X-Virus-Status: Clean
-X-Provags-ID: V03:K1:zSqDUzzms7LOk9fRixubcaBWwtsda196cjtiYivtbiZvTLAW/sx
- IHGxtCOqr73PV5ggKqWrqaRb0umNKWqi5TzTuSdhzu664ZkIl47FiHLOuVVJF0wZ6Uq/BH2
- gw8cgmAFO5hY/AwX7GgLpyO7KbZdGadScchh0hn37UiD0IXEZuFS0EQe39ISBlrXZK8sBkF
- Vau7cpOJwIYtqjrWlBIHQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:9mWTFaztBKE=;v5JGOG2m9LXydN8gUYwuB4LBZ7/
- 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
- cJrSsMM3Hw==
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-Am 17.12.26 um 13:36 schrieb Daniel Palmer:
-> Hi Steffen,
-Hi Daniel,
-> On Thu, 17 Dec 2026 at 21:25, Steffen A. Mork <linux-dev@morknet.de> wro=
-te:
->>
->> On Debian/Sid, systemd is the preferred init system.
->=20
-> Not strictly about the patch but is that usable? I gave up on debian
-> on these older machines because even just running apt update was
-> painful.
+A DMA reset rewinds the receive ring pointers without restoring the PRD
+entries.  The driver rebuilds the receive PRD tables before the engine
+that reads them is started, and protects ring reads from table rebuilds,
+engine start and stop, pointer resets and buffer release with a PRD
+mutex.  The second patch skips an empty DMA read so QuickSPI and QuickI2C
+do not process a stale buffer.
 
-with ZuluSCSI I install directly onto SD-Card using a combination of
-debootstrap --arch=3Dm68k, qemu-m68k-static and chroot. It's the same way
-I use to install a Raspberry Pi with a dedicated /boot partition for the
-kernel image. For the Amiga /boot is a FFS partition with a very short
-Startup-Sequence having the SetPatch foo and starting Linux with
-amiboot-5.6.
+---
 
-I agree using apt natively is a pain but possible. So I prefer the
-chroot solution which is quiet useful to update/upgrade/install software.
+Changes in v9:
+ - Rebased on v7 onto for-7.5/intel-thc.
+ - Replaced is_enabled/is_started with enum dma_state and renamed
+   reads_ring to is_rx.
 
-> My amigas, sparc stations etc are all on buildroot.
-
-I avoid using Yocto and buildroot because they consume too many resources.
-
-> Cheers,
-
-Cheers
+Link to v7:
+https://lore.kernel.org/r/20261117105427.319242-1-emfox@debian.org/
 
 
+Emfox Zhou (2):
+  HID: intel-thc-hid: intel-thc: Restore PRD tables after DMA reset
+  HID: intel-thc-hid: quickspi, quicki2c: Skip empty DMA reads
 
-> Daniel
-=2D-=20
-Steffen
+ .../intel-quicki2c/pci-quicki2c.c             |   3 +
+ .../intel-quickspi/pci-quickspi.c             |   3 +
+ .../intel-thc-hid/intel-thc/intel-thc-dma.c   | 116 +++++++++++++++---
+ .../intel-thc-hid/intel-thc/intel-thc-dma.h   |  15 ++-
+ 4 files changed, 122 insertions(+), 15 deletions(-)
 
+
+base-commit: 4f048c56c2697000105a75c28b918ae76f11fcef
