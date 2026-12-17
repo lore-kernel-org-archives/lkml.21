@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797484322;
-	b=DDMMUjxlLF2rOeMQ15REgr68xxBoq0XoRexej8Rj7D1cq/38sMIfbpcNYNsnq3KXRnFa
-	 GFW99vphpZTLFozgpkupGsEFt2RZnsrdjDYXHSARyL89VkFxO/8/mNAde+OfdbqNgL91t
-	 n+4QiulzNOfvHg+5eyoZeUqrqyMk/WoJzYCvAK2Tp9+bz93Ps7vq6GdNWcrJ83lBGE0n/
-	 TU0KAF30Ss97cASXVDF0rV8xNwSe+6Hr3rB7tS4cj7h751Bs/l5lK5tQrejFMve6sv4s3
-	 dJlVZwbebWKIohj6Gncgshe1XiaxCz33UsaHMMan/zw3VjhcyJVeYgP/i4nufZguSHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797484322;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LLPYxmHPVO0x3940gvewqtDw6ZLTUyg3Aj180pxSeMs=;
-	b=O35htLL0f4GmFPawscbilwx700JqeReeWHgMo7k95RRqzTXJUaqc6KBUytcvNlH5Xced
-	 icaI7TOnLQtKbHWxtPzFrzZ6ZRwR0kvarvQQQ7N6JeAy/LO9vG9jEXtkY2iqj8lHBjI4+
-	 /89KBqJuPKV0ZO5BD7emtSTt1ZTzy3xBrAWMhaPPlLxZq/761ICQPMTX9KtF+RFA7mknc
-	 830lwDKLN6zf2L8bkKeoPHQM+8PJlY716EYyqs45wavJT0a9Zs0x01N7MA9tlNZiwaPQ7
-	 x6LkAYSiwquosslAswmf2M7/jMqJmi4Y3iQXhfM9YLQdye4Qe1uieD2W5wPh6gkseYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=Xvy6AxdT;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797484482;
+	b=0CcdyW/Ju6a0ivjy+ds0r6RdU0+lb1oP8fvDMHOvpamzWfSUX0M2xJWFlcPb+tMi64Qx
+	 JfFK81QhnN0ro2nC2Dlw4OZRReMJUglwjZ7yBWoqSlZ7LS4UkoSRHH0e2LKToh2gxvVXz
+	 o3gdKuIL2KDkR60fUkXY2lHkdfa3ADqc0VbIaA4MQl4c0rDR3h/mKKhnev10wwI6Oe8/H
+	 obOxjeNyP3DwQhp/mk4XnqiYZWQoznhG0P6ZNNS4RTDYagI/5/Gx7zIatjVMtLoO325pr
+	 xGlKy8ZK0LCSeeZ1QLehLxOoeIYy3rtg9fB3WP2PZpTOAWNfiwSgOej/nFJjlFqLI8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797484482;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=RicnqFosK0+Izltf/oRDa9NfcFcWbRMyUE3B5DyE5bY=;
+	b=3G+a/kNAiBVC0WwhIhbQtV5APoBu81943fFOF0+zTrMH0mcr83NxfEa1XB943MXPiNaA
+	 WS5W7P8ULShDQrkg7w25hrXuCEZ2XTNnPp9EhP2AQTmjFCzykmr1cVzs/0ZgFUp+73ERt
+	 JFe63gh9V11UkuYLRfbbUOxR8Uer6mR+CETZT2hDqGafSmIPiMsLySLGXaBgGfuyZh9Zj
+	 zDMFE/687Pf/uyMoVVbkkPi+4HNXw2dP4zOG1/JaqY/NYgvDJow91jEQliUYSJX6mizTN
+	 g/kFn4gbiydgkz8GVfaPqYChKDLzfP575wySf5JChdF565UxR6C6quxcyDF0GmMYVsA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXZLswT0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3C9606A31D;
+	Thu, 17 Dec 2026 05:14:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXZLswT0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797484481;
+	b=c33nLC67TwWSdgp1tUG+L5oIOinzmH15sBEvVUB4zsX+ERMvmiISinay9EMazq/8Voxe
+	 i4soA6gY5PcphhwoB2GnAnzYiQIpDUQzuN6U9ckVfPkXpxsbBXp8P4VJZVxyD7/qVT58S
+	 GCKSzIkjsH3pHS3RuTTolvq/hg44GYQW3xjc+qJualULKzFO0rTvCqaXF/GNa3F1kjSAR
+	 mF/Wxzz5agO3cGynllyTfHnVEsh3sKwYiwZxyYGNCZ7T64ffOMcsknPXUPcPyUaIC0Lhx
+	 7o2zpGX2geKPXHn87hpkAByy5Irk0jLZydBRGVRNmOERhs/xRTpnK4fFIGQRShsFTtg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797484481;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=RicnqFosK0+Izltf/oRDa9NfcFcWbRMyUE3B5DyE5bY=;
+	b=Yw/AEObFIc+7r99DNX9xhG/4y/ZSTCKh2NdoaiusuVqNlL3zWB7LNKArwaP7d+KVlyke
+	 EfCDlyiNDgfg4zdRGh+m1dSWuAMr40K8FpzgoiH/629d66Rfv2qt1cArTS8htjPUemX+T
+	 1qMM3azmL97aWoFyABAB9m3AsyJd01lgZ3Wn3TDOXSYg7hufChzLI5qhmUFB8RuAa31Mj
+	 dlqnFpwyRRVa1V10MZsgrK3BMJZN7sRFbFYOA8uoJzossQtjDbxScXcyhx/ddNIC6fzip
+	 nLKOj0Xwzpks1CAw5pBB72zujiozym7Kl2mRHY7i7FOpgLUsH8ORAap94nz8I07rE/A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F5A606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:12:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12F5A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=Xvy6AxdT
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so2695495e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:12:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797484320; x=1798089120; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LLPYxmHPVO0x3940gvewqtDw6ZLTUyg3Aj180pxSeMs=;
-        b=Xvy6AxdT9ibWfBm8BoYxPvkA0L7tBT1V50EE/1v6EaQdrm73KLllnx1FZcskJzDZBg
-         9Pl21PhbDuGaZyoWbmTgRZkmsF/k2OvIvgprjII9wriWpz10RWyVNnGzvoWnTftgfDue
-         7CtmeG+MPPX8LszcJIFSC9v1h72Ic/r46m3pjrEMi/6MSQHM/l/6eDpTsHBW7UxZcoql
-         paK/GCdc57nyZ0HJvqp87R3gm903GaCfx1qIEY8+27ABgYSLJllO+8efRWSe7MPg/S0b
-         8EqKPFHFHIYr1iAxFsI/jfg58z7lqwtHLwY04yQ50WFQIBa7vcqYU0B6SUrrNg8Ua3OF
-         uNnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797484320; x=1798089120;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LLPYxmHPVO0x3940gvewqtDw6ZLTUyg3Aj180pxSeMs=;
-        b=NdtX7n7M0sTyQFk25jl7FBx1kcMugqOesn9xjJneqU5wNsTizayP6bn7thxEpxBuPd
-         Z7ka8aerJiyNU8n03USiX/LjlDnjRsh33HTv6b7lMUjm5O+X5FEE+ekacSXFajwZ4L/h
-         GZ+MQv2ZU/UezRzljJ5bxl5tFM2qZcVn8XZHWNXxZNTvFOYXRyUqxdSc4GRxOnu/GeVO
-         oDZ9hoamJdcJp5vIJ6BfEHw3eRlVs6DnxMvWHrNA3m1vAdkfbMq1r2sdJdfoYZGnOKfX
-         FmV2R2NdKMhe0coWGMKM6l2uzg41hLukV14Iu7Tem9lnmyo+QrJZrAIKJin3lynHi6cC
-         lWpg==
-X-Forwarded-Encrypted: i=1; AL+hErEK3imIgoJwDo0LWZSPtC3OmfAi+0Jz/7Q5l2DaK5bgiHcqf9icwTrtTOwH0kc45RiFCzobvDSNZD1k/YE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmcPy8kep4v/Y5zLIE/48ScWRmjGPzI31TzebqmpIkEHg+mLGq
-	/mfo/lQJqvSMj0t16PFLsZucsQoBmUSWmk7QrT48MBqVW/ZEFIHkAco=
-X-Gm-Gg: AZFdTZeWallUahlj+ey11oFw2Q9ms2zf9k0ZOlXK3Ml6NASM8OlkW2v1g8ivkYCJrP8
-	7tEXuK7y11pdtpvNfiNlnxT6vezHdpPiB3iaqUI7HTyIt4S7/fPTcn1G5v+eBD7bAXt9IOoy2Qs
-	yENEaqmZZLzZQ1y8cskeLMQi+qfc2n4WuJjH5zEGIKt1DKpZW1qD36eAV3v0juhqWxc7JdIM97j
-	5u4VRLPXd6INOdiZkmiD/FfJiHFQU0QC76m6K2qUV+59v54tcFWkHJ/38AoN4TwaP0oHm4OXXD6
-	2FYg/ZTTOXveSmYtWnbA5l0PVEFqMnh4qDdMGIUonh3O48yk0kKrBQtzRJuxoNcBjAjnsiJzYwR
-	slIw1ahsvMsRfjuMNdsDP+Zpb9R46nv4XNR4BYrNWFwpyabE48q46fowVfp+IpaRs6AUWdJri9e
-	k+C/7pDlQ2cv+fQczIJ03VFJR0zgg1KCttsO3pZfi5lS1LYD6CdnFxeoM2jvG1tCKsFi0cR3GD7
-	YUkgquHtcttRSTz+71pCitE84+TwlqXy7hO3T9MS8wcIY0ofuAo7AFLn7AfpAR8oxEkfKC0Jfti
-	KPE8Lyf2i0KmTodEQ1nQUUyN2eNCL0M74PBEqbnwI8WGO4cOmJ/yu5WPq3rMaOI/0Wkwy5AYVxf
-	Gl+VSaaIeemxaYniV1LbIHDIs
-X-Received: by 2002:a05:600c:3b9e:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bd9e1268ebmr11683915e9.31.1797484320156;
-        Wed, 16 Dec 2026 21:12:00 -0800 (PST)
-Received: from [192.168.1.3] (p5b2b4153.dip0.t-ipconnect.de. [91.43.65.83])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c55dsm193023025e9.3.2026.12.16.21.11.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 21:11:59 -0800 (PST)
-Message-ID: <a05a354c-7fc1-4e72-8817-a914bd0dfed0@googlemail.com>
-Date: Thu, 17 Dec 2026 06:11:59 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 5C1B41F00936;
+	Thu, 17 Dec 2026 05:14:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797484481;
+	bh=RicnqFosK0+Izltf/oRDa9NfcFcWbRMyUE3B5DyE5bY=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=XXZLswT0jDh7rzb9n71yAUVYnr3RBTpg94vSkKnw6QrPaFfDA2AennMMQsLp61q35
+	 hTs/qIw25P+/sQi6/chIHqanuAgdJClFdaUowsDgDj3BUWdIYU/ENkGtKcRjwoFPGC
+	 aKXMTSiuscbl5zYIe+7HI34A1ExFenXNIij9deBx0Sdh4FVDRSnQI4fF3lCHlC/03/
+	 lm0QvLPhHsgXpNxtRsotUba5paj9b2FsJ8QWYvbZAnrnt920rk5Lwqv1vx+QJLB0qV
+	 wnQybRNAloi0qeQd/v9WWOUVL2fc0M1l0rPCPUPHo1cI0oEpcdqncnWi+ejnHwxgQ3
+	 eMKw+OYR55YUg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B141C54A76;
+	Thu, 17 Dec 2026 05:14:40 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
+ Mikulas Patocka <mpatocka@redhat.com>, 
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH v2 0/2] dm-integrity: fix superblock validation crashes on
+ ctr and resume
+Date: Thu, 17 Dec 2026 13:14:39 +0800
+Message-ID: <20261217051439.478-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,43 +91,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 6.6 000/631] 6.6.166-rc1 review
-Content-Language: de-DE
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145253.832805489@linuxfoundation.org>
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797484479; l=1899;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=+dwFO3ylG5wK8KrtDGl69e+Pa9FopabCZdPFsEAKiig=;
+ b=bXhnX4IDCJG+jY/Zx0W+78C+nV22t2A4PNsO1st7R1Hmz+L/Rp3/BbCBPaLReXjNIGUUjsvzG
+ 9qBE1LvAbwhCCLggjbwdKwsFvWN/ljlktGlbtoPL888XA8PwWN1Fciq
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Am 16.12.2026 um 15:42 schrieb Greg Kroah-Hartman:
-> This is the start of the stable review cycle for the 6.6.166 release.
-> There are 631 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+This series fixes two superblock validation crashes in dm-integrity that
+can be triggered by a corrupted or modified on-disk superblock during
+target construction or resume:
 
-Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
+1. Unaligned sb->recalc_sector when SB_FLAG_RECALCULATING is set (or about
+   to be set via saved flags / the "recalculate" option) with
+   block_size > 512 triggers deterministic BUG() crashes in
+   add_new_range() (via integrity_recalc() / integrity_recalc_inline())
+   and in block_bitmap_op() (directly in dm_integrity_resume() in bitmap
+   mode).
+2. Inline mode ('I') leaves ic->journal as NULL, yet fails to reject
+   SB_FLAG_DIRTY_BITMAP in dm_integrity_ctr() and superblock_changed(),
+   triggering a NULL pointer dereference in rw_journal_sectors() on
+   resume; replay_journal() also omits an early return for inline mode.
 
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
+Changes in v2:
+- Patch 1/2: Address Sashiko AI review by checking (ic->sb->flags | flags)
+  in dm_integrity_resume() so saved SB_FLAG_RECALCULATING cannot bypass the
+  alignment check when the on-disk superblock has SB_FLAG_RECALCULATING
+  clear with an unaligned recalc_sector, and move the dm_integrity_ctr()
+  check ahead of ic->recalculate_flag handling so unaligned on-disk
+  recalc_sector is also rejected immediately at constructor time when
+  "recalculate" is requested.
+- Patch 2/2: Unchanged.
 
+Both bugs were reproduced on unmodified v7.4-rc4 KVM (loopback and virtual
+NVMe with 64-byte inline metadata) and verified fixed with W=1 builds and
+full functional + negative regression tests (including the v2 saved-flags
+and recalculate-option bypass cases).
 
-Beste Grüße,
-Peter Schneider
+Bin Luo (2):
+  dm-integrity: validate recalc_sector alignment in superblock
+  dm-integrity: reject dirty bitmap and skip journal replay in inline
+    mode
+
+ drivers/md/dm-integrity.c | 33 ++++++++++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
 
 -- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
+2.43.0
 
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
+
+
