@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512934;
-	b=le2rRZCh8t7ea+CVIvcp7KGeBzhgq5y7ZNX3OCi2zMyzwC5SoHtsiFJh6WM4Jd0iIUYS
-	 bvjqbDBiWgEVlXisl6oEwTQ5ARo/x9DOjRsEXRbYOOotNHwlCbFy1r0Lcz2m+IHX21BVK
-	 Bg9FxUGeNtyA3wVNUiO44c4S46DVO/QDAbCFmWQEbfHFhO0Z6cIy/UWEsyMtgP9TExxBd
-	 IF4dheX1YBbR+3gszlB6xczHo0WFsBfYhjQH3/Jhwqzy5v9JjRybTI+YjugsT46zE3K3Y
-	 pRDTGjl0v0tPjd1Xc0/WpuwzphTu66E7kxOgtqle4K/HatKihE58AR5ZjwY6yEcqEkQ==
+	t=1797512940;
+	b=aOheY2fb6m6QOjRobOdcNt697i//SHmNcikwTOK7tdW4fdCw+7o95/BvG56FAJV0mf9f
+	 dy0KTEtwM8wwCODo1KDBA+Iat+K0BiyJuyObqlpqhD0+OrrKhuK6FeyKScXoEB4rdSgX1
+	 zCiVfeqUazBj3C4rUnLyOFGk+EfXrM60tgJgRUxVgQIjkNFf12PmuKqfz54WhJ07NIEKf
+	 9ldDq3SQX9MOrBQNWGej+iPEz88Gyw5/kutTYGk898TK/4OCr7RKAxD4D/lkuOkj2ifqv
+	 6O7sKN2JvSDRTize+xb4j5iuv32dtRLPCMfqhevJVc5ToayB9NOS8IrDLaaMPP1xsXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512940;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=LdmXWQ+h94A6+KDOcL54t1Kq3uH9JmkqjeIOHLdd84Y=;
-	b=piAh9AHMfHzvykBlxP/wx7DjlyBl/5RNEugXINgIpNcTNoMMy6MKPBRWWuhAP6wafeHp
-	 Fu9V+8ctfwWKiNiEmhfkn1OEvnWhuRjxvqEADKs5dlcK7vSNMnrqnCYi65R5RUBxyDz0l
-	 dK2REHrjnkYF2Olw4xq8aqRj/3d0ukispJ/6OvMSFefvsMo2XRI/SaQGlBYdTcHFx51zQ
-	 VmIIhj8E3JV/IHBqB55fKOJprwyeBB+aCi+9G2YSEBw5BDSGL7B2wpi9CqCRv/seRidOT
-	 95HbQ5IELB9futFcQe+q0Sy5NNJbk06sE05MQ9ixrETjRJD8VFpsNrsmj5di5A3iz0g==
+	bh=yW33I/Zjg5Lu3ImV6WwthKpgf+Ndnh4NzdoXjRxha3k=;
+	b=g/gg3Qcyy03b+BUgeFJ9OdywOOhl7BKNs42dgCt4opfldPA0bRyCJ21VsriFG1KhJWXZ
+	 RQvJgHGH94NcIF2ygq7G1TMEL6iWAmoSYxfQNzJ+feFAkBF3CBgJeobd30aNePR4giBCZ
+	 x2eseDpREXS9r6WPVHSrEIaHIselAlnIsrTlGazeJ+N0ymi+1yXhDNNh43kPuXIhqkbMQ
+	 TuUfHWFA3hbfK6tYdacJbjGc2tC3GgyZ/NQxDj7IBhhahaMqLyUAa4Sfcl+PvaKOxzw8M
+	 n2w6opUDt9011an64krr9NBblKlZEjedzL5I7t3ij6G7NnOIBMoVyn/5gKaZwNC+0SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ZPpHMXL4;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gjiTZfwb;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4918360A263B;
-	Thu, 17 Dec 2026 13:08:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4918360A263B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957D160A260C;
+	Thu, 17 Dec 2026 13:08:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 957D160A260C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ZPpHMXL4
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gjiTZfwb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797512932;
-	bh=1op0R+P6IfUfngaTX36Fgq05/XmKFDBhUpPDeK3aWIA=;
+	s=mail; t=1797512938;
+	bh=yaWc8FC8R0OjCCuk2MMQX1gQLXRtJJJyPmV08bPz49c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=ZPpHMXL4AyUKfiLSBJxT7g7+Onzyoui9V2GOCB4uB7qHlA7UYadXpST2lTD+on65F
-	 /w+tBRUcRlu1L9Y64W0UH2L87hqsexwnHK2+XxYYGh9v7VCYCLL0niQPpslrjTFu9E
-	 UZoXKDr2OOPN6gZAPPZTVsHHJxtELieAcdp2NIQC5h+ISji7IxGBXHQaACQxnxeg8L
-	 6V1DOX0xuAQkc2COBvPSZNU62mCrP+Q/u4RBEpxJKYC2vh1w1/m5QiWEF+7/DEkWCm
-	 u1ZXmU3W55aFOmYAUra0eGsoxm4IvxWMgBhcKcYyGei9x9+6wLigXT8yvyT0wnGFg9
-	 AASE3RM/8IzGw==
+	b=gjiTZfwbhTk22UrYuhG25ClvAJzrjFwiHx6zlF87lProNAR/4/PmbAXDI3303yxeg
+	 r9IiaSBkOUod3MpuNMMlgWHuETzyu5QMYXSTHxQNdR9XlJsOLS3FA34Jm04irCcKAW
+	 mudjVQau3g4F44aoxcOUDq40SYdDkpRwtkQLA5O5zIYQeaN+iLdcUCMSEr8oickLka
+	 4DAmQCISlGk38VknwxKE/uRb3FV27GD0//36Pb4feIbapCOK1o/NpEIou0Hov1xFpg
+	 rV2BjpUmKRzNDYeAfnuymIwuvvde4sER8beVbXDG6L2RMmDJlmOUQ8fLlGCiuds2mI
+	 vV3ZPYlatfXqA==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 96D7517E0E6F;
-	Thu, 17 Dec 2026 14:08:52 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 05EB717E03CA;
+	Thu, 17 Dec 2026 14:08:57 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 15:08:47 +0200
-Subject: [PATCH v3 14/24] drm/tests: edid: Add 4K@60Hz EDID with 600MHz
- TMDS
+Date: Thu, 17 Dec 2026 15:08:54 +0200
+Subject: [PATCH v3 21/24] drm/tests: hdmi: Verify SCDC resync on hotplug
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +64,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-14-3e838d2231b2@collabora.com>
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-21-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -77,202 +76,377 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Add a new test EDID advertising the following capabilities:
+When a sink gets reconnected while the display pipeline is active, its
+SCDC scrambling setup is lost and must be restored through a CRTC reset.
+This is handled by drm_connector_hdmi_sync_scdc(), which is invoked by
+the HDMI connector hotplug and .force_ctx() helpers.
 
-Max resolution: 3840x2160@60Hz with RGB, YUV444, YUV422, YUV420
-Max BPC:        16
-Max TMDS clock: 600 MHz
+Count the encoder enables to detect CRTC resets, and add tests to make
+sure that:
 
-This is needed to exercise the new HDMI infrastructure that decides
-whether scrambling needs to be enabled for a given display mode and
-to validate that high-rate modes are properly rejected/accepted
-depending on the source/sink scrambling capability.
+- the CRTC is reset only if the sink got (re)plugged, the active mode
+  needs scrambling and the sink reports scrambling as disabled
+- drm_atomic_helper_connector_hdmi_hotplug() leaves the pipeline alone
+  on disconnect, while on reconnect it restores the sink setup only if
+  the sink lost it while being unplugged
+- DDC errors are reported by drm_connector_hdmi_sync_scdc(), but not by
+  drm_atomic_helper_connector_hdmi_hotplug(), as .detect_ctx() may only
+  return a connector status or -EDEADLK
+- drm_atomic_helper_connector_hdmi_force_ctx() restores the sink setup
 
-The EDID is derived from test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz
-with the following changes:
-
-- Upgraded the first DTD from 3840x2160@30 (297 MHz) to 3840x2160@60
-  (594 MHz).  The H/V totals (4400x2250) and porches already match the
-  HDMI 2.0 4K@60Hz standard timing, so only the pixel clock had to be
-  bumped.
-- Widened Display Range Limits descriptor to cover the new timing, i.e.
-  24-140 kHz H, max dotclock 600 MHz.
-- Updated CTA-861 Video Data Block to advertise VIC 97 (4K@60Hz) instead
-  of VIC 95 (4k30).
-- Bumped HF-VSDB Max TMDS Character Rate to 600 MHz, keeping
-  SCDC_Present set so that the sink advertises scrambling support.
-- Cleared HDMI VSDB Max TMDS clock byte, as required by HDMI 2.0 when
-  the HF-VSDB declares a Max TMDS Character Rate above 340 MHz.
-- Provided a Video Capability Data Block advertising selectable RGB and
-  YCC quantization range plus underscan for IT/CE formats; also set the
-  'IT Video Formats Underscanned' bit in the CTA-861 extension header to
-  match.
-- Aligned base block image size with the DTD (160x90 cm) and set the
-  Week of Manufacture to 0x00 instead of 0xff, since the Model Year
-  flag is not supported by EDID 1.3, so that the Model year field
-  becomes a regular Year of Manufacture.  Both fix inherited EDID
-  conformity failures.
-- Dropped the empty YCbCr 4:2:0 Video Data Block inherited from the
-  parent EDID, which is flagged as a failure by edid-decode v1.33.0
-
-Acked-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_kunit_edid.c | 129 +++++++++++++++++++++++++++++++++
- drivers/gpu/drm/tests/drm_kunit_edid.h |   1 +
- 2 files changed, 130 insertions(+)
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 317 +++++++++++++++++++++
+ 1 file changed, 317 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.c b/drivers/gpu/drm/tests/drm_kunit_edid.c
-index c41ddfc0e32a..a6c5e8d6077a 100644
---- a/drivers/gpu/drm/tests/drm_kunit_edid.c
-+++ b/drivers/gpu/drm/tests/drm_kunit_edid.c
-@@ -1026,6 +1026,135 @@ const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz[] = {
- };
- EXPORT_SYMBOL(test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz);
+diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+index bfa72824cc16..1fb8041e0287 100644
+--- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+@@ -42,6 +42,7 @@ struct drm_atomic_helper_connector_hdmi_priv {
+ 	size_t current_edid_len;
  
-+/*
-+ * Max resolution: 3840x2160@60Hz with RGB, YUV444, YUV422, YUV420
-+ * Max BPC:        16 for all modes
-+ * Max TMDS clock: 600 MHz
-+ *
-+ * edid-decode (hex):
-+ *
-+ * 00 ff ff ff ff ff ff 00 31 d8 34 00 00 00 00 00
-+ * 00 23 01 03 80 a0 5a 78 0f ee 91 a3 54 4c 99 26
-+ * 0f 50 54 20 00 00 01 01 01 01 01 01 01 01 01 01
-+ * 01 01 01 01 01 01 08 e8 00 30 f2 70 5a 80 b0 58
-+ * 8a 00 40 84 63 00 00 1e 00 00 00 fc 00 54 65 73
-+ * 74 20 45 44 49 44 0a 20 20 20 00 00 00 fd 00 18
-+ * 55 18 8c 3c 00 0a 20 20 20 20 20 20 00 00 00 10
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 a9
-+ *
-+ * 02 03 28 b1 41 61 6c 03 0c 00 10 00 78 00 20 00
-+ * 00 01 03 6d d8 5d c4 01 78 80 07 00 00 00 00 00
-+ * 00 e2 00 ca e3 0f 01 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 54
-+ *
-+ * ----------------
-+ *
-+ * Block 0, Base EDID:
-+ *   EDID Structure Version & Revision: 1.3
-+ *   Vendor & Product Identification:
-+ *     Manufacturer: LNX
-+ *     Model: 52
-+ *     Made in: 2025
-+ *   Basic Display Parameters & Features:
-+ *     Digital display
-+ *     Maximum image size: 160 cm x 90 cm
-+ *     Gamma: 2.20
-+ *     RGB color display
-+ *     Default (sRGB) color space is primary color space
-+ *     First detailed timing is the preferred timing
-+ *     Supports GTF timings within operating range
-+ *   Color Characteristics:
-+ *     Red  : 0.6396, 0.3300
-+ *     Green: 0.2998, 0.5996
-+ *     Blue : 0.1503, 0.0595
-+ *     White: 0.3125, 0.3291
-+ *   Established Timings I & II:
-+ *     DMT 0x04:   640x480    59.940476 Hz   4:3     31.469 kHz     25.175000 MHz
-+ *   Standard Timings: none
-+ *   Detailed Timing Descriptors:
-+ *     DTD 1:  3840x2160   60.000000 Hz  16:9    135.000 kHz    594.000000 MHz (1600 mm x 900 mm)
-+ *                  Hfront  176 Hsync  88 Hback  296 Hpol P
-+ *                  Vfront    8 Vsync  10 Vback   72 Vpol P
-+ *     Display Product Name: 'Test EDID'
-+ *     Display Range Limits:
-+ *       Monitor ranges (GTF): 24-85 Hz V, 24-140 kHz H, max dotclock 600 MHz
-+ *     Dummy Descriptor:
-+ *   Extension blocks: 1
-+ * Checksum: 0xa9
-+ *
-+ * ----------------
-+ *
-+ * Block 1, CTA-861 Extension Block:
-+ *   Revision: 3
-+ *   Underscans IT Video Formats by default
-+ *   Supports YCbCr 4:4:4
-+ *   Supports YCbCr 4:2:2
-+ *   Native detailed modes: 1
-+ *   Video Data Block:
-+ *     VIC  97:  3840x2160   60.000000 Hz  16:9    135.000 kHz    594.000000 MHz
-+ *   Vendor-Specific Data Block (HDMI), OUI 00-0C-03:
-+ *     Source physical address: 1.0.0.0
-+ *     DC_48bit
-+ *     DC_36bit
-+ *     DC_30bit
-+ *     DC_Y444
-+ *     Maximum TMDS clock: 0 MHz
-+ *     Extended HDMI video details:
-+ *   Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
-+ *     Version: 1
-+ *     Maximum TMDS Character Rate: 600 MHz
-+ *     SCDC Present
-+ *     Supports 16-bits/component Deep Color 4:2:0 Pixel Encoding
-+ *     Supports 12-bits/component Deep Color 4:2:0 Pixel Encoding
-+ *     Supports 10-bits/component Deep Color 4:2:0 Pixel Encoding
-+ *     VRRmin: 0 Hz
-+ *     VRRmax: 0 Hz
-+ *   Video Capability Data Block:
-+ *     YCbCr quantization: Selectable (via AVI YQ)
-+ *     RGB quantization: Selectable (via AVI Q)
-+ *     PT scan behavior: No Data
-+ *     IT scan behavior: Always Underscanned
-+ *     CE scan behavior: Always Underscanned
-+ *   YCbCr 4:2:0 Capability Map Data Block:
-+ *     VIC  97:  3840x2160   60.000000 Hz  16:9    135.000 kHz    594.000000 MHz
-+ * Checksum: 0x54  Unused space in Extension Block: 87 bytes
-+ *
-+ * ----------------
-+ *
-+ * edid-decode 1.33.0
-+ *
-+ * EDID conformity: PASS
-+ */
-+const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz[] = {
-+	0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x31, 0xd8, 0x34, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x23, 0x01, 0x03, 0x80, 0xa0, 0x5a, 0x78,
-+	0x0f, 0xee, 0x91, 0xa3, 0x54, 0x4c, 0x99, 0x26, 0x0f, 0x50, 0x54, 0x20,
-+	0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x08, 0xe8, 0x00, 0x30, 0xf2, 0x70,
-+	0x5a, 0x80, 0xb0, 0x58, 0x8a, 0x00, 0x40, 0x84, 0x63, 0x00, 0x00, 0x1e,
-+	0x00, 0x00, 0x00, 0xfc, 0x00, 0x54, 0x65, 0x73, 0x74, 0x20, 0x45, 0x44,
-+	0x49, 0x44, 0x0a, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x18,
-+	0x55, 0x18, 0x8c, 0x3c, 0x00, 0x0a, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+	0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0xa9, 0x02, 0x03, 0x28, 0xb1,
-+	0x41, 0x61, 0x6c, 0x03, 0x0c, 0x00, 0x10, 0x00, 0x78, 0x00, 0x20, 0x00,
-+	0x00, 0x01, 0x03, 0x6d, 0xd8, 0x5d, 0xc4, 0x01, 0x78, 0x80, 0x07, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0xe2, 0x00, 0xca, 0xe3, 0x0f, 0x01, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x54,
-+};
-+EXPORT_SYMBOL(test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
+ 	int hdmi_update_failures;
++	unsigned int encoder_enable_count;
+ 
+ 	u8 spd_infoframe[HDMI_INFOFRAME_SIZE(SPD)];
+ 	size_t spd_infoframe_len;
+@@ -370,6 +371,8 @@ static void test_encoder_atomic_enable(struct drm_encoder *encoder,
+ 		encoder_to_priv(encoder);
+ 	int ret;
+ 
++	priv->encoder_enable_count++;
 +
- MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
- MODULE_DESCRIPTION("EDID Definitions for KUnit tests");
- MODULE_LICENSE("GPL");
-diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.h b/drivers/gpu/drm/tests/drm_kunit_edid.h
-index 28b4df93a555..fb5b0295e35e 100644
---- a/drivers/gpu/drm/tests/drm_kunit_edid.h
-+++ b/drivers/gpu/drm/tests/drm_kunit_edid.h
-@@ -12,5 +12,6 @@ extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_dc_max_200mhz[256];
- extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz[256];
- extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz[256];
- extern const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz[256];
-+extern const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz[256];
+ 	ret = drm_atomic_helper_connector_hdmi_update_infoframes(&priv->connector, state);
+ 	if (ret)
+ 		priv->hdmi_update_failures++;
+@@ -4817,12 +4820,326 @@ static struct kunit_suite drm_atomic_helper_connector_hdmi_scrambling_test_suite
+ 	.test_cases	= drm_atomic_helper_connector_hdmi_scrambling_tests,
+ };
  
- #endif // DRM_KUNIT_EDID_H_
++static const struct drm_edid *test_read_edid(struct drm_connector *connector)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv =
++		connector_to_priv(connector);
++
++	return drm_edid_alloc(priv->current_edid, priv->current_edid_len);
++}
++
++static const struct drm_connector_hdmi_funcs scdc_read_edid_connector_hdmi_funcs = {
++	.vendor = "Vendor",
++	.product = "Product",
++	.supported_hdmi_ver = HDMI_VERSION_2_0,
++	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
++	.max_bpc = 8,
++	.read_edid = test_read_edid,
++	.scrambler_enable = count_scrambler_enable,
++	.scrambler_disable = count_scrambler_disable,
++	.avi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++	.hdmi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++};
++
++/*
++ * Sets up an HDMI 2.0 connector attached to a sink supporting scrambling and
++ * drives the given CEA mode on it, leaving the locks held in @ctx.
++ */
++static struct drm_atomic_helper_connector_hdmi_priv *
++sync_scdc_test_init(struct kunit *test,
++		    const struct drm_connector_hdmi_funcs *hdmi_funcs,
++		    u8 vic, bool xfer_err, struct drm_modeset_acquire_ctx *ctx)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_display_mode *mode;
++	int ret;
++
++	if (xfer_err)
++		priv = drm_kunit_helper_connector_hdmi_init_with_ddc_algo(test,
++					hdmi_funcs,
++					test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz,
++					&err_ddc_algo);
++	else
++		priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++					hdmi_funcs,
++					test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	drm_encoder_helper_add(&priv->encoder, &test_encoder_helper_funcs);
++
++	mode = drm_kunit_display_mode_from_cea_vic(test, &priv->drm, vic);
++	KUNIT_ASSERT_NOT_NULL(test, mode);
++
++	drm_modeset_acquire_init(ctx, 0);
++
++retry_conn_enable:
++	ret = drm_kunit_helper_enable_crtc_connector(test, &priv->drm,
++						     priv->crtc,
++						     &priv->connector,
++						     mode, ctx);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(ctx);
++		if (!ret)
++			goto retry_conn_enable;
++	}
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_ASSERT_EQ(test, priv->encoder_enable_count, 1);
++
++	return priv;
++}
++
++struct drm_hdmi_sync_scdc_test {
++	const char *desc;
++	u8 vic;
++	bool plugged;
++	u8 tmds_config;
++	bool xfer_err;
++	int expected_ret;
++	bool expected_reset;
++};
++
++static const struct drm_hdmi_sync_scdc_test drm_hdmi_sync_scdc_params[] = {
++	{
++		.desc = "scrambling lost",
++		.vic = 97,
++		.plugged = true,
++		.expected_reset = true,
++	},
++	{
++		.desc = "scrambling active",
++		.vic = 97,
++		.plugged = true,
++		.tmds_config = SCDC_SCRAMBLING_ENABLE,
++	},
++	{
++		.desc = "scrambling not needed",
++		.vic = 16,
++		.plugged = true,
++	},
++	{
++		.desc = "unplugged",
++		.vic = 97,
++		.plugged = false,
++	},
++	{
++		.desc = "ddc error",
++		.vic = 97,
++		.plugged = true,
++		.xfer_err = true,
++		.expected_ret = -EIO,
++	},
++};
++
++static void drm_hdmi_sync_scdc_desc(const struct drm_hdmi_sync_scdc_test *t,
++				    char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_hdmi_sync_scdc, drm_hdmi_sync_scdc_params,
++		  drm_hdmi_sync_scdc_desc);
++
++/*
++ * Test that drm_connector_hdmi_sync_scdc() resets the CRTC to restore the sink
++ * scrambling setup only when the sink got (re)plugged, the active mode needs
++ * scrambling and the sink reports it as disabled.
++ */
++static void drm_test_hdmi_sync_scdc(struct kunit *test)
++{
++	const struct drm_hdmi_sync_scdc_test *params = test->param_value;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_modeset_acquire_ctx ctx;
++	unsigned int xfer_count;
++	int ret;
++
++	priv = sync_scdc_test_init(test, &scrambler_connector_hdmi_funcs,
++				   params->vic, params->xfer_err, &ctx);
++
++	KUNIT_ASSERT_EQ(test, priv->connector.state->hdmi.scrambler_needed,
++			params->vic == 97);
++
++	priv->scdc_regs[SCDC_TMDS_CONFIG] = params->tmds_config;
++	xfer_count = priv->scdc_xfer_count;
++
++retry:
++	ret = drm_connector_hdmi_sync_scdc(&priv->connector, params->plugged, &ctx);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry;
++	}
++	KUNIT_EXPECT_EQ(test, ret, params->expected_ret);
++
++	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count,
++			params->expected_reset ? 2 : 1);
++
++	if (!params->plugged || params->vic != 97)
++		KUNIT_EXPECT_EQ(test, priv->scdc_xfer_count, xfer_count);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
++struct drm_hdmi_sync_scdc_hotplug_test {
++	const char *desc;
++	bool sink_reset;
++};
++
++static const struct drm_hdmi_sync_scdc_hotplug_test
++drm_hdmi_sync_scdc_hotplug_params[] = {
++	{ .desc = "sink setup lost", .sink_reset = true, },
++	{ .desc = "sink setup kept", .sink_reset = false, },
++};
++
++static void
++drm_hdmi_sync_scdc_hotplug_desc(const struct drm_hdmi_sync_scdc_hotplug_test *t,
++				char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_hdmi_sync_scdc_hotplug,
++		  drm_hdmi_sync_scdc_hotplug_params,
++		  drm_hdmi_sync_scdc_hotplug_desc);
++
++/*
++ * Test that drm_atomic_helper_connector_hdmi_hotplug() leaves the pipeline
++ * alone on disconnect, while on reconnect it restores the sink scrambling
++ * setup only if the sink lost it while being unplugged.
++ */
++static void drm_test_hdmi_sync_scdc_hotplug(struct kunit *test)
++{
++	const struct drm_hdmi_sync_scdc_hotplug_test *params = test->param_value;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_modeset_acquire_ctx ctx;
++	struct drm_connector *conn;
++	int ret;
++
++	priv = sync_scdc_test_init(test, &scdc_read_edid_connector_hdmi_funcs,
++				   97, false, &ctx);
++	KUNIT_ASSERT_TRUE(test, priv->connector.state->hdmi.scrambler_needed);
++
++	priv->scdc_regs[SCDC_TMDS_CONFIG] = SCDC_SCRAMBLING_ENABLE;
++	conn = &priv->connector;
++
++retry_disconnect:
++	ret = drm_atomic_helper_connector_hdmi_hotplug(conn, &ctx,
++						       connector_status_disconnected);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_disconnect;
++	}
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count, 1);
++	KUNIT_EXPECT_FALSE(test, conn->display_info.is_hdmi);
++
++	/* Simulate the sink losing its SCDC setup while being unplugged */
++	if (params->sink_reset)
++		priv->scdc_regs[SCDC_TMDS_CONFIG] = 0;
++
++retry_connect:
++	ret = drm_atomic_helper_connector_hdmi_hotplug(conn, &ctx,
++						       connector_status_connected);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_connect;
++	}
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
++	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count,
++			params->sink_reset ? 2 : 1);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
++/*
++ * Test that drm_atomic_helper_connector_hdmi_hotplug() doesn't report SCDC
++ * errors, as .detect_ctx() may only return a connector status or -EDEADLK.
++ */
++static void drm_test_hdmi_sync_scdc_hotplug_ddc_error(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_modeset_acquire_ctx ctx;
++	int ret;
++
++	priv = sync_scdc_test_init(test, &scdc_read_edid_connector_hdmi_funcs,
++				   97, true, &ctx);
++
++retry:
++	ret = drm_atomic_helper_connector_hdmi_hotplug(&priv->connector, &ctx,
++						       connector_status_connected);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry;
++	}
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count, 1);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
++/*
++ * Test that drm_atomic_helper_connector_hdmi_force_ctx() restores the sink
++ * scrambling setup of a connector forced on.
++ */
++static void drm_test_hdmi_sync_scdc_force_ctx(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_modeset_acquire_ctx ctx;
++	int ret;
++
++	priv = sync_scdc_test_init(test, &scdc_read_edid_connector_hdmi_funcs,
++				   97, false, &ctx);
++
++	KUNIT_ASSERT_EQ(test, priv->connector.status, connector_status_connected);
++
++retry:
++	ret = drm_atomic_helper_connector_hdmi_force_ctx(&priv->connector, &ctx);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry;
++	}
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count, 2);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
++static struct kunit_case drm_atomic_helper_connector_hdmi_sync_scdc_tests[] = {
++	KUNIT_CASE_PARAM(drm_test_hdmi_sync_scdc, drm_hdmi_sync_scdc_gen_params),
++	KUNIT_CASE_PARAM(drm_test_hdmi_sync_scdc_hotplug,
++			 drm_hdmi_sync_scdc_hotplug_gen_params),
++	KUNIT_CASE(drm_test_hdmi_sync_scdc_hotplug_ddc_error),
++	KUNIT_CASE(drm_test_hdmi_sync_scdc_force_ctx),
++	{ }
++};
++
++static struct kunit_suite drm_atomic_helper_connector_hdmi_sync_scdc_test_suite = {
++	.name		= "drm_atomic_helper_connector_hdmi_sync_scdc",
++	.test_cases	= drm_atomic_helper_connector_hdmi_sync_scdc_tests,
++};
++
+ kunit_test_suites(
+ 	&drm_atomic_helper_connector_hdmi_check_test_suite,
+ 	&drm_atomic_helper_connector_hdmi_reset_test_suite,
+ 	&drm_atomic_helper_connector_hdmi_mode_valid_test_suite,
+ 	&drm_atomic_helper_connector_hdmi_infoframes_test_suite,
+ 	&drm_atomic_helper_connector_hdmi_scrambling_test_suite,
++	&drm_atomic_helper_connector_hdmi_sync_scdc_test_suite,
+ );
+ 
+ MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
 
 -- 
 2.56.0
