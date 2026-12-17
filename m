@@ -1,95 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797507710;
-	b=TpnoZqNb6QjwiIV9lUaLR2Qa7XZ22bz6mW66ySM66ER7fY82M/AmwHmrGDMVWJcnX9KE
-	 wAUxuijUOminpxHtDZmVqVG65lZG1ZXOZqtX0rrHKq5qv4YiurIFhgs9oOBZReJV+lNXy
-	 p0RuSvyR/ji06Snb3T9inV888HtbGqp/+Y6EMHxrElJVpk1bOdwwJIDRhmu9uzdlNG7qj
-	 A+FcBp27mwqdZvHNTUZt3uqReygEAqLweAccKpCBlSe2CsJC9aJboOv4DVyBOijIOEMzx
-	 yASIN/RYVga6WQ+i29K6g82h+CybBMNYM2S0gUNKVfBAr+mdANOHccP5dhtEJIP3+Uw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507710;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Us/LtKWqM9Py2uMe7mPhyfH0ILDMi7i0+31qscTLdhc=;
-	b=3O8sV7ZlBnqPv95MS9n6wiBe1whdStl36X+gW2GFW+PYfXPLO5ww9NIRQi5/ePhh7Rj+
-	 AT570IMEdfp1sMLW3cpEbbac2cSmOXO2i91MuPuQqkA8x8WSfV4byPhbI1JD8t+LEAggO
-	 P/fSwKr2Nd5p11Za5cGajk/1TcxBbzcDxY5BXIqh030otf0p+jDOsY0Zn7cGyt6o0fy7S
-	 0LNGICeauyx32rr7dsmlp0uENccULqVOfqcy/J1ogOeDWZkkbu8DO8IpfaswmEf8fSVYa
-	 dk8iN+8GNvAWT4EFQqyT6/y+7+TgkyN3DvVGsMzRzNz1DCEc5o/bok8S+mUqn2OhaMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="gihU1/7B";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797507717;
+	b=r+W2ivxRc8nroTbejwM1dKjAUSdmQa8ksvX+Zd9qwBsh+b+Iv/T8LDK9U0pbChR+SHGo
+	 6pyFQ+yRiyj2cXwy6+Xw3IczRUNiKlgNsbqBlG1QziJqXXBQ3S4GtnI3l5oNilTqEKreD
+	 ryWNHqBBxBT1oXwu9tuLK2kQSA1R2Ad+N0STJI2Rw6ivfpskhIlUNck2xY9ZeNDTPZvkF
+	 H0GlMrTFYSRYo3Q2d9CYusO3ZhjpxZiHEy8ggUvgDdtUitEif3wn/7UYb8BiRSPSHwXOU
+	 TWs99SYK9kbvT7MiK7Hua+KUTjsiYtOJ//ZOb/twdeAO4S3eJxBxvGVccAIogTxXDFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507717;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-TUID;
+	bh=YQKbVE5Niiu2VWN5cxbZUn32WCXiBiCPal/5uzHnvdc=;
+	b=uzM3dQbwrJhPLf89y0EIpgyL5HIj9qsex4B0w8BYKGJW7UnwDFBRu5gwxtj96s6G6t4t
+	 oldWYdHfn2P9+FJ7FDbnqHMHoqo7ocyGQF8vU4WtB5/nVDJgCTyX9TLkeIdK5wdCm0A1M
+	 mgyPmGtPCBTdSBJZLp7pvxvraE/BxCfvvnMkbvzQg7Xqb3Kqi2rUMP1zpr8SXrlhLLagG
+	 JgY9/3Ip+azV7lXPmKjU1nXQ5DTBSlxyiWNfN7K+ev9v5leGSbLnn0ZDV4AL9TuKYT6lH
+	 K6Vs0ShbQOCi/C/ZaYKdl307cTEcxitdUL1ytQSxDLZwb0Ixbigij77Sk0pevAZjMqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxGXOZIc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28AB606A329;
-	Thu, 17 Dec 2026 11:41:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A28AB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACAA4606A31D;
+	Thu, 17 Dec 2026 11:41:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=gihU1/7B
-Received: from localhost (unknown [IPv6:2a0a:edc0:0:701:b1aa:19a7:7038:191f])
-	(Authenticated sender: fdi@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 38A402004F0;
-	Thu, 17 Dec 2026 12:41:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797507706;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Us/LtKWqM9Py2uMe7mPhyfH0ILDMi7i0+31qscTLdhc=;
-	b=gihU1/7Bnw952XH0ysFzzPWEK6qKw4qHydSCU7mJhtj/9OiOFaP20bgBh1BJI7VvH2mdER
-	iRX+Dz7ThY3Aqo/7+7ykYOeJE/UK+w3fI2IngtvvAiPhb+CObmZdUDxsKjMILdMPckNjmI
-	BLw44fh/hM7lExXTTW7dySzpzJWRrVlRNlAyo4hx6vOsNoPCS3n9H2rnUIRunXjmvJZA3S
-	XKJwZd+IU5Kl50Ys5CWs1c5NvyxoyZMME0cExyKUOAgiHqAw1AODVAzXYnpcRMe21boye4
-	8Z57smAfqdD6lrSZf/DAJ8L1z6ITgfTLatWRj69QPftRMlveMT+PtIoIawaemw==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797507706; a=rsa-sha256;
-	cv=none;
-	b=VqUREd6jut098I2BUfwHSr6X6v1D+BTqaUYFH++sKuwP5DmxhxJUVlEabdcHHxKBD1g/l8
-	x+GcrmBKcW92lfTFf3M1zSdCjuUlTspa/kH1GkpakkeNQRxd+yxiKQY8CtzMK0IBCSgwzN
-	eoRge+rc0D7NXISoYyungtbGKuaclSVRCnVydkn/JPlhR+PIEDmQ14pe/xKbFEAx8TdLld
-	a7pkHXHslcU4sAAv2DjAv6aR81FtaEFPyIdEAI1XF9XYTAy0nx0tRWLlY+5INzsE5C6Bol
-	O1cxRfpYbi2vSgZtKts0pqJh3olvlRws9CikmjupcYJlrHRk1yCpe4+iODmUnw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=fdi@pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797507706;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Us/LtKWqM9Py2uMe7mPhyfH0ILDMi7i0+31qscTLdhc=;
-	b=WCY+z+vBQ5JeBvUtdXwK5xrRWiRJ7qON1fRI6jIgSxf2NsDOTYiuN29/9dYS6k1BiNyhvG
-	24dgXI/qnpOh9Yx6y16qEaVI0+5ihOqmLzVpq13HRVfK/FZ2WTtE81Ecm9VUoz+LnI9vAR
-	OGQtmRGhHvD1dQ2I9+m2Md1a8PvCes04ne/O+V5kZeGQTtCuV4robLx1kwH9bFtxa7qhnq
-	+uA+wQcGs9doQeM9g2SA5wgNxXCXnt3BLDN82eIWvicTe0n1hynDTlErwkGI6uRTWrcu6u
-	LutC2M0j7APf158lbLje8OBPuk8DLe5M+GELmgMXKQI3Jjpl9WCIYGegMekVew==
-From: Freimut Diener <f.diener@pengutronix.de>
-To: wens@kernel.org
-Cc: Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Rob Herring
- <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andy Shevchenko
- <andriy.shevchenko@linux.intel.com>, Pengutronix Kernel Team
- <kernel@pengutronix.de>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK
- 5B/5B+/5T
-In-Reply-To: <CAGb2v66+T8uqk4x_JX9v_cV7Q0zcz3FFpEy4-ezwB80Tc1QSGQ@mail.gmail.com>
-References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
- <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
- <oYWO2mrqSriK2pQE3wW81Q@sntech.de> <87a4m5tzwy.fsf@pengutronix.de>
- <CAGb2v66+T8uqk4x_JX9v_cV7Q0zcz3FFpEy4-ezwB80Tc1QSGQ@mail.gmail.com>
-Date: Thu, 17 Dec 2026 12:41:45 +0100
-Message-ID: <877bh8t9qe.fsf@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxGXOZIc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B75F31F01565;
+	Thu, 17 Dec 2026 11:41:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797507717;
+	bh=YQKbVE5Niiu2VWN5cxbZUn32WCXiBiCPal/5uzHnvdc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bxGXOZIc57iLT3Z5cfR1LaLZ341Sx5+0LWS7TYTqO6NkGeyRXz5SFYAL3KGXAF125
+	 V53AlooizZAuReEZ20C7qA/tdx3hdnD7FXyH1Rr97xpoYSMm8oClmuQOd88pEBklXy
+	 3Y5vWcyrQI+l99REbDIWcPBUCvepALTMHP48DdbeJJxM9r6teLxwNacNBCtMjMow+f
+	 eMSJR+I5jRaElLmhfgVmkWyvkovWdOVxPdQjgzEfksTDCiX47OCRag/dMxUlB6aYn9
+	 p39XfZZOtfANUBsLbVV+4uu7c5jfJpf5QxmhVof6Xtl3rHhGIcM+pfWCOJL1/why2B
+	 /wwF+oNgF5T7Q==
+Date: Thu, 17 Dec 2026 11:41:52 +0000
+From: Lee Jones <lee@kernel.org>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Selvin Xavier <selvin.xavier@broadcom.com>,
+	Kalesh AP <kalesh-anakkur.purayil@broadcom.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Eddie Wai <eddie.wai@broadcom.com>,
+	Kashyap Desai <kashyap.desai@broadcom.com>,
+	Chandramohan Akula <chandramohan.akula@broadcom.com>,
+	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 02/10] RDMA/bnxt_re: Clear en_info->rdev on
+ bnxt_re_dev_init() failure
+Message-ID: <1796910395.2.rdma-draft-02@kernel.org>
+References: <20261207115153.2995616-1-lee@kernel.org>
+ <20261207115153.2995616-3-lee@kernel.org>
+ <20261209175517.GB1817689@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,35 +65,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209175517.GB1817689@nvidia.com>
+X-TUID: P7k5JUxFMvYK
 
-On Mi, Dez 16, 2026 at 04:19:10 +0800, Chen-Yu Tsai wrote:
-> On Wed, Dec 16, 2026 at 4:04=E2=80=AFPM Freimut Diener <f.diener@pengutro=
-nix.de> wrote:
->>
->> Would it make sense to demote the console message to info level while
->> retaining the warning for DMA channel acquisition failures?
->>
->> [...]
+On Wed, 09 Dec 2026, Jason Gunthorpe wrote:
+
+> If you keep following this you'll see:
 >
-> I would go further and also demote the DMA channel failure message to
-> info level. There are platforms with dw-abp-uart that should have DMA
-> but don't have it wired up due to reasons (*cough* RK3399). It doesn't
-> impact actual usage so it shouldn't alarm the user.
+> 	rc = bnxt_re_add_device(adev, BNXT_RE_COMPLETE_INIT);
+> 	if (rc)
+> 		kfree(en_info);
+>
+> And zeroing memory before freeing it is not something we do in the
+> kernel. If something is touching en_info->rdev after en_info is freed,
+> the issue is not the rdev pointer not being NULL.
 
-Regarding the second warning, if the RK3399 example refers to the
-PL330 limitations discussed in 2021 [1], I wonder whether a change
-along the lines of my 8250_dw patch could address this case as well.
+Fair enough on the probe() path.
 
-With a firmware-independent way to check for named DMA mappings via
-a DMAengine API extension, as discussed with Andy [2], we could avoid
-the warning on systems without DMA mappings while retaining it for
-failures to acquire described channels.
+Also agree that the commit log was too vague.
 
-Would that be a reasonable approach?
+What I should have pointed at is the other caller, bnxt_re_resume():
 
-[1] https://lore.kernel.org/linux-kernel/2163516.Xs4XyuuM7S@phil/
-[2] https://lore.kernel.org/all/ayEsfsfHKgkOdvaJ@ashevche-desk.local/
+	bnxt_re_add_device(adev, BNXT_RE_POST_RECOVERY_INIT);
+	rdev = en_info->rdev;
+	ibdev_info(&rdev->ibdev, "Device resume completed");
 
-Freimut
+There en_info stays alive and the return value isn't checked at all, so
+if bnxt_re_dev_init() fails during recovery resume, en_info->rdev is
+left dangling and immediately dereferenced on the next line (and again
+on remove/shutdown).
+
+Obviously just clearing en_info->rdev without also checking the return
+value in bnxt_re_resume() would only turn that UAF into a NULL deref, so
+v1 was incomplete either way.  Again, I'd be happy to send a proper v2
+covering both if you think it's worth fixing.
+
+-- 
+Lee Jones
