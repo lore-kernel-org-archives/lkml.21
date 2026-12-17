@@ -1,122 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.61
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533326;
-	b=zQWqCp/LEILsqPPhTt5693V9MZeB5f24HI85PMDKO90IcWbatkYLjIgzx1yUepFntlAS
-	 niUD7eO3XrQXfgXFYYvhb1OxVzF/XK0+MQf34vyt0p8Gf1ER3JgWS/tdOJCNpKeOSiGgR
-	 ahSLJlwOCoS3ea965kHgOu1JSFy4DMCVRqD4R9CYf9ut6BLXexjQMUzKRAbhX9PTSNAap
-	 W5z9sM/j+L649GgW4LG6JZsXXYcyjTy1Py1N28XZz2/4xgXJG/kJw1XFIAU5F+F5NUbPN
-	 Rr9hkKruZCNbos6L3By6OuUXA1OBu+XLw2ouBRDW7UvUUmDN7F1RmS2VgZBxXE/fs9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533326;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=N8d7Hijh1caMf9MnnZ7Towmr1Yy+o/5sMG8BKwggp/o=;
-	b=DEKV+5JImLfNpIkrc30/4HXOltfir3owgK85mmZwRRpaXosd3Gl+upptWxfF1R4dFfgk
-	 dNQ0PFOISO96aqnSCGbuXad0qKFQuC4aaN58DQl3fXP5TneuOAb2KK758LBH4S+jL1k0r
-	 cCt7Hzh3VL2Gx6sarW7Y20LWUCpkCl34js2xRoZJErcz14/RTP8y4Xpk9OafcjOUK5T/O
-	 eqvpavDQDjGhd71gfbFykB2oF4aSO6C3BO/+dsKQjkbaaR+OmexvTR/pHDKOiQfTY/l9R
-	 GwiKKJw+FiZtgwAFMy6rgYK6NGmRvzq4VvbJF4W7pnVgyH1I2eDakvP7IFrZ3Ib364w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pBJ7pEMN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.61
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013061.outbound.protection.outlook.com [40.93.201.61])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797533336;
+	b=AR6PZudLG+YYJOiSKmyfhapUeeyPRVUIgApu5qTI2VcBguE39lZka+P7WDTfXZgPmarC
+	 YdyH0A8wGHe1OLc269SKFYxAOarXZmc3iJekuPTGav0NTcKgVchOPHsgXfr4aply040GS
+	 tzF4S9Ez6IAuN4D0pRimuYWqvsOv1gPN135erAbgeXJY+UjTz21h6P19+kUGt25JJ6fJN
+	 dGEF0PZL/hHiE28DusGTgVsbymA5N5SjdCbw/+zHvIcof+3gUYBhIs2htG84K2VFS2s9U
+	 qsxF8sM7fHEz7/oQ+FddeY0m67oKxNJV8gumDLHmXLGQIY/w0IUfrhajHgcNiKZz47Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533336;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=70rH17KSQXBO6osrbrK0G8g3qsdoAXaID1CAgF+4Yu8=;
+	b=Gw8u8mzcJsSr/b9lzxu8xdkNikOXWwnwPTO0YvfPjdKM9rsbfA7cyo+EJ8fZivUHJPkO
+	 R7gBBjzmqrzUy2DnFtNwmHkfTqgd9M+qEC1YWco1sTWTKnlasDTpl43m97c2YpLObce8q
+	 gpauS98HPNuUtCJJjo1UL8i5TeVPuUh4w9PlG6DYGs/ioYaqXk2kglxsdOqFy3TXG4//i
+	 SB6lHnxbM/JP60vlcEUMJ+91NFnYzji7LaYbN09M1fAvKLHWliZxK0o7+iQeJALGpOgXa
+	 fko5tnaRBrlv2Go5JZMvpS16NvTlNyJPSuacfc9g8ySk310bWZFqMdUeZVgCYB63cXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E3PZCJCK;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BYW8qN5B;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15EF4606A683;
-	Thu, 17 Dec 2026 18:48:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15EF4606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F7F606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F7F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pBJ7pEMN
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pG2HJ/KUWLhpQnK/IynPmyqColChogSu9XxkKOyh93w9PVO9GOmpnzT//RAWTs/3Zptnub/asCFFkcDPU/4Pt2JeUoaoIv+RMvd/YtIwf/yrIHy5t/ZilDsZ1oCCbklTwydYMUQExDiHUh7E9G0OXusJZ6Vubc0N8p5o8iVwCdGLW5SFKhu8H3+lhrEH3So0btQyle+y4u4oSSXEh9jnlYg5z/ndTesOUPzkNWV9GZLSB27rlMPi/CagXOgkf2882k7Vd2kJBxCq1lZs+74dDnaLYy9gj7O3wz+M+Y6jTakA3irRbazzNhw33iHpavLcXuFbFpdBW/PgzOGcccUmUA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=N8d7Hijh1caMf9MnnZ7Towmr1Yy+o/5sMG8BKwggp/o=;
- b=Rl7a2sKfqTwJ/GJZRPa8RzAtini6nnpn2uHYikrNPwXDNhSOljlcg3JJiRAtoQj+fCJcg1akTrlHgFPVcZJPhqaC02/rG0KvD5VN4WE8rKlBW5qRx+lo7hWIdlLh4D6QN7b6+9YdtMTlb6lp7X57Q4zrl8wSankrDTtC1R2u/lJG4j90asvM8cl4ZXd8fbps6v6UBKgLnhlTosyD4XyQJeF0xY6kQqNDuuK90K9HZC2c5crk3VYH0b+Gd5S+5qnpYZfchxflV2Yxp3Emyh/3Loq/d/Asph/g9dJsQCv1+7UkkqFqb80j44l774nV5IC8WYnutqcxmxXLlhij7IPcEw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=N8d7Hijh1caMf9MnnZ7Towmr1Yy+o/5sMG8BKwggp/o=;
- b=pBJ7pEMNJ43ku6T6SIL5FeZMQehH0F+xacK1NWQzad5yH0/izGGCSce4Eu89scWGT8SNiRACSwBeSm7OyNNTIMbuGIEZ3KmC79ZcawotCo8oZ1lZVSFHtJzntgj+TxnWdjzL+UzGB6hfqtxfb5TXGas2OlUCVQZb9qmn8vl6HjQww0N9jAL+9Ya7PzEG2mKy6+AMZGORDQHsB9HC8kX2MbhSKn2fsJumViz6x/IhB11ulmofMdPCgW+E2jTVdjXf4r9N92PSomfHNMpzECf7xjJe04XKetWD+a7b/PAjY5qoo1618G99phvj/muQcsgr2vd/k47b6LQjWN1BKpnH0A==
-Received: from SJ0PR03CA0239.namprd03.prod.outlook.com (2603:10b6:a03:39f::34)
- by SN7PR12MB6863.namprd12.prod.outlook.com (2603:10b6:806:264::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
- 2026 18:48:39 +0000
-Received: from SJ1PEPF000037B6.namprd05.prod.outlook.com
- (2603:10b6:a03:39f:cafe::1f) by SJ0PR03CA0239.outlook.office365.com
- (2603:10b6:a03:39f::34) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 18:48:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- SJ1PEPF000037B6.mail.protection.outlook.com (10.167.244.203) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:48:39 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:48:13 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:47:58 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v8 11/32] gpu: nova-core: mm: add BarMapping
-Date: Fri, 18 Dec 2026 00:14:19 +0530
-Message-ID: <512bafebd29d91835f7bb4d0507b96950ddebdf2.1797530386.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
-References: <cover.1797530386.git.alkumar@nvidia.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E3PZCJCK;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BYW8qN5B
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8YpO3155963
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=70rH17KSQXB
+	O6osrbrK0G8g3qsdoAXaID1CAgF+4Yu8=; b=E3PZCJCK3VLGgJezdx+mz1Mo3AC
+	FrY/I8ZZ5lSlWIC+mbLLOBhu1REm8P16q926N2/xCQfWl4e0dH2cGwZVW9yYxJS3
+	CTuH5HY66OurxCG4I50jpvbpOigqmj+iAOXT7feHNpoIGmy91L8TJx0r0nEyS0Mc
+	6Pssr9U7oY1kPKpAzGtYSP8P4FSYki2voNu6mBpUTWhwECZclyDUA8chiFjxKVat
+	K22kR4Zk5+OB7hifb16OJYbI4msUx2Rb/EUwZZwRYL3cskc73HDEUnjIFGcAqfkp
+	2EONGZ3zGZ+iU6pGvKmPUFflBYLPVcFmQNO8tnAdjj4GRJXHuIEJwjo01OA==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm51cm7sj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:54 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f04053e460so10088265ad.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:48:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797533334; x=1798138134; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=70rH17KSQXBO6osrbrK0G8g3qsdoAXaID1CAgF+4Yu8=;
+        b=BYW8qN5BBaPA3sGCWwLWLy8VKSoryduRvOgEzOUa73VgmydTebdhrvHxVuuC6kR3Ph
+         QoyYlaD+I5r+jzhh7kL2nLLVPycSh/jUsyG/A5qsXwCr5pIcSxwkMx2u3TuGENZQHxNR
+         7lobrqgYslCaknAVxRZC+g0fnal0Zusx59dBrCmFbvbnT+I5LlXIxaLcrBkLWwB/PwXb
+         lx+Z66Icw1TQMbQ/J0MiuupSfzRnSqdq3lKrmhBL4PZTWsQrWweh0zssBxrje5EvFCZj
+         KW8N3rHC8n9fPm/RCDx3QdQQPmEJdVX8OGwBA8zInxIAXfy54w+Pyls8bbd0xA9VCBXi
+         eGWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533334; x=1798138134;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=70rH17KSQXBO6osrbrK0G8g3qsdoAXaID1CAgF+4Yu8=;
+        b=iqFoWPMb5ecKLZaFnRei6eCiEGbIipKv7Vvwnn/0k/+g9CdWNh7yjIm9Btsyel6Epo
+         NTVWRI66qDZS5YxrknUw0At5yOCvgc+xaOkuRU2/5l3PCTBpEw1E3/0wmABw/EjWTJUJ
+         ZLViCsU4L3nRK0F+i3Dhjy8Cl/AEMJNv4Ba8BMcTvaSD4/5dYRwjXkiXaBOKB4X2gAF8
+         L9ECSneMPjfWQ+SboiT8vgXISyFBl4rT+akxRJZG3ODZoO7GU1UNpQZqCg6J6j/t/osa
+         6Z8egMzQUYetsM3xS7AQs1MVEFY25M/aTWQWoHU1Andt5KpDWrYAnPDMrn2lowYkSJNA
+         ih9w==
+X-Forwarded-Encrypted: i=1; AL+hErHe7lBCdLC4jlZq4ycCZ2KD2S1Z4HBwW4Iwkv9EqRwEWxyYW39zHzcFabreO4arWT78Z7R0EO2s38nw438=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4GNA1+ixcKyeHkYADj8/pQ6D7yYbuXxoGZuwOxATxurbS5BSv
+	IpyfvObzwIHGZIkbnYTxwYdYWzMMBJqfGva3s/eIE1FJE6jxYg0AFxgK1QG2/8iYfL+lT7026TY
+	GRTIE6lKMRs1AXah9FGhgA7kFopueRqnvgzgKMRcR5VxiBmiLec7EPrkjpJ1pqmT/2a4=
+X-Gm-Gg: AZFdTZfuVFehtM7urJGgwIJSQ/boLGH/arhbs0xy2vGciCmG2NRGdrV2RJF5PpD01HC
+	gx7VC7D1Wnc7CpRnxfeBPEGvRNRsnPb4UAziGxiO6CmiPCDVENKhSQbuvSLIF7Oy2zAu74n+641
+	1t6f348lrVBI/FB3PzCWppEqlDDq0SQ9YXf7GdzHOWK37J7iN5x/j7KExtfU7niC+e3ZkUQ0ZRC
+	JH7PeMHgRLreYxO+LyJsTH68YuzJIYZI1U+GWdWZ4XE1T0szKGrNWmHpnfxHWJ2229JAW6PEZdS
+	JhjVLcO6CtBT7k/flOUxbOqcMAlC/KJg1xzT7AE/ulsT8NAa/vtZEAcyeMEs52px1iL0VhDvnTe
+	YaXXe/eYRM23UAkrZ6FYz6i4fy9Rks6/MAc4PN7evWqUqaYplCuiEWXhwUcjT8GUJP1mWoERsWl
+	lejJSfLVvgmg1Y
+X-Received: by 2002:a17:903:2301:b0:2ef:ea94:e04c with SMTP id d9443c01a7336-2f54888235amr29546155ad.3.1797533334090;
+        Thu, 17 Dec 2026 10:48:54 -0800 (PST)
+X-Received: by 2002:a17:903:2301:b0:2ef:ea94:e04c with SMTP id d9443c01a7336-2f54888235amr29545855ad.3.1797533333535;
+        Thu, 17 Dec 2026 10:48:53 -0800 (PST)
+Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.48.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:48:53 -0800 (PST)
+From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
+        abelvesa@kernel.org, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH 18/36] media: qcom: av1e: Add the HFI session command packets
+Date: Fri, 18 Dec 2026 00:16:06 +0530
+Message-ID: <20261217184700.2460913-19-dipayaan.roy@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,209 +124,399 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B6:EE_|SN7PR12MB6863:EE_
-X-MS-Office365-Filtering-Correlation-Id: cd1f5e4d-5bf1-4064-bf62-08df5c6e5d83
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|23010399003|1800799024|11063799006|56012099006|6133799003|22082099003|18002099003|261028144727099003|261022105027099003|261022075727099003|261026121527099003|261021121427099003|261021123027099003|261021135927099003|261102123227099003|261009223027099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	T3PJ0vYmBcpRrbJhUGjk64avDfo4ZSUyaIMEQl01GXq9AX8Ppm8bGjlXojhzNkj2dlLSn3La2NHrjmaieZN0Rs6IF8g1G2+Bsc7CVejW+KIIRndTH7tz8qJKlQVIFslOGLtP9pEDffOEaeqw6pD+yeakIU3uea4SR3mj4MsOG8AXvfT5ZlxOOJnEQX8pMRp45Au6I9VTWeGO+fQpnuX2b7k25/RvjADlWII86VJwJNOrwcYBGl2DUwnZmeR5hUgEzBvtpxBNJsik+VTifMUsOtwl/bSpBvgwZZT2Olwm8QysKgRGIf3ISHYiEcGpaeIRYXyj4R1uT2pO87zNNKiThRX09vK/vSjnsFF08zOZ662+Wb/uq+g3I14+xxkpQyAcoI+BujBu8oCGHPr95TJHlSzOKRi7GFhPJV3kIYw0riOVD0RvUz9/EuqUUlQXlB9qqUV7knGR1i5dbE+1bCp4uBJVy2nXgiei4AY2iKsgT2SG8faxIvHmyUKC2bXufn3bghtn4x4ZX6CFcBzQ+CJ9c1rkN70Cg7SKLLQawROcjBzD7bV2HViAglYBQ66A1xVuzbRd6d4lRh5mSPmysALm/Dg2LHwmjPIOoT5ifNJ8Na0+aQzde/4zO0qo7k+bGbgBjTNsWDqmDPgM76HC0iGHMnFsQrqcy0qE/QNh15cHcI2pX6C0QJ5FRWPtZ2bn6t7y9I0FzGtpf4WeiyMTvoFoDw==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261021135927099003)(261102123227099003)(261009223027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Ps6v3NpRtuFoPVDA1mNFtzPn6ZyNfn8fFWSONvD8U7rupic5d9Q93NkAOdrXm/z9rpvoeTsV8u+DQQz19AgPy0wz+KEyhu2r8fND0/oSv/uYacbeZiFMhp2XSbDElk+JXihdWLOht6MhF3XyGVt/tBfbvM/WXkpHUJxL91RsxjmuA8M2yNy621t05YM0iCnJ/0viJEOTBJeSC7nWgDmdIoMfyh6A62QeQK/At1hTuf2GMGhgtmsWDfUBgduaELL8CVzrbRtU9YIysy3ESxXkS4GI0z8J6huNTpLXpK/h8IvcbaogRXl91zhIlE84p7+SG9H0buC98SzKijRdFGNwZZhYF5GbyCN4IKEY9t8UOZdoNL76B0ugPd+nRZhQuObSLtfqNGI6FO0LdfNCn+1/5DM+V805JwaqMqdfG6Is2WfPZbuegoFwOv7RVcdI/Ygf
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:48:39.4688
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cd1f5e4d-5bf1-4064-bf62-08df5c6e5d83
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037B6.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6863
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX5JU++r7kWgGo
+ 2CnG+Sv4ebh0JbmB31Tc182575XiQyYTK/+Gi6AByNsJQSnyKv78gR1wEYbAKUXHyHmfQt0GBCV
+ RWvL8XrStU7OIUUxU6H6+D1YyIK7SOk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX2cr9ikoAoyfe
+ yoWMvCsQzypXDszFZHN+pKfQjiwZbRwZFzN3O05Gr8To9haygRTiRUKqiSlxLveV01E1pLjtCVn
+ ScAhplq2fWSWI300IphRpqxgQRVXIkHjxABKCksgLPyYk5g29wpOEBvC3V9datUUDGmB0QtbTnT
+ JFRlrVW3cjQM07ucbFd5G7O53iJrhsKzbk3ZAY1c3y9VIiqXqAmCbJjZoSJlsF1YCWVVLnhjyBY
+ NinIV1yVuhP9ceZMsjq1DgJ7ssUFAO94tFfLL/z71k2H7Q41zTzp9O/5cAvZVR3hIz/DGbsuVa2
+ Brdg3h8CM9f6wxduwW5ZcqPT4b9Xf7nrHcZVuqZCBt0pognXEGcuMfMzlH0yoW6kyiDn7wa99Nf
+ 6mnu/o6kz5ejMc667iIy+yQuXuT1CBRYDEcIKetweas6DxYa/MpZiWBO1BWiuSxL10O1Ms+vVTA
+ WqvGXV1GoEcillAq9eg==
+X-Proofpoint-ORIG-GUID: 94xRJyuDYFtKI_qtseyrVLSOL8MF_nf1
+X-Authority-Analysis: v=2.4 cv=IOCXmQvG c=1 sm=1 tr=0 ts=6b242e97 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=xHf6qfLbQVJC3Enx4-QA:9 a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-GUID: 94xRJyuDYFtKI_qtseyrVLSOL8MF_nf1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0
+ adultscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
 
-From: Zhi Wang <zhiw@nvidia.com>
+An encode session is driven with a small set of HFI commands: OPEN and
+CLOSE create and destroy the firmware session, START and STOP run it,
+DRAIN flushes it, and BUFFER hands the firmware its internal buffers.
+The session is configured with HFI_PROP_* properties, all of which take
+a single u32 payload except the linear stride and scanline, which is
+64-bit packed.
 
-vGPU communication buffers need CPU access to regions within their
-VramBlocks. Add BarMapping to map these regions through BAR1.
+Add the command and property ids, the buffer types and struct
+av1e_hfi_buffer, and teach the packet builder about them. Add
+av1e_hfi_build_cmd_buffer() and av1e_hfi_build_multi_payload() with
+their av1e_hfi_send_*() wrappers.
 
-Store a VramRegion view that borrows its backing allocation, and carry
-that borrow through the mapping's lifetime. Borrow BarUser and GpuMm
-for mapping operations and unmap on drop. Use a higher-ranked cleanup
-callback to keep the resource and backing lifetimes covariant.
+The session code that sends these packets is added later in the series.
 
-Provide an explicit unmap operation that consumes BarMapping and returns
-the borrowed VramRegion on success. On failure, return FailedBarUnmap
-with the error and mapping resources. The failed object exposes only
-error() and region(), so the type system prevents further MMIO access
-and unmap retries.
-
-Dismiss the automatic unmap callback before the explicit attempt. The
-owner must retain the failed object and its backing allocation until
-device teardown.
-
-Cc: Alistair Popple <apopple@nvidia.com>
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- drivers/gpu/nova-core/mm/bar_user.rs | 121 ++++++++++++++++++++++++++-
- 1 file changed, 119 insertions(+), 2 deletions(-)
+ .../platform/qcom/av1e/av1e_hfi_command.c     |  36 +++++
+ .../platform/qcom/av1e/av1e_hfi_command.h     |   4 +
+ .../platform/qcom/av1e/av1e_hfi_defines.h     |  73 ++++++++++
+ .../platform/qcom/av1e/av1e_hfi_packet.c      | 128 ++++++++++++++++++
+ .../platform/qcom/av1e/av1e_hfi_packet.h      |   5 +
+ 5 files changed, 246 insertions(+)
 
-diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
-index 1ac03d0ede5d..619ba6393a65 100644
---- a/drivers/gpu/nova-core/mm/bar_user.rs
-+++ b/drivers/gpu/nova-core/mm/bar_user.rs
-@@ -10,9 +10,17 @@
-         Mmio, //
-     },
-     new_mutex,
--    num::casts::arch::IntoSafeCastArch,
-+    num::casts::{
-+        arch::IntoSafeCastArch,
-+        FromSafeCast, //
-+    },
-     prelude::*,
--    sync::Mutex, //
-+    ptr::{
-+        Alignable,
-+        Alignment, //
-+    },
-+    sync::Mutex,
-+    types::ScopeGuard, //
- };
- 
- use crate::{
-@@ -23,6 +31,7 @@
-             MappedRange,
-             Vmm, //
-         },
-+        vram::VramRegion,
-         GpuMm,
-         Pfn,
-         Vfn,
-@@ -184,6 +193,114 @@ fn drop(&mut self) {
-     }
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_command.c b/drivers/media/platform/qcom/av1e/av1e_hfi_command.c
+index 0bb23620dfc9..58a714b3dbaa 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_command.c
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_command.c
+@@ -70,6 +70,42 @@ int av1e_hfi_send_sys_init(struct av1e_core *core)
+ 	return 0;
  }
  
-+/// Resources required to access and tear down one BAR1 mapping.
-+struct BarMappingResources<'res, 'reg> {
-+    access: BarUserAccess<'res>,
-+    mm: &'res GpuMm<'res>,
-+    region: VramRegion<'reg>,
++int av1e_hfi_send_multi_payload(struct av1e_core *core, u32 cmd_prop, const void *payload,
++				u32 sess_id)
++{
++	struct av1e_hfi_data *hfi = &core->hfi;
++	int ret;
++
++	lockdep_assert_held(&core->lock);
++
++	ret = av1e_hfi_build_multi_payload(hfi, hfi->cmd_scratch, AV1E_HFI_SCRATCH_SIZE,
++					   cmd_prop, payload, sess_id);
++	if (!ret)
++		ret = av1e_hfi_cmdq_write(core, hfi->cmd_scratch);
++	if (ret)
++		dev_err(core->dev, "send HFI 0x%08x failed %d\n", cmd_prop, ret);
++
++	return ret;
 +}
 +
-+/// A live BAR mapping that borrows its backing VRAM allocation.
-+///
-+/// The resource borrow and the backing allocation's borrow are independent. Dropping a live
-+/// mapping attempts to unmap it and may sleep. Use [`Self::unmap`] to handle errors explicitly.
-+#[must_use]
-+pub(crate) struct BarMapping<'res, 'reg> {
-+    inner: ScopeGuard<BarMappingResources<'res, 'reg>, for<'a, 'b> fn(BarMappingResources<'a, 'b>)>,
++int av1e_hfi_send_cmd_buffer(struct av1e_core *core, u32 buf_type, bool secure, u32 buf_addr,
++			     u32 buf_size, u32 sess_id)
++{
++	struct av1e_hfi_data *hfi = &core->hfi;
++	int ret;
++
++	lockdep_assert_held(&core->lock);
++
++	ret = av1e_hfi_build_cmd_buffer(hfi, hfi->cmd_scratch, AV1E_HFI_SCRATCH_SIZE, buf_type,
++					secure, buf_addr, buf_size, sess_id);
++	if (!ret)
++		ret = av1e_hfi_cmdq_write(core, hfi->cmd_scratch);
++	if (ret)
++		dev_err(core->dev, "send HFI_CMD_BUFFER type %u failed %d\n", buf_type, ret);
++
++	return ret;
 +}
 +
-+/// Resources retained after a failed BAR1 unmap, with no further MMIO access or unmap attempts.
-+///
-+/// The owner must retain this object, and its backing allocation, until device teardown makes
-+/// the stale mapping harmless. Dropping this object does not retry the failed operation.
-+#[must_use]
-+pub(crate) struct FailedBarUnmap<'res, 'reg> {
-+    resources: BarMappingResources<'res, 'reg>,
-+    error: Error,
+ int av1e_hfi_send_start_fence(struct av1e_core *core, u32 fence_id)
+ {
+ 	struct av1e_hfi_data *hfi = &core->hfi;
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_command.h b/drivers/media/platform/qcom/av1e/av1e_hfi_command.h
+index 54604227ddbd..517da38dffab 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_command.h
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_command.h
+@@ -11,6 +11,10 @@
+ struct av1e_core;
+ 
+ int av1e_hfi_send_cmd_prop(struct av1e_core *core, u32 cmd_prop, u32 payload, u32 sess_id);
++int av1e_hfi_send_multi_payload(struct av1e_core *core, u32 cmd_prop, const void *payload,
++				u32 sess_id);
++int av1e_hfi_send_cmd_buffer(struct av1e_core *core, u32 buf_type, bool secure, u32 buf_addr,
++			     u32 buf_size, u32 sess_id);
+ int av1e_hfi_send_start_fence(struct av1e_core *core, u32 fence_id);
+ int av1e_hfi_send_close_fence(struct av1e_core *core, u32 fence_id, u32 sync_id, u32 sync_flags);
+ int av1e_hfi_send_sys_init(struct av1e_core *core);
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
+index 1547a1a21e2b..b867145f94cb 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
+@@ -14,6 +14,7 @@
+ #ifndef __AV1E_HFI_DEFINES_H__
+ #define __AV1E_HFI_DEFINES_H__
+ 
++#include <linux/bits.h>
+ #include <linux/types.h>
+ 
+ #define HFI_INTERFACE_MAJOR_VERSION			3
+@@ -61,6 +62,12 @@
+ 
+ #define HFI_CMD_BEGIN					0x01000000
+ #define HFI_CMD_INIT					0x01000001
++#define HFI_CMD_OPEN					0x01000003
++#define HFI_CMD_CLOSE					0x01000004
++#define HFI_CMD_START					0x01000005
++#define HFI_CMD_STOP					0x01000006
++#define HFI_CMD_DRAIN					0x01000007
++#define HFI_CMD_BUFFER					0x01000009
+ #define HFI_CMD_END					0x01ffffff
+ 
+ /* HFI_VIDEO_ARCH_* (HFI_CMD_INIT payload) */
+@@ -76,6 +83,57 @@
+ #define HFI_CODEC_DECODE_AV1				7
+ #define HFI_CODEC_ENCODE_AV1				8
+ 
++#define HFI_PROP_COLOR_FORMAT				0x03000101
++#define HFI_PROP_SECURE					0x03000102
++#define HFI_PROP_BITSTREAM_RESOLUTION			0x03000103
++#define HFI_BITSTREAM_RESOLUTION_WIDTH			GENMASK(31, 16)
++#define HFI_BITSTREAM_RESOLUTION_HEIGHT			GENMASK(15, 0)
++#define HFI_PROP_LINEAR_STRIDE_SCANLINE			0x03000104
++#define HFI_PROP_PROFILE				0x03000107
++#define HFI_AV1_PROFILE_MAIN				0
++#define HFI_AV1_PROFILE_HIGH				1
++#define HFI_AV1_PROFILE_PROF				2
++#define HFI_PROP_LEVEL					0x03000108
++#define HFI_AV1_LEVEL_2_0				0
++#define HFI_AV1_LEVEL_7_3				23
++#define HFI_AV1_LEVEL_MAX				31
++#define HFI_PROP_TIER					0x03000109
++#define HFI_AV1_TIER_MAIN				0
++#define HFI_AV1_TIER_HIGH				1
++#define HFI_PROP_FRAME_RATE				0x0300010c
++#define HFI_PROP_BUFFER_MAX_NUM_REFERENCE		0x03000126
++#define HFI_PROP_RATE_CONTROL				0x0300012a
++#define HFI_RC_VBR_CFR					0x00000000
++#define HFI_RC_CBR_CFR					0x00000001
++#define HFI_RC_CQ					0x00000002
++#define HFI_RC_OFF					0x00000003
++#define HFI_RC_CBR_VFR					0x00000004
++#define HFI_RC_LOSSLESS					0x00000005
++#define HFI_PROP_QP_PACKED				0x0300012e
++#define HFI_QP_PACKED_I					GENMASK(7, 0)
++#define HFI_QP_PACKED_P					GENMASK(15, 8)
++#define HFI_QP_PACKED_B					GENMASK(23, 16)
++#define HFI_QP_PACKED_ENABLE				GENMASK(27, 24)
++#define HFI_QP_PACKED_LAYERS				GENMASK(31, 28)
++#define HFI_PROP_MIN_QP_PACKED				0x0300012f
++#define HFI_PROP_MAX_QP_PACKED				0x03000130
++#define HFI_PROP_TOTAL_BITRATE				0x0300013b
++#define HFI_PROP_REQUEST_SYNC_FRAME			0x03000145
++#define HFI_SYNC_FRAME_REQUEST_WITHOUT_SEQ_HDR		0x00000001
++#define HFI_SYNC_FRAME_REQUEST_WITH_PREFIX_SEQ_HDR	0x00000002
++#define HFI_PROP_MAX_GOP_FRAMES				0x03000146
++#define HFI_PROP_MAX_B_FRAMES				0x03000147
++#define HFI_PROP_QUALITY_MODE				0x03000148
++#define HFI_MODE_MAX_QUALITY				0x1
++#define HFI_MODE_POWER_SAVE				0x2
++#define HFI_PROP_VBV_DELAY				0x03000176
++#define HFI_PROP_TOTAL_PEAK_BITRATE			0x0300017c
++#define HFI_PROP_AV1_MAX_LOOK_AHEAD_FRAMES		0x03000186
++#define HFI_PROP_PIXEL_ASPECT_RATIO			0x030001a0
++
++#define HFI_PROP_DX_ARCH_VERSION			0x06000001
++#define HFI_DX_ARCH_VERSION_DX11			1
++#define HFI_DX_ARCH_VERSION_DX12			2
+ #define HFI_PROP_INTERFACE_VERSION			0x06000002
+ #define HFI_PROP_CODEC_CAPS				0x06000003
+ #define HFI_PROP_CODEC_CAPS_RESP_PAYLOAD_SIZE		15
+@@ -108,6 +166,20 @@ struct av1e_hfi_packet {
+ 	u32 reserved[2];
+ };
+ 
++/* struct hfi_buffer */
++struct av1e_hfi_buffer {
++	u32 type;
++	u32 index;
++	u64 base_address;
++	u32 addr_offset;
++	u32 buffer_size;
++	u32 data_offset;
++	u32 data_size;
++	u64 timestamp;
++	u32 flags;
++	u32 reserved[5];
++};
++
+ /* HFI_CMD_START_ACTIVE_FENCE_PACKET */
+ struct av1e_hfi_cmd_start_active_fence {
+ 	u32 size;
+@@ -136,6 +208,7 @@ struct av1e_hfi_pkt {
+ 		u32 payload[16];
+ 		struct av1e_hfi_cmd_start_active_fence start_fence;
+ 		struct av1e_hfi_cmd_close_active_fence close_fence;
++		struct av1e_hfi_buffer buffer;
+ 	};
+ };
+ 
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
+index 540c8ef16f90..fea5b9045808 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
+@@ -15,6 +15,7 @@
+ 
+ #include "av1e_core.h"
+ #include "av1e_hfi_packet.h"
++#include "av1e_session.h"
+ 
+ #define AV1E_HFI_HEADER_SIZE		sizeof(struct av1e_hfi_header)
+ #define AV1E_HFI_PACKET_SIZE		sizeof(struct av1e_hfi_packet)
+@@ -74,6 +75,61 @@ int av1e_hfi_build_cmd_prop(struct av1e_hfi_data *hfi, u8 *scratch, u32 scratch_
+ 		pkt->payload[0] = payload;
+ 		pkt_size += sizeof(u32);
+ 		break;
++	case HFI_CMD_OPEN:
++		payload_info = HFI_PAYLOAD_U32;
++		host_flags = HFI_HOST_FLAGS_RESPONSE_REQUIRED | HFI_HOST_FLAGS_INTR_REQUIRED;
++		pkt->payload[0] = payload;
++		pkt_size += sizeof(u32);
++		break;
++	case HFI_CMD_CLOSE:
++		host_flags = HFI_HOST_FLAGS_RESPONSE_REQUIRED | HFI_HOST_FLAGS_INTR_REQUIRED |
++			     HFI_HOST_FLAGS_NON_DISCARDABLE;
++		break;
++	case HFI_CMD_DRAIN:
++		host_flags = HFI_HOST_FLAGS_RESPONSE_REQUIRED | HFI_HOST_FLAGS_INTR_REQUIRED;
++		break;
++	case HFI_CMD_START:
++	case HFI_CMD_STOP:
++		host_flags = HFI_HOST_FLAGS_RESPONSE_REQUIRED;
++		break;
++	case HFI_PROP_DX_ARCH_VERSION:
++	case HFI_PROP_PROFILE:
++	case HFI_PROP_LEVEL:
++	case HFI_PROP_TIER:
++	case HFI_PROP_RATE_CONTROL:
++	case HFI_PROP_COLOR_FORMAT:
++	case HFI_PROP_REQUEST_SYNC_FRAME:
++	case HFI_PROP_QUALITY_MODE:
++		payload_info = HFI_PAYLOAD_U32_ENUM;
++		pkt->payload[0] = payload;
++		pkt_size += sizeof(u32);
++		break;
++	case HFI_PROP_FRAME_RATE:
++		payload_info = HFI_PAYLOAD_Q16;
++		pkt->payload[0] = payload;
++		pkt_size += sizeof(u32);
++		break;
++	case HFI_PROP_BITSTREAM_RESOLUTION:
++	case HFI_PROP_QP_PACKED:
++	case HFI_PROP_MIN_QP_PACKED:
++	case HFI_PROP_MAX_QP_PACKED:
++	case HFI_PROP_PIXEL_ASPECT_RATIO:
++		payload_info = HFI_PAYLOAD_32_PACKED;
++		pkt->payload[0] = payload;
++		pkt_size += sizeof(u32);
++		break;
++	case HFI_PROP_BUFFER_MAX_NUM_REFERENCE:
++	case HFI_PROP_MAX_B_FRAMES:
++	case HFI_PROP_AV1_MAX_LOOK_AHEAD_FRAMES:
++	case HFI_PROP_MAX_GOP_FRAMES:
++	case HFI_PROP_TOTAL_BITRATE:
++	case HFI_PROP_TOTAL_PEAK_BITRATE:
++	case HFI_PROP_VBV_DELAY:
++	case HFI_PROP_SECURE:
++		payload_info = HFI_PAYLOAD_U32;
++		pkt->payload[0] = payload;
++		pkt_size += sizeof(u32);
++		break;
+ 	case HFI_PROP_CODEC_CAPS:
+ 		host_flags = HFI_HOST_FLAGS_RESPONSE_REQUIRED;
+ 		break;
+@@ -164,6 +220,78 @@ int av1e_hfi_build_close_fence(struct av1e_hfi_data *hfi, u8 *scratch, u32 scrat
+ 	return 0;
+ }
+ 
++int av1e_hfi_build_cmd_buffer(struct av1e_hfi_data *hfi, u8 *scratch, u32 scratch_size,
++			      u32 buf_type, bool secure, u32 buf_addr, u32 buf_size,
++			      u32 sess_id)
++{
++	struct av1e_hfi_pkt *pkt = (struct av1e_hfi_pkt *)scratch;
++	u32 pkt_size = AV1E_HFI_HEADER_SIZE + AV1E_HFI_PACKET_SIZE +
++		       sizeof(struct av1e_hfi_buffer);
++	u32 host_flags;
++	int ret;
++
++	if (!scratch || !buf_addr || !buf_size || scratch_size < pkt_size)
++		return -EINVAL;
++
++	ret = av1e_hfi_build_pkt_header(&pkt->header, pkt_size, sess_id, &hfi->curr_header_id, 1);
++	if (ret)
++		return ret;
++
++	host_flags = secure ? HFI_HOST_FLAGS_CB_SECURE_NON_PIXEL : HFI_HOST_FLAGS_NONE;
++	ret = av1e_hfi_build_pkt_packet(&pkt->packet, pkt_size - AV1E_HFI_HEADER_SIZE,
++					HFI_CMD_BUFFER, host_flags, HFI_PAYLOAD_STRUCTURE,
++					&hfi->curr_packet_id);
++	if (ret)
++		return ret;
++
++	memset(&pkt->buffer, 0, sizeof(pkt->buffer));
++	pkt->buffer.type = buf_type;
++	pkt->buffer.base_address = buf_addr;
++	pkt->buffer.buffer_size = buf_size;
++	pkt->buffer.data_size = buf_size;
++
++	return 0;
 +}
 +
-+#[expect(dead_code)]
-+impl<'reg> FailedBarUnmap<'_, 'reg> {
-+    pub(crate) fn error(&self) -> Error {
-+        self.error
-+    }
++/*
++ * Build a packet with a multi-word payload. @payload depends on @cmd_prop:
++ *
++ *   HFI_PROP_LINEAR_STRIDE_SCANLINE	struct av1e_res_reqs
++ */
++int av1e_hfi_build_multi_payload(struct av1e_hfi_data *hfi, u8 *scratch, u32 scratch_size,
++				 u32 cmd_prop, const void *payload, u32 sess_id)
++{
++	struct av1e_hfi_pkt *pkt = (struct av1e_hfi_pkt *)scratch;
++	u32 pkt_size = AV1E_HFI_HEADER_SIZE + AV1E_HFI_PACKET_SIZE;
++	u32 host_flags = HFI_HOST_FLAGS_NONE;
++	const struct av1e_res_reqs *res_req;
++	u32 payload_info;
++	int ret;
 +
-+    pub(crate) fn region(&self) -> &VramRegion<'reg> {
-+        &self.resources.region
-+    }
++	if (!scratch || !payload || scratch_size < sizeof(*pkt))
++		return -EINVAL;
++
++	switch (cmd_prop) {
++	case HFI_PROP_LINEAR_STRIDE_SCANLINE:
++		res_req = payload;
++		pkt_size += 2 * sizeof(u32);
++		payload_info = HFI_PAYLOAD_64_PACKED;
++		pkt->payload[0] = (res_req->stride[1] << 16) | res_req->height[1];
++		pkt->payload[1] = (res_req->stride[3] << 16) | res_req->height[3];
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	ret = av1e_hfi_build_pkt_header(&pkt->header, pkt_size, sess_id, &hfi->curr_header_id, 1);
++	if (ret)
++		return ret;
++
++	return av1e_hfi_build_pkt_packet(&pkt->packet, pkt_size - AV1E_HFI_HEADER_SIZE,
++					 cmd_prop, host_flags, payload_info,
++					 &hfi->curr_packet_id);
 +}
 +
-+#[expect(dead_code)]
-+impl<'res, 'reg> BarMapping<'res, 'reg> {
-+    /// Maps `region`, which must start and end on a page boundary.
-+    pub(crate) fn new(
-+        bar_user: &'res BarUser<'res>,
-+        mm: &'res GpuMm<'res>,
-+        region: VramRegion<'reg>,
-+        writable: bool,
-+    ) -> Result<Self> {
-+        const PAGE_SIZE_ALIGN: Alignment = Alignment::new::<PAGE_SIZE>();
-+        const U64_PAGE_SIZE: u64 = cv!(PAGE_SIZE);
-+
-+        let range = region.range();
-+        if range.start.align_down(PAGE_SIZE_ALIGN) != range.start
-+            || range.end.align_down(PAGE_SIZE_ALIGN) != range.end
-+        {
-+            return Err(EINVAL);
-+        }
-+
-+        let num_pages = usize::try_from(region.len() / U64_PAGE_SIZE).map_err(|_| EOVERFLOW)?;
-+        let mut pfns = KVec::with_capacity(num_pages, GFP_KERNEL)?;
-+        for page in 0..num_pages {
-+            let address = u64::from_safe_cast(page)
-+                .checked_mul(U64_PAGE_SIZE)
-+                .and_then(|byte_offset| byte_offset.checked_add(range.start))
-+                .ok_or(EOVERFLOW)?;
-+            pfns.push(Pfn::from(VramAddress::from_raw(address)), GFP_KERNEL)?;
-+        }
-+
-+        let access = bar_user.map(mm, &pfns, writable)?;
-+
-+        Ok(Self {
-+            inner: ScopeGuard::new_with_data(
-+                BarMappingResources { access, mm, region },
-+                unmap_on_drop,
-+            ),
-+        })
-+    }
-+
-+    pub(crate) fn region(&self) -> &VramRegion<'reg> {
-+        &self.inner.region
-+    }
-+
-+    /// Returns a typed MMIO view of a `T` located at the start of the mapped region.
-+    ///
-+    /// Returns an error if a `T` does not fit within the region or is not properly aligned.
-+    pub(crate) fn view<T>(&self) -> Result<Mmio<'_, T>> {
-+        // The mapping covers exactly the region, so this also checks that the `T` fits within it.
-+        self.inner.access.view(0)
-+    }
-+
-+    /// Consumes the live mapping, returning its region only after unmapping succeeds.
-+    ///
-+    /// On failure the returned object retains the resources, prohibits further MMIO access,
-+    /// and prevents automatic cleanup from retrying the operation.
-+    pub(crate) fn unmap(self) -> Result<VramRegion<'reg>, FailedBarUnmap<'res, 'reg>> {
-+        let mut resources = self.inner.dismiss();
-+        match resources.access.unmap(resources.mm) {
-+            Ok(()) => Ok(resources.region),
-+            Err(error) => Err(FailedBarUnmap { resources, error }),
-+        }
-+    }
-+}
-+
-+// Independent callback lifetimes keep BarMapping covariant.
-+fn unmap_on_drop(mut resources: BarMappingResources<'_, '_>) {
-+    if let Err(error) = resources.access.unmap(resources.mm) {
-+        kernel::pr_err!("failed to unmap BAR1 region: {:?}\n", error);
-+    }
-+}
-+
- /// Run MM subsystem self-tests during probe.
- ///
- /// Tests page table infrastructure and `BAR1` MMIO access using the `BAR1`
+ /*
+  * Checks shared by the SysInit responses: no session, at least min_size and
+  * at most the bytes read from the MsgQ, then the firmware flags, which are
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.h b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.h
+index f835e9f097ad..8b11db0980b2 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.h
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.h
+@@ -20,6 +20,11 @@ int av1e_hfi_build_start_fence(struct av1e_hfi_data *hfi, u8 *scratch, u32 scrat
+ 			       u32 fence_id);
+ int av1e_hfi_build_close_fence(struct av1e_hfi_data *hfi, u8 *scratch, u32 scratch_size,
+ 			       u32 fence_id, u32 sync_id, u32 sync_flags);
++int av1e_hfi_build_cmd_buffer(struct av1e_hfi_data *hfi, u8 *scratch, u32 scratch_size,
++			      u32 buf_type, bool secure, u32 buf_addr, u32 buf_size,
++			      u32 sess_id);
++int av1e_hfi_build_multi_payload(struct av1e_hfi_data *hfi, u8 *scratch, u32 scratch_size,
++				 u32 cmd_prop, const void *payload, u32 sess_id);
+ int av1e_hfi_process_cmd_init_resp(struct av1e_core *core, struct av1e_hfi_pkt *pkt,
+ 				   u32 read_len);
+ int av1e_hfi_process_prop_intf_ver_resp(struct av1e_core *core, struct av1e_hfi_pkt *pkt,
+-- 
+2.43.0
+
