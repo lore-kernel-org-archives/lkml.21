@@ -1,49 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503201;
-	b=gQ/Oyzb0j/sYqxTkgLgurV3G5OjutTjnLbq2CrxJGGyosGs4GbLwRNUjzuYLdj8H4UMV
-	 JR5lV9Cf56PZuuU7mnBtKo/VVWKQGVsUU677dRGIbS7fsH7eE6rSBbk+mAEPKCuy2F5rR
-	 P8IwOPxQEhwold+N+3HQOZv1hETP6zF0qEqAnM+9JM/qQ8fO1wNqoZL+tVKMxAUET/XBx
-	 5yfII/rFh34Ka5UYtTG9CpKYz/RK5NtMeQjtr9iZ78qYvelW4my8DYx8HwXjnR7a/V+Bj
-	 MOK8mmtWdd9Lw71PJZj8Yl3FFxWF2eQ887Z/b7A+zo/00WjzWQ31wbJbVlD/dC6mxlw==
+	t=1797503261;
+	b=RwjZHYzRwqEWvx1HazGNmDhM2aPaklHOqgG/lfalOJF/tBYWEdXlsRg4bHOwtp73p/dy
+	 X8NYRSLyrGy+fpPmEWWG+Cfpl5oKVkb2MIxy2r1BqI+5CyACfDW9AiHg4DZ4nBoW56tWw
+	 eE/4/DSEAvoiCkpLz+d5YXmlySj0zkr3zXXZODav32ecXmhpa6h/OIM+UWFNj0qBJLiNE
+	 r0Ba4Y7YE8vRjEBF1KRCYEF6szMKU9AfOFhosspj3t24cjYZE+Oa2gG5p6/l8ebV6MFgj
+	 tqVJMhstaXu6hRvIAzijVfaY1RcGXvhatL13e1dPMeVfDTuNsscTOHldcty0duJmU0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503201;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=zfGEeah7DF4a33tH5EV8RfX6FHSO56RA1jOjH3dASog=;
-	b=LTCNYZzNUvKY4dHYwKim4yZWognDnfaXpwfK2UVKuE1NTPJHwDN+YkdAqXt1uQNMTsEV
-	 ghC9aL4LNRYwoxp+H8liqNE7V5spl52U5aUZtw3oB5GM9ZZkP5aRZzkW18ZpfwySaEcYK
-	 1338kDeZuxOKuAx6lZbCNUuUKDEp4kXEi49YUk5B+oz8VHgw/jfX+n3HyydrSiLVvjZEr
-	 A58WTXgBQrb0s8x5P7ngPVWMkTR+hflEZPzMhL63oE9WGmDjiE9snKP4MXpidbtTZm5wY
-	 TuAcm3nJgOP2JVgsmSrMdTY8HDfFFCVKLOQMkQRORDk5amCv+yESSl1Se2W8/8hACGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503261;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yC7KnyMTyp/DlexfPcmgAhhAE4zmt4KM2WAeuHDq0pg=;
+	b=MjIpvmFumg88VJ6YF38j6ef3esAq9HQEbPOj8rnaoyDVCKFDpx59l/quW+bN+uaDwFjF
+	 k6X9zyPP4t+a8EfGOeW3K0/Jc3TgSXrQkCuxKpRv5EZz60T4cCZm0lUBJHka+t2KdCuK0
+	 UXMMoxyu125PFfNKyRToRdJcciOHY/dWTxsk1ZxfB3iDNK3ggkTfD8a7atryCBYMftCxp
+	 TM1Xw6We776uXY8cwU9MZkkOheBo66MKmeeOIeggFQE0CiBmX9XSb3FJF4m333iS8CLOV
+	 0cWkVT3Sxl6l9CHSW07NAqZ12F3VOuJCK/Yzw8qsclImo9i++6kKX8pWXAi6uQZD7ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=JzmA0b0a;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.170
+Received: from out28-170.mail.aliyun.com (out28-170.mail.aliyun.com [115.124.28.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B006C606A31D;
-	Thu, 17 Dec 2026 10:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B006C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=JzmA0b0a
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2CC79A1643;
-	Thu, 17 Dec 2026 11:26:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1797503190; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=zfGEeah7DF4a33tH5EV8RfX6FHSO56RA1jOjH3dASog=;
-	b=JzmA0b0aYsGTXqAnUXGKPvZe8fSeAgJ4qOSaVFOlLFeVuYzwSKBelIGQOi974yKLJJCJGw
-	sikD8UbtCCIZ5ZD/mxyHAhAZMqdek6czjRhJugRZ9ub4+YvrGNGRkhTgk+0eikAVUlxKUI
-	s91nFh1nOh2Q1KSaazgbwKZofPCGqn6J+viR1bz899VreoiQcAA3l1yVJvpDqcdXReUZZd
-	tqAkdR6zCcb2tYBMdD7Y6KCYSOXj/gAWpi4aOB0IQSQiI4Ep4YMMnd5GksQewkkxsllOLT
-	9ayPf31e3B4NzQWtHT7Sj1BoQYfBPpvlKRq6ogp0v5z/q4/rlv5Ibi/H1+RBiQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DD9606A329;
+	Thu, 17 Dec 2026 10:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74DD9606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07474092|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.465984-0.00100634-0.533009;FP=11803882243016481886|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033071069091;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=27;RT=27;SR=0;TI=SMTPD_---.kQ9FIcn_1797503248;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kQ9FIcn_1797503248 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 18:27:29 +0800
+Message-ID: <7bba667d-6323-4488-ab18-966b35a0f2a9@open-hieco.net>
+Date: Thu, 17 Dec 2026 18:27:28 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,54 +45,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 11:26:28 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: Tristram.Ha@microchip.com
-Cc: Thangaraj Samynathan <Thangaraj.S@microchip.com>, Oleksij Rempel
- <o.rempel@pengutronix.de>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: usb: lan78xx: Fix a display message
-In-Reply-To: <20261211025130.12830-1-Tristram.Ha@microchip.com>
-References: <20261211025130.12830-1-Tristram.Ha@microchip.com>
-Message-ID: <8d221401dff593159c123eb0cc0687f6@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/20 v4] sched/eevdf: Add min slice check when selecting
+ CPU
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org,
+ linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com,
+ arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev,
+ qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com,
+ sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
+ elif.topuz@arm.com, qiliang.yuan@linux.dev
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-8-vincent.guittot@linaro.org>
+ <f35ec225-0db4-4380-b873-64d6b47ed46d@open-hieco.net>
+ <CAKfTPtCwCzeqzBiH+Z_i2LMV=Nh9UA7i1TM6eNp01gSwXEONNQ@mail.gmail.com>
+Content-Language: en-US
+From: Li kunyu <likunyu@open-hieco.net>
+In-Reply-To: <CAKfTPtCwCzeqzBiH+Z_i2LMV=Nh9UA7i1TM6eNp01gSwXEONNQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 11.12.2026 03:51, Tristram.Ha@microchip.com wrote:
-> From: Tristram Ha <tristram.ha@microchip.com>
-> 
-> The hyphen in the displayed message for using fixed link is not in
-> regular ASCII code and so unsupported terminals cannot display it
-> correctly.
-> 
-> Fixes: d39f339d2603 ("net: usb: lan78xx: refactor PHY init to separate 
-> detection and MAC configuration")
-> Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
-> ---
->  drivers/net/usb/lan78xx.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
-> index f7126d802b4b..ad8b4d693a94 100644
-> --- a/drivers/net/usb/lan78xx.c
-> +++ b/drivers/net/usb/lan78xx.c
-> @@ -2643,7 +2643,7 @@ static int lan78xx_set_fixed_link(struct 
-> lan78xx_net *dev)
->  	};
-> 
->  	netdev_info(dev->net,
-> -		    "No PHY found on LAN7801 – using fixed link instead (e.g. 
-> EVB-KSZ9897-1)\n");
-> +		    "No PHY found on LAN7801 - using fixed link instead (e.g. 
-> EVB-KSZ9897-1)\n");
-> 
->  	return phylink_set_fixed_link(dev->phylink, &state);
->  }
 
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+
+On 12/17/2026 5:56 PM, Vincent Guittot wrote:
+> On Thu, 17 Dec 2026 at 09:22, Li kunyu <likunyu@open-hieco.net> wrote:
+>>
+>> Hi Vincent,
+>>
+>> On 12/11/2026 10:11 PM, Vincent Guittot wrote:
+>>> @@ -9096,14 +9119,14 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
+>>>
+>>>       for_each_cpu_wrap(cpu, cpus, target + 1) {
+>>>               if (has_idle_core) {
+>>> -                     i = select_idle_core(p, cpu, cpus, &idle_cpu);
+>>> +                     i = select_idle_core(p, cpu, cpus, &idle_cpu, &slice_cpu);
+>>>                       if ((unsigned int)i < nr_cpumask_bits)
+>>>                               return i;
+>>>
+>>>               } else {
+>>>                       if (--nr <= 0)
+>>> -                             return -1;
+>>> -                     idle_cpu = __select_idle_cpu(cpu, p);
+>>> +                             goto abort_idle_cpu;
+>>> +                     idle_cpu = __select_idle_cpu(cpu, p, &slice_cpu);
+>>>                       if ((unsigned int)idle_cpu < nr_cpumask_bits)
+>>>                               break;
+>>>               }
+>>> @@ -9112,6 +9135,10 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
+>>>       if (has_idle_core)
+>>>               set_idle_cores(target, false);
+>>>
+>>> +abort_idle_cpu:
+>>
+>> I'd like to share my view. When we cannot select an idle CPU, we could try using
+>> idle CPUs in the nohz mask of the LLC scheduling domain. The code is as follows:
+> 
+> Accessing nohz.idle_cpus_mask is cureently costly (in particular on
+> large/numa system) that's why we don't update it at each and every
+> exit idle and why we don't use it here. Some proposals have tried to
+> split it per Numa node/LLC to reduce the overhead of accessing it. If
+> it were cheap, we would use it instead of looping through all CPUs in
+> the domain.
+
+Thank you for your reply. Next, I will check whether any patches have been
+proposed to split nohz.idle_cpus_mask by LLC scheduling domain. If feasible, I
+will implement this part in a follow-up patch.
+
+> Your proposal below add one more for_each loop which we don't want
+> 
+>>
+>> +#ifdef CONFIG_NO_HZ_COMMON
+>> +       if (idle_cpu == -1) {
+>> +               int nohz_idle_cpu = 0;
+>> +               struct sched_domain *sd = highest_flag_domain(target, SD_SHARE_LLC);
+>> +               struct cpumask *nohz_cpumask;
+>> +               if (sd)
+>> +                       nohz_cpumask = sched_domain_span(sd);
+>> +               else
+>> +                       nohz_cpumask = nohz.idle_cpus_mask;
+>> +
+>> +               /* Look for idle CPUs within the LLC sched domain. */
+>> +               for_each_cpu_and(nohz_idle_cpu, nohz.idle_cpus_mask, nohz_cpumask) {
+>> +                       if (!available_idle_cpu(nohz_idle_cpu))
+>> +                               continue;
+>> +
+>> +                       if (!cpumask_test_cpu(nohz_idle_cpu, p->cpus_ptr))
+>> +                               continue;
+>> +
+>> +                       idle_cpu = nohz_idle_cpu;
+>> +                       break;
+>> +               }
+>> +       }
+>> +#endif /* CONFIG_NO_HZ_COMMON */
+>>
+>> As mentioned above, if the code performs one final idle CPU lookup in
+>> select_idle_cpu when NOHZ is supported, do you think this final attempt is
+>> necessary?
+>>
+>>> +     if (idle_cpu == -1 && !choose_sched_slice_rq(cpu_rq(target), p) && slice_cpu != -1)
+>>> +             *best = slice_cpu;
+>>> +
+>>>       return idle_cpu;
+>>>  }
+>>>
+>>
+>> --
+>> thanks,
+>> kunyu
+>>
+
+-- 
+thanks,
+kunyu
+
