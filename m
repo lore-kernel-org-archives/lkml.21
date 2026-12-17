@@ -1,49 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797516021;
-	b=NztxDqu2Vh3eSq2F5WlYI172G2TEtffdVm2Xm7wo/k5qo24/OsbClkjaxT2WxE2Xq3wz
-	 h8QHUYECnsNqZjQQQExS2DHgvlu1DfAl2ZQnyKyO3EusPdiZiHsdt/b2n7QCS4bCe4unS
-	 IwMEiOfWMeDVx2c16RbJ0CeL3pl9zDNV3YK2AZTF4rXhiRL1hTTe4FIK+5fRhegjwCyhV
-	 i7zVI2ek2s/aw1/2WLwJ2C8yoa+2N3jc78TrIGUNuqLZF3HVsIZEpnM+kUtdyz4i/uBo5
-	 s5QwLyoFUWZpbWGLzULZ9l5DwAAt0lcV7zOoUQmp2TtIrl38ACM+GPk0hZpoAgCuxOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=IiYxOaToR2qYrU6P6c/E+3iBhGSRQJf8SVDVgjCcwa2iawtQ3E3dNndWkTOh7TGYmC0c
+	 xgquWHhjC5wPOJnQhT9Q4876pVgeFLtf42oaKKN+fa/jdtIk5F1XPStRKEYc72oRnCWId
+	 DEukzt1yOxK/lklRoiISRd3owa5aYpwkbpTksxvbO5YQU9lbZ9Zg2pbwigIJVS+CC0weA
+	 MCXG9jwDuOYjYkKQCIjqhZormU+UpROELVfTsB52eezh7s44TVXvYKlpPR7OZxlNhDD+Z
+	 bLmslDRTLT1y8p5otWQTfFObKkx8KZ07ywbTmj4dHWBy0Wcx9+r5Q+wHH1ilNjia7vg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797516021;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=a1SY4IXpTBezp9Fsh79Omq3P10l62Y038tXFOpZ2rJQ=;
-	b=Ie8biqkgRv5R7fJ2mgAumpK4+S3VKvGgrjdUyYUFkdb4rKv/+QmT8JBya1J5YSiDKIUC
-	 rD3mI+236mWQjQqP126X3slIHs0q+1L6E6U335/vNM45TEkGdofwnrZmitPlkVH4df/nV
-	 iBK+3o1ga6PkbhOjPzxYoI+VIlMz7uVumbIUDKiTEE8wG9uO952/qyMTj4koKtW8Olg2h
-	 8OWdnWx7deYxd8Hk4rD27DLymR3fVWL1ym9+fYSbcjfIPwYvcmH/sJO+YLBmMDqe9OOiK
-	 Ofl1tXzlEx4EZ5sexl+Vf1GPT34MyIRXLVBRaLMUenez/UFTvRSPFUEf7cdYpQUdMtg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=W5JoHN2I;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C4AB606A323;
-	Thu, 17 Dec 2026 14:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C4AB606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=H1ZUrF9IVdbVgbblpTigipjrMKcx97HCORQiQhhS6as=;
+	b=s5vAerNi0ozzxZitL+QqufVrhxAJ6yx0r7+cVbCbYRL/vilb6s7FVutaKpbgVBwkyL34
+	 S90Ckwh6Us1Nrj2XA5VJKEfcJfl+zJUf3rVo95ugLhPytf497AwFUc9TO7RCC6pLft6MS
+	 PM1VOdf7FO/qArR2H5tJLIXaCkhnufY0ft8eihvpBmyGmPtwfCJ0Xt6EiuBZFHc5lVB0G
+	 8SxsMwLQkkqhgprovRUthOzXs7P8HTVma+LpwELKwvTtgktLESK8I3DXkFu0EBYhHZApw
+	 zfn/QsCK6vlrmJXcDf0HoKMXB7U5mR0xNfZtASi8rOWrRtX3JOjw/LMp/Z51gyxDLTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYctJNQR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A917606A682;
+	Thu, 17 Dec 2026 14:00:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=W5JoHN2I
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EE71A143D;
-	Thu, 17 Dec 2026 06:00:16 -0800 (PST)
-Received: from [10.57.34.6] (unknown [10.57.34.6])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DCB393F632;
-	Thu, 17 Dec 2026 06:00:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797516019; bh=Q2sBU2w0RLkZPqU+hocAWyNJj0PmCSjIES+dWDrlKkU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=W5JoHN2IcpUCACJW9QdRDRqAeu6OYjGuUFMjCSc4sNuglFP9TbICBE5/cnEIuxXq/
-	 ZjOZyUPDBydnniJWVbdHEWFUtXJbDw0kFFSCqyg1/CYC8KQfx5/VB94JtsoWprxy8u
-	 AdkrSMd6en6TZIFPNAjXzSZma2YIG86+d8xynddw=
-Message-ID: <a621e01b-829b-4f29-b2cf-6b213dfdf1f9@arm.com>
-Date: Thu, 17 Dec 2026 14:00:14 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYctJNQR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797516020;
+	b=jSaGxy+hDwhcRVzcI50y+N4xv+lyT9FJwYAwMn1iLXKoWZX83uFG49tpx9shFL5u04M+
+	 FTNYfXIDLn1iesxXUzBRcHV5ol30c12hXipYNjbbLonkjvrtSMzDLhWaNlZeMtzFGYPoQ
+	 UKP9Lgd2lM5T5KODCv+bURmHOdC/P2MPv7v4Hp1ENBXEv+pSJ0DC+iN0221t+5cgrrBYQ
+	 JjuDpuiX/B6IQqYdPqktO9Sf1CYXg5BGJ9RtQRcaQ7N2xnE7uTgebArdrk8QLkGYsVSzB
+	 ZI3tAMe15rnn811FE3yqC8xNsaOM+BudHfJClkzf9z297e0HSRfhmxaOaQCXd9LGbkw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797516020;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=H1ZUrF9IVdbVgbblpTigipjrMKcx97HCORQiQhhS6as=;
+	b=tVlEohcbhZsr6dV9jYaz/WYQkUbUMl92hzxaD3sYV78uddQSLNsGxLprUn17Zil9Lhwd
+	 XfYU8YdR/rlSfsnRy7YwoBE/Q5xkDvT1Us59+v9iA77TeQozRM/UqdSPImfJiROv5DdUu
+	 UORWpC3p39X2BxJ3Oq9x2zdGCjwrmBufyZk/LL28bH1R4BU65yb3z/QtxTkjS7iw90bK7
+	 8BQXOMNkNWtxSVh+6N+BaNe/y4eowPXvoYQgu8ni5Uw/ySEKp+da/0naGBbikeh9+PeEr
+	 rsD247LCzDrH8k9R9cCj+xgHtcoVUjDnWflHvC/wQK+qshJ2GS5sJGzY9oJ6dWkqWGQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2A7231F01566;
+	Thu, 17 Dec 2026 14:00:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797516020;
+	bh=H1ZUrF9IVdbVgbblpTigipjrMKcx97HCORQiQhhS6as=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=HYctJNQR/VlbeXYqnLm+kyFlz0f5sJ9O3T8v3f88OybS8BFwvgDolchG7mAos02lz
+	 9eRo1CwzqNUNBcn1Dhk+NfQyLExkcmlAba/L1fGoP37s3zJz6X0bvdXS215Fe5RAsl
+	 f4W6GRpDuX40HvB+PRxeBiudpidKjHygQ566EhkgbfybVTLfUMWEjyANQOxSHC1meZ
+	 llF6yx2RPPL0qLdkBCTbCxJLCqk1z88J+WftTSpO+k/HQcslAx3y0xpulRWQIyKeOT
+	 Svshw97hPJ4L5Tm4mGGAQNn2M1PlWaIPKM4SCzadPwpG4TeHLdS0HH4CAgoUR2AVQ9
+	 wAYOh5EOtx02w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B2D1B54D03;
+	Thu, 17 Dec 2026 14:00:19 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: perex@perex.cz, tiwai@suse.com, lgirdwood@gmail.com, broonie@kernel.org
+Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+ linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ phone-devel@vger.kernel.org
+Subject: [PATCH v2 2/3] ASoC: mediatek: mtk-btcvsd: drop misleading
+ SNDRV_PCM_INFO_MMAP
+Date: Thu, 17 Dec 2026 14:00:19 +0000
+Message-Id: <20261217140017.38344-3-iasnezhkov@gmail.com>
+In-Reply-To: <20261217140017.38344-1-iasnezhkov@gmail.com>
+References: <20261217140017.38344-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,59 +91,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 06/12] KVM: arm64: CCA: Add Realm RTT mapping and
- invalidation helpers
-Content-Language: en-GB
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-7-steven.price@arm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261216161749.161009-7-steven.price@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797516017; l=1805;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=JaiVOrz9bbAp62aG+lyhgaFF4AD0WeO5OBUGYF/WvJo=;
+ b=byacssa++tNqFW9yeq1O/JViMUI+gkOjeKDxKQfBdBUaFVv4t6iX/j5SubW4aqf1PsBMEEWht
+ jIi0rszaANuBX+gqbVQJZdIOhbuaS7VLgkfF4eY+wu70ZMu3QQq59Vr
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 16/12/2026 16:17, Steven Price wrote:
-> Add the RMI RTT creation and unmap helpers needed by CCA Realm stage-2
-> memory operations. REC exit handling and guest requested RIPAS changes
-> follow in the vCPU series.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> 
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-...
+mtk-btcvsd transfers encoded CVSD/mSBC packets exclusively through .copy
+into its internal SRAM-fed buffers and never allocates a PCM DMA buffer
+(runtime->dma_area remains NULL and neither .mmap nor .page is
+implemented).
 
-> +void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
-> +				  unsigned long size, bool may_block,
-> +				  enum kvm_gfn_range_filter attr_filter)
-> +{
-> +	/*
-> +	 * MMU notifier callbacks only invalidate shared mappings, which can
-> +	 * fall back to unmapping a larger block if an atomic split fails.
+Advertising SNDRV_PCM_INFO_MMAP together with assigning
+runtime->dma_bytes in mtk_pcm_btcvsd_hw_params() allows mmap() to pass
+snd_pcm_mmap_data() validation and then trigger
+WARN_ON_ONCE(!runtime->dma_area) and SIGBUS on first page fault.
 
-super minor nit: With this patch from Alexandru[0] (queued for v7.5),
-guest_memfd doesn't invoke MMU notifier callbacks. We still will get the 
-invalidate callbacks for conversions.
+Drop SNDRV_PCM_INFO_MMAP from mtk_btcvsd_hardware and remove the unused
+runtime->dma_bytes assignment in mtk_pcm_btcvsd_hw_params().
 
-[0] 
-https://lore.kernel.org/all/20260903160623.315525-1-alexandru.elisei@arm.com/
+Fixes: 4bd8597dc36c ("ASoC: mediatek: add btcvsd driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+---
+Found and drafted with an AI coding assistant while bringing up MT6789.
+
+ sound/soc/mediatek/common/mtk-btcvsd.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/sound/soc/mediatek/common/mtk-btcvsd.c b/sound/soc/mediatek/common/mtk-btcvsd.c
+index 19329dd..f0f1a6e 100644
+--- a/sound/soc/mediatek/common/mtk-btcvsd.c
++++ b/sound/soc/mediatek/common/mtk-btcvsd.c
+@@ -850,8 +850,7 @@ static struct mtk_btcvsd_snd_stream *get_bt_stream
+ 
+ /* pcm ops */
+ static const struct snd_pcm_hardware mtk_btcvsd_hardware = {
+-	.info = (SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_INTERLEAVED |
+-		 SNDRV_PCM_INFO_RESUME),
++	.info = (SNDRV_PCM_INFO_INTERLEAVED | SNDRV_PCM_INFO_RESUME),
+ 	.formats = SNDRV_PCM_FMTBIT_S16_LE,
+ 	.buffer_bytes_max = 24 * 1024,
+ 	.period_bytes_max = 24 * 1024,
+@@ -909,7 +908,6 @@ static int mtk_pcm_btcvsd_hw_params(struct snd_soc_component *component,
+ 		return -EINVAL;
+ 	}
+ 
+-	substream->runtime->dma_bytes = params_buffer_bytes(hw_params);
+ 	return 0;
+ }
+ 
+-- 
+2.54.0 (Apple Git-157)
 
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+
