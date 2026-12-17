@@ -1,119 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517847;
-	b=kJJuWg2VyMsx4RtNm2yEMyFr1LFmyMEpJIceEdDCYfQ9Mt0IGeUn0TmWA5pdFGwCB29z
-	 ylDvlsXVhf+ew/fUyZO/ZuBsroozNnK8vPKwMnNbnZvISfs/H3vievBSo1aHC7Xi+zsAe
-	 EdCC/08Q/z/W5WielvLEOSHyuyes7jzTx5Iz4si6yRWBadPG2o5PGVcjV4tWZcuQAO/wN
-	 L9o1O2tydsnzwJKN2BDZHMX8fGnTWl7vE7pZq8EmIuagdBwd2YDqlSYS8TaJ9RBR8Dxxc
-	 f/Ty6y+FyEOMAVVnMKEMh8/qKvH7lku3nMtUcos7NIFVHW/lOIvi91lRz2zynvC1jNA==
+	t=1797517937;
+	b=ph0rVeI5uA5HyHxRo54OSQcxY8YId9/OkKKq5Q7imV9ehbRS2ApmrKYINfEz6jdUm7ja
+	 4AN5yjG4dPtJkzQMaGf+1WN5IjV1toij2qTPxrBKVjbBihq9/6vyTU5xlbVb99zBdn/f9
+	 QMk0tsqcPXjdQ9CKPk7yF/5ldtUDfhZtsXOfmsHlW/zgtGIW9vvlUsRLyM7jZq2IjU5V0
+	 ZzhXn+/h2Lsz7ZS+GH4E/RtwRyVtuJzy1NayWQv9Ue1GjQajBAChChbmXOeOrAvK6KhPx
+	 cMzP1CpKpmTRBgqDB40c5IVmqbgSdPrqzEejZ3i4SJkA77+rmBWyVq7qXTIjU7+Eccg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517847;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wNvSqOMCGWGXRY/6MkALbisyzBAzLSE8BFzRnmQ5Sgg=;
-	b=eFI0DSzySyd77juSLfQwP1q1pDV6Utrg1Jy/yufe3ibFze8GmeK+U2iwGjS2vcuiryAe
-	 aXmy4mahhE5MvmWxrQ7KFJFqk0Qrj0iuNeKEM7Gll+RUrl1rmZP7XATI5iQ5A8XDsxLSs
-	 QllVK8tjXoxCnQziQQESYG6hqRuLP46Uq83hGS6ked3G1T9BDqY0bjCzLqD6SYO1Oou4b
-	 cEEE6ExLJu9MCSO7q4hkYOsjB8pKNrytGuTHYaV50jSktxwx/0GiMqSk7wvkESwEQEkIp
-	 3jU6zP2rvf4gE4BgWVMd4dJQJCsOuoMVEMPnQbaTfx6ZhBEtyaQXY5x1MuvwXfqQTeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517937;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=oZa6vg1hSfFhrgS15Hrz0lA9FHDukGbRnJP8KA4a8nc=;
+	b=xPofSqRHCIm+nEFMHgtsQgA6OLLtgqih8/bTBDdxymmnrh7VkYLB34Qd99SsTniHY9Sw
+	 o2sVUlVf4LaZ+eBJu2Fx2cqA8HfkpRx+EKQwNr0IkpFv6Avo7jQM/tVRHsKg1ow+/mC0d
+	 6VY16M9znfKDN7Oc3yrwe+aj/Y6OaRq1pxknBqL/dhorGnlcKtUBWo/+XQFKidHhILPzM
+	 WNXs+Jz3nSq65dpxAbhkJ82cPvXmpcWEfU7Flum+VIlEQAuzRK3xKijpOKdKMGDcVnJF2
+	 8LfezLwEc5rhRKKWHtM+PkCa//fpLpe/635P+GJNlofqMO4vfJ0IBuJIfVZ2Y2fCBbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jTYJnQZr;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="oC43/GJ2";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu5PE038;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D36AA606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:30:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D36AA606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4F6606A31D;
+	Thu, 17 Dec 2026 14:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jTYJnQZr;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=oC43/GJ2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797517845;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wNvSqOMCGWGXRY/6MkALbisyzBAzLSE8BFzRnmQ5Sgg=;
-	b=jTYJnQZrMzvU9TCiicAOnXaUSfdI8DDNXbtLDGhOIgr2+m8sAbye4Lz1fkPdVJArPMoor6
-	mSqKO692PqcRW7/sHo1s1c2KpBg2Twx/amOfBRXGaS7rA6qgb+V35ikhpjJ6IzJCqCIMRy
-	xoJaDwTBCcEfm4iejhsr24q7ToUBmJ0=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-226-m3P4Ix-hN9mgBy_Douo8_Q-1; Thu, 17 Dec 2026 14:30:44 +0000
-X-MC-Unique: m3P4Ix-hN9mgBy_Douo8_Q-1
-X-Mimecast-MFC-AGG-ID: m3P4Ix-hN9mgBy_Douo8_Q_1797517843
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4e99ee03b6eso518331f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:30:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797517843; x=1798122643; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wNvSqOMCGWGXRY/6MkALbisyzBAzLSE8BFzRnmQ5Sgg=;
-        b=oC43/GJ2zePT3tjaa7v7wOhXsGvribYcTqgT781Miyj5NW40r3rG9LSab0ohTF+riv
-         zTwazpq7P9etxNcXd4C+rmIy/vHLgfN6xWKv1H6hF08mMEspV+juvVL1yPX96K7SiVqA
-         Zojo0LgM69178n19paLgl7iQgxcOEGKDk4ilzmRvUpbQwnD/ryCSKU3EWRseh7T/ynoZ
-         1RWpgIMqzg2vLp5bdVYX9NxNdd+6N11cGPCYjwVtpPiCvaevjNb0hvwCFlP4BIlC7hHG
-         KfB2iqQ/1mrXaoLPSI2Iwl2DIA7grE4/6Ah+CF6Jl93ptMpRWifdFh3Yyv7OKKUmL7Az
-         cu/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797517843; x=1798122643;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wNvSqOMCGWGXRY/6MkALbisyzBAzLSE8BFzRnmQ5Sgg=;
-        b=dhruUQFD8DewUdnLgOohumzorL9BshHLhjrweT+VSvB+w9EPbUPj+1LLm9spSlXTn0
-         i2IvdWuVcY3o5elHD3bIkIm+I1BkgOy7SK016iKOOEZyoID0EiP+hIrnaYrlbNbSl8hJ
-         7ICNH/lZ2W6aH3BovGW5fRarXvXDw7JRAHEyhMmJDB+W7ADMrktouPTAW4QfIYKr8DKH
-         LymJOMV4mYRJX5ksvPM9pW1RTHDtS9iuW2r3SNYqMXNfF+2e0birDDWJLJ2uDqt6kF4q
-         4xF+xaKhgEJ3ZJsX4po2GVW2bEOf9XAvEnHgtEhWMg+eC7PdeQQZ8N+B732em0t0H/nz
-         qVeA==
-X-Forwarded-Encrypted: i=1; AL+hErHdncnGCbt+ntLETFzdfjeP4WAQ4YhD+VUyWbFkLxyhBD5G3A1Rl+g3ueuDwpLL5wlzs0tN89qjvLaniQY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMd35qQrtWQIhqUeMHCJ1dDa9Lh/363r46bn3flBZBdmTSq2IF
-	oycGTmhK7rkvxW/XAKHrB6EKm8X/3DY80//NzD0LPw7xTlWiEIaH3WsjuTbb6VgNt5k8/NSoEN+
-	s/X77vKP+7S4Zv7ZMlfw8juB8eS4QQbIA21BJ4KAGvhofIHOTpnYmWAKbrX2KIBmcnQ==
-X-Gm-Gg: AZFdTZeE+jkO+CSnWLcjXU+TbmmaIUN12pyAS6OzCgmEjwet70DorU7H4k1tAUUqj5a
-	r01BIna2IlTvLjVLcHUy9SA2HEnGfcdEUR38NUMMWToUn3XyDF0ZhWF9KuehQtZPS9tj7hoC0GO
-	Pek2befpU4+V4OdOWyKNyh/KxOJrtOooWtpWznPwU3SXr+WSl+B0VdJUi4NaKzqr+brz5YgQjx0
-	qcUfubV7wtb40qfmXIxw3GJMR4nmr4EVdM7YB0q1rljFUaGzenW0BgN0dytEZXg2f/Kerz+/Kgy
-	qPJDHBJY6j/NiDV1lT5rs2c2Lp7Y07g8f/Mz6JZwitOYGXB9nNG0sR0AEgG7R0HdOdO3qhg8dgi
-	xXWfp/kh6u1FIswBCWmWyXdDpTUq+oTo6PLd0sD1YEvZ6KE0D3EitjzFgnZPl71tO+7W8P/isOm
-	P5TRSkQg/25vhdmw==
-X-Received: by 2002:a05:6000:1a86:b0:4eb:65e7:b4c1 with SMTP id ffacd0b85a97d-4ec1a883b3bmr3727023f8f.6.1797517842842;
-        Thu, 17 Dec 2026 06:30:42 -0800 (PST)
-X-Received: by 2002:a05:6000:1a86:b0:4eb:65e7:b4c1 with SMTP id ffacd0b85a97d-4ec1a883b3bmr3726974f8f.6.1797517842303;
-        Thu, 17 Dec 2026 06:30:42 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7cesm13112376f8f.24.2026.12.17.06.30.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:30:41 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:30:39 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] sched/deadline: Do not register offline runqueues in
- cpupri/cpudl
-Message-ID: <ayPyD7TDID1MRmCA@jlelli-thinkpadt14gen4.remote.csb>
-References: <20261207144641.295484-1-keisuke.nishimura@inria.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu5PE038
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29E2F1F00936;
+	Thu, 17 Dec 2026 14:32:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797517937;
+	bh=oZa6vg1hSfFhrgS15Hrz0lA9FHDukGbRnJP8KA4a8nc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=hu5PE038+nWTo3kIOTwyn7Mzpq5hQ/Rh/8qD5YmSGSlhwVCoPwnYeh42ttXXENL60
+	 VS9DrJPJ2piNAXJrBxG2f5Z+nR3V4LZfOTW7kjrKXgW6XX71/qBhNYFzceMAFmqklE
+	 BFs1OF5VpudeKsndxigSqonm/WA9BZPuuArBkOWIAYpB1ZjZ6nV1iIIuJF+YbksC6S
+	 lycb2oov9JklRAVZJ9u5hf6S906LpaG+NYfUf2zy8jMimgKJFtj4Rdpo8op3FcYIWJ
+	 RlYZumOBrakwhOCl96MZKHj6OAZ2xBD+JEOghCjfhNpSXhNkebSWspw/cDIsPridq9
+	 dJGP/Iao7wFGw==
+Message-ID: <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
+Date: Thu, 17 Dec 2026 15:32:04 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,100 +51,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207144641.295484-1-keisuke.nishimura@inria.fr>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
+ memory
+To: Wandun Chen <chenwandun1@gmail.com>, vbabka@kernel.org,
+ rostedt@goodmis.org, hannes@cmpxchg.org, akpm@linux-foundation.org,
+ ljs@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ hughd@google.com, Alexander.Krabler@kuka.com
+Cc: liam@infradead.org, rppt@kernel.org, mhocko@suse.com, mingo@redhat.com,
+ peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org,
+ dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, surenb@google.com,
+ brendan.jackman@linux.dev, ziy@nvidia.com, matthew.brost@intel.com,
+ joshua.hahnjy@gmail.com, byungchul@sk.com, gourry@gourry.net,
+ apopple@nvidia.com, shakeel.butt@linux.dev, pfalcato@suse.de,
+ jannh@google.com, riel@surriel.com, harry@kernel.org, lance.yang@linux.dev,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev
+References: <20261216041725.3378564-1-chenwandun1@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261216041725.3378564-1-chenwandun1@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello,
-
-On 07/12/26 15:46, Keisuke Nishimura wrote:
-> When a DL task is enqueued, cpupri of the CPU in the root domain is
-> set to CPUPRI_HIGHER. When it is dequeued, cpupri is set to the highest
-> priority among the remaining tasks.
+On 12/16/26 05:17, Wandun Chen wrote:
+> From: Wandun Chen <chenwandun@lixiang.com>
 > 
-> When a CPU goes offline, set_rq_offline() sets its cpupri to
-> CPUPRI_INVALID. However, DL tasks (e.g., the fair server) can still
-> be enqueued and dequeued on the rq afterwards; inc_dl_deadline()
-> and dec_dl_deadline() may overwrite CPUPRI_INVALID without checking
-> rq->online.
+> Real-time applications mlock memory to avoid page faults. If compaction
+> installs a migration entry in a locked VMA, a task accessing the page
+> can still fault and wait for migration without priority inheritance.
+> Alexander Krabler reported stalls of up to 1.1 ms during compaction on
+> PREEMPT_RT [1].
+> 
+> Even with compact_unevictable_allowed=0 (the default on PREEMPT_RT),
+> compaction can still install migration entries in locked VMAs and
+> cause latency spikes on RT kernels. This can happen in the following
+> cases.
+> 
+> 1. The mlock LRU batch sets PG_unevictable after PG_mlocked. Isolation,                                                                                                                  
+>    which checks only PG_unevictable, can select a folio in that window. 
+> 2. Even if compaction also checks PG_mlocked at isolation time, mlock can
+>    still set it after the folio has been isolated.
+> 3. A partial munlock() can clear PG_mlocked on a large folio while some
+>    pages remain mapped in a locked VMA.
+> 
+> The series is organized as follows:
+> Patch 1: adds a per-task context so the migration code can detect
+>          when the current task is running compaction.
+> 
+> Patch 2: makes compaction skip mlocked folios and check for locked
+>          VMAs under the page table lock before installing migration
+> 	 entries.
+> 
+> Patch 3: makes the mlock walk wait for migration entries it encounters
+>          when compact_unevictable_allowed is 0.
 
-Good catch, and the fix matches what inc/dec_rt_prio_smp() already do.
-Please say in the changelog how a DL entity gets there: rq->online is
-cleared in sched_cpu_deactivate() (and only set in sched_cpu_activate()
-on the way up), while cpu_online() is still true, so cpuhp/N, ksoftirqd
-and per-CPU kworkers keep running and start the fair server, and
-sched_cpu_dying() stops it with the rq already offline.
-rq_online_dl() rebuilds cpudl from earliest_dl.curr, which you keep
-updating, so nothing is lost when the CPU comes back.
+Why is this so complicated? For try_to_unmap() we already have we already have
+TTU_IGNORE_MLOCK to decide whether to refuse unmapping in mlocked VMAs (and to
+restore a missed mlock while at it).
 
-...
+Can't we just mirror that for try_to_migrate(), and fail to unmap / install
+migration entry when walking the VMAs+page tables?
 
-> @@ -2220,11 +2220,14 @@ static void inc_dl_deadline(struct dl_rq *dl_rq, u64 deadline)
->  
->  	if (dl_rq->earliest_dl.curr == 0 ||
->  	    dl_time_before(deadline, dl_rq->earliest_dl.curr)) {
-> -		if (dl_rq->earliest_dl.curr == 0)
-> -			cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
-> -				   CPUPRI_HIGHER);
-> +		if (rq->online) {
-> +			struct root_domain *rd = rcu_dereference_root_domain(rq->rd);
-> +
-> +			if (dl_rq->earliest_dl.curr == 0)
-> +				cpupri_set(&rd->cpupri, rq->cpu, CPUPRI_HIGHER);
-> +			cpudl_set(&rd->cpudl, rq->cpu, deadline);
-> +		}
->  		dl_rq->earliest_dl.curr = deadline;
-> -		cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, deadline);
->  	}
->  }
+-- 
+Cheers,
 
-Sashiko noticed [1] that this moves the earliest_dl.curr update after
-cpudl_set(). dl_task_is_earliest_deadline() reads earliest_dl.curr
-without the rq lock after cpudl_find() picked the CPU, and with
-dl_nr_running already 1 and curr still 0 it returns false, so
-find_lock_later_rq() gives up the push. The window already exists today
-(dl_nr_running is incremented first, and the CPU is in free_cpus until
-cpudl_set()), and the result is only a missed push, but there is no
-need to widen it. Keeping the original order is also a smaller diff:
-
-	if (rq->online && dl_rq->earliest_dl.curr == 0)
-		cpupri_set(...CPUPRI_HIGHER);
-	dl_rq->earliest_dl.curr = deadline;
-	if (rq->online)
-		cpudl_set(...);
-
-The cpudl part does cause a visible problem. The fair server is
-deferred, so it is only queued in that window if fair tasks of the CPU
-were starved before the offline. Then sched_cpu_dying() dequeues it and
-the enqueue on the way up, before sched_cpu_activate(), leaves
-CPUPRI_HIGHER in the def_root_domain cpupri (which RT placement skips)
-and an entry in its cpudl. With isolcpus=domain,2 and CPU 7 cycled that
-way, a DL task allowed on CPUs 2 and 7, woken on 2 while an earlier
-deadline task runs there, is placed on CPU 7, in the other root domain,
-by find_later_rq(). It happens on tip sched/core and not with your
-patch. I wrote deadline_bw_test cases for it and for your rd->online
-patch [2], on top of tip sched/core. If they look useful, we could carry
-them with the fixes.
-
-So please mention cpudl in the changelog too, and add a second Fixes:
-tag for it, as the unconditional cpudl_set() is older than b13772f81356:
-6bfd6d72f51c5 ("sched/deadline: speed up SCHED_DEADLINE pushes with a
-push-heap").
-
-With that, feel free to add
-
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-
-Mathieu (Cc-ed), this one is small and does not depend on the root
-domain rework: would you be up for carrying it, with the cpudl test
-(the second commit in [2]), in the first part I proposed to split out
-(1-10 plus 42 and 43)? It applies on top of it. The first commit tests
-the rd->online fix, so it would go with that one, on top of your 16.
-Keisuke, would that work for you, keeping your authorship? Both patches
-need a v2 with the changes above first, of course.
-
-Thanks,
-Juri
-
-1 - https://sashiko.dev/#/patchset/20261207144641.295484-1-keisuke.nishimura@inria.fr
-2 - https://github.com/jlelli/linux/commits/tests/dl-offline
+David
