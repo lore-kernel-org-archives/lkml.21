@@ -1,108 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485578;
-	b=l4CCiEHSBLmHCEaxB+Tx9DqNBhaVnQTZiwsFte/rWgRQhrlaWlu9LRsW8l1Q5+Sfm+uY
-	 SKR+pemaDVniNQ78RrDLNxFERC0XRjWLgiMD7mK9Z6tTgnorsW4xejRO8meQ1X8p+UIVG
-	 OtvBVuIwhdOYAZaZqong5u/BDuDYtBAe48yjcxq9EsXPxfkRtP6r5MDYrulk0v3X6U2VA
-	 hbU0m5c8SurjqFUEu9oU3MJXrPfg1Doo9m+ZWzYfta0DjihM2pqVsH8ni2DSU3U0Q0slN
-	 ciaCCA6uOvkleKxdvAtMmkRFuJpNbwIPxehA5JNFXBKnhWOhZKmxLgh4INVT26DdM3Q==
+	t=1797485597;
+	b=wBitF2HdKZ1dRhYBXNvkeY2OdvE8VXTeFkT+E5wfvms3mhYVTCYFkKlc208j25akBJFc
+	 CZCQhJOOQGwMjDQjytCmj2ZflcL9JUfbnbzD7JZIlGnCvHiffzQvqAz9IaQ/4toC+yIZ6
+	 wz+EKfacaeCCHXoupeL7goxE7pTXOV/nApr8821PsbIUcqu/NbXprbsBojsZGl4BA3Z98
+	 hk29ZJbDN/EnXZmp9PvwHoPYnDWJaXEVUri2XDkrmMx13VHT2ENpVrHbdgIm5xcY+j0OP
+	 8GP/EMh/4S8MTpO1gBN/KuXVKoXEV9vf4FNlIz2HI36EpxBoA48bYG+WFbcpTK2b8OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485578;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qdEAMyrDx8IdZf6vNxUf+uccZQdgy5W7pubA70YdPAA=;
-	b=asnKbvTDqfHqr+8csYpFVcaXVNCnrmRdJTF6BIOglbETXaAoPG89oD52LzFO5TlHQEx6
-	 G96jd6gVMkE+rXQE3UNp8ryNDAlrdL075MLmDwDsgggnDBffG3sc3BgklMWjrFvSP1Ebs
-	 uPatEYWs2uIBlXIYPphVk9iYP0SssW/PCRh8Kcf7tw/0BHDRABeOSCOqNvIoMXY08ez1o
-	 QOcipim3qsmMJObxvLRDUpZSugirprjAWW+ubnwNNIUqXu3beivSFYyIzcehV7ry+K+Te
-	 EbDkSCSzcLSkttZ6+AMhCPAbl99vaecLnH4oElAZ2KVaBCn08SGiLuNbjAulFhkjtTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485597;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4Bvw5z3WdlOADyvqHq0buLlz+CwRnRo2zyV2zxe15uc=;
+	b=DfEwDi9LD7HqZQHuSGC3xEbnMJKbg7zBfKpRQikIlYeMXXFv3kES/gZEwE9+dRPnxfHT
+	 7KWQ/3kvx9wXpUakZyVi0AWip0CA2AJjciEcd/fwWBFL6UUGD8ir1pGu/dCIbM4UNgTV1
+	 U5F3RmCluOcIdC8XBvugZKr0K2qhN+xy3oV/9NP/p/MOUq1sqIO8hw2KMzRSXIru/C5nf
+	 hyevjumepJR7YzQ80/0Tfi8VJbsvqYrr0oB92WI4m/sGSgO833ssb6L840OiQStS5uaFL
+	 9/ohnqYx7baUzyUQ6H0IeigopCuxgjwAAWZwXqD0+4xBMKh5MOtAbBogQPIOnjT5j0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WlGnTivS;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OLqnJsmj;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b="jSwj/aDG";
+	arc=none smtp.remote-ip=95.215.58.52
+Received: from mta1.migadu.com (out-52.mta1.migadu.com [95.215.58.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226D2606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:32:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 226D2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F078606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:33:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F078606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WlGnTivS;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OLqnJsmj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797485577;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qdEAMyrDx8IdZf6vNxUf+uccZQdgy5W7pubA70YdPAA=;
-	b=WlGnTivSLQ/J0+onOiUPptzTA3D9cm2hv5LLDB4Ac2dQpBiTr5HUfX4Dja+dUtrtwQZgTV
-	p5yarja7qp8BX80PdLlowoD8tLUZDCjeH4Pd70CCDonOLWGyyrOVxlGxR51I17eiMjCUcM
-	IkcExZATr1whHQtlfWm9l3zRJ1yK1Ec=
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com
- [209.85.214.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-676-7NuRqnMUMACcZ1CyALsAhg-1; Thu, 17 Dec 2026 05:32:55 +0000
-X-MC-Unique: 7NuRqnMUMACcZ1CyALsAhg-1
-X-Mimecast-MFC-AGG-ID: 7NuRqnMUMACcZ1CyALsAhg_1797485574
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0ac2d8225so4154945ad.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:32:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797485574; x=1798090374; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qdEAMyrDx8IdZf6vNxUf+uccZQdgy5W7pubA70YdPAA=;
-        b=OLqnJsmjndXwuogcQPpIesl+nrFA0DAW1WOf5rEd3/rArf1ytM+trVYhvk3YbnQg3C
-         2Ymf7ybZrQJaSuTjjca+lIm3sqw1h5Iib4Pf0FN+uKwzb2PkMkbA4HnGIJHH0RZ1iK0f
-         zc5TCPKKqBS2apWCFV3QdB9/58sSDRdeSd5N4LfeExMBQszJqv/cNSgvjS40aWRxXBjb
-         Wvc2YMcN4CVTwlbb4DBaq0G3oLnqNE4MdMhIqVKXwbILnyHjkWtZh1hYZorIXSrwph9i
-         yUiSqUVmdHePwhR47S6QFqafeHjjl2D4tXUWoPKohSWWW7YC4jOkcS1QlYFaZepBIlu0
-         VRPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797485574; x=1798090374;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qdEAMyrDx8IdZf6vNxUf+uccZQdgy5W7pubA70YdPAA=;
-        b=pPIMUmh2ccvuLfzpk49qZUKfxvn4RNIn2Y4ZLQKjterIn2qW1Nn13AJIlYIxcaFEF/
-         0h7nd+UUKsLli7tfQulDyJpG5cEbDVMJeIUaKRsCt0ag9Uqpfh3vbtFuBzadqvbkZvFd
-         FaE3qgbnQWnfMNwyOlSK5qPzaVc9stIeVhEBKk+Z5KA6WackHaaifvk8vWkUJB172KEm
-         tVH52L5miA88VF2U7Dh6ZmRs/Br3ATcfm2slcpRxetEs07K+GEiXSCvTUiV4HHlug884
-         IxbhKT2XPNk3gNTkOWfWiw4UnyTCFih4R0RJeXSx2+nR8viEwoj3svQ9M1TFM/m59Zgr
-         lETg==
-X-Forwarded-Encrypted: i=1; AL+hErHmmIHdpzDoM8YcNZ8DNoFiAxl+FhsbvpXp/uvK1JtnKTEaq5aQ+qTcUTblKHjWkj0jjuEkw60asxayFqk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVDlamvYHwQSGAICgcH7QvYT1ObYGC7a0Sz3EJPlqC6JHrxVYA
-	A6jaTZonu6fIIL79iMmmJPBqIyBvK13jOef1C+tJWj678mzGrPz610aM24mWQukFmQfWX1ZMbSB
-	32BFxjA7XQCVbBGmLQNUmqHCQKuL7/mhoFkHkG4QMpZCKCsZNVqG3sQW/t/fTyGPpjQ==
-X-Gm-Gg: AZFdTZfv4mRveihlcIgjZpT+GQN7la/WwaFAzxmI+aX6hMdz2Rx4GxivWuAZ6lC73Pm
-	tEc1ImfDN+1eehJr4y84mrJR5PJlAb/Vb7oni2LfN5baqhYvakStQVvP1K0l2IGpqYiROqSnJCA
-	4HvnY89goVbRbSAMn54vogOA8hIMmyKtCx+XJr5SZiy1yap4hcYJokzTWL3nY4WdSHLedwvSpec
-	h4eSKVbVHpYg5gHo/5Gouz46LqB55jGkA+D/oEWESnzgn6KbrkO4tsmiNMouSIoXU1WUpRXvErT
-	4LqohdfivZRtX+fJSmwnLanzIJXqmJ80rayYJxRJCzV1rh67vtTrgIu6zoG3JNzWQUIXrrW1Q5C
-	hh/8deblcFZJuIcpItnR+babe9j3XrCxLFslAjVwxxcUG2mZ1I+fnfZGY3Te2M36pjuAvd4w2cB
-	17eNrVjgAhMl+4z/xA8N+ihkQX2Dpr9b0NhhOaifWpuzR4iaugAQEciZs=
-X-Received: by 2002:a17:902:f64b:b0:2f1:ac49:7e28 with SMTP id d9443c01a7336-2f548ed3edemr8269735ad.43.1797485574058;
-        Wed, 16 Dec 2026 21:32:54 -0800 (PST)
-X-Received: by 2002:a17:902:f64b:b0:2f1:ac49:7e28 with SMTP id d9443c01a7336-2f548ed3edemr8269415ad.43.1797485573489;
-        Wed, 16 Dec 2026 21:32:53 -0800 (PST)
-Received: from ?IPV6:2401:4900:1cc4:f16a:a99d:432a:2581:f71b? ([2401:4900:1cc4:f16a:a99d:432a:2581:f71b])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f53239bcf3sm26983335ad.71.2026.12.16.21.32.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 21:32:52 -0800 (PST)
-Message-ID: <89af6fa6-ff82-4c05-b58a-ece059c6b4a6@redhat.com>
-Date: Thu, 17 Dec 2026 11:02:45 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=jSwj/aDG
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=d03M5pxDer/u1TMWXtn4V/Gs0nyj2NM2arHlZkY4n1E=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797485593; v=1; x=1798090393;
+ b=jSwj/aDGLoxxWeKiGosX0h9BjPRqCFCkhYm3teNtbpKifJIECH2z/CnKIrwD9WL61dc5hxfL
+ UmS5CJ/+WIUHK/s7drSIgFWzgg1+UHj9QM/cXJBOd3cP57uR9v+MbXdkJ1KVekFhewIguPv5OvZ
+ RYBdapiHIOPb9W9HnVf1wZGuAwjXEQ3Ie6ujIQzunBUcPIVyvSDfyLx+lQqh287h+c/rzJyll7M
+ E1rEyhZibXArmVCaqENFnxNKpswu4lcJ/6rjA7XUu5UncAiBWm2ONqo2zLGSISO4b0aSCMwpQzh
+ 5I3ualzFSqtNZrJ4KLuEA524MD+lF/7oqPFseMQ+e/0dw==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id fc05cec3167a913b;
+	Thu, 17 Dec 2026 05:33:13 +0000
+X-Mizu-Trace-ID: fc05cec3167a913b
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 13:33:09 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Ronghan Yu <dDostalker@foxmail.com>
+Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn,
+	corbet@lwn.net, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] docs/zh_CN: translate perf security and LSM BPF docs
+Message-ID: <ayN0FSBDQwk99ZFP@wyuan.org>
+References: <tencent_5C60947B9E3A010B2F9C3A93CA1990D87C07@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,73 +66,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86/kexec: don't write before an omitted command line
-To: Hardik Garg <hargar@linux.microsoft.com>, tglx@kernel.org,
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org
-Cc: hpa@zytor.com, baoquan.he@linux.dev, rppt@kernel.org,
- pasha.tatashin@soleen.com, pratyush@kernel.org, akpm@linux-foundation.org,
- vgoyal@redhat.com, kexec@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261216193154.43677-1-hargar@linux.microsoft.com>
-Content-Language: en-US
-From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <20261216193154.43677-1-hargar@linux.microsoft.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_5C60947B9E3A010B2F9C3A93CA1990D87C07@qq.com>
 
-On 17/12/26 1:01 am, Hardik Garg wrote:
-> kexec_file_load() accepts a zero cmdline_len, in which case the command
-> line buffer is NULL. setup_cmdline() still passes it to memcpy() and
-> then terminates the string at cmdline_ptr[cmdline_len - 1], which for a
-> normal kexec image is cmdline_ptr[-1]: the last byte of the boot_params
-> structure that precedes the command line in the same buffer.
-> 
-> That byte is padding and the buffer is zeroed, so the result is still an
-> empty command line, but the code writes outside the command line and
-> calls memcpy() with a NULL source.
-> 
-> When no command line is supplied or reused, the x86-64 bzImage loader
-> in kexec-tools passes a single NUL byte (cmdline_len == 1). By contrast,
-> u-root's kexec command passes a length of zero to kexec_file_load().
-> 
-> Only copy a command line that was supplied, and terminate the result
-> only when it is not empty. A crash kernel's command line still has the
-> trailing space of its prefix replaced by the terminator.
-> 
-> Fixes: 27f48d3e633b ("kexec-bzImage64: support for loading bzImage using 64bit entry")
-> Signed-off-by: Hardik Garg <hargar@linux.microsoft.com>
-Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+Hi,
 
-> ---
->  arch/x86/kernel/kexec-bzimage64.c | 10 +++++++---
->  1 file changed, 7 insertions(+), 3 deletions(-)
+On Wed, Dec 16, 2026 at 01:23:35AM +0800, Ronghan Yu wrote:
+> This series adds two Simplified Chinese translations. The first patch
+> covers access controls and resource limits for perf events and links
+> the translation from the admin guide.
 > 
-> diff --git a/arch/x86/kernel/kexec-bzimage64.c b/arch/x86/kernel/kexec-bzimage64.c
-> index 3aa77006adab..af5d957cd4e9 100644
-> --- a/arch/x86/kernel/kexec-bzimage64.c
-> +++ b/arch/x86/kernel/kexec-bzimage64.c
-> @@ -86,10 +86,14 @@ static int setup_cmdline(struct kimage *image, struct boot_params *params,
->  			len += sprintf(cmdline_ptr + len,
->  					"dmcryptkeys=0x%lx ", image->dm_crypt_keys_addr);
->  	}
-> -	memcpy(cmdline_ptr + len, cmdline, cmdline_len);
-> -	cmdline_len += len;
-> +	if (cmdline_len) {
-> +		memcpy(cmdline_ptr + len, cmdline, cmdline_len);
-> +		len += cmdline_len;
-> +	}
->  
-> -	cmdline_ptr[cmdline_len - 1] = '\0';
-> +	/* Terminate the line, replacing the trailing space of a lone prefix. */
-> +	if (len)
-> +		cmdline_ptr[len - 1] = '\0';
->  
->  	kexec_dprintk("Final command line is: %s\n", cmdline_ptr);
->  	cmdline_ptr_phys = bootparams_load_addr + cmdline_offset;
+> The second patch describes how to write, load and attach LSM BPF
+> programs. It adds the Chinese BPF and program type indexes so readers
+> can find the translation from the subsystem API documentation.
 > 
-> base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+> Codex helped prepare the indexes and patch descriptions, refine
+> terminology and check the formatting.
+> 
+> Ronghan Yu (2):
+>   docs/zh_CN: translate admin-guide/perf-security.rst
+>   docs/zh_CN: translate bpf/prog_lsm.rst
 
--- 
-Regards,
-Mukesh Pilaniya
+Now I can almost confirm that QQ email has something odd within their
+email server. It will change the pre-generated Message-ID by 'git
+format-patch', therefore [1/2] [2/2] are not "In-Reply-To" [0/2].
+
+I knew a possible solution, that is to manually correct the In-Reply-To
+header content *after* the cover letter *actually* lands on the lore
+archive, while it seems not that convenient to newcomers.
+
+I don't think Tencent will deal with this issue ;-).
 
