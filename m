@@ -1,94 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500866;
-	b=vpF3AZQQZx6zLUsE2abw9IkT5L8y3T9JUteer2S7+bG+VQWF8pnsdC/r5UCj+51xp5mw
-	 YlpeDagIXSY8Oa5eChnLgJZuWt7xhGGWGJll5Y9kAg+k/8aCV3z8x+TehC8IZ65IRttyb
-	 sAlSzrY7fMge4yw096nv2bg+J/CyVgxmyX2zhmsUCF6AsEHQxxd1/CvmyhxJZVXQ5Zb+8
-	 5ItALS0L6GWSJggof0iu736fImADoGJCCC8b2EhGSDW72inj7hdvnX+knrU81pYk3KXjB
-	 Yi8CwLVmafhMho57E3wkMhso6yspd8r3zr0ruenzHuu1ljE4v6+LZV5GcPhneZ7lnow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500866;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797500934;
+	b=MG5H+vhYMVUfHo0+dzwO7hNO+Iocg/1LgG85JY0OgTyoDH9sa6xCMb9yFZIQdMvh4tfY
+	 xytoctdXEgK5BdUwKkspaT9gN/27RKHKvgBSYGTgymJfR4wgpBbRvFMMVhwku7tCTDMLR
+	 wdqeKqHnXBwJzHrl8EnPYCrZcYBchgRh3tbJHwaMv1KSfTPO2Q3LGWWVFVJXwx76kWRRi
+	 CJi7KFcsYcz99qqXSjC6eHrk39+cIkLIb3FTfHbSuPUQN2GtvzfroaVDIvpMjR3W2SUs4
+	 xX/G50HW02VFEjnnPjlJXrRdnQZ+wl7vS7QHk3BHOIKlrJ4k263GVrTt/PRj6a9YcLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500934;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=u6t5h/2IZ1+IXNOpCBuiEyAg5tzmTyvZv4xgs19gDzw=;
-	b=nqMUa2mVs9X1eDqSGlCYhlyQZS79jkXPGoKc+COjNJCAeXU3sgWXyVozFhTTpdVGY3Xv
-	 DK+68QkUTjjrZyGq1WJuncqfmCkq0Nz2rdpAI79OygUqkepmKkzYjvMRI1+gBxJP/PUJS
-	 o2fJdZqsBoVLaiKU4vQ+4RvRoophl8Hck0/JW+JWxAExB2OoNIEAo8/84+6HEBctUjixg
-	 nCD0zX55Gx9MukJFBVpEVg4FtgIXwf4QywZ51fbChiWjC/XgTmPjeMQngboB1QTg6Syn5
-	 ScYO13nRn1T6IpUgk7lUqLGeULfdK8tGZYYWJEqXX5nLYBFYvs6mF/6v0m83RnF0fYQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=/yJLYtoS8y2Rk6JPvOHdebhxIixWnb8fN6owXfieSvE=;
+	b=zuGBzsO5yVwdsj9ToByQPZvGBxKQTDcWVLU7+teVjpu/PI+Y92jzEhwDAc8MTfaY5vTz
+	 unGpx2QEIBQaA/AMjcG8UdelaDOybsa8SuhTutdje2IeQ5JRu+msnDx1Rmteu9BbGD5ev
+	 R+OEhxpyE73hxNTmI538H8gg6QC1yHP8kEkBUEOBjg2Euuc6Ct+5OoLxScDT9er9J8nIP
+	 p3h7hpww+DF3PJBCQjPxoc0cT/Ym+oTo/OKgr7qaJsijOFmm04+vp73jci0UVbWVQCsnv
+	 IkoSErEcqmN7RLl/2bEZP3ptonOSwPj6mXwidWODICJ0JteMXruEnr2chWdodtjUt5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wgz+sUmf;
-	arc=none smtp.remote-ip=209.85.167.45
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vdnViQBN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD8E4606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:47:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD8E4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88DA606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B88DA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wgz+sUmf
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c51a145899so443543e87.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:47:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vdnViQBN
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c559e9bf774so79029366b.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:48:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797500932; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Wqa2XIn/wxHtipUivQlqTMp0nFv8e3gcRucYyQvrfEPd2lotfz6Fev1jwokgoMzYta
+         tf8+4fF93m2TUZpNCTqaopL8HrFhT1AKOCTxa2Ya/V8V8tpA+u9F/wte6SnbFq7Ezekv
+         KgC56Hz21PSeYK1jNxeXLteTPOsAQjvWPgzWDbhGC4/XOCiPPd/sxKHhWcFJIF7YwB0f
+         lKiDKOFLJsj+STjkHaqjvN7fBK+T0F/+u3kENZZd4bQmydTqQsXUwdK0s6aM2e0wxuvN
+         dkJlCPlNewOWZunf8oFK1bMCylhYo0DLbMr7IH7069d+1sZWHpAhQNmer8Twdqi4nvhF
+         5kGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=/yJLYtoS8y2Rk6JPvOHdebhxIixWnb8fN6owXfieSvE=;
+        fh=x5yYZ0qn82aCJtEbCCi/+paw32PqT7WZEhWFpJzdLc0=;
+        b=p0aq/FZtfWohE6Bfkint77GHji5FLhtyGHiuzM0FTb+7+5kOzSuU10jxBY2oAbU11O
+         WcpeBT+M//6Bwnm9xMuatM/C621ClgXBTllnj9Vg4YGGB1FyqCDxEstAlpqKVw+Z0V4A
+         FteoSmAM8/adMiyCnqel+EedsRiwW/KkoB6dyFe4Saf+73q3Epes/VKIruSB6/pYguz2
+         p4m+yMdpZEoIYV4yjzH/hXDU83LT8vRfqYm6MXiUxHCWieit/rkDhRhVbL/Cf61QsdC0
+         p+G4e2u0DlfhAiWPfJKZbBFfhyfMW3cfTNRT5Zyv6Hc3Dsfggjeyet3L7dMne8UQBVGC
+         7eRQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797500864; x=1798105664; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u6t5h/2IZ1+IXNOpCBuiEyAg5tzmTyvZv4xgs19gDzw=;
-        b=Wgz+sUmfBtrXO0G9j3AC8aT3gZZpzO+sbhgFipAhTfnFe6EfPOTKZRDHUgZ4Y1Uo0t
-         Gy87WEksiyOfYN4EvYwgj9jv1Y23e99wK5XU8eYkSrxAKA+Ucw1XXZfrpgiAl1BX2o/S
-         Cg4QhrdTC3wRj2hFPyZz3JT3JavZkFb0QHkprs8XLE8haxwoBs8IosznO+nfe809uFYb
-         s1OO2phCHGK59TrnSJrfMaNROtQURo8FFloFvqMBktpa2A9OH1ZNwsiq1achReAeIQxJ
-         zioznFh/Vp2Tb2/ZmG3Df6aG82PoGI4fNd/g0ZRH1M72olR1rXAIHeT31YCJPXsTjxZb
-         9N3A==
+        d=gmail.com; s=20260707; t=1797500932; x=1798105732; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/yJLYtoS8y2Rk6JPvOHdebhxIixWnb8fN6owXfieSvE=;
+        b=vdnViQBNi2Se9Namkf5rVOal7AWWgn9b7hq4XW2xePh+6lKQ8AkNxGAEyudhCWOV2H
+         kpY8FgKG71gyNYTLqNZfcNVZAzYI9hegv8DnO5wJ9YR/2DQxnpZDGovuy2Az5oFwd+fo
+         x0Eo9fQfZtv0Sdd3j0GK471AurjSXXnVSwitlSlDv+ZICMwCs7bpiP7DI4buZ5STpyQf
+         U2ljit5yazzjitSNAM97G1g6J1WqgR5J3H9I9xY0epERqcoZlbRJfB3QqzuH52rAS2+v
+         h7U9EgW+3skf179CLps5729MdWxmyo3BxPycHllmtlp563PkhBVPqtN8P8YrzgJQdmH0
+         RNMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797500864; x=1798105664;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u6t5h/2IZ1+IXNOpCBuiEyAg5tzmTyvZv4xgs19gDzw=;
-        b=shr7nzjwpadvz5+81Uq1Q6KQxHJ2SuoztC8guvsNk0FaW0KW2vwXy+PXKExDPbNuD9
-         wkldz83RzDzCoWJ1fJGKSExYpQc6AKW5uW98v06s6bK3tsHlTKq/isVedIOlsu1UKeN0
-         AMR/XuH0hgeCqPvAvsy3xd2z/4p07sN/NV3d9csMS1k+7Fc3cmbq1+W6rUHiKwjXXDjs
-         Mqi+In9coD6pdjGmr+ZM/ufqLroXnN60XBbQuVstGhb4UeqsduSQAfpsABLyGMLkwURQ
-         Z2fKZydVIIyGE68qqucDdxfylMM1gsZI1kEVxavtCHrOsHjTbrOTA3QETGVQ54pZhpor
-         pFJw==
-X-Forwarded-Encrypted: i=1; AL+hErH68D0ROZ38uHbibr6ydmlBG59Jt0o73ScgHqhCvkN0hylu7TWi3ZkmJ/AdxZIFefkulJIrEWKt79Tizzs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOu8tYEyO7IetG2gficUznKs+ssPWuUWmocrp7JHYGCuCYNhFQ
-	fT7DAnjOk/N+FjT6dtbVyvLatjYFMlED5IJydl7oU/xfNd6YXL6pXPSEMcMS2A==
-X-Gm-Gg: AZFdTZfdVvu32r2WWthJNCelNDl9Q7/x+tsq8vAVnBlCmiJthoopvlecxnpHi+W8/PZ
-	fyQZGudUdiH2ivuIpK5SL8Cm2u7DWCwMN00iBQgpwL4WzZRKgoZEQwru1KInL4HV5K50+KH/3Go
-	Azca/N9SnBEIhyJ8ySP9FhJpeanWbADNYS1rsJ8chKAKvzuv9cR0uAKPNnXm2kYkB/yyBiFrOFg
-	fxvqeWLN+Kuk4FZYbEs/S48IZ6e6G71yeBMRTkSiN2w+ZO/McdHuVlp+jcbyZFK0Xbope297vwN
-	Cnl5Y1UiTAbdEouKOHCTHi2Xk1uJ6ewOPzRJTjP0J8y0WUQrJeMuSfP4AkcFykKrBvgNvLYbaB5
-	EP825xmBeRhM4/PITtQNpxpF2qgQGrml0uawudFopMGb+e8ISu8PdSqE2xR68yIOX4oJFZHBI8a
-	pjyAHAIcbswyys8Wrl75E6bF4ElOhROiWLwk5LeAwAczQ36jpZxfdZDGLFQaWYvYpG65aom98C2
-	AOPcIAnIzCalTuIsmXx/rgZds0MdM4t/ghAqW57aw4LHirl8jFYrHS71mMglYVVLzZF0GRw+zIL
-	cyayzXKY8FLOnrfrWujsosGJslb2ZLAcLuzkZq8GFlOmXmqRM09zN3Pss5I2pNZZcVJQY10WqMd
-	EDtBETn8rYsc0NqvQYSvtaskqAe3MAM+AFvZCIpH9hB8uMXB7ycOQhIGMdGvjg7mrPwZQAMrO1u
-	/BWuEUFbioiY854mGJc/DBVX/Aa2xReiyxVY/0ID5CbKfvin6NEO65cOey824WfskZvIN08qdZa
-	Q==
-X-Received: by 2002:a05:6512:b93:b0:5c3:a79a:5067 with SMTP id 2adb3069b0e04-5c55558ffc6mr570008e87.30.1797500863547;
-        Thu, 17 Dec 2026 01:47:43 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043d4e3sm1667068e87.75.2026.12.17.01.47.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:47:41 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: Richard Acayan <mailingradian@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: nvmem: qfprom: reading the nvmem file resets SDM670
-Date: Thu, 17 Dec 2026 11:47:32 +0200
-Message-ID: <20261217094732.924772-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1797500932; x=1798105732;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/yJLYtoS8y2Rk6JPvOHdebhxIixWnb8fN6owXfieSvE=;
+        b=ef9sJYVtkkqCZ2fr+DurCXJVT7rLl0ZxpL7/XWW3KklEZiwFHOy9OVEtYbkCPkaHTy
+         IkTNbsGf4zDYzJjcrVCTI6EqntIl5l+B7Pv8/JFxaIMo6e4n0VSj6xPMx0aN3rHpyy2w
+         +5lCD0cAJnWuWGCTq3muP0Cnbehv5i2+Pvv08yrz6hL0BW7hAPmc9b8TLcl8CFUAt6Q4
+         K45yh95HpZA0ws2quzcKofT7MtdVBev+odBwK2aMi6w+fJdHZ+AkU2NmzdJ0MWR+idof
+         t+IQpKlnfjzCxZmlJ36CppeLjYNiDYtjTrHT8vb1/Vx+JkZBYxAIft7ysIbD2S0E2KAA
+         oRgw==
+X-Forwarded-Encrypted: i=1; AL+hErGhbL5FWhlC+xUAkxhvknqwKq/cEA+5ZsZYre73CJ3fE30HRYustt+6zkoXxuNz5jJ7c5q9YTqCx5n+iCs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgfPp8jJVsR44XWi/g0SdUfNhWxV1XX2TGjzi547SZxFNu/GKB
+	MqDRuyLbuZMZ+hjkQ7z/fL5KHMYKKeZnTsQ0JQ5shr+q36pna8wTbn3SmvAj2cFZHRxbhqmVWCG
+	IMztHdSsBd8GgV0TcqcLKEGmVIKmMGSQ=
+X-Gm-Gg: AZFdTZcVQbkABgouS9xZMwCpTw5cL8JWou6Umw7mMXIHJCj/c+jUtoE2PvxeqqTkwlc
+	eDovqQn94gguW9CTtzXMNFsZfiF0fQiUJAAKrMuO0OEaSCE3+QtN92/IcqKHLdoAIKdbeeyz+DB
+	+O7qY32aENSQ+hrTM9oSC+G6iIhI9G+C1yKL1WomtoBa5hxboTlc8ZbHYm8f3jNwh68yG4B4uI+
+	G+slT/gjcig6VRjpTrvBkXxPLO/juHFX85+edZK7oUhA/8oYysRwmFq1SANqwrdFm9klKVbGkh9
+	+W4wYr/ddqMN0ao+vXaE1TlDX55VCbRCINB2JksvjDeVPA2X8vGI7/zlqrdL9N3HCGoJ07n1bdf
+	JwN6IwAh2ISCPivPjj7kmD3n8v+B52fg2KNbIC7B/0b0ObbrsecEoop66dKmPyDmS7pLf7Q8/3K
+	LWUmQthlbmeW+KUyrZITpm2HlUUPwQH/4oYD6vePzivfytX2OsibDKiY6zax5re3Zxk2UcNpZ87
+	Gub9wL1csZ4jQo8J7T9W69yWWOBCGg+dqI=
+X-Received: by 2002:a17:907:3e0e:b0:c46:d493:501a with SMTP id
+ a640c23a62f3a-c56a35bce7emr85120166b.22.1797500931783; Thu, 17 Dec 2026
+ 01:48:51 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Thu, 17 Dec 2026 09:48:50 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,50 +107,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: radheykalra901@gmail.com
+In-Reply-To: <sGMB4t6AHNdu0KLHFrY0tL3oUq97hQdbXF7I@shangen.org>
+References: <20261027233512.211524-1-sim@shangen.org> <sGMB4t6AHNdu0KLHFrY0tL3oUq97hQdbXF7I@shangen.org>
+Date: Thu, 17 Dec 2026 09:48:50 +0000
+X-Gm-Features: Aa3M54pphX8-EQKUC8Fd2x6H1offad_jMA_YgF1LDEnxdxp9Xe8uxYEbS7s3CUA
+Message-ID: <CAJ5VyXJXybza=xLOYC2AnWNcwbMfAz7MZ8Cgu4ZUY3ri89H_pA@mail.gmail.com>
+Subject: Re: [PATCH] platform/x86: hp-wmi: Clamp PWM input before narrowing
+To: sim@shangen.org, hansg@kernel.org, ilpo.jarvinen@linux.intel.com
+Cc: krishna.chomal108@gmail.com, technosfan14@gmail.com, emreleno@gmail.com, 
+	hello@kursatabayli.dev, platform-driver-x86@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Srini,
+Looks good to me. hwmon_attr_store() passes the kstrtol() long straight
+into hp_wmi_hwmon_write() without clamping, so widening pwm_to_rpm() to
+signed long lets clamp_val() handle both negative and >255 values. The
+other callers in hp_wmi_fan_speed_set() pass u8 and are unaffected, and
+this still applies cleanly to review-ilpo-next and for-next.
 
-On SDM670, reading the whole qfprom nvmem file resets the device. The
-file (/sys/bus/nvmem/devices/qfprom0/nvmem) is mode 0444, so any user
-can do it. qfprom.c has no keepout regions for qcom,sdm670-qfprom, so
-the read reaches protected fuse rows, the access aborts in
-qfprom_reg_read(), and the SoC resets.
+Reviewed-by: Radhey Kalra <radheykalra901@gmail.com>
 
-Seen on a Xiaomi Mi 9 SE (SDM712, which uses the SDM670 compatible) on
-a 7.3.7-based kernel. nvmem for-next (63b268a54b72) has no SDM670
-keepout data either.
 
-  Internal error: synchronous external abort: 0000000096000010 [#1] SMP
-  pc : qfprom_reg_read+0x3c/0x68
-  lr : nvmem_reg_read+0xac/0x160
-  Call trace:
-   qfprom_reg_read+0x3c/0x68 (P)
-   bin_attr_nvmem_read+0x70/0x94
-   sysfs_kf_bin_read+0x88/0xb0
-   kernfs_fop_read_iter+0xcc/0x188
-   vfs_read+0x1f8/0x2b0
-
-The protected ranges, measured on that device (offsets in the nvmem
-file):
-
-  0x000-0x11f  always
-  0x180-0x187  early in boot only: reads 17 and 20 s after boot reset
-               the SoC, reads after 150 s are fine
-  0x328-0x5ff  always
-
-The rest (0x120-0x17f, 0x188-0x327, 0x600-0xfff) reads fine, both after
-boot and in a tight loop from 16 to 40 s after boot, which covers the
-modem start. Each boundary was checked from both sides, and the
-boundaries match the fuse region table in the device's TrustZone image.
-
-With keepouts for those three ranges, as SC7180, SC7280 and SM8350
-have, the whole file reads fine here: 4096 bytes, the keepouts read as
-zeros, the gpu-speed-bin and hstx-trim cells are unchanged, and the
-boot-time loop runs without a fault. I'm happy to test a patch.
-
-Richard, could you check whether the Pixel 3a has the same map? SDM845
-may have the same problem, but I have no device to check it on.
-
-Thanks,
-Andrey
+On Tue, 15 Dec 2026 12:31:33 -0600, Shang En Sim <sim@shangen.org> wrote:
+> Hi Hans and Ilpo,
+>
+> Could you take a look at this hp-wmi PWM fix when you have a chance?
+> I'm happy to address any feedback.
+>
+> Thanks,
+> Shang En Sim
