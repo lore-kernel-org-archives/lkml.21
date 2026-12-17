@@ -1,99 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797487205;
-	b=MfK2cnyDuCwtP7rKAkeQHGSs03TLx7mpRblia3QJfJ/1oR+guqBZrEMz5WR16z9tKJf7
-	 Izbvev5GlEGwUYX6xJQXwzjb09ZtaszOqSCRE1qqvnz0FjynU3ZvNkmNmlZVmV9ut1P6f
-	 RAAx3/wng2xroQkn7cAw4//d5mKu9qHXNfpW3UbBwvxO0uYhR4hIFt9FFA67hqVPpuRNo
-	 /OI1Tr2sQFtQiO3imNnfFFXHHA3YTNBNAUU6izqNlmR6FC/PfdggrKCko4XYDM1AB5/y0
-	 nurjdlSlbiE3+HR/X4B320ZuCH5/SUqHm8wOk0EkUECiYHJ5lwc2UArGMvODjXzMlOw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487205;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=J9D21saxpngxtKhTBayNTCdk9dx7ug5S/cW9+bFnvoc=;
-	b=OazkodnJioBSngrQUe/PSbp4wfcydHiO7qRoOsO8mhrXAfqXM2zy8BTQV4I2gJFaUE5e
-	 FI0gplbwDwPwrMXoWXQuVzhqtFJ6BBCYmLhsGer6mjB411l0qG2Naus0NCJIP+jVs4xJ/
-	 BMIpnzty23rU/3hGDTw9Ysj8nrGf5VLzT1f/rriNRs+StQe8l0M/ixNqr94rXO4KXUXPz
-	 +4+wBoz1KgUVbZfuywH7Vnbhm55EQxOfKaDxCJVI3yEEOE4v98OE6pJK9X4PPzRGPL9wR
-	 heFTQcWcM6FHXnXbLYVDquF/PxrwDihULDxX6MRm+jRDSlOahyj+u0+Jkvqf18fhfbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n+jPJRJb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797487487;
+	b=UXYuVHqyTZ0HqV9pg7qzAvnHZgZC+5TWRNN/NgDakGuOwxSnWoYBh/BXBOZp/7muv+Ub
+	 4IdwMbeRBowXlNvrwnVa2AqbZPn7lT26cvrvNIgj7ArxqiDHZxfx8lznek0jY6IRHTe6H
+	 v/EueIA/gLvR6IawwhVfVg4K+ZKamJKssFacM1JUZHJGt/Vj7YgFuRXUMuC7wcMTG41oU
+	 bmvieTLUty2zhzohB0vVPtXjUQOSFOb6qFrVDnbDc62YCfwO3iAQVG5RqM4fiIkrB0jma
+	 0yKgBUla20VyZ8DkQtI+ACdPnYkmDyPvfXuFuhPv65ExlrGcwZrfS/nMzqLFL1v7d3A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487487;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=iASINaGW56DYg3yrhyn5qIhF50HubedLyJk8iOjPzdo=;
+	b=rg+s7pwwlHUgBwRoT1FSdnYkjgs20t2J7n1/j3Cb4bUjTyl6gW6jXmGivfsFz87aBUl/
+	 QEp/kzppKQ/zKXV8Wdm2u/jzg1V03mUkXmGwJqmOTQL/GTBgJoDA5rMLchsIL40g3YPTg
+	 SDDChYINBf095P4yeBDJMohsGf43Pq3D5zbDEkWeeBIcQRUguje9mFwu81z69GP6MQtET
+	 6NejNAT3Z4k1xnbKLD2wPwHiAqd/0/4Dmcz2wtYI94sKYcHv+ksSw44y8S7TN2Qs5UbA9
+	 GLxpg8UD2bzB65Kb/QQ6fLqi/qYXsAi14AT18wnHIdTCijwtcalZTvvlOmtxXn/eY2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L009RZh5;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C700606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:00:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C700606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E95E606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:04:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E95E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n+jPJRJb
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-560369c1dbbso180331cf.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:00:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797487204; cv=none;
-        d=google.com; s=arc-20260327;
-        b=D1vr8SZ1poXljjc0pKEY/ZYL2nK0q33n2C2Qcrcn7HRBHTPin4S7cTrsGv3aKEf8Ok
-         YkGh6qoRkC7HVkc0/nFOD0kt1npIONz0u3OtG58y0+svTlfQEQ/S9akkW8TWjrQ1CzDT
-         qQBl8KmdsRSTc8UhqaKe44Y58TxmfdogM9n9N8Iqk63O5LAjYvFneyJyKkiSPzW9vpY/
-         QSnomqHMXVA0o3euu54Vj08O9xlGI8W2WD9ZQwNtseNuwiVEqnqxqgBoroxP3/VKCLQ0
-         aCxhbtnde/2U1m0hQuCYxi2aUYXtdW/D+KqyKGSRlRhoR1BEWXlSFre/oYrt8WcRsTOp
-         dZNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=J9D21saxpngxtKhTBayNTCdk9dx7ug5S/cW9+bFnvoc=;
-        fh=uQu+092MaoO+PgUo/L5G87xiLtUbYUPNpZ+iPbyZAqY=;
-        b=heDVCAnWYzqyLOJWetJTqtTBFxZk3siDvsvdQAQuiFkRjF/bwedFsqGxLA8PnLtHQ3
-         PRA/dnlw+ijupwK4ZqtS3+3pLvGBZogoEDBcERLmUtwtGa/4KFP0ctwMahVwrh7PisxK
-         b/Q0rjEjpDrBgohUUWO9c40HqquO9q5N/Az1y3k7TxDN7WRcjWkzpYv/9vLnEA3vt757
-         n+BtC3Lpwy/gUsWKvRi1R2uduSngoNShlBQ0IyuLVaJW8xEn1Hmpv5pJQyvz/P1iS1HU
-         IEsoC+99/J3oQvEOiOJg72mnQnVpvYqKVaTbZ9ziwI7Hd324MY06j7PpAlI8BopnUyHt
-         /Zow==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797487204; x=1798092004; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J9D21saxpngxtKhTBayNTCdk9dx7ug5S/cW9+bFnvoc=;
-        b=n+jPJRJb5qw+IFVyyNJwGypjHAeGLIECx/fW1mDG+hw3KWA0EPO4YKb2GO8bzFCysJ
-         9ejFmQY5E8MIzX0Wh28nUB+lHozPY9hJPsilWjNOqZmI0HgZ7b4rKNMcEG5S294jus71
-         /rVBMRkHXf2/tvkZH8iytS3pf+gIxrLfshBLcWkXxcRIBbqns88Snhi6/7mHYwDAR3Cl
-         EotqGkkAZq8MAtU7DGnYD/MXr6kotPDjdmMelYAGXXEVYS57NyCsZu3Apj/3zx/KxgCu
-         XX/s8VxXTm1MTPayM4SWh/FeZa7kJGzZ5P+yC0FkGtlFh8erV5LNQRY+jenq3ZOzuxeL
-         wTFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797487204; x=1798092004;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J9D21saxpngxtKhTBayNTCdk9dx7ug5S/cW9+bFnvoc=;
-        b=zTdKpuGbcijiT1E5x0qqt1Vw57Kfx0yvRBwbb07px7H9j0KDsVPBDu2sCminpJQzqO
-         tfAHixDrM2JKwvo9mUzeV5fsMnGmwDAB2g9isa6Vf7abQbUzUHwOy1iQgoJeXiqR/2Qk
-         7jzp2YxMN28DyR5dTFhJqamEA0SqRDJ4oLyoLd4zbO1QRE2QzWwCo9K5Btr2hWVRPgEU
-         T0ydaIlqtbeLTRk8bY4QryV4oH/GMLOCEMquC4qrm0uxkypyoArtNnxPN1c+V1OV7Uco
-         JY2nq6CjOiJOBgPYqYTFxjHEFi6/30Q3aU5FQMsvlCmv+y1RCcpzs9g5h16VFVptfuUj
-         UTYQ==
-X-Gm-Message-State: AB4q+uG6dvQhfUzzbwj54IcPll/mo3/+QRGAawfTb0N+m8Mh8ktB6omZ
-	5Rn4NB7tmsqWUh3vHLlGDzN/n7KBibVAcofR4KV3e70L2+zHqRsUlAL79AYy4R2bbV3SB7xws9w
-	iTqbSI36HZlEegLvHnD44bycghRHjn2SNdfokE9st
-X-Gm-Gg: AZFdTZet7efzH9eOfJEiOIEo/T9VmHmYFQD0y1Uc2JFob+OHogyesUmhjLoW84d1khz
-	oWdP6brSDsyT6H896snRPaods+I+mSRLWjFzh/bGmWDg0M7U9PPejFiprVInz5fbW5+cd16Owzc
-	V7LUxuFcebkS4t9vGO8IwdV/CESlE//BvuX6K0TbA40sEL2p3xrb+NDw4cAFuY7x4K0ayb65p41
-	r8qmcS7MFguk8lPzqR3OTUU4ANNDkOabC8U4qUHLA0Um9EZiW/s+H+tbzKzdsjc+rOzj2juoJuu
-	sYSjVoDrxwo9VtH98PbQXVtM6QFhgCgWe+q/797NKmfm3eYUASLKUdLjwAwIzwczaMf15CB/E7x
-	C8qMRhRyxs3CJZpndgSfSI3fejHoH8bDik8hmhb/16cvMSG+/vVRsgGCylA==
-X-Received: by 2002:a05:622a:410a:b0:560:2907:1a61 with SMTP id
- d75a77b69052e-5604af6eecdmr7323851cf.31.1797487203609; Wed, 16 Dec 2026
- 22:00:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L009RZh5
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH40Bt31569168;
+	Thu, 17 Dec 2026 06:03:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=iASINa
+	GW56DYg3yrhyn5qIhF50HubedLyJk8iOjPzdo=; b=L009RZh5vf1Mlce6hbC81m
+	a7XQJ4kzuX+cFnM/KfT1vohL8O0J2NvEiRzN3KVBq5ZFJ6d5fkgqtip4LLkhWhC6
+	wbggljgrYDAFR4jQAZ+On1FPC+pzrRewOz9LpEevhh8zApmY9fBdZXyWy4r9RQBO
+	0CH4r0jZbxfzsbIht8j0t1JF4JDCTqPO+0gp/cr3OdfGaI5y+DJw8JJ8yLb/G8Hp
+	jfADZWuJivYMl7KjcwnIl2C3ikgJyqRwRwoHm9t2CfITdsZ5GWHQBXyeLTHjxXIJ
+	Ax4rFY+A80YgCAUYp7Zvby9qGWOnbtuRKz2A/GWReKVi3akp1m/38K5fqrxXoaOA
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpwt4d-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 06:03:55 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3nRve772687;
+	Thu, 17 Dec 2026 06:03:54 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk4ptgjy9-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 06:03:54 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BH63oYE15139084
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 17 Dec 2026 06:03:50 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 42AA320043;
+	Thu, 17 Dec 2026 06:03:50 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DD9B520040;
+	Thu, 17 Dec 2026 06:03:43 +0000 (GMT)
+Received: from [9.124.209.3] (unknown [9.124.209.3])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 17 Dec 2026 06:03:43 +0000 (GMT)
+Message-ID: <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
+Date: Thu, 17 Dec 2026 11:33:42 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,90 +86,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217054630.1711222-1-irogers@google.com> <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
-In-Reply-To: <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
-From: Ian Rogers <irogers@google.com>
-Date: Wed, 16 Dec 2026 21:59:52 -0800
-X-Gm-Features: Aa3M54pbfH-qHn3TWg_3psMmlg-B3dGPjeE1zSB75wh8o4wIjuRaQELFJ8zBVEE
-Message-ID: <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
-To: Borislav Petkov <bp@alien8.de>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	jremus@linux.ibm.com, rostedt@goodmis.org, jpoimboe@kernel.org, 
-	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org, 
-	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, 
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org, 
-	hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, 
-	borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org, 
-	luis.augenstein@tngtech.com, maximilian.huber@tngtech.com, 
-	gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org, 
-	shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org, 
-	namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com, 
-	dylanbhatch@google.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: Matt Turner <mattst88@gmail.com>,
+        Christian Zigotzky <chzigotzky@xenosoft.de>,
+        Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
+        Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
+        erhard_f@mailbox.org, chris.packham@alliedtelesis.co.nz,
+        joakim.tjernlund@infinera.com
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
+        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
+        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
+        tglx@kernel.org, sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
+        kprateek.nayak@amd.com, srikar@linux.ibm.com,
+        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
+        jhladky@redhat.com, blum@kernel.org, venkat88@linux.ibm.com,
+        samir@linux.ibm.com
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: ozVmoeZ8f90yfVHNjSsW6z3jaqXg7-rI
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b237b4b cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=pGLkceISAAAA:8 a=IbhQaLjfJ6SHB6wSb8IA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyMyBTYWx0ZWRfXx/yCxs4cOvjy
+ ZqblofLwSa9+47aAUVGyowOw0PMI6b8OGzwcj8k1QzkL48kS7MU2wQm1hfRckV0vARRH6fTqUdB
+ frKdM8kY4OXkaLM2YOrMX78svNHW6yE=
+X-Proofpoint-ORIG-GUID: J3fTiyThNbOmZSqNoRftRJ78E6vH07Q3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyMyBTYWx0ZWRfX14rx6RcZ3Dbw
+ px29ez9SCjJS/hKEtfnD4NcgvvoOre68cDlLOiUehsTu1nKPhsY5NB2SljewAzhOHmyu9+QFH7O
+ vXO0nJ5VzSCuzj5IHmK40QbJupNgOzjUpNjvrezqnCW0Frpnb2lkvLKxzdpQ0uCOQsSSVriDI9V
+ X1KkxjkiHZ21P+HXCKSbrYhkrZIcCwt/L3dsCd4BnPb5W1z6JBe1N2vbMcFuz6HRGgKLeFNQCXn
+ euDWVeF1EDInEbsCDT+s9sjxeBIU/p3+94n0W9+UipfnbM8JdQoegeNzHvTXfC7q2GUtXPsErbx
+ SWdMn3PYt8I4vtiz06siy6ffOCDRC7dLh8dhuVJCEyTJ/euscLF5L3C3GhG1yBltTpTjvnko3DK
+ gqNKX6zbJBMfdjsxh2mctJf0D9UbnzaxM/OUzUdWPRzrFkUzGMnW7MHZ67iMqu12p1icdHa3EEe
+ UKqc/4gAlDYz114B2NA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170023
 
-On Wed, Dec 16, 2026 at 9:52=E2=80=AFPM Borislav Petkov <bp@alien8.de> wrot=
-e:
->
-> On Wed, Dec 16, 2026 at 09:46:15PM -0800, Ian Rogers wrote:
-> > Overview
-> > =3D=3D=3D=3D=3D=3D=3D=3D
->
-> C Dec 14 Ian Rogers [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI u=
-ser-space unwinding
-> C Dec 15 Ian Rogers [RFC PATCH v5 00/16] unwind_user: Minimal DWARF CFI u=
-ser-space unwinding
-> C Dec 16 Ian Rogers [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI u=
-ser-space unwinding
->
-> Stop spamming!
->
-> You're sending a new version every day!
+Hi Matt, Thanks for trying it. Appreciated!
 
-This follows up on today's SFrame meeting and was requested by those
-attending. I'm happy to drop you from future emails.
+On 12/15/26 1:00 AM, Matt Turner wrote:
+> On Mon, Dec 14, 2026 at 5:44 AM Shrikanth Hegde <sshegde@linux.ibm.com> wrote:
+>> Please test this series on other PowerPC platforms, particularly those
+>> with different device-tree cache descriptions.
+> 
+> Tested on an iMac G4 (PowerMac6,1, 7448, ppc32, CONFIG_SMP=n) on top
+> of v7.4-rc6.
+> 
+> Open Firmware on this machine describes only the L1 caches, as
+> d-cache-* and i-cache-* properties on the cpu node. There is no
+> l2-cache node, so the unified and split L2 paths (patches 2 and 4) are
+> not exercised here.
 
-> From: Documentation/process/submitting-patches.rst
+So far, we haven't seen split L2 caches, Which sashiko was quite
+confident of.
 
-You are quoting guidance on resubmitting the same series or pinging
-reviewers about the same series. This isn't the same series as made
-clear in the cover letter. Indeed, your quote above shows a differing
-number of patches. Anyway, don't let the content of a series of
-changes get in the way of wanting to shout at somebody on LKML. You
-may want to watch the youtube talks from LPC on AI code review where
-the expectation of slower feedback was called out as being
-unreasonable.
+Let me cc few mores folks in MAINTAINERS file and ones i see may have
+a different platform. Apologies in case i have missed anyone.
 
-Thanks,
-Ian
+Feel free to shout at me if it breaks your system.
 
-> Don't get discouraged - or impatient
-> ------------------------------------
->
-> After you have submitted your change, be patient and wait.  Reviewers are
-> busy people and may not get to your patch right away.
->
-> Once upon a time, patches used to disappear into the void without comment=
-,
-> but the development process works more smoothly than that now.  You shoul=
-d
-> receive comments within a week or so; if that does not happen, make sure
-> that you have sent your patches to the right place.  Wait for a minimum o=
-f
->                                                      ^^^^^^^^^^^^^^^^^^^^=
-^
->
-> one week before resubmitting or pinging reviewers - possibly longer durin=
-g
-> ^^^^^^^^
->
-> busy times like merge windows.
->
-> --
-> Regards/Gruss,
->     Boris.
->
-> https://people.kernel.org/tglx/notes-about-netiquette
+If i don't hear from anyone about split L2/L3 cache, i  plan to drop
+PATCH 4 "cacheinfo: Support higher level split caches"
+
+> 
+> /sys/devices/system/cpu/cpu0/cache/index{0,1} report the same values as
+> before (Data and Instruction, 16K, 4-way, 128 sets, 32-byte lines), and
+> lscpu -C output is unchanged. No cacheinfo errors or warnings in dmesg.
+> The only new file is uevent.
+> 
+> There is no id file, though. cache_of_set_id() never finds a match for
+> a leaf whose fw_token is the cpu node itself, because
+> match_cache_node() starts walking from the next level. So "additionally
+> exposes id" in the cover letter is true for L2 and up, and for L1 on
+> big-core systems through cacheinfo_get_arch_id(), but not for L1 in
+> general.
+> 
+> Tested-by: Matt Turner <mattst88@gmail.com>
+
+Thanks again!
