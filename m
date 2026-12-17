@@ -1,107 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528958;
-	b=wq/4FkscoyHdL31H4L3rvgbwZQh4PdpA4l1dt3nLvr9iJKZXP5iGU/mgrqUmvmSeRdNa
-	 NM/lEayWmuSp5xwqNO0g0EXkwNojTMHaHxdJoRmcNVKwkdFYbrM/GsSIpCfhsGrdLvddH
-	 0QTGZwGs45LNCD4cRXLsyjeR3vBFJiyWlq8Gfx5zfxmccil1QmdRgXXQmP80/+xIGBqss
-	 rqsF8bKSo4bvUs3tnHjGUFIhUadZYvOYvx8X4n3b8Adk0h0bCFB9pwfHEbBH26j0p7ETf
-	 bQ1thf6MwVoR5aTC6mYgnG4NZsGPDNLH+T0KTxUWu3oyBYWDniV0dsadpR0xy0LTH0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528958;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797528989;
+	b=mUcCT5dkcb383GObtBtJv4gAmQsDN9yxgA2tIezeHXhRpjLY66KMnEvZBIm6UK5H8BXL
+	 WlEOh+OUhyQuA9zoYVYcTKxN8/lIa5+JLVLz1rZBoFBITViAiiMjG0RmEb4dWevo1Rwoh
+	 bGrZ4eeehWnQ7VK+UxCE/l88lINlrqjUdHKj0ht+JB+fPo7XNnm9LT9tdPqJnvKgiSTpW
+	 U0cTMzEj5bamemfxKa0byUwpFcsjhPiXx9LhfOFYrJT2TMA3V3+U3626S2TvmMQQ+D/MN
+	 y96Kb5WtYQQuWqxMctBUHUwKMbcpvxzF4ae20TifRp7n53QDYt5kmnwX3kBJH1wivlA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528989;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kqVqYxAhmu6ktLsBBrIHowqgSmIuwPXT9RUh6vwtyts=;
-	b=D+Bwnm48w7nF32QeHMAklolojoRUzBsid4dqcU5fqq9lck9ydigRSiIyiabFPGtRXxoL
-	 TMlvcqUS+bQ8oKAztSIadhhym4re8hPo5LSuxOISviD1WdsdK5nlaQDgi8So+car7yXeg
-	 n9rLIWwenJiYqsKEcc8eu0ktamm4U2B9FSAf0ALfA9fYOdFekzHuXmF0GJY0gJNKDApQc
-	 zXwSLPiV7Bs6ivMP9P2Lmbj+K5LHQpwIboqDfY2II3uMho9d+W0mJCh7mAibsduqNj+9K
-	 QoDl8PG0IykkwxW/LjEF+Hn8GW7pKiK/rTPuQm+LCzCTv2k8owZGcBiMXB0EWgg7QWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
+	b=wVBpXoCRbfrlG2cOBbcdY9pM89lcxi12AQGHCRuJmzyN3bmxbdjc9NX3t4FMYHUMD6Cm
+	 jEdBjUAnIKUQEE4psfGod0KfTso9sahBbdBdPK6iXWAUvvZ3nIuH9wyYQLFgg9Knp5wZe
+	 zJIe9JPKT1Qxtg+zgJCz90etcP5mlysqe7novdjVd1WWpNEq+JWsiga99Iy6dPcYOipbW
+	 jN6sXD9LJo+QhsRMMC8qtJw6F8cBXWr8QNByC0mmUMncIORMAyIxIzcVGWFtwXk+mVVBu
+	 OycZ9Uv2n2+Jv8pLSdlzuitUyH9MYT9UOrlgRpyEXNcPsmCiwJUXq62Otxulot3kE3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqzQF1bC;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EG18vGVN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C288606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:35:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C288606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376BE606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:36:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 376BE606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqzQF1bC
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e07f81c279so806712b3a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:35:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EG18vGVN
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-71dfdc6c0a2so667935eaf.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:36:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797528988; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Y2WiXtRpuMaaYbKGrRf44FCrDfwu/8t1SzGRjON4p9Bh9WeevzI9q+AzHGkH1XxvuK
+         wE28e/Teyc4/DowOm87b0SiwGLZnbe0Mfi4SBjcgPvyDRibKeXCFEGbk5TIwDzcPyF/V
+         8+svGWbRfQ7JDJHKfkFabJk0sdVGrFoONjM/H3JkJjkHN3/GrX/OTAWMVW/ztXU6m7HP
+         6zVNkF7Jhyd8b04+R07yGOg83jjV0ZaKdPOI87wgCwJmJxBQEcpbBadSyR6Zp4ydFdc6
+         4iSHiqpoMjP/VVuZP0ew1eQuBjiWrI8evVgxJsPyGY6LQhhNY3Zn74OyXfVsulC3uvqI
+         z29w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
+        fh=yaCkhGxX4r7ghlhBPZsTyM4495uCHgWpZJBFxOP5P8U=;
+        b=bJyBux/5WhZu12Jamnvg5q0JDntyaIxvMRR41RTMOobVs1Sm1Vz9fov0pQA13lST0I
+         6+imUbtqBq9H6RaOShJaavaFpUHZx7uJODFBuIbBOpn+mFgj2thvz0PbwMMqF5gzmXCs
+         f1z960nH8b8dVmgKsvzWcvu8lEN0FsoPopQN7cr5dxQzZto9czzbdvbV4+QlwBmtoNd4
+         blefKDymUpT28cVhWP8Pfj8eIb0HFvZbYBQgy3KSlZsULE/u1FntUPTV/dwaydtbSAdg
+         /Fv5b4UM0okpRYPu6aCoaXjrefVWo3gTVesZ+y/m7hfxDUdfgwVVtsqxzZ3z0ego9kFN
+         Yzqw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797528957; x=1798133757; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kqVqYxAhmu6ktLsBBrIHowqgSmIuwPXT9RUh6vwtyts=;
-        b=WqzQF1bCqvzLxsys54ZPA1fKxZvpnJB4QjmMAMdek0V5UdWqS/chj1IeVSt/MaZKY5
-         Do+y9YT9OfKzh/IhN7wo8quJNK0QX9Vt1v7GhysXZQdZinfRupKeft5+KMZYuZO3PzRU
-         55ro1sx9E3qJmrUikm6AN9SabfUys7BmasVj370+QA01wvPCyYAVjFDoo0/DEE7iX83Q
-         +BmVMlolICHhSJ1tb7jKOJf1Xaw0EqUtJjkx45sgrO0jDAjdaFWczuwFn65zI6A8eobX
-         Buu6KffN+flVtNBRDQLM/68lDJormVi0RhPUuP0l5vG3IxyK4SQ7U2WlO+0tS4hpNRHW
-         tzXA==
+        d=gmail.com; s=20260707; t=1797528988; x=1798133788; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
+        b=EG18vGVNTUSf3Bt4GCG9QCs/cC95YeFiFPcKLS+p+Wqg5T8BgeZLEqNa1c/a1kDk4g
+         bBIBkRz2F+O1RGd6PKO6w+rXkmFIDbWxLZH8X1pyWv9oqHGZgbu4+qehF9Sh0rWPI9Mh
+         caK63eWdkiVhyJJCw7eyCWOPyRKxPZvq0bj+9yhCEJcC7rVz28Dkk/Q95vdR+1VT5BUH
+         vfQQuj34fjSdD6XB2o7uotKeKUS1wu+ipguj1zh0dc/fxcOVXXz0+4Y3mxFUu8RKddOS
+         yBefX5EJ7f7z+rhvFInn+6TsyeqWYcqjP49Fnhz4kVPZYGHEdZ5KZWQqc7Y76x3SYspQ
+         /QXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528957; x=1798133757;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kqVqYxAhmu6ktLsBBrIHowqgSmIuwPXT9RUh6vwtyts=;
-        b=PRExDBo2gyziiot/aR5h46AZPBX/oPyldxlwA7/xTIMmMh8VunlLb6e166YRmWTgI0
-         Ys1BnK2Q8XphjexPgXWn3ISnP8ckWyfXS1BWfAfR2RnWf/FcsZ9MgSAi4pYibsJHS6bp
-         sophZ15VqwBoTa5VUEEEK8wmF5oqIocUzi5OEUFSDbg3qlS5U5JwSdQUaIvdnmbL/ou0
-         13/9koirNFuW/xNmwBEfG45AqO2usyvvpYHM8WJ49TJZ8YSGvjoS8zE8BO/RFClpw6cU
-         NT9X3EZ0W6bYN75by/kj5dep7dFemTJp9dorIdsFTG6xqJezyF/4/+lU2oLnl6oJsV4w
-         uUqQ==
-X-Forwarded-Encrypted: i=1; AL+hErHPkq814KJlcIU8Ka/Hq2sXZ5Jls+5E6hrowH9rws8oVRT9Farrbb45CVUH7rsygYJzqdNca6r3a9qmbjA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGv68tFlhef/mDUXyyCfwuPx1T6Plw7MPVWxPxaMVW5KUEaoM69
-	cDnzJfx7f91Mv+VnJkSrhqPlXy2TIYDvQXrjdQJvZkpwT5v6+DlgfFqH3bC5nT2T3cXQeA==
-X-Gm-Gg: AZFdTZfEOE6xnXfd7VGdsMyNbbpvIaWbHOwt+0qRPGAtd77qRxe952JOjDcmfiFfn6s
-	MZk1jF/R9Pz7BfS3t9LfzzTMP7hbUss8Q5AWwr6lpF/5ByNxIphpmPP00uanch/AgycqGEac/5r
-	QgB1H1+di+ghY2xDCYKGh5LeW5h/c7SkA8XCbo8wrwTfyjnm8aJl66c7OT1cT+OOrVc4s9cxXE8
-	O51hgb3P2jKHvAkRlhLRc0dxi34RkcwSjp2Pzga+rtjVL2PeAUNtwpEITmjFxTLOsPpPbzJR0MY
-	bswFr6MKfLpAdGYtWtLjYRaXIUkNRNVKi8oysWdjqo1sPxBpzpayebyD9qnE6aOelDp1Lm/RhWE
-	WCNsDlvpBHm3aoliajNXbC3EhogVRrHDDzvIwB7OWeWuPyH3qfB7sCJfNofoKHHdBljj5O8AKbM
-	r9StEt/oqQxqo6VjJiHOx2gowsZGoagO9UUozy/vT46CMYQTih7n8NpZxroX5uLAnr+9SmLt6NG
-	mEy22pZeMs36YK5yqaqu31lNSzZ5zhlmspMglXX6BlLa82SXSponfwz1qS6uhMSlVL8Q1zw0Bpo
-	GKnHllAU/NBigY6rUBSOThLJP2mQGAlg4IDFBh9Xls3EesrP4a9A5h67ni5GoF8osaWPfHbOJpF
-	RPtu9Yg6C
-X-Received: by 2002:a17:90a:1189:b0:3b9:86c9:3997 with SMTP id 98e67ed59e1d1-3b986c939f0mr344844a91.19.1797528957340;
-        Thu, 17 Dec 2026 09:35:57 -0800 (PST)
-Received: from [127.0.0.1] ([81.88.147.213])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531d3d9sm17071573a91.17.2026.12.17.09.35.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:35:56 -0800 (PST)
-From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-To: "Beat M. Liechti" <beat@softbase.tech>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Federico Amedeo Izzo <federico@izzo.pro>,
-	Zhongyuan Zhang <zhongyuan026@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] drm/msm: fix CTL/LM swap on color management changes
-Date: Thu, 17 Dec 2026 22:35:36 +0500
-Message-ID: <20261217173536.26528-1-vladislav.poplavskiy2004@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261211065643.14520-1-beat@softbase.tech>
-References: <20261211065643.14520-1-beat@softbase.tech>
+        d=1e100.net; s=20260707; t=1797528988; x=1798133788;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
+        b=0Wu9BH3CWkH0r50/cqiS9qgMawLuJGlncI+W9CnZK7aux14rpkqz/N9j3iXrrM0Zls
+         mAV+8v5FiODAPjJSn2thf8jD3vG4NkPziZHVipuJ3t+7OHJjkl+QbpFTJo1f+DgDRfPy
+         hLCoVaqmU0CB/qUSfgYU8/Qu3l1pj7cTyz+pSrJjjRSB+ATMdd7sDLUEiYGJ2aimHXLN
+         ikF4PYR9//GaloL/ry3ij4UTW2Q0mf9TVHH6gHZW08eoJU8ExsCikDF3SLkz38eEI4E4
+         +6F4kTB83/XFYfxbh4XPzUBVq59l2JQbutsmxz78cdUbpQQ53ZW32Vyl09BFlVgW4Ss+
+         Phrw==
+X-Forwarded-Encrypted: i=1; AL+hErH0PTclPpr+pRwu2kurBeD323Sj5FMNE8VLl4vuSlpsK1YzucvLzywyG1WrY68wWcobBH5XTrSYL/FbsJI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFW2nvKouyUHgI3ilw2RQJh5TXZ+s75+M7+remSQMTeWAMc32Ny
+	21mf0SAWL71jVYLtjoLn+gRbHUznxRc0g8wFgTp8GU907kbOy2MvlYFJN2lSmEp3/79BdEx4se6
+	J8Yuw2rK4TYwK0r/MoZLGmhi1X64dtPs=
+X-Gm-Gg: AZFdTZec3mCKUBgT/oAbccmjgW3XBs7w3BHXOz8qFB6aWDE4fNaDUQOI+5VO4MZiD+4
+	VPz2XDVrPF7zl88u7eKJ/uA9g35FCgiLuD5SBRTXjguRX45ZweNFH7hDcDMhOYoDU6FnZ88G2N9
+	OniCgCvDVOv9MfItPnglYcqW1kyBCKRDeS1jKEV6dZL4hfdKDdywfTnC52YnM87h1nVkNMU/cNt
+	hZdHj5utsrZ2jduZrzxAYRRrpGyQgoHMLeb/0NVXfB/EhkXGfyOcrI2Sm4Ylo6YRSt9ZIr+XsHn
+	h9NV2sJmOrSFnc/gCpgQ+fvkRcXTROR8Sy0lJdAdmRtf0nuRITWgD1wbQoEnbJqtha/0GKH0uHy
+	8kLOnRIJL/RLSEg1FNTur0hN2q5zE/M5+SQbQkVumuYxnfSJQXved8zeM236Dty9c/BOQxEnIoL
+	wS3rGrBbXbQvh9GZE7y52Z0G++Fy2qX80lc0S3y/sTMZK0c9U/YuOIX6IqPSETC1oKFSHy4D+Nb
+	DWVeNnyKWPuF/5dGn0vJLuteb/W8Yge6jTd/MOf8KXmWx6239M9cLIwuJqljuNNaQuxKjc95QpL
+	CQ==
+X-Received: by 2002:a05:6820:2913:b0:71a:ee76:d7cf with SMTP id
+ 006d021491bc7-725d55312cemr1703844eaf.20.1797528988054; Thu, 17 Dec 2026
+ 09:36:28 -0800 (PST)
+Received: from 1069041636629 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 09:36:27 -0800
+From: matti.paksula@gmail.com
+In-Reply-To: <ax_IN3a8rwffYnWP@black.igk.intel.com>
+References: <20261206100349.15-1-matti.paksula@gmail.com> <ax_IN3a8rwffYnWP@black.igk.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,32 +111,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 09:36:27 -0800
+X-Gm-Features: Aa3M54o4H1nK78jJKyDOEhDAMxJIQvhXww8mKw6fqVw2IftSfFUPO-QTXUf8g7E
+Message-ID: <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com>
+Subject: [PATCH v2] usb: typec: ucsi: Limit ucsi_run_command() return value to
+ buffer size
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-I hit this on a Xiaomi Pad 6 (SM8250) running Linux 7.3.8. The tablet
-has a dual-DSI panel, and a 4K TV at 30 Hz is connected over DP through
-a USB-C hub. GNOME is set to use only the external display.
+From: Matti Paksula <matti.paksula@gmail.com>
 
-After login, GNOME turned the panel off. About a second later the MDSS
-started taking SMMU context faults at an IOVA inside the greeter's DP
-framebuffer, in its UBWC metadata. The register dump showed the old DP
-pipe still pointing at that buffer. In the same dump the DP CRTC state
-already had ctl_0 and LM0/1, while the encoder's last flush had gone
-through ctl_1 with an empty mask. The faults did not stop, both screens
-stayed black and the compositor hung.
+On a ThinkPad X1 Carbon Gen 14, the PPM reports 24 bytes in response to
+UCSI_GET_PDOS even though ucsi_get_pdos() asks for four PDOs into a
+16-byte buffer. Because ->read_message_in() only reads size bytes,
+ucsi_run_command() ends up returning a length larger than the data
+actually read into the caller's buffer.
 
-Without the series this happened on both cold boots with the TV
-attached that I tried. Warm reboots were clean. My kernel also carried
-a local patch that kept the CRTC resources on colour-only updates when
-the DSPP need did not change, and the faults happened with it in place.
+ucsi_get_pdos() then counts six PDOs from the first request. If the
+second request returns two more, con->num_pdos becomes 8 on the 7-entry
+con->src_pdos array and the power supply driver reads past the end:
 
-With both patches applied, and that local patch dropped, the same
-sequence was clean 4 times out of 4: cold boot with the TV attached,
-login, the picture moves to the TV, no SMMU faults. Replugging the hub
-in a running session, which turns the panel off the same way, was also
-clean.
+  UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:122:23
+  index 7 is out of range for type 'u32 [7]'
 
-I did not test colour changes on their own, such as toggling Night
-Light.
+ucsi_register_altmodes() trusts the return value the same way over its
+2-entry alt array.
 
-Tested-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com> # SM8250 (Xiaomi Pad 6), DSI + DP
+Limit the length returned by ucsi_run_command() to size when a buffer
+was passed, and log a debug message when the CCI length is larger. Use
+dev_dbg() rather than a warning because a longer reply is not always a
+firmware bug: UCSI_GET_ERROR_STATUS returns 16 bytes while
+ucsi_read_error() intentionally reads only the first 2.
+
+Fixes: 1f4642b72be7 ("usb: typec: ucsi: Retrieve all the PDOs instead
+of just the first 4")
+Cc: stable@vger.kernel.org
+Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
+---
+Changes in v2:
+Use dev_dbg() in ucsi_run_command() when a reply is larger than the
+buffer (since UCSI_GET_ERROR_STATUS legitimately returns 16 bytes into a
+2-byte buffer), drop the unrelated psy.c check, name ucsi_run_command()
+in the subject, and rewrite the commit message more plainly without the
+incorrect EPR > 7 claim.
+
+ drivers/usb/typec/ucsi/ucsi.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 9e453d216..430348caf 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -130,6 +130,7 @@ static int ucsi_run_command(struct ucsi *ucsi, u64
+command, u32 *cci,
+ 			    void *data, size_t size, void *msg_out,
+ 			    size_t msg_out_size, bool conn_ack)
+ {
++	size_t len;
+ 	int ret, err;
+
+ 	*cci = 0;
+@@ -163,7 +164,18 @@ static int ucsi_run_command(struct ucsi *ucsi,
+u64 command, u32 *cci,
+ 	if (ret)
+ 		return ret;
+
+-	return err ?: UCSI_CCI_LENGTH(*cci);
++	if (err)
++		return err;
++
++	len = UCSI_CCI_LENGTH(*cci);
++	if (data && len > size) {
++		dev_dbg(ucsi->dev,
++			"Command 0x%02x returned %zu bytes, using %zu\n",
++			(unsigned int)UCSI_COMMAND(command), len, size);
++		return size;
++	}
++
++	return len;
+ }
+
+ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+-- 
+2.56.1
