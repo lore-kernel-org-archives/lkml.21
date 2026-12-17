@@ -1,59 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545720;
-	b=b2sfif24ar31q1sbQyfoivW8lVwwNFIf1l1OipSII7Y3vAZJG857JKcokThrUCZhtFhc
-	 1zeODep32dGluRmCfpq/xeCXTMqPIOYVmvw5RWJY9TwsakVOADtaSXJlzVMLqXHnBp9ez
-	 fueSPNDBhwyii3Jo/TjZkCK12QrJyNIydTk9WJzruIgiZaEg+LFcPAFb0fz8E7yUNgyHQ
-	 yrz5GUblPycGep/Mxw+Kbfg5UXyObUcjZ+AUIuoTD69+lnKobybUaUVx0hqVq+IhP3P5p
-	 YLJLrI59/B3DqNfVqRzWjPi2eU0CKfZ9fBwqSlOVsYjyC0tfPr+o7glxhLxYx/Ks3iQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545720;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=t5XxYMlT/hqZYBN1ABz2kcH6qEYVXQV3be1f0y5gHmk=;
-	b=AfP6VhyujXhDnKbfBKh8zfgCUHF/eYadDfYhCiTVk9c/f2Qi1H94fVm1bzCZub+1uClW
-	 JARK2Ph3vmaGae6EVYPtY/L2w73SPFxAwa3hWoEYYvyLkZc24EoasGsMYdlj+vxdolqSn
-	 c3kCA9Y1WHvCfpHyYivPadTDTIoP9Xyla0knIQtDA5t0AgyMLPYD98QI8mZdBMbm7I/Ps
-	 64pzuE3oBm5N/v5rbtRQCI/Jl89gtIdyEwU4jUO2bN82mf+iCE8JH1EHfqdhM3rJ0WFfF
-	 VSJ4XyEkmJBXT4qdVRHVgzzyjlcmfp+g6wYhbWobo54F7jIvuhyUbTC3lfkwca+UhHw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRSDaNDY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797545737;
+	b=wyWmm1iBKxVw5JlNNZRnmz0oZr4ILpNOQNX6MV5hENfyVELWASBEcNb6/l4/8eHuN+jY
+	 10EBwUCB5UPCBAd1FrbCph5g7zh7aTAF2OzIMf0meFH+IYivpZWWsq0z1yeXmAkIjdL/Y
+	 BN1WIoWMNY+pRBl9hgotdyUQW5HCB9tipqv45+BVrk0W1S5DAdBK+dNASSMrMaSW85wkB
+	 BqYBpHVNZ9TGyJSwqVybxsehc45rWxVC96ebvGP/y9q0ghdVEawWTKkwZiOZKnB64zj4g
+	 8U8xqLNLblCrgzYfY+9YdnbS7nCZqeNQ/Zm5Xr75XEDV4abDRzdC5LsMfDwCzzn0D3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545737;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Mailer:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=8jyYwdmW/pdyrqxEYHJ5AUki9z9JF+ng0u8tEBjfHDg=;
+	b=zMn5Kd/RzJd9KVEbY0de59Kk0EZ8ZvEjILx3M3Pyq/GtlS8XTvNK/p6ngTfkvpSMby4c
+	 JYVk3rtr28pqYhclFP0RJNXI/towgscrv1PXwGqiAnBM35GC4Hk1vxBPEZRn5n4TFqzc0
+	 Xsqq/3h/X0BqN3+vgk8oZuvbY0NtuwFqF4Qi1AHT/FKCsMgb4Y/nz1cBjcuXyQSsAiOWq
+	 /m/EgPxxUS/H4kZG7GqJxCy8K96LQnsUvAavYGGu8f0EI4Xer8QwxexrjeOlBuKpLjPXY
+	 r9ShslcWtEVZ5ytEUdUQV5fTrqxy/meSxvmL0ULO8T+ZlepCNHl55Vv1dquUsT62iuQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pqq4CS2Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FE9606A323;
-	Thu, 17 Dec 2026 22:15:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3FA606A331
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:15:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE3FA606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRSDaNDY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 315361F000D9;
-	Thu, 17 Dec 2026 22:15:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797545719;
-	bh=t5XxYMlT/hqZYBN1ABz2kcH6qEYVXQV3be1f0y5gHmk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BRSDaNDYFR6gVh1yAjL5OqFu/VPa9alxqXMkcXtUyllnYVHOfSykTn/9GecGVQKvP
-	 ekJyQ6izY3T4vZz3MWvBIaC7fv0arL9hBHx26H570Hkmun2LokPmJEFgyEaI/rEWYi
-	 PDt/n9Hzro4foG9pDVCty2o2BkKbfkyGTpqigbEVITn/OVEzdOmFTZiEI51XkN0/aB
-	 JCak7D4Kyte+giHXLZRdd03JpwbvRXBjPRkMJWRTqij7LYKPlnepmLuysYWApomrso
-	 d4SeA5OhhPbX9moFN0SKRzAlrpgKC8bUEWpUGsOfGzHxnLSYu+8GZ49rh92X1D86/A
-	 JG7TufqmoNJhg==
-Subject: Re: [PATCH net] net: avoid 32-bit overflow in cstamp_delta() and
- inet_fill_ifmcaddr()
-From: netdev-bot+sashiko@kernel.org
-To: 1045704958@qq.com
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, willemb@google.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 22:15:18 +0000
-Message-ID: <179754571871.3147.420313491501585220@kernel.org>
-In-Reply-To: <tencent_2272E0C5D01C5AEC4E9DDC0575392AD48509@qq.com>
-References: <tencent_2272E0C5D01C5AEC4E9DDC0575392AD48509@qq.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pqq4CS2Y
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b931543721so799185a91.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:15:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797545736; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XWZ31hzHuyqVmoPWcvKyzfrDCNywAUDNY2T2g0EY8iawjqfeDBGupxGrIhBD8RttAw
+         PFqxamAWcFKNtWNcDSAR0KYq4efeVtzZkneEHXENRFn2V6t+GiwgXMZl+eTWQ37JD8rW
+         +16wg8HSRbj/od6ZGNTtR94edZI5lV3jD6Ham0uMnepAdPAyBxCv+D530Ic004zMroXL
+         XuAPJaKtrXRYXJQ+IhTr0G/6/uxBrOQqnGTD/PDnClDDDCLxK00GGaGkKXKKuN7ELG32
+         m7Y1beWAG2Roa7YsNp6OdlUasPkWRDAUIiuoC5teWXqyYpN46rDNNffSMOWNz+ZSgD7/
+         BciQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=8jyYwdmW/pdyrqxEYHJ5AUki9z9JF+ng0u8tEBjfHDg=;
+        fh=bq8VlJLSSv8cy8VZlAWAuCWdR5lxqhgLqFYqpUcEs1E=;
+        b=VQlD+oUuZ0mTKQN3pflvg+3bCxcedJ29HpxgmwrhyNpgFf3m9dLMmLkCNjZ3BwzESS
+         qiw7YRkhp4wKIPUP3iMEo0pTWS+1YC1gfnjDfeOBkkVSsa9BC9aI8ai824xIJ/Fm6Vr8
+         30oKqY/TCxTyI9ySSpZdXuKpF0B8fjYE//ERfqLTDK8HQPa0Q3YPIM0/ZXtLUfqhWpK2
+         fL9r71YoiVGhSi6KH7SHzjwfDDVep2XNf4q5jZmttYra9qgT1vJLj+bl5+QoU/IFu8KT
+         7mROk97aLoQghYD37vonaV7kgWhCx15vPlZMner6KMJklJvzDrjuvLVzhZC2CaQ3dICH
+         20dw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797545736; x=1798150536; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8jyYwdmW/pdyrqxEYHJ5AUki9z9JF+ng0u8tEBjfHDg=;
+        b=Pqq4CS2YyHc2voiqHnIqa8NidtuhdwgIaFUIBTRxL1BPWL1dH1ZddCCCfxLaxqzZUQ
+         5Zpx0Zq93i6BhVrUDnXpDUQrTl9h+VxxOZijUA6CHwhh1XhB6TSenK90TwjwiX+5wAP6
+         qxDOvN+sscTXFkqo5A3VhlK/WLjnCP0QCyFN3xTuqVl0u8FH6vbzH7luRe2t5TumNoKI
+         wX5mWVPQpf+9Hl/9Br1Bo1L2STGYcZzos+6Qk8Fr+tIjffYbbwnb1id25oKBMewPbQoX
+         aaH5AAQWOGWAkQIk3B7YOHFklo1dMbUq4D6//ThsZ2CzC6wpc2r/AMf/Q+Htyg90/XzB
+         ll9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797545736; x=1798150536;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8jyYwdmW/pdyrqxEYHJ5AUki9z9JF+ng0u8tEBjfHDg=;
+        b=pooHGAuPZbfP1gmiWytFCwavY1q/PB1PzclwfbNK2M6DXyJNMyyp/zPfFw7BHxj3yh
+         Np5uJWxCMjzui585FPqx0xDNf0CpqauhyRve0iYB7buw8iECYHOG4lDYB81Yfv0ENC3J
+         uv8SBxI6t9VlaAQW+iPUzrOwL6WY+xfxbPma53TJs6WclUUZvbF7Py6ioE0ZyA1f1zzB
+         mmDPH5ulyP5TNBTW0xd7bKdut7pXMJ4LtPKoRvB75VEyA8g0xp9pbzqyj2te4WqflXui
+         n0RnxU8bo8IvKuChrVy3NFIuMFo0KH2dgCyl3Y5rWBSAvY2NQSTJ4j1TF874+oTUa5E1
+         WvhQ==
+X-Forwarded-Encrypted: i=1; AL+hErGWG7EyvQ/QbG3lOzmzJnBjlQLxl3e931vaT1fVT4bfkvB4jrJbdulPnoT6Lcae5yKGhsH1xvl1t3gPOCg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHS+BwotuCE3a4uNwKaMU2241ppl/Kj6yFJiEoo7H6PwjihdGu5
+	rqcUfsY9seWgtOWJFzVJnjbXHsuvaYkt1zlL6V9Wx9FcO5pk8t51b8S7ajlLcmjCcv+6tF1KOjA
+	AQHAp92m0tPRvZqxr9cKBjUcCa4eLCkQ=
+X-Gm-Gg: AZFdTZfwPzNQlNO1+tmTXYhFQ4BhRv2owHO8CKdDE/4kUMAu5X2ULFlSyD9v+9uT6rY
+	aFB1Mvs91hU+wUXXedmxazqsAlSfeDpIUzNl8I9LAS4ZWM4n4b/LCwzDrWggG9zhrwKHJSXUhD6
+	M82oEqQq/GtaAyabr1iHmNpdN+j+GpkpmbhwIgTSPGYR+b/FfFjCtxIutWGjZpxrBQUDFQ+oXqY
+	Xgic16SFULvqU4eMl+gRHo1+yDKOU8ONHnkgO2Jp7kYXDxiDa/qPdnQ5XuNFUIzNhSeMW+I77Al
+	/FFkg8ypR+6LZwD5IuJnk44HdV9AclgvRRVeQZr9QY/MGetcmFlRUuJPdHckYQuHxZIO3CSs7Y3
+	/DNnkryLjNJVtpxRLmEcwq61BpWvuxjRY7VsQ7CKlcDeFPID9LkbR/1F45i6l/MS/1sm9BSlSuD
+	yTKwTp
+X-Received: by 2002:a17:90b:2f0b:b0:3b5:776f:b4e8 with SMTP id
+ 98e67ed59e1d1-3b98f6decd2mr71315a91.65.1797545736284; Thu, 17 Dec 2026
+ 14:15:36 -0800 (PST)
+Received: from 697753085301 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 14:15:35 -0800
+From: Jialin Yang <zeshimengxin71453@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com>
+References: <CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,92 +110,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 14:15:35 -0800
+X-Gm-Features: Aa3M54qOCMbuAQfjCO2-MAYnsdCukMwjPE2KBxrVVaRbFYQZfN9K9YloChz2dwE
+Message-ID: <CAJ5MVFKLGvT-001BqJPoSZM7cScd2mNL0PTMvj3LJCubhV8Onw@mail.gmail.com>
+Subject: [PATCH 2/2] misc: fastrpc: release unused remote heap on reboot
+To: Srinivas Kandagatla <srini@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Jianping Li <jianping.li@oss.qualcomm.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+fastrpc_init_reserved_mem() assigns the Audio PD reserved-memory region
+to the DSP during rpmsg probe, but driver remove does not run on reboot.
+If the Audio PD never received the heap address (audio_init_mem is
+false), a warm reset leaves the XPU assignment in place, so the next
+boot can hang when the HLOS accesses pages still owned by the DSP.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Register a reboot notifier that returns the region to the HLOS and
+frees the DMA pool allocation when the Audio PD was never initialized.
+If audio_init_mem is true, leave the region assigned because the DSP
+may still be using it.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Detach the cached region under cctx->lock while checking
+audio_init_mem, and recheck the region under the same lock in
+fastrpc_init_create_static_process(), so userspace cannot start handing
+the heap to the DSP while it is being returned and freed.  Unregister
+the reboot notifier at the start of fastrpc_rpmsg_remove(); the blocking
+reboot notifier chain serializes unregister against an in-flight
+callback before teardown clears cctx->rpdev.  Register the notifier only
+when remote_heap_size is non-zero, so channels without a cached remote
+heap do not register an unnecessary global notifier, and unregister it
+conditionally when notifier_call is set.
 
-- [Medium] The patch replaces the open-coded `(x * 100UL) / HZ`
-  centisecond conversion with `jiffies_to_clock_t()`.
+Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory
+for Audio PD in probe")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+---
+ drivers/misc/fastrpc.c | 56 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 52 insertions(+), 4 deletions(-)
 
---
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index a0249f101..a95c5429d 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -16,6 +16,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/sort.h>
+ #include <linux/of_platform.h>
++#include <linux/reboot.h>
+ #include <linux/rpmsg.h>
+ #include <linux/scatterlist.h>
+ #include <linux/slab.h>
+@@ -326,6 +327,7 @@ struct fastrpc_channel_ctx {
+ 	u64 remote_heap_size;
+ 	void *remote_heap_cookie;
+ 	bool remote_heap_assigned;
++	struct notifier_block reboot_nb;
+ 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
+ 	struct fastrpc_device *secure_fdevice;
+ 	struct fastrpc_device *fdevice;
+@@ -1624,6 +1626,11 @@ static int
+fastrpc_init_create_static_process(struct fastrpc_user *fl,
+ 	 * initialized memory pool.
+ 	 */
+ 	spin_lock_irqsave(&cctx->lock, flags);
++	if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
++		spin_unlock_irqrestore(&cctx->lock, flags);
++		err = -ENOMEM;
++		goto err_invoke;
++	}
+ 	if (!cctx->audio_init_mem) {
+ 		pages[0].addr = cctx->remote_heap_addr;
+ 		pages[0].size = cctx->remote_heap_size;
+@@ -2641,7 +2648,8 @@ static bool fastrpc_has_dma_pool(struct device *dev)
+ }
 
-net: avoid 32-bit overflow in cstamp_delta() and inet_fill_ifmcaddr()
+ static void fastrpc_release_reserved_mem(struct fastrpc_channel_ctx *cctx,
+-					 struct device *rdev)
++					 struct device *rdev,
++					 bool skip_if_used)
+ {
+ 	unsigned long flags;
+ 	void *cookie;
+@@ -2650,6 +2658,10 @@ static void fastrpc_release_reserved_mem(struct
+fastrpc_channel_ctx *cctx,
+ 	bool assigned;
 
-This patch changes how the IFA_CACHEINFO timestamps are computed in
-devinet.c, igmp.c and addrconf.c. The open-coded conversion
-(x - INITIAL_JIFFIES) * 100UL / HZ is replaced with jiffies_to_clock_t().
-The goal is to avoid an intermediate 32-bit overflow in the multiply on
-32-bit architectures.
+ 	spin_lock_irqsave(&cctx->lock, flags);
++	if (skip_if_used && cctx->audio_init_mem) {
++		spin_unlock_irqrestore(&cctx->lock, flags);
++		return;
++	}
+ 	addr = cctx->remote_heap_addr;
+ 	size = cctx->remote_heap_size;
+ 	cookie = cctx->remote_heap_cookie;
+@@ -2693,6 +2705,29 @@ static void fastrpc_release_reserved_mem(struct
+fastrpc_channel_ctx *cctx,
+ 			       DMA_ATTR_NO_KERNEL_MAPPING);
+ }
 
-> diff --git a/net/ipv4/devinet.c b/net/ipv4/devinet.c
-> index 1e9d988849c9e..13819fa92c83e 100644
-> --- a/net/ipv4/devinet.c
-> +++ b/net/ipv4/devinet.c
-> @@ -1677,7 +1677,7 @@ static size_t inet_nlmsg_size(void)
->  
->  static inline u32 cstamp_delta(unsigned long cstamp)
->  {
-> -	return (cstamp - INITIAL_JIFFIES) * 100UL / HZ;
-> +	return jiffies_to_clock_t(cstamp - INITIAL_JIFFIES);
->  }
++static int fastrpc_reboot_notify(struct notifier_block *nb,
++				 unsigned long action, void *data)
++{
++	struct fastrpc_channel_ctx *cctx = container_of(nb,
++			struct fastrpc_channel_ctx, reboot_nb);
++	struct device *rdev;
++	unsigned long flags;
++
++	spin_lock_irqsave(&cctx->lock, flags);
++	rdev = cctx->rpdev ? &cctx->rpdev->dev : NULL;
++	spin_unlock_irqrestore(&cctx->lock, flags);
++
++	/*
++	 * Driver remove does not run on reboot. When the Audio PD never
++	 * received the remote heap address, return the region to the HLOS
++	 * so a warm reset does not leave XPU-protected pages behind.
++	 */
++	if (rdev)
++		fastrpc_release_reserved_mem(cctx, rdev, true);
++
++	return NOTIFY_DONE;
++}
++
+ static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
+ 				     struct device *rdev, u32 domain_id)
+ {
+@@ -2893,6 +2928,16 @@ static int fastrpc_rpmsg_probe(struct
+rpmsg_device *rpdev)
+ 		goto err_depopulate;
+ 	}
 
-[Severity: Medium]
-Does this change the units of the uAPI timestamps on architectures where
-USER_HZ is not 100?
++	if (data->remote_heap_size) {
++		data->reboot_nb.notifier_call = fastrpc_reboot_notify;
++		err = register_reboot_notifier(&data->reboot_nb);
++		if (err) {
++			dev_err(rdev,
++				"failed to register reboot notifier: %d\n", err);
++			goto err_deregister_fdev;
++		}
++	}
++
+ 	return 0;
 
-jiffies_to_clock_t() returns USER_HZ ticks. The uAPI struct ifa_cacheinfo
-documents these fields as hundredths of seconds:
+ err_deregister_fdev:
+@@ -2914,13 +2959,13 @@ err_depopulate:
+ 	spin_unlock_irqrestore(&data->lock, flags);
 
-include/uapi/linux/if_addr.h:
-	__u32	cstamp; /* created timestamp, hundredths of seconds */
-	__u32	tstamp; /* updated timestamp, hundredths of seconds */
+ 	of_platform_depopulate(rdev);
+-	fastrpc_release_reserved_mem(data, rdev);
++	fastrpc_release_reserved_mem(data, rdev, false);
+ 	rdev->dma_mask = NULL;
+ 	fastrpc_channel_ctx_put(data);
+ 	return err;
 
-On alpha, USER_HZ is 1024:
+ err_free_data:
+-	fastrpc_release_reserved_mem(data, rdev);
++	fastrpc_release_reserved_mem(data, rdev, false);
+ 	rdev->dma_mask = NULL;
+ 	dev_set_drvdata(&rpdev->dev, NULL);
+ 	kfree(data);
+@@ -2933,6 +2978,9 @@ static void fastrpc_rpmsg_remove(struct
+rpmsg_device *rpdev)
+ 	struct fastrpc_user *user;
+ 	unsigned long flags;
 
-arch/alpha/include/uapi/asm/param.h:
-#define __USER_HZ	1024
++	if (cctx->reboot_nb.notifier_call)
++		unregister_reboot_notifier(&cctx->reboot_nb);
++
+ 	if (cctx->fdevice)
+ 		misc_deregister(&cctx->fdevice->miscdev);
 
-Alpha's default HZ is 1024. With that, TICK_NSEC % (NSEC_PER_SEC / USER_HZ)
-is non-zero, so jiffies_to_clock_t() takes this branch:
+@@ -2946,7 +2994,7 @@ static void fastrpc_rpmsg_remove(struct
+rpmsg_device *rpdev)
+ 		fastrpc_notify_users(user);
+ 	spin_unlock_irqrestore(&cctx->lock, flags);
 
-kernel/time/time.c:jiffies_to_clock_t() {
-    ...
-	return div_u64((u64)x * TICK_NSEC, NSEC_PER_SEC / USER_HZ);
-    ...
-}
+-	fastrpc_release_reserved_mem(cctx, &rpdev->dev);
++	fastrpc_release_reserved_mem(cctx, &rpdev->dev, false);
 
-That returns roughly x, which is in 1/1024 second ticks. The old code
-returned x * 100 / 1024, which gave correct centiseconds on alpha. Alpha
-is 64-bit, so the old code never hit the overflow there.
-
-On alpha, the reported cstamp/tstamp values would grow by about 10.24x.
-The u32 fields would also wrap after about 48.5 days of uptime instead of
-about 497 days.
-
-The same unit change affects inet_fill_ifmcaddr() in net/ipv4/igmp.c. It
-also affects cstamp_delta() in net/ipv6/addrconf.c, which is used by
-put_cacheinfo() for IPv6 unicast, multicast and anycast IFA_CACHEINFO, and
-by inet6_fill_ifla6_attrs() for the IFLA_INET6_CACHEINFO tstamp.
-
-The commit message also says:
-
-    Use jiffies_to_clock_t(), which converts jiffies to USER_HZ (100 Hz)
-    ticks without intermediate 32-bit overflow.
-
-Is "(100 Hz)" accurate for all architectures?
-
-Would something like div_u64((u64)(cstamp - INITIAL_JIFFIES) * 100, HZ)
-keep the documented centisecond units and still avoid the overflow?
-
-[ ... ]
+ 	of_platform_depopulate(&rpdev->dev);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_2272E0C5D01C5AEC4E9DDC0575392AD48509%40qq.com
+2.56.1
