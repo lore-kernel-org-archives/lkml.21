@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516371;
-	b=XKrfpgLtE5eIO1nf/IFMBj5QGd1grzBUpULnKrngY5U8ZIKe8UBWnMWmuHqy18YBmTJh
-	 6B6pevoKFsgKBzUrgZz1nwlLn0YZt2LwKH7mChqZ5n1RroJP7eA9k0elFoBZ/Pgz7BnXN
-	 s0cdWy3Nj6166qf0lYg3jFRfnpWlHjhngQ6YyhEXVpUS1gdXQRoGvrSrfh9+c4B5l/YVf
-	 iDGAp4dhJgq0QmJydz/oLyCHOaIVEVitm1Wc8jdfGYr3Su/i7UcEKQ6kz57JXB7KpmnsY
-	 jpZyDtLr1FGvDvD6Q3USowRQl//sQm5foLmxLRxJOA/g1cBtOpaYzdzbPjjggFkD38A==
+	t=1797516505;
+	b=4aH4mTI+IJntJsEtxMtUn9e555vfwZFWjhzyX1cAS7JhYD/VkwADAOcjqZ+KQOV9FnEa
+	 n+ZjAiISu5NsWwjmGUD5tS5ek3J3GOLsqfFS2ylwNYuRutfGrdYA5W/MNt4LQbt30wXr/
+	 limctyr5fQeOEpU5INESQxpT2mTAqOBoK6g8ss+gEPqmF1dEU7vC6q9/Jptn0/INr8qhH
+	 KWN+bk5QLwgQimeYzQQ3630u4riXtMwqTozaPSCbBk0OoQgz+yuoGVWKxppJVYbaioO8H
+	 Z5/1wpy8B/V39XV1mMJR+9ebU6sMVheNCXgd13YxURrrFFhhyCtyNZ/Vn6Vq7JASC9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516371;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iZNJ4vpWz11TRhnx3maTPdR71Yg2jWkkNy6V5TnbikE=;
-	b=MbBcHYS9dUFvO9Rh+LtPJY/TF7C5ySa8/408nLpo3gCPzY4EEDNdHgFlgBN6A8ws+uEE
-	 E2rTLiE+B7SIXYNNKRACir+8gtxffEWiExrY9b0Fg+VUwm3AcSypSxJeUwAAO62eV7qFv
-	 ZCvvMAmctKoq/4LZR6rQR0oOhpM6yJTj8nuDgSMJPL8h8D8h70gEpXKvW3ptCn9xJV78T
-	 Zx/YZyLIGhGlqQkYCbJwnpkJMiD9ukYsPPiCjN3VYbdo/82uqxdTcdEn0K+C4T6cgnxIT
-	 nX8mleDbpccPsL5zefEh204d43FMn1+sSmBFe21JWA9QITSyAVeCpJBiT17osIo8/Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516505;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=V1ywPJoRigY3F3nESdP0kkzLnep8kY8OrB4oy6TR910=;
+	b=FObAOe4exTizgvR0GUk2aO6DhE1lFIc8h2BYx7kOHIHmldvqntZ+K0NACv3TjjZ3vym1
+	 wavDVqZkDCdKCn0oxq1h5lR38uLaJTI2iF41O17Cx5E4l2uXrXExI9JJB/CsAZUwVFZw2
+	 jmrTx9bf67/m3JSGI4Wp5GvaDRve5xBP5S5GjGaSsAf0e/ZscMrc/k6bQdbm1+aDEuRvL
+	 74kRkMchZUyO4by+ZAv1E4+JF4O8ujRVmJcDBU58wYDRAPrkqnTWpqPcoKwCzMWg8hqHs
+	 tYgTrIGeYM+9RSsyelnGjacnd+bbRdkXi46HKKITlJZnaDFNv3LdUTUU/LlRgpDjEzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fk6PAoJk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H6P6gXDj;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B92E606A31D;
-	Thu, 17 Dec 2026 14:06:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0874C606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:08:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0874C606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fk6PAoJk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57EBF1F01565;
-	Thu, 17 Dec 2026 14:06:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516371;
-	bh=iZNJ4vpWz11TRhnx3maTPdR71Yg2jWkkNy6V5TnbikE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fk6PAoJkW8btvJ+lnFl8st0S7aL592wpStl+74cVbacWJ9Ph6fHyS/XxRW30vO41k
-	 xKYZ9G0SqhCwPJbfgxi4T/vjlb4Br4km0Y7iBBJCvlSfiFUfVgEVOvPfTePYicg7Ab
-	 MSc0GCG5MCskGSl7LzIEhPTfiA07lbHvp8+eDOsO1z7syFzBwY0bd6mtmijwwSteKK
-	 i+vs2rnBDDOlTFxf7NPpFBN9TMfheFo50neLE4iwYVw2YN5yBHPIBIrSuvcygCeNmh
-	 d3OEX8wPMj0za+3rh5XWRbe2R0wedHx4eIYRWJHhLSCv83k7rQBQ2Tdrk1udVNgITj
-	 DuUZA0SMzF7uQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Sebastian Haas <haas@ems-wuensche.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Wolfgang Grandegger <wg@grandegger.com>,
-	linux-can@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 10/10] can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
-Date: Thu, 17 Dec 2026 14:03:34 +0000
-Message-ID: <20261217140440.2825660-11-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261217140440.2825660-1-lee@kernel.org>
-References: <20261217140440.2825660-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H6P6gXDj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797516505; x=1829052505;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=Xu1Z37zZnaS+rgeKACXlinLm26yGgw2wLK5FjchF5yM=;
+  b=H6P6gXDjYXMQKXm3JBBqi6hmXeutiI3GBfdmJy3a5wLDI8qTbzAXEWHW
+   fqaNW88aw6/91f2wcpn+tdDReRRxWXS5pydzoKUo8gfCEjepWbhELXflv
+   hia6zLLW9mrFItu6/jOSWIkp4rtS5BDQf5qDNIDwhi4GITs124O7+SIwi
+   0WVEDh16hgthaFBCnNqvNmFguXgzsIC5UeqkJ0392DUXhGr/9aVOcHgE3
+   HINRYOzEsbmrGihPAisl8CPim836LJ/j0Nf8jeVpUGzUfQT+J+2I1Afbc
+   BoxEcLk/o4rrH1GSfj/R+unTpXQurZG68m3rATpFnT44YBYQ5yWpVlsTr
+   g==;
+X-CSE-ConnectionGUID: unhCDLTwS0uYTZBZG1YBnw==
+X-CSE-MsgGUID: CKN2iQRUTp+lq/UI7DsESg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="790764"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="790764"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:08:24 -0800
+X-CSE-ConnectionGUID: 7yTuk9GPQSCf/Mm1c+3L9A==
+X-CSE-MsgGUID: hcAmg7U6Q0+zefRi8dWTXA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18384096"
+Received: from gklab-096-123.igk.intel.com ([10.91.96.123])
+  by fmviesa010.fm.intel.com with ESMTP; 17 Dec 2026 06:08:17 -0800
+From: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
+To: Baolu Lu <baolu.lu@linux.intel.com>
+Cc: Ning Sun <ning.sun@intel.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	x86@kernel.org,
+	iommu@lists.linux.dev,
+	tboot-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Mateusz Mowka <mateusz.mowka@intel.com>,
+	Adam Pawlicki <adamx.pawlicki@intel.com>,
+	Pawel Randzio <pawel.randzio@intel.com>,
+	Ranjan Dutta <ranjan.dutta@intel.com>,
+	Periyakaruppan Kumaran Kalaiyappan <periyakaruppan.kumaran.kalaiyappan@intel.com>,
+	Tian Teck Chong <tian.teck.chong@intel.com>,
+	Lili Li <lili.li@intel.com>,
+	Chun Yee Kong <chun.yee.kong@intel.com>,
+	Stanislaw Remizowicz <stanislaw.remizowicz@intel.com>,
+	Prabu Renganathan <prabu.renganathan@intel.com>,
+	Ramanan Ganesan <ramanan.ganesan@intel.com>,
+	Paul Mei <paul.mei@intel.com>,
+	Baoli Zhang <baoli.zhang@intel.com>,
+	Mirza S S Ilias <mirza.s.s.ilias@intel.com>,
+	Rabindra Paikaray <rabindra.paikaray@intel.com>
+Subject: Re: [PATCH v8 2/2] iommu/vt-d: Disable TXT TPRs before enabling queued invalidation
+Date: Thu, 17 Dec 2026 15:04:30 +0100
+Message-ID: <20261217140430.700075-1-michal.camacho.romero@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com>
+References: <20261029134149.3498677-1-michal.camacho.romero@intel.com> <c7c6a9e88e0ce6ef0e4bf868b87e1f388b04bc9e.1793357321.git.michal.camacho.romero@linux.intel.com> <5c1bbc21-d148-4d56-b540-28ff32d67035@linux.intel.com> <20261215102528.672366-1-michal.camacho.romero@linux.intel.com> <204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,53 +100,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ems_usb_close() calls ems_usb_write_mode() before close_candev() cancels
-the CAN restart work.  A concurrent bus-off restart can invoke
-ems_usb_set_mode() -> ems_usb_write_mode() at the same time, racing on
-dev->tx_msg_buffer while a synchronous bulk URB is in flight and
-re-waking the netdev TX queue.
+Hi Baolu,
 
-Move close_candev() before netif_stop_queue() and ems_usb_write_mode()
-so restart work is cancelled synchronously first.
+On 12/17/2026 2:37 PM, Baolu Lu wrote:
+> Overall, this direction looks promising. However, since this would be
+> the first time the Intel iommu driver enables abort dma mode, it needs
+> careful review of the details - particularly around hardware capability
+> checks, cache consistency across mode switches, compatibility with the
+> existing boot flow, and even RMRR handling.
+>
+> Because of that, I'd suggest splitting the Intel iommu changes out of
+> this mixed (x86 and iommu) series. That way, we can take the abort dma
+> mode support first, and then build the TXT TPR handoff on top of it.
 
-Fixes: 702171adeed3 ("ems_usb: Added support for EMS CPC-USB/ARM7 CAN/USB interface")
-Closes: https://sashiko.dev/#/bug/linux-4a4b564c-5831-4ca4-ab7b-5bebfad960f4
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Thank you for the review. I agree, and I will split the work into three
+parts:
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
+1. The TBOOT patch ("x86/tboot: Add support for parsing DTPR table and
+   disabling TPRs") goes upstream on its own, without the IOMMU part.
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+2. Abort-dma mode support for the Intel IOMMU driver becomes a new,
+   separate patch with no TBOOT dependency. I will send it to the IOMMU
+   list for its own review.
 
- drivers/net/can/usb/ems_usb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+3. Once abort-dma mode support is merged, I will send the last patch,
+   which uses the abort-dma mode functions to keep DMA protected after
+   the TPRs are disabled.
 
-diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-index fedec4efd645..ad09f75b9c89 100644
---- a/drivers/net/can/usb/ems_usb.c
-+++ b/drivers/net/can/usb/ems_usb.c
-@@ -928,14 +928,14 @@ static int ems_usb_close(struct net_device *netdev)
- 	/* Stop polling */
- 	unlink_all_urbs(dev);
- 
-+	close_candev(netdev);
-+
- 	netif_stop_queue(netdev);
- 
- 	/* Set CAN controller to reset mode */
- 	if (ems_usb_write_mode(dev, SJA1000_MOD_RM))
- 		netdev_warn(netdev, "couldn't stop device");
- 
--	close_candev(netdev);
--
- 	return 0;
- }
- 
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Neither I nor anyone on my team knows the IOMMU driver well. Could you
+and your team help us with the development and validation of part 2, in
+particular in the areas you listed above?
 
+Thanks,
+Michal
