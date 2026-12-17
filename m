@@ -1,110 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521682;
-	b=osBIO5jyNkNXtBmJug/aF9klX7sREPtteuEKmub7qEYrf2d04ivcULo2WjNwI7qZuLig
-	 dB5QxebwheOq6/cchDGHNrQk8mvC2ILUeHphPK7zqnaGr1eVPJkr0hZYX418S3+PFuL/r
-	 9siMPOL6Qb1XWJLiWUX9sLcdoudCZwcHiWwGazzWdac6yZNzb6GMAyeTaPsF3OzfOY7lg
-	 rUvPjORAcNWtXRSx+s+QRDzS/Q0f1OKeTekAIDSbWH0G21XhcgEzkv2iG+6ZlxbgQJ03E
-	 zgd6UWEO3qkDxqtfzgt1ABdOsDUUSbq4t0yb1S2pUXsrcBDNIbgkVLIBvuE8J/bZ67w==
+	t=1797521684;
+	b=ZlFMdus/4XeJynvVS6enUgDePyV3PN5YMF6Le0pcbcKix22fI+v11D2gD88IFR5WnZPV
+	 fCUpQIkSL01cEexfi+x7ZM59fOWHAQu14VMllKvJo9xBj5gEMhGqwVk5bylBGbP5s3mGQ
+	 KdQj+lsI+sea5lTwPqt1SaD+kObl35BxgfO10Kr9QZL9O768sjQG9flCwov4+sj7nEPH3
+	 dyzNNjptqQjiepATBc9mcGSF6ZqEAL9iZoou7rXhFVStXYVO/2dKoiiyy3J2CgxPOjWSo
+	 NS4etv6MaOfsWH/wmVVf/AxGECLwXP072qvZQBCrpWQJmpQZFH78ZXVZf+YA1svWPaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521682;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rWW/a7vtVFvoIEGbzcb8Pa+sHYCrGUWv8AkUg+hvvTM=;
-	b=ucnIiyWaRQSzI8Od1vY4G/GIQaxVJOavjdaFkY+/FFHCSBsnnASk7XWckml9Pz5SdngK
-	 NFu93Mz5+5l2ILm5F0NoG8sR6SX7PcDB+xZX7ROsND3NJHy33omt6yGl2942Vp7n8UJAe
-	 lKVMwg1QftE/wvqWLmsfiVZh8Yo5wL07EEFnI3xDRx7lBj0OD+OSydONkbdYAAiakGgl6
-	 l1Qk9MhcDrYnOiQH35wzREhxPzt0Tkf23fOleUQ2KZhX9a+6AlUi9WQBoLiZVJarVWJh9
-	 zu3nNXP8+JqAelSAaFpUG77kGK+nHW1IyrXDyykyBX7xGv8LMx1FXMc884JO5EPtoeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521684;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2HpCWzjCU6c8+iHEwUiVxHo++/kYXbr4gKm+QWiU1fk=;
+	b=opV2cAW2zSslXdm5Nw0dmoIH2JLZGsq4NrfAUlhlLXaMQ8JmgfMpJFKgToGJzWmYe+uS
+	 hYM9TTeFfm8/Sr/B0qO7EXu2cVlCwIJDCQ8EUsG4E4so8xFLGbN6bPvoYhG3DWvtp/cic
+	 0xJv8fcrcHzIhKEUbJmRidJMVWHd2jcgCVEbpFXtgLIYoP37KkeM24CJ9aK9J6EKkDaA+
+	 RvC0xvraKvg8Tcp1+TSAPMgduOZkd7P5XpwW5BKsv4iDKuz4X9PlTgE2yYQquoVgNIT/1
+	 ZOs5rN+flASuGWaLZ6Wu6Le5MlA2MxXeLlQ/CIzT7SZaLTHmZfyWh5X0c9X9rDKsxmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=etwfm9+5;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OTjDfeS2;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eny752b7;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77068606A331
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:34:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77068606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FC7606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:34:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31FC7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=etwfm9+5;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OTjDfeS2
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id EC477130057A
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:34:40 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:34:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797521679; x=1797525279; bh=rW
-	W/a7vtVFvoIEGbzcb8Pa+sHYCrGUWv8AkUg+hvvTM=; b=etwfm9+5ecNjdBsUQy
-	svL3wmmZPV9TRD6oYz8v0BFyEAt6bMUcSneIyuYAWOWM94eaGmScc8I/Ij+QjC8w
-	TijKFK4OA0a6NdoDLxU9dx+t59Pn4zjo/fz5JXLrlAyLb3Ivtv0tOJ8E5+qtSShi
-	yCWH5LKh3KfmkvnWThct9GYMBTl8SZXzGtNrmqg9vK01Dfi9tFMjGbaCs81py8tA
-	tSoeBxpN0E4Oli5gubeBviEbn1Gd8Jx/ZNXdkuj0I93CX/mmjF9sKHgCWrBFdCdt
-	YsBHv8PrM7NfN3Uv9uSongVncg9YbGlHOlOWAfSDTfIJ/dkiFuSt+ztkTo9nRuFn
-	zU3A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797521679; x=1797525279; bh=rWW/a7vtVFvoIEGbzcb8Pa+sHYCr
-	GUWv8AkUg+hvvTM=; b=OTjDfeS2EhqKMcXJCEH15ntzaOKV+mxqCxCphW8U3HDd
-	6KLTD/5i33A++eUSBSU+Zrr1TnthKlcwesYLlixLVtxPcIj9/1e6Ugl5YJK6a51q
-	yDSN6GEimFe9OQuYcCaVM0TgXX+s/oTLp6pOD5NP/o4EudzB5ASl7cLwlAUdeCwr
-	imIKUQ+Pd2IkuQYw7GF6Jbj3lYwrF4CfdwWHSD5DFV2+w+WaTxwyrVbNNiMA7HBm
-	3df2S89+WV1/BMcaM3TOvd91urcYN0EAi/Lz5GascCMYNEo3FOHX76iygQ1HwrsY
-	boZKqvgZIv2JMwGUeir/tocNlUP8O5MOU4WHMEMycA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797521679; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Sb2n8BA9t56cP1jWzTxtcL41gP7gmC1xnukcV0AgUsgCEid
-	vTyBdL7ykmr10cerJjy208dyiixSS7oa6ejU1C3d6qZq7gecjCta13PwEN27/bE9
-	oyd+wRjCCRjg/nBdMin7RfDso0OBDlKse7aSodI4OrKOgV+YNV8NVvXClh6nYV2t
-	KXwrA1SUtBxr2cZVFt+EfANpqL8vvXt1RPtGCAhNyfllcrSaXu0c2gvwM3mPuBcr
-	sj7XsGWsfur7xSVNGE9nAHtBGg3aArLE8uvB3JIimTwa6NNjfahiksX0NgKGQZX9
-	C621IABzqLIYlGsuccgaEIbcWBV3RTgXVHTeJIA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:fVjqL0yei1NR7sI4XaH2atmJGOB4BPRuuvSJ7PGWRes=:cWO8PLMAgNi24h438vCweCnOSgV0N0CDzX7OjlJNmqA=;
-X-ME-Sender: <xms:DgEka0J47JVabCULPbXwQTqsYZ8ookPDJhNTAcMTLi_Ricj-K055fw>
-    <xme:DgEka-9TIT6xE7ToABHGWiudHs7Srm2q67UKGxACYtYnII6wsW3sELy9MN01IhZ_n
-    MPdGjYLitfxVoZkGWNPmXCsJEYKrtRddemd_MIft1O0EewnJlf-yXxS>
-X-ME-Proxy-Cause: dmFkZTFIO4NoDTzbI9rPkRMdv6bUaClHzrPTyoPYeDADvvXhxLHvQiXP4yGZQcS44wrrOt
-    n//lya9Rdk6bG2yI2OpF2MRfRxQFv+SBhPe7UVYUOxfzSEJVjOJXdrx9rlu862WPlPQJvU
-    tYS2tV42BtP4qwc1P0+XlAAMMv6LjlEg+K2EaKBNyzgTsTY0jGsI/3b6+WziLAzf8f47UH
-    sNoW65FYb3pbXjozjD4tcoLxEC+EqGqjo77QDksnCFc73mDHw7je23rsjJNfi4t/FW9J2W
-    jWtkg0BWWMKoGj+6myzVgZBrmTR5RHDZoa2S2+6p2DJUn6QessTjwX5PxxjLMsL5PrT0g2
-    jwAYd106ccWtRzvVgSwBms02ilOx+QlVCWLxTy+QLXpbs4J33HM2Ht0FSw3FlNoA9GIhma
-    N2PifMAUX419ORG5aragJ5ySL8gHnDSgRP+R9xmAqghd892/cUOcBIOKVQkKI7FAv6vZBi
-    VUktnAnQ5hwKOPSu17u+PzfUJSvV53qdeCVLGb2otOYSvzDk6GjvUwDIc7Q5ThVEP9fxbL
-    Hy/YOkSyOPitBz2sFaJyVAt43KAAEmoT1sgIUdRdryRD5orCz5p+ezK49cPjvsKKKvT7n0
-    cmvYZqS2Hh69UIfAB2LAXy6DNg1CAwZY7j8bhK8WTvLOLafrn1PTorbfw12Q
-X-ME-Proxy: <xmx:DgEka_qtIQHCPNGiPw9D319X8CZSMopr1Kcyujtdmzjl6WNvEqmGEw>
-    <xmx:DgEka8uwkhyOz3YVFmb4aQg01UAAJ-K6rD5bPghKeWbEC7C2cd-01g>
-    <xmx:DgEka22AjVbM2aWUhBoXA0uQpwQEsLgKvJnaxx2ihngDgCZlFuGc7g>
-    <xmx:DgEka_ETIL8y-fRXf5lYHOdRhp9Fu8x1Mvkd7bzY6Ozvyf3oL7KBzA>
-    <xmx:DwEka8LXQnEirPLDNeE48gC4lqJ1Vr9S6POI4BYr_qHQOZTlDZQgS4n4>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id A901FB6006E; Thu, 17 Dec 2026 10:34:38 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eny752b7
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5ffcf160dso712658c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:34:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797521682; x=1798126482; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2HpCWzjCU6c8+iHEwUiVxHo++/kYXbr4gKm+QWiU1fk=;
+        b=eny752b77b1nY9BuxdqmJxzmCrpTghFECSv7oyZAKLPXL0MZPCu1cUH+y19VDbTYk8
+         tPXIVAx1kHQCOtdc9+c487YVJ6CMODCUv2dljo/+/yQZ65hoyc09+MiygME9ouUUZxPx
+         US7q17dxQRfj1tEjUmnkilZ9taBx2DPXbMOV7uYc0fo05bKxNthFojDnTF31Jq5T+RdU
+         pvYod66/nkFUNpl3jKvxlBbjLco+Awvelp0Vv2NVjOtMzqnlliZp0VJzPeKm9UW894UX
+         qcRJaOCdyIl46D43E+N451vbdKXkgMGTBilrVs1MzF29Y8As9ccISOp+4AnXnSRB+7i4
+         7rdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797521682; x=1798126482;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2HpCWzjCU6c8+iHEwUiVxHo++/kYXbr4gKm+QWiU1fk=;
+        b=bSrxOQlirSIf9qeurRDl9TVYZjglKrwvItBxTj2rHWtt34tuAHCZnrV+GS1Qfx/F13
+         SsrFL6ZrjanRJvgsi3tnO6nGo6N8CLYkNxezF16TFX9438A8BNr8cvyQMt25xmiD3/io
+         kimBeWQfgwJZUoZT6ntzPu0Rz/V07gVrH50EOJmGMLrkSXR1aqVRcbYFpFK2OOZmFWwV
+         I2qS/EqQSFi/7/CG3EYBBZsAnw4LfPh+M0vFYZSYTuwdhRic6Tj1/fcArgHZjB1PjKKx
+         PBK+Buua/fUFxnIyYqvttI704dJwPyW9KF8HCtAiTzYoZE/qoKV6fqyfxzKdtKyIcWEK
+         LpmQ==
+X-Forwarded-Encrypted: i=1; AL+hErHcGeGw6xnLW9qq47xNLUhLDsw9/wPnjCAm+MgzMHX1eOS3OExUCWYyGhQBt4zfMNwaLXklRl1u3rG2lbw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPPuXWiocwOJ4iCFJhkleCMN6QEUhcx8Dc3IcuVM0nef71c+80
+	nzXtpzFi3xATV8at5Vmeo3YA9DPjL81hhVUKbzCt2uaiUZIDclUkyHEx
+X-Gm-Gg: AZFdTZdRBWEMiuO/zr0s9EXZnmXDz3f5cWesu+2HTdsOvW7wftpJHclKovLAtcQ30Ty
+	f1TOpiw9d4/iAW+QB9SJ1WbGZ7DawlEWJ0HzslgDIBF68NRtezfLai2cQ7a5u99PZNBY8wcHJjd
+	ujlxZMH0RWduHp/mQCtT/z7gfnHxic8PLVTZu23u2JtYuxUa9tAIch1aYHt3qdKaiwdss3gHDuG
+	ED+5CC9itMaGOu1s0ll88mjHdve6wdpH5/dqAnB5RntS4EniPcEjuvFP8V2d8xJGhzPjMqW1WDJ
+	9xgrHt2VuGOJhJpasmNZbieBYD8xsKnp7gIpBcTP/GxW2oe+KcoRfX2DYKOYtymhagbUnvXP3Gh
+	quVeDH5SGIHWuVmGKHT6LAHosKgCYMB9MMvG2sdJtA4/ZLQF8D32J6FxqbovBvoXogGGvuKoKw0
+	0lxOmUFxcr4hrDNIczHmFMp5uoQkblfJLBG4AfnPg+EIbtzn9C71EU8mQSenIkmH9AB4arh32Sm
+	LKRuoCW6XKyen+zebHwUOBLchq3nNzy+0adIxqflyMef3XblnWi4YhX8OFxyej4kKR80YEdgf+U
+	Z5oFFejvtZ5dnFmswrTcMJuLjlxoo6YkM9f99fsuLs8Yba1Ek4r29eGO0OE=
+X-Received: by 2002:a05:7023:d20f:20b0:1b7:8073:c15e with SMTP id a92af1059eb24-1bc0a8e448dmr1985879c88.17.1797521681839;
+        Thu, 17 Dec 2026 07:34:41 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm17728384c88.12.2026.12.17.07.34.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:34:41 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Ricardo Ribalda <ribalda@chromium.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>
+Subject: [PATCH] media: uvcvideo: Fix lock order inversion in uvc_ctrl_add_event()
+Date: Thu, 17 Dec 2026 23:34:34 +0800
+Message-Id: <20261217153434.3949054-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,110 +99,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ARdU5FCJJ9eR
-Date: Thu, 17 Dec 2026 10:34:18 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Mimi Zohar" <zohar@linux.ibm.com>,
- "Roberto Sassu" <roberto.sassu@huawei.com>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>,
- "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>,
- "Eric Snowberg" <eric.snowberg@oracle.com>,
- "Alexander Mikhalitsyn" <alex@amutable.com>, linux-integrity@vger.kernel.org,
- linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <20261217-b4-ima-show-ids-v2-1-815be5f27d3d@bacik.io>
-Subject: [PATCH v2] ima: don't print the raw value of a kuid_t
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-ima_policy_show() prints the raw values of kuid_t and kgid_t, which only
-happen to be the ids in the initial user namespace.  Use from_kuid() and
-from_kgid() instead.  We have these helpers so that we don't have to audit
-all the users when we change something about these types.
+uvc_ctrl_add_event() calls uvc_pm_get() and uvc_pm_put() while holding
+handle->chain->ctrl_mutex. Both acquire dev->status_lock, establishing
+the lock order ctrl_mutex -> status_lock.
 
-And this prepares such a change.  With isolated user namespaces a container
-gets all the uids and gids for itself, and doesn't need a range of the
-host's.  kuid_t and kgid_t get 64 bits for that, and the upper half says
-which user namespace the id is from.  So the raw values don't fit in a %d
-anymore.
+However, uvc_status_start() and uvc_status_stop() wait on
+dev->async_ctrl.work (and uvc_status_stop() can call
+uvc_ctrl_status_event() directly) while holding dev->status_lock, and
+uvc_ctrl_status_event_work() acquires chain->ctrl_mutex. Subscribing to
+a control event with V4L2_EVENT_SUB_FL_SEND_INITIAL while async control
+status events are arriving triggers a circular locking dependency and
+can deadlock:
 
-No functional change.
+  WARNING: possible circular locking dependency detected
+  repro_20_sub/165 is trying to acquire lock:
+  ((work_completion)(&dev->async_ctrl.work)){+.+.}-{0:0}, at: __flush_work+0x21d/0x560
+  but task is already holding lock:
+  (&dev->status_lock){+.+.}-{4:4}, at: uvc_status_put+0x1a/0x60 [uvcvideo]
+  Chain exists of:
+    (work_completion)(&dev->async_ctrl.work) --> &chain->ctrl_mutex --> &dev->status_lock
+   -> #2 (&dev->status_lock){+.+.}-{4:4}:
+          uvc_status_get+0x1c/0x60 [uvcvideo]
+          uvc_pm_get+0x2b/0x50 [uvcvideo]
+          uvc_ctrl_add_event+0x120/0x1d0 [uvcvideo]
+   -> #1 (&chain->ctrl_mutex){+.+.}-{4:4}:
+          uvc_ctrl_status_event+0x3e/0x120 [uvcvideo]
+          uvc_ctrl_status_event_work+0x19/0x70 [uvcvideo]
+   -> #0 ((work_completion)(&dev->async_ctrl.work)){+.+.}-{0:0}:
+          cancel_work_sync+0x69/0x80
+          uvc_status_stop+0x39/0xb0 [uvcvideo]
+          uvc_status_put+0x44/0x60 [uvcvideo]
 
-Signed-off-by: Josef Bacik <josef@bacik.io>
+Call uvc_pm_get() before locking chain->ctrl_mutex and uvc_pm_put()
+after unlocking it when V4L2_EVENT_SUB_FL_SEND_INITIAL is set, matching
+uvc_v4l2_unlocked_ioctl().
+
+Fixes: a03e32e60141 ("media: uvcvideo: Turn on the camera if V4L2_EVENT_SUB_FL_SEND_INITIAL")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
 ---
-v1: https://lore.kernel.org/all/20261215-b4-ima-show-ids-v1-1-ab25149a44c5@bacik.io/
+ drivers/media/usb/uvc/uvc_ctrl.c | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-v1->v2:
-- Said what it's for (Mimi, Serge).
-- No change to the code.  from_kuid() does a bit more work than printing the
-  raw value, but this only runs when somebody reads the policy.
+diff --git a/drivers/media/usb/uvc/uvc_ctrl.c b/drivers/media/usb/uvc/uvc_ctrl.c
+index d2f722b..e4173ea 100644
+--- a/drivers/media/usb/uvc/uvc_ctrl.c
++++ b/drivers/media/usb/uvc/uvc_ctrl.c
+@@ -2298,11 +2298,20 @@ static int uvc_ctrl_add_event(struct v4l2_subscribed_event *sev, unsigned elems)
+ 	struct uvc_fh *handle = container_of(sev->fh, struct uvc_fh, vfh);
+ 	struct uvc_control_mapping *mapping;
+ 	struct uvc_control *ctrl;
++	bool send_initial = sev->flags & V4L2_EVENT_SUB_FL_SEND_INITIAL;
+ 	int ret;
+ 
++	if (send_initial) {
++		ret = uvc_pm_get(handle->chain->dev);
++		if (ret)
++			return ret;
++	}
++
+ 	ret = mutex_lock_interruptible(&handle->chain->ctrl_mutex);
+-	if (ret < 0)
+-		return -ERESTARTSYS;
++	if (ret < 0) {
++		ret = -ERESTARTSYS;
++		goto err_pm;
++	}
+ 
+ 	if (__uvc_query_v4l2_class(handle->chain, sev->id, 0) >= 0) {
+ 		ret = 0;
+@@ -2315,15 +2324,11 @@ static int uvc_ctrl_add_event(struct v4l2_subscribed_event *sev, unsigned elems)
+ 		goto done;
+ 	}
+ 
+-	if (sev->flags & V4L2_EVENT_SUB_FL_SEND_INITIAL) {
++	if (send_initial) {
+ 		struct v4l2_event ev;
+ 		u32 changes = V4L2_EVENT_CTRL_CH_FLAGS;
+ 		s32 val = 0;
+ 
+-		ret = uvc_pm_get(handle->chain->dev);
+-		if (ret)
+-			goto done;
+-
+ 		if (uvc_ctrl_mapping_is_compound(mapping) ||
+ 		    __uvc_ctrl_get(handle->chain, ctrl, mapping, &val) == 0)
+ 			changes |= V4L2_EVENT_CTRL_CH_VALUE;
+@@ -2331,8 +2336,6 @@ static int uvc_ctrl_add_event(struct v4l2_subscribed_event *sev, unsigned elems)
+ 		uvc_ctrl_fill_event(handle->chain, &ev, ctrl, mapping, val,
+ 				    changes);
+ 
+-		uvc_pm_put(handle->chain->dev);
+-
+ 		/*
+ 		 * Mark the queue as active, allowing this initial event to be
+ 		 * accepted.
+@@ -2345,6 +2348,9 @@ static int uvc_ctrl_add_event(struct v4l2_subscribed_event *sev, unsigned elems)
+ 
+ done:
+ 	mutex_unlock(&handle->chain->ctrl_mutex);
++err_pm:
++	if (send_initial)
++		uvc_pm_put(handle->chain->dev);
+ 	return ret;
+ }
+ 
+-- 
+2.34.1
 
- security/integrity/ima/ima_policy.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
-
-diff --git a/security/integrity/ima/ima_policy.c b/security/integrity/ima/ima_policy.c
-index 2dc1d93aa768e..46e08a0bca667 100644
---- a/security/integrity/ima/ima_policy.c
-+++ b/security/integrity/ima/ima_policy.c
-@@ -2221,7 +2221,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_UID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kuid_val(entry->uid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kuid(&init_user_ns, entry->uid));
- 		if (entry->uid_op == &uid_gt)
- 			seq_printf(m, pt(Opt_uid_gt), tbuf);
- 		else if (entry->uid_op == &uid_lt)
-@@ -2232,7 +2233,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_EUID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kuid_val(entry->uid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kuid(&init_user_ns, entry->uid));
- 		if (entry->uid_op == &uid_gt)
- 			seq_printf(m, pt(Opt_euid_gt), tbuf);
- 		else if (entry->uid_op == &uid_lt)
-@@ -2243,7 +2245,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_GID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kgid_val(entry->gid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kgid(&init_user_ns, entry->gid));
- 		if (entry->gid_op == &gid_gt)
- 			seq_printf(m, pt(Opt_gid_gt), tbuf);
- 		else if (entry->gid_op == &gid_lt)
-@@ -2254,7 +2257,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_EGID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kgid_val(entry->gid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kgid(&init_user_ns, entry->gid));
- 		if (entry->gid_op == &gid_gt)
- 			seq_printf(m, pt(Opt_egid_gt), tbuf);
- 		else if (entry->gid_op == &gid_lt)
-@@ -2265,7 +2269,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_FOWNER) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kuid_val(entry->fowner));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kuid(&init_user_ns, entry->fowner));
- 		if (entry->fowner_op == &vfsuid_gt_kuid)
- 			seq_printf(m, pt(Opt_fowner_gt), tbuf);
- 		else if (entry->fowner_op == &vfsuid_lt_kuid)
-@@ -2276,7 +2281,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_FGROUP) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kgid_val(entry->fgroup));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kgid(&init_user_ns, entry->fgroup));
- 		if (entry->fgroup_op == &vfsgid_gt_kgid)
- 			seq_printf(m, pt(Opt_fgroup_gt), tbuf);
- 		else if (entry->fgroup_op == &vfsgid_lt_kgid)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261215-b4-ima-show-ids-75961dd6fcc0
