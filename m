@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512925;
-	b=t1wbDjUdXIlXQkc6DbIcQ94OGjvJgYvcwceGkNiMhgtNbD0m7VlDk6S0lcmbeC4tAp16
-	 GbCl8F9Q0Z9QEsvglr40foApMXDAHaRXj887k4sFtRX7UJ8po56cVYRNQtr4YITXk7xJo
-	 VaqmXL0DXGk9C6Tk1dEWfDVpGc+sd/tu3+aGrRAxA0Pu8V3u19flPN68TaP8AgR4c+pO8
-	 iUdzHA3zwot8UnqoRuVsluHRG2j4yBUHVcK9vwZgAzfmCtbHHJnyYrw7bkdMB/zPJdo6P
-	 EaRE3uTTGmcsE+/zfdm4qTPf+mkUZzqnpFXoSWBNgejbZaxIID9aViooy8Q3C/O3sPQ==
+	t=1797512928;
+	b=bSSHYM8m5QXgWzCnnwvDxIDoDJv8GlbdPCD7K8yvIa4xgIO2WlhxFXOpbZsEtlB6IWjM
+	 uUmtaxkMApVhr3G8PLiZYPf2hCBgw3g6QOSuCEeE+n5tKdkcYzT4iRYfnaOKfbpxSE8ss
+	 3t9Aokv8z5OYOzpSqwWIll3sQr/IF3aX5rLUC8JoxV4Bs/kJShTYob2bOb9LYw2rmTfH5
+	 tLxV67lUO7MMkoaaEy+07NPCyxq5B170ZeyHbxZm/QETunNCzCS3NURnyLzngCFzmcLxv
+	 mxYXG3KfDDLCGUP4exyk7QBlb32LGOvdy4RvdFJtpxdfIo7h59bVFvfQDsJUHti1jPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512928;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=bK93V3z89S70Mau4Fde7IW9klBJy9DVFaKUbQKgJ+5A=;
-	b=q0jpBNHVil6qfaZLSyDik5NGeoc3oAZKjdnQEjEFXwAhovfXM6halnfyZtmukBX/IR/c
-	 WXT9jovNqJ0oxhovLwkt2BoTWeYhFzSsTWOKPhlssLgzTEkO2Py5xJsKjCzgbshIjUwn5
-	 vajN3Ol6Un2QyLIJQhn95ShgfxeBtN+2saa+X2cUCJNZR0sElBCiwjo5YGJmQvIFd+Rh+
-	 aPLyXCases8kGKakJB57Kn6r6wH60Riu29R9dmRxbVs/O5yIG/Od3m9uLDqV77MSIKkXJ
-	 6dnT4IX2jrmWnr6k6khEdshzsV67oR2fmHnrd+D0a2ArMCdk2+y9PMDLapljvIsxbTA==
+	bh=23LItn83Y/V/tOEdxCVRSnYWD72kZ4uVI7Ohgq0YiAI=;
+	b=waWSZsnacQHW5xokBYFjsh3LUWQIa7Fflb434JJQOMAnZvlmnXVJe/6lQAQLv2qetLbW
+	 5isxtdDPQE7xOwOWXfnVaBYVBDUgdLEy6GPS3p/eREyjr0hbwQP3dGCsm2tWvofikTtEl
+	 8zK5QvBAYo5W24pYM+ZMsJtjQnVVsXX5XMkXmGo9PXd175XWfSOOpAuP5XOiuSfHUugUZ
+	 o3W6Tn/u+HZuC2xxkQOXt5jGSdoAg0KI5j23v8Hg26yAoHGT0tmFzP0h5Dejk3K8TVJhr
+	 P2MdzKNeuvYLp1BYVnbu4MsPPoEwiO6xFTU57GQQDFGiUqQKU/WOQS9vKy8tlvx780A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=a84zxVGL;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jYrRcBoB;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D36A1606A332;
-	Thu, 17 Dec 2026 13:08:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D36A1606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC73606A68D;
+	Thu, 17 Dec 2026 13:08:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC73606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=a84zxVGL
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jYrRcBoB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797512923;
-	bh=UPkuu0ZZMVOCYSC2PoyzWg1LhUj0rFAoYHpEAat2XP0=;
+	s=mail; t=1797512926;
+	bh=7He3HAdBNwQfMVKnpDpFLEhoCvQptxnnzrFUGFU/mIw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=a84zxVGLYp0xuYRUxI7MwVXzHxpvmnSLNagE1RPYsdsHuHJJDnBznFys+iqXpJKc2
-	 XFCdUiuGSgZwDOgXtP/NijAjKWfCFq/ONkzsEwN9WtJi5jT5jaZ9cKwE61beqQD11j
-	 cIcqfmi80cli9VYfQfnk7N2WNe90itEsXL+GKvdZCBu7r2+DgHoRvuOBshmRwE8TeA
-	 TR9qQ0S8rSCq5f+/BDBXz61tzQ5zM53UIjSHJUTh6i2NG4zipV+gyIYOZjn7WGIjCS
-	 SjSDjXG/thRDIhM87/Km0jbHXKjqlBcyHz6Jr6auCLvV+h1oxbHHBC1Hkj4vdVSeRP
-	 yFS092QzQ5Qew==
+	b=jYrRcBoBHCc3Ggn6uwW8UxQmiYbmeF1YEjBCB8pg/EZ6s5meAH7inxIkLhlTic4Vb
+	 JJZpA5HG6FB86/BYmwrS7VmIPS6NkLFrmmS/qYzEQtwj+KvomJGWzW01rxBaaoB4Qn
+	 pGtMbBgYYW98nxIFgcsvdYqAZf7toVbi/c3s09HME1Curbz2lsmRghmwqcQs8rh7rZ
+	 E5D40dt45KbkcRKrjSPJxRIljeutErP20h6e1FGzZXVFdioGfopIXQJhOw8y/TySLw
+	 SoCxcYYadw2bN41OcgYcN7D4qxuFLgZYpI8CHLpz0J7BpAbJN5NKY9tQ150xiRyn8o
+	 bOITXPnzeYKxQ==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 35A9917E03CA;
-	Thu, 17 Dec 2026 14:08:43 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6032517E0EA9;
+	Thu, 17 Dec 2026 14:08:46 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 15:08:35 +0200
-Subject: [PATCH v3 02/24] video/hdmi: Define SPD InfoFrame vendor/product
- field lengths
+Date: Thu, 17 Dec 2026 15:08:39 +0200
+Subject: [PATCH v3 06/24] drm/connector: Remove drmm_connector_hdmi_ini2()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,8 +63,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-2-3e838d2231b2@collabora.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-6-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -74,99 +73,159 @@ To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>,
  Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
 Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Diederik de Haas <diederik@cknow-tech.com>, 
+ =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
+ Igor Paunovic <royalnet026@gmail.com>
 X-Mailer: b4 0.15.2
 
-The HDMI specification defines the SPD InfoFrame Vendor Name and
-Product Description as fixed-size fields of 8 and 16 bytes
-respectively.
+All callers have been converted to the new drmm_connector_hdmi_init()
+signature, so drop the transitional drmm_connector_hdmi_init2() helper
+along with its declaration, EXPORT_SYMBOL() and kernel-doc.
 
-Add defines for those lengths and use them in place of the related
-magic numbers, including the payload offsets and the log format
-precisions.  While at it, fix the continuation line alignment in
-hdmi_spd_infoframe_log().
-
-No functional change intended.
-
-Reviewed-by: Maxime Ripard <mripard@kernel.org>
+Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
+Tested-by: Robin Räber <robin.raebi@gmail.com>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588 Orange Pi 5 Plus, dual HDMI
+Acked-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/video/hdmi.c | 20 +++++++++++++-------
- include/linux/hdmi.h |  7 +++++--
- 2 files changed, 18 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/drm_connector.c | 102 ----------------------------------------
+ include/drm/drm_connector.h     |   9 ----
+ 2 files changed, 111 deletions(-)
 
-diff --git a/drivers/video/hdmi.c b/drivers/video/hdmi.c
-index cd18121afa20..7eeadac2de69 100644
---- a/drivers/video/hdmi.c
-+++ b/drivers/video/hdmi.c
-@@ -304,9 +304,11 @@ ssize_t hdmi_spd_infoframe_pack_only(const struct hdmi_spd_infoframe *frame,
- 	ptr += HDMI_INFOFRAME_HEADER_SIZE;
- 
- 	memcpy(ptr, frame->vendor, sizeof(frame->vendor));
--	memcpy(ptr + 8, frame->product, sizeof(frame->product));
-+	memcpy(ptr + HDMI_SPD_INFOFRAME_VENDOR_LEN, frame->product,
-+	       sizeof(frame->product));
- 
--	ptr[24] = frame->sdi;
-+	ptr[HDMI_SPD_INFOFRAME_VENDOR_LEN + HDMI_SPD_INFOFRAME_PRODUCT_LEN] =
-+		frame->sdi;
- 
- 	hdmi_infoframe_set_checksum(buffer, length);
- 
-@@ -1284,10 +1286,12 @@ static void hdmi_spd_infoframe_log(const char *level,
- 	hdmi_infoframe_log_header(level, dev,
- 				  (const struct hdmi_any_infoframe *)frame);
- 
--	hdmi_log("    vendor: %.8s\n", frame->vendor);
--	hdmi_log("    product: %.16s\n", frame->product);
-+	hdmi_log("    vendor: %.*s\n", HDMI_SPD_INFOFRAME_VENDOR_LEN,
-+		 frame->vendor);
-+	hdmi_log("    product: %.*s\n", HDMI_SPD_INFOFRAME_PRODUCT_LEN,
-+		 frame->product);
- 	hdmi_log("    source device information: %s (0x%x)\n",
--		hdmi_spd_sdi_get_name(frame->sdi), frame->sdi);
-+		 hdmi_spd_sdi_get_name(frame->sdi), frame->sdi);
+diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
+index da0b16f25ac4..e1cd4f720b37 100644
+--- a/drivers/gpu/drm/drm_connector.c
++++ b/drivers/gpu/drm/drm_connector.c
+@@ -682,108 +682,6 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
  }
+ EXPORT_SYMBOL(drmm_connector_hdmi_init);
  
- static const char *
-@@ -1642,11 +1646,13 @@ static int hdmi_spd_infoframe_unpack(struct hdmi_spd_infoframe *frame,
- 
- 	ptr += HDMI_INFOFRAME_HEADER_SIZE;
- 
--	ret = hdmi_spd_infoframe_init(frame, ptr, ptr + 8);
-+	ret = hdmi_spd_infoframe_init(frame, ptr,
-+				      ptr + HDMI_SPD_INFOFRAME_VENDOR_LEN);
- 	if (ret)
- 		return ret;
- 
--	frame->sdi = ptr[24];
-+	frame->sdi = ptr[HDMI_SPD_INFOFRAME_VENDOR_LEN +
-+			 HDMI_SPD_INFOFRAME_PRODUCT_LEN];
- 
- 	return 0;
- }
-diff --git a/include/linux/hdmi.h b/include/linux/hdmi.h
-index 08922d5330d6..7d96821b486d 100644
---- a/include/linux/hdmi.h
-+++ b/include/linux/hdmi.h
-@@ -267,12 +267,15 @@ enum hdmi_spd_sdi {
- 	HDMI_SPD_SDI_PMP,
- };
- 
-+#define HDMI_SPD_INFOFRAME_VENDOR_LEN	8
-+#define HDMI_SPD_INFOFRAME_PRODUCT_LEN	16
-+
- struct hdmi_spd_infoframe {
- 	enum hdmi_infoframe_type type;
- 	unsigned char version;
- 	unsigned char length;
--	char vendor[8] __nonstring;
--	char product[16] __nonstring;
-+	char vendor[HDMI_SPD_INFOFRAME_VENDOR_LEN] __nonstring;
-+	char product[HDMI_SPD_INFOFRAME_PRODUCT_LEN] __nonstring;
- 	enum hdmi_spd_sdi sdi;
- };
- 
+-/**
+- * drmm_connector_hdmi_ini2 - Init a preallocated HDMI connector
+- * @dev: DRM device
+- * @connector: A pointer to the HDMI connector to init
+- * @vendor: HDMI Controller Vendor name
+- * @product: HDMI Controller Product name
+- * @funcs: callbacks for this connector
+- * @hdmi_funcs: HDMI-related callbacks for this connector
+- * @connector_type: user visible type of the connector
+- * @ddc: optional pointer to the associated ddc adapter
+- * @supported_formats: Bitmask of @drm_output_color_format listing supported output formats
+- * @max_bpc: Maximum bits per char the HDMI connector supports
+- *
+- * Initialises a preallocated HDMI connector. Connectors can be
+- * subclassed as part of driver connector objects.
+- *
+- * Cleanup is automatically handled with a call to
+- * drm_connector_cleanup() in a DRM-managed action.
+- *
+- * The connector structure should be allocated with drmm_kzalloc().
+- *
+- * The @drm_connector_funcs.destroy hook must be NULL.
+- *
+- * Returns:
+- * Zero on success, error code on failure.
+- */
+-int drmm_connector_hdmi_ini2(struct drm_device *dev,
+-			     struct drm_connector *connector,
+-			     const char *vendor, const char *product,
+-			     const struct drm_connector_funcs *funcs,
+-			     const struct drm_connector_hdmi_funcs *hdmi_funcs,
+-			     int connector_type,
+-			     struct i2c_adapter *ddc,
+-			     unsigned long supported_formats,
+-			     unsigned int max_bpc)
+-{
+-	int ret;
+-
+-	if (!vendor || !product)
+-		return -EINVAL;
+-
+-	if ((strlen(vendor) > DRM_CONNECTOR_HDMI_VENDOR_LEN) ||
+-	    (strlen(product) > DRM_CONNECTOR_HDMI_PRODUCT_LEN))
+-		return -EINVAL;
+-
+-	if (!(connector_type == DRM_MODE_CONNECTOR_HDMIA ||
+-	      connector_type == DRM_MODE_CONNECTOR_HDMIB))
+-		return -EINVAL;
+-
+-	if (!supported_formats || !(supported_formats & BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444)))
+-		return -EINVAL;
+-
+-	if (connector->ycbcr_420_allowed != !!(supported_formats & BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420)))
+-		return -EINVAL;
+-
+-	if (!(max_bpc == 8 || max_bpc == 10 || max_bpc == 12))
+-		return -EINVAL;
+-
+-	if (!hdmi_funcs->avi.clear_infoframe ||
+-	    !hdmi_funcs->avi.write_infoframe ||
+-	    !hdmi_funcs->hdmi.clear_infoframe ||
+-	    !hdmi_funcs->hdmi.write_infoframe)
+-		return -EINVAL;
+-
+-	ret = drmm_connector_init(dev, connector, funcs, connector_type, ddc);
+-	if (ret)
+-		return ret;
+-
+-	connector->hdmi.supported_formats = supported_formats;
+-	strtomem_pad(connector->hdmi.vendor, vendor, 0);
+-	strtomem_pad(connector->hdmi.product, product, 0);
+-
+-	/*
+-	 * drm_connector_attach_max_bpc_property() requires the
+-	 * connector to have a state.
+-	 */
+-	if (connector->funcs->atomic_create_state) {
+-		struct drm_connector_state *state;
+-
+-		state = connector->funcs->atomic_create_state(connector);
+-		if (IS_ERR(state))
+-			return PTR_ERR(state);
+-
+-		connector->state = state;
+-	}
+-
+-	drm_connector_attach_max_bpc_property(connector, 8, max_bpc);
+-	connector->max_bpc = max_bpc;
+-
+-	if (max_bpc > 8)
+-		drm_connector_attach_hdr_output_metadata_property(connector);
+-
+-	ret = drm_connector_attach_color_format_property(connector, supported_formats);
+-	if (ret)
+-		return ret;
+-
+-	connector->hdmi.funcs = hdmi_funcs;
+-
+-	return 0;
+-}
+-EXPORT_SYMBOL(drmm_connector_hdmi_ini2);
+-
+ /**
+  * drm_connector_attach_edid_property - attach edid property.
+  * @connector: the connector
+diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
+index d9aa372939bd..86fffdbd57d9 100644
+--- a/include/drm/drm_connector.h
++++ b/include/drm/drm_connector.h
+@@ -2803,15 +2803,6 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
+ 			     const struct drm_connector_hdmi_funcs *hdmi_funcs,
+ 			     int connector_type,
+ 			     struct i2c_adapter *ddc);
+-int drmm_connector_hdmi_ini2(struct drm_device *dev,
+-			     struct drm_connector *connector,
+-			     const char *vendor, const char *product,
+-			     const struct drm_connector_funcs *funcs,
+-			     const struct drm_connector_hdmi_funcs *hdmi_funcs,
+-			     int connector_type,
+-			     struct i2c_adapter *ddc,
+-			     unsigned long supported_formats,
+-			     unsigned int max_bpc);
+ void drm_connector_attach_edid_property(struct drm_connector *connector);
+ int drm_connector_register(struct drm_connector *connector);
+ int drm_connector_dynamic_register(struct drm_connector *connector);
 
 -- 
 2.56.0
