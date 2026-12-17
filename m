@@ -1,80 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524532;
-	b=4yJNw2ungNWR+e2OuN8W7QgG2R619Ol9dU8qdnCsvPlH/0EsXo1dQSUqliWz2OarhKA6
-	 mhH/EWvEdzk2TgC0MHcGGAcTWmvREPuEu0Otyqe/uHaStKkNeGq40dVw3edMSM1M3CLSw
-	 SO2/gz57AqKuG8E5udIneog237mR9P6sWIl+sXhUY9nazVcuNg7+ByMmPGZSDRSCcYn2D
-	 tTAmEf8Jp5Ko5io1HPM91NAuZFXqkD56OMdrdJ0QkO+dXrPLlSNFJUJc0zui/ji9c9QDH
-	 BCUGxEt60xrdMFXCFkKV+efg88SoemxfgTfbWextoTRZClYBOSwDZ6EzNeri5okhoqQ==
+	t=1797524553;
+	b=LB1x5FGL9MwEX5tfjVI+EnAJ92bSR+OsZCs91K73jMKUvftfL+Kw5FzO7d9giWRsV+Ai
+	 0RvmveVg/qSoZcFyEW0iFS8L0/YLek1WRmt3NnrY5ZrkUcLQZNR6ZP9vDfGZxQ6dxdbEu
+	 Bpz+zVxnN3KxSb/dLXmBbFoKwtIlTX0angmgsaDjVbaexI3i3kjNapLecUhxYzRn3ls7c
+	 6zPnaZ/8M7PHtwhRBx6qjAtGoHZOx2ZEAJfvqiSQpTRHgMn4Th/ZNoWhe+R6e6AMIlmA+
+	 YR/WRZKQgfVMwm9SWRK9aVamW805SmVv+2yF+1cJyHdZ4UKqqH1VnLJ0mZPkgZAEpBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524553;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=2iVOygqW7TRgBoDpBVR/NEt+/hpO4UVn5p9hN5EAYEc=;
-	b=hpJDnB7mLCuNPflanNfus3vbasTFffMTOVk5fKwxz4bc7vvl9ktvBZvw238UYxbj5gmc
-	 I9V8cGFCmWxZDyREHLE+vnNSuG+IcLQdMPHv1VdG8GPsTW6xWrO4K/qVg/ZwqNkS/yGip
-	 GEUJnkbvKAppgR5Agug8aEfDGqbpeRplTgKSVLUtNGtMPb5WoKdCsH/av5He7N8E84SXI
-	 kivouYqSC1LuWp0KZb5FfLXvdVI8rqNvXkQZZB/x8wlPTkIItzSRaQbe3JmZHjUEV4BWN
-	 aO7Gc8OhBvPHmreSKV2pnMAJEglLPHNWuxybG2FUC6W4S3HYxXYtnItKu5kEOKk7ZMg==
+	bh=XsG/TzQy1Wx1bsqSbDYOrxNO5CHtLoKuyC2a4jDrf7o=;
+	b=LOY9wbwPXyRx6XX0ztSl5rjLRCl/Gfqai9WFFQpFet4qK39QgcyuqHsW4KCEZe9W5Oqx
+	 9lJ21ZWzdZA+P/t+FDTuZpQQ6yATEuf48aCG3fzu1sr3ls/D8tMhFcF8cWg7GmDQOHA+n
+	 1++0SbOvS8w8mQDvZKUOv+q9H+13jFKxPRCjnIYWQVZ6sckWiXf3x4sXHAmmh/63hyFs/
+	 d+xx29FOM3S69+7FBgyNsSj13bANWWaZCemcdxf5J9UBAgNcxYj0Xz2zG+E+nk5KNHHzL
+	 KM0/OsD+Lbld/LAAbED1pSCHl1QgZ1P1wAZBoUghl26Ukjqle5zYcNlts6YMHaUubsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.co.uk;
 	spf=pass smtp.mailfrom=amazon.co.uk;
-	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=cIvEfm5I;
+	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=ny499ASk;
 	arc=none smtp.remote-ip=52.12.53.23
 Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822CD606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:22:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 822CD606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95345606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95345606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=cIvEfm5I
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=ny499ASk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
-  s=amazoncorp2; t=1797524531; x=1829060531;
+  s=amazoncorp2; t=1797524552; x=1829060552;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=2iVOygqW7TRgBoDpBVR/NEt+/hpO4UVn5p9hN5EAYEc=;
-  b=cIvEfm5IltQdDGtx30InqAio4b+vCnwzn/w2mM8r5vIC2wefHGN0MC0Q
-   N+xhbP5QnO+ujWGNW8ifEPR9SG6obj/qEY5WAuRocXgctUz3mbn/Qe5np
-   8+ntDcaF27fORrFu2ydgNH3NzDQiIcl+xGDJXwON/NjKWXEDqrzHGE1K7
-   Mpum5cV2En7ow6RakKhvUWaIej8x4eIk8DUIY1JPdGILou73mcJI/nAKw
-   BbTAFkPKXssTr81XjJKQrVIJa4ma7rovBS4cnknnseF9OnKq14OcsSyd5
-   GDSV5ZrVUBa0EJtrq6S80GgPEqzUojAvKS1VpqDZGhOyMwVLbDfMgFYeG
-   w==;
-X-CSE-ConnectionGUID: WHUv+QIFQXyc9Jr7rWqSGw==
-X-CSE-MsgGUID: ATjeVjx/T0K6c6n8vtyMVQ==
+  bh=XsG/TzQy1Wx1bsqSbDYOrxNO5CHtLoKuyC2a4jDrf7o=;
+  b=ny499ASkp+emCG4HLePQf0iIrgcfxESdlKp+nUyUovn8/xRjhRj0aA99
+   mQlQucan8yq3bBKIcO58qkThO8OlnrxjOFvq3Nff+0L9D/kFAjzRbRbYZ
+   SP899WhFii+YfnfieTflyy1534ESg55NQXhrJbHtxfNlhux8xUEcBefrX
+   D0z7mqHM4WhaFbLdgn4i03+Hl2w2iJkj6LhEH3tn+mkac1arPYrmSuTcp
+   9n4/87faf2NlZpl1loX3SrOI7Ci3tkGtalzEOCIznAQHOffqHg1GbnWxb
+   pIW/c3gX/4Jgp9kC7gtECzI3HvuSwA4mn+MIZKBt8z1Fzs3IHiYpx1Thi
+   g==;
+X-CSE-ConnectionGUID: z+AnOvEcQgiACU1W5c4KJw==
+X-CSE-MsgGUID: 1VxJp72BSVSPzp9KhI44BQ==
 X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37123589"
+   d="scan'208";a="37123627"
 Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:22:08 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:25199]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
- id 7481ac28-36c1-4a54-94f7-b4fda5e95b12; Thu, 17 Dec 2026 16:22:08 +0000 (UTC)
-X-Farcaster-Flow-ID: 7481ac28-36c1-4a54-94f7-b4fda5e95b12
+  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:22:32 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:10849]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
+ id affc2887-610c-48c8-ae1e-7985b283f503; Thu, 17 Dec 2026 16:22:31 +0000 (UTC)
+X-Farcaster-Flow-ID: affc2887-610c-48c8-ae1e-7985b283f503
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
  EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:22:06 +0000
+ Thu, 17 Dec 2026 16:22:31 +0000
 Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:22:04 +0000
+ Thu, 17 Dec 2026 16:22:29 +0000
 From: Jasper Wise <jaspwise@amazon.co.uk>
 To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
 CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
 	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
  Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
-	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, Parav Pandit
-	<parav@nvidia.com>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 02/14] virtio_ring: remove the unused map sync API
-Date: Thu, 17 Dec 2026 16:19:12 +0000
-Message-ID: <20261217161924.1174113-3-jaspwise@amazon.co.uk>
+	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH v3 03/14] virtio: drop the sync operations from virtio_map_ops
+Date: Thu, 17 Dec 2026 16:19:13 +0000
+Message-ID: <20261217161924.1174113-4-jaspwise@amazon.co.uk>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
 References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
@@ -89,20 +89,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
 From: Alexander Graf <graf@amazon.com>
 
-virtqueue_map_need_sync(), virtqueue_map_sync_single_range_for_cpu() and
-virtqueue_map_sync_single_range_for_device() are exported, but no driver
-in the tree calls them. They are the only path into the sync members of
-struct virtio_map_ops, so whoever implements that struct next has to
-decide what those members do with no caller to learn it from.
+With the map sync API gone, sync_single_for_cpu, sync_single_for_device
+and need_sync in struct virtio_map_ops are members the virtqueue never
+calls. vduse is the only implementation in the tree and provides all
+three, and the next implementer has to decide what to put in them.
 
-Remove the three functions, their prototypes and their exports, and the
-DMA sync shims that the virtio userspace harness kept for them. With
-this, virtio_ring no longer exports a way to sync a mapping.
+Drop the three members and their kernel-doc, and remove the vduse
+functions that provided them. vduse_domain_bounce() stays, because
+vduse_domain_map_page() and vduse_domain_unmap_page() bounce through it
+as well. That way the struct asks an implementation for six operations
+instead of nine.
 
 Suggested-by: Michael S. Tsirkin <mst@redhat.com>
 Assisted-by: Kiro:claude-opus-5 checkpatch
@@ -110,150 +111,180 @@ Signed-off-by: Alexander Graf <graf@amazon.com>
 Acked-by: Eugenio Pérez <eperezma@redhat.com>
 Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
 ---
- drivers/virtio/virtio_ring.c     | 89 --------------------------------
- include/linux/virtio.h           |  8 ---
- tools/virtio/linux/dma-mapping.h |  7 ---
- 3 files changed, 104 deletions(-)
+ drivers/vdpa/vdpa_user/iova_domain.c | 20 --------------
+ drivers/vdpa/vdpa_user/iova_domain.h |  8 ------
+ drivers/vdpa/vdpa_user/vduse_dev.c   | 40 ----------------------------
+ include/linux/virtio_config.h        | 20 --------------
+ 4 files changed, 88 deletions(-)
 
-diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index ab7f38fd05b0..4b1757900c57 100644
---- a/drivers/virtio/virtio_ring.c
-+++ b/drivers/virtio/virtio_ring.c
-@@ -3946,94 +3946,5 @@ int virtqueue_map_mapping_error(const struct virtqueue *_vq, dma_addr_t addr)
+diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
+index 28a977248a0d..194f1808688e 100644
+--- a/drivers/vdpa/vdpa_user/iova_domain.c
++++ b/drivers/vdpa/vdpa_user/iova_domain.c
+@@ -439,26 +439,6 @@ static void vduse_domain_free_iova(struct iova_domain *iovad,
+ 	free_iova_fast(iovad, iova >> shift, iova_len);
  }
- EXPORT_SYMBOL_GPL(virtqueue_map_mapping_error);
  
--/**
-- * virtqueue_map_need_sync - check a dma address needs sync
-- * @_vq: the struct virtqueue we're talking about.
-- * @addr: DMA address
-- *
-- * Check if the dma address mapped by the virtqueue_map_* APIs needs to be
-- * synchronized
-- *
-- * return bool
-- */
--bool virtqueue_map_need_sync(const struct virtqueue *_vq, dma_addr_t addr)
+-void vduse_domain_sync_single_for_device(struct vduse_iova_domain *domain,
+-				      dma_addr_t dma_addr, size_t size,
+-				      enum dma_data_direction dir)
 -{
--	const struct vring_virtqueue *vq = to_vvq(_vq);
--	struct virtio_device *vdev = _vq->vdev;
--
--	if (!vq->use_map_api)
--		return false;
--
--	if (vdev->map)
--		return vdev->map->need_sync(vq->map, addr);
--	else
--		return dma_need_sync(vring_dma_dev(vq), addr);
+-	read_lock(&domain->bounce_lock);
+-	if (dir == DMA_TO_DEVICE || dir == DMA_BIDIRECTIONAL)
+-		vduse_domain_bounce(domain, dma_addr, size, DMA_TO_DEVICE);
+-	read_unlock(&domain->bounce_lock);
 -}
--EXPORT_SYMBOL_GPL(virtqueue_map_need_sync);
 -
--/**
-- * virtqueue_map_sync_single_range_for_cpu - map sync for cpu
-- * @_vq: the struct virtqueue we're talking about.
-- * @addr: DMA address
-- * @offset: DMA address offset
-- * @size: buf size for sync
-- * @dir: DMA direction
-- *
-- * Before calling this function, use virtqueue_map_need_sync() to confirm that
-- * the DMA address really needs to be synchronized
-- *
-- */
--void virtqueue_map_sync_single_range_for_cpu(const struct virtqueue *_vq,
--					     dma_addr_t addr,
--					     unsigned long offset, size_t size,
+-void vduse_domain_sync_single_for_cpu(struct vduse_iova_domain *domain,
+-				      dma_addr_t dma_addr, size_t size,
+-				      enum dma_data_direction dir)
+-{
+-	read_lock(&domain->bounce_lock);
+-	if (dir == DMA_FROM_DEVICE || dir == DMA_BIDIRECTIONAL)
+-		vduse_domain_bounce(domain, dma_addr, size, DMA_FROM_DEVICE);
+-	read_unlock(&domain->bounce_lock);
+-}
+-
+ dma_addr_t vduse_domain_map_page(struct vduse_iova_domain *domain,
+ 				 struct page *page, unsigned long offset,
+ 				 size_t size, enum dma_data_direction dir,
+diff --git a/drivers/vdpa/vdpa_user/iova_domain.h b/drivers/vdpa/vdpa_user/iova_domain.h
+index e50e55d1396f..66f14764a5db 100644
+--- a/drivers/vdpa/vdpa_user/iova_domain.h
++++ b/drivers/vdpa/vdpa_user/iova_domain.h
+@@ -48,14 +48,6 @@ int vduse_domain_set_map(struct vduse_iova_domain *domain,
+ void vduse_domain_clear_map(struct vduse_iova_domain *domain,
+ 			    struct vhost_iotlb *iotlb);
+ 
+-void vduse_domain_sync_single_for_device(struct vduse_iova_domain *domain,
+-				      dma_addr_t dma_addr, size_t size,
+-				      enum dma_data_direction dir);
+-
+-void vduse_domain_sync_single_for_cpu(struct vduse_iova_domain *domain,
+-				      dma_addr_t dma_addr, size_t size,
+-				      enum dma_data_direction dir);
+-
+ dma_addr_t vduse_domain_map_page(struct vduse_iova_domain *domain,
+ 				 struct page *page, unsigned long offset,
+ 				 size_t size, enum dma_data_direction dir,
+diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_dev.c
+index f953353b50b4..307ccb71a4b7 100644
+--- a/drivers/vdpa/vdpa_user/vduse_dev.c
++++ b/drivers/vdpa/vdpa_user/vduse_dev.c
+@@ -1049,34 +1049,6 @@ static const struct vdpa_config_ops vduse_vdpa_config_ops_with_suspend = {
+ 	.free			= vduse_vdpa_free,
+ };
+ 
+-static void vduse_dev_sync_single_for_device(union virtio_map token,
+-					     dma_addr_t dma_addr, size_t size,
 -					     enum dma_data_direction dir)
 -{
--	const struct vring_virtqueue *vq = to_vvq(_vq);
--	struct virtio_device *vdev = _vq->vdev;
+-	struct vduse_iova_domain *domain;
 -
--	if (!vq->use_map_api)
+-	if (!token.group)
 -		return;
 -
--	if (vdev->map)
--		vdev->map->sync_single_for_cpu(vq->map,
--					       addr + offset, size, dir);
--	else
--		dma_sync_single_range_for_cpu(vring_dma_dev(vq),
--					      addr, offset, size, dir);
+-	guard(vq_group_as_read_lock)(token.group);
+-	domain = token.group->as->domain;
+-	vduse_domain_sync_single_for_device(domain, dma_addr, size, dir);
 -}
--EXPORT_SYMBOL_GPL(virtqueue_map_sync_single_range_for_cpu);
 -
--/**
-- * virtqueue_map_sync_single_range_for_device - map sync for device
-- * @_vq: the struct virtqueue we're talking about.
-- * @addr: DMA address
-- * @offset: DMA address offset
-- * @size: buf size for sync
-- * @dir: DMA direction
-- *
-- * Before calling this function, use virtqueue_map_need_sync() to confirm that
-- * the DMA address really needs to be synchronized
-- */
--void virtqueue_map_sync_single_range_for_device(const struct virtqueue *_vq,
--						dma_addr_t addr,
--						unsigned long offset, size_t size,
--						enum dma_data_direction dir)
+-static void vduse_dev_sync_single_for_cpu(union virtio_map token,
+-					     dma_addr_t dma_addr, size_t size,
+-					     enum dma_data_direction dir)
 -{
--	const struct vring_virtqueue *vq = to_vvq(_vq);
--	struct virtio_device *vdev = _vq->vdev;
+-	struct vduse_iova_domain *domain;
 -
--	if (!vq->use_map_api)
+-	if (!token.group)
 -		return;
 -
--	if (vdev->map)
--		vdev->map->sync_single_for_device(vq->map,
--						  addr + offset,
--						  size, dir);
--	else
--		dma_sync_single_range_for_device(vring_dma_dev(vq), addr,
--						 offset, size, dir);
+-	guard(vq_group_as_read_lock)(token.group);
+-	domain = token.group->as->domain;
+-	vduse_domain_sync_single_for_cpu(domain, dma_addr, size, dir);
 -}
--EXPORT_SYMBOL_GPL(virtqueue_map_sync_single_range_for_device);
 -
- MODULE_DESCRIPTION("Virtio ring implementation");
- MODULE_LICENSE("GPL");
-diff --git a/include/linux/virtio.h b/include/linux/virtio.h
-index f923e42cfd01..6c9987d5a363 100644
---- a/include/linux/virtio.h
-+++ b/include/linux/virtio.h
-@@ -313,14 +313,6 @@ void virtqueue_unmap_single_attrs(const struct virtqueue *_vq, dma_addr_t addr,
- 				      unsigned long attrs);
- int virtqueue_map_mapping_error(const struct virtqueue *_vq, dma_addr_t addr);
+ static dma_addr_t vduse_dev_map_page(union virtio_map token, struct page *page,
+ 				     unsigned long offset, size_t size,
+ 				     enum dma_data_direction dir,
+@@ -1154,15 +1126,6 @@ static void vduse_dev_free_coherent(union virtio_map token, size_t size,
+ 	free_pages_exact(vaddr, size);
+ }
  
--bool virtqueue_map_need_sync(const struct virtqueue *_vq, dma_addr_t addr);
--void virtqueue_map_sync_single_range_for_cpu(const struct virtqueue *_vq, dma_addr_t addr,
--					     unsigned long offset, size_t size,
--					     enum dma_data_direction dir);
--void virtqueue_map_sync_single_range_for_device(const struct virtqueue *_vq, dma_addr_t addr,
--						unsigned long offset, size_t size,
--						enum dma_data_direction dir);
+-static bool vduse_dev_need_sync(union virtio_map token, dma_addr_t dma_addr)
+-{
+-	if (!token.group)
+-		return false;
 -
- #ifdef CONFIG_VIRTIO_DEBUG
- void virtio_debug_device_init(struct virtio_device *dev);
- void virtio_debug_device_exit(struct virtio_device *dev);
-diff --git a/tools/virtio/linux/dma-mapping.h b/tools/virtio/linux/dma-mapping.h
-index b9fc5e8338e3..eae160ce7142 100644
---- a/tools/virtio/linux/dma-mapping.h
-+++ b/tools/virtio/linux/dma-mapping.h
-@@ -36,16 +36,9 @@ enum dma_data_direction {
+-	guard(vq_group_as_read_lock)(token.group);
+-	return dma_addr < token.group->as->domain->bounce_size;
+-}
+-
+ static int vduse_dev_mapping_error(union virtio_map token, dma_addr_t dma_addr)
+ {
+ 	if (unlikely(dma_addr == DMA_MAPPING_ERROR))
+@@ -1180,13 +1143,10 @@ static size_t vduse_dev_max_mapping_size(union virtio_map token)
+ }
  
- #define sg_dma_address(sg) (0)
- #define sg_dma_len(sg) (0)
--#define dma_need_sync(v, a) (0)
- #define dma_unmap_single_attrs(d, a, s, r, t) do { \
- 	(void)(d); (void)(a); (void)(s); (void)(r); (void)(t); \
- } while (0)
--#define dma_sync_single_range_for_cpu(d, a, o, s, r) do { \
--	(void)(d); (void)(a); (void)(o); (void)(s); (void)(r); \
--} while (0)
--#define dma_sync_single_range_for_device(d, a, o, s, r) do { \
--	(void)(d); (void)(a); (void)(o); (void)(s); (void)(r); \
--} while (0)
- #define dma_max_mapping_size(...) SIZE_MAX
- 
- /*
+ static const struct virtio_map_ops vduse_map_ops = {
+-	.sync_single_for_device = vduse_dev_sync_single_for_device,
+-	.sync_single_for_cpu = vduse_dev_sync_single_for_cpu,
+ 	.map_page = vduse_dev_map_page,
+ 	.unmap_page = vduse_dev_unmap_page,
+ 	.alloc = vduse_dev_alloc_coherent,
+ 	.free = vduse_dev_free_coherent,
+-	.need_sync = vduse_dev_need_sync,
+ 	.mapping_error = vduse_dev_mapping_error,
+ 	.max_mapping_size = vduse_dev_max_mapping_size,
+ };
+diff --git a/include/linux/virtio_config.h b/include/linux/virtio_config.h
+index 69f84ea85d71..eb38c876a628 100644
+--- a/include/linux/virtio_config.h
++++ b/include/linux/virtio_config.h
+@@ -157,16 +157,6 @@ struct virtio_config_ops {
+  *      size: the buffer size
+  *      dir: mapping direction
+  *      attrs: unmapping attributes
+- * @sync_single_for_cpu: sync a single buffer from device to cpu
+- *      map: metadata for performing mapping
+- *      map_handle: the mapping address to sync
+- *      size: the size of the buffer
+- *      dir: synchronization direction
+- * @sync_single_for_device: sync a single buffer from cpu to device
+- *      map: metadata for performing mapping
+- *      map_handle: the mapping address to sync
+- *      size: the size of the buffer
+- *      dir: synchronization direction
+  * @alloc: alloc a coherent buffer mapping
+  *      map: metadata for performing mapping
+  *      size: the size of the buffer
+@@ -179,10 +169,6 @@ struct virtio_config_ops {
+  *      vaddr: virtual address of the buffer
+  *      map_handle: the mapping address that needs to be freed
+  *      attrs: unmapping attributes
+- * @need_sync: if the buffer needs synchronization
+- *      map: metadata for performing mapping
+- *      map_handle: the mapped address
+- *      Returns whether the buffer needs synchronization
+  * @mapping_error: if the mapping address is error
+  *      map: metadata for performing mapping
+  *      map_handle: the mapped address
+@@ -197,16 +183,10 @@ struct virtio_map_ops {
+ 	void (*unmap_page)(union virtio_map map, dma_addr_t map_handle,
+ 			   size_t size, enum dma_data_direction dir,
+ 			   unsigned long attrs);
+-	void (*sync_single_for_cpu)(union virtio_map map, dma_addr_t map_handle,
+-				    size_t size, enum dma_data_direction dir);
+-	void (*sync_single_for_device)(union virtio_map map,
+-				       dma_addr_t map_handle, size_t size,
+-				       enum dma_data_direction dir);
+ 	void *(*alloc)(union virtio_map map, size_t size,
+ 		       dma_addr_t *map_handle, gfp_t gfp);
+ 	void (*free)(union virtio_map map, size_t size, void *vaddr,
+ 		     dma_addr_t map_handle, unsigned long attrs);
+-	bool (*need_sync)(union virtio_map map, dma_addr_t map_handle);
+ 	int (*mapping_error)(union virtio_map map, dma_addr_t map_handle);
+ 	size_t (*max_mapping_size)(union virtio_map map);
+ };
 -- 
 2.50.1
 
