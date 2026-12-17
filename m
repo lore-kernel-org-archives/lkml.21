@@ -1,105 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491523;
-	b=wKpNRyG8Fz53CrzYmNtat89zPWfmqr70imSwhUSa9AOWaNjr1jLQ7FJxDKseGRQuXmve
-	 zOYdfTJx+o0jmQmFOnvvSt8ojcOPYcz/o35rt7SsiJTJr9SB7hW2pxE/f5BwEP5xgCRCq
-	 Vnuzhw8lbRMjzwlcxGIO3xzcvjTSP8bXkyv0Wc94isPtKKAEaY7GxodY/DI6KXWXrGP7j
-	 RDnI88HFs8rzzlaDXxYW/ZR5fR1m64Zr8RRumoo5zogkxl7GDVNPunSTu2lDZ5rfb2R/C
-	 PSoQlMskOEAIQNVe93YrXoDttw/HSRU21IUWi5zL8p9RRrLsoxad+2LGI0HA9LYRemg==
+	t=1797491535;
+	b=tVZPJ+MoICvXy/4RhBiu6UZlg3Ze1qxEa7dwwjhZpbhpRAspWBx+Xnq+jVW+K1kyJ4Nl
+	 ajRAebAGDP9Q4uWOB+21pn4HcahG+mcYlkrsMQZ1N2wfbCCrirXylS6qEqVKG6gWhz0v5
+	 RA3Sj2wO/p++aWD40Xj9AiEDM6s16lNFJq3k9I/yableBZxT6C/hOLcuiuf6WerGCCOKB
+	 CVnqV9+/Hc0BfyY0BAwMws03+nFFMExj5TC4zo2xQ7rUszQRCTN0TE6z3k/qqgzm2Fmng
+	 ER9r+0zAsZQnvPxeQtNIq6zglZCRjDtEBqaERNif7OzH8uLN21tV9kerJPIOtOSUZ8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491523;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=QTVQYyBhmQDNGN+Cv7hFGUL40i6OSnre5G5Yzpd5WxY=;
-	b=aeal17E3g2h6t58vi981lRDIjopRV6o+WcR5pleMnXkn8ASPcg+3uAt7nA+01YoQsM5c
-	 33oetIhCfaiGEsdq7OCsahN72LafUaw7J5TPmpAjEnO/LUx/RVll/I123/GJ9d+8QYD+9
-	 xht35fjS2+x2kaZ2QFWBNu+y48L4RdGCTs08rs0bWCAFtmEAPZ36cjLA5MtcDIoVxOYuj
-	 BjAHf0GTV6RA4/pZevBlQrzPUwwETNXfqGYWB8w9TFo+GpX3V2uGXctymxL1Gxwz50EFm
-	 ux0aOvWpobfUjKV5DtAvB6I1P358yA0QpCCkzzFjcxMFn8HZpN8i2N4H5B3NEZjorRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491535;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=O1kF0CG1En8ab8tPAPJ3tZrg4wOd3821MzMrPZW5WaM=;
+	b=AEoNdVgkZ6jMYUPRSFMEEaMrdu0plsBS5/5aYuN/oDH+rp+PcWAU3taaGdWdHyQNYlB8
+	 r8PmmCsLrc8V8dugVfQhQkKRKJ58LNwha0y3xBy49xOU7RU8K2kmTfEIyn0tssbF1Bjcn
+	 MEjl/Go/rAIjwrjaeQGncOhBcVI39nOTxqobat3BPEKnUdD4VRKgVn2tFB4Zlvp4/RluC
+	 RD5KGag6z6v0v7/anU4I9EkekcDZ6gv5cZAIcrkCLAK5SHk8TaA3+yU20xPTS3HDI8/qq
+	 E8zteBN9rT2O8N2p2Onuouo998a9LZiqHp99UXKLvAzAkiaBFQYWiBkQTSYMzNtMyvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PikP56ge;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLsBWLov;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73643606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:12:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73643606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EECA606A31D;
+	Thu, 17 Dec 2026 07:12:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PikP56ge
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1ded16011so258181a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:12:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797491523; x=1798096323; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QTVQYyBhmQDNGN+Cv7hFGUL40i6OSnre5G5Yzpd5WxY=;
-        b=PikP56geBdU/aRVugzpBxIcodCQYnnj8IN4+lrXYlmo27IxC3jmdaWzXIAfwwmVm01
-         pvacUVrT8DCyTE9mgTwFGkoSYyVX3/Bpp4E49oKSGP7zDLUsOha+/F6snNrkP+mObYmI
-         nOFU8kOCVWhSwAWIdeDLF9p4uGSjjG1W0UKSohGNZjVqvCXyKsA0wXVsv8XVotV0C7E3
-         AZGYuiVXkSJo+/K2RsPQh89iSkvVn9z4IukvitPZKo8yva1MDkKBtp6ffrOzLsjwyoIP
-         Sdx9Cv1QoL1IrrMxDYEM8QLmy8K1Z9QVYxSgo3OcOZQr1E1RpsnrgVPNZGHzN7ppW8MY
-         o6kw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797491523; x=1798096323;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QTVQYyBhmQDNGN+Cv7hFGUL40i6OSnre5G5Yzpd5WxY=;
-        b=SxDcJV32QmoeUHBz59g6O+uIdKob8EhiVM9XE7VaG5K+WdsCtICP9xR0ev5pNJdVqU
-         74pyEw3zywjTYIqtFCU5GiXWqbo4Xpr7cq1hEWhWzYf/qmUYEnjAJuu+1nYEZpy6eKIp
-         3lDgen8ue2yMtGKxPNuksGRkL4cF6mVaRc4jRoJwAOPFftosVBbtrii05yNTiMW6qejr
-         BO4qEJlaOCccdURw+wFwtdtz2rnUAqPzoCMbeCBiWI1pgqaLUsAWcOmmG098IxmB3kOT
-         vk9xO28KDi3h6eNmgMlJ8+S80pY4yVXlQQ5Hm6uzr+dq1CGeUsFUsfIfZv5WIoOaBipS
-         9hSw==
-X-Forwarded-Encrypted: i=1; AL+hErGI2X3tXxxge6JDNjtl+WPRbCWnH+ryrp45H0UMIyrtgUTio8xImprpoqZBePgxgewgTdhs/OCTak2jn4U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE51Zynla0mfraLpSnbl4EWK1lZ8pNCnFv9naUIPDZvL8UISRsS
-	0nMEGLP0o+FVtb6G+nrovu/96qbyibL/rH/wxSneJhCuTroL8zZoY9sQMoAUQAgvWT8=
-X-Gm-Gg: AZFdTZdzIc3Ne6MKgF7Y8ghwOveyfazTGZH9QTwGxuNu4jtfevJPrAKMI+7nzHZhxLw
-	4ii2/hI03Mfo2fwiQSw+6R8EFT3KAHr4ChwC24plG/KHrzCoBBdbB7u7HXBJDIm7vrulFFUC4Tc
-	ZbBURoetkDvmdOO6kpEVG6y+DwPs8GD7wFjAV6F6CKW8slXynm9oJ7dw6JCeRaIDi872k6b7sJr
-	ojOD2Rq53ZfDJMykdv8ZVikcDm30hGXl4xE5dWOCjC4qTEeo2ZKRjDc4gBp9CVKrAlxvZgDcdF/
-	6LdsaYEOiZlPnizZrFbrP0L7rQ57FeIrOCl2PSotQzp6kjvHkW07hTtz2ygtJ89jIXBQ6wQcQiA
-	aSGY36+W732Hrj197nZqxgaJMSlqKu1DYvF0/o2GzCp/w89CIBo5uGoLS/AmqvJ2K8QjOolyMk5
-	KrW/ts10rDZm8N5whUXmMb04zBiEYGbr5KU9Ge9lzL/UbqqrpqB62jBnq4jGGi2N3rh/N7pIyEJ
-	mfod/QVsnI4zVZ3KGj51wm19NGlr4k+GfwSOWK8C/YAA0pNhJNNFDrz0rUbEtYiqpq+gD+FPJr3
-	EvC6K3cg11UzD3GOigy74VDwG7WYTupQ2vPxoA3z3CGLvLnkUpY=
-X-Received: by 2002:a17:90b:33d2:b0:3b4:1ada:3c81 with SMTP id 98e67ed59e1d1-3b970171497mr757996a91.34.1797491522127;
-        Wed, 16 Dec 2026 23:12:02 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b957abb34esm6465826a91.4.2026.12.16.23.12.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:12:01 -0800 (PST)
-Date: Thu, 17 Dec 2026 12:41:58 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Chuan Liu <chuan.liu@amlogic.com>
-Cc: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Subject: Re: [PATCH v2 1/3] opp: Use the first clock for multi-clock
- frequency lookup
-Message-ID: <ayOLPoVclvD2mG6h@vireshk-B250M-D3H>
-References: <20261210-opp_core-v2-0-ee08f482ac24@amlogic.com>
- <20261210-opp_core-v2-1-ee08f482ac24@amlogic.com>
- <def3cb80-7bfc-4011-96ac-ea1bf2239582@oss.qualcomm.com>
- <f6b8951e-3629-4a5a-9141-91b2a7a67c3c@amlogic.com>
- <dabaa604-5375-43a5-add4-3f66c2d5b6ee@oss.qualcomm.com>
- <c80baa1b-362d-4617-8a23-1e39204c7430@amlogic.com>
- <3c628151-b794-4077-9ff5-20f9f121b611@oss.qualcomm.com>
- <86775261-ba4f-4583-b046-412cb1b5480f@amlogic.com>
- <70ae3424-479e-422d-b561-88d7914abcf9@amlogic.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLsBWLov
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2691C1F00936;
+	Thu, 17 Dec 2026 07:12:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797491534;
+	bh=O1kF0CG1En8ab8tPAPJ3tZrg4wOd3821MzMrPZW5WaM=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=SLsBWLoviyORB/7IiXpJcDcRLqxs1y2bom3T8GPeQDDdR+SMwaYgOgVbfxug0oZKj
+	 7xj+TQtlbmdrp5A7lFa4TeKPX6u3HW5/hxPtOUvU1iqDSNGWHZ2l58tgiLBtt18AYa
+	 QhzYp6A56G9TUuQjC/FsAaLLWyVL1mpMGRdXSnULX42cBAvt8fmqsWXfQSJfGhAe8u
+	 +3I9nhtSAcJxygErvaGPLaqQAzNhgXcc5GeuEOfE6CeJj1hcXVWWyMEtm6PF2qic2w
+	 24YbicjEiA4D76fc3AzcWkgkss8o/dIp6QlXpg87LjMoXjOzl8IGjO3o0jt4fHUx5f
+	 dAY53GmiGFAZg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,41 +49,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <70ae3424-479e-422d-b561-88d7914abcf9@amlogic.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/2] dt-bindings: spmi: Add Google LGA SPMI
+ controller
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Vamshi Gajjela <vamshigajjela@google.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Doug Anderson <dianders@chromium.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Jim Wylder <jwylder@google.com>, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, google-soc@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261216094143.440240-2-vamshigajjela@google.com>
+References: <20261216094143.440240-1-vamshigajjela@google.com>
+ <20261216094143.440240-2-vamshigajjela@google.com>
+Date: Thu, 17 Dec 2026 08:12:11 +0100
+Message-Id: <179749153113.21796.693056214841981390.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On 15-12-26, 18:26, Chuan Liu wrote:
-> To make it easier for everyone to assess the impact of changing
-> assert_single_clk to assert_clk_index in dev_pm_opp_find_freq_ceil(), the
-> following is a modification that does not change dev_pm_opp_find_freq_ceil()
-> but instead directly adapts cpufreq-dt to support multi-clock. The following
-> changes have passed testing in both single-clock and multi-clock cases:
-
-IIUC, this is an alternative to the current patchset ?
-
-> diff --git a/drivers/opp/cpu.c b/drivers/opp/cpu.c
-> index 0ea69c5c50016..3070c81fbe6ef 100644
-> --- a/drivers/opp/cpu.c
-> +++ b/drivers/opp/cpu.c
-> @@ -57,9 +57,12 @@ int dev_pm_opp_init_cpufreq_table(struct device *dev,
+On 2026-12-16 15:11 +0530, Vamshi Gajjela wrote:
+> Document the device tree bindings for the SmartDV Technologies MIPI SPMI
+> master controller integrated in Google Tensor SoCs starting with the G5
+> generation (codename: laguna, canonically written as "lga").
 > 
->         for (i = 0, rate = 0; i < max_opps; i++, rate++) {
->                 /* find next rate */
-> -               struct dev_pm_opp *opp __free(put_opp) =
-> -                       dev_pm_opp_find_freq_ceil(dev, &rate);
-> +               struct dev_pm_opp *opp __free(put_opp);
-> 
-> +               if (dev_pm_opp_get_clk_count(dev) > 1)
-> +                       opp = dev_pm_opp_find_freq_ceil_indexed(dev, &rate,
-> 0);
-> +               else
-> +                       opp = dev_pm_opp_find_freq_ceil(dev, &rate);
+> Signed-off-by: Vamshi Gajjela <vamshigajjela@google.com>
+> ---
+> Changes in v3 (dropped Krzysztof's Reviewed-by for re-review):
+> - Make "resets" optional (not required): Tensor G5 has two instances of
+>   this controller IP: one exposes a reset line to the AP, while the
+>   other has its reset managed internally by firmware. In v2 I had focused
+>   on the AP-reset-exposed instance when marking "resets" required.
+> - Add optional "interrupts" and "power-domains" properties.
 
-I think you can just call the indexed version directly without an
-if/else. That should work for a single clk case too ?
+Please send complete bindings, not partial ones which receive review
+being later dropped.
 
-I am more inclined to this now. It simplifies things a lot TBH.
+Best regards,
+Krzysztof
 
 -- 
-viresh
+Krzysztof Kozlowski <krzk@kernel.org>
