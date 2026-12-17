@@ -1,66 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.48.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511981;
-	b=AqrSygPdYBxhCd3Wqw60LgWghyotLjFGEQOzL+EeLN/fsHtMJ/mflce1JAD8s1nPLBUk
-	 MaBLyBt8LpiVTPDFntNpiao84NV8rJIkunmoS816rQNxvIF1kT2eSwnHKSNBSVK4FYSiY
-	 jIJKzZ9Za6xajCn6NwC5P+sMlWuy2ZV3vjxoR84I+oOZV6dyMYoDXkK8vVzcdz9Sa2OpL
-	 KsLnrg5D05OT0pQwNxG3CT4R7b2b0hMgU9HwVDvTHBYWhKiVu2kS4MPq792xU7Tp+zimY
-	 9nXwWuV4c18Yi/aFizQZa26wenC8zr3uqbS5riABVufj8xoTy+hc4zuJrcNOzqLsrMQ==
+	t=1797512066;
+	b=sorbx3b9p7pU9NcEoNYGYFRJfkFWFLsJaW4eHB6EaadxPRIK4mgPNO66uUEmd49H4Jsj
+	 dpXns6OUwG9mjzNriltgd75jCdfrfpM0ro2qkGEL/xBG/EzqbhHKwDtQybbO4FC3QBT0H
+	 kGzaiItBR/qQdMGU7Akr+aPg83Dv9+xi9rB9Yz+pAnbSk8SznfI3aoVpVvnxKbMNBb/66
+	 zUxRx6SpVU5Jj1uKMTLmDOy+c/B5TBmuY1RL2dmwbeIiXvl8RH6MwjRs25wO8J5LwZz4N
+	 uGfVJ49xCRQ1tAwJvzqGaGiKhTwQlUo548s6lHlGyqrOBnQ/mD6XuFRg8D1xZX+De3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511981;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:X-Mailer:From:
-	 To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
-	 Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=9CSqaV+ByK6u2zlHjojqlpkyGxRL1UtYe9W/BgVdN5M=;
-	b=TI77kKnke6wbu529fcErqgOl3r3E4epgZ/KhYgG24D4QQzWL3LjauT3edyZhwRsETaHv
-	 k2qlmwzif4Zm3vbvUahWNW8XCWkAckgSckhra7bBLgXPxPNCGcMTh1f/P95CIv2EPsBF1
-	 SE35PRHaw8IroVmML8rI5t1JHdbgMgu7TIFJ6JGO244Jt8LhU7tUZU7v+xpdB5XP8bfn/
-	 2Ab0tPh67W9hKlE38QnSzCJRC8jkc6BaZzqp8seK6rgaEOg8JQ6V/5pHKu3dyJegKsy0q
-	 o0AEwGnCf7FQrmlrDBbgwklkyCz4miGKDHD2CaGIexUwg0+uTQ4nEsiOV54jgnaq8LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512066;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=woVbXboeMLJu0S09eXk0riIqDVc221JodCjShQJV4Rs=;
+	b=bghBtbd3Ww2OLxsvNaYkZX0pKo1EUr83/kBQfjPdjDJg0dzacW/OY9HF8YWuaY+Ith2f
+	 7pI2PkpwxyKAoXBwvUg/WAR1/EH19q3IoyG0EXHFWSZx1ZwUSuG1/JZlnyUBWthPGlONC
+	 ol2/qI2wfLuyY6YVl9tvORjoqzivZOFuwUk/vrvNFa1jnWazHzj0guRw3UF+oF5MaR9c3
+	 2GpT8d4qiyoP1un1wvYzfXeiyx6EXzoyAR7s62blwlePGwxQhFiQ0lX8D6KKJxwjLOOJ3
+	 1wO4XOLAF5u46tWyOiWiwxODbYjSDTaQICycnl/UFS3Px2A+GbmKvGKjiFBo0LtHRMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asailor.org;
-	spf=pass smtp.mailfrom=rsend.asailor.org;
-	dkim=pass header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=dilyn8Bv;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=RVomqQjN;
-	arc=none smtp.remote-ip=54.240.48.54
-Received: from a48-54.smtp-out.amazonses.com (a48-54.smtp-out.amazonses.com [54.240.48.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="U/JQOTFZ";
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E463606A31D;
-	Thu, 17 Dec 2026 12:53:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E463606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asailor.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.asailor.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CBCE606A31D;
+	Thu, 17 Dec 2026 12:54:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CBCE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=dilyn8Bv;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=RVomqQjN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=asailor.org; t=1797511979;
-	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=9CSqaV+ByK6u2zlHjojqlpkyGxRL1UtYe9W/BgVdN5M=;
-	b=dilyn8BvxQtOyzCdNrZsYJPzzPqaCNSDLafG0YhZfz6Y319sh3YGe/fe9PANDNo8
-	SBjMzkes8zWfYt9q4DkfU9JDv22W7/8Sts0xUTvVTmd6PTFWAKT8pOXWwmNpuuI2eRI
-	pKIll/SilRo7l3oOqdjBgyW3CmIpO7GWxgEMN8pA=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797511979;
-	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=9CSqaV+ByK6u2zlHjojqlpkyGxRL1UtYe9W/BgVdN5M=;
-	b=RVomqQjNn3jPGJcGH+cozzF62xXINI6FUPUAJ+HLO0CxCT4gPf+dkjBa48ghTa2F
-	CtCS8GlCqu/N46/PkInnIdKHnK96HYMqZy4sZd2Ntql9jo06NWgGTHUlML/RQ3JVHx6
-	sTX3+oXsKCyZPso5kuTXGfWcPFkIhzsFh6fI1G3w=
-In-Reply-To: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
-X-Mailer: git-send-email 2.56.1.windows.2
-From: Arthur Saylor <me@asailor.org>
-To: heiko@sntech.de, conor@kernel.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, shawn.lin@rock-chips.com, 
-	linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
-Message-ID: <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=U/JQOTFZ
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jqrMX5BnGzKqc1;
+	Thu, 17 Dec 2026 13:54:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797512056; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=woVbXboeMLJu0S09eXk0riIqDVc221JodCjShQJV4Rs=;
+	b=U/JQOTFZmPXZMrp1y3qHPbE3u64UweS9uQEyqUgelwJn6IC1SffgfimvL8coeiI9eDv0wp
+	MZOxOmovTW7w++CcWAQsJnHKP2YrZ8jKrJK8VZvW0HzXLqIwALYDOxP8eZHYOrjHCm4x+e
+	BZKXQ69qkRqHRbpR6FwcC4NgwYVgQCJPrVsq1Ucnsx+mnTR63GUIklq/iiyvPK16i7ClUO
+	wut8v084lf8zY2BBnyY7mj5KqqPeLmpulwbLgIeTBf6nE4rzeW1U4w8ZsvNQsM/8+47fpc
+	RQMnK8UvROjWh0qbSGosI/Zse8Q/wCGtpNjtC16v2acXvybCYoIvUvTkH0mpmQ==
+Message-ID: <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
+Subject: Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during
+ teardown
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, Matthew Brost	
+ <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>, Philipp
+ Stanner	 <phasta@kernel.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <ckoenig.leichtzumerken@gmail.com>, Maarten Lankhorst	
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Boris Brezillon
+ <boris.brezillon@collabora.com>, Thomas =?ISO-8859-1?Q?Hellstr=F6m?=	
+ <thomas.hellstrom@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
+Date: Thu, 17 Dec 2026 13:54:11 +0100
+In-Reply-To: <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
+References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+	 <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 17 Dec 2026 12:52:59 +0000
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,51 +84,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
-X-SES-Outgoing: 2026.12.17-54.240.48.54
+X-MBO-RS-ID: 64f79b2958a0e3ad949
+X-MBO-RS-META: mzhajh4d7xwtjkdhsucc55pn7jziss5s
 
-On Thu, Dec 17, 2026 at 01:00:03PM +0100, Heiko Stuebner wrote:
-> I _think_ this could also be one of these cases, where just an existing
-> thing was copied.
+On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
+> a single atomic register does not a mutual exclusion primitive
+> make.
 
-Hi Heiko,
+Hm, what does that mean?
 
-Thanks, that's a fair point.
+> The effect of this is that work_run_job and work_free_job could re-queue
+> each other. More pressingly, work_tdr could restart the wqueue entirely,
+> as it might trigger a drm scheduler reset. This means that during
+> drm_sched_fini, a late running timeout job could re-start the work
 
-I looked a bit further into the history of the board. XiGuaPi appears
-to be a community-driven DIY hardware project in China, originally
-offered through small group buys [1]. There may not be a conventional
-company or commercial brand behind it.
+s/timeout/timedout
 
-One possible explanation for the =
-name is that the organizer's online
-handle contains "=E5=8A=AA=E5=8A=9B" =
-(Nu Li in Mandarin), whose initials are "NL".
-The same name also appears in=
- the project's official QQ group (a
-Chinese messaging platform), where the =
-firmware repository [2] was
-shared as the official source.
+Important little difference :)
 
-This is only a possible explanation, though, and I haven't been able
-to confirm the origin of the name directly.
+Or maybe better "timewout worker"?
 
-The NLnet name dates back to =
-the original board support in April 2023
-[3]. I'd prefer to retain the =
-existing compatible for consistency with
-downstream users, provided the =
-prefix is appropriate.
+> queue, queue jobs, and cause a null pointer dereference on sched_rq in
+> the work function.
+>=20
+> To fix this, use SRCU as a handy way to define a critical section during
+> wqueue_start which teardown can synchronise with. pause_submit is
+> replaced with a "running" atomic, which can emulate both the old (but
+> busted on SMP systems) unbalanced starts/stops behaviour, and serve as a
+> teardown flag during drm_sched_fini.
 
-Given the community-driven nature of this project, =
-how would you
-suggest we handle the vendor prefix in this case?
+I would cut the "emulate" wording. It's a more robust replacement for
+the old mechanism.
 
-Thanks,
-Arthur
+> To initialise the SRCU, the drm_sched_init function is lightly
+> refactored. Doing a debug print during -ENOMEM is generally agreed to be
+> not very useful as the print itself will also be unable to allocate, so
+> it's removed altogether.
 
-[1] https://www.right.com.cn/forum/thread-8302811-1-1.html
-[2] https://github.com/6ang996/lede/tree/rk356x-xgp_support
-[3] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d29a=
-abd02922
+The print tries allocate?? O=C3=B4
+
+Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
+these in the past.
+
+>=20
+> @@ -1223,13 +1230,17 @@ void drm_sched_fini(struct drm_gpu_scheduler *sch=
+ed)
+> =C2=A0{
+> =C2=A0	int i;
+> =C2=A0
+> +	atomic_set(&sched->running, -1);
+
+The semantic meaning of -1 did not get clear to me.
+
+What do you need the third state for? Shouldn't true and false be
+sufficient?
+
+> +	/* Wait for all concurrent starts that haven't seen the teardown flag *=
+/
+> +	synchronize_srcu(&sched->srcu);
+
+I think the comment would be unnecessary if 'srcu' had a better name.
+'is_running_srcu_syncer' or sth, and running -> is_running?
+
+
+> =C2=A0	drm_sched_wqueue_stop(sched);
+> =C2=A0
+> =C2=A0	/* Wakeup everyone stuck in drm_sched_entity_flush for this schedu=
+ler */
+> =C2=A0	wake_up_all(&sched->job_scheduled);
+> =C2=A0
+> =C2=A0	/* Confirm no work left behind accessing device structures */
+> -	cancel_delayed_work_sync(&sched->work_tdr);
+> +	disable_delayed_work_sync(&sched->work_tdr);
+
+Is that change for performance reasons? Has the comment above to be
+adjusted?
+
+>=20
+> @@ -1314,9 +1327,14 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
+> =C2=A0 */
+> =C2=A0void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
+> =C2=A0{
+> -	WRITE_ONCE(sched->pause_submit, true);
+> -	cancel_work_sync(&sched->work_run_job);
+> -	cancel_work_sync(&sched->work_free_job);
+> +	int ret;
+> +
+> +	ret =3D atomic_cmpxchg(&sched->running, 1, 0);
+> +	if (!ret)
+> +		return;
+> +
+> +	disable_work_sync(&sched->work_run_job);
+> +	disable_work_sync(&sched->work_free_job);
+
+In JobQueue we do a synchronize_srcu() here to ensure that everyone has
+seen the update. Only this way you know that all workers have really
+stopped once this function returns. Why is that not done here?
+
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(drm_sched_wqueue_stop);
+> =C2=A0
+> @@ -1331,9 +1349,13 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
+> =C2=A0 */
+> =C2=A0void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
+> =C2=A0{
+> -	WRITE_ONCE(sched->pause_submit, false);
+> -	queue_work(sched->submit_wq, &sched->work_run_job);
+> -	queue_work(sched->submit_wq, &sched->work_free_job);
+> +	guard(srcu)(&sched->srcu);
+
+What does the guard achieve here?
+
+> +
+> +	if (atomic_cmpxchg(&sched->running, 0, 1))
+> +		return;
+> +
+> +	enable_and_queue_work(sched->submit_wq, &sched->work_run_job);
+> +	enable_and_queue_work(sched->submit_wq, &sched->work_free_job);
+
+If you unconditionally queue the workers, as we used to do, then they
+will always see the flag in the right state. workqueue ensures
+ordering.
+
+Right?
+
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(drm_sched_wqueue_start);
+> =C2=A0
+> @@ -1345,7 +1367,7 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
+> =C2=A0 */
+> =C2=A0bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
+> =C2=A0{
+> -	return READ_ONCE(sched->pause_submit);
+> +	return !atomic_read(&sched->running);
+
+So how do you interpret -1 here? 0 and -1 are both just "stopped =3D=3D
+true", aren't they?
+
+
+
+
+But in general we're going to the right direction here, thx for working on =
+it
+
+
+Philipp
