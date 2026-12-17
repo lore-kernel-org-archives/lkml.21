@@ -1,71 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.190
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518760;
-	b=RkB4qYHibOKZsgoCKu6NhLRUYPTQC3T2i9lHWXKPQtZ2RWlPEJmqRAi3Ek43N5KMKipG
-	 ZGLhR9bmgjAD8t8NQKheN2TqCSb0MSz+rvqk9edP8P6FPUDMXAgtVhcvrAt95yyLf8uoH
-	 N4O2i2fX30X7+vJ2/t9jLCcy9VI0YfxZvG6W2/GjbjxEA8ye/uomWb55CmRC65o64pfzv
-	 Lmg5rIgkEwEotGAio1ypYfzMWeSzckUOAteahnJf1G2rWvJbQYIWOVLnKB7drodir+dzT
-	 eCf0MyVJ8q12X9QNIejsrdihEKevZPUmjnqrhFSG4de284nINzIFmy4mmoET2wQZRAQ==
+	t=1797518761;
+	b=mek2vsSR7uWFH8AAbvrF5oBh0zf5Twn7W+nHtx4SGTT6zSDeO811oczMpEgr7a91espb
+	 urtTiez7p1xSBB0pmb/MhrrTRhO3eNOM0wbfI48+TUUDEhpl/Ex5akq/h6RbJyO8OW8f5
+	 yLthec/dTsU5KQ8YDZ5ovNzsBtUKhU1Yj5QBe5FA84mXKh72LnmOpW0mQmnqSjDsE6T96
+	 pYhSGnCAx6ilzu1yZY5TeJHT2uxr+sqd2aKfQY5ISPjbNnuO5H/pBHY2dxE5SJENPYWBs
+	 YTScn+A/HjyknCAc9oB+OB6OQKR9SOyOM7Ky3P8mkoAJ2BU3b9kw/R64F6Pf2uZIJMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518760;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518761;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:Content-Language:From:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Hnj5bkn45/Tbnw2tk91X9CLbO9hDsEsjnlXW1sTnr4k=;
-	b=qUmGXuwEPQZc/to/0gkTW72XNF7WoaKSldKwkmVbtTRUg6kwVzTSx9LTvNvkPE4Qa3PM
-	 /OxpJKpWzF3Sz/dUMwGCcNKGN9/7207jTG4O7e/gDVkkM3Tew0KAAqUaEeQPSAp5zzIJh
-	 ZFemCzeWY1CS1p7DZSCvmNPzIEvBJnUuyooBHjNNVuYTUSGbQtJbWNHfHEzVcO/KESd3G
-	 TqL22MGY8mdsFPiR1BHznrPLp4QOwzCITdCQTYQR07Y/sRtCJFA+FHhIkr+fsJQTvGQ68
-	 0bj/EXKc1Nwp9qkGIjvmjXwOx8V47JCia1NPLoCOFVgIk9cRS4cC3AyW6JuN0I5yk+g==
+	bh=ql/XT+ZQap0w1rBYHyeS5DSjtDL+nQCvP9ajx2Cl5r8=;
+	b=q2nCDmMcoF1cnXDjsEhH5LVmYtU4apaBZozUlMP4bpaJQBdJtYH2oU/6ITngoRQ+apug
+	 r1c3LzFL7TPJBivLWH4lDqdCLSptprTuHp2BLrgseWkSc8UHIp32fM4FLsmRqiBhtgynh
+	 Abdf1j4c8hOc9NwAsO6Le+1TdwNoLatHGfWAu54CXbAvQ6J2CbaVkGLY50GwcoqL+biyz
+	 f8lf5cpcCefAhj4jJUbMR+1PUzFwcdSbpU6zYYhqsuZ7XU/F22Bj9QndxaA+8Y5nN8oj9
+	 JpBC2Z5WNQZDSn509aJ5P5Id/ABZjvKbraLKmeAQ6xZbWb7xrVHapHh5ltTBQFiJg7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GbnJRLrI;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mxM+rnjU;
+	arc=none smtp.remote-ip=95.215.58.190
+Received: from mta1.migadu.com (out-190.mta1.migadu.com [95.215.58.190])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1717F606A323;
-	Thu, 17 Dec 2026 14:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1717F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD72E606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD72E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GbnJRLrI
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797518750; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Hnj5bkn45/Tbnw2tk91X9CLbO9hDsEsjnlXW1sTnr4k=;
-	b=GbnJRLrIoV+YOjLScelBRuNrDXBq0QecJc0o3LAfjjgWkvgujZMLkaFLikJl3BxFUtkz8br6Si+XWLtP5szvcu+zcA2x93PlpgnVCUvGtP7zWC5oXMk1ti62esb0XGA8OGVz8yZfN6uKKDbs9JhQKybAtwzGHDUQVVpVVs0tFho=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R421e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHbphi7_1797518702;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHbphi7_1797518702 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 22:45:48 +0800
-From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-To: seanjc@google.com,
-	pbonzini@redhat.com,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	joro@8bytes.org,
-	vasant.hegde@amd.com,
-	suravee.suthikulpanit@amd.com,
-	will@kernel.org,
-	robin.murphy@arm.com
-Cc: x86@kernel.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	iommu@lists.linux.dev,
-	Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Subject: [PATCH 1/2] iommu/amd: Notify KVM when the guest APIC log overflows
-Date: Thu, 17 Dec 2026 22:43:43 +0800
-Message-ID: <20261217144344.508071-2-guanghuifeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261217144344.508071-1-guanghuifeng@linux.alibaba.com>
-References: <20261217144344.508071-1-guanghuifeng@linux.alibaba.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mxM+rnjU
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Jopp1TVwVHGj3+0ZsBRyxrAYzxn7Qme+LKrk+OoTkWQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797518758; v=1; x=1798123558;
+ b=mxM+rnjUHm++pI6FZiTt5P+3Lm8VU6ipyroRzBHYQ2VkAZHl0g+PEy9icnlnLlctoCQLUFbb
+ x8HpXjLSRpifnq7ZYQ/BiC2UqJOw7LAxoOhsUhqUZiY/rvKfQMqV/304Vyt3pztqrPeKJ1nvX9J
+ NUusn51Nz+Mutzw0gRvUfC4Y=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b3f28afe803ff963;
+	Thu, 17 Dec 2026 14:45:58 +0000
+X-Mizu-Trace-ID: b3f28afe803ff963
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <3bc8f915-27ef-4cb9-99d5-cc2bc55bef8f@linux.dev>
+Date: Thu, 17 Dec 2026 14:22:14 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,111 +58,256 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/12] soundwire: mediatek: add MediaTek SoundWire master
+ driver
+To: =?UTF-8?B?VHJldm9yIFd1ICjlkLPmlofoia8p?= <Trevor.Wu@mediatek.com>,
+ Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
+ =?UTF-8?B?V2VpeWkgSHNpZWggKOisnee2reavhSk=?= <Weiyi.Hsieh@mediatek.com>,
+ David Cemin <dcemin@nvidia.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the GA log overflows, the IOMMU discards new log entries but still
-updates the vAPIC backing page IRR (IOMMU spec 48882 Rev 3.10, MMIO
-Offset 2020h[GALOverflow]), so the interrupt itself is not lost.  What
-is lost is the wakeup notification carried by the discarded entry: the
-target vCPU may be blocked and nothing tells KVM to wake it.
-Restarting the log alone never recovers those wakeups, a gap left by
-commit af47b0a24058 ("iommu/amd: Handle GALog overflows").
 
-Add amd_iommu_register_ga_log_overflow_notifier() and route the GA
-overflow_handler through a wrapper that restarts the log and then
-notifies unconditionally: the callback runs after the restart attempt,
-whether or not the log was successfully restarted, since the discarded
-wakeups need compensating either way.  Only the GA path is wrapped.
-The notifier is published with rcu_assign_pointer() and called under
-rcu_read_lock(), so synchronize_rcu() in the unregister path waits for
-in-flight threaded GA log IRQ handlers before the callback can
-disappear.
+> Thank you for your review. Please find my inline responses. This is our
+> first time submitting the SoundWire manager driver, so any suggestions for
+> structural revisions would be appreciated. 
 
-Fixes: af47b0a24058 ("iommu/amd: Handle GALog overflows")
-Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
----
- drivers/iommu/amd/iommu.c | 31 ++++++++++++++++++++++++++++++-
- include/linux/amd-iommu.h |  4 ++++
- 2 files changed, 34 insertions(+), 1 deletion(-)
+Happy to help. I must be the only fossil left from the initial SoundWire
+contribution :-)
 
-diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-index 0f04013f590d..4b43bc5680c0 100644
---- a/drivers/iommu/amd/iommu.c
-+++ b/drivers/iommu/amd/iommu.c
-@@ -25,6 +25,7 @@
- #include <linux/delay.h>
- #include <linux/amd-iommu.h>
- #include <linux/notifier.h>
-+#include <linux/rcupdate.h>
- #include <linux/export.h>
- #include <linux/irq.h>
- #include <linux/irqchip/irq-msi-lib.h>
-@@ -1053,6 +1054,34 @@ int amd_iommu_register_ga_log_notifier(int (*notifier)(u32))
- }
- EXPORT_SYMBOL(amd_iommu_register_ga_log_notifier);
- 
-+static void (* __rcu iommu_ga_log_overflow_notifier)(void);
-+
-+void amd_iommu_register_ga_log_overflow_notifier(void (*notifier)(void))
-+{
-+	rcu_assign_pointer(iommu_ga_log_overflow_notifier, notifier);
-+	if (!notifier)
-+		synchronize_rcu();
-+}
-+EXPORT_SYMBOL_GPL(amd_iommu_register_ga_log_overflow_notifier);
-+
-+static void iommu_notify_ga_log_overflow(void)
-+{
-+	void (*notifier)(void);
-+
-+	rcu_read_lock();
-+	notifier = rcu_dereference(iommu_ga_log_overflow_notifier);
-+	if (notifier)
-+		notifier();
-+	rcu_read_unlock();
-+}
-+
-+static void amd_iommu_ga_log_overflow_handler(struct amd_iommu *iommu)
-+{
-+	amd_iommu_restart_ga_log(iommu);
-+	/* Dropped entries still leave their interrupts pending in vAPIC IRR. */
-+	iommu_notify_ga_log_overflow();
-+}
-+
- static void iommu_poll_ga_log(struct amd_iommu *iommu)
- {
- 	u32 head, tail;
-@@ -1169,7 +1198,7 @@ irqreturn_t amd_iommu_int_thread_galog(int irq, void *data)
- #ifdef CONFIG_IRQ_REMAP
- 	amd_iommu_handle_irq(data, "GA", MMIO_STATUS_GALOG_INT_MASK,
- 			     MMIO_STATUS_GALOG_OVERFLOW_MASK,
--			     iommu_poll_ga_log, amd_iommu_restart_ga_log);
-+			     iommu_poll_ga_log, amd_iommu_ga_log_overflow_handler);
- #endif
- 
- 	return IRQ_HANDLED;
-diff --git a/include/linux/amd-iommu.h b/include/linux/amd-iommu.h
-index 5c9dcf720f84..dd3df4bbfaea 100644
---- a/include/linux/amd-iommu.h
-+++ b/include/linux/amd-iommu.h
-@@ -29,6 +29,7 @@ static inline void amd_iommu_detect(void) { }
- 
- /* IOMMU AVIC Function */
- extern int amd_iommu_register_ga_log_notifier(int (*notifier)(u32));
-+void amd_iommu_register_ga_log_overflow_notifier(void (*notifier)(void));
- 
- extern int amd_iommu_update_ga(void *data, int cpu, bool ga_log_intr);
- extern int amd_iommu_activate_guest_mode(void *data, int cpu, bool ga_log_intr);
-@@ -42,6 +43,9 @@ amd_iommu_register_ga_log_notifier(int (*notifier)(u32))
- 	return 0;
- }
- 
-+static inline void
-+amd_iommu_register_ga_log_overflow_notifier(void (*notifier)(void)) { }
-+
- static inline int amd_iommu_update_ga(void *data, int cpu, bool ga_log_intr)
- {
- 	return 0;
--- 
-2.43.7
+>>> The manager is based on the Cadence SoundWire IP, and its master
+>>> control
+>>> port registers largely follow the Cadence layout. This driver still
+>>> does
+>>> not use cadence_master.c, because the control flow verified on this SoC
+>>> differs from what that code provides to its existing users. The flow in
+>>> cadence_master.c might work on this SoC as well, but checking every
+>>> aspect
+>>> of it here would take significant effort. Supporting the verified flow
+>>> in
+>>> cadence_master.c would need many new options in shared code that I
+>>> cannot
+>>> test with its other users. Keeping the IP control in a separate file
+>>> avoids
+>>> disrupting them, and also makes it easier to follow any future
+>>> customization of the IP by MediaTek.
+>> I must admit I find a number of directions controversial, specifically
+>> this suggestion to fork and re-implement the Cadence IP support.
+>>
+>> It's possible that it's the right decision in the end, but you'll have
+>> to explain why with technical details. It wouldn't hurt e.g. to describe
+>> what parts of the IP are used differently. IIRC the Cadence IP has been
+>> around since 2015 and it's rather small. I find it surprising that you'd
+>> find ways to use it in completely incompatible ways requiring
+>> duplication of everything.
+>>
+>> One difference that I see in patch 2 is the use of polling for commands
+>> v. an interrupt. That's a valid use of the IP, but I don't see this as a
+>> good-enough reason to introduce a different module that uses the same
+>> register layout, the same MIPI DisCo properties, the same concept of
+>> ports and PDIs.
+>>
+> 
+> Initially, we did not process commands using FIFO and only verified the
+> polling flow. We also enabled the wakeup interrupt, which was masked and
+> blocked wake in cadence_master.c. These are the primary differences I
+> identified at the beginning.
+> 
+> Notably, we had never verified the interrupt flow before. As I mentioned in
+> the cover letter, the flow in cadence_master.c is potentially acceptable
+> for us, but it requires more time to evaluate its feasibility.
+> Consequently, I decided to take a shortcut for bring-up and create another
+> file for MediaTek's usage.
+
+I believe it'd be in everyone's interest to identify differences and
+make the behavior configurable. You could e.g. have a flag passed to the
+Cadence IP that specifically enables wake interrupts, message
+interrupts, etc.
+
+> As you mentioned, there will be two modules that utilize the same register
+> layout. If you strongly disagree with the partition, we can evaluate
+> whether to adopt the existing cadence_master flow instead or determine if
+> we can fork the existing function to ensure that we can replace the same
+> register control in the MediaTek driver with APIs defined in
+> cadence_master.c. After completing either action, there will be no cadence
+> layout shown in the MediaTek driver.
+
+I think at the very least we should keep the register definitions common
+in the header file. That's the minimum bar for me. Then a set of helpers
+such as read/write, etc.
+
+>> At the same time, the calculation of block offsets and bandwidth
+>> allocation isn't dependent on the Cadence IP, that should be indeed part
+>> of a Mediatek-only module - just like Intel did.
+>>
+> 
+> Currently, there is no significant difference in introducing the necessity
+> of implementing the MediaTek private allocation method. We are using
+> generic_bandwidth_allocation.c and a post-fix to meet our requirements.
+
+ok, good to know.
+
+>> An additional comment beyond the code partitioning/reuse open is "how is
+>> this IP connected to the rest of the system"?
+>>
+>> - Patch 11 introduces a stand-alone _HID ACPI device, that's something
+>> we haven't seen so far. I see this as raising interesting suspend-resume
+>> problems if there's no parent-child relationship with the rest of the
+>> audio subsystem. I didn't see any mention of suspend-resume btw, which
+>> is probably 90% of the job for a controller driver...
+>>
+> 
+> We are revising the suspend/resume flow to incorporate support for clock
+> stop mode. Additionally, the power/clock control method is still under
+> investigation. This is why you do not see the suspend/resume control in the
+> series. The suspend/resume flow will be managed by the PM ops in the
+> SoundWire controller driver.
+> 
+>> - In addition, it wouldn't hurt to describe how data will flow from the
+>> audio subsystem to the PDIs and data ports. The Cadence IP was
+>> deliberately designed to allow for all sorts of connections, be they
+>> DMAs, FIFOs, you name it. I see a description of data ports as PGAs, a
+>> demux to reach PDIs, but nothing about the host-facing connections.
+>> Somehow there's got to be a DAPM graph continuity with some elements of
+>> this IP tied to FEs, BEs and DAIs, no?
+>>
+> 
+> The connections are established within the machine driver, with PDI
+> connecting to the interconnection like other MediaTek I/O interfaces. I
+> have included an ascii-art style diagram and additional details at the end
+> of the email.
+> 
+>> And before you say "this is all addressed in the other patchset", I did
+>> look at those additional 15 patches and found *another* ACPI NVDA9022
+>> _HID, and yet another platform device for the machine driver. So 3
+>> platform devices and still no power management?
+>>
+> 
+> As I mentioned above, discussions regarding mtcmos and clock control flow
+> are still ongoing. As a result, no power management features have been
+> introduced in either series.
+> 
+>> Can I please ask that you show with ascii-art or simple text how the
+>> various parts are connected? Also a tentative plan on if/when power
+>> management would be introduced would help review. Thanks!
+>>
+> The power management reworking is expected to be completed within one
+> month, making it ready in Q1 2027. Consequently, power management is
+> scheduled to be sent after the base series is merged and the mtcmos/clock
+> control flow is finalized; it will be sent in H1 2027.
+
+I understand this is still a works-in-progress and I can't blame you for
+sharing the power management details at a later time - we did exactly
+the same thing back in the day for Intel.
+
+What I was asking is more a description of how those platform devices
+interact, when then are created/registered, etc. The main question I
+have is how the machine driver is probed and which components are
+provided by which platform driver. A simple ascii-art such as the one
+below would be enough, not asking for a wikipedia entry.
+
+> The following details how ASoC routes are constructed. I hope this
+> information is helpful for your review.
+
+it's very useful indeed, thanks for sharing the details. See additional
+questions below.
+
+> The simple DAPM graph for the existing MediaTek driver, excluding
+> SoundWire, is constructed as follows.
+> 
+>  FE                                  BE            Codec
+>         +-- Interconnect ---+
+>         |                   |
+> +---+   |  +---+     +---+  |   +-- ETDM --+   +-- Codec -+
+> |DLy|----->|Ixx|---->|Oxx|----->|          |-->|          |
+> +---+   |  +---+     +---+  |   |          |   |          |
+>         |                   |   |          |   |          |
+>         |                   |   |          |   |          |
+> +---+   |  +---+     +---+  |   |          |   |          |
+> |ULy|<-----|Oxx|<----|Ixx|<-----|          |<--|          |
+> +---+   |  +---+     +---+  |   +----------+   +----------+
+>         | Switch per pair   |
+>         +-------------------+
+> 
+> 
+> The DAPM graph that introduces SoundWire support is similar to the other
+> existing drivers, as shown below.
+> 
+>  FE                                      BE                   Codec
+>         +-- Interconnect ---+   +-- SoundWire mgr --+   +---SDW codecs---+
+>         |                   |   |                   |   |                |
+> +---+   |  +---+     +---+  |   |  +----+     +---+ |   |  +---+         |
+> |DLx|----->|Ixx|---->|Oxx|-------->|PDIx|---->|DPx|------->|DPx|         |
+> +---+   |  +---+     +---+  |   |  +----+     +---+ |   |  +---+         |
+>         |                   |   |                   |   |                |
+>         |                   |   |                   |   |                |
+> +---+   |  +---+     +---+  |   |  +----+     +---+ |   |  +---+         |
+> |ULx|<-----|Oxx|<----|Ixx|<--------|PDIy|<----|DPy|<-------|DPy|         |
+> +---+   |  +---+     +---+  |   |  +----+     +---+ |   |  +---+         |
+>         | Switch per pair   |   |                   |   | Amps/jacks/mics|
+>         +-------------------+   +-------------------+   +----------------+
+> 
+
+That's very useful and should be kept in the patch documentation.
+
+> The SoundWire manager's ASoC component models the PDI-to-DP routing. 
+> For PDI2–PDI6 (playback) the route is PDIn -> PDIn Demux -> DPx. 
+> For PDI7–PDI15 (capture) it is DPx -> PDIn Mux -> PDIn. 
+> A PDI is connected to at most one DP. The component then adds DPx ->
+> SDWn_PlaybackM and SDWn_CaptureM -> DPx for each DAI.
+> BRA support is not included in this series, so the BRA PDIs have no DP
+> routing. Only their AFE-side widgets and routes are present.
+
+Ah this is useful and should be added to the patch documentation. In the
+Intel implementation, the PDIs are just an interface for DMAs. The
+mux/demux isn't used at all - I don't recall exactly why.
+
+IIRC the PDI concept was introduced so that the same content could be
+split on different ports, or conversely to merge data provided by
+different microphones. In the end it didn't quite work when peripherals
+were located on different links so we moved the mux/demux to a higher
+level in the Intel DSP.
+
+I don't have any objections if you chose a different path supported by
+the IP. What I find surprising though is that each PDI is mapped to "at
+most one DP". What's the point of introducing a mux/demux control then?
+Or did you mean "at least one"?
+
+> Which AFE interconnect I/O port a PDI uses is SoC integration detail, so
+> those routes (for example O150 -> PDI2, PDI7 -> I168) are in the machine
+> driver. 
+> The I/O port widgets, the ‘Oxxx Iyyy Switch mixers’ and the FE-to-port
+> routes are on the ASoC side, as in the existing MediaTek drivers.
+
+You lost me here. Is the Ixx-Oxx connection hard-coded (which is how I
+interpret the 'SoC integration detail' wording) or configurable by
+users? In the latter case, would there be a default?
+
+I remember in the Baytrail timeframe we relied on such switches and
+always had 'no route' error messages when users didn't provide settings
+for ALSA controls.
+
+> The machine driver builds the BE links, and their codec mapping uses the
+> common soc_sdw_utils helpers, as Intel sof_sdw does.
+
+ok
+
+> User space selects the route by setting the ‘Oxxx Iyyy Switch’ controls and
+> the PDI demux/mux select. When an FE opens, DPCM walks the DAPM graph from
+> the FE DAI and connects the BE DAI that the enabled routes reach.
+
+I think that statement answers to my question on the Oxxx Ixxx switches,
+but still not clear on PDI mux/demux.
+
+
 
