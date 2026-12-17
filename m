@@ -1,56 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530852;
-	b=3WhZJy0wT/GTBA/LGDH2+ynTNL8AvmTAs0bU/kjD1CWB2LmqROimjUx5o7PTQnY3JDRs
-	 IvHNNwDARC+fgeKO6cy3bykiJDdIHdip8wjQTJBHbzRQAH4ZbQJpQOO9jVTJ+AobsWMdG
-	 iUcvYuxbBFr9DoJDEgsSfraHwc4KzhRSMH0o2edaH9b6OmfB2MY+dEuj4t/C0nGBoOic3
-	 nk+E+tJu3dNS6x1yh5/XkBWHOOeCHcN9tpal1DXPlX1SlQFdZqawNyBJ3jm4iaqDC+PT2
-	 COlA6wnze1/dYZB4T2Ynr0BEjcKjXHTAzeZdT3osid1n3KqOE8Ib9RVCJqjzhCMCFLg==
+	t=1797530907;
+	b=hzI/yHNWTt3nli6/SMWPEcUTkMFrzT3XMV9txjpI/bZBn8LVlG43hOBZBID8KhS9xUrQ
+	 RKdwx8auu/e3JoRtMHO6mA+YbU9JaLLsjNsI46xtG92C5eeN0g/2c0PReJ8UhMZysZ7pv
+	 yI3O0Iyf+KC4+UaKFkPBdKa2XOaP26ROZSVEUNMPg0aGuCE7fkrRf3bz+wT6onONUckS1
+	 0T0WKyJEPb6iCatT+qmWmr13F+JTRosjjBEYufRZXZ1nmcGmcjsxdef14Tbr2TEOIVuf+
+	 zfjRaTFUtX24j+OgfCV/pvGc36t6b5c2R4iEIEkuVEUgn3p52HLPt0YjypoRQo2b6VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530907;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=koRbFGkB1zjE0Vh3BvK4xjrsnK4jsMH265DthS2xuy0=;
-	b=oYIdk7sF1cAA+jaFF7s+TDDyu6gfjmky4agLCz9XiGZ7xHN8chrNtrMxJR1a0EjGtACO
-	 DAAB2a9GxO95rMxhNF+VOKMtYROvELOv9kaqVR9gSInazMWWhqxMzfI+w0Xm2OGRrDMkM
-	 jsBj0R769Pr7qMBE8MnWJhdT2W9052Mpj6R/1u6fDNp3M9iQiNLL6Gsq7rRRTBbApf+CY
-	 AoRWFIhVzftmiFruD0T57t7/T1MRXqygQoOQ7wZrR+ZXOl3vOEgNIgBpklh1x5fCSdBlB
-	 F4Y8KspOfwONVkXqeYK60VSxMHHpYkBbp32noKss2v+6CT5pShiHQCW7LURy7KZA2iQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yMvWUSGZfNCxKjxOsTOIdYjQZhKsCrtL10t3w9DyUw4=;
+	b=UPoj0zXPo9sLvC6hm9rv3LbBtroRYSaF9yUAu7cGV+eZINc9NjOBFdVEzTfx20H8d6UW
+	 QFt06G4wEpub4tYt/RQ4RugWHlqY5k/RBBJqZGZlr7rW3XZTSiarM1IW+SHsjcUhXc8Wj
+	 1JMG8v7kQ/Z3bv+3SNTxCAGdgmwM5MZ4SWFcNfFY3WMt+flwK+eIc+Wa+fueh6nKzbPkd
+	 etujwK8Op6vLZ7+RZaAtUos3NOcu3qHJop4y6msmvvunhYdWkWBGJwQ1hCom59Sw3wCvR
+	 da7yNFAh3oUsb+F8fPXr5Kk+BmOlLvVkCaJcn1pDxw44qGjStipMqKSAMOtoVraeUkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0OrI4JW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ5cq9vy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44046606A31D;
-	Thu, 17 Dec 2026 18:07:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9912606A31D;
+	Thu, 17 Dec 2026 18:08:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0OrI4JW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABDE91F000D9;
-	Thu, 17 Dec 2026 18:07:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ5cq9vy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430601F000D9;
+	Thu, 17 Dec 2026 18:08:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530851;
-	bh=koRbFGkB1zjE0Vh3BvK4xjrsnK4jsMH265DthS2xuy0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=g0OrI4JWTb8P7ECMHhwPiIXf873IUrPxicf4BRQQHLJa43DawhGTe+kfQJPdhvBKo
-	 9wAwqoJF8lyW0jQ38GSW1s9mxlXW+OIzfximR5raPdXPMpFaoAmkUcpoec0ABswza2
-	 5CzwyGFAbhSxWjkHJzgMph2EEAj3l6MstlhGgO4L8npqbEvGG9sEEMd9XEXpMACdfJ
-	 +E+VvH2M9CdNoCsO2f5G0FFy/Yz21rq23tjFk/WXLQAwlCkaGBWf//DXyHj2ja7cRR
-	 AeWfyAlGLK4e8V8RhGDER1o/ICso9IB4SLgL/F+sfgYmRIAMEBr6jSWSBv6Gx4jkhk
-	 pxHpVAfqxWMgg==
-Date: Thu, 17 Dec 2026 12:07:30 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: linux-pci@vger.kernel.org
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Leon Romanovsky <leonro@nvidia.com>,
-	Hans Zhang <18255117159@163.com>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	linux-kernel@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>
-Subject: Re: [PATCH v1 0/3] PCI: Replace whitelist/blacklist
-Message-ID: <20261217180730.GA2761905@bhelgaas>
+	s=k20260515; t=1797530907;
+	bh=yMvWUSGZfNCxKjxOsTOIdYjQZhKsCrtL10t3w9DyUw4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MQ5cq9vyU+yopcI9Af70hUUgTdP4+FAu11crkxeMsIAUO97+3Sma/WlOmyDIQE9AX
+	 058eORbRRrno/ypL24INug3IYYw/PL5UOJzeibxpyExL8+NtRZcH54iPtbpYDTPfTb
+	 4C5w753Xwmw6t3mj+/s4gFGqVY4eSEc6EiVoZgMKtu3ECbEUlSDWQPFmKkqa+xsJEF
+	 c6u0hXI9yGziWr4GPXNpHF2kRuYRq5jCh2gkhLg6/Fd0troFyhrvCAJrAV0ziP9kQ7
+	 d53avA5ySF/nYPnsmguJC0OBC/gmPcFq5uW2EEaUCE7ipm59IJiPAwRFspu0g+1nmR
+	 jKJklk/sVQzZw==
+Date: Thu, 17 Dec 2026 12:08:25 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: kuba@kernel.org, netdev@vger.kernel.org, idosch@nvidia.com,
+	rafal@milecki.pl, conor+dt@kernel.org,
+	bcm-kernel-feedback-list@broadcom.com, davem@davemloft.net,
+	pablo@netfilter.org, phil@nwl.cc, linux-doc@vger.kernel.org,
+	jonas.gorski@gmail.com, linux-kernel@vger.kernel.org,
+	andrew+netdev@lunn.ch, bridge@lists.linux.dev,
+	skhan@linuxfoundation.org, krzk+dt@kernel.org, fw@strlen.de,
+	rdunlap@infradead.org, andrew@lunn.ch, corbet@lwn.net,
+	edumazet@kernel.org, coreteam@netfilter.org, olteanv@gmail.com,
+	horms@kernel.org, razor@blackwall.org,
+	netfilter-devel@vger.kernel.org, devicetree@vger.kernel.org,
+	pabeni@redhat.com
+Subject: Re: [PATCH net-next v3 1/8] dt-bindings: net: describe the Northstar
+ flow accelerator
+Message-ID: <179753090441.622476.8926834397978768592.robh@kernel.org>
+References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
+ <20261209203411.1103378-2-florian.fainelli@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,23 +70,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210232256.2020426-1-bhelgaas@google.com>
+In-Reply-To: <20261209203411.1103378-2-florian.fainelli@broadcom.com>
 
-On Thu, Dec 10, 2026 at 05:22:53PM -0600, Bjorn Helgaas wrote:
-> Rename whitelist -> allowlist, blacklist -> denylist.
-> 
-> Bjorn Helgaas (3):
->   PCI/P2PDMA: Rename whitelist -> allowlist, blacklist -> denylist
->   PCI: Rename whitelist -> allowlist, blacklist -> denylist
->   PCI/ASPM: Rename pcie_aspm_sanity_check() to pcie_allow_aspm()
-> 
->  drivers/pci/controller/vmd.c |  2 +-
->  drivers/pci/p2pdma.c         | 50 ++++++++++++++++++------------------
->  drivers/pci/pci-pf-stub.c    | 10 ++++----
->  drivers/pci/pci.c            |  4 +--
->  drivers/pci/pcie/aspm.c      | 22 ++++++++--------
->  drivers/pci/vpd.c            | 30 +++++++++++-----------
->  6 files changed, 59 insertions(+), 59 deletions(-)
 
-I squashed the first two and applied on pci/p2pdma to avoid conflicts,
-and applied the last on pci/aspm, all for v7.5.
+On Wed, 09 Dec 2026 12:34:04 -0800, Florian Fainelli wrote:
+> Describe the BCM4708/BCM53011/BCM53012 accelerator register resource and
+> the GMAC2 consumer phandle. The accelerator is inline on switch CPU port
+> 8 (IMP0); GMAC0 and GMAC1 bypass it. Document the additional port 5
+> (IMP1)/GMAC0 CPU connection for exceptions that cannot safely traverse
+> the inline lookup. Keep existing boards unchanged unless their topology
+> explicitly opts in.
+> 
+> The accelerator registers belong to the AXI MAC + flow accelerator block
+> and sit in the 4 KiB BCMA window of the GMAC3 core, outside of the range
+> described for the GMAC3 node. BCMA GMAC nodes have no compatible string,
+> so select the controller schema when the FA phandle is present.
+> Describe the complete node using the common Ethernet schema, one
+> required register range and the optional MDIO child. Reject unknown
+> properties and inherit the common Ethernet node-name constraints;
+> document GMAC2 eligibility without encoding its unit address.
+> 
+> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+> ---
+> Changes in v3:
+>   - Address Rob Herring's review by replacing the FA-only fragment with a
+>     complete BCMA GMAC controller schema. Reference the common Ethernet and
+>     MDIO schemas, require one register range, and reject unevaluated
+>     properties.
+>   - Remove the exact ethernet@26000 node-name constraint and use plain
+>     descriptions. Keep the GMAC2-only physical connection documented and
+>     add a complete GMAC example.
+>   - Validate both examples, 176 GMAC nodes from 44 existing Northstar board
+>     DTBs, standard MAC/NVMEM/PHY/MDIO properties and malformed cases,
+>     including the old unknown-property acceptance reproducer.
+> 
+>  .../bindings/net/brcm,bcm4708-fa.yaml         | 52 ++++++++++++++++++
+>  .../bindings/net/brcm,bcm5301x-gmac.yaml      | 55 +++++++++++++++++++
+>  MAINTAINERS                                   |  2 +
+>  3 files changed, 109 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
+> 
+
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
