@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797481853;
-	b=L1Zsw9us4+Kt4PhJdvKc4QST6b7WASr8UUWpVejRJcnlYP2WRIpnAQq4iI+8dwzQD9Oe
-	 7Qa69jWokqvl0aYyIS3bqps8JFmVvxbJl//Jewv57ffpUuH8MG/CedJ2dFuccGPdHM0iL
-	 18Sh4UoOZ6vnNtfQXfD0XA5BlttpcUsn99wm31jf6CwrbwZfFo9yz4QpI83EjPRtJvrtI
-	 cV+iwB0GMMap4as3xh38aY/P3Byi6NzFemAQziyWIq+YwrIoEwhOd9HJKUhrufSsFJ8ro
-	 RUqPLsTz7UivXTsy6MMyz7GyvBhOlLXdarkiUWQ7i6nnhQ7Db9NSl6LphKicKPIkxJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797481853;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DkIgDedDD8aJoiKdpyQGOQLH3o6lmf0ZZ7sMcy1jRnQ=;
-	b=e68N6Q5MG95I0uClBKcXin8/AufrNN2qAR0D42vk0OxfI9qMn1WkA1/EtMeoWAPr7Mnl
-	 3e0Ilcfp1DUXRxhdaZIiKN9m8CZWUxdBr6L+J5POyGjfIJ/Sf/ghJM1kNMY6rCxyrJenv
-	 U80R3ftO+p0/0UU4KcOSFojd1Y2ZFDrQSV4INF7jAb1wSnFqNBNxImsERaYAoSTWa3c/J
-	 gHbDCxai/h3bVk032xkar3DG9nCR9anwDOX66QYq5mEVlDVQ+pv1MBGa3BqK/YfzLgyNV
-	 issUrBRGYgiLSzAC7C3noqWYhnco9JruhJFtS1JYr9j5ut95DfiF7K6lbjTQYITdYww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llR1HR0w;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797482028;
+	b=2LT6eFZs61W6SAZqv9nSP+LT8f0KdJ/1szIxAHMBcKVf2vvge0Roxd9JrAoECeDodPHV
+	 tMnJ1WCJVaOZNi1uiBt2DUMkpT44RICx1KMQgl7yB0opkTiLE0gnBBy4a5q9pnxU8y7Da
+	 l4svbRmEK7t+fCCpQeGxI/ypwb9uY7Tg+xJdmW6pi/rBOhj/YHgHxd0mow/rMBnSr5dRh
+	 VuA3mtVfSg4fQ86bNgMHV2wEzKwalz3YqN6jj16Emzulxr+G/MnOs54bfycYrWLbsfTKR
+	 fpPNM8dDupnALBpAoFexgSnNm0JaaCU8HxgwHdrr2s29GsojE2XH3Okx41v44NrnG/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797482028;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=q0OICn9Zlrb5KY12nIibJgjUpc+yCWG5B5lsDrZooco=;
+	b=WMzYMr8Dm7kQ8oO1YsmyJ+O9lZ8pOVH7Z+Kvgh6ltHOBFsnTsL9HlQHoza5gTSI+nRUL
+	 6wltgLhDK+v+pQfgxeHBlRrAnq5lNHtLlI3JSjEBysea8LQ+a/0MAybOak1+6ceMMMIfT
+	 d56Cg6dQx39mv5I0Z9TvgkAmyhBRxUbxLnNNWpq9I/pR64ixIVw9ozRpukQcGzMyYBF1X
+	 Xx6MhxXdWgkedE60L7vNsTJk2pUrUx3bJq+XgQTJwfJ+bP587ybQTjtTAGfLRQDiTyln9
+	 1tCefptfLLwpzzm5x1l3eOq1ZPqUkF8EREuCh+5EAsl2slUln+BSN6f0H1PNFWRDLgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Oaw4kW/e";
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A48C606A31D;
-	Thu, 17 Dec 2026 04:30:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B60606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:33:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25B60606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llR1HR0w
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797481852;
-	b=WW2sC2km4MDuOR8ceA035lRwaiQ1CrCZ/zlhCnLSrHuAKkahBD3zHT2JwlL2G7hIfYNd
-	 +pf+sv1eAwQOYgGHCAGUjlB6uXu5C7WUfSJrgKKo5u7UlvpBP4HXtKp5Ft9/o4n9OQckr
-	 m0EGdQnqGcM7RcUApSw2VyIwRkXdc94zsAp4uFbfH4a/yNlhqPSCzNHbojP0LhKDcgzp2
-	 2zI7JJi7m8Qk+JW2kKDUCk2rr745EbOfhaL2M8O6vyzTzoJgb1TeG6+cDam6quL6uqchB
-	 aqVO2TDICCB6D8UwKK+UgMIA3Ni8auUJuvFKALm6gQntZBQelOQeUh7vUFQTY3shwHw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797481852;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DkIgDedDD8aJoiKdpyQGOQLH3o6lmf0ZZ7sMcy1jRnQ=;
-	b=L6UNfKMd+lBDLhzFSrsGgd3m+1cJHdHzXXbR0f78LTderJZnKrTGBn52FceniXHqIkyE
-	 u1Jr+IZAR2RiZjAQMwYCR93JsvuVp2Jw2xD8WnABxPHLj6bM2ZptOgoBXUsa3NoVzVgNV
-	 t+oHyaV5o1oU7Mi9m9h6TsMnrjt4r9fTeX64cDI/lsyOSXJqRkUAD/Lf/ykB8QNNf1mRQ
-	 X/WkSFrIAS3OG588yKgkuJzUWCGoDVzlUPiO6J8OJTIuqp8DQ3u8YyBexaaC6AtblPgQU
-	 t1kND5H2Oj/TKOLw2et+q+FPZiInO2mdCNeiVs2SZ2OJWsOJdMtiUWCQciOG823Yc9w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3DB751F00936;
-	Thu, 17 Dec 2026 04:30:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797481852;
-	bh=DkIgDedDD8aJoiKdpyQGOQLH3o6lmf0ZZ7sMcy1jRnQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=llR1HR0wMEUCiiFbiUF5qVg0nHHKCIaUt1tQvwIzOiuY6+FSjmmXm94pQeQX5BldH
-	 pIM2EdblFJI894L2d97U8p5BfUOJnSrBFf6CIZ4vDbFC8nGRhZYZ9ykQ3bmr9iNe3H
-	 1Ehl80gpSn27VEdAGiFfuMN+EneRRWd9szhuMuNsgZZxm2+iTlUIfTir0/ZvuRgnU0
-	 kwkTMACyAjjBJJb64WZOIDRPqGy564UC4PaJNHhKTxLbzotRYODmNM6C1yhN5OW5yK
-	 L/AZAzXihaZbUSXqJtTnGR/C9v2yXBzfj99FZv9stjarjQw7S6M2hoQ4ZBBDVIlt5B
-	 aeAexzVcaW7VA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C2C0B54A3F;
-	Thu, 17 Dec 2026 04:30:51 +0000 (UTC)
-From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 07:30:47 +0300
-Subject: [PATCH] platform/x86: huawei-wmi: Fix charge thresholds on the
- MateBook 16s
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oaw4kW/e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797482027; x=1829018027;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=SAO3DjzUNXTV6wvqJCezy602YWwjz07b7I+P0bYG9/s=;
+  b=Oaw4kW/eDG6gAi3yJla9noo9ng+HY87hxcBAf9E4sGar1xLYogfwQu4s
+   kLcS7bp8NbriB73IRK4ehSdFyfQUKsiWJcgoi5GHV/XRcYDALn6MbVKLL
+   DDSTA27Bs+awfHMihchf7rew6V3EtwU4FgUIJIyhBGImlczkgm3CXDIeI
+   q3tB/yht0Tu4HiOpjumDlkrySXLICsGMLrgdV8pUa3SokJAu0aj6p/WP8
+   f3UA7rBtrgOMHeDzhDeu4GUoynvEv3UqNlYJL7X6vATYd5607tEUkL/JQ
+   Lc3ELgz3SiLJUx1LAGWOQ4eLfkbfxPh01ejfttC1JcKSZqGVJ8hvX95jK
+   w==;
+X-CSE-ConnectionGUID: yea/U35kSqCA4kYYpUkRcw==
+X-CSE-MsgGUID: gFI3OQwVQ+WIam69jw1dDw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="1351759"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="1351759"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 20:33:46 -0800
+X-CSE-ConnectionGUID: 0Iec4eQSRQmuiEpvofUI6w==
+X-CSE-MsgGUID: tyvRR0bASYeR2g3YLJwW8g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="9064829"
+Received: from xiaolu.sh.intel.com ([10.239.146.103])
+  by orviesa010.jf.intel.com with ESMTP; 16 Dec 2026 20:33:43 -0800
+From: Eriksen Xie <xiaolu.xie@intel.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Jani Nikula <jani.nikula@intel.com>,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
+	Eriksen Xie <xiaolu.xie@intel.com>
+Subject: [PATCH v2] drm/edid: Don't prefer reduced blanking for standard timings on EDID < 1.4
+Date: Thu, 17 Dec 2026 12:31:48 +0800
+Message-ID: <20261217043148.1355264-1-xiaolu.xie@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,151 +84,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-charge-mode-fix-cref-v1-1-a9f322259551@protonmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDQAwF0KuErA2YoSrMVUoXOvmjWVRLBoog3
- r3Qd4B3cUM4Gme6OPD15sfOmbQjLtu8rxA3zsSpT6MmnaRsc6yQ92GQ6qeUQJXe1AzLpEN9cEf
- 8CVQ//+3zdd8/ov35E2YAAAA=
-X-Change-ID: 20261217-charge-mode-fix-cref-0d1ddeb715f4
-To: Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>, 
- Fuwei Xie <12313607@mail.sustech.edu.cn>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797481851; l=4833;
- i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=Z3a5sAbrmNf5rjQu7rs1TBkFEEacqk6RMg2dYq2zHp8=;
- b=kNHpp2Y+A2jsDgFecSThCv3OGkfZEjH44xJSGKzWAj4O0SiE1kYQwF543UKJAIm8sNsXrLb4N
- UVObwOC9Ap1Bmc7cguG1O6LcGxMGvDvhbsE777vaLRQij65I1nhbUa2
-X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
- pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
-X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
- auth_id=1479
-X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Reply-To: erenozen@protonmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Eren Özen <erenozen@protonmail.com>
+drm_monitor_supports_rb() can only read the reduced blanking flag from
+the range limits descriptor on EDID 1.4. For older EDIDs it just assumes
+that every digital sink supports reduced blanking.
 
-Christoph tested commit bc1e05a16227 ("platform/x86: huawei-wmi: Set
-battery charge thresholds through \SBCM") on a MateBook 16s (CREF-XX),
-which also has \GBCM and \SBCM, and found two problems.
+drm_mode_std() uses that to prefer the reduced blanking variant of a
+standard timing. The preference was added by
+commit f6e252bac45c ("drm/edid: Allow drm_mode_find_dmt to hunt for reduced-blanking modes")
+and only took effect once
+commit 383a6d5fdd9a ("drm/edid: Add the reduced blanking DMT modes to the DMT list")
+added the RB entries to the DMT table.
 
-The driver writes 0/100 as 0/0 through \SBCM. That turns the limit off
-on the MateBook 16 (CREM-WXX9), but not on the CREF-XX, where the
-battery kept discharging on AC after 60/80. With 0/100 in charge mode 1,
-both machines charge again, so write it as is and turn an end of 0 into
-100.
+As a result a sink that lists, for example, 1920x1200@60 as a standard
+timing (DMT 0x45, 193.25 MHz) gets DMT 0x44 (154.0 MHz, RB) instead,
+even if its EDID is 1.3 with only GTF range limits and never claims RB
+support. 1680x1050@60 and 1280x800@60 are replaced the same way. A DELL
+P2715Q (EDID 1.3) is one such sink.
 
-On the CREF-XX, \GBCM reports mode 4 while the EC enforces the
-thresholds set through \SBTT, so after the in-tree driver had set 60/80,
-the driver reported 0/100. Read the thresholds only from \GBTT again.
-This brings back stale values in one case: after an older kernel has
-turned the limit off through \SBTT, both machines report the old
-thresholds until the next write. The CREM-WXX9 is then in mode 4, which
-ignores them.
+The EDID of that DELL P2715Q (edid-decode: EDID 1.3, standard timings
+include DMT 0x45 1920x1200@60, GTF range limits 29-75 Hz V, 31-140 kHz H,
+max dotclock 600 MHz, no reduced blanking flag):
 
-Fixes: bc1e05a16227 ("platform/x86: huawei-wmi: Set battery charge thresholds through \SBCM")
-Reported-by: Christoph Müllner <christophm30@gmail.com>
-Closes: https://lore.kernel.org/all/CAHB2gtQC9WCuFS621_8c4HW=KqFS9xP827kmDz0O-FGFVhnk-A@mail.gmail.com/
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Eren Özen <erenozen@protonmail.com>
+    00 ff ff ff ff ff ff 00 10 ac ce 40 4c 35 33 32
+    1d 1b 01 03 80 3c 22 78 ea ee 95 a3 54 4c 99 26
+    0f 50 54 a5 4b 00 d1 00 d1 c0 b3 00 a9 40 81 80
+    81 00 71 4f 01 01 b8 ce 00 50 f0 70 5a 80 18 10
+    8a 00 55 50 21 00 00 1e 00 00 00 ff 00 34 30 46
+    48 46 37 37 48 32 33 35 4c 0a 00 00 00 fc 00 44
+    45 4c 4c 20 50 32 37 31 35 51 0a 20 00 00 00 fd
+    00 1d 4b 1f 8c 3c 00 0a 20 20 20 20 20 20 01 ff
+    02 03 3b f1 55 61 60 5f 5e 5d 10 1f 20 05 14 04
+    13 12 11 03 02 16 15 07 06 01 23 09 1f 07 83 01
+    00 00 6d 03 0c 00 10 00 00 3c 20 00 60 03 02 01
+    67 d8 5d c4 01 78 c8 00 e2 0f 03 08 e8 00 30 f2
+    70 5a 80 b0 58 8a 00 55 50 21 00 00 1e 04 74 00
+    30 f2 70 5a 80 b0 58 8a 00 55 50 21 00 00 1e 02
+    3a 80 18 71 38 2d 40 58 2c 45 00 55 50 21 00 00
+    1e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 43
+
+Where the support is only a guess, keep the plain DMT mode if it is
+within the sink's range limits and only fall back to the reduced
+blanking mode when it is not, or when there is no range limits
+descriptor. That keeps RB for sinks that need it to fit their pixel
+clock limit. EDID 1.4 sinks that explicitly declare reduced blanking are
+unchanged.
+
+Signed-off-by: Eriksen Xie <xiaolu.xie@intel.com>
 ---
-Ilpo, this fixes bc1e05a16227 in review-ilpo-next. Folding it into that
-commit is fine with me.
+v2: Don't nest drm_for_each_detailed_block() in drm_mode_std() (Jani).
+    Look up the range limits descriptor once in add_standard_modes() and
+    pass it down. Rebased on current drm-misc-next.
 
-Tested on the MateBook 16 (CREM-WXX9, BIOS 2.32) with the module built
-for Fedora's 7.3.8, charger connected: 0/40 stopped charging at 61%,
-and 0/100 made it charge again, also after \SBTT 0/0 had put the EC in
-mode 4. "0 0" and "40 0" are written with an end of 100. After a reload
-in mode 4, writes still go through \SBCM.
+v1 review: https://lists.freedesktop.org/archives/dri-devel/2026-December/627582.html
 
-Christoph, could you test it on the CREF-XX?
----
- drivers/platform/x86/huawei-wmi.c | 38 ++++++++++----------------------------
- 1 file changed, 10 insertions(+), 28 deletions(-)
+ drivers/gpu/drm/drm_edid.c | 43 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 41 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index b1be08c94604..3bb2ccc62c91 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -400,15 +400,14 @@ static void huawei_wmi_kbd_backlight_setup(struct device *dev)
-  * returns the charge mode, a parameter of unknown meaning and the two
-  * thresholds in bytes 1 to 4, and \SBCM takes them in bytes 2 to 5.
-  *
-- * On the MateBook 16 (CREM-WXX9), the EC only enforces the end threshold
-- * from \GBTT in charge modes 1 to 3, and 0/0 means no limit. \GBTT also
-- * returns thresholds set through \SBCM, but not the other way round.
-- * \SBTT 0/0 switches the EC to mode 4 ("smart charge"), which ignores the
-- * thresholds, and a later \SBTT write does not always switch it back, so
-- * write through \SBCM in mode 1 instead.
-+ * On the MateBook 16 (CREM-WXX9), \SBTT 0/0 switches the EC to charge mode
-+ * 4 ("smart charge"), which ignores the thresholds, and a later \SBTT write
-+ * does not always switch it back, so write through \SBCM in mode 1 instead.
-+ * \GBTT also returns thresholds set through \SBCM, so keep reading them from
-+ * there. Don't use the mode for reading: the MateBook 16s (CREF-XX) reports
-+ * mode 4 while the EC enforces the thresholds set through \SBTT.
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index cb1e9e522..803fee668 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -155,6 +155,7 @@ static const u8 amd_vsdb_min_len[] = {
+ struct detailed_mode_closure {
+ 	struct drm_connector *connector;
+ 	const struct drm_edid *drm_edid;
++	const struct detailed_timing *range;
+ 	bool preferred;
+ 	int modes;
+ };
+@@ -3402,12 +3403,20 @@ drm_gtf2_mode(struct drm_device *dev,
+ 	return mode;
+ }
+ 
++static bool mode_in_range(const struct drm_display_mode *mode,
++			  const struct drm_edid *drm_edid,
++			  const struct detailed_timing *timing);
++
+ /*
+  * Take the standard timing params (in this case width, aspect, and refresh)
+  * and convert them into a real mode using CVT/GTF/DMT.
++ *
++ * @range is the monitor range limits descriptor of the sink, or NULL if it
++ * has none. It is only looked at before EDID 1.4.
   */
- #define HWMI_CHARGE_MODE_THRESHOLDS	1
--#define HWMI_CHARGE_MODE_PRESET_LAST	3
+ static struct drm_display_mode *drm_mode_std(struct drm_connector *connector,
+ 					     const struct drm_edid *drm_edid,
++					     const struct detailed_timing *range,
+ 					     const struct std_timing *t)
+ {
+ 	struct drm_device *dev = connector->dev;
+@@ -3473,6 +3482,21 @@ static struct drm_display_mode *drm_mode_std(struct drm_connector *connector,
  
- struct hwmi_charge_mode {
- 	u8 mode;
-@@ -450,8 +449,9 @@ static int huawei_wmi_charge_mode_set(int start, int end)
- 	if (err)
- 		return err;
+ 	/* check whether it can be found in default mode table */
+ 	if (drm_monitor_supports_rb(drm_edid)) {
++		/*
++		 * Before EDID 1.4 reduced blanking support is only guessed, so
++		 * don't let the guess replace the timing the sink listed: keep
++		 * the plain DMT mode if it is within the sink's range limits.
++		 */
++		if (range && drm_edid->edid->revision < 4) {
++			mode = drm_mode_find_dmt(dev, hsize, vsize,
++						 vrefresh_rate, false);
++			if (mode) {
++				if (mode_in_range(mode, drm_edid, range))
++					return mode;
++				drm_mode_destroy(dev, mode);
++			}
++		}
++
+ 		mode = drm_mode_find_dmt(dev, hsize, vsize, vrefresh_rate,
+ 					 true);
+ 		if (mode)
+@@ -4025,7 +4049,8 @@ do_standard_modes(const struct detailed_timing *timing, void *c)
+ 		const struct std_timing *std = &data->data.timings[i];
+ 		struct drm_display_mode *newmode;
  
--	if (start == 0 && end == 100)
--		end = 0;
-+	/* 0/0 keeps the old limit on the MateBook 16s, so write an end of 100. */
-+	if (!end)
-+		end = 100;
+-		newmode = drm_mode_std(connector, closure->drm_edid, std);
++		newmode = drm_mode_std(connector, closure->drm_edid,
++				       closure->range, std);
+ 		if (newmode) {
+ 			drm_mode_probed_add(connector, newmode);
+ 			closure->modes++;
+@@ -4033,6 +4058,15 @@ do_standard_modes(const struct detailed_timing *timing, void *c)
+ 	}
+ }
  
- 	arg.values.mode = HWMI_CHARGE_MODE_THRESHOLDS;
- 	arg.values.start = start;
-@@ -465,24 +465,6 @@ static int huawei_wmi_battery_get(int *start, int *end)
- 	u8 ret[HWMI_BUF_SIZE];
- 	int err, i, s, e;
++static void find_range_limits(const struct detailed_timing *timing, void *c)
++{
++	struct detailed_mode_closure *closure = c;
++
++	if (!closure->range &&
++	    is_display_descriptor(timing, EDID_DETAIL_MONITOR_RANGE))
++		closure->range = timing;
++}
++
+ /*
+  * Get standard modes from EDID and add them. Standard modes can be calculated
+  * using the appropriate standard (DMT, GTF, or CVT). Grab them from EDID and
+@@ -4047,10 +4081,15 @@ static int add_standard_modes(struct drm_connector *connector,
+ 		.drm_edid = drm_edid,
+ 	};
  
--	if (huawei_wmi->charge_mode_available) {
--		struct hwmi_charge_mode values;
--
--		err = huawei_wmi_charge_mode_get(&values);
--		if (err)
--			return err;
--
--		/* The thresholds are not used in the other charge modes. */
--		if (values.mode < HWMI_CHARGE_MODE_THRESHOLDS ||
--		    values.mode > HWMI_CHARGE_MODE_PRESET_LAST) {
--			if (start)
--				*start = 0;
--			if (end)
--				*end = 100;
--			return 0;
--		}
--	}
--
- 	err = huawei_wmi_cmd(BATTERY_THRESH_GET, ret, sizeof(ret));
- 	if (err)
- 		return err;
-@@ -494,7 +476,7 @@ static int huawei_wmi_battery_get(int *start, int *end)
- 		e = ret[i];
- 	} while (i > 2 && !ret[i--]);
++	/* Only EDID < 1.4 needs the range limits, see drm_mode_std() */
++	if (drm_edid->edid->revision < 4)
++		drm_for_each_detailed_block(drm_edid, find_range_limits,
++					    &closure);
++
+ 	for (i = 0; i < EDID_STD_TIMINGS; i++) {
+ 		struct drm_display_mode *newmode;
  
--	/* A 0/0 pair means that charging is not limited. */
-+	/* 0/0 is returned when no limit has been set. */
- 	if (huawei_wmi->charge_mode_available && !s && !e)
- 		e = 100;
- 
-
----
-base-commit: 14d4d49ed486d30fc4f54c22d04ec50f249d58e8
-change-id: 20261217-charge-mode-fix-cref-0d1ddeb715f4
-
-Best regards,
+-		newmode = drm_mode_std(connector, drm_edid,
++		newmode = drm_mode_std(connector, drm_edid, closure.range,
+ 				       &drm_edid->edid->standard_timings[i]);
+ 		if (newmode) {
+ 			drm_mode_probed_add(connector, newmode);
 -- 
-Eren Özen <erenozen@protonmail.com>
-
+2.43.0
 
