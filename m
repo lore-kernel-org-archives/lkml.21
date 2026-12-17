@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508831;
-	b=MmcpRMXr/CquKmVSvr+aLCbxfQHVGk9AXOEejkxSMDy1f7AxCoOX/eVJ8NfdoZDCISnp
-	 p83Q4+zzh681eXgz8GmD3DXklWckk54kSjTf88wD6d8bqFGfwg7sSIaXrIKlA+mx2T8YG
-	 SHzMiyX3FXXp2yT0ayx3jsFmTka/TZ1ogBAtwTiyV5vTpGtzKNR3FvNM5S/WyAx0jR63B
-	 IR9W+hipEACQDybe6SilaEzbgYPKDkeQIg9H+SJwVZf36HsgmX52FUah5rSfxXOHxkgLX
-	 Seb0CGCicY0FPOCYiX98kfwc4+59BCYRkZPUWvnAKE+GZOp0fP94v7Cp6iZqfL5rzpw==
+	t=1797508898;
+	b=s/606tug5JGQlmm85RwbWtE1b7KSjwNZ/zc8gbAkCjT2gYFJIs3pYU8JTXR0WdwQpKiG
+	 QDSsStEN2ztK37qHJehI7BGu5j+lAz13G5a12qwhrDQsxZd5YGtvbNQiWy3LcNgVpjoGo
+	 /1QpHAux6HnqcR0qNgwjXczutM0etOhLDGoI1m4lraO/yMc+MaJjzR4LXqxiEov+lJWuN
+	 jMo9wKtUEMrYWPoFofUHVhxoWgLLIQHVyM73QtujFKyTx9axd83ghgdt3YZ15qekoK0+l
+	 DCHUKBJQHa7XrM5wZIer1u0zpBQZaXGlUxe5WxkkO9cfzIFVLpNss958luoP0dWpLGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508831;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=OfeqAWCAAbSTf7GXpQLSYaV2lEkxjWxzVzDlMwsqCJw=;
-	b=Z28jFVEkCdOzu70L9qO7Vg+AFgMZa7sqF5V06reH0g/paMFZbb3VzM58O+C28KRbandq
-	 Q+tz+4u14576q+ETKtFFEBHMyW5ZyX71cLoMguJ7hFqzym61hYNSaDyDfbncttPRulz4R
-	 v6ZA+6wD4hWsg5alYTv0ABWvKcXWNSYTLMM9ljPCO5ZaBFInrQjlrGUm8J+SZX+A1h6RM
-	 6Bt6fvXbbn4nDFo8C7JJ1LDmw/dwlG2CGkons5N72wccx8hUPal0AtBo5iSaSEUJ98ULK
-	 sxxtmIf5WJjIvawraI/wZ+MjKPwiQqwLkPR5OQwoyEmQpGXIx6NjL25WXIYlpVEsMHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508898;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=xyUTCdkafp0l5009dfhxgyj+6UlU8dyVQ9dPaCEyOvM=;
+	b=3my+VsYN1nZNhL5qugOeLax8QGpMADFgbQ690YQTkd2Vgjic6iyvnTO3SQC5F5+5ebGG
+	 2jwRxLqIT2k+CpCPUsjq4w9JKJVb5V2fv/LuC1bFe9iLRPAU2pFyS3DbqUFf8SEF4yPNt
+	 LTdT0cGT1BZTOQIMvEOocGMLOqDtl20IGwbrD58f9Koz4/gR21LPoRLyTj6OkCa5c6XIa
+	 J1z06IRsxVTE7aAtNlsAHHu+F3C7v7eB9J2bHtIbrdvOeyJD3k5MkIfktooXSelQWglVN
+	 AJY3dlMnK3lZzcDVGd1gmT5EeU8nQxXx/1N1AM3+n5r28kj0nEovtMiGbgc9U2+8dgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=HLGMU6BB;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=NMu9vVeN;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90909606A31D;
-	Thu, 17 Dec 2026 12:00:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90909606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDAE606A31D;
+	Thu, 17 Dec 2026 12:01:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CDAE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=HLGMU6BB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=OfeqAWCAAbSTf7GXpQLSYaV2lEkxjWxzVzDlMwsqCJw=; b=HLGMU6BBCI6zMFcDuQXmp13lSh
-	MgWcrNrpXG833uK4urYco5kBYGHitzy19kW0gcMsPTeELia2euUBKm16pPYs5kFdDoCKve3A0Pq3U
-	qALtbbUh77M2SYkBaRMhcu2z1FdJuGipvezFwIrbcXdg9+IjnrOopo4IzMP8GDL68/CPXroOQCIEa
-	wHv9kGs7aHPAhXXbRTRLNrON8BNaezxkKKewVpYNDkk708x5jLeHJlyu84/Ze6N/zZVm+Q2b60e+I
-	RJpQxWkI6yJfIyzhrxBDT5t9rtg6XoSCfFayo9aRtvHMq5bq49nMKrKxzCz1lR5D2TFYj8OxV16M1
-	WViOum8Q==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Conor Dooley <conor@kernel.org>, Arthur Saylor <me@asailor.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, shawn.lin@rock-chips.com,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
-Date: Thu, 17 Dec 2026 13:00:03 +0100
-Message-ID: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
-In-Reply-To:
- <010001a2825a9be3-8760b29f-adc1-418d-9ef7-7b4785cb38da-000000@email.amazonses.com>
-References:
- <010001a2825a9be3-8760b29f-adc1-418d-9ef7-7b4785cb38da-000000@email.amazonses.com>
+	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=NMu9vVeN
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6A0F1A143F;
+	Thu, 17 Dec 2026 13:01:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1797508893; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=xyUTCdkafp0l5009dfhxgyj+6UlU8dyVQ9dPaCEyOvM=;
+	b=NMu9vVeNhzEKKJ7qpe6Bh2EfIC9B5nPI3/Q9hCWwi8oUWv3yV9Y9BfwA//iTBWZu6NkuIZ
+	tIFiW+IyZLenwqogjDFA7EBk8ENo5rbzzkUefdgAMWutN+2RuxoCwgUTplFXx6+xCrdreI
+	hHaXEG/ia/uPKM5/WS6RbIg/7nUrdQtIEvd5iPXOiX7kjCSdFbrUXs7qgLJpXN0vENqC29
+	WXcmjdthtguh16ngdVf6tRHFxIzBQphmO/YIRrF/aeU7t1zSfAS1L4llDktIC+fhdOaURZ
+	RiKbcYVRIxqaTqauaxnRKKsRiiwWu1Jy8ONfxqTIW8iSW4+4+ixQUOfjF92V+g==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,41 +53,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Date: Thu, 17 Dec 2026 13:01:29 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: theo.lebrun@bootlin.com, Andrew Lunn <andrew+netdev@lunn.ch>, Conor
+ Dooley <conor.dooley@microchip.com>, davem@davemloft.net, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Madalin Bucur <madalin.bucur@nxp.com>, Marcin Wojtas
+ <marcin.s.wojtas@gmail.com>, Alexander Duyck <alexanderduyck@fb.com>,
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ kernel-team@meta.com, Stanislav Fomichev <sdf.kernel@gmail.com>, Bobby
+ Eshleman <bobbyeshleman@meta.com>, bjorn@kernel.org, Dimitri Daskalakis
+ <dimitri.daskalakis1@gmail.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next 2/5] net: macb: Let phylink manage the carrier
+ state
+In-Reply-To: <20261216105015.599270-3-maxime.chevallier@bootlin.com>
+References: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
+ <20261216105015.599270-3-maxime.chevallier@bootlin.com>
+Message-ID: <db0a3a76332f9d7b8b092560dede3659@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Am Donnerstag, 17. Dezember 2026, 05:55:05 Mitteleurop=C3=A4ische Normalzei=
-t schrieb Arthur Saylor:
-> On Wed, Dec 16, 2026 at 07:05:01PM +0000, Conor Dooley wrote:
-> > Where does "NLnet" come from?
->=20
-> Hi Conor,
->=20
-> I took "NLnet" from the board's existing firmware sources. The 2023
-> XiGuaPi V3 announcement [1] describes it as a DIY board and links to
-> the 6ang996/lede repository. The post is in Chinese, but the device
-> definition [2] lists the vendor and model separately:
->=20
->     DEVICE_VENDOR :=3D NLnet
->     DEVICE_MODEL :=3D XiGuaPi
->=20
-> The V3 DTS sets the model to "NLnet XiGuaPi Board V3" [3] and includes
-> rk3568-xgp.dts, which already uses "nlnet,xgp" [4]. Both iStoreOS [5]
-> and ImmortalWrt [6] also use "NLnet" for this board.
->=20
-> I couldn't verify a connection between this board and the company
-> you mentioned.
+On 16.12.2026 11:50, Maxime Chevallier wrote:
+> Macb uses phylink, and therefore shouldn't manually handle the carrier
+> state.
+> 
+> This should have no effect, as in these 2 cases, phylink would have
+> already set the carrier off.
+> 
+> The remaining carrier state handling in macb needs to be handled
+> separately, as it needs further rework.
+> 
+> Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> ---
+>  drivers/net/ethernet/cadence/macb_main.c | 3 ---
+>  1 file changed, 3 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/cadence/macb_main.c 
+> b/drivers/net/ethernet/cadence/macb_main.c
+> index 9f6111661b40..36d82f858d8d 100644
+> --- a/drivers/net/ethernet/cadence/macb_main.c
+> +++ b/drivers/net/ethernet/cadence/macb_main.c
+> @@ -3647,7 +3647,6 @@ static int macb_close(struct net_device *netdev)
+> 
+>  	spin_lock_irqsave(&bp->lock, flags);
+>  	macb_reset_hw(bp);
+> -	netif_carrier_off(netdev);
+>  	spin_unlock_irqrestore(&bp->lock, flags);
+> 
+>  	macb_free(bp->ctx);
+> @@ -6454,8 +6453,6 @@ static int macb_probe(struct platform_device 
+> *pdev)
+>  	if (err)
+>  		goto err_out_phy_exit;
+> 
+> -	netif_carrier_off(netdev);
+> -
+>  	err = macb_alloc_tieoff(bp);
+>  	if (err)
+>  		goto err_out_unregister_mdio;
 
-vendor devicetrees often just copy existing ones, without adapting
-correctly - especially as finer dt details are often overlooked.
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de
 
-=46or this reason we sometimes also end up with "rockchip,$boardname"
-as compatible.
-
-I _think_ this could also be one of these cases, where just an existing
-thing was copied.
-
-
-Heiko
-
-
+Thanks,
+Nicolai
