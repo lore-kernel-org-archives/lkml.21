@@ -1,112 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541290;
-	b=Rp58nE9MzFwtzMxF64IBS9bYObiI29G49Vave9oF+DbnvuY+/OCylHHOXbHl0UzaImTh
-	 Llg7dwZvKAbhko6ym1RSNVF04x9n0s2ejwZgp0tkCkpHFqVcHiryK6lAnsdGbHg277v5S
-	 Q3t1WwVRCRHsFf+iqkefA2hPxYKLBfu9iw8QGNnzNmIwyJJeoMZaHv2sfbdQ8nrJIGdCX
-	 SIuE7hl6ZfaqUbCoqAbyuvsV3r0vHt9mYn490TMa6ewXTjvIT/rBJJDhkpRqD6arHbCoz
-	 qrAwYrHv7T7nu659zYIvT4wm1QMX3DGUNO2BDHOsFORY4Zx5aVTNleh1OfQ7y9AVoKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541290;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=CyyWRd4sGWAuUinqiFNn39lEQiiGIYDtouCFEeDp5vw=;
-	b=oMkkEjbBuVMAU7wBosBNuE+qGBUyKFljuc7UkJpyXfhtW8J1SZKWKbdROeXiPH9qZlx3
-	 FNa+W4R9v5HoH5X5KLphV14sSkAr5uF+UPlIfoxmZGqAldpfiJAtHhsgDjaXJMH7vUGUT
-	 vFtlo+Xd4Omn15RLcSVpnWveM7dAlKAn1+9ajJrse0n2qqnsXXwKr1Ckto+0R8ifMj6CF
-	 T157++Od6Hq7ceLOCzmmEJCRPulbhBDs3EOxgRITbpXx+xdEm7U+hOuH/9GZO16R9ZV9z
-	 WkjkPv0EeKdH+Zlr8Vwn3kxERMMAkiZSaHJ/egsFQ/4J07FKcxz/H1K2Z8FsgFQ40tQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=pLtQmD7t;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.91
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797541377;
+	b=cv4mQVudLuvuUFrBJK27Kyjj1OdV+xavAFHT/aYW7ZfH/dS6fzlGIVL/Hd7CXOyKHlHy
+	 X+v+Vmx9D3bIeGdgnZNLcFSVo5rympzRTaGgNAW8OlTK3zIw2ItEpxFCgth81tIxDMnLn
+	 Fy1hnmNf0VZ5gGiF+yGCrOIUlwBDvYwANWvMWvtaECrDgYyoI3hTz+jZkizz/+DDaBKsb
+	 9GyH/kU9EWU96TxIBFwU4YKFeaGtevn5xnJF8hsDH+7UcAVnVXupSkOqblk95CCuSx4v+
+	 /gqpok0peTxP4s8MY0O932fbPG2ZFuEPeX9YgwlGjHvxJ0kPbHcm4TNmKeDAeU1cx5Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541377;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=AF8HkB4ZoRUFijj2zMHhALTH0htx3TPwnU1fl0GxboQ=;
+	b=LO3b+L/3LvtueX6KEhgnuSvp+KaLddadJkfKq8CiCGiOSr/us/ZPT/W4Qlw0T6UE4V4V
+	 KNr7UmhRdyAJ1Ur3cje/aufXtYObeqB7AS1qx8+8BIw8HW2GtPjLmGCljUXV+G7TniqlT
+	 smNJsXSNE1qFNQhrwJ1VktlrpTsbosv8iDTXRsGOnyOuY2KerBy3RlJ+z9E4dnXB1xRjH
+	 itbgyLdCFmzOyaAFPVpSIenGzyNZiWnnkvmKZpN3SSdLHtUvBZWzTHFTbFYhcS67/pEYE
+	 AQgsyACVc4Q08m1WxMlQmj7Wz63/0eM51pok4Uays4gG1mR5R45SLx9Ar56W0CRnckg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=AeiCoM5y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.91
+Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020091.outbound.protection.outlook.com [52.101.189.91])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4FF606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:01:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC4FF606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC674606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:02:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC674606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=pLtQmD7t
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4eb1151b3easo885364f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:01:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797541288; x=1798146088; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CyyWRd4sGWAuUinqiFNn39lEQiiGIYDtouCFEeDp5vw=;
-        b=pLtQmD7t6c9yyB65Vz3w8Q+xIQmX+n6iSGzzjb14rcBe3hagdtyo/kgPdTvb7K+2eQ
-         TRKesI6wwpatjaE3NmKPGvfm6sFH/0K11rGXqROMfpguKMQ+9vE9jDHFRbehi4T79X3W
-         rOUVpOLS3vo3lcRW+sIHbSLuvAomHa0N/lUEk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541288; x=1798146088;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CyyWRd4sGWAuUinqiFNn39lEQiiGIYDtouCFEeDp5vw=;
-        b=p+ghqptE621SFa0pQ6SXPL9PqbDUNfF2xzhIhukc/PXGFz+IO2lZqs66O1JTs0tV4K
-         /62T6p5FFiJAnztZK6pyEVWj5pUSZ1wshUqScMJjg7iBybPO+/QHPnmeQsmnD6wNfozk
-         xREsm+aZ687rYgpXEcCexfH7ztLrSgfcQmozLJJRm3zNvM0M5FWRPebEt98ZiYkrDfVQ
-         mrI/9VHvIsFN7M5OLhHhmND1AkSZhAQtExdF683dPppZruD+s+0SJK2lP33vJVhnh8X9
-         tB4m3gvi/G9cK3aWylqPBOWNcJ+7qq4z1Zdm4j+cs5FfpsSZ5U5E1PxZFOVWFrJs5ute
-         o+Rg==
-X-Forwarded-Encrypted: i=1; AL+hErH242kb4m1OJ2Wq6owUHXD8sCnRQRATF3ETX1AFAud1RkVp9SXdQM1tgIWvYsAtLRaK3hSXBfxjkmq3aOo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjkUZwZT1XBmvs7unOe2givzPFAoxYltThKxCihvRLoO2AiEZg
-	RwLdz+Xd+6HK0zueYWwsMImGV4NBmHldMWoJByDKDItWO3SyVNL9IY3KnF/pGf0FxCI=
-X-Gm-Gg: AZFdTZcB6pdy5unuqK13j+A43T9vOAEzd9/RCYW3iKybp1UlFZegGqoHOGa8YoJbX4t
-	Smi5GR7Oq/HfbLQkl8H7tZ9ltem4pcF2Ifbj2gMpCTRTbWJcRSxXZ0UGIcyRDmlrLvq488XFcs1
-	MC7xdz0O2uR+raudKI+WyLMmBiK0S+fAKJeGsOvOSMN4tcvP/Za+hoeyB2ZcJgcGEzxPzTwij4M
-	0RFlyzmf1L8OTximS9pKcCnfGt2XI1HrtDOQ2FzYi17ZdYTp6L+MmN5CMVWGaiWpZzKHHmqdgRk
-	T5bNL6fLEyZZCQmv8pOBARfbcHxIDP6E0nW9O2EM9QH1QlPkzmjFfHSypqKheJwjxAqu8uHeCvy
-	q6xi7cbUruXShalwQ6iVYyqQYbMDXtbf2bPATev3EMY7oryoXkKdIljFEDc6Z1VeogpAo3AWsE/
-	LDGw79DuZHxh15mYVD+QWXBOQVngl64uDV5TmjDhHR8rw0LAkaaDdo0/QkAkYXaCYnfUAlhOmBo
-	HKSU3OrOGbUZ2clQf1cOtOFT7ome2VqukaaDojzJOhFbeyXFsYZuTwOcD72wYgD+y9fXGsAn/Tm
-	gldhmBpYp9YYTtU11oRRaFm9eGz8XTfrgSMR2DWxdx3IilmNSCIpcSBitEBSkzqInrrpls9whuZ
-	xcBeJjp8ynkkISBAyiLw4NIqzKVQ3cNIju7VJ65XpOA2HutQa2xMy9x4kVsuXkO6QeN2NUKMtDA
-	VcA3hHLGV/tfVW+hZbdwTwnx3bQxxh0PNlPk8wcdQ5ntWLeViHFei8O4cqw5U4PiYde+KiTuU24
-	0K+XTWYbyULVfC0FQuRFSpuOPhc3w0A27gSvQ+P95jY/fgsJ03zb7ULUYt1U5PjYXFXWXk=
-X-Received: by 2002:a05:6000:1787:b0:4e4:65d0:8e3 with SMTP id ffacd0b85a97d-4ec1efbd70fmr5598981f8f.49.1797541288046;
-        Thu, 17 Dec 2026 13:01:28 -0800 (PST)
-Received: from localhost (host-79-32-238-46.retail.telecomitalia.it. [79.32.238.46])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm15243882f8f.58.2026.12.17.13.01.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 13:01:27 -0800 (PST)
-Date: Thu, 17 Dec 2026 21:01:24 +0000
-Message-ID: <325c292375541c019afee13668cac90529c5cc1c.1797540904.git.chris@chrisdown.name>
-In-Reply-To: <cover.1797540904.git.chris@chrisdown.name>
-References: <cover.1797540904.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 2/2] mm/mglru: fix memory.low under MGLRU
-To: Andrew Morton <akpm@linux-foundation.org>,
-    "David Hildenbrand (Arm)" <david@kernel.org>,
-    Kairui Song <kasong@tencent.com>,
-    Johannes Weiner <hannes@cmpxchg.org>
-Cc: "Liam R. Howlett (Google)" <liam@infradead.org>,
-    "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-    Mike Rapoport <rppt@kernel.org>,
-    Michal Hocko <mhocko@suse.com>,
-    Barry Song <baohua@kernel.org>,
-    Qi Zheng <qi.zheng@linux.dev>,
-    Shakeel Butt <shakeel.butt@linux.dev>,
-    Axel Rasmussen <axelrasmussen@google.com>,
-    Baoquan He <baoquan.he@linux.dev>,
-    Baolin Wang <baolin.wang@linux.alibaba.com>,
-    Michal Hocko <mhocko@kernel.org>,
-    linux-mm@kvack.org,
-    linux-kernel@vger.kernel.org,
-    David Stevens <stevensd@google.com>,
-    Ridong Chen <ridong.chen@linux.dev>,
-    Thomas Andersson <thomas.andersson@gmail.com>,
-    Yuanchu Xie <yuanchu@google.com>,
-    kernel-team@meta.com
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=AeiCoM5y
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=SMLMS4QhR5jkTcTCRAfl1T0lbVJ4bSxsANgnP4SOtTzZkG9XvxvYOkEONtlzJEqQi6VN0ScFVdn3pMdj559kN1ugjwRAWDaQwqtyNBKWnCnFiZ+TaQoJQnZrbAdDBqftij6VVIvuEAvItOzowpgIE7grQGiPUxQE6u5rM+3KrS+G6+2Mw6P5aOhI8BwNXW09vacyIpQ0R0eBZhGTtZsyjEynkyPsFdBds463e/5AIxnCiPfw8gNGGuRzXXe++GGGmB3F5zb1BN3klRnPgx0vTapDYV2k/pE3SO6aQqCwnE2xDWbyepOoKL1lBBPjW9LX373STpDnnMwAxMAai0wC8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=AF8HkB4ZoRUFijj2zMHhALTH0htx3TPwnU1fl0GxboQ=;
+ b=HqDFd3hypy431gRun8lOJV0J9DjaoLZjFAdkZ72BHuyuBflYXWsRzSkPt9OqxOPVodupfLBce2DR+XALgP3F9LJdVXCsjQ8905g1/REmFEKL7SlNSrWoF0akK330eoLnbuDf2D+U5S8WRewcKNQRsZHkEyz/FeCzTM+fBXEPUuqqdhzgh18XGzSYBq5cRaTiIgtf5YSr7nC2TU9STozYFRVxvoHOwLn4LB3YyRHVL+Ar5v/lQkAaAdjfs7/i5u7jvIuKTLuyTJqRJsUyAypM+S6Oucl775h8CIHGN+LN9LzCCiLDRHy0LOtT2Zo3/fmzk2QOmkBrKdTvSFprOCO6tg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=AF8HkB4ZoRUFijj2zMHhALTH0htx3TPwnU1fl0GxboQ=;
+ b=AeiCoM5yaPMFsgEVjbfS8axP74o0P0HzXOs89wlejepYmt3lzgCPSKWoU/7iGagbW/lqf6tWSisEVsuq8mokTY5f6X7j6jEm7DGYijY5NIWa+lmifyFgWbGwNuGCbMpKPQNnW/Cclu79M8Rr3aJ4iQb6TKZVwpUTEArZn7SP9ZGznXE6QLep3gcx1WG1Dzdrj19lJbvuCQH0IX7cxI0ZnD/fFjHKEpreYOoyk07kfYdtnU1PBc7hrGpWyt0YqFmr1nl1J4VPyY2VMJOFJKv11U6oORXLPhTohZ/umgvKNOUyKP9Atlo+bKTW9IxTDuCbbuGrYesNrZTZ9+SR46j4kQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT4PR01MB10710.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:103::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 21:02:49 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 21:02:49 +0000
+Message-ID: <4b571b3f-025d-4bdb-aa95-8620ff672b0e@efficios.com>
+Date: Thu, 17 Dec 2026 16:02:48 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] sched/deadline: Use rd->online for DL affinity checks
+To: Juri Lelli <juri.lelli@redhat.com>,
+ Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org
+References: <20261207144504.294612-1-keisuke.nishimura@inria.fr>
+ <ayPi7bjXf-i_P5g1@jlelli-thinkpadt14gen4.remote.csb>
+ <ec5386fc-11c5-406d-9669-7e38b80695db@inria.fr>
+ <ayP0KG3tCL6LPljs@jlelli-thinkpadt14gen4.remote.csb>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <ayP0KG3tCL6LPljs@jlelli-thinkpadt14gen4.remote.csb>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0353.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:fc::7) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,75 +105,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT4PR01MB10710:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2f796237-83b7-43c7-6564-08df5c811ba1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|56012099006|4143699003|261009223027099003|22082099003|18002099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	e37il92jb5j2nWOGJ1xX6B3xwtBGmTPDcF3LFbZnh78bK1jzZCzvkYn6tT3vtA53dff9YwK29dIn++2LRRipIh2wfj2xuWnbM4Gr/+KRxY6/VLSXXc11RaeT7QguhMb5y4Nhq7izArqbGeKMWtaNkJUAngJduEih0yeWvNHuIc+1LL+xd8LLsy74kdMM1dBtau3uvSFrzD53vc4DmE94w1crkA+esT7RE1oD+hsniiTcA0d5tedU3GUSEhmzFvelnTs03nwRvSLnFQDDo75HMOXP9QV57gIBvo90/ZdNT9Eia+eqmVA4x5fKVdoGXU7u1I6+V7/U9uv0+jUZc43DEvyypn0sG4CZ1tqXWTNUaVBt6jPBCqzoIjC6MQEevunkdL6Awe0jxDJptPu3MTnq2VKgYshIyRFrVL+lzzJ16KQgh2swkHy4pkRXPEhLvY/VYRNLaD4QTKHWh3adonYlcxHN204uGsRfZLKaFCAi6X8boHBORlKIbo1rGktgKVA7Lk3ExD+SSXLRazEaI/atT+fZFcrykN4xjxRDSiDj0a1u37mPr1mIHWbMXs44kdBM57KKPaeVS0foKTsDEF8FQQbaM+F/XfjEoa97RFPaG2A=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(56012099006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ci8yZzRmT1l2KzFuWHE3OE4zdGMycWp4WEhURnFxclkrckFCUlYxNTl5eFpJ?=
+ =?utf-8?B?RVp6c1crYkNwY1N2VVpNZUpSSTlEd2MwRVpxMkhKM20vR25EUFVONU9RQUdQ?=
+ =?utf-8?B?UGVRaXhBbUhxOGVzRUNQdmFhTW9DNkdnSE5tTHJoaDJhOGZMSWh6TXJsUGU3?=
+ =?utf-8?B?ZDIzVGlNUllLRGYzZ0lkVUFrMzJ1ME5uUlVQeERGci93V1dsWWY5OEJ1cm04?=
+ =?utf-8?B?STZucmorRlJRdzh4d0JDdExjY2RMc08zR1ZLYkk3bTJuWU00R0RkMklKY1FI?=
+ =?utf-8?B?SCtkWU13RWxIc1N0NGpOVklZalZ1Zm1sQ0JzTi9uMVV5UEYxMFZvQUJVbmEx?=
+ =?utf-8?B?V0c1VDZQQmI1bUp1U3BOaWFsR2pWbTJ4OWtnZFh0KzUzZVlBOHBKV05pTVg0?=
+ =?utf-8?B?UHdsWU1DUkxmSEVqaHRlOXhrZUVZOXFrQTFabnZZM0s0RytvWkQwU0RNdjlU?=
+ =?utf-8?B?Rzl0dCs0SzNFUU9pZVJrbkwvVjJCRUZ0Y2RUZG80d3FTR0FCb1FhOVJtc2cx?=
+ =?utf-8?B?WVZFcUkxeml6a1VPRHB5aGVkRnM1VEtxTDViRzFEL29YZmNTdTQ3YlZhbkhr?=
+ =?utf-8?B?OGNsNkFZQnhDMCtkK202MGVnUnN6OUpMQmVXTTFFNU83WTFkeTRmTHE5LzR3?=
+ =?utf-8?B?eE5CbW01WGR5VXk2TzRlcWxKTkhpY25ndzZZYmxiUGxOWjA4TU93UDNieGNn?=
+ =?utf-8?B?UlN3N2E3ekhEWk5tMjRuVStqRTA0TXkrcHlUTk04T2RJeFl3bHd0NE4vSllT?=
+ =?utf-8?B?cWZHNDZWRzhzNFJjcWM0Um9TaG12MUVoTHZNUm9yaTRZUzhqT1V0aHNyb1Rt?=
+ =?utf-8?B?MzdiQytnOXRoeWxJOG5EMEQ0cjhNSHhxVGEvV2Z0MTRnS2NmRGFZei9kbHlq?=
+ =?utf-8?B?MW5CdlF5bE45SXIvSUlmeFBSMU5MZnB6TXhMTkpjRzg4clRKSkFkNEpJSnNL?=
+ =?utf-8?B?b0ZSbEsyWEUzWkJqSzBWTWlseTcyZTRyemMybFRjYiswTitIb3k0dFlTSkdm?=
+ =?utf-8?B?ZWpWNXU3TUI3SEVpUW95YlJ1K25jMzdVcU9PWmcxZE1HT1hQdVVOU3h3Um5N?=
+ =?utf-8?B?cVZnTkdTTGpDY2tqQmROVUdsSDhjOEZVL2JJY2twcm55UjJQQlc5a3pRSWt4?=
+ =?utf-8?B?c1IrVkVhZXNHMGxVQ1QvMmxlQjQ3aWlRbFZiMVB3cCs1MjVZV2l1UGt0MWxq?=
+ =?utf-8?B?NVpxMFdHVm9lbFN5aUdHM3Q2V1JCcVZXRzBYOTdVbURrWXg5THdIVVhBaWov?=
+ =?utf-8?B?VlZNU2xINTd0azFPTnJ4cGJjWmt0Y0QyaUxTQlVQcmF5Mlc2Slk3b1BGdmoz?=
+ =?utf-8?B?TTVoTE5IOUpWL0dYQnV6Y0xUenNhUHdVMzQvRmlYQmEwMVRoaVhKSzNpZVZP?=
+ =?utf-8?B?aFZraHVsTUZVMGllTE1xK2szOG0wQ0FxVXo1RnZWc0pWL0pZbUpXaUw3TTRO?=
+ =?utf-8?B?N25raDZwOU4raGJBZDVVanMyUDhPeW52c1I1MHpBVUd2WUpDTlY0K0h1eHRI?=
+ =?utf-8?B?a0srMjZBbFNxOWVHQ2JLamFlVWRBYlZHRE1RZTVNdWZTQUNnUXprTGNXaklu?=
+ =?utf-8?B?cWdwYUYvWG83UE5BbUJkWXl1TmNZbkg3RzJtcmk0Qm1teEZ5SkVSQUdydWQ2?=
+ =?utf-8?B?dnBXdWN5Tm9abGdDdU5EQlg5YURyRk9BNkM3R0JuNER0dTBqYnBBZGtwbDJF?=
+ =?utf-8?B?WWxTTlB6OU5mL0hDU1lPbmVPYytWUk42cnphUE02aHd4WTFoemVCUjJMNFpN?=
+ =?utf-8?B?Um9FNDlNTTM4SXpHVmlWN2JFcmpqZ0MvUzFBYnNxMFdueFJGczJxV2w3YitI?=
+ =?utf-8?B?R1Fsc2gyd0xoeHRyM254ZmdvSnkwdnRXeTZ0aTltakQ4N0xhWXBUN2dkOGkw?=
+ =?utf-8?B?WThwSEF4aEhZanRhQjg3aS9aYnh0UTRnUStGRFdoUERYbXdJcks2QmJqTnRV?=
+ =?utf-8?B?MFl6VkpBSlFnVGYwVzRMemhpdDBWVXVONUpEYmxUYSt3L2Q2NG5idEtObnFQ?=
+ =?utf-8?B?cWhBSUJCM0Y1S1BmUHM0Nys0cmJkcTVNM25SUDdIT2p5T3lNRDRWQnQ5ZzY0?=
+ =?utf-8?B?V2picy9LOHJzMFdycFc4ZGZlM2YyZlRtd004MEcwRjZ2TXMrY3Z3NVNtL0xB?=
+ =?utf-8?B?YzhnR2dveU1NKzBCWS9yK2tKakRjT3lWOStoSEZxMnJML2tad3lSMlZvMmVS?=
+ =?utf-8?B?MlYvL25XNjZUZDd5dXBqSlVEdVJnYTE1WFh1dDVGMXozRlhDU2NEYTlhb1hP?=
+ =?utf-8?B?cWJaWFpoT0ZzNnBUZGQzSkNubzBXeUhvNHFDQjZmZ3FNWkdWemt0dVdjd1I0?=
+ =?utf-8?B?ckxLZnZLY0Z5ZEM5cElXV1B6b0pjK2FsN3FkSVhGZGdFa3dpT2RSaHEvMnFl?=
+ =?utf-8?Q?EoIVzCM0MIflVqS950a9EF7JoLwJolIG3KjZL?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2f796237-83b7-43c7-6564-08df5c811ba1
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 21:02:49.4969
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: kS534Pyk148UuMqg8mJBgHHRw8BjRftYVx3KmGgbzAI848CX381HaYgA5FopBDQvYKYdtJnmFEmUrOR3PTPJsY/EMZLLdVvkJeO1N49kXC8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT4PR01MB10710
 
-memory.low is supposed to be respected unless reclaim has failed without
-breaching it. But that's not what happens in MGLRU today -- memory.low
-is basically not functional there right now and we are misleading users
-into believing it works.
+On 2026-12-17 09:39, Juri Lelli wrote:
+> Hello,
+> 
+> On 17/12/26 14:43, Keisuke Nishimura wrote:
+>> Hello Juri and Mathieu,
+>>
+>> Thanks for the review. Your points (and Sashiko's findings) make sense to
+>> me, and I am happy to have the fix included in Mathieu's series.
+>>
+>> Is there anything I should do on my side?
+> 
+> Yes, a v2 please, on the current base, with the changes from my
+> previous reply: test rd->span & cpu_active_mask instead of rd->online,
+> keep failing when that set is empty (the sleeping task on an offline
+> CPU), and update the changelog and the comments. Mathieu can then
+> adapt it to his series when he picks it up.
+> 
+> The first commit of [1] has deadline_bw_test cases for it:
+> hotplug_isolated checks your isolated partition case, and
+> hotplug_sleeper_pinned the sleeping task Sashiko found. They could go
+> with the fix.
+> 
+> (Mathieu was dropped from Cc, adding him back.)
 
-For example, in my tests with a cgroup with memory.low set to 300M and
-holding 200M of page cache while a task in an unprotected cgroup reads a
-6G file twice, this is what ends up happening:
+Please make sure to CC me on this series v2, I'll wait for it
+before I send my next deadline series round.
 
-                                    THP              no THP
-                              left  low events  left  low events
-    classic LRU               200M           0  200M           0
-    MGLRU                     0.6M         508   17M       10919
-    MGLRU with this patch     200M           0  200M           0
+Thanks,
 
-Let's fix this and have memcg properly follow memory.low's stated
-semantics.
+Mathieu
 
-When every memcg of any size is below low, kswapd has nothing left that
-it may reclaim and the work falls to the last attempt of direct reclaim,
-as it does on the classic LRU.
+> 
+> Thanks,
+> Juri
+> 
+> 1 - https://github.com/jlelli/linux/commits/tests/dl-offline
 
-Reclaim for a memcg other than the root is not affected, since
-shrink_node_memcgs() makes this decision before it calls into MGLRU.
 
-Fixes: e4dde56cd208 ("mm: multi-gen LRU: per-node lru_gen_folio lists")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- include/linux/mmzone.h | 4 ++--
- mm/vmscan.c            | 6 ++++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index e78a95096e1d..f85fc380adf3 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -692,8 +692,8 @@ struct lru_gen_mm_walk {
-  *    "default".
-  *
-  * The events that trigger the above operations are:
-- * 1. The first attempt to reclaim a memcg below low, which triggers
-- *    MEMCG_LRU_TAIL;
-+ * 1. Attempting to reclaim a memcg below low while memcg_low_reclaim isn't set,
-+ *    which triggers MEMCG_LRU_YOUNG;
-  * 2. The first attempt to reclaim a memcg below reclaimable size threshold,
-  *    which triggers MEMCG_LRU_TAIL;
-  * 3. The second attempt to reclaim a memcg below reclaimable size threshold,
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 5bf826741bde..3804cbd37b0e 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -5590,8 +5590,10 @@ static int shrink_one(struct lruvec *lruvec, struct scan_control *sc)
- 
- 	if (mem_cgroup_below_low(NULL, memcg)) {
- 		/* see the comment on MEMCG_NR_GENS */
--		if (READ_ONCE(lruvec->lrugen.seg) != MEMCG_LRU_TAIL)
--			return MEMCG_LRU_TAIL;
-+		if (!sc->memcg_low_reclaim) {
-+			sc->memcg_low_skipped = 1;
-+			return MEMCG_LRU_YOUNG;
-+		}
- 
- 		memcg_memory_event(memcg, MEMCG_LOW);
- 	}
 -- 
-2.56.1
-
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
