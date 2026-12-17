@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542823;
-	b=210u6pykF4lsvlTDYitwjGYIn1qh8j8acOf+VhCQ4UWrf/0Duz2VyJvg3JUXU+jm2uhi
-	 o0eo8/JiBSLIgcH449Rf5vV0KKgppHVIHcIAkNZX7uTfySKw4yK5F+MfkKOa96ct+6ixE
-	 DvJQ3XhsptV5e1aofmdBsv+iGCyEbh7n9FOUQEkGl4ZcTB4l9GWbWumAaprFkX8fcuYiW
-	 +d1j4a1GdE/8YbF/osyNBTyE6zMR2J/LiR7ifIolbpBEDNeXiiqMnY4VEP3vjyNyROvz0
-	 BaRx2mbuuwTztRRCpgwUV5qJjFcvMqlVV4+D75jPexXECWj3OpUQrZp8+wYqBaBNZSg==
+	t=1797542826;
+	b=AY8Aw0qu/vFRA6xSfsDu4JoS4NttmEvUcCeE9o/NAfLZ5t+XBA8flWI0HspL742K2gcm
+	 zJA7SWeNAACE2F/o75eRKfUVgNs5dyrCAKiahB0rX+56vT91vzvcgTEslwB6iEysyVSN4
+	 CO2C13KbQUgZTGRZjJvTJl5P8+ECZg/Cf1YMu0UQ4GS+bJV4ShuzSX5rSZ2mTRcHi4ORX
+	 BfcU0kHKghtgi1A5YjDnuBf4zkPpsigIk9eh8fGuETWA5eXyJWOY8I6rBtwfTs1MM2gid
+	 gnSISVyi6+IpKVtf9f0UJRqUKkI2GV3zsa3cvBa2O+dewB3J0TraLrpwAw4xHeo/TSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542826;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=gEcHWISzMmoA6cUZR/ndM4BQCrmbD4j7mCaEG6Ssi2c=;
-	b=Ue+Skhwvh2ctW3l4wKqJHzD7MRkT0Hj9tlbvd2hgDCXLYBVRBOAArt2zeCM2VpRc1qMD
-	 VmQUsjZkRlDXVvGRxe4QzKF534YGUyFGm6J6qcatUVB+f8+Ox2XqimNOkLvv0LaOxuyA/
-	 cLKJC9d3nbwl/1nBsWiM0tsb42lgvBClMLVnu02SU8hCYI1dVcUIY5BcwfiVz5HqkNC6f
-	 oW9B+RV4EAuDdASJCQNsdE5aBJEiYoD2zIdIBRzt/5FuQB2NITq8gPyiyDCnscm08AmTV
-	 cR7+smCIcnPuItsFzXhXN/0r3g0IzpBjN/2K/o8tz9u0b/mkEauPMjUvNmFpHR4agvQ==
+	bh=+omWkKNskpJ+VnOJvFu1rnqIPLIUatnhuQBEUA8BvCg=;
+	b=ffAeDvlptc0byuLdumtQN3sKAxj7w8Zu4xCAYBYefukIHp18/Xdu+xIS+L8tsqfuUbVX
+	 c9BWSda2fSJch3m6ycBX9Va9Wtpy8YcZQbmRXfeSqUGsOWidee+ZJBGV8jdxjxzoMjKQJ
+	 6/RLwyAcNBoWWpLfsfT2/Esj+YzePro47b0fwqgIZQxQGEQ7uOmo/7waCDdNEaLohf7w4
+	 o/0al01Umhfm8z2p0BmSVy41Mp6zpwTLKptvRzWxgeBnTo1eUnqnAvYaa+FAEAj/wmxn7
+	 aTS/CUgsK3X+ucY9TerdCR6VJv4+zpRN4KoWxz4fMMSsNQ0vUa44RV858WOoYjNqErg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=AbPJllmc;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aAP104Rs;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53D860A2635;
-	Thu, 17 Dec 2026 21:27:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A53D860A2635
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E11F606A69A;
+	Thu, 17 Dec 2026 21:27:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E11F606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=AbPJllmc
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aAP104Rs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797542821;
-	bh=NmdG63mI1HFQkX+oJFn/5reX4BYRhUaMr/E8RVieObo=;
+	s=mail; t=1797542823;
+	bh=/NB3VZ1pAVLiHqMvh/6iGKAiEKYBYPYXeRXnlYzeWL0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=AbPJllmcPq9s5r1ptqG9IMJlfxluqzEv9fBWu2jCf0ewFeBHAw5ucXCFydf1c6Myf
-	 RKz8cytFM7Zevk3PSqEbA2zPxiSDQsthmrMlKizObR65S1LpcEARzmBAg/xOouMx6E
-	 5UOQgJIB+SfzgkgObDriiopkOuZvn0eywiub4pc0JuttpUixtVPGFWdc4f5IN3uXB3
-	 BNM7lg62GXYyLCRNQ2Spmj41Ucz1UY1pOVkpXxaUMaXUbuZzuyO5Zy3mEsSutiZxEI
-	 zmGZ9XG7eeZDdB5b9ulwbCxZU8KlJmjQ8cJomM/su2oZz3EWeO3GmYjtWTX/GODZZR
-	 mCBoqmtpZ4OgQ==
+	b=aAP104RsyiJSZM7uLXKJSJDNXYK/rLQEtrbvzV4TQv458KudtISveQlnPlPLZZ1n+
+	 x16mXaXC31PSGggsp9R6rsJrzwHfC3TUxTxcqYvqW/rV2SeMjn7fZpe8z7LclAiYVj
+	 DvxTkHUIDxplc1oGkW8PfBBMqStiC8c1No2r4ztOhJug6KBwkpIpeAHr+Cl5ggBdud
+	 jw436lFziDc685PPrwGeJLoKPJxeC1aJRCzPMmwO4wWMky3mo0McWfHJKuAJu5bx42
+	 fZLy4Fr9xXl0CUskwTwIejHK/ucBI1v/9heCHVGgrmYFXbqdb3Nf1KQ2PXSWvrCC3C
+	 9hvrRHzRIsdqA==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1C57A17E0E8E;
-	Thu, 17 Dec 2026 22:27:01 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id C3D1E17E1003;
+	Thu, 17 Dec 2026 22:27:03 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 23:26:46 +0200
-Subject: [PATCH v4 13/24] drm/tests: edid: Fix conformity for 4K RGB/YUV
- 340MHz EDID
+Date: Thu, 17 Dec 2026 23:26:49 +0200
+Subject: [PATCH v4 16/24] drm/tests: connector: Add HDMI source-side
+ scrambler coverage
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-13-47945d3f6b71@collabora.com>
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-16-47945d3f6b71@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -77,191 +77,165 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The test EDID added by commit 54a5f1c4d5f8 ("drm/tests: hdmi: Provide
-EDID supporting 4K@30Hz with RGB/YUV") fails 'edid-decode --check'
-(v1.33.0) with the following issues:
+Add KUnit tests for the HDMI source-side scrambling validation done by
+the new drmm_connector_hdmi_init() helper.
 
-  Warnings:
+Connector initialization derives scrambler support from the
+driver-provided supported_hdmi_ver capability.  Therefore, connectors
+that advertise HDMI 2.0 or later must provide both .scrambler_enable()
+and .scrambler_disable() callbacks.  Registration is rejected if either
+callback is missing.  Conversely, connectors advertising an earlier
+version are never reported as scrambling capable, even when providing
+those callbacks.
 
-  Block 1, CTA-861 Extension Block:
-    IT Video Formats are overscanned by default, but normally this should be underscanned.
-    YCbCr 4:2:0 Capability Map Data Block: Some YCbCr 4:2:0 timings are invalid for HDMI 2.1
-      (which requires an RGB timings pixel rate >= 590 MHz).
-
-  Failures:
-
-  Block 0, Base EDID:
-    Vendor & Product Identification: EDID 1.3 does not support week 0xff.
-    Detailed Timing Descriptor #1: Mismatch of image size 1600x900 mm vs display size 960x540 mm.
-  Block 1, CTA-861 Extension Block:
-    Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8: Max TMDS rate is > 0 and <= 340 or > 600.
-    YCbCr 4:2:0 Video Data Block: This Data Block is empty.
-    Missing VCDB, needed for Set Selectable RGB Quantization to avoid interop issues.
-  EDID:
-    Base EDID: The DTD max image size is 1600x900mm, which is larger than the display size 960.0x540.0mm.
-
-Address them while preserving the advertised maximum resolution, BPC and
-TMDS clock used by the existing KUnit tests:
-
-- Week 0xff is not valid for EDID 1.3; set it to 0x00 so that the Model
-  year field becomes a regular Year of Manufacture.
-- Align the DTD image size with the Basic Display Parameters maximum
-  image size (96 cm x 54 cm).
-- The HDMI Forum VSDB Max TMDS Character Rate must be 0 when no rate
-  above 340 MHz is supported.  The HDMI VSDB still advertises 340 MHz as
-  Max TMDS Clock.
-- Drop the empty YCbCr 4:2:0 Video Data Block.  VIC 95 (3840x2160@30Hz)
-  remains advertised as YUV420-capable via the YCbCr 4:2:0 Capability
-  Map Data Block, which references the corresponding entry in the
-  regular Video Data Block.
-- Add a Video Capability Data Block advertising selectable RGB and YCC
-  quantization range plus underscan for IT/CE formats; also set the 'IT
-  Video Formats Underscanned' bit in the CTA-861 extension header to
-  match.
-
-The only remaining warning is HDMI 2.1 related and can be ignored, as it
-requires that any mode listed in the YCbCr 4:2:0 Capability Map Data
-Block has a corresponding RGB pixel clock >= 590 MHz.
-
-Reviewed-by: Maxime Ripard <mripard@kernel.org>
+Acked-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_kunit_edid.c | 57 ++++++++++++++++++++++------------
- 1 file changed, 38 insertions(+), 19 deletions(-)
+ drivers/gpu/drm/tests/drm_connector_test.c | 125 +++++++++++++++++++++++++++++
+ 1 file changed, 125 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.c b/drivers/gpu/drm/tests/drm_kunit_edid.c
-index cf28f3c0f844..c41ddfc0e32a 100644
---- a/drivers/gpu/drm/tests/drm_kunit_edid.c
-+++ b/drivers/gpu/drm/tests/drm_kunit_edid.c
-@@ -900,22 +900,22 @@ EXPORT_SYMBOL(test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
-  * edid-decode (hex):
-  *
-  * 00 ff ff ff ff ff ff 00 31 d8 34 00 00 00 00 00
-- * ff 23 01 03 80 60 36 78 0f ee 91 a3 54 4c 99 26
-+ * 00 23 01 03 80 60 36 78 0f ee 91 a3 54 4c 99 26
-  * 0f 50 54 20 00 00 01 01 01 01 01 01 01 01 01 01
-  * 01 01 01 01 01 01 04 74 00 30 f2 70 5a 80 b0 58
-- * 8a 00 40 84 63 00 00 1e 00 00 00 fc 00 54 65 73
-+ * 8a 00 c0 1c 32 00 00 1e 00 00 00 fc 00 54 65 73
-  * 74 20 45 44 49 44 0a 20 20 20 00 00 00 fd 00 18
-  * 55 18 5e 22 00 0a 20 20 20 20 20 20 00 00 00 10
-- * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 ce
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 e6
-  *
-- * 02 03 27 31 41 5f 6c 03 0c 00 10 00 78 44 20 00
-- * 00 01 03 6d d8 5d c4 01 44 80 07 00 00 00 00 00
-- * 00 e3 0f 01 00 e1 0e 00 00 00 00 00 00 00 00 00
-+ * 02 03 28 b1 41 5f 6c 03 0c 00 10 00 78 44 20 00
-+ * 00 01 03 6d d8 5d c4 01 00 80 07 00 00 00 00 00
-+ * 00 e2 00 ca e3 0f 01 00 00 00 00 00 00 00 00 00
-  * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-- * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 84
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 8a
-  *
-  * ----------------
-  *
-@@ -924,7 +924,7 @@ EXPORT_SYMBOL(test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
-  *   Vendor & Product Identification:
-  *     Manufacturer: LNX
-  *     Model: 52
-- *     Model year: 2025
-+ *     Made in: 2025
-  *   Basic Display Parameters & Features:
-  *     Digital display
-  *     Maximum image size: 96 cm x 54 cm
-@@ -942,7 +942,7 @@ EXPORT_SYMBOL(test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
-  *     DMT 0x04:   640x480    59.940476 Hz   4:3     31.469 kHz     25.175000 MHz
-  *   Standard Timings: none
-  *   Detailed Timing Descriptors:
-- *     DTD 1:  3840x2160   30.000000 Hz  16:9     67.500 kHz    297.000000 MHz (1600 mm x 900 mm)
-+ *     DTD 1:  3840x2160   30.000000 Hz  16:9     67.500 kHz    297.000000 MHz (960 mm x 540 mm)
-  *                  Hfront  176 Hsync  88 Hback  296 Hpol P
-  *                  Vfront    8 Vsync  10 Vback   72 Vpol P
-  *     Display Product Name: 'Test EDID'
-@@ -950,12 +950,13 @@ EXPORT_SYMBOL(test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
-  *       Monitor ranges (GTF): 24-85 Hz V, 24-94 kHz H, max dotclock 340 MHz
-  *     Dummy Descriptor:
-  *   Extension blocks: 1
-- * Checksum: 0xce
-+ * Checksum: 0xe6
-  *
-  * ----------------
-  *
-  * Block 1, CTA-861 Extension Block:
-  *   Revision: 3
-+ *   Underscans IT Video Formats by default
-  *   Supports YCbCr 4:4:4
-  *   Supports YCbCr 4:2:2
-  *   Native detailed modes: 1
-@@ -971,31 +972,49 @@ EXPORT_SYMBOL(test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
-  *     Extended HDMI video details:
-  *   Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
-  *     Version: 1
-- *     Maximum TMDS Character Rate: 340 MHz
-  *     SCDC Present
-  *     Supports 16-bits/component Deep Color 4:2:0 Pixel Encoding
-  *     Supports 12-bits/component Deep Color 4:2:0 Pixel Encoding
-  *     Supports 10-bits/component Deep Color 4:2:0 Pixel Encoding
-+ *     VRRmin: 0 Hz
-+ *     VRRmax: 0 Hz
-+ *   Video Capability Data Block:
-+ *     YCbCr quantization: Selectable (via AVI YQ)
-+ *     RGB quantization: Selectable (via AVI Q)
-+ *     PT scan behavior: No Data
-+ *     IT scan behavior: Always Underscanned
-+ *     CE scan behavior: Always Underscanned
-  *   YCbCr 4:2:0 Capability Map Data Block:
-  *     VIC  95:  3840x2160   30.000000 Hz  16:9     67.500 kHz    297.000000 MHz
-- *   YCbCr 4:2:0 Video Data Block:
-- * Checksum: 0x84
-+ * Checksum: 0x8a  Unused space in Extension Block: 87 bytes
-+ *
-+ * ----------------
-+ *
-+ * edid-decode 1.33.0
-+ *
-+ * Warnings:
-+ *
-+ * Block 1, CTA-861 Extension Block:
-+ *   YCbCr 4:2:0 Capability Map Data Block: Some YCbCr 4:2:0 timings are invalid for HDMI 2.1
-+ *     (which requires an RGB timings pixel rate >= 590 MHz).
-+ *
-+ * EDID conformity: PASS
-  */
- const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz[] = {
- 	0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x31, 0xd8, 0x34, 0x00,
--	0x00, 0x00, 0x00, 0x00, 0xff, 0x23, 0x01, 0x03, 0x80, 0x60, 0x36, 0x78,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x23, 0x01, 0x03, 0x80, 0x60, 0x36, 0x78,
- 	0x0f, 0xee, 0x91, 0xa3, 0x54, 0x4c, 0x99, 0x26, 0x0f, 0x50, 0x54, 0x20,
- 	0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
- 	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x04, 0x74, 0x00, 0x30, 0xf2, 0x70,
--	0x5a, 0x80, 0xb0, 0x58, 0x8a, 0x00, 0x40, 0x84, 0x63, 0x00, 0x00, 0x1e,
-+	0x5a, 0x80, 0xb0, 0x58, 0x8a, 0x00, 0xc0, 0x1c, 0x32, 0x00, 0x00, 0x1e,
- 	0x00, 0x00, 0x00, 0xfc, 0x00, 0x54, 0x65, 0x73, 0x74, 0x20, 0x45, 0x44,
- 	0x49, 0x44, 0x0a, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x18,
- 	0x55, 0x18, 0x5e, 0x22, 0x00, 0x0a, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
- 	0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
--	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0xce, 0x02, 0x03, 0x27, 0x31,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0xe6, 0x02, 0x03, 0x28, 0xb1,
- 	0x41, 0x5f, 0x6c, 0x03, 0x0c, 0x00, 0x10, 0x00, 0x78, 0x44, 0x20, 0x00,
--	0x00, 0x01, 0x03, 0x6d, 0xd8, 0x5d, 0xc4, 0x01, 0x44, 0x80, 0x07, 0x00,
--	0x00, 0x00, 0x00, 0x00, 0x00, 0xe3, 0x0f, 0x01, 0x00, 0xe1, 0x0e, 0x00,
-+	0x00, 0x01, 0x03, 0x6d, 0xd8, 0x5d, 0xc4, 0x01, 0x00, 0x80, 0x07, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0xe2, 0x00, 0xca, 0xe3, 0x0f, 0x01, 0x00,
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-@@ -1003,7 +1022,7 @@ const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz[] = {
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
- 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
--	0x00, 0x00, 0x00, 0x84
-+	0x00, 0x00, 0x00, 0x8a,
+diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm/tests/drm_connector_test.c
+index 698706fca5db..1520e4f8a9ab 100644
+--- a/drivers/gpu/drm/tests/drm_connector_test.c
++++ b/drivers/gpu/drm/tests/drm_connector_test.c
+@@ -1429,6 +1429,126 @@ static void drm_test_connector_hdmi_init_max_tmds_rate_no_version(struct kunit *
+ 	KUNIT_EXPECT_LT(test, ret, 0);
+ }
+ 
++/*
++ * Test that the registration of an HDMI connector advertising HDMI 2.0 support
++ * succeeds when the .scrambler_{enable,disable} callbacks are provided.
++ */
++static void drm_test_connector_hdmi_init_scrambler_valid(struct kunit *test)
++{
++	struct drm_connector_init_priv *priv = test->priv;
++	int ret;
++
++	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
++				       &dummy_funcs,
++				       &dummy_hdmi_funcs_scrambler,
++				       DRM_MODE_CONNECTOR_HDMIA,
++				       &priv->ddc);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_TRUE(test, drm_connector_hdmi_scrambler_supported(&priv->connector));
++}
++
++/*
++ * Test that the registration of an HDMI connector not advertising HDMI 2.0
++ * support succeeds, and the connector is not reported as scrambling capable.
++ */
++static void drm_test_connector_hdmi_init_scrambler_unsupported(struct kunit *test)
++{
++	struct drm_connector_init_priv *priv = test->priv;
++	int ret;
++
++	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
++				       &dummy_funcs,
++				       &dummy_hdmi_funcs,
++				       DRM_MODE_CONNECTOR_HDMIA,
++				       &priv->ddc);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_scrambler_supported(&priv->connector));
++}
++
++/*
++ * Test that the registration of an HDMI connector not advertising HDMI 2.0
++ * support, but providing the .scrambler_{enable,disable} callbacks anyway,
++ * succeeds and the connector is still not reported as scrambling capable.
++ */
++static void drm_test_connector_hdmi_init_scrambler_cb_ignored(struct kunit *test)
++{
++	struct drm_connector_init_priv *priv = test->priv;
++	int ret;
++
++	priv->hdmi_funcs = dummy_hdmi_funcs_scrambler;
++	priv->hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_1_4;
++
++	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
++				       &dummy_funcs,
++				       &priv->hdmi_funcs,
++				       DRM_MODE_CONNECTOR_HDMIA,
++				       &priv->ddc);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_scrambler_supported(&priv->connector));
++}
++
++enum drm_connector_hdmi_scrambler_cb {
++	SCRAMBLER_CALLBACK_ENABLE,
++	SCRAMBLER_CALLBACK_DISABLE,
++	SCRAMBLER_CALLBACK_ALL,
++};
++
++struct drm_connector_hdmi_init_scrambler_missing_cb_case {
++	const char *desc;
++	enum drm_connector_hdmi_scrambler_cb cb;
++};
++
++/*
++ * Test that the registration of an HDMI connector advertising HDMI 2.0 support
++ * fails when any single .scrambler_* callback is missing.
++ */
++static void drm_test_connector_hdmi_init_scrambler_missing_cb(struct kunit *test)
++{
++	const struct drm_connector_hdmi_init_scrambler_missing_cb_case *params = test->param_value;
++	struct drm_connector_init_priv *priv = test->priv;
++	int ret;
++
++	priv->hdmi_funcs = dummy_hdmi_funcs_scrambler;
++
++	switch (params->cb) {
++	case SCRAMBLER_CALLBACK_ENABLE:
++		priv->hdmi_funcs.scrambler_enable = NULL;
++		break;
++	case SCRAMBLER_CALLBACK_DISABLE:
++		priv->hdmi_funcs.scrambler_disable = NULL;
++		break;
++	case SCRAMBLER_CALLBACK_ALL:
++		priv->hdmi_funcs.scrambler_enable = NULL;
++		priv->hdmi_funcs.scrambler_disable = NULL;
++		break;
++	}
++
++	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
++				       &dummy_funcs,
++				       &priv->hdmi_funcs,
++				       DRM_MODE_CONNECTOR_HDMIA,
++				       &priv->ddc);
++	KUNIT_EXPECT_LT(test, ret, 0);
++}
++
++static const struct drm_connector_hdmi_init_scrambler_missing_cb_case
++drm_connector_hdmi_init_scrambler_missing_cb_tests[] = {
++	{ "scrambler_enable",	SCRAMBLER_CALLBACK_ENABLE },
++	{ "scrambler_disable",	SCRAMBLER_CALLBACK_DISABLE },
++	{ "scrambler_*",	SCRAMBLER_CALLBACK_ALL },
++};
++
++static void
++drm_connector_hdmi_init_scrambler_missing_cb_desc(const struct drm_connector_hdmi_init_scrambler_missing_cb_case *t,
++						  char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_scrambler_missing_cb,
++		  drm_connector_hdmi_init_scrambler_missing_cb_tests,
++		  drm_connector_hdmi_init_scrambler_missing_cb_desc);
++
+ static struct kunit_case drmm_connector_hdmi_init_tests[] = {
+ 	KUNIT_CASE(drm_test_connector_hdmi_init_valid),
+ 	KUNIT_CASE(drm_test_connector_hdmi_init_bpc_8),
+@@ -1461,6 +1581,11 @@ static struct kunit_case drmm_connector_hdmi_init_tests[] = {
+ 	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_at_limit),
+ 	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_off_limit),
+ 	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_no_version),
++	KUNIT_CASE(drm_test_connector_hdmi_init_scrambler_valid),
++	KUNIT_CASE(drm_test_connector_hdmi_init_scrambler_unsupported),
++	KUNIT_CASE(drm_test_connector_hdmi_init_scrambler_cb_ignored),
++	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_scrambler_missing_cb,
++			 drm_connector_hdmi_init_scrambler_missing_cb_gen_params),
+ 	{ }
  };
- EXPORT_SYMBOL(test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz);
  
 
 -- 
