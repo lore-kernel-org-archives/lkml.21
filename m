@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797473984;
-	b=2pKKEneLca0qQP41Uu1SpCxv25DUM5fbqHSAS72PaVHDMAL6YVC/aCTisio7WXfA88M8
-	 zqVHBMWfNIpUkpU6MruZ9M/o7XDkKdd0D1k/jycXMIUkIq5T0jwJsG/4cZTgdvSh3kZi1
-	 nkhxIL/NIVfzK60cJIi4DDv3xFgpLwr4MjtiHXlmPt64IpLEie6HXxCB5WrpgsMY8sROe
-	 xVK8xmNU8MCXJ6F6ajQ4t8npdQFh+ukLJFicgCK4unsQnZBlf5NP/Gda3FCA37pKGRyNj
-	 Ko6ftChMaYR0aphAav88CkTyiMjYE09UxJ0iggibIvb2JQp68WrnsrzkGCqrRX6lPCQ==
+	t=1797473991;
+	b=5kmxCdezghnu0+TLlHKPAAjFyWuCpzlRNN1ySPD+r7ce3pZNMQCDOayxrR5Sqrno4D1b
+	 +oqvx6/VjvkZRXmbYF9obMsppijLl5FAW15Owuwr7RsW1oTOXBVgUSoMHIS0SKSR2NO2K
+	 loUsmGEVftTtCx/4oF/f9RZsEXRA0+tB0dd3SWljiytQuklrJihsfy1i7WgGxxNA/abOb
+	 sU0tzP6YsP2yApcY0sDMW41QtLc8I/yufGna5RUtzsaBumtjnq8jEnTMd8pkdTlMFndns
+	 zHGuCdQoCzT914xnIOnoSp7NVW/ICt7fdktMSB2B2B+IyVLHheEjcdmCxII+aR3ENPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797473984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797473991;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
-	bh=K+okfRjauOlpx67oGuoLJJNkXLg5+XWrCbkS7BQa6HA=;
-	b=DEEYaoYkCA9KMMOlcsBpQ4tpZUNXAWiq+qpCxMeikUwnc1iy52YNbi1EYYnKPiWsUnL9
-	 mggN7KLr80OUfALJ/IHqqfYEXZ5zLwKqCPxTgC7ClZ54mK7qjnNMmj0F9tfM8WECl0JjI
-	 bcFD1+ff2M1laYYVXYnDaqmoCNhLd0GFTz5rhdtNh6F8RsCUms93VPvcPrdBH8x0u2JOv
-	 uvbHE+TrWNfJbLPtClTNu/5xpg/ATIXXCDbVf/v5xNLdH885GONmKtFP/fSF02EWUUwhy
-	 3mnTZA2BTiXF8i7KohPB7HqbeK5szZPhVrhpocb6ZWc7k5AnOFVjWcMjip8cOzXtlDA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
+	bh=lh1KeQaAABa0f0iM+lGEcyG1JKij+cccaL5Gjm/Hf2k=;
+	b=DvMxNbsp1wdqIsiBMRh+RrL0bfY10MYTTMo+Wwc5tEqXYcrgkI9w2DCeUbZhx8IoKLL3
+	 7Pbmo1EJU193+T5sDFgUDvzUnPg4QoK80rDVTdY/FeJSawTdRDTCKmOII6mKbmgsJgW6A
+	 0GgmEv/hEICWpWkkHtDLwMXsommmjfnbyK7CLBtM2DAlWsIpCI60q9gTh8a4lKhN/xcxG
+	 AaH9/IIsISsuYZpZe+CZRpAxtiL/NYfIeMZEJuHHmIoGBM1PThvpenWgdBh6MFqDjPh2j
+	 Fc+VUFnpZiD067lR2dN3zBrtJQafPsOp/sr1umxBwgBoZoLk5MgOH69n7KoROhj/XIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X9s3oq0/";
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqGC9Nvj;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100FA606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:19:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 100FA606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425B7606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 425B7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9s3oq0/
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f1a4443407so1248995ad.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:19:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqGC9Nvj
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f052ae3c86so1461575ad.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:19:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797473983; x=1798078783; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K+okfRjauOlpx67oGuoLJJNkXLg5+XWrCbkS7BQa6HA=;
-        b=X9s3oq0/7rqR4w7pc0wEnJj5dTnSnlO+duHAzjJxUzKBdmrNBBlfymzBbX76w+8Aox
-         sfvGDjMbqhaqtf3QKmk77cRSp3gQkmws845W5upSojzyg30e8m6xoSCf66xrw57eVgEP
-         PiOfW2vXMZHi0i01YvFWhYKB1A6h/T4RaixOqswwkHqeGrrDdcOeR/LQkJ7a6DlmbltH
-         CepgtJzvAKrfwYyHZLBUuJ2GS93n9eGy+j2E7tgL1FV7dYhA3uy00aymCUb8si187MIR
-         aOiegTyJ/G6ikNiraWOP3yl40OosKC0004Si0xrZ+d/6LvdRHHfJHE4+RFdah9EhaTmP
-         hz2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797473983; x=1798078783;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797473991; x=1798078791; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=K+okfRjauOlpx67oGuoLJJNkXLg5+XWrCbkS7BQa6HA=;
-        b=lLs4sHvbiPVw0eYKCqrDcFAkpN3kotLfLb2fd4An3ffCPKA2wkUNy50JMzstq3v29m
-         vqVwHSncB9SobzTtfHVRaU6kQSfSKiMY5x7SLH9mQQA08Fu7VX4V4C3A6I3pRIxEcSfv
-         msG6tL7lXP7ekzcILr07ZRbTGKVVCLPBMPPxct1vu8poNjH2VrUbevUAkIAaY7/Fdx1h
-         B53kb9Cm0kTL4V1JCmKsp+qbGHaQPEqzzXEDEmVeCJFjAwH/qxjHNfT+f5xxqxfKZlEH
-         SRAqPGvHLxr3+QQ+Dixpm+i8eIv83A67HL0708VCZp6sTk66SUUAXBDBgaqMnYNurt1a
-         WcNg==
-X-Forwarded-Encrypted: i=1; AL+hErGf+mCfQtI2+C3c9LlIL0mF6S4lYqrHXVljCrEb3+yEfzjLmV7Sf6mkkHuj5G8RLTT58cix7q0hqr4j0oI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJYayt6o/f4BDB++jnM/bN2qhfAduOlnJGd9+bmFuD9mhw/2xG
-	9PRHLKUkQKfPj31g0DXlXQI7w89p0hvPTVLuxjWiKUjXuZK25X2/KUyD
-X-Gm-Gg: AZFdTZdEM3XBEIrcyh0zmVxFdAUSd9Ul70DDf2ePeXn5+Ouskm+j8p6xn9gD+BPMft+
-	SgIhvs0tnTM6CWla3thQT7/mugphxLGKkr/1RaBL+2rV/EYZmcBT3pcW5cWnBI8Bn/zrl9EkXFC
-	sF2JpP327VKNGr1Zb2xL0Hdvu/MmKpJmHgt2dwi2nC6Z5btdSiyQ4pODWZic8oveWvaqxUfm9x/
-	lEwfP6XhEQEdOXKzTv75j4JVr+Sjpg7B6H3y6TBbytkjrRnimG96sv+wN9/A2lDWLOAxUMg5KMl
-	GzkZbpV58GikX5JR/33wwDBMjfV4AQzFTqwi59iBgkADAU4RKrtGtMfjC+OEHqwsJgDh9NT4v0O
-	GwBFpKeRQj2wiXUHjacs+GUmm3oI3fZw0ppFJGbuOImdAz3QAoX50N7vS5Y+BW0/Vl9Y0qrwWYC
-	ftMcF3b0W/i62kiW9jFkAEaPV1cg79J6LwircR3nY857IvVMDGB9ALw3J2t0uRSOubYBi1t5IfK
-	gBIL3pspDU4Uj/kCgI9AiZ2WH9LjqETmYX59Z36RTV92ROD6FxwE67r1mayyufeD8NJA9NMNi3D
-	HImJkTNeogV0i8t+EXVEiIVlZKOmApeO9qu4L1vNsJwW4g8y/2dJNY/pjvQF39ACMjKg1IULzO0
-	p4JMEuhV04Kb0FIrJytKrTU5s/HA9M9isw1/2YCM92rWLpfmFD2phP8Z5YDkRu8BhkfEW
-X-Received: by 2002:a17:903:1b48:b0:2f4:2a5:ddb2 with SMTP id d9443c01a7336-2f548ff0762mr3836705ad.60.1797473983214;
-        Wed, 16 Dec 2026 18:19:43 -0800 (PST)
+        bh=lh1KeQaAABa0f0iM+lGEcyG1JKij+cccaL5Gjm/Hf2k=;
+        b=nqGC9Nvj4IZ7qvyMK7UzXZY8R/RS1sR/bGF/xK0KuXNwBj39LIn/kcW1W40lNbfWTb
+         vD1ahVqNfk1YM2fSUtJ0ZBlF9NFu37YCFBkpfBrJB44Wv3rEfzDg4DLBqhz3cKntFOvw
+         EWwvzlsAiJGzZy5EJoSmh2kT5mlcdhfQcVlZKvjCaSuuA/s9VATUnk/eNj0YM0T2Ag0+
+         fwcC6yRtI/bPHlZ/VgOdRURU7kFa/mQlN9uW9GxY/o2qCT1OUy6WhlxW0CpRSdcTkpe7
+         GYph80lqehMWsBp7d0rWNyyupKgB467wzuuCG900Q0tvZ6LUlNbYEd5D2jPbOHGDAXVS
+         Mbaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797473991; x=1798078791;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lh1KeQaAABa0f0iM+lGEcyG1JKij+cccaL5Gjm/Hf2k=;
+        b=XrU59WE9q/7aEH3ovelTvEIIROx+7Ych1IetEDPm0Dg7c+b443Sb8RXdF2KAhfldIX
+         74CLBgHcoPsftDpy7FzmUPCo5MXn2/4/ffPruc6cXj5oi90y0FuOkNEytSuZY/ok18ik
+         lbXA/BPmNN6gzgICINSKKARDTI3fNDfiDYEZcYegXL2r/2/aUbftP7L7Leaxv4TAi40a
+         jSHJwWfzcIbWHcjbobTmM+P+RX3n0vzlMJuyMPOh66m0VwUFl7PniHkBFpktxU2UVfJY
+         z+eMwkcbfTW4I4j17gxD7wAq20xbp4Ntz8VeXAEmjbmNWtIGOfE9MR+L68CIDcSsJxpM
+         Seiw==
+X-Forwarded-Encrypted: i=1; AL+hErG9bTXEDaw2xFOKF2304jqPUg4Z25yq35gk+rQyc7nkxXItEyOKXnGdEXU00cMnrR7KT+YN4+uwmYkT1xs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdftUFOuZOrRHnTHtrw/2sNrCAEooSUWpnAfwYkr3VpfDIb8A1
+	B+N9P78NJINnmoFXnVLv1njIgSuRiqKAIacm6KGyva9fwerWneoL0Kh1
+X-Gm-Gg: AZFdTZdMEB6AOUiXLseYs7IFyJI0uus+Fhq4NpjoS1Eu4Qk0STbj0QomzSSaSnLgmqJ
+	Rj4Xpb/D9xMvFLupQhVJZrnwNN7VQSypPS5zYDnZgkyeRyRSBdoBnCJUX4p5yQEkNYFCUIG3SOm
+	BMgoxIGvFZ/zZM1i5hQt5fFvhorp8DuN7LdlaHdNgq+eoY3AHjXD/3NRXAU9d7mIaNsFcJMgUya
+	DPSWiSaE3AfEjTU/r8XCtRIzWURHfQAcrf6ThIoNVnitpiHgtdvfjMmZEs9lWDpdUm+HCtgdmn9
+	DXva0JCOtX76YnjIlmoniTcrZYCg8YCsJ5nVxCf/Y29VAAyFSv3XaOBvDMh1QTRNGE74TjJ0XP/
+	6wVGCWBZmybGs0ZgPWMZX273XWWDlM4MebYmsoefuCZZ4mR0p8ELRF2LOg95bwKf9Y2H9kTB61z
+	3FFHui5rXyAHDl6xUDj5Mwv3uRgOYcv6A0DBAtMORxl2qgd++/9ZJYRrDXhzFEBJJo36kGl7obp
+	TrWqeYFWvpfhrOY/8RAnZNThDqgLiQHWyB6Jlu8Jf6u29TmKIhfMqzCDpHIHKA0jsIP+tBXbxPG
+	A0E/NejhjU+m5iHat59oIyoKzuRhHqfob1ItMAozsgwRJdV3aRGGv4cWJygmkOAuTilO/hdUoTM
+	4zlOl/qpD1/vOHhh93FS+WPuOWOycV7nG3boVq0WQvVuAwIE=
+X-Received: by 2002:a17:902:ea0e:b0:2f4:7b18:baf1 with SMTP id d9443c01a7336-2f548feefa0mr3914085ad.58.1797473990422;
+        Wed, 16 Dec 2026 18:19:50 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56c2fsm65400405ad.31.2026.12.16.18.19.30
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56c2fsm65400405ad.31.2026.12.16.18.19.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 18:19:42 -0800 (PST)
+        Wed, 16 Dec 2026 18:19:48 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
@@ -91,10 +92,12 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 Cc: Paul Moore <paul@paul-moore.com>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 0/3] rust_binder: fix error delivery to userspace
-Date: Thu, 17 Dec 2026 10:19:22 +0800
-Message-ID: <20261217-binder-batch3-1-functional-v1-20261212-v2-0-c3e885630874@gmail.com>
+Subject: [PATCH v2 1/3] rust_binder: report death notification allocation failure via BR_ERROR
+Date: Thu, 17 Dec 2026 10:19:23 +0800
+Message-ID: <20261217-binder-batch3-1-functional-v1-20261212-v2-1-c3e885630874@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217-binder-batch3-1-functional-v1-20261212-v2-0-c3e885630874@gmail.com>
+References: <20261217-binder-batch3-1-functional-v1-20261212-v2-0-c3e885630874@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,49 +108,50 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261212-binder-batch3-1-functional-v1-20261212-2866e46ad0d8
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-These three commits address failures that Rust Binder must report to
-userspace through the Binder protocol and extended error interface.
+request_death() queues BR_ERROR if allocating the death notification
+fails, then propagates the allocation error to BINDER_WRITE_READ. This
+reports the same failure through both the Binder protocol and the ioctl
+return value, and prevents the read phase from delivering the queued
+error in that call.
 
-Patch 1 reports death-notification allocation failures through BR_ERROR
-without also aborting the ioctl before its read phase can deliver it.
-Patch 2 records failures without an errno source in ExtendedError,
-while retaining BR_OK for queued frozen transactions.
-Patch 3 delivers BR_FAILED_REPLY when reply fd translation fails, so
-the waiting thread receives a failure instead of losing its reply.
+Return success after queuing BR_ERROR so the error is delivered through
+the Binder protocol, matching the C driver's command handling. Failures
+to read the command arguments still return their user access error.
 
-This series applies directly to v7.4-rc5.
-
-The exported emails pass git am --whitespace=error on a clean base.
-The same patch changes were previously build-tested on x86_64 with
-LLVM=1 and CLIPPY=1 for rust/kernel.o and the Binder directory.
-
-Link: https://lore.kernel.org/all/2026121152-glamour-hunger-82ae@gregkh/
-
-Changes in v2:
-- Remove empty lines between commit tags (Carlos).
-- Add Carlos Llamas's Acked-by to all three patches.
-
-v1: https://lore.kernel.org/all/20261212-binder-batch3-1-functional-v1-20261212-v1-0-4b0c320f9aec@gmail.com/
-
+Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Cc: stable@vger.kernel.org
+Acked-by: Carlos Llamas <cmllamas@google.com>
+Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-Shengqiang Zeng (3):
-      rust_binder: report death notification allocation failure via BR_ERROR
-      rust_binder: record extended error for failures without errno
-      rust_binder: report BR_FAILED_REPLY when reply fd fixups fail
+ drivers/android/binder/process.rs | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
- drivers/android/binder/process.rs     | 6 ++++--
- drivers/android/binder/thread.rs      | 6 +++++-
- drivers/android/binder/transaction.rs | 6 ++++++
- 3 files changed, 15 insertions(+), 3 deletions(-)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261212-binder-batch3-1-functional-v1-20261212-2866e46ad0d8
+diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
+index 1f4cb43f1de6..15f829d4ddb6 100644
+--- a/drivers/android/binder/process.rs
++++ b/drivers/android/binder/process.rs
+@@ -1278,13 +1278,15 @@ pub(crate) fn request_death(
+         let cookie: u64 = reader.read()?;
+ 
+         // Queue BR_ERROR if we can't allocate memory for the death notification.
+-        let death = UniqueArc::new_uninit(GFP_KERNEL).inspect_err(|_| {
++        let Ok(death) = UniqueArc::new_uninit(GFP_KERNEL).inspect_err(|_| {
+             thread.push_return_work(BR_ERROR);
+             binder_debug!(
+                 DeathNotification,
+                 "BC_REQUEST_DEATH_NOTIFICATION failed due to memory allocation failure"
+             );
+-        })?;
++        }) else {
++            return Ok(());
++        };
+         let mut refs = self.node_refs.lock();
+         let Some(info) = refs.by_handle.get_mut(&handle) else {
+             binder_debug!(
 
-Best regards,
---  
-Shengqiang Zeng <poilandgginchi@gmail.com>
+-- 
+2.43.0
 
