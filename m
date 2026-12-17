@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533381;
-	b=NVGz8HtuC3h/ad03/ABagGDb+fzWYJ0CZn4UJJ4N6YYGkbAmvgB4aZI5U6HvnBUl47RS
-	 erwvEyJJysHytauoyb5UOo+6iD1HduLBG2vU4kEDebjy93g51A4uSa32f86RekBlXJdBs
-	 RpF7Iv+JPwGGTVbcfG0M95hEDF0iZ7zkXYh5HEnF7b+t3qgAe/WanJaezkB9n1NsFqabn
-	 pMYC7AvWyvdSYynSI0N6PZqx4TRUeLAtf0izsXU2emaAEflkPIqW5db+H1Q7KFP+QC494
-	 /pMum7QmeAJO3jm2gOzyPSeVXvupN1AMkE2wZfTNz9o/ik10P2JJesvKC+zxoRF58tw==
+	t=1797533372;
+	b=BZuFZPVz52S2oOIALMQUNRV7cvv0c+Wnh98AL5Kw7/MGny9+0z5JoArKGFm8OzKzsxRQ
+	 sC8fbxzMyP+FGb2QIUY9uVVu/yVlJutsLbn1tbsrhSX5sbIwObPrn51xSFZ2gToMff0OL
+	 8212iR5VoxGbUxNA9CF5m7X3Ni0uldbcsOkDc+31ksidaagH990bSdlo5NHdrAMA4/3HN
+	 wbnYdO4Jlum6Hu64Vl9/wp3kYaIhtElc0rWWEFE9cWgCTDDZMXOqyYwOx+6YZYOc6UUXI
+	 eTOMuHL1Wxpc3At35eJlhr4Aout90DliUJ/vQxslAwVYyY3cfvPo03u+zcjwfvLAUHA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533372;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VuXyat+YQxYFKyfSbQTex8aBrOlyWILQjQljIuPlerI=;
-	b=FPj6UbcIFuZNrbFd/JL0cVOLhNBLOJwyIdOxeROfxUvHaml05qCo3vrJ1bwJuAOg//XN
-	 ypHnJu7DlAq9lhm6Uz5465a9sfS19TEqFz1LPYH9u54EUQEaCPfqtEprMWwqbjxNsJbo8
-	 yc6EGRMg1HpQL7x+38+9Fk5VxExqt8GlNAXl6upQF9aXiAOgmGeDMuFAD80ZnLGMWzGhr
-	 h1Vf7t3bGV281O315OqCvlje5V9mLAv5+3rH1l7lixbrg2H8rXgWLkn4JaF0jsyBOLz5k
-	 uOQKbe59EbPau/UyOCzNDG/JJsm4qe3JQpwAwSxU907BChd5O1k6LDOmVBouDhQ40lg==
+	bh=Tc0iPKVA8ObOP38dTu7Ak2hTOKs7nGmkv9F9gNari6Y=;
+	b=CSuzUcTEjSYxahfsyJHg0sadCru+Iztjb38oNGoT3j+JoCQpzpo63pZXY446kK4EIFcK
+	 OnXA7YBs5aKSn23i1MKPCNzBOdOj4pzjVqj3EsnuCmgPtR3/2bS/EG6xApKOZvTg28oQK
+	 m94j56fdiyiVVXVLKCguCfMAVDsSJVA5f6ufL97qKWgJchGINyFcYI8xAbZy7wb+OQxR9
+	 4Oo1C1ZWy6d9PbnGpSjrKAm25sPCZMFDYVhZZwMzL0ufNEUEAJfD0WbOGMQroJR1kGIh2
+	 QZxU8Ag7xy0+2wJcqXXQfkaYvINosXkpU6gACLZLUld8TCQ6bNk2iSIi5SKM5TSDwag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfmLDdqJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnCBRRa2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BFC606B79F;
-	Thu, 17 Dec 2026 18:49:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A9E606F3CE;
+	Thu, 17 Dec 2026 18:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfmLDdqJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnCBRRa2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797533381;
-	b=GZ+iSg5ZYVchurSvXxBrXPGPKMp7IG41HmhFzbaSeAd7zV09J/V7l6we3h4sYYevB/Ac
-	 83M//Pml+QeNgWZSQsUC70AF0ZODV6JnpTK5dRQsw9I3t2SWjJpaL5P0OTvl/ZOr2PsVZ
-	 ROVCPwQuNNcYA+PS4uyF31/OAfUca9iekUzCmyQTeMR77tcpVNIwkLrqQlH6yl6Fbgnal
-	 +2ds1Ij+6d0zLBr2mIWqH2WiCaaKEy0a4/xM3v/r2Aq6mdd0esEECTdVW2HrQswqzfGgf
-	 GIygpgeAAoQ7DLKUw2UOBX3Zd5i4EhCu3HsvWOhmmLiFSgedt81ZEVStApRWZwx09IA==
+	t=1797533371;
+	b=zvQRZd+EnIuIU01gsrTGBJ75OsY2bhJAJFEC+1UiQ+jjikcboluM2hKXgnB616l8cYc9
+	 bLDE7HzOmtSUnXrYDlsTaOAGyKxmD3G2h/eOeyEcfhEHGd7okWxXgqgl6BzzZt+Sbtstv
+	 4rbd7zTDyt65tZYwqhy4pV5WeFeBWdEuqbHLLT5WIZRoOCg7kyyiGAjZD+VlQudTrH7M5
+	 /pdXrO+sitg3pXvFmcfaMmVIog4a6REe1KCXuAUSOUoL/pPdyWt2eetOV2+tVIGKvQe8h
+	 WDIGdyaEvO+9MALOBKwbDnlJF4JiY1hI5c/Ju7bAXmPxB9UqQn11fOoZcMq7LzaR8Ig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533381;
+	c=relaxed/relaxed; t=1797533371;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VuXyat+YQxYFKyfSbQTex8aBrOlyWILQjQljIuPlerI=;
-	b=JBbEiUUzhbRifDk0FPO/2WPWUBmK8Fc/HtTMyMQiAduxV8jYHOVzD655xeCvWRQd1p7f
-	 dGKcbOrc7o4ALUHng5tB/jU1RXLOD3n1DntJ9xGEhrniMRHCif2oSEHdU9ZrFQFcSZiSu
-	 mM3iWUaHP+OZZPM76605E0GVJGhOuoefhZ5ETw1bJdzNG902vP9P+GPdh8KiVQx1Pb2i5
-	 krML7L14vaH3VC6l+zzgLpNsk8+4a13J7iYr15nUU0BXsFhGpOWacFkYP/XMbSJLxIqKz
-	 dPYj7R02HFCHqyzzWKhNyUVXHG+eYPCYV58PkMGtc16o0trFG9/tgvYoq5rVOeoad6w==
+	bh=Tc0iPKVA8ObOP38dTu7Ak2hTOKs7nGmkv9F9gNari6Y=;
+	b=xyuwdi6HjhMxPApFx5K4+VoUMwcqaPlNN18yQYY9TSD6mjxheQyf8jOVB2Sd9NKdP+8b
+	 L1X6GaIBDmvLcTfdE3JCzN6kxJXtqKkzUqCRet7OxbqUgXFB+yhDq2vxF8ebigK9izIAV
+	 mENOTKrdPOxKdLNjKD30t10EjaMWEdShHElt6kvHSp1t1M9LBvnYAEBBmyO3Kbjw690Lt
+	 +0nIz4waPan+y1gjSXsfVdnDI5m/ye5blMoBLJ7XlpiaVxKkaGCe3O3dHdIsgecV/pWmx
+	 RIQPKaK241UDuUIGjWT+AaLpgz931dxggLn/2rjSpBeuhtGDMer+sLAdaOzc97ks4Ng==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8CD241F00AFF;
+	by smtp.kernel.org (Postfix) with ESMTPS id 87D8E1F000DA;
 	Thu, 17 Dec 2026 18:49:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533381;
-	bh=VuXyat+YQxYFKyfSbQTex8aBrOlyWILQjQljIuPlerI=;
+	s=k20260515; t=1797533371;
+	bh=Tc0iPKVA8ObOP38dTu7Ak2hTOKs7nGmkv9F9gNari6Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QfmLDdqJ2YI+Bc2kkrndkliJ5WnMhTYpF79dZm4Krfz3T0ezleFc3qnRzt8K6Ynjq
-	 z5GNd/qhIFrmFB4YQe5QhFQ7kr0AgK0eEmxSBKT04bTj+8qLIzkYed1S6s0g4wEsRw
-	 U69MIs2m36ZpIhVs1H5Jv8pOlz6h3TLW6DS+RYSskUTB3ClqsK7iHqPl9ZG9/Vpqzs
-	 J+5eGk0SsAtA0pCuLKJ/xqlpI6MVkxiUAVQ1htKt+5I10TFgomu9Lt8FUDkpfaYh6z
-	 LhGD/FaxE0XqeHgwaomeTaFQz72Ak3rfw0Gxr5rsUzCUW7eHzbEuwAzC0G4TLCWC4L
-	 AOD2PRaBWdlNQ==
+	b=dnCBRRa2qT5zWx5cCelluVqpZHoUTCFadCmLrncd6wRjZdZO50Rb8Bs5UIw4RrV29
+	 c9Hn3tNb58UL3tJOeyyPst21XdU4FKdSy97ebOllUSkeJ1XKgqQvyHKEBBc03OeVYM
+	 34nHXSYC7ms2ftUmDNCSchOVp5LgfnHKJ7RzNlpsjLxfsxnprUBMS4XOrWgGXpPyh1
+	 8KcRnANVEUJNuQqliH4Um3ehJfdZdJV0cxIBXZ7ZhKZXcQqostwUt2/bfKLb5dgQTS
+	 9QNFjSpzLoEJUVGHaAhq/5A6m0jeSg4GFaJYhHBRnt2is0vYR2fzmBwD9VCuwv9UPK
+	 R1yV5Jrht4Nnw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C12454123C;
+	by lkml.kernel.org (Postfix) with ESMTP id 8A98041239;
 	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
 From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
-Date: Thu, 17 Dec 2026 10:49:12 -0800
-Subject: [PATCH rdma-next v4 14/14] RDMA/core: attach a memory region to a
- queue pair
+Date: Thu, 17 Dec 2026 10:49:11 -0800
+Subject: [PATCH rdma-next v4 13/14] RDMA/core: 64-bit memory keys
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,18 +83,18 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-uet-ib-core-v4-14-e4e3e9075b44@broadcom.com>
+Message-Id: <20261217-uet-ib-core-v4-13-e4e3e9075b44@broadcom.com>
 References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
 In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
 Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=10400;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=4870;
  i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
- bh=7lwLMf5adRBVzVgrCq7O5BuV8uPrr4SptFG1mL14hDI=;
- b=+mynlNWZZS+biK1UTZUb7rY268N5NKZ7vqgnEFHpmsJZQXmzM2uHe/htzKVfThP9qVH9Zd2q+
- cY30VuO8pPcDvnoKFVYg0pSa44x0b6evGoG1hM5+mOjTD+4F2RnVULt
+ bh=zxcq8RQM5LoMEeHLREihkm9aC9H+FQxUVFubJo6QjD0=;
+ b=gLJZ+FjLAaiZjkpVmk6YSnXGe/4W2GpuPFSJCJgFUoUfdIKxvgL7bhPRVjZFXjRQuSMHKNQ5G
+ PWB02MxGpBzCvUBZE7CqiHdfC6OFARs3ng8b7CTRQBQsaqb/0yZ07hF
 X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
  pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
 X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
@@ -106,291 +105,139 @@ Content-Transfer-Encoding: 7bit
 
 From: Eric Davis <eric.davis@broadcom.com>
 
-A region registered against a protection domain is reachable from every QP
-in it. When a device can narrow that, let a region be attached to one QP
-and detached again, so the network only reaches the MR over that QP.
+A device whose keys are wider than 32 bits has no way to name a region
+through lkey and rkey. Carry the wide pair on the region and return it
+from registration when userspace asks for it.
 
-Which restrictions a device supports is reported through the memory region
-access capability bits.
+The attributes are optional in both directions, so a kernel that does not
+know them ignores the request, and a region without a wide key answers
+zero.
 
 Signed-off-by: Eric Davis <eric.davis@broadcom.com>
 ---
- drivers/infiniband/core/device.c              |   2 +
- drivers/infiniband/core/uverbs_std_types_mr.c |   2 +-
- drivers/infiniband/core/uverbs_std_types_qp.c | 120 +++++++++++++++++++++++++-
- drivers/infiniband/core/verbs.c               |  12 +++
- include/rdma/ib_verbs.h                       |  13 ++-
- include/uapi/rdma/ib_user_ioctl_cmds.h        |  12 +++
- 6 files changed, 158 insertions(+), 3 deletions(-)
+ drivers/infiniband/core/uverbs_std_types_mr.c | 40 +++++++++++++++++++++++++--
+ include/rdma/ib_verbs.h                       |  6 ++++
+ include/uapi/rdma/ib_user_ioctl_cmds.h        |  4 +++
+ 3 files changed, 48 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/infiniband/core/device.c b/drivers/infiniband/core/device.c
-index 3569a8e4eb60..20c311093eee 100644
---- a/drivers/infiniband/core/device.c
-+++ b/drivers/infiniband/core/device.c
-@@ -3027,6 +3027,8 @@ void ib_set_device_ops(struct ib_device *dev, const struct ib_device_ops *ops)
- 	SET_DEVICE_OP(dev_ops, query_pkey);
- 	SET_DEVICE_OP(dev_ops, query_port);
- 	SET_DEVICE_OP(dev_ops, query_port_speed);
-+	SET_DEVICE_OP(dev_ops, qp_attach_mr);
-+	SET_DEVICE_OP(dev_ops, qp_detach_mr);
- 	SET_DEVICE_OP(dev_ops, query_qp);
- 	SET_DEVICE_OP(dev_ops, query_qp_semantics);
- 	SET_DEVICE_OP(dev_ops, query_srq);
 diff --git a/drivers/infiniband/core/uverbs_std_types_mr.c b/drivers/infiniband/core/uverbs_std_types_mr.c
-index a285455f7f80..0059ddb14d4c 100644
+index 265e74dc4d28..a285455f7f80 100644
 --- a/drivers/infiniband/core/uverbs_std_types_mr.c
 +++ b/drivers/infiniband/core/uverbs_std_types_mr.c
-@@ -42,7 +42,7 @@ static int uverbs_free_mr(struct ib_uobject *uobject,
- {
- 	struct ib_mr *mr = uobject->object;
+@@ -184,6 +184,16 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QUERY_MR)(
  
--	/* regions derived from this one still use it */
-+	/* regions derived from this one, or the QP it is attached to, use it */
- 	if (atomic_read(&mr->usecnt))
- 		return -EBUSY;
+ 	ret = uverbs_copy_to(attrs, UVERBS_ATTR_QUERY_MR_RESP_IOVA,
+ 			     &mr->iova, sizeof(mr->iova));
++	if (IS_UVERBS_COPY_ERR(ret))
++		return ret;
++
++	ret = uverbs_copy_to(attrs, UVERBS_ATTR_QUERY_MR_RESP_LKEY64,
++			     &mr->lkey64, sizeof(mr->lkey64));
++	if (IS_UVERBS_COPY_ERR(ret))
++		return ret;
++
++	ret = uverbs_copy_to(attrs, UVERBS_ATTR_QUERY_MR_RESP_RKEY64,
++			     &mr->rkey64, sizeof(mr->rkey64));
  
-diff --git a/drivers/infiniband/core/uverbs_std_types_qp.c b/drivers/infiniband/core/uverbs_std_types_qp.c
-index de1b56e7de0f..0493ecef080a 100644
---- a/drivers/infiniband/core/uverbs_std_types_qp.c
-+++ b/drivers/infiniband/core/uverbs_std_types_qp.c
-@@ -709,12 +709,130 @@ DECLARE_UVERBS_NAMED_METHOD(
- 			     enum ib_uverbs_qp_attach_comp_cntr_op,
- 			     UA_MANDATORY));
+ 	return IS_UVERBS_COPY_ERR(ret) ? ret : 0;
+ }
+@@ -276,7 +286,10 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_DMABUF_MR)(
+ 	return ret;
+ }
  
-+/* bind a region to the QP that will use it */
-+static int UVERBS_HANDLER(UVERBS_METHOD_QP_ATTACH_MR)(
-+	struct uverbs_attr_bundle *attrs)
-+{
-+	struct ib_qp *qp =
-+		uverbs_attr_get_obj(attrs, UVERBS_ATTR_QP_ATTACH_MR_QP_HANDLE);
-+	struct ib_mr *mr =
-+		uverbs_attr_get_obj(attrs, UVERBS_ATTR_QP_ATTACH_MR_MR_HANDLE);
-+	u64 caps = qp->device->attrs.device_cap_flags;
-+	u32 id;
-+	int ret;
-+
-+	/* a region attached has to be detachable */
-+	if (!qp->device->ops.qp_attach_mr || !qp->device->ops.qp_detach_mr)
-+		return -EOPNOTSUPP;
-+
-+	if (qp->real_qp != qp || qp->qp_type != IB_QPT_RU)
-+		return -EINVAL;
-+
-+	if (mr->pd != qp->pd || mr->type != IB_MR_TYPE_USER)
-+		return -EINVAL;
-+
-+	/* the device has to implement the access class the region asks for */
-+	if (!(caps & (mr->jkey ? IB_DEVICE_MR_QP_JOB_RESTRICTED :
-+				 IB_DEVICE_MR_QP_RESTRICTED)))
-+		return -EOPNOTSUPP;
-+
-+	/* a region restricted to a job serves a QP in that job */
-+	if (mr->jkey && (!qp->jkey || qp->jkey->job != mr->jkey->job))
-+		return -EINVAL;
-+
-+	/* One QP at a time. The attachment restricts this region's key, not
-+	 * its memory, so a region derived from it isn't attached with it. Its
-+	 * owner could as well register that memory again unrestricted.
-+	 */
-+	if (cmpxchg(&mr->attached_qp, NULL, qp))
-+		return -EBUSY;
-+
-+	ret = xa_alloc(&qp->attached_mrs, &id, mr, xa_limit_32b, GFP_KERNEL);
-+	if (ret)
-+		goto err_claim;
-+
-+	ret = qp->device->ops.qp_attach_mr(qp, mr);
-+	if (ret)
-+		goto err_xa;
-+
-+	/* the QP holds the region until detach or its own destroy */
-+	mr->attach_id = id;
-+	atomic_inc(&mr->usecnt);
-+	/* the MR's read lock drops with a relaxed atomic, order the hold
-+	 * before it so a dereg that gets in next sees the region in use
-+	 */
-+	smp_mb__after_atomic();
-+
-+	return 0;
-+
-+err_xa:
-+	xa_erase(&qp->attached_mrs, id);
-+err_claim:
-+	WRITE_ONCE(mr->attached_qp, NULL);
-+	return ret;
-+}
-+
-+static int UVERBS_HANDLER(UVERBS_METHOD_QP_DETACH_MR)(
-+	struct uverbs_attr_bundle *attrs)
-+{
-+	struct ib_qp *qp =
-+		uverbs_attr_get_obj(attrs, UVERBS_ATTR_QP_DETACH_MR_QP_HANDLE);
-+	struct ib_mr *mr =
-+		uverbs_attr_get_obj(attrs, UVERBS_ATTR_QP_DETACH_MR_MR_HANDLE);
-+	int ret;
-+
-+	if (!qp->device->ops.qp_detach_mr)
-+		return -EOPNOTSUPP;
-+
-+	if (qp->real_qp != qp)
-+		return -EINVAL;
-+
-+	if (READ_ONCE(mr->attached_qp) != qp)
-+		return -EINVAL;
-+
-+	ret = qp->device->ops.qp_detach_mr(qp, mr);
+-/* Attributes that an extended MR registration uses. */
++/* Attributes that an extended MR registration uses. The wide key
++ * responses are not in the list, as an ordinary registration can return
++ * them too.
++ */
+ static const u16 reg_mr_ext_attrs[] = {
+ 	UVERBS_ATTR_REG_MR_FLAGS,
+ 	UVERBS_ATTR_REG_MR_JKEY_HANDLE,
+@@ -559,7 +572,18 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
+ 
+ 	ret = uverbs_copy_to(attrs, UVERBS_ATTR_REG_MR_RESP_RKEY,
+ 			     &mr->rkey, sizeof(mr->rkey));
+-	return ret;
 +	if (ret)
 +		return ret;
 +
-+	xa_erase(&qp->attached_mrs, mr->attach_id);
-+	WRITE_ONCE(mr->attached_qp, NULL);
-+	/* once usecnt reads zero the MR can be freed under us */
-+	smp_mb__before_atomic();
-+	atomic_dec(&mr->usecnt);
++	ret = uverbs_copy_to(attrs, UVERBS_ATTR_REG_MR_RESP_LKEY64,
++			     &mr->lkey64, sizeof(mr->lkey64));
++	if (IS_UVERBS_COPY_ERR(ret))
++		return ret;
 +
-+	return 0;
-+}
++	ret = uverbs_copy_to(attrs, UVERBS_ATTR_REG_MR_RESP_RKEY64,
++			     &mr->rkey64, sizeof(mr->rkey64));
 +
-+DECLARE_UVERBS_NAMED_METHOD(
-+	UVERBS_METHOD_QP_ATTACH_MR,
-+	UVERBS_ATTR_IDR(UVERBS_ATTR_QP_ATTACH_MR_QP_HANDLE,
-+			UVERBS_OBJECT_QP,
-+			UVERBS_ACCESS_WRITE,
-+			UA_MANDATORY),
-+	UVERBS_ATTR_IDR(UVERBS_ATTR_QP_ATTACH_MR_MR_HANDLE,
-+			UVERBS_OBJECT_MR,
-+			UVERBS_ACCESS_READ,
-+			UA_MANDATORY));
-+
-+DECLARE_UVERBS_NAMED_METHOD(
-+	UVERBS_METHOD_QP_DETACH_MR,
-+	UVERBS_ATTR_IDR(UVERBS_ATTR_QP_DETACH_MR_QP_HANDLE,
-+			UVERBS_OBJECT_QP,
-+			UVERBS_ACCESS_WRITE,
-+			UA_MANDATORY),
-+	UVERBS_ATTR_IDR(UVERBS_ATTR_QP_DETACH_MR_MR_HANDLE,
-+			UVERBS_OBJECT_MR,
-+			UVERBS_ACCESS_READ,
-+			UA_MANDATORY));
-+
- DECLARE_UVERBS_NAMED_OBJECT(
- 	UVERBS_OBJECT_QP,
- 	UVERBS_TYPE_ALLOC_IDR_SZ(sizeof(struct ib_uqp_object), uverbs_free_qp),
- 	&UVERBS_METHOD(UVERBS_METHOD_QP_CREATE),
- 	&UVERBS_METHOD(UVERBS_METHOD_QP_DESTROY),
--	&UVERBS_METHOD(UVERBS_METHOD_QP_ATTACH_COMP_CNTR));
-+	&UVERBS_METHOD(UVERBS_METHOD_QP_ATTACH_COMP_CNTR),
-+	&UVERBS_METHOD(UVERBS_METHOD_QP_ATTACH_MR),
-+	&UVERBS_METHOD(UVERBS_METHOD_QP_DETACH_MR));
++	return IS_UVERBS_COPY_ERR(ret) ? ret : 0;
+ }
  
- const struct uapi_definition uverbs_def_obj_qp[] = {
- 	UAPI_DEF_CHAIN_OBJ_TREE_NAMED(UVERBS_OBJECT_QP,
-diff --git a/drivers/infiniband/core/verbs.c b/drivers/infiniband/core/verbs.c
-index d7957f095eb5..f67dc6353959 100644
---- a/drivers/infiniband/core/verbs.c
-+++ b/drivers/infiniband/core/verbs.c
-@@ -1351,6 +1351,7 @@ static struct ib_qp *create_qp(struct ib_device *dev, struct ib_pd *pd,
+ DECLARE_UVERBS_NAMED_METHOD(
+@@ -595,6 +619,12 @@ DECLARE_UVERBS_NAMED_METHOD(
+ 			    UVERBS_ATTR_TYPE(u64),
+ 			    UA_MANDATORY),
+ 	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_QUERY_MR_RESP_IOVA,
++			    UVERBS_ATTR_TYPE(u64),
++			    UA_OPTIONAL),
++	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_QUERY_MR_RESP_LKEY64,
++			    UVERBS_ATTR_TYPE(u64),
++			    UA_OPTIONAL),
++	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_QUERY_MR_RESP_RKEY64,
+ 			    UVERBS_ATTR_TYPE(u64),
+ 			    UA_OPTIONAL));
  
- 	spin_lock_init(&qp->mr_lock);
- 	xa_init(&qp->comp_cntrs);
-+	xa_init_flags(&qp->attached_mrs, XA_FLAGS_ALLOC);
- 	INIT_LIST_HEAD(&qp->rdma_mrs);
- 	INIT_LIST_HEAD(&qp->sig_mrs);
- 	init_completion(&qp->srq_completion);
-@@ -1385,6 +1386,7 @@ static struct ib_qp *create_qp(struct ib_device *dev, struct ib_pd *pd,
- err_create:
- 	rdma_restrack_put(&qp->res);
- 	xa_destroy(&qp->comp_cntrs);
-+	xa_destroy(&qp->attached_mrs);
- 	kfree(qp);
- 	return ERR_PTR(ret);
+@@ -712,6 +742,12 @@ DECLARE_UVERBS_NAMED_METHOD(
+ 	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_REG_MR_REQ_RKEY64,
+ 			   UVERBS_ATTR_TYPE(u64),
+ 			   UA_OPTIONAL),
++	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_REG_MR_RESP_LKEY64,
++			    UVERBS_ATTR_TYPE(u64),
++			    UA_OPTIONAL),
++	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_REG_MR_RESP_RKEY64,
++			    UVERBS_ATTR_TYPE(u64),
++			    UA_OPTIONAL),
+ 	UVERBS_ATTR_UHW());
  
-@@ -2216,6 +2218,7 @@ int ib_destroy_qp_user(struct ib_qp *qp, struct ib_udata *udata)
- 	struct ib_qp_security *sec;
- 	struct ib_comp_cntr *cc;
- 	unsigned long index;
-+	struct ib_mr *mr;
- 	int ret;
- 
- 	WARN_ON_ONCE(qp->mrs_used > 0);
-@@ -2253,6 +2256,15 @@ int ib_destroy_qp_user(struct ib_qp *qp, struct ib_udata *udata)
- 		atomic_dec(&cc->usecnt);
- 	xa_destroy(&qp->comp_cntrs);
- 
-+	/* the driver ended the bindings with the QP, release the regions */
-+	xa_for_each(&qp->attached_mrs, index, mr) {
-+		WRITE_ONCE(mr->attached_qp, NULL);
-+		/* once usecnt reads zero the MR can be freed under us */
-+		smp_mb__before_atomic();
-+		atomic_dec(&mr->usecnt);
-+	}
-+	xa_destroy(&qp->attached_mrs);
-+
- 	ib_qp_usecnt_dec(qp);
- 	if (sec)
- 		ib_destroy_qp_security_end(sec);
+ DECLARE_UVERBS_NAMED_METHOD_DESTROY(
 diff --git a/include/rdma/ib_verbs.h b/include/rdma/ib_verbs.h
-index b9d426938418..4c9155aa291f 100644
+index 6f664c28b8ae..b9d426938418 100644
 --- a/include/rdma/ib_verbs.h
 +++ b/include/rdma/ib_verbs.h
-@@ -2004,6 +2004,8 @@ struct ib_qp {
- 	struct list_head	xrcd_list;
- 	struct xarray		comp_cntrs; /* op_mask -> comp_cntr */
- 	u32			comp_cntr_op_mask;
-+	/* regions attached to this QP, each held until detach or destroy */
-+	struct xarray		attached_mrs;
+@@ -2085,6 +2085,12 @@ struct ib_mr {
+ 		struct list_head	qp_entry;	/* FR */
+ 	};
  
- 	/* count times opened, mcast attaches, flow attaches */
- 	atomic_t		usecnt;
-@@ -2095,8 +2097,11 @@ struct ib_mr {
++	/* 64b keys, set by a driver reporting IB_DEVICE_KEY64, else zero. The
++	 * driver sets them on every registration path, rereg_user_mr included,
++	 * where it also keeps a caller-chosen rkey or fails.
++	 */
++	u64		   lkey64;
++	u64		   rkey64;
+ 	/* the job this region is restricted to, NULL if it is unrestricted */
  	struct ib_jkey	  *jkey;
  	/* the region this one was derived from, NULL if registered fresh */
- 	struct ib_mr	  *parent;
--	/* regions derived from this one that are still registered */
-+	/* regions derived from this one, and an attachment, that hold it */
- 	atomic_t	   usecnt;
-+	/* the QP this region is attached to, NULL if none */
-+	struct ib_qp	  *attached_qp;
-+	u32		   attach_id; /* index in attached_qp->attached_mrs */
- 
- 	struct ib_dm      *dm;
- 	struct ib_sig_attrs *sig_attrs; /* only for IB_MR_TYPE_INTEGRITY MRs */
-@@ -2867,6 +2872,12 @@ struct ib_device_ops {
- 					struct ib_mr_ex_attr *attr,
- 					struct ib_udata *udata);
- 	int (*dereg_mr)(struct ib_mr *mr, struct ib_udata *udata);
-+	/* attach/detach a region so it is bound to single QP (restricted).
-+	 * destroy_qp ends the QP's bindings, then core releases the regions.
-+	 * Both are called in process context and may sleep.
-+	 */
-+	int (*qp_attach_mr)(struct ib_qp *qp, struct ib_mr *mr);
-+	int (*qp_detach_mr)(struct ib_qp *qp, struct ib_mr *mr);
- 	/* Report what a QP of the type guarantees, setting comp_mask for each
- 	 * field filled in. Called in process context and may sleep. The core
- 	 * keeps only the fields and bits it knows, and drops an ordering bit
 diff --git a/include/uapi/rdma/ib_user_ioctl_cmds.h b/include/uapi/rdma/ib_user_ioctl_cmds.h
-index 5afb010a61af..ef1569694209 100644
+index 0b3a8d5b63da..5afb010a61af 100644
 --- a/include/uapi/rdma/ib_user_ioctl_cmds.h
 +++ b/include/uapi/rdma/ib_user_ioctl_cmds.h
-@@ -205,6 +205,18 @@ enum uverbs_methods_qp {
- 	UVERBS_METHOD_QP_CREATE,
- 	UVERBS_METHOD_QP_DESTROY,
- 	UVERBS_METHOD_QP_ATTACH_COMP_CNTR,
-+	UVERBS_METHOD_QP_ATTACH_MR,
-+	UVERBS_METHOD_QP_DETACH_MR,
-+};
-+
-+enum uverbs_attrs_qp_attach_mr_cmd_attr_ids {
-+	UVERBS_ATTR_QP_ATTACH_MR_QP_HANDLE,
-+	UVERBS_ATTR_QP_ATTACH_MR_MR_HANDLE,
-+};
-+
-+enum uverbs_attrs_qp_detach_mr_cmd_attr_ids {
-+	UVERBS_ATTR_QP_DETACH_MR_QP_HANDLE,
-+	UVERBS_ATTR_QP_DETACH_MR_MR_HANDLE,
+@@ -348,6 +348,8 @@ enum uverbs_attrs_query_mr_cmd_attr_ids {
+ 	UVERBS_ATTR_QUERY_MR_RESP_RKEY,
+ 	UVERBS_ATTR_QUERY_MR_RESP_LENGTH,
+ 	UVERBS_ATTR_QUERY_MR_RESP_IOVA,
++	UVERBS_ATTR_QUERY_MR_RESP_LKEY64,
++	UVERBS_ATTR_QUERY_MR_RESP_RKEY64,
  };
  
- enum uverbs_attrs_create_srq_cmd_attr_ids {
+ enum uverbs_attrs_reg_dmabuf_mr_cmd_attr_ids {
+@@ -379,6 +381,8 @@ enum uverbs_attrs_reg_mr_cmd_attr_ids {
+ 	UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE,
+ 	UVERBS_ATTR_REG_MR_DERIVE_CNT,
+ 	UVERBS_ATTR_REG_MR_REQ_RKEY64,
++	UVERBS_ATTR_REG_MR_RESP_LKEY64,
++	UVERBS_ATTR_REG_MR_RESP_RKEY64,
+ };
+ 
+ enum uverbs_attrs_create_counters_cmd_attr_ids {
 
 -- 
 2.56.1
