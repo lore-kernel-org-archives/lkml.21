@@ -1,47 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514658;
-	b=PrFiRVYQxCWVOOR/KuLuhYUGWvR+aCqikpe07uJRb+pJsru3hbeUmIST16FGPeRQVUCY
-	 aN4TE2KPeDtz5Uh8i/zzBM2pjvxlojMWhzG9Jr057eYSHTnKmT6sEchmG7JlZJb+faixS
-	 QvorJeygzzY01wx+cmxWRhxpOZt8ovH825XoWam51Uiudhi+/4T3dvLfcXRLWn1tz2eWe
-	 ZVhO6OwSpcurkGjW87ewF++cwPVYYc5UB+DuXUq9bSM4qESNoxZh4WJd9Tbnz238xx1ac
-	 GZ+owXmPSbXyPOiasdUEgq4Z0UadZNzKBkibfW3+PxASTKATimmuWXrZQU42630sxKg==
+	t=1797514659;
+	b=Nf/TatSqdAU14mUHdwZPcKnGhrKKuA+78v6h11KrNUTB2ZYiLKxUJkrHaebr9qbv5dDU
+	 /oaTafy04R1fwYyDevJWkevhPYSydoB5QtHfI7uDWaWaemz8GroskbfIEO4EAUql9uSbR
+	 FmUkj0mgx7HOi8NZDPgH0X2ouIISpuAKqsCbprumyyZbE1xbJAOUbsYFJrY4HNAZgfqG9
+	 BzU0cf9fFPyic+GdR9UixuoC0SLJWkq8TyF1iv+Yidk3eKMwUMwEGkfvfF05up1O4isVG
+	 JhaJ+4eU6tPlNlF78UHZ4s2mXVDa1TekRfOJam0sOPIGBVgZhK9ow86DS+mqPAHnOeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514658;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ixOt49fcF6iULwHyWWJGUyPWC4bCoYky4zr3IzJpU/0=;
-	b=Jm4XY4rkfsk0GNlZVJk3Gdod6MglvLNhT/KGdcA28D4tKubAn0T6nUVnHjMzGjd0UsIe
-	 GxZ9XYdc+0utghwGnRhzIZnPH+OYP/Xf0SVE1lI7CTxSpVSH5s9H35yqp0dcSVyYFWFvP
-	 zXXAWppZNp8JYAsCOx1Q9j5AQ+4hLZl30ZjcNiWKOGlYo++Y7Vm6LQ+rae+qq7SqLsCPq
-	 kU+MKBOhunYvFU6S+gr6PLTKbfNSJdSGjsiU3V9OlhjhC5qoseUPpACCG38KrGfStyr39
-	 HXYbe+ZkLP6OqkV0qk77YbR4D7lWV0uyxtleVz8+2uwrz+exPORw5nU+O4FKma1gj2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514659;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=j7mX7gC97m3F2ciWnabb86TJGFvCtH3fmTL6he5qn9M=;
+	b=LZrcSnjxtNzqezA2DEYVPmOMTiJEDA2aIJcfejWpBEFw77hqYQQ1dLF0gty9cK7D8TLw
+	 Fh024iYQf71J5hhAGGl05mUFM5mkO+vVTJXQyvbxhwOqXg9Ye6CZ+HL3P97ujcfKNneX0
+	 M5qMRdcnaKPztXPsGVc1A8ZKjkLpvx/VBze5cF55jyyoOGXezjzTHEqOO8lnm+QT5S4tB
+	 W/uFqY8rX9hHPRW4JiJxmXpFyDr0GJiMBRfKmFjubVNeuIT67oZWX9GXZijO3oimw5Qpz
+	 vju9SMs5P/jDDdRx2h0umNF92/5o0ldvBWh3QZVh1uU3GDAQg4DBdGX3UL1HpeOlA8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsRNDFYM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=hkvDilk4;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2732606A32E;
-	Thu, 17 Dec 2026 13:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F71606A331
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F71606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsRNDFYM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CF6B1F00936;
-	Thu, 17 Dec 2026 13:37:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514657;
-	bh=ixOt49fcF6iULwHyWWJGUyPWC4bCoYky4zr3IzJpU/0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bsRNDFYMSI8QcAIFTilQdMwKZ/yJAd5WfH9nK4O6i4PH00ltoSm5d802hxsqBZLLC
-	 V8iYkXj2BOrV0clo0ria1uuPFuXTyC4SyPhbciVbD6iSzPrIyglbk6HMdLk4abXEgz
-	 tJ1++q7iN0Zs2AH3yDby2cRr5m4n8DqiDitSDFxNyQft2EEuPqDkgueDy1nJwrNmME
-	 5KBaVTjcrDbYc0qs4IZliOXoDxBcVuYu1zeM5rkbbh49rgfRBTn3y8nmdlhv9gPnhT
-	 Vxdfde/4yqFRR+iedy/TFZrcuid6FUhvsSz5UrzKtwRz3PlzJNeB4nQoYWQbrd85ap
-	 PHU0jw6imMjcA==
-Message-ID: <00151f39-6685-4a05-9074-e092b1c9b442@kernel.org>
-Date: Thu, 17 Dec 2026 13:37:29 +0000
+	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=hkvDilk4
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 3180B3F93B
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:37:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797514656;
+	bh=j7mX7gC97m3F2ciWnabb86TJGFvCtH3fmTL6he5qn9M=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version;
+	b=hkvDilk4teczyLU8+nDpMbM68k5CvZIsjtPPTfgH9TzF1Q6SJbedfaeYFQvRmSuDh
+	 PcztmwrH50zAGOW4EGGIlLwj5KTgQc4NU5ZYe33mhj7YLTSpjXSqVXpf4x2uopsevI
+	 H8a95Pm9n69c/WUMYghJM3T56Nea5wibu38hwQPTMmz+wlLKmCJicRMLIq/R7z7FZU
+	 +JD+5vFq4/fPCFeycaPgNgbTEaob03R9YMsd5jSoaVAqNsQK6W7rt+gtMreMKEz+u/
+	 ImGszvtzwO9YQuEIYRE8EDKYDf6u3UGQraef+Fbwa/0A4aNlfPLJbZZPDu7f8q9NQv
+	 msri7M+WKHEp61hro24rIGZT2dKkxp/wthIgIakJQaZTaHnaG/UmhJw8jqf+cgtc9v
+	 eFvQmS2xkxqkiBerJAYqlWjRr5Lkyr6gJjMf/esYtuyPwGSh3DGD5fLpIovj0etGjV
+	 +a9PUE1w3dN9dU/hQ8z1Ts5QxtPnN5QjPCj71sxrMVwgUev8Inp4qYSH20LParjB8V
+	 hIjU9i3qROHAgLYhrFIDTT7tfF7tslIvFxvnFuS7EEqTEIkIl5OXb16fGefXy6PSl6
+	 haxEUYYLO3T9q4FClu//OGat3QKPunhXlfCVWSUn56pTxkJLVVh6UHGWzmvjN2aN7P
+	 TnVwx+ShwU8BvD9z2o12Mjig=
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c5274178075so76804366b.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:37:36 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797514656; x=1798119456;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j7mX7gC97m3F2ciWnabb86TJGFvCtH3fmTL6he5qn9M=;
+        b=nA1KRUiWZsLL5aOK3H6dIClClakS5Dc79tny8mOM36jyPl/hrmCajRICcf1lFitzCO
+         hOzzXoniX/xu+35oLzH7UcxrlaFO32v7Oh2NTWq0ZxuZyZQimxbsysT7ym9wFXksnfID
+         wFR2qzVhZYeO4N8Tmd8u+BOh4Jna990xHohW5V9iGia/VRV7tEMoBHkLioqL7vQTt8W2
+         eUlKVrJkvGrprvsD3iZNFfvVxJM1v/IeZDC1LJZU4Vbixv5Jtrlxv28wftajHKv6z+xj
+         VH9SIGz/frZge6vOswJaKta9De4iSqVSPFunpvRzimKlds4zs1ENr3HokbYOqzIDivkg
+         PTIw==
+X-Forwarded-Encrypted: i=1; AL+hErFPS2PtwtjVOvODVF1kqI1mmgSzHamwSwwyFcPzYEwBFihGoeQbakuBrP3mvOh/fiim/NN511THX5iqvZs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmRsyz5xsJW7ijqa4qyPJEj3ovdGbbado23SLMfzMf7QCV5pRr
+	zMnKthW5CiOnfHHVmApecQDlTQVbNZG1nCiJ32K+wI6UOR22d/xBwtG3mwclUrl7cC0fBBgtM3Z
+	JJhXer83Yy76oh6Z8CSDmcQgAH8ipqVl9yFXnG41kR1BxLwcwp82iesxerWp72uWJGgrJsh9P5b
+	JcUX7aBg==
+X-Gm-Gg: AZFdTZcvJ2lQfy9DGqrj1guD2XuuNob2tZ/FTSFvxKzGYPVRPLSfzn4FVuJVDOFJOqd
+	50/p2LdNv172Wg9pfkUly/QS1fALiuF8F5o/BkyrW3bDVZfAZ1iJYHL+x612+d//9ceg7qVAAqF
+	W1OuBpHKAFmeDvIuCEd3poKq1OTKYwOQJ0UB1PSiWu8lDd//T+8QaRo56SFCWqiaiPceCk7nDru
+	TOtTnd5Spqp/zYpDeV+rtjksaYaC9hU3WE/6xSHXsO0q32idcKHBWXxR/aCw+RxBb8Fpo3o5yP3
+	XsgwZfhygYezH5gywxcvvXGj0Lq1YBLJ/YRvIo0tWbsGPdjuYCmoEgqK9+muf5zZ8i9rPWT4zkI
+	UrpPoI/zqlVuCr0IaRHWDo0Xw9xEd3n8qorH4Hrcc7BUTHfvP5q4cZgOiSUhXmuV+Ez30htzTR7
+	okTF+GFW6wYljNWqv2vDxVaivR6HiD9SiZzARFMCa/Lnt/aOWq1oa2sSXU4VlyvHWuCU4q+UTNm
+	4Pnb5YeQc45
+X-Received: by 2002:a17:907:1ca1:b0:c33:923b:ad51 with SMTP id a640c23a62f3a-c56a378b7efmr134223466b.45.1797514655731;
+        Thu, 17 Dec 2026 05:37:35 -0800 (PST)
+X-Received: by 2002:a17:907:1ca1:b0:c33:923b:ad51 with SMTP id a640c23a62f3a-c56a378b7efmr134221666b.45.1797514655285;
+        Thu, 17 Dec 2026 05:37:35 -0800 (PST)
+Received: from localhost ([2001:67c:1560:8007::aac:c3b3])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef3a90sm173064766b.67.2026.12.17.05.37.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 05:37:34 -0800 (PST)
+From: Krystian Kaniewski <krystian.kaniewski@canonical.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Michal Simek <michal.simek@amd.com>,
+	Harini T <harini.t@amd.com>,
+	Tomas Melin <tomas.melin@vaisala.com>,
+	linux-rtc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rtc: zynqmp: reprogram an implausible calibration at probe
+Date: Thu, 17 Dec 2026 14:37:30 +0100
+Message-ID: <20261217133733.3580666-1-krystian.kaniewski@canonical.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121713091867da8df0@mail.local>
+References: <20261217115204.3539127-1-krystian.kaniewski@canonical.com> <2026121713091867da8df0@mail.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,297 +115,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 2/3] resolve_btfids: drop non-percpu DATASEC
-To: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
- linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org
-Cc: Aaron Tomlin <atomlin@atomlin.com>, Alexei Starovoitov <ast@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Jiri Olsa <jolsa@kernel.org>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Omar Sandoval <osandov@osandov.com>,
- Petr Pavlu <petr.pavlu@suse.com>, Sami Tolvanen <samitolvanen@google.com>,
- Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>
-References: <20261217083203.680771-1-stephen.s.brennan@oracle.com>
- <20261217083203.680771-3-stephen.s.brennan@oracle.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <20261217083203.680771-3-stephen.s.brennan@oracle.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/17/26 8:31 AM, Stephen Brennan wrote:
-> When global_var is enabled by pahole, DATASECs are emitted for
-> non-percpu sections. The percpu DATASEC is required for the verifier in
-> the kernel, but the other DATASECs only serve to provide the locations
-> of global variables, which are already provided by kallsyms.
-> 
-> There can be ambiguities when there are multiple variables sharing the
-> same name (e.g. static globals), because we don't know which symbol each
-> VAR is associated with. DATASEC can provide the association between a
-> VAR and the memory address, so there is an argument to be made for
-> retaining DATASEC.
-> 
-> However, even with DATASEC providing that association, unless we know
-> the CU where the static global is defined, we cannot meaningfully
-> resolve ambiguities between static globals. In practice, there are quite
-> few overlaps in global variables that debuggers care about: the naive
-> approach of matching a kallsyms entry with a VAR works well.
-> 
-> So for now, filter out non-percpu DATASEC entries. To do this, add a
-> color for types to be dropped entirely from BTF. Use the existing
-> splitting and remapping machinery when types need to be dropped. Special
-> care needs to be taken for remap(): now that types can be dropped, it's
-> possible for a type_id from the source BTF to have no type_id in the
-> output. This error (filtering a type which others depend on) should be
-> caught to future-proof things.
-> 
-> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
+On Thu, Dec 17, 2026 at 02:09:18PM +0100, Alexandre Belloni wrote:
+> And so the question becomes: why aren't you setting the proper
+> calibration from userspace instead of encoding policy in the kernel?
+> You are going to have to set the time anyway.
 
-Apologies if this recaps some of the previous conversation, but there
-are a few cases I'd worry about when we leave out DATASECs for VARs. 
-From an LLM-based investigation for numbers, there are a few situations 
-where added DATASEC info could help.
+The driver already does this at probe: if the register reads 0, it
+writes the value from the rtc clock or the calibration property. Before
+07dcc6f9c762 it always wrote it. My patch doesn't add anything new, it
+just fixes the check, because on this board the register isn't 0 after
+a power loss.
 
-Situation: Same name, different types, same size
-Example: max_cstate, dev_attr_online, generic_device_ids
-vmlinux: 7 names/14 vars
-modules: 9 names/18 vars
-Does DATASEC help?: Yes
-Notes / alternative: Wrong type layout. For structs, reads are fault-safe probe loads, so
-  no crash.
+Setting the time doesn't fix the calibration. set_time doesn't write
+it, and nothing in userspace I know of (timesyncd, chrony, hwclock)
+touches the offset. So the RTC keeps running at half speed even after
+the time is set, and loses about 30 s per minute until the next sync.
 
-Situation: Same name, different types/sizes
-Example: energy_perf_strings, erratum_1386_microcode, ops;
-  module: aoe.ko:kts, ccp.ko:dev_vdata
-vmlinux: 72 names
-modules: 42 names/93 vars in 19 modules
-Does DATASEC help?: Yes
-Notes / alternative: This one matters for safety. If libbpf picks a larger VAR than the
-  object kallsyms returns, the verifier grants a PTR_TO_MEM larger than the object, read
-  with plain loads.
+To fix it from userspace, every distro would need a board-specific
+script that checks the offset and writes 0 if it looks wrong. That's
+the same check, just in a worse place.
 
-So in other words, we can match name to type via DATASEC <VAR BTF id, section address offset>
-pair for cases of identical name, different type. Now this doesn't help a tracer pick which one
-of these to use, but at least the one picked can have the type layout consistent with its address,
-and a tracer could display the address/type mapping for the above ambiguous var cases if needed.
+I picked 1% because a real calibration only changes the value by a few
+ticks, while the garbage we see is about twice the normal value. But
+I'm open to a different limit if you have one in mind.
 
-So it can always be future work of course, but I think DATASEC would definitely help for
-cases like these.
-> ---
->  tools/bpf/resolve_btfids/btf_colors.c | 60 ++++++++++++++++-----------
->  tools/bpf/resolve_btfids/btf_colors.h |  1 +
->  tools/bpf/resolve_btfids/main.c       | 56 ++++++++++++++++++-------
->  3 files changed, 78 insertions(+), 39 deletions(-)
-> 
-> diff --git a/tools/bpf/resolve_btfids/btf_colors.c b/tools/bpf/resolve_btfids/btf_colors.c
-> index 92d23dc3f8db0..56e76c1e0fd38 100644
-> --- a/tools/bpf/resolve_btfids/btf_colors.c
-> +++ b/tools/bpf/resolve_btfids/btf_colors.c
-> @@ -56,7 +56,7 @@ static int cmp_loc(const void *a, const void *b)
->  	return 0;
->  }
->  
-> -static void remap(struct btf *btf, const __u32 *id_map, __u32 src_start_id)
-> +static int remap(struct btf *btf, const __u32 *id_map, __u32 src_start_id)
->  {
->  	const struct btf *base = btf__base_btf(btf);
->  	__u32 start_id = base ? btf__type_cnt(base) : 1;
-> @@ -70,18 +70,22 @@ static void remap(struct btf *btf, const __u32 *id_map, __u32 src_start_id)
->  		btf_field_iter_init(&it, t, BTF_FIELD_ITER_IDS);
->  		while ((id = btf_field_iter_next(&it))) {
->  			/* Void and types in the original ancestor are unchanged. */
-> -			if (*id >= src_start_id)
-> -				*id = id_map[*id - src_start_id];
-> +			if (*id < src_start_id)
-> +				continue;
-> +			*id = id_map[*id - src_start_id];
-> +			if (!*id)
-> +				return -EINVAL;
->  		}
->  		if (btf_is_locsec(t))
->  			qsort(btf_locsec_locs(t), btf_vlen(t), sizeof(struct btf_loc), cmp_loc);
->  	}
-> +	return 0;
->  }
->  
->  /*
-> - * Split the `src` into `main_out` base and `extra_out`,
-> - * according to `colors` array. Relative ordering remains
-> - * the same as in `src`.
-> + * Split and filter the `src` into `main_out` base and `extra_out`,
-> + * according to `colors` array. If `extra_out` is NULL, no split
-> + * is done. Relative ordering remains the same as in `src`.
->   */
->  int btf_split_by_color(struct btf *src, const __u8 *colors,
->  		       struct btf **main_out, struct btf **extra_out)
-> @@ -97,17 +101,18 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
->  	int err = -ENOMEM;
->  
->  	*main_out = NULL;
-> -	*extra_out = NULL;
-> -	id_map = malloc((type_cnt - start_id ?: 1) * sizeof(*id_map));
-> +	if (extra_out)
-> +		*extra_out = NULL;
-> +	id_map = calloc(type_cnt - start_id ?: 1, sizeof(*id_map));
->  	if (!id_map)
->  		return -ENOMEM;
->  	main_btf = btf__new_empty_opts(&opts);
->  	if (!main_btf)
->  		goto out;
->  	btf__set_endianness(main_btf, btf__endianness(src));
-> -	/* Copy MAIN and SHARED marked types to `main_out`. */
-> +	/* Copy all types that belong in main BTF. */
->  	for (i = start_id; i < type_cnt; i++) {
-> -		if (colors[i] == BTF_COLOR_LOC)
-> +		if (colors[i] == BTF_COLOR_LOC || colors[i] == BTF_COLOR_DROP)
->  			continue;
->  		err = btf__add_type(main_btf, src, btf__type_by_id(src, i));
->  		if (err < 0)
-> @@ -118,23 +123,30 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
->  	 * Copy LOC marked types to `extra_out`.
->  	 * `main_btf` types count is stable at this point.
->  	 */
-> -	extra_btf = btf__new_empty_split(main_btf);
-> -	if (!extra_btf) {
-> -		err = -ENOMEM;
-> -		goto out;
-> -	}
-> -	for (i = start_id; i < type_cnt; i++) {
-> -		if (colors[i] != BTF_COLOR_LOC)
-> -			continue;
-> -		err = btf__add_type(extra_btf, src, btf__type_by_id(src, i));
-> -		if (err < 0)
-> +	if (extra_out) {
-> +		extra_btf = btf__new_empty_split(main_btf);
-> +		if (!extra_btf) {
-> +			err = -ENOMEM;
-> +			goto out;
-> +		}
-> +		for (i = start_id; i < type_cnt; i++) {
-> +			if (colors[i] != BTF_COLOR_LOC)
-> +				continue;
-> +			err = btf__add_type(extra_btf, src, btf__type_by_id(src, i));
-> +			if (err < 0)
-> +				goto out;
-> +			id_map[i - start_id] = err;
-> +		}
-> +		err = remap(extra_btf, id_map, start_id);
-> +		if (err)
->  			goto out;
-> -		id_map[i - start_id] = err;
->  	}
-> -	remap(main_btf, id_map, start_id);
-> -	remap(extra_btf, id_map, start_id);
-> +	err = remap(main_btf, id_map, start_id);
-> +	if (err)
-> +		goto out;
->  	*main_out = main_btf;
-> -	*extra_out = extra_btf;
-> +	if (extra_out)
-> +		*extra_out = extra_btf;
->  	free(id_map);
->  	return 0;
->  out:
-> diff --git a/tools/bpf/resolve_btfids/btf_colors.h b/tools/bpf/resolve_btfids/btf_colors.h
-> index 311795492429a..89f3d34a623b9 100644
-> --- a/tools/bpf/resolve_btfids/btf_colors.h
-> +++ b/tools/bpf/resolve_btfids/btf_colors.h
-> @@ -9,6 +9,7 @@ enum btf_color {
->  	BTF_COLOR_MAIN = 1,
->  	BTF_COLOR_LOC = 2,
->  	BTF_COLOR_SHARED = BTF_COLOR_MAIN | BTF_COLOR_LOC,
-> +	BTF_COLOR_DROP,
->  };
->  
->  #define BTF_SHA256_DIGEST_LENGTH	32
-> diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
-> index c2709becf3e03..109c5e1c14ff0 100644
-> --- a/tools/bpf/resolve_btfids/main.c
-> +++ b/tools/bpf/resolve_btfids/main.c
-> @@ -1829,19 +1829,50 @@ static int color_btf(struct object *obj, __u8 *colors)
->  	return 0;
->  }
->  
-> -static int extract_extra_btf(struct object *obj)
-> +static bool filter_btf(struct object *obj, __u8 *colors)
->  {
-> -	struct btf *btf = obj->btf, *main_btf, *extra_btf;
-> +	struct btf *btf = obj->btf;
-> +	const struct btf *base = btf__base_btf(btf);
-> +	__u32 start_id = base ? btf__type_cnt(base) : 1;
-> +	__u32 type_cnt = btf__type_cnt(btf), i;
-> +	bool types_filtered = false;
-> +
-> +	for (i = start_id; i < type_cnt; i++) {
-> +		const struct btf_type *t = btf__type_by_id(btf, i);
-> +
-> +		/* Only keep the DATASEC used to identify per-CPU variables. */
-> +		if (btf_is_datasec(t) &&
-> +		    strcmp(btf__name_by_offset(btf, t->name_off), ".data..percpu")) {
-> +			colors[i] = BTF_COLOR_DROP;
-> +			types_filtered = true;
-> +		}
-> +	}
-> +	return types_filtered;
-> +}
-> +
-> +static int filter_and_extract_extra_btf(struct object *obj)
-> +{
-> +	struct btf *btf = obj->btf, *main_btf, *extra_btf = NULL;
->  	__u8 *colors;
-> -	int err;
-> +	bool types_filtered;
-> +	int err = 0;
->  
->  	colors = calloc(btf__type_cnt(btf), sizeof(*colors));
->  	if (!colors)
->  		return -ENOMEM;
-> -	err = color_btf(obj, colors);
-> -	if (err)
-> +	if (obj->extract_extra) {
-> +		err = color_btf(obj, colors);
-> +		if (err)
-> +			goto out;
-> +	}
-> +	types_filtered = filter_btf(obj, colors);
-> +
-> +	/* Skip splitting and remapping if it will be a no-op */
-> +	if (!types_filtered && !obj->extract_extra)
->  		goto out;
-> -	err = btf_split_by_color(btf, colors, &main_btf, &extra_btf);
-> +
-> +	err = btf_split_by_color(btf, colors, &main_btf,
-> +				 obj->extract_extra ? &extra_btf : NULL);
->  	if (!err) {
->  		obj->orig_btf = btf;
->  		obj->btf = main_btf;
-> @@ -1947,15 +1978,10 @@ static int finalize_btf(struct object *obj)
->  		return err;
->  	}
->  
-> -	if (obj->extract_extra) {
-> -		err = extract_extra_btf(obj);
-> -		if (err) {
-> -			pr_err("FAILED to extract extra BTF: %s\n", strerror(-err));
-> -			return err;
-> -		}
-> -	}
-> -
-> -	return 0;
-> +	err = filter_and_extract_extra_btf(obj);
-> +	if (err)
-> +		pr_err("FAILED to filter BTF: %s\n", strerror(-err));
-> +	return err;
->  }
->  
->  static inline int make_out_path(char *buf, u32 buf_sz, const char *in_path, const char *suffix)
-
+Thanks,
+Krystian
