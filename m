@@ -1,75 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497300;
-	b=zXI1/+fnuP/FxbBYwbG4oBxsWkFTIR+g/d+rOa9OVlMQseIy2nplGaKiG2M2gM80rC5m
-	 gY/jBhSkTTaiyzXT7yoTfWyxs5My1yzVDZre3IFVJ40GIZtfRdzin8ssevOwxzVo9vDhS
-	 Fcy70Rf35q3H1beo00Kf9lPJ6OKCJZFkq5E/uvliKyYAwbx9nUgN57kibn/QQRjO1Fwm3
-	 MVD5N6E/Fy4OA2RDsxk7V6soIjmysgf3FyZzmS9RUBx5RVL5JCIUfVEzzoFGQf1PNLxeO
-	 RUDqXEDLmDC9K2amFJYkBYzDcdYt/G8TzGyB5+EarG9TSL8UhNU2zcMrdJdjZ2zjz0g==
+	t=1797497301;
+	b=2R/+Yxrzp0qUPpBAXg5/xhBl1DvKLYhSTrpCx00irk39BLQWwvKYzLtsSl4i8TQVTVN4
+	 +70hk1xdP+L6/hRNWcuyd6gtQfPWUOYFTWl0i1bL1/9DcQ+GtlWSdJ50HLvKJQanSpYgo
+	 8hMDB4iwYBRvnCMM6qAg6SzrYdPXCoXkYVtDJUE7SQzxGBJxxioUivEixBd7AwJyhWuhD
+	 4Cu9b3Qg8cSLMpT0nIdP/2H3AiX1jnaZTS0ekniTJFoGnYXqq+ME+cFp5dYzMFylqrPGc
+	 5oryWuEa3ZbS4IEftqx8A0EV+YkfE+yEqMHfRT1dlVs8YrBZANahPfUKrjW+GLUUa8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497300;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=nv5TE+ctdrqx4MRUTjqid9WO3P8NpOpnK5+3jZveuwI=;
-	b=UuVrPnn9pqtunSMN6i9g5day3R2kDszt1KdRYtk1ajl56daPhOpeR8bNNkBdgOFhJquE
-	 EFAVGrkAu0ruxKJWlNXLuxuBDjiu39PvyLxohMjcj4TJDfLqBtLFXfDtL08pwTIQeWYxC
-	 Ixy1yHQHRt7IZCgfEVxRWuybbSHtL45pviqZDQ7lXhdP+pDuORp98m5c3MvJjbXLgxTb/
-	 wXE9x5ZwImNjRm/Nuqk/J2RUUeLO0ZKJL04T5gHjL6zm5sDxqEPAo4I+kIwSZzr5ql4wK
-	 CMrqtVCw8VEO5ANOgxGgvYiEPWzbnwvYpdSJR42kOCWoO4Ei5hoLsmndJfpHxWqOWoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497301;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lcdRRBthmetOaiiMNfKlICz9nLpCbZWfUO4+B4N0bVU=;
+	b=n1meEAxWBrRyhQTufMkjpLKejW41KFULYyt2dC/8XnTOlwH8zWYAEOdK9zlzmVPQgVU5
+	 5SGsLTNQyZBakgHp2MXoIMHLfAIjjaRbNJbqkP7HxziSNdGcEUUU+DDFHWAhk+OeJi5d7
+	 7h7UzDaJTWsBtqZaNKG1iEvrSKh3vrX7c4m4TgfjJMNPpG3EXS7l983mZYKkzfnpiP356
+	 XAUV0Bs2F6vw895+V+4lZSZ/pbWNy8Jz5emq/+Xf6Xq2EzhCnDaQ7tid4WN1GUlFX277l
+	 Vq7tYZkXW4HtQ8+cIEpW8Md3VxDdUHe60xyuVaj+WficatElu5JciyuwOl+7Gz23+tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y2f7x14R;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYzrno75;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40048606A682
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:48:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40048606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E1B69606A681;
+	Thu, 17 Dec 2026 08:48:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y2f7x14R
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b960b7c547so569117a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:48:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797497297; x=1798102097; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nv5TE+ctdrqx4MRUTjqid9WO3P8NpOpnK5+3jZveuwI=;
-        b=Y2f7x14Rm/0Z5vbQXwfWnh4PAFS7YGl8TcnV/Yzy7vuftJpbSNWusNciFPCq2HsqRO
-         E3mZFtoEA55nDua/ugrcr+ZN/+PWB17i16Fc6qrZyeQFR35l+QJYcW1ViekfGQBXRNxQ
-         VbWiqB5oe+uQGB/6P9R8B+UnY55ppljMeCs5+gBd2r4xiRe+mKHm4hhvSPdVDuweTxUm
-         zjXzQNxhmNb/Nr1hh/NVux60VHK2RJXY4cgXm2nsOEfTTuDBCoTz9rpnmhzORIjLrTFr
-         omYWopbZgaVer40LucAQywtjFW5xgg3KS+Sz2Pb9LCzOIONm3KWkkRnt/ir5unZhk4vC
-         mCUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797497297; x=1798102097;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nv5TE+ctdrqx4MRUTjqid9WO3P8NpOpnK5+3jZveuwI=;
-        b=PAL1ZanMWy3rDRfoVOqYveo5ZLwPnTYnRT6/E44XFvkDAOGloZjPa1jSfKXMU5bSoq
-         0V8eZA7vPbmQNLblxJbgwCWC8hIPK3OhD6/8VkkUxMAqRojjkvPjE4oryzlVVjL/MeGl
-         Uae/iHwJQhGt0DfJykfLyUvRKClSlkKNtI82gqJ6hnuG08Pw3KfPcGjXzTQM36kGrlIO
-         Sxwgvg1Qn0N+wuVa9rX9JTtLnlnnz5+Hn1VEoogYPHEVwteFd7/Neo9FKWF7MB0l14RF
-         OSpF7vgQDwE4ao/mR7TzsI3iCYd2bnsQgdfgAwLh1g239a6DI02L0i5bunC3uhTudKka
-         C1Pg==
-X-Forwarded-Encrypted: i=1; AL+hErFTqUooUf/loZP33qO/XcSwwYuV1yRUnZvC8rYTiWYxlyg90G+HDvgRBbFHjiEcaUI12OEtJvoGOJqgpi0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdOKXv2Z+TEtr6IxHCDcEGczBbp1lf6eFmcy3uFhqib0N2hKIC
-	+Cmzu+8Qrgnpr5wNaBMAJfQCOe+iQzhg2APd6EO4HA27H3XcqJUJrv5SIMx8jXnQnsRpi0I7Fpj
-	wNHkGLAIazgqaew==
-X-Received: from pfbey18.prod.google.com ([2002:a05:6a00:38d2:b0:8ef:336:d14f])
- (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:4a4d:b0:3b9:6188:403 with SMTP id 98e67ed59e1d1-3b9701f6b2cmr866737a91.13.1797497297322;
- Thu, 17 Dec 2026 00:48:17 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:47:04 +0800
-In-Reply-To: <cover.1797408126.git.powenkao@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYzrno75
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BFA7A1F01564;
+	Thu, 17 Dec 2026 08:48:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797497300;
+	bh=lcdRRBthmetOaiiMNfKlICz9nLpCbZWfUO4+B4N0bVU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UYzrno75/SBQ1OOD5am4Yoay5D17j0SePC5JBX/S08mbDTI2G3CgqFYNK18qtyKnZ
+	 heC99/Ct59wxnqE0fF/G/xf1GrFQULiKJAbVIr7TO9MzOl4u62ZF9WQ4cpQA6o8AyJ
+	 9ykO53YXvCYGXlWQRndceo1LTabDR1zt1hljVYkHsaoo7ej2ObgFSzR4iNYC/feWcU
+	 w4fG8KHAzSWl/pKt1/pPDFerPR/ZrSpcxmtublzQ9+Yt6241/7X1Ev+VswWJJbnCTe
+	 1DBaT2Lwjo76URUkBkdsUdwJ8KS7vP/pDZZScakGh7QCapy9m3p19u4HJn95264E/2
+	 LENIb3fCruQ8Q==
+Date: Thu, 17 Dec 2026 10:48:16 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
+	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
+	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
+	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
+	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
+	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
+	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
+	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
+	serge@hallyn.com, skhan@linuxfoundation.org,
+	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
+Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayOh0N0rA4LCcEUx@kernel.org>
+References: <20261217000802.3450604-38-jarkko@kernel.org>
+ <20261217074342.237968-1-jarkko@kernel.org>
+ <ayOS3wBg816YgUDh@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,172 +70,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1797408126.git.powenkao@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <e689d3854ffcda0c2cb4bf905ef707d73a69ce05.1797408126.git.powenkao@google.com>
-Subject: [PATCH 4/5] scsi: ufs: core: Fix clock gating suspend hold accounting
-From: Po-Wen Kao <powenkao@google.com>
-To: linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
-	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Brian Kao <powenkao@google.com>, stable@vger.kernel.org, 
-	Peter Wang <peter.wang@mediatek.com>, Can Guo <can.guo@oss.qualcomm.com>, 
-	John Garry <john.garry@linux.dev>, Hyeoncheol Jeong <hyenc.jeong@samsung.com>, 
-	Brian Norris <briannorris@chromium.org>, open list <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayOS3wBg816YgUDh@kernel.org>
 
-From: Brian Kao <powenkao@google.com>
+On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
+> > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > 
+> > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
+> > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
+> > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
+> > 
+> > Use tpm2sh from Bash to build the policies and load the keys. Skip the
+> > tests if tpm2sh 1.4.6 or newer is unavailable.
+> > 
+> > For modular trusted keys, also test recovery after reloading trusted.ko
+> > and rebinding the TPM driver. Run these tests before dm-crypt pins
+> > trusted.ko and look up the default TPM again after a rebind.
+> > 
+> > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> 
+> This makes so much more sense.
 
-Two bugs break clk_gating.is_suspended and active_reqs accounting:
+Additional test [1].
 
-- Commit 6da1bc55c060 ("scsi: ufs: core: Keep clock-gating hold on
-  failed W-LUN runtime resume") retains is_suspended and the suspend
-  hold on failed runtime resume, but ufshcd_recover_pm_error() never
-  releases it when activating the W-LUN, permanently leaking
-  active_reqs. Meanwhile, a failed system resume still drops the hold
-  even if the link stays in hibern8.
-- ufshcd_ungate_work() still toggles is_suspended without
-  clk_gating.lock around hibern8 exit. Since commit 078f4f4b34d6
-  ("scsi: ufs: Ungate the clock synchronously"), ufshcd_hold() keeps
-  active_reqs non-zero across flush_work(), so the toggle is obsolete
-  and clears a PM-owned is_suspended flag when EH ungates.
+serial_lookup()
+{
+       local key blob result
 
-Drop the toggle from ufshcd_ungate_work() and add idempotent
-ufshcd_clk_gating_suspend() and ufshcd_clk_gating_resume() helpers under
-clk_gating.lock. Pair ufshcd_hold() and ufshcd_release() across
-__ufshcd_wl_suspend(), commit the suspend hold only on success, and call
-ufshcd_clk_gating_resume() only on successful __ufshcd_wl_resume() or in
-ufshcd_recover_pm_error() once the W-LUN is active.
+       key=$(add sealed "$seal")
+       blob=$(keyctl pipe "$key")
+       unlink "$key"
+       blob=$(with_policy "$blob" "$policy")
+       key=$(load_policy "serial-$$-$RANDOM" "$blob")
+       ring_contains "$key"
 
-Fixes: 6da1bc55c060 ("scsi: ufs: core: Keep clock-gating hold on failed W-LUN runtime resume")
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Brian Kao <powenkao@google.com>
----
- drivers/ufs/core/ufshcd.c | 70 +++++++++++++++++++++++++--------------
- 1 file changed, 46 insertions(+), 24 deletions(-)
+       keyctl setperm "$key" 0x0a000000
+       result=$(keyctl pipe "$key")
+       [[ $result == *"$policy"* ]]
+       if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
+          [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
+               echo 'Expected the other session to be denied access'
+               return 1
+       fi
+       unlink "$key"
+}
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 5b3f7004dac3..5ebfb43ab467 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -1961,18 +1961,14 @@ static void ufshcd_ungate_work(struct work_struct *work)
- 	ufshcd_enable_irq(hba);
- 
- 	/* Exit from hibern8 */
--	if (ufshcd_can_hibern8_during_gating(hba)) {
--		/* Prevent gating in this path */
--		hba->clk_gating.is_suspended = true;
--		if (ufshcd_is_link_hibern8(hba)) {
--			ret = ufshcd_uic_hibern8_exit(hba);
--			if (ret)
--				dev_err(hba->dev, "%s: hibern8 exit failed %d\n",
--					__func__, ret);
--			else
--				ufshcd_set_link_active(hba);
--		}
--		hba->clk_gating.is_suspended = false;
-+	if (ufshcd_can_hibern8_during_gating(hba) &&
-+	    ufshcd_is_link_hibern8(hba)) {
-+		ret = ufshcd_uic_hibern8_exit(hba);
-+		if (ret)
-+			dev_err(hba->dev, "%s: hibern8 exit failed %d\n",
-+				__func__, ret);
-+		else
-+			ufshcd_set_link_active(hba);
- 	}
- }
- 
-@@ -2150,6 +2146,34 @@ void ufshcd_release(struct ufs_hba *hba)
- }
- EXPORT_SYMBOL_GPL(ufshcd_release);
- 
-+static void ufshcd_clk_gating_suspend(struct ufs_hba *hba)
-+{
-+	if (!ufshcd_is_clkgating_allowed(hba) ||
-+	    !hba->clk_gating.is_initialized)
-+		return;
-+
-+	guard(spinlock_irqsave)(&hba->clk_gating.lock);
-+	if (hba->clk_gating.is_suspended)
-+		return;
-+	hba->clk_gating.is_suspended = true;
-+	hba->clk_gating.active_reqs++;
-+}
-+
-+#ifdef CONFIG_PM
-+static void ufshcd_clk_gating_resume(struct ufs_hba *hba)
-+{
-+	if (!ufshcd_is_clkgating_allowed(hba) ||
-+	    !hba->clk_gating.is_initialized)
-+		return;
-+
-+	guard(spinlock_irqsave)(&hba->clk_gating.lock);
-+	if (!hba->clk_gating.is_suspended)
-+		return;
-+	hba->clk_gating.is_suspended = false;
-+	__ufshcd_release(hba);
-+}
-+#endif /* CONFIG_PM */
-+
- static ssize_t ufshcd_clkgate_delay_show(struct device *dev,
- 		struct device_attribute *attr, char *buf)
- {
-@@ -6960,6 +6984,7 @@ static void ufshcd_recover_pm_error(struct ufs_hba *hba)
- 			hba->dev_info.b_rpm_dev_flush_capable = false;
- 			cancel_delayed_work(&hba->rpm_dev_flush_recheck_work);
- 		}
-+		ufshcd_clk_gating_resume(hba);
- 	}
- 
- 	/*
-@@ -10416,7 +10441,6 @@ static int __ufshcd_wl_suspend(struct ufs_hba *hba, enum ufs_pm_op pm_op)
- 	 * just gate the clocks.
- 	 */
- 	ufshcd_hold(hba);
--	hba->clk_gating.is_suspended = true;
- 
- 	if (ufshcd_is_clkscaling_supported(hba))
- 		ufshcd_clk_scaling_suspend(hba, true);
-@@ -10568,11 +10592,11 @@ static int __ufshcd_wl_suspend(struct ufs_hba *hba, enum ufs_pm_op pm_op)
- 			msecs_to_jiffies(RPM_DEV_FLUSH_RECHECK_WORK_DELAY_MS));
- 	}
- 
--	if (ret) {
-+	if (ret)
- 		ufshcd_update_evt_hist(hba, UFS_EVT_WL_SUSP_ERR, (u32)ret);
--		hba->clk_gating.is_suspended = false;
--		ufshcd_release(hba);
--	}
-+	else
-+		ufshcd_clk_gating_suspend(hba);
-+	ufshcd_release(hba);
- 	WRITE_ONCE(hba->pm_op_in_progress, false);
- 	return ret;
- }
-@@ -10673,15 +10697,13 @@ static int __ufshcd_wl_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
- 	if (ret)
- 		ufshcd_update_evt_hist(hba, UFS_EVT_WL_RES_ERR, (u32)ret);
- 	/*
--	 * A failed runtime resume leaves the W-LUN RPM_SUSPENDED, so keep
--	 * is_suspended and the suspend hold for the next resume.
-+	 * Keep clock gating suspended (and the suspend hold paired with the
-+	 * suspended W-LUN) across any failed resume (both runtime and system
-+	 * PM) until the next successful resume or ufshcd_recover_pm_error().
- 	 */
--	if (!ret || pm_op != UFS_RUNTIME_PM) {
--		hba->clk_gating.is_suspended = false;
--		ufshcd_release(hba);
--	}
-+	if (!ret)
-+		ufshcd_clk_gating_resume(hba);
- 	WRITE_ONCE(hba->pm_op_in_progress, false);
--
- 	return ret;
- }
- 
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+[1] https://lore.kernel.org/linux-nvme/ayOeFw4YZpWJYdBr@kernel.org/
 
+Br, Jarkko
