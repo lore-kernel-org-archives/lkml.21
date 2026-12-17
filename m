@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.104
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.132
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797500055;
-	b=IKeFHDLCKh7wVT4qL76cvtd8zWuNUx1jBNGSiqGke0dFUjzC+buArpIo7q18jjt51fqY
-	 2qWKJzhDv+Qrecq4bq44gz7BS6jNyH70Q8biBsB6CYaeTZpb0SFktslmSkGRzqVRZt26S
-	 CQWSRmK2Jp5yEAGIC11NC41jvcCXhVGipdwb4s0WIuKerNdH85ZnjYAdYsPeZdCFl0qgo
-	 A3Vudy6wznrVuSistu1mTJffj7ZXEwjITCOfCgLzoDc64H8zaay2+7jfaADf00EvPeHch
-	 YfkQFaIexXFQaFmycEugIBNljsMZ6kovTFV6CD9tXxSmtS/UtTj32gxu9Q4PYhAoPTQ==
+	t=1797500056;
+	b=ib9K6znA0p6Zo/zD2if2pTHyrUQL/rrH2j83a8bn2b+V0cX9SXVDx/n5cdMAyPx+P3mM
+	 pXituLpcxm6z6HX0TMOzzpk6iYKeRwawQh5WStL9nsXELHby14MYObAb9DfPDhYsbrdvD
+	 76u8GtTUZzfkmTQ1IjpNuBhj1oSVH1oICzlL2zIO4BAwanYiL/FvZfD1ifM50C4YKVjjc
+	 E6lfHx918cP4vQDVf5BY0xIdCNMkuaS9/1/pxYAwKDyv9NwHqdAIsbT3o0c1O662OqJQl
+	 4hFlgNtoQWUVJNpHChjn/nL3jtFpnuyZDGZXWd63aGzjWCZWZGINpYOw1/98W4bnK5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500055;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
-	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500056;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
 	 X-MS-PublicTrafficType:client-request-id:request-id:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
@@ -25,75 +25,72 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ddOX25TXSJ+6wLJnpdmbTyJ1jij17lP8M8hDqhD4YVY=;
-	b=xyh3ivXKwu7VCQUf0npLpuEMGdpe+86hFnb5Ye1AbcppjgNqerwXGRed4UA7XEa3aiSM
-	 cc5cAEn7qEZpmr1G1PcgzTB2A7Lw5gOJuh6mj/kZH3U4j910S7PBUmDo4XhmUes9et3X6
-	 f91jzYXNCbfWrF0jwyFsY+YOnakIrbdws6gChNsNXp4ye/pmNrUE0gyQ7NQ2aJPKesd9r
-	 jvCILRdVcBEJxXFrJRLOQYaJFoqrnCmSnU14XnNF4YvSzK0TRxgYgmb5dMuqN0+3Zr4Rf
-	 CkNtpVJJGvN5ZCBc3REpZt518ur47Z2WyOSiKQR2JYhuehRn2JsPNTxO3GYYs+4Y7pA==
+	bh=BmWtciuicJexX8pYpqorFd4RIEk6AszzUVYCz2wdNq0=;
+	b=rUaHrFKWDjkhO1D4zF7vteaXVqDXy366Ev5RrWd2BH3FVWEZjVfL9QU5KdZMgHPQE4CZ
+	 DlCA2JpVxfSQKw2OnBm7GXyqN8Es3Nw6BE08UcIPq0l9KtObmp9btbOV7PHeh6Yw94LFZ
+	 /SGGBSoJRY3ou/RnZQ1Xilbg+/PJ29+tFyh1qayNxOsPso+yPDlvjnMs444uDXdBeWQ1j
+	 12md2rIwPLAj1ANV6UHt4QVYFj7ji9+vHvTm3IcGKaCKsAPIEwT4tQhMR0yQn8IXAsz37
+	 Zrk4K12rCq5+VbopBsurg+BFXkR9wTEEt4EnJilaez5djJIXEWE4TC0LPEAJmEe24MA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=vaisala.com;
 	spf=pass smtp.mailfrom=vaisala.com;
-	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=UQJCQYEw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.104
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11023104.outbound.protection.outlook.com [52.101.83.104])
+	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=ekfArGpq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.132
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11022132.outbound.protection.outlook.com [52.101.66.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FA1606A332;
-	Thu, 17 Dec 2026 09:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84FA1606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FB8606A337;
+	Thu, 17 Dec 2026 09:34:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FB8606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vaisala.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vaisala.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=UQJCQYEw
+	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=ekfArGpq
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bciDp3Gu9i5qKXJugW3+dzYTWCtWzJKAb3ZkHTfLEmUwgDwY4Hp/4m1mjj30gPWglQ6fox7NJfmhbWSmMFBRt35vlwctK0x9qWWWGQRXaU7nD4SWG6zqSWMcQ+Q8prpp6TVtw5IdMmQ/XErtRgDTWlzCYZzSX3unfUxi9iVkDVGqPDuzlim6Ag+UdmhFKon10OHKlTBbnzP/mPXPvfFppMuwdGAd2TJ22fZFM4F7haqT83CPIGsAnu8QIWX5J0SBEOJ7GMc2Bfh4siyFyXAe11AkvBdfE/6Xzh6xr8zBtBbm9ukYmaOtHABz9XlTBOQNjjqQFzyz7LLkn1WxOG+QjA==
+ b=nNkSiLdjHqnUYEAkXS95Eg9K45wewxHERTv/qXNXSbsXhgC+wqyROp/AF2X5CMaR2Smw0A6sSvzLgd2K0iuBKXgMIXc118RU22pa9We9Raq0r7UYHWL3AX0ILt9PjPmLYQ6MS89JNJpAhH5BesNbKYficGUSsxD6ER8yi51FuiK24i/4mD+drcqVcneLm76IhgD3CfRZlOU6Cn4jwfErNSNrKE/hXf1qnvWNbGeHbTBKAuSMOXU747Xw8RepXmiVJyC864CewIx+SkRqMRkgsXwHEEUlnL9sr9KjENNSR3YqUj2QILqgBI6QU61P94V/u0XAo8U+V94BMlh+A8XyAw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ddOX25TXSJ+6wLJnpdmbTyJ1jij17lP8M8hDqhD4YVY=;
- b=ciiMhQestw9b/ri5P/OZN5QLtwU2KFGsek8tbET5y76koG9hEJVVQ/Lmf79YKcgEAObf1UEqC8VBd+68dWajqsf2Xx5JTUMoU+1O642GKQ6BF0mg+hQob/XZVW9asxig3IKtfyf8YBPbw4nQTTSAOUPtcOs8daao9TUNGbibLTEz74JFl2yc3p/Na91eVM0Vmkf2brFsymppayhJWDT6X0wCfOk5Chwe7N4I1XcPSm5GzLNc+0Qo7M1/FQZdxjGrhbtNhVgMTtX+i8NS7XzCrXBDlS/eybhTAVL+eSkzTJ07Ju0j9HJ1SrQoL6Yf8cI2Er+JaqHQdsv7SdVxMTxdVw==
+ bh=BmWtciuicJexX8pYpqorFd4RIEk6AszzUVYCz2wdNq0=;
+ b=BAUp2SP1xPHgyyR+pghwDqIOY44fBdDtt1KR6tXhy9ap+xYFDdnwDElLe6WY0PmEDxzmqytb3T/q0scJCySBSGANrh4+u0l9/rQ4rA1MrmZcVJnA+YcME6XTVzPcCafGLpRbksLokH8X2U43e77wBmgvbidRU2IEkIwKEqBIBjj2i8PH9JwAuhgdQGzyD7bDcNzhTA8qAQcK81onlllYDn07zHyRxrtfMobtgH/0vNWgtmq8Yas7AqxN0N+uCIsHxP1pVQCpa5gi/KxgPZ0B2f76aaAJeLXRtykE9pmyM4GxVKG3yQ/NnBFtgA9R8VgWyihcCrpUezzhrhLbntqXtg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=vaisala.com; dmarc=pass action=none header.from=vaisala.com;
  dkim=pass header.d=vaisala.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vaisala.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ddOX25TXSJ+6wLJnpdmbTyJ1jij17lP8M8hDqhD4YVY=;
- b=UQJCQYEwVNgNOE0h4SaLxPUOsBnf8vjA6jTRtUbAjPtbFfrkCtfAiOhgYCcfNK0kvMxeGfaM4/7Zzrjj1ZdD63Vyr7PTett9XA6G0Elcipmvvc61sbJuMzmW9HL5y4Y8pXaey+wBVS5BXfhxunHIbZsTvYWgQlytUq04htM+WKujDprd1iV7bBti9ehF6RIvb2iq4tmVr9D1jxVKO0LXK+1iGoQB1fSoTsQIGOEd0MNdgE5+zV9nsubiT/Spj6VNy7RzhG7Jrt7HVy01DPbcCQFVI/MQWxD16F1zxZwtn92bunjov+Sgx4E722vbzXVkfa9HI932q7KLk6OHIxon+w==
+ bh=BmWtciuicJexX8pYpqorFd4RIEk6AszzUVYCz2wdNq0=;
+ b=ekfArGpqmWmh33jvE5G9tYh5yGqtgGpeoEXmiut2V2D4uG9SWmgd8l+g2oxGlehtsDB2rtbaNfZ3yPwZNmblWrWKI+b+mi1KjkKw7UfwA1ARFvp30ToQKuHZfTbYLq5RBoGErtmJdWivnv8W3p1Ulo66SZ2jOqfjORTAfbYmMAjXY0/BhvQwrSeckrxlK0u40v0EN/970E4Y1rJj7VOYw+jrbSOV1n0Vr9m7U9cnY9h6ZU5tJyXLDgRK5nN31Si8WGl7duaOGmQctHltVdvq4Dy8IgOn4jHRhivRwE68s2epyhAvCFS0G5YnC+DQneZcLEMiVjYWqQzjKU2USJ+W4A==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=vaisala.com;
 Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
- (2603:10a6:20b:819::9) by GVXPR06MB625319.eurprd06.prod.outlook.com with HTTP
- via P2P; Thu, 17 Dec 2026 09:34:05 +0000
+ (2603:10a6:20b:819::9) by GVXPR06MB9280.eurprd06.prod.outlook.com with HTTP
+ via P2P; Thu, 17 Dec 2026 09:34:06 +0000
 Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
  ([fe80::6a5e:f07c:3763:6583]) by AMBPR06MB107719.eurprd06.prod.outlook.com
  ([fe80::6a5e:f07c:3763:6583%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 09:34:05 +0000
+ 09:34:06 +0000
 From: Tapio Reijonen <tapio.reijonen@vaisala.com>
-Subject: [PATCH v4 0/5] serial: max310x: transmit path fixes
-Date: Thu, 17 Dec 2026 09:33:53 +0000
-Message-Id: <20261217-max310x-tx-fixes-v4-0-5b2d46970586@vaisala.com>
+Date: Thu, 17 Dec 2026 09:33:54 +0000
+Subject: [PATCH v4 1/5] serial: max310x: do not advance the TX fifo past a
+ flush
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIGsI2sC/23PwQ6CMAwG4FcxOzuzbjDAk+9hPIytyBIBs5Flh
- vDuDhKjBo5/m35tJ+LRWfTkfJiIw2C9HfoUsuOB6Fb1d6TWpEw44xIAOO1UFMAiHSNtbERPsVa
- iZAKqXCFJY0+HayNNXW8pt9aPg3utGwIs1Q8mt1gAyqgEzaCBklUAl6CsVw910kNHFi7wX6LYI
- XgialHlwGVjuDBbQnwJvnuFSITKGsOKOk/f6X9inuc3efqGXzgBAAA=
-X-Change-ID: 20261112-max310x-tx-fixes-eba3803195ae
+Message-Id: <20261217-max310x-tx-fixes-v4-1-5b2d46970586@vaisala.com>
+References: <20261217-max310x-tx-fixes-v4-0-5b2d46970586@vaisala.com>
+In-Reply-To: <20261217-max310x-tx-fixes-v4-0-5b2d46970586@vaisala.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>
 Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Hugo Villeneuve <hugo@hugovil.com>, 
- Tapio Reijonen <tapio.reijonen@vaisala.com>, stable@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>
+ Tapio Reijonen <tapio.reijonen@vaisala.com>, stable@vger.kernel.org
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797500044; l=6765;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797500044; l=4626;
  i=tapio.reijonen@vaisala.com; s=20250903; h=from:subject:message-id;
- bh=5TFmB+xGMN33ezLPbEMjWchj/O51s1nWxrrZqWW3bVw=;
- b=pQvowhKnBqa6bWhxt2Ce/V78+J/Bj0GuNiBK55XGZmlMoZxwjdOU+PG4uCXa6n3JRzvx/1A4B
- S726o8xWNiHD1lIQkIBEoLFbqjZ132J2gQG/E9T02AKKo5Zh0KXhoHy
+ bh=S2OvnDxGJPvlk7qNOgsAQ6p/zqXur79MioFYLRixn04=;
+ b=eWziRC4VjEeMZAq+doaGxFD76N0srOqZwdknEhctJ6fhuagyrfo8oL6PEt2aJQ/f8S73Ok0na
+ GOPW2iSgJz4AJMBBBTGnzvFamBNQGWcWCgDjSLo+0fS7q+3Qoxgz3Z8
 X-Developer-Key: i=tapio.reijonen@vaisala.com; a=ed25519;
  pk=jWBz3VD84WbWgfEgIqB5iFFiyVIHZr52zVBPOm7qiGo=
 X-ClientProxiedBy: GVX0EPF0009E2E3.SWEP280.PROD.OUTLOOK.COM
@@ -108,211 +105,198 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|GVXPR06MB625319:EE_
+X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|GVXPR06MB9280:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 71d7351c-e08f-4d15-959c-0dd45de38cb9
-request-id: 9c7cc7d7-05ab-4143-e504-08df5c20e45f
-X-MS-Office365-Filtering-Correlation-Id: 9c7cc7d7-05ab-4143-e504-08df5c20e45f
+client-request-id: a5e88686-d303-45da-9c12-b8056cee9827
+request-id: df48f830-6045-4ef4-7d77-08df5c20e4ac
+X-MS-Office365-Filtering-Correlation-Id: df48f830-6045-4ef4-7d77-08df5c20e4ac
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|52116014|1800799024|5023799004|11063799006|56012099006|261009223027099003|3023799007|18002099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261026140227099003|261022075727099003|261026121527099003|261102123227099003|38350700014|10067099003;
+	BCL:0;ARA:13230040|23010399003|366016|376014|52116014|1800799024|18002099003|22082099003|38350700014|10067099003|261021123027099003|261021121427099003|261009223027099003|261026140227099003|261028144727099003|261102123227099003|261026121527099003|261022105027099003|261022075727099003|11063799006|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	Z4egMz+Kkg1F7X9qZjQugnUNtNzdjkAzgN725ZwiqBNvQJJUa2Udz+sU4JeSUJFKu4tGHOy2g6A2Vg5qdTlvN4GYxpFmuxWy5K5GmYz4b3GdVIX6pFrsJ6xPUxNzl+dlzhY/M+xYXrV4dkCkzoFXhv71dCIYzk/KrPyRk//FubZDcomJxlj8gEzKOBpaBO9lN816gMrbuk3DuPruu+FxloYFcDoeSaieI4cMvHl4j/hGm47lXMuOHBVVl9Lti0hr2ilYgCubuFEys65eLUmV2WvGKgQbPZkdu2je22V3sbZUszt8h8YZzTrqsG/5sbxhZVcuA4fDILxeJoFF0QvuijSvkdmi2aO5aT/TWXcoWtI/w67/cnyi28AGI8CrZLcO9UbfpQppLiucU/7O9cuG6sNyIfLPzJszvahtcLv0sqzXEHCIiHOGWmqRXXfv03UstA1Nr5ZXNMM+olSLxctMDTuZK2a2oYJFf2LmG0FTK5WDw2Eeqmy457AzOp1CI0wexIVNCYkzIPTfe3KCaGCpXsVgi3+1T7wI/m4eibvi3SD/k/kQKVMZbCQePQ+HfBoHKy40Iy57JbJ2tOPdHhqKlvf8rL9BEJZ/W2HOl/SJxBDMnh0FhTKCEqjM/bU5z1qsc9IZ7zRAYWw45GQynjq38vwZigeuuaTstB9AVMt6ems=
+	eUv/laJaCxNolZbiv4aELknSM893PnRAcx037cdwYm5VEc2PRUOvisxbt3q2tVW3Gwvj5ht9jY/SFCLYyc4xY1Iv4iebpE/rx1X6TeO3OV2JlPhgkKtb3044MonfalHh5Hr5s+073JBdFxdgIGrhBRVd88MqNyrlZwypiTDVfxpqAhJgI9k2pIOzHpaWddouvIrOfb6efhXX550eyTv7lqZfYO4ePBxJI9ECg10g7cgrnHQrEs5zRCZ42pdrQNpCpHqUm01rDmipeRLTvuptbRG2SD9HFq3Mzuru8M7s0YLbdrCVI9rXn5U06uOi1/RwqfxXr20CzZyfjTZecqEcDJHEtHVyx3lBBGh+Wk0Ghj6SmrMOfRd6xMkszDwTrvSY3NznKWyUneWvGmuBETZp+90a0WsR2xdFGMhCbw6GqhzFk8/70LquxeUb0fUyaiDRGfglx082QDzPnCkxj3ix9XZmkE+cL0FMe+szsj/95PJFHhJrMZDsP9GCANpR1hvSf6tkE1CMkvI+ehaWxyamkkuM54RoVmVoquJdcaNwMPggjDOXB5ix86cv/dfVQeSafPeqs2mB5QXPu0OOkWQ5DLGr/1Xtlxg/wTcM/8GBOPz8dx2zw8a1RseLvuWwBO7TsTKeV9WkQ8T9OpOgxaKM1mP0wA558g8hlldj5qWASr0xWfEYgbd9HA8Fltzkw2H4scEALLZ4uUqHddisWPV0sGzVkKzjhe3sYvBoe+WXHpU=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(52116014)(1800799024)(5023799004)(11063799006)(56012099006)(261009223027099003)(3023799007)(18002099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026140227099003)(261022075727099003)(261026121527099003)(261102123227099003)(38350700014)(10067099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(52116014)(1800799024)(18002099003)(22082099003)(38350700014)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261026121527099003)(261022105027099003)(261022075727099003)(11063799006)(56012099006);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?a2NYOTNqT1RVSUFCa1pWSi9lU1NtR01vSnZXNDAyTmRqYWFtaUx0NHExNVda?=
- =?utf-8?B?OXFHN0ZkWHBYQTc2OVFPNFA5Zk1RREcxL0NUNC8zOUJlSXFobDA3WkhHMjFW?=
- =?utf-8?B?SkNCYXB5dDUwTTlvd0ZySlhOL1lqNk1BTkhHOEx3YUk2QTlwVHpvTTd3MUkw?=
- =?utf-8?B?ZnRxVEQvU2d2ZlNZSU42cHlLZ0FRcE1YbzlMYlU0VXB3bzNNNmc4TEl5a3k4?=
- =?utf-8?B?NkVPejB4WVhVRWNjaCtXQmloWkxOcEN6K0tYTjlSVDJ0STU4WG9yeG5LZnhG?=
- =?utf-8?B?eUJvYlVmZk9OYkoyTG95YW5JVk80S0NpNWg2OFdWRHR3NTFtN2M0azNzUndm?=
- =?utf-8?B?a1krMWdNWWhvRUZsaUY3L3R4eWp6RWo5Sys2R1dMQ28ySXUwbFFIN050ak00?=
- =?utf-8?B?YkJqenBWZERqaFQ4VnVvMEZTK215cnV6a01mOXVsZFhzSkpOSHlOUjdwQVBM?=
- =?utf-8?B?OFpPdzFYQXBwdnZJbzF0RGVNUmdLMmF5dlNJV2tuWTJHeitIbWU4ZVk5SmJI?=
- =?utf-8?B?SGFBVk5GUW4rWjJNWjRuY2Fac0NITWQxOXM5amRMRmxMQkdKUENWbjRGYlNt?=
- =?utf-8?B?RGgxcU5rN3JWTis3c2pEamNZSjh1RWdOREh5ZDBDZWxHQ2FiQzNPeDR0NFVq?=
- =?utf-8?B?R2lzVllzNTN3clgzSXF0TWZkMER2OU9MdTBGQTZPN1JzbnJHL2dQU24wc1Z2?=
- =?utf-8?B?WnYzRzlIeTBmbFNqS2t4eXVtVG9ZRWh3SUVxREp6SU5jUHdBNGJHbXJrY1VW?=
- =?utf-8?B?VFp6K0xPVlJPN1VTSi9TNm9FcWYvb2JNdUxFMDdDdWY5S2MvYlRMTTlEeWZV?=
- =?utf-8?B?UG9iYWF0SXVkZHJFWTJ1T1pFWmc4UnNPaHlWVTF4V01KcDZFc0lsbFhybHk2?=
- =?utf-8?B?OXU3SEN1UWJFNlpuQWhNakl4M096M2taZ1VsSXFvcUdMVWdtWERmQTVRenVu?=
- =?utf-8?B?d2Y1OE5vVlVtNllyK21kbHJ1SzhZWkwvMWlqeDZCZzEzVDAxMXhHRjBiaFhw?=
- =?utf-8?B?dmVQZGY1blhtOHZLb3hKOGpFdzRqSFVkU2lwYzFzbXVyVGQ3b1ZsaEV0ZTVq?=
- =?utf-8?B?Uyt5Z05MeVoza2RuSllybTJOSGVucG4veVNtNnhNa2ErN2V6aWlHUTN2dlA0?=
- =?utf-8?B?TFNaVVY3NkdvbzNBSi9VMGdFQ25sWC96dzIxQ3RESEU4YmZSQ1RZOVFxcUs5?=
- =?utf-8?B?Y2pOT251amM3ZUhmOTJ3WWI2RmhweHpjQ3F6M3h0OW9OTitTMlRmdzNVdlJn?=
- =?utf-8?B?UGlGZXVyMnIzKy9UenpEZWJMdDVYbmVtdzFqRC9xNjRKTk9mMzh1cE9CTFVh?=
- =?utf-8?B?YUkrYlBzbnN1cHFFOVRBWi9UTzhsMUhibGZadjRUWlNxQmpCbEdmSzRyQkxF?=
- =?utf-8?B?REh4K01jL0VwaFNEenRob2FweXFETDNjcmlBZ3UzcmxxRTU2NUFXOFFaQTg5?=
- =?utf-8?B?OW9JWUgwYjkwNVIwdXNDRndYUmZIa29ObFc0WHI0aEpXUDdCNG43d2tBdklv?=
- =?utf-8?B?WC9LL3lXb0wvbjcwZHBINVMwNHU1T1luRGRrMGgrWXZEMnJ3WlZ5ZktsSVkx?=
- =?utf-8?B?czU5OTVtMDN0TjhkZEFscDJHZEIwb2J2V1EvS2taSmZydC9wWW9nbitpcTVw?=
- =?utf-8?B?ZjU2L3F3czhsZGlUNlVtSGtQclJONmNKUnYwWUlLbDFSSjlTWldlQ0R3TWNr?=
- =?utf-8?B?OVJGRk9DUit0ek5DT3NpQ3ZmYkVrZnV3UFM2SnAzbjlmdEI5YUMrNXR3NXFH?=
- =?utf-8?B?UFFFNUdnM3E1V0FCVDRDUGFwYmVwMWdOUEtMMGZyQmM3RkhvTUhrSXdqM2N2?=
- =?utf-8?B?NzF1cWp1eTFBaFc4M0dhc2d6bGZLcDRuaWk0TTVtcmNSNDUyY3RZYkxsUDFq?=
- =?utf-8?B?UXhMVk1XM3REeVk5K0tiaVFZcnp0WmtWV1lLbHB3QzF6dzgycU5PcDMrVTRF?=
- =?utf-8?B?TnhnOElBVmMyUDMxbmxMb3Rob0lmV3pNYWpDZGxhNW1QdW1ZQWFnSEwydjM4?=
- =?utf-8?B?VDZZZGZub3FZdXNZZTRwWU14V2FJMzVLUzBTMFIwelJMV20xbENWMGpmbXR4?=
- =?utf-8?B?dG95OWgrbUE5Y2RnOE8reEoyNXdUVHQ5bXd6akFPa0FOUklLdjlHbm1GUGdv?=
- =?utf-8?B?U25HN05KUGUrcU8rOEhSSVlzZ2kzSk1Fa1M2OUQ0RmxwUmlOQ2JXb01Ta3Ey?=
- =?utf-8?B?RXEwaWwzTEtmZzVkWHB2Wk94Smk3MGlHYThWdFRZSkVDQm56MHVLaXRxTE4w?=
- =?utf-8?B?SmdOaTJDdEQ3dXBYQXZ6cml3b0MzcVlER1lhcWhLeDR6YjhNWmJjN29zZ25P?=
- =?utf-8?B?d3BkK2R6cWZpTkgzaDdydTB1aU9QZFJFbTBWWFQzRCtxdVRscTNNa0pYNmM4?=
- =?utf-8?Q?aAf9fq2az6bXepP0=3D?=
+	=?utf-8?B?QjJBSFdmTGl3RG95ckFNYXVGSUNjMFRhclg4MUgxY2ZUOVNmVUVFbDZPcHNo?=
+ =?utf-8?B?RTRnbkEvMXp6c1RGOXBCT3E3a2hmV1JBcTRIOGppZmVhU1M3Q0hvT2NLN2I5?=
+ =?utf-8?B?aUxDNXdNd0VRT0ZYZEJHSkYzMXVvM3NYU3hBbUJzZjliczBsdU1zeWpORnlY?=
+ =?utf-8?B?QTljWFI0QXFoMm42UkIrTmlkUnNtOTBDSVlNQlJlb3RBSFNRZldHWUd1VTUw?=
+ =?utf-8?B?QTBvOEx3eThkaVhSODlXUElZaE00dzNYWDJlMS92YldvTThTayt0SzliNWcr?=
+ =?utf-8?B?ejJxMmR2Rjdta3g2YXdjZHV3UklPMGlKN0F1Ylhuc2Nid1dyTGpYbzU1cmVr?=
+ =?utf-8?B?UWhSaktqKzFIcmtMV2JCeUVIN2xycDBNZ2VaVGZ6V0cxOUdaVzZHeXVnS09W?=
+ =?utf-8?B?QkIvOTB6bHVqNDB4cG5RVElMZ2phcktINlEvQlQ4WTJDWUtJNWt6eFRyWTF0?=
+ =?utf-8?B?SEk5TktIQlVCSHgvV3VBVklzUzBnR3Z2VS9ZTC9HSHBKSEZYc0U0ZWJCUldL?=
+ =?utf-8?B?M0RRbUJJdWRDYjA1dm1JTGR5THBkOGVrdS9MN0EwWTNBcWVteXBOaGZ1Umdy?=
+ =?utf-8?B?OFlrd3FjTlZ3cEJxN1BiWDJVZTRZMWtoYUx2U3YybVBJSmdTbVZwVDhMOWk2?=
+ =?utf-8?B?TW9ZbDFCVWswY2owcEZ0aVRHbVlBYXhsREdjOENKcEI5bVdUSnhmaUFJRWdL?=
+ =?utf-8?B?TXRQVC9SWlRTajFGWFFrRlhocU5uVzZsQXFTc1VxTHlUMXQ1b1ZOb001aFJI?=
+ =?utf-8?B?bFNXR3EyS094emN4UGFMOGs3aFMveDNsU0V5d0dsTUtsOWo4TzVQSmNSbHRk?=
+ =?utf-8?B?Z1dKUDNkOERFV3RrVjRlMlVwUmU4d2hYYldNUnVuZDZ3NzFmd1RINElNSUc4?=
+ =?utf-8?B?aEMzK3NIT3Y1WUMvNU5SQVErbnN5WXZxNlZmUDVNS0JmZ2kxengzZERJc2xV?=
+ =?utf-8?B?TlRkUE05UXpwc0ZuWjBEeUdsQ09DY3VrcitZdHhqVkI1MzhDRGxmNDVXMHVi?=
+ =?utf-8?B?a0tlR1ppQUs1UVQ0STBoU3pEaFVYY0ZZSXdoN1pma3o2RFVpNTVNbUZpa0VM?=
+ =?utf-8?B?cHFJQlNLM29rTStZcHRPUkwzWlN0OU1tMlNZbnN0MmZjeHpZNU5TVDdKRytt?=
+ =?utf-8?B?ZHVZTEtyODh0VHFjR2VTckdpN1VnVmlTNUlVZkdkaExUQldGYnNveXpqbkoz?=
+ =?utf-8?B?elQ3d0psNFVIYjM1c1Ezc2hvQm9wOHRtUGtxMDhBemhnVmcvalppYUU1VG1Z?=
+ =?utf-8?B?cjd5RzZ5elFWT3BEOE80OXRoTHN2d0xqQ1BLMVh0Uk9Xdk9oMzFBc1ZReXM2?=
+ =?utf-8?B?R0MxK0JvQzRYbmxaOCtNd2piT0Mxak43RHl1bk4wZzN3N21ZTm9Mc3JGdHJo?=
+ =?utf-8?B?cXNZUW9JTVRCL1hhODhKb0RhSWhQOFYzTnE0eGJGRndManRJSEJ4STh2bWE2?=
+ =?utf-8?B?cDJNZ3dmRWV6bHlTTTY2cWs4TGJ4OXlDRm5NWUxHbXZHN3BzME81anVGWmdp?=
+ =?utf-8?B?VkhjVndSZEpoOHM3OEIyN2RFWWhLU082ZHYxRExzaTNuaEJoc1ViczJMSTNV?=
+ =?utf-8?B?L3hyejFVM1RtUnl0b090SGN4R3FnU3NsTkFRYWZubkV5L0tIak1OcENjcjlH?=
+ =?utf-8?B?S01YNnFyMk4xU3VnR0krNERCTGN4RCtyWlpWQW1kODRHNDRlR2g0TGxsb25T?=
+ =?utf-8?B?RE92a1RWSmVETmc5NjVhQnlvdEhKUk5LMDFUS0FCVzk0YXB0eTVUMGNKN1R6?=
+ =?utf-8?B?UFVLMTZVdmNDNHcxYVVMUDFiWWVmWGFDRzJEWUZqM2k4QUdjcG1zdmNBL0ZM?=
+ =?utf-8?B?aU1DTkdvWExybUFCclphQWlmdDExQ3l3a0Fuc0N2K1NESVBSQWJIcFlGSm56?=
+ =?utf-8?B?dDFkZU1mUGkyS3RpQ2k3WkoraUN6blpnYVJxV2ZoQXhRdWxsK0Z2Y3k0STho?=
+ =?utf-8?B?YjMxZW9RVm5xdStocGplaURIeERrbk8vb01kNkVQaDVZVjB2VE9VT0dxZnJv?=
+ =?utf-8?B?V25qNzh5RGJjVXhBcWZIWEdzVmZycmw0OEdzZ2FJaTBCMzF6WkY5OXc3VmVS?=
+ =?utf-8?B?bUVnSnp6WjhPbmo4UDFKaFUvVXE0QjJHeEJlZGk5T0N3YkNBdUp5SmV0NmVk?=
+ =?utf-8?B?dUQ1SjJwaEVKd2h0UVZvR1BOUjNnajk2endJd3FvcGVtT2RYMC9xdWtzTEQx?=
+ =?utf-8?B?Rzl3eDRvMGlTaGxWM3lGdlhZaGNvblJuWUpCNmIwQ0M4MVEzR1BYdkRRUGds?=
+ =?utf-8?B?Vjg3YnZwb2ZTY1lsNlpCYSt1Z1d0WENaak85ZEQ2UFJ4TU9sOEQ0UFBIZEw3?=
+ =?utf-8?B?dGRQY0NydzdSSjl5cnFqTW1OZkxrSFJ6d3NHLzNrYXEvS3d0QVhudEY4a2Iz?=
+ =?utf-8?Q?ydKfpcGMVMqwj0eE=3D?=
 X-OriginatorOrg: vaisala.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9c7cc7d7-05ab-4143-e504-08df5c20e45f
+X-MS-Exchange-CrossTenant-Network-Message-Id: df48f830-6045-4ef4-7d77-08df5c20e4ac
 X-MS-Exchange-CrossTenant-AuthSource: AMBPR06MB107719.eurprd06.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:34:05.0829
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:34:05.5637
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 6d7393e0-41f5-4c2e-9b12-4c2be5da5c57
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: P6D+HKsMTmyws0HjvRtqF8n9urzeMF0XjVESyQqGwYaxj56F5HdCzZziYSiTj1rOi/a3mOTtBK07s+XVAgDuE+dR2aUASFZRBNBsLnpu7QE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR06MB625319
+X-MS-Exchange-CrossTenant-UserPrincipalName: ilPT3ZvnaivY81DcsVl2pxDM6I67zwjqeS7AsXEMgfLUQCes1NF4HbUCbM66pSL9aRYf0kb3o2aCVDXjPWTchjpjZ9tKWKlVTDFsVkIaFWg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR06MB9280
 
-Five fixes for the MAX310x transmit path, found while stress testing
-the software-timed RS-485 delays that are new in v7.4.
+max310x_handle_tx() peeks at the transmit fifo, writes the bytes to
+the chip over the bus, which can sleep, and then advances the fifo,
+all without the port lock. If uart_flush_buffer() resets the fifo in
+between, the advance moves the read index past the write index.
+kfifo_len() is the unsigned difference of the two, so it wraps and
+reports just under 4 GiB instead of 0. The fifo never reads as empty
+again: tcdrain() sleeps forever and the work item keeps sending
+stale bytes. Seen with a tcdrain() in flight at 300 baud when the
+port was hung up by an unbind.
 
-v4 handles the six points of the sashiko review of v3. All code
-changes are in patch 5. One point was reproduced on hardware first.
-Four could not be provoked and are closed by the code. One is answered
-at the end of this letter.
+Copy the bytes into a per-port buffer under the port lock, send them
+from there, and take the lock again for the advance. A flush_buffer()
+callback records a reset of the fifo, and the advance is skipped when
+one happened during the transfer.
 
-Patch 1 fixes a race between the transmit work and a flush. The work
-advances the fifo after the bus transfer without the port lock; since
-the kfifo conversion in v6.10 a uart_flush_buffer() during the
-transfer leaves the read index ahead of the write index, and the fifo
-reports just under 4 GiB queued. tcdrain() then never returns and
-stale data is sent until the port is closed.
+The bytes stay in the fifo until the chip has them, because
+tx_empty() reads only the chip FIFO level.
 
-Patches 2 to 5 fix commit 33632215e1bb ("serial: max310x: drive RTS
-in software when hardware delays are too short"), which is in
-v7.4-rc1 and was backported to 7.3.y and 6.18.y:
-
-- patch 2: data written while an envelope is closing no longer leaves
-  after RTS has been released;
-- patch 3: a late TX-empty interrupt no longer pushes data or an
-  XON/XOFF character out before RTS is up;
-- patch 4: a flush that empties the fifo under the transmit work no
-  longer leaves RTS asserted;
-- patch 5: data that is only queued when a reconfigure moves the port
-  to software RTS waits for the before-send delay. By the code it
-  also removes the RTS pulse that a reconfigure with stopped output
-  caused; that was not measured.
-
-The faults fixed by patches 2 and 3 lose data silently on an RS-485
-line.
-
-All five carry Cc stable. They apply as they are to 7.3.y. 6.18.y
-needs adapted versions of patches 1 and 4, and 6.12.y an adapted
-patch 1; it has none of the software RTS code.
-
-Tested on a MAX14830 behind a single-core i.MX6SX, on v7.4-rc3. New
-for v4, with the five patches:
-
-- TIOCSRS485 to software RTS, a write, a termios change and
-  TIOCSRS485 back to hardware RTS without a pause, 10200 rounds: no
-  wait state was left behind. With v3 one was left in each of 1465;
-- TIOCSRS485 to software RTS within 2 ms after a write, 43000 times,
-  most of them under CPU load: the block was never cut. v3 did not
-  cut it in 11000 either;
-- 2360 breaks, alone, around a write and around a TIOCSRS485: the
-  port came back to rest every time and the next block went out.
-
-The tests listed in the cover letters of v2 and v3 were repeated with
-the five patches, in one run of two hours and a half: flush under
-transmission, unbind with a blocked tcdrain(), RS-485 loopback with
-data verification, 7682 baud rate changes under traffic, 12536 polled
-writes, 9514 block pairs around TIOCSRS485, 9502 timed flushes, 7009
-flushes during a reconfigure and 6974 timed tcflow() calls. No stall,
-nothing lost on the line, RTS never left asserted, no XON/XOFF
-character outside the send phase.
-
-The last change to patch 5, the wait for the transmit work, came
-after the runs above. With it the reconfigure, baud rate change and
-break tests were repeated for one hour: no stall, and the same number
-of rounds in the same time.
-
-The envelope timing was checked on a logic analyser with an earlier
-version of patches 1 to 3, on v7.3-rc7.
-
-Known and not changed here; it is in the driver without this series:
-by the code, a TIOCSRS485 or a termios change applied at the very end
-of an envelope can arm the after-send hold while a new write is being
-pushed, and RTS then drops under that write. Patch 2 closes this
-window for the transmit work, not for a reconfigure. The tests did
-not provoke it.
-
-Also not changed (sashiko on v3): the transmit work checks for the
-send phase once, before it copies data. A reconfigure now waits for a
-work that is running before it looks at the transmitter. A work that
-starts after that, in the send phase of an envelope the reconfigure
-then restarts, still pushes its data; by the code it goes out with
-RTS asserted, without the new delay before send.
-
-Three findings of the v1 review are in code this series does not
-touch and are not addressed here: the length of the batched receive
-read, the CTS change handled without the port lock, and port->status
-written without the port lock.
-
-Tool use: Claude Code (Anthropic) was used throughout. It drafted the
-code and the commit messages, wrote the test scripts and the hardware
-test plans, and analysed the function traces. I decided the approach
-of each fix, reviewed every change against the code, and ran the
-hardware tests. The code and the messages are mine to defend.
-
+Fixes: 1788cf6a91d9 ("tty: serial: switch from circ_buf to kfifo")
+Cc: stable@vger.kernel.org
 Signed-off-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
 ---
-Changes in v4:
-- Patch 5: drop a wait state left behind when the port goes back to
-  hardware RTS (sashiko on v3, reproduced on hardware)
-- Patch 5: read the queue before the chip FIFO and under the port
-  lock when a transmission is taken over (sashiko on v3, two points)
-- Patch 5: a restarted takeover does not pass through the idle state
-  (sashiko on v3)
-- Patch 5: restart a takeover at the end of a break (sashiko on v3)
-- Patch 5: wait for a running transmit work before a transmission is
-  taken over (sashiko on v3)
-- Patches 1 to 4 unchanged
-- Link to v3: https://lore.kernel.org/r/20261216-max310x-tx-fixes-v3-0-a4fd07b5a38c@vaisala.com
+ drivers/tty/serial/max310x.c | 46 ++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 38 insertions(+), 8 deletions(-)
 
-Changes in v3:
-- Patch 2: a pending XON/XOFF character keeps the envelope open
-- Patch 3: an XON/XOFF character is held until the send phase, like
-  data (sashiko on v2)
-- Patch 4: new subject, one comment reworded
-- New patch 5: queued data is not marked as sending during a
-  reconfigure (sashiko on v2, two points)
-- Patches 2 to 5: Cc stable added
-- Shorter commit messages
-- Link to v2: https://lore.kernel.org/r/20261117-max310x-tx-fixes-v2-0-b395126fd23d@vaisala.com
+diff --git a/drivers/tty/serial/max310x.c b/drivers/tty/serial/max310x.c
+index 39f6457e45856560dfd5369325e0a1ff81ef8f18..a70f6531ff4695612e9e039d29178f8131b588fa 100644
+--- a/drivers/tty/serial/max310x.c
++++ b/drivers/tty/serial/max310x.c
+@@ -317,11 +317,13 @@ struct max310x_one {
+ 	bool			sw_rts_during_tx;
+ 	bool			cancel_tx_delay_tmr;
+ 	bool			tx_teardown;	/* envelope being torn down */
++	bool			tx_flushed;	/* fifo reset under a transfer */
+ 	bool			rs485_pending;	/* rs_work not yet applied */
+ 	bool			tx_break;	/* break_ctl() owns the transceiver */
+ 	enum max310x_tx_state	tx_state;
+ 
+ 	u8 rx_buf[MAX310X_FIFO_SIZE];
++	u8 tx_buf[MAX310X_FIFO_SIZE];
+ };
+ #define to_max310x_port(_port) \
+ 	container_of(_port, struct max310x_one, port)
+@@ -911,6 +913,7 @@ static void max310x_delayed_stop_tx(struct uart_port *port)
+ 
+ static void max310x_handle_tx(struct uart_port *port)
+ {
++	struct max310x_one *one = to_max310x_port(port);
+ 	struct tty_port *tport = &port->state->port;
+ 
+ 	if (unlikely(port->x_char)) {
+@@ -931,23 +934,41 @@ static void max310x_handle_tx(struct uart_port *port)
+ 		return;
+ 	}
+ 
+-	/*
+-	 * It's a circ buffer -- wrap around.
+-	 * We could do that in one SPI transaction, but meh.
+-	 */
+ 	while (!kfifo_is_empty(&tport->xmit_fifo)) {
+ 		unsigned int txlen, to_send;
+-		unsigned char *tail;
++		unsigned long flags;
+ 
+ 		/* Limit to space available in TX FIFO */
+ 		txlen = max310x_port_read(port, MAX310X_TXFIFOLVL_REG);
+ 		txlen = port->fifosize - txlen;
++		txlen = min(txlen, sizeof(one->tx_buf));
+ 		if (!txlen)
+ 			break;
+ 
+-		to_send = kfifo_out_linear_ptr(&tport->xmit_fifo, &tail, txlen);
+-		max310x_batch_write(port, tail, to_send);
+-		uart_xmit_advance(port, to_send);
++		/*
++		 * Copy the bytes under the port lock, but leave them in the
++		 * fifo until the chip has them: an empty fifo with an empty
++		 * chip FIFO reads as an idle transmitter.
++		 */
++		uart_port_lock_irqsave(port, &flags);
++		to_send = kfifo_out_peek(&tport->xmit_fifo, one->tx_buf, txlen);
++		one->tx_flushed = false;
++		uart_port_unlock_irqrestore(port, flags);
++		if (!to_send)
++			break;
++
++		max310x_batch_write(port, one->tx_buf, to_send);
++
++		/*
++		 * uart_flush_buffer() reset the fifo during the transfer:
++		 * advancing now would move the read index past that reset.
++		 */
++		uart_port_lock_irqsave(port, &flags);
++		if (one->tx_flushed)
++			port->icount.tx += to_send;
++		else
++			uart_xmit_advance(port, to_send);
++		uart_port_unlock_irqrestore(port, flags);
+ 	}
+ 
+ 	if (kfifo_len(&tport->xmit_fifo) < WAKEUP_CHARS)
+@@ -1094,6 +1115,14 @@ static irqreturn_t max310x_ist(int irq, void *dev_id)
+ 	return IRQ_RETVAL(handled);
+ }
+ 
++/* called with port.lock taken and irqs off */
++static void max310x_flush_buffer(struct uart_port *port)
++{
++	struct max310x_one *one = to_max310x_port(port);
++
++	one->tx_flushed = true;
++}
++
+ static void max310x_tx_proc(struct work_struct *ws)
+ {
+ 	struct max310x_one *one = container_of(ws, struct max310x_one, tx_work);
+@@ -1732,6 +1761,7 @@ static const struct uart_ops max310x_ops = {
+ 	.break_ctl	= max310x_break_ctl,
+ 	.startup	= max310x_startup,
+ 	.shutdown	= max310x_shutdown,
++	.flush_buffer	= max310x_flush_buffer,
+ 	.set_termios	= max310x_set_termios,
+ 	.type		= max310x_type,
+ 	.request_port	= max310x_request_port,
 
-Changes in v2:
-- New patch 4: end the RTS envelope when a flush leaves nothing to
-  send (found by the sashiko review of v1, reproduced on hardware)
-- Patches 1 to 3 unchanged
-- Link to v1: https://lore.kernel.org/r/20261116-max310x-tx-fixes-v1-0-61c01f180911@vaisala.com
-
----
-Tapio Reijonen (5):
-      serial: max310x: do not advance the TX fifo past a flush
-      serial: max310x: re-check the TX queue before the after-send hold
-      serial: max310x: hold TX data until the software RTS send phase
-      serial: max310x: release RTS when a flush leaves nothing to send
-      serial: max310x: do not mark queued data as sending during a reconfigure
-
- drivers/tty/serial/max310x.c | 201 +++++++++++++++++++++++++++++++++++--------
- 1 file changed, 164 insertions(+), 37 deletions(-)
----
-base-commit: 64a2533d276e3799993c5591b1e657fb6b48c1f2
-change-id: 20261112-max310x-tx-fixes-eba3803195ae
-
-Best regards,
 -- 
-Tapio Reijonen <tapio.reijonen@vaisala.com>
+2.47.3
 
