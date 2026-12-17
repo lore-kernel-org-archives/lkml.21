@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517438;
-	b=wx0ow+l1//tUOHCJGwlOJceWTqMGGNbDKAhGOSUbBoCjoit4jAi0uzuKi5ko0szYXmHQ
-	 ADEbQp2/g2FFKT3orPBgAY4CscrT9E7MadxJ6N83rl6CVpLAeHF4Tp26lKUi8sbIv+och
-	 sfxsbAWUk4tcuYNzGHuNwxuMmVgJizSoKKWhXd9/K179qjCp8oyRcKUyVoBaYazyrfRJg
-	 ivh0P52lsWq4myjeZGYTuT8mEAe0dQqtzv4P6SQCSCGZ3A6hK49lQKnepHtL9ddQNhkQW
-	 YZG5MxaVs+TaTiFjPr+71ZUIa5Bkcv8NLn2veyUQpd9gznBrBGi30rXSZSJcmpYjzoA==
+	t=1797517444;
+	b=CS/u9ZvsHhbOTBaJXbijE0DL6CaqeHKhBP80TyWRDr62PFKHhTCKPztT1Gx3joziWY6E
+	 AM8vZtsSmbL+SG3pGET+OgSsddCitrRxBslQdsHxGCeCYLiIWi0KUL4Aqn5c7wh6paUhr
+	 V1gMSKoAbbytjTn5fwjZ+I+B0UDEd0VCogEVVs/1G7d48vk37VZIuK1mHJbeLoJUF1b2j
+	 JXv++rqhQRIJHwwPUB3+C+wzq0CbBPqmM45zxl3upTZAzd25joI+CiRCAV9s6c3IkseZz
+	 jHcuqYNl7GYJGRbHVMckpw3y3T98r+nGf7dGwhvhRs74IZwAqFP3SMziV+47aTty/hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517444;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=KyGeoSJwH0ZqjuQnd/DRGx3UHg6T2TVH6/rvla5x1AE=;
-	b=2rR6hLU5wfbT+ynH3rIdZ65mxjdsGVNmWINZAJlOv93QvFyUWObHUsMdCJCjWyMmzm31
-	 vVzfc7TyWqy6gONI4wqhCYBL4KY7/eXYBhnqph3ee/VI4v31XMcz3nsAu/0rkUxZ5QZWw
-	 UQjkYhyAoQcJGnNKqgZK8fK+IvrB4t7DQHjUL5SkqS+j8Z0MlX9EGhsSbQbhOUs+PY0Fn
-	 2t+bZ+PWwj+nJNnDulwFPUoT3tt6a/kesFYg6XI4KyN4SoIAy2TqPtbPMDW8VQUfvh6a2
-	 f1NrjGhWlRscwh47/ckCS94b4wNDhkrl4O2hXX7O0JjyEoUqU+BhuOqtKRxpHypClyA==
+	bh=5wk3brpZYgZ4Trshrpo4W+wNi/o/MBel81xJGKde1Tw=;
+	b=womATzEvoLWujbuUAVH0jTExGeZcB0Pm0ZfBj7Pb45YDBiKf7ewd3XcLOYfLI0pl1wUq
+	 A9L/ZF//E5tAqnSb/OkG6gqX9aYl3lfbv2x/7p3+huqCaYcR3JTqxfOy10PzvLOdY8Gct
+	 i0VfBdL5F4/2f/AVk4uhKibA5wKvBbdBqyo9rAf42dnp0fnVpZdN7rUUrYkQX/GTW9b1c
+	 KP3uNgAGRFiQpyHqU9b1V6ayHw5TzwmjMhZpN++D27NqGn+z959UAZwiMCSJIkpYszKGk
+	 A8GsYTuthOMuCgto1H8lcIRi+nDCL1OXsF9evep/SHjXXsqmuox6NXmj3B8XnuB7uBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WgeQwCJr;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Zz+Y/HHH";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0754606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:23:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0754606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A9B606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:24:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A9B606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WgeQwCJr
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Zz+Y/HHH
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 9CCAD1A1AFA;
-	Thu, 17 Dec 2026 14:23:56 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 85C794E419FE;
+	Thu, 17 Dec 2026 14:24:02 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 67FAF604ED;
-	Thu, 17 Dec 2026 14:23:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3E156103C110D;
-	Thu, 17 Dec 2026 15:23:48 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 536A1604ED;
+	Thu, 17 Dec 2026 14:24:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A94A5103C1C62;
+	Thu, 17 Dec 2026 15:23:54 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797517434; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797517439; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=KyGeoSJwH0ZqjuQnd/DRGx3UHg6T2TVH6/rvla5x1AE=;
-	b=WgeQwCJrwxq5YupitkGBWopjSY6TLZI46V12m4ymGGLpED52dds3V1xMTmCqZhMMuzORYV
-	uUpmXqVtf04ArjPZ1/2TTDDfR+2yqjqgIsMCePIiWSfspwq6cbs65NO7eJIBsdQDxYnYIR
-	O63XggBxzi0CR/q5eVN/lMWSXUdEnadPBqMKDguCg6YG+zWCcB1Dv+UAJcHgtHXYhI02pK
-	/ZkM2iOksm7+NFduFE1f5fGgH/du8PPXBYiemQUcFz02iVivSer9LXbqstsxS4VoxdSkUM
-	orUT+I0Z9KMzje4vPZaM1h9CKMbtJeemXRr9WyBY/qXbKglGTzOzNZ5dC5SwSA==
+	bh=5wk3brpZYgZ4Trshrpo4W+wNi/o/MBel81xJGKde1Tw=;
+	b=Zz+Y/HHHKqIxHU81jlbZx8whMAh13ZDorF34OWN6ffp8ZQyj1wRY1raNzKiF7Jp8AoJNnJ
+	J2OTYcLOxF5SwJCjDZ/RUr+Qny1PX5K4ZF9Hm5P2pXXpGOSBzARrreRXeMaqfwWEP6iMib
+	4z1CXPgEcOnYACNv7hZ6GEUBjYYA2P2B3WRQPoQaYhuSkS+JapQk8RDSnoX4FfZkqr2Tv8
+	d7M4iQjI7BkM8N8OrC3Z20Fs+8avNTnUV/u/Ygq/hnmlMRanVXqNd0nqjh7L00BGZsMQHL
+	G+F5R1kP11e6YrBRIXMKAH9I5yJ5lAnWlSvxmKCqNdtsUxCq+CvKL/Vn1AZy1w==
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Date: Thu, 17 Dec 2026 15:21:39 +0100
-Subject: [PATCH 20/23] drm/bridge: tc358775: stop using
+Date: Thu, 17 Dec 2026 15:21:40 +0100
+Subject: [PATCH 21/23] drm/bridge: ti-dlpc3433: stop using
  devm_drm_of_get_bridge(), handle bridge refcounting
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-20-ef065e26b301@bootlin.com>
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-21-ef065e26b301@bootlin.com>
 References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -98,52 +98,47 @@ devm_drm_of_get_bridge() is deprecated and does not get a reference to the
 returned bridge. Switch to of_drm_get_bridge_by_endpoint() and ensure the
 returned bridge is put by using bridge.next_bridge.
 
-This allows to remove the @panel_bridge field, whose name is obsolete
-because the panel bridge abstraction is now gone.
-
 Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 ---
- drivers/gpu/drm/bridge/tc358775.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/bridge/ti-dlpc3433.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/tc358775.c b/drivers/gpu/drm/bridge/tc358775.c
-index 203dc738ecef..dd6cec604af0 100644
---- a/drivers/gpu/drm/bridge/tc358775.c
-+++ b/drivers/gpu/drm/bridge/tc358775.c
-@@ -265,7 +265,6 @@ struct tc_data {
+diff --git a/drivers/gpu/drm/bridge/ti-dlpc3433.c b/drivers/gpu/drm/bridge/ti-dlpc3433.c
+index a0d376b0d646..57fd9b2fc633 100644
+--- a/drivers/gpu/drm/bridge/ti-dlpc3433.c
++++ b/drivers/gpu/drm/bridge/ti-dlpc3433.c
+@@ -55,7 +55,6 @@ enum input_source {
+ struct dlpc {
  	struct device		*dev;
- 
  	struct drm_bridge	bridge;
--	struct drm_bridge	*panel_bridge;
- 
- 	struct device_node *host_node;
- 	struct mipi_dsi_device *dsi;
-@@ -587,8 +586,8 @@ static int tc_bridge_attach(struct drm_bridge *bridge,
+-	struct drm_bridge	*next_bridge;
+ 	struct device_node	*host_node;
+ 	struct mipi_dsi_device	*dsi;
+ 	struct drm_display_mode	mode;
+@@ -244,9 +243,7 @@ static void dlpc_mode_set(struct drm_bridge *bridge,
+ static int dlpc_attach(struct drm_bridge *bridge, struct drm_encoder *encoder,
+ 		       enum drm_bridge_attach_flags flags)
  {
- 	struct tc_data *tc = bridge_to_tc(bridge);
- 
--	/* Attach the panel-bridge to the dsi bridge */
--	return drm_bridge_attach(encoder, tc->panel_bridge,
-+	/* Attach the next bridge to the dsi bridge */
-+	return drm_bridge_attach(encoder, bridge->next_bridge,
- 				 &tc->bridge, flags);
+-	struct dlpc *dlpc = bridge_to_dlpc(bridge);
+-
+-	return drm_bridge_attach(encoder, dlpc->next_bridge, bridge, flags);
++	return drm_bridge_attach(encoder, bridge->next_bridge, bridge, flags);
  }
  
-@@ -668,10 +667,10 @@ static int tc_probe(struct i2c_client *client)
- 	tc->i2c = client;
- 	tc->type = (enum tc3587x5_type)(unsigned long)of_device_get_match_data(dev);
+ static const struct drm_bridge_funcs dlpc_bridge_funcs = {
+@@ -281,9 +278,9 @@ static int dlpc3433_parse_dt(struct dlpc *dlpc)
+ 		return dev_err_probe(dev, PTR_ERR(dlpc->vcc_flsh),
+ 				     "failed to get VCC_FLSH supply\n");
  
--	tc->panel_bridge = devm_drm_of_get_bridge(dev, dev->of_node,
--						  TC358775_LVDS_OUT0, 0);
--	if (IS_ERR(tc->panel_bridge))
--		return PTR_ERR(tc->panel_bridge);
-+	tc->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node,
-+							       TC358775_LVDS_OUT0, 0);
-+	if (IS_ERR(tc->bridge.next_bridge))
-+		return PTR_ERR(tc->bridge.next_bridge);
+-	dlpc->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
+-	if (IS_ERR(dlpc->next_bridge))
+-		return PTR_ERR(dlpc->next_bridge);
++	dlpc->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
++	if (IS_ERR(dlpc->bridge.next_bridge))
++		return PTR_ERR(dlpc->bridge.next_bridge);
  
- 	ret = tc358775_parse_dt(dev->of_node, tc);
- 	if (ret)
+ 	endpoint = of_graph_get_endpoint_by_regs(dev->of_node, 0, 0);
+ 	dlpc->dsi_lanes = of_property_count_u32_elems(endpoint, "data-lanes");
 
 -- 
 2.56.1
