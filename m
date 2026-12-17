@@ -1,84 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797478676;
-	b=vnWH9DqRjFZp9+NFX7tF1iuGCxwVKbinKgOh/54mDkHMEtFp5SOweZEp3BcpJARuP6O8
-	 zj/g1f+9d7IghiHlWjvmhjXKc/k16fCXm97TaTN2gjZazI0qWtdsm45XUejMx3rzxauqD
-	 RN/TKP/0YMSj1rLpcg5gCmrfAkLhQ5OeQ1VHi26dd+k523JoP/ha+w7lwHyTYP6TWpYG+
-	 WXGGmKLj7TSolSQbOFn1X/pwMGbI8x5wFelQtT4ijBey252LnKtOiupRDW5CmGsMtckZm
-	 Vp8KENhmz8URtsGjcPlzoj1HH2XKxB7RIca4GRYEBM+fUSOp08T8iGuZpqJXXHyKFTQ==
+	t=1797478708;
+	b=gh+o1myngvUSw27YkOc3mCC4UaVEO+i1PqXOdnLAPj0VE/8xqOunOyDrilKjPs23E2Op
+	 blVDBxI/yj4H8ByHQ+c3vcf881DNtdBxktHK/mIxLIadTzptAMycFhX7ELUayUKcaAaVs
+	 B3Txi3tP8jsOroZPF2zNOXbIdHS/KihmwqSlV0dExNJyYNeptLKCFNoLd4pEshIYOJWEL
+	 VJTnMChk/otpZlFcBMEHAEkADylEq3se4WCvvU6ZBU1qeWQYH93UYkmpw3KsGFc66m7HF
+	 MU+cb4ZNXDhqGYAlLhV6gXo1gWbTSob/sjCczx84iuIq4DaxcsilTKdvjcQF4IOjO5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478676;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=MPu0Z2alBDUxltD59UkZLew2hGvz3HFPHK6tnseN8VY=;
-	b=0tdyNkZCKZOLI1MhXuVwRWxbIz0Q1zKjASGpEvIjI3E/XZwFQ5CS6vDaGVzXV75pQxYG
-	 V9nb2SeFofPuPeAikbiyTqH1DMHOBVTIt0WhW26nvaAKcbBURqtKgIKHpwHkLMnGToyjL
-	 2/cirNc0GnVuEpB6XsQw++v79ifZ2xh93h7ddZ/wLjLkJoIsh/Wan0Og/rJ0KyCiXsdGR
-	 aeox35VePLZQR4UV1SXT/5Z+HQKUp4lnXrGaPH/b27qj4RfPHE/iDVTPysuvUZ5DZzPz0
-	 Ji4VGDeRgMxXIDuh8TlBTnijL19j0XqENd79pjP3o83XYIz7+WY8y/IxotLRXj+oO2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478708;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uKLxhxMwF1mHmeD96Q7ALfB2xDqOxKK3Gv3ZrT/CrAo=;
+	b=nPrh6b6tfRR7VNu1aTKrVIUXkL5AYMhiEuLBH8eIM2Ea1s+aTUwEKXndmHSZEs/ur8kZ
+	 VUBHH5AWDz5mC+TlsbLHEtixcExD0XR0V+p+VUiuxyXsLWHIevriznCxhdw78ZluEf56Y
+	 xkT6QhwYcG4naWuG/d5LlJ5Mf3axwlwHlt1otZ0C4QM16kWiq2mbKhZdPOLLjoqoJ4H60
+	 EM4P39H1A4jaCVp0LibloY3U0oFTja4d6Fx+KKYPDebQvyMpYlgpzaBWv3RcamB0Z4YO0
+	 lg3hbOYXuYQoOWO1Li6z4mEuYLivBLGx9ocKTqVpIrWfF5ZsZmOrXIL1xNzph5lF37Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Os/9y24z";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BEC9606A326;
-	Thu, 17 Dec 2026 03:37:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Os/9y24z
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797478675;
-	b=ldY/2mFs+qLjvlnV25a2I/5/lAz2RtuqkNoBk3xFeb5N9yuPBB5kNGHLwnN+TsYysn7R
-	 bo8ddQwvaHTbVx+DLhhAxrrCDSBrOXxAjNKFZ5uBj0ByhBVSwhUN79+kzBVRbT6i3dBRT
-	 QoFAFBsGTen/5qXpDggRyeaKUHFVAzqwRCIzvHlMModTQ6zoDWEsqMhBjPuMBSIgLVDWt
-	 92pQvY6KETQ3308wOKZIRfBDeI4N5xpv9ly/Pi4euWy/6gso/3SzPvlVHJmnNNreNABKZ
-	 kUda4vlG3QcgsyoZ/I91N9ECgs/EX6rlHSuFJJ3ACKTgp3Quo7vz16B/OP6rhlxKlHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797478675;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=MPu0Z2alBDUxltD59UkZLew2hGvz3HFPHK6tnseN8VY=;
-	b=to77X3v6TRi9MMwZGh7X6uB9gPzAKdDyYo9s0bZt/7Pvuq4s2EpCiR/HDMgZ+xtHJxyn
-	 t22WwUiElFYJPHRHnqk1Vx3Nnh9SkVo4iFaT9sR9YGmXyqg8ru+6CU8h2QaHsiqHUdt2N
-	 7oHZx+cSVexMN0OQGKsMmE/5On2ieBodDc6qx9jss8n4UkOnjdXtkRHF8atan3k4kGudF
-	 Z+1kwzcPQ/omNFPwEkAzUWt8t4CJ5ZvIXEbJiq48/AewIMgZzqWGJCMpKcMWWxe9N4dHz
-	 R+fc+SY1uZAV2xttiIFDxXOd+4phIdsAv3NMMopugKU2OK01UVTbr5YLw8D6zVxg3Pw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=StIkRnH5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 07F241F00936;
-	Thu, 17 Dec 2026 03:37:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797478675;
-	bh=MPu0Z2alBDUxltD59UkZLew2hGvz3HFPHK6tnseN8VY=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=Os/9y24zaH1OjCGFfxnEwcc8FMtp1pocnymSpi/Zu9DjQNbKjEtubVm6XkVwh5XQK
-	 V0AktKF8g9i1oT0N1fOU1jgiMgffrJbtGcjMO1rSq+lw1UDn9akUmwdM3GTnwENLco
-	 8lNFCry0ykis8Ie+gk/v3ex3C0lOux24KuMiPfnyHQTeX2XWPYe6W67GTHJzSlQAyL
-	 M3wRtA6K/gp1BZgHfJVQEQ2fRqiW8NcWo+XbuGrBuhcJ557o+bJcrNNOaG+IoG1WQW
-	 V8xXLFAdextZEhLjS6QWtxhqdj3aKDhI0NV3QQauBeUp6nqY+megWMHeuxhjsoAoMH
-	 Notx8E/CVSc5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8F06254A2C;
-	Thu, 17 Dec 2026 03:37:54 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ALSA: aloop: Fix format mismatch bypass via
- paused/suspended capture
-Date: Thu, 17 Dec 2026 11:37:53 +0800
-Message-ID: <20261217033753.521-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 691CB606A326
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 691CB606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=StIkRnH5
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-54492d8a988so182981cf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:38:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797478707; cv=none;
+        d=google.com; s=arc-20260327;
+        b=F1z2AZZueajMNrD8AoSfBD1a8anZTmrRH431CHAG38s7PMezVRVyeHTLEMAUZFv77l
+         RqsQvcbg5Gdws5Ogb7fKTxst/cxA9yQDfxlkrsLBCnWIJec80b3OqURcobz3F+/zxUZt
+         FhOjX54w7wzrsMFCNh4DQUC65A6sjrjMq+F+SeWskfEDrGnxB04b/U/6aqNg7fAlrF3p
+         WUjDJ7qTjS91E0cExHZg3+iZEhLDBrN5xch42GXc4AL1P1HMEm6kHYEdBUtzUN9yNby7
+         EAAgnaKy+BTwyY6NZuedsud5ozxm4rHojkW6G0hRletRe3lKmU068sEyDWL/ZnY3F+nZ
+         Vruw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uKLxhxMwF1mHmeD96Q7ALfB2xDqOxKK3Gv3ZrT/CrAo=;
+        fh=aOGwQt6h0hNv47eQsdGdnBs1+SRiF1TIkWXt/wq0fls=;
+        b=of/jyjHOf2KDHYGS0rZ7g/dxEiX+RpglxjCpDhNcbWISIal6/hP5qCV4EJm+Kwq5jX
+         Zx7k6fhWkyNANqhHsFJKFWtDE3X5gJekRDXLhUfIPnd2UzwSgkxm5h1i6sueVkB5pvok
+         EfPfxIYdrGXFF3hOB7De9v26hQgD6xdDe+plauoFUr3jwEoW0RyM6Orpt0LEWAVOvsjT
+         /GiWeE+6zMbeJtkM3fe/iu5B8Q8ES7QMIQ7ZfKQEqrpCcmCp9T36xIn6uR9aI7Gj8EyH
+         Zx92GujWHT7/BSYjwaoASEvgyHnwI3XrB17F2iPFLn5iuvOAvrE9jmrnRYYdN9d61FLN
+         5sLQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797478707; x=1798083507; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uKLxhxMwF1mHmeD96Q7ALfB2xDqOxKK3Gv3ZrT/CrAo=;
+        b=StIkRnH5zsWbR5xQRDwqnvkOVH7M00gcDqyhiCGrNboqU6/FYWEVGkZDPlB3C442qK
+         TQSsrCgWiVxbSEJRIUu6NPCNu53pk1pNGJ3+Ei8DxDYVfhHXSo55VJefkxg/hXMGZxCC
+         QWP5HQvWekPJ7wQPfKaNGobE/S+TkqDlxChy5MQjBrR/cKWPXF3PTLCEX9jUl2Tt5HFx
+         j6fD2gWalFseseSUeskKk+D+biAGium7LreZk/nPBwgvCmAaAlfbPPY1aJ2o39s2W5ds
+         DMLTx9QoMB0VfI5t2zGafwk3x7sqTm+C0oJ2yKAwH/J+LoVFD+u9h3XiuCU97c+QqTG3
+         TbhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797478707; x=1798083507;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uKLxhxMwF1mHmeD96Q7ALfB2xDqOxKK3Gv3ZrT/CrAo=;
+        b=2omX3/uIW2in4wKvH7qrATDwZsl/p3Z/UvrmSP+o9ZyKQ3uSg2LLtZVEKsBBCdUrqF
+         VvhuFR+4972ohgdgI/hvTejPnfkW1VSTPg98WTkH4OBlXi+bQKteVduha8yaFllRLznk
+         wDiNfWwcxE/Daqwo+9wENoN20HGm6iu0VsVTwqRe73LePuFrWN+ntM7LZQIdrCCaxYkd
+         6rgIomVz6vSUcagUZle+RTMG6ylQo2rQuOhiWntfrm2C4+96ZIvycX/TraJ+b+ZI816n
+         26YJza7NM+UUkEgwDHGqYhSdN1O/jlGzOEPoS5PDdnhe5khIF8uDg3abGZbTrAf9Mwv3
+         HEig==
+X-Forwarded-Encrypted: i=1; AL+hErFdjNnEZLQsj9WCZXLs+6nD85XjUJnmOvBIf3WZ5L1arKYwvqCsyFYTuukRDtSjrtSRag4SBca3AtukRmo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuWi4z0FI6mB3aLSsUVLgSg1MngH6NUkIOHrmdata+ur9bQkIo
+	J+jwTVzziGCgDmTGurd1SP5ajXyUMf6gQTJ9vYW5gi2PuoHDSQqCBROg/7oT3BP19JgHPCj2j/B
+	z1hE6PNsv1S2VWJG03lAcWnAXsYpgpcHDT4YNBXM3
+X-Gm-Gg: AZFdTZeioaRyPKO4H6PQtIVrpDT1S1oi7G/TJlC0JzX1w16sbQXPLavvMCLIYt8PRSA
+	+1M54i8S/UJn5PKYthmRPpXBsSCTTVpdkugTymeQMAPoa/ptqnWeH+43Dyuh3SrmN57qpMzAVq6
+	wEL3ObkuGrNdsW0Ycxf7vlDCaY0YmRJSKkMeqzlVezoWcXx0YLAjTU94CHY46d0vacprCXfYf7q
+	QTVdTVc4qka9gABI1pwT/90Xuws1cCHgAFECjE3bbNdliP4OnR83BLdIst1KfHyEryv/FMtTnUQ
+	9FeaBkFrbEVk89QI1PLh70PHMN0ynsJY7N0CNOo/1hpSUf5AWfhdKPNiN3uqtc+5r4xuUwt0nuN
+	keypAt/gPD3DNgWhqgWqWcZmhY52PN2H2nUNFoEKCehRroLV+2a9i17Md8X/aQdJExegs8UAwEq
+	aPtes=
+X-Received: by 2002:a05:622a:4d0f:b0:55e:36eb:dfb1 with SMTP id
+ d75a77b69052e-5604af66539mr4988521cf.27.1797478706628; Wed, 16 Dec 2026
+ 19:38:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,333 +105,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797478673; l=13647;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=uNXJRlqwTdTKmqJBE4wKLPB01KvuNi8LR9H56jpg59w=;
- b=OglWy++f8/UcSHfpI3D4G0DBs7+j9xZU6Z1dKihmK4iyf0tCfPFG+9UZEh2RS7wQExm/9vn5H
- +RF6blS9ImWB66ldQsCfJKo9PabrE4KRYCHXTWUAXIPfzF2/T/xslHL
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+References: <20261216210357.1287996-1-namhyung@kernel.org> <20261216210357.1287996-16-namhyung@kernel.org>
+In-Reply-To: <20261216210357.1287996-16-namhyung@kernel.org>
+From: Ian Rogers <irogers@google.com>
+Date: Wed, 16 Dec 2026 19:38:15 -0800
+X-Gm-Features: Aa3M54rnmULt6c5iL9OD4tp91suugGOcSYrRLIju2EEsJavmgOitvrt9z40J6go
+Message-ID: <CAP-5=fWbhxE8KTbEFsVetNf892pwWqBpow9UNzFh0fi42Uzm3g@mail.gmail.com>
+Subject: Re: [PATCH v7 15/29] perf dso: Pass binary type to dso__data_size()
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
+	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org, 
+	Alireza Haghdoost <haghdoost@uber.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Bin Luo <luob87709@gmail.com>
+On Wed, Dec 16, 2026 at 1:04=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
+wrote:
+>
+> Add an enum dso_binary_type parameter to dso__data_size() instead of
+> assuming dso__find_binary_type(dso), and update existing callers.
+>
+> Tested-by: Alireza Haghdoost <haghdoost@uber.com>
+> Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+> ---
+>  tools/perf/util/auxtrace.c | 2 +-
+>  tools/perf/util/dso.c      | 7 ++++---
+>  tools/perf/util/dso.h      | 3 ++-
+>  tools/perf/util/intel-pt.c | 2 +-
+>  4 files changed, 8 insertions(+), 6 deletions(-)
+>
+> diff --git a/tools/perf/util/auxtrace.c b/tools/perf/util/auxtrace.c
+> index a5d87ff05c065db7..cc8a30f69d6029c2 100644
+> --- a/tools/perf/util/auxtrace.c
+> +++ b/tools/perf/util/auxtrace.c
+> @@ -2962,7 +2962,7 @@ static int find_dso_sym(struct dso *dso, const char=
+ *sym_name, u64 *start,
+>
+>  static int addr_filter__entire_dso(struct addr_filter *filt, struct dso =
+*dso)
+>  {
+> -       off_t size =3D dso__data_size(dso, NULL);
+> +       off_t size =3D dso__data_size(dso, NULL, dso__find_binary_type(ds=
+o));
+>
+>         if (size < 0) {
+>                 pr_err("Failed to determine filter for %s\nCannot determi=
+ne file size.\n",
+> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> index beba06b1ed4a3983..546999993b057d28 100644
+> --- a/tools/perf/util/dso.c
+> +++ b/tools/perf/util/dso.c
+> @@ -1625,16 +1625,17 @@ int dso__data_set_file_size(struct dso *dso, enum=
+ dso_binary_type type,
+>   * dso__data_size - Return dso data size
+>   * @dso: dso object
+>   * @machine: machine object
+> + * @type: binary type of DSO data file
+>   *
+>   * Return: dso data size
+>   */
+> -off_t dso__data_size(struct dso *dso, struct machine *machine)
+> +off_t dso__data_size(struct dso *dso, struct machine *machine,
+> +                    enum dso_binary_type type)
+>  {
+>         struct dso_data_entry *entry;
+>         u64 size;
+>
+> -       if (__dso__data_file_size(dso, machine, dso__find_binary_type(dso=
+),
+> -                                 &entry, &size))
+> +       if (__dso__data_file_size(dso, machine, type, &entry, &size))
+>                 return -1;
+>
+>         /* For now just estimate dso data size is close to file size */
+> diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+> index dce71154b9ef01d9..011b2d80b5239d34 100644
+> --- a/tools/perf/util/dso.h
+> +++ b/tools/perf/util/dso.h
+> @@ -947,7 +947,8 @@ void dso__data_put_fd(struct dso *dso) __releases(&ds=
+o__data_open_lock);
+>  void dso__data_close(struct dso *dso) __must_not_hold(&dso__data_open_lo=
+ck);
+>
+>  int dso__data_set_file_size(struct dso *dso, enum dso_binary_type type, =
+u64 size);
+> -off_t dso__data_size(struct dso *dso, struct machine *machine);
+> +off_t dso__data_size(struct dso *dso, struct machine *machine,
+> +                    enum dso_binary_type type);
+>  ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
+>                               u64 offset, u8 *data, ssize_t size);
+>  uint16_t dso__read_e_machine_endian(struct dso *optional_dso, int fd, ui=
+nt32_t *e_flags,
+> diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+> index 95769d0fc8e5afb4..3791ce5ec23dc464 100644
+> --- a/tools/perf/util/intel-pt.c
+> +++ b/tools/perf/util/intel-pt.c
+> @@ -585,7 +585,7 @@ static unsigned int intel_pt_cache_size(struct dso *d=
+so,
+>  {
+>         off_t size;
+>
+> -       size =3D dso__data_size(dso, machine);
+> +       size =3D dso__data_size(dso, machine, dso__find_binary_type(dso))=
+;
 
-In loopback_check_format(), a playback stream starting with parameters
-that differ from capture only stops capture when cruntime->state is
-SNDRV_PCM_STATE_RUNNING.  If capture is in SNDRV_PCM_STATE_PAUSED or
-SNDRV_PCM_STATE_SUSPENDED, playback starts without stopping capture.
-Capture can then be resumed via SNDRV_PCM_TRIGGER_PAUSE_RELEASE or
-SNDRV_PCM_TRIGGER_RESUME alongside the running playback stream with
-incompatible format, rate, channels, or interleaved access mode.
+So I assume the way this is going is that eventually
+dso__find_binary_type will go away so that you can get different types
+of binary depending on your need say annotating code, or reading debug
+info. It would be nice if the commit message could cover this as
+otherwise it just likes the change is trying to make encapsulation
+worse.
 
-A second race window exists when capture has set cable->running in
-loopback_trigger(START) before ALSA core updates cruntime->state to
-SNDRV_PCM_STATE_RUNNING in snd_pcm_post_start(): a concurrent playback
-start sees cruntime->state == SNDRV_PCM_STATE_PREPARED, skips stopping
-capture, and both streams run with mismatched parameters.
+Thanks,
+Ian
 
-When playback runs in non-interleaved mode with fewer channels than
-capture (for example, 1-channel non-interleaved playback with a 4 KiB
-buffer and 32-channel interleaved capture), copy_play_buf_part_n()
-iterates over capture's channel count while indexing play->dma_area by
-play->channel_buf_n, reading past the end of the vmalloc buffer and
-crashing in timer softirq context:
-
-  BUG: unable to handle page fault for address: ffffc90000c30000
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:memcpy+0xc/0x30
-  Call Trace:
-   copy_play_buf+0x441/0xa20
-   loopback_jiffies_timer_pos_update+0x937/0xd90
-   loopback_jiffies_timer_function+0x67/0x190
-
-Fix this cleanly without breaking ALSA core teardown on paused streams:
-- Compute active streams via loopback_active_streams()
-  (cable->running & ~cable->pause) instead of XOR so a cleared running
-  bit with a set pause bit can never evaluate as active.
-- Extract loopback_params_mismatch() and stop capture in
-  loopback_check_format() whenever capture has cable->running set or is
-  in RUNNING, PAUSED, or SUSPENDED state.  After snd_pcm_stop() returns,
-  clear capture's cable->running and cable->pause bits under cable->lock
-  and stop its timer if it was still active (covering non-running states
-  where snd_pcm_do_stop() skips trigger(STOP)).
-- In loopback_trigger(), check format on playback PAUSE_RELEASE/RESUME,
-  re-verify capture parameters under cable->lock on START, and on capture
-  PAUSE_RELEASE/RESUME avoid returning -EIO (which would trigger
-  snd_pcm_undo_pause() and break snd_pcm_drop()/prepare()/drain()/close()
-  on paused streams); instead clear capture's bits without starting its
-  timer if a mismatched playback is already active, and only restart the
-  timer when cable->running is still set.
-- Guard copy_play_buf() in loopback_jiffies_timer_pos_update() and
-  loopback_snd_timer_period_elapsed() against parameter mismatches under
-  cable->lock, and serialize cable->valid/running/pause cleanup under
-  cable->lock in loopback_prepare(), loopback_hw_free(), and free_cable().
-
-Fixes: 5de9e45fcfcc ("ALSA: snd-aloop - add pause support")
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v2 (addressing Sashiko AI review):
-- Replace cable->running ^ cable->pause with cable->running & ~cable->pause
-  everywhere so running=0, pause=1 can never evaluate as active.
-- Do not return -EIO from capture SNDRV_PCM_TRIGGER_PAUSE_RELEASE/RESUME,
-  avoiding snd_pcm_undo_pause() bit inversion and preserving snd_pcm_drop(),
-  snd_pcm_prepare(), snd_pcm_drain(), and close() on paused capture streams.
-- Check (cable->running & BIT(CAPTURE)) in loopback_check_format() to close
-  the snd_pcm_do_start()..snd_pcm_post_start() PREPARED state window, clear
-  capture running/pause bits after snd_pcm_stop() returns, and guard
-  copy_play_buf() against parameter mismatch under cable->lock.
-- Added KVM regression tests for drop/prepare/drain/close on paused capture
-  with mismatched prepared playback in both jiffies and hrtimer modes.
-
- sound/drivers/aloop.c | 114 +++++++++++++++++++++++++++++++++++-------
- 1 file changed, 97 insertions(+), 17 deletions(-)
-
-diff --git a/sound/drivers/aloop.c b/sound/drivers/aloop.c
-index 824d320..4e0a02e 100644
---- a/sound/drivers/aloop.c
-+++ b/sound/drivers/aloop.c
-@@ -196,6 +196,11 @@ static inline unsigned int frac_pos(struct loopback_pcm *dpcm, unsigned int x)
- 	return x;
- }
- 
-+static inline unsigned int loopback_active_streams(const struct loopback_cable *cable)
-+{
-+	return cable->running & ~cable->pause;
-+}
-+
- static inline struct loopback_setup *get_setup(struct loopback_pcm *dpcm)
- {
- 	int device = dpcm->substream->pstr->pcm->device;
-@@ -316,7 +321,7 @@ static int loopback_snd_timer_stop(struct loopback_pcm *dpcm)
- 	int err;
- 
- 	/* only stop if both devices (playback and capture) are not running */
--	if (cable->running ^ cable->pause)
-+	if (loopback_active_streams(cable))
- 		return 0;
- 
- 	err = snd_timer_stop(cable->snd_timer.instance);
-@@ -384,6 +389,21 @@ static bool is_access_interleaved(snd_pcm_access_t access)
- 	}
- };
- 
-+static bool loopback_params_mismatch(struct loopback_pcm *dpcm_play,
-+				     struct loopback_pcm *dpcm_capt)
-+{
-+	struct snd_pcm_runtime *runtime = dpcm_play->substream->runtime;
-+	struct snd_pcm_runtime *cruntime = dpcm_capt->substream->runtime;
-+
-+	if (!runtime || !cruntime)
-+		return true;
-+	return runtime->format != cruntime->format ||
-+	       runtime->rate != cruntime->rate ||
-+	       runtime->channels != cruntime->channels ||
-+	       is_access_interleaved(runtime->access) !=
-+	       is_access_interleaved(cruntime->access);
-+}
-+
- static int loopback_check_format(struct loopback_cable *cable, int stream)
- {
- 	struct loopback_pcm *dpcm_play, *dpcm_capt;
-@@ -391,7 +411,7 @@ static int loopback_check_format(struct loopback_cable *cable, int stream)
- 	struct loopback_setup *setup;
- 	struct snd_card *card;
- 	bool stop_capture = false;
--	int check;
-+	bool check;
- 
- 	scoped_guard(spinlock_irqsave, &cable->lock) {
- 		dpcm_play = cable->streams[SNDRV_PCM_STREAM_PLAYBACK];
-@@ -407,11 +427,7 @@ static int loopback_check_format(struct loopback_cable *cable, int stream)
- 			cruntime = dpcm_capt->substream->runtime;
- 			if (!runtime || !cruntime)
- 				return -EIO;
--			check = runtime->format != cruntime->format ||
--			runtime->rate != cruntime->rate ||
--			runtime->channels != cruntime->channels ||
--			is_access_interleaved(runtime->access) !=
--			is_access_interleaved(cruntime->access);
-+			check = loopback_params_mismatch(dpcm_play, dpcm_capt);
- 			/*
- 			 * Matching params also go on to the update below, so that
- 			 * the setup controls follow a playback that joins an open
-@@ -419,7 +435,11 @@ static int loopback_check_format(struct loopback_cable *cable, int stream)
- 			 */
- 			if (check && stream == SNDRV_PCM_STREAM_CAPTURE)
- 				return -EIO;
--			else if (check && cruntime->state == SNDRV_PCM_STATE_RUNNING) {
-+			else if (check &&
-+				 ((cable->running & (1 << SNDRV_PCM_STREAM_CAPTURE)) ||
-+				  cruntime->state == SNDRV_PCM_STATE_RUNNING ||
-+				  cruntime->state == SNDRV_PCM_STATE_PAUSED ||
-+				  cruntime->state == SNDRV_PCM_STATE_SUSPENDED)) {
- 				/* close must not free the peer runtime below */
- 				snd_refcount_get(&cable->stop_count);
- 				stop_capture = true;
-@@ -454,6 +474,17 @@ static int loopback_check_format(struct loopback_cable *cable, int stream)
- 
- 	if (stop_capture) {
- 		snd_pcm_stop(dpcm_capt->substream, SNDRV_PCM_STATE_DRAINING);
-+		scoped_guard(spinlock_irqsave, &cable->lock) {
-+			if (cable->streams[SNDRV_PCM_STREAM_CAPTURE] == dpcm_capt) {
-+				bool was_active = loopback_active_streams(cable) &
-+						  (1 << SNDRV_PCM_STREAM_CAPTURE);
-+
-+				cable->running &= ~(1 << SNDRV_PCM_STREAM_CAPTURE);
-+				cable->pause &= ~(1 << SNDRV_PCM_STREAM_CAPTURE);
-+				if (was_active)
-+					cable->ops->stop(dpcm_capt);
-+			}
-+		}
- 		snd_refcount_put(&cable->stop_count);
- 	}
- 
-@@ -483,6 +514,12 @@ static int loopback_trigger(struct snd_pcm_substream *substream, int cmd)
- 		dpcm->pcm_rate_shift = 0;
- 		dpcm->last_drift = 0;
- 		scoped_guard(spinlock, &cable->lock) {
-+			if (substream->stream == SNDRV_PCM_STREAM_CAPTURE &&
-+			    cable->valid == CABLE_VALID_BOTH &&
-+			    (!cable->streams[SNDRV_PCM_STREAM_PLAYBACK] ||
-+			     loopback_params_mismatch(cable->streams[SNDRV_PCM_STREAM_PLAYBACK],
-+						      dpcm)))
-+				return -EIO;
- 			cable->running |= stream;
- 			cable->pause &= ~stream;
- 			err = cable->ops->start(dpcm);
-@@ -510,10 +547,26 @@ static int loopback_trigger(struct snd_pcm_substream *substream, int cmd)
- 		break;
- 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
- 	case SNDRV_PCM_TRIGGER_RESUME:
-+		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-+			err = loopback_check_format(cable, substream->stream);
-+			if (err < 0)
-+				return err;
-+		}
- 		scoped_guard(spinlock, &cable->lock) {
-+			if (substream->stream == SNDRV_PCM_STREAM_CAPTURE &&
-+			    cable->valid == CABLE_VALID_BOTH &&
-+			    (loopback_active_streams(cable) & (1 << SNDRV_PCM_STREAM_PLAYBACK)) &&
-+			    (!cable->streams[SNDRV_PCM_STREAM_PLAYBACK] ||
-+			     loopback_params_mismatch(cable->streams[SNDRV_PCM_STREAM_PLAYBACK],
-+						      dpcm))) {
-+				cable->running &= ~stream;
-+				cable->pause &= ~stream;
-+				break;
-+			}
- 			dpcm->last_jiffies = jiffies;
- 			cable->pause &= ~stream;
--			err = cable->ops->start(dpcm);
-+			if (cable->running & stream)
-+				err = cable->ops->start(dpcm);
- 		}
- 		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
- 			loopback_active_notify(dpcm);
-@@ -584,7 +637,11 @@ static int loopback_prepare(struct snd_pcm_substream *substream)
-             (get_setup(dpcm)->notify &&
- 	     substream->stream == SNDRV_PCM_STREAM_PLAYBACK))
- 		params_change(substream);
--	cable->valid |= 1 << substream->stream;
-+	scoped_guard(spinlock_irq, &cable->lock) {
-+		cable->valid |= 1 << substream->stream;
-+		cable->running &= ~(1 << substream->stream);
-+		cable->pause &= ~(1 << substream->stream);
-+	}
- 
- 	return 0;
- }
-@@ -721,7 +778,7 @@ static unsigned int loopback_jiffies_timer_pos_update
- 	unsigned int running, count1, count2;
- 
- 	cur_jiffies = jiffies;
--	running = cable->running ^ cable->pause;
-+	running = loopback_active_streams(cable);
- 	if (running & (1 << SNDRV_PCM_STREAM_PLAYBACK)) {
- 		delta_play = cur_jiffies - dpcm_play->last_jiffies;
- 		dpcm_play->last_jiffies += delta_play;
-@@ -752,6 +809,12 @@ static unsigned int loopback_jiffies_timer_pos_update
- 	/* note delta_capt == delta_play at this moment */
- 	count1 = bytepos_delta(dpcm_play, delta_play);
- 	count2 = bytepos_delta(dpcm_capt, delta_capt);
-+	if (unlikely(loopback_params_mismatch(dpcm_play, dpcm_capt))) {
-+		bytepos_finish(dpcm_play, count1);
-+		clear_capture_buf(dpcm_capt, count2);
-+		bytepos_finish(dpcm_capt, count2);
-+		goto unlock;
-+	}
- 	if (count1 < count2) {
- 		dpcm_capt->last_drift = count2 - count1;
- 		count1 = count2;
-@@ -854,7 +917,7 @@ static void loopback_snd_timer_period_elapsed(struct loopback_cable *cable,
- 	bool xrun = false;
- 
- 	scoped_guard(spinlock_irqsave, &cable->lock) {
--		running = cable->running ^ cable->pause;
-+		running = loopback_active_streams(cable);
- 		/* no need to do anything if no stream is running */
- 		if (!running)
- 			return;
-@@ -897,9 +960,20 @@ static void loopback_snd_timer_period_elapsed(struct loopback_cable *cable,
- 		/* The same timer interrupt is used for playback and capture device */
- 		if ((running & (1 << SNDRV_PCM_STREAM_PLAYBACK)) &&
- 		    (running & (1 << SNDRV_PCM_STREAM_CAPTURE))) {
--			copy_play_buf(dpcm_play, dpcm_capt, elapsed_bytes);
--			bytepos_finish(dpcm_play, elapsed_bytes);
--			bytepos_finish(dpcm_capt, elapsed_bytes);
-+			if (unlikely(loopback_params_mismatch(dpcm_play, dpcm_capt))) {
-+				struct snd_pcm_runtime *cruntime =
-+					dpcm_capt->substream->runtime;
-+				unsigned int capt_bytes =
-+					frames_to_bytes(cruntime, cruntime->period_size);
-+
-+				bytepos_finish(dpcm_play, elapsed_bytes);
-+				clear_capture_buf(dpcm_capt, capt_bytes);
-+				bytepos_finish(dpcm_capt, capt_bytes);
-+			} else {
-+				copy_play_buf(dpcm_play, dpcm_capt, elapsed_bytes);
-+				bytepos_finish(dpcm_play, elapsed_bytes);
-+				bytepos_finish(dpcm_capt, elapsed_bytes);
-+			}
- 		} else if (running & (1 << SNDRV_PCM_STREAM_PLAYBACK)) {
- 			bytepos_finish(dpcm_play, elapsed_bytes);
- 		} else if (running & (1 << SNDRV_PCM_STREAM_CAPTURE)) {
-@@ -1069,7 +1143,11 @@ static int loopback_hw_free(struct snd_pcm_substream *substream)
- 	struct loopback_cable *cable = dpcm->cable;
- 
- 	guard(mutex)(&dpcm->loopback->cable_lock);
--	cable->valid &= ~(1 << substream->stream);
-+	scoped_guard(spinlock_irq, &cable->lock) {
-+		cable->valid &= ~(1 << substream->stream);
-+		cable->running &= ~(1 << substream->stream);
-+		cable->pause &= ~(1 << substream->stream);
-+	}
- 	return 0;
- }
- 
-@@ -1179,6 +1257,8 @@ static void free_cable(struct snd_pcm_substream *substream)
- 
- 	scoped_guard(spinlock_irq, &cable->lock) {
- 		cable->streams[substream->stream] = NULL;
-+		cable->running &= ~(1 << substream->stream);
-+		cable->pause &= ~(1 << substream->stream);
- 		other_alive = cable->streams[!substream->stream];
- 	}
- 
-@@ -1624,7 +1704,7 @@ static int loopback_active_get(struct snd_kcontrol *kcontrol,
- 	guard(mutex)(&loopback->cable_lock);
- 	cable = loopback->cables[kcontrol->id.subdevice][kcontrol->id.device ^ 1];
- 	if (cable != NULL) {
--		unsigned int running = cable->running ^ cable->pause;
-+		unsigned int running = loopback_active_streams(cable);
- 
- 		val = (running & (1 << SNDRV_PCM_STREAM_PLAYBACK)) ? 1 : 0;
- 	}
--- 
-2.43.0
-
-
-
+>         size /=3D intel_pt_cache_divisor();
+>         if (size < 1000)
+>                 return 10;
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
