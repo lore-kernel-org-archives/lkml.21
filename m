@@ -1,47 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513240;
-	b=i2ccbn9rHNIOkqCw+8aAoYT3xVkTETG/HzJcJ2Wqm/VC5K8GAQaB1lb4U7BUjNF1lI5a
-	 kd3hHT/4bYQxpiqC/v85r14z20MfcEsPMQpKfuOa1H2qRn3Pc8Kwm25Zknl/dTAWzbDV4
-	 YNwv8/d4TIrmY61CgID1PLC9Il+5msyFcMgql0Ixw1pxockgGhrnG58VnNzKXHmZ9tkDS
-	 yDU5XhkjssuTNfqdLjqWG8Q6nm6bschzR+JECFXJRN37rBOyZWz1GQprkydZftB1Qb2ge
-	 zy4o7YYKUkivCagFFzSHns9SoTB7chjN/2hgjeHPA1oD1//GsR+xC36gvjlVywLcKLw==
+	t=1797513315;
+	b=5IDZZvnJQEytBsFj8O2yOg7CPOye1tqKQ/HkFaz0WdCNTGZF0urF2cJEgm1XnVO0tZT1
+	 EnHfKhmTbBFMHDTsnCfPEd277I1ibWVEnQkbMhHGSc5EwzAYIy3ZbZndEZ7GVS4TTHhiD
+	 sAMxtKOb6qI/jRTXQw4WVEdNFt22WJ3ZdPHYXm+qzWMgR4J6dB2oGQyT1BxU6/sMNawZL
+	 D6tFTJ+i8WFh15xolUjSMg0Kq2uq/p5YtlM3vHl4b8+9fFAxVTV4wrJIIvjfWgyENYuuB
+	 xGLmAlf0tGs5zKgycPD44tJ42EWUDEcxtW7v0H3lK+LFGS+SttMw4OWXGQp7/gJVWIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513240;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wDVFavIkuigJb/0G7hlLCQl3kp+41vOHGwJIReZVHqw=;
-	b=GYlXhqm0twPNGVKuaIX0Jo7WqDVT+vm3M9M+APOcCs6TJIT96s5FuwSPsDQTXXM7T4Jl
-	 eOI982oSUD+BsAriv74myo/Fw4a8Ce9fIGa3rH+lYDH2TVBv/ztdMAkkNwA8Q4G+MDdn/
-	 ORhBH+GzIVS4Ta8wbdq3Kg2LtUTrXavSUy5thCNF6PodpwWwllbw6/r0qQQ/SUUOinUnE
-	 HM8+I8MXcW8pAeFVH6GZyjExVzku2Cqtix0KSO74w8vWFu34VSjuWBVzq1Ebe4rIFo6Im
-	 3g3qj/S1SYEBx2sxZWqa9w7cbDvKMfL827/PBw0tTSn+dkiXUYmpVWN09dGvSPE7g9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513315;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=K8mBD8jL4c3lM6d0fkunA9qowFJi9VseEdbKleC9PR0=;
+	b=uW7rulDgU5L9W1YPXjgetwZ8qHjwtLllkb+YXwgT0oQNCfGxZlkfunR3xIeUzMkwwLCv
+	 oygFJciazJTygJjPk9AzwG65KHqJQ6BgjUgJOQyZkLc8KHJdyf5RhrOqjpKzmSWEvkAhG
+	 7QIN1UYyPdp8OHqwlPy02HoPW+qQoFHkmPnZpz2RBsTeQorxtllMEqp8mSOsS5+dc+/Io
+	 v/oCHGwDLIBPNzCDVN+UWFafiq+fA2J4jCbeYxd/d9K65ge61gqpztyYKj0RxO0R9yh0+
+	 QZ+bjjOXo1VKVH1AndkQpXrvnv+cBVH/VqtJFhZWjAaeHG02bBKowCvwZbVYtcH9oxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6WWH6vL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=GuRjwBFY;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=efnsVZOV;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84637606A31D;
-	Thu, 17 Dec 2026 13:14:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62EF606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:15:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E62EF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6WWH6vL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D60611F00936;
-	Thu, 17 Dec 2026 13:13:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513240;
-	bh=wDVFavIkuigJb/0G7hlLCQl3kp+41vOHGwJIReZVHqw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=O6WWH6vL2OTXCAfcDxO7vPzZDaydeXnXJW9KmQAiGVzy7bE7aYHYPXzxS3h1PkCcj
-	 tfIbf9Mq6KA/fDauevgZjNDEr9eFIhDp1jXh/OUHfsmCD0LlIgOme06p2NeRYtEkd0
-	 q3BtwYVm1eHGcR8fIoA1agf1FIbbpOHypBUXzX7vvFrvqWQcnbm6MS+zMKXeodPZLy
-	 oV0TQ5rooOTvciUFrMSZTynUQ+eVubbSU37SemGzCzp+xpaS8c5wxYH+2BGNsQ8Q/Y
-	 KeMahvmebedWz8vTCe499ltuw35rMcLc2KRUM4cODJoBudEzFY1qmDTFebPIbc0dnA
-	 GQggreWKzPLew==
-Message-ID: <1d2b0181-f3a1-4799-bdf4-e6f22706b0c9@kernel.org>
-Date: Thu, 17 Dec 2026 14:13:47 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=GuRjwBFY;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=efnsVZOV
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 1075A7A0140
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:15:14 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Thu, 17 Dec 2026 08:15:14 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1797513313; x=
+	1797599713; bh=K8mBD8jL4c3lM6d0fkunA9qowFJi9VseEdbKleC9PR0=; b=G
+	uRjwBFYbuF5/yum4PLESOWwTXTTwmu7enGjZC8IQDuTazls5LUZxx76EUv/r0nKU
+	5ngZHENqDVvzkQJY9fyMoSm5bFqAbgtjq6j25duSgDIMtqMDfl1aMhwRIwbHYelr
+	r51fo3GPe7aWnZYUxpdmvuhPuy5s0yZeLGd51Rkjo7V8s2ZqP8HniPJJVN8tAyo3
+	DEmpbWXL1Ivfq2Uqcm6y6Nurod2jBxaBUMDVQ7lxYeAhHZQ+8GGm1dJN7Y9RXV4y
+	8qU55cUmatsCLc2MYulvcC08qqwWVgzvN7XwphJiFEr7mtaZeiEZp8g5+i9jO7mg
+	XW9vSPFsmEnv9h28NYnlg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797513313; x=1797599713; bh=K8mBD8jL4c3lM6d0fkunA9qowFJi9VseEdb
+	KleC9PR0=; b=efnsVZOVRmJbYYR6cn8lbfJCdf9vXdnwyHdM/AT99JoU7OFlU9B
+	G0pofre022RBbyPepQ7rVMpc1L1Esu1SA7230/ohvMa3sKyOkVM5XRXHIbe8dkPb
+	OzYXM/lcXKWFjo+9+fpdwS2kDoNKaWNkixdpPGpOJxbYqtZpg4J081S2smUytsb4
+	bVqI6eiABjS2P0bxsCaEoLjwj41NLrz2W1kJmuS8QGsyP3pPEKtyRbc8RxfKwLS+
+	daRweFJKEL7Q29b5KYTtSVW6Xl2Q8iTj2JYwiXtO4TCVXIzd3lEU78SoolzT5Ke1
+	+UrMcHVjHclfYIdfClf7wLvqB6odlMTXLiQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797513313; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:jycWE4dzrLfXie4WNn3U0NUDgX9jVkQn8pW6If7NqccnvU3
+	YN+MlHv8VhZ5dOozDIk4LqqnI/U8iCCMGEJjhFsshsJ4499AH/2sLLTCp21NiS5g
+	ie5DlmAOHhluhthKShm2FEcUQVnqayX2Y97Ilj807dkWTludfRKSnEAa3zz79Whw
+	O2Lo6+BgphieSqRoYWyp6wYzMUv+JKIS67NwthlUSN1mVAZL1Ktg1IcMr0QQ5keW
+	p5iiCXCPHaSkUlp0TXXgHDqEzeb10g6WEWk5t0DApDKIPFs1/ninUJu89FQ+MMN4
+	cPFJjKj0fj6I7dk6rOdAglhbR39j3yhxn/OCb7g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,mail-followup-to,message-id,mime-version,references,
+	subject,to;
+Message-Instance: m=1; h=sha256:sYY3/PN82+JhG4bS0UFhvszjyjYGVFZSpC86Q7sFeJs=:KowoK9WbMgkj41UNJdolSORYXoE8kzB0R/WbbZY8VY4=;
+X-ME-Sender: <xms:YeAja9jWDOoePF6FSMCi2yPmS_UFbnYIgTfQmXprfVYoguLjQiElnQ>
+    <xme:YeAja5wNaHh85n4gTaRNeGEi-glP5ASjySACbQtV7ib3tvmHmEW7fHsvMZbAAw_yS
+    JEfa4EHA_4VUa0eSVW7JaSywhyAjlkLmsoD1zKQCv-0Y2_rKXNuJLup>
+X-ME-Received: <xmr:YeAjawJvuf5Pc1UJ3BAS2ofjZqj1zD7j0H4hNM5fcFM9xkqBjEDSQgNTJP3nGm7_vJhvN_4O_NeV3EpcS_iTA8lfy2Ew>
+X-ME-Proxy-Cause: dmFkZTEd4GPIyU9OX6Ok7190mG2lGpguEL1ojgy53CIbjrFCsjYyH4F4iGcctpUNs7xnX6
+    gXSmPsdnX7jsdNmMMRjaDOpmiQrcMsWwcmbfu9Nk21GeXzjYMm4b0BURihMJy337iV2+zC
+    X1GIKi4862cQngV2Trxc/maAMcCAQH9xMsGSBReMht8Idl6fO176m2iFKKwu1Gl4lvcdW3
+    9a4+qs9xmiksNzS527aKjq0+O3ncqgUD18bF+9e6HsPVmUEDDHwLZ1IdNsjT2VzK+Tkm5c
+    xgo3yVpXgmBZ1TsWjo65MHjIzsMDq8bftdlNW6sjBsKAb54RovwOQ7rOH1N9EVQ/KxTAs7
+    yw0pwae/i66BQp8nME/gwxGquiH9eYAKrs4N2gG0E2uNsrXupn23zwzuwsz2xGcrC6LFy7
+    AH9ymLZ5ODZEIgJBXfZPaZgzF23Mecuu+cy00DAxYzfTvxM03Ct+nRAG26GK03ZxY4EHkR
+    Lo4ZkceSwKjmH4yHUJ5JbZBzGRMwO3q8QrZ+2IzmfM4wg+WPD7crWF6tN6xle6t03ycZRX
+    PUb///IRqSgpBbJz1723ZAObZFo6LFUZvRpstBML+C+ZafWYWPZEyQd9a7vder42xKO4ro
+    EA9eaWs6jmYZxUwIzkQC1pWa5lUxcudDfWO43utFPNc1L8M8nCHa+NxiK+qA
+X-ME-Proxy: <xmx:YeAjawSRGSsvUgVxWyk2RdPDV7CZka4WIqFDsykRwG8NHgiYhnT1XQ>
+    <xmx:YeAja4pgr-cKATFRP8xrLfACrKGZy_WlEXAN_5XJchzPb0BpYIhj9w>
+    <xmx:YeAja1rXzkQg-vse0w1yLS1k0fSXrnSMNoGY3kwuIQqB9qyHkSZcVA>
+    <xmx:YeAjayObbiIfHdGii5gDvk9ow1Xsg7L_tSc72RAKD1QJdC7s0m5XKQ>
+    <xmx:YeAjaywFXt2WBrlqmhNfY_EMk4vOwzpmHm2BXqrIB836aEXPW-PSxO_5>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 08:15:12 -0500 (EST)
+Date: Thu, 17 Dec 2026 22:15:08 +0900
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+To: Felipe Sztutman <felipe@aya.cx>
+Cc: linux1394-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] firewire: ohci: disable MSI on Agere/LSI FW643 rev 08
+Message-ID: <20261217131508.GA141536@sakamocchi.jp>
+Mail-Followup-To: Felipe Sztutman <felipe@aya.cx>,
+	linux1394-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
+References: <CAO=W+vs2bebg6cEcbP4rHL8=AR4igW7ro4+z-O65u-P3GzO+Ug@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,171 +124,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 0/5] partial huge: early-reserved, lossless promotion
- to huge pmd
-To: Olice Zou <zoucaox@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, Zi Yan <ziy@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
- Baoquan He <baoquan.he@linux.dev>, Youngjun Park <youngjun.park@lge.com>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-trace-kernel@vger.kernel.org, Olice Zou <olicezou@tencent.com>
-References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-On 12/17/26 13:17, Olice Zou wrote:
-> This patchset implements early allocation of 2M huge pages with deferred
-> promotion. It was motivated by vLLM workloads where large amounts of memory
-> get pinned, leading to severe memory fragmentation and eventually OOM. To
-> address this problem, the following approach is taken:
-> 
-> 1. Aggregate huge pages early, instead of waiting until the khugepaged
->    conditions are met and then doing migration. When all 4K pages on the
->    machine are heavily consumed, khugepaged can no longer allocate 2M huge
->    pages.
-> 2. Promote to a 2M huge page losslessly, without sending TLB flush IPI
->    broadcasts, while still guaranteeing TLB coherency across multiple CPUs.
-> 3. When the machine is short on huge pages, perform a huge split after
->    memory shrink to reduce intra-page fragmentation.
-> 4. Compact multiple partial huge pages that are in a half-filled state to
->    free up 2M huge pages (TODO).
-> 
-> Real-world test results in production:
-> 1. The supply rate of 2M huge pages increased by 30%.
-> 2. Machine-wide memory fragmentation dropped by 50%.
-> 
-> Core implementation:
-> 
->     write(0x200000, 0, 14)
-> 	     |
-> 	     V
-> 	------------
-> 	| pmd none | ---> partial fault -> 1. allocate pmd with partial flag
-> 	------------                       2. allocate huge folio
-> 	     |                             3. set pte0 with swap partial and
-> 	     V				      map folio index 0 page
-> 	other fault
->     -------------------------------------
->     |pte0 swap| null | null | ... | null| <=  512 ptes
->     -------------------------------------
-> 		    |   page fault in index 2
-> 		    V   folio_page()
->     ------------------------------------
->     |pte0 swap| null | pte | ... | null|  <=  partial folio fault map
->     ------------------------------------
-> 		    |   page fault in index 2
-> 		    V   map the offset page by folio_page(folio, index);
->     ------------------------------------
->     |pte0|pte1|pte2||pte3| ... | pte511| <=  512 pages of huge folio mapped
->     ------------------------------------
-> 		    |
-> 		    V  later it will be lazy transferred into a huge pmd
->                 ----------
->                 |huge pmd|
->                 ----------
-> 
-> Olice Zou (5):
->   mm: thp: add PARTIAL_THP base operation and configuration
->   mm:thp:partial: add partial large folio fault and partial huge pmd
->     transfer
->   mm:thp:partial: support transfer huge pmd
->   mm: thp: partial: support deferr split partial huge
->   mm: thp: partial: fixed some pte leaks of partial folio
-> 
-> arch/x86/include/asm/pgalloc.h       |  18 +
->  arch/x86/include/asm/pgtable.h       |  21 +
->  arch/x86/include/asm/pgtable_types.h |   5 +
->  include/linux/huge_mm.h              |  31 ++
->  include/linux/page-flags.h           |  16 +
->  include/linux/rmap.h                 |   8 +
->  include/linux/swap.h                 |  10 +-
->  include/linux/swapops.h              |  20 +
->  include/trace/events/mmflags.h       |   9 +-
->  mm/Kconfig                           |  17 +
->  mm/huge_memory.c                     | 764 +++++++++++++++++++++++++++
->  mm/madvise.c                         |  14 +
->  mm/memory.c                          | 113 ++++
->  mm/mremap.c                          |  11 +
->  mm/rmap.c                            |  74 ++-
->  15 files changed, 1127 insertions(+), 4 deletions(-)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAO=W+vs2bebg6cEcbP4rHL8=AR4igW7ro4+z-O65u-P3GzO+Ug@mail.gmail.com>
 
 Hi,
 
-please explain to me why THP maintainers and reviewers should dedicate even a
-second in these busy times in looking a hacked up, way to big RFC implementation
-from some random person that never contributed to MM before?
+Thank you for sending the patch. Although I have no objection to the
+change itself, I have a slight concern about why MSI detection fails for
+the device fails on your platform.
 
-Especially just before a well earned break?
+Could you please investigate this using lspci from pciutils package? The
+following is an example of the output obtained on my local machine with
+the same device (rev 06).
 
-You are correct, it doesn't make any sense.
+```
+$ sudo lspci -vv
+...
+06:00.0 FireWire (IEEE 1394): LSI Corporation FW643 [TrueFire] PCIe 1394b Controller (rev 06) (prog-if 10 [OHCI])
+        Subsystem: LSI Corporation FW643 [TrueFire] PCIe 1394b Controller
+        Control: I/O- Mem- BusMaster- SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+        Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+        Interrupts: pin B routed to IRQ 255
+        IOMMU group: 19
+        Region 0: Memory at fc600000 (64-bit, non-prefetchable) [disabled] [size=4K]
+        Capabilities: [44] Power Management version 3
+                Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=375mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+                Status: D3 NoSoftRst- PME-Enable+ DSel=0 DScale=0 PME-
+        Capabilities: [4c] MSI: Enable- Count=1/1 Maskable- 64bit+
+                Address: 0000000000000000  Data: 0000
+        ...
+```
 
-So happy holidays and /me marks thread as read.
+In my cacse, the device is correctly detected as not supporting MSI (see
+"MSI: Enable-"). This information is properly passed to the 1394 OHCI
+driver, and the code path for the disabled-MSI case is executed as
+expected.
 
--- 
-Cheers,
+On Mon, Dec 14, 2026 at 08:37:59AM -0500, Felipe Sztutman wrote:
+> The LSI FW643 [TrueFire] (PCI 11c1:5901) rev 08 in an Apple Mac mini
+> (Late 2012, Macmini6,1) loses interrupts with MSI enabled. The local
+> node is created when nothing is plugged in, but as soon as a remote
+> node is attached the controller raises a single busReset event and the
+> selfIDComplete interrupt never arrives. The bus is left unconfigured:
+> not even fw0 is created when the driver is loaded with the device
+> already attached, and no further events are delivered on replug.
+> 
+> Loading firewire_ohci with quirks=0x10 (QUIRK_NO_MSI) makes the
+> problem go away. The bus completes self-ID immediately and a Sony
+> DCR-PC9 DV camcorder shows up as fw1, at S100, and captures with
+> dvgrab.
+> 
+> The quirk table already carries QUIRK_NO_MSI for rev 06 of this chip.
+> Extend it to rev 08.
+> 
+> Tested on kernel 7.0.0 (Ubuntu) by loading firewire_ohci with
+> quirks=0x10, which sets the same flag that this entry sets. A kernel
+> built with this patch has not been tested.
+> 
+> The fault was found with the help of an AI coding assistant (Claude
+> Code), which read the trace events and suggested the quirk. The patch
+> was written with its help and reviewed by the submitter.
+> 
+> Signed-off-by: Felipe Sztutman <felipe@aya.cx>
+> ---
+>  drivers/firewire/ohci.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/drivers/firewire/ohci.c b/drivers/firewire/ohci.c
+> index c06e8d872..bba67fdf8 100644
+> --- a/drivers/firewire/ohci.c
+> +++ b/drivers/firewire/ohci.c
+> @@ -353,6 +353,9 @@ static const struct {
+>  	{PCI_VENDOR_ID_ATT, PCI_DEVICE_ID_AGERE_FW643, 6,
+>  		QUIRK_NO_MSI},
+> 
+> +	{PCI_VENDOR_ID_ATT, PCI_DEVICE_ID_AGERE_FW643, 8,
+> +		QUIRK_NO_MSI},
+> +
+>  	{PCI_VENDOR_ID_CREATIVE, PCI_DEVICE_ID_CREATIVE_SB1394, PCI_ANY_ID,
+>  		QUIRK_RESET_PACKET},
+> 
+> -- 
+> 2.43.0
 
-David
+
+Thanks
+
+Takashi Sakamoto
