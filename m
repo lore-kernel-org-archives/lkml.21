@@ -1,74 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505032;
-	b=RMub0YnKycyfKVB8PxPWXZG/0liooQBOG+eeuI96T2q07/OLLu6mWcP2ZLF8VgRPACPe
-	 2S6TbReMKmcdckPZsjC7FIZWxFqgGFanwJ/U5mPevhjSiF5JK0jq4y6W/R0L55N7BmP6+
-	 DYvd4cGBcXhCqOteMRjmJsMgvaCIhuv6h3T9vtW3OO13Hz6NrnCR3wSj1DQTLFSh9VuHy
-	 eLWH2GcqoluzijHALS7SxI1XTuWYsaPfvfUAWgoxOJcX1uqN7qLxbnZ0Y9dBEEYs5V1i6
-	 Ok578ThxbDi2r/UNCwNZu0LZs3HtK4UeCD9AD3A3Yuud77WWa44F0fo3asBhWHPvhHQ==
+	t=1797505156;
+	b=uTTuKNxpwyNe411CFmJjfo7FdNv9ubpdhH7YUmRZ0h1jP86ANFMgOJ6KJLiUQQRnSzoV
+	 4SUl/2Myu1FZ0f7GdfnSRprT0/j1Z+AwzaBBT4Rr+I9vU6IKrLfvEGea8D/yeTWAanr+g
+	 IIMzGv7S1w9X8FF+CDWGu50LL7DMqVGDY2n78MuQzX1rYCoTU3s6McvjYJ0Omd+xxc9EB
+	 IXQy9qb+khivpyz6F8mbt+OJcW3Myrf9FKyIuoAcI1s5o9hqfmsPxCGkhlBQWfmGSrBGU
+	 dnwA7XoIh1B6/IOKhIz/31KhSxT4KbkCfC+KDati0lZwfjXnIPg9YKsW3oicEPPMWXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505032;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=t4ebFFXQ/p2b5x4uXeGqUxVv1G3mxuKGuVRLZ/9MmJo=;
-	b=qd7O3TfxYReCfAMcjGWnUHeE3WRbRvd/ZhO8WfhVM/w5jmE/xPmBoQqxb6aYbCs7udTI
-	 MROnY+Swld2bPW1BjDt32JwexhqwaPkjvjZiJm7warDQMDUMqBN6iPkarDEcSba7ActC0
-	 lXhScGaGM0QgOvzFzZiLFWlYchZCp1sCK+EypW21b9YaBC8wGWbsW5bisSCBdUSM0dKdl
-	 /maon8n5UiZj6D4q3dtIubGyc+FDCpZm/e9Wj07H5twKfYCc2ss5HmHQcXSAAXRp1lpcQ
-	 b7iJU0OaJUjKIL8QHQVoRsPjwuatamHBdChREnjqd3L0eWUma3xLCLU3WAWab1Sig5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505156;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=Gjy8YjQyQpCt2lQ1I9vufd/2pOP0Hc1JFDyeAT3k1Kg=;
+	b=UKD5DN9YQVej6QrKUJGUAx1CJcQ3llJHL6Fsx1E8G5kgAUw3SydSChrxTkyW0qg7WRXV
+	 ZNjbytEo9HmHUEfTBcLiD4F2hmHC9+Qve4KPxx1SGd9L5cwa4iubq0m1PnP9G4FwEMOcP
+	 odAVepGf1zUGGjy0y0EVpnO4Uk5Zn2xPRMt7iODmGAcBsS/hb9rrGyMCD+fTBclk+q/Wp
+	 IebhjAeDKV/nQIF68QXRHu0V0aJZ43hRLvsnceAEWgRWRyitcV7XHq1R0UdAi7Zc4fz4/
+	 B+4+cYz5oOTJSUC2+5r5LuRiu+Bpcmt/Y5UFNUdIB7Rmu/lW5tNuB3DKyyjzzAS9GZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="F0/1g1eM";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66531606A333;
-	Thu, 17 Dec 2026 10:57:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66531606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=w6rz.net;
+	spf=pass smtp.mailfrom=w6rz.net;
+	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=TDyuwwRY;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EB7606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:59:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58EB7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=F0/1g1eM
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 139DB1476;
-	Thu, 17 Dec 2026 02:57:08 -0800 (PST)
-Received: from e143943.arm.com (unknown [10.57.22.59])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 676F53F628;
-	Thu, 17 Dec 2026 02:57:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797505030; bh=Tp8CAjB574nTVcCjLZfU6GTkp1AR9KB62vJLfmw0TRs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=F0/1g1eM0/U+RGlK+MAP4b1TK7OYzKyGDuL/33N6RDu6SIQGtopGsv4l5dDwq5iyd
-	 V4uj4EJNIQ5WluJ0rQOcoR5coNHc7VJ9nV8CZEjnerhe6z7cE3P+U+IrVb82vvuwQe
-	 yXI2apZ/kIWvv+IofIUtA8scG0qHvOlbwh7FjKww=
-From: Beata Michalska <beata.michalska@arm.com>
-To: ojeda@kernel.org,
-	dakr@kernel.org,
-	gregkh@linuxfoundation.org,
-	rafael@kernel.org,
-	aliceryhl@google.com
-Cc: boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	tmgross@umich.edu,
-	daniel.almeida@collabora.com,
-	boris.brezillon@collabora.com,
-	work@onurozkan.dev,
-	samitolvanen@google.com,
-	acourbot@nvidia.com,
-	rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: [PATCH v7 3/3 DO NOT MERGE] drm/tyr: enable runtime PM
-Date: Thu, 17 Dec 2026 11:55:45 +0100
-Message-ID: <20261217105624.3301134-4-beata.michalska@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217105624.3301134-1-beata.michalska@arm.com>
-References: <20261217105624.3301134-1-beata.michalska@arm.com>
+	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=TDyuwwRY
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id duy4x5yd5yb4Ye9Cdx64wt; Thu, 17 Dec 2026 10:59:16 +0000
+Received: from box5620.bluehost.com ([162.241.219.59])
+	by cmsmtp with ESMTPS
+	id e9CcxyBSBDPUge9CcxP2xO; Thu, 17 Dec 2026 10:59:15 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b23c083
+ a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
+ a=HaFmDPmJAAAA:8 a=49j0FZ7RFL9ueZfULrUA:9 a=QEXdDO2ut3YA:10
+ a=nmWuMzfKamIsx3l42hEX:22 a=L5EjiQpGQaFGZdqT14z7:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
+	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=Gjy8YjQyQpCt2lQ1I9vufd/2pOP0Hc1JFDyeAT3k1Kg=; b=TDyuwwRYFfAWAjgZN2HKR0VLAC
+	gYsQTOdAvJtbhxEDAAr8EWrbUAggis1a1mEB761JGOI4fp5MqBwGAQI0ykKShpHEpKeE5UfRRm/kc
+	W1UXjCle8G425oi8LwhJFBlpuyAv+Xdx2TVaZso3W3kk2h6x8PnBhLvWBoBoprzTRm58FutKPy953
+	E+hjcnr4+75BmiV5BcppptHW1EeOBZcJUn79avx1BFXRAb/NvD3Yr0rW4Mqn09UmOpNwd+xIEfnD/
+	9Ma/KNZIsqDx4SBpfRHxDv4GGRO15TdJoTlTlbPHh+ZZ/MRD5o4JpJshE0PGhpTuuj9xs2pPqLLGv
+	NoOcfmXQ==;
+Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:43208 helo=[10.0.1.180])
+	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3)
+	(envelope-from <re@w6rz.net>)
+	id 1xe9Cb-00000002lIp-3N2Q;
+	Thu, 17 Dec 2026 03:59:13 -0700
+Message-ID: <553153fb-222e-4547-8e98-42fb0da6ac70@w6rz.net>
+Date: Thu, 17 Dec 2026 02:59:12 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,316 +76,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145305.510565757@linuxfoundation.org>
+Content-Language: en-US
+From: Ron Economos <re@w6rz.net>
+In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - box5620.bluehost.com
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - w6rz.net
+X-BWhitelist: no
+X-Source-IP: 73.162.206.103
+X-Source-L: No
+X-Exim-ID: 1xe9Cb-00000002lIp-3N2Q
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:43208
+X-Source-Auth: re@w6rz.net
+X-Email-Count: 57
+X-Org: HG=bhshared;ORG=bluehost;
+X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfEAyifUbXz2U16NSAjLBMt7p3qG5u3MplOOGNWDXBUT0zll5Je67u36LSAoBOb+hsr90nVnwa52kwqpio08yyTylKhqRUziFQ0RuvDYU+GRgEQsEnmga
+ xNZ4P56gggSC3jLRz0Am5r8MZlBbfz15cDmiPK3x0Ni+B1elnv7bFUlLku+8acmrdqMHRJIbAmrO2c7Qn7J0uTF/VD6s9Ey+oMs=
 
-Add runtime PM support to the Tyr platform driver.
+On 12/16/26 06:41, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.12.123 release.
+> There are 747 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+>
+> Responses should be made by Fri, 18 Dec 2026 14:51:45 +0000.
+> Anything received after that time might be too late.
+>
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.123-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
+> and the diffstat can be found below.
+>
+> thanks,
+>
+> greg k-h
 
-Signed-off-by: Beata Michalska <beata.michalska@arm.com>
----
- drivers/gpu/drm/tyr/driver.rs | 214 ++++++++++++++++++++++++++--------
- drivers/gpu/drm/tyr/file.rs   |   4 +-
- 2 files changed, 165 insertions(+), 53 deletions(-)
+Built and booted successfully on RISC-V RV64 (HiFive Unmatched).
 
-diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
-index a2fa7350f144..9a93fca87b1d 100644
---- a/drivers/gpu/drm/tyr/driver.rs
-+++ b/drivers/gpu/drm/tyr/driver.rs
-@@ -6,10 +6,11 @@
-         OptionalClk, //
-     },
-     device::{
-+        pm::{self, *}, //
-         Bound,
-         Core,
-         Device,
--        DeviceContext, //
-+        DeviceContext,
-     },
-     dma::{
-         Device as DmaDevice,
-@@ -21,17 +22,13 @@
-         poll,
-         Io, //
-     },
--    new_mutex,
-     of,
-     platform,
-     prelude::*,
-     regulator,
-     regulator::Regulator,
-     sizes::SZ_2M,
--    sync::{
--        aref::ARef,
--        Mutex, //
--    },
-+    sync::aref::ARef,
-     time, //
- };
- 
-@@ -55,21 +52,8 @@
- 
- pub(crate) struct TyrPlatformDriver;
- 
--#[pin_data(PinnedDrop)]
--pub(crate) struct TyrPlatformDriverData<'bound> {
--    #[pin]
--    _reg: drm::Registration<'bound, TyrDrmDriver>,
--}
--
--/// Data owned by the DRM [`Registration`].
--///
--/// This data can have references tied to the parent platform device binding scope
--/// and is accessible only while the DRM device is registered with userspace.
- #[pin_data]
--pub(crate) struct TyrDrmRegistrationData<'drm> {
--    /// Parent platform device.
--    pub(crate) pdev: &'drm platform::Device<Bound>,
--
-+pub(crate) struct TyrHW<'bound> {
-     /// Firmware sections.
-     #[pin]
-     #[uses('mmu: invariant)]
-@@ -80,17 +64,55 @@ pub(crate) struct TyrDrmRegistrationData<'drm> {
-     #[uses('iomem: invariant)]
-     mmu: Mmu<'iomem>,
- 
--    #[pin]
--    clks: Mutex<Clocks>,
--
--    #[pin]
--    regulators: Mutex<Regulators>,
--
-     /// GPU MMIO register mapping.
--    pub(crate) iomem: IoMem<'drm>,
-+    pub(crate) iomem: IoMem<'bound>,
- 
-     /// GPU information read from hardware during probe.
-     pub(crate) gpu_info: GpuInfo,
-+
-+    clks: Clocks,
-+    _regulators: Regulators,
-+}
-+
-+#[pin_data(PinnedDrop)]
-+pub(crate) struct TyrPlatformDriverData<'bound> {
-+    #[pin]
-+    #[uses('pm: invariant, 'hw)]
-+    _reg: drm::Registration<'pm, TyrDrmDriver>,
-+    // This needs to be dropped after drm::Registration as that one
-+    // borrows PMContext.
-+    #[pin]
-+    #[uses('hw: invariant)]
-+    pub(crate) pm: pm::Registration<'hw, TyrPlatformDriver>,
-+    #[pin]
-+    hw: TyrHW<'bound>,
-+}
-+
-+#[pin_data]
-+pub(crate) struct TyrPMRegistrationData<'pm>
-+where
-+    exists<'bound>: 'pm,
-+{
-+    #[uses('bound: invariant)]
-+    pub(crate) hw: &'pm TyrHW<'bound>,
-+}
-+
-+/// Data owned by the DRM [`Registration`].
-+///
-+/// This data can have references tied to the parent platform device binding scope
-+/// and is accessible only while the DRM device is registered with userspace.
-+#[pin_data]
-+pub(crate) struct TyrDrmRegistrationData<'drm>
-+where
-+    exists<'bound>: 'drm,
-+{
-+    /// Parent platform device.
-+    pub(crate) pdev: &'drm platform::Device<Bound>,
-+
-+    /// Runtime PM context owned by the PM Registration
-+    pub(crate) pm: PMContext<'drm, 'drm, TyrPlatformDriver>,
-+    #[uses('bound: invariant)]
-+    pub(crate) hw: &'drm TyrHW<'bound>,
- }
- 
- fn issue_soft_reset(dev: &Device, iomem: &IoMem<'_>) -> Result {
-@@ -123,6 +145,7 @@ impl platform::Driver for TyrPlatformDriver {
-     type IdInfo = ();
-     type Data<'bound> = TyrPlatformDriverData<'bound>;
-     const OF_ID_TABLE: Option<of::IdTable<Self::IdInfo>> = Some(&OF_TABLE);
-+    const DEV_PM_OPS: Option<pm::OpsRef<Self>> = Some(TYR_PM_OPS.pm_ops());
- 
-     fn probe<'bound>(
-         pdev: &'bound platform::Device<Core<'_>>,
-@@ -140,6 +163,10 @@ fn probe<'bound>(
-             let mali_regulator = Regulator::<regulator::Enabled>::get(pdev.as_ref(), c"mali")?;
-             let sram_regulator = Regulator::<regulator::Enabled>::get(pdev.as_ref(), c"sram")?;
- 
-+            let mut pm_configs = KVec::<PMConfig<TyrPlatformDriver>>::with_capacity(2, GFP_KERNEL)?;
-+            pm_configs.push(PMConfig::AutoSuspend(true), GFP_KERNEL)?;
-+            pm_configs.push(PMConfig::AutoSuspendDelay(300), GFP_KERNEL)?;
-+
-             let request = pdev.io_request_by_index(0).ok_or(ENODEV)?;
- 
-             let iomem = request.iomap_sized::<SZ_2M>()?;
-@@ -162,30 +189,60 @@ fn probe<'bound>(
-             let ddev = ARef::from(&*unreg_dev);
- 
-             Ok(try_pin_init!(TyrPlatformDriverData {
--                // SAFETY: `_reg` is stored in `TyrPlatformDriverData` and dropped when the
--                // driver is unbound; it is never forgotten.
--                _reg <- unsafe { drm::Registration::new(
--                    pdev.as_ref(),
--                    unreg_dev,
--                    try_pin_init!(TyrDrmRegistrationData {
--                        iomem,
--                        gpu_info,
--                        mmu <- Mmu::new(pdev.as_ref(), iomem, gpu_info),
--                        fw <- Firmware::new(pdev.as_ref(), iomem, &ddev, mmu.get_ref(), gpu_info),
--                        _: { fw.boot()?; },
--                        pdev,
--                        clks <- new_mutex!(Clocks {
--                            core: core_clk,
--                            stacks: stacks_clk,
--                            coregroup: coregroup_clk,
--                        }),
--                        regulators <- new_mutex!(Regulators {
--                            _mali: mali_regulator,
--                            _sram: sram_regulator,
--                        }),
--                    }),
--                )},
--                _: { dev_dbg!(pdev, "Tyr initialized correctly.") },
-+                hw <- {
-+                        try_pin_init!(TyrHW {
-+                            iomem,
-+                            gpu_info,
-+                            mmu <- Mmu::new(pdev.as_ref(), iomem, gpu_info),
-+                            fw <- Firmware::new(pdev.as_ref(), iomem, &ddev, mmu.get_ref(), gpu_info),
-+                            clks: Clocks {
-+                                core: core_clk,
-+                                stacks: stacks_clk,
-+                                coregroup: coregroup_clk
-+                            },
-+                            _regulators: Regulators {
-+                                _mali: mali_regulator,
-+                                _sram: sram_regulator,
-+                            },
-+                            _: { fw.boot()?; },
-+                        })
-+                },
-+                pm <- {
-+                    let hw_ref = hw.get_ref();
-+
-+                    // SAFETY: `pm` is owned by the driver data and remains accounted for
-+                    unsafe {
-+                        pm::Registration::new(
-+                            pdev,
-+                            &TYR_PM_OPS,
-+                            Some(pm_configs),
-+                            pin_init!(TyrPMRegistrationData{hw: hw_ref}),
-+                            pm::RuntimeStatePayload::Active(
-+                                TyrRuntimePMPayload {
-+                                    clks: &hw_ref.clks,
-+                                    _regulators: &hw_ref._regulators,
-+                            })
-+                        )
-+                    }
-+                },
-+                // Activate the PM rRegistration to be able to obtain a reference to the PMContext
-+                _: { pm.activate()?; },
-+                _reg <- {
-+                    // SAFETY: `_reg` is owned by the driver data and is not forgotten.
-+                    unsafe {
-+                        drm::Registration::new(
-+                            pdev.as_ref(),
-+                            unreg_dev,
-+                            try_pin_init!(TyrDrmRegistrationData {
-+                                pdev,
-+                                pm: pm.get_ref().get_ctx()?,
-+                                hw: hw.get_ref(),
-+                            }),
-+                        )
-+                    }
-+                },
-+
-+                _: { dev_dbg!(pdev, "Tyr initialized correctly."); },
-             }))
-         })
-     }
-@@ -239,3 +296,58 @@ struct Regulators {
-     _mali: Regulator<regulator::Enabled>,
-     _sram: Regulator<regulator::Enabled>,
- }
-+
-+pub(crate) struct TyrRuntimePMPayload<'a> {
-+    clks: &'a Clocks,
-+    _regulators: &'a Regulators,
-+}
-+
-+static TYR_PM_OPS: pm::Ops<TyrPlatformDriver> = pm::Ops::new();
-+
-+#[vtable]
-+impl PMOps for TyrPlatformDriver {
-+    type Adapter = platform::Adapter<TyrPlatformDriver>;
-+    type DeviceType = platform::Device<kernel::device::Bound>;
-+    type RegistrationData<'a> = TyrPMRegistrationData<'a>;
-+    type ActivePayload<'a> = TyrRuntimePMPayload<'a>;
-+    type SuspendedPayload<'a> = TyrRuntimePMPayload<'a>;
-+
-+    fn runtime_suspend<'a, 'cb>(
-+        _dev: &'cb Self::DeviceType,
-+        _reg_data: &'cb Self::RegistrationData<'a>,
-+        payload: Self::ActivePayload<'a>,
-+    ) -> Result<Self::SuspendedPayload<'a>, (Self::ActivePayload<'a>, Error)>
-+    where
-+        'a: 'cb,
-+    {
-+        payload.clks.coregroup.disable_unprepare();
-+        payload.clks.stacks.disable_unprepare();
-+        payload.clks.core.disable_unprepare();
-+        Ok(payload)
-+    }
-+    fn runtime_resume<'a, 'cb>(
-+        _dev: &'cb Self::DeviceType,
-+        _reg_data: &'cb Self::RegistrationData<'a>,
-+        payload: Self::SuspendedPayload<'a>,
-+    ) -> Result<Self::ActivePayload<'a>, (Self::SuspendedPayload<'a>, Error)>
-+    where
-+        'a: 'cb,
-+    {
-+        if let Err(e) = payload.clks.core.prepare_enable() {
-+            return Err((payload, e));
-+        }
-+
-+        if let Err(e) = payload.clks.stacks.prepare_enable() {
-+            payload.clks.core.disable_unprepare();
-+            return Err((payload, e));
-+        }
-+
-+        if let Err(e) = payload.clks.coregroup.prepare_enable() {
-+            payload.clks.stacks.disable_unprepare();
-+            payload.clks.core.disable_unprepare();
-+            return Err((payload, e));
-+        }
-+
-+        Ok(payload)
-+    }
-+}
-diff --git a/drivers/gpu/drm/tyr/file.rs b/drivers/gpu/drm/tyr/file.rs
-index 78c2147328e1..ab3d1bc0aa83 100644
---- a/drivers/gpu/drm/tyr/file.rs
-+++ b/drivers/gpu/drm/tyr/file.rs
-@@ -90,8 +90,8 @@ pub(crate) fn dev_query(
-                     set_uobj(
-                         devquery.pointer,
-                         devquery.size,
--                        reg_data.gpu_info.min_size(),
--                        &reg_data.gpu_info,
-+                        reg_data.with_hw(|hw| hw.gpu_info).min_size(),
-+                        &reg_data.with_hw(|hw| hw.gpu_info),
-                     )?;
-                     Ok(0)
-                 }
--- 
-2.43.0
+Tested-by: Ron Economos <re@w6rz.net>
 
