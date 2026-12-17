@@ -1,89 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533687;
-	b=gVOPDqDh6Z/oyF4UPf/cFEMWMd5zX8dQ4vBhF5kKjlwPzYFc40aaNcwXz3MsfF7YBulW
-	 7/F9fMF9pBbARrXUfoRt9YsfkiwmlxjsdB9kNY67IXii9C7i1zjBvfT3zln6Ms49pPFyd
-	 poHr5RNqM90pyoTMrhp6AqZbOtgvKnQCUZKEFQ8u25mFm5fTx5NiqejUtoFOj5pHluOUV
-	 nOUR/wOootxKhJ1jDQZ6XLo+1SIg1TUwGZgmVQvKfprwC20nFyOHZmaQbjLvCvqQQV1z4
-	 zKE2EzASogIUvsi0NabA+jb8wco/W7b1tK5xtbOvy4RUeHm/FJyNJfzYhonlyoRIXOQ==
+	t=1797533693;
+	b=YYreFNwqRud+GCtM/eSIpBYwv4yFOqzY4eUlz+SyNZGVsRashgpJbSL6opAABngHInZ+
+	 ssIJLoMtuIJuVT60FFSLPlswAqrt9/kEEVwdgDZ3lq+zfyMp6ZlKDus5aZM/tHxG+caIW
+	 c9GnXxbaf2xtpVro5XhRTFkLEYr3nZjvwjz/yia+vfMCAyhLPANnWmjq7EJOxYl5L6PSN
+	 ilZHWhvfs1f/sqmBTtOs7yQ2EYEFqY0KCyT4qhr9lDDI/bAYoU+Ud7z4zJcgBTZtdLpC7
+	 n25c1o+WaSKO6qEH3YUx8ufMoC7+wwSSeAED5fshN6DvB5EeM18Tcq5uzLU4pbpmO/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533693;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=sOwmZtPc0y3NuGai/g4vHoAgsyToxHJz7NrpDCenDqA=;
-	b=lzB1KoGLkp40YzRvi1nn0VEW5UI0BIVspFBLNoPPh8S2uzVjVM2MWB1j30nVZ7HBAazY
-	 pX7golUIoBYDFak9Nz9aS+1wa033NwZ50MEMn0Fx+sNY7Hr/GZVsIvit5ZEGKlJkL1nwl
-	 cM7obTI5ejKmDnyv0IgJBr3MVm1pztoyvRC+KowPi/HZJd405YyfeU99l44V0IohPxTv7
-	 bImeE33Y4S4jBRXJ7EodzGQkE9yfXTlgjj3yVBF1B9ljucxXgQK/FlmnZ1K81JSz22N4f
-	 oDGSZX3A1w7WyCLhMmDAPRiPwPAyzBDPb0OTTx0/Wz2BpmUk+tkeV0YEAB8xorCQ6GQ==
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=8IisWScpWJrZ7ZbEzaoSqqLh83nWcuagMwv3N6n0sZI=;
+	b=w0+WbYfVEjaSw4fHERiVzts+oydLBnLpw1YB5k8WlwsYwKMiTAluRNwtMM2lGlgnWSy2
+	 YBWYglVw71u10I+9Lho5vxZx15/3zAuA8WUc99tds8RSChMqZwKcc3ZFfiD0R4mnwJlzx
+	 Zjl+ohWOnUJFEE5PJ9TqjwRIzwtzs9gKRecg8H07nfRV5Dfvh8cZ5fNPgfUaB5Jf96YMP
+	 50p/XPy2tACjImFjUoGWvwQ88CAjuuQfREAQ9gegGF8Cn9IUqyPT/UBDAeLDbbTunwvef
+	 pUApZmY0RlZ+OJNZf6Fqv3SrFeDSXXu49uRiXkowQ/C7vi663YIqHCzhZhRia1gULiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l688CK1v;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eaJ8KmFe;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03EF606A33D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:54:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B03EF606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3309606A692
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:54:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3309606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l688CK1v
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so550000b3a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:54:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eaJ8KmFe
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so9105845e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:54:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797533686; x=1798138486; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=sOwmZtPc0y3NuGai/g4vHoAgsyToxHJz7NrpDCenDqA=;
-        b=l688CK1vftTEBeo8THQ2rBVTpH6gch5cBzNg2ZPr5Xe+sMlDtMT52BbX72zeu1KhjY
-         ix/RdqK6AkP7SkWkxvpp8VS+5Rw3vrf4C/irvciL5p5uY6Yqi4xtHTADYBr5Hkc0SBvg
-         OV3MthMz4J2PMafp2dtDDu5A8cIgP75RpR0XmcWG+0f+ld/xwDmEYAMfY+TbSdCCAthM
-         eZoHfL59606PCQN/4nr0S6FzKFYEFDNCKt1RtLN/3sZmZL50PgdV3/KwfU2oJdWCEjYX
-         vBhTI+oielAEZ3yLVbtuGPGPbksixyx7+5jvyIvg6TZlR1hKCQbmVyBRn3aJ33GfwgwD
-         ramA==
+        d=baylibre.com; s=google; t=1797533691; x=1798138491; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8IisWScpWJrZ7ZbEzaoSqqLh83nWcuagMwv3N6n0sZI=;
+        b=eaJ8KmFeUD0/Adso9KCyzRo5NNYLJvKTWyG87tK1/BHQ7J86BX9kOXfnrKDDz3qrs2
+         At5rng9XIKfO5BL+ppHlAyJUdvsC3Y0FeE/+VahDv7l39QXquPcoG24Mc+XcWckpjD2/
+         xfk0WdC/MJBGdeocscKc11j1ImdcYh1nOzPZO7GAEnFL/8cNvBe4Vnxk4jPEMwjgtmqF
+         eXq7NMxog4PxV6nfmEvY8/c6MF2KJc6cZaEQ2oaLnpqzGexYT8syGJ0LLszOA7IKL7mT
+         62GpRhDvOtWugBTfSFgnEIrhK4mXCvPII8MbX7ERDvNzhM1x9IkFKN0AZluyIaI17zaf
+         7zuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533686; x=1798138486;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=sOwmZtPc0y3NuGai/g4vHoAgsyToxHJz7NrpDCenDqA=;
-        b=hmdJCkY49U80be90yRo7TIOgqlPoof9YxfbhBgjWy3aSBev02SH1HHEBrnY4F4op9i
-         kDKlu6OIwVAPj6rjfBJAdnZU3sB696P/8Fho7uNWzXV5QZXvqj6et14UW2BFrX6XwYVK
-         yScrPp6mRJgd1UT0y1ukP3jB5ltPTO+5frxQXq2AUTMLbvCikyyli20KRqV3XMsgBC2F
-         AmEICWYaB/1kV8zJqRmXSXfo2Ajv/CxLfZhBLA3gbhHqoFQOBKW6Sv13AzfAlf3lBXRs
-         wOeAGne/HadcxLwphK9DOiVoODIPG6ZjHfvBjEPpi5q+SDVYCQA3bNA+zZJ+hPoBoIsR
-         nu5A==
-X-Forwarded-Encrypted: i=1; AL+hErGvwCcmjFfYKM9KkuPV1HKf9OBVNBnlWBFRprCUTpiTd9Py2bX9pDUat5oMPDeDV+1WqEh96di8NqWP8MQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFc7fw7Bby9HfJcluI+N7aA+ONQMfpOPdwcNrHJYR0a/XKJ4gt
-	eUI3AsqSUh864HmYsRmBcc9yDV/Dzsjoo4+tguQ7Le4SKylRaiGUqeiMCHoTl3b+RC51bA//mUU
-	Xna03
-X-Gm-Gg: AZFdTZewK8q0ubw75YxuIDo0rb3sMhukjQhhDh7GCaAwVxsB1Ka+BHw+9nFLwj+UkD1
-	UxoznLhlJtyw3b1eC8OWcoUwoIWlgTNw8Da4kfnWqqLWimnN60UPP/mpASKSsBo1uwvDUnKeJe8
-	2Dqdy81kfCr+iWVHT5zh2QFvDpO9URRwRpHMqddDO8EOXIvQGBctxO7Ulg313VAcAmkWo/MaBjZ
-	mfwdn6uEz3aK3Kictbrq1o56+skN6dAslN2zi70VFtfyr26OV2VfkWlKzwXdAt3HrHW0Fay0njz
-	3ackoGuvWdLIf7DYc3kzsIKrzUm5nF3YiJi61d/nu61kujDp4GzzG5UYuFjkOg7qZmjDPhNe5Ww
-	LoSqiVlDQjVuBvByYFr1HFqQR5XiQuFzphxrVdrtOLMX9OBRBIMrEMRjgHQb47W+UuJbZeToaex
-	sWvf2wYQDsjKQFDuTr2jt/bzwsAokuIsu3Hx3YkmrdEMTjnmF1yc5NCSJTeNugrFuMhLhbuwnPW
-	LYqc7FnT2XtvUmdmkOIUswcfQXYN7QIQvt/lPRHJzdObg57pBpDUWIc7Dk6BrS6Rv/fLhk9OV+l
-	TzuVi7lwR9K7Z2zO1xad7a5zKFbkO30OU1ts5KL5OQ5Qsh/b
-X-Received: by 2002:a05:6a00:6f53:b0:8f2:283c:92db with SMTP id d2e1a72fcca58-8f2283c9496mr154665b3a.59.1797533685802;
-        Thu, 17 Dec 2026 10:54:45 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8ef887666e9sm9103592b3a.22.2026.12.17.10.54.45
+        d=1e100.net; s=20260707; t=1797533691; x=1798138491;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8IisWScpWJrZ7ZbEzaoSqqLh83nWcuagMwv3N6n0sZI=;
+        b=qcZOBXZKpwzOMJIzZSX90fsrcyGQ+j5KxHXeKxejLbR/k2EL81/0Z1OpwRdbWwGNOq
+         as3txDFmFHmUpFJTVvkG+/rhnyXNlnUAKFVeA7qyjopVQEe87AwsPql61y1Kg71VDwAg
+         K0/3/7CgYDUdsAlLmf/4lS8X1pJJCK+J20tIEwBBF5m91Yhu7k8KbhYmNXQHTA3MJdD2
+         tZIRqT2tT/6ySw89knX1eNQq/2fr7a6HYw5l7QLO++ZwOHfSkluiP3A4Oy3NV/7P50HV
+         iyl6tVwQGJ+efK3NZJpv5UaiiZY7Vd/svsJCSGMmUkwc4RDye3E4Ue8Enbhq1VkWdvCP
+         8Dsw==
+X-Forwarded-Encrypted: i=1; AL+hErG19yaXLpvZo8XiDBqhUjl89WAPk4h4+mV8RZ43+OkbHPh+ZJ5YDSKkB4jfSoXwfWvPdK4/M0e8aQX/Na8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcUvH2ULvUuS/YeraM7hBdUMhBD+YC0vJUF4NDdEi2RacOgdWa
+	oqlqwW8BQvDQXfQ6TYgCKpluOhBylf81Y9tcEwJYrjfYnyXUYNrh1K+x68hKPGkEaQc=
+X-Gm-Gg: AZFdTZf8VLLYj0Ff/g1Ole/va2r9clwTuib/imk/SNYecFupLlNORXHv17DnaA07VU+
+	lVrwI+wXabeuJ2lLTRN9tu5fFH79sQUBZDH/xbBxjXAE0dhvtkJF1WfqFjUzu+/FGTQRdy+uq3q
+	bWxiZZAHQym0kK9CirqE95bNVNbpfiT64580wnJ1lRpTP3fHnTG+XEtVauFCUkDWBSIfMxkwHak
+	dcI82gEv9PgL3HzrVb9uU4TkIguOc9C1uDJyQr570Qa59Di/V610yyBcJZG+7WmKVa4WPfvTIbD
+	QBBmubWP9C6KGPu4Ywh5v3WQwblad0nuUmGN41ejNrp2jkk75P6p/LpNxOtwi+IRDFjb7qSeiP9
+	l/YUUp8IYwi1mCCvOVhgwDaGuYQ+Byz0RYnW6e0Ah3Lc3qQqAUKyMQege6cPHJ+xKsVfm/mg2xx
+	NHf1MzBSH6uPRzMHnJ6TEQPU+49HZSHmzU5CQ+yj48lEuIvjrCR81mPt0ggVNa6XeYG181gMOaF
+	0056iU87djEoGGvoviXHJ7bVgzIbdySrW8c1C3REOvu3Dy55vjMvNhwh9H4PKc/fxlXdUKWLsBt
+	8PkXn0MJCvIqQzOmqBxK9iaFa/U5XGJpEZA7SyVimDoY33cfQHqeTnFoZgfMgl/AEjSQrVI=
+X-Received: by 2002:a05:600c:628c:b0:4bd:88e5:58aa with SMTP id 5b1f17b1804b1-4bd9e0badd5mr58796155e9.15.1797533691362;
+        Thu, 17 Dec 2026 10:54:51 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ebec508575sm6367189f8f.5.2026.12.17.10.54.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:54:45 -0800 (PST)
-From: "Kevin Hilman (TI)" <khilman@baylibre.com>
-Date: Thu, 17 Dec 2026 10:54:17 -0800
-Subject: [PATCH] spi: spi-mem: reject operations once the controller is
- suspended
+        Thu, 17 Dec 2026 10:54:50 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Andrew Lunn <andrew@lunn.ch>, Alastair D'Silva <alastair@d-silva.org>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, Maxime Chevallier
+ <maxime.chevallier@bootlin.com>, Maxime Ripard <mripard@kernel.org>
+Subject: Re: [PATCH 5/5] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro:
+ Enable GMAC0 Ethernet
+In-Reply-To: <9d53ad67-33c5-4626-b98e-98c86393ecba@lunn.ch>
+References: <20261125130613.4191841-1-alastair@d-silva.org>
+ <20261125130613.4191841-6-alastair@d-silva.org>
+ <292b18e4-dbad-42ba-9f1f-cfbe2af52148@lunn.ch>
+ <20261125211335.719843-1-alastair@d-silva.org>
+ <9d53ad67-33c5-4626-b98e-98c86393ecba@lunn.ch>
+Date: Thu, 17 Dec 2026 19:54:50 +0100
+Message-ID: <1jpkuz3fgl.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,103 +108,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-spi-mem-suspended-v1-1-5b765d3b8517@baylibre.com>
-X-B4-Tracking: v=1; b=H4sIANgvJGsC/y2Nyw6CMBBFf4XM2jGWYKn8imFR2kHHpDw6lJgQ/
- t0qLk9y7rkbCEUmgabYINLKwuOQQZ0KcE87PAjZZ4byUmpVqhplYgwUUJJMNHjyWBmj+6t12vg
- b5N0Uqef3r3lvD5bUvcgt39DfiDSnfLYcGnRWCN0YAi9NsdbnCqNT0O77B0q5q+ihAAAA
-X-Change-ID: 20261217-spi-mem-suspended-4886f5ac68d9
-To: Mark Brown <broonie@kernel.org>, Mark Hasemeyer <markhas@chromium.org>, 
- Frieder Schrempf <frieder.schrempf@exceet.de>, 
- Boris Brezillon <bbrezillon@kernel.org>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2657; i=khilman@baylibre.com;
- h=from:subject:message-id; bh=vyZPL3FkUa8wpULhqIa45PjFNiX16FZlPSm5AkI35FA=;
- b=owEBbQKS/ZANAwAIAVk3GJrT+8ZlAcsmYgBrJC/0Bh9xxkvluaqVSYMvQBfEca/zUVQxVoHz8
- WNuzdsXhNCJAjMEAAEIAB0WIQR7h0YOFpJ/qfW/8QxZNxia0/vGZQUCayQv9AAKCRBZNxia0/vG
- ZbjDEACVPf/GMKWZ+1lFsr4sudasL0z6CIsVBSTlwSCy1t9bpc3/0u3Xj3EFd0Hzq8hbavot9i2
- mdfKY/cikj9ZRWDwRw833BPVkQxSRG284S1pkk03ly7+Nh4VSXYmkb/BDpFJTQx9WkGCLgofOPT
- mMEPcPNSNIgLVBA+G/BeATKGgrPFLmGtxC3p/6o61jD1ht+HYMxbsNvPdUTpnrkRMx90jyHAbkK
- q6yNv5AFrbrcd9tDCNYsRRRXwIDnYqXAHhjH9JJPEF+8JkQEzqhNQ1besripKFVRZF87BnaHcvt
- bb5Um14vLDd2Kj5OCawhx3MZGwFi6hqZArFOtd8CPmwOOJjUDROqa49l86crBBUEM4gqx2QEkuA
- 4oeyffU4hoU9nuPeGJUn60yiTEjKKUDxVjeEwHo9kLZ5Gh6Vt9amjyA6unUbmeZV1/5ePOWHqpt
- MOnkg685gUzI/7HIOMxVFN+cj1Qf1jjPOYy3rvhSpTFDJbrOJh2eXkx55VSA72T4E900Lad161I
- ee/cxw+L54fxoj5e9EmnNe9Edx/E6luWxVHaaET8pwXqaQltHBoWtdiFPJjlw5g1A3BFnYlwxAJ
- i8QlyDREDqC/65iHzWGFxeyVC+SwzwzOO4DwkWUzWAtZXSEG6rYA8Mz8r7J+WfS0Rf7VHZ/oEyK
- Jaqg2jHZ+0phF9g==
-X-Developer-Key: i=khilman@baylibre.com; a=openpgp;
- fpr=7B87460E16927FA9F5BFF10C5937189AD3FBC665
+Content-Type: text/plain
 
-spi_controller_suspend() marks the controller suspended under
-bus_lock_mutex, and __spi_sync() then refuses new messages with
--ESHUTDOWN. spi-mem operations take the same lock but don't check the
-flag, so they can still be issued after the controller is suspended,
-racing with the controller driver's system suspend.
+On mer. 25 nov. 2026 at 22:26, Andrew Lunn <andrew@lunn.ch> wrote:
 
-With cadence-qspi, this lets a DMA read be started on a controller
-whose clock is already off. The transfer never completes, and resume
-blocks until the read times out.
+>> For v2, I will switch the board DTS to phy-mode = "rgmii-id".
+>
+> Good.
+>
+>> and drop
+>> tx-internal-delay-ps so the YT8531 PHY provides the standard ~2 ns
+>> delays,
+>
+> Good.
+>> while keeping ERXIE = 0 and setting rx-internal-delay-ps = <2160>
+>> to compensate for the RX clock phase (matching existing dwmac-sun55i
+>> boards).
+>
+> Not good. Please fix the clock inversion. Since this is a new
+> compatible, there is no need to preserve old broken behaviour.
+>
+> The majority of boards should not need rx|tx-internal-delay-ps. The
+> RGMII standard says there needs to be 2ns. phy-mode rgmii-id means the
+> MAC/PHY pair will add 2ns. That is typically all that is needed. 
+>
+> rx|tx-internal-delay-ps are only really needed for badly designed
+> boards where the lines have not been kept equal length.
 
-Check the flag in spi_mem_access_start(), and fail with -ESHUTDOWN like
-__spi_sync() does.
+Hey Andrew,
 
-The flag was added by commit bef4a48f4ef7 ("spi: Fix null dereference
-on suspend"), so stable trees without it need that commit as well.
+First, thanks for pointing this out. It allowed to unearth something odd
+about this SoC, though not really in the direction you would hope.
 
-Fixes: c36ff266dc82 ("spi: Extend the core to ease integration of SPI memory controllers")
-Cc: stable@vger.kernel.org # 6.1.x
-Signed-off-by: Kevin Hilman (TI) <khilman@baylibre.com>
----
-I found this on TI AM62L during s2idle suspend/resume while reading
-from OSPI flash (cadence-qspi, using DMA for reads). A read started
-after spi_controller_suspend() reached the controller after its clock
-was turned off; the DMA never completed, and resume was stalled for
-~65 seconds until the read timed out.
+Here [1], I was telling you that the PHY strap should have put 2ns on
+the Rx path but, still I needed a 1.8ns delay from MAC to make it work.
+This was not aligned with what we were expecting.
 
-I tested this on hardware (AM62L EVM) using TI's ti-linux-6.18.y
-branch, where spi_mem_access_start() and the controller suspend code
-are the same as in mainline. On v7.4-rc1 I've only build-tested it.
+I tried setting ERXIE = 1, changing the clock polority, which is
+basically worth 4ns one way or the other. Why this, on the cubie A7A,
+no rx value between 0 to 2ns work. I pushed to absurd values and it
+started working again from 4.68ns to 5.58 (maximum possible)
 
-I used an AI coding assistant (Claude Code) to help find this bug and
-to write this patch and its description.
----
- drivers/spi/spi-mem.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+I think it shows that the PHY on my device does add the 2ns delay as
+the documentation says. This SoC, somehow, needs a total of ~4ns.
 
-diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
-index b94680b60af9..5431996cac43 100644
---- a/drivers/spi/spi-mem.c
-+++ b/drivers/spi/spi-mem.c
-@@ -320,6 +320,20 @@ static int spi_mem_access_start(struct spi_mem *mem)
- 	mutex_lock(&ctlr->bus_lock_mutex);
- 	mutex_lock(&ctlr->io_mutex);
- 
-+	/*
-+	 * spi_controller_suspend() marks the controller suspended under
-+	 * bus_lock_mutex. Refuse new operations once that has happened, like
-+	 * __spi_sync() does for regular messages, so that they cannot race
-+	 * with the controller driver's system suspend.
-+	 */
-+	if (ctlr->flags & SPI_CONTROLLER_SUSPENDED) {
-+		mutex_unlock(&ctlr->io_mutex);
-+		mutex_unlock(&ctlr->bus_lock_mutex);
-+		if (ctlr->auto_runtime_pm)
-+			pm_runtime_put(ctlr->dev.parent);
-+		return -ESHUTDOWN;
-+	}
-+
- 	return 0;
- }
- 
+I don't think unconditionnaly setting ERXIE = 1 would be wise. When
+a PHY adds the 2ns, like here, it would put us in a tricky position.
 
----
-base-commit: bc71431221f5ba8bb33918399552636e059c2c45
-change-id: 20261217-spi-mem-suspended-4886f5ac68d9
+We could add a 2ns offset in the driver, so the value in DT make sense
+but we would have to make them signed. It seems simpler to just accept
+show what the HW needs (1.8ns on my device, ~4ns on the one used by
+Alastair)
 
-Best regards,
---  
-Kevin Hilman (TI) <khilman@baylibre.com>
+Please, let me know what you prefer, I've change the driver accordingly.
 
+[1] https://lore.kernel.org/all/1jecec3xnd.fsf@starbuckisacylon.baylibre.com/
+
+>
+> 	    Andrew
+
+-- 
+Jerome
