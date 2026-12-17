@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797529400;
-	b=uOt5KPMrkPl5jd79sa39VmfuEG8s2xDO6MYlW35E70f5wlfbZbYt6Viay2a+I4vdSu/f
-	 TpGjuFk6psKPZxu0e6AorPcLmqt1uvSp9qDYaiAzshv61fLyT1h7ZvNOCkayojpYXkXDq
-	 buH5Mj/a1bbKA82T6XgzM1CYsTq4chomLPT/LJUfwrRL5N+8PqESudE1e+ZFjcjWEBmqu
-	 pfRdLqlkx+J6OxKHcHy7FYG/HBSoMa6DVI8J19VGTlJwV3m3hfp59b/L4C/VJ1wlcPDj8
-	 eGqN3d/tceP7i2cEKlYF6UYVRS38eDszFjG0ku1dfjSycMWsOwWWx/Ih2BWDQQl/34Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529400;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797529420;
+	b=d6XB4Cb1E1tMLaUc7ZYaLcHngMj8Ucy2sKsJ3XnGGtIoledQayqJ9wpLowR9UL89ApIu
+	 z/FKKwIGSZMp9ER0G5Sywq0Hc54FUdABSMlgRtP1MK+ncxS+PiDSvPUjaG475dOBN23NZ
+	 +UWRjwCq/nJlp0zphPAF/lnnaOQXtbvRphD9FAe7E3eTJ1OYf7u2EESrVW9m/Vgbz2kVd
+	 BvCiLK6kjrnjDRviEVIIWEw2NbHkXstZ9pZwUNH/sMKsajb/Qv26YkqV7oHBcnJbmmDgm
+	 LBSQRDpY93nQFd74ExVh51zA47/tq/BzOaj/92vpAXhkyrkq00SoLdPBMbxRmEr+0OQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529420;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
-	b=XRyoKtxu2uQR7C8PYwvdv5bSVDDS5rqwu59Bw9uMN4N2ab/+JL6GS318F8MdbuaMaPS2
-	 EpYHRAiRIkeYPZD29quWEm6HeshJI3qmJdX+eGSnkHSiLRloS+xFZ4ShYh4LyzIuj5ORt
-	 8WHTMMaq5f/CI+5mBcX3nYh0xD8ulzv4T0WF/t51luQKJNq2Pnfvhjukq/SuRBUDFbRzL
-	 q7aWAS3znyCNyIpa8YEEvwXeCzyhx9i0aJt+YTSotL08J+3FDind3/Kjj9iYh5CDw6zVs
-	 C6NRaZMwlxIklinGx9wr05Ghd5Q2d9Ywqz+gyijLZnL6Kt2OHnzGh9JVoIkXfz5odlQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ZkvI7um+/V3Xu768i679/VXfjNv5gRpt60Wl2Xo4peA=;
+	b=v70ThLAlPEAgR5jO+mqe1bPlrfv12CklwkAUcEFP8ahzyNkjPixB5ZmWuIi0KgTcDl1q
+	 Q9KrvE1d9S2eKXevVJFIK/g3j26njp1ND6sc1wxXIv/zCRpkdmc14pgI8boGkOWfAo8we
+	 cMuuJYt0SrybbA5DWF8QeofhtIbychm28xsKzdoa0xl4b+7M807en1x41tvK9Subvlj5k
+	 ENxoOySel0mOhcjr7WRvzRBiaZxs9jcnnp36Xv4FZQyHKHkWr2hi+x/6woMNAOPCwcxSx
+	 4AI9bFX26D+RXi8VFVeHg/Na31P9azKbzlCTdTWtxq543uMccmV57d5nj5uTxQXA2LQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="AoNWq/Ff";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IE1r6N52;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BEF606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:43:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02BEF606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4594F606A33A
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:43:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4594F606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AoNWq/Ff
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so8106205e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:43:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797529398; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UK95uAj54wLrp4j0t0tMB0G11u4E3sIx9f2adPRh7N6mrH/jqo/66/aOOJh6Zbi0P1
-         wtYW0LHRlr9r82dd+Tni0g7i6ooQps7iKNMMNaYoSgqVPDol+FQdtyOeXCQ8kvMRjl1m
-         vP5/d0zVbroHdkHNHbInWQyJScI6FjLTp+q6+L0Aa+phooYLDWOK0lfmfl+tBpob7Mi6
-         mklr18pB5nw7FL+02PUMi7McHbpTP9ivjuQPiPOWZEfFyMdsniYutkyXhGyCRX4SkQ61
-         m+ceJs5DdmH0Gp3V7sJ6glbTpAVJcSa92W87yDTxUtSchzo10OiLQ7ihC7EbO5s1c8tc
-         h8Bw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
-        fh=m20sGr9O9e1TnMtttMcWxoJggTM0vqLRlb0DYPjStWA=;
-        b=jz4LwvjOG+L2aEzUzoBiTmylJ35Z3K+DN8wbG8i7Ytkj0sN/TPHAR5x3o1Y/sRvt7h
-         zZ4sJQKGpwOEXE84VbpEq5iI1L5U1HjMLpEA4AH5mDsYgpoTZCmpnSyS5zOWBt+8z9qJ
-         8d64PdGmatNwxdx8a0scMvVDcb+J4SyWxGMe7Jm2LL39dDwrSKeOOb7eOOwMKbX+cm3I
-         FBrXTCanYOFZocARB43o2dySkl70p/XwNJF4tZc9yWwRSYiQAuqc0D8v2VjY0ckYBtvo
-         vVQVZSwGd2+ek8N7ZvCYZmTM4VRU6yppxU19BXsRYPI9ccJhPRGQ3ZIgIQk+wXpioCp+
-         kfeQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IE1r6N52
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce1655b89d2so719506a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:43:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797529398; x=1798134198; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
-        b=AoNWq/FfvsyH8Z1E8dvEShddohiDY9PFoFGBHsFFLo4GH3lKcfi3o3UAzvsAhT22+0
-         BBMqtNZE88nLI9MxSerqlW0t8dRPiiGRCANRDVx/J7rDsJs+4dDg91hzNY0VE8v9bJPg
-         c/HVl4mQh//0TImN0u7URYU9magE0//Tw9pk9MJ+qcB5mzQStTMtaZn0elahBEMB1dWn
-         Mq8wSzBQESA/0KsxiNh4GAnVi01W78AEayhsbAJ6q9reRoqlHOPAiZKvdvsCU8UokImx
-         GLAvVmdQOw03JQWDCLzliKrqrVMHUz7dlp2K29+tFtvdIZgFCRuISThpG4+JG++nliNB
-         v2YQ==
+        d=google.com; s=20260707; t=1797529420; x=1798134220; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZkvI7um+/V3Xu768i679/VXfjNv5gRpt60Wl2Xo4peA=;
+        b=IE1r6N52N8bsDJR+DYDSsMY2QmgVYfTE6oJyEJdiluAzXMhoGALxDQ1qykDcFZHRVx
+         VT/JH2YqH72H7guq5jHhomK1xR5zycJDXjGR05wphxJxVbL51pI+wVo7yVO9YViuy4PW
+         wInoezfk0taQ6oYdgru4QbxiIxlObtXwBb/JpDINSHCtWpdEBvUV5EX1oHcb7qf4X4ie
+         I8ninBLUAUlVs04+H1zDI1Z4OLZAX85U5C8wFvK+gwefzA7+LPNEvJTBRxoBWmWp897j
+         p8K41IZuqamYEjuVawyMMwLX4fk61rrDZ+QaATa5XyAFzQntp51P64Io1e7ip9vQDBjh
+         mkwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529398; x=1798134198;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797529420; x=1798134220;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
-        b=VqsQaG5ZHe62TyeF87Mnuuhw+VTeUzWexI7IY0cldY8obNePEi9BQZnAqy/W4UaZMN
-         44GxGSDx+koKyEDpBajeM93RrZHxbOLvo102jQpRUyOJUooEiOA7yWIby3wWe4/4qOoX
-         BmyK+9/AHNkyoo6mPGSWyvbhnj23EfXrgd3vXzArtCpZrq+JhF5LPD64+shnT4aXGtTb
-         pUifde1H0/pMK8YEzV4f2zy8ldkA2f303sPNojHs1gQLh+vsHj9uP3tW5U3LrzKaSpeB
-         wwEpxmX392fZpwECudN1uaPMw6N1oiVvExDg7GYvvxf/7okrPCq0UAcfY/U52WVKOJt0
-         qzsA==
-X-Forwarded-Encrypted: i=1; AL+hErF4Ecfb4q+FXXR7C+c3Cl8d6y2OjvHUzkxJpR+61FluCEYx8S9leJunNowngeOgozZtl88JFmku1djkwhI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGr490ppTNSUDkMvXTy8JohN1wZdTWbdtn0Lvhm9D3koWlnmUsG
-	baaAGPkg3W4dxf09X6sF8bMIBNs8Sb8styJExEPohjmKLwahmHStFdZ8KgRVx3NdJ1c6za5zW+1
-	gUJMZE2Ms2trcGhNNY5gfBQf624lItLcXUDh1ylWZ
-X-Gm-Gg: AZFdTZeJquRIezHIfVmj0WOg4lGMii3HRyJJ58SOvU9sMhct85isLz/6dGlKyN3Jrjy
-	R1Isze4bpxb0M9HbC9/+ZHR7hFvxmFGbTZfd9dzaVzIbVqp2OdxVVJtTaG8tMeupCVPJgpEAFbD
-	t+zb35q8bYKbqdTjmwwKESPuxFkRcKOk8gfb5ddKWTtM0Vt++UXJZIo/cKKHmq9rEbUXMUsQl8A
-	HYMdpA0IV1Rn5n/vYi3SVQKQa4GPkiY5um5S+INhG9KSKSq5tuOfJ1aA7hglOBuC3xJBu+uxnWS
-	i9Id4d1DGosaxUlGq4NUhOP/Qzw/I3G+EP8FyeDhF6b94PBcPuA11a3oKJ4t9UR6EuDI1qjtijk
-	gNb38bNyTdEZsh+pyvLZOaHd8lS61WPE/79viiOmugCQiSzPVdZnPnkxohBnn9gbFLDnPdXUmP1
-	4sY43r4AGUPhBRnrgPTsT8rRFtgUUDYZ5bV5cLUWfVEYY7jbU7bnK/j40c8QNVC72fcxG3hD/CV
-	DyHT1gMNyPKIJJSkh8HtD9IE3e81vNOq4VOeoxV7gNTxwKxUQZnNEExKg==
-X-Received: by 2002:a05:600c:6285:b0:4a1:992f:d0e7 with SMTP id
- 5b1f17b1804b1-4bd9e0bf789mr43380685e9.16.1797529397769; Thu, 17 Dec 2026
- 09:43:17 -0800 (PST)
+        bh=ZkvI7um+/V3Xu768i679/VXfjNv5gRpt60Wl2Xo4peA=;
+        b=zAC7m9ypwiAaZJyIUXq6JhnQdZNYvfEZ62HGEie0a+hjFDsej2c65TTesLwuKfRPaA
+         0UxSMAOUXdS+BLO9XKX6oZDrsGytQ8c/OP0ouiDSTQsUW94km4sYOVdDpvfxs2e94uKZ
+         RAuXkNPCVNM92iDq70TNXTaLkqEJtAxxi4I2BuaBR4fazdBQfgk2/5cLIDZmf/wbACd9
+         /N6jGZGL+62fudqk5Ig/gR39q+887CsL052kFm76zKi6f4sW1YzfUYVJD0qcaGrLDr/F
+         +9T4yBawRBwBxrXRBllxZY0ttYqLwawRg+jdKOnXugFGhvSuGakd/L1N0iVYN/HGoc/k
+         c0AQ==
+X-Forwarded-Encrypted: i=1; AL+hErGMBAnK2fZ+2Z8JT53a5QinuLzncPsqCbh1J5HOaLzDKnuzHXe1YnWpnGl0rqfJEIRXJobbXSsXeEc5Phg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGH1o9Y+ToAQZtj30dTEt68lCuLiO1ZS2QntYH5VmUag8bIHm/4
+	UfJSOLuFgzswhORl6dR+ucEUsA42lMGGI/bLrqCv+CB3+iZOl+La8lLFAzuMjNpKFKtQBG8RlaX
+	PHySN2VqEKNDG9/fA3093AF4wHhqATLd+Ag==
+X-Received: from pgij29.prod.google.com ([2002:a05:6a02:841d:b0:ce1:4340:4549])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a21:32a0:b0:426:a12c:c3b9 with SMTP id adf61e73a8af0-429e5bef571mr2691549637.9.1797529419318;
+ Thu, 17 Dec 2026 09:43:39 -0800 (PST)
+Date: Thu, 17 Dec 2026 17:43:38 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,146 +75,272 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261217071707.2135364-1-kees@kernel.org>
-In-Reply-To: <20261217071707.2135364-1-kees@kernel.org>
-From: Nick Desaulniers <ndesaulniers@google.com>
-Date: Thu, 17 Dec 2026 09:43:06 -0800
-X-Gm-Features: Aa3M54rDIQkIFbvDOzkYXXVwD926e9QPyWiqAX_PUS-1hHO4XwSZAy-a8z0YXeE
-Message-ID: <CAKwvOd=_KJDXpyMhO2HAXh0zjSbXcZYVOvr38m9p1BMzsCPmAA@mail.gmail.com>
-Subject: Re: [PATCH] Documentation: embargoed-hardware-issues.rst: Remove myself
-To: Kees Cook <kees@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, Daniel Pereira <danielmaraboo@gmail.com>, 
-	Carlos Bilbao <carlos.bilbao@kernel.org>, Alex Shi <alexs@kernel.org>, 
-	Yanteng Si <si.yanteng@linux.dev>, Chen-Yu Yeh <chenyou910331@gmail.com>, 
-	Weijie Yuan <wy@wyuan.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-hardening@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Dongliang Mu <dzm91@hust.edu.cn>, workflows@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217174338.1012986-1-rathodpriyank@google.com>
+Subject: [PATCH] PCI: Disconnect SR-IOV VFs on virtual buses
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Lukas Wunner <lukas@wunner.de>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Mika Westerberg <mika.westerberg@linux.intel.com>, Keith Busch <kbusch@kernel.org>, 
+	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, 
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, linux-pci@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 11:24=E2=80=AFPM Kees Cook <kees@kernel.org> wrote:
->
-> Remove myself as Google's ambassador for embargoed hardware issues, also
-> from the translations. Leave Google's entry empty until somebody else is
-> named, as was just done for Oracle.
->
-> Signed-off-by: Kees Cook <kees@kernel.org>
+Callers that mark a disconnected subtree via pci_dev_set_disconnected()
+(pciehp_resume_noirq(), pciehp_unconfigure_device(),
+trim_stale_devices(), and pci_pm_bridge_power_up_actions()) walk the
+hierarchy with pci_walk_bus(), which only descends through
+dev->subordinate.  SR-IOV VFs whose bus number differs from their PF's
+reside on bridgeless virtual buses created by virtfn_add_bus(); these
+have a NULL bus->self and are only linked on the parent bus's ->children
+list.
 
-Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+As a result, surprise hot-unplug, device replacement across system
+sleep, ACPI stale-device trimming, and failed downstream link resume
+leave virtual-bus VFs in pci_channel_io_normal with active DOE tasks.
+Driver unbind, removal, and concurrent callers then continue issuing
+config accesses and waiting on DOE mailboxes for VFs that are already
+gone.
 
-> ---
->  Documentation/process/embargoed-hardware-issues.rst             | 2 +-
->  .../translations/pt_BR/process/embargoed-hardware-issues.rst    | 2 +-
->  .../translations/sp_SP/process/embargoed-hardware-issues.rst    | 2 +-
->  .../translations/zh_CN/process/embargoed-hardware-issues.rst    | 2 +-
->  .../translations/zh_TW/process/embargoed-hardware-issues.rst    | 2 +-
->  5 files changed, 5 insertions(+), 5 deletions(-)
->
-> diff --git a/Documentation/process/embargoed-hardware-issues.rst b/Docume=
-ntation/process/embargoed-hardware-issues.rst
-> index c588a71402930..284b21005be38 100644
-> --- a/Documentation/process/embargoed-hardware-issues.rst
-> +++ b/Documentation/process/embargoed-hardware-issues.rst
-> @@ -306,7 +306,7 @@ an involved disclosed party. The current ambassadors =
-list:
->    Red Hat      Josh Poimboeuf <jpoimboe@redhat.com>
->    SUSE         Jiri Kosina <jkosina@suse.cz>
->
-> -  Google       Kees Cook <keescook@google.com>
-> +  Google
->
->    LLVM         Nick Desaulniers <ndesaulniers@google.com>
->    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> diff --git a/Documentation/translations/pt_BR/process/embargoed-hardware-=
-issues.rst b/Documentation/translations/pt_BR/process/embargoed-hardware-is=
-sues.rst
-> index 4fdae43d99215..7b8fbf948131f 100644
-> --- a/Documentation/translations/pt_BR/process/embargoed-hardware-issues.=
-rst
-> +++ b/Documentation/translations/pt_BR/process/embargoed-hardware-issues.=
-rst
-> @@ -310,7 +310,7 @@ A lista atual de embaixadores:
->    Red Hat       Josh Poimboeuf <jpoimboe@redhat.com>
->    SUSE          Jiri Kosina <jkosina@suse.cz>
->
-> -  Google        Kees Cook <keescook@google.com>
-> +  Google
->
->    LLVM          Nick Desaulniers <ndesaulniers@google.com>
->    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> diff --git a/Documentation/translations/sp_SP/process/embargoed-hardware-=
-issues.rst b/Documentation/translations/sp_SP/process/embargoed-hardware-is=
-sues.rst
-> index 15084a29e51e9..fc9e590a74243 100644
-> --- a/Documentation/translations/sp_SP/process/embargoed-hardware-issues.=
-rst
-> +++ b/Documentation/translations/sp_SP/process/embargoed-hardware-issues.=
-rst
-> @@ -285,7 +285,7 @@ revelada involucrada. La lista de embajadores actuale=
-s:
->    Red Hat      Josh Poimboeuf <jpoimboe@redhat.com>
->    SUSE         Jiri Kosina <jkosina@suse.cz>
->
-> -  Google       Kees Cook <keescook@google.com>
-> +  Google
->
->    LLVM         Nick Desaulniers <ndesaulniers@google.com>
->    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> diff --git a/Documentation/translations/zh_CN/process/embargoed-hardware-=
-issues.rst b/Documentation/translations/zh_CN/process/embargoed-hardware-is=
-sues.rst
-> index c87d2ecda7d82..8fa47572e7b70 100644
-> --- a/Documentation/translations/zh_CN/process/embargoed-hardware-issues.=
-rst
-> +++ b/Documentation/translations/zh_CN/process/embargoed-hardware-issues.=
-rst
-> @@ -190,7 +190,7 @@ CVE=E5=88=86=E9=85=8D
->    SUSE         Jiri Kosina <jkosina@suse.cz>
->
->    Amazon
-> -  Google       Kees Cook <keescook@google.com>
-> +  Google
->    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
->  =E5=A6=82=E6=9E=9C=E8=A6=81=E5=B0=86=E6=82=A8=E7=9A=84=E7=BB=84=E7=BB=87=
-=E6=B7=BB=E5=8A=A0=E5=88=B0=E4=B8=93=E4=BD=BF=E5=90=8D=E5=8D=95=E4=B8=AD=EF=
-=BC=8C=E8=AF=B7=E4=B8=8E=E7=A1=AC=E4=BB=B6=E5=AE=89=E5=85=A8=E5=B0=8F=E7=BB=
-=84=E8=81=94=E7=B3=BB=E3=80=82=E8=A2=AB=E6=8F=90=E5=90=8D=E7=9A=84=E4=B8=93=
-=E4=BD=BF=E5=BF=85=E9=A1=BB=E5=AE=8C=E5=85=A8
-> diff --git a/Documentation/translations/zh_TW/process/embargoed-hardware-=
-issues.rst b/Documentation/translations/zh_TW/process/embargoed-hardware-is=
-sues.rst
-> index e8248217e5b04..306e3f354f231 100644
-> --- a/Documentation/translations/zh_TW/process/embargoed-hardware-issues.=
-rst
-> +++ b/Documentation/translations/zh_TW/process/embargoed-hardware-issues.=
-rst
-> @@ -223,7 +223,7 @@ CVE=E5=88=86=E9=85=8D
->    Red Hat      Josh Poimboeuf <jpoimboe@redhat.com>
->    SUSE         Jiri Kosina <jkosina@suse.cz>
->
-> -  Google       Kees Cook <keescook@google.com>
-> +  Google
->
->    LLVM         Nick Desaulniers <ndesaulniers@google.com>
->    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
+- Add pci_walk_bus_vfs(), which behaves like pci_walk_bus() but also
+  walks bridgeless virtual child buses after all devices on their parent
+  bus, visiting each PF before its VFs while reaching real bridges only
+  through dev->subordinate so no device is visited twice.
+- Add pci_walk_pf_vfs(), which walks only the VFs belonging to a given
+  PF on its bus and direct bridgeless virtual child buses without
+  descending into unrelated sibling subordinate bridges.
+- Use pci_walk_bus_vfs() (and pci_walk_pf_vfs() for non-bridge PFs in
+  trim_stale_devices()) in all pci_dev_set_disconnected() walkers so
+  virtual-bus VFs are marked disconnected alongside their PF.
 
+Fixes: 89ee9f768003 ("PCI: Add device disconnected state")
+Fixes: 8f004f4a34fd ("ACPI / hotplug / PCI: Mark stale PCI devices disconnected")
+Fixes: c82458101d54 ("PCI/PM: Mark devices disconnected if upstream PCIe link is down on resume")
+Fixes: 9d573d19547b ("PCI: pciehp: Detect device replacement during system sleep")
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
+Notes:
+I originally hit this issue on real hardware with a high-VF-count SR-IOV
+endpoint whose VFs spanned bridgeless virtual buses (bus->self == NULL),
+and I verified this exact commit on QEMU q35 with CONFIG_PROVE_LOCKING=y,
+CONFIG_DEBUG_LIST=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, and CONFIG_PCI_DOE=y
+using an emulated igb PF with 2 igbvf VFs placed on a virtual bus behind
+both a direct Root Port and a nested PCIe switch:
+- Without this patch, surprise hot-unplug skipped the virtual bus (1/3
+  direct, 3/5 switch marked disconnected) and igbvf_remove() still issued
+  6 config reads and 6 config writes to the removed VFs.
+- With this patch, every bridge, PF, and virtual-bus VF was marked
+  disconnected once in PF-before-VF order (3/3 direct, 5/5 switch), with
+  0 post-unplug config reads or writes to the VFs and no new warnings.
 
+ drivers/pci/bus.c                  | 106 +++++++++++++++++++++++++++++
+ drivers/pci/hotplug/acpiphp_glue.c |   6 +-
+ drivers/pci/hotplug/pciehp_core.c  |   4 +-
+ drivers/pci/hotplug/pciehp_pci.c   |   2 +-
+ drivers/pci/pci-driver.c           |   4 +-
+ drivers/pci/pci.h                  |   4 ++
+ 6 files changed, 119 insertions(+), 7 deletions(-)
 
---=20
-Thanks,
-~Nick Desaulniers
+diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
+index 679afbc6d310..ad72aecd4d37 100644
+--- a/drivers/pci/bus.c
++++ b/drivers/pci/bus.c
+@@ -425,6 +425,74 @@ static int __pci_walk_bus(struct pci_bus *top, int (*cb)(struct pci_dev *, void
+ 	return ret;
+ }
+ 
++/*
++ * Like __pci_walk_bus(), but also descend into the bridgeless virtual buses
++ * that virtfn_add_bus() creates for SR-IOV VFs whose bus number differs from
++ * their PF's.  These are linked only on the parent's ->children list and have
++ * a NULL ->self, so they are not reachable through dev->subordinate.  They are
++ * visited after all devices on @top, i.e. after the PFs they belong to.
++ */
++static int __pci_walk_bus_vfs(struct pci_bus *top,
++			      int (*cb)(struct pci_dev *, void *),
++			      void *userdata)
++{
++	struct pci_bus *child;
++	struct pci_dev *dev;
++	int ret;
++
++	list_for_each_entry(dev, &top->devices, bus_list) {
++		ret = cb(dev, userdata);
++		if (ret)
++			return ret;
++		if (dev->subordinate) {
++			ret = __pci_walk_bus_vfs(dev->subordinate, cb, userdata);
++			if (ret)
++				return ret;
++		}
++	}
++
++	list_for_each_entry(child, &top->children, node) {
++		if (child->self)
++			continue;
++		ret = __pci_walk_bus_vfs(child, cb, userdata);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++static int __pci_walk_pf_vfs(struct pci_dev *pf,
++			     int (*cb)(struct pci_dev *, void *),
++			     void *userdata)
++{
++	struct pci_bus *bus = pf->bus, *child;
++	struct pci_dev *dev;
++	int ret;
++
++	list_for_each_entry(dev, &bus->devices, bus_list) {
++		if (!dev->is_virtfn || pci_physfn(dev) != pf)
++			continue;
++		ret = cb(dev, userdata);
++		if (ret)
++			return ret;
++	}
++
++	list_for_each_entry(child, &bus->children, node) {
++		if (child->self)
++			continue;
++		list_for_each_entry(dev, &child->devices, bus_list) {
++			if (!dev->is_virtfn || pci_physfn(dev) != pf)
++				continue;
++			ret = cb(dev, userdata);
++			if (ret)
++				return ret;
++		}
++	}
++
++	return 0;
++}
++
+ static int __pci_walk_bus_reverse(struct pci_bus *top,
+ 				  int (*cb)(struct pci_dev *, void *),
+ 				  void *userdata)
+@@ -484,6 +552,44 @@ void pci_walk_bus_reverse(struct pci_bus *top,
+ }
+ EXPORT_SYMBOL_GPL(pci_walk_bus_reverse);
+ 
++/**
++ * pci_walk_bus_vfs - walk devices on/under bus, including VFs on virtual buses
++ * @top: bus whose devices should be walked
++ * @cb: callback to be called for each device found
++ * @userdata: arbitrary pointer to be passed to callback
++ *
++ * Same semantics as pci_walk_bus(), but also walk SR-IOV VFs which reside on
++ * virtual buses below @top.  VFs on a virtual bus are visited after all
++ * devices on the bus of their PF.
++ */
++void pci_walk_bus_vfs(struct pci_bus *top, int (*cb)(struct pci_dev *, void *),
++		      void *userdata)
++{
++	down_read(&pci_bus_sem);
++	__pci_walk_bus_vfs(top, cb, userdata);
++	up_read(&pci_bus_sem);
++}
++
++/**
++ * pci_walk_pf_vfs - walk VFs belonging to a PF on its bus and virtual buses
++ * @pf: Physical Function whose VFs should be walked
++ * @cb: callback to be called for each VF found
++ * @userdata: arbitrary pointer to be passed to callback
++ *
++ * Walk all SR-IOV VFs belonging to @pf, scanning only @pf->bus and its direct
++ * bridgeless virtual child buses without descending into sibling bridges.
++ */
++void pci_walk_pf_vfs(struct pci_dev *pf, int (*cb)(struct pci_dev *, void *),
++		     void *userdata)
++{
++	if (!pf->is_physfn)
++		return;
++
++	down_read(&pci_bus_sem);
++	__pci_walk_pf_vfs(pf, cb, userdata);
++	up_read(&pci_bus_sem);
++}
++
+ void pci_walk_bus_locked(struct pci_bus *top, int (*cb)(struct pci_dev *, void *), void *userdata)
+ {
+ 	lockdep_assert_held(&pci_bus_sem);
+diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
+index fc95d5814ecb..614df8980307 100644
+--- a/drivers/pci/hotplug/acpiphp_glue.c
++++ b/drivers/pci/hotplug/acpiphp_glue.c
+@@ -665,8 +665,10 @@ static void trim_stale_devices(struct pci_dev *dev)
+ 	if (!alive) {
+ 		pci_dev_set_disconnected(dev, NULL);
+ 		if (pci_has_subordinate(dev))
+-			pci_walk_bus(dev->subordinate, pci_dev_set_disconnected,
+-				     NULL);
++			pci_walk_bus_vfs(dev->subordinate,
++					 pci_dev_set_disconnected, NULL);
++		else if (dev->is_physfn)
++			pci_walk_pf_vfs(dev, pci_dev_set_disconnected, NULL);
+ 
+ 		pci_stop_and_remove_bus_device(dev);
+ 		if (adev)
+diff --git a/drivers/pci/hotplug/pciehp_core.c b/drivers/pci/hotplug/pciehp_core.c
+index a25fbd995424..60972a5f8395 100644
+--- a/drivers/pci/hotplug/pciehp_core.c
++++ b/drivers/pci/hotplug/pciehp_core.c
+@@ -305,8 +305,8 @@ static int pciehp_resume_noirq(struct pcie_device *dev)
+ 		 */
+ 		if (pciehp_device_replaced(ctrl)) {
+ 			ctrl_dbg(ctrl, "device replaced during system sleep\n");
+-			pci_walk_bus(ctrl->pcie->port->subordinate,
+-				     pci_dev_set_disconnected, NULL);
++			pci_walk_bus_vfs(ctrl->pcie->port->subordinate,
++					 pci_dev_set_disconnected, NULL);
+ 			pciehp_request(ctrl, PCI_EXP_SLTSTA_PDC);
+ 		}
+ 	}
+diff --git a/drivers/pci/hotplug/pciehp_pci.c b/drivers/pci/hotplug/pciehp_pci.c
+index 65e50bee1a8c..3bf6908abf7d 100644
+--- a/drivers/pci/hotplug/pciehp_pci.c
++++ b/drivers/pci/hotplug/pciehp_pci.c
+@@ -102,7 +102,7 @@ void pciehp_unconfigure_device(struct controller *ctrl, bool presence)
+ 		 __func__, pci_domain_nr(parent), parent->number);
+ 
+ 	if (!presence)
+-		pci_walk_bus(parent, pci_dev_set_disconnected, NULL);
++		pci_walk_bus_vfs(parent, pci_dev_set_disconnected, NULL);
+ 
+ 	pci_lock_rescan_remove();
+ 
+diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+index 7efe808cdf0c..cd920034982b 100644
+--- a/drivers/pci/pci-driver.c
++++ b/drivers/pci/pci-driver.c
+@@ -627,8 +627,8 @@ static void pci_pm_bridge_power_up_actions(struct pci_dev *pci_dev)
+ 		 * devices below as disconnected to make sure we don't
+ 		 * attempt to resume them.
+ 		 */
+-		pci_walk_bus(pci_dev->subordinate, pci_dev_set_disconnected,
+-			     NULL);
++		pci_walk_bus_vfs(pci_dev->subordinate,
++				 pci_dev_set_disconnected, NULL);
+ 		return;
+ 	}
+ 
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 063fd30c93f4..c7090e358afe 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -569,6 +569,10 @@ bool pci_bus_clip_resource(struct pci_dev *dev, int idx);
+ void pci_walk_bus_locked(struct pci_bus *top,
+ 			 int (*cb)(struct pci_dev *, void *),
+ 			 void *userdata);
++void pci_walk_bus_vfs(struct pci_bus *top, int (*cb)(struct pci_dev *, void *),
++		      void *userdata);
++void pci_walk_pf_vfs(struct pci_dev *pf, int (*cb)(struct pci_dev *, void *),
++		     void *userdata);
+ 
+ const char *pci_resource_name(struct pci_dev *dev, unsigned int i);
+ bool pci_resource_is_optional(const struct pci_dev *dev, int resno);
+
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
