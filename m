@@ -1,49 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520898;
-	b=Qu8ItATnK52I18sLyj4Xu3mXVZzaeSSJs0t+iTVci5TSNwLi6U5ukN1oApjREdSjmCx/
-	 0A45o4RfijKVC/g5Zc9VOsU9k2X9FP3xyXwgkIfQQMPiM4VOg+vaDJ85Q/vRO99pzO0t6
-	 eSf80Dr0uHk9XCh0F6cpBWbbVZvg/1fW4FjheSHM/KL1BYu/Cfk7YJxJbNyYSrzSdZM7I
-	 UkEzb4MzWjoS1ZZZyJ09yGFrvZGBCq82I3qIYQeXeCKQehI+hHnK8bHbPSxX2i79O5Vyq
-	 i6c7OtxnIpzvIGd7NCoMoAQbT8vnGuBUAHm98Mp65JOsg1hvQsM3s5zUMsnautENrbA==
+	t=1797520911;
+	b=a9hkeRE1fe7zNkfYl+eOHp8Lrv4IkaxlTpQEmzey32RjnFlTV3ZkzgMB1Dukp3DPU9Up
+	 Fw5Alg9/cJKZoptjlLY3p4sQ+JXsL5kdKAwPN5mnoq5+Ee+bRO7kWwWabxPLSQX+Unlln
+	 t59ruKuVSBHqkEEf1qfA9pSBKv4LblaNOir8GLLK4tf373Qa/lrX7bW9x6Gw6pBIiHaGk
+	 rVpUpjXua0qsm2pWIOUs9wcp7+eSDy7z4UpG+lTfWrUKwHpgb+e1bQqYVhf4yImWwz4sp
+	 bPBAsSVqIXG4BN2IK01Kgie/OPVCbInexqWo72iBRu+3TSrSxCVVL1oGKEnCLJIqj6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520898;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=o2XPHQ6mjdxCB+Oi6U5WetV+Lzk+mRpx8X70AdPNq8A=;
-	b=yjWQ8Avvvej73O5mFGb85NjgFe1H0Dd2HrmQiSYORSR1ffb8hJM5O61uhZmMmK6kzt1y
-	 gWTrixEj0j34kFX5qwTkJJcZnZvWhzxoLoByeZe7lCWEyKUmiY5qkzw/UlsG4wMW3jH0p
-	 vF1GAhyUFOxyFMwjMw1Wt42KYQVBdjpziuI6mULhBm5LtsictK5hr4I3eFT8jfGB/P1jq
-	 6wVLZcIMN/lKI3HXAI/R6+ConZZQxjEYXU3Z+Jv70RT4BxOiuAl6LDorR7Wgd64QIPm7l
-	 SCb+1F7Y/qtDIi9/Y2pJG9EU3Q7iHNDo5u2zVc8fz3qrtU9p2ES7ZV2isadZyl2J4cA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520911;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=KtL5UVGrU4j0L+Zgydb+9WDgNNmaqlr1WgZO7iYhdBI=;
+	b=rAMjED5krV1168Ldylp2TJJ2rao4ADbp8A/OxgJK3fFRKrIZspLawiSr72ppopPqB7cG
+	 5Xn8ikVR9zeA5M9dPG+HwquOeazdW6JVR90Hlya09mozBfh3IPr7my27Q7FWIvOhHk5CH
+	 uERMF9SerN+eaHDLbfku2bLx9PK4wEbpyDYIJtawQZgWj7C4WBAwPAvuhroohktjOz1Wu
+	 x4nyukAInED8Zmda3rcYHsJsplbEznfgEJMl3F4YhL1/OGagmCIqv3JKRFai9fqZqI167
+	 8uTs2d1YpGqCHHTbPihc+KTJ90kzqqSHITBoud0yMfKg0UZ6857s/i0jkef7dShLUeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PLbZAleZ;
-	arc=none smtp.remote-ip=115.124.30.112
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kecePjCt;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648DD606A336
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 648DD606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BCE606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3BCE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PLbZAleZ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797520891; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=o2XPHQ6mjdxCB+Oi6U5WetV+Lzk+mRpx8X70AdPNq8A=;
-	b=PLbZAleZD6yFHEEtcvtpGIFY5Bb8OSLy+B9895+V5BJWAHXfhxzK5qnvs9wrVYjfdJaPqoq80QWGc6HWWvzBgO65ftv0JjnXo71GyKp9r8V8V1Iexm/E3hrz7w00ldYp5pKfO8yyFF2s3CvD/WYf4dZW8eij8rFrlc5lN9mPoRI=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R311e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHbygPb_1797520890;
-Received: from 30.221.134.35(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHbygPb_1797520890 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 23:21:31 +0800
-Message-ID: <9bae7448-ff7a-49d0-85a1-4aceecb6ed67@linux.alibaba.com>
-Date: Thu, 17 Dec 2026 23:21:30 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kecePjCt
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4eade3d8aeaso89549f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:21:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797520909; x=1798125709; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KtL5UVGrU4j0L+Zgydb+9WDgNNmaqlr1WgZO7iYhdBI=;
+        b=kecePjCtOgPtYY1wOEbP10mPl7ZERfm9Vx28z5FGQRTNhkHQ6eNbvEXoukE6gBLgV0
+         ZhZpTt34m2+lMmBc6fnI99d5koBA14igCG+UKwXGN3XVJbVkjEdM7x2RyENc2cKbu3I9
+         i1bSL4usr9wQTC2nWB/bb3KLXhKM5qJ7WtJdlaIW0rpBNeCPqtNk8ly/kxB4zoU/NNwk
+         kUDBT1C4LIhUix5RSXvgJFQq4PYJ0FkiujV54pS57RntE7DLkKtitXKHAnrW0Y1PbKMu
+         LkG+UsVoZg362zqZkglBEZgm6czjUW08U34IMmijMUET4iKnf9u3ApekrXR77sBKobPG
+         HW5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797520909; x=1798125709;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KtL5UVGrU4j0L+Zgydb+9WDgNNmaqlr1WgZO7iYhdBI=;
+        b=LvAFNWWj4fN19NoJ7zgkPuPlolpS/FHopKFORluNwgoo1boPwQVh/1kPnvT9Sj1EYn
+         ko6ZNDcYkbt//ag+WqF8NcWpiqd9Js/oI6lSt8UGLjdTfRWf0qGdpCIeNAOoq0U2iFQn
+         5T9uK96BwigOKPKXkuZC7RSmVP0Z546sX2JeCYdB1bZnn1qMiIa4Q8Y3JS3RyXaFzsV/
+         Wm41+4pyCsdcpeTNPCLb0zR7lMrJ1aYgezWSRcKCWo9ywpwpKdcRN/3iGznq1j9WCxd5
+         ZNV01Dj1byM0ghhIcjeqnFE0vQpN5MNK6QBX9oHiaCbm8T8/RS/EqdyZGZ20BKuln2y8
+         wcIA==
+X-Forwarded-Encrypted: i=1; AL+hErEMdCUXg5n/FLCYud12LJmVi6rFk6h/Ol8wmR60kaExSTUsDLij13TYcZwIr6ySc+02++VjFsVSCpU9x3Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJ1Bu8z//p9xgHpNpvV7EzY17VI97AOfSPMUuusdGzG75KqxX/
+	05lkBeJERuHz6Vqv61MGmvxHnzqeJl+f6r8ca7PSciici/kTY+CEeu6T
+X-Gm-Gg: AZFdTZfxDhSyXeDp9MTLITFeNjswYwt7dShRrcduTNx2niGcjKp+sdsObYQXguwugp5
+	3hdgFKKK41nk35cbPAKplbeOhtl58ZnrVqb2X8sa8y26fmonq12mAlc+Z99HRNIEtyqv6DlmGew
+	rL4FZT+0iR1f9HNPX+N2rTxQAh0bnZiKhaLvihqxEGQZcCN8sEXJ7FmT/xs6yoS1Tfr/hJQYV8E
+	q1Gt5PF2O14JIj5qDUZg4f9i1Hzo2NKmrnAXKQhJkfJI8UgD4mGMx4TsGn2oYtbExsY1YrKPloS
+	HkqUNhF/maiTUUxdkMflB0NkLDTFl6i6UIuCF9nEleAJA6zZGaWR8UuS4iGJKmE1kRKzonHFOPN
+	VDzoG2SdxNAHPVbCF79Xz3rB3kq6CoUqKIiMzs81a7Rsc3Y/e4JFCg26qDSupGUpPLL97Z2iQn/
+	60pmNBbDNQ3IOFQCmht3JQWPr+aazW7y4yr9IcluXHG8RR6rQvREbMo6NcFZXixUdnbnzMtJRDJ
+	1roRraTkWcd1GRGGfGF0y4wMrFtEioVJ0T9MpHTmWvxlKNCYsDoRmIQGWAUg/JJJzXGkRAbC+WT
+	pokynY/L+K/c9W+seSX1yJGIfP302ae3qm3A3bIp6bUcPuRnOlwVow9Dzf4bfgTFmfw1QHEbsUI
+	fYA==
+X-Received: by 2002:a5d:6f16:0:b0:48a:f5c5:d077 with SMTP id ffacd0b85a97d-4ec1af37981mr4019796f8f.2.1797520908936;
+        Thu, 17 Dec 2026 07:21:48 -0800 (PST)
+Received: from scheduler.schedules ([85.100.68.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm15037472f8f.14.2026.12.17.07.21.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:21:48 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:21:44 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, 
+	Tim Chen <tim.c.chen@linux.intel.com>, Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com, 
+	juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, 
+	tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
+	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
+	pierre.gondois@arm.com, sshegde@linux.ibm.com, elif.topuz@arm.com, 
+	qiliang.yuan@linux.dev
+Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
+ has been idle
+Message-ID: <ayPjyQ4cCiAp3t5e@scheduler.schedules>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <ayKY7iNsNdyvJZuC@vingu-cube>
+ <ayKdfqM1CY_RKCeT@scheduler.schedules>
+ <20261217063727.4023795-2-soolaugust@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,142 +108,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/amd: Wait for the log to halt before restarting it
-To: Vasant Hegde <vasant.hegde@amd.com>, joro@8bytes.org,
- suravee.suthikulpanit@amd.com, will@kernel.org, robin.murphy@arm.com
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261215131618.3120610-1-guanghuifeng@linux.alibaba.com>
- <b9244e37-3f0b-4dad-ad65-63fb4911d6e6@amd.com>
-From: "guanghuifeng@linux.alibaba.com" <guanghuifeng@linux.alibaba.com>
-In-Reply-To: <b9244e37-3f0b-4dad-ad65-63fb4911d6e6@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261217063727.4023795-2-soolaugust@gmail.com>
 
-Hi Vasant,
-
-Thanks for the careful review.
-
-
-在 2026/12/17 22:44, Vasant Hegde 写道:
-> Hi Guanghui,
+On Thu, Dec 17, 2026 at 02:37:28PM +0800, zhidao su (Xiaomi) wrote:
+> On Thu, Dec 17, 2026 at 01:57:41AM +0300, Kayra Cizmeci wrote:
+> > Let's say we have TA, TB and TC. That is by order their vruntimes are:
+> > 5, 8, 2. And their weights are the same. Now the V equals to 5.
+> > So the lags are again, in order 0, -3, and 3.
+> > So now the real lags are:
+> > TA = 0, TB = -3 and TC = 3. It is the same as above.
+> > So, am I missing something? Which is a good possibility, I'm writing
+> > this in 1 AM.
 > 
-> On 12/15/2026 6:46 PM, Guanghui Feng wrote:
->> amd_iommu_restart_log() samples the status register once and returns
->> early if the Run bit is still set, even though the hardware may only
->> be completing in-flight entries.  By then amd_iommu_handle_irq() has
->> already cleared the observed overflow bit, and GALOverflow raises no
->> interrupt of its own, so nothing re-enters the handler: the log stays
->> halted silently.  For the GA log this loses all wakeup notifications
->> for non-running vCPUs on that IOMMU.
+> I think so, in the general case. I tried the same at runtime (single-vCPU
+> QEMU, cpu.max=1ms/100ms, three tasks on one CPU, v4 at be663060d1 + the
+> debug hooks):
 > 
-> Did you hit any issues with restart procedure -OR- found this enhancement via
-> code audit/AI assessments?
-> 
+> - The saved lag is taken at each task's own dequeue, so the later-dequeued
+>   ones see a V that excludes the earlier ones and often get 0:
+>   saved=[-86285, 0, -3451] vs all-queued [-86285, -136183, -205603].
 
-This was found by reviewing the driver's log restart path against
-the IOMMU spec's restart procedures (spec + code review +
-AI-assisted), not from a hardware reproduction;
-
-
-> Looking into state transition diagram like "Event Log State Diagram" Hw will
-> clear EventLogRun bit along with setting overflow bit. Also ideally interrupt
-> handler (amd_iommu_handle_irq()) will spend time to read/process the buffer
-> before reaching restart procedure.
-
-Agreed that in the common case the Run bit is already clear by the
-time we reach the restart path, and the poll's first read then
-returns immediately at the cost of a single readl, same as today.
-
-The point of the patch is the spec wording rather than the typical
-timing.  The Status Register (MMIO Offset 2020h) descriptions of all
-three Run bits explicitly allow Run=1 while overflow is set: the
-IOMMU does not write new entries "even when EventLogRun = 1b", and
-likewise for PPRLogRun and GALogRun.  Step 1 of each restart
-procedure (sections 2.5.1, 2.6.2 and 2.7.4) is "Wait until ...Run=0b
-... so that all ... entries are completed as circumstances allow" -
-a wait, not a single sample.  Returning early on one read deviates
-from that prescription; the poll follows it, while the fast-path cost is 
-unchanged.
-
+Yeah well my whole mail was to explaining that wasn't a problem.
+Above.
 
 > 
->>
->> The restart procedures in the IOMMU spec (48882 Rev 3.10), sections
->> 2.5.1 (Event), 2.6.2 (PPR) and 2.7.4 (GA), all require waiting for the
->> Run bit to clear before the log registers can be modified safely;
->> changing the log base or length while Run is set leaves the IOMMU
->> behaviour undefined.
-> 
-> That's why current code returns early. So this is unrelated to change.
-> 
->>
->> Replace the single read with readl_poll_timeout_atomic() busy-waiting
->> for the Run bit to clear (10us poll interval, MMIO_STATUS_TIMEOUT = 2s),
-> 
-> 2s is too much wait time. I think 100ms is more than sufficient.
+> - At unthrottle each task keeps its saved vlag at placement, but
+>   place_entity's inflation moves V and the lags of tasks already placed.
+>   The final set differs from saved and the order flips in about 40% of
+>   the cycles: saved=[-9434, 0, 553706] -> final=[-123046, -123046, 553705].
 
-Agreed, 2s is excessive.  Will use 100ms in v2 (a dedicated timeout,
-not reusing MMIO_STATUS_TIMEOUT.
+We already expect saved and final values to be different. As I
+explained above.
 
+We wanna keep the *real* lag of the task that is to the V
+with all of the tasks getting throttled with it.
 
 > 
+> One catch: the throttle task_work is deferred, so a task can run between
+> the throttle event and its own dequeue, and its saved vlag includes that
+> service. So "all queued at the throttle event" and "lag at dequeue" are
+> different instants.
 > 
->> matching the existing Run-bit polling idiom used when enabling the GA
->> log and when disabling it for kdump, and safe in atomic contexts.  On
->> timeout, warn once and log a rate-limited error, then return without
->> touching the log registers.  The helper is shared by the Event, GA and
->> PPR overflow handlers, so this covers all three logs.
->>
->> Fixes: 386ae59bd7db ("iommu/amd: Generalize log overflow handling")
->> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
->> ---
->>   drivers/iommu/amd/init.c | 19 +++++++++++++++++--
->>   1 file changed, 17 insertions(+), 2 deletions(-)
->>
->> diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
->> index 58f63298493b..967f40805e4e 100644
->> --- a/drivers/iommu/amd/init.c
->> +++ b/drivers/iommu/amd/init.c
->> @@ -791,10 +791,25 @@ void amd_iommu_restart_log(struct amd_iommu *iommu, const char *evt_type,
->>   			   u32 status_run_mask, u32 status_overflow_mask)
->>   {
->>   	u32 status;
->> +	int ret;
->>   
->> -	status = readl(iommu->mmio_base + MMIO_STATUS_OFFSET);
->> -	if (status & status_run_mask)
->> +	/*
->> +	 * The restart procedures (IOMMU spec sections 2.5.1, 2.6.2 and
->> +	 * 2.7.4) require the Run bit to be clear before the log registers
-> 
-> Please avoid quoting exact section numbers etc in comment as these may change in
-> future version of specs.
+> So your "back to the original set" holds for the equal-weight empty-tree
+> case, not in general. I might be missing a path where the throttle is
+> immediate, but that's not what I got.
 
-Agreed, will drop the spec section numbers from the comment in v2.
-
-Guanghui Feng
+I don't think so. If the original set is kept. And again, if I'm not
+missing something.
 
 > 
-> -Vasant
+> For this series the unthrottle path matters: the task comes back carrying
+> its saved vlag, and the idle shortcut in clear_entity_local_lag() would
+> clear it on an idle CPU. Skipping it looks needed; my runs are consistent.
 > 
->> +	 * can be modified safely; changing the log base or length while
->> +	 * Run is set leaves the IOMMU behaviour undefined.  A single read
->> +	 * may still see Run set while the hardware completes in-flight
->> +	 * entries.
->> +	 */
->> +	/* Here MMIO_STATUS_TIMEOUT is a timeout in us (2s), not an iteration count. */
->> +	ret = readl_poll_timeout_atomic(iommu->mmio_base + MMIO_STATUS_OFFSET, status,
->> +					!(status & status_run_mask), 10, MMIO_STATUS_TIMEOUT);
->> +	if (ret) {
->> +		WARN_ON_ONCE(1);
->> +		pr_err_ratelimited("IOMMU (ivhd%d) %s log failed to halt\n",
->> +				   iommu->index, evt_type);
->>   		return;
->> +	}
->>   
->>   	pr_info_ratelimited("IOMMU %s log restarting\n", evt_type);
->>   
->>
->> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
 
+Yup.
+
+In any case tho. Thanks for testing!
+
+Cheers,
+
+Kayra
