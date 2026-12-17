@@ -1,109 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797549606;
-	b=YRTidIfChrxVUWnOIQOSq+YgURE95EYkLAl2v5jkH/u19rgWT5gm3dpUtn/NgK1iZavC
-	 wlZbd01gvdrvW5oBscyYNUFcwWMObgm7t1wylb8FV9O5wXwSVYm/+pozMDACoXRwOJdg5
-	 itk1GeQ8E8kA9MW5ZAh7Lb6Wdhm9F9fvRRkSJipHCvZD4tXy69UGt3g6V0IrKKf5V1XCC
-	 i6mpVdMB+v5Svjg8wv+zU9MgMXnH+erpc5GK5BXcdP0ixVVI6ixwhS2zTuhcd2yRLz2gj
-	 cgCbVvbW+q8qekyeogSIkWl+ljOoazvwtsKWIHtg64nmgn3awfcp5wXXy6o7Yo+f7bw==
+	t=1797549694;
+	b=hUsuKSWpbZuFETbo1a8vneR26QG6w+h6jQwln3imuvJ3kae9PSL23o4LVdO48+f2XI4T
+	 qFPEVNyYd4ogtxYrlW8UGszui4Dd4PuWgVzZ404u0EP5ECgZSN5x+2r5OZuIO307KVT7x
+	 Kkud1qUguP3f7SjGGfoLPIaafmz9uKM9y+LvRVEKfdfGQkj+CuWz7ZJD0tXqoJRWdBacw
+	 NZisMXnogTcR+xiRuKxLiAMbmM3qiTHTCbjwKM6oOUd63EdqJRQqi53aZxCPF9Ydvthzl
+	 HLh78twoEsUuAS2YhoBV84UZmseMGzOmlVBNAvGyJ0N4SBpzDtH+Mj/2pHq3ISmMKWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797549606;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=G1bwJCfLNy6u+Q3NAuKQog2E+M/vWGqQOQy5cxTlxcs=;
-	b=mSkM82RyktiMM6E04kVlO9XTFx/hP5n3wYyqm2t5so/mxsEcEPiLQEUuU0WNqYUwtgbz
-	 h2DLP1UbDTK2AE2PD603y/XWvCp628hDLCTlapRTUhU60RCziuq1pG23ZRO/97fqFgRQZ
-	 qhGGFBwfdua1foU+NFkKQzwgRmSQjCyflYxK3PaMhvI7RjZjcJJ5Fp8dRsTuDW36tkfHi
-	 3dDaxIggCeYttAbwgeesAra3cj6OYJAXiAT9JbTEklRI8PWYlN6bZQST71ZjQeuXr1Dk6
-	 +WYlSmqVosBy2K2hz1ehRa9j5v4KgFzBGpfS/C9a92xoO7DFwZBxLS4YBUT/tVP4yGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549694;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vOTT1ys79wNIp33rnt7/Ktsc4+FHAge+IfMC8R9q1n0=;
+	b=2SsXBfeDz+69k1Sufk3wiww0bgUBkl2HusgAbXldPbPalH+4T5Ke0lGZ7V9ZDBn29S8L
+	 b8Oyz9sw/A2TX3we4f0hP+MkL7vTNIKKNjK+51cHf/AU+WktqiVJsoTkqNc8WaWfLEOfO
+	 fidDJNA7mWaKBHo33/wVMoix5rqx1yVdc1QVaeyblC6Nr8s42oSBjlaLyJijGlIaYpor2
+	 uEtG/vVIyQqSaP9ApEn4oMa0UtUk35afu8xypgfQabXBWTPQHkPfeUK+koYJflZCbN/fp
+	 Z6CsPRupNPYikLSQ1VV0zgzKfWVMBNGzGbfFb8JL4NPu3nQihNZI+naGkFiYjHlQZcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b="jbJD/Fy3";
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em87IEMG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED54A606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED54A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B29606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=jbJD/Fy3
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8dfd285e3b9so620182b3a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:20:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797549605; x=1798154405; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G1bwJCfLNy6u+Q3NAuKQog2E+M/vWGqQOQy5cxTlxcs=;
-        b=jbJD/Fy3R6y1As+Zgf/lyWQbemrHZ4jDXtIPG64rjISckUgS0HzPw9tkcRUfEkSuHe
-         YWmTdbdFCekWQCD8EjCOo2k3ngQrgCTMY8lNY5T92MOer5Ica0hDXnE7QhJii2Eckbyd
-         zkptEuyOOFm9fUSnrcxClzfGzLEAOhclcBSFhTnJ+HlNMfKOWuq9aS5/z58YluQFuGEm
-         HjPmV05MeO9rmmfmgXo2ki5At3DOssK3MuqfTCpdVK6S0v1WtU4SPF0Z5nK5daU4AnHG
-         4o9XFgIL/AhPWM8loVRP4j8f/yRLTuhkgftyJAlDvgmKPQ+cnqomVwAFeSSwq1Igun5+
-         6UOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797549605; x=1798154405;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G1bwJCfLNy6u+Q3NAuKQog2E+M/vWGqQOQy5cxTlxcs=;
-        b=PosRXBSB/87kzPIfZfWzZ7rmq/u7srqndoDic7F0r2M/9tdCYgqqTuveofwxRWOUyM
-         D1zJJbY9g+GnYlpoBpvAl8KroCAt8wKvMhqK8cwwmGZbgk9wxV84BiQSaeJHoyPQkS/w
-         D+atr7WT3/mJz62hE7tTaQDSdWircmumypYoSP1oLlPDHhyZ7k+LQYju1P0f8ZA8LFIW
-         WGg7KgQKRf8omoMBayf/r1NwoL2eIbccV13L16ks38V2Oh5zfU1EnzkGs+8say50Ilbl
-         jP5Y2Pt9C5GeplubYqaxX6mfClg0HxLicGIPyxbqC7/uIWMcNZAA7KJ5ffDBOzib0nCk
-         4Y8Q==
-X-Forwarded-Encrypted: i=1; AL+hErF44Z8dcGUSuWqi8keE2xtlwIOJ2segBVe2eNtonc6aY6Iy7nO4wPmQvCW0UOLFUw7ODLhdj9xpMq+uX54=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtDK1h5JaLKJjt6fRTA6caTqS5vYOhXSgLPeAKqNAon9U9MtU6
-	gKeaKPmvexXWEUZQ0NiHoMlCSM+fhDTi5TPRclbqb4BBcMCJmx7wbT33hC8E5/nlv2Y=
-X-Gm-Gg: AZFdTZeubYrcsIvU0BisCRWQ1CZBJnYquSXk3jycqQUjwpmKcuL8imUeVG5sE5t0pHE
-	2lBpag4ipfClHMRZmoH9xOFpK6z2+nsKwNzv34SSEjoJz452Ql0Vj9LABCtu3J/k2dFQ2WTmKhM
-	CRsqAOPXy8+Sl+oehOqHB90RAzKyzOj+NlOWx6DoHwyrAUA/McMrup1qIQ9I4R9EArwNoEUctrq
-	zJnhWZmJr5YQ9WDDSZWzhNjiWN8y3/ZmtvnBOaiUj6fFlK7hPLfzzOfahUR5OpgzyJo3UOYMWny
-	QwHbOOJGN8do4hEmPMzB3saKtOb/EUSjGK0MuAlTOMStndyuDzBXChvls/fxdSLTWjSnf65w/gl
-	D5SFER3QTTuf+cWKJlwOIcgY9Z36dtoQ/Vi96U4GBLEW7N8X/BF36KkpJa0xQtAhRcAfUXaM2A/
-	Gfn8YO8QQrl7b6V90QcQNP5NFom22GTM/Z6IgoCjfsRFURxPpNp1HMxiAn19vRg0ESpBi7ySW1p
-	MA2yaGtwfop8LSl190SFKwsjJ4AeSjdUjvSwGHNe1XJ+SapB664wTyXo5wKPZBmiVee//c9kMAe
-	ITy4Pre68mu5Xm3rl7rX7RSlBOK/gMbLp8Qtg5VRZ8ZlTM/tN6srQeHkhqE6tUktwk2YqyVGsNr
-	YTkfknpfpnOHgv+Rk+iV93tX8YIhQvZDxOZUtIHBgfO5aVnUmK64mqghe
-X-Received: by 2002:a05:6a00:9083:b0:8e0:89a7:201e with SMTP id d2e1a72fcca58-8f210f03326mr2854313b3a.52.1797549605177;
-        Thu, 17 Dec 2026 15:20:05 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2f9csm9573332b3a.31.2026.12.17.15.20.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 15:20:04 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Joel Stanley <joel@jms.id.au>,
-	Corey Minyard <corey@minyard.net>,
-	Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	openbmc@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	openipmi-developer@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	"William A. Kennington III" <william@wkennington.com>
-Subject: Re: [PATCH RESEND] ARM: dts: nuvoton: npcm7xx: Extend lpc_kcs reg size to cover KCS3IE
-Date: Thu, 17 Dec 2026 23:20:04 +0000
-Message-ID: <20261217232004.2324746-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <20261213005230.3679794-1-william@wkennington.com>
-References: <20261213005230.3679794-1-william@wkennington.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em87IEMG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DDEA1F008B3
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:21:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797549694;
+	bh=vOTT1ys79wNIp33rnt7/Ktsc4+FHAge+IfMC8R9q1n0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Em87IEMGXWHEo5XR5sXP7dNJIYDwSR89UTPh1Dp1RCM0uloxqZCc9Mp4S27xgQBGu
+	 KR4B9vnEOHGTxMRpEWXgo5YOkyOF+20j6gNsqBpXSDQp1ZIw116azChxuSRoHP6tU0
+	 ni+XXF1SFgartw8QgPbOo4/rzU4uPiV3aTrKGzEVAV6Dre0wp1aOzjJBJXqnkD9Kad
+	 DVZOwHxw3GoxomcW+uQeBAXO9zGas5oSiagWpsUpXOiBrtkPgAaJazrOejji41e1GP
+	 OQ7+lxYaebL8nLBhJtU/EIs+TlpTnjrGi8ql1tf7NKpxFb0jjZMjYm3am0wQdcuGqT
+	 W1dUqo+d97c+w==
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94b0803169eso151212285a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:21:34 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHVe8FuUofXYcZc0Pkz6AWiaOGFVqNk6W5hAMoXzSe1oX++00sMtyKD22cyYqFo2TJjk9XTwCFcJeW9sag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGr44NIMWgF4mlagcdiKuFGMZFZjnP6ILs43mcyueSUCrf0GQ0g
+	DhJXQlSzGuH1orO9On3m5UvEOuL/JqzyDdbaXSfaiAPXh7TNOkoaGna50tOP/nsmddjVejK44zi
+	5Y7gnuUrqmK7ccKD6vXBVwvWFmSCbs5A=
+X-Received: by 2002:a05:620a:a29b:20b0:949:730b:53e9 with SMTP id
+ af79cd13be357-94f11621837mr502968085a.31.1797549693800; Thu, 17 Dec 2026
+ 15:21:33 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,13 +59,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1797540904.git.chris@chrisdown.name> <aecb4711f69942b318211b87becbd12accf42f87.1797540904.git.chris@chrisdown.name>
+In-Reply-To: <aecb4711f69942b318211b87becbd12accf42f87.1797540904.git.chris@chrisdown.name>
+From: Barry Song <baohua@kernel.org>
+Date: Fri, 18 Dec 2026 07:21:22 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4y_5wLjg9EXB4_K69R_r_Xz+HjvGQQ+LgiZ5ijNiErzRg@mail.gmail.com>
+X-Gm-Features: Aa3M54pMYiPASvQ_jYB5wJgEeSn9oTNCRIaOdMcn65ZQh3LfJ28CKtg7S1xwDHo
+Message-ID: <CAGsJ_4y_5wLjg9EXB4_K69R_r_Xz+HjvGQQ+LgiZ5ijNiErzRg@mail.gmail.com>
+Subject: Re: [PATCH 1/2] mm/mglru: actually full walk on memcg_full_walk
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	"Liam R. Howlett (Google)" <liam@infradead.org>, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Michal Hocko <mhocko@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	David Stevens <stevensd@google.com>, Ridong Chen <ridong.chen@linux.dev>, 
+	Thomas Andersson <thomas.andersson@gmail.com>, Yuanchu Xie <yuanchu@google.com>, kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Avi, Tomer, and Tali,
+On Fri, Dec 18, 2026 at 5:01=E2=80=AFAM Chris Down <chris@chrisdown.name> w=
+rote:
+>
+> When direct reclaim has gone through all of its priorities without
+> reclaiming anything, do_try_to_free_pages() sets memcg_full_walk and
+> tries again. Only after that does it override memory.low or report
+> that it has failed. On the classic LRU the first attempt may have
+> walked only part of the memcg tree, and the second visits every memcg.
+>
+> Under MGLRU, root reclaim instead takes its memcgs from the memcg LRU,
+> and the flag is completely ignored, so subsequent attempts simply repeat
+> the first.
+>
+> shrink_many() only walks the old generation, so a memcg which has been
+> moved to the young generation is out of reac. It also walks without
+> memcg_lru.lock, so it can find no memcg at all while
+> lru_gen_rotate_memcg() is moving the out of the old generation.
+>
+> This is not so easy to hit right now, but the next patch will move every
+> memcg below memory.low to the young generation when it is skipped, so as
+> you can imagine this is fairly important to fix now :-)
+>
+> Fixes: b82b530740b9 ("mm: vmscan: restore incremental cgroup iteration")
+> Cc: stable@vger.kernel.org # prerequisite for the next one
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-Gentle ping on this resend in case you have an NPCM7xx or NPCM8xx board
-handy to review or test it (upstream npcm8xx doesn't have the lpc_kcs
-node yet, though the same sizing applies downstream).
+Hi Chris,
+
+I'd prefer to avoid introducing shrink_all(), as it could hurt the
+tail latency of direct reclaim. The current memcg LRU is designed to
+reduce reclaim latency while maintaining fairness across memcgs.
+Having both kswapd and direct reclaim follow the same memcg LRU also
+keeps the design flat and simple.
+
+One question: we already have a memcg aging mechanism that advances
+the sequence when the old generation becomes empty:
+
+        if (!pgdat->memcg_lru.nr_memcgs[old] &&
+            old =3D=3D get_memcg_gen(pgdat->memcg_lru.seq))
+                WRITE_ONCE(pgdat->memcg_lru.seq, pgdat->memcg_lru.seq + 1);
+
+So I'm not quite sure how reclaim could get stuck with an empty old
+generation. Could you elaborate on the scenario where this happens?
+
+I'm aware that concurrent reclaim may delay the detection of generation
+changes, and David has a patch addressing this:
+
+[PATCH 1/3] mm/mglru: rotate memcgs as soon as aging is observed
+https://lore.kernel.org/all/20261208-mglru-aging-fixes-v1-1-7005cc8d3f9f@go=
+ogle.com/
+
+Does the problem still occur with David's series applied?
+
+I'd really prefer to address the forward progress issue within the
+existing memcg LRU rather than introduce a separate reclaim path.
 
 Thanks,
-William
+Barry
