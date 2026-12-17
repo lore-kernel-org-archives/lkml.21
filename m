@@ -1,94 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520989;
-	b=Nrzbz/R96a5K3FoZBUvpyntr++OPJ7pEk5mIvdhyvT1XeJDJ77WUgN6ahdIVE7X7GFp5
-	 hT7/kMXZ2u3yI54qnpEc0IAaQQkHucz18QDiwIaYShsHLBAz+w//WJ158cOEI1Nhh9sky
-	 oeTW/rt38dqWLAJi9CciVwO7NQOWT1urIYcsyh2sWprSJxEBOrE4Bx9/Bgq1cQt2ja2g/
-	 ypwvKEej5iRlMh0NijfTgPCb4+DuXFenvnKXrHZbwtlFXT4r0IvGpaMahqaIO/serHc0D
-	 u/siFlNHyQPd8KkSEf2aue/j70D6nQc9Kwy9TFjGt8k35kl7rhHBSVWaOGwqmZ75yvw==
+	t=1797521027;
+	b=tg+5HtKDOWPBt7GBiaPvSMP8ji6yXS4IZX13t59n1845uCVpSJWjPz0g9hLFFZaqIcWl
+	 H1ZbZ9UNlc7P9yNM0BkjPb0nOrbKbexgnO+7zsXdAKZt4ItNP1YATkhvkA3pXRbcpdm26
+	 q7eNjRuesA7ZNP9LGfDMFwmoUd4qtam0SLSIRwPyySeIvjUUukkFjeJpzyAw7tSEexkEq
+	 U+S/5+vwGzkYUhXLwg9wKh5a/46m9hgG9xXMkgdcwED5gYH4myjG8h55OAKkR4/z3OqpZ
+	 8W1lxAhvVFHZIxJC+fYw1o46rYUrHUr4EndIcnx5p0Mp9OlZf2KECVj9VMh1LEvKszg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520989;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=XsLJGSTH2eMGkOP96wOvIjwd2lVxdtDFJnguVJA2wfY=;
-	b=gQasFcgmCLR1PHDm4p7hlisTyaZ+dcVYv47BX0MU4/IQ5j+ei7iim2IktRmPL8mK7keQ
-	 5vEEXdq7aVJywhW99sib26tIpvPkKIkPcZAc9YQAa+I2wkQo1lDza0xJnjf7b5dOO5aYz
-	 aKAfE3he9Qk/kJfywuK3qXU68Y/2fDBRr7UCTNV5MybogQM64SMw6M46dAE/+Mkbw/cEz
-	 moczehEOS+DWWTK4N01jzQftbHdoAROUWHWJw4OsmZv7MnzDAJx5dAFMeXRjq9lQkxn8M
-	 Vq9IAjftVzHMxZQanioRstL7Wt/EtpyOgpye5wnh+XZnh6EmEGRv5s49M7SRst4Felg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521027;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=XF1iOA3x65FutaAfrqc0wTR7nJMalP9+I/B44QLXHmc=;
+	b=bvUjDeJR1QMTLSdWCaJeGqUBoRl+w/lAyBIs6asX1HC7roBIkCp5d3em5RoztDTMbjY8
+	 LR6pSgaRsWqrjlW/vBoABF+N7aZpC+OaH98fDTcKyYf/tvTccjX4qYT82hwchbYY9fhuO
+	 KI+4BNRE1uUWA0tksEHiS0inmrkzGV0V4KC3Dpeja+ktKkzj6oFLshKqLw4kG7x5C+V7o
+	 9Z+PhnyePoz0A+PjpwYZKuHtDboyqkUZMNOAbaRpuY/xADNeNVGmrM/8mshNJ11PIOHcW
+	 ZxvK5zZQjt7hyFfjFZ9T6in0afxmauM7MhmKx7/vLllTV4Mxu3kn6GH+iKrmrM+2Hbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=c3vW8HSU;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tBiGHS4u;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5F2606A331
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:23:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C5F2606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E9B606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:23:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11E9B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=c3vW8HSU
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f55f911e36so1496835ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:23:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797520987; x=1798125787; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XsLJGSTH2eMGkOP96wOvIjwd2lVxdtDFJnguVJA2wfY=;
-        b=c3vW8HSUoyo22cZLv7UfX2BQIxui3ju2nT7xb6WuyKYX3/wgFfSKh4IdQPIGS+5VGp
-         YuhntnWXhn9mzSz0w/O5cY0oTVboxMTl/tPMXT2K6guf9HjwO11OGGsdN/T4JCMRtwuH
-         WViIZoqjPRskELd7A2l3zuAbTpE9nxgcXRhNKpHI5hexZ3WkFk/4RLjJvg7d0YDMriMr
-         F14RMvj6JjGkdkv8gzlWvbnlMalL7DVlEKY6OdTpHCbVfeTr36kYs4dr2e6RUELXrt6D
-         NVHbHytm7aEvcMsJMV7HTPL8x7rgIsufgkgSHScqJ5o0RQ2xhfimDDkmWTIuvXIPko38
-         fS/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797520987; x=1798125787;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XsLJGSTH2eMGkOP96wOvIjwd2lVxdtDFJnguVJA2wfY=;
-        b=tBMWup2NBm73eMQKTb5KYNbBSltQ8pJAIUP+/vblfHk2lytsNE/rEQzJ7eBHTRpF5Z
-         7+JexuIFNJu0m4dJrk8XnavUSCVWEQo9uTLZBIcZfYG9HQKtKZDADeLeGW6ZPavikCYW
-         OoluGt87lBg0ae5rjg5nCklT4Oju52p6drFd0tM17z5s4UO+/EIY2VLF3rVuyZVQ//NW
-         MRHSMrRloavInvWwA5OVXHXW/TwYKNjnrh2kH6wQ9Xv3YuFLgtspKsiOBKg4bGc+zfR1
-         exu291+KdFltLHH/7fDlmB8LOjWLdh7poKKeiXmysc+6vWkvRtQvM4K5DtwPGJwGTxeg
-         9C5g==
-X-Forwarded-Encrypted: i=1; AL+hErGI1XgYMqwFFKJHV8RC2PbmcCl9E24+CcVcpAC4TN4IQe/AN77stDvch3v6QtQwV05DmNB0cVYZYYHS7fQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxyXeW+5CRlGjZGcD8+eVOxfQ5qhQSR2NnPiLuhSNA1fDYxKWv
-	M4UHoyHSttaYDSTjKh/JCMbN9DPEZonFpSgbik5IkVXInjzGP/dbwHoei3ykQ3umB7s=
-X-Gm-Gg: AZFdTZcQdMa8GN/MU9SCBKiWz2LmVJh9Tt02xpht9CP8tD7Q2mCEKTIXW4lZoeqtBY1
-	iJGsLknG9Y5pGp1HBKD5rD7LsAJwhSgFjmyVJwjXrZr1hRAK7f672/T10gaMBaWklPPMeR9Wfar
-	c/wlFhKBV2riB8RZ7AxQ1vUJscVGWty+Qlk5a2vvWk7Rnooipay2wJ5DENqqcXaJwDZI5W9s4op
-	H5DRSqjXr4Tl3YbIHYTxEMc1Ajtg7qsb3PZhZn9j5+ewqjF5WzBlW0lkKbhdtjup2P7DNQFv+YL
-	HdCV4dSflaeGhzF82ZsKmZQqAMqpLCTHyQ4PpxeHL1CeBjt+KVzf3wkblJLX21somVfJtNkRf5m
-	a4bWMqoDw8tS4WS1sTOc5H4grvMF85+cnChQRs9+uY+Qd5f/q5VkNiDmK+UN564KrdW27H22+te
-	U9y+kphC10MGgnrcxEK7yCKADjnbI7QAsuAGhm6hnhQ3aKN7+IItNm9FUpTX558vm97Wpl4UkAT
-	Rov1VVsWPUkTqD4PrU1QPFcJ66wFCCCQDiGB73Ag97iTgSjRXSd2aDERQGsPq/cid59sdCUyqJv
-	DveK1+dBBBnrQDFRpvTl21nab7QMY+sYSKSl3cXC88rkuId887WYaQ==
-X-Received: by 2002:a17:902:c94a:b0:2f3:e277:448c with SMTP id d9443c01a7336-2f548eb7122mr15226795ad.35.1797520987463;
-        Thu, 17 Dec 2026 07:23:07 -0800 (PST)
-Received: from p14s ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56c2fsm85498905ad.31.2026.12.17.07.23.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:23:07 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:23:05 -0600
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Hari Nagalla <hnagalla@ti.com>
-Cc: devicetree@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andersson@kernel.org
-Subject: Re: [PATCH] dt-bindings: remoteproc: ti,k3-r5f-rproc: Clarify AM64x
- Single-CPU mode requirements
-Message-ID: <ayP-WXG7yxqJPwUo@p14s>
-References: <20261207091133.2114692-1-hnagalla@ti.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tBiGHS4u
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 99A5F4E419FF;
+	Thu, 17 Dec 2026 15:23:45 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 64459604ED;
+	Thu, 17 Dec 2026 15:23:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A25B7103C110D;
+	Thu, 17 Dec 2026 16:23:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797521024; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=XF1iOA3x65FutaAfrqc0wTR7nJMalP9+I/B44QLXHmc=;
+	b=tBiGHS4uT2v832+OdR96U3ncmkveTdnkfysed4mrE+PDgUpti7Mn6yzhmxfY1o23+xK/5J
+	+BWq38zjHwDNwHQEzk3XVoKFKkStM+uLTRQmhDM6SFkKYxPl37vr/4sYFjdGvfshiVlhB7
+	Cfrr32tTjNs/ehRNf7YeA8VEmWFaG9KzqY9E/ifhXlevpzW0wd15wHak28a0mZ2dAiaVWW
+	UDlh67CknuZYXVeQqwXBi4zINNwvcPjc1DXk8k8bTXEgtLda7TyzlvKDW9cao8tPk3UCTe
+	PwkZH1BDrJFMw9t6nIhouZBYyC1VRLc6g5zKP8Rq+oLDJwCIWv7rs1AxKtPFhA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Jacky Huang <ychuang3@nuvoton.com>,  Shan-Chun Hung
+ <schung@nuvoton.com>,  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+  Steam Lin <stlin2@winbond.com>,  linux-spi@vger.kernel.org,
+  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] spi: ma35d1-qspi: Fix continuous reads
+In-Reply-To: <4b958fa7-deb0-4056-9be8-4ae2b1b44f19@sirena.org.uk> (Mark
+	Brown's message of "Thu, 17 Dec 2026 12:50:15 +0000")
+References: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v2-0-49a7b573eb40@bootlin.com>
+	<4b958fa7-deb0-4056-9be8-4ae2b1b44f19@sirena.org.uk>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 17 Dec 2026 16:23:41 +0100
+Message-ID: <87y09oc4n6.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,47 +72,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207091133.2114692-1-hnagalla@ti.com>
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Dec 07, 2026 at 03:11:33AM -0600, Hari Nagalla wrote:
-> Improve documentation clarity for the mboxes and memory-region properties
-> by explicitly mentioning AM64x Single-CPU mode in R5F Core0 configuration.
-> 
-> The updated comment specifies that these properties are mandatory for R5F
-> Core0 in LockStep, Split, and Single-CPU modes, while for R5F Core1 they
-> are only mandatory in Split mode and unused in LockStep and single-CPU modes.
-> 
-> Signed-off-by: Hari Nagalla <hnagalla@ti.com>
-> ---
->  .../devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml    | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
+On 17/12/2026 at 12:50:15 GMT, Mark Brown <broonie@kernel.org> wrote:
 
-Applied.
+> On Thu, Dec 17, 2026 at 12:44:29PM +0100, Miquel Raynal wrote:
+>> The controller is arbitrarily limiting the size of the SPI
+>> accesses. Patch 1 drops that limitation, which makes it suitable for
+>> flash continuous reads.
+>
+> This doesn't apply against current code, please check and resend.
 
-Thanks,
-Mathieu
+That's moving fast :-)
 
-> 
-> diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml
-> index 14e6b2f817b3..49012e50ab2c 100644
-> --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml
-> +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml
-> @@ -140,9 +140,10 @@ patternProperties:
->            Should contain the name of the default firmware image
->            file located on the firmware search path
->  
-> -# The following properties are mandatory for R5F Core0 in both LockStep and Split
-> -# modes, and are mandatory for R5F Core1 _only_ in Split mode. They are unused for
-> -# R5F Core1 in LockStep mode:
-> +# The mboxes and memory-region properties are mandatory for R5F Core0 in LockStep,
-> +# Split, and Single-CPU modes. The mboxes and memory-region properties are mandatory
-> +# for R5F Core1 _only_ in Split mode. They are unused for R5F Core1 in LockStep and
-> +# single-CPU mode.
->  
->        mboxes:
->          description: |
-> -- 
-> 2.34.1
-> 
+Ack.
