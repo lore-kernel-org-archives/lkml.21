@@ -1,100 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.72
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797477830;
-	b=l/GH0GHA6UW+JN9HNLUVxMXVEHzD1kvNYeLy8Iaty6hjWSI7jl4PH9B5kKllyF1Cui1A
-	 FaWNvYSdMyjrdijgmEvIc9uQL85kgR5+x/nI2zyk6jjyj9cidKbpjXi6NelfTZi5ZaCVy
-	 +9e6jntNw2j6g0thr1yvr1w/VMufEnXgkxtWy7D2gOuXJ2pt5DYP8vvFVgoh8FQ5g9Bkr
-	 4NuAEUeLYF+DopGI0ec36OoHhn3JBxrYmaElN9sSzwCn8q+Fnc4brV18c8FuvekzK/l4v
-	 97eKGljm4Ds3sYmNFpQXRwAlFz+kgq7WAILU+3Qc3HaQji23qsisGnA97zx7d0VqH+A==
+	t=1797477827;
+	b=Tsz7R8RkreE/5sY7chzwiC7RlKb/kxHUhM0GJmgr34ZjR+G32ZZr1GsiNPeApiwU++gv
+	 ig89cVDSbT3IADp2xmsUZF/g2qQ3Nqy+n4kaWtKAD/Pjhn7NtxJJt4cofC21BV/J6PTH1
+	 5L2xl7zIrBIEdKdgUKSfiqtJLbhWz6LmlyO/iR8GKHwj3haQ0Ss3mIfCjhtXhG+XxgDRc
+	 wOh2suN15EJgE2pqXjtXwtwjINIDCInhswMWbvrpexkiGDe4dkDx+HXTvBAQDv8D42q0+
+	 AMnd23Bc9ruAl8A9prkHwlr8qVJIzA3aDTJ0Ri7kIbVWJfzUi+iMMH6u6Xv+zLLyusw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477830;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/FPZtAnPDO9oVwpqVIBzeH9NjxgV9U3nDrJd/72t97I=;
-	b=wdWph6ElUZzYojv4wYm179xPHXj7G0GDtT1AeauXPKJZyDFFhtIU8bVQXcP1I1ZjAbD5
-	 ZQpAtfld5czdXU53UhJZ2QxQqIf44Yy0Ox6+CtLLQR8Jmi9EbupqXE6yLl3UDPHxYHsk8
-	 9RrCS1pfKJtdpkJNQ3ybZKJb94lwGWCgYg0+UWpDdPmJw3oaO8ew+bFF7QLSRsM7IO47s
-	 TXvHgAhQOQkTocHCDwLAJ2m48KB1HuPJ9POfvqAiHVLpBlA5cqVc+dJRRu51si+rDziZi
-	 OwVY7iicz4PoJHGKu1BPUT1fBwewHlV9RLCeyywUXn98Ke0nHIP8HAPzpJ13F93kN0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477827;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=13q2+JV18oXw1Zjd9c1nKGpdyqcSl9qb3LZ3bPXqoq8=;
+	b=djWXyirn0s9GFlCynqfZuyVt8FXA+FHrJM0RIvlxiDUaSW/L50J06y7Bhk+TCraX+wNC
+	 CWWdCm/Yj/qmRy5+Y9amrU/sm4b7WAJ3AMyztg7Knys3faqaE+UZF+6GRoQjtj/vZ70xc
+	 WHL3cIVDkm+kFggS1lgC6c5/K0jCk1KzuDpR2i30W7pMbd12XReng0l3p4nWwLgRkQ2yG
+	 zx+M0a6EJ5llDQziyVeZmPPsRasd/ibhd0QbQ9ZEYs43KJIBN+6yhGPtfVCYwnEGc5KnB
+	 MSjHJYK1jOCibZ9uy0oBcvCVskX9IBNG5sT//Kz7oodNjOM6K9UeNgG5uiDZpnhiNCg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sw+8yK4m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=ERGC5r0q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.72
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19011072.outbound.protection.outlook.com [52.103.23.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7F8A606A322
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:23:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7F8A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E09606A31D;
+	Thu, 17 Dec 2026 03:23:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99E09606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sw+8yK4m
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-54492d8a988so179121cf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:23:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797477829; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hr73o8Vt6P60A7j86jsaD9koqbLBkhGY48FBoPSBUGRDa6t6rmeyx5x+KcC1eB/UcA
-         GJlIo5vcmhb13ISPgFfAL8CEt74vz1fRZ1Ej+/1SaLCjOAEziL9e0P5oVgPW/IvJbh4M
-         5xMv+q9mtSwQZ2GGcH6LRys9XTGzwURriu7gK3z3OumTAFBmdjo1a6FScBB62T/FnW/Y
-         phvUdmRbCeQGZZOOl6pWzlx0b7TpggLpldeFxyI/S4ndwdM5NrjAu3ZRLxolF6nn4CCq
-         azTp/3QP8vDYA7akURPIW3ZHObiujsw7nZAFxUz9PAtBLj964C6nYA8GFeTtgq3X6Dq6
-         2M7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/FPZtAnPDO9oVwpqVIBzeH9NjxgV9U3nDrJd/72t97I=;
-        fh=MXFOYTx0C3LsKzhJ+olpuVjlmNmpkpi6SNtcao+LjM0=;
-        b=NL06JDHnZk8UrZJsn0aK6LiqX4GddaLLJbY5ZLBdhbVpwI8OMTjxyBM4HKRXT7ZOiS
-         8P/ZpX8Lda7d+wUQ2oGlglTUgMHCte3fR5sRiDcZ3/L3l3irIbWrolP7BioUvLxGSWg+
-         LauyeQraP/JXhGyt797pyGsdPiWPOqpHk75jAzoXHtveb2F63KkDz2crf+Rpi85y5qJu
-         cBfTmYy/XmS5phlw+1w+gtVEyKU6fGfa+Dm60/L2hfLIo588WFlIOlEXNX4dB5G74czK
-         MlVxUZxz+rPoGgvftpiM8WlqTespV/ld+5p/pL4q6W2w2SolygnxPv/aOq0pY7SRuRrv
-         n9vA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797477829; x=1798082629; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/FPZtAnPDO9oVwpqVIBzeH9NjxgV9U3nDrJd/72t97I=;
-        b=Sw+8yK4mXJvRB32kAWLZwFDbs7SbFiuiuRHNuBzIrn2uiu0ZQU9gFlx1emYYs1FnG0
-         qVC5xsQckfI0LNX/W3HLvv2EUOGRT9ysxvaJqOeQL9eHOPDW/g5YFG/jztVcDN3vxmY4
-         lE5rJyFuNloiWLlW6UICMF/wI9Mj7Gnm+wa1e4CLY3Om1ZUd9sOOGHtaYrZ3M0qBdKW6
-         fZIHFvFpNPtziiLwTnaYcvNgvfVPuEvd7MUvzWz8kX+NR/eTK77CUK9TePRa1VWqW99H
-         nLTXcBVwg5nPDjdwfOmJ3IMWBs2aN/dQmsIFOnukypElht4ACWshUlcwOx3r+83Eo4pQ
-         Vp5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797477829; x=1798082629;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/FPZtAnPDO9oVwpqVIBzeH9NjxgV9U3nDrJd/72t97I=;
-        b=t78sPYS/lN3eSKd/FIvyf3igEHVPRou/UQBKbzRu+AuTbMZSh4Z481ElNvofq/tHag
-         ZmYo/wFg+p8OV3cTi66KGlF6jRrzL4+SVRA5TFj2pkXBx+0ap6ZPPtUtFl9uN7VIDom+
-         Ekapzu+N5UaTarhH7qf/F1PoJnxLjqKiddn9qO12LjXt1TXI73Xt+8/FeSaH9ydAkLJe
-         1MmdVRh+BGY/FlRA7iVGz6bSQ1v3YvlMh5YOiV1GAlGLQoj4HKouZpg2NSwPZLJYRMoI
-         L8BBPLP6u0ZXwhcK1pO65eTMmeo9jrYeCHEWPj4cewGYWJY2u9xHKDY9MEyD6j655PZ7
-         xfqA==
-X-Forwarded-Encrypted: i=1; AL+hErH/W1kgocOMrg4iJ8wQTjjRiSXJ++gLeqMK/fhbpbBqhj0lToEbe3SH2k7Hudu/EHjCrEuOAx9mbs8/BI8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6YjWjFxlz9WeGhYbtqHZ16Mjcc/uEG8dzuD6hwuDemKVUShE9
-	NTHvjJVQCIDCo5WT3HrOfBxWmsZU5AlHbz1bvyTsh5maDx/tPWoUYvHsm66AY+OG7TIAa0gZA66
-	wraHSEMQ6TaqNSBTSIxYARfyi/0HI3g2SD2tm1Dy6
-X-Gm-Gg: AZFdTZco19l5agwH3ONJiDkLQxVG/sq3Ul7JjKn7Q7OrGrmSTgvau/xwG3xpo8gAKHY
-	o1J9oo3TZaUYXhqGQuw8h2lTTNy3zIo2H58vwpmyuO4C9qZFI/JXSbvlOQ7S6pHfxE/LwaqSrqx
-	GQHlfwe6symm77yXCz4P/NohVCTRp8yJbS1SlztsSHqUr5+jV6nvrh40Qr0PZOzjG05GMsTPAKS
-	yp2qnmO1/pOd35sb0BL4GzOuMCstDvpNq9pg+YMizaOz/OZyd1ykI+J1CK35t9rCSn8XM5J5q6J
-	N/YZRQAI4UgCnNgSDh2Ju5CdOzTmiEZR3jVc61kg8qCDEOneTRG7coK+JFOSTMiu2aGEx/ODAVf
-	nq0JnOjadwbgmXxOI6KDy0jcUTl2Tvbsbs5NNnXPYPCQJ2zmtEn6uv2oHyQ==
-X-Received: by 2002:a05:622a:5c10:b0:560:26ac:e803 with SMTP id
- d75a77b69052e-5604a1d86e4mr6883381cf.10.1797477828139; Wed, 16 Dec 2026
- 19:23:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=ERGC5r0q
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=x9oM9UmL7twR8L77W6GWvgBW3jP9ZdNQM7Aa/AgiKif/Q28pYgwWo3oRSvWHokDjlac4woMpam7fa4C62eUU1QRe+4pGX3hDYkJ/4sJ8hm4odSFbMXqU7+CiPPDYucOAkhJmiTnLZIOf3k1DkRW1LefFi2Ox0dyyJIfiX4tGczLSq5jlGgjDKPC1ZOC+QgsIo8U7jFXkJq1Knde30vATs0VOxejUqjB5Y8S3dPz/nYzbNx+22VPxyCpwX7PoJWLXFrNZL0N0nVuy2TAge+qIMqDZdd0bqoTkL35u2oy9aiB8/xKEPNMUOSKBow9pcisU4efunwT/tiRmvmgFlnlbnA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=13q2+JV18oXw1Zjd9c1nKGpdyqcSl9qb3LZ3bPXqoq8=;
+ b=DeuysFOfVZEUm8LHP7HuKpZpvBVYAYHlF+Rt0D8jxrCGguTPVNNP6yh66nytVAyMSY0XwcpRd5mLQjFdAck89d8zjuw0v1CeYphhopKezXC16VT/HpezeFd2lnlbShYvboR8Ttm+hnuWu/BcOJM0/CuOGUfMwPvpSt2sHGKyuq3ElVo8Y3b5EBJftea7vCU87BXyzqnRpZuhUyc4bm+UsOLiuDmO1J/aOwgcCwx5R7r2+WIgGw6HTlx/72hwMC3B7E/HcR4nzwc93jdAFtNLEjuxJ1dfQchSJOWBjHqeVOCJpjuVnvUkTrWrf9XEDFWJJQ179RbqiLOV9KSXE0y8uw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=13q2+JV18oXw1Zjd9c1nKGpdyqcSl9qb3LZ3bPXqoq8=;
+ b=ERGC5r0qUR6aQFZLPfekWXkihpsaS/sMVBWrZNWDhIsE1UM/99yfXzZUjWdBy+bVmMjlSBPuiZBQVRhfLgkNzysXzzTtyuEOG1EN6N+TffzGl8GfExEwRo8E82bDft0z20DbAQAErV6vpXz1i/qt/L+FmcrzNiXQDeZXukvigEZolts89YmDiQZBd+jhv5q4eyv/MwjvsW1nCzrlE/a0acEEwiKIjK0FHDRh0jnK929MNQtjfaB/v0XQXEPJl9UsSCv0WbTbZP4pc9Di1h5hO1EUwGmy9EMWLgfufJpMO4uf4mYLMcKVHV6xOzRl4C6MKC48ptQIyznasAKJYn7mmw==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by LV8PR12MB9642.namprd12.prod.outlook.com (2603:10b6:408:295::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 17 Dec
+ 2026 03:23:44 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.018; Thu, 17 Dec 2026
+ 03:23:44 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Subject: [PATCH] hwmon: kfan: don't build up channel list manually
+Date: Wed, 16 Dec 2026 21:23:33 -0600
+Message-ID:
+ <SN1PR12MB2528EB625BDA1167959002E5A55D2@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0PR04CA0067.namprd04.prod.outlook.com
+ (2603:10b6:610:74::12) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261217032335.264180-1-chernyakin.victor.j@outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,170 +94,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216210357.1287996-1-namhyung@kernel.org> <20261216210357.1287996-14-namhyung@kernel.org>
-In-Reply-To: <20261216210357.1287996-14-namhyung@kernel.org>
-From: Ian Rogers <irogers@google.com>
-Date: Wed, 16 Dec 2026 19:23:36 -0800
-X-Gm-Features: Aa3M54rVedVA5U8pBw6SKgUZdP36rUSwp_zEkezvauUO6QkF0PjIRu9G0qa7c5M
-Message-ID: <CAP-5=fXBejkx3cJ6G4rzg=+PyhVe9ardg7TOOqhn7FN6Q=mcow@mail.gmail.com>
-Subject: Re: [PATCH v7 13/29] perf dso: Add read fast path to data_read_write_offset()
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
-	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org, 
-	Alireza Haghdoost <haghdoost@uber.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|LV8PR12MB9642:EE_
+X-MS-Office365-Filtering-Correlation-Id: 68adfd6e-735f-47e4-dff1-08df5bed27a2
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|41001999006|5072599009|23021999003|15080799012|24021099003|5062599005|24121999003|22091999003|25010399006|4140399003|260925184616899003|19110799012|8060799015|3412199025|440099028|26121999007|40105399003|52005399003|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?X4KSxQBaGzC4297RNVQIQwtT6st9E0hokNqigxhdrbi04UAYEAuFl7Kz8bXV?=
+ =?us-ascii?Q?FjUFVVDomZijk3Ofj52V++4zCirSW7B1X5kg+n6FvBTv+SkXebtQj+3l9GBe?=
+ =?us-ascii?Q?f2dRC6g72/IGiWQhiFwJlKMYQFyU47u/uNxWZNgsnHO9C+Y/Vl52+wkd3YR/?=
+ =?us-ascii?Q?V55iM9a34YOirQghQr2wskQQLcYkRW4OMRkZilk1jIfFdwiiFvxekE54oR9H?=
+ =?us-ascii?Q?gFHAE8K0cZpl5U3aGYBeHcz8kIUIetyDYYFkejNHr0w9XZn0UIIWixRzLAbh?=
+ =?us-ascii?Q?gE89pjDXTPvjDaRnY11I0coXn3L4PUfAWh1PfU0cZt3CBkVw6hIpokDtRtfx?=
+ =?us-ascii?Q?mP2CMiRezeo9TpI9l8Bt593HE/4Mqdx7Tpyv2U+5QDB/omj1NxdOzFP+uMLd?=
+ =?us-ascii?Q?rrFFg7seYlF2risLm966u+29Qyx0suJ6Xrdr9RrLovpEt1+rJCzDwqvZJbIK?=
+ =?us-ascii?Q?XMuEsgLx+hwG8JMXet2z2O3IgcXretCm4MkDfA9RF8B5fOzl0Bn6kAG/Tmhy?=
+ =?us-ascii?Q?MKGikyTCmkX1HxM6ZqiFJkPm44CZ/yM/0MFDiDj7yJAOY/h7lyTAw8J5Aw0f?=
+ =?us-ascii?Q?qi1XdqKEFzopaNhIjoF/7vKc1Lfywf8SKYeT5DmwATZl/X5Z8pg8FHw/zbtl?=
+ =?us-ascii?Q?o/VIjbY710SeatSd5/6zlSkaGJngJPekvQb5gwTBMWBAcgi6O/18j1mQdKPT?=
+ =?us-ascii?Q?yzivX0T9rP2jGeBVHWWj57a2v+TCvyNkjDEtueC63XMU8KXY253AZUN3WGk2?=
+ =?us-ascii?Q?MFc9kTLkgJwRX61c03EKk7seG5+hc92/hDUTuH4NAsK0A6+nXA9XWXv7sGon?=
+ =?us-ascii?Q?PFnyBj6iyW8z3OGX0XUIWA31aAhVNOeSFdkghquhQby76PeH702Z+U0OJBRs?=
+ =?us-ascii?Q?Z7Fq/4gKO5FDeBQH6H7wVQgFIyQAzxInmfjdpopANxZ2bPgBGWqx4HbsVR5P?=
+ =?us-ascii?Q?2H1XmxALt2q+RrCuGJXSyJDum6cxObTuno0OBpuRiEfXu/DsvzuYjxsNJJ9z?=
+ =?us-ascii?Q?wQEf8pOqwzAlKKtKZvjxqovwB45ASKMxK9nZNh4IneLWdEoSsPF9hJXpcnGg?=
+ =?us-ascii?Q?LdFmY5SycZnJOPtripFi7jmOEgIrST/sQEN+yFLin5K4k4nNqaO7nnaDKF0C?=
+ =?us-ascii?Q?8k54HdUATsAW?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?hd9FuUunHOiwePedyGMdOr1dU8pyBNNe51Nvaa6/AQ/8ydrAiBAErHVKRJAr?=
+ =?us-ascii?Q?vNTLleAcYdlqm1N+I61l8FRE4I1ae1ZmOt3EVcBKjML4PihLu8DbngwZ352R?=
+ =?us-ascii?Q?UlPGZHfA+4R58KS/RPAmdTQASk5g+Tqoni8v3+GHUCPfQ3RtApsJsKHIUA4k?=
+ =?us-ascii?Q?29dhNsX4JUazYGF0cn3qtsMfaKuBz2e3RIN4mcQgQysotYKNYEYcRE23Rr2V?=
+ =?us-ascii?Q?0BuTdKVEfltWSAfViotkawdu+jLo4bEaqIQvDMNvknVtZL9N7N6Xo0nIH6Td?=
+ =?us-ascii?Q?7wpETJuqNFZbc34PDFf7dXna1xCtG2llnGg/0Q2h9njkELmioYxxYTxwm7do?=
+ =?us-ascii?Q?DOwt8NVvGBP4OLp/ie2wUgI47XBKbLPdJs3EUw0dRJC/H8jBiRBsf+v7sYzv?=
+ =?us-ascii?Q?flRmdnluDB6sOp1Psfy82SuzJoFAHffIRpINoJxbwXcSqPXfINZV/fo4VRV4?=
+ =?us-ascii?Q?CTtLqh14kEwiG49dDZxO2K/YH76K6o0gKRGe4ga72NDBRIErwt0j9QTAhJJi?=
+ =?us-ascii?Q?8jrXd8XsjTwtJzHz3rrVXLzyw7nRR1KVfyovT+h7LQlNiQCg1V3D49SRFj6o?=
+ =?us-ascii?Q?yF272NSPS9G7GknIkKQxF5MUwka338GJG3YhXlIszcFLS6+moDBfKGRj8n7H?=
+ =?us-ascii?Q?bRzhueU5QZIFPwtAzcVdaKNDJq/l6IFbq4bNBsqA00bbe57wh+RNfOc6kzKV?=
+ =?us-ascii?Q?Gux6sj7Bwd0XY6XWR1gCgLGpLO67UPoJSBKEilQaVB6c7035Q2ziZo6cvPUa?=
+ =?us-ascii?Q?gIo8q57ZaAvuEMQJQB4iGx5LTfLY07v9pDnLubXFg94QJLKLUrr5KPz4sSvZ?=
+ =?us-ascii?Q?QVICla4MpExQelxOJBmzivlxFFddLPaHWf1fhOfWSqZU8TO8k2QrTGpsqq1p?=
+ =?us-ascii?Q?B5v6igKC5nn01w6R0L77qtU4Ts0WiHXc1OyVMMQo/IgmQEpc9QaNv/PcGEjZ?=
+ =?us-ascii?Q?laJzrVf/x7mJ5Om9kIMMWRA3HbbW81LGVtHExENqiMnKu/w9UpCZ68KXuELG?=
+ =?us-ascii?Q?lU9Ur/U1GAeUXYsvBo2T/t6+omzLzyrsLVcCIqFj3nlrrN8uDVm7rfySM7TV?=
+ =?us-ascii?Q?mJPlE/gR3rZwKECXnDbondEjhZKlh7p25LIz8jhyxjjYVNZb/Zfa4HA3Q3Iv?=
+ =?us-ascii?Q?5bpRJ+aBDZRfiT0tQ1NuVllA063OAns8Rst5Px3A1HdpUGR13mrJD6rg1ePy?=
+ =?us-ascii?Q?D6D67YKgM+1Jdk7IAmoLNQj/S46TJ3HMqwJEPpdAuH57fki9zz7GOMMo6vfD?=
+ =?us-ascii?Q?dinn+MdiYF4YuQeNNgupmSHDmVQH0Xxs2fzey12HwUgLk56NIc1FMgl5VJCQ?=
+ =?us-ascii?Q?xinbJdCRl05MY8OGmWkAp07Ddco27KRb2xLuvhXgbC32yGRHESHBP3VAhUsL?=
+ =?us-ascii?Q?0jD9s6ww+vKUP1PHQbRJlcVM6m8lu+ZsPzA9JE7vaeiI9sNfHQ=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 68adfd6e-735f-47e4-dff1-08df5bed27a2
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 03:23:44.6603
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9642
 
-On Wed, Dec 16, 2026 at 1:04=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
-wrote:
->
-> Every cache hit in data_read_write_offset() previously acquired
-> dso_data->lock for reading in __dso__data_file_size() and then acquired
-> it again in __dso_cache__find().
->
-> Factor out __dso_cache__find_locked() and add a read fast path in
-> data_read_write_offset() that looks up the entry, checks bounds, and
-> copies cached pages under a single down_read(), falling back to
-> cached_io() only for uncached remaining bytes.  Also reject negative
-> sizes upfront and clamp size to file_size - offset so reads crossing EOF
-> (such as 4 KiB-aligned symbol tables) return cleanly from cache without
-> falling through into an unnecessary cached_io() call at EOF.
->
-> Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-> ---
->  tools/perf/util/dso.c | 74 +++++++++++++++++++++++++++++++++++++------
->  1 file changed, 64 insertions(+), 10 deletions(-)
->
-> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> index 368ac76a568587be..4b2153a02e42177e 100644
-> --- a/tools/perf/util/dso.c
-> +++ b/tools/perf/util/dso.c
-> @@ -1293,16 +1293,14 @@ static void dso_cache__free(struct dso *dso)
->         up_write(&dso__data(dso)->lock);
->  }
->
-> -static struct dso_cache *__dso_cache__find(struct dso *dso,
-> -                                          struct dso_data_entry *entry,
-> -                                          u64 offset)
-> +static struct dso_cache *
-> +__dso_cache__find_locked(struct dso_data_entry *entry, u64 offset)
+This driver wants to conditionally set HWMON_F_INPUT on its
+fan channel. It currently does this by manually building up
+its channel list, but it's simpler to define a constant channel
+list and conditionally return 0 from hwmon_is_visible.
 
-nit: Could we carry forward the compiler context analysis annotations
-something like `__must_hold_shared(dso__data(dso)->lock)` ?
+Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+---
+Tested by compiling.
 
-Thanks,
-Ian
+---
+ drivers/hwmon/kfan.c | 41 +++++++++++++++--------------------------
+ 1 file changed, 15 insertions(+), 26 deletions(-)
 
->  {
->         const struct rb_root *root =3D &entry->cache;
->         struct rb_node * const *p =3D &root->rb_node;
->         const struct rb_node *parent =3D NULL;
->         struct dso_cache *cache;
->
-> -       down_read(&dso__data(dso)->lock);
->         while (*p !=3D NULL) {
->                 u64 end;
->
-> @@ -1315,10 +1313,19 @@ static struct dso_cache *__dso_cache__find(struct=
- dso *dso,
->                 else if (offset >=3D end)
->                         p =3D &(*p)->rb_right;
->                 else
-> -                       goto out;
-> +                       return cache;
->         }
-> -       cache =3D NULL;
-> -out:
-> +       return NULL;
-> +}
-> +
-> +static struct dso_cache *__dso_cache__find(struct dso *dso,
-> +                                          struct dso_data_entry *entry,
-> +                                          u64 offset)
-> +{
-> +       struct dso_cache *cache;
-> +
-> +       down_read(&dso__data(dso)->lock);
-> +       cache =3D __dso_cache__find_locked(entry, offset);
->         up_read(&dso__data(dso)->lock);
->         return cache;
->  }
-> @@ -1644,18 +1651,65 @@ static ssize_t data_read_write_offset(struct dso =
-*dso, struct machine *machine,
->         struct dso_data_entry *entry;
->         u64 fsize;
->
-> +       if (size < 0)
-> +               return -1;
-> +
->         if (dso__data_status(dso, type) =3D=3D DSO_DATA_STATUS_ERROR)
->                 return -1;
->
-> +       if (out && size) {
-> +               struct dso_cache *cache;
-> +               ssize_t r =3D 0, ret;
-> +
-> +               down_read(&dso__data(dso)->lock);
-> +               entry =3D dso_data__find_entry(dso, type);
-> +               if (entry && entry->file_size) {
-> +                       if (offset > entry->file_size || offset + size < =
-offset) {
-> +                               up_read(&dso__data(dso)->lock);
-> +                               return -1;
-> +                       }
-> +                       if ((u64)size > entry->file_size - offset)
-> +                               size =3D entry->file_size - offset;
-> +                       while (size) {
-> +                               cache =3D __dso_cache__find_locked(entry,=
- offset);
-> +                               if (!cache)
-> +                                       break;
-> +                               ret =3D dso_cache__memcpy(cache, offset, =
-data,
-> +                                                       size, true);
-> +                               if (!ret) {
-> +                                       up_read(&dso__data(dso)->lock);
-> +                                       return r;
-> +                               }
-> +                               if (WARN_ON_ONCE(ret > size)) {
-> +                                       up_read(&dso__data(dso)->lock);
-> +                                       return -1;
-> +                               }
-> +                               r +=3D ret;
-> +                               data +=3D ret;
-> +                               offset +=3D ret;
-> +                               size -=3D ret;
-> +                       }
-> +                       up_read(&dso__data(dso)->lock);
-> +                       if (!size)
-> +                               return r;
-> +                       ret =3D cached_io(dso, machine, entry, offset, da=
-ta, size,
-> +                                       true);
-> +                       return ret < 0 ? ret : r + ret;
-> +               }
-> +               up_read(&dso__data(dso)->lock);
-> +       }
-> +
->         if (__dso__data_file_size(dso, machine, type, &entry, &fsize))
->                 return -1;
->
->         /* Check the offset sanity. */
-> -       if (offset > fsize)
-> +       if (offset > fsize || offset + size < offset)
->                 return -1;
->
-> -       if (offset + size < offset)
-> -               return -1;
-> +       if ((u64)size > fsize - offset)
-> +               size =3D fsize - offset;
-> +       if (!size)
-> +               return 0;
->
->         return cached_io(dso, machine, entry, offset, data, size, out);
->  }
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+diff --git a/drivers/hwmon/kfan.c b/drivers/hwmon/kfan.c
+index f353acb66749..89335899680e 100644
+--- a/drivers/hwmon/kfan.c
++++ b/drivers/hwmon/kfan.c
+@@ -31,14 +31,6 @@ struct kfan {
+ 	void __iomem *base;
+ 	bool tacho;
+ 	bool regulable;
+-
+-	/* hwmon API configuration */
+-	u32 fan_channel_config[2];
+-	struct hwmon_channel_info fan_info;
+-	u32 pwm_channel_config[2];
+-	struct hwmon_channel_info pwm_info;
+-	const struct hwmon_channel_info *info[3];
+-	struct hwmon_chip_info chip;
+ };
+ 
+ static bool kfan_get_fault(struct kfan *kfan)
+@@ -150,11 +142,13 @@ static int kfan_read(struct device *dev, enum hwmon_sensor_types type,
+ static umode_t kfan_is_visible(const void *data, enum hwmon_sensor_types type,
+ 			       u32 attr, int channel)
+ {
++	const struct kfan *kfan = data;
++
+ 	switch (type) {
+ 	case hwmon_fan:
+ 		switch (attr) {
+ 		case hwmon_fan_input:
+-			return 0444;
++			return kfan->tacho ? 0444 : 0;
+ 		case hwmon_fan_fault:
+ 			return 0444;
+ 		default:
+@@ -176,12 +170,23 @@ static umode_t kfan_is_visible(const void *data, enum hwmon_sensor_types type,
+ 	return 0;
+ }
+ 
++static const struct hwmon_channel_info *const kfan_hwmon_info[] = {
++	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_FAULT),
++	HWMON_CHANNEL_INFO(pwm, HWMON_PWM_INPUT),
++	NULL
++};
++
+ static const struct hwmon_ops kfan_hwmon_ops = {
+ 	.is_visible = kfan_is_visible,
+ 	.read = kfan_read,
+ 	.write = kfan_write,
+ };
+ 
++static const struct hwmon_chip_info kfan_chip_info = {
++	.ops = &kfan_hwmon_ops,
++	.info = kfan_hwmon_info,
++};
++
+ static int kfan_probe(struct auxiliary_device *auxdev,
+ 		      const struct auxiliary_device_id *id)
+ {
+@@ -206,24 +211,8 @@ static int kfan_probe(struct auxiliary_device *auxdev,
+ 	if (status & KFAN_STATUS_TACHO)
+ 		kfan->tacho = true;
+ 
+-	/* fan */
+-	kfan->fan_channel_config[0] = HWMON_F_FAULT;
+-	if (kfan->tacho)
+-		kfan->fan_channel_config[0] |= HWMON_F_INPUT;
+-	kfan->fan_info.type = hwmon_fan;
+-	kfan->fan_info.config = kfan->fan_channel_config;
+-	kfan->info[0] = &kfan->fan_info;
+-
+-	/* PWM */
+-	kfan->pwm_channel_config[0] = HWMON_PWM_INPUT;
+-	kfan->pwm_info.type = hwmon_pwm;
+-	kfan->pwm_info.config = kfan->pwm_channel_config;
+-	kfan->info[1] = &kfan->pwm_info;
+-
+-	kfan->chip.ops = &kfan_hwmon_ops;
+-	kfan->chip.info = kfan->info;
+ 	hwmon_dev = devm_hwmon_device_register_with_info(dev, KFAN, kfan,
+-							 &kfan->chip, NULL);
++							 &kfan_chip_info, NULL);
+ 	return PTR_ERR_OR_ZERO(hwmon_dev);
+ }
+ 
+-- 
+2.53.0
+
