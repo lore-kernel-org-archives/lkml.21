@@ -1,116 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472597;
-	b=hC0fUrYpW1dJbhuwG9T3Ic/ij/e9oDeH/dMAxtmu0fjJ+XCyL3YMlCuDGyPNcRs0iVgt
-	 RWDLRZ4Q6qiA0oRuuqm4fTcL+ZPk4UoAb7kBFkyWVPf3E4NgwXWru0yTTGAkQxeMkfpyi
-	 e6N58WNjgxJbukhKqG6XelO2H4YTj5Xcgzr5spKqc3w9s9pBzb0iJmCwPp4lczdF3XGFJ
-	 m6Wu4NUUa2rAueYSlEyJkpdkNsEaln5LrtiVb0hSovpjXKNL2KBNIX58ewGIxy2KFd7ld
-	 mOAetHWfv5l6yxUCmSSior43nuHEjf4ORFaoIvRmvMbDUb1Q1qerTKBRB1y5klxAfhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472597;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fw9+TaCxqmo6/qYkBjfNBWLmPT9XFIbAbslm8UJG79M=;
-	b=DZJvgAzWEDEr1BM7oKXz5pfZss0B3P8X6gn9wOROI51WjbmR4T5t/m7zola63iTtTini
-	 iA7Q1djqiTrLZBzBNwNWbE8DYXysUSBsWB3XJTLxlL+KU9Hsx2fWLt1UEwnsmkjE2dYmm
-	 P2bbFmGLErkx4D+CDX3FvH5lzQCkC9ZLd8atBWq+v9/VSEdCwe/Mmxnc19xVZAv69kmtI
-	 M7OpJO8lB5CHnqZa7lBr119wT5fGk4psvp2NkZxdb0BIhYfRZ1RNd1xunLHtWH+alNQom
-	 uttScE2dfW4ZIRAJQXQkfu6zsT2BSe5raTsB+0BkIN+4MUGIJLMjVdH2uN98UxDOk+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Zqwx/bMf";
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797472743;
+	b=cJR2ap93Y0tnsnXnPqr3wPZhUegfcxznH0mDL88ZQMh4mJBooNBUGkFWxIzjvKoch4V8
+	 wc1Y3j6g4XHzYhwXUbEt1gN20I4HbLM/vuU13OSX56W8Yam4rBdECpmcMRBVm5aK5hbCF
+	 Oj4sKOD68XX/8LvZlgKJPJQec6Bs548oMxNRJpDbExANYN1iJAaOene6x+IG9CFlTUJzZ
+	 bDF2G653EBhYfYWVWYEMSMKvY8gHIgbmUupY+e1WF+Z7p+2cL9DXxE0gUUoMiMKFSl3uL
+	 osDUpM9WeCX2E0V9ScuvyS/KvX5nZiEnECD26xICBman3gE3pj03/Le488i5JlFqRnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472743;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5VgNupP/RC9FBrqfNDVyOMBXudpxDLttuy5LFJ26pac=;
+	b=PLPCD1ZTNfosP2i3qnkWUA1kOGpgl6CBiN702xZnrdU2txrSLP9DpKR3UtA8EZStXx6k
+	 //d22n32ZM4jq8uMq5uCPAq87xS6gYEFS4RmnwMYSnzH0QpH23+bdwOoxfkc57YB0tS5y
+	 oCu2lQmlWJhaUXbSOKe7IqR4aeKf5+Kz5IHESoTo54Xko8Uj9jAVkyGRNI2av8jDQm+Vp
+	 +kezw81oD8Wk0JBopP+fr+XqgE3eSVjZ6tW0tUoB3vpxePULiJ3xwV67cgDEfMcDwLVfS
+	 fYXe9pRx4aRsTnD07MvoFZArxhaot8Lh/pW9JxspBEwx1+CeNM2QOsYvLpTJF/sV9uQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=KXDAya7U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.55
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013055.outbound.protection.outlook.com [52.101.72.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614B2606A322
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 614B2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AFB606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:59:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21AFB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zqwx/bMf
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so2560261fa.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:56:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797472595; x=1798077395; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fw9+TaCxqmo6/qYkBjfNBWLmPT9XFIbAbslm8UJG79M=;
-        b=Zqwx/bMft/h9nNZotQL1wK7kZ+Nvz6mATrvuhMY1DS+La7b0tSAB+lD2RyudrkXa2H
-         FT75u4PKbGQM0BxehVFj6eLZHsfkpfj/8939DWdcbsqK7/TV0KIQ2BImwwXs5h3Pf+kW
-         IVG1KJ9vI/CtUOoKYtV+5s6tZQuHSqycbwaRxxToKNbpbsoKp7CZqrQ5SEsXuwbRM0Qf
-         VdnJKtnge3PRNAk5C9h63R7zvgvsUPekkgx+WID9EFcEKoZWhT4asAnLLMgK6+7Jdgu4
-         v1eoDoTAEy9cBQy+GoO+exEJl4/H22uVGkbmLNYx0HdWYqnf+uj+UC2M4l0ZfFW0yHlp
-         SsKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797472595; x=1798077395;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fw9+TaCxqmo6/qYkBjfNBWLmPT9XFIbAbslm8UJG79M=;
-        b=WrKT39HwQxe70yN79y0stTuAgFP82EJBWYupKTZftaqVfahaxIne+65TZhibH1VGI7
-         ZTegJvG1TWqRboacSrmO+GGX7J740/+hGCuSvrFe9BGEtbRhgrwzFiCryMgu7UBadQ5E
-         ky23+GyLnPEiabk6A9zwrFIC4DX5V5YfpmcwQsyFmaM7CO33g835/QcQ9Y0sFSa+c1Ly
-         R8o3WKsh9WuF60+IgX/XPET8un9t2vZ8XxDDeeH+G1Q7EdgSPOhChKURU1cKlXbid8Of
-         UepyM3Er8tYNIKrrzsnLTrobKdXC1JeONP/s7g7LrHiwfv40p3XMrtBvxsoz69L4iBNl
-         XoVg==
-X-Forwarded-Encrypted: i=1; AL+hErFbySDmTQZ+cgEwdybEgNTQja4r2wTYhAmAUb2JSwWxlll4NjqeEqxEzEBrCVA4kCD8WEEtKfdHfpt2awc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9n3wa7yJ3fMHYVDVwGq+ScGXBL1Ot+P7maQ3QEFCcffoIFjrs
-	GQOp5Dpsrn9E0xMewqq53CTyZ2f3dpI1/q3eG3eFH0Pn5UMntALFjJxC
-X-Gm-Gg: AZFdTZflIMR2Rr8JlRT9tFX7lAElfJiDFP47kif/DwFpg8ceRDn3ZQZJ6RHEwPPJYDJ
-	vA5g79tFmasUMJOGzE3Rwei/96OReGkA46NJyj1ymo+Y/LqsMoS94wd8x3pwm8ixu+BzYlj3yzN
-	cyZB3Dq+XC7qpBIuHahqhLXpz3Lk4G3a8+mKPuqySoWzfFDnZi+dDes3tGAFCnNTvE5S7ZMljyF
-	FIDJfbhPyPGo0ODVc/gNP1D1/b8AW7ou4cu4nOWIQsqrCP07GL+pTADhzvWCg3l2YKiChHUTxTA
-	NdbZP0QOF5fIyyqjBA5Qx5Y/DQmehr4M3TL8yFBFSr5vFVLmo2UDO6FMzCvmJW3ftnEJ0xvteH2
-	48kKDb0XRvabsYYXhLjdfgS6ddWidmAv9t6b2O/EQgbZviNj0n556MPDUIYOjVCtQ32u0sJR17v
-	i63NiRy32wUNCglrY1caQsTe5ucqiU4wbgCAZwWpokjfs2PyJiDuIYivHGXgYdT0EURmmzCtGBP
-	GnPUNRqjFf2ZhkPYpwhQloyAPoDJ0SYGtZ/wW3tIKRGKHwoonGdkpGwxRF39mTXe3fN4ja3Td3d
-	q6A1RWZMklPhyV6xX4hNOZQonRGfvjO0lERZclBZghWlT6OrTeudwJf0QyJdLeOz7i26JxFcVkw
-	kCOmqCLP/LUqyKPzavQOpIg==
-X-Received: by 2002:ac2:4f0a:0:b0:5c1:4c4a:f026 with SMTP id 2adb3069b0e04-5c55ac691e6mr95437e87.4.1797472594323;
-        Wed, 16 Dec 2026 17:56:34 -0800 (PST)
-Received: from localhost.localdomain (nat-239-161.ksat.no. [192.146.239.161])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040d1f4sm1468166e87.55.2026.12.16.17.56.31
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 17:56:33 -0800 (PST)
-From: Odin Bjerke <od.bjerke@gmail.com>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>
-Cc: Odin Bjerke <od.bjerke@gmail.com>,
-	bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiri Olsa <jolsa@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Shuah Khan <shuah@kernel.org>,
-	KaFai Wan <kafai.wan@linux.dev>
-Subject: [PATCH bpf-next v2 4/4] selftests/bpf: Add uprobe_multi fork removal test
-Date: Thu, 17 Dec 2026 02:55:44 +0100
-Message-ID: <20261217015555.30191-5-od.bjerke@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217015555.30191-1-od.bjerke@gmail.com>
-References: <20261217015555.30191-1-od.bjerke@gmail.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=KXDAya7U
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QQDb0CFsMfhYGVxyntaqkCZ518jLtznAKztJ+DKxUgDwcCrBGhYXre5rViqT2iKQqFEk5t1WAfvrNTxnj3ErTVzgEkA7p2mH3B39AsxuFlt8zn84DsoCVo41s0ZDtecg+FqCNWOCyo8AaJkM+c+yo3C1T0s/X03DJAqz2JcxUZ1DqJhqPOuYgAPzDHXQ8xR6Rx+sva066i5evl37Rv8vL0iLSLtr4/BNmUYvC/yA+h79HWdv1kJEKYcVO9EnH6hbUrX0dd1kUXtDgI+K5D/Qd9rCpTAEd1wPyTeA+RQ6bqdmW/GHvy6vlsi9FAyG1wcSbr4v+tkMcYQVYXBAdAvcvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5VgNupP/RC9FBrqfNDVyOMBXudpxDLttuy5LFJ26pac=;
+ b=XtABDLR9WT3+xYicBQUagmE+xEVRunAYwr7/I002sRh87D/ZFmUizk0/JQfSNKL6snVY2p/dmNrvPXE30hY88rh98w68BjnqV8B3n3+2hFZGFF5+h7NaGiRVNO4PFXGAWMX5tDuTJifQRDCK8BmlSb+AK7jxbMfykivE2aq6rWd4AcqJNuAPIGAgN8PsOtox5Vv2Zh6Th41eTiIiRU/ycNUR0rqcvsb034lL2NGI0unKGYgVz/RfmYY65K3x3uXA5nDLO8FIXv5L1MQhiTa9NENsx/cFhzbo/190JVqf2aM2fDPbYIulShD2odbJFjffvzMUDdCHckej1/znGLGl1Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5VgNupP/RC9FBrqfNDVyOMBXudpxDLttuy5LFJ26pac=;
+ b=KXDAya7UVYGme8ZTD2uMm+AT2sUcMpapBV3JpEujTuPF8qDjOpaJqtifxyX7rVgU8rvwhrPOYxOZdSGdh735fZQJAm1DTX5U0Hbc/wLM+FkqmmWOuHP8JXbzmar6t/XUk1/Xju8hyjC4DGqwVCAI2XvvWFgefmJfqAu1cS5kwq4zhJaZkHTPzp3dYI6bP0vHaJTI2vecM11xDIvweft4B2i70MMw40gUEo37N5ODEPJ5tqYt9IfYk4YaMmfmP1t72bnDjp1/biUR+Gc5QNMV5QDAvefqQgygzXP7v9OVTXnb/hV4KUmUwJ8Rcnmclpf+c/zwg4rSbvP9xPaKkPkDEQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by DBBPR04MB7723.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 01:59:00 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 01:58:59 +0000
+From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+Subject: [PATCH 0/4] regmap: simplify error handling and add a reviewer
+Date: Thu, 17 Dec 2026 09:55:12 +0800
+Message-Id: <20261217-regmap-misc-v1-0-ed065201eee7@nxp.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAFBI2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nz3aLU9NzEAt3czOJk3dQ0M+NkEyNDM0OTVCWgjoKi1LTMCrBp0bE
+ QfnFpUlZqcgnICKXaWgBzLR+SbwAAAA==
+X-Change-ID: 20261217-regmap-misc-ef63c421614e
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
+ Peng Fan <peng.fan@nxp.com>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: SG2PR02CA0124.apcprd02.prod.outlook.com
+ (2603:1096:4:188::9) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,202 +97,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|DBBPR04MB7723:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d715422a-e057-4680-96ba-2922d97b270f
+request-id: 5ee57a04-f133-4439-9074-08df5be15128
+X-MS-Office365-Filtering-Correlation-Id: 5ee57a04-f133-4439-9074-08df5be15128
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|19092799006|376014|1800799024|366016|18002099003|10067099003|261028144727099003|261021121427099003|261022105027099003|261026140227099003|261021123027099003|261026121527099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	sT1ALrf9B1EZ8V1MCjZqHs3TUHTJOUuZxBcFcbnqgNhhZGOi5ycdx0T8TyrXzxAlI5aNbswOc2LXuHofDU7E5NjWnW5HZIls0ohWRJIbJ0+UBt+kWbOwH6/kr1E/M9dlR7CSW+9PVGhRPW85SLYXF/g72Xf5dHorIyJ8aFp6BDtGOTrDE6e5qj1P/wjZv0MoXwzHDwLUo//q4/85NxMWLRjDvOhAhy1h6yQZHTZhrTb7xn+eq5e1uXgyoJ24Dox4iCTIUOQQmX9/yNbkwDcm28znyf6Ym6ELgPxVNfk9MXkDUickBiFl8cYtUP7nBKkPifhV/QxlsRjMPkWOFVwOFTN7wafcUsvUiDD5wPN64WvYvHU90m3lPccijGKfWYWqhHuXyRF/oVqXj4FaMInfsf8Z49Xovd515likjB+Y+3ndxbUtN08p3TUiR+X4QLVITQQxkt2HZ4mGPY9ONC8yDf0O50lATlP9QARffWLUgztP6lq3SamYyfdSwCORQVtWTdVdKBn03UqML0IyE4JbPIHjyG2AnB68ejVHXpgYYDsCEeo1IieM2a4LRbQDHX016WlfwZJlxkoXxozgNxNt5wvNOCTWtNJR0RpxHhFzh6A1ZBXkBQiCsicP6g8UH2GS7ItQddkH9mdtELnVHQGrGLnRLWvzMP7ejFGeM0Mzl7M=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(376014)(1800799024)(366016)(18002099003)(10067099003)(261028144727099003)(261021121427099003)(261022105027099003)(261026140227099003)(261021123027099003)(261026121527099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?R3BYYUxtaGZEOUQ5K01pMFl6TVYyeU4xMnRkT20wY2tCRGZZRHhIWmlBa2c3?=
+ =?utf-8?B?MmZGUVlLZlhWNk9ZNTYyM1MrbnNiK2JBZFVTc1YxVHA4TlVKRG1sUTZsU2N6?=
+ =?utf-8?B?RUhDVWlxRmJNYi84SG10ajMvY2hZc3lmTjJKRGxoYlNWdWkzNGR3VFM5WXpt?=
+ =?utf-8?B?VVU3NC9yc3R2UGJXQjRoWHdjbnd4SGNSeHg1UDBBdEQvOTRkVnJYZkxWKzlB?=
+ =?utf-8?B?RjdRY2hZbzJoaW9BWlloUU9EVVROb0tVRkhPU1J0bTg1ZUxzUlBoUlZnMEcw?=
+ =?utf-8?B?UFJESE9KRkFrMDhuamJML290Mk5ybVVHWUhyZHIwZGdnYVkxYXZRTUZIQlli?=
+ =?utf-8?B?ZVk2UWNlUWNsdUtWL1NQVXpNN1p0dzg0QkJzNy80NTg0Y3FJQXdCUDREbHlh?=
+ =?utf-8?B?cEduenFBZDI3dnUwdlRIb1h5TTRzUldoLzFmeFZTTUxXVzZNQW05c3d1UFAz?=
+ =?utf-8?B?bzl6M2g1bVVXWFhrekZkaXdHVFpjMG5zYkxRTnFlK1VueTdzWnJSdG5uOTlI?=
+ =?utf-8?B?WERaU1orTXRSZ3hwL1c2NysrVGtPVFdJN3BVdy9VYXNiL0Z6dnl3VzJpQVhS?=
+ =?utf-8?B?bmZaK3NmM3hqUzFzU3BBRnZ6MTcwWXRTNXRqSnlESGg5eXZOcWR1VTh0KzBD?=
+ =?utf-8?B?enI3UGpmK2ZsU0dWQ3dCN1ZjeklYREZiSFRSRTI4bVFLL3VIOFFHazM0Tmxh?=
+ =?utf-8?B?ZjcrSlFDU0RtWnVzMFRObFdPUHQ1eThiVlpnRzdFTnRvN2FaUjRGdlhPZENy?=
+ =?utf-8?B?enNoRXhpckpDWkZVbmxyYXJMR1JPdVFTZDZmNVNmMHNHenJDaXhmWUhGWmQy?=
+ =?utf-8?B?NFNSUi81Wlg4VFdCcjJDVmV4Z3BZbkxKVno1WStGMTV1T1NWTDZXTnZBL3k4?=
+ =?utf-8?B?N09sRVRoYWwzNHdZWEVxbFRGRmhVTW9wRWR5aGZtaWdOakRyZkdqZ0dIZnNw?=
+ =?utf-8?B?dmkwWFI5Z0RGdFpKUnlQc01keURHdS8yaFNvcWI2VkxLVzUrWlp0RnRZVERV?=
+ =?utf-8?B?N0dCRE5Ddm5yVVNObGJQNmNCYzR1REJVYjlMZExtSVAwUkdqbkxnUjBUb0My?=
+ =?utf-8?B?UU5leVZUNm5CQzhvWEZZeElNbVlUTGRBc0REeGhjVkdJTmUya21YK09ieTJT?=
+ =?utf-8?B?dG5INWR0U2t0YU4vUlQrOXRNd01BUGU3TXI5cjNHWDdubWwxYVNIckoxWG5s?=
+ =?utf-8?B?SnZTZXRXT1hma0VITmFBeUVabDc0M2xURXdndnpjVVY0cVRmTzNFZEZGUjJp?=
+ =?utf-8?B?d21mWUdHbXJISldRc0lwSTBSbGRqNHNkei8rNmhZT09iRURMQ3M1R1FPaUNm?=
+ =?utf-8?B?ZGY4cCs3bjMvNUdxVG5sRmNUQjVBZUJJOTZFNVE1QXpZZFNQMEtTc1Vzekpz?=
+ =?utf-8?B?cjBzM2JaRC8ycWNJMGtjOEY3SjRCSlNSeDZyeFQ5Szdjb1dKeVdHM3BwZUFI?=
+ =?utf-8?B?ZWR5cm1WUjNTVHhwdEY4dm84dXplVmdRQW1sd3J3SFBUeHhpU0FQcVBiRWdX?=
+ =?utf-8?B?Ry9SOEJNY0ZUMGZ6UHhjWFpRZjBsRkZLdkRNOW9pWW0zVlJaNDZEdG1oOE5T?=
+ =?utf-8?B?RTZqVTUvL0wxc0dxK0ZST25oSStYaGlUcXZyZXh1WXcra2RJUEdhVkF0ZFRh?=
+ =?utf-8?B?WG1IOWN1RnZXbkxCUFRUK1U0Nk5WRTQzbG9qaTMrVmRDc0txOGM1YXYySmJT?=
+ =?utf-8?B?bXhJcnJReEY2SXRsanpaL1JkVllhNDdOOWNtbWNXRE00elB1aHFWY2ZrZ09C?=
+ =?utf-8?B?Q3VjRUJNMC8rY3dwdHZGQlRWV1lzVlc4SDBobnVqaUtzL2lqTEdCWDFSaStl?=
+ =?utf-8?B?dWo5VDBFNHNkcy9vZ2dGREdqU3BiS3FBakI0dWo0N3ZtRUNYU0pEZVlEWW5p?=
+ =?utf-8?B?OTVnOTJXUVhnOW9vM2NkazNKTXo5QVErWHl1SDlFZnF6ZVN0cmQvMEwxT0o0?=
+ =?utf-8?B?K2hXa3E4ckxYdWVvK3VqUnpja1crQ3ZPQ29ya2J1eUdHRDRWMEJXejFKR3lU?=
+ =?utf-8?B?QkxTMkNuVkM2TjYyWVFEcDM3R1FxL01SZVpmc0J1UUNqNldDQm9qeUZQTmlG?=
+ =?utf-8?B?aTNORG1kR3F0K280b3ZMZll1V0NKZ0JmbjRIN2I1T2xHb0VJeWtrbzRRK0w4?=
+ =?utf-8?B?MnFwVkZqWFdKZ2hRZFgvYm1sM2JkVTRMWVZ2WHpxb2NjeWFZS2h4UWtqbWlV?=
+ =?utf-8?B?NTBrYVdENENzL21BN21vRkpyUG92dzZpeVZZSmgwYzJyTmpoaHY5bjA2akk3?=
+ =?utf-8?B?RFBHa2k3TG9JZnZ5TWFTbm5qZHlEVlhOdHNxakdMK3VMK2pyOEVCNWdTaTRp?=
+ =?utf-8?B?S0JwY1o0UktqUXc5K1IrMWVaM3BKdWQyQjQzVFVTd2sxZS9qbzMyYklvQ2t6?=
+ =?utf-8?Q?z1Q/in6o7aPHhY50PGE41qQ+xcAA5zBeoVd6w?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5ee57a04-f133-4439-9074-08df5be15128
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 01:58:59.8645
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ndz/U+GwBfEPXxF6ijviLhJYC4AeQDHKrXMbXWf9LpPAwlZBMabO7l6xRagV+RgJdeED01IvGgrtJO2U6f2zHsUDM+JApjxeCiiZ6lPiuPb+9wbZAt+br0Y/GkQm7tqO
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7723
 
-Add filter_fork_remove: the target's thread group leader exits after
-the attach, and another thread forks a child that hits the probe. The
-child mustn't keep the breakpoint after its hit, and the target must
-keep its own. A vfork() child shares the target's mm, so its hit must
-leave the breakpoint in place. The program must run for the target's
-hit only.
+The first three patches simplify error handling without changing
+behavior. Use scope-based cleanup for the MMIO context and share the
+IRQ chip data release helper between setup failure and teardown.
+Return SPMI transfer errors directly instead of jumping to a common
+return label.
 
-Signed-off-by: Odin Bjerke <od.bjerke@gmail.com>
+The last patch adds me as a regmap reviewer so I can continue reviewing
+patches to the core and its bus backends.
+
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
 ---
- .../bpf/prog_tests/uprobe_multi_test.c        | 164 ++++++++++++++++++
- 1 file changed, 164 insertions(+)
+Peng Fan (4):
+      regmap: mmio: use cleanup API to simplify code
+      regmap: spmi: drop unnecessary goto
+      regmap: irq: use cleanup API to simplify error handling
+      MAINTAINERS: add myself as a regmap reviewer
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c b/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
-index bd826f36d5ba..49f3a7228b19 100644
---- a/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
-+++ b/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
-@@ -1339,6 +1339,168 @@ static void test_pid_filter_leader_exit(void)
- 	uprobe_multi_pid_filter__destroy(skel);
- }
- 
-+/*
-+ * Like uprobe_filter_leader_exit(), probed by one test only: a consumer
-+ * without a pid would keep the breakpoint in a forked child.
-+ */
-+noinline void uprobe_filter_fork(void)
-+{
-+	asm volatile ("");
-+}
-+
-+/* uprobe_filter_fork()'s first bytes, copied before the attach */
-+static char fork_insn[4];
-+
-+static bool fork_probe_armed(void)
-+{
-+	return memcmp((void *)uprobe_filter_fork, fork_insn, sizeof(fork_insn));
-+}
-+
-+struct fork_result {
-+	bool child_removed;	/* the forked child's bytes match the copy */
-+	bool target_armed;	/* the target's don't */
-+};
-+
-+static void *fork_remove_thread(void *arg)
-+{
-+	struct child *child = arg;
-+	struct fork_result res;
-+	int status, i;
-+	pid_t pid;
-+
-+	/* wait for the leader to exit */
-+	for (i = 0; !leader_is_zombie(); i++) {
-+		if (i == 5000)
-+			_exit(1);
-+		usleep(1000);
-+	}
-+
-+	/* a forked child mustn't keep the breakpoint after its first hit */
-+	pid = fork();
-+	if (pid < 0)
-+		_exit(1);
-+	if (pid == 0) {
-+		uprobe_filter_fork();
-+		_exit(fork_probe_armed());
-+	}
-+	if (waitpid(pid, &status, 0) != pid)
-+		_exit(1);
-+	res.child_removed = status == 0;
-+
-+	/* a vfork() child's hit must leave the shared breakpoint in place */
-+	pid = vfork();
-+	if (pid < 0)
-+		_exit(1);
-+	if (pid == 0) {
-+		uprobe_filter_fork();
-+		_exit(0);
-+	}
-+	waitpid(pid, NULL, 0);
-+
-+	/* the target still traps, and the program runs */
-+	uprobe_filter_fork();
-+	res.target_armed = fork_probe_armed();
-+
-+	/* let parent know the results */
-+	if (write(child->c2p[1], &res, sizeof(res)) != sizeof(res))
-+		_exit(1);
-+	_exit(0);
-+}
-+
-+/*
-+ * Forks a child whose leader exits once the parent has attached, while
-+ * another thread carries on.
-+ */
-+static int spawn_fork_remove(struct child *child)
-+{
-+	pthread_t thread;
-+	char c = 0;
-+
-+	/* pipe to notify child that the parent has attached */
-+	if (pipe(child->go))
-+		return -1;
-+	/* pipe to notify parent that child is ready, then of the results */
-+	if (pipe(child->c2p)) {
-+		close(child->go[0]);
-+		close(child->go[1]);
-+		return -1;
-+	}
-+
-+	child->pid = fork();
-+	if (child->pid < 0) {
-+		release_child(child);
-+		return -1;
-+	}
-+
-+	if (child->pid == 0) {
-+		close(child->go[1]);
-+		close(child->c2p[0]);
-+
-+		/* let parent know we are ready */
-+		if (write(child->c2p[1], &c, 1) != 1)
-+			_exit(1);
-+
-+		/* wait for parent's kick */
-+		if (read(child->go[0], &c, 1) != 1)
-+			_exit(1);
-+
-+		if (pthread_create(&thread, NULL, fork_remove_thread, child))
-+			_exit(1);
-+		pthread_exit(NULL);
-+	}
-+
-+	/* so that read() sees EOF if the child exits before it writes */
-+	close(child->c2p[1]);
-+	child->c2p[1] = -1;
-+
-+	if (read(child->c2p[0], &c, 1) != 1) {
-+		release_child(child);
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+static void test_pid_filter_fork_remove(void)
-+{
-+	struct uprobe_multi_pid_filter *skel = NULL;
-+	struct bpf_link *link = NULL;
-+	static struct child child;
-+	struct fork_result res;
-+	char c = 1;
-+
-+	memcpy(fork_insn, (void *)uprobe_filter_fork, sizeof(fork_insn));
-+
-+	if (!ASSERT_OK(spawn_fork_remove(&child), "spawn_fork_remove"))
-+		return;
-+
-+	skel = uprobe_multi_pid_filter__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "uprobe_multi_pid_filter__open_and_load"))
-+		goto cleanup;
-+
-+	skel->bss->pids[0] = child.pid;
-+	link = bpf_program__attach_uprobe_multi(skel->progs.uprobe_multi_0,
-+						child.pid, "/proc/self/exe",
-+						"uprobe_filter_fork", NULL);
-+	if (!ASSERT_OK_PTR(link, "bpf_program__attach_uprobe_multi"))
-+		goto cleanup;
-+
-+	if (!ASSERT_EQ(write(child.go[1], &c, 1), 1, "kick"))
-+		goto cleanup;
-+	if (!ASSERT_EQ(read(child.c2p[0], &res, sizeof(res)), sizeof(res),
-+		       "results"))
-+		goto cleanup;
-+
-+	ASSERT_TRUE(res.child_removed, "child_removed");
-+	ASSERT_TRUE(res.target_armed, "target_armed");
-+	ASSERT_EQ(skel->bss->test[0][0], 1, "pid");
-+	ASSERT_EQ(skel->bss->test[0][1], 0, "unknown");
-+
-+cleanup:
-+	bpf_link__destroy(link);
-+	release_child(&child);
-+	uprobe_multi_pid_filter__destroy(skel);
-+}
-+
- static void test_session_skel_api(void)
- {
- 	struct uprobe_multi_session *skel = NULL;
-@@ -1589,6 +1751,8 @@ void test_uprobe_multi_test(void)
- 		test_pid_filter_process(true);
- 	if (test__start_subtest("filter_leader_exit"))
- 		test_pid_filter_leader_exit();
-+	if (test__start_subtest("filter_fork_remove"))
-+		test_pid_filter_fork_remove();
- 	if (test__start_subtest("session"))
- 		test_session_skel_api();
- 	if (test__start_subtest("session_single"))
--- 
-2.50.1 (Apple Git-155)
+ MAINTAINERS                       |   1 +
+ drivers/base/regmap/regmap-irq.c  | 152 +++++++++++++++++++-------------------
+ drivers/base/regmap/regmap-mmio.c |  23 ++----
+ drivers/base/regmap/regmap-spmi.c |  27 +++----
+ 4 files changed, 94 insertions(+), 109 deletions(-)
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261217-regmap-misc-ef63c421614e
+
+Best regards,
+--  
+Peng Fan <peng.fan@nxp.com>
 
