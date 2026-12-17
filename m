@@ -1,74 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550386;
-	b=Iu5m4L1ry8jgNhW/Qtiu/cdMewIrEcnG55DypSrKcSdkpHHdSlOxokSlA3hl8yUimt2J
-	 MPjpSVRSeS75gGSvH1JjRay3CEezIvb/IEL3cdzl0Cjf7r0gr259Cs7E1yMEtDcJ/1+du
-	 0T0aryH6fTabwnydBxNl7vDcABq29vxc+RR27ZHCtE4HSLjCkXW+V6AmTNkoj7wrxdaWq
-	 J87DNyJEOcbWKX3uUGKVb0tUpTk1mC/kjE4zCwF+fsksrjyr9JCAv0fl9kRNe5Dh61hyG
-	 vt3yLyjZ30ueesVZm46bo7V2jImjNBcpu79aHCXLljhq0OtgDFKPOeUtF2o8b5Wn3tw==
+	t=1797550389;
+	b=VZ/4MmN0tS51QigzUrMy7Y62fyGr9A6GyZDhbQNwIy0ur/D9YydI1G17u7y8j+hTeAxr
+	 9JWjNiUVgGyZ0phncOLHt8+b90qe2eLnkOEJiZDkwKWUQvbBJvYRvbV/GLA1IhHVCFT8F
+	 7bjnigY+tDMLwlhZR8HaLOoEa1l6DFZWDqtaRJPnIEHt2+S0+ZnFPKF65wVKheInsKiQX
+	 yeWK3dBhQsf6aG0EYwMnRk+Vai62eqOngcBc9eOUfcAZPRR+dJ9KM+KYgnDu8SRjJd9o7
+	 qhhaTrbDiJw42c/SZnYUr9eW/quctdx1EP7bt7e9A8aADNamFyi/a1y14UBwhr0Nbpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550389;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=NsYK+yM6UeZkeikL95l5E10UebWbGng9mYcJMj19gPw=;
-	b=Ooi3MdOt2zDiVuSF4LmDpmTKl3zaZboCsbJFhyghjO+Vnp58882q5RyvO+znyafznVaO
-	 0svcVooM+CrHono2Xwd3qLF20lAVHi9JRGkVaJSJ/ksr2i43IvO871XOezyUU+DYDzqta
-	 F1yzgJJQ4j44LUj0DVOoMJTL2nPLcWw2amuHy3b5sP2MsRnNFfRLvWAiO5oWrVN0+P1ll
-	 w2jIbBZD/BcpC+imqX4RYdVbP3aVrSjhNCDdafaI2Vcd0zsszAG7yrRxYNig6v2o3oV7W
-	 QoANIs3nZxe2lZ9/n0ZpmVY50Y3e+33NmDR7tbAFxtC4aeWDPPh3QQQBlZnKpJcAM1g==
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PVB8P3uYDrfyaKIave+NPbPwX0UDs3qrUFN4O6jre2Y=;
+	b=be8DK4tGEtOXs/E7jGWtHgGWwiwob7e4C0/rfJlJHF4MbKQCG7PwC7VI3hhPtO3/Z+1X
+	 16cKKQ5VVtNZKlEXa5uBqTEahkHcs4yMURU5PgRbfCisiGXWu+HCyTuxdQWB148XK2FI3
+	 sltcQoWClz4z3wWiP6V4xWZ/ZirAyU54h/raQfQg/SnIA+ki0aoLm6mGjmOde1X+Ab6XE
+	 HProFx43o8R6ap4YP3Pr0auqbgY9RoQNdgKyEelLRpdD3cU/8id9bXJXzCZfJomAnH49X
+	 2Ry4qSp6eQI1Ptv6iThoIxs6DflPtFXglL/SMFDL3dXEs0MQN8D1y2iYxvW5wL0S3KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WE9SWsLi;
-	arc=none smtp.remote-ip=209.85.160.70
-Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="P/LBpCyp";
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED8926076892
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED8926076892
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A3260A261F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46A3260A261F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WE9SWsLi
-Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-4566537e644so1560884fac.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:33:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P/LBpCyp
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4e778acdbc6so1905848b6e.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:33:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797550385; x=1798155185; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NsYK+yM6UeZkeikL95l5E10UebWbGng9mYcJMj19gPw=;
-        b=WE9SWsLieGdfqIefFfOtwlSCsRgJyrhqu7tRDQKwHzNSvsZI1lrTiWYRfhvDZRJxhZ
-         iOtbveEG8N5c2MjPrAIQgf/N1xsfW9smWEdPCOQySUAIWXlGc28+ShcjiYZqZJKu7UVW
-         fo/fQQ27vsJx3U9Gp3hAM0OG4MT3sTccOufC3xjgVG6/g3HwX68HGRP25aGSRxs3wzPm
-         36zCC+OzK7RA8sCzt0uZGszaounQ319gExjmm4yr+f3+h4Q+f2kKLAJiNoo48st1ZVLk
-         Ntpk7dxkEkgEYMybBVkmH0JQbPnmV2uHqwow1iOdSKKp2gilkV+EgTIXZDA0ryrevWFL
-         eX+A==
+        d=google.com; s=20260707; t=1797550387; x=1798155187; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PVB8P3uYDrfyaKIave+NPbPwX0UDs3qrUFN4O6jre2Y=;
+        b=P/LBpCypqfebxC2xmnbXH8jwiaKwoHmlLPeRIZkEafyIh9aYcbezVfD4p5cHlCRDE+
+         8+NotOiNF26A4nfYwkeQJoE+ReJRP18wyWCxblCYlwoBUrjG3tk76mYd7uz5wq18lWai
+         l/rdKvLyAVOCWiUIYM7qtGdK0UE1v7vmDZn6wAU+BGvjnIGESgUTHZJtLI1Q+lIn0lWC
+         LTD7qXmgVUUASU3XWVRftVyxBC9xEhByZuKj5WmJ/1mXTdKIzkOnVX36rHzcPhWAKYXl
+         AeiKPOncyi7XO8i7pncRzHWlZauJpt4XSQQT23XdSd2pIDujlM4qpnfYw5D0euX+D/rp
+         tg8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550385; x=1798155185;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NsYK+yM6UeZkeikL95l5E10UebWbGng9mYcJMj19gPw=;
-        b=HYqw6MkqR+b9zFAlLRBxcnR8SUquIA0ENFXHy4NDt+hTwSOvZPwKspyHEkhUoBBa+h
-         eqsqtSSvUkV6YkbHmdXoJbxCk9SHEU5bjPn4thH9/mBa1PCBmukQ/vmow+55UXkGnv1d
-         IFrtQDYLls1kDypBsoOg5+1MGT+U9n9Nwk4cMEUn2wZeWx/ATq7U4OHO9qCIqVNvHGFu
-         NmuxCAAj/BgrK5FnGXgr+kea2MpExL/KHQEs2sNa05PqDe1b5KS/XXwVLDxAjvwTSL5K
-         4TO2f9FnxzdibEdbsiuEIVBEXJFejLWj4teSBiZlMQgogHm6SrOigpbqzRHYFsy9Lg0b
-         EJpA==
-X-Forwarded-Encrypted: i=1; AL+hErFD4cM+ni7vlXLMerOP8jTEDaoGsnFR3Z55xPjO1BAXNXNvfFzg8RnobcSW7yW3o8Wh+F+PTr2VYcpfRXI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvHL6AMQA8xmzfCLGMQRK0NE388VorVpAA1SRG2kDUrgH2Ntbx
-	vzuHZxH88QWZXOPi3MyTYL9AowcbqEwRVrLEy3h+K7wMOqgDRorZBEar6Dgl3ZpByMWci5DpIYI
-	E0kTV3whEZA==
-X-Received: from ilben20-n1.prod.google.com ([2002:a05:6e02:5114:10b0:550:20ce:9237])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c23c:b0:572:ab7c:3928
- with SMTP id 5614622812f47-582730c9349mr3304423b6e.38.1797550384333; Thu, 17
- Dec 2026 15:33:04 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:32:03 -0800
+        d=1e100.net; s=20260707; t=1797550387; x=1798155187;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PVB8P3uYDrfyaKIave+NPbPwX0UDs3qrUFN4O6jre2Y=;
+        b=w/FOOw4/VmeUHQSzMllnciOifF729FUKKLcAFtIekxrG8bHLZdly9iJp2ribepx/JA
+         XUNUHyu2nOX+C4C3+KTKU5UOQdmNmjy5b2OkCd6XzT8kHe0rO5cAdq/qLpwapo62Ig8N
+         BbxqKHgj/MWvMU9i/njVGcEaGJe/CMd0CDKjgypPeu1PRWyjX8KM5+zSmrZq7BHT0Uob
+         fMmBwOSC73YJ5xB36aOl0/5+3lQlMKKA1zyzZtzHEb/AMJWJ2NUCJ72mcqbqhcNkVg5d
+         +j19PvoHjGJfhyW2G/FdFJSRpElyrDhBx1VAXu/lfZxMVuUWAkyjBatULOOjXyJy+7Sr
+         lp3Q==
+X-Forwarded-Encrypted: i=1; AL+hErHUAesc2MuIm0nzDVJkLbP5vpzU5303XTiEGp13ildjrj46Q0075XZ3anjhRwjxg9/BY1ChAxR6DyR/w/8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKQUtn0012Bfja8cr4CKk4xKm1IqpWc0HBAPkA5OJ5pqc2GLGJ
+	kQrIgMKGJqMaBfDxt5ZZgeIn/BbDIhT5kNlM7GNWchuzlDwPjBfr6W0JcURkrEVYC0dg9x0mxZc
+	I01puZ34ysA==
+X-Received: from ilef9-n1.prod.google.com ([2002:a05:6e02:6189:10b0:524:59d2:f0f6])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1c0a:b0:53a:88c6:96c8
+ with SMTP id 5614622812f47-583c07c6f5amr369088b6e.55.1797550386863; Thu, 17
+ Dec 2026 15:33:06 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:32:05 -0800
 In-Reply-To: <cover.1797549893.git.bgardon@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +82,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1797549893.git.bgardon@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <9ff7c40599e09f72accac9c797120bb53ea5d54b.1797549893.git.bgardon@google.com>
-Subject: [PATCH bpf-next v6 34/36] mm, bpf: introduce bpf_mem_cgroup_raise_max()
- kfunc
+Message-ID: <c6b0cbc390175bbdf64fcb6a56d30824780adf73.1797549893.git.bgardon@google.com>
+Subject: [PATCH bpf-next v6 36/36] Documentation/bpf: Document BPF OOM
+ handling, kfuncs, and built-in policies
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -104,362 +105,381 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Allow bpf_oom_ops handlers and proactive SYSCALL/PSI programs to resolve
-memory cgroup pressure by increasing a non-root cgroup's memory.max
-limit via bpf_mem_cgroup_raise_max(memcg, max_bytes).
+Document BPF OOMd policies, supporting kfuncs, and PSI tracepoint
+integration in Documentation/bpf/bpf_oom.rst.
 
-This kfunc is kept in the series (per Michal Hocko's v3 suggestion) as a
-building block for custom BPF OOM policies, though it is not yet
-integrated into any of the built-in BPF OOMd policies.
+Link bpf_oom.rst into Documentation/bpf/index.rst and update the
+BPF OOM entry in MAINTAINERS.
 
-Only strictly higher limits are permitted so updating memory.max never
-triggers synchronous reclaim or recursive OOMs while oom_lock is held.
-On cgroup v2 the update uses try_cmpxchg(); on cgroup v1,
-memcg1_raise_max() uses mutex_trylock(&memcg_max_mutex) (returning
--EBUSY on contention to avoid inverting with cpu_hotplug_lock under
-oom_lock), enforces memory.max <= memsw.max, and wakes waiters via
-memcg1_oom_recover().
-
-The kfunc is registered with KF_SLEEPABLE (avoiding softirq deadlocks
-on cgwb_domain.lock, interrupt-context mutex_trylock() on cgroup v1,
-and PREEMPT_RT sleeping spinlocks) and allowlisted in
-bpf_oom_sleepable_kfuncs for BPF_PROG_TYPE_SYSCALL, bpf_oom_ops
-(BPF_PROG_TYPE_STRUCT_OPS), and tp_btf/psi_avgs_work_tp
-(BPF_PROG_TYPE_TRACING, via sleepable bpf_wq/bpf_task_work callbacks),
-each gated by a filter requiring CAP_SYS_ADMIN.
-
-When invoked from handle_out_of_memory() returning > 0,
-try_charge_memcg() immediately retries against the expanded limit and
-succeeds without terminating any task.
-
-Suggested-by: Michal Hocko <mhocko@suse.com>
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
 v5 -> v6:
-- Moved after the PSI policy patches and noted the kfunc is not yet
-  integrated into any built-in BPF OOMd policy.
-- Pulled the tp_btf/psi_avgs_work_tp registration hunk verbatim from
-  "mm, bpf: allow calling bpf_out_of_memory() from a PSI tracepoint" so
-  reordering preserves bisectability.
-- Marked bpf_mem_cgroup_raise_max KF_SLEEPABLE and allowlisted it in
-  bpf_oom_sleepable_kfuncs.
-
-v4 -> v5:
-- Restricted bpf_mem_cgroup_raise_max to BPF_PROG_TYPE_SYSCALL,
-  bpf_oom_ops, and tp_btf/psi_avgs_work_tp with CAP_SYS_ADMIN filters
-  (instead of BPF_PROG_TYPE_UNSPEC).
-- Use mutex_trylock(&memcg_max_mutex) in memcg1_raise_max() (returning
-  -EBUSY on contention) to avoid a lock ordering inversion with
-  cpu_hotplug_lock under oom_lock.
+- Expanded documentation to cover proactive kfuncs, PSI tracepoint
+  integration, scalar user.oomd_priority xattrs, and the reactive +
+  proactive threshold/PSI built-in policies.
 ---
- include/linux/memcontrol.h |   7 ++
- mm/bpf_memcontrol.c        | 128 ++++++++++++++++++++++++++++++++++++-
- mm/bpf_oom.c               |   1 +
- mm/memcontrol-v1.c         |  17 +++++
- mm/memcontrol-v1.h         |   6 ++
- mm/memcontrol.c            |  38 +++++++++++
- 6 files changed, 196 insertions(+), 1 deletion(-)
+ Documentation/bpf/bpf_oom.rst | 307 ++++++++++++++++++++++++++++++++++
+ Documentation/bpf/index.rst   |   1 +
+ MAINTAINERS                   |   3 +
+ 3 files changed, 311 insertions(+)
+ create mode 100644 Documentation/bpf/bpf_oom.rst
 
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 234da9b472fd..8e6fa4e5bec3 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -1012,6 +1012,7 @@ void mod_memcg_lruvec_state(struct lruvec *lruvec,
- 			    enum node_stat_item idx, int val);
- 
- void mem_cgroup_flush_stats(struct mem_cgroup *memcg);
-+int mem_cgroup_raise_max(struct mem_cgroup *memcg, unsigned long max_pages);
- void mem_cgroup_flush_stats_ratelimited(struct mem_cgroup *memcg);
- 
- void mod_lruvec_kmem_state(void *p, enum node_stat_item idx, int val);
-@@ -1549,6 +1550,12 @@ static inline bool mem_cgroup_task_in_hierarchy(struct task_struct *task,
- 	return true;
- }
- 
-+static inline int mem_cgroup_raise_max(struct mem_cgroup *memcg,
-+				       unsigned long max_pages)
-+{
-+	return -EOPNOTSUPP;
-+}
+diff --git a/Documentation/bpf/bpf_oom.rst b/Documentation/bpf/bpf_oom.rst
+new file mode 100644
+index 000000000000..e041c8887311
+--- /dev/null
++++ b/Documentation/bpf/bpf_oom.rst
+@@ -0,0 +1,307 @@
++.. SPDX-License-Identifier: GPL-2.0
 +
- static inline int mem_cgroup_init(void) { return 0; }
- #endif /* CONFIG_MEMCG */
- 
-diff --git a/mm/bpf_memcontrol.c b/mm/bpf_memcontrol.c
-index d8f579c28560..4e3f13cbf0a2 100644
---- a/mm/bpf_memcontrol.c
-+++ b/mm/bpf_memcontrol.c
-@@ -206,6 +206,29 @@ __bpf_kfunc long bpf_proactive_reclaim(struct mem_cgroup *memcg,
- 	return nr_reclaimed * PAGE_SIZE;
- }
- 
-+/**
-+ * bpf_mem_cgroup_raise_max() - Increase a memory cgroup's memory.max limit
-+ * @memcg: target non-root memory cgroup
-+ * @max_bytes: new limit in bytes (truncated to PAGE_SIZE; clamped to
-+ *             PAGE_COUNTER_MAX, which represents unlimited/"max" -- callers
-+ *             may pass U64_MAX)
-+ *
-+ * Allows a BPF OOM policy (or proactive program) to resolve a memcg OOM
-+ * non-destructively by raising memory.max instead of terminating a task.
-+ * Only strictly higher limits are accepted so no reclaim is needed while
-+ * holding oom_lock. On cgroup v1, enforces memory.max <= memsw.max.
-+ *
-+ * Return: 0 on success, or a negative errno on failure.
-+ */
-+__bpf_kfunc int bpf_mem_cgroup_raise_max(struct mem_cgroup *memcg,
-+					 u64 max_bytes)
-+{
-+	unsigned long max_pages = min_t(u64, max_bytes >> PAGE_SHIFT,
-+					PAGE_COUNTER_MAX);
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++BPF OOM Handling
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 +
-+	return mem_cgroup_raise_max(memcg, max_pages);
-+}
++Overview
++=3D=3D=3D=3D=3D=3D=3D=3D
 +
- __bpf_kfunc_end_defs();
- 
- BTF_KFUNCS_START(bpf_memcontrol_kfuncs)
-@@ -225,6 +248,10 @@ BTF_KFUNCS_START(bpf_memcontrol_reclaim_kfuncs)
- BTF_ID_FLAGS(func, bpf_proactive_reclaim, KF_SLEEPABLE)
- BTF_KFUNCS_END(bpf_memcontrol_reclaim_kfuncs)
- 
-+BTF_KFUNCS_START(bpf_memcontrol_raise_max_kfuncs)
-+BTF_ID_FLAGS(func, bpf_mem_cgroup_raise_max, KF_SLEEPABLE)
-+BTF_KFUNCS_END(bpf_memcontrol_raise_max_kfuncs)
++Linux supports customizing out-of-memory (OOM) handling with BPF in two wa=
+ys:
 +
- static const struct btf_kfunc_id_set bpf_memcontrol_kfunc_set = {
- 	.owner          = THIS_MODULE,
- 	.set            = &bpf_memcontrol_kfuncs,
-@@ -235,6 +262,80 @@ static const struct btf_kfunc_id_set bpf_memcontrol_reclaim_kfunc_set = {
- 	.set            = &bpf_memcontrol_reclaim_kfuncs,
- };
- 
-+static int bpf_memcg_raise_max_syscall_filter(const struct bpf_prog *prog,
-+					      u32 kfunc_id)
-+{
-+	if (!btf_id_set8_contains(&bpf_memcontrol_raise_max_kfuncs, kfunc_id))
-+		return 0;
++1. **Reactive OOM policies** via ``struct bpf_oom_ops`` (cgroup-attached
++   ``struct_ops``) invoked by ``out_of_memory()`` before the kernel's
++   OOM selector. Policies can choose one or more tasks to terminate,
++   raise ``memory.max`` on the cgroup, or back off while an existing OOM
++   target exits, or abdicate responsibility back to the kernel / next
++   BPF policy.
++2. **Proactive OOM invocation** via ``bpf_out_of_memory()`` callable
++   from ``BPF_PROG_TYPE_SYSCALL`` programs (including their ``bpf_wq``
++   callbacks) and PSI tracepoint handlers to trigger OOM handling
++   without a separate userspace OOM daemon.
 +
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
++BPF OOM handling requires ``CONFIG_CGROUP_BPF=3Dy``, ``CONFIG_MEMCG=3Dy``,
++``CONFIG_BPF_JIT=3Dy``, and ``CONFIG_DEBUG_INFO_BTF=3Dy``. PSI tracepoint
++integration additionally requires ``CONFIG_PSI=3Dy`` and
++``CONFIG_BPF_EVENTS=3Dy``.
 +
-+	return 0;
-+}
++Attachment and Execution Order
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D
 +
-+static const struct btf_kfunc_id_set bpf_memcontrol_raise_max_syscall_set = {
-+	.owner          = THIS_MODULE,
-+	.set            = &bpf_memcontrol_raise_max_kfuncs,
-+	.filter         = bpf_memcg_raise_max_syscall_filter,
-+};
++A reactive policy defines a ``struct bpf_oom_ops`` map with
++``SEC(".struct_ops.link")`` and attaches it to a cgroup via
++``bpf_map__attach_cgroup_opts()``. ``target_fd =3D=3D 0`` requires
++``CAP_SYS_ADMIN`` and attaches to the caller's cgroup namespace root.
 +
-+#ifdef CONFIG_CGROUP_BPF
-+BTF_ID_LIST_SINGLE(bpf_memcg_oom_ops_ids, struct, bpf_oom_ops)
++- Attaching to the root cgroup covers system-wide OOMs as well as
++  fallback from descendant memory cgroups.
++- Handlers run in order from the OOMing memory cgroup, upward toward the
++  root, unless a policy is attached with ``BPF_F_PREORDER``, in which
++  case it will run first.
++- Multiple links on the same cgroup are allowed; relative ordering
++  uses ``BPF_F_BEFORE`` / ``BPF_F_AFTER`` with ``BPF_F_LINK`` (and
++  ``BPF_F_ID`` when specifying ``relative_id``). Do not pass
++  ``BPF_F_ALLOW_MULTI`` (rejected with ``-EINVAL``).
++- Handlers are invoked with ``oom_lock`` held and page faults disabled.
++  Sleepable kfuncs (including dual-mode sleepable kfuncs) are restricted
++  via ``is_kfunc_allowed`` to an explicit OOM-safe allowlist
++  (``bpf_mem_cgroup_flush_stats()``, ``bpf_mem_cgroup_raise_max()``, and
++  ``bpf_oom_kill_process()``) to prevent deadlocks on ``mmap_lock`` or
++  ``oom_lock``.
++- Returning a positive value signals that the OOM event has been
++  handled and stops more programs from being invoked. Returning ``<=3D 0``
++  delegates to the next effective handler and ultimately to the in-kernel
++  OOM handler.
++- ``SysRq-f`` (``is_sysrq_oom(oc)``) always bypasses BPF handlers.
 +
-+static int bpf_memcg_raise_max_ops_filter(const struct bpf_prog *prog,
-+					  u32 kfunc_id)
-+{
-+	if (!btf_id_set8_contains(&bpf_memcontrol_raise_max_kfuncs, kfunc_id))
-+		return 0;
++Struct Ops Interface
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 +
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
++``struct bpf_oom_ops`` (``include/linux/bpf_oom.h``):
 +
-+	if (prog->type == BPF_PROG_TYPE_STRUCT_OPS &&
-+	    bpf_memcg_oom_ops_ids[0] &&
-+	    prog->aux->attach_btf_id == bpf_memcg_oom_ops_ids[0])
-+		return 0;
++.. code-block:: c
 +
-+	return -EACCES;
-+}
++    struct bpf_oom_ops {
++        int (*handle_out_of_memory)(struct oom_control *oc,
++                                    struct cgroup *cgrp);
++        char name[BPF_OOM_NAME_MAX_LEN];
++    };
 +
-+static const struct btf_kfunc_id_set bpf_memcontrol_raise_max_ops_set = {
-+	.owner          = THIS_MODULE,
-+	.set            = &bpf_memcontrol_raise_max_kfuncs,
-+	.filter         = bpf_memcg_raise_max_ops_filter,
-+};
-+#endif /* CONFIG_CGROUP_BPF */
++- ``handle_out_of_memory(oc, cgrp)``: Sleepable callback
++  (``SEC("struct_ops.s/handle_out_of_memory")``). ``oc`` is a read-only
++  ``struct oom_control *`` whose ``oc->memcg`` field is verified as
++  ``TRUSTED_OR_NULL`` (``NULL`` for global OOMs, trusted pointer for
++  memcg OOMs). ``cgrp`` is the cgroup where this policy instance is
++  attached. ``handle_out_of_memory`` is required and validated when the
++  ``struct_ops`` map is updated/attached.
++- ``name``: Policy name logged in OOM reports (validated via
++  ``bpf_obj_name_cpy()``; defaults to ``"bpf_defined_policy"`` if empty).
 +
-+#if defined(CONFIG_PSI) && defined(CONFIG_BPF_EVENTS)
-+BTF_ID_LIST_SINGLE(bpf_memcg_psi_tp_ids, typedef, btf_trace_psi_avgs_work_tp)
++BPF Kfuncs
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 +
-+static int bpf_memcg_raise_max_tp_filter(const struct bpf_prog *prog,
-+					 u32 kfunc_id)
-+{
-+	if (!btf_id_set8_contains(&bpf_memcontrol_raise_max_kfuncs, kfunc_id))
-+		return 0;
++Kfuncs for ``struct bpf_oom_ops``
++---------------------------------
 +
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
++``int bpf_oom_kill_process(struct oom_control *oc, struct task_struct *tas=
+k, const char *message__str)``
++  Sleepable kfunc (restricted via default-deny filter to ``bpf_oom_ops``)
++  that terminates ``task`` through ``oom_kill_process()``, preserving OOM
++  logging, memcg ``memory.events`` accounting, asynchronous OOM memory
++  reclamation, and ``memory.oom.group`` recursive behavior.
 +
-+	if (prog->type == BPF_PROG_TYPE_TRACING &&
-+	    prog->expected_attach_type == BPF_TRACE_RAW_TP &&
-+	    !prog->aux->dst_prog &&
-+	    bpf_memcg_psi_tp_ids[0] &&
-+	    prog->aux->attach_btf_id == bpf_memcg_psi_tp_ids[0])
-+		return 0;
++  Kernel-enforced constraints:
 +
-+	return -EACCES;
-+}
++  - Returns ``-EPERM`` for tasks exempt via ``oom_unkillable_task()`` (suc=
+h
++    as ``init`` and kernel threads).
++  - Returns ``-EINVAL`` if ``task->signal->oom_score_adj =3D=3D OOM_SCORE_=
+ADJ_MIN``
++    (``-1000``), or if ``oc->memcg`` is non-NULL and ``task`` is outside
++    ``oc->memcg``'s hierarchy.
++  - Returns ``-ESRCH`` if ``task`` has no live ``mm`` or already has
++    ``MMF_OOM_SKIP`` set.
++  - Returns ``-EBUSY`` if ``task`` is in ``vfork()`` (``in_vfork()``).
 +
-+static const struct btf_kfunc_id_set bpf_memcontrol_raise_max_tp_set = {
-+	.owner          = THIS_MODULE,
-+	.set            = &bpf_memcontrol_raise_max_kfuncs,
-+	.filter         = bpf_memcg_raise_max_tp_filter,
-+};
-+#endif /* CONFIG_PSI && CONFIG_BPF_EVENTS */
++Kfuncs for Proactive OOM
++------------------------
 +
- static int __init bpf_memcontrol_init(void)
- {
- 	int err;
-@@ -248,8 +349,33 @@ static int __init bpf_memcontrol_init(void)
- 
- 	err = register_btf_kfunc_id_set(BPF_PROG_TYPE_SYSCALL,
- 					&bpf_memcontrol_reclaim_kfunc_set);
--	if (err)
-+	if (err) {
- 		pr_warn("error registering bpf reclaim kfuncs: %d\n", err);
-+		return err;
-+	}
++``int bpf_out_of_memory(struct mem_cgroup *memcg__nullable, int order, u64=
+ flags)``
++  Callable from ``BPF_PROG_TYPE_SYSCALL`` programs (and their sleepable
++  ``bpf_wq`` callbacks) and ``tp_btf/psi_avgs_work_tp`` (via sleepable
++  ``bpf_wq`` / ``bpf_task_work``). Acquires ``oom_lock`` (waiting
++  interruptibly for fatal signals if ``BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK``
++  is set, else returning ``-EBUSY`` on contention), accounts
++  ``MEMCG_OOM`` for non-NULL ``memcg``, and runs ``out_of_memory()``,
++  invoking any attached ``bpf_oom_ops`` policies and falling back to
++  ``select_bad_process()`` if unhandled. Root ``memcg`` is normalized to
++  ``NULL``; dying memcgs return ``-EINVAL``. BPF-declared OOMs do not
++  panic the kernel if no eligible task exists, skip
++  ``sysctl_oom_kill_allocating_task``, and omit ``dump_header()`` noise.
 +
-+	err = register_btf_kfunc_id_set(BPF_PROG_TYPE_SYSCALL,
-+					&bpf_memcontrol_raise_max_syscall_set);
-+	if (err) {
-+		pr_warn("error registering bpf raise_max syscall kfuncs: %d\n", err);
-+		return err;
-+	}
++To terminate specific tasks without falling back to
++``select_bad_process()``, pair ``bpf_out_of_memory()`` with a
++``BPF_F_PREORDER`` ``bpf_oom_ops`` handler sharing caller-attributed
++state (such as the caller thread ID from ``bpf_get_current_pid_tgid()``,
++since ``bpf_out_of_memory()`` invokes the handler synchronously on the
++calling thread): the proactive caller records its TID around
++``bpf_out_of_memory()``, and the handler checks ``oc->bpf_declared`` and
++the caller TID, calls ``bpf_oom_kill_process()``, and returns ``1``
++(returning ``0`` for other callers or allocation OOMs).
 +
-+#ifdef CONFIG_CGROUP_BPF
-+	err = register_btf_kfunc_id_set(BPF_PROG_TYPE_STRUCT_OPS,
-+					&bpf_memcontrol_raise_max_ops_set);
-+	if (err) {
-+		pr_warn("error registering bpf raise_max struct_ops kfuncs: %d\n", err);
-+		return err;
-+	}
-+#endif
++PSI Tracepoint Integration (``tp_btf/psi_avgs_work_tp``)
++--------------------------------------------------------
 +
-+#if defined(CONFIG_PSI) && defined(CONFIG_BPF_EVENTS)
-+	err = register_btf_kfunc_id_set(BPF_PROG_TYPE_TRACING,
-+					&bpf_memcontrol_raise_max_tp_set);
-+	if (err)
-+		pr_warn("error registering bpf raise_max tracing kfuncs: %d\n", err);
-+#endif
- 
- 	return err;
- }
-diff --git a/mm/bpf_oom.c b/mm/bpf_oom.c
-index 5ae6c10caef8..8c8b5cc3b19b 100644
---- a/mm/bpf_oom.c
-+++ b/mm/bpf_oom.c
-@@ -129,6 +129,7 @@ static bool bpf_oom_ops_is_valid_access(int off, int size,
- BTF_SET_START(bpf_oom_sleepable_kfuncs)
- BTF_ID(func, bpf_mem_cgroup_flush_stats)
- BTF_ID(func, bpf_oom_kill_process)
-+BTF_ID(func, bpf_mem_cgroup_raise_max)
- BTF_SET_END(bpf_oom_sleepable_kfuncs)
- 
- static bool bpf_oom_is_kfunc_allowed(const struct bpf_prog *prog,
-diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
-index b7f286888507..f56542e47c57 100644
---- a/mm/memcontrol-v1.c
-+++ b/mm/memcontrol-v1.c
-@@ -1418,6 +1418,23 @@ void vmpressure_unregister_event(struct mem_cgroup *memcg,
- 
- static DEFINE_MUTEX(memcg_max_mutex);
- 
-+int memcg1_raise_max(struct mem_cgroup *memcg, unsigned long max_pages)
-+{
-+	int ret = 0;
++``tp_btf/psi_avgs_work_tp`` fires when PSI updates pressure averages for
++a cgroup (exposing ``group->cgroup_id``). Because the tracepoint runs in
++non-sleepable context, programs that wish to call sleepable OOM kfuncs
++such as ``bpf_out_of_memory()`` must schedule a sleepable
++``bpf_task_work`` or ``bpf_wq`` callback.
 +
-+	if (!mutex_trylock(&memcg_max_mutex))
-+		return -EBUSY;
-+	if (max_pages <= memcg->memory.max || max_pages > memcg->memsw.max)
-+		ret = -EINVAL;
-+	else
-+		WRITE_ONCE(memcg->memory.max, max_pages);
-+	mutex_unlock(&memcg_max_mutex);
++Memory Cgroup Kfuncs
++--------------------
 +
-+	if (!ret)
-+		memcg1_oom_recover(memcg);
-+	return ret;
-+}
++Handlers commonly pair the above with the kfuncs in ``mm/bpf_memcontrol.c`=
+`:
++``bpf_get_root_mem_cgroup()``, ``bpf_get_mem_cgroup()``,
++``bpf_put_mem_cgroup()``, ``bpf_mem_cgroup_usage()``,
++``bpf_mem_cgroup_page_state()``, ``bpf_mem_cgroup_vm_events()``,
++``bpf_mem_cgroup_memory_events()``, ``bpf_mem_cgroup_flush_stats()``, and:
 +
- static int mem_cgroup_resize_max(struct mem_cgroup *memcg,
- 				 unsigned long max, bool memsw)
- {
-diff --git a/mm/memcontrol-v1.h b/mm/memcontrol-v1.h
-index 820139657184..3c22f124a5dc 100644
---- a/mm/memcontrol-v1.h
-+++ b/mm/memcontrol-v1.h
-@@ -63,6 +63,7 @@ enum res_type {
- bool memcg1_oom_prepare(struct mem_cgroup *memcg, bool *locked);
- void memcg1_oom_finish(struct mem_cgroup *memcg, bool locked);
- void memcg1_oom_recover(struct mem_cgroup *memcg);
-+int memcg1_raise_max(struct mem_cgroup *memcg, unsigned long max_pages);
- 
- void memcg1_commit_charge(struct folio *folio, struct mem_cgroup *memcg);
- void memcg1_uncharge_batch(struct mem_cgroup *memcg, unsigned long pgpgout,
-@@ -106,6 +107,11 @@ static inline bool memcg1_oom_prepare(struct mem_cgroup *memcg, bool *locked)
- }
- static inline void memcg1_oom_finish(struct mem_cgroup *memcg, bool locked) {}
- static inline void memcg1_oom_recover(struct mem_cgroup *memcg) {}
-+static inline int memcg1_raise_max(struct mem_cgroup *memcg,
-+				   unsigned long max_pages)
-+{
-+	return -EOPNOTSUPP;
-+}
- 
- static inline void memcg1_commit_charge(struct folio *folio,
- 					struct mem_cgroup *memcg) {}
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index ec5acc3f8303..ecbf5368ea93 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -5032,6 +5032,44 @@ static int memory_max_show(struct seq_file *m, void *v)
- 		READ_ONCE(mem_cgroup_from_seq(m)->memory.max));
- }
- 
-+/**
-+ * mem_cgroup_raise_max() - Increase a memory cgroup's hard limit
-+ * @memcg: target non-root memory cgroup
-+ * @max_pages: new limit in pages (must exceed current memory.max)
-+ *
-+ * Safe to call from OOM handler context while oom_lock is held: only
-+ * increases are permitted, so no stock draining or reclaim is required.
-+ * On cgroup v1, enforces the memory.max <= memsw.max invariant under
-+ * memcg_max_mutex.
-+ *
-+ * Return: 0 on success, or -EINVAL if @memcg is root/dying or @max_pages
-+ * does not satisfy limit bounds.
-+ */
-+int mem_cgroup_raise_max(struct mem_cgroup *memcg, unsigned long max_pages)
-+{
-+	unsigned long old;
++``int bpf_mem_cgroup_raise_max(struct mem_cgroup *memcg, u64 max_bytes)``
++  Sleepable kfunc (registered with ``KF_SLEEPABLE``; restricted
++  via ``CAP_SYS_ADMIN`` filters to ``BPF_PROG_TYPE_SYSCALL``,
++  ``bpf_oom_ops``, and sleepable ``bpf_wq``/``bpf_task_work``
++  callbacks from ``tp_btf/psi_avgs_work_tp``) that
++  non-destructively raises ``memcg``'s ``memory.max`` limit to
++  ``max_bytes`` (truncated to ``PAGE_SIZE`` and clamped to
++  ``PAGE_COUNTER_MAX``, which represents unlimited/``"max"``; callers may
++  pass ``U64_MAX``). Only strictly higher limits on live, non-root
++  memory cgroups are accepted (returning ``-EINVAL`` otherwise) so no
++  reclaim is triggered while holding ``oom_lock``. On cgroup v1, enforces
++  ``memory.max <=3D memsw.max`` and returns ``-EBUSY`` if
++  ``memcg_max_mutex`` is contended. Included for custom BPF OOM policies;
++  not yet integrated into the built-in BPF OOMd policies below.
 +
-+	if (!memcg || mem_cgroup_is_root(memcg) || memcg_is_dying(memcg))
-+		return -EINVAL;
++To check whether a task is still actively exiting due to OOM, read
++``BPF_CORE_READ(task, signal, oom_mm)`` via CO-RE and verify it is
++non-NULL with ``MMF_OOM_SKIP`` clear (``signal->oom_mm`` remains set
++after the OOM reaper finishes and sets ``MMF_OOM_SKIP``).
 +
-+	max_pages = min_t(unsigned long, max_pages, PAGE_COUNTER_MAX);
-+	if (!cgroup_subsys_on_dfl(memory_cgrp_subsys)) {
-+		int ret = memcg1_raise_max(memcg, max_pages);
++Built-in BPF OOMd Policies
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
 +
-+		if (ret)
-+			return ret;
-+	} else {
-+		old = READ_ONCE(memcg->memory.max);
-+		do {
-+			if (max_pages <= old)
-+				return -EINVAL;
-+		} while (!try_cmpxchg(&memcg->memory.max, &old, max_pages));
-+	}
++A suite of three precompiled (light skeleton) BPF OOMd policies lives
++under ``kernel/bpf/preload/oomd/``, sharing minimal CO-RE stubs and
++cgroup lookup helpers in ``oomd_common.bpf.h`` and organizing reactive
++selection into ``oomd_priority.h``, ``oomd_cgroup_priority.bpf.h``,
++``oomd_pgscan.bpf.h``, and ``oomd_cgroup_selection.bpf.h``.
 +
-+	memcg_wb_domain_size_changed(memcg);
-+	return 0;
-+}
++Shared Selection Criteria
++-------------------------
 +
- static ssize_t memory_max_write(struct kernfs_open_file *of,
- 				char *buf, size_t nbytes, loff_t off)
- {
--- 
++Inspired by ``systemd-oomd`` and generalized to a scalar priority on the
++``oom_score_adj`` scale ``[-1000, 1000]`` (higher values are terminated
++first):
++
++- Selection starts at a policy's *base* memcg (distinct from the
++  cgroup hierarchy *root* memcg) and stops immediately if the base
++  memcg or any root-owned ancestor is "omitted".
++- Candidates are leaf cgroups or non-root ``memory.oom.group`` cgroups,
++  found via greedy top-down depth-first search with backtracking (up to
++  depth 32 / 512 steps, tracking visited cgroups in a generation-tagged
++  LRU hash map).
++- Effective cgroup priority is resolved top-down from root-owned cgroup
++  xattrs (non-root-owned, world-writable, or non-root group-writable
++  non-sticky cgroups have their xattrs ignored so unprivileged users
++  cannot exempt delegated subtrees; matching ``systemd-oomd``, this
++  relies on ``user.*`` xattrs and assumes untrusted workloads are not
++  granted write access to root-owned cgroups via capability-less UID 0
++  without a user namespace or permissive POSIX ACLs):
++
++  - ``user.oomd_omit=3D"1"`` (or ``user.oomd_priority=3D"-1000"``):
++    ``-1000`` (omitted; never descended into).
++  - ``user.oomd_avoid=3D"1"``: ``-500`` (deprioritized).
++  - ``user.oomd_priority=3D"<int>"``: scalar priority in ``[-1000, 1000]``
++    (out-of-range or malformed values are ignored and treated as unset;
++    positive values ``1..1000`` prioritize a cgroup ahead of unmarked
++    cgroups). When both ``user.oomd_avoid=3D"1"`` and
++    ``user.oomd_priority`` are set on the same cgroup, the lower (more
++    protective) value wins (``min(-500, priority)``).
++  - Unmarked cgroups inherit their parent's effective priority (default
++    ``0``).
++
++- At each level, children are ranked by effective priority (descending),
++  then periodically sampled ``memory.stat`` ``pgscan`` delta descending
++  (stale samples expire so old reclaim does not bias later OOMs), then
++  ``memory.current``.
++- Once a cgroup is chosen, all eligible tasks in that cgroup (and its
++  populated descendants for ``memory.oom.group``) are terminated via
++  ``bpf_oom_kill_process()``, sparing ``OOM_SCORE_ADJ_MIN``, ``init``,
++  kernel threads, and ``vfork()`` tasks.
++
++Reactive Policy (``CONFIG_BPF_PRELOAD_OOMD_REACTIVE``)
++------------------------------------------------------
++
++``kernel/bpf/preload/oomd/oomd_reactive.bpf.c`` (``bool`` under
++``BPF_PRELOAD``, requires ``CONFIG_BPF_LSM=3Dy``):
++
++- Attached to the root cgroup at boot by default when
++  ``CONFIG_BPF_PRELOAD_OOMD_REACTIVE=3Dy`` (disable at boot with
++  ``bpf_preload_oomd_reactive.enabled=3D0``, or write ``0`` to
++  ``/sys/module/bpf_preload_oomd_reactive/parameters/enabled`` at
++  runtime to detach the link, stop the ``pgscan`` sampler, and release
++  kernel references).
++- Inspect the attached link with ``bpftool link``, detach it at runtime
++  with ``BPF_LINK_DETACH``, or atomically swap it to another
++  ``bpf_oom_ops`` map with ``BPF_LINK_UPDATE``.
++- Samples ``pgscan`` deltas asynchronously every 1 second via a
++  ``bpf_timer`` and sleepable ``bpf_wq`` (started by the boot loader;
++  entries expire after 2 seconds).
++- For reactive allocation OOMs (``!oc->bpf_declared``), considers all
++  non-omitted candidates (priority ``> -1000``).
++- For BPF-declared proactive OOMs (``oc->bpf_declared``), enforces
++  ``oomd_proactive_min_priority`` (defaults to ``0``, clamped
++  to at least ``-999``) so ``user.oomd_avoid`` and negative-priority
++  cgroups are spared from proactive reclaim.
++- Pins ``oomd_proactive_min_priority`` and
++  ``oomd_reactive_decisions`` into ``init_user_ns`` ``bpffs`` when
++  mounted.
++- Any user-loaded ``bpf_oom_ops`` policy attached to a descendant cgroup
++  or to the root cgroup with ``BPF_F_PREORDER`` / ``BPF_F_BEFORE`` runs
++  ahead of the built-in policy.
++
++Proactive Free Memory Threshold Trigger (``CONFIG_BPF_PRELOAD_OOMD_THRESHO=
+LD``)
++--------------------------------------------------------------------------=
+-----
++
++``kernel/bpf/preload/oomd/oomd_threshold.bpf.c`` (``bool`` under
++``BPF_PRELOAD``, 64-bit kernels, requires ``CONFIG_KALLSYMS_ALL=3Dy``):
++
++- Started at boot by default when ``CONFIG_BPF_PRELOAD_OOMD_THRESHOLD=3Dy`=
+`
++  (disable at boot with ``bpf_preload_oomd_threshold.enabled=3D0``, or
++  write ``0`` to
++  ``/sys/module/bpf_preload_oomd_threshold/parameters/enabled`` at
++  runtime to stop the timer and release kernel references).
++- Runs a 1-second ``bpf_timer`` callback. When
++  ``oomd_threshold_config`` (a ``struct oomd_threshold_config`` array
++  entry updated atomically with ``BPF_F_LOCK``) has a non-zero
++  ``free_mem_target`` (starts at ``0``, inactive until configured) and
++  available memory =E2=80=94 counting clean evictable file page cache
++  (``max(0, NR_INACTIVE_FILE + NR_ACTIVE_FILE - NR_FILE_DIRTY - NR_WRITEBA=
+CK)``)
++  alongside remaining headroom under ``base_cgid`` and its capped
++  ancestors (or host ``NR_FREE_PAGES`` when ``base_cgid`` is ``0``) =E2=80=
+=94
++  drops below ``free_mem_target``, schedules a sleepable ``bpf_wq``
++  callback to flush memcg stats, re-check headroom, and invoke
++  ``bpf_out_of_memory()``. Candidate selection and whole-cgroup
++  termination are handled by the attached ``bpf_oom_ops`` policy (such
++  as ``CONFIG_BPF_PRELOAD_OOMD_REACTIVE``).
++- Pins its 2 configuration and stats maps (``oomd_threshold_config``
++  and ``oomd_threshold_stats``) into ``init_user_ns`` ``bpffs`` when
++  mounted.
++
++Proactive PSI Trigger (``CONFIG_BPF_PRELOAD_OOMD_PSI``)
++-------------------------------------------------------
++
++``kernel/bpf/preload/oomd/oomd_psi.bpf.c`` (``bool`` under
++``BPF_PRELOAD``, 64-bit kernels, requires ``CONFIG_PSI=3Dy`` and
++``CONFIG_BPF_EVENTS=3Dy``):
++
++- Attaches to ``tp_btf/psi_avgs_work_tp`` at boot by default when
++  ``CONFIG_BPF_PRELOAD_OOMD_PSI=3Dy`` (disable at boot with
++  ``bpf_preload_oomd_psi.enabled=3D0``, or write ``0`` to
++  ``/sys/module/bpf_preload_oomd_psi/parameters/enabled`` at runtime to
++  detach the tracepoint link and release kernel references).
++- When ``oomd_psi_threshold_pct`` is non-zero (starts at ``0``, safe
++  no-op until configured) and a monitored cgroup's 10-second ``full``
++  memory PSI average (``avg10``) reaches the threshold, dispatches a
++  sleepable ``bpf_wq`` callback (rate-limited per cgroup by
++  ``oomd_psi_cooldown_ms``) to invoke ``bpf_out_of_memory()`` on the
++  pressured cgroup (or globally for root). Candidate selection and
++  whole-cgroup termination are handled by the attached ``bpf_oom_ops``
++  policy (such as ``CONFIG_BPF_PRELOAD_OOMD_REACTIVE``).
++- Because memory PSI stalls (including self-inflicted ``memory.high``
++  throttling in delegated subtrees) propagate upward to ancestor slices
++  and the root ``psi_group``, matching ``systemd-oomd``
++  ``ManagedOOMMemoryPressure=3D``, operators on multi-tenant hosts should
++  scope ``oomd_psi_monitored_cgid`` to trusted/isolated slices or
++  protect unrelated workloads with ``user.oomd_omit`` /
++  ``user.oomd_avoid`` / ``oomd_proactive_min_priority``.
++- Pins its 4 configuration and stats maps (``oomd_psi_threshold_pct``,
++  ``oomd_psi_monitored_cgid``, ``oomd_psi_cooldown_ms``, and
++  ``oomd_psi_stats``) into ``init_user_ns`` ``bpffs`` when mounted.
+diff --git a/Documentation/bpf/index.rst b/Documentation/bpf/index.rst
+index 638a00d42bc2..f226cfc41dc7 100644
+--- a/Documentation/bpf/index.rst
++++ b/Documentation/bpf/index.rst
+@@ -22,6 +22,7 @@ that goes into great technical depth about the BPF Archit=
+ecture.
+    kfuncs
+    cpumasks
+    fs_kfuncs
++   bpf_oom
+    programs
+    maps
+    bpf_prog_run
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 99f94a6b1648..c20e06b82246 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -5178,7 +5178,10 @@ M:	Shakeel Butt <shakeel.butt@linux.dev>
+ L:	bpf@vger.kernel.org
+ L:	linux-mm@kvack.org
+ S:	Maintained
++F:	Documentation/bpf/bpf_oom.rst
+ F:	include/linux/bpf_oom.h
++F:	kernel/bpf/preload/bpf_preload_oomd_*.c
++F:	kernel/bpf/preload/oomd/
+ F:	mm/bpf_memcontrol.c
+ F:	mm/bpf_oom.c
+=20
+--=20
 2.98.0.rc1.299.g237ac43ce3-goog
 
