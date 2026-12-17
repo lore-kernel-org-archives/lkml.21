@@ -1,109 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797505457;
-	b=lFBbQNgz5Zr+RM4YXk3JjO6BbMfzos7sk4p5soQdQdIzU/ybVFk6Z06l6UZIeQKz8SCi
-	 47nfWcAaAoji3bsGZ+E/i80Q+S3/i4LFjZBrCoa0TzOEgJomXfH8GAZnfOCQA4Vzb91kb
-	 thPy3lIkPTzYtWx3hXpustXTfFBw3OLcS3A2MUCn/YNhU3ZgUBjYfTjc4lT1vuexg6p+N
-	 OnOpwqAs5or4cVmF0rwp4XfkvZNsJOGlSScB6InrzfNvYJ5qp4NGq0xoOIIk084WUXx/C
-	 6fe2y+rkWi5/+YqEWa+lTi/yrY41eXzqLPlNbdWNfvtZMzmhYhRbS/W8MbTfo20Tc2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505457;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xazvWXkvzihD82sNmydczRdbum1tDUCQ/jxdzebKvyg=;
-	b=BBABl98V3AochPfhVkurY81nr0UYq1lwdkKuoUpgIQEoKdxKKJ5nfHqFHT73+IcOcu/6
-	 SIC2ZNhakx0hhwXXAsGI2ceCfpt8HK23LEEsuHL4eZfbBIT6+pPk/sTRGcMTXtPwufd1c
-	 /V06PBfJOIGQ03fiLEyQ91saTI4ebHI+Q11/dGPPryjWRLt7d/TJ7geQKSSqYWlpLIf+H
-	 Kl++HitznT7Lsm8sFt/rJzqB4Aw0VCs8syeRHGhRi1KIvWTZClHlWXvhl6/JCFSpP+3Im
-	 hn6OVQ1WizGib4quXUtpfBc/c/oiqPasWIqQOz4Nrf3Y2/zXDbltGC+Kz7EujR2ZEYg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YgtOcYNS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.28
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012028.outbound.protection.outlook.com [40.93.195.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797505475;
+	b=u0+x1TMjOivUiRQgPqqv7pzAyw63QUNpqu/Pl7mMvdSsFIDatJ0H+BBAEzIVErIfzZVP
+	 OckpytfiPwwXkM7H3rOxm3TJAZpe5OxILl1U1LDg4Sc4nXb3hLXd5QMGRBnYWOj0dTqVl
+	 e4JimHkk0oOh4v0AMcmCNU9c5ih1TDP7mJlLQ75J2tGMzIa7YSqB16oDyOTzQ2Y/zgKV+
+	 JjUfZ8/J4Bd5wuqU2NPoS3BNMQ5+ZcVmPNhiCiNOAPwzbSHLQTONVY2EYGvh0dNlypodM
+	 69vkVDQcZMsbnjLK60ZbG5iMtZy17Woqo7xXt0crkuR6gipi7zJJRVh/UCWo434ushw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505475;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kFjMzN3Z59m41J0Amlg1Lig9mvxnHCJqigC2Nuh6owc=;
+	b=ns9EaqijsdLGDb6AeSKIi6d3tesiEhR6CoAegztm4IVGKim/CJQ4zL/qmLqqR5IQjEDx
+	 x/VY2BH81x8chCJHhUbZwkJtja+OC8gvYsu4CYG089jeiR6wPe7x8s0f8mw84RUqYAUn+
+	 +rFUlR2bciyzAUcjNJCAiGDgIYx3MCLZl4hxakOOsSjyTJDkn/oTUWPZ/1fDs0KYAjGZA
+	 TABX2uh0jtcmLagpTjbrxMgmVlO0JRyMLi7DkQ+E0Bav9jIdEozHEy/tVU8vKokWih7nZ
+	 u0PX1UF/9MORTSEEe/7L5DptSh1000d0Nu6Buk2NrHv2buoO06DLk0ivT4u16D1nKgQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="DdH/0WWe";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dfSt1W10;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BECF606A332;
-	Thu, 17 Dec 2026 11:04:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BECF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3CD606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF3CD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YgtOcYNS
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GEh7KuKf3B6b1XkJOuIoVrayk3mz7inx+n5/KC+V8fgjwNqnRjqvygqS2QlFgoadgE5xeqfrzXxJThD+1KkLFUGLZISrIKPyvCLj893dOQ5Q1fRVnkaPWOTtRnFhC/r551dwMZxz88FbQ2uAIjHPW0CPnRYiiDd/Wj3SBkrU9GBJJChWtP6o93tE9qiq7DtkNeKGEpqBP4Urb14mSNjC04e7m15TNsc6Lg3AUtVEob1RrYGBbYXAFOy8I72Gx5Mq76LhVVQKltmBRzijWwwUqGIAg1XEXyZtH5FNqRkPF2mUqqnxJZcFKWPnGyNs1jrOoCJFBTMZDbvx92hJg0+ytQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xazvWXkvzihD82sNmydczRdbum1tDUCQ/jxdzebKvyg=;
- b=NNpEqh4XzRV/496jIoNdRi6lLwL5XL+BhU6vNCpNywWMaH/SIL+dh9j/svV9kZJTPa2aeCjAVjHd/ZRlPMAtrZOnUnWmge6+ancE4vUX7DD9phlUIUMtoBMMEyVFaAXFXPaow1J/ZlLmoKKuilyb4EVbw5oecQX9Qb8m9p1jyK0aQ5PZNqKcinowR8c2Br5c8LcjK+ZWcFLRFOA1m2qPpQ9FQY0NujMAwL9PW2nfVjJ+vDkpT91FOZKeiZnaM/+azC0iYAr74DJDJ5YgU/F06RWe5iDrK2wiUwwA2+hNueoLlxVlXwcZxxLEp8Re8aL266H8RGmegq/pPFTUxbZ5gQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xazvWXkvzihD82sNmydczRdbum1tDUCQ/jxdzebKvyg=;
- b=YgtOcYNS3n9NuB5Gp8ZSxTEOUf2X3gQPBuxvaV53rWF8kEhie1UBB+oBkODlzziUFGanc5151lLXIEKqDyrlIR89uVp+rd0nxDqPt15DTVfIoqSiFz8PnP6AU0M8rcxbixZ+ZIjL/24ZnMLLVDBAGzh3nmuu2ev8nz7VDWOSKB4=
-Received: from CH2PR14CA0052.namprd14.prod.outlook.com (2603:10b6:610:56::32)
- by LV3PR12MB9096.namprd12.prod.outlook.com (2603:10b6:408:198::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Thu, 17 Dec
- 2026 11:04:13 +0000
-Received: from CH1PEPF0005BD5F.namprd02.prod.outlook.com
- (2603:10b6:610:56:cafe::96) by CH2PR14CA0052.outlook.office365.com
- (2603:10b6:610:56::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 11:04:13 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- CH1PEPF0005BD5F.mail.protection.outlook.com (10.167.244.248) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 11:04:13 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 05:04:10 -0600
-Received: from amd-System-Product-Name.amd.com (10.180.168.240) by
- Satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57
- via Frontend Transport; Thu, 17 Dec 2026 05:04:07 -0600
-From: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-To: <vkoul@kernel.org>
-CC: <yung-chuan.liao@linux.intel.com>, <pierre-louis.bossart@linux.dev>,
-	<Sunil-kumar.Dommati@amd.com>, <venkataprasad.potturu@amd.com>,
-	<Syed.SabaKareem@amd.com>, <Mario.Limonciello@amd.com>, <Poojitha.N@amd.com>,
-	<deep.harsora@dell.com>, <lee@kernel.org>, <Richard.Gong@amd.com>,
-	<linux-sound@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Vijendar
- Mukunda" <Vijendar.Mukunda@amd.com>
-Subject: [PATCH v10 23/23] soundwire: amd: fix shared-register RMW race in amd_sdw_host_wake_enable()
-Date: Thu, 17 Dec 2026 16:26:05 +0530
-Message-ID: <20261217110108.3531886-24-Vijendar.Mukunda@amd.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
-References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DdH/0WWe;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dfSt1W10
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797505473;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kFjMzN3Z59m41J0Amlg1Lig9mvxnHCJqigC2Nuh6owc=;
+	b=DdH/0WWe1hS3zmev8rtb2VmzjjZm6oSwSeGQ9AmMy+4yL2Blj3+jD/Nq9LYjWX3Z9uH8MM
+	h0eme6/2d1vxc8KlkPtx3xOqNTelH5ke3gHlCoFqdwKKMJrJsh5/Uak5QR/ntoBZSRi5KW
+	SGb5zN8C7OpR2RDzEMEKYPpnSHbdkDA=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-66-By4_FxMPPCejmGSyWliHAg-1; Thu, 17 Dec 2026 11:04:32 +0000
+X-MC-Unique: By4_FxMPPCejmGSyWliHAg-1
+X-Mimecast-MFC-AGG-ID: By4_FxMPPCejmGSyWliHAg_1797505471
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4deca7972c7so563913f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:04:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797505471; x=1798110271; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kFjMzN3Z59m41J0Amlg1Lig9mvxnHCJqigC2Nuh6owc=;
+        b=dfSt1W10FVEbHcfAR/2I8VB80ONQh2FI/mLdEA5LPvDPd6h1tZVOcmLbzgZPdkxnrC
+         otPrLIn6cGYCoZntv+UywQ3sxQTXG6ZfinWyTjUFP4bvMLQSQRAj2M+ESuy0c96gOgcP
+         LgScihYuVGixw/Fq5z18PQdgn5tO1VAgmaP8GBgWs8XoACee8E92YOJ1zUYdQ1xOJjsn
+         Vpx+aik/e9xNpOIaCmQf0JJ1aCX6jZiwfPHu3txvZQf43unhKB1mgG7Koh8Q5VdAEheF
+         4SGNI3zz9o3DSfRUFZaguZRSOZKJi7QaJfltoF6Jf11T2Cso/7O2bAobf2ROl7i8hlln
+         WMnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797505471; x=1798110271;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kFjMzN3Z59m41J0Amlg1Lig9mvxnHCJqigC2Nuh6owc=;
+        b=EcSe5y7YGiqtw5AVN3W9RAyHfvXmPgdrQ5uMnHD9ZU7cBZlOu4KJYzX2TpdG5syuaU
+         y2mzVHmdS63I5avYvY7ecQpKh9IkFDuULAPfjB39+GzQr32PdRzmVkEgIJBWAQ3x68F0
+         foUzi8UUZ6jpEPGQjI52QvNUxY4bBYIIr6CTAZe0SMCaNNqw3szxn1XGP5V8MsqpEER9
+         +PKi3hHdo048TLnRtgu4VUYUpcFIEUcSxYSWEDV6jJ2MspCXho4+qFFOZSSSDF/j4/1/
+         vDeQWnTSXGTa04mnmtTiLfhJWRrwpwJsD4p7XFMlxVe02RhE+71iflq6iOG+md1owXkj
+         YiJA==
+X-Forwarded-Encrypted: i=1; AL+hErECKLno4iDCPTqAFHPBSkXfQlHww/t/GwUjM7GAKnSpcDWA17zGfAXJ8KUJt+qAvx8WD2umc2p0QhqTvNU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgb7DCRgvqOz/HLU6EkIQunyUNXFP6KGPSITFgXvUVi5rQg9OL
+	xAvj6iOIWmQsr/DjIL2nVqJoLBFJJIpPqYUWRkhDMx9+xAsxpJ5KdfsJ3RhusC+/T+KHAbs+TIe
+	/MYwtAIWLJsZtda7Qe9H8TXtU9JTSK5DCfMExoryyEu5pcikF71r65f6BAxrk/TNW70hI+7ggFA
+	==
+X-Gm-Gg: AZFdTZeo/uyGz/70UA0R0HVtDkr9wAdHEhw7zEyWAdG3nbCsEY2ssY4BELkwetuOdNr
+	btaLzIANfPkjPF9DP4R1cd+FKMFuSEnXE3y3FybdYA0PFwXrJeEcNlguT9vclGBn6S0kdUEYRJX
+	2OoFK07erZUxb8MeVVgvRE2GV4hnAM8KIQt82O7teXiKEJc1ppjZcNhYNK/rskS/GqMBPGcRrSD
+	FrB85v/F0S1O5CzGRx4+taWuD0ap9HLkCR3Y0iObVAe7R4vXC2k4JssgvtaOSAZiHD2/G3+gbqB
+	FNDNSDXEZ/xViah6WFAhQZ7VkwE7hGzUdqzBirlWY7xjSAiN0kEnPqsQ1RzUFrt95QypTK5om+/
+	q0VFi9n22yiJY/wUJDip3bgy7bjCi0XDOzejyqVZL+5OdYWmnWyo6Lp4av2hn3rXwuGe0amzT/f
+	vru5qJGL/0vgkISlDSC+VsjG8tnmbZzlzaJ0qeRL/Etzn+8GvWlQ==
+X-Received: by 2002:a5d:6f0b:0:b0:4e4:7bb0:8ffe with SMTP id ffacd0b85a97d-4ec1d79c43fmr2430762f8f.12.1797505470818;
+        Thu, 17 Dec 2026 03:04:30 -0800 (PST)
+X-Received: by 2002:a5d:6f0b:0:b0:4e4:7bb0:8ffe with SMTP id ffacd0b85a97d-4ec1d79c43fmr2430697f8f.12.1797505470154;
+        Thu, 17 Dec 2026 03:04:30 -0800 (PST)
+Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm11719282f8f.31.2026.12.17.03.04.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 03:04:29 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: =?utf-8?Q?Nicol=C3=A1s?= Antinori <nico.antinori.7@gmail.com>, Maarten
+ Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: =?utf-8?Q?Nicol=C3=A1s?= Antinori <nico.antinori.7@gmail.com>, Brigham
+ Campbell
+ <me@brighamcampbell.com>, Christophe JAILLET
+ <christophe.jaillet@wanadoo.fr>, Jori Koolstra <jkoolstra@xs4all.nl>,
+ Shuah Khan <skhan@linuxfoundation.org>, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 2/2] drm/ch1115: add support for Chipwealth CH1115
+ OLED controller
+In-Reply-To: <39277a7a51b0bc59e0aa6ec570e86076b6b64b4e.1795008752.git.nico.antinori.7@gmail.com>
+References: <cover.1795008752.git.nico.antinori.7@gmail.com>
+ <39277a7a51b0bc59e0aa6ec570e86076b6b64b4e.1795008752.git.nico.antinori.7@gmail.com>
+Date: Thu, 17 Dec 2026 12:04:28 +0100
+Message-ID: <xlv1fqvwnp6r.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,69 +129,184 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD5F:EE_|LV3PR12MB9096:EE_
-X-MS-Office365-Filtering-Correlation-Id: 85ba02c6-dc36-4449-59f5-08df5c2d7c03
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|376014|23010399003|1800799024|11063799006|261021123027099003|261021121427099003|261009223027099003|6133799003|22082099003|56012099006|261102123227099003|18002099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	FBRhk0XRyBNo5wIzw0My7F68uZQU1KGOY+g6xzfMAbp8MNKsbvXIgogOAlOFH3Ne++IpELd11IEZzhC4cNRIGEFnM7sxQfLlwq3YaN+faskH9cYbvKEHq5ST95cJno4CIgGXs8jp+3aDYbYLqzvRiJir6KiiKp2TMPLuBzLKl8jaunyayzWIroYBlRiq3KiJ1gX3vvify5AJ/7+ljuuceTGkIqfzI2i//cZBDwVVdKN2GXFfbgAsMs1tVyw5G/P/M+YyZqo0DFr3VjDvEp/AFbMlHaek3EKnoKBfIVdtLrGY4YVjTvNXMdGQG9IEAdO00wmQRwaQIMh2HzAt0aDhznmGq6cvM7T8YhHSbXgbdXJlY99WWavNOXI/kAFPI821+1NiHQF6AlZY0uo9f1Z9RQUPknMbZgC4+wDCuHLLyfqsZSMAAnzAAayo574Ne81bvb/MRzseGF5f39ICw9a+q2FZi7EYDXaRIUb5eUcVz6YzgfKk1JZyvau3H33NP6FgOQgW3z/TMQKCDqBBlUcOFn5GwjhatETWM252widXbdzjZp2nDZZUc1qmiThBpyAN5cFpxoDWK2z9R2zJaRHumZn0ab19wU2osa2AjF6BI+ssMHnqXyDDqLIdEuBCybNpNxg/FcdIKkyYa+k9kaTL2X+16X1RkLKx5sYVDmLlfT4LXB1omGJ2ZP6KWIYGs9Lrx0wCB8WoOxnqzfZGujtDww==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(376014)(23010399003)(1800799024)(11063799006)(261021123027099003)(261021121427099003)(261009223027099003)(6133799003)(22082099003)(56012099006)(261102123227099003)(18002099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	bcyxhgeOZR/uQuRGCYEH3XWllGpK2mPjjyoz8kKaXtnd0CPOyda/IAZpByyHRQIMafcB4U/6Kj+xLIC8co36KVbpJgHJztW1+QTIpZDNL/wsiU5I+Jsj5Lq05e/i8jA0jqv3sP+Zhcl8IxVd5ew2/smxa4RPx96f8CZPw4Ex3VF8DTwjWRuSeWxcYENiSY+jv5nBt9chwc776c/dq4wFQPI+Sl1FZ5dd3W2imyZyXmHeBCVxLqsqJRXz9akWR1G6ql2MfNWvh+6YYjwb0eHg71ObyQl5SpgKcr/cZg6U9L81RR95oGGJNUC5mIFt/gZEE8JFjRUU71EMC+n6H1/K8a2uAPYQxNIpf7MBjaX2VKSOxbELkbGDlrQoG/11NoLFVrgpSJrAvfuzahqql46wMguMYw+mjk3os4MS3GwIlbUeh1gq/xX9klcw+MpHgqth
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:04:13.3456
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 85ba02c6-dc36-4449-59f5-08df5c2d7c03
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH1PEPF0005BD5F.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9096
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-ACP_EXTERNAL_INTR_CNTL(ACP_SDW1) holds host-wake interrupt bits for
-both instances (BIT(22) for SDW0, BIT(23) for SDW1).
-amd_sdw_host_wake_enable() performed a read-modify-write sequence on
-this shared register without holding acp_sdw_lock, leaving it open to
-a lost-update race when SDW0 and SDW1 execute concurrent PM transitions.
+Nicol=C3=A1s Antinori <nico.antinori.7@gmail.com> writes:
 
-Acquire acp_sdw_lock around the read-modify-write sequence.
+Hello Nicol=C3=A1s,
 
-Fixes: 3df75289ddc2 ("soundwire: amd: add soundwire host wake interrupt enable/disable sequence")
-Tested-by: Deep Harsora <deep.harsora@dell.com>
-Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
----
- drivers/soundwire/amd_manager.c | 2 ++
- 1 file changed, 2 insertions(+)
+> Chipwealth CH1115 is a controller for monochrome dot matrix OLED panels.
+>
+> Add DRM support for this chip using i2c bus and the MAINTAINERS entry
+> for this driver.
+>
+> Signed-off-by: Nicol=C3=A1s Antinori <nico.antinori.7@gmail.com>
+> ---
 
-diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
-index 89e629fe9293..35323dc4b3f7 100644
---- a/drivers/soundwire/amd_manager.c
-+++ b/drivers/soundwire/amd_manager.c
-@@ -337,12 +337,14 @@ static int amd_sdw_host_wake_enable(struct amd_sdw_manager *amd_manager, bool en
- 		return -EINVAL;
- 	}
- 
-+	mutex_lock(amd_manager->acp_sdw_lock);
- 	intr_cntl1 = readl(amd_manager->acp_mmio + ACP_EXTERNAL_INTR_CNTL(ACP_SDW1));
- 	if (enable)
- 		intr_cntl1 |= sdw_host_wake_irq_mask;
- 	else
- 		intr_cntl1 &= ~sdw_host_wake_irq_mask;
- 	writel(intr_cntl1, amd_manager->acp_mmio + ACP_EXTERNAL_INTR_CNTL(ACP_SDW1));
-+	mutex_unlock(amd_manager->acp_sdw_lock);
- 	return 0;
- }
- 
--- 
-2.53.0
+[...]
 
+> +static void ch1115_prepare_buffer(struct ch1115_device *ch1115,
+> +				  const struct iosys_map *vmap,
+> +				  struct drm_framebuffer *fb,
+> +				  struct drm_rect *rect,
+> +				  struct drm_format_conv_state *fmtcnv_state)
+> +{
+> +	unsigned int dst_pitch;
+> +	struct iosys_map dst;
+> +
+> +	dst_pitch =3D DIV_ROUND_UP(ch1115->width, 8);
+
+I think this needs to be after you calculate the rect? And then do
+
+        dst_pitch =3D DIV_ROUND_UP(drm_rect_width(rect), 8);
+> +
+> +	rect->y1 =3D round_down(rect->y1, CH1115_PAGE_HEIGHT);
+> +	rect->y2 =3D min_t(unsigned int, round_up(rect->y2, CH1115_PAGE_HEIGHT)=
+, ch1115->height);
+> +
+> +	rect->x1 =3D (rect->x1 / 8) * 8;
+> +	rect->x2 =3D min_t(unsigned int, DIV_ROUND_UP(rect->x2, 8) * 8, ch1115-=
+>width);
+> +
+> +	iosys_map_set_vaddr(&dst, ch1115->hwbuf + rect->y1 * dst_pitch + rect->=
+x1 / 8);
+> +	drm_fb_xrgb8888_to_mono(&dst, &dst_pitch, vmap, fb, rect, fmtcnv_state);
+> +}
+> +
+
+[...]
+
+> +static int ch1115_mode_config_init(struct ch1115_device *ch1115)
+> +{
+> +	struct drm_device *dev =3D &ch1115->dev;
+> +	int ret;
+> +
+> +	ret =3D drmm_mode_config_init(dev);
+> +	if (ret)
+> +		return ret;
+> +
+
+Since you are using shawod-plane helpers (DRM_GEM_SHADOW_PLANE_FUNCS), I
+think you need to allow the max width/height to be bigger. Otherwise the
+framebuffer can't be bigger than the panel size. I suspect things like
+console scrolling with fbcon to not work in this case.
+
+So you need something like the following:
+
+        dev->mode_config.max_width =3D max_t(unsigned long, ch1115->width, =
+DRM_SHADOW_PLANE_MAX_WIDTH);
+        dev->mode_config.max_height =3D max_t(unsigned long, ch1115->height=
+, DRM_SHADOW_PLANE_MAX_HEIGHT);
+
+> +	dev->mode_config.min_width =3D ch1115->width;
+> +	dev->mode_config.max_width =3D ch1115->width;
+> +	dev->mode_config.min_height =3D ch1115->height;
+> +	dev->mode_config.max_height =3D ch1115->height;
+> +	dev->mode_config.preferred_depth =3D 24;
+> +	dev->mode_config.funcs =3D &ch1115_mode_config_funcs;
+> +
+> +	return 0;
+> +}
+
+> +static int ch1115_primary_plane_helper_atomic_check(struct drm_plane *pl=
+ane,
+> +						    struct drm_atomic_commit *state)
+> +{
+> +	struct drm_plane_state *new_plane_state =3D drm_atomic_get_new_plane_st=
+ate(state, plane);
+> +	struct drm_crtc *new_crtc =3D new_plane_state->crtc;
+> +	struct drm_crtc_state *new_crtc_state =3D NULL;
+> +
+> +	if (new_crtc)
+> +		new_crtc_state =3D drm_atomic_get_new_crtc_state(state, new_crtc);
+> +
+> +	return drm_atomic_helper_check_plane_state(new_plane_state, new_crtc_st=
+ate,
+> +						   DRM_PLANE_NO_SCALING,
+> +						   DRM_PLANE_NO_SCALING,
+> +						   false, false);
+
+Most drivers that use a shadow-buffer also do:
+
+
+	ret =3D drm_atomic_helper_check_plane_state(plane_state, crtc_state,
+						  DRM_PLANE_NO_SCALING,
+						  DRM_PLANE_NO_SCALING,
+						  false, false);
+	if (ret)
+		return ret;
+	else if (!plane_state->visible)
+		return 0;
+
+and I think you should add the same guard.
+
+> +}
+> +
+> +static void ch1115_primary_plane_helper_atomic_update(struct drm_plane *=
+plane,
+> +						      struct drm_atomic_commit *state)
+> +{
+> +	struct drm_plane_state *old_plane_state =3D drm_atomic_get_old_plane_st=
+ate(state, plane);
+> +	struct drm_plane_state *plane_state =3D drm_atomic_get_new_plane_state(=
+state, plane);
+> +	struct drm_shadow_plane_state *shadow_plane_state =3D to_drm_shadow_pla=
+ne_state(plane_state);
+> +	struct drm_framebuffer *fb =3D plane_state->fb;
+> +	struct drm_atomic_helper_damage_iter iter;
+> +	struct drm_device *dev =3D plane->dev;
+> +	struct drm_rect damage;
+> +	struct ch1115_device *ch1115 =3D drm_to_ch1115(plane->dev);
+> +	int idx;
+> +
+> +	if (!fb)
+> +		return;
+> +
+> +	if (drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE))
+> +		return;
+> +
+> +	if (!drm_dev_enter(dev, &idx))
+> +		goto out_drm_gem_fb_end_cpu_access;
+> +
+> +	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
+> +	drm_atomic_for_each_plane_damage(&iter, &damage) {
+> +		ch1115_prepare_buffer(ch1115,
+> +				      &shadow_plane_state->data[0],
+> +				      fb, &damage,
+> +				      &shadow_plane_state->fmtcnv_state);
+> +
+> +		ch1115_fb_update_rect(fb, &damage);
+> +	}
+> +
+> +	drm_dev_exit(idx);
+> +
+> +out_drm_gem_fb_end_cpu_access:
+> +	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
+> +}
+
+I think the drm_dev_enter() should happen before the drm_gem_fb_begin_cpu_a=
+ccess().
+And same for _exit(), should happen after the _end_cpu_access().
+
+> +
+> +static void ch1115_primary_plane_helper_atomic_disable(struct drm_plane =
+*plane,
+> +						       struct drm_atomic_commit *state)
+> +{
+> +	struct drm_device *dev =3D plane->dev;
+> +	struct ch1115_device *ch1115 =3D drm_to_ch1115(plane->dev);
+
+why not just use dev since you already have plane->dev in that variable?
+
+Other than the things I pointed out, the driver looks good to me.
+So if you fix them in a new revision, feel free to add:
+
+Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+
+--=20
+Best regards,
+
+Javier Martinez Canillas
+Core Platforms
+Red Hat
