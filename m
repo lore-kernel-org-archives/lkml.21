@@ -1,108 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508338;
-	b=uPGqZDnb7sJmxM2fPoBYI0M+wUMYJHNcXb058k4vrv1UaNoRMEBDdv+GyY4o4z+cBg9F
-	 GgtbM31Kkig4Ftycv+2Ssl92Mu1Au0EPtUTCyRPkT8MxWXSbbpLkRNNHRCYxzsVLgtuJ5
-	 JzgKNoJ1AcCEP0HecaenQ3c4okek1qI40MADW2QmerXbNvBTOoJUywbP/f7m5SZL0MGtd
-	 tfMtA1vOnJGnRphoiykqpqZlARxQDEK/OvqC7EKgwLIuLzS6k4BHMnw5GJQrfLx1uW9Av
-	 gEYM2pFErR6aH84PtwErszPK6Pf0sy7DLARq54kbyXSkNMo5mmLF++wQWmYMQ5vgz8A==
+	t=1797508510;
+	b=TQ8l5gjiHFascxkIBiY89NBer8YAU6PbHumiZcUAMLTr/BFEjZK9kcvd8cbaUZ0tgdVg
+	 ZXRZx9vIsxoXjGWWmqotrZJh+3gOskyayGgVWCq10oMsEjP5VAsRWTas5n3bvkoaI6l9U
+	 0Du3nEeFcnossOI7cBJrM+4RMisL+V1C14sQbnW2z+pkiOMnsTe15CIL3BO7MfOPWmrGc
+	 5cRsPqAGtYLp8txZM4K+k2vl+Rkl07f+w2zE+/6WHSF5UAzHovz8fPRHvrj3IBxnNyfus
+	 5DE/4DWOOaOAhlS2yAnYsC+Che3WQC+N7Eix5s7x5H3fH4o2WVLqz3okaTAA6n37/Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508338;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=;
-	b=Mi7H9FyLIPzocOlrD0AOci9em7YotOkb6+kUK6aS2H+ETucF5K1glo/iAAHCvMtG/Bjf
-	 BPml9mSotd11jIwAzsHdnkrXnkl3edXQEBM0TN2goAQtmFAZa7xOWRnzXR2kZYfXx5ywc
-	 g8/Oc8R+iQ+JPTVLdddbty8PJ+ZHUE2delkAICQS6vgYykiJygtdFR8O57ScuUS++1ruJ
-	 6CJAOL1UCq3E7qDGX9ZP8fXpqTZD9gWh90LItMav8Y7hxpIgE6tLISQfUzjuLqtaaaYCZ
-	 VlDuDTdJW8HOJi+CbYH0su3Mj3bu+BPj05nh6MayMm+aJVq46N2BUSlf487Nzsksciw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508510;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tZ8AoxSGhpchYWz/2PYYrJ6NyWQh9W4+dBSqa/fnTDs=;
+	b=VCTWbyNnPkJPod/0vcB1YZDI/fhsmJZAGgkn8lLGDW4quibOV0/l7YC3ZOGFINqO97YE
+	 YlvhtAoYBd+U3BMxCo/WnYcqcz/RjVzJWBt0hlWjdfhcZV0MeOhAEoNZZZW509sMFguII
+	 u3fjs9gKL2cq804xEpUInvBAIwXvKc0lger5xwzAQX1Lk0xtu/Cjooi3ZHrm278qV/Ohf
+	 CLxcvDKG8P0NPVaeUILuZcrOP+zbwcw1h87MsqORWjGznqX6iz6nwo+pVWaJSB821DlkH
+	 bwqW6U4L82mIlfYu7R3inPygxnrqpoq+wf5bMCy/sLu8QHAer0f2JBIGwXCBgPEn53w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=lTicy0Rx;
-	arc=none smtp.remote-ip=185.125.188.122
-Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aI1gyVGi;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=isX31dQR;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDC5606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:52:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CDC5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC72606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:55:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EC72606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=lTicy0Rx
-Received: from mail-lj1-f198.google.com (mail-lj1-f198.google.com [209.85.208.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 56246401D2
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:52:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1797508329;
-	bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
-	b=lTicy0RxVKL/fKaeEBMDmAm1GGhLDSRQEIyae4VGehGyioFxry1IfwLtFL5ZwLE1g
-	 daNU0NdyrmtGELeXQVGZjDU4ZMtpVo5ryXT1o+StiK8lB4SDR9XJdfPgMK4+8o1eBw
-	 tWlZO/uweqJoB1rkDPwXU4p7E65OgHzRKO1tSC84febY1WGIBoN2mgfvvurWrnekfx
-	 V1LaqnNbfTTs5za2Eh4fDiQc+bJQo5094qUHAuII8RxsGCtpPlAtDuaqAhGJcdGz8x
-	 pQbN9hbXWbf0Od9ai0xdw0lnmaEZEidHO8t2BpTNInrFtrleEIiAVuREFmL8uc8hqU
-	 TNAVOd9Da5FGDIpRoXXVlrvun0QJrRroZMszsMZF2zaNy3SXNdBlNA7SpEYR4+tZyB
-	 Ep8mXn2cJFzgANXdIpNmpNsZGMoJTc2nZDAZ4pUlm/mR/UWXZZcEQOu9zyZ1AbUdgs
-	 uAVYJdLa+V9uO6fX63RzU+BTr204laFY7cc8q/4UTiwrM19QWaG20kOyqb1Wd/IfJ9
-	 nk1Dw5gnneFfxKle99mTrzeU/Ws69/17fmd+BWkXcInDpn4RVVIldewcJdmCInGmFQ
-	 zL/+qubMvuxCS7+ql9OjrCHhyAwr6tAD5jY3udYB0fVQOx7/zp97LDyczzss5yjRZa
-	 BQHNWKQKSbYmX8dy6E32dKYI=
-Received: by mail-lj1-f198.google.com with SMTP id 38308e7fff4ca-3b9a89ea8easo2623471fa.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:52:09 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aI1gyVGi;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=isX31dQR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797508508;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tZ8AoxSGhpchYWz/2PYYrJ6NyWQh9W4+dBSqa/fnTDs=;
+	b=aI1gyVGi1QG3HKRFYJFROxV/cVtZTINvS6sQkiTgssWMzzCs7RMDRfxIgHiRgPY2/UrWK4
+	HQHxoz7x10kCtYGBZ3CDxMbUWS7YiA6MZf0yXn510/9oAEhbX0h6qXwBLqfpbFxLoghNny
+	XzTAJJyk93RiSc4U7Lro1NFepoAdFP4=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-67-udqusOeQN7CWf5jR-D5_VA-1; Thu, 17 Dec 2026 11:55:07 +0000
+X-MC-Unique: udqusOeQN7CWf5jR-D5_VA-1
+X-Mimecast-MFC-AGG-ID: udqusOeQN7CWf5jR-D5_VA_1797508506
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4ebfadfc453so344357f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:55:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797508506; x=1798113306; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tZ8AoxSGhpchYWz/2PYYrJ6NyWQh9W4+dBSqa/fnTDs=;
+        b=isX31dQRTq4myuzSYMiMaXwCGANWa9fuF10QaiHNiYtLmyl9XlD8Tw8kb/T36HQgUC
+         PZV8JqgbdmibkXcWrk/TYZnWarTEfI9IkSF4DMjO80OppSTJBCXaQfA7tsaD6zoWnb2d
+         VIQ69SKWYt0MxoJ6wz4dChbAfHXoFjclKU+FLN0dvinTt4ivgdwD3krwzzBb05hOlcCW
+         Pod/NYImhVKc+op35w2QWUAU0HRH278nnFWZAZ1bkXPnxdMA5aNd0CfYaMIs1SR39OQ0
+         vePJ+7IXqRO9ZeMOR6Tv5vD0rSox1qWN7bw8upX+0yAe6DmpQTlGsK++H1+mD1hnxtJx
+         A2BQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797508328; x=1798113128;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797508506; x=1798113306;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=;
-        b=fDkPfU6P4XCS6jL5o69sfrM3MyKyvCLsistSeNQqGp24JINcszDy2B3JXvtA9pCmkL
-         PfU9eb90Vm3Xe//yjug0AzF4ynu7PgzUBLA4278QueK/QAlFphSm7tBHLYrGWkqtAn0s
-         pctdzbA/XPKGb9duUBe4FtAWMjVbay5Ri7d/X8+XdBaOqvnGnuXQxXXLohE+UYBZw2eM
-         AeL55Xyc43fOgZxnjZC+cRp9ycjGtj5KHk+pIBREsBittZdFZljPiwt5a6XozzS2CI8L
-         c7UZIpuoUTl5MVmODoX/Gu9xnhimuNkQfDvaHvGX1YcIymMu8an5e7XzOXkaf0EtjIz6
-         Hxwg==
-X-Forwarded-Encrypted: i=1; AL+hErH2/yv9a+MOoPuFrESfffUoqgHMaFvxS0BfGx2GvxLP2mPGB1DJKn12kUA/JDv4I3Um2vvrZgGwEHSq23U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7FbLnW7weD/j9LCqueW4FkntIQ+0xDAATAGGSunHBIGER9Bqa
-	R3/yHBZa/7nYYXkcApr1GhwC7y5ghJGH2Yj1sVdpbL2lo9L9vMk/M8m8TcEbM7sAqqBrh6t/LDE
-	AORvuXEdjl9jdZ5l1aRdxnBvsaTotfTwHq/WD/Bctebq0Vje7jrawyRXYobSZWCT8nSEhe9w3L2
-	Z5xW+4uw==
-X-Gm-Gg: AZFdTZeYLXrPpCXK/qd8QoJRQo2yzRcyJAr2PwKwfRJj2QP/IjOuPPZoQ2xc5w1x5OE
-	f0llWxcbn9WkWKf6Yq5BXCFEWuu5a4sMB0MG7QddP3pGtwpcFKdlaEIeNXx9kzngCcSinXw3hta
-	0tRak2hAACmPWbA4RsFlsyxUn/GnAGM+alFq0CvqYHiT0hub9nQglZuk3DIJEFW+h4BBAGUZdA9
-	xK4jwZY/jP9LzlN2iqvVChUylnSSTfBy56IbAO+pCvqyLtgXta2XqPdStmDcH2UNEFJ7Rmtjisl
-	oruC4yGwpL5zRfCSTrRuGTaiAx6pTnTvMtzk86dkzWlqsWlzu3Kg0uwCATrZDqLtdEyaKENJS+c
-	i5KqFYPf6Fq/N1UpgfzGTo999gDKy18y4Fua9dzXptfeuzJysFnnjeyh4uE7qEnjJxEt/PjuYCl
-	91RC4hDqG0Mmz1igKgHY2ET3bzQKzsyu6uxx/vsgESZrrtXJa5fA6Tovx+HCZCJWdWG3ZMpHanf
-	uGOEtM/BWq9
-X-Received: by 2002:a05:651c:a32c:b0:3ac:429f:6d99 with SMTP id 38308e7fff4ca-3bba1c52ff7mr4514731fa.2.1797508328635;
-        Thu, 17 Dec 2026 03:52:08 -0800 (PST)
-X-Received: by 2002:a05:651c:a32c:b0:3ac:429f:6d99 with SMTP id 38308e7fff4ca-3bba1c52ff7mr4514641fa.2.1797508328150;
-        Thu, 17 Dec 2026 03:52:08 -0800 (PST)
-Received: from localhost ([2001:67c:1560:8007::aac:c3b3])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bc43bd1281sm351711fa.31.2026.12.17.03.52.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:52:07 -0800 (PST)
-From: Krystian Kaniewski <krystian.kaniewski@canonical.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Michal Simek <michal.simek@amd.com>,
-	Harini T <harini.t@amd.com>,
-	Tomas Melin <tomas.melin@vaisala.com>,
-	linux-rtc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Krystian Kaniewski <krystian.kaniewski@canonical.com>
-Subject: [PATCH] rtc: zynqmp: reprogram an implausible calibration at probe
-Date: Thu, 17 Dec 2026 12:52:04 +0100
-Message-ID: <20261217115204.3539127-1-krystian.kaniewski@canonical.com>
-X-Mailer: git-send-email 2.53.0
+        bh=tZ8AoxSGhpchYWz/2PYYrJ6NyWQh9W4+dBSqa/fnTDs=;
+        b=L4RnIwt+1hJeHOqznnF2gzAgS3UzBtctiOs9pCWTDLirxGd1nWBIGTNI7LgGatheow
+         LL2KNs4Bgj8eKuRT08OwOZdm1VAg/ROkED32pZkVCEasA5cLgIVE6XoFQdJ76zaAQLjV
+         NbFFx6Q0nt3etOwR6ft4SUdt8qNnYAV9q+dRgiYyOXzKgMCO936fRUoiFXD66pMusY+T
+         1JJ37qWaJYT6VSPWYWHESItkq49c4x2EHw8Qz4fPc7gWOBV24fjoTmeQyec86VuO7X7R
+         4qKqHanmNpEmVKdXmKnDTKZfBWp4Lkb0JNmBrM73MzRF+oCoW4pvhI0EY9TRK08c/TMv
+         hAHw==
+X-Forwarded-Encrypted: i=1; AL+hErE6w0Rg7NeKYpiE6yizr+Gu/EvL+G1/6BQiQj+lPpxPsWxFZ84i6t8ZXVvGETlTrk620H+1dCNlsLHQgU8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNd07/TDZxgBuCncpz7I68TUd/09LVIPrsYAj3GuqMdawEDLnJ
+	xq0L1QXKEMMB0tPD5gtWqXUlxpMgfhgnxLfkyTZTKwSDkUpooNpSVWXfKG4LMyCno8bHiAWNHU2
+	AkcPiVNMb/VuJyYLIKiiY2c6TDn75xq3YMQoeFYtuGZdAlqt/RJB2Q49OjrWL4TXTnA==
+X-Gm-Gg: AZFdTZdI3u0HyEmL76H6+X4t5arcLYJxTw/0NjPc7u8hCdMErHr1Ascfnqds3pKqKJw
+	zEG54MTqRwzp8Er/5mT0QYAbbgba+4mIAEF3qiccNWrqT79HmfZnG+ApWKnoxrPtmRIIeO3t4uv
+	rcKvolDPK98ZxIahhD7QUlpU03KscZkX0i5R6biKBPUqdnBrhAdQdituwM2sGNloyQOg93hcsRD
+	0tOQJijs3AJ1VFNz6qSvzuumCJ9Iq4BaNa7AHimTQ5QlGTN78JQtcyZIeAFlug7S70gZO/d56ef
+	PxJ9uSP9PqAf7r+uzYhlD800AUmia6atAB6LAAWU73LLrxq9YLplv8w/CNN+X8tOSKA476dIzAs
+	AH60YlpBvnYJvQQav2RkhfLv5op2EGrLdz0Az/Lc8XhJl8vManuY9SxkYL/QadlhHmL1CIMEtfe
+	FiG8J8jVNsoAOYovUzyETiiLqcuBG8XTo6Bfmt9dI0TbKKdrAqGCqXtR4=
+X-Received: by 2002:a5d:5c89:0:b0:4e3:f3d6:8e9b with SMTP id ffacd0b85a97d-4ec1f2a116cmr2744016f8f.37.1797508505899;
+        Thu, 17 Dec 2026 03:55:05 -0800 (PST)
+X-Received: by 2002:a5d:5c89:0:b0:4e3:f3d6:8e9b with SMTP id ffacd0b85a97d-4ec1f2a116cmr2743963f8f.37.1797508505322;
+        Thu, 17 Dec 2026 03:55:05 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm11578021f8f.43.2026.12.17.03.55.04
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 03:55:04 -0800 (PST)
+Message-ID: <a306cde5-ef77-45ae-90d2-cfbf9deb9365@redhat.com>
+Date: Thu, 17 Dec 2026 12:55:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,105 +112,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: dsa: netc: Hide multicast entries from FDB dump
+To: Alex Guo <alexguo1023@gmail.com>, Wei Fang <wei.fang@nxp.com>,
+ Clark Wang <xiaoning.wang@nxp.com>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>
+Cc: imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179707892888.2591688.1855358136182186576@gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <179707892888.2591688.1855358136182186576@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On boards without an RTC battery, RTC_CALIB_RD holds an arbitrary value
-after a cold power-on instead of the reset value 0 given in the Xilinx
-RTC driver headers. On KV260, 0x001fffff and 0x001fffbf were read, i.e.
-max_tick close to 0xffff. Since commit 07dcc6f9c762 ("rtc: zynqmp: Add
-calibration set and get support") probe programs the calibration only
-when the register reads 0, so such a value is kept. The RTC then
-increments its seconds counter about every 65536 cycles of the 32768 Hz
-oscillator instead of every 32768 cycles and runs at about half speed.
+On 12/12/26 13:35, Alex Guo wrote:
+> The NETC switch keeps FDB and MDB entries in the same hardware FDB
+> table: netc_port_mdb_add() simply calls netc_port_fdb_add().
+> netc_port_fdb_dump() walks the table for the port and reports every
+> entry it finds to the DSA dump callback, so groups added with "bridge
+> mdb add" (or by snooping) show up in "bridge fdb show" as static FDB
+> entries of the port.
+> 
+> Skip multicast addresses in the dump, as done for sja1105 and in commit
+> d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
+> The skipped entries still count against the loop limit.
+> 
+> Fixes: 46d6407692c8 ("net: dsa: netc: add FDB, STP, MTU, port setup and host flooding support")
+> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+@nxp: could you please TAL here?
 
-Keep a retained calibration only when its max_tick is within 1% of the
-nominal value, derived from the rtc clock or the calibration property,
-which is far beyond crystal compensation, and program the nominal value
-otherwise. A calibration set through set_offset within that range is
-still preserved across reboots.
+In any case this looks like net-next material as this point of the cycle.
 
-Fixes: 07dcc6f9c762 ("rtc: zynqmp: Add calibration set and get support")
-Signed-off-by: Krystian Kaniewski <krystian.kaniewski@canonical.com>
----
-
-Notes:
-    Tested on KV260 with this change backported to a 6.8-based kernel: after
-    a cold power-on without a battery, probe reported "Invalid calibration
-    0x1fffbf, setting 0x7fff" and the RTC advanced 60 s per minute instead
-    of 30 s. The mainline version is build-tested only.
-    
-    The 1% limit is a judgement call: set_offset accepts any max_tick from 1
-    to 0xffff, so a deliberate offset beyond 1% would no longer survive a
-    reboot. Crystal tolerances are in the ppm range, so 1% leaves a wide
-    margin while rejecting the observed values.
-
- drivers/rtc/rtc-zynqmp.c | 29 +++++++++++++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/rtc/rtc-zynqmp.c b/drivers/rtc/rtc-zynqmp.c
-index 5bcb7536e973..9d063b9c1fa9 100644
---- a/drivers/rtc/rtc-zynqmp.c
-+++ b/drivers/rtc/rtc-zynqmp.c
-@@ -44,6 +44,8 @@
- #define RTC_FR_MASK		0xF0000
- #define RTC_FR_MAX_TICKS	16
- #define RTC_PPB			1000000000
-+/* A retained max_tick may differ from the nominal one by up to 1% */
-+#define RTC_CALIB_TOLERANCE_DIV	100
- 
- struct xlnx_rtc_dev {
- 	struct rtc_device	*rtc;
-@@ -273,6 +275,23 @@ static irqreturn_t xlnx_rtc_interrupt(int irq, void *id)
- 	return IRQ_HANDLED;
- }
- 
-+/*
-+ * The calibration register is kept across reboots and, with a battery, across
-+ * power cycles, so a value set through set_offset survives. Without a battery
-+ * it can come up with an arbitrary value instead of the reset value 0. Keep a
-+ * retained value only if its max_tick is close to the nominal value.
-+ */
-+static bool xlnx_rtc_calib_valid(struct xlnx_rtc_dev *xrtcdev, u32 calibval)
-+{
-+	int max_tick = calibval & RTC_TICK_MASK;
-+	int freq = xrtcdev->freq;
-+
-+	if (calibval & ~RTC_CALIB_MASK)
-+		return false;
-+
-+	return abs(max_tick - freq) <= freq / RTC_CALIB_TOLERANCE_DIV;
-+}
-+
- static int xlnx_rtc_probe(struct platform_device *pdev)
- {
- 	struct xlnx_rtc_dev *xrtcdev;
-@@ -280,6 +299,7 @@ static int xlnx_rtc_probe(struct platform_device *pdev)
- 	u32 pending_alrm_irq;
- 	u32 current_time;
- 	u32 alarm_time;
-+	u32 calibval;
- 	int ret;
- 
- 	xrtcdev = devm_kzalloc(&pdev->dev, sizeof(*xrtcdev), GFP_KERNEL);
-@@ -352,9 +372,14 @@ static int xlnx_rtc_probe(struct platform_device *pdev)
- 		return -EINVAL;
- 	}
- 
--	ret = readl(xrtcdev->reg_base + RTC_CALIB_RD);
--	if (!ret)
-+	calibval = readl(xrtcdev->reg_base + RTC_CALIB_RD);
-+	if (!xlnx_rtc_calib_valid(xrtcdev, calibval)) {
-+		if (calibval)
-+			dev_warn(&pdev->dev,
-+				 "Invalid calibration 0x%x, setting 0x%x\n",
-+				 calibval, xrtcdev->freq);
- 		writel(xrtcdev->freq, (xrtcdev->reg_base + RTC_CALIB_WR));
-+	}
- 
- 	xlnx_init_rtc(xrtcdev);
- 
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
--- 
-2.53.0
-
+/P
