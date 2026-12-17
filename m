@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533693;
-	b=YYreFNwqRud+GCtM/eSIpBYwv4yFOqzY4eUlz+SyNZGVsRashgpJbSL6opAABngHInZ+
-	 ssIJLoMtuIJuVT60FFSLPlswAqrt9/kEEVwdgDZ3lq+zfyMp6ZlKDus5aZM/tHxG+caIW
-	 c9GnXxbaf2xtpVro5XhRTFkLEYr3nZjvwjz/yia+vfMCAyhLPANnWmjq7EJOxYl5L6PSN
-	 ilZHWhvfs1f/sqmBTtOs7yQ2EYEFqY0KCyT4qhr9lDDI/bAYoU+Ud7z4zJcgBTZtdLpC7
-	 n25c1o+WaSKO6qEH3YUx8ufMoC7+wwSSeAED5fshN6DvB5EeM18Tcq5uzLU4pbpmO/w==
+	t=1797533705;
+	b=awZ3M1/U88bG0kKjS2ilRNyMZXnC5j6xP/qarJNuxfDjYTqyIJ7Bb20NRl8kxoK1JLxT
+	 Q1sMta2KI+jYUXve3tQPSnuL7kXa5AuYtENF+b/ER2TuXxGzzSbMk+eFXVMZtUc8Tty+2
+	 s2T+0ownegWN6Rj6cnj73yvtCtGBo2yX+cyJGsGPqXSf3dxJ1ETXJQpvqEe3/MJBpqw+T
+	 /HiiZZj7mW0lMGQ6j7C0nCiWhhqs9KPoPyObYJHX8vJmkCjhZrWUGrVbTtrqf5jZNxvBf
+	 Pl0/GDDuCAMu8ISnpRGDYBpXPNLLFpIHE3d87kS6e68FN9YtWhD4zmibqRn0XcWsOpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533693;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=8IisWScpWJrZ7ZbEzaoSqqLh83nWcuagMwv3N6n0sZI=;
-	b=w0+WbYfVEjaSw4fHERiVzts+oydLBnLpw1YB5k8WlwsYwKMiTAluRNwtMM2lGlgnWSy2
-	 YBWYglVw71u10I+9Lho5vxZx15/3zAuA8WUc99tds8RSChMqZwKcc3ZFfiD0R4mnwJlzx
-	 Zjl+ohWOnUJFEE5PJ9TqjwRIzwtzs9gKRecg8H07nfRV5Dfvh8cZ5fNPgfUaB5Jf96YMP
-	 50p/XPy2tACjImFjUoGWvwQ88CAjuuQfREAQ9gegGF8Cn9IUqyPT/UBDAeLDbbTunwvef
-	 pUApZmY0RlZ+OJNZf6Fqv3SrFeDSXXu49uRiXkowQ/C7vi663YIqHCzhZhRia1gULiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533705;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=64ofwr8DMzl/s1ba1UJnJqawHH0y/s3tIS2VRXYiaj8=;
+	b=fpPT/5UkZlud3keZk3gYEtikgYO7Ab5YfTc0W29gHau2su8VfYaXwfyLVfmRm7CXJshK
+	 T5LagJ8MLJbSQVcKGdHhFWIJXu3KUbLshw0+xL6LyMJrMxynSKEb0kqaAbfjuuEnfJ/ZE
+	 LTrjI0tTUmpHNsh0LTBfyTnUJCBXGsRqMX/IuaNqkhM2U6QuwqVVopPq+tCA63vnJX1v7
+	 vHcl4PtUOpHYuQDSKEB7s82umGLitWZzrYoFwiyusC0vy7xSvRA5+yFHKfwjV6f2abJiP
+	 +4RJllW+xe2XDMtpze+jq+P5AylLGUpRPVcnh3EFfPHqZGP/XMq5GlN5kRoit4DYAiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eaJ8KmFe;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYcUleAk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3309606A692
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:54:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3309606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE76606A31D;
+	Thu, 17 Dec 2026 18:55:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eaJ8KmFe
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so9105845e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:54:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797533691; x=1798138491; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8IisWScpWJrZ7ZbEzaoSqqLh83nWcuagMwv3N6n0sZI=;
-        b=eaJ8KmFeUD0/Adso9KCyzRo5NNYLJvKTWyG87tK1/BHQ7J86BX9kOXfnrKDDz3qrs2
-         At5rng9XIKfO5BL+ppHlAyJUdvsC3Y0FeE/+VahDv7l39QXquPcoG24Mc+XcWckpjD2/
-         xfk0WdC/MJBGdeocscKc11j1ImdcYh1nOzPZO7GAEnFL/8cNvBe4Vnxk4jPEMwjgtmqF
-         eXq7NMxog4PxV6nfmEvY8/c6MF2KJc6cZaEQ2oaLnpqzGexYT8syGJ0LLszOA7IKL7mT
-         62GpRhDvOtWugBTfSFgnEIrhK4mXCvPII8MbX7ERDvNzhM1x9IkFKN0AZluyIaI17zaf
-         7zuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533691; x=1798138491;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8IisWScpWJrZ7ZbEzaoSqqLh83nWcuagMwv3N6n0sZI=;
-        b=qcZOBXZKpwzOMJIzZSX90fsrcyGQ+j5KxHXeKxejLbR/k2EL81/0Z1OpwRdbWwGNOq
-         as3txDFmFHmUpFJTVvkG+/rhnyXNlnUAKFVeA7qyjopVQEe87AwsPql61y1Kg71VDwAg
-         K0/3/7CgYDUdsAlLmf/4lS8X1pJJCK+J20tIEwBBF5m91Yhu7k8KbhYmNXQHTA3MJdD2
-         tZIRqT2tT/6ySw89knX1eNQq/2fr7a6HYw5l7QLO++ZwOHfSkluiP3A4Oy3NV/7P50HV
-         iyl6tVwQGJ+efK3NZJpv5UaiiZY7Vd/svsJCSGMmUkwc4RDye3E4Ue8Enbhq1VkWdvCP
-         8Dsw==
-X-Forwarded-Encrypted: i=1; AL+hErG19yaXLpvZo8XiDBqhUjl89WAPk4h4+mV8RZ43+OkbHPh+ZJ5YDSKkB4jfSoXwfWvPdK4/M0e8aQX/Na8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcUvH2ULvUuS/YeraM7hBdUMhBD+YC0vJUF4NDdEi2RacOgdWa
-	oqlqwW8BQvDQXfQ6TYgCKpluOhBylf81Y9tcEwJYrjfYnyXUYNrh1K+x68hKPGkEaQc=
-X-Gm-Gg: AZFdTZf8VLLYj0Ff/g1Ole/va2r9clwTuib/imk/SNYecFupLlNORXHv17DnaA07VU+
-	lVrwI+wXabeuJ2lLTRN9tu5fFH79sQUBZDH/xbBxjXAE0dhvtkJF1WfqFjUzu+/FGTQRdy+uq3q
-	bWxiZZAHQym0kK9CirqE95bNVNbpfiT64580wnJ1lRpTP3fHnTG+XEtVauFCUkDWBSIfMxkwHak
-	dcI82gEv9PgL3HzrVb9uU4TkIguOc9C1uDJyQr570Qa59Di/V610yyBcJZG+7WmKVa4WPfvTIbD
-	QBBmubWP9C6KGPu4Ywh5v3WQwblad0nuUmGN41ejNrp2jkk75P6p/LpNxOtwi+IRDFjb7qSeiP9
-	l/YUUp8IYwi1mCCvOVhgwDaGuYQ+Byz0RYnW6e0Ah3Lc3qQqAUKyMQege6cPHJ+xKsVfm/mg2xx
-	NHf1MzBSH6uPRzMHnJ6TEQPU+49HZSHmzU5CQ+yj48lEuIvjrCR81mPt0ggVNa6XeYG181gMOaF
-	0056iU87djEoGGvoviXHJ7bVgzIbdySrW8c1C3REOvu3Dy55vjMvNhwh9H4PKc/fxlXdUKWLsBt
-	8PkXn0MJCvIqQzOmqBxK9iaFa/U5XGJpEZA7SyVimDoY33cfQHqeTnFoZgfMgl/AEjSQrVI=
-X-Received: by 2002:a05:600c:628c:b0:4bd:88e5:58aa with SMTP id 5b1f17b1804b1-4bd9e0badd5mr58796155e9.15.1797533691362;
-        Thu, 17 Dec 2026 10:54:51 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ebec508575sm6367189f8f.5.2026.12.17.10.54.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:54:50 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Andrew Lunn <andrew@lunn.ch>, Alastair D'Silva <alastair@d-silva.org>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, Maxime Chevallier
- <maxime.chevallier@bootlin.com>, Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH 5/5] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro:
- Enable GMAC0 Ethernet
-In-Reply-To: <9d53ad67-33c5-4626-b98e-98c86393ecba@lunn.ch>
-References: <20261125130613.4191841-1-alastair@d-silva.org>
- <20261125130613.4191841-6-alastair@d-silva.org>
- <292b18e4-dbad-42ba-9f1f-cfbe2af52148@lunn.ch>
- <20261125211335.719843-1-alastair@d-silva.org>
- <9d53ad67-33c5-4626-b98e-98c86393ecba@lunn.ch>
-Date: Thu, 17 Dec 2026 19:54:50 +0100
-Message-ID: <1jpkuz3fgl.fsf@starbuckisacylon.baylibre.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYcUleAk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A11C11F000DA;
+	Thu, 17 Dec 2026 18:55:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797533705;
+	bh=64ofwr8DMzl/s1ba1UJnJqawHH0y/s3tIS2VRXYiaj8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YYcUleAkDp8x3nHMqryBxWES3rWmGbcp64pDa6F3Ln1PxB8Bwk6QCK0qpaLQqC3Jq
+	 43t62lzXsSy7GsHmAEBdEA5vZIr3atIfNncabNts1HvO0tGXy0koBVCewmFPMXZZ1R
+	 ngMCQJVWTlPUS40KmjInfAe2Q+RjHLOn3X0qYdW9Z1u+xRA0ugNN/xLea7b02Gk3wv
+	 5WDzGla5u1t5nied+e8xzpd7rBuJQ9x5BcTUnEmbyXvwSKTgt3/jXeu+dDUh+5qBQj
+	 zHCmJuwGQuKZzqsPpOmi2POzMh3KKERsYguX60+C92ZNYxFZ4+e/pFEj8BOLdOzpea
+	 /1LaLK+ZZkg5g==
+Message-ID: <sashiko-outbox-275959@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 5/8] selftests/futex: Test priority inheritance on PI
+ futexes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261217184253.949709-6-mathieu.desnoyers@efficios.com>
+References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
+ <20261217184253.949709-6-mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,64 +61,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Thu, 17 Dec 2026 18:55:05 +0000
 
-On mer. 25 nov. 2026 at 22:26, Andrew Lunn <andrew@lunn.ch> wrote:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] selftests/futex: SKIP() overwrites KSFT_FAIL in max_lock_depth()
+- [Low] selftests/futex: fixed cpu_set_t in pick_cpus() fails on
+  >1024-CPU systems
+- [Low] selftests/futex: max_lock_depth 1ms polling and O(depth^2) walks
+  risk timeout
+--
 
->> For v2, I will switch the board DTS to phy-mode = "rgmii-id".
->
-> Good.
->
->> and drop
->> tx-internal-delay-ps so the YT8531 PHY provides the standard ~2 ns
->> delays,
->
-> Good.
->> while keeping ERXIE = 0 and setting rx-internal-delay-ps = <2160>
->> to compensate for the RX clock phase (matching existing dwmac-sun55i
->> boards).
->
-> Not good. Please fix the clock inversion. Since this is a new
-> compatible, there is no need to preserve old broken behaviour.
->
-> The majority of boards should not need rx|tx-internal-delay-ps. The
-> RGMII standard says there needs to be 2ns. phy-mode rgmii-id means the
-> MAC/PHY pair will add 2ns. That is typically all that is needed. 
->
-> rx|tx-internal-delay-ps are only really needed for badly designed
-> boards where the lines have not been kept equal length.
+commit 1456263dafd07083a206a27ec8fab8490bb7c6e1
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-Hey Andrew,
+selftests/futex: Test priority inheritance on PI futexes
 
-First, thanks for pointing this out. It allowed to unearth something odd
-about this SoC, though not really in the direction you would hope.
+This commit adds the futex_lock_pi_inherit selftest to verify priority
+inheritance, deadlock and max_lock_depth detection, and timeout or signal
+delivery behind a running owner on PI futexes.
 
-Here [1], I was telling you that the PHY strap should have put 2ns on
-the Rx path but, still I needed a 1.8ns delay from MAC to make it work.
-This was not aligned with what we were expecting.
+> diff --git a/tools/testing/selftests/futex/functional/futex_lock_pi_inher=
+it.c b/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
+> new file mode 100644
+> index 0000000000000..f1068d76d8113
+> --- /dev/null
+> +++ b/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
+> @@ -0,0 +1,859 @@
 
-I tried setting ERXIE = 1, changing the clock polority, which is
-basically worth 4ns one way or the other. Why this, on the cubie A7A,
-no rx value between 0 to 2ns work. I pushed to absurd values and it
-started working again from 4.68ns to 5.58 (maximum possible)
+[ ... ]
 
-I think it shows that the PHY on my device does add the 2ns delay as
-the documentation says. This SoC, somehow, needs a total of ~4ns.
+> +	for (i =3D 0; i < depth + 2; i++) {
+> +		char name[16];
+> +
+> +		depth_l[i] =3D FUTEX_INITIALIZER;
+> +		pi_thread_init(&depth_t[i], &depth_l[i], NULL, i ? &depth_l[i - 1] : N=
+ULL, 0, 0);
+> +		snprintf(name, sizeof(name), "depth_t%d", i);
+> +		if (!start_pi_thread(&depth_t[i], name))
+> +			break;
+> +	}
 
-I don't think unconditionnaly setting ERXIE = 1 would be wise. When
-a PHY adds the 2ns, like here, it would put us in a tricky position.
+[Severity: Low]
+Can building the chain sequentially here hit the 30s kselftest_harness
+timeout or push run.sh past the 45s default kselftest timeout on slow or
+debug kernels?
 
-We could add a 2ns offset in the driver, so the value in DT make sense
-but we would have to make them signed. It seems simpler to just accept
-show what the HW needs (1.8ns on my device, ~4ns on the one used by
-Alastair)
+Because FUTEX_LOCK_PI uses RT_MUTEX_FULL_CHAINWALK,
+rt_mutex_adjust_prio_chain() walks all i - 1 blocked owners on each step
+(~525k hops at depth=3D1024, ~8.4M at MAX_DEPTH=3D4096).  On top of that,
+start_pi_thread() sleeps via usleep(1000) on nearly every thread.
 
-Please, let me know what you prefer, I've change the driver accordingly.
+Using a shorter initial poll backoff in start_pi_thread() and building
+the chain in reverse order would reduce the chain walks to O(depth).
 
-[1] https://lore.kernel.org/all/1jecec3xnd.fsf@starbuckisacylon.baylibre.com/
+[ ... ]
 
->
-> 	    Andrew
+> +	release_all();
+> +	for (i =3D 0; i < n; i++)
+> +		EXPECT_EQ(join(&depth_t[i]), 0);
+> +	if (!created)
+> +		SKIP(return, "%d threads of the chain could not be created", depth + 2=
+);
 
--- 
-Jerome
+[Severity: Low]
+Does SKIP() here overwrite a KSFT_FAIL recorded by EXPECT_EQ(join(...))?
+
+When thread creation fails partway through, EXPECT_EQ() records any join
+or futex_unlock_pi() error in _metadata->exit_code and continues, then
+SKIP() unconditionally resets it to KSFT_SKIP and masks the failure.
+
+Only invoking SKIP() when _metadata->exit_code !=3D KSFT_FAIL would
+preserve teardown failures.
+
+[ ... ]
+
+> +static int pin(int cpu)
+> +{
+> +	cpu_set_t set;
+> +
+> +	CPU_ZERO(&set);
+> +	CPU_SET(cpu, &set);
+> +	return sched_setaffinity(0, sizeof(set), &set) ? errno : 0;
+> +}
+
+[ ... ]
+
+> +static bool pick_cpus(int *cpu, int n)
+> +{
+> +	cpu_set_t set;
+> +	int c, i =3D 0;
+> +
+> +	if (sched_getaffinity(0, sizeof(set), &set))
+> +		return false;
+> +	for (c =3D 0; c < CPU_SETSIZE && i < n; c++)
+> +		if (CPU_ISSET(c, &set))
+> +			cpu[i++] =3D c;
+> +	return i =3D=3D n;
+> +}
+
+[Severity: Low]
+Will pick_cpus() fail with EINVAL on systems where nr_cpu_ids exceeds
+1024?
+
+sys_sched_getaffinity() returns -EINVAL whenever the userspace mask is
+smaller than nr_cpu_ids, so a fixed 1024-bit cpu_set_t makes
+timeout_owner_running and signal_owner_running spuriously skip.  pin()
+likewise uses a fixed cpu_set_t and cannot target CPU IDs >=3D 1024.
+
+Allocating the masks dynamically with CPU_ALLOC() and using CPU_SET_S() /
+CPU_ISSET_S() would handle larger systems.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184253.9497=
+09-1-mathieu.desnoyers@efficios.com?part=3D5
