@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533318;
-	b=CgO880NNBXwK+Y7has7+kA7PQDelJCmrMQQdsOMJLh1GktT5JQl5l+dAc6eZGlssTFds
-	 oMcWYqfWWI2LwYiMsgWezObx/KTtEq2k7qNsZHurHSFs4v3C0+J69ZUjf/VjJICzNTGNo
-	 uIYOEhog07jfdEgTEyjZ1zmWxsgdnDYsoQe2fHuM47mTFezDe8CDUFMQJGc2JegYryl6x
-	 jVEDPjaXjGX3aWJsnL98kjshu70R5/kX49RTj5o69dh1O/jpjehWLBUwCHcU+kz2snBFI
-	 nFpYHmG/N2N9bd84ng/nrDkaR+UcKlV4TMI0DGsuB29n6RircosHJHFn9mwpv7wmGRg==
+	t=1797533314;
+	b=ZZUuhD/2RHonpaBUcdCYtN2qPWYNpf0zfiT9y/PaVIFzPAaUcr5fRQVmNaeRgYP9TxSI
+	 7SLWzrdKGgaThcOTuxSyI+4TI43z8UQd/Zx3SOEFW3lMMzZQr8K6SJtsqv40iPl5kuH3a
+	 0VPI0sJodlLSqFIGKFEPgDWQIV/TypwGTG7tnf1Ii+TZxCZofu4GO+YgFX1H3INi2Armg
+	 GoJ4ObkmwZZ1PFun8CUkqKpkwjlx3aJSP2XN88M27P2t0MlfTWE8IPkOLDndk+P4WCeg8
+	 M0SF41aysC7V6hveVB/sXz9CQspZttCk6KuOnhu6qFmaMj1to/0OWhcVAvIx14+mNww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533318;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=PMJ40uamGMqF35bNtDgrcABG8G5tqn6+pIgcTVhOo54=;
-	b=0nOJbre85PJGaVRpAnuqCSl+98UGacoEI/vlYxk3qQnT3KKGiOU6o8IIRjsHAZbUwBwY
-	 Nf/ylPbJx4L6yKvI2JEmnLNfx3GGeY4qYpjBqcA50O4J4YDvX2lJYoLgVv7OwPiCNUu/O
-	 SsIMf89lDOb8kbw6AnAQsuT9ncnxDUMe0F5k4bdi4JQtJ7hgbfpRLA8+iT1gvC30Mno+z
-	 To1lWc9XXT8PvRPnnYnHa2I+A5/doQZwm1hHb+YPTUAF4hBdzONkmtLmcrS70LG08MHik
-	 WzZPsgzIJY7PMmW5spxwV9ehNpz99wnEcizf3jRaD6sAgMeuHO+8r9yz2uU3GPGGlHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533314;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=T3WUFbiPbEiDunATpev+iJYMOyDA7R+lZh6pevD2KeM=;
+	b=TqmR6A3a+ucHDLs+1v4bV+JeGjvS8PwNAAsr5FwMBJ4FD0AFPoZ93xqWB0gUm+dPIyw2
+	 +fH9nSAj5Q9j6jMz+6uuxpqEEkKSzH/ztP5fDbQDySuczRUH1CUAhNaTwFzFXthNluHDD
+	 Re2nJ+IpcGwdkylZ6wMkdxiq//BgXVGDLlduvyyzQNv07LylToyESAHXbwhZqCYfKyzNs
+	 7NE8hbpkSheHNASqT4WDocw1cvlHwbRw1ivaiom6M6bJaHHNI/4Mf13+f18Sx2RCR3oLP
+	 4RhKdmK92MZ0T0l1E1sU6m6JR/el+AoHEC8dPMvkKFe2HBGyIAV1eT1uj7SUpHdH2aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw9BA2QJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7kSDEH5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C9BA606A33D;
-	Thu, 17 Dec 2026 18:48:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6F6606A691;
+	Thu, 17 Dec 2026 18:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw9BA2QJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E30C1F00AF8;
-	Thu, 17 Dec 2026 18:48:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7kSDEH5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B42151F00AE7;
+	Thu, 17 Dec 2026 18:48:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533318;
-	bh=PMJ40uamGMqF35bNtDgrcABG8G5tqn6+pIgcTVhOo54=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=dw9BA2QJjoMQ3vUmiglMZVKq/Jn5n6O7RNKMowdxdYYHVTr8QwxYTiN8788axXJWz
-	 hjWJz/Ls0Jy8E3dRH0veuvy+nSYYvTk91xPsSBY0TAK2mmZH3XYfU+osMjjCdKxf/E
-	 r02HCRyje37aES9a0FIJq+rm6RcXdOs96eE3I3FktWtzJS7FPp88a6ARNExnHupOCf
-	 bJp1y3mG0+iV3/Xw8ZKcLwoXRKcQmylEuBsuT8hm+eATaC0+gHpgbf2BqMIbwpH3hu
-	 uqIRIOzXZ4cBYbvKthy/hiBqk2v+Ah2SNY71dHYU5fnfDKXJ6OE9FaHWTE9booJVm6
-	 AnNN80tLNju/w==
+	s=k20260515; t=1797533313;
+	bh=T3WUFbiPbEiDunATpev+iJYMOyDA7R+lZh6pevD2KeM=;
+	h=From:Subject:Date:To:Cc;
+	b=I7kSDEH5adPg2+t4J5sUH82o4xrI0Id2rMmogEbUKwmlfzUhys6MdeRnXXKKULSXc
+	 cJju6BVFArcPW/zos1zLir1/pjtQmfwVLPdV/zhxGSETx3w13iHBFbA1Rpd0VWjzeh
+	 fUSK9RyqiryxEqnmsbEm9xrs4g3hMeQ3+uI6ezh52NwcGtUtwiP82Tid9z+cJsNmO9
+	 8dkamUsRZsNNwJXIpOPZpKFJ+8umRpzyDd1pcj0dWGFpcYhgQR95e0fVpGbWRO8id+
+	 VqXMgRkKD6UNjRn7aEvYmK85tW666KxN9RzAzm2716Yzla9wti5PcHtug9N0us4YRz
+	 E77WkX0+tpq0A==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 17 Dec 2026 13:48:20 -0500
-Subject: [PATCH v3 4/8] nfsd: do I/O under a delegation stateid through the
- delegation's file
+Subject: [PATCH v3 0/8] nfsd: a pile of bugfixes
+Date: Thu, 17 Dec 2026 13:48:16 -0500
+Message-Id: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,134 +55,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-delegts-wt-v3-4-8381903a3380@kernel.org>
-References: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
-In-Reply-To: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/1XMTQqDMBBA4auEWTslE3UMrnqP0oU/Uw0VLYmkL
+ eLdi0JBtw/et0AQ7yRAqRbwEl1w0wilShMFTV+NnaBroVRgtGEylGMrg3RzwPeMwoXJJOWMpIJ
+ EwcvLw3127HZPFPQuzJP/7nakrf4ZPjKRUKPlnKwumrYy9fUpfpThMvkONiea41ucXoMa2Wq2x
+ ERcy+ld1/UH1r3o3uEAAAA=
+X-Change-ID: 20261215-delegts-wt-e6724e3641ea
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
  Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
  Tom Talpey <tom@talpey.com>, Shuah Khan <shuah@kernel.org>
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4163; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=k2DkQ3n4c8Aoi3oMjISoL+P0JhbuDex01wo8cSWz5PU=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJC5/tjOJ2RjJwAcH6lUdqokEb1NZvy52Y0Auy
- Zd7uyhRgriJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayQufwAKCRAADmhBGVaC
- FW+2EACtJQrJyBsvQxFvgdID0MMV+BwPGMZ5Tm2G6RumaAdhp5lyKebuBrNujh9GobHne0UFgJa
- pu1ComV03Vc7B9qkrIQUqXwBxazfsKa8w3caNAUIOsGQucOnPB3FoRr5iIUA/O5WMWeozQHT4W6
- dXGWGWdk1hadQ/ULX6rMlZ7LjLr3kY1ldeWaFA9WHPQb4yqc69xv1rk4DdobpUWUKFjvomPV7IO
- 6iU5M0adAQY53I9vfnyRkRvQ+hiHmf2v7vAN8Gtv9rfP+6ubsgaP3IZc2M0PxEJy3q3GlKO4vKR
- RxWR5EsrBcGaA5pPuwlDU0qnmRfNHMUYd6xAUlp+xCoY9AaTzYVsLGN0y6RzCdpjaLlNplGkSRw
- u3AsFMR95dc7YhyxP3TWRe0phRMNO9Go724xmMRvWTe1k5Jz4mgK8Wbiskws0jMFzYrAxJgra4u
- rzVxekGn1NVl9VvIugwL8ucN+SzAh5e2v+aTf2PZUT/na15Xp95xzJkbc5rhPxnsD0BDgXbDSZq
- fJJpuY4QSbIhjEC0x/lZwMvDldqvGHxS68BnMaYsHk9w874d/TgSIKI+ANvIpJZlUOcoJxV70DV
- jYSOVtZgpGgnAX52YXPfy5iNCNct+wF8Gxn3Y4WhDqkeW8sfJtH3eSQWTRFkHNEub86PKuKGX2G
- hejtYSLb23JSdTQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5081; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=cKzky0e3YkhV6cKGfKX47jjr3UMwq+im7TpzU9e48ww=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJC597mBbn+0V7KvGFqiVx5tChbd8Hz/8TdTb1
+ H8VG5RNzqyJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayQufQAKCRAADmhBGVaC
+ FZ+MD/91Sz6T4zFyzavg+ZQiQJDK97KgoUKtSduKX6eO/Ro7KY/Aj8OEiKzmh06gdDDJMWLtH9E
+ 7tpf8G7YdZl8ZvG9cSqdyLCRlUaJYrRQjSdVwS+M46+HSGrlaeKbuzLZISstnyH1c3r9rH7GRVq
+ SpDN3ZoF1+EP+7yTGRcjgW9WpXaiEK/gZZSkqOtXwuzs5RNGbDyl3ygBYHVn7trIOh8PTKOzIog
+ UP686LFBe3B9ucAKIKsgfvZCCsplp7QGbjRP70qnFwpmoPzdclT7ggq3qmwFmWkcbARvllEXnsf
+ 4XEbaFi1SZMFlDfmIYoNsXCoJh6BZtDNvtsOU3MXpSv+s8ciadB6nPEkqMSDfege1tXBQt4H4o5
+ KLUfFSJsOrXs3JEU/jrPvwbXIj8iX+1BfgQqwASwRdFsmWNMvz0PVN92XiUidehcEyTGGcmCFyT
+ UcwYLHwvz8/BZac7/L9/8MYrir5ahMlp7AcH9XKUx2IUIMi1/99Ho9nUgk5QKp5zPzMJ0igKTo8
+ J5AsDIGJZCXsFK7eHxHX+qyK7LccrxroL3ickp+o60KapoZO8/eAoQqZYnQULI7cmyysD5ks5dk
+ gwuXPEHwyLDmiC53L2zEEwEtSTcu+pM2gPHaslsgAv80IIQP4b1ZsW9MGFk/PHw7by/y4wPZwl4
+ awNtp4v5S80P9UA==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-For an OPEN_DELEGATE_WRITE_ATTRS_DELEG delegation, NFSD sets
-FMODE_NOCMTIME on the delegation's file, fi_deleg_file, so that the
-holder's WRITEs don't stamp mtime and ctime. But nfs4_find_file() looks
-for the file of a delegation stateid in fi_fds, the files of the open
-stateids, and never in fi_deleg_file.
+This is a pile of random bugfixes, mostly involving the delegated
+timestamp code. v3 replaces the stale-holder-time patch with a simpler
+one that recalls the delegation.
 
-A client that asks for OPEN_XOR_DELEGATION, as the Linux client does,
-has no open stateid: NFSD releases it, and fi_fds can be empty while
-the delegation still holds its file. I/O under the delegation stateid
-then finds no file, and nfs4_check_file() opens a new one for each READ
-and WRITE. That file doesn't have FMODE_NOCMTIME, so the holder's WRITEs
-stamp mtime and ctime. A local process sees the server's stamp of a
-flushed WRITE, and when the delegation is returned, the holder's
-slightly earlier mtime moves mtime back.
-
-Look for a delegation stateid's file in fi_deleg_file first, if it was
-opened for the access the I/O needs, then in fi_rdeleg_file for a READ,
-and only then in fi_fds. This also saves opening and closing a file for
-each READ and WRITE under such a delegation. A directory delegation's
-file is skipped: I/O under its stateid still goes to
-nfsd_file_acquire(), which refuses a directory.
-
-nfs4_find_file() tests the stateid's status without fi_lock. If the
-delegation is returned or revoked before find_deleg_file() takes
-fi_lock, fi_deleg_file can already belong to a delegation granted since
-to another client, and I/O through it would not break that client's
-lease. So check under fi_lock that the delegation is still hashed, and
-otherwise leave the I/O to nfsd_file_acquire().
-
-Fixes: e5e9b24ab8fa ("nfsd: freeze c/mtime updates with outstanding WRITE_ATTRS delegation")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfsd/nfs4state.c | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+Changes in v3:
+- Do I/O through the delegation's file: check under fi_lock that the
+  delegation is still hashed, so a WRITE can't use the file of one
+  granted since to another client (sashiko).
+- Ordering: mark again after every data change that finds
+  FMODE_NOCMTIME set, and set the times if finalizing cleared it in the
+  meantime; covers a delegation returned and another granted during a
+  WRITE (sashiko).
+- Stale holder time: replaced the lag with a recall, retitled "recall a
+  timestamp delegation before its holder's plain time set". A holder's
+  plain time set now recalls its timestamp delegation and gets
+  NFS4ERR_DELAY; the retry after DELEGRETURN applies with no delegation
+  left. This drops the v2 lag and the fixes to it. Recall only if the
+  set would be permitted, not for a SETATTR that also sets delegated
+  times, and only once per delegation (sashiko).
+- Count as modified: CLONE/COPY mark the delegation when they stamp,
+  found through the inode's leases, instead of before the operation
+  through the destination stateid (sashiko).
+- Link to v2: https://lore.kernel.org/r/20261217-delegts-wt-v2-0-6806816116be@kernel.org
 
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 7fee5302f1d1..0dc75afa15ae 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -8700,6 +8700,52 @@ nfsd4_lookup_stateid(struct nfsd4_compound_state *cstate,
- 	return nfs_ok;
- }
- 
-+/*
-+ * I/O under a delegation stateid goes through the delegation's own file:
-+ * that is where FMODE_NOCMTIME is set for a timestamp delegation. With
-+ * OPEN_XOR_DELEGATION there's no open stateid, and fi_fds can be empty
-+ * while the delegation holds its file.
-+ */
-+static struct nfsd_file *
-+find_deleg_file(struct nfs4_delegation *dp, int flags)
-+{
-+	fmode_t mode = (flags & RD_STATE) ? FMODE_READ : FMODE_WRITE;
-+	struct nfs4_file *f = dp->dl_stid.sc_file;
-+	struct nfsd_file *nf, *ret = NULL;
-+
-+	spin_lock(&f->fi_lock);
-+	/*
-+	 * nfs4_find_file() checked sc_status without fi_lock. Once @dp is
-+	 * unhashed, fi_deleg_file can belong to a delegation granted since
-+	 * to another client: leave the I/O to nfsd_file_acquire(), which
-+	 * breaks that client's lease.
-+	 */
-+	if (!delegation_hashed(dp)) {
-+		spin_unlock(&f->fi_lock);
-+		return NULL;
-+	}
-+	nf = rcu_dereference_protected(f->fi_deleg_file,
-+				       lockdep_is_held(&f->fi_lock));
-+	/*
-+	 * A directory delegation's file is the directory's: leave I/O under
-+	 * its stateid to nfsd_file_acquire(), which refuses a directory.
-+	 */
-+	if (nf && !S_ISREG(file_inode(nf->nf_file)->i_mode)) {
-+		spin_unlock(&f->fi_lock);
-+		return NULL;
-+	}
-+	/* FMODE_NOCMTIME can change under f_lock, never the access bits */
-+	if (nf && (READ_ONCE(nf->nf_file->f_mode) & mode))
-+		ret = nfsd_file_get(nf);
-+	if (!ret && (flags & RD_STATE))
-+		ret = nfsd_file_get(f->fi_rdeleg_file);
-+	if (!ret)
-+		ret = (flags & RD_STATE) ? find_readable_file_locked(f) :
-+					   find_writeable_file_locked(f);
-+	spin_unlock(&f->fi_lock);
-+	return ret;
-+}
-+
- static struct nfsd_file *
- nfs4_find_file(struct nfs4_stid *s, int flags)
- {
-@@ -8710,6 +8756,8 @@ nfs4_find_file(struct nfs4_stid *s, int flags)
- 
- 	switch (s->sc_type) {
- 	case SC_TYPE_DELEG:
-+		ret = find_deleg_file(delegstateid(s), flags);
-+		break;
- 	case SC_TYPE_OPEN:
- 	case SC_TYPE_LOCK:
- 		if (flags & RD_STATE)
+Changes in v2:
+- New patch: order the dl_written test after clearing FMODE_NOCMTIME,
+  ahead of the delegation-file I/O patch, so that ALLOCATE and
+  DEALLOCATE mark the delegation before they use its file (Chuck).
+  CLONE and COPY don't mark it, which would make DELEGRETURN overwrite
+  the times they stamp; they stamp if FMODE_NOCMTIME was set before or
+  after the change, and CLONE after a failure too (Chuck)
+- Frozen unlock: take freeze protection in the revoke walkers, before
+  each lookup and until the put, not under st_mutex (Chuck); finalize
+  delegated times under the revoker's freeze protection; don't cancel a
+  COPY whose other file is on a frozen filesystem
+- Delegation-file I/O: leave a directory delegation's file alone, so
+  READ and SEEK get NFS4ERR_ISDIR again (Chuck); READ_ONCE() f_mode
+- CB_GETATTR samples: issue under fi_lock alone, without deleg_lock
+  (Chuck); publish only successful, complete replies and drop the
+  ->finalize callback op; drop the REQUEUE test in ->done; choose each
+  reply's change attribute and size under fi_lock, so a waiter with an
+  older sample can't pair its size with a newer change attribute (Chuck)
+- Stale holder time: during the lag, ignore any holder time but the
+  set's, so a forward set can't be rolled back; mark the set in progress
+  before nfsd_setattr(); check the lag under inode_lock for a SETATTR of
+  delegated times too; keep the lag's end in 64-bit jiffies; clear
+  dl_written and mark the file modified on a successful plain mtime set,
+  so DELEGRETURN doesn't restamp a backward set after a write (Chuck)
+- Count as modified: ALLOCATE and DEALLOCATE are now marked by the
+  dl_written ordering patch; CLONE and COPY set ncf_file_modified
+  instead of dl_written (Chuck)
+- Selftest: run with LC_ALL=C; re-exec through bash and the resolved
+  path; restore LOCALIO only once the test has changed it; exit with
+  KSFT_SKIP if neither test got a timestamp delegation; fail the flushed
+  write test if the client's mtime didn't move with its write (Chuck)
+- Link to v1: https://lore.kernel.org/r/20261216-delegts-wt-v1-0-8651807cda2b@kernel.org
 
+---
+Jeff Layton (8):
+      nfsd: don't wait for a frozen filesystem when unlocking it
+      nfsd: don't requeue a callback that rpc_call_async() has released
+      nfsd: order the dl_written test after clearing FMODE_NOCMTIME
+      nfsd: do I/O under a delegation stateid through the delegation's file
+      nfsd: publish complete CB_GETATTR samples by generation
+      nfsd: recall a timestamp delegation before its holder's plain time set
+      nfsd: count a timestamp delegation the holder wrote through as modified
+      selftests/nfsd: test timestamp delegations as a local process sees them
+
+ fs/nfsd/filecache.c                              |  18 +-
+ fs/nfsd/filecache.h                              |   2 +-
+ fs/nfsd/nfs4callback.c                           |  42 +-
+ fs/nfsd/nfs4proc.c                               | 193 +++++++-
+ fs/nfsd/nfs4state.c                              | 600 +++++++++++++++++++----
+ fs/nfsd/nfs4xdr.c                                |  20 +-
+ fs/nfsd/nfsctl.c                                 |  43 +-
+ fs/nfsd/state.h                                  |  67 ++-
+ tools/testing/selftests/nfsd/Makefile            |   3 +
+ tools/testing/selftests/nfsd/config              |   5 +
+ tools/testing/selftests/nfsd/nfsd_deleg_times.sh | 312 ++++++++++++
+ 11 files changed, 1146 insertions(+), 159 deletions(-)
+---
+base-commit: 70b4a5412c602c818fd56003d094a852d819a629
+change-id: 20261215-delegts-wt-e6724e3641ea
+
+Best regards,
 -- 
-2.56.1
+Jeff Layton <jlayton@kernel.org>
 
