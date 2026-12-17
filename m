@@ -1,74 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522649;
-	b=Bt64cpidce5ivu/Rkg4wRkmy6tTKm8XOLPrPi/2yFUv3V/h/t+TJEh8fxFuzYihmASLN
-	 W6MWrs8015d5y32urKc+/aW7ZlAtEQt+zw+ugBBUlwAF2/9FqifL52RNYtNwiYxFX1uoY
-	 50QKcEm5LZuTe/D59S/Ss7CF7EQ/ca58PM90sTp5cxsiJv43EKXcYusDn40wGB6DDw6m4
-	 yLXlQOmXBnaDDQDNQQJeEoNRHSE579mG1W1m4eV+dNfk8XWwgPc1Hh50mfs8RFop9v6sC
-	 jVP165p998M44fjZjiIvyoEn7oPCZII/5L+O7mR+bzvtqHnzhT5ogOVS1xIBW07e/Qg==
+	t=1797522650;
+	b=2j6CoKlzhI5EEJc997d7rjQ6y0PLZ1f8uQRihRmaWLCuN8TY8gddvUtUnUot3kN0yiZs
+	 rpI+d9NE2WWIUqRxXFrBmlrdWvlN3ZIDAFmNAkxnENKp42pAMtSka0yYGM/ICHgUTVzJa
+	 i5PGedYXn8yf4vu4AT5z+lx1Gsu4LDsD7k96Cvc1+IKPzdrtxSa3QJnG074gM18PJVM+g
+	 xkVQS/Ptr3NfseAieXg6Ta6Tao6UplPKqSgASNIvHqW3zeWmJDS+cTjt/Xo/bUXsVlxBD
+	 Gt/wVDKJjS6Cjg8riNWJsQqkcvgBzvvV5eKbUGKVSqc3Co4iBzxa+1SNnKFu/yD4VDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522650;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 X-ThriftRelayHost:Received:From:To:CC:In-Reply-To:References:Subject:
 	 Message-ID:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version;
-	bh=YMzUIDiWpJaZmSIjWUtvBIBahiMczyMnvYKtY4rtKGI=;
-	b=pbQuZ5Ehx2jkQBlegwWc7BbyBFnnbOfSfCVyH8fyAzk3ekoEp8ARV/jeUrfz16ahvJnI
-	 zlT87KqmAkFQZMODHxjljdotbPTZvJRCcf89Dm3y+1Sss7cAsP0P87hoYS0DGIklKckdL
-	 Wb3ZJNwTUdIComPCv7ahVfJOkftFTV/9vT0k26b+hAVBWvFY6Uf+MsOb0LzbkABc+x5Fs
-	 JbphGur1mIwrh/jXZbKSHU4VoGXoriG/bu2OB6NWKnOWycLJ8MPgrrG+tbwmoFUE9d93w
-	 I+SjO3QImkYoZbxFTBYL3KQkF1bXbHlsJcB6eNmi1EduYzitq0Qdx9ALCy1YodBPYQA==
+	 X-Mailer:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=yB6Lmz6wf+P6JXGk1to6mFxpnb9KF0THeowPyZshYLw=;
+	b=wtaItY+2QeHsmB3De7xx5Yo8EiqpHiYnr5+fhpFdUiwLFGhxAlY6TrrxTbPxmRT0bRFf
+	 H2lP7Z1snkCnsMUqBxmmDehCWG1X/B2sE0oaHOxrVZMhaKqNhBhdWyDRY91uYp/q6Qd8D
+	 NOzAE8KcUePEV+1oLnWxKpMEUQwcQtMJbwZ0icJmOJTCM6WMDWp0y7szdDlt5sQPIGaRN
+	 I0BTFsaMjvsHpYfGuutcNJUBTS2ChsMkoVegLkijIqRmyMrfG1RvuWo115B8W4QQ5I39F
+	 XKF9fY8lgIFNRD7LKKbPAWtIGwLxL7pltaCevIKAn5Q4Rqcp8+R42p3PT+RO9PfX1vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=l4WKTqB1;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=VPk9H+JB;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E134606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:50:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E134606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD5C5606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:50:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD5C5606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=l4WKTqB1
-Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHF9MN23341538
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:50:47 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=VPk9H+JB
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BHF9XOv1416017
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:50:48 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=YMzUIDiWpJaZmSIjWUtvBIBahiMczyMnvYKtY
-	4rtKGI=; b=l4WKTqB15h55QqPV7Dd9oHCE6EwaWh3lMC6CIS5+tRa7c+pJge9Y4
-	RhxTOPEpR8snZ4tHQ4Qapk6Ve8jMgfMf/QfOVfIjx4Y2LREkDE8r7DzlQiNaT4CP
-	7MXJ8roxZL+6+717aRRV7laSHXH7pCUebrrbV4u6xA9j5US+22mRKwkJn9B10ne8
-	ENEwHFhFzUt9m98za7I97cqP40TG9gTyH46rdWlCcyRXTKcn1i6d7WhCVE9qWtR0
-	8aSTFZcT9HOuB0lOeKu6+p3NnDrXuN1MUc1OEFgPJvEwQ90V1AqP2luw81Lv+lbm
-	/Ydmbv6Ub+HSgg2VujyOZykofG+v6Wbhg==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jkh83kwux-2
+	pps82601-s2048-2026-q3; bh=yB6Lmz6wf+P6JXGk1to6mFxpnb9KF0THeowPy
+	ZshYLw=; b=VPk9H+JBn1LHwlnbqVC5svKLWU6NF7LJ20ljRi5uHVCGp0Ha+Cboq
+	oHQ2g04VKMT86LzIEv4Vv5heSn75S5aJMcntmMSzqtiT828Qqb24Jv6sWEdS3EGc
+	1XgAldI+y5Y7Dj9iL5yjC/QVTQ3JSh/XGUUoclN78XzP1ZmkmqZpUU4lK4RdR36l
+	N4zbxioQTxvG4ITLNGXIlbjXeQ9C4/G1EicAI1SXIk0+S7zr5aZzeEDDlrs1Qnr9
+	QV3KuPc4N7XQvRMqezg4NPAOHUE+EUxSxpRCM1llJ7EEKeqvMOaywryGq9wRWGLt
+	2NqjrjbC6cO4U8VvVh6sAlheFWVQR3qFQ==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by m0001303.ppops.net (PPS) with ESMTPS id 4jkd55nx33-3
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:50:47 -0800 (PST)
-Received: from twshared98031.17.frc2.facebook.com (2620:10d:c08b:7f::3696) by
- mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:50:48 -0800 (PST)
+Received: from twshared20028.01.snb2.facebook.com (2620:10d:c0a9:76::b5d3) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
  15.2.2562.58; Thu, 17 Dec 2026 15:50:46 +0000
 X-ThriftRelayHost: devbig197.nha3.facebook.com
 Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 85A8330D6EDD3;
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 8C8DA30D6EDD4;
 	Thu, 17 Dec 2026 07:50:44 -0800 (PST)
 From: Keith Busch <kbusch@meta.com>
-To: <kbusch@kernel.org>, <hch@lst.de>, <shao.mingyin@zte.com.cn>
-CC: <axboe@kernel.dk>, <sagi@grimberg.me>, <linux-nvme@lists.infradead.org>,
-        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-In-Reply-To: <20261122224829803Cnc907ditjVjp2YzW1gmE@zte.com.cn>
-References: <20261122224829803Cnc907ditjVjp2YzW1gmE@zte.com.cn>
-Subject: Re: [PATCH v2 0/2] nvme: ZNS append limit and FDP feature decoding
-Message-ID: <179752264453.3006236.161924078110868245.b4-ty@meta.com>
+To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Christoph
+ Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+        Moncef Mechri
+	<moncef.mechri@gmail.com>
+CC: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+        Mario
+ Limonciello <mario.limonciello@amd.com>,
+        <linux-pci@vger.kernel.org>
+In-Reply-To: <20261130-nvme-xps13-7390-quirk-v2-1-fe966855ee42@gmail.com>
+References: <20261130-nvme-xps13-7390-quirk-v2-1-fe966855ee42@gmail.com>
+Subject: Re: [PATCH v2] nvme-pci: Ignore StorageD3Enable on Dell XPS 13
+ 7390
+Message-ID: <179752264457.3006236.872028993778927472.b4-ty@meta.com>
 Date: Thu, 17 Dec 2026 07:50:44 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,46 +89,47 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.13.0
-X-Authority-Analysis: v=2.4 cv=fe04WEQF c=1 sm=1 tr=0 ts=6b2404d7 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+X-Proofpoint-GUID: 4UkMCkGJChKhhI-U1S5AVYm3XsD_Ry7M
+X-Proofpoint-ORIG-GUID: 4UkMCkGJChKhhI-U1S5AVYm3XsD_Ry7M
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfX/nlKMxfn5gB/
+ wUZ1vU72dw648OrRzCsl9IgzGDY23vLm3ZM49mfZVdgCctVmvEktKJSPfXHqFk7lQ5/IbGQQ2DB
+ OamG2rx+xlCvnofTicvp3AS9ioWYd5k=
+X-Authority-Analysis: v=2.4 cv=KaxHIgYD c=1 sm=1 tr=0 ts=6b2404d8 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22
- a=1RTuLK3dAAAA:8 a=VwQbUJbxAAAA:8 a=1ac-sG6AmqdW19GXgkcA:9 a=QEXdDO2ut3YA:10
- a=kRpfLKi8w9umh8uBmg1i:22
-X-Proofpoint-ORIG-GUID: 25T4trd4tXRfqkbm5Mnwb4NWznvT1DCB
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfX1x0J4AvwEL9T
- lxSXsM6Q5SETnHIuWcxk0onm/H6NImabARM9/wSS+qz9s0rpjKPyQgGPIka6fcvuRYF20L2AAIc
- lHp2ymeOnxCCUl/5uPSyrubxDssrkoa/9gxhrcSBeKqZlAfnn6DHuHoosIkZwjEIBIKr1pqr123
- VtNV1gxajezIXk2/x2pV5eDKreCvvihOvwEIbqqFATEC0fVibbvyj/RzRKioKwbL4Hk4iSZc8Vf
- +H6CYfu7ryVrlEd3NtBsZlt5Fjakxav0gQPhKdgMhKxPKHryWtYKSfChgmOVhnMEiWpESv34D/J
- 0xEQIZsrj6I3R93K2ggE/RU51pqKRSHEwtnixKlg4q+FEnUM28N2e7Q69bI3/ZAJ7EabPxllX35
- hhCwC6s15uQBvq9Oee82QNx6pwGqVmda4cNWMFofVxueXSFoXdgjUlclq8jZWrAtQYIVHRTCNFm
- 08Rq8xP1yY2z793BeAA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfX4wbSykA9n0g+
- 3I4Wi3r8bu+0mFkaiNOzCHOkubEe/eKiL6uR+87cNbFI/c1xYJKut+Un5Nui8DDuGu+Gp4Q8KdJ
- gJ/1iA2zzWzbFJa1NnO2xuwpHnhhwgA=
-X-Proofpoint-GUID: 25T4trd4tXRfqkbm5Mnwb4NWznvT1DCB
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22
+ a=VwQbUJbxAAAA:8 a=OZUzch_xAECqYjzicYIA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfX6oGkb4ZHC9fK
+ VbbcULnMem8WRmY39i1C9BS+tc2dkqGnVTg8ndkuJ8hJ3b6DvCHoNNZwvv9cA8ycjedQ2fJGsSd
+ dFFwDFOC/P5KLvReZuozXK3vRcXQErrmFIqCx/BOzqvRvY3GesiBYyArpOMjy5MF/DcHyQWABVH
+ H51umVZYoP06x4aVGf/V5nKoAUvjzsucm6MiCQBgiqPChlV4CmA1H6WeZxntu9plIhC9CtqNUEZ
+ B9kSKtV6JyavG4xGz5Hk8U7Jrpx2RTwS2B2UUj+3lvuq41n3k/hZqYOVxJI1oF563aw0NLh4XUX
+ qGiN0yTeMUa9g59d4lSZmC6hB62bknk+J31tMIWtSE/YfBGLZnox0Cp7BMzl45A6/AFby0mke63
+ K1Su8Svj4tVpwHxCHSG+cTYwU+EUfXnM76gPfyeU7KiDIGne0LhXKAl7cqP/h5EjhSWKWKjD5je
+ ICGt0nTng45sFUOfkSw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 
-On Sun, 22 Nov 2026 22:48:29 +0800 (CST), shao.mingyin@zte.com.cn wrote:
-> Two fixes from the [PATCH 0/5] nvme series posted on November 15 are
-> resent as a second revision.  The other members of that series are
-> settled: 3/5 "nvmet: validate the LBA format count of a passthrough
-> namespace" was applied as e52b8562e2ad, 5/5 "nvme: bound the reservation
-> report retry loop" as b80093c7d0aa, and 2/5 "nvme: map passthrough data
-> when the length is nonzero" is withdrawn, because reusing a command
-> structure for a no-data command regressed from success to EFAULT.
+On Mon, 30 Nov 2026 11:21:03 -0300, Moncef Mechri wrote:
+> The Dell XPS 13 7390 firmware sets StorageD3Enable for the internal
+> NVMe slot. With an Intel 760p in that slot, honoring the hint selects
+> simple suspend and puts the controller in D3hot during s2idle. The
+> CPU package reaches C10, but the PCH SLP_S0 residency counter does
+> not move. The laptop draws roughly 0.8 W in this state.
+> 
+> Booting with nvme.noacpi=1 restores 556.8 s of S0ix residency over a
+> 596.7 s suspend. An Intel 760p-specific override measured 556.5 s of
+> S0ix over a 596.5 s suspend and roughly 0.2 W over a 5.8 h suspend.
+> These measurements are from a 7390 with BIOS 1.29.0 and an Intel
+> SSDPEMKF512G8 (firmware 7002) on Linux 7.3.6.
 > 
 > [...]
 
 Thanks, applied to nvme-7.5.
 
-[1/2] nvme: zns: reject an out-of-range zone append size limit
-      commit: 41a438fa984676871f70ddf1c68a1a455cf95758
-[2/2] nvme: decode the FDP Get Features result as a dword
-      commit: d1c259851eed852156fdae285e9157f0e9ac8148
+[1/1] nvme-pci: Ignore StorageD3Enable on Dell XPS 13 7390
+      commit: b7c9c2391afe3e971840ce8adba1b0bbe8a34b40
 --
 Keith Busch <kbusch@kernel.org>
 
