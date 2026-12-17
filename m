@@ -1,89 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797482507;
-	b=f9iHRnj02yMZLsBMZEisuLvxh7gurPDK4PspaxNyWJS22F4NBY5u8xEQwhbObjxE3Clz
-	 YkTxBqwNl9ae6D4aViuoiwKkfgk0vpgQYPrU5U6oEWPZdCoEYoUP25NMRFCKWY4gCYIHw
-	 +OgcQnFFbFmnF+I57BEEAvB1mOE4AQMbXGzjz3fM8Pq1VFrqRq5I2eyO7Fo1uQMKIfNYj
-	 YZ/+3Miy1wAQaP1Qz9MkkhjysMXHkVhsNgYsKLhMf269MsQpAjErNjAtnEaI1XuEBiC2M
-	 qCysNzr9ifoqXXo9X/Jlrtw206BqegQyTlWrQ9UxxnXG7MUlrPa7XOxvEpBG7UPIbpw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797482507;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=1GWOgq2vavFW5VVnnGa4asAa9zRxFF0TlxgqTXVFJsE=;
-	b=tUuktYFSwXpOpx811PC0VXZbAaCGpOpPNQ6BmJG9aJUOB/N3TCDNKq0h/K9qbLZtFdtn
-	 euoVB7fuCjA6Q6F2Eo+/OJHT9UW1Z/i37aTzgHueozhPYYK8hc0i1LpMSV76Va6LaxRf9
-	 75FEZITs5bjRccr+CuqirbRWgReHSanC5CbAYNpOCIKwxa0Zls4rmmKXY8p9OD4qiJJ+L
-	 YF2YoWyZIL7nUxih9slPFeulV7b498INx3JE81o+dzIud74tkIa2zoOY3us0pCqU/8uYq
-	 qSdGhDT9gi3RMQrs/YNhufWXbR910DiO+PsREnJAZ7Ftu6DJn0uIHqyFkRDGQUCA0bQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M38kCCNW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9490B606A31D;
-	Thu, 17 Dec 2026 04:41:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M38kCCNW
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797482507;
-	b=WJQkmXsMHjFz8jqNFXcUA6JeyR5L/KZ8jK8UlLDCmDeyuCKsc7ZLbV4lDBNaaZj/nk75
-	 7UadSmkt6D1Yvt4JNviOI5vxDSV0ORVeWkGJkR6znkGpBC4qOl+J998s1RicSX48e+OK3
-	 fhcM/pfyuPaLh3CNqMMQApVr5AqxuSkNhly35yBha5wsR+EWfQGEmdp0xJlLj2dubbmWZ
-	 Y6L3lQSNSYKpMc2PXqxIlDuwfDFE8F3lAmK1X4X5RrYbTjpyS/U6BUe2TviZz7yRK7Hnr
-	 dj2t4742n+q0pGgkuYzeL9ei9ZCVa/RLWRIwJE7+BaLMDywsUHQOix1MacES3rtt2Ug==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797482507;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=1GWOgq2vavFW5VVnnGa4asAa9zRxFF0TlxgqTXVFJsE=;
-	b=l4+q4PZkCPyXibKKSjk6cfHP40BkdEW5/oFerVZYv8hFVhp1holnj5rRtrmwB3Y4VjL7
-	 he9bM4/lrVsej1KP1kAclQdgpGhNxeQfpQpvTieBrceuZsG9esGJfuV0WnC+huzDCUSpb
-	 tUv1FPavIPNb5Gl1w9d4KS/1mdnV9tsR7k/Fds6KQ+74PGD8OZSnzeOZcGI6ra1hEaROp
-	 8UKiin5IboDe6RlCAhCSvCa6/5xCHaPa0NmfqV1Z229T8uHTEvqTD4jvPtDJX9a+82/hi
-	 8dicv7duWsdo6djUsWcUGAL6jYY1KIrs86MD1QEyM8MaeBzS6zE14clPrG69c7eQF4g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797482524;
+	b=24PyxesH6/nWsTXWD3HMEqd6K7O1t4/HQ7N3Bv7HPzmyXK2zfpPVcrI7yGCQ+s7mQP1c
+	 w29oYHxAZ2n83IseB+Zh8XwwwzxDMTwlZ+E6cZB6CQchZV8PWodLXNLf5YCLqgMjRokwp
+	 HnFKk6W0N1xjsEHMwqn1jl+oNCVX6HLjsjlQWayK3G0C5x0iNeN2XdAlc2rHccQzM3aRG
+	 cYL0O/mcYSe//3nBFSvQA21Ni9QastQbWgNiUqnWlCwuk1UsWgmx4x3a/1VsNfA6QMJQR
+	 5TTAuc557yUXmWZ9qtCrt3qGE7gBLo7azRy00f4M/63haBvT8Z3dUeHwxO+XE8wYTxg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797482524;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=NRfeikey8x92KDxR7zL/lKH9uXiAMWvzvBghYnLChWU=;
+	b=D8tYjD8yJpfsWEBnjyGm1fM6cBMR3W4yCZzhX2CoN3SCLTPwlnzSqGoAzXeYAyQHdpB8
+	 NTv85EL1B9XftA4kqaIZz6gkLaJN4c9NINAYMGpxT12LdtnV76bPR7KNhlLGplXD2Ut98
+	 TCCFge85fVGciNIKi96slcFgj4XaMKbvtxZxhztuTxjCITebQbvqjYdM356aAsONkkHBu
+	 MNzpoLeF+LmQ4SS3aCrUCaimpU9hklB+viqeqMwUYrt4wI3lTHR96fnehOELQm48PhQZ9
+	 XuqxD15RikFwF73oPclZ6/xe3EiHYKkYBrzMKBv+AnnSBO39e2RbWdRb+4O7U1QvLlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o2LNbTVO;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GVcqIctH;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BF6131F01564;
-	Thu, 17 Dec 2026 04:41:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797482507;
-	bh=1GWOgq2vavFW5VVnnGa4asAa9zRxFF0TlxgqTXVFJsE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=M38kCCNW8FxfdhrCVKzTbr8Fx8Q5S12+K9qS1jgezT2pxrlfjFxqDpFzrI5FUfOrL
-	 wrAFF8wzQwA9CjEtwtYSTVITisSu7Qm/VFSuXTEBVOHWRIHyY8QrNXXDO7LR5q7PfB
-	 nYCsKfdazL4l8YR316nNyBZpPdI1tZg4GUXne7VYfUJ1s5n93JE8hbXs75RMwKlSac
-	 iTh84FtTA3DOWqk7ifh/4w1/WckyKlGh7S2yuz2m4PYewuXE2i9bRScHPEEjgRPVhZ
-	 VcfKRXZrPv6QFXYYrFpiy41ceN8xlGs2b9YrgAvExCKTgu02oCXJ+kzJDkJMtqLbqi
-	 oPUUh6LoDgrNg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 490AD54A58;
-	Thu, 17 Dec 2026 04:41:46 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
- Mikulas Patocka <mpatocka@redhat.com>, 
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH 1/2] dm-integrity: validate recalc_sector alignment in
- superblock
-Date: Thu, 17 Dec 2026 12:41:45 +0800
-Message-ID: <20261217044144.492-2-luob87709@gmail.com>
-In-Reply-To: <20261217044144.492-1-luob87709@gmail.com>
-References: <20261217044144.492-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28719606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:42:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28719606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o2LNbTVO;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GVcqIctH
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3bJOl876305
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:42:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	NRfeikey8x92KDxR7zL/lKH9uXiAMWvzvBghYnLChWU=; b=o2LNbTVOHrRXZcgw
+	lD2YCfpMS02u5uKcx5yeufCh03d0sCK03rR3buvxNCq7xKkmfZZCPCVM52Ukuqf8
+	hn2cznsQpjC+Onx13Okl4jgvS/53s7yRtvZ0I9m9oQ7uHnAZPFxkvr/NturGEUiM
+	7E2KmF/UNfxbnTwa9ULbMmeaz71MH+SoXAhZjsgq96BIFHhYp8JogNykkV+uoAhu
+	4c5Mab94CSxzh4BjzD4iPxIK6RXY7p311BlqB6rDLYXwC8va0NMhNW0Z42rom7lI
+	RGo1y3XVu2z9WQZ8BBEBsWpFE3e5fP3sYFbvnFoXt8VaaM/6fgvBD7wGecBwllHF
+	KgPCNg==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkr46meuw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:42:02 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so450961a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:42:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797482522; x=1798087322; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NRfeikey8x92KDxR7zL/lKH9uXiAMWvzvBghYnLChWU=;
+        b=GVcqIctHEQZvKIns2UPMf2TeSpSx/agv8ASSzoEfqk5FrMWSTius9xPPqYNBMdUxCa
+         rCofz4zJlFcFqLZ12Q4bBClqhp25jbt2JayVhUBRddJ88w8JkK6rVNyQTrrwGkSCkiOG
+         NtZSj/wia3uV/925BCOXfqtWFiRDGJvUDbNdmZ4pRtw6Ti8M5sDeC6l/r/ldf2K1B5DP
+         Rwol0JaeuECQmBB6Yzfu9V6xv7+Ho8VJ4xaXvh4JU24ti4fTwt1KZP3cxACoBBB7jegZ
+         uOrxLVKyMIJcJGrmQMnUoU0UNlTZbqcZ50uEHEliR1mm5UfqcAqtIpFMJtVr0uzFzcD1
+         xSNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797482522; x=1798087322;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NRfeikey8x92KDxR7zL/lKH9uXiAMWvzvBghYnLChWU=;
+        b=dR0N7TiTioM+95wdFk1pE+roPeQXkz8MylQwPCfUcES0sMwp+TG1rKWs8ghc7wRY3u
+         fJFDRFLHoQyJ0CqZCk7FWBXdUtm7pMvWGE9PkfQ42jh4rMljQBreQbdwABYRP0AGmDCw
+         13ftvESIACY9mpPRDgvk5Va/9XemPbVuLdzNGFzDVje/ky4r1DcjQUj2tELGYVi1bUte
+         2JehzXIJ1B4NYVG/kIm7NMW3FdEfLJ/JAGys0paL+djKWBpA1YHgiFfOY8EsOTYRm3kg
+         Ed1pkCszTkHM+HBQOgr5i8DOMv83wdfRYUMOrgsk0Iz+owgz+lhVDGi1veGqaiieUThI
+         3i9w==
+X-Forwarded-Encrypted: i=1; AL+hErGdhHyGfTI+S9/QYoLyB/MdR9t5UkfPr/AqhIVqXzDJKK0d+ABI0w51lyFGnSlCnXQlPbOgKR4zo7DrP5U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHX+bhxcoXjFdR+4cHgWVkoOA5sY/35bFGYBOwX1uMvztTPSO/r
+	WyZTnSkypcwQRbj7eizgfTuTvtHYobPtlzqcN+DWCmkPzHKvZZ95tPPFRXYZtkCCnX34fzUWMSr
+	C0UJ7of/xbdJCRine/eFWkPqZYhPiq/0xvAxGU+V6AV2/7FcPBIAXIGxGqBVfZtwqAWc=
+X-Gm-Gg: AZFdTZfGUKoJtOO+DrMl9goLS44QCEr97sLMLiK/x1slDMxG0UZ83ZDI97e7+3Fkx0f
+	4I5RNvgld+e+68L8Z8rY45XtJheId3izIa4/lhbNQYGaSaQaummrvh9HasYal/oVqT8ompEPUx+
+	RrIpYll/5ZI/+JXGiW3srbySP+EAb7HB3Me2KQpMiP3xoXkiy+cJdFdisBEZutSUiIQ7/trrKp0
+	+CjXMrvSnEUkkYE7RPmXeejHW4VoLxyIpkF8BKGXniO+bjk/xiAcTamx4wghmiX0htwzeL05ZDF
+	j3A08SPc+2BwZyjlfw+bHERgxvnkD7wTAPoB307VOLGvVd0rTzkgDr9BpK1Ks/OL0L40cfTdYjV
+	hBy6G+wfc7IlzWApVhxfi9ziVXyK8kzrLByfUz8MC3rFxIMGhndqt1k5Ql+fOabaHcaCZCHbFTe
+	C53RtSdQGXdiQpghtU
+X-Received: by 2002:a17:90b:530b:b0:3ac:97bc:4c7b with SMTP id 98e67ed59e1d1-3b9701cd59fmr497291a91.14.1797482521837;
+        Wed, 16 Dec 2026 20:42:01 -0800 (PST)
+X-Received: by 2002:a17:90b:530b:b0:3ac:97bc:4c7b with SMTP id 98e67ed59e1d1-3b9701cd59fmr497266a91.14.1797482521424;
+        Wed, 16 Dec 2026 20:42:01 -0800 (PST)
+Received: from [10.218.42.145] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351edd6csm13890008a91.10.2026.12.16.20.41.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 20:42:01 -0800 (PST)
+Message-ID: <b6a8297d-dc60-4ff3-ac00-785ba67eeb75@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 10:11:55 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,96 +116,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797482504; l=2895;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=cYjJcAZmyFZyZNhrLjcGuzz6+r/oxyuorX3KW5bPnv0=;
- b=vgU8GirjkAbkDOeddr28ZZpgtdwF6+qbOtfuKvDTit1yeEktAGmgK6GHm7JBArZmewWmEAvA1
- sQ+97pOfVnvDhAqX6tmlSvmFxw+akvB9cAnnz45xBOVpEncqsDEEV3v
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-
-From: Bin Luo <luob87709@gmail.com>
-
-When SB_FLAG_RECALCULATING is set in the on-disk superblock, dm-integrity
-assumes sb->recalc_sector is aligned to ic->sectors_per_block.  With
-block_size > 512 (ic->sectors_per_block > 1), neither dm_integrity_ctr()
-nor dm_integrity_resume() checks this alignment.
-
-If a crafted or corrupted superblock has SB_FLAG_RECALCULATING set with an
-unaligned recalc_sector (either on initial load or after the superblock is
-modified while the device is suspended), dm_integrity_resume() triggers
-immediate kernel BUG() crashes:
-
-- In journal, direct, or inline mode, integrity_recalc() and
-  integrity_recalc_inline() pass the unaligned recalc_sector to
-  add_new_range_and_wait() -> add_new_range():
-
-    kernel BUG at drivers/md/dm-integrity.c:1226!
-    RIP: 0010:add_new_range+0x2c0/0x490
-    Call Trace:
-     integrity_recalc+0x36c/0x1650
-
-- In bitmap mode without SB_FLAG_DIRTY_BITMAP, dm_integrity_resume()
-  passes the unaligned recalc_sector directly to block_bitmap_op():
-
-    device-mapper: integrity: invalid bitmap access (1,7def,3,12,2)
-    kernel BUG at drivers/md/dm-integrity.c:604!
-    RIP: 0010:block_bitmap_op+0x501/0x610
-    Call Trace:
-     dm_integrity_resume+0x1804/0x2040
-
-Reject an unaligned recalc_sector whenever SB_FLAG_RECALCULATING is set in
-dm_integrity_ctr(), and validate it again in dm_integrity_resume() after
-re-reading the superblock (restoring ic->sb_copy and failing the device on
-mismatch).
-
-Fixes: a3fcf7253139 ("dm integrity: recalculate checksums on creation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/md/dm-integrity.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/drivers/md/dm-integrity.c b/drivers/md/dm-integrity.c
-index 6968e38..9924d42 100644
---- a/drivers/md/dm-integrity.c
-+++ b/drivers/md/dm-integrity.c
-@@ -3941,6 +3941,14 @@ static void dm_integrity_resume(struct dm_target *ti)
- 		goto skip_writes;
- 	}
- 
-+	if (unlikely((ic->sb->flags & cpu_to_le32(SB_FLAG_RECALCULATING)) &&
-+		     (le64_to_cpu(ic->sb->recalc_sector) & (ic->sectors_per_block - 1)))) {
-+		memcpy(ic->sb, ic->sb_copy, sizeof(struct superblock));
-+		DMERR("Corrupted superblock, recalc_sector is not aligned to block_size");
-+		dm_integrity_io_error(ic, "superblock check", -EINVAL);
-+		goto skip_writes;
-+	}
-+
- 	if (ic->mode == 'R')
- 		goto skip_writes;
- 
-@@ -5395,6 +5403,13 @@ try_smaller_buffer:
- 		ic->sb->recalc_sector = cpu_to_le64(0);
- 	}
- 
-+	if (ic->sb->flags & cpu_to_le32(SB_FLAG_RECALCULATING) &&
-+	    (le64_to_cpu(ic->sb->recalc_sector) & (ic->sectors_per_block - 1))) {
-+		ti->error = "Corrupted superblock, recalc_sector is not aligned to block_size";
-+		r = -EINVAL;
-+		goto bad;
-+	}
-+
- 	if (ic->internal_hash) {
- 		ic->recalc_wq = alloc_workqueue("dm-integrity-recalc",
- 						WQ_MEM_RECLAIM | WQ_PERCPU, 1);
--- 
-2.43.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] PCI: meson: Add system suspend/resume support
+To: Igor Velkov <iav@iav.lv>
+Cc: Yue Wang <yue.wang@Amlogic.com>,
+        Lorenzo Pieralisi
+ <lpieralisi@kernel.org>,
+        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Kevin Hilman <khilman@baylibre.com>,
+        Jerome Brunet <jbrunet@baylibre.com>,
+        Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+        Andrew Murray <amurray@thegoodpenguin.co.uk>,
+        linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv>
+ <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv>
+ <32a9f47d-137e-4054-a849-daef1397014e@oss.qualcomm.com>
+ <20261216-205045-re-4fed118c@iav.lv>
+Content-Language: en-US
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+In-Reply-To: <20261216-205045-re-4fed118c@iav.lv>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=V4roQuni c=1 sm=1 tr=0 ts=6b23681a cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=YULWjUI1_4xt_-b-a0UA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-GUID: O8tdFVe_Gg6t-ZbiO8TvPATUHZX_Hwvl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAxOCBTYWx0ZWRfX/5QGeZSZLm/0
+ CgDQMHZgJ5AVf8j4GKrv2BTjOmw3aOUhNl2G1cN3Y5etaclP9OByuV+zuoghqbTiAlUR5velu23
+ 6+qkX8gXuC7cFAkcyY38aIla8yUMyZQ=
+X-Proofpoint-ORIG-GUID: O8tdFVe_Gg6t-ZbiO8TvPATUHZX_Hwvl
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAxOCBTYWx0ZWRfXycdWhUr4izQ+
+ foE1k+WPn9kuh6oUX9cTGvCD7VPYtSsnktBOLv3Cek8VIsRd3VfRoLXsbviZHY3fbADRRc6B0v/
+ h2gkEdk2nXBER+Ap4Ua7+Mq93hnXHbhkkQ7ZKRHyonj22QsS3gwtHTvEJHJbr9XzaN993ZA37n1
+ i56fFAuRTm0/OGsVo+hTj/2ofYu1NF4awi/A7O9asEBV02r9St+FMQoOqPjGQ4Wo2/SuGAA0t87
+ dv9pu8TNEt24yNBDt8UHVT9ynyBTBkPjzYJ8bHhbNS4JcqD5X0P7wRLMKojT43oVnTj8RJfkC4n
+ lwAY7gGpl53IbT8ujdpcxmi2ew+l4VqsP2MxzVjOWFAAL8eVTDS129J3GbPA55Gy1F9gk+cu1Z4
+ iRiAeqecQZXXOf1c3ARkLXkoBYwysaPtkIluHa88acAnLcnxOoEnR5kOwYB0/PEhwDZA+0HqN1Y
+ 757UB/KX63u/H8MwgOw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 phishscore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612170018
 
 
+
+On 12/17/2026 12:33 AM, Igor Velkov wrote:
+> On Wed, Dec 16, 2026 at 14:28 +0530, Krishna Chaitanya Chundru wrote:
+>> On 12/12/2026 1:07 AM, Igor Velkov via B4 Relay wrote:
+>>> On SM1 the controller sits in the PCIE power domain, which genpd
+>>> switches off in the noirq suspend phase.  The driver has no PM
+>>> callbacks, so the controller comes back unprogrammed and the first
+>>> config access to the Root Port after resume hangs the CPU.
+>> If genpd is powering off then you can use GENPD_FLAG_ALWAYS_ON on that power
+>> domain.
+> The flag is per domain. genpd requires an always-on domain to be on at
+> init, so meson-ee-pwrc would have to power the PCIE domain at probe on
+> every SM1 board, also where PCIe is disabled, and genpd would never
+> switch it off. Setting the flag only when the bootloader left the
+> domain on, as the driver does for VPU, makes the fix depend on the
+> bootloader.
+I would suggest to see this series [1] and incorporate genpd patches, which
+allows the controller driver to decide to turn off or turn on the GDSC to your
+series.
+
+[1] [PATCH v2 0/9] clk: qcom: gdsc: Allow USB and PCIe GDSCs to stay enabled
+across suspend - Jagadeesh Kona
+<https://lore.kernel.org/all/20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com/>
+
+- Krishna Chaitanya.
+> Hibernation would then rely on the boot kernel: the board is powered
+> off or reset after the image is written, and on restore the controller
+> is as the boot kernel left it. On SM1 these callbacks handle both.
+>
+> Igor
 
