@@ -1,47 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494374;
-	b=4h2SmlSh5yu1WxQ9j0IZSWI0RKe1g6A02zHnw0liew8yzvSBxob9XSqoEUXeCiOsPiF5
-	 wRbY2KUCyI8B67LQb5ry418D0iv+/zSZOnUhjuqeuxmrel7dzUBE5WneIHxpbmQzAesnU
-	 t5cBzB5RuROa3zlVi9N6vzxSj5/TMXJeLIdzm0wcCKoJkV6pMCIf0xfswxa1PlI+b24OO
-	 MV+0Im2Ca73BgLcU/2bFcRsEbBkE07htw9bO6a184tF0YtsOoSI0abZDpa62ejY0BtvCO
-	 DccZvnDj9ZW5PZ2grr3XYCnPR2MgAEJcvLrLwBICMsTEs1yixxBfrPYc0wZy5g6YZ/g==
+	t=1797494473;
+	b=lCkkiraRml/mgQxEgACCeLGOIkhpm/J6c+HjnIxB+JMEQ8eB8z2YL5lqiL1j9uT3rcX0
+	 YiZxo61l7gm/4WXmWk2MW7h6KOFjhRurp0w3CMEHvDUCrAWUGZrW1lOBZ4sWEPd4lpxeP
+	 dUy2x1Su3Hb//mzbNzAlkWPfYMv1r2avC0MExMBcAvjfuX4dDrr2s9qJwIE93BACmgRga
+	 W2+ppJjdJXsdifzRojgyVf06rCyZgw8fJYmcgxoDIhsTikDuwUMcZtaV5qv/Gpad7FkTq
+	 Iid4ebT2Uewx+aC0d+QH6gwow7o6c0yqAhG9RZmlgFxXzUkOYeP6UT1AokTV2iZdlPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494374;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zpDYDyR1uUUNuR8baChNFEfwIFKSymRr0EKQtjsOyrk=;
-	b=suwRruMEtOU1L6d+6YMA/N1csvdDfm5H6aC3QUjKYehtuSMXHo2SIIYO54y7SVZLlJ+d
-	 moX9rC5Rrvz8joFRe5X9RJvB/oe1cvSzypc2l3e7gJm8AnSuOcR0KgGOXYIqTQQIkCFwx
-	 yFYO8Ejbb+Hk2TICStNxxkIjPSttGsUCWixXnjnRZCmhTkzMQ3IbU5oqz2jMfc2xlQ2ro
-	 04WPrw07XC3YKhqFPiyepS5UVGpW6gVM1mwx4h4RqGNSi/cSj/h7E1/bq7tJbn8lrXpXq
-	 ZjKrSO4ntVWmTTjvE4FAh2G363FWbpUtTcKYvF81Pj976kGBZUngYE/IytiDIdDTJ7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494473;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=m6s/TCpirzI65PN0TPFdQqX9Tk4rhQbOf091jd2KIUM=;
+	b=eeaCl9vXwcOqymgXHaNfcNKLSOSfnFPqmW/jg/pWcU+esp2Nd+2ixlyowN7BBJknoutT
+	 0wcfhOtmtHmJzDpl2ZwqYqzLQvrOv6MqbJcmpJj4K4+SRdRCkfWOXtLsIuuexYlxxhP8i
+	 +Yq/7HPvBnoi4iONSdlV+nGBO+m8CdBS8kTjLK6O7B+dSpR/j6VgOHuUNCVYcomopnBsu
+	 HrUw8UqE9q5hHevxxwC1pXSPd2p1k8gJAs1RKj3Bl5kqxtPhB50n0v48RwbU1qiRmqqL5
+	 T0SxFtlZbtvTahoewMNZQRlur9aH8SwTxt3LKZHtPuWpBp1DvK1CBcixUyIpMzL+k3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjYfZWYG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zRs5VR1+;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11CF0606A329;
-	Thu, 17 Dec 2026 07:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE40606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:01:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCE40606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjYfZWYG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2978B1F01564;
-	Thu, 17 Dec 2026 07:59:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797494373;
-	bh=zpDYDyR1uUUNuR8baChNFEfwIFKSymRr0EKQtjsOyrk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LjYfZWYGwe8R23WNKjoFyQ2WGu6z9+p25g/WSuyxZH/Xn5I2X6j3tpZAY2ttfHQBP
-	 QMY6uCWgQoTt0IEYAlLRQ8IlCTi/PEUWkdQCEt6nm4bxDhufjAH+LcTE/7rVRxR6Da
-	 k/meEmGoFN91uRl+VgTpbWEdmnIlRF/YMAOMaw2V06uEFI8XHGOwfGA1u24qj6GW/2
-	 4m5CYXiWHgPhWakix11+WEJlFCV8fT/hiA0eNA/dFoMywGcpGe5wAMF4CNfP3NsKFX
-	 QF7Fh3sum1UvEyEXLV4pqULwwASFrd7iGqzxWjMlmHGk4KtaUM+n1cjeYuTPjJRO5Z
-	 lwNxyiH7J4Ozg==
-Message-ID: <ce4ec7fa-ac32-4952-85d0-638906a53a5a@kernel.org>
-Date: Thu, 17 Dec 2026 08:59:22 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zRs5VR1+
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso206274a91.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:01:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797494472; x=1798099272; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m6s/TCpirzI65PN0TPFdQqX9Tk4rhQbOf091jd2KIUM=;
+        b=zRs5VR1+9GYlCYfzJAsb9zfY9efZKnqhB+hoUpX4GXh+4bPeTijlW7bYQB3r/3gwpB
+         Ex76enbUidOlilWQNTUtBKRE4Tek5WQKdcKLtpLPsqc7jTaDLPllPhNC1gvyhx+QNJE+
+         OsCpKa3l9STgr8zU9Hv8ynRgX7fofwEVa1Avgh33PUiyBQJNn0qurDE5idmuojWI1Bp3
+         yw1GUPjkapVm7w9SnIJlYb2hMByRvlor4ogTl1zE/8DFpTJCuEPxDj1zjXLZMWDHc0Qj
+         dReYt1zPciRzB2hYhh9UuMZ4f7GgVoGKHACEoFtpWzZr6oFbq5SZ1gv1oydX8p5Yz2d7
+         xIKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797494472; x=1798099272;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m6s/TCpirzI65PN0TPFdQqX9Tk4rhQbOf091jd2KIUM=;
+        b=oM/tzh1g34jNBq6wcZJVycnkQ92/GuAaJK4cE//5AkJyVB0c4bLQJu8q7sNi5bkDIB
+         DAyBWWnqNzqMy5giIEEahiqJrFOIMaXla5PRF/NkNEEAjd08z8RxcWhuUBf5ZDQzy7dM
+         837SBYQbEkQHS8gPAQGRJ4Q2f3gMroEtdYRNq6FJoh5B0mJxVMXxU2a40hgsFItuSbBr
+         4TwNtbc0HIFOlTrWxg/NkSq7ZyWlWA04MXnpvpBERHOYBcCa4s2rSD0I8+jtZD7m59+6
+         cXUay+VpnLaJcm+E9zwV9M0YDk9u5GLpZeF9jM/2VeTG3qc8HaDXNDW4O9fbMbqdUgM0
+         E7/w==
+X-Forwarded-Encrypted: i=1; AL+hErFB+QrwoV9nr/YRP3vejYSmT/ZjaUU4a+HEu92NtKIQ9JWyBW/J70Ac1BydMZ4Z9wnqjQbaB94xHq0RWzo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+3nOEjNKuA4nl83ZR/JQ5kQohNvNmZ1imzI5r54oUixYjuDFT
+	bdBG3gCozLEfieHIFDImQQQphf20BvfNGipwBiQ2SJ7r5kocJHdUoGlS
+X-Gm-Gg: AZFdTZc6UEkySWNa5uRiPMEtMkMoOTw9Chg9Yo/FlijPAPI9z/z1m48BzgpDA/fQdpx
+	XFZFAZ2h1fzCxjNAusk3AGXxPXswHb/IJOI/9tlxRqpG8UBh8tbqNCSJBe/U6nu+onsPngz+SNC
+	BybR04N8ICySPmaqlTewuFpjBUIM4wa+30YP6P/MzLzOp2CYF7myAZFZ3IIrbjt+WyhNi90xySj
+	1a4XK5KaqmOfDgxd2XVIUWd5WO5jWHaebJ3u4UHVuZBy8Fz2nt0hjWvLy1JiG36wSDkiwBSKUHV
+	x0gQyLyg2Eou+69MDlOlS89Y8RMULB6Ex2DickpgP+01YG6oI17yFSpxkOO22sjKoaXmhk3LwpK
+	X6oYuMnfBM/XMhDuVVVe+hMgJHGQk1oivOMbkvqo6pApwIP7MejzUMKrvUlYiprFYGu7S8poowG
+	Wdr495gs0tG567smijac21VVvg1tuh2n68TP59FDTq4x8DVVh5Q7MJpRJWs2h31Aclvs/8upu1p
+	SJyP6qPN56fByleMIrlfTlA0x/4QMDzHAML3TzLmqaQFgNwAtAzvAutW/igQUwr6ZmY8um9vyNW
+	msgxeR+o5+umsbuu3W8cWHe3viXsyWyRU08ZrixwtuoCNfax49eCEsnFXrl+Bs1g0OQqGnQsDuj
+	X3i0=
+X-Received: by 2002:a17:90a:e7cd:b0:3b9:5cd4:1ecd with SMTP id 98e67ed59e1d1-3b97019ede9mr760597a91.37.1797494471858;
+        Thu, 17 Dec 2026 00:01:11 -0800 (PST)
+Received: from localhost.localdomain ([103.150.184.35])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4c75sm17678457a91.9.2026.12.17.00.01.09
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 00:01:11 -0800 (PST)
+From: Liu Zhenlong <dragonliu2018@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Liu Zhenlong <dragonliu2018@gmail.com>
+Subject: [PATCH v2] tracing/filter: Avoid redundant strlen() in pointer string filters
+Date: Thu, 17 Dec 2026 16:00:54 +0800
+Message-ID: <20261217080054.7239-1-dragonliu2018@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,125 +98,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 05/10] drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Nabige Aala <nabige.aala@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
- <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Kuogee Hsieh <quic_khsieh@quicinc.com>,
- Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
- Mahadevan P <mahadevan.p@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org
-References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
- <20261211-nord-drv-dt-v5-5-e33a86730caa@oss.qualcomm.com>
- <ba4ca3fd-c49c-4b9f-9851-861483ad06f2@oss.qualcomm.com>
- <112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com>
-Content-Language: en-US
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/12/2026 12:08, Konrad Dybcio wrote:
-> On 12/11/26 12:05 PM, Konrad Dybcio wrote:
->> On 12/11/26 11:53 AM, Nabige Aala wrote:
->>> Add INTF_9 and INTF_10 support in the DPU interrupt tables for newer
->>> MDSS revisions used by Nord.
->>>
->>> This adds:
->>> - INTF_9 and INTF_10 to enum dpu_intf
->>> - matching MDP_INTF9_INTR and MDP_INTF10_INTR enum entries
->>> - interrupt register mappings in dpu_intr_set_7xxx and dpu_intr_set_13xx
->>>
->>> The dpu_hw_intr_reg enum keeps MDP_INTFn_INTR entries contiguous (0..10),
->>> which matches how MDP_INTFn_INTR(intf) derives the index.
->>>
->>> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
->>> Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
->>> ---
->>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c | 20 ++++++++++++++++++++
->>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h |  2 ++
->>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h       |  2 ++
->>>  3 files changed, 24 insertions(+)
->>>
->>> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->>> index 5b7cd5241f45..c9c297ca080c 100644
->>> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->>> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->>> @@ -206,6 +206,16 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
->>
->> But DPU7.0/SM8350 only goes up to INTF5..
->>
->> DPU8-12 go up to INTF8
->>
->> Only MDSS13 gets INTF9/10
-> 
-> Correction, 12.1 (Nord) does too and so does 12.2 (Glymur)
-> 
-> 12.4 (Eliza) gets up to INTF11
-> 
-> But then 13.0 (Kaanapali) gets up to INTF10 only, again.. perhaps
-> we can't have a if (ver > X) for this
+Pointer string filters (char * fields and .ustring) copy the string into
+a per-CPU buffer with strncpy_from_kernel_nofault() or
+strncpy_from_user_nofault(), and then call strlen() on the copy to get
+the length for the regex matcher.
 
-If I understood correctly your suggestion, I split my patch for HDMI
-Eliza into two patches - INTF9-11 and Eliza HDMI - which should
-supersede this one.
+Both helpers already return the number of bytes copied, including the
+trailing NUL, so it is exactly the length filter_pchar() needs.
+Propagate that value to the matcher and drop the strlen(). This saves one
+linear scan of up to USTRING_BUF_SIZE bytes per predicate evaluation.
 
-Best regards,
-Krzysztof
+Signed-off-by: Liu Zhenlong <dragonliu2018@gmail.com>
+---
+Compile-tested with gcc 14.2.0 (x86_64 defconfig, W=1). Not runtime-tested,
+as my build environment cannot boot the kernel.
+
+Changes in v2:
+- Capitalize the summary phrase, as tracing subjects start with a capital
+- Move the testing note below the "---"
+- Drop the "copied" variable and assign the copy length directly to *len,
+  which is now long
+
+v1: https://lore.kernel.org/all/20261216073122.72937-1-dragonliu2018@gmail.com/
+
+ kernel/trace/trace_events_filter.c | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index 2b040131fd90..19758946c0a0 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -803,7 +803,7 @@ struct ustring_buffer {
+ 
+ static __percpu struct ustring_buffer *ustring_per_cpu;
+ 
+-static __always_inline char *test_string(char *str)
++static __always_inline char *test_string(char *str, long *len)
+ {
+ 	struct ustring_buffer *ubuf;
+ 	char *kstr;
+@@ -815,12 +815,13 @@ static __always_inline char *test_string(char *str)
+ 	kstr = ubuf->buffer;
+ 
+ 	/* For safety, do not trust the string pointer */
+-	if (strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE) < 0)
++	*len = strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE);
++	if (*len < 0)
+ 		return NULL;
+ 	return kstr;
+ }
+ 
+-static __always_inline char *test_ustring(char *str)
++static __always_inline char *test_ustring(char *str, long *len)
+ {
+ 	struct ustring_buffer *ubuf;
+ 	char __user *ustr;
+@@ -834,7 +835,8 @@ static __always_inline char *test_ustring(char *str)
+ 
+ 	/* user space address? */
+ 	ustr = (char __user *)str;
+-	if (strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE) < 0)
++	*len = strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE);
++	if (*len < 0)
+ 		return NULL;
+ 
+ 	return kstr;
+@@ -853,12 +855,11 @@ static int filter_pred_string(struct filter_pred *pred, void *event)
+ 	return match;
+ }
+ 
+-static __always_inline int filter_pchar(struct filter_pred *pred, char *str)
++static __always_inline int filter_pchar(struct filter_pred *pred, char *str,
++					int len)
+ {
+ 	int cmp, match;
+-	int len;
+ 
+-	len = strlen(str) + 1;	/* including tailing '\0' */
+ 	cmp = pred->regex->match(str, pred->regex, len);
+ 
+ 	match = cmp ^ pred->not;
+@@ -870,12 +871,13 @@ static int filter_pred_pchar(struct filter_pred *pred, void *event)
+ {
+ 	char **addr = (char **)(event + pred->offset);
+ 	char *str;
++	long len;
+ 
+-	str = test_string(*addr);
++	str = test_string(*addr, &len);
+ 	if (!str)
+ 		return 0;
+ 
+-	return filter_pchar(pred, str);
++	return filter_pchar(pred, str, len);
+ }
+ 
+ /* Filter predicate for char * pointers in user space*/
+@@ -883,12 +885,13 @@ static int filter_pred_pchar_user(struct filter_pred *pred, void *event)
+ {
+ 	char **addr = (char **)(event + pred->offset);
+ 	char *str;
++	long len;
+ 
+-	str = test_ustring(*addr);
++	str = test_ustring(*addr, &len);
+ 	if (!str)
+ 		return 0;
+ 
+-	return filter_pchar(pred, str);
++	return filter_pchar(pred, str, len);
+ }
+ 
+ static __always_inline int filter_dyn_string(struct filter_pred *pred,
+
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+-- 
+2.55.0
+
