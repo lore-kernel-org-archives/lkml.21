@@ -1,69 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797476257;
-	b=KQYe/0zAmccoRZ93hGp8OYCWQ1C/SspbOjbMQg6jUJAxABV1EcvM4zzdhvCsjhVHIAvF
-	 5ZGZDkcI7jgAu5NSrjTVTS053XO8Z6RK7lRaR/9xN/72AfCK4HuXPp5pioFoALWxs4QSa
-	 WnwZhiMp1f6gwhInYXN8AO5i6pyKZ8+c9cfti/rgMIlGGz3Ks+pGvqZY/U1jS2FXmh4sg
-	 ETzXJzj0kaGgpl5FPJz+BOjmkQiL6r3zbqJ9ka1Qi1KBUIZxbG9I9r6zMz1jCb3CZ9PvO
-	 RHpbC8FlGw+borVQflkY/YKbnfOUImgT5z2mdMNzu6wWNVPIEepWRC2T/Z1kGnquYhQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476257;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=aCl8KCMrNZU/Rra9Z2rwNg8dQNdfbItJEJ7336RBfbU=;
-	b=DlrtwymIrqBvYnpEOUbkZpPmlSUCuVrcAYVtHW6NsjUSj6IQCnekDQTTI5+aQxF9094s
-	 jyPgjerZ+84C91Yant0o+OHIjT+iGRETRZJBrU6mCBkISWYiPDL43NOW+FQdbpGzq+4EV
-	 FJX6CMwXU8EACkw7FTgXeJFhaqLpqRS0VnvS9go6TqsGCyJhW0C7gl3O1gRi57t12rT+K
-	 B97lp2bCldG0z5y0liju+1t6Cp2K7srgkRqGUEbzklS3rEkpQkvnceUfpuZtUYT2JqCIa
-	 fOdndxHbACGX1fmD9uVIyuGtrg0+ccOGkQeRhg58DnkX6xgyXwbhRZNJhuVtbgic+xA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g4pFCE0g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.74
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797476382;
+	b=bSbxUSZctFeb8198U7jGdOk4ve9iuLRgC5pmCCxxGnIxAy5pMGRhOjOlnbWmQSd2Sdam
+	 wnq80RJjWrxCwYJZu8UOxHIiajEKHIQ3t1cYZ1sZWCwXutnC66RXbpk/xIxGp57IpOkPd
+	 k5D4i+xyVQSPWG3eX1kLLccqlpd+99w19nnxTbhJRuv2m+SIuOxgzF+cAAzHfdmApUexz
+	 E0vVSRr+s7hB+30Qu1im1JLpvW2YvnjoFTP80aCG+uBGopb5ZKKj3ffOeI4M0zp+XjhzK
+	 6URpDc1qqQlmWf+8RFEusxSMDjoPj17kB44ZzJd/560voOz9aKLt+077XOzFYwRKgdg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476382;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Krq8W2uz29V5vrBDtYLkuYHjILgTltFXqz5KLehojlA=;
+	b=o/AKscPvVtDUrCoOCODz/RJmKPU1phwNFKA9ioqrZS30IfRDMQ5ZFhB20B+vjhUxEZa7
+	 IQn1KS1pZ/rdKA0wVHz0iaW6zaDH6m6xcle/5CGL/CZxJQgt+KSXb7oBtOoVnhEmbcbkD
+	 AjFys0NqWZ7gc16fNVvz89zuo5u1IMmaqd7rmyhu8OXsFTcCjUNYQboku6UM8Fn562aW5
+	 oHR4fB+OOvOZyGfdRWWlPVpuSHpcgIaru309dCyDWwbmjDIm5/rV9r9y90bUYy9XSRsFe
+	 K95JB97LqI+f3nBqh5IKZ9UrHZOhQOkqTbXkPWWJkpZv1YkiuB8huRNGM3NyP3IKcjw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=processmission.com;
+	spf=pass smtp.mailfrom=processmission.com;
+	dkim=pass header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=oqIRxnMh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.74
+Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022074.outbound.protection.outlook.com [40.107.75.74])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAC8606A31D;
-	Thu, 17 Dec 2026 02:57:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E38B606A31D;
+	Thu, 17 Dec 2026 02:59:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E38B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=processmission.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=processmission.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g4pFCE0g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499891F00936;
-	Thu, 17 Dec 2026 02:57:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797476257;
-	bh=aCl8KCMrNZU/Rra9Z2rwNg8dQNdfbItJEJ7336RBfbU=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=g4pFCE0g8uLw8hf0sjKrHjUHpaEs818524I7wbG9gUC74UGXIZq+FA1SQj1dQsGiW
-	 SDJmJyHtgTWivyv5xMPuoMYYa2F9XIH1dl3ABU/EJ4VJOIYqLRTcaXhWkg+0+FUzLl
-	 sIEljq3gMUHv0yMrBJLHixdDVN76Q/8EHkrP5e7R+NM6UpptjaM/mqSmF0oeGh10oc
-	 c9HBFWfCtBix2hvsPxYA5N1DBlyGIj5FKlusK4e/uw6l/c0inZahdd48R6GnRrS7Fx
-	 0hnd1TyrclTLZSFIdhrya8MXHNDVcMXWiSGlcJmNnMYE23uCmsyogc2thvnms7M7fS
-	 gfPZm/L0h0PTw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id B75ADCE10D6; Wed, 16 Dec 2026 18:57:36 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:57:36 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Fengnan Chang <changfengnan@bytedance.com>
-Cc: Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
-	Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
-	Christian Brauner <brauner@kernel.org>, willy@infradead.org,
-	linux-block@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an
- RCU-only fast path to bio_associate_blkg()
-Message-ID: <87655661-0c8f-4783-a71f-3dd1e6e71dd1@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <cover.1796614246.git.changfengnan@bytedance.com>
- <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com>
- <20261208092216.GC1809@lst.de>
- <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
- <20261211032049.455048-1-changfengnan@bytedance.com>
- <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
- <20261215090414.1567292-1-changfengnan@bytedance.com>
- <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
- <20261216072454.2659889-1-changfengnan@bytedance.com>
- <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop>
+	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=oqIRxnMh
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FP8OuX43agW28KEAGUeIJ+FK1eE4/9Bds3r0ilNmD5xpM1kcLomllKs0I2vXqY8+3S/E6feRAopvSxvCR/lbB69h0uAOs8RQJSS+4X82yQ69Rr7mnfKFb+UDFzA7aMmb7AdHjLAUq5YzvePT6ivu5BSSpV2y+bR07sPG3TtznW9E2dv9a8diCLxKpmCi8XsQV7jRL4gsysjhxzyIL35u1ag0gnM5nGa6i1m/mKkzg3ricKM9ZfUMWPdXnqwIcPSCdmVDYm4rLfDFVw1Lr4DiiENuIxnGPdPg8zPJz5GoJeGOlb2jkxl404xL1XEXnDUz7hEmr1cg84L3EHSeBUrRAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Krq8W2uz29V5vrBDtYLkuYHjILgTltFXqz5KLehojlA=;
+ b=gOJN7P35aj+Dnigdq8JTkfLRXyq+icKrGOZ1EQMlg5PUU0+5AtQEx8V19Am4mwtF+xN9xzbmp7lue3T/q5C8U0woj8jcibwC/DBHkT2p+IHAZ/Rlb+5GPzGAozHTZil8AiBcFRv95bB0vvGIYbcBlK6UVZCnZWB8WJYAeR8tLH9LYcCT3MK1ZypLBAIIZuBM2qJk+RHZb7oIsWOcgJrP1d8/bUpCDwPO6gHJcasPhm+0jeqBUn8n1sS/agOpFixDdOEb7nCdmWRF3dBAVeQ/u84Q0kx+tOSY9Wpr6aEC3sObFVL4j06nDbi5evrGcHEY7kOy4b0llWmlZalcx151ew==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=processmission.com; dmarc=pass action=none
+ header.from=processmission.com; dkim=pass header.d=processmission.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Krq8W2uz29V5vrBDtYLkuYHjILgTltFXqz5KLehojlA=;
+ b=oqIRxnMhZVBVFGPKgEzUqA7DDfXeYHHr7OIVw//OHFRwKCI620QkB96GWqaVB+K2QC04m73mJXREaCSu8FNuggML1n0hIUqrZK/lg1QiowueohRRsJM5/s1z/4i6KD/vnefMP/LAiYsFYw2ihxywi/i3EqCsubzEa5A1G6z5BVmpSTBWWNyfkUHvM6T1unlpz4HrVEXYirr7+4nUQIks94FyTYWTi1+hE5XwvwS4SvkOWBZThlmq6aGNCld5pE/74GCZtUpJGLq0VKtsSopylBSKfbSrmvMBY54zcATX9oR7sV3nq4OPp0Ky2ckkKnKVLj2iBFHez3kwZedUQnWjnQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=processmission.com;
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com (2603:1096:405:3d0::15)
+ by SI6PR02MB7992.apcprd02.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 02:59:36 +0000
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934]) by TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934%3]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 02:59:34 +0000
+From: Chao Liu <chao.liu@processmission.com>
+To: Ronghan Yu <dDostalker@foxmail.com>
+Cc: Chao Liu <chao.liu@processmission.com>,
+	alexs@kernel.org,
+	si.yanteng@linux.dev,
+	dzm91@hust.edu.cn,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] docs/zh_CN: translate admin-guide/perf-security.rst
+Date: Thu, 17 Dec 2026 10:59:11 +0800
+Message-ID: <20261217025917.96759-1-chao.liu@processmission.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <tencent_332270864CCE67F063AF8027EEF5EAFE2D09@qq.com>
+References:
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SJ0PR03CA0087.namprd03.prod.outlook.com
+ (2603:10b6:a03:331::32) To TYNPR02MB9351.apcprd02.prod.outlook.com
+ (2603:1096:405:3d0::15)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,301 +101,221 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop>
+X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|SI6PR02MB7992:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 84b3fc5b-233b-42c2-9a5e-100d4ffa60af
+request-id: 3929dd85-f786-4855-a876-08df5be9c786
+X-MS-Office365-Filtering-Correlation-Id: 3929dd85-f786-4855-a876-08df5be9c786
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261009223027099003|261021121427099003|261022105027099003|261021123027099003|261026140227099003|261026121527099003|6133799003|261022075727099003|261021135927099003;
+X-Microsoft-Antispam-Message-Info:
+	/mJprPgyvwD1zpu+erDl5pnXiaUQ2AMDHQE9DEAn7wO9ZQbqxCyLFO+jmkZS/o0J+EjFKR4oP4hJheLTy4eOvVCZuQ5SWejD6NwsGHqbLGNhQhEoO9rlWHoDPnSUD7f4runv8SIvdXWfXsGGTZPd4AUDhaBrnFcDo5xrNjwwTkxGyGfiS6ByW7Hfl1sUyQeJ+5MzeMuJm7B4P9AT/xE9t319Py+aIef+TESiaLVzi8P7L6Ue22Rq0b66s6+MZ1mfrPJhQ36mrsi28tRCfLMQclu+5GKhnc8Q2RAjqeRCejFiKkm5CvpoVALlWg5yk0uadSToe6+kHBNd3Z+zf9CD1f9Ip8OUxGVkMs/mg2cRoyG0Gvu8bTXCefZv874afs20bZlLo/qdgwzwtqSKkJVjwfjCM/I2PdGZnWq2inJ754O33XdD9h95Bqxd0phlPgd6rNIyfJJlvefhBrxZhlP377nIXEsA08nnnsq8ly0grY4U9zSabj13OKj+LPBu/6/NA/L+LFpov9QSxA7t8MkXsJy1kiXZa6dLWFibqJCcn1bDHkN+iG6WGRSv0IDZAEfW28kpEjEXQiKv47g/EHbPhPTEFTtCDlymkrsHRCGtQMLw5NWcJs2hVH0HFVcay47pF7moGctwxfIlhDHjhFZakN874/7YQwly4k1Xf/BiSmk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261009223027099003)(261021121427099003)(261022105027099003)(261021123027099003)(261026140227099003)(261026121527099003)(6133799003)(261022075727099003)(261021135927099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?a0FqSjNqZUg2SlRhZ0IvN0k1ZkxQbEt5QXAzZlVqZFJZY05ZQnNTMlIxRmdh?=
+ =?utf-8?B?cE5XNlkxc1hCbzVvK0hIVjg2emQ3Ri9OVzh0NHdqdE05c1hzei80QmRpMTFE?=
+ =?utf-8?B?aEljZkNHYStnaFFaUTlxRGxhOU5pUE1RbVlPV0NEUEZSNFhSRmUzb0xrZ2Zw?=
+ =?utf-8?B?MzhJelFzcG5MS0pBTzBxZDhDNG1EejRDS3pvL3c4bkJSc295cUs5OHZaaWJN?=
+ =?utf-8?B?bFpFZE1lS3JvK2xzRnhiN1lGbDl3bm4vQW4vaFl2b0taT2Zhb1hzV0cweThU?=
+ =?utf-8?B?YWE2T2ZFMzk2TnZ0UmM3K2pBMW45YkhBT0p1dG9TT0RpdHg3d2QvejIxYnM2?=
+ =?utf-8?B?MHdlTC9Vc1g0RUVoY0tFL3R5bEhsZkovSHR4SVZ1Sjk2UlVSVlJ2V0pVQ0Fl?=
+ =?utf-8?B?ZXEyVkxyV3dVMUJ4S2JRWXBTNExCbDF6dVB2eTZPVGlpTzh0Um10Y0FqbkFv?=
+ =?utf-8?B?RW1GTzVocWZ4OCtwVm9OS29hdWR0Z3JTQkZBMUhtL1ZFQ3lId3VPSUhHa2xz?=
+ =?utf-8?B?UElCYmtzSGNGOWJXaGY2V3VHa1BrTnZ3YXNSd2FqSGVlWWZjT3M2VzBQRXhO?=
+ =?utf-8?B?WHRzd3ZXZmI5NWJraFYxd3pGTHJOY1k3NUFnd2hKMTBwQWswelJyb0NJV2Q2?=
+ =?utf-8?B?RzUySkdxSFVyTDUwbGNjSnQvREgxWnpFNE5hRy9tRXl5UXh5WjZuS3ZSNk1p?=
+ =?utf-8?B?Z2svcGpBOGlobDZsTWdwUVVlbGdUM3lXTlkxek5iVG5NUHRKR2VVZkdzVXFM?=
+ =?utf-8?B?Y0tObWFHYi94SVlMOG1TTXVMSlYwRzBzSWdzRE5vYlU0VW9xejRLRXdSSVhh?=
+ =?utf-8?B?bk5VVXViL2RFV1JoZFU1R05GdlZvZk5qOGNlV202dDFTYnhRSFJjczB4dHBk?=
+ =?utf-8?B?M2hkTnhza2JBVkxBYk8yMDN0eEpXak9Hb1FxalN4RU1VRlViTkQ1UFhLN3hT?=
+ =?utf-8?B?QUoxVmxnc21jd0xQSUtnWEhKTGREU1lUVllaa2dOM2tiekFTQnliN1JINUZ1?=
+ =?utf-8?B?Z0xLUnFGcTUwb1RJcWxoQmtXZGJ5QUJKdTJtNHk3d1U2bnpXMGJ1MUlETUlq?=
+ =?utf-8?B?UjdaVjFNaGpUakNYTzlDdzc5VCtSSW1hVER6RU1xdHN5MXcwV2djVVdNNWk1?=
+ =?utf-8?B?cXlMdHFtcnlEZzZtQzdBUE9RSjF0c2pOZ0xSbElRWlhOVFhDYkdYMVVFQ2lt?=
+ =?utf-8?B?N2ZmbXhNeGdVcW1jZWtxcmxxVEtwTVoyQTlVU3pnNFhDU2paWjd4c0ZNNkJG?=
+ =?utf-8?B?MEsrc1hrRFZpOU9sSnR0MkJteVN1SnIrUUpjK3U3aHpqaGZ3Mm5JVlhmYXVx?=
+ =?utf-8?B?WTB0Umh2RFFRRnZ4T2FYRjg4Ni84ZTEvcDArTHhSdzdFcW1NVHdvUzZMaVN5?=
+ =?utf-8?B?WGRuYWdlZlpxRGJrem9xREF5QmNJMTBjQTNNME1DK05IZFdNMjFpcXQ0bnA1?=
+ =?utf-8?B?bDhFNU85M1ZzRnVJNjhPSHE4VkdKRElzd2M0Z2VsVjZTdlBtNnhzWUp4TGpN?=
+ =?utf-8?B?M2VjUmFTWkRGT0YrSzhhenE2eG14YlNlUHpFOEdBa2FxQ0VqS0tTU0ZYclZm?=
+ =?utf-8?B?VFdLM05uem9iTm9ORUdZaVVJdDJES0JLOVZiMEFsOFF0NC9TcytrbGdMUEdt?=
+ =?utf-8?B?WFZCZXo5RldYcHdDN3FSQkY0R1l0K2JIaFd3aGE0MXNpWEg1eXgrRUp6d2VC?=
+ =?utf-8?B?Rk1BQ3NyZVpaaStqQ0hLb09HZFY5STlZcGQrOE9hZTBmYjdYc0lDTytiSGFW?=
+ =?utf-8?B?b0lxcGdtYTFEM1lpMUJYeURKNnZLNnJSa1RtbHl6Y09PN3E1a0dCRGczQWhw?=
+ =?utf-8?B?L1Y2K3FpL3JnbFFvUmF2Sk9PeDlsbExNZmV6RnlrZ0VDSldvN2NsZ1Vsb0tX?=
+ =?utf-8?B?UmJwZWgwZGRhUFBadTF1dE9rV1BuNFB2UUhFSWRWcFdkRFZnS3UvNVhTaUNG?=
+ =?utf-8?B?cXZhaEFtdXNQUlA2WDM2cGFCNUIwUVBqREMvR0pNWWJtdzB5M01BYTY3cno1?=
+ =?utf-8?B?Z1cvdFJLNWZidktXV1JlQWxuZHRkeHNPL0N5bEJXWkNGTDc4UTJ4azhBSEx1?=
+ =?utf-8?B?ek5QaG5YN1B2TGRyVmpkSXVxZG5GbXZXOVBJVnlzM2FYRTJKQWt3ZHdPdHFp?=
+ =?utf-8?B?eWdBQnpkQWVVajdyUE5PM2lCZFdiOGdKUFBKaFVVN1BxZXpLOHlzNnRUa2xY?=
+ =?utf-8?B?M2pnaDJUa0hUQ3h3bFNPbnNGcGJOSTlMYTN6a3Jicy9IQnVVV1R3WjlVUWlh?=
+ =?utf-8?B?VzBDdjB5K1RMYWtrNHI3NVNMUmY2bzVzMkZwa1dmSFpCbTV6M0g3Wlg5cXM4?=
+ =?utf-8?B?MGE1QUUzSVRmZFVyZXRQR28ra2R2Y2JtZ1M2N3JvS2NRZ085OHIzODBhWGJJ?=
+ =?utf-8?Q?j+PMpUHXDPN6cvz0=3D?=
+X-OriginatorOrg: processmission.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3929dd85-f786-4855-a876-08df5be9c786
+X-MS-Exchange-CrossTenant-AuthSource: TYNPR02MB9351.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 02:59:34.5237
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: oNSjui/nF0eUMsH3iGezc/kE66SrT5OaPTniJ8Uyz0lgiWqHIEVbIn9DKUo1d57KqvbLi5eQ07qltWnjhYHrTzD295TgeLyoT4SkKWv/3PQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI6PR02MB7992
 
-On Wed, Dec 16, 2026 at 10:03:32AM -0800, Paul E. McKenney wrote:
-> On Wed, Dec 16, 2026 at 07:24:54AM +0000, Fengnan Chang wrote:
-> > Hi Paul,
-> > 
-> > On Tue, Dec 15, 2026 at 02:35:04PM -0800, Paul E. McKenney wrote:
-> > > On Tue, Dec 15, 2026 at 09:04:14AM +0000, Fengnan Chang wrote:
-> > > > That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
-> > > > already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
-> > > > be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
-> > > > for PREEMPT_RT) looks like a low-risk, small change with a direct win
-> > > > for server deployments that are fine with non-preemptible RCU.
-> > >
-> > > Fair enough, and please see below for an alleged (untested) patch.
-> > > As you say, the actual patch is straightforward, but it does increase
-> > > RCU's Kconfig space and is also provides another way for users to mess
-> > > up their kernel builds.
-> > >
-> > > But if this change helps real users running real workloads, and the
-> > > inlining we discuss below (which does not increase RCU's Kconfig space)
-> > > does not suffice, we definitely need to look into this.
-> > 
-> > Agreed -- improving the default PREEMPT_RCU fast path via inlining
-> > avoids adding another Kconfig combination, so it makes sense to look
-> > at that first.
-> > 
-> > One small note on the Kconfig diff below in case it is needed later:
-> > since PREEMPT_RT does not currently "select PREEMPT_RCU", exposing
-> > PREEMPT_RCU with just "if RCU_EXPERT" would allow disabling it under
-> > PREEMPT_RT=y && RCU_EXPERT=y.  It would likely need
-> > "if RCU_EXPERT && !PREEMPT_RT" (or having PREEMPT_RT select
-> > PREEMPT_RCU).
+On Wed, 16 Dec 2026 01:23:36 +0800 Ronghan Yu <dDostalker@foxmail.com> wrote:
+
+Hi Ronghan!
+
+Thanks for your work, some comments below.
+
+> Translate Documentation/admin-guide/perf-security.rst into Simplified
+> Chinese and link it from the security section of the admin guide.
 > 
-> Good catch, thank you!
+> Translate through commit a15cb2c16584
+> ("doc/admin-guide: fix spelling mistake: "perfomance" -> "performance"").
 > 
-> In addition, PREEMPT_LAZY needs special handling, so please see the
-> updated patch below.  I am getting a bit concerned about the amount of
-> hair on this simple change.  ;-)
+> The author reviewed the draft. Codex helped format the documentation
+> and check technical details. A partial Sphinx build was used to
+> check the rendered pages.
 > 
-> > > > On storage servers with multiple NVMe drives using blk-mq per-CPU queues
-> > > > and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
-> > > > relatively low, so a few percent of per-core CPU overhead may still
-> > > > matter under multi-core load.  If helpful, I can also try to get
-> > > > multi-core CPU-bound SMP numbers using multiple drives or null_blk.
-> > >
-> > > Here also, the big question is "will this matter to a real workload
-> > > that people actually run?"  Which means that we do need measurements
-> > > from real workloads.
-> > >
-> > > So, do people do single-core runs of these NVMe SSD workloads in real
-> > > life?  If not, then we need measurements from a real-world setup.
-> > 
-> > Yes, we do run that pattern in production: a common setup in our
-> > storage servers is one dedicated I/O thread per NVMe drive, pinned to
-> > a single CPU core.  So the per-core I/O hot path overhead directly
-> > translates to per-drive IOPS / CPU efficiency in real deployments,
-> > even though the overall server is an SMP system with multiple drives.
+> Signed-off-by: Ronghan Yu <dDostalker@foxmail.com>
+> ---
+>  .../translations/zh_CN/admin-guide/index.rst  |   3 +-
+>  .../zh_CN/admin-guide/perf-security.rst       | 299 ++++++++++++++++++
+>  2 files changed, 301 insertions(+), 1 deletion(-)
+>  create mode 100644 Documentation/translations/zh_CN/admin-guide/perf-security.rst
 > 
-> OK, so this is real.  I was afraid of that.  ;-)
-> 
-> > > Assuming we get (or already have) hard data justifying this change from
-> > > real-world workloads, would you like to implement this?  Or would you
-> > > prefer that I do so?
-> > 
-> > I'm not familiar enough with RCU internals and I have other work on my
-> > plate at the moment, so I would prefer that you implement it.  If you
-> > put together a patch (or prototype) for inlining __rcu_read_lock() and
-> > __rcu_read_unlock(), I'd be happy to test it on our NVMe storage
-> > workloads and report back the end-to-end numbers.  If needed, I can
-> > also run tests closer to real-world storage workloads rather than just
-> > raw t/io_uring.
-> 
-> I will put something together, and I thank you very much in advance
-> for the testing.  I am thinking of using __no_caller_saved_registers
-> for any called functions in order to reduce code size due to inlining.
-> Or do the barrier() calls make that pointless?
+> diff --git a/Documentation/translations/zh_CN/admin-guide/index.rst b/Documentation/translations/zh_CN/admin-guide/index.rst
+> index eac72ffa1784..6cc02cb0503d 100644
+> --- a/Documentation/translations/zh_CN/admin-guide/index.rst
+> +++ b/Documentation/translations/zh_CN/admin-guide/index.rst
+> @@ -44,11 +44,12 @@ Todolist:
+>  .. toctree::
+>     :maxdepth: 1
+>  
+> +   perf-security
+> +
+>  Todolist:
+>  
+>  *   hw-vuln/index
+>  *   LSM/index
+> -*   perf-security
+>  
+>  
+>  内核启动
+> diff --git a/Documentation/translations/zh_CN/admin-guide/perf-security.rst b/Documentation/translations/zh_CN/admin-guide/perf-security.rst
+> new file mode 100644
+> index 000000000000..b63f5f51b2f8
+> --- /dev/null
+> +++ b/Documentation/translations/zh_CN/admin-guide/perf-security.rst
+> @@ -0,0 +1,299 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +.. include:: ../disclaimer-zh_CN.rst
+> +
+> +:Original: Documentation/admin-guide/perf-security.rst
+> +
+Miss '翻译' filed, please add it.
 
-And here is a lightly tested patch that inlines preemptible RCU readers.
+   :翻译:
 
-Thoughts?
+       Ronghan Yu <dDostalker@foxmail.com>
 
-							Thanx, Paul
+> +.. _cn_perf_security:
+> +
+> +Perf 事件与工具安全性
+> +=====================
+> +
+> +概述
+> +----
+> +
+> +使用 Linux 性能计数器（perf_events） [1]_ 、
+> +[2]_ 、 [3]_ ，可能导致被监控进程所访问的敏感数据泄露，该操作风险较高。
+> +无论是直接使用 perf_events 系统调用 API [2]_ ，
+> +还是通过 Perf 用户态工具（Perf） [3]_ 、
+> +[4]_ 生成的数据文件都可能导致此类数据泄露。具体取决于
+> +perf_events 性能监控单元（PMU） [2]_ 和 Perf
+> +为性能分析采集并提供的数据类型。采集到的系统和性能数据可分为以下几个类：
+> +
+> +1. 系统软硬件的配置信息，例如：CPU 型号及其缓存配置、
+> +   可用内存及拓扑结构、内核和 Perf 版本，性能监控设置（实验时间、
+> +   事件配置、Perf 命令行参数）等。
+> +
+> +2. 用户态模块和内核模块的路径、加载地址及大小，进程名、线程名及其
+> +   PID 和 TID，以及捕获到的硬件和软件事件的时间戳。
+> +
+> +3. 内核软件计数器（例如上下文切换、缺页异常、CPU 迁移）、
+> +   架构硬件性能计数器（PMC） [8]_ 和机器专用寄存器（MSR）
+> +   [9]_ 的内容。它们用于提供系统中各个被监控组件的执行指标（例如
+> +   内存控制器（IMC）、互连总线（QPI/UPI）或外设（PCIe）的
+> +   uncore 计数器），这些指标与任何特定的执行上下文状态
+> +   都没有直接的对应关系。
+> +
+> +4. 架构执行上下文寄存器（例如 x86_64 上的 RIP、
+> +   RSP、RBP）的内容、进程的用户空间和内核空间内存地址及数据，
+> +   以及捕获此类数据的各类架构 MSR 的内容。
+> +
+> +第四类数据可能包含进程的敏感数据。如果 PMU
+> +在某些监控模式下捕获了执行上下文寄存器的值或进程内存中的数据，
+> +就必须妥善控制监控模式对这些寄存器的访问。因此，perf_events
+> +的性能监控和可观测性操作需要安全访问控制管理 [5]_ 的约束。
+ This sentence is missing a verb; please use
+   "需要接受安全访问控制管理 [5]_ 的约束".
 
-------------------------------------------------------------------------
+> +
+> +perf_events 访问控制
+> +--------------------
+> +
+> +为了进行安全检查，Linux 将进程分为两类 [6]_ ：
+> +特权进程（有效用户 ID 为 0， 即超级用户或 root），和
+> +非特权进程（有效 UID 非零）。特权进程会绕过所有内
+> +核安全权限检查因此，特权进程可以使用 perf_events
+Missing comma before "因此": "内核安全权限检查，因此".
 
-commit c834e2ed6918efd5fca0f780aa8b255e3f20f65e
-Author: Paul E. McKenney <paulmck@kernel.org>
-Date:   Wed Dec 16 11:16:35 2026 -0800
+> +的全部性能监控功能，不受访问权限、监控范围和资源限制。
+> +
+> +非特权进程则需要基于进程凭证 [5]_ （通常包括：有效 UID、
+> +有效 GID 和附加组列表）接受完整的安全权限检查。
+> +
+> +Linux 将传统上与属于超级用户关联的特权划分为若干独立单元，
+"与属于" is duplicated; please use "Linux 将传统上与超级用户关联的特权...".
 
-    rcu: Inline PREEMPT_RCU __rcu_read_lock() and __rcu_read_unlock()
-    
-    This commit moves __rcu_read_lock() and __rcu_read_unlock() and related
-    functions from kernel/rcu/tree_plugin.h to include/linux/rcupdate.h so
-    that they can be static inline functions.  This also entails creation
-    of a __rcu_read_lock_strict() function that is called in kernels built
-    with CONFIG_RCU_STRICT_GRACE_PERIOD=y to check the private gp_kthread
-    field in the rcu_state structure.
-    
-    The rcu_read_unlock_special() is now exported, and, to minimize
-    size of the now-inlined __rcu_read_unlock() function, marked
-    __no_caller_saved_registers.
-    
-    Many thanks to Lai Jiangshan and Fengnan Chang for paving the way towards
-    this destination.
-    
-    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
-    Cc: Lai Jiangshan <jiangshanlai@gmail.com>
-    Cc: Fengnan Chang <changfengnan@bytedance.com>
+> +称为能力（capabilities） [6]_ ，
+> +可以为非特权用户的进程和文件设置这些能力，并在线程级别独立启用或禁用各项能力。
+> +
+> +启用了 CAP_PERFMON 能力的非特权进程在执行 perf_events
+> +性能监控和可观测性操作时，会被视作特权进程，从而跳过内核对 *监控范围*
+> +的权限检查。CAP_PERFMON 为内核中的性能监控和可观测性
+> +操作实现了最小权限原则 [13]_ （POSIX 1003.1e:
+> +2.2.2.39），并为系统的性能监控与可观测性提供了一种安全的方法。
+> +
+> +为向后兼容，具有 CAP_SYS_ADMIN 的进程也可以执行
+> +perf_events 监控和观测操作；但在注重安全的场景下，
+> +相比于 CAP_PERFMON，不推荐使用 CAP_SYS_ADMIN。 如果某个进程使用
+> +perf_events 系统调用 API 时，进程在系统审计记录 [14]_
+> +中同时出现了拒绝 CAP_PERFMON 和 CAP_SYS_ADMIN的记录，
+Please add a space before "的记录" ("CAP_SYS_ADMIN 的记录")
 
-diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
-index f715f7d276c88..92b63ef8d1b83 100644
---- a/include/linux/rcupdate.h
-+++ b/include/linux/rcupdate.h
-@@ -88,16 +88,74 @@ static inline bool same_state_synchronize_rcu(unsigned long oldstate1, unsigned
+> +建议仅向该进程授予 CAP_PERFMON 能力，
+> +这样可以安全的避免产生两条访问拒绝记录。
+Use "安全地避免" instead of "安全的避免".
+
+
+
+Please also check the extra spaces around Chinese punctuation.
+
+The commit message mentions a partial Sphinx build; please run a full
+"make cleandocs && make htmldocs" and confirm there are no new warnings
+or errors.
+
+Thanks,
+Chao
+
  
- #ifdef CONFIG_PREEMPT_RCU
- 
--void __rcu_read_lock(void);
--void __rcu_read_unlock(void);
-+/* limit value for ->rcu_read_lock_nesting. */
-+#define RCU_NEST_PMAX (INT_MAX / 2)
-+
-+static inline void rcu_preempt_read_enter(void)
-+{
-+	WRITE_ONCE(current->rcu_read_lock_nesting, READ_ONCE(current->rcu_read_lock_nesting) + 1);
-+}
-+
-+static inline int rcu_preempt_read_exit(void)
-+{
-+	int ret = READ_ONCE(current->rcu_read_lock_nesting) - 1;
-+
-+	WRITE_ONCE(current->rcu_read_lock_nesting, ret);
-+	return ret;
-+}
- 
- /*
-- * Defined as a macro as it is a very low level header included from
-- * areas that don't even know about current.  This gives the rcu_read_lock()
-- * nesting depth, but makes sense only if CONFIG_PREEMPT_RCU -- in other
-- * types of kernel builds, the rcu_read_lock() nesting depth is unknowable.
-+ * This gives the rcu_read_lock() nesting depth, but makes sense
-+ * only if CONFIG_PREEMPT_RCU -- in other types of kernel builds, the
-+ * rcu_read_lock() nesting depth is unknowable.
-  */
--#define rcu_preempt_depth() READ_ONCE(current->rcu_read_lock_nesting)
-+static inline int rcu_preempt_depth(void)
-+{
-+	return READ_ONCE(current->rcu_read_lock_nesting);
-+}
-+
-+void __rcu_read_lock_strict(void);
-+
-+/*
-+ * Preemptible RCU implementation for rcu_read_lock().
-+ * Just increment ->rcu_read_lock_nesting, shared state will be updated
-+ * if we block.
-+ */
-+static inline void __rcu_read_lock(void)
-+{
-+	rcu_preempt_read_enter();
-+	if (IS_ENABLED(CONFIG_PROVE_LOCKING))
-+		WARN_ON_ONCE(rcu_preempt_depth() > RCU_NEST_PMAX);
-+	if (IS_ENABLED(CONFIG_RCU_STRICT_GRACE_PERIOD))
-+		__rcu_read_lock_strict();
-+	barrier();  /* critical section after entry code. */
-+}
-+
-+void __no_caller_saved_registers rcu_read_unlock_special(struct task_struct *t);
-+
-+/*
-+ * Preemptible RCU implementation for rcu_read_unlock().
-+ * Decrement ->rcu_read_lock_nesting.  If the result is zero (outermost
-+ * rcu_read_unlock()) and ->rcu_read_unlock_special is non-zero, then
-+ * invoke rcu_read_unlock_special() to clean up after a context switch
-+ * in an RCU read-side critical section and other special cases.
-+ */
-+static inline void __rcu_read_unlock(void)
-+{
-+	struct task_struct *t = current;
-+
-+	barrier();  // critical section before exit code.
-+	if (rcu_preempt_read_exit() == 0) {
-+		barrier();  // critical-section exit before .s check.
-+		if (unlikely(READ_ONCE(t->rcu_read_unlock_special.s)))
-+			rcu_read_unlock_special(t);
-+	}
-+	if (IS_ENABLED(CONFIG_PROVE_LOCKING)) {
-+		int rrln = rcu_preempt_depth();
-+
-+		WARN_ON_ONCE(rrln < 0 || rrln > RCU_NEST_PMAX);
-+	}
-+}
- 
- #else /* #ifdef CONFIG_PREEMPT_RCU */
- 
-diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
-index 4f3acbf080c4d..472bdd0ccecde 100644
---- a/kernel/rcu/tree_plugin.h
-+++ b/kernel/rcu/tree_plugin.h
-@@ -112,7 +112,6 @@ static void __init rcu_bootup_announce_oddness(void)
- #ifdef CONFIG_PREEMPT_RCU
- 
- static void rcu_report_exp_rnp(struct rcu_node *rnp, bool wake);
--static void rcu_read_unlock_special(struct task_struct *t);
- 
- /*
-  * Tell them what RCU they are running.
-@@ -381,67 +380,17 @@ static int rcu_preempt_blocked_readers_cgp(struct rcu_node *rnp)
- 	return READ_ONCE(rnp->gp_tasks) != NULL;
- }
- 
--/* limit value for ->rcu_read_lock_nesting. */
--#define RCU_NEST_PMAX (INT_MAX / 2)
--
--static void rcu_preempt_read_enter(void)
--{
--	WRITE_ONCE(current->rcu_read_lock_nesting, READ_ONCE(current->rcu_read_lock_nesting) + 1);
--}
--
--static int rcu_preempt_read_exit(void)
--{
--	int ret = READ_ONCE(current->rcu_read_lock_nesting) - 1;
--
--	WRITE_ONCE(current->rcu_read_lock_nesting, ret);
--	return ret;
--}
--
- static void rcu_preempt_depth_set(int val)
- {
- 	WRITE_ONCE(current->rcu_read_lock_nesting, val);
- }
- 
--/*
-- * Preemptible RCU implementation for rcu_read_lock().
-- * Just increment ->rcu_read_lock_nesting, shared state will be updated
-- * if we block.
-- */
--void __rcu_read_lock(void)
-+void __rcu_read_lock_strict(void)
- {
--	rcu_preempt_read_enter();
--	if (IS_ENABLED(CONFIG_PROVE_LOCKING))
--		WARN_ON_ONCE(rcu_preempt_depth() > RCU_NEST_PMAX);
--	if (IS_ENABLED(CONFIG_RCU_STRICT_GRACE_PERIOD) && rcu_state.gp_kthread)
-+	if (rcu_state.gp_kthread)
- 		WRITE_ONCE(current->rcu_read_unlock_special.b.need_qs, true);
--	barrier();  /* critical section after entry code. */
--}
--EXPORT_SYMBOL_GPL(__rcu_read_lock);
--
--/*
-- * Preemptible RCU implementation for rcu_read_unlock().
-- * Decrement ->rcu_read_lock_nesting.  If the result is zero (outermost
-- * rcu_read_unlock()) and ->rcu_read_unlock_special is non-zero, then
-- * invoke rcu_read_unlock_special() to clean up after a context switch
-- * in an RCU read-side critical section and other special cases.
-- */
--void __rcu_read_unlock(void)
--{
--	struct task_struct *t = current;
--
--	barrier();  // critical section before exit code.
--	if (rcu_preempt_read_exit() == 0) {
--		barrier();  // critical-section exit before .s check.
--		if (unlikely(READ_ONCE(t->rcu_read_unlock_special.s)))
--			rcu_read_unlock_special(t);
--	}
--	if (IS_ENABLED(CONFIG_PROVE_LOCKING)) {
--		int rrln = rcu_preempt_depth();
--
--		WARN_ON_ONCE(rrln < 0 || rrln > RCU_NEST_PMAX);
--	}
- }
--EXPORT_SYMBOL_GPL(__rcu_read_unlock);
-+EXPORT_SYMBOL_GPL(__rcu_read_lock_strict);
- 
- /*
-  * Advance a ->blkd_tasks-list pointer to the next entry, instead
-@@ -746,7 +695,7 @@ static notrace bool rcu_unlock_needs_exp_handling(struct task_struct *t,
-  * notify RCU core processing or task having blocked during the RCU
-  * read-side critical section.
-  */
--static notrace void rcu_read_unlock_special(struct task_struct *t)
-+notrace void __no_caller_saved_registers rcu_read_unlock_special(struct task_struct *t)
- {
- 	unsigned long flags;
- 	bool irqs_were_disabled;
-@@ -795,6 +744,7 @@ static notrace void rcu_read_unlock_special(struct task_struct *t)
- 	}
- 	rcu_preempt_deferred_qs_irqrestore(t, flags);
- }
-+EXPORT_SYMBOL_GPL(rcu_read_unlock_special);
- 
- /*
-  * Check that the list of blocked tasks for the newly completed grace
+
+Sent using hkml (https://github.com/sjp38/hackermail)
