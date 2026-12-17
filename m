@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477941;
-	b=emE5BmQr0aSmZWRoMEHV2F3h0KsluK6x4RfHCkIdNC3eJZ/zCx84PAgwheQwom907lTo
-	 ZI0ojeBJAmhECW1ynmwGtOLMC2hJ9raOsyrqnB0WW9wYMi8cDkCzhWydoYtaqx/DUZWO9
-	 ZDP0hWJXPjdmKJSA3f5Tqti30sKf+vo9kXVXf7NBI8PCu5ZuhJPwgWHZJXnIgy1AJZ3er
-	 1lGAg4i3O/bpjIIZwNxWYTSB5ERKotGC2pJSzmnd5I1BPeJh+fz8+NBBJtEvgBEEyUJC0
-	 2oIn9hkAzaGMYjSmfTjpSFmUdJ1KImXxLnIuBfBiohYKIZRtEhTZpEqgBGzJdbv8FtA==
+	t=1797478120;
+	b=q4CXgMXLLVe0s514MJCg9R0sRW5UrYx2c0ur2W1h5fjmFztBxVdHKHweY5rtvQc5K++U
+	 xbEx1z3qX+fldxlS8LA8c34r4T8azty6FWkXFNFZS5gAgpHs4SuWkNlpJj1p/m7t9oH73
+	 nzu7OKbBr9OzvXW2rAdMh2HsKOiGAk9ezPv04boNLIr3IETWXpEL5rCQoj/dn2bMl4L4+
+	 YrKh7YLgbb6tN2OgCTV1CVoAb0gMGTHv6o3uaAo9TD1VYCcKHNQYfCeFvLb/t+KZTRzCF
+	 ebUmBsqewz6ZNJ3MfUECnGvHq77rwt+XZZoNIcuCrJGT1m3pbFB/5wkPaiil4gscivQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478120;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=txuv4i1H97XoOqvl6iD5nFIzQ1WZIygw/1RuH5ZpG9s=;
-	b=tUWpzBNzgCsl+J4ro7IYdyWtBwBTbVBeAUzlRz6/2jCf1vwlPMyLRtnQuDNqHvkjfB3e
-	 Aa9iqiUzjsogLm3Is997FP7GLI6KU/H1Z/hZoearO5Y3DSaOc7RTmf7JmSe57p6NMuoXI
-	 v7Lj+CaYU94VqLFOo9oJsB2f0+wjw84QuhOHcs3pAOisUk6A98x1wZwK1FBk6KvvqHhrA
-	 Tuvga7fYVcM5IobCKOj6DMzdL6Pwy8xjKadJL3qMQbTzSR5ECIhIgWO4+Ptmd1tcbfDH4
-	 gkl2bDm8RaKQbdUZpGCn39bYbUpiONhs6GUSYICo6ouvhXbVMucSazMbxGcckVIcdGQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
+	b=ubLdZ3x06SabjDoxvOrHjjzPvXo5yNakah6YJdoX3L05gI0/qP8BAYD4EV3vouwIuTlb
+	 QbEJBZOvDagC342aE6MUatDSKF1Vi3QlOuJhyvYxnLf8MRwHjiJxEyICETSFkfRVMvhJg
+	 5ZB21lsGMwg26Oc4zBJT/X/zr/d5n1KlGCBQ4T4XjOffrNhABYX3jyauePXG6wmsCeQ5d
+	 nWb9XnraxfIZU8REOtYEkowWBefMwFXvGq6OdlTJIm66MuVwFUDdtUjd8i08DoTMH4tEg
+	 XBysvMvOESknGzxKEWQW9Aci044fnZnr2rJajIHkoZk0VFIQx+Uxn+qEBkQtDO0vquw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PFSPkxzg;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ER0odqfJ;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5BB606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:25:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5BB606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F21A606A321
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F21A606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PFSPkxzg
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9243bd38af6so6176746d6.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:25:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ER0odqfJ
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so373762a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:28:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797477940; x=1798082740; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=txuv4i1H97XoOqvl6iD5nFIzQ1WZIygw/1RuH5ZpG9s=;
-        b=PFSPkxzgd57ElwX/XCpfoycETB2pimx8L6ZQLzDWcMNFoj5hYXdFgU/ni4f99zzAUY
-         zJWm7M9AqBP3H2jSF9hK6L+0cMFLH2UzhnC85GAy6NZXqqJhmEb/Gg+twtULFCdMZ47B
-         Ql8n3nfTwVUaUPMo+5A8BEEJGh5ikBU4NvfHAmYH/BXkr9FmnKQnVUeiAx5DdHXBsFjc
-         kd1EvK+DkvCOiew4gPMWuImfNWVmJuzrfuv9MQWaT0gnnmNqVjGFejILvJYd9Mi3mvVy
-         11x4b1nI+xVPhfnkZBkRhmfQprlUHGWYPSk71oEwd7glhpU5KL6wGVU0JyMg26wA5ADd
-         KmBQ==
+        d=google.com; s=20260707; t=1797478119; x=1798082919; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
+        b=ER0odqfJKmu7w/esNFNPRJV5YDJZz3zht85otknPsSZVKRfeIbz3x1w4LEK6nmr7tZ
+         39bGobI5qsj9bjwbe01xsnaCwZVqmieVlfzqOkToPwHIpye7SQ+b3XcjeA0VUNmMhltg
+         gYVaQOjzpXpjUGnjUPSY1EEyyZtklZKWchmXAWbS9jl/pBlFe+wnFEoilOGWG2Zss4XE
+         O3OOVqz2JAgIFayvzGjh8WU71l1Bec6lSo/tIlshsNfSXqv26mwigdnX6iGB3Wkh7zDY
+         NH7ZBjTiaGM++s4Umk9Z9NLGbvfrXlvE+C4kAt9+lQWkK131Bd01kFt4l95j10lAhvOy
+         ErgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797477940; x=1798082740;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=txuv4i1H97XoOqvl6iD5nFIzQ1WZIygw/1RuH5ZpG9s=;
-        b=D8seqLBCrwxpzTAjKlo4FkNPNTV62wxgXd3lXcJLQCrhUnqbj+ixfT/nbwmQhW5UgD
-         3TLqZ3O0WKtiQAHhJRDD4EFlrVv6Vks9rQXA+jEdbOdiEpbxL4j2EOqs7HFkIVXyvNFa
-         AIoDhdIQErYYFrHb1e5G7/ERy4pXtpIL4+C/XvxzXOz1ClldbJGsHIdGJgfHfsNWgQpL
-         7J8vW8rDgjEI0pE24lC6g/UEpWb4H+I4RJ+7LB0B02otahQC+Xtn7Yxj+wC3mouU9ZvL
-         U+mKL1QoYNxZHIKTFARV5L+5S/joNwT5uDQPvFYMGYIyp9JMbpk3li9F65aik+4VlL1p
-         ANEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFvBmYCj0xnFJOtVwm9ZJlr/WNmeGhAses8kpwZYUXH+KR03xOQNNgnrE3/ZFrw1bgz/g8WPlnFmF/wX8A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzPq9wmxFV/gy8BwQFKCHbXZWyx/RyolYLmpu23fJ6/VPkrxoh
-	8Maf604Pezb/mFc75XolR0SDUjx/+6Xc2c0G2ks8KTpJk13kUqThmUr1z3lTfVdtbxy9ujMXPnB
-	fgpA5F0Xl8w==
-X-Received: from qvbek2.prod.google.com ([2002:ad4:5982:0:b0:924:2bd9:733e])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:a8cf:10b0:560:20a9:723f
- with SMTP id d75a77b69052e-56050b51219mr4005071cf.73.1797477939680; Wed, 16
- Dec 2026 19:25:39 -0800 (PST)
-Date: Wed, 16 Dec 2026 22:25:39 -0500
-In-Reply-To: <20261214152855.68066-1-dev-josejavier.rodriguez@duagon.com>
+        d=1e100.net; s=20260707; t=1797478119; x=1798082919;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
+        b=KYpPs2XokvbOJzkhj42bSmre5xbjZxU834FcPnKZmPJrZWu/6gY4nDHZUfFml5sxhf
+         //a/mPV91I7qTECnsMLqWxiB/x/7e0FBTcmciCBBaPEZiYvasUmohf6CMG4Mh+j9q9r+
+         ecVtcDviQQnWmy8gmpU4qHjiGq15Pn1tQWlnsPVuWUJDVeC8IaM0SaTUTNgjY6d5/H+7
+         L/EyJFbsh8BrsjvCSdBFaEz8HUeq7fqiMfa8ojumCjzAX6fqajO9vbbN2NPAF6TXKIcO
+         1EA5yEIYRBlSC5QHNBG6qHZLqGv84s9i7TNuknPGjITs8t/w7MtFrItbhU8qRTOun/0Y
+         r83A==
+X-Forwarded-Encrypted: i=1; AL+hErGUiqHfDGTvEckcHAoA6g9xWPQ+8kcqU9RTCJwhHD+5KuJNfJe3BOo22mIsl/+zjU/LzwzbukueLWMgZLw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZFpwqTQCZu5/2kA+VQxDatAhOHXNw74H+dnamUux/JHTPPehY
+	iiV/r2H/+MQxHA9t/Pyw0FibjbUCQ3UhnwT18vXC2Z92N3E0+80hf0ByjtLjk0ucdyqvuN1NZNU
+	AV2BrZqyktqJZRiavjO4h86Y46A==
+X-Received: from pjbev9.prod.google.com ([2002:a17:90a:eac9:b0:3b0:97c3:9009])
+ (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:39ab:b0:3ab:3384:1a44 with SMTP id 98e67ed59e1d1-3b9701cc36dmr357238a91.12.1797478118499;
+ Wed, 16 Dec 2026 19:28:38 -0800 (PST)
+Date: Thu, 17 Dec 2026 03:28:28 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,106 +76,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261214152855.68066-1-dev-josejavier.rodriguez@duagon.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217032539.783190-1-willemb@google.com>
-Subject: Re: [net-next v3 0/7] net: z87: add MEN 16Z087 ethernet driver
-From: Willem de Bruijn <willemb@google.com>
-To: Jose Javier Rodriguez Barbarin <dev-josejavier.rodriguez@duagon.com>
-Cc: netdev@vger.kernel.org, dev-Felipe.Jensen@duagon.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, mohsin.bashr@gmail.com, 
-	linux-kernel@vger.kernel.org
+Message-ID: <20261217032833.1541166-1-dylanbhatch@google.com>
+Subject: [PATCH v3 0/5] sched, livepatch: Fix transition stall for CPU-bound tasks
+From: Dylan Hatch <dylanbhatch@google.com>
+To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Shuah Khan <shuah@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Thomas Gleixner <tglx@kernel.org>, 
+	Clark Williams <clrkwllms@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Jiri Kosina <jikos@kernel.org>, Ian Rogers <irogers@google.com>, live-patching@vger.kernel.org, 
+	linux-pm@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Dylan Hatch <dylanbhatch@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 14 Dec 2026 16:28:48 +0100, Jose Javier Rodriguez Barbarin wrote:
-> This series adds a driver for the MEN 16Z087 ethernet IP core, found in
-> FPGAs exposed to the host through the MEN Chameleon Bus (MCB).
->
-> The MAC is based on the OpenCores ethernet design and connects to an
-> external PHY over MII. It supports 10/100 Mbps in full duplex, and in
-> half duplex when the IP core is configured for it. PHY and link
-> management is handled by phylink. The MAC address is read from the
-> board EEPROM through a bit-banged I2C adapter.
->
-> The driver is split into several patches to ease review. The files are
-> not built until the last patch, which adds the Kconfig and Makefile
-> entries.
->
-> Tested on duagon F614N and F218 boards over MII, using the DP83822 and
-> the Generic PHY drivers respectively.
->
-> Thanks to Andrew Lunn for the helpful and constructive review of v1.
->
-> LED support has been dropped since v1. I plan to describe the LEDs
-> using software nodes, which needs some changes in phylib that I am
-> working on separately.
->
-> Changes in v3:
-> - Drop RFC tag
-> - Split the driver into smaller patches
-> - Fix several error messages (swapped arguments, missing newlines)
-> - Fix GPL-2.0-only on all files
-> - Link to v2: https://lore.kernel.org/netdev/20261210135423.51961-1-dev-josejavier.rodriguez@duagon.com/
->
-> Changes in v2:
-> - Reduce driver verbosity to a single line on probe
-> - Remove the supported board dependency
-> - Move PHY management from phylib to phylink
-> - Remove PHY register dumps to dmesg
-> - Remove PHY specific accesses from the driver
-> - Remove unneeded memory barriers
-> - Remove unneeded defensive code
-> - Drop LED support
-> - Link to v1: https://lore.kernel.org/netdev/20261201154009.83819-1-dev-josejavier.rodriguez@duagon.com/
->
-> Regards,
->
-> Jose Javier Rodriguez Barbarin (7):
->   net: z87: add the driver header
->   net: z87: add register and buffer descriptor definitions
->   net: z87: add hardware access helpers
->   net: z87: read the MAC address from EEPROM over I2C
->   net: z87: add PHY support using phylink
->   net: z87: add ethtool support
->   net: z87: introduce the MEN Z87 ethernet driver
->
->  MAINTAINERS                                   |    9 +
->  drivers/net/ethernet/Kconfig                  |    1 +
->  drivers/net/ethernet/Makefile                 |    1 +
->  drivers/net/ethernet/men/Kconfig              |   34 +
->  drivers/net/ethernet/men/Makefile             |    6 +
->  drivers/net/ethernet/men/z87/Makefile         |    8 +
->  .../net/ethernet/men/z87/men_z87_ethtool.c    |   63 +
->  drivers/net/ethernet/men/z87/men_z87_hw.h     |  217 +++
->  drivers/net/ethernet/men/z87/men_z87_i2c.c    |  233 ++++
->  drivers/net/ethernet/men/z87/men_z87_i2c.h    |   17 +
->  drivers/net/ethernet/men/z87/men_z87_main.c   | 1231 +++++++++++++++++
->  drivers/net/ethernet/men/z87/men_z87_main.h   |  108 ++
->  drivers/net/ethernet/men/z87/men_z87_phy.c    |  229 +++
->  drivers/net/ethernet/men/z87/men_z87_phy.h    |   17 +
->  drivers/net/ethernet/men/z87/men_z87_regs.h   |   94 ++
->  15 files changed, 2268 insertions(+)
->  create mode 100644 drivers/net/ethernet/men/Kconfig
->  create mode 100644 drivers/net/ethernet/men/Makefile
->  create mode 100644 drivers/net/ethernet/men/z87/Makefile
->  create mode 100644 drivers/net/ethernet/men/z87/men_z87_ethtool.c
->  create mode 100644 drivers/net/ethernet/men/z87/men_z87_hw.h
->  create mode 100644 drivers/net/ethernet/men/z87/men_z87_i2c.c
->  create mode 100644 drivers/net/ethernet/men/z87/men_z87_i2c.h
->  create mode 100644 drivers/net/ethernet/men/z87/men_z87_main.c
->  create mode 100644 drivers/net/ethernet/men/z87/men_z87_main.h
->  create mode 100644 drivers/net/ethernet/men/z87/men_z87_phy.c
->  create mode 100644 drivers/net/ethernet/men/z87/men_z87_phy.h
->  create mode 100644 drivers/net/ethernet/men/z87/men_z87_regs.h
+Commit 676e8cf70cb0 ("sched,livepatch: Untangle cond_resched() and
+live-patching") moved klp_sched_try_switch() from cond_resched() into
+__schedule() and gated it on READ_ONCE(curr->__state) & TASK_FREEZABLE.
+This causes livepatch transitions to stall when CPU-bound kthreads,
+PF_USER_WORKER threads (such as vhost-<pid> or io_uring SQPOLL), or user
+tasks in long kernel loops spin with cond_resched():
 
-This series fails the NIPA source_inline check by adding the inline
-keyword in .c source files. Netdev prefers leaving inlining decisions in
-.c files to the compiler unless there is a specific, justified reason.
-Please remove unnecessary inline keywords from .c files and resend as
-v4.
+1. Even when __schedule() is entered via preemption or an unfreezable
+   sleep (such as PF_NOFREEZE kthreads or PF_USER_WORKER threads
+   sleeping in TASK_INTERRUPTIBLE), curr->__state does not have
+   TASK_FREEZABLE set, so klp_sched_try_switch() skips the task.
+2. A sole runnable task spinning in the kernel never gets
+   TIF_NEED_RESCHED set during sched_tick(). In klp_send_signals(),
+   wake_up_state(task, TASK_INTERRUPTIBLE) is a no-op for a
+   TASK_RUNNING task, and set_notify_signal() sets TIF_NOTIFY_SIGNAL
+   without TIF_NEED_RESCHED, so the resulting reschedule IPI returns to
+   kernel mode without entering __schedule().
 
-  patch 7/7: https://netdev-ctrl.bots.linux.dev/logs/build/1243122/15089561/source_inline/summary
+During v2 review, it was asked whether aligning livepatch transitions
+strictly with freezer points (keeping TASK_FREEZABLE in
+klp_sched_try_switch() and adding hooks in try_to_freeze() /
+kthread_freezable_should_stop()) would be sufficient. Freezer and
+livepatch requirements diverge in several cases:
+- PF_NOFREEZE kthreads (the default for kthreads, including kworkers)
+  are skipped by the freezer but still must be livepatched.
+- PF_USER_WORKER threads (e.g. io_uring SQPOLL) wake on
+  TIF_NOTIFY_SIGNAL and return from get_signal() before reaching
+  try_to_freeze(), while still freezing cleanly on suspend.
+- Kthreads and user tasks spinning in cond_resched() loops while holding
+  locks cannot call try_to_freeze(), whereas livepatch only requires
+  that none of the patched functions are on the task's stack.
 
+At the same time, hooking try_to_freeze() and
+kthread_freezable_should_stop() is a useful complement because those
+sites switch tasks synchronously in normal process context without an
+in-kernel interrupt pt_regs frame on the stack.
+
+Patch 1 fixes a race in klp_check_stack_func() (pre-existing for tasks
+preempted off-CPU and widened when klp_sched_try_switch() runs on
+in-kernel preemption) where a task preempted inside klp_ftrace_handler()
+or ftrace_caller still has func->old_func on its stack after ftrace_regs
+has been redirected to func->new_func or prev->new_func.
+
+Patch 2 fixes a race between lockless __klp_sched_try_switch() readers
+and module load/unload (klp_module_coming() / klp_module_going()) by
+initializing ops->func_stack before linking ops onto klp_ops in
+klp_patch_func(), lazily pausing/synchronizing klp_sched_try_switch()
+under klp_mutex when loading or unloading a module targeted by an active
+patch, and ordering prior updates with smp_wmb() in klp_resched_enable()
+for !CONFIG_JUMP_LABEL builds.
+
+Patch 3 fixes the transition stalls by replacing the TASK_FREEZABLE
+check in klp_sched_try_switch() with TIF_PATCH_PENDING and restricting
+it to SM_NONE / SM_PREEMPT (skipping SM_IDLE and SM_RTLOCK_WAIT),
+kicking still-running unmigrated tasks via resched_cpu() in
+klp_send_signals(), skipping exiting tasks (current->exit_state != 0)
+in __klp_sched_try_switch() alongside a klp_synchronize_transition()
+barrier after klp_resched_disable() when unpatching/replacing, and
+adding explicit preemption guards in klp_copy_process() and
+klp_try_switch_task(current) for CONFIG_PREEMPT_RT.
+
+Patch 4 adds klp_try_to_freeze() to try_to_freeze() and
+kthread_freezable_should_stop() so freezable kthreads and kthread
+workers also get clean, exception-free transition points even when no
+freeze is active.
+
+Patch 5 adds a livepatch kselftest (test-cond-resched.sh) covering both
+the klp_try_to_freeze() path (try_to_freeze() and
+kthread_freezable_should_stop() freezable kthreads) and the
+klp_send_signals() reschedule path (CPU-bound kthreads and user tasks
+spinning in kernel cond_resched() loops).
+
+Note on reliable stacktraces across exception boundaries:
+The try_to_freeze and kthread_freezable subtests switch in normal
+process context without an in-kernel interrupt frame and pass on all
+architectures with reliable stacktraces. For the cond_resched()
+subtests, because _cond_resched() is a no-op under CONFIG_PREEMPTION=y,
+a sole runnable spinning task enters __schedule(SM_PREEMPT) from
+preempt_schedule_irq() with an in-kernel interrupt pt_regs frame on the
+stack. Switching the task in klp_sched_try_switch() therefore requires
+arch_stack_walk_reliable() to support unwinding across in-kernel
+exception frames. This works on x86_64 with CONFIG_UNWINDER_ORC=y, where
+all subtests of test-cond-resched.sh pass with this series.
+
+On architectures or configurations where arch_stack_walk_reliable()
+currently rejects in-kernel exception frames (arm64, powerpc, s390, or
+x86 with CONFIG_FRAME_POINTER=y), the kthread and usertask subtests
+expose this limitation and will fail until exception-boundary unwinding
+is supported. On arm64, they pass when combined with the proposed kernel
+SFrame unwinder series [1]; an in-kernel Minimal DWARF CFI (.eh_frame)
+unwinder has also been proposed [2].
+
+This series is also available on github [3].
+
+Ref:
+[1]: https://lore.kernel.org/all/20261117020648.323464-1-dylanbhatch@google.com/
+[2]: https://lore.kernel.org/all/20261125061523.1540234-1-irogers@google.com/
+[3]: https://github.com/dylanbhatch/linux/tree/stall-v3
+
+---
+Changes since v2:
+https://lore.kernel.org/all/20261125041900.3243569-1-dylanbhatch@google.com/
+
+ - (Sashiko) Add prep patch 1 checking func->old_func in
+   klp_check_stack_func() so a task preempted inside klp_ftrace_handler()
+   or ftrace_caller before the stack return address is updated cannot be
+   transitioned while ftrace_regs still points at func->new_func or
+   prev->new_func.
+ - (Sashiko) Add prep patch 2 initializing ops->func_stack before
+   linking onto klp_ops, pausing/synchronizing klp_sched_try_switch()
+   during klp_module_coming() / klp_module_going(), and adding smp_wmb()
+   in klp_resched_enable() so lockless readers cannot race with module
+   load/unload mutations on klp_ops or obj->patched.
+ - (Sashiko) Restrict klp_sched_try_switch() in __schedule() to SM_NONE
+   and SM_PREEMPT (skipping SM_IDLE and SM_RTLOCK_WAIT), skip exiting
+   tasks (current->exit_state != 0) in __klp_sched_try_switch(), and
+   synchronize after klp_resched_disable() before unpatching/replacing
+   in klp_complete_transition().
+ - (Sashiko) Keep resched_cpu() private (declared in
+   kernel/livepatch/transition.h like kernel/rcu/rcu.h) and avoid
+   duplicate kick_process() + resched_cpu() IPIs in klp_send_signals().
+ - Keep PF_USER_WORKER tasks on the TIF_NOTIFY_SIGNAL path in
+   klp_send_signals() so sleeping io-wq workers still break out of
+   interruptible waits inside livepatched functions, while running
+   workers fall through to resched_cpu().
+ - Guard klp_copy_process() and klp_try_switch_task(current) against
+   preemption under CONFIG_PREEMPT_RT where tasklist_lock is preemptible.
+ - (Peter) Add patch 4 introducing klp_try_to_freeze() in
+   try_to_freeze() and kthread_freezable_should_stop() (with inline
+   TIF_PATCH_PENDING gating, static-key re-check under preempt disable,
+   and exported symbols for modular callers) as a complement to patch 3.
+ - Extend test-cond-resched.sh / test_klp_cond_resched with
+   try_to_freeze and kthread_freezable subtests covering patch 4, and
+   harden the test harness (watchdog handling, PREEMPT_RT/threadirqs/
+   rcutree.use_softirq skips, housekeeping/non-contiguous CPU selection,
+   cpus_read_lock(), signal/refcnt/RV-reactor/O_APPEND cleanup, and
+   klp_patch_pending() + patch_state/deadline loop exit).
+
+Changes since v1:
+https://lore.kernel.org/all/20261117045254.1048298-1-dylanbhatch@google.com/
+
+ - (Josh) Drop the sched_tick() hook and instead force still-running
+   tasks through __schedule() from klp_send_signals(), avoiding per-tick
+   preemption and reliable stack-walk overhead on unpatched tasks.
+ - Use resched_cpu() rather than set_tsk_need_resched() + kick_process()
+   when kicking remote tasks in klp_send_signals(), and apply it to all
+   still-running tasks (including user tasks spinning in kernel mode).
+ - Update test-cond-resched.sh to deterministically exercise the
+   klp_send_signals() reschedule path for both kthreads and user tasks
+   spinning in kernel mode.
+ - (Sashiko) Bounds-check target_cpu against nr_cpu_ids before calling
+   cpu_online() in test_klp_cond_resched.
+
+Dylan Hatch (5):
+  livepatch: Check old_func in klp_check_stack_func()
+  livepatch: Synchronize klp_sched_try_switch() with module load/unload
+  sched, livepatch: Fix transition stall for CPU-bound tasks
+  freezer, livepatch: Try livepatch switch in freezer entry points
+  selftests/livepatch: Add cond_resched() and freezer transition tests
+
+ include/linux/freezer.h                       |   8 +-
+ include/linux/livepatch_sched.h               |  19 +-
+ kernel/kthread.c                              |   3 +
+ kernel/livepatch/core.c                       |  15 +
+ kernel/livepatch/patch.c                      |   3 +-
+ kernel/livepatch/transition.c                 | 167 ++++++--
+ kernel/livepatch/transition.h                 |   9 +
+ kernel/sched/core.c                           |   3 +-
+ tools/testing/selftests/livepatch/Makefile    |   3 +-
+ .../selftests/livepatch/test-cond-resched.sh  | 387 ++++++++++++++++++
+ .../selftests/livepatch/test_modules/Makefile |   1 +
+ .../test_modules/test_klp_cond_resched.c      | 235 +++++++++++
+ 12 files changed, 816 insertions(+), 37 deletions(-)
+ create mode 100755 tools/testing/selftests/livepatch/test-cond-resched.sh
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-pw-bot: cr
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
