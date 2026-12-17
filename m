@@ -1,119 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797533317;
-	b=SLOYjzFQxg6ZUiKQE2t7Zn6f5tLC2ebmHbls2/5bD3rVLVBIdrxgLVFhiXG11VBSj7Kj
-	 SKU/3coLweQjQu3rCW+5GkoxMWWeFL6+MyqOSoOXTqH1768l5KJY8sRgn+yeM2nt5NZnU
-	 5KUw/ydk5PsuZIcP99YY1d2VZJVqCIHqAy3bL2QuuAyFsZh2rMdvKch1+PRSt62Adyj3g
-	 OFd7ej9PtI9X7blc5x2gVHaUpnrrVNfBRI3IeRwf8aqS/Y3G4pQL++YPmumq05BNmpWHP
-	 wFCGuiaCGnGZN1IGOYXkR8uEkfkOTXyOU3xgZlz77WPNzbs35wbYNo8ZqseLdmvwiMA==
+	b=HX8o/QDd2w7c+0jQzawQGDwcxfoY4xM8AuKKI/I+H9utTYa+65XMpPJXYOrGx38aveoL
+	 +xYqg4hDJSRy/u7BdS84pLGfCsqtnkaZVL2VQEiFIzBb2pS5cB79wkCWviGSFCPP3U6Rw
+	 M/H+Hd8plYpah2UPzyjeR32kprVwkQsM9rdLHfgHp9ACA1lrlwgz2Z7ttis8Ij1D04Tqd
+	 Xiep/o8kOh33jfZ5DtnY3pgTNC4DQsebjXVWhkyZ5w2dsSysO5hnzttbOZzMLvwApIhko
+	 i3oFM8RH1fZ8YSolvTrWI+jjUxEkiXH/LFXEV96lfoiIrmSPuB3Aj2ThbH4Uo4z/Kag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797533317;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=K0d1R1NqcUP/Y/68CfKf6yMnAjm7zWavqrQiGnRO4tY=;
-	b=ReFtS+86+1PQT/GcZWNIW2+dcObsWo6D5I34Qcxa7LM5bL/wFVtkBiSrL2YfsuP/QToR
-	 LJtZvVeFSE3W+hQ78NAiGHA5y2Y+mvRVHNIRlXuFkg+G/0X68XLajGa8rejC4lbnbddw4
-	 HaIdGDCq8wnf+KmRFGybyQJ1tLB+zV03oSUUJwSAMNF6N0ePOAE7mKGYlbxhhUSxDir6t
-	 wGeaoZDAtCKts92bNoNMcLWTHv9IAzeZe2pyQRGJPdHg5SryYrWt9GBpYzOcUFWlyZ76d
-	 RSAxPehtomrRwgFvfZLpv8CaYPa97Jf72AqGQWpgnMvVxwtOSZR/pEgK3D22S/hHiqg==
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=z/bbPr7Wtmi1QchgfMXop49aeU7W6+hR5Tdzd2CYduA=;
+	b=xolBsFQpBi5OkDdxMLhVc4cgi18btAS3VzQmP2lDngqhuS4QuM/QIKN5+TbLbRiBpcHU
+	 OoJGF/ZqNOChHtcaNtgWIB31GwiuE+SUycZ3mjiXskiNv++cUUOulqrN8fdjyxIm00zwH
+	 UMh6qQy6K5OwEoaVdWN9xCF6msUA9wrtXoWtx6BNeXz6oxMammQPrsvtn+MIycjVJT2bG
+	 oy76rT1n10JEa6DyNPWZqZPb5MIPp8pohA1H2FUohYRYnvEvTENgkdoPPIMbsSz84bfuA
+	 rs+cjLgcjUwbsgIsyoB6kiTvVkBxNJHPthX/j/SYzUAB5JbyvXCt7//zH83yjZ74yQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="aKZC2Az/";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QLW2EeJN;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvoUYaaD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A30606A688
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89A30606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D0D60A2609;
+	Thu, 17 Dec 2026 18:48:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aKZC2Az/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QLW2EeJN
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8WNS4068241
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=K0d1R1NqcUP
-	/Y/68CfKf6yMnAjm7zWavqrQiGnRO4tY=; b=aKZC2Az/4PgjZdaxwSe0VcUTlB8
-	cNbsMsuoxqXSSQlkBRMJpNKibiHf/hu+TyH/LXb4HpRX0SbO1OE6XFR/aYxlOAuL
-	Ce10DHJPjojqi0ifp2oJd30H4rAFFfjx1o2Ri+Gb1bxyZjsMsblWa/kmjvH9yZ4/
-	4K0AmOEn3+u2qRZ/GCc+BocZo22yvayOBIkmGLgnUQ2op486qZvV6VCqYhPfhIGU
-	QnWCzuurbOsJl+YEI0YrQuekxKV2CZrUR3eeYJSqaqj+04/xNfqy95HyzMfrKe5P
-	qB0pDuY60S0gHZvFFfc+hNiD/5cI5U/2GfdUUtKsEq/x5z4UOPdq9tnKvlA==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmb0yjtxy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:35 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f55dc6138cso4072095ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:48:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797533315; x=1798138115; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K0d1R1NqcUP/Y/68CfKf6yMnAjm7zWavqrQiGnRO4tY=;
-        b=QLW2EeJNK5iCslvkLbBhDlCIA5kmLM+IbJYOYb1rU8TmJ3FlMF/u/c/4Y+w+IqscU2
-         HVn+1977rB2thDMFam0Vhi4oUfvsyyFlZzSp9gCS/houcAjG3aBrWXXhQknAPoFPPFsx
-         pJZAzATepjz2xh4ZCRbkNdgck2SWZph2iD9cpaDws+wnS1F3fc1mkv/zbqTer6UdAHLs
-         p3nB43AK/UmlZf4wzpLP3VSZcltMKRDWmL4894RRzZzERxeYxu0EoM6Z74+LV/qUY40M
-         Vkxkx0T3LvIgFz/DAf2fBMq7s0NgPeHWKL43SA05uO6LDcahNq8+n3lwvXfz8aLq97mB
-         ueuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533315; x=1798138115;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K0d1R1NqcUP/Y/68CfKf6yMnAjm7zWavqrQiGnRO4tY=;
-        b=C7S4NXVSNdjVItZ+kYL+RT2Y2s05Cit2nqELAk+R9aAo1sxJ7V+zqfA2MkNJ+kUC9p
-         xUWxx4L041R7MI+3RSc0vBRTRBOri3gGJ4SGkGz89r8N0h52H7qm4VEeSVYO/W9Ip0K/
-         fEKqRVSk9KuvfJqqW4h+kLJOjHNoeIlc8mJWju88RrAzLagcOCcxR16qKV7KhrY2vTJ+
-         3dyzNpWfjpm4dPgdPl0AWjgilfb3mQZxdxUr027zU19IkokfnAXiJo2iiRN7WvHB8WT5
-         I9dgPpOoZ9wOsmMEcQyLAnAieI8og7GsKQtBWcnOQ1a0ExmQ2CO2SwwkXLMqb+vOSRhu
-         npEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEuzRmYsiCvjHqsU4vtX/vbC3Xy7J8seWEKTPwbQJ7NzzyRRtg2SSsOXr1erwl42vNGUYMRd6Wjga6kmDE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBe+mOGTYH4JwLPbDF9w+uLHN1M1uy8XAvJ/jM6X02FSj4J4HO
-	KclKxFxtm8f+2+B3371vWks/9G7+kuIQHGjmbgCRN292NUiRpP46Tz+JxxxUORRkVd0arFDm3VP
-	dct4FycyYmJpqCiSDHx45IczLvSQDdC2Kln7f9MbZtQfkMI6L4D9gb2/q/7kqin6U6Ag=
-X-Gm-Gg: AZFdTZe3vjICEvw3GJ0kIMB7/3xfdqk/wZT92oo4tsW7YQoXn6blxeLxI6PUvTq1RmM
-	pC4BnsF/YeHnNoQMEqpMJVl08fi8IWXtE17AOACpz45rAgB7b/K9hs9QTI11fFnSMmfvQ7A0yMZ
-	UWMhM1JRT0cwjIZghcundprcJZ3wCs1OkUqxDPHxKz6B0hMAZkQ3BsyQboH9HVoIBn3kCh52r9j
-	jXaZNBogW10invOPNs9F1tb+ba+0cEIyZqj9z49rJRyFOVq8axzbN0hvOSkIK4WW46a/5djKvmA
-	JY3uUEW5E5+LVHWCIZewLXNllafR5LI34+vapbnFsHzN4+Z99sgVr/OGb2Zeg2K5SNTDJHYi/He
-	mIgtke6fWmDvxZCGKGXP1I9I/6xrJtgJlJ5EsP9uQW1avN5y80IST35d8HZJjrTorwEjkKMR9oI
-	XddtTnVPRclp3B
-X-Received: by 2002:a17:903:458c:b0:2f5:342:c615 with SMTP id d9443c01a7336-2f53b4d0c8bmr33770405ad.40.1797533315218;
-        Thu, 17 Dec 2026 10:48:35 -0800 (PST)
-X-Received: by 2002:a17:903:458c:b0:2f5:342:c615 with SMTP id d9443c01a7336-2f53b4d0c8bmr33770245ad.40.1797533314704;
-        Thu, 17 Dec 2026 10:48:34 -0800 (PST)
-Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.48.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:48:33 -0800 (PST)
-From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
-To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
-        abelvesa@kernel.org, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: [PATCH 15/36] media: qcom: av1e: Use the firmware frame size limits
-Date: Fri, 18 Dec 2026 00:16:03 +0530
-Message-ID: <20261217184700.2460913-16-dipayaan.roy@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
-References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvoUYaaD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2506C1F000E4;
+	Thu, 17 Dec 2026 18:48:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797533317;
+	bh=z/bbPr7Wtmi1QchgfMXop49aeU7W6+hR5Tdzd2CYduA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=OvoUYaaD1jwvM77qvOMiNDTUQhe+eUyME6fGN1K3PEuaGGTG0HmntuwfS0KyBm73d
+	 8wJhHs0JdwxK2xdcOZFtSt0Mu3CPNEwA9pdYHwiWDmmQ77BdP/IeAWe4ktQxgB0Gvu
+	 OdUyf8v4GXqaqKi0UH903gQJ56jcH27N49DEoczeO7aUCxHgpc1+15KldPu5daLXE8
+	 DvhL4qiL8bOx32qb7C4LH6iJHbnTgLWUd051tBruTg1brIGKlUlWKxGI7N9ebBT4VW
+	 x31Y7Yr+H557STApys+C8hWyZRtDvWbaNrbj0FLHSuxDXGL8WWf4KF2V5+cHaCmNX7
+	 g1EuGX5acIViw==
+From: Jeff Layton <jlayton@kernel.org>
+Date: Thu, 17 Dec 2026 13:48:19 -0500
+Subject: [PATCH v3 3/8] nfsd: order the dl_written test after clearing
+ FMODE_NOCMTIME
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,185 +53,398 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=GdqCDgXL c=1 sm=1 tr=0 ts=6b242e83 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
- a=v-018rHKV16pNiGIluAA:9 a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX0e+FjbhZ31fJ
- MtfoGksshjC8BaJ/hB5h2aPn36HASupwoJRO5k5hSaU/lOOZvANnpUaAs5uj2FFIV33kPz4wpBu
- w4uWZcsgEN4R212h5W63rTqD1T312jU=
-X-Proofpoint-ORIG-GUID: 4CYugvQ8GnO1gn8I6bFOCb_JTxBRb-xz
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX/4w2w635SsRd
- K7cAUrjVDWRRqcZ8aXpM/V8LElXVh8tXA+a0X08A8e5fz4kVxH8AmEsB0uwYYzhBJ2tLsEzEuPn
- 2eYqZchPiTDWLd+V9B92a8HohYA11QDZz+3Wp6X5B6XdzmXWA0w7Rj5EY4Ev0CsFd9kBr7nKVrP
- R8rHO8mfEk4T2JAJJEPmVUq+DVsBhPrebyF10tSb0XTOy/M1WOyrKCDkwPO8VxECFPqlfbOIrha
- HdJj4wdfQ81NJWiROkMPAqKjx1N9AnM6yysPSrHi+yLkTUl+8jl+u8tPgMXprVsP48gVB2d3fiv
- Keqwvg5EME4WjWR8HxSV6mo1wlz0rnXbavAORiHKQuVZAU4bCN8cNWPfRxUdTSNLJ7BOpiuIVm8
- 8ZWvZER/htp1SHGhc/C6y/XNEK9DGS5oQGRjz+w15JS7UctOtk93hKOQZsd+k9kNZEP7wbvFl5E
- E2Z/wj8srLEIxE7kZ7w==
-X-Proofpoint-GUID: 4CYugvQ8GnO1gn8I6bFOCb_JTxBRb-xz
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 adultscore=0
- bulkscore=0 clxscore=1015 lowpriorityscore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-delegts-wt-v3-3-8381903a3380@kernel.org>
+References: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
+In-Reply-To: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
+To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
+ Tom Talpey <tom@talpey.com>, Shuah Khan <shuah@kernel.org>
+Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15177; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=WAQ6h19QgHwxZsDnNKnOdkfA7kcDg0zi8MJouZgVZJ0=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJC5+v6VrGo/Ulk0VK6ps21yKI6MUl2QQIulYj
+ PAhy/UuPISJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayQufgAKCRAADmhBGVaC
+ FZWMD/9M4a0H1pM+8BQM5lXj/fweJv56b/vDILRRpixGVshP1EuNBUxQy/2MTT9LgY1k7CwZFxK
+ RClupMgqC6LjlO3RSC7SkFzJvhWBej+GI3J0VuS1C8+6YE8KaBq791SkijzMCSfR7ZbAc3lNvnD
+ 9qtrIv64emj9EXnj9OInwls/X5Q+pfy2VEOLywLd3ePVIhncLi3Ls/RHKg4DSouL8//bvLsL9ly
+ pc52AtAXbG59aMdYTAzlDQhQvMV5aUeqbfQ0Oqu8Ihpvq9ufRbXdPXnSpI08YKkkV39EnYzOW+3
+ JwqmNvCybrzf476k1C05GJ+A5wP1LfRl2kAnvZPbCVJKRql7BgBSkKebIMNHSp+5Jy3Zs34ZFr2
+ KwXr40No4kSyXgW09NKmvj1IeUCEI868yNiaGOt4aRnx+p1UtiQw0gqLceszurom+LjVmVHAYm7
+ wt64oURjI78NZGDySX/NYUtLkULC+lRN1L8rTiqoi26lZrgbh8vtkPiiSylsf8/fM1gRP3inb60
+ 795Dm/sGo9qxnlOBb4yk/JM+5mFgGd+m3/whhs4s3U0DoZSYGkILfxKbOlK2750nSO4MR/EEezF
+ +nQ2Pyscf2m1BsJAkbOm/BC1bzGEHJXgQSYGxsRffZyvzL9pl1D19yPCGwbgeSmXWYdPFrsjTHE
+ GRcShszabRM4a+A==
+X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
+ fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-The codec caps report the smallest and largest frame the firmware
-encodes. Take them from HFI_PROP_CODEC_CAPS and use them to clamp the
-OUTPUT format and in VIDIOC_ENUM_FRAMESIZES. The firmware range narrows
-the driver range of 128 to 8192, rounded to even, and the driver range
-is kept when the firmware reports none or an empty one. The default
-format set at open is clamped as well.
+nfsd4_finalize_deleg_timestamps() clears FMODE_NOCMTIME and then tests
+dl_written to decide whether to stamp the times. A WRITE under the
+delegation marks it written and then lets the VFS test FMODE_NOCMTIME.
+Three things let both sides skip the times, leaving them stale after a
+write:
 
-The caps the driver has no use for are only logged.
+Each side stores and then loads the other side's variable, and the
+f_lock and fi_lock critical sections around the stores only order them
+as releases. A store followed by a load can be reordered, so the WRITE
+can find FMODE_NOCMTIME still set while finalize finds dl_written still
+false.
 
-Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+nfsd4_write() finds the delegation to mark on fi_delegations. Unhashing
+takes the delegation off that list before __destroy_unhashed_deleg()
+finalizes it, so a WRITE that already has the file from
+nfs4_preprocess_stateid_op() and marks in between finds no delegation,
+then finds FMODE_NOCMTIME still set.
+
+A delegation can also be granted during a WRITE, after the WRITE found
+FMODE_NOCMTIME clear and didn't mark anything, and then keep it from
+setting the times.
+
+Mark the delegation through its lease instead. Add
+nfsd4_deleg_file_written(), which marks the WRITE_ATTRS_DELEG delegation
+whose lease is on the file being written, and call it from nfsd4_write()
+when that file has FMODE_NOCMTIME set. The lease is only removed after
+finalizing, so a WRITE that started under the delegation always finds
+it. The grant adds the lease before it sets FMODE_NOCMTIME, so test it
+again after writing, and mark the delegation if it is set now, even if
+the WRITE marked one before: that one can have been returned and another
+granted on the same file. Finalizing can test dl_written before this
+second mark, so if FMODE_NOCMTIME has been cleared by then, the WRITE
+sets the times itself. A WRITE with no data changes nothing and marks
+nothing. Put a full barrier between the store and the load on
+both sides. Don't store dl_written when it's already set, so that
+concurrent writes don't keep dirtying the delegation. A delegation both
+granted and returned during one WRITE, between its two tests of
+FMODE_NOCMTIME, can still leave the times unset; that takes a holder
+returning a delegation with its own WRITE outstanding.
+
+ALLOCATE and DEALLOCATE change the file's data as a WRITE does, but
+don't mark the delegation at all. The delegation's file is one of the
+open stateids' files, so they can go through it with FMODE_NOCMTIME set,
+and the times are left stale after DELEGRETURN. Mark both as a WRITE is
+marked, before they change the data and whatever the outcome, with
+nfsd4_data_change_begin() and nfsd4_data_change_end(), which
+nfsd4_write() now uses too. Only LAYOUTCOMMIT still marks the delegation
+through fi_delegations.
+
+CLONE and COPY stamp the destination's times themselves when they find
+FMODE_NOCMTIME set after the data change, but a DELEGRETURN or
+revocation that clears it during the change leaves the times stale too.
+Marking the delegation for them would make DELEGRETURN replace the times
+they stamped with the current time, so stamp instead if FMODE_NOCMTIME
+was set before the change or is set after it. A failed CLONE may have
+remapped part of the range, so it stamps after a failure too. A COPY
+already stamps whenever it copied anything.
+
+Fixes: e5e9b24ab8fa ("nfsd: freeze c/mtime updates with outstanding WRITE_ATTRS delegation")
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- drivers/media/platform/qcom/av1e/av1e_core.h  |  4 ++
- .../platform/qcom/av1e/av1e_hfi_packet.c      | 14 ++++++
- drivers/media/platform/qcom/av1e/av1e_vidc.c  | 46 ++++++++++++++++---
- 3 files changed, 57 insertions(+), 7 deletions(-)
+ fs/nfsd/nfs4proc.c  | 84 ++++++++++++++++++++++++++++++++++++++++++++---------
+ fs/nfsd/nfs4state.c | 70 ++++++++++++++++++++++++++++++++++++++++++++
+ fs/nfsd/state.h     |  4 +++
+ 3 files changed, 145 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
-index 77d7f45ef1cd..48eccf8f2abb 100644
---- a/drivers/media/platform/qcom/av1e/av1e_core.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_core.h
-@@ -98,6 +98,10 @@ struct av1e_intf_ver {
-  */
- struct av1e_codec_caps {
- 	u32 codec;
-+	u32 min_width;
-+	u32 max_width;
-+	u32 min_height;
-+	u32 max_height;
- };
- 
- /* struct av1e_vpu_info - VPU identification read at boot, kept for logging */
-diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
-index d38c55fbe7c2..e7013f821038 100644
---- a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
-@@ -177,5 +177,19 @@ int av1e_hfi_process_prop_caps_resp(struct av1e_core *core, struct av1e_hfi_pkt
- 	}
- 	caps->codec = payload[0];
- 
-+	caps->max_width = (payload[2] & 0xffff0000) >> 16;
-+	caps->min_width = payload[2] & 0x0000ffff;
-+	caps->max_height = (payload[3] & 0xffff0000) >> 16;
-+	caps->min_height = payload[3] & 0x0000ffff;
-+	dev_dbg(core->dev, "caps: fw width %u..%u height %u..%u\n",
-+		caps->min_width, caps->max_width, caps->min_height, caps->max_height);
-+
-+	/* Not used by the driver, logged as reported (FW units, 64x64 blocks) */
-+	dev_dbg(core->dev, "caps: color formats 0x%x mbs/frame %u mbs/sec %u secure %u\n",
-+		payload[1], payload[4], payload[5], payload[6]);
-+	dev_dbg(core->dev, "caps: bframes %u layers %u ltr %u ctb 0x%x profile 0x%x\n",
-+		payload[10] & 0x07, payload[11], payload[12], payload[13],
-+		(payload[14] & 0xffff0000) >> 16);
-+
- 	return 0;
+diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
+index 64d350742776..c4f0d7ccd551 100644
+--- a/fs/nfsd/nfs4proc.c
++++ b/fs/nfsd/nfs4proc.c
+@@ -1558,6 +1558,8 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	return status;
  }
-diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-index 62c11391b6b2..27da10748afc 100644
---- a/drivers/media/platform/qcom/av1e/av1e_vidc.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-@@ -65,6 +65,29 @@ static struct av1e_inst *av1e_file_to_inst(struct file *filp)
- 	return av1e_fh_to_inst(file_to_v4l2_fh(filp));
+ 
++#ifdef CONFIG_NFSD_PNFS
++/* LAYOUTCOMMIT marks the delegation through fi_delegations */
+ static void nfsd4_file_mark_deleg_written(struct nfs4_file *fi)
+ {
+ 	spin_lock(&fi->fi_lock);
+@@ -1570,6 +1572,41 @@ static void nfsd4_file_mark_deleg_written(struct nfs4_file *fi)
+ 	}
+ 	spin_unlock(&fi->fi_lock);
+ }
++#endif
++
++/*
++ * An operation that changes the data of @nf's file, found with
++ * FMODE_NOCMTIME set, marks the timestamp delegation whose file it is
++ * before it changes the data. A racing DELEGRETURN or revocation then
++ * either finds the mark and sets the times, or clears FMODE_NOCMTIME
++ * before the operation looks, and the operation sets them.
++ */
++static void nfsd4_data_change_begin(struct nfsd_file *nf)
++{
++	if (READ_ONCE(nf->nf_file->f_mode) & FMODE_NOCMTIME)
++		nfsd4_deleg_file_written(nf->nf_file);
++}
++
++/*
++ * After the data change, mark again whenever FMODE_NOCMTIME is set: a
++ * delegation granted during the change can have set it after the
++ * operation looked, and kept the change from setting the times, and the
++ * delegation marked before can have been returned and another granted on
++ * the same file. Finalizing that delegation can test the mark before this
++ * sets it, so if FMODE_NOCMTIME has been cleared since, set the times
++ * here.
++ */
++static void nfsd4_data_change_end(struct nfsd_file *nf)
++{
++	struct file *f = nf->nf_file;
++
++	if (!(READ_ONCE(f->f_mode) & FMODE_NOCMTIME))
++		return;
++	nfsd4_deleg_file_written(f);
++	/* Pairs with the smp_mb() in nfsd4_finalize_deleg_timestamps() */
++	if (!(READ_ONCE(f->f_mode) & FMODE_NOCMTIME))
++		nfsd_update_cmtime_attr(f, 0);
++}
+ 
+ static __be32
+ nfsd4_write(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+@@ -1577,7 +1614,6 @@ nfsd4_write(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ {
+ 	struct nfsd4_write *write = &u->write;
+ 	stateid_t *stateid = &write->wr_stateid;
+-	struct nfs4_stid *stid = NULL;
+ 	struct nfsd_file *nf = NULL;
+ 	__be32 status = nfs_ok;
+ 	unsigned long cnt;
+@@ -1590,20 +1626,21 @@ nfsd4_write(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	trace_nfsd_write_start(rqstp, &cstate->current_fh,
+ 			       write->wr_offset, cnt);
+ 	status = nfs4_preprocess_stateid_op(rqstp, cstate, &cstate->current_fh,
+-						stateid, WR_STATE, &nf, &stid);
++						stateid, WR_STATE, &nf, NULL);
+ 	if (status)
+ 		return status;
+ 
+-	if (stid) {
+-		nfsd4_file_mark_deleg_written(stid->sc_file);
+-		nfs4_put_stid(stid);
+-	}
++	/* A WRITE with no data changes nothing */
++	if (write->wr_buflen)
++		nfsd4_data_change_begin(nf);
+ 
+ 	write->wr_how_written = write->wr_stable_how;
+ 	status = nfsd_vfs_write(rqstp, &cstate->current_fh, nf,
+ 				write->wr_offset, &write->wr_payload,
+ 				&cnt, nfsd4_iocb_flags(write->wr_how_written),
+ 				(__be32 *)write->wr_verifier.data);
++	if (write->wr_buflen)
++		nfsd4_data_change_end(nf);
+ 	nfsd_file_put(nf);
+ 
+ 	write->wr_bytes_written = cnt;
+@@ -1673,6 +1710,19 @@ nfsd4_verify_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	goto out;
  }
  
 +/*
-+ * The firmware range narrows the driver one, a zero max means no limit. Both
-+ * ends are even for NV12, an empty range falls back to the driver defaults.
++ * NFSD stamps the destination's times for a CLONE or COPY itself, even
++ * under a timestamp delegation, as the holder can't know them. While
++ * FMODE_NOCMTIME is set the data change doesn't stamp them. A DELEGRETURN
++ * or revocation can clear it during the change, and a grant can set it
++ * after the change looked, so the caller stamps if this finds it set
++ * either before or after the change.
 + */
-+static void av1e_dim_range(u32 fw_min, u32 fw_max, u32 *min, u32 *max)
++static bool nfsd4_file_nocmtime(struct nfsd_file *nf)
 +{
-+	*min = ALIGN(max_t(u32, fw_min, AV1E_DEF_MIN_DIM), 2);
-+	*max = ALIGN_DOWN(min_t(u32, fw_max ?: AV1E_DEF_MAX_DIM, AV1E_DEF_MAX_DIM), 2);
-+	if (*min > *max) {
-+		*min = AV1E_DEF_MIN_DIM;
-+		*max = AV1E_DEF_MAX_DIM;
++	return READ_ONCE(nf->nf_file->f_mode) & FMODE_NOCMTIME;
++}
++
+ static __be32
+ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 		union nfsd4_op_u *u)
+@@ -1680,6 +1730,7 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	struct nfsd4_clone *clone = &u->clone;
+ 	struct nfsd_file *src, *dst;
+ 	bool sync_failed = false;
++	bool nocmtime;
+ 	errseq_t since;
+ 	__be32 status;
+ 	int host_err;
+@@ -1689,6 +1740,7 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	if (status)
+ 		goto out;
+ 
++	nocmtime = nfsd4_file_nocmtime(dst);
+ 	host_err = nfsd_clone_file_range(src->nf_file, clone->cl_src_pos,
+ 					 dst->nf_file, clone->cl_dst_pos,
+ 					 clone->cl_count, &since);
+@@ -1711,7 +1763,8 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	}
+ 	status = nfserrno(host_err);
+ 
+-	if (!status && (READ_ONCE(dst->nf_file->f_mode) & FMODE_NOCMTIME) != 0)
++	/* A failed CLONE may have remapped part of the range */
++	if (nocmtime || nfsd4_file_nocmtime(dst))
+ 		nfsd_update_cmtime_attr(dst->nf_file, 0);
+ 
+ 	nfsd_file_put(dst);
+@@ -2504,7 +2557,9 @@ static int nfsd4_do_async_copy(void *data)
+ 	set_bit(NFSD4_COPY_F_COMPLETED, &copy->cp_flags);
+ 	trace_nfsd_copy_async_done(async->cp_stid.sc_client, copy);
+ 	atomic_dec(&copy->cp_nn->pending_async_copies);
+-	if (copy->cp_res.wr_bytes_written > 0 && copy->attr_update)
++	/* attr_update notes FMODE_NOCMTIME set before the copy */
++	if (copy->cp_res.wr_bytes_written > 0 &&
++	    (copy->attr_update || nfsd4_file_nocmtime(copy->nf_dst)))
+ 		nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
+ 	nfsd4_send_cb_offload(async);
+ 	/* Drop the kthread's reference (taken in nfsd4_copy()); copy may be freed after this. */
+@@ -2585,8 +2640,7 @@ nfsd4_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 		 * the callback stateid zeroed.
+ 		 */
+ 		dup_copy_fields(copy, &async_copy->cp_copy);
+-		if ((READ_ONCE(copy->nf_dst->nf_file->f_mode) &
+-			       FMODE_NOCMTIME) != 0)
++		if (nfsd4_file_nocmtime(copy->nf_dst))
+ 			async_copy->cp_copy.attr_update = true;
+ 		memcpy(async_copy->cp_cb_offload.co_referring_sessionid.data,
+ 		       cstate->session->se_sessionid.data,
+@@ -2616,11 +2670,12 @@ nfsd4_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 		spin_unlock(&async_copy->cp_copy.cp_clp->async_lock);
+ 		status = nfs_ok;
+ 	} else {
++		bool nocmtime = nfsd4_file_nocmtime(copy->nf_dst);
++
+ 		status = nfsd4_do_copy(copy, copy->nf_src->nf_file,
+ 				       copy->nf_dst->nf_file, true);
+-		if ((READ_ONCE(copy->nf_dst->nf_file->f_mode) &
+-			       FMODE_NOCMTIME) != 0 &&
+-				copy->cp_res.wr_bytes_written > 0)
++		if (copy->cp_res.wr_bytes_written > 0 &&
++		    (nocmtime || nfsd4_file_nocmtime(copy->nf_dst)))
+ 			nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
+ 	}
+ out:
+@@ -2797,10 +2852,13 @@ nfsd4_fallocate(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	if (status != nfs_ok)
+ 		return status;
+ 
++	/* ALLOCATE and DEALLOCATE change the file, as a WRITE does */
++	nfsd4_data_change_begin(nf);
+ 	status = nfsd4_vfs_fallocate(rqstp, &cstate->current_fh, nf->nf_file,
+ 				     fallocate->falloc_offset,
+ 				     fallocate->falloc_length,
+ 				     flags);
++	nfsd4_data_change_end(nf);
+ 	nfsd_file_put(nf);
+ 	return status;
+ }
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index 734fa51a3eae..7fee5302f1d1 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -1495,6 +1495,13 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
+ 	f->f_mode &= ~FMODE_NOCMTIME;
+ 	spin_unlock(&f->f_lock);
+ 
++	/*
++	 * A write in progress either finds FMODE_NOCMTIME clear and sets
++	 * the times itself, or marked the delegation written before it
++	 * looked. Pairs with the smp_mb() in nfsd4_deleg_file_written().
++	 */
++	smp_mb();
++
+ 	/* was it never written? */
+ 	if (!dp->dl_written)
+ 		return;
+@@ -1530,6 +1537,69 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
+ 		file_end_write(f);
+ }
+ 
++/**
++ * nfsd4_deleg_file_written - mark the delegation of a file being written
++ * @f: file being written, found with FMODE_NOCMTIME set
++ *
++ * nfsd sets FMODE_NOCMTIME on the file of a delegation with delegated
++ * timestamps, so writes through it don't set the times. When such a
++ * delegation is revoked, or returned without the times,
++ * nfsd4_finalize_deleg_timestamps() sets them if the delegation was
++ * written. Mark the delegation whose lease is on @f.
++ *
++ * Writers call this before writing if they find FMODE_NOCMTIME set, and
++ * again after writing if they find it set then: a delegation granted
++ * during the write can set it after the writer looked, and keep the write
++ * from setting the times. The grant adds the lease before it sets
++ * FMODE_NOCMTIME. If FMODE_NOCMTIME is clear when the writer tests it
++ * again after this, finalizing may have missed the mark, and the writer
++ * sets the times itself.
++ *
++ * Look for the delegation through its lease, not through fi_delegations.
++ * Unhashing takes a delegation off fi_delegations before
++ * nfsd4_finalize_deleg_timestamps() clears FMODE_NOCMTIME, but the lease
++ * is only removed after that, so a write through @f finds the delegation
++ * for as long as the write can find FMODE_NOCMTIME set.
++ */
++void nfsd4_deleg_file_written(struct file *f)
++{
++	struct file_lock_context *ctx;
++	struct file_lease *fl;
++
++	/*
++	 * Order the caller's FMODE_NOCMTIME test before looking for the
++	 * lock context. The grant can be what added the context, and a
++	 * control dependency doesn't order one load after another. Pairs
++	 * with the smp_mb() in generic_add_lease(), which the grant runs
++	 * before it sets FMODE_NOCMTIME.
++	 */
++	smp_rmb();
++	ctx = locks_inode_context(file_inode(f));
++	if (!ctx)
++		return;
++	spin_lock(&ctx->flc_lock);
++	for_each_file_lock(fl, &ctx->flc_lease) {
++		struct nfs4_delegation *dp = fl->c.flc_owner;
++
++		if (fl->fl_lmops != &nfsd_lease_mng_ops || fl->c.flc_file != f)
++			continue;
++		/*
++		 * A write delegation's lease is the only nfsd lease on the
++		 * file. Don't dirty the delegation on every write.
++		 */
++		if (dp->dl_type == OPEN_DELEGATE_WRITE_ATTRS_DELEG &&
++		    !READ_ONCE(dp->dl_written))
++			WRITE_ONCE(dp->dl_written, true);
++		break;
 +	}
++	spin_unlock(&ctx->flc_lock);
++	/*
++	 * Order the mark before the write tests FMODE_NOCMTIME. Pairs with
++	 * the smp_mb() in nfsd4_finalize_deleg_timestamps().
++	 */
++	smp_mb();
 +}
 +
-+static void av1e_dim_limits(struct av1e_core *core, u32 *min_w, u32 *max_w, u32 *min_h,
-+			    u32 *max_h)
+ static void nfs4_unlock_deleg_lease(struct nfs4_delegation *dp,
+ 				    enum nfsd4_freeze freeze)
+ {
+diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
+index 26502c0920af..3048dedca028 100644
+--- a/fs/nfsd/state.h
++++ b/fs/nfsd/state.h
+@@ -1004,6 +1004,7 @@ int nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path);
+ int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb);
+ int nfsd_net_cb_init(struct nfsd_net *nn);
+ void nfsd_net_cb_shutdown(struct nfsd_net *nn);
++void nfsd4_deleg_file_written(struct file *f);
+ #else
+ static inline int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
+ {
+@@ -1025,6 +1026,9 @@ static inline int nfsd_net_cb_init(struct nfsd_net *nn)
+ static inline void nfsd_net_cb_shutdown(struct nfsd_net *nn)
+ {
+ }
++static inline void nfsd4_deleg_file_written(struct file *f)
 +{
-+	const struct av1e_codec_caps *caps = &core->caps;
-+
-+	av1e_dim_range(caps->min_width, caps->max_width, min_w, max_w);
-+	av1e_dim_range(caps->min_height, caps->max_height, min_h, max_h);
 +}
-+
- /*
-  * Compute the OUTPUT layout for @width x @height with the firmware buffer
-  * requirements and the matching CAPTURE size.
-@@ -174,11 +197,13 @@ static int av1e_try_fmt_out(struct av1e_inst *inst, struct v4l2_format *f, u32 *
- 			    u32 *height)
- {
- 	struct v4l2_pix_format_mplane *pix = &f->fmt.pix_mp;
-+	u32 min_w, max_w, min_h, max_h;
- 	int ret;
+ #endif
  
-+	av1e_dim_limits(inst->core, &min_w, &max_w, &min_h, &max_h);
- 	/* Clamp first, ALIGN() of a huge size wraps */
--	*width = ALIGN(clamp(pix->width, AV1E_DEF_MIN_DIM, AV1E_DEF_MAX_DIM), 2);
--	*height = ALIGN(clamp(pix->height, AV1E_DEF_MIN_DIM, AV1E_DEF_MAX_DIM), 2);
-+	*width = ALIGN(clamp(pix->width, min_w, max_w), 2);
-+	*height = ALIGN(clamp(pix->height, min_h, max_h), 2);
- 
- 	ret = av1e_calc_fmt(inst, *width, *height, pix, NULL);
- 	if (ret)
-@@ -265,18 +290,22 @@ static int av1e_s_fmt_vid_cap(struct file *filp, void *fh, struct v4l2_format *f
- 
- static int av1e_enum_framesizes(struct file *filp, void *fh, struct v4l2_frmsizeenum *fsize)
- {
-+	struct av1e_inst *inst = av1e_file_to_inst(filp);
-+	u32 min_w, max_w, min_h, max_h;
-+
- 	if (fsize->index)
- 		return -EINVAL;
- 
- 	if (fsize->pixel_format != V4L2_PIX_FMT_NV12 && fsize->pixel_format != V4L2_PIX_FMT_AV1)
- 		return -EINVAL;
- 
-+	av1e_dim_limits(inst->core, &min_w, &max_w, &min_h, &max_h);
- 	fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
--	fsize->stepwise.min_width = AV1E_DEF_MIN_DIM;
--	fsize->stepwise.max_width = AV1E_DEF_MAX_DIM;
-+	fsize->stepwise.min_width = min_w;
-+	fsize->stepwise.max_width = max_w;
- 	fsize->stepwise.step_width = 2;
--	fsize->stepwise.min_height = AV1E_DEF_MIN_DIM;
--	fsize->stepwise.max_height = AV1E_DEF_MAX_DIM;
-+	fsize->stepwise.min_height = min_h;
-+	fsize->stepwise.max_height = max_h;
- 	fsize->stepwise.step_height = 2;
- 
- 	return 0;
-@@ -285,6 +314,7 @@ static int av1e_enum_framesizes(struct file *filp, void *fh, struct v4l2_frmsize
- static int av1e_open(struct file *filp)
- {
- 	struct av1e_core *core = video_drvdata(filp);
-+	u32 min_w, max_w, min_h, max_h;
- 	struct av1e_inst *inst;
- 	int ret;
- 
-@@ -303,7 +333,9 @@ static int av1e_open(struct file *filp)
- 
- 	v4l2_fh_init(&inst->fh, video_devdata(filp));
- 
--	ret = av1e_set_src_fmt(inst, AV1E_DEF_WIDTH, AV1E_DEF_HEIGHT);
-+	av1e_dim_limits(core, &min_w, &max_w, &min_h, &max_h);
-+	ret = av1e_set_src_fmt(inst, clamp(AV1E_DEF_WIDTH, min_w, max_w),
-+			       clamp(AV1E_DEF_HEIGHT, min_h, max_h));
- 	if (ret)
- 		goto err_fh_exit;
- 
+ /* grace period management */
+
 -- 
-2.43.0
+2.56.1
 
