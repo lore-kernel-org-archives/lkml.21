@@ -1,108 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528716;
-	b=EmNrsyAvym3mfSo2iHv/onknvdm/l67XjoFB9JYZ31wPtZuiUDS28V9ocGZvrtMJtZqk
-	 coNeYwlTFIRXlEkcMMCMPfKaI52NG2ORjLwB8jFliSggPlxXAcanRk4tPOsTar0gkIJiN
-	 fbHFJUComaxmgTkor75u4DAvHwLkOef2w7Fyk++7yVFcTDx6uVp4BWreDoSZI/2Tlg48U
-	 SipUalNsxXumD7xZeNChQAWFyITosLOQPdFfOX47/EKljPI/V+N6YCWodUYLB4bmFxcbS
-	 mbXYLKCGE3Hw6ZW22EWPbbLDEtkzBP0RuHu7sDH4x/TC4mFcrFHeH6dU/cbocdhKEFA==
+	t=1797528814;
+	b=urXjqwvKjaPsDTpJ/7/vuCgs6AIxww+t3xxsqPl4GInaGbDsnsYjQ+cmzVvXJ2oUmEo0
+	 Sw3vZd6JuLCW9uOqD7MtVgs9CBlbwuuAPF4HXI7sM5tFoCHJhCwuWxLhZQTbp4sngCWYh
+	 L0tAkYDPRbHY9XI/END6GxH5lD/B84U9qSleEo6uOrwfKaPA7MiB34chpe1oTFwOgdI27
+	 R0UtO/lsxw5KmrQgq52aTHCHFIekWVvIjtsCEUPyDjFK7WcpJGqknI78qGiB+a0sJCKs2
+	 oQnh6LUDWCoiSp3adVT8stYEy7dd7stHXAd58Z//cfSXDGwCQE7/fT8baSbWs+crU6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528716;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=D8XjmU5Om6BcZH5Hk4RzQDc1Cj+YG01EZO6QrOCdKME=;
-	b=T2Z4bd8xL0LKLsb7oeuGxSAkJ0937154zz5+fqi70/Za+5pDnh9QgPEA8tdqj6N5K1m+
-	 BbW3qn+tXSPiV2NZX1RePDy+EBoczwKSxksnG9bxOGoISngqkZHcsNjEo1vX8mAJbahjZ
-	 uL4B8B2aBr4aFT+SLmnd+AKrPe+VeIQYo5Q8gIPgGGCi0z/qUHFdINbnpAUmrz/dhDeCi
-	 QxPxVIKMJB860pjJMBiHLEXyhJyepKEeVGVsPikWQZQI0rwd+tn6JJT7IOn0eGAD5mYLJ
-	 9jnbYT5tijrJ7MAGoXGlTaJ6DIIHHNeEhrpJU3wF0hw+JE/HOwkTGpXUVkmhAAB5QAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528814;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=fPSDwvyoQTKM0bO0OXrBXzov1USuR0miqI4uaWhLDSE=;
+	b=s1MUU9I5nu7rrUdtlPfUaJoNRGSImW8Wb09+SvPbmjBHrdQ+a4m83kvJZCpYq08jkvgz
+	 vdGFNWb7k5A2Xpc/DcaC0Rte+DOYkK22q33vwg9veZjiguBtXSVrSWugm5uTkR2o73Hmg
+	 cxe4keQ6+1gCnj4POdGlBwFMhRdx9ur6NskZKKlM+0OuqeoUTR3blw8/34j8rSZzIZ6ks
+	 DEVvPhZExtQ6BCat1kFB+ksf+kbEzhC2+CyClgl+cwGVqUW72iELGfe3xecJZhjWrfwWZ
+	 bYoKX+3xan6JGpGYInhgfysnW3S5rHCMlGAUqSywUcjtGxDFCFboJn163hpf/RdjEfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rgqveNuW;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EC4606A697
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26EC4606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WYgltoAJ;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7E90606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:33:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E90606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rgqveNuW
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ec11376809so578164f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:31:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797528714; x=1798133514; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D8XjmU5Om6BcZH5Hk4RzQDc1Cj+YG01EZO6QrOCdKME=;
-        b=rgqveNuWEqxQRwT/s0v9+VQ89A6/3+XTVurEJcUC/aeLDSxODfdcNJw7iE12LcXoyf
-         iSOfI7yehUC6NhYd7DskLHtOmgXpyPzFTTEviXipw+moPZ0Udg1BoY2nKlGqhXakhA/2
-         8wkW9hkJKO4Vky9KnkTcQKJF85n+xu90NRg7qMO3deDH4KW2eWtRkEvVtipZvxdsEmuw
-         FCnrJGuUY5u4/keLxi3+8yqCX5y6bWreViO+u8H1+VFXL85NZEG+jQKVcF3hVMBWPEuF
-         fIpnLzv7CRPd1+LaLEUd2JzJvQnaIIo0t/NQIrYWIX6LGnlBDuIAMX451sbHpJrdjxkI
-         I+Gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528714; x=1798133514;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D8XjmU5Om6BcZH5Hk4RzQDc1Cj+YG01EZO6QrOCdKME=;
-        b=ZaPl08uOOZg7V71s49KO/ilDZYUaYOgQ6+nFbW6YoJKEhjoSqiHNbi/Nx2UXH8j0d9
-         BlJAKJ8QDkPUu9/uLzi2uqcMqrvJcjmhtiSYlQvC3Fyh2yHtDx+mV5PXFw12hXR7agus
-         +XukS9nGjrCHgn05lKnvyg/1pQboE3nptNNxa1/6/IJOtWSz6TFsAVj8O57LaNnWsbtY
-         AhjhjB85LcWWHKdIwQmB6MTBY+UCGRMsPqeZlpdbflliCMUR4lXblrNZQDosvUoWEort
-         jGUCST7H1I+y4+BucoaIyjpc6ohqYnYFflLTbleAaI+Xv1dixo/YpXZslilheZv/yDBl
-         HQsQ==
-X-Forwarded-Encrypted: i=1; AL+hErEuzsUBUrkd1SyOpicft9HgZZ0+r0FdFczYUjskPY5lA5ml9fVXyQa+vocrlu3ZkLhR4XxeJxaIkniY4lk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFX1bBQ3t56tlAE7mY8VEd1N7dZgk5H21kTuvbrlYCNS3cUAu72
-	k/IZtu9wvLO1N9wEMH5F4Ka/AyqAra1gvjADIk/xdaPb36HyL7PezH9z
-X-Gm-Gg: AZFdTZfNrwEO3vi4yQr5R1+NPOvWDDPTFf5nXNYS8d9GWIVYKR/4wot86GUOVN06SPx
-	6zZUHs0WnH+Ro0Abu16BrLydDR+Xfkbjk1p1NlMo+Nb5QbfDwAMrUuk26DNQ8XGxJDO0EoC4aby
-	RlCYRV3cKJyBGG0HYqV+5Y0M6hx5U/N8e5vWxZbS9pzHjDika8tITMm8zMMN4bL6Jd2Q1HFfQbk
-	VeRUH7Bj6BIAwSl+ut5fKneHhbfkrMgtNDy0oKqUYp4gU74d2Frd9JC6TmHGlri8HnYs6Z1sxQx
-	hg8LYXFcZ08Qyuh60aO8/5jjQ+ygVkPIAENKYjtT3GkQXGvGBFulRCgjHbaHuqiXLXzzGiIw3ov
-	x8ihqTWzgSTWZlmh4hEFQdvZtQBrgVhsjoEb46t0EqpR6pb4G2kbBx7tYKmJ2L3wgwpBE0hOjvC
-	8+xLCSovT8pn9rIkhomkcc/FfNkAbbiybfw2rmQOZdU8k5nsdDy2GvXKolZoroj92XMYvQWxbZV
-	Ljs/XFOsJ1irb0OxIlCP25hZeMSciCDWHcNbi4hUp5cNUsBo9VDkocvR4QP6yPfIXQnxk3GoGOK
-	R5DbV9VcxE+J/egUM519OriOG/HOz7AJZXnqD+mpg3Oa59/K9Hbtnc/xARLJ54a95vfspxf8Kyz
-	uY1t3catYFI61X3a0gweeSPkwW8B+48zR/iKlZt0/JxGdI0NgAPQ8Q0MRBs8+Uis=
-X-Received: by 2002:a05:6000:45ca:b0:4a4:6f81:ca15 with SMTP id ffacd0b85a97d-4ec1e70a006mr3584009f8f.15.1797528714052;
-        Thu, 17 Dec 2026 09:31:54 -0800 (PST)
-Received: from dev.tailad3858.ts.net ([158.47.184.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm13927914f8f.41.2026.12.17.09.31.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:31:53 -0800 (PST)
-From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-To: Rong Zhang <i@rong.moe>
-Cc: Punnay Sharma <punnaysharma805@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Antheas Kapenekakis <lkml@antheas.dev>,
-	Aditya Dash <mradityadash@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Expose fan full speed via pwm1_enable
-Date: Thu, 17 Dec 2026 18:31:52 +0100
-Message-ID: <20261217173152.992378-1-karpenkovladyslav227@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179752762327.969794.12324754289861664185.b4-review@b4>
-References: <20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com> <179752762327.969794.12324754289861664185.b4-review@b4>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WYgltoAJ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2FB871476;
+	Thu, 17 Dec 2026 09:33:28 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 770333F628;
+	Thu, 17 Dec 2026 09:33:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797528810; bh=AI3+hmYaHQ1PMzgJJaxtqsHXEaVraoMq1k1qObnm8jU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=WYgltoAJ5pciGuq1YupH8KyE8XpVplO0FDV9r3cQ8s7r2lNK7s6msDYHoVCFJNvNL
+	 uKkH5tB0uWrxyd8fTuay4OmsvjVijUFYuGrs06wnlDL99otYrtaZfl63P8tmHlMq1Z
+	 qJl5vJ0FiLN24zYXW4s6QYPflmAPvkpO5fhKZntA=
+Date: Thu, 17 Dec 2026 17:33:28 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Will Deacon <will@kernel.org>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Tamas Petz <tamas.petz@arm.com>,
+	Tamas Zsoldos <tamas.zsoldos@arm.com>,
+	Suyash Mahar <smahar@meta.com>, Amir Ayupov <aaupov@fb.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	coresight@lists.linaro.org
+Subject: Re: [PATCH v3 01/20] arm64/sysreg: Define TRBSR_EL1.EC event classes
+Message-ID: <20261217173328.GL7232@e132581.arm.com>
+References: <20261217-trbe_enable_disable_irq_handle_refactor-v3-0-5dd125dcbc15@arm.com>
+ <20261217-trbe_enable_disable_irq_handle_refactor-v3-1-5dd125dcbc15@arm.com>
+ <ayQQW1ndGqe9qd2G@willie-the-truck>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,49 +69,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayQQW1ndGqe9qd2G@willie-the-truck>
 
-Hi Rong,
+On Thu, Dec 17, 2026 at 04:39:55PM +0000, Will Deacon wrote:
+> On Thu, Dec 17, 2026 at 04:02:40PM +0000, Leo Yan wrote:
+> > TRBSR_EL1.EC identifies the cause of a trace buffer management event,
+> > but the sysreg description does not name its architected values. Define
+> > the five encodings as an unsigned enum so TRBE status handling can
+> > refer to each cause by name.
+> > 
+> > The values cover other events, Granule Protection Check faults,
+> > implementation-defined events, and stage 1 and stage 2 Data Aborts on
+> > writes to the trace buffer, as specified by Arm ARM (ARM DDI 0487 M.c).
+> > 
+> > Signed-off-by: Leo Yan <leo.yan@arm.com>
+> > Reviewed-by: James Clark <james.clark@linaro.org>
+> > Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> > [will: Added BSC codes for other buffer mgmt events as well]
+> > Signed-off-by: Will Deacon <will@kernel.org>
+> > ---
+> >  arch/arm64/include/asm/sysreg.h | 7 +++++++
+> >  arch/arm64/tools/sysreg         | 8 +++++++-
+> >  2 files changed, 14 insertions(+), 1 deletion(-)
+> 
+> This is already queued in the arm64 tree, so please don't send another
+> copy:
+> 
+> https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git/commit/?h=for-next/sysregs&id=9d3009259f0aa0fe2179f5e09c9c6fc5e4560a0d
 
-On Fri, Dec 18, 2026 at 01:13:43AM +0800, Rong Zhang wrote:
-> The timing is not very good. We are close to the v7.4 final release. I
-> don't want to introduce more non-trivial changes this late.
->
-> Meanwhile, Punnay Sharma is also working on adding support for Fan
-> Method, i.e., custom fan curves. I'd suggest you coordinate with them
-> and add Fan Fullspeed + Fan Method support in the same series.
+Thanks, Will!
 
-Makes sense, I will hold off on v2 until the next cycle.
-
-> > and pwm1_enable works with lenovo-wmi-gamezone unloaded.
->
-> What if the device boots with balanced mode selected?
-
-Then writing 0 still succeeds and reads back 0, but the fans stay on the
-automatic curve: on 82XW the EC acts on the switch only in custom on AC,
-and without lenovo-wmi-gamezone there is no platform_profile path to
-select custom. In my unloaded test, custom was already active before
-unloading the module, so it only showed that the HWMON path itself does
-not depend on gamezone.
-
-> I suppose the limitation only exists on some devices, i.e., not all. I
-> don't want to introduce more DMI quirk tables, so it's acceptable as
-> long as the behavior is documented.
-
-Good, I will document the behavior without naming the specific model,
-and drop the first .rst hunk once your v2 is out.
-
-> Why two flags? You can multiplex the same one at probe-time and at
-> run-time. Let's call the unified one "expose_fullspeed".
-
-Will do, and I will fold in the switch-statement integration, inlined
-fullspeed set calls, and the comment on the valid == 0 check.
-
-Punnay, my LOQ 16IRH8 exposes both Fan Method and Fan Table Data WMI
-devices (without Fan Test Data), so I can test your series on it as
-well. Once Rong's v2 is out, I can rebase the reworked Full Speed patch
-and send it for you to carry in your series, or post it on top of yours,
-whichever you prefer.
+As I mentioned in the cover letter, the arm64 tree already carries this
+patch. I included it as a placeholder to make the dependency clear to
+the maintainer picking up the remaining patches.
 
 Thanks,
-Vladyslav
+Leo
