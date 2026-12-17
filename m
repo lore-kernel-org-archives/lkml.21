@@ -1,88 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545448;
-	b=eevPsc2vv58pjf/89LgDp92O1NqyPYXdiVpYlzP6RS2o0g9B+a9pIsXL+K/TB79TpfpO
-	 seGqtF30P2ng2QM4vjKZpp14PeJo7ytjY07eK4wHE3SzXA7drjQm9OmoLMoLiY8AHTjKZ
-	 jOn7IK1eo0ccC2+2ag4V2yWsXOxmkvffhN95YoA32iplcSaQVfA+12rFYmizZtJD3H0cx
-	 9snjz/ywnljZvUbJpHcBnyCwIxb60jPva4MaJ/VLThK+CBzFULYy2Ztzy2v7iTkxn/2mc
-	 0ZCqZRC05Lg3G+4P5EK6oWsMB2B7C1t4sPqCHFTafjAUjfJaVkSRfwqCZonJ8BoKDGQ==
+	t=1797545603;
+	b=pwxRKsUrEnPvkmX8I1IAN6cvq1+fxyDtIRnG4gflE/auzunU99JsK3lHXkq2Cx6BLymc
+	 ai0sxzc9P8vAATmL8fp6ENuSaTIFBajFsMwrwbQFNSiodwTaqbc3M9t7lZPJXehN3+NVX
+	 rAaLoBEjGFG6XwVHhbEUq2aGd4QkOCeuvIKAgT2aoVfDC5Xh6NeoabLwTQSZC53m5zge6
+	 TI6Z+aT0r3DWzNOKYvDy0X5mvfNyn2CbGKdbIcaiH/YNcUr47nzUr7z4S7Px9ccoyWmWr
+	 lBaH6d9o8NwqepitdSREvJVhT8da8H7wN7wa5sngIvGYb+GMPzbqqmCpFCUmUjoN4lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545603;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4lGULea1zb0L0XUj//nymm6/WQI7biphV5x9ahDsINU=;
-	b=2NfixCBoChpxcg82NffP+mm2mxsQahYGHszVChkpa9Wv1Ubq1ibx8+HjExEaIYS7CFpb
-	 y63B1xTsVItblsyJseVKnlH2/v7qj1YStHQBB/86k0yQjXwsFA4sOc2WdepP+E4VmYeCt
-	 bZywDzKbKX8iPjEMVgbdPi6uo18teiPx5ful87rqifRxW8gmHlFOYXb7opp8jKUq47Btv
-	 CSXESCX+UbkD83mcFn70ghq95TaI8HDMfKAGSZJWuDDehVJRsOMO2jWALhWWQLhMf8r8S
-	 7LPXjt15bib+mfD9bp4XxgU3PAl+oO9cCQxTwBZRmqvLiw31pnqthYKPiYRbL8h9k6w==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=US8hfYF1gWurrnNk8u8w+LLeUUHVivwv5wnIjDYlUMw=;
+	b=ZCCrFPgJ1GraWHHowgK0Fhjf+Oz9Qq2NhsdsxElbNoTGTHXH4JTq63/5fA236Yedt1u9
+	 MZVOP20qt9Wnfg/CuYhPi9QCR2L3gHWbFzOhiRThzeXuAi6QDKzRVIf+N8w5kynRwD34A
+	 14XzfogXykXmg08/WZCTeuBErhr3vkPQosYKO8L71x5u9fjRApfIjSUfEdTqT+58JuyLz
+	 SJmE7pf93qVFm9lEe/VfgKse2boFvqcs/RoicISqh9tNutAi5I0cj+J1lFTUtF1sS6T3X
+	 n1hH33LyGT3tRGkQZy2Dxo2a1HmQ/VvLVv+LbOfPNB6MMEZzuAZ4U8aSq+FUOb3c29w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=Yp2G80mo;
-	arc=none smtp.remote-ip=209.85.161.50
-Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ky4QGsal;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8285606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:10:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8285606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5320606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5320606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=Yp2G80mo
-Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-7206decfbc3so772613eaf.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:10:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ky4QGsal
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so1663154a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:13:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797545446; x=1798150246; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4lGULea1zb0L0XUj//nymm6/WQI7biphV5x9ahDsINU=;
-        b=Yp2G80mo0BqB/SECtN44fz5qntciKk4ZF+Av6TlSBi2TdOz46MFEedkcpvWon5o8tc
-         nlFYK6UZNsVMUER1FwUnrWn7pmggICpZC1qW6SSEt4ha5QwFDjI1R+3T79SfVTXBtd3z
-         rPYPox2HRFtIz5BCC0syx6xswQ2dPg75YlET6aD314wgvt5L6hXAgp52Wh2hzJNZTffS
-         l1Gkzy1DzZJNkapmvs66B7MbbUn0iPqNocxr+QyQzLLme0sAThdB55nqKDPgo+rOux/9
-         1EjdPwvOBMYfd9l+pE1XrCqWLbKx9V37fOMXXOA404RJEHShJ4xrO085DHIOWhOOisJl
-         jldw==
+        d=google.com; s=20260707; t=1797545601; x=1798150401; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=US8hfYF1gWurrnNk8u8w+LLeUUHVivwv5wnIjDYlUMw=;
+        b=Ky4QGsal80864cSb8+BiBaARwf88Zn7duLG4pDmGOtSrD8ZPtRqLJ4eih8bUX+UZdI
+         /ujqeMM4ffZKJZqjZxTRHlxUP5S2i1BBrruf3IvKOKZtFF4s0a08MQEHNX8+GQ9km8go
+         37RlX14mXoIBl+GUsvbP/uJMogwCLQJ/H7MKFRWcZaaWH9yvYD9d1zcl0FNftx+x8Ons
+         TU258sw7OynGhmJQKY0VeE5rfr6KNi3Ro2qZZpWKExjGiVFy0lJz7Lpj27D+RaL+HcUk
+         pQMnbh7CumkcavxSZWLwmWNqCIeABQnbGcNJ7e7U9D/wQmsp7gDVoRiySN6GS5jik0sC
+         6z+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797545446; x=1798150246;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4lGULea1zb0L0XUj//nymm6/WQI7biphV5x9ahDsINU=;
-        b=sIwnwDW9JZyCUm9a3ldRy3o0qMkwr4VmT+8aCTqgIfSUt8P1TaMp+AGeeoaTq1lXt8
-         Ma2m2w0yPfR2kO0gp3p/V4Kwnq28DXoM+Ccpy0Xkz/pK2HmKLSFNDt5Rt67YXWdj1knM
-         Szyfo5B7mfpiD/5gQytMXoozP7FI8d9Ye3H0TQFAgFSqttrkaoZhkU0s3HmMkYKN+leh
-         BhBksB7gO+qODPUwvNnSJBoDhntCUKoVbmFvGhhqhWKUfq5+GgsH4mtN1Wz6u9Dn0G1A
-         KT1LNYojYxc8uTXLTy8Zhtwuw6PYmZniLx/GQ3GF8WcEdJHPOuNJA9+fE7ZBoS3u02Z8
-         bHkA==
-X-Forwarded-Encrypted: i=1; AL+hErGmY7c+T0Sp8liRpcdUERSbew2w9fN0HYz+uG+AQRj8LCsnycw38nb4rmTm191omLFR4dH1Mi+ufozwRuc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjxj7L5NGzkbWP5hBHzInmzrdMg1lDnXaOVtnvL87Qhq+FtGIt
-	RkKNYXuOCoSv3mElry0/ohEpccRYVSfQgHOqomyUVg0fYB/UqDrUZ8S31IW7yh/6MAE=
-X-Gm-Gg: AZFdTZeRTx51+DVuQ5+Arsf9iHO1iuZeIoz4Rg2wDLDPNY5acK/3ROzR0VtbZIhL4+i
-	mp8kcU6AB7dsrS7TN5aSPZPrYevb9pOSHL151xhhRja2wfqYsgj42Iv68+Wxe/NS468dDpqC9dW
-	5nmV/xpzpTUXHYbTSOnwld9CGeP16O6zPGuTxSuqUZdskFK2QKkVMMgXc5suYCoziec/kV4PEmk
-	iqC0ApBquZhJP24ZCtiBI6W4RAfmf2Zs5Be2Iwu4vjb5HNxYajNh/EfsIg2Kx+AMcZDuGqlbZnp
-	HT5EZsbvoonoRzuDD2IE+Y5QveoegzYX6uBGJtI6JpZwQRyPcaS9hjLVw1rSy0kRli8Cml1nJyC
-	ye+EpN6zXQTjgwgb8q+iL5N8SiTgBFZz2RCivBG96G7zcFzYhu5fRMqJRZpZxhkVy/VYT75kTDA
-	APUw1UEiyAI9kg6JTMGQd7vHAizV7O/Dtt9e1qqyaRv38koCbDX1GBnRLm4c9JWwEkFoK2X4BUF
-	wUoGiFEuyifRt4H/6rcv28ONi1Y3+YMgRdsRshqS6d8wNAdjxHQBF22lOChSrPP+N64QQx1Wyll
-	lTMYf43hctXLED0t/xOuT0bJh7jMuKHVVRIMbil9kSydioYDjr1zQw==
-X-Received: by 2002:a05:6820:1353:b0:71c:68a7:a440 with SMTP id 006d021491bc7-725cc89276amr2458534eaf.13.1797545446543;
-        Thu, 17 Dec 2026 14:10:46 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659614672dsm9468947a34.4.2026.12.17.14.10.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 14:10:46 -0800 (PST)
-Message-ID: <184c2ee4-cc39-4584-8c75-9e7688629a54@riscstar.com>
-Date: Thu, 17 Dec 2026 16:10:44 -0600
+        d=1e100.net; s=20260707; t=1797545601; x=1798150401;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=US8hfYF1gWurrnNk8u8w+LLeUUHVivwv5wnIjDYlUMw=;
+        b=h5npQlMXksMJw3zJiQieyn15REdt58ctT2CNNbBKA6BPk0PNdXTGwMur1EnGu0dnNX
+         FmEMOrEt5PkvJB6AY3Hc69MgoxbLR58RyG01xz70HGOMx63n8ZRrf4ImssNUcFMIyLnV
+         eBFYRn4ZTPjgNZNh+xjio9R7n430/20WbntU1ljv28DiL2+4Lt4HmrkP4Ny+T3zq0WDn
+         S87NzWgk8xD9KAz9ZWmwNwOc3G5yhQhrXV2szRPe4giS1jCMOmw59RPAyFQZxwescc7O
+         ZcCl4D9I6MTn61bf+IB8ePiHFCgN8BVvLIQtLuLgbRkYO7Sn9Z0OgzoaKMZlPbPMf5LL
+         IUGw==
+X-Forwarded-Encrypted: i=1; AL+hErH3Q0gebZMGdx/MsDSvsXPHs6Ieyk9kwapIjJtvW4x3Mg69nfj5EUX79zOEloELjm2Q9ivyEZQFCW6vmiY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvs14NIx+BZF2FqhDAgGiJC35Bg3F5734gLdTn2THRkjMqxtik
+	k9fvJ6ipOca8z1R/YuncWbM5wUNgBeggue+cOwtoWjOyQL8INs1G5fTfHU0mm4CWpoQyGuH+dn/
+	2TbstUuHxyIsr2F7gfpD+WXCjvUpv0UClxw==
+X-Received: from pjbnp18.prod.google.com ([2002:a17:90b:4c52:b0:3b4:f037:c63a])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:2681:b0:3b4:e19:e127 with SMTP id 98e67ed59e1d1-3b9700298a0mr2740772a91.63.1797545601001;
+ Thu, 17 Dec 2026 14:13:21 -0800 (PST)
+Date: Thu, 17 Dec 2026 22:13:20 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,221 +75,185 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 5/5] net: stmmac: support the TC9564 SoC
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- Daniel Thompson <daniel@riscstar.com>, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, hkallweit1@gmail.com, linux@armlinux.org.uk,
- richardcochran@gmail.com, p.zabel@pengutronix.de, peppe.cavallaro@st.com,
- joabreu@synopsys.com, lorenzo.bianconi@oss.qualcomm.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261019030129.1470307-1-elder@riscstar.com>
- <20261019030129.1470307-6-elder@riscstar.com>
- <atXfbcsXo0d2Z7yc@oss.qualcomm.com>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <atXfbcsXo0d2Z7yc@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217221320.2220719-1-rathodpriyank@google.com>
+Subject: [PATCH] PCI: Keep first-pass assignments when only optional resources fail
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 10/19/26 4:14 AM, Mohd Ayaan Anwar wrote:
-> Hi Alex,
-> 
-> On Sun, Oct 18, 2026 at 10:01:28PM -0500, Alex Elder wrote:
->> From: Daniel Thompson <daniel@riscstar.com>
->>
->> Add support for the Ethernet XGMAC functionality present in the
->> Toshiba TC9564 SoC.
->>
->> The TC9564 is a fairly complex chip that attaches to a host via
->> the upstream port of a PCIe switch it implements.  That switch
->> has three downstream ports, and one of those has an embedded PCI
->> endpoint.  The PCI endpoint implements two PCI functions, and a
->> 10 Gbps-capable XGMAC interface is attached to each.
->>
->> The TC9564 implements additional peripherals, and access to them
->> is provided by a PCI endpoint bus associated with BAR 4 of the
->> first PCI function.  A PCI driver sets up the PCI function for
->> use, and peripherals using the bus use platform drivers, matched
->> by compatible string.
->>
->> We use the pci-ep-bus approach for the stmmac driver as well, with
->> each PCI function exposing access to its BAR 4 via an endpoint bus.
->> The XGMAC device is defined within a pci-ep-bus node, and is bound
->> to the platform driver based on its compatible string.
->>
->> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
->> Co-developed-by: Alex Elder <elder@riscstar.com>
->> Signed-off-by: Alex Elder <elder@riscstar.com>
->> ---
->> ...
->> +/* Fields and values for the EMACTL registers */
->> +#define EMAC_SP_SEL_MASK		GENMASK(3, 0)
->> +#define SP_SEL_2500BASEX		4
->> +#define SP_SEL_SGMII_1000M		5
->> +#define SP_SEL_SGMII_100M		6
->> +#define SP_SEL_SGMII_10M		7
->> +#define EMAC_PHY_INF_SEL_MASK		GENMASK(5, 4)
->> +#define PCS_CLK_PHY			1	/* Clock from PHY */
->> +#define EMAC_INV_SGM_SIG_DET		BIT(6)	/* 1 = polarity inverted */
->> +#define EMAC_LPIHWCLKEN			BIT(8)	/* 1 = low power mode */
->> +#define EMAC_INIT_DONE			BIT(21)
->> +
-> 
-> Nit: extra tab before BIT(8) and BIT(21).
+In __assign_resources_sorted(), the early-exit check when only optional
+resources fail in pass 1 is gated on list_empty(realloc_head).  Because
+optional resources (SR-IOV VF BARs, disabled Expansion ROMs, and bridge
+windows with add_size) populate realloc_head, an optional failure falls
+through to release assigned resources and repack them in LIFO order via
+reassign_resources_sorted(), fragmenting tight windows and causing
+unrelated VF BAR assignments to fail with -ENOMEM.
 
-This only shows up because the patch indents each line by
-one or more columns, which affects where the tab character
-aligns to.
+- Track whether pass 1 applied realloc_head and restore unassigned
+  save_head entries before inspecting failures so purely optional bridge
+  windows return to size 0 for pci_resource_is_optional().
+- Take the early-exit path whenever pass 1 applied realloc_head and no
+  required resource failed, removing only this bus's entries from
+  realloc_head.
+- When falling through after pass 1 applied realloc_head, compute
+  fail_type from required failures only and drop unaffected unassigned
+  optional resources from realloc_head.
 
-> 
->> +
->> +#define PMA_HWT_REFCK_R_EN			0x1080
->> +#define PMA_HWT_REFCK_TERM_EN			0x1090
->> +#define PMA_HWT_REFCK_STRIDE			0x0014
->> +
->> +#define PMA_COMM_CFG_0_1			0x1888
->> +#define PMA_COMM_CFG_0_1_STRIDE			0x0008
-> 
-> Nit: extra tab before 0x1090 and 0x0008.
+Fixes: 2499f5348431 ("PCI: Rework optional resource handling")
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
+Notes:
+I originally hit and verified this fix on real x86_64 and arm64 servers
+with a multi-function SR-IOV NIC (75+ VFs with 64-bit above-4G VF BARs
+and an optional 32-bit Expansion ROM) during sysfs remove, Secondary Bus
+Reset, and PCI rescan: without this patch, failing to place the optional
+32-bit ROM caused already-assigned 64-bit VF BARs to be released and
+repacked in LIFO order, failing subsequent SR-IOV VF enablement with
+-ENOMEM; with this patch, first-pass VF BAR assignments are preserved
+and VF enablement succeeds.
 
-Same thing here.
+I also reproduced and verified this exact commit on QEMU q35 with:
 
-> 
->> +
->> +static int tc9564_probe_config_dt(struct tc9564_data *td)
->> +{
->> +	struct platform_device *pdev = to_platform_device(td->dev);
->> +	struct device_node *np = td->dev->of_node;
->> +	struct plat_stmmacenet_data *plat;
->> +	phy_interface_t phy_interface;
->> +	struct device *dev = td->dev;
->> +	int ret;
->> +
->> +	ret = device_get_phy_mode(dev);
->> +	if (ret < 0)
->> +		return -ENODEV;
->> +	phy_interface = ret;
->> +
-> 
-> Nit: I think the call to devm_stmmac_probe_config_dt() will get the PHY
-> mode from firmware and store it in plat_dat->phy_interface so this is
-> probably redundant.
+  00:02.0 Root Port (32-bit window fe800000-fe9fffff,
+                     64-bit pref window fc00000000-fdffffffff)
+   01:00.0 Switch USP -> 02:00.0 Switch DSP
+    03:00.0 igb (SR-IOV, 2MB Expansion ROM added after boot)
 
-Yes, I checked that and it looks like you are correct.  After
-looking up plat (in the next line), I find its phy_interface
-value matches the value returned by device_get_phy_mode().
+followed by removing 01:00.0 and rescanning (the 2MB ROM does not fit in
+the DSP's 1MB non-prefetchable window):
+- Before: bus 03 released all 5 assigned MMIO BARs and swapped VF BAR 0
+  and VF BAR 3 during LIFO repacking.
+- After: only the optional ROM fails on bus 03, 0 assigned BARs are
+  released, all BARs keep their first-pass assignments, and
+  sriov_numvfs=7 succeeds with no warnings.
 
-Yes, as you say, stmmac_probe_config_dt() will have looked
-up the phy_mode exactly the same way, and will have assigned
-the result to plat->phy_interface.  So the above lookup is
-unnecessary, and the assignment that occurs later is as well.
+ drivers/pci/setup-bus.c | 71 ++++++++++++++++++++++++++++++-----------
+ 1 file changed, 52 insertions(+), 19 deletions(-)
 
-I'll delete this code in v2.
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index 1a2050fe0403..99a99b15c809 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -521,14 +521,22 @@ static void assign_requested_resources_sorted(struct list_head *head,
+ 	}
+ }
+ 
+-static unsigned long pci_fail_res_type_mask(struct list_head *fail_head)
++static unsigned long pci_fail_res_type_mask(struct list_head *fail_head,
++					    bool required_only)
+ {
+ 	struct pci_dev_resource *fail_res;
+ 	unsigned long mask = 0;
+ 
+ 	/* Check failed type */
+-	list_for_each_entry(fail_res, fail_head, list)
++	list_for_each_entry(fail_res, fail_head, list) {
++		int idx = pci_resource_num(fail_res->dev, fail_res->res);
++
++		if (required_only &&
++		    pci_resource_is_optional(fail_res->dev, idx))
++			continue;
++
+ 		mask |= fail_res->flags;
++	}
+ 
+ 	/*
+ 	 * One pref failed resource will set IORESOURCE_MEM, as we can
+@@ -617,6 +625,7 @@ static void __assign_resources_sorted(struct list_head *head,
+ 	struct pci_dev *dev;
+ 	unsigned long fail_type;
+ 	resource_size_t align;
++	bool realloc_applied = true;
+ 
+ 	if (!realloc_head)
+ 		realloc_head = &dummy_head;
+@@ -630,6 +639,7 @@ static void __assign_resources_sorted(struct list_head *head,
+ 		if (pci_dev_res_add_to_list(&save_head, dev_res->dev,
+ 					    dev_res->res, 0, 0)) {
+ 			pci_dev_res_free_list(&save_head);
++			realloc_applied = false;
+ 			goto assign;
+ 		}
+ 	}
+@@ -688,35 +698,58 @@ static void __assign_resources_sorted(struct list_head *head,
+ 		goto out;
+ 	}
+ 
+-	/* Without realloc_head and only optional fails, nothing more to do. */
+-	if (!pci_required_resource_failed(&local_fail_head, 0) &&
+-	    list_empty(realloc_head)) {
+-		list_for_each_entry(save_res, &save_head, list) {
+-			struct resource *res = save_res->res;
++	/*
++	 * Restore unassigned resources before inspecting failures so
++	 * purely optional bridge windows (size0 == 0, add_size > 0) return
++	 * to size 0 and pci_resource_is_optional() classifies them properly.
++	 */
++	list_for_each_entry_safe(save_res, tmp_res, &save_head, list) {
++		res = save_res->res;
+ 
+-			if (resource_assigned(res))
+-				continue;
++		if (resource_assigned(res))
++			continue;
+ 
+-			pci_dev_res_restore(save_res);
+-		}
++		pci_dev_res_restore(save_res);
++		list_del(&save_res->list);
++		kfree(save_res);
++	}
++
++	/*
++	 * When pass 1 already applied realloc_head and only optional
++	 * resources failed, all required resources succeeded and optional
++	 * resources were already tried in descending alignment order.
++	 */
++	if (realloc_applied &&
++	    !pci_required_resource_failed(&local_fail_head, 0)) {
++		list_for_each_entry(dev_res, head, list)
++			pci_dev_res_remove_from_list(realloc_head,
++						     dev_res->res);
+ 		pci_dev_res_free_list(&local_fail_head);
+ 		pci_dev_res_free_list(&save_head);
+ 		goto out;
+ 	}
+ 
+ 	/* Check failed type */
+-	fail_type = pci_fail_res_type_mask(&local_fail_head);
++	fail_type = pci_fail_res_type_mask(&local_fail_head, realloc_applied);
+ 	/* Remove not need to be released assigned res from head list etc */
+ 	list_for_each_entry_safe(dev_res, tmp_res, head, list) {
+ 		res = dev_res->res;
+ 
+-		if (resource_assigned(res) &&
+-		    !pci_need_to_release(fail_type, res)) {
+-			/* Remove it from realloc_head list */
+-			pci_dev_res_remove_from_list(realloc_head, res);
+-			pci_dev_res_remove_from_list(&save_head, res);
+-			list_del(&dev_res->list);
+-			kfree(dev_res);
++		if (resource_assigned(res)) {
++			if (!pci_need_to_release(fail_type, res)) {
++				/* Remove it from realloc_head list */
++				pci_dev_res_remove_from_list(realloc_head, res);
++				pci_dev_res_remove_from_list(&save_head, res);
++				list_del(&dev_res->list);
++				kfree(dev_res);
++			}
++		} else if (realloc_applied &&
++			   !(res->flags & fail_type &
++			     (IORESOURCE_IO | IORESOURCE_MEM))) {
++			int idx = pci_resource_num(dev_res->dev, res);
++
++			if (pci_resource_is_optional(dev_res->dev, idx))
++				pci_dev_res_remove_from_list(realloc_head, res);
+ 		}
+ 	}
+ 
 
-
-> 
->> +	/* The platform structure is allocated with devm_kzalloc() */
->> +	plat = devm_stmmac_probe_config_dt(pdev, td->res.mac);
->> +	if (IS_ERR(plat))
->> +		return PTR_ERR(plat);
->> +
-> 
-> 
->> +static int tc9564_dwmac_probe(struct platform_device *pdev)
->> +{
->> +	struct device *dev = &pdev->dev;
->> +	struct tc9564_data *td;
->> +	struct device_node *np;
->> +	struct regmap *regmap;
->> +	int ret;
->> +
->> +	td = devm_kzalloc(dev, sizeof(*td), GFP_KERNEL);
->> +	if (!td)
->> +		return -ENOMEM;
->> +
->> +	td->dev = dev;
->> +
->> +	np = dev_of_node(dev);
->> +	regmap = syscon_regmap_lookup_by_phandle_args(np,
->> +						      "toshiba,config-syscon",
->> +						      1, &td->emac_ctl_offset);
->> +	if (IS_ERR(regmap))
->> +		return dev_err_probe(dev, PTR_ERR(regmap),
->> +				     "failed to get config regmap\n");
->> +	td->config_regmap = regmap;
->> +
->> +	ret = tc9564_reset_init(td);
->> +	if (ret)
->> +		return dev_err_probe(dev, ret, "failed to initialize resets\n");
->> +
->> +	ret = tc9564_clock_init(td);
->> +	if (ret)
->> +		return dev_err_probe(dev, ret, "failed to initialize clocks\n");
->> +
->> +	ret = tc9564_probe_config_dt(td);
->> +	if (ret)
->> +		return ret;
->> +
->> +	ret = stmmac_get_platform_resources(pdev, &td->res);
->> +	if (ret)
->> +		return dev_err_probe(dev, ret,
->> +				     "failed to initialize stmmac resources\n");
->> +
->> +	tc9564_mac_enable(td);
->> +
->> +	ret = stmmac_dvr_probe(dev, td->plat, &td->res);
->> +	if (ret) {
->> +		ret = dev_err_probe(dev, ret, "failed stmmac probe\n");
->> +		goto err_disable_mac;
->> +	}
-> 
-> Nit: Could this use devm_stmmac_pltfr_probe() and drop
-> tc9564_dwmac_remove()?
-> tc9564_mac_disable() could be registered as the priv->plat->exit
-> callback.
-
-I see stmmac_pltfr_remove() simply calls stmmac_dvr_remove().
-And devm_stmmac_pltfr_remove(), which is set up to be called on
-cleanup by devm_stmmac_pltfr_probe, just calls stmmac_pltfr_remove().
-So (other than the tc9564_mac_disable() call which bulk-disables
-the MAC clocks) that's the same as tc9564_dwmac_remove().
-
-Also, stmmac_pltfr_probe() has a few checks on fields in the
-plat_stmmacenet_data structure before calling stmmac_dvr_probe().
-None of those checks "pass", so a call to stmmac_pltfr_probe()
-is equivalent to a call to stmmac_dvr_probe().
-
-So I would say "yes" I agree that your suggestion would work,
-and the only difference is that the clocks don't get disabled.
-
-To address that, we can change the call in tc9564_clock_init()
-to devm_clk_bulk_get_all() to be devm_clk_bulk_get_all_enabled(),
-and that would arrange for the clocks to all get disabled and
-their reference dropped on device remove.
-
-I like your suggestion, and I'll implement in v2 of the series.
-
-Thanks for the review.
-
-					-Alex
-
-> 
->> +
->> +	return 0;
->> +
->> +err_disable_mac:
->> +	tc9564_mac_disable(td);
->> +
->> +	return ret;
->> +}
->> +
-> 
-> 	Ayaan
-
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
