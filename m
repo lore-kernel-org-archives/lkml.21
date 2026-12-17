@@ -1,86 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522595;
-	b=zJVMA0oznunzm83eNTila7JFA6050inadMGQkGZxcEhNEYGI3F6f8Tpy6PrKqPHb8hKn
-	 Oqp4iMDOpMLVqAKSRqdmQglSKy0fOOMeNEOEse/BzBLUwftyqrYsSoT/bY1pMyhq95sz2
-	 +Br5MYnyDqKl7K+qQYDHdjvyaU+HYbZYLxsvuxbTjTNVR7kJ1Dw7x0tT3VBz+zCOy4Isl
-	 eFA2kcWObF6Vr0NgaOU5Jnbj0gU2Mm+3vDXDVHD2ibDISBf3DLWfJCWY96UfvDQcAyhfO
-	 v6Rj08f6Ksqzsj/kQEs4A5yq4Zw9/v7bGC6jDn9CffjLX1Jrn7JZPwWDTbc3kyAFy1g==
+	t=1797522649;
+	b=Bt64cpidce5ivu/Rkg4wRkmy6tTKm8XOLPrPi/2yFUv3V/h/t+TJEh8fxFuzYihmASLN
+	 W6MWrs8015d5y32urKc+/aW7ZlAtEQt+zw+ugBBUlwAF2/9FqifL52RNYtNwiYxFX1uoY
+	 50QKcEm5LZuTe/D59S/Ss7CF7EQ/ca58PM90sTp5cxsiJv43EKXcYusDn40wGB6DDw6m4
+	 yLXlQOmXBnaDDQDNQQJeEoNRHSE579mG1W1m4eV+dNfk8XWwgPc1Hh50mfs8RFop9v6sC
+	 jVP165p998M44fjZjiIvyoEn7oPCZII/5L+O7mR+bzvtqHnzhT5ogOVS1xIBW07e/Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522595;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YuzFLkWBKrJu9QD1ISEraGqT0WCLBfC/9ehrnilwh6s=;
-	b=R3+TdRsYeI14ebUg0bRxevTyYNbv4gitwluEJwgnDJNnYp8kX5ha3vonpDNyZKKgOaOK
-	 IxI0AI0U7ArfQQE/MuDBl3BUtlyf89GU4cmOmXl8q/hJr4xGXwQs/kgGYuZtXXN1maWih
-	 pPQMZoAxzZU/Lu8Bd4agfvroRx9Ej4mwJ1NSwU5pbE1tqcW8eflXizUGHSlFvlwQERi2a
-	 oHeBmbjzxJvcEpJuaAgjJWTbo6bv9um9uVez7Yj3IUfPfCvqI8X0gBC7Lxd9Ro1XMpo+V
-	 NEN9rzrIs+S7GiXg1LjcjRqS8fdJJusca++eDoylQFjLJaNRe7GLvNBB5ZFATkxVqVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522649;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:In-Reply-To:References:Subject:
+	 Message-ID:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version;
+	bh=YMzUIDiWpJaZmSIjWUtvBIBahiMczyMnvYKtY4rtKGI=;
+	b=pbQuZ5Ehx2jkQBlegwWc7BbyBFnnbOfSfCVyH8fyAzk3ekoEp8ARV/jeUrfz16ahvJnI
+	 zlT87KqmAkFQZMODHxjljdotbPTZvJRCcf89Dm3y+1Sss7cAsP0P87hoYS0DGIklKckdL
+	 Wb3ZJNwTUdIComPCv7ahVfJOkftFTV/9vT0k26b+hAVBWvFY6Uf+MsOb0LzbkABc+x5Fs
+	 JbphGur1mIwrh/jXZbKSHU4VoGXoriG/bu2OB6NWKnOWycLJ8MPgrrG+tbwmoFUE9d93w
+	 I+SjO3QImkYoZbxFTBYL3KQkF1bXbHlsJcB6eNmi1EduYzitq0Qdx9ALCy1YodBPYQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=t92WS8wH;
-	arc=none smtp.remote-ip=203.205.221.202
-Received: from out203-205-221-202.mail.qq.com (out203-205-221-202.mail.qq.com [203.205.221.202])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=l4WKTqB1;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA98606A32D;
-	Thu, 17 Dec 2026 15:49:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA98606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E134606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:50:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E134606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=t92WS8wH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797522587;
-	bh=YuzFLkWBKrJu9QD1ISEraGqT0WCLBfC/9ehrnilwh6s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=t92WS8wHM+qjBghfJa0OpjLlqXpkvQhTqSY8NHPWFks+RHvtAKZ/j2A9LAWitLVYq
-	 FmBUWCyVeOvwRcbHEiUxy2W5YTn1FSvriItubZ94EekC8hxDzeItzpUeZLhOVk7fdC
-	 zkXlsNSk4sCmrtd8/tMib6J+p6hXaa2v6LTxsUNs=
-Received: from dDostalker ([122.224.70.37])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id C6538EFE; Thu, 17 Dec 2026 23:49:37 +0800
-X-QQ-mid: xmsmtpt1797522583tb7z5mdgi
-Message-ID: <tencent_880E665063B7806BEEAFEA102D3671804C09@qq.com>
-X-QQ-XMAILINFO: MOkRGECxX0DNWhuBqlENxS+wL+jMrinu5j4YjC1vLXioL3iyAjaUSDaJP/ws6f
-	 9t/IkXJo8mz63htIWyz8526bVJJcmTkElkJQDRdIEsiyAV/CJJg3S0mUXEYoxM8dg4fF6uTgWvnD
-	 UuP8S4rCy1vefTw9TLSiBgcNQpR72WfrqfZ5N8HNyYGbQU9Cq4uSifGxLgN0cjBG+rVCXA1vJ3sO
-	 RZ/SyQIGiUn/FqaIJOYC+JFfluq9Xjc47X0Rb3YD7aXIFw8iP1JeM9C+lfMBxBkQexBgZdpUHDXS
-	 OLxNYG+lVKooItwGV2QoLLybzwAyL5rTZkI9H43lr3Ng++8JJF2N7MLsWeh3Qw3t8cln3DF0VoRG
-	 iS5KKk95ekCZJfNmvBaBcWGSKmVyN+DlS3rR+7WX6K5is5UZMcbug8MCEPOeLxCWVkZnYjSubMDs
-	 JOjVA2PxDdKDSeihDz702XrTlKhGrEIElzQccN6RE4d/3m6QjfswoHDprGnkFg0eNhexTiBJg7BE
-	 dDMewgwL4eDez+pFbL5HMkIEaT7m/+U/3s9B0bdcL3/4+y84czbSpbImuKKqHcsMHp2ljKbNzrvN
-	 XLDUYy+IWwXYKxkt2tiXomN8Qm5QtoyI+EypE20bpyRQfAXBTviXwJJo24C68VnzqcO6Le/O2OV8
-	 cOfbAk9MNn9X5vj3m4pVH+myeqB6spvrUdjbITS4midg/a65Ni/x4mj/Jde+12GGgLgQs3z6wCW7
-	 vpYLV5L7sSx2xPZeALV2jLTnQX6/j6aSFLjrO59gh83gmf7aPlPB9mSLiTcPtOykyk4j0WX4EnYo
-	 wiYyUPidpf8paUJwPaJMW6qKZXieqgbM8Wlxto2izR1hwpPa+SMuiXFA58BnbgC/OXvjPHZiHOSC
-	 8HIbgNoTrrLvRdyxSGPHWW9xWy11hzNXUvxxS2R8Pxl6apPYElJ9NA0Miml36VQqEzoAZAdoTI2l
-	 MVOn91pqnmkK9wNiznkuQZgCrsOzm5JB40mZNSYGMnqJGy7JrGs/kQKkO+Q3dVQRZ6evKDkTj3xi
-	 MswSvuk+F1OUc6+lAzslG6f7IYg19onX5xOizXdG/viKsiwNLcivMIfP/E0fQP9Oby5PhFLZXPlI
-	 WHxu3oIAM25oeVGz4CZqG2Bd55t/vr1ooNDTcsUl8kNTQyhlEKqFd/sHZ0xZQAEyejzLnJk/JYdJ
-	 TVeyY=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-Sender: ddostalker@foxmail.com
-From: Ronghan Yu <dDostalker@foxmail.com>
-To: alexs@kernel.org,
-	si.yanteng@linux.dev
-Cc: chao.liu@processmission.com,
-	wy@wyuan.org,
-	dzm91@hust.edu.cn,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ronghan Yu <dDostalker@foxmail.com>
-Subject: [PATCH v2 2/2] docs/zh_CN: translate bpf/prog_lsm.rst
-Date: Thu, 17 Dec 2026 23:49:35 +0800
-X-OQ-MSGID: <20261217154935.111292-3-dDostalker@foxmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217154935.111292-1-dDostalker@foxmail.com>
-References: <20261215172340.944876-1-dDostalker@foxmail.com>
- <20261217154935.111292-1-dDostalker@foxmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=l4WKTqB1
+Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHF9MN23341538
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:50:47 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=YMzUIDiWpJaZmSIjWUtvBIBahiMczyMnvYKtY
+	4rtKGI=; b=l4WKTqB15h55QqPV7Dd9oHCE6EwaWh3lMC6CIS5+tRa7c+pJge9Y4
+	RhxTOPEpR8snZ4tHQ4Qapk6Ve8jMgfMf/QfOVfIjx4Y2LREkDE8r7DzlQiNaT4CP
+	7MXJ8roxZL+6+717aRRV7laSHXH7pCUebrrbV4u6xA9j5US+22mRKwkJn9B10ne8
+	ENEwHFhFzUt9m98za7I97cqP40TG9gTyH46rdWlCcyRXTKcn1i6d7WhCVE9qWtR0
+	8aSTFZcT9HOuB0lOeKu6+p3NnDrXuN1MUc1OEFgPJvEwQ90V1AqP2luw81Lv+lbm
+	/Ydmbv6Ub+HSgg2VujyOZykofG+v6Wbhg==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jkh83kwux-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:50:47 -0800 (PST)
+Received: from twshared98031.17.frc2.facebook.com (2620:10d:c08b:7f::3696) by
+ mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.58; Thu, 17 Dec 2026 15:50:46 +0000
+X-ThriftRelayHost: devbig197.nha3.facebook.com
+Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 85A8330D6EDD3;
+	Thu, 17 Dec 2026 07:50:44 -0800 (PST)
+From: Keith Busch <kbusch@meta.com>
+To: <kbusch@kernel.org>, <hch@lst.de>, <shao.mingyin@zte.com.cn>
+CC: <axboe@kernel.dk>, <sagi@grimberg.me>, <linux-nvme@lists.infradead.org>,
+        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+In-Reply-To: <20261122224829803Cnc907ditjVjp2YzW1gmE@zte.com.cn>
+References: <20261122224829803Cnc907ditjVjp2YzW1gmE@zte.com.cn>
+Subject: Re: [PATCH v2 0/2] nvme: ZNS append limit and FDP feature decoding
+Message-ID: <179752264453.3006236.161924078110868245.b4-ty@meta.com>
+Date: Thu, 17 Dec 2026 07:50:44 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,288 +79,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.13.0
+X-Authority-Analysis: v=2.4 cv=fe04WEQF c=1 sm=1 tr=0 ts=6b2404d7 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22
+ a=1RTuLK3dAAAA:8 a=VwQbUJbxAAAA:8 a=1ac-sG6AmqdW19GXgkcA:9 a=QEXdDO2ut3YA:10
+ a=kRpfLKi8w9umh8uBmg1i:22
+X-Proofpoint-ORIG-GUID: 25T4trd4tXRfqkbm5Mnwb4NWznvT1DCB
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfX1x0J4AvwEL9T
+ lxSXsM6Q5SETnHIuWcxk0onm/H6NImabARM9/wSS+qz9s0rpjKPyQgGPIka6fcvuRYF20L2AAIc
+ lHp2ymeOnxCCUl/5uPSyrubxDssrkoa/9gxhrcSBeKqZlAfnn6DHuHoosIkZwjEIBIKr1pqr123
+ VtNV1gxajezIXk2/x2pV5eDKreCvvihOvwEIbqqFATEC0fVibbvyj/RzRKioKwbL4Hk4iSZc8Vf
+ +H6CYfu7ryVrlEd3NtBsZlt5Fjakxav0gQPhKdgMhKxPKHryWtYKSfChgmOVhnMEiWpESv34D/J
+ 0xEQIZsrj6I3R93K2ggE/RU51pqKRSHEwtnixKlg4q+FEnUM28N2e7Q69bI3/ZAJ7EabPxllX35
+ hhCwC6s15uQBvq9Oee82QNx6pwGqVmda4cNWMFofVxueXSFoXdgjUlclq8jZWrAtQYIVHRTCNFm
+ 08Rq8xP1yY2z793BeAA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfX4wbSykA9n0g+
+ 3I4Wi3r8bu+0mFkaiNOzCHOkubEe/eKiL6uR+87cNbFI/c1xYJKut+Un5Nui8DDuGu+Gp4Q8KdJ
+ gJ/1iA2zzWzbFJa1NnO2xuwpHnhhwgA=
+X-Proofpoint-GUID: 25T4trd4tXRfqkbm5Mnwb4NWznvT1DCB
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 
-Translate Documentation/bpf/prog_lsm.rst into Simplified Chinese.
-Add the BPF and program type indexes so readers can reach the new
-page from the subsystem API documentation.
+On Sun, 22 Nov 2026 22:48:29 +0800 (CST), shao.mingyin@zte.com.cn wrote:
+> Two fixes from the [PATCH 0/5] nvme series posted on November 15 are
+> resent as a second revision.  The other members of that series are
+> settled: 3/5 "nvmet: validate the LBA format count of a passthrough
+> namespace" was applied as e52b8562e2ad, 5/5 "nvme: bound the reservation
+> report retry loop" as b80093c7d0aa, and 2/5 "nvme: map passthrough data
+> when the length is nonzero" is withdrawn, because reusing a command
+> structure for a no-data command regressed from success to EFAULT.
+> 
+> [...]
 
-Translate through commit 6d2ed653185b
-("lsm: move hook comments docs to security/security.c").
+Thanks, applied to nvme-7.5.
 
-The author reviewed the draft. Codex helped format the documentation
-and check technical details. Verified with a full "make cleandocs &&
-make htmldocs" build without new warnings or errors.
+[1/2] nvme: zns: reject an out-of-range zone append size limit
+      commit: 41a438fa984676871f70ddf1c68a1a455cf95758
+[2/2] nvme: decode the FDP Get Features result as a dword
+      commit: d1c259851eed852156fdae285e9157f0e9ac8148
+--
+Keith Busch <kbusch@kernel.org>
 
-Signed-off-by: Ronghan Yu <dDostalker@foxmail.com>
----
-Changes in v2:
-- Add TODOList for untranslated entries in zh_CN/bpf/index.rst.
-- Run a full "make cleandocs && make htmldocs" build to verify.
----
- .../translations/zh_CN/bpf/index.rst          |  46 ++++++
- .../translations/zh_CN/bpf/prog_lsm.rst       | 152 ++++++++++++++++++
- .../translations/zh_CN/bpf/programs.rst       |  18 +++
- .../translations/zh_CN/subsystem-apis.rst     |   2 +-
- 4 files changed, 217 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/translations/zh_CN/bpf/index.rst
- create mode 100644 Documentation/translations/zh_CN/bpf/prog_lsm.rst
- create mode 100644 Documentation/translations/zh_CN/bpf/programs.rst
-
-diff --git a/Documentation/translations/zh_CN/bpf/index.rst b/Documentation/translations/zh_CN/bpf/index.rst
-new file mode 100644
-index 000000000000..751904f2c063
---- /dev/null
-+++ b/Documentation/translations/zh_CN/bpf/index.rst
-@@ -0,0 +1,46 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. include:: ../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/bpf/index.rst
-+
-+========
-+BPF 文档
-+========
-+
-+本目录收录了 BPF（伯克利包过滤器）的相关文档，
-+重点介绍扩展 BPF（eBPF）。
-+
-+内核侧的 BPF 文档仍在完善中。Cilium 项目也维护着一份
-+`BPF 和 XDP 参考指南`_ ，其中深入介绍了 BPF 的架构。
-+
-+.. toctree::
-+   :maxdepth: 1
-+
-+   programs
-+
-+TODOList:
-+
-+* verifier
-+* libbpf/index
-+* standardization/index
-+* btf
-+* faq
-+* syscall_api
-+* helpers
-+* kfuncs
-+* cpumasks
-+* fs_kfuncs
-+* maps
-+* bpf_prog_run
-+* classic_vs_extended.rst
-+* bpf_iterators
-+* bpf_licensing
-+* signing
-+* test_debug
-+* clang-notes
-+* linux-notes
-+* other
-+* redirect
-+
-+.. _BPF 和 XDP 参考指南:
-+   https://docs.cilium.io/en/latest/bpf/
-diff --git a/Documentation/translations/zh_CN/bpf/prog_lsm.rst b/Documentation/translations/zh_CN/bpf/prog_lsm.rst
-new file mode 100644
-index 000000000000..f58d0b1162f8
---- /dev/null
-+++ b/Documentation/translations/zh_CN/bpf/prog_lsm.rst
-@@ -0,0 +1,152 @@
-+.. SPDX-License-Identifier: GPL-2.0+
-+.. Copyright (C) 2020 Google LLC.
-+
-+.. include:: ../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/bpf/prog_lsm.rst
-+
-+============
-+LSM BPF 程序
-+============
-+
-+特权用户可以用这类 eBPF 程序在运行时对 Linux 安全模块
-+（LSM）的钩子进行插桩，以实施系统级强制访问控制（MAC）
-+和审计策略。
-+
-+结构
-+----
-+
-+本例中的 eBPF 程序可以挂载到 LSM 钩子
-+``file_mprotect`` 上。该钩子的原型如下：
-+
-+.. c:namespace-push:: zh_CN
-+
-+.. c:function:: int file_mprotect(struct vm_area_struct *vma, unsigned long reqprot, unsigned long prot);
-+
-+.. c:namespace-pop::
-+
-+其他可插桩的 LSM 钩子见 ``security/security.c`` 。
-+
-+借助 :doc:`BTF </bpf/btf>` ，挂载后的 eBPF 程序
-+无需包含内核头文件即可访问自身的上下文信息。只需在程序中
-+声明相应的结构体，并列出需要访问的字段。
-+
-+.. code-block:: c
-+
-+	struct mm_struct {
-+		unsigned long start_brk, brk, start_stack;
-+	} __attribute__((preserve_access_index));
-+
-+	struct vm_area_struct {
-+		unsigned long start_brk, brk, start_stack;
-+		unsigned long vm_start, vm_end;
-+		struct mm_struct *vm_mm;
-+	} __attribute__((preserve_access_index));
-+
-+.. note:: 字段的声明顺序无关紧要。
-+
-+如果在构建时能获取 BTF 信息，还可以用以下命令生成
-+``vmlinux.h`` ，进一步简化上述步骤：
-+
-+.. code-block:: console
-+
-+	# bpftool btf dump file <path-to-btf-vmlinux> format c > vmlinux.h
-+
-+.. note:: 如果构建环境与 BPF 程序的部署环境相同，
-+          可将 ``path-to-btf-vmlinux`` 替换为
-+          ``/sys/kernel/btf/vmlinux`` 。
-+
-+在 BPF 程序中包含 ``vmlinux.h`` 后，
-+就无需自行定义这些类型。
-+
-+使用 `tools/lib/bpf/bpf_tracing.h`_
-+中定义的 ``BPF_PROG`` 宏声明 eBPF 程序。在本例中：
-+
-+* ``"lsm/file_mprotect"`` 指定程序必须挂载到
-+  哪个 LSM 钩子。
-+* ``mprotect_audit`` 是 eBPF 程序的名称。
-+
-+.. code-block:: c
-+
-+	SEC("lsm/file_mprotect")
-+	int BPF_PROG(mprotect_audit, struct vm_area_struct *vma,
-+		     unsigned long reqprot, unsigned long prot, int ret)
-+	{
-+		/* ret is the return value from the previous BPF program
-+		 * or 0 if it's the first hook.
-+		 */
-+		if (ret != 0)
-+			return ret;
-+
-+		int is_heap;
-+
-+		is_heap = (vma->vm_start >= vma->vm_mm->start_brk &&
-+			   vma->vm_end <= vma->vm_mm->brk);
-+
-+		/* Return an -EPERM or write information to the perf events buffer
-+		 * for auditing
-+		 */
-+		if (is_heap)
-+			return -EPERM;
-+	}
-+
-+``__attribute__((preserve_access_index))``
-+是 Clang 的一项特性，允许 BPF 验证器在运行时根据
-+:doc:`BTF </bpf/btf>` 信息更新字段的访问偏移量。
-+BPF 验证器还会利用类型信息，检查 eBPF 程序对各种
-+类型的访问是否合法。
-+
-+加载
-+----
-+
-+通过 :manpage:`bpf(2)` 系统调用的
-+``BPF_PROG_LOAD`` 操作加载 eBPF 程序：
-+
-+.. code-block:: c
-+
-+	struct bpf_object *obj;
-+
-+	obj = bpf_object__open("./my_prog.o");
-+	bpf_object__load(obj);
-+
-+使用 ``bpftool`` 生成的骨架头文件可以简化加载过程：
-+
-+.. code-block:: console
-+
-+	# bpftool gen skeleton my_prog.o > my_prog.skel.h
-+
-+包含 ``my_prog.skel.h`` 后，调用自动生成的辅助函数
-+``my_prog__open_and_load`` 即可加载程序。
-+
-+挂载到 LSM 钩子
-+---------------
-+
-+可以通过 :manpage:`bpf(2)` 系统调用的
-+``BPF_RAW_TRACEPOINT_OPEN`` 操作将 eBPF 程序
-+挂载到 LSM 钩子上。更简单的做法是使用 libbpf
-+提供的辅助函数
-+``bpf_program__attach_lsm`` 。
-+
-+调用 ``bpf_link__destroy`` *销毁*
-+``bpf_program__attach_lsm`` 返回的
-+``link`` ，即可解除程序与 LSM 钩子之间的挂载关系。
-+
-+也可以使用 ``my_prog.skel.h`` 中自动生成的辅助函数：
-+用 ``my_prog__attach`` 挂载程序，
-+用 ``my_prog__destroy`` 清理资源。
-+
-+示例
-+----
-+
-+eBPF 示例程序见
-+`tools/testing/selftests/bpf/progs/lsm.c`_ ，
-+对应的用户空间代码见
-+`tools/testing/selftests/bpf/prog_tests/test_lsm.c`_ 。
-+
-+.. Links
-+.. _tools/lib/bpf/bpf_tracing.h:
-+   https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/tools/lib/bpf/bpf_tracing.h
-+.. _tools/testing/selftests/bpf/progs/lsm.c:
-+   https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/tools/testing/selftests/bpf/progs/lsm.c
-+.. _tools/testing/selftests/bpf/prog_tests/test_lsm.c:
-+   https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/tools/testing/selftests/bpf/prog_tests/test_lsm.c
-diff --git a/Documentation/translations/zh_CN/bpf/programs.rst b/Documentation/translations/zh_CN/bpf/programs.rst
-new file mode 100644
-index 000000000000..f15523974746
---- /dev/null
-+++ b/Documentation/translations/zh_CN/bpf/programs.rst
-@@ -0,0 +1,18 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. include:: ../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/bpf/programs.rst
-+
-+========
-+程序类型
-+========
-+
-+.. toctree::
-+   :maxdepth: 1
-+   :glob:
-+
-+   prog_*
-+
-+所有程序类型的列表见 :ref:`libbpf` 文档中的
-+:ref:`程序类型与 ELF 节
-+<program_types_and_elf>`。
-diff --git a/Documentation/translations/zh_CN/subsystem-apis.rst b/Documentation/translations/zh_CN/subsystem-apis.rst
-index 62680243e799..4f5146b6a298 100644
---- a/Documentation/translations/zh_CN/subsystem-apis.rst
-+++ b/Documentation/translations/zh_CN/subsystem-apis.rst
-@@ -87,6 +87,7 @@ TODOList:
-    PCI/index
-    peci/index
-    usb/index
-+   bpf/index
- 
- TODOList:
- 
-@@ -100,6 +101,5 @@ TODOList:
- * hwmon/index
- * accel/index
- * crypto/index
--* bpf/index
- * misc-devices/index
- * wmi/index
--- 
-2.56.1
 
