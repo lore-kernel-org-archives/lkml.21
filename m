@@ -1,115 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508258;
-	b=nFn5OOBNp/WBtTr6Q70YvK5HmQKHjWF4dZ0ZqyA5EJdKeMQV5SUhqf8+T3ojwUIwtgye
-	 ZPJyCJeYF3rrdZ0DkpH2ydCzzaFK3UBE1/R6euzq44BsSnYNUoeRhrgG4sHYLTs/4Xauv
-	 pw1aPW+dy58zhJk/ngmtKVqA+BQdU8geNX0uvHSEGrqiAtLVBEWOUuDyF4Xck9smd78aC
-	 gB00qHExgfJ8x1sqjurtmskv7r/VmbMNK1vvHbtuM3dwM6eNeGfIiIjY/FzezqIb+7cip
-	 G29a022Q7HEsdJYa5MbD2xzrDTQH/H9HDzQTx9EUvswQaV6EST+EnOsV1hTJug5nDVg==
+	t=1797508338;
+	b=uPGqZDnb7sJmxM2fPoBYI0M+wUMYJHNcXb058k4vrv1UaNoRMEBDdv+GyY4o4z+cBg9F
+	 GgtbM31Kkig4Ftycv+2Ssl92Mu1Au0EPtUTCyRPkT8MxWXSbbpLkRNNHRCYxzsVLgtuJ5
+	 JzgKNoJ1AcCEP0HecaenQ3c4okek1qI40MADW2QmerXbNvBTOoJUywbP/f7m5SZL0MGtd
+	 tfMtA1vOnJGnRphoiykqpqZlARxQDEK/OvqC7EKgwLIuLzS6k4BHMnw5GJQrfLx1uW9Av
+	 gEYM2pFErR6aH84PtwErszPK6Pf0sy7DLARq54kbyXSkNMo5mmLF++wQWmYMQ5vgz8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508258;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rleF5RkIu3Wpe1G4Cosfs7zxpf9eSnU7M/y3nTr6E2o=;
-	b=rR0uEuwvaoBmBZFbTdEjurbFQaP82c6z96mANBNyl6pBzMW0LU+GhwDcKtvs+8I6ttcD
-	 MCiOmK0XbWEbvk3oXw/3GOehq2dP+xMMAHXtpjuUqxXoEyCc63JrQHXy3Rn/0R5A7GM54
-	 YgxpfrOO/gnIOEFDHPZxSKjaGR8486Zl8jtIxeLjKih5u1FRo8XpvU16ElvzzNn7OKGLQ
-	 aiJ0cfw7cC+LinlqjrbxRDF69WlZlSsFlMsm2W2ACW6cxxOYrSLBFO/zfIpDZiLao7P5q
-	 J+e6upAG3+lemyATndbbMa2h+5yqSOkKFZpUQYYA+KN6efyjDBBjp0fA8UjCO82vECA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508338;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=;
+	b=Mi7H9FyLIPzocOlrD0AOci9em7YotOkb6+kUK6aS2H+ETucF5K1glo/iAAHCvMtG/Bjf
+	 BPml9mSotd11jIwAzsHdnkrXnkl3edXQEBM0TN2goAQtmFAZa7xOWRnzXR2kZYfXx5ywc
+	 g8/Oc8R+iQ+JPTVLdddbty8PJ+ZHUE2delkAICQS6vgYykiJygtdFR8O57ScuUS++1ruJ
+	 6CJAOL1UCq3E7qDGX9ZP8fXpqTZD9gWh90LItMav8Y7hxpIgE6tLISQfUzjuLqtaaaYCZ
+	 VlDuDTdJW8HOJi+CbYH0su3Mj3bu+BPj05nh6MayMm+aJVq46N2BUSlf487Nzsksciw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=fPfzYgq0;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0EDAW++P;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=lTicy0Rx;
+	arc=none smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1159D606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:50:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1159D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDC5606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CDC5606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=fPfzYgq0;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0EDAW++P
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id 7B7101D00118
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:50:57 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 06:50:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797508256;
-	 x=1797594656; bh=rleF5RkIu3Wpe1G4Cosfs7zxpf9eSnU7M/y3nTr6E2o=; b=
-	fPfzYgq0Y8Fvhyvetbriho5OokpqChPCW6nIjUYo2Pl4z1FZq3hSSsM2wSlXEHEP
-	7BVA9/zP7EZNCQDR4cBaA/1BtlQitCWPZg7ryAe4pY2ICxn0vyzZkcF8KXzuntLa
-	UdRyb+8fQ08FcuHObGsUaYHdL3qNvcteE0Ry5pMWODAdrttvUSc2ha9KIHLwhlrZ
-	+EUcy4QRKafhIpSztksX99GlL8bEhJ3Ov5h/pbQV+vjzJpVicMQNx9503AN6oaK9
-	rSHUMFRjTf9Iusj7qh+OXfhsfER2JA3txjF9icEVpRYcZKmBLPjnLW3+mZmmKodX
-	JVqz14pksFFwGti8XZFdqw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797508256; x=
-	1797594656; bh=rleF5RkIu3Wpe1G4Cosfs7zxpf9eSnU7M/y3nTr6E2o=; b=0
-	EDAW++P2sRZeLWeQUaJ5XJxMQ1c0mYQM07DPxhfBZJHdRtb8cenLvQygpZkcYZa1
-	XvoWG6ZHxcB07MYX0UQSy0tYd4b98sOijoJ747olf5+hQ9CkgSaVUACYeeSKpUp7
-	Ge8WzDXMN8bIE0RwNycSKJ6C0h+DFfmLwrP7GhjlLEjppBnR2EL293GMFQYcR1Qe
-	U8HjE7MG4ohmPJcsUz6pEjlfCLTRBfeMJNkcCRVOzjdeqaOrw6QtxwIa6wkzn3VV
-	JAEpLceryWusb1zMbwB5Pvwf8dGreXShu5j/E6VBdz5RQ4+xqAP3+DCIOKM3bEG3
-	kA2cOn6DENQH7qiUrQC0A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797508256; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:FeLbQm24cDx9Y4t2pqnlngDLgXFvATbF4ajfBzTbr5BdjBt
-	rfjQJ2mS5rlJtrzX2O/kHGN2LFb65qtFkuiLshGMLLhodSeCbTEHHAXu3ulUYVpY
-	lKOHmSLcstfGIUhhN2uBZcI3yaxBGswvCFjvv868h+3UqYBDxqN9+L34K7QTweRg
-	U4lAfsrZQVnQp9ZO/QLiq3ESMqhlDG1iR17cWrNYkaaa/ou5j34CHeP2TLyAUF1S
-	/43BPXoNObbCUTY1Vkayymr4VeGp9McA4h37YOEIQbYMVozmg6EWlELtx22Gn/v4
-	ZuLGRzQOGjfLEYsahrNEHq9QZWwQlT5nYAkczlw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:T7ucjwlj1orBdBLfL1CBJ7Cva893cK0+bvOpHqK+wjE=:1V+/5wDUvioRNoU143c9XyArdDQTcFgnL1lqIEk77e0=;
-X-ME-Sender: <xms:n8wja9ewy_HuZPXQ1NuKZcly9Tz05wHIUClUFwKXke5tdZKVfJRI8Q>
-    <xme:n8wja3HE0kjHbK35efp54uKF_c5QsNmVVd2jyUvaIqtF1OHGgJLxzKwnRn__6xqTl
-    rOC1oNafDQcb-qAkVxQFKDa6mU3Bpr4xH7XDi0Pqiei9cp2Gc-crgXH>
-X-ME-Received: <xmr:n8wjayARe3169YGb6qwBZncO7lZaO-DapkYZfAF5ET7ays7RdTPsjTkXeQFFFutpGg4JXJjN8DWHgRD-xDYev6gdLqCQ6LzH>
-X-ME-Proxy-Cause: dmFkZTGgHkzSEHdf+zapyPLVM3eOt2G1p4PXFBblPZvWsMxk05eh/rXp7Tqy2wV5WZq8P+
-    bkfi6k+reEw3avPi4WGyGEwmu2od0Y9tSxMktfqsE/UhAQZ9c/W4NxTuh1kGrDuhYNpMVr
-    xE8mT5bE55jFyCgcMgXv8eSdGh9IU5XF0KC7ewDazWyCMPPykeEBSQFi5x8TD/NO9cdNU3
-    SdcGlwFo7ieuAXRikphmQKJwpXVIauwZ63ynTOJ/ujS17uAQAyYOgwoHWDvgkKWFHC1FHW
-    lvOQ6nE9b8glQgqn3IySvfL1G70dYyAym6e3vE0cdZbY9Jogq6496QAVnynax7BA0nXGVj
-    v09nXUcBsRImTf6qbtkRG31C4VM6Z43aBl797yzHmkUEH7397W9mI7nPmIMJ7zgLIbz9NH
-    KVHmaXZrZo4w9lt632ImMqaMzYGZp0Ez2T0UzQxWj5nRCkdXa/PUweLbZctbIRQLirXq4K
-    k21+6oIBz6UNI71v3sNL3ycOoCiEyUqiLOZYolEPLHhbum34aSYr0kN3DlgQz4eNjwsWtY
-    TwYFMrXvoLvJQCaQuxl5wFY3euNO41l0r82D+eG/HX4TV9g/Ls5MwQ6eGYw+gFsNssxkTX
-    0Mj+nMBShIRsHNquQ8eLJMQvNX+9xgUh7gxE3TbnOugBwdWod376Zrf0MKPA
-X-ME-Proxy: <xmx:n8wja670u9sIS2OJggX81qnW11bbjQcwbBjqVRIf1ErmIpwaMSbnIw>
-    <xmx:n8wjaxk7r1wlm0zJHwD_nVFwiqqnwTsZuQC1hQJGTBA6VJuWn3rXbw>
-    <xmx:n8wjaz42HM9Nvj6s0AZmqRPIiGSTNwtsThaK31qKnNhc7hacNtnUpQ>
-    <xmx:n8wja_XtsFbJsYcCBLd3mHPsleIX9Kdzj4f96afttQE7nogmHeIvKQ>
-    <xmx:oMwjazzgaj436okGPAfgc39gJZjoTnUkR5P-uftIx5mCG3r93MevI415>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 06:50:53 -0500 (EST)
-Message-ID: <dcb7d628-4344-409b-9c3c-a9b27d54745a@pobox.com>
-Date: Thu, 17 Dec 2026 03:50:52 -0800
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=lTicy0Rx
+Received: from mail-lj1-f198.google.com (mail-lj1-f198.google.com [209.85.208.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 56246401D2
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:52:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797508329;
+	bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
+	b=lTicy0RxVKL/fKaeEBMDmAm1GGhLDSRQEIyae4VGehGyioFxry1IfwLtFL5ZwLE1g
+	 daNU0NdyrmtGELeXQVGZjDU4ZMtpVo5ryXT1o+StiK8lB4SDR9XJdfPgMK4+8o1eBw
+	 tWlZO/uweqJoB1rkDPwXU4p7E65OgHzRKO1tSC84febY1WGIBoN2mgfvvurWrnekfx
+	 V1LaqnNbfTTs5za2Eh4fDiQc+bJQo5094qUHAuII8RxsGCtpPlAtDuaqAhGJcdGz8x
+	 pQbN9hbXWbf0Od9ai0xdw0lnmaEZEidHO8t2BpTNInrFtrleEIiAVuREFmL8uc8hqU
+	 TNAVOd9Da5FGDIpRoXXVlrvun0QJrRroZMszsMZF2zaNy3SXNdBlNA7SpEYR4+tZyB
+	 Ep8mXn2cJFzgANXdIpNmpNsZGMoJTc2nZDAZ4pUlm/mR/UWXZZcEQOu9zyZ1AbUdgs
+	 uAVYJdLa+V9uO6fX63RzU+BTr204laFY7cc8q/4UTiwrM19QWaG20kOyqb1Wd/IfJ9
+	 nk1Dw5gnneFfxKle99mTrzeU/Ws69/17fmd+BWkXcInDpn4RVVIldewcJdmCInGmFQ
+	 zL/+qubMvuxCS7+ql9OjrCHhyAwr6tAD5jY3udYB0fVQOx7/zp97LDyczzss5yjRZa
+	 BQHNWKQKSbYmX8dy6E32dKYI=
+Received: by mail-lj1-f198.google.com with SMTP id 38308e7fff4ca-3b9a89ea8easo2623471fa.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:52:09 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797508328; x=1798113128;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3wVcGGhlhStcRL0Du6JRzbauPa0XBn2nuhxm5UOT1fg=;
+        b=fDkPfU6P4XCS6jL5o69sfrM3MyKyvCLsistSeNQqGp24JINcszDy2B3JXvtA9pCmkL
+         PfU9eb90Vm3Xe//yjug0AzF4ynu7PgzUBLA4278QueK/QAlFphSm7tBHLYrGWkqtAn0s
+         pctdzbA/XPKGb9duUBe4FtAWMjVbay5Ri7d/X8+XdBaOqvnGnuXQxXXLohE+UYBZw2eM
+         AeL55Xyc43fOgZxnjZC+cRp9ycjGtj5KHk+pIBREsBittZdFZljPiwt5a6XozzS2CI8L
+         c7UZIpuoUTl5MVmODoX/Gu9xnhimuNkQfDvaHvGX1YcIymMu8an5e7XzOXkaf0EtjIz6
+         Hxwg==
+X-Forwarded-Encrypted: i=1; AL+hErH2/yv9a+MOoPuFrESfffUoqgHMaFvxS0BfGx2GvxLP2mPGB1DJKn12kUA/JDv4I3Um2vvrZgGwEHSq23U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7FbLnW7weD/j9LCqueW4FkntIQ+0xDAATAGGSunHBIGER9Bqa
+	R3/yHBZa/7nYYXkcApr1GhwC7y5ghJGH2Yj1sVdpbL2lo9L9vMk/M8m8TcEbM7sAqqBrh6t/LDE
+	AORvuXEdjl9jdZ5l1aRdxnBvsaTotfTwHq/WD/Bctebq0Vje7jrawyRXYobSZWCT8nSEhe9w3L2
+	Z5xW+4uw==
+X-Gm-Gg: AZFdTZeYLXrPpCXK/qd8QoJRQo2yzRcyJAr2PwKwfRJj2QP/IjOuPPZoQ2xc5w1x5OE
+	f0llWxcbn9WkWKf6Yq5BXCFEWuu5a4sMB0MG7QddP3pGtwpcFKdlaEIeNXx9kzngCcSinXw3hta
+	0tRak2hAACmPWbA4RsFlsyxUn/GnAGM+alFq0CvqYHiT0hub9nQglZuk3DIJEFW+h4BBAGUZdA9
+	xK4jwZY/jP9LzlN2iqvVChUylnSSTfBy56IbAO+pCvqyLtgXta2XqPdStmDcH2UNEFJ7Rmtjisl
+	oruC4yGwpL5zRfCSTrRuGTaiAx6pTnTvMtzk86dkzWlqsWlzu3Kg0uwCATrZDqLtdEyaKENJS+c
+	i5KqFYPf6Fq/N1UpgfzGTo999gDKy18y4Fua9dzXptfeuzJysFnnjeyh4uE7qEnjJxEt/PjuYCl
+	91RC4hDqG0Mmz1igKgHY2ET3bzQKzsyu6uxx/vsgESZrrtXJa5fA6Tovx+HCZCJWdWG3ZMpHanf
+	uGOEtM/BWq9
+X-Received: by 2002:a05:651c:a32c:b0:3ac:429f:6d99 with SMTP id 38308e7fff4ca-3bba1c52ff7mr4514731fa.2.1797508328635;
+        Thu, 17 Dec 2026 03:52:08 -0800 (PST)
+X-Received: by 2002:a05:651c:a32c:b0:3ac:429f:6d99 with SMTP id 38308e7fff4ca-3bba1c52ff7mr4514641fa.2.1797508328150;
+        Thu, 17 Dec 2026 03:52:08 -0800 (PST)
+Received: from localhost ([2001:67c:1560:8007::aac:c3b3])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bc43bd1281sm351711fa.31.2026.12.17.03.52.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 03:52:07 -0800 (PST)
+From: Krystian Kaniewski <krystian.kaniewski@canonical.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Michal Simek <michal.simek@amd.com>,
+	Harini T <harini.t@amd.com>,
+	Tomas Melin <tomas.melin@vaisala.com>,
+	linux-rtc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Krystian Kaniewski <krystian.kaniewski@canonical.com>
+Subject: [PATCH] rtc: zynqmp: reprogram an implausible calibration at probe
+Date: Thu, 17 Dec 2026 12:52:04 +0100
+Message-ID: <20261217115204.3539127-1-krystian.kaniewski@canonical.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,53 +112,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145245.998752809@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/16/26 6:44 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.1.196 release.
-> There are 540 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Fri, 18 Dec 2026 14:51:49 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.196-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+On boards without an RTC battery, RTC_CALIB_RD holds an arbitrary value
+after a cold power-on instead of the reset value 0 given in the Xilinx
+RTC driver headers. On KV260, 0x001fffff and 0x001fffbf were read, i.e.
+max_tick close to 0xffff. Since commit 07dcc6f9c762 ("rtc: zynqmp: Add
+calibration set and get support") probe programs the calibration only
+when the register reads 0, so such a value is kept. The RTC then
+increments its seconds counter about every 65536 cycles of the 32768 Hz
+oscillator instead of every 32768 cycles and runs at about half speed.
 
-I tested 6.1.195 + stable-queue as of commit
-ac050406152a1e564a64355d3430e2aba612d01f ("6.1-stable patches"). This
-includes all of the changes after 6.1.196-rc1, as of this writing.
+Keep a retained calibration only when its max_tick is within 1% of the
+nominal value, derived from the rtc clock or the calibration property,
+which is far beyond crystal compensation, and program the nominal value
+otherwise. A calibration set through set_offset within that range is
+still preserved across reboots.
 
-Tested on my Lenovo ThinkPad T14 Gen 1 and 2 virtual machines (1 arm64,
-1 amd64). Working well, no regressions observed.
+Fixes: 07dcc6f9c762 ("rtc: zynqmp: Add calibration set and get support")
+Signed-off-by: Krystian Kaniewski <krystian.kaniewski@canonical.com>
+---
 
-Of particular note, the amd64 VM I tested has an f2fs root filesystem;
-I have confirmed that this kernel fixes the 6.1.191-6.1.195 f2fs oopses.
+Notes:
+    Tested on KV260 with this change backported to a 6.8-based kernel: after
+    a cold power-on without a battery, probe reported "Invalid calibration
+    0x1fffbf, setting 0x7fff" and the RTC advanced 60 s per minute instead
+    of 30 s. The mainline version is build-tested only.
+    
+    The 1% limit is a judgement call: set_offset accepts any max_tick from 1
+    to 0xffff, so a deliberate offset beyond 1% would no longer survive a
+    reboot. Crystal tolerances are in the ppm range, so 1% leaves a wide
+    margin while rejecting the observed values.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+ drivers/rtc/rtc-zynqmp.c | 29 +++++++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/rtc/rtc-zynqmp.c b/drivers/rtc/rtc-zynqmp.c
+index 5bcb7536e973..9d063b9c1fa9 100644
+--- a/drivers/rtc/rtc-zynqmp.c
++++ b/drivers/rtc/rtc-zynqmp.c
+@@ -44,6 +44,8 @@
+ #define RTC_FR_MASK		0xF0000
+ #define RTC_FR_MAX_TICKS	16
+ #define RTC_PPB			1000000000
++/* A retained max_tick may differ from the nominal one by up to 1% */
++#define RTC_CALIB_TOLERANCE_DIV	100
+ 
+ struct xlnx_rtc_dev {
+ 	struct rtc_device	*rtc;
+@@ -273,6 +275,23 @@ static irqreturn_t xlnx_rtc_interrupt(int irq, void *id)
+ 	return IRQ_HANDLED;
+ }
+ 
++/*
++ * The calibration register is kept across reboots and, with a battery, across
++ * power cycles, so a value set through set_offset survives. Without a battery
++ * it can come up with an arbitrary value instead of the reset value 0. Keep a
++ * retained value only if its max_tick is close to the nominal value.
++ */
++static bool xlnx_rtc_calib_valid(struct xlnx_rtc_dev *xrtcdev, u32 calibval)
++{
++	int max_tick = calibval & RTC_TICK_MASK;
++	int freq = xrtcdev->freq;
++
++	if (calibval & ~RTC_CALIB_MASK)
++		return false;
++
++	return abs(max_tick - freq) <= freq / RTC_CALIB_TOLERANCE_DIV;
++}
++
+ static int xlnx_rtc_probe(struct platform_device *pdev)
+ {
+ 	struct xlnx_rtc_dev *xrtcdev;
+@@ -280,6 +299,7 @@ static int xlnx_rtc_probe(struct platform_device *pdev)
+ 	u32 pending_alrm_irq;
+ 	u32 current_time;
+ 	u32 alarm_time;
++	u32 calibval;
+ 	int ret;
+ 
+ 	xrtcdev = devm_kzalloc(&pdev->dev, sizeof(*xrtcdev), GFP_KERNEL);
+@@ -352,9 +372,14 @@ static int xlnx_rtc_probe(struct platform_device *pdev)
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = readl(xrtcdev->reg_base + RTC_CALIB_RD);
+-	if (!ret)
++	calibval = readl(xrtcdev->reg_base + RTC_CALIB_RD);
++	if (!xlnx_rtc_calib_valid(xrtcdev, calibval)) {
++		if (calibval)
++			dev_warn(&pdev->dev,
++				 "Invalid calibration 0x%x, setting 0x%x\n",
++				 calibval, xrtcdev->freq);
+ 		writel(xrtcdev->freq, (xrtcdev->reg_base + RTC_CALIB_WR));
++	}
+ 
+ 	xlnx_init_rtc(xrtcdev);
+ 
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 -- 
--Barry K. Nathan  <barryn@pobox.com>
+2.53.0
+
