@@ -1,74 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468275;
-	b=TGrSRRvNDIH5yn6oMqj5Csr31ghQAYKSPc97B5O5XaD2aEXArAlhPJWc4iibu+sU1T3g
-	 jYmKJjnSrCmDui1/tZ+neYso7CiYU2lTHecDIWiBq9MEtg+ms8XHaGqPEKtNeL30re3cl
-	 i3IbqYp71AuK7B2T4ta1dQFpZUYX+ybudSqqDtkuRgjnZNBvTht32eccAr/1xO4i7JAVO
-	 bX5wMkZkon/gh8jKfHrJYi4CxZc8+HMh2R8XeGklgy7dKx3cJvvjAm7HdcTfjk8oTezA5
-	 ODBVJE1OxyRlh98hSbYOZgQrhsgF9srWt61lAlEiTN+sxz3KFjSALskechjhH9udYcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468275;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=0/uzDuUHu0dKPW8wHijNt2r8uuhdcHm2xZG+qO6TyB8=;
-	b=aBtObDN5eAF6deRTOLLkAzmuSkUX2VIfNwbMl69Cj5bmgBUDxmz/0O1tFleF4ejtdz7h
-	 N/RCrz28H4YYKdHoooVI4Z+vv0PVEZTnXPE2ExmJLWDd1yxP6eVBj8EJPQKX6kBt1wCSv
-	 32ODSxEQyCEuyx+DavuB4fstjqnVrdtq1AGB64R1xOQcGcrxU3vzGwZ6xhec8SDTJA31r
-	 Chp7cMzS5d1WAOfGmiHDXlZcAST2XF0fdfCOM8eHdNTA+0BtEizdsNsL9q+4s2KjPACaa
-	 Ec8+wJfPsXONkgKY7CP4vz/lwWpyGegJ/F8tclnBDkjAykiVhhozo6Wk8QA/21Dy3Hg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Agg03W5W;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797468306;
+	b=FHx4LsvLIlTtJeR8C1GgZXNJi6zawK6o4cbWmKOpR/YgepGAA3tMYo5CJ3lvt5n4IYQ1
+	 Nn9Ji/TLYnt/mkf6jk9mU3dbWUxR6z1TsjmBvYdhjLE5QoXeLBZwIcfCyheJU44xwLabV
+	 zAEdGrY7qfWaA9sjlow8kN0KJR0vp0+OXhj2TZfzSN6Zq47GXwAsORoaTPL5ws9vfzgXf
+	 tx1QhXQFDQb7XO9pi3KHz9g2bJhP1oKy2pSnPYEAl8bl04vzTZ0sVsM8eBCXTFYMWwEnX
+	 bBzCSeAxgnKkIr/Of6t7igay0nZOu9tTx2y2iqu1ibopk/LWk/wEK1gW9x+N2/7/8fg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468306;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RMHIPb3DbnRov0/3J+PpWlw4vbYEf1nAMwPAUckwIhg=;
+	b=gEGKi8iuOM5VbSH/EUXv1z7CslC9nRXsDAqDt9kn2mp9FlkIrWdzlQlfzeyChgM5bLpn
+	 HvWHN+8FSjoNXemfJNP6qUiBRrByw9zSAL/IysL1GK+yBvSnxvJVOmCr+MvdSZq/HtF/g
+	 FiRW/jgICWnhq7xhqWYiXr9GUuvifiJrPLYX/oOUHNaS3qNFwctZ/b52wZUdXSSRfBNQ1
+	 wHXbrKLcnOu2TKtnqZuLyfmOoLBy2S99NwFd0wosg/v1lLxhokWQ52RXUaO9JUQZhAYe4
+	 WediIiKR/mQoS4R1H+y70LC3RY2rBg87C8EcRRo9y+NlJjbyXVuTyXQyCithGcwDqCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4WRB2zT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A394606A327;
+	Thu, 17 Dec 2026 00:45:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4WRB2zT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797468305;
+	b=ZEfokoAnGU10QgewRPk7aqn67gXqZxfpNWxnQrLRkMlwxd8k52FhrwRItopog86dst4l
+	 C8n+cR0ixlGxWpQQAGF010dYy/CDVaH0HfOLj/ULag3gZNo9dsCUVO9Dro2YSM3GB7wps
+	 zbUg3PSCGAbVHE3icPFmE0PvoHDVBXoCtrKFhDYgmhHvtCzwYcf1S3KOGG/H17ba0qHAp
+	 7OtOBXzsnEKw0PDKhDm05y5iskTxgJL4+i2H/jIgXsI4bsKrP+bqGG+slOgIWHTBwOCRB
+	 HH/P6fNYiSM8hQJDDuWQkSF8eWOxiSjgUZmy5n1CTt/vOD3i58scxt8A2+GrHWwx1qQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797468305;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RMHIPb3DbnRov0/3J+PpWlw4vbYEf1nAMwPAUckwIhg=;
+	b=IfK/z9u51doNqOMBz1C2N5P5TypV1OkFxgAEod2BtoeVLisLNppQnfRJzp2yaxVpP/CU
+	 9eggwirbBKKR/ysOf14GZjHQ0HRDoz5tVLdl48kCWqO9isrtU6D6FqiArcdEYcKshsLGJ
+	 6r8/o+QKHYEk9SsE6aXgEkua4o4iyJyJBWaqqVZAJYvMmOU6U/3xatNn7INBLFIYbrs6h
+	 A6ATNCB9b6sCsrwV+0ajV7wRZukuXvCKyqu27blo6odmARiUTE9LGThUwnt199GLLxAO8
+	 kmbV+UsoLnMYjrMuXxUyNmMORIODE0sykPyJ7ndklwzoVlRzOkYO7+htNB9Lt5ASQZw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EF0E606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EF0E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Agg03W5W
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f2373e9b4so29119085a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:44:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797468274; x=1798073074; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0/uzDuUHu0dKPW8wHijNt2r8uuhdcHm2xZG+qO6TyB8=;
-        b=Agg03W5WTFTTyFadk8KwGeN43Jn1xM7vGLTuFJG2S3HuVtlOeyl/HcBLXqYcZfejiK
-         rbM3IASFwRbu/+98G3yxIX40e9sPe8RifquYuPX0OJPHobs+FiVXIQ5ae7+ttOQgzxWC
-         ZHG0iuCDt3G/0sao8RcfEvLIg/ClUPRPnA8yILFXqbCRbzQK5HQbalcsiva+9gsaOZlw
-         AaDlaq39yjTgF3wsZfvusMSY0D2Ovh3ANwn2Mp5jkfW1RUnVa+0hfTu+iq56WAPRekzQ
-         h9LXElnqlAympVkDgFVqROHgJ3uY4W7DvxK4jcwPyg/eJ58OtfaRLFD8q0HJ5Tt6noIo
-         ISZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797468274; x=1798073074;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0/uzDuUHu0dKPW8wHijNt2r8uuhdcHm2xZG+qO6TyB8=;
-        b=wITm4DTULcVu6Kvk6wkw7k9/VuANfTbUFmOuSjVMQKYCZbXzpCx+FDuV3oKyCXdWkc
-         CGb7qiAAiF1AvXDhucq741NaqhA8Nu+IP1W0x5Ca/4B9vn3+iLs6LrSolBipKdqx1ezX
-         qV3AwYBhIjCAzjGCvtVe6kCZ5kdcVuy5/e2H/yF0ZzmdtPeEgOiN2osxFEV4Z3vJxQxL
-         j0fW8l5+VcpdyJtnFiCUuHxXTZafPHxw4fAvc4nFuSaOGaQqaYzSObl+KAx2yvpyb92c
-         Zeaeud3O6CYydjgj3yA4iSI1bRcSMC85oFZd0etQrOn321qgmoUD1gCZCRLShqVcnj+b
-         W+Fw==
-X-Forwarded-Encrypted: i=1; AL+hErHq1qmNkUZqB+wuN8wFAQTCq0xSvbuNh6S8dMHrZztmLlPv5hWl/Y4bUqlQvyKMBkjC45u8okYmM34Sg7w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxYNBZaLSsyqjBe8NHjE+dME131eLDkfC0T9QtvNyvlTflGw+M
-	Cr6LHM0W0kNiBnuqxopjJkP090KvQc6z87CFx0O/8ggr4Bylx6K0VTnH+yZU/s6Kue1RKTAf0xf
-	5AdXXYF0xOQ==
-X-Received: from qkak3-n1.prod.google.com ([2002:a05:620a:a0c3:10b0:94b:8f6:1555])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:5394:10b0:94a:ea8e:5379
- with SMTP id af79cd13be357-94f12f888f0mr8009385a.81.1797468274115; Wed, 16
- Dec 2026 16:44:34 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:44:33 -0500
-In-Reply-To: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1AD521F00936;
+	Thu, 17 Dec 2026 00:45:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797468305;
+	bh=RMHIPb3DbnRov0/3J+PpWlw4vbYEf1nAMwPAUckwIhg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Q4WRB2zTlCVjmKuVjklvyFLhnfbW21cp1ZLfftJALUb6AOvG+YQC8VTGxQneXj00j
+	 78y+OyrHWsaiYYvbC98OFVHTkmkZh0irRQSE0Ebi33f2OiELRR1InTwrZN0ZEa0ABO
+	 gh1m2UML+9qYtr1vm1LqScgUl9ksVPN5NwC5lqbBWI1yrkGEO4I+hM3LApRedF8gTf
+	 cWrxhH8xV38NVhpcJvkm+2n15CtpddPx5IMW7UXOMaGOa8nMiVKk0CK5GR1YVHoxBc
+	 LK0kSYjYVNZmYOaFmtEb6ryt3B1EAnOC2BtDRnSI8zJv1E7oYlH4YgO2W0B05TgToU
+	 Eiug4INHClzwQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 899A9549B1;
+	Thu, 17 Dec 2026 00:45:04 +0000 (UTC)
+From: "Fardin K. via B4 Relay" <devnull+fardin.koochaki.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 01:44:40 +0100
+Subject: [PATCH] HID: hid-appletb-bl: fix out-of-bounds read with negative
+ brightness
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,82 +82,76 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
-Message-ID: <willemb.1b75332dc151b@google.com>
-Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX
- packets like sendmsg()
-From: Willem de Bruijn <willemb@google.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>, 
-	"=?UTF-8?B?RXVnZW5pbyBQw6lyZXo=?=" <eperezma@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Jiaming Fan <fan.jiaming@hotmail.com>, 
-	Willem de Bruijn <willemb@google.com>, Yunjian Wang <wangyunjian@huawei.com>, 
-	Zhao Gongyi <zhaogongyi@bytedance.com>, kvm@vger.kernel.org, 
-	virtualization@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-b4-appletb-bl-negbright-v1-1-031b16862de0@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHgwI2sC/yXMQQqDMBBA0avIrDtgoih4ldJFZhzjiKQhSUtBv
+ Htju3yL/w/IklQyTM0BSd6a9RkqzK0BXl3wgjpXg23tYKwZkXp0Me5SCGnHIJ6S+rUg99Yt3dC
+ xGIZaxySLfn7n++Pv/KJNuFw7OM8vHbKlNnsAAAA=
+X-Change-ID: 20261217-b4-appletb-bl-negbright-c42af363ce1c
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Aditya Garg <aditya.garg@linux.dev>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, "Fardin K." <fardin.koochaki@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797468302; l=1941;
+ i=fardin.koochaki@gmail.com; s=20261217; h=from:subject:message-id;
+ bh=jGrAc404Rdu4cyd3oWgpP+yhSYZ4UZu8R9oIS0WOsQg=;
+ b=0N+qWsQK8H1A560kIBKqMmwy5WPRQ28Jlq6awdlA4A1rUdiuvy0LZaPx0R5EjhZ32DsmkDbEC
+ FzsMt8hfY/cCfD/2yFrTKAGsr09UULKfxP36i6bDWpRELn/BGfly6V1
+X-Developer-Key: i=fardin.koochaki@gmail.com; a=ed25519;
+ pk=MKTHlVnYM+9svtEiZI2LLPZ0RyoZ8K7OpfNe/XjjcKA=
+X-Endpoint-Received: by B4 Relay for fardin.koochaki@gmail.com/20261217
+ with auth_id=1902
+X-Original-From: "Fardin K." <fardin.koochaki@gmail.com>
+Reply-To: fardin.koochaki@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Haishuang Yan wrote:
-> With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
-> A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
-> e.g. one with a bad virtio-net header, is then retried forever and the
-> TX queue stalls, while on the sendmsg() path tun rejects the same packet
-> and vhost drops it.
-> 
-> Drop it in the batch path too. -ENOMEM still falls back to the single
-> packet path.
-> 
-> Found by code review. Tested with a bad packet followed by a good one on
-> /dev/vhost-net: the queue stalled before, both packets complete after.
-> 
-> Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
-> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
-> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-> ---
-> v2:
-> - Drop patch 1, the oversized frame is now rejected in tun [1].
-> - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
->   vhost_tx_batch() call before the drop (Sashiko).
+From: "Fardin K." <fardin.koochaki@gmail.com>
 
-Michael (mst): opinion on v2?
+The "brightness" module parameter is a signed int, and probe uses it as
+an index into appletb_bl_brightness_map[]. Only the upper bound is
+checked, so loading the module with a negative value, e.g.
+brightness=-1, reads before the start of the array and sends whatever
+byte is found there to the device as the default brightness.
 
-> v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
-> [1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@bytedance.com/
-> 
-> The issue was found with the help of an AI coding assistant.
-> 
->  drivers/vhost/net.c | 9 ++++-----
->  1 file changed, 4 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index 4b325e771645..438a0ef11a75 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
->  			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
->  			if (!err) {
->  				goto done;
-> -			} else if (unlikely(err != -ENOSPC)) {
-> -				vhost_tx_batch(net, nvq, sock, &msg);
-> -				vhost_discard_vq_desc(vq, 1, ndesc);
-> -				vhost_net_enable_vq(net, vq);
-> -				break;
-> +			} else if (unlikely(err != -ENOSPC && err != -ENOMEM)) {
-> +				/* Bad packet: drop it, as sendmsg() would. */
-> +				pr_debug("Fail to build XDP buff: err %d\n", err);
-> +				goto done;
->  			}
->  
->  			if (nvq->batched_xdp) {
-> 
-> base-commit: d7125270506fc835861b11c289d2202fea9fc777
-> -- 
-> 2.43.0
-> 
-> 
-> 
+The index was introduced by the commit in the Fixes tag below. Before
+it, the value was only compared against 0 and 1 and never used as an
+index, so out-of-range values were harmless.
+
+Clamp the index to the bounds of the array, deriving the upper bound
+from ARRAY_SIZE() instead of hard-coding 2. Negative values now select
+the nearest valid level (off), just as values above 2 already select
+full brightness.
+
+Fixes: a4fa2e6bfe6b ("HID: hid-appletb-bl: use appletb_bl_brightness_map instead of magic numbers to set default brightness")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fardin K. <fardin.koochaki@gmail.com>
+---
+ drivers/hid/hid-appletb-bl.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/hid/hid-appletb-bl.c b/drivers/hid/hid-appletb-bl.c
+index bad2aead8780..19de2690ff8c 100644
+--- a/drivers/hid/hid-appletb-bl.c
++++ b/drivers/hid/hid-appletb-bl.c
+@@ -142,7 +142,8 @@ static int appletb_bl_probe(struct hid_device *hdev, const struct hid_device_id
+ 	bl->brightness_field = brightness_field;
+ 
+ 	ret = appletb_bl_set_brightness(bl,
+-		appletb_bl_brightness_map[(appletb_bl_def_brightness > 2) ? 2 : appletb_bl_def_brightness]);
++		appletb_bl_brightness_map[clamp_t(int, appletb_bl_def_brightness, 0,
++					  ARRAY_SIZE(appletb_bl_brightness_map) - 1)]);
+ 
+ 	if (ret) {
+ 		dev_err_probe(dev, ret, "Failed to set default touch bar brightness to %d\n",
+
+---
+base-commit: 9843ef699fc675e79a469bef1298a6bd8bb437ae
+change-id: 20261217-b4-appletb-bl-negbright-c42af363ce1c
+
+Best regards,
+--  
+Fardin K. <fardin.koochaki@gmail.com>
 
 
