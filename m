@@ -1,65 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468588;
-	b=GBIVbGkQ55s3rGUnUQmQuEsRv65cQoVAiXc8hD+CtM+hCbkxm1UhB3T79QpGyVn7cRow
-	 7Qf74nvzlul2FLz/wG/TKlxX4D6Lc+IDhl134h8WDJxDJHnQ32VLm6nrSKDHSK5ukqvdJ
-	 8TgV2njz4kevQWN106dNZ0lg89N/WwBS9ntpJ6uOiHUtONfV6UNFlkBqNrHiUzUECmJAy
-	 Zpg5MqEAQrO2R6+eHFzLYZiEbQ1jTbixcKHWm+BiuxbizQ52klacWGJHKzZJPVq2VYwtB
-	 6h8h/kMmfiP3YGuT/C++Yrt403RCVroj0ozfJMnHWGe21I5nHXWA+txMjJc58LeObog==
+	t=1797468667;
+	b=st/K91zat/D8mSdHUTKRGsjEBYsiaZllwFR46E87KmKn+LXjmC3Jwm/7H/b5jcsnea78
+	 zc68EoSXbsKoRUmM1JQDS/6mqXrsu6ca2NM0laF+ITNAB49WspLUbCZnBpbNKJof9QkX+
+	 I46I7QymqbMUHdKwNS8yCDLYiLLXdgPwq1EpQ+Bu3PDXlAJmIU4AY7DJbYOQntZIWQa7j
+	 FTypgKJSDC8RDIUdCSwqB73KkJNCm5ESU7VyuS92v2S+DIqncuduyP0LALgHGSuBBMA27
+	 8HkIE878NcHsAJzX3M0maO5OyjPAV2y8vwdQ21cbXteTZi1PIsnfmS2zW7m3P2AGmAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468588;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=1uVJ7lSRlkT4MoXVdWZNnK9lTT1q8H0pcMhbnbwxU3I=;
-	b=fFd9ePMzEZgUaYwka4DGzunyM1uVITxodSJfLY/EtkdaDeWfw9KiyT8ofTzd0ggMYnnW
-	 yId8k7H0G1WyfmI5tMyplG2xuzRrhGqAYvRbvWRh0niuyuvif/zwDGz6N9XqS0wuUfbdH
-	 fbmYzXjQC9zD68NBUBistJYV7cZfFq7zx3Zko7epipVFNGWaQFLB10mxrZ2LWFmiTvb3f
-	 P6y6Ex4Q9d3XTjAJ2ADhfocwoU46BMTKhUFDgW8HHdb564CDrRV5VqjwRJJPd1QD8DO9M
-	 YDGE5s5E/2R9hLEVaTogdnP846wd00/+Nq3P4NfDZg4OhmdTxIBUkPEUvqB09W+1s6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468667;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=tV0CXi9swzWGdYyN8eQcrMkr8XVgb7wziyDsd9lDcnE=;
+	b=Aty+MwIA84CxAvsvRh+FdwcKa1AYg+83rn8dpgH9LGoUu52T1X0RRo+uR3ddKpKZK9qC
+	 IkmPbeBsZuFuQlaGUXPyNDxixRn0viUlwRRBiYIs3F3eosbs4xctHS+ibMp4wM1k+s2GC
+	 Xw2KvSUL2YQrTf05RR0veKEPvLBfMWDqaY1lmG16jjbmFgmQRH9+fui7Qb2kjPSzRsqCv
+	 Vc3rB96bvrgeWaLCAxl3GKMh2orRQjkiNMxOA3nxHAFcpDkncNLHpimYZRIMF6HgTxoOF
+	 bjMKQ9d2NenTaU/WzjrilVpq4XXDM1gsIFiTRFqh0gnL+45m0t6+/npiyyPrLEolSOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BEpmfjp3;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Thtp4XdP;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C832F606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:49:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C832F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8519E606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:51:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8519E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BEpmfjp3
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797468584; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=1uVJ7lSRlkT4MoXVdWZNnK9lTT1q8H0pcMhbnbwxU3I=;
-	b=BEpmfjp3i3p89ugKY2PRhMMmfJzXLL4tbyU/oelHYLX6G6+FwOmYzbHZymE1cLB/Ys8zEhBAcLMzPC4Y8CKcg+cgHPCAzT0BxUl9NAUcI1OTA+UQ54Gxueq2CRJW/XrQYJe3jt3gy54Ffu268QUUKhuLnP+Z6+pzbZnJ+zzaZr4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XHZrHvN_1797468583;
-Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XHZrHvN_1797468583 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 08:49:43 +0800
-Date: Thu, 17 Dec 2026 08:49:42 +0800
-From: Feng Tang <feng.tang@linux.alibaba.com>
-To: Leon Hwang <leon.hwang@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Petr Mladek <pmladek@suse.com>
-Cc: Jia Zhu <zhujia.zj@bytedance.com>, Lance Yang <lance.yang@linux.dev>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] hung_task: honor the default kernel_sys_info mask
-Message-ID: <ayMxpl-lQ-DvNyUQ@U-2FWC9VHC-2323.local>
-References: <20261211103100.8425-1-zhujia.zj@bytedance.com>
- <20261211103100.8425-3-zhujia.zj@bytedance.com>
- <axyjaEx1EgPe20Qc@U-2FWC9VHC-2323.local>
- <12c6e46e-3f70-4b84-a1d2-ccc052f9cf7b@linux.dev>
- <ayCVVAHvHyCmCgAx@U-2FWC9VHC-2323.local>
- <ayFkd1e80i11-eAz@U-2FWC9VHC-2323.local>
- <8ec3b3e5-571a-410a-8d9e-8b94f9ad7243@linux.dev>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Thtp4XdP
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e263eb939aso278557b3a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:51:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797468666; x=1798073466; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tV0CXi9swzWGdYyN8eQcrMkr8XVgb7wziyDsd9lDcnE=;
+        b=Thtp4XdPD7J0dJAzvrbBZiZ80nSv+d8Gl9K+Vv93SHCmlr9tNkdkWOr//4PYDnCVwh
+         2KfGw37JlF+82p0/JkjJ77F92wtz465oo6WeUWqONRglP/nK1qaKAeYMDgT2n42YJoDF
+         /VZ4cfy36j5zqpDeiJUOY8OmwBQJc84VHLd9ux7wsB9fSEmULaJb+O9VDO94TtRjB2JJ
+         lyvCo2uC9q54EO5i8uUBHCKY84AivQWEINwJ/K4H6hI8lBMNO2G/+8pTfWREmXWABtbw
+         MUZS/wk+u6ObxR3BC0bKRVjEf3ww+4rydNvGsW+6FyRDYWDGAKXkecAsiLiAO5Qx5sym
+         bKfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797468666; x=1798073466;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tV0CXi9swzWGdYyN8eQcrMkr8XVgb7wziyDsd9lDcnE=;
+        b=lLEvVTG3j0VdbFPHa8yWWn1lAf3G/f0tdYfRvm68q0vM23qORlmQdJkTz5Pc4BreQN
+         WlaQm9tZGAU05B3aeHbACb6R2CE2BrkCo4cyjmN0BoH1Ed9LQs2seLTNc+rHh5mMyxQr
+         l4Jp2xuqLHdzGpjjdxfA642h7U9zOZ5jcXu10ptcl1BaUbc0AhWtb0NXUrwokcyTtAYt
+         bcuFo2znOM/RYoT/D+ps6UiYJ+YtrgHLbkfQMEHaM5XOkYNotWuguyGnSZaJ+S7cz5Mz
+         TBMK/VXLcbqyA3+NEo0lZSp5ErFmsiCp0ifm6mdrIo1H3BpsuFbq9XHVPhk6Ana8PdI3
+         1Dkw==
+X-Forwarded-Encrypted: i=1; AL+hErGWOvhGz9aiv6YYv0bLZ9Iy/vl+Dc2R2rePfG7PioaNmDc0bZ2NtBTbCsH/D+GEBUEnsxSwQfnu0oER3QU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjKde6z6PH82OYDAkX1ss/zOuN42/D1Euy23c6R88XGOJlAN/v
+	3lCAbwUQTrbWDqpy5MQniAaM8Ygs8FR4fAOhLtSRjigECjUiVFF7PbDyOY63auShFai6CcSPKCS
+	QW8BzCW9q8ldPpgKktHTbhjaBrjZ/QdMowA==
+X-Received: from plpw20.prod.google.com ([2002:a17:902:9a94:b0:2f5:3bb2:19f3])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:18c:b0:2f0:340d:ddb1 with SMTP id d9443c01a7336-2f548b62a96mr2181435ad.13.1797468665697;
+ Wed, 16 Dec 2026 16:51:05 -0800 (PST)
+Date: Thu, 17 Dec 2026 00:51:05 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,143 +75,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <8ec3b3e5-571a-410a-8d9e-8b94f9ad7243@linux.dev>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217005104.1826390-2-rathodpriyank@google.com>
+Subject: [PATCH] PCI/portdrv: Restore Bus Master on slot reset
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Lukas Wunner <lukas@wunner.de>, 
+	"=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?=" <u.kleine-koenig@baylibre.com>, Jonathan Cameron <jic23@kernel.org>, 
+	Sinan Kaya <okaya@kernel.org>, Keith Busch <kbusch@kernel.org>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 16, 2026 at 11:08:33AM +0800, Leon Hwang wrote:
-> On 16/12/26 00:01, Feng Tang wrote:
-> [...]
-> > diff --git a/lib/sys_info.c b/lib/sys_info.c
-> > index 6b829b0d417a..0e1cb45f15ee 100644
-> > --- a/lib/sys_info.c
-> > +++ b/lib/sys_info.c
-> > @@ -165,6 +165,15 @@ void sys_info_with_extra(unsigned long si_mask, unsigned long extra)
-> >  	__sys_info((si_mask ? : READ_ONCE(kernel_si_mask)) | extra);
-> >  }
-> >  
-> > +/*
-> > + * 'exclude' is a bitmask of sys_info elements that have been handled and
-> > + * should be skipped by __sys_info().
-> > + */
-> > +void sys_info_with_exclude(unsigned long si_mask, unsigned long exclude)
-> > +{
-> > +	__sys_info((si_mask ? : READ_ONCE(kernel_si_mask)) & ~exclude);
-> > +}
-> > +
-> 
-> Hmm, these 'with' helpers look awkward.
-> 
-> After looking into watchdog.c, all 'extra' and 'exclude' should be kept
-> in subsystems. See below diff (only compile, no test yet).
-> 
-> Thanks,
-> Leon
-> 
-> ---
+pcie_portdrv_probe() saves config space after pcie_port_device_register(),
+which leaves Bus Master clear on ports with no capabilities (returning
+before pci_set_master()) and, since commit 834171efeeff ("PCI/portdrv:
+Allow probing even without child services"), on ports where IRQ or service
+initialization yields no child services (calling pci_clear_master()).
 
-[...]
+When a subordinate device is enabled later, pci_enable_bridge() sets Bus
+Master on the port without re-saving config space.  On subsequent DPC or
+AER recovery, pcie_portdrv_slot_reset() calls pci_restore_state() and
+restores the stale PCI_COMMAND with Bus Master clear, blocking DMA and MSI
+from devices below the port.  System and runtime PM are unaffected because
+the PCI core re-saves config space on suspend.
+
+Re-enable Bus Master via pci_set_master() after pci_restore_state() in
+pcie_portdrv_slot_reset() when dev->is_busmaster is set.
+
+Fixes: 874b3251113a ("PCI: portdrv: Restore PCI config state on slot reset")
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
+Example trigger sequence (e.g., RP -> Switch Upstream Port -> Switch
+Downstream Port -> Endpoint):
+
+1. During pcie_portdrv_probe() on the Switch Upstream Port,
+   get_port_device_capability() returns 0 (upstream ports have no
+   HP/AER/PME/DPC/BWCTRL services), so pcie_port_device_register()
+   returns before calling pci_set_master().  The same occurs on any
+   port where service or IRQ initialization ends up with no child
+   services and calls pci_clear_master().  pcie_portdrv_probe() then
+   calls pci_save_state(), snapshotting PCI_COMMAND with Bus Master
+   Enable (bit 2) clear.
+2. When a downstream endpoint driver probes and calls
+   pci_enable_device(), pci_enable_bridge() walks up to the Switch
+   Upstream Port and calls pci_set_master(), enabling Bus Master in
+   hardware and setting dev->is_busmaster = true without re-saving
+   config space.
+3. If DPC or AER later resets the upstream Root Port,
+   pcie_do_recovery() invokes pcie_portdrv_slot_reset() on the Switch
+   Upstream Port.  pci_restore_state() writes back the stale
+   probe-time PCI_COMMAND with Bus Master Enable clear.
+4. Recovery reports PCI_ERS_RESULT_RECOVERED and resumes downstream
+   drivers, but all upstream DMA and MSI/MSI-X TLPs from endpoints
+   below the switch port are blocked until Bus Master Enable is
+   restored.
+
+ drivers/pci/pcie/portdrv.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
+index f1beb440a3dc..5a82f959bd06 100644
+--- a/drivers/pci/pcie/portdrv.c
++++ b/drivers/pci/pcie/portdrv.c
+@@ -756,6 +756,9 @@ static pci_ers_result_t pcie_portdrv_slot_reset(struct pci_dev *dev)
+ 	device_for_each_child(&dev->dev, &off, pcie_port_device_iter);
  
-> -	sys_info(hardlockup_si_mask & ~SYS_INFO_ALL_BT);
-> +	si_mask = sys_info_mask(si_mask);
-> +	sys_info(si_mask & ~(hardlockup_all_cpu_backtrace ? SYS_INFO_ALL_BT : 0));
->  	if (hardlockup_panic)
->  		nmi_panic(regs, "Hard LOCKUP");
-> 
-> @@ -803,7 +805,7 @@ static enum hrtimer_restart watchdog_timer_fn(struct
-> hrtimer *hrtimer)
->  	struct pt_regs *regs = get_irq_regs();
->  	int softlockup_all_cpu_backtrace;
->  	int duration, thresh_count;
-> -	unsigned long flags;
-> +	unsigned long flags, si_mask;
-> 
->  	if (!watchdog_enabled)
->  		return HRTIMER_NORESTART;
-> @@ -814,7 +816,8 @@ static enum hrtimer_restart watchdog_timer_fn(struct
-> hrtimer *hrtimer)
->  	if (panic_in_progress())
->  		return HRTIMER_NORESTART;
-> 
-> -	softlockup_all_cpu_backtrace = (softlockup_si_mask & SYS_INFO_ALL_BT) ?
-> +	si_mask = READ_ONCE(softlockup_si_mask);
-> +	softlockup_all_cpu_backtrace = (si_mask & SYS_INFO_ALL_BT) ?
->  					1 : sysctl_softlockup_all_cpu_backtrace;
-> 
->  	watchdog_hardlockup_kick();
-> @@ -909,7 +912,8 @@ static enum hrtimer_restart watchdog_timer_fn(struct
-> hrtimer *hrtimer)
->  		}
-> 
->  		add_taint(TAINT_SOFTLOCKUP, LOCKDEP_STILL_OK);
-> -		sys_info(softlockup_si_mask & ~SYS_INFO_ALL_BT);
-> +		si_mask = sys_info_mask(si_mask);
-> +		sys_info(si_mask & ~(softlockup_all_cpu_backtrace ? SYS_INFO_ALL_BT :
-> 0));
-> 
->  		if (softlockup_panic && thresh_count >= softlockup_panic)
->  			panic("softlockup: hung tasks");
-> diff --git a/lib/sys_info.c b/lib/sys_info.c
-> index 6b829b0d417a..3b74ff44f3c0 100644
-> --- a/lib/sys_info.c
-> +++ b/lib/sys_info.c
-> @@ -24,11 +24,6 @@ static const char * const si_names[] = {
->  	[ilog2(SYS_INFO_BLOCKED_TASKS)]		= "blocked_tasks",
->  };
-> 
-> -/*
-> - * Default kernel sys_info mask.
-> - * If a kernel module calls sys_info() with "parameter == 0", then
-> - * this mask will be used.
-> - */
->  static unsigned long kernel_si_mask;
-> 
->  /* Expecting string like
-> "xxx_sys_info=tasks,mem,timers,locks,ftrace,..." */
-> @@ -136,7 +131,12 @@ static int __init sys_info_sysctl_init(void)
->  subsys_initcall(sys_info_sysctl_init);
->  #endif
-> 
-> -static void __sys_info(unsigned long si_mask)
-> +unsigned long sys_info_mask(unsigned long si_mask)
-> +{
-> +	return si_mask ?: READ_ONCE(kernel_si_mask);
-> +}
-> +
-> +void sys_info(unsigned long si_mask)
->  {
->  	if (si_mask & SYS_INFO_TASKS)
->  		show_state();
-> @@ -159,13 +159,3 @@ static void __sys_info(unsigned long si_mask)
->  	if (si_mask & SYS_INFO_BLOCKED_TASKS)
->  		show_state_filter(TASK_UNINTERRUPTIBLE);
->  }
-> -
-> -void sys_info_with_extra(unsigned long si_mask, unsigned long extra)
-> -{
-> -	__sys_info((si_mask ? : READ_ONCE(kernel_si_mask)) | extra);
-> -}
-> -
-> -void sys_info(unsigned long si_mask)
-> -{
-> -	sys_info_with_extra(si_mask, 0);
-> -}
+ 	pci_restore_state(dev);
++	if (dev->is_busmaster)
++		pci_set_master(dev);
++
+ 	return PCI_ERS_RESULT_RECOVERED;
+ }
+ 
 
-TBH, I'm not a fan of this idea. Personally, I'd prefer to keep the
-complexity inside sys_info.c as much as possible.
-
-When Andrew suggested the general kernel sys_info, the target scenarios
-are environment like OOM, WARN_ON(), and the API should be handy and
-easy to use. And in these cases, caller need to call
-	sys_info(sys_info_mask(0))
-	
-As for the fallback logic of sys_info(0), it came from the user case
-that we set only one common minimal si_mask for panic/task-hung/lockup/rcu 
-issues, and adjust each module's specific knob only when the unified one
-is not enough. 
-
-Also I would hear opinions from other developers.
-
-Thanks,
-Feng
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
