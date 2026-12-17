@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.31
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797505412;
-	b=dKK064n19mM5XTGAy8Y69v/MdvwtRS2zUy+L9MYcZ84VXgUVnZVhyI2ADsCbvP5BY81N
-	 iFWa8/Hsq/W+WQYj4IfeER8toAyn86PhCseoZa9/9LEsoeWLMcRx7fduTAyAJHyHLQpIe
-	 HDgCI4avezjLTOR0Y7OFhXEiRlfs0jk5WNIzek/qly5bqO+Txsf5z7wngu0JBFqRAfc3+
-	 iIlTKWnmdZqSLQ26vpWQ/0W/FemKh9torDtPdUi/eeW7qlgEsXe55bsxwRVpMOSJ8cOUg
-	 OlRAm0atlegp1zAJSnsWLSAlESBtWmDeVukZSqDxXueWGpAmnJZ3dUfBrAOUlj9UOXw==
+	t=1797505428;
+	b=koC7fBYhluIQOAtqPtdH5mZosjcL5znQ3MLEDtpHs/Wboa33f4NwfZFMu1n2rrBouIwV
+	 k5zgdRBaw6hBi/EFUT9inLKdXuk1pmg8a0ehmv/I0+/h0kPiP68g9deC+zt811ssD5Ddl
+	 QLRdM8YY2cwrLSt3b4CgDNSFXNhbpM36L7UfLYwyhlj8Q1g5YfFDEs5estbW4kag13r0c
+	 smOUAbqzKmQI+o/W8gTJiv0MnwA/B8ASsGcimmz9R0aR0v7RgSkr+RjDAwMEz/6hcaIDZ
+	 1yGTDHtWVGDot7KKCy3Fa0l7+ImslxDpZb4v7UHYAZoxVvPOlF5qRO9dhehj9rkN1Fg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505428;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GyX+f22yhnqBmSLWWCMfDngBKecsdPgA5J6RR6EETwQ=;
-	b=1hmFTtCaZtfDjT1HgYDcrQDrCQh5kozAS9LATpHwU3wsySKeNMhmNgfeAGKrldnBj9jW
-	 qR8OQlJ5Bk6+mRie4uRfqB96ChuR5caxsMrz1WBzsVkm8Os+m0H1SP267u0CbpqMQUP7o
-	 Ylsf8Z65zltsGoIh64IvXUad3PK+8etXwxV36bptwJyZ+52meXhzetVzninpsw6DQyMAJ
-	 zL23EsS1q3Ixle0vukytGVUUFY9s2YEAZ5xyr2e+F78+vJe7CY8HnPJODk+AV0q22/bCu
-	 NFzqc2B0V+YMVWoVeTBhzT6wCEd2ayiRqLLkj5gPBiZJeFtu8YkXyeUFhZ+/44BgKtA==
+	bh=o7AbMR1argF4MqRf11EiSCUuKUbuVAVHERMkOFrhJ5k=;
+	b=3y2y91RD73mv7WyCvkvjUoL9c5+gsOldW2Bn/LmtTLLw+nVU3jCsIXTsStYVV5eTRjxz
+	 8tKkun7DtXvEBNiHzM5czRh2kgZcJJdI8jb2zm+SBdSXUFIs0yr5MTvBuMf4zn57Y+yMI
+	 337JWAIoFnvcSXGvkairVoh/bmMVjd+6Ii+Wgxywq7A4qr/BiejUKW/nqb/bRbL0u4n4N
+	 Gh8CARabxU0DRxOFssYDg4MRGSvppQM5AotCZZK3ZY4hp73zfkzyEPj+0K283FRoE6xef
+	 6PL47AUxdW7nvCqQvXrFsIiDTPOqvMSPmrWXmIMAuytNyGzFexMG7Y4QCzJtbFm4Hwg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QUXcw+n5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.11
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013011.outbound.protection.outlook.com [40.107.201.11])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QGCqy2GP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.31
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011031.outbound.protection.outlook.com [52.101.57.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD5F606A332;
-	Thu, 17 Dec 2026 11:03:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD5F606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B4FC606A31D;
+	Thu, 17 Dec 2026 11:03:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B4FC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QUXcw+n5
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QGCqy2GP
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lLd7gISPtLI0R5PssZHbc2pxbSX33feWhWLLjA0Tn9CDiakHajZofbSE+GoWmX5u4i/8g8NcD3ezALpz5P3QfdIIHeqatv//mm7am+QxCAJjzVYw+ueHvr8DfLDrnUtu2C3LIZEpXO1pRmoUV28bYtA34K2kCZ97p1HHFpFTDe6WvBFVEkZjhhHfu9Inpq/4/T9ygcyd4h39m+QKDKOvc4KKypMgVjZgSxqiJomjeMXvVUpUEb4M0DZgYADxs37qVAIWDRIR8s3ztb/Y8tRK5+AieiHqJnC2iQTYDmopqjXhy9J0AZffpokQnfIJME1UIfnnDW0GNb5ASMW6KmCplA==
+ b=DEwQutFMKLp2bF+sUeGjDa4qASB+8EBV1sc07XVR0tmU4WGOMonpcDI/l1ngWpNZY6VY8goohohRnWaDUXrov4R5jkohR03vGbYEtRTYxmWz60UN9IIhJd6erXLriO3UnM7nshNWBU3zNZnanBxOdHzeivIXEbm+xAhwHK1x73Dbc8vC3bjNyaQjdBO+VBmVFosbHDYevjM3DXes3gIoLRGhPA0gw3KNke3rYuLiO59+aCeO6RW1Yv3xDJ0rfN5yWbYwaD6fRBfUo65ywAltYF3RsuJdb524gFNu/L7dlGSY2ebiiDuHIKeH1dbqghDwYsvzlL7UXQqt7IPz9OI/ew==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GyX+f22yhnqBmSLWWCMfDngBKecsdPgA5J6RR6EETwQ=;
- b=msyY4sbcPF2Ar32qLfs20bkHHIRK5aV/jZdKK8P9Sm1eNA1gFv6wr0avOeYs+JUKJVgYHtYrCNamY9uPiZ/8ORg4/1Ef8aZutXfB9lNu0iwuLsshSuqMRjLz88VUyDkgYWEV8v1fSN8YC4IQ92XZRhL7VoEOVO3q/vbLM3CJyM9c+nTH0c+6K8qaei9yqXs38Sgw8si9v4n/6HlS+RFjakC4bk3wV/Zf5F1MEhyFXMozBT5DoZQW0LAbu3MGbpFh+Q7AhKqrDFkV/IBxTEk8LBJsujbPGI8429kESGpzc04Q8rKGDeNWb2LUpLj24/E8gM46ffgDQ1ccTxJBf0n+Gg==
+ bh=o7AbMR1argF4MqRf11EiSCUuKUbuVAVHERMkOFrhJ5k=;
+ b=vN4G7hI5rMm31G2wrkOdFYaSqYUcxcH+yy8w8GkPOXZZTKeGH/FgD9p9SWNViPi6hStlp0GO8nYA119HKHMoCWitfLQIK4OgdiOX5OQq4haZefF8oWj3gi69raQZNYB80M4QL2v5KCuc44J1r3q9Nnx/b6QTdyCWI333YMlNIpzYymVv94ImQEP/07QHT6Rp3ojhUJ3/Lqlfndwev1XSGlfhyCSBPrnvhWRbcHIB16ntOf+4cX/HwjUJoNBD/nbad9B+rxlRUx/06R4s4CwknfYOcIjHz3rkLsHah6s/9zLrwAzCIekBNknqjVqjLKik+Yhgq5rD1EuHtBuYb46OPw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GyX+f22yhnqBmSLWWCMfDngBKecsdPgA5J6RR6EETwQ=;
- b=QUXcw+n56rbq3u4oX74dPEslx9JHAWfGgQqCHVAGJSp/0L3EByHyVeGiRMuujMG1XMAq2ORDawLamPn0TGhs5TPw2/44uKqjVKPN4jc9zZ7H/Ahpd5qXvqRMYP96DTb5sYdDafO4lnjSPg8SRbKWpYlxtnELo1tGksCqDXsqXQE=
-Received: from CH2PR18CA0052.namprd18.prod.outlook.com (2603:10b6:610:55::32)
- by DS5PPF51C2922E3.namprd12.prod.outlook.com (2603:10b6:f:fc02::986) with
+ bh=o7AbMR1argF4MqRf11EiSCUuKUbuVAVHERMkOFrhJ5k=;
+ b=QGCqy2GPqAn2qxrCmVM2MjzN0ht5AcYNjkC/I8z+yCFru1UbF2UYdH/2sMAG7mYuwHO9MgNTe8nEj+9OIBws0r1w7IzgO49czw+W+qoN+1YeVRNfnAM28P5jTk76jKh3Xe+c01pZ3smnMDjgch6xGth5GpRms3b0MM1GduoI0Aw=
+Received: from CH2PR18CA0030.namprd18.prod.outlook.com (2603:10b6:610:4f::40)
+ by DS7PR12MB5933.namprd12.prod.outlook.com (2603:10b6:8:7c::14) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Thu, 17 Dec
- 2026 11:03:27 +0000
-Received: from CH1PEPF0005BD5D.namprd02.prod.outlook.com
- (2603:10b6:610:55:cafe::15) by CH2PR18CA0052.outlook.office365.com
- (2603:10b6:610:55::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 11:03:27 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 11:03:39 +0000
+Received: from CH1PEPF0005BD5C.namprd02.prod.outlook.com
+ (2603:10b6:610:4f:cafe::47) by CH2PR18CA0030.outlook.office365.com
+ (2603:10b6:610:4f::40) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
+ 17 Dec 2026 11:03:39 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,20 +80,16 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
 Received: from satlexmb10.amd.com (165.204.84.17) by
- CH1PEPF0005BD5D.mail.protection.outlook.com (10.167.244.246) with Microsoft
+ CH1PEPF0005BD5C.mail.protection.outlook.com (10.167.244.245) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 11:03:27 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 11:03:39 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 05:03:23 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Thu, 17 Dec
- 2026 03:03:22 -0800
+ 2026 05:03:38 -0600
 Received: from amd-System-Product-Name.amd.com (10.180.168.240) by
  Satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57
- via Frontend Transport; Thu, 17 Dec 2026 05:03:19 -0600
+ via Frontend Transport; Thu, 17 Dec 2026 05:03:35 -0600
 From: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 To: <vkoul@kernel.org>
 CC: <yung-chuan.liao@linux.intel.com>, <pierre-louis.bossart@linux.dev>,
@@ -102,9 +98,9 @@ CC: <yung-chuan.liao@linux.intel.com>, <pierre-louis.bossart@linux.dev>,
 	<deep.harsora@dell.com>, <lee@kernel.org>, <Richard.Gong@amd.com>,
 	<linux-sound@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Vijendar
  Mukunda" <Vijendar.Mukunda@amd.com>
-Subject: [PATCH v10 11/23] soundwire: amd: assert msg_lock is held in amd_sdw_read_ping_status()
-Date: Thu, 17 Dec 2026 16:25:53 +0530
-Message-ID: <20261217110108.3531886-12-Vijendar.Mukunda@amd.com>
+Subject: [PATCH v10 15/23] soundwire: amd: guard IRQ work with interrupt_enabled and clear STATUS
+Date: Thu, 17 Dec 2026 16:25:57 +0530
+Message-ID: <20261217110108.3531886-16-Vijendar.Mukunda@amd.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
 References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
@@ -121,53 +117,167 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD5D:EE_|DS5PPF51C2922E3:EE_
-X-MS-Office365-Filtering-Correlation-Id: cfff2d40-8ae3-4659-7cec-08df5c2d60ac
+X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD5C:EE_|DS7PR12MB5933:EE_
+X-MS-Office365-Filtering-Correlation-Id: 308bccf9-26da-4fb1-cafa-08df5c2d680c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|56012099006|22082099003|18002099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261026121527099003|10067099003;
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|56012099006|11063799006|6133799003|13003099007|18002099003|22082099003|261026140227099003|261022075727099003|261028144727099003|261026121527099003|261021123027099003|261102123227099003|261021121427099003|261009223027099003|261022105027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	qGJNylARtSCiy+anL0wa3QOaAbzvfExwXEtNm+l7OHsCBbyxTj9jTx9++oox6AZSXHkpUZnB2eI7u1ofSW36abyt2BgUp/VNBrIyqGJ0XpaNRvXpD9/AyynBo3URq2R1nPVIlmoSkPGMUR2ZKS1fqS49tEKfHPglFfIeXK2BrBylp7Xl1LWg5Pq5JTFhxQS2ht709mjoCkP1fcGxBiK7jrhn8wKIg4WaEvhr8cPu+LB0FG203Ltt0o7Hru3z8ouIN1ru57IfLrYMlcLFRbIAwCxK2nDPAs2QdIhJs6OV2/d3Wn8L7Mvxs+u27TIIhtZxfqfE5TAjIxfXqfL+oYSWyoVQJ78z9f6ei0GxFBQ7gRkAIh6hoqWX67ctzGYc8+zVdKTpJVy15YPH4K6RnBt5oqeEyY9ozLqyp73thp+TU71/fUaq5to8mrdmDqjouN6c2gEGKS0dI9mKg2AXPdwZ5LWLitAJ7GqwDM3MUv2AJBtW5GCUcR/Hw4HoMq94sFfDGivrCUyndx67BDMAu+T5mjT5vM1iHxk2HFc753E+FEbF6cDrN3T3BtBMAGxj+u8MXkMfvKSeNUW1KFJIfA5ICfnKvYZpjEppZ6arPdfHxK8iZg209W/z81wnB1PDtLU8QSV6J8+kF6Xa8OqnXlnfU20qC0bVd1L/xTHiZAoJmRXmtm5s3C0BPv3otusaQPbwi3hqiI+SjAfL1BM4m8FUdQ==
+	7vcVgNOLbfASU0W00cO5fsnym6Q+oSyBy/Zg17kABjEmw3GgzFSNHiTHdenvbnLh7+IR74Fpy3Cv+XNYO4084VWgSlYj7fdBPJsKOEBuNH9ImnhT5oBLkUudNsM8UkNyUZwoCDxLvycd5q8UsI5iZeqcUlqQRBGQitCoKphWQcQELyZxLV8XzhckHDiWX+2FIyhW3PSAgaQD6BvZMny5OMyiXNlp9eTupyPBS9XvtuhNmxD/rVzrzCxLn9wWR+acL7cuzloxC30grfg+qmpsqxhYSPuLmray8gowycpgNJRAQoJAG6OwKRQY1Ov/kSDkDfmTk05JP0VHF8fpC6Gh/nVi0sq2zQLT9qqocNMWpvBFSjdqkNfv+1oz+qNKH7+wZap8FllOWgDJp8Hdx2YMaCa2XBDEGEmNj8xixdOmAoH65TdMLPoSxnLREZ2ADKf998OZWidTgQ7Er/VvgCzxy3GqgRGQ6ZzuPkBaPuFZl5DUaz+J0kzHXbokB4GmQTKhmsPcodg6XS3kgObYgzUj59BhVRMBRGSu+kSSIiRXCg1P9TdP06abJz1EGJKvL3JeKalAaSVMly8xE9r/YZIqSZsdWb3P4ZVY4ZA9OfLP9m6kU5Hnfgmk0vjpPeVISExLphFYSQuv3+X+3N6vmiG0kA==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(56012099006)(22082099003)(18002099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(6133799003)(13003099007)(18002099003)(22082099003)(261026140227099003)(261022075727099003)(261028144727099003)(261026121527099003)(261021123027099003)(261102123227099003)(261021121427099003)(261009223027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	QOKOWiHJSg8/sblpjrOkFkTVZprxSJ7SnwvRzcUnQS62FDB5Ke5Ki86kyWSlS3Q9f7gWHW0e5MOdTGNXBHEUXdNR572SrTjMSp29aniS40VnxzBXMVxUe44EGBzRSBeu4Jdz0Ih4uhogKhN7F4HiPmLs2Cu43IJ0tbmcgakBOirbY/AV8jFfGMiKtWRgkZRSXetayr+NUlQ82vJVXT0EmZ5SAMkmQiq+Rql1RKyzCARqfVKiKiCTR0G8lkoHPPwzjywgFSaRLOwygNmOmi8PZDzYjqc74Fy2cILrcYl7RY/kU9rmyjIqz0Fpr8OuSU+CkvIvzDx3rC3+6llYIXotTbeBoToOZH8JWChAdtx+3Z5qElx8EKOtywVUsGhl+zjhmzKm2hGFOKaMUIJONkaGK7DcjAq6nBg1JnBmVlS8n5LNXUoM7w+x0akGVRb5NXdO
+	Qt4JUFPDg6j6Yg9NKWx/Z4zRNrl9ELjufh1Gv6opdkMdxtKzL0iTnyAIHd+jSGEa6C+UEiJYkOcGSlajyaVTRH0b/4rUCdoFaNnQc2XYGwyt8JpaCQ1DrRRVC5JdQ041YdNTVf1cNeKAmMWar5TowfbGbjCGnPDpFc52UFZ2hMRdFYVuigQgZQO4AgGmNznKsCSQgMbJbS2VQn8nxOXBLLPiyy84yT9lEgwNg2KR/zcmR0rvEmBp5rhbkta3eHRB/Ll3I2Fe6VjTz76viHPxTvzUXKip+LOgN8wsKiQGuJdHzH4pkqKU2z+JY9KdAa+L7EsDtriBFrjHoxsJ/5GWq11cPLJZm0ARA8xGfwIME8znkWP0pSYIrQo5mX8kYAEzO9mfOopXk4mCxdPLzwtc59b6I1ug96L5crnco89IC0lLwO0wdjk2N8ZNqQY4fmgy
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:03:27.4785
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:03:39.8300
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cfff2d40-8ae3-4659-7cec-08df5c2d60ac
+X-MS-Exchange-CrossTenant-Network-Message-Id: 308bccf9-26da-4fb1-cafa-08df5c2d680c
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH1PEPF0005BD5D.namprd02.prod.outlook.com
+	CH1PEPF0005BD5C.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPF51C2922E3
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5933
 
-amd_sdw_read_ping_status() is always called from sdw_show_ping_status()
-which holds bus->msg_lock. Add lockdep_assert_held() to document this
-locking requirement and catch any future callers that omit the lock.
+Add an interrupt_enabled boolean to struct amd_sdw_manager to prevent
+already-queued work from executing during the window between starting to
+disable interrupts and the hardware masks taking effect.
 
+- Add interrupt_enabled to struct amd_sdw_manager.
+- Clear ACP_SW_STATE_CHANGE_STATUS_8TO11 and _0TO7 at the start of
+  amd_enable_sdw_interrupts(), before setting interrupt_enabled, so that
+  stale pre-suspend STATUS bits do not trigger spurious processing on
+  POWER_OFF_MODE resume. After amd_sdw_clock_stop() completes, hardware
+  cannot assert new STATUS bits, so the clear loses no real events.
+- Set interrupt_enabled to true in amd_enable_sdw_interrupts(), after
+  clearing stale STATUS and before unmasking any hardware registers, so
+  no IRQ can fire with the flag false.
+- Clear interrupt_enabled to false at the start of
+  amd_disable_sdw_interrupts(), before touching any hardware registers,
+  so that queued work items that start executing after the flag is cleared
+  will return early.
+- Guard execution of amd_sdw_irq_thread() with an early-return flag check.
+- Restore interrupt_enabled inside the ACP6.3-specific wake-re-enable
+  block in amd_suspend_runtime() POWER_OFF_MODE, so that wake events are
+  processed after hardware wake delivery is re-armed.
+- Clear STATUS registers in the ACP6.3 POWER_OFF_MODE wake-re-enable
+  block before restoring interrupt_enabled, so that a wake interrupt does
+  not cause amd_sdw_irq_thread() to process pre-suspend state-change or
+  PREQ bits while the manager is disabled.
+- Use WRITE_ONCE() for all stores to interrupt_enabled and READ_ONCE()
+  for the load in amd_sdw_irq_thread() to annotate the intended
+  single-writer/single-reader cross-context access and prevent compiler
+  caching under LKMM.
+
+Reported-by: Lee Jones <lee@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-ab458b2e-f505-4a41-8238-a93ceb5d9c77
+Fixes: 65f93e4096a0 ("soundwire: amd: add SoundWire manager interrupt handling")
 Tested-by: Deep Harsora <deep.harsora@dell.com>
 Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 ---
- drivers/soundwire/amd_manager.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/soundwire/amd_manager.c   | 42 +++++++++++++++++++++++++++++++
+ include/linux/soundwire/sdw_amd.h |  4 +++
+ 2 files changed, 46 insertions(+)
 
 diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
-index 17f10724c2aa..5efa8f77877b 100644
+index 0a9e988dcb55..b07ea3811ca7 100644
 --- a/drivers/soundwire/amd_manager.c
 +++ b/drivers/soundwire/amd_manager.c
-@@ -562,6 +562,7 @@ static u32 amd_sdw_read_ping_status(struct sdw_bus *bus)
- 	u64 response;
- 	u32 slave_stat;
+@@ -119,6 +119,9 @@ static void amd_enable_sdw_interrupts(struct amd_sdw_manager *amd_manager)
+ {
+ 	u32 val;
  
-+	lockdep_assert_held(&bus->msg_lock);
- 	if (amd_sdw_send_cmd_get_resp(amd_manager, 0, 0, &response))
- 		return amd_manager->ping_slave_stat == U32_MAX ? 0 : amd_manager->ping_slave_stat;
- 	/* slave status from ping response */
++	writel(0x00, amd_manager->mmio + ACP_SW_STATE_CHANGE_STATUS_8TO11);
++	writel(0x00, amd_manager->mmio + ACP_SW_STATE_CHANGE_STATUS_0TO7);
++	WRITE_ONCE(amd_manager->interrupt_enabled, true);
+ 	mutex_lock(amd_manager->acp_sdw_lock);
+ 	val = sdw_manager_reg_mask_array[amd_manager->instance];
+ 	amd_updatel(amd_manager->acp_mmio, ACP_EXTERNAL_INTR_CNTL(amd_manager->instance), val, val);
+@@ -135,6 +138,30 @@ static void amd_disable_sdw_interrupts(struct amd_sdw_manager *amd_manager)
+ {
+ 	u32 irq_mask;
+ 
++	/*
++	 * Clear the flag before updating hardware masks. Work items already
++	 * queued but not yet started will see the flag false at entry and
++	 * return early; work items already running will complete their current
++	 * invocation. Callers that need to ensure no instance of
++	 * amd_sdw_irq_thread() is executing on return must follow this call
++	 * with cancel_work_sync(&amd_manager->amd_sdw_irq_thread). Once the
++	 * mask registers are written, the ACP hardware will not assert any new
++	 * SDW interrupt.
++	 *
++	 * ACP_EXTERNAL_INTR_CNTL is the top-level gate: clearing it here
++	 * stops interrupt delivery to the CPU. An in-flight
++	 * amd_sdw_update_slave_status_work() on the SDW_SLAVE_ATTACHED path
++	 * may re-write ACP_SW_STATE_CHANGE_STATUS_MASK_0TO7 and _MASK_8TO11
++	 * after this function returns, but that work never touches
++	 * ACP_EXTERNAL_INTR_CNTL. On paths where the gate is not reopened,
++	 * no interrupt can reach the CPU. On the ACP6.3 POWER_OFF_MODE path
++	 * the gate is reopened, but STATUS_8TO11 and STATUS_0TO7 are cleared
++	 * and the SoundWire clock is stopped before that point, so STATUS = 0
++	 * at gate-open time and no interrupt fires regardless of the MASK
++	 * register values.
++	 */
++	WRITE_ONCE(amd_manager->interrupt_enabled, false);
++
+ 	mutex_lock(amd_manager->acp_sdw_lock);
+ 	irq_mask = sdw_manager_reg_mask_array[amd_manager->instance];
+ 	amd_updatel(amd_manager->acp_mmio, ACP_EXTERNAL_INTR_CNTL(amd_manager->instance),
+@@ -1113,6 +1140,18 @@ static void amd_sdw_irq_thread(struct work_struct *work)
+ 	u32 status_change_8to11;
+ 	u32 status_change_0to7;
+ 
++	/*
++	 * Interrupts are being disabled (PM suspend or driver remove).
++	 * Stale ACP_SW_STATE_CHANGE_STATUS_0TO7 and _8TO11 bits are
++	 * expected to be cleared before interrupt delivery is re-enabled:
++	 * amd_enable_sdw_interrupts() clears them on POWER_OFF_MODE resume,
++	 * and the ACP6.3 POWER_OFF_MODE wake-re-enable block in
++	 * amd_suspend_runtime() clears them before restoring
++	 * interrupt_enabled for wake delivery.
++	 */
++	if (!READ_ONCE(amd_manager->interrupt_enabled))
++		return;
++
+ 	status_change_8to11 = readl(amd_manager->mmio + ACP_SW_STATE_CHANGE_STATUS_8TO11);
+ 	status_change_0to7 = readl(amd_manager->mmio + ACP_SW_STATE_CHANGE_STATUS_0TO7);
+ 	if (!status_change_0to7 && !status_change_8to11)
+@@ -1483,6 +1522,9 @@ static int __maybe_unused amd_suspend_runtime(struct device *dev)
+ 				return ret;
+ 		} else if ((amd_manager->acp_rev == ACP63_PCI_REV_ID) &&
+ 			   amd_manager->wake_en_mask) {
++			writel(0x00, amd_manager->mmio + ACP_SW_STATE_CHANGE_STATUS_8TO11);
++			writel(0x00, amd_manager->mmio + ACP_SW_STATE_CHANGE_STATUS_0TO7);
++			WRITE_ONCE(amd_manager->interrupt_enabled, true);
+ 			mutex_lock(amd_manager->acp_sdw_lock);
+ 			val = sdw_manager_reg_mask_array[amd_manager->instance];
+ 			amd_updatel(amd_manager->acp_mmio,
+diff --git a/include/linux/soundwire/sdw_amd.h b/include/linux/soundwire/sdw_amd.h
+index bf97c790c669..2213eea4afe1 100644
+--- a/include/linux/soundwire/sdw_amd.h
++++ b/include/linux/soundwire/sdw_amd.h
+@@ -85,6 +85,9 @@ struct sdw_amd_dai_runtime {
+  * @ping_slave_stat: cached slave status from the last ping
+  *		     transaction that returned a response;
+  *		     initialised to U32_MAX ("no valid reading yet")
++ * @interrupt_enabled: set when hardware interrupts are enabled; cleared
++ *		     before disabling to prevent queued work from executing
++ *		     interrupt events during teardown
+  * @dai_runtime_array: dai runtime array
+  */
+ struct amd_sdw_manager {
+@@ -117,6 +120,7 @@ struct amd_sdw_manager {
+ 	u32 ping_slave_stat;
+ 	bool clk_stopped;
+ 	bool pad_fully_torn_down;
++	bool interrupt_enabled;
+ 
+ 	struct sdw_amd_dai_runtime **dai_runtime_array;
+ };
 -- 
 2.53.0
 
