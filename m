@@ -1,96 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521206;
-	b=ybaunkWecSjhZS3PEJYMyCBBUroQFrDQ70Y3e82Y1968pWD1nudnIqZA2kGNotEt9zn9
-	 kaXtPxrBxI1t3GMm+hbv6nC5hjLrHXoyT4hAU4vJ/GxBfqbYvAFTLHq1F1O3uBwMV3bq3
-	 gQvt31yzQINmsSV4NJGk5UcxXVnjVAmFDVgoGeYw6jejddPzKjYmwVGQldxgg0edzajUg
-	 GzfmgR082wmwWL/q2ILhtasWjCZ3Jv2dPIl05VUAryiWuI4JyILU1phYbS0X4ssxD66u/
-	 qGiZ9JlSynmzrl6mwMpFxo1KrEbxzxFGoND3iakM43hVcvDPyo4/F9sdmoWplqp3UTw==
+	t=1797521268;
+	b=NKmtGqfE05cdPU//QFHgr77VGYL+tgkMSRbMrf4xaWSg/usbboChbVRw8Y4QFSdaO28v
+	 bKcrwqsz4NOgWeLa15AiQ0ywGKYd9e8PxrRuPDEgwTNLlHMT9aWD38xCBGNY4gVwqmUEN
+	 Xmf0gQiq1ygwoz779CcLtNmAzFIoIRxNGQTxKx6bNsPMjzwI+Jy1E5GFC+poiqjMEtDBQ
+	 YoHtX9EL71TJYwU1jTJk/X3zxNmavD2uBSniyg6lcOJCeDTx50FnzwEBupv8i9P/f8AfV
+	 Ru0GFalkSxyYpc0LbIxYAoR2raxNGcy7Uf9t6QG0tMBc1kAGGj537xDL1WcRmV4QePA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521206;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7RWAbaDmq8Tl3EZbIu9DAtcjv1goHwjFvfPysdQrjlg=;
-	b=Ov4ufuEgCsS/dUczGaM6zRsZxyWtFMxbWT51cFNFrA4ivy/Wg8dwRKsH81Ljm3sAL4G/
-	 dTRAqelUdqSuiznLOMlXfXDa5kNDV48dq7Jx1zSkYUgRuSHhioAlE/d52cFojkNc8WWY8
-	 hnIky8abwizoxrtskKguqy1e/lHl/Qzj8/Z5uwfzZtt5RJZvuZ7eAIJUGZ4GwApA4aNt8
-	 2AYE2iuWiL5G43IKqhDiMBi4CW2ccUNyegfXV4nMgSS3rZcdxT84JBBESQW/SilXhb+CQ
-	 IX7ETw0q9SbmItmBvkXMYpp0DdEv68mwt/WvdyHiPZk0BZSwDL1PZWtLGWO0P8iMmmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521268;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=flgrzObLD/61CezWHdax5/ZwAdBBjbLEqFNXu0cI+EQ=;
+	b=Ctgnz2vZjoWVTVvRdpGWs8dBHV+KFOBtAfNXeyDDKf3FDXp9s3YuofNFS0AiPzVCWwUQ
+	 e17Aoz9EaRIF9mUel9PloltIdYl7RnMMO1qAV9jxaFW4b0vcXnndZpuM+HqKeSzbNwbAW
+	 sJBYQHGwuyVzYBQooqEmDScmVjgL6yN6mxLZyR77yiS4vGmRpyAaEEaqkGBIlYOO8j0E3
+	 3l/Sc4G3rdGhosin5Uc2hK2nf/cKUncIU029lELkvl/WxgN0SyrbhTGLNrhsF/ak0SJ35
+	 CWzMjssA9p/7KXJPT8jsjKu0JlWuAPvEERTjKriwaWetsFtay2CXJaUdQarlumtAC0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l2RwFZ8k;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=cNTt94hI;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PPJMMQnK;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13320606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:26:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13320606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D30F606A32C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:27:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D30F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l2RwFZ8k
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so9452505e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:26:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797521204; x=1798126004; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7RWAbaDmq8Tl3EZbIu9DAtcjv1goHwjFvfPysdQrjlg=;
-        b=l2RwFZ8kpsElVJ66fcCwGKFLbAMKZJcN8lQRncp2M1tueciiBPUc+w8ine0QnyJQbB
-         +Cafg74t1zk+v4PxCiC4eFwxlmxwGxYXvoKJQlDmIIguWWTMrtVkORBnjgXLlMDoOqtT
-         KdFtQQAl8UOcOoU4ysxjAlzE9NZDCiA674JTo/GvVefvHYpN573uunfPWlngPM6yhK/N
-         Wuu8rHFc8dDIzyvKS3PFh7ycoXNDIQ0AR7Ud/DJoulmKqO3db0oocVL/g5nOMAmuuhM2
-         A8ArnJNECO3TOHpYEpKFsuMDKlgz+PIV3k1PZpO4wfYmmOZcemq1yoi594qzkVkUPjyY
-         6emQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797521204; x=1798126004;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7RWAbaDmq8Tl3EZbIu9DAtcjv1goHwjFvfPysdQrjlg=;
-        b=gLL1nK4BWLNfif8YJFnKsAOkIgf4jrWKld5Be0LdufwLDbHWJX06Y52OUbPir93jdX
-         ZAa9h2ljjB9RNhMVFxJvPvdzu5HbEQHF7Q2EzIUQRo1a3T23hZtvb0/Arby5EGE5OV11
-         OgTCzv79/dDSis+0vaA8kmQaDjR5Eq+CDok0Zqe8DkNKGFey2Xgs8RHBMH/E2PrVBW7a
-         sDB+56ERuh1LRd7bNhNGUtOKpqQRRftfeg6ODV8ojM6qWz+g4GmMQ4OlwwNdNoXogWHG
-         pwfxdyWOz4/HMQUZp8p72bYGQbptyJQ1roAIc4fVSXK9BXw572+CcgXF4IeKRx268SCQ
-         hOBA==
-X-Forwarded-Encrypted: i=1; AL+hErGDIPudj2AHV9r1DPFGIxSctEEXPnc7rcRAWjMMgfqfksI35I9WJYkL2wX/rA+BFz2exhcT8bB8WVESBkM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtZMepBEO+58V4srXiXr3zf3yd3q2jOkSp+RwwA3R9IGiGOrtp
-	iWFUqJLslK2N/NnOOjQlKLOvFKEdadgbt8/EfPN73wTxhSCMG9Q2NyUF
-X-Gm-Gg: AZFdTZcGtx43Z20HBeeLwUW7t0pRJ8ddlifAP2sX1psb7aouLFriKrG1O9uUlY8q9MH
-	vVQ1wqReeUjNOl4ocgu6go7Gsyjr5pv2jrXSQt1X5jpzN8UDKd0lREn6NjSqw9+Wn7zd6s3c05o
-	Zd75HdKSebSRUsZQ07477DHEGEvmdNTAyJI6iB8/LN1achdrhOXm4819pNIOltLUKWHN93RpXWC
-	/j0RTiSzq1MNdHmk1WfswHN7LxwCIzCHSpWD2yg7uCMBNgnG5L1PTzo/CULtd9UZlP1XhThZWlC
-	whrjW1X0OxRVqUM4cGN0K5f74q46gGHTG6KUmnR2O9yFBFtaSIyDp9idj6qUiKhZrg+gewrMaNy
-	hFXL8iX/9X14epPgydq6sECpmq/HobjkfqikswcmHvruAStR/4/sy06DkY52619vPISDQv/iE35
-	dFhQYZx5SFN11MnXA5CT3puT0ww9nqwi2tQKVSDeUMZDbMabAQ47K+9hchpDNf10W1qoboNroIR
-	UHVnUw63ezWjCHxq9YJyFxR++VY/awRAJNK1JzAHz42PB5oVAgPGXGc/8RbuPfgI5A4Kljqqs7F
-	GPBGbFLsCkQSPXOxEmV2zKhdAlRvX1Es/KeR9Mgd4VCHz024zijDjFCF6/Bst8oHbct09lg7zvj
-	d3mHOotTpD37Nn4NsRhCl1qIVIoVIfiePuWMXEF0lgYcYeraY4QqJC962
-X-Received: by 2002:a05:600c:871a:b0:4bd:8c0a:3193 with SMTP id 5b1f17b1804b1-4bd9e0a5ed6mr41798615e9.9.1797521203749;
-        Thu, 17 Dec 2026 07:26:43 -0800 (PST)
-Received: from f (cst-prg-93-56.cust.vodafone.cz. [46.135.93.56])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8a50d642sm207271215e9.5.2026.12.17.07.26.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:26:42 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:26:37 +0100
-From: Mateusz Guzik <mjguzik@gmail.com>
-To: jvozar@redhat.com
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, Tejun Heo <tj@kernel.org>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, kernel test robot <oliver.sang@intel.com>, 
-	oe-lkp@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ipc: reduce false sharing between msgctl() and
- msgsnd()/msgrcv()
-Message-ID: <odzwmmyn5wiu6uvdcxzpswgvo4g3ww73dhd2ig6lzdy5kuboes@rcslyfclbk4d>
-References: <20261217-ipc-false-sharing-v1-1-d08d73541dbb@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=cNTt94hI;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PPJMMQnK
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 60479130041F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:27:47 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:27:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521266;
+	 x=1797524866; bh=flgrzObLD/61CezWHdax5/ZwAdBBjbLEqFNXu0cI+EQ=; b=
+	cNTt94hIIBg6lnC+/rsIfjqBhvQSG1xXNng7+ydeRYDDc61HuTlFMJnmXuq3WyV7
+	BRP8uUFKuxyfTkkcIu7AOhSSqAdjBToaiwfNJ1F21K9aaLuq0/xw4QteA/v+0Kg7
+	pahv+BAGiBpCmVI1T/Jfj2Ktna1g3uu9kGli+H3LAQA0jvq00Tsd9ZFteBLXqyVI
+	izGXw+siBbIf9OG21DgKL4piCd8L9U60M8j3z+bV5tgPgNKhALXsz64nrcBUNEA+
+	jEI0J8XhLVQogex2x44vmFPPOXfQd5iH4E46D0JeDV8+Y36amB70KYubVovuyf80
+	Zfa5380kcezF6YwtlmjrjQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521266; x=
+	1797524866; bh=flgrzObLD/61CezWHdax5/ZwAdBBjbLEqFNXu0cI+EQ=; b=P
+	PJMMQnK9+PySL5d9KiNf+/r1NbO57Tyn8r+YEW0Ym+Fu/tbfcEDhbHYJ9puevDL+
+	pvKE4m7Fp/jfO1DYML5uX0+Ln26UbRDkf6y01gIrBrymA4Se0RDGTvlj1zBYKE1S
+	7t9Ekfyb7EoFeENq7Jl4f8zFpKDH0VYB7oANCAD27RacUtEpFrGsLYlbCY4ZaDNJ
+	L8jH/fgixFR3R/sDG95Df1xVX/5CcnoQX0wUyFpT8jfYJNON1Lzhmq04tOGtVC7q
+	dlvkOPpPPd6cxlnG6JTCEIYtJzIJFN8U1Rn0ePb2bFALWUadxLSC4Vtsp4hy8L/W
+	VGYKrYDGjaqvax/MModQw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797521266; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:SaADYxzAV5KX+WZhbADy+tjiyddOg5OeHRqEgO9ASSRhyJY
+	3Aaky+X/MNIVu0FkqQWBeEl+FvVuVs8mb4UNWfsqJbDoARjKIJymFRrJ3TCH2O9p
+	Ap7juXYBz0FxbJaOrLKHAPRnUVTZreD6qMbHXMN35s17cg/atL52QNu887IYQFsI
+	1VAWqeMSSJ2RriEFVks5GdhXCD38+EeO6KT7LFy1QZi9d24kVbWuZdA4Xn02jLVQ
+	Wz4DoPz0OzhEx5BhZ/5oo2sIxrPBGTIRBWvE+Uh+5bKk6yOHgh2AxMYFmrX/6xkI
+	K00fA8OPAEsmyKg9+FIZpBVjA9doRCGj8LX2ong==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:MtlzCJp1e8fPLsoZ5zgQ9n2wmmFn/50M4/6HuZRz+JI=:V1U/u2cbQgzSLQa+XAACeC2oYoxry1l0I0JUE5+cxug=;
+X-ME-Sender: <xms:cv8ja4UjlnpFc9jKGnjrhhCBi7CHpNa5PDIvlp4k5K8DeHiU2zYO8Q>
+    <xme:cv8ja3ZxAQZaN1WIeuMG2vrNpk7km3Fz7C-FHCbT4B0Tu3mJLT7NPicBJQuh7T3JJ
+    RkjQYm-Z8Bz1ykdqw9rbtTQf7ou-OK9Me9FnHvfl4lbpuqqAE3RAR3Z>
+X-ME-Proxy-Cause: dmFkZTEHN+GvA0nKCfkwpv4fllDAikR+eGmQHJHZw6sSWldYr3I8WN6dlAbcUX+z16A8W0
+    N0oYVGWNb52tmfKXkzu7QDSBrsb4LcvRUqjs8goRnpqtHM+rRpbp/RRW1GEYR+abmHJd4K
+    kYBmvxuPF9B2l35LI1XSCRLI02lv7AvCe+G+hytD48M7+uN+jCJToa26vgAokkzdMqq469
+    /DVobjYa3AA52UYOtWYxb6tfQP36ybxrEEGsiNyPHujtSkdDMMG1kt34gJ0qVMLlDN/Vf8
+    liAY1GLN488aDw0VhGAWAF/1uYADCQqq1/rvl/opaJfFbIyYTplC/UX7eMu8cHv7Mhr1Ht
+    5mGWZpB1bsGOpSFHYk1brF3DvDUNfiTadhZCUh0Oxu1+0+QFnJe7I1NtyTzWDm9NgDUuaL
+    xn6tvmsUcDIi0bFq2SHjvGkIfp4fxjro1pvoulLsWTCdy30wn4ZP/DQKjjWLdxgvbSzH2i
+    9FLj5jlyEpWuKoJR1CAPypSEdEVmTnWMdI6QDvHee1dk+AN9/YhaVmCmzpNsYQbBvy84V1
+    71y5nU7Nmla3+o75wotQteec2M2o2hHn2evYafoaB8XTTEvS+u2VTxExZvEMufb4S2BgqE
+    J9rSzDo15dL5xsLQKHAsP7S8KEtmzjqmt+W8B4VZ0jaXPxYPObktAY1Xpl1g
+X-ME-Proxy: <xmx:cv8jaw1y6gcXgltlzGyvRZ5UwSxkctp11FmBGAUxTnudGF2hWk11vw>
+    <xmx:cv8ja2Bcdvq3cRFHf5WdqrtfPzk7k4svijsm9YU8rGvAVB-dNPWxrw>
+    <xmx:cv8ja34L7HGQdpWKw5PV86LrGSNJ8FED4RivyHDOSlkTlFMzIaoGcw>
+    <xmx:cv8ja_Icym6MEslIXSVqBpmG64T56GG2BmszssYCwzUj6oF2zbFJRg>
+    <xmx:cv8ja5YI4RnnVt2W1qyQIwlFgjdxaNNaoUELEXBjfZSmsr6Me23uIImj>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id DDAEAB6006E; Thu, 17 Dec 2026 10:27:45 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,69 +115,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261217-ipc-false-sharing-v1-1-d08d73541dbb@redhat.com>
+X-ThreadId: AJGi-k0JECuJ
+Date: Thu, 17 Dec 2026 10:27:25 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: "Micah Morton" <mortonm@chromium.org>, "Paul Moore" <paul@paul-moore.com>,
+ "Alexander Mikhalitsyn" <alex@amutable.com>,
+ linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <1797520657.2b5adf290519e3b8@bacik.io>
+In-Reply-To: <ayMG6nruT+JAv70w@hallyn.com>
+References: <20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io>
+ <ayMGEE8umU+y4T4s@hallyn.com> <ayMG6nruT+JAv70w@hallyn.com>
+Subject: Re: [PATCH] safesetid: don't print the raw value of a kuid_t
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 01:02:04AM +0100, Jiri Vozar via B4 Relay wrote:
-> From: Jiri Vozar <jvozar@redhat.com>
-> 
-> Two kernel test robot reports show large drops in stress-ng's msg
-> stressor (-17.7%, -29.1%), bisected to commits that do not touch
-> ipc [1][2]:
->  - commit 21c38a3bd4ee ("cgroup/rstat: add cgroup_rstat_cpu_lock helpers and tracepoints")
->  - commit 4fe985292709 ("rhashtable: Bounce deferred worker kick through irq_work")
-> 
-> The second one reproduces here (about -3%, see below), and the cause is
-> the layout of struct ipc_namespace. The first one was put down to code
-> alignment at the time and has not been re-tested here.
-> 
-[snip]
-> 
-> Results on a 2-socket AMD EPYC 7702 (256 CPUs), RHEL 9 config +
-> olddefconfig, stress-ng V0.21.03:
->   stress-ng --msg 128 --oomable --metrics-brief --no-rand-seed -t 23
-> "rhashtable" is the commit above, "parent" is its parent. bogo-ops/s is
-> the median of 5 runs, averaged over 2 boots per kernel, booted in ABBA
-> order; ctxsw/s (the system-wide context switch rate) is averaged the
-> same way:
-> 
->   tree                   without patch       with patch
->                          ops/s     ctxsw/s   ops/s     ctxsw/s  change
->   parent                 13.370M   614k      13.425M   544k     +0.4%
->   rhashtable             12.975M   659k      13.480M   559k     +3.9%
->   v7.4-rc6               12.915M   707k      13.535M   593k     +4.8%
-> 
-> Without the patch, the rhashtable commit costs 3.0% on this machine (the
-> robot measured 29.1% on an Emerald Rapids machine with 256 CPUs). With
-> the patch, the three trees are within 1% of each other. The parent's
-> throughput moves by only +0.4%, but its context switch rate drops by
-> 11%. For the msg fields the parent row isolates the counter alignment,
-> because its rwsem and idr root pointer were already on separate lines.
-> 
+On Wed, Dec 16, 2026 at 03:47:22PM -0600, Serge E. Hallyn wrote:
+> Actually is there an actual change in behavior here?  You are
+> always converting to a uid in the init_user_ns, which should always
+> be the same as __kuid_val().
 
-The kernel (or rather rwsem implementation) is not in shape where this
-can be sensibly done.
+No, it's the same today.  I should have said what it's for.
 
-I remember looking into this due to an unrelated commit regressing ipc
-in stress-ng.
+We have these helpers so that we don't have to audit all the users when we
+change something about kuid_t.  And this prepares such a change: with isolated
+user namespaces a container gets all the uids for itself, and doesn't need a
+range of the host's.  kuid_t gets 64 bits for that, and the upper half says
+which user namespace the uid is from.  So __kuid_val() doesn't fit in a %u
+anymore, but from_kuid() still gives you the uid in the init_user_ns, if there
+is one.
 
-I refer you to the following:
-https://lore.kernel.org/linux-mm/ek7v5vxht56g77kbojo35eqdcqdmxjvguf3tp5wnfydopbthb2@xie6b7r53ote/
+> In fact isn't there a patchset which special cases from_kuid(ns, x)
+> to skip the map_id_up() and just return kuid_val when
+> ns == &init_user_ns?
 
-Short version is that behavior of rwsems when faced with contention on
-read vs write locking is highly sensitive to timing, where getting
-unlucky enough will utterly shaft throughput by forcing waiters to stop
-spinning.
+Yeah, [1].  With 64 bits that one needs a check of the upper half, but that's
+only in from_kuid(), and not in everybody who prints a uid.
 
-The unlucky timing will differ between uarchs and thread counts and most
-importantly can change over time as the ipc code itself gets modified.
+I can send a v2 with the reason in the commit message, if you want.
 
-As a result what you can clocked as a win in the bench may turn into a
-regression later.
+[1] https://lore.kernel.org/all/20261205095025.185272-1-liqiang01@kylinos.cn/
 
-Someone(tm) needs to sanitize rwsem behavior and/or get rid of read
-locking in the ipc path to dodge the problem. Only then one can be
-confident in messing with alignment/ordering in ipc data structs.
+Thanks,
 
-So I don't believe the patch is justifiable at this time.
+Josef
