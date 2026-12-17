@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529036;
-	b=tpgGFlJZfIeFPcqxYw2aO7CJ0sN2mTYXNOGrfqIIbAdqOQdZqWUOtC+QWe5CpTCQEG5W
-	 fwmZj7PcTx+OpERXJK7geZx5PhRW0CFMJ8ME9eQYGsDn2l1aVPrGOmjBxoj4IeKM3gahT
-	 2mfmAensTMYa0KYNRVSDSmiO5HfNrQL9lxCZZwiRqaG1HoMOXYi/DlnSJ6Jzz773iMygR
-	 7Nh14BOMkmH2Rkq5njeFX2Svf2yS5GVQXqfn1WQXHNM/bLlKU3OE+s9+pdCOIQ5LBJ5Sw
-	 GzvNyey+V7oBK60qxeRcuStbeoWtbWFHtso/tKOz/ODUDo40S0FhSPykE31JMg5AJBw==
+	t=1797529038;
+	b=dXtF00nFBPlS8wNFbjrjmdRcnQvHkEzp9C3tkfC4bW69Ra5/30G1X0R0gLTKvjIOc9vF
+	 eDbAwc3j3Ht/J1XSmvJUciJA02qZIIrGwXCQ+fSIvxzkjL+BQhNvJZ0kmoHDLr0RVdiEr
+	 wdFAKEFWORtBUrxRxUsoTgMhZGcEvBYC9aALoJRc5uuz3KQd1GguxkFZQzV75ktIo4kDb
+	 NFxKTKFU4hwxX+YNRvyO7oL1qdTMSObADOEEjM3RaWn/vI9U0NOPLXzsvyKHNHhwdyDxv
+	 pCctl7zuqBRHQwtTNP1kEMFKKNC5WItY0IO8JNvVH0r9kiPrWnZ6RZjAdEueFQ4sCaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529038;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=4ti9hCdS0pDB1yzN27RZvHW0zn3HdJTA2005w80C8VQ=;
-	b=bbeZ0mGSBO+F/kT2kjysDWhJ44DBAkbJ0O7pQS14d8T6UK7cZ4o0xv7EeEObN09DVJnw
-	 MjTEo2691/VhV/d0xdGy5wi/XunESfb/J1QnoQvWs20yiw6o+lpWoQq0C7eLoS2sJYH+G
-	 yqtTkRuNAYLLXIa1dg6rah7hb/HpSoVPPzCXpaDLJ0yCimH/SEqxM+CgP2PkClC2VnwVJ
-	 qWlzTNEnSPD+E8XvY9BDIcPIhOSjiK1TTjsGOL6O4K8MFrvrVo4Ph6oCJpAbzLDsfQC7X
-	 fmlbIkw+Fc4oO4qTDOT2m93bMPxGXgn13bmHZTfAi1WU+jp0AM4BDEdw9OaY9DelhSg==
+	bh=t14j8WT4mroplpNP7yeXV0e//CkLqeX6eePNn7nlpYw=;
+	b=ubzJO1gvWPLqzjYQ6ddoGdyYMQyfAt5o+Ues9Kh5Lo+cjNIvS2SoHBmGfuDJZPDJtPMj
+	 c2d4ihXNotxkNszHMKVeYt+BErO6gAd1wFHAroqAphzIXjcmqRqxYEmGIipDvGRoczvTS
+	 C+1eJBS56pdC8JY9Hw4VMm4r29Q0x0CzRjQM6kbHYWDMX6Mn93c1ypFtPmc1aedgM8cI1
+	 uY2wA0JqjjNzrSMOX3kbhOh5W2pYubNpuk9CbZluy0TCfhVO0VjKJenmxBfvAVf6+1RWy
+	 Pa3Wu++RRdgkKBOfs7xVTypKvccFA3jbqoQaJGlyGG7EMRjBFE2h8G+OtpjDGUtYLaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LHHeWfgk;
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="kR/I4IkM";
+	arc=none smtp.remote-ip=209.85.160.54
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E569C606A33D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:37:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E569C606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C7BE606A32C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:37:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C7BE606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LHHeWfgk
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86288992de5so635716a34.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:37:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kR/I4IkM
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-4d3dc583029so625487fac.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:37:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797529035; x=1798133835; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797529037; x=1798133837; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4ti9hCdS0pDB1yzN27RZvHW0zn3HdJTA2005w80C8VQ=;
-        b=LHHeWfgkWCNdX4DuGxs2unNPlgW4vy06wK6yTOx0+WksH0xsSjlmQmNwvXDFzy6rbb
-         P2J5GkVziRxfeiR45bjLFfQi9m+OqJcKSQwmzxU1AnK0R268A+34+ULv81vBdk7p/AlS
-         ZURgSA5MSumh3NIiSWa1eFeIoADhmDShisS0cHZ+ahLyu8jQy3g+iB7u9aJ6iYok2cHQ
-         vMOISPLpZCLCUCZORCS0Ya4XHzdMPAtpKAW4xI9oINqzVMUq4Mfj7rBCMtmWk/gRWgoh
-         aiVTB1DCcg1iyZQNg/x0w9AxdWc/SGrqyQuZo+PzTALzN42Mwe1H7PH0iWiGm3mzjJwQ
-         /ehA==
+        bh=t14j8WT4mroplpNP7yeXV0e//CkLqeX6eePNn7nlpYw=;
+        b=kR/I4IkMyWwdkcuCrpjh8isJbVAXo42/gccJ0IthHZKTPgoMDo4Q9JlYpSMMlvnhDB
+         AEbOHohOaGEdQPSoxmHw2uTrRuAwZNkCxLTkOEK7t2L2af3KILT1zvwC0qkUYXK5QlEP
+         qM3axN+C5y+rQLTK1NISCLN70Vi0VF+75fa0GOWAguomTuC2Zuqc30aSTK/fus6kzz3A
+         6apLdR4YrfR+vJQBad4zZxr6BWELH6kIdKr9OQ5Mmpnv3vR5/k+qAj6l2m7iq7mf3rkK
+         zlxdcGkIf4E8CJf7BhTOXVMJUB4/Sn5CM30ssXQHk4/6otyW3LwJ9ztP680PvMU7G2MJ
+         8Ivg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529035; x=1798133835;
+        d=1e100.net; s=20260707; t=1797529037; x=1798133837;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4ti9hCdS0pDB1yzN27RZvHW0zn3HdJTA2005w80C8VQ=;
-        b=VCfYamcKHwS2hRpaHgOBAZPTOqwI/Q7kKEKHmZ163td/tAt0F6hZN3/3g3JX6lUIrD
-         WlAopBzC6aws11s8kM87MApu0G1/HAMuGxel7LdAjgrtEw89anri6gEKSpMER6za9aIi
-         JPXnc5fUdO5tXXAwrjAb6/cuFxj+O/R4oIXVQVQvltbigbvXCwfME4rmuHFgykTHH+LG
-         sNu6FIyzNpuV7evEZdlRnSEcp1GSNwy/0qm51PgQHo8qpl/rHFBjfSyX4uf41AV9Cl/C
-         3b2Xq0gf9NCme4Tx5KtbsI5xScOfvyTKEm2ezaxnulY9HON+3smbr801ZY7BkASR/pkX
-         fGgQ==
-X-Forwarded-Encrypted: i=1; AL+hErGd4YUWOF0t+B4162xWl8rGB0zq/yyh3XaWPRWEVBBo473FAIfqN35TcCy67EGBfbQk+mNH3eqrRxc+mPM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFj5sxMWcnzqjh6Uc5lJaYoJkIBlwQnEra39Eh+hR5I9RvxkLxz
-	2p2YI2Kr0sUGCJeMbfyWfXPGTE6at+xnzfUH6ZDGv/bARBrg6N/S7Qk8UVySzHGxop8=
-X-Gm-Gg: AZFdTZcShf3IfpjcUjqJW0ip8jZybXtU5jDlr/D/osMm6YAdh42/0iKV3S8lWcH41jD
-	htRP3VfS3HfRqAlCrtBhyMrrR6Bu9jiNvnf8K0Q87fOEUcT0GKMcQXuOLL2+KksCYaaTnt3xPfG
-	oRIFs6gpv/jd1CGtRDOMIUGTA0ua2O02CqNMjgcofIIwKsvPyJLBUkeN8VcxkttQFIBIu3kod6b
-	LcjdM+hckcOEFSrrXNUeOBbUt3lVbeT2dEh6KN+Kw1vI7qcGVmvYSKkSf9X+UDvbvEKCfo6kwK/
-	LPsx7IN1rxKY2ZougXY9OCx8+EvlRR5ieR3W2xsebrfJHSd8TZ1WtH2OWg9j/itdi5vH8RUrP4S
-	V9kNgFidvC5Bo1K1s8SQyQQcL+5bUbGds0vXO+PyYD6pdJ2RoxnKsFFexA3RMGcPnFW6uRNPdai
-	luZZYcdo05cRBgsBcYc/501uu4231jeXOoa1pCOIg4c1DE9Ve5/G0Wqvd+K0rn4z5Q0oCE6mVnf
-	1/EXyrggpz6MdDCh4uQ1vc+NBb9OPt+Wq92GHeBZ4bjjrVzyc6j1z8ZvQfblpLLQuskayiXI72z
-	aPdbmYl2xDyBWmIxO9yB0Oibej/Q9f7wTD/u/AD6zUOAcvMvmTr6NK+wc+qj2gKjYFDbFaiX0sJ
-	71GoiTeIPUlDrMI4U25BNUr172s9LzsBtkqhLXt8R7Pvi3A1/rkpZJn+6hYHYUUOZ+uyw
-X-Received: by 2002:a05:6830:6ece:b0:85f:6f:6c39 with SMTP id 46e09a7af769-8663052b9a8mr1608315a34.13.1797529034917;
-        Thu, 17 Dec 2026 09:37:14 -0800 (PST)
+        bh=t14j8WT4mroplpNP7yeXV0e//CkLqeX6eePNn7nlpYw=;
+        b=coZMVjLXuvy2h934rn39YRalj3JtAF60qE9ofyd0Me3TdCV5+VdAByCDkQyZiskH38
+         n1qey8S2fprYIwlRv8y4bHFqCZcAkDSluVJQBQH/lvaYuERs/5GI5ia1VD4fr79JcU2k
+         Nxfb3i2NoL9uliH4z2DGd0Wu4awFiGZgJCMbpmTvYztwjehP+G48aBv+DbpKSUQJNFhs
+         0o9Y0/QQKrIj9yQu3/wxI5t5BraF5hDoBpUSp1WiNlCypsiiZAM8NVdxMQmz+V/pMOfL
+         k2DklmBNUEOGGc6IBg3voBCZCP2L6TH5gGSMI6tYqdUNy9uH2D9RFIXw0VgTQCFl4GO3
+         L4Hw==
+X-Forwarded-Encrypted: i=1; AL+hErGN9wHDwWowBCL36db4Ml2dmAfbc1WIcRBrr86n8axgOkboi5IgZtskXyu6bw++gP7qWPG8jKmIB8TYSxM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHW9LLygQ8TW0T27h3a4VUngyO6sqLBEmfa+/x7Qw+2yu8RNWVT
+	HLLVKYKZdIVTajGogprd8LOudXH53Q1Bs91MS3bJMzeupPTSCcKIa4RRAdCG+3lCf/r7xCDyR+3
+	E91Domf4=
+X-Gm-Gg: AZFdTZdsOu5c60lzL0BUy29w71yCTTd7L/Yf6AEedACYK59N+THv2WWfAqPcq02OzIC
+	ruDiD4RwUfm5YM89XlHiqpxaqdQGcl+0R9dxKLFpDOLr6MWsVDNCJxU6xBLZ0dHCd8KLUnFwT5x
+	8XX0ZfMl9+NnyEywVuAmFMp5O0PnZt9IBGRBmumdkvSI2dWuD18lwsQ1pZ9v3dUYWdjBIhmkfew
+	odnkQddJ7kJwJN9JpiZalRuoXrGDXWMNCvutH5zGLMhpAjlsI2TrQZGq5G143r9MSY65TinyZkF
+	my+OZ34VftSGEnh0OZaMWTHJ7VrwjzKpq2kXdQf7JFTJw7cco6zNKjEK2Ws9lEzaW0mZB1MApc/
+	RyRdUs6XNM4+bBGOPlxigB3bZjMO6/99g/CbfYKtQyLMIZyxTLRA9ZMj6YwAQGPSooM0QncHaAr
+	CN7qg/VTeJnuhiFuqWr6fVTjgVFuZ84E/tcejhO0iKEWF4SDOkvbBgiVZrLR41B2TvDTwksa5M/
+	/0Qr87nknaKI+o/E9eGP0G+ZeI0bNMpIPoc55/jYPTPVQBq1gCFpLSk8JWHecRZcOMMX8QiCVb0
+	GPmqVQAz8oTEy41uQyYVK8Q3uCZpTpAEfvHmB2FjXMpkVOOb/TlGtWxdT7fOrMNVphYsL1Uxe3T
+	hK0Wn5JDDjtUwV3YQuWLCH2fHX0kX5KpvZqsSiMOGl3HFpX61mo8JJGgxb3BLqatOeGwd
+X-Received: by 2002:a05:6870:b91:b0:447:1ceb:7cc6 with SMTP id 586e51a60fabf-50c8de33372mr1878308fac.15.1797529036995;
+        Thu, 17 Dec 2026 09:37:16 -0800 (PST)
 Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659617c483sm9306000a34.10.2026.12.17.09.37.14
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506baa1732csm8090334fac.6.2026.12.17.09.37.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:37:14 -0800 (PST)
+        Thu, 17 Dec 2026 09:37:16 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-To: Martin Karsten <mkarsten@uwaterloo.ca>
-Cc: Alireza Salamat <alireza.salamat@uwaterloo.ca>, 
- Joe Damato <joe@dama.to>, io-uring@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261217143759.21475-1-mkarsten@uwaterloo.ca>
-References: <20261217143759.21475-1-mkarsten@uwaterloo.ca>
-Subject: Re: [PATCH 0/2 v2] io_uring/napi: enable irq-suspend for io_uring
-Message-Id: <179752903398.1987245.4272386207055170932.b4-ty@b4>
-Date: Thu, 17 Dec 2026 10:37:13 -0700
+To: Josef Bacik <josef@bacik.io>
+Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261217-b4-io-uring-iopoll-1-v1-1-cdbcaf0a04ff@bacik.io>
+References: <20261217-b4-io-uring-iopoll-1-v1-1-cdbcaf0a04ff@bacik.io>
+Subject: Re: [PATCH] io_uring/cancel: don't miss the last completion
+Message-Id: <179752903610.1987321.585320897891605326.b4-ty@b4>
+Date: Thu, 17 Dec 2026 10:37:16 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,26 +102,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Thu, 17 Dec 2026 09:37:53 -0500, Martin Karsten wrote:
-> This series adds support for irq-suspend from commit 80b6f094756f9a
-> ("Merge branch 'suspend-irqs-during-application-busy-periods'") to
-> io_uring.
+On Thu, 17 Dec 2026 16:54:49 +0000, Josef Bacik wrote:
+> If threads that share an IOPOLL ring exit with I/O running, one of them can
+> hang forever.
 > 
-> The first patch adds a per-ring NAPI busy-poll budget, matching the
-> control already available to epoll applications. Applications can
-> set busy_poll_budget with IORING_REGISTER_NAPI to tune how many packets
-> a poll can process. The field uses two reserved bytes without changing
-> the size of struct io_uring_napi. Zero keeps the default of 8; values
-> above 64 require CAP_NET_ADMIN.
+> An exiting thread checks if it has any requests left, reads how many are in
+> flight, and then sleeps until that number changes.  With IOPOLL another
+> thread can complete its requests.  If that completes the last one right
+> between the check and the read, the number is already the final one.  It
+> never changes again, so nobody wakes the thread up.
 > 
 > [...]
 
 Applied to for-7.5/io_uring, thanks!
 
-[1/2] io_uring/napi: configure per-ring busy-poll budgets
-      commit: 7c749db8e589a39d2f8edeecde754143282abffb
-[2/2] io_uring/napi: add IRQ suspension support
-      commit: 816313307de7d58e6499f143ee84a740d7f646d8
+[1/1] io_uring/cancel: don't miss the last completion
+      commit: 6a4bd313743bea55b703539123031f4f16b184aa
 
 Best regards,
 -- 
