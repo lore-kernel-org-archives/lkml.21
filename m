@@ -1,81 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506745;
-	b=0Zhttafnw7jjF09QOaja81E87Rfo9ROP0+IZWwawbQc4b16MW4TekC7AflJBVcBWppC9
-	 tXxKPDarfXYP1GVb7gzaMbOoBlHh+VlaKaTY5bkzWO8rxa2Lv3mCYZ1MzTj5AcnKaKK6x
-	 iI+BUmhsJOmn9cDj5lrUGxYTyti8KwdBLFWjR6Y9Q76elpSibbanWgIX5aUWADLohR7gz
-	 y8nTDdLURiPTdpZmB8TTAoUIGMQLF7+ibtLjo/xFtwOOGuv0jrl7DlWyqucfxOaedu0j6
-	 JVB6W79Xjzmkn0Wpi0paMC5llgHlOQxZaC+yKlKJEwhsVSMX9V41+lpTHyOCGL4hegg==
+	t=1797506747;
+	b=cyMpNvZdfBeHsf8GFo+cSsKumNTXih8qwAJ0mzbyPmB6fEh7XZIVwCEu7hcWyHfVNB5U
+	 sOUv+Ys+dlvANbik7Kcpvxp8zxMlorJTSWKGJTWdeyIi6wXhii+JQiSJJ5uKQYA5TD2SP
+	 lWdtVHbSclPzkUz9JebMrZxqow/BKI9Kenaru0ZMu8QQdTR7MInVky5O1E7lI75XMWCUx
+	 lGDdgruqZv9Iw4jhO1dZXP1DIZrDEqEHhTJFyoc6uBXpEz3800uXLf/CLrcxuadzPU/BM
+	 fFBnLcl/oUUh3DvMPMrJivyYJKPEX2waJFn+kZu5bW4wOgHrCbyWCVXgmCA5iiL2e7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506747;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=xWo6JkRR8+ua3dnaTCj/1B+Yy0T5kL0IoXnAGRMDWYE=;
-	b=wj0R09Sii/f1Psml0P4IxWXEX98k3KqQzWsV2U/BMUe0CK+JB1i8YTzyvkHSBV2Cdbs4
-	 0kYRvaJqAcCuhVCU14zfU381DbwFIxocxPGUvUTMcFNLDFAXvs0dcnX1yrzO9S7Qad2tP
-	 R+/vD2cYFYa4mAjOmbojINZugM9PWm4isAaTpCNngweOdcKRWnz/DrlXw+JpQWD38t/Yr
-	 pODzoAlqm1a6Lz3JdfXvp59bPhz4IW4JvR+C7onOs0fMArTtb6pDU/a6Nex5tzQzARfst
-	 STBNaeUXu1XXi6rXj8Vui7RJa4q0pSpyqnLp7099V1/HcqupppuULq+xoKNx/zAhHZQ==
+	bh=87SpafklmYrEy30y3yMZ7MbyjIZ1nRPRBoBcRwPXU94=;
+	b=Tt8hQQnITGJNC2wXuMY6VlZcbRguMDkjmDu2C5VkPJMoThQHUhOaNiNeENeUKBoC5td2
+	 8nNimDI2C5bnZFSOMvcMZRFM7txiv2E2R/Y+ssmwsFBAnmvNV/e2z0lTQRvzt2z4oU2gl
+	 zTi94XkL2fhIWs5jqZVA+2aMBUyxGTkP9setTXlZJE2Hi6D/E4upguTVwTko4kQuL6Z2Y
+	 2XsYb51vVPay4yWwm5CpV1bxiinjvwrwvSuiQOtJycCllR8bfOibPIZQVJnzMPjHCXenk
+	 7Xu4XXwEP4A5NnaLk0CJEvBw1UldC5oZfVNttRJetHi8F27xwiHru4SnaeqyVET2sig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d39+NjLr;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LnL3fAS3;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AD4606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:25:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15AD4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D02606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:25:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D02606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d39+NjLr
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LnL3fAS3
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 5893D4E4198B;
-	Thu, 17 Dec 2026 11:25:43 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 3FC391A1AF8;
+	Thu, 17 Dec 2026 11:25:46 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 21EEE604ED;
-	Thu, 17 Dec 2026 11:25:43 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 86EBC103C0B34;
-	Thu, 17 Dec 2026 12:25:30 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 13718604ED;
+	Thu, 17 Dec 2026 11:25:46 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DCAB6103C1F89;
+	Thu, 17 Dec 2026 12:25:41 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797506737; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797506744; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=xWo6JkRR8+ua3dnaTCj/1B+Yy0T5kL0IoXnAGRMDWYE=;
-	b=d39+NjLr6CSxMjRjVdX2BEQUdXSu91+/7sDH42wvoB8rKYROCF9C4SVK9PJOMG0pFbNEL+
-	h5i4eQorE9ujjAdP32YEve+Tz0Z8zmzaB25HdFikheYGnAfakOU588834sAyGUrWtacnDG
-	UBRzPJ+NuIo7pMQYWugXvXZpQNXOD4Zrdfjg2AoRCigtTYi2lKyjZMUgVZ5KE0RiDT/p9L
-	xEdV36Ess124EKzsSeklbm3G2kxcQCa3rQrE5i/MQ8MGk3TxvOCLRyGifCHdw/deNMVDyS
-	ybNj80NXZTPVTBKGWtkXZ3enxYjzwcGH8iv1fL8aC6mcRzqfxOR+EH7GZxC/Dw==
+	bh=87SpafklmYrEy30y3yMZ7MbyjIZ1nRPRBoBcRwPXU94=;
+	b=LnL3fAS3WIA0Iy2YjpL1CvLpt6n0/MfOrVfKfVKYRIro/4N3UHUrwU577jNnahyPR3HNux
+	j0dj6I/5kdi1LEsMsUpOjzPNB44lviwH8a6UDL8P76voPVZcR15rvHN9Jt6KPVrl0Zft+H
+	LJlUKA03c0+yQXlzHKnGtJSpLCrm6IW6ah6yUdmnoMDHVZbHWbsBErgculc2G8gc/aTPRJ
+	6ZHHEfwep8/y1mBgHK9RodD8eNFWIG4WDu6p9OggIxuw8WMiZF2nnyuOEvgtkMknQ6m0gB
+	hpkvJnJBancZvHu7nRqrPfBUzoXOB3iuz3n52WHUL/QT77qyNzbt8mK3CrqtOw==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- linux-arm-kernel@lists.infradead.org, Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Abhishek Sahu <absahu@codeaurora.org>, 
- Andy Gross <agross@codeaurora.org>, Archit Taneja <architt@codeaurora.org>, 
- Artem Bityutskiy <artem.bityutskiy@linux.intel.com>, 
- Bastian Hecht <hechtb@googlemail.com>, 
- Boris Brezillon <bbrezillon@kernel.org>, 
- Brian Norris <computersforpeace@gmail.com>, Gabor Juhos <j4g8y7@gmail.com>, 
- Guennadi Liakhovetski <g.liakhovetski@gmx.de>, 
- Harvey Hunt <harveyhuntnexus@gmail.com>, 
- Hui-Ping Chen <hpchen0nvt@gmail.com>, Linus Walleij <linusw@kernel.org>, 
- linux-arm-msm@vger.kernel.org, linux-mips@vger.kernel.org, 
- linux-mtd@lists.infradead.org, Manivannan Sadhasivam <mani@kernel.org>, 
- Md Sadre Alam <quic_mdalam@quicinc.com>, 
- Paul Cercueil <paul@crapouillou.net>, Richard Weinberger <richard@nod.at>, 
- Stephen Boyd <sboyd@codeaurora.org>, 
- Thomas Petazzoni <thomas.petazzoni@free-electrons.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Vipin Kumar <vipin.kumar@st.com>
-In-Reply-To: <20261210120417.2190495-1-lee@kernel.org>
-References: <20261210120417.2190495-1-lee@kernel.org>
-Subject: Re: [PATCH v2 00/10] mtd: nand: Fix Critical and High issues
- reported by Sashiko
-Message-Id: <179750673033.120437.2727359542153670614.b4-ty@bootlin.com>
-Date: Thu, 17 Dec 2026 12:25:30 +0100
+To: linux-mtd@lists.infradead.org, 
+ Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, Pengji Li <wjjsn@qq.com>, 
+ Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261211103629.353092-1-angelo.compagnucci@gmail.com>
+References: <20261211103629.353092-1-angelo.compagnucci@gmail.com>
+Subject: Re: [PATCH 0/2] mtd: spinand: foresee: FS35ND01G-S1Y2 fix,
+ FS35ND02G-S3Y2
+Message-Id: <179750674179.120437.9703463820094283566.b4-ty@bootlin.com>
+Date: Thu, 17 Dec 2026 12:25:41 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,41 +78,24 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 10 Dec 2026 12:03:24 +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
+On Fri, 11 Dec 2026 11:36:27 +0100, Angelo Compagnucci wrote:
+> Two patches for the Foresee FS35ND family, on top of nand/next.
 > 
-> This series addresses ten Critical and High severity reports across the
-> MTD raw NAND and QPIC drivers, rebased onto mtd/nand/next.  The fixes
-> cover Ingenic BCH register offset and ECC error-correction bounds,
-> Qualcomm NAND raw codeword length, bad-block error propagation, and BAM
-> DMA descriptor lifecycle, Renesas SH FLCTL DMA completion and unmap
-> handling, FSMC dead DMA removal, and Nuvoton MA35 controller subpage
-> buffer sizing.
+> Patch 1 drops SPINAND_HAS_QE_BIT from the FS35ND01G-S1Y2 entry that
+> was just applied. The chip has no QE bit: bit 0 of its configuration
+> register is reserved.
+> 
+> Patch 2 adds the FS35ND02G-S3Y2, the 2 Gbit part of the same family.
+> It is the flash of the SigmaStar SSD202D boards.
 > 
 > [...]
 
 Applied to nand/next, thanks!
 
-[01/10] mtd: rawnand: ingenic: Fix BCH_BHERRn register offset in jz4725b_correct()
-        commit: 9255803f06a7a3f7d2a7b9f5893f8f7b2728957d
-[02/10] mtd: rawnand: ingenic: Return corrected bitflip count in jz4725b_correct()
-        commit: 7b1952f2729597268ccdc298d0460156a949887b
-[03/10] mtd: rawnand: ingenic: Bound byte offset in jz_nand_correct_data()
-        commit: 184cd7ae45c681a3b5038e23b481ae9aeb631a6d
-[04/10] mtd: rawnand: qcom: Pass raw_cw to nandc_set_read_loc() on raw reads
-        commit: 7b7ca7f8ac3d948f537174f2e0e44a6d9c197a16
-[05/10] mtd: rawnand: qcom: Propagate read errors in qcom_nandc_block_bad()
-        commit: b153952dff8d5828e27f5037028f16a357f415d1
-[06/10] mtd: nand: qpic_common: Clear and validate last_cmd_desc before submission
-        commit: 0a34028388d78efb63fbdec19936f1a8dc498d6d
-[07/10] mtd: rawnand: sh_flctl: Reinitialise dma_complete before DMA submission
-        commit: 92f22a448fd6c9a9ce784f08e4420baaac8428ee
-[08/10] mtd: rawnand: sh_flctl: Fix DMA unmap on mapping and prep errors
-        commit: 900c4944f5c3cd1a06056718fc0e586562e74b7f
-[09/10] mtd: rawnand: fsmc: Remove unreachable DMA support
-        commit: 3cbdf687b1f89f68c63685b09af2815e439afe23
-[10/10] mtd: rawnand: nuvoton: Grow controller subpage buffer for larger chips
-        (no commit info)
+[1/2] mtd: spinand: foresee: Drop QE bit of FS35ND01G-S1Y2
+      commit: f69809805dd1d20ecd4ef72d60cab62fbefa6dd6
+[2/2] mtd: spinand: foresee: Add support for FS35ND02G-S3Y2
+      commit: f9d7b11709b3f5dfaabf2c564d93622accfaa333
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
