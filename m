@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478128;
-	b=mEjyCwSAmMXk7Q8Jp7ZT8Ru+xmg2uu29IfhBUREKS8EgbWKeOtlXGMV6i5Cxd2mtNuh7
-	 DkFpKl/52eYPmuFMIMpm3vqKIm04DPLN0vUqtyCxBiA5THtHztfVvJSmoIpE0covMldsN
-	 25Mmj1hslYGBDMp+DNSkIaYRUYb8CTDAKvZqs6k9Rzwb6fAUiw8Ijs4j3GlkS+DfdKV9g
-	 ZGFCsknaIYwe8YJ0Vr1v+GAZ1ZNWxueXoiM/dLY9ZsNP87ZGr7Fe4KEN29gLZJZLJMlgS
-	 3khvNbE1tuNwzjVJpbcNyZjmPPwSl+NY4LDkNlnin9KpfUn6D/vRXG+9G7ukfQyTjqA==
+	t=1797478130;
+	b=fGu7EycWtS7UhP40ZV8hquQSgbbgFXhhVw7cCjcGcdjLehKGfD+7BS2r20sTH3Y/1roG
+	 XybqayAPYlHik5Se7oyzVVHNet2lbsvn1zFWCt6axuyE5933kALLtgknCoAEATBj8mlZZ
+	 SOIFBTUFA/iKvdhY4miB4nmnAnhO2xjzWkdcXgwARWHEW24+SVIBEU+TMnGoRmcVBcyxb
+	 e9SILv4i9rz1pdks4rNNxXJ6UwAXfhanZ1CifHG7+2bXGgk9yZYy0kHZ2+z5V4bD4a+uG
+	 5IZszTtumr50LWd6gOSpmrNVeXNxXqyRHPvp0mrgFBC9v2aHnXOvWVfsnCWk5xLqWmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478130;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=ps7XzxJwTZijRMsCVfJxjExhN9f1rwKgzGtOYECjj7Q=;
-	b=SbVYsTaG8/rBPM1s365FBjb8o8x+6fPuvqCkcjgyujGC147342Z51u9gQXknyYiqTqG1
-	 JgyPwxMnu5ygARzIgVVeeMyLHYwaGcoiNo0JUYXRdwlPMDpCISz6BXQ8q44MbjYr4grJe
-	 h9awwUCzDCPhLsG0/GNHwN0aDB05bauSWrKMTKiINaVA9Q39B1TNuk2HrpBUoHrBNIy+f
-	 7cWwd7Z8JVs8ngNLhcuTDiTucegyVI1DXoh7EIqAOzbsgyH+Jem/p1ZdcM+fhEQIg0A4R
-	 w1DJEotncyWx0T2yuZhkIQJBq2BNOyS7AXnUV/4Dtssgzuc0sGE3K6664T0CATiMxNA==
+	bh=+eyLAsfERB5K1AVHdsIMwqWQbog2pafH52Fr9PUMBlI=;
+	b=ZpUvQBjope48xj1X1tlm4uizDRvsZtcLZ9BEGLjd6sdeq1TwhEYQ7k6T+0PgbrO87VZY
+	 oltAH1O1ZFwU4TFr6DeywA8EGlg7BiG2MZ545Ji+CryFT1AGTsn4IAFEMPWWVRZWLfRPi
+	 VweaRwqPn6YSUE53D7HklSvuNIka8hrAUe4w++oXVBf5eWk/SFGSvhUa7mwR5tA372x0Z
+	 4+9pa45mneV/hpAT8EMhfKyvenAh4A5i4kjwpMhzKiwCZhwSHAZzvU6/s/ZFlsUyjhwNq
+	 R/OKyVKafQZ9XdHivoVnoRYJOdOhOJcZGszJyYa6LEFXO6qhqTHrJmD6EEssy2lZKQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mHVfZe1m;
-	arc=none smtp.remote-ip=209.85.210.199
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GrjTAI3Q;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29615606A682
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:28:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29615606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8303B606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:28:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8303B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mHVfZe1m
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8ea828e2415so161182b3a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:28:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GrjTAI3Q
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f531930252so4274595ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:28:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797478126; x=1798082926; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797478129; x=1798082929; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ps7XzxJwTZijRMsCVfJxjExhN9f1rwKgzGtOYECjj7Q=;
-        b=mHVfZe1mRndGCpSbTdfQ3hPB2U9YKQ/84Tkl+7IlfPWzEgopScbf1oRZ63c0PEzyVN
-         7E3gneCYQT80Rb+reJa9KOYNcqHALFtMvHuh+ldRo1UpBpBlRQaVciUZyx1c8LhIRRYL
-         TuZEy0DtVm0VuTVxOytAG6qa4iRImAeYoqRL4nf5OnTTvVj5pxm7WIHzZ/m3f4HRqk2L
-         JCiBCq9K3nUkeSquCYgnHxWbhepLwU9c11EALZQgVG3fAFdz49XEH/+dOB21S5UU/X7H
-         +M1cdeM3hwY7LWIHOQZVY1NdkklNB84qmsu8BbVoUtsIpyYFcPShFuE3HTlVn/+bIptQ
-         Lrnw==
+        bh=+eyLAsfERB5K1AVHdsIMwqWQbog2pafH52Fr9PUMBlI=;
+        b=GrjTAI3QjEZFAO4mH2d3HzSKsjbj0eVNMt0T9bDaMSYBnSedkF+InkccK8tX6J7T6A
+         bzc596/tNczeOeXEbBn1IlzNPiQMW71a4zGYX8UCF4VreTrOXGz7/MuK17QrJ/7mkP/S
+         gXtNpu2NOnvCZCd0YpdhU0nSzJ1zf1cI1T4hCdaIsPsXPpj8nou+AvBCvMsEgXpun9ed
+         zcKp27UUHlW5wZVqJcL342r61Ay+SsUvee8NPJfH5RqcfInsQTIqsMtn4jVmF1JlUnrx
+         PKIdpmkgJb+4EbRtj8nQuSCeLTbVgJ6lUKvrrT8hUgNq7rZpfdC0F3aeixxlSj8yE+Ft
+         V2rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478126; x=1798082926;
+        d=1e100.net; s=20260707; t=1797478129; x=1798082929;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ps7XzxJwTZijRMsCVfJxjExhN9f1rwKgzGtOYECjj7Q=;
-        b=PqYHSp5kyRl5tbipv+BQc6bAzJicyrfbh8mbpADM7mIXz5rXdfFWNMz4xuRpaebgI/
-         bDQanaydLhcfZzkBl5JdBGZBXjm4StHx4TOs6MZrNi3HOAPeG/vtICh6ExDa/uS17lnu
-         xrSxT78RuQb0dx6o90QX9V4aVDZmhxcRxUciptg0sdqoz6kRSHPaD6ForkfPMChEanyt
-         ud4h9q/K6Xb21fYbjHxiuc05yCfVW3OtFzycjiTiPcqga19ZaSnmyWSfT5YSadkbBLcq
-         NN6iVbYE19uzbgUdRktQVsIyyFL2lie1vPSGWHAcsZPOkqOWGZcHQuggS/En63pci8T1
-         Qafw==
-X-Forwarded-Encrypted: i=1; AL+hErEuJqWFE54uXS3P6vTqjNrWnJrV/WdrNIVl1V1HDxmralO5wmJmCSSyleThBoloJWak6+jx+eFbpqsOYOM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpxjk5L9Bl+eTwG/L1OXxoVfVbv4+JXNbZIBtKPeiAmO08QMSa
-	cURWXHoE31gvTteT/vf1KHTv8nTUOzyt7x4IrEcwvJ1qbEjqG+Z1mgeEGcOsVkiRrh6TxOv6jtK
-	Hi56O/GpBTFTPcvCWaHcvk7k1FA==
-X-Received: from pfblr54.prod.google.com ([2002:a05:6a00:73b6:b0:8b5:a5f3:f5d9])
+        bh=+eyLAsfERB5K1AVHdsIMwqWQbog2pafH52Fr9PUMBlI=;
+        b=rDTKbWeRrk5d874s25T4ZqpGmYhB3QL+K0b6jcSpPEmP+bT6zUjzGgHQoz8XlWWMaa
+         d2HTVDE16TPE3v5iTq5ltdl5jU9YKekmtJhwVFevpRuqsU1tP5W25ITWzlFvugWIzuyU
+         pbm07Mx8Q2gv1o07gyQT3+9GFbWFCVmELmitt/SjfPSob/8xT760wymtoHuoLY2fpaXI
+         8Zq+z7rKbYWYgTnNf31rzSIooYQgnOe/ZrSFoXWLdih7uoEGgpzBt4EiPs0w63lnUIC3
+         MbfU/9+ZFjF9vCfb+EBCc3QO4jbbuW2ADRGfVCe+2sGeLm+Ueeki1LM71pS73LVDYUCJ
+         Opmg==
+X-Forwarded-Encrypted: i=1; AL+hErE0tAPBBe8aH3z1EIw3JhrZxkOA2f6JjTtn5Q2bo06JQ0C8i8YvGn0OW/yraeTMtMmRz20SFEW/SZNHmMM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0tr6mQqRsRXececB2FMoAwLm86siqROgS6C/oGwnvOqDKU/Td
+	lnG6Zkjk1xihReV+4h2tBmjZ+4h4v4K1tg+2uwkjo3DfbyQrWJxVRunsJT1FzZf+yQDVOE/Rj0E
+	uUQtGepJGdeoejE5bj8YJpvaJXg==
+X-Received: from plgv8.prod.google.com ([2002:a17:902:e8c8:b0:2f5:335a:b2bd])
  (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:908e:b0:89f:b415:5f0f with SMTP id d2e1a72fcca58-8f210f26fb0mr290889b3a.50.1797478126121;
- Wed, 16 Dec 2026 19:28:46 -0800 (PST)
-Date: Thu, 17 Dec 2026 03:28:31 +0000
+ 2002:a17:902:d4c4:b0:2f4:66a0:905e with SMTP id d9443c01a7336-2f548b6207dmr6179285ad.15.1797478128747;
+ Wed, 16 Dec 2026 19:28:48 -0800 (PST)
+Date: Thu, 17 Dec 2026 03:28:33 +0000
 In-Reply-To: <20261217032833.1541166-1-dylanbhatch@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217032833.1541166-1-dylanbhatch@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217032833.1541166-4-dylanbhatch@google.com>
-Subject: [PATCH v3 3/5] sched, livepatch: Fix transition stall for CPU-bound tasks
+Message-ID: <20261217032833.1541166-6-dylanbhatch@google.com>
+Subject: [PATCH v3 5/5] selftests/livepatch: Add cond_resched() and freezer
+ transition tests
 From: Dylan Hatch <dylanbhatch@google.com>
 To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
 	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
@@ -100,296 +101,711 @@ Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis
 	Dylan Hatch <dylanbhatch@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Commit 676e8cf70cb0 ("sched,livepatch: Untangle cond_resched() and
-live-patching") moved klp_sched_try_switch() from cond_resched() into
-__schedule() and gated it on READ_ONCE(curr->__state) & TASK_FREEZABLE.
-This causes livepatch transitions to stall when CPU-bound kthreads,
-PF_USER_WORKER threads (such as vhost-<pid> or io_uring SQPOLL), or user
-tasks in long kernel loops spin with cond_resched() for two reasons:
+Add a livepatch kselftest (test-cond-resched.sh) and helper module
+(test_klp_cond_resched) to verify that livepatch transitions complete
+when sole-runnable CPU-bound tasks spin in kernel loops on an isolated
+target CPU:
 
-1. Even when __schedule() is entered via preemption or an unfreezable
-   sleep (such as PF_NOFREEZE kthreads or PF_USER_WORKER threads
-   sleeping in TASK_INTERRUPTIBLE), curr->__state does not have
-   TASK_FREEZABLE set, so klp_sched_try_switch() skips the task.
-   Livepatch safety in __schedule() is already guaranteed by
-   stack_trace_save_tsk_reliable() inside klp_check_stack().
-2. A sole runnable task spinning in the kernel never gets
-   TIF_NEED_RESCHED set during sched_tick(). In klp_send_signals(),
-   wake_up_state(task, TASK_INTERRUPTIBLE) is a no-op for a
-   TASK_RUNNING task, and set_notify_signal() sets TIF_NOTIFY_SIGNAL
-   without TIF_NEED_RESCHED, so the resulting reschedule IPI returns to
-   kernel mode without entering __schedule().
+1. './test-cond-resched.sh try_to_freeze' pins a freezable SCHED_FIFO
+   kthread spinning in try_to_freeze() and verifies that
+   klp_try_to_freeze() transitions it immediately without waiting for
+   klp_send_signals().
+2. './test-cond-resched.sh kthread_freezable' pins a freezable
+   SCHED_FIFO kthread spinning in kthread_freezable_should_stop() and
+   verifies the same immediate transition via klp_try_to_freeze().
+3. './test-cond-resched.sh kthread' pins a SCHED_FIFO kthread spinning
+   in cond_resched_tasks_rcu_qs() (enabling the RV sched:opid monitor
+   via tracefs when available) and verifies that klp_send_signals()
+   reschedules and transitions it via __schedule().
+4. './test-cond-resched.sh usertask' spins a normal userspace task
+   (!(PF_KTHREAD | PF_USER_WORKER)) inside a kernel cond_resched() loop
+   via /proc/test_klp_cond_resched without checking signal_pending(),
+   verifying that klp_send_signals() forces it through __schedule() as
+   well.
 
-Fix both issues by:
-- Removing the TASK_FREEZABLE check from klp_sched_try_switch() and
-  gating it inline on TIF_PATCH_PENDING and sched_mode == SM_NONE ||
-  sched_mode == SM_PREEMPT. Restricting to SM_NONE and SM_PREEMPT skips
-  SM_IDLE (do_idle() already switches idle tasks in O(1) via
-  klp_update_patch_state()) and SM_RTLOCK_WAIT (avoiding non-preemptible
-  stack walks inside PREEMPT_RT contended sleeping-lock slowpaths),
-  while TIF_PATCH_PENDING limits stack walks to unmigrated tasks during
-  an active transition. Also gate klp_resched_enable() on
-  klp_have_reliable_stack() so architectures without reliable
-  stacktraces avoid enabling the static key and bailing out on every
-  schedule.
-- Calling resched_cpu() on any still-running task's CPU in
-  klp_send_signals() so it is forced through __schedule() and switches
-  itself in klp_sched_try_switch(). Non-kthread tasks (including
-  PF_USER_WORKER threads) set TIF_NOTIFY_SIGNAL and wake via
-  wake_up_state() so sleeping workers still break out of interruptible
-  waits, while running tasks fall through to resched_cpu() without
-  emitting a duplicate kick_process() IPI. Keep resched_cpu() out of
-  <linux/sched.h> (matching kernel/rcu/rcu.h) with a private declaration
-  in kernel/livepatch/transition.h.
-- Skipping exiting tasks (current->exit_state != 0) in
-  __klp_sched_try_switch() and calling klp_synchronize_transition()
-  after klp_resched_disable() in klp_try_complete_transition() when
-  unpatching or replacing, so exiting tasks unhashed by release_task()
-  (or any in-flight __klp_sched_try_switch()) cannot traverse
-  klp_transition_patch concurrently with klp_complete_transition() or
-  klp_reverse_transition().
-- Guarding klp_copy_process() and the task == current path of
-  klp_try_switch_task() with preempt disable so that under
-  CONFIG_PREEMPT_RT (where tasklist_lock is preemptible), preemption
-  into __schedule(SM_PREEMPT) -> klp_sched_try_switch() cannot tear
-  (TIF_PATCH_PENDING, patch_state) on fork or clobber per-CPU
-  klp_stack_entries during a stack walk.
+Note that try_to_freeze and kthread_freezable run in normal process
+context without an in-kernel interrupt pt_regs frame on the stack, so
+they pass even on architectures or configs where
+arch_stack_walk_reliable() rejects in-kernel exception frames. In
+contrast, because _cond_resched() is a no-op under CONFIG_PREEMPTION=y,
+the kthread and usertask subtests enter __schedule(SM_PREEMPT) via
+preempt_schedule_irq() with an in-kernel interrupt pt_regs frame on the
+stack; passing them therefore requires arch_stack_walk_reliable() to
+support unwinding across in-kernel exception frames (such as x86_64 with
+CONFIG_UNWINDER_ORC=y), and on arm64, powerpc, s390, or x86 with
+CONFIG_FRAME_POINTER=y they expose the lack of exception-boundary
+reliable unwinding.
 
-Note that when a CPU-bound task is the sole runnable task on its CPU,
-entering __schedule(SM_PREEMPT) from preempt_schedule_irq() leaves an
-in-kernel interrupt pt_regs frame on the stack during
-klp_sched_try_switch(). Completing the transition in that context
-requires arch_stack_walk_reliable() to support unwinding across
-in-kernel exception frames (as CONFIG_UNWINDER_ORC=y does on x86_64);
-configs and architectures whose reliable unwinder rejects in-kernel
-exception frames (x86 with CONFIG_FRAME_POINTER=y, arm64, powerpc, and
-s390) still require another runnable task to context-switch the spinning
-task out until exception-boundary reliable unwinding (e.g. via SFrame)
-is available.
-
-Fixes: 676e8cf70cb0 ("sched,livepatch: Untangle cond_resched() and live-patching")
-Suggested-by: Josh Poimboeuf <jpoimboe@kernel.org>
 Signed-off-by: Dylan Hatch <dylanbhatch@google.com>
 ---
- include/linux/livepatch_sched.h |  9 ++--
- kernel/livepatch/transition.c   | 80 +++++++++++++++++++++++++--------
- kernel/livepatch/transition.h   |  7 +++
- kernel/sched/core.c             |  3 +-
- 4 files changed, 77 insertions(+), 22 deletions(-)
+ tools/testing/selftests/livepatch/Makefile    |   3 +-
+ .../selftests/livepatch/test-cond-resched.sh  | 387 ++++++++++++++++++
+ .../selftests/livepatch/test_modules/Makefile |   1 +
+ .../test_modules/test_klp_cond_resched.c      | 235 +++++++++++
+ 4 files changed, 625 insertions(+), 1 deletion(-)
+ create mode 100755 tools/testing/selftests/livepatch/test-cond-resched.sh
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
 
-diff --git a/include/linux/livepatch_sched.h b/include/linux/livepatch_sched.h
-index 065c185f27638..2ab45b090e3f0 100644
---- a/include/linux/livepatch_sched.h
-+++ b/include/linux/livepatch_sched.h
-@@ -11,15 +11,18 @@ void __klp_sched_try_switch(void);
+diff --git a/tools/testing/selftests/livepatch/Makefile b/tools/testing/selftests/livepatch/Makefile
+index a080eb54a215d..14741d8da4209 100644
+--- a/tools/testing/selftests/livepatch/Makefile
++++ b/tools/testing/selftests/livepatch/Makefile
+@@ -11,7 +11,8 @@ TEST_PROGS := \
+ 	test-ftrace.sh \
+ 	test-sysfs.sh \
+ 	test-syscall.sh \
+-	test-kprobe.sh
++	test-kprobe.sh \
++	test-cond-resched.sh
  
- DECLARE_STATIC_KEY_FALSE(klp_sched_try_switch_key);
+ TEST_FILES := settings
  
--static __always_inline void klp_sched_try_switch(struct task_struct *curr)
-+static __always_inline void klp_sched_try_switch(struct task_struct *curr,
-+						 bool try_switch)
- {
- 	if (static_branch_unlikely(&klp_sched_try_switch_key) &&
--	    READ_ONCE(curr->__state) & TASK_FREEZABLE)
-+	    try_switch &&
-+	    unlikely(test_tsk_thread_flag(curr, TIF_PATCH_PENDING)))
- 		__klp_sched_try_switch();
- }
- 
- #else /* !CONFIG_LIVEPATCH */
--static inline void klp_sched_try_switch(struct task_struct *curr) {}
-+static inline void klp_sched_try_switch(struct task_struct *curr,
-+					bool try_switch) {}
- #endif /* CONFIG_LIVEPATCH */
- 
- #endif /* _LINUX_LIVEPATCH_SCHED_H_ */
-diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
-index 0ce6f89ae565f..2616afe650a3c 100644
---- a/kernel/livepatch/transition.c
-+++ b/kernel/livepatch/transition.c
-@@ -107,7 +107,7 @@ void klp_resched_resume(void)
- {
- 	lockdep_assert_held(&klp_mutex);
- 
--	if (klp_transition_patch)
-+	if (klp_transition_patch && klp_have_reliable_stack())
- 		klp_resched_enable();
- }
- 
-@@ -372,10 +372,15 @@ static bool klp_try_switch_task(struct task_struct *task)
- 	 * functions.  If all goes well, switch the task to the target patch
- 	 * state.
- 	 */
--	if (task == current)
--		ret = klp_check_and_switch_task(current, &old_name);
--	else
-+	if (task == current) {
-+		scoped_guard(preempt) {
-+			if (task->patch_state == klp_target_state)
-+				return true;
-+			ret = klp_check_and_switch_task(current, &old_name);
-+		}
-+	} else {
- 		ret = task_call_func(task, klp_check_and_switch_task, &old_name);
-+	}
- 
- 	switch (ret) {
- 	case 0:		/* success */
-@@ -415,6 +420,15 @@ void __klp_sched_try_switch(void)
- 	 */
- 	lockdep_assert_preemption_disabled();
- 
-+	/*
-+	 * Tasks past exit_notify() (exit_state != 0) may already be unhashed
-+	 * from tasklist while still executing do_exit() / do_task_dead().
-+	 * Skip them so they cannot traverse klp_transition_patch concurrently
-+	 * with klp_complete_transition() or klp_reverse_transition().
-+	 */
-+	if (unlikely(READ_ONCE(current->exit_state)))
-+		return;
+diff --git a/tools/testing/selftests/livepatch/test-cond-resched.sh b/tools/testing/selftests/livepatch/test-cond-resched.sh
+new file mode 100755
+index 0000000000000..9b06bc5aadb9c
+--- /dev/null
++++ b/tools/testing/selftests/livepatch/test-cond-resched.sh
+@@ -0,0 +1,387 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
 +
- 	if (likely(!klp_patch_pending(current)))
- 		return;
- 
-@@ -431,8 +445,9 @@ void __klp_sched_try_switch(void)
- }
- 
- /*
-- * Sends a fake signal to all non-kthread tasks with TIF_PATCH_PENDING set.
-- * Kthreads with TIF_PATCH_PENDING set are woken up.
-+ * Sends a fake signal to all non-kthread tasks with TIF_PATCH_PENDING set,
-+ * wakes up kthreads sleeping interruptibly, and forces still-running tasks
-+ * through __schedule() via resched_cpu().
-  */
- static void klp_send_signals(void)
- {
-@@ -448,22 +463,38 @@ static void klp_send_signals(void)
- 
- 		/*
- 		 * There is a small race here. We could see TIF_PATCH_PENDING
--		 * set and decide to wake up a kthread or send a fake signal.
--		 * Meanwhile the task could migrate itself and the action
--		 * would be meaningless. It is not serious though.
-+		 * set and decide to wake up a kthread, send a fake signal, or
-+		 * reschedule a running task. Meanwhile the task could migrate
-+		 * itself and the action would be meaningless. It is not
-+		 * serious though.
- 		 */
- 		if (task->flags & PF_KTHREAD) {
- 			/*
--			 * Wake up a kthread which sleeps interruptedly and
-+			 * Wake up a kthread which sleeps interruptibly and
- 			 * still has not been migrated.
- 			 */
--			wake_up_state(task, TASK_INTERRUPTIBLE);
-+			if (wake_up_state(task, TASK_INTERRUPTIBLE))
-+				continue;
- 		} else {
- 			/*
- 			 * Send fake signal to all non-kthread tasks which are
--			 * still not migrated.
-+			 * still not migrated.  Avoid set_notify_signal()'s
-+			 * kick_process() since resched_cpu() below sends the
-+			 * reschedule IPI if the task is currently running.
- 			 */
--			set_notify_signal(task);
-+			set_tsk_thread_flag(task, TIF_NOTIFY_SIGNAL);
-+			if (wake_up_state(task, TASK_INTERRUPTIBLE))
-+				continue;
-+		}
++. $(dirname $0)/functions.sh
 +
-+		/*
-+		 * If the task is currently running (e.g. CPU-bound in the
-+		 * kernel), force its CPU through __schedule() so it can switch
-+		 * itself in klp_sched_try_switch().
-+		 */
-+		scoped_guard(preempt) {
-+			if (task_curr(task))
-+				resched_cpu(task_cpu(task));
- 		}
- 	}
- 	read_unlock(&tasklist_lock);
-@@ -538,6 +569,16 @@ void klp_try_complete_transition(void)
- 
- 	/* Done!  Now cleanup the data structures. */
- 	klp_resched_disable();
-+	/*
-+	 * Ensure any in-flight __klp_sched_try_switch() invocations that
-+	 * entered before klp_resched_disable() have exited klp_check_stack()
-+	 * before klp_complete_transition() unpatches or frees transition data.
-+	 * Non-replace patching completions do no unpatching before
-+	 * klp_complete_transition()'s own barrier.
-+	 */
-+	if (klp_target_state == KLP_TRANSITION_UNPATCHED ||
-+	    klp_transition_patch->replace)
-+		klp_synchronize_transition();
- 	patch = klp_transition_patch;
- 	klp_complete_transition();
- 
-@@ -589,7 +630,8 @@ void klp_start_transition(void)
- 			set_tsk_thread_flag(task, TIF_PATCH_PENDING);
- 	}
- 
--	klp_resched_enable();
-+	if (klp_have_reliable_stack())
-+		klp_resched_enable();
- 
- 	klp_signals_cnt = 0;
- }
-@@ -725,17 +767,19 @@ void klp_reverse_transition(void)
- /* Called from copy_process() during fork */
- void klp_copy_process(struct task_struct *child)
- {
--
- 	/*
- 	 * The parent process may have gone through a KLP transition since
- 	 * the thread flag was copied in setup_thread_stack earlier. Bring
- 	 * the task flag up to date with the parent here.
- 	 *
- 	 * The operation is serialized against all klp_*_transition()
--	 * operations by the tasklist_lock. The only exceptions are
--	 * klp_update_patch_state(current) and __klp_sched_try_switch(), but we
--	 * cannot race with them because we are current.
-+	 * operations by the tasklist_lock. Disable preemption explicitly
-+	 * because under CONFIG_PREEMPT_RT tasklist_lock is preemptible and
-+	 * __schedule(SM_PREEMPT) -> klp_sched_try_switch() could otherwise
-+	 * switch current between copying TIF_PATCH_PENDING and patch_state.
- 	 */
-+	guard(preempt)();
++MOD_LIVEPATCH=test_klp_livepatch
++MOD_RESCHED=test_klp_cond_resched
++SUBTEST="${1:-all}"
 +
- 	if (test_tsk_thread_flag(current, TIF_PATCH_PENDING))
- 		set_tsk_thread_flag(child, TIF_PATCH_PENDING);
- 	else
-diff --git a/kernel/livepatch/transition.h b/kernel/livepatch/transition.h
-index 0ba9aac34b27e..4a0730578b517 100644
---- a/kernel/livepatch/transition.h
-+++ b/kernel/livepatch/transition.h
-@@ -15,4 +15,11 @@ void klp_force_transition(void);
- bool klp_resched_pause(void);
- void klp_resched_resume(void);
- 
++case "$SUBTEST" in
++	all|kthread|usertask|try_to_freeze|kthread_freezable) ;;
++	*)
++		echo "Usage: $0 [all|kthread|usertask|try_to_freeze|kthread_freezable]" >&2
++		exit 1
++		;;
++esac
++
++setup_config
++
++if ! command -v taskset >/dev/null 2>&1; then
++	skip "taskset is not available"
++fi
++
++if uname -v | grep -qw PREEMPT_RT ||
++   [[ "$(cat /sys/kernel/realtime 2>/dev/null)" == "1" ]]; then
++	skip "PREEMPT_RT threaded ktimers preempt SCHED_FIFO spinner"
++fi
++
++if grep -qw threadirqs /proc/cmdline 2>/dev/null; then
++	skip "threadirqs threaded IRQ handlers preempt SCHED_FIFO spinner"
++fi
++
++if [[ -r /sys/module/rcutree/parameters/use_softirq ]]; then
++	rcu_softirq=$(cat /sys/module/rcutree/parameters/use_softirq)
++	if [[ "$rcu_softirq" == "0" || "$rcu_softirq" == "N" ]]; then
++		skip "rcutree.use_softirq=0 wakes per-CPU rcuc kthreads"
++	fi
++fi
++
++function expand_cpulist() {
++	local list="$1" range start end c
++	local -a ranges
++
++	[[ -z "$list" ]] && return 0
++	IFS=',' read -ra ranges <<< "$list"
++	for range in "${ranges[@]}"; do
++		start=${range%-*}
++		end=${range#*-}
++		for ((c = start; c <= end; c++)); do
++			echo "$c"
++		done
++	done
++}
++
++USABLE_CPUS=()
++affinity_list=$(taskset -cp $$ | awk -F': ' '{print $NF}')
++for c in $(expand_cpulist "$affinity_list"); do
++	if [[ ! -e "/sys/devices/system/cpu/cpu$c/online" ||
++	      "$(cat "/sys/devices/system/cpu/cpu$c/online")" == "1" ]]; then
++		USABLE_CPUS+=("$c")
++	fi
++done
++
++if [[ ${#USABLE_CPUS[@]} -lt 2 ]]; then
++	skip "test-cond-resched requires at least 2 online CPUs in affinity mask"
++fi
++
++# Pin the test runner (and a userspace busy-loop so global timers such as
++# klp_transition_work stay on RUNNER_CPU) to a timer-housekeeping RUNNER_CPU,
++# and disable RT bandwidth throttling, the lockup and workqueue watchdogs, and
++# the DL fair_server on TARGET_CPU so our SCHED_FIFO spinner remains the sole
++# runnable task until klp_send_signals() fires at SIGNALS_TIMEOUT (15s).
++RUNNER_CPU=""
++TARGET_CPU=""
++HK_LIST=""
++if [[ -r /sys/devices/system/cpu/housekeeping ]]; then
++	HK_LIST=$(tr -d '[:space:]' < /sys/devices/system/cpu/housekeeping)
++fi
++if [[ -n "$HK_LIST" ]]; then
++	declare -A IS_HK=()
++	for c in $(expand_cpulist "$HK_LIST"); do
++		IS_HK[$c]=1
++	done
++	for c in "${USABLE_CPUS[@]}"; do
++		if [[ -n "${IS_HK[$c]:-}" ]]; then
++			RUNNER_CPU=$c
++			break
++		fi
++	done
++	if [[ -z "$RUNNER_CPU" ]]; then
++		skip "no online housekeeping CPU in affinity mask"
++	fi
++	for ((i = ${#USABLE_CPUS[@]} - 1; i >= 0; i--)); do
++		c=${USABLE_CPUS[$i]}
++		if [[ "$c" != "$RUNNER_CPU" ]]; then
++			if [[ -z "$TARGET_CPU" || -z "${IS_HK[$c]:-}" ]]; then
++				TARGET_CPU=$c
++			fi
++			[[ -z "${IS_HK[$c]:-}" ]] && break
++		fi
++	done
++else
++	RUNNER_CPU=${USABLE_CPUS[0]}
++	TARGET_CPU=${USABLE_CPUS[${#USABLE_CPUS[@]}-1]}
++fi
++FAIR_RUNTIME_FILE="$SYSFS_DEBUG_DIR/sched/fair_server/cpu$TARGET_CPU/runtime"
++if [[ ! -w "$FAIR_RUNTIME_FILE" ]]; then
++	skip "fair_server debugfs control ($FAIR_RUNTIME_FILE) not available"
++fi
++
++taskset -cp "$RUNNER_CPU" $$ >/dev/null
++
++ORIG_RT_RUNTIME=$(sysctl -n kernel.sched_rt_runtime_us)
++ORIG_FAIR_RUNTIME=$(cat "$FAIR_RUNTIME_FILE")
++ORIG_WATCHDOG=""
++if [[ -w /proc/sys/kernel/watchdog ]]; then
++	ORIG_WATCHDOG=$(sysctl -n kernel.watchdog)
++fi
++WQ_WATCHDOG_FILE="/sys/module/workqueue/parameters/watchdog_thresh"
++ORIG_WQ_WATCHDOG=""
++if [[ -w "$WQ_WATCHDOG_FILE" ]]; then
++	ORIG_WQ_WATCHDOG=$(cat "$WQ_WATCHDOG_FILE")
++fi
++RV_DIR="$SYSFS_TRACING_DIR/rv"
++ENABLED_OPID=0
++CHANGED_OPID_REACTOR=0
++ORIG_OPID_REACTOR=""
++USER_SPIN_PID=""
++BG_BUSY_PID=""
++
++function cleanup_cond_resched() {
++	if [[ -e /proc/test_klp_cond_resched ]]; then
++		echo 1 > /proc/test_klp_cond_resched 2>/dev/null || true
++	fi
++	if [[ -n "$USER_SPIN_PID" ]]; then
++		kill "$USER_SPIN_PID" 2>/dev/null || true
++		wait "$USER_SPIN_PID" 2>/dev/null || true
++	fi
++	if [[ -n "$BG_BUSY_PID" ]]; then
++		kill "$BG_BUSY_PID" 2>/dev/null || true
++		wait "$BG_BUSY_PID" 2>/dev/null || true
++	fi
++	rmmod $MOD_RESCHED 2>/dev/null || true
++	if [[ -e "$SYSFS_KLP_DIR/$MOD_LIVEPATCH" ]]; then
++		echo 0 > "$SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled" 2>/dev/null || true
++		loop_until '[[ ! -e "$SYSFS_KLP_DIR/$MOD_LIVEPATCH" ]]' || true
++	fi
++	if [[ -e "/sys/module/$MOD_LIVEPATCH" ]]; then
++		loop_until '[[ ! -e "/sys/module/$MOD_LIVEPATCH" ||
++			       $(cat "/sys/module/$MOD_LIVEPATCH/refcnt") == "0" ]]' || true
++		rmmod $MOD_LIVEPATCH 2>/dev/null || true
++	fi
++	if [[ "$ENABLED_OPID" -eq 1 ]]; then
++		echo "!sched:opid" >> "$RV_DIR/enabled_monitors" 2>/dev/null || true
++	fi
++	if [[ "$CHANGED_OPID_REACTOR" -eq 1 && -n "$ORIG_OPID_REACTOR" ]]; then
++		echo "$ORIG_OPID_REACTOR" \
++			> "$RV_DIR/monitors/sched/opid/reactors" 2>/dev/null || true
++	fi
++	if [[ -n "$ORIG_WQ_WATCHDOG" && "$ORIG_WQ_WATCHDOG" != "0" ]]; then
++		echo "$ORIG_WQ_WATCHDOG" > "$WQ_WATCHDOG_FILE" 2>/dev/null || true
++	fi
++	if [[ -n "$ORIG_WATCHDOG" && "$ORIG_WATCHDOG" != "0" ]]; then
++		sysctl -q kernel.watchdog="$ORIG_WATCHDOG" 2>/dev/null || true
++	fi
++	echo "$ORIG_FAIR_RUNTIME" > "$FAIR_RUNTIME_FILE" 2>/dev/null || true
++	sysctl -q kernel.sched_rt_runtime_us="$ORIG_RT_RUNTIME" 2>/dev/null || true
++	cleanup
++}
++trap cleanup_cond_resched EXIT
++trap 'exit 130' INT
++trap 'exit 143' TERM
++trap 'exit 129' HUP
++
++sysctl -q kernel.sched_rt_runtime_us=-1
++echo 0 > "$FAIR_RUNTIME_FILE"
++if [[ -n "$ORIG_WATCHDOG" && "$ORIG_WATCHDOG" != "0" ]]; then
++	sysctl -q kernel.watchdog=0
++fi
++if [[ -n "$ORIG_WQ_WATCHDOG" && "$ORIG_WQ_WATCHDOG" != "0" ]]; then
++	echo 0 > "$WQ_WATCHDOG_FILE"
++fi
++
++taskset -c "$RUNNER_CPU" bash -c 'while :; do :; done' &
++BG_BUSY_PID=$!
++
++if [[ -f "$RV_DIR/available_monitors" ]] &&
++   grep -q '^sched:opid$' "$RV_DIR/available_monitors" &&
++   [[ -r "$RV_DIR/monitoring_on" ]] &&
++   [[ "$(tr -d '\0' < "$RV_DIR/monitoring_on")" == "1" ]] &&
++   [[ -r "$RV_DIR/reacting_on" ]] &&
++   [[ "$(tr -d '\0' < "$RV_DIR/reacting_on")" == "1" ]] &&
++   [[ -w "$RV_DIR/monitors/sched/opid/reactors" ]] &&
++   grep -qE '^\[?printk\]?$' "$RV_DIR/monitors/sched/opid/reactors"; then
++	ORIG_OPID_REACTOR=$(sed -n 's/^\[\(.*\)\]$/\1/p' \
++			    "$RV_DIR/monitors/sched/opid/reactors" 2>/dev/null || true)
++	rv_ready=1
++	if [[ -n "$ORIG_OPID_REACTOR" && "$ORIG_OPID_REACTOR" != "printk" ]]; then
++		if echo printk > "$RV_DIR/monitors/sched/opid/reactors" 2>/dev/null; then
++			CHANGED_OPID_REACTOR=1
++		else
++			rv_ready=0
++		fi
++	fi
++	if [[ "$rv_ready" -eq 1 ]] && ! grep -q '^sched:opid$' "$RV_DIR/enabled_monitors"; then
++		echo sched:opid >> "$RV_DIR/enabled_monitors" && ENABLED_OPID=1
++	fi
++fi
++
++function check_rv_opid() {
++	local opid_err
++
++	opid_err=$(dmesg -r | awk -v last="$LAST_DMESG" 'p { print } $0 == last { p = 1 }' |
++		   grep 'rv: monitor opid does not allow' || true)
++	if [[ -n "$opid_err" ]]; then
++		echo -e "not ok\n"
++		echo -e "$opid_err\n" >&2
++		die "RV sched:opid violation detected during livepatch transition"
++	fi
++}
++
++function user_spin_started() {
++	dmesg -r | awk -v last="$LAST_DMESG" 'p { print } $0 == last { p = 1 }' |
++		grep -q "$MOD_RESCHED: user_spin_read: spinning"
++}
++
++function run_freezer_subtest() {
++	local mode="$1"
++	local label="$2"
++	local insmod_cmd="% insmod test_modules/$MOD_RESCHED.ko"
++
++	insmod_cmd+=" target_cpu=$TARGET_CPU spawn_kthread=1 mode=$mode"
++
++	start_test "CPU-bound freezable kthread spinning in $label transition"
++
++	load_mod $MOD_RESCHED target_cpu=$TARGET_CPU spawn_kthread=1 mode=$mode
++	load_lp $MOD_LIVEPATCH
++
++	if [[ "$(cat /proc/cmdline)" != "$MOD_LIVEPATCH: this has been live patched" ]]; then
++		echo -e "FAIL\n\n"
++		die "livepatch kselftest(s) failed"
++	fi
++
++	disable_lp $MOD_LIVEPATCH
++	unload_lp $MOD_LIVEPATCH
++
++	if [[ "$(cat /proc/cmdline)" == "$MOD_LIVEPATCH: this has been live patched" ]]; then
++		echo -e "FAIL\n\n"
++		die "livepatch kselftest(s) failed"
++	fi
++
++	unload_mod $MOD_RESCHED
++
++	check_rv_opid
++
++	check_result "$insmod_cmd
++$MOD_RESCHED: cond_resched_kthread_fn: spinning in $label
++% insmod test_modules/$MOD_LIVEPATCH.ko
++livepatch: enabling patch '$MOD_LIVEPATCH'
++livepatch: '$MOD_LIVEPATCH': initializing patching transition
++livepatch: '$MOD_LIVEPATCH': starting patching transition
++livepatch: '$MOD_LIVEPATCH': completing patching transition
++livepatch: '$MOD_LIVEPATCH': patching complete
++% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
++livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
++livepatch: '$MOD_LIVEPATCH': starting unpatching transition
++livepatch: '$MOD_LIVEPATCH': completing unpatching transition
++livepatch: '$MOD_LIVEPATCH': unpatching complete
++% rmmod $MOD_LIVEPATCH
++% rmmod $MOD_RESCHED
++$MOD_RESCHED: stopped"
++}
++
++# Test 1: Verify a sole-runnable CPU-bound freezable kthread spinning in
++# try_to_freeze() transitions immediately via klp_try_to_freeze() without
++# waiting for klp_send_signals().
++if [[ "$SUBTEST" == "all" || "$SUBTEST" == "try_to_freeze" ]]; then
++	run_freezer_subtest try_to_freeze "try_to_freeze()"
++fi
++
++# Test 2: Verify a sole-runnable CPU-bound freezable kthread spinning in
++# kthread_freezable_should_stop() transitions immediately via
++# klp_try_to_freeze() without waiting for klp_send_signals().
++if [[ "$SUBTEST" == "all" || "$SUBTEST" == "kthread_freezable" ]]; then
++	run_freezer_subtest kthread_freezable "kthread_freezable_should_stop()"
++fi
++
++# Test 3: Verify a sole-runnable CPU-bound kthread spinning in cond_resched()
++# transitions cleanly via klp_send_signals() -> __schedule().
++if [[ "$SUBTEST" == "all" || "$SUBTEST" == "kthread" ]]; then
++	start_test "CPU-bound kthread spinning in cond_resched() transition"
++
++	load_mod $MOD_RESCHED target_cpu=$TARGET_CPU spawn_kthread=1
++	load_lp $MOD_LIVEPATCH
++
++	if [[ "$(cat /proc/cmdline)" != "$MOD_LIVEPATCH: this has been live patched" ]]; then
++		echo -e "FAIL\n\n"
++		die "livepatch kselftest(s) failed"
++	fi
++
++	disable_lp $MOD_LIVEPATCH
++	unload_lp $MOD_LIVEPATCH
++
++	if [[ "$(cat /proc/cmdline)" == "$MOD_LIVEPATCH: this has been live patched" ]]; then
++		echo -e "FAIL\n\n"
++		die "livepatch kselftest(s) failed"
++	fi
++
++	unload_mod $MOD_RESCHED
++
++	check_rv_opid
++
++	check_result "% insmod test_modules/$MOD_RESCHED.ko target_cpu=$TARGET_CPU spawn_kthread=1
++$MOD_RESCHED: cond_resched_kthread_fn: spinning in cond_resched()
++% insmod test_modules/$MOD_LIVEPATCH.ko
++livepatch: enabling patch '$MOD_LIVEPATCH'
++livepatch: '$MOD_LIVEPATCH': initializing patching transition
++livepatch: '$MOD_LIVEPATCH': starting patching transition
++livepatch: signaling remaining tasks
++livepatch: '$MOD_LIVEPATCH': completing patching transition
++livepatch: '$MOD_LIVEPATCH': patching complete
++% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
++livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
++livepatch: '$MOD_LIVEPATCH': starting unpatching transition
++livepatch: '$MOD_LIVEPATCH': completing unpatching transition
++livepatch: '$MOD_LIVEPATCH': unpatching complete
++% rmmod $MOD_LIVEPATCH
++% rmmod $MOD_RESCHED
++$MOD_RESCHED: stopped"
++fi
++
++# Test 4: Verify a normal userspace task (!(PF_KTHREAD | PF_USER_WORKER))
++# spinning inside a kernel cond_resched() loop (without checking
++# signal_pending()) transitions cleanly via klp_send_signals() -> __schedule().
++if [[ "$SUBTEST" == "all" || "$SUBTEST" == "usertask" ]]; then
++	start_test "CPU-bound user task spinning in kernel cond_resched() transition"
++
++	load_mod $MOD_RESCHED
++
++	taskset -c "$TARGET_CPU" cat /proc/test_klp_cond_resched >/dev/null &
++	USER_SPIN_PID=$!
++	loop_until 'user_spin_started' ||
++		die "user task failed to enter kernel spin"
++
++	load_lp $MOD_LIVEPATCH
++
++	echo 1 > /proc/test_klp_cond_resched
++	wait "$USER_SPIN_PID"
++	USER_SPIN_PID=""
++
++	if [[ "$(cat /proc/cmdline)" != "$MOD_LIVEPATCH: this has been live patched" ]]; then
++		echo -e "FAIL\n\n"
++		die "livepatch kselftest(s) failed"
++	fi
++
++	disable_lp $MOD_LIVEPATCH
++	unload_lp $MOD_LIVEPATCH
++
++	if [[ "$(cat /proc/cmdline)" == "$MOD_LIVEPATCH: this has been live patched" ]]; then
++		echo -e "FAIL\n\n"
++		die "livepatch kselftest(s) failed"
++	fi
++
++	unload_mod $MOD_RESCHED
++
++	check_rv_opid
++
++	check_result "% insmod test_modules/$MOD_RESCHED.ko
++$MOD_RESCHED: user_spin_read: spinning in cond_resched()
++% insmod test_modules/$MOD_LIVEPATCH.ko
++livepatch: enabling patch '$MOD_LIVEPATCH'
++livepatch: '$MOD_LIVEPATCH': initializing patching transition
++livepatch: '$MOD_LIVEPATCH': starting patching transition
++livepatch: signaling remaining tasks
++livepatch: '$MOD_LIVEPATCH': completing patching transition
++livepatch: '$MOD_LIVEPATCH': patching complete
++% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
++livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
++livepatch: '$MOD_LIVEPATCH': starting unpatching transition
++livepatch: '$MOD_LIVEPATCH': completing unpatching transition
++livepatch: '$MOD_LIVEPATCH': unpatching complete
++% rmmod $MOD_LIVEPATCH
++% rmmod $MOD_RESCHED
++$MOD_RESCHED: stopped"
++fi
++
++exit 0
+diff --git a/tools/testing/selftests/livepatch/test_modules/Makefile b/tools/testing/selftests/livepatch/test_modules/Makefile
+index a13d398585dcb..1502ff9070b88 100644
+--- a/tools/testing/selftests/livepatch/test_modules/Makefile
++++ b/tools/testing/selftests/livepatch/test_modules/Makefile
+@@ -6,6 +6,7 @@ obj-m += test_klp_atomic_replace.o \
+ 	test_klp_callbacks_demo.o \
+ 	test_klp_callbacks_demo2.o \
+ 	test_klp_callbacks_mod.o \
++	test_klp_cond_resched.o \
+ 	test_klp_kprobe.o \
+ 	test_klp_livepatch.o \
+ 	test_klp_mod_patch.o \
+diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c b/tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
+new file mode 100644
+index 0000000000000..1c83c44931128
+--- /dev/null
++++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
+@@ -0,0 +1,235 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * resched_cpu() is intentionally not in <linux/sched.h>, but livepatch needs
-+ * it to force CPU-bound tasks through __schedule() so they can transition in
-+ * klp_sched_try_switch().
++ * test_klp_cond_resched.c - Helper module for testing livepatch transitions
++ * while CPU-bound kthreads or user tasks spin in kernel cond_resched() or
++ * freezer-check loops.
 + */
-+void resched_cpu(int cpu);
 +
- #endif /* _LIVEPATCH_TRANSITION_H */
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 514c4b5290244..58582bfe7201c 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -7269,7 +7269,8 @@ static void __sched notrace __schedule(int sched_mode)
- 
- 	schedule_debug(prev, preempt);
- 
--	klp_sched_try_switch(prev);
-+	klp_sched_try_switch(prev,
-+			     sched_mode == SM_NONE || sched_mode == SM_PREEMPT);
- 
- 	local_irq_disable();
- 	rcu_note_context_switch(preempt);
++#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
++
++#include <linux/capability.h>
++#include <linux/compiler.h>
++#include <linux/completion.h>
++#include <linux/cpu.h>
++#include <linux/cpumask.h>
++#include <linux/freezer.h>
++#include <linux/jiffies.h>
++#include <linux/kernel.h>
++#include <linux/kthread.h>
++#include <linux/livepatch.h>
++#include <linux/module.h>
++#include <linux/proc_fs.h>
++#include <linux/processor.h>
++#include <linux/rcupdate.h>
++#include <linux/sched.h>
++#include <linux/sched/signal.h>
++#include <linux/string.h>
++
++static int target_cpu = -1;
++module_param(target_cpu, int, 0444);
++MODULE_PARM_DESC(target_cpu, "CPU to pin kthread spinner to");
++
++static bool spawn_kthread;
++module_param(spawn_kthread, bool, 0444);
++MODULE_PARM_DESC(spawn_kthread, "Spawn a SCHED_FIFO kthread spinner on load");
++
++static char *mode = "cond_resched";
++module_param(mode, charp, 0444);
++MODULE_PARM_DESC(mode, "Spin mode: cond_resched, try_to_freeze, kthread_freezable");
++
++enum klp_spin_mode {
++	SPIN_COND_RESCHED,
++	SPIN_TRY_TO_FREEZE,
++	SPIN_KTHREAD_FREEZABLE,
++};
++
++static enum klp_spin_mode kthread_spin_mode;
++static struct task_struct *cond_resched_tsk;
++static struct proc_dir_entry *proc_entry;
++static DECLARE_COMPLETION(spinner_started);
++static bool stop_spin;
++
++static void spin_until_patched(enum klp_spin_mode spin_mode)
++{
++	unsigned long deadline = jiffies + 90 * HZ;
++	bool saw_pending = false;
++
++	while (!READ_ONCE(stop_spin) &&
++	       !fatal_signal_pending(current) &&
++	       time_before(jiffies, deadline)) {
++		if (klp_patch_pending(current))
++			saw_pending = true;
++		if (current->flags & PF_KTHREAD) {
++			if (spin_mode == SPIN_KTHREAD_FREEZABLE) {
++				if (kthread_freezable_should_stop(NULL))
++					break;
++			} else if (kthread_should_stop()) {
++				break;
++			}
++		}
++		if (spin_mode == SPIN_TRY_TO_FREEZE)
++			try_to_freeze();
++		if (klp_patch_pending(current)) {
++			saw_pending = true;
++		} else {
++			if (saw_pending)
++				break;
++			/*
++			 * Catch a transition completed (e.g. via
++			 * klp_try_to_freeze() or preemption) before we
++			 * observed TIF_PATCH_PENDING set; klp_init_transition()
++			 * writes task->patch_state without WRITE_ONCE().
++			 */
++			if (data_race(READ_ONCE(current->patch_state)) ==
++			    KLP_TRANSITION_PATCHED)
++				break;
++		}
++		cpu_relax();
++		cond_resched_tasks_rcu_qs();
++	}
++}
++
++static const char *spin_mode_desc(enum klp_spin_mode spin_mode)
++{
++	switch (spin_mode) {
++	case SPIN_TRY_TO_FREEZE:
++		return "try_to_freeze()";
++	case SPIN_KTHREAD_FREEZABLE:
++		return "kthread_freezable_should_stop()";
++	default:
++		return "cond_resched()";
++	}
++}
++
++static int cond_resched_kthread_fn(void *data)
++{
++	if (kthread_spin_mode != SPIN_COND_RESCHED)
++		set_freezable();
++
++	sched_set_fifo_low(current);
++	pr_info("%s: spinning in %s\n", __func__,
++		spin_mode_desc(kthread_spin_mode));
++	complete(&spinner_started);
++
++	spin_until_patched(kthread_spin_mode);
++
++	sched_set_normal(current, 0);
++	while (!kthread_should_stop())
++		schedule_timeout_interruptible(HZ);
++
++	return 0;
++}
++
++static int user_spin_open(struct inode *inode, struct file *file)
++{
++	if (!capable(CAP_SYS_ADMIN))
++		return -EPERM;
++	return 0;
++}
++
++static ssize_t user_spin_read(struct file *file, char __user *buf,
++			      size_t count, loff_t *ppos)
++{
++	int orig_nice;
++
++	if (!capable(CAP_SYS_ADMIN))
++		return -EPERM;
++
++	if (*ppos > 0 || READ_ONCE(stop_spin))
++		return 0;
++
++	if (READ_ONCE(current->policy) != SCHED_NORMAL)
++		return -EINVAL;
++	orig_nice = task_nice(current);
++
++	sched_set_fifo_low(current);
++	pr_info("%s: spinning in cond_resched()\n", __func__);
++
++	spin_until_patched(SPIN_COND_RESCHED);
++
++	sched_set_normal(current, orig_nice);
++	*ppos = 1;
++	return 0;
++}
++
++static ssize_t user_spin_write(struct file *file, const char __user *buf,
++			       size_t count, loff_t *ppos)
++{
++	if (!capable(CAP_SYS_ADMIN))
++		return -EPERM;
++
++	WRITE_ONCE(stop_spin, true);
++	return count;
++}
++
++static const struct proc_ops user_spin_ops = {
++	.proc_open	= user_spin_open,
++	.proc_read	= user_spin_read,
++	.proc_write	= user_spin_write,
++};
++
++static int __init test_klp_cond_resched_init(void)
++{
++	if (!mode || !strcmp(mode, "cond_resched"))
++		kthread_spin_mode = SPIN_COND_RESCHED;
++	else if (!strcmp(mode, "try_to_freeze"))
++		kthread_spin_mode = SPIN_TRY_TO_FREEZE;
++	else if (!strcmp(mode, "kthread_freezable"))
++		kthread_spin_mode = SPIN_KTHREAD_FREEZABLE;
++	else
++		return -EINVAL;
++
++	if (kthread_spin_mode != SPIN_COND_RESCHED && !spawn_kthread)
++		return -EINVAL;
++
++	WRITE_ONCE(stop_spin, false);
++
++	if (spawn_kthread) {
++		scoped_guard(cpus_read_lock) {
++			if (target_cpu < 0)
++				target_cpu = cpumask_last(cpu_online_mask);
++			if ((unsigned int)target_cpu >= nr_cpu_ids ||
++			    !cpu_online(target_cpu))
++				return -EINVAL;
++
++			cond_resched_tsk = kthread_create_on_cpu(
++				cond_resched_kthread_fn, NULL, target_cpu,
++				"klp_cond_resched/%u");
++			if (IS_ERR(cond_resched_tsk)) {
++				int ret = PTR_ERR(cond_resched_tsk);
++
++				cond_resched_tsk = NULL;
++				return ret;
++			}
++			wake_up_process(cond_resched_tsk);
++		}
++		wait_for_completion(&spinner_started);
++	}
++
++	proc_entry = proc_create("test_klp_cond_resched", 0600, NULL,
++				 &user_spin_ops);
++	if (!proc_entry) {
++		if (cond_resched_tsk) {
++			WRITE_ONCE(stop_spin, true);
++			kthread_stop(cond_resched_tsk);
++			cond_resched_tsk = NULL;
++		}
++		return -ENOMEM;
++	}
++
++	return 0;
++}
++
++static void __exit test_klp_cond_resched_exit(void)
++{
++	WRITE_ONCE(stop_spin, true);
++	if (cond_resched_tsk)
++		kthread_stop(cond_resched_tsk);
++	proc_remove(proc_entry);
++	pr_info("stopped\n");
++}
++
++module_init(test_klp_cond_resched_init);
++module_exit(test_klp_cond_resched_exit);
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("Livepatch test: CPU-bound cond_resched() and freezer transitions");
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
