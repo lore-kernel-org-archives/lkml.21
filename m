@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527335;
-	b=Fl08OYAgkAwJAuuD4j2KsekETO6RpKwZAtm3EUPlDG2SXQmR6mQRThCWVrtIdPv2mrjC
-	 dqpmBaf+0Lo22ICMs8AKt7ggDjJgh+EKKTfh8h5hYm2Z6h1QX9Z1rWyx+4Cb4P+WuIEnv
-	 omgd3PfbglczutJT/4h1ihtwcS5FL9KHzknFpa+DqswvNaIXwXNf16lH9Q1lE4v79G9TM
-	 mbWT8rTJx2hJNGHpLr01uDk+hK9hDqq9rcDgw6a3GpLJzw2I7+WDI6hfHgzHk/tVc5mY+
-	 /mTFDaakDOTHjqWrnpitYw0SkSM5vq+RtVV3tVQNCxw/TiuyGE0/FlsjSyTt6jJLClw==
+	t=1797527336;
+	b=cymUsuKWuEbO6IQkIVS5uDJmcBRcFr5DkY6eYBNSKag/w2Z+GSZWHamhrbTyxMJXlgnj
+	 s4+QwprB4Cpayqh+EU86X8qecb50Jq3t+KRGGt5IlZ60KcE7DWZVXs5+i3kJIRX3xtIbr
+	 sm7E/ST28ag+LLd82kXUneGMcSp8kXApxjfOxmFRMike6wRFjQawn40CQeBiI9GIGQBoK
+	 GhnmSRzCP1LWTncxxLsiIa+ZC2BkZlxu2jO4qcPoUflAnkA23Rmhx/YG9JFV4CsODrfvs
+	 YGxTY/8HZ0AfuMjD9X/rKhgLqwJYDVaz0l5v2DAnOlxBGcDp2OcCRm391sdIgcPuZ2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527336;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=6OvCSbiagCMeKILE6cKiKXyJa0x6WRJzqx+zy0aRo+U=;
-	b=Krgd0+I7S8BlOKXc3zQPaCU0NsqMDlWFNJ5pN7Wd5PtxfiOVC+F585cgeYlupgQg+IIc
-	 v+ZZ6xTtebAgMWFuaypO/gp73ncFZ7oXQaa6Zlk0lU6lY8eir5weVbw0YCeUAHTqzsent
-	 vdgnz5Meqxa50LWN0pGn3qK9RGamzhwmkUsypW9l7UlSpFdio0WNN/VvoXN2N2tfdOIRc
-	 KjTRq2HXh5uXECcHTHGMW7MSChAzfxGCWkKJrYQuRPsmKdLwr0HcDZBiUn6ANHUz7X60T
-	 e/M3NfznxC5V544PbUuRsJZ1euH2G9uapPZawvM3e/U+6kK4qheXOEGIjudfMzg5Fsg==
+	bh=ny2a7gekK+ytf0Tds2x4FsCbTA8izSVZxk9btv2uzAw=;
+	b=m2+BsY07HreN6Zw90pANS5+SGNN4aPcKqep6JJIeqliOgCh6c3CQbij8kkN4CHiFaOLo
+	 EGvZV9TTrnWQsQXzAmQOVnephgYV6DpIaS6rSy+t5EsNLEYP1EzrdM7oJLRHyR9NNqduu
+	 FzTDINVWkcLm4pecGF9xNwca2q5WG0QHCXG1Dt+0fpMaz89cImxXrOqESXvNdvBwZUMMX
+	 XiUV92hWyT++gWqdJv3IRinHgxIKvsRfPw4oqXDb+IBw76acshh36rMhQPiXqIkwRvt5y
+	 QeFmNgJjHIIaolj8SMHwV5DJ03+KgLBeJCEkuR5ejs47GiJdcI0S/Py/W0JwqcWeTiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mIuOx7at;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jWKYOPGb;
+	arc=none smtp.remote-ip=209.85.160.69
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55603606A33E
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:08:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55603606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3151606A699
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:08:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3151606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mIuOx7at
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so1561950eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:08:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jWKYOPGb
+Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4aaa152fbecso1160949fac.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:08:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797527333; x=1798132133; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797527335; x=1798132135; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6OvCSbiagCMeKILE6cKiKXyJa0x6WRJzqx+zy0aRo+U=;
-        b=mIuOx7atkF+tiUauU03VogXXZxs5rpIhJcRzmQSjCHoC2bE0H+O1SytJ8rQYY1hXis
-         8S51aKXT7xLmZT7BdSc5Rw7hlBjZrTS2QvNz1vcfZBcSNQYAe++H5DfNYxW0p8nFFVex
-         0mOCy9mBk1bKEUcMWdUysk2v7+In/4fTwMfGT1jNcu07yIPuNwGgt+Xy7sgoEkWtztmo
-         m77pucIpUJnswXkop0HLpiJtbQRs6WbsZOrJLHARngyHBvRgM6oIANzxZo5ZuvF/vWUM
-         s3XASGbAJod269US4LRuDmiHvJUB9yv95jrzWKsG4ghfcuUPwqEfeE+J1hVfTNc5fN7j
-         g9IA==
+        bh=ny2a7gekK+ytf0Tds2x4FsCbTA8izSVZxk9btv2uzAw=;
+        b=jWKYOPGbHJp4yxwOtgLCvqhrx+xrsnXJkZ1QK4enZzFLM5mY6swTf9a3wkLggXjFL/
+         Hm+o8UbnvmcEFZgluO2xom3w6UjLdT7l6Xnaf6hDfl11qcMmQul//aUGQJ6W8NL5xuDx
+         RLj0D2O2e1WwfzyaxxxFohvtOrvfi9xgKfzg4DIklceaKekd+Gqmdmmj950gQ6Lih/kY
+         EOA94sdHn4WN06Ae2sdFjGJ5Q/cAChgyFVon/b+N0okIhfmn8XTEF4kXcQ7YE+VvSeLM
+         m2Z2L5cnCHhBoiZpr0TYAA9e5vXVd+iDBSELDvz+LIXppeF27c5Ph+NpKVoKPRyvAn5Q
+         FMeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527333; x=1798132133;
+        d=1e100.net; s=20260707; t=1797527335; x=1798132135;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6OvCSbiagCMeKILE6cKiKXyJa0x6WRJzqx+zy0aRo+U=;
-        b=vGaNXBoSUSgQoJwdiEwTH6cBS6IhGrVe9bzimababb4lO5WlqVt8d5B/T7em3KOrhg
-         LogaRar3UubTTwCxjRQzzflgPq5o0r7lqPG2ctGiqmQmoV3Swyz9HxWUtqPZSX8S+hTx
-         9mL437R3pAfyDFArvw9Z0Xp/5XEdDiu+Kkys1qh2+F+L01pKqXOrHRGkHryUBNAQDz12
-         rEudB57OkCZqkX+P4U/6ERo8c4rpcOqeV9d2GMW5O6Q4M1+wJ797auUodTzH87AehEMW
-         4S7dxLb8VAFwB+WROLp/YIiTcpGUS51kDkRBZx2puUkGj6mQsvh0W01GwN5NGeGbjThG
-         8yNw==
-X-Forwarded-Encrypted: i=1; AL+hErEcK6Y4pVrgaKKH3UfdIovkGk5GERD6eKtA6chVePddNPfrZKvwAX/vuB+hACN0z1kOWrK79RFuCefBX0E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXd228TZCYEmHYb4m5urReVK8ZDhmzMScztZa6iyyxPppioIDd
-	UgoDpIkc3o4F/zP2b+HkILv1c/3WYh7SvYhI481Zo28ZHQlEwxI8Z/18NxfGPJ1/fUJh8LB99X+
-	86ItIK6CtgJT6CUEx1g==
-X-Received: from dybts15.prod.google.com ([2002:a05:7300:f58f:b0:386:b9bf:ecab])
+        bh=ny2a7gekK+ytf0Tds2x4FsCbTA8izSVZxk9btv2uzAw=;
+        b=PFkxXIHsOKUqL9qzHGJvCDAU+vnP6uR81Ymn5VMEp19OZ8ElOupdu3rRDzv/AbijYV
+         cBIvinVvt7TClmjyI6c8yUa83vuS4EEqFSqsQ9cm7E0X9o6PNArtcN3l4cJL6ae8qX4H
+         6vab1bO8/NZ5G2ggtdWalsymEyZfcH+c+wjFMl5Q1cFTUbf8N40uAf4mSYyGxYaFRxqi
+         kbupT60GghULRhsg1wsMiPplKIQOR7guVqFnRlI9qi+ILwZIgqeh7R8ubFmnupTYEe8Z
+         xapzLKB3utx0YnuuZScq1c3h/SYUDqjubw07xtHytlaLJUXeeSo7FFOrjznY3pHyeyIr
+         ptAw==
+X-Forwarded-Encrypted: i=1; AL+hErEIjU8QqejnSuXoryNGEcsDSKrm3cNeiHEAZdfQ1t7g7MX5QgjXkWr1VrvFhCREYW0k+8MWjZ1HnG1LNQ8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmFqtJPkRIMYr3k1CacLedBT9wGrR6bXmaKClOlweeT8SxCyZs
+	7pHeDlwohJXRNVu4DNtT6GABjhQhKbVSpWT2fTIA64acJ2lijLB/Rq02Bsi+RvKsx95yzlAgCUj
+	ucyrK/vYioqXR29bGPg==
+X-Received: from oabze15.prod.google.com ([2002:a05:6871:6a0f:b0:50b:9dbd:9b0a])
  (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:6d06:b0:38a:468a:3b4e with SMTP id 5a478bee46e88-38a72595bc4mr3418843eec.9.1797527332890;
- Thu, 17 Dec 2026 09:08:52 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:08:40 -0800
+ 2002:a05:6870:9d8d:b0:507:3119:12f with SMTP id 586e51a60fabf-50c8de32f42mr1838222fac.13.1797527334622;
+ Thu, 17 Dec 2026 09:08:54 -0800 (PST)
+Date: Thu, 17 Dec 2026 09:08:41 -0800
 In-Reply-To: <20261217170850.3003141-1-penghuang@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217170850.3003141-1-penghuang@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217170850.3003141-2-penghuang@google.com>
-Subject: [RFC PATCH v3 1/6] locking/rwsem: Track held rwsems per task
+Message-ID: <20261217170850.3003141-3-penghuang@google.com>
+Subject: [RFC PATCH v3 2/6] btrfs: Use rwsem_disown_read()/rwsem_own_read()
+ for io_uring reads
 From: Peng Huang <penghuang@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
@@ -93,518 +94,97 @@ Cc: Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com
 	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, 
 	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
 	linux-btrfs@vger.kernel.org, Peng Huang <penghuang@google.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, linux-doc@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
+	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
-An rw_semaphore does not track its readers: sem->owner keeps at most
-the last reader as a hint, because tracking all readers in the lock
-was considered too expensive.  Nothing can find the tasks holding an
-rwsem for read.
+btrfs_uring_encoded_read() acquires inode->vfs_inode.i_rwsem for read,
+submits the encoded read BIOs in btrfs_uring_read_extent(), and hands
+off the unlock to btrfs_uring_read_finished() which may run in another
+task.
 
-Track the other way round: record up to RWSEM_SCHED_BOOST_SLOTS (4)
-held rwsems per task in a cacheline-aligned struct rwsem_sched_boost
-so later patches can boost preempted holders.
+Replace the btrfs-local btrfs_lockdep_inode_{release,acquire}() macros
+with the generic rwsem_disown_read() / rwsem_own_read() helpers.  Call
+rwsem_disown_read() before submitting the BIO (reclaiming ownership
+with rwsem_own_read() on synchronous failure) so neither lockdep nor
+per-task rwsem boost tracking races with completion or holds a stale
+reference after the lock is released by another task.
 
-Only current writes held[] and nr_held, adding no atomics to the
-fastpath.  Trylocks check the static branch first and skip IRQ or
-irqs_disabled() callers (e.g. BPF helpers that defer unlock to
-irq_work).  A blocking reader takes a slot before queueing, because
-rwsem_mark_wake() grants the lock before the reader runs; an
-interrupted wait drops it under wait_lock.  Slots are cleared before
-sem->count is released, so they never outlive their lock.
-
-down_read_non_owner() drops its slot immediately.  Add
-rwsem_disown_read() and rwsem_own_read() for callers that hand off a
-held read lock across tasks (wrapping both lockdep and per-task
-tracking).  A v7.4-rc5 audit found one plain rwsem released
-cross-task (btrfs io_uring encoded reads, converted next); all
-*_non_owner() releases already pair with untracked acquisitions.
-
-Add CONFIG_RWSEM_SCHED_BOOST (default n) and rwsem_sched_boost=.
-
+Suggested-by: Christoph Hellwig <hch@infradead.org>
 Signed-off-by: Peng Huang <penghuang@google.com>
 ---
- .../admin-guide/kernel-parameters.txt         |   5 +
- include/linux/rwsem.h                         |  52 ++++
- include/linux/sched.h                         |  25 ++
- kernel/Kconfig.locks                          |  15 ++
- kernel/locking/rwsem.c                        | 232 ++++++++++++++++--
- 5 files changed, 313 insertions(+), 16 deletions(-)
+ fs/btrfs/ioctl.c   | 21 +++++++++++----------
+ fs/btrfs/locking.h | 10 ----------
+ 2 files changed, 11 insertions(+), 20 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 176648941aec..2c5207dd9c53 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -6778,6 +6778,11 @@ Kernel parameters
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index 6ba883db107b..742923771f6a 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -4626,7 +4626,7 @@ static void btrfs_uring_read_finished(struct io_tw_req tw_req, io_tw_token_t tw)
+ 	ssize_t ret;
  
- 	rw		[KNL] Mount root device read-write on boot
+ 	/* The inode lock has already been acquired in btrfs_encoded_read(). */
+-	btrfs_lockdep_inode_acquire(inode, i_rwsem);
++	rwsem_own_read(&inode->vfs_inode.i_rwsem);
  
-+	rwsem_sched_boost=
-+			[KNL] Enable or disable rwsem scheduler priority
-+			boosting when CONFIG_RWSEM_SCHED_BOOST=y.
-+			Defaults to 1 (enabled). Format: <bool>
-+
- 	S		[KNL] Run init in single mode
- 
- 	s390_iommu=	[HW,S390]
-diff --git a/include/linux/rwsem.h b/include/linux/rwsem.h
-index 6a1a7bae5f81..4bd533bc74f4 100644
---- a/include/linux/rwsem.h
-+++ b/include/linux/rwsem.h
-@@ -327,8 +327,60 @@ extern void up_read_non_owner(struct rw_semaphore *sem) __releases_shared(sem);
- # define down_write_nest_lock(sem, nest_lock)	down_write(sem)
- # define down_write_nested(sem, subclass)	down_write(sem)
- # define down_write_killable_nested(sem, subclass)	down_write_killable(sem)
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+void down_read_non_owner(struct rw_semaphore *sem) __acquires_shared(sem);
-+void up_read_non_owner(struct rw_semaphore *sem) __releases_shared(sem);
-+#else
- # define down_read_non_owner(sem)		down_read(sem)
- # define up_read_non_owner(sem)			up_read(sem)
- #endif
-+#endif
-+
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+#include <linux/jump_label.h>
-+
-+DECLARE_STATIC_KEY_TRUE(rwsem_boost_used_key);
-+
-+void rwsem_boost_track_owned(struct rw_semaphore *sem);
-+void rwsem_boost_untrack(struct rw_semaphore *sem);
-+bool rwsem_boost_set(bool enable);
-+#else
-+static inline void rwsem_boost_track_owned(struct rw_semaphore *sem)
-+{
-+}
-+
-+static inline void rwsem_boost_untrack(struct rw_semaphore *sem)
-+{
-+}
-+#endif
-+
-+/**
-+ * rwsem_disown_read - Hand off read ownership of @sem to another task
-+ * @sem: rw_semaphore currently held for read by current
-+ *
-+ * Call before queuing asynchronous work whose completion may release
-+ * @sem from another task.  Clears lockdep and per-task boost tracking
-+ * in the submitting task.
-+ */
-+static inline void rwsem_disown_read(struct rw_semaphore *sem)
-+	__no_context_analysis __releases_shared(sem)
-+{
-+	rwsem_boost_untrack(sem);
-+	rwsem_release(&sem->dep_map, _THIS_IP_);
-+}
-+
-+/**
-+ * rwsem_own_read - Claim read ownership of a disowned @sem
-+ * @sem: rw_semaphore previously disowned with rwsem_disown_read()
-+ *
-+ * Call at the start of the task context that will release @sem, or on
-+ * synchronous submission failure to reclaim ownership in the caller.
-+ */
-+static inline void rwsem_own_read(struct rw_semaphore *sem)
-+	__no_context_analysis __acquires_shared(sem)
-+{
-+	rwsem_acquire_read(&sem->dep_map, 0, 1, _THIS_IP_);
-+	rwsem_boost_track_owned(sem);
-+}
- 
- #endif /* _LINUX_RWSEM_H */
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 7cd8df8f463c..5e48ff58e7d0 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -78,6 +78,7 @@ struct rcu_node;
- struct reclaim_state;
- struct root_domain;
- struct rq;
-+struct rw_semaphore;
- struct sched_attr;
- struct sched_dl_entity;
- struct seq_file;
-@@ -833,6 +834,26 @@ struct task_ipi_mask {
- struct task_ipi_mask { };
- #endif
- 
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+#define RWSEM_SCHED_BOOST_SLOTS		4
-+
-+/**
-+ * struct rwsem_sched_boost - per-task rw_semaphore boost state
-+ * @nr_held:	number of non-NULL entries in @held
-+ * @held:	rw_semaphores held, one slot per tracked acquisition
-+ *
-+ * Only the task itself writes @nr_held and @held, so the lock
-+ * fastpaths need no atomics.  A slot is filled before the rwsem can
-+ * be granted (a blocking reader fills it before it queues) and cleared
-+ * before the rwsem is released or the wait is abandoned, so a
-+ * non-NULL slot always names an rwsem the task holds or waits for.
-+ */
-+struct rwsem_sched_boost {
-+	u8				nr_held;
-+	struct rw_semaphore		*held[RWSEM_SCHED_BOOST_SLOTS];
-+} ____cacheline_aligned;
-+#endif
-+
- struct task_struct {
- #ifdef CONFIG_THREAD_INFO_IN_TASK
- 	/*
-@@ -927,6 +948,10 @@ struct task_struct {
- 	struct uclamp_se		uclamp[UCLAMP_CNT];
- #endif
- 
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+	struct rwsem_sched_boost	rwsem_boost;
-+#endif
-+
- 	struct sched_statistics         stats;
- 
- #ifdef CONFIG_PREEMPT_NOTIFIERS
-diff --git a/kernel/Kconfig.locks b/kernel/Kconfig.locks
-index 1c6423aafcd4..43202190dd97 100644
---- a/kernel/Kconfig.locks
-+++ b/kernel/Kconfig.locks
-@@ -279,3 +279,18 @@ config ARCH_HAS_MMIOWB
- config MMIOWB
- 	def_bool y if ARCH_HAS_MMIOWB
- 	depends on SMP
-+
-+config RWSEM_SCHED_BOOST
-+	bool "Scheduler priority boost for contended rw_semaphores"
-+	depends on !PREEMPT_RT
-+	help
-+	  Track held rw_semaphores per task and temporarily raise the load
-+	  weight of fair holders that block higher-priority waiters, to
-+	  mitigate reader and writer priority inversion.
-+
-+	  Every rwsem lock and unlock records or clears a per-task slot
-+	  (no atomic operations), and task_struct grows by one cache line
-+	  (64 bytes on x86_64/arm64).  Boot with rwsem_sched_boost=0 to
-+	  turn the tracking off.
-+
-+	  If unsure, say N.
-diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
-index b9c180ac1eee..dbad91bb6f47 100644
---- a/kernel/locking/rwsem.c
-+++ b/kernel/locking/rwsem.c
-@@ -28,8 +28,184 @@
- #include <linux/rwsem.h>
- #include <linux/atomic.h>
- #include <linux/hung_task.h>
-+#include <linux/jump_label.h>
-+#include <linux/mutex.h>
- #include <trace/events/lock.h>
- 
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+static DEFINE_STATIC_KEY_TRUE(rwsem_boost_key);
-+/*
-+ * Sticky key: stays disabled if booted with rwsem_sched_boost=0 until
-+ * rwsem_boost_set(true) enables it, so unlock and scheduler fastpaths
-+ * avoid loading task_struct.rwsem_boost when disabled at boot, while a
-+ * runtime rwsem_boost_set(false) still drains existing slots.
-+ */
-+DEFINE_STATIC_KEY_TRUE(rwsem_boost_used_key);
-+static DEFINE_MUTEX(rwsem_boost_lock);
-+
-+static bool __rwsem_boost_set(bool enable)
-+{
-+	bool was_enabled = static_key_enabled(&rwsem_boost_key);
-+
-+	if (enable) {
-+		static_branch_enable(&rwsem_boost_used_key);
-+		static_branch_enable(&rwsem_boost_key);
-+	} else {
-+		static_branch_disable(&rwsem_boost_key);
-+	}
-+	return was_enabled;
-+}
-+
-+/**
-+ * rwsem_boost_set - Enable or disable rwsem holder boosting
-+ * @enable: track held rwsems and publish waiter priorities if true
-+ *
-+ * Sleepable context only; serialized internally.
-+ *
-+ * Return: the previous state.
-+ */
-+bool rwsem_boost_set(bool enable)
-+{
-+	guard(mutex)(&rwsem_boost_lock);
-+	return __rwsem_boost_set(enable);
-+}
-+
-+static int __init rwsem_boost_cmdline(char *str)
-+{
-+	bool enable;
-+
-+	if (kstrtobool(str, &enable) != 0)
-+		return 0;
-+	__rwsem_boost_set(enable);
-+	if (!enable && current->rwsem_boost.nr_held == 0)
-+		static_branch_disable(&rwsem_boost_used_key);
-+	return 1;
-+}
-+__setup("rwsem_sched_boost=", rwsem_boost_cmdline);
-+
-+static inline void __rwsem_boost_track(struct rw_semaphore *sem)
-+{
-+	struct rwsem_sched_boost *b = &current->rwsem_boost;
-+	int i;
-+
-+	/* rwsems do not recurse; a recursive trylock takes a slot. */
-+	for (i = 0; i < RWSEM_SCHED_BOOST_SLOTS; i++) {
-+		if (!b->held[i]) {
-+			WRITE_ONCE(b->held[i], sem);
-+			WRITE_ONCE(b->nr_held, b->nr_held + 1);
-+			return;
-+		}
-+	}
-+}
-+
-+/*
-+ * Record @sem in a free held[] slot so the scheduler can find the
-+ * holders of a contended rwsem.  Blocking acquisitions call this
-+ * directly: might_sleep() guarantees task context.
-+ */
-+static inline void rwsem_boost_track(struct rw_semaphore *sem)
-+{
-+	if (!static_branch_likely(&rwsem_boost_key))
-+		return;
-+	__rwsem_boost_track(sem);
-+}
-+
-+/*
-+ * Trylocks can run in IRQ context or with IRQs disabled, e.g. BPF
-+ * helpers that defer the unlock to irq_work and release the lock
-+ * with up_read_non_owner().  Leave those untracked.  Check the static
-+ * branch first so rwsem_sched_boost=0 avoids reading IRQ flags.
-+ */
-+static inline void rwsem_boost_track_trylock(struct rw_semaphore *sem)
-+{
-+	if (!static_branch_likely(&rwsem_boost_key))
-+		return;
-+	if (unlikely(!in_task()))
-+		return;
-+	if (unlikely(irqs_disabled()))
-+		return;
-+	__rwsem_boost_track(sem);
-+}
-+
-+/*
-+ * Clear @sem from held[] before sem->count is released, so that once
-+ * another task can acquire or free @sem, scheduler inspection no
-+ * longer finds it.  Unlike tracking, ignore rwsem_boost_key and
-+ * irqs_disabled() so no slot outlives its lock; an acquire that was
-+ * not tracked can only end tracking early (losing boost).
-+ *
-+ * Return true if a tracked slot was cleared.
-+ */
-+static inline bool __rwsem_boost_untrack(struct rw_semaphore *sem)
-+{
-+	struct rwsem_sched_boost *b;
-+	u8 nr;
-+	int i;
-+
-+	if (!static_branch_likely(&rwsem_boost_used_key))
-+		return false;
-+
-+	b = &current->rwsem_boost;
-+	nr = b->nr_held;
-+	if (nr == 0)
-+		return false;
-+	/* IRQ/softirq unlocks pair with untracked trylocks. */
-+	if (unlikely(!in_task()))
-+		return false;
-+
-+	for (i = 0; i < RWSEM_SCHED_BOOST_SLOTS; i++) {
-+		if (b->held[i] == sem) {
-+			WRITE_ONCE(b->held[i], NULL);
-+			WRITE_ONCE(b->nr_held, nr - 1);
-+			return true;
-+		}
-+	}
-+	return false;
-+}
-+
-+/**
-+ * rwsem_boost_track_owned - Track an already-held @sem in current
-+ * @sem: rwsem whose ownership current is claiming
-+ *
-+ * Internal helper for rwsem_own_read().  Task context only.
-+ */
-+void rwsem_boost_track_owned(struct rw_semaphore *sem)
-+{
-+	preempt_disable();
-+	rwsem_boost_track(sem);
-+	preempt_enable();
-+}
-+EXPORT_SYMBOL_GPL(rwsem_boost_track_owned);
-+
-+/**
-+ * rwsem_boost_untrack - Stop tracking @sem as held by current
-+ * @sem: rwsem that current holds
-+ *
-+ * Internal helper for rwsem_disown_read() and down_read_non_owner().
-+ * Task context only.
-+ */
-+void rwsem_boost_untrack(struct rw_semaphore *sem)
-+{
-+	preempt_disable();
-+	__rwsem_boost_untrack(sem);
-+	preempt_enable();
-+}
-+EXPORT_SYMBOL_GPL(rwsem_boost_untrack);
-+#else
-+static inline void rwsem_boost_track(struct rw_semaphore *sem)
-+{
-+}
-+
-+static inline void rwsem_boost_track_trylock(struct rw_semaphore *sem)
-+{
-+}
-+
-+static inline bool __rwsem_boost_untrack(struct rw_semaphore *sem)
-+{
-+	return false;
-+}
-+#endif
-+
- #ifndef CONFIG_PREEMPT_RT
- #include "lock_events.h"
- 
-@@ -255,6 +431,7 @@ static inline bool rwsem_read_trylock(struct rw_semaphore *sem, long *cntp)
- 
- 	if (!(*cntp & RWSEM_READ_FAILED_MASK)) {
- 		rwsem_set_reader_owned(sem);
-+		rwsem_boost_track(sem);
- 		return true;
- 	}
- 
-@@ -1021,6 +1198,12 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
- 	struct rwsem_waiter waiter, *first;
- 	DEFINE_WAKE_Q(wake_q);
+ 	if (priv->err) {
+ 		ret = priv->err;
+@@ -4725,24 +4725,25 @@ static int btrfs_uring_read_extent(struct kiocb *iocb, struct iov_iter *iter,
+ 	priv->lockend = lockend;
+ 	priv->err = 0;
  
 +	/*
-+	 * Track @sem before queueing, as rwsem_mark_wake() grants the
-+	 * lock to queued readers before they run; out_nolock untracks.
++	 * Hand off i_rwsem read ownership before submitting the BIO: once
++	 * queued, btrfs_uring_read_finished() may run in another task and
++	 * release the inode lock, and we return to userspace with it held.
 +	 */
-+	rwsem_boost_track(sem);
++	rwsem_disown_read(&inode->vfs_inode.i_rwsem);
 +
+ 	ret = btrfs_encoded_read_regular_fill_pages(inode, disk_bytenr,
+ 						    disk_io_size, pages, priv);
+-	if (ret && ret != -EIOCBQUEUED)
++	if (ret && ret != -EIOCBQUEUED) {
++		rwsem_own_read(&inode->vfs_inode.i_rwsem);
+ 		goto out_fail;
++	}
+ 
  	/*
- 	 * To prevent a constant stream of readers from starving a sleeping
- 	 * writer, don't attempt optimistic lock stealing if the lock is
-@@ -1125,6 +1308,8 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
- 	return sem;
- 
- out_nolock:
-+	/* Under wait_lock: drop the slot before @sem may be freed. */
-+	__rwsem_boost_untrack(sem);
- 	rwsem_del_wake_waiter(sem, &waiter, &wake_q);
- 	__set_current_state(TASK_RUNNING);
- 	lockevent_inc(rwsem_rlock_fail);
-@@ -1327,6 +1512,7 @@ static inline int __down_read_trylock(struct rw_semaphore *sem)
- 		if (atomic_long_try_cmpxchg_acquire(&sem->count, &tmp,
- 						    tmp + RWSEM_READER_BIAS)) {
- 			rwsem_set_reader_owned(sem);
-+			rwsem_boost_track_trylock(sem);
- 			ret = 1;
- 			break;
- 		}
-@@ -1344,9 +1530,14 @@ static __always_inline int __down_write_common(struct rw_semaphore *sem, int sta
- 
- 	preempt_disable();
- 	if (unlikely(!rwsem_write_trylock(sem))) {
--		if (IS_ERR(rwsem_down_write_slowpath(sem, state)))
-+		sem = rwsem_down_write_slowpath(sem, state);
-+		if (IS_ERR(sem)) {
- 			ret = -EINTR;
-+			goto out;
-+		}
- 	}
-+	rwsem_boost_track(sem);
-+out:
- 	preempt_enable();
- 	return ret;
- }
-@@ -1368,6 +1559,8 @@ static inline int __down_write_trylock(struct rw_semaphore *sem)
- 	preempt_disable();
- 	DEBUG_RWSEMS_WARN_ON(sem->magic != sem, sem);
- 	ret = rwsem_write_trylock(sem);
-+	if (ret == 1)
-+		rwsem_boost_track_trylock(sem);
- 	preempt_enable();
- 
- 	return ret;
-@@ -1384,6 +1577,7 @@ static inline void __up_read(struct rw_semaphore *sem)
- 	DEBUG_RWSEMS_WARN_ON(!is_rwsem_reader_owned(sem), sem);
- 
- 	preempt_disable();
-+	__rwsem_boost_untrack(sem);
- 	rwsem_clear_reader_owned(sem);
- 	tmp = atomic_long_add_return_release(-RWSEM_READER_BIAS, &sem->count);
- 	DEBUG_RWSEMS_WARN_ON(tmp < 0, sem);
-@@ -1413,6 +1607,7 @@ static inline void __up_write(struct rw_semaphore *sem)
- 			    !rwsem_test_oflags(sem, RWSEM_NONSPINNABLE), sem);
- 
- 	preempt_disable();
-+	__rwsem_boost_untrack(sem);
- 	rwsem_clear_owner(sem);
- 	tmp = atomic_long_fetch_add_release(-RWSEM_WRITER_LOCKED, &sem->count);
- 	if (unlikely(tmp & RWSEM_FLAG_WAITERS)) {
-@@ -1735,21 +1930,6 @@ void _down_write_nest_lock(struct rw_semaphore *sem, struct lockdep_map *nest)
- }
- EXPORT_SYMBOL(_down_write_nest_lock);
- 
--void down_read_non_owner(struct rw_semaphore *sem)
--	__no_context_analysis
--{
--	might_sleep();
--	__down_read(sem);
--	/*
--	 * The owner value for a reader-owned lock is mostly for debugging
--	 * purpose only and is not critical to the correct functioning of
--	 * rwsem. So it is perfectly fine to set it in a preempt-enabled
--	 * context here.
--	 */
--	__rwsem_set_reader_owned(sem, NULL);
--}
--EXPORT_SYMBOL(down_read_non_owner);
+ 	 * If we return -EIOCBQUEUED, we're deferring the cleanup to
+ 	 * btrfs_uring_read_finished(), which will handle unlocking the extent
+ 	 * and inode and freeing the allocations.
+ 	 */
 -
- void down_write_nested(struct rw_semaphore *sem, int subclass)
- 	__no_context_analysis
- {
-@@ -1775,6 +1955,26 @@ int __sched down_write_killable_nested(struct rw_semaphore *sem, int subclass)
- }
- EXPORT_SYMBOL(down_write_killable_nested);
+-	/*
+-	 * We're returning to userspace with the inode lock held, and that's
+-	 * okay - it'll get unlocked in a worker thread.  Call
+-	 * btrfs_lockdep_inode_release() to avoid confusing lockdep.
+-	 */
+-	btrfs_lockdep_inode_release(inode, i_rwsem);
+-
+ 	return -EIOCBQUEUED;
  
-+#endif
-+
-+#if defined(CONFIG_DEBUG_LOCK_ALLOC) || defined(CONFIG_RWSEM_SCHED_BOOST)
-+void down_read_non_owner(struct rw_semaphore *sem)
-+	__no_context_analysis
-+{
-+	might_sleep();
-+	__down_read(sem);
-+	/* Another context releases it: leave no slot behind. */
-+	rwsem_boost_untrack(sem);
-+	/*
-+	 * The owner value for a reader-owned lock is mostly for debugging
-+	 * purpose only and is not critical to the correct functioning of
-+	 * rwsem. So it is perfectly fine to set it in a preempt-enabled
-+	 * context here.
-+	 */
-+	__rwsem_set_reader_owned(sem, NULL);
-+}
-+EXPORT_SYMBOL(down_read_non_owner);
-+
- void up_read_non_owner(struct rw_semaphore *sem)
- 	__no_context_analysis
- {
+ out_fail:
+diff --git a/fs/btrfs/locking.h b/fs/btrfs/locking.h
+index a4673e7d95d7..5d9f5ed39c2b 100644
+--- a/fs/btrfs/locking.h
++++ b/fs/btrfs/locking.h
+@@ -128,16 +128,6 @@ enum btrfs_lockdep_trans_states {
+ #define btrfs_lockdep_release(owner, lock)					\
+ 	rwsem_release(&owner->lock##_map, _THIS_IP_)
+ 
+-/*
+- * Used to account for the fact that when doing io_uring encoded I/O, we can
+- * return to userspace with the inode lock still held.
+- */
+-#define btrfs_lockdep_inode_acquire(owner, lock)				\
+-	rwsem_acquire_read(&owner->vfs_inode.lock.dep_map, 0, 0, _THIS_IP_)
+-
+-#define btrfs_lockdep_inode_release(owner, lock)				\
+-	rwsem_release(&owner->vfs_inode.lock.dep_map, _THIS_IP_)
+-
+ /*
+  * Macros for the transaction states wait events, similar to the generic wait
+  * event macros.
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
