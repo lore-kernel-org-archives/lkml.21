@@ -1,60 +1,35 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517804;
-	b=n4t4u5WLRgiAdprZINtTNlG4B2gVUqh4FpeyOWrWxeWZrsi+aqm5Sai/0chmJQILnx9b
-	 L2Ezl1KB58dZBPGKCdHA9+XSNEx9Dnoyq7swT1YlajOfkgecc/WBLNDQm8Y/KuiJuvpUK
-	 AOICM6Rhu5AQjPdMOvdBh85iaOgMmw24LbCcPlBbODdwvYnNiq56t/YIjt0K7NJwOH8iZ
-	 eCl3c+PWOoV1LJFv+RlRslXf4957ahiK7pyNW0B44kyMQcbG3I5IBx8Xlf8EHTWFmx3JP
-	 YbowUf8IqLdGX4Gns0c5jdTTGMbcUjTwJvYJYb4ZEkY+SpT0MuzcMtjiQzhOBVTHIjw==
+	t=1797517801;
+	b=LcqNhOVoB5SVL+tF7iMbnXHqmsPCTF0D70BGxpIgC4aeQ4J1ui8KYj4cFAA+EvRNIQwz
+	 J8Xb9in9RpKc8MePJAPz6WJk7EMc/kIUURwsTAKMuPmafaYQaQm5Yx1Tu+wzJwszTCWns
+	 R0kLvNDP7n7ReI1rM1k6U+Db5Zm4O2972g64YMGd6qKvL9lpFPDp3tDxfS7TBAaOtwRHg
+	 6vjriRpm0+zw51R7Mw7R9dOp6pG8VsGoKah88PpEQwyDUZ537972E75umQpluYngHhQf6
+	 V9KF96EbRebuU1zNSXEeXS+dKeqFjT6Hs9rn2pNJmH3MR5xMFxegtUnPPtFF2kRchmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517804;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4q89LPfRCEZKuvjgiNicSKC2pe1M3sw1iX6Ezx8n37A=;
-	b=i47ntp4yW0u8jTaXOpnarbcjXWtL3Y3YiWG1kfHIWewC3rZyuZfHlrlBOzovCbtdemCp
-	 oE8Erw10tuk3btn81H/ki3RekvBHNcK0K5zfImZquQcf/nzPLBu1ptOHEm7UKSnlskYKP
-	 60fsC1JsT3h7rjz0d+uLWVuAtgb7E2h8XIDCNKTjvYn97IXXXzldcT1yS6K/n5ATgvV4f
-	 /x1RNfxjlx6J8Uw71kanPjO2+6rVv/aLobbm4l1jMXy5f6qZC3JzqRp9REHLytmyOIsq5
-	 qw2d8wQ/7Bc1cjhmAXfMnkI6kWOX7yZZcKSWADNZYkYIHHtMiVcQTZHWwIheN1izr7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517801;
+	h=Received:From:Subject:Date:Message-ID:To;
+	bh=zYISM1Th6MMFxKjREvjchcpWydomqVQ/3cqmprL+T/Y=;
+	b=2F5BiiJPrFpHtPNeWSPNRU1IhyB9X3J/EBnPl7EYgY5nHDGs2T53gpuHesKWB+blKABM
+	 roxzEUS7Ik3199lhzV7b6Hd4H075DDGMm/Ypf0sXRsHAN4nMpyiFvSNQu424fKMayyvML
+	 C6wYQzNklb1fLY0nC99T2zDUFYd4HNZMJOq+LBrG+3ZnLI1UuqvjpXPVtRTCaRHOoWKvf
+	 D7N3ua30cL2RjOocQvkI4DnaCqKuMW2p5XrWB43/kRzLwWoVhnlEdTHI4xyqsJNdx13xr
+	 fDqRVlG3hPDv4cTaNJwSpBanaMpHCc/BdmK6FHvBHEJTfMtNRbsviCza78kkTNsfOGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDGVLxv7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C29606A32D;
-	Thu, 17 Dec 2026 14:30:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDGVLxv7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887231F01567;
-	Thu, 17 Dec 2026 14:30:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517803;
-	bh=4q89LPfRCEZKuvjgiNicSKC2pe1M3sw1iX6Ezx8n37A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RDGVLxv7COjV7z8t4gI5e6+6zflZyuOQlML0gWTgGtlU6aYCHx2tDb2iRZUG8bWft
-	 43xJtPKrr+I25DqwSgKM/rDLGoxUoL9NSgXB1vtT8OObBb6u+UfAp9acVxeu3rJ6nW
-	 MKbJiR+pxSA5vvyz/kK21JVnFNaJAp4rKL5rxHsSrdnx79YKgsLFqqJxkRqXXuuoYn
-	 kJZbDsOW2cz/irGiOGyh0CzXHRRMO08i/xa7xV+iBZoYJMkKqEkTAA0dmphSMIKT24
-	 RHkRpMCtuT64A9YZ2IycrcvM2o+osZN0tO3cZpE/BpyMdyIBaKuyvTbgcDs/SEzzPO
-	 T+uedY7hEFDrA==
-Date: Thu, 17 Dec 2026 08:30:02 -0600
-From: Rob Herring <robh@kernel.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
- audio clock controllers
-Message-ID: <20261217143002.GA4152499-robh@kernel.org>
-References: <20261217-topic-sm8650-el2-clks-v6-0-1007373cf031@linaro.org>
- <20261217-topic-sm8650-el2-clks-v6-1-1007373cf031@linaro.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A69E606A329;
+	Thu, 17 Dec 2026 14:30:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3A701F00936;
+	Thu, 17 Dec 2026 14:30:00 +0000 (UTC)
+From: Clark Williams <williams@redhat.com>
+Subject: [ANNOUNCE] 6.1.195-rt75
+Date: Thu, 17 Dec 2026 14:28:54 -0000
+Message-ID: <179751773432.1695808.10413630794302169999@demetrius>
+To: LKML <linux-kernel@vger.kernel.org>,linux-rt-users <linux-rt-users@vger.kernel.org>,Steven Rostedt <rostedt@goodmis.org>,Thomas Gleixner <tglx@linutronix.de>,Carsten Emde <C.Emde@osadl.org>,John Kacur <jkacur@redhat.com>,Sebastian Andrzej Siewior <bigeasy@linutronix.de>,Daniel Wagner <daniel.wagner@suse.com>,Tom Zanussi <tom.zanussi@linux.intel.com>,Clark Williams <williams@redhat.com>,Pavel Machek <pavel@denx.de>,Joseph Salisbury <joseph.salisbury@oracle.com>,Luis Claudio R. Goncalves <lgoncalv@redhat.com>,Stable RT List <stable-rt@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,214 +38,26 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-topic-sm8650-el2-clks-v6-1-1007373cf031@linaro.org>
 
-On Thu, Dec 17, 2026 at 11:02:36AM +0100, Neil Armstrong wrote:
-> The SM8650 LPASS HM, core, audio and AON clock controllers need to be
-> described to drive audio from Linux without the ADSP firmware.
-> 
-> Document these clock controllers and add their clock & power domain ids.
-> 
-> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-> ---
->  .../bindings/clock/qcom,sm8650-lpasscorecc.yaml    | 174 +++++++++++++++++++++
->  .../dt-bindings/clock/qcom,lpassaudiocc-sm8650.h   |  47 ++++++
->  .../dt-bindings/clock/qcom,lpasscorecc-sm8650.h    |  30 ++++
->  3 files changed, 251 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml
-> new file mode 100644
-> index 000000000000..deb51ba4c7e8
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml
-> @@ -0,0 +1,174 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/qcom,sm8650-lpasscorecc.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm LPASS Core & Audio Clock Controllers on SM8650
-> +
-> +maintainers:
-> +  - Neil Armstrong <neil.armstrong@linaro.org>
-> +
-> +description: |
-> +  Qualcomm LPASS HM, core, audio and AON clock controllers provide the clocks
-> +  and power domains of the Low Power Audio SubSystem (LPASS) on SM8650, used
-> +  when LPASS is driven by Linux instead of the ADSP firmware.
-> +
-> +  See also:
-> +    include/dt-bindings/clock/qcom,lpasscorecc-sm8650.h
-> +    include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - qcom,sm8650-lpassaoncc
-> +      - qcom,sm8650-lpassaudiocc
-> +      - qcom,sm8650-lpasscorecc
-> +      - qcom,sm8650-lpasshm
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    minItems: 1
-> +    maxItems: 3
-> +
-> +  clock-names:
-> +    minItems: 1
-> +    items:
-> +      - const: bi_tcxo
-> +      - const: iface
-> +      - const: tx_mclk
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +  required-opps:
-> +    maxItems: 1
-> +
-> +  '#clock-cells':
-> +    const: 1
-> +
-> +  '#power-domain-cells':
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - power-domains
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,sm8650-lpasshm
-> +    then:
-> +      properties:
-> +        clocks:
-> +          maxItems: 1
-> +        clock-names:
-> +          maxItems: 1
-> +        '#clock-cells': false
-> +      required:
-> +        - '#power-domain-cells'
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,sm8650-lpasscorecc
-> +    then:
-> +      properties:
-> +        clocks:
-> +          maxItems: 1
-> +        clock-names:
-> +          maxItems: 1
-> +        required-opps: false
-> +        '#power-domain-cells': false
-> +      required:
-> +        - '#clock-cells'
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,sm8650-lpassaoncc
-> +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 2
-> +          maxItems: 2
-> +        clock-names:
-> +          minItems: 2
-> +          maxItems: 2
-> +        required-opps: false
-> +      required:
-> +        - '#clock-cells'
-> +        - '#power-domain-cells'
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,sm8650-lpassaudiocc
-> +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 3
-> +        clock-names:
-> +          minItems: 3
-> +        required-opps: false
-> +        '#power-domain-cells': false
-> +      required:
-> +        - '#clock-cells'
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/qcom,lpassaudiocc-sm8650.h>
-> +    #include <dt-bindings/clock/qcom,lpasscorecc-sm8650.h>
-> +    #include <dt-bindings/power/qcom,rpmhpd.h>
-> +
-> +    clock-controller@6bc0000 {
-> +        compatible = "qcom,sm8650-lpassaudiocc";
-> +        reg = <0x06bc0000 0x38000>;
-> +        clocks = <&bi_tcxo_div2>, <&lpass_aon LPASS_AON_CC_MAIN_RCG_CLK_SRC>,
-> +                 <&lpass_aon LPASS_AON_CC_CDIV_TX_MCLK_DIV_CLK_SRC>;
-> +        clock-names = "bi_tcxo", "iface", "tx_mclk";
-> +        power-domains = <&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
-> +        #clock-cells = <1>;
-> +    };
-> +
-> +    lpass_aon: clock-controller@6e00000 {
-> +        compatible = "qcom,sm8650-lpassaoncc";
-> +        reg = <0x06e00000 0x30000>;
-> +        clocks = <&bi_tcxo_div2>, <&lpass_core LPASS_CORE_CC_CORE_CLK>;
-> +        clock-names = "bi_tcxo", "iface";
-> +        power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>;
-> +        #clock-cells = <1>;
-> +        #power-domain-cells = <1>;
-> +    };
-> +
-> +    lpass_core: clock-controller@7b00000 {
-> +        compatible = "qcom,sm8650-lpasscorecc";
-> +        reg = <0x07b00000 0x58000>;
-> +        clocks = <&bi_tcxo_div2>;
-> +        clock-names = "bi_tcxo";
-> +        power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>;
-> +        #clock-cells = <1>;
-> +    };
-> +
-> +    lpass_hm: clock-controller@7e00000 {
-> +        compatible = "qcom,sm8650-lpasshm";
-> +        reg = <0x07e00000 0xc000>;
-> +        clocks = <&bi_tcxo_div2>;
-> +        clock-names = "bi_tcxo";
-> +        power-domains = <&rpmhpd RPMHPD_LCX>;
-> +        required-opps = <&rpmhpd_opp_nom>;
-> +        #power-domain-cells = <1>;
-> +    };
-> +...
-> diff --git a/include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h b/include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
-> new file mode 100644
-> index 000000000000..1e37ea2cbef9
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
-> @@ -0,0 +1,47 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-> +/*
-> + * Copyright (c) 2021, The Linux Foundation. All rights reserved.
+Hello RT-list!
 
-Is that correct? This chip existed in 2021?
+I'm pleased to announce the 6.1.195-rt75 stable release.
 
-Rob
+You can get this release via the git tree at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable-rt.git
+
+  branch: v6.1-rt
+  Head SHA1: 9f07befcdf6d6541221e32270c0c8a8a7d72207f
+
+Or to build 6.1.195-rt75 directly, the following patches should be applied:
+
+  https://www.kernel.org/pub/linux/kernel/v6.x/linux-6.1.tar.xz
+
+  https://www.kernel.org/pub/linux/kernel/v6.x/patch-6.1.195.xz
+
+  https://www.kernel.org/pub/linux/kernel/projects/rt/6.1/patch-6.1.195-rt75.patch.xz
+
+
+Enjoy!
+Clark
