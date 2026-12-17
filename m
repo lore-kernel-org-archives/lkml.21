@@ -1,102 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797487108;
-	b=Wc1NE+wf+LHsmRB1ORTHwpt6oCYVCR3AZttH+GWmpsCTIDu/qaESW+O6J+u1ZOAPy1ph
-	 W8b6qQh7vhppY43M1MmEtv+x8BYpuYV+Sj4fCTynthsl7Z/iUDlx2JAD3+/KE5yYO8U9U
-	 yv04au9hoNT2A1zkJBg76yTtV/mb5hUGTmHz1Llik8VMcO2+d4hkTqmP3dKMEm5NyQRo3
-	 +YO8iH5WE0V8XnRX/17NKfIfsEbzwZxlpcfJYzc+Bb50sINiGlcDfKB9ZxTgcGAuUqSMq
-	 WW98NMZQ5uim6QHNSZ46Wyr5CzSVHu8TzXnaLb1bS6tie7FsPxq0PlLRW8tdwbmgiQA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487108;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797487123;
+	b=1cAfZ4vC+q+bFlq3D88QtsLF4N5WtPgOaIdjjSl9qXcey+hRCNQ09G7c2asGvZe1BmAT
+	 LeQFWH2GJpJqOBNwRcyIed/ACK5Fp5uvHIjSJaIgrDQoBJJmpZdxsY8HdltBTvKev2QZa
+	 j2aLFtm7e2kkfmUuLzxPRC0Sasn5KgPAzvsillE0W40CKCkfwgcHHbeHgTPxSGIHr2Z0V
+	 lRbwBNBA3ptZb8IV04Mfiqe3xXhvAo9M8osIqTcA/Z6UQmivfWaX6J9CDvtw0KQrYGYmL
+	 aGWFuPqERBQ4825Vaw7tVflxiGQsrsIjPuAQ9cEoxYUoc7cUgANLwKE7DXu/mGxahmQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487123;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=R1O+xIN+ySmt3qzuEGSb0DZueLTKdUe7PX1rBAhr1ww=;
-	b=FrHtFdmrJr+1B0kS31HpCao0fvt4PO5ItQG7G958lh+Ciitip5tSfrRRleLLm342RkOH
-	 KThq03SFGBuLw9yF/SQkZZnTKy2ifqFgEUSkXf93R3MCC1bW62eIwTClG8uWjdXNrrDk1
-	 vp2OcUgUc3m2sBZ/DwkiyealqR7BRxBqGz6foTJjrLp2rhXecHYlDVJPL95+GNbkpXzuh
-	 apO9OGigOKboUMrAmF5j0bP/434CQ9X3DIdXS5KHTVXdyi030u4gEmKqFBJkskOcwI6x5
-	 e7LZ8Bdd1KiEfCz+s/emy+8cozqM5rklb2irOuL71GRZGKSUPWFAV4Y3Ikd/O+QxJ7w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=jMThfJXg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eTVOOZ1jda8DyqeDw1MO4+JonnqMDs6apN93XejM62A=;
+	b=x9r4XOtR65Cb7nAw6nlYyXGQ1HFJMV5IpcF6QzwPuIAcEqLCW+Plyh2AX6neqYZUyNY8
+	 YApGvj9RCqzY1+cYgWNB+rtPuuGEu8bUml8CBGJlyYUUTYnJGneGvazYyBxcr13QKOf7G
+	 Ok6wPztiIoaZs1bY7VO1VD5iO7TNkQJtJm2YzHDCW0zgJcoQxYTN9rIC7mlFzA9klzxE5
+	 9iHTyxo4YCNamif9jow7KoFu5FUrMI2DQ9NKkjdVnSK4SQ2IZ8aplEBbyGKd34D4wvK5e
+	 /ibl2LSrr6rYyZeMOXHkFBjcxN6IlmjIniG6OW+ZOOdsf3uqzM/2yvOnPU0Cy/7KyHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ASsoo0Sy;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68BA606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:58:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D68BA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9010D606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:58:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9010D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=jMThfJXg
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-680956596cbso319300d50.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:58:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797487107; cv=none;
-        d=google.com; s=arc-20260327;
-        b=C8P/rUIoNFRra81YAl87l9Wx+TRReZx6cC7nrXulEe3BlXa8OJtp0Fb3gXqvhcvpzE
-         V9XxSiRte9YQN9IJUmWrIQoiLDjyg50AAnYD5N9hAh5Cmq6BYf7xSIeDQTG+hrjeMc9u
-         nvtHSEWO2Hg+9C2swdl0fWEqkKKYQturHF2ZwYYAsa3/C3b5jfyhMY88uTdHiAzU/lSm
-         VBNZXxqO89/A+lQqb+8JKfJ2Oiv8VUg2fR62F+MXYVsBoVLrqMHR9Eq9crJpIUSSYLw5
-         VF/lKcWg8rLva1YdV/ToFJeH93HtjOpDj4RsVf6BV7iuwpW6nMYhy53MnwMNaQtkTGKJ
-         lGJQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=R1O+xIN+ySmt3qzuEGSb0DZueLTKdUe7PX1rBAhr1ww=;
-        fh=LtHuiYDKvcvCvbWiLi/9HermsSrAVNu/QTXDrcJQ//I=;
-        b=Fz9W2BVzVxXg5eKVSk3/Q7ZT+YXVMvcYIFZZqwsOjyjP0tJ3icSxJxXN8Yzt9bDHLN
-         WDzqDpXfNK4Dj+O4TxBjLjY2xuVWaSojYI16wvf1E9OTHHvSe+n/ivoZqTS0iUFga2j8
-         kbcWJ3BrLR/lFV3kYrZVzL9nFU8a3To6Zqo9KQq9pj3xLWjg9H1BRQ8m3O6rwGyG3ysk
-         wmPy1Xf879HTxoaAxcQm/JQmr0Z4+pB02MdzgrhoEvuu97VfqMF6hLEiTiXl/AqEg30L
-         uU+yQB+L79Wr81q6ezVXsJDrJWclQFgadfoUGvpmTNVvaBKaGCK2wuMoCk7/JXRVsPM9
-         MG8Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ASsoo0Sy
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a68f888a41so382875e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:58:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1797487107; x=1798091907; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=R1O+xIN+ySmt3qzuEGSb0DZueLTKdUe7PX1rBAhr1ww=;
-        b=jMThfJXgIrPGDQEMO8pJ1a/1mwwYLKUbi0/iwCARpb4+nlIcgN9UzoXUMDXSyLh0sh
-         O/4VJEnKERtDD5MI2hMNzlEZxWlm4L5XFoYQogSBXG+i/krDV8+rfG3vtbF/0eLnGh5t
-         60AzF6G29PHMblEz2v8wgsCETKcMNyE6JlxT4=
+        d=gmail.com; s=20260707; t=1797487122; x=1798091922; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eTVOOZ1jda8DyqeDw1MO4+JonnqMDs6apN93XejM62A=;
+        b=ASsoo0SyaC7xPLa4W6LNNObMxid+C7dirM8KE+KqV57A8OCwIeBVbFjJTT5NDAxm4Y
+         Sr/+nfo9V5eebmiBHXwjI+IKaEwLmBubBVPE5yIR0OjbBVnGKyQhvobwIce9PGmfXRAC
+         XgIZ3fvvRwEIjFumxotjuqZWagkGvcHMs1tZcYZhD/XiQy+Cu/+e2P1IQNkKnSS0U9vN
+         ghSz4m4ET2UHV87OESLetujJFLpayxgKyVR9/1c5FJGKEe4o1c3OnEG4c3crUQY0BMhg
+         /E8tclTf0X7xrTjwtgzzQt1Jt1tRsBSOXeIjSZ22670fHMDmCx78g5VF2QdRbI0K+7Qm
+         Teug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797487107; x=1798091907;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=R1O+xIN+ySmt3qzuEGSb0DZueLTKdUe7PX1rBAhr1ww=;
-        b=0Tt0X34X+V8kwTBtDWSYFtw3wuElX9Do46r4hb8x2bv/1L55PpZG5l1R+6ek3TDG/t
-         29cywqJ6uoI45apCJSP3TU6+tbFOl+qIf1Xz5kOLweuZ2fMBZ3cWpH+rVl9PzgiIMYR1
-         75nxFUwl7IZGyvsNkfS/Sq+uu4BNo9DIHmux1gGZZpnspbCumUzSrAAXWqOGWLy7ZNjo
-         39lsSdgEwpIm2BxNtshaIACjsf5cZRY5+52ZJmtis4ojVHawc9Y3hMhE62XE3Av7EnVL
-         R5EjmHmvcEjmSWxL16lvC3mfNNlScPlTsc8t7DoL1lUo/s5kfliUZV7zWqWlXtniBG/4
-         BmhA==
-X-Forwarded-Encrypted: i=1; AL+hErE7Onv7q1r8QEf3dCUPUZyWUNmwug6No6/MtiwOzYqXnVLNlFmJXkWcpIIn/nUnxve08Fa7n4s7N9NxYlk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXrqktjqcr+r+aRTOF34itbNgkG2dsnbR1mT5Sh98B3OxVVIMa
-	s8piedzOt6v1J14z7d88zBk/mJt/ERCJix25C3FsnCaGOo59Zb89jo9nbV2WgNtBtl2HhE+Rlxz
-	QeLgSI4PMPpVnDcFbvfkSD+jSlu12nUeoYC2vNbql8A==
-X-Gm-Gg: AZFdTZeOLzpIpayaHlSB/CMFKxMrxYc6BgAUkf3y+5X1eqMO+7sFRMLkUiDqDueB7mt
-	stKur7FI5tt4KqhUUFrvSH1XicHhRAKipG8v51fu6aogOcxvTOVH7KH2hS1k2j0L3uNjYFVhRNZ
-	apfDxvuOf48+pY6LbkMNcAHZAQVxxjGE03u2rQm7XanaTteL4ftN06NeKV/BdLa28UMrrMErmXo
-	JdqW5YEIhS6Is3rxgoseEZppFz49ki37BDJ8Vg7V+NLwCALCUxuZBjCsMt7f1GhCmDeYf/8LQVo
-	a58Cyb+orQxurZbA4z3coL9nq2I7tR1miLDs2vsxsjYvWiWjhnSjjxoiUgs1KlcVg/9g0C9ILgn
-	lOz3v8WPoF5ZbTEOoYXFia+RsCjFdioyfBJ4v4cRH/j+O3f3OvRdsOVhGYi2dc5ddpcl+XXwczC
-	QftmFJHQDlzzVSIS5KkZaiq+ol6B0amLrxH57RRc6GOE3oOpvpHnsd+Bp6245wCkpWT0IbSMWNj
-	AJszsZu6XXU7/34JFahjGVO0JzWcKrmoZGRgLdaJ3rFTdc6xe8U0k8mkg==
-X-Received: by 2002:a05:690e:1248:b0:67d:e4c3:d850 with SMTP id
- 956f58d0204a3-680bd5b6bb2mr307243d50.80.1797487106788; Wed, 16 Dec 2026
- 21:58:26 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Thu, 17 Dec 2026 00:58:26 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Thu, 17 Dec 2026 00:58:16 -0500
+        d=1e100.net; s=20260707; t=1797487122; x=1798091922;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eTVOOZ1jda8DyqeDw1MO4+JonnqMDs6apN93XejM62A=;
+        b=sTeQ1b6pvzOfGL5X8RXP1oZhpPExl9XzHlX602YkuCeIZRa/byZ5Jd9q9X4peXc5vs
+         ULCKoLUczi1G6m/90Ni+JqgBzq9KOTHAqB3W4DIoP4kg+JLqVx8wklEaJCHuz2TxJ8Qt
+         aTPKmMaHWvwqsRtPCH5vBrRVQypaRbY91GcF7ZFBDo0/V6p1fz4nrtda2RSQ6eYDot/V
+         A/X8XZwBzK2liPmhgyXCVaYMjelAjbRdWdJDFT0N0qx1cdWJCQWRxCH1HC/JhHmdiwCz
+         4Q+T/SSDVSJhgsmXNbgRclVNXDXCifdoWNfwOWswPEmzYUpLK9cQ+moQL9SDkLNnboBh
+         61vg==
+X-Forwarded-Encrypted: i=1; AL+hErH7BVjNjyzUHtIG+EcTAfC1c6GIsT8trdHL406Ts5utfU2uli9hAgH3EYrHuOTTeCnZqanI66YnBLRC670=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBs8egaZuK0Smlk8Q+sF12eRU4dpNxIh1+qtskNOrrmO3qm7s4
+	gYCCpLca4yO+ETRzTchnsYk5pUGvcchcZ/t0XAmRQJhflpCP5Lc9TQ7z
+X-Gm-Gg: AZFdTZemRbaB7F/XLqkbf7UCEQPVg6r3sBoVdwZOQyeS9X6CNwd8pcHt9VgWEx7oTqX
+	7ME3/q0f2jYpvf08W+NF83LKu7IB9CgTacwFeaUSlY7Ywmv3Nm317GuT14reRvKo0aNcIFbV6cH
+	npCQ/BqBGrlGlNqSGnMVz36Bwz8XDYueN5DdxLbqmGn/+YIKLz3aV0crglXZmsOnEpbSgqAGrJs
+	QNKcjaTDGliPr0Ne2Yai1Gy19WrhekyMfrSojRTHL1+7jD1QERrZTuw6YwN5lbVxY7tjL5OcnbX
+	v5JEl4L08huOLRgY74bxxlwZby/4oQD3dps14BpXBk/Up3HlkLifJRujjQk5e9LPWo1S9+BYm3K
+	QMwCkmWnjH+8JPiYw182m/GdxWAk8Tm3kA/QHJ1LtC0mHVS0xWdYNwH2EPk7ddcwsqga2A5LoEF
+	9hTRexFp24V6aaauxid9oSMIkPtyzoitc4otlXhuJNplNfcbtAj0vPqCSjUOAjOkiqk7IOPOnp2
+	Z6GzM+RgDaAQrn9DJ0Z8PDYXPHTSODU7HUHIJacpEa1JkjlnuMTU9S3rXlKzPmJKYekrk6Pf6uu
+	7r7I9DguZLPsY8KNdb+H6LzKpEl2gNpjOv5sq0flgXPFu94UtJiNJtZmV5wlW5gf4ZaAuSqfX6R
+	kqiUxxunf+oUmaIulBpxmD2MzypSDc3A3Yw==
+X-Received: by 2002:a05:600c:a309:b0:4bd:8f6a:97ed with SMTP id 5b1f17b1804b1-4bd9dee8f85mr8969855e9.0.1797487121712;
+        Wed, 16 Dec 2026 21:58:41 -0800 (PST)
+Received: from localhost.localdomain ([193.255.169.14])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93499b26sm42811725e9.4.2026.12.16.21.58.40
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 21:58:41 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Antti Palosaari <crope@iki.fi>,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+Subject: [PATCH] media: rtl2832_sdr: fix buffer validation in queue_setup
+Date: Thu, 17 Dec 2026 08:58:35 +0300
+Message-ID: <20261217055835.91945-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,40 +99,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Wed, 16 Dec 2026 21:57:58 -0800
-In-Reply-To: <sashiko-outbox-273933@kernel.org>
-References: <20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com> <sashiko-outbox-273933@kernel.org>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Thu, 17 Dec 2026 00:58:26 -0500
-X-Gm-Features: Aa3M54q-iK36hRBmuoWER5Ip26uefIXEGr6HQGXRWEdQ7eVeUsnEbt-f_zTBuUE
-Message-ID: <CAFaZ9erEfgrxnxK-wzUPvP8at25uJKg_jgoR-oPkPEaWExL3EQ@mail.gmail.com>
-Subject: Re: [PATCH net v5] ipv6: bound routing header recursion
-To: sashiko-bot@kernel.org
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 21:21:44 +0000, Sashiko wrote:
-> - [High] ipv6: egress recursion checks ignore ipv6_rthdr_recursion depth
-> - [Medium] net: task_struct lookup in lwtunnel_input() hurts cache
->   locality
+rtl2832_sdr_queue_setup() overwrites sizes[0] without checking the
+requested size when called for VIDIOC_CREATE_BUFS. This accepts too
+small size requests instead of rejecting them. It also increases the
+requested buffer count to ensure at least eight buffers, although
+CREATE_BUFS should preserve the requested count.
 
-Thanks, both were right.
+Validate the supplied plane size and return -EINVAL if it is too small.
+Otherwise, leave the supplied values unchanged. Move the eight-buffer
+minimum to min_reqbufs_allocation so that it applies to VIDIOC_REQBUFS
+and read() I/O, but not to VIDIOC_CREATE_BUFS.
 
-v6 keeps the routing-header depth in struct netdev_xmit next to the
-transmit depth, and dev_xmit_recursion() checks their sum, so the
-lwtunnel, BPF and noqueue device guards see both. The IPv4 and IPv6
-tunnel transmit guards also check the sum while a routing-header
-handoff is active, and keep their transmit-only limit otherwise.
-Routing-header receive still leaves the transmit counter alone, so
-dev_recursion_level() keeps its meaning for socket output.
+v4l2-compliance -s on an RTL2832U stick:
+  Before: 59 tests, 55 succeeded, 4 failed (CREATE_BUFS)
+  After:  59 tests, 59 succeeded
 
-In a guest, a routing-header chain forwarded into nested IPv6 tunnels
-delivered on base and v5, and v6 dropped it at the combined limit.
+Tested on an RTL2832U stick: v4l2-compliance, MMAP streaming and read()
+I/O, with KASAN enabled. Claude Code helped with scripting the tests.
 
-v6: https://lore.kernel.org/r/20261217-ipv6-rthdr-bound-v6-1-e5e891496975@certik.com
+Fixes: 771138920eaf ("[media] rtl2832_sdr: Realtek RTL2832 SDR driver module")
+Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+---
+ drivers/media/dvb-frontends/rtl2832_sdr.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-pw-bot: cr
+diff --git a/drivers/media/dvb-frontends/rtl2832_sdr.c b/drivers/media/dvb-frontends/rtl2832_sdr.c
+index 0330e7f0881a..1e46d658ea8e 100644
+--- a/drivers/media/dvb-frontends/rtl2832_sdr.c
++++ b/drivers/media/dvb-frontends/rtl2832_sdr.c
+@@ -440,13 +440,12 @@ static int rtl2832_sdr_queue_setup(struct vb2_queue *vq,
+ {
+ 	struct rtl2832_sdr_dev *dev = vb2_get_drv_priv(vq);
+ 	struct platform_device *pdev = dev->pdev;
+-	unsigned int q_num_bufs = vb2_get_num_buffers(vq);
++
++	if (*nplanes)
++		return sizes[0] < PAGE_ALIGN(dev->buffersize) ? -EINVAL : 0;
+ 
+ 	dev_dbg(&pdev->dev, "nbuffers=%d\n", *nbuffers);
+ 
+-	/* Need at least 8 buffers */
+-	if (q_num_bufs + *nbuffers < 8)
+-		*nbuffers = 8 - q_num_bufs;
+ 	*nplanes = 1;
+ 	sizes[0] = PAGE_ALIGN(dev->buffersize);
+ 	dev_dbg(&pdev->dev, "nbuffers=%d sizes[0]=%d\n", *nbuffers, sizes[0]);
+@@ -1376,6 +1375,7 @@ static int rtl2832_sdr_probe(struct platform_device *pdev)
+ 	dev->vb_queue.mem_ops = &vb2_vmalloc_memops;
+ 	dev->vb_queue.timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
+ 	dev->vb_queue.lock = &dev->vb_queue_lock;
++	dev->vb_queue.min_reqbufs_allocation = 8;
+ 	ret = vb2_queue_init(&dev->vb_queue);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Could not initialize vb2 queue\n");
+-- 
+2.56.0
 
-Best,
-Dickson
