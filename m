@@ -1,49 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518094;
-	b=fbrLEWyr2lG7TX9C68AYHVcp2SjY3ONh4RGQk8JqWWsNoY+QjNuYz0ZUrUDb2OnzslrB
-	 j5urEaPexy4XjeJCOcwEH3ioqmyWYuJW1kXBzd4nnytdki2pExGDAQFzBS+vY2pFuO/in
-	 sghZGDpJdZJmo2j808O4mk6ZV+mk4SagpipAuhXJEbRoAYClYGKDo6CcC+5JkgTR2XPeZ
-	 Wv6MxOzHLZWXEEHNX6JDYCrmgJ7rRhsDcbCXBxbGjA/9ItvYrHIfMbB2GLWUT8BVMYhVZ
-	 fYIfpi6FGkER5zSXkXpjDvPEZUbD9PkNYJBnQQGmvWNcr/gfGuS5p7nSRgtwThON0Tg==
+	t=1797518133;
+	b=rxvMG7H6V2M+AJJjAklNmZVLO2TanlkJ3hVvuzbAZPFj3clLLxJAUJwIozNfgnyuPstg
+	 fluOH/pD5684PK6d0iT+pqGZbL8A9UhfQOLMDBp2PBYBX2wDOHUNExXLCZD274qt8UeJG
+	 rWRyoJowyjVCoT6cURkFKyMdvzu+kiOoW3BHWG6Z9eyNBSGB5Emr8tqdAAllU4b9SUjCu
+	 dTASDAlaQnCzD84mP7Ags40ksk1N9hLJRDjm8q7YkGQ0AuHYVac9Dft2WJCpoJnDfy9sb
+	 B3RTcL3rVfDSfrKAmu7HwQnsbFnFHMVEbuiqhytv8XQQ0YWHDrZENbLSgwpXYRE11kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518094;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LJ4vgafYWtrpk3Qm79njoL8287RbVUKDwIQIVgpOVmw=;
-	b=ZxCwkLEP3GSCpw1nYNWOy1/aD8YBn7K+JmeIe92WYEhcT4Gb8ZCIfV4tDxrmWH7Ltfks
-	 BqnrQ5vZPcYUfTEyUdP5BNgVfOVNmVygQIWuN0haq637ELjjNhyQoTtSJpLjOdttf6rlb
-	 JxQzruuIn3CydsMt4PLebX7lMT/o8XWM/cnuSxN6RsvlKo6+wTacitIp1k7nEip0lmGtk
-	 5ryfcNFtMV0NfxOdB4k0nLjQGc2Eo4pB3rHGmxO3ijT6Ll6fczsIXbOaEhe67qZwgu0at
-	 zCL7HsXWNLKP1ow+XsCQTMOuNJg8Q7hVamz/kswupAhXvewvz8jZpsK6TR7ECueqA1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518133;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
+	b=yyMCA7t+UIv0OFGg/Uyqs5nahYuOTecWR8XS/BZ1r1VsmywYXWdpl8ZaOnbTk0UfHKz0
+	 OGPwOh1c06f0AP7nqlKgPR6uQK+8/s0a5TDZhHPpEWn0f10I2lTYj8dQ5mmdcwIBJrVsH
+	 YP+F5aQgvUvyslCGaAivf3mXXaePefVQXJ5lJBHPtfiH3c89/rAXIa42nDi4EiAQ69wXR
+	 Oo2bDekyNVXBWEvpmrd1I9EYwueQ7gerLJaMNVB8GlKT+ruvKhwByY0S9ru/BSiKlwD/e
+	 sPSK+NJ71bgoVCiqPVjVgNiR/j3atSPikfbjrRmNKOCDUS/J7ge90c8t1RM/a+uFjZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SIz9fFML;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fkJ1aYnD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f0rW7Lmm;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC36606A31D;
-	Thu, 17 Dec 2026 14:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED0F606A32C;
+	Thu, 17 Dec 2026 14:35:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED0F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SIz9fFML
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABE881F00936;
-	Thu, 17 Dec 2026 14:34:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797518094;
-	bh=LJ4vgafYWtrpk3Qm79njoL8287RbVUKDwIQIVgpOVmw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SIz9fFMLjdodYascUfaqjcEow4GvchTRzM59Wsmb4PbH/VV1u9Ytw/1/TF60g/xh1
-	 nojhywKkvx+E103ymYs+rlhSdNUsoqOA0Q2TkXczbONjNIzvMrcfAGce/roSGU67OG
-	 objiUqkIMbmJpmu6G/NqRlgiIuvh1NLQunCU+evs=
-Date: Thu, 17 Dec 2026 15:26:14 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Abdifatah Suruur <suruurism@gmail.com>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] char: uv_mmtimer: prevent read-only mmtimer mapping from
- becoming writable
-Message-ID: <2026121704-atop-climate-ce8a@gregkh>
-References: <6b23c79b.a80d427c.33aff9.0125@mx.google.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fkJ1aYnD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f0rW7Lmm
+Date: Thu, 17 Dec 2026 15:35:28 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797518131;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
+	b=fkJ1aYnDVW2p+8KSNU6lcFrsJTWyYHZ5ayGF1MGUF8qmrmU/jIsHvMysGLjdsjoRQ5Mxh1
+	QNbf/Zv/HsI07Hs8fbFW1fTY+FjNTbU3mXkCeOqp+ckkNpT96HQ30L2H6DbfOeRgTeoqTW
+	ZvVpX/WRIeph6nYo5sknSjj+wjnAl0fAC2zefX7JQVBCkjpkPyZfHrwIhxlFIZJ9huZR3O
+	UA1anUgYmQSR20wPvSVPdW8Gdrk7siAHlJKwf5vkzHDcgVgzhwwnHYLL45pBD5bbijEsZa
+	/UlmzST6skZjOql0E790ZX8MUMEZqvK7uzXS01I2eECT8JFkCFb605iWLKCi8Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797518131;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
+	b=f0rW7LmmEeSKZDrZRQpyDjqwExw5ndzF4PBDOCn6TXXT6oxFOjnUp1pZYwAHbA8TvQ9pmW
+	pVbC9pHdnZa+nkAQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Matteo Martelli <matteo.martelli@codethink.co.uk>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v7 1/7] sched: Mark RT_GROUP_SCHED broken
+Message-ID: <20261217143528.HDn3Jpgr@linutronix.de>
+References: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
+ <20261214-sched_dl-v7-1-7f8335bb9521@linutronix.de>
+ <d6b810bf1d16aef0600a5ea27180cfc8@codethink.co.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,42 +101,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <6b23c79b.a80d427c.33aff9.0125@mx.google.com>
+In-Reply-To: <d6b810bf1d16aef0600a5ea27180cfc8@codethink.co.uk>
 
-On Thu, Dec 17, 2026 at 03:29:31AM -0800, Abdifatah Suruur wrote:
-> uv_mmtimer_mmap() rejects writable mappings of the system-wide mmtimer
-> register page, but leaves VM_MAYWRITE set.  Userspace can map the page
-> read-only and then upgrade the mapping to writable with mprotect(),
-> after which it can write to the shared RTC registers.
+On 2026-12-17 10:33:45 [+0100], Matteo Martelli wrote:
 > 
-> Clear VM_MAYWRITE on the read-only path, as i915 does for its read-only
-> objects and as fixed in drm/vc4 (CVE-2026-68445) and drm/panthor
-> (CVE-2024-53071) and ptp: vmclock (commit
-> a5edadbae57e2298a56cf7a4e774a027905a331f).
-> 
-> Fixes: fbd8ae106850b ("char: add SGI UV mmtimer driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
-> 
-> ---
-> --- a/drivers/char/uv_mmtimer.c b/drivers/char/uv_mmtimer.c
-> --- a/drivers/char/uv_mmtimer.c
-> +++ b/drivers/char/uv_mmtimer.c
-> @@ -154,6 +154,13 @@ static int uv_mmtimer_mmap(struct file *file, struct vm_area_struct *vma)
->  	if (vma->vm_flags & VM_WRITE)
->   		return -EPERM;
->   
-> 	/*
-> 	 * The mmtimer page is a system-wide read-only register page.
-> 	 * Prevent the mapping from being upgraded to writable with
-> 	 * mprotect().
-> 	 */
-> 	vm_flags_clear(vma, VM_MAYWRITE);
-> 
-> 	if (PAGE_SIZE > (1 << 16))
-> 		return -ENOSYS;
-> 
+> Hi Sebastian,
+Hi Matteo,
 
-You patch does not do anything :(
+> On Mon, 14 Dec 2026 17:29:15 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
+> > [...]
+> >  ---------------------
+> >  
+> >  The default values for sched_rt_period_us (1000000 or 1s) and
+> > -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
+> > +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
+> >  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
+> >  real-time tasks will not lock up the machine but leave a little time to recover
+> >  it.  By setting runtime to -1 you'd get the old behaviour back.
+> 
+> I think this text is very confusing now without mentioning fair servers here. So
+> perhaps something like the following might be more clear?
+> 
+> The default values for sched_rt_period_us (1000000 or 1s) and
+> sched_rt_runtime_us (1000000 or 1s). This means that SCHED_OTHER (non-RT tasks)
+> would never run (0% CPU time reservation) if the whole CPU bandwidth is taken by
+> real-time tasks. However, note that fair servers are enabled by default to
+> implement RT-throttling, and they reserve 5% of the CPU time for fair-class
+> tasks (TODO reference to Fair Server section in sched-deadline.rst). These
+> defaults were chosen so that a run-away real-time tasks will not lock up the
+> machine but leave a little time to recover it. [...]
+> 
+> And then add a reference to the fair server section in your later patch.
+
+That might mix up things. _THIS_ rt-throttling is only related to the
+group-RT scheduler. So if you never add tasks here then you will never
+experience it. Also the fair-server will not help here if your RT tasks
+run away.
+This is one of reasons why I want to nuke it away because it is
+confusing it its current form.
+
+> > [...]
+> 
+> Thanks,
+> Matteo Martelli
+
+Sebastian
