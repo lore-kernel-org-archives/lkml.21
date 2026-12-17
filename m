@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797475621;
-	b=w5vc2+9EWBzwcrTpjUxo2YSpwLNQNMmyCcIu4KYecyTZfhTwgz6xE7c571kB+Dw4Zjkm
-	 +y5XPC84H3mlwywKFoWPijmleJCLUhdLX82aowyaS3yvgwp9y9JWCSnXjh5l5jdhaoMle
-	 bj0IZWvwbdUJlKGBl0h0kk78uIJU6T4jbMPZhOsfclP9ARKKk9BXN5fnJHIG5I41+6gSM
-	 yi/srWxVkiO7GI3JgM7AcRglkpcaaCRWXZQzCW37TrYuQaI45W7iifBlwl1T3Mg71SDBA
-	 4fSu+2R0Inqv1opPDpADslAuqrN+fqFhDmo3GdSSvT18KEVeXKm7EmzE/3N5UUYRdow==
+	t=1797475636;
+	b=N1HnxerpgYjt1fV5V3+3fJnZkaiNrNYTCqkxJwcoEjMVMLIgK2dd70nOQtVXc8210iB5
+	 dr6DVAaLFMKnluFGlOislN7e46/ff6vjuUBTcRHcTEeS6Fuzns0seBB1zVl544SFcBti4
+	 l685JU+nm4aGid6DedvkyUBr8xADdueJLgWJmkHpTLNamkMHNIp+JbTZAOkV71xprT0hy
+	 K3rH7PPwr4NU0S8+0KY+xXH3udV9AOB78WqyjkPVsh743Y8Q6GcmVAN3aocagWfug3xPW
+	 hiQXY88x0Pe0zyJh+oZKTSyFZdnRL6QtPn92EDjGxzmZWAsfDbZEOXpM36vnpSiiIQA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797475621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797475636;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dfO+0nDvVEJsnN4Lrq17JAtUy2q5sOjH3YjkYyUH1sk=;
-	b=BNw9SOc82cwqW2OBpC9h9WLrodMKIsD4SqkHKFBt4ZPC4emzbVa3XKZukL+B7PENi1UU
-	 IuegpiyoPZ5paVcMvQoKPpWZGxEVu5Mk/4DGeY1pLHq00QCExoLV7wZNzVsVvKN3Ais4v
-	 9TQU4jBc5btRCZ5TFhbEiO17+dSkry8H4TJnSyWVanDhBEEh2/rgDT9GRZRNff0mIcYxP
-	 UDi+SYO9vVZG7XV2amO7r9AvLonEAyvuy7YCP9eE53iAWIRw6gRdyYKbWvPvzKj47JiVC
-	 M8Y/s6GXgJdDw4kG3xREpxFnvFvKssgGoq3Tl0RGitWNS7RU6lKxdFuafs0vVaPA0Ww==
+	bh=S8kox29mfpPy5g2J7dRQLeZPzKZeb2YKbB051GpuVtE=;
+	b=ng79cv2EsBfgs6y0b+lqbxddAlnrdK5se8ojiJtWD1656iUwObsYYdaSs+V+MVd8K+Y9
+	 T0BGAbJ+03Zj83llUzkFcASTHLX746w2baSRLhdRglpqoXhQaOU1RmJiyA5upCp2MeZEA
+	 KqlW6NymfV5CIgUOoP4NvNLEIWPOAL3bMUMgYLrTxIbsZaef4roRtMW1VCsCgrmHW7un7
+	 GeTA8nTNNS8WIsmrai6knL3c9Y4+7DwlveSop4PwQOHcEE7yBRSNw71RShHdgtJL4ty/R
+	 2B8jAkq05OUpYOQQbGEnozYi8KCjh0X1H5TS3tNmxkOS3J57lob5FVbUpl9bfIn8rMw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KUo8Xq28;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Agq8I8A/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A4D606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A4D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B188F606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B188F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KUo8Xq28
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a9be758734so101525f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:47:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797475619; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Agq8I8A/
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-560369c1dbbso144061cf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:47:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797475635; cv=none;
         d=google.com; s=arc-20260327;
-        b=Mf4vWlPzbTTpkvsJhgEYva9jntKJMNS54RkEP057rhktNuAZ5uQM6xX6eb7bBkJ+Ur
-         y6m2EmE+MPb99giZbcvot54FB7YvleKATrNpzBZ+wvVYxZooMEIfi+8EtBbV9cZCWkCD
-         A/oBH0mBaUAR0R5uSXRgl4MextH0ESWv4Vi6oQ4ZxSsF4JF/0O0gyuA+3fnnWzUQ7xDE
-         /TGVUqRd6ddZkH/RRv+Dp7UExivwXjl6ffrkIKIZpVRjtKWNTHc9MFdtBZ87JohbyYaO
-         mzTKoU0uTyxdho3ScNbK1aqlxsZiK7FP7Sr3dNqkpq5T6duII0VVuteBeSsSU86eiaXM
-         v3yg==
+        b=qBwjWAMpApGv02bfUMpKG/kEUW3u/gs/i+GhrSJt+7ZQXZAaSPPr9GHxM4smDU+0o6
+         aVodmg2ewhr8tiPcax+hdFibVhtVq0b+YZujjcDvoRcxqUl3uK8gHglo70/TJWdwyXed
+         sJv3nZequ77bNzSi/0YbHWXHThDb7bEBzfXSEZ+9CnP10bTi5ynK8BeyGrZuahO/Mwd0
+         a1sOarM0REeTvlsoXhZ+TCC9D6WQi01JiRgJAWtxhis55rEiuC2IS3OaQXWDQswt5G9K
+         UjVSKlYQDgYnS2VmACR8Hfgmunw3n0hJo//e6JtIHcml6OBr5yBQ7JQzd4xXELRwDaXI
+         xCOA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=dfO+0nDvVEJsnN4Lrq17JAtUy2q5sOjH3YjkYyUH1sk=;
-        fh=UuxdRs25dE/54F60v9jjbkfVKz843od/W+Hj8RPIyjs=;
-        b=Hzphl3Qdhn9iLKwe8LlZziwfmb6yKBn5IYeHfQPl+brV7iCyx2YSJtwM5bMtkB6kJq
-         sCTlVa/4Wbhznl9ayaksA0z5FQZrqqlmLJ+dq0qFlJp5Nziwp5ZWqxRmtdI7PSb7dWF0
-         GB5mjR5A1HCa6MIurpOp884rdZQaFOxINz9QLQGIEjolfJgvtWToMdS2q4aCsaGLlsWc
-         2U9m2+xysydIAj33Db7ZsYzc+wPHpuGRhuDqbEsCCyf0lnIdDxFnPrXHkLbdBuL8XXqP
-         0ivwAnUp6y8wYY2eRaEdbcXzSBWEXyzeutYoX/47WX4oN8oPIagUPedo2IKFiO+pqIgb
-         MdFQ==;
+        bh=S8kox29mfpPy5g2J7dRQLeZPzKZeb2YKbB051GpuVtE=;
+        fh=gFdr0ENO47YuG/uvh/29melYeYyIWsErMGgmw3r9exg=;
+        b=UJFMGYf5ND8Ati49wW4h4bcRemKlqsCxMmJfJI5pkiS1pTtjs63uJ6nCoQjgT7DlQT
+         mzWRCDP54i+vHzAaVNUwWkANHucF/lozLKx9VaplL1krv2kGl/Hx1W1QSScSg8CUAd+D
+         h8VkETbENIuXEavoPqbKvhDeuBSqiDjodFKODuxNVevLr929iLsp5KOjBPie2lT14b5H
+         59mN9XmWfKxBHt30ELIgPaCTE8ErQIxmnyPwNJ6pToQaf/maWgVMsh+drkBdM4SRIull
+         YM8m/s7zzMDW56qnvKmJFOOsReKsQEySobm3PafZFXGSquHy8lG66tjqB2iFmS7ms+H/
+         MnJQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797475619; x=1798080419; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797475635; x=1798080435; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=dfO+0nDvVEJsnN4Lrq17JAtUy2q5sOjH3YjkYyUH1sk=;
-        b=KUo8Xq28aD1Z+vLg8tV9IiesNuDI5wRfmKnJalClGcOqIJvMacJmsp6ANeGUvupm1N
-         pD5aXmgIpJXe1VyhfwRuy10DM7jjrA8XDzLPUqijgkdDAKgpdp202xgbzkx9TDf1ktvq
-         hQPUbelf4bY3x30cb4X7PUwnCpm5+V72b1594WnUBmLSylGpTinan6CZSTLpeWXjYls9
-         CNih+2e/bgu1kEmnoRXV1fSvpvFC9u9r9LoT1W/cTMSeS7n+8G3b3OCDrgXyeA8CCAsH
-         e8GuRXLE/NXySSB1PRYmo8jy2j/kcJoF+Bsq456T9gAsEju1UDXoHLH66JxUq63B1Btm
-         GSKw==
+        bh=S8kox29mfpPy5g2J7dRQLeZPzKZeb2YKbB051GpuVtE=;
+        b=Agq8I8A/5MW1Nz0Bu2O3Q5C8V2g3P4ugqrqt7B6ugazV1Nv391XtT0gZRn5Wpbu/HT
+         Emg7fDZ+x65jFdxrxEB6s+jUbtxdMZ02w3QcpWhrmVB7QohD5/40I645xZGIOargVru+
+         DuME6zRJbiWK1KDvPXAwWpEeiTWTgqD0UiSTRbo5ON681w7WK13595RJYdUI3teQSCCX
+         QmNnZ7mmqtDA4j5B1YDE87S/ueuVW83WFRAOaeDrTlgG9hGkPFnMsrFzGEqFCpaYOBIc
+         KctIHW2YQsqRwlqcUKa7BwA7ieNpSvqDczf91VToCbXMdzCf2JNoa1S4fkK7NKO6oxsZ
+         VIaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797475619; x=1798080419;
+        d=1e100.net; s=20260707; t=1797475635; x=1798080435;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dfO+0nDvVEJsnN4Lrq17JAtUy2q5sOjH3YjkYyUH1sk=;
-        b=ajtAIBSD52sH6UP+LdKKsCRbLYSgK783in9ls9JIJKXO1x7g27KapxBuqx46hQvmKc
-         iX6u867+Sb2k/+TL3CPTTOYrXqMx90kO5fOIOiJHR/vLbYaCsfrD/gLr6v055BnLcipT
-         9wNxVpP7aEkW3Goy/WpG6916GFwGovcpQAWUywf4RCA3lP2i/z15iXFVVIcuWNrzk9dc
-         XqMp/U+Zr6h5FpygstaNOtabCyMnuFUIWxr41DpbBSE7VlXbSVzTmwBrIzNkjgKedonh
-         bCYm/vumAeegoZqUB5boEOyXWpYns6WUyPSNq2Mxr0EngOBRFDYf4AbMwqyBcf0RWwXP
-         zahw==
-X-Forwarded-Encrypted: i=1; AL+hErG3pckeDA5QH0JMYQ9gV8K6hAthzxoNaNO3xFp146qplwOoG4iHYPHGYWnIKBAv0WKRswN6UAZfY0t/BKM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4nfUpYy7VrVQNaJ5Kr7uLZVWyRTDeog5ZRLUOMzlDmRGL6Mr+
-	z1tubmv7wXz7UWbYNRrItkNOzoLeszTP74i/j6qA4mHn65hSDip2+wiUtQZao9h9gVn9Hft9UIw
-	LxE9jUInmYRMrp62dI6zTrgiJmK/bPzo=
-X-Gm-Gg: AZFdTZes3Z9kf3qKhSWDKCATjYrwgY9pBUnPWTsbdmNZC8N/0YjRQfxaqaHEvkoMGQR
-	828lhXfU6XTUnzynsIAelYGoJa40n/CWwbqsaqvFY/HNEkSV5h/wu7LLLKnYzjWao8bKtiadPbp
-	IKK/4ukX/6fmjNBP8vrPxmWg1N/JMrsORp662uChqF4tttQ3Uyou6BTqKJvxIGI98SS9pq4Py+U
-	if258Kc8RomgTUkqLSCqUontEjC5eNoiOS/K5uEH6YYr0XMJF85Vr1EFe4xR+fGrPQmyQk1kxrx
-	Rw7C7pIoTCjrItYgph86rPGeXfQLc94SGC38DikoVWwGETA250vNzfXm7QY9pIK2rZg8pL1Ct0e
-	pXPH1GQ48boArP8e7yyj+STy6Pqws7R4NzBTLROuLW9RtpCcaJj9OLcOycU/ArQpVd4iUUTQgGa
-	rdBkMvf2MGNPDXhcWBN1Q1+aIva7ks+SmJSmZOgKgPpBWjr1pCIsjMdc2Z7QNa0BOUUWR3w1C8A
-	udU
-X-Received: by 2002:a05:6000:29cd:b0:4eb:b329:ea73 with SMTP id
- ffacd0b85a97d-4ec1d79d5fbmr495559f8f.19.1797475619046; Wed, 16 Dec 2026
- 18:46:59 -0800 (PST)
+        bh=S8kox29mfpPy5g2J7dRQLeZPzKZeb2YKbB051GpuVtE=;
+        b=Np1ewWydbibe7ah3hKHgIfBWW1aBBMLC9TrzmV/tyO8RT4+nS5RTCLtC77EryTwt7e
+         9ILNaxtwZqy6T2J/CAlyoPVcqFOmAK8bo36GN5iJkaqku+n+JWk875WOUS/4cRWBdOGZ
+         F+H6wo/xqjVkCZPaMgPi1KFGkjg+Wf6UkzEbdHpTYc5aVzgSBdz37ISJ4Ki+rXdILmbT
+         MiZJ4ZBk8mqRpQZSpm5xxsKRBX6KwDSTr5tT/Bo9mXVqqRBTrdk9ZmEaQdvjGgF8tHvU
+         Q+ylKt8AOG8Qdge4d6YKKjynh7bXPyyT9aSUUmFKlrRBKEh6jvchtm03lGIpYvmKpD/u
+         pQAQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKHJHiRLWZE8q3FEWOqFLYtYQa0QlJcKeQePH2mQvevX1FvyJDxPc+xwj9upIRmgDvWITFVFvdFaBm2sg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGU8VrohX0na9wb3PeV1BWJ1V++FT43LWMe18XwROIlNWkgdOGd
+	zmiQ3HrxiDxH63r599LqkJhH86ygS//P+7t13co+5Gs5UQCae3Iol2lAHt0pH3MA23QvGnLUJmO
+	OrkQQCJzI/poXFnvL0cnnw0G9xYGmvguchlS/FzDz
+X-Gm-Gg: AZFdTZe0EfkJFUySs97NfKQFlKaSxUdM839Ywfh724gF5DF71w3FAF4a3GJ1tsaKc8G
+	Rt1PnIVjVdLNnGuRmXRG7S3MHhKxsdU9XSr0+af06ajS2/67O1oVBnn1bbRsXUMqmbihKCgMQ6F
+	oE7sAm7iR8X7X/z05RRyjf9+Xdi5/OR4QdWz7sj82wCdIcwF58yTtHySBLjuKCGM+1KhxnivPOa
+	PANNYDKfmBqh6wEwpaSJf0XttWNMFXp7+Mt+EdI6njHno06yS+ziX527B/eTnSwnRyhGTthATC+
+	rzezalvkTV8P6cB1z1uiqevdoer/g3aPgvM0Jg3x59P9qZ94rWG5bZHAI6scojg7hEE5xO/irVc
+	Iu5PjOAbu5K7AHBMF+7/4gS09w0Yg5pvz09ouReiAtQxS6gArd/WmDpOsMA==
+X-Received: by 2002:a05:622a:4cce:b0:55e:36d6:d6b9 with SMTP id
+ d75a77b69052e-5604af2ffdcmr4952661cf.19.1797475634130; Wed, 16 Dec 2026
+ 18:47:14 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,48 +104,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216133440.3663947-1-joshua.hahnjy@gmail.com> <20261216133440.3663947-3-joshua.hahnjy@gmail.com>
-In-Reply-To: <20261216133440.3663947-3-joshua.hahnjy@gmail.com>
-From: Nhat Pham <nphamcs@gmail.com>
-Date: Thu, 17 Dec 2026 09:46:47 +0700
-X-Gm-Features: Aa3M54oZejOS1nK_Em8zD-9x70tSLCF_qlOpKBmngnzEtdipTVrT1u6P9z2EhHI
-Message-ID: <CAKEwX=M4MoF=P=bbj6spGOgzaw5Y4cNQyfVZihKueFBA6KB_Ww@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] mm/swap: don't retry swap table allocation from
- reclaim context
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com
+References: <20261216210357.1287996-1-namhyung@kernel.org> <20261216210357.1287996-5-namhyung@kernel.org>
+In-Reply-To: <20261216210357.1287996-5-namhyung@kernel.org>
+From: Ian Rogers <irogers@google.com>
+Date: Wed, 16 Dec 2026 18:47:01 -0800
+X-Gm-Features: Aa3M54o2dbizc3PAC7HytNsRrgduZxTzFlmPtgTNA6Cp4GqJl2ubT9Qr79yqz1Y
+Message-ID: <CAP-5=fW8MVNkdv42nc9=5SEaHaSkaK_2qe50x0JqoCaKneG7aA@mail.gmail.com>
+Subject: Re: [PATCH v7 04/29] perf dso: Use rw_semaphore for dso_data locking
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
+	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org, 
+	Alireza Haghdoost <haghdoost@uber.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 8:34=E2=80=AFPM Joshua Hahn <joshua.hahnjy@gmail.co=
-m> wrote:
+On Wed, Dec 16, 2026 at 1:04=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
+wrote:
 >
-> When swap_cluster_populate() can't allocate a swap table atomically, it
-> drops the cluster locks and retries with GFP_KERNEL. Every caller of
-> shrink_folio_list() runs with PF_MEMALLOC set, though. In that context,
-> the retry is unlikely to do better than the atomic attempt:
-> - Both attempts pass __GFP_HIGH | __GFP_NOMEMALLOC, so they get the same
->   min / 2 watermark and no access to the PF_MEMALLOC reserves.
-> - __alloc_pages_slowpath() gives up before direct reclaim and compaction
->   when PF_MEMALLOC is set, to avoid reclaim recursion.
+> Add a dedicated struct rw_semaphore lock to struct dso_data and use it
+> instead of dso__lock(dso) in dso_cache__free() and dso_cache__insert(),
+> and add down_read()/up_read() around __dso_cache__find().
 >
-> The retry also doesn't pass __GFP_NOWARN, so failures trigger page
-> allocation warnings. Even with warn_alloc()'s limit of one warning every
-> 10 seconds, these show up O(100k) times per day across the Meta fleet.
->
-> Skip the retry under PF_MEMALLOC and put the cluster back on the
-> free list, as the existing failure path does. Callers outside of reclaim
-> are left unchanged and keep the fallback.
->
-> In the worst case, shrink_folio_list() activates the folio instead of
-> reclaiming it, the same as when the retry fails today.
->
-> Fixes: 07adc4cf1ecd ("mm, swap: implement dynamic allocation of swap tabl=
-e")
-> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> Unlike mutex_lock(), rw_semaphore skips pthread locking when
+> perf_singlethreaded is true and allows concurrent readers in
+> multi-threaded mode without contending with dso__lock(dso).
 
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+nit: I think perf_singlethreaded needs to go, so I'm not motivated by
+increase performance reliance on it :-) Do we have multi-threaded
+cases needing access to dso_data?
+
+Thanks,
+Ian
+
+>
+> Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+> ---
+>  tools/perf/util/dso.c | 22 ++++++++++++++--------
+>  tools/perf/util/dso.h |  2 ++
+>  2 files changed, 16 insertions(+), 8 deletions(-)
+>
+> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> index 74e4ba1c0b5e1e2e..f1c5649f7b161a7a 100644
+> --- a/tools/perf/util/dso.c
+> +++ b/tools/perf/util/dso.c
+> @@ -1109,9 +1109,10 @@ static void
+>  dso_cache__free(struct dso *dso)
+>  {
+>         struct rb_root *root =3D &dso__data(dso)->cache;
+> -       struct rb_node *next =3D rb_first(root);
+> +       struct rb_node *next;
+>
+> -       mutex_lock(dso__lock(dso));
+> +       down_write(&dso__data(dso)->lock);
+> +       next =3D rb_first(root);
+>         while (next) {
+>                 struct dso_cache *cache;
+>
+> @@ -1120,7 +1121,7 @@ dso_cache__free(struct dso *dso)
+>                 rb_erase(&cache->rb_node, root);
+>                 free(cache);
+>         }
+> -       mutex_unlock(dso__lock(dso));
+> +       up_write(&dso__data(dso)->lock);
+>  }
+>
+>  static struct dso_cache *__dso_cache__find(struct dso *dso, u64 offset)
+> @@ -1130,6 +1131,7 @@ static struct dso_cache *__dso_cache__find(struct d=
+so *dso, u64 offset)
+>         const struct rb_node *parent =3D NULL;
+>         struct dso_cache *cache;
+>
+> +       down_read(&dso__data(dso)->lock);
+>         while (*p !=3D NULL) {
+>                 u64 end;
+>
+> @@ -1142,10 +1144,12 @@ static struct dso_cache *__dso_cache__find(struct=
+ dso *dso, u64 offset)
+>                 else if (offset >=3D end)
+>                         p =3D &(*p)->rb_right;
+>                 else
+> -                       return cache;
+> +                       goto out;
+>         }
+> -
+> -       return NULL;
+> +       cache =3D NULL;
+> +out:
+> +       up_read(&dso__data(dso)->lock);
+> +       return cache;
+>  }
+>
+>  static struct dso_cache *
+> @@ -1157,7 +1161,7 @@ dso_cache__insert(struct dso *dso, struct dso_cache=
+ *new)
+>         struct dso_cache *cache;
+>         u64 offset =3D new->offset;
+>
+> -       mutex_lock(dso__lock(dso));
+> +       down_write(&dso__data(dso)->lock);
+>         while (*p !=3D NULL) {
+>                 u64 end;
+>
+> @@ -1178,7 +1182,7 @@ dso_cache__insert(struct dso *dso, struct dso_cache=
+ *new)
+>
+>         cache =3D NULL;
+>  out:
+> -       mutex_unlock(dso__lock(dso));
+> +       up_write(&dso__data(dso)->lock);
+>         return cache;
+>  }
+>
+> @@ -1902,6 +1906,7 @@ struct dso *dso__new_id(const char *name, const str=
+uct dso_id *id)
+>                 mutex_init(&dso->lock);
+>                 refcount_set(&dso->refcnt, 1);
+>                 data =3D &dso->data;
+> +               init_rwsem(&data->lock);
+>                 data->cache =3D RB_ROOT;
+>                 data->fd =3D -1;
+>                 data->status =3D DSO_DATA_STATUS_UNKNOWN;
+> @@ -1940,6 +1945,7 @@ void dso__delete(struct dso *dso)
+>         dso__data_close(dso);
+>         auxtrace_cache__free(RC_CHK_ACCESS(dso)->auxtrace_cache);
+>         dso_cache__free(dso);
+> +       exit_rwsem(&RC_CHK_ACCESS(dso)->data.lock);
+>         dso__free_a2l(dso);
+>         dso__free_a2l_libbfd(dso);
+>         dso__free_libdw(dso);
+> diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+> index 1423a7348ae79993..ea3294b4fbe6edf2 100644
+> --- a/tools/perf/util/dso.h
+> +++ b/tools/perf/util/dso.h
+> @@ -13,6 +13,7 @@
+>  #include "build-id.h"
+>  #include "debuginfo.h"
+>  #include "mutex.h"
+> +#include "rwsem.h"
+>  #include "symbol.h"
+>  #include <internal/rc_check.h>
+>
+> @@ -303,6 +304,7 @@ struct dso_cache {
+>  };
+>
+>  struct dso_data {
+> +       struct rw_semaphore lock;
+>         struct rb_root   cache;
+>         struct list_head open_entry;
+>         int              fd;
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
