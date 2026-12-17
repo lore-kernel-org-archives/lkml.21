@@ -1,97 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527040;
-	b=0vtsWHfQlUTON2wtrEnFF63aPWylE7oaUAMLJOr/TZIUT7VRzSPJeVKRt1LfSkrXfXO+
-	 QTLGUw14ex/3czCu3CyocDbw8rntOl12wy0Ge3MN2Iu1gQPECMWaV+81dCFhYIRCW5sI2
-	 Q1LElpRLTekWcF/mb9MWfS/thCkr1SKV3g8OonqoKTnLg7U22ey82gIWBIxs5721tO031
-	 IaEfP/tNrWodptzYhylodMP955PKmg1c6NYHBTICjfLkqzlVGbRz5ToWxmbI/hGlJZomr
-	 AV7I46HaaeNuPXciQoHC8lQtjgU1DU3fURxSWmosGtHRx9p0Tqd+Biuz+xZ8/5fVIfw==
+	t=1797527049;
+	b=zvnDVFeCfu8903jz65f1b7/+zKiTCYQjzSob49O/w6XH2JDVMfvpSJD4XIMM1RMbqbBz
+	 if17VzvzKE+kauU3umTgkP1LfllUbgwNiEI/pZ+DzSejN7g/a9wMZukdvEj4+m27O+fDl
+	 CWdsNgP0+9qFLHPwl0lDgKMjQpTdpRo2XRORXvYU5Xv76Ni6kFrylSK1u250dhA01Keej
+	 5tgV9ubj8wLeU27+Mk3V/6eeAjTktxtDZpi/aoZSaYtLVrmHYyc2erUbDtP/dnL+iEChn
+	 dqX6b/mg9sc8/CcGHmJykbOt4fefteBUYZD0l3tvtZm2gXr14/10ZkSSko9gTcKVnIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527040;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OTN4QTd9ngSs6yj85E4ftu5BkbLnA5Fi1vP6EjBVnHE=;
-	b=oIr+6mYsLnDPs/SOivyOxyW1SQRheagvT63zEgMIF483GDCbdowiCgzN3tEPLlfFEQGE
-	 9AH/kq8Ptu50HPZJMzJAtRMmgmtTm880RuwBUHdFcIZZpxKv+AEepHXCzMwU6xoipRW6f
-	 a9ISxGksSVkD/DjG/+9WNCw2mrbWKjuXiS3Cb0btF3PzwdM1bfYf6C2gAubNNw/7SPW2c
-	 SzMy1Yxd1JrqezzrINC+6+qNyNfW57u4hdQLCqHDVfqgZA6F98jop7htNj2NXCx3xV5T3
-	 g3IfflMTbr52Ri3r47fmdz21z35bgIoaNWOzWsDcfy6YDqJOy0TujbM2LnJxT31O2+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527049;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6a/qhkFXFXr473h9p2nflw5gl9oxNDxy5BlkH4YsLBY=;
+	b=DDtA2ot6xVdyesc8XK2V/cpBqt4MtI3l1ItD+bq5aSZiPZD2MXQj7TD9a/p1D3z2gCrH
+	 d2qDrGO0MszEOtGQHxNPFQHXbRYv431Rg6Zyw5C3xwTdXbCiZ4eRRhAW54KiFtBG0ZeXW
+	 M3f9b92/vMy3bR+iJ1Q5fohqdgKyR+nnBUk12++FiquFkR+m40EMtfb4Xex61N+CEAkpF
+	 2gWOLV4KzjwJy/zl3EeSEqqX4k5ndby8qByresw317c+i+fsC930orl50mMNK4Lvw1hJk
+	 B/Xl5XlX6IFSxbXKk2yXSOnqJ76rsUi2KSYagrIcF3B9sMZQsNwBnL1mcTqKQ2eSS1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.unc.edu;
-	spf=pass smtp.mailfrom=cs.unc.edu;
-	dkim=pass header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=bNHTiO0j;
-	arc=none smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYfG4hV9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F56E606A698
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:03:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F56E606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cs.unc.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.unc.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDA6606A336;
+	Thu, 17 Dec 2026 17:04:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=bNHTiO0j
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-71d96a19c28so454227eaf.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:03:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cs.unc.edu; s=google; t=1797527038; x=1798131838; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OTN4QTd9ngSs6yj85E4ftu5BkbLnA5Fi1vP6EjBVnHE=;
-        b=bNHTiO0jV8EuFGrdcOhlxjz870XedVFTCrlGt2Rh0Fu0LjUjGNE1FZKVTzWB165Z16
-         lAZAmvQAd8TT06R/w4OYJ4P7pIa5FWVG3I8VLv/ApX/zionHmGJsHGKCujENx3rW8bNa
-         YdA8el3TUeuHcJVgh8wsDTYXgamX0QmBzsSuRSLi/HD1+aaJEpjDY1qeyVfMzSl4ALDF
-         8BqBFIF5ZYX84wddkfmU/jAp4m/KE/wLR73ygCKtAKVdumMy0albqR5igOtwt8zT6lT5
-         InDdfkZQmVHmu23XqbeBbH5CQtK4EQFJ8x1MVr5Rob3T6bnIfL5N5J/ciV3AAktejwJS
-         KWeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527038; x=1798131838;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OTN4QTd9ngSs6yj85E4ftu5BkbLnA5Fi1vP6EjBVnHE=;
-        b=aqhVUDj9Ilx5+yXbBBZAFvU3LvGlOe6rVLMoIyea1gs1cq9ikqDZr5OSw1bXoQk6gL
-         Y4AIxjafreIN8UEvM8YryeH0Nw/YJI052dYnmFu76xPD2J5H9GsU7XJgSUTx/yjmILlN
-         00s5s2VXLfXfGzyIYShY11cXUcSbWZiiltjaqF3QNvzLiQqTku3HpHRtaFOHUeY1437W
-         mUwbV6VZBhyewUBkaPJ7QssZNfa+3L0u1dk3dKkqXsXiGctDokUIKMzwps4NB3XjWAN4
-         gP/VOQmtDdoLau6oD36UHb1KPcgDNcMU90DBlUdC/L+jAcCKlA9PM9BPTg5/s0+XEwUJ
-         AH6A==
-X-Forwarded-Encrypted: i=1; AL+hErEbl1HIN/SeAK2G5xrQKhoPDkkjZoqBTx0XG9hrAqgr4BxExADcLpQA93RsnA2i4jlXSilditbLOSpy3YE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkguqrvXy4XkhFYj3/TNuQpP2MolstcZJmieAeY2VYis/Yb6nA
-	J67/lEQVb0Rf9nmVm1OyNBw2BmLE48PTMo3Qlrv72+Z8Vm0LtgENgPbOStuMFvtsb0s/V0S+glv
-	aqxc=
-X-Gm-Gg: AZFdTZfQ28zrOiypKZ2NZfphN/plCvtPqYZn43h3g+4bKGtgOKc7dAJ0XDeQZvNjN2a
-	pxUL7dIOOLPT5vCm0iMcSQlZQ/PUIbiwxgAzFeRsU/b5uhj9HO8qC8reJzBz3Cxy+y889jFzWOb
-	gSBsjveoQM3gfyj/HDZ1V7uIs3T9u344828cIXTivf/V6Tdjb0rexhGuQjri4MWFl7JezXC4WKO
-	UI0A/EThssGnXxW16GQQKzoejKZ442tjoVtYSAoZ1YhT0taZArhu233us1jnTo3mD0cc2xTJPtT
-	iA+TNZt6GnvKamEqVHl5PC4LLXUzel9m93k+AXHiew8rG6TEFN/VHHhxkxqrJoXWYQlsf2YDZBb
-	zMjjyYQnV9Hu1CIwEqt2HHpBe6pSfU+YL9k8ZaLTXKNzp58Z0vPRyu6fSmeEKqZSBph4MGSdOgh
-	Lr+Iqxxq/OUTzYBxe6M7VHcyesHg4Ax5DVeToj6LHB4WULa9fopSFbd5S9tYbrEFpaC3UV35NPx
-	bEo5YbGJSVZUW3rzeiJ394HgsbHjn4AvAQFJjYvlwJzWi5tTaJvum6FMwYkC44CuO/STVfMj6mo
-	s81JXuz9T+fj57WfERG4EQ0sUYHliN4nFiexRGN8Xt71wpx5CYnNhN6XNmNaf7ShE8CWMbhY
-X-Received: by 2002:a05:6808:30a4:b0:4c4:9f7e:92ce with SMTP id 5614622812f47-582733d2691mr1837101b6e.38.1797527038082;
-        Thu, 17 Dec 2026 09:03:58 -0800 (PST)
-Received: from cobra01.cs.unc.edu (cobra01.cs.unc.edu. [152.2.130.143])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92435841e7asm48590326d6.34.2026.12.17.09.03.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:03:57 -0800 (PST)
-From: Hengyu Liang <hengyul@cs.unc.edu>
-To: slava@dubeyko.com
-Cc: glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] hfs: avoid reusing occupied CNIDs after deletion
-Date: Thu, 17 Dec 2026 12:03:48 -0500
-Message-ID: <20261217170348.2297781-1-hengyul@cs.unc.edu>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <5c95b15019a6a446deb05c83a20461213388c0f1.camel@dubeyko.com>
-References: <5c95b15019a6a446deb05c83a20461213388c0f1.camel@dubeyko.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYfG4hV9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C6C1F000DC;
+	Thu, 17 Dec 2026 17:04:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797527048;
+	bh=6a/qhkFXFXr473h9p2nflw5gl9oxNDxy5BlkH4YsLBY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=fYfG4hV9rIav9w1Wv8tfD4pyRl6CYaAvOqv60WCkx/sig2yJmjzZ7FKh36KtshYlc
+	 CdCPwUAUzyxIF8nk9ofAsKBXWL+AvjSDM+WJP3B4XBynu6b3M8yceGMwUtAzPqlLOq
+	 NQGi5aBAtHf6YZ5rs50UIxS8zG6pEPz1/oeIG5CnSw7HrpP3fhgVZ4aW6HMMzymWTL
+	 WR9w+21Y2dxC1A8F+sJIsPU1OOzP/E/71F7NORs3jQ6wmwlDapvGwQOFV4Lh38RJdc
+	 J/PnpFfxPtTZQXZ3VQtMgOC+3G8z4b8iWk32axEkzYE4ipZKfuBVzxzu/bgeOOKKdn
+	 YC94CJVh+loRg==
+Date: Thu, 17 Dec 2026 17:03:55 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org>
+Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
+ <Frank.Li@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rientjes
+ <rientjes@google.com>, John.Kariuki@amd.com, Kinsey Ho
+ <kinseyho@google.com>, Mario Limonciello <mario.limonciello@amd.com>,
+ PradeepVineshReddy.Kodamati@amd.com, Shivank Garg <shivankg@amd.com>,
+ Stephen Bates <Stephen.Bates@amd.com>, Tycho Andersen <tycho@kernel.org>,
+ Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
+ dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-pci@vger.kernel.org
+Subject: Re: [PATCH v4 09/25] dmaengine: sdxi: Allocate administrative
+ context
+Message-ID: <20261217170355.3f3e5cc7@jic23-hlaptop>
+In-Reply-To: <20261103-sdxi-base-v4-9-3668ccc7aab8@amd.com>
+References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
+	<20261103-sdxi-base-v4-9-3668ccc7aab8@amd.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,201 +68,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Slava,
+On Tue, 03 Nov 2026 20:49:50 -0600
+Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org> wrote:
 
-Thanks for the review. I agree with the remarks; the answers are
-below. There is one point I would like to check with you before v4
-(the uncomputed argument).
+> From: Nathan Lynch <nathan.lynch@amd.com>
+>=20
+> Allocate the administrative context=E2=80=99s control structures and regi=
+ster
+> device-managed cleanup.
+>=20
+> Co-developed-by: Wei Huang <wei.huang2@amd.com>
+> Signed-off-by: Wei Huang <wei.huang2@amd.com>
+> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
 
-On Tue, 2026-12-15 at 14:28 -0800, Viacheslav Dubeyko wrote:
-> > +static inline bool hfs_bnode_is_catalog_leaf(struct hfs_bnode *node)
-> > +{
-> > +	return node->tree->cnid == HFS_CAT_CNID && node->type == HFS_NODE_LEAF;
->
-> I would like to check that node and node->tree is valid pointers for
-> any case.
+Some minor stuff inline.
 
-OK, I will add the checks.
+> ---
+>  drivers/dma/sdxi/Makefile  |   4 +-
+>  drivers/dma/sdxi/context.c | 101 +++++++++++++++++++++++++++++++++++++++=
+++++++
+>  drivers/dma/sdxi/context.h |  36 ++++++++++++++++
+>  drivers/dma/sdxi/device.c  |  12 ++++++
+>  drivers/dma/sdxi/hw.h      |  27 ++++++++++++
+>  drivers/dma/sdxi/sdxi.h    |   2 +
+>  6 files changed, 181 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/dma/sdxi/Makefile b/drivers/dma/sdxi/Makefile
+> index 0006edf74d86..cdf8a455077b 100644
+> --- a/drivers/dma/sdxi/Makefile
+> +++ b/drivers/dma/sdxi/Makefile
+> @@ -1,6 +1,8 @@
+>  # SPDX-License-Identifier: GPL-2.0
+>  obj-$(CONFIG_SDXI_CORE) +=3D sdxi-core.o
+> -sdxi-core-y :=3D device.o
+> +sdxi-core-y :=3D \
+> +	context.o     \
+> +	device.o
 
-> > +static int hfs_brec_calc_max_cnid(struct hfs_bnode *node, u32 *uncomputed)
->
-> I do not very like this uncomputed argument. Could we rework it? Maybe,
-> we need to keep it into some structure that is not currently argument
-> here?
+Another trivial place to avoid churn.
 
-Yes. I will remove the uncomputed argument and keep the state of the
-walk in a structure, as you suggest. hfs_btree_max_cnid() will have an
-array of these, one entry for each level of the tree:
+> =20
+>  obj-$(CONFIG_SDXI_PCI) +=3D sdxi-pci.o
+>  sdxi-pci-y :=3D pci.o
+> diff --git a/drivers/dma/sdxi/context.c b/drivers/dma/sdxi/context.c
+> new file mode 100644
+> index 000000000000..4132618ae17a
+> --- /dev/null
+> +++ b/drivers/dma/sdxi/context.c
 
-	struct hfs_max_cnid_level {
-		u32 node_id;	/* node at this level */
-		u16 rec;	/* next record of the node */
-		u32 max_cnid;	/* largest value found so far */
-	};
+> +
+> +DEFINE_FREE(sdxi_cxt, struct sdxi_cxt *, if (_T) sdxi_free_cxt(_T))
+> +
+> +/* Allocate a context and its control structure hierarchy in memory. */
+> +static struct sdxi_cxt *sdxi_alloc_cxt(struct sdxi_dev *sdxi)
+> +{
+> +	struct device *dev =3D sdxi->dev;
+> +	struct sdxi_cxt *cxt __free(sdxi_cxt) =3D kzalloc(sizeof(*cxt), GFP_KER=
+NEL);
 
-The walk starts at the root and works like this:
+kzalloc_obj()
 
-- Leaf node: its max_cnid is the largest CNID of its file and folder
-  records.
-- Index node: look at its records one by one. Each record points to a
-  child node. If max_cnid of the child is already computed (it is not
-  HFS_INVALID_CNID), the entry keeps the larger of its own max_cnid
-  and max_cnid of the child. If it is not computed, the walk goes down
-  one level, computes max_cnid of the child in the same way, comes
-  back and uses this value. Then it continues with the next record.
-- When all records of an index node are done, max_cnid of its entry is
-  stored in node->max_cnid.
+> +
+> +	if (!cxt)
+> +		return NULL;
+> +
+> +	cxt->sdxi =3D sdxi;
+> +
+> +	cxt->sq =3D sdxi_sq_alloc(sdxi, DEFAULT_DESC_RING_ENTRIES);
+> +	if (!cxt->sq)
+> +		return NULL;
+> +
+> +	cxt->akey_table =3D dma_alloc_coherent(dev, sizeof(*cxt->akey_table),
+> +					     &cxt->akey_table_dma, GFP_KERNEL);
+> +	if (!cxt->akey_table)
+> +		return NULL;
+> +
+> +	cxt->cxt_ctl =3D dma_pool_zalloc(sdxi->cxt_ctl_pool, GFP_KERNEL,
+> +				       &cxt->cxt_ctl_dma);
+> +	if (!cxt->cxt_ctl)
+> +		return NULL;
+> +
+> +	return_ptr(cxt);
+> +}
 
-So hfs_brec_calc_max_cnid() does not need to tell its caller which
-child is not computed, and the uncomputed argument goes away. The leaf
-node case becomes a function of its own, and
-hfs_brec_update_max_cnid() calls this function directly.
 
-Would this work for you?
-
-> > +	struct hfs_bnode *cnode;
->
-> I don't if it's better. But, maybe, found_node?
-
-[...]
-> > +	__be32 data;
->
-> You are extracting node ID. So, node ID will be better than data name.
-> Because, who knows what is data?
-
-[...]
-> > +		if (!keylen || keylen + sizeof(data) > len)
->
-> keylen == 0?
-
-OK to all three.
-
-> > +			hfs_bnode_read(node, &rec, off,
-> > +				       min_t(u16, len, sizeof(rec)));
->
-> Is it some error processing?
-
-No. hfs_cat_rec is a union, and folder and thread records are shorter
-than it, so this reads only the bytes that the record has, and never
-more than hfs_cat_rec. I will write it like the code that this patch
-removes from catalog.c: a record longer than hfs_cat_rec is an error,
-and otherwise all bytes of the record are read.
-
-> > +				if (len < sizeof(rec.dir))
->
-> Do we have some check already for this?
-
-Not on this path. hfs_cat_validate_found_cnid() checks the length of a
-record found by a lookup, and is_hfs_bnode_range_valid() needs a
-struct hfs_find_data, but here all records of the node are read
-directly. I will write the checks here in the same way as in
-hfs_cat_validate_found_cnid().
-
-> Do we need default case here?
-
-Yes, I will add it. Thread records have no CNID of their own, so they
-get their own cases and are skipped. Any other record type is an
-error.
-
-> Should we consider this logic as a function?
-[...]
-> This flow looks bad for my taste. Let's have something like this:
->
-> switch (node->type) {
-> case HFS_NODE_LEAF:
->    <logic>
->    break;
->
-> case HFS_NODE_INDEX:
->    <logic>
->    break;
->
-> default:
->    return error;
-> }
-
-OK, I will do both: this switch, and a function for the logic of each
-case.
-
-> > +/* Forget max_cnid of all nodes of the tree */
-> > +static void hfs_btree_drop_max_cnid(struct hfs_btree *tree)
->
-> When do we need this logic? Which case require this?
-
-When max_cnid of the nodes above a changed leaf node cannot be
-updated. node->parent exists only in memory. If one of the nodes above
-was freed under memory pressure and is read from disk again, its
-node->parent is 0, so the walk up stops there and cannot reach the
-root. Then the nodes that were not reached may keep an old max_cnid.
-If it is too small, next_id could be lowered to a CNID that is in use.
-So max_cnid of all nodes in memory is reset to HFS_INVALID_CNID, and
-the values are computed again when they are needed.
-
-> > +static void hfs_brec_update_max_cnid(struct hfs_bnode *node)
->
-> Can we survive without returning error?
-[...]
-> > +		hfs_btree_drop_max_cnid(tree);
->
-> Why should we drop everything? If we cannot calculate, then it sounds
-> like serious issue. No?
-
-You are right. In v4 the function returns the error here instead of
-calling hfs_btree_drop_max_cnid(), and hfs_brec_insert() and
-hfs_brec_remove() return this error to their callers.
-
-> > +	if (new_max == old_max)
->
-> If there is no change, then why have we done the searching of new max
-> CNID?
-
-The function gets only the node, so it does not know which record was
-added or removed. It computes max_cnid of the leaf node again (this is
-one node that is already in memory) and compares the new value with
-the old one. In most cases they are equal, and the function returns
-without touching the parents.
-
-> > +			node->max_cnid = HFS_INVALID_CNID;
->
-> If we have valid max CNID, then why have we changed it to
-> HFS_INVALID_CNID?
-
-Because max_cnid of the parent may not be valid anymore. max_cnid of
-the leaf node became smaller (new_max < old_max), and max_cnid of the
-parent is not larger than old_max. So the value of the parent may come
-from the record that was removed. The right value for the parent is
-the largest max_cnid of all its children. Instead of reading all
-children on every such delete, the parent is marked as not computed.
-It is computed again only when it is needed: hfs_btree_max_cnid() is
-called only when the deleted CNID was the newest one. I will add a
-comment.
-
-> > +	/* a parent could not be reached */
-> > +	if (this != tree->root)
-> > +		hfs_btree_drop_max_cnid(tree);
->
-> Ditto. Why?
-
-This is the case described above: one of the nodes above was freed
-and read from disk again, so the walk up stops before the root. It is
-not an error.
-
-> > + * hfs_btree_max_cnid()
->
-> This is useless. Let's remove it.
-
-OK.
-
-> > +int hfs_btree_max_cnid(struct hfs_btree *tree, u32 *max_cnid)
->
-> Why not return max_cnid? If we have error, then we can return
-> HFS_INVALID_CNID.
-
-OK, I will change it.
-
-If this looks fine to you, I will send v4 based on the discussion here.
-
-Thanks,
-Hengyu
