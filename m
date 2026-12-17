@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533364;
-	b=WRa9q5Bo9ZgR2itFVs4lnYtHDFK2uKZdof/CFJ6/tqZTWUdqvGO+MpQXj5w38BoPWbkP
-	 pLgaOQdDUtmK0yE2ffQ/xP0Qhh7qa+F+SeC5tukWVOkyCIjU9DX1mq/szC8kklAvrcwaH
-	 u4r3MBtLSafG+DXnqAAY6UdOW5Wv2Y2zkQnsbYdci+Q3YQUZLu8Q3KZDMVhTM71GXRbLL
-	 SM7It1Gb8isHukGGQYiMgc+4p9aXGqVOgrbd81YBaXsVT/hQ7kkbgbgMI76UOUgOpLcb5
-	 C9tZ97HKT8Gf9DP6fxDmzaFbqcaONB3ehk3ido2C3Yx/TQmi6QXhEwMFY29HcCOVHxw==
+	t=1797533365;
+	b=Di9naAk1KORubXZBteWzY5Yzz3BGg3bbNxVVw5KwZgef52JG/4gVaKFY1NtuySfptUT2
+	 lH2PhGiRcMpmiHX7waAVxd1WSFT89geS7XxZpF8jugdiCAPDCjXHHpKrLDyOFOWj/XqIv
+	 /4gF4L7olYvZJUMrAdF+4JdxuSHRQt+LDF83EJ8uy1LI5xKJSyh4J5Zm2mo6R8hQdvp0w
+	 0qoyBSDdYhqFLJP6ib5mg+KSVLrYFL0yFx8U1GU0Bbpgn3c7dNdkopymBF5rslcJZpKup
+	 KVd3G9mzWMXADuI0E5ZRgdpieqHojNmXd/Cc9M3PFBVFC09doobvPxSYKocBmzEbbGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533364;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=u8ONhVSGmg/jnVoKWQxU8xSZ008tnUF62hos7wjv6xI=;
-	b=qHHhBYCy58Uuoh6fis2YISi/aE7bjskiKguqsuIz8NKtGz29CSnvH6fhvA0ka5xmm42O
-	 jDYUropv9L4Bd5fb0NGj7SQws/XHeRDfYO7HVv+gikbVobVP2cmmKVFuA8t7nlwghT9uy
-	 mFIQFKlRgRHqeLPcqsvW9QRXtaPqB76Xqj87ZqI2JXWUDdezsw29VH+Axttdag6O/Yufp
-	 9Z2HeEzdpsFFHUTcAR/RVzYF0RFXAxYaVNmV7IuTW3U9cSOtNaM6kui2V/4bHBtjr9Xda
-	 d1GKa2J9tsnO+SsJw96cqsUoQIfxrwL/DUPmGAZY/Hzmbf+zFIVCAOQfzGtp2DES38Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=TAD2oc2onS7DSTLJSifcBlY8UEib6DfuYHBQddU5nbk=;
+	b=OnKCAh4N61HZxEBOVM0RsZBe6hzAurU9ylXRCReJV+ZZvmWUKPtXtXAUO2ivG4y5JpZ2
+	 Gb154/Zy08K70/77nnMYEv4IJ1nWiowwd/JKCDDdIn3WQSBQCVrIK3nHY7m35SF4QD2mf
+	 Lcy3Xi4omTQz6ecjA0fkly4Bz4aMtFNSG4d5nWYhjjw+kdFQwZTkFZADWXpt8CQGJC8qS
+	 MFTdSeIosrCyf0F00Z1CEmGXm2L8UD1yIqBHS9FevWx+cicNK7NSNojmTAbSS4gyxFAPf
+	 ueo5gOqJ6X41fWaMyWpYoE+nalPp+AOWs8YyfHzJXP5TYFzg5FnjjJfWzoqOycIWojQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail2.sysu.edu.cn;
-	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=JU+nQVcH;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gGHR7tvh;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A249E606B78B;
-	Thu, 17 Dec 2026 18:49:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A249E606B78B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD1F606C96F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DD1F606C96F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=JU+nQVcH
-Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 715572bb4;
-	Fri, 18 Dec 2026 02:49:18 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH v3 2/4] misc: fastrpc: prevent 64-bit overflow in fastrpc_get_payload_size()
-Date: Fri, 18 Dec 2026 02:49:14 +0800
-Message-ID: <20261217184916.26987-3-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217184916.26987-1-hujt25@mail2.sysu.edu.cn>
-References: <20261217184916.26987-1-hujt25@mail2.sysu.edu.cn>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gGHR7tvh
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b3fd219d07so1013557a91.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:49:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797533365; x=1798138165; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TAD2oc2onS7DSTLJSifcBlY8UEib6DfuYHBQddU5nbk=;
+        b=gGHR7tvha2jvgmji7ctEM9nN+zmL11hxbwRgxfr9WxFAEeQbi2wQ65SQF+N8Jw4XLn
+         /yJvZzAL2gHqqbM35QRi0vTLyHpS85luShGNFF/1YBrCQyfUFJHqkPHwpe/O7x6KiRr/
+         27JTjhLGsyDqW80TffueVMHQtPm2E9/hrZplZSrKVDco3HiwRfGRMsMnqD9LPHfzoPy3
+         gy7UEPd+hNXPN3g6MAkUPByAvQWLR1dMKJAuHjm6y+X34T4+TgkPW7098iezw/wlfInm
+         zdNG67NXrTaZP9UayMz3+fRuHeZJBH5WWiftGjyp1FdI1TwrBAZfEiItzSjMPR2PAwRg
+         qIDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533365; x=1798138165;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TAD2oc2onS7DSTLJSifcBlY8UEib6DfuYHBQddU5nbk=;
+        b=kZuLCdPwvUwH8ztJ0Ax1Dysv1tXtm6VkwZvcKnPlTMBAVhCRP+W73M2rNoVpfM+2AL
+         yFyLEO044p668Ti/yp1VY3kIy1tS7C0WDRVODx8iOaxnCTMkCEK84dTtX7q8Kdn//D0y
+         bXpDVAoE+AVZqbj/V+tNJ2J5rpWG5kjz6ottE5VLRXN4OA1FJa2DCfaeMctggXZVbjoo
+         YdJGg4rsiIuQOBrBEmlXME0hmFBYTL361Y01puCFtq2ERaBxxu0FoKTtJt12XElNcNBs
+         pIee+b+Cjz0Rzg+ikEk13uJKtlFkACQWjJHwPbpSpkE8s2VnwXDoyeFY6vGffJZasWj9
+         GTQQ==
+X-Forwarded-Encrypted: i=1; AL+hErEgxYO8YCmLRSwsnfFOl2/MRhGoMo0UC9gP/Q6330O1bPFxamTRZ9mvXuVMIZcdH8Az66A/Nx2oodtkbTU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzFLtlznZz8yGnSjDe2izXyMcIBQR7WkuzjVJuffwRmWBx+/5X
+	HNHO1HtYtyF7hDmL1CSFCpsMwAxWRHi7Q8Qxv32XfPMihnP+Tqg5nZyhaaiNFQoNgVL2YV9Xs3z
+	xnxkxpp29gFGRAe1ZAyHi+cKXnD0ONG/VJw==
+X-Received: from pjvf4.prod.google.com ([2002:a17:90a:da84:b0:3a8:8d0:61eb])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:3c84:b0:3b9:60b7:c27d with SMTP id 98e67ed59e1d1-3b97025706fmr1801671a91.31.1797533364726;
+ Thu, 17 Dec 2026 10:49:24 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:49:24 +0000
+In-Reply-To: <20261214082235.52793-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,177 +78,38 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa285565a5c03a1kunm278146ac9e0c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSBoYVkpDSEJMHxpLTkpKHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=JU+nQVcHsOrFKqZdeQ8f6Hjgy/4brmABwXVYZ+2qoQp6ERBYBe3DFLd4i+3B6sYhoRBf/2ufmJdGoz97ltaaxlZBivMEk/tOy6YSlSUyUxlTHRvTkRDhMn15BXIQc1bRTG9gxgnj7D9DmGRIlDJkRvOED2C8ZhqSa+fAPzR5OZ4=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=u8ONhVSGmg/jnVoKWQxU8xSZ008tnUF62hos7wjv6xI=;
-	h=date:mime-version:subject:message-id:from;
+Mime-Version: 1.0
+References: <20261211101644.1859654-1-zhugl3@xiaopeng.com> <20261214082235.52793-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217184924.1358144-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2] efi/cper: bound the CXL protocol error dump by the
+ section length
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Guanglei Zhu <zhugl3@xiaopeng.com>, Liu Weibin <liuwb@xiaopeng.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>, linux-efi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-fastrpc_get_buff_overlaps() computes end = ptr + length without
-checking for u64 wraparound, and fastrpc_get_payload_size() accumulates
-inline invoke argument lengths and FASTRPC_ALIGN padding in a u64
-without overflow checks. Crafted inline arguments in
-FASTRPC_IOCTL_INVOKE can wrap pkt_size to a small value (smaller than
-metalen), causing fastrpc_get_args() to allocate an undersized payload
-buffer and underflow rlen = pkt_size - metalen. The subsequent
-rlen < mlen check is bypassed, leading to an out-of-bounds kernel write
-in copy_from_user() on the input path or an out-of-bounds kernel read
-in copy_to_user() on the output path.
+Hey Guanglei and Weibin,
 
-In addition, fastrpc_get_args() stored mlen in a signed int, subtracted
-alignment padding from rlen without checking rlen first, and jumped to
-bail with err == 0 when rlen < mlen.
+On Mon, 14 Dec 2026 16:22:35 +0800, Guanglei Zhu wrote:
+> From: Liu Weibin <liuwb@xiaopeng.com>
+>
+> cxl_cper_print_prot_err() dumps the DVSEC and the error log of a CXL
+> protocol error section, taking both sizes from the section itself:
 
-Reject ptr + length overflow in fastrpc_get_buff_overlaps(), free the
-context allocations (including ctx->args) on failure in
-fastrpc_context_alloc(), use overflow-checked arithmetic in
-fastrpc_get_payload_size() returning 0 on overflow, reject
-pkt_size < metalen in fastrpc_get_args(), widen mlen to u64, and return
--EINVAL if remaining payload space is insufficient.
+Good to bound cxl_cper_print_prot_err() against length. A couple of
+edge cases in the new checks:
 
-Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
----
-Changes in v3:
-- Rebase onto linux-next (next-20261216) and free ctx->args on
-  fastrpc_get_buff_overlaps() failure in fastrpc_context_alloc().
+- In PROT_ERR_VALID_ERROR_LOG, prot_err->err_len is still unchecked
+  against sizeof(*cxl_ras) or length - size, so a padded section with a
+  short or zero err_len still dumps all 88 bytes of cxl_ras past
+  err_len.
+- In PROT_ERR_VALID_DVSEC, checking sizeof(*prot_err) +
+  prot_err->dvsec_len > length directly would avoid relying on the
+  caller to keep length - sizeof(*prot_err) from underflowing.
+- Verifying 4-byte alignment on dvsec_len (or copying cxl_ras) would
+  also avoid unaligned u32 reads on cxl_ras->uncor_status etc.
 
- drivers/misc/fastrpc.c | 49 ++++++++++++++++++++++++++++++++++--------
- 1 file changed, 40 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 633af3156..a3a9550e6 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -25,6 +25,7 @@
- #include <linux/firmware/qcom/qcom_scm.h>
- #include <uapi/misc/fastrpc.h>
- #include <linux/of_reserved_mem.h>
-+#include <linux/overflow.h>
- #include <linux/bitfield.h>
- #include <linux/bits.h>
- #include <linux/bitops.h>
-@@ -726,14 +727,17 @@ static int olaps_cmp(const void *a, const void *b)
- 	return st == 0 ? ed : st;
- }
- 
--static void fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
-+static int fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
- {
- 	u64 max_end = 0;
- 	int i;
- 
- 	for (i = 0; i < ctx->nbufs; ++i) {
- 		ctx->olaps[i].start = ctx->args[i].ptr;
--		ctx->olaps[i].end = ctx->olaps[i].start + ctx->args[i].length;
-+		if (check_add_overflow(ctx->olaps[i].start,
-+				       ctx->args[i].length,
-+				       &ctx->olaps[i].end))
-+			return -EINVAL;
- 		ctx->olaps[i].raix = i;
- 	}
- 
-@@ -760,6 +764,8 @@ static void fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
- 			max_end = ctx->olaps[i].end;
- 		}
- 	}
-+
-+	return 0;
- }
- 
- static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
-@@ -802,7 +808,14 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
- 			return ERR_PTR(-ENOMEM);
- 		}
- 		memcpy(ctx->args, args, ctx->nscalars * sizeof(*args));
--		fastrpc_get_buff_overlaps(ctx);
-+		ret = fastrpc_get_buff_overlaps(ctx);
-+		if (ret) {
-+			kfree(ctx->args);
-+			kfree(ctx->olaps);
-+			kfree(ctx->maps);
-+			kfree(ctx);
-+			return ERR_PTR(ret);
-+		}
- 	}
- 
- 	/* Released in fastrpc_context_put() */
-@@ -1113,13 +1126,21 @@ static u64 fastrpc_get_payload_size(struct fastrpc_invoke_ctx *ctx, int metalen)
- 	size = ALIGN(metalen, FASTRPC_ALIGN);
- 	for (oix = 0; oix < ctx->nbufs; oix++) {
- 		int i = ctx->olaps[oix].raix;
-+		u64 mlen;
- 
- 		if (ctx->args[i].fd == 0 || ctx->args[i].fd == -1) {
--
--			if (ctx->olaps[oix].offset == 0)
-+			if (ctx->olaps[oix].offset == 0) {
-+				if (size > U64_MAX - (FASTRPC_ALIGN - 1))
-+					return 0;
- 				size = ALIGN(size, FASTRPC_ALIGN);
-+			}
- 
--			size += (ctx->olaps[oix].mend - ctx->olaps[oix].mstart);
-+			if (check_sub_overflow(ctx->olaps[oix].mend,
-+					       ctx->olaps[oix].mstart, &mlen))
-+				return 0;
-+
-+			if (check_add_overflow(size, mlen, &size))
-+				return 0;
- 		}
- 	}
- 
-@@ -1179,6 +1200,8 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 	inbufs = REMOTE_SCALARS_INBUFS(ctx->sc);
- 	metalen = fastrpc_get_meta_size(ctx);
- 	pkt_size = fastrpc_get_payload_size(ctx, metalen);
-+	if (pkt_size < metalen)
-+		return -EINVAL;
- 
- 	err = fastrpc_create_maps(ctx);
- 	if (err)
-@@ -1206,7 +1229,7 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 	ctx->rpra = rpra;
- 
- 	for (oix = 0; oix < ctx->nbufs; ++oix) {
--		int mlen;
-+		u64 mlen;
- 
- 		i = ctx->olaps[oix].raix;
- 		len = ctx->args[i].length;
-@@ -1240,14 +1263,22 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 		} else {
- 
- 			if (ctx->olaps[oix].offset == 0) {
--				rlen -= ALIGN(args, FASTRPC_ALIGN) - args;
-+				u64 pad = ALIGN(args, FASTRPC_ALIGN) - args;
-+
-+				if (rlen < pad) {
-+					err = -EINVAL;
-+					goto bail;
-+				}
-+				rlen -= pad;
- 				args = ALIGN(args, FASTRPC_ALIGN);
- 			}
- 
- 			mlen = ctx->olaps[oix].mend - ctx->olaps[oix].mstart;
- 
--			if (rlen < mlen)
-+			if (rlen < mlen) {
-+				err = -EINVAL;
- 				goto bail;
-+			}
- 
- 			rpra[i].buf.pv = args - ctx->olaps[oix].offset;
- 			pages[i].addr = ctx->buf->dma_addr -
--- 
-2.34.1
-
+Thanks,
+Priyank
