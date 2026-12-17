@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512942;
-	b=0OWkbykIZs86Zx3CDtgCkHjtF5Vv04owLo2bgc3fypg7ZH9m2aw2q9gOKg+lRsWas/dB
-	 5Y3morEjcXpL+kBXdOB1l1nqPZfYXnfLaGmarr0osuaeCkaV6LeJk1cgYsDnWZZphGFVM
-	 0X+eEjD6Ehmwo2kMjEKHiDcEAfA9c6bq+k4otK9oW5xKtTKK8+0dgIgePE9gUXwE0Vl5q
-	 ieEnBldisgVRjBlR7wPMdg8IhFLRLSdqNzkqYVCp/RdIjWtlhpv6Cy30TPUhQ9BVeUrpr
-	 DEBvB8CVM5co16Mfj/1v5+1bvyidaY5bIMCBMBh1Y5QFnO2ZkUiFY7SeX5fJ0hkJgBg==
+	t=1797512939;
+	b=lsaFeA2sH8271omfZS37qoaNKNTQB2GkQQUF6Rr87X7w82Tx1HYZz8f+JYdvhsXGBSvO
+	 94UgbJvbLvh+Qb3q0z2O8kAx/o9XkqTsaabuKTR7Lv2jadK1b4aBJRNLQ3O33gy//bacY
+	 p5hV0/CMymgfKwZKbuCU3i5cPAKM3qvKCdImO6QAKujIU85aOuaHMt843L8bP+oeRv6lC
+	 VYLtJWaYT6MEwXTE1mkwnjRDgfbVoKlYYyn9VdDUNbOuKSeGDGzLlA2I62fJXshRHqgPd
+	 SzEmpJ2CjQ2zURqv+C4jlcNSlhHDR1OovJy0d33Iuws1ZuGVhx9VzJa8uDClfFPbllw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512939;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=tvrlBCAz84IHnVHjiXPVpSOzxSHOVov+E7/ouzhKgDE=;
-	b=5NpnGOjAoQW6ixjjqJDmj7XFdNMNDdX2AY1ncsUJmtnmnTAMmx2RAzTAq795WHqxqEJg
-	 XeehRzCsimSU04v6N2uoi85Bg7jfnjxRqHMEvj015F6Y7nhPlcPoTgb0pQwpNV8hn+rnw
-	 C/AcqhbZ883EXhsGZ6oHaizJ8zN0Fs7O0euEC6oDKIrzreJOC5ShikWczkNI3JGhVh40W
-	 YAZ83e9Doc0NJ9i9XQRUJugJz8Kk3q1kNnSFPvmZKm1GRMr0TJQmSv/9A5HICsSk2nRJq
-	 9XFFRkJU68gIgpV+I1tHYNF8KHPv0hwTpBAi1ze5MvSUGW52QoGa8CB2oCwnRS9ef3A==
+	bh=3ZTuMG+eHn9HISzzgq5eGa1L4JOL9VnITkR5a+QyZ4w=;
+	b=wgPwVmEij/R4kWM7CA5qEpv9FjUwdeNekmEMiN4woO9l/f5l8duk4hcqacMJyTbrsSJc
+	 oUELydINIiaObDpkoty2W7RS+r9vPi0QMCFBgCf6kBQDiqXwVzmxq64rITlVcwERA7ZPU
+	 mme6HiFzpxnBPK+d8bT0O21gHRPOd1uHtoprRivkkf1wDYpoSUeUSXz4LbRjRC9wl5xWY
+	 VeivQwziaHqA4aqezN6ekAo7SxExFnmcqybPcN0uN5rlJOR3/YDnusKgOZhWSHHq4b205
+	 1/r0BvWlxCbxsTPVK136ycpAoRwFgP0ZIb3gbeuYSofC4wyu3wsiWvXB8p7U9rqMaaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Gts7jBp3;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=MNCgCCAu;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86E9606A336;
-	Thu, 17 Dec 2026 13:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D86E9606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C679660A383C;
+	Thu, 17 Dec 2026 13:08:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C679660A383C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Gts7jBp3
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=MNCgCCAu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797512940;
-	bh=q8YxitCLXIoiDyHwWcus3cdVy65RpFGHngoEFCcMx6o=;
+	s=mail; t=1797512937;
+	bh=GVr28uN+F8tgrA5tYwHUJ/QWq1a+Qmz3woa1M7t6n6A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Gts7jBp3J5AH0HFjqdHDmSh061+Jef/3S1UwGXBXxbLJG743Qn+AApVpwfBEbpy86
-	 VDCXTg6LeeGK0VA13KGsMKJDH0lNRrhaVz8tWdETTR7u/hfJsrHhAIgTvwuI1pcPsr
-	 FyJjdpxTdhlacl69EXI7vwoKULq2W26mYrrZtFheTNz8a4AeFeDiuqxmgnS3YBiJoX
-	 JlEOgYktf6KSx0AH/RiTGkn3clLN9myY7muTe7Jz6qO1ZxrpI878rENiYlWir902xo
-	 5W+b3eF+eXxVYTefOqeDyyhbwFjYpXANYMgwvOinoSr8IUL8sIjLXklSi9WpRZACqL
-	 QcAbXSKq2J6BA==
+	b=MNCgCCAuBltKfkbE4DIN8B2RNN8qba4IaIpiq2+644EyJ1Kyz6NRA5AqBnX627IEO
+	 bDMJLisHgPRjIgQnJtDaLqXRBAXFyORKBnMK9a6LmSIKe2UZbsv8kZD6d0aYN4OeWe
+	 t0Lros1PDXNl0zLhNUMYhpO7xJlHy/ilushw79mXWhui/Ep0xGfEKw8+4FVVu1uCgb
+	 tiAWb2wJJWzXo9tXlQ286KlEkN/V7ApSfbmcFHip8QWO5sW3A0WbbNktJCjOhSejll
+	 3gh++boMMkdMRH0d3vSrEiMD6BOAZywtUmdwFGOtVJq1AHioVbkaYi7f8atZargWN5
+	 FsyZ8j+esPnGQ==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5484317E1003;
-	Thu, 17 Dec 2026 14:09:00 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 391CA17E0183;
+	Thu, 17 Dec 2026 14:08:57 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 15:08:57 +0200
-Subject: [PATCH v3 24/24] drm/tests: probe-helper: Add .force_ctx()
- callback coverage
+Date: Thu, 17 Dec 2026 15:08:53 +0200
+Subject: [PATCH v3 20/24] drm/tests: hdmi: Add HDMI 2.0 scrambling helpers
+ coverage
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-24-3e838d2231b2@collabora.com>
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-20-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -77,358 +77,830 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The .force_ctx() connector helper callback takes precedence over the
-.force() connector callback when probing a forced connector.
+In order to support test coverage for the scrambling helpers, i.e.
+drm_hdmi_mode_needs_scrambling() and
+drm_connector_hdmi_{enable,disable}_scrambling(), as well as the SCDC
+status monitoring work, provide a fake DDC adapter modelling the SCDC
+register map of a sink, and let __connector_hdmi_init() hook it up to
+the connector, so that the sink side of the scrambling setup can be
+verified.
 
 Add tests to make sure that:
 
-- .force_ctx() is called instead of .force(), with the forced status
-  already set and the connection_mutex held through the acquire context
-- errors other than -EDEADLK don't prevent the connector from being
-  probed
-- .force() is still called when .force_ctx() is not provided
-- -EDEADLK makes the probe back off and retry, while restoring the
-  connector status beforehand, so that the status change gets detected
-
-For the latter, a genuine deadlock is needed, since
-drm_modeset_backoff() expects a contended lock.  Create one with an
-older acquire context in a kthread, which wounds the probe context by
-requesting the connection_mutex while holding a lock that the probe
-context tries to take from .force_ctx().
+- drm_hdmi_mode_needs_scrambling() accounts for the mode, bpc and output
+  format when comparing the TMDS character rate against 340 MHz
+- enabling scrambling configures both the sink and the source, and
+  advertises the source SCDC version, while disabling reverts that
+- enabling scrambling for a mode not needing it clears any stale
+  scrambling setup on the sink side, without involving the source
+- enabling scrambling fails without touching the sink when the source or
+  the sink lack support
+- DDC and source-side failures are reported and rolled back
+- disabling scrambling is a no-op unless enabled, and copes with
+  scrambler_enabled being forced by the driver
+- the monitoring work restores the sink setup when lost, stops once the
+  sink reports scrambling as active, and never touches the DDC bus after
+  the connector got unregistered
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_probe_helper_test.c | 296 ++++++++++++++++++++++++++
- 1 file changed, 296 insertions(+)
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 707 ++++++++++++++++++++-
+ 1 file changed, 700 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/tests/drm_probe_helper_test.c b/drivers/gpu/drm/tests/drm_probe_helper_test.c
-index ebc0392585e7..5d7dc4725518 100644
---- a/drivers/gpu/drm/tests/drm_probe_helper_test.c
-+++ b/drivers/gpu/drm/tests/drm_probe_helper_test.c
-@@ -3,6 +3,9 @@
-  * Kunit test for drm_probe_helper functions
+diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+index 325ad781b531..bfa72824cc16 100644
+--- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+@@ -4,6 +4,9 @@
+  * Kunit test for drm_hdmi_state_helper functions
   */
  
-+#include <linux/completion.h>
-+#include <linux/kthread.h>
++#include <linux/i2c.h>
++#include <linux/workqueue.h>
 +
+ #include <drm/drm_atomic.h>
  #include <drm/drm_atomic_state_helper.h>
- #include <drm/drm_connector.h>
- #include <drm/drm_device.h>
-@@ -11,14 +14,24 @@
- #include <drm/drm_mode.h>
- #include <drm/drm_modes.h>
- #include <drm/drm_modeset_helper_vtables.h>
-+#include <drm/drm_modeset_lock.h>
- #include <drm/drm_probe_helper.h>
+ #include <drm/drm_atomic_uapi.h>
+@@ -19,6 +22,7 @@
  
- #include <kunit/test.h>
+ #include <drm/display/drm_hdmi_helper.h>
+ #include <drm/display/drm_hdmi_state_helper.h>
++#include <drm/display/drm_scdc_helper.h>
  
-+struct drm_probe_helper_contender;
+ #include "../drm_crtc_internal.h"
+ 
+@@ -41,6 +45,14 @@ struct drm_atomic_helper_connector_hdmi_priv {
+ 
+ 	u8 spd_infoframe[HDMI_INFOFRAME_SIZE(SPD)];
+ 	size_t spd_infoframe_len;
 +
- struct drm_probe_helper_test_priv {
- 	struct drm_device *drm;
- 	struct device *dev;
- 	struct drm_connector connector;
++	/* Fake DDC adapter exposing an SCDC register map */
++	struct i2c_adapter ddc;
++	u8 scdc_regs[256];
++	unsigned int scdc_xfer_count;
 +
-+	unsigned int force_count;
-+	unsigned int force_ctx_count;
-+	int force_ctx_ret;
-+	bool force_ctx_locked;
-+	enum drm_connector_status force_ctx_status;
-+	struct drm_probe_helper_contender *contender;
++	unsigned int scrambler_enable_count;
++	unsigned int scrambler_disable_count;
  };
  
- static const struct drm_connector_helper_funcs drm_probe_helper_connector_helper_funcs = {
-@@ -212,6 +225,289 @@ static struct kunit_suite drm_test_connector_helper_tv_get_modes_suite = {
+ #define connector_to_priv(c) \
+@@ -219,13 +231,34 @@ static const struct drm_connector_hdmi_funcs reject_over_165mhz_connector_hdmi_f
+ 	},
+ };
  
- kunit_test_suite(drm_test_connector_helper_tv_get_modes_suite);
+-static int accept_scrambler_enable(struct drm_connector *connector)
++static int count_scrambler_enable(struct drm_connector *connector)
+ {
++	struct drm_atomic_helper_connector_hdmi_priv *priv =
++		connector_to_priv(connector);
++
++	priv->scrambler_enable_count++;
++
+ 	return 0;
+ }
  
+-static int accept_scrambler_disable(struct drm_connector *connector)
++static int err_scrambler_enable(struct drm_connector *connector)
+ {
++	struct drm_atomic_helper_connector_hdmi_priv *priv =
++		connector_to_priv(connector);
++
++	/* Count the invocation even though the callback fails */
++	priv->scrambler_enable_count++;
++
++	return -EIO;
++}
++
++static int count_scrambler_disable(struct drm_connector *connector)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv =
++		connector_to_priv(connector);
++
++	priv->scrambler_disable_count++;
++
+ 	return 0;
+ }
+ 
+@@ -235,8 +268,44 @@ static const struct drm_connector_hdmi_funcs scrambler_connector_hdmi_funcs = {
+ 	.supported_hdmi_ver = HDMI_VERSION_2_0,
+ 	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
+ 	.max_bpc = 8,
+-	.scrambler_enable = accept_scrambler_enable,
+-	.scrambler_disable = accept_scrambler_disable,
++	.scrambler_enable = count_scrambler_enable,
++	.scrambler_disable = count_scrambler_disable,
++	.avi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++	.hdmi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++};
++
++static const struct drm_connector_hdmi_funcs err_scrambler_connector_hdmi_funcs = {
++	.vendor = "Vendor",
++	.product = "Product",
++	.supported_hdmi_ver = HDMI_VERSION_2_0,
++	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
++	.max_bpc = 8,
++	.scrambler_enable = err_scrambler_enable,
++	.scrambler_disable = count_scrambler_disable,
++	.avi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++	.hdmi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++};
++
++static const struct drm_connector_hdmi_funcs hdmi14_scrambler_connector_hdmi_funcs = {
++	.vendor = "Vendor",
++	.product = "Product",
++	.supported_hdmi_ver = HDMI_VERSION_1_4,
++	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
++	.max_bpc = 8,
++	.scrambler_enable = count_scrambler_enable,
++	.scrambler_disable = count_scrambler_disable,
+ 	.avi = {
+ 		.clear_infoframe = accept_infoframe_clear_infoframe,
+ 		.write_infoframe = accept_infoframe_write_infoframe,
+@@ -310,11 +379,119 @@ static const struct drm_encoder_helper_funcs test_encoder_helper_funcs = {
+ 	.atomic_enable = test_encoder_atomic_enable,
+ };
+ 
++#define TEST_SCDC_I2C_ADDR	0x54
++
 +/*
-+ * Runs an acquire context older than the probe one, which first takes @lock,
-+ * then waits to be told to also request the connection_mutex held by the
-+ * probe context.  Being older, it wounds the probe context, which will get
-+ * -EDEADLK as soon as it tries to take @lock.
++ * Minimal SCDC sink model: register reads are expected as a one byte offset
++ * write followed by a read, and register writes as a single message carrying
++ * the offset followed by the data, matching drm_scdc_{read,write}().
 + */
-+struct drm_probe_helper_contender {
-+	struct drm_device *drm;
-+	struct drm_modeset_lock lock;
-+	struct completion locked;
-+	struct completion go;
-+	struct completion done;
-+	int ret;
-+};
-+
-+static int drm_probe_helper_contender_fn(void *data)
++static int fake_scdc_xfer(struct i2c_adapter *adapter,
++			  struct i2c_msg *msgs, int num)
 +{
-+	struct drm_probe_helper_contender *contender = data;
-+	struct drm_modeset_acquire_ctx ctx;
++	struct drm_atomic_helper_connector_hdmi_priv *priv =
++		i2c_get_adapdata(adapter);
++	unsigned int offset;
 +
-+	drm_modeset_acquire_init(&ctx, 0);
++	priv->scdc_xfer_count++;
 +
-+	contender->ret = drm_modeset_lock(&contender->lock, &ctx);
-+	complete(&contender->locked);
++	if (msgs[0].addr != TEST_SCDC_I2C_ADDR || msgs[0].flags & I2C_M_RD ||
++	    !msgs[0].len)
++		return -ENXIO;
 +
-+	if (!contender->ret) {
-+		if (wait_for_completion_timeout(&contender->go, 5 * HZ))
-+			contender->ret =
-+				drm_modeset_lock(&contender->drm->mode_config.connection_mutex,
-+						 &ctx);
-+		else
-+			contender->ret = -ETIMEDOUT;
++	offset = msgs[0].buf[0];
++
++	if (num == 2 && msgs[0].len == 1 &&
++	    msgs[1].addr == TEST_SCDC_I2C_ADDR && msgs[1].flags & I2C_M_RD) {
++		if (offset + msgs[1].len > sizeof(priv->scdc_regs))
++			return -EINVAL;
++
++		memcpy(msgs[1].buf, &priv->scdc_regs[offset], msgs[1].len);
++		return num;
 +	}
 +
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
++	if (num == 1) {
++		if (offset + msgs[0].len - 1 > sizeof(priv->scdc_regs))
++			return -EINVAL;
 +
-+	complete(&contender->done);
-+
-+	return 0;
-+}
-+
-+static struct drm_probe_helper_test_priv *
-+connector_to_probe_priv(struct drm_connector *connector)
-+{
-+	return container_of(connector, struct drm_probe_helper_test_priv, connector);
-+}
-+
-+static void drm_probe_helper_test_force(struct drm_connector *connector)
-+{
-+	connector_to_probe_priv(connector)->force_count++;
-+}
-+
-+static int drm_probe_helper_test_force_ctx(struct drm_connector *connector,
-+					   struct drm_modeset_acquire_ctx *ctx)
-+{
-+	struct drm_probe_helper_test_priv *priv = connector_to_probe_priv(connector);
-+	struct drm_probe_helper_contender *contender = priv->contender;
-+	int ret;
-+
-+	priv->force_ctx_count++;
-+	priv->force_ctx_status = connector->status;
-+	priv->force_ctx_locked =
-+		drm_modeset_is_locked(&connector->dev->mode_config.connection_mutex);
-+
-+	if (contender && priv->force_ctx_count == 1) {
-+		complete(&contender->go);
-+
-+		ret = drm_modeset_lock(&contender->lock, ctx);
-+		if (ret)
-+			return ret;
++		memcpy(&priv->scdc_regs[offset], &msgs[0].buf[1], msgs[0].len - 1);
++		return num;
 +	}
 +
-+	return priv->force_ctx_ret;
++	return -EOPNOTSUPP;
 +}
 +
-+static int drm_probe_helper_test_get_modes(struct drm_connector *connector)
++static u32 fake_scdc_func(struct i2c_adapter *adapter)
 +{
-+	return 0;
++	return I2C_FUNC_I2C;
 +}
 +
-+static const struct drm_connector_helper_funcs drm_probe_helper_force_ctx_helper_funcs = {
-+	.get_modes	= drm_probe_helper_test_get_modes,
-+	.force_ctx	= drm_probe_helper_test_force_ctx,
++static const struct i2c_algorithm fake_ddc_algo = {
++	.master_xfer = fake_scdc_xfer,
++	.functionality = fake_scdc_func,
 +};
 +
-+static const struct drm_connector_helper_funcs drm_probe_helper_force_helper_funcs = {
-+	.get_modes	= drm_probe_helper_test_get_modes,
-+};
-+
-+static const struct drm_connector_funcs drm_probe_helper_force_connector_funcs = {
-+	.force			= drm_probe_helper_test_force,
-+	.atomic_create_state	= drm_atomic_helper_connector_create_state,
-+	.atomic_destroy_state	= drm_atomic_helper_connector_destroy_state,
-+	.atomic_duplicate_state	= drm_atomic_helper_connector_duplicate_state,
-+};
-+
-+static int drm_probe_helper_force_test_init(struct kunit *test)
++static int err_scdc_xfer(struct i2c_adapter *adapter,
++			 struct i2c_msg *msgs, int num)
 +{
-+	struct drm_probe_helper_test_priv *priv;
++	struct drm_atomic_helper_connector_hdmi_priv *priv =
++		i2c_get_adapdata(adapter);
++
++	priv->scdc_xfer_count++;
++
++	return -EIO;
++}
++
++static const struct i2c_algorithm err_ddc_algo = {
++	.master_xfer = err_scdc_xfer,
++	.functionality = fake_scdc_func,
++};
++
++static void i2c_del_adapter_wrapper(void *ptr)
++{
++	i2c_del_adapter(ptr);
++}
++
++static int register_fake_ddc_adapter(struct kunit *test,
++				     const struct i2c_algorithm *algo)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv = test->priv;
++	struct i2c_adapter *ddc = &priv->ddc;
 +	int ret;
 +
-+	priv = kunit_kzalloc(test, sizeof(*priv), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+	test->priv = priv;
++	strscpy(ddc->name, "fake-scdc-ddc", sizeof(ddc->name));
 +
-+	priv->dev = drm_kunit_helper_alloc_device(test);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->dev);
++	ddc->owner = THIS_MODULE;
++	ddc->algo = algo;
++	ddc->dev.parent = priv->drm.dev;
 +
-+	priv->drm = __drm_kunit_helper_alloc_drm_device(test, priv->dev,
-+							sizeof(*priv->drm), 0,
-+							DRIVER_MODESET | DRIVER_ATOMIC);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->drm);
++	i2c_set_adapdata(ddc, priv);
 +
-+	ret = drmm_connector_init(priv->drm, &priv->connector,
-+				  &drm_probe_helper_force_connector_funcs,
-+				  DRM_MODE_CONNECTOR_HDMIA,
-+				  NULL);
++	ret = i2c_add_adapter(ddc);
++	if (ret)
++		return ret;
++
++	return kunit_add_action_or_reset(test, i2c_del_adapter_wrapper, ddc);
++}
++
++/*
++ * The SCDC monitoring work may still be pending when a test completes, make
++ * sure it is gone before the DDC adapter gets removed.
++ */
++static void cancel_scdc_work_wrapper(void *ptr)
++{
++	struct drm_connector *connector = ptr;
++
++	if (connector->hdmi.scdc_work_initialized)
++		cancel_delayed_work_sync(&connector->hdmi.scdc_work);
++}
++
+ static
+ struct drm_atomic_helper_connector_hdmi_priv *
+ __connector_hdmi_init(struct kunit *test,
+ 		      const struct drm_connector_hdmi_funcs *hdmi_funcs,
+-		      const void *edid_data, size_t edid_len)
++		      const void *edid_data, size_t edid_len,
++		      const struct i2c_algorithm *ddc_algo)
+ {
+ 	struct drm_atomic_helper_connector_hdmi_priv *priv;
+ 	struct drm_connector *conn;
+@@ -356,12 +533,19 @@ __connector_hdmi_init(struct kunit *test,
+ 	conn->ycbcr_420_allowed = !!(hdmi_funcs->supported_formats &
+ 				     BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420));
+ 
++	ret = register_fake_ddc_adapter(test, ddc_algo);
 +	KUNIT_ASSERT_EQ(test, ret, 0);
 +
-+	drm_connector_helper_add(&priv->connector,
-+				 &drm_probe_helper_force_ctx_helper_funcs);
+ 	priv->hdmi_funcs = *hdmi_funcs;
+ 	ret = drmm_connector_hdmi_init(drm, conn,
+ 				       &dummy_connector_funcs,
+ 				       &priv->hdmi_funcs,
+ 				       DRM_MODE_CONNECTOR_HDMIA,
+-				       NULL);
++				       &priv->ddc);
++	KUNIT_ASSERT_EQ(test, ret, 0);
 +
-+	priv->connector.force = DRM_FORCE_ON;
++	ret = kunit_add_action_or_reset(test, cancel_scdc_work_wrapper,
++					conn);
+ 	KUNIT_ASSERT_EQ(test, ret, 0);
+ 
+ 	drm_connector_helper_add(conn, &dummy_connector_helper_funcs);
+@@ -379,7 +563,10 @@ __connector_hdmi_init(struct kunit *test,
+ }
+ 
+ #define drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test, funcs, edid)	\
+-	__connector_hdmi_init(test, funcs, edid, ARRAY_SIZE(edid))
++	__connector_hdmi_init(test, funcs, edid, ARRAY_SIZE(edid), &fake_ddc_algo)
 +
-+	return 0;
++#define drm_kunit_helper_connector_hdmi_init_with_ddc_algo(test, funcs, edid, algo) \
++	__connector_hdmi_init(test, funcs, edid, ARRAY_SIZE(edid), algo)
+ 
+ static
+ struct drm_atomic_helper_connector_hdmi_priv *
+@@ -4126,13 +4313,519 @@ static struct kunit_suite drm_atomic_helper_connector_hdmi_infoframes_test_suite
+ 	.test_cases	= drm_atomic_helper_connector_hdmi_infoframes_tests,
+ };
+ 
++struct drm_hdmi_mode_needs_scrambling_test {
++	const char *desc;
++	u8 vic;
++	unsigned int bpc;
++	enum drm_output_color_format fmt;
++	bool expected;
++};
++
++static const struct drm_hdmi_mode_needs_scrambling_test
++drm_hdmi_mode_needs_scrambling_params[] = {
++	{ "1080p60 RGB 8bpc",     16,  8, DRM_OUTPUT_COLOR_FORMAT_RGB444,   false },
++	{ "2160p30 RGB 8bpc",     95,  8, DRM_OUTPUT_COLOR_FORMAT_RGB444,   false },
++	{ "2160p30 RGB 10bpc",    95, 10, DRM_OUTPUT_COLOR_FORMAT_RGB444,   true },
++	{ "2160p30 YUV422 12bpc", 95, 12, DRM_OUTPUT_COLOR_FORMAT_YCBCR422, false },
++	{ "2160p60 RGB 8bpc",     97,  8, DRM_OUTPUT_COLOR_FORMAT_RGB444,   true },
++	{ "2160p60 YUV420 8bpc",  97,  8, DRM_OUTPUT_COLOR_FORMAT_YCBCR420, false },
++	{ "2160p60 YUV420 12bpc", 97, 12, DRM_OUTPUT_COLOR_FORMAT_YCBCR420, true },
++};
++
++static void
++drm_hdmi_mode_needs_scrambling_desc(const struct drm_hdmi_mode_needs_scrambling_test *t,
++				    char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
 +}
 +
-+static int drm_probe_helper_test_probe(struct drm_probe_helper_test_priv *priv)
++KUNIT_ARRAY_PARAM(drm_hdmi_mode_needs_scrambling, drm_hdmi_mode_needs_scrambling_params,
++		  drm_hdmi_mode_needs_scrambling_desc);
++
++/*
++ * Test that drm_hdmi_mode_needs_scrambling() requires scrambling only when the
++ * TMDS character rate resulting from the mode, bpc and output format exceeds
++ * 340 MHz.
++ */
++static void drm_test_hdmi_mode_needs_scrambling(struct kunit *test)
 +{
-+	int count;
++	const struct drm_hdmi_mode_needs_scrambling_test *params = test->param_value;
++	struct drm_display_mode *mode;
++	struct drm_device *drm;
++	struct device *dev;
 +
-+	mutex_lock(&priv->drm->mode_config.mutex);
++	dev = drm_kunit_helper_alloc_device(test);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
 +
-+	count = drm_helper_probe_single_connector_modes(&priv->connector, 1920, 1080);
++	drm = __drm_kunit_helper_alloc_drm_device(test, dev, sizeof(*drm), 0,
++						  DRIVER_MODESET);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, drm);
 +
-+	mutex_unlock(&priv->drm->mode_config.mutex);
++	mode = drm_kunit_display_mode_from_cea_vic(test, drm, params->vic);
++	KUNIT_ASSERT_NOT_NULL(test, mode);
 +
-+	return count;
++	KUNIT_EXPECT_EQ(test,
++			drm_hdmi_mode_needs_scrambling(mode, params->bpc, params->fmt),
++			params->expected);
++}
++
++#define SCDC_TMDS_CONFIG_SCRAMBLED \
++	(SCDC_SCRAMBLING_ENABLE | SCDC_TMDS_BIT_CLOCK_RATIO_BY_40)
++
++/*
++ * drm_connector_hdmi_enable_scrambling() arms the SCDC monitoring work with
++ * a delay. Cancel it, so that the test alone controls when the work runs,
++ * whether or not it has already done so. As the fake sink never reports
++ * scrambling as active, a past run leaves the sink setup unchanged.
++ */
++static void scdc_test_stop_work(struct drm_connector *connector)
++{
++	cancel_delayed_work_sync(&connector->hdmi.scdc_work);
++}
++
++static void scdc_test_run_work(struct drm_connector *connector)
++{
++	struct work_struct *work = &connector->hdmi.scdc_work.work;
++
++	work->func(work);
 +}
 +
 +/*
-+ * Test that probing a forced connector calls .force_ctx(), in favour of
-+ * .force(), with the forced status already set and the connection_mutex held
-+ * through the acquire context.
++ * Test that enabling scrambling configures both the sink, through SCDC, and
++ * the source, advertises the source SCDC version and starts monitoring the
++ * sink status, while disabling it reverts all of that.
 + */
-+static void drm_test_probe_helper_force_ctx(struct kunit *test)
++static void drm_test_hdmi_scrambling_enable_disable(struct kunit *test)
 +{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_connector_state *conn_state;
++	struct drm_connector *conn;
++	int ret;
 +
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_GT(test, count, 0);
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&scrambler_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
 +
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->force_count, 0);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
-+	KUNIT_EXPECT_TRUE(test, priv->force_ctx_locked);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++	priv->scdc_regs[SCDC_SINK_VERSION] = 1;
++
++	conn = &priv->connector;
++	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
++
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
++
++	conn_state->hdmi.scrambler_needed = true;
++
++	ret = drm_connector_hdmi_enable_scrambling(conn, conn_state);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_SOURCE_VERSION], 1);
++	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_TMDS_CONFIG],
++			SCDC_TMDS_CONFIG_SCRAMBLED);
++	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->scrambler_disable_count, 0);
++	KUNIT_EXPECT_TRUE(test, conn->hdmi.scrambler_enabled);
++	/* The work may be executing already, i.e. not pending */
++	KUNIT_EXPECT_TRUE(test, work_busy(&conn->hdmi.scdc_work.work));
++
++	ret = drm_connector_hdmi_disable_scrambling(conn);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_TMDS_CONFIG], 0);
++	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->scrambler_disable_count, 1);
++	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
++	KUNIT_EXPECT_FALSE(test, delayed_work_pending(&conn->hdmi.scdc_work));
 +}
 +
 +/*
-+ * Test that probing a connector forced off calls .force_ctx() with the
-+ * disconnected status set.
++ * Test that enabling scrambling for a mode that doesn't need it leaves the
++ * source alone, but clears any stale scrambling setup on the sink side.
 + */
-+static void drm_test_probe_helper_force_ctx_off(struct kunit *test)
++static void drm_test_hdmi_scrambling_enable_not_needed(struct kunit *test)
 +{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_connector_state *conn_state;
++	struct drm_connector *conn;
++	int ret;
 +
-+	priv->connector.force = DRM_FORCE_OFF;
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&scrambler_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
 +
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_EQ(test, count, 0);
++	priv->scdc_regs[SCDC_TMDS_CONFIG] = SCDC_TMDS_CONFIG_SCRAMBLED;
 +
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_disconnected);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_disconnected);
++	conn = &priv->connector;
++	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
++
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
++
++	KUNIT_ASSERT_FALSE(test, conn_state->hdmi.scrambler_needed);
++
++	ret = drm_connector_hdmi_enable_scrambling(conn, conn_state);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_TMDS_CONFIG], 0);
++	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 0);
++	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
++	KUNIT_EXPECT_FALSE(test, conn->hdmi.scdc_work_initialized);
 +}
 +
 +/*
-+ * Test that a .force_ctx() error other than -EDEADLK doesn't prevent the
-+ * forced connector from being probed.
++ * Test that enabling scrambling fails without touching the sink when the
++ * source doesn't support it.
 + */
-+static void drm_test_probe_helper_force_ctx_error(struct kunit *test)
++static void drm_test_hdmi_scrambling_enable_source_unsupported(struct kunit *test)
 +{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_connector_state *conn_state;
++	struct drm_connector *conn;
++	int ret;
 +
-+	priv->force_ctx_ret = -EIO;
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&hdmi14_scrambler_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
 +
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_GT(test, count, 0);
++	conn = &priv->connector;
++	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
 +
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
++
++	conn_state->hdmi.scrambler_needed = true;
++
++	ret = drm_connector_hdmi_enable_scrambling(conn, conn_state);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++
++	KUNIT_EXPECT_EQ(test, priv->scdc_xfer_count, 0);
++	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 0);
++	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
 +}
 +
 +/*
-+ * Test that a .force_ctx() returning -EDEADLK makes the probe back off and
-+ * retry, while restoring the connector status beforehand, so that the status
-+ * change still gets detected.
++ * Test that enabling scrambling fails without touching the sink when the
++ * sink doesn't support it.
 + */
-+static void drm_test_probe_helper_force_ctx_deadlock(struct kunit *test)
++static void drm_test_hdmi_scrambling_enable_sink_unsupported(struct kunit *test)
 +{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	struct drm_probe_helper_contender *contender;
-+	struct task_struct *task;
-+	int count = 0;
-+	bool done;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_connector_state *conn_state;
++	struct drm_connector *conn;
++	int ret;
 +
-+	KUNIT_ASSERT_EQ(test, priv->connector.status, connector_status_unknown);
-+	KUNIT_ASSERT_FALSE(test, priv->drm->mode_config.delayed_event);
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&scrambler_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
 +
-+	contender = kunit_kzalloc(test, sizeof(*contender), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, contender);
++	conn = &priv->connector;
++	KUNIT_ASSERT_FALSE(test, conn->display_info.hdmi.scdc.scrambling.supported);
 +
-+	contender->drm = priv->drm;
-+	drm_modeset_lock_init(&contender->lock);
-+	init_completion(&contender->locked);
-+	init_completion(&contender->go);
-+	init_completion(&contender->done);
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
 +
-+	task = kthread_run(drm_probe_helper_contender_fn, contender,
-+			   "drm-probe-contender");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, task);
++	conn_state->hdmi.scrambler_needed = true;
 +
-+	/* Make sure the contender context is the older one */
-+	wait_for_completion(&contender->locked);
-+	if (!contender->ret) {
-+		priv->contender = contender;
-+		count = drm_probe_helper_test_probe(priv);
-+	}
++	ret = drm_connector_hdmi_enable_scrambling(conn, conn_state);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
 +
-+	/* The contender must be gone before releasing its resources */
-+	done = wait_for_completion_timeout(&contender->done, 10 * HZ);
-+	KUNIT_ASSERT_TRUE(test, done);
-+	KUNIT_ASSERT_EQ(test, contender->ret, 0);
-+
-+	KUNIT_EXPECT_GT(test, count, 0);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 2);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
-+	KUNIT_EXPECT_TRUE(test, priv->drm->mode_config.delayed_event);
++	KUNIT_EXPECT_EQ(test, priv->scdc_xfer_count, 0);
++	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 0);
++	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
 +}
 +
 +/*
-+ * Test that probing a forced connector still calls .force() when no
-+ * .force_ctx() is provided.
++ * Test that a failure to enable scrambling because of a DDC communication
++ * error is reported and the source is left alone.
 + */
-+static void drm_test_probe_helper_force(struct kunit *test)
++static void drm_test_hdmi_scrambling_enable_ddc_error(struct kunit *test)
 +{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_connector_state *conn_state;
++	struct drm_connector *conn;
++	int ret;
 +
-+	drm_connector_helper_add(&priv->connector,
-+				 &drm_probe_helper_force_helper_funcs);
++	priv = drm_kunit_helper_connector_hdmi_init_with_ddc_algo(test,
++				&scrambler_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz,
++				&err_ddc_algo);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
 +
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_GT(test, count, 0);
++	conn = &priv->connector;
++	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
 +
-+	KUNIT_EXPECT_EQ(test, priv->force_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 0);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
++
++	conn_state->hdmi.scrambler_needed = true;
++
++	ret = drm_connector_hdmi_enable_scrambling(conn, conn_state);
++	KUNIT_EXPECT_LT(test, ret, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 0);
++	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
++	KUNIT_EXPECT_FALSE(test, delayed_work_pending(&conn->hdmi.scdc_work));
 +}
 +
-+static struct kunit_case drm_test_probe_helper_force_tests[] = {
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx),
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx_off),
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx_error),
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx_deadlock),
-+	KUNIT_CASE(drm_test_probe_helper_force),
++/*
++ * Test that a failure to enable scrambling on the source side is reported,
++ * and the sink scrambling setup and status monitoring are rolled back.
++ */
++static void drm_test_hdmi_scrambling_enable_source_error(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_connector_state *conn_state;
++	struct drm_connector *conn;
++	int ret;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&err_scrambler_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	conn = &priv->connector;
++	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
++
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
++
++	conn_state->hdmi.scrambler_needed = true;
++
++	ret = drm_connector_hdmi_enable_scrambling(conn, conn_state);
++	KUNIT_EXPECT_EQ(test, ret, -EIO);
++
++	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_TMDS_CONFIG], 0);
++	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
++	KUNIT_EXPECT_FALSE(test, delayed_work_pending(&conn->hdmi.scdc_work));
++}
++
++/*
++ * Test that disabling scrambling when it isn't enabled is a no-op.
++ */
++static void drm_test_hdmi_scrambling_disable_not_enabled(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_connector *conn;
++	int ret;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&scrambler_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	priv->scdc_regs[SCDC_TMDS_CONFIG] = SCDC_TMDS_CONFIG_SCRAMBLED;
++
++	conn = &priv->connector;
++	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
++
++	ret = drm_connector_hdmi_disable_scrambling(conn);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->scdc_xfer_count, 0);
++	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_TMDS_CONFIG],
++			SCDC_TMDS_CONFIG_SCRAMBLED);
++	KUNIT_EXPECT_EQ(test, priv->scrambler_disable_count, 0);
++}
++
++/*
++ * Test that disabling scrambling works when scrambler_enabled has been forced
++ * by the driver to get a disable at boot, i.e. without going through the
++ * enable path that sets up the status monitoring work.
++ */
++static void drm_test_hdmi_scrambling_disable_forced(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_connector *conn;
++	int ret;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&scrambler_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	conn = &priv->connector;
++	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
++
++	priv->scdc_regs[SCDC_TMDS_CONFIG] = SCDC_TMDS_CONFIG_SCRAMBLED;
++	WRITE_ONCE(conn->hdmi.scrambler_enabled, true);
++
++	ret = drm_connector_hdmi_disable_scrambling(conn);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_TMDS_CONFIG], 0);
++	KUNIT_EXPECT_EQ(test, priv->scrambler_disable_count, 1);
++	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
++	KUNIT_EXPECT_FALSE(test, conn->hdmi.scdc_work_initialized);
++}
++
++/*
++ * Test that the status monitoring work restores the sink scrambling setup
++ * when the sink reports scrambling as inactive, and keeps monitoring.
++ */
++static void drm_test_hdmi_scrambling_work_restore(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_connector_state *conn_state;
++	struct drm_connector *conn;
++	int ret;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&scrambler_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	conn = &priv->connector;
++	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
++
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
++
++	conn_state->hdmi.scrambler_needed = true;
++
++	ret = drm_connector_hdmi_enable_scrambling(conn, conn_state);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	scdc_test_stop_work(conn);
++
++	/* Simulate the sink lost its SCDC setup */
++	priv->scdc_regs[SCDC_TMDS_CONFIG] = 0;
++	priv->scdc_regs[SCDC_SCRAMBLER_STATUS] = 0;
++
++	scdc_test_run_work(conn);
++
++	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_TMDS_CONFIG],
++			SCDC_TMDS_CONFIG_SCRAMBLED);
++	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 1);
++	/* The re-armed work may be executing already, i.e. not pending */
++	KUNIT_EXPECT_TRUE(test, work_busy(&conn->hdmi.scdc_work.work));
++
++	ret = drm_connector_hdmi_disable_scrambling(conn);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++}
++
++/*
++ * Test that the status monitoring work leaves the sink alone and stops
++ * monitoring once the sink reports scrambling as active.
++ */
++static void drm_test_hdmi_scrambling_work_active(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_connector_state *conn_state;
++	struct drm_connector *conn;
++	unsigned int xfer_count;
++	int ret;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&scrambler_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	conn = &priv->connector;
++	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
++
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
++
++	conn_state->hdmi.scrambler_needed = true;
++
++	ret = drm_connector_hdmi_enable_scrambling(conn, conn_state);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	scdc_test_stop_work(conn);
++
++	priv->scdc_regs[SCDC_SCRAMBLER_STATUS] = SCDC_SCRAMBLING_STATUS;
++	xfer_count = priv->scdc_xfer_count;
++
++	scdc_test_run_work(conn);
++
++	/* Only the status register has been read */
++	KUNIT_EXPECT_EQ(test, priv->scdc_xfer_count, xfer_count + 1);
++	KUNIT_EXPECT_FALSE(test, delayed_work_pending(&conn->hdmi.scdc_work));
++
++	ret = drm_connector_hdmi_disable_scrambling(conn);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++}
++
++/*
++ * Test that the status monitoring work never accesses the DDC bus once the
++ * connector got unregistered, as the adapter may already be gone.
++ */
++static void drm_test_hdmi_scrambling_work_unregistered(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_connector_state *conn_state;
++	struct drm_connector *conn;
++	unsigned int xfer_count;
++	int ret;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&scrambler_connector_hdmi_funcs,
++				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	conn = &priv->connector;
++	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
++
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
++
++	conn_state->hdmi.scrambler_needed = true;
++
++	ret = drm_connector_hdmi_enable_scrambling(conn, conn_state);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	scdc_test_stop_work(conn);
++
++	conn->registration_state = DRM_CONNECTOR_UNREGISTERED;
++	xfer_count = priv->scdc_xfer_count;
++
++	scdc_test_run_work(conn);
++
++	KUNIT_EXPECT_EQ(test, priv->scdc_xfer_count, xfer_count);
++	KUNIT_EXPECT_FALSE(test, delayed_work_pending(&conn->hdmi.scdc_work));
++
++	conn->registration_state = DRM_CONNECTOR_INITIALIZING;
++
++	ret = drm_connector_hdmi_disable_scrambling(conn);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++}
++
++static struct kunit_case drm_atomic_helper_connector_hdmi_scrambling_tests[] = {
++	KUNIT_CASE_PARAM(drm_test_hdmi_mode_needs_scrambling,
++			 drm_hdmi_mode_needs_scrambling_gen_params),
++	KUNIT_CASE(drm_test_hdmi_scrambling_enable_disable),
++	KUNIT_CASE(drm_test_hdmi_scrambling_enable_not_needed),
++	KUNIT_CASE(drm_test_hdmi_scrambling_enable_source_unsupported),
++	KUNIT_CASE(drm_test_hdmi_scrambling_enable_sink_unsupported),
++	KUNIT_CASE(drm_test_hdmi_scrambling_enable_ddc_error),
++	KUNIT_CASE(drm_test_hdmi_scrambling_enable_source_error),
++	KUNIT_CASE(drm_test_hdmi_scrambling_disable_not_enabled),
++	KUNIT_CASE(drm_test_hdmi_scrambling_disable_forced),
++	KUNIT_CASE(drm_test_hdmi_scrambling_work_restore),
++	KUNIT_CASE(drm_test_hdmi_scrambling_work_active),
++	KUNIT_CASE(drm_test_hdmi_scrambling_work_unregistered),
 +	{ }
 +};
 +
-+static struct kunit_suite drm_test_probe_helper_force_suite = {
-+	.name = "drm_probe_helper_force",
-+	.init = drm_probe_helper_force_test_init,
-+	.test_cases = drm_test_probe_helper_force_tests,
++static struct kunit_suite drm_atomic_helper_connector_hdmi_scrambling_test_suite = {
++	.name		= "drm_atomic_helper_connector_hdmi_scrambling",
++	.test_cases	= drm_atomic_helper_connector_hdmi_scrambling_tests,
 +};
 +
-+kunit_test_suite(drm_test_probe_helper_force_suite);
-+
- MODULE_AUTHOR("Maxime Ripard <maxime@cerno.tech>");
- MODULE_DESCRIPTION("Kunit test for drm_probe_helper functions");
+ kunit_test_suites(
+ 	&drm_atomic_helper_connector_hdmi_check_test_suite,
+ 	&drm_atomic_helper_connector_hdmi_reset_test_suite,
+ 	&drm_atomic_helper_connector_hdmi_mode_valid_test_suite,
+ 	&drm_atomic_helper_connector_hdmi_infoframes_test_suite,
++	&drm_atomic_helper_connector_hdmi_scrambling_test_suite,
+ );
+ 
+ MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
++MODULE_AUTHOR("Cristian Ciocaltea <cristian.ciocaltea@collabora.com>");
+ MODULE_DESCRIPTION("Kunit test for drm_hdmi_state_helper functions");
  MODULE_LICENSE("GPL");
 
 -- 
