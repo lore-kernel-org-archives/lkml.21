@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501245;
-	b=L56Q7RFUOGCJvdLGzQEZJ/Dn2JzSi3ouBkc8cnAxM64tCR+L9QpzPEg9LCVNY5ZUGyla
-	 U3is16tuUrxybfSyr1x696z5CWzUJOgRp5KTXdFKjrwtyxExFRNzNAkm/3ZGM8XY6qlIu
-	 DTgUcYN9c6b7WlollAAs7QqF/+8pI+VVj5VDTRWiAcMK8xIdJZV3415271BICnNECu8zG
-	 87Uwbr/pUpHcdvhQCZYUEPBUlx70R6GA2b22fDFiKLhzK9uFLLBbdJCO+hJulcLMx36Xu
-	 RDy8dNgytNRkHuuB48ytSzwMTxJziAfLfwcxiINGQ41TNx6SNvtyof33jUOLhTUiW6g==
+	t=1797501241;
+	b=zmdoIcdm2a6Y9eHHDvPqbnZtbZcmBhrf3KMp/zY+kRTzeO7on/JhzKlTmtnaQgKzphiB
+	 iv+i66+72hg7LpKcIQlPPeHzyzy1tMGHLHX9kPoJosBRrfaGGUAMwCgZS4Iv+5owAeLK3
+	 /1zex+ETfthLPVRrzz1PQoMiP7p/YVZj4xmzrwGpw4xCIGOv4Beq++RT7U0EUVbzVTpE2
+	 I+2K889Jo17IfQg7vzDeZUAl1C40JxRUPuC3fONDsugvwwHRhPJz7usnaKiLtbs+ltg6F
+	 oCYOQmgW7nKs6RHRt0JdQBl4tjTsYIRtvRwftIB0Pg0mienHswxMOEPlvwynkvL4xtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501241;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=MBWkF1Y8Q9cN1JlVkF8wr3rc4yWi6QUv0GpcIS7VQWs=;
-	b=AouR35WTQmbgqTxaqldSidG5wIu9S5Pi72Fsw2MVhPjVOlfqIEcamGQ3gcXC0Lp/8EKn
-	 Bnh+pIvzTKsDS/pR4rJIC9R0O9+JSmNfvAJx9GQEp6SNAz6GVy0ErJXvUqM0sGJvsA+7d
-	 C4PK7oGJWhwBaYkaftBu58MgkMhKBK8bqjDLSM2GcRGuKipI54LwJzoVdQATw902+sHlj
-	 DTzc8klT2IlbhoOBpHxoYZSMwrD2TlhtsYoWXLRYyp/H3zwDRUkondpJHeCgJfcoAMCdW
-	 oEFC3f8jaobpAWzptuOCzBtYDlnowYjPQ1hpgFL0f7HGlKTZw9bYenanyxq9gv6uVhQ==
+	bh=oJvAHbeeXex0zDLPUwcxlCXNJPy7OSWyXbodUNLPsXY=;
+	b=LwMV1LYY3pTytSftVEQGqLeGGAqpGi/c0lcFMQ3HO5LaEop19bwqp1yEfsLQ5iIshJCy
+	 4cUbk37lTwhC/FxoCQ0eFWLEbzvxynngJAOB/3/F2FErkE7HaE/EkCgI1yHA6tq8ysERT
+	 /i1pzIYuBJZzhbM/c5Ta7DMsbwRfJavhq0edBezkM0fTEZSMCGpZ4IM0jfyyXnFGaTMgd
+	 DSXBmbTpwyrMNeJeprYS9jf372oiF0OHCSzg51SNAbLMM9PZdQCTJIw+2BD272jlF/cdD
+	 NH5w/gAUFJTEJ0PZCaV+gPKauZSxli/N+O9ZTzUINeA0hgnyxuOf2rwInanWgnU2elg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=EbNtVbbs;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=UnJBJDC8;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FBE60A5BD1;
-	Thu, 17 Dec 2026 09:54:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68FBE60A5BD1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B3A5606A6A0;
+	Thu, 17 Dec 2026 09:54:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B3A5606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=EbNtVbbs
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=UnJBJDC8
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9BE9B1F1A;
-	Thu, 17 Dec 2026 10:51:06 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id B85261716;
+	Thu, 17 Dec 2026 10:51:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501067;
-	bh=sL8DHfLw+k5eWzzECLxAXkdZV7OVNX6kash7tsV5dxQ=;
+	s=mail; t=1797501063;
+	bh=TpfzHVA4QljoNLLq9uKUa4cvfX8yDEaF0vmvNbhPcKc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=EbNtVbbszkUGU+2quXFnZ8MPMFtfUHC9GxXAI/rsxkx2qxGxYwUhuKF0P4SQu/7Fj
-	 fE540/zU3e+WVpSNHF/ukW5RzPiih2ymWEsR+CWi5p8BDnLGX6fAjZoCUe59It6Aok
-	 MYUdvG9K1faM/gLaCDJSakmAm7ZkP7BBNe8eETB8=
+	b=UnJBJDC8t3tbihMzRW0d0GniAtTnomvG66oLdm6bSzRnek3tGog+ozyt5+3MnhpJl
+	 pGmn/v/dNnPSjM68Wqq89B1Ge1IEipPJD1SH3aRzc8Wf1gElsoXCgViZtPaA9lGlxi
+	 ZIfFiFm4OTRmLiY6p06sP4nHN/UhYX018l17YBMw=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:33 +0100
-Subject: [PATCH v3 20/24] media: v4l2-subdev: Validate media links with
- context
+Date: Thu, 17 Dec 2026 10:53:30 +0100
+Subject: [PATCH v3 17/24] media: v4l2-subdev: Get state from context
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-20-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-17-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -87,367 +86,69 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13144;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1834;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=sL8DHfLw+k5eWzzECLxAXkdZV7OVNX6kash7tsV5dxQ=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EZBUk921anQKZ3jCSbGrTVJGVihoAmNWa0a
- v2Lwv2Q4XaJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGQAKCRByNAaPFqFW
- POWSD/9L66PfQk5jB4X/B5z7s5p7C6ZW7XxSTE7+h0J+BpJPc/WdF6W/B7zJBhGIa7LS7eRgXOJ
- YIMz6KbrcyffutD/HuTcg39TVaDV/Mf5l5/0Ylqn9op7QUsXdkIt6M0NHnZF8uYAMpIgE89dNNH
- wGgpYhjUzRi1smHj9wbyN76T6+dDOF7LU4Eta3nRQiLEAb1xpnGQxbQY7IoHj+r3gOw4wSsqQtj
- bnl/Qg4+71HUFq4Lw0W31QaNpkYmj0HA/gezEPvC5hPR9+KWpTF15FOwYaW4vye0ehQxEVQMV48
- janDlFydP7fWtBylWkrmaNAW8quzSlfVtuRgVM7f3UwEb6bjjqhMgqwIywQoubBFY3EbxWf+zOM
- 8sDLVD5qSj97YqGlAMrRChspAnCxI/y41/5ecSSXU/nauRloR97nSuQtnqgPl/wqQ3vfHOjlq13
- PwpVaDhL5BGJ18CLmlRNnjauoLMI0iTBtBJNxPKh6cY15ABzoAMonTS4Nqnc0qkpuucoWhXNTgm
- qvI+YeN3tVV5mu/6yNOFeax9hzObbM9BvUKrtbTrsKFM9joWbptDSzYxpf1n+EFM+XYBAwNy2nb
- 5G78IuDszHuT5RTuP0f8z5+AEXoTdQBRis2T0RxJmTlgD9IY+EmrdkePqA7w2mwTm3Z+zmNMihj
- 7l/oswU4+/typdw==
+ bh=TpfzHVA4QljoNLLq9uKUa4cvfX8yDEaF0vmvNbhPcKc=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EZ8ae45XCI3rg1pXXLbGpdE95TCYAN5BCyg
+ pZXTGt8mDCJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGQAKCRByNAaPFqFW
+ PJxZD/9Uxl4wKO+2pt1PwU3n3FBN6XDkTCGI2DvqcWoWJbpCbp/KQTy2ubUj48IMSIm2SxmPUNf
+ TN3gSXFqLIK7R3jn64rzsghAj1mLDsLT2bfXv0hsZvMIjM7hgkusPuAbQARUfYQCatD+4c5DMXn
+ YmT/PjnWJc0TbtZQaaiUlx8eSXrZQNRdvQckeiXQU5tpYulMsfjQBH1WMihJxw21sMkYnlbmTcf
+ jf/sOFm97C28QJJdsMGfibURLjdlWpqhucLWKzEx0qR/OPwXtxEIQ+oAnqCwgFeklzvm+FZuvDa
+ aXwk6sEgaLBUdYqurZ7o1GIKKCpvC8a8u3kysnFVCZnRnKIw/lCtoTawxCH0WsjNd2+bid1d/SS
+ in3PSNQyYpUV1ieyS4Jt7Wr0grj5jsk5kwm2BvVHMB4EnDfYE5Zhyer1PdE9O+5Jw+gyPpikHWG
+ VmU5UWlsLnx35g9dq7C+5XfMXsVClvS4kEK1KwRf/UbsQzI0c3Ev0k32hQ787YenUt5E7QIb7cB
+ xEJMIh4UiRm05CaCjwl8sYHZl6mPCY+F9qR4+zt9l5rcCRBe7053bi1eHGoEFwV+duh1r/sFSna
+ qTwGRw0uWxGtanOg93gM5QPoUuyTPIHzDtEirOgGkf4zBYB+IVW+okCSyBHXw2pVo9Gp2tl1zG0
+ nlUXEoe7rdIfIwg==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 
-The v4l2-subdev.c file provides an helper for subdevs to implement
-the media entity .link_validate() operation which can be used by
-subdevice drivers.
+The V4L2 subdev ioctl handler retrieves the correct subdev
+state inspecting the 'which' field of the ioctl argument.
 
-Provide an 'overload' of the v4l2_subdev_link_validate() function
-that supports contexts to be used by context-aware subdev drivers to
-implement .link_validate_context().
+So far the subdev state either come from the file handle in case of
+V4L2_SUBDEV_FORMAT_TRY or from the active state stored in the subdev
+directly in case of V4L2_SUBDEV_FORMAT_ACTIVE.
 
-When v4l2_subdev_link_validate() is used to validate a subdev-to-subdev
-link, propagate the media_device_context to all the call chain and
-introduce (and use) helpers to get the subdevice state from either the
-context or the subdev in case no context is available.
+With the introduction of multi-contexts support, there will be a subdev
+state associated to each bound context. If we have a valid context,
+use the state from there in case of V4L2_SUBDEV_FORMAT_ACTIVE, and
+default to the subdev active state in case the context is not valid.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/v4l2-core/v4l2-subdev.c | 148 +++++++++++++++++++++++++++-------
- include/media/v4l2-subdev.h           |  33 +++++++-
- 2 files changed, 150 insertions(+), 31 deletions(-)
+ drivers/media/v4l2-core/v4l2-subdev.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-index decee0aeb6e6..fa0625e4de65 100644
+index 3f94928098de..decee0aeb6e6 100644
 --- a/drivers/media/v4l2-core/v4l2-subdev.c
 +++ b/drivers/media/v4l2-core/v4l2-subdev.c
-@@ -1548,6 +1548,71 @@ int v4l2_subdev_get_fwnode_pad_1_to_1(struct media_entity *entity,
- }
- EXPORT_SYMBOL_GPL(v4l2_subdev_get_fwnode_pad_1_to_1);
+@@ -783,9 +783,20 @@ subdev_ioctl_get_state(struct v4l2_subdev *sd, struct v4l2_subdev_fh *subdev_fh,
+ 		break;
+ 	}
  
-+/*
-+ * Retrieve the subdevice state from the media device context or,
-+ * if there is no context, use the active state from the subdevice.
-+ *
-+ * These three functions wraps the usual subdev state helpers:
-+ *
-+ * - get_unlocked
-+ * - get_locked
-+ * - lock_and_get
-+ */
+-	return which == V4L2_SUBDEV_FORMAT_TRY ?
+-			     subdev_fh->state :
+-			     v4l2_subdev_get_unlocked_active_state(sd);
++	/*
++	 * If which is FORMAT_TRY return the state stored in the file handle.
++	 * If a context has been allocated because the subdev has been bound
++	 * then return the state stored in the context. Otherwise default to the
++	 * subdevice active state.
++	 */
 +
-+static struct v4l2_subdev_state *
-+v4l2_subdev_get_unlocked_state_from_mdev_ctx(struct v4l2_subdev *sd,
-+					     struct media_device_context *mdev_ctx)
-+{
-+	struct v4l2_subdev_context *ctx = NULL;
++	if (which == V4L2_SUBDEV_FORMAT_TRY)
++		return subdev_fh->state;
 +
-+	if (mdev_ctx) {
-+		ctx =  v4l2_subdev_context_get(mdev_ctx, sd);
-+		if (WARN_ON(!ctx))
-+			return NULL;
-+	}
-+
-+	if (ctx)
-+		return v4l2_subdev_get_unlocked_active_state(ctx);
++	if (subdev_fh->context)
++		return v4l2_subdev_get_unlocked_active_state(subdev_fh->context);
 +
 +	return v4l2_subdev_get_unlocked_active_state(sd);
-+}
-+
-+static struct v4l2_subdev_state *
-+v4l2_subdev_get_locked_state_from_mdev_ctx(struct v4l2_subdev *sd,
-+					   struct media_device_context *mdev_ctx)
-+{
-+	struct v4l2_subdev_context *ctx = NULL;
-+
-+	if (mdev_ctx) {
-+		ctx =  v4l2_subdev_context_get(mdev_ctx, sd);
-+		if (WARN_ON(!ctx))
-+			return NULL;
-+	}
-+
-+	if (ctx)
-+		return v4l2_subdev_get_locked_active_state(ctx);
-+
-+	return v4l2_subdev_get_locked_active_state(sd);
-+}
-+
-+static struct v4l2_subdev_state *
-+v4l2_subdev_lock_and_get_state_from_mdev_ctx(struct v4l2_subdev *sd,
-+					     struct media_device_context *mdev_ctx)
-+{
-+	struct v4l2_subdev_context *ctx = NULL;
-+
-+	if (mdev_ctx) {
-+		ctx =  v4l2_subdev_context_get(mdev_ctx, sd);
-+		if (WARN_ON(!ctx))
-+			return NULL;
-+	}
-+
-+	if (ctx)
-+		return v4l2_subdev_lock_and_get_active_state(ctx);
-+
-+	return v4l2_subdev_lock_and_get_active_state(sd);
-+}
-+
- int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
- 				      struct media_link *link,
- 				      struct v4l2_subdev_format *source_fmt,
-@@ -1606,8 +1671,9 @@ int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
- EXPORT_SYMBOL_GPL(v4l2_subdev_link_validate_default);
- 
- static int
--v4l2_subdev_link_validate_get_format(struct media_pad *pad, u32 stream,
--				     struct v4l2_subdev_format *fmt,
-+v4l2_subdev_link_validate_get_format(struct media_pad *pad,
-+				     struct media_device_context *mdev_context,
-+				     u32 stream, struct v4l2_subdev_format *fmt,
- 				     bool states_locked)
- {
- 	struct v4l2_subdev_state *state;
-@@ -1621,9 +1687,11 @@ v4l2_subdev_link_validate_get_format(struct media_pad *pad, u32 stream,
- 	fmt->stream = stream;
- 
- 	if (states_locked)
--		state = v4l2_subdev_get_locked_active_state(sd);
-+		state = v4l2_subdev_get_locked_state_from_mdev_ctx(sd,
-+								   mdev_context);
- 	else
--		state = v4l2_subdev_lock_and_get_active_state(sd);
-+		state = v4l2_subdev_lock_and_get_state_from_mdev_ctx(sd,
-+								     mdev_context);
- 
- 	ret = v4l2_subdev_call(sd, pad, get_fmt, state, fmt);
- 
-@@ -1636,6 +1704,7 @@ v4l2_subdev_link_validate_get_format(struct media_pad *pad, u32 stream,
- #if defined(CONFIG_VIDEO_V4L2_SUBDEV_API)
- 
- static void __v4l2_link_validate_get_streams(struct media_pad *pad,
-+					     struct media_device_context *mdev_context,
- 					     u64 *streams_mask,
- 					     bool states_locked)
- {
-@@ -1648,10 +1717,11 @@ static void __v4l2_link_validate_get_streams(struct media_pad *pad,
- 	*streams_mask = 0;
- 
- 	if (states_locked)
--		state = v4l2_subdev_get_locked_active_state(subdev);
-+		state = v4l2_subdev_get_locked_state_from_mdev_ctx(subdev,
-+								   mdev_context);
- 	else
--		state = v4l2_subdev_lock_and_get_active_state(subdev);
--
-+		state = v4l2_subdev_lock_and_get_state_from_mdev_ctx(subdev,
-+								     mdev_context);
- 	if (WARN_ON(!state))
- 		return;
- 
-@@ -1680,6 +1750,7 @@ static void __v4l2_link_validate_get_streams(struct media_pad *pad,
- #endif /* CONFIG_VIDEO_V4L2_SUBDEV_API */
- 
- static void v4l2_link_validate_get_streams(struct media_pad *pad,
-+					   struct media_device_context *mdev_context,
- 					   u64 *streams_mask,
- 					   bool states_locked)
- {
-@@ -1692,14 +1763,17 @@ static void v4l2_link_validate_get_streams(struct media_pad *pad,
- 	}
- 
- #if defined(CONFIG_VIDEO_V4L2_SUBDEV_API)
--	__v4l2_link_validate_get_streams(pad, streams_mask, states_locked);
-+	__v4l2_link_validate_get_streams(pad, mdev_context, streams_mask,
-+					 states_locked);
- #else
- 	/* This shouldn't happen */
- 	*streams_mask = 0;
- #endif
  }
  
--static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states_locked)
-+static int v4l2_subdev_link_validate_locked(struct media_link *link,
-+					    struct media_device_context *mdev_context,
-+					    bool states_locked)
- {
- 	struct v4l2_subdev *sink_subdev =
- 		media_entity_to_v4l2_subdev(link->sink->entity);
-@@ -1714,8 +1788,10 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 		link->source->entity->name, link->source->index,
- 		link->sink->entity->name, link->sink->index);
- 
--	v4l2_link_validate_get_streams(link->source, &source_streams_mask, states_locked);
--	v4l2_link_validate_get_streams(link->sink, &sink_streams_mask, states_locked);
-+	v4l2_link_validate_get_streams(link->source, mdev_context,
-+				       &source_streams_mask, states_locked);
-+	v4l2_link_validate_get_streams(link->sink, mdev_context,
-+				       &sink_streams_mask, states_locked);
- 
- 	/*
- 	 * It is ok to have more source streams than sink streams as extra
-@@ -1742,7 +1818,8 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 			link->source->entity->name, link->source->index, stream,
- 			link->sink->entity->name, link->sink->index, stream);
- 
--		ret = v4l2_subdev_link_validate_get_format(link->source, stream,
-+		ret = v4l2_subdev_link_validate_get_format(link->source,
-+							   mdev_context, stream,
- 							   &source_fmt, states_locked);
- 		if (ret < 0) {
- 			dev_dbg(dev,
-@@ -1752,7 +1829,8 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 			continue;
- 		}
- 
--		ret = v4l2_subdev_link_validate_get_format(link->sink, stream,
-+		ret = v4l2_subdev_link_validate_get_format(link->sink,
-+							   mdev_context, stream,
- 							   &sink_fmt, states_locked);
- 		if (ret < 0) {
- 			dev_dbg(dev,
-@@ -1781,7 +1859,8 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 	return 0;
- }
- 
--int v4l2_subdev_link_validate(struct media_link *link)
-+int __v4l2_subdev_link_validate(struct media_link *link,
-+				struct media_device_context *mdev_context)
- {
- 	struct v4l2_subdev *source_sd, *sink_sd;
- 	struct v4l2_subdev_state *source_state, *sink_state;
-@@ -1804,28 +1883,35 @@ int v4l2_subdev_link_validate(struct media_link *link)
- 	if (is_media_entity_v4l2_video_device(link->source->entity)) {
- 		struct media_entity *source = link->source->entity;
- 
--		if (!source->ops || !source->ops->link_validate) {
-+		if (!source->ops ||
-+		    (mdev_context && !source->ops->link_validate_context) ||
-+		    (!mdev_context && !source->ops->link_validate)) {
- 			/*
--			 * Many existing drivers do not implement the required
--			 * .link_validate() operation for their video devices.
--			 * Print a warning to get the drivers fixed, and return
--			 * 0 to avoid breaking userspace. This should
--			 * eventually be turned into a WARN_ON() when all
--			 * drivers will have been fixed.
-+			 * Many existing drivers do not implement the correct
-+			 * .link_validate() or .link_validate_context()
-+			 * operations for their video devices. Print a warning
-+			 * to get the drivers fixed, and return 0 to avoid
-+			 * breaking userspace. This should eventually be turned
-+			 * into a WARN_ON() when all drivers will have been
-+			 * fixed.
- 			 */
--			pr_warn_once("video device '%s' does not implement .link_validate(), driver bug!\n",
-+			pr_warn_once("video device '%s' does not implement the correct .link_validate operation: driver bug!\n",
- 				     source->name);
- 			return 0;
- 		}
- 
- 		/*
- 		 * Avoid infinite loops in case a video device incorrectly uses
--		 * this helper function as its .link_validate() handler.
-+		 * this helper function as its .link_validate[_context]()
-+		 * handler.
- 		 */
--		if (WARN_ON(source->ops->link_validate == v4l2_subdev_link_validate))
-+		if (WARN_ON(source->ops->link_validate == v4l2_subdev_link_validate ||
-+			    source->ops->link_validate_context == v4l2_subdev_link_validate_context))
- 			return -EINVAL;
- 
--		return source->ops->link_validate(link);
-+		return (mdev_context && source->ops->link_validate_context) ?
-+		       source->ops->link_validate_context(link, mdev_context) :
-+		       source->ops->link_validate(link);
- 	}
- 
- 	/*
-@@ -1838,22 +1924,24 @@ int v4l2_subdev_link_validate(struct media_link *link)
- 	sink_sd = media_entity_to_v4l2_subdev(link->sink->entity);
- 	source_sd = media_entity_to_v4l2_subdev(link->source->entity);
- 
--	sink_state = v4l2_subdev_get_unlocked_active_state(sink_sd);
--	source_state = v4l2_subdev_get_unlocked_active_state(source_sd);
--
-+	sink_state = v4l2_subdev_get_unlocked_state_from_mdev_ctx(sink_sd,
-+								  mdev_context);
-+	source_state = v4l2_subdev_get_unlocked_state_from_mdev_ctx(source_sd,
-+								    mdev_context);
- 	states_locked = sink_state && source_state;
- 
- 	if (states_locked)
- 		v4l2_subdev_lock_states(sink_state, source_state);
- 
--	ret = v4l2_subdev_link_validate_locked(link, states_locked);
-+	ret = v4l2_subdev_link_validate_locked(link, mdev_context, states_locked);
- 
- 	if (states_locked)
- 		v4l2_subdev_unlock_states(sink_state, source_state);
- 
- 	return ret;
-+
- }
--EXPORT_SYMBOL_GPL(v4l2_subdev_link_validate);
-+EXPORT_SYMBOL_GPL(__v4l2_subdev_link_validate);
- 
- bool v4l2_subdev_has_pad_interdep(struct media_entity *entity,
- 				  unsigned int pad0, unsigned int pad1)
-diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
-index 08befdaadbbf..5e0021d84e28 100644
---- a/include/media/v4l2-subdev.h
-+++ b/include/media/v4l2-subdev.h
-@@ -1352,6 +1352,9 @@ int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
- 				      struct v4l2_subdev_format *source_fmt,
- 				      struct v4l2_subdev_format *sink_fmt);
- 
-+int __v4l2_subdev_link_validate(struct media_link *link,
-+				struct media_device_context *mdev_context);
-+
- /**
-  * v4l2_subdev_link_validate - validates a media link
-  *
-@@ -1369,7 +1372,35 @@ int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
-  * the video devices also implement their &media_entity_ops.link_validate
-  * operation.
-  */
--int v4l2_subdev_link_validate(struct media_link *link);
-+static inline int v4l2_subdev_link_validate(struct media_link *link)
-+{
-+	return __v4l2_subdev_link_validate(link, NULL);
-+}
-+
-+/**
-+ * v4l2_subdev_link_validate_context - validates a media link in a media context
-+ *
-+ * @link: pointer to &struct media_link
-+ * @mdev_context: the media device context
-+ *
-+ * This function calls the subdev's link_validate_context ops to validate
-+ * if a media link is valid for streaming in a media device context. It also
-+ * internally calls v4l2_subdev_link_validate_default() to ensure that width,
-+ * height and the media bus pixel code are equal on both source and sink of the
-+ * link.
-+ *
-+ * The function can be used as a drop-in &media_entity_ops.link_validate_context
-+ * implementation for v4l2_subdev instances. It supports all links between
-+ * subdevs, as well as links between subdevs and video devices, provided that
-+ * the video devices also implement their
-+ * &media_entity_ops.link_validate_context operation.
-+ */
-+static inline int
-+v4l2_subdev_link_validate_context(struct media_link *link,
-+				  struct media_device_context *mdev_context)
-+{
-+	return __v4l2_subdev_link_validate(link, mdev_context);
-+}
- 
- /**
-  * v4l2_subdev_has_pad_interdep - MC has_pad_interdep implementation for subdevs
+ static void v4l2_subdev_copy_routes(struct v4l2_subdev_routing *routing,
 
 -- 
 2.56.1
