@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529810;
-	b=H48YdM1Dl+NVBy1pjQUvRhHWzgXv9WB8N2wQzeBbdWKuDy/6mLuBFjYf7hEZ0+QmSjTt
-	 ymPylUlJbHyhavlp/bG8q5nOObb8BgtatrYE7XdY14vRqPtZLu4ebQ0Uu25HWWVKEGgit
-	 LqqFQclj+DGsLiGW6BgfntsePx0k2RBgjQudAplY6GJXS8msYXzi16GNY2Oob/t52ciTP
-	 3kCmogiZFjrm3BfUe25uGgNDXIlPtNdoSfEJhOdEa1xJHhB2jGbW+kEs1aL20i1GFt+ol
-	 9zZk10JNeEY20Az3xPSykjXDefqC4tl3st6qRSU89GRnoRgMdheJSjGoQ4U6JatBbPg==
+	t=1797529818;
+	b=mTF/WFYUawQixlIyrwtcTWG5XnRcBJxqA5CJJN5gpFo7/7vzDh98jFqmODbbWWTH6zkD
+	 59enibgs81JkfK5b8Q51a0jy1MqwRrJCTwNSFINug/jEmZr0dL0NVvxXPFGS892vgjiY+
+	 44zh2ys7x5CoYickVj6SblJy7xmpGB2exIO6Yl4/MFPVAhpFX2whod+SYUMwPAcwLLEdo
+	 T9QHe2QK94DisRKPol7TGq+QFe579BgIZFgRYkwOENyJ6wWtKVuzLIVuB+SBbzfw/rh8F
+	 y09f0JOEyb1PG52JiUZCqXLaVAeDOyXMicbGZo/8iLaRYA1Q1JQ4MZkviRFJLYzvleg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529810;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=HpV0akZW7/CW+i3vwsjhV4ygtSu+NPQ+PulNXuhYhOA=;
-	b=ggRrMvYdTU5ZSEuR6WVGpoexzhp65ZGiF9RCHKER0AWS8TxqbcWVeRuJJYXCZMxLPQZR
-	 H92tDqWCnzRGDSAjkU5eOo8FP0tg27YIayYcqjR2IStIwxwCHBsQJBnFxXj2ZTSJ1rAtn
-	 zQWsE3bx+NcaoqsgzpnXt12AvPbMnGEj7LyasTO76VWnUlsESmH7uEgrIpXvqnks5AzV5
-	 z0trP3/52P25pQrO20CJdswPmLn71UKMfZV3fnUMVCDiVAK30M0sFPQC8xVSZm9t1lj0g
-	 eiCUEvZI9hT9t4KUlwGkTnt8wQBNjEWojFduVFXIyWuSHGzvPf1uXqnqaQVnowYRF7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529818;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Kv1vT6zf64Hfmf5jGmQpeyutR9TcryT0YrU5W6LcfV4=;
+	b=M+mSUtu9flkVLcBy910BQC3SgUdePen0AlWwazb4Ys1wSMZ03dqn8XQ0fgETP1RrvkXx
+	 BCKWIAoParr7J20ikFdWfUafO4nhTU0RZWi+BcOB93ZzzlTftK0tfrmHObsJPzawE+TYe
+	 78Ka9YtcTIsadL6VHEbqbue6JOoI4h3CGiv7rlb1Sk24Ey3XeMWSXcaGm36pDwfg1bi4f
+	 3WWkfyDhgFZuJMOblMLST01jCX/KAW16u122Ppp/QtE59TSzjYAx6LHp04uIyb06J9d+Y
+	 xpak8DomScPivo7s9e27WTx1M7Jqk1HedYDyBNNT7ZyK4HIfxKwuZC3JX5wzFkHWv3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtsxoDJI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D96B606A323;
-	Thu, 17 Dec 2026 17:50:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtsxoDJI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C39B1F000DA;
-	Thu, 17 Dec 2026 17:50:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797529810;
-	bh=HpV0akZW7/CW+i3vwsjhV4ygtSu+NPQ+PulNXuhYhOA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HtsxoDJIx7zbueTVn5Xorq/162+Hq8iJfqRMy3GeW0IwcEJiGbuCG44KAMZMTaEIm
-	 QtMbWSpF2RGvL2GcSUXSxJN4oDHSBYCWzzaNomF4aoOanCAUjOsgOXZPRz4C0qPhSE
-	 Jl/SazhnQ7HmEHdEtc0bFT0p/hNqB3KBLIJElrC9Dxc2TX5NqnbgjIXpSPWRrQciXW
-	 0P0iSJc0egtX+gO6CjtCcI5WeQq2HWQh5DwM9u4UHTCLd5NwJcxO/y/P0qjCilal8g
-	 bPAiCRxveG5beIVDriATUv0ZRkM8jgTSuhft1rnDU+8Dj2A4CbkKPC0dBzxzgk8OhK
-	 fCYK9Q5l0p+vg==
-Subject: Re: [PATCH net-next v3] net: xilinx: axienet: Derive RX frame length
- from residue in dmaengine path
-From: netdev-bot+sashiko@kernel.org
-To: srinivas.neeli@amd.com
-Cc: radhey.shyam.pandey@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, michal.simek@amd.com,
- horms@kernel.org, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- git@amd.com
-Date: Thu, 17 Dec 2026 17:50:08 +0000
-Message-ID: <179752980892.3147.10878915059531619930@kernel.org>
-In-Reply-To: <20261214144754.501532-1-srinivas.neeli@amd.com>
-References: <20261214144754.501532-1-srinivas.neeli@amd.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6432606A334;
+	Thu, 17 Dec 2026 17:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6432606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Kv1vT6zf64
+	Hfmf5jGmQpeyutR9TcryT0YrU5W6LcfV4=; b=oeziVPkrtIhM7qhZdZOuKB+sSj
+	TA4VVgWVjbAef24g1B6RHvOF8NohwbKinLWoXVVb3gl/P2es0fL4zy0cyXT7072m
+	jC3psFx3ZYus9cH0NI9FjrmSa7zybJRt4xm/RAZTLsCUll22qhx6aWx42Jq9PaPD
+	hq4VMl+lcnoVGGIUA=
+Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:4410:2581:ada3:73bc:bdef:7644])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDW3jPFICRrf8IDAA--.10793S2;
+	Fri, 18 Dec 2026 01:49:58 +0800 (CST)
+From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+To: yukuai@fygo.io,
+	axboe@kernel.dk
+Cc: linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn
+Subject: [PATCH v2] block, bfq: hold queue refs while updating insert stats
+Date: Fri, 18 Dec 2026 01:49:55 +0800
+Message-Id: <20261217174955.580554-1-26031212468@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,193 +58,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkDW3jPFICRrf8IDAA--.10793S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxury8JFyDXrW5KrW5Wr48JFb_yoW5ur45pr
+	W3Ca15WF40qFs0qF47Gw4UXw1qyan3ury7K34Iq347Gr9rAw1fZ3Zaqr4FqF4fZr95Ar42
+	qF1qg3ykuFW8ZFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBvb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	F7I21c0EjII2zVCS5cI20VAGYxC7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAC3wCF04
+	k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18
+	MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr4
+	1lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1l
+	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0zR2Nt7UUUUU=
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUKEWsj9+EeHgAAsC
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+The request can be dispatched and completed after bfq_insert_request()
+releases bfqd->lock, while bfq_update_insert_stats() still uses bfqq.
+Completion drops the request's queue reference, allowing queue freezing
+and elevator teardown to free bfqq and bfqd before the statistics update
+finishes.
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 2
+Take a temporary reference on both bfqq and the request queue before
+dropping bfqd->lock. Track the bfqq reference separately so it is not
+counted as a process reference by bfqq_process_refs(). Drop both
+references after the statistics update.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: 24bfd19bb789 ("block, bfq: update blkio stats outside the scheduler lock")
+Reported-by: syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=1aa50774379f0420d8f9
+Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+---
+ block/bfq-iosched.c | 24 +++++++++++++++++++++++-
+ block/bfq-iosched.h |  2 ++
+ 2 files changed, 25 insertions(+), 1 deletions(-)
 
-- [Medium] The patch has a Fixes: tag pointing at 6a91b846af85 (v6.7), so
-  it will be picked for stable.
-- [Low] rx_len = lp->max_frm_size - result->residue is computed in u32
-  with no bounds check.
-- [Low] net: xilinx: axienet: unused write-only skbuf_dma->desc field
+diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
+--- a/block/bfq-iosched.c
++++ b/block/bfq-iosched.c
+@@ -1201,9 +1201,10 @@
+ static int bfqq_process_refs(struct bfq_queue *bfqq)
+ {
+ 	return bfqq->ref - bfqq->entity.allocated -
+ 		bfqq->entity.on_st_or_in_serv -
+-		(bfqq->weight_counter != NULL) - bfqq->stable_ref;
++		!!bfqq->weight_counter - bfqq->stable_ref -
++		bfqq->stats_ref;
+ }
+ 
+ /* Empty burst list and add just bfqq (see comments on bfq_handle_burst) */
+ static void bfq_reset_burst_list(struct bfq_data *bfqd, struct bfq_queue *bfqq)
+@@ -5600,8 +5601,9 @@
+ 	INIT_HLIST_NODE(&bfqq->woken_list_node);
+ 	INIT_HLIST_HEAD(&bfqq->woken_list);
+ 
+ 	bfqq->ref = 0;
++	bfqq->stats_ref = 0;
+ 	bfqq->bfqd = bfqd;
+ 
+ 	if (bic)
+ 		bfq_set_next_ioprio_data(bfqq, bic);
+@@ -6283,12 +6285,32 @@
+ 	 * may disappear afterwards (for example, because of a request
+ 	 * merge).
+ 	 */
+ 	cmd_flags = rq->cmd_flags;
++#ifdef CONFIG_BFQ_CGROUP_DEBUG
++	if (bfqq) {
++		/*
++		 * The request may complete as soon as the scheduler lock is
++		 * released. Keep the queue and bfqq alive while updating stats.
++		 */
++		bfqq->ref++;
++		bfqq->stats_ref++;
++		percpu_ref_get(&q->q_usage_counter);
++	}
++#endif
+ 	spin_unlock_irq(&bfqd->lock);
+ 
+ 	bfq_update_insert_stats(q, bfqq, idle_timer_disabled,
+ 				cmd_flags);
++#ifdef CONFIG_BFQ_CGROUP_DEBUG
++	if (bfqq) {
++		spin_lock_irq(&bfqd->lock);
++		bfqq->stats_ref--;
++		bfq_put_queue(bfqq);
++		spin_unlock_irq(&bfqd->lock);
++		blk_queue_exit(q);
++	}
++#endif
+ }
+ 
+ static void bfq_insert_requests(struct blk_mq_hw_ctx *hctx,
+ 				struct list_head *list,
+diff --git a/block/bfq-iosched.h b/block/bfq-iosched.h
+--- a/block/bfq-iosched.h
++++ b/block/bfq-iosched.h
+@@ -247,8 +247,10 @@
+ 	/* reference counter */
+ 	int ref;
+ 	/* counter of references from other queues for delayed stable merge */
+ 	int stable_ref;
++	/* counter of temporary references held during stats updates */
++	int stats_ref;
+ 	/* parent bfq_data */
+ 	struct bfq_data *bfqd;
+ 
+ 	/* current ioprio and ioprio class */
 
-Pre-existing issues:
-- [Medium] The legacy (non-dmaengine) RX path, axienet_rx_poll(), still
-  takes the frame length from the APP4 status word (`length =…
-
---
-
-net: xilinx: axienet: Derive RX frame length from residue in dmaengine path
-
-This patch changes axienet_dma_rx_cb() to compute the RX frame length as
-the posted buffer length minus the dmaengine residue. It no longer reads
-the APP4 metadata word. Failed transfers are now detected through
-result->result, and the unused LEN_APP macro is removed.
-
-> diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-> index 7e83c4b5f1931..5b4998e2ca148 100644
-> --- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-> +++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-
-[ ... ]
-
-> @@ -1219,30 +1218,27 @@ axienet_start_xmit(struct sk_buff *skb, struct net_device *ndev)
->  static void axienet_dma_rx_cb(void *data, const struct dmaengine_result *result)
->  {
-
-[ ... ]
-
-> -	/* TODO: Derive app word index programmatically */
-> -	rx_len = (app_metadata[LEN_APP] & 0xFFFF);
-> +	/* Actual length = posted buffer length - residue. */
-> +	rx_len = lp->max_frm_size - result->residue;
-
-[Severity: Medium]
-In direct (non-SG) mode, does this change rely on commit 5c9142a8063f71
-("dmaengine: xilinx_dma: Add support for residue on direct AXIDMA S2MM")
-to be correct?
-
-The Fixes: tag points at 6a91b846af85, so this patch will probably be
-picked up for stable. 5c9142a8063f71 has no Fixes: or stable tag. Without
-that commit, xilinx_dma_complete_descriptor() takes the fallback branch
-for AXI DMA S2MM without SG:
-
-drivers/dma/xilinx/xilinx_dma.c:xilinx_dma_complete_descriptor() {
-    ...
-	else
-		desc->residue = 0;
-    ...
-}
-
-On such a tree, axienet_dma_rx_cb() would set rx_len to lp->max_frm_size
-for every frame. skb_put() would then pass up the bytes of the
-netdev_alloc_skb() buffer that the DMA never wrote, and rx_bytes would
-be too high.
-
-The commit message says:
-
-    The AXI DMA engine already reports how many bytes it wrote into the
-    buffer through the standard dmaengine residue mechanism.
-
-For direct mode, that is only true once 5c9142a8063f71 is applied.
-
-Could the dependency be noted, for example with a stable dependency line
-that names 5c9142a8063f71, or a sentence in the commit message?
-
->  	skb_put(skb, rx_len);
-
-[Severity: Low]
-This isn't a bug, but the subtraction that feeds skb_put() has no bounds
-check. If result->residue were ever larger than lp->max_frm_size, the
-u32 subtraction would wrap and skb_put() would end in skb_over_panic().
-Runt or zero-length frames are also passed up without being dropped.
-
-xilinx_dma_get_residue() computes residue as the programmed length minus
-the bytes transferred. So this can only happen if the hardware
-misbehaves.
-
-Would it be worth checking residue and rx_len before calling skb_put()?
-
->  	skb->protocol = eth_type_trans(skb, lp->ndev);
->  	skb->ip_summed = CHECKSUM_NONE;
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch. Does
-the legacy (non-dmaengine) RX path depend on the status/control
-interface in the same way?
-
-axienet_rx_poll() still reads the frame length from APP4:
-
-drivers/net/ethernet/xilinx/xilinx_axienet_main.c:axienet_rx_poll() {
-    ...
-		if (likely(skb)) {
-			length = cur_p->app4 & 0x0000FFFF;
-    ...
-			skb_put(skb, length);
-    ...
-}
-
-The commit message says APP4 is only filled in when the optional
-AXI4-Stream status/control interface is present. On a legacy-mode design
-without that interface, would the RX length be wrong here as well?
-
-The legacy path also uses the APP words for RX checksum. So the status
-stream may already be required in practice for legacy mode.
-
-If not, could the transferred-length field of the BD status word
-(XAXIDMA_BD_STS_ACTUAL_LEN_MASK) be used here? It does not depend on the
-status stream.
-
-[ ... ]
-
-> @@ -1219,30 +1218,27 @@ axienet_start_xmit(struct sk_buff *skb, struct net_device *ndev)
->  static void axienet_dma_rx_cb(void *data, const struct dmaengine_result *result)
->  {
->  	struct skbuf_dma_descriptor *skbuf_dma;
-> -	size_t meta_len, meta_max_len, rx_len;
->  	struct axienet_local *lp = data;
->  	struct sk_buff *skb;
-> -	u32 *app_metadata;
-> +	size_t rx_len;
->  	int i;
->  
->  	skbuf_dma = axienet_get_rx_desc(lp, lp->rx_ring_tail++);
->  	skb = skbuf_dma->skb;
-> -	app_metadata = dmaengine_desc_get_metadata_ptr(skbuf_dma->desc, &meta_len,
-> -						       &meta_max_len);
->  	dma_unmap_single(lp->dev, skbuf_dma->dma_address, lp->max_frm_size,
->  			 DMA_FROM_DEVICE);
->  	skbuf_dma->skb = NULL;
->  
-> -	if (IS_ERR(app_metadata)) {
-> +	if (result->result != DMA_TRANS_NOERROR) {
->  		if (net_ratelimit())
-> -			netdev_err(lp->ndev, "Failed to get RX metadata pointer\n");
-> +			netdev_err(lp->ndev, "RX DMA transfer failed\n");
->  		dev_kfree_skb_any(skb);
->  		lp->ndev->stats.rx_dropped++;
->  		goto rx_submit;
->  	}
->  
-> -	/* TODO: Derive app word index programmatically */
-> -	rx_len = (app_metadata[LEN_APP] & 0xFFFF);
-> +	/* Actual length = posted buffer length - residue. */
-> +	rx_len = lp->max_frm_size - result->residue;
->  	skb_put(skb, rx_len);
->  	skb->protocol = eth_type_trans(skb, lp->ndev);
->  	skb->ip_summed = CHECKSUM_NONE;
-
-[Severity: Low]
-This isn't a bug, but now that the dmaengine_desc_get_metadata_ptr()
-call is gone, does anything still read skbuf_dma->desc?
-
-As far as I can tell, the only remaining reference to the field in the
-driver is the store in axienet_rx_submit_desc():
-
-	skbuf_dma->desc = dma_rx_desc;
-
-The dmaengine TX path in axienet_start_dmaengine_xmit() never sets it,
-and axienet_dma_rx_cb() no longer reads it. That leaves the desc member
-of struct skbuf_dma_descriptor in xilinx_axienet.h as a write-only
-field in every TX and RX ring entry.
-
-On RX, the field also keeps pointing at the dma_async_tx_descriptor
-after xilinx_dma_chan_desc_cleanup() has freed it via
-xilinx_dma_free_tx_descriptor(). Nothing dereferences it today, but a
-future reader would be looking at freed memory.
-
-The patch already drops LEN_APP because it is unused. Could the desc
-member, its @desc kernel-doc line, and the assignment in
-axienet_rx_submit_desc() be removed as well? Or does a follow-up in the
-MCDMA series expect to read it again?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214144754.501532-1-srinivas.neeli%40amd.com
