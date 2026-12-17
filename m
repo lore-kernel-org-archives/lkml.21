@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501240;
-	b=zSpeIDp7ASEu2RwtkNxMNqz3PkfxPyBkEoe034/hNwiu3FBiYNAe45/OH82YlErPJuFK
-	 ipmhs0ehCACLcEzakUvvk7QomyXGgnKzaXey7x43i8emyXTsf+hlMh+X3Xsjk2xupW89E
-	 8Wgewg2WpTXwh4DCzsJEu61uHLvu1W3+jELFQHGRVhoXZVYzfv5ql/OGrQHVqZKAXAnff
-	 RZIDq4TPEaTlfoeliVfvnoXXf4VsDcC8pcoMW7esv0AIK60YucG/c3h66AWRT/LBmoSXY
-	 a9vllURqNBxVuYaoMpAqyl+mdRP4YYoR/XuMbwSMQAoVKRgZ4Gf0Qlo+ZE982HxTJoA==
+	t=1797501232;
+	b=DZQU6KGfrTA+QmS156/6oFuoCmaAQFmQgQQXovs6qg11yIxcOnzAXtb1vBBu3ddCmGF5
+	 Q8jBn5zy9W8iruIVaEK+6XfSBwKpmElO5XCBPNfGXO0DwB2+lNCYVSqBf7Gy5mhF+ZAy9
+	 9yeVMl2++s1OjIvy8ho97RGdARn2rl051PknV7qweu5zM/iJolpOMVQuBrtzT3iglidl5
+	 30/2jOkQOjmYHuMiV94uQ64nOYQBkaF+7+W5R+WSOtP93BK90czKzNuevSUbr9GIW1jlq
+	 o8Vp83RUm7/5/YKz9s4hmzDednM8C3IO6ovm+WZOSY1u7mHSg5ZQTadQWsn7+Ex0piA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501232;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0NzYDIC4T/j+AnVY/wptUkJLU5QnCsCa1up31vYf0Vk=;
-	b=IflRBqz/N5CGtOLZwVJsfxpzI9SDuGEMKU1EYoiiBcLaSMQ33q25P9xZrWnap4ShveJm
-	 XMKVXziY6fq18ZgLT9TMUE0vlr1iTZ5LvI6LY9XuuHTmibO+XkMbp4Im+dlSRhz2zRlT8
-	 AMtjX0zDstcYtH/oN8cixVjCZRJrpEEmajcG9umH8ZUlkDMpmD7SFLFO48WiD4hJXbo31
-	 TUUu/ZFtl+tSEhO6x5UPhorNpUtA7ImXrk+ROf/M2vH0mDBf7JvhICGA5eUTjNUJPzJLD
-	 IHwlitQjx4v7ZLpxabDzJdvyLgWexi9zP6RUWHmRASDDCZv/yDAKRucaiKOSSW/PNag==
+	bh=bUkt2VtBwIgr7Vusyv38tQIM/Ki0JqAnykk3l2fafxs=;
+	b=AH1vx3TLcoc+krHc444ga/gtHKdnvsfUilYneqAqYuXESHaMWJJzzB2GwWSZP8iKdy9h
+	 l/G5G7rPWBkOlmE8QH10LIVB5Stlq4tyOeUromHqiMF3W8JdRzqsBLR4+oNXV8CIk3wjS
+	 qZoEOIzNONfZ1rFCzNJ9MwEAIq5FZK61vu8OCoRlfGfHrHf/bQiN/Fz7tc47AgrYFI3oQ
+	 LOxSl/J2HJX2v5p8KZpVaB4rmeOGFL1q+LUxAguvxVkSNiowIEDId68w9AyBGbUS9mVN9
+	 TzkMKE5hU/6H3OyoUPvjKYgxvq4osZkRR9DL8Ld+6mpm7gLkk1hD7XH9VuZpdPIA7EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=SQtfQVnJ;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=F8JI7x0K;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0DE606A69A;
-	Thu, 17 Dec 2026 09:53:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E0DE606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95766606A698;
+	Thu, 17 Dec 2026 09:53:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95766606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=SQtfQVnJ
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=F8JI7x0K
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 71349C6A;
-	Thu, 17 Dec 2026 10:51:01 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0DE471D0C;
+	Thu, 17 Dec 2026 10:50:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501062;
-	bh=KUBIuLvRHlORFYrWZ8N8GwbqpNGtzL0bUfCFmfBPIWE=;
+	s=mail; t=1797501052;
+	bh=DoJihQLWAZxKLU1y9xtafvA4S9UBIKSMNWJy5LaozbQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=SQtfQVnJ7TQoTfHSqwPSiWZ3vyJusBPhTxz6/XWsgj0LCAiojttdI14gDjAe01KoX
-	 ZzNmv8+e2bqpCLJGWaDw6uN1657OSX9D/O30xsrldtEm/P0c1/Ic0EqXY5wvh/2/rp
-	 2Q91vYpFqbns8uXisfNLOk1XNSj7TC6/59exuoP8=
+	b=F8JI7x0K9r5tEAWj1jr2kAPpK1kWJ1Cwt3o7dwQVVuXzsiyGQJ8iCnA3mNcSMXVqJ
+	 s21/d2kgUCdag9DzUL2sEzN1F102eeAZeE1hbmBFDBMQwf7J12cqAhVExAhMw0Qxt0
+	 EU96H0iC+m+hAi9MfdBmiFkl2l0sUqNPn70xYUwo=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:29 +0100
-Subject: [PATCH v3 16/24] media: v4l2-subdev: Add subdev state accessor
- helpers
+Date: Thu, 17 Dec 2026 10:53:21 +0100
+Subject: [PATCH v3 08/24] media: Introduce default contexts
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-16-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-8-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -87,316 +86,204 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10070;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6621;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=KUBIuLvRHlORFYrWZ8N8GwbqpNGtzL0bUfCFmfBPIWE=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EYRgUtV5MycsmXOl0cbr1FqsjUeiC9CMPcx
- ZcW3AG2aO+JAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGAAKCRByNAaPFqFW
- PKxQEAC/jdigGGcEMm5K5U16Sr7Wv0ADviQFFf1bx+9WFpFl/rFYhhDwBKC4aDsSJwCXSg/BFH2
- RoF+iVkTWgUEmW5Oiycz+r1pbwjaXYWAsc97R7TmVaeVj2lAUW52hNV0RsK6WMVjNaBM4o7h1S9
- wOtCcntVAkDFMe4rxeJG3p3FXWweIJUrW8rSPeXTNrLAEyZKx53HW0WEwArd/YyJIWuH69cWKXH
- 2bIKxb43+X419heSLgc+KDPMsy2g4hY1P/EDO5VYl08RmD2Z274vLbK1txiFxzUJk+xEgZ4Jg7X
- 9Mb9u4ZK5PFIQGWy9hmCJxnYoPBMaKM9irDf6maBpJBeKPs4DKa2zNeEckIDjJLYioAQEOv7kIA
- UmPw3+Hkgsk2cGpnXtpNIj+xEKLW8SMEqUTW096QgisFuqC8pUsSD4aRYtt8tioB+D0lzw4Fgo8
- DEcVYtM5lAkfpNZAFS5eKIqQAkAstbG8Woozow+JbtzSL2GB8scEOjwW5KRVsxzlIzWcZGbzAH1
- bu7K8puki9HvbuH9oojVinv0cOLTXzTxToOm9S6+QpB1xsLepOBzz9I6gotxP5/Zrx0UHbHsO2y
- ry9oWqHTAVf2ctE65xQ6IpIe4gAxEZWOFtbVQt711n6ns/TGd08QnWNiBBNWVeamFPajxiEuXHw
- ISYzW/Louk//KhA==
+ bh=DoJihQLWAZxKLU1y9xtafvA4S9UBIKSMNWJy5LaozbQ=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EXgwp5cLEPyYQTFO9RPJ8XOM8aceCVRMnnA
+ DA7DVoVmxyJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxFwAKCRByNAaPFqFW
+ PJ8GD/9InFEvG3xu7jUllYwg+YaGv2pYASOr9LMHZD51+3m+aNxpkD9RaX7K9QP71C7uAJ9X5EV
+ MT0C1XdYNqdsggNZrjqRbf934ziGaJ8dNo0oRxvPpz8JzmxIXLicNpVWqbhBAN4nc6jHHrFSWWl
+ GsxuZdoK5o5Y/D+LP4YcYJPk0LlQ9TJsTIm+o9NN18TqtCtFQa9Wu44J+/ykYYeaVXS3XD68omE
+ S7tkuezh+HO8yCXjEPKpMUJHw+KEW+BKFoUKBHQzKVON/L5L3omnOUKiFSYAx9vJvi3Vuvr9Dbr
+ 99BOIyAE7I91twlIYPp0yjmGJ+5wvDAWN9K3MyfhpbqChFC55DRLuvScWuKl1QHGxcBrReMooKV
+ froTEbHazs+1v0aBqmFstV6H9Yab+TdwfcuECOeTTut2efwIOELdDrrhhrvw+v4ZwilvfndHKAl
+ +hfMQjdkxQMF52SGp9edXT6RPJOMygQ2AXiwh6rmWJZDZ9KppT9YVAfyVKpJH5kwFpm7S41cDnL
+ 1xsy+0mfbMYT9TisDHVbDVEkqZHcJjRttzlbxMKifXdIhknkIyG5CnhXmnKiXstXItTFroBQyXy
+ WAOfqyKdEeka7O3Yx9zI8owVLyM00OhpIr6wXN4d+emoAHBrICLfMHZjOZDGANAHm4uvs8KNjgP
+ z5w9mKsNsnJciOA==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 
-The v4l2-subdev.c file offers three helpers to access the subdevice
-active state from a v4l2_subdev pointer:
+Introduce the media device and video device default contexts.
 
-- v4l2_subdev_get_unlocked_active_state(sd)
-- v4l2_subdev_get_locked_active_state(sd)
-- v4l2_subdev_lock_and_get_active_state(sd)
+Drivers ported to use multi-context support that used to work with a
+non-context aware userspace (which doesn't call VIDIOC_BIND_CONTEXT)
+shall continue to work even if they are context aware.
 
-With the introduction of struct v4l2_subdev_context which contains a
-subdev_state as well, the actual "active" state is stored in three
-possible places:
-- A context associated with a v4l2_subdev_fh for context aware drivers
-  operated by context aware userspace
-- The default subdevice context for context aware drivers operated by
-  non-context aware userspace
-- The subdevice active state for non-context aware drivers
+Provide a default context in the media device and in the video device
+structures and let drivers allocate and release them with the newly
+introduced operations.
 
-Provide helpers similar in spirit the existing ones but accept as
-argument either a subdevice the context itself and retrieve the active
-state from the correct place.
-
-Helpers will be used in following patches for link validation.
+Bind the video device default context to the default context of the
+media device associated with the v4l2_dev.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/v4l2-core/v4l2-subdev.c | 101 +++++++++++++++++++++++++++++++++
- include/media/v4l2-subdev.h           | 104 +++++++++++++++++++---------------
- 2 files changed, 159 insertions(+), 46 deletions(-)
+ drivers/media/mc/mc-device.c       | 11 +++++++
+ drivers/media/v4l2-core/v4l2-dev.c | 62 ++++++++++++++++++++++++++++++++++++--
+ include/media/media-device.h       |  5 +++
+ include/media/v4l2-dev.h           |  3 ++
+ 4 files changed, 78 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-index 971606c3f468..3f94928098de 100644
---- a/drivers/media/v4l2-core/v4l2-subdev.c
-+++ b/drivers/media/v4l2-core/v4l2-subdev.c
-@@ -20,6 +20,7 @@
- #include <linux/version.h>
- #include <linux/videodev2.h>
+diff --git a/drivers/media/mc/mc-device.c b/drivers/media/mc/mc-device.c
+index 633f5d3f25b3..78be0f7f08fd 100644
+--- a/drivers/media/mc/mc-device.c
++++ b/drivers/media/mc/mc-device.c
+@@ -766,12 +766,23 @@ void media_device_init(struct media_device *mdev)
+ 	atomic_set(&mdev->num_requests, 0);
+ 	atomic_set(&mdev->num_request_objects, 0);
+ 
++	mdev->default_context = NULL;
++	if (mdev->ops &&
++	    mdev->ops->alloc_context && mdev->ops->destroy_context) {
++		if (mdev->ops->alloc_context(mdev, &mdev->default_context)) {
++			dev_err(mdev->dev,
++				"Failed to initialize media device default context\n");
++			return;
++		}
++	}
++
+ 	dev_dbg(mdev->dev, "Media device initialized\n");
+ }
+ EXPORT_SYMBOL_GPL(media_device_init);
+ 
+ void media_device_cleanup(struct media_device *mdev)
+ {
++	media_device_context_put(mdev->default_context);
+ 	ida_destroy(&mdev->entity_internal_idx);
+ 	mdev->entity_internal_idx_max = 0;
+ 	media_graph_walk_cleanup(&mdev->pm_count_walk);
+diff --git a/drivers/media/v4l2-core/v4l2-dev.c b/drivers/media/v4l2-core/v4l2-dev.c
+index ff5373ccb003..5737697a97da 100644
+--- a/drivers/media/v4l2-core/v4l2-dev.c
++++ b/drivers/media/v4l2-core/v4l2-dev.c
+@@ -31,6 +31,8 @@
+ #include <media/v4l2-ioctl.h>
+ #include <media/v4l2-event.h>
  
 +#include <media/media-device.h>
- #include <media/v4l2-ctrls.h>
- #include <media/v4l2-device.h>
- #include <media/v4l2-event.h>
-@@ -213,6 +214,106 @@ static inline int check_pad(struct v4l2_subdev *sd, u32 pad)
- 	return 0;
- }
++
+ #define VIDEO_NUM_DEVICES	256
+ #define VIDEO_NAME              "video4linux"
  
-+/* subdev state accessor helpers */
+@@ -220,8 +222,13 @@ static void v4l2_device_release(struct device *cd)
+ 	if (v4l2_dev->release == NULL)
+ 		v4l2_dev = NULL;
+ 
+-	/* Release video_device and perform other
+-	   cleanups as needed. */
++	/* Release default context. */
++#ifdef CONFIG_MEDIA_CONTROLLER
++	video_device_context_put(vdev->default_context);
++#endif
++	vdev->default_context = NULL;
 +
-+/*
-+ * Access the state from the subdevice.
-+ *
-+ * If the driver is context-aware use the state stored in the default context
-+ * otherwise use the active state stored in the subdevice.
-+ */
++	/* Release video_device and perform other cleanups as needed. */
+ 	vdev->release(vdev);
+ 
+ 	/* Decrease v4l2_device refcount */
+@@ -1117,7 +1124,56 @@ int __video_register_device(struct video_device *vdev,
+ 	/* Part 5: Register the entity. */
+ 	ret = video_register_media_controller(vdev);
+ 
+-	/* Part 6: Activate this minor. The char device can now be used. */
++	/*
++	 * Part 6: Complete the video device registration by initializing the
++	 * default context. The defaul context serves for context-aware driver
++	 * to operate with a non-context-aware userspace that never creates
++	 * new contexts. If the video device driver is not context aware, it
++	 * will never implement 'context_ops' and will never use the default
++	 * context.
++	 */
++	vdev->default_context = NULL;
++#ifdef CONFIG_MEDIA_CONTROLLER
++	if (vdev->entity.ops && vdev->entity.ops->alloc_context &&
++	    vdev->entity.ops->destroy_context) {
++		struct media_device_context *default_context;
 +
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_unlocked_active_state_from_sd(struct v4l2_subdev *sd)
-+{
-+	if (!sd)
-+		return NULL;
++		ret = vdev->entity.ops->alloc_context(&vdev->entity,
++					(struct media_entity_context **)
++					&vdev->default_context);
++		if (ret) {
++			pr_err("%s: default context alloc failed\n", __func__);
++			mutex_unlock(&videodev_lock);
++			goto cleanup;
++		}
 +
-+	if (sd->default_context) {
-+		lockdep_assert_not_held(sd->default_context->state->lock);
++		default_context = vdev->v4l2_dev->mdev->default_context;
 +
-+		return sd->default_context->state;
++		ret = media_device_bind_context(default_context,
++						&vdev->default_context->base);
++		if (ret) {
++			pr_err("%s: default context bind failed\n", __func__);
++			video_device_context_put(vdev->default_context);
++			vdev->default_context = NULL;
++			mutex_unlock(&videodev_lock);
++			goto cleanup;
++		}
++
++		if (vdev->entity.ops->bound) {
++			ret = vdev->entity.ops->bound(default_context,
++						      (struct media_entity_context *)
++						      vdev->default_context);
++			if (ret) {
++				video_device_context_put(vdev->default_context);
++				vdev->default_context = NULL;
++				mutex_unlock(&videodev_lock);
++				goto cleanup;
++			}
++		}
 +	}
++#endif
 +
-+	if (sd->active_state)
-+		lockdep_assert_not_held(sd->active_state->lock);
-+	return sd->active_state;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_get_unlocked_active_state_from_sd);
-+
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_locked_active_state_from_sd(struct v4l2_subdev *sd)
-+{
-+	if (!sd)
-+		return NULL;
-+
-+	if (sd->default_context) {
-+		lockdep_assert_held(sd->default_context->state->lock);
-+
-+		return sd->default_context->state;
-+	}
-+
-+	if (sd->active_state)
-+		lockdep_assert_held(sd->active_state->lock);
-+	return sd->active_state;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_get_locked_active_state_from_sd);
-+
-+struct v4l2_subdev_state *
-+v4l2_subdev_lock_and_get_active_state_from_sd(struct v4l2_subdev *sd)
-+{
-+	if (!sd)
-+		return NULL;
-+
-+	if (sd->default_context) {
-+		v4l2_subdev_lock_state(sd->default_context->state);
-+
-+		return sd->default_context->state;
-+	}
-+
-+	if (sd->active_state)
-+		v4l2_subdev_lock_state(sd->active_state);
-+	return sd->active_state;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_lock_and_get_active_state_from_sd);
-+
-+/* Access the subdevice state from a subdvice context. */
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_unlocked_active_state_from_ctx(struct v4l2_subdev_context *ctx)
-+{
-+	if (!ctx)
-+		return NULL;
-+
-+	if (ctx->state)
-+		lockdep_assert_not_held(ctx->state->lock);
-+	return ctx->state;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_get_unlocked_active_state_from_ctx);
-+
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_locked_active_state_from_ctx(struct v4l2_subdev_context *ctx)
-+{
-+	if (!ctx)
-+		return NULL;
-+
-+	if (ctx->state)
-+		lockdep_assert_held(ctx->state->lock);
-+	return ctx->state;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_get_locked_active_state_from_ctx);
-+
-+struct v4l2_subdev_state *
-+v4l2_subdev_lock_and_get_active_state_from_ctx(struct v4l2_subdev_context *ctx)
-+{
-+	if (!ctx)
-+		return NULL;
-+
-+	if (ctx->state)
-+		v4l2_subdev_lock_state(ctx->state);
-+	return ctx->state;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_lock_and_get_active_state_from_ctx);
-+
- static int check_state(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
- 		       u32 which, u32 pad, u32 stream)
- {
-diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
-index 624c09cfaaba..08befdaadbbf 100644
---- a/include/media/v4l2-subdev.h
-+++ b/include/media/v4l2-subdev.h
-@@ -29,17 +29,18 @@
++	/* Part 7: Activate this minor. The char device can now be used. */
+ 	set_bit(V4L2_FL_REGISTERED, &vdev->flags);
+ 	mutex_unlock(&videodev_lock);
  
- #define	V4L2_DEVICE_NOTIFY_EVENT		_IOW('v', 2, struct v4l2_event)
- 
--struct v4l2_device;
-+struct led_classdev;
-+struct media_device_context;
-+struct tuner_setup;
- struct v4l2_ctrl_handler;
-+struct v4l2_device;
- struct v4l2_event;
- struct v4l2_event_subscription;
- struct v4l2_fh;
-+struct v4l2_mbus_frame_desc;
- struct v4l2_subdev;
- struct v4l2_subdev_fh;
- struct v4l2_subdev_stream_config;
--struct tuner_setup;
--struct v4l2_mbus_frame_desc;
--struct led_classdev;
- 
- /**
-  * struct v4l2_decode_vbi_line - used to decode_vbi_line
-@@ -2028,64 +2029,75 @@ static inline void v4l2_subdev_unlock_states(struct v4l2_subdev_state *state1,
- 		mutex_unlock(state2->lock);
- }
- 
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_unlocked_active_state_from_sd(struct v4l2_subdev *sd);
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_locked_active_state_from_sd(struct v4l2_subdev *sd);
-+struct v4l2_subdev_state *
-+v4l2_subdev_lock_and_get_active_state_from_sd(struct v4l2_subdev *sd);
-+
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_unlocked_active_state_from_ctx(struct v4l2_subdev_context *ctx);
-+struct v4l2_subdev_state *
-+v4l2_subdev_get_locked_active_state_from_ctx(struct v4l2_subdev_context *ctx);
-+struct v4l2_subdev_state *
-+v4l2_subdev_lock_and_get_active_state_from_ctx(struct v4l2_subdev_context *ctx);
-+
- /**
-- * v4l2_subdev_get_unlocked_active_state() - Checks that the active subdev state
-- *					     is unlocked and returns it
-- * @sd: The subdevice
-+ * v4l2_subdev_get_unlocked_active_state() - Checks that the subdev state is
-+ *					     unlocked and returns it
-+ * @sdctx: The subdevice, or the subdevice context
+diff --git a/include/media/media-device.h b/include/media/media-device.h
+index e8f5beca6720..1f0d241d8b49 100644
+--- a/include/media/media-device.h
++++ b/include/media/media-device.h
+@@ -188,6 +188,9 @@ struct media_device_ops {
+  * @fh_list:	List of file handles in the media device
+  *		(&struct media_device_fh.mdev_list).
+  * @fh_list_lock: Serialise access to fh_list list.
++ * @default_context: The default video device context. Used by drivers that
++ *		     support multi-context operation when operated by a
++ *		     non-context aware userspace.
   *
-- * Returns the active state for the subdevice, or NULL if the subdev does not
-- * support active state. If the state is not NULL, calls
-- * lockdep_assert_not_held() to issue a warning if the state is locked.
-+ * Returns the subdevice state, or NULL if it is not valid. If the state is
-+ * not NULL, calls lockdep_assert_not_held() to issue a warning if the state
-+ * is locked.
-  *
-- * This function is to be used e.g. when getting the active state for the sole
-- * purpose of passing it forward, without accessing the state fields.
-+ * This function is to be used e.g. when getting the state for the sole purpose
-+ * of passing it forward, without accessing the state fields.
-  */
--static inline struct v4l2_subdev_state *
--v4l2_subdev_get_unlocked_active_state(struct v4l2_subdev *sd)
--{
--	if (sd->active_state)
--		lockdep_assert_not_held(sd->active_state->lock);
--	return sd->active_state;
--}
-+#define v4l2_subdev_get_unlocked_active_state(sdctx)				\
-+	_Generic((sdctx),							\
-+		struct v4l2_subdev *:						\
-+			v4l2_subdev_get_unlocked_active_state_from_sd,		\
-+		struct v4l2_subdev_context *:					\
-+			v4l2_subdev_get_unlocked_active_state_from_ctx)		\
-+	(sdctx)
+  * This structure represents an abstract high-level media device. It allows easy
+  * access to entities and provides basic media device-level support. The
+@@ -269,6 +272,8 @@ struct media_device {
  
- /**
-- * v4l2_subdev_get_locked_active_state() - Checks that the active subdev state
-- *					   is locked and returns it
-- *
-- * @sd: The subdevice
-+ * v4l2_subdev_get_locked_active_state() - Checks that the subdev state is
-+ *					   locked and returns it
-+ * @sdctx: The subdevice, or the subdevice context
-  *
-- * Returns the active state for the subdevice, or NULL if the subdev does not
-- * support active state. If the state is not NULL, calls lockdep_assert_held()
-- * to issue a warning if the state is not locked.
-+ * Returns the subdevice state, or NULL is not valid. If the state is not NULL,
-+ * calls lockdep_assert_held() to issue a warning if the state is not locked.
-  *
-- * This function is to be used when the caller knows that the active state is
-+ * This function is to be used when the caller knows that the context state is
-  * already locked.
-  */
--static inline struct v4l2_subdev_state *
--v4l2_subdev_get_locked_active_state(struct v4l2_subdev *sd)
--{
--	if (sd->active_state)
--		lockdep_assert_held(sd->active_state->lock);
--	return sd->active_state;
--}
-+#define v4l2_subdev_get_locked_active_state(sdctx)				\
-+	_Generic((sdctx),							\
-+		struct v4l2_subdev *:						\
-+			v4l2_subdev_get_locked_active_state_from_sd,		\
-+		struct v4l2_subdev_context *:					\
-+			v4l2_subdev_get_locked_active_state_from_ctx)		\
-+	(sdctx)
+ 	struct list_head fh_list;
+ 	spinlock_t fh_list_lock;
++
++	struct media_device_context *default_context;
+ };
  
- /**
-- * v4l2_subdev_lock_and_get_active_state() - Locks and returns the active subdev
-- *					     state for the subdevice
-- * @sd: The subdevice
-+ * v4l2_subdev_lock_and_get_active_state() - Locks and returns the
-+ *					     subdevice state
-+ * @sdctx: The subdevice, or the subdevice context
-  *
-- * Returns the locked active state for the subdevice, or NULL if the subdev
-- * does not support active state.
-+ * Returns the locked subdevice state, or NULL if it is not valid.
-  *
-  * The state must be unlocked with v4l2_subdev_unlock_state() after use.
-  */
--static inline struct v4l2_subdev_state *
--v4l2_subdev_lock_and_get_active_state(struct v4l2_subdev *sd)
--{
--	if (sd->active_state)
--		v4l2_subdev_lock_state(sd->active_state);
--	return sd->active_state;
--}
-+#define v4l2_subdev_lock_and_get_active_state(sdctx)				\
-+	_Generic((sdctx),							\
-+		struct v4l2_subdev *:						\
-+			v4l2_subdev_lock_and_get_active_state_from_sd,		\
-+		struct v4l2_subdev_context *:					\
-+			v4l2_subdev_lock_and_get_active_state_from_ctx)		\
-+	(sdctx)
+ /* We don't need to include usb.h here */
+diff --git a/include/media/v4l2-dev.h b/include/media/v4l2-dev.h
+index dcdc1b4adfe0..b4089f03a1cb 100644
+--- a/include/media/v4l2-dev.h
++++ b/include/media/v4l2-dev.h
+@@ -237,6 +237,8 @@ struct v4l2_file_operations {
+  * @ctrl_handler: Control handler associated with this device node.
+  *	 May be NULL.
+  * @queue: &struct vb2_queue associated with this device node. May be NULL.
++ * @default_context: pointer to &struct video_device_context for the default
++ *                   video device context.
+  * @prio: pointer to &struct v4l2_prio_state with device's Priority state.
+  *	 If NULL, then v4l2_dev->prio will be used.
+  * @name: video device name
+@@ -283,6 +285,7 @@ struct video_device {
  
- /**
-  * v4l2_subdev_init - initializes the sub-device struct
+ 	struct vb2_queue *queue;
+ 
++	struct video_device_context *default_context;
+ 	struct v4l2_prio_state *prio;
+ 
+ 	/* device info */
 
 -- 
 2.56.1
