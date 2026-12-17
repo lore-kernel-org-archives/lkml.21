@@ -1,73 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510846;
-	b=rGU01AovJbg1cxYg0q48mQvxmv8/7Mo0mpHymev4KWb5vqoJT58ioGDcdDlVWH+9b87p
-	 Rx3hWRjfOsybEWZ/9E5dAizzy7/KKXEJ4XZ6r9JCmunU2JIT685LAHVGNGlnageIh31wH
-	 X6rnG2OzCUYzTz0IzZTa2YUO9+cWVd9Xhj6AY39adhJpwbNmaahb9SiH2VpyJwdVzEnY5
-	 kq51t0/gEcVaz7vYdSvySulp34cclezLuls4iceslxNjEXHeslgnY1Imt0JEvDQwyCl1c
-	 YwJ5D/MZ/oASqvx6hNXybifyrCIDmMttl+z2Ub/unDqkjPi3InRr6FAU02uurpWTkoA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510846;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jrnB6/h3f9n8yPNJVEdQqhxwdjhzZ+PKjrXi/6doMcg=;
-	b=euoJOd+B5dZ8DvefIjjhFZM8mdmHp/pxNEgndSnhFSYn82dYiOghN+UKqn8AKuLIi4Cv
-	 H+LFx+Ru82l7sXbMN6BYx0SE9uzJj6DK4tBOzChXd1H0vYpTPhA4bdh8om+LJ3Q7FCR6L
-	 SXCK/TN/7rwAqCeRa5RYxHfGHjxk99Guow2midZiwSVOFZSQLnxZNxtStFPqirEhwvBlE
-	 VWwyU2THG03mBCToH3F++wV4APM7wjUlRhjfpXk/LyHcPUyGv+fEBrkL/y+CucZzHaBde
-	 eP8HwcwpP038TsoWBIiAnckVzJae7jy/k0TMnlyrjD6inYDLlMCk/a9glC5vZaIK3Jg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=daika.dev;
-	spf=pass smtp.mailfrom=daika.dev;
-	dkim=pass header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=PJOBWdLV;
-	arc=none smtp.remote-ip=91.218.175.64
-Received: from mta0.migadu.com (out-64.mta0.migadu.com [91.218.175.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797510978;
+	b=uSFsyErkCV8qqn3PulJwLLDb8OJ1ZOP6vpBfJ+pXudRzCBhQhc2K1g72JjceW+W1IT1o
+	 RGDpRKQDipWUVcz8sMLZ4xotGM8yNbCCWAT+XMdV9LMsfXVBCauruyBUfUOY/5J+8zNv/
+	 l3O4ZUJFcQDi4ik+lgjuvBbknqoL+K8CRLWWStMpaesyD5IiKiGYzcMOToHQfZR8HVWOH
+	 HnMqbBKN3h9n5aGrxFioV30azDVkwAEqm39HEHDXgjimxQjCkxJwDKb6arkvCawoB2yd0
+	 7x+4We1iiUVqUatBTGIsNsAUyhefBUVFoEOhJwJWeA2qeMWvu8pywLf3VQJMuJ0QUEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510978;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+	b=NR5rriUeaH/db6xcCDgTzdvtZq+Rn9fJbNVPU9h3EEuwFhJ67igXge3NfGkdJd8ZaTE+
+	 Knf5XiBViL4aG5Q1ArmYh3IwrazvfvDFMMFY5ju+M21KNCyGC9qcsizaInlhSVgyDcK6a
+	 TJhIwfgN/Jw2+LdrtM8uWsl7DoxvfXk0+0r7ljVcItdF80s3NAf6tq97a4wL06+9V/2J+
+	 m4US2WZsc+y7AyeB351HjK7blQYbfPtBxT7Lk9xK/woiv10VkW09F2xfGBVnJjQPFA+yY
+	 haMoJi+YNYuVvDV+9v2QgRRSvrXkS5YZmpyF6mByJ5uK9uDGt3rK6uF29ykPd8JLN7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=tTvRct8G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5262C606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:34:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5262C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=daika.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=daika.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F33606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F33606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=PJOBWdLV
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=UN3vLbEAHCjLcvH64onFklAFkyZN7n8CQHgY8j+UFe8=;
- c=simple/simple; d=daika.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797510842; v=1; x=1798115642;
- b=PJOBWdLVKSnLN/xyDWKFPg8J8Obc3GX4O0ugKBwtwSR3Sy4Y4/5vToEohHfm3IQSKgGEINmM
- o8X6GsPPHXsgYyks1V2p/Mgj2y6JtC3ifoUjIfpeUF3IUjn7EhxORCG/lL/JXqbwdbmRwu2wQpO
- ikePm6Ghz8m7ptBmOPomqtvyFOtJtsdMRSjKJJQAKr3TG9LRahupccQBepr8LbHSTFGcAkzLu9Y
- EqY3KGl2Dq5d1Y6bbHWB9tru196M8j8VblrcOUqlA8wLbEFhI+35eNMdcRPoo82WuYfbCcw67aS
- rqe0o17r34AtG/CDmxAuQ6bkOrdnwyR3TpEP3kB6cVEeQ==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id be2325949e15eeaf;
-	Thu, 17 Dec 2026 12:34:02 +0000
-X-Mizu-Trace-ID: be2325949e15eeaf
-X-Migadu-Flow: FLOW_OUT
-From: David Lishchyshen <david@daika.dev>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Cc: David Lishchyshen <david@daika.dev>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: [PATCH 2/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K
-Date: Thu, 17 Dec 2026 14:33:14 +0200
-Message-ID: <20261217123324.454337-3-david@daika.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217123324.454337-1-david@daika.dev>
-References: <20261217123324.454337-1-david@daika.dev>
+	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=tTvRct8G
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1aefd1bf74aso637349c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:36:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797510977; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AyQ1cGrvwsczg/bEDqngzhdblp3L9xuu53XE4Tcz1g+aGlXgGc40Sr4xygqx67fSty
+         2HMaBw1MGx3YpbC9Q56lIfyTCAAU1FlwuaV6CDrDnwKovVwR76zt7t0sNJ+bI0qgz3ME
+         lBEsfHkPfJV9HlXgr+FjUBHCJbRKScnxwoX86FuiGuwNcpAlYti5pbhrCi7TDqCGOMUu
+         yC1eWYrSVIdI+3/xZ2TIk/56rnIleojJ47KQUV+jqT0pnUS3vzLyyd1T3UhgxxEn3Aq/
+         bVUM5YJBOzEKlIkAtnG2RwbLd7QV7W+2ishzXP81mw0Gk3Va4aicbcanCUlfUom/T6+Q
+         JcLA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+        fh=g2HDclJJZsy0ywdvFmyFfx7RrYYVEWCCFfn0J6npdbY=;
+        b=GJXxtYRiliSmDhCpw03PepZTPK6uN2vv9r9jpbiTHDLxaHghPPxEFwPs4+Yf9NL61J
+         pRu0eG/k6dyPGPq/bbe7VBuV2sTumRnhO9QMv0G4gvPxjNfN/6R3HVJ5Te/sEo4/G7zq
+         wcbY8CHkfG7x36vC44UqBEe71vUcoZst7UnH1N2mnPLWcKPAswycuZXKSLu4dYKr0+OC
+         4BI9izLkAQNoh+huz7KrIaq4owYQs0lj2OkoPulIYHeVaad8+nSVCCK3rCn3VAQkCsbw
+         5vkdgbbUUdqEGRPEK/l8FYI7SX7F9d2LBcYNvLIHUEELRjzMVFfGw2R8hZK2ADG/MhPM
+         L27A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=0x0f.com; s=google; t=1797510977; x=1798115777; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+        b=tTvRct8G2EFU4R/NM64BhRbH37w5EvBxSLboxjcvMWdPtHDi+/b3wu9VYLnk88jB4R
+         x38Na+dbaVh0VQoLn0tWWxfZK6ylwe1CpIjPSdSC5DSEW/2CVP1/tersprxbTfcxjWuf
+         UoecS3DDwoZFvR2v1i+tCDgXOcNSj9jLDiI2U=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797510977; x=1798115777;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+        b=m9PA57HfyKw5J4oLFKMrm0UEzOkReBFRVvmjQ2LPpt5kQrEErtsap2ujHd5lXtbUD2
+         JSI7tIhxDRxNftWOjgyUic18wpoIhLaP5yfse10vAr/NxKG3Z8JKBHBdhz+7S2eluOxs
+         bcefIO/pT6kXFFH4By8wXPcu3Ydu5G4r41Y7GtPvp25SXaTqmBJrH6eT/tkdTRKyv/X5
+         Porxqvad/pNnygO67WJorpBPERvE9xEno2AoKazTtuVV4coDPHrLziMBLdy40t5uZSQp
+         tPvKmMGVyVgr2dkFwcekpsoHHm180Hsj+kTeQoFTFmBEidfaYnfv06Prn1Nr4+T7dFEA
+         FF9g==
+X-Forwarded-Encrypted: i=1; AL+hErE8QGqCRoI1pLIQZdbNwYAvwrYNN+nBUEH2qSb7gCCthxWy1bQAUD+VvrO7K6zj5GaGZMpn2HBwzD9TwZw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9CMXvm2zi/GYr1v+U3mqdypdaUY5SX50UYokgl040XY8ZGpQu
+	cBoJHa+wqSNYYKDuA2MEvj86cBQJOe21KCtag2y/FKYorGxuRKvFOVbnUxiiqgm28Ymq+kk6YPW
+	KYWfc2TIFrLNrhrdTVEAfXZX/l7EDUjgQrdrGbxUTfA==
+X-Gm-Gg: AZFdTZeKdPa/4gwEHgiK1k1m2mEfmiiiNGg73h101/pEJEiQItYS5fo1PTVDwmd/1BT
+	7PjPOMs078qn6DeS+Hk3a5hCSSRwfdXcu1tmgfu9uf0o3nA7WrQvN/3UBUFiLwfsYdTsyf6iMNj
+	sIfctZ+Ar//FAsARzD0Wcvr75oiMSolPiQ+KXWKeaLGL462ZgJhJgL6sKGgeQqO+eDn4gDAbLyq
+	U61DtT5sD6wBVkjP8SJSzN3MICO5CVf+Nsyv9YdZpL0y2b1nqel5qq1Y7Dzmdyo5HxBCBO3Q64R
+	ekEaPN97fEW71p1zqdV48P+dMhqA4ajZCUBS29tpofEPneECLNI2Q+/93YG8C7/Mz6asapAOK/G
+	NtTHqqUbgKCg3Lh2Ops5+/uDk8/DJu0ons7O2u3amsffQ1T62ysba6C6su4w=
+X-Received: by 2002:a05:701a:cc5e:10b0:1b2:6b17:28e6 with SMTP id
+ a92af1059eb24-1bc09e4876dmr1456159c88.9.1797510976995; Thu, 17 Dec 2026
+ 04:36:16 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,240 +100,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217122518.1587192-1-linux-dev@morknet.de>
+In-Reply-To: <20261217122518.1587192-1-linux-dev@morknet.de>
+From: Daniel Palmer <daniel@0x0f.com>
+Date: Thu, 17 Dec 2026 21:36:05 +0900
+X-Gm-Features: Aa3M54q-1VQw10YJ-2T3zKcNaZq45oVUcbRbCyGi2xWMA1hbHbW1aO0Gv3AIGDQ
+Message-ID: <CAFr9PXmFag0S02kRssZyejamCKD8G8UWtsD2OoXbqERPw82jeg@mail.gmail.com>
+Subject: Re: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
+To: "Steffen A. Mork" <linux-dev@morknet.de>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Add initial Device Tree for the Xiaomi TV Stick 4K (codename soul,
-model MDZ-27-AA), an Amlogic Meson S4 S905Y4 based streaming stick.
+Hi Steffen,
 
-Hardware features described:
- - 2 GiB LPDDR4 RAM
- - 8 GiB eMMC storage (HS200)
- - White PWM status LED (PWM_G)
- - PWM CPU voltage regulator (PWM_J)
- - UART_B serial console and SARADC
- - GPIO hogs for onboard MediaTek MT7663U USB Wi-Fi/BT power and BT reset
+On Thu, 17 Dec 2026 at 21:25, Steffen A. Mork <linux-dev@morknet.de> wrote:
+>
+> On Debian/Sid, systemd is the preferred init system.
 
-Note: USB controller nodes are not yet present in upstream meson-s4.dtsi;
-when USB support is added, the Corigine xHCI node will also require
-usb2-lpm-disable for reliable MT7663U operation.
+Not strictly about the patch but is that usable? I gave up on debian
+on these older machines because even just running apt update was
+painful.
+My amigas, sparc stations etc are all on buildroot.
 
-Signed-off-by: David Lishchyshen <david@daika.dev>
----
- arch/arm64/boot/dts/amlogic/Makefile          |   1 +
- .../amlogic/meson-s4-s905y4-xiaomi-soul.dts   | 192 ++++++++++++++++++
- 2 files changed, 193 insertions(+)
- create mode 100644 arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
+Cheers,
 
-diff --git a/arch/arm64/boot/dts/amlogic/Makefile b/arch/arm64/boot/dts/amlogic/Makefile
-index 369c435f03d81..4c60ef19e4f2d 100644
---- a/arch/arm64/boot/dts/amlogic/Makefile
-+++ b/arch/arm64/boot/dts/amlogic/Makefile
-@@ -89,6 +89,7 @@ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-vega-s96.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-wetek-core2.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-s4-s805x2-aq222.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-s4-s905y4-khadas-vim1s.dtb
-+dtb-$(CONFIG_ARCH_MESON) += meson-s4-s905y4-xiaomi-soul.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-a95xf3-air-gbit.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-a95xf3-air.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-bananapi-m2-pro.dtb
-diff --git a/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
-new file mode 100644
-index 0000000000000..16b25681f3bee
---- /dev/null
-+++ b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
-@@ -0,0 +1,192 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (c) 2026 David Lishchyshen <david@daika.dev>
-+ */
-+
-+/dts-v1/;
-+
-+#include "meson-s4.dtsi"
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "Xiaomi TV Stick 4K (soul)";
-+	compatible = "xiaomi,soul", "amlogic,s905y4", "amlogic,s4";
-+	interrupt-parent = <&gic>;
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+
-+	aliases {
-+		mmc0 = &emmc;
-+		serial0 = &uart_b;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x0 0x0 0x0 0x80000000>;
-+	};
-+
-+	reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		/* 52 MiB reserved for ARM Trusted Firmware */
-+		secmon_reserved: secmon@5000000 {
-+			reg = <0x0 0x05000000 0x0 0x3400000>;
-+			no-map;
-+		};
-+	};
-+
-+	pwm-leds {
-+		compatible = "pwm-leds";
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_WHITE>;
-+			function = LED_FUNCTION_STATUS;
-+			default-state = "on";
-+			max-brightness = <255>;
-+			pwms = <&pwm_gh 0 5000000 0>;
-+		};
-+	};
-+
-+	main_5v: regulator-main-5v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "5V";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-always-on;
-+	};
-+
-+	vddao_3v3: regulator-vddao-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VDDAO_3V3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&main_5v>;
-+		regulator-always-on;
-+	};
-+
-+	vddcpu: regulator-vddcpu {
-+		compatible = "pwm-regulator";
-+		regulator-name = "VDDCPU";
-+		regulator-min-microvolt = <689000>;
-+		regulator-max-microvolt = <1049000>;
-+		vin-supply = <&main_5v>;
-+
-+		pwms = <&pwm_ij 1 1500 0>;
-+		pwm-dutycycle-range = <100 0>;
-+
-+		regulator-boot-on;
-+		regulator-always-on;
-+
-+		/* Voltage Duty-Cycle */
-+		voltage-table = <1049000 0>,
-+				<1039000 3>,
-+				<1029000 6>,
-+				<1019000 9>,
-+				<1009000 12>,
-+				<999000 14>,
-+				<989000 17>,
-+				<979000 20>,
-+				<969000 23>,
-+				<959000 26>,
-+				<949000 29>,
-+				<939000 31>,
-+				<929000 34>,
-+				<919000 37>,
-+				<909000 40>,
-+				<899000 43>,
-+				<889000 45>,
-+				<879000 48>,
-+				<869000 51>,
-+				<859000 54>,
-+				<849000 56>,
-+				<839000 59>,
-+				<829000 62>,
-+				<819000 65>,
-+				<809000 68>,
-+				<799000 70>,
-+				<789000 73>,
-+				<779000 76>,
-+				<769000 79>,
-+				<759000 81>,
-+				<749000 84>,
-+				<739000 87>,
-+				<729000 89>,
-+				<719000 92>,
-+				<709000 95>,
-+				<699000 98>,
-+				<689000 100>;
-+	};
-+
-+	vddio_ao1v8: regulator-vddio-ao1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VDDIO_AO1V8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&vddao_3v3>;
-+		regulator-always-on;
-+	};
-+};
-+
-+&emmc {
-+	status = "okay";
-+	pinctrl-0 = <&emmc_pins>, <&emmc_ds_pins>;
-+	pinctrl-1 = <&emmc_clk_gate_pins>;
-+	pinctrl-names = "default", "clk-gate";
-+
-+	bus-width = <8>;
-+	cap-mmc-highspeed;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	max-frequency = <200000000>;
-+	non-removable;
-+	disable-wp;
-+
-+	vmmc-supply = <&vddao_3v3>;
-+	vqmmc-supply = <&vddio_ao1v8>;
-+};
-+
-+&gpio {
-+	/*
-+	 * The onboard MediaTek MT7663U USB Wi-Fi/BT combo chip requires
-+	 * power-enable and BT reset lines to be asserted high to enumerate
-+	 * on the internal USB2 bus.
-+	 */
-+	bt-reset-hog {
-+		gpio-hog;
-+		gpios = <GPIOD_10 GPIO_ACTIVE_HIGH>;
-+		output-high;
-+		line-name = "bt-reset";
-+	};
-+
-+	wifi-power-hog {
-+		gpio-hog;
-+		gpios = <GPIOD_6 GPIO_ACTIVE_HIGH>;
-+		output-high;
-+		line-name = "wifi-power-en";
-+	};
-+};
-+
-+&pwm_gh {
-+	status = "okay";
-+	pinctrl-0 = <&pwm_g_pins1>;
-+	pinctrl-names = "default";
-+};
-+
-+&pwm_ij {
-+	status = "okay";
-+};
-+
-+&saradc {
-+	status = "okay";
-+	vref-supply = <&vddio_ao1v8>;
-+};
-+
-+&uart_b {
-+	status = "okay";
-+};
--- 
-2.56.1
-
+Daniel
