@@ -1,67 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511906;
-	b=YvWCLXgNM1p9IPbfCfUxIf5Pksz65sCCVVuoiiPM2zlxWZtndWO1xqX0VLLCmmsExVTP
-	 O+ezXaPSC1/rPswkpV0vP2jMwZwLYegyUlGWpynLFyO4hX074FS4672c3Edbl81Uj/PKH
-	 LgXIAsX6HozlIeub/zTdmlVc/jdLmOqMLn8HRrhA2qmfl/59wcNUX04ZThV0enKDa2R42
-	 WPm+Z0dbjKX+271s93vRsAc0eFL0QuXIzQ+4J1ubR/8ShqUwbF9mJg+9HXx8Va168A0Wn
-	 yqG6M4EoBYyRx4tvLi4tymmepbTF6Xnytvoe78TB4u7EMB6FyZkRBpHULaSU7V3vlOA==
+	t=1797511913;
+	b=YtNttpYzFqakbQ7KqgbhfBaM2Pzd0g9fMq8UpVgcRtOShZgnD89lgB41hHJqFJ77Z+oS
+	 wzYziDpA4Ltb7JzJ1SfuF8o+/fECRWDv6xX9nDgI6zGrc6MsMoy5TqUV4qO8zZNcES21K
+	 xpxCako6M8UAerQxbBqX+2IJZpgNZTxb7D8vSPoYeVGki+gBmDf/pJCCYKchuj3KioJ7/
+	 smD0F6byPgVD60Qv5OmJ04kCcjGm4ckAh6CCxsUt2db6bdEflExfQ9xXoRedJJY3Em9EH
+	 PYifAegmRuNtyBcpxQgUwhj8hqLnd9bGiYqznZBYSO64ZlKxxUltlcHlgHpopPZumng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511906;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=QUUBc0/XVpTz40TfoI/Tn3tYmKZOwquSwvt92YSV0mY=;
-	b=ncnPqHazLPQ/sztoa+0Br1KVqZiVec8ZGkXmmPWGfgSZWIgVmMw7ci3SKmWPgdSQKNBw
-	 x6E5yP3i0Rw9YRzoTj8wZytZOBEDIE/AwvMxtBUice1BY8WixJjrrfCVAxXxEw79IjucA
-	 XT33B0FrrWUCOkAySvmjfrvvZMNWnuvXZNp0LPw6LppJidBazuz3p097J+GxoIYnJAuba
-	 l9kwDHkoZFTn4yayygJVDJ5JWt83PUK9lVi7rA/4r7VajnsEpFd8H65RuCljFueCqsHgm
-	 kt/jgWX2ihm0LqWasn4bP2inwiSmhiKcYnE/mlDgm9hSQRpZGOvWh0MRz1Ea08JAuXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511913;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Nxq/g+Y9iGXmYr3cyXrgzvuXMRlJYk49Y7juF/KK704=;
+	b=WeWEC9hdY0K237F8sayxO1JdxTbbNrb+7PT6qPlxFGqlYZUhGW++wHUq8GAYQ4Rz8sN9
+	 VkG2Qxf70Tj1gcpu/pyc+BKYA2ritI6NQhBmngirBbkTIacZmE8rXuHiOtUXigmkw7rUp
+	 Wz4cR1JOMnMvNIvmfobgp4NZ1aDEIWXH7z5Hf0DsB6bOOXy8McOVm/ob4hs+Nx88gAVNM
+	 /SFqIQt1+3yyzCI9nNo6C1Ayb/GFPQwuv161FJ27qqpEBS1Iu9bGaaNhPyKJcIWDrYo7q
+	 5jUVyS4heEE3q++kNylFLiJS5zpzz5WX83vMaZKF+u5NMTWG2ewgDzdaMlP82/0F7Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5jpuRlJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=kNkpaS1f;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="eu/lUOAa";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB9C9606A31D;
-	Thu, 17 Dec 2026 12:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF0B606A332
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF0B606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5jpuRlJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487B71F00936;
-	Thu, 17 Dec 2026 12:51:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797511906;
-	bh=QUUBc0/XVpTz40TfoI/Tn3tYmKZOwquSwvt92YSV0mY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L5jpuRlJDxtE5Ip39xr6RozZ72NMnku47Hj272JAstRX0dj2VgvwSgdI/1hXAEJQ8
-	 C3WqnwJWYLw7lfxMlkqneX+GT2JMl/FGKW10h8g2R/dFstcXDUdmZ/Sux3PzEADO0A
-	 hoeqsTu8iG/G41rSd3QoFVKmNTMVOK9cf6ZxkiG7iB8uY9gKG3H1obU+OhyXsfQIBV
-	 xp/X6xiejogRFCZs9nsXW+nqoLOQiPHeZpy+Vho0svVrNDanbiB4cqImt/KijLdqzM
-	 elVHC1zCHvqU0LAFdIFlqx450n50thiPxTxBxKM01CmzfBX+NY+fzLvzM7YqJIwt4K
-	 WSsv4ltXdyxPQ==
-Date: Thu, 17 Dec 2026 12:51:39 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
-	Kiran Gunda <quic_kgunda@quicinc.com>,
-	Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>,
-	Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH v3 2/7] regulator: qcom-lcdb: limit short-circuit
- restarts to ten per second
-Message-ID: <e20b1fcc-5ad3-488e-a1d0-0db0a8034130@sirena.org.uk>
-References: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
- <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=kNkpaS1f;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=eu/lUOAa
+Date: Thu, 17 Dec 2026 13:51:48 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797511910;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Nxq/g+Y9iGXmYr3cyXrgzvuXMRlJYk49Y7juF/KK704=;
+	b=kNkpaS1fJMNQsBmNeVOkA4mZD4eYhAddcPeDZMz/iUz2iS2Va6Z/eRdWN55nzoEZN2ag8M
+	6c95TXIX1O4zgBb79IY+0GSuxY9HTJSgpo4bBNdDv3ZmwVaA83gIU1pxws6WZ+JrNMR1vO
+	FSQWALSUh7CJfR7FiDadgPjt2szXyz01yoEBpxmNujyaZbfLDqliepobmGX+1RUC9j5oij
+	sODcoUKAXiQW7MztKZKio+Q6drucJ5c8snq1PkvSKYRlXbtrxujU3cj4w5thO3VTgSnNcB
+	1lFkIzsgxn6nokdDRRFVRXYOEAWPC6+HTwVa8kpd7IJhYTAVUJUCwWB0cJ+T3w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797511910;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Nxq/g+Y9iGXmYr3cyXrgzvuXMRlJYk49Y7juF/KK704=;
+	b=eu/lUOAa5J/LJ/kqiPET1SXn/4UQdj3/KoB+CTsowTerMIKbWTL3QbQP/ZPrF/pkck9Fqi
+	gdTfwasxE7T6sQDg==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] timekeeping: Force upper bound for auxiliary clock
+ offset injection
+Message-ID: <20261217134400-ce923187-ad3d-4191-b067-8cdaaf673c1d@linutronix.de>
+References: <20261209222638.86697-1-dennylin0707@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,46 +75,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="nQkUqiSuk1efJBiM"
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
-X-Cookie: You are magnetic in your bearing.
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261209222638.86697-1-dennylin0707@gmail.com>
 
+On Wed, Dec 09, 2026 at 10:26:38PM +0000, Hungyu Lin wrote:
+> __timekeeping_inject_offset() rejects an auxiliary clock offset only when
+> the resulting time becomes negative. The core timekeeper branch and
+> aux_clock_set() validate the new time with timespec64_valid_settod(), but
+> the auxiliary clock branch has no upper bound.
+> 
+> So clock_adjtime(ADJ_SETOFFSET) can move an auxiliary clock close to
+> KTIME_MAX, which clock_settime() refuses. Once the clock advances past
+> KTIME_MAX, ktime_get_aux() overflows and clock_gettime() returns a
+> negative time, while the VDSO, which keeps the seconds separately,
+> returns a positive one.
+> 
+> Validate the resulting time with timespec64_valid_settod() as
+> aux_clock_set() does, which also rejects a negative result.
+> 
+> Fixes: 2c8aea59c206 ("timekeeping: Add auxiliary clock support to __timekeeping_inject_offset()")
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 
---nQkUqiSuk1efJBiM
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Reviewed-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
+Tested-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
 
-On Thu, Dec 17, 2026 at 12:08:58PM +0200, Dmitry Baryshkov wrote:
-> The short-circuit handler is meant to restart the module up to ten
-> times within a second and keep the outputs off after that. However the
-> window start is moved to the time of every fault, so the handler only
-> looks at the gap since the previous fault: occasional faults coming
-> less than a second apart, e.g. one every 0.8s, never reset the counter
-> and eventually turn the outputs off for good. On top of that the limit
-> is checked with a '>' before the counter is incremented, allowing
-> eleven restarts.
->=20
-> Start the window at the first fault only and stop at ten restarts.
+> Cc: stable@vger.kernel.org
+> ---
+>  kernel/time/timekeeping.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 
-This looks like a random fix that's mixed in with this series for some
-reason, is there a dependency I'm missing?
-
---nQkUqiSuk1efJBiM
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj2toACgkQJNaLcl1U
-h9Bczgf/RbIWqj42fc+xLCE3puhwSAq0jAVelWopoWybNS1woPvUmdyi1iA4B04J
-CpCq+ADY8zSPFGmDg4JlWJbJLGXm++iDae2qDv2KiZHzU4Ozm82Ts7nJo7p3c9Aw
-bQTykb9gcxFYFWlNM/hm6dWxDNd2FpC8MD3enk35cpCJlpn4CZ+LwX18tktF8PXI
-ZMGrKDzqIQ02bSexKDYHfVk2F9FxIx2DIQo7BJvW88R4Cf7h+WbMqr9Ll8P88j+x
-F/lbDL6de8x8y+u7o50bMguuuh5GQWBgJA0CRSyzGtqx6PHN8rdrWSuZUVw7JJAk
-4+DuXgI9ryEt8M2ltJf4Ntrt4A4bDQ==
-=muPf
------END PGP SIGNATURE-----
-
---nQkUqiSuk1efJBiM--
+(...)
