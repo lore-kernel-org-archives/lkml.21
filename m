@@ -1,109 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536316;
-	b=cCVgo4xu76LHLjL18Blcgq648L4H0/yqIPV9IBE790qps05gQl5sR8D5VJxaDQpNpE9S
-	 c/bg6tIBzh1G22ChaV/zxSxUv1+8kHzKdGEBuC118ZOXN3ddeqaz8IkJSqsDbfb8urnH2
-	 HfXp0wZXukTkA8zZxiURKth2cIPo1PpOPRYzrQ8OIWZ+/5MZw3wxtxkzeXKhgr4aIM30j
-	 ZXYdfIcoJQJyIEedVajBDypVUloDsFEAA3+Tu7CcAYWSDLlUD0glfeTTzkm9Jh+NjMwfx
-	 lL/L4jlSre7isaSAItEK/arcqRCfbbC03DqYZAth4hZb+fFWtKAAnJ/eMBLhDt40x1g==
+	t=1797536326;
+	b=kpWMdIK68SIiW1PpVU2mx2z8e9mGVTibUPix9TVLKMRI6zsF26UR2Tmz9+NP7jkQXUj+
+	 CIe6+J6FfA4qDVA4TVzMpU+xtPgKY2N+pzoCrhGbSYNCbWm2W5fSo1vS8eP2QnMerEPGE
+	 zDDc4lMjOcjuTI5QNLStezRhtXmnP+C3sECeQCpy5YYpnfx56hPcaHaF/ucyNcUD3k/qb
+	 bjEt+aZwwkvMUEzOebNnjBbctOVPIQOeDU38+cjYTFEsUDYf/xgfV+b743qCZiRCSjB8q
+	 dl/PuNHeGWKKn+SpxWic8jCXZDcq3dXxT81ZXR6Pkrsh8Y9zggraI3WmsW6SOOWlY/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536326;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cJ3/bNrWmSqLNODLjFAgPvNFtRycVk8TyxJkf3z/43k=;
-	b=Ij44xaHJHoCqHrOu+MpoEDmrLmY/MFO7Xcobkvz247Ne0Cssiao0F4sW948Z4AlZqacU
-	 qu3sjWICBmjPSR4x03QnB2RuIgRDLj9iymXFA5p0cs/wulSK0q5ihkKrbOkubMh638zr/
-	 +wCVUGlm1aAiCp0YX88jDjPZDZILQE5ryl88o0AuskQkPsOz8DK27Hc+MpIwNP8B1VFro
-	 aN6H6G1rt57CjUV/YyVA6WV4cTxXT8F7/X8kwHyqSeDTF2EaxInQQ8UL0s05MF2tnV0JT
-	 0kHlNjxqvH/0Exaajbn2AUzzbx3nauHt6mNh+YWxM/yZoYVNGIvOA0BmYDNubvv0P1Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=o5a41ToQdg8duM79pTZnSjhZzsK5wc2nu9jR4vSESng=;
+	b=16Y3euefIGv0vYIV+/mCcs5WDIAWGGGGQqnQ2n1nZGVEQOABoTiNcOUzpRLXKXdgT1Hl
+	 L6P87wz/Mbz25KFsW9bzA82GItaeGnib2pBNwRasZ18ez6TnT0PL2xTe+uUssoXuz6Pxj
+	 oDcYf/Esd/5N8h/FRSiBq+7b7KbfBvDbWsNcAFoz5GAq8MqnpZN20PiKvN5eECqKi3joO
+	 TfPhFux5izM70szG5mHGzvaVTEe40MOwno1cToNVzy4fpVmi72J4lgNqiDJx9T38CqARZ
+	 qIJUka4gOJvMtOPO30WFR0k4wGOFJHdRC5oVc1yBMgVxKgr4o5tZ3Gg1vSBnRBHzStA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O39A9e3u;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z0F5r4BP;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3EEB606A337
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:38:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3EEB606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53023606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53023606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O39A9e3u
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so7045ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:38:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z0F5r4BP
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1f1so1258292a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:38:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797536315; x=1798141115; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cJ3/bNrWmSqLNODLjFAgPvNFtRycVk8TyxJkf3z/43k=;
-        b=O39A9e3ucR5ELqV12s9NzqTWLX1QimCDOAncqPaElKaRK1YBzKc130qLbhydyvbe/v
-         DsIu6jonGj9XnX/SPgWsTYcJenNBNSbqxkWaAEQa8Ksmjnw17SrpR54G7FEUFKuM9hG3
-         9EZO+b5k55/2TzddXGPrp/Wjj693Rr8iG8he6PTcEdTOrCsnyh2NBQswCExpvUekwYy3
-         Oc+gV954K4MIU1P7JZANeVSOS11ZJWrTd+qjqe1Yfaco/lbBal68qryed806AeSowN+U
-         RoiTvLYxjGUxaFhGyatVYUligRf8U0cM8j3u+So/1OtXAflRbxo09hgErqCtrDc/Vu5S
-         0CHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797536315; x=1798141115;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797536324; x=1798141124; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cJ3/bNrWmSqLNODLjFAgPvNFtRycVk8TyxJkf3z/43k=;
-        b=H/vtriSKP+XMJwlCwY5xxZJeiTYFBEu91tPzC3qQa0Qzt5BAHQnpp+c44FZoaj1FaI
-         J1b5/CDH5G3/h5hekVNEKy+288OIMXc/geXYtEyQf3vbt2+Z9kCChci/kOmRyy/VF1CI
-         EvBhWyXV+JKMZGcVEXw8VAp/JCGqN+jx75Lv36JIhCfdu2uQWL+JIDf4gsnXHKnYWdSy
-         lkOxxI+n5I+nZtqr8vuBgfLZWUb1u8j8nPL4WDgPW/66n1iNYK1r4C3X5Z1FvQgBt4BI
-         Sgfyu+iiCrgVqwX8fb4JmVdvp4ZvPDW08l8y4y3/WcJskuMGc8OFGvBWx+bh+Y046yQr
-         KsUQ==
-X-Gm-Message-State: AB4q+uFAFWaw3ShnyWnuv455KJnvx6G+mPukUDBcWKBRi7zOclBs4Y5a
-	RwFx2SEY5bifwiIfKHszrk1WvRKYjXXE0NciXcFbgJq6VcB6m15O55ikfdWS9KudAw==
-X-Gm-Gg: AZFdTZfRKRSqePHfdSGxRAz5Lg2IuxGT4SpwRE8cCKrb8qwl7BoKN+qk3Hg3f0i2yE6
-	+ts6PjgMlryKjrPq/RBungsHm8Dab4hUW4X18UdGwwaokBOuEJSobJX5NKpd6ReUfmy3wvrGof4
-	P1ZbgXe3XLU6QBDjUBrD6aUtYsLEynHa9/8sV9okXHwwhkHadO8FpicWm8wAkspaWudz2jpqgT7
-	AKWpdot06wt1BFye20tlVHgrRcEs4kqI4QXCUrzeDf0uVHKGLWZ1GnJ4HeQM+p3fdjJwrGaNnem
-	rLn3XclEDMgVLP1IfoE+BgKdPP7dQ5MVQSKj80NAKXPps63Z/TeSi0AZJbbGMBBCrI+3xiHyNvl
-	t2/cfFZHGYo/POK0K5NbbnWK/V7JtqMAu+ZmMgGANdLJXvmeBSiXHyR0VTtAPzdauG+iM5kBDh8
-	OhVfnrxBllAL2HWr5Y4jo0dfrFqinWBbS7R18xRh6qxsajOVsTiYz6J73SjrTk4z3BzXJE7+qBy
-	RsWBuAJ9YyBipgmRZCULk9Svsy3xYKBzAJhoXk8o5YoaAR7xrk+bS89YKFi3m5aiBiAkXtx0bBo
-	xxruBLmgvpei60Expsm8jtGTQIspCrlLMMBi8FqPOdJAxRjkwJUGsahH4TsNVSlvBPsTJgnYvuo
-	KJXBApsgVhBvd
-X-Received: by 2002:a17:903:2281:b0:2e6:d25:d874 with SMTP id d9443c01a7336-2f568b62de5mr280985ad.10.1797536314335;
-        Thu, 17 Dec 2026 11:38:34 -0800 (PST)
-Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef887666e9sm9173964b3a.22.2026.12.17.11.38.29
+        bh=o5a41ToQdg8duM79pTZnSjhZzsK5wc2nu9jR4vSESng=;
+        b=z0F5r4BPrUzn/2ZYLXtyI0T3PYpaorUdIQhaPCdfD7c/14gSGi8YNM8ylGnvuW9DtI
+         hixRRDpMHkWDRMN47SNXw6StdFQUAwJAwprPKGnWBla7i0wD4b7z6xonZ+7ovt9UVA0L
+         nOqS7z0RCe6ejZW9BnA3f2jgaW36JsHOhO3wGkkRVe4EGxcL4SCStaKifh1IpaXMf1vf
+         B4fEMKQOoB112Lv1892ze3U8uiq7cyVL1EGNy4GUhtCb3t/1OvwbElsiXyz/BeeIkgPu
+         DxGdZ6RzDGWz5XtJupl2/X4J3A9u0Y1Gy0hMU1pLyhjSvdq0KVZ7uN2UEx0K9vTB62k4
+         IC8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797536324; x=1798141124;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=o5a41ToQdg8duM79pTZnSjhZzsK5wc2nu9jR4vSESng=;
+        b=CyY8nfWUu2COBu1by0s2B5Iq12BGCKdeDlHBHPYhdHcA1AlVwjPslvGqkSppb33j5T
+         HWlMIGGECGZ635NYqyAsqmOM7czC7e2AvNyX2Gto/jdwng3SxBLu5MuhZhs5Teq9chAg
+         OXyr/uC5C6Xb8lzvvWW2YAr7FD52aAeiLHW63iSf6NNNX9xdCUsqpIDeHJs6wbA61cL7
+         +NhTmLw9Z9wkButMeKcvZ5m1VuK3deSRgcmP04YyhAUQImF9Ap0JKq3aLqzzRiEs1a1g
+         md0gK6hhqPFYndbHm0Db8S/d9rJ6wHWBEZ4j8hA5qPsNVfkjSvYXo2Ud+KLX09BKoEhd
+         rO8A==
+X-Forwarded-Encrypted: i=1; AL+hErEkUm29/4rqYdQFiOojzcfanPdvYYCSMKftub7N5IIw0hR2vzlUBs7gE4g2TTg+/8QaWRR/OQ8M7rReSIM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUCe0CiWfPoPzWh6NS6D0VYfGfNRo/801laquKL8FS0CFE5QYl
+	xzPXOPeGya0aAq8xH6zfzWX7z3W6ldBS3vx/GSjniFcLcCKPr2UTIsIA
+X-Gm-Gg: AZFdTZdyIXld/EE66uECJUySOlKSFmj/eqLM13N5RygXfA0W/QHPZ1TnVsX90a+7zdb
+	FCmuTeK7+jXzllUhiia8ZqImOMDmV6iksgaDrwc09jpfF/g3KXXOIFefmr0u284QRB+nHijQLAW
+	ZTL1CdgMS6BD7lxtpLJZ22+Wn+8Nges5aM4EihipZ1mYVZUGpxEw6xlJfy6c/lH4cbyP9rYOLjn
+	NEqEQ9yqJiT/2njCo6zZRGHen/1Qubfz+Jy5vKCiLHqdPGDEGL6LVkhSBH1elrrsA+utq9/x0r0
+	cSiSN/It28LPrijxAoYks0MGdmbQGRm+aMMlcAkmyKJKvbxra2qBsciUfY3VLmWsrYuhQ8mc+Lf
+	Zt4tg4GaB7fAjeeCeR9CxO5e+xtwCqOe3Igl+9mvrZg5oea/ZQ2EnpAz2W4kYprllfCNvRApX5A
+	syXxH6vAwYX8Dt7cGWfH7RW0e8LWusXFYI8J/64rTnJSaVpoMDv319RGx0GU3GYp1aeS94V4GgA
+	I/z57YNKS9W58Dsge/oS0uHzX0LdAMnFQQdz3KlLu3ahCres+o5CkASfVazGmzZRx8UItPUkZ0O
+	TTPK3JUBPDdvfsnKCDLlKfJc/hUqv6IoqdXA9/f5waLw6DmHZfTzXsK4pt7EbVPuufe1azaLNHJ
+	Voffy5G6XI1COk4SFhzt21Q7loY1knw==
+X-Received: by 2002:a17:907:9344:b0:c55:8b4f:6245 with SMTP id a640c23a62f3a-c56a3789da0mr206776566b.49.1797536323604;
+        Thu, 17 Dec 2026 11:38:43 -0800 (PST)
+Received: from desktop.home ([46.205.206.71])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cae2f2sm205512066b.9.2026.12.17.11.38.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:38:33 -0800 (PST)
-Date: Thu, 17 Dec 2026 19:38:25 +0000
-From: Pranjal Shrivastava <praan@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org,
-	liveupdate@lists.linux.dev, Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jordan Richards <jordanrichards@google.com>,
-	Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>,
-	Mike Rapoport <rppt@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Parav Pandit <parav@nvidia.com>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 04/18] selftests/liveupdate: Support building the
- kexec tests against nolibc
-Message-ID: <ayQ6Mf7kDU0aYPCF@google.com>
-References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-5-dmatlack@google.com>
+        Thu, 17 Dec 2026 11:38:43 -0800 (PST)
+From: =?UTF-8?q?Andrzej=20Pi=C4=85tyszek?= <andrzej.piatyszek@gmail.com>
+To: amd-gfx@lists.freedesktop.org
+Cc: Harry Wentland <harry.wentland@amd.com>,
+	Leo Li <sunpeng.li@amd.com>,
+	Rodrigo Siqueira <siqueira@igalia.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Ilya Bakoulin <Ilya.Bakoulin@amd.com>,
+	Ivan Lipski <ivan.lipski@amd.com>,
+	Alex Hung <alex.hung@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Andrzej=20Pi=C4=85tyszek?= <andrzej.piatyszek@gmail.com>
+Subject: [PATCH v2 0/2] drm/amd/display: HDMI FRL training fixes for a Samsung TV
+Date: Thu, 17 Dec 2026 20:38:40 +0100
+Message-ID: <20261217193842.1626986-1-andrzej.piatyszek@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,83 +107,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214182938.3188494-5-dmatlack@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 06:29:23PM +0000, David Matlack wrote:
-> Add a NOLIBC=1 mode to the liveupdate selftests Makefile, which builds
-> the tests that run across kexec, and the init process that runs them in
-> vmtest.sh's VMs, as static binaries against nolibc.
-> 
-> vmtest.sh builds these binaries with its own compiler invocations
-> today, and this mode will let it use the Makefile instead. The
-> liveupdate test is not built in this mode since it uses the kselftest
-> harness, which requires libc. make clean removes the binaries of both
-> modes.
-> 
-> Build with -fno-stack-protector in this mode, since nolibc does not set
-> up the thread pointer that the stack protector reads its canary from.
-> With compilers that enable the stack protector by default, e.g. on
-> Ubuntu, the binaries would otherwise crash.
-> 
-> Fix two warnings in init.c that show up now that it is built with -Wall:
-> an unused variable, and status possibly being used uninitialized if
-> waitpid() fails.
-> 
-> Signed-off-by: David Matlack <dmatlack@google.com>
-> ---
->  tools/testing/selftests/liveupdate/Makefile | 16 ++++++++++++++++
->  tools/testing/selftests/liveupdate/init.c   |  4 ++--
->  2 files changed, 18 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
-> index 31517a07f531..98982cd236a4 100644
-> --- a/tools/testing/selftests/liveupdate/Makefile
-> +++ b/tools/testing/selftests/liveupdate/Makefile
-> @@ -1,6 +1,13 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  
-> +# With NOLIBC=1, build the tests that run across kexec, and the init process
-> +# that runs them, as static binaries against nolibc. vmtest.sh uses this to
-> +# build the initrds for its VMs.
-> +ifeq ($(NOLIBC),)
->  TEST_GEN_PROGS += liveupdate
-> +else
-> +TEST_GEN_FILES += init
-> +endif
->  
->  TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
->  TEST_GEN_PROGS_EXTENDED += luo_multi_session
-> @@ -12,6 +19,12 @@ TEST_FILES += do_kexec.sh
->  include ../lib.mk
->  include lib/libliveupdate.mk
->  
-> +ifneq ($(NOLIBC),)
-> +CFLAGS += -static -nostdlib -nostdinc -I$(top_srcdir)/tools/include/nolibc
-> +# nolibc does not set up the thread pointer that the stack protector
-> +# reads its canary from.
-> +CFLAGS += -fno-stack-protector
-> +endif
+An RX 9070 XT mostly trains a Samsung QE65Q80T (2020) at 6 Gbps x 3,
+where 4K 120 Hz needs DSC. Windows on the same machine trains it at
+10 Gbps x 4.
 
-With LLVM=1, building $(OUTPUT)/init fails to link because clang optimizes
-fprintf(stderr, "INIT: ...\n") calls into external calls to fwrite(),
-which nolibc defines as static:
+Patch 1 makes LTS:3 program the TxFFE level that the sink requests, as
+hdmi_frl_poll_status_flag() already does.
 
-  init.c:(.text+0x640): undefined reference to `fwrite'
-  make: *** [../lib.mk:230: .../init] Error 1
+Patch 2 handles the TV's slow wake-up. The TV raises HPD, but it can
+stay silent in link training for several more seconds. Since
+c953b39f9487 every hotplug runs the destructive link verification,
+which lowers the rate after each timeout. For this TV, the hotplug
+handler now runs dc_link_detect() again after 1 s pauses with dc_lock
+released, until the link trains at the advertised rate or 15 s have
+passed (3 s at boot). Userspace hears about the TV only after the last
+check. Patch 2 doesn't wait while the TV leaves SCDC silent, as it does
+in standby. hdmi_hpd_debounce_delay_ms can't replace the wait: the TV
+answered up to 8.2 s after dropping HPD, past the option's 5000 ms
+maximum.
 
-Since patch 5 switches vmtest.sh from calling "$CROSS_COMPILE"gcc directly
-to calling make, this breaks running vmtest.sh / run-vmtests.sh with
-LLVM=1 in the environment.
+Other sinks may have the same problem (#5709, #5749, #5780 and #6161 on
+gitlab.freedesktop.org/drm/amd), but patch 2 limits the wait to the TV
+it was tested on. With a cable that can't carry the advertised rate,
+the driver waits the full 15 s after each wake-up before it falls back.
+I based the wait on the existing quirk for the Gigabyte GBT 0x3215,
+where the same handler sleeps 10 s each time it finds that monitor.
 
-IIUC, adding -ffreestanding to the NOLIBC CFLAGS (similar to 
-tools/testing/selftests/vDSO/Makefile) fixes it on x86_64, arm64 &
-riscv64, while keeping GCC builds clean.
+Tested on 7.3 with a backport of the same code, from 15 to 17 December:
+all 17 link-ups, after 5 boots and 12 TV wake-ups, reached 10 Gbps x 4.
+Seven wake-ups needed one or two extra checks, at most 3.5 s after the
+first. The series builds with W=1 on amd-staging-drm-next, and the
+amdgpu_dm KUnit tests pass.
 
-With that fixed (and the init rule / init.d changes already planned for v3):
+Changes in v2:
+- Dropped v1 patch 2, which raised the LTS:3 timeout past the spec
+  limit.
+- Replaced v1 patch 3, which retried the same rate for every sink
+  inside link verification, with dc_lock held.
+- Patch 1: same code, reworded comment and commit message.
 
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
+v1: https://lore.kernel.org/r/20261110130956.160024-1-andrzej.piatyszek@gmail.com
 
-Thanks,
-Praan
+Andrzej Piątyszek (2):
+  drm/amd/display: Apply requested TxFFE level right away in FRL
+    training
+  drm/amd/display: Check the FRL link again while a Samsung TV wakes up
+
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 135 +++++++
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |   5 +
+ .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c |  11 +
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c |   1 +
+ .../amdgpu_dm/tests/amdgpu_dm_helpers_test.c  |  21 ++
+ .../display/amdgpu_dm/tests/amdgpu_dm_test.c  | 328 ++++++++++++++++++
+ drivers/gpu/drm/amd/display/dc/dc_types.h     |   1 +
+ .../display/dc/link/protocols/link_hdmi_frl.c |  30 +-
+ 8 files changed, 512 insertions(+), 20 deletions(-)
+
+
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+-- 
+2.56.1
+
