@@ -1,110 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541221;
-	b=V1jA6+l2MZ+WULKF5WaQ1OhK1WtzRYCRc/SyIbj1TUav1Bz+Bo4ENHR44cn/K520drWP
-	 noM6k8vbfdYx+ldUp0/wmcxdHsiYVyQqFQENx9LA1CLPar9lcM4vBcTRg3YlOXCjeGVI7
-	 Y+QYp7qSN7GcJHlFVVIIvNphrW8mK1Aa7RrVgHZ9cauJR3Qf/mu4cWIpAOOphL/OK6Bja
-	 XP/ErOD34NHQDv98DOKUC1vafx6ADAIt7WTIFETe6/UcXUkSNYqetKTBxwZvBMHSAmXyo
-	 aYcRkJUj2+gk4RvmCi/erXEjWv+skuCpbyA9Q1FdAQyCx3QQIzq1qwr4scbHThDR82A==
+	t=1797541285;
+	b=dovuTC79et27flWOzUYB5wrSES9qhgLe3JTrFg92hZuIYI0i5e0OKHeKCo9ZT3INPe2m
+	 TK5OKXv6bhvCjRPV4h97fSJxs+JcMahN35EMl+LQ2DPXEAvrUdcvFVhuV9cfu6tPcr5dI
+	 gTZVgmrFk3fXcKZ1OWpnNOswSifxI4uoWVNbooI4pMiL0x6lD+9FrPsEzfR3ekoMFqKe2
+	 5soR8IKvOszijsW4084sNeiQ1pWOeEYKvMZd4EDhzjn6MX18q80MAijRnxzTQuBn2+mkg
+	 iF0f4Vw0+G5srwRHbfjzZKB3eWNFTVi7ooyGUah4qW2YvaVx35dH+lp2W2hgsOGFSlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541285;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Koyn94CwUd+C8HAdzAt3wuzmArLXH74El5+si+PdapE=;
-	b=QiYETViYuizoP9Kc7BxdYeyO7QW7bXro0zoGrhP9TeU8Oq98YT7Rw2QBmFFV5TcKfBdu
-	 kB3I7OexLxCuPy8JKYDlllIhb+kZimJIgOhSUc4pRg3J90DMRKa+14oZnv6dDfwkVNoOt
-	 Fdb4qB+HSQesxcRiBXx318LuLfVFq5I9rH4GfAqhDiuwnyAoSRqEhaxVDUEcsyh0omf04
-	 EG3WD8v2mVnq9KrwL2Bxjc7x2nf+AJ5Tstd/vRG0jfgo3i50Fmi3C03WAAHqgn2h9HkN0
-	 sIAeTs5o9R2QDa+LzEao7PWF8eyQPmZLXAqWfR9LP42P4hJ8sFl60ZviH9pfMy5yUyw==
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=ixas0nflYbzQjGuBNJQyXUfk/yp5t8w4rlM/XtgZeS4=;
+	b=WyK32UuSChHjINxPUEPU+/C0ka4DhxwOT3n0qm20icFdzlucG0RNYgaHX6MoVG/CHTAU
+	 fYwO3ZAFYbFVEATkg/xgwQBjF+RkdhMwGmliESQx/tMYjPXa3bpZ+7vnUHZBzCYOTHHR9
+	 bAcwlaSJumV2UAr4v5JNLdnzDry4Vhp4GwalCBrPTTe4Z5DVBBJ8b7SFyhFmhuV5z/11n
+	 Ra4a63GZV79XPcabMT0zcfBMxb1JFJWZMlCJP0JMlhrpm3ypWzKaiu+yDzcS4ia4ihENx
+	 QjncpkXfVQCrIXZFQRxq4RcCRyfKiTsewZ7qrvxHlJQtlDXcsAuz0QvlFJIENSXVhLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vohH0xEd;
-	arc=none smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="e/r3ZcB9";
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C44A606A33B
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C44A606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DFC606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:01:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10DFC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vohH0xEd
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b7c62a4bcdso2967647b3.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:00:20 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=e/r3ZcB9
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a32576da88so738548f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:01:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541219; x=1798146019; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Koyn94CwUd+C8HAdzAt3wuzmArLXH74El5+si+PdapE=;
-        b=vohH0xEdkEYpELRrg3vseOAE5+106boiXFIrADUMWftf7+/v2wbBD3TmM7HkHnFfiK
-         BJctyw9d9KVZ9EVcyJ7DraDeDu6tTBd4HxczbgMpoSOmTWNl7kQtoCelv1GXdrxhQvh4
-         M5udj/ZoVFZyRxn/UxYOQMQNV3Pvc9mXUTMID86IICiAyL2NMw+UFUyQBQvAPFbaigP3
-         I8xQdr5BrXCWVPBNeMIy3tWtmxlbMrUXObpVXXLVW/Dc48v++DZ0+PN4yRX25LhPqu8I
-         kEB2BnkED8I+ZqRybdC7KzZMY8gq+BRw2jKr9zjuoy8GdGl4AJKHWXp2lC4R7uqd1ucD
-         U6AA==
+        d=chrisdown.name; s=google; t=1797541283; x=1798146083; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ixas0nflYbzQjGuBNJQyXUfk/yp5t8w4rlM/XtgZeS4=;
+        b=e/r3ZcB9Mf1k0P4n3AJBsDeBFpZs68zshlC8Na+MkigwyFqV+HK0c+Gm6ujJaL20/r
+         66zx+wEllIbAdvQfQZpxab3WExyEzCgB3ubvNpCn6A5Mf4tEuxDjetzyOPeYzzTBjF9U
+         QS7cuLkdFcor2ZlZYpzzTaa3sQA2z02pMaidI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541219; x=1798146019;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Koyn94CwUd+C8HAdzAt3wuzmArLXH74El5+si+PdapE=;
-        b=Z2Cg3wZ5NmMAQqQJbbV1rO75svR8aruPSNcdvPLxq+N0mL5xRTZUhksVy1DqHuqpw0
-         yJPQ6m8gOvP6iCuNX9i7s0zqQfJ52LlM9gWo9pH018aszfcJnC9ka+QIY+Tk8GO/3f5j
-         c72jGoFNeqiOqcPObqQFM0UZ/u+rUvF+TA84NPRjXVuep+0J5VU6XyqFMeEXFOK16hKv
-         eAipV0+AiripK+fobMUNyeBtWO77gSG7ZZqeCpaFJQWMQJYtmBUoWV9eotCwJrf7cW6z
-         PiPVG5hwOLlwuW8Np8sam9HU0pQLK2sFf7w3jSFnd1ah5OI0WyLd9jnqxqqrHNWU3lAr
-         Yncg==
-X-Forwarded-Encrypted: i=1; AL+hErEk3C4wKpy0EiN4nTeLkKsASAnrKl03pWkBG5k6/vPW8DMbQtVR9zojN6nTpCQLsvm0H5xx70Pw/2oBPm8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHABoWQ1bFBUqNQ9i36pdtPD/d7C+y9c7TAgX2xr6FkPdMKnpuI
-	Oz2Q6A98ZbdnS5poXzwdz07cPiKpOeiOU8DGsYcFLrVdK32p8lIVwB0=
-X-Gm-Gg: AZFdTZdmVoJeflWo05WfSCZj8cAJST1YVIT2ARXAwBCE5tRf3qXSnMhLKybpHnJAH4o
-	Pz+RaodL5hiXxJwO95m9iW4HfB9ReqM7OqP97umamJ22Xn3ouqNP3TPBix2uYxpmCXzN4jiGb91
-	81coTT+Wf68p8Mc0Nlc+zY0UGK0K9RPTGA7qHzHPxRphQBFat3DyS5kxmrxzLFB9RUNuVSZfzKJ
-	zw3LFnMkh++phzjtdU+y4sChSoy6G6f73qGAj2envNDSDOC9xlIZXkHX27anlFv9VmdJL5hDmYz
-	Ok3UR9oFi5nmkfQ8IO9Uyashxa3e4WyJvv9jpa2a48QhPTO+B4mA54CzSB6s/EqqPe3Wr5gAsmV
-	DDvSVDJ8O7eRd8cDOxkSSnqS442D4gCgsjVi6Bn30YsHATyc4npAkxJSDz5nIJbNO1airFuJzoO
-	Fsmy0fwO/Nhz5qn4+r02EIotCQpf86wieor0uHqdQmM1jf1DyoRwlUnEWNaHILUVwWDNOn0ITfT
-	/l5mTZMQ5jB11+Esx51BrSwWyJHHHYj5E1kS3YSeTOUeeBN74gfEuXiF88a3G1muyi6+Fe1mfk1
-	4L/FYZdurUY1ZJtuF2qamCMFRqBAfSwk4opk4eVJhs8PFzyeu3sokd0sk7blNYXVkh4VmJLEbYv
-	K8B1nBViIQQogTppldw==
-X-Received: by 2002:a05:690c:a855:10b0:8b4:ccfc:e38b with SMTP id 00721157ae682-8b7d89b26famr9725087b3.24.1797541219385;
-        Thu, 17 Dec 2026 13:00:19 -0800 (PST)
-Received: from localhost.localdomain ([2600:1700:4577:1050:24ea:629f:b005:f95b])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8430aaasm44253857b3.9.2026.12.17.13.00.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 13:00:18 -0800 (PST)
-From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-To: sj@kernel.org,
-	akpm@linux-foundation.org,
-	dave@stgolabs.net
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	gourry@gourry.net,
-	rientjes@google.com,
-	weixugc@google.com,
-	corbet@lwn.net,
-	bijan311@gmail.com,
-	ajayjoshi@micron.com,
-	honggyu.kim@sk.com,
-	yunjeong.mun@sk.com,
-	akinobu.mita@gmail.com,
-	lianux.mm@gmail.com,
-	kunwu.chan@gmail.com,
-	jic23@kernel.org,
-	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [RFC PATCH v5 6/6] mm/damon/sysfs: arm and disarm hw_sample perf producers
-Date: Thu, 17 Dec 2026 13:00:02 -0800
-Message-ID: <20261217210002.42911-7-ravis.opensrc@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217210002.42911-1-ravis.opensrc@gmail.com>
-References: <20261217210002.42911-1-ravis.opensrc@gmail.com>
+        d=1e100.net; s=20260707; t=1797541283; x=1798146083;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ixas0nflYbzQjGuBNJQyXUfk/yp5t8w4rlM/XtgZeS4=;
+        b=dLr7zTNx0dIsylnveUfkkHohEQAYtudplaIfvGqlkqadhtM+aJVAg4lOKQa/nY7Pcq
+         7HlKx9MwXOl7uQldkHLUZhE/oGyuxNRIBZM30O5hewWAgwWgBPKvosbstIwfxCw5Eg9H
+         Z+PqPnZAv4XnXJ5FvzfotA9+olNTVgIJ4A5XxBk8acexrY0vNXJNFvmbW44FFx8YhkMl
+         lvtfUCqeJI8hpVC3AWBxo5zzlF9dsosN5fFDUDBhCqbRpyDqjG2DsRT2/U5iaHvZ618G
+         krfBVrQLWavSkPVfGOjE/Qa/YgA36g3687E6jFvIX/7okUlyU3MNyTfd75b27opZMwlo
+         KKAg==
+X-Forwarded-Encrypted: i=1; AL+hErGKEnaS6RU2nIoYTxtfrcchkkG5Z4T6K79agspNaWo0REjofnvxZHLMT3VqPetDJvuTSGB8C1cDF9l10ms=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGlcF+kQBIgLmSHrkguQVJT8Oh8jtOM1cp6xoz0iNzsmLQflTvK
+	0ZiKh3of/yRH5QvyUhMm3LpEdrUjEJPwHCTuvFnihIj9PSDcotuINEX5/6DjEhTAmvY=
+X-Gm-Gg: AZFdTZf7EE4E2BWv7cnJ4nqVztUkvDo3JQUpG6Qcd94nVI0v0x7L39Gex42RzOVJ7nF
+	BfnaYQbJKHMqK784Bu58Tspg2gyxnVqoCr8/NBC74IQg8KtPjT5C5CDCU/YYAaNexhVKJYK33KW
+	FPPmCQi0znaJvnj1hqHbm6sYsXGmCU0pxGArVkXIUP6g87O68IhkqMiCCy4XEjePJWMmmarsMa+
+	9sg4JTheE7s7K3kGQLS3bxv44Y4t4Aj3a5B6NvRpwKhsZqMPutfCigLwaHStBOqtmLOGjgZlLoZ
+	Ge4umj/IBRIpLai4xg2To5YQ00B9H49XtUKBngAuK+JyNfGJ5Gtbg+oK/E+ak7u4xoEbywnDY2+
+	N5ljBqligjNr8Lax7vqCIaVDQvulMC13pceNpguO/LW+RZe72sKtO6j4HH0udZuV0TZkxh+uUn9
+	/i13/cV9SMOtepkpQeXA5yGML1tpV8oe54IYfQcQ1mfK/XRSZrlJibp7u0ViOMfJdSrq/3FAfnM
+	pC5a9TY0+fnLmlSQPY09uC+lK08c5gdY+AYPNVZepdmdnSgxQZeEvmrYx6VGqMq/vLq9xSxqi5t
+	P/hLZ3HmWvia6F0kbppFGA12t2lesGf1XCj/q3p633mclZdQ/fPV1H+BxdQMsMYyzOdaVsijsxY
+	lzULvzCrBfmw7iDJde9iRn6Dnj0Hy/ZEqnQToZdDKTfqg8YE0OzidR8qmIjBThKB0gZxKvO7eWH
+	V1ZR7YzKlQ0OHFzDRW/4cjblCilHsBaEDxHGxypAXusqoGz1E368Apo5rBrFxbuUgK+3baINKeL
+	Z+iPdLE+Eiji3l7Tucd/INjLH/F6rChafAiwgIlkahpdc2iSg==
+X-Received: by 2002:a05:6000:2503:b0:4ec:5a17:5ea8 with SMTP id ffacd0b85a97d-4ec5a1764c3mr4671036f8f.57.1797541283470;
+        Thu, 17 Dec 2026 13:01:23 -0800 (PST)
+Received: from localhost (host-79-32-238-46.retail.telecomitalia.it. [79.32.238.46])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7cesm15069063f8f.24.2026.12.17.13.01.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 13:01:22 -0800 (PST)
+Date: Thu, 17 Dec 2026 21:01:20 +0000
+Message-ID: <cover.1797540904.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH 0/2] mm/mglru: fix memory.low under MGLRU
+To: Andrew Morton <akpm@linux-foundation.org>,
+    "David Hildenbrand (Arm)" <david@kernel.org>,
+    Kairui Song <kasong@tencent.com>,
+    Johannes Weiner <hannes@cmpxchg.org>
+Cc: "Liam R. Howlett (Google)" <liam@infradead.org>,
+    "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+    Mike Rapoport <rppt@kernel.org>,
+    Michal Hocko <mhocko@suse.com>,
+    Barry Song <baohua@kernel.org>,
+    Qi Zheng <qi.zheng@linux.dev>,
+    Shakeel Butt <shakeel.butt@linux.dev>,
+    Axel Rasmussen <axelrasmussen@google.com>,
+    Baoquan He <baoquan.he@linux.dev>,
+    Baolin Wang <baolin.wang@linux.alibaba.com>,
+    Michal Hocko <mhocko@kernel.org>,
+    linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    David Stevens <stevensd@google.com>,
+    Ridong Chen <ridong.chen@linux.dev>,
+    Thomas Andersson <thomas.andersson@gmail.com>,
+    Yuanchu Xie <yuanchu@google.com>,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,195 +113,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-With perf_event configuration staged under reports/producers/<P>/,
-sysfs needs to select hw_sample on report_type and arm or disarm the
-perf producer safely without racing against config edits or directory
-resizes.
+memory.low is supposed to be respected unless reclaim has failed without
+breaching it. But that's not what happens in MGLRU today -- memory.low is
+basically not functional there right now and we are misleading users into
+believing it works.
 
-Allow hw_sample in report_type_store() (serialized under
-damon_sysfs_lock and rejecting changes with -EBUSY while enabled), wire
-producer_state_store() on/off to damon_perf_producer_arm() and
-damon_perf_producer_disarm(), disarm on producer release, and reject
-nr_producers resizes with -EBUSY while any hw_sample producer is armed.
-Update ABI documentation in sysfs-kernel-mm-damon.
+For example, in my tests with a cgroup with memory.low set to 300M and
+holding 200M of page cache while a task in an unprotected cgroup reads a 6G
+file twice, this is what ends up happening:
 
-Co-developed-by: Akinobu Mita <akinobu.mita@gmail.com>
-Signed-off-by: Akinobu Mita <akinobu.mita@gmail.com>
-Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
----
- .../ABI/testing/sysfs-kernel-mm-damon         | 14 +++-
- mm/damon/sysfs.c                              | 76 +++++++++++++++----
- 2 files changed, 70 insertions(+), 20 deletions(-)
+                                    THP              no THP
+                              left  low events  left  low events
+    classic LRU               200M           0  200M           0
+    MGLRU                     0.6M         508   17M       10919
+    MGLRU with this series    200M           0  200M           0
 
-diff --git a/Documentation/ABI/testing/sysfs-kernel-mm-damon b/Documentation/ABI/testing/sysfs-kernel-mm-damon
-index 41a335537852..70b63acbbfec 100644
---- a/Documentation/ABI/testing/sysfs-kernel-mm-damon
-+++ b/Documentation/ABI/testing/sysfs-kernel-mm-damon
-@@ -725,7 +725,8 @@ Date:		Nov 2026
- Contact:	SJ Park <sj@kernel.org>
- Description:	Writing a number 'N' to this file creates the number of
- 		directories for controlling each DAMON report producers
--		named '0' to 'N-1' under the 'producers/' directory.
-+		named '0' to 'N-1' under the 'producers/' directory.  Returns
-+		-EBUSY while any hardware sample producer is armed.
- 
- What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/producer_id
- Date:		Dec 2026
-@@ -738,13 +739,18 @@ What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/report_type
- Date:		Nov 2026
- Contact:	SJ Park <sj@kernel.org>
- Description:	Writing to and reading from this file sets and gets the type of
--		the reports the producer will generate and submit.
-+		the reports the producer will generate and submit ('user_report'
-+		or 'hw_sample').  Returns -EBUSY while the producer is on.
- 
- What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/producer_state
- Date:		Nov 2026
- Contact:	SJ Park <sj@kernel.org>
--Description:	A file for requesting actions including enablement and
--		disablement of the producer.  Refer to
-+Description:	A file for requesting actions including enablement ('on') and
-+		disablement ('off') of the producer, plus 'submit' for
-+		'user_report'.  For 'hw_sample', writing 'on' arms the staged
-+		perf_event configuration (returning -EOPNOTSUPP when
-+		CONFIG_DAMON_PERF_SOURCE is disabled) and 'off' disarms and
-+		drains it.  Refer to
- 		Documentation/admin-guide/mm/damon/usage.rst for more details.
- 
- What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/perf_event/{type,config,config1,config2,sample_period,freq,sample_freq,sample_phys_addr,precise_ip,wakeup_events,exclude_kernel,exclude_hv,single_instance}
-diff --git a/mm/damon/sysfs.c b/mm/damon/sysfs.c
-index 1c6f5981c086..b1293424a5f6 100644
---- a/mm/damon/sysfs.c
-+++ b/mm/damon/sysfs.c
-@@ -3452,18 +3452,23 @@ static ssize_t report_type_store(struct kobject *kobj,
- 	ssize_t ret = -EINVAL;
- 	int i;
- 
-+	if (!mutex_trylock(&damon_sysfs_lock))
-+		return -EBUSY;
-+	if (producer->enabled) {
-+		mutex_unlock(&damon_sysfs_lock);
-+		return -EBUSY;
-+	}
- 	for (i = 0; i < ARRAY_SIZE(damon_sysfs_report_type_names); i++) {
- 		const struct damon_sysfs_report_type_name *type_name;
- 
- 		type_name = &damon_sysfs_report_type_names[i];
- 		if (sysfs_streq(buf, type_name->name)) {
--			if (type_name->type != DAMON_REPORT_TYPE_USER_REPORT)
--				break;
- 			producer->report_type = type_name->type;
- 			ret = count;
- 			break;
- 		}
- 	}
-+	mutex_unlock(&damon_sysfs_lock);
- 	return ret;
- }
- 
-@@ -3482,27 +3487,46 @@ static ssize_t producer_state_store(struct kobject *kobj,
- 	struct damon_sysfs_producer *producer = container_of(kobj,
- 			struct damon_sysfs_producer, kobj);
- 	struct damon_report report = {};
--	int err;
-+	int err = 0;
-+
-+	if (!mutex_trylock(&damon_sysfs_lock))
-+		return -EBUSY;
- 
- 	if (sysfs_streq(buf, "on")) {
--		producer->enabled = true;
-+		if (producer->report_type == DAMON_REPORT_TYPE_HW_SAMPLE) {
-+			struct damon_perf_producer_cfg *cfg =
-+				&producer->perf_event->cfg;
-+
-+			if (producer->enabled || producer->perf)
-+				err = -EBUSY;
-+			else
-+				err = damon_perf_producer_arm(&producer->perf,
-+							      cfg,
-+							      producer->producer_id);
-+			if (!err)
-+				producer->enabled = true;
-+		} else {
-+			producer->enabled = true;
-+		}
- 	} else if (sysfs_streq(buf, "off")) {
-+		damon_perf_producer_disarm(&producer->perf);
- 		producer->enabled = false;
- 	} else if (sysfs_streq(buf, "submit")) {
--		if (!producer->enabled)
--			return -EINVAL;
--		if (producer->report_type != DAMON_REPORT_TYPE_USER_REPORT)
--			return -EINVAL;
--		report.type = DAMON_REPORT_TYPE_USER_REPORT;
--		report.producer_id = producer->producer_id;
--		report.addr_range = producer->addr_range;
--		err = damon_submit_report(&report);
--		if (err)
--			return err;
-+		if (!producer->enabled ||
-+		    producer->report_type != DAMON_REPORT_TYPE_USER_REPORT) {
-+			err = -EINVAL;
-+		} else {
-+			report.type = DAMON_REPORT_TYPE_USER_REPORT;
-+			report.producer_id = producer->producer_id;
-+			report.addr_range = producer->addr_range;
-+			err = damon_submit_report(&report);
-+		}
- 	} else {
--		return -EINVAL;
-+		err = -EINVAL;
- 	}
--	return count;
-+
-+	mutex_unlock(&damon_sysfs_lock);
-+	return err ? err : count;
- }
- 
- static ssize_t addr_start_show(struct kobject *kobj,
-@@ -3547,6 +3571,8 @@ static void damon_sysfs_producer_release(struct kobject *kobj)
- {
- 	struct damon_sysfs_producer *producer = container_of(kobj,
- 			struct damon_sysfs_producer, kobj);
-+
-+	damon_perf_producer_disarm(&producer->perf);
- 	kfree(producer);
- }
- 
-@@ -3606,12 +3632,30 @@ static void damon_sysfs_producers_rm_dirs(
- 	producers->producers_arr = NULL;
- }
- 
-+static bool damon_sysfs_producers_busy(struct damon_sysfs_producer **producers,
-+				       int nr_producers)
-+{
-+	int i;
-+
-+	for (i = 0; i < nr_producers; i++) {
-+		if (producers[i]->perf ||
-+		    (producers[i]->report_type == DAMON_REPORT_TYPE_HW_SAMPLE &&
-+		     producers[i]->enabled))
-+			return true;
-+	}
-+	return false;
-+}
-+
- static int damon_sysfs_producers_add_dirs(
- 		struct damon_sysfs_producers *producers, int nr_producers)
- {
- 	struct damon_sysfs_producer **producers_arr, *producer;
- 	int err, i;
- 
-+	if (damon_sysfs_producers_busy(producers->producers_arr,
-+				       producers->nr))
-+		return -EBUSY;
-+
- 	damon_sysfs_producers_rm_dirs(producers);
- 	if (!nr_producers)
- 		return 0;
+Patch 1 makes root reclaim visit every memcg with mem_cgroup_iter() once
+do_try_to_free_pages() has set memcg_full_walk, as shrink_node_memcgs()
+does. Under MGLRU that flag seems to have been missed.
+
+Patch 2 makes shrink_one() skip memcgs below low and set memcg_low_skipped
+unless memcg_low_reclaim is set, as shrink_node_memcgs() does.
+
+Chris Down (2):
+  mm/mglru: actually full walk on memcg_full_walk
+  mm/mglru: fix memory.low under MGLRU
+
+ include/linux/mmzone.h |  4 ++--
+ mm/vmscan.c            | 20 ++++++++++++++++++--
+ 2 files changed, 20 insertions(+), 4 deletions(-)
+
+
+base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
 -- 
-2.54.0 (Apple Git-157)
+2.56.1
 
