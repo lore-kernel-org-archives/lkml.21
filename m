@@ -1,125 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499632;
-	b=4RHqLXEOrVCdDs+tUcMzSipWQ5WwwnD4y+6Ts973CJffFiHDGxw0hDQxs5UdrWRmKKy1
-	 kJY4bz7LgPFGJO+Ck7RugzsYwUer8UU4l2vudy/ySiYxfxOgAF50G0FuDnMtv2kA9mC8d
-	 uIXj0NiQXBvuVhbQlC9kKMG7fOwRIioF5x937mmcVZGfVUadrtLI2odTRxAF9ccfZL5vT
-	 vzWd3RD6W7cLzG51IDwvL17Zs/3qqYsfXYeZyQFaNT8LeXOzRmKh7hgneiVepyxEO/5kU
-	 X1frmO+sWvgr9HLXDLygLl/AGww2EQPnkbFHZEiX02apdc/WY351mWOXE++DZgXi73w==
+	t=1797499646;
+	b=jOUSviF12oDKstqbspmve1Itg6RTfRd5Sw+QYXNjrKTDVT2G4/AY4TXH63mhdqVY/Bbb
+	 WwkSuCcG1WVcB8tUf1+8q5h7mvlJjLkrwQneoVWp047o7wzZcXKy+t0KNm2d+LgNAtXjl
+	 5lfJUp/+8j0H3PRBVhSku7FFV2j/4nOnkrzbmqW8kwW3S+mURg37G4rmaB4mw3jwa67dl
+	 9WEPB5gJDd2/26yMlsaYco8P4mM1FoIduf2iEM0050XnHKM9BiHIjGiw82AsP7sAo/HTP
+	 oi65FqcMNl+YP3VhmyCl9PJygwh8wCMqskMt6/aYx6HOqrwUQTlxIaP5PjzATgWwllQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499632;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9XFsl0BYMOQ8wlNxfVwNHisAyua+EigeI5FWHUGph1g=;
-	b=oAjRJGgARmUvXdFCk4QUpmt0c3nFXBk5D6f9OYMqh/gU+oOEt0E7lStmZNCnCi8aqGMV
-	 vgHMpWPvLuNhKsOT5dLGG9+nh8UHpoV5LrCO+CsOQ5Y1oHZotXHCzH1VOkekXlzFOXgKG
-	 C1uCxqiXjrPi5u2Vn1daLVKd1/0WMtV08dmxAx/cf4U3Do1BI2FfBxuKgjA3B5QmCkgC5
-	 dpK0wynj8zLXauJnRZQyjqZ5Q6xwEpleUroEb5nKm4eXrUJc2wqTOLEQIYmnIUrVz7+dh
-	 bi4TKCu69hXSu22Rtkjckb7Bli7m9hPm87ZgkCABT/1JGybAiSQs30QPl74h40ehIvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499646;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=J+6oXNCxcug+PMOSER2KKLfa0+/gc0YsnhZiAKGFk4k=;
+	b=LDuNQzOM+wK266e9Ifczdeqsix3D0SfJEUR5C6SFf8FY12JQAlKtQZnRx7MwEOJIIUsT
+	 y7DzGswLd8inorcmhFnUSKJXPiMjwL0pOOlRfikmsPqpcU2oLBT6t8ZSNrEhpcq5uNciC
+	 R7Y824hPRRhlxh3dlDE3QgRHgXtlr+ffIVoMVWUGgki8agJSy60weD7EwjGc5Xwg3Remm
+	 RKx1HeuwEUmeUkZ9V18CKIE4ML3P0wWjZmTfSg9FqFUC5ieNLvT77pk7s4Oni2yGOZCN0
+	 S3OqenlKsQ7ogPYse8SKTWMUTwIgv/iZ3GvewzYvO04P28MTZ8W7XVOytLUf5dZKqgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=kqi8gQ96;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O+ruXuPt;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1Ld0xAc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D64EA606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D64EA606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FAC5606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=kqi8gQ96;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O+ruXuPt
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfout.phl.internal (Postfix) with ESMTP id 05BF3EC0236
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:27:11 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Thu, 17 Dec 2026 04:27:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797499630; x=1797586030; bh=9XFsl0BYMO
-	Q8wlNxfVwNHisAyua+EigeI5FWHUGph1g=; b=kqi8gQ96JO/jrXEeNamtD+mVdB
-	rTtwch2RTJ1AXufagVWgFWM7FFfhJRbrODT7nb79S6ueHt3yfTMtSn4OgYysJyAU
-	uwurD2/b9aGlDrv7Bw8NQ7xZtDM/8Xuk84rur5scVmC+SjwrOBsZ2ZinQzL7YW+7
-	gTLEzYhNNj/6TdPirmN2cJaq4l8/1dH7yOUmcQ+0ns6TGNm/69V8ZiNSotd/207A
-	qYNZ25oHY4dMbg5DC+j/+qRpfCkIKL08fwpSLqv9vPWD0qZC/LwA0h4gp8NUglrt
-	kKGu2p7aNyLEDWJTcXU3d8zf/VNfSleB1MKRt29ur0atNlxeQmwluc87PWkg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797499630; x=1797586030; bh=9XFsl0BYMOQ8wlNxfVwNHisAyua+EigeI5F
-	WHUGph1g=; b=O+ruXuPtd+/E/5TDqKYY/ole2D653DBDmaIbjZ1oTR1GaSTyc7g
-	NZAE7jhCkdaoX8P5k16Tf9XxaezXiG1Ej24wq86KhA14yE40f5cnSQXZxIQNcBGY
-	OrnlSXEoe6oNY3Tm9Ru372nvORC6081MDR6eQOFS+eOA+SeaGb0jke2b3TR9ogma
-	r3CA5xfC462pgqUXuWEElnbwyyntmXI6x+qpsPmvEnX8abuaxq2OOzXkFDh0mR8Q
-	Q091SaMb4+Zrpp88YRzS2stZZRLYmmertNbdw6JJcazQW0fBmxrPSJF1h8PCh806
-	kpiMWg7pXoK33MIXa5hovPxTvwwy6JKXxbA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797499630; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:LImsjoKb1s7GEpulI7uuSrf8XAjjINlmnL7b3UTrFReKHm4
-	0t+SL+FhXWN/HVnTUXZfEX1/D7n7EPiQMIvCH/NcxT0S8JBGQ9KZ36Ud+dM2bw0M
-	3vy2Z5eU752nEFRTxIL7yO8UiIlYGTX89XRpkFOUFUgXz+INPQsI6pyaDCk8U1sg
-	KUr1kAbGPoP1dridKsbG7R7HNO4NnoZ81kCog8q/xsPogmfZcaCVslQg2LKe4Tyt
-	RKAC8oQUmR3GlS9eMibwwdktuXAHKhqNJ2ZhKtFZTCeDJuwnhR3xuSZiycrSLRc2
-	uOYq8zgDKcLJ8f1OXLkhjbj3goO2BLWsF+bw6qQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:A/PpszdVoDFzV0ijkxGSNtzKK020vj+neGqKY+Lq6wk=:RLZnUbdMZYdzS6kGC8e/qYG1NjcHPUURmPdbyvRCiTQ=;
-X-ME-Sender: <xms:7qoja-aENpf2X3bmwkinEHXS5CCNn_tbuMnGObyvDlw3Z2FKCYN9Zg>
-    <xme:7qoja-yiZek52C1tT_5wnr8RsGkZ9k4c3HITz36nabMn5j36bfPoa-2AWd895nBu5
-    E643RfK5Q5S_RCQZZZfOBity8thw-37bmJyXi7NnGxzF4eCcR8_R9Ge>
-X-ME-Received: <xmr:7qojayd3qEzu6sX5YFQ84wV-5rkN-sZZ2d7GlFn4FervrqpXhDZ7wOpvJFCDb6u2bjCsxcOpR7gOvBmYHW4YYXs-kTAeZqrPGQ>
-X-ME-Proxy-Cause: dmFkZTFjhLuxM+EMOC7Ah/rNXPg24VxiR4wNTkaAdIrSXtxg9itmsoCJJOB7NDYDAyPRup
-    cHZanKZJ883/BxrBJt8CQM6lztXlQBCufdOdeijoI4EH5ktEHanupwLNuHP049am8xfq+4
-    NZiQqDPFogcvf8b6pm+4/eN4sOPwK/48uYnq6/JnJiVapHcnkB+YB/bLM4fZBJt1cCnSzD
-    kOM5Cr2/YJXH9LLX6lZJprJvADi15I1cVv1WoX9xXMc0mQXwQzSQ9j217sXQx1vniCfyKA
-    fufn8f1sWLZiGvhLv4BgjZXJ4zKTltG2mdLgsvk8LzVbVFaOp0cCZVEdqvlEPF7yCl92fz
-    8Qr+9NpKenJUcj0yiyFIBFZAtgR8KL6LHFFTdq6G94XEEtw/gEsyvF5ZC5ATBtmuJ7gGwd
-    zn+trWlweBCNj9wXA9ouyn9qmeRIxK/ekYF0A2VWf/FRLwN7FE8VuESsz0yPXl8GcJ2xzS
-    eSCOPVAsxBmWMi8CjsB55h2SZn5/TfOycybzJECbY39jlxHoapWCnKflxlVgy4cPtCHh8s
-    efnfQlajo4M5jWRa3ziHJg0DpxVgTFPQl1hzkmHZ8N42ep76VskKNJ7yP0E1G6sCd5r4sA
-    qYAkscx60ZC/7/ZLQ2gGHL+v8eizHxbSXmbnsUjr33m1FcOHAeihlAS4D9+Q
-X-ME-Proxy: <xmx:7qoja76HNjIJEJG40SLHQNBSZwpUEVyB590LjzG0MILdwAESBrexZg>
-    <xmx:7qoja_IFzai7IyFqKHnByQ_QCzq69q-7a1pt99425ou3omsJfYOukQ>
-    <xmx:7qoja7w3CWG7xUdsIISIxkUY8C2sNekfDVZVs4esm4OqcCO34yC7ZQ>
-    <xmx:7qoja_J1NPlvIzujc_171_uNQvZwjjCNlHgp-wDBpCkMfFQMuxWO-w>
-    <xmx:7qojawiyMeUtdXNXXs3x5QbgDFtmMw9jSPVZrPK9IDzknY6SgzJWVKUU>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 04:27:10 -0500 (EST)
-Date: Thu, 17 Dec 2026 10:27:08 +0100
-From: Janne Grunau <j@jannau.net>
-To: Willem de Bruijn <willemb@google.com>
-Cc: Sukhdeep Singh <sukhdeeps@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v5 2/3] net: atlantic: AQC113: Limit multicast filters to
- available slots
-Message-ID: <20261217092708.GA1489325@robin.jannau.net>
-References: <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-0-0eba42c741ed@jannau.net>
- <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-2-0eba42c741ed@jannau.net>
- <willemb.1ba18a3e937e2@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1Ld0xAc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC9981F0157E
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:27:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797499645;
+	bh=J+6oXNCxcug+PMOSER2KKLfa0+/gc0YsnhZiAKGFk4k=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=c1Ld0xAcbSQfW7JoOLpOfRkSNeVS3dQn/mnw9sBYQRLxComxctza77KiBDRfGxSk2
+	 m/vhP5zP1a8zYGgiecddsDgRcjR+1rhzNw6BucTc/FD0+tFXSRQCG64org9lcUvYjg
+	 vlCPQmzQDFJ0BNcnbXVoaySZ3tg3ByAKgNMVPDXYhn86ao6+0q81jj5sY48kJbuKTm
+	 wlO8pQPylCMsqmnzmQKXc3zaXfEBsFhvl9qwoBroIiP6myuDikI8ieS5U3BAW2Sz53
+	 WxT3F/BFwK/3NRqsSWulLUhWkGymLQSe6wWXN2XqC34Mkl4zMV04bvEGQ1iKb3kBSW
+	 41leeoIAU1zaQ==
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so100530166b.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:27:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHDzSoaiwCEQa10j39tXr8MGApsAeSxr9ee43ekwit5PdYIk8aZi6PWnO5Bb1tBNgZbrWVKNP4Kq8TnGpc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7FQr05w8TIFCbmhQkDn/3DOMnfgmZj0SYVMFG0DfHRzSs9GqF
+	5n1kmNOCPFna2rGpxvkWmnli8XdtT0DlSjhNwA2J9trHJMT+7VcWdROCu8mOaPfqURjVL28WU4O
+	PZdEFifnkxM3HmJsztG2yPLYvkhSENLQ=
+X-Received: by 2002:a17:907:940e:b0:c56:42e0:c2db with SMTP id
+ a640c23a62f3a-c56a38b4ce9mr83868866b.44.1797499644530; Thu, 17 Dec 2026
+ 01:27:24 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,71 +59,333 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <willemb.1ba18a3e937e2@google.com>
+References: <20261215070607.28522-1-yangtiezhu@loongson.cn>
+In-Reply-To: <20261215070607.28522-1-yangtiezhu@loongson.cn>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Thu, 17 Dec 2026 17:27:10 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H5PKhOtoc26sDa-yQxG1=LBg+0qSFDUWRiV816_qq0Azw@mail.gmail.com>
+X-Gm-Features: Aa3M54rQhvkTackUz_QvF-L7sYE9E7_b31harVSoemRmxafxkgtaJXRE_BH_EBE
+Message-ID: <CAAhV-H5PKhOtoc26sDa-yQxG1=LBg+0qSFDUWRiV816_qq0Azw@mail.gmail.com>
+Subject: Re: [PATCH v4 0/2] LoongArch: Fix ptrace single-step and hw
+ breakpoint signal handling
+To: Tiezhu Yang <yangtiezhu@loongson.cn>
+Cc: George Guo <guodongtai@kylinos.cn>, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 09:30:30PM -0500, Willem de Bruijn wrote:
-> Janne Grunau wrote:
-> > Since commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART,
-> > L2 filter slot, MAC address") hw_atl2_hw_multicast_list_set() uses L2
-> > filter slots based on the firmware-assigned L2 filter base index.
-> > On Apple silicon systems with AQC113 the firmware returns
-> > `l2_filters_base_index = 9` and `l2_filter_count = 29` which is
-> > less than AQ_HW_MULTICAST_ADDRESS_MAX (32).
-> > Add a new `struct aq_hw_ops` function pointer
-> > hw_get_multicast_address_max to query the number of available L2 filter
-> > slots. hw_atl_a0 and hw_atl_b0 will return AQ_HW_MULTICAST_ADDRESS_MAX
-> > and hw_atl2 may return a smaller value based on l2_filter_count..
-> > aq_nic_set_multicast_list() uses the number of available L2 filter slots
-> > to configure the packet filter to IFF_PROMISC and/or IFF_ALLMULTI based
-> > on the number of unicast and multicast addresses.
-> > 
-> > Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Janne Grunau <j@jannau.net>
-> > ---
-> >  drivers/net/ethernet/aquantia/atlantic/aq_hw.h            |  2 ++
-> >  drivers/net/ethernet/aquantia/atlantic/aq_nic.c           |  9 ++++++---
-> >  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c |  7 +++++++
-> >  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c |  7 +++++++
-> >  drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c  | 11 ++++++++++-
-> >  5 files changed, 32 insertions(+), 4 deletions(-)
-> > 
-> > diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-> > index 338c956ad1f7..98b37d025e67 100644
-> > --- a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-> > +++ b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-> > @@ -374,6 +374,8 @@ struct aq_hw_ops {
-> >  
-> >  	int (*hw_read_module_eeprom)(struct aq_hw_s *self, u8 dev_addr,
-> >  				     u8 reg_start_addr, int len, u8 *data);
-> > +
-> > +	unsigned int (*hw_get_multicast_address_max)(struct aq_hw_s *self);
-> >  };
-> >  
-> >  struct aq_fw_ops {
-> > diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-> > index 42e0fe9248f2..8ef54be36037 100644
-> > --- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-> > +++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-> > @@ -976,11 +976,14 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
-> >  	struct aq_nic_cfg_s *cfg = &self->aq_nic_cfg;
-> >  	unsigned int packet_filter = ndev->flags;
-> >  	struct netdev_hw_addr *ha = NULL;
-> > +	unsigned int mc_address_max;
-> >  	unsigned int i = 0U;
-> >  	int err = 0;
-> >  
-> > +	mc_address_max = hw_ops->hw_get_multicast_address_max(self->aq_hw);
-> > +
-> 
-> Does this have to be a callback, or can this just be a branch here for the
-> atl2 case?
+Applied, thanks.
 
-From the driver design it can't be a branch as the information is in
-struct hw_atl2_priv only used within hw_atl2 subdirectory. It would be
-possible add a field to struct aq_hw_s and set it in the hw_reset ops.
-I'll update to that for v6.
+Huacai
 
-Janne
+On Tue, Dec 15, 2026 at 3:06=E2=80=AFPM Tiezhu Yang <yangtiezhu@loongson.cn=
+> wrote:
+>
+> Based on 7.4-rc7, but can also apply cleanly to the latest
+> loongarch-next tree.
+>
+> Add a new patch #1 to fix the corner case where a debugger
+> single-steps first and then sets a hardware breakpoint in
+> slot 0 via PTRACE_SETREGSET (NT_LOONGARCH_HW_BREAK).
+>
+> Keep the v3 change in do_watch() as patch #2 to only send
+> SIGTRAP for ptrace single-step, fixing the BPF "perf_skip"
+> selftest failure.
+>
+> Both patches have been tested on Loongson-3A6000/3C6000:
+>
+> (1) perf event
+> $ sudo ./test_progs -t perf_skip | tail -1
+> Summary: 1/0 PASSED, 0 SKIPPED, 0/0 FAILED
+>
+> (2) ptrace hwbp
+> $ cat test.c
+>   #include <stdio.h>
+>
+>   int a =3D 0;
+>
+>   int main()
+>   {
+>         printf("start test\n");
+>         a =3D 1;
+>         printf("a =3D %d\n", a);
+>         printf("end test\n");
+>         return 0;
+>   }
+> $ gcc -g test.c -o test
+> $ ./test
+> start test
+> a =3D 1
+> end test
+> $ gdb test
+> ...
+> (gdb) start
+> Temporary breakpoint 1 at 0x1200006d8: file test.c, line 7.
+> ...
+> Temporary breakpoint 1, main () at test.c:7
+> 7               printf("start test\n");
+> (gdb) watch a
+> Hardware watchpoint 2: a
+> (gdb) hbreak 10
+> Hardware assisted breakpoint 3 at 0x120000700: file test.c, line 10.
+> (gdb) c
+> Continuing.
+> start test
+>
+> Hardware watchpoint 2: a
+>
+> Old value =3D 0
+> New value =3D 1
+> main () at test.c:9
+> 9               printf("a =3D %d\n", a);
+> (gdb) c
+> Continuing.
+> a =3D 1
+>
+> Breakpoint 3, main () at test.c:10
+> 10              printf("end test\n");
+> (gdb) c
+> Continuing.
+> end test
+> [Inferior 1 (process 58353) exited normally]
+>
+> (3) ptrace step
+> $ cat test_step.c
+>   #include <stdio.h>
+>   #include <stdlib.h>
+>   #include <unistd.h>
+>   #include <sys/ptrace.h>
+>   #include <sys/wait.h>
+>   #include <sys/user.h>
+>
+>   int main(void)
+>   {
+>         pid_t child =3D fork();
+>
+>         if (child =3D=3D 0) {
+>                 ptrace(PTRACE_TRACEME, 0, NULL, NULL);
+>                 kill(getpid(), SIGSTOP);
+>
+>                 asm volatile("nop\n\t"
+>                              "nop\n\t"
+>                              "nop\n\t");
+>                 return 0;
+>         }
+>
+>         int status;
+>         waitpid(child, &status, 0);
+>         if (!WIFSTOPPED(status)) {
+>                 printf("Child did not stop initially.\n");
+>                 return 1;
+>         }
+>
+>         printf("Triggering PTRACE_SINGLESTEP...\n");
+>         if (ptrace(PTRACE_SINGLESTEP, child, NULL, NULL) < 0) {
+>                 perror("ptrace PTRACE_SINGLESTEP failed");
+>                 return 1;
+>         }
+>
+>         waitpid(child, &status, 0);
+>         if (WIFSTOPPED(status) && WSTOPSIG(status) =3D=3D SIGTRAP) {
+>                 printf("SUCCESS: Child stopped on SIGTRAP after single-st=
+ep!\n");
+>         } else if (WIFEXITED(status)) {
+>                 printf("FAIL: Child ran to completion without stopping on=
+ SIGTRAP!\n");
+>         } else {
+>                 printf("UNEXPECTED: status =3D 0x%x\n", status);
+>         }
+>
+>         ptrace(PTRACE_CONT, child, NULL, NULL);
+>         waitpid(child, &status, 0);
+>         return 0;
+>   }
+> $ gcc test_step.c -o test_step
+> $ ./test_step
+> Triggering PTRACE_SINGLESTEP...
+> SUCCESS: Child stopped on SIGTRAP after single-step!
+>
+> (4) ptrace step and hwbp
+> $ cat test_step_hwbp.c
+>   #define _GNU_SOURCE
+>   #include <elf.h>
+>   #include <signal.h>
+>   #include <stddef.h>
+>   #include <stdint.h>
+>   #include <stdio.h>
+>   #include <string.h>
+>   #include <sys/ptrace.h>
+>   #include <sys/uio.h>
+>   #include <sys/user.h>
+>   #include <sys/wait.h>
+>   #include <unistd.h>
+>
+>   struct loongarch_hw_bp {
+>         uint64_t dbg_info;
+>         struct {
+>                 uint64_t addr;
+>                 uint64_t mask;
+>                 uint32_t ctrl;
+>                 uint32_t pad;
+>         } dbg_regs[16];
+>   };
+>
+>   extern char target_one[], target_two[];
+>
+>   static pid_t __attribute__((noinline)) start_child(void)
+>   {
+>         int st;
+>         pid_t pid =3D fork();
+>
+>         if (pid =3D=3D 0) {
+>                 ptrace(PTRACE_TRACEME, 0, NULL, NULL);
+>                 kill(getpid(), SIGSTOP);
+>                 asm volatile("nop\n\t"
+>                              ".globl target_one\n\t"
+>                              "target_one:\n\t"
+>                              "nop\n\t"
+>                              ".globl target_two\n\t"
+>                              "target_two:\n\t"
+>                              "nop\n\t");
+>                 _exit(0);
+>         }
+>         waitpid(pid, &st, 0);
+>         return pid;
+>   }
+>
+>   static uint64_t read_pc(pid_t pid)
+>   {
+>         struct user_regs_struct regs;
+>         struct iovec io =3D { .iov_base =3D &regs, .iov_len =3D sizeof(re=
+gs) };
+>
+>         ptrace(PTRACE_GETREGSET, pid, NT_PRSTATUS, &io);
+>         return regs.csr_era;
+>   }
+>
+>   static int install_bp0(pid_t pid, uint64_t addr)
+>   {
+>         struct loongarch_hw_bp state =3D {
+>                 .dbg_regs[0] =3D { .addr =3D addr, .ctrl =3D 0x8 }
+>         };
+>         struct iovec io =3D {
+>                 .iov_base =3D &state,
+>                 .iov_len =3D offsetof(struct loongarch_hw_bp, dbg_regs[1]=
+)
+>         };
+>         return ptrace(PTRACE_SETREGSET, pid, NT_LOONGARCH_HW_BREAK, &io);
+>   }
+>
+>   static int single_step(pid_t pid)
+>   {
+>         int st;
+>         siginfo_t info;
+>         uint64_t old_pc =3D read_pc(pid);
+>
+>         if (ptrace(PTRACE_SINGLESTEP, pid, NULL, NULL) < 0)
+>                 return -1;
+>         waitpid(pid, &st, 0);
+>         if (!WIFSTOPPED(st) || WSTOPSIG(st) !=3D SIGTRAP)
+>                 return -1;
+>         if (read_pc(pid) =3D=3D old_pc)
+>                 return -1;
+>
+>         ptrace(PTRACE_GETSIGINFO, pid, NULL, &info);
+>
+>         if (info.si_code =3D=3D SI_KERNEL)
+>                 return 0;
+>         else
+>                 return -1;
+>   }
+>
+>   static int verify_bp(pid_t pid, uint64_t want_pc)
+>   {
+>         int st;
+>         siginfo_t info;
+>
+>         ptrace(PTRACE_CONT, pid, NULL, NULL);
+>         waitpid(pid, &st, 0);
+>         if (!WIFSTOPPED(st) || WSTOPSIG(st) !=3D SIGTRAP)
+>                 return -1;
+>
+>         ptrace(PTRACE_GETSIGINFO, pid, NULL, &info);
+>
+>         if (read_pc(pid) =3D=3D want_pc && info.si_code =3D=3D TRAP_HWBKP=
+T)
+>                 return 0;
+>         else
+>                 return -1;
+>   }
+>
+>   static int test_seq(int mode)
+>   {
+>         int st, ok =3D -1;
+>         uint64_t pc1 =3D (uint64_t)(uintptr_t)target_one;
+>         uint64_t pc2 =3D (uint64_t)(uintptr_t)target_two;
+>         pid_t pid =3D start_child();
+>         const char *names[] =3D {
+>                 "",
+>                 "hwbp -> step -> hwbp",
+>                 "step -> hwbp -> step -> hwbp",
+>         };
+>
+>         if (mode =3D=3D 1) {
+>                 /* 1. Start with hwbp at pc1 */
+>                 if (install_bp0(pid, pc1) || verify_bp(pid, pc1))
+>                         goto out;
+>                 /* 2. Switch to single-step */
+>                 if (single_step(pid))
+>                         goto out;
+>                 /* 3. Switch back to hwbp at pc2 */
+>                 if (install_bp0(pid, pc2) || verify_bp(pid, pc2))
+>                         goto out;
+>         } else {
+>                 /* 1. Start with single-step */
+>                 if (single_step(pid))
+>                         goto out;
+>                 /* 2. Switch to hwbp at pc1 */
+>                 if (install_bp0(pid, pc1) || verify_bp(pid, pc1))
+>                         goto out;
+>                 /* 3. Switch back to single-step */
+>                 if (single_step(pid))
+>                         goto out;
+>                 /* 4. Switch back to hwbp at pc2 */
+>                 if (install_bp0(pid, pc2) || verify_bp(pid, pc2))
+>                         goto out;
+>         }
+>
+>         ok =3D 0;
+>   out:
+>         printf("[Case %d] %s (%s)\n",
+>                 mode, ok =3D=3D 0 ? "PASS" : "FAIL", names[mode]);
+>         ptrace(PTRACE_KILL, pid, NULL, NULL);
+>         waitpid(pid, &st, 0);
+>         return ok;
+>   }
+>
+>   int main(void)
+>   {
+>         int c1 =3D test_seq(1);
+>         int c2 =3D test_seq(2);
+>
+>         return (c1 || c2) ? 1 : 0;
+>   }
+> $ gcc test_step_hwbp.c -o test_step_hwbp
+> $ ./test_step_hwbp
+> [Case 1] PASS (hwbp -> step -> hwbp)
+> [Case 2] PASS (step -> hwbp -> step -> hwbp)
+>
+> Tiezhu Yang (2):
+>   LoongArch: ptrace: Fix breakpoint slot reusing between step and hbp
+>   LoongArch: Only send SIGTRAP signal for ptrace single-step in
+>     do_watch()
+>
+>  arch/loongarch/include/asm/hw_breakpoint.h |  4 ++--
+>  arch/loongarch/kernel/hw_breakpoint.c      | 18 ++----------------
+>  arch/loongarch/kernel/ptrace.c             |  9 ++++++++-
+>  arch/loongarch/kernel/traps.c              | 12 +++++-------
+>  4 files changed, 17 insertions(+), 26 deletions(-)
+>
+> --
+> 2.42.0
+>
