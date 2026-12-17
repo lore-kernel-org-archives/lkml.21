@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518770;
-	b=mVNvsZ42r0uFn5/Fe7t59bvuDmExO6NisvbqGUcaoB5xjbAxatzB+Q4g+48chC74ky4Z
-	 j7FEmzGfEAJOZB2ImpUPZZIPSU6psiD0naxDrX9hMksh+oDL+mwWLrlQg3gOmi2hl/eQJ
-	 vonw44lG3W39O43b5PKZwi4U5iwWv0AaBdCZoYV2ddXmN51hVuZlT8/sQgftcJJjg3NTk
-	 4M5gAJRDceB395vFX5vSZ0m3/o3X2pL/WvAxWYvRdcdqUPOO7bq1ZaNo93S7kl2CcIyWD
-	 L/eGL3+ABRDnVrNLSZwHPKbQCEoVsEzpC8LWpg+62zznKAhyUz/sdaExpBJYY/VV2Rg==
+	t=1797518772;
+	b=BIQeeqGoffHYWj6bh/T1z7sJxVaLPBjZsLRcNem9B7LHiXGwUvakYONbjWrfjoHT7V1N
+	 +082v5wGTymm9SWCQ1Av2s+zGBFY1b42eiN10t58P9N2O7yfVGx1UDxjjvrvba6nHkkvy
+	 MjZRcsCYFp5i4RStkIBop9Pr5ifM13rb3SVGJujRuoJLbnK1aBk80PCFuPQaDUpC5jTm2
+	 n1zU/N/n2DzWBBgceG3XFUy0Jn7kCTGHELd868ccKxX4fj0QlPEu5M4qY0Py9TDttVaZf
+	 nfoAIlwI3GTV5NwRQcgb13jJba/Yc6u2bFsck9AD6LSDOV1/32sY72KiWCxFHnEdFEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518772;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 From:Subject:To:Cc:References:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=PMVNuxBvlYmwvPDjKVnpjcrQKOtnyg6DfRvjDAVW6TQ=;
-	b=N2cdgcwEA2TrbLshn79d+X3VtrJG36kuAuLcaPh0I/wymkUYufSEWs+VMIgC+Govs7Eh
-	 zBvSlsVKWWXZsL5rJcT9obBgDccbXrjrfhNiLHU7A1oU2845ofosxQrfFrBbM5QCEARdW
-	 GSBFK3i4gSWkaqve61jE84smRfYoFucPPnQ/KwnI8Ihb6Rx9TJc1WiFMbroqhsC7v3OV1
-	 +01GkLMMByOF9rtbMhsB6yYrPgoxx9YeZWj2FRBlhrRmb9EHDbVUFiXTnI5f4tKY1m2wV
-	 bSSSRp89TYowsJ28Q/zTi2qt8wzlpVN9E0AFyux5tt/3AxBKMWcesyuPabRYLsXAokA==
+	bh=btcqHKBsVr7pWEGqd+rpxFbnZUiPR7ofUlP7r4s6KhQ=;
+	b=4uTLTwoQKUw/EujkFBP5fm9/t6Ha5yCgiJTKg0I+BCt+pY2dDKMrDH6pJXu6lP4oH2Ue
+	 gRNlBYGyye/nlwX1neVVLXSXf6yPDAM/xDg+Vf4YXsrsF09Tou2LWbKCeW1cGvvyFwuUE
+	 7cqD6tAqKYMV/REeZmuiGDQ4R4+VwzzwTIvRp6fbs19ddfgiLTWnLXk5X8jHJU1w/UDpI
+	 yrQ02yHt5OKGBGby+XAFjSwCVzQhdJP8Im7b2lDWjr7B4WzC6cC//EpbO0SyiDAGi+nlp
+	 ktIAYtOGKyujR2oT9L7VQuLNM27vil84A/lxXZldPt2ju+1jmhhvrpwyDf3L8GbS3WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q1VBv5zp;
-	arc=none smtp.remote-ip=95.215.58.220
-Received: from mta1.migadu.com (out-220.mta1.migadu.com [95.215.58.220])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=chPqr5lA;
+	arc=none smtp.remote-ip=91.218.175.219
+Received: from mta0.migadu.com (out-219.mta0.migadu.com [91.218.175.219])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E385D606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:46:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E385D606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA405606A680
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:46:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA405606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q1VBv5zp
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=chPqr5lA
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Kn0ubJ+a61w9UKerVDbfgFUigKnzdWgAVQinJ5Llf5U=;
+DKIM-Signature: a=rsa-sha256; bh=zQHKmm2Ml4uSVn02af8ixGcIA8xa9i2PkfkUEUBw92A=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797518768; v=1; x=1798123568;
- b=q1VBv5zpaYlxTXqkYTXmwQ9no5SXVXvv7K/DuXjr2X5OGudCWfn/wLrKmFQYcgX++AJy9v3m
- 4xxg83d/nLVSpG6XhlFfA+UHtLKUmMvv5MXyHkdmRxT2CIIC6oHco/Y27MXlpv2Cb3O3mXNzJUb
- IL9q3X+WpN26Tchyokwrrsx4=
+ t=1797518770; v=1; x=1798123570;
+ b=chPqr5lATe/fT2qLljMdvv8zFZsA6dEfggSlkIwj0acLG7Z16UfRNW4aPCE+L1EyHDpxBDdh
+ lBdJ33l9j343Qo4qZVaXmW8qco1PVnImHeFGeaLfp7geQI+AiwayjwKj5+rP2Jcam9Y4wM0wmjn
+ 2Qvefid/PNgyhAzPWZs6VVIo=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1532fff2eccb0080;
-	Thu, 17 Dec 2026 14:46:08 +0000
-X-Mizu-Trace-ID: 1532fff2eccb0080
+Received: by smtp.migadu.com with ESMTPS id 891c78a09e5bfbd7;
+	Thu, 17 Dec 2026 14:46:09 +0000
+X-Mizu-Trace-ID: 891c78a09e5bfbd7
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <92ca95cb-443b-474d-8e33-af6304edb092@linux.dev>
-Date: Thu, 17 Dec 2026 15:31:44 +0100
+Message-ID: <c6e77643-5494-4498-8078-b358661bb93d@linux.dev>
+Date: Thu, 17 Dec 2026 15:45:12 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,90 +59,49 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 08/11] soundwire: generic_bandwidth_allocation: fix
- hwidth for skipped block offset
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Subject: Re: [PATCH v5 00/11] soundwire: amd: introduce hw_ops dispatch and
+ split driver into revision-specific files
 To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, vkoul@kernel.org
 Cc: yung-chuan.liao@linux.intel.com, Sunil-kumar.Dommati@amd.com,
  venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com,
  Mario.Limonciello@amd.com, Poojitha.N@amd.com, deep.harsora@dell.com,
  Richard.Gong@amd.com, linux-sound@vger.kernel.org,
  linux-kernel@vger.kernel.org
-References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
- <20261217111601.3595292-9-Vijendar.Mukunda@amd.com>
+References: <20261217111137.3576904-1-Vijendar.Mukunda@amd.com>
 Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <20261217111601.3595292-9-Vijendar.Mukunda@amd.com>
+In-Reply-To: <20261217111137.3576904-1-Vijendar.Mukunda@amd.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/17/26 12:15, Vijendar Mukunda wrote:
-> The hwidth computation in sdw_compute_group_params() used bare
-> payload_bw when calculating the horizontal columns required for a
-> stream group. The generic transport programming starts payload block
-> offsets from block_offset 1, so offset 0 is skipped. Without
-> accounting for that skipped offset, some frame configurations can
-> program an hstart/hstop payload window that is too narrow.
+On 12/17/26 12:10, Vijendar Mukunda wrote:
+> This series refactors the AMD SoundWire manager driver to replace
+> direct calls to ACP6.3-specific hardware functions with a
+> function-pointer dispatch table (struct amd_sdw_hw_ops). The goal is
+> to make adding support for new ACP revisions a matter of registering a
+> revision-specific ops table rather than scattering switch/case
+> statements across the driver.
 > 
-> Introduce sdw_compute_hwidth() which adds 1 to payload_bw before
-> the ceiling division to account for the skipped slot. Also skip
-> groups with zero payload_bw before calling sdw_compute_hwidth(),
-> and skip groups with a resulting hwidth of 0 to avoid emitting
-> an invalid hstart/hstop range.
+> The series also consolidates probe-time revision-specific assignments
+> into explicit switch blocks, replaces fixed-size arrays in
+> sdw_amd_ctx with dynamically-allocated ones sized from the ACP
+> revision, and cleans up a few stale symbols and redundant
+> initialisations.
 > 
-> Fixes: 9026118f20e2 ("soundwire: Add generic bandwidth allocation algorithm")
-> Signed-off-by: Poojitha N <Poojitha.N@amd.com>
-> Tested-by: Deep Harsora <deep.harsora@dell.com>
-> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-
-Why is a fix to a non-AMD generic algorithm hidden as patch 8 in this
-series? This should be pushed first as a separate fix, no?
-At the very least Intel folks should test this...
-
-> ---
->  .../soundwire/generic_bandwidth_allocation.c    | 17 +++++++++++++++--
->  1 file changed, 15 insertions(+), 2 deletions(-)
+> Background:
 > 
-> diff --git a/drivers/soundwire/generic_bandwidth_allocation.c b/drivers/soundwire/generic_bandwidth_allocation.c
-> index 214a1be6c33e..b400f4c6cd5c 100644
-> --- a/drivers/soundwire/generic_bandwidth_allocation.c
-> +++ b/drivers/soundwire/generic_bandwidth_allocation.c
-> @@ -15,6 +15,12 @@
->  
->  #define SDW_STRM_RATE_GROUPING		1
->  
-> +static int sdw_compute_hwidth(int col, int payload_bw, int full_bw)
-> +{
-> +	/* Account for the initial skipped payload bit at block offset 0. */
-> +	return (col * (payload_bw + 1) + full_bw - 1) / full_bw;
-> +}
-> +
->  struct sdw_group_params {
->  	unsigned int rate;
->  	unsigned int lane;
-> @@ -204,6 +210,9 @@ static void _sdw_compute_port_params(struct sdw_bus *bus,
->  		for (i = 0; i < count; i++) {
->  			if (params[i].lane != l)
->  				continue;
-> +			/* Skip inactive groups to avoid an invalid hstart/hstop range. */
-> +			if (!params[i].hwidth)
-> +				continue;
->  			port_bo = 1;
->  
->  			list_for_each_entry(m_rt, &bus->m_rt_list, bus_node) {
-> @@ -278,9 +287,13 @@ static int sdw_compute_group_params(struct sdw_bus *bus,
->  		for (i = 0; i < group->count; i++) {
->  			if (params[i].lane != l)
->  				continue;
-> +			/* Inactive groups must not enter the hwidth calculation. */
-> +			if (!params[i].payload_bw)
-> +				continue;
->  
-> -			params[i].hwidth = (sel_col * params[i].payload_bw +
-> -					    params[i].full_bw - 1) / params[i].full_bw;
-> +			params[i].hwidth =
-> +				sdw_compute_hwidth(sel_col, params[i].payload_bw,
-> +						   params[i].full_bw);
->  
->  			column_needed += params[i].hwidth;
->  			/* There is no control column for lane 1 and above */
+> The AMD SoundWire IP block was introduced on ACP6.3 and is shared
+> by ACP7.0, ACP7.1 and ACP7.2 with minor register-level differences.
+> The driver previously used a flat, hardcoded naming scheme
+> (amd_sdw_*) with no mechanism to swap hardware implementations per
+> revision. The amd_acp63_* prefix and the hw_ops dispatch table
+> introduced here make the per-revision nature explicit and provide a
+> clean extension point for future platforms.
 
+I initially did a high-level read-through, no obvious issues or objections.
+
+But then looking at the follow-up series which adds support for newer
+hardware, it looks like the hw_ops aren't quite right - the common parts
+still have switches to select a different behavior depending on the
+hardware version. I would have expected the hw_ops to select the
+behavior automagically without explicit branches in common code?
