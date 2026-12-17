@@ -1,57 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797475834;
-	b=D5LAN/kKGY8J8fi1BRmSEHLrQZLVuLEGXuHITb7KU3eOmRxQFSDi2/H3OPTE/H5KZpJ4
-	 NC592ELXRTtNfY3HHPk3qvPjPy5rCYzOGciR2sLyNYkllcm/PsAMRs83I3lFD8weIrffF
-	 inYgz6O/PVQwu0ZoOP2sX3msGDR7yuGnDongCK+cesXaqPm8ID+du4yMhLnowtl6fMtXY
-	 afBOrh37fcOZw0j8ZQBMyCDNeJ+Us3EGQrMszjPpxgcmfhJVoCnjS5IA8xDXgf/q8dDhN
-	 vg8dpbOSaNJW9dreks21pmh7Uy+dh42oy/DsF4Z+C1heW0NlOlLxmFIQyRJDb6jqOCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797475834;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=k3Lt9NJWqeokvRmekpy4Y9TGn6AzxpJUZOuydzgKRaw=;
-	b=yBSLc6DgYah0OSQtYKeWhpitDWygBIvDVX8n2SmXTvb1k98jV9D+GpqQM1EUpS9tN7vW
-	 AQgqieKFG3kKQmXCaGxIrEoSLRKeln6wLDBR8elDKzB5M8XV44lmxpKedFN+ALRrHVy6y
-	 fU1Tn9b3IYYlofZG4mLyKLHKalTmhd1O0+ON1TTP+Vm6H+UeIR4wW9T21i0/7twj43nS2
-	 ExUuxyw+Tb26i+CctfTaSgBaDcIg6JmITrh0hiX7Y93aRryJvOuKFuAdoyQ8HcrnYyyNP
-	 mZI1AbrmhWzR7Y/OfoGf+Zauu0qa4TIdYzljb96lX5BuMFWTAy/mj264DBSg50CW2MA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThWAKPOj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797476017;
+	b=G2lU6C+qqHeeWHeVDh0Ll05sm2rjnraFx8b5wb0Pv33we6Y1G7WTsQbZF5LaSo6nPpta
+	 FW0y2S3WsKgRM4iCTmhFIwB9H2VKIkobFkF8Oi4lito/Z3GMHWioPgn3gjnKEYoPZ6WBG
+	 u2f2t6OT7ufqjGEnYhnf6LQ/XfpjPT3QxFnVAbG0bztFD0aQYn3kknM7zVdnXxLriEAra
+	 HgwiaNpmfNGRlV1/Eu0o7Mr37WFCZGRMirAMIuULL278zs/3wSQXdLepwfS4TxEdUv+yt
+	 Q81EvnrXzh1mC9hMYsismfkZkYmHGshYHC8Qev+kR/Voc7MFiAOq2AHBOzrxxT9OB2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476017;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RA64aX7Im6oSTAA8Gec6HB/A0sVyeQG3/o9AGE1KDLA=;
+	b=cycfM95laNTIeLaqXbkyBjMVV0BEt73jCY/+BDEWmz1sKiVG848mRrsWBkolK81WtgPg
+	 wIoiSAXDFd0kcQEbFrBF5NAGGOf8A+5X6PYxRp9VUDM0Ao2uuw3geWI8Vr0L0Aew2WsXc
+	 WadwLZ/nYdCX16bH7D3Ct8xTTDT2VLBAMClgMGMrFr6+ITtYZfEbIkp9eiz0cKG2uTkuY
+	 Zaw7vjHx5Pj+8v68QbixPjmiwV3rl6p/PQjeeANBRRzl3WOqUMPC1zt323IQke5MF4Ulg
+	 XS7inwSQMvZExiYbwjsJNdVPLx0k9bdgDjnVUd16jB7MUoLf0Jppd2OmYJoB/qxcKTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ublFKezc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.11
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010011.outbound.protection.outlook.com [52.101.69.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C3D606A31D;
-	Thu, 17 Dec 2026 02:50:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A63606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:53:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73A63606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThWAKPOj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0651F00936;
-	Thu, 17 Dec 2026 02:50:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797475833;
-	bh=k3Lt9NJWqeokvRmekpy4Y9TGn6AzxpJUZOuydzgKRaw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ThWAKPOjag9fa7hR7IWumjPN8JcUkEj3AapuV+hZF14qqLPT2iN+55QIV/kvDX5qe
-	 CHGlsLy6rgRu1w/Ts6x5F4P1MC0H2b8+ULAzw4mA5ukFZ85QYgzTpsxsNoRYZHiIAS
-	 EB+4QDgVwFTHNRsqhdEBMfWIKysO0YCTxI7tEn5f8rHi7u85TBA2ETNLy/TnodZcJB
-	 i2sUfAJ2Ypu2VVqDfdcmJpvObhISJBeCxStEVCMb4Vgz24s02Fp8JpZ9rWoErKNyg5
-	 rBB4GbsGxmSQ3aFMHZCaEtGkZlc3ZCjEopjevIBIDDtXK5g1uniZ09S3QtB2XI7OPP
-	 z5YVmfwkBltJg==
-Subject: Re: [PATCH net] cxgb4: bound the ETHTOOL_GRXCLSRLALL filter walk
-From: netdev-bot+sashiko@kernel.org
-To: justiceupholdyqm@gmail.com
-Cc: netdev@vger.kernel.org, bharat@chelsio.com, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Thu, 17 Dec 2026 02:50:33 +0000
-Message-ID: <179747583305.3147.18203737847197470434@kernel.org>
-In-Reply-To: <CA+TLk-6Gx0Wwty2qHvGSmtnmMFZhPev11PCHaqJLVA8rx3jWeg@mail.gmail.com>
-References: <CA+TLk-6Gx0Wwty2qHvGSmtnmMFZhPev11PCHaqJLVA8rx3jWeg@mail.gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ublFKezc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QgLw3/fD+tbvPtb4MHH6/TjF82iaPHg59YLbRcrJps5HA0yz/cWWk53gnLAtWXG7FTxyPB+p1jI41wKrDDXnuQxAAew6VPVigTNYCKzrI3R3GI2uI1OpgSmK/UNrMtRt1coo2pHZwzq7gS7IPZfXbk+7uMh2i3UgssVarp4TcMpAlLnepdYaSZkkoRBlDeiLMZlqDa7jFKOPJzUiindcpJ4WHIju9p1EY2ElZvMVq11JTC6/395JCJfAYFF5vG5P5/NT1teOnO78qlSlQ5q1F0C9ji5m2Fdyzw4r2A9LX/dD8mjui2stx1pLkdv7NLrPgbiW+dzdozHNm0pvMFq0qA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RA64aX7Im6oSTAA8Gec6HB/A0sVyeQG3/o9AGE1KDLA=;
+ b=TXvW0abhY3uxJXCTrRD6Z7xcOhlQ/qXq2jrKlwLPfUUjbOe0yf/HlwEB+8eWnZOvrb9WfEq0LBnV2OOgFTpfniEoXEN2Fp1Z5kBJD8WjXIW9xhWp5NkT8x5/IlUzE8MykuInMV6JSJCa7CuhBHDVyDHmFzsw2OuUZ2Ox03cUgkDn1pwBw8VXfLclDFjA0ZFD6x8WLyLcgrahe/lE/X1j0gFzQEspzMuygDe9LifRWw5jIWWfoolS0NsgtL1BQeTfIlpaIFD1a/iJUwr4SvbIrbz/W/+ZTIe7e1j4qCcsheuYp+X5+cqi6DLjKd8HrLLjlg+qO4MeUo76wFBmXb23Pg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RA64aX7Im6oSTAA8Gec6HB/A0sVyeQG3/o9AGE1KDLA=;
+ b=ublFKezcs9Xlga8iLeW5OuxeReb36sbDBbeILo1MNP0XKryP6DE5k2ePwz+jktpx/sgQPe8/6Qv8+DYDeMY1L6BWAJDbWVt5R33rWNkJcf2Rch2Veut3e/oy27sg6GAjOCFVthJY0LZwI0n2srZ9JsoFuADI4+AryDe0aBBYeh4d6T093Rfa8QKg9OzrLdoJcZztGrwkYJaz+5JVeELUnW5HHgzYEM4iIX9YtdGuK2dgnboRC3xIuPb2JJWn2luXTk/AmacvSE9gVPXtsCYW4WVawMmgIn+2bKYGX707pUsP1/z6YEaa7BG/WAe2dqYf4KvuIc8kN1Q/5ypXRZfJKg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by DBBPR04MB7691.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 02:53:33 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 02:53:32 +0000
+Date: Thu, 17 Dec 2026 10:49:46 +0800
+From: Peng Fan <peng.fan@oss.nxp.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH 1/4] regmap: mmio: use cleanup API to simplify code
+Message-ID: <ayNNypLXN-43-k1w@nxa18884-linux-1.ap.freescale.net>
+References: <20261217-regmap-misc-v1-0-ed065201eee7@nxp.com>
+ <20261217-regmap-misc-v1-1-ed065201eee7@nxp.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-regmap-misc-v1-1-ed065201eee7@nxp.com>
+X-ClientProxiedBy: SI1PR02CA0032.apcprd02.prod.outlook.com
+ (2603:1096:4:1f6::12) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,174 +94,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|DBBPR04MB7691:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d2a19098-5330-4385-9c88-455ec2a55f3b
+request-id: df05587f-ff8a-4882-3072-08df5be8f00f
+X-MS-Office365-Filtering-Correlation-Id: df05587f-ff8a-4882-3072-08df5be8f00f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|19092799006|18002099003|22082099003|10067099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	w45xLVRbzLYq4AaoH9n+2yIv4cEM6fGaIKndN2xcYXeZIZSffcHb6tQTZ2TZdknzViCSSOp+HGkM9xjHY3J1GRLpHj+dbiaj02b2C93z4Dsrc4QW1Gc7Yy5i4ozyMJE89cnEKFirD6vcdRWF3u5bcFazkInhIhi8e6+mFqauhRsmWA1RJRQ9EqoFf6jBdaRwP1cNajuCwK4WJbZx39B6fKaHeA7//uQrFSmKRn3Ion592cyk0bLS0I4O3xwvq1KNvRDCscrbt93wCgx0A47zG+fTigjcw2RXcyOay4cGgTHWDUji3gBLzdhv+y5ft3UBNhmt8EodqbCFsCMVYXKzRQIJVC3WeTS+HI6Rm6SWwEi4kGkZwpZMJ+szZ0GuIibs5ZuBfF7+D+QpN/AaEsRdNeirXWncQTUI88PLKcg5taCRcOe1z9ISN+9SQHqfrtNT+TQMfyJuaLuUIYw1VnSA5F7jAzo6L6qmoUfjTqt2YfkefcKA1Q3T/+HCiDBWSxqB2JmKmcWMz8pUoj0N0mi9hpYpi/J3ZQmJy1C6FnJ1uyQlLd/RUolJDugZgGkuUKHJEODfI8w66fYH8t91/YSbmpILIwwRAAiB760XbfSuitEb9dHSuSoqOw6rwvTteFtV7ZJuGreLG3YHE9iMjbK8NOsusw2Rn2gYfZAQkWovQ7A=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(19092799006)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ivA1xVeVklzIaOlrhSA7enAi9QILXxp/epeLFwMa9rZN+p4Z1J06jOQ6wlsd?=
+ =?us-ascii?Q?A3vVQnDgn9w5a3o97Tq9fPNUKl1loohbN0fsy6LodBk+GZFsY9PLvUM/HGy+?=
+ =?us-ascii?Q?NK/qjTnP6RNpH9rIzFUD9U9Aj4AO2abJm413PaEgFRW5bvctlfvtg04OU65u?=
+ =?us-ascii?Q?sE/893DO9mm1JVPfHJQPRtTkB+H34CDt9VeT/eRW18QgwCfSlXoVdeE3xQ5n?=
+ =?us-ascii?Q?CS3u5gqzxnkr0JV1BQqTUzx3v6Aot/Y1MnnVDCbKqfGZf5VuUTJpwBCMHAHn?=
+ =?us-ascii?Q?wbO0PqULs4OlLtFyLEuYVady3uNLfS41X9/aF7EHFGZzAw2BihdSSuqGRYGO?=
+ =?us-ascii?Q?0BOgl3lfj3QjhFV5jCddyYl+w9hWjKA6zHMaLiG9oYhd3fuqV92CghC2kHgC?=
+ =?us-ascii?Q?6EluoyGomCffo3kvEZA7CRDk1KR+627fb5jimyn9/SnmGJDlnkX6tfm1l4n+?=
+ =?us-ascii?Q?eOZAWKg+QOu7NSk+u78XClQf0got7qH5Cyfg4B66182W9lFxGw9tecmh6u6d?=
+ =?us-ascii?Q?cdjb4clAN3WP9Tfe3ec+Em+3tNC7l9eBoMxquPPshB4b4csa5d8vr0i327f0?=
+ =?us-ascii?Q?6heVKDjpOtRpCsQsr4Y7jvQylpW8duekllYTtdYAeFOphpr9s1+GEHkaj0Ll?=
+ =?us-ascii?Q?J576I9asQjb2A0/YKLUInEG5s6rKUBC9f8pNayzyTa0pUp8Jh8XFce5FIJBh?=
+ =?us-ascii?Q?y8nyjtIPOjGVCuQcTqo5VkqfLyF8leMGxTzZZMHsCbZMBjmA5DKGK8cj4Y6N?=
+ =?us-ascii?Q?BP0dNGFWKRdJgSqs3301i0QVMciQbf734Rf9srpveVxyauRvtFNnxi75qOW8?=
+ =?us-ascii?Q?EZkMbgrKdr41vblj7n81ZyeI1RfklmnpjCEBbBKYC1fsuGVxdBrrj0+nNsT+?=
+ =?us-ascii?Q?vpZ+Zoy0AqjvYLi4m+X7/HmuIZyb0F1S4EOIV1VkiIOCLedbGiIskf357gDR?=
+ =?us-ascii?Q?bE/31G3oEv1TNLgXI4xrsp+tnZ352zNHFqRdvQ/O1/lhcmIrN2RQsZZT4v/Z?=
+ =?us-ascii?Q?zzplPZfFOnmjq7guPnqrbRrzEh69SyjWqpsOSNC11BoCui/QgVXEX1o8MfBF?=
+ =?us-ascii?Q?4DYJkJ+NuFB9FTvc2mdC37py9M14uNfBnrYkFWn8+0WRJzE7saOD95At42U7?=
+ =?us-ascii?Q?CY6W3Wv4603w3dKMY5AP5eXpZAdIMb/+8SZMKAjA21YFFt7Vm6YIxmPMAuNZ?=
+ =?us-ascii?Q?S4hmTXSot6h5g1+0HtQg94e854B8TeZtqRrTYlE9XC8C08zEq/cVMpb6bx9x?=
+ =?us-ascii?Q?K/hoENcD26uf/Yio9O8aEtY0hHnYDds4GL+t3aaEwVe2eXxdBnWM7aKAFi+z?=
+ =?us-ascii?Q?UVN6/1CvDQyIO3X+UgiartgYSyglZ0HwWSujWBTQhpI6uGacoyG+XcZDgArS?=
+ =?us-ascii?Q?RDKWuc5X368n+0ODG9w2gjUcxNLCtGwwMhnKENUUgXR3u6y4ofhG932cE7pd?=
+ =?us-ascii?Q?99PWaF5l/o4LWsJVbc/WBa0c+CAuAU80fH8XgSj729UKwjJJpDTrtQqFxCF1?=
+ =?us-ascii?Q?ud0rCl5oKwEJWmREBMolzRZuN3DIzChFTmWvIovqcozyIfNCz4S9m1cZrSrX?=
+ =?us-ascii?Q?7YAwJ7hKGYZLfE7bfNfUh3lTsQaIgAkq8tYkWT4VXcvBff223ZDfEckm/ZKg?=
+ =?us-ascii?Q?NLMIpEplliEwf95P0wjVm4Q2Xz9ZpN/jDEG5JMxCkBfVGSwTNYo+UCsJT5YI?=
+ =?us-ascii?Q?y0dl7D23cvvGTXp//4t7jbAoLcVLJYZF601A2a6hG+wLA/teAVlZKPiyvvOb?=
+ =?us-ascii?Q?eDu/E8EglHI/92eaC7WG1GItMYOa7Q/PGQQkjYlWZ+8AQ+6qOiHU?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: df05587f-ff8a-4882-3072-08df5be8f00f
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 02:53:32.9242
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: oxEPP6ORpep2ZSuRgIF2cyLiwgQm7cZ4B/ZOuPsBYdMHqk/yo+Mhkk8kYiFbQK+TWWzG+poGa06hBVbe0MfO4MzslVfqV28ZjIiQxzQBgPclZA7TTiJSCpD5hXhKbi6N
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7691
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In get_rxnfc()
-  (drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c:1815-1822), the…
-- [Low] The submitter identity does not match the sign-off.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is a pre-
-  existing NULL dereference / use-after-free in the same accessor that…
-- [Medium] This problem wasn't introduced by this patch, but the
-  rewritten loop keeps it.
-
---
-
-cxgb4: bound the ETHTOOL_GRXCLSRLALL filter walk
-
-This patch limits the ETHTOOL_GRXCLSRLALL walk in get_rxnfc() to the
-filter table size, so a large rule_cnt from userspace can no longer spin
-forever under RTNL. It also writes the number of locations found back
-into rule_cnt, and adds NULL checks for adap->ethtool_filters.
-
-> Signed-off-by: Hanyang Zhou <JusticeUphold@gmail.com>
-
-[Severity: Low]
-This isn't a bug, but the Author line and the sign-off don't match:
-
-  Author: Uphold Justice <justiceupholdyqm@gmail.com>
-  Signed-off-by: Hanyang Zhou <JusticeUphold@gmail.com>
-
-Both the name and the address differ, so checkpatch will report a
-From:/Signed-off-by: mismatch. Could the patch be resent with one
-identity for both?
-
-> Compile-tested cxgb4_ethtool.o with GCC 11.4 on a v5.15 source tree.
-
-In v5.15, get_rxnfc() still handled ETHTOOL_GRXFH and ETHTOOL_GRXRINGS at
-the top of the switch. In the tree this diff targets, those cases have
-moved to cxgb4_get_rxfh_fields() and get_rx_ring_count(). The diff
-context starts the switch at ETHTOOL_GRXCLSRLCNT.
-
-Was the diff as posted built against the tree it applies to? It carries
-Cc: stable and has not been run on hardware.
-
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> index c72c0bcd45c80..def63d0d117c5 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> @@ -1801,19 +1801,24 @@ static int get_rxnfc(struct net_device *dev, struct ethtool_rxnfc *info,
-
-[ ... ]
-
->  	case ETHTOOL_GRXCLSRLALL:
-> +		if (!adap->ethtool_filters)
-> +			return -EOPNOTSUPP;
->  		info->data = adap->ethtool_filters->nentries;
-> -		while (count < info->rule_cnt) {
-> +		for (index = 0; index < adap->ethtool_filters->nentries &&
-> +		     count < info->rule_cnt; index++) {
->  			ret = cxgb4_ntuple_get_filter(dev, info, index);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the accessor called here
-for each index doesn't look safe against filter teardown. Can it
-dereference a NULL or freed filter_entry?
-
-cxgb4_ntuple_get_filter() checks only the port bmap bit, then does:
-
-	ftid = adap->ethtool_filters->port[pi->port_id].loc_array[loc];
-	f = cxgb4_get_filter_entry(adap, ftid);
-	cxgb4_fill_filter_rule(&cmd->fs, &f->fs);
-
-For ethtool hash filters, loc_array holds the hash TID. In that case
-cxgb4_get_filter_entry() falls through to lookup_tid() and returns
-tids.tid_tab[tid].
-
-During device removal, remove_one() calls clear_all_filters() without
-RTNL and before unregister_netdev(). Each hash filter delete completes
-in hash_del_filter_rpl():
-
-	clear_filter(adap, f);
-	cxgb4_remove_tid(t, 0, tid, 0);
-	kfree(f);
-
-Nothing clears ethtool_filters->port[].bmap, loc_array or in_use.
-CXGB4_FULL_INIT_DONE stays set until cxgb_down() runs later in
-remove_one().
-
-In that window, an unprivileged ETHTOOL_GRXCLSRULE or ETHTOOL_GRXCLSRLALL
-on the still-registered port can go two ways:
-
-  - after the reply, it sees f == NULL and cxgb4_fill_filter_rule() oopses;
-  - if it races with hash_del_filter_rpl(), it reads a freed
-    filter_entry, and that data is copied to userspace through cmd->fs.
-
-The ethtool side holds RTNL, but clear_all_filters() and the CPL reply
-handler do not, so nothing serializes them. The old while loop called
-the same getter for every index, so this patch doesn't widen the window.
-
->  			if (!ret)
->  				rules[count++] = index;
-> -			index++;
->  		}
-> +		info->rule_cnt = count;
->  		return 0;
-
-[Severity: Medium]
-The commit message lists "the loop ignores the error" as part of the
-bug. Doesn't the new loop still ignore every non-zero return?
-
-cxgb4_ntuple_get_filter() returns -EAGAIN for every index before it
-checks the bitmap:
-
-	if (!(adap->flags & CXGB4_FULL_INIT_DONE))
-		return -EAGAIN;
-
-eeh_reset_prepare() can clear CXGB4_FULL_INIT_DONE through cxgb_down()
-while the netdev stays attached, and it leaves the ethtool bmap and
-in_use untouched. If eeh_reset_done() bails out early, this state lasts
-until the next cxgb_open().
-
-In that window ETHTOOL_GRXCLSRLCNT still reports port[].in_use, which may
-be greater than zero. ETHTOOL_GRXCLSRLALL gets -EAGAIN for every index,
-ends with count == 0, sets info->rule_cnt = 0 and returns 0.
-
-Before this patch, that state hung under RTNL. Now the call succeeds
-with an empty list that disagrees with GRXCLSRLCNT.
-
-Should errors other than -ENOENT be propagated, for example:
-
-	else if (ret != -ENOENT)
-		return ret;
-
-[Severity: Medium]
-This is a pre-existing issue, but this loop is being rewritten anyway.
-When count reaches info->rule_cnt, the loop stops even if more bmap bits
-are set at higher indices, and the call still returns 0.
-
-The struct ethtool_rxnfc kernel-doc in include/uapi/linux/ethtool.h
-says:
-
-  On return, @data is the size of the rule table, @rule_cnt is the
-  number of defined rules, and @rule_locs contains the locations of the
-  defined rules.
-
-When the walk is cut short, the caller can't tell a complete list from a
-buffer that was too small. This can happen without any bad intent if a
-filter is added between a GRXCLSRLCNT call and the following GRXCLSRLALL
-call, since each ioctl takes RTNL separately.
-
-igb_get_ethtool_nfc_all() returns an error in the same situation:
-
-	if (cnt == cmd->rule_cnt)
-		return -EMSGSIZE;
-
-Would returning -EMSGSIZE here be more consistent with the uAPI?
-
->  	}
+On Thu, Dec 17, 2026 at 09:55:13AM +0800, Peng Fan (OSS) wrote:
+>From: Peng Fan <peng.fan@nxp.com>
 >
+>The regmap_mmio_context is allocated with a __free(kfree) scope so it
+>is freed automatically on every error path. Remove the err_free label
+>and its explicit kfree() call.
+>
+>return_ptr() transfers ownership of the context to the caller on
+>success.
+>
+>No functional change.
+>
+>Signed-off-by: Peng Fan <peng.fan@nxp.com>
+>---
+> drivers/base/regmap/regmap-mmio.c | 23 +++++++----------------
+> 1 file changed, 7 insertions(+), 16 deletions(-)
+> 		}
+> 		break;
+> 	default:
+>-		ret = -EINVAL;
+>-		goto err_free;
+>+		return ERR_PTR(-EINVAL);
+> 	}
+> 
+> 	if (clk_id == NULL)
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/CA%2BTLk-6Gx0Wwty2qHvGSmtnmMFZhPev11PCHaqJLVA8rx3jWeg%40mail.gmail.com
+"return_ptr(ctx);" should be added here. I will fix in v2.
+
+Regards
+Peng
