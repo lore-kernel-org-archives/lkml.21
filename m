@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797548910;
-	b=cMCgJimHsWxI/hJt1h4lX9cDBVQ+YdEIWvfk6AfOo9JapoyS90Hwl/5n7L969gGT0B1C
-	 A8C8I8aSM/gh3fHCU4viuMEu6aFLWd8cAWFhL2Yz6CjchTvOUQ4FoFrG9hUYijTMPALt7
-	 crUqPLXtdbV4OAcU4rqysGRfRU6poYHecKhBfbH8fBGKxHizFtP4xDdkvaZ/+6IUeODIZ
-	 Rb+zRjQCDHZPiYh+7ZBUXrrslzjhAmZsl+ZWVZSbTGFQc9yKocLTzGu+/2hiNYnFcCwiB
-	 VokPEHWhASxgPFtZ5StwZs1Ha0JtsIJK12WGRKx3JmFMynXlNyGXzZiHYda+5xes2Vg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548910;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=86C5keyKZKuQfCnwvtBnONHK8alwyNuArlUlZW8ZThM=;
-	b=u37UHLOdUloH7cSmvh5JcFgXGY2DKGk26Ah3/FjUTDou7HBy7CbeLSiPNYRtVJoBTi5j
-	 ymrOylyJv711lOn1xV1YM/YVgI0p1FD/BUMt6qhbnRYOKRB6MoOyyKrJu+ibMUCDvAZef
-	 Hv3tPdwsKBJJcrZQhV0D4LZ6uMHiw56XsT4awmymjmmaosv2WPdsoUX1tT7p2xq9QquTu
-	 +8/uVNyZdKvT1pKjEuPGgNSn+QWUE2avCvJ9ZWuSCQVjvMVCKByJszfJJx1FYkGMI1GDX
-	 xhE5rnn3EWICU9f+FHID+/owV9amkZQx0byYtJCkX1EXkQVXEVLqf6HCRY2ILV2aZ+g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GJdV+ccs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797549426;
+	b=GjasTBJYzs8zWl4fatQdzgpElUJhXiiDokeVUeBkTYW11qEK1mdDsDlmqAZ09hL7dszF
+	 iUI6W7dddArDtOuEcw+/XhAMBWCdtHuuMmOyF4Nf2tYERqvNxn+LI3YrtZVHiJhlbWC3K
+	 tCUVu3jesDWCbQQBbs/AsHjOU6LF0KOQ9/Qg4G5oIbwsHn1aMaRcM6BQdWhbR+AJkqT0x
+	 GhyeCj8hfRxQx8HbBM7zujymMXBN3xGL8WqFFPQuKtv8PzvqHIqAuaod5cTiTKAfkqadM
+	 cazRaV18WeNYTOfgBQm46dXlM2eZaYtct9dDu/74WI5ezUoHodpglAnPs1Js4QsCbKw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549426;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6P2rSz0Ju3B3341kZHds+1jEWAb9Jy6VXVcjU98PJFw=;
+	b=kTT2vQz5x5/ywJEevQ4NH34DNXsEheYfXMMWekIhwiYew6zeyfSM2QXKko4cxG0btpNr
+	 SacKxFX9wd5cTnF6SlRPp6YT6XKLGxt9+iQh1QPL0nquDFexAmZyBCk2aL+stpdm/ZuZa
+	 d6g7mMz9M4dN/R+vKiK3+O9gf3aBqk26Uca0o7Q1RcMuQ+VUaKQNrLp1SETSJwRbJ/GBi
+	 ZHnXWct+fiVBxTyOl9cF1TxvpeU4wZcVUz/coDIZgUJGKq3yqzKQ3qwQu2ujHds4kJmVY
+	 wDDUq7Y2MSL8tlwx4dXuHw3FSE+UXj1Jgvg9YiNkXpxxC8NzoCy7YnKEtE4XBjSQzkQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oautuIAf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26038606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:08:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26038606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F82606A31D;
+	Thu, 17 Dec 2026 23:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GJdV+ccs
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c35e4760b6so6847a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:08:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797548908; cv=none;
-        d=google.com; s=arc-20260327;
-        b=P9UWbNh483NbjS1y0OIbM43nzs4zqrhegZULPmmctEpA/pOYbCImqjogcXuymcT5J6
-         ewjBLUOTY+ijQ9/rKUFPMzvxpHyXdxgXxIOhEPRbD+r/yIgv2wpedClch18IaYPa2a4F
-         TLr+sAixMdVaVjP8wmZDTsURdmL5g3PaQnAR6W4vxfVj2LAiCrhX3J/dFXaTCxIbYyKr
-         3p3gIgyvsts2tqkqiv+9LzFxrH8ohI2ROla4IG96X31Df/Y8rmAAXWlCEcOgP/HqZ0ak
-         OUdrmdygjYREYVGZgZyDFJIA4qN+L/QxrC98ept7Lao9LSGUid6ORLON8cyxbQnprPju
-         4gdw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=86C5keyKZKuQfCnwvtBnONHK8alwyNuArlUlZW8ZThM=;
-        fh=wnWQjXax/J6V/nXbH8NhiGCbQ/JTOv8rzT4QEy80QYA=;
-        b=kz8qKL7xuQC9lMbHF/56SvioV1hEdBMw+beuaZgcMwP7o9+GPSigPDrxLn0o0hlLWC
-         c7Tbm9xbsezsjlVmvnH40T47Bc1h7TL+ARgnh75SvD+X7LVCwxVbHFv/jW34YESQFfNI
-         IqWQoTu5VB+pkE1op9ZPbifzRl5RVK0Jp2KevqC1Qnr1twVDnNtrGfs9uC/O1ZszTfbH
-         Jk/VJJjYpsOYfcf4OkEYkFDml8qQrvGu+PaOn/ErkwO7dcIdzfYGBpUtKFMcnVTxuvke
-         lp3TW9pC92607PJJHpZQRM6TxUqaeWJF2UQHZJ4wnoevWMuXZYsH6WN7mai0BcNGjbwB
-         YnYg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797548908; x=1798153708; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=86C5keyKZKuQfCnwvtBnONHK8alwyNuArlUlZW8ZThM=;
-        b=GJdV+ccsAY17OAsdtS3C67SoLyLFVXZLO5oh7GzjrY3E1eVkqAJKkPz7OfZMfj6OGn
-         mNHdhHvDaeXp0LQEX1s8Rahv9SjD2kYyVqFcO1BI8Jwc+T25uCYnusi5u9Ojw+F3abQI
-         K+EvOWTYZUydZXRGQKL5nMCm7F7vdAFC7cUXaUk3wvK1pprmGXXQ6E6jjLHscXsEGvz+
-         XSSEl6PUIUhe4a/sY7I2RjHXSqDQwwzAjs6EShH4NU+DthWHQl4apMAQwKNcrW3kBij1
-         BOTqfSfsUUG1gcRUQoo/3Ry3YRo2k5l4kPAl6BDr7wzR2g4URRE7cFKGF2wsAMU37MAH
-         t5pA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797548908; x=1798153708;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=86C5keyKZKuQfCnwvtBnONHK8alwyNuArlUlZW8ZThM=;
-        b=uAF8eXFE+dDufF4Z40He/VZmDYl5K4MjcHWEU2gpMmefJb6WeCkSla94t/EcwkWtYt
-         fjeQ36G55HGg8VUbNwZJD633AP0kZdvhDMRd7c4lmF225C34rKGpvre3Z7ohiHkRL708
-         y9zuzoniP46WJv5EYiXIUmrsj2BP+22qL2PeK5WAp+s1dQJMWNBAaWZqniR1hbt/hF39
-         34V94gAax/uZ8YdB0oWrKd8oUVJwvIGWdIxNgrQezVEqykK+dF1LuORIOXTqNJggTm9Q
-         UbtlzB2jH4na8+s8U8ObOwY/nUPIT23RI3Ae+sg3l13ysKqykbMULUa5wW+wxkzn4H0C
-         wq2A==
-X-Forwarded-Encrypted: i=1; AL+hErGbwlipRAI9nOqCgKfuoPPnoRqGVF3ofigZn34TNqzfVws2CWY77N8oTCJ3ylXN1pgkRjDAo12uylfUK8s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPDgv3N/knyT2nFiILPU8dXvBaLOA3Wdel5UBPXHKLciISughG
-	rmCG7mzodH1lhzlphCNpJRDsvpzJhgu3Bu02nxmqKsEtYkVDCQL8lfIuenh4kL9N9z10HKQwg0P
-	s6pYtXPxMlfZUrQZSPZY620vx3Txx7Q0Dip8hKqzFv3P/1RckXO6K6zNoEYA=
-X-Gm-Gg: AZFdTZesse1LhBQwdGeiQ/DOOxw1PpHWMz8n1nz4tzUeYt8y6kmyitvLAYvJyExlLm/
-	TG/UIpOEZN+93WH+M4hhmkcOC0iudCGTKBLjsm93brIDyC4KDLw3oZKjmTwvBUMrs213XOn0jWk
-	p6cOlcf/GIhH8IcMdOwnSMEeH6jhu/1xr+G+dShW9fe/cznG2ezelc9qJCX5XcwGSniMYJo/OXh
-	G7dFSkmQITeXWtqDBsieFQ293uIVuTWDSam505jlDZ0pCq7+eSIA1hznfGMm+5Y2uAaCz/O7Px6
-	twwNNs2Yy9LR8ychF1ZNQ4WRn6ZGlqWlZvrhnqUvy30khh9Ej3V8LkJoKxChdaxNk1y/m1PjhKm
-	lACWnWVwYFaX5YjQcfZZSfS/MmhRZfaifZjxUz8dv7rFQyKPHicYN881z/3IxEQzykZkKoi36zC
-	sfc4DA8QQ6sV4dmpaUelbRYLDdNs7p77jSK0uT8gpgOn2F7tAi
-X-Received: by 2002:aa7:d596:0:b0:6bd:37e2:d0fa with SMTP id
- 4fb4d7f45d1cf-6cc6bef6330mr19342a12.31.1797548908118; Thu, 17 Dec 2026
- 15:08:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oautuIAf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDAAB1F000D9;
+	Thu, 17 Dec 2026 23:17:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797549426;
+	bh=6P2rSz0Ju3B3341kZHds+1jEWAb9Jy6VXVcjU98PJFw=;
+	h=From:To:Cc:Subject:Date;
+	b=oautuIAfBV4HfvtI/8/H6ZwJU39ZqLuQRROHpJ7/nQSkjRHPIJ3niVnicK0nFuhpt
+	 cgkHwqUdy+Tu7serzphefIwdfZ/UWLxHyxX+E3+31WQ5G41S8fs4L4oFMB4TAarnj2
+	 HHnFrEcbR2biAJ7rN27nGrJMY+juuYYZGQaTkaiLMI/NMlUteXf2enq3zfHIG1VV5l
+	 Hg+eAZnvrBqAV4RwlZFhkJUPMWdU/tFap9E3jIXEMqKPwl9m+cbJaY4O7rSA7UtvDS
+	 mM3JTPKTbstEP7ZVjtqgBXZN8Ra9IEvzwJ4S+MJnhPrsvoXnuR2VLdVfG8+rzBA9VL
+	 iGQJI8u3x1f1w==
+From: Namhyung Kim <namhyung@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ian Rogers <irogers@google.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: [PATCH v8 00/19] perf dso: Per-binary-type DSO data cache for lazy symbols
+Date: Thu, 17 Dec 2026 15:16:44 -0800
+Message-ID: <20261217231703.1736290-1-namhyung@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,162 +63,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201230228.579036-1-yabinc@google.com>
-In-Reply-To: <20261201230228.579036-1-yabinc@google.com>
-From: Rong Xu <xur@google.com>
-Date: Thu, 17 Dec 2026 15:08:14 -0800
-X-Gm-Features: Aa3M54q27hva0W8TKCC10krG1IABDwTg_DhgrrZrpjxcWrFmCCguQNqdoLZR0tQ
-Message-ID: <CAF1bQ=S6BH9ZaK+v22Hw-Kq553PrCt8QTqS3X9mbty8TFcmn=g@mail.gmail.com>
-Subject: Re: [PATCH] kbuild: modinst: Strip .llvm_bb_addr_map on INSTALL_MOD_STRIP=1
-To: Yabin Cui <yabinc@google.com>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, Han Shen <shenhan@google.com>, 
-	Nick Desaulniers <ndesaulniers@google.com>, linux-kbuild@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
- I have two minor inline comments. Otherwise the patch looks good to me.
+Hello,
 
-Reviewed-by: Rong Xu <xur@google.com>
+The DSO data cache currently keeps a single file descriptor, page cache,
+file size, and error state per DSO, assuming all reads target the same
+binary type.  In practice, a DSO may need cached access to more than one
+backing file -- for example, the runtime binary for annotation or trace
+decoding alongside a separate debuginfo/symtab file for lazy symbol name
+loading.
 
--Rong
+To avoid interfering with the cached runtime binary, lazy symbol loading
+previously reopened, read, and closed the symbol table file on every
+lookup.
 
-On Tue, Dec 1, 2026 at 3:02=E2=80=AFPM Yabin Cui <yabinc@google.com> wrote:
->
-> When CONFIG_PROPELLER_CLANG is enabled without
-> CLANG_PROPELLER_PROFILE_PREFIX, Clang and LLD emit non-SHF_ALLOC
-> .llvm_bb_addr_map metadata sections (along with .rela.llvm_bb_addr_map
-> relocation sections and, on arm64, associated $d mapping symbols in
-> .symtab) into loadable .ko modules.
->
-> These sections must remain in the unstripped build-tree .ko files so
-> offline tools such as llvm-propeller can generate profiles from them,
-> but they are unused at runtime and inflate installed modules when
-> INSTALL_MOD_STRIP=3D1 is passed to modules_install because --strip-debug
-> only removes standard debug sections. For example, across 405 stripped
-> arm64 modules in a 6.18 kernel build, leaving .llvm_bb_addr_map, its
-> relocations, and associated $d mapping symbols behind adds ~4.2 MB
-> (~5.7%) uncompressed.
->
-> Append --remove-section=3D.llvm_bb_addr_map to the default strip options
-> in scripts/Makefile.modinst when INSTALL_MOD_STRIP=3D1 and
-> CONFIG_PROPELLER_CLANG is enabled. Stripping inside cmd_strip runs
-> before cmd_sign and module compression, preserving appended module
-> signatures and compressed outputs while leaving custom
-> INSTALL_MOD_STRIP values unchanged.
->
-> Both llvm-strip and GNU strip support --remove-section=3D<name>, remove
-> all .llvm_bb_addr_map sections along with their .rela.llvm_bb_addr_map
-> relocations and associated symbol table entries, and exit cleanly
-> without warnings when .llvm_bb_addr_map is absent (for example, when
-> building with CLANG_PROPELLER_PROFILE_PREFIX).
->
-> Update the INSTALL_MOD_STRIP descriptions in scripts/Makefile.modinst,
-> Documentation/kbuild/kbuild.rst, and Documentation/kbuild/makefiles.rst
-> accordingly.
->
-> Verified with out-of-tree LLVM=3D1 builds and modules_install on x86_64
-> (both llvm-strip and GNU strip 2.47) and arm64 (non-LTO and ThinLTO)
-> with CONFIG_DEBUG_INFO=3Dy and CONFIG_MODULE_SIG_ALL=3Dy:
-> - Unstripped build-tree .ko files retain .debug_*, .llvm_bb_addr_map,
->   and .rela.llvm_bb_addr_map.
-> - Installed .ko files with INSTALL_MOD_STRIP=3D1 and
->   CONFIG_PROPELLER_CLANG=3Dy strip all of those sections (and associated
->   arm64 $d symbols) while keeping valid PKCS#7 appended signatures
->   (unsigned prime_numbers.ko shrinks from 8384 to 7608 bytes on x86_64
->   and from 9168 to 8376 bytes on arm64, matching CONFIG_PROPELLER_CLANG=
-=3Dn
->   installed sizes).
-> - CONFIG_PROPELLER_CLANG=3Dn passes only --strip-debug, and custom
->   INSTALL_MOD_STRIP=3D--strip-unneeded overrides the defaults.
->
-> The patch, documentation updates, changelog, and build/strip
-> verification were prepared with assistance from Gemini based on the
-> problem description and proposed fix.
+The first 10 patches from v7 (lockless binary-type lookup, rwsem
+locking, and data cache state encapsulation helpers) have been applied
+to perf-tools-next.  This remaining series generalizes the DSO data
+cache to track independent state per binary type and switches lazy
+symbol loading to use it:
 
-Do we need an Assisted-by: tag? per
-Documentation/process/coding-assistants.rst.
+1. Per-binary-type data cache (patches 1-10):
+   Split cached descriptors, pages, sizes, and error states by binary
+   type, track open/error states locklessly using per-type bitmasks,
+   add a single-lock read fast path, thread the type through the data
+   cache APIs, add multi-type cache tests, and reuse resolved binary
+   types in existing callers.
 
->
-> Fixes: d5dc95836147 ("kbuild: Add Propeller configuration for kernel buil=
-d")
+2. Lazy symbol loading over the DSO data cache (patches 11-19):
+   Keep test fixture DSOs owned by a struct dsos list, handle transient
+   fd exhaustion cleanly, establish a single lock order between the DSO
+   lock and the global open-file lock, preserve cached file sizes
+   across LRU fd eviction so cached pages stay off the global open
+   lock, reuse the cached symbol table file for lazy lookups (bypassing
+   the page cache for bulk reads), protect cache reads/writes under
+   dso_data->lock, and add corresponding tests.
 
-Do we need this? This is a size optimization rather a bug fix.
+Changes in v8:
 
-> Signed-off-by: Yabin Cui <yabinc@google.com>
-> ---
->  Documentation/kbuild/kbuild.rst    | 6 ++++--
->  Documentation/kbuild/makefiles.rst | 7 ++++---
->  scripts/Makefile.modinst           | 8 ++++++--
->  3 files changed, 14 insertions(+), 7 deletions(-)
->
-> diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuil=
-d.rst
-> index e71a692a559a..6fd22b0af069 100644
-> --- a/Documentation/kbuild/kbuild.rst
-> +++ b/Documentation/kbuild/kbuild.rst
-> @@ -270,8 +270,10 @@ INSTALL_MOD_STRIP
->  -----------------
->  INSTALL_MOD_STRIP, if defined, will cause modules to be
->  stripped after they are installed.  If INSTALL_MOD_STRIP is '1', then
-> -the default option --strip-debug will be used.  Otherwise,
-> -INSTALL_MOD_STRIP value will be used as the options to the strip command=
-.
-> +the default option --strip-debug will be used (along with
-> +--remove-section=3D.llvm_bb_addr_map when CONFIG_PROPELLER_CLANG is
-> +enabled).  Otherwise, INSTALL_MOD_STRIP value will be used as the
-> +options to the strip command.
->
->  INSTALL_HDR_PATH
->  ----------------
-> diff --git a/Documentation/kbuild/makefiles.rst b/Documentation/kbuild/ma=
-kefiles.rst
-> index 535d30eef59a..69c8a8da6544 100644
-> --- a/Documentation/kbuild/makefiles.rst
-> +++ b/Documentation/kbuild/makefiles.rst
-> @@ -1686,9 +1686,10 @@ INSTALL_MOD_PATH, MODLIB
->  INSTALL_MOD_STRIP
->    If this variable is specified, it will cause modules to be stripped
->    after they are installed.  If INSTALL_MOD_STRIP is "1", then the
-> -  default option --strip-debug will be used.  Otherwise, the
-> -  INSTALL_MOD_STRIP value will be used as the option(s) to the strip
-> -  command.
-> +  default option --strip-debug will be used (along with
-> +  --remove-section=3D.llvm_bb_addr_map when CONFIG_PROPELLER_CLANG is
-> +  enabled).  Otherwise, the INSTALL_MOD_STRIP value will be used as
-> +  the option(s) to the strip command.
->
->  INSTALL_DTBS_PATH
->    This variable specifies a prefix for relocations required by build
-> diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
-> index 9ba45e5b32b1..1cef4b4485cd 100644
-> --- a/scripts/Makefile.modinst
-> +++ b/scripts/Makefile.modinst
-> @@ -75,12 +75,16 @@ quiet_cmd_install =3D INSTALL $@
->  #
->  # INSTALL_MOD_STRIP, if defined, will cause modules to be stripped after=
- they
->  # are installed. If INSTALL_MOD_STRIP is '1', then the default option
-> -# --strip-debug will be used. Otherwise, INSTALL_MOD_STRIP value will be=
- used
-> -# as the options to the strip command.
-> +# --strip-debug will be used (along with --remove-section=3D.llvm_bb_add=
-r_map
-> +# when CONFIG_PROPELLER_CLANG is enabled). Otherwise, INSTALL_MOD_STRIP =
-value
-> +# will be used as the options to the strip command.
->  ifdef INSTALL_MOD_STRIP
->
->  ifeq ($(INSTALL_MOD_STRIP),1)
->  strip-option :=3D --strip-debug
-> +ifdef CONFIG_PROPELLER_CLANG
-> +strip-option +=3D --remove-section=3D.llvm_bb_addr_map
-> +endif
->  else
->  strip-option :=3D $(INSTALL_MOD_STRIP)
->  endif
->
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> --
-> 2.56.1.911.g883d8bcb20-goog
->
+* Rebased onto perf-tools-next after the first 10 patches from v7 were
+  applied.
+* Addressed Sashiko v7 feedback: deferred close() outside
+  dso_data->lock, preserved partial reads, rejected NOT_FOUND type,
+  bounded -EMFILE retries, bypassed the page cache for bulk lazy reads
+  (and stopped purging symtab cache in dso__named_symbols()), and
+  restored file limit in the test.
+* Addressed Ian Rogers's v7 feedback: used <stdatomic.h> for status
+  bitmasks, added kernel-doc and __must_hold_shared() annotations, kept
+  assert(dso__dsos(dso)) by adding struct dsos to the lazy symbol test
+  fixture, and clarified try_to_open_dso() semantics.
+
+v7: https://lore.kernel.org/r/20261216210357.1287996-1-namhyung@kernel.org
+
+* Rebased onto perf-tools-next.
+
+v6: https://lore.kernel.org/r/20261216175141.1175133-1-namhyung@kernel.org
+
+* Rebased onto Ian's lazy-loading fixes and improvements and addressed
+  Sashiko v5 feedback on EOF clamping and bounded -EMFILE retries.
+
+v5: https://lore.kernel.org/r/20261216060030.1035826-1-namhyung@kernel.org
+
+* Addressed Sashiko v4 review feedback on thread-safety annotations,
+  lockless per-type status bitmasks, commit splitting, preserving file
+  sizes across LRU eviction, and symbol name read bounds.
+
+v4: https://lore.kernel.org/r/20261214000421.407395-1-namhyung@kernel.org
+
+* Addressed Sashiko v3 review feedback on size allocation error
+  handling, single-lock cache-hit reads, canonical open locking,
+  debuglink EMFILE retries, and avoiding stale unresolved binary types.
+
+v3: https://lore.kernel.org/r/20261212051736.195902-1-namhyung@kernel.org
+
+* Addressed Sashiko v2 review feedback on lockless type lookup, bounded
+  open namespace switching, error propagation, and gcc warnings; applied
+  Reviewed-by and Tested-by tags from Alireza Haghdoost.
+
+v2: https://lore.kernel.org/r/20261210074926.84472-1-namhyung@kernel.org
+
+* Addressed Sashiko v1, Ian Rogers, and Alireza Haghdoost feedback on
+  lockless binary-type lookup, rwsem locking, canonical lock ordering,
+  batch symtab_type reads, and freeing cached symtab pages.
+
+v1: https://lore.kernel.org/r/20261206224731.3306351-1-namhyung@kernel.org
+
+Testing:
+* checkpatch.pl: 0 errors (1 pre-existing warning in patch 2).
+* Builds (clang WARN_CONTEXT_ANALYSIS=1, gcc -Wall -Werror, NO_LIBELF=1):
+  no compiler warnings.
+* Related perf tests (clang, gcc, NO_LIBELF=1) and clang
+  "perf bench internals symbols -i 3 -n 10 --lazy-load-symbols" passed
+  (env-restricted and ELF shell tests skipped).
+
+AI assistance disclosure:
+Developed and revised with Gemini under my direction (rebasing onto
+perf-tools-next, addressing review feedback, updating tests, and
+drafting this cover letter).  I reviewed all changes and ran the builds
+and tests above.
+
+Thanks,
+Namhyung
+
+
+Namhyung Kim (19):
+  perf dso: Track DSO data status per binary type using bitmasks
+  perf dso: Maintain separate fd and cache per binary type
+  perf dso: Add read fast path to data_read_write_offset()
+  perf dso: Pass binary type to dso__data_get_fd()
+  perf dso: Pass binary type to dso__data_size()
+  perf dso: Pass binary type to dso__data_read_offset()
+  perf dso: Pass binary type to dso__data_read_addr()
+  perf dso: Pass binary type to dso__data_write_cache_*()
+  perf test: Add tests for multiple binary types in DSO data cache
+  perf dso: Reuse resolved binary_type in unwind and intel-pt
+  perf test: Add struct dsos to lazy symbol fixture
+  perf dso: Do not mark permanent error on EMFILE
+  perf dso: Order dso__lock() before dso__data_open_lock
+  perf dso: Add locked variants of dso__data_size() and
+    dso__data_read_offset()
+  perf dso: Preserve file size on LRU fd eviction
+  perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed
+    test
+  perf symbols: Use dso data cache in dso__load_symbol_names()
+  perf dso: Hold dso_data lock across dso_cache__memcpy()
+  perf test: Add lazy symbol DSO data cache test
+
+ tools/perf/builtin-script.c        |    4 +-
+ tools/perf/tests/code-reading.c    |    1 +
+ tools/perf/tests/dso-data.c        |  491 ++++++++++++-
+ tools/perf/tests/namespaces.c      |    3 +-
+ tools/perf/tests/symbol-lazy.c     |  161 ++++-
+ tools/perf/util/auxtrace.c         |    2 +-
+ tools/perf/util/cs-etm.c           |    3 +-
+ tools/perf/util/disasm.c           |    7 +-
+ tools/perf/util/dlfilter.c         |    4 +-
+ tools/perf/util/dso.c              | 1022 ++++++++++++++++++++--------
+ tools/perf/util/dso.h              |   87 ++-
+ tools/perf/util/intel-pt.c         |   16 +-
+ tools/perf/util/machine.c          |    7 +-
+ tools/perf/util/symbol-elf.c       |  156 +++--
+ tools/perf/util/thread.c           |    3 +-
+ tools/perf/util/unwind-libdw.c     |    4 +-
+ tools/perf/util/unwind-libunwind.c |   30 +-
+ 17 files changed, 1590 insertions(+), 411 deletions(-)
+
+-- 
+2.98.0.rc1.299.g237ac43ce3-goog
+
