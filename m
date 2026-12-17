@@ -1,72 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468667;
-	b=st/K91zat/D8mSdHUTKRGsjEBYsiaZllwFR46E87KmKn+LXjmC3Jwm/7H/b5jcsnea78
-	 zc68EoSXbsKoRUmM1JQDS/6mqXrsu6ca2NM0laF+ITNAB49WspLUbCZnBpbNKJof9QkX+
-	 I46I7QymqbMUHdKwNS8yCDLYiLLXdgPwq1EpQ+Bu3PDXlAJmIU4AY7DJbYOQntZIWQa7j
-	 FTypgKJSDC8RDIUdCSwqB73KkJNCm5ESU7VyuS92v2S+DIqncuduyP0LALgHGSuBBMA27
-	 8HkIE878NcHsAJzX3M0maO5OyjPAV2y8vwdQ21cbXteTZi1PIsnfmS2zW7m3P2AGmAw==
+	t=1797469059;
+	b=uuxav/ZBDdKZ2dPr6iWgo1MxrE5ynAg0/apx1f+g5xngsUAwj5FfYYdW/4LsGRkeMRul
+	 QDS/dj7+Q+jGirWRwBXPUC+aMPfs2cSGJ6AY2qlHsUUpjMwbCidci6OC75DQ+gkLEz9Ye
+	 b0vk7nJlm9N3zIWnGcZg5QyTli1RwIrYTLzlHoNYPar8JKFHjMCwq+mJDLzFb07BiAJd/
+	 Y9cJfoKNoeHVJaE3/JBU5FKt1KjHK47khWZcOWTtt7nk8RugvTea71uNiGvXPZt85OqM8
+	 pj89WlcMx5wQG5J7+m68YmuZPEqsdeUXnHuoFJx5ihTkEBD7/QzgMkkivtZNnrEuE9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468667;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=tV0CXi9swzWGdYyN8eQcrMkr8XVgb7wziyDsd9lDcnE=;
-	b=Aty+MwIA84CxAvsvRh+FdwcKa1AYg+83rn8dpgH9LGoUu52T1X0RRo+uR3ddKpKZK9qC
-	 IkmPbeBsZuFuQlaGUXPyNDxixRn0viUlwRRBiYIs3F3eosbs4xctHS+ibMp4wM1k+s2GC
-	 Xw2KvSUL2YQrTf05RR0veKEPvLBfMWDqaY1lmG16jjbmFgmQRH9+fui7Qb2kjPSzRsqCv
-	 Vc3rB96bvrgeWaLCAxl3GKMh2orRQjkiNMxOA3nxHAFcpDkncNLHpimYZRIMF6HgTxoOF
-	 bjMKQ9d2NenTaU/WzjrilVpq4XXDM1gsIFiTRFqh0gnL+45m0t6+/npiyyPrLEolSOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797469059;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=T1OZduj7IXvf5PfEma4vkAHjmUtkEofQxQLFzwRlbX0=;
+	b=t2ly2gtKqfl5rCEN7y5fBqAh4U0Aw4wCEte/BfliLrfiMfx8vLZogR8OaSKRuFN4Ad6q
+	 V5K3UzF0GfzyxszeDajOpZIOj2RsE3dJWwdMAu+Ts5g9Tug9IqKZefMyj5N4TE/FVGz9R
+	 GryB9anUNPeWzJ6kUAC3elhvU9PGfckIfNXTIS5QDsk5aObcaGWwklgBqjGhCFM1IQ/BK
+	 NmpECZzCgbzuNXJJxqK1W6dN7zoTDZObbj6M0sdO087a487cbKv518PzWfgnUbhQtj4gt
+	 p7WA1+6GIJXWEsf5qcBe0fcZ/QxSMo+GMpKbNkEDSnesDk1KIEc7zZ9TlEs9qshx96A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Thtp4XdP;
-	arc=none smtp.remote-ip=209.85.210.200
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKx0Q8iW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8519E606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:51:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8519E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C9C606A31D;
+	Thu, 17 Dec 2026 00:57:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Thtp4XdP
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e263eb939aso278557b3a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:51:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797468666; x=1798073466; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tV0CXi9swzWGdYyN8eQcrMkr8XVgb7wziyDsd9lDcnE=;
-        b=Thtp4XdPD7J0dJAzvrbBZiZ80nSv+d8Gl9K+Vv93SHCmlr9tNkdkWOr//4PYDnCVwh
-         2KfGw37JlF+82p0/JkjJ77F92wtz465oo6WeUWqONRglP/nK1qaKAeYMDgT2n42YJoDF
-         /VZ4cfy36j5zqpDeiJUOY8OmwBQJc84VHLd9ux7wsB9fSEmULaJb+O9VDO94TtRjB2JJ
-         lyvCo2uC9q54EO5i8uUBHCKY84AivQWEINwJ/K4H6hI8lBMNO2G/+8pTfWREmXWABtbw
-         MUZS/wk+u6ObxR3BC0bKRVjEf3ww+4rydNvGsW+6FyRDYWDGAKXkecAsiLiAO5Qx5sym
-         bKfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797468666; x=1798073466;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tV0CXi9swzWGdYyN8eQcrMkr8XVgb7wziyDsd9lDcnE=;
-        b=lLEvVTG3j0VdbFPHa8yWWn1lAf3G/f0tdYfRvm68q0vM23qORlmQdJkTz5Pc4BreQN
-         WlaQm9tZGAU05B3aeHbACb6R2CE2BrkCo4cyjmN0BoH1Ed9LQs2seLTNc+rHh5mMyxQr
-         l4Jp2xuqLHdzGpjjdxfA642h7U9zOZ5jcXu10ptcl1BaUbc0AhWtb0NXUrwokcyTtAYt
-         bcuFo2znOM/RYoT/D+ps6UiYJ+YtrgHLbkfQMEHaM5XOkYNotWuguyGnSZaJ+S7cz5Mz
-         TBMK/VXLcbqyA3+NEo0lZSp5ErFmsiCp0ifm6mdrIo1H3BpsuFbq9XHVPhk6Ana8PdI3
-         1Dkw==
-X-Forwarded-Encrypted: i=1; AL+hErGWOvhGz9aiv6YYv0bLZ9Iy/vl+Dc2R2rePfG7PioaNmDc0bZ2NtBTbCsH/D+GEBUEnsxSwQfnu0oER3QU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjKde6z6PH82OYDAkX1ss/zOuN42/D1Euy23c6R88XGOJlAN/v
-	3lCAbwUQTrbWDqpy5MQniAaM8Ygs8FR4fAOhLtSRjigECjUiVFF7PbDyOY63auShFai6CcSPKCS
-	QW8BzCW9q8ldPpgKktHTbhjaBrjZ/QdMowA==
-X-Received: from plpw20.prod.google.com ([2002:a17:902:9a94:b0:2f5:3bb2:19f3])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:18c:b0:2f0:340d:ddb1 with SMTP id d9443c01a7336-2f548b62a96mr2181435ad.13.1797468665697;
- Wed, 16 Dec 2026 16:51:05 -0800 (PST)
-Date: Thu, 17 Dec 2026 00:51:05 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKx0Q8iW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365221F00936;
+	Thu, 17 Dec 2026 00:57:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797469059;
+	bh=T1OZduj7IXvf5PfEma4vkAHjmUtkEofQxQLFzwRlbX0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iKx0Q8iWcydYcfdpWZVxMa/OtUHvJZ7wBkMT0TPdOjipMBPSmuLHrLnzlewfWyIZ0
+	 lSpszXIKsUJOSEHyztH0IrjMFvB1qWM8doJO7h4PYnwH7UONtAH4tsf/RhduEotmnc
+	 gxs0qaOJt1MRBkZlbGnad1E4hIzJZFyWEm31GB66IUBKT+r1QXWOEBqLhNwJ9s88jg
+	 7pKa3sYsHaegineetbK1ByEvjZuX46yoOGwCq+3C3/nh4hZGMokw+61TAv/ZmHdnlk
+	 n1kPoFZIok3GonxHADnmysAtnGEOC0YuXipORP0psaQiQqIyPbqKndEu0LPh6T3VdO
+	 oMMM1Xg377wlw==
+Subject: Re: [PATCH net-next v2] net: dsa: b53: add LED support for BCM53125
+From: netdev-bot+sashiko@kernel.org
+To: joseph@telaak.dev
+Cc: florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, lee@kernel.org, linux-leds@vger.kernel.org
+Date: Thu, 17 Dec 2026 00:57:37 +0000
+Message-ID: <179746905776.3147.7056857010862041577@kernel.org>
+In-Reply-To: <20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev>
+References: <20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,78 +62,395 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217005104.1826390-2-rathodpriyank@google.com>
-Subject: [PATCH] PCI/portdrv: Restore Bus Master on slot reset
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Lukas Wunner <lukas@wunner.de>, 
-	"=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?=" <u.kleine-koenig@baylibre.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Sinan Kaya <okaya@kernel.org>, Keith Busch <kbusch@kernel.org>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-pcie_portdrv_probe() saves config space after pcie_port_device_register(),
-which leaves Bus Master clear on ports with no capabilities (returning
-before pci_set_master()) and, since commit 834171efeeff ("PCI/portdrv:
-Allow probing even without child services"), on ports where IRQ or service
-initialization yields no child services (calling pci_clear_master()).
+Thank you for your contribution! Sashiko AI review found 7 potential
+issue(s) to consider.
 
-When a subordinate device is enabled later, pci_enable_bridge() sets Bus
-Master on the port without re-saving config space.  On subsequent DPC or
-AER recovery, pcie_portdrv_slot_reset() calls pci_restore_state() and
-restores the stale PCI_COMMAND with Bus Master clear, blocking DMA and MSI
-from devices below the port.  System and runtime PM are unaffected because
-the PCI core re-saves config space on suspend.
+Critical: 0 · High: 1 · Medium: 3 · Low: 3
 
-Re-enable Bus Master via pci_set_master() after pci_restore_state() in
-pcie_portdrv_slot_reset() when dev->is_busmaster is set.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 874b3251113a ("PCI: portdrv: Restore PCI config state on slot reset")
-Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
----
-Example trigger sequence (e.g., RP -> Switch Upstream Port -> Switch
-Downstream Port -> Endpoint):
+- [High] b53_led_hw_control_get_device() reads dp->user without a lock,
+  READ_ONCE() or reference, and returns &dp->user->dev.
+- [Medium] b53_led_hw_control_is_supported() runs b53_led_plan() under
+  led_mutex and drops the lock before returning.
+- [Medium] b53_led_plan() can change how many functions a port shifts
+  out.
+- [Medium] net: dsa: b53: DT default netdev trigger fails to bind in
+  b53_setup_port()
+- [Low] In b53_led_plan() (drivers/net/dsa/b53/b53_common.c), plan->word
+  is built only up to the requesting port's num_leds, which is the…
+- [Low] b53_port_setup_leds() walks the DT LED nodes a second time and
+  calls of_property_read_u32(np, "reg", &reg) without checking the…
+- [Low] b53_led_hw_control_set() programs registers in sequence:
+  B53_LED_FUNC_CTL(plan.set) when a rewrite is needed, B53_LED_FUNC_MAP,…
 
-1. During pcie_portdrv_probe() on the Switch Upstream Port,
-   get_port_device_capability() returns 0 (upstream ports have no
-   HP/AER/PME/DPC/BWCTRL services), so pcie_port_device_register()
-   returns before calling pci_set_master().  The same occurs on any
-   port where service or IRQ initialization ends up with no child
-   services and calls pci_clear_master().  pcie_portdrv_probe() then
-   calls pci_save_state(), snapshotting PCI_COMMAND with Bus Master
-   Enable (bit 2) clear.
-2. When a downstream endpoint driver probes and calls
-   pci_enable_device(), pci_enable_bridge() walks up to the Switch
-   Upstream Port and calls pci_set_master(), enabling Bus Master in
-   hardware and setting dev->is_busmaster = true without re-saving
-   config space.
-3. If DPC or AER later resets the upstream Root Port,
-   pcie_do_recovery() invokes pcie_portdrv_slot_reset() on the Switch
-   Upstream Port.  pci_restore_state() writes back the stale
-   probe-time PCI_COMMAND with Bus Master Enable clear.
-4. Recovery reports PCI_ERS_RESULT_RECOVERED and resumes downstream
-   drivers, but all upstream DMA and MSI/MSI-X TLPs from endpoints
-   below the switch port are blocked until Bus Master Enable is
-   restored.
+--
 
- drivers/pci/pcie/portdrv.c | 3 +++
- 1 file changed, 3 insertions(+)
+net: dsa: b53: add LED support for BCM53125
 
-diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
-index f1beb440a3dc..5a82f959bd06 100644
---- a/drivers/pci/pcie/portdrv.c
-+++ b/drivers/pci/pcie/portdrv.c
-@@ -756,6 +756,9 @@ static pci_ers_result_t pcie_portdrv_slot_reset(struct pci_dev *dev)
- 	device_for_each_child(&dev->dev, &off, pcie_port_device_iter);
- 
- 	pci_restore_state(dev);
-+	if (dev->is_busmaster)
-+		pci_set_master(dev);
-+
- 	return PCI_ERS_RESULT_RECOVERED;
- }
- 
+This patch registers BCM53125 user port LEDs from a "leds" DT node as LED
+class devices that the netdev trigger can offload. A planner picks one of
+the two shared function words and a function map setting that can show the
+requested rules. It rewrites a word only when the word is free or used only
+by ports without LED nodes.
 
-base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
+> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+> index ee2d27732c0c8..98c527cfe99a5 100644
+> --- a/drivers/net/dsa/b53/b53_common.c
+> +++ b/drivers/net/dsa/b53/b53_common.c
+
+[ ... ]
+
+> @@ -664,6 +666,422 @@ static void b53_eee_enable_set(struct dsa_switch *ds, int port, bool enable)
+
+[ ... ]
+
+> +static int b53_led_word_rank(u16 head, u16 new, u16 users, u16 led_users)
+> +{
+> +	if (head == new)
+> +		return 0;
+> +	if (!users)
+> +		return 1;
+> +	if (!led_users)
+> +		return 2;
+
+[Severity: Low]
+The commit message says a word used only by ports without LED nodes can be
+taken over, and that those ports "then show the new functions too". Is that
+the whole effect?
+
+b53_led_plan() builds plan->word only up to the requesting port's num_leds
+(highest reg + 1). When rank 2 wins, b53_led_hw_control_set() writes that
+shortened word to B53_LED_FUNC_CTL(plan.set). Every port without LED nodes
+that selects that word then shifts out only num_leds functions. Their LEDs
+past that count go dark, and the first ones can change meaning.
+
+The users are computed as:
+
+	all = (en | dev->led_ports) & GENMASK(B53_LED_PORTS - 1, 0) &
+	      ~BIT(led->port);
+
+So this covers any non-LED port 0-5 with its EN_MAP bit set, including a
+CPU port in that range.
+
+Here is an example. The strap map is 0 and two LED-node ports get different
+rules. The first one moves to the free word 1 (rank 1). For the second,
+word 1 is rank 3 and word 0 is rank 2, so word 0 is rewritten under all of
+the non-LED ports.
+
+Could the commit message describe this? Or should a rank 2 rewrite keep the
+shared word's functions beyond num_leds?
+
+> +
+> +	return 3;
+> +}
+
+[ ... ]
+
+> +	/* The order of the LEDs fixes the order of the bits */
+> +	num_leds = dev->ports[led->port].num_leds;
+> +	plan->word = 0;
+> +	for (i = 0; i < num_leds; i++) {
+> +		u16 bit = i == led->index ? func :
+> +				b53_led_nth_func(word[cur], i);
+> +
+> +		if (!bit) {
+> +			if (i < led->index)
+> +				return -EOPNOTSUPP;
+> +			break;
+> +		}
+> +		if (prev && bit >= prev)
+> +			return -EOPNOTSUPP;
+> +		plan->word |= bit;
+> +		prev = bit;
+> +	}
+> +
+> +	all = (en | dev->led_ports) & GENMASK(B53_LED_PORTS - 1, 0) &
+> +	      ~BIT(led->port);
+> +	users[0] = all & ~map;
+> +	users[1] = all & map;
+> +	for (i = 0; i < 2; i++) {
+> +		led_users[i] = users[i] & dev->led_ports;
+> +		rank[i] = b53_led_word_rank(b53_led_head(word[i], num_leds),
+> +					    plan->word, users[i], led_users[i]);
+> +	}
+
+[Severity: Medium]
+Can this change how many functions the port shifts out? plan->word holds at
+most num_leds bits, so a rewrite drops any strap bits past num_leds. If
+led->index is past the current word's bit count, the word grows instead.
+
+The rank 0 case also compares only the head of each word,
+b53_led_head(word[i], num_leds). So B53_LED_FUNC_MAP can move the port onto
+a word with more set bits than it shifted out before.
+
+The commit message describes a serial interface ("A port shifts out the
+functions set in its word"). If each port sends one bit per set function,
+each LED's position on the external shift register chain depends on how
+many bits the earlier ports send.
+
+In that case, two things here would move every later port's LEDs onto the
+wrong outputs, including unconfigured and already offloaded ports:
+
+- changing one port's bit count
+- setting a previously clear EN_MAP bit in b53_led_hw_control_set()
+
+A DT that describes only reg 0 on a board with more LEDs per port would be
+enough to trigger this.
+
+Should the planner require the new word to keep the same number of set
+bits that the port and the other users of that register shift out today?
+This depends on the hardware working as the commit message describes. I
+couldn't check that against a datasheet.
+
+[ ... ]
+
+> +static int b53_led_hw_control_is_supported(struct led_classdev *ldev,
+> +					   unsigned long rules)
+> +{
+> +	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
+> +	struct b53_led_plan plan;
+> +	int ret;
+> +
+> +	mutex_lock(&led->dev->led_mutex);
+> +	ret = b53_led_plan(led, rules, &plan);
+> +	mutex_unlock(&led->dev->led_mutex);
+> +
+> +	return ret;
+> +}
+> +
+> +static int b53_led_hw_control_set(struct led_classdev *ldev,
+> +				  unsigned long rules)
+> +{
+
+[ ... ]
+
+> +	mutex_lock(&dev->led_mutex);
+> +	ret = b53_led_plan(led, rules, &plan);
+> +	if (ret) {
+> +		dev_warn_ratelimited(dev->dev,
+> +				     "port %d LED %u: rules %#lx not offloaded\n",
+> +				     led->port, led->index, rules);
+> +		goto out;
+> +	}
+
+[Severity: Medium]
+b53_led_hw_control_is_supported() drops led_mutex after planning, and
+b53_led_hw_control_set() plans again. Can a hw_control_set() on another
+port's LED take the last free or rewritable word in between?
+
+If so, the second plan fails, nothing is written and only a warning is
+printed. The netdev trigger ignores the return value:
+
+drivers/leds/trigger/ledtrig-netdev.c:set_baseline_state() {
+	...
+	if (trigger_data->hw_control) {
+		led_cdev->hw_control_set(led_cdev, trigger_data->mode);
+
+		return;
+	}
+	...
+}
+
+So trigger_data->hw_control stays true. The LED is reported as offloaded
+while the hardware still shows the old or strap function, and no software
+fallback runs.
+
+Here is an example. Three LED-node ports are on word 0 and word 1 is free.
+With concurrent writes to their netdev mode attributes, every
+is_supported() call can see word 1 as rank 1. The first set takes word 1,
+and the others then hit rank 3 on both words.
+
+The cover letter mentions this case and leaves it as is. Is there a way to
+keep the reported offload state consistent with the hardware here?
+
+> +
+> +	if (plan.rewrite) {
+> +		ret = b53_write16(dev, B53_CTRL_PAGE,
+> +				  B53_LED_FUNC_CTL(plan.set), plan.word);
+> +		if (ret)
+> +			goto out;
+> +	}
+> +	ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, plan.map);
+> +	if (ret)
+> +		goto out;
+> +
+> +	/* The mode is per port, not per LED: auto lets the function drive */
+> +	for (i = 0; i < 2; i++) {
+> +		ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i), &val);
+> +		if (ret)
+> +			goto out;
+> +		ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i),
+> +				  val | BIT(led->port));
+> +		if (ret)
+> +			goto out;
+> +	}
+> +	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &val);
+> +	if (!ret)
+> +		ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP,
+> +				  val | BIT(led->port));
+> +out:
+> +	mutex_unlock(&dev->led_mutex);
+> +	return ret;
+> +}
+
+[Severity: Low]
+What happens to the registers already written if one of these accesses
+fails partway through? Nothing saves the old values of
+B53_LED_FUNC_CTL(plan.set), B53_LED_FUNC_MAP or the mode maps. The goto out
+paths leave them as they are.
+
+That can leave a shared function word rewritten under other ports, rank 2
+non-LED users included, while this port still selects its old word.
+
+It can also leave MODE_MAP(0) set and MODE_MAP(1) clear, so the port is not
+in auto mode. b53_led_hw_control_get() then returns -EINVAL. The netdev
+trigger ignores the return value of hw_control_set(), so it still treats
+the LED as hardware controlled.
+
+[ ... ]
+
+> +static struct device *b53_led_hw_control_get_device(struct led_classdev *ldev)
+> +{
+> +	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
+> +	struct dsa_port *dp = dsa_to_port(led->dev->ds, led->port);
+> +
+> +	return dp && dp->user ? &dp->user->dev : NULL;
+> +}
+
+[Severity: Medium]
+Does linux,default-trigger = "netdev" on one of these LED nodes bind
+to the port at boot?
+
+led_classdev_register_ext() reads linux,default-trigger from the
+fwnode and calls led_trigger_set_default() before it returns.
+b53_port_setup_leds() runs from .port_setup, and dsa_port_setup()
+reaches that through dsa_port_devlink_setup() before
+dsa_user_create(). At that point dp->user is still NULL.
+
+If ledtrig-netdev is built in or already loaded, netdev_trig_activate()
+runs right away and b53_led_hw_control_get_device() returns NULL. It
+then skips set_device_name() and hw_control_get(). So
+trigger_data->hw_control stays false and trigger_data->device_name
+stays empty.
+
+When dsa_user_create() later registers the user netdev,
+netdev_trig_notify() drops the NETDEV_REGISTER event.
+trigger_data->net_dev is NULL, and the empty device_name does not
+match the new interface name. The LED stays on the netdev trigger with
+no device bound, and the hardware keeps its strap function. The
+current rules are never read back or offloaded until someone writes
+device_name from userspace.
+
+This happens on every boot of a BCM53125 board whose port LED nodes
+set linux,default-trigger = "netdev", whenever the trigger is
+registered before the switch probes. It only binds when ledtrig-netdev
+is loaded after the user netdevs exist.
+
+Could the LEDs be registered once the user netdev exists, or does DSA
+need a hook for that? If the ordering stays as it is, could the commit
+message say that a netdev default trigger does not bind at boot?
+
+[Severity: High]
+dp->user is read here without a lock or a reference. Can the netdev trigger
+get a device that isn't registered yet, or one that was already freed?
+
+The LEDs are registered from .port_setup, which DSA calls from
+dsa_port_devlink_setup() before dsa_user_create(). They are unregistered
+from .port_teardown, which runs from dsa_port_devlink_teardown() after
+dsa_user_destroy().
+
+On creation, port->user is set before register_netdev() names the device:
+
+net/dsa/user.c:dsa_user_create() {
+	...
+	p->dp = port;
+	INIT_LIST_HEAD(&p->mall_tc_list);
+	port->user = user_dev;
+	...
+}
+
+netdev_trig_activate() then does:
+
+	dev = led_cdev->hw_control_get_device(led_cdev);
+	if (dev) {
+		const char *name = dev_name(dev);
+
+		trigger_data->hw_control = true;
+		set_device_name(trigger_data, name, strlen(name));
+
+In that window this is strlen(NULL).
+
+On teardown, the netdev is freed before the pointer is cleared, and the
+LEDs are unregistered only after that:
+
+net/dsa/dsa.c:dsa_port_teardown() {
+	...
+	case DSA_PORT_TYPE_USER:
+		if (dp->user) {
+			dsa_user_destroy(dp->user);
+			dp->user = NULL;
+		}
+		break;
+	}
+
+	dsa_port_devlink_teardown(dp);
+	...
+}
+
+The dsa_user_create() error path also calls free_netdev(user_dev) before
+port->user = NULL. A trigger activation in either window would call
+dev_name() on a freed net_device.
+
+Activation can come from a sysfs write, from a udev rule on the LED add
+uevent, or from ledtrig-netdev loading and applying
+linux,default-trigger = "netdev". None of these is serialized with DSA port
+setup or teardown.
+
+The cover letter says mv88e6xxx and qca8k have the same problem and that
+the fix belongs in DSA. This patch makes it reachable on b53. Should the
+DSA fix land first?
+
+[ ... ]
+
+> +	for_each_available_child_of_node_scoped(leds, np) {
+> +		struct b53_led *led;
+> +
+> +		/* Checked by b53_setup_leds() */
+> +		of_property_read_u32(np, "reg", &reg);
+
+[ ... ]
+
+> +			kfree(led);
+> +			break;
+> +		}
+> +		p->leds[reg] = led;
+> +	}
+
+[Severity: Low]
+The return value of of_property_read_u32() is ignored here, and reg has no
+initializer. reg is then used for led->index, for the devicename and as the
+index in p->leds[reg], with no range or duplicate check.
+
+The only validation is in b53_setup_leds(). That is a separate, earlier
+walk that keeps only num_leds.
+
+The second walk could see different children or reg values, for example
+after an OF_DYNAMIC overlay or property update between ds->ops->setup and
+ds->ops->port_setup. Could this then write past p->leds[] into num_leds and
+the next dev->ports[] entry?
+
+A duplicate reg would also overwrite an entry in p->leds[]. That LED would
+stay registered and b53_port_teardown_leds() would never unregister it.
+
+Would it be worth checking the return value, and reg < B53_LEDS_PER_PORT
+&& !p->leds[reg], here as well?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b53-leds-v2-1-e198fdd507b7%40telaak.dev
