@@ -1,111 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500495;
-	b=NYz9qt98XIHDg0lV0gnrJaWmKZdk6quWmik3aPQHXj63EcQ2QJlV8Acof3Dfm3tI6fd4
-	 8FTL/0BmqjklaSY4nAUyhLz/1ZYf7bbCO8OXl1gZMND/AKSYmjP144cPy09Lge2PQVdZ+
-	 t6Wx0OCj05Xf6VFTB7yV5IMZ7WWtleMGSCDJNIVjAX9+772UQWvwhKXWAiomj3oKZKEb8
-	 TF6RgMyKhw7hLJvhUlxoY64hhaEtjX9y9/tjHGV2wtQqDJh8wX/+V0ifyLeCeBT6pznXP
-	 ls6kRP57WVU2ZCpk/ZVM3oF+SRv42vq16CJtqL9w6O7i/utP9iwwg4oGEjBZieqrZ/w==
+	t=1797500538;
+	b=TeSIEBGK/rikc2tUGo7QhopOgDwZivNkx6lAY96nINi2+TMNVCV5T/ineshOfae8hMdb
+	 rGIIef9kiefHM8Tl8S/fw6MmmgXhvkaSpX8wgCQdmX7e5EoC7GQtIzoXclTICTP7U+qOo
+	 rkVjZ1/9cA1bFIGkr4tWGNBBTikKmzLz8jl7/4hduHyq9T0FFSiOk6g9hxjV3LTgsnXwe
+	 7/2dLgGaNZvYTe7pJMzAdJhcTjTOG534Kt52V0RcdpQsTij41YvT4T8DhCZ93XROzM8G+
+	 V4HrcXOdkWwCDFnK7lzPLvZQ1Vl57tWyn9Me4zr+kWSH75Lk64LYuw/SVo4/DRgLjFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500495;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=YAS0EZc2GFLr4ZTTiM/c/d6WGiYuNWv9FSL+ezdy8S8=;
-	b=UPILMePWm/IFATzuESvwQPSAM2x/msNRGJNScVmjaYebJgjudqp5cX3zRlS+PfL8LLLr
-	 +QYd4+fppfj6fMHtQ6YdWMRFl54LG+8CPdEGq8hMLbh8cd2kR5fxCkUttIrYs/71dXSfw
-	 tnjWOkku4S1Au9kmsS2Hv5gjtG/sY+JFA52UfgcbeWdzYMzNkXXIOSnFMze53wEAtm6fv
-	 VKo2cksxLioIaQV+VoMbDZXvi42dYfaYTmPwLeTj6vRhgQJ1HP+CoFoQP/1k7JUhFwQaE
-	 2wp7meaxkKq+PzOMqVnZGKAPnVZvI7allQ5Y5AwRO8Uk8PNO6vpYDepaTV5iJ8uqNow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500538;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=TrZZ6JozxKGkRQScxKvMQFrHEIuJebOGQ7CNWdG3RH4=;
+	b=VJkwkaN1tAy3f/HuuWn7uwgq09+/rqn0X2GBhGAq6LUVTZYOYJWnqiYpcHQ7iM3xnDjg
+	 YmSWidHJpg8XxayDdr6dyzkOgVXHRkQDl+/XjI8m9oL9z8DYi5InME+Kh7q/PeKmWqhre
+	 8QUWKwVPJMjn7CPqu2/lcDk5Io9LteDX8aZfjrwxnHpNzHNma7raaFnKy+C+GP9iTP67r
+	 oLUo3AXXteNwmtI/jLDSjuIoHl+pHeNJ+mHTpXasv71Kr0kQa+A5se+Sj5ZIVb4x5vMKa
+	 ILZqro3pSTAC9Cw3oBO7r+2nh5LzkfoDXL/8496CsRj+IMC8PFGYdtUl8puxXDSRhxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SdU9Pi5D;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pzm5ELll;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F7h4Xz8D;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C9A606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:41:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C9A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8B8606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:42:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA8B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SdU9Pi5D
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so5179025e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:41:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pzm5ELll;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F7h4Xz8D
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7cDsJ2395795
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:42:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	TrZZ6JozxKGkRQScxKvMQFrHEIuJebOGQ7CNWdG3RH4=; b=pzm5ELllkWTjWVF2
+	C4SAkh2uDIZSNTSnHxKJ1bXRxLmAgAb1BQmMidckIdjPqfEcK/fZ5YC/njI94xMd
+	y8A2Q9E+gWkJ7tQZ+wNQud/W3suroPOI4H/a2TvuqrsNj6qgsC49E8sdrKFsAQDU
+	FYLQ7/K00odp69OWyU6Vm9d3INkTaP8aEt99IOEepxIM8airHwBlxhAZozmM9HMF
+	PTzsb4oA4MUJpEtwi1gzCVYbLRB2god5o7KGIyVWWxhlIDO1ao7uXJO5bc4Z7rOg
+	wHBWV2OVGCakpfsEl1c/c1lpqyxfA3kYFGyAUW/zZ2gnLMyjP38dbnUvu9U/20gf
+	E12cIw==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxqxkmmb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:42:17 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-550b1b21674so1383861cf.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:42:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797500493; x=1798105293; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YAS0EZc2GFLr4ZTTiM/c/d6WGiYuNWv9FSL+ezdy8S8=;
-        b=SdU9Pi5D4Ps/zeYPabQdY676L4pPyI8n9Way2h8MlXFm5fBwBPM9lhTtntY25kIgDg
-         N8yrpplevg82FjO3UNwHHBq+JCJRzigM2k3b3Q5zHLoINcyAT/EkXYnpPLTTZelPNyNZ
-         3TyiWSxcAKIN0AdVSlVxN3pJwhXe3zGTStvmnIpbCCcrF8y6VZkcEAmMZhR2oMCHLiOr
-         aB0N+HxdyDkkgljrux2x/1+O6e+6XHlxkZh617mXmpRVgBQU1M/Tsn3tu3ZdCl/V8mbq
-         GQ6ZQP8WCxtfJYd6wryD6EoNBW9VNrAdx/BOGh12eB+1UFP/BG+wvMUgMR0ASR3tJ4Qq
-         u/Tg==
+        d=oss.qualcomm.com; s=google; t=1797500536; x=1798105336; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TrZZ6JozxKGkRQScxKvMQFrHEIuJebOGQ7CNWdG3RH4=;
+        b=F7h4Xz8D6cVEyhiiXR7b33+iAN8GBMeqiG4d3bm8vQc7bqncBu7cajXqjQlAAlyzec
+         0RAdk1tZskYWQYQTY8YUYh5EmhjspU3VY60ZQOCI4SYN7Wt7T7fvwm1KppDuv81wUsgR
+         dSidDMAHG3TYq0gkh0FRRBkUIg86ZRHd0rTH7Ii++lV37DUAuWA/585I0FQrqM0ezYpz
+         /hwVwUCP76OW96asuOO9OY1LsKLCsY4AcdMcacyPXMbhmKL4Hehk/yxAkQtY/TNF0yR9
+         LSzcGIZkeTCNomst6d56sh+BuWLLwiMES/c8PpWxb4bh8WzNDP4a981gYf5ZQDxg5Ngb
+         dgZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797500493; x=1798105293;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YAS0EZc2GFLr4ZTTiM/c/d6WGiYuNWv9FSL+ezdy8S8=;
-        b=TH1y5odvd4G0N4XP66GoKc9dQljujOB9IHKhTLjbcR/RZKGtOMaA86s6/qn1ErqzqS
-         1+NMRAQVfjKeGBVzdKcArwYStScEei7Pqn/1j4n60nBIPsJK0tM2RJVfZx6hoyJOMOjM
-         UrhJMyCNal6AqkjGnjGYNgQhMOIXNVVLvbTrH3dN1FSfdy5XLW0cQQ0gj82saUUVgSR0
-         F/wMLYbE1FS8OrqyrcbNG02FHD81qXtYuysotlsBYGoXiBASDKsxQVQDQ7dXb7uC0l1j
-         1RUAOZU2j2Op5Gy9U6BJRRHAZZenDtGmiUNtJnlk5G/aMSKIcaAIHdD0tBGHzjbpWplw
-         dWiw==
-X-Forwarded-Encrypted: i=1; AL+hErExm7kA5+raRlMerTuBt7x7RXCQ02Y9BsQZsQTY2HIe+6OO6rGewGxs+x/5dG2Hy6C3Gexh/vAKvrrQN1c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUIDWvlUD2jtnFwHwFuxtmPE5FBDXd27jYsQnPUSYrqbwZuG9r
-	sUa4i5z0rPbSwlE2LVdQqZ4eTpgydFJrcOl8q1j4epXlv534HZL1PAnm
-X-Gm-Gg: AZFdTZcDvs7ZuDQA3W2KyE2ExLV+FPKZ47WdGh+m6dSEt7cBu5bwnfPffX9/BVt42KM
-	CTTyLKqYSltUENYpXUO4BkDDbeXzrgHUX6l6UQa9RTrJcyT5VucnP0SuWtP1TqBjJeeBi36dFeD
-	Sz3e/yYO1uvoPhZXHP9IYb6utMd+UmXJqKNsdZaWwu1/PviChPMnAP655UPaAcFgnPZi7rlBsqQ
-	5X/MoFGEu68wKipoWoqcryVmi7FL0q+v3k1mqe87MnAY0OKkhlSsOFwcXNpBSCJ8/tleLTJHb8n
-	0SfI9RQJ8Lg+Xwnoq93qFh4vUAVbzH59wZYdf5MDlBd8JYbTvcwi2/h7joMXg9wz0NvRAH9msYa
-	baWoo39iYnTACEK2KxN0zkAOa0W25uujBQw3g984TC94e4ydERQbMzm+zhTxRF3WrQpAhlV97sR
-	PP3QP9pGqrOz5HtZdERc0nd9mMYHEiZ03/Mx4kma0meAMwswoj48oZ/Y+x5uwLP7jFQB4VYiKP+
-	F0BcLLAUIdZ3v17zn6hRhVo0FXqYShQbDzSndFQ1vPZlwSoSHgwS/Ln/yNzK/P70y+XSdKKhhDi
-	+8t6/OpmFM8xmQ2MEmJ1UkOUP3sJL1AwiF1mCixhSuzuzXjjH1AQR7IuMZtqz91UNRBpjx+aacQ
-	=
-X-Received: by 2002:a05:600c:4e12:b0:4a5:75d2:c104 with SMTP id 5b1f17b1804b1-4bd9e0ce497mr22049435e9.22.1797500492863;
-        Thu, 17 Dec 2026 01:41:32 -0800 (PST)
-Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm101245475e9.3.2026.12.17.01.41.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:41:32 -0800 (PST)
-Date: Thu, 17 Dec 2026 10:41:17 +0100
-From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
-To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
-Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Bryam Vargas <hexlabsecurity@proton.me>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jann Horn <jannh@google.com>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Justin Suess <utilityemal77@gmail.com>, Kees Cook <kees@kernel.org>,
-	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Matthieu Buffet <matthieu@buffet.re>,
-	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
-	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
-	Paul Moore <paul@paul-moore.com>,
-	Shuah Khan <skhan@linuxfoundation.org>, Tingmao Wang <m@maowtm.org>,
-	Ubisectech Sirius <bugreport@ubisectech.com>,
-	Willy Tarreau <w@1wt.eu>, landlock@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: Re: [PATCH v4 1/2] landlock: Document the risks of sharing io_uring
- rings
-Message-ID: <20261217.795123beb30f@gnoack.org>
-References: <20261216104457.377718-1-mic@digikod.net>
- <20261216104457.377718-2-mic@digikod.net>
+        d=1e100.net; s=20260707; t=1797500536; x=1798105336;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TrZZ6JozxKGkRQScxKvMQFrHEIuJebOGQ7CNWdG3RH4=;
+        b=QH8BMiXF9EFfjEyin4r3JQjhe4TKIJLFr/05Eyl4EctCSj8KelO2gFKXX+bQiZ6ruC
+         qhwH3BV118n6XqDgXH4OiL9AJuZUuyM4F+MxlAcgCwxGL+GmV/J2ngXpQtAwKPNpIshj
+         hLa1cM1Gvi5Z1vtPFw0kHUyIU5HIuQqgYs5b7M2u0BlgXEk4QidIpTFAMlZLUt89Wujh
+         15IME4l08zdAvJsO0xEQB323gpRvRYhCMrhhGkagAwUaUf64VW2clwRUCvw9JOBRa9hB
+         75ZQ8wf0OKp5dj4fZueZCF5y0bKBo/AoWL0Z4YnoudBavlwloXc4yAc2O/yNZJpWTSFY
+         RMJA==
+X-Forwarded-Encrypted: i=1; AL+hErEOaDP31AQVFhX2Qq148UIH0f+KgfTYHRjTltjzUd6Z8e9zBM6UIEebUqOyM0VvoO4XKsrPZ0bQGHq8cVw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSg5kQ7XSWqpJ4w3RAiJtbe/UNmT7LQT0JQqt+UnF+ZcpR46K1
+	WAis7iaDaXVZXzr+NeXt6yxZqxEjOmxPD5So1bkJOUiyOI/xHdzRZFP9bd2iOjhOAVc15IQelcO
+	gjqTuP3WSIkykoATQNyOs7TAx3+zNq3+qxG6nZrFGVW/OynFGQ4Bbv3VYfFIdmVJuqW4=
+X-Gm-Gg: AZFdTZfOZdMGVGde+GqMZhaWF14pXGcS5me9yoycSzE0yg/RyJO44t2GVw1v7cY5vBY
+	zWhVUHrSXitAHeh56POBbAtIP1v7G0D+2qmaYXHaeB9fW+4cHBX2XVEbxTECqbQXL7xc2cmR5w4
+	Qlwg62Vf19L2dvIgktVJs+/0VFrmek4x8r5A3FafNY7Uh7KFEYq2YUi1bRrqfyC/IIaXQx6ET2T
+	uNG90HHM9j4gl41Vv/qZajxaVDTx4auhL/84JIw7En8klK84YeO4ZyxLtLUcOMri6b9TOUpm4X4
+	Evu3KLWxI2bSoy/B2TMTl3RF9CXUWprBqMpK3yUNCpqlhJkXuWZS6DjCu8ka5cCRGZuc+0dlZMR
+	2/N5w1LeUpiqGtGe+H62GCrSRIHpKUzsREMO7vItuCEVqSApcB8yzCirjVNYCeJ30Zqrz7EAKVW
+	6XnV8qYg==
+X-Received: by 2002:a05:622a:4606:b0:55e:af8b:e726 with SMTP id d75a77b69052e-56050a55edfmr15929721cf.5.1797500535935;
+        Thu, 17 Dec 2026 01:42:15 -0800 (PST)
+X-Received: by 2002:a05:622a:4606:b0:55e:af8b:e726 with SMTP id d75a77b69052e-56050a55edfmr15929431cf.5.1797500535483;
+        Thu, 17 Dec 2026 01:42:15 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada42sm159365466b.10.2026.12.17.01.42.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:42:14 -0800 (PST)
+Message-ID: <3fa3b80d-8f72-43b9-a6ed-9a338a5b3b15@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 10:42:12 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,136 +116,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216104457.377718-2-mic@digikod.net>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] arm64: dts: qcom: sm8650-valve-deckard: Add the
+ MAX34417 nodes
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261217-topic-sm8650-deckard-iio-max34417-v2-0-ed354fefd742@linaro.org>
+ <20261217-topic-sm8650-deckard-iio-max34417-v2-1-ed354fefd742@linaro.org>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261217-topic-sm8650-deckard-iio-max34417-v2-1-ed354fefd742@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: JoMIkJjnD525Lytlq7egzrokQFBQ3JLn
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzOCBTYWx0ZWRfX7cUGpxQ2NXvv
+ WNUka3iVU0YbT1thDCmrsh+a9KHd7RiSVXGj0ZzWDoJue3ttBTi3dA5k4RzT+RF1iTNHokU+4yh
+ 3wG7oZiE7d/Pp22aA6Q4G6VLyfz++qo=
+X-Authority-Analysis: v=2.4 cv=dIszC+Zb c=1 sm=1 tr=0 ts=6b23ae79 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=VmbudxjlqgfMiwqeeWUA:9 a=QEXdDO2ut3YA:10
+ a=3Q3lADbaBCgA:10 a=dawVfQjAaf238kedN5IG:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzOCBTYWx0ZWRfX/rPYKlMgV9bi
+ xb0IXqMONU9vVsQepzzTTb+mMbc9DWt9reP65LJRM3D7qT1zqsDDdQsLxnIA1NxHFmrWQ6qLPsO
+ zYOZGToPznVj/qt7D3UnVsxOH8KwRmSKDUtryIxzk4Hgp1Kn38z8lhKf9tWPJtQFhvec1IVuRZG
+ +P78ui2GMhkqi/mZoQ0HHQjPGBZNUBuVYDknXsYhfiY+WflHEWuYBv+rTrjyaJzCNwqBLozXa/Z
+ ChCVdp8oa1RKcsR8MGm9WhTNe8sfA/iwaN+9h7Dkk37VQv+Y4bussypRsZj5IPUvb9trKRRIXqw
+ 6wXxklb0noNF+mfkuhZTZFF7dUsPqPTxUjxVfgQs+Hr9kD+a4sODEWZHuHFKgXj5mfsEyD7ZQiq
+ qXOP0btkF31EQ3HLR3YbduZkrngEjM0gqOu5UqTLYqjT0Wo98DluaV5wmV+SEidisv5SoUgBcRv
+ nrJEtsnpJLjkZHHfS5Q==
+X-Proofpoint-ORIG-GUID: JoMIkJjnD525Lytlq7egzrokQFBQ3JLn
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170038
 
-On Wed, Dec 16, 2026 at 11:44:54AM +0100, Mickaël Salaün wrote:
-> Sharing an io_uring can expose saved credentials to other submitters
-> without changing their Landlock domains.  Warn sandbox authors about
-> sharing submission access and explain when to enforce policy so it is
-> reflected in credentials saved by personality registration or SQPOLL
-> setup.
+On 12/17/26 10:37 AM, Neil Armstrong wrote:
+> Add the 3 MAX34417 Power Accumulator used to monitor the major
+> power lanes of the Deckard headset.
 > 
-> Document the warning next to file descriptor rights to distinguish
-> sharing submission access from passing an already-open file.  Use a
-> file-open example to show how a selected personality can deliberately
-> delegate authority under its saved Landlock domain.  Warn about
-> thread-only enforcement at the setup example, since that concern is not
-> specific to io_uring.
-> 
-> This follows up on Günther's standalone documentation patch [1] and the
-> discussion of delegation [2].
-> 
-> Cc: Günther Noack <gnoack@google.com>
-> Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
-> Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
-> Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 > ---
-> 
-> Changes since v3:
-> https://patch.msgid.link/20261207202349.2805999-2-mic@digikod.net
-> - Clarify that the sharing warning concerns who can submit to the ring,
->   and describe personalities and SQPOLL setup credentials separately.
-> - Warn about leaving sibling threads outside the policy in the ruleset
->   enforcement example, not in the io_uring subsection.
-> 
-> Changes since v2:
-> https://patch.msgid.link/20261207171850.2666336-2-mic@digikod.net
-> - Warn that sharing submission access can delegate authority through
->   registered personalities or SQPOLL setup credentials.
-> - Explain when to enforce the policy for both credential sources.
-> 
-> Changes since the standalone io_uring patch:
-> - Narrow the credential discussion to explicit personality selection for
->   a delegated file open and explain why registration order matters.
-> - Place the subsection after "Rights associated with file descriptors"
->   rather than under "Current limitations".
-> ---
->  Documentation/userspace-api/landlock.rst | 43 +++++++++++++++++++++---
->  1 file changed, 38 insertions(+), 5 deletions(-)
-> 
-> diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-> index 7cc5fde48262..9afac00fdabe 100644
-> --- a/Documentation/userspace-api/landlock.rst
-> +++ b/Documentation/userspace-api/landlock.rst
-> @@ -8,7 +8,7 @@ Landlock: unprivileged access control
->  =====================================
->  
->  :Author: Mickaël Salaün
-> -:Date: November 2026
-> +:Date: December 2026
->  
->  The goal of Landlock is to enable restriction of ambient rights (e.g. global
->  filesystem or network access) for a set of processes.  Because Landlock
-> @@ -388,10 +388,18 @@ The current thread is now ready to sandbox itself with the ruleset.
->  
->  If the ``landlock_restrict_self`` system call succeeds, the current thread is
->  now restricted and this policy will be enforced on all its subsequently created
-> -children as well.  Once a thread is landlocked, there is no way to remove its
-> -security policy; only adding more restrictions is allowed.  These threads are
-> -now in a new Landlock domain, which is a merger of their parent one (if any)
-> -with the new ruleset.
-> +children as well.  Enforcing another ruleset can only add restrictions to the
-> +calling thread's own policy.  These threads are now in a new Landlock domain,
-> +which is a merger of their parent one (if any) with the new ruleset.
-> +
-> +.. warning::
-> +
-> +   Without ``LANDLOCK_RESTRICT_SELF_TSYNC``, enforcing a ruleset leaves
-> +   existing sibling threads' Landlock policies unchanged.  To sandbox the
-> +   whole process, use thread synchronization when available (see
-> +   sys_landlock_restrict_self()), or enforce the ruleset before creating other
-> +   threads.  Successful thread synchronization replaces sibling policies with
-> +   the caller's resulting policy rather than adding a layer to theirs.
->  
->  Full working code can be found in `samples/landlock/sandboxer.c`_.
->  
-> @@ -688,6 +696,31 @@ both before and after the enforcement.  It is also possible to pass such file
->  descriptors between processes, keeping their Landlock properties, even when some
->  of the involved processes do not have an enforced Landlock ruleset.
->  
-> +Sharing io_uring rings
-> +----------------------
-> +
-> +A thread that can submit work to an :manpage:`io_uring(7)` ring may be able to
-> +use credentials already saved on that ring.  This can let it perform new
-> +operations that its own Landlock domain would deny, without changing that
-> +domain.  Do not share a ring with threads (or processes) that should not be
-> +able to use those credentials.
-> +
-> +``IORING_REGISTER_PERSONALITY`` saves the registering thread's
-> +credentials as a personality on the ring.  Threads submitting to the
-> +ring can select a registered personality in the submission queue entry.
-> +
-> +With ``IORING_SETUP_SQPOLL``, the polling thread uses the credentials
-> +saved at ring creation when submitting requests, even if no personality
-> +is selected.
-> +
-> +Enforce the intended policy before creating an SQPOLL ring or registering a
-> +personality, so it applies to the thread whose credentials are saved.  Later
-> +restrictions do not update the saved credentials.
-> +
-> +For deliberate delegation, a sandboxed thread can let another thread open a
-> +file on its behalf using a registered personality.  Applicable Landlock
-> +checks on that open use the domain saved at registration.
-> +
->  Compatibility
->  =============
->  
-> -- 
-> 2.56.1
-> 
 
-Reviewed-by: Günther Noack <gnoack3000@gmail.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Thank you, this is really nice!
-
-You were right to rephrase it that way, this version is accurate
-without over-documenting what io_uring should document, it strikes a
-better balance in how specific it is about what io_uring does, while
-still being to the point about the risks in the Landlock context.
-Excellent! :)
-
-–Günther
+Konrad
