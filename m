@@ -1,103 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466186;
-	b=i1csntefHvgiQjjU6xIETFa3fmTDfMzTeUvUWim0ASUZla+9L4Oq1M8UwdVtSnnk0z1X
-	 s+dyzEi7qrkeynE3PwMzj19NwMj47+667gB8EyrOHJmXqlnbdU6nMnmcHSqf5PZV6JS27
-	 jEf3c5NpUx/BB1QBfvbWSgBiNmUM87AryuueD4lZBEwMTHCTlrr710IqHRS2iazrXqLvz
-	 77SOgj/EuuVwBzJf1XJ8L4Zva0WsAwg1hdTfUfPxu62xDXUEZOd7rz64Kfkh4PqAb33W2
-	 fAZm1aU38P/bTeJYmTSxgO1LnepQbNe0Cmmbp69lph0erNmX6+KdduvfpEYeBRvNdlg==
+	t=1797466190;
+	b=ImjjiziFCYb4SKOcGOIN2d0Bl4KJhjme/JX3d9rcUbo4tqqXMW7hWIElm8W5Fn+KMu8X
+	 O+dQmtB5NNVdX9TdJPnjZjQni68iDi4fCOisE32PgJA0LRRdZ4Axjmq7ldNCq6tzRk6T/
+	 toeeOESP0vTGi4KH9HwcYsxkRNQGoVXwLtsShnZ7G9z8oRRzOH6+wdvJlC6uPubpI3FcO
+	 35lL/7PusHGtmJsZIk7st8s5xshUakCrApUvXshM5r8LSaUPFxsVlChSrWQqT33BiO8wQ
+	 HOXA3xZ+biYsuArUKZ496HDJlyksZ9T57s6+BuuKOfLdB8USOtTLi+fdSDamrjYjwLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466186;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZiSOOPLRHw8NjAZZDeWt/nNumt68ndiWHh9Byfh8PaQ=;
-	b=EmlvfeGKWf3HI1JzCvhYigcXkEXjcZJL5guhUwV47rsl0pjYhhkMgn+rAJMSeh0K8UIy
-	 oL7sa0LqboZfDRd/VUCOX4W6Q5go0/aPfswkRrAz1sf39zVO8VD53laeCK94dyFx2QaLp
-	 qJO3QyywIo0w4K+15KDmYr/nMPN0n45E3NlqL3Nx/J1oiV7GUoAgVgImJUyYEVSiKd7W1
-	 rIfdsQTbUtzbBzA7zYFvGNR7K6d2YMCcRGYYAah+BEv/173Mu6Qmz3hTHeSYinA5DdjdA
-	 t5NkvrJELrD7hoMa71m9BwcTA1WIBPGMOMhVZBqA+j5Te253mtpS6sGZ8JvVlOxTNjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466190;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=q/+K9zWI9CFK49lw/E5bF2PXCJcVBjyc/KNbhaLTdlg=;
+	b=Ee4oLRgJXVCI+T3bFN5+to7f1I3KqEAbumtQfq6iDtztcAn25govarGYQB3wkL+tUws8
+	 jzGETvsjMfzKWmFHVE8L++NIqgQ8Xs6U9qxInfQ+ySutyPPta3RPUByFPQfctxHGMs/qS
+	 Yy7uyTONCSzW4A6J0nvF84+jeXid31EsBOMGdKrIQBuU6vT8hW5IwU+rJiKm/6qveVcw2
+	 E0p/Ea7uwO3YU5bcx4UEJYCIFGKLCMSubBzN3Fj4wrtcKENBlXvS66Y35SeNu2gnmsDH3
+	 VNY54/rdLRQLN4IxfWb84P1jaNJ3McB+ECdrt/iaAPwepzCvniGZPWGLdEeqHKVN6ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebrqinVB;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2KjfZtV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE0360A262D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:09:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE0360A262D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6F188606A6A7;
+	Thu, 17 Dec 2026 00:09:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebrqinVB
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so1306245e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:09:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797466183; x=1798070983; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZiSOOPLRHw8NjAZZDeWt/nNumt68ndiWHh9Byfh8PaQ=;
-        b=ebrqinVB+D3pR6bISKFRDzkCVsUBGelvQe/4FmpdDAL0HnsJ50XOpTZu1et0JER4Gy
-         sMbMPFSgQ2YWqRtH588roQqRkr8/cMiPprzhFwnOBpUYgfqPAGt2Ne7dbuK7sA1/iETy
-         EV11iwvnynDHq/8MPtUcxtNXHf6Ap1X5EEcChCzFV8+d0X65JNTbFBCpZhEHBOYk9ZqH
-         XQhkCUFtxCUlymzy9zTY5D4luM47DT3ezwjJqOek8o5vRRWOk4rU/8HtxOKifnv1EK5I
-         LfzccuI/7/ZnIqyAvtjJd7ZPrOcvIELZH0LoCd6Lc413oJXYRoH1pOydtesnEtj7/VQ1
-         +wBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466183; x=1798070983;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZiSOOPLRHw8NjAZZDeWt/nNumt68ndiWHh9Byfh8PaQ=;
-        b=gB5nH4bSPeGh6X0w5qpqycKt/WYqDRu6r28kxsJYT3SotNVVk9KhjC7n/foSpq/iUp
-         exUvsE22Jz1TkHvTNaQipmJ/ybdKbovivpDDx0aDJHN/RErMm08t24oznOzERpMcX7I8
-         inSA8mRduxf9bbU+c0HY7iVAJiOh2JRwc1hjLE/dP9r7MXityqLbGwiY7HBmnzAit75e
-         IMtUqvQaUWHDtmxSBsVzJIAGZUFFNtKhFZfkqAUs/rf2T5bIzTnulnuLrzkFtb5a+epy
-         4I4p8pBsn21+wPUBMGLz3VW1/E5POHaVU5g+Qe1FF614DYujF8FRp0QplCzGITCwtJS7
-         G/qQ==
-X-Forwarded-Encrypted: i=1; AL+hErGaahWz+XtbWxZwJ6gD8hMi62QsDo4wsCSYMVe4/1uuKYJZ02UqPilcmTmCLHGJE33ecEm3LY92zk9TL40=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5O7HTRwmyIabtsjJe3mRXmMw3wCG6HArXSMLt7utW/1jLP4tj
-	xpp3friyRwQK4i9KegZtc7ueePfvFSzrj6NYRUVIQ0XExUsUn/Gipcbi
-X-Gm-Gg: AZFdTZfEaDnJzKPzGAiEqilUUAxPPfJzbfo2GWcPJtd0l4SMdRzt0R3KDtPR6H0RfOs
-	DN5AFCtmzFZg/BBbXGWHCjEyjRcVdSzdgzwPDGvxBwG0SnbiaRZFH7xcbas8MWRIjgPgCzUDPiK
-	vE2Ieqtc335ATDc9lqu9lIEcdKsm+H/761e15Vc+GBwrnX1F5OScuBfj0x9opqtdmQL1wbbDxyW
-	l69HGyZDvq8YyRK+Pmwb24XJYFv7kcIXNgZUJWP5GCYpvPuxKKI3CWYbBegYWtVeMVUmtwNChds
-	RJTrfB8D8iS8yH8oVC2ftao/RUwhztDoQPoeH4jzTJ4IcE6PAxlq0jfaCajwcRiLBkze2YtkVSL
-	g9IVM0j1zEfdhAKyQuBjc/v9IV/tUZnDhk62tS2SAPTvEcdaZYMqDW0KNJyZ3rVWTRYZ+d61JfZ
-	hqclL7fWdFHiPJkpi513FiQHwWDjge4qjM5/MSTwcXTJLJSdPaQskoKd8zCDZIheVEsipT1GalZ
-	33QWprDroYOrn7rYckNg7bk76xghAeA8+TxJ47l6CeIDM0vJmXCEKhIr7ChIvBDHvqXM0d9yLPr
-	vxkH5/FrBQNgJadyxhYP8aOofO51j9aHyFYhECZKtG1C1IZYmPSY7QX4BGUx/FBm2B59LSrZPNQ
-	SVkWL8wsvvTWdpv0cpGr3AUptjMKe03VXL83a00v27uoSoFTrNmzwIDo=
-X-Received: by 2002:a05:600c:4f0f:b0:4bd:92fa:2589 with SMTP id 5b1f17b1804b1-4bd9df4daa8mr2623555e9.3.1797466182747;
-        Wed, 16 Dec 2026 16:09:42 -0800 (PST)
-Received: from DavidArch.internal (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd928130efsm69272545e9.0.2026.12.16.16.09.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 16:09:42 -0800 (PST)
-From: David Virag <virag.david003@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Cc: David Virag <virag.david003@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
-	linux-usb@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2KjfZtV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4CC281F01569;
+	Thu, 17 Dec 2026 00:09:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797466190;
+	bh=q/+K9zWI9CFK49lw/E5bF2PXCJcVBjyc/KNbhaLTdlg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=B2KjfZtVegE6Ikv9PLdloRaZRbxVBWiTiVSUZAwo7KBdEhJNriXdET8oqiNXUECAG
+	 GkiXpfkz6vbDKz1Pe1xBRM5juobpU/Vdu209mO29G0hMMp+Sk27aSE8oOGkbzdjoWL
+	 B0BhOsZypYADq5wEBLjo3K0zM8ah8pqkC3KscVi6iL23Bpxbxrq5/RRpZxJDrHnJeW
+	 Z2ojYNbp8SzgpZarUm3czXvporomYsfNAcEeQ11h5vXIizI5Qc2Xno0uj5ObfEVTxX
+	 LmTldqW/6ZHcmXAdeN7Q7/zjOSdlEiKek+WgOWfI7EaCnOfmD6CKpRRH8QPtQo0ZhX
+	 1rYqOZIDVFTrg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: [PATCH v4] dt-bindings: usb: samsung,exynos-dwc3: Add Exynos7885 support
-Date: Thu, 17 Dec 2026 01:09:24 +0100
-Message-ID: <20261217000926.2255516-1-virag.david003@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: [PATCH v4 26/37] KEYS: trusted: Recognize optional TPMKey fields
+Date: Thu, 17 Dec 2026 02:07:51 +0200
+Message-ID: <20261217000802.3450604-27-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217000802.3450604-1-jarkko@kernel.org>
+References: <20261217000802.3450604-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,46 +92,154 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Exynos7885 SoC has a DWC3 compatible USB controller, so it can reuse the
-existing Exynos glue layer. It is also compatible with the Exynos850
-variant. Document Exynos7885 compatible.
+From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Signed-off-by: David Virag <virag.david003@gmail.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+The decoder recognizes only emptyAuth and can mistake a TPMKey with other
+optional fields for a legacy blob. Decode the optional fields, accepting
+empty policy sequences, and propagate errors instead of retrying the legacy
+format. Reject unsupported authorization and import forms. Require a
+minimally encoded, non-negative parent that fits a TPM handle.
+
+Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
-This patch is split from a set consisting of DWC3, PHY, and DT patches
-to support USB on the Exynos7885 SoC [1].
+ security/keys/trusted-keys/tpm2key.asn1   | 24 +++++++++
+ security/keys/trusted-keys/trusted_tpm2.c | 60 ++++++++++++++++++++++-
+ 2 files changed, 83 insertions(+), 1 deletion(-)
 
-[1] https://lore.kernel.org/linux-samsung-soc/20261125145458.2594179-1-virag.david003@gmail.com/T/
-
-Changes in v2:
- - Use samsung,exynos850-dwusb3 fallback compatible
-
-Changes in v3:
- - Use an enum with the exynos990 entry to keep the exynos850-compatible
-   entries together and keep code clean.
-
-Changes in v4:
- - Split DWC3 patch out of the set
- - Add Reviewed-by tag
-
- Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml b/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
-index 8af0143c3e47..f62e3ed82257 100644
---- a/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
-+++ b/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
-@@ -24,6 +24,9 @@ properties:
-       - items:
-           - const: samsung,exynos8890-dwusb3
-           - const: samsung,exynos7-dwusb3
-+      - items:
-+          - const: samsung,exynos7885-dwusb3
-+          - const: samsung,exynos850-dwusb3
-       - items:
-           - const: samsung,exynos990-dwusb3
-           - const: samsung,exynos850-dwusb3
+diff --git a/security/keys/trusted-keys/tpm2key.asn1 b/security/keys/trusted-keys/tpm2key.asn1
+index f57f869ad600..dc3c37340326 100644
+--- a/security/keys/trusted-keys/tpm2key.asn1
++++ b/security/keys/trusted-keys/tpm2key.asn1
+@@ -5,7 +5,31 @@
+ TPMKey ::= SEQUENCE {
+ 	type		OBJECT IDENTIFIER ({tpm2_key_type}),
+ 	emptyAuth	[0] EXPLICIT BOOLEAN OPTIONAL,
++	policy		[1] EXPLICIT TPMPolicySequence OPTIONAL,
++	secret		[2] EXPLICIT OCTET STRING OPTIONAL ({tpm2_key_secret}),
++	authPolicy	[3] EXPLICIT TPMAuthPolicySequence OPTIONAL,
++	description	[4] EXPLICIT UTF8String OPTIONAL,
++	rsaParent	[5] EXPLICIT BOOLEAN OPTIONAL ({tpm2_key_rsa_parent}),
+ 	parent		INTEGER ({tpm2_key_parent}),
+ 	pubkey		OCTET STRING ({tpm2_key_pub}),
+ 	privkey		OCTET STRING ({tpm2_key_priv})
+ 	}
++
++-- A one-member CHOICE lets the decoder accept empty sequences.
++TPMPolicySequence ::= SEQUENCE OF CHOICE {
++	policy	TPMPolicy ({tpm2_key_policy})
++	}
++
++TPMPolicy ::= SEQUENCE {
++	commandCode	[0] EXPLICIT INTEGER,
++	commandPolicy	[1] EXPLICIT OCTET STRING
++	}
++
++TPMAuthPolicySequence ::= SEQUENCE OF CHOICE {
++	authPolicy	TPMAuthPolicy ({tpm2_key_auth_policy})
++	}
++
++TPMAuthPolicy ::= SEQUENCE {
++	name		[0] EXPLICIT UTF8String OPTIONAL,
++	policy		[1] EXPLICIT TPMPolicySequence
++	}
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index 8661b06d85cd..7ccfe6865908 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -102,6 +102,7 @@ struct tpm2_key_context {
+ 	u32 pub_len;
+ 	const u8 *priv;
+ 	u32 priv_len;
++	bool has_policy;
+ };
+ 
+ static int tpm2_key_decode(struct trusted_key_payload *payload,
+@@ -120,6 +121,9 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	if (ctx.has_policy)
++		return -EOPNOTSUPP;
++
+ 	if (ctx.priv_len + ctx.pub_len > MAX_BLOB_SIZE)
+ 		return -EINVAL;
+ 
+@@ -139,13 +143,62 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
+ 	return 0;
+ }
+ 
++int tpm2_key_policy(void *context, size_t hdrlen,
++		    unsigned char tag,
++		    const void *value, size_t vlen)
++{
++	struct tpm2_key_context *ctx = context;
++
++	ctx->has_policy = true;
++	return 0;
++}
++
++int tpm2_key_secret(void *context, size_t hdrlen,
++		    unsigned char tag,
++		    const void *value, size_t vlen)
++{
++	return -EOPNOTSUPP;
++}
++
++int tpm2_key_auth_policy(void *context, size_t hdrlen,
++			 unsigned char tag,
++			 const void *value, size_t vlen)
++{
++	return -EOPNOTSUPP;
++}
++
++int tpm2_key_rsa_parent(void *context, size_t hdrlen,
++			unsigned char tag,
++			const void *value, size_t vlen)
++{
++	const u8 *v = value;
++
++	if (vlen != 1)
++		return -EBADMSG;
++	if (*v)
++		return -EOPNOTSUPP;
++
++	return 0;
++}
++
+ int tpm2_key_parent(void *context, size_t hdrlen,
+ 		  unsigned char tag,
+ 		  const void *value, size_t vlen)
+ {
+ 	struct tpm2_key_context *ctx = context;
+ 	const u8 *v = value;
+-	int i;
++	size_t i;
++
++	if (!vlen || (v[0] & 0x80))
++		return -EBADMSG;
++	if (vlen > 1 && !v[0]) {
++		if (!(v[1] & 0x80))
++			return -EBADMSG;
++		v++;
++		vlen--;
++	}
++	if (vlen > sizeof(u32))
++		return -EBADMSG;
+ 
+ 	ctx->parent = 0;
+ 	for (i = 0; i < vlen; i++) {
+@@ -344,6 +397,11 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 
+ 	rc = tpm2_key_decode(payload, options, &blob, &blob_len);
+ 	if (rc) {
++		if (rc != -EBADMSG ||
++		    (payload->blob_len &&
++		     payload->blob[0] == (ASN1_CONS_BIT | ASN1_SEQ)))
++			return rc;
++
+ 		/* old form */
+ 		blob = payload->blob;
+ 		blob_len = payload->blob_len;
 -- 
-2.56.1
+2.47.3
 
