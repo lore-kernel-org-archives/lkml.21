@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511790;
-	b=kKBPVc6PMfobgBXmISA+DYk07q1U1QHAmjiEEsgY5q7av6pMV09G1XqqNvplZoDDfOqG
-	 sD/MXq3emXQdvURNT/XZ19rK1QJw32s5csG9+kbLYaCunuOKGH+3CnbIfT+Z9H+VKT/il
-	 GMSXKWB+sZNXwdq3Huyy+4+h5nRFca65VfW9nfIeqAO4hC9CdwXKIaZtn4QLRzaxMjNr1
-	 OnUbGfEYR0CopBC+n/5tLWfevCcOCMSAtrJRCDUzugxwECVOwVW0x5te+gjMUSqtNVzR/
-	 UNwakIOEXy1/94qGC2YEukAhUKtTPclZMQXq2fLwd6t0mypu98vxKQBlYcFX2DyRSZQ==
+	t=1797511793;
+	b=M3USgVPlRfie0xlVOrhpD5mIWECMrOvq0Sayp/efoltw0DmL7d4rvxtkDZFEb2hh1RAf
+	 rHFc6BrXQ9tOjz+Bun3Et8rT3NBqtZ1w1DSCsjAwFjHgWyksh7z+RM1b/Y+I4Asa+JSJY
+	 N9Bs6SaYjZTm7zsfRB7CrCFu78/xPRy2yYwrdWAkvQ6DoXKAYEOT/fqFaJqu5nhNEaXNR
+	 i8JnvVrD4OxQ+045zAmaJ+W2AyArwANwxjM3aTqDweb25+3MD+0ttXdfxzbwyH79A5LU9
+	 sv3CMwj5Zgm5QwC1H2K94gjOww9VbXLbolPVseu3ZyjeIjx2C02dwsjwLpr4awgEXIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511790;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YbcIA9M64L33eay6rO/6psvcxwvYjUxfBkTmnYPHkMs=;
-	b=ggG6lQuWzpSRe0WZZkbzthV7UwO84YeQi+hz1NYxhNsSFw9LbZFz6FgRl5WnUc5ORCJn
-	 h1QSH2Ej3h0+9odK8V6tAi5E2+i5B83DS5+6h84OTegMVr8SzNYEvuU2YpGz0vDqWLgQs
-	 runvND8fnPbfw8kpFnn4df0hqBq7/mWedr24HI6AdvX9K4ObnTlIWVzeCWboGk5A3cwly
-	 YCLqhgPmtm+NYi8Yi+ZD9CH3Zc+242EMFc7XtJMLVHcN4mh2lzoLJ6LEgrCsOLlE1k05A
-	 cO+cl41o46pOXFN8Ft00Wn2xYYOlHX4zXRclDwYs7/tOaaNYAV54Xjb56f2/gzUnLHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511793;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z7d23dWyCYU/QEGVe572ZvMlS0D0/qc2zZWCRsQDIhs=;
+	b=nGLUnBdq/AtIprPjKIj/nVQ0chvblA+G5v9MqKXKnOzNFPw4s5Yjg+JxxDPKR2/Nx2Ci
+	 1UdggJjqFe2qMpTB4KgW6VnJoqst5ITSUir5r97+0gVrpSOHUraK4EY5ocE3Mpuh4KM+0
+	 9DA3zXIHEla1+HfYN7ZPTKMLZgIG4W62PfgV5pD8lQiT2+1w2F8Gz4+Hf8XOfhs6xhFm5
+	 l1Qri6Y0Iz3dshfSzRcBrKqJoeF7N9t/HelZgWFVjQ4R2QZ2KC26goSMph10e+9UJP3fs
+	 /BbSRhfX4hANtE+gYxUEj/ESn1+q5OBEKEgepjc126RcBg8Scb1fGuCFTFIs87wsGAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IQp1Ddsi;
-	arc=none smtp.remote-ip=95.215.58.17
-Received: from mta1.migadu.com (out-17.mta1.migadu.com [95.215.58.17])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoHe1TcH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39277606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:49:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39277606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9549606A329;
+	Thu, 17 Dec 2026 12:49:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IQp1Ddsi
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=05sspAiKWAVbUBDVeTEcYhfFRKk9TTpGg5JPxheaBkA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797511787; v=1; x=1798116587;
- b=IQp1DdsilgpEoDeFBkBrlvNfWWA9KEQ8QROZtcqcIS7bqPEGN9fjnY4DdfirG61wqTxBV66c
- vEOCp/d5tRe2i2DaAGU+8X9fMK5ZWF1Vq8Jo+UIzLpDE6Nrdk3rx/pwhtMteW5AZI4UAL8PwVx+
- PUN3yYx+J4jIkF4ZpvrNtBVE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id de2ebe9df229b485;
-	Thu, 17 Dec 2026 12:49:47 +0000
-X-Mizu-Trace-ID: de2ebe9df229b485
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <eac9f1eb-421c-4aa8-99d7-51a065fd31b6@linux.dev>
-Date: Thu, 17 Dec 2026 20:49:37 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoHe1TcH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA6481F01564;
+	Thu, 17 Dec 2026 12:49:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797511793;
+	bh=Z7d23dWyCYU/QEGVe572ZvMlS0D0/qc2zZWCRsQDIhs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VoHe1TcHU3gWrAIuqutRJ+SjWd/TlEaI33RSR3AFE5O2vMP0GLkYEc+2YwTPzpUrZ
+	 lllNnkSzL+2Y/wM8sElcC7nOBMkQcf3IhyiP8Dzk7fMpr4c5RrDHGbvVYFjqEX1gnY
+	 tHzY5MhiubUYcqUmPHt/6qb5s23wBmVqi2NZvyAFX7C8/P973S0zPznR+MQzJ6UL+A
+	 JVITgi2h9DNPrZHwt3nve2gyzN4liId9qEjPR6Bqlxj4KMo+JGVFL4/JEy+QRhBEHg
+	 6fpLkVSaW7j2FVqLsfsLWYw+EIFRMX1NvZaemKhJlQkZ51fjyhQfjiZ+EpD2PmjfgT
+	 ZVz8K4zawv2Dw==
+Date: Thu, 17 Dec 2026 14:49:49 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Emily Deng <Emily.Deng@amd.com>
+Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	HaiJun Chang <hachang@amd.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI/IOV: export pci_vf_drivers_autoprobe()
+Message-ID: <20261217124949.GV32164@unreal>
+References: <20261211085901.1051266-1-Emily.Deng@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,131 +58,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/13] cgroup: Rename the task walking seq_file handlers
- to cgroup_threads_*()
-To: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
- Zhan Xusheng <zhanxusheng1024@gmail.com>
-References: <20261215205342.1042564-1-tj@kernel.org>
- <20261215205342.1042564-8-tj@kernel.org>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261215205342.1042564-8-tj@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211085901.1051266-1-Emily.Deng@amd.com>
 
+On Fri, Dec 11, 2026 at 04:59:01PM +0800, Emily Deng wrote:
+> Modular PF drivers that call pci_enable_sriov() need to clear the
+> per-PF VF drivers_autoprobe flag first so newly created VFs are not
+> bound by the host driver. 
 
+This is a strange claim. Users control drivers_autoprobe through sysfs, so it is
+certainly not the driver's business to override their decision.
 
-On 12/16/2026 4:53 AM, Tejun Heo wrote:
-> cgroup.procs and cgroup.threads share the seq_file handlers which walk
-> tasks, and they are named after cgroup.procs. Rename them to
-> cgroup_threads_*() to prepare for cgroup.procs getting handlers of its own.
-> No functional change.
-> 
-> Signed-off-by: Tejun Heo <tj@kernel.org>
-> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> ---
->   kernel/cgroup/cgroup.c | 28 +++++++++++++---------------
->   1 file changed, 13 insertions(+), 15 deletions(-)
-> 
-> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-> index d5618f6c5552..a6816c01550c 100644
-> --- a/kernel/cgroup/cgroup.c
-> +++ b/kernel/cgroup/cgroup.c
-> @@ -5635,7 +5635,7 @@ void css_task_iter_end(struct css_task_iter *it)
->   		put_task_struct(it->cur_task);
->   }
->   
-> -static void cgroup_procs_release(struct kernfs_open_file *of)
-> +static void cgroup_threads_release(struct kernfs_open_file *of)
->   {
->   	struct cgroup_file_ctx *ctx = of->priv;
->   
-> @@ -5643,7 +5643,7 @@ static void cgroup_procs_release(struct kernfs_open_file *of)
->   		css_task_iter_end(&ctx->procs.iter);
->   }
->   
-> -static void *cgroup_procs_next(struct seq_file *s, void *v, loff_t *pos)
-> +static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
->   {
->   	struct kernfs_open_file *of = s->private;
->   	struct cgroup_file_ctx *ctx = of->priv;
-> @@ -5654,8 +5654,7 @@ static void *cgroup_procs_next(struct seq_file *s, void *v, loff_t *pos)
->   	return css_task_iter_next(&ctx->procs.iter);
->   }
->   
-> -static void *__cgroup_procs_start(struct seq_file *s, loff_t *pos,
-> -				  unsigned int iter_flags)
-> +static void *__cgroup_threads_start(struct seq_file *s, loff_t *pos, unsigned int iter_flags)
->   {
->   	struct kernfs_open_file *of = s->private;
->   	struct cgroup *cgrp = seq_css(s)->cgroup;
-> @@ -5677,7 +5676,7 @@ static void *__cgroup_procs_start(struct seq_file *s, loff_t *pos,
->   	} else
->   		return it->cur_task;
->   
-> -	return cgroup_procs_next(s, NULL, NULL);
-> +	return cgroup_threads_next(s, NULL, NULL);
->   }
->   
->   static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
-> @@ -5693,11 +5692,10 @@ static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
->   	if (cgroup_is_threaded(cgrp))
->   		return ERR_PTR(-EOPNOTSUPP);
->   
-> -	return __cgroup_procs_start(s, pos, CSS_TASK_ITER_PROCS |
-> -					    CSS_TASK_ITER_THREADED);
-> +	return __cgroup_threads_start(s, pos, CSS_TASK_ITER_PROCS | CSS_TASK_ITER_THREADED);
->   }
->   
-> -static int cgroup_procs_show(struct seq_file *s, void *v)
-> +static int cgroup_threads_show(struct seq_file *s, void *v)
->   {
->   	seq_printf(s, "%d\n", task_pid_vnr(v));
->   	return 0;
-> @@ -5824,7 +5822,7 @@ static ssize_t cgroup_procs_write(struct kernfs_open_file *of,
->   
->   static void *cgroup_threads_start(struct seq_file *s, loff_t *pos)
->   {
-> -	return __cgroup_procs_start(s, pos, 0);
-> +	return __cgroup_threads_start(s, pos, 0);
->   }
->   
->   static ssize_t cgroup_threads_write(struct kernfs_open_file *of,
-> @@ -5845,19 +5843,19 @@ static struct cftype cgroup_base_files[] = {
->   		.name = "cgroup.procs",
->   		.flags = CFTYPE_NS_DELEGATABLE,
->   		.file_offset = offsetof(struct cgroup, procs_file),
-> -		.release = cgroup_procs_release,
-> +		.release = cgroup_threads_release,
->   		.seq_start = cgroup_procs_start,
-> -		.seq_next = cgroup_procs_next,
-> -		.seq_show = cgroup_procs_show,
-> +		.seq_next = cgroup_threads_next,
-> +		.seq_show = cgroup_threads_show,
->   		.write = cgroup_procs_write,
->   	},
->   	{
->   		.name = "cgroup.threads",
->   		.flags = CFTYPE_NS_DELEGATABLE,
-> -		.release = cgroup_procs_release,
-> +		.release = cgroup_threads_release,
->   		.seq_start = cgroup_threads_start,
-> -		.seq_next = cgroup_procs_next,
-> -		.seq_show = cgroup_procs_show,
-> +		.seq_next = cgroup_threads_next,
-> +		.seq_show = cgroup_threads_show,
->   		.write = cgroup_threads_write,
->   	},
->   	{
+We already discussed something similar here,
+https://lore.kernel.org/linux-pci/20260513184749.GI15586@unreal/
 
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-Thanks.
-
--- 
-Best regards
-Ridong
-
+Thanks
