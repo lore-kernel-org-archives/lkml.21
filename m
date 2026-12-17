@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545228;
-	b=SMr8Sc1ipK6HdN22jQwUZwEFza2AC9NOwIvmEAbHmEXXFNeAPKZTKyVtcGWT3jzmhpx/
-	 lgsd2rjykNvp4cFHVfGkH/AB7DQFZ//NDY8tzoocyzkCpVz23IzzVb1LOedL2yTY3WJJu
-	 mzMqDZw2b1tf52u4GvXNgf+KfI3bUtJEAlSvWgmDs3C+uJI4DTyfw1mUXkgRQvNWM171p
-	 QbNS3C+boTGiWnQ6No57DAt+QI47YzY4dgomwVTKZycJ8bx+igj7zMscKP6pKtvT5ObB4
-	 sd/vO0pxxPas38I+al40+iYTFI7HJ1aScQFZc8bafMLNzZrOf/hpg6hoc0HBS9oGrGA==
+	t=1797545433;
+	b=OQ5/8Fg5ZoDreLjtcEfX/Irh7/aq7TPvAHB4nD6ej7nq+NmYF5JDKAjJRZ9rLHh9H2Cq
+	 YOliBG77X76ASMWdgtYrwRY1yctq2jRyS3ieKcz7piEm3YUAduUFdNRIAZByAno/FXGf0
+	 hOQJYZ9x8E7ICjkbXiYIHdfQmpSSDRG8vrT+l0cKeifK/9WW0pjzzHJwp97U8t03QYofB
+	 v+OgknZ5jdzpnCBAh+efgUCbONcLowKYeekPcfjemmxKM+wD8AC13pCeqAo3O0veT/fif
+	 kdICgrhNfcUHcSYCbVZF8fUNXNqQgavLuNm24iLRsSNnXuwN4NfWwWT7ORLD9K328zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545228;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545433;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VL4ZkDiVAYrRzRhWBs84zGfy0r68j/rTY2oApX1TSK0=;
-	b=LOTfdILVGt6OwNFRenGf8xzlpfBV/WhW6f0oxfHSOMtemLb930LjWZyBABRyDc6k2A1b
-	 P7C83aBsjEKDfgKR61NO+daWlvWdF2FcuHQV0FKykEIZw3Oh2G4QM97P8DsiOrUPvLHYC
-	 dEbWIcVcrPFvCPOpYlexjzyk7S+kBO+aXSsLAu5VL9F2tEZh1rFuhTG9zAIEbYCLDh/zF
-	 iBCqOVQ3M69vhYUpDL4yLh1H4ZNyaSBe/ac3rj5p55RVvsXZ+lSPuvzxkJ8wNp/uAanPM
-	 jlEdz/D5C5jMhlC5/tvaKZHNw9/fpYzepxkSsx01NqHCIfLe/X81aI/GlNb8wfWkYQA==
+	bh=Z4Ra3o9EJVfXhaKmg3XXlKvX3dxL4CvVFZwEMWy20tI=;
+	b=057yx+5HCtngyFPeqVhQhmpZA29vjJojZzTde1lEEpKtQvjbTJGHEvhxFXIWdbncds/6
+	 3EveZAAHhUG9RwkLfLrQ5BNb24Idgp5qGIIHhi2jKJNCPqICep4QTVNNV6KRfixikpeYN
+	 cbCA+zyokOuqsAp9DjQZfJDzEQ7mR6LEOA1wEraellLe4oBHxCImtqQjZQIbAfgMDOnCK
+	 +R0Dm05SgDrKxkw4a6JccsF49tD0WSG63c/6PJ7yVaPKKq18Xbl3siNBZaSntPGxNxCPD
+	 iGWngrLxXpZbdFU1gHQu9Vqs3fxOnLMwWJbLO0qOn1smo4SA/N4Zp91+GphX99u0ByA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPPFtj9A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=XvV57NGa;
+	arc=none smtp.remote-ip=209.85.167.178
+Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com [209.85.167.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A04606A31D;
-	Thu, 17 Dec 2026 22:07:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BAA606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:10:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BAA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPPFtj9A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 901BA1F000D9;
-	Thu, 17 Dec 2026 22:07:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797545227;
-	bh=VL4ZkDiVAYrRzRhWBs84zGfy0r68j/rTY2oApX1TSK0=;
-	h=From:To:Cc:Subject:Date;
-	b=hPPFtj9AMrO9Kjyw226qH6ooCdhoZy231gPu4Uy18UIqU0emYR4GXq0ihkuiK/vcR
-	 B4XBNlsSP4sK5ZIbmZa1fwb3HPn1I1Z51dc6TKki3OWkKyEQOiT1xZk/0M2i70jhea
-	 gZ6ZjYawMrmoF0D0kCwR68D8C8gGEhJPJR1UXAcTl9gke+DPzvRMVruuXVa4NRibEd
-	 ZZWNzZFmBYp4Vss5b0Q6eOs/7HbRCqZ/9Mdd0XPFWRATWDlngjuoz8Abydldz95Qoq
-	 uTz8cRt3JJ7RDjQ05Qgz0yuHE5+1ErIgBZuX6b/D7QDJ0wgiHkLd6jNonjJUWWyRBr
-	 Ag74gLAoe+drQ==
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL for v7.4] vfs fixes
-Date: Thu, 17 Dec 2026 23:06:40 +0100
-Message-ID: <20261217-vfs-7.4-rc8.fixes-759602a3272b@brauner>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=XvV57NGa
+Received: by mail-oi1-f178.google.com with SMTP id 5614622812f47-57e4bd7fb1eso556089b6e.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:10:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1797545427; x=1798150227; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z4Ra3o9EJVfXhaKmg3XXlKvX3dxL4CvVFZwEMWy20tI=;
+        b=XvV57NGaqrtdCJ3eOInQ1pgm8ua1/UQTvmLQUMh9SqlyTKuTM72Eg964jWl8Lw9/XD
+         ErpW2trXo9Dajj3mO2jFQN9I92z4E5R1Swl1Sim1R7sD+EZ+SHUpDzFkOkTdSakZ+57P
+         bYupNh41zrlZOzeb2tSNlaT0Ikgn9VaZIZrC+5/Ajhe/DCBMc38dUSi6Zcthp9FM/UaT
+         vRCakDDw15Cz4KaHu6dcB0iH1trXcSG15asaFb9mxoNUQJXW6ntNl0EYMCtPUSfc7xB+
+         2aBwCUx6psvjHd0Qka0lfzD+5t7JOt/JoWXMraM3NEgwHGPxG4pfvnwJ7hVwNVDfPwRI
+         k50Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797545427; x=1798150227;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z4Ra3o9EJVfXhaKmg3XXlKvX3dxL4CvVFZwEMWy20tI=;
+        b=sl5xKOjYNYEq+LqfjAQD2NyjMRWM6PCC8DZX4gvdKHeuCqmmf2oqIUb3oAzZN2rL9E
+         Uf5B6NuNF7IObk5iGh9Jj/PGRxpbcc5YKdIPpW6oLNrZvtiTPeNbGMfdG1yiX3GYHGSM
+         4psy/UlnXuxUyq4clqqyjjvw1oo8fVSMg/e5fBFp8UxrXkK8K8x0inBX3nlH7rEUP4c3
+         bkmcdePmyN3/NR5OT0jPinlBvm7H1b0Vk8z+snfigCvSBgSsCJ9D+GDYgag7efa0iQcG
+         4hicwcEI/k0ajZMcHw51MLzd1kA4TUc6znpJTSbHir7bvzMqDfiTScf0ClKMW3wWK+ie
+         FisA==
+X-Forwarded-Encrypted: i=1; AL+hErHF7+VPVzsagyz9gqWY5ulJQ8zA6D410Cge4GKAUeeUiBJU20Wb8BfspobnsSo2VXQ5VUisK69pYdeZo9E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+EYtC98B0UWrw70MVODP6QwIONvS/WQbf3hR08BgDuWqK+WAv
+	jj83/ofwpykzenGRkbOwQJUDOq+N1uDFjvRml6MSqGuQ4LFXmXU7U5fpzf2aOTAPs5Y=
+X-Gm-Gg: AZFdTZfYqRE6/2XBZief2Dw7ebMAFLkM13r3N6jbDtiwMx5E+UFlAFMr2gIQICE/kjl
+	MgMjAuV687de5zwspZKCyELJUhi4JQqiKwe9o9RT4ube4hBtNRzNQbly0hzIvVrmQlMo1UfcTOF
+	Uc1Dq07YNZV68gwKMnxnLQsPB4pGhb8WnLn8HH3nFLpmaHcoC6H1Id50PqEek4jX+sTNsnwFW+m
+	WwjOR/zlXRhjW8AFnlXAMpqG7ZWaXvVDEiWPItsQscewMsQfrwkWTjXP6Irv6VGsFtOlhZDFi0c
+	2Zmbjo4lSY846I6nX0CnsKmCb8W6ZZizDJqXDS1Rgc6mt97KTG7v9/LrrgWGBNwshcO0dH7FaZT
+	bXMYICZxbRJFPgrf7ZXfkWzVxaQONOzbnbIhEvSJKTcLwvaSfy27960oaoaDG5BVS10e7WVR+Nw
+	j7qObrlYrhk1HMDOQ+WXgdEHsqSNNeuanSjJhZqYqvuI8tPwlPQKeBEEvAeClS9Dle8PaaLorbt
+	0663OGQ42RFTQSSkbPmet/8jStifaSAegRJrvnoqgcseHUqDq1Vzna4ujrniVIqzK9mzNmFYxD4
+	sv/89AtvryNoeYo1ZO4iqe3BlnhpOUdReFHVmGHPe44YMM2X7GC6Vw==
+X-Received: by 2002:a05:6808:152b:b0:4d6:90f3:74b4 with SMTP id 5614622812f47-5827265e743mr2205382b6e.52.1797545427354;
+        Thu, 17 Dec 2026 14:10:27 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043ecd41dsm7637410b6e.17.2026.12.17.14.10.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 14:10:26 -0800 (PST)
+Message-ID: <5738c671-c72c-4bbd-99b1-47369dfd2b73@riscstar.com>
+Date: Thu, 17 Dec 2026 16:10:25 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,276 +92,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11231; i=brauner@kernel.org; h=from:subject:message-id; bh=lvpFU97Y2BXU7Mq2wt3vuUNyDcUthxqlX1kvzfQs8HI=; b=kA0DAAoBjrBW1T7ssS0ByyZiAGskXP6gqtkZyTlmVw3jxApINXqnVtC9AcF3PI+cZJhzthvqs YkCMwQAAQoAHRYhBO27a3LjkS29V1IRMI6wVtU+7LEtBQJrJFz+AAoJEI6wVtU+7LEteeoP/0BZ MiGFfoZb1Zp/yCKawaKbbdxLqesfXW0tuy74FNdEg9jlOaIojEblzEaSc9K2AX6wdBFIaLNSYuj 0CoZd0dtZRhkNF6J0GBR6mBeYwgzxCRvCxNA2i6aQvDg9o+YiEkkJAMcaVaozZsFP/OJT3zOuDA GEOqRMkJBkDCnV8H7xxQhiTsGmySTzgGi2k3/7w1OvFWHyXGijfVmj3rUEpM+ntliWiqq0e/c+X vycCTKZ7Xd9yDEm4PDMtDnZ3Sl7uT5B0TybgH2SyFLifBgqXui+Xs5ugKwB8QCgpZWX0H8aLl+0 plfN+rJDNwjXtZolZ6QgPZ1rroyS9ERgq46JhGXLU2dEoFMBlmCdBWBcw8weABiTkKtHLRiAXUF /TPB8bVmENIpEIZ9A9YNZdvtdk8gugWbTFpBR+Fsj7kN+cBIWPVKHZjUD0XdWMmGTzrD5JBG6tF 4X5U9kZdPdmalohhocMtMVMoNN6MvN4unNKRso7fhGHqTv0mY+4w4DvpbonmfdL2VaIip2i9oqo eWoTwQodNRBvv53bl/SuRYahI+MibFW/wpw2GQQ1GSc0A630Td6H9fsIeenC7YNe2323DviLxVd oLfbJKJGIo8DvP37hG9LFef+lWVxcGGH0FymVI5doYNNw4BKTKf4pQmOQLLarOPXD3i8SVJACAY p3g7v
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
-
-Hey Linus,
-
-/* Summary */
-
-This contains various final fixes for this cycle:
-
-VFS:
-
-- Don't count symlinks twice when a path lookup is restarted. When a
-  lookup in RCU mode failed and was retried all symlinks that had
-  already been followed were counted again. So a path with more than 20
-  symlinks could fail with -ELOOP if something was mounted or unmounted
-  anywhere on the system at the same time.
-
-- Don't release more pipe buffers in splice_to_socket() than were passed
-  to sock_sendmsg(). A packet socket with a TX ring can report more
-  bytes than it was given which caused a NULL pointer dereference.
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 1/5] dt-bindings: net: add support for Toshiba
+ TC9564
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ hkallweit1@gmail.com, linux@armlinux.org.uk, richardcochran@gmail.com,
+ p.zabel@pengutronix.de, peppe.cavallaro@st.com, joabreu@synopsys.com,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ daniel@riscstar.com, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261019030129.1470307-1-elder@riscstar.com>
+ <20261019030129.1470307-2-elder@riscstar.com>
+ <7ea35e21-aa5d-4ded-ae4d-fb88d072cdad@lunn.ch>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <7ea35e21-aa5d-4ded-ae4d-fb88d072cdad@lunn.ch>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+On 10/19/26 7:41 AM, Andrew Lunn wrote:
+>> +  snps,tso:
+>> +    $ref: /schemas/types.yaml#/definitions/flag
+>> +    description:
+>> +      Enable TCP segmentation offload.
+> 
+> snps,dwmac.yaml
+> 
+>    snps,tso:
+>      $ref: /schemas/types.yaml#/definitions/flag
+>      description:
+>        Enables the TSO feature otherwise it will be managed by MAC HW capability
+>        register.
+
+Yes, I needed to add "toshiba,tc9564-xgmac" to a list of
+compatible strings to be able to use this.  I will do so and
+will no longer define this within "toshiba,tc9564-xgmac.yaml"
+in version 2 of this series.
+
+>> +
+>> +  snps,pbl:
+>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>> +    description:
+>> +      Set the programmable burst length.
+> 
+>    snps,pbl:
+>      description:
+>        Programmable Burst Length (tx and rx)
+>      $ref: /schemas/types.yaml#/definitions/uint32
+>      enum: [1, 2, 4, 8, 16, 32]
+> 
+>> +  snps,force_sf_dma_mode:
+>> +    $ref: /schemas/types.yaml#/definitions/flag
+>> +    description:
+>> +      Force store-and-forward mode for both TX and RX DMA.
+> 
+>    snps,force_sf_dma_mode:
+>      $ref: /schemas/types.yaml#/definitions/flag
+>      description:
+>        Force DMA to use the Store and Forward mode for both tx and
+>        rx. This flag is ignored if force_thresh_dma_mode is set.
+> 
+> 
+> You should be using snps,dwmac.yaml to provide all of these.
+
+Yes, agreed.  I knew I should inherit all these by reference,
+but at the time I was working on resolving many, many warnings.
+
+I no longer recall why these definitions remain, but they will
+no longer be present unless strictly necessary in version 2.
+
+> 
+>> +  phy-mode:
+>> +    const: sgmii
+> 
+> This device support 10GBase-R? So why in the binding only allow SGMII?
+
+There are two Ethernet MACs, both 10 Gbps capable, but their
+PHY interface options differ.  Port 0 supports XFI, USXGMII,
+2500BASE-X, and SGMII.  Port 1 supports XFI, USXGMII, 2500BASE-X,
+SGMII, and RGMII.
+
+Each port attaches to its own PCI function.  We don't use RGMII,
+but it is supported by one of the ports.
+
+Anyway, should I simply omit specifying what's supported in *our*
+binding and just inherit phy-mode from "snps,dwmac.yaml"?
+
+Otherwise, I think something more like this:
+
+     phy-mode:
+       enum:
+         - 10gbase-r
+         - usxgmii
+         - 2500base-x
+         - sgmii
+         - rgmii
+
+(Should the rgmii option be constrained somehow?)
 
-- Also clear FMODE_NOWAIT on pipes used with io_uring splice and
-  sendfile(). Otherwise RWF_NOWAIT reads and writes on such pipes could
-  sleep on the pipe lock.
-
-- Order the i_readcount increment before the break_lease() check during
-  open. Otherwise a write lease could be granted on architectures with
-  weak memory ordering while a read-only open was in progress.
-
-- Drop the claim on a block device right away when opening it for
-  writing by path fails because it is read-only. Otherwise the claim
-  could outlive the failed open and the block layer could call
-  ->mark_dead() on holder state the caller had already freed.
-
-- Don't report a ppid of 0 from PIDFD_GET_INFO for a task that is being
-  reaped. On arm64 we could still find the task on the list of its pid
-  while its ->thread_pid had already been cleared.
-
-- Fix a UAF in inode_switch_wbs_work_fn() when inodes are switched to
-  the root writeback while the filesystem is unmounted. Taking a
-  reference on the root writeback doesn't pin the bdi so pin it
-  explicitly.
 
-overlayfs:
+Thanks.
 
-- Fix a regression that breaks podman with --userns=auto. Earlier this
-  cycle we made overlayfs fail the mount with index=on or nfs_export=on
-  if two lower layers on the same filesystem have different idmaps. But
-  the check compares the idmap objects and every mount_setattr() call
-  allocates a new idmap object even if the same user namespace is used.
-  Podman idmaps each lower layer with a separate mount_setattr() call
-  using the same user namespace and so the mount fails. Since some
-  distros enable index by default users run into this without ever
-  asking for it.
+					-Alex
 
-  Compare the uid and gid mappings of the idmaps instead and add a
-  selftest for it. The check is already in v6.18.67 so this needs to be
-  backported as well.
+> 	Andrew
 
-- Don't revalidate disconnected lower dentries. The VFS never calls
-  ->d_revalidate() on such dentries. With fuse as the lower layer this
-  caused accesses to copied up files to fail with ESTALE after the
-  dentry cache had been dropped.
-
-- Don't report atomic write limits in statx(). Overlayfs doesn't support
-  atomic writes and a write with RWF_ATOMIC fails with EOPNOTSUPP.
-
-kernfs:
-
-- Fix a misleading warning in kernfs_activate_one(). When cgroup
-  pressure files are hidden and shown again while a PSI trigger is
-  written the writer can still hold an active reference. Only check the
-  active count before a node is activated for the first time.
-
-- Fix two races in __kernfs_new_node(). kernfs_find_and_get_node_by_id()
-  could find a new node in the idr while it was still being set up and
-  after the error path had already freed it. Deactivate the node before
-  it is added to the idr and free it after an RCU grace period on the
-  error path.
-
-- Don't treat a failed id allocation as a wraparound. After a single
-  failed allocation all new nodes of that kernfs root got inode numbers
-  above 32 bits on 64 bit kernels and 32 bit stat() and getdents()
-  failed with EOVERFLOW.
-
-- Make the count of mmapped files atomic. It was updated under different
-  locks so updates could get lost. A removed sysfs binary attribute
-  could then stay mapped or kernfs_drain_open_files() would warn.
-
-iomap:
-
-- Only poll direct I/O if it is a single bio. When io_uring polling is
-  used and iomap waits for the direct I/O itself the bio is never polled
-  and the I/O stalls until the request times out. For nvme that's 30
-  seconds by default. This can e.g., happen for some unaligned writes on
-  xfs and ext4.
-
-- Don't rely on bi_vcnt when copying back reads from a bounce buffer. It
-  can be zero for direct I/O from a bvec iterator and if the read was
-  split we would copy into pages outside of the bvec.
-
-- Don't touch the iocb after a simple direct read was submitted. A
-  tracepoint accessed iocb->ki_pos when async in-kernel callers might
-  have already freed the iocb.
-
-- Don't report -EINTR from direct I/O as a file I/O error. A task that
-  got killed during direct I/O caused a false error to be reported to
-  fanotify.
-
-ntfs3:
-
-- Fix SEEK_DATA and SEEK_HOLE for WOF compressed and dedup files. The
-  whole file looked like a hole and cp silently created a file full of
-  zeros. This regressed in v7.0.
-
-- Fix a double ni_unlock() in ntfs_readdir(). This was hit whenever
-  getdents64() filled the supplied buffer.
-
-Misc:
-
-- Use a generation counter for expire waiters in autofs. Each new expire
-  reinitialized the completion that tasks waiting on the previous expire
-  might still be using. A task could then end up waiting for the next
-  expire as well or have the waitqueue lock reinitialized while it was
-  holding it.
-
-- Make init_task the parent of idle tasks. Idle tasks are forked by the
-  first thread of PID 1 which exits and is freed when another thread of
-  PID 1 calls exec. They aren't reparented so RCU stall warnings or BPF
-  programs could read a freed task_struct.
-
-- Fix a UAF in taskstats. The thread group leader can be reaped and
-  freed while the stats of one of its threads are read.
-
-- Only clear the partial block at EOF when collecting a write in
-  cachefiles. So far the whole range up to the size of the backing file
-  was cleared which could include data another write had just stored.
-  With CephFS and fscache later reads from the cache returned zeros.
-
-- Fix an early boot crash when initrd or initrdmem is passed on the
-  kernel command line without a value.
-
-/* Conflicts */
-
-Merge conflicts with mainline
-=============================
-
-No known conflicts.
-
-Merge conflicts with other trees
-================================
-
-No known conflicts.
-
-The following changes since commit b8e026b973764a52b92c0cdc1d3cf96f2abc1058:
-
-  Merge patch series "namespace: allow bind mounts of ephemeral procfs files again" (2026-12-01 18:14:07 +0100)
-
-are available in the Git repository at:
-
-  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.4-rc8.fixes
-
-for you to fetch changes up to 24f91aae050e10d3744a75bb3c93d357dd54f44e:
-
-  writeback: pin bdi in inode_switch_wbs_work_fn() for root wb (2026-12-15 23:31:20 +0100)
-
-----------------------------------------------------------------
-vfs-7.4-rc8.fixes
-
-Please consider pulling these changes from the signed vfs-7.4-rc8.fixes tag.
-
-Thanks!
-Christian
-
-----------------------------------------------------------------
-Amir Goldstein (3):
-      ovl: compare lower idmaps by their mappings
-      selftests: overlayfs: accept equal lower idmaps on same fs
-      ovl: do not report atomic write limits in statx
-
-Andrew Morton (1):
-      kernfs: fix a race on the count of mmapped files
-
-Chris Mason (3):
-      fork: make init_task the parent of idle tasks
-      tsacct: don't read the leader of a reaped thread
-      iomap: don't report -EINTR from direct I/O to fserror
-
-Christian Aurich Zanettini Martins (1):
-      fs/ntfs3: fix double ni_unlock() in ntfs_readdir()
-
-Christian Brauner (2):
-      Merge patch series "ovl: fix lower idmaps check regression"
-      Merge patch series "kernfs: fix two races in __kernfs_new_node()"
-
-Fengnan Chang (1):
-      iomap: only poll direct I/O that is a single bio
-
-Gleb Chesnokov (1):
-      block: drop the claim on a rejected write open by path
-
-Hungyu Lin (1):
-      splice: also clear FMODE_NOWAIT for io_uring splice and sendfile
-
-Josef Bacik (4):
-      kernfs: deactivate a new node before publishing its id
-      kernfs: RCU free a new node that was already in the idr
-      kernfs: don't take a failed id allocation for a wrap
-      pidfs: don't report ppid 0 for a task being reaped
-
-Kyuwon Cho (2):
-      splice: clamp an over-reported sendmsg result in splice_to_socket()
-      autofs: use a generation counter for expiry waiters
-
-Marcin Mennemann (1):
-      fs/ntfs3: fix SEEK_DATA/SEEK_HOLE for WOF compressed and dedup files
-
-Michael Greenberg (1):
-      namei: don't count symlinks twice when a lookup restarts
-
-Pavee Zheng (1):
-      writeback: pin bdi in inode_switch_wbs_work_fn() for root wb
-
-Qu Wenruo (1):
-      iomap: don't rely on bi_vcnt when copying back bounced reads
-
-Shakeel Butt (1):
-      kernfs: check the active count only before a node's first activation
-
-Song Yan (1):
-      ovl: do not revalidate disconnected real dentries
-
-Thorsten Blum (1):
-      init: fix early boot crash with bare initrd/initrdmem params
-
-Xiubo Li (1):
-      cachefiles: only clear the partial tail block when collecting a write
-
-Zhenwen Liang (1):
-      fs: order the i_readcount increment before the break_lease() check
-
-Zizhen Liu (1):
-      iomap: don't read iocb->ki_pos after queueing a simple direct read
-
- block/bdev.c                                       |  2 +-
- fs/autofs/autofs_i.h                               |  4 +-
- fs/autofs/expire.c                                 | 13 +++---
- fs/autofs/inode.c                                  |  1 +
- fs/cachefiles/io.c                                 | 14 +++++--
- fs/fs-writeback.c                                  |  7 +++-
- fs/internal.h                                      |  1 +
- fs/iomap/direct-io.c                               | 46 ++++++++++-----------
- fs/iomap/ioend.c                                   | 47 +++++++++++++--------
- fs/kernfs/dir.c                                    | 37 ++++++++++++-----
- fs/kernfs/file.c                                   | 13 +++---
- fs/locks.c                                         |  3 ++
- fs/mnt_idmapping.c                                 | 37 +++++++++++++++++
- fs/namei.c                                         | 11 +++++
- fs/ntfs3/dir.c                                     |  5 ++-
- fs/ntfs3/file.c                                    |  4 +-
- fs/open.c                                          |  6 +++
- fs/overlayfs/inode.c                               | 12 ++++++
- fs/overlayfs/super.c                               |  6 ++-
- fs/pidfs.c                                         |  6 ++-
- fs/read_write.c                                    |  1 +
- fs/splice.c                                        | 22 +++++-----
- include/linux/mnt_idmapping.h                      |  1 +
- init/do_mounts_initrd.c                            |  3 ++
- kernel/fork.c                                      |  2 +
- kernel/tsacct.c                                    |  6 ++-
- .../filesystems/overlayfs/idmapped_mounts.c        | 48 ++++++++++++++++++++++
- 27 files changed, 272 insertions(+), 86 deletions(-)
