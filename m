@@ -1,106 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797511220;
-	b=Q7cGZxgij+2fEsOOfasrSDfaoYU6r8ebaUND7Aaxc2uUjD5sjgNOVPYROl9oU/5SScSM
-	 dQjiB4hYHxLhZ4qkZUDf+xYf/lOGxPa6RCnLVz2o0oOTN5u0JCAfmbLdQCkhpaRo2LWXk
-	 +i2XgNJjQD2NJKFCExKgxGzkvkB5qe+GE07OIzgZ88XdCvgmEcGIKK/W48JMszwED6oZo
-	 NeCox9SGG3kbdWsOAqff1eeJcfvUE/7Il7vVFgITtXnfhdcwq0fjrU0ppUKPwPx4W1194
-	 1ZWjthaCbM1QHWnpqNBGLflGNnoilwHl9YZNy3BnisIJmYfxKgDHt0Xbaft+S2VKN9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=v5iRuzlO408Xh7l/OnvEjSSir9IoZt73XeOHcoZrjYU=;
-	b=lQBuD267DcBNDPn52aMH0J2aDQXAR44gYjOvG2Sbi4X2C7ICk71ZjZZkS9IBzl4DHhn/
-	 xO9Xmq3hVyWKKFdg9hQlUwacyPMbJNwcFqMwu/EQU4VYZGhR1mm4dBqabnisulNeb49QJ
-	 TLwaDEPJWiRkPGTAhE+Jtl7kpU95PGyESgCcIjeaHh8jU/ZECInupMjD9jL3fUdtQ6Bi5
-	 gw+POfmh3Yroxj7wuhH+BEGSYHgbG2V8H7ixPi82SQRU6rQM90KShzPuDuIpIScmN99U0
-	 ZGFWFREwK15cdvEjRqadd7JCjX92Qrf+hDRgiYwQeu2v4E9k4Kt9cskepW9iaBUz7pA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2pQ9UBA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF6C606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:40:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF6C606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797511321;
+	b=GwuR4zzm1KHnvHoSxzQ1yoCrgEIhyt3gef3vfWqXDoeVsYTH5Ctapx+7TbY8yo7N8R3O
+	 sdj9J8qJUcnaBcx4zAaBwS9r3rzngCAQsciJdsf6mvzrFyky6Oet/0UX7dgwlSqzGI0tF
+	 mhuor0s+dJWeVHRjO6rZcU9NkwconhoPr86IWVc/2G8ZIrPIrJcLQHy+g6UIA37PFOE24
+	 U/aEgzcszSuM3g/I8sLqBimGNL/FKnzqZKvSXjF371ViyXebgaowAcsCpPmxH/NOZFhsT
+	 iPnbmqsLeZ/hGNFpJ6GSsGcaGNjMBgcmJwlwnivL2go5SVMgPGgt7+1baPeENmbjO3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511321;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1QZgp1fsGUpEFIJnrn0Duo8Ga2twsVP7fB5wDko3ABo=;
+	b=3Fj2nxZzchbOjltS9/zkZ/HECJOZLXKI57QhhwOjBkNyW0p5+LDS1NogsEINY7xxSVpr
+	 27mJ5Eu/k8Nv6BZ3xUWOvzGG81rwnYkkBSGmamq4b0lu65nIEsTOj6PVuoQjpc6MENgsj
+	 XSW7eypaQXFI39hYndCwTWA5/h0507IH/sIFUz6P23Lyx1ctpICJr0Tgkdm0RRpPnksCI
+	 /1jN0IOBJ1ENchsS5L9+2pDTT+USBcVtPl2JYuxYmzDkuavHsu969tKJAO9j75XmOOaBM
+	 EViHGLeId+gvsf0lkjtcN38j9mGqQOIAa4F0UeY+xpv0o9iaut0mIUpnM9yUePRjFDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JBau0G1a;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF368606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF368606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2pQ9UBA
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55ca0025c1so129931766b.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:40:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797511218; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ex49/Twhyb3EjTcfaSabkNUMl1JUNVIu10rWlpmewbsj3y/mG9Z7KNYGoWyu65NoBE
-         He2fL/EQWD8P45/Y4tWWFNv13k+vSs5JirL3b093H5GYuOxD4ehG2O0AfUStCsGPqJ2h
-         dv4M3TzZj6/n6GpsBbaYhbB3JNVwme66jm7QtTxwtQAET8aftMLlHPLS2ERMOruCHTlB
-         3oPFsWSBEx/7/YQeWnFL8OwQJS9dey0cpIEQinBsHl+S9z/xtfiw9+O4R57bFKUNDerO
-         MaPMA1BWYmdG1kkXQFD9OfTHkepj7l6KZTSnHwf9SJgV1CPOvLxK3Ga4i74hv7h6tXFh
-         2nWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=v5iRuzlO408Xh7l/OnvEjSSir9IoZt73XeOHcoZrjYU=;
-        fh=gM+1MSAAaMu9vQAEEkhOdkGHg9RsqyxhOFvZsr+Pux4=;
-        b=jBiL0Wk1xNt4QigoWbrmHV8RL+M+/y+Xnvuu9EBpPzDQe7wgOs9MU2Df0OA2ChAI4r
-         bUwUUTGsCT727mv+h6EMOJS02gtA//peKUq6xq0sbN8iTohG/C+h2CEwzaOJgZPRCwLc
-         BJgPXubc+M+MLSFaB/q5Q8GFvoWusLmM199FQKyn8SnHribu2Y7GhkUXx0+Qo9V27B3F
-         8c9x1seNo4iDsJipC2+kxvW6RJvA8wji0IuiPVumTV1cGzQHprrMQDmxwFkrNsvyaR95
-         MdzMhhObf/qcACua2GoekenzKbWiquk6seWZWWp2GHifcTMsUlOrDWDG91b2esg9koko
-         XvBA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797511218; x=1798116018; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v5iRuzlO408Xh7l/OnvEjSSir9IoZt73XeOHcoZrjYU=;
-        b=m2pQ9UBAJnPGdYlfFXafeiv5U6XUR6mczpehekOY0NYqnwkH7gqzXhQ5pLYAFEceDG
-         Rkql1G8kqPueGpHZpGFIJgyzeXfKlixA65t+kBGriJcQQ10z3jWllTedd4LNY5FTah9T
-         YeB0dimmY8Hn+sMiwEOjvJQmuna5V/zt+rGlOP/4WyovvAzIEtzUDbeaXDWUUgXF6olg
-         E2Njwg8gZH1+7BgwJjk6Xbp+9Z9Gs3tBtNZ+tTVVIpyUe6KUO0NsADHI+ELEn+gs6T8D
-         pco+4K9iMK7McZ+JjqsBfB3Bcyh4RDuaGrUtACEzZFvzlh+ChFvNbKhwHIjWKmM9ssxL
-         PHpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797511218; x=1798116018;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=v5iRuzlO408Xh7l/OnvEjSSir9IoZt73XeOHcoZrjYU=;
-        b=mQnlafvM2H2FfMrK4app6Pz8xL7p1eU3uFPLKnVJxiWE1yjalCIzHErCTINeBvj2lc
-         0PwhhnhlAxzT99cMmlYVhj0nXiUDgne5bYuA4XJUVGRhAZv15tDEOhkw0wdgXO6ZTYvi
-         m+nT9fDMuKYTwEhXkZI9xkvY/EN4RDwGSzOiRLINeGCMfiqM0tGmGK3BvBfb0iLZBxOL
-         z7UhQxre9gIQxsZLSP/1sVzyN3G8WABqEm7cOv/nG4eKYk+1X9S0i5rnyiGgKQdskMB0
-         2dUGrc/x2gO2QdatnRTojALZLBhCN7X2ZENL7Z+sSv61VJjFjfTAUkSBlEfXHokkqh/F
-         t4JA==
-X-Forwarded-Encrypted: i=1; AL+hErGV6DgXNFMdw+MEE2bwbzHlslwXv2CER6G223/08oLQo2zwGFwyzZR5ATndaBahJkdutBsoK5gIJIuWHFQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFQjQji+2qffacRvmn65/Yxm50rO3VdUHLCEUXchj3Tl9l/dKf
-	7slxLQxayPQLmQa+d6RaC2eaapYdySBGgKmqtQHgJCO7MI5lgF1qhyQWST9UldfTGIAkNbN1XX3
-	BZzAAC3vbCQzZXne+HwcNRQkeXhoSMxc=
-X-Gm-Gg: AZFdTZc+8+9rB70CP9f540sdzU/TcMSiFLdqbSLnfR7iI3kt6MccAOt3kGZR1W1oVzW
-	rWZp7ucMRa0aDcifLZR8jM2k5OC56XMf+7sfP+d4B5HQwnaT/WxFB+VfACwPJYRK+2MivOAxXa9
-	AIVV9nahYwMtDImh0E867LB69eb7YhXE8wL9HkTVydNLqyJUIw/XLeLmlt0pYnDMwYTszCWCiZx
-	ADVp8qLl927aNO7G4BRk5eG4DJNnlioirSj1OKSZcYPJSV1ydo94WhVw4xaD7e23x05wKj++JYA
-	SY0fTXzfwYt/llAdI7EwYEgseYCEBcIo4b3HB99IoHq6cGxPXSQEtEkuO5r5GliqZg9KRNyf/Nk
-	f27spyfffvZwSt9oG7HOqIduco8VtnX6P/T1OgGdlx+BANp2bVVsdRXPesA==
-X-Received: by 2002:a17:907:3f9a:b0:c52:5860:b90a with SMTP id
- a640c23a62f3a-c56a379be25mr132341066b.49.1797511218088; Thu, 17 Dec 2026
- 04:40:18 -0800 (PST)
-Received: from 351440826816 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 06:40:17 -0600
-From: German Pacenza <germanp1982@gmail.com>
-In-Reply-To: <56abfef7-b463-4800-97dc-f6f53204206c@kernel.org>
-References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
- <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info> <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
- <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com> <56abfef7-b463-4800-97dc-f6f53204206c@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JBau0G1a
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D21091476;
+	Thu, 17 Dec 2026 04:41:56 -0800 (PST)
+Received: from [10.57.35.237] (unknown [10.57.35.237])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E118B3F628;
+	Thu, 17 Dec 2026 04:41:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797511319; bh=X9iwW42zBiSwsoK0THft2CAch+txqzyy1YVZu3J1cFw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=JBau0G1aa0rhSpIL6YBXmGgLDTE3v09f0j+/C2+doiY5Laq5lLraRgit3dXSEzXmo
+	 fG8YFxdWpA/gZIKLfqP3e8tSayB6xef4TGCmgYPSGAeurFK+bYItndktml1JvVkPja
+	 ZMO2heOdRwsS8rWHsfwFMlXYoKnEIae4k2PKzL5g=
+Message-ID: <59b7eee7-20c8-4186-867f-eb9dc8676681@arm.com>
+Date: Thu, 17 Dec 2026 12:41:56 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,256 +53,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 06:40:17 -0600
-X-Gm-Features: Aa3M54qW2fgStibbAOURmQBGq-cfrvhLTROHl7wAJuKR_zyTFe2FikxCpphDW3Y
-Message-ID: <CAMkDn1=U0uMOODsjPz6q9rJUV1ezFtuvaBEpLbAGT2pyHYUNPQ@mail.gmail.com>
-Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
-To: Joshua Crofts <crofts@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
-	regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/prime: Respect the max segment size in
+ drm_prime_pages_to_sg()
+To: Bagus Hanindhito <hanindhito@bagus.my.id>
+Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>
+References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
+ <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
+ <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
+ <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-> Hi German, sorry for the late reply.
->
-> Thanks for this. One last check - could you run the following commands on the bad kernel
-> and the reverted kernel?
->
-> grep . /sys/bus/hdaudio/devices/*/power/control /sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
-> dmesg | grep -iE 'hda|snd|reconfig'
-> cat /sys/module/snd_hda_intel/parameters/power_save
->
-> Thanks!
+On 2026-12-16 8:27 pm, Bagus Hanindhito wrote:
+> On Wed, Dec 16, 2026 at 05:08:05PM +0000, Robin Murphy wrote:
+>> On 16/12/2026 12:14 pm, Christian König wrote:
+>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+> [...]
+>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
+>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
+>>>> can have more and smaller segments than before.
+>>>
+>>> Yeah that is clearly a no-go.
+>> TBH, for the regularity with which this seems to come up, if we don't
+>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
+>> controller, I wonder whether we shouldn't just do something like the
+>> below...
+> 
+> Thanks, that would solve the 64 KiB problem. For PCI devices the
+> default boundary of 0xffffffff gives 2 GiB, which also keeps a segment
+> plus its boundary padding below 4 GiB, so drm_prime_pages_to_sg() could
+> then use dma_get_max_seg_size() without hurting drivers that never set
+> it.
+> 
+> One detail: drm_prime_pages_to_sg() uses drm_dev_dma_dev(dev), which is
+> dev->dma_dev for drivers like udl and gud, so the check would need to
+> look at that device rather than dev->dev.
 
-Sure:
+Oh, that's a good point - we should *not* be messing with DMA proxy 
+devices like USB host controllers that are not owned by a DRM driver, so 
+maybe this idea doesn't really work anyway. In fact from memory I think 
+USB 2.0 *is* genuinely limited to 64KB segments, so all the more reason 
+to respect the constraints of dma_dev in case it isn't the GPU/display 
+itself.
 
-------------------------------------------------------------------------------------------------
-GOOD 7.3.9 (from manjaro)
+Thanks,
+Robin.
 
-$ grep . /sys/bus/hdaudio/devices/*/power/control
-/sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
-/sys/bus/hdaudio/devices/hdaudioC0D0/power/control:auto
-/sys/bus/hdaudio/devices/hdaudioC0D0/power/autosuspend_delay_ms:10000
+> 
+> Christian, thanks for the swiotlb note. I will drop that comment.
+> 
+> If you are both fine with this direction, I can send a v2 as a series
+> with Robin's change first and the drm_prime change on top, and test it
+> on the B70 setup again. Robin, would you rather send your patch
+> yourself, or may I include it with your Signed-off-by?
+> 
+> Thanks,
+> Bagus
+> 
+> On Wed, Dec 16, 2026 at 11:08 AM Robin Murphy <robin.murphy@arm.com> wrote:
+>>
+>> On 16/12/2026 12:14 pm, Christian König wrote:
+>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+>>>> From: Bagus Hanindhito <hanindhito@bagus.my.id>
+>>>>
+>>>> drm_prime_pages_to_sg() limits the segments of the sg table it builds
+>>>> with dma_max_mapping_size(). That is the largest mapping the DMA backend
+>>>> can handle, and the direct and IOMMU backends return SIZE_MAX for it
+>>>> unless swiotlb bounce buffering is used. The segment size limit that
+>>>> drivers set with dma_set_max_seg_size() is not used, so physically
+>>>> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
+>>>>
+>>>> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
+>>>> padding that iommu_dma_map_sg() adds for the segment boundary can
+>>>> overflow the 32-bit sg->length. Its dma-buf exports of system memory
+>>>> BOs did not get the limit, and a second GPU behind an IOMMU failed to
+>>>> import BOs larger than 4 GiB. A pending xe fix builds that sg table
+>>>> itself [1].
+>>>>
+>>>> Use the smaller of the two limits, min_not_zero() of
+>>>> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
+>>>> the same code in videobuf2 [2].
+>>>>
+>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
+>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
+>>>> can have more and smaller segments than before.
+>>>
+>>> Yeah that is clearly a no-go.
+>> TBH, for the regularity with which this seems to come up, if we don't
+>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
+>> controller, I wonder whether we shouldn't just do something like the
+>> below...
+>>
+>> Cheers,
+>> Robin.
+>>
+>>
+>> diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
+>> index 0cdc606af8d1..d52be252fc31 100644
+>> --- a/drivers/gpu/drm/drm_drv.c
+>> +++ b/drivers/gpu/drm/drm_drv.c
+>> @@ -29,6 +29,7 @@
+>>    #include <linux/bitops.h>
+>>    #include <linux/cgroup_dmem.h>
+>>    #include <linux/debugfs.h>
+>> +#include <linux/dma-mapping.h>
+>>    #include <linux/export.h>
+>>    #include <linux/fs.h>
+>>    #include <linux/module.h>
+>> @@ -1055,6 +1056,22 @@ static void remove_compat_control_link(struct drm_device *dev)
+>>          kfree(name);
+>>    }
+>>
+>> +/* Drivers forgetting to set max_seg_size is a common issue */
+>> +static void drm_dev_check_dma_parms(struct device *dev)
+>> +{
+>> +       size_t sz;
+>> +
+>> +       if (!dev->dma_parms || dma_get_max_seg_size(dev) != SZ_64K)
+>> +               return;
+>> +
+>> +       sz = rounddown_pow_of_two(dma_get_seg_boundary(dev));
+>> +       if (sz == SZ_64K)
+>> +               return;
+>> +
+>> +       dma_set_max_seg_size(dev, sz);
+>> +       dev_warn(dev, "max_seg_size apparently not set by driver; adjusted to %zu\n", sz);
+>> +}
+>> +
+>>    /**
+>>     * drm_dev_register - Register DRM device
+>>     * @dev: Device to register
+>> @@ -1126,6 +1143,8 @@ int drm_dev_register(struct drm_device *dev, unsigned long flags)
+>>          drm_panic_register(dev);
+>>          drm_client_sysrq_register(dev);
+>>
+>> +       drm_dev_check_dma_parms(dev->dev);
+>> +
+>>          DRM_INFO("Initialized %s %d.%d.%d for %s on minor %d\n",
+>>                   driver->name, driver->major, driver->minor,
+>>                   driver->patchlevel,
+>>
+> 
+> Bagus sent from smartphone; Apologize for brevity.
 
-$ sudo dmesg | grep -iE 'hda|snd|reconfig'
-[    3.178226] snd_hda_intel 0000:00:1f.3: enabling device (0000 -> 0002)
-[    3.178450] snd_hda_intel 0000:01:00.1: probe with driver
-snd_hda_intel failed with error -2
-[    3.203436] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
-ready 0x00000000
-[    3.203953] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
-ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
-[    3.203956] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
-(0x0/0x0/0x0/0x0/0x0)
-[    3.203958] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
-(0x1b/0x0/0x0/0x0/0x0)
-[    3.203959] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
-[    3.203960] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
-[    3.203961] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
-[    3.203961] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
-[    3.203962] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
-[    3.203963] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
-[    3.215858] input: HDA Intel PCH Rear Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input7
-[    3.215892] input: HDA Intel PCH Front Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input8
-[    3.215915] input: HDA Intel PCH Line as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input9
-[    3.215940] input: HDA Intel PCH Line Out Front as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input10
-[    3.215965] input: HDA Intel PCH Line Out Surround as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input11
-[    3.215991] input: HDA Intel PCH Line Out CLFE as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input12
-[    3.216015] input: HDA Intel PCH Front Headphone as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input13
-[    3.218030] snd_hda_codec_alc882 hdaudioC0D0: hda-codec: reconfiguring
-[    3.301976] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
-ready 0x00000000
-[    3.302496] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
-ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
-[    3.302500] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
-(0x0/0x0/0x0/0x0/0x0)
-[    3.302502] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
-(0x1b/0x0/0x0/0x0/0x0)
-[    3.302504] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
-[    3.302505] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
-[    3.302506] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
-[    3.302507] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
-[    3.302509] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
-[    3.302510] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
-[    3.314048] input: HDA Intel PCH Rear Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input14
-[    3.314094] input: HDA Intel PCH Front Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input15
-[    3.314136] input: HDA Intel PCH Line as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input16
-[    3.314178] input: HDA Intel PCH Line Out Front as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input17
-[    3.314218] input: HDA Intel PCH Line Out Surround as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input18
-[    3.314259] input: HDA Intel PCH Line Out CLFE as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input19
-[    3.314297] input: HDA Intel PCH Front Headphone as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input20
-
-$ cat /sys/module/snd_hda_intel/parameters/power_save
-
-10
-
-
-------------------------------------------------------------------------------------------------------
-BAD 7.4rc7 (from manjaro)
-
-$ grep . /sys/bus/hdaudio/devices/*/power/control
-/sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
-/sys/bus/hdaudio/devices/hdaudioC0D0/power/control:auto
-grep: /sys/bus/hdaudio/devices/hdaudioC0D0/power/autosuspend_delay_ms:
-Input/output error
-
-
-$ sudo dmesg | grep -iE 'hda|snd|reconfig'
-[    3.063453] snd_hda_intel 0000:00:1f.3: enabling device (0000 -> 0002)
-[    3.063887] snd_hda_intel 0000:01:00.1: probe with driver
-snd_hda_intel failed with error -2
-[    3.084263] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
-ready 0x00000000
-[    3.084762] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
-ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
-[    3.084765] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
-(0x0/0x0/0x0/0x0/0x0)
-[    3.084766] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
-(0x1b/0x0/0x0/0x0/0x0)
-[    3.084768] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
-[    3.084768] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
-[    3.084769] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
-[    3.084770] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
-[    3.084771] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
-[    3.084772] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
-[    3.096805] input: HDA Intel PCH Rear Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input7
-[    3.096832] input: HDA Intel PCH Front Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input8
-[    3.096854] input: HDA Intel PCH Line as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input9
-[    3.096876] input: HDA Intel PCH Line Out Front as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input10
-[    3.096899] input: HDA Intel PCH Line Out Surround as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input11
-[    3.096919] input: HDA Intel PCH Line Out CLFE as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input12
-[    3.097320] input: HDA Intel PCH Front Headphone as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input13
-[    3.098960] snd_hda_codec_alc882 hdaudioC0D0: hda-codec: reconfiguring
-[    3.195400] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
-ready 0x00000000
-[    3.196022] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
-ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
-[    3.196034] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
-(0x0/0x0/0x0/0x0/0x0)
-[    3.196041] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
-(0x1b/0x0/0x0/0x0/0x0)
-[    3.196047] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
-[    3.196051] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
-[    3.196055] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
-[    3.196059] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
-[    3.196064] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
-[    3.196068] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
-[    3.211988] input: HDA Intel PCH Rear Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input14
-[    3.212115] input: HDA Intel PCH Front Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input15
-[    3.212231] input: HDA Intel PCH Line as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input16
-[    3.212357] input: HDA Intel PCH Line Out Front as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input17
-[    3.212490] input: HDA Intel PCH Line Out Surround as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input18
-[    3.212605] input: HDA Intel PCH Line Out CLFE as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input19
-[    3.212710] input: HDA Intel PCH Front Headphone as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input20
-
-
-$ cat /sys/module/snd_hda_intel/parameters/power_save
-
-10
-
-
---------------------------------------------------------------------------------------------------------
-GOOD 7.4rc7 compiled with reverted commit
-d1706f9da9f40dffe8621cc0ee03b847f41f1d6d:
-
-$ grep . /sys/bus/hdaudio/devices/*/power/control
-/sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
-/sys/bus/hdaudio/devices/hdaudioC0D0/power/control:auto
-/sys/bus/hdaudio/devices/hdaudioC0D0/power/autosuspend_delay_ms:10000
-
-$ dmesg | grep -iE 'hda|snd|reconfig'
-[    3.135687] snd_hda_intel 0000:00:1f.3: enabling device (0000 -> 0002)
-[    3.135938] snd_hda_intel 0000:01:00.1: probe with driver
-snd_hda_intel failed with error -2
-[    3.162402] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
-ready 0x00000000
-[    3.162902] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
-ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
-[    3.162905] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
-(0x0/0x0/0x0/0x0/0x0)
-[    3.162906] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
-(0x1b/0x0/0x0/0x0/0x0)
-[    3.162907] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
-[    3.162908] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
-[    3.162909] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
-[    3.162910] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
-[    3.162911] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
-[    3.162912] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
-[    3.205371] input: HDA Intel PCH Rear Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input7
-[    3.205397] input: HDA Intel PCH Front Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input8
-[    3.205541] input: HDA Intel PCH Line as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input9
-[    3.205593] input: HDA Intel PCH Line Out Front as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input10
-[    3.205643] input: HDA Intel PCH Line Out Surround as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input11
-[    3.205692] input: HDA Intel PCH Line Out CLFE as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input12
-[    3.205739] input: HDA Intel PCH Front Headphone as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input13
-[    3.207965] snd_hda_codec_alc882 hdaudioC0D0: hda-codec: reconfiguring
-[    3.438163] snd_hda_codec_alc882 hdaudioC0D0: ALC1150: SKU not
-ready 0x00000000
-[    3.439059] snd_hda_codec_alc882 hdaudioC0D0: autoconfig for
-ALC1150: line_outs=3 (0x14/0x15/0x16/0x0/0x0) type:line
-[    3.439061] snd_hda_codec_alc882 hdaudioC0D0:    speaker_outs=0
-(0x0/0x0/0x0/0x0/0x0)
-[    3.439062] snd_hda_codec_alc882 hdaudioC0D0:    hp_outs=1
-(0x1b/0x0/0x0/0x0/0x0)
-[    3.439063] snd_hda_codec_alc882 hdaudioC0D0:    mono: mono_out=0x0
-[    3.439064] snd_hda_codec_alc882 hdaudioC0D0:    dig-out=0x11/0x1e
-[    3.439064] snd_hda_codec_alc882 hdaudioC0D0:    inputs:
-[    3.439065] snd_hda_codec_alc882 hdaudioC0D0:      Rear Mic=0x18
-[    3.439066] snd_hda_codec_alc882 hdaudioC0D0:      Front Mic=0x19
-[    3.439067] snd_hda_codec_alc882 hdaudioC0D0:      Line=0x1a
-[    3.453903] input: HDA Intel PCH Rear Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input14
-[    3.453928] input: HDA Intel PCH Front Mic as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input15
-[    3.453949] input: HDA Intel PCH Line as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input16
-[    3.453971] input: HDA Intel PCH Line Out Front as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input17
-[    3.453990] input: HDA Intel PCH Line Out Surround as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input18
-[    3.454010] input: HDA Intel PCH Line Out CLFE as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input19
-[    3.454028] input: HDA Intel PCH Front Headphone as
-/devices/pci0000:00/0000:00:1f.3/sound/card0/input20
-
-$ cat /sys/module/snd_hda_intel/parameters/power_save
-
-10
-
--- 
-German Pacenza
