@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797479224;
-	b=Qk/txsZCIVZ7j533B4Xu1pUajNdAGu8BLHKHB+TYnJ2FPVn3zLbpSMTkHwX5+RYB8uLK
-	 1GgOF3Pg6yZjt9BsFd6x23Bi0TPA1jkiC+ZPIz7o0XfZ16RcUAqxPHUVa23ksHOAtRJm4
-	 LJ6S1t9DSoi3v/3/yWNeDHn2/Kx3kZcBKdiDU7tc33hAagIQKAxUZEc1/YypHekHm9Yzm
-	 /G/QlTFacpfA9OHJz/0vT7SnkQN8MovQfRaqKejY4gBxVJuHRV4x5Jh+37teAY0Y7R/EA
-	 Fdn9Fglh5NTQpaD6tTBw56rPzndYp+y60L0yxN0bxM9IN6W2q2h4DfAnxxA7AZbUXlw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479224;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797479269;
+	b=HG6Yki/X1IqDeph6zk8e6RPGgDo5ZHr/LkB+j4xCGFk4ddFFwdK2ngpWCmf91J1X8IQH
+	 0KCPEOfRxk3mIvt2Ag6uhQpsYneB8bEXJKgq0UXenEluKLsuZ1oJjuXuh66IuPvlxm/Du
+	 0q3NQ1HI326I1y0U2cvnpbWNqYR4C1LV2A0ZxiLtAUJdmhICMDG8lvBkl9t5EXsIy9yY7
+	 e2N5fAY0y4QP6BM03rYZ2L/0OB8oaEbZO6S2hYcV2ADISrSiP9F9Be0mY/tZyYBzVezB8
+	 OqxrNQC+pMo2e2pLvnIUvOoluWmuZ/1IvACXOt49ufV+UWxOMpKfNU3mA7X72Mn9a3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797479269;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Yd2LwNuuQsrDJQXtPZkDYIcUCIquOqpEGstSpZByhEE=;
-	b=M18haz2NHu5fcMxjGXv+GLh50+6Fq1juL2R38pD80s6DsAJ5jennEB+U6ir7LvbHXPF9
-	 ufSPTxuxzJGOpLdHZayAIZwJINR3TMMhuydpCTmcXW9ZU6pScKKmZ8AZgxUHCH/CThr05
-	 AFaJbfJarSQJlSbl+gRXPflEbzvqqv0hnz1jWrG1LrPsumXrdvJgQ4yBnLvoCW5g7qpPs
-	 eMlnKn9JXXPPGMxx1p9AZz6tXPr73LQeUpQZZxoiHtnPJLETnVGk6FyWgAoIbRTUBkifV
-	 XHOHHaSSrXRGOzbk3NStOKdqEwM3OxDbi9UcuT05JvTBy3CCnawVp8Rptpw+9KXmmuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TF7xpHao;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JK0ekGsii7SFVdNtp57zb9dJsoa7Md57Lrxyq6rTCkw=;
+	b=fkl8QdbnCVGyhY3Kbe6V8gWFtv1EzxaZAXVbVCg/idmEn6NcaMBXP9dSoqC0k5vPSpdL
+	 NaMFtJ6uZPiRRqRrwvOy0yz4+mcLXvEUXpC2w2gQ4bca7Yyes2pkXL/fXSaQBEoOkyhCL
+	 hjYLdFhdpFNTOCHm+UbgHPJUJ/l04WD003CpbMCqpxjP9OEK8yj0+r36qmGMM1CuD3b+6
+	 3USKLKCwylTog+jyp20HhktFi3v0gxQQ2oYmza1qenHPvJOC68HCwOfZ+R/9kAqUdXx6s
+	 LzOFmXS4BHzTyIjtmzzinl5/KZ7CzIXrN8XO8P5K40j+B64K89pjmYaqH4X1NtLEjUQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plwOT466;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 809C9606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:47:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 809C9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C69606A321
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:47:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2C69606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TF7xpHao
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55df91cf1e0so201011cf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:47:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797479223; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bP/m25b16N0AyetWrSUxXqW+vNJvWLZBuZYIy0bcRvhxr+WJdu6coxm9cJTvLUIGpr
-         c8iAviMhn9hTW2lwqJD0pG4xzHEXWPOq018N4dv/I/PbmDIA34V7TysQud/DGXdqVXnr
-         tdGnLSrgYdx/w5+cllumcpCvkfuqw4RPQn7f+jMm193JI3uBoN3sOiciW0nVcnTc1ygy
-         0fLuR17NssTPUXFSsYFz+ROvFQ4kiuuoeceY4weTm3DQDwvOjsqtY/hgL0nRjaiJ+XDf
-         eI1agG+e+4CGJDS0MVEEmWPuPC/X2bbcPN7bXX5r+YKRQkhk3oYm9lq5BB+Hz4C7BgBL
-         NJgg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Yd2LwNuuQsrDJQXtPZkDYIcUCIquOqpEGstSpZByhEE=;
-        fh=Z7o7X69odaD9X4MbGbDl9H+TvUMXmdHuy/zy+GMtpFU=;
-        b=gwCpI9jTM8/rqHNX1zAyJrwSPNlHQDpTA2rNN5vmwzXJSxzgBIZUIgv/a7MZbjmcXG
-         ISIAYUTuCmc2SVxT0in6NR9/EZNqOuPTYzA2itY1ZkhBI15WscHcI1csU7eR3JMHwIO/
-         ZgjMsTRDwKyqgq8hoAo05c5RJKiCNOYfH5VJuthMfwEgQIoS+nMRjyjUtM3v95LUbIw8
-         RXp5uz2AckjXxtwb4MeuuOE1g1xVU/Y2bm/mPSx+q4AKeQpEnfIYy4NV/kc8dFalk7Y2
-         nBifFN4CUPgFeR+n7d4MOQw4cnPCFEyclboyHaQ7V3+Aj85deRC4Q4Dahx/V0OklVGM4
-         aR1g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plwOT466
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so161455a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:47:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797479223; x=1798084023; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Yd2LwNuuQsrDJQXtPZkDYIcUCIquOqpEGstSpZByhEE=;
-        b=TF7xpHaozsxR6006IqF2asYRPoOz/eIXEL2Me2LJHLlkz1WSD4MR90ToSaUK0YLsLa
-         S386B1Yl+BTO93Zwscg6W0xGorzIJMFoRKLDjMMdTeFifxgFweIezGvBQiU8xfrdTGHa
-         GNn1ZxEbdizFmFFMTIXfR451zlagrZ/MH09RtzKKVETzbUPh2D/F8uQ4zVpOL3z9UJfk
-         t+2SCwvtZafoM5P81zAW3xPpR0GUZAJMM+0lHp5potUbYgvMsT6VoDJA+njCQSC3PkhZ
-         SPTDyFC0zEpNyQSAWX7cyWuaFh13bPn1zoiGBksFT7pojlRZIGASX8taZEoMEbXTZqL+
-         DErA==
+        d=gmail.com; s=20260707; t=1797479268; x=1798084068; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JK0ekGsii7SFVdNtp57zb9dJsoa7Md57Lrxyq6rTCkw=;
+        b=plwOT466X4BdUONxnWBfvClX/deLv3WnBwvFWcVGCnNE6kV524GOCAQs4I9TuiJU0E
+         1hYwmJLryGIx46/YQ72Svub7j6YMkooASNmiImc68XrJLvWHnFdiDAj+u3Vq6gY1Jt5Y
+         F0gAWS3BgkVvZ4kXPuMr0MDhj/fzb/x+ITgWGwFrG5rrTWKiDrhnaMXGm8HHP9DoWT6S
+         P87FArTdF29z/nuJUnRCJpzi0EuKKiv8/VQdAWaEXsXqstn/I+xHXUEPIqXsjFICPqLi
+         Ct5SgzpNJWeGKBgelx8LNYBw197DL+O0DzpdDK0kSv2bKciSbu4O2ZTv9VsaM/oXQzyS
+         tbFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797479223; x=1798084023;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Yd2LwNuuQsrDJQXtPZkDYIcUCIquOqpEGstSpZByhEE=;
-        b=my4lmNZ0PcNbSGnPfO012wC/+ns7a3i2dYRty+d4pwBkozRXVgnuYNUurTv4yb16aH
-         Zs0hxjrNCGd1wnzk1yTJ9nwZNpOq51C9fBHtkcjT4O/T7HKZCVesabn2uPqerlNwEqpN
-         S0toVFjeTAD0GhuSd+6tIYZIGcTH0F0AbfTy1tQgzFhgjsItIAgN1awCeh8UH5wqCvtM
-         Taxkp3Vy4tTv/NYFj7rFJus4CnBS4doyVUsMgWZnwQ9W8PnAoD3AXhejl3fbgX0lS+GD
-         j0Ud+2JU6tLYoxiC5j0MskwZmDX5R/qzaMDneLbE5S0ruk6XY1COmTcPawpq0hb3zE4U
-         ujbg==
-X-Forwarded-Encrypted: i=1; AL+hErFEbdDL8JMT5v++j9WmEsHnRzYlT5rvXsNNvF3oCJdZoVr12VULyFRd3s1pSB+N0l0MPc7tjr5Q1UNKVTM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsvza1X1VRjQ7PyDlAi88NmSdTG2qbRBUwuO10FW2rNvtleLR2
-	ES+4gewrH79Ouo/31ATzZj/drqdW5kP69ov/3DUTTCKki3i9uRMzlsHZC8gEPNWlPziR9aDgk9M
-	+Z6Cd3hxIcZkx+ryE4le64K+/a4Ysq/vOmvEnlgeZ077iRwjAt5YwemwF
-X-Gm-Gg: AZFdTZf/ZFD4qWodyl76I42VX9tMFVXFfeVvAYd69WS39a9GtzgLUq5iTsqPv1tZNBo
-	ovFwAebsgXAG15suigVeMyrePowjhYp/tm9KpyHLccUGyihW0QM8oMGJAlTv+z60ftwEuKWgkM8
-	eNV+ncfWijw6A+sSaRUzP/+YrWplkyJ1CkvgKPEzB5Gu98O0QbVY+AmfJ0+wbgamIcnXuFjYHPb
-	yT9E2+yX0ugFY76Qe0UoxaFx0d1tGQHS9fW9PRHr+dnS23lcUYXFDWYxrzGLRDOdjodiARj+d1t
-	RaNboBgPxuhRbtT/eCg1w+slRfoYREjxHK0fgU/q5f5KoyD0rPbnWlCw/B2N0pM6HP9yUdYA5H/
-	pIx8/HeJl8Tbyb7DkVPngvQk3sEHE5r61Z85zMr4yx7lab7IkAZsDGg2h1Q==
-X-Received: by 2002:ac8:5a4c:0:b0:560:3cdd:d10c with SMTP id
- d75a77b69052e-5604aecf5camr4862481cf.13.1797479222754; Wed, 16 Dec 2026
- 19:47:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797479268; x=1798084068;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JK0ekGsii7SFVdNtp57zb9dJsoa7Md57Lrxyq6rTCkw=;
+        b=BKrRF/TqH9gMB+k2o/sUSHmT7UoXEu6MiPvyu5GnUqhHB4bunhclEprEXd3zFXkTWv
+         OQG9nvyeTmeZ3c7+S+VL/b4HUw/xQo2+sMxjn5vh8NaZFSUwI2rz2I0cHYVlUsjNf9cD
+         YzH+Pr6mNWmPiJJiYoRtZTso4fiQ7W1tY0nryrxjjv3t6dgpHZqEG0rWjOk2vY0J16UB
+         yvwf/9EdfvMhK4caQbnJJGoBeiwJUIA7tU7vc1BpKk4cpAlCVjdRMmjjYdnCI5JcVf7U
+         xyRHBoMp5OV3m7QoJ3kOUcACcZ5mW6kckERi4QXtxILUQti/Mcg87W0FonjXeayJxTo7
+         IROQ==
+X-Forwarded-Encrypted: i=1; AL+hErFawOFQKeqWS2IUpCsk78XERANZGfD6CMuGlf5410+p8Mn2xo4/W/IswnD9GRWrMiy8S7m6qNMhakPoKv8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGB6F95BvHHVb4DC1CU59xwELTd5RlCA9VdnmILYQyjOidCrV7d
+	OMfcRLNPSENXJBNqwIn/zCVNPKxznfzJQfdZO/+XlyPbMNlOmxwXiLo+
+X-Gm-Gg: AZFdTZdpqPoPiSqGsnnjEchmhCXuKRpyzIaOEf/lbEw5wirAT0h8/qi0bdJs1s0+byB
+	+l3DuPrMcPi176FpKmM3FQx93+Pj9CGb8oi8fuNdhHo+tBcNJM7UblGMANbXkURnO1HK+aJnIZ6
+	sMm+fZ41fZvxxnV9/ILMQhA5eu7U2ElTun/q+kQ7Zklo5d2fgU1yg/rPMG0FwQlw95B45s3UCcZ
+	Q1E2589RcsY1Yfc8oAV+9DZw5SqcLJTDPxgS4V4s5RM6lIV0D6UDN5Dnwo/h+FA5BAo8I3MA3pk
+	nbOWp3yUws540ihfv8nPOFYeXhdqFyR9Z9nZOFO65iTeB4d59RyAIpXDz2zjInYWcA3jJK3XXct
+	mBXLTfqoChk+uuXBYRErOnErSz1fU2JC6PilFfAwzwn/HFfneMIMCAzBkqYsVw2zUZpXNLx8Hud
+	GT9m1IlXsxL9CPS8TUuvbNUE/0INKb0b1jiyDW+cWV83nCMgs5xj8sXCXjXwBNt6SYSYzg4vNfP
+	zqpZ8B+dzXTb5rxvLdGbfTBGf5ushrYvGf7Lu7MiyJXm50PjRRniCEEinkHAS5mPJ/BxKfyeqPv
+	3PNiuOEPSJuQ9V+M8SFzMLu/fQpyjjp9AZgjyBctUJhUQtm8s8j0+KotXnNsgqXuNv9qclC2bSr
+	zBAlzZ6u/WA==
+X-Received: by 2002:a05:6a20:a109:b0:425:6871:483f with SMTP id adf61e73a8af0-429e58fce80mr659571637.11.1797479267925;
+        Wed, 16 Dec 2026 19:47:47 -0800 (PST)
+Received: from jmaxwell-thinkpadp1gen4i.redhat.corp ([210.185.90.163])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf69568sm4207474a12.14.2026.12.16.19.47.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 19:47:47 -0800 (PST)
+From: Jon Maxwell <jmaxwell37@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Neal Cardwell <ncardwell@google.com>
+Cc: Jon Maxwell <jmaxwell37@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jian Johnston <jian.johnston@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] tcp: fix tp->retrans_out leak after non-SACK undo
+Date: Thu, 17 Dec 2026 14:47:30 +1100
+Message-ID: <20261217034734.253531-1-jmaxwell37@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,199 +105,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216210357.1287996-1-namhyung@kernel.org> <20261216210357.1287996-21-namhyung@kernel.org>
-In-Reply-To: <20261216210357.1287996-21-namhyung@kernel.org>
-From: Ian Rogers <irogers@google.com>
-Date: Wed, 16 Dec 2026 19:46:50 -0800
-X-Gm-Features: Aa3M54prF6YFIx2cjGYB4oQ5KX1nXVsAPVzIFGvbKQXB1z3GDI6Jx610upA15es
-Message-ID: <CAP-5=fVFrrdh_Kas2wUmmVimdFqT9Y1fVfPvjYtDwcuaCFUBsA@mail.gmail.com>
-Subject: Re: [PATCH v7 20/29] perf dso: Reuse resolved binary_type in unwind
- and intel-pt
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
-	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org, 
-	Alireza Haghdoost <haghdoost@uber.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 1:04=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
-wrote:
->
-> In __libunwind__find_proc_info(), resolve binary_type once via
-> dso__find_binary_type() and pass it to read_unwind_spec_eh_frame(),
-> unwind_spec_ehframe(), and read_unwind_spec_debug_frame() instead of
-> calling dso__find_binary_type() repeatedly.
->
-> In intel_pt_cache_size(), intel_pt_cache_add() runs after map__load()
-> and dso__find_binary_type() have resolved binary_type, so read
-> dso__binary_type() directly instead of re-checking
-> dso__bintype_searched() via dso__find_binary_type().
->
-> Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-> Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-> ---
->  tools/perf/util/intel-pt.c         |  3 ++-
->  tools/perf/util/unwind-libunwind.c | 27 +++++++++++++++++----------
->  2 files changed, 19 insertions(+), 11 deletions(-)
->
-> diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
-> index a7da72f79563786f..44ab9eb7e489b960 100644
-> --- a/tools/perf/util/intel-pt.c
-> +++ b/tools/perf/util/intel-pt.c
-> @@ -585,7 +585,8 @@ static unsigned int intel_pt_cache_size(struct dso *d=
-so,
->  {
->         off_t size;
->
-> -       size =3D dso__data_size(dso, machine, dso__find_binary_type(dso))=
-;
-> +       /* intel_pt_cache_add() runs after map__load() and dso__find_bina=
-ry_type(). */
-> +       size =3D dso__data_size(dso, machine, dso__binary_type(dso));
+tcp_mark_skb_lost() only reconciles tp->retrans_out when the skb is
+already marked TCPCB_LOST.  A spurious-RTO undo, however, clears
+TCPCB_LOST on every skb in the retransmit queue
+(tcp_undo_cwnd_reduction(), unmark_loss=true) while leaving
+TCPCB_SACKED_RETRANS set and the skb still accounted in
+tp->retrans_out.
 
-So we're changing dso__find_binary_type to dso__binary_type, why not
-just lazily compute the binary type? What happens when there is >1
-binary type?
+If such a skb is later declared lost again (e.g. by the next RTO via
+tcp_enter_loss() -> tcp_timeout_mark_lost() -> tcp_mark_skb_lost()),
+the function takes the "newly lost" branch, which does not clear
+TCPCB_SACKED_RETRANS and does not decrement tp->retrans_out.  The
+subsequent tcp_retransmit_skb() then increments tp->retrans_out for the
+same segment a second time (and, since the previous retrans_stamp was
+cleared after the prior RTO episode, records a new retrans_stamp).
 
-Thanks,
-Ian
+When that retransmission is ACKed, tcp_clean_rtx_queue() removes only
+one reference and frees the skb, so tp->retrans_out remains leaked and
+forward progress continues.  On non-SACK (Reno) connections nothing
+later clears TCPCB_SACKED_RETRANS or corrects the count (the only forced
+reap in tcp_clean_rtx_queue() is gated on tcp_is_sack()).  Because
+tcp_any_retrans_done() stays true, tcp_is_non_sack_preventing_reopen()
+never zeroes tp->retrans_stamp, so retransmits_timed_out() keeps
+measuring from that retransmission and reports a premature ETIMEDOUT.
 
->         size /=3D intel_pt_cache_divisor();
->         if (size < 1000)
->                 return 10;
-> diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-=
-libunwind.c
-> index e936414d69053b6d..0ae53efab1d80f45 100644
-> --- a/tools/perf/util/unwind-libunwind.c
-> +++ b/tools/perf/util/unwind-libunwind.c
-> @@ -150,7 +150,8 @@ static u64 elf_base_address(int fd)
->  }
->
->  static int unwind_spec_ehframe(struct dso *dso, struct machine *machine,
-> -                              u64 offset, u64 *table_data_offset, u64 *f=
-de_count)
-> +                              enum dso_binary_type type, u64 offset,
-> +                              u64 *table_data_offset, u64 *fde_count)
->  {
->         struct eh_frame_hdr {
->                 unsigned char version;
-> @@ -181,7 +182,7 @@ static int unwind_spec_ehframe(struct dso *dso, struc=
-t machine *machine,
->         u8 *end =3D (u8 *) &hdr.data;
->         ssize_t r;
->
-> -       r =3D dso__data_read_offset(dso, machine, dso__find_binary_type(d=
-so),
-> +       r =3D dso__data_read_offset(dso, machine, type,
->                                   offset, (u8 *) &hdr, sizeof(hdr));
->         if (r !=3D sizeof(hdr))
->                 return -EINVAL;
-> @@ -236,6 +237,7 @@ static int elf_section_address_and_offset(int fd, con=
-st char *name, u64 *address
->  }
->
->  static int read_unwind_spec_eh_frame(struct dso *dso, struct unwind_info=
- *ui,
-> +                                    enum dso_binary_type type,
->                                      u64 *table_data, u64 *segbase,
->                                      u64 *fde_count)
->  {
-> @@ -246,7 +248,7 @@ static int read_unwind_spec_eh_frame(struct dso *dso,=
- struct unwind_info *ui,
->         int ret, fd;
->
->         if (dso__data(dso)->eh_frame_hdr_offset =3D=3D 0) {
-> -               if (!dso__data_get_fd(dso, ui->machine, dso__find_binary_=
-type(dso), &fd))
-> +               if (!dso__data_get_fd(dso, ui->machine, type, &fd))
->                         return -EINVAL;
->
->                 /* Check the .eh_frame section for unwinding info */
-> @@ -264,8 +266,9 @@ static int read_unwind_spec_eh_frame(struct dso *dso,=
- struct unwind_info *ui,
->         args.base_addr -=3D dso__data(dso)->elf_base_addr;
->         /* Address of .eh_frame_hdr */
->         *segbase =3D args.base_addr + dso__data(dso)->eh_frame_hdr_addr;
-> -       ret =3D unwind_spec_ehframe(dso, ui->machine, dso__data(dso)->eh_=
-frame_hdr_offset,
-> -                                  table_data, fde_count);
-> +       ret =3D unwind_spec_ehframe(dso, ui->machine, type,
-> +                                 dso__data(dso)->eh_frame_hdr_offset,
-> +                                 table_data, fde_count);
->         if (ret)
->                 return ret;
->         /* binary_search_table offset plus .eh_frame_hdr address */
-> @@ -284,7 +287,8 @@ static u64 elf_section_offset(int fd, const char *nam=
-e)
->  }
->
->  static int read_unwind_spec_debug_frame(struct dso *dso,
-> -                                       struct machine *machine, u64 *off=
-set)
-> +                                       struct machine *machine,
-> +                                       enum dso_binary_type type, u64 *o=
-ffset)
->  {
->         int fd;
->         u64 ofs =3D dso__data(dso)->debug_frame_offset;
-> @@ -296,7 +300,7 @@ static int read_unwind_spec_debug_frame(struct dso *d=
-so,
->          *    has to be pointed by symsrc_filename
->          */
->         if (ofs =3D=3D 0) {
-> -               if (dso__data_get_fd(dso, machine, dso__find_binary_type(=
-dso), &fd)) {
-> +               if (dso__data_get_fd(dso, machine, type, &fd)) {
->                         ofs =3D elf_section_offset(fd, ".debug_frame");
->                         dso__data_put_fd(dso);
->                 }
-> @@ -402,6 +406,7 @@ int __libunwind__find_proc_info(void *as, uint64_t ip=
-, void *pi, int need_unwind
->         struct unwind_info *ui =3D arg;
->         struct map *map;
->         struct dso *dso;
-> +       enum dso_binary_type type;
->         u64 table_data, segbase, fde_count;
->         int ret =3D -EINVAL;
->
-> @@ -417,8 +422,10 @@ int __libunwind__find_proc_info(void *as, uint64_t i=
-p, void *pi, int need_unwind
->
->         pr_debug3("unwind: find_proc_info dso %s\n", dso__name(dso));
->
-> +       type =3D dso__find_binary_type(dso);
-> +
->         /* Check the .eh_frame section for unwinding info */
-> -       if (!read_unwind_spec_eh_frame(dso, ui, &table_data, &segbase, &f=
-de_count)) {
-> +       if (!read_unwind_spec_eh_frame(dso, ui, type, &table_data, &segba=
-se, &fde_count)) {
->                 struct table_entry {
->                         u32 start_ip_offset;
->                         u32 fde_offset;
-> @@ -436,14 +443,14 @@ int __libunwind__find_proc_info(void *as, uint64_t =
-ip, void *pi, int need_unwind
->         }
->
->         /* Check the .debug_frame section for unwinding info */
-> -       if (ret < 0 && !read_unwind_spec_debug_frame(dso, ui->machine, &s=
-egbase)) {
-> +       if (ret < 0 && !read_unwind_spec_debug_frame(dso, ui->machine, ty=
-pe, &segbase)) {
->                 int fd;
->                 u64 start =3D map__start(map);
->                 u64 base =3D start;
->                 const char *symfile;
->                 struct libarch_unwind__dyn_info di =3D {};
->
-> -               if (dso__data_get_fd(dso, ui->machine, dso__find_binary_t=
-ype(dso), &fd)) {
-> +               if (dso__data_get_fd(dso, ui->machine, type, &fd)) {
->                         if (elf_is_exec(fd, dso__name(dso)))
->                                 base =3D 0;
->                         dso__data_put_fd(dso);
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+Fix this by dropping the stale retransmit accounting in the "newly
+lost" branch as well when TCPCB_SACKED_RETRANS is still set, so the
+segment is counted exactly once across the undo/retransmit cycle.
+
+Note that the reconciliation is deliberately not done in
+tcp_undo_cwnd_reduction(): at undo time those retransmissions genuinely
+are still in flight, so tp->retrans_out is correct there.  The missing
+reconcile belongs at the point the segment is re-marked lost.
+
+Before commit 686989700cab ("tcp: simplify tcp_mark_skb_lost") this
+reconciliation was performed unconditionally, independent of whether
+TCPCB_LOST was already set; that commit moved it inside the
+"if (sacked & TCPCB_LOST)" branch and so lost the
+SACKED_RETRANS-without-LOST case.
+
+Thanks to Jian Johnston for diagnosing the leaked tp->retrans_out and 
+testing and verifying this fix.
+
+Fixes: 686989700cab ("tcp: simplify tcp_mark_skb_lost")
+Cc: stable@vger.kernel.org
+Tested-by: Jian Johnston <jian.johnston@gmail.com>
+Signed-off-by: Jon Maxwell <jmaxwell37@gmail.com>
+---
+ net/ipv4/tcp_input.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 61f42203dd29..92e2d2584d90 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -1384,6 +1384,20 @@ void tcp_mark_skb_lost(struct sock *sk, struct sk_buff *skb)
+ 	} else {
+ 		tp->lost_out += tcp_skb_pcount(skb);
+ 		TCP_SKB_CB(skb)->sacked |= TCPCB_LOST;
++		if (sacked & TCPCB_SACKED_RETRANS) {
++			/* A (spurious) undo cleared TCPCB_LOST but left this
++			 * skb accounted in tp->retrans_out. Drop that stale
++			 * retransmit accounting before the skb is retransmitted
++			 * again, otherwise tcp_retransmit_skb() doubles
++			 * tp->retrans_out, the leak keeps
++			 * tcp_any_retrans_done() true and tp->retrans_stamp is
++			 * never cleared, causing a premature RTO timeout.
++			 */
++			TCP_SKB_CB(skb)->sacked &= ~TCPCB_SACKED_RETRANS;
++			tp->retrans_out -= tcp_skb_pcount(skb);
++			NET_ADD_STATS(sock_net(sk), LINUX_MIB_TCPLOSTRETRANSMIT,
++				      tcp_skb_pcount(skb));
++		}
+ 		tcp_notify_skb_loss_event(tp, skb);
+ 	}
+ }
+
+base-commit: 11c49aab69561fecbf7640c5e0bd6c5d74f5fa84
+-- 
+2.56.1
+
