@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518612;
-	b=TN4kU8I2hLJnUd4/T8SNL65rrUU4ulgLlcslROcoVSKkLzWz87ghUFrmPTMZHwEnIxAU
-	 4C06NIOIf/932L3O22DgTqduoc9ZHvWyt6Qup89sPzRiM01AOYj44GaqujKoilGB2Y588
-	 0MXQ14t/LYdIrbEHY7wc1Q1kvJO7o61HDqCXNYf+Zya51nUH4nE5XIXJVFok0GkZgRuVL
-	 NiH5+Zk5zaMrXqhlzKCttwZjDGJAqrk56GpPUNsEdi2JPQ4BP8inbpe2jQs+uBEkJLr9i
-	 OFXad+kk9QBWclaHEZQ7qzZkEHvJ1jHa8cutdoFTXEwz1Atts+sLc/0fFXU/jAIecSA==
+	t=1797518607;
+	b=NCOTLZVnhKou1z2C9f1kFVzSWPHt1bw9KWUWe8IFufBHKu6FH1naUX8mXgtvrP99FoNc
+	 LPSgN4xpzeP10ya5/+lLPzR5FnjZpco5HFEyYVMmKELZpW35tmUcp8zZjp0j+uWRikQZ5
+	 04SPLt2E4uhmjvbLzZ1if14Kne3EzeQY6WcQQ0Czim/dsVbvpOqISUNIdZdTeduV6/oYf
+	 QX9s63S/BX/y2CqBoamSR7WPO6RiCNSuC6soHNOjDO+YMy4vnoQsutQ0KAiyH7Vh1YgAg
+	 7nMAPhgEAJB5GDFExXpjBbyh6s00klIqdL078LDG1/Y9YNzZngd0PfGg3zzyeWwg1bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518607;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7iWRTN4xGDixjpk/AJ0/4uBzC0V+AwpWA19BdsVVz8A=;
-	b=N8NyPk7i479iiPbqAej9M7VXWfVSBzyZr8DDrsWR4oqA9nfWVsP2P3NYZ9So3y5jTg3T
-	 G9pavUCQb8JoE+hl3ar4Kjt7inPKjwSNh7iv9D8Tzdi53uxSzHuRgKLsb0kwHPk4Ira84
-	 vH3iiuPJIBC2u76dBBcEFRVYX2bW2ENqv8pY2TV8qqOctWX0TP0XU+99OhIk1H01AQgrn
-	 hTnL1/4Uau9igX57kD2sU/R9D0zwqn5dtSnmk3PSo/105i902fteuNDOwQiYIDVIsqSn1
-	 BYP6W3nutboerdiZmGRr2g2McTwWE7wZSOycyNoUU0m0PNOAB2sBMnEVvdNHnKLyb8Q==
+	bh=GyBMi1gm5LKsAaqSpHUWTdz/Qxme0afpopcK3w/ANxo=;
+	b=hsstVKuSKyJVGbMvsYyCsCZNDpmBFuPcxBiwPu01Ox4pjWzneSBybumI6hIvGTSVztoF
+	 AWdN4NoWOcuJ9KopDbdlP7pyMepYDoDJXrUjC/VEAKeT+8fCdjHOrOQZ5lCdlkxE6MfrF
+	 yD+GjziZqvtZgLfgbidq7KU7nuSmsRua4Xdy5HJQzchaAd4lUVr1TCGXCqMod3j15qdsZ
+	 kSjCDNC4AvGTKULZzEDx4KP/65XbBRvpxpls+vpE0FXJylEqViR63SUV7KaAT0j+8A+n1
+	 JBOSzgnCvwLd31B8HY+RlOxU9LpwICiXsISnlcTeoQ9AK9rHeDLUpHAYY+bqT8gjJ0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kf5Lr0JA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6vmXWuO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784D3606A687;
-	Thu, 17 Dec 2026 14:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DF6606A31D;
+	Thu, 17 Dec 2026 14:43:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kf5Lr0JA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD3E81F01570;
-	Thu, 17 Dec 2026 14:43:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6vmXWuO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4E71F01565;
+	Thu, 17 Dec 2026 14:43:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518612;
-	bh=7iWRTN4xGDixjpk/AJ0/4uBzC0V+AwpWA19BdsVVz8A=;
+	s=k20260515; t=1797518607;
+	bh=GyBMi1gm5LKsAaqSpHUWTdz/Qxme0afpopcK3w/ANxo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Kf5Lr0JAI0ivtF8yNIAre9sm08nq2wxTI4W+lj+GJwd7+wynl3ZfVrrGshVxk7cvp
-	 SYhPANT8Cbt5WHw4yGwUMOBndLCBbduCPQA2TyTcOTDYpXVolbBycFrktAN4qNrWxj
-	 SGYxq0QPmGrBHTC99B2ZCbu5w3/ImMCjc8Pob2XChrhNc7e0cyxQj/A5aorjuomG4h
-	 4PAekxyA+8Kp2Ic2u8r3KqC/I90rmkURnuARMpLA5LyiWhdSmD8uNE2dfxiQGT562X
-	 wsm0jxCLNfkeTT3cjytm2tZnj0ihMWzRYm3jKJtwLtEk6HLFkcI7jPw4+c8DEbZKh+
-	 aJLGTWVRaCjIg==
-Subject: Re: [PATCH net-next v3 07/11] selftests: drv-net: tc_flower_police:
- Test multiple policers
+	b=F6vmXWuO43sPSjT/HYIUzoPCDTm+7cCz/dUP5VvSxjpuSaKTajecke/t3wGkY8U3o
+	 7ErxvHW0pioYfQ7JMX84VBCexurlpnfa5umjG5bkAkTHR58f6gL1ARvJEQqq8kO4fj
+	 W0jjh6RSV13s9wq6Y1HejfbEc40QKKwkbLrY8PzXX6bOHJTGCRIKJhKj5bQfGZTqF5
+	 glCgLW0k55BW5JA92JOH3eH3kOAEVVBANfBZNVX/RCcrzMtAaVWywm0h3RR+ddr/LE
+	 mblVCwB5GPpKL824VxZf59Qtl1x8g7m9fjUIH61t7p9Yff7NioQEqYJ9MKE74Mbr8z
+	 FUjcMlGepo4zA==
+Subject: Re: [PATCH net-next v3 02/11] selftests: drv-net: Add tc-flower
+ police offload test
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 14:43:31 +0000
-Message-ID: <179751861128.3147.1161313515664534011@kernel.org>
-In-Reply-To: <20261215234136.574254-8-mohsin.bashr@gmail.com>
-References: <20261215234136.574254-8-mohsin.bashr@gmail.com>
-X-sashiko-severity: Medium
+Date: Thu, 17 Dec 2026 14:43:26 +0000
+Message-ID: <179751860610.3147.11892701455219500924@kernel.org>
+In-Reply-To: <20261215234136.574254-3-mohsin.bashr@gmail.com>
+References: <20261215234136.574254-3-mohsin.bashr@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,103 +65,89 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] police_shared_action() in
-  tools/testing/selftests/drivers/net/hw/tc_flower_police.py checks the…
+- [Low] In tools/testing/selftests/drivers/net/hw/tc_flower_police.py,
+  _add_filter() (lines 51-54) raises KsftXfailEx("Rule not offloaded")…
 
 --
 
-selftests: drv-net: tc_flower_police: Test multiple policers
+selftests: drv-net: Add tc-flower police offload test
 
-This commit adds three tests to tc_flower_police.py: police_independent,
-police_shared_action and police_priority. They check that a device keeps
-separate policers apart, shares a policer when rules use the same action
-index, and applies overlapping rules in priority order. A new helper,
-_iperf3_flows(), runs two iperf3 UDP flows at the same time.
+This adds tc_flower_police.py, a selftest for tc flower police offload.
+The first test, offload_flags, checks that a skip_sw rule is reported
+in_hw and that a skip_hw rule is not. Tests report XFAIL when the device
+does not offload the rule or hw-tc-offload cannot be enabled.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> index 95f99bf0e1991..0940a25c29f3c 100755
-> --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+> new file mode 100755
+> index 0000000000000..fb4fe2ec6901b
+> --- /dev/null
 > +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 
 [ ... ]
 
-> @@ -381,6 +382,99 @@ def police_params(cfg, action, expect):
->      _check_rate(got, expect, "policed flow")
->  
->  
-> +def _iperf3_flows(cfg, dsts, bw_mbit):
-> +    runners = [Iperf3Runner(cfg, port=port, server_ip=dst)
-> +               for dst, port in zip(dsts, rand_ports(len(dsts)))]
-> +    servers, clients = [], []
-> +    try:
-> +        for runner in runners:
-> +            servers.append(runner.start_server(json=True))
-> +        for runner in runners:
-> +            clients.append(runner.start_client(background=True,
-> +                                               duration=MEASURE_SEC, omit=1,
-> +                                               udp_mbit=_payload_mbit(bw_mbit),
-> +                                               length=UDP_PAYLOAD))
+> +def _try_filter(cfg, rule, action, pref):
+> +    res = cmd(f"tc filter add dev {cfg.ifname} ingress pref {pref} handle 1 "
+> +              f"{rule} skip_sw {action}", fail=False)
+> +    if res.ret == 0:
+> +        defer(cmd, f"tc filter del dev {cfg.ifname} ingress pref {pref}",
+> +              fail=False)
+> +    return res.ret == 0, res.stderr.strip()
+> +
+> +
+> +def _add_filter(cfg, rule, action, pref):
+> +    added, err = _try_filter(cfg, rule, action, pref)
+> +    if not added:
+> +        raise KsftXfailEx(f"Rule not offloaded: {err}")
+
+[Severity: Low]
+Can this report XFAIL for failures that have nothing to do with device
+offload capability?
+
+_add_filter() raises KsftXfailEx whenever the skip_sw "tc filter add"
+exits non-zero, and it never looks at the error. The commit message says
+XFAIL means "the device does not offload the rule". The same path is also
+taken when:
+
+  - act_police or cls_flower is not built or cannot be loaded
+  - the tc binary cannot parse the police syntax
+  - a driver that used to offload this rule now returns an error
+
+The last case hides a driver regression. A FAIL would be the expected
+result there.
+
+offload_flags() adds the software-only sanity rule after the skip_sw rule:
+
+> +    _add_filter(cfg, hw_rule, _police(100), pref=10)
+> +    _check_in_hw(cfg, 10)
+> +    # A software-only rule only needs flower and act_police
+> +    tc(f"filter add dev {cfg.ifname} ingress pref 11 {sw_rule} skip_hw "
+> +       f"{_police(100)}")
+
+So a kernel config or tc userspace problem stops at the XFAIL in
+_add_filter() and never reaches the skip_hw rule. It never gets reported
+as SKIP or FAIL.
+
+This is still present at the end of the series. offload_flags() does not
+change, and police_rate, police_isolation, police_dst_prefix,
+police_independent, police_delete, police_channels, police_ring_size,
+police_rss_ctx and police_link_flap all reuse _add_filter().
+
+The later commit "selftests: drv-net: tc_flower_police: Test police
+parameters" already handles this in police_params(). It adds a skip_hw
+rule first and skips if that fails.
+
+Could offload_flags() and the other users of _add_filter() do the same?
+Adding the skip_hw rule before the skip_sw one would work. So would a
+software check that the action can be created, done before a skip_sw
+failure is treated as XFAIL.
 
 [ ... ]
-
-> +    return [_rx_mbit(server.stdout) for server in servers]
-
-[ ... ]
-
-> +def police_shared_action(cfg):
-
-[ ... ]
-
-> +    total = sum(_iperf3_flows(cfg, [dst1, dst2], RATE_MBIT * 4 // 5))
-> +    _check_rate(total, RATE_MBIT, "aggregate of shared action")
-
-[Severity: Medium]
-Can this check fail on a device that shares the policer correctly?
-
-Each value that _iperf3_flows() returns is a _rx_mbit() average taken over
-that server's own non-omitted intervals. The two clients are started one
-after the other with background=True. On a remote host each one gets its
-own ssh Popen and its own iperf3 control handshake, so nothing limits the
-start gap d between them.
-
-Once the first flow stops, the later flow runs alone for about |d| seconds
-at its full 80 Mbit/s offered rate. That is below the 100 Mbit/s policer,
-so none of it is dropped, and all of it falls inside that flow's measured
-window. The sum then comes out at roughly:
-
-    100 + |d| * (80 - s_late) / MEASURE_SEC
-
-Here s_late is the later flow's share of the policer while both flows are
-running.
-
-The commit message says:
-
-    The second flow starts slightly later, so with a shared
-    action the sum reads a few percent high, within the 10% tolerance.
-
-That seems to hold only when d is small and the split is roughly fair.
-The docstring itself notes that a shared policer does not guarantee a fair
-share.
-
-With s_late = 50, the 110 Mbit/s upper bound is crossed once |d| is above
-about 1.67s. With s_late = 20, it is crossed once |d| is above about
-0.83s. If |d| is above 1s, the earlier flow also runs alone for part of
-its own window, which adds to the bias.
-
-Would it be more robust to measure both flows over a common time window,
-for example by trimming the intervals to the overlap, or to synchronize
-the client starts?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215234136.574254-1-mohsin.bashr%40gmail.com
