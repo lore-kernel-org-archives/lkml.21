@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519528;
-	b=teEzioKChvxuYDCmcvpc4krbCO1W5Y0kZMSF+b4sAxA81B3tIOa7lsTngj7VJnrCP8qY
-	 3aVzXB3CiZDXmseQKYfXQziT77aM+s1piTBrtqrF9F0UJtzxyLyA4zSsu4bKCbeNrnGzR
-	 XoV1EcATRm5DxebeBF9yTjEf3Yslipwzz9CfjcdBlo5nNfSFLRi/ZRmQfwrw/hXsfP0gT
-	 kNI+OiUffnnE/W2a6bBHRZauRoYn7/bKMQN9ZCi9tgowOU8QckVPogNdtHIpvpUBCgpzy
-	 sdBPKpwqQM/mg2Eib46fAa/jvo+LILkPcPJxF5+TnH4QYizCprrbm4YZ+ukzcseRBRA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519528;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797519556;
+	b=3g0AsnyBYsWKPkZjPyTrQ6FfG2qu3IysvqGrujN9/PlU3lsbwOIzJFU25oMEFdmDQ0rQ
+	 Yo/JScOZRgRDZ0+xi5jDWYJ5ybdEg0MwVsBEko3UrjQ52mQWDtLAOR6jPr6M3qK+rFMUi
+	 uJK7M6zYKk1BCk+rXgsfpFEa2KAj4k5LlK3XwhethexpuhWNWLZIfbmh3vdgeLTHwLpPK
+	 Lo2yl0f/356pAOnNjanOaydrCgscU27Gbs95Gv8/qfHzWc4EYijQRzOm8xFcrUozlDOJL
+	 iLdoZ8jCSRYcF+Zb251+geeWsuc3ulmxIG64M1UiI9G7VCGK1Y2MmKvFtxS6NDgBntw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519556;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mAxCEyUUyB1G+Q9L6MnOcdkgmt/m/fJladmmjcaRhZg=;
-	b=jq+VeDINPnwrwRvFqzA387yFJv6AfVjhKmEN4QobxEnHmcBiX4aQdgY/dnQnsSIxO/8p
-	 kPIgqeuEabO8/VY1p0LulC/Xadmct/ybikVRSZAaPd3oFrJuSydi/NbfqhJyGElj5U06m
-	 OkQom+xahl+pTxs398Y25g+g2uqnU0kUvL0wGCsNRRyk8PHhvv0dv9nt5jcExs0FGNqlG
-	 jLL8gt5ppWKf9QDkvQZiSbMI2leKJB6fuO9usAvbb024fDzP4jVMNYlZ1rPYI76XhHRoC
-	 ONr47YWHMFvh6ms2SYFkrZ7it074EWjm4xq7kruYQafyRyEYFYP+jbZxatQDAfCsCPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=fjeGmus3;
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=/Kk2mZ1dWHaTcigv4CZEZJa0wjXb3rTsmFZMDb34z54=;
+	b=fqpJXu/sWaIapOgyW52GNyq4HmV1PbZ5kaEk5pOziJZYkf4IZIcsCCyFPDLCKKH0co1i
+	 l2yrPnbpXgyK6M2DxrV45CUEP8XAzb8OG+rGW6ts6X9CDAzpgS6S+78y7nH1pZpwCLMFu
+	 ncAljZhCG8TZy3FThKRlSJarzWriW9hY6W4qJqqn7ICxhKnn58GmVGB9vqm+XfY5TrCbM
+	 51HAwM8RWfiK4wSTGfckLWteS/nCF47ruCUqHkNkJozjYmb7cUNLDja13dElUPzYcFo8M
+	 rwclqHjBhee7/cfkpeVoYJaXpRfUA9gGD/YE9QFN+PSIVq0I2H8tI7WLVoA02QrGTcw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMdXAXm4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B4F606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67B4F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65870606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:59:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65870606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=fjeGmus3
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-91e7af9a67fso4441236d6.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:58:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMdXAXm4
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso490856e87.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:59:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797519555; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TC1I2H3VE2hIQEYu0+2CHrUaoyeeTwHDoHmTuS4hrp76mm0TVEyTvClWi0Y0yHrxSS
+         IjI1Q91eA5sE9wTvSgZYxOcZa2NmcbmDAOG0Bk5fKTKxhrDrNuvig1qaESstgAHx1C+r
+         idxt8xDEPRrmxG1V7dA/dD0T3Z9kiw4Nj51KNzIfLBIacixCIgLn410bSW6l3eu4p4+K
+         h13pyJehAT4NQUcPVwj9oInTH8AZvnEekSO+aydjH/0Y6kgDYplbq+Wa7D2MrG+Lm6m+
+         kmQL+c4HbzA2a9I8V1uNl+eI63GbZozMKVCrLAOnw5b0cUBJj7bho7lzPgluC5DyTiW1
+         uO6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=/Kk2mZ1dWHaTcigv4CZEZJa0wjXb3rTsmFZMDb34z54=;
+        fh=wYl5oklVyrgYGlMGpbpbfMg+1jIzf7gwuO9kmUfuhQo=;
+        b=hyvCwFTvQs8yeV8BKlR3hqpkhxX5qHowQd3FCiGPqnXqKs35XLdk4fs7eU9bpVY+zs
+         pgTRREwbYP/5Vwda4m2P+1CdDgaaEUcBFq6AB8AnVkGn9fB00U9IecbOs7rJQ0P4iwQP
+         aq/1TclItk6ynYJIHoh1MTdF4NcsXAdwtZOD4wg0v4KhYSuD4g2t0iMwx8b3miHKy9vY
+         84nsV21sR7X5qVpFaI8xm7/yye6queSdSLITIptcMyzewfJvxK+eTz/9Td6I+8Wn/ygg
+         o5AAWD1GXYOgfkVAatfZeyi941UEjELuWOQgXuyz6L96U4qHJENuWhI8VCoHujgXQtDR
+         Rk4w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797519527; x=1798124327; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mAxCEyUUyB1G+Q9L6MnOcdkgmt/m/fJladmmjcaRhZg=;
-        b=fjeGmus3+2efYejDZhE3Yshhlxr69nofcm8TzlQ654y78uTcxcFv21wGm0IGkJm1f1
-         ysMrobFH1AHwJbeFhYgfHtzpOpwUA3aiyIlIVhr4Or5tZ5K4l4ioUggXhJyAaIdz1Iiz
-         PGjMLsGKEaQyt9dGK1q/loWgnC9OE96qLJoe+80RCw4XASEYuF7KIrtcYieClvSCp/wn
-         oZsEBEJNi+LF7FKvPhfr1VgEaL2ysOu7+1i0tZiym7v7cd8IJiLO5zqNiUUXS4qEmI0P
-         lAKDvSVapqGJq4ZPtuK133QbB3SlCgJzmHIvNAtzqYoP+ptM0ZHj1wPeiwdmPce6Btnd
-         yRSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519527; x=1798124327;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797519555; x=1798124355; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mAxCEyUUyB1G+Q9L6MnOcdkgmt/m/fJladmmjcaRhZg=;
-        b=QahY5ukEWwDQWNkp36629gabwlQq9ht28xen/1VRdWpJQMjghKBscFeQ2Gi5n5TMS8
-         bZhZW8LbAyIN7NEcUPiRpFP5JlhWUUdHdrZPHw4uXKNNLo/9E5fdeVmkONPS985TTv8D
-         mEEt0cViMG0Lw1cRpGyOnv/jxrCzHxcHhlRT+N5iWMOnESOhpHAlXxm1lgSELEdmHSI2
-         ckDvL3ZJgMmZYzHKHatyA/AT11YMIGU3RVllfvirrkop+4s1/327CLkA+F03RbzEZ6Hb
-         7ZEnLnQMuS5DStKpkwljM1Pk9cT2gjzzb1Hzl/Lsewl/NnKcfH/UZF9UMl4DNgwHN41/
-         EhJg==
-X-Forwarded-Encrypted: i=1; AL+hErG3ASl55Bx8H1q2mEtQPHxt7f05SgY5hZdR9np2dKGHkhL/rT0GOGPESji8VtqMsnPkA6t9Ft81yhDu27c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4u9+TX1aMyyfCfueZWRMat7DpwX5PfG/xQlD3qtkirFNKt7RA
-	S75ORKMEwo6KNjnqD1qnJAmpcwvthsCbOAAxO6wzQXAfKKu4LTsEgFYDLNdDj0P4/Q==
-X-Gm-Gg: AZFdTZfXh0O7dGfoxxGToIzW407zYsgDb/N2vwtiWQIv2XfDZxKHjnyqXGcl3VyLhPg
-	2xH22EnSXD2extyo7J9mAxTPAvjYzJlqpVEzA5EcrqI7M2qqi/17v+71yidHDVzDYfok+yt7jqE
-	yzYOJJhiB9Xmiayb4whZmEoY7Xjuq+G+mfq6PWpuM3rgYaJw1ab+9j3AZaZlYhCf8KfYPVw2G7/
-	CkXjmpGA3WLZbAa1BLWOm0Ymdf+BNXQSCcDpIPC6r2wgOAn1lLbGzHyuOhqoNCQCgQlEOmPnxmm
-	nT4TN4aOh9qUft3Nf2W8EV+h1wKD975jUOl6jczEEnP+Pka9Aq4oK3Rfft5b/YhmZ+mpnV45TGr
-	JiIz5OjgpeMw6KDmcVe1JtwR1/BAf0m5TsIi6r5ZBEJvHqteUoB8SzbZBAZS+jgGj5vcGEFVHl6
-	YIEINcNeogmP1g0muC4xyqXinXYniyUszI8nAqCjBKkPOXsCn9Etl9rY7s8PA0/6hPAI8oEjW6O
-	+aB5d7ifsWRHh0knA4Bh5Z7ehIWFTTRIMxda94Pr3ntLbwNeClK3XA+Z/2SLGnXN9cJpJwrhTfN
-	MTg+o9GFlOgC9v20Ya68UNliB5Y40tnWwu+cuPtRRcC2mjCOqN/hEHJhfbFWHFdOADiQ9SZ0CSx
-	uGnTdxOxubPGk5A==
-X-Received: by 2002:a05:6214:5344:b0:921:91b0:b6b5 with SMTP id 6a1803df08f44-924533a6863mr36954996d6.50.1797519525665;
-        Thu, 17 Dec 2026 06:58:45 -0800 (PST)
-Received: from rowland.harvard.edu ([140.247.181.15])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92435841e7asm46156526d6.34.2026.12.17.06.58.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:58:44 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:58:42 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: syzbot <syzbot@kernel.org>
-Cc: syzkaller-bugs@googlegroups.com,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
-	linux-kernel@vger.kernel.org, syzbot@lists.linux.dev
-Subject: Re: [PATCH] usb: gadget: f_mass_storage: use kern_path() and
- file_open_root()
-Message-ID: <1e27dfcd-a8b0-447e-9396-6ae4add72e7d@rowland.harvard.edu>
-References: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
+        bh=/Kk2mZ1dWHaTcigv4CZEZJa0wjXb3rTsmFZMDb34z54=;
+        b=bMdXAXm4VvrhLxI1NuX37t08/M4rVc7u2MPCIHkzt0pg/tkiVzHjAb64fpYpk+geAF
+         FKkf9/enzbcSet9ZC/IjM63CQD0Mg+OvKJI+CX7CchvMUOfOYJkuce9lVqjwOhP0NA+L
+         GLzYL/Jn1E75Iinoth7IjppjMzxUIU6d7rIoZ+c2fqFaVOtwLVoCwv8Y4t2vS2H9kP9T
+         rTxszLSElFk5f67OWxrDVr0YdQ1RvVZ27VPcR2al0a7WNz/jXTm72pHxB3Xjg8aIH2MM
+         uu2qCRwwZySdsv/nHfcptkyiI+rNIKOWFRYWl6QUiM0w34scY8upIKdNWjOTdUFNMt+/
+         0Ddw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797519555; x=1798124355;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/Kk2mZ1dWHaTcigv4CZEZJa0wjXb3rTsmFZMDb34z54=;
+        b=WWLHDxnMjIoCYultK2dNKX97FSwqsRVMFy1YIC4YVRq1KJd21oArnpJ36cKc+bXMOb
+         DsuWQkcj6npmjTm6VZZ1GOV/Er1Hf8z8WQEEvVDIQaPViOzeN7Ypk/c2THfYJeKNvWlJ
+         vJ+94jr2hvMvwTDYPK0+pyOUCKb2U5zHLFW8E8ulrr4FmWRDsBABwVhGrfsOleFkNiIr
+         gyDscJzwhC+ZrpsDISPit8OgkEGfhfhRYajrDV8OFBat1zDcKWY1iYYIH2u5IV+tsOI7
+         gMusn2O2hmKpXADLeCcxKmxtXTHt8xTriQmTpyKA/qfsTTy8xKglAAtL/y6vJJXEtASA
+         vvUw==
+X-Forwarded-Encrypted: i=1; AL+hErGMIiWKuFcYBCwD1NOhP35rbmdQsaKeMy30ZoNTZuf+4nA/wkkcL2jOHVZZQ/1brY30BbkiWhMEdfDKZpg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRCJTmTmzFl6V7WSxfjcE9r65cKozsnz1gduOiaC0rCL7uUEUy
+	Lnlci1x2GHmnxcXQ0+y3eSG0i+SIWMR0QscE5WmvL6vi279dEJuid73onw15+MOLK8/wBk/h6d0
+	bUEubP/t8gRAj/llKJmh7xZDyhk3+cls=
+X-Gm-Gg: AZFdTZf44cP8FVxHHP5D47qMf7gH/346P5OertEQXkzL+ndz7CPqn4JBrWlYtw9mxFQ
+	4dE7HMYd0a6KE4legqvoQ0kCv6APgJnITPnC9VC3sp7AuBb6KIG/PhGL8N8lNaBjBRl9WoGJ8gE
+	M+wi6SN0ldjuxN5YlrvUR2dFUIuTZmwbqItQzsUlyEzyl8wE4/EVsIzUEuPGzzK8GdIlFpKgL8T
+	SON9NPkClUZx71v9cnZT+zep3y1cyXvUKPKiu/YXrvVhepq7B9vqzu9mLw1ncFTNnel6atxGJe8
+	V5cPMAV7SgD+HD2A7ST/KyeavAQtoZRf4k5f5JAmOU+xjmoVU2b/IxmzscUQe6Rkhg/t84N74Qa
+	tA141BTFtY7Npv+VhI4k4/Y9OMBs8OGx9c/+BuYdNPZ2Fs9W+4zge3zvAlwqpFUloepc/AezDJP
+	tY583lG3NcvB1iMUi2zyQ=
+X-Received: by 2002:a05:6512:3b8c:b0:5c5:5c16:db81 with SMTP id
+ 2adb3069b0e04-5c55c16dce2mr642343e87.25.1797519553359; Thu, 17 Dec 2026
+ 06:59:13 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,106 +104,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
+References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
+ <20261215141210.617139-6-jerrysteve1101@gmail.com> <20261215161023.2055073-3-weihong.guan@gmail.com>
+ <4ee1cd44-2ecf-4ebf-ba65-61ecfc3f5d0c@sirena.org.uk> <20261215170405.2073856-1-weihong.guan@gmail.com>
+ <CADOC9A-rHXKKRtWV+it_4CRqdZRXH2eEPypOo6B439EmGZDzgg@mail.gmail.com>
+In-Reply-To: <CADOC9A-rHXKKRtWV+it_4CRqdZRXH2eEPypOo6B439EmGZDzgg@mail.gmail.com>
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Thu, 17 Dec 2026 22:59:01 +0800
+X-Gm-Features: Aa3M54r5B1TC0va30cW_I7RajS-m0biTiST_q-TAYQD8XnnguKXQ-MlHS1PpCwI
+Message-ID: <CADOC9A9F=Z51BAxYj3PqHV_6X=O_nN8xj_xKFqpww3dz-h1v1Q@mail.gmail.com>
+Subject: Re: [PATCH v3 5/8] regulator: bq257xx: Add SC8886/SC8886S OTG voltage
+ range support
+To: Weihong Guan <weihong.guan@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, mfd@lists.linux.dev, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 17, 2026 at 09:05:10AM +0000, syzbot wrote:
-> From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-> 
-> When a user writes a file path to a configfs attribute (such as the
-> lun.0/file attribute of the USB mass storage gadget) and the path resolves
-> to the same configfs filesystem, lockdep reports a recursive acquisition of
-> the sb_writers lock on the same superblock. Because configfs attributes are
-> regular files, vfs_write() acquires sb_writers via file_start_write() for
-> the configfs superblock before invoking the store handler. The call chain
-> vfs_write() into configfs_write_iter(), fsg_store_file(), fsg_lun_open(),
-> filp_open(), and mnt_want_write() then attempts to acquire sb_writers again
-> on the same superblock. Because configfs and sysfs cannot be frozen, this
-> report is a lockdep violation rather than an actual hang.
-> 
-> Fix this in fsg_lun_open() by resolving the filename up front with
-> kern_path() and validating that the target inode is a regular file or block
-> device before opening it. The resolved path is then opened with
-> file_open_root() instead of filp_open() and released with path_put(), and
-> rc is explicitly set to -EINVAL if the opened file is not readable.
-> 
-> Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
-> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-> Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
-> Link: https://syzkaller.appspot.com/ai_job?id=51bc4b0c-018c-49b6-ba27-c5a411bdae5b
-> Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-> 
-> ---
-> diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
-> index 75831f2c7..aa0b70f7f 100644
-> --- a/drivers/usb/gadget/function/storage_common.c
-> +++ b/drivers/usb/gadget/function/storage_common.c
-> @@ -24,6 +24,7 @@
->  #include <linux/file.h>
->  #include <linux/fs.h>
->  #include <linux/kstrtox.h>
-> +#include <linux/namei.h>
->  #include <linux/usb/composite.h>
->  
->  #include "storage_common.h"
-> @@ -180,23 +181,38 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
->  {
->  	int				ro;
->  	struct file			*filp = NULL;
-> -	int				rc = -EINVAL;
-> +	int				rc;
->  	struct inode			*inode = NULL;
-> +	struct path			path;
->  	loff_t				size;
->  	loff_t				num_sectors;
->  	loff_t				min_sectors;
->  	unsigned int			blkbits;
->  	unsigned int			blksize;
->  
-> +	rc = kern_path(filename, LOOKUP_FOLLOW, &path);
-> +	if (rc) {
-> +		LINFO(curlun, "unable to open backing file: %s\n", filename);
-> +		return rc;
-> +	}
-> +
-> +	inode = d_backing_inode(path.dentry);
-> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
-> +		LINFO(curlun, "invalid file type: %s\n", filename);
-> +		path_put(&path);
-> +		return -EINVAL;
-> +	}
-> +
->  	/* R/W if we can, R/O if we must */
->  	ro = curlun->initially_ro;
->  	if (!ro) {
-> -		filp = filp_open(filename, O_RDWR | O_LARGEFILE, 0);
-> +		filp = file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
->  		if (PTR_ERR(filp) == -EROFS || PTR_ERR(filp) == -EACCES)
->  			ro = 1;
->  	}
->  	if (ro)
-> -		filp = filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
-> +		filp = file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
-> +	path_put(&path);
->  	if (IS_ERR(filp)) {
->  		LINFO(curlun, "unable to open backing file: %s\n", filename);
->  		return PTR_ERR(filp);
-> @@ -206,10 +222,6 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
->  		ro = 1;
->  
->  	inode = filp->f_mapping->host;
-> -	if ((!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))) {
-> -		LINFO(curlun, "invalid file type: %s\n", filename);
-> -		goto out;
-> -	}
+Hi Weihong,
 
-This leaves the driver vulnerable to a TOCTOU failure.  The first check 
-of whether the file is regular or block gets made before the file is 
-opened, so in between a malicious user could change it.
+> > On Tue, Dec 15, 2026 at 10:12:06PM +0800, Jun Yan wrote:
+> > > +     if (option3 & SC8886_OTG_RANGE_LOW)
+> > > +             return field * SC8886_OTG_VOLT_STEP_UV;
+> > > +
+> > > +     return SC8886_OTG_VOLT_OFFSET_UV +
+> > > +            field * SC8886_OTG_VOLT_STEP_UV;
+> >
+> > Hi Jun,
+> >
+> > On the SC8886 here (RK3588 laptop, 7.4-rc6, no regulators node, OTG
+> > never used), with nothing in Linux writing the OTG registers, OTG_VOLT
+> > (0x06) is 0x0000 and ChargeOption3 (0x34) is 0x0030. The range bit is
+> > clear, so this returns SC8886_OTG_VOLT_OFFSET_UV + 0 steps, and
+> > microvolts reads 1.28 V (1280000).
+> >
+> > That is below both SC8886 ranges (minimums 3.00 V low, 4.28 V high).
+> > With "ti,bq25703a" the same register reads as 4.48 V, the bq25703a
+> > minimum. What does the datasheet say the output is for OTG_VOLT values
+> > below the selected range's minimum? If it clamps, the getter could
+> > report that; if not, probe may want to program a valid value. I haven't
+> > enabled OTG to measure it. Here it only shows in sysfs: no consumer, no
+> > constraints.
+> >
+>
+> You're correct. The SC8886 datasheet states:
+>
+>     OTG voltage ranges from 3000mV to 20800mV, with 8mV resolution.
+>     Any OTG voltage command which is not among 3000mV to 20800mV
+>     is ignored.
+>
+> When the range bit is clear and OTG_VOLT (0x06) is 0x0000,
+> we should return 0V in this case.
+>
 
-There's very little overhead in doing this second check.  You might as 
-well keep it.
+Sorry, my previous reply was wrong.
 
-Alan Stern
+The register holds an out-of-range DAC command that the hardware ignores,
+so the voltage has not been set yet.
+include/linux/regulator/driver.h documents .get_voltage as:
+    return -ENOTRECOVERABLE if regulator can't be read at bootup and
+    hasn't been set yet.
+
+That matches this case, so returning -ENOTRECOVERABLE is more appropriate.
+Regulator core then programs a valid voltage from the DT constraints
+during probe.
+
+Thanks for testing and catching this.
+
+Regards,
+Jun
