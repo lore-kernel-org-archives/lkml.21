@@ -1,95 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539705;
-	b=xj09gixUDwDhx4A9HjRpWJFYlDiWtuW6QD+4XNFYOGVQ++yX6bBZe4Yj+OK2Utsr3m/q
-	 gNMjpHw2vj8UeRr5xjyi+hVuKLBRdC/dSUO+NvvTGBcndqZRp4ya8oaWkO2nRLPqXKtTS
-	 9RrqT7uZ3t+PbBhHh8skyeEEQvxniduHjU9i/Rjsbwrqbrcmu1ZscqfiSr6bZEHbk6DM7
-	 /5QJlWrmtGwn1iPxGxZxux21zBIpJbAb8JlqQYK40x+bwW48+Wv5ONBC39mOsJFJP6cJs
-	 OMXc/RMPJh8od3UREdc482h+jhDU7SR2q8Tjrm/COdqkg8ngk4ryKtojQPYUFJSz13w==
+	t=1797539725;
+	b=4aBc2yvtq9vaYTvL4mZcglBZGSd7xcwVgfvl0uBBLWfRf9ZpkZAbJ7CGFgM+zQn7ngNC
+	 1cbJgCWA+TBI/fMtcyXXciwLQcoTea4/C68ekrWK7PqM0VY8ivDmo8moXbJiDBtpc59EL
+	 4cHL+qOD49wj49c1ZPAVMtMYHe2QC668dzOO6UGjFfkpCw56OFkxLXNsaWNhOWiyZtD4U
+	 LT9vEUUnePbWpjA7Qe3nAR+41ARqPNw6Rar9G/qrE9UShlKVGKrN2JUbzfWYkq5R2AH9E
+	 AD8LrZufWuIMhbLDJjXzBiDRRHNozp4c9nphURVuS+XSr9cmSGHxVsiTYRvnXfol3Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539705;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EWltVGc39HYDrMJT4lfOJ+1bSz2EDeHn7IrTuXhxuoA=;
-	b=UN+dUAfHhGXEi9ZgzafnY7X4O1K6krQuLF9ZqJBOlBqmGH+KWPsrGy783sOQLBOXe7L0
-	 uRtbDTnqF+GPQxeaamNeUqLPy/GIzh1rktjotWElfXYep+bcEzAsWvdUjYc3nYCKipaGc
-	 jiPivgyrmzfetcc1fkSzJoUrUmIdO9T5ZbfdIS/hJTVkdy/9gQ4K1ATk/FrkNLgLW5+mZ
-	 J9mm2ldapB2ahRVea46hOYLye/xKqVZ6Wng1MRdxcdc2b61NIIjol838KxCPjeoYoxJRs
-	 LRABEduyPP2Lup8KeNOIwr3hrbuJ8hbsCBS1ZKQu2UDLdifGbeyAgXg7FJG3fU+bMsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539725;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FkHqINElC7GlF55hGDILrm9tPQbUd6SgGE/Sx5yPyts=;
+	b=EDmAdzzy2difcg6ZKBT6B0zbMz7iX29sdqfRf+BRdn/JwvviPAvzMTq5NqBvFbMFnupA
+	 0ZTrIkTJtmVuYBJA2UoW4NMNou5cVUVcRENU4q/tSY4a5glvO0pj2Ir2leEdAXPlbPmMs
+	 JOSRgV8NzWMcXofIYJessWmPPu6yYqHFOmjvwOnxsB7DLqYFNH5ingeQmW8FB7XDrhvsT
+	 t+qkHP6NwT3JOqiLvCyYEmU3I2skMpHs+fQCRnNFKQ5Fx6G3gkXkRufDtK6Isif0oiP3A
+	 GeVMWvcnDZN54vLbsHEaNsuSO2mbo+PYudyWjfroo10ilUNR6C3Ltm+UwbaxKzJdTYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h5jrhLqQ;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV2dlONj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568CA606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 568CA606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0586606A31D;
+	Thu, 17 Dec 2026 20:35:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h5jrhLqQ
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so12263095e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:35:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797539704; x=1798144504; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EWltVGc39HYDrMJT4lfOJ+1bSz2EDeHn7IrTuXhxuoA=;
-        b=h5jrhLqQcal96WrJ1hZKRy0B/5b0l/B6mK9/Ql19MgkCBkbjR0hiPo3u7fAnmWru3K
-         cFJjCn2T1E7bhWc51KHD6j0asJOhRFBtWhzV7ShOp96e93M3DoqFbwHWUPT1vM/12Ag2
-         iWOvQicSyQliwRYh2d4tSZVU8xdAJ5y/8rzstaPMezBXtST/HR6cparzKoJYDdOKCMAs
-         2zU6ICbGvsjc/Gi7aqPaAitM7hojXvfkn3Ax9DsYmPjXvMryqdG1wFIAqqz+pYbcnL0T
-         jiyFWvcy3GRTJ9k7kVyJeTUsN7lDnDmmvNQ2fjIv0mBVJ3S+69Ys50ic2xevyVcpwaEz
-         effg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797539704; x=1798144504;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EWltVGc39HYDrMJT4lfOJ+1bSz2EDeHn7IrTuXhxuoA=;
-        b=cr+teizbHLs1h0tWkx+iGy0POU52XQ4Zz5OpDsnbajBV02kgaCf9EdFtzz53qC/To+
-         rKo3twb9f6pU/gArXRjLtaBG2ZFGQ3QaGbRCBJ6XK8Uc/lVPiYndEoUnSvE4WoGRfyD4
-         8vRexP+tU9l4KjSliyTFyA/0pwhrnLtAI0D8BPOaB2DZHhZZBWTgTm7myPwkDOtilTGK
-         jVgOvBtfEpDyLDStiO2qJzgNTSmlu3dYUX2OwTE6HZHh+X6aaWShsy+gAybTWgPwXc36
-         jKcvqx/7VYigCKQqt+XRKpKMk6NGNF/RvtYgeWRWGnJzXnP4uSPRbFFVLn/psmRY8Zru
-         fzVQ==
-X-Forwarded-Encrypted: i=1; AL+hErFy8hCUwuoi6y/OLSiF71/thzhDLd+LXNH3307r7/lEnAbMQWMJtitK1Bgh/Va1D6Q/QRgytFwoetbj1Nc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcqWJF/fYpqSuHAi5W+sug/C/9vttKGMQEveEnJL+RMKOgkfGU
-	v5FVMOYXuaN0Wg4pGsv+GzkVN0aJxbiOlE5JG9MWOEncqcblu/JAHRqWCvzpIFLP
-X-Gm-Gg: AZFdTZfk/Id/jene+IaOUNj1s/gEZ/sv+DKCCSsUzCQN7W8B6yvsSXUwabq/zOz4bTw
-	z7xKiquSPcWlkm+TRSoSfspR0ApdMJxisTS9UvtyNdN07hy4j23W7bp4geU2nDFkSwKoTnFsg23
-	9qPgesjqggih347/5PKLCwFn89YscGS9oWTVHIaeHG8CwJDfbrzRMW7Qba7DFUdyoGODro8vhRd
-	kaGdSaWhvvUOS8gmMd6EHQucarJpSGXsjKvYiZ5uy8QzZ4fXBAWs80NXSI+jpdh+7aRPsqX7zEK
-	g1Odpn9PNnkny0A0FxezOfNilHCEnMSNAXKI0oRPrMpe1gT6FHYTgFH16P9OUWREIA65kr+nZNB
-	L/GcMZy5/uoBopBKKat78KJN9rANa10raOab6nw+0uKnoe0p7zhTYGtBXWQfSpcJLRe1MRFZsG7
-	Yllt/s4RgaydIYDtoxlu0WF4jZblPaoyA+7kP2jx0z1evm43/0UTU9ypvAT9vH72JO5k7ofrV2I
-	O0Ceb0O6R/TGdluxotdyivWolu5bWRINUvSAWoLrgdsewTffvMAHYMNdL9QsNYLDqmpP+RaBku2
-	foD9n+BnC2hjVAl/cW8KpWu+kTDw0l0fhSH2KLq/oOwjDVIrxcs+pc0c29rXLRx34xg=
-X-Received: by 2002:a05:600c:3f07:b0:4bd:9166:4634 with SMTP id 5b1f17b1804b1-4bd9e0bf808mr53672725e9.18.1797539703618;
-        Thu, 17 Dec 2026 12:35:03 -0800 (PST)
-Received: from Matej-PC (Cust-249-48.Ada-Net.cz. [95.140.249.48])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm336659785e9.15.2026.12.17.12.35.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 12:35:03 -0800 (PST)
-From: =?UTF-8?q?Mat=C4=9Bj=20P=C3=A1cl?= <matej.pacl@gmail.com>
-To: Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Mat=C4=9Bj=20P=C3=A1cl?= <matej.pacl@gmail.com>
-Subject: [PATCH] staging: fbtft: fb_ra8875: return -EINVAL instead of -1
-Date: Thu, 17 Dec 2026 21:34:38 +0100
-Message-ID: <20261217203438.79842-1-matej.pacl@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV2dlONj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C681F000D9;
+	Thu, 17 Dec 2026 20:35:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797539725;
+	bh=FkHqINElC7GlF55hGDILrm9tPQbUd6SgGE/Sx5yPyts=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SV2dlONjJ8QykNHcWj14UegunxQDtxWmKNTdrK7oqfS6zutEIyyt3GqSXzTiy9/Sc
+	 0XATVwcy6ERl9q7e0aukvttYlkbmBHWvHbNfJbY8X0an3EtQpwE5NZ48sEwJfPN7UR
+	 w3JPU1+/9l8+NDFKRNep6DJzhfXUX1l/P+Pj1n/Bvxcm0YpbDHON7r48sws3bOgjFV
+	 PE4B/XlEHaGbv0+lrIlmoQY8XY0TynW9VFMyhjP6Y+LBJNZgXYpBB+RQmy3CN8zUzQ
+	 aX38n61UiAGdz8JbuPPjEGambKgPe41BKchyjTyBDwYKE855L6InnNGWmyqCG5YTgB
+	 HLXYU4Tm2/VfA==
+Date: Thu, 17 Dec 2026 20:35:19 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Michal Gorlas <michal.gorlas@9elements.com>
+Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Po-Yu Chuang <ratbert@faraday-tech.com>,
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next v4 4/6] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+Message-ID: <20261217-astronomy-purging-899802e8aeab@spud>
+References: <20261217-umac-v4-0-5b09ed224277@9elements.com>
+ <20261217-umac-v4-4-5b09ed224277@9elements.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,50 +71,224 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qhvTKX1xJNya0Xc+"
+Content-Disposition: inline
+In-Reply-To: <20261217-umac-v4-4-5b09ed224277@9elements.com>
 
-write_spi() and init_display() currently return -1 on error, which
-corresponds to -EPERM. Return -EINVAL instead to match standard kernel
-error-reporting conventions and other fbtft drivers.
+--qhvTKX1xJNya0Xc+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Also include <linux/errno.h> explicitly for EINVAL.
+On Thu, Dec 17, 2026 at 06:23:39PM +0100, Michal Gorlas wrote:
+> From: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
+>=20
+> Add device tree bindings for the HPE GXP UMAC Ethernet controller and
+> its associated MDIO bus. The GXP SoC is used as the BMC in HPE ProLiant
+> Gen10 and Gen11 servers.
+>=20
+> The GXP includes two UMAC Ethernet controllers:
+> - One connected to an external PHY for dedicated BMC management
+> - One using NC-SI for sideband communication with the host NIC
+>=20
+> The UMAC reaches an external SGMII PHY through an internal SGMII PCS,
+> accessed through a Clause 22 register on a UMAC MDIO bus.
+>=20
+> The PCS sits on the NC-SI UMAC's MDIO bus, which shares that UMAC's reset.
+>=20
+> Signed-off-by: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
+> Co-developed-by: Michal Gorlas <michal.gorlas@9elements.com>
+> Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
 
-Signed-off-by: Matěj Pácl <matej.pacl@gmail.com>
----
- drivers/staging/fbtft/fb_ra8875.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+I (still) find it hard to believe that this device has no clock inputs.
+There are several HPE people on CC, they need to confirm that there
+genuinely are none.
 
-diff --git a/drivers/staging/fbtft/fb_ra8875.c b/drivers/staging/fbtft/fb_ra8875.c
-index 0ab1de664..04b3ba620 100644
---- a/drivers/staging/fbtft/fb_ra8875.c
-+++ b/drivers/staging/fbtft/fb_ra8875.c
-@@ -6,6 +6,7 @@
- 
- #include <linux/module.h>
- #include <linux/kernel.h>
-+#include <linux/errno.h>
- #include <linux/init.h>
- #include <linux/delay.h>
- 
-@@ -29,7 +30,7 @@ static int write_spi(struct fbtft_par *par, void *buf, size_t len)
- 	if (!par->spi) {
- 		dev_err(par->info->device,
- 			"%s: par->spi is unexpectedly NULL\n", __func__);
--		return -1;
-+		return -EINVAL;
- 	}
- 
- 	spi_message_init(&m);
-@@ -144,7 +145,7 @@ static int init_display(struct fbtft_par *par)
- 		write_reg(par, 0x1F, 0x01);
- 	} else {
- 		dev_err(par->info->device, "display size is not supported!!");
--		return -1;
-+		return -EINVAL;
- 	}
- 
- 	/* PWM clock */
--- 
-2.56.1
+Thanks,
+Conor.
 
+> ---
+>  .../devicetree/bindings/net/hpe,gxp-umac.yaml      | 151 +++++++++++++++=
+++++++
+>  1 file changed, 151 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/Do=
+cumentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+> new file mode 100644
+> index 000000000000..29e0277af8c9
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+> @@ -0,0 +1,151 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/hpe,gxp-umac.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: HPE GXP UMAC Ethernet Controller
+> +
+> +maintainers:
+> +  - Marcello Sylvester Bauer <marcello.bauer@9elements.com>
+> +
+> +description:
+> +  The HPE GXP SoC includes two UMAC ethernet controllers for BMC
+> +  network connectivity. One is typically connected to an external
+> +  Marvell PHY for dedicated management and the other uses NCSI
+> +  for sideband communication with the host NIC.
+> +
+> +properties:
+> +  compatible:
+> +    const: hpe,gxp-umac
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  resets:
+> +    maxItems: 1
+> +    description:
+> +      Reset line of the UMAC block. The line also includes UMAC's MDIO c=
+ontroller.
+> +
+> +  phy-handle:
+> +    description: Reference to the external PHY
+> +
+> +  phy-mode:
+> +    const: sgmii
+> +
+> +  phy-connection-type: false
+> +
+> +  fixed-link: false
+> +
+> +  managed: false
+> +
+> +  pcs-handle:
+> +    maxItems: 1
+> +    description: Phandle to the internal SGMII PCS
+> +
+> +  mdio:
+> +    $ref: mdio.yaml#
+> +    unevaluatedProperties: false
+> +
+> +    properties:
+> +      clock-frequency: false
+> +      suppress-preamble: false
+> +
+> +    patternProperties:
+> +      '^ethernet-pcs@[0-9a-f]+$':
+> +        type: object
+> +        description:
+> +          Internal SGMII PCS bridging a GXP UMAC to an external SGMII PH=
+Y,
+> +          accessed through a Clause 22 register set. The internal SGMII
+> +          PCS used by the PHY-connected UMAC sits on the NC-SI UMAC's MD=
+IO
+> +          bus, which shares that UMAC's reset. The NC-SI UMAC's MDIO hol=
+ds
+> +          two SGMII PCS.
+> +
+> +        properties:
+> +          compatible:
+> +            const: hpe,gxp-umac-pcs
+> +
+> +          reg:
+> +            maxItems: 1
+> +
+> +        required:
+> +          - compatible
+> +          - reg
+> +
+> +        additionalProperties: false
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - resets
+> +  - mdio
+> +
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
+> +  - if:
+> +      required:
+> +        - use-ncsi
+> +    then:
+> +      properties:
+> +        phy-mode: false
+> +        phy-handle: false
+> +        pcs-handle: false
+> +    else:
+> +      required:
+> +        - phy-mode
+> +        - phy-handle
+> +        - pcs-handle
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    ethernet@c0004000 {
+> +        compatible =3D "hpe,gxp-umac";
+> +        reg =3D <0xc0004000 0x100>;
+> +        interrupts =3D <10>;
+> +        resets =3D <&gxp_rst 2>;
+> +        nvmem-cells =3D <&mac0>;
+> +        nvmem-cell-names =3D "mac-address";
+> +        phy-handle =3D <&ext_phy0>;
+> +        pcs-handle =3D <&int_pcs0>;
+> +        phy-mode =3D "sgmii";
+> +
+> +        mdio {
+> +            #address-cells =3D <1>;
+> +            #size-cells =3D <0>;
+> +
+> +            ext_phy0: ethernet-phy@0 {
+> +                reg =3D <0>;
+> +            };
+> +        };
+> +    };
+> +
+> +    ethernet@c0005000 {
+> +        compatible =3D "hpe,gxp-umac";
+> +        reg =3D <0xc0005000 0x100>;
+> +        interrupts =3D <11>;
+> +        resets =3D <&gxp_rst 7>;
+> +        nvmem-cells =3D <&mac1>;
+> +        nvmem-cell-names =3D "mac-address";
+> +        use-ncsi;
+> +
+> +        mdio {
+> +            #address-cells =3D <1>;
+> +            #size-cells =3D <0>;
+> +
+> +            int_pcs0: ethernet-pcs@0 {
+> +                compatible =3D "hpe,gxp-umac-pcs";
+> +                reg =3D <0>;
+> +            };
+> +
+> +            ethernet-pcs@1 {
+> +                compatible =3D "hpe,gxp-umac-pcs";
+> +                reg =3D <1>;
+> +            };
+> +        };
+> +    };
+>=20
+> --=20
+> 2.56.1
+>=20
+
+--qhvTKX1xJNya0Xc+
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRHhwAKCRB4tDGHoIJi
+0jVRAP9AcUQkU6WgzokN9s1RV7bDrFOtFsVk6kzy3DhissFqOgEAowiuDpvFebBW
+8N7GHZB1m2gqZB/oNjK8g73G91OWagU=
+=fK4b
+-----END PGP SIGNATURE-----
+
+--qhvTKX1xJNya0Xc+--
