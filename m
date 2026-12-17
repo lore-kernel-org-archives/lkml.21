@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530683;
-	b=DNcnr7/AlCWaRXH3E6wEmMRtp33hAzEIAcX9rJWGqKjTqshUknuMya4YqLscnQszyKrJ
-	 AV9ApXjylu305KlZABiDdSmAqPVhOS2oAZdC3gPl5MiekfaxDj0bdXBUcptjDcv65T24R
-	 6YE7eQ98mFRgMozeGMAxL1Ukly5mONUeQGQPhscrq29SrRJJ7Miwipe/EnEpGp75FWILl
-	 U/PfDm1BmnVK1zu0YJ72lArYc52fGT/CxO4ZlxbAErQrTU00SQe3G5lLSJd18MWNOLPqC
-	 N+13UHe3Dmu1lPLQIeidcyh12r1PfjVurR0PyG9mKAOLUtfKizFQbAoxy00/ONJrkJA==
+	t=1797530686;
+	b=cHfeqMS1kurOoL6t86XIx4nMFGViEqVVdz/JSLltLajoiQcDB79FFmgIFtAa8HkEh0R+
+	 6qA7vBUwYeFOhaoqa3AMNmgSJfgGNFizUDDDO2Pi4pYKs+3VT6pl0ZYAqKAVRMzEwdXZ/
+	 AxyDvMjZkVu/G4LmcE/rmpJ8vOXEvFZsVZBsp+758YmQDGAHavD7/A4R2K1b0lMPA+29e
+	 RiQWbDPc3OPBD0feX+F8WB+Xhah2ypKlBqsprVQAK8uIjYX+6hk+zTTyIxL1VB+tu+7T7
+	 8j18E+JZYAKQ0AjYfOTrcpH9MryS1cRl6IDj19UIuYECcl/LVyri4R5ZqkvvzgzFgUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530683;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Gr6fdv8j9bHEJpdV4H+/tJcv1MGX6FcfN3RBg9SRvsQ=;
-	b=Rca+dv+ioIGlaxVe6dt83/CLAwbOtOhSLcxcBTIb33SElomIFPyxYsEQx5w7kMtbVlRq
-	 sO0nyPSk/hTncYbgLd1wfTEGGd72nj/v331hSCLhdkdHelLmTXPmLec7c/Qh2H4NzIM3a
-	 wBR6mNgk+xenX/x2Fmfu272yO5oa0La49+RDGnQMF4VbRxJUtWkVt+OrGoP8q+qJ/EjmP
-	 kGRy7VjsyLTG0s5vYm42dBVoes4nYxt0wlSRY1di7USsqc0bNjrEeDhcDvDxvCs37fSIB
-	 kHVQ8O5V+OHF3QTqQzTrN0wzsoGWxaUrBTB7c+i/fGDmmVwQLq/q7oReC6pyHSnvVTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530686;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=UFwC6B9pck0d0QFmw4jrxNUZSo2qcUvw858QHkqby74=;
+	b=S9loIRXNF8qQrsnPd4aFlkW+JhKyfaBtTrvdbAG/Du5QTjASRvFjF/7dPXjiu7tTaJdA
+	 n4lCJCUbbVzItsSBXsVl+pKepQwEfMIyUQH3i2wubJbZiTYSeoUNC2CfK8r9B917j3/K7
+	 UEzNq0v8jfX9bbopfmCFKWgF9QDK9J18fw9PpZnPfAHOKa1Tt7BO0e7b8G5XoOZqWiXfz
+	 q7ZuDzRzax7QcEOpP+4seVZEK/ARWkdSpalGpAWSWNuhkhCIAe080bk/V/0ayXVvDNNdm
+	 C+b3cFOpLFZNlPv93yJYe/OGjcx4cZrLEOF4dB6RZSPDuRpt/pwirkACQBnzv78a9bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBdV9k2i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzbpiV6O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D78606A686;
-	Thu, 17 Dec 2026 18:04:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7245606A32D;
+	Thu, 17 Dec 2026 18:04:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBdV9k2i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4B551F000D9;
-	Thu, 17 Dec 2026 18:04:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzbpiV6O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47B091F000E7;
+	Thu, 17 Dec 2026 18:04:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530683;
-	bh=Gr6fdv8j9bHEJpdV4H+/tJcv1MGX6FcfN3RBg9SRvsQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZBdV9k2iq3ix+q5wu7/IYgiQHINeUZuaEMtm0mQx9QBUqn7v52ORuUW2yIakwXbss
-	 U9iEmyobAIBaGSXV61ZhgyY5aSuQQcMEF7sKt6S7jvDC6G9aoCGn2NyDbFAiUYBRt0
-	 M/FXqCgqZrGSW7PSu0GEc+Qxx+ym2z3St52F6Juy0BB8hdBzbjHNZ4ge11lsBIGcaH
-	 I0ChdTPYG4YUl8n5mDGDlejIgKNEU1mNkQ5opl7hnlpdyY70Zekpx7GE5W5Gi35dow
-	 u7mb6fY9JH8h+ldvbKqmj+Si4XEzPmwzAYurl7COElllt94PvapYX++enQdc8N+9l/
-	 JJOQzTs2p3iLw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Sathya Prakash <sathya.prakash@broadcom.com>,
-	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
-	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
-	Ranjan Kumar <ranjan.kumar@broadcom.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	MPT-FusionLinux.pdl@avagotech.com,
-	Nagalakshmi Nandigama <Nagalakshmi.Nandigama@lsi.com>,
-	James Bottomley <JBottomley@Parallels.com>,
-	MPT-FusionLinux.pdl@broadcom.com,
-	linux-scsi@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 09/12] scsi: mpt3sas: Clear diag_buffer pointer after freeing on resize
-Date: Thu, 17 Dec 2026 18:01:50 +0000
-Message-ID: <20261217180314.3449707-10-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-In-Reply-To: <20261217180314.3449707-1-lee@kernel.org>
-References: <20261217180314.3449707-1-lee@kernel.org>
+	s=k20260515; t=1797530686;
+	bh=UFwC6B9pck0d0QFmw4jrxNUZSo2qcUvw858QHkqby74=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KzbpiV6OJaFLMwDNj0lwHT5YUCp2sBunRY8JTQXrTncBgZXE+l0WmweieCXCNNW8N
+	 6mxb1UOu7YPF54Il9GWuUn08PtkJhGN3HEeAt1oQ3N6wG9DakCB0bXXgaDlIRc0LS9
+	 frhiahsf5Ljzt177DCPjrEZTN1ZFYxgXoEQFLq8xIHIEaHcNNreNMnIavFU6G5Oynd
+	 TjWUZEVD3BA7iY7uf5je26ZD61HFK972nI+AgA19H39E5oVCMtNUgDCH/TwuDbA8d+
+	 AvcGxQi3cOo02MvWbxsChIE9v/197Lu7gbYJ/tARkNRgQimLwRAR9nZlCv8WJMxAwc
+	 CjV5/L0LAelAw==
+Message-ID: <sashiko-outbox-275860@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v5 5/8] net: xilinx: tsn: bring up the endpoint
+ MCDMA channels
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Neeli" <srinivas.neeli@amd.com>
+Cc: devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261216-patches_v2_external-v5-5-94be9c41fec7@amd.com>
+References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
+ <20261216-patches_v2_external-v5-5-94be9c41fec7@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,44 +61,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 18:04:45 +0000
 
-When re-registering a diagnostic buffer with a different size in
-_ctl_diag_register_2(), the old DMA buffer is freed and only the local
-request_data pointer is cleared.  If the subsequent dma_alloc_coherent()
-fails, ioc->diag_buffer[buffer_type] remains dangling and is double-freed
-on the next registration or during driver teardown.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] net: xilinx: tsn: per-slot ring allocs and oversized
+  skbuf_dma_descriptor
+--
 
-Clear ioc->diag_buffer[buffer_type] immediately after freeing the old
-coherent buffer.
+commit 477368a84b9a9d8b7554326815fbdf1c83644002
+Author: Srinivas Neeli <srinivas.neeli@amd.com>
 
-Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
-Closes: https://sashiko.dev/#/bug/linux-e5767ddd-1317-465f-a4cf-1601a3f6ee4b
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+net: xilinx: tsn: bring up the endpoint MCDMA channels
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
+This commit requests and resets the MCDMA channels during probe, and
+allocates and tears down per-channel SKB descriptor rings on ndo_open()
+and ndo_stop().
 
-v1 => v2:
- - Rebase onto scsi/for-next (no functional change)
+> diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c b/drivers/ne=
+t/ethernet/xilinx/tsn/xilinx_tsn_ep.c
+> index 9458db38255d4..52d2da04a5d88 100644
+> --- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
+> +++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
+[ ... ]
+> @@ -31,6 +36,47 @@
+> +struct skbuf_dma_descriptor {
+> +	struct scatterlist sgl[MAX_SKB_FRAGS + 1];
+> +	struct dma_async_tx_descriptor *desc;
+> +	dma_addr_t dma_address;
+> +	struct sk_buff *skb;
+> +	int sg_len;
+> +};
+[ ... ]
+> @@ -88,6 +167,228 @@ static const struct ethtool_ops ep_ethtool_ops =3D {
+> +static struct xlnx_tsn_ep_dma_chan *
+> +ep_alloc_dma_chan(struct xlnx_tsn_ep *ep, struct dma_chan *dma_chan,
+> +		  bool is_tx, int ring_size)
+> +{
+> +	struct xlnx_tsn_ep_dma_chan *chan;
+> +	int i;
+> +
+> +	chan =3D kzalloc_obj(*chan);
+> +	if (!chan)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	chan->chan =3D dma_chan;
+> +
+> +	chan->skb_ring =3D kcalloc(ring_size, sizeof(*chan->skb_ring), GFP_KERN=
+EL);
+> +	if (!chan->skb_ring) {
+> +		kfree(chan);
+> +		return ERR_PTR(-ENOMEM);
+> +	}
+> +
+> +	for (i =3D 0; i < ring_size; i++) {
+> +		chan->skb_ring[i] =3D kzalloc_obj(*chan->skb_ring[i]);
 
- drivers/scsi/mpt3sas/mpt3sas_ctl.c | 1 +
- 1 file changed, 1 insertion(+)
+[Severity: Low]
+Can tx_chans, rx_chans, and skb_ring use flat contiguous arrays instead of
+pointer arrays with per-slot kzalloc_obj() allocations, and can RX slots
+avoid embedding the full TX scatterlist?
 
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_ctl.c b/drivers/scsi/mpt3sas/mpt3sas_ctl.c
-index cce81ba6d420..a9456e802871 100644
---- a/drivers/scsi/mpt3sas/mpt3sas_ctl.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_ctl.c
-@@ -1796,6 +1796,7 @@ _ctl_diag_register_2(struct MPT3SAS_ADAPTER *ioc,
- 					ioc->diag_buffer_sz[buffer_type],
- 					request_data, request_data_dma);
- 			request_data = NULL;
-+			ioc->diag_buffer[buffer_type] = NULL;
- 		}
- 	}
- 
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+With 8 TX queues of 64 slots and 8 RX queues of 128 slots, ep_open() makes
+1,570 separate allocations and ep_stop() makes 1,570 kfree() calls, with
+nested unwind loops in ep_init_dmaengine() and ep_alloc_dma_chan().
 
+On 64-bit platforms with CONFIG_NEED_SG_DMA_LENGTH, skbuf_dma_descriptor
+is 608 bytes, so each kzalloc_obj() rounds up to kmalloc-1k (~1.5 MiB per
+interface, or ~3 MiB with CONFIG_MAX_SKB_FRAGS=3D45).  RX slots only map a
+single linear buffer, leaving sgl[1..MAX_SKB_FRAGS] unused on RX.
+
+Placing sgl[] at offset 0 also pushes desc, dma_address, skb, and sg_len
+9+ cachelines past sgl[0], splitting hot fields across distant cachelines
+on top of two pointer indirections.  Flat arrays with hot fields before
+sgl[] (and a smaller RX descriptor) avoid the slab waste and indirection.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-patches_v2=
+_external-v5-0-94be9c41fec7@amd.com?part=3D5
