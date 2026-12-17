@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526222;
-	b=w+7xCOwXYvpkXAWzW4N7Ff7MNSvtINvVd4cNssIARCZerGO84LulDwZw72OGIy1uFR5m
-	 zUuqS9vypvC/fBhCNjipFsqFve5v1/G7dXpXSlANf8aarF15wqdKDQGjFdDUBYM5yde40
-	 ZVuxRnOp7HcTv6yO0CeO7xiyxr/f18DG7rCgxcef9F6wRFtez2lU12EmDSiCsf9YQAI+p
-	 aJVPEXIKBn8oaU/x10wqRAucSwhO4UJkCY1axhbGZ65Mi9BEwK7orcGt8xbTM/Y0AZzfP
-	 aPhuq0zLADNa6mZEl3K6IUgKz1IwjxLg9rxgAr9/ns1QMMu2MOvYkJMWMUMR5+PwL6w==
+	t=1797526225;
+	b=3//e5b5AN9Dq49OMumNFN1Rkt62yBqZfsXqCZEFjO4DdjF5Kt42gvytEOc3t47Omlgya
+	 mZqkaOz6RWbmE+qr08HQ2D1MWGlZ51qz/5kjciYS8AWqmjCbzb/aGy47bQgoKMRblCsEM
+	 gc2USRxKy74C/kHSyuaqnIEx54GMBXZJb1D0NPjncFBsaSDLvL2mZ6jbnZWCjp3EjZifg
+	 Z+q1XRaGRzQMvHKalJTBKNJ+mC0jF0BmhDtVsd7HblmbCBnTHi+3GKvH/LfYNMHitusLA
+	 zY/F0wzq3mPIGjSikqdWJjW649OV3DgtauJ8SZlAEc4oKXr8a4PO8A4NiVmqD10d09A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526225;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Tg1Jmz6m1gGdJM7rwUsx8P9bCB34SfNwZawl1W1C2yM=;
-	b=1EWYPCzWwkkAy6YrS1CZ/aOAXiiPy/7nd+lESGP9rgjnGyeSZISJvXCiZUlin1dRG8me
-	 vJc+5NIkxqquqW1B+7njE264sCO0fXFEnq+Vx1Bg6uuKzAIlm/Cb0JiVafpka+jmdSFV/
-	 olmrLieQVZ/AgybQA63AHw5zJEsdH5iRX2ooTddmKHODa4Nwir5JVIa2pQl3Mul9Ta+6v
-	 8WBoplAOYPf+yrIdBAqsd/oeM4N8zjiq4FsuaprdxiPvie9Ldh1rvd6M2O4TjP8VF4Pls
-	 y0OByNAQT/Lc/lPbdcHwQzG5Wnhc0F0tfeKISstu9a6/YqLxiADKdBxse8MT0WBwIjQ==
+	bh=kAuIF+0Ygx0qglF/scdiM7X+r6l6U8TCyvkLvQX926k=;
+	b=FtRDeN7pJj9CBWOh2scfZaNOyHbo9GV5Ye10TLGnTjlTVZcQQhoGUU7ymffZQZk/Mxeq
+	 L1VIUF+xX7cXaX47a1TcwPeJhlmMq3H2qBEFCCRy0I32WcL+/srq406MA3KvsBlfrlYFx
+	 7VFAItbPMMEDYymzeEm5jKMdShHaV3yPJAwRZWXqaeLOwGBa+K1iooBjObliRf/g+WUHK
+	 Z0EcjK0MPE22EWD1JMtgInGisbq8EqQyBu4Qwhh7u3TkL/yWWumCQ4p+e7kIq0evU5w+3
+	 DKCJ6q1JrjVuXmpB1UPMVvU3tIJYOD0w8iNqfRaVvmPC5F1IOgVi6jQDgYefbNZDrBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="eP/MitzY";
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="cUM5/MCp";
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D095F606A33D;
-	Thu, 17 Dec 2026 16:50:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D095F606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E35C606A69F;
+	Thu, 17 Dec 2026 16:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E35C606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=eP/MitzY
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cUM5/MCp
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 36323C59;
-	Thu, 17 Dec 2026 17:47:29 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 10AB21716;
+	Thu, 17 Dec 2026 17:47:32 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797526050;
-	bh=OdxoBMgdJChWbcbCzH6UX6tveqwpflm0OqTm+/3BPbY=;
+	s=mail; t=1797526053;
+	bh=kKfwr8icRvo7v+88ZrFv8YYcOHyH4DrLlxufpQPOLfI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=eP/MitzYH3+k4b5zfNbHJMHPI/zg6et8Louo1hr9sNdEalsi4ZceC2S3ZmlAOtXYh
-	 D6wVbJye8u69+Q+sycE1cKM6NV6W7mgtFbFycpwvU47hJaaYLmz+gnBSgbgKFbLRXp
-	 7E97PiXqWp0RPJ1ElHiIRHmwYKcFOsoVXk/oDIOs=
+	b=cUM5/MCpcKDhOZ1uPT4d4z0x/yvE9qwveWzMOtYdv5W7RR7l3B6pxbN4TbpLh7o7I
+	 iFp6NllHQGA5LSyF76SGF7eESWR/ZTpEFEdtSC/3c0sY/eO+6n48iCozS52Zw/qUPD
+	 +5D8R/jIwke/Vx4+pmJ1xeRKzKfF+JmndM7QON5g=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Thu, 17 Dec 2026 18:49:50 +0200
-Subject: [PATCH v7 02/10] drm/tidss: Remove the unused 'is_enabled'
+Date: Thu, 17 Dec 2026 18:49:52 +0200
+Subject: [PATCH v7 04/10] drm/tidss: oldi: Remove the next bridge check in
+ the bridge attach
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-beagley-ai-display-v7-2-cc226a0642d0@ideasonboard.com>
+Message-Id: <20261217-beagley-ai-display-v7-4-cc226a0642d0@ideasonboard.com>
 References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
 In-Reply-To: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -76,65 +77,53 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1086;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1045;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=OdxoBMgdJChWbcbCzH6UX6tveqwpflm0OqTm+/3BPbY=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLEZwyFeXdudDucUzg3eu/Lq0yCdtKaRwVp+
- 1xuBLeD2c6JAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxAAKCRD6PaqMvJYe
- 9QU1D/9whXHiOblSRPKzIggWPTVxPod9SPB2LYLUTUzvvZg5l3rDF+lQO5p+qPjsf/RV0YHT3b7
- g3LvUi7LWFGTmoINqpp/GG8VV1ppbn6+Wwqe/mX6x7XX6ki575Sfa6zo5qJwTCANy7kDfNHRJxw
- 8gi068S1KlV0DlOxqRTGWBxiVebVmS0CqlBma2bqdkRWCAJLXxfiogOK/9hgj+8g87lbi8EeXA7
- Vax4BTuLU1146hjM/P9ldyGmWn4UFVBt2jMOVjPUukdukgRG+HBy/WfWkL6THWkOSQLWGtBjTH6
- 8rIeImzvoWMd+uaOT1zW87XXMx8pMdjiqARX+OmzU8ojKKMYYNBHVkFLtgATDDNEhPf0G1ZDs23
- hjyQ4ms74CyM2Ty4x6dus0kuhb+34vnT08/eo+eP1wsW+Dvv1gCgkx8zvLqMhp68j2i6kXUFhmh
- j4FFjwtSNerN7XF8Jn2uasEn0xPGaM/e+rRrZ+uGOYJ6IDTCIhUji7FIj5I6A4HOOcnJNJX/8EW
- LtPvOGdikh0c6vrEEB76bQWAm+kkRwXRYJpaJMA9mS5oOuXu8nvrivcqIpLaWnvGYa4YvYWfvco
- VPRVVn5M27iFKqPz76OUQnEtT2Dr7j0zlkEadIYA2OShn4cp90XakraM5gbdwVanE4d4ZjkIYB6
- JuExpL1Pgsyilkw==
+ bh=kKfwr8icRvo7v+88ZrFv8YYcOHyH4DrLlxufpQPOLfI=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLFBvzy3vmeRO87iScjJTQ1LmGX2bigEC5O0
+ seeSWtFXjCJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxQAKCRD6PaqMvJYe
+ 9XO3EACovx9rlCJugwRveuQGSHmzPGg1qccBZm61khBehp/gzdI3B7uFas9SU9Lbk4jpO88L1ua
+ b1mdGiQ0+R4u5YH5kpV7abv0Axm0VhkrAtEwBBpb3tyNcR1hPV1rKUqnAq55HPFHIJznOLrXIxX
+ mgYYTmH7MTJ+ppvlcaS7JJ5Ld2AkuWfIzIy85q2VjC29l4x5Ok9VIjLKa4At1vj4g8kGCnyAont
+ ++iNe8NrT68m67bi5UZ7sHLOh+hYc8w8ypljkfD6WeBryXXr+dtzfryx3aHo0TbFBhUUdShKpL7
+ MOz5o1dPzH0fSnjl1YaBb5W0/s9P67SlPE9YdDqMXaHkHI//bMmHQhpUVStsp+MvTFH9lAUpn/E
+ F5wArMeGKy+RKhomzM1iA+yM/Ww2KBiVCnQ81JmHUNDqbBAxobfEbj5KTbvFy/gdQWcUXsdBv2W
+ 19a/rhFeh3OqFSyI6MhjEmFgvb/k8FkWBDkdDKSj08TV3/241geFyzGcaHNiEx0Q/0iYkoUTw65
+ /mjF4oKYm5tv9TehaZ2pu5Nl7GMYOgTHbuGBqNhQHWfJc+SEfwnvWv/Lsg80rly0lddebv04+iK
+ WFFJ1gq2/Aw03yE8NSomBN318Ht5R+khMgQJbALwYhCh10DMYld82x2X3W9/b6WDQZE8R0I4jXu
+ 11znQ6RXt3E8eGA==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 
-dispc_runtime_resume() sets dispc->is_enabled and dispc_runtime_suspend()
-clears it. Nothing reads the field.
+There should never be a case where tidss_oldi_bridge_attach() is called
+and oldi->next_bridge is NULL, as the oldi init has already failed
+earlier if the next bridge is not found.
 
-Remove the field.
+Remove the check.
 
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_dispc.c | 6 ------
- 1 file changed, 6 deletions(-)
+ drivers/gpu/drm/tidss/tidss_oldi.c | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/tidss_dispc.c
-index 8c4d7e148eb0..9705e25b4b6b 100644
---- a/drivers/gpu/drm/tidss/tidss_dispc.c
-+++ b/drivers/gpu/drm/tidss/tidss_dispc.c
-@@ -407,8 +407,6 @@ struct dispc_device {
- 
- 	struct clk *fclk;
- 
--	bool is_enabled;
--
- 	struct dss_vp_data vp_data[TIDSS_MAX_PORTS];
- 
- 	u32 *fourccs;
-@@ -2721,8 +2719,6 @@ int dispc_runtime_suspend(struct dispc_device *dispc)
+diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
+index bcadf9d124fc..2952774f30ba 100644
+--- a/drivers/gpu/drm/tidss/tidss_oldi.c
++++ b/drivers/gpu/drm/tidss/tidss_oldi.c
+@@ -64,13 +64,6 @@ static int tidss_oldi_bridge_attach(struct drm_bridge *bridge,
  {
- 	dev_dbg(dispc->dev, "suspend\n");
+ 	struct tidss_oldi *oldi = drm_bridge_to_tidss_oldi(bridge);
  
--	dispc->is_enabled = false;
+-	if (!oldi->next_bridge) {
+-		dev_err(oldi->dev,
+-			"%s: OLDI%u Failure attach next bridge\n",
+-			__func__, oldi->oldi_instance);
+-		return -ENODEV;
+-	}
 -
- 	clk_disable_unprepare(dispc->fclk);
- 
- 	return 0;
-@@ -2757,8 +2753,6 @@ int dispc_runtime_resume(struct dispc_device *dispc)
- 
- 	dispc_initial_config(dispc);
- 
--	dispc->is_enabled = true;
--
- 	tidss_irq_resume(dispc->tidss);
- 
- 	return 0;
+ 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
+ 		dev_err(oldi->dev,
+ 			"%s: OLDI%u DRM_BRIDGE_ATTACH_NO_CONNECTOR is mandatory.\n",
 
 -- 
 2.53.0
