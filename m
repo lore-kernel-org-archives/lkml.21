@@ -1,61 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.165
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797481116;
-	b=e1PlJVAYysTYdllA6EtxMSYr1eekyj81DRfwpXtyxNb48QZyAm5+QJ/0pivARfc8vlU+
-	 c+9upK+orlFYDBi/TjGP0zKMJrG0tHNhcfGuUcmWN0SMQy6E21NM09E7QlW4yyHiA79Eh
-	 zwGfIJH+gAIxlhNj8FciY5DLWOiF0ZLeJhKGrgQpunqN9aN+KBlr0/Q75RhZRUPFVfEEF
-	 u8XI2VAy7G/AmElopodSf5MpKeTE4W3wf7VKThoNsXO7dJTHUpydTHb8E9F7mJgXtrfAO
-	 oJ5hRW2EMgTba9a4WdqsLP3DY0n6YpgQp6WW7eVUun3jk99ec1saJg+LJHUTD3X1EoA==
+	t=1797481155;
+	b=z38uFF5oCLEmqX7h92AVqb6gokKwwJwYtlvQCFeUxVYeDSSAF66nHRlvDYIDSGei0D6b
+	 ClSE9OvsLKppEBxZjSHoBTpESjH8yZIPE3L6d/sTJn2iu/jVrvhpNPDa+8g+LKIkZZL7w
+	 yevgmJd4XN/kKcWkeMnoklt3crsMOl8B0dHCoDU1f30bfo6ZSNf89QFHmId7Myd77nMlU
+	 Gsi7hcQGvZTGqLSomKbKmkcy3LWw9qYROY5jgFs92FYbLVqXcyAvpRIOZkN0XCIpgygi6
+	 L9n8elJysz9l3FOpinPkZoQPM83lZjoBVpiH58KL2nFuEMe/2Zn5l7CFAWeoPL6Rxtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797481116;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=uqaJrC49eFA+FE/EKIKmbsVWCynUM+lv3zXuGxS1EeM=;
-	b=HEEjr0htiAxezOInyD5TeBug9SY2XE3IRr3+gKQEt05VfdQEMTuXLykvb0jYrNUXeYtG
-	 MwC2HPvdoGe/HROtkB4+sny/vvZjEJQR9yMJSEQepES/pVMfDJDdGCz9r+De18eljaQPR
-	 pRLoKOnbeSck9ek1qGw3n2nllUG2nee0IlYyLaVcsswrQZWqMebsu8SeZ06no1M+IV659
-	 1Q26r6QwVS5pnmJrLP9KQMguo+PHtg3WolCMiYFvUliB5NpVAcwh9TalCKVTxHUlqJ33p
-	 Q99sXPDZjG0DVxeWgHvw1A7FhVK2aXkU50cEp9pMl1AvTOvZGsN+LbOXXscjjwMjFxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797481155;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Z9/+ak8UFfzz1sdRqfJzHrp3RJMZ4BanxmbgUIXqJvo=;
+	b=GBmL3tW+RU/TYvsAXVGjkTTNPzGwNnaYnhscE08plobnl3C4TL2IO+ougGoemBbriTNy
+	 TEPodP8G0GskftwIcZi7J54uLgf/Gj32UoI1ldBLnYASt8RGNE643W/bEDpY6eV8wG6b8
+	 evZLnidljLlNixM72AEjZPIPCd9zs2zm7G0YYDNIhqsrhsuP0ZtNft2TTXxIqYA+SPmE1
+	 MWsEHFTLSDDLzigRSPz5uqlCWVlVjaZYd8aQ1f8CAMw4dtgv/+qclS+a5g4/MjoDfwJTF
+	 GKwYrrbVBRS/n38thM4QWh1MLkhMEWvKa5AHh4KWlSwmU3ssH6QBSmw01Dn6aRdFh+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXNalXcB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mfthesun.ru;
+	spf=pass smtp.mailfrom=mfthesun.ru;
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=oT4PU1bu;
+	arc=none smtp.remote-ip=51.250.60.165
+Received: from forward105d.mail.yandex.net (forward105d.mail.yandex.net [51.250.60.165])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83526606A31D;
-	Thu, 17 Dec 2026 04:18:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB50C606A31D;
+	Thu, 17 Dec 2026 04:19:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB50C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXNalXcB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00B61F00936;
-	Thu, 17 Dec 2026 04:18:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797481116;
-	bh=uqaJrC49eFA+FE/EKIKmbsVWCynUM+lv3zXuGxS1EeM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nXNalXcBD3RIusbVYKtwMCxcDyVRYyI7PoJRNK2cmeKxwE0LCv6ky2Zn52+5TCjoT
-	 ocBmbyQt0MNCvJHDAUcUkn8l8M3VcSXBtIjDn9ZOsNyJDXdtURVb2c/wmAuMwlFvRv
-	 rYmrvUW2/DMmOnt1ExHoMxr4NRauwnaSxXG2Z6yKP/tc8vTWM6/jjMNCNFPAj3o4Jn
-	 W/RGsBBleYm6QGvRr21E4/2V/4REwBKCzXeBv2ylUZvwQbgYz5CW2QAzmloNXQS5Hv
-	 IyHXe46wrilu4wfQC/pOvscC0qEl6+4/CCnY9XmsbDSZ7il5qETuv10416B+PGozr7
-	 UQixvUq2aCvmw==
-Date: Wed, 16 Dec 2026 20:18:34 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: Re: [PATCH v7 04/29] perf dso: Use rw_semaphore for dso_data locking
-Message-ID: <ayNiml14lDvKvfhl@google.com>
-References: <20261216210357.1287996-1-namhyung@kernel.org>
- <20261216210357.1287996-5-namhyung@kernel.org>
- <CAP-5=fW8MVNkdv42nc9=5SEaHaSkaK_2qe50x0JqoCaKneG7aA@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=oT4PU1bu
+Received: from mail-nwsmtp-smtp-production-main-65 (mail-nwsmtp-smtp-production-main-65.yp-c.yandex.net)
+	by forward105d.mail.yandex.net (postfix) with ESMTPS id CEBC1100040;
+	Thu, 17 Dec 2026 07:19:03 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-65 with ESMTPSA id wIRkJPdafGk0-EEr3sJR6;
+	Thu, 17 Dec 2026 07:19:03 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
+	t=1797481143; bh=Z9/+ak8UFfzz1sdRqfJzHrp3RJMZ4BanxmbgUIXqJvo=;
+	h=Cc:Message-ID:References:Date:In-Reply-To:Subject:To:From;
+	b=oT4PU1buL79MFWHF+3owoM2hbBK5/nKnkC4nthZ9mIXEv4db5Bzk16U1glWoGHY2N
+	 CtVAMDD7/AkeK8/4DjRXCAT07na3a6nOFKx4FFWlQxtTu5NyG+4LMqdL16EQWnKspH
+	 o5KGfh5vji9ht3/ywil3IKF6Mx8CXn4Of8N4poSk=
+Authentication-Results: mail-nwsmtp-smtp-production-main-65; dkim=pass header.i=@mfthesun.ru
+From: Denis Yakovlev <denis@mfthesun.ru>
+To: =?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Cian Ruane <cian.ruane1@gmail.com>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <denis@mfthesun.ru>
+Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: Improve support for the MateBook 16s
+Date: Thu, 17 Dec 2026 07:18:58 +0300
+Message-ID: <20261217041858.150099-1-denis@mfthesun.ru>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAHB2gtQC9WCuFS621_8c4HW=KqFS9xP827kmDz0O-FGFVhnk-A@mail.gmail.com>
+References: <CAHB2gtQC9WCuFS621_8c4HW=KqFS9xP827kmDz0O-FGFVhnk-A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,32 +75,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fW8MVNkdv42nc9=5SEaHaSkaK_2qe50x0JqoCaKneG7aA@mail.gmail.com>
 
-On Wed, Dec 16, 2026 at 06:47:01PM -0800, Ian Rogers wrote:
-> On Wed, Dec 16, 2026 at 1:04 PM Namhyung Kim <namhyung@kernel.org> wrote:
-> >
-> > Add a dedicated struct rw_semaphore lock to struct dso_data and use it
-> > instead of dso__lock(dso) in dso_cache__free() and dso_cache__insert(),
-> > and add down_read()/up_read() around __dso_cache__find().
-> >
-> > Unlike mutex_lock(), rw_semaphore skips pthread locking when
-> > perf_singlethreaded is true and allows concurrent readers in
-> > multi-threaded mode without contending with dso__lock(dso).
-> 
-> nit: I think perf_singlethreaded needs to go, so I'm not motivated by
-> increase performance reliance on it :-) Do we have multi-threaded
-> cases needing access to dso_data?
+Hi Christoph,
 
-Probably perf top?
+On Thu, Dec 17, 2026 at 12:52 AM Christoph Müllner <christophm30@gmail.com> wrote:
+> \GFNS on the CREF-XX takes a 16 bit field at offset 16, so it needs a
+> 4 byte buffer, and honor-fmi passes 3 bytes. With { 0, 0, channel, 0 }
+> both fans are read correctly. I can't tell if the FMI-XX and DRA-XX
+> accept 4 bytes. If they do, I can send that change together with the
+> CREF-XX entry.
 
-But I agree that we need to measure the impact of lockings/atomics and
-rethink about it.  Unfortunately most of perf commands still run in
-single thread.
+Tested on HONOR MagicBook Pro 16 (DRA-XX) with honor-fmi modified to pass
+a 4-byte buffer { 0, 0, channel, 0 } to \GFNS:
+
+  fan1_input: 1560
+  fan2_input: 1380
+
+Both fans read cleanly with no ACPI errors in dmesg, so DRA-XX accepts the
+4-byte buffer.
 
 Thanks,
-Namhyung
-
+Denis
