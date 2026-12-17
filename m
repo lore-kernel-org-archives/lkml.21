@@ -1,135 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797482622;
-	b=BWpSwEg7eQzFWJty6y1BYt+y0kHsTAbK8Xp3RVD0muPyQGwK2W3rkEH62T4MPtAFUpAR
-	 x/XP9dCL+Sxww4fLG6DlpYnfUINvpVBI6Qe84rG6+r1iL3pdrLx8yydv4sDqJIS0/1zvx
-	 hU5c3KRMo1q2drCi1uokZQAQBqvqT2zeJYezatuqGFXJ7yUe/1GYDIRuI1nCycdmoc0G6
-	 iL3+03aWY2prtUDm0LxLIIHYmcf8ibXpjRBa8Qa2uqlgaQpMnVIctRaLRuy2csDf4l8Ix
-	 BChdRTeKWV02wFqHRcBIxxJYTM0TkDsR9aSTtczqB3//8oOCKQ6RBSajQe7//Q8cZUQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797482622;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797482643;
+	b=rEpiNeTBfziKrwVJLalWWs0UdUj8tGbo280p8ACXrr9WxLznD5SzQQ10hzK4S7JVH8NV
+	 DpIrPCktCvDbbeqYajKMKJo1ZvWi1thxRRJgSwxFacYzwk615Zi7SQAiMvmI/7ov/33l1
+	 uMBS90t5ACYfwSJGcWMTp1d0ruUTZ8GdslPKWZEaMvmdod0O6S8oLFTi7rvwUg4g05T6u
+	 prZgd2deUxrBkfWxiAtf3w17PPH6Kd7+iog2KG/WpGnfUMIus7QtELbtdQXVqOCencPD1
+	 RPqKaq+asl9m4e9wv1TMo3WKa5l9IzmmPPBK9cKWFPohQ7KvQDpV2eMz3n0P1h2Za3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797482643;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fHqKqjU1Z1yWJxx7fs4wFTfTxz/G4IIsQvdeEXq5etg=;
-	b=GXybQoVgqOO5GXUUzi/GiGTWjiztWnEfJ5i5HdnRBi+iUrUyt66Tm1j0vDpGZ/4X3+Ue
-	 mAqGsiCOL+QjRDvi16Kr0axC0Bl8v4V2jpBxWzzD9FX0oTkVJ7F7+WVPfLZ60CvVSbR2r
-	 DcvXBOGS+UXugkMg36oSeAGHdXwz7X9LF1Kg+HpBV1rRx4XhMt3FaFf/K1CfFTZOU8WjI
-	 ST1dCvxoZC2DIsNACcnAVrkrlLwzPP33Nm19F49B/Hq5+QZjOdNp/F/Q8EvcxRdkM/nhF
-	 9pD4j2/kA4vbOXR4oyR2JJI/UIi9BlnZNx29jjjH4UtIP95YGTWpU5iIRX162L2Tg0g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VnHj3eRb;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SeSanomo;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0YZ9J0Op/2TSECaTT3vTxY8W4YjJSQg3evvj3BMKdkY=;
+	b=S82/56ak+BVb3DTclYNSRGOGA51i0Y4hrGcz8F3GqXHLLoyqBKtACktmjeJm3MswTp8W
+	 unCqIbWP2gaYTPzlQ6OR/axpCK02amGxfafPnZ6130euMKiiONE8oRacDial/yLFr/7ln
+	 mtDwYWT0IVQZ+9y7xg0wzhc4DkeT4P7sLvgYnFOYd8jVR1vR6nPOFMhLakuQcV5OhWxcx
+	 oznMap1pUeCiSmwmhr/W1ju4YP7xiOO+p3pyk7yjkNbnXGHoiBGewXw7aCDLRkiILXa0p
+	 77oCyHxJ/jH/mgWvCk6zdl04dI5NKJedqrgkbJOEYgKQilLvS9iPqA1FPW+044FBraA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Jg/2pM67";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BDB606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:43:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91BDB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3FA606A321
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B3FA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VnHj3eRb;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SeSanomo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797482620;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fHqKqjU1Z1yWJxx7fs4wFTfTxz/G4IIsQvdeEXq5etg=;
-	b=VnHj3eRbahD26MtPCTIVnCdgEw3o0+7gQiygfQCEkac4Lr/tarnfE3JCWu5Qyw/+6fj6x7
-	I9D5Zv/Ch+MaAbSua3hA08vuxopZw5T9qn/f8S+B13BxDKVBBwts77fRGRXHn8Ig+FFtzA
-	voqjRV//UeCkLXzAkqzmY/OYc0ZL2aw=
-Received: from mail-lf1-f71.google.com (mail-lf1-f71.google.com
- [209.85.167.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-101-aIeAkdWwNUiIlgIqEwKliA-1; Thu, 17 Dec 2026 04:43:38 +0000
-X-MC-Unique: aIeAkdWwNUiIlgIqEwKliA-1
-X-Mimecast-MFC-AGG-ID: aIeAkdWwNUiIlgIqEwKliA_1797482617
-Received: by mail-lf1-f71.google.com with SMTP id 2adb3069b0e04-5c54c60d642so118939e87.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:43:38 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jg/2pM67
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-560369c1dbbso168201cf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:44:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797482642; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UeHiusGvas0V0fvKe1M/uWWooZvVculi8KxZwJ+lUm2EKHWOkv3pY3b+9HQRfIsBZK
+         hcy/BpYdrDZ3exsm6zUthUW0cVoBUk1aEL/I26Kh73O7zzm3qv1uIIWN4LwnFJ/wwlqI
+         w7q+IL4Kc76tNIh6EUj5rlIAjNnmuLGBtfTcq90Ufs1fSnaLOt8/zmI6PsowX5SvDg5z
+         s358Kj0OCzJU5Q/B2n+fF3lkDfScwWtSNhJCcvQt2qy2cMRuakufEzG7DrlnFtCqdeoM
+         VTn/+HI7RaK5yvbj5ACG5+PQCPqtKw3H386WWmFdDWhWh3Tu8MzoTVHAMw1pxwaQhr4+
+         Leng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0YZ9J0Op/2TSECaTT3vTxY8W4YjJSQg3evvj3BMKdkY=;
+        fh=dMKNbmHpmbM811qdV4VaZl7ijM73XWIx8hlTY3CApX4=;
+        b=sX7F9qquV+FJ1Wx5G0ciOl5aSqB+txiPirpyE6hepN6WNO3VwlcEoPACx5tEr/guPR
+         /dPmZ5rHvHEIJj0EWE4VOcB2DpWwXON8VR20nr/pfWEP9MaMUlyz3eGXxL01K5fsUOcE
+         X3XKAVhKxbprLPwNGdeT05KByRYQz+XdSknnF+yE4MxTidugRJpEMIp0CrUT7vkJ35z8
+         CKHwmthCkDQcbPclQ6XxI6dtqT2tKXcSgfjT+FhyXnuAQkYg1uqtyhDg0FA+2oxbql+4
+         Mb6xbZFXw9nVvm/EgtHUOjXXs0k2N3fgy2lpU8rgfU/qpYdvWALl5mXhROSxMBF52C36
+         zcPQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797482617; x=1798087417; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=google.com; s=20260707; t=1797482642; x=1798087442; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=fHqKqjU1Z1yWJxx7fs4wFTfTxz/G4IIsQvdeEXq5etg=;
-        b=SeSanomoZjAu+pZfidSmIGf+FTSZH222I6H4NQpKyKFCVd+uZx8dwISGtQOclq1fx1
-         cN50YC+wKV+5VjeFX4aFz8idJADSaZY2+ZyPaV3cJdLNwitcsbAdssBFQRSh1p9FeFwM
-         v9oacLMCk/TfZkmGSFxKth70O36oS9CGaVyg7DJQc6UDmycX6DkEdyVL7QyJDUhXYc+Z
-         J49+HXTkVsv9AgL/9qMe2L7GACWjP14fdv6RqhbfYoAzE0eRGV+rJAgVE473jCW7dHRC
-         I6FZYP2jQEWGgXISMp6mY0dISQKjJss6O+R7HYd4C/j3Spusns915O+/zLKyXkkHWkWs
-         HwbA==
+        bh=0YZ9J0Op/2TSECaTT3vTxY8W4YjJSQg3evvj3BMKdkY=;
+        b=Jg/2pM67J25UjlLOI6bQWPD0ig8gegGykY22qiaaSh6g4TCLO5Ygrc9943U7Nen8VV
+         /Ld9qSXrdBvV0agt0Eiw4xGFx/JS/rxgdZ5kNoOr83QpFlrOZ0oeuK1yTmYyZ+BULGlg
+         y9Yfazvc0sFIBBwNSG+b+VCJGVa/qkR6/dDIZlFM4LMva2I/hN5qll/A8KaGB4FBBrGc
+         cqfDHKdfkyPItxxECoWTF1c9snVBNYu+nhfgDMbjB1PzISsPYmzhcGcYGILFp8bmAtV0
+         qdXtCA6hzee0TQrjm2kDapMoZ6C9cw+tnznuc9We6NeI0th3hMO2JFin9BpgjcGUuhRL
+         QP+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797482617; x=1798087417;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797482642; x=1798087442;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fHqKqjU1Z1yWJxx7fs4wFTfTxz/G4IIsQvdeEXq5etg=;
-        b=k/qoFQ5ldqXH6ivXJ0zwO07wjLdNPB0cUMEqPKC7sPL32vg2KQl/CMnf5c3QRHRnR/
-         7Z0en9jhcsRCeZdot9yvyCOhq3IknL7ec8yVEqjW3bm+tndl8IhTPb7e2RbrBSRoFH7v
-         zvzE86MIMMwkb0GVlisvvhuRa/CCfsOh6DfdGzNqmySwD1qDaeYYiROJW0ekVIlEid0+
-         2Pza6mZZVYwnsj7JI/Edbug7sI7jjY69Q8yhQFypoItSGg6rpFwJf2AwPEpMujgM393y
-         +cpGDMrteCHMqF+o/SdoOMsQV1FC1XA/W5cwtY30bwRg9AGxH0fYHNr9HUrcihA059b8
-         1f/w==
-X-Forwarded-Encrypted: i=1; AL+hErGl2UAntuH9RGPpAmYTJmtQzPiKSa3YCYB4TLIcoYc9jAoJsax7+k9OCM/n5/q3dS/2lfAe5aSC9l73X2c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2EbhZGs2B0+QAnu63wtgHzhod4faOE8me278lcsyaWXqLC2FU
-	OoNx+rA2PtL3uITLpLDs2H96La5sjejT52YfZ9Jh03jxqztEVvAIjimgHJpMLCjUMIOvzMKqGkd
-	a1wo3hoH9TJ17+9T8Gfs0/2Q+853TqsAbfVE25TP2TfufwN5bjJVI01jGQAEhbo7X
-X-Gm-Gg: AZFdTZfu2sLB3+xuueCKdf40vYFRntoc5phmKc0/AwrlOoYLRZPjmLxHkcK9+z5zaPk
-	fMeEG8igY6F1ldS/NbqTQzaKiia7SjUKQkLVUBI68HN5QKctw1be+wALTdzo4BfCiImM5sqzAnW
-	9IeYhAJu4ESiRnAJrgq6EFa2chNvu9mANQDZ4bZ/60mLIZXgclKa4g63rIhKuWQBN/ns+aDEpCo
-	5rNuU80yOPenI7wHyJac1wCGGhdVTYVCVsxyDpugO0bnqaJVTuYTdC4bXWhhsyJ3tpMhZwZMt6s
-	ApuOR8bjIdvKMIsUhpvbD7niIgn+IzWr3jCGYie1Taty71D7GGAgzDLwWYcsuRb0GRqV/9mMMFB
-	4xxSLkPEFnBOWJWHx1jpU3InhH2Z4oWf330nIl1OorsS7/lgRMZymsS5cSTSUpJrJsV0J3ryyJP
-	9zyEvJ
-X-Received: by 2002:a05:6512:6192:b0:5c3:7b2a:f83d with SMTP id 2adb3069b0e04-5c55af18ae8mr140583e87.47.1797482616350;
-        Wed, 16 Dec 2026 20:43:36 -0800 (PST)
-X-Received: by 2002:a05:6512:6192:b0:5c3:7b2a:f83d with SMTP id 2adb3069b0e04-5c55af18ae8mr140561e87.47.1797482615585;
-        Wed, 16 Dec 2026 20:43:35 -0800 (PST)
-Received: from fedora (89-27-86-246.bb.dnainternet.fi. [89.27.86.246])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.43.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 20:43:34 -0800 (PST)
-From: mpenttil@redhat.com
-To: linux-mm@kvack.org
-Cc: dri-devel@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Mika=20Penttil=C3=A4?= <mpenttil@redhat.com>,
-	David Hildenbrand <david@kernel.org>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Leon Romanovsky <leonro@nvidia.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <shuah@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH v19 19/19] drm/nouveau/svm: add support for migrate on fault
-Date: Thu, 17 Dec 2026 06:42:08 +0200
-Message-ID: <20261217044208.3464597-20-mpenttil@redhat.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261217044208.3464597-1-mpenttil@redhat.com>
-References: <20261217044208.3464597-1-mpenttil@redhat.com>
+        bh=0YZ9J0Op/2TSECaTT3vTxY8W4YjJSQg3evvj3BMKdkY=;
+        b=EwhabXFsb2SPsZNnH1x7TxJ75fMjDac89wBjNNciRcBLgp3gGiUyOedHA0R1BYbL7k
+         6Nud/hPgSyABLdy8uUplVAkK3633356i9eVDrZ/YFCEFJdj3vzEED1SplacpvOQgu6mJ
+         EZs/3YRdhYfgzbe0DHen3d4f+1DSOWpO1nUGMeto9ccbt4NwV4mTPQz7D+LOfAzhSJPc
+         awAw7G3Jubs5eynm5XRkA3rd+KrlJA2UlOatj7gKORHndisrTZNyxZPGd8p1Srylc3oG
+         GvmR94DK6Ubnyvi+Sl46C8iaF6W3uLVSIt+4srQyLNbS0IjgnBluLpBMfoghoRgcsFIx
+         lqnA==
+X-Forwarded-Encrypted: i=1; AL+hErF2CEs6bzhoRFrWAsANoq0hogKLBczogNJeUF1GMlfr4a9O99pwWwxB/TNk2jvmrZPiMzYPvZms+mBFJG4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmr16BthawuQJtpprYxfhB0JzsZIefbxYpt43cCHy5Cqut6gOQ
+	JpQT+lZF6HqoS8O6IjmHwOHZ7DtBawgQ8pLA07f2OIIBaySAnQvuXH9Ud5F1b0fQI/5SGulap5F
+	G+3trYonx05rIf2i5HtXesbHa0V4h/05Z19nQUH0t
+X-Gm-Gg: AZFdTZcLvKyuEOZ5Hx0HYHw9qkiN6DsJ5RtKL56Thk8wWxIJfSn94wNeOcw9zIbGfuF
+	W0unlDub9f/61TLMJcxoxxnaKGM+cRXMZdbiJgzhQXvbJdpdF1bXko2pmjSBN4safdp+Qq8inEx
+	IfJPAVAca8fwcrZmc0KVYNXmjawW3HzgAkDDql9MRW+zc3eMqjyyTJ7mNAGXIRwC5sBu7IZmtlj
+	qOfvn+X3Bpm2A5c0nmHcT19tFxcqRGRToR8a6SYjruQSsclzALC9BIdxad+4bmANuoE9izC3R7G
+	95j3tGXxFKCj5RgwR/oZSqbjUkLOI9QLs0yUVyAZr2fCcdEglV7r1YSGje3+A5EgBgR/TgcA8S9
+	nZg2tNEQV6t7BWf68Y085Fyrnck1aSczbDgyLgKzICdNdhkv8kp+Cw4Jqgg==
+X-Received: by 2002:a05:622a:8709:b0:560:44de:3f5c with SMTP id
+ d75a77b69052e-5604af313a0mr6231741cf.22.1797482641523; Wed, 16 Dec 2026
+ 20:44:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -139,1272 +104,381 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261216210357.1287996-1-namhyung@kernel.org> <20261216210357.1287996-24-namhyung@kernel.org>
+In-Reply-To: <20261216210357.1287996-24-namhyung@kernel.org>
+From: Ian Rogers <irogers@google.com>
+Date: Wed, 16 Dec 2026 20:43:49 -0800
+X-Gm-Features: Aa3M54rvBl_FpKvzXx82Gic9EQTnwn09S8cKlq818ztBtboU5n53izH3udK9ZpE
+Message-ID: <CAP-5=fVK2G+w18gNPcuHkfpmzRA2b+HLcQjEEMoae8P8p=frXg@mail.gmail.com>
+Subject: Re: [PATCH v7 23/29] perf dso: Order dso__lock() before dso__data_open_lock
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
+	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org, 
+	Alireza Haghdoost <haghdoost@uber.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Mika Penttilä <mpenttil@redhat.com>
+On Wed, Dec 16, 2026 at 1:04=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
+wrote:
+>
+> Previously, dso__data_open_lock was held while acquiring dso__lock(dso)
+> in __open_dso(), open_dso(), and __dso__find_binary_type(), which
+> prevented callers holding dso__lock(dso) from using the DSO data cache
+> without risking a lock-order inversion.
+>
+> Extract try_to_open_dso_locked() (keeping mount namespace enter/exit,
+> filename resolution including DEBUGLINK EMFILE retry, and open inside a
+> single cycle while holding both locks).  In try_to_open_dso(), drop
+> dso__data_open_lock, re-acquire dso__lock(dso) and dso__data_open_lock
+> in canonical order, re-check dso__data_status(), call
+> try_to_open_dso_locked(), and unlock dso__lock(dso) while keeping
+> dso__data_open_lock held so waiting threads avoid duplicate opens and
+> the returned fd cannot be evicted before use.
+>
+> Check try_to_open_dso()'s return value in dso__data_get_fd().  Narrow
+> dso__data_open_lock in __dso__find_binary_type() to only guard
+> close_first_dso() on EMFILE retries, and do not set bintype_searched on
+> transient EMFILE failures so a retry race cannot permanently cache
+> DSO_BINARY_TYPE__NOT_FOUND.
 
-Add a user of HMM_PFN_REQ_MIGRATE: migrate on fault for nouveau, gated
-by the svm_migrate_on_fault module parameter (default off, documented in
-Documentation/gpu/nouveau.rst). When enabled the policy is fully lazy:
-pages are migrated to VRAM on GPU fault, and SVM_BIND no longer migrates
-up front. The parameter is latched per svmm when it is created, so one
-svmm never mixes the two policies.
+It's strange that compiler-context-analysis hasn't got the
+acquired_after/before attribute that let's the lock order to be
+statically specified and checked by clang with -Wthread-safety.
 
-nouveau_dmem_migrate_fault() faults a page in and collects it for
-migration in a single hmm_range_fault() walk. It reuses the copy channel
-lock, the fence confirmation and the abort handling of the previous
-patches. On abort the source folios and their DMA mappings are kept as
-well, as the engine reads them; the destination VRAM folios kept pin
-their chunk, so unbinding the device then warns and waits. After such a
-failure, or on a dead or stalled copy channel, migrate on fault turns
-itself off, with a one-time warning in the kernel log.
+I'm confused what a "try to open" should mean with two statically
+known locks as shouldn't the "try" part of that be known ahead of
+trying? And the commit message doesn't make clear if a try fails what
+the caller is supposed to do.
 
-A GPU fault never waits for anything that may wait for the faulting
-work: the VRAM pool is grown by a work item, and the copy channel is
-only tried (a busy one is checked before the walk, so no THP is split
-for nothing); otherwise the page is mapped in place, and stays there
-(migrate on fault is best effort). Ring space for the copies and their
-fence is reserved before queuing. The copy engine may not progress while
-the fault is unreplayed, so a full ring may not drain until then: the
-reservation then times out and migrate on fault turns itself off. A full
-ring is rare; in testing (over 50 OpenCL runs with migrate on fault) it
-never happened. The faulting channel is replayed before waiting on the
-copy, once per migrated page. The replay is global, so warps still
-waiting on pages of the batch fault again: in testing (64 pages), the
-fault buffer got 3.6 times the entries it gets without migrate on fault,
-collapsing into about the same number of handled faults.
+Thanks,
+Ian
 
-An address space with migrate on fault maps system memory with 4 KiB
-GPU pages only, as nvkm ignores an unmap smaller than the GPU mapping.
-When migrate on fault can't help, the fault falls back to
-nouveau_range_fault(), except after a permission error or a fatal
-signal. Pool growth is disabled before the fault worker stops on
-teardown and suspend.
 
-The svmm and the fault's notifier record the walking task, so their own
-MIGRATE invalidations are skipped, and migrate_to_ram() declines a fault
-from that walk. The walk holds the mmap lock throughout, as migration
-needs, and waiting for each copy in the fault worker serializes SVM
-faults. Batching (one replay per fault batch), asynchronous completion,
-faulting in whole THPs (no MIGRATE_VMA_SELECT_COMPOUND: a covering THP
-is split first), growing the pool before it is empty, and a migration
-policy are left for later.
-
-Known pre-existing limits, shared with nouveau_range_fault(): mapping
-over a valid host PTE doesn't release its DMA mapping, and a GPU write
-fault on nouveau's own read-only device private page refaults, as
-hmm_range_fault() doesn't fault the caller's own device private pages.
-
-Signed-off-by: Mika Penttilä <mpenttil@redhat.com>
----
- Documentation/gpu/nouveau.rst          |  13 +
- drivers/gpu/drm/nouveau/nouveau_dmem.c | 564 ++++++++++++++++++++++++-
- drivers/gpu/drm/nouveau/nouveau_dmem.h |  19 +
- drivers/gpu/drm/nouveau/nouveau_drm.c  |  12 +-
- drivers/gpu/drm/nouveau/nouveau_svm.c  | 196 ++++++---
- drivers/gpu/drm/nouveau/nouveau_svm.h  |  17 +
- 6 files changed, 745 insertions(+), 76 deletions(-)
-
-diff --git a/Documentation/gpu/nouveau.rst b/Documentation/gpu/nouveau.rst
-index cab2e81013bc..ed34931efea8 100644
---- a/Documentation/gpu/nouveau.rst
-+++ b/Documentation/gpu/nouveau.rst
-@@ -30,3 +30,16 @@ GSP Support
- 
- .. kernel-doc:: drivers/gpu/drm/nouveau/include/nvkm/subdev/gsp.h
-    :doc: GSP message handling policy
-+
-+SVM migrate on fault
-+--------------------
-+
-+With the experimental shared virtual memory support
-+(``CONFIG_DRM_NOUVEAU_SVM``), the ``nouveau.svm_migrate_on_fault`` module
-+parameter (default off) selects a lazy migration policy: system memory is
-+migrated to VRAM when the GPU faults on it, in the same page table walk
-+that resolves the fault. ``SVM_BIND`` then doesn't migrate the bound range
-+up front, and pages the GPU already maps in system memory stay there until
-+they fault again. A page that can't be migrated is mapped in place. The
-+parameter can be changed at runtime; each process uses the value it had
-+when the process set up SVM on the device.
-diff --git a/drivers/gpu/drm/nouveau/nouveau_dmem.c b/drivers/gpu/drm/nouveau/nouveau_dmem.c
-index 2b92f9f89663..9f5c7f0ff06c 100644
---- a/drivers/gpu/drm/nouveau/nouveau_dmem.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_dmem.c
-@@ -40,6 +40,8 @@
- #include <linux/hmm.h>
- #include <linux/memremap.h>
- #include <linux/migrate.h>
-+#include <linux/jiffies.h>
-+#include <linux/mmu_notifier.h>
- 
- /*
-  * FIXME: this is ugly right now we are using TTM to allocate vram and we pin
-@@ -87,6 +89,19 @@ struct nouveau_dmem {
- 	struct page *free_pages;
- 	struct folio *free_folios;
- 	spinlock_t lock;
-+	/* Adds a chunk for migrate on fault, which can't wait to allocate one */
-+	struct work_struct grow_work;
-+	/* grow_work disabled by nouveau_dmem_stop_grow(), under grow_lock */
-+	bool grow_stopped;
-+	/* Stopped for teardown: never enabled again */
-+	bool grow_final;
-+	struct mutex grow_lock;
-+	/* After a failed chunk allocation, not before this time again */
-+	unsigned long grow_after;
-+	/* A migrate on fault copy failed: don't migrate on fault anymore */
-+	bool fault_copy_failed;
-+	/* Task in the hmm_range_fault() of a migrate on fault (one at a time) */
-+	struct task_struct *migrating;
- };
- 
- struct nouveau_dmem_dma_info {
-@@ -208,7 +223,9 @@ static int nouveau_dmem_fence_confirm(struct nouveau_fence **fence)
-  * them out of dst[], so that migrate_vma_pages() doesn't migrate those entries
-  * and finalize doesn't free them, and keep their allocation reference. The
-  * caller skips the DMA unmap. Only the destination is written by the copy;
-- * the source is restored and stays in use.
-+ * the source is restored and stays in use. When the source is the DMA-mapped
-+ * page (migrate on fault), the caller keeps it too, so it isn't freed while
-+ * the engine may still read it.
-  *
-  * This is rare: the copy didn't complete within the deadline. Leaking is the
-  * safe choice then: the engine may still write the destination, and no
-@@ -219,6 +236,7 @@ static int nouveau_dmem_fence_confirm(struct nouveau_fence **fence)
-  * leaves the copy unconfirmed too. A copy that times out, or whose fence
-  * can't be emitted, can be aborted again on a later fault, each time leaking
-  * its destination; a GPU in that state needs a reset anyway.
-+ * Migrate on fault turns itself off after such a failure.
-  *
-  * The leak is just a safety net in experimental code not meant for
-  * production. Even as such, with lots of testing, it has never been hit. If
-@@ -299,6 +317,14 @@ static vm_fault_t nouveau_dmem_migrate_to_ram(struct vm_fault *vmf)
- 	struct folio *sfolio, *dfolio;
- 	struct nouveau_dmem_dma_info dma_info;
- 
-+	/*
-+	 * A fault run by the migrate on fault walk of this task (the page moved
-+	 * to VRAM meanwhile): don't migrate it, its MIGRATE invalidation would
-+	 * be skipped as the walk's own. The walk then reports the page as ours.
-+	 */
-+	if (READ_ONCE(dmem->migrating) == current)
-+		return 0;
-+
- 	sfolio = page_folio(vmf->page);
- 	order = folio_order(sfolio);
- 	nr = 1 << order;
-@@ -546,8 +572,117 @@ nouveau_dmem_chunk_alloc(struct nouveau_drm *drm, struct page **ppage,
- 	return ret;
- }
- 
-+static void nouveau_dmem_grow(struct nouveau_dmem *dmem)
-+{
-+	if (time_after_eq(jiffies, READ_ONCE(dmem->grow_after)))
-+		schedule_work(&dmem->grow_work);
-+}
-+
-+/*
-+ * Stop growing the pool before the SVM fault worker stops (teardown,
-+ * suspend): a chunk allocation can wait for GPU work that only the fault
-+ * worker lets finish. The work is disabled, so it can't be queued again
-+ * until nouveau_dmem_start_grow() or nouveau_dmem_resume(); with @final
-+ * (teardown), not at all.
-+ */
-+void nouveau_dmem_stop_grow(struct nouveau_drm *drm, bool final)
-+{
-+	if (!drm->dmem)
-+		return;
-+	/* Teardown and a switcheroo suspend can race */
-+	mutex_lock(&drm->dmem->grow_lock);
-+	if (final)
-+		drm->dmem->grow_final = true;
-+	if (!drm->dmem->grow_stopped) {
-+		disable_work_sync(&drm->dmem->grow_work);
-+		drm->dmem->grow_stopped = true;
-+	}
-+	mutex_unlock(&drm->dmem->grow_lock);
-+}
-+
-+/* Only undoes nouveau_dmem_stop_grow(): resume can come without suspend */
-+void nouveau_dmem_start_grow(struct nouveau_drm *drm)
-+{
-+	if (!drm->dmem)
-+		return;
-+	mutex_lock(&drm->dmem->grow_lock);
-+	if (drm->dmem->grow_stopped && !drm->dmem->grow_final) {
-+		enable_work(&drm->dmem->grow_work);
-+		drm->dmem->grow_stopped = false;
-+	}
-+	mutex_unlock(&drm->dmem->grow_lock);
-+}
-+
-+/* Migrate on fault turned off for good */
-+static bool nouveau_dmem_migrate_on_fault_off(struct nouveau_drm *drm)
-+{
-+	return !drm->dmem || READ_ONCE(drm->dmem->fault_copy_failed) ||
-+	       atomic_read(&drm->dmem->migrate.chan->killed);
-+}
-+
-+/*
-+ * Migrate on fault can be used: not after a copy failure, not on a dead copy
-+ * channel, and not with an empty pool, which is grown meanwhile (see
-+ * nouveau_dmem_page_alloc_locked()). Migrate on fault is best effort: a fault
-+ * mapped in system memory meanwhile, e.g. the first ones before the pool has
-+ * pages, isn't migrated later, as a valid GPU mapping doesn't fault again.
-+ */
-+bool nouveau_dmem_migrate_on_fault(struct nouveau_drm *drm)
-+{
-+	struct nouveau_dmem *dmem = drm->dmem;
-+	bool empty;
-+
-+	if (nouveau_dmem_migrate_on_fault_off(drm))
-+		return false;
-+	/*
-+	 * The copy channel is busy (e.g. a TTM move): its trylock in
-+	 * nouveau_dmem_migrate_fault() would likely fail, so don't set up a
-+	 * walk, split a THP or invalidate the range for nothing.
-+	 */
-+	if (mutex_is_locked(&drm->ttm.chan_lock))
-+		return false;
-+	spin_lock(&dmem->lock);
-+	empty = !dmem->free_pages;
-+	spin_unlock(&dmem->lock);
-+	if (empty)
-+		nouveau_dmem_grow(dmem);
-+	return !empty;
-+}
-+
-+static void nouveau_dmem_grow_work(struct work_struct *work)
-+{
-+	struct nouveau_dmem *dmem = container_of(work, struct nouveau_dmem,
-+						 grow_work);
-+	struct page *page;
-+	bool empty;
-+
-+	/* Queued again while a failing allocation ran: keep the backoff */
-+	if (time_before(jiffies, READ_ONCE(dmem->grow_after)))
-+		return;
-+
-+	/* Queued again while running: the pool may have been grown already */
-+	spin_lock(&dmem->lock);
-+	empty = !dmem->free_pages;
-+	spin_unlock(&dmem->lock);
-+	if (!empty)
-+		return;
-+
-+	/* Put back the page nouveau_dmem_chunk_alloc() takes for its caller */
-+	if (nouveau_dmem_chunk_alloc(dmem->drm, &page, false)) {
-+		/* VRAM full: don't evict for it on every fault */
-+		WRITE_ONCE(dmem->grow_after, jiffies + 10 * HZ);
-+		return;
-+	}
-+	spin_lock(&dmem->lock);
-+	page->zone_device_data = dmem->free_pages;
-+	dmem->free_pages = page;
-+	nouveau_page_to_chunk(page)->callocated--;
-+	spin_unlock(&dmem->lock);
-+}
-+
- static struct page *
--nouveau_dmem_page_alloc_locked(struct nouveau_drm *drm, bool is_large)
-+nouveau_dmem_page_alloc_locked(struct nouveau_drm *drm, bool is_large,
-+			       bool may_grow)
- {
- 	struct nouveau_dmem_chunk *chunk;
- 	struct page *page = NULL;
-@@ -573,6 +708,15 @@ nouveau_dmem_page_alloc_locked(struct nouveau_drm *drm, bool is_large)
- 		folio = page_folio(page);
- 	} else {
- 		spin_unlock(&drm->dmem->lock);
-+		/*
-+		 * Allocating a chunk can wait for TTM eviction, which can wait
-+		 * for the faulting GPU work: from a GPU fault, grow the pool
-+		 * later instead and migrate nothing now.
-+		 */
-+		if (!may_grow) {
-+			nouveau_dmem_grow(drm->dmem);
-+			return NULL;
-+		}
- 		ret = nouveau_dmem_chunk_alloc(drm, &page, is_large);
- 		if (ret)
- 			return NULL;
-@@ -601,6 +745,7 @@ nouveau_dmem_resume(struct nouveau_drm *drm)
- 	if (drm->dmem == NULL)
- 		return;
- 
-+	nouveau_dmem_start_grow(drm);
- 	mutex_lock(&drm->dmem->mutex);
- 	list_for_each_entry(chunk, &drm->dmem->chunks, list) {
- 		ret = nouveau_bo_pin(chunk->bo, NOUVEAU_GEM_DOMAIN_VRAM, false);
-@@ -618,6 +763,7 @@ nouveau_dmem_suspend(struct nouveau_drm *drm)
- 	if (drm->dmem == NULL)
- 		return;
- 
-+	cancel_work_sync(&drm->dmem->grow_work);
- 	mutex_lock(&drm->dmem->mutex);
- 	list_for_each_entry(chunk, &drm->dmem->chunks, list)
- 		nouveau_bo_unpin(chunk->bo);
-@@ -695,6 +841,7 @@ nouveau_dmem_fini(struct nouveau_drm *drm)
- 	if (drm->dmem == NULL)
- 		return;
- 
-+	cancel_work_sync(&drm->dmem->grow_work);
- 	mutex_lock(&drm->dmem->mutex);
- 
- 	list_for_each_entry_safe(chunk, tmp, &drm->dmem->chunks, list) {
-@@ -876,6 +1023,9 @@ nouveau_dmem_init(struct nouveau_drm *drm)
- 	INIT_LIST_HEAD(&drm->dmem->chunks);
- 	mutex_init(&drm->dmem->mutex);
- 	spin_lock_init(&drm->dmem->lock);
-+	INIT_WORK(&drm->dmem->grow_work, nouveau_dmem_grow_work);
-+	mutex_init(&drm->dmem->grow_lock);
-+	drm->dmem->grow_after = jiffies;
- 
- 	/* Initialize migration dma helpers before registering memory */
- 	ret = nouveau_dmem_migrate_init(drm);
-@@ -886,8 +1036,8 @@ nouveau_dmem_init(struct nouveau_drm *drm)
- }
- 
- static unsigned long nouveau_dmem_migrate_copy_one(struct nouveau_drm *drm,
--		unsigned long src,
--		struct nouveau_dmem_dma_info *dma_info, u64 *pfn)
-+		struct vm_area_struct *vma, unsigned long src,
-+		struct nouveau_dmem_dma_info *dma_info, u64 *pfn, bool fault)
- {
- 	struct device *dev = drm->dev->dev;
- 	struct page *dpage, *spage;
-@@ -900,31 +1050,35 @@ static unsigned long nouveau_dmem_migrate_copy_one(struct nouveau_drm *drm,
- 		goto out;
- 
- 	is_large = src & MIGRATE_PFN_COMPOUND;
--	dpage = nouveau_dmem_page_alloc_locked(drm, is_large);
-+	/* From a fault the caller holds ttm.chan_lock, and no chunk is added */
-+	dpage = nouveau_dmem_page_alloc_locked(drm, is_large, !fault);
- 	if (!dpage)
- 		goto out;
- 
- 	paddr = nouveau_dmem_page_addr(dpage);
- 	if (spage) {
-+		/* The engine only reads the source */
- 		dma_info->dma_addr = dma_map_page(dev, spage, 0, page_size(spage),
--					 DMA_BIDIRECTIONAL);
-+					 DMA_TO_DEVICE);
- 		dma_info->size = page_size(spage);
- 		if (dma_mapping_error(dev, dma_info->dma_addr))
- 			goto out_free_page;
--		if (nouveau_dmem_copy(drm, folio_nr_pages(page_folio(spage)),
-+		if ((fault ? drm->dmem->migrate.copy_func : nouveau_dmem_copy)(
-+			drm, folio_nr_pages(page_folio(spage)),
- 			NOUVEAU_APER_VRAM, paddr, NOUVEAU_APER_HOST,
- 			dma_info->dma_addr))
- 			goto out_dma_unmap;
- 	} else {
- 		dma_info->dma_addr = DMA_MAPPING_ERROR;
--		if (nouveau_dmem_clear(drm, page_size(dpage),
--			NOUVEAU_APER_VRAM, paddr))
-+		if ((fault ? drm->dmem->migrate.clear_func : nouveau_dmem_clear)(
-+			drm, page_size(dpage), NOUVEAU_APER_VRAM, paddr))
- 			goto out_free_page;
- 	}
- 
- 	*pfn = NVIF_VMM_PFNMAP_V0_V | NVIF_VMM_PFNMAP_V0_VRAM |
- 		((paddr >> PAGE_SHIFT) << NVIF_VMM_PFNMAP_V0_ADDR_SHIFT);
--	if (src & MIGRATE_PFN_WRITE)
-+	/* A hole gets a writable pte in a writable vma (migrate_vma_pages()) */
-+	if ((src & MIGRATE_PFN_WRITE) || (!spage && (vma->vm_flags & VM_WRITE)))
- 		*pfn |= NVIF_VMM_PFNMAP_V0_W;
- 	mpfn = migrate_pfn(page_to_pfn(dpage));
- 	if (folio_order(page_folio(dpage)))
-@@ -932,7 +1086,7 @@ static unsigned long nouveau_dmem_migrate_copy_one(struct nouveau_drm *drm,
- 	return mpfn;
- 
- out_dma_unmap:
--	dma_unmap_page(dev, dma_info->dma_addr, dma_info->size, DMA_BIDIRECTIONAL);
-+	dma_unmap_page(dev, dma_info->dma_addr, dma_info->size, DMA_TO_DEVICE);
- out_free_page:
- 	nouveau_dmem_page_free_locked(drm, dpage);
- out:
-@@ -940,19 +1094,22 @@ static unsigned long nouveau_dmem_migrate_copy_one(struct nouveau_drm *drm,
- 	return 0;
- }
- 
--static void nouveau_dmem_migrate_chunk(struct nouveau_drm *drm,
--		struct nouveau_svmm *svmm, struct migrate_vma *args,
--		struct nouveau_dmem_dma_info *dma_info, u64 *pfns)
-+static unsigned long
-+nouveau_dmem_migrate_alloc_and_copy(struct nouveau_drm *drm,
-+		struct migrate_vma *args,
-+		struct nouveau_dmem_dma_info *dma_info, u64 *pfns,
-+		unsigned long *nr_dma_out, unsigned long *order_out,
-+		bool fault)
- {
--	struct nouveau_fence *fence;
- 	unsigned long addr = args->start, nr_dma = 0, i;
- 	unsigned long order = 0;
- 
- 	for (i = 0; addr < args->end; ) {
- 		struct folio *folio;
- 
--		args->dst[i] = nouveau_dmem_migrate_copy_one(drm, args->src[i],
--				dma_info + nr_dma, pfns + i);
-+		args->dst[i] = nouveau_dmem_migrate_copy_one(drm, args->vma,
-+				args->src[i], dma_info + nr_dma, pfns + i,
-+				fault);
- 		if (!args->dst[i]) {
- 			i++;
- 			addr += PAGE_SIZE;
-@@ -966,6 +1123,21 @@ static void nouveau_dmem_migrate_chunk(struct nouveau_drm *drm,
- 		addr += (1 << order) * PAGE_SIZE;
- 	}
- 
-+	*nr_dma_out = nr_dma;
-+	*order_out = order;
-+	return i;
-+}
-+
-+static void nouveau_dmem_migrate_chunk(struct nouveau_drm *drm,
-+		struct nouveau_svmm *svmm, struct migrate_vma *args,
-+		struct nouveau_dmem_dma_info *dma_info, u64 *pfns)
-+{
-+	struct nouveau_fence *fence;
-+	unsigned long nr_dma, order, i;
-+
-+	i = nouveau_dmem_migrate_alloc_and_copy(drm, args, dma_info, pfns,
-+						&nr_dma, &order, false);
-+
- 	nouveau_fence_new(&fence, drm->dmem->migrate.chan);
- 	migrate_vma_pages(args);
- 	nouveau_dmem_fence_done(&fence);
-@@ -973,11 +1145,367 @@ static void nouveau_dmem_migrate_chunk(struct nouveau_drm *drm,
- 
- 	while (nr_dma--) {
- 		dma_unmap_page(drm->dev->dev, dma_info[nr_dma].dma_addr,
--				dma_info[nr_dma].size, DMA_BIDIRECTIONAL);
-+				dma_info[nr_dma].size, DMA_TO_DEVICE);
- 	}
- 	migrate_vma_finalize(args);
- }
- 
-+/*
-+ * Encode an hmm_range_fault() pfn for @start into the nouveau PFNMAP format,
-+ * shared by nouveau_hmm_convert_pfn() and the in-place map in
-+ * nouveau_dmem_migrate_fault(). With @huge, a huge CPU page is mapped by one
-+ * GPU mapping of its size, otherwise by its 4 KiB page at @start.
-+ */
-+u64 nouveau_dmem_hmm_pfn_to_map(unsigned long hmm_pfn, unsigned long start,
-+				unsigned long *map_addr,
-+				unsigned int *page_shift, bool huge)
-+{
-+	unsigned long order;
-+	struct page *page;
-+	u64 pfn;
-+
-+	*map_addr = start;
-+	*page_shift = PAGE_SHIFT;
-+
-+	if (!(hmm_pfn & HMM_PFN_VALID))
-+		return NVIF_VMM_PFNMAP_V0_NONE;
-+
-+	page = hmm_pfn_to_page(hmm_pfn);
-+
-+	order = hmm_pfn_to_map_order(hmm_pfn);
-+	if (order && huge) {
-+		*page_shift = order + PAGE_SHIFT;
-+		*map_addr = start & ~((1UL << *page_shift) - 1);
-+		page -= (start - *map_addr) >> PAGE_SHIFT;
-+	}
-+
-+	if (is_device_private_page(page))
-+		pfn = nouveau_dmem_page_addr(page) |
-+			NVIF_VMM_PFNMAP_V0_V | NVIF_VMM_PFNMAP_V0_VRAM;
-+	else
-+		pfn = page_to_phys(page) |
-+			NVIF_VMM_PFNMAP_V0_V | NVIF_VMM_PFNMAP_V0_HOST;
-+	if (hmm_pfn & HMM_PFN_WRITE)
-+		pfn |= NVIF_VMM_PFNMAP_V0_W;
-+
-+	return pfn;
-+}
-+
-+/*
-+ * Fault a range in and migrate it to VRAM.
-+ * Returns 0 on success, or an error (so the caller
-+ * falls back to nouveau_range_fault()) if nothing could be mapped.
-+ */
-+int
-+nouveau_dmem_migrate_fault(struct nouveau_drm *drm, struct nouveau_svmm *svmm,
-+			   struct mmu_interval_notifier *notifier,
-+			   unsigned long start, unsigned long end,
-+			   unsigned long hmm_flags,
-+			   u64 *out_pfn0, unsigned long *out_addr,
-+			   unsigned int *out_shift)
-+{
-+	unsigned long timeout =
-+		jiffies + msecs_to_jiffies(HMM_RANGE_DEFAULT_TIMEOUT);
-+	unsigned long npages = (end - start) >> PAGE_SHIFT;
-+	struct mm_struct *mm = notifier->mm;
-+	/* One page per fault: faulting in whole THPs is left for later */
-+	struct nouveau_dmem_dma_info dma_info[1];
-+	unsigned long src_pfn = 0, dst_pfn = 0;
-+	DEFINE_RAW_FLEX(struct nouveau_pfnmap_args, args, p.phys, 1);
-+	struct nouveau_fence *fence = NULL;
-+	struct migrate_vma migrate = {
-+		.start		= start,
-+		.end		= end,
-+		.src		= &src_pfn,
-+		.dst		= &dst_pfn,
-+		.pgmap_owner	= drm->dev,
-+		/*
-+		 * No MIGRATE_VMA_SELECT_COMPOUND: the fault range is a single
-+		 * page, so a THP covering it is split before migrating, and
-+		 * stays split if the migration then fails. Faulting in whole
-+		 * THPs is left for later.
-+		 */
-+		.flags		= MIGRATE_VMA_SELECT_SYSTEM,
-+	};
-+	struct hmm_range range = {
-+		.notifier		= notifier,
-+		.start			= start,
-+		.end			= end,
-+		.dev_private_owner	= drm->dev,
-+		.migrate		= &migrate,
-+		.default_flags		= hmm_flags | HMM_PFN_REQ_MIGRATE,
-+	};
-+	unsigned long nr_dma, order, n, i;
-+	unsigned long hmm_pfn0 = 0;
-+	bool migrated, locked;
-+	u64 *pfns = args->p.phys;
-+	int ret, fret = 0;
-+
-+	if (WARN_ON_ONCE(npages != 1))
-+		return -EINVAL;
-+	/* As nouveau_pfns_alloc() sets up the arguments */
-+	args->i.type = NVIF_IOCTL_V0_MTHD;
-+	args->m.method = NVIF_VMM_V0_PFNMAP;
-+	args->p.page = PAGE_SHIFT;
-+
-+	/* hmm_range_fault() shares the source pfn array with migrate_vma. */
-+	range.hmm_pfns = migrate.src;
-+
-+	do {
-+		range.notifier_seq = mmu_interval_read_begin(notifier);
-+		mmap_read_lock(mm);
-+
-+		/*
-+		 * With the mmap lock held throughout, as migration needs: a
-+		 * stalled page, or one whose fault never resolves, blocks SVM
-+		 * fault handling for the GPU, as it blocks a CPU access to it,
-+		 * and as with any locked hmm_range_fault().
-+		 */
-+		WRITE_ONCE(drm->dmem->migrating, current);
-+		ret = hmm_range_fault(&range);
-+		WRITE_ONCE(drm->dmem->migrating, NULL);
-+		if (ret)	/* nothing stays collected on error */
-+			goto unlock;
-+		/*
-+		 * Snapshot the pfn before migrate_hmm_range_setup() overwrites the
-+		 * shared array; used to map in place if nothing migrates.
-+		 */
-+		hmm_pfn0 = range.hmm_pfns[0];
-+		migrate_hmm_range_setup(&range);
-+		/*
-+		 * An invalidation racing in after the walk would fail the
-+		 * read_retry() below anyway: abort and retry before the copy.
-+		 */
-+		if (mmu_interval_check_retry(notifier, range.notifier_seq)) {
-+			ret = -EBUSY;
-+			migrate_vma_pages(&migrate);
-+			migrate_vma_finalize(&migrate);
-+			goto unlock;
-+		}
-+
-+		/*
-+		 * Our own MIGRATE invalidation leaves the GPU page table alone:
-+		 * when something is to be copied, clear the range first, so that
-+		 * the GPU can't write a source page during the copy. With
-+		 * migrate on fault the GPU maps 4 KiB pages only (see
-+		 * nouveau_hmm_convert_pfn()), so this clears exactly the range.
-+		 */
-+		if (migrate.cpages) {
-+			mutex_lock(&svmm->mutex);
-+			nouveau_svmm_invalidate(svmm, start, end);
-+			mutex_unlock(&svmm->mutex);
-+		}
-+
-+		/*
-+		 * From a GPU fault the copy channel is only tried: TTM can hold
-+		 * it while it waits for the faulting GPU work (see
-+		 * nouveau_bo_move_m2mf()). The copies and their fence are issued
-+		 * under it at once, the fence allocated before (mapping a source
-+		 * for DMA under it doesn't enter reclaim). If it is busy,
-+		 * nothing is migrated now. TTM work queued on the channel before
-+		 * the copy can still wait for the faulting work: the copy then
-+		 * times out and is aborted (see nouveau_dmem_fence_confirm()).
-+		 */
-+		locked = migrate.cpages &&
-+			 !nouveau_fence_create(&fence, drm->dmem->migrate.chan);
-+		if (locked && !mutex_trylock(&drm->ttm.chan_lock)) {
-+			kfree(fence);	/* not emitted: not yet a dma_fence */
-+			fence = NULL;
-+			locked = false;
-+		}
-+		/*
-+		 * Killed meanwhile: checked again under the lock. Then reserve
-+		 * ring space for all copies and their fence at once (13 words
-+		 * per copy or clear, nvc0b5_migrate_copy(), and at most 13 for
-+		 * the fence, gv100_fence_emit32()), so that the fence never
-+		 * waits after the copies, while the GPU fault isn't replayed.
-+		 * PUSH_WAIT() returns at once when there is room; only a full
-+		 * ring makes it wait, as for any user of the channel (TTM
-+		 * too), bounded by the channel's own timeout. The copy engine
-+		 * may not progress while the fault is unreplayed (see the
-+		 * replay below), so a full ring may not drain before it: the
-+		 * reservation then times out, and migrate on fault turns
-+		 * itself off, with a one-time warning in the kernel log, so
-+		 * the rest of the fault batch maps in place without waiting
-+		 * again. A full ring is rare: in testing (over 50 OpenCL runs
-+		 * with migrate on fault) it never happened. Waiting without
-+		 * blocking would need support in the nvif channel layer; for
-+		 * this experimental support the channel's own wait is used.
-+		 */
-+		if (locked &&
-+		    (atomic_read(&drm->dmem->migrate.chan->killed) ||
-+		     PUSH_WAIT(&drm->dmem->migrate.chan->chan.push,
-+			       13 * npages + 13))) {
-+			WRITE_ONCE(drm->dmem->fault_copy_failed, true);
-+			NV_ERROR_ONCE(drm,
-+				      "svm: copy channel stalled or dead, no more migrate on fault\n");
-+			mutex_unlock(&drm->ttm.chan_lock);
-+			kfree(fence);	/* not emitted */
-+			fence = NULL;
-+			locked = false;
-+		}
-+		migrated = false;
-+		if (locked) {
-+			n = nouveau_dmem_migrate_alloc_and_copy(drm, &migrate,
-+					dma_info, pfns, &nr_dma, &order, true);
-+			/* Only a migrated page has a copy to fence */
-+			for (i = 0; i < npages; i++)
-+				migrated |= !!migrate.dst[i];
-+			if (migrated)
-+				fret = nouveau_fence_emit(fence);
-+			mutex_unlock(&drm->ttm.chan_lock);
-+			if (!migrated) {
-+				kfree(fence);	/* not emitted */
-+				fence = NULL;
-+			} else if (fret) {
-+				nouveau_fence_unref(&fence);
-+			}
-+		} else {
-+			for (i = 0; i < npages; i++)
-+				pfns[i] = NVIF_VMM_PFNMAP_V0_NONE;
-+			n = npages;
-+			nr_dma = 0;
-+			order = 0;
-+		}
-+
-+		/*
-+		 * The fault-in path must replay the faulting channel before waiting on
-+		 * the copy fence: with the fault still unreplayed the copy does not
-+		 * make progress. GPU has no mapping so it might refault, until it
-+		 * gets the migrated or mirrored mapping; it is mapped only once the
-+		 * copy is confirmed. In practice such a refault doesn't hold up the
-+		 * copy; as a safety net, if the copy doesn't complete by the
-+		 * deadline, the migration is aborted and the fault is mapped in place.
-+		 * Faults are handled one page each, so this replays once per
-+		 * migrated page. The replay is global: warps still waiting on
-+		 * pages of the batch not mapped yet fault again, so fault
-+		 * buffer entries grow with replays times waiting warps. They
-+		 * collapse into the same faults when handled: in testing (64
-+		 * pages), 3.6 times the entries without migrate on fault, for
-+		 * about the same number of handled faults. Replaying once per
-+		 * batch, after queuing all its copies, is left for later.
-+		 */
-+		if (drm->svm && migrated && !fret)
-+			nouveau_svm_fault_replay(drm->svm);
-+
-+		/*
-+		 * Without a fence (fret set) the copy can't be confirmed. The
-+		 * wait runs in the fault worker, under the mmap read lock: it
-+		 * serializes the SVM faults on the GPU. Fine for this
-+		 * experimental opt-in; batching and asynchronous completion are
-+		 * left for later.
-+		 */
-+		if (migrated && !fret)
-+			fret = nouveau_dmem_fence_confirm(&fence);
-+
-+		/*
-+		 * Once the copy is confirmed, drop its DMA mappings before a
-+		 * source page can be mapped again for the GPU (if it isn't
-+		 * migrated after all). After an aborted copy the engine may
-+		 * still use them: they stay, read-only (DMA_TO_DEVICE), so
-+		 * mapping the page in place doesn't conflict with them.
-+		 */
-+		while (!fret && nr_dma--) {
-+			dma_unmap_page(drm->dev->dev, dma_info[nr_dma].dma_addr,
-+				       dma_info[nr_dma].size, DMA_TO_DEVICE);
-+		}
-+
-+		/*
-+		 * Commit the migration only once the copy is confirmed. On abort
-+		 * the DMA mappings stay, and here they map the sources: keep a
-+		 * reference on each copied source folio, so a source restored by
-+		 * finalize can't be freed while the engine may still read it.
-+		 * The destination VRAM folios stay referenced as well, as the
-+		 * engine may still write them: their chunk can't be torn down
-+		 * then, so unbinding the device warns and waits. Migrate on fault
-+		 * is turned off after this.
-+		 */
-+		if (fret) {
-+			for (i = 0; i < npages; i++) {
-+				struct page *spage = migrate_pfn_to_page(migrate.src[i]);
-+
-+				if (migrate.dst[i] && spage)
-+					folio_get(page_folio(spage));
-+			}
-+			nouveau_dmem_migrate_abort(drm, &migrate);
-+		}
-+		migrate_vma_pages(&migrate);
-+
-+		/*
-+		 * Don't map destination pages that migrate_vma_pages() didn't
-+		 * migrate: finalize frees them and restores the source.
-+		 */
-+		for (i = 0; i < npages; i++) {
-+			if (!(migrate.src[i] & MIGRATE_PFN_MIGRATE))
-+				pfns[i] = NVIF_VMM_PFNMAP_V0_NONE;
-+		}
-+
-+		mutex_lock(&svmm->mutex);
-+		if (fret) {
-+			/* Copy did not complete; don't map a half-copied page. */
-+			ret = -EIO;
-+		} else if (mmu_interval_read_retry(notifier, range.notifier_seq)) {
-+			ret = -EBUSY;
-+		} else {
-+			unsigned long map_addr = migrate.start;
-+			unsigned int page_shift = PAGE_SHIFT + order;
-+
-+			/*
-+			 * If nothing migrated might still be able to mirror.
-+			 * In that case use the snapshot hmm_pfn.
-+			 * npages == 1 always today.
-+			 *
-+			 * A read-only device private page of ours is reported
-+			 * without HMM_PFN_WRITE even for a write fault, because
-+			 * hmm_range_fault() doesn't fault the caller's own device
-+			 * private pages. It is then mapped read-only and the GPU
-+			 * faults again, as with nouveau_range_fault(). That is
-+			 * pre-existing and needs a fix in hmm_range_fault().
-+			 */
-+			if (npages == 1 && !(pfns[0] & NVIF_VMM_PFNMAP_V0_V))
-+				pfns[0] = nouveau_dmem_hmm_pfn_to_map(hmm_pfn0,
-+						start, &map_addr, &page_shift,
-+						false);
-+
-+			/*
-+			 * Nothing to map: leave the GPU mapping alone, the
-+			 * caller falls back to nouveau_range_fault().
-+			 */
-+			if (pfns[0] & NVIF_VMM_PFNMAP_V0_V) {
-+				/* On failure the caller falls back, then cancels */
-+				ret = __nouveau_pfns_map_locked(svmm, map_addr,
-+								pfns, n,
-+								page_shift);
-+				if (!ret) {
-+					*out_pfn0 = pfns[0];
-+					*out_addr = map_addr;
-+					*out_shift = page_shift;
-+				}
-+			}
-+		}
-+		mutex_unlock(&svmm->mutex);
-+
-+		if (fret) {
-+			WRITE_ONCE(drm->dmem->fault_copy_failed, true);
-+			NV_ERROR(drm,
-+				 "svm: migrate copy did not complete (%d) for %lx-%lx, no more migrate on fault\n",
-+				 fret, start, end);
-+		}
-+
-+		migrate_vma_finalize(&migrate);
-+unlock:
-+		mmap_read_unlock(mm);
-+		/* -EBUSY may come back without sleeping */
-+		cond_resched();
-+	} while (ret == -EBUSY && !time_after(jiffies, timeout));
-+
-+	/* Nothing migrated or mappable in place, fallback to nouveau_range_fault(). */
-+	if (!ret && !(pfns[0] & NVIF_VMM_PFNMAP_V0_V))
-+		ret = -ENOENT;
-+
-+	return ret;
-+}
-+
- int
- nouveau_dmem_migrate_vma(struct nouveau_drm *drm,
- 			 struct nouveau_svmm *svmm,
-diff --git a/drivers/gpu/drm/nouveau/nouveau_dmem.h b/drivers/gpu/drm/nouveau/nouveau_dmem.h
-index 64da5d3635c8..4f69d5987932 100644
---- a/drivers/gpu/drm/nouveau/nouveau_dmem.h
-+++ b/drivers/gpu/drm/nouveau/nouveau_dmem.h
-@@ -27,24 +27,43 @@ struct drm_file;
- struct nouveau_drm;
- struct nouveau_svmm;
- struct hmm_range;
-+struct mmu_interval_notifier;
- 
- #if IS_ENABLED(CONFIG_DRM_NOUVEAU_SVM)
- void nouveau_dmem_init(struct nouveau_drm *);
- void nouveau_dmem_fini(struct nouveau_drm *);
- void nouveau_dmem_suspend(struct nouveau_drm *);
- void nouveau_dmem_resume(struct nouveau_drm *);
-+void nouveau_dmem_stop_grow(struct nouveau_drm *, bool final);
-+void nouveau_dmem_start_grow(struct nouveau_drm *);
- 
- int nouveau_dmem_migrate_vma(struct nouveau_drm *drm,
- 			     struct nouveau_svmm *svmm,
- 			     struct vm_area_struct *vma,
- 			     unsigned long start,
- 			     unsigned long end);
-+bool nouveau_dmem_migrate_on_fault(struct nouveau_drm *drm);
-+int nouveau_dmem_migrate_fault(struct nouveau_drm *drm,
-+			       struct nouveau_svmm *svmm,
-+			       struct mmu_interval_notifier *notifier,
-+			       unsigned long start,
-+			       unsigned long end,
-+			       unsigned long hmm_flags,
-+			       u64 *out_pfn0,
-+			       unsigned long *out_addr,
-+			       unsigned int *out_shift);
- unsigned long nouveau_dmem_page_addr(struct page *page);
-+u64 nouveau_dmem_hmm_pfn_to_map(unsigned long hmm_pfn, unsigned long start,
-+				unsigned long *map_addr,
-+				unsigned int *page_shift, bool huge);
- 
- #else /* IS_ENABLED(CONFIG_DRM_NOUVEAU_SVM) */
- static inline void nouveau_dmem_init(struct nouveau_drm *drm) {}
- static inline void nouveau_dmem_fini(struct nouveau_drm *drm) {}
- static inline void nouveau_dmem_suspend(struct nouveau_drm *drm) {}
- static inline void nouveau_dmem_resume(struct nouveau_drm *drm) {}
-+static inline void nouveau_dmem_stop_grow(struct nouveau_drm *drm,
-+					  bool final) {}
-+static inline void nouveau_dmem_start_grow(struct nouveau_drm *drm) {}
- #endif /* IS_ENABLED(CONFIG_DRM_NOUVEAU_SVM) */
- #endif
-diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
-index 8d1bd95e85a1..3b098b6e2880 100644
---- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-@@ -601,8 +601,13 @@ nouveau_drm_device_fini(struct nouveau_drm *drm)
- 	}
- 
- 	nouveau_led_fini(dev);
--	nouveau_dmem_fini(drm);
-+	/*
-+	 * Stop growing device memory, then the fault worker, before the device
-+	 * memory goes, as on suspend.
-+	 */
-+	nouveau_dmem_stop_grow(drm, true);
- 	nouveau_svm_fini(drm);
-+	nouveau_dmem_fini(drm);
- 	nouveau_hwmon_fini(dev);
- 	nouveau_debugfs_fini(drm);
- 
-@@ -969,6 +974,7 @@ nouveau_do_suspend(struct nouveau_drm *drm, bool runtime)
- 	struct ttm_resource_manager *man;
- 	int ret;
- 
-+	nouveau_dmem_stop_grow(drm, false);
- 	nouveau_svm_suspend(drm);
- 	nouveau_dmem_suspend(drm);
- 	nouveau_led_suspend(dev);
-@@ -977,7 +983,7 @@ nouveau_do_suspend(struct nouveau_drm *drm, bool runtime)
- 		NV_DEBUG(drm, "suspending display...\n");
- 		ret = nouveau_display_suspend(dev, runtime);
- 		if (ret)
--			return ret;
-+			goto fail_grow;
- 	}
- 
- 	NV_DEBUG(drm, "evicting buffers...\n");
-@@ -1022,6 +1028,8 @@ nouveau_do_suspend(struct nouveau_drm *drm, bool runtime)
- 		NV_DEBUG(drm, "resuming display...\n");
- 		nouveau_display_resume(dev, runtime);
- 	}
-+fail_grow:
-+	nouveau_dmem_start_grow(drm);
- 	return ret;
- }
- 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_svm.c b/drivers/gpu/drm/nouveau/nouveau_svm.c
-index 870574847ecc..a662ccb03abc 100644
---- a/drivers/gpu/drm/nouveau/nouveau_svm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_svm.c
-@@ -37,6 +37,7 @@
- #include <linux/hmm.h>
- #include <linux/memremap.h>
- #include <linux/rmap.h>
-+#include <linux/moduleparam.h>
- 
- struct nouveau_svm {
- 	struct nouveau_drm *drm;
-@@ -78,11 +79,18 @@ struct nouveau_svm {
- #define SVM_DBG(s,f,a...) NV_DEBUG((s)->drm, "svm: "f"\n", ##a)
- #define SVM_ERR(s,f,a...) NV_WARN((s)->drm, "svm: "f"\n", ##a)
- 
--struct nouveau_pfnmap_args {
--	struct nvif_ioctl_v0_hdr i;
--	struct nvif_ioctl_mthd_v0_hdr m;
--	struct nvif_vmm_pfnmap_v0 p;
--};
-+/*
-+ * When set, migrate the faulting range to VRAM on GPU fault (default off).
-+ * Documented in Documentation/gpu/nouveau.rst; it matters only with the
-+ * experimental SVM support. Latched per svmm when it is created, so one
-+ * svmm never mixes the policies: its binds don't migrate while its faults
-+ * do. Set it before the process opens the device.
-+ */
-+static bool nouveau_svm_migrate_on_fault;
-+module_param_named(svm_migrate_on_fault, nouveau_svm_migrate_on_fault, bool,
-+		   0644);
-+MODULE_PARM_DESC(svm_migrate_on_fault,
-+		 "migrate system memory to VRAM on GPU fault (default off)");
- 
- struct nouveau_ivmm {
- 	struct nouveau_svmm *svmm;
-@@ -182,9 +190,15 @@ nouveau_svmm_bind(struct drm_device *dev, void *data,
- 
- 		addr = max(addr, vma->vm_start);
- 		next = min(vma->vm_end, end);
--		/* This is a best effort so we ignore errors */
--		nouveau_dmem_migrate_vma(cli->drm, cli->svm.svmm, vma, addr,
--					 next);
-+		/*
-+		 * Best effort. With svm_migrate_on_fault the policy is lazy:
-+		 * pages migrate to VRAM on GPU fault, not up front here. Pages
-+		 * the GPU already maps in system memory don't fault again, so
-+		 * they stay there; that is part of the opt-in policy.
-+		 */
-+		if (!cli->svm.svmm->migrate_on_fault)
-+			nouveau_dmem_migrate_vma(cli->drm, cli->svm.svmm, vma,
-+						 addr, next);
- 		addr = next;
- 	}
- 
-@@ -236,7 +250,7 @@ nouveau_svmm_join(struct nouveau_svmm *svmm, u64 inst)
- }
- 
- /* Invalidate SVMM address-range on GPU. */
--static void
-+void
- nouveau_svmm_invalidate(struct nouveau_svmm *svmm, u64 start, u64 limit)
- {
- 	if (limit > start) {
-@@ -349,6 +363,8 @@ nouveau_svmm_init(struct drm_device *dev, void *data,
- 	svmm->unmanaged.start = args->unmanaged_addr;
- 	svmm->unmanaged.limit = args->unmanaged_addr + args->unmanaged_size;
- 	mutex_init(&svmm->mutex);
-+	svmm->migrate_on_fault = READ_ONCE(nouveau_svm_migrate_on_fault) &&
-+				 cli->drm->dmem;
- 
- 	/* Check that SVM isn't already enabled for the client. */
- 	mutex_lock(&cli->mutex);
-@@ -394,7 +410,7 @@ nouveau_svmm_init(struct drm_device *dev, void *data,
- }
- 
- /* Issue fault replay for GPU to retry accesses that faulted previously. */
--static void
-+void
- nouveau_svm_fault_replay(struct nouveau_svm *svm)
- {
- 	SVM_DBG(svm, "replay");
-@@ -518,6 +534,8 @@ nouveau_svm_fault_cache(struct nouveau_svm *svm,
- struct svm_notifier {
- 	struct mmu_interval_notifier notifier;
- 	struct nouveau_svmm *svmm;
-+	/* Task running this fault's migrate-on-fault walk, or NULL */
-+	struct task_struct *migrating;
- };
- 
- static bool nouveau_svm_range_invalidate(struct mmu_interval_notifier *mni,
-@@ -531,6 +549,17 @@ static bool nouveau_svm_range_invalidate(struct mmu_interval_notifier *mni,
- 	    range->owner == sn->svmm->vmm->cli->drm->dev)
- 		return true;
- 
-+	/*
-+	 * Ignore the invalidation of this fault's own migrate-on-fault walk,
-+	 * which runs in the walking task; otherwise its MMU_NOTIFY_MIGRATE
-+	 * bumps the seq and read_retry() spins to timeout. Other migrations
-+	 * on the device (CPU faults, bind) must still invalidate.
-+	 */
-+	if (range->event == MMU_NOTIFY_MIGRATE &&
-+	    range->owner == sn->svmm->vmm->cli->drm->dev &&
-+	    READ_ONCE(sn->migrating) == current)
-+		return true;
-+
- 	/*
- 	 * serializes the update to mni->invalidate_seq done by caller and
- 	 * prevents invalidation of the PTE from progressing while HW is being
-@@ -551,52 +580,36 @@ static const struct mmu_interval_notifier_ops nouveau_svm_mni_ops = {
- 	.invalidate = nouveau_svm_range_invalidate,
- };
- 
-+/*
-+ * An address space with migrate on fault maps system memory with 4 KiB GPU
-+ * pages only (@huge false): migrate on fault unmaps just what it migrates,
-+ * and nvkm ignores an unmap smaller than the GPU mapping. This holds for the
-+ * address space's lifetime, also once migrate on fault has turned itself
-+ * off: nvkm can't map a huge page over 4 KiB pieces either.
-+ */
- static void nouveau_hmm_convert_pfn(struct nouveau_drm *drm,
- 				    struct hmm_range *range,
--				    struct nouveau_pfnmap_args *args)
-+				    struct nouveau_pfnmap_args *args, bool huge)
- {
--	struct page *page;
-+	unsigned long map_addr;
-+	unsigned int page_shift;
- 
- 	/*
- 	 * The address prepared here is passed through nvif_object_ioctl()
- 	 * to an eventual DMA map in something like gp100_vmm_pgt_pfn()
- 	 *
- 	 * This is all just encoding the internal hmm representation into a
--	 * different nouveau internal representation.
--	 */
--	if (!(range->hmm_pfns[0] & HMM_PFN_VALID)) {
--		args->p.phys[0] = 0;
--		return;
--	}
--
--	page = hmm_pfn_to_page(range->hmm_pfns[0]);
--	/*
--	 * Only map compound pages to the GPU if the CPU is also mapping the
--	 * page as a compound page. Otherwise, the PTE protections might not be
--	 * consistent (e.g., CPU only maps part of a compound page).
--	 * Note that the underlying page might still be larger than the
--	 * CPU mapping (e.g., a PUD sized compound page partially mapped with
--	 * a PMD sized page table entry).
-+	 * different nouveau internal representation; see the shared encoder
-+	 * nouveau_dmem_hmm_pfn_to_map() (also widens to the CPU folio order).
- 	 */
--	if (hmm_pfn_to_map_order(range->hmm_pfns[0])) {
--		unsigned long addr = args->p.addr;
--
--		args->p.page = hmm_pfn_to_map_order(range->hmm_pfns[0]) +
--				PAGE_SHIFT;
--		args->p.size = 1UL << args->p.page;
--		args->p.addr &= ~(args->p.size - 1);
--		page -= (addr - args->p.addr) >> PAGE_SHIFT;
-+	args->p.phys[0] = nouveau_dmem_hmm_pfn_to_map(range->hmm_pfns[0],
-+						      args->p.addr, &map_addr,
-+						      &page_shift, huge);
-+	if (page_shift != PAGE_SHIFT) {
-+		args->p.addr = map_addr;
-+		args->p.page = page_shift;
-+		args->p.size = 1UL << page_shift;
- 	}
--	if (is_device_private_page(page))
--		args->p.phys[0] = nouveau_dmem_page_addr(page) |
--				NVIF_VMM_PFNMAP_V0_V |
--				NVIF_VMM_PFNMAP_V0_VRAM;
--	else
--		args->p.phys[0] = page_to_phys(page) |
--				NVIF_VMM_PFNMAP_V0_V |
--				NVIF_VMM_PFNMAP_V0_HOST;
--	if (range->hmm_pfns[0] & HMM_PFN_WRITE)
--		args->p.phys[0] |= NVIF_VMM_PFNMAP_V0_W;
- }
- 
- static int nouveau_atomic_range_fault(struct nouveau_svmm *svmm,
-@@ -721,7 +734,7 @@ static int nouveau_range_fault(struct nouveau_svmm *svmm,
- 		break;
- 	}
- 
--	nouveau_hmm_convert_pfn(drm, &range, args);
-+	nouveau_hmm_convert_pfn(drm, &range, args, !svmm->migrate_on_fault);
- 
- 	ret = nvif_object_ioctl(&svmm->vmm->vmm.object, args, size, NULL);
- 	mutex_unlock(&svmm->mutex);
-@@ -732,6 +745,48 @@ static int nouveau_range_fault(struct nouveau_svmm *svmm,
- 	return ret;
- }
- 
-+static int nouveau_range_fault_and_migrate(struct nouveau_svmm *svmm,
-+					   struct nouveau_drm *drm,
-+					   struct nouveau_pfnmap_args *args,
-+					   unsigned long hmm_flags,
-+					   struct svm_notifier *notifier)
-+{
-+	struct mm_struct *mm = svmm->notifier.mm;
-+	unsigned long start = args->p.addr;
-+	unsigned long end = start + args->p.size;
-+	unsigned long map_addr;
-+	unsigned int page_shift;
-+	u64 pfn0;
-+	int ret;
-+
-+	ret = mmu_interval_notifier_insert(&notifier->notifier, mm,
-+					   start, args->p.size,
-+					   &nouveau_svm_mni_ops);
-+	if (ret)
-+		return ret;
-+
-+	WRITE_ONCE(notifier->migrating, current);
-+	WRITE_ONCE(svmm->migrating, current);
-+	ret = nouveau_dmem_migrate_fault(drm, svmm, &notifier->notifier,
-+					 start, end, hmm_flags,
-+					 &pfn0, &map_addr, &page_shift);
-+	cmpxchg(&svmm->migrating, current, NULL);
-+	WRITE_ONCE(notifier->migrating, NULL);
-+
-+	if (!ret) {
-+		args->p.phys[0] = pfn0;
-+		if (page_shift != PAGE_SHIFT) {
-+			args->p.addr = map_addr;
-+			args->p.page = page_shift;
-+			args->p.size = 1UL << page_shift;
-+		}
-+	}
-+
-+	mmu_interval_notifier_remove(&notifier->notifier);
-+
-+	return ret;
-+}
-+
- static void
- nouveau_svm_fault(struct work_struct *work)
- {
-@@ -847,14 +902,35 @@ nouveau_svm_fault(struct work_struct *work)
- 		}
- 
- 		notifier.svmm = svmm;
--		if (atomic)
-+		notifier.migrating = NULL;
-+		if (atomic) {
- 			ret = nouveau_atomic_range_fault(svmm, svm->drm, args,
- 							 __struct_size(args),
- 							 &notifier);
--		else
-+		} else if (svmm->migrate_on_fault &&
-+			   buffer->fault[fi]->access != FAULT_ACCESS_PREFETCH &&
-+			   nouveau_dmem_migrate_on_fault(svm->drm)) {
-+			/*
-+			 * Fault+migrate in one walk; fall back when that can
-+			 * help, not after a permission error or a fatal
-+			 * signal, which nouveau_range_fault() would repeat. It
-+			 * can drop the mmap lock, e.g. for userfaultfd, so
-+			 * -EFAULT still falls back, and -EBUSY too: a slow copy
-+			 * can use up the walk's timeout, and waiting longer
-+			 * beats cancelling a valid fault.
-+			 */
-+			ret = nouveau_range_fault_and_migrate(svmm, svm->drm,
-+							      args, hmm_flags,
-+							      &notifier);
-+			if (ret && ret != -EPERM && ret != -EINTR)
-+				ret = nouveau_range_fault(svmm, svm->drm, args,
-+							  __struct_size(args),
-+							  hmm_flags, &notifier);
-+		} else {
- 			ret = nouveau_range_fault(svmm, svm->drm, args,
- 						  __struct_size(args),
- 						  hmm_flags, &notifier);
-+		}
- 		mmput(mm);
- 
- 		limit = args->p.addr + args->p.size;
-@@ -938,22 +1014,30 @@ nouveau_pfns_free(u64 *pfns)
- 	kfree(args);
- }
- 
--void
--nouveau_pfns_map(struct nouveau_svmm *svmm, struct mm_struct *mm,
--		 unsigned long addr, u64 *pfns, unsigned long npages,
--		 unsigned int page_shift)
-+int
-+__nouveau_pfns_map_locked(struct nouveau_svmm *svmm, unsigned long addr,
-+			  u64 *pfns, unsigned long npages,
-+			  unsigned int page_shift)
- {
- 	struct nouveau_pfnmap_args *args = nouveau_pfns_to_args(pfns);
- 
-+	lockdep_assert_held(&svmm->mutex);
-+
- 	args->p.addr = addr;
- 	args->p.size = npages << page_shift;
- 	args->p.page = page_shift;
- 
--	mutex_lock(&svmm->mutex);
--
--	nvif_object_ioctl(&svmm->vmm->vmm.object, args,
--			  struct_size(args, p.phys, npages), NULL);
-+	return nvif_object_ioctl(&svmm->vmm->vmm.object, args,
-+				 struct_size(args, p.phys, npages), NULL);
-+}
- 
-+void
-+nouveau_pfns_map(struct nouveau_svmm *svmm, struct mm_struct *mm,
-+		 unsigned long addr, u64 *pfns, unsigned long npages,
-+		 unsigned int page_shift)
-+{
-+	mutex_lock(&svmm->mutex);
-+	__nouveau_pfns_map_locked(svmm, addr, pfns, npages, page_shift);
- 	mutex_unlock(&svmm->mutex);
- }
- 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_svm.h b/drivers/gpu/drm/nouveau/nouveau_svm.h
-index b44ab068be36..cbd388ada93a 100644
---- a/drivers/gpu/drm/nouveau/nouveau_svm.h
-+++ b/drivers/gpu/drm/nouveau/nouveau_svm.h
-@@ -1,10 +1,20 @@
- #ifndef __NOUVEAU_SVM_H__
- #define __NOUVEAU_SVM_H__
- #include <nvif/os.h>
-+#include <nvif/ioctl.h>
-+#include <nvif/if000c.h>
- #include <linux/mmu_notifier.h>
- struct drm_device;
- struct drm_file;
- struct nouveau_drm;
-+struct nouveau_svm;
-+
-+/* Shared with nouveau_dmem.c, which keeps one on the stack */
-+struct nouveau_pfnmap_args {
-+	struct nvif_ioctl_v0_hdr i;
-+	struct nvif_ioctl_mthd_v0_hdr m;
-+	struct nvif_vmm_pfnmap_v0 p;
-+};
- 
- struct nouveau_svmm {
- 	struct mmu_notifier notifier;
-@@ -21,6 +31,8 @@ struct nouveau_svmm {
- 	 * by a concurrent migration, it only costs extra invalidations.
- 	 */
- 	struct task_struct *migrating;
-+	/* svm_migrate_on_fault, latched when the svmm is created */
-+	bool migrate_on_fault;
- };
- 
- #if IS_ENABLED(CONFIG_DRM_NOUVEAU_SVM)
-@@ -35,11 +47,16 @@ int nouveau_svmm_join(struct nouveau_svmm *, u64 inst);
- void nouveau_svmm_part(struct nouveau_svmm *, u64 inst);
- int nouveau_svmm_bind(struct drm_device *, void *, struct drm_file *);
- 
-+void nouveau_svmm_invalidate(struct nouveau_svmm *svmm, u64 start, u64 limit);
- u64 *nouveau_pfns_alloc(unsigned long npages);
- void nouveau_pfns_free(u64 *pfns);
- void nouveau_pfns_map(struct nouveau_svmm *svmm, struct mm_struct *mm,
- 		      unsigned long addr, u64 *pfns, unsigned long npages,
- 		      unsigned int page_shift);
-+int __nouveau_pfns_map_locked(struct nouveau_svmm *svmm, unsigned long addr,
-+			      u64 *pfns, unsigned long npages,
-+			      unsigned int page_shift);
-+void nouveau_svm_fault_replay(struct nouveau_svm *svm);
- #else /* IS_ENABLED(CONFIG_DRM_NOUVEAU_SVM) */
- static inline void nouveau_svm_init(struct nouveau_drm *drm) {}
- static inline void nouveau_svm_fini(struct nouveau_drm *drm) {}
--- 
-2.55.0
-
+> Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+> ---
+>  tools/perf/util/dso.c | 205 +++++++++++++++++++++---------------------
+>  1 file changed, 102 insertions(+), 103 deletions(-)
+>
+> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> index 661dc2aa0fd4bbd0..3de636379aab61c5 100644
+> --- a/tools/perf/util/dso.c
+> +++ b/tools/perf/util/dso.c
+> @@ -603,24 +603,16 @@ dso_data__get_entry(struct dso *dso, enum dso_binar=
+y_type type)
+>
+>  static void close_first_dso(void);
+>
+> -static int do_open(char *name) __must_hold(&dso__data_open_lock)
+> +static int do_open_once(char *name)
+>  {
+> -       int err =3D 0;
+> +       int fd =3D open(name, O_RDONLY|O_CLOEXEC);
+> +       int err;
+>
+> -       do {
+> -               int fd =3D open(name, O_RDONLY|O_CLOEXEC);
+> -
+> -               if (fd >=3D 0)
+> -                       return fd;
+> -
+> -               err =3D errno;
+> -               pr_debug("dso open failed: %m\n");
+> -               if (!dso__data_open_cnt || err !=3D EMFILE)
+> -                       break;
+> -
+> -               close_first_dso();
+> -       } while (1);
+> +       if (fd >=3D 0)
+> +               return fd;
+>
+> +       err =3D errno;
+> +       pr_debug("dso open failed: %m\n");
+>         return err ? -err : -EINVAL;
+>  }
+>
+> @@ -699,8 +691,9 @@ static char *__dso__get_filename(struct dso *dso, con=
+st char *root_dir,
+>                         /*
+>                          * Use a standard errno value, not the negative c=
+ustom
+>                          * DSO_LOAD_ERRNO stored in dso__load_errno(dso):
+> -                        * __open_dso() computes fd =3D -errno, so a nega=
+tive
+> -                        * errno produces a positive fd that looks valid.
+> +                        * try_to_open_dso_locked() computes fd =3D -errn=
+o, so a
+> +                        * negative errno produces a positive fd that loo=
+ks
+> +                        * valid.
+>                          */
+>                         errno =3D EIO;
+>                         goto out;
+> @@ -747,74 +740,7 @@ void dso__put_filename(struct dso *dso __maybe_unuse=
+d, char *filename, bool deco
+>         free(filename);
+>  }
+>
+> -static int __open_dso(struct dso *dso, struct machine *machine,
+> -                     enum dso_binary_type type)
+> -       __must_hold(&dso__data_open_lock)
+> -{
+> -       int fd =3D -EINVAL;
+> -       char *name;
+> -       bool decomp =3D false;
+> -
+> -       mutex_lock(dso__lock(dso));
+> -
+> -       errno =3D 0;
+> -       name =3D dso__get_filename(dso, machine ? machine->root_dir : "",=
+ &decomp,
+> -                                type);
+> -       if (name) {
+> -               fd =3D do_open(name);
+> -       } else {
+> -               if (errno =3D=3D 0)
+> -                       errno =3D ENOENT;
+> -               fd =3D -errno;
+> -       }
+> -
+> -       dso__put_filename(dso, name, decomp);
+> -       mutex_unlock(dso__lock(dso));
+> -       return fd;
+> -}
+> -
+>  static void check_data_close(void);
+> -
+> -/**
+> - * open_dso - Open DSO data file
+> - * @dso: dso object
+> - * @machine: machine object
+> - * @entry: DSO data entry for the target binary type
+> - *
+> - * Open @dso's data file descriptor and updates
+> - * list/count of open DSO objects.
+> - */
+> -static int open_dso(struct dso *dso, struct machine *machine,
+> -                   struct dso_data_entry *entry)
+> -       __must_hold(&dso__data_open_lock)
+> -{
+> -       int fd;
+> -       struct nscookie nsc;
+> -       bool nsenter =3D dso_binary_type__needs_ns(entry->type);
+> -
+> -       if (nsenter) {
+> -               mutex_lock(dso__lock(dso));
+> -               nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
+> -               mutex_unlock(dso__lock(dso));
+> -       }
+> -       fd =3D __open_dso(dso, machine, entry->type);
+> -       if (nsenter)
+> -               nsinfo__mountns_exit(&nsc);
+> -
+> -       if (fd >=3D 0) {
+> -               /*
+> -                * Check if adding the new descriptor crosses the allowed=
+ open
+> -                * DSO limit before updating entry->fd or dso__data_open.
+> -                */
+> -               check_data_close();
+> -               entry->fd =3D fd;
+> -               dso__list_add(dso);
+> -               return entry->fd;
+> -       }
+> -
+> -       return fd;
+> -}
+> -
+>  static void close_entry_fd(struct dso_data_entry *entry) __must_hold(&ds=
+o__data_open_lock)
+>  {
+>         if (entry->fd >=3D 0) {
+> @@ -1031,7 +957,6 @@ static int dso__find_binary_type_locked(struct dso *=
+dso)
+>
+>  #define FIND_MAX_RETRY  3
+>  static int __dso__find_binary_type(struct dso *dso)
+> -       __must_hold(&dso__data_open_lock)
+>  {
+>         int ret;
+>         int retry =3D 0;
+> @@ -1042,17 +967,17 @@ static int __dso__find_binary_type(struct dso *dso=
+)
+>         mutex_unlock(dso__lock(dso));
+>
+>         if (ret =3D=3D -1 && retry++ < FIND_MAX_RETRY) {
+> +               mutex_lock(&dso__data_open_lock);
+>                 if (dso__data_open_cnt) {
+>                         close_first_dso();
+> +                       mutex_unlock(&dso__data_open_lock);
+>                         goto again;
+>                 }
+> +               mutex_unlock(&dso__data_open_lock);
+>         }
+>
+>         if (ret =3D=3D -1) {
+>                 mutex_lock(dso__lock(dso));
+> -               if (!dso__bintype_searched(dso) &&
+> -                   dso__binary_type(dso) =3D=3D DSO_BINARY_TYPE__NOT_FOU=
+ND)
+> -                       dso__set_bintype_searched(dso);
+>                 ret =3D dso__binary_type(dso);
+>                 mutex_unlock(dso__lock(dso));
+>         }
+> @@ -1063,16 +988,10 @@ static int __dso__find_binary_type(struct dso *dso=
+)
+>
+>  enum dso_binary_type dso__find_binary_type(struct dso *dso)
+>  {
+> -       int ret;
+> -
+>         if (dso__bintype_searched(dso))
+>                 return dso__binary_type(dso);
+>
+> -       mutex_lock(&dso__data_open_lock);
+> -       ret =3D __dso__find_binary_type(dso);
+> -       mutex_unlock(&dso__data_open_lock);
+> -
+> -       return ret;
+> +       return __dso__find_binary_type(dso);
+>  }
+>
+>  static void dso_data__set_status(struct dso *dso, enum dso_binary_type t=
+ype,
+> @@ -1105,17 +1024,11 @@ static void dso_data__set_status(struct dso *dso,=
+ enum dso_binary_type type,
+>         }
+>  }
+>
+> -static int try_to_open_dso(struct dso *dso, struct machine *machine,
+> -                          struct dso_data_entry *entry)
+> +static int set_open_status(struct dso *dso, struct dso_data_entry *entry=
+, int fd)
+>         __must_hold(&dso__data_open_lock)
+>  {
+> -       int fd;
+>         enum dso_data_status status;
+>
+> -       if (entry->fd >=3D 0)
+> -               return 0;
+> -
+> -       fd =3D open_dso(dso, machine, entry);
+>         if (fd >=3D 0) {
+>                 entry->emfile_retries =3D 0;
+>                 status =3D DSO_DATA_STATUS_OK;
+> @@ -1132,6 +1045,91 @@ static int try_to_open_dso(struct dso *dso, struct=
+ machine *machine,
+>         return fd >=3D 0 ? 0 : fd;
+>  }
+>
+> +static int register_open_fd(struct dso *dso, struct dso_data_entry *entr=
+y, int fd)
+> +       __must_hold(&dso__data_open_lock)
+> +{
+> +       /*
+> +        * Check if adding the new descriptor crosses the allowed open DS=
+O
+> +        * limit before updating entry->fd or dso__data_open.
+> +        */
+> +       check_data_close();
+> +       entry->fd =3D fd;
+> +       dso__list_add(dso);
+> +       return set_open_status(dso, entry, fd);
+> +}
+> +
+> +static int try_to_open_dso_locked(struct dso *dso, struct machine *machi=
+ne,
+> +                                 struct dso_data_entry *entry)
+> +       __must_hold(dso__lock(dso))
+> +       __must_hold(&dso__data_open_lock)
+> +{
+> +       struct nscookie nsc;
+> +       bool nsenter =3D dso_binary_type__needs_ns(entry->type);
+> +       bool decomp =3D false;
+> +       char *name;
+> +       int fd;
+> +
+> +       if (entry->fd >=3D 0)
+> +               return 0;
+> +
+> +       if (nsenter)
+> +               nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
+> +       do {
+> +               errno =3D 0;
+> +               name =3D dso__get_filename(dso, machine ? machine->root_d=
+ir : "",
+> +                                        &decomp, entry->type);
+> +               if (!name) {
+> +                       fd =3D errno ? -errno : -ENOENT;
+> +                       if (fd !=3D -EMFILE || !dso__data_open_cnt)
+> +                               break;
+> +                       close_first_dso();
+> +                       continue;
+> +               }
+> +               do {
+> +                       fd =3D do_open_once(name);
+> +                       if (fd !=3D -EMFILE || !dso__data_open_cnt)
+> +                               break;
+> +                       close_first_dso();
+> +               } while (1);
+> +               dso__put_filename(dso, name, decomp);
+> +               break;
+> +       } while (1);
+> +       if (nsenter)
+> +               nsinfo__mountns_exit(&nsc);
+> +
+> +       if (fd >=3D 0)
+> +               return register_open_fd(dso, entry, fd);
+> +       return set_open_status(dso, entry, fd);
+> +}
+> +
+> +static int try_to_open_dso(struct dso *dso, struct machine *machine,
+> +                          struct dso_data_entry *entry)
+> +       __must_hold(&dso__data_open_lock)
+> +{
+> +       int ret;
+> +
+> +       if (entry->fd >=3D 0)
+> +               return 0;
+> +
+> +       /*
+> +        * Keep lock ordering as dso__lock() -> dso__data_open_lock.  Re-=
+acquire
+> +        * both in canonical order so waiting threads re-check entry->fd =
+instead
+> +        * of opening duplicates, and unlock dso__lock() while keeping
+> +        * dso__data_open_lock held so entry->fd cannot be evicted on ret=
+urn.
+> +        */
+> +       mutex_unlock(&dso__data_open_lock);
+> +       mutex_lock(dso__lock(dso));
+> +       mutex_lock(&dso__data_open_lock);
+> +
+> +       if (dso__data_status(dso, entry->type) =3D=3D DSO_DATA_STATUS_ERR=
+OR)
+> +               ret =3D -1;
+> +       else
+> +               ret =3D try_to_open_dso_locked(dso, machine, entry);
+> +
+> +       mutex_unlock(dso__lock(dso));
+> +       return ret;
+> +}
+> +
+>  bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
+>  {
+>         struct dso_data_entry *entry;
+> @@ -1177,7 +1175,8 @@ bool dso__data_get_fd(struct dso *dso, struct machi=
+ne *machine,
+>         if (!entry)
+>                 goto out_unlock;
+>
+> -       try_to_open_dso(dso, machine, entry);
+> +       if (try_to_open_dso(dso, machine, entry) < 0)
+> +               goto out_unlock;
+>
+>         *fd =3D entry->fd;
+>         if (*fd >=3D 0)
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
