@@ -1,88 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509774;
-	b=IKbI4LipXrbEvIlMjjVvi9/2fX5U9qK81QlgK1osTGkDjGKNRJMEenzBde5K4fZ4WkXj
-	 1QDe9NizwUre83plUNq+1Mle6wFWU7Oufh63c0qU4j7BnMB0cE4y4LX3LZf4pfgMjBzVP
-	 sV6OB/0R02mw7Fu5yKWfMAQqs1aeEWqRzZ9/53z+Qg/CyZGC5XTidLrJy3zIZY+o40j6z
-	 iI3Xrn7urkWnrIvY0cjf6LZAIkriXSy/7qkwoU1xFfR6of5p+8k0oGLzzzjftkLiFEOVz
-	 u5t256lHziYhiScNbLo+QgnmUwwy1Z73N39Ff2bPPOGKzxMDl8QAINE0/p5VZ63G4tQ==
+	t=1797509775;
+	b=wPTFb/GKQhRb3d4W8AvFup4RfnpcNEm85FhvLNkKv2I2nKvG27ww0UdnowsK9rBccTe4
+	 Faaq2bFwN1CNkeNwq9FG/YOvVLLZdsBGFpAkFVS4ZiaC+3H+1LwRUvQXAtHm70kHkhhB1
+	 UqAY+6jkbmzpPRBDKcEOimLIaOk2m15j35G8Fwo5GunDYH9alde6yiUIv6qSAo8L1pQQh
+	 QeZbh/buVOOMXO8sfs/0Y4/sHcYHHWGLJnBfNbRAwNHtnJNmvOePYiTuvr7AnBf22qIOI
+	 avWtJ/eyosgp2rBbPmLAt0mfhloYLpYpx3I1ctVDMuy0gHQA9yL/0GV1+IS0sq3hQRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509774;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=pkUOtE27FargGrEjHiAr4UrAQLemcAxm7+yHcgkg0Fw=;
-	b=LrLw+z5Ohd0hitAMJJcgmiNJd2+IzF4shJarTNxxZwf9/BfMHseEndPFS1FIvZWU4b2c
-	 m3OPhtRKAA5xNoJUM7Pe3j9y3YSlBYfGhNYT5prZRBDA9ymsG0mIRaS0I8qT99ddztfIz
-	 OFQpLB2WuJMWAn3lPeyZwFzCcZ6bz3q2IvKc4MMT0zGrhOfG0msZHfZaKz1BUb4cBZhWk
-	 l7lx0LvCrxsQGbtL6TJ64JkAcLvnRJLQxbNceE0Ym8AJdsqjVWq8i0KIlrocSY1vZqNnB
-	 pfVIUzmmruslJmd2GK0COCUd+YarUFpbQdTX1v+8x+ZnhFJ+3nu++zcAckyxlh7AGng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509775;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=1c1w4iumo6trGJhTTn7wLYoc3tkiMzQFL1MaOiCwApc=;
+	b=RXmuZVITRIz8PmvihEL7DQVaIZcYr3ld0kW4ykDqEcUMGKYzUzBAOOf41HLIIKOj+GEV
+	 8pioEAI+Aj8vRUDTx7kYxcjM5Oa0TyMXcWkt65w/Nfv+2bwrZXE3Mp5kDftP5vH1QX4Dp
+	 gGgSOH1gmOH54lZLJM3ByDLxcQ/lMNqAWYd6a6dWRR0oaf7IvNVRv7VfDa5g8fXa+6nSQ
+	 DWgtzE1IkZK2WOfxVgxs4U5zSKkWzLIgH5nyS+X3/L3U0RJSTWhVoGVtYzdjhDIlHC4gR
+	 VMtUaC0LlEvJv6zLs8W8aXUM1bY6r/HpBc3DNIHSAUqi+QBP1N9wI20cm38G6Ane73w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=OVVMH2gR;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=kaw31Ra9;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36257606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:16:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36257606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0539606A331;
+	Thu, 17 Dec 2026 12:16:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0539606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=OVVMH2gR
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386d1859e1cso484867eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:16:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1797509772; x=1798114572; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pkUOtE27FargGrEjHiAr4UrAQLemcAxm7+yHcgkg0Fw=;
-        b=OVVMH2gR18qw1P9wTX5ZSZIYEkvIwGL01HI1VjE0/+5a8l5gXM5LgUzr11q4cHMtuE
-         FEaR+ZCEuHHbFYdDqyUHAyfNgPzaLxees3DuKVGFExb2F+gOt8Bl+L+5VSkfjS8GwonO
-         v9M36WkUEZ1xCWufI0cYl/wE+OS4T02mEJdrw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797509772; x=1798114572;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pkUOtE27FargGrEjHiAr4UrAQLemcAxm7+yHcgkg0Fw=;
-        b=b/Tb6fUXkt2EoA6+B3Xybh5tj7ghiNnzTJQ0rFXyypFmhek2nIKAMBYfLZkuhcIe4W
-         c9xNhQ0q2YbbGVA853LfRKxY0n4oX2DlyPHoUidkJRYB8C0rvSD9VSh/1Q/vZlKO7pb0
-         MSObuLusJ6IGgiPgM3VY6vg7eOvcGT5emf8tVsa+k9etEx5a44lX34U+hgdZ/a/cPN0a
-         1kwQQyzECyffHUU9QwvrEW8DtmNs6lMZhCSDo/AeU7v+CLWyRK+i+7I7l/S3Mix5PPj1
-         kv7zNLetaTH5CxOrYXLXhp3zTy4aSiaGB9K3BBNOvVOVcgj6kkdpPLHEnD/vtZfdsvTF
-         xC1w==
-X-Gm-Message-State: AB4q+uHRhapvxKDDZwg9BZvZaibnGCUL0Ixyl7Cfj6nuEDW5SKauIO9X
-	8unt2JggIGK4J50TY57IRhPxUzTNkPvzXV41vkUy2LC7PRMSCGHuC7D12cOzDpQnhulVoij77Fv
-	v3VUPSrE=
-X-Gm-Gg: AZFdTZdxAqkXg+eHrkCE5h6UrC7qK3Kv/H7CsP2dOzJVX24c5XZHiJQLBidX+DO9vgb
-	msg28VtJcksCh2MpuJO8OLIv2fGxZMCcOXsh46wnDQ7Pyoa4sQowvx2HV+Kw9rYPqirPYF5mu/4
-	t4uIdZmgQrQ4D7H5kEPVLN7y1NVvaD04jZNGa+0gMKv7nMqU3YDAH+ktNWpklQDzciXhC88nd5A
-	NYxZXxiDyEQ0kppxV61eeJZ+2/ADNMJHJx3DD2m7pijUaJxIthhjgGdb4+mB3XX5BQFrJVwNqq8
-	5W/zCd3TEOSjuLs6rBiJ28zfp3c8vUVOrHKANkdMZVs3+9rrJMD2Tb0w2LAe/5IlRTbycT6sfjv
-	s8+pk12Bn+B+yfKJ6HUKwtZpNgersuiAsSZZuPqZ0QnZoEeifwCTTdItbnjbyj4ofEbcfGNzfEj
-	xKSeXBv/M+eiQYoDJGOpR2iEKmO8Wb6oGRsUs4wsxjY4LOqv1rNIHpdueVNHSoCgJ8gJ+moMGb1
-	y4Ft2sT2RTpPcbTIc6twsPBBdUFAqrMkvNyc3Ql9BK4v3f1ZV5H9PMTSDTdcz46uI0ib0B27inQ
-	GC5iP+ZH/42QoY1JS94SFfJDbUEF0f85tSmOFJF5RjGdQl0SVvbkVjjwp7ZyNnrw2bthfVqDRYp
-	kvZVP2LHDoO2LJn1HyZTcYwUPqZDzslIDPOYW
-X-Received: by 2002:a05:7301:4185:b0:383:9f52:e54d with SMTP id 5a478bee46e88-38a725f283cmr2009641eec.8.1797509772093;
-        Thu, 17 Dec 2026 04:16:12 -0800 (PST)
-Received: from shiro (p1780023-ipxg00e01sizuokaden.shizuoka.ocn.ne.jp. [153.207.120.23])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm12185083eec.2.2026.12.17.04.16.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:16:11 -0800 (PST)
-From: Daniel Palmer <daniel@0x0f.com>
-To: w@1wt.eu,
-	linux@weissschuh.net
-Cc: linux-kernel@vger.kernel.org,
-	Daniel Palmer <daniel@0x0f.com>
-Subject: [PATCH v5 0/2] Add fallocate()
-Date: Thu, 17 Dec 2026 21:15:53 +0900
-Message-ID: <20261217121555.4185061-1-daniel@0x0f.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=kaw31Ra9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=1c1w4iumo6trGJhTTn7wLYoc3tkiMzQFL1MaOiCwApc=; 
+	b=kaw31Ra9nMGsdqLI8hyF5hHG5x/kAG4THi7dGIYUdUoBIQnbej0D38jlkPxbymRx8MIRO1cKDR3
+	eql9lXbTbt8RhVgEDIBtlgSPRJef/9GsF3QnjVnPLB1Riag+1pfA0ApcdMbHzx35OiH970W/Am859
+	CKkyInt2Oj4scNPX79DHLlgCDdm2TaaBUQ30Efn36UkMcy5IWCh/3i+aDNDcD636zn06YQqIZcamk
+	UXDLv/637VCO0GjZ8Md6iC7Cn69R64P81n+sWTh9nd61wKVXj4A+NsnDsfhqLBFDRGYXCumLICRrX
+	UngMEvWujBlHkQBTWUv+7yP1P9I+UAd0n2/g==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xeAP0-0000000AK6k-0JMU;
+	Thu, 17 Dec 2026 20:16:07 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:16:06 +0800
+Date: Thu, 17 Dec 2026 20:16:06 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] crypto: mxs-dcp - initialize queues before requesting
+ IRQs
+Message-ID: <ayPShgRqw7kc72RW@gondor.apana.org.au>
+References: <20261211085759.495219-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,28 +68,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211085759.495219-1-yuanfuxie@stu.pku.edu.cn>
 
-Add fallocate().
+On Fri, Dec 11, 2026 at 04:57:58PM +0800, Yuanfu Xie wrote:
+> mxs_dcp_probe() calls devm_request_irq() for both interrupt lines before
+> the per-channel spinlocks and completions are initialized. The lines are
+> started by request_irq() and mxs_dcp_irq() completes
+> sdcp->completion[chan] whenever the matching MXS_DCP_STAT bit is set, so
+> an interrupt pending at probe time runs complete() on a zero-initialized
+> completion and dereferences a bogus wait list in hardirq context.
+> 
+> The pending status can be left by the bootloader, by kexec, or by a
+> previous user of the block: the driver resets the block and clears
+> MXS_DCP_STAT only after it has requested the interrupts.
+> 
+> Initialize the per-channel state before the interrupts are published.
+> 
+> Fixes: 15b59e7c3733f90ff1f7dd66ad77ae1c90bcdff5 ("crypto: mxs - Add Freescale MXS DCP driver")
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/crypto/mxs-dcp.c | 11 +++++------
+>  1 file changed, 5 insertions(+), 6 deletions(-)
+> 
+> Tested on v7.3 (KASAN + LOCKDEP) in QEMU. The unmodified driver was built
+> out-of-tree (its Kconfig symbol depends on ARCH_MXS/ARCH_MXC), bound to a
+> virtual platform device with two IRQs, and one interrupt was injected in
+> the window after the first devm_request_irq(). Before the patch the guest
+> reports "BUG: KASAN: out-of-bounds in complete+0x5f/0xe0" with
+> mxs_dcp_irq() on the stack (3/3 runs); after the patch the same run
+> produces no splat and the probe completes. Builds with W=1 and default
+> options are warning-free.
 
-Changes since v4:
-
-- Originally I was using statfs() and that is a whole can-o-worms
-  on its own so this version doesn't use statfs(). The test should
-  be safe even if the filesystem is not tmpfs because we don't attempt
-  to allocate when checking the argument passing.
-
-- The syscall wrapper uses __NOLIBC_BITS_PER_SYSCALL_ARG to work
-  out if the argument split is needed.
-
-Daniel Palmer (2):
-  tools/nolibc: fcntl: Add fallocate()
-  selftests/nolibc: Add a basic test for fallocate()
-
- tools/include/nolibc/fcntl.h                 | 24 ++++++++
- tools/testing/selftests/nolibc/nolibc-test.c | 61 ++++++++++++++++++++
- 2 files changed, 85 insertions(+)
-
+Patch applied.  Thanks.
 -- 
-2.55.0
-
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
