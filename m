@@ -1,74 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516677;
-	b=fq0seuHgSyy1cSmfgtFYB3YbFEm11eNuImzTIrXREs60oU44QLYg+wb0MKWf2/YXwhEV
-	 SDhwxE57usQOfOxzU0KyXOPFCGBdb5RsUJv3wa7RPyQSAuXYpHfsCPIuXiUF4vutc/Moo
-	 jtkIWRMOo7Piuf2MtxOcPJmyfNm8tQ8lbjHYlqQMz9zYtkaLiwl3HJcPw+JIR8JCcwGjv
-	 e2YQEnZzCRj5rDBeSg4e3Fa+zQOjAZ5AIZeHIxIX9Pp6GF98ovc8ctnYO9R1K0E7olje/
-	 /m+j77ugMgvzwudejibxu9Ji1kUj1/pj8ikPU+KxTqmCYoqgebvPJJK3MmWbnoXFkQA==
+	t=1797516757;
+	b=0SAveanoIySPKf0QRG4mKVAzUwTND/Rek08rxqB8qcxXD6s5izXpVMPFNLuQUaE9M2Vf
+	 yb2mEyQbEkqIg6kvk13DAvX3Cy5TNz6R6JgVLNC+LfY/Do01cGDypVxOhsjSja/wDEgYk
+	 HVME0yx/wiBMVMX3tmzanAlP9NwEjqOodEe+TYcT6xskdrtqOYLwbna6PuDBi9L0/fhCY
+	 X/mK973GpZehnwRb9ip3yYFMKhRXLJhGrUi4xEbD90Cem7u+Zgw/QI/BQyJdFet6xG+84
+	 /K3Glju8GuaWZGgC18Z6u5uBhZOYyrdPHw2YZ9vN14gDqEa1OBxWuI69gMspV73GgRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516677;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=MUTkGbW9zV8xQqWwHkfFpydlxxyqZ9K/cOxvY4xwUD0=;
-	b=Eiby+xlwh4c6x/qXvdcj8E7bPVReef+LZhMJhG74uvi1nOEqg2YgFsjJFJCdJlutxwTE
-	 Psa4yjF+YvNCIUStbgdTSHQ0VOnWu5FemZhnseoj2CHjCAn9qR/tKMNOXR9AMLVYVIm7o
-	 rXDeaPpI+h9KuZc35ILq3YxOB9N5hia9XCIO9EiNBiEJFG0e2KKaEQ6REG/5W2gYdDO0x
-	 MmB88P18/KMB5NIPQMxGazuAiOfsbZjkB43PPXqZ41zsBIWNAh0xiSiR/4JAEMJZ84Aoa
-	 DkTcBRtQysbLDMsxMtkoXLaqjeOfGr4WVCdnBG8sShn2sqVu8Ss9OisrDHNgg8RwyWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516757;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UJovk4lNWQppg3DdsYGSw+wovdBz1H/z7cpIYU7D2hg=;
+	b=oX6cMDLI6WYReJ42N2WNJfwsFKxwxH1RlWRMELeagWpcluqQs8GGLi1ULiSQ0/tjlo8W
+	 WktIRtcDwZsPWn5LbuMvBRrW95hegEG3S21aRUZuBjnFoSGCLg9m02xmDSlYq5TgLg9c1
+	 pBMsw36q/Ni4lkQgHrWIrRQRmpt2EbLHRHUWqIF7J5hAOYiIWYRpSgpHgPcM5IMOcL/EC
+	 UVEOrQae560kjBqIt52MjBhumb17S4LntD8aQaHAdF6fda8A5/Vxge+oqG+r4qVLoo2LV
+	 4I0KMlvgLS28i8kRW0s/a51IpcmAfocLZz3xOBSyiU+MB2K+4Fb4VB1iGLsPBboT+/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDap5CTK;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00F0606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B00F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=D5OGWU41;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5572C606A31D;
+	Thu, 17 Dec 2026 14:12:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5572C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDap5CTK
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0e3ffabe0so11068875ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:11:16 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=D5OGWU41
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797516676; x=1798121476; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MUTkGbW9zV8xQqWwHkfFpydlxxyqZ9K/cOxvY4xwUD0=;
-        b=MDap5CTKRsxFmV274UG6QitrCWDNp6VVgZJS2l/yBM77hLl/+ux/8PLE1yWMfzmcK+
-         6/QLYvLSeHSO18t77EUVywxzhg5Kp1rMzxZDCkA/H2WH83XuULL3+SHHdYuCe9X7GNrF
-         HAyGbTZqa+TWBraYTOsLQtLq4DUx8NIKImmaWre5N8X+lo1BTqbCEqjLTZqCQwaLnSVP
-         r/eCEuB8U7GzGDcPap2R3AFrPNR/PAE2/D/3e82SghwYpyEsM3Z3d4cWe4e08hHl6xZW
-         LrOCmJ6OQrFnHoqTKQkO68siW7GvRp0x1qUvIGdUPAxlVcoISzWlCUGp68u/6C7eYepp
-         wlCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797516676; x=1798121476;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MUTkGbW9zV8xQqWwHkfFpydlxxyqZ9K/cOxvY4xwUD0=;
-        b=y/fj+1OBHKbd7eIv6CuK2fxk3QcPBwCVLo/oLCE0BDGxAvnsJx+FivCjaTnT1cAv/O
-         oJkFfbcXsSI91LqN8RVjZ31iIu1tWs3P3LH3uWbopeNEQyKjUKJAu5kCLBxwV1u+o+BF
-         cPkKh/y7UgPEKCDhuK3RpynQ7uJtNF6mjItVapENtUcWP3HuBwwqZhUJRpbdXup1PZzN
-         ZqWmFO7pi3aZTSirVGaIj7Cz+rTZlsr5ocIy3fQP2YAn9SZnSS07x8YI9GPQPH+PAQ0e
-         ONDneX6y8CEwYBgdAdVsKKgDxKhTzagqZ2mrxF9lCjdGYGpnm9rM2o0+dsyQrEQZAXJb
-         ZDXw==
-X-Forwarded-Encrypted: i=1; AL+hErGaUjacZDaNb9wWYkQoZ7nudfDA498PG/nwa95i8JhvzQWwOfbvAVp2DuER9lsOv0l2xZSPKfCliGFXvZU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrOIadllgLW2BslZUAnHzImsVdwb2zOHqZ8cF6HCJPrF9VRSqs
-	CY4DPfxugGLcUemFN4i787juz2vQMiYrqoTrohYpK/agwFSZ7u7LQZI9wIzYRL4KOqLXUMggI/1
-	tdD41Qw==
-X-Received: from plbmg5.prod.google.com ([2002:a17:903:3485:b0:2f0:37ba:7b3a])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:da92:b0:2e9:a16b:c251
- with SMTP id d9443c01a7336-2f5488dc775mr20498445ad.3.1797516675838; Thu, 17
- Dec 2026 06:11:15 -0800 (PST)
-Date: Thu, 17 Dec 2026 06:11:15 -0800
-In-Reply-To: <20261216225235.1537849-2-avagin@google.com>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=D5OGWU41JpOl+SnzUYT6D+31dk4gd+xcxNpLQmzYea1P4gPIrHpU9ZSl6RR/G/hcwNnjRdEtNCWmh
+	 J4hZgbdIEyKuWckM7mK+GkxXsJHmVIRZWAhn1N8WCskE86ebWGB/MeX/8+E8JWxcbk+Si7y2z0crKH
+	 klZGg2JUSFtgxVKc=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b23edcd3e1-bdd64;
+	Thu, 17 Dec 2026 22:12:29 +0800 (CST)
+X-RM-TRANSID:2ee86b23edcd3e1-bdd64
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b23edc5a8f-b7705;
+	Thu, 17 Dec 2026 22:12:29 +0800 (CST)
+X-RM-TRANSID:2ee76b23edc5a8f-b7705
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	Yunjian Wang <wangyunjian@huawei.com>,
+	Zhao Gongyi <zhaogongyi@bytedance.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX packets like sendmsg()
+Date: Thu, 17 Dec 2026 06:12:21 -0800
+Message-ID: <20261217141222.17182-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217103206.556b7e76@pumpkin>
+References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com> <20261217103206.556b7e76@pumpkin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,56 +82,13 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1797456751.git.avagin@google.com> <20261216225235.1537849-2-avagin@google.com>
-Message-ID: <ayPtg-4uSI4MMwsi@seanjc-mac.roam.internal>
-Subject: Re: [PATCH 2/3] KVM: Don't corrupt gfn_to_hva_cache if
- kvm_gfn_to_hva_cache_init() fails
-From: Sean Christopherson <seanjc@google.com>
-To: Andrei Vagin <avagin@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	Jim Mattson <jmattson@google.com>, Yosry Ahmed <yosryahmed@google.com>
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026, Andrei Vagin wrote:
-> A failed kvm_gfn_to_hva_cache_init() leaves the cache partially
-> initialized for the new range (generation, hva, memslot), while ghc->gpa
-> and ghc->len still describe the old one. The cache looks like a valid
-> cache of the old range, but every access through it fails with -EFAULT
-> until the memslot generation changes.
-> 
-> This breaks callers that use ghc->gpa to decide whether the cache has to
-> be re-initialized, e.g. the nVMX VMCS link pointer cache: after a failed
-> init for an unbacked GPA, nested_vmx_check_vmcs_link_ptr() fails a valid
-> VMLAUNCH/VMRESUME with the old GPA.
+On Thu, 17 Dec 2026 10:32:06 +0000, David Laight wrote:
+> There is no point using unlikely() there.
 
-I would much rather invalidate the GPA and HVA, e.g.
+Right, dropped in v3. Thanks.
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 40ad39e8b1c6..3c6f50d89953 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -3557,11 +3557,11 @@ static int __kvm_gfn_to_hva_cache_init(struct kvm_memslots *slots,
 
- 	/* Update ghc->generation before performing any error checks. */
- 	ghc->generation = slots->generation;
-+	ghc->gpa = INVALID_GPA;
-+	ghc->hva = KVM_HVA_ERR_BAD;
-
--	if (start_gfn > end_gfn) {
--		ghc->hva = KVM_HVA_ERR_BAD;
-+	if (start_gfn > end_gfn)
- 		return -EINVAL;
--	}
-
- 	/*
- 	 * If the requested region crosses two memslots, we still
-
-> It also breaks callers that keep using the old range after a failed init,
-> e.g. the Hyper-V VP assist page after a rejected write to MSR_KVM_PV_EOI_EN,
-> which shares the cache.
-
-Do we care?  If we do care, overlaying the VP assist page on the PV EOI struct
-is a horrific hack that shouldn't exist, and kvm_lapic_set_pv_eoi() should be
-responsible for restoring its cache.
