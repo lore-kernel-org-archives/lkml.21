@@ -1,111 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521710;
-	b=EwVgOPDbBZ1WOXt9Wvsh8ahgJVIkkbXUoUdTohpx62JII1oTwREWkQgSLK6/15tjBG4E
-	 St5NXafqSFGba/NvqBwdw3vdjb4nxuKrXkAU+FPkVbY2yBwCfmcBLg3oios4fa6rqa6nL
-	 oj5MCx/xeBKveWWO9wqYIZVh76mQrXHJGCFCj/NjFwkCjF358h4+yk4XNH9bTOhrvPtR0
-	 UjX0ZnGkpx5/iZvwHb/Ewli5pnN//bW8C/vQKa3gxPPV8k6tQJ6ynfLMUKK7+c4y+dp/f
-	 EvD1w2U3V/LPRvC93vpHYaqn1cI8k9anfvJLoRtARWOTEdOjKpph0E/r0jxiejtXt5g==
+	t=1797521713;
+	b=twrlvknoO2R74IhK0EBO+xOaf0AylpsXRmxPYy2ZzpKA8R0gUck8Qr4epPQT9emY3/1x
+	 xreBErE/9r5IXS6U3hzLLq/W24cyfr9a3NhBZMejNj+5HAy0QuWkPLgK1hrguZVnILBcF
+	 ukfWC0n7VmHdnjMVFc9pR9WUJ4xJbUKuOkKFquvlJ8kZjw6L0OZ0Jg6JjKhWxgGS2DCex
+	 f3iaHCFrxG2UviQsxhSKRA9dyBik3wJxScCN7oH+iUcPSSs6+SALkCBEc8xRowjxSCR01
+	 Cej4wljYz2tjsrGNMV2t4hAxmz4SdBn4TEj01Zp/cXf+XEufojfvV60vKfyKvwYCKmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521710;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=qkFwwO0jY5HCj8bqYUdIX52wxoPuDr7tnusIbF1i9ZQ=;
-	b=T9z/KYKN3tCGOzjJxqS0ITCSxGaYcIdP6Ex654k9QCcVzzJt6kJCsjn3889q99pAvWCW
-	 E8YrFjyN3EqZsHVTKBihkCXV3/A0WAzxoG8YbPDyWKE9MkMbBx+5/u9ufiUSPZ7AnTYl+
-	 SVNG7D1yVhL+dXGGP6DLtdo9o3wGXk914vejOIX2+4MKE2Vh6rihLU2b6U9v2TZmr+rjL
-	 mFzUqIB8juehCPIUXkwhvEtolXiPz5K0ExF7vPt5UrdLTIMBF6zM52jjKS8o7i3zbAJ3E
-	 oEjzLIv2OfMgoq1+ZlocCt4tWr4ycx67PGIKuqzJdvrxgSOC1qA2yuwAKhPxMSt7qgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521713;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=k8iHf3hORtBi3I32FXxC9EoV9HsKOuHmb4vMWJwb0nE=;
+	b=TbSbgvxq/bya4P7/ozFQDevTAB/DHcEcd/Kg3/4lHUlcrBD58dFZslIlBxBMRL85Y7B1
+	 jjX6zj9XG7xAo6nmhJrdOB9eSsW1cF7ZP4GEKwdgHTHAWl3p/Mh+YqBpeylCqXXL+L7wH
+	 SYsvqoKAiBqASDQ2lIoPVIouXLPAeL28xcHWSdf4euCfJSAtNJf0exTA5LRNW0EX3zJYu
+	 RIxpLuqHKdEjepIoQR9VN72lCiOXtjR7E3BJlh3JLmSd897+zY+/mTKbOeyjyilqgisIr
+	 IUrBgbJGwxeNxHNqQoF6s5kvxNl7+oPdWKvKhlLYzTW2kEQ4ZZ9MP7D/ng0qBXiYylw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=J1cI79vJ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QgBflZ7x;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1278C606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:35:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1278C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Io2gcqDh;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDF08606A338
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:35:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDF08606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=J1cI79vJ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QgBflZ7x
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 5F545130057B
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:35:09 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:35:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521708;
-	 x=1797525308; bh=qkFwwO0jY5HCj8bqYUdIX52wxoPuDr7tnusIbF1i9ZQ=; b=
-	J1cI79vJRrhaz9qoqeAetepI2SIx7MCrObQHslR2i5LvcqRDcRTnPEGV5INdTS40
-	2dthz7a/MpauqK5m/Bx2SUkozbHYz/C9SA6+BzbaD/oNAsLpgQDcnX8sCF4W2Hmk
-	N2or8keb9VGXed8OFRJewgHjg/E84g8b+Sr6PQB2YO8OVNyidpzttwbWnDjSjgIF
-	+DfSGVKt6brzAQy6fAllSx/JNpA+1NrBu5H4p8lwO/DKMIJdqruxfePFGszBnxTq
-	2rgncsqKsCXMo8VRpKxJaxEaLquD81GynC3/5vsPOlpWB37n7Dg8359AYOzFb+RK
-	V2L/cz9+uScPExYstKH1WA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521708; x=
-	1797525308; bh=qkFwwO0jY5HCj8bqYUdIX52wxoPuDr7tnusIbF1i9ZQ=; b=Q
-	gBflZ7xY6n1wDxe7ro++f/AfscLjpPjA88KN4jEC4MboL+EkF+8P1PRThP73MYWP
-	6mwKjAiqy0TrcjpdPVwycS5KUPUv7/pF4yXQiRzNH/RbOtgN+HZdY8TTlQ67dnI5
-	FA+vzJuEtacZlttiQ6EXalPokabNgMzdgaLGyXVCU4gmTe80Rv2YgvNVKMGLf7hA
-	XL+iErO2riioZzcryjQR65X6afSoi/W1zCKSXIWQYDjEdAju/5iniVXhoevuuICX
-	Xxo4bM275CyayGwizroDgi4s5dKnbqhRZUf/j+QEEyskDfqOXXdTMzmX/kAVlyLg
-	maTtaJnh+Gh5B3V4H50QQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797521708; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:WZX4gduNXHZU3TBdrNWjrDOW0cosVVBVYnbY8ljhdT6qzkm
-	KGFCHaZ6Q103MvpckXwv9ezhn368Vpi9yBAj3xU67mFxVbB87TOyLvLZk6uiT0PO
-	ystXpN79GEFZre6ewfGZ9SWgNVmCRYigKNZ9SBNknEIYTfZYo+miqTVKlpOsqPol
-	dRHzmGCVzVCBCEnIF5CpsWGfyh8adDzwkca8F61Ronin6iSQMFtABjvWFx5zX7nh
-	ZY8DTsDwD7SnwDemht4XGmRQJQSP0/sFklXdJ2tKjbhzyFyYDTkR9jzH1xkYP41I
-	821gFZG4Kndt8I6Lzm4kQU8Y+2G2b9OTx13zVPw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:yb5rlZStiGDalc/vJs9EcgutyHPhePPrIMxQ6feuQtU=:qkFwwO0jY5HCj8bqYUdIX52wxoPuDr7tnusIbF1i9ZQ=;
-X-ME-Sender: <xms:LAEkazrBRUwp6ZjLjDv-wHWAEcxJwKlq-v4WvBMA1pJQXfTb6EEVEQ>
-    <xme:LAEka4c1VG5eaibsazpbgehcJWRAcI9s-8o3LlTQxQiTqGdhdqUAHTHnJfL_FeiPc
-    9e1xHcJwnz7Sy-jKQvs2Hfn-Us65tkdDbH4WBigAPBUTQVEucnYTaFh>
-X-ME-Proxy-Cause: dmFkZTFHXN2mQL6k8UCTduvdq3jGCRiTb4TIdFLH8XVam1mvcuSWlRUVGwbuNYy16XEv9q
-    mVQnm5GxCAUP/nTlXvkAH4zU49T24PBtgoyaSJMH3Oqe/7Gno2PR/PG5MVc5QzzfV87kOo
-    pLoIasua2SHX0K4HucwXcjl/jF0DqeoTgqtM8cGe+QYy2EsiBWNS229peHonWHYfDK7P42
-    mQhVSAz3L/K4q0fx592WJfLDMJiFmDqmKw75XwAJYqRM53q+7rumece24tNmuzWwThoo23
-    9BM9espCaZ+nkVXDhW+roKcYQvENnrjSGEazao6UFIvGe9PoNm8O+QAzS8mUx7sXL8RlTV
-    7XejmG3ykU+8CxQ1p0xjC+pT6jDO8cg1vPxUqm714kDNl04nVBFipPopMt1N3RZwZ3GtYR
-    uIoOvXPhNDacVIQ7HuuyM/v/b4QFk26uNiQp+Q74zDC8+eevEkcZMTaQZ2FZoi9AtSZhzv
-    JwKD9IqTBPwqNc3AyWty4WokHK0Tn2BDO7uOLiY1/Z/vtFbkyL8gzU9YfOnxCJ8Ap3u1tT
-    QfJe+3IXrVAT6nwVTNA2kdCkVaoow3v60jcti6y0coA/8hvwc2ScVJN4V/7fPoP51ikket
-    4yhuopQ/8haX2JwVXPlJmhF+/lTqJe3aRpmpTb9Y3RyHLqEV7z+0wdygtqlw
-X-ME-Proxy: <xmx:LAEka39shlZJ7OpqbaAOTvCElurFz_EmlB0njqubeAt2XQMc0uXoiw>
-    <xmx:LAEka9tpszgo1Fdp_z_wu54jcyHOOjrjYnQv1qRVMRx604-uYkQwAQ>
-    <xmx:LAEka7piof0G6OnQKVZDXmlz_f_kyS48euBnM_DRyXGg3LiKB8bUDg>
-    <xmx:LAEkaxojmiwVxMGeuEaLsWFQnsKullpiSDGf8MtGTvBS7I7FNyR5aw>
-    <xmx:LAEkay7ZEW_Yox9Qm9-t53AZOyIMUZPev8gh_qmvjbHPvR-UHcNXgeQ7>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 0EB70B6006E; Thu, 17 Dec 2026 10:35:08 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Io2gcqDh
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8A1ED143D;
+	Thu, 17 Dec 2026 07:35:09 -0800 (PST)
+Received: from e120398-lin.trondheim.arm.com (e120398-lin.trondheim.arm.com [10.42.46.160])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6230E3F632;
+	Thu, 17 Dec 2026 07:35:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797521712; bh=oQhuPUl7RYdZmXKkG931ROg00rw2o5QiL2jNbYXDKho=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Io2gcqDhY0/UQDQYPBYCKfV3WXQj0vtwhp/MCbZ4psN8+jPFfyI7ns1aBbR/Lw4lW
+	 9gM6w4pktQK5lYmQ7x6CU+tjqwwxGvFkCpW+u2IrQD1ehKUwLSvXyM0a3a0F+eQZw0
+	 k5ymclzlMTQq0Qii67teovN7Fg2dSHm1S0hlAQDE=
+From: Ketil Johnsen <ketil.johnsen@arm.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Akash Goel <akash.goel@arm.com>,
+	Karunika Choo <karunika.choo@arm.com>,
+	Lukas Zapolskas <lukas.zapolskas@arm.com>,
+	Chris Diamand <chris.diamand@arm.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Ketil Johnsen <ketil.johnsen@arm.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/panthor: Fix and improve CS_TILER_OOM handling
+Date: Thu, 17 Dec 2026 16:34:17 +0100
+Message-ID: <20261217153419.1070962-1-ketil.johnsen@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,28 +70,358 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AUna5roh3h-J
-Date: Thu, 17 Dec 2026 10:34:47 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Nguyen Ngoc Thang" <ngocthang2710.1999@gmail.com>
-Cc: axboe@kernel.dk, "Mike Christie" <michael.christie@oracle.com>,
- linux-block@vger.kernel.org, nbd@other.debian.org,
- linux-kernel@vger.kernel.org,
- syzbot+90895f5bfaa7243c2d20@syzkaller.appspotmail.com
-Message-Id: <1797494557.4fe6f02e0268@bacik.io>
-In-Reply-To: <20261011033739.18434-1-ngocthang2710.1999@gmail.com>
-References: <20261011033739.18434-1-ngocthang2710.1999@gmail.com>
-Subject: Re: [PATCH] nbd: fail requests stuck on a dead socket when timeout is 0
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sun, Oct 11, 2026 at 10:37:39AM +0700, Nguyen Ngoc Thang wrote:
-> Requeue the request when its socket is dead, as is already done when
-> the socket was replaced. The submit path then waits for a reconnect up
-> to dead_conn_timeout and otherwise fails the request with an I/O error.
+This fixes a couple of issues with CS_TILER_OOM, all which are tied
+to suspension of groups with an unhandled CS_TILER_OOM event.
 
-Acked-by: Josef Bacik <josef@bacik.io>
+Issue 1: When a group was suspended with a pending CS_TILER_OOM, then
+this event could accidentally be acked on resumed, because the
+CS_TILER_OOM is not explicitly set. In this case, the FW would pick
+up whatever random GPU VA values present in heap_start/end and try
+to access those.
 
-Thanks,
+Issue 2: Resuming a group with pending CS_TILER_OOM without acking it
+causes FW to first clear the event, then re-raise it.
 
-Josef
+During the temporary cleared state the req/ack field would indicate
+no pending CS_TILER_OOM, and the OOM fields, like heap_address,
+vt_start, heap_vt_start, heap_vt_end and heap_frag_end would
+also not be correct.
+
+The OOM handler cs_slot_process_tiler_oom_event_locked() is not
+synchronized with group suspend and resume, so it can be running
+at any time. It is therefor important that this handler deals
+with this temporary cleared state condition.
+
+With the fixes for the above race conditions, it was quite trivial
+to also improve on the chunk allocation, by simply storing the
+allocated chunk along side the OOM data, so that the chunk was
+ready as soon as the group was resumed. And with that in place,
+it was even more trivial to ack the event directly on resume if
+a chunk was already allocated.
+
+Signed-off-by: Ketil Johnsen <ketil.johnsen@arm.com>
+---
+ drivers/gpu/drm/panthor/panthor_sched.c | 211 +++++++++++++++++-------
+ 1 file changed, 152 insertions(+), 59 deletions(-)
+
+diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/panthor/panthor_sched.c
+index f1f171f636a82..8cd169f2c4d0c 100644
+--- a/drivers/gpu/drm/panthor/panthor_sched.c
++++ b/drivers/gpu/drm/panthor/panthor_sched.c
+@@ -501,6 +501,24 @@ struct panthor_queue {
+ 		/** @profiling.seqno: Index of the next available profiling information slot. */
+ 		u32 seqno;
+ 	} profiling;
++
++	/** @tiler_oom: Tiler OOM data. */
++	struct {
++		/** @tiler_oom.heap_address: heap_address value captured on CS_TILER_OOM. */
++		u64 heap_address;
++
++		/** @tiler_oom.vt_start: heap_vt_start value captured on CS_TILER_OOM. */
++		u32 vt_start;
++
++		/** @tiler_oom.vt_end: heap_vt_end value captured on CS_TILER_OOM. */
++		u32 vt_end;
++
++		/** @tiler_oom.frag_end: heap_frag_end value captured on CS_TILER_OOM. */
++		u32 frag_end;
++
++		/** @tiler_oom.new_chunk_va: New heap chunk, not yet handed off to GPU. */
++		u64 new_chunk_va;
++	} tiler_oom;
+ };
+ 
+ /**
+@@ -588,7 +606,7 @@ struct panthor_group {
+ 	atomic_t fatal_queues;
+ 
+ 	/** @tiler_oom: Mask of queues that have a tiler OOM event to process. */
+-	atomic_t tiler_oom;
++	u32 tiler_oom;
+ 
+ 	/** @queue_count: Number of queues in this group. */
+ 	u32 queue_count;
+@@ -1123,14 +1141,38 @@ queue_resume_timeout(struct panthor_queue *queue)
+ static void
+ cs_slot_prog_locked(struct panthor_device *ptdev, u32 csg_id, u32 cs_id)
+ {
+-	struct panthor_queue *queue = ptdev->scheduler->csg_slots[csg_id].group->queues[cs_id];
++	struct panthor_group *group = ptdev->scheduler->csg_slots[csg_id].group;
++	struct panthor_queue *queue = group->queues[cs_id];
+ 	struct panthor_fw_cs_iface *cs_iface = panthor_fw_get_cs_iface(ptdev, csg_id, cs_id);
++	u32 req_val = CS_IDLE_SYNC_WAIT | CS_IDLE_EMPTY | CS_STATE_START;
++	u32 req_mask = CS_IDLE_SYNC_WAIT | CS_IDLE_EMPTY | CS_STATE_MASK |
++		       CS_TILER_OOM;
+ 
+ 	lockdep_assert_held(&ptdev->scheduler->lock);
+ 
+ 	queue->iface.input->extract = queue->iface.output->extract;
+ 	drm_WARN_ON(&ptdev->base, queue->iface.input->insert < queue->iface.input->extract);
+ 
++	/* Make sure we don't accidentally ack any pending tiler OOM events */
++	if (group->tiler_oom & BIT(cs_id)) {
++		if (queue->tiler_oom.new_chunk_va) {
++			cs_iface->input->heap_start =
++				queue->tiler_oom.new_chunk_va;
++			cs_iface->input->heap_end =
++				queue->tiler_oom.new_chunk_va;
++			queue->tiler_oom.new_chunk_va = 0;
++			group->tiler_oom &= ~BIT(cs_id);
++			/* ACK */
++			req_val |= cs_iface->output->ack & CS_TILER_OOM;
++		} else {
++			/* Leave as pending */
++			req_val |= ~cs_iface->output->ack & CS_TILER_OOM;
++		}
++	} else {
++		/* Clear potentially lingering event */
++		req_val |= cs_iface->output->ack & CS_TILER_OOM;
++	}
++
+ 	cs_iface->input->ringbuf_base = panthor_kernel_bo_gpuva(queue->ringbuf);
+ 	cs_iface->input->ringbuf_size = panthor_kernel_bo_size(queue->ringbuf);
+ 	cs_iface->input->ringbuf_input = queue->iface.input_fw_va;
+@@ -1138,13 +1180,7 @@ cs_slot_prog_locked(struct panthor_device *ptdev, u32 csg_id, u32 cs_id)
+ 	cs_iface->input->config = CS_CONFIG_PRIORITY(queue->priority) |
+ 				  CS_CONFIG_DOORBELL(queue->doorbell_id);
+ 	cs_iface->input->ack_irq_mask = ~0;
+-	panthor_fw_update_reqs(cs_iface, req,
+-			       CS_IDLE_SYNC_WAIT |
+-			       CS_IDLE_EMPTY |
+-			       CS_STATE_START,
+-			       CS_IDLE_SYNC_WAIT |
+-			       CS_IDLE_EMPTY |
+-			       CS_STATE_MASK);
++	panthor_fw_update_reqs(cs_iface, req, req_val, req_mask);
+ 	if (queue->iface.input->insert != queue->iface.input->extract)
+ 		queue_resume_timeout(queue);
+ }
+@@ -1512,43 +1548,42 @@ static int group_process_tiler_oom(struct panthor_group *group, u32 cs_id)
+ {
+ 	struct panthor_device *ptdev = group->ptdev;
+ 	struct panthor_scheduler *sched = ptdev->scheduler;
++	struct panthor_queue *queue;
+ 	u32 renderpasses_in_flight, pending_frag_count;
+ 	struct panthor_heap_pool *heaps = NULL;
+-	u64 heap_address, new_chunk_va = 0;
+-	u32 vt_start, vt_end, frag_end;
+-	int ret, csg_id;
++	u64 heap_address, new_chunk_va = 0, return_chunk_va = 0;
++	int ret = 0;
++
++	queue = cs_id < group->queue_count ? group->queues[cs_id] : NULL;
++	if (drm_WARN_ON(&ptdev->base, !queue)) {
++		ret = -EINVAL;
++		return ret;
++	}
+ 
+ 	mutex_lock(&sched->lock);
+-	csg_id = group->csg_id;
+-	if (csg_id >= 0) {
+-		struct panthor_fw_cs_iface *cs_iface;
+ 
+-		cs_iface = panthor_fw_get_cs_iface(ptdev, csg_id, cs_id);
+-		heaps = panthor_vm_get_heap_pool(group->vm, false);
+-		heap_address = cs_iface->output->heap_address;
+-		vt_start = cs_iface->output->heap_vt_start;
+-		vt_end = cs_iface->output->heap_vt_end;
+-		frag_end = cs_iface->output->heap_frag_end;
+-		renderpasses_in_flight = vt_start - frag_end;
+-		pending_frag_count = vt_end - frag_end;
++	/* Take a consistent snapshot of the in-flight status */
++	spin_lock(&sched->events_lock);
++	heap_address = queue->tiler_oom.heap_address;
++	renderpasses_in_flight =
++		queue->tiler_oom.vt_start - queue->tiler_oom.frag_end;
++	pending_frag_count =
++		queue->tiler_oom.vt_end - queue->tiler_oom.frag_end;
++	spin_unlock(&sched->events_lock);
++
++	if (queue->tiler_oom.new_chunk_va) {
++		/* We already have allocated a new chunk, use that */
++		new_chunk_va = queue->tiler_oom.new_chunk_va;
++		queue->tiler_oom.new_chunk_va = 0;
+ 	}
+-	mutex_unlock(&sched->lock);
+ 
+-	/* The group got scheduled out, we stop here. We will get a new tiler OOM event
+-	 * when it's scheduled again.
+-	 */
+-	if (unlikely(csg_id < 0))
+-		return 0;
++	mutex_unlock(&sched->lock);
+ 
++	heaps = panthor_vm_get_heap_pool(group->vm, false);
+ 	if (IS_ERR(heaps)) {
+ 		ret = -EINVAL;
+ 		heaps = NULL;
+-	} else if (frag_end > vt_end || vt_end >= vt_start) {
+-		ret = -EINVAL;
+-	} else {
+-		/* We do the allocation without holding the scheduler lock to avoid
+-		 * blocking the scheduling.
+-		 */
++	} else if (!new_chunk_va) {
+ 		ret = panthor_heap_grow(heaps, heap_address,
+ 					renderpasses_in_flight,
+ 					pending_frag_count, &new_chunk_va);
+@@ -1560,48 +1595,85 @@ static int group_process_tiler_oom(struct panthor_group *group, u32 cs_id)
+ 	 * implement incremental rendering.
+ 	 */
+ 	if (ret && ret != -ENOMEM) {
+-		drm_warn(&ptdev->base, "Failed to extend the tiler heap\n");
++		drm_warn(&ptdev->base, "Failed to extend the tiler heap");
+ 		atomic_or(BIT(cs_id), &group->fatal_queues);
+ 		sched_queue_delayed_work(sched, tick, 0);
+-		goto out_put_heap_pool;
++		goto out;
+ 	}
+ 
+ 	mutex_lock(&sched->lock);
+-	csg_id = group->csg_id;
+-	if (csg_id >= 0) {
++
++	drm_WARN_ON(&ptdev->base, queue->tiler_oom.new_chunk_va);
++	queue->tiler_oom.new_chunk_va = new_chunk_va;
++
++	if (group->csg_id >= 0) {
+ 		struct panthor_fw_csg_iface *csg_iface;
+ 		struct panthor_fw_cs_iface *cs_iface;
+ 
+-		csg_iface = panthor_fw_get_csg_iface(ptdev, csg_id);
+-		cs_iface = panthor_fw_get_cs_iface(ptdev, csg_id, cs_id);
++		csg_iface = panthor_fw_get_csg_iface(ptdev, group->csg_id);
++		cs_iface = panthor_fw_get_cs_iface(ptdev, group->csg_id, cs_id);
++
++		/* Sync with IRQ handler. Especially import to make acking of
++		 * CS_TILER_OOM and update of group->tiler_oom atomic
++		 */
++		spin_lock(&sched->events_lock);
++
++		/* The group could have been just resumed with a pending
++		 * CS_TILER_OOM. In this case, the FW will clear the pending
++		 * CS_TILER_OOM for a brief moment, before it re-raises the
++		 * event. That is why we must check req^ack here, since we
++		 * can't ack the event in that case. In this case, the event
++		 * will re raised again, so we handle the event then.
++		 */
++		if ((cs_iface->input->req ^ cs_iface->output->ack) & CS_TILER_OOM) {
++			cs_iface->input->heap_start =
++				queue->tiler_oom.new_chunk_va;
++			cs_iface->input->heap_end =
++				queue->tiler_oom.new_chunk_va;
++			queue->tiler_oom.new_chunk_va = 0;
++
++			panthor_fw_update_reqs(cs_iface, req,
++					       cs_iface->output->ack,
++					       CS_TILER_OOM);
++			panthor_fw_toggle_reqs(csg_iface, doorbell_req,
++					       doorbell_ack, BIT(cs_id));
++			panthor_fw_ring_csg_doorbells(ptdev,
++						      BIT(group->csg_id));
++		} else {
++			/* It is possible that the cs_slot_prog_locked()
++			 * privided a chunk and acked the event already.
++			 * If that is the case, then we are holding on to a
++			 * chunk which is potentially not needed. Free it!
++			 * If that is not the case, then we will receive a
++			 * new CS_TILER_OOM event and alloc a new anyway.
++			 */
++			return_chunk_va = queue->tiler_oom.new_chunk_va;
++			queue->tiler_oom.new_chunk_va = 0;
++		}
+ 
+-		cs_iface->input->heap_start = new_chunk_va;
+-		cs_iface->input->heap_end = new_chunk_va;
+-		panthor_fw_update_reqs(cs_iface, req, cs_iface->output->ack, CS_TILER_OOM);
+-		panthor_fw_toggle_reqs(csg_iface, doorbell_req, doorbell_ack, BIT(cs_id));
+-		panthor_fw_ring_csg_doorbells(ptdev, BIT(csg_id));
++		group->tiler_oom &= ~BIT(cs_id);
++
++		spin_unlock(&sched->events_lock);
+ 	}
+-	mutex_unlock(&sched->lock);
+ 
+-	/* We allocated a chunck, but couldn't link it to the heap
+-	 * context because the group was scheduled out while we were
+-	 * allocating memory. We need to return this chunk to the heap.
+-	 */
+-	if (unlikely(csg_id < 0 && new_chunk_va))
+-		panthor_heap_return_chunk(heaps, heap_address, new_chunk_va);
++	mutex_unlock(&sched->lock);
+ 
+-	ret = 0;
++out:
++	if (return_chunk_va)
++		panthor_heap_return_chunk(heaps, heap_address, return_chunk_va);
+ 
+-out_put_heap_pool:
+ 	panthor_heap_pool_put(heaps);
+ 	return ret;
+ }
+ 
+ static void group_tiler_oom_work(struct work_struct *work)
+ {
++	u32 tiler_oom;
+ 	struct panthor_group *group =
+ 		container_of(work, struct panthor_group, tiler_oom_work);
+-	u32 tiler_oom = atomic_xchg(&group->tiler_oom, 0);
++
++	scoped_guard(spinlock, &group->ptdev->scheduler->events_lock)
++		tiler_oom = group->tiler_oom;
+ 
+ 	while (tiler_oom) {
+ 		u32 cs_id = ffs(tiler_oom) - 1;
+@@ -1620,13 +1692,36 @@ cs_slot_process_tiler_oom_event_locked(struct panthor_device *ptdev,
+ 	struct panthor_scheduler *sched = ptdev->scheduler;
+ 	struct panthor_csg_slot *csg_slot = &sched->csg_slots[csg_id];
+ 	struct panthor_group *group = csg_slot->group;
++	struct panthor_queue *queue;
++	struct panthor_fw_cs_iface *cs_iface =
++		panthor_fw_get_cs_iface(ptdev, csg_id, cs_id);
+ 
+ 	lockdep_assert_held(&sched->events_lock);
+ 
+ 	if (drm_WARN_ON(&ptdev->base, !group))
+ 		return;
+ 
+-	atomic_or(BIT(cs_id), &group->tiler_oom);
++	if (cs_iface->output->heap_frag_end > cs_iface->output->heap_vt_end ||
++	    cs_iface->output->heap_vt_end >= cs_iface->output->heap_vt_start) {
++		drm_err(&ptdev->base, "Heap data mismatch");
++		atomic_or(BIT(cs_id), &group->fatal_queues);
++		sched_queue_delayed_work(sched, tick, 0);
++		return;
++	}
++
++	queue = cs_id < group->queue_count ? group->queues[cs_id] : NULL;
++	if (drm_WARN_ON(&ptdev->base, !queue))
++		return;
++
++	/* Save the OOM data, this allows us to process the OOM even if the
++	 * group is scheduled out.
++	 */
++	queue->tiler_oom.heap_address = cs_iface->output->heap_address;
++	queue->tiler_oom.vt_start = cs_iface->output->heap_vt_start;
++	queue->tiler_oom.vt_end = cs_iface->output->heap_vt_end;
++	queue->tiler_oom.frag_end = cs_iface->output->heap_frag_end;
++
++	group->tiler_oom |= BIT(cs_id);
+ 
+ 	/* We don't use group_queue_work() here because we want to queue the
+ 	 * work item to the heap_alloc_wq.
+@@ -1987,8 +2082,6 @@ group_unbind_locked(struct panthor_group *group)
+ 
+ 	panthor_vm_idle(group->vm);
+ 
+-	/* Tiler OOM events will be re-issued next time the group is scheduled. */
+-	atomic_set(&group->tiler_oom, 0);
+ 	if (cancel_work(&group->tiler_oom_work))
+ 		group_put(group);
+ 
+-- 
+2.43.0
+
