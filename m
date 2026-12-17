@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797530758;
-	b=NznJdjRfSrIjUxTuH+xyzzA5Zl5Ko0XuER7GgKHpHKSHcAtRp/Ij7V8tZxI13WDiX5aP
-	 HZxdWrYIn4BBlWq8Tdgc7see7nSc2qasp8sWvnHx4QxcHcg2OtDNXr2mSgOOXQ6ouwqAz
-	 qfc/XN5B0nFLhm1OB9cdqFPDCvOmrXqmKD//HFgedSWfAyf4LC+6r3F5QO5oLavMcWgQw
-	 inNa85g+0sLFwDugqOdkF28SZUs8QR8jomcqJZzueN3U4wuDeosRBck3Tbfbw8GX3ncsK
-	 8Wf7AtRhsTLClyW7F8zV3nOsHB0nzpAMXxmmcZicsnU9NBCm2DK7MNFG2VrKERxyWsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530758;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
-	b=JuVkLS73B9lzaOEd6Foqx/lRZqMCHO8AlFoleLDkRzvJ248XVoFUDzHQPauhbafEK1MB
-	 mKIZEsr7sHpPDGqcyBDoSVwUyi/PsYYflWm9yYAutiV1kfMQoThJ8KgngS6cPviaLGyIZ
-	 vrqYltNy4vFauTH1bSzfFA1LUiICadDfzip55wcSekWyLI7EdXsVnrFvCc/ZlFCR+yoiB
-	 cyRXKzpM6SE/M+rBjWBwNq8PypITkdv8z+AUdrDoal+bEKgcO1fJuGHKxm/EgbpfE/hX/
-	 2Ppsa0P6nTjMtQRLJRxudItGY3BvC2dHxb4lVaUIBK+PTZ15ILAjcqPZoGvjktyjbdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KXzXT6GW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797530766;
+	b=Qs7y9RA0qB6TcEG3PzgHtpNrZnoC7hSaKJr5d5eBVb7KAG3BJYmcyI/XQ/UYNOp693q2
+	 /XEhiQ6/hoXMNIuDiLUBAUJ6mt54iNateAqr88KG2eivrgBICoZffCX1dlP+NwHeMgxP8
+	 n+6cAQ2fCxpRcGLaYFxxV0O0zRYo8TLWLderbEhH+991xA7+6dCYLS7cWlBO3XzkS4E7d
+	 bThZyMq4+uKyycbhOQJBU+GL6s+UtDeISeAz/ast/yPEzAsy/SvzQGeHKxvtyuBiACsf4
+	 sXzsLnIXS4JjvOndXbBNG5++uok91RJahMtzlgr22PUfYAAtVlzt867S2/nKH9D5FxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530766;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:Subject:
+	 Cc:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=o72b6E3xTrzsyaG9uTV8y7YrEEu3WoS9VCew5j1QOiQ=;
+	b=g1HOtMmO7hkXg1jj5PX9IzLiuKzqxc2W62GTYPMLxED6xT53CNY1fLA98/+QVdwtJr5j
+	 CIaRX4reomsrCkhzJNpbVMb1Xo0xQdGJ2X8XhHE+Mufs/RCvD+Xrv+KB41v/qzeU9uFTU
+	 aQ8XF/UAe39gudgo5zKHDMbLKJ835HaqaeEmb+34ykjkpsi7GK0ys6cPagOgvEVKrwA1k
+	 CmqwwOVv6OB/YOaNXQ2tLBGjLMMHxgWT9Ap03Xzm7SHjKOKLnmWBu0J4aB1bLTLgxk8OE
+	 Wn6kWNbYZRO4tbZCOukyZXy8bkuxM9iyBlP23MWTkTYpoNRLBokvJd3SxN1QQLqcaIw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MPUUolQ+;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD5C1606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:05:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD5C1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D444E606A33B
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D444E606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KXzXT6GW
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-560369c1dbbso3111cf.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:05:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797530757; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YnXbWTMX5iMDoa8Fk9iIegbDS9DOnUWIGKNd4ytwGEAJIPQm37Qdx/j7naLGaaYax6
-         2mhp7FNo2lqUEQJmXzdzzta8w47yYZ7mOKvpTil5itKNeSK8pCwkA6s3+rxAG4ZfMqPF
-         baS33U+MADDg55YiTlCkr1FzlPQ6OPuT4OB1bOZ6dUprpQdMeSdTGB73qkrRYP/n9/v0
-         ak2Cp7xdKWCRPNDtmSpusbcASlaDUWNvu9eCACHLCGUlM7EtGX3krnNA+djfy3YbYAHT
-         RpNpSgnsXhgTh4j7OoKMOKr7yqhNiD8qhapawftZjYSUXAbwQplm1H4S5xJijqNTEmjN
-         xRqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
-        fh=cglrZTjyQXUPL6G376nqIvI9TPAfMyD0GjkdOer7BHA=;
-        b=aNPVhrh/yNvDJxI1/Uu8Czp3qRUkddt5h6xZB29l+YE02EsVAj77nYVzMhb5PPxk5N
-         sqVmHmrMslDHQVwSyJuDg8YmPJkgf95i+yIFHYoKIr4vVpjIUVZzAC4N1z0q2gMKejEv
-         aL1NYkVuzqlVrSa+m1aegtByIKgu4SLtzHZAlqgAboYphYI/FjlR8inIMRz71KD8mes5
-         WzCeRjy5KIu8Qwi0NIYxKYGtSjctv0KEqBnABG1+wb6aQsOs9c1ieyZA/K9KEOcaCpwf
-         QFTurF07k5i1ALg61EiAt8p0tKKerqUN2Zbbo9A+aejg7YdAjAKm1bmdElLjNSpj9EIe
-         KG3w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797530757; x=1798135557; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
-        b=KXzXT6GWTZzpOEuJ2rtd0v1JH7NovUCB5RAC5CYFvXtRkZAnXWSUZUtegyaC48YuRk
-         EIpzNW+9umsXzftYSs9QysIxybeGCv83O2X8ljPLXZQL00bFsmXHiZoBkAXmjzGZaKqh
-         7Qw7Etytkyppi5h3vDds8vWfpGz93KtFniPQ/tk9ejLIch5ohuGpD7+rxCz4P6s5yJ24
-         15lBIAs7JUTKWpffe7+otCto9udakpZswTPNQuc+HU7XlSyc6xhZ72GI6l2o+yiVarsb
-         vP8jwHUNL10cg3aZKp+wknY+fywZdtD8M4JKXg1yV0W8f2HwFKdAZ5a75Wlv5MPoidSV
-         Hwyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530757; x=1798135557;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
-        b=n/Jcsu3GfgKt3bhFPubEYqCQ0TozZDLBojWue7LsySDNqXjsbr0oc9XJRbmz1IegnN
-         rmjHlVZyX+SLtUE6fCcAW1XRgm4i4LEMoa72NZQ+NGyFXpIWvgElV0E086QTHQHmo9a6
-         KWuy+2FkrGYzdmriDW2BRHdnBrlFjQVbKuwA8r+XO+YsipPHVyFiqihn9LY5UijJgmLO
-         Ez5+6iVO2XDnAQz1qy+0jLbPKiGY3Lpz0aex69cN5l2d7tZoxxxi25dAs7btRw356e3s
-         o8fS7LV2Jvap4Wpa2AfroxzDfxZoZVFHcMBmDmYwlL50OMQIECZ3uhTLWKzclYmS4wtG
-         KodA==
-X-Forwarded-Encrypted: i=1; AL+hErH1CQvNB/PjsS1cs7LrMIXDjlIJtcrTWnu5FEcBBC8DIEEbr8dlxT53UQDkz5uutfLaG1qYMgqTCKLrod0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuHd5kkOfcTxghgwcMN/Jnx9B3sfrlzKpyDWBOhXUq2b9MBQjW
-	UJHRfxdhlOzdDdItBEnZuPGjUgFR8HAC/K/1M9YpuMZoGldEtV1/6E3LJ+9uSM1PVlyjExezdAy
-	wAF5TUA60JoUy2F8ZefoXC7u5z3wzK0ZqRew/JQVk
-X-Gm-Gg: AZFdTZfJw+Hjx15T4hkJ2iV/FE+YonipYgd26FDl7CiOVAuIR3TpzBODFhlxjinZvMx
-	gNWMRTLGOeCBmRxtbDMjXsCxBWfvxvrgp543mRu/xa9ONCLmC38ocrE4dQv1GkMm2HTwpvn/F4v
-	4f9vY6tEVWPV7PksjmY9QUiube8AOrK1C8cLJwIXD5uOBDxYPLNmoukRZaGEFY/tmcDnp57g4Lm
-	fPgBUzkjIhWOPowxIraKEWMrIEwqgJ8gCvPGnIBZa87uC7k5t6lqbH3gi547P/Id0ZBTnD5f6pW
-	tcQOtX6hSoFv3WShWIhpfhEVj4jeIj98Af/ZLA9ca6E3DpIZZHyTr+np/ou9/yiaLVLaENs6ohQ
-	qL7hwJ2I2rbjgj0N8QQwpTpk9lSaSmnxA7Ch5cZ1k9iseuZjZMkVV93TaXvA/TfqgiYgQuk9pbp
-	hLCCn7aQZweDH+
-X-Received: by 2002:a05:622b:3cb:10b0:531:282:6560 with SMTP id
- d75a77b69052e-5605aa5c4f6mr1627751cf.15.1797530756333; Thu, 17 Dec 2026
- 10:05:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MPUUolQ+
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0D16E4E419DA;
+	Thu, 17 Dec 2026 18:06:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AEA8A60439;
+	Thu, 17 Dec 2026 18:06:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6ECF7103C1126;
+	Thu, 17 Dec 2026 19:05:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797530757; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=o72b6E3xTrzsyaG9uTV8y7YrEEu3WoS9VCew5j1QOiQ=;
+	b=MPUUolQ+efYs9d4RuwJMGWRFZXw2VG07Xto3gkD07HMMcBuIFy8dz/LoWIOa+2sWNTNvzk
+	SiZg/kw08cAymAyV1Q1izhJBTjs06BpwavSLug+0hDM1m4RJh8PWj2kCSpcjotzfmf368o
+	wd8c1q7Ns8+Xo7cvy8j7tTW+wv1HWCpZ5hZMFOXTOxP8lyFrnyoZIaI1WMDgTL7D6osDaE
+	wdDzckqKWQMF7ErKpw2+IzgHuhKPWLopOIMSx9JubIIyVS20euGvCzfG61xkWnl5shEhIW
+	+fdrDTsdwdcCA2aB0+0yHCUmtms7DycLKYjMX4LqjHnSAJlH1a6VBORJQZ34Pg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,71 +58,122 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261217054630.1711222-1-irogers@google.com> <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
- <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
- <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com> <20261217085607.24ae69f8@gandalf.local.home>
- <20261217105937.13df4392@gandalf.local.home>
-In-Reply-To: <20261217105937.13df4392@gandalf.local.home>
-From: Ian Rogers <irogers@google.com>
-Date: Thu, 17 Dec 2026 10:05:44 -0800
-X-Gm-Features: Aa3M54oF9UaPOV2K_ILjc_RhiGFdV9-zZLFpET_u2QDRhJ883n39BTmCWUeo7Ew
-Message-ID: <CAP-5=fUD1XVa8s2i5pBSm+n1cjV5cLormcvBYUnUxvazK6PxFw@mail.gmail.com>
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Borislav Petkov <bp@alien8.de>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, jremus@linux.ibm.com, jpoimboe@kernel.org, 
-	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org, 
-	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, 
-	catalin.marinas@arm.com, will@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org, 
-	hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, 
-	borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org, 
-	luis.augenstein@tngtech.com, maximilian.huber@tngtech.com, 
-	gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org, 
-	shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org, 
-	namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com, 
-	dylanbhatch@google.com
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 19:05:45 +0100
+Message-Id: <DNN7GWGWVQ9U.2RVJH0YD8D4TH@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v11 68/74] drm/connector: Remove
+ drmm_connector_hdmi_ini2()
+Cc: <kernel@collabora.com>, <linux-kernel@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-sunxi@lists.linux.dev>, <linux-rockchip@lists.infradead.org>,
+ <linux-fbdev@vger.kernel.org>, "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Dave Stevenson"
+ <dave.stevenson@raspberrypi.com>, "Dmitry Baryshkov" <lumag@kernel.org>,
+ "Andrzej Hajda" <andrzej.hajda@intel.com>, "Neil Armstrong"
+ <neil.armstrong@linaro.org>, "Robert Foss" <rfoss@kernel.org>, "Laurent
+ Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman"
+ <jonas@kwiboo.se>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Chen-Yu
+ Tsai" <wens@kernel.org>, "Samuel Holland" <samuel@sholland.org>,
+ =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, "Raspberry Pi Kernel
+ Maintenance" <kernel-list@raspberrypi.com>, "Raphael Gallais-Pou"
+ <rgallaispou@gmail.com>, "Sandy Huang" <hjc@rock-chips.com>,
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, "Andy Yan"
+ <andy.yan@rock-chips.com>, "Algea Cao" <algea.cao@rock-chips.com>, "Daniel
+ Stone" <daniels@collabora.com>, "Liu Ying" <victor.liu@nxp.com>, "Phong LE"
+ <ple@baylibre.com>, "Helge Deller" <deller@gmx.de>
+X-Mailer: aerc 0.22.0
+References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
+ <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
+ <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
+ <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
+In-Reply-To: <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 17, 2026 at 7:59=E2=80=AFAM Steven Rostedt <rostedt@goodmis.org=
-> wrote:
+Hi Cristian,
+
+On Fri Dec 11, 2026 at 6:43 PM CET, Cristian Ciocaltea wrote:
+> Hi Luca,
 >
-> On Thu, 17 Dec 2026 08:56:07 -0500
-> Steven Rostedt <rostedt@goodmis.org> wrote:
->
-> > Ian,
-> >
-> > If you do have changes before Christmas, I'd like you to send another
-> > revision. But perhaps trim the Cc list.
->
-> If you want, just send them to LKML and linux-trace-kernel@vger.kernel.or=
-g
-> and leave off everyone else to not bother them. That way they will still =
-get
-> reviewed by sashiko and I'll have easy access to them via patchwork.
->
-> I'm surprised that the x86 mailing list doesn't have a patchwork componen=
-t.
-> Well, I'm not really surprised, as I know the x86 maintainers hate web
-> interfaces ;-)
->
-> But what is really nice about patchwork, is that it only displays the las=
+> On 12/11/26 4:30 PM, Luca Ceresoli wrote:
+>> Hello Cristian,
+>>
+>> On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
+>>> All callers have been converted to the new drmm_connector_hdmi_init()
+>>> signature.  Remove the transitional drmm_connector_hdmi_ini2() function=
+,
+>>> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
+>>>
+>>> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS,=
+ Rock 5B
+>>> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+>>
+>> Any news about removing the old drmm_connector_hdmi_ini2()?
+>>
+>> As of current drm-misc-next it is used only by tests, so I guess the tes=
 t
-> version, so if someone does send 10 versions in one day, only the last on=
-e
-> is displayed. Hence, I'm more immune to the multi-sends than others are. =
-:-)
+>> need to be converted to the new _init() API first. After all, testing a
+>> function that is unused outside of testing is pretty useless, isn't it? =
+:)
+>>
+>> So I was wondering whether you have a specific series to do that.
+>
+> Yes, this is handled in [1].  We could merge the first 20 patches if Maxi=
+me is
+> happy with:
+>
+>   [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject connectors lack=
+ing HDMI funcs
+>
+> The remaining 5 patches are just tests that need R-b/A-b, and some of the=
+m have
+> a runtime dependency on a couple of commits from drm-misc-fixes that have=
+n't
+> been merged back to drm-misc-next yet.
+>
+> Now I'm wondering why b4 didn't pick you among the target email recipient=
+s. The
+> only bridge-related changes in that series are for
+> drivers/gpu/drm/tests/drm_bridge_test.c, so I've just done a quick test:
+>
+>   $ scripts/get_maintainer.pl --file drivers/gpu/drm/tests/drm_bridge_tes=
+t.c
+>   Maarten Lankhorst <maarten.lankhorst@linux.intel.com> (maintainer:DRM D=
+RIVERS AND MISC GPU PATCHES)
+>   Maxime Ripard <mripard@kernel.org> (maintainer:DRM DRIVERS AND MISC GPU=
+ PATCHES,commit_signer:7/10=3D70%,authored:4/10=3D40%,removed_lines:114/120=
+=3D95%)
+>   Thomas Zimmermann <tzimmermann@suse.de> (maintainer:DRM DRIVERS AND MIS=
+C GPU PATCHES,commit_signer:3/10=3D30%)
+>   David Airlie <airlied@gmail.com> (maintainer:DRM DRIVERS)
+>   Simona Vetter <simona@ffwll.ch> (maintainer:DRM DRIVERS)
+>   Luca Ceresoli <luca.ceresoli@bootlin.com> (commit_signer:5/10=3D50%,aut=
+hored:2/10=3D20%)
+>   [...]
+>
+> So you are not listed as maintainer, and b4 seems to trigger separate
+> invocations, and both exclude non-maintainers:
+>
+>   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-pengui=
+ns --norolestats --nol
+>   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-pengui=
+ns --norolestats --nom
+>
+> I added you manually to the recipients list in the cover letter so you wo=
+n't
+> miss the next revision(s).
 
-Ack. I will drop everything other than linux-trace-kernel@ and
-linux-perf-users@. Often times it is hard to know which exact list
-someone is subscribed to when they complain about volume. I'm not
-trying to flood anyone's inbox and care more about the content of the
-patches than their delivery mechanism.
+And indeed I got the v3 in my inbox, and reviewed it. Thanks! :)
 
-Thanks,
-Ian
+Luca
 
-> -- Steve
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
