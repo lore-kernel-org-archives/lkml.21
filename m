@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527644;
-	b=mDLERGnjDZCPoEMxKrln0REMQquKeJMzMGpXa0v22Ocu7IizngT5Yin/V4Vz8j6yAM06
-	 KtjdDw2QNeaoSGz+Wyd33XL/WaHA9o+4uSnsZ4pVx68Imfp9WJn7zSHRmvxmg8yKKvwLP
-	 XpQKFGDZkBqccWiBSaeVxi8bNugHE6rKL0QzYl2o0V4qOm/2OqIDwnB2zsg9NUlL1kcD7
-	 nkXQlU5CxBH+xpKuLWuag8sppsmGC/Sx2gJ2oyiTvyl/YP/XrfnmhSDzoRxOzxcWv1BYu
-	 hKRFGRwSYotpVzUxUnkm2dA5E5fpC3ze8ZnLx5j2m9Ic2yiaup3Glcm5saIxpAjZakg==
+	t=1797527671;
+	b=a1gnMmoZtQZ7sYKdF1Tp047A9ozC5XVwvKFrlKczU0OY19A4UXoNCWY1P8WDQZeGcadf
+	 7GVtC4BlFLwwUvzn+3D3n5UKOQyxVMvAKm3Vfwy8EnTj0N9NiOr3XjHq256zqBWAybzZI
+	 jskUcPw/uoJhISL+EfHxIimoYDIsJrcvkFnPTU/6JrPzstR77XeGSBKx+MIvBJT5CgAE9
+	 rXYeA63zatxvQ1ecL1lC9D++QK2h3mcUye61tgIusZnrQx/j35kTC+d41eJlhsMiToOaw
+	 4kaS6nyNI/O4pOCFy0rnQK50Y4FCkqv5u2i/pOsOpBjkXU8dDRV0tAOgHpzGnFqGj5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527644;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=9jBVRPXWyCNo5KTa/A/0WErWH/AUYaEqW3UYMvUyALw=;
-	b=UuZhE/+cAPPjvAf829UT9BrhLbVWsx6ruBTC5i0oiFGJ/8r/AFADXmF41h4lyTMU4HJu
-	 qEy4dDY09hQR89ytUfy9Q2vftFaLgPKYuMA/xhlF8Ri3y2eXePUwluSBkf8tbF3bg61wb
-	 NTKnxDbvHovDue6c6NJPwWenYAuXkAeJjAOh9yGku8nnB1RC3jSEfXtz9OmN5/uGb+tJ5
-	 7uiQgQnvQo6m3dNsKut9f2JdafZl0UFd5XbAk/fDNBl8czyHcByZzgR9lZziYmaBl3IDO
-	 y4nvx2mK1a0hOOiNJeM5YKNBNT9krtP3LoVW8ZaC9RhkzdtsfRcOV1YxOPSnPHvkk+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527671;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
+	bh=aEy8ET+PMUyEDYKdn5bi3sv2ae3ulZqByIHOCN7R3ZM=;
+	b=Vyv83cPPZFZJW7CuI/9gpVVxNpWHVOGgXTdPniqXvtbE00/r29NE+F3RI0dDrzPamdhN
+	 ahrxaTQ86izP/tm+lJCwUQemtJ07oSlo1tPf9ZwreIfrp+Nc5JkzJkLTBmgPNjyl1utjX
+	 qZMiqlPajCCGys0uja/9bRMTO/OlGxneUXj6hA/UA6Jy6wtFwz7qVsODz+lQIu/B5DnQk
+	 0QoulZynNTnM786e3Q9UI4Qnz1zf3qmGtymHxlNYWwuAV7O8H2SvnZzy9M3os6QBCHpcb
+	 kfifZKmN/K/dv+3WezmEwKhG4IPIwJbl2hzl7tDztcMFXkrXeOgwrvYwJ99lkJOTn7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=hS18V6GA;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A56D606A6BF;
-	Thu, 17 Dec 2026 17:14:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A56D606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YmObbuv0;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04EFD606A31D;
+	Thu, 17 Dec 2026 17:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04EFD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=hS18V6GA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=9jBVR
-	PXWyCNo5KTa/A/0WErWH/AUYaEqW3UYMvUyALw=; b=hS18V6GAl/VSaXKylm/ZM
-	EO3nT9wfXTZuw/XPNr/wEo6kggL1XHoit8az1mIT7LkQk+S7/ZkypTy7s/PJ9pT5
-	lxsBjGYCpgFI8oM7WYnVn2+0d8LUtRdnvESBNKWh9mTGc35jTbFN1LEd8XYKekIU
-	rKzRNib46UZaBzzeHRZmH4=
-Received: from jbt.. (unknown [183.173.30.191])
-	by web4 (Coremail) with SMTP id ywQGZQCHQgBDGCRrAyfTAg--.24138S2;
-	Fri, 18 Dec 2026 01:13:47 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: [PATCH net] net/sched: sch_fq: avoid signed overflow in band credit refill
-Date: Fri, 18 Dec 2026 01:13:38 +0800
-Message-ID: <20261217171338.1107500-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YmObbuv0
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 1B0561A1B03;
+	Thu, 17 Dec 2026 17:14:29 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CAB1860439;
+	Thu, 17 Dec 2026 17:14:28 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6E617103C125F;
+	Thu, 17 Dec 2026 18:14:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797527661; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=aEy8ET+PMUyEDYKdn5bi3sv2ae3ulZqByIHOCN7R3ZM=;
+	b=YmObbuv0THrU3FbvSp0XGQiFJfqSvbU6e/TCQZCUeyYpFyQ+z2ZB3sTeHj3umbQep1vsDz
+	TlX7XPrzRHsbxwPXj8c07jOSazLnHDvZ4lAl44yCnxSmPm+HFn7mNu2WuBNlrQWqOkDLux
+	vtsrxMzF2T6ChVr9kszA2/zRCm7fYcOeBNTwhO09+j2ktpApM3fj97Jj7D0WxYON973o+E
+	ea3F0ATqRYzyah9KBdG4anj4v8B/sWjmmsGtbzq4dQdAaQbyHeTLxjr+eDTs5LBAlUX3O0
+	3nXyY0Jb8SnZL0Ik0ehp8HOPjkt2RBzij+OcYbhKHex7OEluRhkPeCazB+kSOg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,84 +59,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQCHQgBDGCRrAyfTAg--.24138S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxurW5XrWUKFW3WF4rWw1fCrg_yoW5Ww48pF
-	Z5Z3WUKa1UGrn7Wa48Cw18ZFWUWws3Ar48Cr10v34v9w4Uu3WYvry09rW5tF9rCan7W3y3
-	trWqqwn2vFsxZFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm214x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr
-	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
-	x2IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4
-	vE14v_GwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AK
-	xVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67
-	AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI
-	42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMI
-	IF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVF
-	xhVjvjDU0xZFpf9x0JU-SdgUUUUU=
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgAEDGsjyMdsJQABsF
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 09/11] drm/panel: read the panel orientation in the
+ core
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Stefan Agner <stefan@agner.ch>, 
+ Alison Wang <alison.wang@nxp.com>, Paul Kocialkowski <paulk@sys-base.io>, 
+ Yannick Fertre <yannick.fertre@foss.st.com>, 
+ Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
+ Philippe Cornu <philippe.cornu@foss.st.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Mikko Perttunen <mperttunen@nvidia.com>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Douglas Anderson <dianders@chromium.org>, Ondrej Jirman <megi@xff.cz>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Igor Reznichenko <igor@reznichenko.net>, Michael Walle <mwalle@kernel.org>, 
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
+ Jagan Teki <jagan@edgeble.ai>, Jianhua Lu <lujianhua000@gmail.com>, 
+ =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
+ Purism Kernel Team <kernel@puri.sm>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org, 
+ Romain TISSERAND <romain.tisserand@gmail.com>
+In-Reply-To: <20261216-drm-panel-orientation-v2-9-10f900a0d5c8@oss.qualcomm.com>
+References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
+ <20261216-drm-panel-orientation-v2-9-10f900a0d5c8@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 18:13:59 +0100
+Message-Id: <179752763941.808129.17450117833742944322.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-Commit 29f834aa326e ("net_sched: sch_fq: add 3 bands and WRR
-scheduling") refills int pband->credit in fq_dequeue() with
-min(pband->credit + pband->quantum, pband->quantum) using fixed weights,
-and commit 49e7265fd098 ("net_sched: sch_fq: add TCA_FQ_WEIGHTS
-attribute") exposes signed 32-bit weights in [FQ_MIN_WEIGHT, INT_MAX].
-If pband->credit > 0 and the sum exceeds INT_MAX (e.g.
-weight >= 0x40000000, or on the next refill after lowering a weight from
-INT_MAX via fq_change()), the addition wraps negative and min() selects
-that negative debt instead of pband->quantum, starving the band.
+On Wed, 16 Dec 2026 16:47:45 +0200, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> wrote:
+> Panel orientation describes how the panel is mounted and comes from the
+> common "rotation" DT property, yet each driver has to parse it and hand
+> it back through get_orientation(). 24 drivers carry an identical copy of
+> that code and the rest silently ignore the property.
+> 
+> Parse it once in devm_drm_panel_alloc(). The callback still takes
+> precedence until the drivers are converted. An invalid value fails the
+> allocation, just as it fails probe in those drivers today.
+> 
+> [...]
 
-Since commit bc21000e99f9 ("net_sched: sch_fq: fix incorrect behavior
-for small weights") resets retry = 0 whenever pband->credit <= 0,
-setting all three weights to 0x40000000 with a low maxrate lets a
-CAP_NET_ADMIN user (including in a user and network namespace) leave
-band 0 with slightly less credit than bands 1 and 2 after dequeuing one
-packet from band 0; once a second packet on that flow is throttled, at
-least one band refills to <= 0 on every pass, so ++retry never exceeds
-FQ_BANDS and fq_dequeue() loops forever under qdisc_lock with BH
-disabled.
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Tested-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-Clamp pband->credit to at most zero before adding pband->quantum:
-min(pband->credit, 0) + pband->quantum. On refill, non-negative credit
-resets to pband->quantum without overflowing and negative deficit
-(<= -1) adds pband->quantum <= INT_MAX without overflowing, preserving
-multi-round deficit repayment for small weights without imposing a new
-UAPI upper bound on TCA_FQ_WEIGHTS.
-
-Found by a formal verification tool under development, reproduced and
-tested with a local in-kernel ARCH=um KUnit + KASAN test against
-unmodified net/sched code without error injection (covering band
-starvation, dynamic weight reduction, small-weight deficit regression,
-and the two-packet throttled loop, which timed out in UML before the
-fix); tc-testing selftests were not run.
-
-Fixes: 49e7265fd098 ("net_sched: sch_fq: add TCA_FQ_WEIGHTS attribute")
-Cc: stable@vger.kernel.org
-Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
----
-AI tools assisted with the local KUnit test and polishing the commit
-message; I reviewed the scheduler code, the fix, and the test results.
- net/sched/sch_fq.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/net/sched/sch_fq.c b/net/sched/sch_fq.c
-index a282812c19..cdddaa7823 100644
---- a/net/sched/sch_fq.c
-+++ b/net/sched/sch_fq.c
-@@ -767,8 +767,7 @@ static struct sk_buff *fq_dequeue(struct Qdisc *sch)
- 			if (++q->band_nr == FQ_BANDS)
- 				q->band_nr = 0;
- 			pband = &q->band_flows[q->band_nr];
--			pband->credit = min(pband->credit + pband->quantum,
--					    pband->quantum);
-+			pband->credit = min(pband->credit, 0) + pband->quantum;
- 			if (pband->credit > 0)
- 				goto begin;
- 			retry = 0;
 -- 
-2.43.0
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
