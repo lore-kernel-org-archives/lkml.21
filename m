@@ -1,64 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497412;
-	b=PR8Og6Fm9NbIcuk7/Xr3UYzV2uXzuHdWVSlBXYki6BEf7NOEgrdoi1EGJidW6lEmZEzj
-	 kcrz2KuVYLZW8n8gY7MYJDloFDWfm/t30UelcDNLJV9rdoOYfUd+0lWufOpm04jOGxa32
-	 YcheIXFfYWqDfpSTR71MIe2lDxJ8fwSFvxbloCpCZLFswr1SnVQtI6UbSvAu6laX9Q6P7
-	 VPveDkiU3yNhshruhP8eEkv5ZDRt5eglYCmdMZyDuMDp20I7oNEKPVk25f/rGSBLR8eqa
-	 rcHuBTvS96OQGI8UTTM9SbZAtKR5tMI4T2j3LxGDQOB0G/J0QCgr+CFaw3ip+z/eyyg==
+	t=1797497434;
+	b=wZBl6gfm2FMDYHsQ83/VagYYCDnJlzifsJs0+wpGoGvXdXhXdCDzBgPIWnZSfobPrGeE
+	 S5tT0nTzCMWOZzLQbzDx9aUCivFhBZ/NcRiW33nqaANVcYV401WFDn/iFnP1pYBDOucNU
+	 sS7n/rJyboplFYyGM0XRJm5Scuppz70TRSOI6/wNXJW6K95dtkn6S4XI2EJxKICC0GT/N
+	 VrAdfnwfgFyAGBQRkt0A5DUteYD7LUqVH3Q/p6gh7jdgRlK2H+ZL1VmEOzSEs+Nn7Nc8F
+	 SgJ69N+QJ7Qu13rgFTH40FbTK1bdklknLDcVwrMcMvDkayoyCCJNti0ev4dU6eQ7k3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497412;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DF2SaP5atnGcstrOSL7udVRxsjCfBJCe41YuGANJ4BE=;
-	b=EI6jijpiqvWgIDviaqcDb4Oy84q1VSDACwrNPSLwsNf6yVX1EsxxKipn3w7tVDsLNSpX
-	 QrtQjRlGXu8sLp46Ph+9sNlEbdmL0qU66ntbzrkv2liolA0glG72ifLTUgNh6jbZ9rYaf
-	 7K95EiW9pqxuNEIIsfLj4Sg4B5zchDAsMjjdo9zBjhtRpp7I9DYVB1UtEx9TzSHxuonCl
-	 S24pek1BouiGt6txq0zdmrIrLYenOH7NbNlA7Ftp4owFqGd5IOrCPY61Kyfu5UitT5ytu
-	 nTGxgTAZdjmGtu/QRyWoCDRH2+oYbbuTigE83HllT+xQc0WZpLSydaXeaa6ALHAWidA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497434;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=onkAxMuF84WQ/ptOSlBVjuybJyVs8FnUVpVgh1j+7r8=;
+	b=RBusoOWlNBYGpZlwGhJ/hgpGgXjHATZXhAvivHQ7Uryxj0Vvq3Fh2y61Q/5+VdNd1Uzl
+	 AVibWejNxv1qlZMVREYZGTYvnBpbyG9rQAT2mi9dsKYp+PDwzNTB8nzfS4erIhqaQ1Map
+	 RbqNTX5gW5b0NqAxnXs2YKlMMy0tzOupy06tE3b9bGHfCth/X940Qt0mJeQ8/pSHNBgIK
+	 dkDn82ccvEU/jDvkyKcAgzY+NczR0JnXEGdh5ZUE/dJjF9JT8ezAdDj+63ojUZGMSuu/X
+	 qjQYjgXwfiFHy3qpLohbsubA7nslvhtxQECJ8ht+TWRBTjoGiIf1tpY0XeZYKxmowIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.53
-Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com [115.124.28.53])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a3bUWQLs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01C8F606A336;
-	Thu, 17 Dec 2026 08:50:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01C8F606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0706383|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.017868-0.000320945-0.981811;FP=12453994659713680566|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kQ6u28p_1797497403;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kQ6u28p_1797497403 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 16:50:03 +0800
-From: Kyle Switch <kyle.switch@motor-comm.com>
-To: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	linux@armlinux.org.uk,
-	Frank.Sae@motor-comm.com,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com,
-	jianmin.wang@motor-comm.com
-Subject: [PATCH net-next v31 3/4] net: phy: add phy_package_get_base_addr() helper
-Date: Thu, 17 Dec 2026 16:49:53 +0800
-Message-Id: <20261217084954.2475807-4-kyle.switch@motor-comm.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
-References: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7DEF606A681;
+	Thu, 17 Dec 2026 08:50:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a3bUWQLs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E93541F00936;
+	Thu, 17 Dec 2026 08:50:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797497434;
+	bh=onkAxMuF84WQ/ptOSlBVjuybJyVs8FnUVpVgh1j+7r8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=a3bUWQLshhX3HPUQZUMTxA9Q7D/cmoPS9dhlcBn1fIFXBZpfiSQAzrH4D+GjqH9Ze
+	 yjD0yiofh55kcZKO75Gn+d2RhA2zU/UeeMnBLgzAXpKYuPPimfEQ4DlPkmJc56oYWB
+	 D7ZImsH/utQ3vJ7d0N9lR9QTbhpJtJmjb172fSaQ=
+Date: Thu, 17 Dec 2026 09:50:28 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Fei Shao <fshao@chromium.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
+	Raul E Rangel <rrangel@chromium.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
+	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ferry Toth <ftoth@exalondelft.nl>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	Tony Lindgren <tony@atomide.com>,
+	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	John Keeping <jkeeping@inmusicbrands.com>
+Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
+ DMA handling
+Message-ID: <2026121720-blitz-tipoff-3424@gregkh>
+References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+ <ayJPtwzHK0gRStfQ@ashevche-desk.local>
+ <2026121609-stinging-audio-9594@gregkh>
+ <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
+ <2026121630-duct-subduing-f71a@gregkh>
+ <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
+ <CAC=S1niTm833gO1aq84Orf7fv2z9-EN1q12=i+EdShNe_6bemA@mail.gmail.com>
+ <CADvTj4oYyH2kHOKiDNFtNBL_fmWDo8rgNy+YBH3a61YugSrpqg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,46 +80,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CADvTj4oYyH2kHOKiDNFtNBL_fmWDo8rgNy+YBH3a61YugSrpqg@mail.gmail.com>
 
-Add an exported helper to retrieve the base address of a PHY package.
-This allows PHY drivers to identify ports within a package.
+On Thu, Dec 17, 2026 at 01:37:22AM -0700, James Hilliard wrote:
+> I'm just really confused why isolating independent fixes isn't the easiest
+> to review for maintainers. It kind of sounds to me like there's a patch
+> management tooling limitation for some maintainers that I'm maybe not
+> aware of that makes handling isolated patches more difficult?
 
-Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
----
- drivers/net/phy/phy_package.c | 6 ++++++
- drivers/net/phy/phylib.h      | 1 +
- 2 files changed, 7 insertions(+)
+The "limitation" is you throwing tens of patches at reviewers without
+giving anyone a chance to actually review them.  And not helping out in
+reducing the load of the other patches being sent us.  Again, slow down,
+there is no rush here, we are all overworked and this constant churn
+just makes it worse.
 
-diff --git a/drivers/net/phy/phy_package.c b/drivers/net/phy/phy_package.c
-index 735806c5bea8..691fa12bdfe8 100644
---- a/drivers/net/phy/phy_package.c
-+++ b/drivers/net/phy/phy_package.c
-@@ -52,6 +52,12 @@ void *phy_package_get_priv(struct phy_device *phydev)
- }
- EXPORT_SYMBOL_GPL(phy_package_get_priv);
- 
-+u8 phy_package_get_base_addr(struct phy_device *phydev)
-+{
-+	return phydev->shared->base_addr;
-+}
-+EXPORT_SYMBOL_GPL(phy_package_get_base_addr);
-+
- /**
-  * phy_package_lock - acquire the PHY package lock
-  * @phydev: PHY device that has joined the package
-diff --git a/drivers/net/phy/phylib.h b/drivers/net/phy/phylib.h
-index c6e26ac6b28f..b6144786deb6 100644
---- a/drivers/net/phy/phylib.h
-+++ b/drivers/net/phy/phylib.h
-@@ -12,6 +12,7 @@ struct mii_bus;
- 
- struct device_node *phy_package_get_node(struct phy_device *phydev);
- void *phy_package_get_priv(struct phy_device *phydev);
-+u8 phy_package_get_base_addr(struct phy_device *phydev);
- void phy_package_lock(struct phy_device *phydev);
- void phy_package_unlock(struct phy_device *phydev);
- int __phy_package_read(struct phy_device *phydev, unsigned int addr_offset,
--- 
-2.25.1
-
+greg k-h
