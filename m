@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520663;
-	b=RdPI1NLCIaaQ5VzYrAn0AGWFmfd7ytUP6QgD+0ZB0iszKl/ZklwyRs4FgoswQ4vZIKmK
-	 WEvmXkdrAGFRdpIlzNgcjU9jedocLBoIAkmWn1lxaOyYYb6ew6vR4dOOvbNLWv0zkHJyy
-	 B9kT9T9P/iATjad1M0mLZZx7kMEdVST1IiIzajqxBA8I5RBeiLhY4nGesN8JC5va7LRjI
-	 6XIyHcEnSrxsNSohHfnoCb3b7LU6fLzzsTxmZZRj3HGO8lAeQrMgJyIwE90gfZyNXitLw
-	 W2cdoQDBQ6fj0RYwSmCHjiTPDZVyJD6KWC0noQXska1cyzoKhhJL4EUrmcjIctNDMyw==
+	t=1797520665;
+	b=g2I24dUOagPlymSgwLQhIWqNhuDkkGtIK65X5Jvi50coqTK5rrKeNIKeaYIy3yxxUZyf
+	 TFF5LWtn5R3MRd1rdlOfy1OjE2BWB86JT0hAIw+LB3NbsLl8Oa+/vRzohlfTuYShJCX/f
+	 lLgO22Zb4MWEViUlqJqeFat+sH1AEhNMaS4iPfE2j4eJMJINxhHNxRQGnwdSHaPPxZVSw
+	 +cS4uSpkKj8tOByGnvgMi16HY7xHgsepcJS7JH8UpSMldFaktoZLgKxZOvyLAdXemz2bb
+	 /n8i8aRcDfEVXQxTL86LU2PSbN/sqcu0zAv1XmQbMGVqARdh2XXU89jBGhmUtimXq0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520663;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
-	bh=6wcBeE8/yVJt04teK7xEDl+xw9ovT/ZJ7z3YBkowQZo=;
-	b=YyeaySJEI0QgeMuJ2m7hLmGOGsOo7CfIL4eNL8RpchGrFwIc83xBMT3Zzlp5Y+974g3K
-	 +PweJItcbtw0i3mVCud4jHikaRmQmWpOhyy0M2LXALUUnFrlIvYm1PK3DQtuzuAJaQopr
-	 xiBrnTLfiOXnbisxDX0+FoBT4qZsRXyl1LHg9EXKJNBm5ge/WTJjB9IG5WvLG5Yudx3F8
-	 f88Alvb6Kp4D38MQpa6iJxq/Rvwvnz562PlA99qqKT09WHiJTrBNYGIF5FocWGmZYQJxk
-	 6zpTVkmE6UIE82/EYlcViVJtIdGqZN1pxhAFprjqL8xt9wF4QI/e2QK88zLdqYH0Jrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520665;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=iaHKVtJ0VbXh0UHuMSqnmadxvahoBGr9EoSKwEHKoPE=;
+	b=hG5vtBYmjDoCCakw1v7vTl5lUC9JfPz7w6IW/uatkUyJdqnKg7o0nzGpo43UUmT7kIml
+	 jfG+uBk0fmbBWEhcCC8mDENdeIc1xxj2l1enx0rriunLFkqPho1SI7bZRCXrOvZ0NlrCd
+	 avIE7G29GULeLS8EuA9VUQcxbYUBeppxY9ywnKV2dQtVJhfE/7jbskDgWo+m35N2KAEDV
+	 P/n0bvrTqCH7/UEsbEcsJlT6tSoljtW6pu9xSPYvel/sYLiGPAxSuCZXBW6hGaOgHzUOx
+	 gpYJiVnsTaA9FbSJYeuEuTmyZ16ZEn2EneEQklwqt0WxwQOJu9qAzcrzjDpjHHD2RMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z3aaMHxu;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="vD4VuIO/";
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF49D606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF49D606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B99A606A33D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B99A606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z3aaMHxu
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vD4VuIO/
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 7641E1A1AF7;
-	Thu, 17 Dec 2026 15:17:41 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id F17DD1A1AF7;
+	Thu, 17 Dec 2026 15:17:43 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 4104C604ED;
-	Thu, 17 Dec 2026 15:17:41 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1ABD1103C110D;
-	Thu, 17 Dec 2026 16:17:32 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C57FF604ED;
+	Thu, 17 Dec 2026 15:17:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7486C103C1249;
+	Thu, 17 Dec 2026 16:17:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797520660; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=6wcBeE8/yVJt04teK7xEDl+xw9ovT/ZJ7z3YBkowQZo=;
-	b=z3aaMHxuiLGdM14ss/TXQgNynI3h6+4Y1MonUVs3pihSu5PiVq3IpZnAdwwkQhv/YTEr7+
-	3q4NW/PHbcCeGG8zlpBVxUxwQCnxlfTvLFb4IMs6oO56rO5OljbP+5CODvO4HF6LnIWzH+
-	ICzx98q10Rtt2Y0XafTzDPMKeZ+9sMB9Xg1WG9DnQv5Joq4HYox1qYp1XfMKdkr20kF2de
-	CPocO4+6+ummCPN/nzrr2E9do58QZWPpoT/YB5572qx/veD2A8Qkax5IqbM0BqZzTL6RCI
-	UAwfymm2VhTgTRO9nkAnIU+AKfazU3eRbZ8GYmsSoX/JGVrQg0hl8LpKbWEtvQ==
+	t=1797520662; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=iaHKVtJ0VbXh0UHuMSqnmadxvahoBGr9EoSKwEHKoPE=;
+	b=vD4VuIO/W/Q3e4DzOWDRgRq/+zypQZ/rx2G2wah2uqcc82Fr0VtO2+mAmf6dqP5vbLr6t4
+	DPSWVB8Zs2NkcSg5tS0elYfemx4uWRjn4DRj283BYRZZ7J3ZhGbU/YbnY8hOuBH8RUfey6
+	FP704gnUNVXqax8W2OSKBngZU9gP90RMvwNEKxpfnukFWUCuEOiSsOizbPMavrFyCGlK5W
+	+nfSU3AbHfsxR0wkWcHjLLpsCA0JbOj3mxv9vebxtMJgyDCqsFZLvpi7sQeBsFdRVe/4ge
+	WYsipv8Ui4IXSrs1FpWX7BKNk+2GQNwG+SfzdtUgwuGfxr7nQlAVwfSqQAeRZA==
 From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-Subject: [PATCH bpf-next 0/8] samples/bpf: drop many kprobe-based samples
-Date: Thu, 17 Dec 2026 16:17:22 +0100
-Message-Id: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
+Date: Thu, 17 Dec 2026 16:17:23 +0100
+Subject: [PATCH bpf-next 1/8] samples/bpf: remove already dropped tests
+ from gitignore
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,10 +66,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBAAf6Xs2YDZQ0B/RaRkm43GR7LsVimU/
- rtRj8Mws4KxFjY4Disov4uVVjv43QDTNdYLu5I6A+4xePTBJW0y3kUb8WjxKQ82FwnTgTAkyh5
- 6Kcq5LL/rCUiyq7zMcP4be9GNp/k7hW37AKs+inGBAAAA
-X-Change-ID: 20261216-drop_kprobe_samples-ab2d9b26dbf1
+Message-Id: <20261217-drop_kprobe_samples-v1-1-561ac9b1a3b9@bootlin.com>
+References: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
+In-Reply-To: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
 To: Alexei Starovoitov <ast@kernel.org>, 
  Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
  Eduard Zingerman <eddyz87@gmail.com>, 
@@ -85,59 +86,36 @@ Cc: ebpf@linuxfoundation.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hello,
-this series continues the migration/cleanup effort in the samples/bpf
-directory, aiming to eventually get rid of it once everything is
-properly covered in tools/testing/selftests/bpf. This series drops basic
-tracing samples based on kprobes, as they are already quite extensively
-covered by selftests.
+tracex2 and tracex7 samples have been removed by older commits, but the
+.gitignore file has not been updated accordingly.
 
-Two samples are voluntarily excluded for now from this series:
-- task_fd_query: the bpf selftests only cover the BPF_TASK_FD_QUERY
-  command for tracepoints and raw tracepoints program. The sample goes
-  further and also test kprobes and  uprobes. It does so while testing
-  attachment to tracefs-based events, or perf-based events.
-- spintest: it validates that bpf programs can execute correctly and
-  that maps can be manipulated in a wide variety of contexts. While
-  selftests cover large parts of the sample, they are lacking a few
-  specific combinations that may be worth testing, like updating a map
-  from a program running in an atomic context (eg: attached to spinlock)
+Remove tracex2 from the .gitignore file as it is not part of the samples
+anymore.
 
+Fixes: 46f4ea04e053 ("samples/bpf: Remove sample tracex2")
+Fixes: 118740b87015 ("samples/bpf: remove obsolete tracing related tests")
 Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
 ---
-Alexis Lothoré (eBPF Foundation) (8):
-      samples/bpf: remove already dropped tests from gitignore
-      samples/bpf: drop the trace_output sample
-      samples/bpf: drop the tracex1 sample
-      samples/bpf: drop the tracex3 sample
-      samples/bpf: drop the tracex4 sample
-      samples/bpf: drop the tracex5 sample
-      samples/bpf: drop the offwaketime sample
-      samples/bpf: drop the lathist sample
+ samples/bpf/.gitignore | 2 --
+ 1 file changed, 2 deletions(-)
 
- samples/bpf/.gitignore          |  10 ---
- samples/bpf/Makefile            |  30 -------
- samples/bpf/lathist_kern.c      |  99 ----------------------
- samples/bpf/lathist_user.c      | 130 ----------------------------
- samples/bpf/offwaketime.bpf.c   | 141 -------------------------------
- samples/bpf/offwaketime_user.c  | 153 ---------------------------------
- samples/bpf/syscall_nrs.c       |  24 ------
- samples/bpf/trace_output.bpf.c  |  29 -------
- samples/bpf/trace_output_user.c | 105 -----------------------
- samples/bpf/tracex1.bpf.c       |  47 -----------
- samples/bpf/tracex1_user.c      |  50 -----------
- samples/bpf/tracex3.bpf.c       | 100 ----------------------
- samples/bpf/tracex3_user.c      | 183 ----------------------------------------
- samples/bpf/tracex4.bpf.c       |  54 ------------
- samples/bpf/tracex4_user.c      |  96 ---------------------
- samples/bpf/tracex5.bpf.c       |  93 --------------------
- samples/bpf/tracex5_user.c      |  98 ---------------------
- 17 files changed, 1442 deletions(-)
----
-base-commit: a003b9ddae7d517d52279bb0ccec45a986b618ed
-change-id: 20261216-drop_kprobe_samples-ab2d9b26dbf1
+diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
+index 298124e90c04..b5b2ba63bea6 100644
+--- a/samples/bpf/.gitignore
++++ b/samples/bpf/.gitignore
+@@ -28,11 +28,9 @@ test_map_in_map
+ test_probe_write_user
+ trace_output
+ tracex1
+-tracex2
+ tracex3
+ tracex4
+ tracex5
+-tracex7
+ xdp_adjust_tail
+ xdp_fwd
+ xdp_router_ipv4
 
-Best regards,
---  
-Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
+-- 
+2.56.1
 
