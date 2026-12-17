@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.120
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797481641;
-	b=jFAUZ2hAW7DBpzvVYIxXKDCNJ3UW9z03qIX3tmyll0LlnnnlhfebK4Z+cQ0Spn2xlQEJ
-	 MT/QtQOxo3BmGeC96XUwOjswp/nYCwq62o7WrXedXGPd3DK4nHPovgEYzuQPLl0bGJrcU
-	 KxTdUXknjVRhcEB8V3YTiAP9WHmw0kdTSOsUa1/xSkxXILut4AUq65mlXZVicaNsc4pf+
-	 4XxqKD4ctiYIxUHJl3fv9ymGAwpRWDe768ZmrUZlfNMx1+YEame2xPEFpUwLv948Rin1+
-	 t9jXrgJvpw1GAZnA66+ujoO12frb4GXB5tstkkir1Gu4lNxjxIGFaLbjffCJT1SFJgw==
+	t=1797481705;
+	b=xG4/+hG/zTzjRUjyIxMscVkMauAIt/2pczbgzrUxNz1WDChEkRmK5B25hg4hxVdyw0im
+	 DJvs/JkSZ7nogROfGjBqeTR6s1wTmHu1uqvcvlSrzJ8soZC7Te/bG/9sM9A/hCl1V5mbg
+	 wjFhZhviOklEsKAfItM8U//UTpPtHt1r+XHG5KiguOyJGzDSlNAof+6l166PsfSfE97zU
+	 pG+rx3OxlExLdpbx3C2LfZxJzXaI8WePNyopgPcCL8qyACGWQePMxlQG+ReRpdGnLRRWY
+	 /DxtAUqJPLGCxX0/zRNK++9q054ozCLpbL1irAfaiGpJB/pWa2p6HJppkkDmHpRubZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797481641;
-	h=DMARC-Filter:DKIM-Signature:Subject:Content-Type:Cc:
-	 X-Lms-Return-Path:X-Original-From:From:Message-Id:Mime-Version:
-	 Content-Transfer-Encoding:To:Date:X-Mailer;
-	bh=AM8Qd3JsaX5sWrfp8gNm9EjGRZHDIN4tNI3h3y5cE4E=;
-	b=cmkEQAa4WbNNRkhyAcyrfmFIFEhz8xDlNXI75Htu/KfaLVceo3bmHEQgWqQRtZqIp0//
-	 +eQp3Byq4EAbm+5Ge+Ie/20VnVQvwPdbK5V6po6kYBg2Xyo/p8wuTMRvj2GkrT2Q+JrQC
-	 U+fe56uCeR/skVG4amw9Ot1TFyD3hh1fTV83JKVQMKUMxEh0u8Zg47qbn06EPwfHrexgO
-	 ry2RbWYRVeHuYVEZoIrxdUCXohHk11ClxZYmNNFktkpXI11twom9dSOXkISJj1DpFTla0
-	 GgnvFwMh1U8LQZ+/KYIg/3YfsC9LzddVUwbryI1sKzuAwWErEd8aIG7gXJubMx8PF5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797481705;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=0DQ1cc5LGEAKYnT0ccXWJbE7u4pwMh7Sbtbpvy2nD6s=;
+	b=ytatdhkCqAmr0e7X2pwVbvdThczAbQjVOXhfl0Cr4vX7f99ijbAyZjVTp4A/tiqyktK9
+	 2lQU45000IHpdIOhA41gWyXtSB7DcZ39RkTeyMGYVs3IO0LegPDgfXG5BH8tDMAUuL5O9
+	 vLNj3x4GE47P0iDflKK3mrigqsiOqbMNLb+DbVDh/TQeQ+Q5gy+Pc6a6D4wYv0FsFLd79
+	 w/l0RLTimYZ81oI9rs1LUeaQRPlH6IrWRSbzEMbdkhsQea8g8Fv7ncs5vSNLdTET+6X1L
+	 Xo+tLFDk/YYnftO08QfoQkbTGzPTR38WnKTHi437d3lKzBPJXYF0shAECki9gfGRz8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AOEzOJHl;
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W54vBwM4;
+	arc=none smtp.remote-ip=95.215.58.120
+Received: from mta1.migadu.com (out-120.mta1.migadu.com [95.215.58.120])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6491F606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:27:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6491F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCDC606A321
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:28:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDCDC606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AOEzOJHl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797481634; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=AM8Qd3JsaX5sWrfp8gNm9EjGRZHDIN4tNI3h3y5cE4E=;
- b=AOEzOJHlOYlnp9OyaX8bLjEaqXdImvVf37WInFEyK0kFFSDaM/RT5o4TiR+EXRuaXzBFUp
- jobfPKqTiJGhg9ls8h1a5JrSqtH3Hmkz3AP4ptMr/iBUFL70IFyuPKnU9PNLO3Qr0kgvok
- UqYgeELnQHJjiEYHJEDuMk3yM96oypX3bJpY6wtcOvMb3nRslmJMkJcsxFVGRIMbmdU19K
- udrIoAt75kUu81OSUDlIi6hB6E9ueIwDGqer9xTB/OU4O56S1cOxTnw1GyaVXIljOuSaDq
- gSoaSaoc8ihVK9WRHhMWxwmzWTkmgSPB1xBp4uQu9ugLB9DSkfd2Lyxu9EpERA==
-Subject: [PATCH] md: fix kobject refcount race in md_attr_store
-Content-Type: text/plain; charset=UTF-8
-Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, "Song Liu" <song@kernel.org>, 
-	"Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, 
-	"Xiao Ni" <xiao@kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
-X-Lms-Return-Path: <lba+26b2364a0+ba5572+vger.kernel.org+jiacheng.98@bytedance.com>
-X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
-From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
-Message-Id: <20261217042658.95297-1-jiacheng.98@bytedance.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W54vBwM4
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=MoVhasie2GpwAnss40MskF7sJlcrOybZO85K9pxfiP4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797481703; v=1; x=1798086503;
+ b=W54vBwM4of/4svsF7err3I/Ffvi/glfNSAw6pZWhGdWLeCJiC5ahz4SG+NT8l7oDrODDp5nT
+ RM/BmH8SZ5pgQ+nas4S/qEo+jZrEZcGDR0prxa2izn3HHSWmGJxmEz/6TZWz8XGoGGfzCXLvyoF
+ Qe4Ll+ifUsWd4EkfnvLjrbq0=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4a55fccd92497806;
+	Thu, 17 Dec 2026 04:28:22 +0000
+X-Mizu-Trace-ID: 4a55fccd92497806
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 04:28:12 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: [PATCH v4 0/2] iio: chemical: Add driver and bindings for acd10
+Message-ID: <cover.1797475662.git.akhilesh.patil@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,62 +65,128 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-To: <linux-raid@vger.kernel.org>
-Date: Thu, 17 Dec 2026 12:26:58 +0800
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-md_attr_store() calls sysfs_break_active_protection() for
-array_state=clear before taking an mddev reference. In legacy async
-deletion mode, a concurrent final mddev_put() can queue
-mddev_delayed_delete() and drop the md kobject's last reference before
-the writer reaches sysfs_break_active_protection(). Its unconditional
-kobject_get() then increments a zero refcount and triggers a kernel BUG.
+This patch series adds support for Aosong ASAIR acd10 CO2 (Carbon
+dioxide) sensor driver in IIO subsystem. 
 
-Take the mddev reference before breaking sysfs active protection.
-mddev_get() checks MD_DELETED under all_mddevs_lock, and the active
-reference prevents the last mddev_put() from queuing delayed kobject
-deletion. A writer that races with deletion now returns -EBUSY without
-touching the kobject.
+Patch 1: Adds bindings for this hardware
+Patch 2: Adds driver code for acd10 under drivers/iio/chemical
 
-Keep sysfs_unbreak_active_protection() before mddev_put(). This
-preserves the ordering needed by the array_state=clear self-deletion
-path and the deadlock fix in 2aa72276fab9.
+Why new driver under iio/chemical ?
+I have checked existing chemical drivers from iio/chemical.
+Many of the drivers are for other vendors and are I2C based with
+different register layout. They do not match with serial interface of
+acd10 co2 sensor. ags02ma is the same vendor, but it is an I2C based 
+with a different protocol. There are few drivers with serial
+interface - scd30, pms7003, sps30, and mhz19b. however their framing,
+command positions, padding, checksum calculation, supported commands, reply etc,
+all differ from acd10. Given the above differences from existing drivers,
+it is my judgement to add a new driver for it.
 
-The fix leaves legacy_async_del_gendisk behavior unchanged, so old
-mdadm versions retain their existing assemble flow.
+Quick overview of acd10: 
+- This is CO2 sensor based on NDIR technology.
+- Can measure CO2 concentration up to 5000ppm
+- Supports serial interface over UART with 1200 baud rate. 
 
-Fixes: 9e59d609763f ("md: call del_gendisk in control path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
----
- drivers/md/md.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Datasheet: https://www.es.co.th/Schemetic/PDF/ACD10.PDF
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 03e35386a80283032e317e037a749eca23ce170e..26f17dd24bdf669741131790923572871a6f940e 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -6163,17 +6163,16 @@ md_attr_store(struct kobject *kobj, struct attribute *attr,
- 	if (!capable(CAP_SYS_ADMIN))
- 		return -EACCES;
- 
--	if (entry->store == array_state_store && cmd_match(page, "clear"))
--		kn = sysfs_break_active_protection(kobj, attr);
--
- 	spin_lock(&all_mddevs_lock);
- 	if (!mddev_get(mddev)) {
- 		spin_unlock(&all_mddevs_lock);
--		if (kn)
--			sysfs_unbreak_active_protection(kn);
- 		return -EBUSY;
- 	}
- 	spin_unlock(&all_mddevs_lock);
-+
-+	if (entry->store == array_state_store && cmd_match(page, "clear"))
-+		kn = sysfs_break_active_protection(kobj, attr);
-+
- 	rv = entry->store(mddev, page, length);
- 
- 	/*
+Protocol: 
+acd10 defines 4 types of UART frames - read co2, get software version,
+get instrument number and set single point calibration.
+Frame format: fixed header, length of data, command code, Actual data,
+checksum. Response from the sensor follows same format. 
+Total length of each tx and rx frame for 4 commands is fixed and defined in
+the datasheet. Driver uses this information to write and read from
+sensor for each command over serdev interface.
+
+Testing: 
+Driver is tested on Texas Instruments am62x sk board with sensor
+connected on UART5 on 40pin IO expander. Additional 3.3 to 5v
+bidirectional logic translator is used to interface with 3.3v IOs of
+am62x. Values are read using iio sysfs interface. Also I have blown into
+the sensor to observe sensor output increase due to CO2 in my exhale.
+Waveforms for read co2, get sw rev and get ins num commands are
+validated on logic analyzer. 
+
+Slight deviation from datasheet: 
+For command get software version, datasheet mentions frame length of 16
+bytes including D11 reserved, however it is observed that sensor sends
+15 bytes with length field 0xb (11 bytes of data), but actual data is 10
+bytes. Hence, this is handled in the driver.
+
+Scope of this series:
+Driver supports reading co2, getting sw version and instrument number(serialnumber).
+As sensor serial protocol is fairly simple, I have intentionally kept receiver
+implementation simple. Single point calibration and preheat implementation is left for
+future contributions and are marked as TODO items in the driver file.
+
+Changes in v4:
+- Wrapped binding description lines to 80 chars
+- Dropped iio list line from MAINTAINERS file
+- Carry forwarding Acked-by: Conor Dooley <conor.dooley@microchip.com>
+  for bindings patch
+- Made Kconfig prompt, MODULE_DESCRIPTION() and driver header comment
+  same 
+- Dropped <linux/iio/types.h> as iio.h guarantees that.
+- Resized inst_num[] in acd10_state structure to 10, as only 10 bytes are
+  needed.
+- Used "%.*s" format specifier for printing inst_num/serialnumber.
+- rewritten acd10_receive_buf() using min3(), the acd10 rename, and the
+  unsigned loop index.
+- Analyzed sashiko report, no code change required.
+- Link to v3:
+  https://lore.kernel.org/linux-iio/cover.1796958811.git.akhilesh.patil@linux.dev/ 
+
+Changes in v3:
+- Removed <linux/mod_devicetable.h> as it is supposed to come from serdev
+- Coding standard/style changes: remove extra commas
+- Removed sw_rev[] member from driver state structure due to it's
+  limited usage.
+- Directly printed sw rev from drv_state buffer and printed it as %.10s
+- Made vcc-supply as required property in device tree bindings, updated
+  example accordingly. 
+- Split MAINTAINERS file entry between dt-bindings patch and driver
+  patch.
+- Reviewed AI tool Sashiko reports.
+- Link to v2:
+  https://lore.kernel.org/linux-iio/cover.1796211342.git.akhilesh.patil@linux.dev/ 
+
+Changes in v2:
+- Fixed possibility of buffer overflow in acd10_receive_buf() by doing bound checks.
+- Added regulator support in driver.
+- Added missing MODULE_DEVICE_TABLE() for loadable kernel modules.
+- Dropped device.h from include files.
+- Initialized all enum acd10_cmds members explicitly.
+- Used __must_hold markings for acd10_serdev_transfer() mutex usage.
+- Protected functions acd10_get_sw_rev() and acd10_get_instrument_num() with mutex lock.
+- Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX wherever applicable.
+- Removed obvious comments from acd10_serdev_transfer().
+- Used dev_dbg() instead of dev_info() wherever applicable to avoid more bloated kernel logs.
+- Mapped instrument number to standard IIO ABI serialnumber and added sysfs attribute code to export it.
+- Used guard() instead of scoped_guard() inside acd10_read_raw()
+- Arranged _probe function's local variables as per reverse xmas tree convention.
+- Used sizeof(*drv_state) instead of sizeof(struct acd10_state) inside _probe function.
+- Used dev_err_probe() to handle err during probe wherever applicable.
+- Clean up of devm_iio_device_register() call from _probe function.
+- Added section "Why new driver" in cover letter of the patch series.
+- Link to v1: https://lore.kernel.org/linux-iio/cover.1795326744.git.akhilesh.patil@linux.dev/
+
+Akhilesh Patil (2):
+  dt-bindings: iio: chemical: Add aosong acd10
+  iio: chemical: acd10: Add driver for ACD10 CO2 sensor
+
+ .../bindings/iio/chemical/aosong,acd10.yaml   |  37 ++
+ MAINTAINERS                                   |   6 +
+ drivers/iio/chemical/Kconfig                  |  10 +
+ drivers/iio/chemical/Makefile                 |   3 +
+ drivers/iio/chemical/acd10.c                  | 384 ++++++++++++++++++
+ 5 files changed, 440 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+ create mode 100644 drivers/iio/chemical/acd10.c
+
+-- 
+2.47.3
+
