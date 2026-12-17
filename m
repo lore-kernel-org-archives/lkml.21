@@ -1,72 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504778;
-	b=GKBckbyIZAFyflIRWzsxvcua8V4PL51KxP/9uZTjIc6lyXcdiP+VUg2cAlCK8KboqH+U
-	 z0k9YW1uqDdO7P0ke7on5K8BnCe/qozNHXq7XMLDeoVlJzv8jaV/t3unLIznowB0ZToUa
-	 18MqahGpmn3YA9FlHdqZMfh8HeJlrt0ZNxQYgu8llm8cw5dP3xiDq9dhbk/wJtjMqPfwG
-	 5en01JWOnhs+7TbJ3XkhXQlWOsEYtVV4tbYK5og9vr0V0imG4633AXMkNwYcDnzT8hoTy
-	 fu3zRlm6+xJkFxa2JktVBQ+snzbtWibyTGKjf+Q1RnbPJOIIVQQm1N5NgbMxu5Id7Nw==
+	t=1797504783;
+	b=moEt+Mm61wYfgzjIchnRDJfqsJoBKh59H20eadYKsVl6TKonw5m0SPwGW1YOkP6va1U7
+	 ausZmUqUNeE+HdudHe6jkwcTqNFq9d3jIBP5ouyJGhDwOZlJiFXB8QpMZI4d3V2PdDAHF
+	 8YHaVY5YWwcSe1sl3vlrASerOybBQoNfqePX4DdWGPGr/pk/OTSPM/6aBNb5xd7BtlA2w
+	 oWIZc65nVqPgDqZExH5PUnijDCDs3TkTB9Msb35Y4omoQEEdo4lhnQB4FfufQN4L4ao3R
+	 F9XVzg5pgq7v7NNDm+eGfcxNG7n59mOJscKuVm1z/9ezNel+9c/L6HVpvSWLvuvrjXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504778;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=UlVixyrAsG0qwOh0QOVKSDYb2JOozHKv5sTh3JUV/5E=;
-	b=2saIOR7Y66foMhS6q/PR9ldSza0eB4kStHUzXghskaPoujPD54t4r6reSKhugKbtK0bE
-	 8MGdxHYGRbpu6EIq6yTUpObQZVb4SYp7xHpPGin6gAjrwodRpPxgT7FDE+94Vv7ydM/VD
-	 U0Hcn+MDGrLNgEozhJX7UkeQ4FiaH8lzewFLs6vqSAZZb51Yg2DuFkPNBxd6fF6Zgr5ne
-	 VnyxvjyRgKtq5JoTnFXguL+fEob4mbPhX4BurLfk6divUGkF+6xDXX8jL0KPBiidlv+4c
-	 QR/Sj1ejDxe+o0YvfMpJxlz5PImWQ6yUus0QEdd2QDWUTQKWGa94fzmOsbxbjmLzmQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504783;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Csr1aiC6gLUafH0jqfKtGZmLuEPN/svSOHFPddOx6CQ=;
+	b=Juak8qAZH/EcLwJlq3iFky2ek1betiD84Oq1b6SUkIX5376DSJZnvcIpBDwQpqqP2M6F
+	 E1TbCxJs+XPiHwHEnM5Uxz33DsoDSvm5kZdVM3G07io7qcsWG0TXkwX6rp7An+JKEcLBj
+	 8veSYBazDUhzEZBqX+rDjZnDK2UkOn08VxMPaWgtumpOAp7ZEBVZeXSdf79+cg18ZmppG
+	 pI99z6Wti3flar4bRbp/Fwnwsm9usrrC5ANWCYTNASSqQDYcHtXIZka2mROcyzwd8clWF
+	 wXLa76ZJRT5Co0eEdYT1kQYmWxrhSb6g0VqQDypHBlOcyjnfLV+czn1/iNtmzHOj17A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=w6rz.net;
-	spf=pass smtp.mailfrom=w6rz.net;
-	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=c5eX+eqo;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+E44aV1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2939E606A337
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2939E606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C03D606A32C;
+	Thu, 17 Dec 2026 10:53:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=c5eX+eqo
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id e69kxFiMwX1kwe96Wx0do4; Thu, 17 Dec 2026 10:52:56 +0000
-Received: from box5620.bluehost.com ([162.241.219.59])
-	by cmsmtp with ESMTPS
-	id e96WxHJGdPGlCe96WxElw3; Thu, 17 Dec 2026 10:52:56 +0000
-X-Authority-Analysis: v=2.4 cv=Re2QC0tv c=1 sm=1 tr=0 ts=6b23bf08
- a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
- a=HaFmDPmJAAAA:8 a=49j0FZ7RFL9ueZfULrUA:9 a=QEXdDO2ut3YA:10
- a=nmWuMzfKamIsx3l42hEX:22 a=L5EjiQpGQaFGZdqT14z7:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
-	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=UlVixyrAsG0qwOh0QOVKSDYb2JOozHKv5sTh3JUV/5E=; b=c5eX+eqokzN61y/bbZFvZ1I4dW
-	D0lS70NGe5ZCuh0jwGTJWz3s414GqV2q1rPmKfWDz7NWGw6dmBL7UUHDg7RgvFzllP+Ao0AX8kpeJ
-	zxICMow7rJKfNTxBVYoo4kug6L+T53PWAJsvxfOAceIpgQnyl/p5Lt942NyHOckVOEDpm29hIi7HB
-	FHtNcqOMImPVZ2dTtS7ZR8dDCyoldV9bprawrGwoCR1oDrsQmoSR/rltFQOneFMmhP7xmi26yA0v6
-	krciDrEoTNziwfZWxyfJ6PGP5WsbZHxnJ2F7yyep7dbVfcpUlM83pyaUJUwiLyafgRg/0/XvKj1EW
-	pqRncL9A==;
-Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:59744 helo=[10.0.1.180])
-	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.100.3)
-	(envelope-from <re@w6rz.net>)
-	id 1xe96V-00000002jap-2x41;
-	Thu, 17 Dec 2026 03:52:55 -0700
-Message-ID: <d0b26b74-f095-498b-8adb-a8ea62581d4c@w6rz.net>
-Date: Thu, 17 Dec 2026 02:52:54 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+E44aV1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A65791F0156E;
+	Thu, 17 Dec 2026 10:53:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797504783;
+	bh=Csr1aiC6gLUafH0jqfKtGZmLuEPN/svSOHFPddOx6CQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=X+E44aV1u82McpZqi2aU7sf0/t5oI2cMsS2fEOBXx6eZ1ugiDKV/AYMxVzbWE9jmG
+	 0c7c1XdVL5PQ/n2oGrljvfPuiEejleQSTpaSJUdwxtgek7YLNEsrjq9qB1dLr2Ehgm
+	 08dbBXLC9/6aPkCflYdGkZQUTFmPAbFPF8lh9SQeGKmormXC++9WSAerZYa/dSlI/t
+	 Rzu1PeslSx0lpRJ0GEtJ+Fd+XHxLPc8dMSI1XpohaLgLANZYyRqfJmoSl5JE5yGmRu
+	 qI3KN7VUlYmQ6lwxfpa/dtzCwbR0fV1dI285ZCN+gfmUJuwfb7PEP1hG1kQTonWrOe
+	 uotl6ZsfNOQTA==
+Date: Thu, 17 Dec 2026 10:52:58 +0000
+From: Lee Jones <lee@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Pavel Machek <pavel@kernel.org>, linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Subject: Re: [PATCH] leds: rt8515: unregister the LED before destroying its
+ lock
+Message-ID: <179689846745.50849.13827069054983608671@kernel.org>
+References: <20261210071014.3929190-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,63 +65,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.18 000/986] 6.18.69-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145329.350441726@linuxfoundation.org>
-Content-Language: en-US
-From: Ron Economos <re@w6rz.net>
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - box5620.bluehost.com
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - w6rz.net
-X-BWhitelist: no
-X-Source-IP: 73.162.206.103
-X-Source-L: No
-X-Exim-ID: 1xe96V-00000002jap-2x41
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:59744
-X-Source-Auth: re@w6rz.net
-X-Email-Count: 37
-X-Org: HG=bhshared;ORG=bluehost;
-X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfEmdVlnNRUZ7NZykyH/e0nEfP6okhi+gum4UUrdUA079f13rfuhgG2CyfZOeVncN7qtzoE+IEht4L94orsLPn+6dJCPZ75yLZcDZ+KdnMImsX8p/cojW
- YSa5VERwW4l9ov6rRyFXI6Lfe8H4CatFspGWEVTYdEnVngcf/z+shIiz5rlUChJjYcau4Wn1iK9//JHv3C6+3UVv7XPVEfJV7sk=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210071014.3929190-1-yuanfuxie@stu.pku.edu.cn>
 
-On 12/16/26 06:37, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.69 release.
-> There are 986 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Fri, 18 Dec 2026 14:51:43 +0000.
-> Anything received after that time might be too late.
->
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.69-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> and the diffstat can be found below.
->
-> thanks,
->
-> greg k-h
+On Thu, 10 Dec 2026, Yuanfu Xie wrote:
 
-Built and booted successfully on RISC-V RV64 (HiFive Unmatched).
+Please review, explain or fix the Sashiko review(s).
 
-Tested-by: Ron Economos <re@w6rz.net>
+> rt8515_remove() deletes the powerdown timer and destroys rt->lock, but
+> the LED class device stays registered until the devres list of the probe
+> is released after remove() has returned.  Unregistering it switches the
+> LED off, which runs rt8515_led_brightness_set() on the LEDs workqueue;
+> that takes rt->lock after mutex_destroy().  With CONFIG_DEBUG_MUTEXES=y
+> every unbind prints
+>
+>   DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+>   WARNING: kernel/locking/mutex.c:625 at __mutex_lock
+>    rt8515_led_brightness_set+0x25/0xd0 [leds_rt8515]
+>    set_brightness_delayed_set_brightness+0x4b/0xa0
+>
+> Without CONFIG_DEBUG_MUTEXES no warning is printed for it.
+>
+> Until the class device is unregistered its sysfs attributes are still
+> there as well; a strobe write in that time arms the powerdown timer
+> again, and the structure holding the timer is freed shortly after.  The
+> ordering was already pointed out in the review of the single-GPIO
+> series for this driver.
+>
+> Unregister the LED class device first, which also drops its devres
+> entry, and shut the timer down instead of only deleting it so that it
+> cannot be armed again.
+>
+> Fixes: e1c6edcbea13 ("leds: rt8515: Add Richtek RT8515 LED driver")
+> Link: https://lore.kernel.org/r/20260913025029.34B121F000FF@smtp.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Tested in QEMU on 7.4-rc6 (KASAN, CONFIG_DEBUG_MUTEXES=y) with the
+> leds-rt8515 and led-class-flash modules built out-of-tree from the
+> 7.4-rc6 source, a stub platform device whose two GPIO lines come from
+> gpio-mockup, and the strobe switched on before the unbind.  Unbinding
+> the driver gives the warning below in 3 of 3 boots; with this patch
+> applied, the same sequence gives no warning, and the driver still
+> probes and strobes as before (1 boot).  The patched modules build
+> without warnings and checkpatch --strict is clean.
+>
+> A reproducer is available privately on request.
+>
+> [    4.899879] ------------[ cut here ]------------
+> [    4.899881] DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+> [    4.899883] WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa5d/0x1510, CPU#1: kworker/u8:3/52
+> [    4.900761] Modules linked in: leds_rt8515(O) led_class_flash(O) lc_dt(O)
+> [    4.902340] Workqueue: leds set_brightness_delayed
+> 	...
+> [    4.906196] Call Trace:
+> [    4.906305]  <TASK>
+> [    4.907842]  rt8515_led_brightness_set+0x25/0xd0 [leds_rt8515]
+> [    4.908093]  set_brightness_delayed_set_brightness+0x4b/0xa0
+> [    4.908331]  set_brightness_delayed+0x1e6/0x220
+> [    4.909083]  process_one_work+0x5a7/0xcf0
+> [    4.910042]  worker_thread+0x30f/0x5b0
+> [    4.910391]  kthread+0x1dc/0x220
+> [    4.911530]  ret_from_fork_asm+0x1a/0x30
+> ---
+>  drivers/leds/flash/leds-rt8515.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/leds/flash/leds-rt8515.c b/drivers/leds/flash/leds-rt8515.c
+> index 8570db842aff..54dcf9d2f0fd 100644
+> --- a/drivers/leds/flash/leds-rt8515.c
+> +++ b/drivers/leds/flash/leds-rt8515.c
+> @@ -371,7 +371,8 @@ static void rt8515_remove(struct platform_device *pdev)
+>  	struct rt8515 *rt = platform_get_drvdata(pdev);
+>
+>  	rt8515_v4l2_flash_release(rt);
+> -	timer_delete_sync(&rt->powerdown_timer);
+> +	devm_led_classdev_flash_unregister(rt->dev, &rt->fled);
 
+If you have to explicitly call devm_led_classdev_flash_unregister() in
+remove(), why use the devm_*() variant to register it in the first place?
+
+Wouldn't it be cleaner to register the mutex and timer teardown with
+devm_mutex_init() and devm_add_action_or_reset() before
+devm_led_classdev_flash_register() in probe() so the devres release order
+is naturally inverted?
+
+> +	timer_shutdown_sync(&rt->powerdown_timer);
+>  	mutex_destroy(&rt->lock);
+>  }
+>
+> -- 
+> 2.43.0
+>
+
+-- 
+Lee Jones
