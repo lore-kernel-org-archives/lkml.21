@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797482896;
-	b=G4A6p290bejsiiKbJ4QU9POltM1ud24E2MeZqEq/Rni5HlR0e6B1miKPKa4hvvAtOlvS
-	 t7REOvMsfc8VuDrT5nbL/XgOVp/+oNBihC5jw7gPdPXqUkIOrjFQSoRdgypsL3azUOwjG
-	 DoFeNZYoAAkOWTBX2lSNDUa8r47ID9tZ0N/QQiEn/JYrpxpXo7a0v76i1m8yhWdIq+UXW
-	 s4j8IIsWffFjS/xSnGE3t4owRFeE4ECurfokk0JOY2koDYWRunjA3OqPSINd0yynphVwe
-	 KIfNRlRWjVS0Mh/EWRObx48WEkxQMPv0ywteZoOfkKKEbo6id0WYZRvEKymiWeroVmw==
+	t=1797482963;
+	b=iGjPD74REd6PzUanUNPeARrDQ21d3V0RDeU8n3vG+fA8KRkj2j9t2rb5pCR+toqmzyKF
+	 BMg1wCO8rHbVLTZwJ4bLpjAZlYu00/OrYICLRiY6HAROUPY80Tw6OJsiLnRdlx7BOxUr5
+	 5zid5qhOHSnj+Vpq+RsdHHN11HESz6U7nQAqkmGWOYtaiE8AbKjF5nhkdYhWJxPQyTRAk
+	 T+D7q2K/FPzAJSzYNRbrlY6dsoooAL85n+zazx6JiGTaDcBM/2GO3i8A68a2SRH98O7eI
+	 ICUv39Db+b4YqbBPXY6b1FzT9oed9hnX75dmXPCLeoMVKRmUlX8c+BgBvc4Vx76Cuaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797482896;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=zEMwtffezagExRpG7o4P4PbC/apy5SvYfR01wkK13/Q=;
-	b=FQCTnXAZWspyc6e3ZDMwuMrqnhQ7rIbk0d7s8d3YdKu4bNJvHsbdXbdWV93NA3j3tKc7
-	 GC53uWsrKB6WXANBMm3k1x850FpBKD8H9baRcePYm0GISfzB1+lcHtXoScs6DHn0vNFxl
-	 T5XDHSEs3caP4hfdeXIx5SUOOBof1eXANC5zPGttx2jbRK87qtXonKv0jEZ/fXdv/7inM
-	 L87fwGmWkWo4sJm+A9APb7wHlMLMCXrMWO/Q8/2cxHOp1gtpqK+d3IZI0adVIAKeCndJL
-	 EYBMA5NHfdy2HvrH06uIHvdNcxWk6gnmd0En1BtTjjg4resNEqhpAoCoGBmwknaj/TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797482963;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=b2D3inCYFu6N8SVPKpQNm3iR40kJj9L84iZVO+6wzfQ=;
+	b=fnva1UGl9pudF/7A9YA7NCzd6P/bAVV15euKzSbIsy3uyE6bNwMJIpfwfxV3QsPDO/+h
+	 OBMSSsrPlIq4Wv81KfbtuweJ4qV8oBzcR0qiWHOuFHDByTF36prSX02quaJkGWbT9JnOZ
+	 sZld5ViIQFPOHXEhpa6PN232dLN0Usds2Zn6B+cZZuPURCnG6+64//+f6lg4HiXwKOplG
+	 KPDYiPawdWYm4pJw+kL5Xok53DxwPNsfyN90fug4RI7lHKxxNKUcv+WPGdqWtpfHtWwN6
+	 Tc0zmkPRyV6xcL8bn6H58Ym9wVTWljq03wAqHDQT0MrAbUlhwJ2dUngBs+0I+WBbIkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iv9GqzPh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=e9ySYkar;
+	arc=none smtp.remote-ip=79.135.106.28
+Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFDC606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D97606A31D;
+	Thu, 17 Dec 2026 04:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D97606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iv9GqzPh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040DC1F00936;
-	Thu, 17 Dec 2026 04:48:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797482896;
-	bh=zEMwtffezagExRpG7o4P4PbC/apy5SvYfR01wkK13/Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iv9GqzPhwF1snK/5+KVUorL4i6bnQK9IkbCioIW0/xlIEF8ldkrEXhWfuseFKkXg8
-	 pumYvGm0Gs4gDBbZIWxbreS98MGMDz85dt3Cuti7RftMjYX9/EcoyxQEmKai997t0x
-	 rvtdQ80liFVv/+fzG1HBYSBGWhJfWQPbP8Ihx5pL1ZDdIPkgmWD8ov/qzRBgc1DBHX
-	 JZ1bNTIcOTU4FOryjpCnJF2MMIDB2bekZ6MeWYUsnerKz9NoRmtLZJue88mGut6pa4
-	 RXUfuma/3ds2DYUeG8Shs1Siq9qHmGhny0qnZjsOO9h6QRsVX9zWOFXqufyk4s2ZMl
-	 kXKgBOMT4TCfQ==
-Message-ID: <8b117275-ee9f-4acb-a05e-2bcb3f16812d@kernel.org>
-Date: Thu, 17 Dec 2026 13:48:12 +0900
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=e9ySYkar
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797482959; x=1797742159;
+	bh=b2D3inCYFu6N8SVPKpQNm3iR40kJj9L84iZVO+6wzfQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=e9ySYkary7bdstw1XlW7DfJQt5hBAfaZzie1GxjiVeScmQkUpFUgvUicZnfH9ij74
+	 nyXVGUYFalEfMDZlqhsywW7RJxw8/nvjgB2Hm/IWnypXqP7gSoU3/VB5p3EZHbArib
+	 xhxx9j12zF//LZp4Lba1Ejtv3JTaQNpm/dX0uGjse1DgQw8j0M3WrX9WUdLrTq9cN4
+	 dVqFGHOkpPD5nR+ITBkSeS3ARsEHuFZ5Oh0FzdDzBvfKVxAiZ2TJe2abA7c38DlQaf
+	 0HyB3+gLyqglTDDDFy1meyR6bGBmFHf1yus9BAIB8a4wM1ykI6ILMCoW0mSbeJXHjC
+	 p0N04EeiAcZAA==
+Date: Thu, 17 Dec 2026 04:49:10 +0000
+To: =?utf-8?Q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
+From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Cc: Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Ayman Bagabas <ayman.bagabas@gmail.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, "12313607@mail.sustech.edu.cn" <12313607@mail.sustech.edu.cn>, "cian.ruane1@gmail.com" <cian.ruane1@gmail.com>, "mfthesun@vivaldi.net" <mfthesun@vivaldi.net>, "testname142@gmail.com" <testname142@gmail.com>
+Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: Improve support for the MateBook 16s
+Message-ID: <UwMfSVQXhOLEko8Ac3H996Z_Q3bSyacKpnV-U-oIhayaJX4MJEnH-5OrEYcmY4a-Waj8n5p2YBddGy3HxW-hDltCosukBqUfIMT-ErLpdA4=@protonmail.com>
+In-Reply-To: <CAHB2gtQC9WCuFS621_8c4HW=KqFS9xP827kmDz0O-FGFVhnk-A@mail.gmail.com>
+References: <20261215232341.2420890-1-christophm30@gmail.com> <FLCrQGPd93LVppABo25eFTNu5FFqV_-zG7eMvr7hO6pgg3G6jmolm02Iq1PJ2Zm9FmNasYuaOS1RUFbDg8eOynNvdEmY86qiu58dwolIQHA=@protonmail.com> <CAHB2gtQC9WCuFS621_8c4HW=KqFS9xP827kmDz0O-FGFVhnk-A@mail.gmail.com>
+Feedback-ID: 19860221:user:proton
+X-Pm-Message-ID: 4f35a64f50e8ac3dba95909bbcdabcb4cb7949c0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,68 +64,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] nvmet: pci-epf: complete commands on the SQ's bound CQ
-To: Andrew Stellman <bugs@stellman-greene.com>, Christoph Hellwig
- <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261216151916.84147-1-bugs@stellman-greene.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261216151916.84147-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/17/26 00:19, Andrew Stellman wrote:
-> From: Andrew Stellman <astellman@stellman-greene.com>
-> 
-> The endpoint records which CQ an SQ is bound to but uses the SQ ID to
-> select the CQ when allocating an IOD. If SQ 2 is bound to CQ 1, the IOD
-> ends up on CQ 2 instead of CQ 1. Use the CQ bound to the SQ when
-> allocating the IOD.
-> 
-> The issue was found by Claude Opus 5.5 running Quality Playbook, an
-> LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
-> 
-> Fixes: 94ee8708c91f ("nvmet: support completion queue sharing")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-> ---
-> Tested only with pci-epf.c compiled into a userspace test on mainline
-> 368c8aaaef5e; no PCI endpoint hardware.
-> 
-> A reproducer is available on request.
-> 
->  drivers/nvme/target/pci-epf.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
-> index 4199fead04ff..d9f502c00e95 100644
-> --- a/drivers/nvme/target/pci-epf.c
-> +++ b/drivers/nvme/target/pci-epf.c
-> @@ -664,7 +664,8 @@ nvmet_pci_epf_alloc_iod(struct nvmet_pci_epf_queue *sq)
->  	iod->req.port = ctrl->port;
->  	iod->ctrl = ctrl;
->  	iod->sq = sq;
-> -	iod->cq = &ctrl->cq[sq->qid];
-> +	iod->cq = container_of(sq->nvme_sq.cq, struct nvmet_pci_epf_queue,
-> +			       nvme_cq);
+Hi Christoph,
 
-Good catch, but:
+Thanks a lot for testing all of it.
 
-	iod->cq = &ctrl->cq[sq->nvme_sq->cq->qid];
+> Sending 0/100 instead of 0/0 in mode 1 would fix the first one here. Do
+> you know if that works on the CREM, too?
 
-is a little easier to understand, no?
+It does. At 61% on AC, 0/40 in mode 1 stopped charging and 0/100 in
+mode 1 started it again. v2 is already in review-ilpo-next, so I sent a
+fix on top of it. It writes 0/100 as is and reads the thresholds only
+from \GBTT, which also fixes your second problem:
 
->  	INIT_LIST_HEAD(&iod->link);
->  	iod->dma_dir = DMA_NONE;
->  	INIT_WORK(&iod->work, nvmet_pci_epf_exec_iod_work);
+https://lore.kernel.org/all/20261217-charge-mode-fix-cref-v1-1-a9f322259551=
+@protonmail.com/
 
+Could you test it on the CREF-XX? If it works, you can drop your 1/5.
+Stale thresholds left by an older kernel still show until the next
+write, same as with your 1/5. No need for the full log, your summary
+was enough.
 
--- 
-Damien Le Moal
-Western Digital Research
+> I can't tell if the FMI-XX and DRA-XX accept 4 bytes.
+
+Denis has confirmed it on the DRA-XX, and it works on the CREM as well:
+with { 0, 0, channel, 0 }, both fans match the raw EC registers, idle
+and under load, with no ACPI errors. That leaves the FMI-XX. I've
+added Nikita Dubrovskih, who maintains honor-fmi, to Cc for that one.
+
+> I'll drop my 4/5. Feel free to add
+> Tested-by: Christoph M=C3=BCllner <christophm30@gmail.com>
+> for the CREF-XX to v5 3/3.
+
+Fuwei posts the series, so the tag can go into the next version. On
+battery the CREF-XX EC refuses every \STUB call, even a no-op one, and
+huawei_wmi_cmd() turns the non-zero status into -ENODEV. Fuwei, could
+you skip the write when the profile doesn't change and return -EBUSY on
+battery, like Christoph's 4/5 did?
+
+Thanks,
+Eren
+
