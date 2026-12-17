@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531415;
-	b=nA8nNxlUZcPdQHWlFTEi1tPIwlklWCfFrOqqoN7TGg5q3BVfyRro88KYD1oSjsG2kyBI
-	 XlI58e72iCsKmyqz7oU1GUvJiD4lNKPc8jv47Ykffg6+wWhXeRUiCelRJYZJuTWtfA9je
-	 mSVTIG+0kchnPk5ggolA7QMDav3s3n903MI65lXEYUlY1ckexkXr3mHFY2moE6A+71DUe
-	 pvHZSS+wkhxxBLC+Ghp29x8KvHW8dG6nJ1v2BsSINKwUdjDtIEbdAYmMfoXDYsF1On+QE
-	 ljKclB/fEWUlr3bLAbjy0pruaep3OadMJ81W4uoQcCijYYZ9EpGowpS2WoAuWk0FKEw==
+	t=1797531412;
+	b=YCpR1olHVzcxTotdEmVndMPxa9HUqaYm3Tq/IwAYUwz1NemBkYZp8m1S/EHbB+FJ232u
+	 9d4FcBiDXFlKXcKuI7LBQBwLEE7A1vnR68voU+5146qsLfMHkpaeGhjgEuh7nLF1eQDCS
+	 QJSMOGd5AzXeC0GhIMCzCJbGbX78QIeXjiPJxvaUyOk8U40rWZ3vqccpyDJnlTnRhvgK4
+	 kKufLqfv5grMlA8tGSAZIo53+nC9U7dGOPMicdAMv8wFPkTO4GNrpJ6jo9PQ0uuRCNmLs
+	 HSiZXnFVHB+VCUYQMFwCabEcXV2vV9PQIJ3hMnm4HSuVk4YVCwyPK6PDf9hq+06aTXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531412;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=CNSCCqEOClEHRKUTUmXWb7DPjVQdrdLj98lS6hZ8Aq8=;
-	b=JB0d/dJB9Wj4Iq9StAPV+qoJPl1BhZYzsLLOhDQsq86K5sTpf+3drnRRl8oyrYvDW1pM
-	 t5E7Rbba/tcdpYxkSs0n10/la/SXyqNOHlRsaCOqvi+KC7Z0wKTLjzPva6zyoVHL6PF5C
-	 4i3K1CNyhEKa/Lz+na5nLpj5uu8A4FIp5xBtVVmJs2mxMCDpeuQt4hX8NJVDzCLEq+35R
-	 Mv/Nuk82Bg0dEpdyv8CWz/rQlZTdcPYG7SesnLe0MLJS1wx3ZQATkLL5hqu0XZWzNxwWJ
-	 7F62R4dNyUyjtbwzcLV2TqsC6oEwUjhqRX4aIFdjMvYgABTH+Iw+rQcjm79coijI1Og==
+	bh=m0sZHzwWNbRzsSTXP8BSj9V8iPHZp2Q9tbJMiQ3WUkg=;
+	b=3WwVj1wnqt6Q3l9aHSWtmvpdXBL8nXQOjIAggGX1dgJLuN+ug2COyW729M8Z6Y3yfp5G
+	 6owlQPI7XrI72taC95rJk6ymvy3r1dF+e15+cXyMMPQan4FVzR7zvzPMtGpUKL+0FRPo1
+	 +593PJiIea70p3QfK0s6Aqb4VgvuCwvmGUC0Wn2XXaCmorPw3AqKqEmAZsidFGDD156Yw
+	 ho4gCF+i40t6BhCx+jH0m7ysM0HJdb3Hs6lHspYfwvQ3yQ+33R7sQYSbRO/v+JBWXsCFT
+	 oaQ7Vcz2qroRgTNH0+jhdb+A1fnUKrD9Y6T4C1NtpfNUYHWkN5fAAqKIBzgRRtNKWvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCuQLz4z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hp2zxd73;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F141606A339;
-	Thu, 17 Dec 2026 18:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D7C9606A31D;
+	Thu, 17 Dec 2026 18:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCuQLz4z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 316231F000DB;
-	Thu, 17 Dec 2026 18:16:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hp2zxd73
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE7E1F000DE;
+	Thu, 17 Dec 2026 18:16:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531415;
-	bh=CNSCCqEOClEHRKUTUmXWb7DPjVQdrdLj98lS6hZ8Aq8=;
+	s=k20260515; t=1797531412;
+	bh=m0sZHzwWNbRzsSTXP8BSj9V8iPHZp2Q9tbJMiQ3WUkg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RCuQLz4zcnXxbKCP5R7iws43oR180/znhLcrRdFJazvhJJH3ubuoBCARr8ol5rct3
-	 2lUUy9InnfDcSMS6HNhBTIm/0yOtG4zzES5ExKgWfLjEvVq9gKSPwWyKQvUvmfKBFx
-	 U57ogYu4ZgS9MmBhMnogLiOrdksfdyiewvpvZznOMcEYy71J5UBcTNxramnASlbNlM
-	 fGLsw3FT2UylbscDCxFKEMiZirbTYd8USnZhU5hKeZNTevAVzcXxVOtvnJoM+iFtpZ
-	 XaXEmi9LNZR0O9BLZeMt7/tBhqFWutpilEBCmowKufPYj6lZkBgD06SpE0YZMHZMf/
-	 WqAVPJ6ZUat9w==
-Subject: Re: [PATCH RESEND net v10 10/10] can: rockchip_canfd: serialize
- timecounter timestamp conversion
+	b=Hp2zxd738p5XmW2po4pUFqJJqdVdSUpR9eMYTDErc09xDUg3AdaUJjse8J1LkJecM
+	 w9O45i1PNRd6VDQYSLHzoKKjEE7GWKjMrZkg9qGcf98CvikmcAiBTkPy+tDyXlzZEw
+	 IIYXIikgrRRLCvJdnu2MUYoHj+vW9leKGmIxCLLZvKL3/Wob3w8R025f5EmcnBgb60
+	 0CeAboiAA7q0yxC5TJT6Af3s6zEzMtywbVPCnhI3cqLRe71QeVrxjO12xQmbr5mYsL
+	 YVX6//7Ug+lcRgDBrMPE5G8sk8QK/iBrnFvMSMSHWIO+l3aejrCKJeFz5o89WGxfxZ
+	 +N0hj25DUMj8w==
+Subject: Re: [PATCH RESEND net v10 05/10] can: rockchip_canfd: cancel bus-off
+ restart before closing the device
 From: netdev-bot+sashiko@kernel.org
 To: 1579567540@qq.com
 Cc: mkl@pengutronix.de, kernel@pengutronix.de, mailhol@kernel.org,
@@ -51,10 +51,10 @@ Cc: mkl@pengutronix.de, kernel@pengutronix.de, mailhol@kernel.org,
  wg@grandegger.com, linux-can@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Date: Thu, 17 Dec 2026 18:16:53 +0000
-Message-ID: <179753141375.3144.9802801215053634027@kernel.org>
-In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-10-5343c16241a2@qq.com>
-References: <20261216-rockchip-canfd-restart-close-v10-10-5343c16241a2@qq.com>
+Date: Thu, 17 Dec 2026 18:16:50 +0000
+Message-ID: <179753141057.3144.3651399345083771000@kernel.org>
+In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-5-5343c16241a2@qq.com>
+References: <20261216-rockchip-canfd-restart-close-v10-5-5343c16241a2@qq.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,75 +74,126 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The patch carries `Fixes: 4e1a18bab124` and a plain `Cc:
-  stable@vger.kernel.org`, but it cannot build or work on top of…
+- [Low] The commit message relies on a guard from another patch in the
+  series but never says so.
+
+Pre-existing issues:
+- [High] Pre-existing at this revision: on bus-off,
+  rkcanfd_handle_state_error_int() calls rkcanfd_chip_stop() ->…
 
 --
 
-can: rockchip_canfd: serialize timecounter timestamp conversion
+can: rockchip_canfd: cancel bus-off restart before closing the device
 
-This patch takes timestamp_lock around timecounter_cyc2time() in
-rkcanfd_skb_set_timestamp(). The timestamp worker's timecounter_read()
-can then no longer race with the RX, TX completion and error-frame
-conversions. It also updates the comment on timestamp_lock in struct
-rkcanfd_priv.
+This patch adds a close_candev_cancel_restart_sync() call at the start of
+rkcanfd_stop(). Pending bus-off restart work is now cancelled before the
+IRQ is freed and the controller is stopped. The cancellation inside
+close_candev() stays, and is meant to drain restart work queued late by a
+racing bus-off IRQ.
 
-> diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-> index 7c7b95343aa8b..76d522ee972e7 100644
-> --- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-> +++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-> @@ -15,13 +15,16 @@ static u64 rkcanfd_timestamp_read(struct cyclecounter *cc)
->  	return rkcanfd_get_timestamp(priv);
->  }
->  
-> -void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
-> +void rkcanfd_skb_set_timestamp(struct rkcanfd_priv *priv,
->  			       struct sk_buff *skb, const u32 timestamp)
->  {
->  	struct skb_shared_hwtstamps *hwtstamps = skb_hwtstamps(skb);
-> +	unsigned long flags;
->  	u64 ns;
->  
-> +	spin_lock_irqsave(&priv->timestamp_lock, flags);
->  	ns = timecounter_cyc2time(&priv->tc, timestamp);
-> +	spin_unlock_irqrestore(&priv->timestamp_lock, flags);
+> A bus-off IRQ can pass the scheduling check before close, then queue
+> restart work after the early cancellation. The final cancellation after
+> free_irq() drains that late work so it cannot survive close.
 
 [Severity: Low]
-Can this patch be backported on top of 4e1a18bab124 alone, as the tags
-suggest?
+Is this description complete? The final cancel inside close_candev()
+only waits for the late work to finish. The work can still run anywhere
+between the new early cancel and that final cancel, for example after
+free_irq() and rkcanfd_chip_stop_sync().
 
-The commit message has:
+The late work does nothing only because of the netif_running() check in
+can_restart():
 
-    Fixes: 4e1a18bab124 ("can: rockchip_canfd: add hardware timestamping support")
-    Cc: stable@vger.kernel.org
+drivers/net/can/dev/dev.c:can_restart() {
+    ...
+	if (!netif_running(dev))
+		return -ENETDOWN;
+    ...
+}
 
-However, 4e1a18bab124 does not have priv->timestamp_lock. The field,
-its spin_lock_init() in rkcanfd_timestamp_work_init(), and the locking
-around timecounter_read() in rkcanfd_timestamp_work() all come from the
-previous patch in this series, "can: rockchip_canfd: prevent timestamp
-work from rearming after bus-off". So does the locking around
-timecounter_init() in rkcanfd_timestamp_start().
+It also relies on the gate in can_bus_off():
 
-Without that patch, a backport would not build because
-priv->timestamp_lock is undefined. If someone fixed the build by just
-adding the lock, the worker would still never take it, so the race
-would remain.
+	restart = priv->restart_ms && netif_running(dev);
 
-The commit message also says the conversion uses "the same lock as
-timecounter_read() and timecounter_init()". That is only true once the
-prerequisite is applied.
+Both checks come from the earlier patch in this series, "can: dev: check
+netif_running() before bus-off recovery".
 
-The prerequisite also carries Cc: stable and the same Fixes tag, so an
-in-order stable pickup would normally get both patches. Could the stable
-tag record the dependency anyway? Other CAN stable fixes do this with:
+Without those checks, the late work would call
+can_restart()->rkcanfd_set_mode(CAN_MODE_START)->rkcanfd_chip_start() and
+rkcanfd_chip_interrupts_enable(). That restarts the controller after
+free_irq() and re-arms the timestamp work. pm_runtime_put() then turns
+off the clocks while that work still reads registers, which is the
+failure this commit is meant to fix.
 
-    Cc: stable@vger.kernel.org # depends on "can: rockchip_canfd: prevent timestamp work from rearming after bus-off"
+Could the commit message name this dependency explicitly, rather than
+only referring to "the scheduling check"? Could the Cc: stable tag also
+carry a "# depends on" note for it? The close_candev_cancel_restart_sync()
+helper patch is already marked as a prerequisite.
 
+The netif_running() patch has its own Cc: stable tag, so it will likely
+be picked up anyway. Without it, a backport of this patch would still
+build but would leave the fix incomplete.
+
+> diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
+> index 1cae86973da5a..59a79fe057e66 100644
+> --- a/drivers/net/can/rockchip/rockchip_canfd-core.c
+> +++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
+> @@ -758,6 +758,7 @@ static int rkcanfd_stop(struct net_device *ndev)
+>  {
+>  	struct rkcanfd_priv *priv = netdev_priv(ndev);
 >  
->  	hwtstamps->hwtstamp = ns_to_ktime(ns);
->  }
+> +	close_candev_cancel_restart_sync(ndev);
+>  	netif_stop_queue(ndev);
+>  
+>  	rkcanfd_chip_interrupts_disable(priv);
 
-[ ... ]
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. It
+showed up while looking at the restart path. Can the bus-off restart
+re-initialise the timestamp delayed_work while it is still armed?
+
+On bus-off, rkcanfd_handle_state_error_int() runs in IRQ context and
+does:
+
+rkcanfd_handle_state_error_int()
+  rkcanfd_chip_stop(priv, CAN_STATE_BUS_OFF)
+    rkcanfd_timestamp_stop()
+      cancel_delayed_work(&priv->timestamp);
+
+That cancel is not synchronous. If rkcanfd_timestamp_work() is running
+on another CPU at that moment, it re-arms itself:
+
+	timecounter_read(&priv->tc);
+
+	schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
+
+The later restart then runs:
+
+rkcanfd_chip_start()
+  rkcanfd_timestamp_init()
+    INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
+  rkcanfd_timestamp_start()
+    timecounter_init(&priv->tc, &priv->cc, ktime_get_real_ns());
+    schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
+
+If INIT_DELAYED_WORK() runs on a timer that is still pending and
+schedule_delayed_work() follows, can the same timer be added to the
+timer wheel twice and corrupt its list? timecounter_init() also races
+with timecounter_read() in the work that is still running.
+
+Later patches in this series appear to fix this:
+
+- INIT_DELAYED_WORK() moves to probe time in
+  rkcanfd_timestamp_work_init().
+- The bus-off path switches to disable_delayed_work(), protected by
+  timestamp_active and timestamp_lock.
+- rkcanfd_set_mode() calls synchronize_irq() and
+  rkcanfd_timestamp_stop_sync() before rkcanfd_chip_start().
+
+The relevant patches are "can: rockchip_canfd: serialize TX with bus-off
+and restart", "can: rockchip_canfd: prevent timestamp work from rearming
+after bus-off" and "can: rockchip_canfd: serialize timecounter timestamp
+conversion".
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2%40qq.com
