@@ -1,84 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477466;
-	b=CYX/Q/eM3wxKHiSiYZbDZjUgcOzNdPBVE3dWee63TKU5Q8QdUxC9V9ZsXFJzCDBQ5uhy
-	 twcFCvTiAFUkpg0hnXF914zJg6b1cE4RtBvy5BtO7ouP8L62NutNDXabHX3ICyVSzdwn0
-	 LpS2mJy8zLcyR5OK2DkGSFKfOdJ3RaqJfsprIu8Z0h78zHj0uJJkMAQT3PWORgN0rHBkE
-	 ZmhHY7VfVUbtA+DcziOQkUkDBJIypJMlnWkyvOKmGprzsi+FyzK1KKVOJrQ2DUy4Su8Ae
-	 fS+sTGL6SZHq8R7g9kJYMtqdzGN7LeViRY3S/5y/tvuEXTXj6kQcH6pJ2k2uZ3MJMBA==
+	t=1797477528;
+	b=KfO5SqRTOR/JyT16dSZnDP0E2w4GlrOB1DbGTcNW+mhjs7NC7tiOg/XinXZES0MNLLWQ
+	 tuKyocDPxdxFswtL0fXfkh4RSCAYneu1hDO6e+X9UOjRHfny4f/Projkkp1YIECjmk4re
+	 v6CyXkNcXOcVYRTyaMvijuIhSrnfFx6XhD0yV18J0UDak5XIbgZRDb68iiGcdu14xFUwc
+	 7dxs/1CdaMycWMaPD/jDnDZ/vmOE97JHGBW/gDqEQRRu5Sf7I/0aHWDdnfbhrCWyoInKf
+	 OyA/BiamrOEmu5mdTry1onHGA8ng0yMqa8Zp3Of6MNHzxkN9fDyharYo8q4DiQvtpsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477466;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=DOjVwuwTkF9OGx8pO1Fr4BcUU92iHOXTx9wNop5VxP4=;
-	b=FmV2UkR0XMn2pVcM8+DxRGRCmbqBJYj2RYhOV7FIVV4gyKcTUqJG2w70XX4vlQhBmI/v
-	 Er+eerFIKX+5LsqGMDzRZ7RgOPliL3uU8COSplzAjUuP7liQcH5SyTcBKNOMZEfIA0Oml
-	 fuRwR+hZTM95FfbpACaS5VuXdARqEzYMCXWjMFoNSeNB0O4+ddZ4/N92YmNHUa5+fARxP
-	 40tgMFc4V79o/LRjx/IUFgvetXbF7hfO17WPAcCkzyBTL8A8IJVCvbDfzPpNzPOOh0HAz
-	 zLWIsgAnrmBk6oPUolVJTf+j5VkQXBL0tgX15jZNJoCQ/SrjQ2vAPulsBcvpL1zGvCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477528;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vdM6eprIPI3DyQFCM7TPh9p2NlIn1Gn3o514VmGva3U=;
+	b=niKeM6fgDGSDWGRNRZGaxiKFIbZxy2sUnsJkWJzx7Het9blmUp2mVwPudZDehBTQsPRz
+	 pZuLgP9b5SdEdvDBtNg9uq/59mKuU/4bOeA4ykGOJEfnS0LO0IEzGO49kIz44KR3Dhchk
+	 JOSWlYYZ+H9RKxcYH2rPx11uK/vXR8XTf+Ioi1IYSOPdBDe2FDKA7kHlvVvyh/Ev6FGuu
+	 WUs1EOl8Pd35UM9ORymFbL/aTTCLBd9Y67hqp3KIwnaJG2EUyA3Vgi0Tj/M7oS6QG7Xk3
+	 CW3W+CTHPOYLYfZujHwCTM9UnmM6AAw/4RKwUrCxI8XeGfzDSz5AWqtAv9eTOURB1PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="n/LY1h2b";
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BnirNwCg;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E9A5606A31D;
-	Thu, 17 Dec 2026 03:17:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E9A5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEFBC606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:18:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEFBC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n/LY1h2b
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BnirNwCg
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so125551a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:18:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797477466; x=1829013466;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=DOjVwuwTkF9OGx8pO1Fr4BcUU92iHOXTx9wNop5VxP4=;
-  b=n/LY1h2bZ2TZqjjV5ncexdqAUT3xRQT58L/kZSTXIcLp6FOeM4HTQ3hQ
-   XyiiGKvEnx82m4Zl56KKuG+p/oO3jH/Oyfh6W/LGedPNzTT9+C6yV8Fi+
-   J2QIOOphD7jIcpkqdrTif4t8RYO35yZbIjlEIIsIOhwEWqI8HjcT1a58i
-   9BY7FseDsFX7XeAr5LBCBYMZo19zZ60lZZH5RgYMTZw/8B6rnnAQuAy/J
-   rGqxladWTd7LVp3BLCNo3Lz1Omw5sN2SCM+A5aHRojpmiKWlCtIKZoqTl
-   sfzxdibcTwI1wnJ1x9fT+gTlnd0tAEmQ8ylWBVPs1TigPZSuBBU6cv4mx
-   w==;
-X-CSE-ConnectionGUID: b5yqyttnQY6qaB9mP5BuPQ==
-X-CSE-MsgGUID: VwTegv3NSjKCeUuzd4mauA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6449952"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6449952"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 19:17:46 -0800
-X-CSE-ConnectionGUID: yJmVSI9PTMSCQFRpTyF6wQ==
-X-CSE-MsgGUID: /0r7ptiqTuaNXmq7t7xv3w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18056711"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa006.fm.intel.com with ESMTP; 16 Dec 2026 19:17:43 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xe1zw-00000000MGZ-1mgq;
-	Thu, 17 Dec 2026 03:17:40 +0000
-Date: Thu, 17 Dec 2026 11:17:01 +0800
-From: kernel test robot <lkp@intel.com>
-To: Rong Zhang <i@rong.moe>, Ike Panhc <ikepanhc@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, Sourajyoti Basak <wiz28@protonmail.com>,
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Rong Zhang <i@rong.moe>
-Subject: Re: [PATCH v2 5/6] platform/x86: ideapad-laptop: Report battery
- temperature
-Message-ID: <20261217110438.sX5J2O7t-lkp@intel.com>
-References: <20261217-ideapad-battery-temp-v2-5-c7378a8f3574@rong.moe>
+        d=gmail.com; s=20260707; t=1797477527; x=1798082327; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vdM6eprIPI3DyQFCM7TPh9p2NlIn1Gn3o514VmGva3U=;
+        b=BnirNwCgVezs28w70wI90zxT9ABGzU8uVgRsMztBypiFc5NeXmXxpUFrj8OhWz33qO
+         +ff/jlR695+/0QjPryrDsn9SyC3l/cBHjWyqoR4IckbUh77UdIrWG2DqRQzLashVyG+R
+         sr+26iUHTaxO7jV9BnOtiAOA5qZkLSzD6lbAbTPJ01ZOpJWixxgd6iiH8hDzuy6x9TGL
+         dVp93sTlX9VaoXKnQ0d5DvgwmQ93LOCSpk2csmhjxrcs0oNw4cR68qthQ1s3CUyE8Crh
+         AkBpmEmpxquCwfsvBhR9IDM1KcAG3tyf8398suKTqdBT3K8tXKmW7WYC927iBwbmvmnl
+         67dw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797477527; x=1798082327;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vdM6eprIPI3DyQFCM7TPh9p2NlIn1Gn3o514VmGva3U=;
+        b=JpkbU9yyT1qXaiulr9Ibx6wHRIzQXWhA3xjMT7ftJ7hglQ6cqqEjUYlZU1uOvAtOIr
+         Inywwqbh5Dz3HX3UIUUgcxt+Y3u7h1IsmKIU0m2Gt/gsoMkonZRP9h9q8DtOHDywLT/0
+         xEoqK3dQrzK1+8EfrI4XacB7mlTxgjXtW3iQHaKAszxgRoq2t9jImm+2sXnEkA93MNdQ
+         w/hxnms4eZ+MtooL/zrs7ly/RR1A8b2NbeU9dqkma1/vLhcBFhHSr6eRJiQ/hZ8SNnYB
+         dIoULf1k1UwFoEcqKnHTv02FzTpBfmnW7mjNlC7sUr99HAgpSwz1nQu3w3D0ZPRnRdzx
+         gmpQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5SXj9lEHN3P+9bxbQBEI2sDTdp8e+FyZy8yrMMj/B1eiduRv5/MpvN/TO+Q1LOA/HZElewEnix6T2ZJw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4zMe9B3O3gStC0mtW5wZVhvLDwQqA4yCrbf0d5CusomQULBqM
+	jMR1KNJG6vW1bPR/v2KiOOWIr83EQhx5bwjh1r2VfV4qPN3AhnP3S23p
+X-Gm-Gg: AZFdTZd/W/xqDk1hsZ7/hl8euO65LxGyzZ7rzTTaBphSktRYjsOwUmIadAuo2pz5mc7
+	lIaEvdpnqMld9lFRiAnNNxOLTlz3xZDsp8xJl7yEeY52MpgK3Ji1o8BJ3ZcAnhXBslxZW492CeG
+	sc8T0LMZgzyCupP9bh94+hSyZPqU1fSm/3Z4vzYYUL4GTtiiM4e9/UwqXLaS4YhaHhIuQD4F/z6
+	oEzDRt7SOcaFepT2Lvom9Cf6k0+Wyw51mZYXIXMtg6mRKJH00Te98nsk0qN8eoEHoAZEvpqwd6Y
+	MEn6uYbwqyWeRDIhpWZWJyYG8A+heKGC1V11iNTgyVvqIkDlRIO9GQQNTSDK4TubUKhXfjyf+kv
+	6AFPv4nF/O1xK8/IvwY4vKdY7pzySGLha/yQ0okDXFYQY5kzWtx2v29+Bwpy8z0tb4gp7izNLPL
+	q6GIzogrRKI8Uguem5V15Kp2CgQmM8I0SqLEFpn05jj340GvL+jiovf80zvvmBj8b/HUjhY/p72
+	+Q3qr2qIxcqpO0D9jvY6Wn53C1Gwa/pmqGQ/Q5wgU5Rmd9s5CGdqjvR+lp+461PbiaUVKNSOpWn
+	Ftm9oAvpqsoq451Xx7jzTDnKEY2Q8jAX+3sdqOlghWCk5Jbn8C5Y3stALuq9wuLEZ/UKSjPy
+X-Received: by 2002:a17:90b:48ca:b0:3ac:9e5e:d195 with SMTP id 98e67ed59e1d1-3b9701ec308mr296014a91.61.1797477526994;
+        Wed, 16 Dec 2026 19:18:46 -0800 (PST)
+Received: from aayush-windows.localdomain ([182.77.78.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d79cdsm13202077a91.4.2026.12.16.19.18.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 19:18:46 -0800 (PST)
+From: Aayush Khanna <ayush25khanna@gmail.com>
+To: Alexandre Courbot <acourbot@nvidia.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	rust-for-linux@vger.kernel.org
+Cc: Aayush Khanna <ayush25khanna@gmail.com>,
+	Yury Norov <yury.norov@gmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rust: num: Enforce bit-width invariants in Bounded::default
+Date: Thu, 17 Dec 2026 03:18:38 +0000
+Message-ID: <20261217031838.48743-1-ayush25khanna@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,108 +109,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-ideapad-battery-temp-v2-5-c7378a8f3574@rong.moe>
+Content-Transfer-Encoding: 8bit
 
-Hi Rong,
+Bounded<T, N> requires N > 0 and N <= T::BITS. __new() enforces both,
+but the derived Default implementation sets the inner value directly
+and skips them. Safe code can therefore build invalid values like
+Bounded::<u8, 0>::default(), and dereferencing one can trigger an
+arithmetic overflow panic or break the type invariants.
 
-kernel test robot noticed the following build errors:
+Implement Default by calling __new() instead. Invalid bit widths are
+then rejected at build time. The default value of the backing integer
+is zero, which fits in any nonzero number of bits.
 
-[auto build test ERROR on e3a6a03b2eae1417a60aaf995e16191c47390ac5]
+Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Closes: https://github.com/Rust-for-Linux/linux/issues/1280
+Signed-off-by: Aayush Khanna <ayush25khanna@gmail.com>
+---
+Hi, this is my second kernel patch. I'm still learning kernel development, so any feedback is welcome.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Rong-Zhang/platform-x86-ideapad-laptop-Register-battery-hook-after-checking-features/20261217-015341
-base:   e3a6a03b2eae1417a60aaf995e16191c47390ac5
-patch link:    https://lore.kernel.org/r/20261217-ideapad-battery-temp-v2-5-c7378a8f3574%40rong.moe
-patch subject: [PATCH v2 5/6] platform/x86: ideapad-laptop: Report battery temperature
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261217/20261217110438.sX5J2O7t-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217110438.sX5J2O7t-lkp@intel.com/reproduce)
+Issue: https://github.com/Rust-for-Linux/linux/issues/1280
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261217110438.sX5J2O7t-lkp@intel.com/
+I ran checkpatch.pl --strict and rustfmt, and both passed. A full x86_64
+kernel build passed with LLVM=1, CONFIG_RUST=y,
+CONFIG_RUST_OVERFLOW_CHECKS=y, and CONFIG_RUST_DEBUG_ASSERTIONS=y. I
+also checked that Bounded::<u8, 4>::default() compiles, while
+Bounded::<u8, 0>::default() and Bounded::<u8, 9>::default() fail to
+compile.
 
-All errors (new ones prefixed by >>):
+ rust/kernel/num/bounded.rs | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
->> drivers/platform/x86/lenovo/ideapad-laptop.c:210:16: error: flexible array member in a struct with no named members
-     210 |         __le16 words[];
-         |                ^~~~~
-   In file included from include/linux/cleanup.h:5,
-                    from include/linux/acpi.h:11,
-                    from drivers/platform/x86/lenovo/ideapad-laptop.c:11:
-   drivers/platform/x86/lenovo/ideapad-laptop.c: In function 'eval_gsbi_word':
-   include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
-     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
-         |                                                                                  ^
-   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
-     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
-         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/overflow.h:420:50: note: in expansion of macro '__must_be_array'
-     420 |                 (count) * sizeof(*(p)->member) + __must_be_array((p)->member),  \
-         |                                                  ^~~~~~~~~~~~~~~
-   include/linux/overflow.h:436:32: note: in expansion of macro 'flex_array_size'
-     436 |                 sizeof(*(p)) + flex_array_size(p, member, count),       \
-         |                                ^~~~~~~~~~~~~~~
-   drivers/platform/x86/lenovo/ideapad-laptop.c:485:38: note: in expansion of macro 'struct_size'
-     485 |         if (out_obj->buffer.length < struct_size(gsbi, words, word_index + 1))
-         |                                      ^~~~~~~~~~~
-   include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
-     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
-         |                                                                                  ^
-   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
-     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
-         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/overflow.h:421:57: note: in expansion of macro '__must_be_array'
-     421 |                 size_mul(count, sizeof(*(p)->member)) + __must_be_array((p)->member))
-         |                                                         ^~~~~~~~~~~~~~~
-   include/linux/overflow.h:436:32: note: in expansion of macro 'flex_array_size'
-     436 |                 sizeof(*(p)) + flex_array_size(p, member, count),       \
-         |                                ^~~~~~~~~~~~~~~
-   drivers/platform/x86/lenovo/ideapad-laptop.c:485:38: note: in expansion of macro 'struct_size'
-     485 |         if (out_obj->buffer.length < struct_size(gsbi, words, word_index + 1))
-         |                                      ^~~~~~~~~~~
-   include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
-     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
-         |                                                                                  ^
-   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
-     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
-         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/overflow.h:420:50: note: in expansion of macro '__must_be_array'
-     420 |                 (count) * sizeof(*(p)->member) + __must_be_array((p)->member),  \
-         |                                                  ^~~~~~~~~~~~~~~
-   include/linux/overflow.h:437:40: note: in expansion of macro 'flex_array_size'
-     437 |                 size_add(sizeof(*(p)), flex_array_size(p, member, count)))
-         |                                        ^~~~~~~~~~~~~~~
-   drivers/platform/x86/lenovo/ideapad-laptop.c:485:38: note: in expansion of macro 'struct_size'
-     485 |         if (out_obj->buffer.length < struct_size(gsbi, words, word_index + 1))
-         |                                      ^~~~~~~~~~~
-   include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
-     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
-         |                                                                                  ^
-   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
-     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
-         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/overflow.h:421:57: note: in expansion of macro '__must_be_array'
-     421 |                 size_mul(count, sizeof(*(p)->member)) + __must_be_array((p)->member))
-         |                                                         ^~~~~~~~~~~~~~~
-   include/linux/overflow.h:437:40: note: in expansion of macro 'flex_array_size'
-     437 |                 size_add(sizeof(*(p)), flex_array_size(p, member, count)))
-         |                                        ^~~~~~~~~~~~~~~
-   drivers/platform/x86/lenovo/ideapad-laptop.c:485:38: note: in expansion of macro 'struct_size'
-     485 |         if (out_obj->buffer.length < struct_size(gsbi, words, word_index + 1))
-         |                                      ^~~~~~~~~~~
-
-
-vim +210 drivers/platform/x86/lenovo/ideapad-laptop.c
-
-   208	
-   209	struct ideapad_gsbi_data {
- > 210		__le16 words[];
-   211	} __packed;
-   212	
-
+diff --git a/rust/kernel/num/bounded.rs b/rust/kernel/num/bounded.rs
+index eed1544c6..119284f4e 100644
+--- a/rust/kernel/num/bounded.rs
++++ b/rust/kernel/num/bounded.rs
+@@ -239,9 +239,18 @@ fn fits_within<T: Integer>(value: T, num_bits: u32) -> bool {
+ /// assert_eq!(v, None);
+ /// ```
+ #[repr(transparent)]
+-#[derive(Clone, Copy, Debug, Default, Hash)]
++#[derive(Clone, Copy, Debug, Hash)]
+ pub struct Bounded<T: Integer, const N: u32>(T);
+ 
++impl<T: Integer + Default, const N: u32> Default for Bounded<T, N> {
++    fn default() -> Self {
++        // SAFETY: `Integer` is sealed and only implemented for primitive integers,
++        // whose default value is zero, which fits in any nonzero number of bits.
++        // `__new` checks the bit width at build time.
++        unsafe { Self::__new(T::default()) }
++    }
++}
++
+ /// Validating the value as a const expression cannot be done as a regular method, as the
+ /// arithmetic operations we rely on to check the bounds are not const. Thus, implement
+ /// [`Bounded::new`] using a macro.
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
