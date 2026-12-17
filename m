@@ -1,108 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507181;
-	b=hWCaqLrvkzhaBT8BF4yrBSf9vak0D9qm3Cko02wtA3NPgK9KyqW3GTtI9yP3Ojoo/aoB
-	 I3HHdPyqGWnGzlldZviSceAqpCgmo5O3eHwZq/R4Z/wsFl5oHy9WzDCLocUA7QELQo7Vs
-	 lCMb5zzduQkGfEHx0Rp5fRv+arsbZXWl2GlQAPyF3XE8WWGAVevLiv2VrbExz3oy5C/q5
-	 wvwvkliNmUdgIMRRxtaXan+6hwPXIUFIvopKz4FnLjve/Kg0fmQxS/9+xvvKhLumQFhq3
-	 O2cvVPPxDOa4uIuRGxdIiCjh+YQNnoM6RJWXuM1zet1o89ZNyGyfdMHJRFQ76OvA0LQ==
+	t=1797507204;
+	b=Xh/s83tOWgWnjkNB4SAezbnGCXxV+dm9XPqJyHJhvXiqUYhrGZuDF9uyfV0CfSjqIjUC
+	 VPSMBpWSvQAym6+zQt8MnGq79sNqzZjGHHAxfGDgUpgZPxRh707W/p7djAJSrUR1hnSkO
+	 2pYLNd2shhlvoEOC2UlhybSg/W6oDctqjQXrw+eNuymJ4q2KlwfS04geQ+ivMxIgv5VZx
+	 QshQgDvNihnTBnxT+6xaDyyzCkbtlm/35Rzl53stMijH4/AD+ccc8S/7iN6VSeqb8WvtC
+	 0S52E8nJKYieH1Z9ufbz796J7bKG4JRLI+Htemv89yWVUHrj77Mp3unpcLy5QXfmdAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507181;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=dG7P1yyIIF9M3kxE2iIECSVdMCYE/zO49b55W/CR98E=;
-	b=Rs0TNEsLod2Uip//jJut0EqdTqRuGY61SVDv7/lfIZmtbrIDvfXzs5TOZS3Bg0IMpp+g
-	 tsH2m6bbpzts+jMTD8Xl9nYDhVNBcwko08WghNbz1tdpoqTZ9UAzm7UUfwWY9HSJTGKzI
-	 6Cd87q18VRiQOgntwzPwmwrT+hIDIxurqxVIjT3Gg2xy7evw4Gv7yZIHkr9qbhU9j5fvK
-	 3csVZ6xUzEtU1jr8VvCGZF2bAiW6PG7HdzcKUFUuiVwq5YtEobsuLSkLyJkAMevOsm5op
-	 sxo06mPUWA3hfEEjhyrl1McXSOzr8fpohfbqUJ7HvrMPKObaHvHR9lZZnGxp1rnLW3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507204;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4IqKiCa0bHbYTc0jZkGrsrWB/f5wmBoCUQTxVpf6ppA=;
+	b=sy/kZHMLP9efkKCUUqfKfEynstQBxeyjRkypmMN/F/DjKK1QvVFHOiTGqSwHJKjaTvaA
+	 NF2TciEOkfv9sx8/RAGGbkOxzB9l6nAFZHJ+kQ0pq9+GXcBK3PTObWNQXyk/FkfuCCQ5w
+	 quQ3uoln/mUmSGD8lijqiyE3wjKUFw4AO83257Gq51b88DDXSVOgdYiGdNGqp12WuLPrV
+	 5dzath6T6r3MG1EaV2MVY4x1PmKjFO7Pi60f7ntGlPEKmuvHqHrERTcs+Jc3nzauIn65B
+	 qLDojv6T5kjRaLeUxQl7O2NAkAwQWNze8ilYaLPEa/zai9qhv8x5ZGggRc+IKm9KZjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hzcp5+KF;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFXXaFia;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2A5606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:33:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D2A5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DAE606A329;
+	Thu, 17 Dec 2026 11:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hzcp5+KF
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ebc89fc808so434418f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:33:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797507179; x=1798111979; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=dG7P1yyIIF9M3kxE2iIECSVdMCYE/zO49b55W/CR98E=;
-        b=hzcp5+KF+fGmpUctljfmEslZdN0K0/7r9hCTvgm9VKuStJMvfo8QWLUtayb2b5v+Ju
-         01FFFmGHcSt2UnXE6ShE+NQKs4SsZ62ue4DquBFgSmp5Eza7G3lNMOBYHQcyCrhybFgk
-         SdFCPZ1tjI8a0RmoUocpYKgVtlutC2ecKEEnjSHtB8R8RGzKTeSPoLqW6a4IMBEr1ZXp
-         U7iQXYLNlyCRhCqdPp0SxeV/Zt11xQK/aa1uHIBS1IqunwpGlZJSD+qfLjySHtDFg4hl
-         Cq8GJBuvc0E0sD8M6Qbc1sb8RpGk7/628knl4D1JuAVDTRsh3Bx0Gfw3Sb6SpDam6ZAX
-         Y0zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797507179; x=1798111979;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dG7P1yyIIF9M3kxE2iIECSVdMCYE/zO49b55W/CR98E=;
-        b=PWogeansZX3EzRJkPRORgqqdcXDHNPL2cvUf6eSjHuJ5meaFJttW5iWaZEIx6MlDMd
-         PFswH1JDjoZSCCzgOyc76ooU2QZ3rll+ooGmBCY03fD7Lq2ggLUu4nRDblilfi2lG+Ey
-         /ZWX7l2hm9NdnVKPOPlf8D9RKr4m5zaoXgUyWLQTwrIHSImbSQEAVxhdWIeIGjyPo/6D
-         K5ZSZ1cpTXb54JrJFUeWDPZ/Mxci7xkq0crvxxGwDT72N7r/VAjkG71hAKe09dlYC/Mh
-         S/qDmhX36/R1c2VKhcD+7moTMSrG1Pbugb4DEKDl2V1G6HxFCMTL3f6rjTOZhil8+gEV
-         EYxA==
-X-Forwarded-Encrypted: i=1; AL+hErEgO2XLG3CsbuD6UdcOPrVlKcwAqvnUUYqsl3rA32q5kRyuC/lVvVreeMftZCMYiGlsHjXEm23jwFA/pkA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHt+k/iO/NstpkvoBe5hQLNDYmyOjCAad4RC/VMcweKv1MkXM4M
-	M7img4TuAD81JdOu1ReM8PlQdQam47Nw/QYHCMscQxIKVAgxOZHCx0nVKn0Sx0g5Rw4=
-X-Gm-Gg: AZFdTZfzvBOLYPEJRgvRCTLhDPL0kfOz6pjr4kGJZpqBZzRbtuD6aTol7MXVldCrBF/
-	xL6he55q4wOjWPrx6b3DQULIcsMDFzSc3Sk8hNM3r6Br7Nv4PgmGxfP5VoLRl9TdtFH4MA65Qam
-	NfC4N6lic5maeWdJxAbjTBgwIul14jibY85BySva6m3FiWse4eR04qKbgkx1Szo5mbqXpj7Vj78
-	cTElSqdRA2524aDlua4kWvmZErlK2A3sTuLoUwgiFmjM+rwfdqkcu8neWdVFcjRRpo8Ml8e7uyb
-	txKSwEM43F/qm/HX1gJr8XZL9l2HBfvkIorOdVALvb+vIkfXsHK3Mf1dCCVcomE+nSkdPcnDWaD
-	IQe6ZZSi58PD3kP78jThlpMBi/LlbfEQcK9hLjWAh9CBRrfmh85Hr83dmFGOyoJZxZIJaW9Ykua
-	z8hXlPNtcrDA0aJ4I9JWL196Es7w0UEbKDn4HwRThDsN81rfYQk4S2cAMFnv2oYlG65JUvah9T+
-	WCSFWp2HKlE6RoDFA1pWdhwWcFGTwvCxzdzgg1LdPTbwOfXaoMOwUmO/GHhuV/I1YQrCOShOwMI
-	oEAJwWWnjPqamwll0t1cXQH46vvD+5ZJWLTxIx78y+vH1yR1Gldfy2FLJBQPoICmplqyqZbK5Y0
-	tDg==
-X-Received: by 2002:adf:e197:0:b0:4e9:c425:3c9f with SMTP id ffacd0b85a97d-4ec20baf48cmr2722186f8f.57.1797507178866;
-        Thu, 17 Dec 2026 03:32:58 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm13389489f8f.4.2026.12.17.03.32.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:32:58 -0800 (PST)
-Message-ID: <d977902083e66f2c33960e7ae6f8b7f7767c7992.camel@linaro.org>
-Subject: Re: [PATCH 02/11] dt-bindings: iio: adc: add samsung,s2mpg10-meter
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Conor Dooley <conor@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, David
- Lechner <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?=
- <nuno.sa@analog.com>, Andy Shevchenko	 <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Peter Griffin	 <peter.griffin@linaro.org>, Tudor
- Ambarus <tudor.ambarus@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
-	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Vincent
- Guittot <vincent.guittot@linaro.org>
-Date: Thu, 17 Dec 2026 11:33:37 +0000
-In-Reply-To: <20261215-bring-brisket-683fb5f88e6b@spud>
-References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
-	 <20261215-s2mpg1x-odpm-v1-2-4e28d6b77caf@linaro.org>
-	 <20261215-bring-brisket-683fb5f88e6b@spud>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFXXaFia
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CAEE1F00936;
+	Thu, 17 Dec 2026 11:33:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797507204;
+	bh=4IqKiCa0bHbYTc0jZkGrsrWB/f5wmBoCUQTxVpf6ppA=;
+	h=From:To:Cc:Subject:Date;
+	b=JFXXaFiaKCBlcuufBoM5fraMtrgKIdAGNxqRZ35Ns8zyP25TIXDCnFGdxwfHRi3wo
+	 NKQpkDP+GjXORb60JuazyzklaJ+pGBh0o1ovQrJRcTzz8RUeCBFJRUTIoWzNbifQ5+
+	 9aA6nbz8XUchiBld0qKarExSZSrcZ7pKjyOipDVKSnYlKECWk2Vco6GEFOMrrHS4YM
+	 JIcmw53KbtNXDAAJQK7zXfpx2sBqj15H0ZTfydn51aV0ovum5v3wjDF8d4FjDpB8un
+	 vvacOPelH2s3xgP3NVZClKW3XOWPVr3FwgQ1QMuJ1hhcZMXb4FGa0BmlWdqssqjyte
+	 YzvgfnIelPbeA==
+From: Chao Yu <chao@kernel.org>
+To: jaegeuk@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	stable@vger.kernel.org,
+	Hengyu Liang <hengyul@cs.unc.edu>
+Subject: [PATCH] f2fs: fix to drop stale dentries when dirsync checkpoint fails
+Date: Thu, 17 Dec 2026 11:33:19 +0000
+Message-ID: <20261217113318.3637829-2-chao@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,74 +59,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Conor,
+From: Chao Yu <chao@kernel.org>
 
-Thanks for your review.
+Since commit dafb84f092a6 ("f2fs: fix to propagate error from
+f2fs_sync_fs()"), unlink, rmdir and rename on a dirsync directory return
+the checkpoint error after the directory has been changed. The VFS takes
+an error to mean that nothing happened, and skips d_delete(), d_move(),
+d_exchange() and S_DEAD, so the dcache no longer matches the directory:
+e.g. a failed rename() leaves new_dentry pointing to the overwritten inode
+whose link count has already been dropped, and a removed directory can
+still get new entries via its cwd/fd.
 
-On Tue, 2026-12-15 at 19:11 +0000, Conor Dooley wrote:
-> On Tue, Dec 15, 2026 at 03:44:12PM +0000, Andr=C3=A9 Draszik wrote:
-> > The Samsung S2MPG10 and S2MPG11 PMICs contain a power meter that
-> > measures current and power using a multiplexed 12-bit ADC. Its inputs
-> > are the outputs of the PMIC's buck converters and LDOs, and three
-> > external rails per PMIC, each sensed across a shunt resistor. The power
-> > meter also measures the voltage on the VSEN_P pin of each external rail
-> > and the battery voltage. Up to eight inputs can be measured at a time.
-> >=20
-> > Add a binding and specifier header for the power meter covering optiona=
-l
-> > channel labels, shunt resistors on external sense inputs, and consumer
-> > references. All outputs of the PMIC's regulators can be measured
-> > without further description. A channel node gives an internal rail a
-> > label, or describes an external rail's label and the value of its
-> > shunt resistor. Consumers refer to a measurement of an input using two
-> > cells.
-> >=20
->=20
-> Please note in your commit message why a fallback compatible is not
-> suitable, or use one.
+Keep returning the error, since the caller asked for a durable change and
+it is not, but unhash the dentries that no longer match the directory, as
+commit d33f89b34aa3 ("f2fs: invalidate dentry cache on failed whiteout
+creation") does for the whiteout error path, so that the next lookup
+rebuilds them from the directory. Use d_drop() rather than d_invalidate()
+so that submounts below a renamed directory survive, and mark a removed
+directory S_DEAD as vfs_rmdir() and vfs_rename() would do.
 
-Done in v2:
+The create family doesn't need this: the dentry has been instantiated
+already, and the VFS doesn't undo that on error.
 
-    samsung,s2mpg11-meter does not use samsung,s2mpg10-meter as a fallback
-    compatible because S2MPG11 has a shifted meter register map (an extra
-    control register shifts BUCKEN, MUXSEL and LPF registers, and moves
-    LPF_MODE from CTRL4 to CTRL5), a different set of internal regulators
-    with different current and power scales, and lacks S2MPG10's DSM offset
-    trim registers.
+Fixes: dafb84f092a6 ("f2fs: fix to propagate error from f2fs_sync_fs()")
+Cc: stable@vger.kernel.org
+Reported-by: Hengyu Liang <hengyul@cs.unc.edu>
+Closes: https://lore.kernel.org/linux-f2fs-devel/20261030091524.292463-1-hengyul@cs.unc.edu
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+ fs/f2fs/namei.c | 31 ++++++++++++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 3 deletions(-)
 
-Cheers,
-A.
+diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
+index aaf5d988e08d..a853ffdeebdf 100644
+--- a/fs/f2fs/namei.c
++++ b/fs/f2fs/namei.c
+@@ -624,6 +624,22 @@ static int __do_unlink(struct inode *dir, struct inode *inode,
+ 	return err;
+ }
+ 
++/*
++ * The directory has been changed and only the dirsync checkpoint failed.
++ * The VFS takes the error to mean that nothing happened and skips d_move(),
++ * d_exchange(), d_delete() and S_DEAD, so unhash the dentries that no longer
++ * match the directory and let the next lookup rebuild them from it.
++ */
++static void f2fs_drop_stale_dentry(struct dentry *dentry, bool removed)
++{
++	struct inode *inode = d_inode(dentry);
++
++	/* don't allow new entries in a removed directory, as VFS does */
++	if (removed && inode && S_ISDIR(inode->i_mode))
++		inode->i_flags |= S_DEAD;
++	d_drop(dentry);
++}
++
+ static int f2fs_unlink(struct inode *dir, struct dentry *dentry)
+ {
+ 	int err;
+@@ -642,8 +658,11 @@ static int f2fs_unlink(struct inode *dir, struct dentry *dentry)
+ 	if (IS_ENABLED(CONFIG_UNICODE) && IS_CASEFOLDED(dir))
+ 		d_invalidate(dentry);
+ 
+-	if (IS_DIRSYNC(dir))
++	if (IS_DIRSYNC(dir)) {
+ 		err = f2fs_sync_fs(F2FS_I_SB(dir)->sb, 1);
++		if (err)
++			f2fs_drop_stale_dentry(dentry, true);
++	}
+ out:
+ 	trace_f2fs_unlink_exit(d_inode(dentry), err);
+ 	return err;
+@@ -1152,8 +1171,11 @@ static int f2fs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 
+ 	if (IS_DIRSYNC(old_dir) || IS_DIRSYNC(new_dir)) {
+ 		err = f2fs_sync_fs(sbi->sb, 1);
+-		if (err)
++		if (err) {
++			f2fs_drop_stale_dentry(old_dentry, false);
++			f2fs_drop_stale_dentry(new_dentry, true);
+ 			return err;
++		}
+ 	}
+ 
+ 	f2fs_update_time(sbi, REQ_TIME);
+@@ -1324,8 +1346,11 @@ static int f2fs_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 
+ 	if (IS_DIRSYNC(old_dir) || IS_DIRSYNC(new_dir)) {
+ 		err = f2fs_sync_fs(sbi->sb, 1);
+-		if (err)
++		if (err) {
++			f2fs_drop_stale_dentry(old_dentry, false);
++			f2fs_drop_stale_dentry(new_dentry, false);
+ 			return err;
++		}
+ 	}
+ 
+ 	f2fs_update_time(sbi, REQ_TIME);
+-- 
+2.49.0
 
-> > diff --git a/Documentation/devicetree/bindings/iio/adc/samsung,s2mpg10-=
-meter.yaml
-> > b/Documentation/devicetree/bindings/iio/adc/samsung,s2mpg10-meter.yaml
-> > new file mode 100644
-> > index 000000000000..9533915acd57
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/iio/adc/samsung,s2mpg10-meter.y=
-aml
-> > [...]
-> > +=C2=A0=C2=A0=C2=A0 properties:
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 reg:
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 description: |
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 The regulator m=
-eter input (S2MPG10_METER_BUCK* / S2MPG10_METER_LDO*):
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 4 .=
-. 13=C2=A0 - buck1m .. buck10m (S2MPG10), buck1s .. buck10s (S2MPG11)
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 14 =
-.. 16 - buckd, bucka, buckboost (S2MPG11 only)
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 17 =
-.. 31 - ldo1m .. ldo15m (S2MPG10), ldo1s .. ldo15s (S2MPG11)
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 32 =
-.. 47 - ldo16m .. ldo31m (S2MPG10 only)
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 minimum: 4
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 maximum: 47
->=20
-> I think this should be presented in hex, to match the node address.
-> Otherwise this is going to be a massive source of confusion I think.
-
-Makes sense. I've changed this as well as the defines to hex for v2
-
-Cheers,
-Andre
