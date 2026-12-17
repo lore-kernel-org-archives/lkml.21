@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492286;
-	b=ZEO6UsbG+N38xKCLVt4XeLEQBIM3qakphKtw2Vv4CqDLSSv+gmnF4DAw8aKkjM0ClBS/
-	 1/gL5hQJQ8jOBsi1Kh7aDqjycjqRVq0giTOSsLnFBG8OJP9cPZkulKgy4F/KbDx9Qq2O9
-	 DPb/OLHT3tJ52WB8amegtYUguQ3I84UrFtnNQN3ZUDlDUu+/10E3nUeeErhFFuoRvSKIu
-	 YaZztnRoG2UP1q+1eOfYfTQGETWRKl+IEyfDZW13KkLzWgaS87XRWmoKLeccwCAt/DVga
-	 UrmhGbGlRxrlLDmm5P/a6ER+V7QABh9Obw6k0NLtDMN7xVWJa20iFahzYGLP/2Sb7bw==
+	t=1797492431;
+	b=ePiHh3ZeIe5PC2QfmcGptrCCU6ZocTej99rYzkhdTxoghJIuJM2VTnyqEudqYI1Os6WZ
+	 FS3XYXBckWcwy/34mSfQtvfkYkG5jOTdHMdTNyUg1Tt6eAjIfI/pzCVs4caHYwzmBAhi5
+	 +b1Tr3Aif0wfo7MST/ZHf2vuSpEgXkfe0OR41mgmvzBLkspxcNEMgYF1rgwr3ZkJFBHJq
+	 Wk9lWz1tEbw94U+uD9l2c/ncRWlEyRnwUBwtLcxhx4UpZmCCukvAaMU/Dugjt/PLaIWqE
+	 lPTDWx1oLzb2RT7wv0J3DFW4dW+UktnbTQeMv2kcwK4DbMrSLgu49DCDkWIXjGXd0gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492286;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=u4Iha/I6tfpvmVXoAD4Z46olhk/WRYOv6JFp+K8b4Jo=;
-	b=yaVXuyuTOXiW1IH4eIcLEDQr0OVaTqAzlNs1RW+MS3iAVcea14PSmDTEUyP+2JP/wEGW
-	 R5ZMAVZIU2PZmx1DkPhHDLtBAx+6ttPpFCmEKvBKBeENRfahgBX0OQk3EeSR6ofDPX6Ms
-	 0hfzHh5KbHj6nghvS17mnhmMl+18J9xUhYSVvjgSiDtyYzhrK5QD6DCFmWJsaN5ikJvoE
-	 NpSHDDkwtsRpRyTlF8EBagOZ+Rrjb66PgVuJS5fdaPJaFFtzo9nR3WYQtpQyYNoNNA+76
-	 Oek/2j79xD9w67vyjkCdVaAoeM16KItv/Bwe4aQUGW12ue1EGdSs5swsxgL4fhhX78Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492431;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	b=aP0LQQLvMJuRx/iYRNVtwioUdmomDOSuv0iFgorlhaG1EwfCTU0OqOXs5VeKE0WhEpq+
+	 rDKOFPdwCR+ApWnPPn6eHKjHncL96FyP2sThf5RYsR5/5zPU6mcANFhh6FRkbj0snP4OV
+	 /rOtW/khHZq+zt3njOKHtITZBjVj0Iu+V6zRYoB1g8JuQjSQA5adRgWmYIBb6/GhHLUW3
+	 Q8ubHYwYJSPeUA4pvyqZMth7KxjyF9fvPCAfEzuMO3OQ6LzwYmn3LlosKugzDlAJgstMW
+	 hK2mUAbG88zpdSGGMeum4h7vgyS58NsWOb105KjTVInIBFk1gzCsLX45Vbpe5iL35bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpxcwCrS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fja8a1yp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCB9606A32E;
-	Thu, 17 Dec 2026 07:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EABEA606A329;
+	Thu, 17 Dec 2026 07:27:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpxcwCrS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A561F00936;
-	Thu, 17 Dec 2026 07:24:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fja8a1yp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1F31F01564;
+	Thu, 17 Dec 2026 07:27:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797492286;
-	bh=u4Iha/I6tfpvmVXoAD4Z46olhk/WRYOv6JFp+K8b4Jo=;
-	h=Date:From:To:Cc:Subject;
-	b=cpxcwCrSZMlDS/DFDb3HThPXwy2t+OdCSiOiCbS3PMt1D6WTsEYpCdiADcnkFOE8M
-	 rRUbaQZ8dBCkGHW3llo62GZw/bGZ1Uys7EaVJr0xsk3VIzY975De02lG2mgBKlLN1c
-	 FT5tyRyN/pe1Jy3FOU69rFsqp3D15a4B6wJdZ0nHRSVSpWlN//2hi3+43so4obO6FF
-	 EfWN3GsVgEqq843Mkmo6ZPDWB4ozJbKvYK7nlSP1NwULopnA6GaGdc48e28MBNcSLU
-	 AOOf4/18voroIGShnf0l1nTxwh2avfg9Yj6kE3rJVVYtwQAc82W+Q4SlY1Gh4R684O
-	 PLjSHYs42Ph2A==
-Date: Wed, 16 Dec 2026 23:24:46 -0800
-From: Kees Cook <kees@kernel.org>
-To: Jonathan Corbet <corbet@lwn.net>
-Cc: Daniel Pereira <danielmaraboo@gmail.com>,
-	Carlos Bilbao <carlos.bilbao@kernel.org>,
-	Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
-	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	linux-hardening@vger.kernel.org,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Dongliang Mu <dzm91@hust.edu.cn>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] Documentation: embargoed-hardware-issues.rst: Remove myself
-Message-ID: <20261217071707.2135364-1-kees@kernel.org>
+	s=k20260515; t=1797492430;
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fja8a1ypPr03TZ0y5BRmFcP11ZXGY/2vjbAosszQlk1uQ+Y2+Q2cb8cFuNidH/1AA
+	 sGATiM4uWfnsUMo7QopvgOW7WCvBe4Cy96stLVLrwKyY18qGKSplL05gfD+mJ137gE
+	 seIjn1yQfJje3y+lkH97eS8fNt9k1k8mVkKtge9EsJpaaI6foxQGrCLC0IDiW1WoPz
+	 KNf+N8r6tX4WsspYMS/6FC8dlTym7fmp6AhUX7gEiJpAppk5zpd7KMkFc2yTIYGbIU
+	 /FKSOuBF/YXFFiURV0vAGmEBaYjkntTisCybVs69H5wMQoBaZNYlMY1JAjahLtbxyn
+	 L7/8smCZhn/Rg==
+From: netdev-bot+sinfo@kernel.org
+To: Guo Zihao <guozh23@xiaopeng.com>
+Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: slicoss: reject transmit completions that name
+ an invalid buffer
+Date: Thu, 17 Dec 2026 07:27:09 +0000
+Message-ID: <179749242947.3303.3491775114715261469@kernel.org>
+In-Reply-To: <20261217072118.2322030-1-guozh23@xiaopeng.com>
+References: <20261217072118.2322030-1-guozh23@xiaopeng.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,87 +65,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 
-Remove myself as Google's ambassador for embargoed hardware issues, also
-from the translations. Leave Google's entry empty until somebody else is
-named, as was just done for Oracle.
+Hi!
 
-Signed-off-by: Kees Cook <kees@kernel.org>
----
- Documentation/process/embargoed-hardware-issues.rst             | 2 +-
- .../translations/pt_BR/process/embargoed-hardware-issues.rst    | 2 +-
- .../translations/sp_SP/process/embargoed-hardware-issues.rst    | 2 +-
- .../translations/zh_CN/process/embargoed-hardware-issues.rst    | 2 +-
- .../translations/zh_TW/process/embargoed-hardware-issues.rst    | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-diff --git a/Documentation/process/embargoed-hardware-issues.rst b/Documentation/process/embargoed-hardware-issues.rst
-index c588a71402930..284b21005be38 100644
---- a/Documentation/process/embargoed-hardware-issues.rst
-+++ b/Documentation/process/embargoed-hardware-issues.rst
-@@ -306,7 +306,7 @@ an involved disclosed party. The current ambassadors list:
-   Red Hat	Josh Poimboeuf <jpoimboe@redhat.com>
-   SUSE		Jiri Kosina <jkosina@suse.cz>
- 
--  Google	Kees Cook <keescook@google.com>
-+  Google
- 
-   LLVM		Nick Desaulniers <ndesaulniers@google.com>
-   ============= ========================================================
-diff --git a/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst b/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst
-index 4fdae43d99215..7b8fbf948131f 100644
---- a/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst
-+++ b/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst
-@@ -310,7 +310,7 @@ A lista atual de embaixadores:
-   Red Hat       Josh Poimboeuf <jpoimboe@redhat.com>
-   SUSE          Jiri Kosina <jkosina@suse.cz>
- 
--  Google        Kees Cook <keescook@google.com>
-+  Google
- 
-   LLVM          Nick Desaulniers <ndesaulniers@google.com>
-   ============= ========================================================
-diff --git a/Documentation/translations/sp_SP/process/embargoed-hardware-issues.rst b/Documentation/translations/sp_SP/process/embargoed-hardware-issues.rst
-index 15084a29e51e9..fc9e590a74243 100644
---- a/Documentation/translations/sp_SP/process/embargoed-hardware-issues.rst
-+++ b/Documentation/translations/sp_SP/process/embargoed-hardware-issues.rst
-@@ -285,7 +285,7 @@ revelada involucrada. La lista de embajadores actuales:
-   Red Hat	Josh Poimboeuf <jpoimboe@redhat.com>
-   SUSE		Jiri Kosina <jkosina@suse.cz>
- 
--  Google	Kees Cook <keescook@google.com>
-+  Google
- 
-   LLVM		Nick Desaulniers <ndesaulniers@google.com>
-   ============= ========================================================
-diff --git a/Documentation/translations/zh_CN/process/embargoed-hardware-issues.rst b/Documentation/translations/zh_CN/process/embargoed-hardware-issues.rst
-index c87d2ecda7d82..8fa47572e7b70 100644
---- a/Documentation/translations/zh_CN/process/embargoed-hardware-issues.rst
-+++ b/Documentation/translations/zh_CN/process/embargoed-hardware-issues.rst
-@@ -190,7 +190,7 @@ CVE分配
-   SUSE		Jiri Kosina <jkosina@suse.cz>
- 
-   Amazon
--  Google	Kees Cook <keescook@google.com>
-+  Google
-   ============= ========================================================
- 
- 如果要将您的组织添加到专使名单中，请与硬件安全小组联系。被提名的专使必须完全
-diff --git a/Documentation/translations/zh_TW/process/embargoed-hardware-issues.rst b/Documentation/translations/zh_TW/process/embargoed-hardware-issues.rst
-index e8248217e5b04..306e3f354f231 100644
---- a/Documentation/translations/zh_TW/process/embargoed-hardware-issues.rst
-+++ b/Documentation/translations/zh_TW/process/embargoed-hardware-issues.rst
-@@ -223,7 +223,7 @@ CVE分配
-   Red Hat	Josh Poimboeuf <jpoimboe@redhat.com>
-   SUSE		Jiri Kosina <jkosina@suse.cz>
- 
--  Google	Kees Cook <keescook@google.com>
-+  Google
- 
-   LLVM		Nick Desaulniers <ndesaulniers@google.com>
-   ============= ========================================================
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
