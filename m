@@ -1,133 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797475380;
-	b=wdWnOd0jjuGvVQfv1txNGJbDgxK1QW8OOtUiS+BDyobz2ES7EMx10y8N4NZYUvXcTbaI
-	 bYrLGVXn65qHvsQWebt251lPY3LWk2u6xvYXnciJVb2gmmnZxNPcLBGfasnYsU8gdXZmY
-	 EKQDeLvBSUJ8phrRm5PPf2EjErFiDypAFkESNNc8lC1U7x+mtbfsLhyeSjJJv1saORoU+
-	 ZRzUviMoq2rREBjUllw6dLoDoWzhFN9NPqJ+vkXO0KTnRa5ya4WvDLYRkeXuEDmMcToOT
-	 HqQx4WyBD5q4Pw+iI8kQEMmM9CbXTwnHktS4pSgUtMOgBQQd0awedwPyWGa89rUSGjg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797475380;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=ntsbsZpdYYjMvCoSb0WZLfjpMcTUO2w2/LaUL8EVFrg=;
-	b=uxKLi28kfzyjWceRkXDwb/R1Ld8Rb9PTriE/mPh2aVgCI/M1mNvZQYVdLq9/6NJCyIsi
-	 RMWmjqh1lccNkl4hdVQDopUVoBIyt7deh+7j4WfYEF8YIH/81A24hcfE0FRmpvuvwvHyS
-	 zd9AUo1jrHjyeZIBx52MOHkeJ5lEbn6KBmE+jo8g9z7qrIN4NH+4XUvpfT7knjNvW7+/l
-	 g8g9ZF3lDTJ0alP3n0bdQ3eQyxCOzULLo0FV2cZAvJKFXPOzlPQIcj5IBfeEYZss0Tw66
-	 D67CeUNmUJ+Dhh1iPM52fNjDeVZHlnQAGc+Ke71fSol1OpGSWe2WW+ZELawNsb4JVOA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gahingwoo.com;
-	spf=pass smtp.mailfrom=gahingwoo.com;
-	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm2 header.b=W1qAKM2J;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="306WL/0K";
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797475426;
+	b=qpOsrIKyvsN24ZpmZ/s7JOJewaR6fMxCxYx+gOI6JKQX4w8RbhbSbzU82WGYQo3p32Qu
+	 x1z3r7LTjQjAtYLYdd2SzBm8d9RP5s2YKFRVo4PX+e+2qqv44/BNmrKwk6ZYIRwN/t7xk
+	 oR1blqF88dg8LT2Besuv/lmMhErPURB8WvH4ZyNPgMG0NCsr9tQg8PKN9awiVqQHSIDOf
+	 i1oNowNkDCXk0lAAHenZQSBXsLNNV5XqMFk65zOMDUNhPdSQxihJxK6Bbswm2YlGMB48O
+	 rG4yIXrinAFjPcqDOKCgfDipetH+mX45BKssCGQLiWbrvi3JQlBslSejYLvC1cqGu6g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797475426;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DrZye8i1AQFv6QyXiuqpL1FXcGfF06+3J4UenRqWhak=;
+	b=eJyHumsW9jYss5HgPqSJij9seWS7mYX9mtwCWslcoYuwRDG9dvYLYL1aHb29UJxiG+jd
+	 zZ141dXtmKDvzdf3bDAGv+efq5eRMKkgP0reaAT+3ThNNxf0KZE8cUrx309275CnTuwg7
+	 calYPqJueRW00iKJslrlxYbZZYsbSz3khnJaFhoUx7HtP7gZkCxJvp/tzkixRQTOCvPaL
+	 83llABFd1JiR7Qdh6OZnKHwzQahSQaA1USkYv8uBnWrKF/mxTsy8MvuY408CGREQlKsUW
+	 qOxufDGNjsHGoCx3OiM594x6v/GVOfGuLZUzMubvrh69mypKF5PPe7dC3l7wJwVzDEw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NiKOxx92;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B53D606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B53D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD9C606A322
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD9C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm2 header.b=W1qAKM2J;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=306WL/0K
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 36844EC0236
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:42:59 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 21:42:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1797475379; x=
-	1797561779; bh=ntsbsZpdYYjMvCoSb0WZLfjpMcTUO2w2/LaUL8EVFrg=; b=W
-	1qAKM2J259xCOOTjXBUPBEmrrAfvAwXTxHsxYatnKpzzFhxrX2y/eMDQT8V44ZDG
-	10bcCkIkmtQ3YiIsFyraWAcEGBV69u9/iqfE+wNZXxpjYyDjo8zgV6YJy8QkICsF
-	06QT14I+ArIjLMapiscTysy67q0+Lb0QSghGvuo9D0tug1z3LdBzJmZ59E5zmlzZ
-	C/BANO6RFAZYzOfhv07x93YSUtgCR0YjunHA0tZDkvE9NSdNFtvWPy731OHc6nv7
-	Tgi8GRdMe/MRORqbur4nIpEvzo/zSjWHcNKyuNsSJEV9YPJse4izG+22JmNddJMB
-	SDhwrcseQlfg9xNoc0dUg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797475379; x=1797561779; bh=n
-	tsbsZpdYYjMvCoSb0WZLfjpMcTUO2w2/LaUL8EVFrg=; b=306WL/0Kr6rJFh/po
-	TfMWNzYZvLNNoo01Pby2rLxFvCQoPlmGvgUOJfXr8QTRiDUyqAk+LZbahgNvwCX7
-	ScPSqEvwz8nRmQ9BLdOwntaQP4l9uGPRxxcDkBwCPctglhzihqPmnwri6L7k4WBy
-	Bc2wwcdhWNYV3BfRuSY6IGEkTK38utJPSYrDT5QJYP1vB8hq5Lq5Mgvlh3/FGaAw
-	cFITu++9RDu95REVte3h5zKSH9bb+NhP40quILWMoL2dXE6bnXzAr4W/OU+6rUF5
-	AeL+/zjvzzmSCPRsBi0kRCovTRZqavYYtD3OCkDfpsI651IUc4N4OwoP+TYF77KI
-	p+KyA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797475379; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:hS0O/RSKF75sTwnQ+ldtUg23n81QCV7AJ0v8vmB4p9TNuSG
-	72ZctgpQedtJ/1VvcsdYf2RJtsGHBl6Txzd4ajhrXSRBsG09lBGR/CZNReXdPI8u
-	p8bYpRhTIzODIQcuo6qipyLHA78X+PLkEyCUeNNN92YMBzyKMXFx8OM8dj36rsI4
-	yqJfwr6EZ8s6JGz4mdb2C9sSdXmyPLML960EjpfU6LWRwcf8DjJnYU69V4ViK0uD
-	w8NrJFp9jZ0BQH8zNwFgJZB94D9xOiTN17PzVcDksLCaMvmBbqi3eLjli3eUlFc0
-	wD+MWHuu2X0C+Z/8iv9Qqg070jCAFB04Cy/X0xw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:KQHjNYNguDXczqKYGVygMAtOW3Gov4FsimhfRMbsWTc=:ntsbsZpdYYjMvCoSb0WZLfjpMcTUO2w2/LaUL8EVFrg=;
-X-ME-Sender: <xms:MUwja_DjBSvIyp6k2ffAp_HJrP0scUy-bZlUfr4kRYbLAPesOrzmyg>
-    <xme:MUwja-748a5MV8QHHLCI0ju16VpnO20al9Ef7ffeaVVauBDNm3QRTRbg2VH2mJPB_
-    yRfPOZrbkwp7flvH_TnONKeCxW-5WnjDw2xP4CRTECNCP6gFmKvFt4>
-X-ME-Received: <xmr:MUwjazEPFJKvA5M8A7D7rNFW-k6Ct52uTvTx9chDmVWlHpuKSdr4zBvpqacuTDO7Xx9KczT7KIWp0ZKlwKiYE_1uE057OE0YvJG6H2FGWQ>
-X-ME-Proxy-Cause: dmFkZTFwBIBbTrXzj3xivXUhVMSdpliVCOnJFkNb6RnuTMBmCG6HowCIhuRkP/okTRtj7T
-    xAizMa62nHXb6OSRqmzQ2dL9Uv0OkXU2hTMAiCZS/eUsW5WDCnn2UXqi5LJ9wEziBS+IDZ
-    ZeW2PYNj6YYzaK6454jGEA54LB8PU1f4IQRrPHzBDPlqOptTNldd+a48+nbQ/A55raXgtU
-    fVGaGrg0TaEavGqYQRgXpIWtPEdISTrHzm/LSZWFl4oPwNVXBac/Q4kNXBjKC5mhqv3Uql
-    EHkPZkcDa6Hl2P5opLdEe7dgYKXZmn8eQ5X0TFQQ/d+Rzo9+xKsJA7K8edCLltMiMfMiQv
-    WEO5zAAy4B0DL17IMBQkJVnHCpg27LIddiBXXkFV89o5m0RD/Pj/gu1XKFpguf7JS3OZwk
-    szcidKRy9c1l9jrY+0JKmCRiXntnnCuCl9UNZrQR/80eOKbqfcwx1sjVUfc4VhjfZFKhLz
-    ABWn7oSAv6fzm4B8zSyTd8EF4IP8Qykf0sCu1IGVr/JSzi+9HXqyqKh78UuwYzGtdnWbHG
-    t8mAmdari4Mq+22yll9GUR30WArXd+Ind10TS1DHy0VFnefYscZ8srj4CMDJ0rmTJIsafI
-    Mjntx7TgdvaCkJn0vNSABj971Yxx6OLzD7YBHNwxYBumBB8wtevJvDUwRtFw
-X-ME-Proxy: <xmx:MUwjaxT8lPMClE6um71JZLKtaGQ25R1e-CR2dAuEA6djSAyEC1F2fA>
-    <xmx:MUwja1dSBioVehDI8qbNn2VCIrTz4RkeX5hvyQ2hRc8zMGvRsM5bow>
-    <xmx:MUwja_gCYZraZR0w-rALArg7nWVnRCOpdI9RnyAOxUQtdb2lNY8ckg>
-    <xmx:MUwjawK2jmr13M8lojah-GgovkbrUN0ktnrYk3M5kd4ElUSxKVyn7Q>
-    <xmx:M0wja6Jj0wZX2Rzrke2Jo3xLwyTiGdH0uo-m01kCqtbFqFn3cL4DiXIn>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 21:42:52 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Joerg Roedel <joro@8bytes.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Simon Xue <xxm@rock-chips.com>
-Subject: Re: [PATCH v8 12/13] accel: rocket: Return the error when a job of a submit fails
-Date: Thu, 17 Dec 2026 15:42:30 +1300
-Message-ID: <20261217.reply-v8-12-sob-2@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217001735.3242899-13-midgy971@gmail.com>
-References: <20261217001735.3242899-1-midgy971@gmail.com> <20261217001735.3242899-13-midgy971@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NiKOxx92
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a32576da88so99286f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:43:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797475424; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BlXQWGKhOvaMVjlmcuICs4cH2ZXEQqoQPIQOfm7kdXyeHxncf87AMNhY6Z1dunyEtA
+         kNJzP7iWadA/Cv+C2EE7N7x+des1aQc7KawE1LOEp3aH3qG0a05z1dS0bGTVHke3/69B
+         uEHUhiPRF0xMg6BEZmq+Wy0Ou/3OmRGlwzOYLUUpDOJGiHykI8B559cdNkXANSx+LWb6
+         l13HvRXXQif5zCMrgnrlZxXFJylOe6+8p8cQOt37rp78+7sljzSiIAdstkxYIU+/XPuL
+         9Z0wDeQTgtWMw5TSYS1jc39wGDSz1+fRoCRs136ZQYa4Llsgz02RGlzopW0eat0skX3v
+         Z4cQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=DrZye8i1AQFv6QyXiuqpL1FXcGfF06+3J4UenRqWhak=;
+        fh=mF7GP8pItnBWnbyIaVgtYoM6rHqdyJbYb/kjrqcvCSo=;
+        b=FuzDOMO5ASQJHsYHItMtjqK/yN2fSbaQneL29JA33EFfQbtuMV+KLCM3U+jO7o9byV
+         qaLzoIDlqlViHddStJWOED5B+uLOTuDjDaL6V2RHSnm95jVlD6E1tMw8GxtPT8j/lw2m
+         jzwo6WWXLWQWmIe1tMkIuxaEcva0Tgl6nRc5V7wyDjNu4wjuOJOGfApmp0wlCDQJLh5a
+         yvpCFJlmXSKHZe2Ss5wMhZm/1egkIaeAOuofAdaaCeKSIyIhtaz4iSD1IZBtrDwvZ465
+         IYP10yqqVv/Mm3EyvKfVRU4dby48RJ5e7H6HTRvbnMVIu9Fbcjewddzn/wQnTKSEr9up
+         +xVA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797475424; x=1798080224; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DrZye8i1AQFv6QyXiuqpL1FXcGfF06+3J4UenRqWhak=;
+        b=NiKOxx92eYiPDS18IYkRD9+GQ7KN/UTg7IK/dXg1ZeM5wxHsy5H8wN6djD0C5C59VA
+         K1AmiX1c9Z1iywBLkfs0TwMuUHkfqKX39o7DckkHRjX5KZLzbclmNMgHzxmV8/62S8ll
+         nZr2aaqcZv835i6L/iUz/Tj/Uxgm3j9hseAaICatJlE0wPGrCiOBw2PasuRRQE7wlu66
+         lz0gN8oGHAxZn6qG8WL1TK3p2HPFGr8VT85dTZXUMV+lSWDKrjOmdJpL4EC3mNJN9FUe
+         Ve2X/wZ8sANgH8c6ExOJf0D/2WnRODCUTAmlSxJClIz0FzOPkuSo6WTeNarWvjT2/lDL
+         sBEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797475424; x=1798080224;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DrZye8i1AQFv6QyXiuqpL1FXcGfF06+3J4UenRqWhak=;
+        b=bDhUtTQMChTWIJd8Tl8JBYcua/iuxThPO6WKs9RH5WyBR1x5O9SElSSdKqoH40GzHs
+         8XWzlQHQnHUZlyyJPiD3hd26oqgMzZ8GOsyRBRVQODXzq0Fi2ZtjiE1jvEXYcIuYOagc
+         B5/4ZkBxgokCnlPrO4qY56vzTBUNCWNbtcJ9ql5tvA/hXzggjZRVhkX9uA+CHd+P3t84
+         Iqbehac1HYNncYWYzSeIE5eS9iU/sW42fPdL6PhEB6z/rRfkh53G1/ONNEXzKhLje0+I
+         tg6kO75EGH/pCyTpLCkjRupBZD2OmVtkTGEAfKjtN+UDcvXoxyAOJtW94LN1leDlFwx7
+         RoWw==
+X-Forwarded-Encrypted: i=1; AL+hErF8woei66SXJZ5EFYZJCWp3W505+igITEgXp0L3vablL3YFxYgqUwjUg55XTHuksAiPdHpzQl9ljzwaw0Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCa99BNRFKCUAFGU01F7P1uVyav8H2vga8WmGlw+NDtJooy2Z0
+	2fSiRP9cnFtow8Ggfwmf/3V6aEfsiFIZqTByoLY3a3B6nEMfJuCyYtj68o04ZWOj72Y/odBR4eK
+	z+PIAYe1J16mzd7RRMjgvvl9DRGgWdLE=
+X-Gm-Gg: AZFdTZdIoJXzLRTYG7yfIU7UaQOYpzALP2zWYnLcDu1BGokP9Rrm6uX7bq8yKrpgwk9
+	Y0eEZWgCEm9cCCi59ITuxmLrqBdnNfnvrxznJyvi4ydc7N7U/ZYe5n9enNgvZTwQQw83IWD/i5J
+	jB9MjpbWS9JlpYx7jocwJq+ftZvyt2t/nGJKLLecB67uQOD2u5svLsJa4p8axAsO0qK0BsaO0I/
+	eNT+hpqhFYh16VSxc99OtTzRf8Rg7pitl84SinXbgWv1CaXCobrKV6D9hWA+JkY6VGEQezoqwkD
+	Nw7c/WhBLM1YR4LqaqUiCx8bIPj6XVwOLqpl5wjV7x7uMU7S/68p0yXCXDl8ZMfJ8oCiSxe1SrO
+	rCiWBArdKVUkl3cjyrsKYoH8/U3RPNSHERWgal2IssU00b14oq3GKXF/VDDPoF9mFf6UHpX6xgP
+	w7P7f5CHVpI71AN8zlo1oxmIQSTIARFVIF6tUZ3cdThajKtSgzceNcZhixd1zH/Za9FmLxrd97E
+	xo=
+X-Received: by 2002:a05:6000:4284:b0:4a7:8406:1e91 with SMTP id
+ ffacd0b85a97d-4ec1cfe6046mr759086f8f.30.1797475424379; Wed, 16 Dec 2026
+ 18:43:44 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,26 +106,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
+In-Reply-To: <20261216154455.2928575-1-shakeel.butt@linux.dev>
+From: Nhat Pham <nphamcs@gmail.com>
+Date: Thu, 17 Dec 2026 09:43:32 +0700
+X-Gm-Features: Aa3M54p0qnfXwNOrOeWpXY-f5XHfNhq9DIi47jsnL6AnthBMJC1q6Zzoj2_vFLc
+Message-ID: <CAKEwX=M9N5kUBDkA+Egm-GovSvXUJr=Zv+q53N836p9K_OrDEQ@mail.gmail.com>
+Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in __remove_mapping()
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, cgroups@vger.kernel.org, 
+	linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Meta kernel team <kernel-team@meta.com>, 
+	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
+	Yosry Ahmed <yosry@kernel.org>, Masaharu Noguchi <nogunix@gmail.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Midgy,
+On Wed, Dec 16, 2026 at 10:45=E2=80=AFPM Shakeel Butt <shakeel.butt@linux.d=
+ev> wrote:
+>
+> syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
+> disabled, __remove_mapping() can free swap entries through
+> __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
+> zswap_invalidate(). When that drops the last reference to an old zswap
+> pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
+> warns because IRQs are disabled.
+>
+> __remove_mapping() takes the swap cluster lock with IRQs disabled when
+> it removes a swap cache folio. The lock itself doesn't need this, as it
+> is never taken from IRQ context. The only reason is __memcg1_swapout(),
+> which requires its caller to disable IRQs.
+>
+> Only one part of __memcg1_swapout() needs IRQs disabled: the update of
+> the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
+> memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
+> and the uncharge path can update the same counters from IRQ context.
+> The rest of the function is safe with IRQs enabled.
+>
+> So disable IRQs around these updates inside __memcg1_swapout(), as
+> memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
+> replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
+> where spin_lock_irq() does not disable IRQs, and
+> VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
+>
+> Then take the swap cluster lock in __remove_mapping() without disabling
+> IRQs, and drop the IRQ requirement from the comments of
+> __memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
+> lock needs IRQs disabled. workingset_eviction() only does atomic
+> updates, the swap cache stats use the IRQ-safe helpers, and
+> swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
+> enabled. Reclaim now removes a swap cache folio with IRQs enabled,
+> apart from the cgroup v1 event counter update.
+>
+> VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
+> CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
+>
+> Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize=
+ layer")
+> Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0d16449ca24f4c9d82
+> Suggested-by: Yosry Ahmed <yosry@kernel.org>
+> Tested-by: Masaharu Noguchi <nogunix@gmail.com>
+> Cc: stable@vger.kernel.org
 
-12/13 in v8 went out with you as author and my Signed-off-by first,
-over the new -EAGAIN hunk I didn't write. If you rework my patch,
-please either keep me as author with a bracketed note before your SoB,
-or take authorship and change mine to Co-developed-by once I've seen
-the code. As is, I can't sign off on that hunk.
-
-It also doesn't fix the issue: Mesa rocket (rkt_ml.c) uses drmIoctl(),
-which loops on both EINTR and EAGAIN, so mapping -ERESTARTSYS to
--EAGAIN still replays queued jobs. (My v6 wording was wrong too, since
-drm_gem_lock_reservations() can return -ERESTARTSYS.) The real fix is
-the two-phase submit you mentioned.
-
-For v9, I'd just send v6's patch 12 with the commit message fixed to
-note the -ERESTARTSYS replay risk, and save the two-phase rework for a
-follow-up. If you keep the -EAGAIN hunk, please drop my SoB.
-
-13/13 looks good now, thanks.
-
-Jiaxing
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
