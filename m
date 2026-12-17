@@ -1,152 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797534982;
-	b=F6RrYXxiBwDiv3bCfmrKr/Lf02/WS6LVztM4fHJAquwok+D36WfiJj8gwd+S4EAIGRli
-	 OPhlTTlHtf4KLodkNB91Y8IZ+eLiYQwpPoQ17YsQB0ls6kxacEOu7j0pLiQEYYR0BOmOH
-	 xvMMim0MrqWx3WmOPoq34YMNoZ4ZnqaQjQrfVT1Y42MfehesWY+npcF3bnrwcjOOTGk2m
-	 QmUeDZuqWlB6LWXG8o2EJhqoXs8fvJGqWmTWDud+/TZHQ+iJ7X/FT9VLKAARXKAeOO8Od
-	 XGHLOaFrq6F83paa5jENj0Z+l0ha21NyK/0nJYjz4rkUHxSk5bjiU64FKCOO5dyAyOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534982;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZARMCXmx74E6uSIJ8x4vPDJOd9J/T/dVFyfLQVViT7I=;
-	b=NrRYo6EH7rgbwGLw6+jAXc41YewcxnIy3yO5KUuZUahgAQfyA/9xUDRRwO2usTFn/Qh9
-	 aNAXvh2YlfpnLIdSn1YhB9pr00Bqr07a4MPEu7WY1nVQtWLEFwxDC14eSUqJGTL/83Y/z
-	 Ivj4U0TpOr1yjDqY9yLuz7pcDtp4CUXsOHDydatp+27GskT4bBazd1Aqvz0dXE/mJf8Mz
-	 2DQyAdnqpQ+6leZeqxJdqA6XBQ41t6lCuG310J0EaQWrwZDfXVV52JmROzXNcLFW1BmIX
-	 KOBFIPVD/OVAgnH06jDb1bGlda/SzQk9qkI5LzS3MHGkRruftIWNHojCs88BIkWy1jA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=wRulXghO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.30
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010030.outbound.protection.outlook.com [52.101.228.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797535104;
+	b=X6Kkpy0ckz9zdP6dAYHxzf3XbJg2ifkYs5JopzJRikFDwUrs2/P2uajJ6Uk6X9JYRErU
+	 fwBtYeljpFdSAZ7RmS+dTR0eY9AFIQvqC8Jj+hT9G7tFX2dRfBS9ZJEY+dBvL0cUW774Z
+	 TtU9UwGw8NLbu1cWCGBTozO3eJ0A126zAK5csyM2wkaIyFJotxpdNsajT3ufv9EhUJG0A
+	 aPJYuqsm2tfDQ19BycSnT+YhFCgXwth4opv1i2ibH2DPNR68ZnOW5877Ozq3n6Z+RFfiv
+	 wFZq2UDmQ3yOrcqZQjBEtfrQ6tGHULonMo/8uTwxoz46STJDgPAtbMPG3oqcsoVDU7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535104;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=TZJ3U9uxDHxppIwd0TDCCVlrB3J/KEx9Lesrs4BeOhM=;
+	b=GnxCYGhMi5Lqr9f9gQMxqhYktV1vpbRLYMnVwV09vxboNtTUjwTWBkWTjVaNyQLf/daa
+	 mi1IiY5gD3XYdx+Y5Xy0piH7vBuvlHBeAUjKJbASOMtFLk6S5Ajj7gj/aKRqORXDN1X5Z
+	 CSKSepcLWRDO/FqF0Ps3sZlyHQwiU2mFsScgQMnZ/qOQLpU1JFx5ngUO1zgUo+u6l9E61
+	 rc3OjmVUf4LvulEwC7CXM8x9j5iemZ17p9EuY7OZkxiNl/KbILj96jMxMjSd+i4zIx/d0
+	 4Pn2VQ7D+mqOAxi5OrmGpxVbBoczTE1/hpymw/wGcSVS4cFHF4mN+DSSXfX9pK8bahw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="D+3JXxm/";
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C42AB606A689;
-	Thu, 17 Dec 2026 19:16:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C42AB606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A9A606A68A
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:18:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3A9A606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=wRulXghO
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nKNBnIE4gPoFKkYLPMOiqPjEKtPcxdcwpKFM1yXIFLl09hAumLSMxuVmgzo41VAaWCO+vTC8mwrd3j1X3naZNOB/3+xkp3hWjIXzcqu02KCdfTdwlimLEKZjy/9nsj8g3w6QSPkCg0mhhCWySw0SPAt93DcIsx2Mjl3LIi2xFTJvIa4WLrpWvZYioI72BO/O63DLVXQ2y4fcJCp6X8l4IOSP9+GdLBU0vFkDn4yjAXrHy88nBUwuHX+2dvAKEZDIyOoO9O0BHtMHMY8iYoH5F/LOtOUCFd/GkdfkgHDzJQa72ZmfsZwlDWBxBeeYXViEEDX7TEt3zqmB4ao64RsMog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZARMCXmx74E6uSIJ8x4vPDJOd9J/T/dVFyfLQVViT7I=;
- b=NkOzQEWyffrlMf2G0QpmLY8DO5+f2winqEN1iekNmlfg6i07Zkb30o+2eWhlMTbSyCh9YONx5H0FAloUA+0AOBKF1sU8PH7LDiUcwPAh7JLNFNHCsC4Uy3aXUEN39Jb8aUE+//O8Gh2TpFtjMt42PH0MNUkP9S8QO9kKZMhVLa6g0AkRqkIGRt+lUHdkskyOc0Psdb56fQuG0ZF+hoBmWwpWuKFQQkBw+07/NwDM157v04LuSSKsNgknYGW5z5ehXIH8ACxH6SJldTpyJ1XPrljVcIkZvjkojIsaq4qnF/iX79Gy8i6lT+j/Z+BB0v7nxqcND9mPojVUCTMGzjC8ww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZARMCXmx74E6uSIJ8x4vPDJOd9J/T/dVFyfLQVViT7I=;
- b=wRulXghOFh7BYLIsLLaODDUozhKYFbbym+M0qRawD0TJfiGvmbOMCDrBjW3tvP84kBljX/88X1FEQv6AUuyvriwO5NwESV8VF1TgwGySsFSkkk0k/FffP2zQDu+lAanSfK1aWqi5mhzEpwnHr/uqqKzzPYr3ylzyXgInEXE1k4I=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by OSRPR01MB11489.jpnprd01.prod.outlook.com (2603:1096:604:231::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
- 2026 19:16:08 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.018; Thu, 17 Dec 2026
- 19:16:07 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: geert renesas <geert+renesas@glider.be>, "biju.das.au"
-	<biju.das.au@gmail.com>
-CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-serial@vger.kernel.org" <linux-serial@vger.kernel.org>, "magnus.damm"
-	<magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Stephen Boyd
-	<sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
-	<jbrunet+clk@baylibre.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Subject: RE: [PATCH 2/8] soc: renesas: Add RZ/T2N (R9A07G076) config option
-Thread-Topic: [PATCH 2/8] soc: renesas: Add RZ/T2N (R9A07G076) config option
-Thread-Index: AQHdhnlBZXJhhNJ6ZkCokbDCba8yS7dhpkWAgAACADA=
-Date: Thu, 17 Dec 2026 19:16:07 +0000
-Message-ID:
- <TYYPR01MB66034FAF50443D394461BA24865D2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-2-16d01baa330a@bp.renesas.com>
- <50838d42-e541-40ec-a9b3-c96b4269eda0@app.fastmail.com>
-In-Reply-To: <50838d42-e541-40ec-a9b3-c96b4269eda0@app.fastmail.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OSRPR01MB11489:EE_
-x-ms-office365-filtering-correlation-id: e233e40e-6e8c-4b40-8d5f-08df5c72340a
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|18002099003|22082099003|38070700021|10067099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261009223027099003|56012099006|11063799006|4143699003;
-x-microsoft-antispam-message-info:
- 6/0PqC15L3rpp4QcVbqKEZ8ajPuER1XwglD9Gla2xIE2Ch4Nle4Jw/pMlEjbi0TToR+JPqD3XjeDOHDjADXXCKx22ptxvrq3cIegLl+J1OwGxzUHdr0fLiWArnNcLHZXLRYCb4hTvJ50qceT4Fl/qKIViUfm8Bang9RonFDO+DSkkq5A8F5OmR4ed+MYzS9v9Yt3OQ1L8Se5XA1krLtn4DStMDdswFEIEBSBz3WRwQW9eihHVUag8baAVwmHkkUqomB+vLgDDh0wOaJUM55KtrqAa32jMZNZ4uo23PZJqRXWdlTP8lE899Yk8vE5xhAB3KkY6toCatk4OxSOoVilLh0gKZEdYujOzOSoOxbGFbFj0dSXtKTc9PxQdp+c1F84tUcP7gh6XyAJPq7hSYtzptBTgoNpYANX+aWwTIPBpaOF7f0ZKmqcutpy5LsN1r6LBruz5Xy5YJPLIyHD2VKOd4/BKrm6u0IsmQkOfbS9SY/1pchH7BVTcWmizBVkuqPUC2/8Zkv6KjE2Kpi+YWOFCRCzSdCfL5R8EOZ+ZVvDk+Db1EnDs3g3TIcHcsGVR0/jWS8oXAhdEkMp2VQOuX/bkZlEghcOsOmUReYwpILMzXyNoaYCj0ff4j08OUq4s/PNABXni9Up3xPYbMsZRM3AkDHMpMBbHp0Gm4MeIypeSVvBuKXhSro9eFIqMht6ZWq81WcgbBYgJussNxWfoefIzfYaCU2bMNcCW1A7bXvPm34=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(18002099003)(22082099003)(38070700021)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261009223027099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?yldqOEe+dv2KMx6XZ2D0gudwGIvZ2bfzGpSBoAE/RM5Io8Qyr2eACAxEDjkH?=
- =?us-ascii?Q?ycdq7Q9rSWFqx//dbRydqW+vRt9h5k57cpa/z5M4G2yPm3rv2eAEZ/BQFhGG?=
- =?us-ascii?Q?5jdYv+iq23fosUs/haaja4F449RExPy4VKlA874Oi52u9rJytXEeObqjSqet?=
- =?us-ascii?Q?ln0knrEiI4QxsZbm/FwksosCts+pRE3wutlU6a6Oo3191veIHHmfmSUbmB1u?=
- =?us-ascii?Q?shA2zVKWNcMicTy32MWAtI0RRo0LmyR9ebwDmr9BcUnzODC/UBFMnCsP54dP?=
- =?us-ascii?Q?DQbYs1aZUuPU4ic/LI7feoXew8RiBC5QCRTDCYbmcEsIlotcQEs+KpVC4r+n?=
- =?us-ascii?Q?EdpvgbUtmZrHPEUNdni7ZKxpb9n+aWwpofFT1l3I835qMPQgsxmftBXvwNO+?=
- =?us-ascii?Q?PoyBKexTYGoD0R4aBno02EC8M7e8s4A2O+NeTC5iuVfGRR0ex7yVR1fz4mUx?=
- =?us-ascii?Q?9gkbRcXFomMfrfNkuZ3orK7I1Ii2uNWFOMxjGRl/kjFP5+3tDQQLH1EugkJw?=
- =?us-ascii?Q?1OgXg7GvWul3Tc4wHulQtZJaxR0kubZCwOIDt5lssKU4bcePdpKOt34ZPCo9?=
- =?us-ascii?Q?B7Ep96Wj8bqSqaN1YFi5NmFvYCCoWVPO8KCyLShC0by3nz8WkqTUhkrOJwLv?=
- =?us-ascii?Q?yLoBje2Lb4ZL9c+U9SEz9UaGL2t1BHTkqhjtVU8eF+s3rGpF759PgSPKWSJ7?=
- =?us-ascii?Q?y1G1W7mdrltH726ZOv3ATdqcEbsjWknqj9IFlg3a3VLQp9nlfXRQ+tHH0RQh?=
- =?us-ascii?Q?d1eJRyRAAYW3XgGt9GfFqqFB43vn8u9tcINVmk7IG9cF1Q15OAfODLt+YlPs?=
- =?us-ascii?Q?pHmcDKJfZir5oGDGMIEt0nkHfq0fpFg9D4+5puLCca09rJFbdkeMIvCGJn1V?=
- =?us-ascii?Q?TRjJJgBrAkwqGASm0oV5sjN7gO65kMjAVWdmP0Pjz6sZSscBeHb197HOoMg9?=
- =?us-ascii?Q?KmybEygwBvNPl+G3RfMFKwD+uGqeRsQSf+I+wX2tmfRWWma05BTqumSKMnye?=
- =?us-ascii?Q?b4WH8nuorhVmbwId7ckFoOpNuU/5zrhQHPZhUagyrPrZQVuwLAPgkA73bgip?=
- =?us-ascii?Q?jwpcQyY2Hq1tjI2OFn+nTXrPrIK0BfBXVR8SfqEipMSFeQFoZoHsh93x05zz?=
- =?us-ascii?Q?Vz6Ndturx3VtjUktdPbC6x3XtgIqMYLOPBJO3WBmRqBoGWIHvZ0YP1I7X6I6?=
- =?us-ascii?Q?ikm4IH0g8l8EjmH2d9/YxnFESlpPLdXwEx8I832tbY5jUhFYVlPS3wbitUZb?=
- =?us-ascii?Q?8/4y4G6aCdW9sYUdNfXGAV6mDXjl9F23Ts2BVfSm48qb2LwOSJTb6ShkXr9T?=
- =?us-ascii?Q?JWqM5UclQbNWR0b2ldTkDsyh2uwEgzaZDmKpbTR0eJr9M2e43cAqljazkolJ?=
- =?us-ascii?Q?9gwq7DFrlatqr+5kQTjgig4d7PDTK8l52YvcBrDbQXpUDMUtsgmHVgnV6yPi?=
- =?us-ascii?Q?sq9091M3bl6xNPj30Z7sxYKQs3/ZzBLcafE4TkYFwyFLkrxCVLvhxU+oy/D/?=
- =?us-ascii?Q?ZtV9rtyxdInR95uRktJ93rS9VHt5MEbVqpHC23CvzwrcZcg0U0fxo9wrCzUw?=
- =?us-ascii?Q?gPuauOUI5+QYZqceS6b86OPKGEDUG9T/h+YvRN3mb/SS6wBp7OETTI5Kh7EK?=
- =?us-ascii?Q?9IjeTjgZFqH1NU1+rPRjJ8zQzKEdMpUmRK1vZ/NS/KLhLotF96t1bFZwNRiC?=
- =?us-ascii?Q?9bYcY132Tid586ntZJxoTp4Mfflsp8zg1BDc+kx4Nq8drcIczUvj5hIyqMcY?=
- =?us-ascii?Q?Iffu03lV6Q=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D+3JXxm/
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so349990a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:18:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797535103; x=1798139903; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TZJ3U9uxDHxppIwd0TDCCVlrB3J/KEx9Lesrs4BeOhM=;
+        b=D+3JXxm/HDOKzCoBFyT9FE3deqi0gK63x6t0YjYBJnA6PRLiT53KsUBJpArK1JJPw9
+         HSCTaQGDJ0JoUoGkd8ZHgEx7YBfk2LfPXBBueS8fDXCV2s7RNqNvo+4TSEWvKzTLteOD
+         ple7HH5VXKAabQOclZeu5IxYWCV6hEUYvicQ78WlFnuxy0Rb95fWv3PeVCCoi0sAT9cG
+         0cr5E8ROaqOwQvl5XcyO41jCvThpcQbp/oUaeoaO2qjjhD9ucH1f42J9Iqzu36Uckib0
+         ZCszpCnbGAYHkJrJSnEfBJXIITSIviQKNhNlqWyRwNzFOqZJQyaBzFrfG7MOi0X+p/DR
+         diHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797535103; x=1798139903;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TZJ3U9uxDHxppIwd0TDCCVlrB3J/KEx9Lesrs4BeOhM=;
+        b=zZdAoTj9HeaTILM99iF8TczsI9M18zTcd4eSoG5tyXUHTKrtFc5rwKtZd7ETYgApDD
+         29v9OGkylpJoGKoOU3BdncFug0eTNs+VgBc8cQvYL6Eg4tBvUCU8/CoqESZfTufDvCvd
+         zozTNXJMvAS3MbggeMZjWJKXSt1Ny65NdL50P+tPrRA4Z0R5k4c4KCcIdrsIDCXfCYVp
+         1xJB/Uws5HcJq+jZrrAPykhRZ5gXUv2zGAPESLV0LW3rkdZYdGZWueUIr7GOSTl57ltC
+         ZwHXvBaZft26jOYKI8CVRSLaQWf4S8nJttQ7WzyxDX7O+mGe8uW2GZZr7nCO813Wx+Kj
+         caWw==
+X-Forwarded-Encrypted: i=1; AL+hErFB8/x7LE9qpRnB2GiZ6VzwILfoOQgq0QRK1rUdG/vvRwEcN82no3bflDQ35gjZfoO7OyJe6uQoB/LvEsY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6vimo3MZ3SmOsBRVSoQumcVazjIMsvhtz12itLvG9nX2occkK
+	aSadMq/Fo9mA89T2REGtM4RW6eESZsvEeiZC+KKrkBEY0APBV3uRqlMleTd9qyjXyA==
+X-Gm-Gg: AZFdTZfOPWfaO3CCLvPo5G2iB8z3ZV6NHtzJOzaNekuLL9h/+M4AKbllPgg8mhtuaut
+	E4gklg+2uI21qpdH0g+FFPmd7fQvSbNUdUGZgCdedIy9Ulne7x0mPQF2NtWOEPNe1/CS6TTFZ3A
+	Gji5LZg3lpqVsY73YbWmwvnkIAJ+Vh1TGN6MsZbvCbLbrX7A3s3r3yum8yWrsnqVDi4zuxVn3pp
+	CEifHaUMVjVAJOSziDhOzmNPkpdIHDIsOeCkGKVh2BowivwooCcFjZGzv1Hy44I8JMcv4AATJ+7
+	kb1IWdoJMOjyXkOmMdkm+2a83UMW028q8jY3j3BkQYLBO/bjF8OEBVEhF3JrW6EMtmU9D+OK5ka
+	rMIMQseyM0jD0tUEadxjxIqsDwpaX1foQSId262Z1r7uNbIvs00oe/YOo2fCO7rvDM7BxSUjqqC
+	69zHnWTKzSdXLaD44tOTJX0Yk+8P9OS6vVTfaleHj7UQ3IW5k8VbY5hGVUCtJclMZUbB7cVeVpl
+	UHqzu+JWs/he30HMlU7LVY9oGae2uuUpE3IPWxtMfs6I6/9cu03GIfPeXtHHNR1BydPsbdRX9NP
+	0TUGRrPNClkMbVET25FIyMLVsy0DAI4D26W/WxWxi2Fh+4J7Pssh+MYyMFoOWN5Bx1TQ5ddKc+B
+	CF2B3eWmV2g==
+X-Received: by 2002:a17:903:160c:b0:2df:90d4:7758 with SMTP id d9443c01a7336-2f548b4e0c1mr23973075ad.23.1797535102652;
+        Thu, 17 Dec 2026 11:18:22 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28b30sm82532105ad.13.2026.12.17.11.18.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:18:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -155,65 +88,164 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e233e40e-6e8c-4b40-8d5f-08df5c72340a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 19:16:07.8953
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: GsTIJGeXvI1K4GY4nWtmHZupvK9TyitCIJubuLUK/eWZKVA8kRUNTCuDkQr/Shm6ItUdM3qy35Nus+rlaSX36NbRFy1s+n32lTy/ta1ffak=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSRPR01MB11489
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 11:18:21 -0800
+Message-Id: <DNN90HLXOUJU.1EI44Y736A3EH@google.com>
+Cc: <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <linux-nfs@vger.kernel.org>, =?utf-8?q?Thomas_Wei=C3=9Fschuh?=
+ <thomas.weissschuh@linutronix.de>, =?utf-8?q?Thomas_Wei=C3=9Fschuh?=
+ <linux@weissschuh.net>
+Subject: Re: [PATCH v2 0/9] selftests: harness: Provide global metadata
+ pointer to allow clean teardown from selftest libraries
+From: "David Matlack" <dmatlack@google.com>
+To: "Ackerley Tng" <ackerleytng@google.com>, "David Matlack"
+ <dmatlack@google.com>, "Shuah Khan" <shuah@kernel.org>, "Kees Cook"
+ <kees@kernel.org>, "Andy Lutomirski" <luto@amacapital.net>, "Will Drewry"
+ <wad@chromium.org>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar"
+ <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Darren Hart"
+ <dvhart@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>,
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, "Paolo Bonzini"
+ <pbonzini@redhat.com>, "Sean Christopherson" <seanjc@google.com>, "Alex
+ Williamson" <alex@shazbot.org>, "Kuniyuki Iwashima" <kuniyu@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Eric Dumazet"
+ <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo Abeni"
+ <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>, "Simon
+ Horman" <horms@kernel.org>, "Chuck Lever" <cel@kernel.org>, "Jeff Layton"
+ <jlayton@kernel.org>, "NeilBrown" <neil@brown.name>, "Olga Kornievskaia"
+ <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey"
+ <tom@talpey.com>
+X-Mailer: aerc 0.21.0
+References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com> <DNI6212UBFNK.1BMAD5VGSF2GP@google.com> <CAEvNRgGmgcn7FLbMQ++eCr7YJvWLMGNTVuPLuPD2ZyMu8K=KyA@mail.gmail.com>
+In-Reply-To: <CAEvNRgGmgcn7FLbMQ++eCr7YJvWLMGNTVuPLuPD2ZyMu8K=KyA@mail.gmail.com>
 
-Hi Geert,
+On Fri Dec 11, 2026 at 2:26 PM PST, Ackerley Tng wrote:
+> "David Matlack" <dmatlack@google.com> writes:
+>
+>> On Wed Dec 9, 2026 at 8:38 AM PST, Ackerley Tng via B4 Relay wrote:
+>>> Hi,
+>>>
+>>> In an earlier RFC [1], I proposed having the kselftest harness expose a
+>>> global pointer to the current test's _metadata so KVM selftests could r=
+un
+>>> fixture teardown when an assertion fails inside shared library code.
+>>>
+>>> In that discussion, Kees welcomed tracking _metadata globally to avoid
+>>> having to pass it down into deep helper functions [2].
+>>>
+>>> Since the kselftest harness runs each test sequentially in its own fork=
+ed
+>>> process, there is at most one active _metadata per process. Tracking it=
+ in
+>>> a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), =
+and
+>>> SKIP() to work from any helper function or thread without needing _meta=
+data
+>>> in scope.
+>>>
+>>> To allow clean fixture teardown on early exits from anywhere, this seri=
+es
+>>> also adds test_harness_exit() in kselftest.h, backed by a weak hook
+>>> registered by kselftest_harness.h while a test is running. Tests that d=
+o
+>>> not use the harness leave the hook unset and fall back directly to exit=
+().
+>>> Because forked children should not tear down the parent test's fixture,=
+ the
+>>> harness also records the owning PID after fixture setup completes.
+>>
+>> Could you clarify the motivating use-case for test_harness_exit()?
+>>
+>> Since each TEST_F() runs in its own forked child process:
+>>
+>>  - Process-local resources (memory, mmaps, fds, including KVM VMs and
+>>    VFIO devices) are already cleaned up by the kernel on exit().
+>>
+>>  - For host-wide / persistent state that survives child exit (like
+>>    temporary files, netns/daemons, sysfs state, etc.),
+>>    FIXTURE_TEARDOWN_PARENT() exists and handles exit(), signals, and
+>>    timeouts.
 
-Thanks for the feedback.
+Correction: I was wrong about timeouts. On timeout the harness SIGKILLs
+the test's whole process group, which includes the process that runs
+FIXTURE_TEARDOWN_PARENT(), so the parent teardown never runs. It is also
+skipped if FIXTURE_SETUP() fails partway through (no_teardown is only
+cleared once setup completes).
 
-> -----Original Message-----
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> Sent: 17 December 2026 19:06
-> Subject: Re: [PATCH 2/8] soc: renesas: Add RZ/T2N (R9A07G076) config opti=
-on
->=20
-> Hi Biju,
->=20
-> On Mon, Dec 7, 2026, at 19:31, Biju Das wrote:
-> > From: Biju Das <biju.das.jz@bp.renesas.com>
-> >
-> > Add a new Kconfig option, ARCH_R9A07G076, to enable ARM64 platform
-> > support for the Renesas RZ/T2N SoC.
-> >
-> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
->=20
-> Thanks for your patch!
->=20
-> > --- a/drivers/soc/renesas/Kconfig
-> > +++ b/drivers/soc/renesas/Kconfig
-> > @@ -390,6 +390,12 @@ config ARCH_R9A07G054
-> >  	help
-> >  	  This enables support for the Renesas RZ/V2L SoC variants.
-> >
-> > +config ARCH_R9A07G076
-> > +	bool "ARM64 Platform support for R9A07G076 (RZ/T2N)"
-> > +	default y if ARCH_RENESAS
->=20
-> Probably you want
->=20
->     select PM
->     select PM_GENERIC_DOMAINS
->=20
-> too?
-OK.
+>
+> TIL about FIXTURE_TEARDOWN_PARENT!
+>
+> The motivation for this entire series was [1]. The test injects memory
+> failures to test the memory failure path, and we need to teardown so
+> that the test host doesn't keep thinking that there's a memory failure.
+>
+> For that test,
+>
+>   * FIXTURE_SETUP creates KVM and guest_memfd
+>   * Test injects memory failure
+>   * FIXTURE_TEARDOWN cleans up KVM and guest_memfd and removes injected
+>     memory failure
+>
+> FIXTURE_TEARDOWN_PARENT() would work, mostly, for [1].
 
-> I see a few other SoCs are also missing that, and don't get it through a =
-family-specific symbol
-> like e.g. ARCH_RZG2L.
+I think FIXTURE_TEARDOWN_PARENT() is actually a better fit for [1] than
+in-child teardown. With FIXTURE_TEARDOWN_PARENT(), self is MAP_SHARED,
+so the child can record poisoned_pfn and the parent can unpoison it
+after the child has exited (and the VM and guest_memfd are already
+gone). It also handles the child getting killed unexpectedly, e.g.
+SIGBUS, which test_harness_exit() can't help with and seems like a
+real possibility for a memory failure test.
 
+> Perhaps the second half of this series should have a different focus
+> then. At least for now FIXTURE_TEARDOWN and FIXTURE_TEARDOWN_PARENT are
+> mutually exclusive, so we have to compensate FIXTURE_TEARDOWN_PARENT by
+> manually closing those at the end of every test in the child, or just
+> always rely on process exit to clean it up for us.
+>
+> What do you think of always calling FIXTURE_TEARDOWN in the child and
+> then FIXTURE_TEARDOWN_PARENT in the parent (both instead of mutually
+> exclusive)?
 
-Will create a separate patch for fixing T2H and N2H.
+Relying on process exit seems fine to me. The close() and kvm_vm_free()
+in that teardown are not necessary since the kernel does that when the
+child exits.
 
-Cheers,
-Biju
+So running both teardowns doesn't seem necessary right now. But what
+about making FIXTURE_TEARDOWN_PARENT() run unconditionally, i.e.  also
+on FIXTURE_SETUP() failure and on timeout? Then the rule would be
+simple: host-wide state gets cleaned up in FIXTURE_TEARDOWN_PARENT(),
+and it always runs, no matter how the child died. The parent is
+single-threaded and the child is dead by then, so there are no threading
+hazards, and library asserts can keep calling exit().
+
+Since self starts out zeroed, parent teardown can check how far setup
+got (e.g. if (self->poisoned_pfn)). Existing FIXTURE_TEARDOWN_PARENT()
+users (landlock, exec, mm) would need to be audited for assumptions that
+setup completed though. And for timeouts the harness would need to kill
+only the grandchild's process group and then let the middle process run
+the teardown (probably with its own timeout).
+
+>
+> We can't always do FIXTURE_SETUP in the parent since stuff like KVM
+> tests would break, the kvm created in the parent can't be used from the
+> child.
+>
+> nfsd tests starts some listeners in FIXTURE_SETUP, which won't be
+> terminated on test failure. Chuck requested a cleanup on Jeff's patch in
+> [2]. We would want some kind of cleanup from the child (which started
+> the listener) on test failure. Or we could have a new
+> FIXTURE_SETUP_PARENT that starts the listener and
+> FIXTURE_TEARDOWN_PARENT has access to that fd to stop the listener?
+>
+> Let me know if you still see value in patches 0-3 independently of the
+> later 5 patches. Thanks!
+
+I don't have a strong opinion on making _metadata global.
+
+>
+> [1] https://lore.kernel.org/all/20260602-memory-failure-mf-delayed-fix-v4=
+-6-a5bc7db5a9b2@google.com/
+> [2] https://lore.kernel.org/all/59d69859-6a41-40e6-957c-23159313956f@app.=
+fastmail.com/
