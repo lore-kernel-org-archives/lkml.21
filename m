@@ -1,76 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505192;
-	b=qpiDAi58l2LBAOJ6ryiMZj5CwaxagnrvjNteRVpvp+W7QgzvIQ2FZTs4TAkYhxVaORhd
-	 /DHp19yOMHWYtuhNHMGTKLX3oPzwEjVezgKZ89BwtBaM3JCe+G5/Ss7OU20xIaSGVtYMD
-	 zpCBdyq/TaeR+DyforNfHT5y1J+z7NU6sSDNh9GTVoheq1mydBAa08fdZTHkMmebUvuJ4
-	 I7bcMAAsEYmYK4RM4qcEZpuvIFPS/QAyKo1Qnk7ySBqdUkK7hKA2fzwBrHiEyhkfk8K8V
-	 XOGLqbVhYOTKn5ljvtRjhlr72NBx4Y79RWRDjxVVFNK+jEKfk7i7idnFJLIdod50beg==
+	t=1797505200;
+	b=CORytYptwMX2s0Etwx9C9ItL3mHLkNk+xIYka60/UuCVnZOxPrRKR21nawHl5zu5AEa9
+	 QXd/mZwt3+52UOAU5O59s5C/0lLF5OeT5+MY01wSdADqn72JppBK4UrNB2PsoQFL0K3cB
+	 931timLZIDthrPXBWg+KMbMySeeXIfIXD38U8Mx1c/LZZ3e7JCwmlhMDNQhtQgO56WV+E
+	 mtA1bfTFUXnjhEhmItidqQS5SP+nCXDZbNRll4oVSiiFp3dqyyKYsN6mehLcOtg5NkjCX
+	 12rdqwigc7kKM56G6pK50yq36IIcvDiQlDkLm3+lpKHGXnjFTmxtXdlM+Ir9FOpC0EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505192;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7VBz6thYzDYeUyTRF2R1jws9xBaKsZhLg7H0gB/5OGw=;
-	b=Zn1gX9WF2K4wn69lxj1eSQNslJzewt19PbgfUcKsPC8oBdE6WUgC5ZBrz8tvyYL1JVFI
-	 VkK8J7zowuZb9q+CxTE3hL+qPHW2nxEEF2n5rBRRcIy/YRJjnn/ws6NehswIo3Jo0vPXa
-	 RgIEA09Q/7NIwq909xoI6XDr+CoOi+6KlO0hWAJOQhNhkA6UsjJuwIzaH5yH+5tqdfReM
-	 /dSCljvkiJOzPdNC9+ZKzf/fanQ+4D1ncYaKdtCujzPTXInyvR2D6BE+KwM77+BMBNVQK
-	 nPJQ9QlDnp0BiERqClV0owBgKJ89Meni50117hA19gNu+onqunun8e76Rktmvmam9Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505200;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=9NFUXeriuNIT/QQaoxF1v2ju1KglLq7ohlaCQSiS0hA=;
+	b=UkyjyEJvCsmz5Dj28k2JAR1ecynytYUqSeO5jH3fKAVvL5jfa2pZR7qfA4JaxhjSkFBM
+	 vc37DlLYUCXVq475OiVDkEAUIUt/Xed1rb5fHHIEL1daCG09lLt66KiesAX2eRxKULLRk
+	 e1MN21dGqBW405WC9yhhqAjevhe9ICD/MJUoAlZavqPUOnP2OEwDwNZg3/hctfwnFPROR
+	 HKDUeUHULXFUF20ShDl1EIpGCm1swFJV6Y557K53985IItWHtxxrTtCp/CAnXZONwEIls
+	 NpcOW44E/t3epICy3Gn6c3cgLSqQBPPZ7Vje5xxzhl8gv+Uel8iSt6C2f3QI2clGfFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qRjQdqLV;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XtID6wN5;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEA91606A32C;
-	Thu, 17 Dec 2026 10:59:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEA91606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648C7606A32E;
+	Thu, 17 Dec 2026 10:59:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 648C7606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qRjQdqLV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797505190;
-	bh=2NtORBgzIr46OqseYjVeNhkDKja7PHRvL97czRC5s20=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=qRjQdqLVD1oWqGRDwlOiLt+ttiew6/XAo7IgxAMEAz8Zk2EjdrYm9uNEdU2Tau10y
-	 6lFpy0SlsN6EdHkS4sz9QuDwYsizVYP+DQvojQ1z14DgURtVZkCWCU1AZOi5VEcjSz
-	 Y34qByRY1pfmNdCp73n1exCdURi/ZkGclPfqpSDJ6jHxDihCsgHeU9SFmNdpZXfypR
-	 KPctpw2FtHiC0a7wTdx/dNjkjJ5maX4k3pQk5bN5UJd+ekAl9+5X0kHrc9sYDaECxK
-	 rUAIxrx7zTdaNoTO4krv3/Hy7HTwJHGdZ9PzPWqRXnbCNMRoZwr1VeVGd3e5y5Ii2s
-	 8Gpc6J7+IgN0A==
-Received: from laura.lan (unknown [100.64.0.215])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: laura.nao)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 67C4A17E0183;
-	Thu, 17 Dec 2026 11:59:49 +0100 (CET)
-From: Laura Nao <laura.nao@collabora.com>
-To: liviu.dudau@arm.com
-Cc: akash.goel@arm.com,
-	aliceryhl@google.com,
-	boris.brezillon@collabora.com,
-	chris.diamand@arm.com,
-	daniel.almeida@collabora.com,
-	dri-devel@lists.freedesktop.org,
-	florent.tomasin@arm.com,
-	karunika.choo@arm.com,
-	laura.nao@collabora.com,
-	linux-kernel@vger.kernel.org,
-	lukas.zapolskas@arm.com,
-	rust-for-linux@vger.kernel.org,
-	steven.price@arm.com
-Subject: Re: [RFC PATCH 5/5] drm/panthor: Add support for FW2.0
-Date: Thu, 17 Dec 2026 11:59:37 +0100
-Message-Id: <20261217105937.37473-1-laura.nao@collabora.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <ayMYBmVjxaKoVVBN@e142607>
-References: <ayMYBmVjxaKoVVBN@e142607>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XtID6wN5
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH80AHu263002;
+	Thu, 17 Dec 2026 10:59:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=9NFUXe
+	riuNIT/QQaoxF1v2ju1KglLq7ohlaCQSiS0hA=; b=XtID6wN5FjBxeCT9zkxdmJ
+	Lm/YJfQ5ALG0EbRXwDUkSDVth2bs3+DhvTBLqNIdU4YjNLpPGrLMcd4dqMZtm4f6
+	Oq730nPzYOn5TsQNU+SRusDwvz3uU7FAwvl0LTOIFvge+ebX83uUhXg+mCFR5H4w
+	IKoQbKLk60loX3ysroUHZQNzzxVS+4BQ2hAljboD06OoTF5fHCmPNvryMZFMyefY
+	pg6wN3xdhNOMz8rYGsfqFQe5BuncjO7s0v/95onpsTaFUwqXTcwYSCDdhIFFfmn2
+	endGIt6j+Y4BhtA1uX2gdqAdV7r4R0d3lKX5XyNQM0puXC6N3LMTAPJkPonKyVuA
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemtp06-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 10:59:32 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7nIiB1156667;
+	Thu, 17 Dec 2026 10:59:31 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk7260tug-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 10:59:31 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BHAxUGm26411604
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 17 Dec 2026 10:59:30 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7CFD25805A;
+	Thu, 17 Dec 2026 10:59:30 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B7F0358060;
+	Thu, 17 Dec 2026 10:59:22 +0000 (GMT)
+Received: from [9.43.115.131] (unknown [9.43.115.131])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 17 Dec 2026 10:59:21 +0000 (GMT)
+Message-ID: <47b59b85-42ca-4b24-af68-c5b92a727b9c@linux.ibm.com>
+Date: Thu, 17 Dec 2026 16:29:20 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,285 +86,673 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 2/4] powerpc/pseries/eeh: Implement RTAS-based EEH
+ error injection
+To: Narayana Murty N <nnmlinux@linux.ibm.com>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        "Oliver O'Halloran" <oohall@gmail.com>,
+        Timothy Pearson <tpearson@raptorengineering.com>,
+        Alex Williamson <alex@shazbot.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin
+ <npiggin@gmail.com>,
+        Christophe Leroy <chleroy@kernel.org>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org, sbhat@linux.ibm.com,
+        harshpb@linux.ibm.com
+References: <20261123102237.95860-6-nnmlinux@linux.ibm.com>
+ <20261123102237.95860-8-nnmlinux@linux.ibm.com>
+ <d9a9c743-ed90-442f-9ce2-a91d901fa081@linux.ibm.com>
+ <50f0cda3-931f-4c41-a536-2fb415f31168@linux.ibm.com>
+Content-Language: en-US
+From: Sourabh Jain <sourabhjain@linux.ibm.com>
+In-Reply-To: <50f0cda3-931f-4c41-a536-2fb415f31168@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfXydyaZOSlvJDn
+ vs+s04y4zkuykBX2p6+n4kyO6XrDLK6gk3+lAvBxOWTjKtfSA7E3SAkhBWt/2adAZjlPouG7ecG
+ ynIOZrL8BXhAmZ6EVNReU4IB9i4SE78=
+X-Proofpoint-GUID: aQUzygG7buTAaiN5N7ayI2c1Am-6jm_a
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b23c094 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=ap03a53fgogvodLwno4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=O8hF6Hzn-FEA:10
+X-Proofpoint-ORIG-GUID: eUT9ElnrBEaEbQeToUE_brTSz8zvGVLC
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfX5OtotFpdFfjh
+ 1aVbFetrmzKdJJvPccrOyOzdourz7GPnTUn5wyNkfWmnbILnw+UpXqG0yIxpKMrnTRnP2qWJHKl
+ lGSftghDtanQMdj3CBS30U4pruGFgWaKXC1PdiRxSFVitYMXMjt/+ycSyQaTme2Vjs5mk24WC1T
+ 1KGjIIHkMMVAT2IHnWlirP9Jmv2PkWNC45LkpyHBlCL0N6NguW6LSGvx5dNwX6ABM8TkodinMcE
+ o5Ltk88c3QC8tZB8cu+xXxZL9LF7g5zhPBHw5lpE2esY0WrKiP0Iq2trnI7r2DzpMf26cP9I+Dv
+ ejRJRx8v+eReia3MRso26tLGklwMAvjZ4EkYeArg0hxRBTCxAdjWfLYTjFBTMaSaiEIYWBRnlQA
+ HO9Ibpha+I4D0Ca/659YBX8EEdKkXXth5sUtjNz+/SNTyuDVqb9zSW9bEX7jQ8VxBc1cfIiaTLb
+ TR5hR/jQaXTqz8GMFGA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170041
 
-On 12/17/26 00:00, Liviu Dudau wrote:
-> On Wed, Dec 16, 2026 at 04:48:00PM +0100, Laura Nao wrote:
->> Hi Liviu,
+
+
+On 16/12/26 12:02, Narayana Murty N wrote:
+> Hi Sourabh,
 >
-> Hi Laura,
+> Thanks for the review.
 >
+> On 15/12/26 8:19 PM, Sourabh Jain wrote:
 >>
->> On 12/11/26 18:35, Liviu Dudau wrote:
->>> ...
->>> diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
->>> index 1528488f7a669..a94e1bb254e79 100644
->>> --- a/drivers/gpu/drm/panthor/panthor_fw.c
->>> +++ b/drivers/gpu/drm/panthor/panthor_fw.c
->>> ...
->>> +/**
->>> + * panthor_fw_alloc_ctx_syncbuf() - Allocate a context-specific sync buffer.
->>> + * @ptdev: Device
->>> + * @vm: VM for which the sync buffer is allocated.
->>> + * @size: size of the buffer.
->>> + *
->>> + * Newer GPU firmware uses a pool of sync blocks from where sync objects
->>> + * can be allocated. The blocks are of fixed sizes: each new block is
->>> + * double the size of the previous block, with block zero being the
->>> + * size of the FW page size.
->>> + *
->>> + * We use the drm_mm code to allocate addresses for sync buffers.
->>> + *
->>> + * Return: A valid pointer in case of success, an ERR_PTR() otherwise.
+>>
+>> On 23/11/26 15:52, Narayana Murty N wrote:
+>>> pseries_eeh_err_inject() only emulates MMIO errors in software and
+>>> ignores the address and mask.  Use the PAPR RTAS services
+>>> ibm,open-errinjct, ibm,errinjct and ibm,close-errinjct instead, so the
+>>> platform raises the error for a given IOA bus address.
+>>>
+>>> EEH_ERR_TYPE_32 and EEH_ERR_TYPE_64 select the ioa-bus-error and
+>>> ioa-bus-error-64 classes and the matching parameter buffer layout.  The
+>>> class token is read from the "ibm,errinjct-tokens" property of 
+>>> /rtas; if
+>>> the class is not advertised the request fails with -EOPNOTSUPP.  The
+>>> buffer comes from the RTAS work area allocator, and the session is 
+>>> closed
+>>> on every exit path after a successful open.  A mutex serializes 
+>>> sessions
+>>> started through this backend.  Statuses specific to these services, 
+>>> such
+>>> as "already open", are mapped to errno locally; rtas_error_rc() is
+>>> unchanged.
+>>>
+>>> For memory and I/O load/store functions the address must be a PCI bus
+>>> address within an assigned standard BAR (BAR0-BAR5) of the matching 
+>>> type,
+>>> memory or I/O, of a device in the PE. pci_lock_rescan_remove() protects
+>>> the PE device list walk and snapshots the PE address and BUID before
+>>> releasing the lock and opening the RTAS session.  Config-space and DMA
+>>> functions, and requests with address and mask both zero, are not 
+>>> checked.
+>>> The mask is passed to firmware unchanged.
+>>>
+>>> Remove eeh_pe_inject_mmio_error().  eeh_break_device() is now used 
+>>> only by
+>>> debugfs, so build it only with CONFIG_DEBUG_FS.
+>> [...]
+>>> Firmware without the ERRINJCT services or class token no longer gets 
+>>> the
+>>> software-emulated injection; the request fails with -ENODEV or
+>>> -EOPNOTSUPP.
+>>>
+>>> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+>>> ---
+>>>   arch/powerpc/include/asm/eeh.h               |  26 +-
+>>>   arch/powerpc/kernel/eeh.c                    |  10 +-
+>>>   arch/powerpc/platforms/pseries/eeh_pseries.c | 334 
+>>> +++++++++++++++++--
+>>>   3 files changed, 338 insertions(+), 32 deletions(-)
+>>>
+>>> diff --git a/arch/powerpc/include/asm/eeh.h b/arch/powerpc/include/ 
+>>> asm/eeh.h
+>>> index b7ebb4ac2c71..f7743dcf75a4 100644
+>>> --- a/arch/powerpc/include/asm/eeh.h
+>>> +++ b/arch/powerpc/include/asm/eeh.h
+>>> @@ -9,6 +9,7 @@
+>>>   #ifdef __KERNEL__
+>>>   #include <linux/init.h>
+>>> +#include <linux/ioport.h>
+>>>   #include <linux/list.h>
+>>>   #include <linux/string.h>
+>>>   #include <linux/time.h>
+>>> @@ -310,7 +311,30 @@ int eeh_pe_reset(struct eeh_pe *pe, int option, 
+>>> bool include_passed);
+>>>   int eeh_pe_configure(struct eeh_pe *pe);
+>>>   int eeh_pe_inject_err(struct eeh_pe *pe, int type, int func,
+>>>                 unsigned long addr, unsigned long mask);
+>>> -int eeh_pe_inject_mmio_error(struct pci_dev *pdev);
+>>> +
+>>> +/*
+>>> + * Return the resource type (IORESOURCE_MEM or IORESOURCE_IO) of 
+>>> the BAR that
+>>> + * error function @func addresses, or 0 if it does not take a BAR 
+>>> address.
+>>> + * Config-space functions take a config register offset and DMA 
+>>> functions
+>>> + * take a DMA address.
 >>> + */
->>> +struct panthor_kernel_bo *
->>> +panthor_fw_alloc_ctx_syncbuf(struct panthor_device *ptdev,
->>> +			     struct panthor_vm *vm,
->>> +			     size_t size)
+>>> +static inline unsigned long eeh_err_func_to_res_type(int func)
 >>> +{
->>> +	struct panthor_fw_context *ctx;
->>> +	struct panthor_vm *fw_vm = panthor_fw_vm(ptdev);
->>> +	u32 block_size = panthor_fw_page_size(ptdev);
->>> +	u8 fw_type = panthor_fw_get_type(ptdev);
->>> +	struct panthor_kernel_bo *kbo = NULL;
->>> +	u32 ctx_id = panthor_vm_ctxid(vm);
->>> +	struct panthor_kernel_bo *buf;
->>> +	int ret, idx;
+>>> +    switch (func) {
+>>> +    case EEH_ERR_FUNC_LD_MEM_ADDR:
+>>> +    case EEH_ERR_FUNC_LD_MEM_DATA:
+>>> +    case EEH_ERR_FUNC_ST_MEM_ADDR:
+>>> +    case EEH_ERR_FUNC_ST_MEM_DATA:
+>>> +        return IORESOURCE_MEM;
+>>> +    case EEH_ERR_FUNC_LD_IO_ADDR:
+>>> +    case EEH_ERR_FUNC_LD_IO_DATA:
+>>> +    case EEH_ERR_FUNC_ST_IO_ADDR:
+>>> +    case EEH_ERR_FUNC_ST_IO_DATA:
+>>> +        return IORESOURCE_IO;
+>>> +    default:
+>>> +        return 0;
+>>> +    }
+>>> +}
+>> [...]
+>>>   /**
+>>>    * EEH_POSSIBLE_ERROR() -- test for possible MMIO failure.
+>>> diff --git a/arch/powerpc/kernel/eeh.c b/arch/powerpc/kernel/eeh.c
+>>> index 2d7898ef6b8c..d4c018849787 100644
+>>> --- a/arch/powerpc/kernel/eeh.c
+>>> +++ b/arch/powerpc/kernel/eeh.c
+>>> @@ -1571,6 +1571,8 @@ static int proc_eeh_show(struct seq_file *m, 
+>>> void *v)
+>>>   }
+>>>   #endif /* CONFIG_PROC_FS */
+>>> +#ifdef CONFIG_DEBUG_FS
 >>> +
->>> +	if (fw_type == 1) {
->>> +		buf = panthor_kernel_bo_create(ptdev, vm, size,
->>> +					       DRM_PANTHOR_BO_NO_MMAP,
->>> +					       DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
->>> +					       DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
->>> +					       false, PANTHOR_VM_KERNEL_AUTO_VA,
->>> +					       "Group sync objects");
->>> +		if (IS_ERR(buf))
->>> +			return buf;
+>>>   static int eeh_break_device(struct pci_dev *pdev)
+>>>   {
+>>>       struct resource *bar = NULL;
+>>> @@ -1664,14 +1666,6 @@ static int eeh_break_device(struct pci_dev 
+>>> *pdev)
+>>>       return 0;
+>>>   }
+>>> -int eeh_pe_inject_mmio_error(struct pci_dev *pdev)
+>>> -{
+>>> -    return eeh_break_device(pdev);
+>>> -}
+>>> -
+>>> -#ifdef CONFIG_DEBUG_FS
+>>> -
+>>> -
+>>>   static struct pci_dev *eeh_debug_lookup_pdev(struct file *filp,
+>>>                            const char __user *user_buf,
+>>>                            size_t count, loff_t *ppos)
+>>> diff --git a/arch/powerpc/platforms/pseries/eeh_pseries.c b/arch/ 
+>>> powerpc/platforms/pseries/eeh_pseries.c
+>>> index b12ef382fec7..c8466017d1e4 100644
+>>> --- a/arch/powerpc/platforms/pseries/eeh_pseries.c
+>>> +++ b/arch/powerpc/platforms/pseries/eeh_pseries.c
+>>> @@ -17,13 +17,17 @@
+>>>   #include <linux/export.h>
+>>>   #include <linux/init.h>
+>>>   #include <linux/list.h>
+>>> +#include <linux/mutex.h>
+>>>   #include <linux/of.h>
+>>>   #include <linux/pci.h>
+>>>   #include <linux/proc_fs.h>
+>>>   #include <linux/rbtree.h>
+>>>   #include <linux/sched.h>
+>>>   #include <linux/seq_file.h>
+>>> +#include <linux/sizes.h>
+>>>   #include <linux/spinlock.h>
+>> [...]
+>>> +#include <linux/string.h>
+>>> +#include <linux/unaligned.h>
+>>>   #include <linux/crash_dump.h>
+>>>   #include <asm/eeh.h>
+>>> @@ -32,6 +36,7 @@
+>>>   #include <asm/machdep.h>
+>>>   #include <asm/ppc-pci.h>
+>>>   #include <asm/rtas.h>
+>>> +#include <asm/rtas-work-area.h>
+>>>   /* RTAS tokens */
+>>>   static int ibm_set_eeh_option;
+>>> @@ -786,41 +791,324 @@ static int pseries_notify_resume(struct 
+>>> eeh_dev *edev)
+>>>   }
+>>>   #endif
+>>> +/* Size of the ibm,errinjct work buffer */
+>>> +#define RTAS_ERRINJCT_BUF_SIZE            SZ_1K
 >>> +
->>> +		ret = panthor_kernel_bo_vmap(buf);
->>> +		if (ret) {
->>> +			panthor_kernel_bo_destroy(buf);
->>> +			return ERR_PTR(ret);
->>> +		}
+>>> +/*
+>>> + * Look up the ibm,errinjct class token for a generic EEH error 
+>>> type in the
+>>> + * "ibm,errinjct-tokens" property of the /rtas node.  The property 
+>>> is a
+>>> + * packed list of (NUL-terminated class name, big-endian 32-bit token)
+>>> + * entries, so tokens are not necessarily aligned.
+>>> + *
+>>> + * rtas.dev holds a reference on the /rtas node for the life of the 
+>>> system,
+>>> + * so none is taken here.
+>>> + *
+>>> + * Return: 0 and *@token set on success, -EINVAL for an unsupported 
+>>> @type,
+>>> + * -EOPNOTSUPP if fixrmware does not advertise the class, -EIO if the
+>>> + * property is malformed.
+>>> + */
+>>> +static int pseries_eeh_get_errinjct_token(int type, u32 *token)
+>>
+>> Should we use rtas_token() instead?
+>>
+> rtas_token() looks up an RTAS service token by its name, whereas
+> the tokens for "ioa-bus-error" and "ioa-bus-error-64" are error
+> injection class tokens embedded in the "ibm,errinjct-tokens"
+> property of the /rtas node.
+
+Ah, okay, I get it now. Earlier, these were statically defined:
+https://lore.kernel.org/all/20261023073642.59657-3-nnmlinux@linux.ibm.com/
+
+Now you are fetching them dynamically, and IIUC, the kernel
+fetches them for every error injection.
+
+Given that they are not expected to change, could we fetch them just
+once, cache the data, and reuse it for subsequent injections?
+
+- Sourabh Jain
+
+>
+> This property contains a packed list of class names and their
+> corresponding tokens, rather than individual RTAS service
+> properties.
+>
+> Hence, rtas_token() cannot be used directly for these class
+> tokens. The RTAS service tokens themselves are already obtained
+> using rtas_function_token() in pseries_eeh_err_inject().
+>
+> I think retaining this helper is appropriate here.
+>>> +{
+>>> +    const char *name, *p;
+>>> +    size_t namelen, remaining;
+>>> +    int len;
 >>> +
->>> +		memset(buf->kmap, 0, size);
+>>> +    switch (type) {
+>>> +    case EEH_ERR_TYPE_32:
+>>> +        name = "ioa-bus-error";
+>>> +        break;
+>>> +    case EEH_ERR_TYPE_64:
+>>> +        name = "ioa-bus-error-64";
+>>> +        break;
+>>> +    default:
+>>> +        return -EINVAL;
+>>> +    }
 >>> +
->>> +		return buf;
->>> +	} else if (fw_type != 2)
->>> +		return ERR_PTR(-EINVAL);
+>>> +    p = of_get_property(rtas.dev, "ibm,errinjct-tokens", &len);
+>>> +    if (!p)
+>>> +        return -EOPNOTSUPP;
 >>> +
->>> +	ctx = panthor_fw_get_ctx_iface(ptdev, ctx_id);
->>> +	if (!ctx)
->>> +		return ERR_PTR(-EINVAL);
+>>> +    for (remaining = len; remaining; ) {
+>>> +        namelen = strnlen(p, remaining);
 >>> +
->>> +	buf = kzalloc_obj(*buf);
->>> +	if (!buf)
->>> +		return ERR_PTR(-ENOMEM);
+>>> +        /* Need the NUL terminator and a whole token after it. */
+>>> +        if (namelen == remaining ||
+>>> +            remaining - namelen - 1 < sizeof(u32)) {
+>>> +            pr_warn_once("EEH: malformed ibm,errinjct-tokens\n");
+>>> +            return -EIO;
+>>> +        }
 >>> +
->>> +	/* generate an offset for the sync buffer */
->>> +	mutex_lock(&ctx->sync_buf_lock);
->>> +	ret = drm_mm_insert_node_in_range(&ctx->sync_mm, &buf->va_node, size, 0, 0,
->>> +					  0, SZ_4G, DRM_MM_INSERT_LOW);
->>> +	mutex_unlock(&ctx->sync_buf_lock);
+>>> +        if (!strcmp(p, name)) {
+>>> +            *token = get_unaligned_be32(p + namelen + 1);
+>>> +            return 0;
+>>> +        }
 >>> +
->>> +	if (ret) {
->>> +		kfree(buf);
->>> +		drm_err(&ptdev->base, "Failed to alloc %lu address space: %d", size, ret);
->>> +		return ERR_PTR(ret);
->>> +	}
+>>> +        namelen += 1 + sizeof(u32);
+>>> +        p += namelen;
+>>> +        remaining -= namelen;
+>>> +    }
 >>> +
->>> +	/* find in which bucket of sync buffers this node belongs */
->>> +	idx = get_syncbuf_idx(buf->va_node.start, block_size);
->>> +	if (idx < 0) {
->>> +		ret = idx;
->>> +		goto err_syncbuf_idx;
->>> +	}
+>>> +    return -EOPNOTSUPP;
+>>> +}
+>> [...]
 >>> +
->>> +	kbo = ctx->sync_buffers[idx];
+>>> +/*
+>>> + * Return true if @addr, a PCI bus address, lies within an 
+>>> assigned, enabled
+>>> + * standard BAR (BAR0-BAR5) of @pdev whose resource type is @res_type.
+>>> + * Expansion ROM, SR-IOV resources and bridge windows are not 
+>>> supported.
+>>> + *
+>>> + * On pseries, unassigned BARs are zero-based and flagged 
+>>> IORESOURCE_UNSET,
+>>> + * so they would otherwise translate to a bus range starting at zero.
+>>> + */
+>>> +static bool addr_in_pdev_bars(struct pci_dev *pdev, unsigned long 
+>>> res_type,
+>>> +                  unsigned long addr)
+>>> +{
+>>> +    struct pci_bus_region region;
+>>> +    struct resource *res;
+>>> +    resource_size_t len;
+>>> +    int bar;
 >>> +
->>> +	if (!kbo) {
->>> +		u32 buf_size = (1 << idx) * block_size;
->>> +		struct panthor_gem_object *bo;
+>>> +    for (bar = 0; bar < PCI_STD_NUM_BARS; bar++) {
+>>> +        res = &pdev->resource[bar];
 >>> +
->>> +		kbo = panthor_kernel_bo_create(ptdev, fw_vm, buf_size,
->>> +					       DRM_PANTHOR_BO_NO_MMAP,
->>> +					       DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
->>> +					       DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
->>> +					       false, PANTHOR_VM_KERNEL_AUTO_VA,
->>> +					       "VM sync buffers");
->>> +		if (IS_ERR(kbo)) {
->>> +			panthor_fw_free_ctx_syncbuf(ptdev, vm, buf);
->>> +			return ERR_CAST(kbo);
->>> +		}
+>>> +        if (resource_type(res) != res_type)
+>>> +            continue;
 >>> +
->>> +		ret = panthor_kernel_bo_vmap(kbo);
->>> +		if (ret) {
->>> +			panthor_kernel_bo_destroy(kbo);
->>> +			goto err_syncbuf_idx;
->>> +		}
+>>> +        if (res->flags & (IORESOURCE_UNSET | IORESOURCE_DISABLED))
+>>> +            continue;
 >>> +
->>> +		memset(kbo->kmap, 0, buf_size);
->>> +		bo = to_panthor_bo(kbo->obj);
->>> +		dma_sync_sgtable_for_device(ptdev->base.dev, bo->dmap.sgt, DMA_TO_DEVICE);
->>> +		ctx->sync_buffers[idx] = kbo;
+>>> +        len = pci_resource_len(pdev, bar);
+>>> +        if (!len)
+>>> +            continue;
+>>
+>>
+>> IIRC you mentioned pcibios_resource_to_bus() is not needed in v6 and 
+>> region.start and region.end is good enough. So I would recommend the 
+>> below check to be something like:
+>> if (in_range(addr, region.start, resource_size(region)))
+>>      return true;
+>>
+> My earlier comment in v6 was about avoiding the redundant BAR
+> length calculation, since the resource-to-bus translation
+> preserves the size of a valid BAR.
+>
+> We still need pcibios_resource_to_bus() to obtain the PCI bus
+> address range, as the address passed to the RTAS error injection
+> service is a PCI bus address.
+>
+> Agreed on using in_range(). Since region is a struct
+> pci_bus_region rather than a struct resource, and we already
+> have the BAR length, I'll simplify the check to:
+>
+>     pcibios_resource_to_bus(pdev->bus, &region, res);
+>     if (in_range(addr, region.start, len))
+>             return true;
+>
+> This also retains the existing zero-length BAR check without
+> recalculating the resource size.
+>
+> I'll incorporate this in v8.
+>
+> Thanks,
+> Narayana Murty.
+>>
+>> - Sourabh Jain
+>>
 >>> +
->>> +		if (fw_type == 2) {
->>> +			/* Update FW2.0 about the new blocks */
->>> +			struct panthor_fw_ctx_input_iface *ctx_input = ctx->bo->kmap;
+>>> +        pcibios_resource_to_bus(pdev->bus, &region, res);
+>>> +        if (addr >= region.start && addr - region.start < len)
+>>> +            return true;
+>>> +    }
 >>> +
->>> +			ctx_input->sync_buf_n[idx] = panthor_kernel_bo_gpuva(kbo);
->>> +			ctx_input->sync_blk_count += (1 << idx);
->>> +		}
->>> +	}
->>> +
->>> +	buf->kmap = kbo->kmap + (buf->va_node.start - ((1UL << idx) - 1) * block_size);
->>> +	return buf;
->>> +
->>> +err_syncbuf_idx:
->>> +	panthor_fw_free_ctx_syncbuf(ptdev, vm, buf);
->>> +	return ERR_PTR(ret);
+>>> +    return false;
 >>> +}
 >>> +
->>
->> On FWv2, panthor_fw_alloc_ctx_syncbuf() reserves a va_node from         
->> ctx->sync_mm. That range is backed by context sync buffers created in   
->> the FW VM and cached in ctx->sync_buffers[idx] (nothing is mapped on the 
->> group's VM). However, panthor_queue_get_syncwait_obj()  still looks the 
->> address up in the group's VM (panthor_vm_get_bo_for_va(group->vm,...)) 
->> so it doesn't return a BO. As a consequence,
->> panthor_queue_eval_syncwait() returns -EINVAL. sync_upd_work() will     
->> print a warning but it will still unblock the queue.                    
->>                                                                         
->> Running panthor_group is probably not enough to trigger this, as        
->> group_submit doesn't block on a SYNC_WAIT.
->
-> You are right! During the development I've mostly focused on the kernel
-> side where I've made sure that syncobjs are used correctly and missed
-> the problem with the syncwait call. I guess I need to special case
-> that one as well.
->
-> I agree group_submit is not enough for testing, I'm adding a panthor_sync
-> igt test as well for my development environment.
->
->>                                                                         
->> We probably need a way to look the address up in ctx->sync_buffers for  
->> FWv2, keeping the user VM lookup for ordinary user BOs.
->
-> Yes, in FWv2 all sync objects are now in the firmware address space (well,
-> they are offsets, but still).
->
->>
->>> ...
->>> diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/panthor/panthor_sched.c
->>> index aa32820f97819..0d7abf33efbdf 100644
->>> --- a/drivers/gpu/drm/panthor/panthor_sched.c
->>> +++ b/drivers/gpu/drm/panthor/panthor_sched.c
->>> ...
->>> @@ -1979,8 +2192,28 @@ group_unbind_locked(struct panthor_group *group)
->>>  	if (cancel_work(&group->tiler_oom_work))
->>>  		group_put(group);
->>>  
->>> -	for (u32 i = 0; i < group->queue_count; i++)
->>> +	for (u32 i = 0; i < group->queue_count; i++) {
->>> +		struct panthor_queue *queue = group->queues[i];
+>>> +/*
+>>> + * Check that @addr, a PCI bus address, lies within a standard BAR 
+>>> of type
+>>> + * @res_type of a device in @pe. Must be called with 
+>>> pci_lock_rescan_remove()
+>>> + * held to protect PE device list traversal and PCI resource 
+>>> consistency.
+>>> + */
+>>> +static int validate_addr_in_pe(struct eeh_pe *pe, unsigned long 
+>>> res_type,
+>>> +                   unsigned long addr)
+>>> +{
+>>> +    struct eeh_dev *edev, *tmp;
+>>> +    struct pci_dev *pdev;
 >>> +
->>> +		if (fw_type == 2) {
->>> +			queue->insert = queue->iface.input->insert;
->>> +			queue->extract = queue->iface.output->extract;
->>> +			queue->iface.input = NULL;
->>> +			queue->iface.output = NULL;
->>> +		}
->>>  		group->queues[i]->doorbell_id = -1;
->>> +	}
+>>> +    eeh_pe_for_each_dev(pe, edev, tmp) {
+>>> +        pdev = eeh_dev_to_pci_dev(edev);
+>>> +        if (pdev && addr_in_pdev_bars(pdev, res_type, addr))
+>>> +            return 0;
+>>> +    }
 >>> +
->>> +	if (fw_type == 2) {
->>> +		panthor_kernel_bo_destroy(group->protm_suspend_hw_buf);
->>> +		group->protm_suspend_hw_buf = NULL;
->>> +		panthor_kernel_bo_destroy(group->suspend_hw_buf);
->>> +		group->suspend_hw_buf = NULL;
->>> +	}
->>> +	panthor_kernel_bo_destroy(group->protm_suspend_buf);
->>> +	group->protm_suspend_buf = NULL;
->>> +	panthor_kernel_bo_destroy(group->suspend_buf);
->>> +	group->suspend_buf = NULL;
+>>> +    pr_debug("EEH: addr 0x%lx is not within any matching BAR of the 
+>>> PE\n",
+>>> +         addr);
+>>> +    return -EINVAL;
+>>> +}
+>>> +
+>>> +/*
+>>> + * Fill the ibm,errinjct work buffer.  The layout depends on the 
+>>> generic EEH
+>>> + * error type, not on the firmware class token.  @addr is a PCI bus 
+>>> address
+>>> + * and @mask is passed to firmware unchanged.  Word layouts are 
+>>> defined by
+>>> + * PAPR for ioa-bus-error and ioa-bus-error-64.
+>>> + */
+>>> +static void prepare_errinjct_buffer(void *buf, u32 pe_addr, u64 
+>>> buid, int type,
+>>> +                    int func, unsigned long addr,
+>>> +                    unsigned long mask)
+>>> +{
+>>> +    __be64 *buf64 = buf;
+>>> +    __be32 *buf32 = buf;
+>>> +
+>>> +    memset(buf, 0, RTAS_ERRINJCT_BUF_SIZE);
+>>> +
+>>> +    switch (type) {
+>>> +    case EEH_ERR_TYPE_32:
+>>> +        buf32[0] = cpu_to_be32((u32)addr);
+>>> +        buf32[1] = cpu_to_be32((u32)mask);
+>>> +        buf32[2] = cpu_to_be32(pe_addr);
+>>> +        buf32[3] = cpu_to_be32(BUID_HI(buid));
+>>> +        buf32[4] = cpu_to_be32(BUID_LO(buid));
+>>> +        buf32[5] = cpu_to_be32(func);
+>>> +        break;
+>>> +    case EEH_ERR_TYPE_64:
+>>> +        buf64[0] = cpu_to_be64(addr);
+>>> +        buf64[1] = cpu_to_be64(mask);
+>>> +        buf32[4] = cpu_to_be32(pe_addr);
+>>> +        buf32[5] = cpu_to_be32(BUID_HI(buid));
+>>> +        buf32[6] = cpu_to_be32(BUID_LO(buid));
+>>> +        buf32[7] = cpu_to_be32(func);
+>>> +        break;
+>>> +    }
+>>> +
+>>> +    pr_debug("EEH: errinjct buffer: type=%d func=%d addr=0x%lx 
+>>> mask=0x%lx\n",
+>>> +         type, func, addr, mask);
+>>> +}
+>>> +
+>>> +/*
+>>> + * PAPR allows only one open ERRINJCT session: while one is open,
+>>> + * ibm,open-errinjct returns -4 ("already open") to any other 
+>>> caller.  Hold
+>>> + * this mutex across open/inject/close so concurrent requests 
+>>> through this
+>>> + * backend run one after another instead of failing.  It does not 
+>>> exclude
+>>> + * direct sys_rtas() users of the same facility, who still get the 
+>>> firmware
+>>> + * status.
+>>> + */
+>>> +static DEFINE_MUTEX(errinjct_mutex);
+>>> +
+>>> +/*
+>>> + * Map an ibm,{open,errinjct,close}-errinjct status to an errno.  
+>>> rtas_error_rc()
+>>> + * does not know the statuses specific to these services, so the 
+>>> mapping is
+>>> + * local.  A -1 may be a firmware hardware error or a kernel 
+>>> lockdown denial,
+>>> + * which rtas_call() does not distinguish, so it is reported as -EIO.
+>>> + */
+>>> +static int pseries_errinjct_errno(const char *op, int rc, bool 
+>>> is_open)
+>>> +{
+>>> +    pr_debug("EEH: %s failed: status=%d\n", op, rc);
+>>> +
+>>> +    switch (rc) {
+>>> +    case RTAS_HARDWARE_ERROR:
+>>> +        return -EIO;
+>>> +    case RTAS_INVALID_PARAMETER:
+>>> +        return -EINVAL;
+>>> +    case -4:
+>>> +        /* open: already open; others: not the opener, or not open */
+>>> +        return is_open ? -EBUSY : -EIO;
+>>> +    case -5:
+>>> +        /* open: PCI error injection is not available */
+>>> +        if (is_open)
+>>> +            return -EOPNOTSUPP;
+>>> +        fallthrough;
+>>> +    default:
+>>> +        pr_warn_ratelimited("EEH: %s failed: unexpected status %d\n",
+>>> +                    op, rc);
+>>> +        return -ERANGE;
+>>> +    }
+>>> +}
+>>> +
+>>>   /**
+>>>    * pseries_eeh_err_inject - Inject specified error to the 
+>>> indicated PE
+>>>    * @pe: the indicated PE
+>>> - * @type: error type
+>>> - * @func: specific error type
+>>> - * @addr: address
+>>> - * @mask: address mask
+>>> - * The routine is called to inject specified error, which is
+>>> - * determined by @type and @func, to the indicated PE
+>>> + * @type: generic EEH error type (EEH_ERR_TYPE_32 or EEH_ERR_TYPE_64)
+>>> + * @func: error function (EEH_ERR_FUNC_*)
+>>> + * @addr: address; its meaning depends on @func
+>>> + * @mask: address mask, passed to firmware unchanged
+>>> + *
+>>> + * Inject the error using the RTAS ibm,open-errinjct, ibm,errinjct and
+>>> + * ibm,close-errinjct sequence, with the ibm,errinjct class token 
+>>> taken from
+>>> + * the "ibm,errinjct-tokens" property.
+>>> + *
+>>> + * For memory and I/O load/store functions @addr is a PCI bus 
+>>> address within
+>>> + * a standard BAR (BAR0-BAR5) of the matching resource type (memory 
+>>> or I/O)
+>>> + * of a device in the PE; otherwise -EINVAL is returned. Expansion 
+>>> ROM,
+>>> + * SR-IOV resources and bridge windows are not supported. This 
+>>> includes @addr
+>>> + * of zero with a non-zero @mask. Config-space and DMA functions 
+>>> pass @addr
+>>> + * through unchanged. A request with @addr and @mask both zero 
+>>> carries no
+>>> + * address and is passed through. EEH_ERR_TYPE_32 uses 32-bit 
+>>> address and
+>>> + * mask words and EEH_ERR_TYPE_64 uses 64-bit ones.
+>>> + *
+>>> + * pci_lock_rescan_remove() is held while validating device BARs and
+>>> + * snapshotting PE configuration parameters, but is released before
+>>> + * acquiring errinjct_mutex and entering RTAS to avoid holding the 
+>>> global
+>>> + * rescan/remove lock across firmware latency.
+>>> + *
+>>> + * Return: 0 on success, negative errno on failure.
+>>>    */
+>>>   static int pseries_eeh_err_inject(struct eeh_pe *pe, int type, int 
+>>> func,
+>>>                     unsigned long addr, unsigned long mask)
+>>>   {
+>>> -    struct    eeh_dev    *pdev;
+>>> +    int open_token, errinjct_token, close_token;
+>>> +    struct rtas_work_area *area;
+>>> +    unsigned long res_type;
+>>> +    int session_token;
+>>> +    u32 class_token;
+>>> +    u32 pe_addr;
+>>> +    u64 buid;
+>>> +    int close_rc;
+>>> +    int rc;
+>>> -    /* Check on PCI error type */
+>>> -    if (type != EEH_ERR_TYPE_32 && type != EEH_ERR_TYPE_64)
+>>> +    if (!pe || !pe->phb)
+>>>           return -EINVAL;
+>>> -    switch (func) {
+>>> -    case EEH_ERR_FUNC_LD_MEM_ADDR:
+>>> -    case EEH_ERR_FUNC_LD_MEM_DATA:
+>>> -    case EEH_ERR_FUNC_ST_MEM_ADDR:
+>>> -    case EEH_ERR_FUNC_ST_MEM_DATA:
+>>> -        /* injects a MMIO error for all pdev's belonging to PE */
+>>> -        pci_lock_rescan_remove();
+>>> -        list_for_each_entry(pdev, &pe->edevs, entry)
+>>> -            eeh_pe_inject_mmio_error(pdev->pdev);
+>>> -        pci_unlock_rescan_remove();
+>>> -        break;
+>>> -    default:
+>>> -        return -ERANGE;
+>>> +    if (func < EEH_ERR_FUNC_MIN || func > EEH_ERR_FUNC_MAX)
+>>> +        return -EINVAL;
+>>> +
+>>> +    rc = pseries_eeh_get_errinjct_token(type, &class_token);
+>>> +    if (rc)
+>>> +        return rc;
+>>> +
+>>> +    /* The 32-bit buffer format carries 32-bit address and mask 
+>>> words. */
+>>> +    if (type == EEH_ERR_TYPE_32 &&
+>>> +        (upper_32_bits(addr) || upper_32_bits(mask)))
+>>> +        return -EINVAL;
+>>> +
+>>> +    res_type = eeh_err_func_to_res_type(func);
+>>> +
+>>> +    pci_lock_rescan_remove();
+>>> +    if (res_type && (addr || mask)) {
+>>> +        rc = validate_addr_in_pe(pe, res_type, addr);
+>>> +        if (rc) {
+>>> +            pci_unlock_rescan_remove();
+>>> +            return rc;
+>>> +        }
+>>>       }
+>>> -    return 0;
+>>> +    pe_addr = pe->addr;
+>>> +    buid = pe->phb->buid;
+>>> +    pci_unlock_rescan_remove();
+>>> +
+>>> +    open_token = rtas_function_token(RTAS_FN_IBM_OPEN_ERRINJCT);
+>>> +    errinjct_token = rtas_function_token(RTAS_FN_IBM_ERRINJCT);
+>>> +    close_token = rtas_function_token(RTAS_FN_IBM_CLOSE_ERRINJCT);
+>>> +
+>>> +    if (open_token == RTAS_UNKNOWN_SERVICE ||
+>>> +        errinjct_token == RTAS_UNKNOWN_SERVICE ||
+>>> +        close_token == RTAS_UNKNOWN_SERVICE)
+>>> +        return -ENODEV;
+>>> +
+>>> +    mutex_lock(&errinjct_mutex);
+>>> +
+>>> +    do {
+>>> +        rc = rtas_call(open_token, 0, 2, &session_token);
+>>> +    } while (rtas_busy_delay(rc));
+>>> +
+>>> +    if (rc) {
+>>> +        rc = pseries_errinjct_errno("ibm,open-errinjct", rc, true);
+>>> +        goto out_unlock;
+>>> +    }
+>>> +
+>>> +    /* ibm,errinjct takes the physical address of a 1KB work 
+>>> buffer. */
+>>> +    area = rtas_work_area_alloc(RTAS_ERRINJCT_BUF_SIZE);
+>>> +    prepare_errinjct_buffer(rtas_work_area_raw_buf(area), pe_addr, 
+>>> buid,
+>>> +                type, func, addr, mask);
+>>> +
+>>> +    do {
+>>> +        rc = rtas_call(errinjct_token, 3, 1, NULL, class_token,
+>>> +                   session_token, rtas_work_area_phys(area));
+>>> +    } while (rtas_busy_delay(rc));
+>>> +
+>>> +    if (rc)
+>>> +        rc = pseries_errinjct_errno("ibm,errinjct", rc, false);
+>>> +
+>>> +    rtas_work_area_free(area);
+>>> +
+>>> +    /* Always close the session; keep the injection status if it 
+>>> failed. */
+>>> +    do {
+>>> +        close_rc = rtas_call(close_token, 1, 1, NULL, session_token);
+>>> +    } while (rtas_busy_delay(close_rc));
+>>> +
+>>> +    if (close_rc) {
+>>> +        close_rc = pseries_errinjct_errno("ibm,close-errinjct",
+>>> +                          close_rc, false);
+>>> +        if (!rc)
+>>> +            rc = close_rc;
+>>> +    }
+>>> +
+>>> +out_unlock:
+>>> +    mutex_unlock(&errinjct_mutex);
+>>> +    return rc;
+>>>   }
+>>>   static struct eeh_ops pseries_eeh_ops = {
 >>
->> suspend_buf/protm_suspend_buf are now created on group bind and 
->> destroyed on group unbind, regardless of the FW version. I wonder if we 
->> should keep the previous behavior for FWv1 (allocate at group creation, 
->> destroy on group release). Otherwise, when the group is suspended and 
->> unbound, the group's state saved in the buffer is destroyed and on 
->> resume the FW restores from a newly allocated buffer. Am I missing 
->> something?
->
-> No, you're not missing much. TBH, I've moved the code there during development
-> as it was easier to manage the CTX_INPUT allocations, but I think I can move
-> it back to group creation/destruction.
 >
 
-Yeah, if I understand correctly on resume we only need to remap the same
-memory at the new slot's VA. So I think we can create/destroy the buffer 
-at group creation/release (as it was on FWv1), unmap on suspend and 
-remap at the new slot's address on resume.
-
->>
->>> ...  
->>>  int panthor_sched_init(struct panthor_device *ptdev)
->>>  {
->>> -	struct panthor_fw_global_iface *glb_iface = panthor_fw_get_glb_iface(ptdev);
->>> -	struct panthor_fw_csg_iface *csg_iface = panthor_fw_get_csg_iface(ptdev, 0);
->>> -	struct panthor_fw_cs_iface *cs_iface = panthor_fw_get_cs_iface(ptdev, 0, 0);
->>>  	struct panthor_scheduler *sched;
->>>  	u32 gpu_as_count, num_groups;
->>>  	int prio, ret;
->>> @@ -4102,10 +4375,11 @@ int panthor_sched_init(struct panthor_device *ptdev)
->>>  	if (!sched)
->>>  		return -ENOMEM;
->>>  
->>> -	/* The highest bit in JOB_INT_* is reserved for globabl IRQs. That
->>> -	 * leaves 31 bits for CSG IRQs, hence the MAX_CSGS clamp here.
->>> +	/* For now we clamp the maximum number of groups to MAX_CSGS, even
->>> +	 * if the firmware supports more groups, to keep backwards
->>> +	 * compatibility with user space.
->>>  	 */
->>> -	num_groups = min_t(u32, MAX_CSGS, glb_iface->control->group_num);
->>> +	num_groups = min_t(u32, MAX_CSGS, panthor_fw_get_num_groups(ptdev));
->>>
->>
->> Wrt scheduling on FWv2, I wonder whether we could simplify things a bit.
->> If I understand correctly, FWv2 can handle many more groups at a time 
->> than FWv1 so it doesn't require the same tick logic. The implementation
->> here still limits the scheduler to 16 CSG slots/31 CSG interfaces and 
->> keeps the tick. Given FWv2's higher limit, would it make sense to raise 
->> these limits and simply fail group creation when slots run out? and 
->> reintroduce the tick logic later if more groups are needed.
->> Groups could then stay bound to a CSG for their whole lifetime (programmed
->> on creation/freed on destruction), and submission would just be writing 
->> the ring buffer and ringing the doorbell.
->
-> Yes, once the dust settles we should increase the limits (or, my preference,
-> remove them and just fail when we can't allocate slots on FWv1). It was
-> easier for me to test with user space that had baked-in limits I did not
-> violate, that's why I've kept it for now.
->
->>
->> Other parts would need adjusting (e.g. suspend/resume, AS ID limit) and 
->> I may be missing other constraints, but this could give a simpler 
->> implementation that delegates scheduling to the FW.
->
-> AS ID is still limited to 8.
->
->> [...]  Would this be 
->> feasible as a simpler first iteration?
->
-> I'm not sure what you're referring to here.
->
-
-I just meant I don't know how easy it would be to rework the current
-implementation and achieve that on v1 (after this rfc), as I haven't 
-looked into all the implications of raising the slot limit yet. But 
-since the goal is to delegate scheduling to the FW, I think it's worth
-exploring.
-
-Best,
-
-Laura
