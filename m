@@ -1,95 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527007;
-	b=tMYfY7Sxxp92/Iy4Fh9qgCzi3Eh/h6AO7MChZy44Y0FrPRFmMzUCQAffxiZnMmUdLgNG
-	 +5NvCzJ0+rX6w+he+K1ngqvyl5xWT9c3QBKBthwRONlBB1KQNb/vPQluq3oy+gGwEY4FI
-	 bidCPa95SBSE8mdqrdEKsiq+AfEni+wysOLNuLrx4r1aLLDbrMLfUAvGA7s1YKDk8NWfN
-	 CqZK/Gz0ZjUOFDJ22wQdtM33ulOxVJhMnVEa6Sd/Wq+E8ez3vfzcxkpcnj5a6wi5NevW3
-	 IqlLStDd0vFK1OD2BZjfFOy9AnmgC1loP0LUb+5LIFyu/EVFEt8/V4olpCI1gOtWbRw==
+	t=1797527017;
+	b=YEJ+UbNIFB29cx1fTH7UgSVFl0kyu8xSLBGesa3+sq2FTWkVcLH1nm3nxmYFEZwg98Ib
+	 BMt3rDpIGpcEbh8iVhgWUwZnkus5g9GIbV5CvnSUiGW6H/Y4DdKl/GAQAlwKgAnxWL5ig
+	 kOncNS1rXAwEmLk1HobMjWbAHy4HmXPay/OjgHyU4SPe0oGJkBANQcAUkanGoZiURtpsB
+	 CN6WA+E1t6Z7y8lEbZXvr6Dk5ZLrP3ZltnpCge9DYF0M06lO4OEO6cD8BMrKZW22OdXjE
+	 ucPYmdSc1kILQSnQ6KDaRyRqTKsctUVStizk85/oKfo2p7qEupSJHvsBvZkh+jvP+7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527007;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=YMNrwaQAgd+Trpq1/DdNZR54gE6xPZwT6xEef15DeEg=;
-	b=TQEV9WXYY7Os31F5HdTM4QgJO9fothz1AJu9r5bzgEXUL6UaNlcJ14uN/Yaekoj+5zq3
-	 pQz7bu+rSxbWyE8TBW6IdvE4rKPxetfcXJH70lVErRqhESPuDzHtBLMeD9S192/A3Zq7H
-	 FgUnFKmDV9icSJdxmg1/aU04MfN3x+rXJp/xER4+reUnM6jmvvZ0wo0lCgv3vTpnf1jKn
-	 T273cY1+2Z8zn+7657eMhT3exXhawZJ8WNbM1NgJBtW5kH1XUSeACCNl/AZcFi2tsDKRE
-	 ZxqtsA1zgzFcbAXgIrx3yfl7K9FFXPzK0Ioi8DCtCgKeQSMjOhijrTQEz7wtY9V3q8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527017;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SgYXq7f4nT/n2WoH8QJm6wUGQczyKVXv+X06rBzRK4Y=;
+	b=WRVmING+UtqaSjW5X1D7hZiH2q+ELUTMtETkTL6njd+cpQT4N/lXweDWCYgdvq90/UIv
+	 ZsdislNKPVfbfNPEDovWy7cXWHC8WM1dL1VltLVEmnDWjb9ruVB9gBMBBb6tOjQler0lQ
+	 yWJxN+yctrUvWjofh0jR6Di7wRAPlko01sJk527eZP1ivRHexEttWT6VIuePr9TzKhEob
+	 MqXd279q73KIsfqriBaZeasa9Reo8BIZxCOaCq86hj9qgoHm59Md1zHweN5ZGUQaE4F/T
+	 Pm5UsBf7WZS3YeNp+qJKEr4/fVxMBm9EibRdwUoKCStOKzX2bHu/pFeUxE/2Ip/YkNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Jfy8x2Yk;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=144.76.133.104
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C770606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C770606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Jfy8x2Yk
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so494605b3a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:03:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797527006; x=1798131806; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YMNrwaQAgd+Trpq1/DdNZR54gE6xPZwT6xEef15DeEg=;
-        b=Jfy8x2Ykru026IIlRuApArknOAvvKCIgxCQpXJuD4sRNlpv4o9GGkaSFHR8Kf2/s5J
-         7CMAyMfC7xABLHrH5NObvk2BAp21DGHTBrEq3jIE0T2VMSo5UZ3bBCkrqNl2NSzL9grY
-         jSpDachcBe2HkZXegsD5l0Q5imdlmgqCTA0VWV0VYh+hA0Lqek9KfUzWTX5nVCiP4bLm
-         zOCWoYriNVtwZMOh2+bYgSFmjNzyIrvgalmLqSw0lgMv0bdIWHechUSE/two1dHotUKX
-         d25il6Aby81xwX2X1+GUpG/QnjfSkefBgZpFFH4hUKy5XJUGxnlugRPzhL1LGXmSZL33
-         8NEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527006; x=1798131806;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YMNrwaQAgd+Trpq1/DdNZR54gE6xPZwT6xEef15DeEg=;
-        b=a/93OwYt7JqLNOvfxWz0QJ8MYd+sDD+XmWcNpLfZ4rkB+6Qa/C1GWNPGFCWl619UhP
-         2d+SXmkU6T/vilM3iwmJnEE9NcEwV6zfFL4nqW2bDZ1wP0NEyYggS0U9Zyi3zLpHlCkW
-         HHgV05I45GJHxHcK7EuMSz6WvKFGdcanJOvx+s98bmpdtAVLp+U51N3yH5F2N7DcnZhN
-         eVhanV86GlLF4kTvS+Bg00uFXVwyRQ279Nz0zSIbPNlYonvlTfkQRLIPX5FdB3z+iJz3
-         7lyR8I6Yks0+EeaYj6REmyM/ld3qLCGvtmLxnQXwygPvlZ9/Yz7KlkEtLxt/hu89YW5V
-         SuoA==
-X-Forwarded-Encrypted: i=1; AL+hErGG5qIYWD237Iiq4DlT3tTkYEIvuxdB4rWcwfD/oFWSy0ISjelyKIKIo+2ihKDmWO4LKah323Zae+4rXQ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCuo7KZgdoZHH9agWK81S+CN+e5UgfEU2ukz1xtD75kfqNG0uX
-	27kKOeW3ou/A4alIVGr3KgDXgXfodYHaTozfgnd17ZkO/mpzmpJ1SbA0e8o3M+0WGFI=
-X-Gm-Gg: AZFdTZcJjjIGgzlm8mO9W7qf5VoRvNB5X2FRtH5pNytggTC7QBXNZd1Ym1GGjq55gPr
-	MnW6FxukdV95hVCV8MDB6Yk2iKoB2O4ATAE8dbEugBBDggJwqaOfH+OGZOZntGXKHVDiXAerXSP
-	ArLXm2XGJtpBQ3xuKHfEC/ZjvOhhYZm9h51RPZdfrWNMDkr7dHMkJjb98Qx71Mv+J7WazCR5tLj
-	r5Z/4cyAhTJjGTwpIfWvOqCNmEzOokcyoUSJuNHbebSvP1r32TEuiOQwjkruXsC64rZEIgYsTH6
-	eUBKuETHL8KPXy9FEWUEXFE2Mw+FHTJcCY1nR5rYjw8nMHtaUT295RLiKOA95Cm7oadY9zuNLg4
-	ErxqP8RJLpgrVTObAv75DYsVoGxTHJjzN9+zG4NYe1/8+p8RLhEh6lIuqEECsJioPtL61KKOyTm
-	ILM31Qiqr9eXVRyG0TIOFARykGjJBxGoiDH11pqLyoPWP47mMHtU0kNvWse2GXknIuvqdED4CCO
-	8jUNNsLxHMufbRNmrREtxqJgtgqTvaZOnbkUtVOSqZdh6CLq2IHYFUK/CKfDWrv9fiHT8mh55bX
-	kWrzRFPr92nyc4EVS8mI1NWIBRj2VxaXbTEJquN9cGn0D7sTIFgG1A==
-X-Received: by 2002:a17:90b:5284:b0:3b8:b73b:7338 with SMTP id 98e67ed59e1d1-3b9702562acmr2034698a91.32.1797527005175;
-        Thu, 17 Dec 2026 09:03:25 -0800 (PST)
-Received: from p14s ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc445sm17592294a91.14.2026.12.17.09.03.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:03:24 -0800 (PST)
-Date: Thu, 17 Dec 2026 11:03:22 -0600
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Yonghao Zhang <hyz3367@gmail.com>
-Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/4] remoteproc: core: Clean up after a failed recovery
-Message-ID: <ayQV2u8LbcdD9xGt@p14s>
-References: <20261124071409.972-1-hyz3367@gmail.com>
- <20261124071409.972-5-hyz3367@gmail.com>
- <axgjGXH-ZWPKKe7G@p14s>
- <20261216155603.bhmoic3cyswviy37@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E61606A877;
+	Thu, 17 Dec 2026 17:03:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E61606A877
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id 0FCE6C17;
+	Thu, 17 Dec 2026 18:03:32 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id D7DC66011B0F; Thu, 17 Dec 2026 18:03:31 +0100 (CET)
+Date: Thu, 17 Dec 2026 18:03:31 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Aviv Bakal <avivb@amazon.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	Bjoern Doebel <doebel@amazon.de>, Zeev Zilberman <zeev@amazon.com>,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] PCI/PM: Let EARLY fixups mark PME from
+ D3hot/D3cold as broken
+Message-ID: <ayQV49uCJgU0KOXb@wunner.de>
+References: <20261216120436.3025160-1-avivb@amazon.com>
+ <20261216120436.3025160-3-avivb@amazon.com>
+ <ayLYXZGcceXwQGdg@wunner.de>
+ <20261217162008.4060010-1-avivb@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,148 +65,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216155603.bhmoic3cyswviy37@gmail.com>
+In-Reply-To: <20261217162008.4060010-1-avivb@amazon.com>
 
-On Wed, Dec 16, 2026 at 11:56:03PM +0800, Yonghao Zhang wrote:
-> Hi Mathieu
+On Thu, Dec 17, 2026 at 06:20:08PM +0200, Aviv Bakal wrote:
+> On Wed, Dec 16, 2026 at 07:28:45PM +0100, Lukas Wunner wrote:
+> > Could you try using a final fixup and recompute bridge_d3 either with
+> >
+> > 	pdev->bridge_d3 = pci_bridge_d3_possible(pdev);
+> >
+> > or maybe pci_bridge_d3_update().  (The latter is actually called for
+> > Endpoints below the bridge.)
+> >
+> > That would avoid the need for the no_pme_d3 flag.
 > 
-> Thanks for the review.
+> That would work in practice, since nothing else calls
+> pci_bridge_d3_possible() between pci_pm_init() and the final fixup.
+> But its return value would still change after pci_pm_init() has
+> called it, which contradicts its kernel-doc ("constant across the
+> entire lifetime of the bridge"). Marking the device in an early fixup
+> keeps it constant from the first call, so I'd prefer to keep that, at
+> the cost of one bit in struct pci_dev.
 > 
-> On Tue, Dec 08, 2026 at 09:32:41AM -0600, Mathieu Poirier wrote:
-> > On Tue, Nov 24, 2026 at 03:14:09PM +0800, Yonghao Zhang wrote:
-> > > Release the resources on the failure paths of rproc_boot_recovery(),
-> > > the same way rproc_shutdown() does, and void the power count in
-> > > rproc_trigger_recovery() when a failed recovery leaves the processor
-> > > offline or detached.
-> > > 
-> > > Fixes: ba194232edc0 ("remoteproc: Support attach recovery after rproc crash")
-> > > Signed-off-by: Yonghao Zhang <hyz3367@gmail.com>
-> > > ---
-> > >  drivers/remoteproc/remoteproc_core.c | 31 +++++++++++++++++++++++++++-
-> > >  1 file changed, 30 insertions(+), 1 deletion(-)
-> > > 
-> > > diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
-> > > index 8c3fc85b8f04..3e700c94110d 100644
-> > > --- a/drivers/remoteproc/remoteproc_core.c
-> > > +++ b/drivers/remoteproc/remoteproc_core.c
-> > > @@ -1800,7 +1800,7 @@ static int rproc_boot_recovery(struct rproc *rproc)
-> > >  	ret = request_firmware(&firmware_p, rproc->firmware, dev);
-> > >  	if (ret < 0) {
-> > >  		dev_err(dev, "request_firmware failed: %d\n", ret);
-> > > -		return ret;
-> > > +		goto clean_up_resources;
-> > >  	}
-> > >  
-> > >  	/* boot the remote processor up again */
-> > > @@ -1808,6 +1808,24 @@ static int rproc_boot_recovery(struct rproc *rproc)
-> > >  
-> > >  	release_firmware(firmware_p);
-> > >  
-> > > +	if (ret < 0)
-> > > +		goto clean_up_resources;
-> > > +
-> > > +	return 0;
-> > > +
-> > > +clean_up_resources:
-> > > +	/*
-> > > +	 * rproc_stop() has already switched the remote processor off;
-> > > +	 * release the resources of the boot this recovery was trying to
-> > > +	 * restore.
-> > > +	 */
-> > > +	rproc_resource_cleanup(rproc);
-> > > +	/* release HW resources if needed */
-> > > +	rproc_unprepare_device(rproc);
-> > > +	rproc_disable_iommu(rproc);
-> > > +	kfree(rproc->cached_table);
-> > > +	rproc->cached_table = NULL;
-> > > +	rproc->table_ptr = NULL;
-> > 
-> > I would rather leave it to users to trigger a shutdown via sysfs/debugfs to
-> > recover a remote processor that failed to recover properly.
-> > 
-> 
-> In rproc_boot_recovery(), rproc->state is already set to RPROC_OFFLINE 
-> after rproc_stop() suceeds.  And rproc_attach_recovery() is also like that,
-> meaning __rproc_detach() sets rproc->state to RPROC_DETACHED, and
-> rproc_attach_recovery() cleans up the resources before calling
-> rproc_attach().
+> If you still prefer the final fixup, I'll switch to it in v4.
 
-I took another look at this and agree with you assessment.  Moreover, calling
-rproc_resource_cleanup() here makes sense for Arnaud's work on interfacing a
-remote processor with a TEE.
+I'd prefer the final fixup.
 
-> 
-> So if request_firmware(), rproc_start(), or rproc_attach() fails after that,
-> the user can't shutdown or recover the remote core:
->  - writing "stop" to sysfs state calls __rproc_shutdown(), which returns
->    -EINVAL because state is not RUNNING/ATTACHED/CRASHED (and
->    debugfs has no shutdown entry).
->  - writing "recover" to sysfs (or debugfs) recovery calls
->    rproc_trigger_recovery() , which does nothing because state is not
->    RPROC_CRASHED.
->  - writing "start" to sysfs state calls rproc_boot(), which sees
->    rproc->power > 0 and returns 0 without starting anything.
->  - rproc_del() also calls __rproc_shutdown(rproc, true), which hits the
->    same state check and skips cleanup, leaking the resources.
-> 
-> And if rproc->state is set to RPROC_CRASHED on failure so the user
-> could call rproc_shutdown(), __rproc_shutdown() would call rproc_stop()
-> one more time on an already stopped core.
-> 
-> Given this, would you prefer cleaning up here (similar to
-> rproc_attach_recovery()) so the device is cleanly offline and the user
-> can write "start" again, or do you have another way in mind to let them
-> shut it down from that state?
-> 
-> > >  	return ret;
-> > >  }
-> > >  
-> > > @@ -1848,6 +1866,17 @@ int rproc_trigger_recovery(struct rproc *rproc)
-> > >  	else
-> > >  		ret = rproc_boot_recovery(rproc);
-> > >  
-> > > +	/*
-> > > +	 * A failed recovery leaves the remote processor offline or
-> > > +	 * detached, where rproc_shutdown() cannot release the power
-> > > +	 * references: void them.
-> > > +	 */
-> > > +	if (ret && (rproc->state == RPROC_OFFLINE ||
-> > > +		    rproc->state == RPROC_DETACHED)) {
-> > > +		dev_err(dev, "failed to recover %s: %d\n", rproc->name, ret);
-> > > +		atomic_set(&rproc->power, 0);
-> > 
-> > There is a number of failure path in rproc_attach_recovery() and
-> > rproc_boot_recovery() that will leave the remote processor in a CRASHED state.
-> > 
-> > Thanks,
-> > Mathieu
-> > 
-> 
-> This condition is equivalent to (ret && rproc->state != RPROC_CRASHED).
-> When rproc_stop() or __rproc_detach() fails in rproc_boot_recovery() or
-> rproc_attach_recovery(), rproc->state stays RPROC_CRASHED. That is why
-> atomic_set(&rproc->power, 0) is only done for RPROC_OFFLINE and
-> RPROC_DETACHED: when it is still RPROC_CRASHED, the power count is kept
-> so users can still run rproc_shutdown() or recovery.
-> 
-> The comment in v2 was a bit misleading since it sounded like every
-> failed recovery ends up offline or detached, and dev_err() should
-> probably be moved outside the state check so it prints for CRASHED
-> failures too.
+Thanks,
 
-Yes, ->power should be set to 0 when the remote processor is either offline or
-detached.  And an error messages should be printed if ret != 0, regardless of
-the state.
-
-> 
-> Thanks,
-> Yonghao
-> 
-> > > +	}
-> > > +
-> > >  unlock_mutex:
-> > >  	mutex_unlock(&rproc->lock);
-> > >  	return ret;
-> > > -- 
-> > > 2.34.1
-> > > 
+Lukas
