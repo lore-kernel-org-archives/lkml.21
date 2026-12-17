@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797492629;
-	b=IGHu5RLvTuAKod+ynvMFOCrOS89jJ/yTVAcMpNkXP5xNmLv+ga8wmlQmS0aoH9o1039R
-	 VrgsWFRul+d15b6PjWsjro28ND1eYrmHADsHjfeFsDbotUrdZK/IWM497Qc4ay5KyTqkm
-	 NXNl1ZU63cvGZamTNtxLY0b/kAeIYTTGYsHcJw7+xSkef+zC6ripBqPNaWveyxuq7PmLj
-	 tKcKQQjowYOpOX1j1G8JuCcddHbArZia167DDJtEcS5L1ouEOIesAhG9HI0LaqpIBiTQK
-	 dsHipO7DbtVCCOv9z6W9d94P5s+j0x8INrnJqSxJN8Xmp7orIydD+rSE1HBCnAJlxEg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492629;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ry6RWetbXg9Ga2yas5gD0/OGm88DtYIuh1kOtGC7SaA=;
-	b=SZ/0RwHIYrMe4voo94v4eAh03mZxULYWNxV7PAg7NMNfgeTeUS+l4EnTukdqk7TmfFHd
-	 GJZPpfRS3DZZtVQTx4eysCJQottTBnCbSBNRwhWEBFm27G/svumDzoYKhEvvHHJ2+5jCn
-	 0JBCW+CH3iV33WUMTth+SgokAKD+Q+7xyAjFP6EOCunzxYYYwLhMDIAU6R5RFJXYI+ZoI
-	 TX0sJ7eY7zsqBiFD59RnFlf8W8KHSXL/76cfQuEkkDBDOqEbRRfugX5wMh71B+1uCZ650
-	 FuEdZU+swi/uOFJqH0pfXD9ch+uHwPQjVVSnexfD4ydULlrVv0ckTRuFqPf2fw57owg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z+UWIAuQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797492753;
+	b=JTIOthTDpng6yOEO+xMG215yAw5UTE6D2lhl6o+S/wBAu8GvcGrqdq64ktjziiO4Q/vM
+	 VwYgKy9toYDQ3UdAbh0gwm5J//k99DlRlzEmhI961YRu7Q2VJg22iQC5yQ+Prt2XDCC8t
+	 nrKR0qmgM1BLVcPZtAD4J3TodH/20XrccczxNb0jrpMOJxhMpSV3i43rr/48vSfz22Lm5
+	 MnfJnLeZjdQgOHFb3LVbbfq2Hf/tZ0RmiN1a4Ait9MrwICDvTL/bufLRBbOUMvxvfoxNh
+	 XgtUgalFew+SaQuU97ZKc3RiI0g2nDxlh6UcjP/ug1SEjxWQeE/saG8pHc1t51hpzAg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492753;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=EeWHOC3D2p9BjBHkMWj8/4XqaCxtZkZNcqmU0xHt1MY=;
+	b=AGO5sDyxwtqiSYeR4Ig/vy5IOeyIX7YSNaj464lIi7zIrPtrKpvonqxFgBzN/SobRUsN
+	 jMZsM7/tH1NY6LCMLO0UpjARlmFk/Nl/l7jlRW9zs6cW3pj9bmEJfD77B0nUIjci7glFb
+	 GxMQhWRjwVs8aRL6yOlTY4DrJOukHSH8v/R0XaDFAvpsAFAr0MSmof3bEvG0lkdk0SLqR
+	 nOjDN7EwVM6XhXeGpz9bDdPk+Ix/ErvqnXuWdRAur0E2NNNsKL8WnXdqUCecdX5WfAihS
+	 evKuGkNCbP8VyhsTuDMyzzBe99JDoZFxQGlZn13gQusUjRQ4e3g0eaEC6LWU5Q19ArA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD78E606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD78E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z+UWIAuQ
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so298628a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:30:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797492628; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rsGD8muAk3n/MvVkpA1VkcUte1OLiud+YI5HverHtiOjHVxuucKWcdv+Dvs/r/+PpF
-         zGp35RrEYUANj7RJtbZomOr7Mp/ycchSrUyv5uIn/1I8I7AtIA+leQpsCQmYwjqm10CU
-         wFj6fbsm4lt9wOkOVH1SNTsgSPb0XvITxyfQJ6Y3W8HfhLqu7eFCwAuzcdebOD5lJ699
-         DMWSVdUHywO5gfvyZk7E/BseRLtYaEOOrLxiqLVrNJVGpzeoNPOPiPvtbE9OYcLsgh/f
-         EeBg31YlchfC+ZLlOp0TpxKQH73z/vLC+CzNR3VpNYt02oVj2a0JsI+KRd479jobQz8m
-         joTQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ry6RWetbXg9Ga2yas5gD0/OGm88DtYIuh1kOtGC7SaA=;
-        fh=SE6adz3Ysjhj94Rm4znk2v2Hd5TYCDKIzvwO6i6zqmQ=;
-        b=Dy+Mwqm50jWpP3NEwE0Gb4nwhfWYsms3uB6LuKNGwJs//6lhX+kiOcUCOIiwoacc/i
-         CRaZP9DwruwnZ8zwqaO5oqS7bu1tHcLyhK9tyPAyjj0sK6W3rB8N9gcpYe1n+5zvcR3f
-         03AGsc9y2bO17Qk/U2Zr5Ryvoug+V8BoAosZF9mg1noj61cobx6CkknmWwVDw2h2/3du
-         Rm75Rc9Q0/GpxBnudSOLtpcwGAdE6il+V6Aq3r4i+EfQk+pkqlhY/snWU7puOtp38LVT
-         yPmrbupxQUto0XZb7O14K0ua70OwrMNj7yGMub81qW57XfFTZ3iavd6qtHvc904YPs1w
-         tNjQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797492628; x=1798097428; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ry6RWetbXg9Ga2yas5gD0/OGm88DtYIuh1kOtGC7SaA=;
-        b=Z+UWIAuQj0xuDC5AwIw4NIB0TnJpTADjrfdlvQUYylHz7Ee9uGdV4Mzg8/2OShNOLm
-         TNLnQqtCoJwb/l8NJLpMLU8DRMnpEqAzb+EoMq0zxVefTJLX2gawThiHJs5k8l6M5X06
-         ar2zoei7BsgUu8xny/L46sij4FACgGKfxV0qXe7ApUpYn7tEiqVAMQBtIUsjQNyoEWoE
-         00XDyAcozeTOU9ldJGThioBgkwUf3Txpwn3W5y0AMAc0KhyDrO5T+ioOyJp+rovbgPWg
-         Cgmrqal5bAY6AYt+YTZa1KzYZ46WRv7gpG5Ed2Vbf/bwFHoZ0BdampqvsSrFZJnRiIIH
-         /IsA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F19606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:32:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65F19606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-568042aaf90so52568b6e.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:32:33 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797492628; x=1798097428;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ry6RWetbXg9Ga2yas5gD0/OGm88DtYIuh1kOtGC7SaA=;
-        b=UW5BDbevfI8iqoK7XJEMYo+6OQDAIZuvRPme+UIZNuT2iplWQyF9bAA3Jn/4J8laA9
-         Z5uYtuS8LMKnrfzL6Pu8e+iIOGXOZWHsFGFVJozeDr7xQl0mYT0/SCiq1NHB0wIMJJP+
-         BpRBtScuozaC22I7BUtqWylcpNYgY20SXAvCHLhClUney2pfM+xYhM6IRwkCIfFjDZ7m
-         iR7sfEtjR/M1yKa5F6N5hucooMjizx8Tr7342jTRNydUThpupwvMnk82iLPLMaUTwHVO
-         yBo0F5mnUiBgTHn9GgzN5hb9/0tIwPN6Sm/uYedHwcy565Fg2chZzyRza4+X7KPs8Dyx
-         7O8g==
-X-Forwarded-Encrypted: i=1; AL+hErEvLRE6G5zDOc/Z2Q/ud0VrTTDHGpRA4F55zb4XyLFUY4JRIi25CO6V7Evk5XTf11HrNZIe5kW4RT/0cNQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHubNebzxcL1L4nju/ET7OJ3z27ovdtX5VirsNvjIhTYWOGnzd1
-	akT8G88hXncOAyCyH2w2RBtplyfPT3WEu32Rim4w35dI1f8FDPjv6AFhvPs5AqD2NikE8lzsiZI
-	H0on1BWYS4fq2ym5NMsT17clxIXPF7pM=
-X-Gm-Gg: AZFdTZdmexaSCW1s6Wv66jwjdDu1TOTe+dJHhA7i6vVA7zbXpxDAPk8cEpx4MCKIEud
-	8e/30/vP1diFgoSXEdw2kNOOWrGAfeVoStuzbHE0YleXVClu0ipdTvTLlxClATvkeGgQpWjuYP1
-	ZOtRustKfsuzFh6SYIxGZze9Zrl95uNVMYjsa/0xjpYqJcAERLIyCPfhKxSgHw5SCmh5HIwaZXS
-	mvLJlyR7f0Us81j56KuKh3J0Wexxe5e8CIslJA2qhxfPlP0mv3vHtmgI6m1gLnSuHcIV0H6Fz2r
-	WEUINsHnKm3EIJ7vwX5kZDKXw/HJlUO8+PfMhM1li2lp3e+O/UOfUBE15tsSopryOhKRNn1qurH
-	B+7N/LWhSSDIplweAqWH3euR5C8M51SWKEzvb4mRxueKZpv6tO7iGPTukPZgPDdJzePkrjEK2JJ
-	FPSqeovI/VJrnxzMow
-X-Received: by 2002:a17:90b:4c89:b0:3b5:728d:2d18 with SMTP id
- 98e67ed59e1d1-3b96f55add6mr843295a91.2.1797492628151; Wed, 16 Dec 2026
- 23:30:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797492752; x=1798097552;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EeWHOC3D2p9BjBHkMWj8/4XqaCxtZkZNcqmU0xHt1MY=;
+        b=KfDSymW1pcuEZvvXd0fUo8ARVwWVv8IYLdbny58tCrKsZ57NcjchTFyYcZrupy+V9Y
+         6GX/SUyEE0OLmVamglhBYQQxwzVw2Y8rMZZwjWk46DtpLR9LNOUEsk/Wo8huzcXVCmBl
+         8wUwbe3dEZpTwK27I8avOLE7qK9/7kdXpedIQLsASkZL1hGAIdEibnNPSIXt4coQjQ+N
+         dJYxojVuAZbzlqXzdJDIiyXRGiydR3Gq6AReAosDaSrbtcJdCoTIGAqxOQBSNZxLwK88
+         pR3b5f48VmPKqnCiUmHIAYgQETNZX0nGEDQwauOZmd9njgL4xuoJo+GVv0TAZckocbzc
+         wgmw==
+X-Forwarded-Encrypted: i=1; AL+hErHGOKc7oa1a1bQuMyGZ//tNGgkpYM30g0yIRlMmFU4HKKU/c3de7LEaZcl/I8dAB4kRZHt/Ss/q/rx3MmU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE57arFXrE7uonWEuUq3ai1aR7obfDnvqlaLGZatTLjso7p2OsV
+	2pZtv6nGD/4kq3HcpGeK3GYuJIZssAysMZPEo/MyXmWXrrn0hz4i3BqwCN14mmbVIY8OSt8cHPi
+	dqIBv3CZh3c5hS7DpHusx6fNH8UcdyhZ8CP57pT5GBnJ/OyxtbrLuuqFwp5o=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,63 +58,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261019-pscrr-framework-v17-0-69ea6cdf4731@oss.qualcomm.com>
- <85e8effa-dc1d-441e-a721-e4078388c9ef@oss.qualcomm.com> <A12AE726-6439-438B-B9E8-721179C47710@mainlining.org>
- <ax-ygsVKYVAGFGU-@pengutronix.de> <CAPx+jO_D+RwSHBFpKGYqzctLQa7nDktZ5ecWG8c1qv_ucFZSpw@mail.gmail.com>
- <518537f4-7b54-46b3-8368-dd01dd67e2ce@oss.qualcomm.com> <A776F6A6-30CA-48C3-A156-75C7D89EE810@linux.dev>
- <ayHt_maLIjz7onaH@saturn> <9373e386-da9e-4cf4-b8c0-48672e6af725@oss.qualcomm.com>
-In-Reply-To: <9373e386-da9e-4cf4-b8c0-48672e6af725@oss.qualcomm.com>
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-Date: Thu, 17 Dec 2026 09:30:17 +0200
-X-Gm-Features: Aa3M54o1ljZwJ-jqRKh6UvZq8LcpRiPZtAlYEX3YYRXvykRTxHkdO0iZVT_6NBU
-Message-ID: <CANhJrGPT=OcZzDW8bb-mMNS-m_vUgFWSZNscQE9Z-W+hdHS=vQ@mail.gmail.com>
-Subject: Re: [PATCH v17 0/6] power: reset: Introduce the Power State Change
- Reasons Recording (PSCRR) framework
-To: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
-Cc: Sebastian Reichel <sre@kernel.org>, Bradley Morgan <bradley.morgan@linux.dev>, 
-	Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>, 
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, akpm@linux-foundation.org, 
-	Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
-	Guenter Roeck <groeck@chromium.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, chrome-platform@lists.linux.dev, 
-	avaneesh.dwivedi@oss.qualcomm.com, 
-	Umang Chheda <umang.chheda@oss.qualcomm.com>, Ulf Hansson <ulfh@kernel.org>, 
-	kernel test robot <lkp@intel.com>, Francesco Valla <francesco@valla.it>
+X-Received: by 2002:a05:6808:4fcb:b0:53c:5052:ea07 with SMTP id
+ 5614622812f47-5826f2a5739mr653293b6e.5.1797492752330; Wed, 16 Dec 2026
+ 23:32:32 -0800 (PST)
+Date: Wed, 16 Dec 2026 23:32:32 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b239010.24c498d1.e8363.0003.GAE@google.com>
+Subject: [syzbot] [fs?] upstream test error: kernel panic: VFS: Unable to
+ mount root fs on unknown-block(NUM,NUM)
+From: syzbot <syzbot+3d03951176fbb06f221b@syzkaller.appspotmail.com>
+To: brauner@kernel.org, jack@suse.cz, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, 
+	viro@zeniv.linux.org.uk
 Content-Type: text/plain; charset="UTF-8"
 
-to 17.12.2026 klo 8.31 Faruque Ansari
-(faruque.ansari@oss.qualcomm.com) kirjoitti:
+Hello,
 
-> Sashiko feedback, the ABI Documentation timestamp and copyright-year
-> updates to January 2027,
+syzbot found the following issue on:
 
-I have never quite understood the copyright year updates. Why that is
-done? I have always thought the copyright year is the year of the
-first publication. Year when the copyright begins. I might understand
-updating the copyright year when major changes are done, if it is to
-avoid copyright expiring. However, my understanding is that the
-copyright expiration is something like 70 years? Thus, to me it feels
-we should keep the first date just to avoid the hassle if someone has
-copied the work and published it _before_ our advertised copyright
-year. So, to me updating the year is counter intuitive. Well, I am no
-lawyer and there may be reasons I am not aware of. Hence this genuine
-question why the date should be updated?
+HEAD commit:    09a36f3815fa Merge tag 'for-7.4-rc6-tag' of git://git.kern..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=15c0f97d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
+dashboard link: https://syzkaller.appspot.com/bug?extid=3d03951176fbb06f221b
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Yours,
-  -- Matti
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/b481e7d8e7f7/disk-09a36f38.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/52d309c67465/vmlinux-09a36f38.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/74b910d16ceb/bzImage-09a36f38.xz
 
--- 
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+3d03951176fbb06f221b@syzkaller.appspotmail.com
 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
+md: ... autorun DONE.
+kworker/u4:0 (66) used greatest stack depth: 14552 bytes left
+/dev/root: Can't open blockdev
+VFS: Cannot open root device "PARTUUID=00000000-01" or unknown-block(0,0): error -6
+Please append a correct "root=" boot option; here are the available partitions:
+Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)
+CPU: 0 PID: 1 Comm: swapper/0 Not tainted 6.1.24 #1
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/26/2026
+Call Trace:
+ <TASK>
+ arch_irqs_disabled_flags arch/x86/include/asm/irqflags.h:146 [inline]
+ dump_stack_lvl+0x3a/0x50 lib/dump_stack.c:118
+ dump_stack+0x10/0x16 lib/dump_stack.c:129
+ kmsg_dump include/linux/kmsg_dump.h:123 [inline]
+ panic+0x10d/0x298 kernel/panic.c:1066
+ mount_block_root+0x171/0x20c init/do_mounts.c:429
+ mount_root+0x1f9/0x220 init/do_mounts.c:340
+ prepare_namespace+0x13a/0x16f init/do_mounts.c:433
+ kernel_init_freeable+0x208/0x21e init/main.c:1726
+ kernel_init+0x15/0x120 init/main.c:1633
+ ret_from_fork+0x22/0x30 arch/x86/kernel/process.c:153
+ </TASK>
+Kernel Offset: 0x23400000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+---[ end Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0) ]---
 
-~~ When things go utterly wrong vim users can always type :help! ~~
 
-Discuss - Estimate - Plan - Report and finally accomplish this:
-void do_work(int time) __attribute__ ((const));
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
