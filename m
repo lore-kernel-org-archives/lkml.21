@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477710;
-	b=wLQl35UbAvVASE1XjEzCTPOhR+YVxEKWSQ7Z5NsvoSGLql+MQPrkBiSvvXkNx0kYGLAK
-	 YD2roLp/UU9myzXakUU4X6/P3DZwrpACZ+EXA9KuMKl/CVxsqftlzcCQouoSOREDkabZF
-	 xgvGCV4UWgfw8kY3ntEfA2bcBGjjeg2PTCRv1j+7E9k56ozjpEzBKlUBITBDUgv1ZhC7L
-	 jjNLtzwS/+NuuhmINQBlwEK587RElaUOk2Yq97X923g3b/3Ufcc2Tsy82QnjJ2j8I/k4T
-	 7f5VjGr3OJLCYfMghYgkBGol4PX6UsOx/8z4l+Ul8Y+J1MYlkTjx79U3N4BVPi2I0MA==
+	t=1797477738;
+	b=OEPxTemMlvp9XhJwGR9308CvpdJPc34m4jONnoZ3GFyJZE6T5ZXCZc0ioer/5sCkk5YW
+	 H4XJv95Wb0pVC+F5s+93VbOUc/FxNMoRb9swJk+GGOja7ghzc6n6jxjsxu9YRUIdGFN+9
+	 KSClUPRdebKoTxNCtPz+2NuWsD4oTwYg5olMdp47Tn8FCrG+wITafY+h+VjFEKHtqwHTK
+	 nZhOzIU2GTYdJevjCR7Qk48xTv/AdNvT1VeigXBSKlZ9AIdQ2cgDHZlvhjtzvPqOKMvaY
+	 mUh1LSFEX3I5YfOqeWfgROogv6U8pBkhyOBYNohJJvsRM8S0StD/l86iJ56WHGImNow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477710;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=N4a0WIm+GPJXHHb4xCKUlqqvgwl0seYtB2Rg9qijn2A=;
-	b=ne4tzM5gxIlJcFaRkGKSd0Pxvn6WPUueRJiuFxHJLQ+klxFMZ9PTjAhhRzg5ZRqC4CMl
-	 i9ivS+oMTXl3jrX+2KLX0X+qo2yXcQ3TrqcBp7zO7ITAlB+OjA5o7DZSag4CL1svnqnXz
-	 KyNWsnDEqeq5mZPVPADG6aPPNoruKisn6n4APwSAp4yEzaC8bwTRbPGgqsxnQ5MaIrg4i
-	 iJxsyUg/m5/iRCjneY69F9mcZGAbvjjABddFKBwiE6Y4X1JuVv0r2wBcP88weBQ2gsJD3
-	 PA+0FZF1iVyP+8EvCzlrfqG9ukX56DohQXHYwusEWX2x5ABjJZB+KQLpz2RVjvLpAzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477738;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=mY5PaYBqeYLyJ+LizluOjBJBhNJVWGA5aBneNoewaOY=;
+	b=JGEINM8yphlFOqYj0VSru3UGD0QL19ZryeP3bFkVGDz8gDfnKKIZsl+wbVX73PKJ40oa
+	 DBfgwLM3X9+QXBNxiiugWbdMbUbENpz3TGfmjNoqC2/SKcLSAZwAQVqg20M52Y68WCzTQ
+	 Bg+bEYqTZzI309Qmj0nGqRkG0s78XLs035otcCmQmYitUl01sSrVuTu3MZMdpxsEECMHQ
+	 p1eNPwwZAbUd/LbsHuiiN97csqk/zvqoRsR3CkoGS42Wpf/TZwXaTBqDoS4zZPDZ2k4PP
+	 6L6TsI0vWeLmG+m3/SVeYp2tSdO9UUgbvuGe7GDQe12SeiVLUn3bvvZlQle5czu4uGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="u/r9+suA";
+	arc=none smtp.remote-ip=95.215.58.131
+Received: from mta1.migadu.com (out-131.mta1.migadu.com [95.215.58.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58DB606A31D;
-	Thu, 17 Dec 2026 03:21:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C58DB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: f824bfc2f9c811f19a56ed5b684f684d-20261217
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:7493075c-e038-4f66-82d5-d7ae401000f5,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:7db8b62,CLOUDID:4e10ac83d61bb5391a1a08ddea46aa6b,BulkI
-	D:nil,BulkQuantity:0,SF:80|81|82|83|102|865|898,TC:nil,Content:0|15|50|99,
-	EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
-	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: f824bfc2f9c811f19a56ed5b684f684d-20261217
-X-User: liwang@kylinos.cn
-Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 2072444135; Thu, 17 Dec 2026 11:21:37 +0800
-Message-ID: <cb126765-2281-4cbe-ae21-9724f9f546d2@kylinos.cn>
-Date: Thu, 17 Dec 2026 11:21:34 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0570A606A322
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:22:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0570A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u/r9+suA
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=mY5PaYBqeYLyJ+LizluOjBJBhNJVWGA5aBneNoewaOY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797477736; v=1; x=1798082536;
+ b=u/r9+suAIxVUJbPW3r10RWvbA4R/gqwVC6D/tcLs23Cft0jIsAhAgeG9D10xOxcGoCx0Ics9
+ gUXN9YmnmCOk/UYGYyGfopIOd/w2DbLEIw2E1++/34wrL7MfaGQRO0Rhw+JeknY2oB5XGuxY7To
+ 0jxtTryvLELu1qWaGSdPcVPI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3669f31fad242c52;
+	Thu, 17 Dec 2026 03:22:15 +0000
+X-Mizu-Trace-ID: 3669f31fad242c52
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,108 +57,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim
- sends a FORGET
-To: Chris Down <chris@chrisdown.name>, Miklos Szeredi <miklos@szeredi.hu>,
- German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-Cc: =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
- fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- kernel-team@meta.com
-References: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
-Content-Language: en-GB
-From: Li Wang <liwang@kylinos.cn>
-In-Reply-To: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in
+ __remove_mapping()
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261216154455.2928575-1-shakeel.butt@linux.dev>
+Date: Thu, 17 Dec 2026 11:21:56 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Kairui Song <kasong@tencent.com>,
+ Nhat Pham <nphamcs@gmail.com>,
+ cgroups@vger.kernel.org,
+ linux-mm@kvack.org,
+ linux-rt-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org,
+ Meta kernel team <kernel-team@meta.com>,
+ syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com,
+ Yosry Ahmed <yosry@kernel.org>,
+ Masaharu Noguchi <nogunix@gmail.com>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <E5B1AA5D-E814-42C6-B276-BA729C3CE8BF@linux.dev>
+References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Hi Chris,
 
-On 16/12/2026 17:52, Chris Down wrote:
-> While running memory pressure tests in VMs with a virtiofs root for
-> another series, I saw this warning from both kswapd and direct reclaim:
-...
->  static void virtio_fs_hiprio_dispatch_work(struct work_struct *work)
->  {
->  	struct virtio_fs_forget *forget;
-> +	struct fuse_forget_link *link, *next;
->  	struct virtio_fs_vq *fsvq = container_of(work, struct virtio_fs_vq,
->  						 dispatch_work);
->  	pr_debug("virtio-fs: worker %s called.\n", __func__);
-> +
-> +	spin_lock(&fsvq->lock);
-> +	link = fsvq->deferred_forgets;
-> +	fsvq->deferred_forgets = NULL;
-> +	spin_unlock(&fsvq->lock);
-> +
-> +	for (; link; link = next) {
-> +		next = link->next;
-> +		forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOFAIL);
-> +		virtio_fs_init_forget(forget, link,
-> +				      fuse_get_unique(&fsvq->fud->chan->iq));
-> +		kfree(link);
-> +		spin_lock(&fsvq->lock);
-> +		list_add_tail(&forget->list, &fsvq->queued_reqs);
-> +		spin_unlock(&fsvq->lock);
-> +	}
 
-The worker allocates all virtio_fs_forget structures from deferred_forgets 
-up front before sending them. For the test case mentioned in the patch, that
-could mean allocating up to 200,000 virtio_fs_forget entries at once.
-Under memory pressure, the worker could end up waiting for a long time.
-Instead, we could allocate and submit one at a time, since the existing
-logic already handles retrying when the vring is full via the completion
-callback.
+> On Dec 16, 2026, at 23:44, Shakeel Butt <shakeel.butt@linux.dev> =
+wrote:
+>=20
+> syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
+> disabled, __remove_mapping() can free swap entries through
+> __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
+> zswap_invalidate(). When that drops the last reference to an old zswap
+> pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
+> warns because IRQs are disabled.
+>=20
+> __remove_mapping() takes the swap cluster lock with IRQs disabled when
+> it removes a swap cache folio. The lock itself doesn't need this, as =
+it
+> is never taken from IRQ context. The only reason is =
+__memcg1_swapout(),
+> which requires its caller to disable IRQs.
+>=20
+> Only one part of __memcg1_swapout() needs IRQs disabled: the update of
+> the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
+> memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
+> and the uncharge path can update the same counters from IRQ context.
+> The rest of the function is safe with IRQs enabled.
+>=20
+> So disable IRQs around these updates inside __memcg1_swapout(), as
+> memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
+> replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
+> where spin_lock_irq() does not disable IRQs, and
+> VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
+>=20
+> Then take the swap cluster lock in __remove_mapping() without =
+disabling
+> IRQs, and drop the IRQ requirement from the comments of
+> __memcg1_swapout() and __swap_cache_del_folio(). Nothing else under =
+the
+> lock needs IRQs disabled. workingset_eviction() only does atomic
+> updates, the swap cache stats use the IRQ-safe helpers, and
+> swap_cache_del_folio() already calls __swap_cache_del_folio() with =
+IRQs
+> enabled. Reclaim now removes a swap cache folio with IRQs enabled,
+> apart from the cgroup v1 event counter update.
+>=20
+> VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
+> CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
+>=20
+> Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in =
+synchronize layer")
+> Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0d16449ca24f4c9d82
+> Suggested-by: Yosry Ahmed <yosry@kernel.org>
+> Tested-by: Masaharu Noguchi <nogunix@gmail.com>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 
-During unmount, virtio_fs_conn_destroy() sets connected to false on the 
-hiprio queue before calling virtio_fs_drain_all_queues(). The drain waits 
-on in_flight requests, while the worker would still try to allocate all 
-those FORGETs that are going to be dropped anyway. Under low memory, 
-unmount could end up stalling unnecessarily while waiting for allocations.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-> +
->  	while (1) {
->  		spin_lock(&fsvq->lock);
->  		forget = list_first_entry_or_null(&fsvq->queued_reqs,
-> @@ -1299,25 +1334,26 @@ static struct virtio_driver virtio_fs_driver = {
->  static void virtio_fs_send_forget(struct fuse_iqueue *fiq, struct fuse_forget_link *link)
->  {
->  	struct virtio_fs_forget *forget;
-> -	struct virtio_fs_forget_req *req;
->  	struct virtio_fs *fs = fiq->priv;
->  	struct virtio_fs_vq *fsvq = &fs->vqs[VQ_HIPRIO];
-> -	u64 unique = fuse_get_unique(fiq);
-> -
-> -	/* Allocate a buffer for the request */
-> -	forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOFAIL);
-> -	req = &forget->req;
->  
-> -	req->ih = (struct fuse_in_header){
-> -		.opcode = FUSE_FORGET,
-> -		.nodeid = link->forget_one.nodeid,
-> -		.unique = unique,
-> -		.len = sizeof(*req),
-> -	};
-> -	req->arg = (struct fuse_forget_in){
-> -		.nlookup = link->forget_one.nlookup,
-> -	};
-> +	forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOWARN);
-> +	if (!forget) {
-> +		spin_lock(&fsvq->lock);
-> +		if (!fsvq->connected) {
-> +			spin_unlock(&fsvq->lock);
-> +			kfree(link);
-> +			return;
-> +		}
-> +		link->next = fsvq->deferred_forgets;
-> +		fsvq->deferred_forgets = link;
-
-Inserting new forgets at the head of the list reverses the order 
-compared to eviction; preserving the eviction order might be better.
-
-Thanks,
-Li Wang
+Thanks.
 
