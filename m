@@ -1,52 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495015;
-	b=jTbWfR2U5C+N4TBVPzcXVHuVjIx42ltsEcTRxPaf9F14jnEtutWNZNy7PUMICyWODyMz
-	 hWY7wnuHiNg1aHI6Bw7PnmI+cKb6eFk3M9HlDv53xfjn9uXFGecuDBinn9LWRVlkQq5NB
-	 2E+JPhCAIvlux6uRDHUT2+grAyOAxNvzW5LE1nJD2vWMYwC6oFV3BZhi1sxCk8887cQMQ
-	 MLDi+KEfFgTXuYNxwhR5DtZORvyF9MtpMhTGin7HqJfuhBDq9V4t9ngdioBbH5ryLw3Lg
-	 5SWrZTb5+wXM2O6/ebVYMb4YRCsArAapEwIWVj8eAvkMVZ0SBXbBjl0j3KKjxiThwgg==
+	t=1797495126;
+	b=DTnmJgoNxoMEgn2cl6n3quy/x+6udSMd4T9NLB1uwetMbFefkErs7UupB4M85163x4RE
+	 kK+gnLAzy7BbD324LguYMIyfIdvXhBrH7amgdc72H8iQQUJXQPULzIpVC145kwwEoqGLE
+	 /WpGVOVN1sCHIVFs65c0brS3/Y/LuE9uRtKHJSgxYU2yn/MxTs871ZMJlU+ERZYFqeRL2
+	 l5+fm9vlCjzAzvyF6VGYJudgHIYyn39j0xS3ARMbcudJmV2jiMwBcz8NNqnf4m2NB4YqW
+	 NGbB3YGrTnsLXmTyT6FGPb0hqz4T6x2azXSkoL7UlDk/ewudC4erBJ8hP0+diMChbhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495015;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=CbA0OaFjjWAlM/Ss0sVXCLe+OcgqTOptlvGBmOZNqME=;
-	b=kr97YF1inggzEdb3evwGxF6bVk98k1nXShJ1v+t9R58nIsPs8v/4vt6inyToRj2I0y9l
-	 wmcSZJemk+t1SExybLKTnG+/XRmN4+Fpfle5XBV8PteryiSl0YYlMLzKoA56t1hMrLuOM
-	 Z5KAI9ZzZ+nxAxefk6MjFyIEhsHEbmnHfQ9+i8G4hIorSDKP/VHjdw1TBDLu9oT7jeD71
-	 KVq7yOTRs+CEVYyUHT5dBYZJXkmmTuQaPlMwVjHqsdIv09b8DcQFGypJGiWiulapBoNgx
-	 lmhMWPG/i4On3XdjElQ+yoOE28sGF6kKfG+A0M1bCe04qXfgl4HjxqsGRpt8Wuit3QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495126;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=QsBlwbrofB6I+IBMtuqmPekSi1RWvVU1/RgbbLsZ2qA=;
+	b=ge8WF5gq35QO64J6J0gMWcS/DOJZ9e/42KB0mbB2/xNK/HuQNs/mO4x0LUqd/Iz1OiRv
+	 Eh9uIF2c6iiRQlgURIsVS4tmqmjfHjeAFjXba7E0Hrod5g19AhAifDI9ozaFVM/xZOmvR
+	 2g8XT7fN9XsN4dLXkpZJSn0ytmRZxONQ40H85TZr+2lvwJ6EN+KADIxYHE0QAZPdVkDRQ
+	 D0oLmh8iOptNJFoA2teBMFeIbVCOtweyRW4T1NMDA/QF31ETNq1pWPU5n3Xm0HYjeJS79
+	 DvEhoXVGHBJn6wjIbEJUNYLLpquORxKxWhMXkHEWDlsEAXasNErWJvN/gbJ75nN34fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R6q30uTf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdtIj7GJ;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3623606A31D;
-	Thu, 17 Dec 2026 08:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A4C606A31D;
+	Thu, 17 Dec 2026 08:12:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A4C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R6q30uTf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F55F1F01564;
-	Thu, 17 Dec 2026 08:10:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797495014;
-	bh=CbA0OaFjjWAlM/Ss0sVXCLe+OcgqTOptlvGBmOZNqME=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R6q30uTfS1QV3APb8puz5KMlngYqYzI/usvkRZB9HEf8opMQJvhcLnu+i1ycqTgBJ
-	 RZXKDmToNVcAcsyRexwOzTh0sAI3haiQDzJGOB3YfkJDVwBX+/wazGL7TyCzaYeOm8
-	 hENa2dA76rO4pA0AbAN/SVUr+6klblYW0uePSpkg=
-Date: Thu, 17 Dec 2026 09:03:33 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: =?iso-8859-1?Q?Vin=EDcius?= Bruno <vinibruno.dev@gmail.com>
-Cc: Rui Miguel Silva <rmfrfs@gmail.com>, Johan Hovold <johan@kernel.org>,
-	Alex Elder <elder@kernel.org>, greybus-dev@lists.linaro.org,
-	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] staging: greybus: light: use sysfs_emit() in show
- functions
-Message-ID: <2026121713-impound-recreate-1334@gregkh>
-References: <20261204202423.92623-1-vinibruno.dev@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdtIj7GJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797495125; x=1829031125;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QsBlwbrofB6I+IBMtuqmPekSi1RWvVU1/RgbbLsZ2qA=;
+  b=FdtIj7GJPfnCRrkpDHHYerldHe6Fz87dh9Z7w1l72vnN1JDVhNXHMWRn
+   uG9LqwH/B1VIqp7Mgf2bW9rG1EquCFpWZOeWKzap9RCWlMvMZxLfgOI53
+   zZT5ZS/1Hs2pzuLgat4U7Zp+eoCI1T9C+lmhDjjdVS07bLXJ+uSz01w58
+   YJD/vSaIHirY9ZIkK9mAkkzqAN0oJB30Nxji7Vb7rODN9GbXLHd++NPt6
+   VHHj6vbawoiZ9fwKdal31SHHxc6gVVGdtxb1XiPt+bbX00OrXahxrMXqI
+   IlFAhVeATEtc+AqxGIQ42kz/Swebp8o5IDRp84EwzekgVftgAVc679f8p
+   w==;
+X-CSE-ConnectionGUID: eo5LVM6DQmaJWr1oz6D8uA==
+X-CSE-MsgGUID: 0/+1/MUqSFmxeqO+L3YHag==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6611932"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6611932"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 00:12:04 -0800
+X-CSE-ConnectionGUID: M91Ymrt3QQS9wvBpGjjDpA==
+X-CSE-MsgGUID: ctDC0k/RQ1aAZOWoZQwnOQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17465232"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 17 Dec 2026 00:12:01 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xe6ak-00000000Mdj-0Cz9;
+	Thu, 17 Dec 2026 08:11:58 +0000
+Date: Thu, 17 Dec 2026 16:11:15 +0800
+From: kernel test robot <lkp@intel.com>
+To: Justin Yeh <justin.yeh@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-media@vger.kernel.org,
+	Project_Global_Chrome_Upstream_Group@mediatek.com,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
+Subject: Re: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
+ detection driver
+Message-ID: <20261217160342.fHelcXqz-lkp@intel.com>
+References: <20261216103924.1202381-3-justin.yeh@mediatek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,24 +93,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204202423.92623-1-vinibruno.dev@gmail.com>
+In-Reply-To: <20261216103924.1202381-3-justin.yeh@mediatek.com>
 
-On Fri, Dec 04, 2026 at 05:24:23PM -0300, Vinícius Bruno wrote:
-> Replace sprintf() with sysfs_emit() in the sysfs show callbacks
-> for fade_in, fade_out, and color.
-> 
-> The sysfs_emit() function is the recommended way to format the output of
-> sysfs attributes, as documented in Documentation/filesystems/sysfs.rst.
-> It accounts for the PAGE_SIZE-sized buffer provided to show() callbacks
-> and prevents buffer overflows.
-> 
-> No functional changes are intended.
-> 
-> The commit message was drafted with the help of an AI assistant
-> (Claude) and reviewed by the author.
+Hi Justin,
 
-Please read:
-	https://lore.kernel.org/r/2026080354-skater-urgent-31b2@gregkh
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261216-183904
+base:   25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+patch link:    https://lore.kernel.org/r/20261216103924.1202381-3-justin.yeh%40mediatek.com
+patch subject: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face detection driver
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261217/20261217160342.fHelcXqz-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217160342.fHelcXqz-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217160342.fHelcXqz-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:40: warning: shift count >= width of type [-Wshift-count-overflow]
+    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
+         |                                                      ^  ~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:35: warning: shift count >= width of type [-Wshift-count-overflow]
+    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
+         |                                                 ^  ~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:35: warning: shift count >= width of type [-Wshift-count-overflow]
+    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
+         |                                                 ^  ~~
+   3 warnings generated.
+
+
+vim +2323 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+
+  2296	
+  2297	/*
+  2298	 * Start the FD or the attribute engine. Both modes program the same set of
+  2299	 * registers; attribute mode is selected by passing nr_pyramid == 0.
+  2300	 */
+  2301	static void aie_execute_face_attr(struct mtk_aie_dev *fd, u32 nr_pyramid)
+  2302	{
+  2303		u32 loop_num, loop_reg_val;
+  2304	
+  2305		writel(0x0, fd->fd_base + AIE_START_REG);
+  2306		if (nr_pyramid) {
+  2307			writel(0x00000111, fd->fd_base + AIE_ENABLE_REG);
+  2308			loop_num = FD_LOOP_NUM / 3 * nr_pyramid;
+  2309			loop_reg_val = (loop_num << 8) | (nr_pyramid - 1);
+  2310			writel(loop_reg_val, fd->fd_base + AIE_LOOP_REG);
+  2311		} else {
+  2312			writel(0x00000101, fd->fd_base + AIE_ENABLE_REG);
+  2313			writel(0x00001A00, fd->fd_base + AIE_LOOP_REG);
+  2314		}
+  2315		writel(0x1, fd->fd_base + AIE_INT_EN_REG);
+  2316		writel((u32)fd->reg_cfg.rs_adr, fd->fd_base + AIE_RS_CON_BASE_ADR_REG);
+  2317		writel((u32)fd->reg_cfg.fd_adr, fd->fd_base + AIE_FD_CON_BASE_ADR_REG);
+  2318		writel((u32)fd->reg_cfg.yuv2rgb_adr,
+  2319		       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_REG);
+  2320	
+  2321		if (fd->variant->hw_version == 31) {
+  2322			/* The base address registers only hold the low 32 bits. */
+> 2323			writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
+  2324			       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_MSB);
+  2325			writel((u32)(fd->reg_cfg.rs_adr >> 32),
+  2326			       fd->fd_base + AIE_RS_CON_BASE_ADR_MSB);
+  2327			writel((u32)(fd->reg_cfg.fd_adr >> 32),
+  2328			       fd->fd_base + AIE_FD_CON_BASE_ADR_MSB);
+  2329		}
+  2330	
+  2331		writel(0x1, fd->fd_base + AIE_START_REG);
+  2332	}
+  2333	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
