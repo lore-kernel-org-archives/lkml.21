@@ -1,122 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492959;
-	b=T1fzIMIWe+GO46BZsp2GNO7nEXfCybvlSJ0OtTdQFs3cQ2dYgpdRIOgM3S9yU0aK3xIH
-	 MQlLUgpKhTZ5Ctjfy5D6HDacdxQ9H1NSeQxtHtHP4tOA901NQE7+RnhaT3Gwy7fn1ZbVP
-	 NgjWkPgqYyyqrt+5R5H8CcE3K3a97b7Ybfu/tLIEgHdXhoUtU7UmLQFe3g5jSRfuVzWw+
-	 FE49Gauc4+nfgmdtXxw0pFFpbvXwp6VgTXbhsmTB778GrUwXz7sqcToaPxP0eKzBkimnV
-	 Bp4KtgM1f2j7xJOUTF/YF3ITfRh47krQ3O72ob/Dj0G02jdxumnNTJZNIIP88Pg8Y4w==
+	t=1797493007;
+	b=EGec/VLuVwR7TmpWOxKyffNKaByOx08oRf+fltLoNJxlzkH9OBkpQ/9XosOBK1hIuFmv
+	 7VSY/kcDcdIGy8PH4XHa9jSLvrEi4y9rJ7MpJzrFTFPV+JaU0aeoIzSLC8+jGYzgYnDce
+	 GTZaLdMGBsZ35xkaTFv/GdXoA2W4mzzyy3m+lqW3kXlWiop3aJ/wUD9BrG5jkaF/GM45M
+	 RhNmxTGzHRKQeCei/F24YUVc4pq5jNV00sJ072+Ljs2E/hyWOD5sj24C7qRqiwg/ob3E3
+	 NZeSSc4WXTdNSq8IAl/bGxDrdXspUybr1WwcjwDu2Q4MAF4sqGgH5/p9abMq2HprE9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492959;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=zZgDhFEeXeGb++7PcIkBz2w9pIotT81cMz9qU+HbY60=;
-	b=hlB6oMGEYEgTllIDh6++C2Kk01TX3n8gw8vgHGnqc8LUgiyAgq/9v3h07LKh2iYjNI1K
-	 LjVsYc2UPXs1Gjd07Jl4bXFC9UAUwrgVqp2zN8whvs8uXXgSKlU34bMkhl/YJUVmooKcO
-	 7pzBzffbhtbafe71AdvS4rDQf7LpsbtL6uEIvGpCMt0Gg+FT3WSylZ/Jc/gF8d8ODMaJ3
-	 4LA6ohXRroKQZvf9Gqyq1zyrIuMhEoTHHq+x879aZl4yBC/eFEVruB0mKJigJWwRhhJCA
-	 3ePATTYoS/FriSd9bEpACO4AqELYVyBiyhYHYF/5ECjqa+TsgcPp9ZsJ5mYglW7RyUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493007;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=dliQSXsjHKN2onDx2sEfWSTeG0xBpeENRcyHfuNdeFE=;
+	b=dtjhOIAzKZ0sQTg/Wh3sMMXXLnIDeuc3byuavJ+p17rPyM6Z4TiWz3P/bARY/JNwALxH
+	 R1e+bM11ZGemwmcgafBn0PGqlx43C1ZRU+g4lWzgagB6fBCSPePbES2cLMdBY3AtnQpN5
+	 DQkD5FXT8R2cDaIs9B8fd1ldxpTc68R1o9UkJlsndzZGf/QQE6fq3RSGaJ/NdPzS6Q95F
+	 52D+0Dyk3d6meOP9Ifo046hvPKsVy6RbYhivsEhSYCVjWLcdESi+c2ZN8JeRYbEQhb/F4
+	 yqnnpN0GlpQjmyB58qsH0szj/2p5IU29sDAVf+PJp/2ynkFJweBoR5vlWxTitJF5JeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=joshtriplett.org;
-	spf=pass smtp.mailfrom=joshtriplett.org;
-	dkim=pass header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm1 header.b=njd3QsiD;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PHlYl8Rm;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d1wmb+xS;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8601A606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8601A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshtriplett.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=joshtriplett.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEE7606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:36:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEEE7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm1 header.b=njd3QsiD;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PHlYl8Rm
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 905EA1400251
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:35:57 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-08.internal (MEProxy); Thu, 17 Dec 2026 02:35:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	joshtriplett.org; h=cc:content-type:content-type:date:date:from
-	:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to; s=fm1; t=1797492957; x=1797579357; bh=zZgDhFEeXe
-	Gb++7PcIkBz2w9pIotT81cMz9qU+HbY60=; b=njd3QsiDTeDs4lWOs5El9s2kbK
-	tUhBGAew/gHbpdnSQ8zAdHNeq+N+IZgjAJQmGBaAI6HMtiSvF/fz4mZ/5KpmzeOG
-	y3BXDWBO/nd/62lXlpWZW+t36+cJlgJFb3AGYGvSyddeyUYA1ymdBa7S6wqUouEX
-	Qi8MfSORfEQCsrEqg3zBYOshat3pfOLVy+2jCZiMvfzasQKNNnEzmax4XNvpMb+F
-	UEAv9AlEtVQHVNNIJfVLT6WQecLNbUYK7zHHaBUBvL5iw/BsJ8MhTxK7jU4Nd5Ru
-	seK6ZoPxeQpBQFu37GttRT4/siwbr0u2tqwc9jSKRafoHguRiobhFgFX0rYQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:message-id
-	:mime-version:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797492957; x=
-	1797579357; bh=zZgDhFEeXeGb++7PcIkBz2w9pIotT81cMz9qU+HbY60=; b=P
-	HlYl8RmI4JviYflzohGYUhpvP6/zBWBk6eyVZSIK6G/7OQSNKvSTg5FHI9+4PfAy
-	iqag7RvHCiSnUgzKKUjvLO+JOhEAEv9byVoke0YlImWCVj1zMCCwNd61a/XHYOMJ
-	pMY42Ib1Y21bOwnigFoZd0seSLS9VQYfbULQcEKL57ey1e0CT/Wl9e2S5bPsNx+D
-	cX79e9FOWg3rQG4Hha/lUhJUUvjq5cS/r+TbK9Y+Z0z7UZMDQUWpRi2HGg3SmD7/
-	SGTurjgnGjb5CRTvkf8MKu5Fu/dT36M1REqOJL/oJ82+yzBGZ/EGX2nllQUnQ3Up
-	kFzvx39YytmBz8zyP7wIA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=joshtriplett.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797492957; d=joshtriplett.org;
-	mf=PGpvc2hAam9zaHRyaXBsZXR0Lm9yZz4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:XM/MMYXrZJEX+U5tUHPaL9Coqzz19Phbhi+fHZbAYXDondL
-	X99gmpJmx/Ul0V+iTr/rgjAOxHtvwCqABifB2s9eSR54A86GRQoLD8NhPh/rmRVd
-	56F3LCyWpAdCgJNBeW6GchLPJ5kZNufUipU8ZgYee4UqRWg9W/ZZiEdm10+OZrlq
-	5wKUNaAqRdri+UDQjDIWdDjsBRTIc8GdzwiJzoB4wbX3SKRXl6pOBg+X8B3fCaiF
-	uyoEvmTpDi6yTbDdLDZ/2fNK/C8rhB++ehJT4dNeMy6aGrOEg+deZmmvbjKKZZMj
-	HzRSYy49pY9EcjEGN4dT/zIZsY5YFrJoLFEw2Fg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=content-disposition,content-type,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:DFf593OGHQwqji0pYjeY4n+GAxGMrRVTsDWVlXMxfIs=:x+6jIH5+ojtDWaEQOSplnh7I6kmJ10Im4B18sHdLU24=;
-X-ME-Sender: <xms:3JAja4qkr3yEp7HyURqCTY8rY7iGvhZPlc4Jk6ykziYdYo1EgoXwdQ>
-    <xme:3JAjayX-mt30r4oJOKSokXYLtMC3gCApUNAMyX9XuqYkoeOowGEDdpPUUo5t8WJuQ
-    XYpQhBRIPO10edc4HATw0lf7-lAnKds8YEYZ1IOI0gQsVa9XCO9kuY4>
-X-ME-Received: <xmr:3JAja13B5sKMCnrgHVhQ1BXA9QMEoVxklYc3B_zyL2KcaCb58_p5Ofqn8Q>
-X-ME-Proxy-Cause: dmFkZTEiAsNpGzLo2v8xfmmfOhU9blPfOM5WGDrgPyoyT8Zhpho1aasc9wOafJ+zl1HxLd
-    IosXfb6T/yTniv36uvhWH1nh8NYyqO/hOWM2silIR3y//VMlbe6Vz7p3363z0fJ+96ouJx
-    +HVP/nBrWSl7ehmKaMLW+aThdlqNMlYUvsV/X24LULaKZZD2zBWDAyoVT6nKZ0JxHyqlDz
-    j7bX/dL8XgnObB2PIzV317ig61+//gyBzWigEWI06FGDjv/ji3Pq8nddEL6qyBOYOWf33p
-    p2GoDg8llMwWCaD6mCZKFRQtxTLCnomm6yiYESntf6urG/30LBZyd5+PwMO2m1yQvA82Ii
-    ik4uEpQ54/Nn87gj82L49VZBWO5RhHt5ut7idNwz1HMZ1m613WyydEwHn10jHhOkEBZ4Xn
-    JFOOnocU0Yh1vWAI2j1WYxXFc5CnlyTe54nvqS7Q4B5PtIodh/Za+WGPGrOfvlIxaomizB
-    8PFAdQysS6jFPgoIET5JX+nnkVQ7ZnSieV8x5B5U1LQC1vrvi1Bw2SRUnGUg8HZf13mP4P
-    Ib2PklRDgqPzFwP82fzTt6Qh+YONifhZ5RL+OinmN6AbvidgLIjBvNL8tFPjYb5Z81tWmB
-    AzYgtKaENt+9oen/sankXGWn375LWRgKFn1Z7rwB659r0p17kd5Zq+OkNnjw
-X-ME-Proxy: <xmx:3JAjaxQqNmZSkGevBH9ida7-A-KIxIdcLkkr23vMuln-fiu5Is_MoA>
-    <xmx:3JAja5RquHCvD7OmuJY8oUO_lGX7LJuUDBTTwRWfjau7lQjoSlfr-w>
-    <xmx:3JAjayWY1OTmqd6aTiZ7fuK5OZfzLskUgo2yvG4AtF1DRac5YUpewA>
-    <xmx:3JAjazKZzakoBGEEsZAQ__vNN8vlFIcVHtzJrx_UP_S-RfmoPR4fXg>
-    <xmx:3ZAja--JmDw0-xefcXDfnLRQtxIovSJu1bRC1Kb9O5oPyWI_hKLhoars>
-Feedback-ID: i83e94755:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 02:35:54 -0500 (EST)
-Date: Wed, 16 Dec 2026 23:35:53 -0800
-From: Josh Triplett <josh@joshtriplett.org>
-To: Borislav Petkov <bp@alien8.de>, Bjorn Helgaas <bhelgaas@google.com>,
-	Lukas Wunner <lukas@wunner.de>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
-	x86@kernel.org, linux-doc@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d1wmb+xS
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a456f1491so1133474eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:36:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797493006; x=1798097806; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dliQSXsjHKN2onDx2sEfWSTeG0xBpeENRcyHfuNdeFE=;
+        b=d1wmb+xS5OO/RS3hUoF4ca79sZocclHUZ7rPbC7kl8AVKOuA7wv5oURhIFESU9hAmV
+         tfYZPMia7sUeaLiktjnVduIpkjYK34t+saPO9MQ/AjciZR0csvUB9koT/IHbuqi9OgE2
+         DEts5hK/QOTTbJ3G8FvrKr+GNCgq0PJXe2tTw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493006; x=1798097806;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dliQSXsjHKN2onDx2sEfWSTeG0xBpeENRcyHfuNdeFE=;
+        b=S/1ikGe5x/EHgiBMcwT4X9wSskrbW/2Or108zixNBSmJzyV7RabVoItMtP53RDhWHT
+         sNqVz6Iq9VWrZEzKEnGlWwRtMfgA/Q/s99YBCdS1jFURG0aYGJqidFRNq4oAOVYXgRIN
+         ls9PYdZ/4q/pr1MJNAaWLiUPfz3divAongNihvgO7fQ6CRp6h0qXpyZoA+O3yxqB2Jjv
+         GG8GOKP6JBSpTqKFmnVCqmC3zzihEZJubJOPWf1IOXX1hVeg7YxUDoDzcGLfbu307Bbu
+         j4qzva4C5LQ5R3qkLqVDqAUkVHxkKoWEDPM+I7UteUhSwJLn2j85XjLyqx5gTlun1C+g
+         6LNw==
+X-Forwarded-Encrypted: i=1; AL+hErHWQfggd6LCNBXeKwBiZDk97IacTYzmJ3yei8x18HBpNLEZeE3gnvBpp3fRTrA97Q5bZrBVqn1oqCRQ1EQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOIUBQkulYlXmKjYiwJdm1SjJzxTSHiGQOMuQ88L4NrUUsVT3J
+	VU4E/FHwccvskZA+CogFiHgYR27WfH2/M5r2oahTkfRTN6pxjfPEDp9aIEfO0eu3HA==
+X-Gm-Gg: AZFdTZcjF5ImU6lmzNNPtGxdKhdLIkSpm/C7i84fQ3E2cFWRdusibAocgY9esZ5NIiY
+	zc+gEV98tsVEeH7wy7ELlG0AlzpHC9AEtwnh2Zgij5y1ZIItBwdMy8e9fel0EugBLNUh+7eLrI9
+	p+ndIQw1lkGxkcn2xLukANE+CJ9hEqP4QyXKKg6Xe80pD0KBCoBGU+yZMLn2cJjWSPhjHSy10Py
+	oW4+9YmiqcTRIV2AuFQhYKaNaFWYF5tqcVIQSZOSvF0TdhLKaZOzMJOcsaXHnsCb1J2SeWcOw0n
+	kX/vz3USExELoMQQVYI4ju39gV7uMDP9L/PdubUGSe97wxU9lFEDH3EzJpBKnTamM0SrvzXr7NW
+	MATlm6funUILBAtrsHbv/Mgy4OUKmNXzd8BTHDICoWS1RToDdTfvAocouYHJTCRIT8VT+yztBfG
+	5wTSSi/Tce/HmIog/VlBnizvAxein8IALH2YXgF79OEzl7jvntxEMwrOB/umBLBZt09OsQMzRQc
+	15YM5WiAZFMnqLxpS1PUhrgtxdAylPDOR2yZ1dJsg/Q4e9uHPHl9fzEwzTNTXBb9PJtpjEeE2FE
+	de8VWYEomr0EoMT3qgqyXSpGEMz6OrfQokjcxqGV59qt7rgEoeanq8QAJta0e7UExOOuPXHCVgH
+	S2WnOFqE/R0s67o4=
+X-Received: by 2002:a05:693c:2d94:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-38a7262aa18mr1276649eec.27.1797493005468;
+        Wed, 16 Dec 2026 23:36:45 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:d977:9565:d36c:70d8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm19397568eec.27.2026.12.16.23.36.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 23:36:44 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:36:40 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Yingjie Wang <flashhhhha@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Jens Axboe <axboe@kernel.dk>, Brian Geffon <bgeffon@google.com>, 
+	Richard Chang <richardycc@google.com>, linux-block@vger.kernel.org, linux-mm@kvack.org, 
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4] pci: Prefer MMCONFIG for all config space accesses on
- x86-64, if available
-Message-ID: <dc509bc1924dbefaf9f791c4ee0ae6b5ab78ee54.1797492790.git.josh@joshtriplett.org>
+Subject: Re: [PATCH] zram: fix bitmap size truncation for large backing
+ devices
+Message-ID: <ayOPfobfGBWx40aq@google.com>
+References: <20261217052442.223608-1-flashhhhha@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,224 +100,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261217052442.223608-1-flashhhhha@gmail.com>
 
-Even when MMCONFIG is available, PCIe currently defaults to IO-based
-accesses for the first 256 bytes of config space.
+On (26/12/17 13:24), Yingjie Wang wrote:
+> backing_dev_store() computes the size of the writeback bitmap in an
+> unsigned int, but keeps the full page count in zram->nr_pages, which
+> zram_reserve_bdev_block() later passes to find_next_zero_bit().
+> 
+> With 4 KiB pages, a backing device of about 128 TiB or more needs a
+> bitmap of 4 GiB or more, so bitmap_sz wraps and a much smaller bitmap
+> can be allocated.  Once the bits that fit in the allocation are used
+> up, find_next_zero_bit() scans past its end and set_bit() can then
+> write there.  With a 128 TiB + 1 MiB null_blk device as the backing
+> device the bitmap is 32 bytes, and writing back 2048 pages triggers:
+> 
+>   BUG: KASAN: slab-out-of-bounds in _find_next_zero_bit+0xe4/0x110
+>   Read of size 8 at addr ffff8880100871a0 by task zram_bitmap_tes/310
+>   Call Trace:
+>    _find_next_zero_bit+0xe4/0x110
+>    zram_writeback_slots+0x5e0/0xee0
+>    writeback_store+0x785/0xdf0
+>    dev_attr_store+0x58/0x80
+>    ...
+>   The buggy address is located 0 bytes to the right of
+>    allocated 32-byte region [ffff888010087180, ffff8880100871a0)
+> 
+> On 32-bit, BITS_TO_LONGS(nr_pages) itself overflows when nr_pages is
+> above ULONG_MAX - 31, for example with a 16 TiB - 4 KiB backing device,
+> and the computed size is 0.  When the size is 0 (also a 128 TiB device
+> on 64-bit), kvzalloc() returns ZERO_SIZE_PTR, which is accepted as the
+> bitmap and dereferenced on writeback.
+> 
+> Compute the size in 64-bit arithmetic and keep it in a size_t.  On
+> 64-bit such a bitmap exceeds INT_MAX, which kvmalloc() refuses with a
+> WARN_ON_ONCE().  The size depends only on the backing device chosen by
+> the administrator, so pass __GFP_NOWARN and let the store fail with
+> -ENOMEM when the bitmap cannot be allocated.  This also removes the
+> warning already hit by devices between 64 TiB and 128 TiB, whose
+> bitmap size fits in an unsigned int but exceeds INT_MAX.
+> 
+> Fixes: 1363d4662a0d ("zram: add free space management in backing device")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
 
-IO-based accesses are serialized, and can cause substantial scalability
-issues when initializing a large number of devices on a system with many
-CPUs. (Those often coincide, because many systems have PCIe devices per
-CPU.) On x86-64, MMCONFIG doesn't require serialization.
-
-Prefer MMCONFIG on x86-64, even for the first 256 bytes of config space.
-
-Some K8 systems have a BIOS that advertises MMCONFIG, but it fails for
-northbridge devices; disable this on such systems. Also disable it on
-any system with a pre-2015 BIOS.
-
-Provide a `pci=no_prefer_mmconf` in case people encounter any issues.
-
-Tested on an AWS c8i.48xlarge system, with 192 CPUs, over five boots
-with and five boots without.
-
-Without:
-PCI init 266ms
-Boot to minimal /init 726ms
-
-With:
-PCI init 213ms (~20% faster)
-Boot to minimal /init 661ms (~9% faster)
-
-Signed-off-by: Josh Triplett <josh@joshtriplett.org>
----
-
-I think this state is now ready for the merge window.
-
-v4:
-- Change X86 to X86-64 in parameter documentation, since it has no effect on
-  32-bit.
-- Use `bool` for `pci_no_prefer_mmconf` rather than `int`.
-- Mark `pci_no_prefer_mmconf` as `__ro_after_init`.
-- Fix inaccurate boot-time message. (Message left as `printk` to avoid
-  gratuitous unreltaed conversion to `pr_info` in a file that does not
-  yet use it.)
-- Note: Sashiko also flagged a race condition in the PCIe ECAM handling, and an
-  issue if any caller passes a negative PCI register, but both of those are
-  pre-existing issues not caused by this patch. They'd be worth addressing
-  separately, but they're not related to this patch and they'd be an unrelated
-  change.
-
-v3: Disable on x86-32, where mmcfg takes pci_config_lock. Disable with a
-    pre-2015 BIOS out of caution, as suggested by Lukas Wunner.
-
-v2: Remove Kconfig option, as suggested by Borislav Petkov. Add quirk
-    for K8 systems.
-
- .../admin-guide/kernel-parameters.txt         |  2 +
- arch/x86/include/asm/pci_x86.h                |  6 ++
- arch/x86/pci/common.c                         | 58 ++++++++++++++++++-
- arch/x86/pci/direct.c                         |  3 +-
- arch/x86/pci/init.c                           |  2 +
- 5 files changed, 66 insertions(+), 5 deletions(-)
-
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 0b3c140babd9..2dd5f3efe949 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -5079,6 +5079,8 @@ Kernel parameters
- 				disable the use of PCIE advanced error reporting.
- 		nodomains	[PCI] Disable support for multiple PCI
- 				root domains (aka PCI segments, in ACPI-speak).
-+		no_prefer_mmconf	[X86-64] Don't prefer use of MMCONFIG for
-+				base (<256) config space accesses.
- 		nommconf	[X86] Disable use of MMCONFIG for PCI
- 				Configuration
- 		check_enable_amd_mmconf [X86] check for and enable
-diff --git a/arch/x86/include/asm/pci_x86.h b/arch/x86/include/asm/pci_x86.h
-index 70533fdcbf02..eca53d27e99d 100644
---- a/arch/x86/include/asm/pci_x86.h
-+++ b/arch/x86/include/asm/pci_x86.h
-@@ -138,6 +138,12 @@ static inline int pci_direct_probe(void) { return -1; }
- static inline  void pci_direct_init(int type) { }
- #endif
- 
-+#ifdef CONFIG_PCI_MMCONFIG
-+extern void pci_quirk_no_prefer_mmconf(void);
-+#else
-+static inline void pci_quirk_no_prefer_mmconf(void) { }
-+#endif
-+
- #ifdef CONFIG_PCI_BIOS
- extern void pci_pcbios_init(void);
- #else
-diff --git a/arch/x86/pci/common.c b/arch/x86/pci/common.c
-index 63105b29fbf5..7b17482ab71e 100644
---- a/arch/x86/pci/common.c
-+++ b/arch/x86/pci/common.c
-@@ -26,6 +26,9 @@ unsigned int pci_probe = PCI_PROBE_BIOS | PCI_PROBE_CONF1 | PCI_PROBE_CONF2 |
- 
- static int pci_bf_sort;
- int pci_routeirq;
-+#ifdef CONFIG_PCI_MMCONFIG
-+static bool pci_no_prefer_mmconf __ro_after_init;
-+#endif
- int noioapicquirk;
- #ifdef CONFIG_X86_REROUTE_FOR_BROKEN_BOOT_IRQS
- int noioapicreroute = 0;
-@@ -40,9 +43,20 @@ const struct pci_raw_ops *__read_mostly raw_pci_ext_ops;
- int raw_pci_read(unsigned int domain, unsigned int bus, unsigned int devfn,
- 						int reg, int len, u32 *val)
- {
-+	bool tried_mmconf = false;
-+
-+#ifdef CONFIG_PCI_MMCONFIG
-+	if (!pci_no_prefer_mmconf && raw_pci_ext_ops == &pci_mmcfg) {
-+		int ret = raw_pci_ext_ops->read(domain, bus, devfn, reg, len, val);
-+
-+		if (ret != -EINVAL)
-+			return ret;
-+		tried_mmconf = true;
-+	}
-+#endif
- 	if (domain == 0 && reg < 256 && raw_pci_ops)
- 		return raw_pci_ops->read(domain, bus, devfn, reg, len, val);
--	if (raw_pci_ext_ops)
-+	if (!tried_mmconf && raw_pci_ext_ops)
- 		return raw_pci_ext_ops->read(domain, bus, devfn, reg, len, val);
- 	return -EINVAL;
- }
-@@ -50,9 +64,20 @@ int raw_pci_read(unsigned int domain, unsigned int bus, unsigned int devfn,
- int raw_pci_write(unsigned int domain, unsigned int bus, unsigned int devfn,
- 						int reg, int len, u32 val)
- {
-+	bool tried_mmconf = false;
-+
-+#ifdef CONFIG_PCI_MMCONFIG
-+	if (!pci_no_prefer_mmconf && raw_pci_ext_ops == &pci_mmcfg) {
-+		int ret = raw_pci_ext_ops->write(domain, bus, devfn, reg, len, val);
-+
-+		if (ret != -EINVAL)
-+			return ret;
-+		tried_mmconf = true;
-+	}
-+#endif
- 	if (domain == 0 && reg < 256 && raw_pci_ops)
- 		return raw_pci_ops->write(domain, bus, devfn, reg, len, val);
--	if (raw_pci_ext_ops)
-+	if (!tried_mmconf && raw_pci_ext_ops)
- 		return raw_pci_ext_ops->write(domain, bus, devfn, reg, len, val);
- 	return -EINVAL;
- }
-@@ -455,6 +480,30 @@ void __init dmi_check_pciprobe(void)
- 	dmi_check_system(pciprobe_dmi_table);
- }
- 
-+#ifdef CONFIG_PCI_MMCONFIG
-+void __init pci_quirk_no_prefer_mmconf(void)
-+{
-+	/*
-+	 * Disallow this on 32-bit, where mmcfg serializes on pci_config_lock.
-+	 */
-+	if (IS_ENABLED(CONFIG_X86_32))
-+		pci_no_prefer_mmconf = true;
-+
-+	/*
-+	 * Some K8 systems advertise MMCONFIG but it fails for the northbridge.
-+	 */
-+	if (boot_cpu_data.x86_vendor == X86_VENDOR_AMD &&
-+	    boot_cpu_data.x86 == 0x0f)
-+		pci_no_prefer_mmconf = true;
-+
-+	/*
-+	 * Out of caution, only allow this for sufficiently new systems.
-+	 */
-+	if (dmi_get_bios_year() < 2015)
-+		pci_no_prefer_mmconf = true;
-+}
-+#endif
-+
- void pcibios_scan_root(int busnum)
- {
- 	struct pci_bus *bus;
-@@ -551,7 +600,10 @@ char *__init pcibios_setup(char *str)
- 	}
- #endif
- #ifdef CONFIG_PCI_MMCONFIG
--	else if (!strcmp(str, "nommconf")) {
-+	else if (!strcmp(str, "no_prefer_mmconf")) {
-+		pci_no_prefer_mmconf = true;
-+		return NULL;
-+	} else if (!strcmp(str, "nommconf")) {
- 		pci_probe &= ~PCI_PROBE_MMCONF;
- 		return NULL;
- 	}
-diff --git a/arch/x86/pci/direct.c b/arch/x86/pci/direct.c
-index a51074c55982..c2878321b0f6 100644
---- a/arch/x86/pci/direct.c
-+++ b/arch/x86/pci/direct.c
-@@ -264,8 +264,7 @@ void __init pci_direct_init(int type)
- {
- 	if (type == 0)
- 		return;
--	printk(KERN_INFO "PCI: Using configuration type %d for base access\n",
--		 type);
-+	printk(KERN_INFO "PCI: Configuration type %d available\n", type);
- 	if (type == 1) {
- 		raw_pci_ops = &pci_direct_conf1;
- 		if (raw_pci_ext_ops)
-diff --git a/arch/x86/pci/init.c b/arch/x86/pci/init.c
-index 0bb3b8b44e4e..f452adc25c37 100644
---- a/arch/x86/pci/init.c
-+++ b/arch/x86/pci/init.c
-@@ -13,6 +13,8 @@ static __init int pci_arch_init(void)
- 
- 	type = pci_direct_probe();
- 
-+	pci_quirk_no_prefer_mmconf();
-+
- 	if (!(pci_probe & PCI_PROBE_NOEARLY))
- 		pci_mmcfg_early_init();
- 
--- 
-2.55.0
-
+Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
