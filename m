@@ -1,119 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526717;
-	b=nPA06G1X4hEMY5dn86DLAtD8w2nTD+lTbh+x64zjA8/daZGN0+NmFz6ndQJaYzN2PCjs
-	 RKjdM4oC6+9NiBdcjnxMb5HpXMfb8DKzQvXD1DWBK+keu+VNL/g9WXEm9IfTWA5LzUc6R
-	 ZwLJEyt0ObK3W6eFWoM5SGX9bz0W2rjsEcnFEQ9x2MRuCI+x8Qarb2gIgqbfUJYcv3oHK
-	 OoLeiUA2ALqKB/bu1rPlihb1U6HdnfYxoMXZZl8XVQsH3aEB8vCwiRFOoz8dyBMPOkqum
-	 iYsKdqXM7lNznCXkkWXgvAW4yPURYNzblmNvAzpBDqJGInct0WyN03jjU58+p8j0Mxg==
+	t=1797526806;
+	b=k6nKiN/pFFkSX7pOvp8O9zCA6gE4aOQSLIu/MkB+CD57LR3Lqb6EVCnORz93wCcH6+ce
+	 iIR+J7quwGKQYVNxI5bdW9/QnpQdJ0rRVxicpIlw/YE5o4DvWy+ebSeuc99sjYXcmhFHF
+	 UXkrMP519xLsRgdxBaUyGplEXl7i39wD4BX7XfD4GnuBwfQN9K0WkgwBOXEz72SE/NO9d
+	 Rta5a23ImRwH1V6PGvEtoLJcp9LJSnydxMt4MrQVvhoBeQ121o3wAhgVDmr8GQnEOFOSA
+	 M3DlRe9iIA2ICivUD39DnQsDLA8V6/Bi6wR+jEVEPgKbVqCA6p+HMtf5CW/7JQ2+fcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526717;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 From:To:Cc:Subject:Date:Message-ID:X-Change-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=nPzAD1OdR3S3f+dMnb/14ijxxGy7ASeCOUtfavtMeik=;
-	b=VyZ1YskBqd9XdPZtSiaGTjDjwxT+UBaUmkMUqoA1EM2dEhr4eQ7trAMtaVvsK/cHBYDu
-	 s6VCuB41Y+oMKccAXDeNaHhBwqYa+ddzD+VEgoOmWc05gwHqGAMHEb/dx8RQzvVAewZ0s
-	 GNeaq3c1xo0tYshJ18R+iCyFTIxzxk0XePwu7L7OK9oJHeTDJYgo+KqsqwRVymTftgL92
-	 cfSz1POiIwNwAragdNpPhbhtZeF6tUP3I3TlbarrOxtcfASQ2IN/+6Bm51rWhuTbopo1w
-	 tWkD9clrwllOlnptkv4E4XEgxaIygqKSSxpBtiyHR0Pcypf/dcCML9mpQ0c/Zk6OJOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526806;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YCSUoQqxYx5ZA07h1eymJNo9pQW9s4X4wDKTP7k34zI=;
+	b=2Rpm5OTGRV+ZtIkz3LJddRSIFNK9ikDcdeWhHkuqCCf5Up0AC3P2D8Cb7vSBzpgEifw3
+	 Z/oWltdNBgm10y1iDnZyO9QNrRuU0TBajOChjTdazbP44rQTiSTc8rgqQDC+8ZuSK0rDq
+	 EqtoE1o1UjjJA242+N7xLEr1OsIgaOO0V1cCM3L668RAYJudaLnNbDqVbBlSAJzJs/vES
+	 aOImaGwMwaAWldbCbgnyqPLI8FNeoU1BN4Z/AptP2l0GKfjTFE0kBDwNbVPlOktViI0fd
+	 mG252HFN9enbrb5+dtz064UdGDjNfDikmB9/mqUrGyXCyO+SZ7Mjoigx7rd/UYlGm2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="dHnqt/1D";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pSmxL+KZ;
-	arc=none smtp.remote-ip=202.12.124.138
-Received: from flow-b3-smtp.messagingengine.com (flow-b3-smtp.messagingengine.com [202.12.124.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=Qlg5vn7K;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209DB606A33A
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:58:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 209DB606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B25606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:00:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2B25606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=dHnqt/1D;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pSmxL+KZ
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 9C7CE13002A6
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:58:36 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 11:58:36 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797526716; x=1797530316; bh=nP
-	zAD1OdR3S3f+dMnb/14ijxxGy7ASeCOUtfavtMeik=; b=dHnqt/1D2qU9B+E2oD
-	SEd4d2BR3SbbnoNFBiB1QFXZodMv+9yBI9qcEZQAQEyT2wXe0DwbqE8taLEseEG1
-	tGnNlnu1QrmSKzOlqbQRegYST+qdRK3fiECz5yoynUg7jI9jl3cAys2OpJQSw6Z4
-	Hyc3QWU6+CYVl9Z6idAB5DDS9yV2bSe+yr9YM8wF/TwtkNQsb2foRY71MzkK9hLF
-	UoDXG72GA85iV5dYzpiKTRA0X9obHFF1fT41xpvWTWuYv+8RfMf2nU0jpTmYIf6o
-	56aX2E2FXDPnYpc7AZTsnp+LF3J7nIpNKOx7Rk1L+L8wzyN4NyPsVrlsU+LPgJYe
-	zx/g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797526716; x=1797530316; bh=nPzAD1OdR3S3f+dMnb/14ijxxGy7
-	ASeCOUtfavtMeik=; b=pSmxL+KZiF0es5FjWwWg5xyw48vVZvS33rLTBjSBaR0+
-	BZi3kM0Zx14dNnm1u2TqFrKnTP531w9Gq6ADXzO3cTqTgQKMRkp6UTeWlFWd3gj0
-	zZ2rrH4FExMKELyDHTyZq3PVYsWNOigGmbSfN1Rm1dEDlrE+r2VQiNm+HFJwtnE3
-	uiIlXaC4suctBgGmnNOmJdeTbCssCA0EaTz9+E9NazyC5ymxBHDrih3I73y3jOz1
-	Q2SsoRj6NQqwvL9OlI9NtsDFdOi9FEkj+0xismgLckUQgH56NO/v5zaOOy+69lXC
-	XLrfL6Sa/YO44WDMjdRTKYymIv34Prlvm8NP0w1/ng==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797526716; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:dRCYEPzszq863uSjd+6lnEQxJhdkwWOEhBshegh+FFmYTaK
-	NWoky7998/dGIIkuTGWmEYAvG2GE8VtXhna0RJyvhSbiEJNrekq4KwWwrApxHQKM
-	dTjHl6WEtKbLTLozdPWVM4MFwYMD6OcDuTVi8J0fzWQkSeIvihRGDhTzU+Aw3vUO
-	0asvRhBg9UQwfXKJuC4ouFTGZzmrppbXb3eBiIfoIoQOjKdSQ6li4pHP+m21nIto
-	h8lRbQw+sJii4WKon42hn7zWbH4NxogfHi9LlnGMiVzF1Mowb5aQRqMeUIS/NrU+
-	x+MQByXLG2US7Ym+UwgTuoCv/GJNgo+zjSgD8NA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:bMg7ZravkixRfDWxnYyOvkeC8KFP2CX8efaeFU/hW5o=:J+9Fh5frvpHSTHzRF4l3SLZuxxAbwJv26oSN2Zfw9L8=;
-X-ME-Sender: <xms:uxQka47SfiVDnS00WzP95JoWhdxAEVHTtNxZWWxXoxsL_75GwABw8A>
-    <xme:uxQka0sOogJkw6AnIcA4_hZ6eyUvmI3CZVD2STbJBwrzgE5wepba6ocZAbZfDPHXu
-    BxBubluWo0qmSHToufph4dSJrWPTrRLusiAfvHGZhTMtaPLLmIHqAJZ>
-X-ME-Proxy-Cause: dmFkZTF4PCLMzVgg72j/gujFhdULU02LNA9bsVF9nphTNbStjg4+SDTDPb5chsVoyBhrZW
-    rl7Zrejig23AcYignvrQ0gbuOx8YmcRQZtMKd70Q+mUitsjcHvzjQFIHcQtNdKRfk3eL77
-    jFWPmHXN+ho6NbNqxWhnpSKpTLtr2FfeoZTtorqzCJTds//JyM6eSaXGORY7HmI+Mjl3Ld
-    2EdFf3pGLL9d7uE3gaqGEnwIBHpGP4oy1ZBCq0WnYI7Zlpdv0n3nxXwKRpC9xT6TADzYjD
-    aXGAAaN5nCvYMnFTELWAEFfWQXejziOAjgVBNwfq2yYitZlkIFjMH3q+5Wi4gQnFO1BlO/
-    5qEhYwxpuUlNACXiGAE2E0ps644MSEHFlG9PAZNgdgrzZPDQJikBsqlvdKYiKhz4LS9lga
-    fKbvRf73DSzRTiYJCuMGSeS4F4Xd0b9k6Sw9mzjhskqJeQ3Xp8QmgLykWfkYuLNf6DTIQl
-    GPyzpAh3tlbm6J/WwdxeNY9NPu5eLBjo0Cl/IDcCgc3ZR6WKa1D9ZnNmoxG8H6duKFazl2
-    7/H5ONyELgPfvAkFaBoB/j1XkLdZ18FLb167r5jocQiuW90RpAcLmUj7XQDvKOtMJ0EOVd
-    Ig7Y6rJnzJL215vFZ3V/Yo4JWQqAf143iGM0YXxHnzMnxvBAXNnz7+ADnpGg
-X-ME-Proxy: <xmx:uxQka-ekJot1AE0P24THwF8KZsEGTqcFeQq9D8JaIaWCT5ZvHYTDYw>
-    <xmx:uxQka4VBIVk2SCXCdXGCTKCFxD6WJDTwGPL9YVZGO3SUOeSB52lVuQ>
-    <xmx:uxQka3dtdf6-N2UzBylH8z9GyHKJV5edVuuUF-qkNamHBUb_Z36UXQ>
-    <xmx:uxQka0NGO1dSWO5kVwPXfukBYRBPHxoKG1c9_KiwfGxjpI9SJwRtPA>
-    <xmx:vBQka02w_sEtih9N7TayLFYRyypKpYvfXOpCQAtEik5mumFvzLmksVJj>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id CA32AB6006F; Thu, 17 Dec 2026 11:58:35 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-From: Josef Bacik <josef@bacik.io>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] io_uring/cancel: don't miss the last completion
-Date: Thu, 17 Dec 2026 16:54:49 +0000
-Message-ID: <20261217-b4-io-uring-iopoll-1-v1-1-cdbcaf0a04ff@bacik.io>
-X-Change-ID: 20261217-b4-io-uring-iopoll-1-116b8a43c940
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=Qlg5vn7K
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so7430615e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:00:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ionos.com; s=google; t=1797526804; x=1798131604; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YCSUoQqxYx5ZA07h1eymJNo9pQW9s4X4wDKTP7k34zI=;
+        b=Qlg5vn7KMan6MEVZ8GaUY/N5ZuS7D3cuY2UYjjvDqtkXsQkPAE7/TFtqtev/cyInJE
+         zn+8ky50aKTzvAA+PSdnfrSjpJq3wm9sRSk3IVvYa6R9SICcax0Z7LaZseqDwHfnrQb2
+         Y7dWp6V9i/9alAqBgtHCIkICkjv+1cyJToTEbK9H322KKVrD+M9PiWLnNc9oz3a1Hkv3
+         b9ZdrBcyBu4vV1pnX5PbhJu534W9gfM7U3jnDuzctXbO7D0MXMUeHNIDwWZlwoub7Mus
+         bCSU/27wXJ9ysINNH5YNLnDdQDRtbEmRtsSzVRGmoDqRuZRrnnupCSqvVqHDinY/puCS
+         qCMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797526804; x=1798131604;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YCSUoQqxYx5ZA07h1eymJNo9pQW9s4X4wDKTP7k34zI=;
+        b=NJPfrzYdDXrW8mufi0DAOX08bty7K2tMMO9ojobiufXyDUhIGSmTPffQx1/pa+dq82
+         6IQxjUfB0PWhLLVj+wFYKB2sEGe3upJi9dwsH+o41NOC7goe7NZE/LABhuJbHsNSKdGC
+         KBUMamxANE5i8GSztZNKZc7+ezeg2Vq8hToG7xqDX7vC/VBesWg6yb+huY/lXuCXftgh
+         HiX6OdnyECI2+ZpYLDX1qwjGJoDfNZEn4lxpSuI0UtB7WL2LcVKA7EUHY4FCdCStSggN
+         zVm6PLqiVExf2IJ1qZpncdZRrzZCrinz+32WcCxeSOI3VeDT+RgiVF1Y/R2g2074wsfo
+         8yig==
+X-Forwarded-Encrypted: i=1; AL+hErH2/mGBZBFvDJ82Ct01pHiQ88dTIJ8expIzw/Zds6yjIVMV/aFlHRA/TPiOgN0JZCDYwYHjVFnKyABbO/c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEveMsUHjScyIqZ+s1WyKe8mTpVEgwij5sOBfcysw760SAol7cw
+	M6wEABFiiET8mHN4A5ZgBHsVa9+Vph+GomPzoNX6QDWoAJZ4QYGTgPzoL/YxzMRKP3M=
+X-Gm-Gg: AZFdTZevJ/Mg/5xxBqS//6FSPTZ+nsvFIEWdsrlX41c5ufB10+X4bU/K+Y131V//OVe
+	OWC3xGRXIK6J8zqfTgI+Rk0JxlY8Jd0t/bv1lPk0mtkHcwIr4JyRqNEM9N6YcaiE4+vE0SPMc3F
+	4nSFffH/eqVrzoRrRFExnOID6l2N/qs7Cwm90Oc+/9pTjB++rWH9r7iNO95ae23BlIk/MYBOz7g
+	LtwlCjz9vDWoGMgEsFRBUU0zzd2b1lS4QEJktZnYv4ieK9P96s7pcgTKfQ5wfK4daKUZBItIt+P
+	xqSUsXj5vhiMz9YrOx/ueaP/jRAKAbcG69PhyK7UtF1phq+IYC8t83KaNUpKni94GGG3pGFsQe8
+	8qwaKvFm6tAm5rHQgjoN5KwEgCfR8WIXri52Jl4EGUk6WFzQqUSyeNJFWkQRa4NLYMUWPVmnzzz
+	CRqJGSHaHIQcKxjUL5Js7CeH3iK/tzJ1kQdsJRTXCHle8+JUFUZWkjkMx+Am43UuTpn034oY1VP
+	nxn/mmTPgd0z4zhqsWGGJLj58lZaLRkYPeZ0WoF0ieAG6cij51uWvFiW7dLZoNW68ge+ogg0wkj
+	EuQAT9f6GGSy95G5j/h/qaq0v58tCJZsrzTUysiIuvv9121epsqVrAlfgmDbOv8K7OsiREOC1RE
+	5TtjjY2ilxWAkejsk7LNLju44zuhzhix4QSiP0Oypq9QCSp5D3u4=
+X-Received: by 2002:a05:600c:e544:b0:4bc:13e7:f9f with SMTP id 5b1f17b1804b1-4bd9e0cc965mr37905265e9.23.1797526803766;
+        Thu, 17 Dec 2026 09:00:03 -0800 (PST)
+Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm14026552f8f.33.2026.12.17.09.00.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:00:03 -0800 (PST)
+From: Max Kellermann <max.kellermann@ionos.com>
+To: idryomov@gmail.com,
+	amarkuze@redhat.com,
+	xiubo.li@clyso.com,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Max Kellermann <max.kellermann@ionos.com>
+Subject: [PATCH v4 01/43] ceph: assert mdsc->mutex in __verify_registered_session()
+Date: Thu, 17 Dec 2026 17:59:13 +0100
+Message-ID: <20261217165956.2732454-2-max.kellermann@ionos.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217165956.2732454-1-max.kellermann@ionos.com>
+References: <20261217165956.2732454-1-max.kellermann@ionos.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,131 +101,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-If threads that share an IOPOLL ring exit with I/O running, one of them can
-hang forever.
+Its callers must hold mdsc->mutex, and this series adds several.  Let
+lockdep check that.
 
-An exiting thread checks if it has any requests left, reads how many are in
-flight, and then sleeps until that number changes.  With IOPOLL another
-thread can complete its requests.  If that completes the last one right
-between the check and the read, the number is already the final one.  It
-never changes again, so nobody wakes the thread up.
-
-Fix by reading the number before the check.
-
-Fixes: 044e5f30b3e0 ("io_uring/cancel: cancel and wait for all requests on process exit")
-Signed-off-by: Josef Bacik <josef@bacik.io>
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
-This is the third problem from my report:
+ fs/ceph/mds_client.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-https://lore.kernel.org/all/1797523181.64276328b089fe67@bacik.io/
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 3a208accd422..1e704151c675 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -1091,6 +1091,8 @@ static bool __have_session(struct ceph_mds_client *mdsc, int mds)
+ static int __verify_registered_session(struct ceph_mds_client *mdsc,
+ 				       struct ceph_mds_session *s)
+ {
++	lockdep_assert_held(&mdsc->mutex);
++
+ 	if (s->s_mds >= mdsc->max_sessions ||
+ 	    mdsc->sessions[s->s_mds] != s)
+ 		return -ENOENT;
+-- 
+2.53.0
 
-With the program below, 224 of 600 exits hang on mainline, and none with
-this.  I ran it in QEMU on x86_64 and arm64, on an NVMe disk with
-nvme.poll_queues=1.  A third of the runs had KASAN and lockdep.
-
-This is against mainline.
-
-/*
- * A process whose threads share an IOPOLL ring hangs on exit.
- *
- *	gcc -O2 -o iopoll-exit iopoll-exit.c -luring -pthread
- *	./iopoll-exit /dev/nvme0n1
- *
- * Only reads. Each hang leaves an unkillable process behind.
- */
-#define _GNU_SOURCE
-#include <err.h>
-#include <fcntl.h>
-#include <liburing.h>
-#include <pthread.h>
-#include <stdio.h>
-#include <sys/wait.h>
-#include <unistd.h>
-
-#define THREADS	4
-#define READS	16
-#define RUNS	100
-
-static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
-static pthread_barrier_t barrier;
-static struct io_uring ring;
-static char buf[4096] __attribute__((aligned(4096)));
-static int fd;
-
-static void *submit(void *stay)
-{
-	pthread_mutex_lock(&lock);
-	for (int i = 0; i < READS; i++)
-		io_uring_prep_read(io_uring_get_sqe(&ring), fd, buf, 4096, 0);
-	if (io_uring_submit(&ring) != READS)
-		errx(1, "submit failed");
-	pthread_mutex_unlock(&lock);
-	pthread_barrier_wait(&barrier);
-	while (stay)
-		pause();
-	return NULL;
-}
-
-static void child(void)
-{
-	pthread_t t;
-
-	if (io_uring_queue_init(THREADS * READS, &ring, IORING_SETUP_IOPOLL))
-		errx(1, "ring setup failed");
-	pthread_barrier_init(&barrier, NULL, THREADS);
-	for (int i = 1; i < THREADS; i++)
-		pthread_create(&t, NULL, submit, &ring);
-	submit(NULL);
-	_exit(0);
-}
-
-int main(int argc, char **argv)
-{
-	int hung = 0;
-
-	if (argc != 2)
-		errx(1, "usage: %s <block device>", argv[0]);
-	fd = open(argv[1], O_RDONLY | O_DIRECT);
-	if (fd < 0)
-		err(1, "open");
-
-	for (int run = 0; run < RUNS; run++) {
-		pid_t pid = fork();
-		int ms = 2000;
-
-		if (!pid)
-			child();
-		while (!waitpid(pid, NULL, WNOHANG) && (ms -= 10))
-			usleep(10000);
-		hung += !ms;
-	}
-	printf("%d of %d exits hung\n", hung, RUNS);
-	return !!hung;
-}
-
- io_uring/cancel.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/io_uring/cancel.c b/io_uring/cancel.c
-index e6be39161fbe0..bab7f9f8a5e82 100644
---- a/io_uring/cancel.c
-+++ b/io_uring/cancel.c
-@@ -680,12 +680,11 @@ __cold void io_uring_cancel_generic(bool cancel_all, struct io_sq_data *sqd)
- 		unsigned int state;
- 
- 		io_uring_drop_tctx_refs(current);
-+		/* read completions before checking for them, and cancelations */
-+		inflight = tctx_inflight(tctx, false);
- 		if (io_tctx_cancel_done(tctx, cancel_all, group_exit))
- 			break;
- 
--		/* read completions before cancelations */
--		inflight = tctx_inflight(tctx, false);
--
- 		if (!sqd) {
- 			xa_for_each(&tctx->xa, index, node) {
- 				/* sqpoll task will cancel all its requests */
----
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-change-id: 20261217-b4-io-uring-iopoll-1-116b8a43c940
