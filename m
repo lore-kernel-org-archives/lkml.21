@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797470445;
-	b=Jh+344/dKGi01SnfMLuxc+SNpgXsagPm3SVZ7R5obCygkCp+y11rDXLPs6bYhVlC7CBC
-	 D/vG1QOlgbOoNOL9uMvLXocVYOFYDBXyZ52cLrq0PnQ120pGxdTe6+T4RDfAwaILY1R1C
-	 3k0GqkX33Z5UCDiM55xtJsKgElWi5tmBsWCdN5J9uWUxWlXsgPQEdTFwZYHQWRGoJZjRW
-	 le7MqYF06JQ8YXEaRvVBsRpA0np22Donuy65U+22ZPwnsuYz0DSE5uuO5xQalSwn+7FPd
-	 sk4QX/AhO/J0UltScS5cRkvDfhqw7U1Doce9bb87sEfVxWFIDdslXQzuVtd8uaiB2DA==
+	t=1797470470;
+	b=FiAAdnStxkpxrTVwgEelQP9mFKhu3ueDuqwX0wXpFEe5nR8nPS+FvTXUz2i05yr4gbcg
+	 fsEudRwxW/Czwd5MqMREkQYb5d3XyG0lmu6Ca+XRAtJSCOaCZo1+UPXjwpVYxgD0YX+f1
+	 1LauXGQ0y81zjPfcNfskuGb042XDNVIxceO8MkGfUxBgc1gL/qI8345mh4xH6Hwpcqslx
+	 ri1RfOAfXOhqNrnwSANMxEuEhfiGzzBQfT1Vp6N2YZRuGX/T9jdCYKQ7RkCDTODKgu5pV
+	 YHWWKf7MfdBxDzSBlCR6Li0GhGWzPKuZgvOQcuqHTGCrdxONBzcXNqVQoC/qgZ1iC6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797470445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797470470;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kP0HATSc1xKA11Z2Z8BDWHJHho+EZUCjQ9H71GkzOj0=;
-	b=XE4zXGVkry00ByrA2eN2VT6rSZksVo09bU8FykDQukhV5UrA8clf0OLKF2TuYgHsNeZT
-	 PU+h/u7rGQteX6nDBDOgm5XvfBeJyBloKXtL97WP2qfLJ0E4nJWdAG17RbiSWuyJeKxdc
-	 U9EqBTkzpXqQCaY16PhodcxtyIYWf+WZXXYut/jpkMI/xddG0b8WwileEUjVgnmcp6ha7
-	 EGZ7qpq6ZZ7zvdNybyV53wEZ+6XoOCSMW/rBY9Lg0xeGQagmd+M4sHORIehKtNZVtYTVB
-	 uffPd8NTFauRh5fhrOfDzLp7YK/BWa9eKjgkDj211QPgYhH2UdkJiDqq0dP73XMgc+Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=pLGWsjeW7rcY6Uj7jDD9QqZx0AgrI280Qoto5ZSIrHI=;
+	b=s5u6N05OYlKPpslrUzkd+lctphshMH+JqcufdZsEqfG1NDnq7MAXVCizM5pTxPyqefne
+	 VZp6w087e2BDpPk1aS5cJHHrPSKHHxZ1l+qoQUHP5ieCFUBziEhd0EnLhugmCD+4CaEjd
+	 cxQsn53rvfsr1BqmUqbbzT3Hwo/SgpkUFVzqmlqE3S98/wvyDBwHZV+Wl6iEHcB9mjocw
+	 cy3to/Q/OkHqB/4MNvnSpbKGrZVV6hbHjsa8cZ38cVpizS/S/BHT1Evh+UHZRUnj48O8q
+	 pmgIa+QzbqUTpIsk7nysFyIX/6rqNwI5Y2QxMrj60Wp9ZQgATcmrlKVb8mgviy64R4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=docker.com;
-	spf=pass smtp.mailfrom=docker.com;
-	dkim=pass header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=J6fRmwwm;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tr8tPvJ2;
+	arc=none smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B0E5606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:20:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B0E5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=docker.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F794606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F794606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=J6fRmwwm
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so84760f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:20:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tr8tPvJ2
+Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71baaabbbb1so70029eaf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:21:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=docker.com; s=google; t=1797470443; x=1798075243; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kP0HATSc1xKA11Z2Z8BDWHJHho+EZUCjQ9H71GkzOj0=;
-        b=J6fRmwwmPq3BWJ/9aDjKX6wmwrbgrfBmWl6wfAE1RninsHS2CcQZLxX5jOMVYZwFtI
-         oheeSUDVXGo9AXq5g5EP7c+A5XAXi6J6Y53Urf07RxQwKFl0+k4JmDbQ/MxXx096p10+
-         BJDZiI8SaBA75coNtmqVxrbsDKdH91T+gFsCprqAPmDD97ysEY8DfwX74toYsBPNn5eZ
-         IMhVnASHNjiQtwzVMYeNY5jlREOubYaphdP2jiN7qMWUsQEktiDK1jDRa2ZSXxoGHRht
-         Za2xX/gZXQ0hw3vsIOC25etxskItT4g5gTTneED+zdcn3O3rka1G9bli+01YlXbxeCx3
-         LFwQ==
+        d=gmail.com; s=20260707; t=1797470469; x=1798075269; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pLGWsjeW7rcY6Uj7jDD9QqZx0AgrI280Qoto5ZSIrHI=;
+        b=Tr8tPvJ2gluUK9uwbEtI9vgDtk0eJF30m73yZNl0TLOhskIP4O2S9bWRroRLVpUXRu
+         zMzHT8GaoUec9fZVYB14EgToDJCqB4VTWYYVF2cKBfT5PZ7Qxyf9knYvUPAdB9+gTDLI
+         SMHwX8JQVYve+LTnT3mLkHdRzL8b22hGmyFaQ5Thvb3/bYObVazL3Hi0de8w0DUzT1iU
+         ErQ9AN5vcU3zR3mXh5/0kSy44UNXQQRJiJhrr3D3cEpvGq+qaQli9H6HMXHETi/zDBDC
+         +k33wvUHki8doFx+nNrdtNyzSGEXbXF5yu53pziXYxTRnb6yIyuHFXb307Xu60xu+SaD
+         jcHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797470443; x=1798075243;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kP0HATSc1xKA11Z2Z8BDWHJHho+EZUCjQ9H71GkzOj0=;
-        b=iRPzqjMGrUHC7RvsiPs4+bdPQGcSltOhQ7PxnpWHqnmV80gRUxZZk51pXfLAss5SHr
-         m/h/T9Dr3XcjbU3YC23VTQnHOdESwSQjK1PVTE29D1Rp4Y0w6kBYxO5tyBlvOIZQdEyy
-         GtgfHKNqxmP79NEy2W76bKuWNYd7QD9jNLhc1LXPsCsnELlasHxwnRyXx0ooYCQBt3Fl
-         yZ35qOpXe9HM0Bblm1WdLLrl02hbIyckRlNyPkPb4r0qXV2fvvmED5G/LPUPmQilJHVF
-         IooKpiwCNpPRZW4BpaSEek/JXFMrNjeZoepcxhGYN7/WcAy48pRMF/KxYuKUJvmjhgMP
-         AwnA==
-X-Gm-Message-State: AB4q+uEeqfA7TntbcaTJI4/jBHZjm5kTT1NOettj+atqyuBb3mGSo2gU
-	LKpbXFDRSJ3RW9GabazPG+KWcRfZ5lwEGgb1ipODyO3yuS224ezArJhQe9SSncR3jKHH6aoci/5
-	2pIg8W7E=
-X-Gm-Gg: AZFdTZc2LPE8hkeKcsBgp1PMzAl3rl0acVAmsOAOzdB7Oc6/2zz2HH9aTpodRheTixW
-	WY9JjQb0vb4pHIwmofWEuxuHbKIh7rwWkPOmPvGlokSJ0qyB2B4fs/RXMjiA/gsTOtvRmIWLMMj
-	BdrdTfcZYlXSSx3WKo4a0w2/lc6BGk1wOYNsNbdptFSFr1dDjRAy+t7MALQ0tHp7gnlGbJ+IspU
-	Iwp/8ofAVosdb5XgzO7chTxcIs4rIvwwXIIZeH/b8XNRHd7nLD0CvXff2jlOJPRg1TWfRokg4wU
-	whJM7q0Ds0mFYP48JdXrodyktufIanHAoQBptWwjbpmiZmL/d/5bMyzSLW9Dq/kH6YetQfKZVqI
-	3zbZ9nldd0NZfCA0EBOm65Ym/Dj10dDZIWbln5MxeWZBUh3TA0x5kTi4WSYs0id13ieh8VOz1Hh
-	94QqCrkE1Ru3fiWQAvfIV+g8cJTgwBYRcULeNYjgzXd5Ps8s4wlrhqUMW9A22qexbDEUCe8LqsJ
-	9IY+MY2uZSyLmcBWDop3/yWljDIXaPcJfmDFDsC3Pl85xWvGLmpsp8jC2aII2a8yNFY4Waswg6R
-	7yjI4Oj0a/bXwdIxtWByt8/0iTS3qB8agevKPu7kMCwHo10yw/WHGibm1XH0KlOLfYfOrrR6k5d
-	JxSMk2IRlTP9s+A==
-X-Received: by 2002:adf:e002:0:20b0:4eb:e7ec:4119 with SMTP id ffacd0b85a97d-4ec1d0dc64bmr298194f8f.22.1797470442847;
-        Wed, 16 Dec 2026 17:20:42 -0800 (PST)
-Received: from F7R9GP321C.fritz.box ([2a02:8108:8388:6600:9cb4:b033:e832:a0bd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm8908332f8f.41.2026.12.16.17.20.40
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 17:20:41 -0800 (PST)
-From: Gao Xiang <xiang.gao@docker.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: LKML <linux-kernel@vger.kernel.org>,
-	Gao Xiang <xiang.gao@docker.com>
-Subject: [PATCH] docs: erofs: fix text style and formatting
-Date: Thu, 17 Dec 2026 02:20:38 +0100
-Message-ID: <20261217012038.11996-1-xiang.gao@docker.com>
-X-Mailer: git-send-email 2.54.0
+        d=1e100.net; s=20260707; t=1797470469; x=1798075269;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=pLGWsjeW7rcY6Uj7jDD9QqZx0AgrI280Qoto5ZSIrHI=;
+        b=1cW4UXZW3l/D4RPndRkgu9pkUdp83xdfKTsNo+bP7BiYRIhAr5m5viub0FGJkdkNOB
+         2RB2M5rU5od02az+ZZzFUJqMrwhB4qltkRJkDNiQRLhKhMoHh4iuAVoa5rd/qFCH0VqX
+         ZX5t7TOR2svlvhTNnrlssh6847xyJlMc7rYDjqYhkuYqz66HeKo9fkIEx5hmMK6r22nF
+         icUZH+NIgbJmmCYyMRTluXg8SR8iWL8pKttwdFOBXLUiwDco8Ag9WHSCNn0yrIMZ8KUc
+         E11e38T2Z3Oc5mFGvCxZzDCEB40DEsjDCMY/osdJEaRa6F9rqVqIvJr4+XdxSCFpqre5
+         tkCQ==
+X-Forwarded-Encrypted: i=1; AL+hErETf9NZ4zbTIZrsYv20I8YDEOCsjiRYvOveBOxPeDKArbMN3MejuCcvUHxV7Ez6WqkPmoznoex/koCcSx8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEr1xjWc7VjSjiVdpi3uhEILTdudSnuXBsf5IbTOeDI53hI9xu
+	6mi6UvLfUr2RsnQpCtqSV94Bj80Q2E2uSJ7JqrjoSFDQlv8ZNGzup3DY
+X-Gm-Gg: AZFdTZc8nOZ0FCodmztlvUO4PfYnYku3nEpmptZNKbhs2i2Su5qpAUn+T9vxe8xyyBv
+	zZuw0EWNnDSndarhShMjGpyTRvm+YvjJPuVoPLDxwX8r5+NGgmgDfJHdw8tqYIgReclgkQt9p7/
+	Y6ot1FVarKOdFmrWM2MV73n4jypjCRlJPZpcozf9gzcpeIDOrdKwbl7x6IM9R4HYoO+hPGefQfk
+	z4oMClQWNdGCMPG7Fj8GzG6NREKWSGXfcArWn1eLl3tdEr57RwL8ulwRAiQcEaQwcLR5+1a/vCs
+	bhPH9LFf1YESg4YGusJ0sbehu+3iY9OQdycTD/dN8RYZ6RZgRR1j59lO7L/kMHRk5KiX98qV6/v
+	6EkkwWJKmg8WFoCgiL6X8GHxdZ+vwYhUjtJpmlpy2vjpu9f1POA/Vzcpty9EoALoPepsj2S9/ii
+	DxzAcD+41M66Fh+mUYBbwP8Reki+NOg91gLXzGDuoB0szIM2c6r0LOPKv09IFDXUig26vjrMWjd
+	BJYSIZre4Ocv5KggDHNdayVfzJp5CgxJGOQiKUSeBLtMLjo+1KxZqIymfvM6hPtWQ/e9o4feKNY
+	2mgTjjEG7AHl2BttiIsmymFdpI7AE5abGrQ9+35YGXnbAA==
+X-Received: by 2002:a05:6820:824:b0:719:1803:3134 with SMTP id 006d021491bc7-725d55312a0mr312076eaf.17.1797470468985;
+        Wed, 16 Dec 2026 17:21:08 -0800 (PST)
+Received: from [192.168.18.164] ([2600:8804:5716:d800::d500])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961a9568sm7073086a34.16.2026.12.16.17.21.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 17:21:08 -0800 (PST)
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Date: Wed, 16 Dec 2026 19:21:04 -0600
+Subject: [PATCH] wifi: mt76: mt7615: don't update the regulatory domain
+ while stopped
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,393 +92,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-rbrue-sheldon-upstreaming-mt7615-regd-suspend-v1-1-8d3cf7622224@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NUQqDMAwA0KuUfBuwSjvsVcY+qo01MGtJ7BiId
+ x/sXeBdoCRMCsFcIPRh5aNAMLYzsGyxZEJOEAwM/eCt7R3KLI1QN3qno2CregrFnUvG/Xx461A
+ oJ9SmlUrC2bk4jtPkF7tCZ6AKrfz9f8/Xff8ARB4TQH8AAAA=
+X-Change-ID: 20261105-rbrue-sheldon-upstreaming-mt7615-regd-suspend-b55a33996c1f
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Xiong Huang <xiong.huang@mediatek.com>
+Cc: Ming Yen Hsieh <mingyen.hsieh@mediatek.com>, 
+ linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Ryan Brue <ryanbrue.dev@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797470467; l=2942;
+ i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
+ bh=+eJ9SMyOt2NH/gdN/a0Wrwm1pBMSIst3+Q8C1ADNOts=;
+ b=Lalq599LDERebkb3IAF4k19oMC0f39qYbQEpSWx+X8hp3ENTKAG5GlvmPYbiljYxG2rYnF6O0
+ E5XSWwytLjUBBKqZk4DOLzMXOdOn42WIp2CYV/ErwouDQhQDHhuGw2j
+X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
+ pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 
-- Clean up the overview wording, list indentation, and line wrapping
+On system suspend, cfg80211 can call mt7615_regd_notifier() after the
+bus suspend (mt7663s_suspend() on SDIO) has put the firmware into HIF
+suspend. The PSE barrier read after the first rate power batch then
+never gets an answer, and resume waits on the MCU mutex until the 20
+second MCU timeout. Skip the commands while the phy isn't running, and
+send them from mt7615_resume() as mt7615_start() already does.
 
-- Fix the table headers and emphasis, and keep the shared xattr diagram
-  within its list item
-
-Signed-off-by: Gao Xiang <xiang.gao@docker.com>
+Fixes: 14a7ba034fcd ("wifi: mt76: mt792x: add PSE handling barrier for the large MCU cmd")
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
- Documentation/filesystems/erofs.rst | 299 ++++++++++++++--------------
- 1 file changed, 151 insertions(+), 148 deletions(-)
+Tested on an MT7663 SDIO module (Fire TV Stick 3rd gen; v7.4-rc7 plus
+the stick's platform patches and our other, unsent mt7663s suspend
+fixes), Wi-Fi connected. With WoWLAN off and without this patch,
+mt7663s's resume was still blocked when the 15 s watchdog fired, in 2 of
+2 pm_test=devices cycles; with it, 3 of 3 resumed at once. 4 of 4 WoWLAN
+wakes still work, and a trace of one showed both commands sent from
+mt7615_resume() and answered. mt7921 avoids the same race since
+d0a2bc5fe712.
 
-diff --git a/Documentation/filesystems/erofs.rst b/Documentation/filesystems/erofs.rst
-index 7f4d55077848..2fcf574e5e7b 100644
---- a/Documentation/filesystems/erofs.rst
-+++ b/Documentation/filesystems/erofs.rst
-@@ -7,10 +7,10 @@ EROFS - Enhanced Read-Only File System
- Overview
- ========
+This patch was developed with the help of an LLM coding assistant.
+---
+ drivers/net/wireless/mediatek/mt76/mt7615/init.c | 5 +++++
+ drivers/net/wireless/mediatek/mt76/mt7615/main.c | 5 +++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/init.c b/drivers/net/wireless/mediatek/mt76/mt7615/init.c
+index e6685c51fa6e..9e47d09002fc 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7615/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7615/init.c
+@@ -350,6 +350,10 @@ mt7615_regd_notifier(struct wiphy *wiphy,
  
--EROFS (Enhanced Read-Only File System) is a modern, efficient, and secure
--read-only kernel filesystem designed for various use cases including immutable
--system images, container images, application sandbox images, and dataset
--distribution.
-+EROFS (Enhanced Read-Only File System) is a read-only Linux kernel filesystem
-+designed for immutable images. Typical uses include system and container
-+images, application sandbox images, VM snapshots and templates, as well as
-+dataset distribution.
+ 	mt7615_mutex_acquire(dev);
  
- An immutable image filesystem can be regarded as an enhanced archive format
- which allows golden images to be built once and mounted everywhere -- images are
-@@ -32,61 +32,61 @@ space efficiency while maintaining high performance.
- 
- In short, EROFS aims to be a better fit for the following scenarios:
- 
-- - As part of a secure immutable storage solution, where it needs to be
--   immutable and bit-for-bit identical to the official golden image for
--   each individual copy, in order to meet security, data sharing, and/or
--   other requirements;
-+- As part of a secure immutable storage solution, where it needs to be
-+  immutable and bit-for-bit identical to the official golden image for
-+  each individual copy, in order to meet security, data sharing, and/or
-+  other requirements;
- 
-- - Minimizing storage overhead with guaranteed end-to-end performance
--   by using compact (meta)data layout, optimized transparent data compression,
--   deduplication and direct access, especially for those embedded devices with
--   limited memory and high-density hosts with numerous containers.
-+- Minimizing storage overhead with guaranteed end-to-end performance
-+  by using compact (meta)data layout, optimized transparent data compression,
-+  deduplication and direct access, especially for those embedded devices with
-+  limited memory and high-density hosts with numerous containers.
- 
- Here is the list of highlights:
- 
-- - Little endian on-disk design with 48-bit block addressing, supporting up
--   to 1 EiB filesystem capacity with 4 KiB block size;
-+- Little endian on-disk design with 48-bit block addressing, supporting up
-+  to 1 EiB filesystem capacity with 4 KiB block size;
- 
-- - Two compact inode metadata layouts for space and performance efficiency:
-+- Two inode layouts for space efficiency and fast access:
- 
--   ========================  ========  ======================================
--                             compact   extended
--   ========================  ========  ======================================
--   Inode core metadata size  32 bytes  64 bytes
--   Max file size             4 GiB     16 EiB (also limited by max. vol size)
--   Max uids/gids             65536     4294967296
--   Nanosecond timestamps     no        yes
--   Max hardlinks             65536     4294967296
--   ========================  ========  ======================================
-+  ========================  ========  ======================================
-+  Field                     compact   extended
-+  ========================  ========  ======================================
-+  Inode core metadata size  32 bytes  64 bytes
-+  Max file size             4 GiB     16 EiB (also limited by max. vol size)
-+  Max uids/gids             65536     4294967296
-+  Nanosecond timestamps     no        yes
-+  Max hardlinks             65536     4294967296
-+  ========================  ========  ======================================
- 
-- - Support tailpacking inline data for better space efficiency and reduce
--   unneeded I/O amplification;
-+- Support tailpacking inline data for better space efficiency and reduce
-+  unneeded I/O amplification;
- 
-- - Block-based and file-backed distribution are both supported;
-+- Block-based and file-backed distribution are both supported;
- 
-- - Multiple devices to reference external data blobs: inode data can be
--   optionally placed into external blobs, which enables image layering and data
--   sharing among different filesystems;
-+- Multiple devices to reference external data blobs: inode data can be
-+  optionally placed into external blobs, which enables image layering and data
-+  sharing among different filesystems;
- 
-- - Inline and shared extended attributes with an optional bloom filter that
--   speeds up negative extended attribute lookups;
-+- Inline and shared extended attributes with an optional bloom filter that
-+  speeds up negative extended attribute lookups;
- 
-- - POSIX.1e ACLs by using extended attributes;
-+- POSIX.1e ACLs by using extended attributes;
- 
-- - Transparent data compression as an option: Supported algorithms (LZ4,
--   MicroLZMA, DEFLATE and Zstandard) can be selected on a per-inode basis.
--   Both the on-disk metadata and decompression runtime have been heavily
--   optimized to minimize the overhead for better performance.
-+- Transparent data compression as an option: Supported algorithms (LZ4,
-+  MicroLZMA, DEFLATE and Zstandard) can be selected on a per-inode basis.
-+  Both the on-disk metadata and decompression runtime have been heavily
-+  optimized to minimize the overhead for better performance.
- 
-- - Merging tail-end data into a special inode as fragments;
-+- Merging tail-end data into a special inode as fragments;
- 
-- - Chunk-based deduplication and rolling-hash compressed data deduplication;
-+- Chunk-based deduplication and rolling-hash compressed data deduplication;
- 
-- - Direct I/O and FSDAX support on uncompressed inodes for use cases such as
--   secure containers, loop devices, and ramdisks that do not need page caching;
-+- Direct I/O and FSDAX support on uncompressed inodes for use cases such as
-+  secure containers, loop devices, and ramdisks that do not need page caching;
- 
-- - Page cache sharing among inodes with identical content fingerprints on
--   the same machine.
-+- Page cache sharing among inodes with identical content fingerprints on
-+  the same machine.
- 
- For more detailed information, please refer to our documentation site:
- 
-@@ -106,6 +106,8 @@ linux-erofs mailing list:
- Mount options
- =============
- 
-+===================    =========================================================
-+Option                 Description
- ===================    =========================================================
- (no)user_xattr         Setup Extended User Attributes. Note: xattr is enabled
-                        by default if CONFIG_EROFS_FS_XATTR is selected.
-@@ -113,9 +115,9 @@ Mount options
-                        by default if CONFIG_EROFS_FS_POSIX_ACL is selected.
- cache_strategy=%s      Select a strategy for cached decompression from now on:
- 
--		       ==========  =============================================
--                         disabled  In-place I/O decompression only;
--                        readahead  Cache the last incomplete compressed physical
-+                       ==========  =============================================
-+                       disabled    In-place I/O decompression only;
-+                       readahead   Cache the last incomplete compressed physical
-                                    cluster for further reading. It still does
-                                    in-place I/O decompression for the rest
-                                    compressed physical clusters;
-@@ -123,7 +125,7 @@ cache_strategy=%s      Select a strategy for cached decompression from now on:
-                                    physical clusters for further reading.
-                                    It still does in-place I/O decompression
-                                    for the rest compressed physical clusters.
--		       ==========  =============================================
-+                       ==========  =============================================
- dax={always,never}     Use direct access (no page cache).  See
-                        Documentation/filesystems/dax.rst.
- dax                    A legacy option which is an alias for ``dax=always``.
-@@ -133,15 +135,16 @@ directio               (For file-backed mounts) Use direct I/O to access backing
- domain_id=%s           Specify a trusted domain ID. Filesystems sharing the same
-                        domain ID can share page cache across mounts when inode
-                        page sharing is enabled. (not shown in mountinfo output)
--fsoffset=%llu          Specify block-aligned filesystem offset for the primary device.
--inode_share            Enable inode page sharing for this filesystem.  Inodes with
--                       identical content within the same domain ID can share the
--                       page cache.
--source=%s              (For file-backed mounts) Specify the backing image as a path
--                       or as an already-opened file descriptor.
--superblock_share       (For file-backed mounts) Share the superblock when the same
--                       backing file is mounted more than once with compatible
--                       options.  Remount is not allowed on shared superblocks.
-+fsoffset=%llu          Set the primary device's block-aligned filesystem offset.
-+inode_share            Enable inode page sharing for this filesystem.  Inodes
-+                       with identical content within the same domain ID can
-+                       share the page cache.
-+source=%s              (For file-backed mounts) Specify the backing image as a
-+                       path or as an already-opened file descriptor.
-+superblock_share       (For file-backed mounts) Share the superblock when the
-+                       same backing file is mounted more than once with
-+                       compatible options.
-+                       Remount is not allowed on shared superblocks.
- ===================    =========================================================
- 
- File-backed mounts
-@@ -233,97 +236,97 @@ extended attributes.  Both can also be located in a special hidden inode
- called "metabox" (v6.17+), which provides a unified way to compress inode and
- xattr metadata:
- 
-- 1. Inode metadata view
--
--    Each valid inode is aligned to a 32-byte inode slot, matching the
--    size of a compact inode.  Inodes can be stored either inside or outside
--    the metabox inode, with a flag in the nid indicating whether they are
--    stored inside.
--
--    For inodes not in the metabox, each inode can be located directly
--    using the following formula::
--
--         inode physical position = meta_blkaddr * block_size + 32 * nid
--
--    ::
--
--                                 |-> aligned with 8B
--                                            |-> followed closely
--     + meta_blkaddr blocks                                      |-> another slot
--       _____________________________________________________________________
--     |  ...   | inode |  xattrs  | extents  | data inline | ... | inode ...
--     |________|_______|(optional)|(optional)|__(optional)_|_____|__________
--              |-> aligned with the inode slot size
--                   .                   .
--                 .                         .
--               .                              .
--             .                                    .
--           .                                         .
--         .                                              .
--       .____________________________________________________|-> aligned with 4B
--       | xattr_ibody_header | shared xattrs | inline xattrs |
--       |____________________|_______________|_______________|
--       |->    12 bytes    <-|->x * 4 bytes<-|               .
--                           .                .                 .
--                     .                      .                   .
--                .                           .                     .
--            ._______________________________.______________________.
--            | id | id | id | id |  ... | id | ent | ... | ent| ... |
--            |____|____|____|____|______|____|_____|_____|____|_____|
--                                            |-> aligned with 4B
--                                                        |-> aligned with 4B
--
--    Inodes can be 32 or 64 bytes, distinguished by the i_format field common
--    to both formats::
--
--        __________________               __________________
--       |     i_format     |             |     i_format     |
--       |__________________|             |__________________|
--       |        ...       |             |        ...       |
--       |                  |             |                  |
--       |__________________| 32 bytes    |                  |
--                                        |                  |
--                                        |__________________| 64 bytes
--
--    Xattrs, extents, and inline data follow the corresponding inode with
--    proper alignment.  Their presence depends on the inode's datalayout.
--    Five data layouts are currently supported:
--
--    ==  ====================================================================
--     0  Flat inode data without inline data (no extents)
--     1  Encoded inode
--     2  Flat inode data with inline tail data (no extents)
--     3  Encoded inode (compact indexes)
--     4  Chunk-based file (v5.15+)
--    ==  ====================================================================
--
--    The size of the optional xattrs is indicated by i_xattr_count in the inode
--    header.  Large xattrs or xattrs shared by many files can be stored in
--    shared xattr metadata rather than inlined immediately after the inode.
--
--    For inodes in the metabox, the remaining nid bits identify the inode slot
--    within the metabox's inode address space.  This data is read through the
--    metabox inode, with decompression as needed.  The metabox inode itself is
--    located outside the metabox and is identified by metabox_nid in the
--    superblock.
--
-- 2. Shared xattrs metadata view
--
--    The shared xattr metadata view is similar to the inode metadata view.
--    It starts at the block indicated by xattr_blkaddr, with entries stored
--    sequentially on 4-byte boundaries.  Shared xattrs are stored either all
--    inside or all outside the metabox; this metadata view cannot be selected
--    individually for each entry.
--
--    Each shared xattr can be located using the following formula::
--
--         xattr offset = xattr_blkaddr * block_size + 4 * xattr_id
--
--    When COMPAT_SHARED_EA_IN_METABOX feature is enabled, this offset is within
--    the metabox inode's address space.  Otherwise, it is a physical position
--    in the filesystem image.
--
--::
-+1. Inode metadata view
++	/* the firmware may be suspended; start and resume send it again */
++	if (!test_bit(MT76_STATE_RUNNING, &mphy->state))
++		goto out;
 +
-+   Each valid inode is aligned to a 32-byte inode slot, matching the
-+   size of a compact inode.  Inodes can be stored either inside or outside
-+   the metabox inode, with a flag in the nid indicating whether they are
-+   stored inside.
-+
-+   For inodes not in the metabox, each inode can be located directly
-+   using the following formula::
-+
-+        inode physical position = meta_blkaddr * block_size + 32 * nid
-+
-+   ::
-+
-+                                |-> aligned with 8B
-+                                           |-> followed closely
-+    + meta_blkaddr blocks                                      |-> another slot
-+      _____________________________________________________________________
-+    |  ...   | inode |  xattrs  | extents  | data inline | ... | inode ...
-+    |________|_______|(optional)|(optional)|__(optional)_|_____|__________
-+             |-> aligned with the inode slot size
-+                  .                   .
-+                .                         .
-+              .                              .
-+            .                                    .
-+          .                                         .
-+        .                                              .
-+      .____________________________________________________|-> aligned with 4B
-+      | xattr_ibody_header | shared xattrs | inline xattrs |
-+      |____________________|_______________|_______________|
-+      |->    12 bytes    <-|->x * 4 bytes<-|               .
-+                          .                .                 .
-+                    .                      .                   .
-+               .                           .                     .
-+           ._______________________________.______________________.
-+           | id | id | id | id |  ... | id | ent | ... | ent| ... |
-+           |____|____|____|____|______|____|_____|_____|____|_____|
-+                                           |-> aligned with 4B
-+                                                       |-> aligned with 4B
-+
-+   Inodes can be 32 or 64 bytes, distinguished by the i_format field common
-+   to both formats::
-+
-+       __________________               __________________
-+      |     i_format     |             |     i_format     |
-+      |__________________|             |__________________|
-+      |        ...       |             |        ...       |
-+      |                  |             |                  |
-+      |__________________| 32 bytes    |                  |
-+                                       |                  |
-+                                       |__________________| 64 bytes
-+
-+   Xattrs, extents, and inline data follow the corresponding inode with
-+   proper alignment.  Their presence depends on the inode's datalayout.
-+   Five data layouts are currently supported:
-+
-+   ==  ====================================================================
-+    0  Flat inode data without inline data (no extents)
-+    1  Encoded inode
-+    2  Flat inode data with inline tail data (no extents)
-+    3  Encoded inode (compact indexes)
-+    4  Chunk-based file (v5.15+)
-+   ==  ====================================================================
-+
-+   The size of the optional xattrs is indicated by i_xattr_count in the inode
-+   header.  Large xattrs or xattrs shared by many files can be stored in
-+   shared xattr metadata rather than inlined immediately after the inode.
-+
-+   For inodes in the metabox, the remaining nid bits identify the inode slot
-+   within the metabox's inode address space.  This data is read through the
-+   metabox inode, with decompression as needed.  The metabox inode itself is
-+   located outside the metabox and is identified by metabox_nid in the
-+   superblock.
-+
-+2. Shared xattrs metadata view
-+
-+   The shared xattr metadata view is similar to the inode metadata view.
-+   It starts at the block indicated by xattr_blkaddr, with entries stored
-+   sequentially on 4-byte boundaries.  Shared xattrs are stored either all
-+   inside or all outside the metabox; this metadata view cannot be selected
-+   individually for each entry.
-+
-+   Each shared xattr can be located using the following formula::
-+
-+        xattr offset = xattr_blkaddr * block_size + 4 * xattr_id
-+
-+   When COMPAT_SHARED_EA_IN_METABOX feature is enabled, this offset is within
-+   the metabox inode's address space.  Otherwise, it is a physical position
-+   in the filesystem image.
-+
-+   ::
+ 	if (chandef->chan->flags & IEEE80211_CHAN_RADAR)
+ 		mt7615_dfs_init_radar_detector(phy);
  
-                            |-> aligned by  4 bytes
-     + xattr_blkaddr blocks                     |-> aligned with 4 bytes
-@@ -335,7 +338,7 @@ Directories
- -----------
- All directories are now organized in a compact on-disk format. Note that
- each directory block is divided into index and name areas in order to support
--random file lookup, and all directory entries are _strictly_ recorded in
-+random file lookup, and all directory entries are *strictly* recorded in
- alphabetical order in order to support improved prefix binary search
- algorithm (could refer to the related source code).
+@@ -358,6 +362,7 @@ mt7615_regd_notifier(struct wiphy *wiphy,
+ 		mt76_connac_mcu_set_rate_txpower(mphy);
+ 	}
  
++out:
+ 	mt7615_mutex_release(dev);
+ }
+ 
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/main.c b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
+index f526e86021b2..9c8b75ca1de2 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7615/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
+@@ -1334,6 +1334,11 @@ static int mt7615_resume(struct ieee80211_hw *hw)
+ 					    mt76_connac_mcu_set_suspend_iter,
+ 					    phy->mt76);
+ 
++	if (mt7615_firmware_offload(dev)) {
++		mt76_connac_mcu_set_channel_domain(phy->mt76);
++		mt76_connac_mcu_set_rate_txpower(phy->mt76);
++	}
++
+ 	timeout = mt7615_get_macwork_timeout(dev);
+ 	ieee80211_queue_delayed_work(hw, &phy->mt76->mac_work, timeout);
+ 
+
+---
+base-commit: 54916b1cd6f675f1161025f314e1323a36ff40da
+change-id: 20261105-rbrue-sheldon-upstreaming-mt7615-regd-suspend-b55a33996c1f
+
+Best regards,
 -- 
-2.54.0 (Apple Git-157)
+Ryan Brue <ryanbrue.dev@gmail.com>
 
