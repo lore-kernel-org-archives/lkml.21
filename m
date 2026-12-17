@@ -1,97 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518133;
-	b=rxvMG7H6V2M+AJJjAklNmZVLO2TanlkJ3hVvuzbAZPFj3clLLxJAUJwIozNfgnyuPstg
-	 fluOH/pD5684PK6d0iT+pqGZbL8A9UhfQOLMDBp2PBYBX2wDOHUNExXLCZD274qt8UeJG
-	 rWRyoJowyjVCoT6cURkFKyMdvzu+kiOoW3BHWG6Z9eyNBSGB5Emr8tqdAAllU4b9SUjCu
-	 dTASDAlaQnCzD84mP7Ags40ksk1N9hLJRDjm8q7YkGQ0AuHYVac9Dft2WJCpoJnDfy9sb
-	 B3RTcL3rVfDSfrKAmu7HwQnsbFnFHMVEbuiqhytv8XQQ0YWHDrZENbLSgwpXYRE11kg==
+	t=1797518154;
+	b=2ez2L4YWX+zADJHEYJPhEEpI03f3Ha4p9l9X6Y7grnxtq3FWEmjmBFrtHrwlMKrTK39Q
+	 nj95TUxeI1tUXldTn044vBI9Q9k2UVlluS965U0DayTy6aT4UrbYwyW5sOv86gBPstTLc
+	 8vIaPN30b+fsClFmdwsY+gN89jtvY3SUruZc7h2teoL8spuWFr91W1JeYRBAmTj3zFCbH
+	 Bq/LjDa6WlD9eEXzUmJApZxkjJxK+graUXE2cvGNzpL0y2trdi/YOaK3EHqv3rRiWUxc/
+	 zWmfKPN0YbX9OBNuW4R4fIqJffIiOFUl8o0VUKP6ifEBE2ONt4RTqN/YeWVVkRxgTbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518133;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
-	b=yyMCA7t+UIv0OFGg/Uyqs5nahYuOTecWR8XS/BZ1r1VsmywYXWdpl8ZaOnbTk0UfHKz0
-	 OGPwOh1c06f0AP7nqlKgPR6uQK+8/s0a5TDZhHPpEWn0f10I2lTYj8dQ5mmdcwIBJrVsH
-	 YP+F5aQgvUvyslCGaAivf3mXXaePefVQXJ5lJBHPtfiH3c89/rAXIa42nDi4EiAQ69wXR
-	 Oo2bDekyNVXBWEvpmrd1I9EYwueQ7gerLJaMNVB8GlKT+ruvKhwByY0S9ru/BSiKlwD/e
-	 sPSK+NJ71bgoVCiqPVjVgNiR/j3atSPikfbjrRmNKOCDUS/J7ge90c8t1RM/a+uFjZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518154;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Y8qkZcg3hqnLU3fmk9rBFmTvm6uDqw0hxoMz5Qrkbjo=;
+	b=ycDwnXQYskxXvXmnAQpZbvYvX9NWYsn/Lo2Ryb4qJh5XjRPaPuDILfdYgiGhkTvlWwN3
+	 ktTwBDgNz2NX4Qua9W4qXu8y+fsJ7QI8F7lvLIY9U1xOq405+Df1dsDNyVI8YgFdVQfBb
+	 CrL0d5v6hBNisMkOWceNDcLdmm9X/tGSvzxPIWoiSlNGPcI9mYjg3r7P5RDdpq0ODTEcl
+	 8FFpha/ezDyfbs4TDln8egjAwUQr6sgP3QArmlbcJyvFSDZDPDbzrY7sO3sLQSml9+K6F
+	 QMT+HWmfMQAkNpas7zsv10frhV8Cv2L76fLRKo5lM1Jmnu6fgNUQJ5QQmJ9UoNkDxrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fkJ1aYnD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f0rW7Lmm;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=CvwrXCPk;
+	arc=none smtp.remote-ip=212.27.42.5
+Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED0F606A32C;
-	Thu, 17 Dec 2026 14:35:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED0F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803FB606A31D;
+	Thu, 17 Dec 2026 14:35:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 803FB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fkJ1aYnD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f0rW7Lmm
-Date: Thu, 17 Dec 2026 15:35:28 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797518131;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
-	b=fkJ1aYnDVW2p+8KSNU6lcFrsJTWyYHZ5ayGF1MGUF8qmrmU/jIsHvMysGLjdsjoRQ5Mxh1
-	QNbf/Zv/HsI07Hs8fbFW1fTY+FjNTbU3mXkCeOqp+ckkNpT96HQ30L2H6DbfOeRgTeoqTW
-	ZvVpX/WRIeph6nYo5sknSjj+wjnAl0fAC2zefX7JQVBCkjpkPyZfHrwIhxlFIZJ9huZR3O
-	UA1anUgYmQSR20wPvSVPdW8Gdrk7siAHlJKwf5vkzHDcgVgzhwwnHYLL45pBD5bbijEsZa
-	/UlmzST6skZjOql0E790ZX8MUMEZqvK7uzXS01I2eECT8JFkCFb605iWLKCi8Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797518131;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
-	b=f0rW7LmmEeSKZDrZRQpyDjqwExw5ndzF4PBDOCn6TXXT6oxFOjnUp1pZYwAHbA8TvQ9pmW
-	pVbC9pHdnZa+nkAQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Matteo Martelli <matteo.martelli@codethink.co.uk>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v7 1/7] sched: Mark RT_GROUP_SCHED broken
-Message-ID: <20261217143528.HDn3Jpgr@linutronix.de>
-References: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
- <20261214-sched_dl-v7-1-7f8335bb9521@linutronix.de>
- <d6b810bf1d16aef0600a5ea27180cfc8@codethink.co.uk>
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=CvwrXCPk
+Received: from stf-laptop.peak-system.com (unknown [IPv6:2a02:8424:8fef:6e01:4eab:56c7:78de:7f5e])
+	(Authenticated sender: stephane.grosjean@free.fr)
+	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 477A760136;
+	Thu, 17 Dec 2026 15:35:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1797518152;
+	bh=aHpweJRkEI9h7Shd+GXycF6b6Qn8z6tpu7V7aS/4TP8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=CvwrXCPkTAWAM6mGf/PCDWUgRFNG9lg2XRQ+QeFHGbmmrE5Ck6XlBac5FfLNNpJUl
+	 Jeeqa3/zHCnRP0xlaELH1OfeuNrMs27t2+9juVFr9YFDSKmVbMW+BE5RVpRDEV57tl
+	 IH2r4wjTwYvT5xl0TbXpUH+djVX25hFrW80HCU0+GRz8DTWbb8rR3fHjiIs+2STVBU
+	 WFROV+6RUqA2Yr1AC1QVw6tL7bOM741yOt+pgqxOJslyyCNNV12g15wzpOOVnq71oN
+	 2bw1Xn2C/w21+UZ41rJO580TuhvQBRMMI3Gx4wIk4FTaORLXj4sAVNETdxW2676jBW
+	 eB6zwSAw2Sxog==
+From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
+To: netdev-bot+sashiko@kernel.org
+Cc: s.grosjean@peak-system.fr,
+	mkl@pengutronix.de,
+	mailhol@kernel.org,
+	wg@grandegger.com,
+	error27@gmail.com,
+	lukas.magel@posteo.net,
+	linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	tristmd@gmail.com,
+	tristan@talencesecurity.com,
+	stefangun@pm.me,
+	joasantonio108@gmail.com,
+	stable@vger.kernel.org,
+	kuba@kernel.org
+Subject: Re: [PATCH v11 05/15] can: peak_usb: harden channel handling in PCAN-USB FD
+Date: Thu, 17 Dec 2026 15:35:02 +0100
+Message-ID: <20261217143506.80808-4-stephane.grosjean@free.fr>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179748354374.3144.10339155198450567333@kernel.org>
+References: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr> <20261215-canfd_check_channel_idx-v11-5-f90986b7ff65@peak-system.fr> <179748354374.3144.10339155198450567333@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,50 +78,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <d6b810bf1d16aef0600a5ea27180cfc8@codethink.co.uk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-17 10:33:45 [+0100], Matteo Martelli wrote:
-> 
-> Hi Sebastian,
-Hi Matteo,
+On 17/12/2026 05:59, netdev-bot+sashiko@kernel.org wrote:
+> Low priority / nit picks for your consideration:
+>
+> - [Low] can: peak_usb: spurious netdev_err() on -EPERM in
+>   peak_usb_read_bulk_callback()
 
-> On Mon, 14 Dec 2026 17:29:15 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
-> > [...]
-> >  ---------------------
-> >  
-> >  The default values for sched_rt_period_us (1000000 or 1s) and
-> > -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
-> > +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
-> >  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
-> >  real-time tasks will not lock up the machine but leave a little time to recover
-> >  it.  By setting runtime to -1 you'd get the old behaviour back.
-> 
-> I think this text is very confusing now without mentioning fair servers here. So
-> perhaps something like the following might be more clear?
-> 
-> The default values for sched_rt_period_us (1000000 or 1s) and
-> sched_rt_runtime_us (1000000 or 1s). This means that SCHED_OTHER (non-RT tasks)
-> would never run (0% CPU time reservation) if the whole CPU bandwidth is taken by
-> real-time tasks. However, note that fair servers are enabled by default to
-> implement RT-throttling, and they reserve 5% of the CPU time for fair-class
-> tasks (TODO reference to Fair Server section in sched-deadline.rst). These
-> defaults were chosen so that a run-away real-time tasks will not lock up the
-> machine but leave a little time to recover it. [...]
-> 
-> And then add a reference to the fair server section in your later patch.
+Fixed in v12: peak_usb_read_bulk_callback() no longer logs a resubmit
+that fails with -EPERM, as the URB is then being poisoned or killed on
+purpose.
 
-That might mix up things. _THIS_ rt-throttling is only related to the
-group-RT scheduler. So if you never add tasks here then you will never
-experience it. Also the fair-server will not help here if your RT tasks
-run away.
-This is one of reasons why I want to nuke it away because it is
-confusing it its current form.
+> Pre-existing issues:
+> - [High] In peak_usb_create_dev()
+>   (drivers/net/can/usb/peak_usb/pcan_usb_core.c) at this commit, the…
+> - [High] At this commit, if pcan_usb_fd_init() fails for channel 0 after
+>   allocating usb_if (e.g. pcan_usb_fd_drv_loaded() fails), its…
 
-> > [...]
-> 
-> Thanks,
-> Matteo Martelli
+Both are closed by patch 8 of this series, as you note: the netdevs are
+now registered only once every channel of the interface is set up, so
+no netdev can be open while dev_init() or dev_free() runs, and a
+dev_init() failure no longer goes through unregister_candev().
 
-Sebastian
+> - [Medium] PCAN-USB Pro decoders (pcan_usb_pro_handle_canmsg(),
+>   pcan_usb_pro_handle_error() in…
+
+Fixed by patch 7 of this series.
+
+https://lore.kernel.org/r/20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr
+
+Thanks,
+Stéphane
