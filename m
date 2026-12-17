@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472855;
-	b=p0v3w8jUtxNdqSbNJvtSADk/3m70PevD7k60oV9cBSvIKU00ER11TBRilUvqjBugNRip
-	 DHNbce8ckgH2BVifR+dwSJ0FnT5BneiHPl4l75b5HO0pxJfOxpIUmVXgw5aoibPGBJHDr
-	 A2BhJSiC5EE0KgUy8/k1Lhv8VpXCGS0L0k23f+Nt733nQGv4FvAeNNASTIInYjZs2llLV
-	 lucM7NSQHHFzLVesEPJZ2UoSBWCT6LfX1nG7DitVBtqkld0OHBBCHqDmcBCKt0b/fmHrM
-	 Uccx+LIcuaIN69AfeEg5OWoX7DXOVO09cCdW7kMl10sBc9E+7J4zAjYsBKmP45jADbw==
+	t=1797472860;
+	b=s2Kwnx+8smDAYRP0L4gIyPXOgqqwrIPfQFu26refDnt/oi6QSfpMkDzcLFL1JFJ+16og
+	 VjP8rQpz51fwsJDkRCtkedK00XfKlXU6a42+h8UDe13t0KcMvfSosn7vwuLTv3lcCduQX
+	 x+naLb2gXrAl7Uy0X0YnG5CgnTAc2IE8k7gCbQ9T66PzpkBQQfjtHF9UpmZl7yVmFeb0U
+	 m/s2Uc5IixemnT74cK+UJYJOksaJW/VtepGP9Ls2lY3bMcECRDPjJp0ccD3D2dVkScpBN
+	 iFUYcTKI07oIk6J/7zp8TxoytDJQeVeBWs+9J4vt0e83NzGxVG/oilKup8qNsPvWPcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472855;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=EFcIArWeZJmtbZvFwar5KUCbbqHNKGdgjr0uP/riKLI=;
-	b=C/6g07v7pS7KfbAQtvUz5N6vqeXTD40UduOpZ7eQt3J5J8eSsIxPetJZS94/p0bShXB+
-	 8+S7Da8wg3RYxJXHkrwtKj82YQo+hTK8zkkTZmTwqo0G5/yNlS22gRR5NvOnXNizDy6Mf
-	 9aqsv4pLfc94cdFWxZRVa/WahijMz/7ZAUsKrjkJX6NQMNaTicJXT8uI/EkcXENgz7wFV
-	 LkXm+LBF4pwlUriYtp+0oY+RqvF8e0LdhZJT5bdAU4/PGKEMh1Onqr7mH+AIxKP6TLSfY
-	 DkDvL/c+EkfKl8eGNqBrValo82MkUG3uGxFLRW2CBFBHmZkoQPnq/AYnDv1JsYRYX9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472860;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fHybQqHVY3kIZUNLI2A8Ru68s3TmVma/6al/H7grVcc=;
+	b=Pq2bLvbrHoswA9npR6ckSxvf8OIYJyRx+x5G6gTweJTdkvV4OQkKwitKEm3OcMORNVCy
+	 oJMrzCM0U6Gqn8n1+JKlCAMUflxVZXtLTFefDXRMnFQL2Ouq/R1wZBMB5Yddd3T71U0WI
+	 DNRDGHgGlfwtj5Wdxxn1Z+gzHMKq7I3qrmprSSzrrycQ5dH3XZF/gZUP54+2rjdfjbkD3
+	 ACY64eHvcqvooERRFlcx5u00D+/qEiokfma+XUvTbCD5FE26x+ap6LG569QcjA2zyubDs
+	 wf7eM87LLvKhL5NregFex4agrMmj43+1FTK11zK4vUNX0RCdCms9FEHVQOmTZWhpWPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jPGkULHl;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpAWO2k+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C875606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:00:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C875606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719E0606A321;
+	Thu, 17 Dec 2026 02:01:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jPGkULHl
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b539019e1aso190646a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:00:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797472854; x=1798077654; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EFcIArWeZJmtbZvFwar5KUCbbqHNKGdgjr0uP/riKLI=;
-        b=jPGkULHlnaySzi32x+ypogW3altHBelitE8MMWB0GXVPuZc7Ada1jcyccZZbgS1B6O
-         UrJxDXU92bVkRtyB9dnCYYrjU7BvagGYfdbQGtvg/ew7rjO6bJmVS3GrjA1JYR/WmXiG
-         M9zeJprzQkaPiF9eSwUSMoPuzUyldOKZKio9GBeivLxpGSJHbz6IS839AeqPFV8CJZaV
-         NER9WFekd4JO1EZHQXfO3Zh1vOalbXFavjl53R+GtKl4J4V9jVEynxWPmHZj99et2+m8
-         S0NXgNr3qi3Lkg66j0BIFd4WWDd93hfoyxb2ZyLwldkkEjaQmUR/8cVO+zDAWYRyG5zU
-         yX4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797472854; x=1798077654;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EFcIArWeZJmtbZvFwar5KUCbbqHNKGdgjr0uP/riKLI=;
-        b=Pl8EZYz+0TvKTQluWoOa1fD8T5v7tW71ZQaZwfK+GQkzqQdx4SmQcOgHXyq5qQEl29
-         VeSMbrlloJhOPjyAkVCXJdnJxwUNIugmZQBnvcJGAXGDgco5QPH2NGmkhVGoIxF2rVL7
-         xtWSiPv5l9hr4Wx2www5rfJWannAcMARphRTDf49PfSiwsPAk9KTVZzYtP3vTkqzqspY
-         jqJn94kCkllczRAJDM+q526TSNWbHBifJjKuFAV4oNtSadi2Fp7QjtzDvVMmGypWKOUt
-         cSpj02paiZC6az5I5dPclNcd3aAljpTkEFkwHngA9ZoyDFcc7QOwICCXnS9fZljuHewf
-         jlkg==
-X-Forwarded-Encrypted: i=1; AL+hErHUEch/yVYezMZ4BViteqa3bkGlchPitzptBeGF2bJSF1Y41cDqKngFf0nTK5JBl3jgIOMO9khioYybMH4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoCTQRm+P+A6+vK8PzQqbux/nyTGufx54V+426OWEs/kxTg0qb
-	h2SV4zGRE3PEKakBmt+VyG4RjWPbhc3YbUcAcNR+zMEmHs30eVe2Wi6k1kTdeIE2OKRiSB4ix+v
-	zRMTmMYajNd6Sq3tI1atittSkBnlVDSXW8Q==
-X-Received: from pjm8.prod.google.com ([2002:a17:90b:2fc8:b0:3b7:f0bf:666e])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:2705:b0:3b9:48fe:a18e with SMTP id 98e67ed59e1d1-3b96fe5b787mr162433a91.22.1797472854197;
- Wed, 16 Dec 2026 18:00:54 -0800 (PST)
-Date: Thu, 17 Dec 2026 02:00:52 +0000
-In-Reply-To: <sashiko-outbox-274299@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpAWO2k+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1E071F01566;
+	Thu, 17 Dec 2026 02:00:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797472860;
+	bh=fHybQqHVY3kIZUNLI2A8Ru68s3TmVma/6al/H7grVcc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QpAWO2k+/6FPAwOjP7tQUSS/cfUIJLSDxUJ8Av8f6Cfy1TbKkDI2GUShNAfPMh2I/
+	 /ihNubL8bMt074Gq2g4p/lHZVgvR/9QbC6/wj069EnDBgCJGwhxdGSCWKQagLsKUYT
+	 imey1L4RLpqk+mldszzx3vOT21ch3It2nI+tl27ERlNnae7I50r9pVh4jDnj0cF2af
+	 RBBHwjo0WJyoPqzyK+ufdnfS0Ns5gJzegaFL2tpD3ajXgJivrpHpwjst8ZxRnnL42v
+	 ASGoBa/V1GIkitnpgCebHbXO0O7eY4Ob/KrpHgvdmPe2iMuUl5Y06ZREJwp2xcMBUI
+	 z4hr+aHP31nfA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v5 2/6] tracing: Publish trace_buffered_event with release barrier
+Date: Thu, 17 Dec 2026 11:00:57 +0900
+Message-ID: <20261217011654.75655-3-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261217011654.75655-1-mhiramat@kernel.org>
+References: <20261217011654.75655-1-mhiramat@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,43 +57,105 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <sashiko-outbox-274299@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217020052.2356407-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI/portdrv: Restore Bus Master on slot reset
-From: Priyank Rathod <rathodpriyank@google.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 05:04:43PM -0800, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can this check of dev->is_busmaster race with a concurrent
-> pci_enable_bridge() call on the same port?
->
-> report_slot_reset() holds pci_bus_sem and device_lock(&dev->dev) on the
-> bridge, whereas a subordinate enable path such as vfio_pci_open_device() ->
-> vfio_pci_core_enable() -> pci_enable_device() -> pci_enable_bridge(dev)
-> calls pci_set_master(dev) without taking either lock:
-[...]
-> is_busmaster and state_saved also share the same 32-bit bitfield word in
-> struct pci_dev.  pci_restore_state() clearing dev->state_saved concurrently
-> with __pci_set_master() setting dev->is_busmaster is a non-atomic data race
-> that can overwrite is_busmaster back to 0 before the check runs.
+trace_buffered_event_enable() allocates a per-CPU page without __GFP_ZERO,
+zeroes only the ring_buffer_event header with memset(), and assigns the
+pointer to per_cpu(trace_buffered_event, cpu) without a release barrier.
+This leaves stale data in the rest of the page, while remote CPUs running
+already-enabled events (for example when adding a filter or entering soft
+mode) read trace_buffered_event with a plain per-CPU load and immediately
+dereference event->type_len in trace_event_setup() -> rb_event_data().
 
-Thanks. I think this one's pretty narrow: portdrv already calls
-pci_set_master() at probe for any port with services, so is_busmaster
-is already set before recovery on those. The window is only there for
-a service-less port whose Bus Master is first set by a child's
-pci_enable_bridge() at the same time as slot_reset.
+Even when the page is zeroed with __GFP_ZERO, on weakly-ordered
+architectures such as arm64 a remote CPU can observe the newly published
+pointer before the page zeroing is visible, reading stale event->type_len
+bits that can trigger WARN_ON_ONCE, corrupt the event header, or invoke
+skip_time_extend() and write past the buffer near max_len. This ordering
+guarantee is also required before deferring trace_buffered_event_enable()
+until after event registration succeeds.
 
-That race (and is_busmaster sharing a bitfield word with state_saved)
-exists today without this patch; today Bus Master just stays off after
-slot_reset no matter what. Serializing pci_enable_bridge() seems like a
-separate fix, happy to look at it if folks think it's worth it.
+Allocate the per-CPU page with __GFP_ZERO (dropping memset()), publish
+per_cpu(trace_buffered_event, cpu) with smp_store_release(), clear it with
+WRITE_ONCE() before freeing in trace_buffered_event_disable(), and pair
+with READ_ONCE(*raw_cpu_ptr(&trace_buffered_event)) in
+trace_event_buffer_lock_reserve() (preemption is already disabled there,
+and the comparison-only commit, discard, and timestamp paths do not
+dereference the pointer).
 
-Thanks,
-Priyank
+Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+---
+Changes in v5:
+ - Keep this_cpu_read(trace_buffered_event) on the comparison-only
+   commit, discard, and timestamp paths, and use raw_cpu_ptr() in
+   trace_event_buffer_lock_reserve().
+Changes in v4:
+ - Allocate trace_buffered_event pages with __GFP_ZERO and drop the
+   redundant memset().
+ - Reorganize and tighten the commit description.
+Changes in v3:
+ - Newly added prerequisite patch publishing trace_buffered_event
+   with smp_store_release() and pairing with READ_ONCE() / WRITE_ONCE()
+   for weakly-ordered SMP architectures.
+
+ kernel/trace/trace.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index bfe405f1fbe9..1d1d59d73197 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -1794,7 +1794,7 @@ void trace_buffered_event_enable(void)
+ 
+ 	for_each_tracing_cpu(cpu) {
+ 		page = alloc_pages_node(cpu_to_node(cpu),
+-					GFP_KERNEL | __GFP_NORETRY, 0);
++					GFP_KERNEL | __GFP_NORETRY | __GFP_ZERO, 0);
+ 		/* This is just an optimization and can handle failures */
+ 		if (!page) {
+ 			pr_err("Failed to allocate event buffer\n");
+@@ -1802,9 +1802,12 @@ void trace_buffered_event_enable(void)
+ 		}
+ 
+ 		event = page_address(page);
+-		memset(event, 0, sizeof(*event));
+ 
+-		per_cpu(trace_buffered_event, cpu) = event;
++		/*
++		 * Order page zeroing before publishing the buffer pointer
++		 * to remote CPUs.
++		 */
++		smp_store_release(&per_cpu(trace_buffered_event, cpu), event);
+ 
+ 		scoped_guard(preempt) {
+ 			if (cpu == smp_processor_id() &&
+@@ -1853,8 +1856,10 @@ void trace_buffered_event_disable(void)
+ 	synchronize_rcu();
+ 
+ 	for_each_tracing_cpu(cpu) {
+-		free_page((unsigned long)per_cpu(trace_buffered_event, cpu));
+-		per_cpu(trace_buffered_event, cpu) = NULL;
++		struct ring_buffer_event *event = per_cpu(trace_buffered_event, cpu);
++
++		WRITE_ONCE(per_cpu(trace_buffered_event, cpu), NULL);
++		free_page((unsigned long)event);
+ 	}
+ 
+ 	/*
+@@ -1906,7 +1911,8 @@ trace_event_buffer_lock_reserve(struct trace_buffer **current_rb,
+ 		 * is still quicker than no copy on match, but having
+ 		 * to discard out of the ring buffer on a failed match.
+ 		 */
+-		if ((entry = __this_cpu_read(trace_buffered_event))) {
++		entry = READ_ONCE(*raw_cpu_ptr(&trace_buffered_event));
++		if (entry) {
+ 			int max_len = PAGE_SIZE - struct_size(entry, array, 1);
+ 
+ 			val = this_cpu_inc_return(trace_buffered_event_cnt);
+-- 
+2.43.0
+
