@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521511;
-	b=azDCLCQWpxwwilogoxjh03xaljxhua2SgK0QzacAhREq5A6XIVFuhgnB4JBIGZKjELWD
-	 fi9CFuEvPmKgJ8PNAXsJ5sS9Q6IqpuRLmxrxU420eWtP9j7Cz5I0uuOHxKQLvGXbXse7f
-	 KHAskUoeLZMAvkd83fw47O6FHbiM4OjsNVIPQF/zckDIvRtkTaa+gNouhewTmpIrbn2Ns
-	 vNmFRXxCb+fLMmfm1+tKlbMN0XHlS2tcVLUWJVs5XdYBIk1K7RrAnE5gqHQmWb55J9aro
-	 e+4wFh3rAvzukEqvcgCDyUAC0XShJhI7hmvNzFd5ptdVYMLAHnpwNo8ekfQINWrQmQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521511;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=;
-	b=XmJASzO42tFY3l7/UqwPM0gpwexxhko+PnG1mR5LXXAAwUFe5y810zt7YxmEX4nJRriF
-	 hafGFeOfYr8tqgI/mE13PHPMN8xYKoiI3OF7hyb0kUBnTTgBtH+SuyCJjfq1Ko0nBXERN
-	 OOJd6Gs/2ue+dr94jaBsD0ft12YWI5po6Kln4i53rr64IWwam8gj3DwZEo3Q9ALPQCHPi
-	 TzbeM35k493leI8eCD2UpTCxNKmGlqhjVNYZcoxYN7iQuGFtO+Jy8tcvYRAX9K/gLZHHU
-	 1jvQ9xLYwkfGuspRkNC76dP50cUGiUsUxY8KtxbKtp1FcXi9oAaQsvKtJmF7DPV6ijg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=U5gJXQHm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rDuGcRTH;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797521538;
+	b=Q5l/hQ67Qv9Say966gvfDjwqYA2frIhSWo91tUEo+2SiNifgWf3/m2a1QWbUYm4zFBrW
+	 gswtbPzaHvoqMc6kflL+AYhk7XUAnGkXcnYzolW98N53mJJEJnglKO94d1WGrf7uPWEm7
+	 Yt8o3RIsOsEWU/A08HJvuZgglEpiB2cWANW0MQysS0npgjloWl+f9b8IBFMTazr1YPV2H
+	 8lvhztRGLDifOasX9Uh8TaUWIuG2WzO0N8AgD/UKe7O06OBYm5+ygcqUitTKn9FMgKa4H
+	 iWY5+f5jLMdl2ofugNaSBbS8eY2pAi994OZtgiIJUbri9ZawMCchouubMKVnchvJcDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521538;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Yszv7sIbmH1n7gRVt4mnLxYlmxry2kMgt52/IspciIs=;
+	b=i9323mrede1FOFlupQo75FLdFt55ji6MqUteNTUi0xq1Eh0+qlqfonltfqdwFvxtjan8
+	 O+s7n9Vv3t8GUlELaUjnzqodNt4uiA0xNjbqZGFDiH8X5fGMOCkiYIGy3GJoUdDsMQK1U
+	 ZU92Jb5lMU2JDJjuhupvTVcwnEY1KblSD0pAxexevBEFOh+C/+lCIDHYRjdPXywnYEhwN
+	 0lclyp6roTtqCsER7QY0yOEWmDRcjZBGoLYuUh8vUnJ2C0wgK3O/ZkfkRGOZzWuQgxl3y
+	 wmOQNnQXCSOoP4GDCMfjlyeCJ6JISJ6WisdeNv65bZz4/t6arW6J07UEyno06V/7v0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HyVlixru;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA18606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:31:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA18606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39251606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:32:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39251606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=U5gJXQHm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rDuGcRTH
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 7814313000DF
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:31:50 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:31:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521505;
-	 x=1797525105; bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=; b=
-	U5gJXQHmIbHvhww8vVCaR/358wl6kaYvM29nhGwcVgEUgvXXOUVdgLK+njSNpDnp
-	Rd8Kla71TwJU0RExazT1u5I/V8MYQxWBm9JD6fyo8c3VXMWnizBRTXjJhwDq+0Bz
-	ud8oeWaToMztw2X3zuDbmgCOgM4Nuq51bR5CPl+q7r1GwbaUnQI+PEoAAnE2gxoI
-	ZahFmZkm7qv2MUk2rLjeDG6FA1idMeK00N4wk6dEy+/WQXqxQ57SFj8m84uHsoxd
-	wl6EvaOiuG1xubmGkzKjm1gmCkfUOYwr7ks5Pl9pO3CA0xEjwCQDrfdKVum6Z+FW
-	RO42VFjmiqjKQzdJPMQ41A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521505; x=
-	1797525105; bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=; b=r
-	DuGcRTHxtcYi00pFj74MExJKox6Q28mntifBp1ihPZpJUtp0rTe3cF0REfSq05Q9
-	ix/MgV/osHaVJDe5/J1N7YSV0Xnme1Vu+SeSTq6NFsQpVrbQbFrvs+7AofV2GKjl
-	4bfgwgyflKVoHA4UHFjRUD5TUqkNOL6rLP6ZvRTS5qgYtYKCzTpvDYe3bqloVvmD
-	awjpY/A8fSGozrTSrpSDAXB5SG67Eo5eSWMUIVw9YZocCzibL0bC0nIDF8vcjuo+
-	VDB88ilHg08faT+NIaBDEwRKOw5DXaPLAwJdB39r+SPrHqPiHIxg7OYhjbYohaXI
-	FMM07jZUs89R4di5tPjcQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797521505; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Zgoz7jfz9yvYIfvQ4sx1Jvl1bDSf7tv02v+DwmtfF7N1n3A
-	l6uauBwyGcf4ciSJbusNPZFCuGyJPZ2Inzs0IBmjcXbUvyan8sXW6vT2jc4Igo0z
-	1+R/sp0n4IuWZu3srXGAJlbTe877EhjZgyYjhzjgwUPRZVVJn+DRJPMpm6J7zbfc
-	1LeP3JG7krgLpSdDZtZibgP65kauukZdFgHYVwbnOgQn8Q46gkhDS2mj0mqWaon4
-	xXKhR3tmxcdsVOAoEwEf2Afa7tefAJEzF4tSzVlHSrSCC4wEBesw5W8Cs52YbK+d
-	2NnIXDVSF6f2t+gT3l+WOcdNojJoXVhj4ZshhFg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:58Am6szVW01JxmW1SetFd2WAnujLBpzX3aCbEt2ZXOA=:0zJOsbFDEaS/6ajGmsC0j78Tpl9CzdPEJj92jEmQhmY=;
-X-ME-Sender: <xms:YAAka-agl4GMhM9ENmzJWf_S7xW7vJxCCsD4WU-qPDwhpuYwb-iD3w>
-    <xme:YAAka8P5tAsEgKJw1zmmKDOyRMSddpXYhdjV5sZICRAPtvDHCQivqgJDJJRB--dJE
-    BB7_OuiOuEJQKI88OeuCtss_J48ggB0XxhOEhhroCcohcHNZcysDdvO>
-X-ME-Proxy-Cause: dmFkZTEKE4w8YUzJ6r6QMVakO8zdmlk+0Up2JWXp5wrciaMgxwJ/pQtEOvMn+QM8DerUhR
-    PyLfrLWw1hi6xlhNzUf7lEOiXHeOF/Q0YBj+HNpFT9o3Ebd7soubHpuVp9AfWe1Kukfu4C
-    uiwGDcLii7GnrGPSXaqCRIOMpS5XCtQGBw+B6HALAAmp9wACerhBa3oW3DC3hALeNVu40U
-    +N2GWRfIa+umThCSxFOlluLXHuol5sXkkSShJolNLJF2bS3b0U4sJhxtiZ18aiqqPmDRxq
-    X5uV8N2fPgsQE91deZYZxOXce/vKSJLAxiDw3OBUCrCrRyiwkhD6KnmCSQSkV7gUO6Bmno
-    s2U6HqgBCqdR34HEglwnVRomijRXEjhXks0p6F6zuWdyAyfMxf5Rmor10aa9UoI7BSUmmK
-    hfpuYWBpdKC6e6yZo3/hZUq4dZUNWT235HoVCmDAbrXs4+dEY5bVBmaTh80GP3JcODkM2W
-    uT9w1pO4PrbcOoTvVbmoHwY0QQTOdGtMEPn7GZM4q+JL/0rDMuNfZmuuWcF94RvVsK15Sz
-    SUYOyVFzmInzpjP1S7fV38kqe8iqWexiKOPB+LkOLQcZERTV8AxW/fWRVT6NxsI5CqqRyX
-    /q4PqIrpW52UMjOY4gjVcTTwo0aFwk/igPy89kgKZVTL3ThoaqW9aYfYQocA
-X-ME-Proxy: <xmx:YAAka2m9iGIeCyS5neIM5dFkO0GLgeERuOtzHMhaypYTXPi3zaHGFw>
-    <xmx:YAAka5MacJc-VI0ycUssvZBO_1nMUpOmEFRhZ7bEv3LFpkEBdmwHkw>
-    <xmx:YAAka-Bo0FgrY8djShjPFSdpzX81iEckTbbBrsyWB-iWoFjidZkYag>
-    <xmx:YAAkayUv4XD-DWUAeLW3tZiQPIlxVIYKIH0f__VfdtbAVdYy-kGFMw>
-    <xmx:YQAka6oB2bHQzhR67ZvIe_wYOmb0v34QHbYAuyAl-Hpdr4TI-sM-MEkk>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id A8FC6B6006E; Thu, 17 Dec 2026 10:31:44 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HyVlixru
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so921759c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:32:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797521537; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YP4CcVERbdk7OYHniGfa9bA6tu4zewpJLTjqdt/lsjakwpP3DMfpVCvGWWztModj3U
+         +6kCeReA0rUWTqMQGbA68MGVFk0YjFdRBcXnAv17thoMEcMhLAk/PA1k1VDXm1QQmFpf
+         JtMwBHFkAn3lJwlfC1DpZusYmN2lwHAEDmt8kXXSh/3jy0CvX9LqsKODMH1g3vmGDswT
+         fG52wCs+9V1EKG2WvXChB3caPBQOGmR8HLGnjd/GhVd9OMZdVLUa8g7L4ACPHEHaALTe
+         PRD5zYnGYAkzFUCZ5iNGvPaBxkByPOGfeZgzZwBdDx8rX9jAKd62Me0+4tDJ6+PkcJax
+         RniQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Yszv7sIbmH1n7gRVt4mnLxYlmxry2kMgt52/IspciIs=;
+        fh=7A8m0h0rfZU0QOZsejQ+kc4jYhsDNZ05N4xGMuBwGeI=;
+        b=SwWgu3qzUvqD5DwFLC3ypZmkdeB1n69dqpMHJ557oE5B82Fhs1pvuSn+8zMnyyxLLu
+         Y4322i/V+QRmVygn+9Pl4I+aL49ku8U5jpMPtvc3aCRR4ByNV+HcgkxY7H5tn/Hzm879
+         GEXerr9fBZDkX8uuWm/eSFV6l+h4cwHZQ7Gy3yuVChUZbKCJlxIfECe8h3kDsnvmiFW+
+         M8W2yr12UsAw7dk9Mb1qgNh97zfw/e+T4pgprW20DsU8RP1o9JXixERackhbydu+Kkzc
+         nzALA1oqplTDgsV+at6MvJdEjz4lVOoD7QEUuY4YhUF4aY8WGA3xpOojZ6u/aENQdtH5
+         ewUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797521537; x=1798126337; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Yszv7sIbmH1n7gRVt4mnLxYlmxry2kMgt52/IspciIs=;
+        b=HyVlixruy2j5GGunp1tCMWvBqbqpi7ZYEwn43IG0PsLiwbmo5YMxn7ygHgalomxcRg
+         rY5B00SP6tlQf+DAzPviUOzaN/WhGRgInuoZ4IFXpParCuiRN04tAtxQXfHTIfjbQvEt
+         E5j8M8dSJOLj+8ZgvRHPfzbZ7vxOIi//oPUT9Glielj4rY9JWS0FstNV7upoD0LGr3Pv
+         /YSkqF41dcWTtvOg+KnjGnuK6C92rZAiz/0+sfA4O+gf8cWrwsp8MWtP6YrVwh54yN8f
+         Lgi/wW4/A0JTeLHWyQvo51OKsH5gPOy35Sy58cCk0r8PO2QbJsGvj3Y17n3AHeTKAYoe
+         GjaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797521537; x=1798126337;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Yszv7sIbmH1n7gRVt4mnLxYlmxry2kMgt52/IspciIs=;
+        b=TFcobKQlY/YIf8Aw87tjgA0b6bmm7ugM6LebhDKkZYR8uI2B4MGxpQKKx/nmmlRXvd
+         6UjESqnS/VBgH8sQrYdiU1UlYsNrj/T3CJaQ4M0XGKK07jbfO6V4qmaaSXfqdUwi1zrb
+         UWO8pweBj11RONH5M2kQCYFBsVOFJnnoSthrFElMdpW2Kjw0yaxSlV6vbDqaPtU4xeBo
+         sCwQLUOLm8iAvdCFu+gBfz8fM6CLg/Eq8ixrrZjmFu88nrX9tAMQuvTCvlqXeFKm8pEd
+         6UOyOdhFKKSK9v5nLyeopDsbhx+OcAcdJa/xIINaHU+y/yCJCUXuzwEQto7bba1ZhSCv
+         Y+pA==
+X-Forwarded-Encrypted: i=1; AL+hErE8/xQKc3Xwwp+K5N2AK1EzqHaKfH1lW4J4ywR2q/bi0xWHqo8sNetXhw4Rt+Lewt7C2C2vPbcVjxLOHSU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEok+1x9Qu3Nzty88xZVfY/pz93oycgQRa1u5xRnHzCtL3zj/ye
+	A/2OgPWyyCisw47SskPImNXECHW/nFYGWqDUreRh+aiQZwyOXySC4Yjvpl2Lo1xIfKgsfV5QK7r
+	OAKmcGwP+xOdAnPS22UPVtblP8kD1o+myn9GgDd98
+X-Gm-Gg: AZFdTZeRiTzwSmjxpwTb6MZ0DLXRE7NfLK+c8vxVf/B3bZwR14AsZX7s8PpFoT1jCCm
+	qkyKXX0AN29FAuluDtUUmPVkf9r3OMUdwOiB7d0oQzNcus5Xo6BX7RsGyMdm9cM2X43cGPuWFXU
+	ycFadHHqffSLxuBbNSNgJBVr+C6qVfukYlvund7y6DZSlDdl13gwMFvhNmHNzt+XieJHkhvIU+9
+	rWS6oWnJbP2lRdRHhf7dpxaaF8hCgKMJf7KP8K/bNvETkLmueCUNBpdQRo9wxTkYj5/jEL8qUoX
+	oVhLbt+qoJSvbBAljpbQKWJA1eqDi4Bs7S27Vlk2woq33fsWSrAR/KAHqbdy8bpqvamT7t+sDu1
+	fJqTmViIjV91wAY8zSOoCvAD6YP4VF0brsUI03tbN1vf+4I5sB71NAdhEQ4T0olinWgWHwa1Hf2
+	w=
+X-Received: by 2002:a05:701b:4512:20b0:187:c940:21b9 with SMTP id
+ a92af1059eb24-1bc09e49fd4mr1845612c88.30.1797521535598; Thu, 17 Dec 2026
+ 07:32:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,74 +105,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AaL02cyoLW3g
-Date: Thu, 17 Dec 2026 10:31:24 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Andy Lutomirski" <luto@kernel.org>
-Cc: "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
- "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
- "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
- "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
- "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <1797461358.2684fedb7c28@bacik.io>
-In-Reply-To: 
- <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
- <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
- <1797454996.4f95cbce3746e521@bacik.io>
- <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261207133807.3175503-1-matt@readmodwrite.com> <20261207133807.3175503-10-matt@readmodwrite.com>
+In-Reply-To: <20261207133807.3175503-10-matt@readmodwrite.com>
+From: Alexander Potapenko <glider@google.com>
+Date: Thu, 17 Dec 2026 16:31:37 +0100
+X-Gm-Features: Aa3M54oW-PplB7I6UxhD9_s_YjqRdE1JvKVYTuEZMUxmiNNVmIMFbis0Z84zliQ
+Message-ID: <CAG_fn=Whhh-CZu3qZEgDE6GwEuPRgK4w8HBAnqPABH407pTWMA@mail.gmail.com>
+Subject: Re: [PATCH v5 09/10] stackdepot: Store compressed frames in stack records
+To: Matt Fleming <matt@readmodwrite.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
+	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
+	Oscar Salvador <osalvador@suse.de>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Jani Nikula <jani.nikula@intel.com>, Jan Kiszka <jan.kiszka@siemens.com>, 
+	Kieran Bingham <kbingham@kernel.org>, Omar Sandoval <osandov@osandov.com>, 
+	Caleb Kan <calebkan1106@gmail.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org, 
+	kernel-team@cloudflare.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 02:25:38PM -0800, Andy Lutomirski wrote:
->   setuid(10);  // drop privileges (and check return value!)
+On Mon, Dec 7, 2026 at 2:38=E2=80=AFPM Matt Fleming <matt@readmodwrite.com>=
+ wrote:
 >
->   // I'm the now-unprivileged parent!
->   seal;  <-- allowed!
+> From: Matt Fleming <mfleming@cloudflare.com>
+>
+> On KASAN machines stack depot can exhaust stack_depot_max_pools. On
+> 64-bit kernels, kernel and module text addresses can be losslessly
+> stored as signed 32-bit offsets from _stext, thereby reducing the
+> number of pools and saving memory.
+>
+> When every frame of a persistent record is within +/-2 GiB of _stext,
+> store the 32-bit offsets in a new 'compressed_entries' union member and
+> mark the record STACK_RECORD_COMPRESSED. Narrow 'size' to u16 and add a
+> u16 'flags' field so the 32-byte header size is unchanged
+> (CONFIG_STACKDEPOT_MAX_FRAMES is at most 256). A record with any frame
+> that cannot be compressed keeps all its frames uncompressed.
+>
+> Evictable records (saved with STACK_DEPOT_FLAG_GET) are not compressed
+> because those records always allocate the maximum size anyway and
+> compressing frames doesn't shrink the allocation.
+>
+> The hash is still computed over the uncompressed frames, so identical
+> traces deduplicate regardless of representation.
+>
+> Record sizes for common frame counts:
+>
+>   frames   uncompressed   compressed   reduction
+>   ------   ------------   ----------   ---------
+>        8           96 B         64 B       33.3%
+>       16          160 B         96 B       40.0%
+>       28          256 B        144 B       43.8%
+>       32          288 B        160 B       44.4%
+>       64          544 B        288 B       47.1%
+>
+> On production KASAN hosts this reduced the number of stack depot pools
+> per 1000 stacks:
+>
+>   arch     uncompressed   compressed   saving
+>   ------   ------------   ----------   ------
+>   x86-64          15.80         9.25    41.5%
+>   arm64           15.97        11.64    27.1%
+>
+> arm64 saves less because we run a lot of BPF programs whose code
+> addresses can't be compressed.
+>
+> Suggested-by: Marco Elver <elver@google.com>
+> Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
 
-Yup, fixed for v3.
+Please address the Sashiko finding and the KMSAN nits below.
 
-> 1. If you want a restricted OFD, use a new syscall/API to create a
-> restricted OFD.  This completely sidesteps all possible issues where
-> we need to understand what happens if you seal an OFD that someone
-> else is using.
+Reviewed-by: Alexander Potapenko <glider@google.com>
 
-Yes, but there's the socket usecase. I'll add an openat() API for this, but we still have to use the fcntl path.
 
-> 2. Only allow sealing an OFD if it has no other users.
+> @@ -833,9 +907,15 @@ EXPORT_SYMBOL_GPL(stack_depot_put);
+>  void stack_depot_print(depot_stack_handle_t handle)
+>  {
+>         struct stack_record *stack =3D depot_print_fetch(handle);
+> +       unsigned long frame;
+>
+> -       if (stack)
+> -               stack_trace_print(stack->entries, stack->size, 0);
+> +       if (!stack)
+> +               return;
+> +       for (unsigned int i =3D 0; i < stack->size; i++) {
+> +               frame =3D depot_stack_entry(stack, i);
+> +               kmsan_unpoison_memory(&frame, sizeof(frame));
+> +               stack_trace_print(&frame, 1, 0);
+> +       }
 
-That fails randomly.  If another thread forks, or somebody looks at
-/proc/<pid>/fd at the wrong time, it has another user.
+Nothing poisons `frame` between the loop iterations, so it's okay to
+only call kmsan_unpoison_memory() once before the loop.
 
-> But if we allow
-> seal-after-create, then I don't think this actually holds, as the
-> fchmod caller might check the seal, sleep, and then update metadata.
+>  }
+>  EXPORT_SYMBOL_GPL(stack_depot_print);
+>
+> @@ -843,9 +923,23 @@ int stack_depot_snprint(depot_stack_handle_t handle,=
+ char *buf, size_t size,
+>                        int spaces)
+>  {
+>         struct stack_record *stack =3D depot_print_fetch(handle);
+> +       unsigned int generated, total =3D 0;
+> +       unsigned long frame;
+>
+> -       return stack ? stack_trace_snprint(buf, size, stack->entries,
+> -                                          stack->size, spaces) : 0;
+> +       if (!stack)
+> +               return 0;
+> +       for (unsigned int i =3D 0; i < stack->size && size; i++) {
+> +               frame =3D depot_stack_entry(stack, i);
+> +               kmsan_unpoison_memory(&frame, sizeof(frame));
 
-Right, a call that has already started can still succeed, and the documentation
-says so.  You have to seal it before you fork or pass it on, and then nobody
-else can have started one.  With openat2() you don't have to think about it.
-
-You were also right about F_OFD_SEAL_ALL, I'll drop it in v3.
-
-Thanks,
-
-Josef
+Ditto
