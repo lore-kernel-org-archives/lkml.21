@@ -1,113 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504993;
-	b=5fk0AvNZDJz7+N/WANMg3U6ct1OSITql3e0bqYRyTCQhrzPThAIwLzdWI/cEGs084xIt
-	 Qzj83RkWqmcovDucX35i9fLOffbMpwhHpw1hNAMYYUQy956afRsFj1KRRFJtoVUzuaeHE
-	 nQNpuyJWqcYpsDYIRlCUsfbVbgZcPXMqGNxbA5qZ5V+H94PdqjjL3JWlk0lX8LXnfMNQQ
-	 2lAVmNsL552FSvBanVmJrVm29YtxYIFIPzpRAYIW3mv3ar+Qr3TSpZDJ4W65kP7Q5hqYD
-	 HWppS105fN2pr2uL5ynnU5wImxfrgyi2GSLK7zCFCkUtF8NDTpWAAFB7Xk1hpOzhUDw==
+	t=1797505014;
+	b=W1EK31RsHs5i3+I61ytRTWYRgTdtNF6b5sv1KVM2UxOzLyLrJpURb7uYpT2LvAzSwoby
+	 +IKVk5/OXn4nXVvt0prvHMwlNOzcUlIgh+OyZppleTpZScYVlWHEOqxMycmp4i9JJxwqP
+	 rcEzxxc/NWTPOdGjaOOOcCffIzGdoqsmbiMXSO3NUN/iJ9mCFjR2dnNBgYJruqr/M0TB6
+	 esPomEtDBkiIPY9r4R6nhzkqPSQ4Kdg1gNrXdEFKBvm4QgGqhtK/QmsYy6IGN3tOBrevU
+	 +ujEKKvp/cQgH9asKDRUVIwT3RklMmlHNzayrn9p9t2gXRRtJ3lQyHfEPjk8HMRu6wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504993;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=KCTuZOoG7TLYwb/8I6xFAdmmWxBZHokx0Pv4/weTXCY=;
-	b=q5BaKAS3FwyU+ZTxEN5xDdHh6xBqx2LZOmbJoU36l+pfHRtFfSgt+Bj8/7u2BebFOkdT
-	 u6gTEd+n9rDKBTd1iA3UnUeBfT7tpn7XKra7kLbaEA4a416eGQY51WRih0ywQd8vLrw9n
-	 xkeQTYlEhJrvx7zwEZGupwEd1LBFTl3JeGOBtIPhwXEWkXkXYzsceGkTjH+iQ5bT4rdRM
-	 OLQB4/j6Z1rZmvNTkmuTRwYc6L6xtQsKtmizNitQ1o7X5a36bLz0oSFk3pS1WxPDSomOt
-	 k0Por/uAjt9eawOxwa0BI+LhmZHkQ5pudCr7S89JUdbQ+QgO47owP10e/VoEh41AxnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505014;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Xn9dnY3Ty391Nxlq0qMIlaOPi4+JWTBsbpr3AcOEd5k=;
+	b=hUMS0lnCaXIu4SHCn2bH5baBIoRD2t34GW1egJnpjzFTVHRVP0Towfsavp+EJ/pIvtC2
+	 r2M/4QbmoMUOipIDHlCmepKmiy9RfHq+IvrGYP+Px8phngJ08xBNy68/9XzxgmRDt/iXp
+	 fAaJvliYh9ueskw8gDO3EWmgamOG69Ckd3BBd3Wz/3t3CC0Ttk0zKBcEGe/JTVDOKRXeS
+	 NTqMcH+zwfJn3r6eDoDWqY6YkmCbL6+VqEqewWNB506aPa7RdMYfVEbbs/PbXLaKpcReI
+	 BRPDxgv9pyL6pGOOJmVDUt2QZwcIxQnPZUYXSTWnNnsAf6p+Dgeq+9prWOb9sYTeiNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="A+/4PN+g";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H9Ilf79T;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B53A606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:56:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B53A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d1P+wq7F;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A604606A329;
+	Thu, 17 Dec 2026 10:56:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A604606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A+/4PN+g;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H9Ilf79T
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHAp4t0942119
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:56:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KCTuZOoG7TLYwb/8I6xFAdmmWxBZHokx0Pv4/weTXCY=; b=A+/4PN+gOwzyDJt8
-	PnFGZ04zJsgGU1qqsY8b2CvrFNC2vAUqQS8kih0K1OSnzvxAbOvRCPjBsPzSenOb
-	jes3QrPeUZBfVpylwVvo/TDLgx0iJwZXE9ywsz3hQU/QwRSMvsz0QXdLIJ0h1Eoa
-	wpLkeTo6ZmP2mSG8A6A3yp3B4bmuV3knuj4KwIq4gXo68t7wvw+49E0i1Lq8TTTt
-	d/IvO/Ib8iANRhGfTyNgerzIGJA9hdIlpDHMWAvfrWbxyTGnMmBPJyZ+GU85v6Hn
-	UXRCrRKVsjvSZuaDzSyGOJXopJ1GEqd8A1lWO+ftOEMf7E1aAx0D4RpLQlzgzoKi
-	H8VMtQ==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm0nn3887-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:56:32 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94e8dbc494bso16258485a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:56:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797504991; x=1798109791; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KCTuZOoG7TLYwb/8I6xFAdmmWxBZHokx0Pv4/weTXCY=;
-        b=H9Ilf79Tc75Ak01nCN+xLqnznJA9fTt2uT9qZVRHA6II8p047GrgjSU4gQXG3YXbVy
-         5uNhv0tlAU3fSBTuqVmGhsfXe4XhyyC6LLObnZQi7dZEuCWgLRCfLDDXwOxmze2BAxAC
-         UF/g7pxo7f748t3mFSaqtUV904tdTY6bA+9Ny/zkFUSPRTGpNCy5xWCfDZsQWNold03p
-         HGGR4qzCv1uf27LHqT11H1pOUIEEXGEdIoCCgk9cbgV5y52ycm0uGMZIoMNqrCblN+cV
-         MuADyGzDvVkoZKv33SmEDMgmoRPWXlWLY6f52Jv48RhN+y1wjQ6WoHmsI+92K2Qlq3em
-         H8jQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797504991; x=1798109791;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KCTuZOoG7TLYwb/8I6xFAdmmWxBZHokx0Pv4/weTXCY=;
-        b=IUM+5edGsv9h/HexEyiapR0gD9BW02+gzjOIV/VpxSQwvPkkE7Yd4dpBWw0sqVgsDP
-         GUgiGb7PrWK+D8aVVMzHSmzaC4WvNY6hp6AnrY68469BDCV9ED71xCX7ZO5fGlm9yAXR
-         q97vks6lm9M4CE5Eyhgmg13bqOdoWuAoDI1lzS7v5485G7AxM2ygd7pk0Em86xjjSu6V
-         SZ4LitKD8UJZQhiK7PKFsPLWvb/GjHp9yBh93YIgV9VemGC03Svdtdk0/oMA7OJvx7T6
-         uPThrdAlMs3DXy4wzCzpo74dEDbIJqLAMLT2BGgqiW8CiZRv0NcihNhEcMKf2mybinyK
-         1PkA==
-X-Forwarded-Encrypted: i=1; AL+hErHC+PqpnBteRml9M0L+xt7gaNBiVT/XbxuVk81Z5NVDPmZv3Ircf/bzJwuG7X+SGsknrgTDTmKV0mSSS6M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqPW6xBKvNm3WUAQlTcNtWUMuwDm94Wyr62XaxtxR2RNH0Bj7K
-	qzD3cUkYz5nIbaUuOCglPtpY6xBFScZBUmr0FWzC9cugLHnHc8bfmiVPhg+DoaRoYzhiKiXWoYc
-	OFqWpgiOBm/aPYDl9/PNgUOG9GGKFlHbZi1dSR9otViiW1ulywnDro2mjIv09lYsBHAgBRkzJjc
-	M=
-X-Gm-Gg: AZFdTZdjltp6jvd6PjGe5GAq4sTuNDgFrBZZ06FgtMAk3foJVjh1f1teNzn6UhJATeP
-	O4Y2TUtRsFoO+/6SzJoirgD4lecsduTqgyQ4ul3yGNWzwJ4UBEv9/6WZHFAnTJKktLf8aOE8Y5M
-	dj81K7PyhlDgcgBjeKuFQ0lXPNEAAlrMa8sCSk+KEBZMYS1Y9cI54nBfwUszxSKn1LBeMYBDiUp
-	Zrsr3AWrtYsRyN8pT0wpURdAhHv/sCC9rZnQwfDnU7RXx32pa/DlfEdwZE1apHFfAfwwLoIguc1
-	I5kcjkmBySQ/8xebDnEAbUOXsS3aqS23ms0P5bMqEV8KwTEhQ+pSsOJEYtqnknBJ6R9W3yzRlGX
-	TWt8bgode11Wo9KAdKKKVSUkJKwOWRLTgxznfo7T2tEAPOyeq6G/acldZ13s8sanz5qVpCcw9fe
-	eVaUwwZA==
-X-Received: by 2002:a05:620a:a202:b0:94f:5f96:ee98 with SMTP id af79cd13be357-94f5f96f1afmr133553785a.2.1797504991568;
-        Thu, 17 Dec 2026 02:56:31 -0800 (PST)
-X-Received: by 2002:a05:620a:a202:b0:94f:5f96:ee98 with SMTP id af79cd13be357-94f5f96f1afmr133550185a.2.1797504991080;
-        Thu, 17 Dec 2026 02:56:31 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ed0a00sm169059366b.62.2026.12.17.02.56.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 02:56:30 -0800 (PST)
-Message-ID: <99659d07-447a-4856-8301-fc6db6a1033f@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 11:56:27 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d1P+wq7F
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 96AFB1476;
+	Thu, 17 Dec 2026 02:56:49 -0800 (PST)
+Received: from e143943.arm.com (unknown [10.57.22.59])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id A43663F871;
+	Thu, 17 Dec 2026 02:56:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797505012; bh=FgpqEs6bO0pjV0Ytr7f+4sH5vr5FENPntCzia95exU8=;
+	h=From:To:Cc:Subject:Date:From;
+	b=d1P+wq7Fu9uz+CM13D0m1hyGpp4QvePyHBLrRyf4YAEoUc0EsdnGUVfLu7N862rWp
+	 nTq4MuNYg4NBw3cSiY7YJqwKx4csPYrpssH0Ut+B5kzdi4+5DNrM9DIwa5dO1b2KNM
+	 VtgUblq5q+oeRTlPwKwOWdeincn/04UFc2GVtEmo=
+From: Beata Michalska <beata.michalska@arm.com>
+To: ojeda@kernel.org,
+	dakr@kernel.org,
+	gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	aliceryhl@google.com
+Cc: boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	tmgross@umich.edu,
+	daniel.almeida@collabora.com,
+	boris.brezillon@collabora.com,
+	work@onurozkan.dev,
+	samitolvanen@google.com,
+	acourbot@nvidia.com,
+	rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [PATCH v7 0/3] Rust: add runtime PM support
+Date: Thu, 17 Dec 2026 11:55:42 +0100
+Message-ID: <20261217105624.3301134-1-beata.michalska@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,71 +75,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: sm8750: Add UFS MCQ and MSI support
-To: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Nitin Rawat <nitin.rawat@oss.qualcomm.com>
-References: <20261217-ufs-mcq-msi-sm8750-kaanapali-v1-1-70f0c49f65c9@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261217-ufs-mcq-msi-sm8750-kaanapali-v1-1-70f0c49f65c9@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: XOHNLBUl6hixqQ6YGSayHjVxG9YnQGG4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX1xcbN3yA3sXq
- sPvBojWydBMEw30JBIIEJsdnXI5S2+urReQWqIfBH8F8i0Ody+xJJASb587X0v+Vg20B1bn+Aqh
- vbvvgqtm+y5MGCflo8Bvs7cB1DZjYrHREMRJeHe+65AQ89Fzo0lB30fTvnVsufMsKjNJeX9wzbv
- 7N8byQ/DhyRIAftawe0SfH7neGNgglJogVqNnFpS/lczPBNONDCHNT3OxFwgxw4TMEwn5f9Uv2r
- ZtGW8VjSyYynmXv6CTFWflq8PWts2o/nWv96Ni91baNstmgnQlrskc8NVYqP5m6MbazNNTlwgwN
- gKSA6pJ4xlx0txh3+vZ7aaVqUVakkD0Gux7cCPsLwqL0hGbfQBUMSgfRlanmivsSyhAiEe7oNLR
- z+M9MVGaEsXtgTpuKFKdhNgX0s7Dr/Mmt/lcAiLGnigkyCub8XPnQ8OJwNMo/4qa7UKr3Dgl5Jq
- YNNHmpkSJhkvfAnfAlA==
-X-Proofpoint-GUID: XOHNLBUl6hixqQ6YGSayHjVxG9YnQGG4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX411OwqrpXRf0
- 5Fyt82WLGaXjM1Ybe7VWrXnJfV0z/NU2qO8KOJBmMSCmsJH+kUGzCAVWMwr73pn/st4Lhxk2hZL
- 73qXHrqK1hQgHh450qKHZVpv9uVPnIY=
-X-Authority-Analysis: v=2.4 cv=a9KlZkSF c=1 sm=1 tr=0 ts=6b23bfe0 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=82lumVrxdTwnq790t_kA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
- suspectscore=0 malwarescore=0 bulkscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170042
+Content-Transfer-Encoding: 8bit
 
-On 12/17/26 8:35 AM, Giri Prasad Goriparthi wrote:
-> Add the Multi-Circular Queue (MCQ) register region and MSI parent
-> configuration to the UFS host controller node on the SM8750 platform.
-> 
-> The UFS controller on SM8750 supports MCQ mode which requires a second
-> register region in addition to the standard UFSHC registers.
-> 
-> Additionally, wire up the GIC ITS as the MSI parent for the UFS
-> controller, enabling MSI-based interrupt delivery for improved performance
-> over legacy level-triggered interrupts.
-> 
-> Signed-off-by: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
-> ---
+Hi All,
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+This series adds initial Rust support for Linux runtime PM.
 
-Konrad
+The concept for Rust abstraction gets introduced in the first patch.
+It provides callback registration, PM callback dispatch through PMOps trait,
+scoped request helpers for common runtime PM operations and configuration
+helpers.
 
-> Enable Multi Circular Queue (MCQ) mode and MSI based interrupt handling for
-> the UFS host controller on the SM8750 SoC.
+The registration constructor currently supports platform devices;
+PCI support needs additional probe and unbind PM accounting.
 
-Don't include "cover letters" for single-patch series. Just remove
-the EDITME line in b4 and leave it blank
+The abstraction intends to keep the request semantics aligned with
+the C runtime PM core.
+
+Second patch integrates dev_pm_ops into the Rust platform driver abstraction,
+enabling drivers to register PM callbacks with the core.
+
+The last in the series is provided for demonstrative purposes
+(not intended to be an actual merge material).
+
+
+---
+v7:
+- Reworked the PM request API to separate acquisition and release
+  semantics, replacing PM profiles with typed release operations.
+- Replaced ResumeScope, AwakeScope and RetainScope with ActiveScope,
+  RequestedScope and ReferencedScope/ActiveReferencedScope,
+  distinguishing synchronous resume from asynchronous resume requests.
+- Added DisabledScope for temporarily disabling runtime PM.
+- Made runtime PM activation a registration operation, with PMContext
+  available only after successful activation.
+- Simplified registration lifetime management by removing independently
+  managed enable/disable transitions and the associated SRCU
+  synchronization.
+- Derived the initial runtime PM state from the initial payload,
+  removing the need to specify the two independently.
+- Kept the C runtime PM flags internal to the abstraction.
+- Updated documentation and examples to reflect the revised API.
+
+v6:
+- Moved the runtime PM API from rust/kernel/pm.rs to rust/kernel/device/pm.rs
+- Reworked `Registration::new()` to initialize pinned registration data and
+  return a `PinInit`; replaced the cloned, Arc-backed `PMContext` with one
+  borrowed from the registration.
+- Replaced the single `'static` runtime payload type with separate active
+  and suspended payload types, plus registration data passed to callbacks
+- Tied PM request scopes to the registration lifetime instead of device's one
+- Added SRCU synchronization and intermediate enable/disable states so
+  registration teardown waits for those operations to finish.
+- Fixed `ResumeScope` and `AwakeScope` handling of `EINPROGRESS` for ASYNC
+  and NOWAIT requests; rejected NOWAIT in the synchronous closure helpers.
+- Changed enable ordering to apply PM configuration before marking the
+  initial device state. Reset autosuspend and ignore-children settings on
+  failure, disable and teardown.
+- Updated naming, comments and documentation for the revised API and according
+  to review suggestions.
+- Removed the zero-valued `Sync` mode in favor of `Mode::empty()`, renamed
+  `RuntimePMState::Resumed` to `Active`, and updated the PM ops type names.
+- Reworked the Tyr example to use pinned hardware, PM and DRM registration
+  data with explicit lifetime and drop ordering.
+
+v5:
+- Added doc comment for `rust_private`
+- Dropped the `RuntimePMState::Unknown` as that was no longer needed
+- Dropped masking the RPM mode in `ResumeScope::release_inner` as that is not
+  necessary and brings in only confusion
+- Fixed the behaviour of `AwakeScope::new` when the `Request::resume` returns
+  `EINPROGRESS`.
+- Note on `RetainScope`: the pairing of:
+  `Request::get_noresume` ->`Request::put_noidle`
+  is intentional to avoid mixing the expected behaviour of `Scope`s
+- Cleaned up all the CONFIG_PM guards
+- Switched the `PMPayload` to use `ManuallyDrop<>` instead of `Option<>`
+- Apply the `PMConfig` only after successfully marking the devices devices PM
+  state
+- Dropped `#[pin_data]` for `RegistrationData`
+- `Registration::new()` is now usafe to with the safety requirement that the
+  `Registration` cannot be mem::forgotten
+- Overall cleanup for attributes and formatting
+- The `platform::Driver` trait is now sized to enable making the DevPMOps an
+  associated constant.
+
+v4:
+- Simplified the PMOps/DevPMOps type model by making the bus adapter an
+  associated type of PMOps, so DevPMOps is now parameterized only by the
+  driver PM implementation type.
+- Added DevPMOpsRef to pass typed, adapter-scoped dev_pm_ops references through
+  bus registration code.
+- Made DevPMOps own the generated dev_pm_ops table and require a static
+  DevPMOps instance for Registration::new().
+- Made the runtime PM payload mandatory.
+- Replaced the PMContext enabled flag with an explicit Disabled/Enabled/Dead
+  state machine to prevent re-enabling through stale PMContext clones during
+  teardown.
+- Updated with_get() to reject NOWAIT profiles in addition to ASYNC profiles.
+- Changed AutoSuspendDelay to i32 to match the C runtime PM API.
+- Renamed RuntimePMState variants to Rust-style names.
+- Dropped the local EINPROGRESS error addition: already available
+- Updated the platform PM wiring and Tyr example to the new DevPMOpsRef/static
+  DevPMOps model.
+- Cleaned up comments, docs, and minor typos.
+
+v3:
+- Dropped macros in favour of plain encoding of the PM callbacks
+- Moved Mode to use kernel::impl_flags
+- Generated PM callbacks, the stored payload, and the device cast
+  are all monomorphized for the same (Adapter<T>, T) pair,
+  with the registration sealing the contract by validating installed dev_pm_ops
+- Platform PM wiring should be type-safe now
+- Tracking runtime enable/disable state
+- Few fixes for issues pointed out by Sami Tolvanen (samitolvanen@google.com),
+  like making the registration teardown respecting the CONFIG_PM settings or
+  fixing AwakeScope for async/no wait calls; Sami is also the person behind
+  adding get_if_active variant (much appreciated)
+- Changed base branch
+v2:
+- Moving away from the old PMContext<T, Dormant/Active> type-state design
+- Introducing an explicit Registration<'a, T> object.
+- PMContext now carries a lifetime and is derived from the registration
+- Callback data is no longer recovered through driver data
+- Simplified PMOps
+- Runtime payload handling change
+- Request helpers slightly extended
+
+
+Beata Michalska (3):
+  rust: add runtime PM support
+  rust: platform: wire runtime PM callbacks
+  drm/tyr: enable runtime PM
+
+ drivers/base/base.h             |    7 +
+ drivers/gpu/drm/tyr/driver.rs   |  214 +++--
+ drivers/gpu/drm/tyr/file.rs     |    4 +-
+ rust/bindings/bindings_helper.h |    1 +
+ rust/helpers/helpers.c          |    1 +
+ rust/helpers/pm_runtime.c       |  105 +++
+ rust/kernel/device.rs           |    1 +
+ rust/kernel/device/pm.rs        | 1355 +++++++++++++++++++++++++++++++
+ rust/kernel/platform.rs         |   31 +-
+ 9 files changed, 1665 insertions(+), 54 deletions(-)
+ create mode 100644 rust/helpers/pm_runtime.c
+ create mode 100644 rust/kernel/device/pm.rs
+
+-- 
+2.43.0
+
