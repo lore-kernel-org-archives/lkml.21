@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526223;
-	b=vDJcnWlJrPA3D1gXye7GQp79LzV+RHpdKD5cWkKEr1AEBOBtdnwTGUjm0Hf1ZnZlVNOa
-	 5S3AxH3qSFCj+IBwgfksoLs+6lLrv5lLmkxZLNhGhhQjias8fm6dh5J5uHpL6Ut0xEd75
-	 lhhvJxw0zNLcXEoJSpmQnXnyEcIg12kwXtvGvWNyMziwYkkyV9cY02HOz8ZZlze6zO16H
-	 GonUueK775eynTtcVV0S/rt8muchcy76H4v78HKOLF8vj9+p9d0XcA/gok8OXBwt32ZCt
-	 afcSqQIrRi4ev0pFCW70C5A4JB+jpn5Lq1rf6XIT9kC0iW0iKB8Aaz5Zb+4Wt8VtnBQ==
+	t=1797526230;
+	b=1EwQ3/pgMSBbf4YgFW++wZvZDLR84L/2AFJUFtQGtEYPozFSfBJD5FeSRuKuV2lYeHzz
+	 eLiG8V51GApa9IfmZIeRUl7eLYaoNhzRYJel3qPyxJnoaqgq5+aSCxNcV/v1GChtBNUC9
+	 UiQbHnTrzyXTzMuQR7RILKrbM6H8JZIyIU+A5MLnqVmuMK0OvKigmsevG5DQYNetkA99N
+	 DqCtV61Kn/7K2O3rcV62cd8Z8wfrgKUnENd6zaG/ZxjPcQ6NuVUx5nVmdFnEjrHpYLSkn
+	 Dl7tQk9mVbTtCfU18zcITAUFRm8A5xqv1jUy788diewc8iZG4uDCucgYLPEg53cdQBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526230;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Nq3UUn2FbYwFZwS2t+/XDVanQJ6CtnTsa2zvpY0R11I=;
-	b=1qgYqO5fhRrXdMe6LpzqvpjFiTFRRiOVEc0CbZQ8paj2lCrMjWwpgnF51KtLNRW5lOkp
-	 YPediz4L0WyYTl2Kb4IG4VCw51ZTTRMzIfaUtSAS2tr83Jkm75JEsOA5uYKFSRx+tmtya
-	 lRIOjPiE6mt1BiQ7YMuqPH19uq/0FPTdHK16CsmBnDvlzalaZ27OwFDg/CNB8WtUqOoRi
-	 R03B4YP8vfwFkdUpm5TtNg3BzOXgveU+meSS2LxuE2yOPTj9uTFTjFrRfjn7qs/Qjm2f0
-	 9XNyONzoGsyMV1ra5CMSjo9hmA+p75ZXWVTxuS9lXqFb9NzBCue+4pU4HS+qaO9v7Qg==
+	bh=UVZNzHftLD9bKinsybk6OYRomsAoi5H6aLMKPI8CCJ0=;
+	b=BAPbDFi80floqIBbS4OeP0BYtYXY2QooUIHLEUTsCtuF6o5AJjc+Ljx5gryEMemBmYd2
+	 8GXz5AonVdP6q4DKAujG8y+XCbbteczHJ9oRmOu/YJH8n27r5zTIpl65Qkh4Ws88JYnue
+	 4L/9B8Bt2K7s7M8wE/i3gs0J5nLkIAUfXI5GZCd4zzCYm1J/dXlGuL0ArUElqbqOi36WX
+	 xxAGKjDhzA+Dtw9W4dxYgoBAP0QW0ZEqu6xbBDzZnxOMyCcfolpVQa1OcC9ysb6WO7Riv
+	 XpLI3oommNuKVtVd1lJEgd4OVkEZbuG+NGbfd0IL8aocFF7dnIQvqj0n2CldrcohUFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=qxajdkzt;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Yy8f3S19;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05189606A692;
-	Thu, 17 Dec 2026 16:50:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05189606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C5B606A6A2;
+	Thu, 17 Dec 2026 16:50:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50C5B606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=qxajdkzt
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Yy8f3S19
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id A80B6DAB;
-	Thu, 17 Dec 2026 17:47:30 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id CB3F6269;
+	Thu, 17 Dec 2026 17:47:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797526051;
-	bh=ci5x114IRi8QEiocpWsEhcARvEwPR5Rvg4w9Pr+Y81Y=;
+	s=mail; t=1797526059;
+	bh=+P+kLrwiUquX9ucZzfm7Z8Dh4bPSCQELy+aDWZa0gCE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=qxajdkzt1OB33sfNSj9R8H+izfdQPRNC13/QPwXNU62uNix+M7M10+BHDKwjplWQT
-	 gevOJIu3+R5WLmTgpzk8qqaV6Fabjm0JL1jL8a3Wrw1vBE4F++Vf5u+bNkcJuvf2Ob
-	 lAZAZbHS1vplRVSK5az1K+oMjoL1yF8zq9C6UcvE=
+	b=Yy8f3S19CDgFFNbp7JkKeIxDi6td8Z0R2NewVcZtXArzBHgxC8XGj5vrgLKSl510Y
+	 JDeM8oG5a9IIvDUlUE4QI/onpxeBeRaK9jDA+RYYVyMeLvFrD3ahXI8FV3UG+kgEl0
+	 3JqdsiS2TyaHYrRNVxHDIMt7DcwGfCb4muW69QGA=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Thu, 17 Dec 2026 18:49:51 +0200
-Subject: [PATCH v7 03/10] drm/tidss: oldi: Skip the bridge lookup for a
- secondary OLDI TX
+Date: Thu, 17 Dec 2026 18:49:56 +0200
+Subject: [PATCH v7 08/10] drm/tidss: Add support for AM62P display
+ subsystem
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-beagley-ai-display-v7-3-cc226a0642d0@ideasonboard.com>
+Message-Id: <20261217-beagley-ai-display-v7-8-cc226a0642d0@ideasonboard.com>
 References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
 In-Reply-To: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -77,99 +77,57 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2632;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1532;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=ci5x114IRi8QEiocpWsEhcARvEwPR5Rvg4w9Pr+Y81Y=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLFOZQP0JU3yBbje8Nff9EVDdFSfAH9HpABf
- HianiIEFiuJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxQAKCRD6PaqMvJYe
- 9fUMD/9J5UIdyrEsR1wFVi1tSGupZAyYOsw6My/r+6n5BFzWtRnMoqNkIWgCppiCgpB9pE3g09b
- D8eYuZvUH52eQP5XsDMyT5avDdonzTTnnTQw6w+HDvb/bYJt6/QhDNUwpnw5x4PkqB4aSknIEt6
- 7l3pk/NMvqMucMvJpSrrT3bf2GRKQh2U3iUMZ5Uxzqqy2vLs3429XdCob/YRCbtAJLdL3/qgNAx
- NJQdY03dGVrePuOZolmxs/nJ8cyBUbDceeNRQ5J/kM4Ngv4t0S4NN/+1rtjb+0+MF9ae+A9Cwqv
- 666snjXSwcI2jkcKRUl+spgLXBAEHm0RPIIDsB4zt1PXkJlQpZWU48HIvBXnC/m/TT2a+Tq+9u2
- oVcIlEp6ctDOiywqlJRItbeBGQwe6E3iPZ5le7XZECYKyOlcB6A9VnyUkqfSEHHfZW05PAwJhlV
- X7eHu3mIPCfdtObfA8lqpngkOzpXRLs1NV+WD/wJ2dSBsc8WJ27LCePcg3cUCjHyzJ+yCJg1rop
- ri0ztOZxhBwLaBai9mEOdcx6lk765v84c94Mqo3PXce9inK+PsYKAmtzLilci0FS9Z4BosV7JIT
- Ivfv5yfNUYPi4loS9MZOHUfNiOiQeSTE+3RLogVjzkk0i1LRCKrtlU8fbdWlCvyTxCXn5r8V1HC
- 0GC/EZHW99Cmbgw==
+ bh=Ocah2BgPgDTYFVFQFk4MgwMlSCb4uMmkx2EYyG4SZBU=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLGM9664v/A5ML7xr/EM5uZ2Las/juXbV1wK
+ yQR1zBf4PmJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxgAKCRD6PaqMvJYe
+ 9W1+EACTy0PLduVr1/lyH+q4ixOGhlVUvNYmRdcBv6C9XG79ILExANp66N+3Gg8UmjMtx30Aznf
+ xcgQl1JqhhIo5P1wykLjO8C3kk8GekSh4FWcpTysU7BOGt4P2EmXJm1cTz8wtiyhU/ysHXIT/n6
+ oamDqyp22WEkio9tD2ZKOFQwf91PbBcAAvirHZXzk8R2Jhr50d/52ElsXfA/GVTuqllQ6u4zBPI
+ vCB012XByWGfjVdLKXxlaaZl40yqWHBECAxM0FvzYxG0ZN8Zow7b4AKSei6atg1rDmJ+hG1TDSl
+ 76Y6z4/RIC4IKi0LGjIrJDliaST9zAhUFYBmSgxtAHnSl8RD4lgDX2zs6tGlT5YiTOdQLrLKd6n
+ dUFSDBTS61quUEFHmiXxqy3lcWK6I9+kpKq5IRsLZ8t2FfujqdgHJnWHkrowYqr1XqQzx4JoNOV
+ DKjhYxQBRQQeBDQZdVfxmYtYyAJfVRvkBIASZqw5A327BZD4p22D9VZeY7Q02LAPDRaVRoxS8Fj
+ zYjzx1o/ix5oWPqME6H/lNGw//gRzB1B9x2VJbLoWJFzl6I7//GA/n8csJG0H4KT8zvHnS826Ht
+ FcKICC+y9I82QExDyh7fKj/V8yKEf4+6ntulmaFefRfI+G75ztMXPlHl/MXbhf7Raz59ye7JWme
+ FLHfONePpQi7QdA==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 
-tidss_oldi_init_one() looks up the next bridge at the beginning of the
-function. It does that also for the secondary OLDI TX, which is not
-necessary as the result is just discarded.
+From: Swamil Jain <s-jain1@ti.com>
 
-Move the bridge lookup to happen after checking out the oldi mode, so
-that the look up is only done for the primary OLDI TX.
+The DSS controller on TI's AM62P SoC features two instances of the TI
+DSS. Each DSS instance supports two video ports, similar to the DSS
+controller found on the TI AM62X SoC. This allows three independent
+video streams to be supported: OLDI, DPI, and DSI.
 
-This also makes the upcoming change to of_drm_get_bridge_by_endpoint()
-a bit cleaner.
+Since the DSS instances on AM62P are architecturally similar to those
+on the AM62X DSS controller, the existing dispc_am625_feats
+configuration can be reused for the AM62P DSS support.
 
+This commit adds the necessary device tree compatibility entry for
+"ti,am62p-dss" in the tidss driver, pointing to dispc_am625_feats,
+thereby enabling DSS support on AM62P devices.
+
+Signed-off-by: Swamil Jain <s-jain1@ti.com>
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_oldi.c | 42 +++++++++++++++++++-------------------
- 1 file changed, 21 insertions(+), 21 deletions(-)
+ drivers/gpu/drm/tidss/tidss_drv.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index f767b0c115ac..bcadf9d124fc 100644
---- a/drivers/gpu/drm/tidss/tidss_oldi.c
-+++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -507,27 +507,6 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
- 	if (ret)
- 		return ret;
- 
--	/*
--	 * Now that it's confirmed that OLDI is connected with DSS,
--	 * let's continue getting the OLDI sinks ahead and other OLDI
--	 * properties.
--	 */
--	bridge = devm_drm_of_get_bridge(tidss->dev, oldi_tx,
--					OLDI_OUTPUT_PORT, 0);
--	if (IS_ERR(bridge)) {
--		/*
--		 * Either there was no OLDI sink in the devicetree, or
--		 * the OLDI sink has not been added yet. In any case,
--		 * return.
--		 * We don't want to have an OLDI node connected to DSS
--		 * but not to any sink.
--		 */
--		ret = dev_err_probe(tidss->dev, PTR_ERR(bridge),
--				    "no panel/bridge for OLDI%u.\n",
--				    oldi_instance);
--		return ret;
--	}
--
- 	link_type = get_oldi_mode(oldi_tx, &companion_instance);
- 	if (link_type == OLDI_MODE_UNSUPPORTED) {
- 		ret = dev_err_probe(tidss->dev, -EINVAL,
-@@ -567,6 +546,27 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
- 		return 0;
- 	}
- 
-+	/*
-+	 * Now that it's confirmed that OLDI is connected with DSS,
-+	 * let's continue getting the OLDI sinks ahead and other OLDI
-+	 * properties.
-+	 */
-+	bridge = devm_drm_of_get_bridge(tidss->dev, oldi_tx,
-+					OLDI_OUTPUT_PORT, 0);
-+	if (IS_ERR(bridge)) {
-+		/*
-+		 * Either there was no OLDI sink in the devicetree, or
-+		 * the OLDI sink has not been added yet. In any case,
-+		 * return.
-+		 * We don't want to have an OLDI node connected to DSS
-+		 * but not to any sink.
-+		 */
-+		ret = dev_err_probe(tidss->dev, PTR_ERR(bridge),
-+				    "no panel/bridge for OLDI%u.\n",
-+				    oldi_instance);
-+		return ret;
-+	}
-+
- 	oldi = devm_drm_bridge_alloc(tidss->dev, struct tidss_oldi, bridge,
- 				     &tidss_oldi_bridge_funcs);
- 	if (IS_ERR(oldi)) {
+diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/tidss_drv.c
+index a16101fb9ad9..9aa463b81b86 100644
+--- a/drivers/gpu/drm/tidss/tidss_drv.c
++++ b/drivers/gpu/drm/tidss/tidss_drv.c
+@@ -268,6 +268,7 @@ static const struct of_device_id tidss_of_table[] = {
+ 	{ .compatible = "ti,am625-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am62a7-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am62l-dss", .data = &dispc_am62l_feats, },
++	{ .compatible = "ti,am62p-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am65x-dss", .data = &dispc_am65x_feats, },
+ 	{ .compatible = "ti,j721e-dss", .data = &dispc_j721e_feats, },
+ 	{ }
 
 -- 
 2.53.0
