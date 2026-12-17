@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797546700;
-	b=eE4G1uYlftyBI6y9AwlV7FAb+6f3EzMvOkE7SAKOAAOUWtRSYJBvvlMB6QFs7co6uHp8
-	 dRd3hC3dYfDvMpLRCkZp3OZInmw/0O0tx2YCp5oY56gr3MweGLO8GfhjxIThGPdl8MSNt
-	 9yyih4LgYrMn2rph87PzA3tWQVNKuGhhQX1yzUdjdKqHPMgsQuydgQ5F3whdmbqP1IrFC
-	 4UwxaTk+NEhWz/KREQQ4kKcpJ8KQPO/tILgS/WMbzUomdbPUrSR4AaPVW6SbtqJhNvJV/
-	 oKDt2vIrnhVt4fsKFAJDdUa0zYwLUcMnIddhaTdT+V+wxxqiM92IO1AjuJxzxO/JTkA==
+	t=1797546701;
+	b=QG3yai+wwafzxfyxpYZO2AK0ShsWL0D2ByvjV277+xa5xVwvQjVkQZxm4RGb5/cGX7XE
+	 L2olbGY/21daPQQr5ujyCnD154q+pVux4fxImiUoHUg0yqoNy/2ALZobCqHp+ySZt0WlH
+	 Q5SR5+BJCwJdVJfFnWxS0XfTIiGNssYxtirAPhZ5W9qBtiWWG2Q9cL9yvJFC3Zrd5G3zB
+	 4CFF5xu/68ULjGbu/qiTW9UHUd3gTmm7XpguEAlBZfZOx9Ht41x59ytqdRzBSf4X+eb1M
+	 opaNqQWG0Jn4py6S2AZ6LW+AVtGfmUUBhOLDh32FPJYOj2YY+s2NiD36kT9I7HGh7sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797546700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797546701;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=0pAlCZq8IfrLg1HWIh5DLnNlRAJetyxK7UR0V88/wVY=;
-	b=vMtSr+4V+mLAx69bpF9R+hiT9heEYutfPzrrMSwZxYRcCVAF/8vrW1nFdrqUEdE3d9D3
-	 xkDsWNlfmLSTXcicwFKmST/N+2pntefYkCFZ8PRotHzHp9AjuX7N73wrgxIpt5eKsIGqx
-	 5LeL3wOp0mKM1JfgvpudcuojNDSetUoYOtL2t8oMkedOI8ug92j5yEULPeiO+MWT43TpW
-	 rHmWPZpbqptYdi2KXpAHppIpYrvjmsN49LHD0lMR42ZbABONZadpv/o23bVNoDSTg2mlz
-	 yMaU9VmHSS48m4lCcwXTE3ppZbvMTDzQnP42Ca2dJhSmKKfvr6WCEGsDIZ2/m8ke9kQ==
+	bh=Ed2g3GK0eUMOtDgY7eJq3C3Y8uD2QyNQ/7X/ziEGZZg=;
+	b=cU9/Oq4cb7Cf73i/BxA8uK0g4+2yEkWFyWqDm4/EthX4sK4tk6+aKjib1XR8skPZuoB0
+	 ZglC4PGis9JJpf7hrXF0SA7ws6n7lamQ69VpaBQ1XX7UhaJPZXCJawn/pBcx51QqbfVPw
+	 dcltIW4MCkKUahzd8WmI3CeI/MzH/GTSvHWtOhjPibA9OdmL50Cxfg1MCehQxM6X4Kucm
+	 QsSq32nG6NF8rGqzLsW4MYlIA1jsk/q/Pll8pSWxT+QqQRTvl1Tpu2Ugz46I7zBgCeqLY
+	 qrG+VTu6MZIrRsvSyb7h4GiNxh9yu/SV8COWQLhW/23xJUz72P6eP/Ko9qq1HHJ1a8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=qYGelacY;
-	arc=none smtp.remote-ip=209.85.217.54
-Received: from mail-vs1-f54.google.com (mail-vs1-f54.google.com [209.85.217.54])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=JTdeIQvF;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E73F606A336
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E73F606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEC1606A680
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:31:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EEC1606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=qYGelacY
-Received: by mail-vs1-f54.google.com with SMTP id ada2fe7eead31-7a6e560f580so767183137.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:31:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=JTdeIQvF
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-560479d5bbfso13397851cf.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:31:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797546699; x=1798151499; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1797546700; x=1798151500; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0pAlCZq8IfrLg1HWIh5DLnNlRAJetyxK7UR0V88/wVY=;
-        b=qYGelacYzqA4gB2QzKv0ky0bzXjODF5xjmEtpnUcOAru4I8v+FRlVqrWsUUfC+6fsv
-         zymzQNQOJh2yrGxIReu/aNW7d9K8PiJecA6Ixu4imu3siWZcCQvF0/3fSWfcF+3UbDGk
-         FN8XDJxU1mnMiIDXE1xnxWEPnoLrefBp5+2jhfOrGyM8z9lL6+P6JHElNclDd9dF4L9Q
-         UU9UA+LiqBSGnNoOQ5m72FTZHb8Rcr6DznOXykt/9iljQLw38/QQp+wAn+F8Yq2xMa80
-         npcjlYqQ+/uNKA/xkTlfvgwCkkKSvDIYtXW3tlHmuXES/NDuzseALt4lr3oFc576lNuV
-         e/BQ==
+        bh=Ed2g3GK0eUMOtDgY7eJq3C3Y8uD2QyNQ/7X/ziEGZZg=;
+        b=JTdeIQvF82x11RnYUkjHsDIImqggl9Sh/211iplydGEs8+6Pf3QOsJKmeuNEWBWtET
+         ft/NuUulPy9Sx0tYGVLi1L71vCRYDriMv7ToTvb5ffGnEMtZxnZV7vNQ0umAMyzAxltS
+         Bntm8Q0BRq8cVUDxNi32FUG5bNZPCvsISmcVspYi1QhSNq5FtuGHyvnaq+2v/Rqf3eK9
+         6uQOq8wAT1uiiKVfQT+TAEUKjLnGxsiFpptIC6HMx28BQa1B2Y2uXsKhuQdCTK9Ch1ss
+         wHCZFUjslzMFate/PyNkziOUjg7jX3+YDGh6ztW6V0JdRcEh/tbt051QEukqo2AMmyEA
+         oE8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797546699; x=1798151499;
+        d=1e100.net; s=20260707; t=1797546700; x=1798151500;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0pAlCZq8IfrLg1HWIh5DLnNlRAJetyxK7UR0V88/wVY=;
-        b=IYlIqqJ0FAvF9h6fZRDmyqSd3XeYaN42wmsVX2tq5Ee+3cw1mWoowdC+KPbAqLX24b
-         jY3dCgMIFRBjO1cFSDhltVnBa+TLiZkSPGrLJo2GqfTKpVquMOi9gcIQXKAR6itStewP
-         FnLka0rH7zWG6sZ6fkyom7Md18EYkYyocB8YpgaPnYjcHTlZW1XlUkkMEHYvMj2qFF+Y
-         9wsXNQphZTFpvrvCNk3tPJ8LWcTRfA/qgiHQXv1kUUTyf0y3OHj00rqg+wG6FSOuyZGf
-         jdgLLEcOF6czl8GSD4FUDfy/Q1Au4ZQWAMUID2RhsNyYyu/j6i24vJ6p5k1z9cvLnOAs
-         QEzg==
-X-Forwarded-Encrypted: i=1; AL+hErHcMT5QKWTfB1KKeUxe6H1sTOF4p24qMQkjWlXsCdFvEjHiytcD2dJzyF+KviPq2ENGxEAlhEiiK+MJ0Kk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEo7VK/1lIG1/naDQgheBvVIvya2Ry/bOU0psce2/aHCVK+/nba
-	hXggvrS+aqNI3VLWwOoDLmfdQHbHzmovqpl27a5OMHdxrBZbdLbvQWdgx6Q6OBjkX+M=
-X-Gm-Gg: AZFdTZcT3lD+qCPk0IM753u1MuwshMKwD3L7DjVr/1Q2DOSxwjrl1ybK1f+qZ9N5t/B
-	kOd6IKFoet5LWx6oBSUDFOkjFPl+tb+1h/80rFX6csh9AAFrzgxcZXWQEG9aBUTacvupHoeOQCl
-	d5z6GdTNRabm7rYy708ssn4hraHrbNriFQTRUjHztlakXxxvqzV+FfBaFb39puuOonU7SmsC7ev
-	eZEdlE6DIPI3CxcIbRguFeCxOfmXUB7xbuTOxTEjlblNmDjR96kbG52rwgZfI8Am3nS6iL62aqv
-	1hHYoFy2JLhcznTvWALmMKP+9cTwfnHJWzwTdVmxfw9iaggITh17IRvi8Psby1GpgmbKMyVKgXu
-	59Co4WV2q0JiLDzEU1JfRGXCpN2T1FKhSouYbgrCDn4eV8tns8aVGvdNmLU+qqkUSZQWX9PrFWA
-	8VngnEMGJiv0SZq3TS3E56rF2iKAAolWj74L/57B9z+kARX2L/FEDJJo4/P9EUd3ygH9iV2urqB
-	W4hHPX4+1YqgA95d352VFha6XFJOzTDXbdawXScVL7/5JydbxAw0f+Uqq6YgugnFPtSBLQHnlHv
-	m5ZyS7du6lTHsubLYSVLuD9/ZZslCGEgaVX/vgOjv1DZwj0tf6o7yd5R5obfU98pQCmOg7AmhXK
-	vDf8QIQ2YwvaQBjgqsJ64G+/WMHw=
-X-Received: by 2002:a67:e709:0:b0:7db:1d04:1bd5 with SMTP id ada2fe7eead31-7dd6c1f8747mr1788657137.19.1797546699045;
-        Thu, 17 Dec 2026 14:31:39 -0800 (PST)
+        bh=Ed2g3GK0eUMOtDgY7eJq3C3Y8uD2QyNQ/7X/ziEGZZg=;
+        b=DuYrgCXn/l8I60+SeT8S4B31Mi1N6y11IluE31xU5fobbBeGKOPxV90LpLl7XnqKXL
+         9x2Ax0ZDEFjLQPxdAkLXd6FkmrPkdIWZ1q0hg/TZgiLrR7m+FvffQl6gGJcwf8qMo0oY
+         fSTtlKEpV7zSG0TPtVYM5XKUfqWnBjI1D1IyprHDhxHsgoQnJzqTDH8gQkOjN0NYMvxe
+         mUd1TmtEpE3QTdisdXXEqxFOVN8xcfBY4XhEQ5O/tx3wiQXVWQdMeqvnZ5zte48OV1uS
+         PoZlyCE0VOTkTvXH7Y3qyFrzXS7lkh3z/9ryYvVc5pATIssh8P44fzRX1+YoyNHYoqDd
+         Wqww==
+X-Forwarded-Encrypted: i=1; AL+hErG9RoK52L9Js6Lmd0FEAE6PPMdJ5YuUU3fOrZnagBRsv33wYIiBTKA4LfcCeYXXq5XOb81+UcoY84L6TL4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5yD1PwMucC6aHFuzVGUUQOE2w3X/YfmSFKjL4V2e/GS71HSUB
+	sUjjZFHeIKdQX8UKvViyVT5OuCnnnGWlBRqQhoKQ+HOUS0rabM+6dNtUb1i3qD3SbYc=
+X-Gm-Gg: AZFdTZcZCRj8VY48hECSFL5zSZ9vwYMEohAzRU6mxdQziwGJRiIShNrAIN2+lZkjvPa
+	z4a6/cGfYzFqUS30qr80RaqgLFxVB87ojrvf2je9LSErftLavAdOWifcSu4xveebT93a1mgAy9S
+	3uqx2mckGMsrizXtrChkRZowbL7ufXFor3xILrngnQJqLNy43AXLxxKhjXXWoFT4PFl2PKOXZ7A
+	BEZcQScdqMYwGZwyFWl9b/JXWk+sKXT3XPXg4xk2Jh2jOZeh4EcmtT0n2N0AaDFh2XqCugsLiV8
+	2DtHT1jiwi3s5H1RX/USb3RmZdKWNlX9vxqTmR/WMPQ/Q8brHWZnMzxOBH4I2rPG1Jslh6tzAB4
+	9WGHzWjhym1SpVWqov3E5+PjZDEoNx6aGU/GKH+4XnW+camq9Ni1NMcUrtZsOT7zWwAoeP5LqnO
+	4N96QA9U1DIKwKX7oVQApSlRuGz8tLxoKli8zB+wHE/gaWmU5SFdrvv7QBTh7xYkZrQ0e1LyA/o
+	fhkyKtCbNZxA5+35amkmE816WUphF81Ql3FuAnI5cvBFtkgbNoV4JV6wrkPYllHZIj8zlw4N8tP
+	hMPCWdN+rkQLVBNouD/nSFFCsMx722S/D/S/JbYorR3aTAsLCCrH1RVOnx+dXW4EuD/vMrVgBLM
+	FzKLwiZky3xpcC0yGI+8C2zxete8=
+X-Received: by 2002:a05:622a:120b:b0:560:30d5:737f with SMTP id d75a77b69052e-56050a42549mr56849971cf.53.1797546700255;
+        Thu, 17 Dec 2026 14:31:40 -0800 (PST)
 Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm55189036d6.15.2026.12.17.14.31.38
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm55189036d6.15.2026.12.17.14.31.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 14:31:38 -0800 (PST)
+        Thu, 17 Dec 2026 14:31:39 -0800 (PST)
 From: "Gregory Price (Meta)" <gourry@gourry.net>
-Date: Thu, 17 Dec 2026 17:31:20 -0500
-Subject: [PATCH v7 5/9] sched/numa: separate VMA placement from scan
- continuation
+Date: Thu, 17 Dec 2026 17:31:21 -0500
+Subject: [PATCH v7 6/9] sched/numa: scan PID-inactive VMAs for promotion in
+ tiering mode
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-5-73f0f321026d@gourry.net>
+Message-Id: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-6-73f0f321026d@gourry.net>
 References: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-0-73f0f321026d@gourry.net>
 In-Reply-To: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-0-73f0f321026d@gourry.net>
 To: David Hildenbrand <david@kernel.org>, 
@@ -126,160 +126,72 @@ Cc: Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-vma_is_accessed() returns true both when a VMA needs placement
-(east-west) sampling and when a VMA is already mid-scan across
-multiple scan windows.
+Commit fc137c0ddab2 ("sched/numa: enhance vma scanning logic") skips
+VMAs without recent PID activity. Since only NUMA hint faults record
+that activity, the filter can suppress the fault needed to promote hot
+slow-tier memory.
 
-Callers cannot distinguish placement eligibility from scan progress.
+In tiering-only mode every scan is promotion-only and never marks
+top-tier memory, so a top-tier VMA takes no hint faults and stays
+PID-inactive. The filter then only holds back slow-tier memory in
+inactive VMAs until the forced pass reaches them, one VMA per window.
 
-Rename the helper to vma_needs_placement_scan() and handle continuation
-state in task_numa_work(). Record whether an in-progress VMA scan is
-promotion-only so a scan resumed in a later scan window finishes with
-the policy it started with. The zeroed initial state places no
-restriction, so a resumed scan that finds freshly allocated NUMAB state
-falls back to the default policy.
+Do not apply the PID filter when memory tiering is enabled without
+normal balancing. Combined mode also uses the filter to choose VMAs
+for placement scans and is handled separately.
 
-Test continuation against the window's local scan cursor, not
-mm->numa_scan_offset. task_numa_work() holds mmap_lock only for read,
-so another thread's overlapping window can move the shared offset past
-vma->vm_end, and vma_is_accessed() then treated a VMA never started as
-being resumed.
+A 64-thread process in a 4-CPU VM read 32 MB on the lower tier, behind
+40 VMAs that no thread had faulted on. Seconds until 90% of it was
+promoted in tiering mode, in three runs each:
 
-Only the VMA the window resumed in can begin below the local cursor.
-promo_only is shared by those windows in the same way, so mark its
-accesses with READ_ONCE()/WRITE_ONCE().
+  before this patch    0.4  12.2  12.3
+  this patch           0.3   0.4   0.5
 
-This separation allows PID-inactive VMAs to be scanned for promotion
-without treating scan continuation as evidence of placement eligibility.
-It is a prerequisite for the following fix and must accompany it when
-backported.
+Walking PID-inactive VMAs costs page-table walks over top-tier memory
+that change no PTEs. They stay within the per-window virtpages budget.
 
-NUMA hint faults always target the faulting CPU's node, which is
-top-tier by definition (any node with a CPU is top-tier), so a low-tier
-folio can only be promoted, never migrated between slow tiers.
+change_pud_range() also starts a secondary-MMU invalidation for every
+populated PUD before checking any PTE. That affects every prot_numa
+walk and is left for a separate change.
+
+On a host with 768 GB of DRAM and 256 GB of CXL memory, one large shmem
+VMA consumed most scanning activity, while 2,537 other VMAs covering
+84 GB were skipped as inactive. One stand-out result: a hot 20 GB hash
+table ended up trapped entirely on CXL and drove CXL bandwidth
+utilization beyond sustainable levels - resulting in a large regression.
+
+With this series, the hot hash table ends up split evenly between DRAM
+and CXL, tier residency tracks runtime load, and CXL bandwidth
+utilization drops from 45GB/s (maxed) to 5-10GB/s, while DRAM bandwidth
+utilization increases from ~200GB/s to 250GB/s+, resulting in major
+throughput improvements for the database workload.
 
 Fixes: fc137c0ddab2 ("sched/numa: enhance vma scanning logic")
 Cc: stable@vger.kernel.org
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- include/linux/mm_types.h |  6 ++++++
- kernel/sched/fair.c      | 46 ++++++++++++++++++++++++++++++----------------
- 2 files changed, 36 insertions(+), 16 deletions(-)
+ kernel/sched/fair.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-index dc73f9f5a51b..f57e3c383c09 100644
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -791,6 +791,12 @@ struct vma_numab_state {
- 	 * A VMA is not eligible for scanning if prev_scan_seq == numa_scan_seq
- 	 */
- 	int prev_scan_seq;
-+
-+	/*
-+	 * The in-progress scan of this VMA is promotion-only.
-+	 * Resumed scans finish with the policy they started with.
-+	 */
-+	bool promo_only;
- };
- 
- #ifdef __HAVE_PFNMAP_TRACKING
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index cd16e2b07a98..35819f566534 100644
+index 35819f566534..b097772ab679 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -4234,8 +4234,9 @@ static void reset_ptenuma_scan(struct task_struct *p)
- 	p->mm->numa_scan_offset = 0;
- }
- 
--static bool vma_is_accessed(struct mm_struct *mm, struct vm_area_struct *vma)
-+static bool vma_needs_placement_scan(struct vm_area_struct *vma)
- {
-+	struct mm_struct *mm = vma->vm_mm;
- 	unsigned long pids;
- 	/*
- 	 * Allow unconditional access first two times, so that all the (pages)
-@@ -4250,15 +4251,6 @@ static bool vma_is_accessed(struct mm_struct *mm, struct vm_area_struct *vma)
- 	if (test_bit(hash_32(current->pid, ilog2(BITS_PER_LONG)), &pids))
- 		return true;
- 
--	/*
--	 * Complete a scan that has already started regardless of PID access, or
--	 * some VMAs may never be scanned in multi-threaded applications:
--	 */
--	if (mm->numa_scan_offset > vma->vm_start) {
--		trace_sched_skip_vma_numa(mm, vma, NUMAB_SKIP_IGNORE_PID);
--		return true;
--	}
--
- 	/*
- 	 * This vma has not been accessed for a while, and if the number
- 	 * the threads in the same process is low, which means no other
-@@ -4282,6 +4274,7 @@ static void task_numa_work(struct callback_head *work)
- 	const unsigned int numab_mode = READ_ONCE(sysctl_numa_balancing_mode);
- 	const bool tiering = numab_mode & NUMA_BALANCING_MEMORY_TIERING;
- 	const bool balancing = numab_mode & NUMA_BALANCING_NORMAL;
-+	bool pid_scan_allowed, placement_due, scan_started;
- 	unsigned long migrate, next_scan, now = jiffies;
- 	struct task_struct *p = current;
- 	struct mm_struct *mm = p->mm;
-@@ -4464,6 +4457,13 @@ static void task_numa_work(struct callback_head *work)
- 			vma->numab_state->pids_active[1] = 0;
- 		}
- 
-+		/*
-+		 * Test the local cursor rather than mm->numa_scan_offset, which
-+		 * other threads may move. Only the VMA this window resumed in can
-+		 * start below it.
-+		 */
-+		scan_started = start > vma->vm_start;
-+
- 		/*
- 		 * Do not rescan VMAs twice within the same sequence. With
- 		 * tiering, once a VMA was skipped, stop moving the offset the
-@@ -4479,15 +4479,28 @@ static void task_numa_work(struct callback_head *work)
- 		}
- 
- 		/*
--		 * Do not scan the VMA if task has not accessed it, unless no other
--		 * VMA candidate exists.
-+		 * Do not scan the VMA if a task has not accessed it, unless no other
-+		 * VMA candidate exists. If a scan is already in-progress, finish it,
-+		 * but track continuation separately from starting a new one.
+@@ -4482,9 +4482,13 @@ static void task_numa_work(struct callback_head *work)
+ 		 * Do not scan the VMA if a task has not accessed it, unless no other
+ 		 * VMA candidate exists. If a scan is already in-progress, finish it,
+ 		 * but track continuation separately from starting a new one.
++		 *
++		 * The PID filter must not gate promotion. Tiering-only scans are
++		 * promotion-only, so do not apply it to them.
  		 */
--		if (!vma_pids_forced && !vma_is_accessed(mm, vma)) {
--			vma_pids_skipped = true;
--			trace_sched_skip_vma_numa(mm, vma, NUMAB_SKIP_PID_INACTIVE);
--			continue;
-+		placement_due = vma_needs_placement_scan(vma);
-+		pid_scan_allowed = vma_pids_forced || placement_due;
-+
-+		if (!pid_scan_allowed) {
-+			if (scan_started) {
-+				trace_sched_skip_vma_numa(mm, vma, NUMAB_SKIP_IGNORE_PID);
-+			} else {
-+				vma_pids_skipped = true;
-+				trace_sched_skip_vma_numa(mm, vma, NUMAB_SKIP_PID_INACTIVE);
-+				continue;
-+			}
- 		}
+ 		placement_due = vma_needs_placement_scan(vma);
+-		pid_scan_allowed = vma_pids_forced || placement_due;
++		pid_scan_allowed = (tiering && !balancing) || vma_pids_forced ||
++				   placement_due;
  
-+		/* Keep scan policy stable while processing a VMA in chunks. */
-+		if (scan_started && READ_ONCE(vma->numab_state->promo_only))
-+			placement_scan = false;
-+
-+		WRITE_ONCE(vma->numab_state->promo_only, !placement_scan);
- 		cp_flags = MM_CP_PROT_NUMA;
- 		if (!placement_scan)
- 			cp_flags |= MM_CP_PROT_NUMA_PROMO_ONLY;
-@@ -4524,6 +4537,7 @@ static void task_numa_work(struct callback_head *work)
- 
- 		/* VMA scan is complete, do not scan until next sequence. */
- 		vma->numab_state->prev_scan_seq = mm->numa_scan_seq;
-+		WRITE_ONCE(vma->numab_state->promo_only, false);
- 
- 		/*
- 		 * Only force scan within one VMA at a time, to limit the
+ 		if (!pid_scan_allowed) {
+ 			if (scan_started) {
 
 -- 
 2.56.1
