@@ -1,104 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466795;
-	b=1czuhBrZVGdE6oIZBPUW9vhaRA4LbmIKLoQtExOeVwSWqrKuV17r67bfqmIkSw1o6H+l
-	 Imjs0JSNTo7XdwUmvsr8G/dzPejE/KrH3uAOXQN2t+dRR5bzTsH+WSOhvMCM+J0JBHqZA
-	 6+CYVQK0ulA+k2miHTfvthgv/IsbTx3ns+s0MGLIZi+hrnq3KKp9sIhE78qGkUPIFnj9u
-	 pG1vjKJFiQP9qV2Y2VuV+GUV4TZ83aRF3z89iFCkqdesswM4LQbBW1C9wGyiKZf+32LZg
-	 Noaqr9GzsfVkcwMwio9KN1PutMpKJCsr9aPe0kCVGxEZPEFHmXGoDQyYNTJru0QwRww==
+	t=1797467034;
+	b=KGL7arzKhQMNlXbKiUZHmKksSkMWofHVPiQvGcgkXjVbt5WsFs1sPyXR0LbuBtziv940
+	 UD3B/PqE4XxBt54e6zNhXv/1ebTd6VYWw6w2ukQkEk4Lx/A4un7c05vqQDRrt/4Sg+JJC
+	 w6d0oY32r2LGe8K2jfcb1V2prTaEgfaJHGBpw8CzshVGaACrefJYuOOoJoDwSOByU8c6L
+	 i6f4dSHvhJAZk5zhWnmR0xd6t0k/H3CQBVdk5WZ4kCfkGPZ2a1znTqQFjyn9+Go/mnh7R
+	 dCRMj+zKyanBBfJZELiaRO4Qcg55u2frIoBrKnSTHaf7vFsYFFk0fm++ycHeHRGTtrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466795;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Vg9FnoFw0cztYaI8+xwoxWAsyGrR73hDMz9ayzF8w9k=;
-	b=MGd30v+aOnDhJDYRdZp7PWIO3CPiD5mCMfoS7t2NXQIduOL99NFMT8WQiT477NBQaEUU
-	 agYok9sP7i1hpyWpzUVfqj6OLRpJ8GGzlIvheGv3RQA/RsBq8w/UicLK0JRq9z8wtTu3f
-	 afJ+4pbmltZ7kR2YfDJFbHqQXVbMGnITC8FkOipHKwVMDMl1xbu4MmxEjW+2wMBtxgzgm
-	 w4Z574sA5Ydwb/dkSL4wcuAqscwYs1NGs3qpt9ic+Il0z5j+sV5sg9CVoxabck/Gbthcs
-	 8/3qax/bSZqaX3EfOgcT6+LXyFhlWAS2EfCnB12IcEFPM6lS/LS9bVfdr/8Nerlx1CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467034;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1oFnvJL1mFIxBShNQidHmh84/AY+38ncDXmPR7pgS8I=;
+	b=Sxa9OPEs6N240Q2v5mt3sfcPCAuFPy+Vvbu9r1CAVPaJyvcesCvJmyRVcS1WbLRyL5OR
+	 g2iUgek0YAGXDvH6jahAYus6dqqBAbFs13N7L3qESHEaJluMJoaKUivXwZ5953Ijdh1Zd
+	 OEXDQGh1eLMVt/fQkuSC1ZnCZ9uy65XdkvNuRZ72SadCCxibvh49GYAFTX4jig61gQIAR
+	 vlD4VLSaknAXaQRuIm4VJbv4zVicvicDcz3oWCtCgKgdXvUgK0Z/QnE+b5mmdX58whYLS
+	 k49RJnQZXgDvNurNKpNaUStpMvSckkd96eGNQT2y5oKyShXHarMVKqCWrdmihHXYVJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F5w1mabA;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExWXsA6G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A41DC606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:19:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A41DC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0140C606A31D;
+	Thu, 17 Dec 2026 00:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F5w1mabA
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso97486f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:19:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797466793; x=1798071593; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Vg9FnoFw0cztYaI8+xwoxWAsyGrR73hDMz9ayzF8w9k=;
-        b=F5w1mabAzd2rFcBMHwDCvsTqIOZKgtip6hqqh3njmFrhluDShk9IydcoOgtmLBsfzp
-         dIUilpbqC0f3EMuWy2WPu0mdo1VKQ46vliPZyenFrGov1dfGqTGAjCP4ic1bB8dHP7yV
-         UV5+MEMvbwDxrezNoI3V+4njFCiIrKmtFDNOUrft1kSwUiP6liPtdDYcULScrAd4MhGC
-         ithYMMxUBR0r/NuI9lXCZ45eSolxnt0MCAVxoz6nYC2K1MrMrFxdr/KzVrP6KQGk+jJ1
-         7GWIosvMx8dKbQJHdoQJkVAIa2LiJYsS73TnO/eL9MKGfzqOFxq5dPpefET0HLFAespg
-         O0IQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466793; x=1798071593;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Vg9FnoFw0cztYaI8+xwoxWAsyGrR73hDMz9ayzF8w9k=;
-        b=hPMN86b/LHkvpVUhXlqcj6oNs9jS+RxPAS8RLWGr80rOFBl+EfijGjXZwb1XKyqtDu
-         799ec7/zmaUQOGQwyUGds0M2NiHkuWFlL4IZc1wnKYjNUe8QeX5nZKLtu4yvrLJPfTcp
-         YgSEiCvZQejSBDQ+XcBzn3hbZdOrJA3avvu1/iV0UMeHXOA2XAwP40g2xqameEi6eFGb
-         kFtVWiVK5Pkh/LXQleNnnekkBKAxlt+kAeGc7LaiE2Q10NUwa4UFc8YlhJfM4jeLBobC
-         CbwjSPYpSmRYGkn7vQnodUYtS/elKXgm7JYFy6zgOSC+VXYBkmlFePnLT1/asT9OezOW
-         GslA==
-X-Forwarded-Encrypted: i=1; AL+hErHaJw89MXHqsKJ0LFCYFg/TtHbIYaQalJeZrGIow3xaFnhLQbvnm1gkz+aPhzlRodizn2QL4OqTKDJs1xQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhfAp/1paAgVHr3GfrGiJI5JaKa04F0tQXrCtaBlI+gxAE/vGY
-	GSOqujVoro+VzIOpLv60mZ17BEGsxPuAileG5lvOlfmJUUqsaA3EXIlRppyzqhMwDDA=
-X-Gm-Gg: AZFdTZeeDApqkiFLAYHv/ptohETi0Vm2WrhA/t4kbvU981mH5pUtncDR8zz+jUZKCqw
-	CB+eqZyZSsM4s6VQCBIR8AoWya7R0S87NAyPCqPXc+EFHPtslUobjnW23tQn9+ZDCWZ/s1w9tef
-	Ew8Ufk/agdYyjpOdivcfJBsiViLSm8fAhpxPlDohC+MZuk+P+qy0LXEq7xEJYbYY4v4Lyo40IgC
-	3Tj8cUhTXgZ40Yqf5v/22VrcncPgiMjI2LD6YeNJqfyEyC62/bFNWq0k4lTqHZ4Deswkw8/Npgb
-	iZh710ZV5tllBbFe5Wilz5kQPU6QwFr/CjCOwuqvdh0fA0Myf9z8SZikSOU7j06Tg7uEA+ouh63
-	AEnELf3/GAEGhhHkMU1iCcphl4RWGIg6s8l+KYRJVThKTrjxCVhI+cK22B1qiMgCvBpNSpATNfp
-	OeJVQFcR88IQpU4RPepKkzS+WCFQCF9RM1bYg18S0sQBuddjz+FjyvPkhTUrpGtH7JRY1Aw8l5w
-	kqqAOpTil6S0ddgQ63VjFiUZB8p+4K0cDDS36EFO+T/Ka9PaBkt/7ir7DNqzjfHCeIc3dWz5jyZ
-	R8LI6CkdI5MLbWtEEdcGLNjtZp412pToyHu1nK2N51zx+RWcx9HLWs/xpNCDxNaSo1zkas7qYH0
-	xmmasY7ZIS5NjF8Hak8hBIY/0453PeHxCmqhPYVQnwQVE3S4rqw==
-X-Received: by 2002:a05:6000:22ca:b0:4d7:a608:379e with SMTP id ffacd0b85a97d-4ec1ebe0914mr191359f8f.25.1797466793042;
-        Wed, 16 Dec 2026 16:19:53 -0800 (PST)
-Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm10116178f8f.14.2026.12.16.16.19.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 16:19:52 -0800 (PST)
-Message-ID: <0dd77aad62380f13239d4fd8b0b09d0d588c2187.camel@gmail.com>
-Subject: Re: [PATCH v4] dt-bindings: usb: samsung,exynos-dwc3: Add
- Exynos7885 support
-From: David Virag <virag.david003@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring	
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
- <conor+dt@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim
- Akhtar	 <alim.akhtar@samsung.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Umer Uddin
-	 <umer.uddin@mentallysanemainliners.org>, linux-usb@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	phone-devel@vger.kernel.org
-Date: Thu, 17 Dec 2026 01:19:51 +0100
-In-Reply-To: <20261217000926.2255516-1-virag.david003@gmail.com>
-References: <20261217000926.2255516-1-virag.david003@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExWXsA6G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89D6B1F00936;
+	Thu, 17 Dec 2026 00:23:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797467033;
+	bh=1oFnvJL1mFIxBShNQidHmh84/AY+38ncDXmPR7pgS8I=;
+	h=From:To:Cc:Subject:Date;
+	b=ExWXsA6GVCcQ2YWdwtzHIGMSlrP8CzJL7VdSqL2AARI3Qa10BgPQt65p1NXERKXRO
+	 W3pOEG7rVHkQ7eCzW5zL/pvCmf401h2n0jKB65yEK4m+JyR8E0C0A64n9uIfsvS5cw
+	 F1jzmrv6VECmSUz7gxCzkahIrQ881Pjcq6V75EVL9NnQI7J/W4xm4XyNmdS4PmnFm/
+	 /vxTaybxVThYgWGw4bjk3eTXowzw4wjewlT3V9oOm3EC9h6CnWKEkrBbC48TKAkjY4
+	 n7UmRTX2X/NUm/sxyjP7nfaQyd9LK2NzpjQHFvJ8vwkBu6rDFLNUrPQQkyL8VpabN8
+	 +zFlPZKQmdoJg==
+From: Song Liu <song@kernel.org>
+To: live-patching@vger.kernel.org
+Cc: jpoimboe@kernel.org,
+	mbenes@suse.cz,
+	pmladek@suse.com,
+	joe.lawrence@redhat.com,
+	peterz@infradead.org,
+	dylanbhatch@google.com,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	Song Liu <song@kernel.org>
+Subject: [PATCH v4 0/5] livepatch: Handle .cold parts of functions
+Date: Wed, 16 Dec 2026 16:23:39 -0800
+Message-ID: <20261217002344.3758609-1-song@kernel.org>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,63 +63,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, 2026-12-17 at 01:09 +0100, David Virag wrote:
-> Exynos7885 SoC has a DWC3 compatible USB controller, so it can reuse
-> the
-> existing Exynos glue layer. It is also compatible with the Exynos850
-> variant. Document Exynos7885 compatible.
->=20
-> Signed-off-by: David Virag <virag.david003@gmail.com>
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-> ---
-> This patch is split from a set consisting of DWC3, PHY, and DT
-> patches
-> to support USB on the Exynos7885 SoC [1].
->=20
-> [1]
-> https://lore.kernel.org/linux-samsung-soc/20261125145458.2594179-1-virag.=
-david003@gmail.com/T/
->=20
-> Changes in v2:
-> =C2=A0- Use samsung,exynos850-dwusb3 fallback compatible
->=20
-> Changes in v3:
-> =C2=A0- Use an enum with the exynos990 entry to keep the exynos850-
-> compatible
-> =C2=A0=C2=A0 entries together and keep code clean.
->=20
-> Changes in v4:
-> =C2=A0- Split DWC3 patch out of the set
-> =C2=A0- Add Reviewed-by tag
->=20
-> =C2=A0Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml | 3
-> +++
-> =C2=A01 file changed, 3 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/usb/samsung,exynos-
-> dwc3.yaml b/Documentation/devicetree/bindings/usb/samsung,exynos-
-> dwc3.yaml
-> index 8af0143c3e47..f62e3ed82257 100644
-> --- a/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
-> +++ b/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
-> @@ -24,6 +24,9 @@ properties:
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - items:
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: sam=
-sung,exynos8890-dwusb3
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: sam=
-sung,exynos7-dwusb3
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - items:
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: samsung,=
-exynos7885-dwusb3
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: samsung,=
-exynos850-dwusb3
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - items:
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: sam=
-sung,exynos990-dwusb3
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: sam=
-sung,exynos850-dwusb3
+GCC on x86, and Clang with CONFIG_AUTOFDO_CLANG, move the cold blocks of
+a function into a separate "<func>.cold" symbol, which the function
+enters with a jump.  The livepatch stack check only covers the
+function's own symbol, so it misses a task sleeping in a call made from
+the .cold part.  When unpatching, the livepatch module can then be
+removed while such a task still has a return address into it.
 
-I seem to have accidentally sent an older version of the patch with the
-new commit message/changelog. Apologies for the noise, I am sending v5
-to fix it!
+As Miroslav suggested, this takes over his stack_only series from 2021
+[1] and lets klp-build generate the stack_only functions:
+
+ - Patch 1 is Miroslav's patch.  A stack_only function can now also
+   point to code in the new function, which is checked when unpatching.
+   When patching, the stack_only functions of the other enabled live
+   patches are checked too.
+
+ - Patch 2 is Miroslav's selftest.
+
+ - Patch 3 keeps objtool from taking an undefined "<func>.cold" symbol
+   for a cold subfunction.  The .cold selftest refers to such a symbol,
+   which is undefined when the compiler doesn't split the function.
+
+ - Patch 4 makes objtool klp diff add stack_only functions for the
+   .cold parts of the changed functions.
+
+ - Patch 5 adds selftests for the .cold parts of the old and the new
+   function.
+
+Propeller's "<func>.__part.<N>" parts aren't covered yet, as objtool
+knows a single .cold part per function.
+
+Tested on x86_64:
+
+ - The livepatch selftests with GCC 11, 13 and 15, and with Clang 22,
+   with and without ThinLTO.
+
+ - The objtool klp tests with the same compilers.
+
+ - Livepatches built by klp-build, with changed functions that keep,
+   gain and lose a .cold part.  A task sleeps in the new .cold part
+   while the livepatch is disabled, replaced, or has another livepatch
+   stacked on top.
+
+Changes in v4:
+
+ - When patching, check the stack_only functions with new code of all
+   the other enabled live patches, not only of the ones an atomic
+   replace removes.  Without atomic replace, a live patch which patches
+   a function again moves tasks away from the new function of an
+   earlier one too (Sashiko).
+
+ - Look up the size of the new code of a stack_only function when the
+   live patch is initialized, as the code is in the live patch module
+   (Sashiko).
+
+ - klp_for_each_func_static() also checks stack_only, so that an entry
+   with neither old_name nor new_func is rejected rather than taken as
+   the end of the array (Sashiko).
+
+ - New patch 3.  Without it, the test modules failed to build with
+   Clang, or when GCC doesn't split the function (Sashiko).
+
+ - In the stack_only selftest, the target module's work function polls
+   block_transition, and the messages are always in the same order.  The
+   atomic replace test loads the stack_only live patch before its target
+   modules, so that a nop for a stack_only function would block it
+   (Sashiko).
+
+ - The .cold selftests also run with Clang, which is given a basic block
+   sections list (Dylan), and test a second live patch stacked without
+   atomic replace.
+
+Changes in v3:
+
+ - Use the stack_only API, with its input generated by objtool, instead
+   of finding the parts of functions by name in the kernel (Miroslav).
+   Drop kallsyms_on_each_prefix_symbol().
+
+ - The .cold selftests need GCC 9 or newer instead of GCC 14.
+
+[1] https://lore.kernel.org/r/20211210124449.21537-1-mbenes@suse.cz
+
+v3: https://lore.kernel.org/r/20261215025125.3778187-1-song@kernel.org
+v2: https://lore.kernel.org/r/20261209203906.800579-1-song@kernel.org
+v1: https://lore.kernel.org/r/20261208012153.999193-1-song@kernel.org
+
+Miroslav Benes (2):
+  livepatch: Allow user to specify functions to search for on a stack
+  selftests/livepatch: Test of the API for specifying functions to
+    search for on a stack
+
+Song Liu (3):
+  objtool: Don't take undefined symbols as cold subfunctions
+  objtool/klp: Add stack_only functions for .cold parts
+  selftests/livepatch: Test functions with .cold parts
+
+ include/linux/livepatch.h                     |  10 +-
+ include/linux/livepatch_external.h            |   1 +
+ kernel/livepatch/core.c                       | 110 +++++--
+ kernel/livepatch/patch.c                      |   6 +
+ kernel/livepatch/transition.c                 | 137 ++++++++-
+ kernel/livepatch/transition.h                 |   2 +-
+ scripts/livepatch/init.c                      |   1 +
+ tools/include/linux/livepatch_external.h      |   1 +
+ tools/objtool/elf.c                           |   3 +-
+ tools/objtool/klp-diff.c                      | 117 ++++++--
+ tools/testing/selftests/livepatch/Makefile    |   2 +
+ tools/testing/selftests/livepatch/README      |   3 +
+ .../testing/selftests/livepatch/test-cold.sh  | 272 ++++++++++++++++++
+ .../livepatch/test-func-stack-only.sh         | 162 +++++++++++
+ .../selftests/livepatch/test_modules/Makefile |  19 ++
+ .../livepatch/test_modules/test_klp_cold.bb   |  10 +
+ .../test_modules/test_klp_cold_mod.c          | 102 +++++++
+ .../test_modules/test_klp_cold_patch.c        | 129 +++++++++
+ .../test_modules/test_klp_cold_patch2.c       |  55 ++++
+ .../test_klp_func_stack_only_demo.c           |  66 +++++
+ .../test_klp_func_stack_only_demo2.c          |  61 ++++
+ .../test_klp_func_stack_only_mod.c            |  76 +++++
+ 22 files changed, 1281 insertions(+), 64 deletions(-)
+ create mode 100755 tools/testing/selftests/livepatch/test-cold.sh
+ create mode 100755 tools/testing/selftests/livepatch/test-func-stack-only.sh
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold.bb
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch2.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo2.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_mod.c
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.53.1-Meta
+
