@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521660;
-	b=PM+zCaio6UtdxAcdtql+bSgWlfHQWMOtsFypJGEH7S9/Rhs1UgCbff8oplp3XJCjL6I9
-	 uXj6OLwmFmpPQdeSoNOtxqkKESc/d+340PmncaiURJa0JJfC8NTjydNW3tC36b15xTL8a
-	 o2S1zZaM8hTytrsxAERLG85EojlnIwm+kfnBGAONJP4jrGkx/xEdjh9reNDYfDXWc25na
-	 T1QgYI2PdEaVfLXVQMZ4UBOcabe2UvI+4ndeB9l018cnfyCibBFKFO/bo/VoBI3tISBKT
-	 K9EnpGNsIqDbzIl8MaNINr5SzwKjCeo+qZx3yObCiwdikoi83yBEz/PeZX2gj72QLfw==
+	t=1797521662;
+	b=RWS1ZhwZ+8DAyB/uDjiwvqZX//Cs4BSIPFNngYlkqFyBHLP9bsyLVxSizE7dtnwNMPwJ
+	 1UBr6hcsj7Pjp+S/zO8I9TUhBVq9nQF8flL5GpL+grcRzkThmhGc/XqQ7QjS9g50Mt5Sr
+	 NjnYeHOlYKUStxRvhxoLvUy//yTA6gvlL9/5mA8t5EAk+qW8zGwX8kw/iJZIWWc2gelT9
+	 cbsE2vItv2uOqGY6IaXkAOQmBVlQ8IHNp2QoKhroCyIR+5nD2MAq3aH8y5Dj4EGSd0J49
+	 Jti6bOhmtNu8FapMBlneTl9yQQK4cb57qbJLqOkHLqS9yRKCGofiwgNr4UgsoyTfyiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521660;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=aKwoCJWRMecft60LEVxbJz/Ip64Qf3jhGdadmPnuEDg=;
-	b=B220G3JUPlWp/bpiaC1rlnRLvoS7fYCD5x2YA9eeGVTw4uzS9qaykG7+FiKA8mEdnk+P
-	 Ga+w8XNez+0TgcWMvcam5fTr9J/3YFd856WwlJDPw4Sqi4C4aceUzB2S3OXz/OhsJkCWP
-	 KCk64IsoVKHB+AHoc+PqCwUttY3fgHPdXxQzVy5p/6KnS2EAGpduJFGnskTPqXQuivv5t
-	 UMt4fe7wAsNxFxtISuYX8YpjoiHFUpeO0FTJ0AHijvKhXuhsIHlfm5K6gzZCKJwzoqfIy
-	 TrmcmCDcaequzzBsN6sxOe9yrEcLgK4oQBP1S+vRumnHyxjxH1s8OiMkZJHbpIkBSrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521662;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=/giMXX6SZI0a01hH0NiRZlxihXX6YQoj2HcS1mVVZmU=;
+	b=VN57Z/kT65iVzKMBgPf7wlo/IDCKu2bhKO/o1l4CNW7U1Kkwi5uQ933tTi+bRErC78dO
+	 GvOx3j4FXi0a6kb84QHr+XkLLN94a+fdvgb2DCZW2nbNVift3ekHQ1B1iyj/cF2SZuIBw
+	 /mD5qiFRTXkXEfaaX+DCtnt//6IrFJn+lwXZZ50TBLa1z8B03hXSIKajGrK2ChtzL6r/5
+	 ELHROBBpE7+/7eyia3Y//W/XQ0SqY881wWbFJCdlWGQG2fGGDcdtvjgeTQjPdGk9abBVP
+	 yoa4dUghWtT2e8xDohmxqKbNPuiMgOhnAu/F4NlkuuDHZwdMyrjAzz+ZpD6O+4beSrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JTPeIPT6;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA037606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA037606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so9443805e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:34:19 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797521658; x=1798126458;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aKwoCJWRMecft60LEVxbJz/Ip64Qf3jhGdadmPnuEDg=;
-        b=BszX+HFtqKy1LIhFFVpibP4L/CPcNJaaQB4qIcNEq68VMLg7BRcKI0c86yGGfGM8K5
-         2fHk/DAlvoZfVI15RF0oMdmsocow2AjPyOwIwS6EDDedJukuYHpaRHSOIzUASBXd2uut
-         imkrOKr81bwj8iMcwy4RJcyYdl30ssCp95CraFMNJLrH3Lb2CgGzKiEVruszj2HhHfcQ
-         0MQEEGQevpBiSbGVpPj9y0VzZ0ZO3GmCsIXGGZtTtP4AgH1sfsaYwQGugf2eLsQUD9xi
-         tpEJJqnTwyDBTISpJXeVyYxHfJjCq/AFBJM/NE9LMU89NNVLF8mrxaZtqVvm43etB1tJ
-         SBvw==
-X-Forwarded-Encrypted: i=1; AL+hErGZHhqJevjjQ5yr5DP12NrCHt8YKDjD7wVwSJVgahIeLNfdgyuUouQcpU/zfYVWXUTaCA36eT9tPGXiWSI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGk8Jyy+mgrmWiyOyLZVUo5rSGvIIWflC45bJPErIHLt+K+gMq
-	Dq9EsWCfutgfyEVtdzCPoAkV5NbpT3M1bhg/5KCTFqMCwak1WZhhCinfVzQrQA==
-X-Gm-Gg: AZFdTZd/o3ru0KnpWRldfPE5mpuitG3/5u1fN+MuGLFavvBQwP8V7LWJ3JtjCYocRzC
-	f0pWrUqJ/II/8+UeGi1a06lYaB9Mgfeqq9OTZkVKaaL5RtH1iXqylKZQg6E5XCyc5Krf+CekSbV
-	NkOmqvCtF32a+PNK1ctqtydsckSsly2n2IOQAZqEWCccWCuHB+vS8txFqXNSlHZd+tEvxQC69Ul
-	fnvNdK86wa779Q+X1OPW1mA0OHzTIaO/AjRy/4Iw0DeEzElxXxFovZQ4SiIUk46n/Eou1AOL9nx
-	EH40oyJ2vdnaaBuZt8XC4rYEkDMyQDyKJ7ky9HsestvIBUB+BMR/y1RueRWPqQF4nu51WLukzUc
-	UdpOZLHDRKGg9qw1WKQ0hdYwbYBGCedH9pWeZoA10+E3cNBBdy/iqiUCTWToxC2zSbUXClo+xr7
-	F10NPZK/87WYQcepkH4GSdbcJLhvwe6MhNX6bPt7EkT4b7fwl6b9yRIrXDJqAJgFvDf04/k6sS7
-	kIIg/qe7IEFTB8paQa73cMy7+W5BUAFWk8upXca8lSZchQtHVIIiIr6+LBiQqLHl8ZsNbmeSG81
-	P0Dnnbv4M3Cg7797LvuurSPKOKGppIxRgt0vIMCSM22GMvNO7IKYu50h9ESbos8st84=
-X-Received: by 2002:a05:600c:6303:b0:4bc:2bf9:ed2c with SMTP id 5b1f17b1804b1-4bd9df4bde6mr42816815e9.4.1797521658063;
-        Thu, 17 Dec 2026 07:34:18 -0800 (PST)
-Received: from tiehlicka (109-81-27-207.rct.o2.cz. [109.81.27.207])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2898sm214545815e9.12.2026.12.17.07.34.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:34:17 -0800 (PST)
-From: Michal Hocko <mhocko@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>
-Cc: David Rientjes <rientjes@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	<linux-mm@kvack.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	Michal Hocko <mhocko@suse.com>
-Subject: [PATCH] oom: oom patches will be routed through a git tree
-Date: Thu, 17 Dec 2026 16:34:04 +0100
-Message-ID: <20261217153404.454039-1-mhocko@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD82D606A33B;
+	Thu, 17 Dec 2026 15:34:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD82D606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JTPeIPT6
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 4ED2E1A1AFD;
+	Thu, 17 Dec 2026 15:34:20 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 21181604ED;
+	Thu, 17 Dec 2026 15:34:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D88B7103C1126;
+	Thu, 17 Dec 2026 16:34:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797521659; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=/giMXX6SZI0a01hH0NiRZlxihXX6YQoj2HcS1mVVZmU=;
+	b=JTPeIPT6zxZhGyg3xhGrdjNW2FZH1ghCgcNx33lWYRAmnCfJU3wOwSm8a/I/J0HxXYm7dN
+	KOZvMgftNW6kZqd7XUstacSQ51hejsoUwtyMqfmJsPJdyP6oJudNmpmyJ2l2rGqoXqQfu4
+	NY/bAKXh8Tig3Bd9ZccvHaHJQR+v8B/ezK5Qv0Q/N4zctfBAANuN59SJ76q847uEa2xDQM
+	rhcs/HKnQd7WHhiXuTYXxAAhRXjPjYAS1xcjP1Ttdf1aAEpIPUFt0odOtoQcGg6QAfyZIT
+	ix9HlYPJQ+/nfG/RVKeVr08rDgEL6VCm6J7g8jj5bW8fUGomdaJg2zk59MFfiw==
+From: =?UTF-8?B?QmVub8OudA==?= Monin <benoit.monin@bootlin.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jun Chang <jun.chang@metanoia-comm.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Randolph Sheng-Kai =?UTF-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v3 2/4] dt-bindings: clock: add Metanoia MT2824 CFG system
+ controller
+Date: Thu, 17 Dec 2026 16:34:11 +0100
+Message-ID: <65xkUp-qRZaWgZjzGpzh_Q@bootlin.com>
+In-Reply-To: <20261216-pretty-mockup-e56c787eaac1@spud>
+References:
+ <20261216-mt2824-clk-v3-0-676473df6f0c@bootlin.com>
+ <20261216-mt2824-clk-v3-2-676473df6f0c@bootlin.com>
+ <20261216-pretty-mockup-e56c787eaac1@spud>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,37 +79,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Michal Hocko <mhocko@suse.com>
+On Wednesday, 16 December 2026 at 19:54:07 CET, Conor Dooley wrote:
+> On Wed, Dec 16, 2026 at 11:32:42AM +0100, Beno=C3=AEt Monin wrote:
+> > Add the devicetree binding for the MT2824 CFG system controller. The
+> > CFG block is shared with non-clock functions, so the node is described
+> > as a syscon and exposes the clock gates directly.
+> >=20
+> > Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
+> > Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
+> > Signed-off-by: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+> > ---
+> >  .../bindings/clock/metanoia,mt2824-cfg.yaml        | 62 ++++++++++++++=
+++++++++
+> >  .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    | 35 ++++++++++++
+> >  2 files changed, 97 insertions(+)
+> >=20
+> > diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-cf=
+g.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.yaml
+> > new file mode 100644
+> > index 000000000000..e77da5460de8
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.yaml
+>                                           ^^^^^
+>=20
+> > @@ -0,0 +1,62 @@
+> > +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/clock/metanoia,mt2824-cfg.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: Metanoia MT2824 CFG System Controller
+> > +
+> > +maintainers:
+> > +  - Jun Chang <jun.chang@metanoia-comm.com>
+> > +
+> > +description:
+> > +  The MT2824 CFG block is a shared system controller, containing system
+> > +  configuration, clock gates and pin mux registers. The clock gate
+>=20
+> Probably should not be in clock, given all of the other things that this
+> can do. More likely it's mfd.
+>=20
+Right, it is a multi-function device. I will move it to mfd then.
 
-related changes (those that are covered by "MEMORY MANAGEMENT - OOM KILLER"
-entries) are maintained through a dedicated git branch in the memch git
-tree (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git oom/for-next)
-PRs will then be routed through David's mm tree.
+> Otherwise, looks better than before!
+>=20
+> pw-bot: changes-requested
+>=20
+> Thanks,
+> Conor.
+>=20
+[...]
 
-There are not that many changes to warrant a dedicated tree so this will
-piggy back on the memcg tree I have access to already.
+Best regards,
+=2D-=20
+Beno=C3=AEt
 
-This is effective since 7.4 release cycle concludes.
-
-Signed-off-by: Michal Hocko <mhocko@suse.com>
----
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 87fd8c40cad4..c4c4c4603a5b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17758,6 +17758,7 @@ M:	Michal Hocko <mhocko@suse.com>
- R:	David Rientjes <rientjes@google.com>
- R:	Shakeel Butt <shakeel.butt@linux.dev>
- L:	linux-mm@kvack.org
-+T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git oom/for-next
- S:	Maintained
- F:	include/linux/oom.h
- F:	include/trace/events/oom.h
--- 
-2.56.1
 
