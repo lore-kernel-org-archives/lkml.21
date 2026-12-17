@@ -1,64 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510178;
-	b=SKcOiiylF5fUR2+FgeolIJPMaK76b7GSoH2VJtLrQ64oeX1DKvQC292+56e5Jz9qmM5e
-	 jsWl9voNvzMYw9Ee7RW/JWcgOCb2S5x/BMfwA8n/62IsCjlLJ0mhQzxrCdWI/qRPW3Xv3
-	 JabNd3TT09dKdX/iSu+xV1cTeG5LVJPKf5ccQUbWHcKFC9aBpcGelL8XOUP/fZCjDpvWF
-	 8LkiH0fV3grK9f1VXbGTD8skqgKhjM/uug81sw0q4nE2E53+wEGcg26MWcQtF3ZsSd0Y6
-	 um1L/qp8m9Yu5APzrkyYOpRhKYfCvcOsh01MhrVhChjqccmPvgKbP9oGOB/ofcQpHug==
+	t=1797510250;
+	b=RXdbsoDHjWQUpTFJnBObF9BnBZuggfpuKFEqnUzPH6q572WFyeyql40+Njy+Hz2sUOHF
+	 ky6EQxayBAyZPa2e74W4sQ45KlIImx4IQcEO0lqmMwCQsdVq1yw6VS6Gl06ac027NDEZ3
+	 hsMq5hCtKyBvofzzVg7ULfxe+NXXAVk3kEZAxSb99Xjs/5wq4Y/mfsr6AuSdK8UzKc0rL
+	 wxhqXU5ULtHFMsVAsupPVyxAKvQXHR2RyCBt5M0rmJvmL8HMGcm5LJNUdR09VD7VSQMsa
+	 /dXiIw50lu4qaKKvRt8C3uv1/WqIhnMglsYsR2dG1KTdjCoMGJw+8t6bWK28FceinAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510178;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=KduXJM8eLYUteTBzsaxTf/sqMCZk2r5PuFv9n8naSSY=;
-	b=NeOfIPOly+LDmyTYEWDQ9w9A0JpdyM8vGwzRFajyCoHc5chfDcBpfFTnSt0PC0TbHrq4
-	 0jlR8xPR5oeeduvABGfnIGmFYX1A+eHwvAr/ZbsVQAnvR3+D9gv85puONAZs7CgKmZ/Pn
-	 h753uQPuhqolcbuZgAATNkN8XT0WdhXR3C9kA/OrG2vGj9LITMLQ7q+rW/CA9Vfrpm7z5
-	 33ylhuNxP19JDMseSq+AR6CYpKvFICYgBDdLO943o7KmGDV6K3vVW2/2MMx80/rc20Vnm
-	 SBZHOsLwbF1gRTwOA/Rhs/Eg9J1+4QPQVKQrnDds6M7Q+JDTv6/ViyheK2jUevIK4gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510250;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=+3zkdeyY5P81R/rh6ZCkzvcqE7/fdBQUzFq7c3YtAKg=;
+	b=AopVWLb3Dvgqf4HzuBmQwikHzMEvkHFeM6Vsyx1picg07EQcT/PiiJmPQ8n/voWldqa6
+	 Jl3McDjS7QNT8qkY+W6TEVjzA1TZAV0+wAtB26EMhc+Mpt52MZ81dao1HXK+4I6aSrvYd
+	 efBSx1B169nQLoZbWhSc/Zo46Y8NvuvIXGyzmdFJUCn/ZezjXkKDkInwp+nn/grZ/39yk
+	 j+qZg9VJ/5vqqw5cpflYMLdg9bphHFx76Vz0MuOui5B0fTgPseDEYlEZD12LMWlOXE47Y
+	 QilT8Q3KTTN+XQ5ga0QSXEB+ds89Hxm6IloliAQk4n2f5kmjwonoK967JBEWrUJngwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOhpTbKf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cr0lQt1v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D8F606A31D;
-	Thu, 17 Dec 2026 12:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A51606A31D;
+	Thu, 17 Dec 2026 12:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOhpTbKf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCAB81F00936;
-	Thu, 17 Dec 2026 12:22:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cr0lQt1v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E862B1F00936;
+	Thu, 17 Dec 2026 12:24:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510177;
-	bh=KduXJM8eLYUteTBzsaxTf/sqMCZk2r5PuFv9n8naSSY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TOhpTbKflxQImNJt/rmu77Y7om9KEHIFo+rxQUDVYoz6Xj7g3bN0aiNIOhVpeAzjN
-	 owp+6w+ZW0e96hXaXVvo48tj03r4n9stNLudLBGDHKCJkatxFtCkZMxGyzmCpbPgsq
-	 sv7bQrGq5sxz0Imw9MhXXtQPoQw3V196RGquF9GyUvjlRmRBSknDe39Us6dcXlMujO
-	 U878st1ijJOE/J0Uye9YoM5RjdBc9nbO1qvCUO0d/pkyaUlCmL4raIq/hcEGkmjlTs
-	 N6jXYQowc4Smkfx/rajDdatvlyKx3sRckgj4FSDVafBXa3JNtk2BUmmGfcvYvScfRz
-	 f5M0qt82doenA==
-Date: Thu, 17 Dec 2026 12:22:52 +0000
-From: Lee Jones <lee@kernel.org>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>,
-	Piotr Sroka <piotrs@cadence.com>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Hui-Ping Chen <hpchen0nvt@gmail.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kernel test robot <lkp@intel.com>,
-	Dan Carpenter <error27@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v5 0/5] mtd: rawnand: cadence/nuvoton: Misc fixes
-Message-ID: <20261217122252.GX87716@kernel.org>
-References: <20261216-perso-upstreaming-rawnand-fixes-v5-0-bf3743f7ce32@bootlin.com>
- <179750676730.120437.1951807613057850477.b4-ty@bootlin.com>
+	s=k20260515; t=1797510249;
+	bh=+3zkdeyY5P81R/rh6ZCkzvcqE7/fdBQUzFq7c3YtAKg=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=Cr0lQt1veoST9H05J8b3F6wGTduWH8lUVzvg0FALiNR5F0GhJPTv6LKpOI3ttYpYa
+	 DD3b4UZy80pNDq+Nh8LZAZt1a73XqWE6IHcpoaipkbH+AfDZkNFRKePRn3EwNKzajo
+	 aEpQuS968Y3qou19h7g1zuc2Fe5qe3EpN7Y9wMWiicx93J2d/SDsZ/aBVG2fnWy7q0
+	 EhoE0rjHVNqZHDxrMXYx42jemPW4oDD9qKNkXcFyUkdG8d11P8HVLiMc4T6b0fBxf5
+	 Mk3/0UtA3oLb9QboZP219XLolqZ8VojJZnEtV+phLTIaETE0flwpLecgLLlgDdXAPg
+	 Q4OdabrDpRH6A==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,37 +48,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179750676730.120437.1951807613057850477.b4-ty@bootlin.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 13:24:05 +0100
+Message-Id: <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Cc: "Tzung-Bi Shih" <tzungbi@kernel.org>, "Greg Kroah-Hartman"
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
+ "Bartosz Golaszewski" <brgl@kernel.org>, "Linus Walleij"
+ <linusw@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
+ <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+ <linux-gpio@vger.kernel.org>, "Laurent Pinchart"
+ <laurent.pinchart@ideasonboard.com>, "Jason Gunthorpe" <jgg@nvidia.com>
+To: "Johan Hovold" <johan@kernel.org>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com> <ayKqpChUiPuq5_1e@tzungbi-laptop>
+ <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
+ <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
+ <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
+ <ayOc2m3w74jJvnFE@hovoldconsulting.com>
+In-Reply-To: <ayOc2m3w74jJvnFE@hovoldconsulting.com>
 
-On Thu, 17 Dec 2026, Miquel Raynal wrote:
+On Thu Dec 17, 2026 at 9:27 AM CET, Johan Hovold wrote:
+> And it's not just about the implementation, it's also the implications
+> for the driver model where random resources can now go away from
+> underneath a driver that is still in use
 
-> On Wed, 16 Dec 2026 10:58:25 +0100, Miquel Raynal wrote:
-> > Small series fixing a report dating from September on the Cadence
-> > controller.
-> > 
-> > 
-> 
-> Applied to nand/next, thanks!
-> 
-> [1/5] mtd: rawnand: cadence: Fix DMA device dereference when DMA is disabled
->       commit: 968644bc0520f724aab50d5b4a2acd394b7bf96e
-> [2/5] mtd: rawnand: cadence: Only copy the delivered OOB bytes
->       commit: 7cdb978f3428be125f7c4e741a639c552979fa28
-> [3/5] mtd: rawnand: cadence: Size the bounce buffer correctly
->       commit: 8c9e6137b84870fcc29a7f702a68d7385ec5c5b8
-> [4/5] mtd: rawnand: cadence: Scan all chips before registering them
->       commit: 2a30ff479d028e26037459efcde28b236b662d6f
-> [5/5] mtd: rawnand: nuvoton: Scan all chips before registering them
->       commit: bb971b043c8107ec2c31b1881616195ec520a01c
-> 
-> Patche(s) should be available on mtd/linux.git and will be
-> part of the next PR (provided that no robot complains by then).
+There are no (new) implications for the driver model. The driver model's
+lifetime contract is that device resources must not outlive driver unbind.
 
-Thank you, Miquèl.  Much appreciated.
+Class device implementations have to synchronize unregister() with the file
+operations of the underlying cdev, such that drivers calling unregister() f=
+rom
+remove() (or via devres) can safely release their device resources once
+unregister() returns.
 
--- 
-Lee Jones
+IOW, we have to revoke the association of the underlying cdev and any open =
+files
+with the driver and drain in-flight callbacks to complete before releasing =
+the
+device resources.
+
+Subsystems use different approaches for this. The most common ones are srcu=
+ or
+rwsem and some flag; the revocable implementation makes this more convinien=
+t as
+patch 3 demonstrates.
+
+In general the goal is to synchronize an asynchronous scope with driver unb=
+ind,
+and not to revoke individual resources.
+
+(However, there may also be a few cases where this can make sense on a subs=
+ystem
+level. Patch 3 also provides an example for this with struct gpio_chip. AFA=
+IK
+there are (legitimate) cases where a gpio consumer has no lifetime relation=
+ship
+with the gpio producer through the driver model.)
+
+> (just because someone is hell-bent on causing mayhem by unbinding random
+> drivers through sysfs).
+
+I'm not sure why you are framing this as if we only need this to protect sy=
+sfs
+unbind; class device implementations don't know about the underlying bus of
+their associated parent device. So, they have to be capable to deal with de=
+vice
+unbind e.g. caused by hot-unplug.
+
+(That said, drivers should follow the driver model's lifetime rules regardl=
+ess
+of the unbind reason.)
+
+> Sure. I'll look at it again after the holidays.
+
+Thanks!
