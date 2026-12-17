@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797546221;
-	b=ODEv9+rON+c+3ILxYPgI2lEZR9dH/KfN5qbpIR6jkSAc5TzJUuMC8uS5V6vOwaG9OTaU
-	 1XgDtsZxd9/VBpCilS5pA8JOo0IEs+uCl7HdCVYDbeZmi4GvP8aNTB3DQMFLz6/cwCiKw
-	 xJZKfYpEti8rOpr+pmILiTS6KblrPnsQVpLo+5YH8tjUqNmZDi6FH7aM+XoIxGiehO+vn
-	 UlI9FcSPSEVtcl0E6WnqTLe09QGwTO26LiVyQjEAy8IumOgbCZevtill12EWNmn6hS/HH
-	 xFrvwmp+s76Amz9jDXlNiEJPyX1xmhxZV6WL2eSFWYjIQt5K4SIG3js0bPm3zGpGZ2g==
+	t=1797546224;
+	b=mvs7fXjMd8lKeP/vR3XunGL6feoNe/k2b/6W8l7fcMTOg7ucU2y61iC454D4s3GSAUYm
+	 uiiJUbKwJ1YnIJQFRsZN4DhnlBwTIRSQwh4sjUYAjVftExOd5JIfIC+eNSJaVpz2xSmOL
+	 pGnATmt7ynP+99Q48vooZO4Sh4n89iR77QxeTzMwuwI7n3lNUn75SFnHCyNEvrIWInYwb
+	 /fbACHfsOSBj2SIZ2I3vsgeK62maiqashKZqlm8KokwffIVj6fyfr+M8bX1LVUM7P/SHB
+	 JEJV0be5lwSgKBroYN3EkoRxBnnK9w1y9uA6Wf2aJusSAVmcXzUiTI5iu3yOkLtPL0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797546221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797546224;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=EeYT77oMhUGJ5rS2Evi/eSZw+g0Y41cgON8Ydf1uaos=;
-	b=27viSCK8Yp+pG06Pqc0FOgBxYrAafAN9NnqNoQwn/N6nfUgYVF/KPVHiL3VS2SbCZR9F
-	 8dTuMfJ41QKwSZyTEZ0iypAMPECxc9iuuQUJw5X6baTmc0xEbmIBwH2vHT+wQcK+t41Wi
-	 x5CIOR8H85a6LPce8OwxJFnFTeInMHb1e4mx4JxdIlZwPmcKfWqBhc0Vqo2dFtMmV7VpW
-	 XYl7YTEVzAg1jAOB/PdJDq49+Yi1Kn7DaKl5o3DN6xBPr2oXFnOhGpx0sEsqqkz7rtjfv
-	 X3j82fjwaXTI9Vx9ec7y19mZbWc380NDjRIJZit/DYzFulPMK0pI7xlUtmRbB9Jefig==
+	bh=ituQ9jO/8YVSf+uGOWOiIxSVzGUxQ5UTvz3XVTjEYRg=;
+	b=ZBtB7NsMRsvzxJTVNHCwADqXQAoFUiJNTb9Fsrxw2Nzfu6BAG8OZ/FK7MOHL1SHb8VA/
+	 g0ADPvzLxm4TR2zBhtOPEYbfoWLGK3LeO6TKYUfsfKtBJVJ0ADG4+jjiVvQXz0gpFgyJx
+	 WWHt5ZCXeGM730qzD4QHDTM/6+X+formmklN5N9fg3B91THo3Nau4EY8aY5dYQL/Fa7Q2
+	 N6BrrgfrWrVIFxIh87WEuf1stuT+wG0mZC6s1dBzJ/no36nvVKObTevSJEGf61QMcExlU
+	 wYG8LoPxgZ2hc3sT8VrOUQ50882qW0+waFxonq/zKr3ttqjLrtYaMYvzuvWvSp0wIDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--hramamurthy.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T1WbRNwB;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=StCL0EoW;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C32606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:23:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4C32606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F140606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:23:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F140606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--hramamurthy.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T1WbRNwB
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0578f1d51so18445215ad.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:23:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=StCL0EoW
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b456fee3b2so1235875a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:23:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797546220; x=1798151020; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797546223; x=1798151023; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EeYT77oMhUGJ5rS2Evi/eSZw+g0Y41cgON8Ydf1uaos=;
-        b=T1WbRNwBLBzDXYxdtoCL/t41P9OkO+CjyZg+uWXqlQ2ChtgK0fJwQACrihGJN3Ze+j
-         opu8XoaSXY6OHai8pXvh8/UPOmSQYxNO9aiWPHTGvJAMx6DzenihX/yCuSB7mCSdw1p7
-         skTacB3EuQT+/fBFiv4zYEWUwoIfAsICEWx8l6CcFIlJ1AdQnMfiSR9jwk08wZKgO7Bj
-         oM2vd0xLburQ907sCnXcu2Q1la4alaRWPH7U59BthzwPaSc05qAbMktEfIkKQwA7hXeX
-         5/LkoGknxCBdQE6an1ITu8fWN4JZTI0oJ+ztvi0OO7xL00ZZMyxFax5Jvn9srwOFvMT8
-         fuWg==
+        bh=ituQ9jO/8YVSf+uGOWOiIxSVzGUxQ5UTvz3XVTjEYRg=;
+        b=StCL0EoWd2evUWTqxd2R3zwXCOn/rAk+N/+0cV4vb1GsDMTK50wN4SuCPUlrMk4vqa
+         wdBWQCjpJTKHSnWSvAOAl6TKbimaC+VjDBVhP9Ydudzu2kGZ3FmP5eeZj7J6WnvNHCYk
+         J60HYLZlw28legtzlJWpJykkk13ugrfI0uNIEHEeHJYw6J8Zi9XvJIBVjmrHXAg2qEta
+         AxXR4oDyhWDq1vfOMa6egBzqZYcZCXM+7997Pcr9A3O5hlhzIbuVU/CypCChE6LRJtG4
+         tZqlea6ALX1KE3gIauHhMO3et5s5xFJYLL2MVzhayQ+aKJdBQG1e0ufpkCb6FErJjqPk
+         37wA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797546220; x=1798151020;
+        d=1e100.net; s=20260707; t=1797546223; x=1798151023;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EeYT77oMhUGJ5rS2Evi/eSZw+g0Y41cgON8Ydf1uaos=;
-        b=efTI/fnVvUo1NSKqAVsnOTplWlh94ESlKVtm3CFmwHxoq00/QnhK8Bs0SvJOYp5ocF
-         R3VR2325TYUxoZNCvKmY6byYE4Yv9HZjahEHKbGTgevHrGnL35Z/J/qkwUEjHU31HAPW
-         RH7+nLKAiR++SXEmYBTbSWv9NO6PAiv4LaceH6yFZ9Y8V5DtAyNTJOGctCrClgryjHwJ
-         +2PEyvmlNk1NheaoIVWGGda/dCwOPZplALoLYsuczQ44ZHsB5xAqV7DnT147lhL+cVNB
-         6ZD2f1/LSk7kL4IoGGvgbPdk0R8eRPjhM9us3qMaJvg4NeZSYuZptQSWPQTB8rnoBt8C
-         9+ig==
-X-Forwarded-Encrypted: i=1; AL+hErHsST1NePM7a8X02GhoEFW+m0Xcoys0pMMGOJvZcCsRiTH2lRIpODPKRiOwnScalbigH6YuJZIm9iBSJYA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5skTKSgKrEO+JHzcv8wCs+OkAPPCz+Gby/bp97JK3vLH97KIQ
-	km5Ur1tUmXzHmneCoKwPt0bMScbzPkPJQfui8BDGnGC+NdHNeyyfkfJKky4bn/lOUJpWDG7U8yT
-	a6hUJwGJ3cTPREmf/AQ/eR6OLeA==
-X-Received: from plkb11.prod.google.com ([2002:a17:903:fab:b0:2f5:4021:24ec])
+        bh=ituQ9jO/8YVSf+uGOWOiIxSVzGUxQ5UTvz3XVTjEYRg=;
+        b=1mwv6ySvp3JD7V+AeE2ycZfQlYmwZUAcDbGJCKnKwa4Dy4YWjJ7j9YX3EpYzRSy9LP
+         0GqYhI+bwgWr1U6W2DLGpBIJpW21AgC73qbV10prRWfpxdFh0JBzhRgo2n4MG68HkVWq
+         dQT2CKPwDBMfXlPIKV9se2Q6cr10+n7qa+SImrsniz0TuVPKGIGhQ/Gx+bbOR3HAJlk5
+         5UX+EdMCtTw5GGPgW61GgBdXMHa3PWBgfsD0s85ekGdvvSBF3aLuAET3cz/CNsNpJzkx
+         BM/6vwc5+NWheN3WZFSc1vmNu0FhlClAax3kfJaJ3Ol/MN5mGzkWGLSbE6iTi3DI4ofp
+         jscw==
+X-Forwarded-Encrypted: i=1; AL+hErEwGZcorijExwa7FSDU3rOejInKd12mABdkHu5mYJ1dvCt5f95kQRzPQjF37J+3hvBxYqRlleo7qOPPAuQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiCJQEBCkfHYftiTy1hm5PL/ZxzMlQ1jASb4mWeafWaXAJc6/9
+	G+s7tSvAHkwNEZZjltSl+aRllSyMKO/FCCDL1nuKjJCvZ7GD5MYmtLJXozXl3WLtI6qE83x7faU
+	AfIybLg6LmYdG3BCoBexGHvDajA==
+X-Received: from pjbiu18.prod.google.com ([2002:a17:90b:4512:b0:3b8:cf9:88fd])
  (user=hramamurthy job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:4407:b0:2f5:5edb:7dca with SMTP id d9443c01a7336-2f55edb8706mr16069725ad.15.1797546219979;
- Thu, 17 Dec 2026 14:23:39 -0800 (PST)
-Date: Thu, 17 Dec 2026 22:23:31 +0000
+ 2002:a17:90a:f945:b0:3ac:96a3:77d5 with SMTP id 98e67ed59e1d1-3b98f6ad5bemr79122a91.36.1797546223445;
+ Thu, 17 Dec 2026 14:23:43 -0800 (PST)
+Date: Thu, 17 Dec 2026 22:23:33 +0000
 In-Reply-To: <20261217222336.3587200-1-hramamurthy@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217222336.3587200-1-hramamurthy@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217222336.3587200-2-hramamurthy@google.com>
-Subject: [PATCH net-next 1/6] gve: add mailbox mode helper and prep the reset
- path for mailbox mode
+Message-ID: <20261217222336.3587200-4-hramamurthy@google.com>
+Subject: [PATCH net-next 3/6] gve: allocate mailbox receive buffers and post them
 From: Harshitha Ramamurthy <hramamurthy@google.com>
 To: netdev@vger.kernel.org
 Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch, 
@@ -93,188 +92,219 @@ Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch,
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-To add support for the new mailbox queue control plane, add a
-'mailbox' pointer to the priv structure and a gve_is_mailbox_mode()
-helper which indicates the mode the driver is running in.
+Allocate and post receive buffers of size 4k to the mailbox
+RX queue.
 
-Now that the driver knows to differentiate between mailbox mode
-and adminq mode, prepare the driver's reset path to accommodate
-a reset in both modes. To that effect:
-- access the device status register in gve_service_task() only in
-  AdminQ mode since it's only valid there.
-- make gve_reset_device() and gve_recover() control plane mode agnostic
-  by introducing two new ops: start/stop_ctrl_plane()
-
-stop_ctrl_plane resets the device and stops the control plane - once
-it returns the device no longer accesses memory shared with the driver.
-start_ctrl_plane brings the control plane back up afterwards. Hook up
-existing AdminQ functionality to this ops accordingly.
+Allocate the receive buffers from a DMA pool which lives as long as
+the mailbox. The buffers are allocated once in gve_mbx_init() and
+re-posted to the ring by gve_mbx_start(). The TX buffers added later
+use the same pool.
 
 Reviewed-by: Willem de Bruijn <willemb@google.com>
 Reviewed-by: Jordan Rhee <jordanrhee@google.com>
 Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
 ---
- drivers/net/ethernet/google/gve/gve.h        | 15 +++++++++++
- drivers/net/ethernet/google/gve/gve_adminq.c | 18 ++++++++++++++
- drivers/net/ethernet/google/gve/gve_adminq.h |  1 +
- drivers/net/ethernet/google/gve/gve_main.c   | 26 ++++++++------------
- 4 files changed, 44 insertions(+), 16 deletions(-)
+ drivers/net/ethernet/google/gve/gve_mailbox.c | 105 +++++++++++++++++-
+ drivers/net/ethernet/google/gve/gve_mailbox.h |   9 ++
+ 2 files changed, 113 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
-index 90b633eb39ea..48d78b830634 100644
---- a/drivers/net/ethernet/google/gve/gve.h
-+++ b/drivers/net/ethernet/google/gve/gve.h
-@@ -827,8 +827,14 @@ struct gve_device_info {
- 	bool cache_rss_config;
- };
+diff --git a/drivers/net/ethernet/google/gve/gve_mailbox.c b/drivers/net/ethernet/google/gve/gve_mailbox.c
+index 1f153f732f32..bb95e11810eb 100644
+--- a/drivers/net/ethernet/google/gve/gve_mailbox.c
++++ b/drivers/net/ethernet/google/gve/gve_mailbox.c
+@@ -9,6 +9,14 @@
+ #include "gve.h"
+ #include "gve_mailbox.h"
  
-+struct gve_mailbox;
-+
- /**
-  * struct gve_ctrl_ops - Control plane operations structure
-+ * @stop_ctrl_plane: Reset the device and stop the control plane. Once this
-+ *		     returns, the device no longer accesses any memory it
-+ *		     shares with the driver.
-+ * @start_ctrl_plane: Bring the control plane back up after @stop_ctrl_plane.
-  * @map_db_bar: Maps the doorbell BAR for the device and store in @priv.
-  * @unmap_db_bar: Unmaps the doorbell BAR previously mapped by @map_db_bar.
-  * @set_num_queues: Sets default and max TX/RX queues into allocation
-@@ -850,6 +856,8 @@ struct gve_device_info {
-  * @report_link_speed: Set link speed into @priv->link_speed
-  */
- struct gve_ctrl_ops {
-+	void (*stop_ctrl_plane)(struct gve_priv *priv);
-+	int (*start_ctrl_plane)(struct gve_priv *priv);
- 	int (*map_db_bar)(struct gve_priv *priv);
- 	void (*unmap_db_bar)(struct gve_priv *priv);
- 	void (*set_num_queues)(struct gve_priv *priv);
-@@ -950,6 +958,8 @@ struct gve_priv {
- 	u32 adminq_cfg_rss_cnt;
- 	u32 adminq_query_rss_cnt;
- 
-+	struct gve_mailbox *mailbox;
-+
- 	/* Global stats */
- 	u32 interface_up_cnt; /* count of times interface turned up since last reset */
- 	u32 interface_down_cnt; /* count of times interface turned down since last reset */
-@@ -1173,6 +1183,11 @@ static inline void gve_clear_report_stats(struct gve_priv *priv)
- 	clear_bit(GVE_PRIV_FLAGS_REPORT_STATS, &priv->ethtool_flags);
- }
- 
-+static inline bool gve_is_mailbox_mode(const struct gve_priv *priv)
++static struct gve_mbx_desc *gve_mbx_get_desc(struct gve_mbx_queue *mbx_q,
++					     u16 idx)
 +{
-+	return priv->mailbox;
++	struct gve_mbx_desc *desc_ring = mbx_q->desc_ring.va;
++
++	return &desc_ring[idx];
 +}
 +
- /* Returns the address of the ntfy_blocks irq doorbell
-  */
- static inline __be32 __iomem *gve_irq_doorbell(struct gve_priv *priv,
-diff --git a/drivers/net/ethernet/google/gve/gve_adminq.c b/drivers/net/ethernet/google/gve/gve_adminq.c
-index d0e0d9ace3bc..ac730eada635 100644
---- a/drivers/net/ethernet/google/gve/gve_adminq.c
-+++ b/drivers/net/ethernet/google/gve/gve_adminq.c
-@@ -408,6 +408,24 @@ void gve_adminq_free(struct gve_priv *priv)
- 	gve_clear_admin_queue_ok(priv);
+ static void gve_mbx_enable_queue(struct gve_mbx_queue *mbx_q, u32 tail)
+ {
+ 	iowrite32(tail, &mbx_q->reg->queue_tail);
+@@ -23,6 +31,79 @@ static void gve_mbx_enable_queue(struct gve_mbx_queue *mbx_q, u32 tail)
+ 		  &mbx_q->reg->queue_len);
  }
  
-+int gve_adminq_start_ctrl_plane(struct gve_priv *priv)
++static void gve_mbx_prep_rx_desc(struct gve_mailbox *mailbox, u16 idx)
 +{
-+	int err;
++	struct gve_mbx_desc *desc = gve_mbx_get_desc(&mailbox->mbx_rx, idx);
++	dma_addr_t pa = mailbox->rx_bufs[idx].pa;
 +
-+	err = gve_adminq_init(priv);
-+	if (err) {
-+		dev_err(&priv->pdev->dev,
-+			"Failed to alloc admin queue: err=%d\n", err);
-+		return err;
++	memset(desc, 0, sizeof(*desc));
++	desc->flags = cpu_to_le16(GVE_MBX_FLAG_BUF | GVE_MBX_FLAG_RD);
++	desc->buf_len = cpu_to_le16(GVE_MBX_BUF_SIZE);
++	desc->addr_high = cpu_to_le32(upper_32_bits(pa));
++	desc->addr_low = cpu_to_le32(lower_32_bits(pa));
++}
++
++static void gve_mbx_post_rx_bufs(struct gve_mailbox *mailbox)
++{
++	struct gve_mbx_queue *mbx_rx = &mailbox->mbx_rx;
++	u16 ntc = mbx_rx->next_to_clean;
++	u16 ntp = mbx_rx->next_to_post;
++	u16 last;
++
++	if (ntc == 0)
++		last = mbx_rx->ring_size - 1;
++	else
++		last = ntc - 1;
++
++	while (ntp != last) {
++		gve_mbx_prep_rx_desc(mailbox, ntp);
++		if (++ntp == mbx_rx->ring_size)
++			ntp = 0;
++	}
++	mbx_rx->next_to_post = ntp;
++
++	dma_wmb();
++	iowrite32(ntp, &mbx_rx->reg->queue_tail);
++}
++
++static void gve_mbx_free_bufs(struct gve_mailbox *mailbox,
++			      struct gve_dma_mem *bufs, u16 count)
++{
++	int i;
++
++	if (!bufs)
++		return;
++
++	for (i = 0; i < count; i++)
++		if (bufs[i].va)
++			dma_pool_free(mailbox->buf_pool, bufs[i].va,
++				      bufs[i].pa);
++	kfree(bufs);
++}
++
++static struct gve_dma_mem *gve_mbx_alloc_bufs(struct gve_mailbox *mailbox,
++					      u16 count)
++{
++	struct gve_dma_mem *bufs;
++	int i;
++
++	bufs = kcalloc(count, sizeof(*bufs), GFP_KERNEL);
++	if (!bufs)
++		return NULL;
++
++	for (i = 0; i < count; i++) {
++		bufs[i].va = dma_pool_zalloc(mailbox->buf_pool, GFP_KERNEL,
++					     &bufs[i].pa);
++		if (!bufs[i].va) {
++			gve_mbx_free_bufs(mailbox, bufs, count);
++			return NULL;
++		}
++		bufs[i].size = GVE_MBX_BUF_SIZE;
 +	}
 +
-+	err = gve_adminq_verify_driver_compatibility(priv);
-+	if (err)
-+		dev_err(&priv->pdev->dev,
-+			"Could not verify driver compatibility: err=%d\n", err);
-+	return err;
++	return bufs;
 +}
 +
- static void gve_adminq_kick_cmd(struct gve_priv *priv, u32 prod_cnt)
- {
- 	iowrite32be(prod_cnt, &priv->reg_bar0->adminq_doorbell);
-diff --git a/drivers/net/ethernet/google/gve/gve_adminq.h b/drivers/net/ethernet/google/gve/gve_adminq.h
-index 8daac5fd685a..8b583e7be19d 100644
---- a/drivers/net/ethernet/google/gve/gve_adminq.h
-+++ b/drivers/net/ethernet/google/gve/gve_adminq.h
-@@ -621,6 +621,7 @@ static_assert(sizeof(union gve_adminq_command) == 64);
+ static int gve_mbx_alloc_desc_ring(struct gve_mailbox *mailbox,
+ 				   struct gve_mbx_queue *mbx_q,
+ 				   u32 reg_offset)
+@@ -57,6 +138,8 @@ static void gve_mbx_free_desc_ring(struct gve_mailbox *mailbox,
  
- int gve_adminq_init(struct gve_priv *priv);
- void gve_adminq_free(struct gve_priv *priv);
-+int gve_adminq_start_ctrl_plane(struct gve_priv *priv);
- int gve_adminq_describe_device(struct gve_priv *priv);
- int gve_adminq_configure_device_resources(struct gve_priv *priv,
- 					  dma_addr_t counter_array_bus_addr,
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 5156259232b2..b364afcf2911 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -860,13 +860,13 @@ static void gve_teardown_control_plane_resources(struct gve_priv *priv)
-  * Once this returns, the device is guaranteed not to access any memory it
-  * shares with the driver, so it is safe for the caller to recycle it. Device
-  * commands in gve_teardown_control_plane_resources() can fail, in which case
-- * the hardware reset triggered by gve_adminq_free() is the only such
-+ * the hardware reset triggered by the stop_ctrl_plane op is the only such
-  * guarantee.
-  */
- static void gve_reset_device(struct gve_priv *priv)
+ static void gve_mbx_free_rings(struct gve_mailbox *mailbox)
  {
- 	gve_teardown_control_plane_resources(priv);
--	gve_adminq_free(priv);
-+	priv->ctrl_ops->stop_ctrl_plane(priv);
++	gve_mbx_free_bufs(mailbox, mailbox->rx_bufs, mailbox->mbx_rx.ring_size);
++	mailbox->rx_bufs = NULL;
+ 	gve_mbx_free_desc_ring(mailbox, &mailbox->mbx_rx);
+ 	gve_mbx_free_desc_ring(mailbox, &mailbox->mbx_tx);
  }
- 
- static void gve_teardown_device(struct gve_priv *priv)
-@@ -2422,9 +2422,11 @@ static void gve_service_task(struct work_struct *work)
- 	struct gve_priv *priv = container_of(work, struct gve_priv,
- 					     service_task);
- 	const struct gve_ctrl_ops *ops = priv->ctrl_ops;
--	u32 status = ioread32be(&priv->reg_bar0->device_status);
- 
--	gve_handle_status(priv, status);
-+	/* The device status register is only present in AdminQ mode */
-+	if (!gve_is_mailbox_mode(priv))
-+		gve_handle_status(priv,
-+				  ioread32be(&priv->reg_bar0->device_status));
- 
- 	gve_handle_reset(priv);
- 
-@@ -2547,6 +2549,8 @@ static int gve_setup_device(struct gve_priv *priv)
- }
- 
- static const struct gve_ctrl_ops gve_adminq_ops = {
-+	.stop_ctrl_plane	= gve_adminq_free,
-+	.start_ctrl_plane	= gve_adminq_start_ctrl_plane,
- 	.map_db_bar		= gve_adminq_map_db_bar,
- 	.unmap_db_bar		= gve_adminq_unmap_db_bar,
- 	.set_num_queues		= gve_adminq_set_num_queues,
-@@ -2632,19 +2636,9 @@ static int gve_recover(struct gve_priv *priv, bool setup_queues)
- {
- 	int err;
- 
--	err = gve_adminq_init(priv);
--	if (err) {
--		dev_err(&priv->pdev->dev,
--			"Failed to alloc admin queue: err=%d\n", err);
--		goto teardown_device;
--	}
--
--	err = gve_adminq_verify_driver_compatibility(priv);
--	if (err) {
--		dev_err(&priv->pdev->dev,
--			"Could not verify driver compatibility: err=%d\n", err);
-+	err = priv->ctrl_ops->start_ctrl_plane(priv);
-+	if (err)
- 		goto teardown_device;
--	}
- 
- 	err = gve_setup_device(priv);
+@@ -83,8 +166,17 @@ static int gve_mbx_alloc_rings(struct gve_mailbox *mailbox)
  	if (err)
+ 		goto free_mbx_tx_desc_ring;
+ 
++	mailbox->rx_bufs = gve_mbx_alloc_bufs(mailbox,
++					      mailbox->mbx_rx.ring_size);
++	if (!mailbox->rx_bufs) {
++		err = -ENOMEM;
++		goto free_mbx_rx_desc_ring;
++	}
++
+ 	return 0;
+ 
++free_mbx_rx_desc_ring:
++	gve_mbx_free_desc_ring(mailbox, &mailbox->mbx_rx);
+ free_mbx_tx_desc_ring:
+ 	gve_mbx_free_desc_ring(mailbox, &mailbox->mbx_tx);
+ 	return err;
+@@ -142,8 +234,10 @@ int gve_mbx_start(struct gve_mailbox *mailbox)
+ {
+ 	gve_mbx_reset_queue(&mailbox->mbx_tx);
+ 	gve_mbx_reset_queue(&mailbox->mbx_rx);
++	gve_mbx_post_rx_bufs(mailbox);
+ 
+ 	gve_mbx_enable_queue(&mailbox->mbx_tx, 0);
++	gve_mbx_enable_queue(&mailbox->mbx_rx, mailbox->mbx_rx.ring_size - 1);
+ 	return 0;
+ }
+ 
+@@ -166,10 +260,16 @@ int gve_mbx_init(struct gve_mailbox *mailbox, struct pci_dev *pdev,
+ 	mailbox->pdev = pdev;
+ 	mailbox->reg_bar0 = reg_bar0;
+ 
++	mailbox->buf_pool = dma_pool_create("gve_mbx", &pdev->dev,
++					    GVE_MBX_BUF_SIZE, GVE_MBX_BUF_SIZE,
++					    0);
++	if (!mailbox->buf_pool)
++		return -ENOMEM;
++
+ 	err = gve_mbx_alloc_rings(mailbox);
+ 	if (err) {
+ 		dev_err(&pdev->dev, "Failed to alloc mailbox queues\n");
+-		return err;
++		goto destroy_buf_pool;
+ 	}
+ 
+ 	/* The device must be reset before the mailbox is started */
+@@ -185,6 +285,8 @@ int gve_mbx_init(struct gve_mailbox *mailbox, struct pci_dev *pdev,
+ 
+ free_rings:
+ 	gve_mbx_free_rings(mailbox);
++destroy_buf_pool:
++	dma_pool_destroy(mailbox->buf_pool);
+ 	return err;
+ }
+ 
+@@ -201,4 +303,5 @@ void gve_mbx_teardown(struct gve_mailbox *mailbox)
+ 		return;
+ 
+ 	gve_mbx_free_rings(mailbox);
++	dma_pool_destroy(mailbox->buf_pool);
+ }
+diff --git a/drivers/net/ethernet/google/gve/gve_mailbox.h b/drivers/net/ethernet/google/gve/gve_mailbox.h
+index 2b795b2e7e50..e8530a184242 100644
+--- a/drivers/net/ethernet/google/gve/gve_mailbox.h
++++ b/drivers/net/ethernet/google/gve/gve_mailbox.h
+@@ -25,6 +25,13 @@
+ 
+ /* No. of descriptors in the MBX queue, max the HW supports is 1023 */
+ #define GVE_MBX_RING_SIZE		64
++#define GVE_MBX_BUF_SIZE		4096
++
++#define GVE_MBX_FLAG_RD_S		10
++#define GVE_MBX_FLAG_BUF_S		12
++
++#define GVE_MBX_FLAG_RD			BIT(GVE_MBX_FLAG_RD_S)
++#define GVE_MBX_FLAG_BUF		BIT(GVE_MBX_FLAG_BUF_S)
+ 
+ struct gve_mailbox;
+ 
+@@ -79,6 +86,8 @@ struct gve_mailbox {
+ 	void __iomem *reg_bar0;
+ 	struct gve_mbx_queue mbx_rx;
+ 	struct gve_mbx_queue mbx_tx;
++	struct dma_pool *buf_pool;
++	struct gve_dma_mem *rx_bufs;
+ };
+ 
+ static_assert(sizeof(struct gve_mbx_desc) == 32);
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
