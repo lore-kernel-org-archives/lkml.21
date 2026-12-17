@@ -1,67 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506766;
-	b=rIoFrqGoJcTAfbj456XVIYRGJwkM2NX8oLtJ3GBbOc6Mkr6PmqEFLA2xE8VTTyz7Rc3m
-	 2lsSiq0P6toMYs/RFQSD591jAa/+HiS0jyqPwgc0DyWYvJT0mWsHcEcXQ55xCKjJtjwze
-	 QRe5g6yllVk5EkBiU7tMSu+UGo82aflu20eYbD6EAq+DDtwAwaJa7pHW+jT4dOJsAB8fP
-	 bKv3jtE70/nYsTPg/Hu4FpjPLtQlnsbuPh47M8akw65rdtf8SOeD3l7F4fSe6UllC0hRF
-	 4i6ImqQy2pJJQyZZvzc2nmJydLSHiEijDE3q8CqmpDuDtSbiPWpmYACsw8XD5Xz6FVQ==
+	t=1797506777;
+	b=p3cAz+wQPZsjaW1e+SutVFTpg6OaLCy/JwkW2QF6QSlXn8gpRoxhViejvU9SyhjHypLc
+	 cU25hGwuCX2OLMlE3pI6hmIc9ZCKXHZufpMdCjD7IU2RALKprtc27p4xcKY99H/PYeggV
+	 KDh1/rQRIMYdOxjI/p2umWSxvBcH38ySjgOc5EHqWKQs/e03wu52hJiYvoeZ4Abf8obZN
+	 FV29VwZC7gpDMwjeeK2F+/tXxolgEiBwHYhqxflQG3lez4Te2Q8DR4ymfCgVzXaAs2tLq
+	 CNj2RvyFvkzt3+mmhmKxxyFU9YFLhd5vlxgTai+Rr8B0A2hEU2/FOncJ5/fKzikb2mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506777;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=nFnY6GaerFqkauSoLia1s6Buar34DFSR7Dn4SUDinAE=;
-	b=pBmlSd8qTnDS2Ebg3tNxmeU1WfRd7IpPdxV8HHfbKDgm1wQhYXaiVUoPpnV1/bgoXhVZ
-	 Uw0SRF9QuxQOVTBkx3OPpxX4DAvakD4d1PHReNPQwaBIJe7B+Garubr6eWSklbBt8bvHU
-	 Vky0bh+tnUtvn5ZNfyladjOPCyuwjRyGR84HZn0N+kXGC2qBbEkIkowspoYKhsauX6H4o
-	 04ntt71W+GPcenFl7FL0xPPzyHCAAaaHamDkgAhaVTy6lcvRmlKXkdyJT3tLuRBrDiMrE
-	 p5e9qo73QsArCRxNJZrRbauFDkFdogfAWj20fI7t5CVl3I7m9DeZG+aZ2mkfgu+zGHg==
+	bh=VN7dCgdNinzrGwBUJzQTG1qSz2t+n7cEmoeRTp38VMM=;
+	b=ZE/jIE8CeYKTFwLdB7FI6Rdn2DcSaeEHCRR9e53/apW8XG1mx3HFRuPSO4tr9wkTgarY
+	 XMTAcduidFabGVD/WJMKKtAmE0FpEyktWKNnFqvO28JvCApR8RnpB9avKtWrgDrHLzOsL
+	 KvMMP3Sae0FNB2zFhZsYQLkzoGLxaRo0YhN9HhVfSxL/WaAACYjsE2sjMZV6kDpumh8vJ
+	 APX+W5owJkj5g7t5yLUGo21DuS4vsuefPsTOUrvqqcb8v7EFwMO4P28BSPEUWHtQBLRq2
+	 RK43eAE06zSwmyLqpwcm98UhoSG61v8BnoLA9ZsWcJdP75dPoeBJpw+76JMkLF+Wwrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="L/HJ4elw";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bxympyra;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F360E606A32E;
-	Thu, 17 Dec 2026 11:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F360E606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B4060A2627
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:26:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29B4060A2627
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=L/HJ4elw
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bxympyra
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 08B4FC072A0;
-	Thu, 17 Dec 2026 11:26:22 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id D3C8D1A1AF7;
+	Thu, 17 Dec 2026 11:26:15 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7E298604ED;
-	Thu, 17 Dec 2026 11:26:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9916B103C1F9F;
-	Thu, 17 Dec 2026 12:25:56 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A372E604ED;
+	Thu, 17 Dec 2026 11:26:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E850E103C0B34;
+	Thu, 17 Dec 2026 12:26:11 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797506759; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797506774; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=nFnY6GaerFqkauSoLia1s6Buar34DFSR7Dn4SUDinAE=;
-	b=L/HJ4elwO64XPeZ+JSTp4Y0mIvJoLK9cYZ+4CEIQYoYNoPrZ0R4BEjOtpCQ4FWbptS/2Uf
-	rDcrrQjuzk7wfVsosYpgKXQdBmpi0NU6FXRXGFpphVwVkDUs61YmRYsjCBUqNFMEop5HFy
-	YsSMA4RsIJlZCHSTfeEzjaI4zpzmub/rHlxH+Ns3pRhOO5sNBVXNZQ3dh+zTPvOeNK0ZIl
-	qC48EeyGz6JS/f0JO/S7VTUYq7v7VqfqBgUkn6wGH9K4UPkXiNv9wcEEUCKnMe7zDQog2b
-	lgwc2Ch+kzy1OIHECrfjB5eDpIFuWGbF3d3XMsr49K4G7wMhmsuC2qftXrrCYA==
+	bh=VN7dCgdNinzrGwBUJzQTG1qSz2t+n7cEmoeRTp38VMM=;
+	b=BxympyrawpgO9QzOavgVyiAjljyLV4Yoj5cYZRpSsn/KiZly9DUcVvlJNvqgfuKQwFzHMa
+	Yb2SYNTqmL386DminvdW9VDoC2rO6hND2Mf8oRdtIaotAKCnuIsPY1u6fMydeuicx9OQhy
+	OJxlCCwV6j6/P2xw3+/0tT9aDnwlYv8PR5poOzEQ1avvzMiojG4Eq05HRUlJp8M97BwsK4
+	HWArg7YfrtsF4x688o29PXucgHdgSEqZuNJw3jZQNvMQb5v0GTMoi3NUnZ6pobPt6ipGlx
+	aEHjaoMQ0SYUdeqsbvAeaJvmb45CCENo2IESJH2VLU5m2i3M8CCaB3PF3ip33g==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Vignesh Raghavendra <vigneshr@ti.com>, 
- Xincheng Wang <26031212453@stu.xidian.edu.cn>
-Cc: Richard Weinberger <richard@nod.at>, linux-mtd@lists.infradead.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Bin Yu <byu@xidian.edu.cn>
-In-Reply-To: <20261215052602.37189-1-26031212453@stu.xidian.edu.cn>
-References: <20261215052602.37189-1-26031212453@stu.xidian.edu.cn>
-Subject: Re: [PATCH] mtd: rawnand: cafe: drop redundant DMA buffer free
-Message-Id: <179750675651.120437.12675041484191461040.b4-ty@bootlin.com>
-Date: Thu, 17 Dec 2026 12:25:56 +0100
+To: richard@nod.at, vigneshr@ti.com, linux-mtd@lists.infradead.org, 
+ shao.mingyin@zte.com.cn
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261216183142377rviBoO8N43bMK7K0jQ0Cw@zte.com.cn>
+References: <20261216183142377rviBoO8N43bMK7K0jQ0Cw@zte.com.cn>
+Subject: Re: [PATCH 0/3] mtd: fix data corruption in pstore, mtdswap, and
+ rawnand
+Message-Id: <179750677183.120437.6214198827388922203.b4-ty@bootlin.com>
+Date: Thu, 17 Dec 2026 12:26:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,26 +75,28 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, 15 Dec 2026 13:26:01 +0800, Xincheng Wang wrote:
-> nand_cleanup() calls nand_detach(), which invokes the controller's
-> cafe_nand_detach_chip() callback. That callback already frees the
-> coherent DMA buffer. Freeing it again in cafe_nand_remove() led to
-> the following report during driver teardown:
+On Wed, 16 Dec 2026 18:31:42 +0800, shao.mingyin@zte.com.cn wrote:
+> This series fixes three independent data-integrity issues in different
+> MTD paths: pstore writeback on device removal, mtdswap discard handling,
+> and the raw NAND software ECC read path.  The patches are self-contained
+> and can be applied in any order; there are no dependencies between them.
 > 
->   page dumped because: VM_BUG_ON_PAGE(page_ref_count(page) == 0)
->   kernel BUG at include/linux/mm.h:1846!
->   Call Trace:
->    ___free_pages+0xfc/0x120
->    dma_direct_free+0x48a/0x630
->    dma_free_attrs+0x2e1/0x440
->    cafe_nand_remove+0x1f4/0x2a0
+> Patch 1 fixes mtdpstore_flush_removed_do(), which writes each retained
+> zone from the start of the cached eraseblock instead of its own offset,
+> overwriting the records after the first zone and writing past the
+> eraseblock for a partial tail zone.  It was tested on next-20261130
+> (253f86660c1f); drivers/mtd/mtdpstore.c is unchanged in next-20261204.
 > 
 > [...]
 
 Applied to nand/next, thanks!
 
-[1/1] mtd: rawnand: cafe: drop redundant DMA buffer free
-      commit: 88b55483e197087fe8c10de4853b0caebe4a54ef
+[1/3] mtd: mtdpstore: preserve retained records when flushing removals
+      (no commit info)
+[2/3] mtd: mtdswap: account for the swap header page when discarding
+      (no commit info)
+[3/3] mtd: rawnand: propagate raw page read failures in nand_read_page_swecc()
+      commit: d759c32ad7899fe66c9a371e78ed150ae3184f3a
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
