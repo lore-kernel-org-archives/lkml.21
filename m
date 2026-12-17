@@ -1,82 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497824;
-	b=xAkE3IbjTwUXYYm5FukwYNpEz+VuH1QhsB8Y8byZ5qywI5sIeoEpt/W3EKPAV02lSzjU
-	 XeFJdMswA0oa7hiSU9HvPQnLu5Kn6NLOoRQvuFLHF5YQ+cKtF++gbkC241cUoG98zQmsa
-	 Bt1se/lVNDYeLz5nlVWaXTVRWEs6fNoa/THqnXi2Ro05wWuzJ5uGfsX0GRN4EwBZovUaX
-	 nhWEAWu95K1QRln+6e1Gs6qLJghOiXoxBhEIISGRWV/jShiKylbUX/48rrmeOs9dI0LQT
-	 H9P12uaF6lqDlGbENSOXDTykn5DXPADC2KvogsKcCSXU8/k8BdgGgvytbnJbgMKMhaQ==
+	t=1797497839;
+	b=UWof8Fp68+4Y0uKJFoPMuP70sNR6XvwB59dyOrfokxWQZdGSpt4Nh8Oa2NA657bczj6/
+	 vi3UjX+YmDT96a3CN2kW22DmyAfNAMsGX8qzPR/I4VsG7MBr0CwdRR5qqTvQ+wht0iPcZ
+	 c3b1RIcn0PbkIsAf5lp5mn51snfVbSaHkY5izPAVmq+PCsxZIUGxG95LFQHchvltqzhP6
+	 fb8kUMOau9lQ7BldA00ND7nSJMEFHUTAiSR20nBv2LFV1WCBvhi4h1MAIl4AvHB0isKqg
+	 QV2H7yPC7t8Df8NTczzUGTorq183u8eAhT/KDZU4Y3GAieXwcak7VrqfHxLvfXJKxYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497824;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=6qrqdeMAUn+KqMo65HqrIVFj4KekzQNcMCZ7s3iX7hk=;
-	b=XT+uKKJ+GjiohjnsATJcrxV7XDuby3obA6b9w62kYeR/XsA3cvAnUilaHr4jZT88q1kd
-	 eGMAy4Q7zGSaoemXPY3rGyVax/iHUnmlqCVS3NhJlDBdaVdTSRU5ViCY+8BD1h0S3dI7f
-	 bbbFHCKNT2oXDujevOyn8dVY3CfNwQGqQpX71QV3/piGweXvE0bb06ERtv/MfhoZo3+Or
-	 lXv8NytmaGFjCjXd7CnWz1v6A2PQ7Ne5XoWOGJptXKUmMZwr6rxLdfzRUMXpuenHGs3yq
-	 vJ5DK5OSzyF+xkbkf3WioyngpwzbN6wYMHwDqZ/qHPMsJwjJqoGA/UtJi6pQXwBK52Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497839;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=ijSsCyPslQ/cK0ahTOEmlwEgYyYY2LWpL0jYi5RMCDU=;
+	b=NkGlB75hINMiSUKTT02knF/93bSGJ045fIWET41oYEjgnDbO/VdM8B7gbmM4OCMl9P+w
+	 Uf0qwKrVaZgOX+MeE3fWaLqKohAgpKjyv8Ru68HJ4bdMTUjqjXEVYN3EaoiRlmxrC24PU
+	 wfO+lNdVem150/jMwaDJja75/1jC7rielmiC924dI0L4fjjnFZjETf4yTXRxwcF5GDhGt
+	 vvcV29iAEgC2Xeyg1ve611kTXraPsdouZZGhTBwBzwz03ENTWCnzwh6no/ahPMOBBJDUK
+	 pvs8jIFqBbr9tkb2uyeWzbrXMHTrtfhlXyO/XL0oqB4bS7pxOluNODaVSZrRAC6jugg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="Bc/7JZSX";
-	arc=none smtp.remote-ip=195.10.208.42
-Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kOAgSgGq;
+	arc=none smtp.remote-ip=95.215.58.159
+Received: from mta1.migadu.com (out-159.mta1.migadu.com [95.215.58.159])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F290606A680;
-	Thu, 17 Dec 2026 08:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F290606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72069606A336
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:57:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72069606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Bc/7JZSX
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jql5g0JB0z5vQ1;
-	Thu, 17 Dec 2026 09:56:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797497815;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6qrqdeMAUn+KqMo65HqrIVFj4KekzQNcMCZ7s3iX7hk=;
-	b=Bc/7JZSXxyzCwotvvx5pR4Bv7v3gixD59u5nTqasmVvkbW36Jut8C+PT0gEz6nDsDyKx4J
-	mKosIZoTvoSTEOW6gF6o7mc1OtFt1jJ5GU7TnE5/+x1N4y0/kEdd5IMa8Js3ktiXzL03n9
-	dANvp+KDRyywtKBMX5waXG/R+ZBT87v5L3vfdQCrOgaXZdcRASoL4VAzzAlVYbRCOPp3N2
-	iVd+2Rcfb+VgGyAF5XZ7nd3wTk6I7ZSDTT7/Kkz+UjZaTcup+LEtudOHSnmE7/HO3HAe0F
-	zxmrwdPCS6L/3TL5oORngyWeM8l5XOFenMHFZhT36fg4c/kNBzSrMfL5W4Lnkg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy removal
-Date: Thu, 17 Dec 2026 09:56:35 +0100
-Message-ID: <20261217085644.104192-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayOZ-aOoR7-o4DLQ@gauss4>
-References: <cover.1796810617.git.ralf@mandelbit.com> <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com> <ayOZ-aOoR7-o4DLQ@gauss4>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kOAgSgGq
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=hwzAILLGPTuZAPrFZRu3yrD9nI9dkrbgBGO18qJd+js=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797497836; v=1; x=1798102636;
+ b=kOAgSgGqu9kQDOOOxUy4U2r0u7iEwUH5i3m0m8OAAm5QZzZHDkOhrL0ATJgk+oia834s2wCW
+ 5L9suGSWV5ECTi1GRNJXk1YfYaFkzlKj4ALiu3t3P+lJI3dPMgcSVTgY4eZLyg33RUn+myPdkIB
+ ukpLcgZ7ZFi+6VFBIP+i4cq8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0e78a68d6332c051;
+	Thu, 17 Dec 2026 08:57:15 +0000
+X-Mizu-Trace-ID: 0e78a68d6332c051
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Thu, 17 Dec 2026 03:57:10 -0500
+Subject: [PATCH] lsm: skip the vm_enough_memory hooks outside
+ OVERCOMMIT_NEVER
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,21 +60,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jql5g0JB0z5vQ1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAOWjI2sC/x3MywqDMBBG4VeRWTvgBDHSVyldePmNAyYpiUqL+
+ O4NXX6Lcy7KSIpMj+qihFOzxlAgdUXTOgQH1rmYTGM6MWJ5wbDzlj2fnhHi4Vb28DF9eWxkRD8
+ bK11LpX8nLPr5v5+v+/4B1Um+AGsAAAA=
+To: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+ "Serge E. Hallyn" <serge@hallyn.com>
+Cc: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ linux-security-module@vger.kernel.org, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-On Thu, 17 Dec 2026 09:14:49 +0100, Steffen Klassert <steffen.klassert@secunet.com> wrote:
-> Please submit selftests to ipsec-next, even if it directly relates
-> to a fix. We need to care that just important fixes go to the
-> ipsec tee at this point of the development cycle.
+security_vm_enough_memory_mm() runs the vm_enough_memory hook of every
+LSM, which commoncap, SELinux and Landlock use to check CAP_SYS_ADMIN,
+and passes the result to __vm_enough_memory().  The result only decides
+whether the caller may use the admin reserve, which only
+vm.overcommit_memory=2 (OVERCOMMIT_NEVER) keeps.
 
-Sure, will do. I'll send v5 of the fix alone to ipsec and the selftest
-separately to ipsec-next.
+The default heuristic mode and OVERCOMMIT_ALWAYS still run the
+capability checks, and shmem charges NORESERVE files such as memfds one
+page at a time, so allocating 4 GiB of a memfd runs them a million
+times.  This takes about a tenth of a memfd fallocate().
 
-pw-bot: cr
+Run the hooks only with OVERCOMMIT_NEVER.  For the other modes, withhold
+the reserve in case the mode changes to OVERCOMMIT_NEVER meanwhile.  BPF
+LSM programs cannot attach to this hook and the checks are not audited,
+so the cap_capable tracepoint no longer firing for them is the only
+visible change.
 
-Thanks!
+Allocating 4 GiB of a memfd with fallocate(), or with
+MADV_POPULATE_WRITE on a mapping of it followed by process exit, on a
+32 vCPU VM with the capability and SELinux LSMs and
+vm.overcommit_memory=0, median of the per-boot medians of 10 runs over
+3 boots of each kernel, range of the per-boot medians in parentheses:
 
+  step                before (ms)             after (ms)             change
+  fallocate()          895.1 (885.5-900.0)     798.4 (786.6-814.0)   -10.8%
+  populate and exit   2881.8 (2853.6-2973.6)  2687.2 (2660.5-2743.4)  -6.8%
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+ security/security.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/security/security.c b/security/security.c
+index c50f833d55a6a..20d83458a6619 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -30,6 +30,7 @@
+ #include <linux/overflow.h>
+ #include <linux/perf_event.h>
+ #include <linux/fs.h>
++#include <linux/mman.h>
+ #include <net/flow.h>
+ #include <net/sock.h>
+ 
+@@ -741,7 +742,8 @@ int security_settime64(const struct timespec64 *ts, const struct timezone *tz)
+  * Check permissions for allocating a new virtual mapping.  If all LSMs return
+  * a positive value, __vm_enough_memory() will be called with cap_sys_admin
+  * set. If at least one LSM returns 0 or negative, __vm_enough_memory() will be
+- * called with cap_sys_admin cleared.
++ * called with cap_sys_admin cleared.  The LSMs are only consulted with
++ * OVERCOMMIT_NEVER, the only mode that uses cap_sys_admin.
+  *
+  * Return: Returns 0 if permission is granted by the LSM infrastructure to the
+  *         caller.
+@@ -752,6 +754,14 @@ int security_vm_enough_memory_mm(struct mm_struct *mm, long pages)
+ 	int cap_sys_admin = 1;
+ 	int rc;
+ 
++	/*
++	 * This runs for every page charged to a NORESERVE shmem file.  Withhold
++	 * the admin reserve in case the mode changes to OVERCOMMIT_NEVER
++	 * meanwhile.
++	 */
++	if (READ_ONCE(sysctl_overcommit_memory) != OVERCOMMIT_NEVER)
++		return __vm_enough_memory(mm, pages, 0);
++
+ 	/*
+ 	 * The module will respond with 0 if it thinks the __vm_enough_memory()
+ 	 * call should be made with the cap_sys_admin set. If all of the modules
+
+---
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+change-id: 20261217-feat-lsm-vm-enough-memory-b01be8d27164
+
+Best regards,
 -- 
-Ralf Lici
-Mandelbit Srl
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
