@@ -1,112 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493789;
-	b=UMLqOEn3DRM8j4seP+P+P1HiRLrrjOm/JTNy1QyCEVRn2FsiLLVGhwKsEyQC9aMTOvw0
-	 0LAp6f0+fM9/II/BU2WE/s6ohQpknMb0IulG3thK0+fAx6/OMeukVZKpY/q3pDCXInPVd
-	 9Zi5pfOlKu/+qNcNegT+d0SSxEKPtGrIh0oIRZXPic6mmiMWxEfW08NvvMlE+0mpPFiLF
-	 UNg1Ppl2bt/XYroECZkzmJ0uZJXzU7OXspTBEO/9kLMs71s9JgIjQ2MC2PqAdEM9KSBd9
-	 za9+Efgsjj9g3pKvE69U7iXrWXONmaZlBMPotzeAY9/AAXveYVSw4Yz7HSjh9XbXITw==
+	t=1797493825;
+	b=BAIjXYbPm6+3+FlFInmjnC6kQiK/KO2yv3h7/hs5ScwhS85GCInpGcZhN7ByepqnxEQC
+	 iU07vmsR6LQ3T0MYGV+bZwPVdjIYgm7FK3VHtAmkSj/1KMj6CW/REbHG7sRdYcQkt6WNw
+	 A3rHmazP+4t/LwAeNdvMP9Kl3fe/sQWmWjXA0Xg1/Qbc0zSnrHUG65KUdDpSfOxvPedOS
+	 VZtDUmS4pZ304BH2XSXiRvkTbLTICduXoM58Ht7lSy/ycbLERhZMuvou59XAe0XK/bW0n
+	 YzPKcPMQBh2+HgVvAA/D4CuMzCvw5pWtX7vpjAKlOwqDhgTEusFSXQNl0BytIg+N6hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493789;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=0re9NF0LASKap+spScehhgbM81kic+yQIYU8DHmuCB8=;
-	b=svjh3WXL0VErPSydBbZnLjK4wEEsrN48e7X04/XPPvoV7f0Mg+HHMtyr4+cMKigCxotP
-	 O2adRKX5PfAehBQuxge1TQnT24VkNkDR93diGjJokO7SOyRf1QeQbCjsYJt8AoM9pXSOp
-	 fzJMx6SlzH7Y/WWcYvPiD7PNwiTu+YlV1ghQk75JuC/teXpKyaN0BUROxeRBG+5hXSIRf
-	 fZVnFN/Lv9gpftr31y9pl/WRs+6LAKNsaqNAWkXQ/AY0OL/OEWJmW6rD42DnNndql4p8Z
-	 Ci9gnnH9gA+HcIERKbQ7g7DE0J8NTtSzkipN7BimwA62N7GmE2ErVaHSrY6E9t8zj8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493825;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=d6W1C0Pb+m08piIJjh5Kce+dqUF+smRdRUqQE8Up++4=;
+	b=wtYPDLAGIJijNMuo3TGLHn1JewG5PAkUrGlCx00WpI4Vk2sZl/+GMlLu45LfpUuQX9/3
+	 9kM4w7O7xYpJIRC9NrG0GwUwKUai1gRvjd6+AH/v2RuxPmFkQlK1zAYXgjbbbFLL2nyoB
+	 foISTf80BppIBIalbqO1OcV/GrZycX68Fk4pFIjBFYEdMI1G97PhN8SwNY0Yl3cCBDDeq
+	 6sFENHsssHl2UgZQ/viVI1t86pwtiK3mGiYGAVWxjl2nT9lWZxxpyCd29GV/XTYZpHciW
+	 c2k0cruzC+UKxod4UkZBCSMpazYJj8NE8GgZ+cPM2NPn2TxOEJMWmOcLZwVUYNUIjaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lnmlsXrY;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JsbHA2Ml;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eE7EJ+yt;
+	arc=none smtp.remote-ip=203.205.221.149
+Received: from out203-205-221-149.mail.qq.com (out203-205-221-149.mail.qq.com [203.205.221.149])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B05606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:49:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0B05606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412D4606A32E;
+	Thu, 17 Dec 2026 07:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 412D4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lnmlsXrY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JsbHA2Ml
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7blnl1417609
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:49:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0re9NF0LASKap+spScehhgbM81kic+yQIYU8DHmuCB8=; b=lnmlsXrYElaebmhO
-	4h9ntSpcJ8Mp7ZSD/V8/eVyt66VdW8DWI1WjthW0H75GFb21Vy/td17DlMga21YB
-	83e1eoou22eC6LNxXI7YuVczuZQIsn9mmSlNXryTUxVM3zWxNN8Lk7aJYUolxCn5
-	jZhU1PHZPQ5nBhQJAIb7Eytgp4+wNWlkVbhMXpCkurgxA+wksiVkLqdaEdicAd+5
-	TG8tIBE2Rws5YUYYR7c54PZ3WchBnA+jwcjdSKCF6Mb7qANNoCtWFaTJFyxFX07f
-	x6qR8a3R4qjQxOezJwRCpxJIXe80ebJD2deBamf1R2HO7zEOby1n6UE2p6hyKE+G
-	xoUGmQ==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxrgrq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:49:47 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b4139b7abcso489479a91.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:49:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797493787; x=1798098587; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0re9NF0LASKap+spScehhgbM81kic+yQIYU8DHmuCB8=;
-        b=JsbHA2MlWeaOp5bFZLhhmQEgpgYNK3c4TUUrB/dnDDBew/wI4tDyPt3xiH6Srv9Ze2
-         F7spzMt8kGxS7WJMpu8id7b7uG400ubvaqvjlIyLWl83ujUKmdCXFPUQbpPHkHaHy0d1
-         zYIqPqGkkMmTE5+stYTnmNo5ujxo1jVHjBqhfRfCvWl1bJSYhYHq6GHKyk5togaoiybR
-         QmK2h2Qz17GO1AZcSTnfwH1a6hLtjaiRkEdEazNFseroXiBPVjvR9lDCSbZLFo5JZph6
-         MG/c3N+NDeQLu+5pa5i7kA0mVKU1oLI7/A96GcorefkK6MrWpsX4dAJEr5C8TwSpUL6S
-         +Q3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493787; x=1798098587;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0re9NF0LASKap+spScehhgbM81kic+yQIYU8DHmuCB8=;
-        b=Txu6fMcYYQlpz5zcWwYVRbOWvHiGM8uPc+qSMbfhIMLZnitTd9VGH9IijqJ2cKwnUy
-         Lc5XjJm5i12SJtCyAX353WElcQh45tsuA2ILjJeG5N8hwrUb9664A16+lE3L7cPhgZj4
-         QOiFB6xxVObx1vCnXD+k+UDz+iUkKwN1ZKuA/oKbIdbeFkd/DBHVmOULZNRzW7s2AMLQ
-         VAaiVLYxQmkXFhmmhldsldyYyx8XHQ5/xljJ+n+GHk/j3xZWyxUxgmeu2iqlKj6ziRYH
-         k8TN9I1otD29CORKjxolsUJiuXc5V37AePfpsgGTVnFgFSjgZBfOUKcDF6YzEAE7qB9f
-         uqcg==
-X-Forwarded-Encrypted: i=1; AL+hErFQL1kT7k5y7jLkxzAKlmJDEUEjnXVrhmknJmOZSRJQdG9RNOPPFyJO5IL7dCOy3sVG03IC6ZV6tm/JzXI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmOicQCcwuGGPokTYhF1WHSAAnNtm+NbpV6QPGfx+9Md+VYq5l
-	s+K97474MpWZ6V2qg3RVwX8XxOhoqoxPEAf7RHsL9UGITelQ4aGa4rKa4SbK37QZWT0IOJXWcyT
-	/r7E1JNKNHfEvEV3fXkd4w0pMIaEOgcvdQ4m2IJapr0grt/eyPGDZoNdt2IV9UducFZc=
-X-Gm-Gg: AZFdTZdbioyPnkL/VnuHpaYOXCGfpqN+jJ4pX+z4qKRTaT2B3w+SOSyncUN2zFDJPRc
-	PbN9+G3mcNs6uUZ9yBMgpjR55j/0yTSMHflMxdXe4S5LLw59HtrjC1qL+Fvc48bVGBCIa33IRwV
-	Wq4fO8TxRRrl+jXNTM7EgquXHzEzdW49J8Z3kUxUxX3/lFVRsA4sl18xdqzzxf/vGNHDOMRfItw
-	FUIfuqpbOpE84YQUpYte+vdfz6GKrBvIXi6EzkCyAE8mCCYgUXS7u+fkqRrBwciMOLYlWhjKhTT
-	hc6VyNHegKGoWc1e3pNaUq1EmzfcMFnFhdB2o61ZgBjmzmz6LmRNAVF87jyvMwIfAINoOSanZhB
-	/J433GZZvo13hTjT94ufLqK9Rzy++0fDHqPKnFAklBW3wB9SkKurjDAgbrDF/r2HtBJuaoMfUpb
-	uEk0xMtFBhShDGEYimVPbH6uv+aBIKCWIOcnjL7BBguRRkpV/QU37WSw==
-X-Received: by 2002:a17:90b:28c4:b0:3b9:5a5a:89cd with SMTP id 98e67ed59e1d1-3b9701dee27mr793133a91.52.1797493786735;
-        Wed, 16 Dec 2026 23:49:46 -0800 (PST)
-X-Received: by 2002:a17:90b:28c4:b0:3b9:5a5a:89cd with SMTP id 98e67ed59e1d1-3b9701dee27mr793109a91.52.1797493786263;
-        Wed, 16 Dec 2026 23:49:46 -0800 (PST)
-Received: from ?IPV6:2405:9800:b661:3f9:b526:2b7c:876d:edc6? ([2405:9800:b661:3f9:b526:2b7c:876d:edc6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9457f8b5esm5375588a91.0.2026.12.16.23.49.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 23:49:45 -0800 (PST)
-Message-ID: <025c01b0-7b22-4b85-9ea5-57b2c84f2061@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 08:49:35 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eE7EJ+yt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797493820; bh=d6W1C0Pb+m08piIJjh5Kce+dqUF+smRdRUqQE8Up++4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eE7EJ+ytVwSPu6/7NieIaGdUPpkAXAvfy3/LRBXEsmK5W6sMlWmj2vtRCXtbX1aUp
+	 cTvN/ikp/IRgGqyxXhkLolDSsmcJIvmOZ9/dtl6800anOithJ6RVWIH9BSBwE0ncNw
+	 UuDwCP4AO4X+OaCKxUU2GBqvfTGqKq/JcWpZN0qk=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id C91814E6; Thu, 17 Dec 2026 15:50:17 +0800
+X-QQ-mid: xmsmtpt1797493817tgmcz8gk1
+Message-ID: <tencent_1383C526276ADC5FA4A758C4E4D99B207009@qq.com>
+X-QQ-XMAILINFO: NGZp1yYNf7Y+QoFZV69HOAnMbamqNwaLLQc0pi4gvU/5vMmIPOHWaAhjgnQ+Ea
+	 LsseZYNtZplDoajJ2Ld0B+MKhNn7VVmvufDYeqXcGQSQPzWemMw0FePNoABaufpkvMhokDDz0cXm
+	 PQ/PQiCjza2dQDdd3U/Aj/qvwu8oHs69+wSIElkC9nfMJcWeNu03dZqON2dnRhVkTmtKPw+kgTEZ
+	 Wzq0Ahvyyc5si6RN+Ah0sbHnoUilIgocJjnixKufLrdbJEbV9+RhGuDDtC0VOKtKwMLvVeMU15HR
+	 3cjYvyCmI5Ki8RglwmK9QDo9lZm2eS8FYWf3AB09t6sQ4A+fRqt2xe/R6Aqk1FH6vMbK4MEHtTUj
+	 fAw8bs/z7hQnhchrsXzzxIMPyCGHA/00Z9fShvjtZnhTlpqJ2lbROQxY3+fT+piiV++sIdzD8RFp
+	 gDHOM/F72QTaVvUhjI/fbri7thD7ShfNXia/c79aoKE92JIZ9TZxM1H4LNuBgkPTHPgczgVJybc0
+	 JjSvZjsfS+9uCSSCLvkowvyLjaqEJ4MbojTpBu/gJBieMFBgcRjTBZUbngM54XRaCfeoTVi100Bm
+	 i98E3Hj6KoiL84NLyYVdRjn3577IYUWGY/Xo9dYgsDfXf8H+Ffhg7FeF682RS21+SO/Sq9ZuYnjW
+	 lxb2uOfSlt4JYpgIjzXGUYIM3FWroXutFNVV9klyB1BLis9RXNa3iwhA2gnqFGMBG/0UpnbVSEgh
+	 1sEOr7toAbDPdAkzhoAncCEHWKFY7RJg3nhrynEQunX2ejMotS18HQlsGD3ENbJL9np0Bx+mc8IV
+	 Cxbyzyojv+71teIgJA16amNgWd+ocFH0HP0w7I9/zb8zy0XdFKR+yHtn+BcQOvPQdb5D1dyARJmB
+	 VgaVJSKiNV3eJV6JBBZZsQrBfQb5ecl+sKEkGCtgBhRfCCAYhReo3H88UkHZaaocSVg7pPDl3rrr
+	 Zc7OQYDQGFmaXnPgxxF0ClkPFNSwx6SJoa/lE9jx/WeI61NzKE9ss4dhmj7KQyOIoQXL09Lr0QeI
+	 +fS2gl/36RGnOqTw5wgcoF+NofCxqW5t1Jt435ocLJ12B+vjy1Tq4KmxYWh6jjLZJGTrs1+HQAaz
+	 vJRXuE
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Shuai Liu <847807867@qq.com>
+To: linux-mtd@lists.infradead.org
+Cc: dwmw2@infradead.org,
+	richard@nod.at,
+	dhowells@redhat.com,
+	viro@zeniv.linux.org.uk,
+	syzbot+1989e204392f8731ab08@syzkaller.appspotmail.com,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Shuai Liu <847807867@qq.com>
+Subject: [PATCH] jffs2: fix GC thread being started on read-only mounts
+Date: Thu, 17 Dec 2026 15:50:17 +0800
+X-OQ-MSGID: <20261217075017.211386-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6b221735.68e0b293.1287c7.0001.GAE@google.com>
+References: <6b221735.68e0b293.1287c7.0001.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,119 +86,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/8] drm/msm/hdmi: Add support for PM OPP table
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov
- <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        devicetree@vger.kernel.org, linux-phy@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-4-844fad3d958d@oss.qualcomm.com>
- <02a962d3-717a-4ad8-90d7-ab4422de9f11@oss.qualcomm.com>
-Content-Language: en-US
-From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-In-Reply-To: <02a962d3-717a-4ad8-90d7-ab4422de9f11@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b23941b cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=5dHLMf0y6Tj-fdnmM_MA:9
- a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-ORIG-GUID: p8trww56tc7-lo1gOF0IbZLSfMSa3NDv
-X-Proofpoint-GUID: p8trww56tc7-lo1gOF0IbZLSfMSa3NDv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzMCBTYWx0ZWRfX/pxm5zGuZ2CH
- Ppmpcp8O/NCkPD0VyRRjbQFtVlGqTHIaRl10s0LcwtVh4xuZF5SxfDkqOBXPCfbE0UxnR/9DU9z
- KAJpKIs1qx2oF81aZHBCm93RtOkCJ5pj/WUqj+pEji0FH0x+VnGMkWW3OlZiYaE2CVw8DN+4tCh
- ua+DJUNZXtfFXACtgvbGAChC5WNGZCw2TFuKxYsCu6zEakPSa7o4bYqWrGhQyL7IEWyvmGuZdkt
- wnfj6tbUhxNl/+vQWpgzmfAnSvWhT5TFrdIIrYW/+Jnz/j9aSOHAHbrVfcdqpgKbYFX1kIyT8pV
- XNYV5vhuJNTGMJDWv0lGto2UVaUrUPB7lefnOulHPswuvHMlXJAfmU6m13Ac6pf8lRnPKGcKJB7
- V3vG/n0lEt1j0aCFxFSuHqvYyvFWYVRMLxsxrQkr+KxILWul/ffarsa7lQgywGTufqeAjO9BexF
- 23/fNcCng+P4pm3a3lg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzMCBTYWx0ZWRfX1A9B7F34qeyB
- kf+VBA0cWrYBJr+1E8dsrLw7YyWsinBldrHS/5cLKXygvt5nxoSJLZjw4jkP4XkkebS6/jmh9GY
- KLwf4U6hN26LembbKbvz6cx6sQfq8R0=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170030
+Content-Transfer-Encoding: 8bit
 
-On 14/12/2026 14:39, Konrad Dybcio wrote:
->> +	if (hdmi->extp_clk) {
->> +		ret = devm_pm_opp_set_clkname(dev, "extp");
->> +		if (ret)
->> +			goto err_put_bridge;
->> +	}
->> +
->> +	ret = devm_pm_opp_of_add_table(dev);
->> +	if (ret && ret != -ENODEV) {
->> +		dev_err_probe(dev, ret, "invalid OPP table in device tree\n");
-> 
-> ret =
+fspick() reconfiguration which does not mention "ro"/"rw" leaves the
+mount read-only: FSCONFIG_CMD_RECONFIGURE on a plain fspick() creates
+the fs_context with empty sb_flags and sb_flags_mask
+(fs_context_for_reconfigure(target, 0, 0)), reconfigure_super() calls
+->reconfigure() unconditionally and only afterwards updates sb->s_flags
+with the mask.
 
-ack
+jffs2_do_remount_fs() decides whether to start the garbage collect
+thread by testing !(fc->sb_flags & SB_RDONLY) without honouring
+fc->sb_flags_mask.  On a read-only mount this evaluates to true, so
+jffs2_gcd_mtdN is spawned while the superblock stays RDONLY, violating
+the invariant that the GC thread only runs on writable mounts.  A
+second such reconfiguration then hits BUG_ON(c->gc_task) in
+jffs2_start_garbage_collect_thread().
 
-> 
-> [...]
-> 
->> @@ -30,9 +31,10 @@ static int msm_hdmi_clk_prepare(struct drm_bridge *bridge)
->>  
->>  	if (hdmi->extp_clk) {
->>  		DBG("pixclock: %lu", hdmi->pixclock);
->> -		ret = clk_set_rate(hdmi->extp_clk, hdmi->pixclock);
->> +
->> +		ret = dev_pm_opp_set_rate(&hdmi->pdev->dev, hdmi->pixclock);
->>  		if (ret)
->> -			DRM_DEV_ERROR(dev->dev, "failed to set extp clk rate: %d\n", ret);
->> +			DRM_DEV_ERROR(dev->dev, "failed to set OPP rate: %d\n", ret);
-> 
-> If this fails, we shouldn't continue
+On unmount jffs2_kill_sb() gates jffs2_stop_garbage_collect_thread()
+on !sb_rdonly(sb), which is also true, so the GC thread survives the
+superblock teardown.  jffs2_put_super() then frees the raw node ref
+blocks while the still-running thread dereferences a freed
+jffs2_refblock in do_verify_xattr_datum():
 
-ack
+  KASAN: slab-use-after-free Read in do_verify_xattr_datum
+  Read of size 4 by task jffs2_gcd_mtd0
+  ...
+  Freed by task ...:
+    jffs2_free_raw_node_refs
+    jffs2_put_super
+    jffs2_kill_sb
 
-> 
->>  
->>  		ret = clk_prepare_enable(hdmi->extp_clk);
->>  		if (ret) {
->> @@ -62,8 +64,10 @@ static void msm_hdmi_clk_unprepare(struct drm_bridge *bridge)
->>  	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
->>  	struct hdmi *hdmi = hdmi_bridge->hdmi;
->>  
->> -	if (hdmi->extp_clk)
->> +	if (hdmi->extp_clk) {
->>  		clk_disable_unprepare(hdmi->extp_clk);
->> +		dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL);
->> +	}
-> 
-> Can we keep the clock lifetimes bound to the runtime pm state?
+Compute the target read-only state honouring sb_flags_mask so the GC
+thread is only (re)started when the mount ends up writable, and stop
+the GC thread in jffs2_kill_sb() whenever the filesystem was
+successfully mounted (sb->s_root set) instead of gating on
+!sb_rdonly(sb).  The GC thread is only started from the successful
+mount path, so s_root also guarantees that the locks used by
+jffs2_stop_garbage_collect_thread() are initialised.
 
-Is there even runtime PM for the bridge? The struct hdmi_bridge does not
-have runtime PM as it is not a device. Or you suggest to move all clock
-handling to hdmi.c and its HDMI TX struct device runtime PM?
+Verified on x86_64 with QEMU (KASAN + mtdram): an initramfs trigger
+mounts jffs2 read-only, issues two fspick() reconfigurations (baseline
+hits the BUG_ON, fixed survives), then unmounts while waking the GC
+thread (baseline reports slab-use-after-free in jffs2_garbage_collect_pass()
+on the freed jffs2_sb_info, fixed reports nothing).
 
+Reported-by: syzbot+1989e204392f8731ab08@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=1989e204392f8731ab08
+Fixes: ec10a24f10c8 ("vfs: Convert jffs2 to use the new mount API")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/6b221735.68e0b293.1287c7.0001.GAE@google.com/T/
+Signed-off-by: Shuai Liu <847807867@qq.com>
 
-Best regards,
-Krzysztof
+This patch was prepared with the assistance of an AI coding assistant
+(bug triage, analysis, patch authoring and repro verification);
+reviewed and submitted by a human.
+---
+ fs/jffs2/fs.c    | 8 ++++++--
+ fs/jffs2/super.c | 2 +-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/fs/jffs2/fs.c b/fs/jffs2/fs.c
+index 05cf860307c7..871a2c96c9a1 100644
+--- a/fs/jffs2/fs.c
++++ b/fs/jffs2/fs.c
+@@ -396,8 +396,12 @@ void jffs2_dirty_inode(struct inode *inode, int flags)
+ int jffs2_do_remount_fs(struct super_block *sb, struct fs_context *fc)
+ {
+ 	struct jffs2_sb_info *c = JFFS2_SB_INFO(sb);
++	bool rdonly = sb_rdonly(sb);
+ 
+-	if (c->flags & JFFS2_SB_FLAG_RO && !sb_rdonly(sb))
++	if (fc->sb_flags_mask & SB_RDONLY)
++		rdonly = !!(fc->sb_flags & SB_RDONLY);
++
++	if (c->flags & JFFS2_SB_FLAG_RO && !rdonly)
+ 		return -EROFS;
+ 
+ 	/* We stop if it was running, then restart if it needs to.
+@@ -411,7 +415,7 @@ int jffs2_do_remount_fs(struct super_block *sb, struct fs_context *fc)
+ 		mutex_unlock(&c->alloc_sem);
+ 	}
+ 
+-	if (!(fc->sb_flags & SB_RDONLY))
++	if (!rdonly)
+ 		jffs2_start_garbage_collect_thread(c);
+ 
+ 	fc->sb_flags |= SB_NOATIME;
+diff --git a/fs/jffs2/super.c b/fs/jffs2/super.c
+index 81396a092ba8..94da74111580 100644
+--- a/fs/jffs2/super.c
++++ b/fs/jffs2/super.c
+@@ -345,7 +345,7 @@ static void jffs2_put_super (struct super_block *sb)
+ static void jffs2_kill_sb(struct super_block *sb)
+ {
+ 	struct jffs2_sb_info *c = JFFS2_SB_INFO(sb);
+-	if (c && !sb_rdonly(sb))
++	if (c && sb->s_root)
+ 		jffs2_stop_garbage_collect_thread(c);
+ 	kill_mtd_super(sb);
+ 	kfree(c);
+-- 
+2.43.0
+
