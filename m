@@ -1,110 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515970;
-	b=CxUKh+uzLhbRvyCyrE1heGQlpCDuQwRbi9uZQYYI6+GlImUXQLlCW2VCxj620sh6t0k4
-	 olpLS6L06RnSUKQ006Qo+xiGmAClNHNh4utxkuj0jsA21FV47ZgRaFFwXaWKHIbf+Fpdd
-	 JnMENOR9qztwGz7LUTM9lo/FLgKPYLJ90zbjexZh3bhbkxnXmGWVqeelu8oJYZBC34LLC
-	 UpZALdEvHb9mXQUfsKy/xGCQT4x1UWzz9a6VA0FDnJK+hV8LFYc5WZtExImZkiilbyCiG
-	 +KUsbsxfDi8HC535whp49NR70e0WEn8INKJ8k4NgmG7n6X/wn70vDKvPvzA4Mgz0zqQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515970;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=TkptLx7Ft6dAjs4bGcWVcMbe35udd+jsDed3aZ+Ick4=;
-	b=CdkiMn70VhxBnejgZf0u280VBMtxrndWWvNKQbujz2qe3jvXGMD4Nf2nZlL70DD1/HV1
-	 u9sSf8TvKIghpa/JW96jXw4MgWwsChhQxYnTUi5w8Nq5dxcC1H8MYG4oReMJ/9eXOXIa5
-	 lyaip8fcSa5uIMU5c7laRrXuxVU/qXVxLdbiPfgABuPUHIvH365F27BI6/oOh0Hu5ogwT
-	 Lw1ETY7OYhY+OgsgT/ZvbYC8zgY9ugTk8t8cM5sv4qPW9NgvLluw8I2NuJCD0zSr+R6sm
-	 RuuHgFW0ExTdSlF00GRM8E+nHjPtCUmsecR/gwAQIoDwkk5XdfsWcAcvxrXhuXmSC0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1RT1v7oY;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5qx5A7Uh;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Y3YAwxcB;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LBVfZgoG;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797515995;
+	b=lG+untvvGKxoljssgT50B6s1oY6TCOfy/3fZ1hT1hxzdJR3kImqnmHPKSq/HsMsf0yIp
+	 PpcZfNgksf92zh3tLYqfPremNeF6s3ItTJ0Pl2Im/z8qUxKkaIhdRJaV+ni9BcPBahNNy
+	 55WepAFPOECdu89yx+7gHWiJrGVx4aGaMfT019zrpwE5S8zMQOnoO2r5zknyQWfOonfPg
+	 VA2wCHrBOHtU23l2gELmMXKvx94nDEKRT5Vw/zRg/llETeXTFtujug5Ll484fhTHaOez4
+	 Y3jbwMqOyXWuq97QW4IwSph1fkJwpOGTYxERXU7/i/LrFH++e46ueCzC5Gx13A9JSfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515995;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=elRmtVJ7n0DCeTXSkvkpYcIvygLkQcddtkJr/4qqVKI=;
+	b=5sHcFloNt3sQPNdLZhbHJ15EbMlJT+yHrmOMF6OUuVpIYaUb1CcPQuwztXc0+2aL1dwo
+	 IEny3kg/I+VZ7JqbmmGSGtcTfFvJ8jNs+3w6EacVmSCplWbK4d65Tkm1/lOXGh0/r2gaf
+	 OBd1T5oXVd6+bJciwb8gtQQOoB8zoI8H6vs6qE9sMm1XCke9LKHV2XFIBvUuWTkAke3yA
+	 0N/IhZ6mdzCvu1djq0bHE5niad6faMLw801t3lQrdHexAR2QmVGTbYP6UxDFp89HFUZGN
+	 vK0Ghi9+uhO9qgh8ggdD9GOOQR8T/rrmWm4jlJqu1wenLnp9LQjUTCCJMl+LS3Uniug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUgTH1GJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D34606A31D;
-	Thu, 17 Dec 2026 13:59:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24D34606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30212606A32C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:59:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30212606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1RT1v7oY;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5qx5A7Uh;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Y3YAwxcB;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LBVfZgoG
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id EE64F2218B;
-	Thu, 17 Dec 2026 13:59:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797515968; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TkptLx7Ft6dAjs4bGcWVcMbe35udd+jsDed3aZ+Ick4=;
-	b=1RT1v7oYj6ge1Pt29TDe2hmHArSQBG3jZRlDs18ZmKTOmcQS8LkqUWH+UkMux5sBAIhtDE
-	y9ePVN2ca7lJTeSScViXHWpOwk8ZeJKojRRyMm3B9WRsHcuRtp+pgqgmHZmT6mQeqRD3aZ
-	gsfsLXJ3o1K8m3LQ/+2j9KRWwuHUN7o=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797515968;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TkptLx7Ft6dAjs4bGcWVcMbe35udd+jsDed3aZ+Ick4=;
-	b=5qx5A7UhNpFepX95BMcHKJ6t/JyIyXhh0lfQ1i5Kx4rUGuLwG3reKSdOvIJH/X5jVDOlwS
-	AWZYakXskMYVARBg==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797515966; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TkptLx7Ft6dAjs4bGcWVcMbe35udd+jsDed3aZ+Ick4=;
-	b=Y3YAwxcB/cvaUgzL2oBBNP6XqNaRRyxpsc+ZrTgrTSSfHW8dpxVaef9IZE+afxsJAXQBAd
-	QvxwF/Dd1DKS4zgB06oQ/0Sy2vZM0Uj9WOw5tOyyu+MFtvvHeVWfYYZ5xDAoSwWayH468M
-	2kxr9oMwtVRE6dSIRZFDYfRU/TtWZ6o=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797515966;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TkptLx7Ft6dAjs4bGcWVcMbe35udd+jsDed3aZ+Ick4=;
-	b=LBVfZgoGS7Al+lpJvdhN4dMREvStKnKzvz5nxjEyirjWKUqtIR4iEazfIpvM3D1/qS3Unm
-	NzlQZpcglwm7gEAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AD67713408;
-	Thu, 17 Dec 2026 13:59:26 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id hqr8Jb7qI2sqfAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 13:59:26 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 52CFA190940; Thu, 17 Dec 2026 14:59:22 +0100 (CET)
-Date: Thu, 17 Dec 2026 14:59:22 +0100
-From: Jan Kara <jack@suse.cz>
-To: Zhang Yi <yi.zhang@huaweicloud.com>
-Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, agruenba@redhat.com, tytso@mit.edu, 
-	adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, 
-	ritesh.list@gmail.com, hch@infradead.org, brauner@kernel.org, yi.zhang@huawei.com, 
-	yizhang089@gmail.com, chengzhihao1@huawei.com, yangerkun@huawei.com, yukuai@fnnas.com
-Subject: Re: [PATCH 3/3] ext4: drop the punch hole writeback drain on the
- iomap path
-Message-ID: <hbxjrfdy7ljgxyxb4w7vgnsgr3pqndlegux3xynliyzrzre6vk@tetcwljwt2sw>
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUgTH1GJ
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c525b413cceso146820366b.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:59:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797515993; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kgwzOZNeiPx9FOr0fWKdbOm5FYFj7PFdFoeUnz2pkbWlh/qE3AI/snZwC3XCcbQ0b9
+         aQ6RW6Ikv+cDkEYaWDU9/5fk/n4FFlBOERBrEI+5s8i91ATqHLIYwfKWvTxuyhPvJzQd
+         EpvN107ug+ABHbZHO1Tf3G7CXWtUkJNoB8hpSwNoMN+8GKgNXxo3LXk8gUVFiEVp93T9
+         v9dGFn0PPD40t0n2g7GAi0IGjB/TQtxCLZeHOsj/IAEFQ2LIIWyp2Cg/toN8N6K1V/Tc
+         eAHi8uyhQVvR3LAue76Dj7/sXIN+KTqawq3uLyOyezXlcBNMT/wbRL0wLhk3yaG/JeVm
+         wSXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=elRmtVJ7n0DCeTXSkvkpYcIvygLkQcddtkJr/4qqVKI=;
+        fh=vRPJZ0gG9O4KR+b5yR7CzDE2KhZYkD9vBP4Qp+4sfMA=;
+        b=gpHAM2bxq+9ufvNe4PBvCESvro8P2HyACVyEvoP/VhKVdiOUvw52BkfrU0b6DfpE3F
+         iiMc5FP7aPGwowuP9bB0j0YBrjI3nPA/XvOKO9RIRSSZLIgIM+nh8rrTcOmCNFY2g4nU
+         ud88gzusK4i3Zoxd46zBEGo9vitJItKdSVrIul6rc4K3J+AEdipYffXV3C7UnJXbPILH
+         GkGCK/ziK1NrTmiTaQHXkNvSpvjXVnsYW0t5Eo72CK6KBBQaDjk5TTAToVhHoBZK/od7
+         JKOsCZG2kgCTMG7NXmdsepz3/c8M18hYEILU3OMhm7dtJ5qrTTL1Ug1oool9MysAy0gl
+         46Kg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797515993; x=1798120793; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=elRmtVJ7n0DCeTXSkvkpYcIvygLkQcddtkJr/4qqVKI=;
+        b=WUgTH1GJkwjncCyYvdSU793gb4zEIvjcY3Hou3c4kNU/r8SNkbYvM4eooJjfaCZJmP
+         eJ47aD10X1fQ38cmj8Hn2fvGUroAehSz0XQXbsZ/UtFpGxkPlv0itvpb5/4Lpf9+q5vP
+         VxdeN8L5PTYYQcoS/x3v7NclXDuP9dNOpPtJZ6mX1Fg6/w9Mo9RO+WVk9lzafCiiNi0x
+         RkU4zf8zQUi0ImR84N/oSQdAo9Ts3Qnr1+YR6rVm5rj0FRQsSm04D4T1Za1jooT37ZuV
+         jQt9nbImF2lpCeY2Adqx+g0EH5p+DhrXph42aBDighU+rlZPFudS+8w28Q13cHEWVym1
+         086Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797515993; x=1798120793;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=elRmtVJ7n0DCeTXSkvkpYcIvygLkQcddtkJr/4qqVKI=;
+        b=mBREYH/3s7tcz/QbcT3l5HW1dhcMSMJo7e5ajp7UHSTxQUxjMPKeL5Mv1IYJDNib/Z
+         EDF6P4y3Lb23SNhuCqQ0HXpOIYBtzcMGmbvZN923NhvkLNFlQrYizv/5V6tHhn72cVk3
+         Fc5aaYq9mCYZq4fPU/nsQ32qX3C3pVI9GaD3x/XbJgUQ5+4KamZtrZqv2WaWN5ADJpKe
+         SdPkd/oiokhbo8ACuYLryiYnEKYxmGPQ6FcvLLZBBcxCAlLlIeB6XacRsBc+sManRtya
+         rRb94vruhr5xGw/jbosKQmB8LoyiJLeO/RFqkLk7sUT9K2cgUkppiJriCRs0NeZjHhCj
+         rqBA==
+X-Forwarded-Encrypted: i=1; AL+hErGUccGgNNg7dXCSGDtXhCc7/cauFfR07PhDHofHHwUi6UBpfrW8mWRX9Wax1Jg7k8Qyh6N8xQhyf1cI2VI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxB7IPcEhJfhbU1Wa1bC5DF49bR+r7a4erQiXkRlEWoc1f4xqX
+	nI+H7ODEXRKesYFMlMKlcdOfYriiIatX25ZORYqigCDURKGoat5GrU1petX8XVEMFBM9qrKUV+I
+	yAP1Mq/M6R/XQvIXLwO9titg4OPa6zI8=
+X-Gm-Gg: AZFdTZdnB0NkRZ0KX6QXFexHu5Adp5sVBhsc+XAaZhMnKbitIhZ7GaL8tNDhSjNM6CK
+	nJHbeOR3eLptPfxq/2/eZ+BswFB7XKE2OzG7F6HYeT2ElLQH3ytin54Tub7pLz9DrNxo1vMFImN
+	iUbetuQhv1GioTFk2Pdr/M8CM544TyexFTnzhL1wn9ombRxqF/vr/U2DbElr8buxP2U2MV8sMm1
+	KH/kKDZjAPVClxnaa/TiR5L1HKRZyAGxUWzicLdAf1Lk9//x5UZidnkdDthr0PXSpCjam2jamGo
+	UWMPwhKyOvTh9o/qS3gCFGZAwU3w2ZfdsuXNU7Ew9cgWQSqw4FCBJMfz9lTqz9Wf9c6/PgiZc7/
+	vnQaEtzT949YUdOvvDgSrhMHg1XZ3hihyezxOYCBdxDo93lJSuLVvvN7Pw3ccm66wIG9axXsmTS
+	LPBOM=
+X-Received: by 2002:a17:906:c14a:b0:c55:6b54:5ed8 with SMTP id
+ a640c23a62f3a-c56a35a28aemr144243466b.12.1797515993343; Thu, 17 Dec 2026
+ 05:59:53 -0800 (PST)
+Received: from 351440826816 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 07:59:52 -0600
+From: German Pacenza <germanp1982@gmail.com>
+In-Reply-To: <70034779-ba76-4797-ab19-aa464fed68f0@kernel.org>
+References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
+ <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info> <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
+ <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com>
+ <56abfef7-b463-4800-97dc-f6f53204206c@kernel.org> <CAMkDn1=U0uMOODsjPz6q9rJUV1ezFtuvaBEpLbAGT2pyHYUNPQ@mail.gmail.com>
+ <70034779-ba76-4797-ab19-aa464fed68f0@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,94 +113,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
-X-Spam-Flag: NO
-X-Spam-Score: -11.30
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_LAST(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCPT_COUNT_TWELVE(0.00)[19];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[vger.kernel.org,redhat.com,mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,infradead.org,kernel.org,huawei.com,fnnas.com];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,suse.cz:email,huawei.com:email]
-X-Spam-Level: 
+Date: Thu, 17 Dec 2026 07:59:52 -0600
+X-Gm-Features: Aa3M54rOz1TXaIrAap3vHF28f98h_KHzRTJyBVKdWdurVp1cVyTvEk2d_xBNSds
+Message-ID: <CAMkDn1k+QuJqfoym+ySSrx3NzbVSOE_1WZh2RGQEv6XAFrqBYQ@mail.gmail.com>
+Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
+To: Joshua Crofts <crofts@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
+	regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed 16-12-26 18:39:11, Zhang Yi wrote:
-> From: Zhang Yi <yi.zhang@huawei.com>
-> 
-> The drain was needed because a partial invalidation of a dirty folio
-> without an ifs could not clear the dirty bits of the punched blocks, so
-> writeback could still submit I/O for blocks that were about to be freed.
-> 
-> This is fixed by the two preceding changes. ext4 now sets
-> AS_RELEASE_ALWAYS in ext4_enable_buffered_iomap(), so
-> folio_needs_release() is true even for a dirty folio without an ifs and
-> truncate_inode_partial_folio() calls folio_invalidate(), which reaches
-> iomap_invalidate_folio(). It materializes the ifs and clears the dirty
-> bits of the invalidated range. This happens under the folio lock, which
-> also serializes with iomap_writeback_folio(), and
-> truncate_inode_partial_folio() has already waited for any earlier
-> writeback before invalidating the folio, so writeback can no longer pick
-> up the punched blocks. There is no in-flight I/O left to drain.
-> 
-> Drop the unconditional filemap_write_and_wait_range() added as a
-> workaround in commit 3c612a5720942 ("ext4: drain writeback before
-> removing extents on the iomap path").
-> 
-> Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
+> I've attached a patch that should resolve this issue, can you please test it?
+> If all goes well I'll send it to the sound subsystem.
 
-Nice. Feel free to add:
-
-Reviewed-by: Jan Kara <jack@suse.cz>
-
-								Honza
-
-> ---
->  fs/ext4/inode.c | 9 +--------
->  1 file changed, 1 insertion(+), 8 deletions(-)
-> 
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 0a4793c7f71b9..24bffa6534995 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -5397,14 +5397,7 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
->  	ret = ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed);
->  	if (ret)
->  		return ret;
-> -	/*
-> -	 * On the iomap path, partial invalidate of a folio without an ifs
-> -	 * leaves sub-block dirty bits uncleared.  Drain writeback before
-> -	 * removing extents so that any bio in flight on a partial folio
-> -	 * completes against blocks still owned by this inode.
-> -	 */
-> -	if (ext4_inode_buffered_iomap(inode) ||
-> -	    (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed)) {
-> +	if (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed) {
->  		ret = filemap_write_and_wait_range(inode->i_mapping, offset,
->  						   end - 1);
->  		if (ret)
-> -- 
-> 2.52.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Installed on master, it fixed the issue. Thanks.
