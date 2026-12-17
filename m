@@ -1,119 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.249.96.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489459;
-	b=PUTp/3PSqMAnWroTNFNa5KgDOq4a/TG6ORSF+++tFFXbmdSuWxe/aAasY7pZoAzt4431
-	 oELIHH8JcUgJONqW+TJXwHJ82jFE4aiunK+kCXlac9xONhP+0RLcoURfUPH9v9pR/XGBl
-	 seS8smeHIKcP0XKVlkNLsJqRIDtzlnBEmioqy0K3QLoKBhwOs0w7MnzR1+AXBRy+CLkoH
-	 uCMUhjwEkBipip/cR3jX+LXtazhfGQPoxygQcxV0tHhBIq/wRsriiPEPoIoObUDHoV9oa
-	 A12CjbBL0PHqc8bqu8I42Ls58k2QtuSfndHJTXfBBjo2LivfVlnAucxE7q56Cf+Yf+A==
+	t=1797489471;
+	b=40TwdqHydXd1wu5ruWzGhEV/VIylKrtOSXTCZklngT0A6vwZzEnYbY6Pqffit+I2iSpE
+	 6xUHqZ2uWCF0tUXcxj84AGYQ/iDpTItq7ZevEGtyphUszLHhi75GusemDtN1OYd5SaSEj
+	 LKBCJjeYyDJnCAWQjZiFzE3aNLMA5kRxo2ijDpk9vGt5p3Z8Bfz34GrxKuNCA5FTeo8iY
+	 JWfpbFJxAzJ7NhaGA4rZwnjrRd/LknZshJKNS8sdCSWS36FzjGqJtH95oPsie071BqPAl
+	 3gIxDbU3boXzlIOa66W6Wy0lokTluUc6QHQrzynoUHFiX7+KCRy3lAUZ7gM5yXgVOzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489459;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vy4Afo+/ITZj1G8A/lqy5315/K2tW8CNt/rtcTLCbD0=;
-	b=pxwwiDzs+Xu4Bj3sJHQTC3MMs6VydIhDGHuMI7PugDUUXkpmMROCw4mJ6IYwQRnf8Abq
-	 etFnnPy/QAfT1Y770ssUOtGQVKMO+UZw2vAgni4+hgnwKj87XMGzvqyp/l14iWriVSPeZ
-	 sgFv4pnB21kDZaQHtByQgs7BNDzrVM2RFTqQOEZsAXEA53QvkTWF9H4GyPF5s9aSAlKdN
-	 P6DNqI91XG/06zveqztncxajulV1becleg9hqssDZ7Np14p6h4iESrMMy/yiOUB/nDN59
-	 BN9ScJt9RjrrSYeFFFx2y9sG3he0YfK7gdCct3mQROaxLUe36DVpUiNZAzjdnBN45qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489471;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Original-SENDERIP:
+	 X-Original-SENDERCOUNTRY:X-Original-MAILFROM:X-Original-RCPTTO:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=knjIZkVDllAhP6vEe2V23F2Iuavx9arwvkclxm4MjII=;
+	b=Q7ik3oimg+Gz67JjzL7IZElaQMc+Qc/Y+kU1yiJuyIgdgB49yt5Bxu+dmffBYYDezG4M
+	 yFi7GfYpTCl6uPpbHPmvIzkKSGPoIKt9GMC7W8dMetAUHFzF9B72/g6qFGhHJxBzWS5Iy
+	 x7/ALpdNdPwJu5qvWKV0z6Xb+2bWhaZst9x55K6LfosioEIkK89PyK4AsR8ZUK3+e0dpk
+	 oLIUX65TDmxQ0PWQl+K6a5jv8ZNXd137WmLSLvKsZ7XZavomXvsEXh7Pi3Xfhk+ir2kSr
+	 RAoqD9kJp9r0ByB9lVZEVVz0QQqYZ3cT6EOe3t5ZXzQpLrFjH2ToqHbVB3STQPAjKQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AeRGfsVN;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=uos.ac.kr;
+	spf=pass smtp.mailfrom=uos.ac.kr;
+	dkim=pass header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=Gq2X2pvn;
+	arc=none smtp.remote-ip=203.249.96.38
+Received: from sniper.uos.ac.kr (sniper.uos.ac.kr [203.249.96.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F824606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:37:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F824606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EEB606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:37:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EEB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uos.ac.kr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uos.ac.kr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AeRGfsVN
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so185147a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:37:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797489459; x=1798094259; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vy4Afo+/ITZj1G8A/lqy5315/K2tW8CNt/rtcTLCbD0=;
-        b=AeRGfsVNJU+eFQyTY0iOWhiDOAXblP2HCntg7qwIubeE2ixazzL3GHyrau/YyJitv2
-         O4P3n4XkmwxQiuFjTgKU/3/XIrIgLvO/stt9xC/BeIx2IsUoTFxMY8/f1CvFfLKbpxSd
-         ajnTgBWsOevHmtqXBK2RuWGIw6iHuViajN/ozccLRZKvIhfWUkAZUvN+tDXn4gqOi0SK
-         4DHPocrXg3gWOrJvVjc/GdorTMXMaG9QbTJxFBP8jbDO2qE9JpMu3wpndRALxeTHHrWA
-         Kt1LzVR8+PBQUVb9ZwmMj2DQQ6/tz2cl9KLuG+LI/A3C/zV9mYqXUZjACqKwVQBUo2Yj
-         eJkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797489459; x=1798094259;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vy4Afo+/ITZj1G8A/lqy5315/K2tW8CNt/rtcTLCbD0=;
-        b=afYnifuykTmYKT+hNmJJUGy7Y3xzar4p7gVFdzqRqqjIGSCMzkojiYpJutZKyd7soO
-         I6boOWc5JRf7AAdvGXmpIs4ZF3J4RUtAELmCzDAcNvBg43Gu+P/ys5ZnFhdokeHZ/gWi
-         BHmeYVeS9EwR3361h0T3oXLawGGLekvZOOkvDRUFu3kiEIE/QYceuBFAL0q/Qjzd1VBl
-         SejABbJace2QROFcc1P7MHRNpd+IAfwfecWVAezGAWgv1yf/5OM7gj/N7pL+Rd3PTo7j
-         xWNSiFQQx0IKXmaqo/YZxD8705KrlIATAJeyxIzvIuLSRI7QaUNYwtZwsgjoVNe5XCz6
-         D9xQ==
-X-Forwarded-Encrypted: i=1; AL+hErHxXyteAf+aCl+VFSmuKBejRtiHhzbShuNgzP0Mu1MRXOHV8Sf37NLjfNaVfSA40imiM0tAT0daUxfErsI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhv/4PTVIF/KqANi/9N0HJs3X7wNU9ftSwmMLPkFE4KGuLQUTd
-	yFsrMogMTYf1+pZwVpIfRvgy0Kwi208nifUeC+xBOvCy+PhT7Ksj/JFX
-X-Gm-Gg: AZFdTZfhj/2ox84e/tn728DxX3udcX5myjkl2oCLtFLmIGSp4qkAcUTpaaSpf3KhrYt
-	KLIgS1aAmLwFNAaM90B6/N+NjIhzYuv27vAgr53rO16bVGWshePjy+I2g4hBwrYDsnxZ2onkail
-	i6uPsdeA14l8YQyPGXCk4/CGPOe8GJieNvcXNNDixE+W8vnpadV+YCybufrZuVJZENR6diLhFrb
-	/znTqUs1qaYXoEu/dZEyfTpeTBhNS2/6HOPKNgsvhaCA3JqUueGbwHNHnolBnVqNHSSty0G4IKU
-	Q5LV8rZBkine1AZFbNEvdcsei7LwzbvW4awA9++6QRLTk/eVDp0y+JFU2Qn/XJA6VOAhPqHvVck
-	3itVI26zFB+ZOtXRdKjSzoSDjfwd4zkG9plBCduRIisRaJvVkInyW1dztYgLx6tlIB4veJacTi0
-	9/SXyfy7xHvLEXmxZ/pz/u5EplYEQcYbet58O/mNLxPeFTxTyOih2hW1xZ8tl68BSp980E8a/K4
-	mbmJXCU49ZB8w3gFzGrhRtW6AcGdvIvU+DFTCU4/JZyFqg5mBJoseqD4DDgUdJqO80rjpXFbnOj
-	FMZRS6rC+M/i0PmHtQlf1AlrCe8CmOR/0xKlHjWyLcFE2mo6YQzMhKNgxIQFgIz5AzSdQDjSDF5
-	YJG2F8fiK50Zl71K3jCDCQLXfZQYV
-X-Received: by 2002:a05:6a20:748b:b0:41d:4793:bdf2 with SMTP id adf61e73a8af0-429e9a9b72dmr1003736637.89.1797489458574;
-        Wed, 16 Dec 2026 22:37:38 -0800 (PST)
-Received: from mi-HP-ProDesk-680-G6-PCI-Microtower-PC.mioffice.cn ([43.224.245.226])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf90c99sm4774582a12.28.2026.12.16.22.37.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 22:37:38 -0800 (PST)
-From: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
-To: Kayra Cizmeci <kayracizmeci@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Tim Chen <tim.c.chen@linux.intel.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	mingo@redhat.com,
-	juri.lelli@redhat.com,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org,
-	lukasz.luba@arm.com,
-	rafael@kernel.org,
-	linux-pm@vger.kernel.org,
-	tj@kernel.org,
-	void@manifault.com,
-	arighi@nvidia.com,
-	changwoo@igalia.com,
-	sched-ext@lists.linux.dev,
-	qyousef@layalina.io,
-	christian.loehle@arm.com,
-	pierre.gondois@arm.com,
-	sshegde@linux.ibm.com,
-	elif.topuz@arm.com,
-	qiliang.yuan@linux.dev,
-	zhidao su <soolaugust@gmail.com>
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU has been idle
-Date: Thu, 17 Dec 2026 14:37:28 +0800
-Message-ID: <20261217063727.4023795-2-soolaugust@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=Gq2X2pvn
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=uos.ac.kr;
+	s=spamsniper-2026; t=1797489460;
+	bh=vuAyXqamd/lawvcfXkzQnBBbe3zdDIvbpuwXoKCh2ss=; l=4704;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=Gq2X2pvn6gIRIYJdhE1P1EDvTTmrx6EKzQGZ/WzRjTRH/56KSKbSaTT+I6KVDsiAs
+	 3S0RyY8uP7ZUEXVciGvY6DnQLuE+l6SmBmsJlweK/3+7p6MQRt9Z3WJ4r05083NXnm
+	 O9nqe+Nnb/SZzdEcA6wxbXuiNkhs1iX9ngvQYTig=
+Received: from unknown (HELO localhost.taild276f1.ts.net) (love09010224@uos.ac.kr@1.242.174.244)
+	by 203.249.96.38 with ESMTP; 17 Dec 2026 15:37:40 +0900
+X-Original-SENDERIP: 1.242.174.244
+X-Original-SENDERCOUNTRY: KR, South Korea 
+X-Original-MAILFROM: love09010224@uos.ac.kr
+X-Original-RCPTTO: airlied@redhat.com,
+	kraxel@redhat.com,
+	dmitry.osipenko@collabora.com,
+	gurchetansingh@chromium.org,
+	olvaffe@gmail.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	simona@ffwll.ch,
+	mst@redhat.com,
+	eperezma@redhat.com,
+	dri-devel@lists.freedesktop.org,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+From: Seojin An <love09010224@uos.ac.kr>
+To: David Airlie <airlied@redhat.com>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Dmitry Osipenko <dmitry.osipenko@collabora.com>
+Cc: Gurchetan Singh <gurchetansingh@chromium.org>,
+	Chia-I Wu <olvaffe@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Simona Vetter <simona@ffwll.ch>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Eugenio Perez Martin <eperezma@redhat.com>,
+	dri-devel@lists.freedesktop.org,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 RESEND] drm/virtio: bound execbuffer commands to control queue size
+Date: Thu, 17 Dec 2026 15:37:31 +0900
+Message-ID: <20261217063731.14404-1-love09010224@uos.ac.kr>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ayKdfqM1CY_RKCeT@scheduler.schedules>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <ayKY7iNsNdyvJZuC@vingu-cube> <ayKdfqM1CY_RKCeT@scheduler.schedules>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,45 +90,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 01:57:41AM +0300, Kayra Cizmeci wrote:
-> Let's say we have TA, TB and TC. That is by order their vruntimes are:
-> 5, 8, 2. And their weights are the same. Now the V equals to 5.
-> So the lags are again, in order 0, -3, and 3.
-> So now the real lags are:
-> TA = 0, TB = -3 and TC = 3. It is the same as above.
-> So, am I missing something? Which is a good possibility, I'm writing
-> this in 1 AM.
+DRM_IOCTL_VIRTGPU_EXECBUFFER accepts a user-controlled command size and
+copies the command with vmemdup_user(). For a vmalloc-backed command,
+virtio-gpu maps each page to one SG entry, then adds a request and response
+entry before submitting the chain to the control virtqueue.
 
-I think so, in the general case. I tried the same at runtime (single-vCPU
-QEMU, cpu.max=1ms/100ms, three tasks on one CPU, v4 at be663060d1 + the
-debug hooks):
+With indirect descriptors negotiated, the driver accounts for the chain as
+one free ring descriptor. An unprivileged render client can therefore
+submit more SG entries than the device Queue Size. A sufficiently large
+split-ring command wraps the indirect table's u16 next index. The device
+then consumes a chain different from the one constructed by the driver.
 
-- The saved lag is taken at each task's own dequeue, so the later-dequeued
-  ones see a V that excludes the earlier ones and often get 0:
-  saved=[-86285, 0, -3451] vs all-queued [-86285, -136183, -205603].
+Reject command sizes whose vmalloc page count plus the fixed request and
+response exceeds the actual control Queue Size. This execbuffer check does
+not depend on the ring layout and applies to both split and packed
+virtqueues. The driver creates one command SG entry per page even when
+adjacent pages are physically contiguous. Read the queue size inside a
+drm_dev_enter()/drm_dev_exit() section so device unplug cannot free the
+virtqueue during the lookup.
+virtio_gpu_queue_ctrl_sgs() takes a separate lifetime reference for the
+later queue operation.
 
-- At unthrottle each task keeps its saved vlag at placement, but
-  place_entity's inflation moves V and the lags of tasks already placed.
-  The final set differs from saved and the order flips in about 40% of
-  the cycles: saved=[-9434, 0, 553706] -> final=[-123046, -123046, 553705].
+Perform the size check before command copy, object reservation, fence
+allocation or queue publication. Oversized execbuffers then cannot reach a
+pre-existing error path where virtio_gpu_queue_ctrl_sgs() warns when
+virtqueue_add_sgs() fails, advances sequence and pending-command state, and
+returns success.
 
-One catch: the throttle task_work is deferred, so a task can run between
-the throttle event and its own dequeue, and its saved vlag includes that
-service. So "all queued at the throttle event" and "lag at dequeue" are
-different instants.
+In a no-vIOMMU QEMU/virgl guest, the malformed chain let a render client
+substitute RESOURCE_ATTACH_BACKING and obtain guest physical read/write.
+The client then gained initial-namespace uid/euid 0. On a 256-entry control
+queue, 254 command pages continue to complete and 255 pages return E2BIG.
 
-So your "back to the original set" holds for the equal-weight empty-tree
-case, not in general. I might be missing a path where the throttle is
-immediate, but that's not what I got.
+AI tools assisted the source audit, reproducer construction and patch
+drafting.
 
-For this series the unthrottle path matters: the task comes back carrying
-its saved vlag, and the idle shortcut in clear_entity_local_lag() would
-clear it on an idle CPU. Skipping it looks needed; my runs are consistent.
+Fixes: 5edbb5608256 ("drm/virtio: fix ring free check")
+Reported-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Link: https://lore.kernel.org/all/20261126080044.2898223-1-love09010224@uos.ac.kr/
+Reported-by: GEONWOO HAN <gunwoo9643@uos.ac.kr>
+Link: https://lore.kernel.org/all/20261126080044.2898223-1-love09010224@uos.ac.kr/
+Suggested-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Suggested-by: GEONWOO HAN <gunwoo9643@uos.ac.kr>
+Cc: stable@vger.kernel.org
+Signed-off-by: Seojin An <love09010224@uos.ac.kr>
+---
+Changes in v2:
+- Keep this change in virtio-gpu. Maintainer review concluded with no
+  virtio-ring change for now.
+- Clarify that the driver-side limit covers split and packed virtqueues.
+- Protect the control-virtqueue size lookup with
+  drm_dev_enter()/drm_dev_exit() so it cannot race virtqueue teardown
+  during device unplug.
 
-FWIW, the same weight compression shows up with the series reverted
-(parent 2d488b2acc): ~43/32/24 at 1% quota vs ~41/32/27 with the series.
-So it doesn't look specific to this series - just an observation from my
-runs, not a review verdict.
+v1: https://lore.kernel.org/all/20261126080044.2898223-1-love09010224@uos.ac.kr/
 
-Is the equal-weight empty-tree case what you had in mind, or did you
-expect it to hold more generally?
+tools/virtio exercises virtio_ring, not virtio_gpu_execbuffer_ioctl(), so it
+does not cover this driver-side check. A rejection test in that harness would
+instead test the core rule that maintainers chose not to add for now. The
+Queue Size boundary and exploit-negative case were tested in a QEMU
+virtio-gpu guest.
+
+ drivers/gpu/drm/virtio/virtgpu_submit.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
+index 6580ece658704..64d585bfdf626 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_submit.c
++++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
+@@ -482,7 +482,10 @@ int virtio_gpu_execbuffer_ioctl(struct drm_device *dev, void *data,
+ 	u64 fence_ctx = vgdev->fence_drv.context;
+ 	struct drm_virtgpu_execbuffer *exbuf = data;
+ 	struct virtio_gpu_submit submit;
++	u64 command_sgs;
++	unsigned int max_sgs;
+ 	u32 ring_idx = 0;
++	int idx;
+ 	int ret = -EINVAL;
+ 
+ 	if (!vgdev->has_virgl_3d)
+@@ -491,6 +494,20 @@ int virtio_gpu_execbuffer_ioctl(struct drm_device *dev, void *data,
+ 	if (exbuf->flags & ~VIRTGPU_EXECBUF_FLAGS)
+ 		return ret;
+ 
++	/*
++	 * The command contributes one SG entry per vmalloc page in addition
++	 * to the fixed request and response entries.  Virtio requires both
++	 * direct and indirect descriptor chains to fit the device queue.
++	 * Reject oversized commands before copying or queueing them.
++	 */
++	command_sgs = DIV_ROUND_UP((u64)exbuf->size, PAGE_SIZE);
++	if (!drm_dev_enter(dev, &idx))
++		return -ENODEV;
++	max_sgs = virtqueue_get_vring_size(vgdev->ctrlq.vq);
++	drm_dev_exit(idx);
++	if (max_sgs < 2 || command_sgs > max_sgs - 2)
++		return -E2BIG;
++
+ 	if (exbuf->flags & VIRTGPU_EXECBUF_RING_IDX) {
+ 		if (exbuf->ring_idx >= vfpriv->num_rings)
+ 			return ret;
+-- 
+2.43.0
+
