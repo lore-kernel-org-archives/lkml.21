@@ -1,112 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515698;
-	b=GAWNv/ZWSzR9GbOUiXq9yDqcsJ28n9W3vnbKlWSmlTKMHdRXjFyMj5PEYz+HtvdKQweW
-	 KidXk6RStzpbmkYZkf7ZWDokhMhmk0S5wfMKMNmfqNRLmi3CtiiF0xrzXEHd9WVpNQoWB
-	 vdVRGcGpzn8rNIb9dC8hHsJ9NcYH7RcmVF6YTiKhKcwt5/djrBUS5JBzUaxKe9mZ6PteY
-	 pq3uF159sBpxxOSmuFZ/KDq/FcIVu8j2wcsunAjAzqzn9oSsUO1AXoA7TOjEFwFL34I4g
-	 Fc3Al8TVTAHTHIUxIxJok0T6oLn2o4VwC6FfrxenkMGPnrVsdlCVkZ7nuQbh9ADKRQQ==
+	t=1797515736;
+	b=VgmAgBj5Yjx2jyivApdeCZDZg0BMZaHcTxjw1833oP3amtVZY40H36wTJL6pN9cklLZF
+	 myIiPNpWblucZax+buJkD/dUy2l/6CKeydg89xYSoIPslsnOT2ZkhMEIgaK1EWN6Ypwtl
+	 bTMkA2X1jFcXY+4hjsj5snmBanbjOUFFGZlKz1H/mzaTW3pYerIlx8YOFIvEeap5rd4YC
+	 NKdh8M6SdGiuRKxWd0ge2D0w8y+17Q5HL4HaAFxpubhcf/9xLR63pxGHgy1iEsEBuRjwE
+	 NG7f5mzkvnkhPHr7QkkHRP09kEMr4vJZoMPKdSC8OTEsv0rTG5d7XFRCG2CcD0V2j0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515698;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
-	b=V4Ce/gS5/VGZgU7cRy8YjCedu5EePpN9bjRzE1e7VEtnPfPXAYrYYdNYaCo37S/oRU2Z
-	 UrF47fSAhdPMEzvkVhmLa2eCbDgje2SpNr0w/OWXBY1bvZxQcNEEnxJkx941BITHlF6RB
-	 JiNCxtxBOKM9tYcjVY5b93OgGM9ekRdeD8I9MPdOnXVY7kR+9n8ZMn/g+wy1Gu4L1BUd8
-	 NRNpvX7pLmd0JUl49dvXagnBqAeJzx7DGTHaJVk3aGZq6ZEiVxL71yQ/ID6bWV75JNAzU
-	 GpPLBThdnlVPK/1sL9mTY28Hs59VHx/SRPvAzEEVWLK3fP/frRYmxk52dCCdHpLo3Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515736;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2IGLOODRMNvg9ZMNUKK6IQ1OesfNrjd+MmHMGOlQrcY=;
+	b=wr8UAHGJvCxH2DyHWyH1QXB00MGErs67GBJUIkeU+nTU+J9faLfidZjlqmDccEABMr0S
+	 h+55SdqO28pzHwThug2OocSbXDVlPJNGScN1DXgHitY2pEU/BMM5L8DjPiU7vptNwBiBZ
+	 yxHfBvv7SuZP14vvzYRMcDbmzHOFQ7pzV7/4aSOHEMHNQ9bGa8q5clDyiyQ1Ac7iiiNOF
+	 RuxJOiJmJ340/IKpwVBOqB98zn/MGnEqttaLELJES5ie+Uru+SEryHbVioY96sar/eNNX
+	 Pq4HXFf55axNBnD4zWaHSAc95vHLzIYeHl+/g2uGODqvqp/Soptld/SUbb25Cs5XdoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDYHsCge;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836B3606A31D;
-	Thu, 17 Dec 2026 13:54:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 836B3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3C9606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:55:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 7653222348;
-	Thu, 17 Dec 2026 13:54:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797515695; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
-	b=dgqh2u2UjqWQDnKWJU0+NnnDYvJbNbZodMnaNvtR5HRsLcYR2KAxSrFDB7aTJQduKd2ABI
-	NQCG3s+CVW1AdrrWZlWJ738IPNUf5vEzLEnuf0fUclguk+Jhd5Sm2/AWkG1BX+8Zbgicgh
-	sFAX5E7zICsFaIdRisHOJ9O5maOCDwk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797515695;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
-	b=F3DKBJbVpaalLoohu67xd6cK449j1Ezgvid3A+pxsF8kYAc0LWOoZq7F9IAmL7WyZlpGl9
-	bZtzPzzCuZAZzbBw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=dgqh2u2U;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=F3DKBJbV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797515695; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
-	b=dgqh2u2UjqWQDnKWJU0+NnnDYvJbNbZodMnaNvtR5HRsLcYR2KAxSrFDB7aTJQduKd2ABI
-	NQCG3s+CVW1AdrrWZlWJ738IPNUf5vEzLEnuf0fUclguk+Jhd5Sm2/AWkG1BX+8Zbgicgh
-	sFAX5E7zICsFaIdRisHOJ9O5maOCDwk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797515695;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
-	b=F3DKBJbVpaalLoohu67xd6cK449j1Ezgvid3A+pxsF8kYAc0LWOoZq7F9IAmL7WyZlpGl9
-	bZtzPzzCuZAZzbBw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3F43613408;
-	Thu, 17 Dec 2026 13:54:55 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id RZbrDK/pI2sUeAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 13:54:55 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id DDE5A19093C; Thu, 17 Dec 2026 14:54:54 +0100 (CET)
-Date: Thu, 17 Dec 2026 14:54:54 +0100
-From: Jan Kara <jack@suse.cz>
-To: Zhang Yi <yi.zhang@huaweicloud.com>
-Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, agruenba@redhat.com, tytso@mit.edu, 
-	adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, 
-	ritesh.list@gmail.com, hch@infradead.org, brauner@kernel.org, yi.zhang@huawei.com, 
-	yizhang089@gmail.com, chengzhihao1@huawei.com, yangerkun@huawei.com, yukuai@fnnas.com
-Subject: Re: [PATCH 1/3] iomap: materialize ifs when partially invalidating a
- dirty folio
-Message-ID: <3k3bbzy656rr45t3kxlautihjnkyixvqstej5sarej6hbp7m5q@nba6q3tnx7c2>
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDYHsCge
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449DA1F00936;
+	Thu, 17 Dec 2026 13:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515735;
+	bh=2IGLOODRMNvg9ZMNUKK6IQ1OesfNrjd+MmHMGOlQrcY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JDYHsCgercmTEf1dyFga0UbiJsME6EzMI/uSOac6h7BY61qJd7WpayR4N41KnztdT
+	 l6e07DwtAnx4BJDG/dwEBbKKswkEWyjhNVGbmtf460cFN7AFTxjw6dl+M/zKDrnhZG
+	 THS4RIFMmxf1I/ZYyJEghrGV6A67vKFKPN4flVmIxGMlBXxM3izumptz/4CmIUCPlj
+	 s0Ub9RqVvPWqDca7/X7vSfb9RXTnaG1RORX2l4B8sCG4D1dKpTDNjMA7dSv1E1B8sa
+	 axlV3yAEuHx5wB2HbVyemckvaTW5Marb9lLQ9PHKUYZZSPJFPsHicgnfeouW4ABw3Z
+	 wlVdAB2/b2KXA==
+Date: Thu, 17 Dec 2026 15:55:29 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Suseendran Bhaskaran <suseendranb@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Mukesh Pilaniya <mpilaniy@redhat.com>, kexec@lists.infradead.org,
+	kernel-team@meta.com
+Subject: Re: [PATCH] memblock: keep KHO preserved memory out of free range
+ walks
+Message-ID: <ayPp0TtJqktNFyEa@kernel.org>
+References: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,110 +65,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
-X-Rspamd-Queue-Id: 7653222348
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-11.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[19];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[vger.kernel.org,redhat.com,mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,infradead.org,kernel.org,huawei.com,fnnas.com];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DWL_DNSWL_BLOCKED(0.00)[suse.cz:dkim];
-	TAGGED_RCPT(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim,suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Spam-Level: 
-X-Spam-Score: -11.51
+In-Reply-To: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
 
-On Wed 16-12-26 18:39:09, Zhang Yi wrote:
-> From: Zhang Yi <yi.zhang@huawei.com>
+Hi Chris,
+
+On Fri, Dec 11, 2026 at 12:18:45AM -0500, Chris Down wrote:
+> After a KHO kexec, the memory that the previous kernel preserved isn't
+> reserved in memblock until kho_memory_init(). Until then memblock only
+> allocates MEMBLOCK_KHO_NOPRSRV memory. for_each_free_mem_range() and co
+> are not constrained to that however, so code walking free memory also
+> gets this listed.
 > 
-> A folio dirtied by a buffered write that covered the whole folio may
-> have no iomap_folio_state (ifs) attached. Partially invalidating such a
-> folio, for example when punching a hole, cannot clear the dirty bits of
-> the invalidated blocks because iomap_clear_range_dirty() has no
-> per-block state to update.
+> This happens for example in cma_declare_contiguous_multi(), which
+> Suseendran found [0]. When the hugetlb_cma area doesn't fit in one
+> range, the fallback can build it on top of preserved memory, and the
+> pages are then handed out as HugeTLB or movable pages. For example with
+> a 2G reservation and test_kho's test ranges:
 > 
-> When the folio is written back afterwards, iomap_writeback_folio()
-> allocates an ifs and marks the whole folio dirty, so it submits
-> writeback for the blocks that the punch hole is about to free. If the
-> I/O completes after those blocks have been freed and reallocated, it
-> silently corrupts the data of another file. Most filesystems drain
-> writeback before punching a hole to avoid this race. ext4 originally
-> did not do so, but adopted the same approach as a temporary measure in
-> commit 3c612a5720942 ("ext4: drain writeback before removing extents on
-> the iomap path") when converting its I/O path to iomap.
+>     hugetlb_cma: reserve 2048 MiB, up to 2048 MiB per node
+>     cma: Reserved 2048 MiB in 2 ranges
+>     hugetlb_cma: reserved 2048 MiB on node 0
+>     [...]
+>     WARNING: kernel/liveupdate/kexec_handover.c:529 at kho_restore_page+0x137/0x150, CPU#0: swapper/0/1
+>     test_kho: KHO restore failed
 > 
-> Materialize the ifs in iomap_invalidate_folio() before clearing the
-> range, preparing for ext4 to drop the writeback drain in
-> ext4_punch_hole().
+> early_memtest() is another such case, and with memtest= it writes its
+> patterns over the preserved memory before any of it has been restored.
 > 
-> Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
-> Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
-> Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
+> Let's try to fix this more systemically than previous patches by having
+> both iterators only walk what memblock considers allocatable.
+> 
+> Note that calc_nr_kernel_pages() is an exception since it needs the
+> whole list of ranges, otherwise the hash tables will come out too small.
+> 
+> With this applied the reservation above correctly fails (because the
+> fallback no longer finds 2G free), and test_kho restores its data.
 
-Looks good to me. Feel free to add:
+I ranted a lot about related stuff here:
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+https://lore.kernel.org/linux-mm/ayPnKKOKxFps9886@kernel.org/
 
-								Honza
+so let's have a link for completeness :)
 
+> Link: https://lore.kernel.org/r/20261202001946.1226273-2-suseendranb@google.com [0]
+> Fixes: d59f43b57480 ("memblock: add support for scratch memory")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
->  fs/iomap/buffered-io.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
+> This is the memblock change that I asked about in [0]. If we go this
+> way then "mm/memtest: don't overwrite KHO preserved memory" [1] isn't
+> needed any more, since memtest= on a KHO boot then tests the KHO bootmem
+> instead of being skipped.
 > 
-> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-> index 5d789655b8600..883b2afda1247 100644
-> --- a/fs/iomap/buffered-io.c
-> +++ b/fs/iomap/buffered-io.c
-> @@ -830,8 +830,9 @@ EXPORT_SYMBOL_GPL(iomap_release_folio);
+> [0]: https://lore.kernel.org/r/axmdfizO_6qL_Hgy@chrisdown.name
+> [1]: https://lore.kernel.org/r/c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name
+> 
+>  include/linux/memblock.h | 16 ++++++++++++++--
+>  mm/memblock.c            |  9 +++++++++
+>  mm/mm_init.c             |  4 +++-
+>  3 files changed, 26 insertions(+), 3 deletions(-)
+> 
+> diff --git a/include/linux/memblock.h b/include/linux/memblock.h
+> index 40e6e0aa2f8d..d3a5c3779d0f 100644
+> --- a/include/linux/memblock.h
+> +++ b/include/linux/memblock.h
+> @@ -336,10 +336,14 @@ void __next_mem_pfn_range(int *idx, int nid, unsigned long *out_start_pfn,
+>   *
+>   * Walks over free (memory && !reserved) areas of memblock.  Available as
+>   * soon as memblock is initialized.
+> + *
+> + * The walk only covers memory that memblock itself can allocate.
+>   */
+>  #define for_each_free_mem_range(i, nid, flags, p_start, p_end, p_nid)	\
+>  	__for_each_mem_range(i, &memblock.memory, &memblock.reserved,	\
+> -			     nid, flags, p_start, p_end, p_nid)
+> +			     nid,					\
+> +			     (flags) | memblock_free_range_flags(),	\
+
+I don't like this.
+I really hope we can hide these details inside memblock.c.
+
+> +			     p_start, p_end, p_nid)
+
+...
+  
+> diff --git a/mm/mm_init.c b/mm/mm_init.c
+> index 0744c433cfd2..0609ec6b46a8 100644
+> --- a/mm/mm_init.c
+> +++ b/mm/mm_init.c
+> @@ -1342,7 +1342,9 @@ static void __init calc_nr_kernel_pages(void)
+>  	unsigned long high_zone_low = arch_zone_lowest_possible_pfn[ZONE_HIGHMEM];
+>  #endif
 >  
->  void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
->  {
-> -	trace_iomap_invalidate_folio(folio->mapping->host,
-> -					folio_pos(folio) + offset, len);
-> +	struct inode *inode = folio->mapping->host;
-> +
-> +	trace_iomap_invalidate_folio(inode, folio_pos(folio) + offset, len);
+> -	for_each_free_mem_range(u, NUMA_NO_NODE, MEMBLOCK_NONE, &start_addr, &end_addr, NULL) {
+> +	__for_each_mem_range(u, &memblock.memory, &memblock.reserved,
+> +			     NUMA_NO_NODE, MEMBLOCK_NONE, &start_addr,
+> +			     &end_addr, NULL) {
+
+As I said in another thread, I'm not sure calc_nr_kernel_pages() should
+rely on for_each_free_mem_range() at all.
+
+>  		start_pfn = PFN_UP(start_addr);
+>  		end_pfn   = PFN_DOWN(end_addr);
 >  
->  	/*
->  	 * If we're invalidating the entire folio, clear the dirty state
-> @@ -842,6 +843,8 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
->  		folio_cancel_dirty(folio);
->  		ifs_free(folio);
->  	} else {
-> +		if (folio_test_dirty(folio))
-> +			ifs_alloc(inode, folio, 0);
->  		iomap_clear_range_dirty(folio, offset, len);
->  	}
->  }
+> 
+> base-commit: ac7c811188aff9c65e9ae64d876a5a7146e26fa2
 > -- 
-> 2.52.0
+> 2.56.1
 > 
+
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Sincerely yours,
+Mike.
