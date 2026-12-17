@@ -1,122 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533295;
-	b=Pvc5IGP2yzG0fbCc+W0SVrPDudoVEWy1GRlaQQfVHVUwcffTpXJ0r5DuSH3gIGm1dLt8
-	 Qbr4Mf9CCMjbVL4QN/+NxnxS8ElfKKhnb3WvRyTs+QRG3L3dxGwE+sxQWroVcdJpoqZvU
-	 HvbLUj8yGqLWci9YizOmV97XNu7J5M5bt84lCswtJcRC/w+8aSUUpN+tC0u42LNjt8g+N
-	 EyZqRKx0nxawlxsJsixXa53RGkgdeqFLllIyIrNl/9ojieoeyExEcnw7vBJejxL2y0fYE
-	 vTctijHP+wdVsQQc0EkQiI2VdzoCRNEVAHG2yaaw0ntoyF2Z5CdTORaX0r2Oec30kGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533295;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=aZTWE5r1AmK3mSSrsYZXXUqZsVoSHcnWnO2xGTJkVqA=;
-	b=y0u6nKHSt41M2+A9Yt04Jxjo4DxNTnDP5FzTj2adu85gTDDS1MfMFOxiTGjzovbQZKG3
-	 nF1PQc07eFxlO061UCgaMvCGDn9NnMgJyU6f2pf1WrChTiUuU9u1ULsMwtTyMac49WQMq
-	 jR+cVXzZSlqBJxxxr/2MkSHK9cNNa0eeGoPGeGPtJRv6D0COS+ljgubslj9rdgSHXcgQ6
-	 wElVshB9ewpvz22GjBrRMGfaJfst5WZ/lUycwx5KWyy7c+WWX78NJZHcdEN4vAQG+sh0h
-	 MXjTrlWTKqV764oX3X8+idxjjdCH1eO3PyyeGjvu/KBh+9/b4xM4qx9x7t3wz6NqqfA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="B+di/e5V";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.15
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010015.outbound.protection.outlook.com [52.101.201.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797533298;
+	b=aPbBqJdCj8dyTF1l4whQCDaSx2zs/5S6wIhcsUNJE5LkW0IThi5w7oDHZochv6B2jJM1
+	 aL80tkzt0DzPm0yljSLH5ntCd2tHa/A/wdld1DUloytCZ/JgSvmSLXsPWib8tskF9Zemf
+	 aRytFY9vF9eZhjmHv2hIHaSEbfoHTG58X2gNEU/KN2G121v37ze2YMmlmqmS9+aYpKZGH
+	 taid4GzdRlMIIoSWWznEj1KWonbonUMEY7Axa0DNbHqRWMZFIIx2OYJgOiH8/JBkDVEkN
+	 9Z4sE7FhJqzYLRdvzDd6rRGL5qAJpJIEsxqQd3MDfdkNertU8sYm80USTdSdB4vFqrw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533298;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=yAnEGoIn7IJ74YFeAKullCwPkPVthTpc4g0Af9ic0oU=;
+	b=VDxXNGuSLy4QA7dOsMddKICzXpAb4gvL5m+BmA1VElbFyKgDM8ndQFsTnd3E7EsqUNsS
+	 w3DpvYPW6ik00nIPWusgDIOZ9XMzPGFzDi4JIJNWYlsrerpPJna3vGLfKhkewBKcPg7bn
+	 XS5QmdJ7SF0duAlWdgi+oOofanXUN3x+tv6hGzNHPoAQZ+0DXf0uzGYjf5SmWGvmwlyqH
+	 uPfxxWfVPTeWn2JGYyyArOdgI3wuajPKAxuJseoaB7YfQNzppInH5jkgmnUI0KrboI1Jc
+	 TPWfgrnMdOnY8eQjN4CwgG9NrRQBJmeqeTeHnOz0xgXxogT8PnT2IYrERBzAY8JskFA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QW4A2ur5;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QwN7XbIn;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDAE5606A697;
-	Thu, 17 Dec 2026 18:48:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDAE5606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A0560A2600
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A0560A2600
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=B+di/e5V
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OEYd+AYFIBDZRim5PWmxV4GxUVMpwNH8QbsS21RglxwfXorc0ReqckbUh3seurQTXdvniENDJ3m8Xr0PAZVNPM0QHc70fQ5MHZfaIodZn5VsunBHWl+3lWDkR8zYBpq0TESsaR2UViwKGV/TlkDhJx57FMZnjIvB4L9u1aUc00GWCna6tyVrSfzU1v54KMz8OJ/wXMtCLvFumHnRW7BlNSL3UR/TsufCo44LWqJzuQbibIjvUOgZfUQQ1xG5bE5aPjsLWehD7MI2UXhndekVUj3TMMrCCfBYvV14XcKTFkAKsFX+TdXpQxhFzcemlnZfzrILN7pCl0tgVLpdAoEB+Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aZTWE5r1AmK3mSSrsYZXXUqZsVoSHcnWnO2xGTJkVqA=;
- b=UiJcFfrDwL8ezCUjpcBt8uKaCGIk1n+oP0EFKLHxMI1MrHFziRcGuCXeMzRfQPSAXm0Ryh3MZvpGC1cFufQHsx6V0/j9Wyt7s+XPm9afUcGU5yXVrjysZSppSQ4lQPwhT7DcHJiXbylemqR9JlwMwJpu1Thfn1r15WXmTCkzdDdhzVI3Pws+EMO0Qo3EQXzSrnmhwwPmiG5OnhEK+B+92/JH/6qQg+q+PUpvqwpvt4K0RGBe0ee/n8wgVw9bpUkePTujq2mL1PP/4SFhF3npCocHWJ2aPU/KqEyIItrFNzWTMhpjw1Wa/JuFpIml1yePTyJB12sGTBJm6/5tuulB2Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aZTWE5r1AmK3mSSrsYZXXUqZsVoSHcnWnO2xGTJkVqA=;
- b=B+di/e5VzSzdWtSlABaJFBchxlA64nh5Tm3irNnFRIZ6FkKXexNY39atE0A1kyKV0AtobqBmrrP+vBIvG1rJ/UkeOJ5yS3DppRqOfMrJBf74lK1+J0vWlhfN1tUMNDyiZ4yIcfT3fh9YYw0foOI3G+pG1zPnbt/VjExq8rfg6I3QKSdZsHBV8YzucWHnaQz7qUzRwiqAxkuWPDlee/IdAWIxi2wf1Dy35+Qsy+xBS0nj1JywSzk4sFKKNHRuHo77flowzG1F9mIg4rhk5G1EKL9KsFUlbgUrRKXFBjKeRijj9aCl/Cva6igH09HpwZgZ3TW/RnN+QFF37QknopwY+A==
-Received: from PH8PR07CA0030.namprd07.prod.outlook.com (2603:10b6:510:2cf::16)
- by PH7PR12MB9126.namprd12.prod.outlook.com (2603:10b6:510:2f0::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 18:48:08 +0000
-Received: from SJ1PEPF000037B9.namprd05.prod.outlook.com
- (2603:10b6:510:2cf:cafe::a6) by PH8PR07CA0030.outlook.office365.com
- (2603:10b6:510:2cf::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 18:48:08 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- SJ1PEPF000037B9.mail.protection.outlook.com (10.167.244.198) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:48:08 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:47:44 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:47:29 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v8 09/32] gpu: nova-core: mm: add VramBlock
-Date: Fri, 18 Dec 2026 00:14:17 +0530
-Message-ID: <44ef56fd4c65b751b33738c9e0b04db7d61f9173.1797530386.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
-References: <cover.1797530386.git.alkumar@nvidia.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QW4A2ur5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QwN7XbIn
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8RdI2100922
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=yAnEGoIn7IJ
+	74YFeAKullCwPkPVthTpc4g0Af9ic0oU=; b=QW4A2ur5q3FAvpyIsCoVjYFZbyX
+	TuNvh0tw/t11SD/vqcerqc8TdnblCF930i2nIBHyRidaoe3KXwJiA1a8opWr/cfH
+	a2mM0C8W7j5Y6kotjBody8E2gPwXMW3er12WjofBOVGJ5TdRf2Ah7TRO3MMi5m9F
+	nKQtDQgEt9u6fuW4zOF+tFCptbvFVHYiUH64kcy1u0iP1UFLJQl268aPvM0saIbc
+	OntF3pHTyrlAfYZ09685Hb3HOB5Xf7Bu1x5qfm4mlGOWXr4Nymi3tcUlwPFU9WSn
+	xWEbnd7s0CEuIoxHLvNYn9XrzOJNv8fHJ+vpUprZyYX/sfzI/sRscr8j+fQ==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmcvejbb9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:16 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f20fbb4420so12516825ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:48:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797533296; x=1798138096; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yAnEGoIn7IJ74YFeAKullCwPkPVthTpc4g0Af9ic0oU=;
+        b=QwN7XbIn2ItvHZTLeunwUY9XllgO0bPUE3FvKklEzY4ycRsJzpllKpA8UPD2o/Fe6F
+         zsFdXAOQ6LRWJvj60CkkAk0nrwLlJPAstZEEwXvd0Px8YezCa3KUZEX6cFLQtNMfn/Vp
+         whG+7BlsB1Ke08dsflD51GfRzO40MvG48whwLxNzFGtpbVPw34x0leb5izCZ0GXLQvJV
+         8N16gTRQktzWMR3b+m081vdpO5z9wGi2ZTugz2SFX6BsIrsnR1NQSEUAx88atKROlXwW
+         a4yfsL5rHkEXQVqjUM79jTMgsyz2l4KQ0BvwFOa3u57+aPgA7I9MWkY9bWRuCxCzFzrR
+         yqog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533296; x=1798138096;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yAnEGoIn7IJ74YFeAKullCwPkPVthTpc4g0Af9ic0oU=;
+        b=g9bYY3N9qYVKjIqBxJH2svspqoAhAJnyblm4FWcW7Y+owaAjTfnCA69tvPAmmhldQ4
+         pIYxCj2C6VpO5tBS/l+Sk50GOeysbygp2TIdzZyX8ZBf7xqUrQ1EtNq++vAjpTKFbnw/
+         HCXkOCGhWvqQEG1Rio3EJyU+aWeJW7CfAX/L7Xv1jnd7JAQGXIqgZnhPrM2aC3bUwu+v
+         tVEo+8wsY5iKZgGSRZ8dorAChkbHQbofQSZRkQETv7+/97mKZg2sCmVQkey5997Yse8M
+         INbNjmQ8TaEiCdOCVHpCIk5hyKG0lLXuMV7h4qb9wE+ch/BzzVzty+FHOVRdOHMT9Pv0
+         OsZw==
+X-Forwarded-Encrypted: i=1; AL+hErF0ClO0G/gVjp6cVaQuSh6UhDwP5QA73AAO3asBa2w6LS+AnFCbiD6FgDShljwZ14JfO6UAiYvv3mnMY0k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExNJPxlxR8eqD+CxV3Yupu93BtEw2dFDFSXHc7I0WgwroqVHFb
+	X3Bt7Z1M6zEyO0NEI18cOmNr4T9x9kyhWTIk4dyMlZL6MD38uRKHxs25ZXFGy+bInNvDa+UbCSX
+	gpw1HaD1hMlSdDhhNNl6iamHLuox3HRvawKMcZgsDQfCz2pFE6gXiKvMWKtzRxkaVGtM=
+X-Gm-Gg: AZFdTZcbaRe3hC9P4TiqhuY+G3goBwQpf2d6XMz5zv3zjqCefrWEWcV5/j8U8OQ5FR0
+	jAXKfNucuYR4zwQo+Wkgaqv825MYgDIRNkCfZynIkEiM8n165bQVXLw6Kp6GCfzzobcCvg2rJlz
+	pdj4fD5QZkuhBqMN3PdVifJLW3hzm/OyO/qbE7hA5pKVZcTXQVdS/82QTXKT5C759ghCHi6TPop
+	2pd9Ir8c56QItTQ8F59JMvtp7/euG6HQ2EiwCToMFgTgnk4yngmP9uTw7Ej6pfCBt2ctCDUQkXq
+	CxXM2IuDrApiJuO2jtwWAn9+tsVwUF5LLA6NlxcjprGNaXSncnWYcO7TaP4f07lcPRocw5WA+oS
+	wthJBYF44UGH7/Tgrf12V79CvOmw6bD4q18a5zJimZYLdjEC7a9GrR0wSQ4WzgAF7M00lQotQ52
+	S75b6U+9bFbnBN
+X-Received: by 2002:a17:903:2308:b0:2ef:d243:6580 with SMTP id d9443c01a7336-2f548b58884mr18737865ad.15.1797533295881;
+        Thu, 17 Dec 2026 10:48:15 -0800 (PST)
+X-Received: by 2002:a17:903:2308:b0:2ef:d243:6580 with SMTP id d9443c01a7336-2f548b58884mr18737765ad.15.1797533295344;
+        Thu, 17 Dec 2026 10:48:15 -0800 (PST)
+Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.48.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:48:15 -0800 (PST)
+From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
+        abelvesa@kernel.org, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH 12/36] media: qcom: av1e: Dump the VCPU and VCORE state on boot failure
+Date: Fri, 18 Dec 2026 00:16:00 +0530
+Message-ID: <20261217184700.2460913-13-dipayaan.roy@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,178 +124,254 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B9:EE_|PH7PR12MB9126:EE_
-X-MS-Office365-Filtering-Correlation-Id: a1a4c536-ce44-4338-6b96-08df5c6e4b0f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|376014|7416014|1800799024|22082099003|18002099003|10067099003|261028144727099003|261102123227099003|261009223027099003|261026121527099003|261022113327099003|261022105027099003|261021121427099003|261026140227099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	nUpXPnriJhC542sjcvrFTAdnIXmRxJ9w6pbATEh8zc/vMn/h9vVVfW+ltYYmcbi6D3IDNE+7Ip51SjgCmcbEmvGH9TEN++aeG0DQxS+Wa/fYOBqIZFFv7RkGAW9jqNDsdBkuOZWI4yWi0wsNWvAlVySlMpT01wyL3H7ZK1ie3Opt+D4zj0C1kf5S0DMejAwLDnkmjs2Awz2GdezJyzQZR6/bPEOP3AKO/3StAM/363YovIlg+5YB1W2bsERORXnDsfB+96aI7RgjQsu3t3fKA4ejQ/FsL/jzoSACxMSTHJML4+ukoZq/FpTa1nqlTW3Ho6yGNAHMSqRcJUoFuT5tR3JgrGRL2eXAGv7fKWsWh9VCD1KL0I/ERs/b4gDr1ntpR4F3c/HQfu+40E8F8Dy1yMxIqYJnTwHEr0mcRPJutcsTVv0GIhwiG2tFihibo8FaTF2c+94Ggtfquf0HKthqkF+utZM5/yZ7s+MAv2tSdMq3vHmsZKtIzTNU5zj9oCnUsRPd8ENXsLg4GB2yZbe//iwfI0Jg8fSVEEODFJ3aC1ZaiooN0opF4G7XMn1+miwBLzkgfgiDrIllp1y3MwNhVYURnor7P/w/l7RC+sDUqhHJbTbPi0DkL2szf/2yM0wJV3nKJktyprQ2xWlwYgHdEghXlM6dCmb4lwlC9M6siX1cxBmg92GTGjVs2XaQyIzXXgfem/3U1SvGcV7pUwFSXA==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(376014)(7416014)(1800799024)(22082099003)(18002099003)(10067099003)(261028144727099003)(261102123227099003)(261009223027099003)(261026121527099003)(261022113327099003)(261022105027099003)(261021121427099003)(261026140227099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	cmzDgKZn1Z7rCq3wVYqdeCW9YhPZtoI5yHovDA5FA/TdyLlGAunuloAkpqYjI5b0lSPIO4zkRlzL5pM07ENJ5DP1rAvx0PuoAZd+IFAK+Ihq69U/LvGxbOvtB0PKBExMzFBJJI0em74nBg1E8s45bobImfFiASVu314p8qzNKTWd5XDoNWY0tPAhc5Zw2b7BlprpB3uC5WxA2nsYkM5+MA7uH71tPunHe6jTkUjZpw0DfSZTvFFjL841mZpMSpqAyZr04R4J7T8Ys85j/xaubVtwh0lXX/+aAqDPqR8p7eVeeYIJXOyxy2yd+vB5zs3EzJv+TkMzE3TAMfSMRUpr90mPxitNa2UyMge77l1oINbjJI1/JWExwTCHgQuXaPUJe/kcX1vxXRNK/AsoKHSCLbcT0QzWZcQfBAqfOYj3lHk5hXJf58xQgO7xJoM29Hzs
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:48:08.5080
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a1a4c536-ce44-4338-6b96-08df5c6e4b0f
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037B9.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9126
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfXxpaI2IeW1J7h
+ zQzSOsXqgvGPln3IbzCt65GgefMfBQweskZPiWVflecl1YDySLJcDFFAGIRKWBRCNWo2H1o4gNj
+ 3jpRkvp3Hzc2eO83WyKa5t1FmMawyBw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX8lgAwtAYLoFW
+ QB7Lrp+o/NLT0HMz0z5jVMVuqEbk0Dso9TQkwoYO/FQK/37nC4t7PYhLVBtMRtAm7F8KVTynnsm
+ Cn6Fh6MQTCfPjEpTMaNibyUK6ZSHqpB3iUNqKLZLKG6V3botFdaUg8z8WUiZJ7W2QlfjPWxYXak
+ FQCZU4fJR4Gt9WNRmiMKAYgEViozNsdUrQ4Kkg6LekVXow0BzUCA00wQ23D8Wlk9CAWw19ayjtJ
+ nuzi4twQn2AifAexVwXxE/tWZAVc4jWkYUY9f8boG2/6Kb+aX5br+tJIzNISB/+ht0kcJmmhJaO
+ VOpBOwmzkujtjnXAqwOu47NJXacSZmT76movlAWRYLLBzCeFbPMKabryjE4Nz6IOCSXhg9J/ZdP
+ XKs/DCmQjZE4r6CQ49tgQ7PHpmFEQK64BAH8owO9Hr3L2MZAUIq13Iu4iq0w9YFDJTaYM/pISMY
+ mOVGA9JwP+Jr3FYNAKQ==
+X-Authority-Analysis: v=2.4 cv=TpNzFzXh c=1 sm=1 tr=0 ts=6b242e70 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=Cg6QSeW1kSSpTkDIH7kA:9 a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-GUID: OpY0Y0Ja4VC3kqUdEnddh1T6aY5EPL72
+X-Proofpoint-ORIG-GUID: OpY0Y0Ja4VC3kqUdEnddh1T6aY5EPL72
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
+ impostorscore=0 malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
 
-From: Zhi Wang <zhiw@nvidia.com>
+When INIT_VPU or GET_VPU_INFO fails there is little to go on but the
+failure reason register. Dump the VCPU register file, its current PC and
+LR and the processor debug registers, and read the entropy and VCE
+status registers of the VCORE through the indirect FIO window, so that a
+boot failure can be debugged from the kernel log.
 
-vGPU memory slots need allocations at fixed offsets within usable VRAM.
-Add GpuMm::alloc_vram_range and VramBlock to own these exact allocations
-and return their storage to the buddy allocator on drop.
+The debug window is read as the vendor driver does, without halting the
+VCPU. The VCORE registers are defined by their VCORE offset, they can
+only be reached through FIO.
 
-Embed AllocatedBlocks directly as a pinned field of VramBlock and return
-a pinned initializer from alloc_vram_range. This lets a caller embed the
-reservation in its owning object without a separate allocation for the
-AllocatedBlocks wrapper.
-
-Use the buddy allocator's range validation and retain the checks for
-absolute physical address overflow and alignment.
-
-Cc: Alistair Popple <apopple@nvidia.com>
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- drivers/gpu/nova-core/mm.rs      | 12 +++++
- drivers/gpu/nova-core/mm/vram.rs | 84 ++++++++++++++++++++++++++++++++
- 2 files changed, 96 insertions(+)
- create mode 100644 drivers/gpu/nova-core/mm/vram.rs
+ drivers/media/platform/qcom/av1e/av1e_core.c  |   2 +
+ .../platform/qcom/av1e/av1e_vpu_common.c      | 109 ++++++++++++++++++
+ .../platform/qcom/av1e/av1e_vpu_common.h      |   1 +
+ .../qcom/av1e/av1e_vpu_register_defines.h     |  26 +++++
+ 4 files changed, 138 insertions(+)
 
-diff --git a/drivers/gpu/nova-core/mm.rs b/drivers/gpu/nova-core/mm.rs
-index 0818358ab12c..d0b88bc916d9 100644
---- a/drivers/gpu/nova-core/mm.rs
-+++ b/drivers/gpu/nova-core/mm.rs
-@@ -90,6 +90,8 @@ macro_rules! impl_pfn_bounded {
- mod regs;
- pub(super) mod tlb;
- pub(super) mod vmm;
-+#[expect(dead_code)]
-+pub(crate) mod vram;
+diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media/platform/qcom/av1e/av1e_core.c
+index 39b8b2c3d216..44c29ab43910 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_core.c
++++ b/drivers/media/platform/qcom/av1e/av1e_core.c
+@@ -33,6 +33,7 @@ static int av1e_core_vpu_init(struct av1e_core *core, const struct firmware *fw)
+ 	ret = av1e_vpu_init_vpu(core);
+ 	if (ret) {
+ 		dev_err(core->dev, "INIT_VPU failed %d\n", ret);
++		av1e_vpu_dump_status(core);
+ 		/* The VPU interrupts are already enabled */
+ 		goto err_deinit_vpu;
+ 	}
+@@ -40,6 +41,7 @@ static int av1e_core_vpu_init(struct av1e_core *core, const struct firmware *fw)
+ 	ret = av1e_vpu_get_vpu_info(core);
+ 	if (ret) {
+ 		dev_err(core->dev, "GET_VPU_INFO failed %d\n", ret);
++		av1e_vpu_dump_status(core);
+ 		goto err_deinit_vpu;
+ 	}
  
- /// GPU Memory Manager - owns all core MM components.
- ///
-@@ -130,6 +132,16 @@ pub(crate) fn new(
-         })
-     }
+diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c b/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
+index 70ecfc4c6fad..c2ec04f1197d 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
++++ b/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
+@@ -140,6 +140,16 @@ static int av1e_vpu_soft_reset(struct av1e_core *core)
+ 	return ret;
+ }
  
-+    /// Creates an initializer for an exact byte range relative to the buddy allocator's base.
-+    #[expect(dead_code)]
-+    pub(crate) fn alloc_vram_range(
-+        &self,
-+        range: ops::Range<u64>,
-+        align: Alignment,
-+    ) -> impl PinInit<vram::VramBlock, Error> {
-+        vram::VramBlock::new(self.buddy(), range, align)
-+    }
++/* Poll the FIO READY bit */
++static int av1e_vpu_wait_fio_ready(struct av1e_core *core)
++{
++	u32 val;
 +
-     /// Access the [`GpuBuddy`] allocator.
-     pub(crate) fn buddy(&self) -> &GpuBuddy {
-         &self.buddy
-diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/vram.rs
-new file mode 100644
-index 000000000000..948ef0c2cfcd
---- /dev/null
-+++ b/drivers/gpu/nova-core/mm/vram.rs
-@@ -0,0 +1,84 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+
-+//! VRAM allocation.
-+
-+use core::ops::Range;
-+
-+use kernel::{
-+    gpu::buddy::{
-+        AllocatedBlocks,
-+        GpuBuddy,
-+        GpuBuddyAllocFlags,
-+        GpuBuddyAllocMode, //
-+    },
-+    prelude::*,
-+    ptr::{
-+        Alignable,
-+        Alignment, //
-+    }, //
-+};
-+
-+use super::PAGE_SIZE;
-+
-+/// A physically contiguous VRAM allocation.
-+///
-+/// # Invariants
-+///
-+/// `range.start <= range.end`.
-+#[pin_data]
-+pub(crate) struct VramBlock {
-+    #[pin]
-+    _blocks: AllocatedBlocks,
-+    range: Range<u64>,
++	return readl_poll_timeout(av1e_reg(core, AV1E_CONTROL_REG_VPU_FIO_ADDR), val,
++				  FIELD_GET(AV1E_CONTROL_REG_VPU_FIO_ADDR_READY_BMSK, val),
++				  AV1E_REG_READ_SLEEP_US, AV1E_REG_POLL_TIMEOUT_US);
 +}
 +
-+impl VramBlock {
-+    /// Creates an initializer for an exact byte range relative to the buddy allocator's base.
-+    ///
-+    /// Range and alignment validation run when the initializer executes, before reserving VRAM.
-+    pub(crate) fn new(
-+        buddy: &GpuBuddy,
-+        range: Range<u64>,
-+        align: Alignment,
-+    ) -> impl PinInit<Self, Error> {
-+        const PAGE_SIZE_ALIGN: Alignment = Alignment::new::<PAGE_SIZE>();
+ void av1e_vpu_host_int_req(struct av1e_core *core)
+ {
+ 	writel(0x1, av1e_reg(core, AV1E_CONTROL_REG_VPU_HOST_INT_REQ));
+@@ -330,6 +340,105 @@ int av1e_vpu_get_vpu_info(struct av1e_core *core)
+ 	return 0;
+ }
+ 
++/* Print n words, n a multiple of 8, eight to a line */
++static void av1e_vpu_dump_words(struct av1e_core *core, const char *name,
++				const u32 *v, u32 n)
++{
++	u32 i;
 +
-+        let align = if align > PAGE_SIZE_ALIGN {
-+            align
-+        } else {
-+            PAGE_SIZE_ALIGN
-+        };
-+        let base = buddy.base_offset();
-+        // Preparing this initializer retains the allocator without reserving VRAM. Inverted
-+        // ranges use a zero size here and are rejected before the initializer can run.
-+        let blocks = buddy.alloc_blocks(
-+            GpuBuddyAllocMode::Range(range.clone()),
-+            range.end.saturating_sub(range.start),
-+            align,
-+            GpuBuddyAllocFlags::default(),
-+        );
-+
-+        pin_init::pin_init_scope(move || {
-+            if range.start > range.end {
-+                return Err(EINVAL);
-+            }
-+            let start = base.checked_add(range.start).ok_or(EOVERFLOW)?;
-+            let end = base.checked_add(range.end).ok_or(EOVERFLOW)?;
-+            if start.align_down(align) != start {
-+                return Err(EINVAL);
-+            }
-+
-+            Ok(try_pin_init!(Self {
-+                _blocks <- blocks,
-+                // INVARIANT: `range.start <= range.end` was checked above.
-+                range: start..end,
-+            }))
-+        })
-+    }
-+
-+    /// Returns the absolute physical VRAM byte range, including the buddy allocator's base offset.
-+    pub(crate) const fn range(&self) -> &Range<u64> {
-+        &self.range
-+    }
++	for (i = 0; i < n; i += 8)
++		dev_err(core->dev, "%s %02x: %08x %08x %08x %08x %08x %08x %08x %08x\n",
++			name, i, v[i], v[i + 1], v[i + 2], v[i + 3],
++			v[i + 4], v[i + 5], v[i + 6], v[i + 7]);
 +}
++
++/*
++ * Read a VCPU register through the processor debug window. The VCPU is not
++ * halted for it.
++ */
++static u32 av1e_vpu_read_pdbg(struct av1e_core *core, u32 idx)
++{
++	writel(AV1E_CONTROL_REG_VPU_PDBG_IDX_READ_BMSK |
++	       FIELD_PREP(AV1E_CONTROL_REG_VPU_PDBG_IDX_IDX_BMSK, idx),
++	       av1e_reg(core, AV1E_CONTROL_REG_VPU_PDBG_IDX));
++
++	return readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_PDBG_RDATA));
++}
++
++/*
++ * The host control block (it holds the current PC and LR at 0x4 and 0x8),
++ * then the VCPU GPRs and control registers from the processor debug window.
++ */
++static void av1e_vpu_dump_vcpu(struct av1e_core *core)
++{
++	u32 regs[64], i;
++
++	for (i = 0; i < ARRAY_SIZE(regs); i++)
++		regs[i] = readl(av1e_reg(core, AV1E_WRAPPER_TOP_PS_AV1E_BASE + i * 4));
++	av1e_vpu_dump_words(core, "host ctrl", regs, ARRAY_SIZE(regs));
++
++	for (i = 0; i < AV1E_PDBG_NUM_GPRS; i++)
++		regs[i] = av1e_vpu_read_pdbg(core, i);
++	av1e_vpu_dump_words(core, "VCPU GPR", regs, AV1E_PDBG_NUM_GPRS);
++
++	dev_err(core->dev,
++		"VCPU CR0 %08x CR1 %08x ML %08x MH %08x LR %08x PC %08x SR %08x SSP %08x\n",
++		av1e_vpu_read_pdbg(core, AV1E_PDBG_CR0), av1e_vpu_read_pdbg(core, AV1E_PDBG_CR1),
++		av1e_vpu_read_pdbg(core, AV1E_PDBG_ML), av1e_vpu_read_pdbg(core, AV1E_PDBG_MH),
++		av1e_vpu_read_pdbg(core, AV1E_PDBG_LR), av1e_vpu_read_pdbg(core, AV1E_PDBG_PC),
++		av1e_vpu_read_pdbg(core, AV1E_PDBG_SR), av1e_vpu_read_pdbg(core, AV1E_PDBG_SSP));
++}
++
++/*
++ * Indirect read of a VCORE register through the FIO window.
++ */
++static int av1e_vpu_read_fio_data(struct av1e_core *core, u32 addr, u32 *data)
++{
++	int ret;
++
++	/* RW_FLAG clear for a read, FIO takes the VCORE-local offset */
++	writel(addr & AV1E_CONTROL_REG_VPU_FIO_ADDR_FIO_ADDR_BMSK,
++	       av1e_reg(core, AV1E_CONTROL_REG_VPU_FIO_ADDR));
++
++	ret = av1e_vpu_wait_fio_ready(core);
++	if (ret)
++		return ret;
++
++	*data = readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_FIO_DATA));
++
++	return 0;
++}
++
++/* VCORE entropy and VCE status, the raw register values are printed */
++static void av1e_vpu_dump_vcore(struct av1e_core *core)
++{
++	static const u32 addrs[] = {
++		AV1E_VCORE_ENTROPY_DBG_INFO_0,
++		AV1E_VCORE_ENTROPY_DBG_INFO_1,
++		AV1E_VCORE_VCE_CTL_STATUS,
++		AV1E_VCORE_VCE_CTL_ERR_WARNING,
++	};
++	u32 data[ARRAY_SIZE(addrs)], i;
++
++	/* A hung FIO bridge times out every read, give up at the first one */
++	for (i = 0; i < ARRAY_SIZE(addrs); i++) {
++		if (av1e_vpu_read_fio_data(core, addrs[i], &data[i])) {
++			dev_err(core->dev, "FIO read of 0x%x timed out\n", addrs[i]);
++			return;
++		}
++	}
++
++	dev_err(core->dev, "VCORE ENTROPY_DBG_INFO %08x %08x VCE_CTL_STATUS %08x ERR_WARNING %08x\n",
++		data[0], data[1], data[2], data[3]);
++}
++
++/* Dump the VCPU and VCORE state on a boot failure or a firmware fatal error */
++void av1e_vpu_dump_status(struct av1e_core *core)
++{
++	av1e_vpu_dump_vcpu(core);
++	av1e_vpu_dump_vcore(core);
++}
++
+ /*
+  * Bus vote, MMCX/MXC rails, OPP, AV1ECC core GDSC, then clocks. The block
+  * registers are only accessible once all of these are on.
+diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_common.h b/drivers/media/platform/qcom/av1e/av1e_vpu_common.h
+index 9b051889178c..3efcaf4417c0 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_vpu_common.h
++++ b/drivers/media/platform/qcom/av1e/av1e_vpu_common.h
+@@ -16,6 +16,7 @@ void av1e_vpu_init_cmd_io_space(struct av1e_core *core);
+ int av1e_vpu_init_vpu(struct av1e_core *core);
+ int av1e_vpu_deinit_vpu(struct av1e_core *core);
+ int av1e_vpu_get_vpu_info(struct av1e_core *core);
++void av1e_vpu_dump_status(struct av1e_core *core);
+ int av1e_vpu_power_on(struct av1e_core *core);
+ void av1e_vpu_power_off(struct av1e_core *core);
+ 
+diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h b/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
+index f95ee940640a..3627cccbc299 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
++++ b/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
+@@ -82,6 +82,11 @@
+ #define AV1E_WRAPPER_TOP_AV1E_UBWC_RD_BASE		0x40000
+ 
+ #define AV1E_WRAPPER_TOP_PS_AV1E_BASE			0x100000
++#define AV1E_CONTROL_REG_VPU_FIO_ADDR			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x20)
++#define AV1E_CONTROL_REG_VPU_FIO_ADDR_READY_BMSK	0x80000000
++#define AV1E_CONTROL_REG_VPU_FIO_ADDR_RW_FLAG_BMSK	0x10000
++#define AV1E_CONTROL_REG_VPU_FIO_ADDR_FIO_ADDR_BMSK	0xffff
++#define AV1E_CONTROL_REG_VPU_FIO_DATA			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x24)
+ #define AV1E_CONTROL_REG_VPU_VINT_REASON_CLR		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x34)
+ #define AV1E_CONTROL_REG_VPU_VINT_REASON_CLR_CMD_DONE_BMSK	0x8000
+ #define AV1E_CONTROL_REG_VPU_VINT_REASON_CLR_DBG_MSG_NOTIFY_BMSK	0x2000
+@@ -138,6 +143,27 @@
+ #define AV1E_GET_VPU_INFO_RET_CONF_TYPE			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x320)
+ #define AV1E_GET_VPU_INFO_RET_PRODUCT_ID		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x324)
+ #define AV1E_GET_VPU_INFO_RET_CUSTOMER_ID		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x328)
++#define AV1E_CONTROL_REG_VPU_PDBG_IDX			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x604)
++#define AV1E_CONTROL_REG_VPU_PDBG_IDX_READ_BMSK		0x200
++#define AV1E_CONTROL_REG_VPU_PDBG_IDX_IDX_BMSK		0xff
++#define AV1E_CONTROL_REG_VPU_PDBG_RDATA			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x60c)
++
++/* VCPU registers in the processor debug window, the GPRs are 0 to 15 */
++#define AV1E_PDBG_NUM_GPRS				16
++#define AV1E_PDBG_CR0					16
++#define AV1E_PDBG_CR1					17
++#define AV1E_PDBG_ML					18
++#define AV1E_PDBG_MH					19
++#define AV1E_PDBG_LR					21
++#define AV1E_PDBG_PC					22
++#define AV1E_PDBG_SR					23
++#define AV1E_PDBG_SSP					24
++
++/* VCORE registers, reached only through the FIO window by their VCORE offset */
++#define AV1E_VCORE_ENTROPY_DBG_INFO_0			0x4010
++#define AV1E_VCORE_ENTROPY_DBG_INFO_1			0x4014
++#define AV1E_VCORE_VCE_CTL_STATUS			0x5024
++#define AV1E_VCORE_VCE_CTL_ERR_WARNING			0x5028
+ 
+ /* Commands, written to AV1E_CMD_COMMON_COMMAND */
+ #define AV1E_HWIO_INIT_VPU_CMD				0x0001
+-- 
+2.43.0
+
