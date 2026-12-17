@@ -1,85 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513217;
-	b=WsTHCgD4v1TI92V/hmUpGfzX4oPpw12KzoCo0vfTGp2uPtNYdRx17ybL6sPoP8xuEX6A
-	 0A8ygDGOCu6HNNhdvP39Jy96yCIjSmPOoL7KwoIf59CIyYu3KcEEslcsZOM+HQCsl1yjw
-	 6MOZBn8/yFP7L1oB+6vwO9riX/Y0BMRUpL6nS8bs+HO0tOYtkLJxoQBnS4457Wtt0+WlI
-	 pWW/yusMtp17OWSK8DPqbmfXSbCnoIvqIKWKRyFrfT8scW6HDaux+tqsR+pSv6Gt1RlGd
-	 bYKHkY35H+WMwIjlyaSX3XLDCF1vQon1A05KjeTVqKHY6PskbG6f203uBgTlETt9D7w==
+	t=1797513240;
+	b=i2ccbn9rHNIOkqCw+8aAoYT3xVkTETG/HzJcJ2Wqm/VC5K8GAQaB1lb4U7BUjNF1lI5a
+	 kd3hHT/4bYQxpiqC/v85r14z20MfcEsPMQpKfuOa1H2qRn3Pc8Kwm25Zknl/dTAWzbDV4
+	 YNwv8/d4TIrmY61CgID1PLC9Il+5msyFcMgql0Ixw1pxockgGhrnG58VnNzKXHmZ9tkDS
+	 yDU5XhkjssuTNfqdLjqWG8Q6nm6bschzR+JECFXJRN37rBOyZWz1GQprkydZftB1Qb2ge
+	 zy4o7YYKUkivCagFFzSHns9SoTB7chjN/2hgjeHPA1oD1//GsR+xC36gvjlVywLcKLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513217;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=ZSDFhUPExUaG9IpbzcYaCak8jMDesWT42N+DeH8kVk8=;
-	b=pDt9D2tAK78/UvRNMI1Nqrvhqzjo29WIWfIhM23pXk3/oiirVlEX0mWnwmowoZc8iTDa
-	 5JxW5vG9hST8dyS1rA/sF2cd8GUbMIniXglDfdYRIppMsG73HLA1eOq3m0nX2FVTd67kM
-	 UGORjqO0ITqOlgo6Q7E0TugoRcT68n8hBBht4hp3zhOVusmSh3hl6ucBrLYj6mitBcUDY
-	 UW09FqW0JBstRRPT4JMukiY9psDzGKBkYwP4pRBg9S36wLe0D2VV75akaUcHXh5c3TYLy
-	 wLa6ljvG7MPB7CAsUuIoyK0Hn/9K8NSGoatFJJHKvXvEBakYeKBjmXpFgH9oYwwQvAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513240;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=wDVFavIkuigJb/0G7hlLCQl3kp+41vOHGwJIReZVHqw=;
+	b=GYlXhqm0twPNGVKuaIX0Jo7WqDVT+vm3M9M+APOcCs6TJIT96s5FuwSPsDQTXXM7T4Jl
+	 eOI982oSUD+BsAriv74myo/Fw4a8Ce9fIGa3rH+lYDH2TVBv/ztdMAkkNwA8Q4G+MDdn/
+	 ORhBH+GzIVS4Ta8wbdq3Kg2LtUTrXavSUy5thCNF6PodpwWwllbw6/r0qQQ/SUUOinUnE
+	 HM8+I8MXcW8pAeFVH6GZyjExVzku2Cqtix0KSO74w8vWFu34VSjuWBVzq1Ebe4rIFo6Im
+	 3g3qj/S1SYEBx2sxZWqa9w7cbDvKMfL827/PBw0tTSn+dkiXUYmpVWN09dGvSPE7g9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="cEs0/PXq";
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6WWH6vL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 258FE606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 258FE606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84637606A31D;
+	Thu, 17 Dec 2026 13:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=cEs0/PXq
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so7247205e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:13:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1797513215; x=1798118015; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZSDFhUPExUaG9IpbzcYaCak8jMDesWT42N+DeH8kVk8=;
-        b=cEs0/PXqsWemqZjmJvoJwD8Kx/+XUftXgEm/0vTnMOm57v8ZZXTNPz7CRh/vCPLRmz
-         msG7ougUk2W7IY6Y87jrN7hpj5xpRoUNWM8kmB/ct6NhlMAdzhd9SX1YZu3UD+h9Zb6Z
-         Ms1OMCUdm0RdSvVr45YP6/PAJeMgWwPAdFOmR1h5hVetAlKNKT4uPbYz9+w2C6Jd74EF
-         x8IlR3OdPOkRmrxuxjkv1SlcVNUIw50dpB7m2+i/LLlFJLnNgsLdFmkNJ3CApnCWAJ94
-         12SCVNrepWJrjZWqcPs8Pn13MzLcGnPO2Lpj8ZvICMp2zB9hPqP0eaHYiUhsrA2Oh7GR
-         Hy+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797513215; x=1798118015;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZSDFhUPExUaG9IpbzcYaCak8jMDesWT42N+DeH8kVk8=;
-        b=BgS5dSPfxNAQ/KhjMGVYCg2Z9qdQbhdYidcGzBNTwfs2I5EDwzsKB7+V+1h1/VdRaf
-         Tz+plzrhzx55DNAeA1fMN0YK2H9/N1gjmdxLYKFlr6uEnoSWwJhmymgIP6T3Z7Yojiea
-         sjQ+lsxSa/222ecb0/oKyPbaNy8NVLiqBpqmV998+WF5uceinY9CKoYTBXoLVWrvBGZ5
-         KqSqakursaZPd0IGO8v5ZAdRl9fsj5rknNLd+cOwExf14XY6r92G7ksLvs71GQQJ4X5o
-         aJCOIuH72ja78jX6veKoUHYSalrdvo+/tOVFRs7mWGKisUTui9y685o+ZY4g9XomFNQ9
-         nQDA==
-X-Forwarded-Encrypted: i=1; AL+hErG+zp9qwjciuGWYwlUKLLogTnONfCBAAGGLajbwC8+Dnr9voKpoRuvbhWltl8jcqGzWhsJN5BHh6tFvvkg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFG3OFGhefcLR1g+cSd/6VGc4B8lbgogco0wSz4lf2bcEiVLjpX
-	LreJqGHCRZTd4PiIM6M1lDGXDJLcvYJx7Bt1iv8t08b6oPyr9hYDO5V0Z7NJqYmD49k=
-X-Gm-Gg: AZFdTZfEWHva26uz/fxKZkXkvxOqxsOObYpg1WFBOYH+MDNlnebT+Sxw9wMuTMVnKZP
-	7SsOg9Mdv28epm8UGhaaZJVBqynK+PxbZWtUJaB2qK50t6sRKfnJAm2eNCN2Zvw3DI0y8lLrSVv
-	L5JKZYbwPxFq+oQuugIX6ypZx2EyUUIauTTwa4aruW/F6VKD7UHx8iShh9eWscY6sW7TEom4SGf
-	UNxQ9nSP8X/AJHzT2L2vR1eHAulMJZcVMcZg86ZgM23XqDccYb7497Wbd6+cvRGV+/xzWLvfVez
-	9LkiZmROyxuRvtzlDv0dX59Vi9tJccgD9IgbP7FDAnJvv55KUvBEZxYcXzV7eFOfDXeRl6xH18I
-	qALCDyvBf9iOvYWkdlovmIks92qga8l4ofq1zIuVoxhnXP2ig2WQo6mhCtKcEJr3QhnQVsqeUQZ
-	gg5mOJj9cerIbkbrPa6JCIu3HUcIov3b6IpRPOx3EQUyTXlViHR86jCKfO4I1mO89PYQvl0h5t3
-	E6yGrqmDGlUzctJaiPR4MYfR8RO2+PgtbUEPcm/dqIci3hPbZUwQ7AkBmrm8qwwTnZXvF+SIXQ6
-	1UTaSudsQdqbg65utuCi+5FBIJiq197F5Z2UTm9gfCNdq8lwuwy2CO4Hdtm5EPTGWqwV4+YqPvT
-	tnD7s4Nd9b5QA+WsKJg==
-X-Received: by 2002:a05:600c:474a:b0:4bc:36c7:7882 with SMTP id 5b1f17b1804b1-4bd9e0ce4a2mr33690755e9.21.1797513214951;
-        Thu, 17 Dec 2026 05:13:34 -0800 (PST)
-Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfc1d61sm174037515e9.7.2026.12.17.05.13.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 05:13:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6WWH6vL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D60611F00936;
+	Thu, 17 Dec 2026 13:13:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797513240;
+	bh=wDVFavIkuigJb/0G7hlLCQl3kp+41vOHGwJIReZVHqw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=O6WWH6vL2OTXCAfcDxO7vPzZDaydeXnXJW9KmQAiGVzy7bE7aYHYPXzxS3h1PkCcj
+	 tfIbf9Mq6KA/fDauevgZjNDEr9eFIhDp1jXh/OUHfsmCD0LlIgOme06p2NeRYtEkd0
+	 q3BtwYVm1eHGcR8fIoA1agf1FIbbpOHypBUXzX7vvFrvqWQcnbm6MS+zMKXeodPZLy
+	 oV0TQ5rooOTvciUFrMSZTynUQ+eVubbSU37SemGzCzp+xpaS8c5wxYH+2BGNsQ8Q/Y
+	 KeMahvmebedWz8vTCe499ltuw35rMcLc2KRUM4cODJoBudEzFY1qmDTFebPIbc0dnA
+	 GQggreWKzPLew==
+Message-ID: <1d2b0181-f3a1-4799-bdf4-e6f22706b0c9@kernel.org>
+Date: Thu, 17 Dec 2026 14:13:47 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,74 +50,172 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 0/5] partial huge: early-reserved, lossless promotion
+ to huge pmd
+To: Olice Zou <zoucaox@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, Zi Yan <ziy@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
+ Baoquan He <baoquan.he@linux.dev>, Youngjun Park <youngjun.park@lge.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-trace-kernel@vger.kernel.org, Olice Zou <olicezou@tencent.com>
+References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Thu, 17 Dec 2026 14:13:33 +0100
-Message-Id: <DNN196H354X1.QDHRCUUFCCFA@linbit.com>
-Cc: <drbd-dev@lists.linux.dev>, <linux-block@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH] drbd: shut down remaining device timers on teardown
-From: =?utf-8?q?Christoph_B=C3=B6hmwalder?=
- <christoph.boehmwalder@linbit.com>
-To: <luob87709@gmail.com>, <philipp.reisner@linbit.com>,
- <lars.ellenberg@linbit.com>, <christoph.boehmwalder@linbit.com>,
- <axboe@kernel.dk>
-X-Mailer: aerc 0.22.0
-References: <20261207073845.508-1-luob87709@gmail.com>
-In-Reply-To: <20261207073845.508-1-luob87709@gmail.com>
+Content-Transfer-Encoding: 7bit
 
-On Mon Dec 7, 2026 at 8:38 AM CET, Bin Luo via B4 Relay wrote:
-> From: Bin Luo <luob87709@gmail.com>
+On 12/17/26 13:17, Olice Zou wrote:
+> This patchset implements early allocation of 2M huge pages with deferred
+> promotion. It was motivated by vLLM workloads where large amounts of memory
+> get pinned, leading to severe memory fragmentation and eventually OOM. To
+> address this problem, the following approach is taken:
+> 
+> 1. Aggregate huge pages early, instead of waiting until the khugepaged
+>    conditions are met and then doing migration. When all 4K pages on the
+>    machine are heavily consumed, khugepaged can no longer allocate 2M huge
+>    pages.
+> 2. Promote to a 2M huge page losslessly, without sending TLB flush IPI
+>    broadcasts, while still guaranteeing TLB coherency across multiple CPUs.
+> 3. When the machine is short on huge pages, perform a huge split after
+>    memory shrink to reduce intra-page fragmentation.
+> 4. Compact multiple partial huge pages that are in a half-filled state to
+>    free up 2M huge pages (TODO).
+> 
+> Real-world test results in production:
+> 1. The supply rate of 2M huge pages increased by 30%.
+> 2. Machine-wide memory fragmentation dropped by 50%.
+> 
+> Core implementation:
+> 
+>     write(0x200000, 0, 14)
+> 	     |
+> 	     V
+> 	------------
+> 	| pmd none | ---> partial fault -> 1. allocate pmd with partial flag
+> 	------------                       2. allocate huge folio
+> 	     |                             3. set pte0 with swap partial and
+> 	     V				      map folio index 0 page
+> 	other fault
+>     -------------------------------------
+>     |pte0 swap| null | null | ... | null| <=  512 ptes
+>     -------------------------------------
+> 		    |   page fault in index 2
+> 		    V   folio_page()
+>     ------------------------------------
+>     |pte0 swap| null | pte | ... | null|  <=  partial folio fault map
+>     ------------------------------------
+> 		    |   page fault in index 2
+> 		    V   map the offset page by folio_page(folio, index);
+>     ------------------------------------
+>     |pte0|pte1|pte2||pte3| ... | pte511| <=  512 pages of huge folio mapped
+>     ------------------------------------
+> 		    |
+> 		    V  later it will be lazy transferred into a huge pmd
+>                 ----------
+>                 |huge pmd|
+>                 ----------
+> 
+> Olice Zou (5):
+>   mm: thp: add PARTIAL_THP base operation and configuration
+>   mm:thp:partial: add partial large folio fault and partial huge pmd
+>     transfer
+>   mm:thp:partial: support transfer huge pmd
+>   mm: thp: partial: support deferr split partial huge
+>   mm: thp: partial: fixed some pte leaks of partial folio
+> 
+> arch/x86/include/asm/pgalloc.h       |  18 +
+>  arch/x86/include/asm/pgtable.h       |  21 +
+>  arch/x86/include/asm/pgtable_types.h |   5 +
+>  include/linux/huge_mm.h              |  31 ++
+>  include/linux/page-flags.h           |  16 +
+>  include/linux/rmap.h                 |   8 +
+>  include/linux/swap.h                 |  10 +-
+>  include/linux/swapops.h              |  20 +
+>  include/trace/events/mmflags.h       |   9 +-
+>  mm/Kconfig                           |  17 +
+>  mm/huge_memory.c                     | 764 +++++++++++++++++++++++++++
+>  mm/madvise.c                         |  14 +
+>  mm/memory.c                          | 113 ++++
+>  mm/mremap.c                          |  11 +
+>  mm/rmap.c                            |  74 ++-
+>  15 files changed, 1127 insertions(+), 4 deletions(-)
 
-[...]
+Hi,
 
-> Fixes: b411b3637fa7 ("The DRBD driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
-> ---
->  drivers/block/drbd/drbd_main.c |  2 ++
->  drivers/block/drbd/drbd_nl.c   | 10 ++++++++++
->  2 files changed, 12 insertions(+)
->
-> diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_mai=
-n.c
-> index 111111111111..222222222222 100644
+please explain to me why THP maintainers and reviewers should dedicate even a
+second in these busy times in looking a hacked up, way to big RFC implementation
+from some random person that never contributed to MM before?
 
-What's going on with this patch? Obviously, it doesn't apply.
-Please resend a proper patch, thanks.
+Especially just before a well earned break?
 
-> --- a/drivers/block/drbd/drbd_main.c
-> +++ b/drivers/block/drbd/drbd_main.c
-> @@ -2163,6 +2163,8 @@ void drbd_destroy_device(struct kref *kref)
-> =20
->  	timer_shutdown_sync(&device->request_timer);
->  	timer_shutdown_sync(&device->start_resync_timer);
-> +	timer_shutdown_sync(&device->resync_timer);
-> +	timer_shutdown_sync(&device->md_sync_timer);
-> =20
->  	/* paranoia asserts */
->  	D_ASSERT(device, device->open_cnt =3D=3D 0);
-> diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
-> index 333333333333..444444444444 100644
-> --- a/drivers/block/drbd/drbd_nl.c
-> +++ b/drivers/block/drbd/drbd_nl.c
-> @@ -4486,6 +4486,16 @@ static enum drbd_ret_code adm_del_minor(struct drb=
-d_device *device)
->  		_drbd_request_state(device, NS(conn, C_WF_REPORT_PARAMS),
->  				    CS_VERBOSE + CS_WAIT_COMPLETE);
-> =20
-> +		/*
-> +		 * Stop all device timers before flushing sender_work so a
-> +		 * firing timer (notably resync_timer) cannot queue device
-> +		 * work onto connection->sender_work after the flush.
-> +		 */
-> +		timer_shutdown_sync(&device->request_timer);
-> +		timer_shutdown_sync(&device->start_resync_timer);
-> +		timer_shutdown_sync(&device->resync_timer);
-> +		timer_shutdown_sync(&device->md_sync_timer);
-> +
->  		/* If the state engine hasn't stopped the sender thread yet, we
->  		 * need to flush the sender work queue before generating the
->  		 * DESTROY events here. */
+You are correct, it doesn't make any sense.
 
+So happy holidays and /me marks thread as read.
+
+-- 
+Cheers,
+
+David
