@@ -1,78 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.68
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533382;
-	b=N/955PLoSZOu6+Ff1gV9CNPYhm938RpZHCnLxWgyCmDdmVoxspuMJ3vqLHMVnY6bxhH+
-	 Bpyxr0M5Dj00XmE9K8f5v0EhIRQEbWM+/baQ4n7zRCwQ4MHoD7aWCKp3VdHMny+q9yu/+
-	 shgriF0JZ5hBuHIb+u2YMXp/4B9agGXgQsmjm9pFrpdvzclPu5S+FDv1qFuV5a4lsM4m8
-	 HrpM+68MCMwuAao1t5PkkYOXCJpvSUxl6fzw2S3PWEUCwvdwT/n3QrsXr2k57pPLLnHqE
-	 G4NPOS0DKzgnLU9PuDiXP+pNcStaD1ZiKPZKDZ4H9AhRKfQbq9bthHn1CPOTaC8INBw==
+	t=1797533389;
+	b=TSOxJP29poPDfMU+dXKr+pY37hlpm/vD2TfMZNHsiF6I9NbhIKPfAidoBWfMWvzxZgeI
+	 rJZFAy2YhDG+S1TUZzSoZ/UuzowbUtqb3Z2m3lgc62wOHIaiWYpOcs53Kof/JvEkOkJ5d
+	 3+4uhsCN+8HJnfe94epN8u54uH54mCpWpZ4JJdo9BgiI+2cWbzOuirCem+R0wOGKYn4Ey
+	 zxd0wuFeAk4CWJ+Kd60q918tGw4n6kcVvYUR1eDLpydBMxmHdsIA1Pb1GS7MICAmVBu/t
+	 oPTj3s3OKaqBggX8cRilkzgeQpw0W3EvROsv1+g0a2+IBoZVeglqprEUPvxJbOsN0Gg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533382;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SO51AudDkxBfKxWApy+xJssioiop2uu+CjNEXwu6PAQ=;
-	b=z9UzgUQfDPXaLRsoqa7yZGD+g8shzSJN+FI0mzcy/J6vIbR/hnp13x5Ndn8iw8TWSwhx
-	 UMwE/Mf2AomMZZtl2k+a8Jd8BeWgEbRHCosW5gW+jGWgmKROL5joq7UsdOfT9u9izK6ZB
-	 uEkPWx8Xny8FHBebazuBOMu3jXAftUtqFb9NcmiPJ3cb/AsMBEu6M++5TBCBVhb8XnGUN
-	 RbNQK0b4rqj5XCyQp8lGYTP9tUz3HA6yut7s7IpcaZQNmdQ5+ugNJBFHNSrfjWH+RRcbR
-	 81p/YzraEuoTqo8COnd/VP0gP2GE0aphHb58V5KOpTDxcmxELEp9rkqdRtESIgvf25A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533389;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=o3AQ6+iratiMiU/Ayqo26WIwZnqTIV6Z5Nl2CZI5+rQ=;
+	b=BCMS/yMPBy9vpKl3Y5ztinOTwFslsdI2ogVpON5ZECOdysqBXbSaTZQwcOqF+oURQ/01
+	 8vQxbdc5MTsG1NENIfYxze7lU6+RUvfS19tczu50wzwDdFwLYj+zBZF0mzOAs527LxWxW
+	 Fae0SPp/YooHwxjE0MxOMXJqbNZUO7Z353Vf0/pfXMj+z6StW5XN8t1xt1/kVZwIfiawL
+	 KZ5lpi7C1JazJtlJd05bz5Bxwi4CorAnHS/lczIm7PdSfiBnuX+h7exdoUVSJzZUMEr0h
+	 AFBNrN8vdmneoKAIT/ljP64IqJ4zPpVvwITM8cHODN0GuinLQgiHy2WMKoQlpHXlYyQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrA6zQEh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hAGaV249;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.68
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012068.outbound.protection.outlook.com [52.101.53.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F066071272;
-	Thu, 17 Dec 2026 18:49:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA7A46073412;
+	Thu, 17 Dec 2026 18:49:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA7A46073412
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrA6zQEh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797533381;
-	b=IGSkvWf9mnMOeD5x167b2JI/opCjwskKhstb3d56L9gK2mGHF6/3+GJ1wR4f7Rrr/1kj
-	 L8KBLAwypJgyQt2iqMomiZ6U85THlqi5denEBjb/ZTmgdoUfzxl5Z19240mp3+8BAng/C
-	 RvAT6nOc74c75aSrkVXq85LJDzysyTaQzrMRE/6c0Dni+GKw94hq+NIHierwquVU88Pvu
-	 OMuiHfm5lvSliWpbWh4eQKCNHu8iQ6k+bt7dQ+PVuKacb66w5MKPzwDpsKsKq1UJVjkh1
-	 H5IBQ/hgBigebsKwNJHPxAMEyD7PnKF/ClN0A9wMpWB3zC1oLOxxK/89ALq4MoCPZlw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533381;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SO51AudDkxBfKxWApy+xJssioiop2uu+CjNEXwu6PAQ=;
-	b=fYw6KxZsrTR32L2G6QrKopAyxoT2+Q91OSAHYMOGZfO7FBcszSY2zdympWWPu/umRylS
-	 7D0qq1qiufPqBOov+fAOmNlrMbJv8mfXuxQduACe4ZIdMWyvgISRS2cjLaliIJnWwvchO
-	 MzkQzYiYb96psEQe++ZOqJAHnrGBpcsBWEMBDnoamtzcGQio0aDYeQEU9lI2ajAtqEb29
-	 IQCrdjh049JqZytXNpYuMZQax7ggoVT2VN/m7gkbSVFajxrgV9K8P8Hr5nGGqditMedMI
-	 lAfXQYWnhfMx9VCjfJlpvQWj1+f2pQ3DU9nmdR1mNy8FGtFVWGM8yh7f0jjx7S4wK5g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E18A81F00AFE;
-	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533381;
-	bh=SO51AudDkxBfKxWApy+xJssioiop2uu+CjNEXwu6PAQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DrA6zQEhNbJbDaXoXJr9vwo2tdvqrKI3DbgbYgj0BzjR/PQn4xSyakwJRj2yWSE1d
-	 7kbY+23iYHH5KarZvTbWDlssySLdH2zGNjUD2xpU80FJtGOtPvEUPXKYW9XfQUtUuV
-	 oHflwQQHVUd29F5W37ubZZlDuiNA4muHNiNl9LOm59hdqjA/DAh5wDPbYlEZuQ5oCE
-	 4r3gp+zNTKmC9lWH+LSmBEaBUznwCszlAkYUrM0QW4DyJD7/VMD3x6Cb/N9zwO6aWL
-	 eS2wpn+lKC96hMv8P7pRo8wWxrOphRpxSpKD+i77WuX0+L/zwIeRgWN9vue3YBs9YK
-	 IksVeMLfXdQzQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 529CA41237;
-	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
-From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
-Date: Thu, 17 Dec 2026 10:49:10 -0800
-Subject: [PATCH rdma-next v4 12/14] RDMA/core: extended memory registration
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hAGaV249
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HHSamq6zbOKxASiuLkjzCvxdiPSLZyIl11WOgwOaLh3FPlh4CpsYdCJQlQlebc7GQ0UlG2mCcz7AzvJox4eu2DE+xEzEjV9Mxwo9NXiQSygijwNeyCVyqouVQXBOgdjoQROCKwh0qPxml2cNLZBazJnDB4oBjbObuV03XdTTvkf1eK+dN9mjhcvwf6eHxYCS5L0g3LiHLvk4Vk+KfXVV8xnFuFOF9UCJ1oKOYf7dBznx3Hxe66WbNTBZ5n5INSf43LGYstwtdfl9tv+jtkbZAqhbSsmbHaz32DkEee8Q3qeHs3y/S/QECQ2PvnNjrhxr0141iQ4IXBH+g50xDX09vg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=o3AQ6+iratiMiU/Ayqo26WIwZnqTIV6Z5Nl2CZI5+rQ=;
+ b=OJpa9MM66aL8MYCIMrqFFqPOT71JFT3sBlr3eJMI0/Gz2MpI8lU+SAzKwdt04EjAgB1P+yIIfJfblNVbxwSC6B+CIUsuuUeh9xwygKhY5L+sb/QB4+UOTxPtnrZltUpzQuJqmPL94T/pXGGh3BWd8Lc7mnZQ5nwOwwT8wuhEOU6cNmCL8NQaZ+ZXzSL89Rap5uHdkHq4wJsclS0V8G60GGsz26+ZbathNd9AHDVhjbMjgYLwMjQnF5nWBbsMaCj9S2zzBD4pRDwA6GXkQhKU8YS0rRbV0eC0gj31eS44lv1NsqzX8W18pLGWYGNwNTwwa0UeoR8MCko7uB43YaWhjg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=o3AQ6+iratiMiU/Ayqo26WIwZnqTIV6Z5Nl2CZI5+rQ=;
+ b=hAGaV24949PBkn15+tNa9YdrtkwhdfgUO9PyDF67ushq0cwtpNKB8t50nGAfdmnkZtLnaDZoIH4ptiGya0N/lQcuAKGZlCXXOYiqmpRr1TyrIRjOyGD5xKWepnZi1jzIu4XfODTzoaOcbdaFFam0bCgu/0Ic9+r/L5SLpbaZ/BtGKnqsapMiokJGR7cSrSYM90ektjd6bIWDuekOg+phMD0kJsw81Mo129xQ8vCvCBdZBLhHZXgnuFUB4jE56aR5qiJUMVvaOjohoe0zadBhKehfN7ceSLOCC9HdgyO8ruV2QlBdtAKr9+/nUh6PKLwGgI4aO4Wl9svrn2secoOKwA==
+Received: from MW4P220CA0004.NAMP220.PROD.OUTLOOK.COM (2603:10b6:303:115::9)
+ by IA5PR12MB999275.namprd12.prod.outlook.com (2603:10b6:208:602::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Thu, 17 Dec
+ 2026 18:49:44 +0000
+Received: from SJ1PEPF000037BA.namprd05.prod.outlook.com
+ (2603:10b6:303:115:cafe::24) by MW4P220CA0004.outlook.office365.com
+ (2603:10b6:303:115::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 18:49:42 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ SJ1PEPF000037BA.mail.protection.outlook.com (10.167.244.199) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:49:42 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 10:49:27 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 10:49:12 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v8 16/32] gpu: nova-core: gsp: factor out NVKV payload conversion
+Date: Fri, 18 Dec 2026 00:14:24 +0530
+Message-ID: <5a1b5b94e32f961cfae6be15ca010704e0a372a4.1797530386.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
+References: <cover.1797530386.git.alkumar@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,482 +126,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-uet-ib-core-v4-12-e4e3e9075b44@broadcom.com>
-References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
-In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=15438;
- i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
- bh=7lUXPMUjXPJRg/EQvCMQ+B9d6GHrNbcsJwV+1hqnbz4=;
- b=5PLzHn5qrN+flwCJFpkSPdJcOTuA24OqG6fzMJsCLxnhz43dTW3X8bkhfmOGvPnAXVynk4BI8
- sftehvYJcr+CnZf8mjV6wxNmXFjtmtC0tyFzCe1/Ir757150JWbX70y
-X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
- pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
-X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
- auth_id=1186
-X-Original-From: Eric Davis <eric.davis@broadcom.com>
-Reply-To: eric.davis@broadcom.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037BA:EE_|IA5PR12MB999275:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1ddc82a3-e5cb-4e7d-fc32-08df5c6e8335
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|376014|7416014|1800799024|82310400026|18002099003|22082099003|10067099003|261009223027099003|261102123227099003|261022075727099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|261022105027099003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	8n7Z4VLEd6xS31CC4bsySiI8t8BiM3PKxwEd/joNcEDpY9EAvBNfO6Qe5Qqaz1BeqjQOokrMAgJwLvDSn8iSofcuq26exKC2GFTSpkBi+hbzbqlg2jfSidN1CqBKSMXrvSSKJJ/Ye2JcybhqkM9VWGJFWXGBbpKy+QyCx4N2CpDJRk4vMSmOkrRno5brXbCldjLNuJfUXV2CxFI1YcippUyraWvilmh2l0jOk5nLXxp4DqfB8CxGzwB2qpZcrC5l1O96bdZ5OY71rcqjDjdAxZk4Rvbois7DtGfZxACP18v3B4KVjFzKLLeEGDw03nUQv2Guha4tC1uqWGeBppQs8DtZyUT9RPo+rFv8d06hKGtWw1GjrWLcDHb0CwCBA71WwI2T9aHFEL1iGy1uMCVvp6dLG9mEcQdqh1VXV563NlHfB77uS2Sc25Em+JxGdzRu34bdETCUW3BHfxYI5U6H9tub43BlDgutAYQl3cqXClpM/MhPoERD+LXkDe7sfFtnCOsOdanl8v4FIRdBzfpUtA/zZdcKg3XCwCXd8g7I9XJEvMaZuUrtKkfgIBroDVAaiTnmypRgaZrRjBuI689Fm2vYKqfmsB+AQdiXFHojn9FWASChI4hJgbZwGdje1Bw6iuU1vF1/tD2mZcqe8ToOwYcETEBIjMKJDSJZZivzLHqPACK2WvLTIY3sXjUqUC6FIMxFlQKe16Bwb5AbE1z2oQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(376014)(7416014)(1800799024)(82310400026)(18002099003)(22082099003)(10067099003)(261009223027099003)(261102123227099003)(261022075727099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022105027099003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	Cb7zB8IwRKwMBZDzZyl4wZt1PqSf/gnWkN5BzBxp1OTO78vGplTKnUArYp7cUPKynstg5Z2ToaMeDMkQtakuS85eVS+uLWNytab5v5XUJ3AB48SgBq0A3TzlkWvwJFdgn1CmEIk1KKdX9l+PxwaZjEDHOH9DJSHV6kDj714QkAlq+L1t3Sg2VBP1dM8niAeS6lxaQEQJOwdrHj91H/unF+u3ebnIV5ZV6K6tJjRvV6dAwD3UMVwhn4dDHPf4lk7Ysb0KqKGRMDApe3BH/14u/UO9gADbdRh84q2D7zDU+SfaFQ3rwOn+eOvdnqg7VFrEN253yQeC/LbxxvSKRRA7de6Tyd0GzQIFgh6lAc2WhQ69ubNGjVv/pT8J04NIvQz3cdgbdZzEBJKW8R83cl9yB+uPfxrSp+1LuloX39BuH/TZDXfunmjfjWX0sRK0AX44
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:49:42.7150
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1ddc82a3-e5cb-4e7d-fc32-08df5c6e8335
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037BA.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA5PR12MB999275
 
-From: Eric Davis <eric.davis@broadcom.com>
+From: Zhi Wang <zhiw@nvidia.com>
 
-Memory registration for an unconnected transport may take more than an
-address and an access mask. A job to bind the region to, a key the caller
-chose, or a region carved out of another. None of it fits the write()
-command, so add a device method that takes the wider set of attributes
-and reach it when the ioctl carries any of these new fields.
+Use nvkv_words() to decode GSP_INIT replies and convert the
+little-endian words in place. Make the NVKV module crate-visible
+so vGPU property queries can reuse the helper.
 
-A region bound to a job holds a reference to its job key until it is
-deregistered.
-
-Core now records a region's address and length on the ioctl paths as the
-write() command does, so QUERY_MR reports them for every driver and a
-derived region can be checked against its parent. Keys wider than 32
-bits are returned by the following patch.
-
-Signed-off-by: Eric Davis <eric.davis@broadcom.com>
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- drivers/infiniband/core/device.c              |   1 +
- drivers/infiniband/core/uverbs_cmd.c          |   6 +-
- drivers/infiniband/core/uverbs_std_types_mr.c | 191 +++++++++++++++++++++++++-
- drivers/infiniband/core/verbs.c               |   6 +
- include/rdma/ib_verbs.h                       |  36 +++++
- include/uapi/rdma/ib_user_ioctl_cmds.h        |   5 +
- include/uapi/rdma/ib_user_ioctl_verbs.h       |  10 ++
- 7 files changed, 250 insertions(+), 5 deletions(-)
+ drivers/gpu/nova-core/gsp.rs              |  2 +-
+ drivers/gpu/nova-core/gsp/commands/gmc.rs |  3 ++-
+ drivers/gpu/nova-core/gsp/nvkv.rs         | 20 +++++++++++++++++++-
+ 3 files changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/infiniband/core/device.c b/drivers/infiniband/core/device.c
-index 7eb252098ad1..3569a8e4eb60 100644
---- a/drivers/infiniband/core/device.c
-+++ b/drivers/infiniband/core/device.c
-@@ -3037,6 +3037,7 @@ void ib_set_device_ops(struct ib_device *dev, const struct ib_device_ops *ops)
- 	SET_DEVICE_OP(dev_ops, reg_dm_mr);
- 	SET_DEVICE_OP(dev_ops, reg_user_mr);
- 	SET_DEVICE_OP(dev_ops, reg_user_mr_dmabuf);
-+	SET_DEVICE_OP(dev_ops, reg_user_mr_ex);
- 	SET_DEVICE_OP(dev_ops, req_notify_cq);
- 	SET_DEVICE_OP(dev_ops, rereg_user_mr);
- 	SET_DEVICE_OP(dev_ops, resize_user_cq);
-diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
-index 09d421309bf1..8d2cae3ece4d 100644
---- a/drivers/infiniband/core/uverbs_cmd.c
-+++ b/drivers/infiniband/core/uverbs_cmd.c
-@@ -795,7 +795,11 @@ static int ib_uverbs_rereg_mr(struct uverbs_attr_bundle *attrs)
+diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
+index 038316fa58a8..94a47f09932b 100644
+--- a/drivers/gpu/nova-core/gsp.rs
++++ b/drivers/gpu/nova-core/gsp.rs
+@@ -23,7 +23,7 @@
+ mod fw;
+ mod load_exec;
+ mod logbuffer;
+-mod nvkv;
++pub(crate) mod nvkv;
+ mod regs;
  
- 	mr = uobj->object;
+ use logbuffer::LogBuffers;
+diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+index 927e81b6e624..d713906e01b3 100644
+--- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
++++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+@@ -34,6 +34,7 @@
+         GmcCommandId, //
+     },
+     nvkv::{
++        nvkv_words,
+         Decoder,
+         Encodable,
+         Encoder,
+@@ -137,7 +138,7 @@ impl MessageFromGsp for GspStaticInfo {
+     ///   count or indexed entries exceed the supported table capacity.
+     /// - `ENOMEM` if the words, decoded regions, or FIFO engine IDs cannot be allocated.
+     fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
+-        let words = payload.flush_into_kvvec::<u64>(GFP_KERNEL)?;
++        let words = nvkv_words(payload)?;
  
--	if (mr->dm) {
-+	/* A region bound to a job or to another region can't be re-registered,
-+	 * so those bindings can't be lost or bypassed. Userspace deregisters
-+	 * it and registers it again instead.
-+	 */
-+	if (mr->dm || mr->jkey || mr->parent || atomic_read(&mr->usecnt)) {
- 		ret = -EINVAL;
- 		goto put_uobjs;
- 	}
-diff --git a/drivers/infiniband/core/uverbs_std_types_mr.c b/drivers/infiniband/core/uverbs_std_types_mr.c
-index ce6c9aaea95d..265e74dc4d28 100644
---- a/drivers/infiniband/core/uverbs_std_types_mr.c
-+++ b/drivers/infiniband/core/uverbs_std_types_mr.c
-@@ -40,8 +40,13 @@ static int uverbs_free_mr(struct ib_uobject *uobject,
- 			  enum rdma_remove_reason why,
- 			  struct uverbs_attr_bundle *attrs)
- {
--	return ib_dereg_mr_user((struct ib_mr *)uobject->object,
--				&attrs->driver_udata);
-+	struct ib_mr *mr = uobject->object;
-+
-+	/* regions derived from this one still use it */
-+	if (atomic_read(&mr->usecnt))
-+		return -EBUSY;
-+
-+	return ib_dereg_mr_user(mr, &attrs->driver_udata);
- }
+         let decoder = Decoder::new(&words, UnknownKeyPolicy::Ignore);
+         let mut schema = KBox::init(GspInitResponseSchema::init(), GFP_KERNEL)?;
+diff --git a/drivers/gpu/nova-core/gsp/nvkv.rs b/drivers/gpu/nova-core/gsp/nvkv.rs
+index 5338ab323673..64d525b74dd0 100644
+--- a/drivers/gpu/nova-core/gsp/nvkv.rs
++++ b/drivers/gpu/nova-core/gsp/nvkv.rs
+@@ -20,11 +20,29 @@
+ use kernel::{
+     alloc::ArrayVec,
+     bitfield,
+-    num::Bounded, //
++    num::Bounded,
++    prelude::*, //
+ };
  
- static int UVERBS_HANDLER(UVERBS_METHOD_ADVISE_MR)(
-@@ -246,6 +251,11 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_DMABUF_MR)(
- 	mr->device = pd->device;
- 	mr->pd = pd;
- 	mr->type = IB_MR_TYPE_USER;
-+	/* as the write() command does, and a derived region is checked
-+	 * against them
-+	 */
-+	mr->iova = iova;
-+	mr->length = length;
- 	mr->uobject = uobj;
- 	atomic_inc(&pd->usecnt);
+ use crate::bounded_enum;
  
-@@ -266,6 +276,119 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_DMABUF_MR)(
- 	return ret;
- }
- 
-+/* Attributes that an extended MR registration uses. */
-+static const u16 reg_mr_ext_attrs[] = {
-+	UVERBS_ATTR_REG_MR_FLAGS,
-+	UVERBS_ATTR_REG_MR_JKEY_HANDLE,
-+	UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE,
-+	UVERBS_ATTR_REG_MR_DERIVE_CNT,
-+	UVERBS_ATTR_REG_MR_REQ_RKEY64,
-+};
++use super::cmdq::gmc::MessagePayload;
 +
-+static bool reg_mr_has_ext_attrs(struct uverbs_attr_bundle *attrs)
-+{
-+	unsigned int i;
++/// Reads the remaining GSP payload as little-endian NVKV words.
++///
++/// # Errors
++///
++/// - `EINVAL` if the payload ends with a partial word.
++/// - `ENOMEM` if the word vector cannot be allocated.
++pub(crate) fn nvkv_words(payload: &mut MessagePayload<'_>) -> Result<KVVec<u64>> {
++    let mut words = payload.flush_into_kvvec::<u64>(GFP_KERNEL)?;
++    for word in &mut words {
++        *word = u64::from_le(*word);
++    }
 +
-+	for (i = 0; i < ARRAY_SIZE(reg_mr_ext_attrs); i++)
-+		if (uverbs_attr_is_valid(attrs, reg_mr_ext_attrs[i]))
-+			return true;
-+
-+	return false;
++    Ok(words)
 +}
 +
-+static int reg_mr_ex_attr(struct uverbs_attr_bundle *attrs, struct ib_pd *pd,
-+			  struct ib_mr_ex_attr *ex)
-+{
-+	u64 caps = pd->device->attrs.device_cap_flags;
-+	int ret;
-+
-+	ret = uverbs_get_flags32(&ex->flags, attrs, UVERBS_ATTR_REG_MR_FLAGS,
-+				 (IB_UVERBS_REG_MR_USER_RKEY |
-+				  IB_UVERBS_REG_MR_IDEMPOTENT_SAFE));
-+	if (ret)
-+		return ret;
-+
-+	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_REG_MR_JKEY_HANDLE)) {
-+		struct ib_jkey *jkey = uverbs_attr_get_obj(
-+			attrs, UVERBS_ATTR_REG_MR_JKEY_HANDLE);
-+
-+		if (IS_ERR(jkey))
-+			return PTR_ERR(jkey);
-+
-+		/* a key acts within the PD it was made on */
-+		if (jkey->pd != pd)
-+			return -EINVAL;
-+
-+		if (!(caps & (IB_DEVICE_MR_JOB_RESTRICTED |
-+			      IB_DEVICE_MR_QP_JOB_RESTRICTED)))
-+			return -EOPNOTSUPP;
-+
-+		ex->jkey = jkey;
-+	}
-+
-+	/* a region carved out of another, execute the range check */
-+	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE)) {
-+		struct ib_mr *parent = uverbs_attr_get_obj(
-+			attrs, UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE);
-+
-+		if (IS_ERR(parent))
-+			return PTR_ERR(parent);
-+
-+		if (parent->pd != pd || parent->type != IB_MR_TYPE_USER)
-+			return -EINVAL;
-+
-+		/* a window stays within its parent's job */
-+		if (parent->jkey &&
-+		    (!ex->jkey || ex->jkey->job != parent->jkey->job))
-+			return -EINVAL;
-+
-+		if ((ex->iova < parent->iova) ||
-+		    (ex->length > parent->length) ||
-+		    ((ex->iova - parent->iova) >
-+		     (parent->length - ex->length)))
-+			return -EINVAL;
-+
-+		ex->parent_mr = parent;
-+	}
-+
-+	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_REG_MR_DERIVE_CNT)) {
-+		ret = uverbs_copy_from(&ex->derive_cnt, attrs,
-+				       UVERBS_ATTR_REG_MR_DERIVE_CNT);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (ex->flags & IB_UVERBS_REG_MR_USER_RKEY) {
-+		if (!(caps & IB_DEVICE_USER_RKEY))
-+			return -EOPNOTSUPP;
-+
-+		ret = uverbs_copy_from(&ex->req_rkey64, attrs,
-+				       UVERBS_ATTR_REG_MR_REQ_RKEY64);
-+		if (ret)
-+			return ret;
-+
-+		/* zero names no key, so it can't be one */
-+		if (!ex->req_rkey64)
-+			return -EINVAL;
-+
-+		if (ex->req_rkey64 > U32_MAX && !(caps & IB_DEVICE_KEY64))
-+			return -EOPNOTSUPP;
-+	} else if (uverbs_attr_is_valid(attrs,
-+					UVERBS_ATTR_REG_MR_REQ_RKEY64)) {
-+		/* a key with no flag to say it is the caller's */
-+		return -EINVAL;
-+	}
-+
-+	/* Idempotent-safe is a property of the key so it can only be asked
-+	 * for on a key the caller chose.
-+	 */
-+	if ((ex->flags & IB_UVERBS_REG_MR_IDEMPOTENT_SAFE) &&
-+	    !(ex->flags & IB_UVERBS_REG_MR_USER_RKEY))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
- static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
- 	struct uverbs_attr_bundle *attrs)
- {
-@@ -276,10 +399,12 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
- 	u32 valid_access_flags = IB_ACCESS_SUPPORTED;
- 	u64 length, iova, fd_offset = 0, addr = 0;
- 	struct ib_device *ib_dev = pd->device;
-+	struct ib_mr_ex_attr ex = { .fd = -1 };
- 	struct ib_dmah *dmah = NULL;
- 	bool has_fd_offset = false;
- 	bool has_addr = false;
- 	bool has_fd = false;
-+	bool has_ext;
- 	u32 access_flags;
- 	struct ib_mr *mr;
- 	int fd;
-@@ -293,6 +418,10 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
- 	if (ret)
- 		return ret;
+ mod encode;
+ pub(crate) use encode::*;
  
-+	has_ext = reg_mr_has_ext_attrs(attrs);
-+	if (has_ext && !ib_dev->ops.reg_user_mr_ex)
-+		return -EOPNOTSUPP;
-+
- 	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_REG_MR_ADDR)) {
- 		ret = uverbs_copy_from(&addr, attrs,
- 				       UVERBS_ATTR_REG_MR_ADDR);
-@@ -318,7 +447,8 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
- 	}
- 
- 	if (has_fd) {
--		if (!ib_dev->ops.reg_user_mr_dmabuf)
-+		/* an extended registration hands the fd to reg_user_mr_ex */
-+		if (!has_ext && !ib_dev->ops.reg_user_mr_dmabuf)
- 			return -EOPNOTSUPP;
- 
- 		/* FD requires offset and can't come with addr */
-@@ -358,7 +488,27 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
- 	if (ret)
- 		return ret;
- 
--	if (has_fd)
-+	if (has_ext) {
-+		ex.addr = addr;
-+		ex.length = length;
-+		ex.iova = iova;
-+		ex.access_flags = access_flags;
-+		ex.dmah = dmah;
-+		if (has_fd) {
-+			/* -1 already names host memory to the driver */
-+			if (fd < 0)
-+				return -EBADF;
-+			ex.fd = fd;
-+			ex.fd_offset = fd_offset;
-+		}
-+
-+		ret = reg_mr_ex_attr(attrs, pd, &ex);
-+		if (ret)
-+			return ret;
-+
-+		mr = pd->device->ops.reg_user_mr_ex(pd, &ex,
-+						    &attrs->driver_udata);
-+	} else if (has_fd)
- 		mr = pd->device->ops.reg_user_mr_dmabuf(pd, fd_offset, length,
- 							iova, fd, access_flags,
- 							dmah, attrs);
-@@ -373,12 +523,28 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
- 	mr->device = pd->device;
- 	mr->pd = pd;
- 	mr->type = IB_MR_TYPE_USER;
-+	/* as the write() command does, and a derived region is checked
-+	 * against them
-+	 */
-+	mr->iova = iova;
-+	mr->length = length;
- 	mr->uobject = uobj;
- 	atomic_inc(&pd->usecnt);
- 	if (dmah) {
- 		mr->dmah = dmah;
- 		atomic_inc(&dmah->usecnt);
- 	}
-+
-+	/* hold a reference to the job key, deregistration will drop it */
-+	mr->jkey = ex.jkey;
-+	if (ex.jkey)
-+		atomic_inc(&ex.jkey->usecnt);
-+
-+	/* and to the region this one was derived from */
-+	mr->parent = ex.parent_mr;
-+	if (ex.parent_mr)
-+		atomic_inc(&ex.parent_mr->usecnt);
-+
- 	rdma_restrack_new(&mr->res, RDMA_RESTRACK_MR);
- 	rdma_restrack_set_name(&mr->res, NULL);
- 	rdma_restrack_add(&mr->res);
-@@ -529,6 +695,23 @@ DECLARE_UVERBS_NAMED_METHOD(
- 	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_REG_MR_RESP_RKEY,
- 			    UVERBS_ATTR_TYPE(u32),
- 			    UA_MANDATORY),
-+	UVERBS_ATTR_FLAGS_IN(UVERBS_ATTR_REG_MR_FLAGS,
-+			     enum ib_uverbs_reg_mr_flags,
-+			     UA_OPTIONAL),
-+	UVERBS_ATTR_IDR(UVERBS_ATTR_REG_MR_JKEY_HANDLE,
-+			UVERBS_OBJECT_JKEY,
-+			UVERBS_ACCESS_READ,
-+			UA_OPTIONAL),
-+	UVERBS_ATTR_IDR(UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE,
-+			UVERBS_OBJECT_MR,
-+			UVERBS_ACCESS_READ,
-+			UA_OPTIONAL),
-+	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_REG_MR_DERIVE_CNT,
-+			   UVERBS_ATTR_TYPE(u32),
-+			   UA_OPTIONAL),
-+	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_REG_MR_REQ_RKEY64,
-+			   UVERBS_ATTR_TYPE(u64),
-+			   UA_OPTIONAL),
- 	UVERBS_ATTR_UHW());
- 
- DECLARE_UVERBS_NAMED_METHOD_DESTROY(
-diff --git a/drivers/infiniband/core/verbs.c b/drivers/infiniband/core/verbs.c
-index b74fa9049403..d7957f095eb5 100644
---- a/drivers/infiniband/core/verbs.c
-+++ b/drivers/infiniband/core/verbs.c
-@@ -2393,6 +2393,8 @@ int ib_dereg_mr_user(struct ib_mr *mr, struct ib_udata *udata)
- 	struct ib_pd *pd = mr->pd;
- 	struct ib_dm *dm = mr->dm;
- 	struct ib_dmah *dmah = mr->dmah;
-+	struct ib_jkey *jkey = mr->jkey;
-+	struct ib_mr *parent = mr->parent;
- 	struct ib_sig_attrs *sig_attrs = mr->sig_attrs;
- 	int ret;
- 
-@@ -2405,6 +2407,10 @@ int ib_dereg_mr_user(struct ib_mr *mr, struct ib_udata *udata)
- 			atomic_dec(&dm->usecnt);
- 		if (dmah)
- 			atomic_dec(&dmah->usecnt);
-+		if (jkey)
-+			atomic_dec(&jkey->usecnt);
-+		if (parent)
-+			atomic_dec(&parent->usecnt);
- 		kfree(sig_attrs);
- 	}
- 
-diff --git a/include/rdma/ib_verbs.h b/include/rdma/ib_verbs.h
-index 4676102a74d0..6f664c28b8ae 100644
---- a/include/rdma/ib_verbs.h
-+++ b/include/rdma/ib_verbs.h
-@@ -2085,6 +2085,13 @@ struct ib_mr {
- 		struct list_head	qp_entry;	/* FR */
- 	};
- 
-+	/* the job this region is restricted to, NULL if it is unrestricted */
-+	struct ib_jkey	  *jkey;
-+	/* the region this one was derived from, NULL if registered fresh */
-+	struct ib_mr	  *parent;
-+	/* regions derived from this one that are still registered */
-+	atomic_t	   usecnt;
-+
- 	struct ib_dm      *dm;
- 	struct ib_sig_attrs *sig_attrs; /* only for IB_MR_TYPE_INTEGRITY MRs */
- 	struct ib_dmah *dmah;
-@@ -2099,6 +2106,28 @@ struct ib_mr {
- 	struct rdma_restrack_entry res;
- };
- 
-+struct ib_mr_ex_attr {
-+	u64			addr;
-+	u64			length;
-+	u64			iova;
-+	u32			access_flags;	/* enum ib_access_flags */
-+	u32			flags;		/* enum ib_uverbs_reg_mr_flags */
-+	int			fd;		/* -1 = host memory addr */
-+	u64			fd_offset;
-+	struct ib_dmah		*dmah;
-+	/* bind the region to a job, NULL leaves it unrestricted */
-+	struct ib_jkey		*jkey;
-+	/* carve/derive the region out of this one, NULL registers fresh. The
-+	 * driver refuses a region outside the parent's memory, or with access
-+	 * the parent lacks.
-+	 */
-+	struct ib_mr		*parent_mr;
-+	/* how many regions the user expects to derive from this one */
-+	u32			derive_cnt;
-+	/* the key the user chose, valid with IB_UVERBS_REG_MR_USER_RKEY */
-+	u64			req_rkey64;
-+};
-+
- struct ib_mw {
- 	struct ib_device	*device;
- 	struct ib_pd		*pd;
-@@ -2810,6 +2839,10 @@ struct ib_device_ops {
- 	int (*query_comp_cntr_caps)(struct ib_device *dev,
- 				    struct ib_comp_cntr_caps *caps,
- 				    struct uverbs_attr_bundle *attrs);
-+	/* Every op that returns an ib_mr, reg_dm_mr included, returns it
-+	 * zeroed. Core sets only the fields a registration uses and reads
-+	 * the rest, such as dmah and jkey, back on deregistration.
-+	 */
- 	struct ib_mr *(*get_dma_mr)(struct ib_pd *pd, int mr_access_flags);
- 	struct ib_mr *(*reg_user_mr)(struct ib_pd *pd, u64 start, u64 length,
- 				     u64 virt_addr, int mr_access_flags,
-@@ -2824,6 +2857,9 @@ struct ib_device_ops {
- 				       u64 length, u64 virt_addr,
- 				       int mr_access_flags, struct ib_pd *pd,
- 				       struct ib_udata *udata);
-+	struct ib_mr *(*reg_user_mr_ex)(struct ib_pd *pd,
-+					struct ib_mr_ex_attr *attr,
-+					struct ib_udata *udata);
- 	int (*dereg_mr)(struct ib_mr *mr, struct ib_udata *udata);
- 	/* Report what a QP of the type guarantees, setting comp_mask for each
- 	 * field filled in. Called in process context and may sleep. The core
-diff --git a/include/uapi/rdma/ib_user_ioctl_cmds.h b/include/uapi/rdma/ib_user_ioctl_cmds.h
-index 539919a70e75..0b3a8d5b63da 100644
---- a/include/uapi/rdma/ib_user_ioctl_cmds.h
-+++ b/include/uapi/rdma/ib_user_ioctl_cmds.h
-@@ -374,6 +374,11 @@ enum uverbs_attrs_reg_mr_cmd_attr_ids {
- 	UVERBS_ATTR_REG_MR_FD_OFFSET,
- 	UVERBS_ATTR_REG_MR_RESP_LKEY,
- 	UVERBS_ATTR_REG_MR_RESP_RKEY,
-+	UVERBS_ATTR_REG_MR_FLAGS,
-+	UVERBS_ATTR_REG_MR_JKEY_HANDLE,
-+	UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE,
-+	UVERBS_ATTR_REG_MR_DERIVE_CNT,
-+	UVERBS_ATTR_REG_MR_REQ_RKEY64,
- };
- 
- enum uverbs_attrs_create_counters_cmd_attr_ids {
-diff --git a/include/uapi/rdma/ib_user_ioctl_verbs.h b/include/uapi/rdma/ib_user_ioctl_verbs.h
-index 222f126ff22a..d0011f05382f 100644
---- a/include/uapi/rdma/ib_user_ioctl_verbs.h
-+++ b/include/uapi/rdma/ib_user_ioctl_verbs.h
-@@ -305,6 +305,16 @@ struct ib_uverbs_buffer_desc {
- 	__aligned_u64 length;
- };
- 
-+/* Extended memory registration, for devices whose memory keys are 64 bits
-+ * wide and may be bound to a job. See UVERBS_ATTR_REG_MR_FLAGS.
-+ */
-+enum ib_uverbs_reg_mr_flags {
-+	/* REQ_RKEY64 carries the key, rather than the device assigning one */
-+	IB_UVERBS_REG_MR_USER_RKEY		= 1 << 0,
-+	/* the region tolerates a replayed idempotent operation */
-+	IB_UVERBS_REG_MR_IDEMPOTENT_SAFE	= 1 << 1,
-+};
-+
- /* A UET reliable unconnected queue pair number uses all 32 bits:
-  *
-  *	[ absolute 1b | reserved 7b | resource index 12b | PIDonFEP 12b ]
-
--- 
-2.56.1
-
-
