@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514549;
-	b=FhXaheBHiMpX6LfmOTI0jF8gnee7jlio4pl2pe3Bmea3RHas/IpUmpkS2cQc+Q7RHX0C
-	 6An4E1PSpoAQ6bkcyKmK5JPEIlQMcLe7ekUf/2sRHIWpfSaaDF7QII+JMw2/WYCregNqu
-	 gsvJIwm2V/kYLuevMknTuB69+Dey30mMkVXA3Jjtlna4v78pgfv0LkpPtT8wvO91T6NYO
-	 h131dIFmwNEpVY2nSHr//eCvAUUFJg9R7Cm8e7l3VzNPz8lL/+TozIRwI8NQEpFkM78Ot
-	 Ec7jlNRAVoDCml3uwKsdDnxmMUDbId99ebBMUJYcdND2s0YEJ37Te7x3R3CBGrsaU0g==
+	t=1797514658;
+	b=PrFiRVYQxCWVOOR/KuLuhYUGWvR+aCqikpe07uJRb+pJsru3hbeUmIST16FGPeRQVUCY
+	 aN4TE2KPeDtz5Uh8i/zzBM2pjvxlojMWhzG9Jr057eYSHTnKmT6sEchmG7JlZJb+faixS
+	 QvorJeygzzY01wx+cmxWRhxpOZt8ovH825XoWam51Uiudhi+/4T3dvLfcXRLWn1tz2eWe
+	 ZVhO6OwSpcurkGjW87ewF++cwPVYYc5UB+DuXUq9bSM4qESNoxZh4WJd9Tbnz238xx1ac
+	 GZ+owXmPSbXyPOiasdUEgq4Z0UadZNzKBkibfW3+PxASTKATimmuWXrZQU42630sxKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514549;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aX0fLSVhN9d22FGIos0xU7LaLYPUa1eqFVNAdDmYe98=;
-	b=mpAVkU9Gcz3YbZ50pRDUjnsfpw+Vn3cwh0OyPZUXAcBbdRKirIgozrMRRBsCDuCdZgET
-	 es1NJBhW8SD0HIdAw4zYs/mtMJQlREKbV35w6yskj3WbyDLXpZWw6uZpvLGTOznuKoqDV
-	 uA/MGG07GbjQRZgH4gnqHRxQfVGPcVzvw8roG0CrC9NdVORLJHwd2uUWNeCF42fdamI0F
-	 cM/A/abtwIFUGMIuwvMK8UJYDcNfGAMAzMzPEpQufcpxInQlCXd4m4vONETV/EEkPyetS
-	 wkoWuMqr6Sxbhce1lUh+tjtZUEwquk7AW8DpNf1u0rXN50oI+XadvRgG90B3eDVbbhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514658;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ixOt49fcF6iULwHyWWJGUyPWC4bCoYky4zr3IzJpU/0=;
+	b=Jm4XY4rkfsk0GNlZVJk3Gdod6MglvLNhT/KGdcA28D4tKubAn0T6nUVnHjMzGjd0UsIe
+	 GxZ9XYdc+0utghwGnRhzIZnPH+OYP/Xf0SVE1lI7CTxSpVSH5s9H35yqp0dcSVyYFWFvP
+	 zXXAWppZNp8JYAsCOx1Q9j5AQ+4hLZl30ZjcNiWKOGlYo++Y7Vm6LQ+rae+qq7SqLsCPq
+	 kU+MKBOhunYvFU6S+gr6PLTKbfNSJdSGjsiU3V9OlhjhC5qoseUPpACCG38KrGfStyr39
+	 HXYbe+ZkLP6OqkV0qk77YbR4D7lWV0uyxtleVz8+2uwrz+exPORw5nU+O4FKma1gj2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XRevZcim;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsRNDFYM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CB3606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81CB3606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2732606A32E;
+	Thu, 17 Dec 2026 13:37:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XRevZcim
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b439e37813so427260a91.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:35:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797514549; x=1798119349; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aX0fLSVhN9d22FGIos0xU7LaLYPUa1eqFVNAdDmYe98=;
-        b=XRevZcimBP72rTys+LT/H/3zSNkT1eO41ikgoOTw8jvC+L+R4XqQmhEqlHuuGMtNJW
-         pDvP9M3eGn1f5ULO7eLAvlrjjaVFpH0g61IYear8w+OIGhW3Ne02Phmk3FDletUQoDHf
-         CJPd+xjPMEFzjvg7w86vk+z2JrEHTlaQYkM/aXQgyddvUpWzzETj7NDdKXIrMRS3t+h4
-         asOSZI+a7VNdpvs9CTRRAHZR457D9GeGQ1wVju36mTjNQlYiLG5ucF7EjGU7KsEJc+pi
-         lWFFK4gsU9MRi8rmmYGk4EkHqx2FNLuzUAonuWccASjl3onIw3yIPG2cdCsjB0WqBEhp
-         TygQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797514549; x=1798119349;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aX0fLSVhN9d22FGIos0xU7LaLYPUa1eqFVNAdDmYe98=;
-        b=Eu9dOlF1h3gxhCOZqVNDGh12s/hamcgcW/U13JtHsHuoKR/6QiYQMia1X5f/9tByh2
-         PHtvRpZ/HorDj+ZqV+/KRApmAChBPKTgnidaFTle2cbL+YcDsMWXUDewLZr7jYza7U2b
-         OYiu6wNhacqbC2Aqe6TPHsFI00UFbxh/AYWV1y92WeeVyo2X9dXHAOuCFixAGGd3AC2E
-         uZqxZzEXP8pZfLMTJtahzRlA2P3O32ICnqwFMV15GA1p4pcSvCVmki1wgbOvBBzAiNjv
-         TVfesRP3TqHG1M9GbpaHUMBApJTz57Qso+b+3OZCNSAsBnRIgcJmKUZbq/LpLZxOHruB
-         JSXA==
-X-Forwarded-Encrypted: i=1; AL+hErHkn7TSQz0qbe1cYNuTBurMum6gc/aGpXWydc6H2PynoAqgdJ/gZGJPXahxkyCKDCqauf8hIK6bqOQxtZQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8CFgi66EKRAYjc+NX7mK0VkmAJP9oJVHKV3+ujWZo0i8M9NmC
-	vF8QpFf5sWU0mzbx6Q8cQp8aeh8Vqp/37uSThg/MNtHjV9y8Xlv9GGmTUPX9iQ==
-X-Gm-Gg: AZFdTZc8xEjzZN6+VgM8YHF2gt7B9o+8wJCMQ+Pe7M32u7KcLgnVFPbyg9uEDptCuET
-	MyU++3q9oR37WijY46h2T+RoXpNulBsYsv+1myzI25NcovFYrZlZqmwRhRv0xiBuZvZy/MjdlIc
-	Ud5bhLP5DOPqxj7In/I9fj50XARqCy1JxMJpet6wiOwQiJZ+qfMrKWPZEYZ8/ZrVQJVw8g2cm/E
-	/HDOLcQMoPJ7v+KEqycVxWM1PQc2Vu/hV7qhcYQaCrX5WWDX/iFIE3LlTQD07RhxLC4/MQQAeRE
-	QvAAo5Ylw9INee9TNb4FSnuHeTqCJYSW+J2MQa/AjBufKAngCrN9cQGP9Dve4DV2enlr0bWX2+i
-	Fk/9vGNYHNmfdw9qk//ovLuWglpnK03yYzXiUM6CXb2+OFVfCu58GgaEAEiMoSvH6o1TAS9L3PF
-	7lUer64fze10A9llTROXeyrh3wnjP+iKkLQbUX8q4UQcxS8lFY/V9Afawg9ptzO6wKz8lUpObZL
-	P6bKa0Y1WPX3YGwb6Qy0bBvC46riNn4M0Q2U+udiHY0ZQpKaAnp6oc7fpAwlTs75Ubaux1aqbXD
-	ScrISkIHvTBLqYEiHCY/rNamjxaIiH1LPdLTQ8I1S4x9GVYH9dbHJkvnHbg9Qb0W/luPmK76ZWh
-	q5XOk9Rk=
-X-Received: by 2002:a17:90b:48d0:b0:3b8:a67d:ba5f with SMTP id 98e67ed59e1d1-3b96fe3773bmr1381984a91.15.1797514548864;
-        Thu, 17 Dec 2026 05:35:48 -0800 (PST)
-Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4acesm16539148a91.7.2026.12.17.05.35.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 05:35:48 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Keisuke Tsukuda <tkdkei@outlook.jp>,
-	Neill Kapron <nkapron@google.com>,
-	Jinning Zhang <25031212117@stu.xidian.edu.cn>,
-	Bin Yu <byu@xidian.edu.cn>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+87802e8946bb3ca6c325@syzkaller.appspotmail.com
-Subject: Re: [PATCH v4 2/2] usb: gadget: uvc: resolve linked string IDs at bind time
-Date: Thu, 17 Dec 2026 13:35:27 +0000
-Message-ID: <20261217133527.107053-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216135805.479819-3-26031212468@stu.xidian.edu.cn>
-References: <20261215094111.20760-1-tkdkei@outlook.jp> <20261216135805.479819-1-26031212468@stu.xidian.edu.cn> <20261216135805.479819-3-26031212468@stu.xidian.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsRNDFYM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CF6B1F00936;
+	Thu, 17 Dec 2026 13:37:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797514657;
+	bh=ixOt49fcF6iULwHyWWJGUyPWC4bCoYky4zr3IzJpU/0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=bsRNDFYMSI8QcAIFTilQdMwKZ/yJAd5WfH9nK4O6i4PH00ltoSm5d802hxsqBZLLC
+	 V8iYkXj2BOrV0clo0ria1uuPFuXTyC4SyPhbciVbD6iSzPrIyglbk6HMdLk4abXEgz
+	 tJ1++q7iN0Zs2AH3yDby2cRr5m4n8DqiDitSDFxNyQft2EEuPqDkgueDy1nJwrNmME
+	 5KBaVTjcrDbYc0qs4IZliOXoDxBcVuYu1zeM5rkbbh49rgfRBTn3y8nmdlhv9gPnhT
+	 Vxdfde/4yqFRR+iedy/TFZrcuid6FUhvsSz5UrzKtwRz3PlzJNeB4nQoYWQbrd85ap
+	 PHU0jw6imMjcA==
+Message-ID: <00151f39-6685-4a05-9074-e092b1c9b442@kernel.org>
+Date: Thu, 17 Dec 2026 13:37:29 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,29 +51,297 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 2/3] resolve_btfids: drop non-percpu DATASEC
+To: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
+ linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org
+Cc: Aaron Tomlin <atomlin@atomlin.com>, Alexei Starovoitov <ast@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Jiri Olsa <jolsa@kernel.org>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Omar Sandoval <osandov@osandov.com>,
+ Petr Pavlu <petr.pavlu@suse.com>, Sami Tolvanen <samitolvanen@google.com>,
+ Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>
+References: <20261217083203.680771-1-stephen.s.brennan@oracle.com>
+ <20261217083203.680771-3-stephen.s.brennan@oracle.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261217083203.680771-3-stephen.s.brennan@oracle.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Haoli,
+On 12/17/26 8:31 AM, Stephen Brennan wrote:
+> When global_var is enabled by pahole, DATASECs are emitted for
+> non-percpu sections. The percpu DATASEC is required for the verifier in
+> the kernel, but the other DATASECs only serve to provide the locations
+> of global variables, which are already provided by kallsyms.
+> 
+> There can be ambiguities when there are multiple variables sharing the
+> same name (e.g. static globals), because we don't know which symbol each
+> VAR is associated with. DATASEC can provide the association between a
+> VAR and the memory address, so there is an argument to be made for
+> retaining DATASEC.
+> 
+> However, even with DATASEC providing that association, unless we know
+> the CU where the static global is defined, we cannot meaningfully
+> resolve ambiguities between static globals. In practice, there are quite
+> few overlaps in global variables that debuggers care about: the naive
+> approach of matching a kallsyms entry with a VAR works well.
+> 
+> So for now, filter out non-percpu DATASEC entries. To do this, add a
+> color for types to be dropped entirely from BTF. Use the existing
+> splitting and remapping machinery when types need to be dropped. Special
+> care needs to be taken for remap(): now that types can be dropped, it's
+> possible for a type_id from the source BTF to have no type_id in the
+> output. This error (filtering a type which others depend on) should be
+> caught to future-proof things.
+> 
+> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
 
-On Wed, Dec 16, 2026 at 09:58:05PM +0800, Haoli Zhang wrote:
-> The pointer-based string-ID lookup follows Vineet Thakran's UVC patches 2/3
-> and 3/3. This patch adds configfs dependencies to keep linked string items
-> alive until their links are removed.
+Apologies if this recaps some of the previous conversation, but there
+are a few cases I'd worry about when we leave out DATASECs for VARs. 
+From an LLM-based investigation for numbers, there are a few situations 
+where added DATASEC info could help.
 
-Thanks for picking this up. I'm fine with your series replacing mine,
-and I have asked Greg to drop my v2.
+Situation: Same name, different types, same size
+Example: max_cstate, dev_attr_online, generic_device_ids
+vmlinux: 7 names/14 vars
+modules: 9 names/18 vars
+Does DATASEC help?: Yes
+Notes / alternative: Wrong type layout. For structs, reads are fault-safe probe loads, so
+  no crash.
 
-Since the lookup part of this patch comes from my 2/3 and 3/3, could you
-please credit it with a tag in the next version? Co-developed-by would
-fit best. It needs my Signed-off-by as well, which I can send if you
-agree. If you prefer Suggested-by, that is fine with me too.
+Situation: Same name, different types/sizes
+Example: energy_perf_strings, erratum_1386_microcode, ops;
+  module: aoe.ko:kts, ccp.ko:dev_vdata
+vmlinux: 72 names
+modules: 42 names/93 vars in 19 modules
+Does DATASEC help?: Yes
+Notes / alternative: This one matters for safety. If libbpf picks a larger VAR than the
+  object kallsyms returns, the verifier grants a PTR_TO_MEM larger than the object, read
+  with plain loads.
 
-Please also carry over the tags from those two patches, as this fixes an
-out-of-bounds read in uvc_function_bind():
+So in other words, we can match name to type via DATASEC <VAR BTF id, section address offset>
+pair for cases of identical name, different type. Now this doesn't help a tracer pick which one
+of these to use, but at least the one picked can have the type layout consistent with its address,
+and a tracer could display the address/type mapping for the above ambiguous var cases if needed.
 
-Fixes: 08ddd71bf020 ("usb: gadget: uvc: Allow linking XUs to string descriptors")
-Fixes: fe625755370b ("usb: gadget: uvc: Allow linking function to string descs")
-Cc: stable@vger.kernel.org
+So it can always be future work of course, but I think DATASEC would definitely help for
+cases like these.
+> ---
+>  tools/bpf/resolve_btfids/btf_colors.c | 60 ++++++++++++++++-----------
+>  tools/bpf/resolve_btfids/btf_colors.h |  1 +
+>  tools/bpf/resolve_btfids/main.c       | 56 ++++++++++++++++++-------
+>  3 files changed, 78 insertions(+), 39 deletions(-)
+> 
+> diff --git a/tools/bpf/resolve_btfids/btf_colors.c b/tools/bpf/resolve_btfids/btf_colors.c
+> index 92d23dc3f8db0..56e76c1e0fd38 100644
+> --- a/tools/bpf/resolve_btfids/btf_colors.c
+> +++ b/tools/bpf/resolve_btfids/btf_colors.c
+> @@ -56,7 +56,7 @@ static int cmp_loc(const void *a, const void *b)
+>  	return 0;
+>  }
+>  
+> -static void remap(struct btf *btf, const __u32 *id_map, __u32 src_start_id)
+> +static int remap(struct btf *btf, const __u32 *id_map, __u32 src_start_id)
+>  {
+>  	const struct btf *base = btf__base_btf(btf);
+>  	__u32 start_id = base ? btf__type_cnt(base) : 1;
+> @@ -70,18 +70,22 @@ static void remap(struct btf *btf, const __u32 *id_map, __u32 src_start_id)
+>  		btf_field_iter_init(&it, t, BTF_FIELD_ITER_IDS);
+>  		while ((id = btf_field_iter_next(&it))) {
+>  			/* Void and types in the original ancestor are unchanged. */
+> -			if (*id >= src_start_id)
+> -				*id = id_map[*id - src_start_id];
+> +			if (*id < src_start_id)
+> +				continue;
+> +			*id = id_map[*id - src_start_id];
+> +			if (!*id)
+> +				return -EINVAL;
+>  		}
+>  		if (btf_is_locsec(t))
+>  			qsort(btf_locsec_locs(t), btf_vlen(t), sizeof(struct btf_loc), cmp_loc);
+>  	}
+> +	return 0;
+>  }
+>  
+>  /*
+> - * Split the `src` into `main_out` base and `extra_out`,
+> - * according to `colors` array. Relative ordering remains
+> - * the same as in `src`.
+> + * Split and filter the `src` into `main_out` base and `extra_out`,
+> + * according to `colors` array. If `extra_out` is NULL, no split
+> + * is done. Relative ordering remains the same as in `src`.
+>   */
+>  int btf_split_by_color(struct btf *src, const __u8 *colors,
+>  		       struct btf **main_out, struct btf **extra_out)
+> @@ -97,17 +101,18 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
+>  	int err = -ENOMEM;
+>  
+>  	*main_out = NULL;
+> -	*extra_out = NULL;
+> -	id_map = malloc((type_cnt - start_id ?: 1) * sizeof(*id_map));
+> +	if (extra_out)
+> +		*extra_out = NULL;
+> +	id_map = calloc(type_cnt - start_id ?: 1, sizeof(*id_map));
+>  	if (!id_map)
+>  		return -ENOMEM;
+>  	main_btf = btf__new_empty_opts(&opts);
+>  	if (!main_btf)
+>  		goto out;
+>  	btf__set_endianness(main_btf, btf__endianness(src));
+> -	/* Copy MAIN and SHARED marked types to `main_out`. */
+> +	/* Copy all types that belong in main BTF. */
+>  	for (i = start_id; i < type_cnt; i++) {
+> -		if (colors[i] == BTF_COLOR_LOC)
+> +		if (colors[i] == BTF_COLOR_LOC || colors[i] == BTF_COLOR_DROP)
+>  			continue;
+>  		err = btf__add_type(main_btf, src, btf__type_by_id(src, i));
+>  		if (err < 0)
+> @@ -118,23 +123,30 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
+>  	 * Copy LOC marked types to `extra_out`.
+>  	 * `main_btf` types count is stable at this point.
+>  	 */
+> -	extra_btf = btf__new_empty_split(main_btf);
+> -	if (!extra_btf) {
+> -		err = -ENOMEM;
+> -		goto out;
+> -	}
+> -	for (i = start_id; i < type_cnt; i++) {
+> -		if (colors[i] != BTF_COLOR_LOC)
+> -			continue;
+> -		err = btf__add_type(extra_btf, src, btf__type_by_id(src, i));
+> -		if (err < 0)
+> +	if (extra_out) {
+> +		extra_btf = btf__new_empty_split(main_btf);
+> +		if (!extra_btf) {
+> +			err = -ENOMEM;
+> +			goto out;
+> +		}
+> +		for (i = start_id; i < type_cnt; i++) {
+> +			if (colors[i] != BTF_COLOR_LOC)
+> +				continue;
+> +			err = btf__add_type(extra_btf, src, btf__type_by_id(src, i));
+> +			if (err < 0)
+> +				goto out;
+> +			id_map[i - start_id] = err;
+> +		}
+> +		err = remap(extra_btf, id_map, start_id);
+> +		if (err)
+>  			goto out;
+> -		id_map[i - start_id] = err;
+>  	}
+> -	remap(main_btf, id_map, start_id);
+> -	remap(extra_btf, id_map, start_id);
+> +	err = remap(main_btf, id_map, start_id);
+> +	if (err)
+> +		goto out;
+>  	*main_out = main_btf;
+> -	*extra_out = extra_btf;
+> +	if (extra_out)
+> +		*extra_out = extra_btf;
+>  	free(id_map);
+>  	return 0;
+>  out:
+> diff --git a/tools/bpf/resolve_btfids/btf_colors.h b/tools/bpf/resolve_btfids/btf_colors.h
+> index 311795492429a..89f3d34a623b9 100644
+> --- a/tools/bpf/resolve_btfids/btf_colors.h
+> +++ b/tools/bpf/resolve_btfids/btf_colors.h
+> @@ -9,6 +9,7 @@ enum btf_color {
+>  	BTF_COLOR_MAIN = 1,
+>  	BTF_COLOR_LOC = 2,
+>  	BTF_COLOR_SHARED = BTF_COLOR_MAIN | BTF_COLOR_LOC,
+> +	BTF_COLOR_DROP,
+>  };
+>  
+>  #define BTF_SHA256_DIGEST_LENGTH	32
+> diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
+> index c2709becf3e03..109c5e1c14ff0 100644
+> --- a/tools/bpf/resolve_btfids/main.c
+> +++ b/tools/bpf/resolve_btfids/main.c
+> @@ -1829,19 +1829,50 @@ static int color_btf(struct object *obj, __u8 *colors)
+>  	return 0;
+>  }
+>  
+> -static int extract_extra_btf(struct object *obj)
+> +static bool filter_btf(struct object *obj, __u8 *colors)
+>  {
+> -	struct btf *btf = obj->btf, *main_btf, *extra_btf;
+> +	struct btf *btf = obj->btf;
+> +	const struct btf *base = btf__base_btf(btf);
+> +	__u32 start_id = base ? btf__type_cnt(base) : 1;
+> +	__u32 type_cnt = btf__type_cnt(btf), i;
+> +	bool types_filtered = false;
+> +
+> +	for (i = start_id; i < type_cnt; i++) {
+> +		const struct btf_type *t = btf__type_by_id(btf, i);
+> +
+> +		/* Only keep the DATASEC used to identify per-CPU variables. */
+> +		if (btf_is_datasec(t) &&
+> +		    strcmp(btf__name_by_offset(btf, t->name_off), ".data..percpu")) {
+> +			colors[i] = BTF_COLOR_DROP;
+> +			types_filtered = true;
+> +		}
+> +	}
+> +	return types_filtered;
+> +}
+> +
+> +static int filter_and_extract_extra_btf(struct object *obj)
+> +{
+> +	struct btf *btf = obj->btf, *main_btf, *extra_btf = NULL;
+>  	__u8 *colors;
+> -	int err;
+> +	bool types_filtered;
+> +	int err = 0;
+>  
+>  	colors = calloc(btf__type_cnt(btf), sizeof(*colors));
+>  	if (!colors)
+>  		return -ENOMEM;
+> -	err = color_btf(obj, colors);
+> -	if (err)
+> +	if (obj->extract_extra) {
+> +		err = color_btf(obj, colors);
+> +		if (err)
+> +			goto out;
+> +	}
+> +	types_filtered = filter_btf(obj, colors);
+> +
+> +	/* Skip splitting and remapping if it will be a no-op */
+> +	if (!types_filtered && !obj->extract_extra)
+>  		goto out;
+> -	err = btf_split_by_color(btf, colors, &main_btf, &extra_btf);
+> +
+> +	err = btf_split_by_color(btf, colors, &main_btf,
+> +				 obj->extract_extra ? &extra_btf : NULL);
+>  	if (!err) {
+>  		obj->orig_btf = btf;
+>  		obj->btf = main_btf;
+> @@ -1947,15 +1978,10 @@ static int finalize_btf(struct object *obj)
+>  		return err;
+>  	}
+>  
+> -	if (obj->extract_extra) {
+> -		err = extract_extra_btf(obj);
+> -		if (err) {
+> -			pr_err("FAILED to extract extra BTF: %s\n", strerror(-err));
+> -			return err;
+> -		}
+> -	}
+> -
+> -	return 0;
+> +	err = filter_and_extract_extra_btf(obj);
+> +	if (err)
+> +		pr_err("FAILED to filter BTF: %s\n", strerror(-err));
+> +	return err;
+>  }
+>  
+>  static inline int make_out_path(char *buf, u32 buf_sz, const char *in_path, const char *suffix)
 
-Thanks,
-Vineet
