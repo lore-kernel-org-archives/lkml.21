@@ -1,98 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526596;
-	b=mQYAI4FmY4YrOE1stFt7GVsAz4/842QktQOgphluqT62IerP0QNh3CCESMksagzmWzbv
-	 dqgjVA7OwhfbanBwZZP55MLI14jHcvl4fwKzV2WOxR+pFurcTktODo3XF5yCBIPSHfA1w
-	 sgtDId/UoyLqR+vbMZtuQOQNCZfRPTZ9Biy54MlunQpaC6J9q97TlP1CQi5cf0qjzMZ1j
-	 rVOGjyiX1a8TpieXkvK2gPi5PvshJMQ/SQ9O3pNheaiJ70qmBhygR6SEffDe9s1Az3Qf3
-	 W6vXDqQ2RHiDdF8JYPcU0V+lYat5GKSSRhvdUawNOc8MNK2GGgB9ubJTTOTjltT33rA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QevYETZltSOZTjubG6e9LV/aXr0RQ+d1nQZD1YUSbEU=;
-	b=3RbviT25p3bQ61n0yAhJa6mIH/rHptu6hiOstA5DkiOr4SJYOcXBU/0aHE9KdBqMh1M3
-	 75lHSJAQWm205qLdHk2x1kOvE80v+9Ae6x3uM5+zeCUB7/HrcXfC40rVl4r6BrwtC5NSo
-	 74/mqmW5DIDrnBhe5tesXsRzrNSB/cR8TJEEPDHeKSp1ip0pBrRRw7YSnc/PvQG4n+RbB
-	 Wincyk6isd1aVe6o25tK6zRtb+j9655cDOsNwnsYJ0UdoX4Uz7SBdt3kLCW8yv19tY2Lt
-	 r+SCDjNz2dFBZMQTFV61n4ybOw2pNV0heKLhzSwjY5rAArGYWJoCyHhqbRHdR+8S7tQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eu2XEuz5;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797526622;
+	b=o+3wGchtDLf/hiPlSstQhGFFLYtfaf6fpDBLVBkUKq/WYv2AGp8DTK+YnNpVwMdhPupC
+	 UPRjRlmMhYw1ctiK+hQ0ck+ZlT5jeJV+xhvbaAvU6miwTTiQfACZfurbMZeu2s4nW/MDM
+	 8v6VN7XtCMAk420S+J2tI2irkuF+OchKdqUbW7mkTC6nGtaVndhFWh/K/M3QTazXrNFeL
+	 3KQf/Vm0Jq7daxI7OavyvooSeEEVyfUlha/89DCTM12a3kLVabyzrvzL7qA6PrD9a6E/+
+	 2kDxoUoOPyrEknzt/a1XCvsQbzoEjWzG4baxVG5cfOlwhd2XB6696+hjaKMUGKc380g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526622;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=U5yUUYpHq/VuHPsPEmTGaXyOKdzNGGez7Hkp+dNGQZM=;
+	b=VkHbo7KsXgXQeEVMgdyJVhpis0GnR1lmFnj0Acu2sDC5NxLorhW3wziRIWU2wwwFEM66
+	 rmo0fEJMfpM9f63D8W55WfUYP5LyboOC9LZVt9PSKP1zNcSI/7fFhMlobKb8ZAr1O/8TV
+	 bMM9ZmwVd4F88YENgrc02lih199clWkB0rw1Pjx0nJERxeX7PTM4TqHq/WIHfsiBXMk/y
+	 4ZTcOHEbf5Jv45++3treun1XEHG+N2DJgnygYjIbqYTaEvh3pj4HsAPNDYHYv+o0dUqF2
+	 l+pYn7Pju7Jw4jz83Y6KFO30VTpk2wSROEXHeOZlE9+GcXhVXS3iPpMFNV9nkuQ6LIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=eski.dev;
+	spf=pass smtp.mailfrom=eski.dev;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E71A606A680
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E71A606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eu2XEuz5
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33fb4680717so23116eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:56:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797526595; x=1798131395; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QevYETZltSOZTjubG6e9LV/aXr0RQ+d1nQZD1YUSbEU=;
-        b=eu2XEuz5E7YTA8sf5Tg3TZu6IlbebtScCqpY9FXLO45yVogwUTHYeAnbnF/HXasmo8
-         O0/IJ7X1x1MlWwVHMVWvlPpwH5pEZFo4aUJU4jgqyu25jI+4gRkTsvD/PytLdye6Z9uX
-         Wv/i30N5zXtoB4CuRaiW6jvx3I06k7yCOYLzXssFtT9upw/fZHiJLcJ3FAM9M0kqpDQQ
-         lihRXu28L39hhuHrxGQcS4G3v1foxJqYzFwN3Nylmkb3hpOBIMVLNw1uSkgHIjIimL/f
-         f3iY8YjSRsHBE8j655gWQAvr3AFuV6UJ4Jn80TIo5/3iByiYIRHtzG1K1+OWJGPfeob0
-         pqVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797526595; x=1798131395;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QevYETZltSOZTjubG6e9LV/aXr0RQ+d1nQZD1YUSbEU=;
-        b=zA/eTfaKWeQss6bRtQX7FLAF0nBWHLqbeNY8sp964iSBhhiwzIoP5bTev0IKw8OneT
-         3OD/IiDalr2LW81qv57uhsuZ8o9APsexIQjz4v/zcsEcuh1f/Pt5dl0SJLUPXQ3ry/PZ
-         aKiQzD6rO7mElat31TftNW/klgeOyKsG9lzCAEt5Efa/fqMve4IVbU+CpGmzPTw2ARfT
-         jA+37YsBUKfDxfY1m0VGbzb5nxEZ1XjA5eouej6D57nOZ7sL78jxxnrrgGlr2SrCnrxx
-         bkIPyvmLDzagd0U/RFn2lrFMfqxENsleugffr25LiDO3/8RHV4gPAjTSHBMlcrv3CAMO
-         efZA==
-X-Forwarded-Encrypted: i=1; AL+hErHikavk7HcgG/fSLoCM5hTGrgdvE4jITxqeXjX0+hlcT3VGxOk8WP3utrdu/mhhlw7hMa3CGNGC3QlXHLQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6IsJkJL1Yvqg9cyxxAgGIlzK8wpO+axLa0Y+4a9gqckRgfo13
-	5zzfrm4YTKyOO+K6G9zifFq+8r7Nolot1sgjxdQa5fpVGz+XslJPMzd2
-X-Gm-Gg: AZFdTZdOA/sqN9reBdBoa+vHrmHTIThxEf7pQ+jRPNbVKLp0A6mkAUA3yuNxQgAortu
-	hTQzDuOiXVPJr/bE3uHPzLrdYF309oogTzrR4SidhF7KIl5zILbacPUTDW1hXay56EUIPEjfFzI
-	52k4jjupzKFRXKpFuyb1RxWIvEIDOH8uZoK55RMoBn1dRj9ilM/7af9FiDXW91ooMVV6XZ0w+xY
-	Fqh+QNMg9jSTNuz20WgqnlZaEUnqmGCWx7R92Wf+LJyXrUykERCgR1rtW4USullzK+xmOUXpNxO
-	WoSCimf8BtcNGKjCDYvdA9AQwb7h365kvWcX0cd3qPeE1lxg0/dpGL0fUCAQV4vvtG5RERdLhSl
-	UZk/7lMQo4lhMSADNsDjtvtGMGeocrGMGe5V6ayvtfQn3OqteO+d8aYtnaW/6gix85C1YdLh0uV
-	/+hqsI0gzZs7qxJLREiSmfmF0gPvAlWycRTikS+XIeuiqy6LhCZ8+h+rZHBoPUEUY7seokxqFGC
-	3Ixrj6XLRLtnQjaHnvtgFCVULGUv4M/bOCxvvM2zqcWNbLw0ACtieJOi24/kindNWn9VH+dds2+
-	GA79c/P3+ID8xcmDPFZxZzZkLNn2NDt7nX5IY9ymbAtUkGnh7RZFtkHHJEw=
-X-Received: by 2002:a05:7300:6d06:b0:38a:6aa7:1523 with SMTP id 5a478bee46e88-38a7259e581mr3535468eec.8.1797526594878;
-        Thu, 17 Dec 2026 08:56:34 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm23551497eec.13.2026.12.17.08.56.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:56:34 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Ricardo Ribalda <ribalda@chromium.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: Re: [PATCH] media: uvcvideo: Fix lock order inversion in uvc_ctrl_add_event()
-Date: Fri, 18 Dec 2026 00:56:27 +0800
-Message-Id: <20261217165627.3974530-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261217164831.GF3225@killaraus.ideasonboard.com>
-References: <20261217153434.3949054-1-xyangxi5@gmail.com> <20261217162948.GD3225@killaraus.ideasonboard.com> <20261217163748.3968953-1-xyangxi5@gmail.com> <20261217164831.GF3225@killaraus.ideasonboard.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737AA606A337
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:57:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 737AA606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eski.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eski.dev
+ARC-Seal: i=1; a=rsa-sha256; t=1797526608; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=glF+0WHZavhIjyxxlgyeymIyxz3z8jMGAP+/8pYb5kEgPJIgJ1d12dCAsc3bAO2PLl1/P7SwHhwXgjPJUFB1wB7Uc9iqVv74LL+RUBPK4qHtvcjJ1SbzPUWZefEdmvUst3WPxo9yz4HUWTGxMctKvzYE27qaRWD8kmm3UbprJBE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797526608; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=U5yUUYpHq/VuHPsPEmTGaXyOKdzNGGez7Hkp+dNGQZM=; 
+	b=ebl3fkzEcT7/ox1jrmwQw81oN25pg94hyb3IEursz5UK4xhiEn7N9ECz94WyKt916vAmlyywyVtG4w1l57pn+gx3zaDpwqGCOXu8qtRHOmGn3S8FlIxGq0O81NXqG+bQKkbnXTl8Cek1vZZr6CVC4ZowqWWMpWxmdh2jHC8roko=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=eski.dev;
+	spf=pass  smtp.mailfrom=kyle@eski.dev;
+	dmarc=pass header.from=<kyle@eski.dev>
+DKIM-Signature: a=rsa-sha256; b=n5OfxJhY2woAhFzdN9MJ97bGkgHZ9Fgq+xosmyHv7D1SWzR+sJw4SA75M3yiP8hCOSi9ZpQMXdgC+4lD/0WfyAZ9g41O4TJzpnqMx9QOzhBRcqfaOlHmNcesCy8VxxsA/sfD9NHbkgakxPOsFo8emCjKaA1bqoGO4qCdAiQXNNw=; c=relaxed/relaxed; s=zmail; d=eski.dev; v=1; bh=U5yUUYpHq/VuHPsPEmTGaXyOKdzNGGez7Hkp+dNGQZM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797526606764920.6011936852879;
+	Thu, 17 Dec 2026 08:56:46 -0800 (PST)
+From: Kyle Bowers <kyle@eski.dev>
+Date: Thu, 17 Dec 2026 11:56:41 -0500
+Subject: [PATCH] drm/amdgpu: keep GTT-fallback per-VM BOs on evicted list
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,18 +56,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-amdgpu-vm-gtt-fallback-v1-1-14dad87f7155@eski.dev>
+X-B4-Tracking: v=1; b=H4sIAEgUJGsC/yXMTQqDMBBA4avIrDvQBKnYq0gXk2QSp/WPJEpBv
+ HtTXX6L93ZIHIUTPKsdIm+SZJ4K1K0C29MUGMUVg77rh9KqQRpdWFbcRgw5o6dhMGQ/6HVtLLX
+ GNURQ4iWyl+857l6X02rebPP/BsfxAzyc2JB6AAAA
+X-Change-ID: 20261217-amdgpu-vm-gtt-fallback-f24bca9bd7aa
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Kyle Bowers <kyle@eski.dev>
+X-Mailer: b4 0.16.0
+X-ZohoMailClient: External
 
-On Thu, Dec 17, 2026 at 06:48:31PM +0200, Laurent Pinchart wrote:
-> I don't take LLM-generated patches that have been tested in QEMU only.
-> If I decide that this problem needs fixing, I may submit a patch (that
-> may or may not be similar or identical to yours) without crediting you.
+On discrete GPUs, GTT is only a fallback for VRAM|GTT BOs. New
+allocations may spill to GTT under VRAM pressure, while existing BOs
+mark GTT with TTM_PL_FLAG_FALLBACK in amdgpu_bo_placement_from_domain()
+so later validations move them back to VRAM.
 
-Fair enough. For what it's worth, the bug was found by static lock-order
-analysis, not an LLM, and I used QEMU only because I don't have a UVC
-camera that generates async control status events.
+amdgpu_vm_bo_base_init() and amdgpu_vm_bo_update() test
+bo->preferred_domains against amdgpu_mem_type_to_domain() of the current
+resource, which is non-zero for a VRAM|GTT BO residing in GTT. For
+per-VM BOs (AMDGPU_GEM_CREATE_VM_ALWAYS_VALID), that places the BO on
+vm->always_valid.needs_update at init and vm->always_valid.idle after
+page-table updates instead of vm->always_valid.evicted. Because per-VM
+BOs are omitted from submission BO lists and are only re-validated from
+vm->always_valid.evicted by amdgpu_vm_validate(), they stay in GTT until
+the process exits.
 
-Handle the fix however you prefer.
+Add amdgpu_vm_bo_in_preferred_domain() to treat GTT as a fallback when
+VRAM is also preferred on discrete GPUs, keeping GTT-resident VRAM|GTT
+per-VM BOs on vm->always_valid.evicted until they can move to VRAM.
 
-Yangxi
+Fixes: 216c1282dde3 ("drm/amdgpu: use GTT only as fallback for VRAM|GTT")
+Signed-off-by: Kyle Bowers <kyle@eski.dev>
+---
+Per Documentation/process/generated-content.rst, diagnosis, this patch,
+and a standalone Vulkan reproducer were developed with local open-weight
+models and an LLM coding assistant. The resulting patch was reviewed and
+tested on Radeon AI PRO R9700 (gfx1201, Linux 7.0, Mesa RADV).
+
+Testing used two 256 MiB RADV device-local, host-visible buffers
+(VRAM|GTT with AMDGPU_GEM_CREATE_VM_ALWAYS_VALID) under 31.7 GiB of
+competing VRAM load across allocation-time GTT spill, runtime-PM
+suspend/resume, and manual VRAM eviction via debugfs amdgpu_evict_vram.
+Without this patch, debugfs amdgpu_vm_info listed both GTT-resident BOs
+under Idle BOs, freeing VRAM moved 0 bytes on subsequent submissions,
+and vkCmdCopyBuffer device-copy throughput stayed at 25.6 GB/s. With
+this patch, both BOs remained under Evicted BOs while in GTT (0 bytes
+moved across 10 submissions while VRAM stayed full), migrated 512 MiB to
+VRAM on the first submission after freeing VRAM (restoring 598 GB/s
+device-copy throughput), and then moved to Idle BOs.
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 34 +++++++++++++++++++++++++++++-----
+ 1 file changed, 29 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index 592a018598ba..0321b00a71e3 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -389,6 +389,33 @@ void amdgpu_vm_update_stats(struct amdgpu_vm_bo_base *base,
+ 	spin_unlock(&vm->stats_lock);
+ }
+ 
++/**
++ * amdgpu_vm_bo_in_preferred_domain - check if BO is in a preferred domain
++ * @bo: BO to check
++ *
++ * On discrete GPUs, GTT is only a fallback when VRAM is also preferred
++ * (see amdgpu_bo_placement_from_domain()), so a GTT-resident VRAM|GTT BO
++ * is not in a preferred domain.
++ *
++ * Return: true if @bo is in a preferred domain, false otherwise.
++ */
++static bool amdgpu_vm_bo_in_preferred_domain(struct amdgpu_bo *bo)
++{
++	struct amdgpu_device *adev = amdgpu_ttm_adev(bo->tbo.bdev);
++	u32 domain;
++
++	if (!bo->tbo.resource)
++		return false;
++
++	domain = amdgpu_mem_type_to_domain(bo->tbo.resource->mem_type);
++	if (!(adev->flags & AMD_IS_APU) &&
++	    (bo->preferred_domains & AMDGPU_GEM_DOMAIN_VRAM) &&
++	    domain == AMDGPU_GEM_DOMAIN_GTT)
++		return false;
++
++	return (bo->preferred_domains & domain) != 0;
++}
++
+ /**
+  * amdgpu_vm_bo_base_init - Adds bo to the list of bos associated with the vm
+  *
+@@ -430,8 +457,7 @@ void amdgpu_vm_bo_base_init(struct amdgpu_vm_bo_base *base,
+ 	 * When a per VM isn't in the desired domain put it into the evicted
+ 	 * state to make sure that it gets validated on the next best occasion.
+ 	 */
+-	if (bo->preferred_domains &
+-	    amdgpu_mem_type_to_domain(bo->tbo.resource->mem_type))
++	if (amdgpu_vm_bo_in_preferred_domain(bo))
+ 		amdgpu_vm_bo_needs_update(base);
+ 	else
+ 		amdgpu_vm_bo_evicted(base);
+@@ -1459,9 +1485,7 @@ int amdgpu_vm_bo_update(struct amdgpu_device *adev, struct amdgpu_bo_va *bo_va,
+ 	 * next command submission.
+ 	 */
+ 	if (amdgpu_vm_is_bo_always_valid(vm, bo)) {
+-		if (bo->tbo.resource &&
+-		    !(bo->preferred_domains &
+-		      amdgpu_mem_type_to_domain(bo->tbo.resource->mem_type)))
++		if (bo->tbo.resource && !amdgpu_vm_bo_in_preferred_domain(bo))
+ 			amdgpu_vm_bo_evicted(&bo_va->base);
+ 		else
+ 			amdgpu_vm_bo_idle(&bo_va->base);
+
+---
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+change-id: 20261217-amdgpu-vm-gtt-fallback-f24bca9bd7aa
+
+Best regards,
+--  
+Kyle Bowers <kyle@eski.dev>
 
