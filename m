@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523135;
-	b=dp74wlV49Naw37ObhA2J6PKe5nMjR2qAl9NBXIYDVSxpOkRzs8ZcklSWYbl0RXUb6+AF
-	 IkP8389oy4JUaM/ruUPqFjbuVy0/LXugfKkfWt1TJ9bQs7vo/Wu0DWCnIEfe0WDg0xxR3
-	 Pj0llpYJc8P5h7wtOtjMvZF5SeLQpWplDkyfYrNd5CS9m3PvV2La6NWGYZzLXFm2UUPuM
-	 GJIOdG/CeeDZ8OQhs36nTC29cRCW8NULrIYVVBsMsYXmDpc68duszplfvXOz8nid49g9V
-	 IuPUfiLTZhV9Q/zDebr74MvAtprIgemT9NjjMKUCJVTMzB/rabzZcSXBukhri5sYyMw==
+	t=1797523146;
+	b=HggJfeSRtajVLtQl+c0VTJUI53hCCAAG1VcqgrkrhMyqvGaOgCKTyGLtI44xr8MuhWIh
+	 I0+BeQGcQqcLCz2KHdr3wG9ALkrIIkkmwN0yVm2p9V5xPwCY7UmUA78Y3pvujWypGngjR
+	 jQhF7crEzRshA0Y7hg3hXMvAxKm3WoYz0Apl/R4EuhYA4yBxgYsWn8sExWJBrJrdUuXDX
+	 ZWQZXh5KuXWyyXvAFpHuQj8T5Gsr+l5X7kXL4F1SMJDugpeClN74Hd0JDN/TtQ5ysdEfe
+	 bi6Zc4TbOt0uvCveH7siqYC1HofNoThExpk6XG5eogrBzz7utC6q1iIuS3l7jbaI8jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523135;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xls6PNgFg0F982AK9SkLkQfKdAST1varBMDiwKAbqjs=;
-	b=4XdmHv9N8VuL8HQs1IFCNM9NCfJv4XPPSXpiRyRwlxrFOJWUVrxaMnrl4FBdgw1R8dUR
-	 hzZRuTVYta8psz0H/JbHjqc1yueDUFpj0M74TmweVz/MEq8ZqIcQqBLMIUf/dD3D3LQ+o
-	 2BVOrCZUiQ5gR6s32j7NST1onpEsbuzPyBFrWDeJl4SexzicobGWbm3Iy2m06gTjG8Fyc
-	 Ldv9Muvczb56PQimeDGaxu0vWN/mSx39darOFbt7ITbkq0+DNKQZPbDxei13fBy5y9aJz
-	 8aZtd0WNcSODHoQQWrjtTWwkJQtIMSlz0Bv+kwA4ki1sywP/gqdZyogMGg6Fx5q3PbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523146;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=xsgEL2O3rVj/cV2UDPZnrAhqmX8YlDX5CBRdrWU0tic=;
+	b=adX1uWiET8f2aGInQsTk2MXQjcxmAZIdHFEbDmBUTFca1XQQipCBKmWs+2pyvUF/yeRK
+	 LY9S32kNK/4r9uzzE31rgFJ/PMhTBIHY/i7DGyHVBDXJ5QHXwSyKMtjUTcj2X2w9N3qpa
+	 ky7pgJ7BM8ZBRzmY4yQIKPpe3HM9115fmqMET4mJu9djXIHVvM01U3i7OzQiWDg7GJNvD
+	 MlfvXdAdA7/XAHtpVhKRAhisYI5coBU/rTkeW8GECpCpsFMGnKvypqDBrOBhhdyKykZSs
+	 hVw304DJ3YzcyB7bPBOd3feBISLY/gUdu9iJQtJ5GdDRPJkg2v7hLtxmQvA49o0vr4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwTxElNI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=QYD6RviU;
+	arc=none smtp.remote-ip=95.215.58.181
+Received: from mta1.migadu.com (out-181.mta1.migadu.com [95.215.58.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E60B4606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B11606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:59:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B11606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwTxElNI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 910801F008B4
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:58:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523134;
-	bh=xls6PNgFg0F982AK9SkLkQfKdAST1varBMDiwKAbqjs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=TwTxElNIQ5O473L+oKTdugConhphZFekkPYKxgmWqgW+Lvlm9aecn+KvjXfyOKeVT
-	 JHSIwox9dNebzN4aLLjD6WplOC6BHiWATt5QOHliaaw5R8s063Qj2tkMbpBjmFTU+q
-	 dmInEo9yxRREoHdpeJ4Z22gc8OwyiB4qxmrWgRWYdw6ujFKYbI4KgR6IJ0sNigxOGN
-	 rNnu7y/WMJejQqAUNcQ099tknG5p0Fn5KexapPXgC+2uwcVEoVEytCVI6rWc07lmLS
-	 xDdLkDzE5ZjssBDeq53ZfC661Z9gXeL0xLVdi9hLXWxfs33in4M797ZqBSfm98gJFP
-	 J9hVCxQiYu10Q==
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71b47eede22so774935eaf.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:58:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEaVEXPzRQ0cUeerhAeBu/CT9RcyTZaSWQOWF/KFj9JrfQLgvwkxFw+4yJztT1E0r94u5hhl4o/sLyRn1Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdGf+sHixB+RX3RNPtQtz7C9H/ekqjZdp9e5EhOV9ksUAiD4bx
-	hjzr+97ZsT0SKspO9XbY/gDGX67I1ppWrgRiqkklJxsuEmc4AS1pu7ok2aZcKqz/Vv7rhEBt0K7
-	rzNoObntdMMNUV7ensAbpIk69bvFPw6o=
-X-Received: by 2002:a05:6820:1791:b0:71e:4b05:30e7 with SMTP id
- 006d021491bc7-725de7c003fmr1632709eaf.55.1797523133811; Thu, 17 Dec 2026
- 07:58:53 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=QYD6RviU
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=h4hjunZUJSQ+lHKnCROplgoBFVlwF6by6qLMzxT+s14=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797523142; v=1; x=1798127942;
+ b=QYD6RviUQ1HxTzi7nBRGMZbBCXBDMxfR2/Bc/9PsI9epnW4huhkZ23Q+YlqCI6qjw6ZrJ0N3
+ ZV4vOEoaNZbK1eyazoCPNP+mC70KbfmhzmpwtHf6LbOqTqsctCmx3o74lYsKIH4cMHwc0B0NDCl
+ WWhgoKZsuzWTemvYjDCojtUY3GPtcvlkhFpzUxpbtMnypqwaqv6z+RowWWqx7VM8elCXkXBY50C
+ +zkD6zRqVAoObZ0v3UJdIVjTTvoTTdEfXS0hWHrimoQtdE9SqngWyCqYyBRwzJisvlaVJ27yXyo
+ khHN8wzvnZRP9mAlzbEmjK4zK2eTALl479CpoKmZJiGYw==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aa18a3aa84255608;
+	Thu, 17 Dec 2026 15:59:02 +0000
+X-Mizu-Trace-ID: aa18a3aa84255608
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 23:58:48 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Ronghan Yu <dDostalker@foxmail.com>
+Cc: alexs@kernel.org, si.yanteng@linux.dev, chao.liu@processmission.com,
+	dzm91@hust.edu.cn, corbet@lwn.net, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] docs/zh_CN: translate
+ admin-guide/perf-security.rst
+Message-ID: <ayQGuL7fvOtK8J5I@wyuan.org>
+References: <20261215172340.944876-1-dDostalker@foxmail.com>
+ <20261217154935.111292-1-dDostalker@foxmail.com>
+ <tencent_A38B491C4C139399835835E0F2FBC8BA0807@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,245 +70,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-tsecr-reqsk-ack-v1-1-de83533e284d@hueske.digital>
- <179748992191.3147.8934229598109959133@kernel.org> <F299524A-5DFA-4B0D-9018-39B3C1771BFB@hueske.digital>
-In-Reply-To: <F299524A-5DFA-4B0D-9018-39B3C1771BFB@hueske.digital>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Thu, 17 Dec 2026 16:58:41 +0100
-X-Gmail-Original-Message-ID: <CAL4Wiipo6hbJxpe4hpDs1Pr3_EcunWFWWOjGkKrr7Bj01RYEQQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rZ5dhCQOeX7RiBkio-WBtwjBsYVKquocpUAHEeGGZtouTspcZQCgM_k6k
-Message-ID: <CAL4Wiipo6hbJxpe4hpDs1Pr3_EcunWFWWOjGkKrr7Bj01RYEQQ@mail.gmail.com>
-Subject: Re: [PATCH net 1/2] tcp: record the TSval of ACKs sent by a request socket
-To: "hueske.digital" <mail@hueske.digital>
-Cc: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>, 
-	"ncardwell@google.com" <ncardwell@google.com>, "kuniyu@google.com" <kuniyu@google.com>, 
-	"davem@davemloft.net" <davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>, 
-	"pabeni@redhat.com" <pabeni@redhat.com>, "willemb@google.com" <willemb@google.com>, 
-	"horms@kernel.org" <horms@kernel.org>, "shuah@kernel.org" <shuah@kernel.org>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <tencent_A38B491C4C139399835835E0F2FBC8BA0807@qq.com>
 
-Le jeu. 17 d=C3=A9c. 2026 =C3=A0 13:43, hueske.digital <mail@hueske.digital=
-> a =C3=A9crit :
->
-> Both races exist, but I don't think they need a respin.
+On Thu, Dec 17, 2026 at 11:49:34PM +0800, Ronghan Yu wrote:
+> Translate Documentation/admin-guide/perf-security.rst into Simplified
+> Chinese and link it from the security section of the admin guide.
+> 
+> Translate through commit a15cb2c16584
+> ("doc/admin-guide: fix spelling mistake: "perfomance" -> "performance"").
 
-Yes, the race is very minor and we will live with it.
+Ah sorry, a tight schedule today so that haven't had a chance to say
+this yet, and also from Sashiko:
 
->
-> An older TSval overwriting a newer one is described in the changelog. The
-> key lookup makes that window wider for TCP-AO and MD5 only.
->
-> For last < first, another CPU has to handle a segment without ACK for the
-> same 4-tuple between the hash insert and the first SYNACK, read its TSval
-> in an earlier tick than the SYNACK and store it after the SYNACK did. The
-> TSecr check is then ineffective for that one request until the next SYNAC=
-K
-> or reqsk ACK, as it was before 3ba075278c11. The sequence and ACK checks
-> still apply.
->
-> On the Low one: right, with ts_recent =3D=3D 0 the ACK has no timestamp
-> option. The range still only extends to the current time.
->
-> Eric, if you prefer it, I have a v2 that reads the TSval right before the
-> store, only moves snt_tsval_last forward, and skips it before the first
-> SYNACK and for ts_recent =3D=3D 0. It passes the same selftest.
->
-> > Am 17.12.2026 um 07:45 schrieb netdev-bot+sashiko@kernel.org:
-> >
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issue(s) to consider.
-> >
-> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
-> >
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchw=
-ork
-> > know by including "pw-bot: cr" as a separate line at the end of your re=
-ply
-> > (one such reply per series is enough).
-> >
-> > - [Medium] The patch reads the TSval at function entry (`u32 tsval =3D
-> >  tcp_rsk_tsval(tcp_rsk(req));`, tcp_ipv4.c:1090 / tcp_ipv6.c:1224).
-> > - [Low] tcp_v4_reqsk_send_ack() (net/ipv4/tcp_ipv4.c:1155-1156) and
-> >  tcp_v6_reqsk_send_ack() (net/ipv6/tcp_ipv6.c:1284-1285) update=E2=80=
-=A6
-> >
-> > --
-> >
-> > tcp: record the TSval of ACKs sent by a request socket
-> >
-> > This patch stores the TSval of ACKs sent by a request socket in
-> > snt_tsval_last. These are the out-of-window, PAWS-rejected and challeng=
-e
-> > ACKs, and the change lets tcp_check_req() accept a peer that echoes tha=
-t
-> > TSval. It fixes stalls with TCP_DEFER_ACCEPT, where such echoes were
-> > dropped as TcpExtTSEcrRejected, and it changes both the IPv4 and IPv6
-> > reqsk send_ack paths.
-> >
-> >> diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-> >> index c817120aa1480..5367d9dc34cf7 100644
-> >> --- a/net/ipv4/tcp_ipv4.c
-> >> +++ b/net/ipv4/tcp_ipv4.c
-> >> @@ -1087,6 +1087,7 @@ static void tcp_v4_timewait_ack(struct sock *sk,=
- struct sk_buff *skb,
-> >> static void tcp_v4_reqsk_send_ack(const struct sock *sk, struct sk_buf=
-f *skb,
-> >>                                struct request_sock *req)
-> >> {
-> >> +    u32 tsval =3D tcp_rsk_tsval(tcp_rsk(req));
-> >
-> > [Severity: Medium]
-> > Can the later store move snt_tsval_last backwards, or even below
-> > snt_tsval_first?
-> >
-> > The TSval is now read when the function starts. The TCP-AO/MD5 key setu=
-p
-> > runs after that: tcp_ao_do_lookup(), kmalloc(GFP_ATOMIC) and
-> > tcp_v4_ao_calc_key_rsk(). Only then is the value written to
-> > snt_tsval_last.
-> >
-> > Request sockets are handled without a lock. tcp_synack_options() writes
-> > the same fields from other CPUs, and nothing orders those writes agains=
-t
-> > this store:
-> >
-> > net/ipv4/tcp_output.c:tcp_synack_options() {
-> >    ...
-> >               if (!tcp_rsk(req)->snt_tsval_first) {
-> >                       if (!opts->tsval)
-> >                               opts->tsval =3D ~0U;
-> >                       tcp_rsk(req)->snt_tsval_first =3D opts->tsval;
-> >               }
-> >               WRITE_ONCE(tcp_rsk(req)->snt_tsval_last, opts->tsval);
-> >    ...
-> > }
-> >
-> > A SYNACK retransmit can land between the read and the store. The older
-> > TSval then overwrites the newer one, and the peer's echo of that SYNACK=
- is
-> > dropped as TcpExtTSEcrRejected. The commit message mentions this race.
-> > Reading the TSval before the AO crypto makes the window wider than befo=
-re
-> > this patch, though.
-> >
-> > There also seems to be a case where last ends up below first.
-> > tcp_conn_request() hashes the req before it sends the first SYNACK:
-> >
-> > net/ipv4/tcp_input.c:tcp_conn_request() {
-> >    ...
-> >               if (!want_cookie &&
-> >                   unlikely(!inet_csk_reqsk_queue_hash_add(sk, req))) {
-> >                       ...
-> >               }
-> >               af_ops->send_synack(sk, dst, &fl, req, &foc,
-> >    ...
-> > }
-> >
-> > Another CPU can process a segment for the same 4-tuple in that gap. If =
-it
-> > has no ACK flag, a non-zero TSecr, and is out of window or TSecr-reject=
-ed,
-> > it reaches the reqsk send_ack. It is not rate limited, because
-> > last_oow_ack_time is still 0:
-> >
-> > CPU1                                  CPU2
-> > tcp_conn_request()
-> >  inet_csk_reqsk_queue_hash_add()
-> >                                      tcp_check_req()
-> >                                        tcp_v4_reqsk_send_ack()
-> >                                          tsval =3D T1
-> >  send_synack()
-> >    tcp_synack_options()
-> >      snt_tsval_first =3D T2
-> >      snt_tsval_last =3D T2
-> >                                          snt_tsval_last =3D T1
-> >
-> > With last < first, the check in tcp_check_req():
-> >
-> >       tsecr_reject =3D !between(tmp_opt.rcv_tsecr,
-> >                       tcp_rsk(req)->snt_tsval_first,
-> >                       READ_ONCE(tcp_rsk(req)->snt_tsval_last));
-> >
-> > evaluates between(x, T2, T1). That wraps in u32 and accepts almost any
-> > TSecr.
-> >
-> > Would this turn off the check from 3ba075278c11 for this request until
-> > the next SYNACK or reqsk ACK?
-> >
-> > Could the TSval be read just before the store instead? The store could
-> > also only move snt_tsval_last forward (for example with after()), and b=
-e
-> > skipped while snt_tsval_first is still 0.
-> >
-> > tcp_v6_reqsk_send_ack() has the same pattern.
-> >
-> >>      struct tcp_key key =3D {};
-> >>
-> >>      /* sk->sk_state =3D=3D TCP_LISTEN -> for regular TCP_SYN_RECV
-> >> @@ -1148,11 +1149,17 @@ static void tcp_v4_reqsk_send_ack(const struct=
- sock *sk, struct sk_buff *skb,
-> >>                      key.type =3D TCP_KEY_MD5;
-> >>      }
-> >>
-> >> +    /* tcp_check_req() accepts a TSecr between the first and the last=
- TSval
-> >> +     * the request socket sent: record the one of this ACK.
-> >> +     */
-> >> +    if (inet_rsk(req)->tstamp_ok)
-> >> +            WRITE_ONCE(tcp_rsk(req)->snt_tsval_last, tsval);
-> >
-> > [Severity: Low]
-> > Can this record a TSval that is never sent?
-> >
-> > The ACK is sent with tsecr =3D req->ts_recent. tcp_v4_send_ack() only a=
-dds
-> > the timestamp option when tsecr is non-zero:
-> >
-> > net/ipv4/tcp_ipv4.c:tcp_v4_send_ack() {
-> >    ...
-> >       if (tsecr) {
-> >               rep.opt[0] =3D htonl((TCPOPT_NOP << 24) | (TCPOPT_NOP << =
-16) |
-> >    ...
-> > }
-> >
-> > tcp_openreq_init() sets ts_recent from the TSval of the SYN, and
-> > tcp_check_req() can update it later. A peer whose TSval is 0 leaves
-> > tstamp_ok set with ts_recent =3D=3D 0. The ACK then carries no timestam=
-p
-> > option, but snt_tsval_last still moves to the current TSval.
-> >
-> > That does not match the new comment ("record the one of this ACK"). It
-> > also differs from tcp_synack_options(), which only updates
-> > snt_tsval_last in the branch that actually sends OPTION_TS.
-> >
-> > Should the condition match the one the sender uses, for example:
-> >
-> >       if (inet_rsk(req)->tstamp_ok && req->ts_recent)
-> >
-> > The same applies to tcp_v6_reqsk_send_ack(), because
-> > tcp_v6_send_response() also only adds the option when tsecr is non-zero=
-.
-> >
-> >> +
-> >>      /* Cleaning ECN bits of TW ACKs of oow data or is paws_reject */
-> >>      tcp_v4_send_ack(sk, skb, seq,
-> >>                      tcp_rsk(req)->rcv_nxt,
-> >>                      tcp_synack_window(req) >> inet_rsk(req)->rcv_wsca=
-le,
-> >> -                    tcp_rsk_tsval(tcp_rsk(req)),
-> >> +                    tsval,
-> >>                      req->ts_recent,
-> >
-> > [ ... ]
-> >
-> > --
-> > Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/pat=
-chset/20261214-tsecr-reqsk-ack-v1-0-de83533e284d%40hueske.digital
->
+: Will tools/docs/checktransupdate.py recognize this tracking line?
+: get_origin_from_trans_smartly() only matches "update to commit <hash>"
+: and "Update the translation through commit <hash>", so this line is
+: ignored and the script falls back to its author-date heuristic.
+: Using "Update the translation through commit a15cb2c16584 (...)" lets
+: the script track the English revision instead of misreporting staleness.
+
+I think sashiko is right.
+
+Other comments from Sashiko I haven't had a chance to look at, too, but
+feel free to take a look:
+
+https://sashiko.dev/#/patchset/tencent_332270864CCE67F063AF8027EEF5EAFE2D09%40qq.com
+https://sashiko.dev/#/patchset/tencent_A38B491C4C139399835835E0F2FBC8BA0807%40qq.com
+
+Thanks.
+
+> 
+> The author reviewed the draft. Codex helped format the documentation
+> and check technical details. Verified with a full "make cleandocs &&
+> make htmldocs" build without new warnings or errors.
+> 
+> Signed-off-by: Ronghan Yu <dDostalker@foxmail.com>
+> ---
+> Changes in v2:
+> - Fix missing verb, comma, duplicated words, typo ("安全的" -> "安全地"),
+>   and spacing issues in perf-security.rst.
+> - Run a full "make cleandocs && make htmldocs" build to verify.
+> ---
+>  .../translations/zh_CN/admin-guide/index.rst  |   3 +-
+>  .../zh_CN/admin-guide/perf-security.rst       | 299 ++++++++++++++++++
+>  2 files changed, 301 insertions(+), 1 deletion(-)
+>  create mode 100644 Documentation/translations/zh_CN/admin-guide/perf-security.rst
