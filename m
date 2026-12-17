@@ -1,54 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496607;
-	b=qCq579mjsZjRLUte2U3GG9vGCV9DukEAaLAGbfYl/iJOnaOG0o21lcKD5dItCH0C3+BI
-	 BoJhTqfsrT1fsGTy1V4c796/FtlkYv59/G7Q5dPdKOtkY/voYPwv7NPvMTkskO45gH4J1
-	 BwPQM0v3z22jq4HulE6G+idytffOeyeYjSP/wGNwrCvNurNcS+BR/V3S4zbXSA/474Mdy
-	 Qvj3xYV1bL02cZuJvUyyssPgCHPs0L9ZXH/OSl5+39MONt+zkscAk9gMGODnVGMHMG8X3
-	 KI497v8BBbsJe8hLeQtTFvxxp4AIEXPllqc8AyZe4HwnCo0JzbOF+dIgf/502qdgyQw==
+	t=1797496628;
+	b=Ca+xDxaBcOtCmCV46Mctn+QBsstfx+Xr49tJ47AZlO3SOfLu1kjdAzcd7fa0cAs0VIo/
+	 Yn9vXZ3RExmzSM5zkF3h445L0wH2zqRdgwW6TTDGCWlhol0sgH3OIVz0bA/94bYSLWsM1
+	 TQdBV2OaHVeYuXD2QCaD34zieeBd3aP8AQ9JGBFaWTMbZ6GCCFDZ1/hCGCDyjOojOvDbp
+	 4ibS4g/tzX56jxS5kPpgqoJjcbwcOOPdDN6B9Hp2SJws2HAOUWthTnQUQTCUcW6FQMxlF
+	 2gk0jkkXgwhLfp6SrS9Y/1jQhkYxQ9BYfLptVYkSYi3wrgwyPNOI8xIOg/FzsY1gS9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496607;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1szom4HNSdyonqVgIEDLfbfge4cjB8kF6xrIBxEakLM=;
-	b=a1De6qWu3gHBq/H/Mt5u/ZxeyPvUfw9ru9Gcy43H7SKrNBSshvltT32BN3VWEJQYCEbQ
-	 6HDIdlRgnYvzofwBKikzatCL+m3BApPFpG0UgPNJx/AgbnLKfWpbRQI5OTmWNAHy/C3Cr
-	 fBPiQu4sFxBJJTZnY7DJ9plHX3W//ggZIHzrPxaE0PM8IKmAOUiY4eiFBL7aUwaE0nwyb
-	 f1gTJr036aev8NRMJdk0Itch7Tpqf0lC69QVQejRdkDQZzt/QvPox7cQhv9oYawiJc+Sc
-	 aBtxYTb3KpEuJNKVERxplqJShJHOnXFBM4fwuHKtd2yhQMm2zBY+6AKUG8VYf90ajkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496628;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=JPuryL6Ag0+J1N45RdpEUzT0QyliE79k9Qxv3WPumC4=;
+	b=ltV5szntPSrwqpQlWTkkPc6WWvUiSgrgBl6PvLq5Qv7xbFWhu5n8zTCxxNu12z0vPeXf
+	 S+Q3mqHozZYCvbOriL6ArfZ2OhpIOhjHH5pxU4rSVKNX8w+emzgWObp+/+hnk+vQJl4hg
+	 E4u10ZiIFGEIMdKnbNp/0e0DrtWlKemdiUhIdvMIK/09Dufh5OIxTejzIyHohB+VU+WF2
+	 aFuhlfx/hX47GxASf3DC3KPrJpLvPzIbhu6M3XSxNdo1wjtohLkDQ3i63kWZwEp5X+Dth
+	 OOhicGGawGGQyiia4hQ3a5iKhuOnu9HW+UG/R0wGSRQqGdiAyQNpObN7dSX0BCQjvPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Itm047+L;
-	arc=none smtp.remote-ip=95.215.58.58
-Received: from mta1.migadu.com (out-58.mta1.migadu.com [95.215.58.58])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lF4YnGXL;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=yED0RdJI;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lF4YnGXL;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=yED0RdJI;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D1D1606A68E
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:36:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D1D1606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F4C606A338;
+	Thu, 17 Dec 2026 08:37:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9F4C606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Itm047+L
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2RwVXaopR7/k8saT4jR3bgIycgfEo4c7OFGzdnzvRRg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797496603; v=1; x=1798101403;
- b=Itm047+LipPEmGmMO+pl9FXPz0OuRf016Lrr5C1u7TVPmTKpp4DleVu6daggRsUriDoQIsoQ
- Wpii4/2bVZlivfDG6jEs/ONnewv6LdxyDu8V66czkhOEFgNTWYugIeaypi/eOkwFG5b3ud+etIK
- lT1qTIc6JFGAF8HKlx9gYG/w=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c80744b3b917c86b;
-	Thu, 17 Dec 2026 08:36:42 +0000
-X-Mizu-Trace-ID: c80744b3b917c86b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
-Date: Thu, 17 Dec 2026 16:36:34 +0800
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lF4YnGXL;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=yED0RdJI;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lF4YnGXL;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=yED0RdJI
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id D7BAF1F809;
+	Thu, 17 Dec 2026 08:37:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797496625; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JPuryL6Ag0+J1N45RdpEUzT0QyliE79k9Qxv3WPumC4=;
+	b=lF4YnGXLArUaEjAM3+6uBvd9fNmH1h4bER5s7d2AEZWM/P1YY3dG62tEyLw+QrbbGzjS6h
+	M+0y31p9BiZBSJkRRZRdtW+joieWErq4K+OKolYHZhOnUdj6g4q/EtMtHzkqYWHaOz3LUH
+	td6ASLUYaaETWqkdDkE5kN70p8qO8uc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797496625;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JPuryL6Ag0+J1N45RdpEUzT0QyliE79k9Qxv3WPumC4=;
+	b=yED0RdJItdMaF/I5L48Nexd1RRIrmGHIAprxDkDn2Kxh59VOaZ3ClP6ntG4R0zPeH4NN2/
+	6e+Ylj0f0G5WJYAw==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797496625; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JPuryL6Ag0+J1N45RdpEUzT0QyliE79k9Qxv3WPumC4=;
+	b=lF4YnGXLArUaEjAM3+6uBvd9fNmH1h4bER5s7d2AEZWM/P1YY3dG62tEyLw+QrbbGzjS6h
+	M+0y31p9BiZBSJkRRZRdtW+joieWErq4K+OKolYHZhOnUdj6g4q/EtMtHzkqYWHaOz3LUH
+	td6ASLUYaaETWqkdDkE5kN70p8qO8uc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797496625;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JPuryL6Ag0+J1N45RdpEUzT0QyliE79k9Qxv3WPumC4=;
+	b=yED0RdJItdMaF/I5L48Nexd1RRIrmGHIAprxDkDn2Kxh59VOaZ3ClP6ntG4R0zPeH4NN2/
+	6e+Ylj0f0G5WJYAw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8EFFE13408;
+	Thu, 17 Dec 2026 08:37:05 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 13OUIDGfI2tIJwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 17 Dec 2026 08:37:05 +0000
+Date: Thu, 17 Dec 2026 09:37:05 +0100
+Message-ID: <87tskcz4jy.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Will Porter <mrwillporter@gmail.com>
+Cc: Christian Ruppert <arc@gmx.li>,
+	Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Andrews <neil@androos.io>,
+	Nikita Tarasov <nik@tarasov.top>,
+	Etienne Robert <etiennerobert33@gmail.com>
+Subject: Re: [PATCH v5 22/22] ALSA: mixer_audient: Restore cached controls on resume
+In-Reply-To: <20261216221853.943461-1-mrwillporter@gmail.com>
+References: <sashiko-outbox-273235@kernel.org>
+	<20261216221853.943461-1-mrwillporter@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,73 +115,51 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org,
- linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>
-Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie <airlied@redhat.com>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
-From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com,gmx.li];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmx.li,suse.com,perex.cz,vger.kernel.org,androos.io,tarasov.top,gmail.com];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
+X-Spam-Flag: NO
+X-Spam-Level: 
+
+On Wed, 16 Dec 2026 23:18:53 +0100,
+Will Porter wrote:
+> 
+> Hi,
+> 
+> sashiko-bot found that the resume callback can send a value that was
+> never in the cache. I think the finding is right, and the patch below
+> fixes it on top of v5.
+> 
+> Takashi, would you prefer this folded into patch 22 as a v6, or
+> applied on top of v5?
+
+Sorry, time is up now and I can't take the whole series to 7.5 in
+anyway.  So I'm fine in either way, and it'll be merged after 7.5
+merge window in the next year.
 
 
-在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
-> On 12/15/26 11:29, Hongfu Li wrote:
->> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
->> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
->> devices, such as an mdev, has no such domain, so the first access can come
->> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
->> worker.
->>
->> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
->> reservation and folio charges resolve their target cgroups from
->> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
->> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
->> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
->> process confined to a hugetlb or memory cgroup can then bypass
->> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
->>
->> The series makes the folio charges use the mm that owns the mapping:
-> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
+thanks,
 
-It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
-case, and patch 2 handles the shmem memfd case.
-
-> Charging to the owner is just like what we do during ordinary GUP, right?
-
-Yes, charging to the owner is what ordinary GUP/faults do: when a
-fault or GUP faults in a page for an mm, the charge is resolved from that
-mm (vma->vm_mm / mm->owner), not from the task that triggers it.
-
-The memfd folios are populated without going through a VMA fault, so the
-series uses the mapping owner's mm recorded in iopt_pages->source_mm:
-patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
-memcg to the memcg of its owner for the shmem charge.
-
--- 
-Best regards,
-Hongfu
-
+Takashi
