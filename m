@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489925;
-	b=eeJzg8l3kINvROBoUpVoXZCskpri4M/KjPM6w/+2wa5zG+qoAlXoG/WPyR8rpWQpOSja
-	 BaynJ3jdOFxgl6Qc2wHnJ0wiqPB9CZp0gAF2R6uKbBSAE1CzuqkjmmNXGElo7fXUAEYK4
-	 cr6UYXzJaOBNqSyi+Kqcl9p81eurhC46tT+L0IANrdK9L6DDAxyZZSeDytaszY7Tx0GYt
-	 P2R9pXYn/V9Zg9s60RomQXtRvri+uLrqmCNN2B05yMyVSe0vOiM2NCKdZFQwf/h9c2Ozl
-	 d/NziPEQqYX88Gwjn5Sw6KXBYSpx55RPs41ovtShRT2Lr2do0WWFlUbwaFcA8GybsfQ==
+	t=1797489949;
+	b=s6mE6l0F65tl/6FYe3Vhq3EdvJsEHXOduFJcQdgWjde2jW2CIpeOga8hemxl04vFSAlj
+	 1e3MmHTVKkDMacbsxeWckehXwoH9NWZR68jxOuDlZIeYqRpCdph49rHh8sOAUZCNNSnlk
+	 16UdZuq65QJzAEGQH6x4noiBGKB9yqc3M7ZEsj9qmNfxcz8upncjdI2MTKqDIP21ItwK+
+	 CL+s3v63xB0/3qy7wX/gpCzTlKes0cFj3g33EBIexbs3HO8ZyclS5ZqR1yZGtuE6KSiNH
+	 DIQ3Iq6PKwcSvdk+aOwRug79y/GBkjbtyWhsx8+jCgu+D/qmZ0b4s0DwbgFYtosgvsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489925;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cDAIUCBeYqATqpNy2w0TfDd5ol1lfA6BKow6RKGexKI=;
-	b=3YrimbViwqqTYfCilhLfoF0vWoHXJ3aq/dnBSzCA11qsy/rLbmi7nr6GN3vMgYA00mrC
-	 7QCHlj3Xrr1y6yR2cdwGJ1KLpiIIsgpIBHr3AZxexVrfi2/XILgnL8zqln91o+IiZaRkN
-	 OsXA++liie7ftz+AR4OpcYQ9DAamtEUpuuIptZGOagvZ2thqGSuYmu4JRhaWjw1Ikkeep
-	 JBzt7bxAKjCBToGyZGtRmN9/RwiBEY5DLXsQ7gEv5ci0GH60V7O67mVYunYbzFmKlPIST
-	 3rNwj0jhqaqAL5QS3MRE7wHOhvVJup8YWhrKUrokJ+4Ji1koOltLN5ycocImX1GtiQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489949;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=71s4ZEr3PPZKE/Q0B1sHfXtTDKyXqnMAGjYlK5etmck=;
+	b=cL1nIUtFaNzhhfZERvpaB0G79f8gXN1cpSKpphr+WMZUbSSMsqYZINdITZG4s470JNLc
+	 esCY4Pk6JnKD3qlNE68bdZZqdswz3W/HTwGiO1ZW/Q+GdPHyD52VVc3YzZo2r486L7s4F
+	 YRW3pDxbWgz0XfDGxnmmxSlR2snaidmD3GVpvUjAP2sGnKoCnc6K7agjuygZAG7o1jYJM
+	 ArXIy/FPPIodVoy3GJCV1NgnRP0ZP4TxZFyJx8R7fd3+KNjGOkH/z1PrqtpfEweHUwFwC
+	 Bk5C7IMH60Pj2GJYfdywkcR6kay9P99XJ4XM8v682XnFg6ptWuqSjyscvedRPR0UlwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfYnIQx4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z4RVmCo0;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED374606A337;
-	Thu, 17 Dec 2026 06:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6252B606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:45:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6252B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfYnIQx4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A7C1F01566;
-	Thu, 17 Dec 2026 06:45:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797489924;
-	bh=cDAIUCBeYqATqpNy2w0TfDd5ol1lfA6BKow6RKGexKI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nfYnIQx4hkmNGoFf4xL1pYkQKXiXrjZt8lSi/T0MRapwxFcMnYH98GNGvyCj33SSm
-	 cExRrlEnnkHb+bNmpcqsluUif2MopUmMZ1g6RCY9u1xwsAB+3Dhm9dfVPfQW0o9EFj
-	 NpyC9Ub7Cf3xvuLtAr5OL2UNOJkwwOmE4y9Rg6XUn6j7b7prhT69XtlVsy3LIDaEWl
-	 mkZseR8VBObXJIknW33UaroQgef5Z+7RHYY3HF4MPI9hikQ94S0RaZSSv4noo2cQlB
-	 gcSM0ul7QK9rMUpRpf+OTR5+ZeWkowz/TTo6xLiMCOCO//tQVE+N1R9FW3Z95v3fWz
-	 TG1FKP8jyIJKQ==
-Subject: Re: [PATCH net 2/2] selftests/net: packetdrill: add a TSecr test for
- ACKs of a request socket
-From: netdev-bot+sashiko@kernel.org
-To: tobias@hueske.digital
-Cc: edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, shuah@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 06:45:23 +0000
-Message-ID: <179748992328.3147.10971007227406017785@kernel.org>
-In-Reply-To: <20261214-tsecr-reqsk-ack-v1-2-de83533e284d@hueske.digital>
-References: <20261214-tsecr-reqsk-ack-v1-2-de83533e284d@hueske.digital>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z4RVmCo0
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94960131b30so47852185a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:45:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797489948; x=1798094748; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=71s4ZEr3PPZKE/Q0B1sHfXtTDKyXqnMAGjYlK5etmck=;
+        b=z4RVmCo0I4nhJk6ULMOIU0hgbNNZjsGiYnD8QU8/BENTGZCSt2VF3PcwhzuK/7D9DA
+         R3JimaAmX+on8JsNK/OBkQgm5jH2sU2YWt7SljNcnkV+JIX37IvybiOR7COj6+ei880U
+         mskfKKwdLBv6Z2YGJPLALkWtMZ8ZNlkO/wqRMbvT79KtCM+Cp9ltK51M0nvQ5/5YxvY1
+         kMbluyAxUksqmGzwmOLutE/GENWCltjD2mc5PJ3strZECSee6PldArLgZTQ7TqSRl3M2
+         Zg/+U26s0DpqBOeffMqCgrBM24xaMGmGDJlLDdc4ryxm0X10EKbwyKQD4z9i1EfUmMvX
+         esvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797489948; x=1798094748;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=71s4ZEr3PPZKE/Q0B1sHfXtTDKyXqnMAGjYlK5etmck=;
+        b=p6pv8bXx1jzK+IVE+PxMHFpbb78uVHMIlVlrv/PS2z2+LexMmTOSXTGxUhSvYmfQ0I
+         6uoXhSISoIjb+IL4GB2uAWhvdUDJCtQI9WVKJFdx2yzuu0gN0SfgB5HUCimR9bpWodnr
+         6WNdnA6mcLkOEomCFDhQu3LO+Lj6iaGSVQJNMlYH66NWR9GxOr4QZ9/Eoj23Ssp6XEUb
+         Rr85UiktvKLQZF9Sd3hLid8Kj0tuEQltnvZQJRQCQc8nRNgQStlYerh8DKjiIkXLNsVn
+         g+utJoczXMTrvOB3TCETifDLyRcGl90w4I1EtylyYJBDbmO02IHqPiKa9ipA9bummfQU
+         7wdQ==
+X-Forwarded-Encrypted: i=1; AL+hErEj71SaY4tZSmsVmZyEZ5LIPsRcZNMjj6aNHnk72lJ74d3wjeOeq3xjS72ivC6lspdRNJisCI/5h0KlpOw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxehF4QKedsQkrR3TyOIFOh5uVDawkO1V/EtN8S1/rbsIrFORG
+	HC1lp32MYzorskoz8PBOKq75ND+W7xc9SkiiGthRL44RVyreGKFd+n2s
+X-Gm-Gg: AZFdTZftsrITiKYMV7/hiew1SSmvpDEtyORVUDCHKFt0OvObjKnXUHzNrcIZrgfXR5o
+	kQoiYSgaFMsuU0tpMnIT9WDG6T5CvswBq84gNuzbFY2kdf9RMzLdqozbohRC/SKYv8QOOhFEj4o
+	SQ4luEp6erceb1mx6iuRgFoPV0vlmoAn74w4IhClarWkYlhrnJYwJrSDTZQdbpVjSZ8vsh8I77W
+	IVOR31eAOigZHtx5fAjMO9S8QAznDLMN7vPeNu7H8nC0kXn3oqofD7vtsCpznR4ku50QLu9MWzn
+	l2gcKC9GVb66/bCzvKIOpNCdugcGaym2byKZJsOhQVXq5Sm4yjp+LjMOTbdrhCksZzqhPFrzor5
+	TooR8mKW/+qaWcjWt1aGGZEb1PNG1gOr1ezdaLEGTJMc114+IjlSgPaBVD7IEUSsnIdWjQBngFV
+	So879QWO8F7snz82YCeXq5dUMq3cNL1EI2V2OfS5U4tI1zEQ1+KnConWtrcJc+WohUzKbwmS/3l
+	c5eqq2Rvq5GkTHERM0G3YVcc4ybioucZPOsJVzKNXBA+5n3kobLH/hX54yoyREaU3gS6+0yrBKH
+	q9HjzNg2AgGX9IPPqP8xkcJZFVgYnq9HU5KnC15quoUb6agaupnEBiYNbq4xoUDhcbnF5CUDXZ0
+	FKh3eiSs=
+X-Received: by 2002:a05:620a:318b:b0:94a:cd97:52d9 with SMTP id af79cd13be357-94f10e62e33mr135138485a.27.1797489948332;
+        Wed, 16 Dec 2026 22:45:48 -0800 (PST)
+Received: from [127.0.0.1] ([135.136.37.44])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f7a35b1sm349644585a.43.2026.12.16.22.45.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 22:45:48 -0800 (PST)
+From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Mark Brown <broonie@kernel.org>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+	Jean-Francois Bobier <jean-francois.bobier@laposte.net>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Riccardo Mereu <r.mereu@arduino.cc>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] ASoC: qcom: fix DisplayPort audio startup on Q6AFE
+Date: Thu, 17 Dec 2026 11:45:36 +0500
+Message-ID: <20261217064538.73952-1-vladislav.poplavskiy2004@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,145 +101,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On a Xiaomi Pad 6 (SM8250), starting DisplayPort playback fails with
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+    qcom-q6afe: AFE enable for port 0x6020 failed -110
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The AFE needs the DP audio clock before it can start. The codec
+enables that clock in prepare, after the CPU DAI has already tried
+to start the port.
 
-- [Medium] In
-  tools/testing/selftests/net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt…
-- [Low] tcp_ts_tsecr_reqsk_ack.pkt does not pass
-  `--tcp_ts_tick_usecs=1000`, so packetdrill never checks the outbound…
+Moving the AFE start to trigger alone worked with a large buffer.
+With a 960-frame period and a 3840-frame buffer, q6asm ran first
+and the AFE start timed out. Patch 1 puts the backend first so
+patch 2 can move the port start to trigger.
 
---
+Tested on the tablet with a 7.3.8-based kernel. Patch 1 was carried
+back to the older link parser there, with the same check. 150 playback
+cycles passed, S16_LE and S32_LE, 100 of them with a 960-frame period,
+a 3840-frame buffer and mmap. Ten probes with the display off passed
+without starting the port. Toggling the DP route mid-stream left the
+port working, 30 of 30 starts afterwards. Speaker playback through
+the same DSP passed 20 of 20.
 
-selftests/net: packetdrill: add a TSecr test for ACKs of a request socket
+Turning the display off during playback is a separate problem.
+The DSP can still reject the first start after the link comes back.
+With PipeWire the stream recovered on its retry in 3 of 3 runs.
 
-This commit adds a packetdrill test in which a request socket is held in
-SYN_RECV by TCP_DEFER_ACCEPT. The request socket answers a keepalive probe
-with an ACK that carries a new TSval. The test then sends data that echoes
-that TSval and expects accept() to succeed.
-
-> diff --git a/tools/testing/selftests/net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt b/tools/testing/selftests/net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt
-> new file mode 100644
-> index 0000000000000..0910fdf367d2d
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt
-> @@ -0,0 +1,30 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +//
-> +// A request socket answers an out-of-window segment, such as a keepalive
-> +// probe, with an ACK that carries a new TSval. A segment that echoes it
-> +// must pass the TSecr check of the request socket.
-> +
-> +`./defaults.sh`
-
-[Severity: Low]
-This isn't a bug, but is the TS val 300 on the outbound reqsk ACK further
-down actually checked?
-
-The script does not pass --tcp_ts_tick_usecs=1000. Without it, packetdrill
-uses the outbound TSvals only to learn the script-to-live offset and does
-not compare them.
-
-The other timestamp tests in this directory start with that option for this
-reason. Examples are tcp_ts_recent_fin_tsval.pkt,
-tcp_ts_recent_reset_tsval.pkt, tcp_old_ack_ts.pkt and
-tcp_accecn_tsprogress.pkt, eight files in all.
-
-The test still tells fixed and unfixed kernels apart, but only indirectly,
-through whether the later data is accepted. The step described as "gets an
-ACK with a newer TSval" is not asserted.
-
-Adding the option would not fix the rounding concern on the data segment
-below, because packetdrill's TSval tolerance would accept 299.
-
-> +
-> +    0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
-> +   +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-> +   +0 setsockopt(3, SOL_TCP, TCP_DEFER_ACCEPT, [5], 4) = 0
-> +   +0 bind(3, ..., ...) = 0
-> +   +0 listen(3, 1) = 0
-> +
-> +   +0 < S 0:0(0) win 20000 <mss 1000,sackOK,TS val 100 ecr 0>
-> +   +0 > S. 0:0(0) ack 1 <mss 1460,sackOK,TS val 100 ecr 100>
-> +
-> +// TCP_DEFER_ACCEPT drops the bare ACK: the request stays in SYN_RECV.
-> +  +.1 < . 1:1(0) ack 1 win 20000 <nop,nop,TS val 200 ecr 100>
-> +
-> +// A keepalive probe, one byte below the window, gets an ACK with a newer TSval.
-> +  +.1 < . 0:0(0) ack 1 win 20000 <nop,nop,TS val 300 ecr 100>
-> +   +0 > . 1:1(0) ack 1 <nop,nop,TS val 300 ecr 100>
-> +
-> +// Data that echoes that TSval completes the connection.
-> +  +.1 < P. 1:11(10) ack 1 win 20000 <nop,nop,TS val 400 ecr 300>
-
-[Severity: Medium]
-Can this data segment be dropped on a fixed kernel now and then?
-
-The ecr 300 here sits exactly on the upper bound that tcp_check_req()
-accepts. packetdrill learns one script-to-live TSval offset from the
-SYN-ACK. The live TSecr sent here is therefore the live SYN-ACK TSval + 200,
-not the live TSval of the reqsk ACK.
-
-On the kernel side, both TSvals are truncated to whole milliseconds. The
-SYN-ACK TSval is skb_mstamp_ns divided by NSEC_PER_MSEC. The reqsk ACK
-TSval comes from:
-
-include/net/tcp.h:tcp_rsk_tsval() {
-    return tcp_clock_ts(treq->req_usec_ts) + treq->ts_off;
-}
-
-The previous patch stores it in tcp_v4_reqsk_send_ack(), and the same
-happens on the ipv6 side:
-
-    if (inet_rsk(req)->tstamp_ok)
-        WRITE_ONCE(tcp_rsk(req)->snt_tsval_last, tsval);
-
-The SYN is injected at script time 0, but only after socket(), the two
-setsockopt() calls, bind() and listen() have run. The keepalive probe, in
-contrast, is spin-waited to exactly +0.2s. So the real gap between building
-the SYN-ACK and building the reqsk ACK can be slightly under 200ms.
-
-If a millisecond boundary falls inside that shortfall, snt_tsval_last ends
-up as SYN-ACK TSval + 199. tcp_check_req() then rejects the echoed
-SYN-ACK TSval + 200:
-
-net/ipv4/tcp_minisocks.c:tcp_check_req() {
-    ...
-    tsecr_reject = !between(tmp_opt.rcv_tsecr,
-                            tcp_rsk(req)->snt_tsval_first,
-                            READ_ONCE(tcp_rsk(req)->snt_tsval_last));
-    ...
-}
-
-The segment is dropped as TCP_RFC7323_TSECR. No ACK is sent, because the
-probe ACK set last_oow_ack_time 100ms earlier and the reply is
-rate-limited. The accept() below then returns EAGAIN on the nonblocking
-listener.
-
-The chance per run is probably a few percent. The script runs three times
-(ipv4, ipv4-mapped-ipv6 and ipv6), so this could show up as an occasional
-CI failure.
-
-The other SYN_RECV tests only echo the first SYN-ACK TSval, which maps
-exactly.
-
-Would echoing a value with some margin below the ACK TSval avoid this? For
-example, ecr 250 maps to SYN-ACK TSval + 150. On an unfixed kernel,
-snt_tsval_last equals snt_tsval_first, so that value is still rejected.
-With the fix it is within range.
-
-> +   +0 accept(3, ..., ...) = 4
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-tsecr-reqsk-ack-v1-0-de83533e284d%40hueske.digital
+Discussion:
+https://lore.kernel.org/r/20261005161824.36445-1-jean-francois.bobier@laposte.net
+https://lore.kernel.org/r/42emyzl5p3kpvq7e3b7npaaghl62r4skrpdflszk7v3jagexal@6jdg6h27eofw
