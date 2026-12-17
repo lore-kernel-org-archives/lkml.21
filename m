@@ -1,59 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533567;
-	b=4rshXexPUd424JvlTwPS8ZjQyaaXv6wqWHKu/YCB+1Or6pqnMjpfgT37hFUTjfYJ9PRg
-	 sZsPciqSQqfJItZBMWEOJqSzR2EhYyLD16wVjo2a7Q+A4cJYm6jwR87z2krz+w0MMsB1o
-	 8qeTRt44SyszxPUaP7Pw7jJaLvrBwv6LwIH25fvgypu/8N+s1gwXx7wZu7vPd+J2SV1Dc
-	 loTodi0e/HCX9lm4uG0Cp/rlEDUKlqHi+aexE/nlH+xknXiuuBUrSd9x3UeoR4O6wq+8m
-	 5Eay92x6BH3j1CgK37zuO9hyCFuN7Akox+IfT9T6IhE/gG68nf3eQykfmddu+3qBAPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533567;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=NjI0yIFuWEDRNlV0j/VxEEMmJZjWO07alakcA6XgQSY=;
-	b=chOJ48EinaeCMdGWpmpa8d5dsKKERHlj0+Yv993nhjhP9xb7aT5AqQQyCdiHdusUx8kL
-	 W7OcmZt1u/29SCTLR/1C620WAKn1Sey1FLxDbCypIXivSVMH1ov/opBWQ/JYspYZvc1lF
-	 iHKBR5j7BVSCyK4g5a+U4mPDGDoScBbZ4EpCflqhvUR8XffpujhxXLrCTSQcSYig1f31P
-	 5qTw+WbYJnVw8+uVB+vUXootdnVWqLBvEt/wydg1A8s70V+/1n0y2lDlEKRB3yEqGqF9s
-	 2uNGH7cdidDHO5nXu8c51kG7znc5QBrMzU2QnqY3jCr8Q+t671bv6uG5aaLPtLBKKpQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLoem1Xb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797533568;
+	b=D23gD5oTLqKCg4VjmjNDsjAOn/2fxvzYmcycXTzLN3cCMxGBPRyKr9vJJVQqrwWuaBud
+	 NcTRUWjFmETf38G9DGkgQlc6bBmrJPZnvKGvVSzZgMhAQs5Kw9LAOx6rmrn/0jZKZ/CQO
+	 ZqqmJDkCe4mz6HkYX5QX7yVGAqLaecl2Z89WDlMxTHXE5mHd2k5M1ZrdKa6ZJgmrRLBDw
+	 hON1TWrX27YD7GgRx6DkkwsjgiCIjDLpQHjConHBI8GUxXw/GJbDDzjgK/hYDb4nvKhJM
+	 FIXF4MkBgX2V5h109u9IUNaF8IbNS//CHJoM1zhjT+OfKo8RQa72TntTZ8i8WYW0xSw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533568;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6XrLm9KK2ctmut6rUWGvD3S4+EGv2awdmdpEIXmHVeI=;
+	b=32e5v7LAkvYBu9iiPz6pdxD2VIqBe2quAopvOFOi5M2FRJvKXUXLbE5RtFul0Xsa891K
+	 TZpssnw8qGlSpOHUvgHlfdK0EAtdGVHERLhnB1KQUA8h0QLZ795KbzTXhrlw6M7IvXuhT
+	 zD7ihJIKv6/MOPbamr32PpiBu+r2cXcJAnugLojnWgYJF5fpRvETbSrN9L60y9MBUv3jZ
+	 eB/YK/PTwL/S23kzNDQuvEYdACXGkH3fR3yF7pSE7wLGdfQtuIMx8Nx35+lwnp95DuODD
+	 TKIFXfMzEFtS9n1HI28HXb177+shhxpo4fmwg1IWhjNyZZWYkWJjtReC7w+e68fhUVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EAFjtnYB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.43
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012043.outbound.protection.outlook.com [52.101.43.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9553606A329;
-	Thu, 17 Dec 2026 18:52:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F56606B786;
+	Thu, 17 Dec 2026 18:52:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57F56606B786
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLoem1Xb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0D3F1F000D9;
-	Thu, 17 Dec 2026 18:52:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533567;
-	bh=NjI0yIFuWEDRNlV0j/VxEEMmJZjWO07alakcA6XgQSY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kLoem1XbWVRj4oPFJxfURuQDFwLVR5gb0vrAGHXxKWLEH6aDk7HPQMUkcUDiv03Yl
-	 DpQ8L1vf/92M9DIUXtMg6a7RsWkx/7zIxH6S0f0rlAkrUK2Ph7hy7hWQiYZBrCe6Gc
-	 i+5lWAUg/0/LqLXkHxcj2eiuqlO8PvFrwX4gYP1tkN8zuL6UQq/ocr8uh+oUjJL9Nl
-	 L2Mzz+bZ60sTeiZFlMfMEnkknR4LBE8H63wZNUtjEzLCiy16e8CLzgWIKCNmoCa+xa
-	 giiTXg9uC6oVB7QyznZdbMztLmtuTCb5eL6Guom3PmNj7ubjNHGoj9Y4wRhBevr3Dc
-	 0DS6H6bLusAww==
-Date: Thu, 17 Dec 2026 20:52:43 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Greg Kroah-Hartman <gregkh@suse.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
- driver attachment
-Message-ID: <20261217185243.GD32164@unreal>
-References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
- <20261217-driver-attach-legacy-v1-2-64c90fd93600@nvidia.com>
- <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EAFjtnYB
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qWMfKoObrW7Ze2ga61aMox2suCl5adTkEHcLIh2Eo4pGn/ELjgKI8FRdJsEQI+Nbgqp8YUZ7e67OlUXK6QGGam7RxmmJeHkXn2fruGc3uCMVKH0At6IcSkpQ6/AOrQVNYOh2vDvwzerw1vgg8UFYEZzvQ9rEpJR6lWvljutye1flIqPYkNsCb4cLiPF1Hg3KZqs/Q4gaKrsKGMcmmbKBzE8DZQ7wH4p0Ecgn1UUwOsGOqdy0ypKbtjNM2WX0TF1n3BD7CHvsqeT5Q+3moFT/6jrSxMhWY3qftgyznKzBXCD6xJOBXmPnUMMT4VfLcxDMQb83OVL00K++HhyacJNQuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6XrLm9KK2ctmut6rUWGvD3S4+EGv2awdmdpEIXmHVeI=;
+ b=u9W64Q05I5J0dkmPHkVGtozd0ru5roqFBCksFBC+x0RGqgZedTYGdPEB0SjOdqE4bT7FFFh2V7SqXlOVKAdfaGyxdrdoMpxWuKV9BwUQIv2zgr9TQto8A2HTdfs8j/8sRxAzj0bD2VizaDgIyRZr9MQe9PKfZNs/cO5fsF3QQU5z3Qs4nw37CHJlm/qLDdvwMdSzx6IEvbcARvRciDSCFSWPMunxOyGAoZXupp0aNwx2vnz47lMH60iZBxTAZKQLfpdqv9giIUMdOoKJE3ar7LSAcz/LU514s4Qz2uUP/fpJeMuRgJsFuuAtrwAheXLShL5fHD82vtuB6kJtjvW8ow==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6XrLm9KK2ctmut6rUWGvD3S4+EGv2awdmdpEIXmHVeI=;
+ b=EAFjtnYB8FN+n6sPu+ooe0TA9YJFx7fEO49/mbmLBNTm55XPesmSyB4WbGMPdzQ5tTYyFxgEGKhAbx1Nj3fYpT5AZnWqBVCXMlD2P4EQcVGeRZkPpwJZ7dwqo97tt4lsGIuiRRRC+Gk6X+pNvfJkLMHnz9yuFlfvxTMMMgSCQr3s+CMoEmnCWUOPzsLshjMUDw1/D9lkjy+c1hcUL/wYPu5JEXRxgwz4hCgBRFrM38L3i+IaUTDhrvaao++6IWjP1nw11gh760WgCX/EdKwVLpcuid5AryyiiGFc+RjFiEGndKWXa8el/B8irTAEpPV2PGQykOKJTyQgAf/Gkfh07w==
+Received: from CH5PR05CA0004.namprd05.prod.outlook.com (2603:10b6:610:1f0::9)
+ by DM4PR12MB7645.namprd12.prod.outlook.com (2603:10b6:8:107::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 18:52:35 +0000
+Received: from CH2PEPF00016D48.namprd02.prod.outlook.com
+ (2603:10b6:610:1f0:cafe::40) by CH5PR05CA0004.outlook.office365.com
+ (2603:10b6:610:1f0::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
+ Dec 2026 18:52:35 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ CH2PEPF00016D48.mail.protection.outlook.com (10.167.244.117) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:52:35 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 10:52:11 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 10:51:56 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v8 27/32] gpu: nova-core: vgpu: send GSP plugin configuration parameters
+Date: Fri, 18 Dec 2026 00:14:35 +0530
+Message-ID: <959e7b03fc1881e329299413cf5df584d913b858.1797530386.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
+References: <cover.1797530386.git.alkumar@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,120 +126,309 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org>
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF00016D48:EE_|DM4PR12MB7645:EE_
+X-MS-Office365-Filtering-Correlation-Id: c10a59ba-5708-41a0-4a6b-08df5c6eea61
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|7416014|376014|1800799024|36860700016|11063799006|56012099006|261009223027099003|6133799003|3023799007|18002099003|22082099003|261102123227099003|261026140227099003|261026121527099003|261021121427099003|261022105027099003|261021123027099003|261021135927099003|261028144727099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	I3VuiVMS5ER6Ds4SYL8pSL0n54t9c91aaKN2pNkNAGm24MzYZJPr2TuvFCm3RO1dpc9ItBsTCoK+z7+fS2itnpkSrTa9qkX3f/Lyiz5ALzsI86+HmzBqxrVXRk+8m4ZRdgoaakGp0hDxO+nxte1xlqKxvcMS0h/MlF0ftr9xGgyqwddfpBG/nopfgP4acF8mXP9w43Mn9mPCf/FbxWhfixZ7F4DqhBPMgwPRTTBlPXIFwErfHUS9eT5dKnmTMoPxad6A1IV+CN2xHAYS+/Kq+kNODsf6Ylc3wSlxoE57WmE3Mk7pbkpbk2toN7pUnxB4KLC/k2kYesGNo8QyPj+JHgWlx8nsbd1Zw0TcclWoAYHVqFcxBKY5L2bwg8p1yMZFEXN28Rx1+W564vKT5vyUo4CKs/YcrN/c3ZBAQeIlIyT/EXZEURMDKs9yRUVCdOAKnUbVRyASo7Gsx2bRxQpP7Dx/5YCF0fuJowX+TpOpp4exHN1cycJPQ3iBXwBztEV8aoOH62cCEVFhpKCbuTfTIMvgc5STZALqao0ueD7ZErmVfGbpm3SIVq6y4z0l2Ozs3G2qgLy62AmGDuRE4121W1yhsTAxT4ndzQBFClEUoBJ8CbBsu337+PMDsY5a9eFpsM0zIqyai1uXj93g5+Md4saHe2qNTkca4TUCFTa/NivQ5hXRwnY3CLn9cQLWGwBZAvvNWQHTRgi/JFrJYTwRwQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(7416014)(376014)(1800799024)(36860700016)(11063799006)(56012099006)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022105027099003)(261021123027099003)(261021135927099003)(261028144727099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	CS7zd3x9qxPZP7PfY3xxDxRw6kWgef+iPpPh6wZd84koTdWlhOdOT4Qhe4H4X+cjC92ZX2NlIqkaow99K9n/UlBdrJDiHAPjQwy7TTXaN5Bx37jQg3kRDt8ksB5AQqqi5HbKDYVdCZXKOwtsEquqSv+XH6G4zfQhqZyEz/DY9WempD0ciXt9zTuCj9LXKxwkR1r3kSZbr1/Wbrqf5NHygpB5X8Qo5XAkYXxLf+bAuVJx0B1FmKXZahQ6cJuHIM68MuCGke/RmmK/IzZag6yUSpRPWoDR9FxkJxvPnnBP39AyxHzz6O1Ev8PDXpAkD3RpIECdxLKllg4xiEJ6TFyL001lwecWwd9MqiEIGQtFPpQc8nL3twJ77iEFcssUFSkNhyIjw4P43g08+uqpxpmC3NE5fuuvdO5d98+beQAJe47UD2FxftuwxGOZB7NqFU+Q
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:52:35.7202
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c10a59ba-5708-41a0-4a6b-08df5c6eea61
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH2PEPF00016D48.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB7645
 
-On Thu, Dec 17, 2026 at 06:28:32PM +0100, Danilo Krummrich wrote:
-> On Thu Dec 17, 2026 at 4:35 PM CET, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> >
-> > Manual attachment can race normal probing and removal, releasing another
-> > probe's resources. Callers cannot always acquire the device mutex under
-> > subsystem locks.
-> >
-> > Add device_driver_attach_unrestricted() with a binding mutex shared by
-> > attachment, removal and deletion.
-> 
-> I think this rationale is not sufficient and doesn't tell the full story.
+From: Zhi Wang <zhiw@nvidia.com>
 
-The full story can be seen here
-https://lore.kernel.org/driver-core/20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com/
-and here
-https://lore.kernel.org/all/20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com/
+The GSP plugin needs instance identity, channel allocation and host
+parameters before it can serve guest requests.
 
-> 
-> Currently, this race causes a NULL pointer dereference; with this patch it
-> becomes a deadlock, which will go unnoticed because we have to use
-> lockdep_set_novalidate_class() unfortunately.
+Encode the configuration as an NVKV stream, prefix it with its word
+count and send SETUP_CONFIG_PARAMS_AND_INIT after protocol negotiation
+through the instance's PluginRpc channel.
 
-This API is not intended for general use. It is intended for the three
-specific callers listed on the EXPORT... line. They perform manual binding
-outside the driver core.
+Derive the host's opaque device identity from the VF DBDF within the
+supported 16-bit PCI segment namespace. This identifies the local device
+without imposing a migration-persistent identity.
 
-> 
-> So, ideally we should land this patch together with the converted users, as it
-> is a bit odd to convert a crash into a silent deadlock for one major release
-> before actually fixing it.
+Describe the supported whole-GPU configuration and distinguish the
+optional VMM capability bitmap from the separately reported migration
+features. Encode the host page size with the kernel's infallible
+conversion.
 
-These 3 users are safe as they are having their own locks which prevents
-concurrent bind/unbind.
+Co-developed-by: Eliot Courtney <ecourtney@nvidia.com>
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+---
+ drivers/gpu/nova-core/vgpu/commands.rs       |   9 ++
+ drivers/gpu/nova-core/vgpu/fw/commands.rs    | 118 +++++++++++++++++++
+ drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs |  17 +++
+ drivers/gpu/nova-core/vgpu/instance.rs       |  16 +++
+ 4 files changed, 160 insertions(+)
 
-> 
-> Besides that, this should also mention that this is not only introduced to fix
-> this race, but also as a prerequisite of the device trust feature, especially
-> since the device_driver_attach_unrestricted() name ties back to it.
-> 
-> > This compatibility API must not be used in any new code: it prevents use
-> > of the device trust authorization infrastructure. New code must use
-> > device_driver_attach().
-> 
-> Besides the above, I'm not entirely convinced that we really need a
-> compatibility API, the conversion of the corresponding subsystems didn't look
-> too bad and I didn't read the initial pushback as a hard NAK?
-
-There are several ways to say “no” in English. These maintainers chose
-a polite way to express their reluctance to convert the interface.
-https://lore.kernel.org/all/20261217114236.GR32164@unreal/
-
-> 
-> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-> > ---
-> >  drivers/base/Makefile  |   1 +
-> >  drivers/base/base.h    |   3 ++
-> >  drivers/base/core.c    |  32 ++++++++++---
-> >  drivers/base/dd.c      | 119 +++++++++++++++++++++++++++++++++++++++++++------
-> >  include/linux/device.h |   4 ++
-> >  5 files changed, 139 insertions(+), 20 deletions(-)
-> >
-> > diff --git a/drivers/base/Makefile b/drivers/base/Makefile
-> > index 435710f643a5..46859eaa81e8 100644
-> > --- a/drivers/base/Makefile
-> > +++ b/drivers/base/Makefile
-> > @@ -30,6 +30,7 @@ obj-$(CONFIG_ACPI) += physical_location.o
-> >  obj-y			+= test/
-> >  
-> >  ccflags-$(CONFIG_DEBUG_DRIVER) := -DDEBUG
-> > +CFLAGS_dd.o += -DALLOW_DEVICE_DRIVER_ATTACH_UNRESTRICTED
-> >  
-> >  # define_trace.h needs to know how to find our header
-> >  CFLAGS_trace.o		:= -I$(src)
-> > diff --git a/drivers/base/base.h b/drivers/base/base.h
-> > index 866b2beb6baa..61f49fc142f4 100644
-> > --- a/drivers/base/base.h
-> > +++ b/drivers/base/base.h
-> > @@ -105,6 +105,7 @@ struct driver_private {
-> >   *			   dev_err_probe() for later retrieval via debugfs
-> >   * @device: pointer back to the struct device that this structure is
-> >   *	    associated with.
-> > + * @driver_lock: serializes binding and removal, including compatibility attach
-> 
-> This is a bit sketchy; locks protect data, and we should properly document which
-> data fields are protected by the lock.
-> 
-> When it comes to the device lock and unfortunately some other locks, that ship
-> has sailed, and there's new races found every cycle.
-> 
-> So, if we introduce new locks, we should document this carefully.
-> 
-> > @@ -1374,6 +1464,9 @@ void device_release_driver_internal(struct device *dev,
-> >  				    const struct device_driver *drv,
-> >  				    struct device *parent)
-> >  {
-> > +	if (!dev->p)
-> > +		return;
-> 
-> I think there's a narrow TOCTOU race where dev->p can be freed and set to NULL
-> by a failing device_add() after this check but before __device_driver_lock()
-> dereferences it.
-
-Yes, using dev_ready_to_probe() here is probably the best check. I added
-dev->p because serio calls serio_register_port() asynchronously.
-
-> 
-> As mentioned, it is pretty narrow though, as it requires a subsystem to do an
-> early dev->driver assignment (which we should really get rid of in favor of
-> proper match() logic, see also [1]), and a concurrent sysfs unbind.
-> 
-> [1] https://lore.kernel.org/all/DKZ6PZV65PYX.3M9UEZC4ZMLLC@kernel.org/
+diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-core/vgpu/commands.rs
+index fa41f6943c2d..1dddaee1facd 100644
+--- a/drivers/gpu/nova-core/vgpu/commands.rs
++++ b/drivers/gpu/nova-core/vgpu/commands.rs
+@@ -283,3 +283,12 @@ pub(super) fn negotiate_plugin_version(
+ ) -> Result {
+     rpc.rpc_call(dev, RpcMessage::VersionNegotiation, &[])
+ }
++
++/// Send an instance's encoded configuration to the GSP plugin.
++pub(super) fn send_plugin_config(
++    dev: &device::Device,
++    rpc: &mut PluginRpc<'_, '_>,
++    config: &[u64],
++) -> Result {
++    rpc.rpc_call_nvkv(dev, RpcMessage::SetupConfigParamsAndInit, config)
++}
+diff --git a/drivers/gpu/nova-core/vgpu/fw/commands.rs b/drivers/gpu/nova-core/vgpu/fw/commands.rs
+index 48acc54a467b..b8fe0ac0e865 100644
+--- a/drivers/gpu/nova-core/vgpu/fw/commands.rs
++++ b/drivers/gpu/nova-core/vgpu/fw/commands.rs
+@@ -9,6 +9,7 @@
+ use kernel::{
+     alloc::ArrayVec,
+     bitfield,
++    num::casts::usize_as_u64,
+     prelude::*, //
+ };
+ 
+@@ -38,6 +39,7 @@
+ #[repr(u32)]
+ pub(crate) enum RpcMessage {
+     VersionNegotiation = bindings::MESSAGE_NV_VGPU_CPU_RPC_MSG_VERSION_NEGOTIATION,
++    SetupConfigParamsAndInit = bindings::MESSAGE_NV_VGPU_CPU_RPC_MSG_SETUP_CONFIG_PARAMS_AND_INIT,
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -204,6 +206,122 @@ impl VgpuProperties {
+     const STRING_LEN: usize = 64;
+ }
+ 
++#[derive(Clone, Copy)]
++#[repr(u32)]
++enum HypervisorType {
++    Unknown = 4,
++}
++
++impl From<HypervisorType> for u32 {
++    fn from(value: HypervisorType) -> Self {
++        // CAST: `HypervisorType` uses the wire field's `u32` representation.
++        value as u32
++    }
++}
++
++#[derive(Clone, Copy)]
++#[repr(u32)]
++enum CpuArch {
++    Aarch64 = 1,
++    X86_64 = 2,
++}
++
++impl CpuArch {
++    fn host() -> Result<Self> {
++        if cfg!(target_arch = "x86_64") {
++            Ok(Self::X86_64)
++        } else if cfg!(target_arch = "aarch64") {
++            Ok(Self::Aarch64)
++        } else {
++            Err(EOPNOTSUPP)
++        }
++    }
++}
++
++impl From<CpuArch> for u32 {
++    fn from(value: CpuArch) -> Self {
++        // CAST: `CpuArch` uses the wire field's `u32` representation.
++        value as u32
++    }
++}
++
++#[derive(Clone, Copy)]
++struct MigrationFeature(u32);
++
++impl MigrationFeature {
++    const NONE: Self = Self(0);
++}
++
++impl From<MigrationFeature> for u32 {
++    fn from(value: MigrationFeature) -> Self {
++        value.0
++    }
++}
++
++bitfield! {
++    struct FeatureFlags(u64) {
++        3:3 enable_uvm => bool;
++        5:5 vmm_migration => bool;
++    }
++}
++
++nvkv_encode! {
++    struct PluginConfigParamsRequest {
++        uuid: Key<[u8; 16], 0x0001>,
++        dbdf: Key<Dbdf, 0x0002, u32>,
++        device_instance_id: Key<u32, 0x0004>,
++        vgpu_type: Key<u32, 0x0005>,
++        vm_pid: Key<u32, 0x0006>,
++        swizz_id: Key<SwizzId, 0x0010, u32>,
++        num_channels: Key<u32, 0x0011>,
++        num_plugin_channels: Key<u32, 0x0012>,
++        vmm_cap: Key<u32, 0x0020>,
++        migration_feature: Key<MigrationFeature, 0x0021, u32>,
++        hypervisor_type: Key<HypervisorType, 0x0022, u32>,
++        cpu_arch: Key<CpuArch, 0x0023, u32>,
++        page_size: Key<u64, 0x0024>,
++        feature_flags: Key<FeatureFlags, 0x0030, u64>,
++    }
++}
++
++/// Encodes plugin configuration parameters using the typed NVKV schema.
++pub(crate) fn encode_plugin_config_params(
++    uuid: [u8; 16],
++    dbdf: Dbdf,
++    vgpu_type: u32,
++    vm_pid: u32,
++    num_channels: u32,
++    num_plugin_channels: u32,
++) -> Result<KVVec<u64>> {
++    let request = PluginConfigParamsRequest {
++        uuid: uuid.into(),
++        dbdf: dbdf.into(),
++        // The full host PCI address distinguishes VFs within a VM, including VFs
++        // from different PFs. This opaque identity lasts for the host device lifetime.
++        device_instance_id: dbdf.into_raw().into(),
++        vgpu_type: vgpu_type.into(),
++        vm_pid: vm_pid.into(),
++        swizz_id: SwizzId::WHOLE_GPU.into(),
++        num_channels: num_channels.into(),
++        num_plugin_channels: num_plugin_channels.into(),
++        // Advertise no optional VMM capabilities (vmioplugin.h VMM_CAP_*),
++        // independently of the plugin feature_flags and migration_feature below.
++        vmm_cap: 0.into(),
++        migration_feature: MigrationFeature::NONE.into(),
++        hypervisor_type: HypervisorType::Unknown.into(),
++        cpu_arch: CpuArch::host()?.into(),
++        page_size: usize_as_u64(kernel::page::PAGE_SIZE).into(),
++        feature_flags: FeatureFlags::zeroed()
++            .with_enable_uvm(false)
++            .with_vmm_migration(false)
++            .into(),
++    };
++
++    let mut encoder = Encoder::new();
++    request.encode(&mut encoder)?;
++    Ok(encoder.finish())
++}
++
+ // TODO: extract from bindings
+ #[repr(C)]
+ #[derive(FromBytes, IntoBytes)]
+diff --git a/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs b/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
+index 92cb21aac96f..1e97de7a2775 100644
+--- a/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
++++ b/drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
+@@ -20,12 +20,14 @@
+ use kernel::{
+     device,
+     io::poll::read_poll_timeout,
++    num::casts::usize_as_u64,
+     prelude::*,
+     time::{
+         Delta,
+         Instant,
+         Monotonic, //
+     },
++    transmute::AsBytes, //
+ };
+ 
+ use crate::{
+@@ -105,6 +107,21 @@ pub(super) fn rpc_call(
+         self.wait_response(dev, sequence)
+     }
+ 
++    /// Send an NVKV stream prefixed by its word count.
++    pub(super) fn rpc_call_nvkv(
++        &mut self,
++        dev: &device::Device,
++        message_type: RpcMessage,
++        encoded: &[u64],
++    ) -> Result {
++        let word_count = usize_as_u64(encoded.len());
++        let mut payload = KVec::new();
++        payload.extend_from_slice(&word_count.to_le_bytes(), GFP_KERNEL)?;
++        payload.extend_from_slice(AsBytes::as_bytes(encoded), GFP_KERNEL)?;
++
++        self.rpc_call(dev, message_type, &payload)
++    }
++
+     fn wait_response(&self, dev: &device::Device, expected_sequence: u32) -> Result {
+         let start = Instant::<Monotonic>::now();
+         let mut last_sequence = None;
+diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-core/vgpu/instance.rs
+index 6ddd7ebb2b60..cde66231aa05 100644
+--- a/drivers/gpu/nova-core/vgpu/instance.rs
++++ b/drivers/gpu/nova-core/vgpu/instance.rs
+@@ -34,10 +34,12 @@
+         negotiate_plugin_version,
+         send_bootload,
+         send_cleanup,
++        send_plugin_config,
+         send_shutdown,
+         BootloadError, //
+     },
+     fw::commands::{
++        encode_plugin_config_params,
+         encode_vgpu_bootload,
+         BootloadInfo,
+         ChannelMapEntry,
+@@ -164,6 +166,7 @@ fn activate(&mut self, vgpu: &VgpuManagerInner<'res>) -> Result {
+         self.bootload(dev, vgpu.cmdq, vgpu.fifo_engine_list)?;
+         self.plugin_rpc.init_rpc()?;
+         negotiate_plugin_version(dev, &mut self.plugin_rpc)?;
++        self.configure_plugin(dev)?;
+ 
+         Ok(())
+     }
+@@ -236,6 +239,19 @@ fn bootload(
+         Ok(())
+     }
+ 
++    fn configure_plugin(&mut self, dev: &device::Device) -> Result {
++        let config = encode_plugin_config_params(
++            [0; 16],
++            self.dbdf,
++            self.vgpu_type.vgpu_type_id,
++            self.vm_pid,
++            u32::try_from(self.chids.len()).map_err(|_| EOVERFLOW)?,
++            self.num_plugin_channels,
++        )?;
++
++        send_plugin_config(dev, &mut self.plugin_rpc, &config)
++    }
++
+     /// Stop the plugin when firmware may own instance resources.
+     fn shutdown(&mut self, dev: &device::Device, cmdq: &Cmdq<'_>) -> Result {
+         if self.needs_teardown {
