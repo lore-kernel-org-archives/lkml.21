@@ -1,47 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515829;
-	b=BFbSEYcSHNyNEL0No4Ezb+Qg31admh7EDdUk34u4qwdwG1lkh6PMW5Kjv9GvuoaWh7TV
-	 ARKhSuD42PSNe3sH1qxTk4Wg70axik3L/Yn+ZCLxxZOv89E5fYenUcHO7Tlld+TtpnnGe
-	 XKMfd+k4/IWAKXFNraqFX1gfql/Tix9+tuBmlG/Trr41thDUNe9S6UaiZ0zG1flnMsPMc
-	 cz5cxv1P3WLkIoPFG31TSxEdJcq+pJCMjrG+EX0x9K25wVsktgUzWZG0amts4m5RoyYUh
-	 CI5SpKYklLObT94DqfvMFzHN5nPW/De8mA5QEiUXZ+7uwcp3w80t3NbcTZf8zPddvqA==
+	t=1797515848;
+	b=Jwvt9qBKbAfbvF2ahoi1bIB6TJjbtDe7YqQd/vrKZNabqtMKZhuiIxEI32XU8QO0jty/
+	 UNkd6WQq3RP424fLyVzRWLXmalNZlYYWRGeFwYoLs+SzS7G6RgYPcqzuj6v2XfFcxQjtU
+	 ply14azO4joTpuDcTrqyNYIqVYkZp3q9TIQod+3QY4Vug2WbrpJdUkMDXCpEGWhpOGgLz
+	 Myahq/C7Kc3HyCAfJfEHBS+vkkaBKUqm5Qag2VKV+5oy/vjUrBxbjPg82jRu6sjJUV052
+	 i1mQUqatFSNEdmh9jWysVHgLcRimXxf339hNbs2l2gByn6rbpx1w4DsXR7HcsF7lo5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515829;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=85K4zwbiKxu77R1pJ41w6vqE2PzySUJOeTWxZxRo960=;
-	b=frjJbovfCouiuhGOdq5NSKQUZrtbjj7SlguzqiTwVKrwCNGNgk+HYmrhuCCAXH2wsIH8
-	 cwOpM/oJPeg2eZwmPKaxsoWuTOZ5z0VVxj/jrFNuT7qMnUmv7eRoL3a4Ia+Yx8kfVyF7m
-	 GwP77IEqjeELRXXipBoPWHd9d4ymWQ3wNafaCbeJxsNYipzeu4vIxjI53NZQ0lSbI7Qdg
-	 i0MHGL0XhuapU9sb7Dbc5g9q0LuuBX5gij+sYO53CVcsvbE1I5esZxWtIAq5udeBKAQZb
-	 iCWhRzaocJUMmBPZpCU7MkHRcMvkqyEJCJOSE8IboaItLt6BOoXauzCUx3yBhOGy9tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515848;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EbZij3X03f+oPwUn1J5UoOVjsGEKKjOP2zJxWAgX+v8=;
+	b=3COwExyqiXLfp/pdV/IWu4U3PiyMCl7i9K3m5lQb43v4zSQE/nB3ZEM0ZtKiwfrZ0LT+
+	 NNy3mHxgqCWcvUBstzEhh/7rkM7Fjnwg93FWCli6lkLm5eutv3iIjUe9o8fIZisv5XY0B
+	 2l7GRFcX3Y/2gWeah97Pmd2j7bUHUpE21mj5LSpqvr/m93a9cgusYPYZYQYqZaHd92tuN
+	 n4GqF2YAEyBdfcu3kIzTGtB27/NlJp9gHQgf9ToXyPEHzVhxfaXUDMGLKTv8+OrJRFMYT
+	 QURjb79T6aFiOzyUlFuhIdW4Hm34I8gddMnjs4VybnrY0R9QIhKNW4ogz6o34T29Zng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhcNDvNF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F0/IIGN0";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B6F606A31D;
-	Thu, 17 Dec 2026 13:57:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925DF606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:57:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhcNDvNF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 979EE1F00936;
-	Thu, 17 Dec 2026 13:57:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0/IIGN0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBCAF1F00936;
+	Thu, 17 Dec 2026 13:57:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515829;
-	bh=85K4zwbiKxu77R1pJ41w6vqE2PzySUJOeTWxZxRo960=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PhcNDvNFdL1sWokSdVAF+lES1LH4ulTwvpoo63jKeZ9ndykPZjogJAiuRus64FYIC
-	 8Pyn6jKW0dKZPzcESehlh2XEYPISkhl49aaSp5IbHCU9040116nnxkMUOSzs4Di1Gf
-	 YOXdPDpXweKBqfJMNqC4NluvJGPRLJmmriJpa1jpy+vmhsqnByhmzEZBqYSnDXGztW
-	 OmMbRY1HMorKIi+cKpvEr1O/VARL6K1OkrexW59Eig2Pxf8YGssAolgpDCq8bV/r7/
-	 iy+E1K11DTLsNrYwNqvPPbrsDNh5ky7WsxkDhIU/V/N8K6rA/xYz588n9vnduLdIjY
-	 7QNVIYo6np3Zg==
-Message-ID: <71f844ed-6325-4b6a-8c88-e8cd620d807a@kernel.org>
-Date: Thu, 17 Dec 2026 14:57:01 +0100
+	s=k20260515; t=1797515848;
+	bh=EbZij3X03f+oPwUn1J5UoOVjsGEKKjOP2zJxWAgX+v8=;
+	h=From:To:Cc:Subject:Date;
+	b=F0/IIGN0RllFzUoz+MMxyd1CXoZngGSTeBfROj/EWnfDgGuWWyEL3YNQmldJIznAT
+	 3QRNnI2xYTL8nAr/Rn8Z5MFs2V3TGfBl3ZTtkb48Jq/lRPubAteYuhfUjc7+N0a/aA
+	 fUoiW02z8DWIgDiyOUV0t3v5vWIVKdlCmj4WaU+kJe6FCyZ6l2L5zhXnw/x5/cNEiK
+	 dY13lOOXSmx/Sv+sUe78SP+McB46BVY0bT+A3I1xmZsBlfP7WHaYFJnS+HzCtUrm2N
+	 2wENCa/uNtI2s5JbU3fUyGD5DGp5pT4qqEGs6Kf4I1JwfB3Mz2y7BuycFOe3CEURzX
+	 BVRBXa31TZ20A==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] riscv: skip sstatus CSR writes during ctxt switch when SR_SUM is clear
+Date: Thu, 17 Dec 2026 21:37:00 +0800
+Message-ID: <20261217133700.21862-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,97 +59,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/6] dt-bindings: interconnect: add Qualcomm MSM8998
- NoC
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Vladimir Kanishchev <grenudi@gmail.com>
-References: <20261217-msm8998-icc-v2-0-b1179274bd6c@oss.qualcomm.com>
- <20261217-msm8998-icc-v2-1-b1179274bd6c@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261217-msm8998-icc-v2-1-b1179274bd6c@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 17/12/2026 04:13, Dmitry Baryshkov wrote:
-> The MSM8998 interconnect provider driver has no device tree schema, so
-> the provider nodes it binds to can neither be described nor validated.
-> 
-> Document the eight MSM8998 NoC devices.  Unlike the older RPM
-> interconnect bindings, the bus clocks of these providers are RPM
-> resources handled by the driver itself, so only the interface clocks
-> appear in the device tree.  The MMSS AHB NoC has no register range of
-> its own - it shares the register space of the MMSS NoC - and is
-> therefore described as a child of the latter.
-> 
-> Co-developed-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-> Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-> Tested-by: Vladimir Kanishchev <grenudi@gmail.com> # Pixel 2 (walleye)
+Modifying supervisor CSR registers introduces pipeline stalls and
+execution overhead. In the vast majority of Linux context switches,
+tasks execute with the SR_SUM (Supervisor User Memory access) bit
+disabled.
 
-Please drop the tag, not applicable here.
+Optimize __switch_to by adding inline conditional checks for both the
+save and restore legs. By testing the isolated SR_SUM bit before
+execution, we can entirely bypass costly csrrc and csrs instructions
+for typical tasks, avoiding unnecessary CSR writes and their
+associated pipeline serialization overhead.
 
+Tested below cmd on TH1520 Lichee Pi4A:
+./perf bench sched pipe -l 1000000
 
-> +  interconnect:
-> +    $ref: '#'
-> +    description:
-> +      The MMSS AHB NoC shares its register space with the MMSS NoC, so it is
-> +      described as a child of the latter.
+Before the patch:
+56587 ops/sec
 
-Valid comment from Sashiko. Either MMSS AHB is this device or the child
-of other interconnect.
+After the patch:
+57489 ops/sec
 
+Improved by 1.59%
 
-Best regards,
-Krzysztof
+Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+---
+ arch/riscv/kernel/entry.S | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
+index 628b85e3915a..4afeff82a01f 100644
+--- a/arch/riscv/kernel/entry.S
++++ b/arch/riscv/kernel/entry.S
+@@ -443,17 +443,23 @@ SYM_FUNC_START(__switch_to)
+ 	REG_S s10, TASK_THREAD_S10_RA(a3)
+ 	REG_S s11, TASK_THREAD_S11_RA(a3)
+ 
+-	/* Save and clear the user space access flag. */
++	/* Save and clear the user space access flag if set */
++	csrr  s0, CSR_STATUS
+ 	li    s1, SR_SUM
+-	csrrc s0, CSR_STATUS, s1
++	and   s0, s0, s1
++	beqz  s0, 1f
++	csrc  CSR_STATUS, s1
++1:
+ 	REG_S s0, TASK_THREAD_SUM_RA(a3)
+ 
+ 	/* Save the kernel shadow call stack pointer */
+ 	scs_save_current
+ 	/* Restore context from next->thread */
+ 	REG_L s0,  TASK_THREAD_SUM_RA(a4)
+-	and   s0,  s0, s1
++	/* Restore user space access flag if set */
++	beqz  s0, 2f
+ 	csrs  CSR_STATUS, s0
++2:
+ 	REG_L ra,  TASK_THREAD_RA_RA(a4)
+ 	REG_L sp,  TASK_THREAD_SP_RA(a4)
+ 	REG_L s0,  TASK_THREAD_S0_RA(a4)
+-- 
+2.55.0
+
