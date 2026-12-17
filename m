@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501874;
-	b=tx0f/X9psQv1ujHKascDSNcs1BnNKjnL9QLMB8mA1lPiMcd1x0RP7UgzVW+Y3REF1OXa
-	 zKuFt99mEPREQXkooPKijBtNp2GR+gZNmJXQRQVSXQTmfSQYxWMezB5XFKT45Od6H7cCb
-	 JQ0Q0JsXCmV9yW/5Fdle3illw/HKLy8WjNhfPC9u80U5R3SynQWeFW3JO8SAIpcN0o/F6
-	 LNogdErRgOLbEuGoiIarCV+wcgjRcTjBhWEq++zxleIcc/XalOM3iH0n3DihbS2PiVAjU
-	 Rn1w8mpPGR5uKTbRIanJUdH6Sg+JGRupnanEeEZe9LquIocii8Ehbm7+Y1jZzwK6zDg==
+	t=1797501881;
+	b=kitoTNG1Ltv1apG4CIKZTOrNd6+wAEb2bX5fixwkp4UivZ+yfBTfpdQabiJLbYYIEJaQ
+	 HPi2bDHDPDGVExLJLZHdgF8cAAtAO94EKgoyjsrHmIeBZLs8xR7ExDkm3TnjejBSsUm/A
+	 ORhhT4wqss6Am2doDN6bxwNN83vzF1nkx2iK+RRsNkXCF1pW0iHLzMGEEPXo0B0hXGm4S
+	 x7VOSrkKmnNreKGJGZ/kkejyCcy8ozGMe1uvJHOGvX8E0sh2I0OwEOnmwaCYzExxAjT/+
+	 VTPFg+sQvr3B5VgSHG/ttkGNikyuxwdKY+4PtNedvs/iXJ6h1MOGKCb/14MREGjwYxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501881;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=EDGG3jdE0w3XzNni58YLGnJBElKe2OrL098NRnuSqNg=;
-	b=OnwBOM/sm2d1g6PJYO9eXqRZSBjcx9Jn9jOovzg4f1xo//WCxBSNlLmBlonWQIv0LBc7
-	 dAJLPNy2XbH0KDp6jEeNdznH6u7F8ovIOE6a1Li6vIzjxhzJDORLgqVvLptVgTiRU/ohr
-	 zjrf6Tt1ovdQt/beq8Y5sCBBi/oQlktq6W7oo6dBJRdCSdSKGL9LAvKnISIOyXxIzS/Ea
-	 YgbC9TewpABnO1jkdStXXcJZ4zltG0PQoyAgKb+WDK9cl6u69kAtKOyCbr/SrrnelQDIV
-	 VG9MP3Nil5rx7YDKttHbbQHr4A5XK0QRXS5P8QOissUs99VQ+HortIaGONHmSJCB5dw==
+	bh=satL+fytwY1nMzDHN0gvXKFXLpU8tBZImxZbIPE3Vtg=;
+	b=SUMI3RCb7YP4VWeey19XiDRfVkneDe1guw8WMFMVcDTVFgx2DAlfyd0fMdQ8YUiXL4Ol
+	 b8VFG36R2C5f0IrIR6FPh++gwxlgFDBXy0msuXqR7ApMr3tm7YKqrnjIMJ28L0fOkUAP8
+	 8H05RB32xzXtxwY1lyAvx79j20Y66n4RNgh3RV2U+ExSe+HgvfK9rUTxi9b5Yo0SFL6xf
+	 1/5M1Q54dtrq3ahaudq2t8dKTOXPcDssQAxfvfUBCmgqXIwAzdQmYFlCPPSirfisN344d
+	 ZrdRmHaMTeTT24mHkHMNOwd4dOb57EVqnjtqZ1gor1TZ2YQAv223bl4KMjnGH8rcBqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="T9/YO5Hj";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Cln863Sd;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BZN9qFdI;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i3VMTkRh;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF72606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAF72606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EC9606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7EC9606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T9/YO5Hj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Cln863Sd
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH9AUYk1013697
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:33 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BZN9qFdI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i3VMTkRh
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7cDQn4071470
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	EDGG3jdE0w3XzNni58YLGnJBElKe2OrL098NRnuSqNg=; b=T9/YO5HjqZcCL68H
-	tjywCdvYXe0MJU7zNgpbomoeS6iNzxe7Frq5GHQSscDET0XyKXDFbbrR//1bUXgZ
-	fX3aoWogU9bRIRDjhk15McGHXo6FiCckin9lg+aAYRBAGu2Zk+BZPQ6TpVahhUjA
-	7z0R2ifE/zDuNki/dLHh/RkTDotd8iEVG6VYD34jXRcPnvUI8456JRSHwmYAvJqY
-	BCdzPh58lsqfx3xQP3wdWKJybcemmiQOLQLTFR43Gaqy4GZj0WirdSum0M5wEOUF
-	tkOSUjKD1VGAdaXhuCoGbWkp16qQg8iClvGaKNilDhgFMsAE6gYRQvncqvpU98rd
-	jdAUTw==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmcveg72c-1
+	satL+fytwY1nMzDHN0gvXKFXLpU8tBZImxZbIPE3Vtg=; b=BZN9qFdIGFYfc6pC
+	afxclHmGqnqL72JVT8L8oAVXzYhzOB68dmiKZbcdFOHBPEW1JCustDmLOC4yGKb1
+	EQqH8ilR+MiYTc7f/dpyUBpqU3HqGChR6GYt4+H/8PYGJmz51ZIE+WKj4zhCdDht
+	8vQ2sJQ2UijiMDlK5fxgX3zB2Vi9jU8GtZf8o+VcbNFPTDn/FtzJOsN1YXId7sR+
+	d+9CpYN+HyYZlPWwSb9anuC3ibZBbggARgApgwUCVGODNDl9UBpIrcspKxOp7XFn
+	ofjZagxtsO0j3b4U4Nt9FRXSUc7+OMaWjp44Vx6G24+Eui5BMn71Ov0TBKTexykC
+	CqlSeQ==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9h4f6d-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:33 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f53a47041bso5384385ad.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:04:33 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:04:40 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce19537cccdso327595a12.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:04:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797501872; x=1798106672; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797501879; x=1798106679; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EDGG3jdE0w3XzNni58YLGnJBElKe2OrL098NRnuSqNg=;
-        b=Cln863Sd07X+VPKFkPFjatLkK+ftTna+58zWZf1kW3qaatM5ZtB/L7bYcjO/vIcLxZ
-         nzuKQJGnQuVCLB5DtZ+fBSZz/WR9zjaaDCbeLNlsEooUOVp3HSiSI4rKeNOMGcU/gvLd
-         +2XUeamNslkJPYpkBaJXKR83SatDx7vaKLKoiAlqkEGLjPPb8hBaqxHsMrdV7bwcCKpI
-         BSveDCUv2CcKq6G09zAwrQph8PHqXS9q9AGTwcy8QsLCalQFRcwmAgsH9B4Jn38nx+CI
-         4g6cHLUBzJnDgVItrTWXSH9ZFWZhk72HKlVRRSngjIqwdINlwhnp7MkbXYX2WGoUZRY1
-         AJ5g==
+        bh=satL+fytwY1nMzDHN0gvXKFXLpU8tBZImxZbIPE3Vtg=;
+        b=i3VMTkRho9Hd8CNFOcj8w3kaHQt1Q81YWy0UV1Om8fu/A0mS3Vmrd0ffTK9EpjJFLT
+         jH9OOd3LtZdKC/Sjh45M61ft7yw2md9KjBeJByNXQcBW65QPSeocb8NBGMncqlbbTT/s
+         Cy57u1wsXUmOi13Jlwhi1QqnZOsEnAzHpzsjbMln7SUxGGGngSufxUQT2CDT3pckyggx
+         Uvtb+Zjqjy0VxdApq2VIDX1ZSmzffd08lJD/2ln2yLHbFs//exFsUt0a3255KmQfvsvW
+         UbaGcClLhF0CllmFM6pS32vWpBFk7VNyNbeMXD3m4u5XH7tVD/sbVn5B6YDRdAylr/Ky
+         fmQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797501872; x=1798106672;
+        d=1e100.net; s=20260707; t=1797501879; x=1798106679;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EDGG3jdE0w3XzNni58YLGnJBElKe2OrL098NRnuSqNg=;
-        b=MFmuT2HI2bZGLBcSl7eT2HfvH1zLKzIID/CoJJBZ58+LdHCVJsHWxgL+aakPVmsSX+
-         AYXVVkHCZ8lHvDwOU14kjBSQRBagJRDB5jTbEeL/b6KrFyhnssyXHI0RAWesYkVph1/F
-         7OjhRK4F6F9UeZPwTYHag31REw7g4NlC8HVKfq3ilA+YNToIFiVrfeHaFHikenl0uu+u
-         ZLYVAHHi1avHrvyFY0FjI4ZpuXyZSS08lNbLWTO+dLMCQasOnzCCQL6TBYVnFBVnfFKZ
-         rItxeuC9bRc75rmZICso4Xem1aWF+rD7WjSiNY0i5DsuCEaw/n+gJzoh9MnEMHFA2peI
-         bHPA==
-X-Forwarded-Encrypted: i=1; AL+hErENF8CRAZAF2BMamOi5XmmFby9wytnGWsZp3DZBHG6e6C/tatmASvtSphUwYOuSA+XKmExecFRd5RyvXDw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGN+BgYrDcif+jWM0zZ8LyfFTgd3sr/FUYsxm4PJum0zx63Oadl
-	3wjFbV2G5lTgFUj4YdbtR+vozQflVwraXnxCq21HkiHWdnvWV2JA533/OcNX0W1NOl3bE4SITTB
-	JnQ2B43OasT+uOZDsyaDLLsYhi8RLoVnKcj/XbRavW3R8/otfRJdUVCwh+SJbaewYwVI=
-X-Gm-Gg: AZFdTZc9/0jjgUW6jzHit21eUVXSxCeEmIEH/W/+Hv3+k+hXM8wyXHhynwMRc5Ktfd9
-	Jtdv7tQGDFGBEHY6XLcSrDx1B+fPJrGQXWKf5J3WTYVxFqNOO/i4lRpcNURuf2Gr/fQGQCgQrnD
-	OMjjjIDExHU1ql0zINbXZtXbcxv3dyuvJgnvgC1m1L3Z9gTkUdWES8JxYC+bUquoG1KI+qSzlFh
-	cfjf6OfLc+9eeuzOJxG8o9mK3+MSywla08mJg7AMKF8aElwI5gnWdIGS0ii3BMTgg1c7WqLK/lR
-	FwdRzYKUguwRmDZmdxw7kYAunQMrcwuyj7sxNlpopnHD4QHsjnmQQGdQe2rCIEJJyWHRf+mrLfN
-	/iBT70m4wfk1kvKcJk3yxCkcqlcBXUfB7KwowS3lKp/8VzZOed/nciEwXOgAY7kYea96m6EZy6K
-	3JDfJul8TyyPt5LaNtv73UPrxsn9g+Y+kyJwpQFVUHw/cDDy0WhQ==
-X-Received: by 2002:a17:903:2ac4:b0:2f5:3332:7be3 with SMTP id d9443c01a7336-2f5488dc8b0mr12922035ad.6.1797501872479;
-        Thu, 17 Dec 2026 02:04:32 -0800 (PST)
-X-Received: by 2002:a17:903:2ac4:b0:2f5:3332:7be3 with SMTP id d9443c01a7336-2f5488dc8b0mr12921685ad.6.1797501871983;
-        Thu, 17 Dec 2026 02:04:31 -0800 (PST)
+        bh=satL+fytwY1nMzDHN0gvXKFXLpU8tBZImxZbIPE3Vtg=;
+        b=wfiN1Wbid6bkzqml47t0AmO8hJmSMiH54NutEDCpR1/edO2v7M3Ce1Qy4BTT49Xj1E
+         vLtot4f8cbdql99MwRwJC63iFPxagEOgEPPA7GtFyUCex1/iUWN81Z8er18UotCi4P6U
+         C7JMFkZlwoMZuYt9Ae7d++2kO6Dkt/3hPcEhDd+U3Oy1of3PBo54WyGo3SyW9dI5DByW
+         XYO3dQwJEbtNpruYRtdepm+5vAyrEz3OoUY86EjUqeDq2+up7qCRdr2I23/s5pxjz8UQ
+         86bS/oSAbf32Lw9VDprVc/z/vcB4o07KeadiVoaF7eyNd8QvBrc/Q+Ca01Rzf5NW/Xuv
+         2weQ==
+X-Forwarded-Encrypted: i=1; AL+hErHVb30gZBaTzB/63OZbRsqzKyb75GAnil+TfH/xZA76X9Czn5qq2Z1V1H0k25I+u7mOltrKWsFbvR0twxI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGj+8i9HEQj0y0p2H/MY4ywD16tQOFZ5qY5ewDXDmbVLdlfteiY
+	wsA/9xovx3vHeYcFyIrFFKJxVY+W2LuAor1mtJmloS7oFGtfmbRFbHAM7oW4N4KqnBdGlP8CMHJ
+	IAZoeZLX1JpueEI0HDbe1X0z5xa47HRG5f76RPsxMuTPMGElBzDuXp1+nvqwyrP5naxc=
+X-Gm-Gg: AZFdTZcLZx3RoVqN31N6lOL/QCqaqZbRxk/rpXYyy0qDcaALspIl/AxAU0JblcRvlie
+	4uDB3HUqKaEFFsEC+JV9Dkub0wDnUti1dX+3TN0UWWcsEfJN/d+qqZeiUvcTCqc5xZspfWxqLaa
+	h5A/kcHqrH1WHRcYJs+xa7XpBW9H6BxETYy+zKhk9+dEtB4kf/itLNgVagx+lq5EQnyucNlEIVq
+	nhq/fumBNcZXB2XG7JjlDMWV1QD+veoo7Ir2TW6qNLU4ZQGsR+lYqRJ3oBF0LK4ITxuhwRpULG3
+	RQCttSFcBXCvIYgk4XzmbdeZbp+Skuo+G1HFRnK8qDs9behPPEXgWLwyZ4vPHOcUJhTMtyfvoQk
+	O5oDf8yxytAqRs/4fgYwZok7KTG2sCT7lTVuZcDO8OK3IPH1yGIQM+/AE3Bzxqtc2NsH32SbaAD
+	oil+jnTRLcJsRtj2vYcNFXp74xwhHTZREp13y7XlsHWpnssXX9oA==
+X-Received: by 2002:a17:902:f548:b0:2ef:f392:38b7 with SMTP id d9443c01a7336-2f548fe73camr13485905ad.24.1797501879351;
+        Thu, 17 Dec 2026 02:04:39 -0800 (PST)
+X-Received: by 2002:a17:902:f548:b0:2ef:f392:38b7 with SMTP id d9443c01a7336-2f548fe73camr13485625ad.24.1797501878865;
+        Thu, 17 Dec 2026 02:04:38 -0800 (PST)
 Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm71826335ad.9.2026.12.17.02.04.26
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm71826335ad.9.2026.12.17.02.04.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:04:31 -0800 (PST)
+        Thu, 17 Dec 2026 02:04:38 -0800 (PST)
 From: Jie Gan <jie.gan@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 18:03:28 +0800
-Subject: [PATCH v27 5/8] coresight: etr: add a new function to retrieve the
- CTCU device
+Date: Thu, 17 Dec 2026 18:03:29 +0800
+Subject: [PATCH v27 6/8] dt-bindings: arm: add an interrupt property for
+ Coresight CTCU
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-enable-byte-cntr-for-ctcu-v27-5-a74e60dc9011@oss.qualcomm.com>
+Message-Id: <20261217-enable-byte-cntr-for-ctcu-v27-6-a74e60dc9011@oss.qualcomm.com>
 References: <20261217-enable-byte-cntr-for-ctcu-v27-0-a74e60dc9011@oss.qualcomm.com>
 In-Reply-To: <20261217-enable-byte-cntr-for-ctcu-v27-0-a74e60dc9011@oss.qualcomm.com>
 To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
@@ -137,100 +137,92 @@ To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
         Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>
 Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
         linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
+        devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797501832; l=2348;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797501832; l=1772;
  i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
- bh=4lXN3qezWhtj9uVELdB0aePAbtZvzrbWMQz7/yskOeA=;
- b=0bH34ytsY5L/1Or72fpI85oHiA2xgrd34YCHR7IGCMeSfAzURHQxksQn0En6y00vfVc+/X3AT
- qxcABR0rYWlCfnZYefqonArMLbNqU6jROnmUuJlk20lLNgTxi0oQAZt
+ bh=8YhXJV9nqrtrF/m+xABRa57C6bLZu92kznk5KECYykA=;
+ b=GKmFRkTneFs7jAzIKr6neH+mCR0S6Rh499adbv+4m8rqi/+Ioo9vENFl7ZVyjpDwUM910lSQK
+ XBWP5dPBR2yArbNJlgr9Aj+6Xu/shZ/478hIf8b7OEp6gm6bCM7csVr
 X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
  pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfX+7lFcBAWMmUR
- TahvMaX70GD1VX9NzSSivrJ+EtO61FA7fzUc53WDRhSADwPR6/urLRJCQ6udvk/t60Bj9rA0lJV
- XZtd7Aa0dYN1qP/Pyk1kpMtPeFAHa4o=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfX1CKayFAJfLEF
- OKdemBXudY+9DsRRPErtg9dy2gap/yjJ4fBUXyeLdqKHNLZbSzSfgzIseSc1aBSdy8lqPm7P7yx
- fU8dphJLqWh91EMkdhCH2hqOoVpq9S6X4W8Ig0mmiDAZP/OMq5pfV8z8EHtR8z1Comj6SeuzIGE
- 9s1IQbtyN9C4epHd6oPar3hy0MI+bAlpTXplKMkag2T3URx174/9KlTMe5NrLUqJkM1+x1nu+LF
- j4mjLHLjolCbgEsISS66Wf0/buIDrmke7pXnmhB0VaLR1A190+yhNBdLTZy4mBWToCl82wp/wmI
- EEc077fqgVML8r1hVzJnZBFNc4nNfCOuT6IiEnkZqptWe6vqAPjs/pEzn3PH8itfjUTt0W9TM0T
- bhMh6HDs0BCUM8asDOgSZkxHn3JEQ7Cke0aikboTFeQsGM3BbuhTk1QUmNVFJNzPvvLn7LYRaj2
- /xmBbqBfhft3jHBenGg==
-X-Authority-Analysis: v=2.4 cv=TpNzFzXh c=1 sm=1 tr=0 ts=6b23b3b1 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfX7pi7+PrZHphV
+ fT7TlZeUxxWS8YmLqLQODab4im+p2rt7EGR1qdwUaeEmLRoyT7LImgtktQQvuR7RcsgA9lXE5rr
+ zHQfr+wPhA+GcdvHyUDcuXDQUmKN78f8FD6hAqb/nGGYN9f+Y86ZdAcqJTXmCn6ckXbCA7EHVQE
+ /ygs54O61ARYYrRS2odOFGIWRoImjlcLqp5dMdJsZVt86R6Wob4iyeWneplDHUsDjC00IP5w2fj
+ gNTJCFpE7UArEipPi5RSQxwrxCb/rxFr63j1ajZkIpp2c5dsKjTb9F/2B+n84uetGquNGY7LFk5
+ HxGS36YmVss6vewwWjvls/5da9Q4rbMB87F6/UZ9L5BMtZwlFP6ufLW2K5WeGTMe4Eoze9veS55
+ /6QFn0E4OFWBldOJPCEpRe1e8T5ERnP2KA/Tbh0Jom3/isyq5uuY/vUGUnzzcuSiZyQZPkVV0Fq
+ 92BS9DSjjzKFktmx/gg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfX1zqALVtOFope
+ VYxDVFZPw9gl16eAy8EFF/YdjE+rUeBx9WpsGVcE8wEJBb8iNznGHJuECmbBzKXMIAzXppM4cxi
+ o62u3h3a6dQ4+x2IeJ1EyVIIETT+/jQ=
+X-Authority-Analysis: v=2.4 cv=Xv5vqlF9 c=1 sm=1 tr=0 ts=6b23b3b8 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=FuIWbRVyn4pKkvqW11oA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-GUID: xZGu-2o0TQyWlR0sNtOcofxyS_C6WkT2
-X-Proofpoint-ORIG-GUID: xZGu-2o0TQyWlR0sNtOcofxyS_C6WkT2
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8 a=gSyxy6DGYGa4b6s9XCEA:9 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-ORIG-GUID: fDGTqpxg6j6UqsmToe1JFOxLRqJzIw7Z
+X-Proofpoint-GUID: fDGTqpxg6j6UqsmToe1JFOxLRqJzIw7Z
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
- impostorscore=0 malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501
+ phishscore=0 priorityscore=1501 clxscore=1015 impostorscore=0 malwarescore=0
+ adultscore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170039
 
-Add tmc_etr_get_ctcu_device function to find the ptr of the
-coresight_device of the CTCU device if the CTCU device is connected to
-the TMC ETR device.
+Add an interrupt property to CTCU device. The interrupt will be triggered
+when the data size in the ETR buffer exceeds the threshold of the
+BYTECNTRVAL register. Programming a threshold in the BYTECNTRVAL register
+of CTCU device will enable the interrupt.
 
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Mike Leach <mike.leach@arm.com>
 Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 ---
- drivers/hwtracing/coresight/coresight-tmc-etr.c | 24 ++++++++++++++++++++++++
- drivers/hwtracing/coresight/coresight-tmc.h     |  1 +
- 2 files changed, 25 insertions(+)
+ .../devicetree/bindings/arm/qcom,coresight-ctcu.yaml          | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-etr.c b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-index 12384109fbda..569616f22999 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-etr.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-@@ -865,6 +865,30 @@ tmc_etr_get_catu_device(struct tmc_drvdata *drvdata)
- }
- EXPORT_SYMBOL_GPL(tmc_etr_get_catu_device);
+diff --git a/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml b/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml
+index 335a8e1a5a9e..91fc195c94af 100644
+--- a/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml
+@@ -49,6 +49,12 @@ properties:
+     items:
+       - const: apb
  
-+/*
-+ * TMC ETR could be connected to a CTCU device, which can provide ATID filter
-+ * and byte-cntr service. This is represented by the output port of the TMC
-+ * (ETR) connected to the input port of the CTCU.
-+ *
-+ * Returns	: coresight_device ptr for the CTCU device if a CTCU is found.
-+ *		: NULL otherwise.
-+ */
-+struct coresight_device *
-+tmc_etr_get_ctcu_device(struct tmc_drvdata *drvdata)
-+{
-+	struct coresight_device *etr = drvdata->csdev;
-+	union coresight_dev_subtype ctcu_subtype = {
-+		.helper_subtype = CORESIGHT_DEV_SUBTYPE_HELPER_CTCU
-+	};
++  interrupts:
++    minItems: 1
++    items:
++      - description: Interrupt for the ETR device connected to in-port0.
++      - description: Interrupt for the ETR device connected to in-port1.
 +
-+	if (!IS_ENABLED(CONFIG_CORESIGHT_CTCU))
-+		return NULL;
-+
-+	return coresight_find_output_type(etr->pdata, CORESIGHT_DEV_TYPE_HELPER,
-+					  ctcu_subtype);
-+}
-+EXPORT_SYMBOL_GPL(tmc_etr_get_ctcu_device);
-+
- static const struct etr_buf_operations *etr_buf_ops[] = {
- 	[ETR_MODE_FLAT] = &etr_flat_buf_ops,
- 	[ETR_MODE_ETR_SG] = &etr_sg_buf_ops,
-diff --git a/drivers/hwtracing/coresight/coresight-tmc.h b/drivers/hwtracing/coresight/coresight-tmc.h
-index e94bd74e7c08..6fc0b136bc05 100644
---- a/drivers/hwtracing/coresight/coresight-tmc.h
-+++ b/drivers/hwtracing/coresight/coresight-tmc.h
-@@ -476,6 +476,7 @@ static inline uint32_t find_crash_tracedata_crc(struct tmc_drvdata *drvdata,
- }
+   label:
+     description:
+       Description of a coresight device.
+@@ -70,6 +76,8 @@ additionalProperties: false
  
- struct coresight_device *tmc_etr_get_catu_device(struct tmc_drvdata *drvdata);
-+struct coresight_device *tmc_etr_get_ctcu_device(struct tmc_drvdata *drvdata);
+ examples:
+   - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
+     ctcu@1001000 {
+         compatible = "qcom,sa8775p-ctcu";
+         reg = <0x1001000 0x1000>;
+@@ -77,6 +85,9 @@ examples:
+         clocks = <&aoss_qmp>;
+         clock-names = "apb";
  
- void tmc_etr_set_catu_ops(const struct etr_buf_operations *catu);
- void tmc_etr_remove_catu_ops(void);
++        interrupts = <GIC_SPI 270 IRQ_TYPE_EDGE_RISING>,
++                     <GIC_SPI 262 IRQ_TYPE_EDGE_RISING>;
++
+         in-ports {
+             #address-cells = <1>;
+             #size-cells = <0>;
 
 -- 
 2.34.1
