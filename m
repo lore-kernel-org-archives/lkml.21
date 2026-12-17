@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520674;
-	b=0qIEB6BpfXWHCe0BEEjgGHIbhQLylBxOsquu5Fom0M3dvvxskS38+PIFcmQ7B2cCTefP
-	 CVASmeIwI7Qya5568FkwJruFkaPcH9oHzU1a9vL+jYVctf56NC1Ht/FM3URFC5pGV7pnt
-	 JA9wO2SQvdOAY+glV3xx/atzItuEYzZnsOFf3Aekdn11QCdSDO2nm1zMzf2YTTCsVDH0A
-	 IfRs9OX9wSKINAewUGfSnIUXv5hpkYppse1hKW3A4VRLxixYlq39WYPKVb5Ny6rs1ttWB
-	 FdvQQAzYFkdS59Al4/7eLtc9Nr19TemREomZV0FoorJ4zzaOse5ikUx35FMzrKNbqnw==
+	t=1797520677;
+	b=ZA3A5Xx0QFZUpecvEqcgTqbUdZGjDPVeLh6oMoGVaOPufPirXFurJJDbEA1L+nwponf6
+	 tWXsq8heuB8jDs51/acs3do3ZpgJwyHjoFXojbSC++bkCIzIbaPi6kH9YAjLYTU6fdGXS
+	 loIub9d530k46FHuF+8e3nUnSJ2wjtiY7JpO4KzmK+p4/QDH7gZJrWQUMd8IMtgpPcMVX
+	 EUPc+L5cAMwN4ur61XKHQolKYDDFR3HR/USZxlBk4ApQ8W78X5PHp2BAZz7CUUa9bqZgy
+	 UA9iRzQmfR379zvRUep6RAAgxUpFK8Z91ZFo897GcOCTZ2KyWheXUILZRyaXTpbD4CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520677;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=h7fca5iXT7a//Tf3nOalA/uV+np7SVyqXnhlVmjzRjU=;
-	b=oEs5lmzSq4aa/QQUpMRuyFMfW0H6L2tlh1VeJeHs3/qOPJCmvQnPvye9JHynFgLifepT
-	 v4kOtm4SPmcIRMHR09wTHZC8OO98nHAim+Wq/3Sbd6wIrZdJJxTsRqrpxhbPwih5TR92f
-	 ajHCXo6jXQ5P36CFJ60PHre/QdVqyc0/hR1EPcfTO3kaNKl8qFcirm0jnZV6mVrGSlTeI
-	 nbTmEeDGJDY2OOs+nMEak0lJtiyr8+HpcmReywepzOKLixe6fh2q+5sI6pgFSnk8h+l1S
-	 W0ZFOtrVlrqs8WVBruMdtLB4CRFpJBkwVdWaqIIdkujInZpn59ShYBsRMorJNcTyIfQ==
+	bh=JEg38gWNkBwlYYbHs8HuhJ9ir6ch9F1SmuHWxGgMjzg=;
+	b=wXf97UqWj3oxJBB85OZDzYW9CqFypC2lVxzQJf7ZSD4XZwbBbduLfZbI1AoUkyRjoxB3
+	 Lsqly3IAceZIpfWOrIWglgBmdxstD4496atcuCN31PrqSF4i2+2xDeVtM2dU4OOYXI3xO
+	 mIfSzGzWjNU1X3Jk1vE0ePWcxVJSHtMa/E3j9bPEPZjec+28fOWrXp8r4omEOyGxs8RLf
+	 f9G1V4dRHhuwKBJfyjbwcQ8tAKxTOwYF82cFJK9OZhACdicftpPZrWRgGaHMg0I8hlFkL
+	 AP70HIY1nLU4DrLLNXSFCLNbn03dRd44mc7KIq923WyJJzV/qGlHiOsB8U4Nil3IZUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WsTpEtT2;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=es1E7FSh;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF66606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:17:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DF66606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989E5606A337
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:17:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 989E5606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WsTpEtT2
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=es1E7FSh
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 30D9AC072A4;
-	Thu, 17 Dec 2026 15:18:10 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 5925A1A1AFC;
+	Thu, 17 Dec 2026 15:17:55 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 95BCE604ED;
-	Thu, 17 Dec 2026 15:17:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D40DF103C1F49;
-	Thu, 17 Dec 2026 16:17:48 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2C57D604ED;
+	Thu, 17 Dec 2026 15:17:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C96B5103C1249;
+	Thu, 17 Dec 2026 16:17:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797520671; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797520674; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=h7fca5iXT7a//Tf3nOalA/uV+np7SVyqXnhlVmjzRjU=;
-	b=WsTpEtT2j8c0AkDq1tiC6qn3Khad9v2u6w4f0ZZXcqlVneedePaBZvtfJqaNWyuPNccRPi
-	SKH5rsrAk0EkFTli27MlsVybaY/p8ig4zU2s+2vtdb8vswIkoxsRV+JeEN04xXFfFK8f4G
-	hm/PTdBabHGE/UD/E9wR1PjoEYcTE58ubPCSNdfPfxqMWsaZfrhe6DsV2Es8kxBaV3dunn
-	ZyJ/Z44GyixwVAFWWI02xVyLwwOfpIPZJrfwIK9pMfHTmXXosp0Ics8uhlxWESfhtNEhE2
-	56lTVV3z0A50BHaB4a5RuAM3aYW74Des4zW2fufMkN98gS+eDUCDwCZL4llL7w==
+	bh=JEg38gWNkBwlYYbHs8HuhJ9ir6ch9F1SmuHWxGgMjzg=;
+	b=es1E7FShc2mf0UQQghE0dy+L8+2JSisGyKxnM3rN323V+cyKgdPI3mFj9stWbuA59aHiNt
+	cD5X6XEYD+p6uwqrJ7GZtVrzvi+xTgW7x14MoW3Kzt/7N4FpwhR7CVKRBCN4pKH0szfuD0
+	jxpO4ViwW8rmjOOS5yGEpJk+Ft9J2s06lEq9KXI+sMWtsq5gaxS+R6i031+7jG0EmzZ8hq
+	u+bYs43vNpN0ayrIbYwsnWOCkamE3/7YP4XMooda6hDqyRPoVSs+H7EgoMeHHLiEweBqJN
+	LU13lgazAoONP7oDz7p4DLteq3EojtOkBBi+On957CSwsuphoyZq+FO9tYSEfw==
 From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-Date: Thu, 17 Dec 2026 16:17:26 +0100
-Subject: [PATCH bpf-next 4/8] samples/bpf: drop the tracex3 sample
+Date: Thu, 17 Dec 2026 16:17:27 +0100
+Subject: [PATCH bpf-next 5/8] samples/bpf: drop the tracex4 sample
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-drop_kprobe_samples-v1-4-561ac9b1a3b9@bootlin.com>
+Message-Id: <20261217-drop_kprobe_samples-v1-5-561ac9b1a3b9@bootlin.com>
 References: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
 In-Reply-To: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
 To: Alexei Starovoitov <ast@kernel.org>, 
@@ -85,73 +85,80 @@ Cc: ebpf@linuxfoundation.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The tracex3 sample attaches tracepoint programs in the block subsystem
-and stores in a hashmap keyed by the device/sector couple the
-transaction start time and end time. It aggregates all the computed
-durations in a histogram stored and passed to userspace through a
-per-cpu map. All those features are already covered in bpf selftests:
+The tracex4 sample hooks bpf programs on allocation/free functions and
+collect statistics in a hashmap keyed by the calling function IP. The
+data is collected periodically by the userspace part.
 
-- tracepoint attachment is covered in test_tracepoint
-- hashmap and per-cpu array maps are used in plenty of tests
-- the programs just manipulate the tracepoint data and save it into maps
+The bpf selftests already cover the bpf features used in this sample:
+- kprobe/kretprobe programs are used as a base for plenty of selftests,
+  either for kprobes testing or for other features
+- hashmap maps are used in plenty of selftests
 
 Drop the sample.
 
 Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
 ---
- samples/bpf/.gitignore     |   1 -
- samples/bpf/Makefile       |   3 -
- samples/bpf/tracex3.bpf.c  | 100 -------------------------
- samples/bpf/tracex3_user.c | 183 ---------------------------------------------
- 4 files changed, 287 deletions(-)
+ samples/bpf/.gitignore     |  1 -
+ samples/bpf/Makefile       |  4 --
+ samples/bpf/tracex4.bpf.c  | 54 --------------------------
+ samples/bpf/tracex4_user.c | 96 ----------------------------------------------
+ 4 files changed, 155 deletions(-)
 
 diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
-index 48dbb3fe2e6e..7eed1d6c3590 100644
+index 7eed1d6c3590..45b89b690323 100644
 --- a/samples/bpf/.gitignore
 +++ b/samples/bpf/.gitignore
 @@ -26,7 +26,6 @@ test_current_task_under_cgroup
  test_lru_dist
  test_map_in_map
  test_probe_write_user
--tracex3
- tracex4
+-tracex4
  tracex5
  xdp_adjust_tail
+ xdp_fwd
 diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
-index 72e0897e211b..492fd2054865 100644
+index 492fd2054865..216ebcafefd4 100644
 --- a/samples/bpf/Makefile
 +++ b/samples/bpf/Makefile
 @@ -12,7 +12,6 @@ tprogs-y += fds_example
  tprogs-y += sockex1
  tprogs-y += sockex2
  tprogs-y += sockex3
--tprogs-y += tracex3
- tprogs-y += tracex4
+-tprogs-y += tracex4
  tprogs-y += tracex5
  tprogs-y += lathist
-@@ -48,7 +47,6 @@ fds_example-objs := fds_example.o
+ tprogs-y += offwaketime
+@@ -47,7 +46,6 @@ fds_example-objs := fds_example.o
  sockex1-objs := sockex1_user.o
  sockex2-objs := sockex2_user.o
  sockex3-objs := sockex3_user.o
--tracex3-objs := tracex3_user.o
- tracex4-objs := tracex4_user.o
+-tracex4-objs := tracex4_user.o
  tracex5-objs := tracex5_user.o $(TRACE_HELPERS)
  lathist-objs := lathist_user.o
-@@ -75,7 +73,6 @@ always-y := $(tprogs-y)
+ offwaketime-objs := offwaketime_user.o $(TRACE_HELPERS)
+@@ -73,7 +71,6 @@ always-y := $(tprogs-y)
  always-y += sockex1_kern.o
  always-y += sockex2_kern.o
  always-y += sockex3_kern.o
--always-y += tracex3.bpf.o
- always-y += tracex4.bpf.o
+-always-y += tracex4.bpf.o
  always-y += tracex5.bpf.o
  always-y += tcbpf1_kern.o
-diff --git a/samples/bpf/tracex3.bpf.c b/samples/bpf/tracex3.bpf.c
+ always-y += tc_l2_redirect_kern.o
+@@ -150,7 +147,6 @@ endif
+ 
+ TPROGS_LDLIBS			+= $(LIBBPF) -lelf -lz
+ TPROGLDLIBS_xdp_router_ipv4	+= -lm -pthread
+-TPROGLDLIBS_tracex4		+= -lrt
+ TPROGLDLIBS_map_perf_test	+= -lrt
+ 
+ # Allows pointing LLC/CLANG to a LLVM backend with bpf support, redefine on cmdline:
+diff --git a/samples/bpf/tracex4.bpf.c b/samples/bpf/tracex4.bpf.c
 deleted file mode 100644
-index 41f37966f5f5..000000000000
---- a/samples/bpf/tracex3.bpf.c
+index d786492fd926..000000000000
+--- a/samples/bpf/tracex4.bpf.c
 +++ /dev/null
-@@ -1,100 +0,0 @@
--/* Copyright (c) 2013-2015 PLUMgrid, http://plumgrid.com
+@@ -1,54 +0,0 @@
+-/* Copyright (c) 2015 PLUMgrid, http://plumgrid.com
 - *
 - * This program is free software; you can redistribute it and/or
 - * modify it under the terms of version 2 of the GNU General Public
@@ -162,103 +169,57 @@ index 41f37966f5f5..000000000000
 -#include <bpf/bpf_helpers.h>
 -#include <bpf/bpf_tracing.h>
 -
--struct start_key {
--	dev_t dev;
--	u32 _pad;
--	sector_t sector;
+-struct pair {
+-	u64 val;
+-	u64 ip;
 -};
 -
 -struct {
 -	__uint(type, BPF_MAP_TYPE_HASH);
 -	__type(key, long);
--	__type(value, u64);
--	__uint(max_entries, 4096);
+-	__type(value, struct pair);
+-	__uint(max_entries, 1000000);
 -} my_map SEC(".maps");
 -
--/* from /sys/kernel/tracing/events/block/block_io_start/format */
--SEC("tracepoint/block/block_io_start")
--int bpf_prog1(struct trace_event_raw_block_rq *ctx)
+-/* kprobe is NOT a stable ABI. If kernel internals change this bpf+kprobe
+- * example will no longer be meaningful
+- */
+-SEC("kprobe/kmem_cache_free")
+-int bpf_prog1(struct pt_regs *ctx)
 -{
--	u64 val = bpf_ktime_get_ns();
--	struct start_key key = {
--		.dev = ctx->dev,
--		.sector = ctx->sector
--	};
+-	long ptr = PT_REGS_PARM2(ctx);
 -
--	bpf_map_update_elem(&my_map, &key, &val, BPF_ANY);
+-	bpf_map_delete_elem(&my_map, &ptr);
 -	return 0;
 -}
 -
--static unsigned int log2l(unsigned long long n)
+-SEC("kretprobe/kmem_cache_alloc_node_noprof")
+-int bpf_prog2(struct pt_regs *ctx)
 -{
--#define S(k) if (n >= (1ull << k)) { i += k; n >>= k; }
--	int i = -(n == 0);
--	S(32); S(16); S(8); S(4); S(2); S(1);
--	return i;
--#undef S
--}
+-	long ptr = PT_REGS_RC(ctx);
+-	long ip = 0;
 -
--#define SLOTS 100
+-	/* get ip address of kmem_cache_alloc_node_noprof() caller */
+-	BPF_KRETPROBE_READ_RET_IP(ip, ctx);
 -
--struct {
--	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
--	__uint(key_size, sizeof(u32));
--	__uint(value_size, sizeof(u64));
--	__uint(max_entries, SLOTS);
--} lat_map SEC(".maps");
--
--/* from /sys/kernel/tracing/events/block/block_io_done/format */
--SEC("tracepoint/block/block_io_done")
--int bpf_prog2(struct trace_event_raw_block_rq *ctx)
--{
--	struct start_key key = {
--		.dev = ctx->dev,
--		.sector = ctx->sector
+-	struct pair v = {
+-		.val = bpf_ktime_get_ns(),
+-		.ip = ip,
 -	};
 -
--	u64 *value, l, base;
--	u32 index;
--
--	value = bpf_map_lookup_elem(&my_map, &key);
--	if (!value)
--		return 0;
--
--	u64 cur_time = bpf_ktime_get_ns();
--	u64 delta = cur_time - *value;
--
--	bpf_map_delete_elem(&my_map, &key);
--
--	/* the lines below are computing index = log10(delta)*10
--	 * using integer arithmetic
--	 * index = 29 ~ 1 usec
--	 * index = 59 ~ 1 msec
--	 * index = 89 ~ 1 sec
--	 * index = 99 ~ 10sec or more
--	 * log10(x)*10 = log2(x)*10/log2(10) = log2(x)*3
--	 */
--	l = log2l(delta);
--	base = 1ll << l;
--	index = (l * 64 + (delta - base) * 64 / base) * 3 / 64;
--
--	if (index >= SLOTS)
--		index = SLOTS - 1;
--
--	value = bpf_map_lookup_elem(&lat_map, &index);
--	if (value)
--		*value += 1;
--
+-	bpf_map_update_elem(&my_map, &ptr, &v, BPF_ANY);
 -	return 0;
 -}
 -char _license[] SEC("license") = "GPL";
 -u32 _version SEC("version") = LINUX_VERSION_CODE;
-diff --git a/samples/bpf/tracex3_user.c b/samples/bpf/tracex3_user.c
+diff --git a/samples/bpf/tracex4_user.c b/samples/bpf/tracex4_user.c
 deleted file mode 100644
-index 1002eb0323b4..000000000000
---- a/samples/bpf/tracex3_user.c
+index a5145ad72cbf..000000000000
+--- a/samples/bpf/tracex4_user.c
 +++ /dev/null
-@@ -1,183 +0,0 @@
+@@ -1,96 +0,0 @@
 -// SPDX-License-Identifier: GPL-2.0-only
--/* Copyright (c) 2013-2015 PLUMgrid, http://plumgrid.com
+-/* Copyright (c) 2015 PLUMgrid, http://plumgrid.com
 - */
 -#include <stdio.h>
 -#include <stdlib.h>
@@ -266,101 +227,42 @@ index 1002eb0323b4..000000000000
 -#include <unistd.h>
 -#include <stdbool.h>
 -#include <string.h>
+-#include <time.h>
 -
 -#include <bpf/bpf.h>
 -#include <bpf/libbpf.h>
--#include "bpf_util.h"
 -
--#define SLOTS 100
--
--static void clear_stats(int fd)
--{
--	unsigned int nr_cpus = bpf_num_possible_cpus();
--	__u64 values[nr_cpus];
--	__u32 key;
--
--	memset(values, 0, sizeof(values));
--	for (key = 0; key < SLOTS; key++)
--		bpf_map_update_elem(fd, &key, values, BPF_ANY);
--}
--
--const char *color[] = {
--	"\033[48;5;255m",
--	"\033[48;5;252m",
--	"\033[48;5;250m",
--	"\033[48;5;248m",
--	"\033[48;5;246m",
--	"\033[48;5;244m",
--	"\033[48;5;242m",
--	"\033[48;5;240m",
--	"\033[48;5;238m",
--	"\033[48;5;236m",
--	"\033[48;5;234m",
--	"\033[48;5;232m",
--};
--const int num_colors = ARRAY_SIZE(color);
--
--const char nocolor[] = "\033[00m";
--
--const char *sym[] = {
--	" ",
--	" ",
--	".",
--	".",
--	"*",
--	"*",
--	"o",
--	"o",
--	"O",
--	"O",
--	"#",
--	"#",
+-struct pair {
+-	long long val;
+-	__u64 ip;
 -};
 -
--bool full_range = false;
--bool text_only = false;
--
--static void print_banner(void)
+-static __u64 time_get_ns(void)
 -{
--	if (full_range)
--		printf("|1ns     |10ns     |100ns    |1us      |10us     |100us"
--		       "    |1ms      |10ms     |100ms    |1s       |10s\n");
--	else
--		printf("|1us      |10us     |100us    |1ms      |10ms     "
--		       "|100ms    |1s       |10s\n");
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_MONOTONIC, &ts);
+-	return ts.tv_sec * 1000000000ull + ts.tv_nsec;
 -}
 -
--static void print_hist(int fd)
+-static void print_old_objects(int fd)
 -{
--	unsigned int nr_cpus = bpf_num_possible_cpus();
--	__u64 total_events = 0;
--	long values[nr_cpus];
--	__u64 max_cnt = 0;
--	__u64 cnt[SLOTS];
--	__u64 value;
--	__u32 key;
--	int i;
+-	long long val = time_get_ns();
+-	__u64 key, next_key;
+-	struct pair v;
 -
--	for (key = 0; key < SLOTS; key++) {
--		bpf_map_lookup_elem(fd, &key, values);
--		value = 0;
--		for (i = 0; i < nr_cpus; i++)
--			value += values[i];
--		cnt[key] = value;
--		total_events += value;
--		if (value > max_cnt)
--			max_cnt = value;
--	}
--	clear_stats(fd);
--	for (key = full_range ? 0 : 29; key < SLOTS; key++) {
--		int c = num_colors * cnt[key] / (max_cnt + 1);
+-	key = write(1, "\e[1;1H\e[2J", 11); /* clear screen */
 -
--		if (text_only)
--			printf("%s", sym[c]);
--		else
--			printf("%s %s", color[c], nocolor);
+-	key = -1;
+-	while (bpf_map_get_next_key(fd, &key, &next_key) == 0) {
+-		bpf_map_lookup_elem(fd, &next_key, &v);
+-		key = next_key;
+-		if (val - v.val < 1000000000ll)
+-			/* object was allocated more then 1 sec ago */
+-			continue;
+-		printf("obj 0x%llx is %2lldsec old was allocated at ip %llx\n",
+-		       next_key, (val - v.val) / 1000000000ll, v.ip);
 -	}
--	printf(" # %lld\n", total_events);
 -}
 -
 -int main(int ac, char **argv)
@@ -369,20 +271,7 @@ index 1002eb0323b4..000000000000
 -	struct bpf_program *prog;
 -	struct bpf_object *obj;
 -	char filename[256];
--	int map_fd, i, j = 0;
--
--	for (i = 1; i < ac; i++) {
--		if (strcmp(argv[i], "-a") == 0) {
--			full_range = true;
--		} else if (strcmp(argv[i], "-t") == 0) {
--			text_only = true;
--		} else if (strcmp(argv[i], "-h") == 0) {
--			printf("Usage:\n"
--			       "  -a display wider latency range\n"
--			       "  -t text only\n");
--			return 1;
--		}
--	}
+-	int map_fd, j = 0;
 -
 -	snprintf(filename, sizeof(filename), "%s.bpf.o", argv[0]);
 -	obj = bpf_object__open_file(filename, NULL);
@@ -397,7 +286,7 @@ index 1002eb0323b4..000000000000
 -		goto cleanup;
 -	}
 -
--	map_fd = bpf_object__find_map_fd_by_name(obj, "lat_map");
+-	map_fd = bpf_object__find_map_fd_by_name(obj, "my_map");
 -	if (map_fd < 0) {
 -		fprintf(stderr, "ERROR: finding a map in obj file failed\n");
 -		goto cleanup;
@@ -413,24 +302,9 @@ index 1002eb0323b4..000000000000
 -		j++;
 -	}
 -
--	printf("  heatmap of IO latency\n");
--	if (text_only)
--		printf("  %s", sym[num_colors - 1]);
--	else
--		printf("  %s %s", color[num_colors - 1], nocolor);
--	printf(" - many events with this latency\n");
--
--	if (text_only)
--		printf("  %s", sym[0]);
--	else
--		printf("  %s %s", color[0], nocolor);
--	printf(" - few events\n");
--
--	for (i = 0; ; i++) {
--		if (i % 20 == 0)
--			print_banner();
--		print_hist(map_fd);
--		sleep(2);
+-	while (1) {
+-		print_old_objects(map_fd);
+-		sleep(1);
 -	}
 -
 -cleanup:
