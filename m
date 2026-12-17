@@ -1,61 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527167;
-	b=AFYFGhZdastfCQoMgc+M1f0L/+2Bzack1K0KVtJZ7M5pnGgFpZkYDp5IgQHlIC7B5jV0
-	 ruH3fWarI2lI+xj4vr/B+6qojyRgknK2APMlY/k4GegQXEev49H/PFROLoiaR/Nbm3Dc4
-	 0Wvt8GqhWPpObKx5gzWpTHgXF6Wb+9I4z65rFyxxVPInUsL30E4Y6tmj6BG2Z04J4q+33
-	 c4eG9lYYaQySku9VupmHqe9/eIzeK7QzfRKmog1X/7gDuHsswVTxqlZ7ahaXExvxyBUno
-	 myJKOsyD3aceRGSNh55YNNHUsDE+s9luVLUP1FlVEKSnl0c/KQSRpA4jFXSJWbLsglw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527167;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=1sfqGy41vzvuzN0j3nr09rnwx0buMvRn87rQonLl+HY=;
-	b=gszUsGpzem91+GVJGNLt7xAwF6CWvD0qIM8Onk5ZPdOwiolAYUt4EzPKTQ5kLX9DxoT2
-	 qXT2G5QRMd7h8XdjpaAVcDc8lxhK1Y4rJyVq6GzBw4nxySYpPjehO2qAP3ytcZ7Sq6yIW
-	 84gzGRPzuOilM+v+CrnDBWcHdFt5mfxOtdctVH7lWqzltHHvsjiCISIIm1J+qPy3+E4o7
-	 O6Zk28rqWm09ucw29QsmSoicIWflIR3asthN7Ba8Z7NkgPbeNZCPAY9c1pGvTOcWV3z0S
-	 tRfHVWRsSyB35gzXiy8OoWpDYC/lq0ki4DPm68asx0bb3uOEEDnCK8FbroZoK+0MxZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXJVRUYg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797527189;
+	b=PSqQf2IT0hxQ3o0AXqdal50CknszHtZEwvafYgvG2WZinn7N0pXnP4R0DKfdj0LgtchK
+	 goEsiRywAg966YAfwfNVfOXJtmlIs8mum5GdPFm9uAdQbvuq6fa5iUyDF6+FMx9TiTTkH
+	 IrJ88bsc6y6OfY3MvqvlAgtABJROXE5M5yiXtkB4IJs1VuQv1PKyQKUQQ7Ux+ZLbBO/j4
+	 bGPFYYYVzlpP6ZTJd5/opnpkrahuaLTLS8N46VXE23Erny/ZUbR8wZvBy5M9nFux1UIP8
+	 +kzR4+UwpGYLsOtfo/3d4e4FiuAWmfVH6maKH8EpbHU++oYSJZmvByr+r7VKpBUI2VA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527189;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bnJ9gbKjA3YUXEIbRIsERgO1f96ncxvjWFo7akEa90o=;
+	b=DZ/F/5BswB+YK4BMQ/AoOhPDEo1I77l67yIovEPsCZLx9NjNgT6D3dLxduxJJspK9kkq
+	 ZdZ7j0K9UCN1pbEJ4y0Z5uWl67VkkzbxfT99yDD7Lnz8SSYI90HabgCz8o6P1oaPJeqFd
+	 ig0EaIqBYrzKMrBIaEKLofXky+11rRW30KrfRw3dooJQEjq7bwYsnZ/GAS+xdf0Fnl6d2
+	 4vkeue42z4VG/ukFewR9EKuCRT0XvDwrXmLPeueOcHPCC2nodeXHR8mQbYwAV7KvAHrlQ
+	 FBZ5kBv5S/16JBfchxqpzq0zNCeQjP2YjOfmj2Q7WzxuZ8jxF4piEsWpGzitbiJBb7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Pt1HpYAf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED75E606A31D;
-	Thu, 17 Dec 2026 17:06:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003DB606A31D;
+	Thu, 17 Dec 2026 17:06:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 003DB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXJVRUYg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C4671F000D9;
-	Thu, 17 Dec 2026 17:06:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527166;
-	bh=1sfqGy41vzvuzN0j3nr09rnwx0buMvRn87rQonLl+HY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IXJVRUYghiKHvaaejN0b47XlvqpiIl0XclTfwJspQUH2w646sZKzRWl2AdILG4sSA
-	 YIst4N5pUNMdBXSlHNgCjyVPlYRvvcb8KTfTdvEIC8GxFLjNGBzbMwM82PH78ZSiC+
-	 UzHlhJQNklzUjnD5ZcjXKkRQczP/Rm+b8vzKF8NmlCwsXAcruHG12Hvk4EMOSQCFTk
-	 ZobzIfzrlxvXIwubd7Jev5gavw52uj4PbA/h9FImYTpKv4GY95fkA6u3vPRth8v/+o
-	 z0dI9Vqp+BV7CbWQBhNKrigYV3a2M9aTkFqKrYDCB0f9cjoNpjl6VzB9eGZnQ4JPpR
-	 BOlpI/d+BgH5Q==
-Date: Thu, 17 Dec 2026 17:06:01 +0000
-From: Lee Jones <lee@kernel.org>
-To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
-Cc: Joshua Crofts <crofts@kernel.org>,
-	Sai Masarapu <Sai.Masarapu@imgtec.com>,
-	Andrew Bresticker <abrestic@chromium.org>,
-	Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>,
-	Naidu Tellapati <naidu.tellapati@gmail.com>,
-	Thierry Reding <thierry.reding@gmail.com>,
-	linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] pwm: img: Unregister PWM chip before disabling
- runtime PM and clocks
-Message-ID: <20261217170601.GA87716@kernel.org>
-References: <20261217131719.2704773-1-lee@kernel.org>
- <ayQMOhT2nKDvH1Ob@monoceros>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Pt1HpYAf
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1C97A2001FC;
+	Thu, 17 Dec 2026 18:06:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797527183;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bnJ9gbKjA3YUXEIbRIsERgO1f96ncxvjWFo7akEa90o=;
+	b=Pt1HpYAfpqR16YHmXtYNisFA7stLV7xUy3qxkEhPPqVjl0VlneWRKNRbMujQyeD9UXC7Cj
+	iP2upChDdVh/Fa5Cx6zX64PG6xG10a5lLhACIMfAwPRWVN5QaDPjH8WaVsZNFnYf0oWolh
+	ZXUgaUNybQovkqz8TOowthgtyIF9IHWJm6SsVh+4hivZ5vfdriCCmbdmWiinPfqbP/ItHR
+	X6hXCk+wKwrkY2XpwaQLs6wj6RIViV25wQhq8krdvs5KaL3DoylwM94fv8ICH3j4LfuTzC
+	xFfXL09TSS/t9FuasSvaEUil9DflMOHRj/nssm3dmazzcYlr3Fnl689o3KawSA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797527183; a=rsa-sha256;
+	cv=none;
+	b=M/gOSi95cZWNO40htGAhyAb9fKMpKXB7biPP+lHt2oCo7yiQIRmYGfEqTHOBEFx+0LSu/d
+	sEvQZv63rSgW0MOxtjlyI5HcfEYhCh3VKBoi6BkT66rLKfKKL048qa3VGEp8i1GzeiA66p
+	cYwa4YGzpAWgyvX2H+y0bnkomF/ems0BlmCR5dTNaOyU5oZGp+DdEvuxle3uvJiGdz1mBR
+	Ti2znZHsLyOyxi+ZZ1hai4WZBwhvfckAWu7PUO5dRasLJB5wat+YtP6GkoCsOUvOrGJSaz
+	T5qige8iy9sJHDn/gxVPq6+e/0fexylqg/dbRCnRn0dEyVoJcNX/1MaGnTARwQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797527183;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bnJ9gbKjA3YUXEIbRIsERgO1f96ncxvjWFo7akEa90o=;
+	b=HvIgLAuHRQ3OWX5R29QQcQ/XEAKNVByvXT1SDlMRaF3lrlrsv4NKIj52arsAbAq0zsZr+/
+	MfaTOYuBSPThzUG2x/DvsCkIe2bmfWnePXLIaB5u1xCi19hpoIX1M3qbwxnGRRien/pAqb
+	lHyHamMXJKi9SCsPPOaNHAcpu2nm6T2NHn450M6UIPJO1lD5qPvRBj5NdkfJlKLbpxivHW
+	AI1cC65gdWl1ukDoBgIHsp/yNNMWALT+MV5yxf0M7OQDdczbMT74Noe8LohsB5rJuLgjyT
+	xRwORLcNdrvWydvDFTl4p/L7lvTqhv1ujevQv20qtSmyWxeP9EhIdEzVzODvZA==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
+	id 012AB1BF719; Thu, 17 Dec 2026 18:06:22 +0100 (CET)
+Date: Thu, 17 Dec 2026 18:06:22 +0100
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+To: Carlo Szelinsky <github@szelinsky.de>
+Cc: Kory Maincent <kory.maincent@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 2/4] net: pse-pd: hold the PSE lock when a PHY gets a
+ PI
+Message-ID: <ayQWjpwuJZ_nGve9@pengutronix.de>
+References: <20261212203813.2704048-1-github@szelinsky.de>
+ <20261212203813.2704048-3-github@szelinsky.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,44 +94,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayQMOhT2nKDvH1Ob@monoceros>
+In-Reply-To: <20261212203813.2704048-3-github@szelinsky.de>
 
-On Thu, 17 Dec 2026, Uwe Kleine-König wrote:
+On Sat, Dec 12, 2026 at 09:38:11PM +0100, Carlo Szelinsky wrote:
+> When the first PHY gets a PI, pse_control_get_internal() reads the
+> PI's admin state from the controller without pcdev->lock. All other
+> driver calls on a registered controller hold that lock. So this read
+> can run in the middle of another operation on the same controller.
+>
+> On pd692x0 a command is a message plus its reply, and the driver has no
+> lock of its own. So this read can mix its messages with another command
+> and fail or get the wrong reply. It can also send a command while a
+> firmware update starts, which can break the update. Together with this
+> patch, the commit
+> "net: pse-pd: pd692x0: set the firmware state under the PSE lock"
+> fixes that case.
+>
+> Take pcdev->lock around the read and the update of
+> admin_state_enabled, as pse_pi_is_enabled() does. Before the commit in
+> the Fixes tag, this read went through regulator_is_enabled() and
+> pse_pi_is_enabled(), which takes pcdev->lock.
+>
+> Fixes: ffef61d6d273 ("net: pse-pd: Add support for budget evaluation strategies")
+> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
 
-> Hello Lee,
-> 
-> On Thu, Dec 17, 2026 at 01:17:08PM +0000, Lee Jones wrote:
-> > img_pwm_remove() disables runtime PM and gates the PWM clocks via
-> > img_pwm_runtime_suspend() before calling pwmchip_remove().  While the
-> > PWM chip is still registered, a concurrent consumer calling
-> > img_pwm_apply() can access the controller registers with clocks gated
-> > and runtime PM disabled.
-> > 
-> > Call pwmchip_remove() first so all active consumers finish before
-> > disabling runtime PM and suspending the clocks.  Because the PWM chip
-> > and its driver data are allocated with devm_pwmchip_alloc(), they
-> > remain valid across pm_runtime_disable() and img_pwm_runtime_suspend()
-> > until devres cleanup runs after img_pwm_remove() returns.
-> > 
-> > Fixes: 277bb6a29e00 ("pwm: Imagination Technologies PWM DAC driver")
-> > Closes: https://sashiko.dev/#/bug/linux-b06bab8d-dbf2-4ba2-9f5d-c5e141076abd
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> 
-> Applied to
-> https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git pwm/for-next
-> with Joshua's R-b.
-> 
-> Thanks for going through Sashiko's reports and address the issues. Very
-> welcome.
-> 
-> Will you attend FOSDEM? If yes, I'll bring some German chocolate cookies
-> to eat together.
-
-Sadly not.  However, I look forward to this at Plumbers. :)
-
--- 
-Lee Jones
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
