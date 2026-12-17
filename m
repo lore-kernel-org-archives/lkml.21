@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517599;
-	b=d6LJfXklAiI6tx8Y3wnk4EZRANCWmZmJyxZTCjRIxsuqrp4pN3B3qNyplu9r+G4ac0aH
-	 MmLQ1BCCWFYY50KP2wkPTUAFK2Gr2tWaunSVrYBvRw8LWq43mch/YwV9Cu8rg42byQMxq
-	 OPxFb/nGhlkJzSUot6mFS+oBxtlq5CfsPOrPlSDPo+N6pbmjemjPiN6yYD5PqGVAdDceL
-	 LUG9EDbudbcpv34PHicLj6NAwFVCM+vwYhuWKcRjwiiIWdqAEI9Ej2zaQvNILu4GsbYJw
-	 jOgpk+ZT3pqzUyv5f40KOw+TLIOhYEn0UnCVoY0FTLwA8xSZZ2l6iY5V5/cBOzC6r8A==
+	t=1797517595;
+	b=ktDLUggNyECWMM8IG4QV9h+hAtST/QeEerSoNP3jU8geKV6Y7qldIEWvYDQiH6tu2R+7
+	 BAOGwszM6/99rKIkqqTa/jAZdfpKBbcrW+WWRKxfvPMpRLnke8FsQ4lD6FQPG9STTALFM
+	 X2E0TMv0Xmdi6qR2hO0Y60EU9Xia96tNj+Ve9hBrerwaVOWlhbJq8VstulJ+vGTgT+SS4
+	 99PPU9BTnlVMAV4IAGW8fmYJhbCat6GyvTQVd/cYcxV601YPQNuRvG9MiJIho7dphZrLm
+	 o1euHmQ7ZATjjMq1O8yxAvW0hpoXIYyZesfoKmMr5f072wxpNzoJRCC7QyT0rILzp8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517595;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=enV2FcckTbxwMyeuEmVJjuwYCLXn6+D+mXNBp5cash8=;
-	b=y8+p0wQosKwywAAAOW3pccNkdIliKKCc82a9Ht1Vta+T3C3+0xSg5ZrbA/OMuK0qTuT2
-	 ij2cxSSvcvETkW6LJ3eBBjWqBwjQ6/JBjcNS3gCyi2ByVvJE85LqVKWIFQ/6Nq+zrwVQP
-	 /8BXnFU2ke/URQ1SU7eSGUCw8eQml4ROm2G9zsk5tP5ti0ZwW7HPRNaOwahMeqsmpMxnP
-	 agJK+G5DMMHbK38u4avT2cYcJWRE6oRrGmercqiyI7Lg9fhq4nkC4YNUCrPqrdgaFoTxF
-	 imq1eC5LznTEsjyOx1wEgL8Z5/7JE+PkiSSFMaBrC5CWRPtWVzWMJClLI4cpCnW8+VA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jRig7tAA0iP1ideZHVx28MUBfpIsbUvFu2JoNObxIbA=;
+	b=GXCGcxcDGHXwXY2zSkdQw3ZRZvgsgmIj7v+4xJrh7kyrp3j6fMtG6In77lQsl0DMqWKj
+	 J3PeKoME4A2fdI4OCgVjn9gzCeFZ3gHYk+MzG33uheC088xugtUOnsx9wT+e0wm1DI63D
+	 j6kGYWoHZqbDabghmZuaqbsaStzFrRORxqUbywXzLp1Hslnn7laUrGvqDExctAT/vkjQm
+	 9O2AfZfNrKgSgfLrdYzSPGwSQqGyXalx10EvxNpYR6EraFYOcUtszb6rarwq0Np8O9HC3
+	 tGQWJXBjeJhIKrfcExEL3RtyYRGB+uunxlX6yvLa1tnUqzk0MdDHnhSWRUWmYTH/UCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ttb1gs73;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oApYzuwg;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C15606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:26:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1C15606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB9D606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:26:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FB9D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ttb1gs73
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so783458a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:26:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oApYzuwg
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b8b7bc139fso366982a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:26:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797517598; x=1798122398; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=enV2FcckTbxwMyeuEmVJjuwYCLXn6+D+mXNBp5cash8=;
-        b=Ttb1gs733DJ+dmAU3U9SiJAwmwa75bk78Qi46ash4u/UDJxKb2bg3x19PgFgDeftpH
-         ztOQvd8QY8A7xAW96KGMl2XCI1EpWgPBa2R0SXL7nycx/cepYxRvB6F2zFhKbB2mzHjI
-         bdTbLZeZigIHDA8bMFTMIObjGc9qzAVF8H4CbQ71P9NuU79zC9triacQySA4PUG1Cs66
-         hxS68T8fZEfYS48JsN+npU8pkyJC8p0yuxIftiiK8aMXiK9+vmbbZSFYceJiA0g9W/OS
-         l5TdMqRZ6OkVlRHTvJd3ebOx4hat3szvuLP0379ENdcGL67rKrK5BQEZgpDZ7vo7hF+u
-         5b/Q==
+        d=gmail.com; s=20260707; t=1797517595; x=1798122395; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jRig7tAA0iP1ideZHVx28MUBfpIsbUvFu2JoNObxIbA=;
+        b=oApYzuwggcKkxN2AYSacmPXfyo+vkSlhHIY5zJtSAPEe0e0OtnPV8vJSUwjvAqU2E2
+         DtLHk94wmBt8TDMbOsD2uf+FFwaCg1QxLfw71ijJ3gLqIc9CyeOJySE8ekQBtMkBrTYj
+         gSDWfGGbe9/Oyas5//Qrr2QvNhFEVocA8GW1zw5s4+F8R7andpKtiaKPu+KyCFZwK4Tp
+         5gObLFA6WDC8LjVV6FKyEMre0USmOXGvU4oNkjwk050lsUoQmxO5xv8CzMugLIz1eMUB
+         MZ1EnMs3GDHXw4SjitxVD3QPIhYD3YTBOERRglGwwqGWB/JQhgtRne/m71dWska8i4gC
+         t2bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797517598; x=1798122398;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=enV2FcckTbxwMyeuEmVJjuwYCLXn6+D+mXNBp5cash8=;
-        b=gCLLc4spZRjLaMkL2M+F14orvLh0AknEL0Kxrmt9fWkm+0JPN4Cl1KFZb+QGX/JPRq
-         ontszOKqiCcmi/gAfqjvdBu0QHTqzdFsOc4oLF/Pjchv9krgyl9R7YP1EKINITVC6J+X
-         gi5i4hcIAqeec9OEBBYCQEg7+5keiRoffR/mP+xefzs/ZVvWYQfRRxcjILJWRdXClNqr
-         SafzebAJOoKknKTaB8sVVSVge7YfNnCiiN8hVbkx+AaJEH7KrVwfZcVEHdgorWhsehRE
-         AG1KE7ri1T5Q1ddOcwdL/nTX0zt8NlyM68/mhiA0hWRMq/Ryev86MdrcBQ4fDc2zJ7Ha
-         lScw==
-X-Forwarded-Encrypted: i=1; AL+hErHrKqpwlb/BTluKmS5p6PhwuHoD7Lt5FvmQ4orYvLCl+/Ep7WcypQJxg+0h4s6kC2sTypZKCAPeEzvEy9g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCTqhR2h+6eUTo6YeGr9iF35DoqijVrij63KHiSxKFTB0rorG7
-	dgOAOvo0x/g22ggtUqFVnBspRqt1+zHbW4Psp5Mrs+H2N/PkJgfSdI9oeSGdJsF5yIM=
-X-Gm-Gg: AZFdTZfaMu71Vyg1C3MFLH6WfOF92Q5n69xnGOSJQvc38rzo4vWKExXc+AODEwKhwzL
-	WFhZx77is3B6OOzxNuk3bz7pciaFOJbn2ThiulSUlgWVf75YJOnj396wiSMpXTlvzM12HmY16Cg
-	qSwUHcZgTDeaEC3963j/l+/KnWvihAWEnebohQXwIvFhrLxyotdgXsIk+e53t+/PoVOdQelJsoN
-	d4WVUeILaHvBPZ/P8vq1gel9ut8ICkVQJAbEZgICua1+obc+sUVRO8GSPaK64QjI4y/ToyMYZ5j
-	dvgO7jRYsDvcpJLEZqs+UZJRPIoEno7CMrNnAfo1aMr6H8dbX4XovApijjI23Ugt11V84RzCraw
-	T8cv6vq08ESj9xq5nb9IFSOnKZHsiMycqY0/Nvtq3CLs8jmg85TC9bu77obuizVlcbi8v71CSMP
-	PkqajqObegyEsTTEn2KiN+isVy+DhD7LKpubdJQi+a/ezcLH8VPsc6UVns5+tRtQuY2Hv5K4lrq
-	yoz7nNs4tHZctRtfiubrk3Lxe2nkhGJaWEO2VUh3DcVPUQ2BUwAH7iJ6DleHMsOUofl3dAQlJVY
-	cCPinLMg4zR9QqvtNpTYaajkrEzKO/cK1uVzEVELDkvt2ERD2SOcExQC9vrdLgZ3uBG+PJof5nu
-	0W0zLNrjjNYOAEwGvE/Qy/iVNPVSPaFgm6n0B95qWYBZyJGSK5RXlSq5iwbAf0Hb3SaRH
-X-Received: by 2002:a17:90b:3841:b0:3b4:fa58:73d4 with SMTP id 98e67ed59e1d1-3b96fff280cmr1772830a91.50.1797517597938;
-        Thu, 17 Dec 2026 06:26:37 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797517595; x=1798122395;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jRig7tAA0iP1ideZHVx28MUBfpIsbUvFu2JoNObxIbA=;
+        b=nLy+Q7qx0HfaCS8aB74XlZ808D/5nWiSLWpBz/Bj8wBmFpd1kEci89qZsSpYqcJQq/
+         Ybo7vjJHo0EY41jGxB2t8cPwXTeYAbcuj+uxppKBmn88/8oSthyP7Mq+UNkqiVj1vY0Y
+         DwKd9r9JILV1awg4HEHKZlkGxU5DpinR7yRZb6vNRW9ibPn7VgrWOUmwLAIO4ZZwHGlK
+         1aSNPWiwAbP3knQAPpJd9O/KGvKWlj6znxbv0u6z2inxj10Z0qU3e6BHcCdtNe9ffF5d
+         eB8hlwhCq/0yomClOdcqbEIFbh6j0OUZuDkn5k0bGSiPvrJ28hdjqOytKDSUDRMEfgCe
+         vfgQ==
+X-Forwarded-Encrypted: i=1; AL+hErEz/O51lSAFLVr1AS0kk/l525nqiMA5d9hi0mM7r8sWx6dsBiY3G8OSnbSOG2AU/lTIxP+XVjiOhnQTHzU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGque3Mp7lB5mk3RonBuvQNWIHFP9Jxt6cUUJiHck69ErgFRy7k
+	uzEJV0wqs8taxZhWfDhPlXGSU5eadETcvNWuPL9hJVgNGYkfRbzCZ/YA
+X-Gm-Gg: AZFdTZf55lRSz61DMxOnUWTdN0xlkmzg3s5ddsrVg6P77BiKvX+g0E60MbL1cHWt6NW
+	svabqiOR8mnM9K4+JxQ0Ig941iBnvoJo1SIe3iGwuce1D8ce6hFnZ9b7QbT0rFJXWRPDrylQOKZ
+	9ZX+bYxpYt2IJU8TbJySDUlmHq8OJDf5UQz11xGqamFEOa3miPY1tf8ccThEBfGuVZjsA5z3oeL
+	b41RaaKLASgHUMnyiY3cn61WG4nLV8Owz4HdPdHy3DT+sKhjrL6yBZ+sBtdPJRdFNU6yBJW4W/I
+	nxxiP0hQnZS3ewHAEt4UFbtGP0208s/Wu2xwz9hsVY7IElfryYKMWFGPwiFL/q16lkOtFmQW7TR
+	Xl+vsKhvxtDNJ4Du3CK23aTodQCwQAA/u6Lg9nV/FzUTbuWkd+DcjLKFtPFnfH00n/5OsbP6S58
+	oVpx1WK4TK4PqPcEKEXZyFRWp4K1If5qKoSQQHjaud0BvXtdVEUmGEplNQSJq0YZuXKb58Rnx6h
+	a7nb/6lmDtVY/yDxOXrqH7Du0NeWrFyZGUqZbuI70HRpMaWf1TJLmrhlO0qQHCQKFbVLvaSIF8p
+	6UMKVc8sx1sQNrwXc3kWd6D3+RsJyb5Nn+OtIYQJ7s+KXoEordKL5RXEGZwbDWSpm3X5ktwCi7F
+	VRtZQIVPBTHUI1cxkWtpLEELUWMSICy823yfHK3sN6pZnn9Ee7b/i+R8WSTsECy6a/QUE
+X-Received: by 2002:a17:90b:35c2:b0:3b7:e55b:c4cc with SMTP id 98e67ed59e1d1-3b96fe842e7mr1497821a91.3.1797517594595;
+        Thu, 17 Dec 2026 06:26:34 -0800 (PST)
 Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm17076916a91.1.2026.12.17.06.26.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm17076916a91.1.2026.12.17.06.26.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:26:37 -0800 (PST)
+        Thu, 17 Dec 2026 06:26:34 -0800 (PST)
 From: Yaohan Li <shunsheng1218@gmail.com>
 To: Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
@@ -86,12 +85,10 @@ Cc: Rob Herring <robh@kernel.org>,
 	Sebastian Reichel <sre@kernel.org>,
 	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] Bluetooth: hci_serdev: serialize receive callbacks with protocol teardown
-Date: Thu, 17 Dec 2026 22:26:28 +0800
-Message-Id: <20261217142629.2183686-2-shunsheng1218@gmail.com>
+Subject: [PATCH 0/2] Bluetooth: hci_serdev: fix RX teardown race and init/unwind order
+Date: Thu, 17 Dec 2026 22:26:27 +0800
+Message-Id: <20261217142629.2183686-1-shunsheng1218@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261217142629.2183686-1-shunsheng1218@gmail.com>
-References: <20261217142629.2183686-1-shunsheng1218@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,59 +100,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Unlike hci_uart_tty_receive() in hci_ldisc.c, hci_uart_receive_buf()
-checks HCI_UART_PROTO_READY, calls hu->proto->recv(), and updates
-hu->hdev->stat.byte_rx without holding hu->proto_lock.
+Hi Marcel, Luiz,
 
-Teardown paths (hci_uart_unregister_device(), hci_uart_close(), and
-hci_uart_init_work()) clear HCI_UART_PROTO_READY under
-percpu_down_write(&hu->proto_lock) and then close the protocol or free
-hdev before the serdev port itself is closed. Without the read lock, a
-concurrent receive callback can slip past the flag check and race with
-p->close() and hci_free_dev().
+While checking hci_serdev teardown against hci_ldisc, I ran into two
+remaining lifecycle issues:
 
-Hold hu->proto_lock for read across hci_uart_receive_buf() and drop the
-outdated comment claiming no lock is needed.
+Patch 1/2 takes hu->proto_lock for read in hci_uart_receive_buf() so RX
+callbacks don't race with protocol close and hdev teardown while the
+serdev port is still open, matching hci_uart_tty_receive().
 
-Fixes: 82f5169bf3d3 ("Bluetooth: hci_uart: add serdev driver support library")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
----
-Tested in QEMU with KASAN and lockdep using a virtual serdev controller
-(no physical BT UART hardware).
+Patch 2/2 allocates and initializes hu->hdev and the work items before
+opening the serdev port and protocol (some protocol ->open() callbacks
+such as bcm_open() and aml_open() already pass hu->hdev to bt_dev_*()),
+delays setting HCI_UART_PROTO_READY until setup succeeds, and mirrors
+hci_uart_unregister_device() on the err_register unwind path.
 
- drivers/bluetooth/hci_serdev.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Both patches were tested in QEMU with KASAN, lockdep, and DEBUG_OBJECTS
+using a virtual serdev controller (no physical BT UART hardware tested;
+used AI assistance while auditing the code).
 
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.c
-index dfa921afce784..e1fdcc4f26db0 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -318,17 +318,20 @@ static size_t hci_uart_receive_buf(struct serdev_device *serdev,
- 		return 0;
- 	}
- 
--	if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
-+	percpu_down_read(&hu->proto_lock);
-+
-+	if (!test_bit(HCI_UART_PROTO_READY, &hu->flags)) {
-+		percpu_up_read(&hu->proto_lock);
- 		return 0;
-+	}
- 
--	/* It does not need a lock here as it is already protected by a mutex in
--	 * tty caller
--	 */
- 	hu->proto->recv(hu, data, count);
- 
- 	if (hu->hdev)
- 		hu->hdev->stat.byte_rx += count;
- 
-+	percpu_up_read(&hu->proto_lock);
-+
- 	return count;
- }
- 
+Yaohan Li (2):
+  Bluetooth: hci_serdev: serialize receive callbacks with protocol
+    teardown
+  Bluetooth: hci_serdev: initialize HCI state before publishing protocol
+    readiness
+
+ drivers/bluetooth/hci_serdev.c | 52 +++++++++++++++++++++-------------
+ 1 file changed, 32 insertions(+), 20 deletions(-)
+
 -- 
 2.34.1
 
