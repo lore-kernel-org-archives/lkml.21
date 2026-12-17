@@ -1,80 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520340;
-	b=yUP6QLl4uqVcBys6xwW74594/iRTlMYZ9NKarHz7zKswVvJ0H6C/iswozzBqn5ZHyd63
-	 Ijzs6sF5IBWr4P+T/0gLPZF2sFr/BDByMxzvfc5hrpvH32l6AVH55Po+g/Y+P9Suw61Bw
-	 ysXWfYi2G/iy7/XIagbQR5pqq2dhML7VcZqaozjtq3Rvcqm+6bqaEjaraujweoEonSrN9
-	 4LdjHhoBR5yb2CyFTrNic9jz6zazltbSufxWgDtE6oVvz3rtvUTSzS/3wB9C7oVIN9z5s
-	 IRmMB3T5+3MWAlEGfI0Z2CweAxbktxX1GPrdDxDt4oeDXvsp3ZK5srz2NtPXelNSArw==
+	t=1797520352;
+	b=f2h6MFIV8QOnki1wsY7ZVB8ai0sd3Ucl4zl/p7dTPCIxc25zhMvbaetN4+H2ie9TQYLE
+	 J/dFV8uYziZ5cAbPKXKwRp1TUEiuEwdRS5pCYjqUE7l8Cq11dYJdtPGVdgRLo71DSB1Hb
+	 ZhBRRJ64hlG1365jYySISVDiENydKHlthNPvfW2aDoieB+RB9oR4a89lYyPdi4I0SVSe2
+	 2phNn4aQeBPS/hy5xjq3Y/6Edi99rlNLyfmwFhF2Q/6vhm44ykggp8f01vej9zSLSsZ0V
+	 Vpvuy55db4Od9njuaxu5tX/qap6dBw7FjzYAxnS+ut0ZcQmy54brxntQnNrW0doJMNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520340;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=XBdK9RM60JNHyEmCLULX/Qxy93gXxX7+Mm0Q/Xn71bA=;
-	b=ipfGN8Y32IawUhlf19jZ2C+EnEqYY/bH5zuu985xHPWtjuzwKmTBcsD2+lR+Xmt2CYgX
-	 wB1N1a8IAt6in0vhFp9v1hSm+qCSXvhyFwrudcZsaboCxVtGyD9fQb/gu6DGAJH43roHl
-	 eA/ilDmuPnVp4Axq0fC7TssHuH1kqkrLsfXVhWs3ZXPvMyEdMSTVKvtWKTuo3Wt0a3eO1
-	 kdBfmoO0n3WmDWfWz5xKotnHI6U5OkFKfamC3vzpJfD48pup2YGPsz8v6lUxRpDXMC4A6
-	 vKDweeHAy5TdQ3Pil+hGD+pQ0QAC5sZLmA+X2gQZncBG2awjrvRB57t7FhFVgW0bDZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520352;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dxlGVbyqD+EtSwi9656FIEXNX/jh6LAPxtQdPoEPqPU=;
+	b=sUMTSRsuKpTspYWJYzGeHiz04vBl81zgNA2sCmxfd/xqiZ1LDP5QHMEj5Wwxf9RBtTYW
+	 6Z67CoNtvVSM+x9PhOytG3gxsujI9Hb5izPM5Ik17p68+pVgPnCIfzoItaSH/RGhbKFLK
+	 KW5QvsBrP2+Do/RJf08UQfs3SWJFsNTWzAmaTsHVRua1e3AmA8hvwBd+CgkKLKF/xHyXF
+	 CHObD+oNwrBgf2u6EBwlKQZBsTz8Jw+eZrFb/uWDaa+q1tG9NdGgqQa0PJ0/dz7f4X7oH
+	 0MQq/13aWL2UjQMsydvkd0a6h5GF8ghQ1niNvrUCo0tYuzYNSx2myESXo04qOU2QAoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="Dpxvn5/u";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85914606A323;
-	Thu, 17 Dec 2026 15:12:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85914606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSzrKb86;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D45606A31D;
+	Thu, 17 Dec 2026 15:12:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Dpxvn5/u
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D5EC1143D;
-	Thu, 17 Dec 2026 07:12:15 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4C6D63F632;
-	Thu, 17 Dec 2026 07:12:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797520338; bh=iBXAgzni2PfACNLu7jEhT9ihpsbYQyVQB0abPYZVLP0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Dpxvn5/ujki8vjPpFSQxAqspFpjVs3knv/NUw4euQwVesAz/uFoDHqMjOOLVTFxod
-	 PFXrFhY/5zOyT0+gsN4HNKasW9GK1ZJyC3KLLTLx8rVS7qY2NH9ESA4bL0pCpFXfZ5
-	 bRue0k8cSvC2E26W7bj/CSP6Lh8NDUcgDNq1uLBc=
-Date: Thu, 17 Dec 2026 15:12:06 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org,
-	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au,
-	npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
-	sshegde@linux.ibm.com, pjw@kernel.org, palmer@dabbelt.com,
-	aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org,
-	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com,
-	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org,
-	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org,
-	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev,
-	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com,
-	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com,
-	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com,
-	blum@kernel.org, hbathini@linux.ibm.com, qirui.001@bytedance.com,
-	hui.wang@canonical.com, sohammetha01@gmail.com, guoren@kernel.org,
-	gaohan@iscas.ac.cn, ionut.nechita@windriver.com,
-	vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org,
-	arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org,
-	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com,
-	shradhagupta@linux.microsoft.com, thuth@redhat.com,
-	ebiggers@kernel.org, me@linux.beauty, mclapinski@google.com,
-	graf@amazon.com, tangyouling@kylinos.cn, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	kexec@lists.infradead.org
-Subject: Re: [PATCH v9 10/11] arm64: kexec_file: Fix CMA segment placement
- retries
-Message-ID: <ayP7xut2AUUv3AJg@arm.com>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-11-ruanjinjie@huawei.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSzrKb86
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D9D81F000D9;
+	Thu, 17 Dec 2026 15:12:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797520352;
+	bh=dxlGVbyqD+EtSwi9656FIEXNX/jh6LAPxtQdPoEPqPU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fSzrKb866lwAMoGA5igQww1gTUJZV4A6Y4JiuvO+gvpl21pYbAoiXBT41pOMMvbsV
+	 nloU3FEWe2s8hWxWttaWZYxhMNwJNxDEri+WtC2eqthtcIX5c6v9qYlyo1rF+/wGO/
+	 0uh6t76crwSUKoQskr75xemN0QIK5d1PnFb4OEfObNnp5PnFDjLq75g6SkrI0irTCV
+	 4ISytcAoOO7zVyRg0TnwvR6X/ibgLzTlJZnvagdfMWF8XMGNqcWmkE3ogtpz5cmjYh
+	 5Y7rtPzrIibbi0O4a1NpMUiPqq1mbXq9sxzoiNQOiY+kvlkV5T+ox3o8cnp+b+3zmN
+	 1AKIYbwjQGWSA==
+Date: Thu, 17 Dec 2026 09:12:30 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Douglas Anderson <dianders@chromium.org>
+Cc: Peter Griffin <peter.griffin@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Brian Norris <briannorris@chromium.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Lucas Wei <lucaswei@google.com>,
+	Joonwon Kang <joonwonkang@google.com>,
+	linux-samsung-soc@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Subhash Jadavani <sjadavani@google.com>,
+	linux-kernel@vger.kernel.org,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>
+Subject: Re: [PATCH v5 1/2] dt-bindings: mailbox: Add Google Laguna MailBox
+ Array
+Message-ID: <179752035046.166709.9021499022816335159.robh@kernel.org>
+References: <20261214193959.1899277-1-dianders@chromium.org>
+ <20261214113855.v5.1.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,41 +73,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127100925.3019877-11-ruanjinjie@huawei.com>
+In-Reply-To: <20261214113855.v5.1.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
 
-On Fri, Nov 27, 2026 at 06:09:24PM +0800, Jinjie Ruan wrote:
-> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
-> index a2a7c283b331..1cbb3c73c6e9 100644
-> --- a/arch/arm64/kernel/kexec_image.c
-> +++ b/arch/arm64/kernel/kexec_image.c
-> @@ -109,11 +109,15 @@ static void *image_load(struct kimage *image,
->  			break;
->  
->  		/*
-> -		 * We couldn't find space for the other segments; erase the
-> -		 * kernel segment and try the next available hole.
-> +		 * kexec_alloc_contig() ignores buf_min and always returns
-> +		 * CMA memory, so disable it and keep buf_min.
->  		 */
 
-As per Mike's point, maybe something like:
+On Mon, 14 Dec 2026 11:39:03 -0800, Douglas Anderson wrote:
+> Introduce bindings for the MailBox Array IP block present in Laguna
+> SoCs (AKA "lga", AKA "Google Tensor G5").
+> 
+> Note that the parent node uses the generic "mailbox" node name even
+> though it is only a container for the array and is not itself a mailbox
+> provider; each child sub-node is an individual mailbox provider with its
+> own `#mbox-cells` property.
+> 
+> Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+> Signed-off-by: Douglas Anderson <dianders@chromium.org>
+> ---
+> 
+> Changes in v5:
+> - Add convention-to-property mapping table to description (Tudor).
+> - Add maximum: 0x1000 constraint on child reg size (Tudor).
+> - Remove blank lines between properties in the example (Tudor).
+> - Collect Tudor's Reviewed-by tag.
+> 
+> Changes in v4:
+> - Drop redundant "bindings" and stale "goog-mba" from subject (Sashiko).
+> - Order reg before ranges in required (Sashiko).
+> - Clarify that global registers are read-only for clients (Tudor).
+> - Drop client-inaccessible host region from parent reg, keeping only
+>   the global registers (Tudor).
+> - Constrain ranges to maxItems: 1 (Tudor).
+> - Enforce 0x1000-byte alignment on child mailbox node names and reg
+>   offsets (Tudor).
+> - Drop redundant default value wording from google,rx-payload-words
+>   description (Tudor).
+> - Replace google,mba-queue-mode and google,tx-payload-words with
+>   mutually exclusive google,tx-queue-payload-words,
+>   google,rx-queue-payload-words, and google,rx-payload-words (Tudor).
+> - Use generic mailbox@ parent node name in the example and note that
+>   the parent is not itself a mailbox provider (Tudor).
+> - Add comments describing the non-queued example sub-nodes (Tudor).
+> - Update copyright year to 2025-2026.
+> 
+> Changes in v3:
+> - Use core.yaml# instead of base.yaml# for $schema (Sashiko).
+> - Use 4-space indentation in the example DTS (Sashiko).
+> - Require both Host and Global reg entries for google,lga-mailbox-array
+>   and drop "(if they exist)" / "(not present on newer IP blocks)"
+>   wording (Krzysztof).
+> - Document the 0x1000-byte stride between mailbox sub-nodes and how
+>   each offset maps to its index in the global registers (Jassi).
+> - Expand the example to show a mailbox array with sparse slots and
+>   mixed queued, non-queued, and doorbell-only mailboxes (Krzysztof).
+> - Enforce that google,mba-queue-mode requires exactly one of non-zero
+>   google,rx-payload-words or google,tx-payload-words, and set minimum: 1
+>   for google,tx-payload-words.
+> - Move the binding's MAINTAINERS entry into this patch.
+> - Fix typos in queued RX/TX descriptions ("fixed-size" and
+>   "fixed-sized payload" -> "fixed-size payload").
+> 
+> Changes in v2:
+> - Rename binding file to google,lga-mailbox-array.yaml.
+> - Drop generic "google,mailbox-array" fallback compatible.
+> - Add "google,tx-payload-words" property for queue-mode TX message size.
+> - Remove unused labels in DT example.
+> 
+>  .../mailbox/google,lga-mailbox-array.yaml     | 271 ++++++++++++++++++
+>  MAINTAINERS                                   |   1 +
+>  2 files changed, 272 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
+> 
 
-		/*
-		 * kexec_alloc_contig() ignores buf_min, so a retry could get
-		 * the same CMA block again. Disable CMA for the rest of this
-		 * load and search from the current buf_min.
-		 */
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-> -		image->nr_segments -= 1;
-> -		kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
-> +		if (image->segment_cma[kernel_segment_number])
-> +			image->no_cma = true;
-> +		else
-> +			kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
-> +
-> +		kexec_rollback_segments(image, kernel_segment_number);
->  		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
-
-I don't have a better idea, so:
-
-Acked-by: Catalin Marinas <catalin.marinas@arm.com>
