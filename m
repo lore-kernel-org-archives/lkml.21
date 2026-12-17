@@ -1,76 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468512;
-	b=NSppOVfZI93jce83x7ht2wq1kW4LhftKJkKAoAmzqVI1dmmGq7d1/Y3y5WZQKq+/Tpf7
-	 Cqw1JVeY+wNkFepa1lLK6R2PAkSX0rqnTYB/FcsLe+NVXI2FzAYBzVzXxG3a5vTRyq0Ue
-	 Arm5Tm+i3PJfRCWjL+Vs0qIDr8ivl3x4v0baB0r5Y53G5FqfFtpVzPmwzCcWLoQ0LhzyG
-	 rvVBMCPjus33ltXa8nBSzs4cUkEsZYahS9K6wPgKylRwlK2GpkPI3CEUFm976ff6L33uj
-	 TsBACm1cbMjV+r23UmgbOMujzHwGBhkI66mOzyRvYaXlhC9FcnMszmaolkpvXuV7VAQ==
+	t=1797468588;
+	b=GBIVbGkQ55s3rGUnUQmQuEsRv65cQoVAiXc8hD+CtM+hCbkxm1UhB3T79QpGyVn7cRow
+	 7Qf74nvzlul2FLz/wG/TKlxX4D6Lc+IDhl134h8WDJxDJHnQ32VLm6nrSKDHSK5ukqvdJ
+	 8TgV2njz4kevQWN106dNZ0lg89N/WwBS9ntpJ6uOiHUtONfV6UNFlkBqNrHiUzUECmJAy
+	 Zpg5MqEAQrO2R6+eHFzLYZiEbQ1jTbixcKHWm+BiuxbizQ52klacWGJHKzZJPVq2VYwtB
+	 6h8h/kMmfiP3YGuT/C++Yrt403RCVroj0ozfJMnHWGe21I5nHXWA+txMjJc58LeObog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468512;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NprCms4chX0YJf2d/5HVSyF/FfYxJMqoBC1+L70Yx3Q=;
-	b=Ixyk5EqbQvEMMQ0qUP+qXHu0DnB1frZWheOyRwwSk4eITOVEDhlqpbJbVUb4vHaWT1GQ
-	 y5p+qoun47ZZaaFtiHWXrxiAI8e7GKW6bejaxOhzpQZCMofc6zx2kzqQDnPuCcfxSvWW3
-	 M1BPzgBPN/hx+ulDJoBIrdHQrrUE+OX53q4YD+FKUBOJW/lHjQCMoAOp9pfsYlaSsCVSG
-	 pO3fXgZ7Ks7nsbe29MbX8X5LD5DSoAOjvM5mx1G4m2n16r+rBiNDWqVJxV3H4YhK99gg2
-	 3wSJbXCFGDb+Z/s2n/wqDA5caN2u7O0JCUN+qFCtZnw7+XhEAtb4secaRSMqLN1XKGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468588;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=1uVJ7lSRlkT4MoXVdWZNnK9lTT1q8H0pcMhbnbwxU3I=;
+	b=fFd9ePMzEZgUaYwka4DGzunyM1uVITxodSJfLY/EtkdaDeWfw9KiyT8ofTzd0ggMYnnW
+	 yId8k7H0G1WyfmI5tMyplG2xuzRrhGqAYvRbvWRh0niuyuvif/zwDGz6N9XqS0wuUfbdH
+	 fbmYzXjQC9zD68NBUBistJYV7cZfFq7zx3Zko7epipVFNGWaQFLB10mxrZ2LWFmiTvb3f
+	 P6y6Ex4Q9d3XTjAJ2ADhfocwoU46BMTKhUFDgW8HHdb564CDrRV5VqjwRJJPd1QD8DO9M
+	 YDGE5s5E/2R9hLEVaTogdnP846wd00/+Nq3P4NfDZg4OhmdTxIBUkPEUvqB09W+1s6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CIQjVGpK;
-	arc=none smtp.remote-ip=209.85.160.197
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BEpmfjp3;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574DF606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:48:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574DF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C832F606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:49:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C832F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CIQjVGpK
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55f25154c37so4676491cf.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:48:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797468511; x=1798073311; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=NprCms4chX0YJf2d/5HVSyF/FfYxJMqoBC1+L70Yx3Q=;
-        b=CIQjVGpKLcjz5DrIVGFIfHE9kYP3u38WaWVILajlex3xQriVnjdoUCiNOmClfK+pL7
-         eDdOPJv4VQEr2oXLIPRYXXQuVmWyyTNOEdX5fjIXVgqN1OtheQvSgeUNT0tZEu69pNhQ
-         6knlgx/Pq3gq3GtaAVz4mZ98xX37dlRV4/REPhyvD85nIusl7HJ+WUroq8353/4r+gVa
-         /5ivNEprvdM4skKadUq/qDCWTFEr1BWkyu7Nxtkg37VCwiA3SsZjy7SyFV/CKpDgD0W+
-         nzZRGZi4iMfzBEyVq2gbhlyikrapWyAPCnOMDc5zYKu2CYLhz0bax6CHOcTXekxFUVfU
-         ZjiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797468511; x=1798073311;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NprCms4chX0YJf2d/5HVSyF/FfYxJMqoBC1+L70Yx3Q=;
-        b=EJL5iyUA6K/UvIZC87vUNWFQOCCHNWDX6Rj15uIVtUdkf65Kh0uJHbQEjOJ2rSqeTX
-         z+D2pya0brCNIoQV6Z1GB0r5PnQUtc5KXxCL45XD1xOcwxFq3jv8KV3FMJHZOO/QOvoe
-         vNLpu4tsuOGyw2X9tiiasjy9FEX7cJVu7wDtRPrsXdUplc7LZp/4WTyS+U8RTzQQ02ii
-         EuRhuCjqlqtImpA42F59ymC6Dqmz7gNI0QqOG5zhhJtNdq0UjVuZLZPC9i4BuF+N7e5e
-         2Ykpf8ynMkoNPEtyu4AZFgoFfRQLNp/rg3tPO+/GF8MQPRPdcFQoG2YTHOG64ZlI2nhO
-         x2tw==
-X-Forwarded-Encrypted: i=1; AL+hErHbJO8QOSvc8mc9BKYU0GZR9sE1Xmqbic9zwwH5cjAi8MOMWb+sjmDKQEnt1gE374TjpsD0hA15PvPIFmU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE23i9kjmsavZ+ONmn9KfKxvD97LkNxj67aLnZ+wAK9XlEgciVd
-	n0s0SgEWi325fhv3B6bWm/2GKiuicbGCKGsPanj5gCW4Qlc1PZED+Q49Kx0YQ6vMUgmdH9CoV9w
-	MKkOdArtI6A==
-X-Received: from qvcu15.prod.google.com ([2002:a05:6214:1c0f:b0:91e:a381:33f5])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:7a8c:b0:533:2c5b:d668
- with SMTP id d75a77b69052e-5603fe272f6mr55130091cf.30.1797468511024; Wed, 16
- Dec 2026 16:48:31 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:48:30 -0500
-In-Reply-To: <20261209172046.715934-1-sdf.kernel@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BEpmfjp3
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797468584; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=1uVJ7lSRlkT4MoXVdWZNnK9lTT1q8H0pcMhbnbwxU3I=;
+	b=BEpmfjp3i3p89ugKY2PRhMMmfJzXLL4tbyU/oelHYLX6G6+FwOmYzbHZymE1cLB/Ys8zEhBAcLMzPC4Y8CKcg+cgHPCAzT0BxUl9NAUcI1OTA+UQ54Gxueq2CRJW/XrQYJe3jt3gy54Ffu268QUUKhuLnP+Z6+pzbZnJ+zzaZr4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XHZrHvN_1797468583;
+Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XHZrHvN_1797468583 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 08:49:43 +0800
+Date: Thu, 17 Dec 2026 08:49:42 +0800
+From: Feng Tang <feng.tang@linux.alibaba.com>
+To: Leon Hwang <leon.hwang@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Petr Mladek <pmladek@suse.com>
+Cc: Jia Zhu <zhujia.zj@bytedance.com>, Lance Yang <lance.yang@linux.dev>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] hung_task: honor the default kernel_sys_info mask
+Message-ID: <ayMxpl-lQ-DvNyUQ@U-2FWC9VHC-2323.local>
+References: <20261211103100.8425-1-zhujia.zj@bytedance.com>
+ <20261211103100.8425-3-zhujia.zj@bytedance.com>
+ <axyjaEx1EgPe20Qc@U-2FWC9VHC-2323.local>
+ <12c6e46e-3f70-4b84-a1d2-ccc052f9cf7b@linux.dev>
+ <ayCVVAHvHyCmCgAx@U-2FWC9VHC-2323.local>
+ <ayFkd1e80i11-eAz@U-2FWC9VHC-2323.local>
+ <8ec3b3e5-571a-410a-8d9e-8b94f9ad7243@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,120 +68,143 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209172046.715934-1-sdf.kernel@gmail.com>
-Message-ID: <willemb.1e0237b31d9e9@google.com>
-Subject: Re: [PATCH net-next v3 0/4] selftests: replace iperf with kperf and
- add RR
-From: Willem de Bruijn <willemb@google.com>
-To: Stanislav Fomichev <sdf.kernel@gmail.com>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
-	pabeni@redhat.com, andrew+netdev@lunn.ch, edumazet@kernel.org, 
-	shuah@kernel.org, bjorn@kernel.org, sdf@fomichev.me, 
-	maciej.fijalkowski@intel.com, willemb@google.com, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <8ec3b3e5-571a-410a-8d9e-8b94f9ad7243@linux.dev>
 
-Stanislav Fomichev wrote:
-> From: Stanislav Fomichev <sdf@fomichev.me>
->=20
-> Recently added iperf throughput runs (918696-924166) have not been stable=
-:
->=20
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":99.60508=
-305201279}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":90.65816=
-851430006}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.02795=
-621872379}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":98.78863=
-365714747}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.3815=
-7195808748}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":93.64137=
-239021106}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":101.7357=
-8035463773}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":78.15304=
-223077422}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.7953=
-6587818043}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":91.48843=
-017237692}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":75.27885=
-187718259}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.5323=
-033205535}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.04284=
-599832805}
->=20
-> Compared to kperf devmem:
->=20
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.588}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.606}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.54}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.552}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.561}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.616}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.532}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.62}
->=20
-> This is most likely due to --pin-off we are doing with kperf. So replace
-> iperf with kperf (add regular and zerocopy variants).
->=20
-> At the same time, add closed loop RR stats to estimate the amount PPS
-> we can take (so I can follow up with open loop RR).
->=20
-> v3:
-> - rebase on net-next, pass sw_test rather than nsim_test to
->   NetDrvEpEnv in rr.py and stream.py, as commit 4a8b57fed52a
->   ("selftests: drv-net: rename nsim_test to sw_test") renamed it
->   (Willem)
-> - add Bj=C3=B6rn's Reviewed-by
->=20
-> v2:
-> - fix the ruff UP045 warnings (Willem)
-> - send with matching From and Signed-off-by addresses (Willem)
-> - say that the first value kperf reports for each metric is kept, rather
->   than the values of the first flow (Sashiko)
->=20
-> Stanislav Fomichev (4):
->   selftests: drv-net: kperf: support request-response tests
->   selftests: drv-net: add a closed-loop request-response test
->   selftests: drv-net: add a kperf stream test
->   selftests: drv-net: remove the iperf performance test
->=20
->  .../selftests/drivers/net/lib/py/kperf.py     | 33 ++++++++++++-
->  .../selftests/drivers/net/perf/Makefile       |  3 +-
->  .../selftests/drivers/net/perf/iperf.py       | 23 ---------
->  .../testing/selftests/drivers/net/perf/rr.py  | 47 +++++++++++++++++++
->  .../selftests/drivers/net/perf/stream.py      | 40 ++++++++++++++++
->  5 files changed, 120 insertions(+), 26 deletions(-)
->  delete mode 100755 tools/testing/selftests/drivers/net/perf/iperf.py
->  create mode 100755 tools/testing/selftests/drivers/net/perf/rr.py
->  create mode 100755 tools/testing/selftests/drivers/net/perf/stream.py
->=20
-> --=20
-> 2.53.1-Meta
->=20
+On Wed, Dec 16, 2026 at 11:08:33AM +0800, Leon Hwang wrote:
+> On 16/12/26 00:01, Feng Tang wrote:
+> [...]
+> > diff --git a/lib/sys_info.c b/lib/sys_info.c
+> > index 6b829b0d417a..0e1cb45f15ee 100644
+> > --- a/lib/sys_info.c
+> > +++ b/lib/sys_info.c
+> > @@ -165,6 +165,15 @@ void sys_info_with_extra(unsigned long si_mask, unsigned long extra)
+> >  	__sys_info((si_mask ? : READ_ONCE(kernel_si_mask)) | extra);
+> >  }
+> >  
+> > +/*
+> > + * 'exclude' is a bitmask of sys_info elements that have been handled and
+> > + * should be skipped by __sys_info().
+> > + */
+> > +void sys_info_with_exclude(unsigned long si_mask, unsigned long exclude)
+> > +{
+> > +	__sys_info((si_mask ? : READ_ONCE(kernel_si_mask)) & ~exclude);
+> > +}
+> > +
+> 
+> Hmm, these 'with' helpers look awkward.
+> 
+> After looking into watchdog.c, all 'extra' and 'exclude' should be kept
+> in subsystems. See below diff (only compile, no test yet).
+> 
+> Thanks,
+> Leon
+> 
+> ---
 
-How serious are the Sashiko Medium findings. Fix in v4, fix separately,
-or safe to ignore? In particular zerocopy test while falling back onto
-copy when prereqs are not met.
+[...]
+ 
+> -	sys_info(hardlockup_si_mask & ~SYS_INFO_ALL_BT);
+> +	si_mask = sys_info_mask(si_mask);
+> +	sys_info(si_mask & ~(hardlockup_all_cpu_backtrace ? SYS_INFO_ALL_BT : 0));
+>  	if (hardlockup_panic)
+>  		nmi_panic(regs, "Hard LOCKUP");
+> 
+> @@ -803,7 +805,7 @@ static enum hrtimer_restart watchdog_timer_fn(struct
+> hrtimer *hrtimer)
+>  	struct pt_regs *regs = get_irq_regs();
+>  	int softlockup_all_cpu_backtrace;
+>  	int duration, thresh_count;
+> -	unsigned long flags;
+> +	unsigned long flags, si_mask;
+> 
+>  	if (!watchdog_enabled)
+>  		return HRTIMER_NORESTART;
+> @@ -814,7 +816,8 @@ static enum hrtimer_restart watchdog_timer_fn(struct
+> hrtimer *hrtimer)
+>  	if (panic_in_progress())
+>  		return HRTIMER_NORESTART;
+> 
+> -	softlockup_all_cpu_backtrace = (softlockup_si_mask & SYS_INFO_ALL_BT) ?
+> +	si_mask = READ_ONCE(softlockup_si_mask);
+> +	softlockup_all_cpu_backtrace = (si_mask & SYS_INFO_ALL_BT) ?
+>  					1 : sysctl_softlockup_all_cpu_backtrace;
+> 
+>  	watchdog_hardlockup_kick();
+> @@ -909,7 +912,8 @@ static enum hrtimer_restart watchdog_timer_fn(struct
+> hrtimer *hrtimer)
+>  		}
+> 
+>  		add_taint(TAINT_SOFTLOCKUP, LOCKDEP_STILL_OK);
+> -		sys_info(softlockup_si_mask & ~SYS_INFO_ALL_BT);
+> +		si_mask = sys_info_mask(si_mask);
+> +		sys_info(si_mask & ~(softlockup_all_cpu_backtrace ? SYS_INFO_ALL_BT :
+> 0));
+> 
+>  		if (softlockup_panic && thresh_count >= softlockup_panic)
+>  			panic("softlockup: hung tasks");
+> diff --git a/lib/sys_info.c b/lib/sys_info.c
+> index 6b829b0d417a..3b74ff44f3c0 100644
+> --- a/lib/sys_info.c
+> +++ b/lib/sys_info.c
+> @@ -24,11 +24,6 @@ static const char * const si_names[] = {
+>  	[ilog2(SYS_INFO_BLOCKED_TASKS)]		= "blocked_tasks",
+>  };
+> 
+> -/*
+> - * Default kernel sys_info mask.
+> - * If a kernel module calls sys_info() with "parameter == 0", then
+> - * this mask will be used.
+> - */
+>  static unsigned long kernel_si_mask;
+> 
+>  /* Expecting string like
+> "xxx_sys_info=tasks,mem,timers,locks,ftrace,..." */
+> @@ -136,7 +131,12 @@ static int __init sys_info_sysctl_init(void)
+>  subsys_initcall(sys_info_sysctl_init);
+>  #endif
+> 
+> -static void __sys_info(unsigned long si_mask)
+> +unsigned long sys_info_mask(unsigned long si_mask)
+> +{
+> +	return si_mask ?: READ_ONCE(kernel_si_mask);
+> +}
+> +
+> +void sys_info(unsigned long si_mask)
+>  {
+>  	if (si_mask & SYS_INFO_TASKS)
+>  		show_state();
+> @@ -159,13 +159,3 @@ static void __sys_info(unsigned long si_mask)
+>  	if (si_mask & SYS_INFO_BLOCKED_TASKS)
+>  		show_state_filter(TASK_UNINTERRUPTIBLE);
+>  }
+> -
+> -void sys_info_with_extra(unsigned long si_mask, unsigned long extra)
+> -{
+> -	__sys_info((si_mask ? : READ_ONCE(kernel_si_mask)) | extra);
+> -}
+> -
+> -void sys_info(unsigned long si_mask)
+> -{
+> -	sys_info_with_extra(si_mask, 0);
+> -}
 
-1. Patch 2/4 (rr.py): _report() passes optional KperfResult RR fields
-(defaulting to None) directly to ksft_metric(), so a parse miss silently
-passes with eight null metrics and no kperf log dump. Please validate the
-expected RR metrics before calling ksft_metric().
+TBH, I'm not a fan of this idea. Personally, I'd prefer to keep the
+complexity inside sys_info.c as much as possible.
 
-2. Patch 3/4 (stream.py): tcp.zerocopy passes --zerocopy-rx without
-configuring the can_map_frag() prerequisites (tcp-data-split,
-hds-thresh=3D0, rx-gro-hw/MTU) or checking mapped pages, and ran slower
-than copy in v2 NIPA. Please either configure/verify those prerequisites
-(skipping when unsupported) or drop the zerocopy variant until the
-follow-up setup/kernel fix is ready.
+When Andrew suggested the general kernel sys_info, the target scenarios
+are environment like OOM, WARN_ON(), and the API should be handy and
+easy to use. And in these cases, caller need to call
+	sys_info(sys_info_mask(0))
+	
+As for the fallback logic of sys_info(0), it came from the user case
+that we set only one common minimal si_mask for panic/task-hung/lockup/rcu 
+issues, and adjust each module's specific knob only when the unified one
+is not enough. 
+
+Also I would hear opinions from other developers.
+
+Thanks,
+Feng
