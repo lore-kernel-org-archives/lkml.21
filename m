@@ -1,87 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524846;
-	b=Ix3IrwLr96Qt5QJBV4vocJsASTE49uI5uCMCfm/W0S6ermL840baXvv/7AEvJAk1rGSf
-	 yR6HL7QDYxnqW6al+wNmhOvXCCCzFb1ec/U/R4g7wt2rloyZnQdMI0Y6EeiSZkU8w1jbH
-	 yK/TQO62d1N8wPgjRDnOO/+i8xOAAq5h0/+d48eejpx7voymWmKGI6Zjkmawz6qkW5aAH
-	 nlJO0siAmb9n2xu3KyRI9ezCV4o0BjkEfyVuNLA5xXU4afcLhaNbrd0HKhUSJSy9LlksP
-	 KAfo9M1LUOZJ2QLhpyT/sWyLyq9O724ELqV1U+3XPH8Is/ahGZqwY6RMNc6ieiBIgdw==
+	t=1797524853;
+	b=KhEdkJhI2otnElXE92X9WP0ztzxFRdTSBXF2azz4Xwz9P4UgZd90ZS4hUwTcFoR9C4mq
+	 A9rU2wBGkUCZ04nJWhiAnXQCfe0VuEZQZn4L/Ngfz9244EqG25KWKF7TVss1j/gQF3M1E
+	 NTlMWSGf7+ff6q0tH8SrArVVYhY5RHacmDQMpozNcNzD8Urc4BxwcJyH7EqakWQtZP+LO
+	 OczrcwO+usc5FIGQKB8mXuU5EiusU6ou5mA8XnwRHrRJ9Gz8mbi6tzKfdTFUlfkzV2UMe
+	 LPH7Zf2K2NrBaOdlsMc/Byb07vcBHpI2MH+8kgkWF0IY/6bH/OQwpak336CdjgnNKDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524846;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=b1DYgRiFrU56WSkScpO534v6sQMwOZF5y3DBs5LG+Ao=;
-	b=oCByRyuJuPmgG7uXV6VCL6WtS3otEx2vRW0171340AGpOaBbMDKmQrI2Jo4OB/k9IIck
-	 6tozVULxco8PrLT3urx7pr6HLYJUSTsvsQ6p+H5YoOIw2AYixLo0o3ZJZstWG3gB58mcJ
-	 Zt4xjPmcOgJq4olalxInZtvUBGgomsMM/XzLFY5HM7fkBkpkxdia8I+Xbe/pgB+d5kMjW
-	 yA+VDJZCgMWqRknOBs5RDUUPrF9BaOhQYl9il3UYNdUajG0CpHPVqbi99ivEvV7rABNbd
-	 ZmqLUdOQme1LH374kkJpBnBPvg5jt+sPSI/KtVOdgQrBYcAy/mgE2KjxJT0T+GLfj1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524853;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=wRY8S65yQtl1dyToZvJ7cE2zPL5YztsXGXr8tppKcN4=;
+	b=vaXG4LE+vMzO8GWLhqu8fudR8ocb8Ucs5or4X+iQ6IUdCmyOEgUn8pywAQi5RIoKYURl
+	 7HBeQmUvnC2t5SJOgfLSq5rrZTOmOeTpuIW/QHKvU7aHW28T+Px0Q3gCpgjyibqpJp+Ge
+	 XVnpEkLuc14Ag7K7QAwoFIZ2LIzoeo8eTmExcRpxYh75uJBJOWZMU1QBun0MWKdBUtZNL
+	 zAq6rXUGD/WvzbYmjfOIMdbvBEJ/4yAzYgzbjFzJFKcQl6amhSQTUujX9pkVt3U+zB63l
+	 LTgZQGMe0WmbdRVmHTU7UO4akhioLuje91OQy+VxINJm/u5fJmCuSQcXYSn9C8hO2oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.co.uk;
-	spf=pass smtp.mailfrom=amazon.co.uk;
-	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=EXQ9gKZu;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBUDu9BR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CDD606A33A;
-	Thu, 17 Dec 2026 16:27:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5CDD606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89375606A323;
+	Thu, 17 Dec 2026 16:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=EXQ9gKZu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
-  s=amazoncorp2; t=1797524845; x=1829060845;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=b1DYgRiFrU56WSkScpO534v6sQMwOZF5y3DBs5LG+Ao=;
-  b=EXQ9gKZujPtDKteJUKDq9Vcbp4nxAdMsedmhnOIsS6ztl+RxdpXOptPq
-   Q8JcNykb09UIHN377GXPjo8Uq1+0XuSmgUtrt/muAO+0BUyK3+CKoLsa+
-   ZPtnYmEzzV0K8VQPhIrmO0buqH8yYfAnGs3X8qSJpNdjh6AG8JHXp0kSx
-   ddkvYpKh8HoLtIxiA9pCn0XW5oIGLbAG8h5+OgW+yciLjbicc3rjBdYaR
-   +3LweN6aEDuZK5ePBzfCrTHMqjUtIJLdO9VHSuDjxGjMsAPttyxuyD8hb
-   BGOWSWM5yNoZJgiVL0boxJ0LxAETjlw/BHa7MoclSsJ9lPESGVYyho5IS
-   g==;
-X-CSE-ConnectionGUID: wB3ut8GVRHW0MoRUUz5XMg==
-X-CSE-MsgGUID: xF8eIDBjRdqf7ZeTKIt76g==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37199067"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:27:23 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:15846]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
- id c1d7151a-61ee-4994-affa-c2dd9dc2f62d; Thu, 17 Dec 2026 16:27:23 +0000 (UTC)
-X-Farcaster-Flow-ID: c1d7151a-61ee-4994-affa-c2dd9dc2f62d
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:27:22 +0000
-Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:27:20 +0000
-From: Jasper Wise <jaspwise@amazon.co.uk>
-To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
-CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
-	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
- Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
-	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, Jens Axboe
-	<axboe@kernel.dk>, <linux-block@vger.kernel.org>, David Airlie
-	<airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, Dmitry Osipenko
-	<dmitry.osipenko@collabora.com>, <dri-devel@lists.freedesktop.org>, "Pankaj
- Gupta" <pankaj.gupta.linux@gmail.com>, <nvdimm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 13/14] virtio_pci: support VIRTIO_F_DMB
-Date: Thu, 17 Dec 2026 16:19:23 +0000
-Message-ID: <20261217161924.1174113-14-jaspwise@amazon.co.uk>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
-References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBUDu9BR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A79AC1F000DB;
+	Thu, 17 Dec 2026 16:27:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524853;
+	bh=wRY8S65yQtl1dyToZvJ7cE2zPL5YztsXGXr8tppKcN4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TBUDu9BR9ssngCm6ZsA32SG5nIqiDXrfPsVQLvwMuI94m7LTTmubaagYTJmbMaKdn
+	 6vmPoG/JsFkaLoXLQbgE1JyDz83o8frAj6SKvnCAQPItPz0XL1xfxaVPWXbNqdQf9S
+	 ZLNAwHG7jsVF/vtvOk+4zIeyfblmF9a3BgxxAltuzyyMtPDfxF8wxAukDCxePEIQLp
+	 w8BKZzYjSyPYDF9uI1TmsunjHyDJgPIdkkjw1dUYKI8cYo9J3EBOBwSJDFMw/1TSkJ
+	 Z5HwzIt8whk1B9sTRWs5uQZhM4C/DioG0JetOeX//nFSFkNHYHHbdc5RRQFqUOt6LD
+	 n/UWw7JBt4RAw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengfei Li <pengfei.li_1@nxp.com>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 5/5] thermal/drivers/imx91: Return -EAGAIN when disabled in imx91_tmu_get_temp()
+Date: Thu, 17 Dec 2026 16:25:34 +0000
+Message-ID: <20261217162622.3203486-6-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261217162622.3203486-1-lee@kernel.org>
+References: <20261217162622.3203486-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,150 +72,83 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-From: Alexander Graf <graf@amazon.com>
+When the thermal zone is disabled via imx91_tmu_change_mode(), the TMU
+is stopped and its runtime PM reference is dropped, allowing
+imx91_tmu_runtime_suspend() to gate tmu->clk.  Subsequent temperature
+reads via thermal_zone_get_temp() (which does not check tz->mode) then
+access IMX91_TMU_DATA0 while clocks are gated, risking an imprecise
+external abort or stale data.  The same stale read can occur during the
+brief registration window before thermal_of_zone_register() enables the
+zone.
 
-Let a modern virtio-pci device place its virtqueues and the buffers they
-reference in a Device Memory Buffer of its own: accept VIRTIO_F_DMB from
-vp_transport_features(), and implement the get_dmb_shm_id config op on
-top of vp_modern_get_dmb_shm_id(). get_dmb_shm_id reports the shared
-memory id of the region that holds the buffer.
+Track the current thermal device mode in struct imx91_tmu (initialised
+to THERMAL_DEVICE_DISABLED in imx91_tmu_probe() and updated in
+imx91_tmu_change_mode()) and return -EAGAIN from imx91_tmu_get_temp()
+whenever the zone is not enabled.  Because change_mode() and get_temp()
+are serialised under the thermal zone lock and imx91_tmu_change_mode()
+already holds a runtime PM reference while enabled, no additional
+runtime PM calls are needed in imx91_tmu_get_temp().
 
-Take the offer only for a dmb_mem_type of VIRTIO_DMB_MEM_TYPE_COHERENT,
-the memory type that says a write by either side becomes visible to the
-other with no cache maintenance by the driver. The driver uses plain
-loads and stores on the region, so no other type will do. The field is
-valid from the moment the device offers the feature, so a type the driver
-does not support leaves the device driven as an ordinary one. The shmid is
-readable that early too, but the core locates the region only once the
-feature is in force, so a region we fail to locate after the accept
-fails virtio_features_ok() and probe sets the FAILED status bit.
-
-Refuse a device whose common configuration is too short to hold
-dmb_mem_type, which would put that read outside what vp_modern_probe()
-mapped. The accept path measures the structure itself, because
-vp_check_common_size() runs on the features the driver has already
-accepted and so cannot cover a read that precedes it.
-
-Two more things gate the accept. CONFIG_VIRTIO_DMB, so that a device
-offering the feature to a kernel built without it is driven as an ordinary
-device. And VIRTIO_F_VERSION_1, because virtio_features_ok() returns early
-without it, which would leave the feature negotiated and the region never
-built; this transport refuses such a device anyway.
-
-Link: https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspwise@amazon.co.uk/
-Assisted-by: Kiro:claude-opus-5 checkpatch sparse
-Signed-off-by: Alexander Graf <graf@amazon.com>
-Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
+Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
+Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
+Cc: stable@vger.kernel.org
+Suggested-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-  - Say the shared memory id is readable from the offer too
+v2 => v3:
+ - Drop redundant runtime PM calls from imx91_tmu_get_temp() per Frank
+   Li, add Suggested-by, and describe disabled-zone clock gating
+   accurately in the commit message
+ - Rebase onto latest linux-next
 
----
- drivers/virtio/virtio_pci_modern.c | 59 ++++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
+v1 => v2:
+ - Track tmu->mode and return -EAGAIN from imx91_tmu_get_temp() when the
+   thermal zone is disabled
 
-diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
-index b9a19f504feb..fdfea71b8a01 100644
---- a/drivers/virtio/virtio_pci_modern.c
-+++ b/drivers/virtio/virtio_pci_modern.c
-@@ -370,6 +370,29 @@ static void vp_modern_del_vqs(struct virtio_device *vdev)
- 	vp_del_vqs(vdev);
- }
- 
-+/*
-+ * A device reports the memory type of its Device Memory Buffer region in
-+ * dmb_mem_type, and the field is valid as soon as the device offers
-+ * VIRTIO_F_DMB.  VIRTIO_DMB_MEM_TYPE_COHERENT says that a write by either side
-+ * becomes visible to the other with no cache maintenance by the driver, which
-+ * is what plain loads and stores on the region need.  A common configuration
-+ * structure too short to hold the field reports no type at all, and reading it
-+ * there would fall outside what vp_modern_probe() mapped.  This is the only
-+ * place that measures the structure against the field, because the read
-+ * happens before vp_check_common_size() runs.
-+ */
-+static bool vp_dmb_mem_type_supported(struct virtio_pci_device *vp_dev)
-+{
-+	size_t need = offsetofend(struct virtio_pci_modern_common_cfg,
-+				  dmb_mem_type);
-+
-+	if (vp_dev->mdev.common_len < need)
-+		return false;
-+
-+	return vp_modern_get_dmb_mem_type(&vp_dev->mdev) ==
-+	       VIRTIO_DMB_MEM_TYPE_COHERENT;
-+}
-+
- static void vp_transport_features(struct virtio_device *vdev, u64 features)
- {
- 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
-@@ -384,6 +407,31 @@ static void vp_transport_features(struct virtio_device *vdev, u64 features)
- 
- 	if (features & BIT_ULL(VIRTIO_F_ADMIN_VQ))
- 		__virtio_set_bit(vdev, VIRTIO_F_ADMIN_VQ);
-+
-+	/*
-+	 * vring_transport_features() clears every bit in the transport range
-+	 * that the ring itself does not consume, and vp_finalize_features()
-+	 * hands the features the device offered to this function afterwards.
-+	 * A transport feature therefore survives negotiation only if the
-+	 * transport sets it again here, the way VIRTIO_F_SR_IOV,
-+	 * VIRTIO_F_RING_RESET and VIRTIO_F_ADMIN_VQ do above, so this is where
-+	 * the driver accepts a Device Memory Buffer and declining refuses it.
-+	 *
-+	 * VIRTIO_F_VERSION_1 is required because the core locates and releases
-+	 * the region from virtio_features_ok(), which returns before it gets
-+	 * that far for a device without VERSION_1, so accepting the feature
-+	 * without it would leave the feature negotiated and the region never
-+	 * built.  VIRTIO_F_ACCESS_PLATFORM is not required alongside it: the
-+	 * two features are independent, and a driver that negotiates this one
-+	 * maps through virtio_map_ops whether or not it negotiated that one.
-+	 * Whether the device asks for the stronger barriers is its own business
-+	 * and does not bear on this one.
-+	 */
-+	if (IS_ENABLED(CONFIG_VIRTIO_DMB) &&
-+	    (features & BIT_ULL(VIRTIO_F_DMB)) &&
-+	    (features & BIT_ULL(VIRTIO_F_VERSION_1)) &&
-+	    vp_dmb_mem_type_supported(vp_dev))
-+		__virtio_set_bit(vdev, VIRTIO_F_DMB);
- }
- 
- static int __vp_check_common_size_one_feature(struct virtio_device *vdev, u32 fbit,
-@@ -879,6 +927,15 @@ static bool vp_get_shm_region(struct virtio_device *vdev,
- 	return true;
- }
- 
-+static int vp_get_dmb_shm_id(struct virtio_device *vdev, u16 *id)
-+{
-+	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
-+
-+	*id = vp_modern_get_dmb_shm_id(&vp_dev->mdev);
-+
-+	return 0;
-+}
-+
- /*
-  * virtio_pci_admin_has_dev_parts - Checks whether the device parts
-  * functionality is supported
-@@ -1242,6 +1299,7 @@ static const struct virtio_config_ops virtio_pci_config_nodev_ops = {
- 	.set_vq_affinity = vp_set_vq_affinity,
- 	.get_vq_affinity = vp_get_vq_affinity,
- 	.get_shm_region  = vp_get_shm_region,
-+	.get_dmb_shm_id = vp_get_dmb_shm_id,
- 	.disable_vq_and_reset = vp_modern_disable_vq_and_reset,
- 	.enable_vq_after_reset = vp_modern_enable_vq_after_reset,
+ drivers/thermal/imx91_thermal.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
+index 081e9f812886..b5d3d5850a1d 100644
+--- a/drivers/thermal/imx91_thermal.c
++++ b/drivers/thermal/imx91_thermal.c
+@@ -78,6 +78,7 @@ struct imx91_tmu {
+ 	struct clk *clk;
+ 	struct device *dev;
+ 	struct thermal_zone_device *tzd;
++	enum thermal_device_mode mode;
  };
-@@ -1262,6 +1320,7 @@ static const struct virtio_config_ops virtio_pci_config_ops = {
- 	.set_vq_affinity = vp_set_vq_affinity,
- 	.get_vq_affinity = vp_get_vq_affinity,
- 	.get_shm_region  = vp_get_shm_region,
-+	.get_dmb_shm_id = vp_get_dmb_shm_id,
- 	.disable_vq_and_reset = vp_modern_disable_vq_and_reset,
- 	.enable_vq_after_reset = vp_modern_enable_vq_after_reset,
- };
+ 
+ static void imx91_tmu_start(struct imx91_tmu *tmu, bool start)
+@@ -111,6 +112,9 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
+ 	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
+ 	s16 data;
+ 
++	if (tmu->mode != THERMAL_DEVICE_ENABLED)
++		return -EAGAIN;
++
+ 	/* DATA0 is 16bit signed number */
+ 	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
+ 	*temp = imx91_tmu_to_mcelsius(data);
+@@ -222,6 +226,8 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
+ 		pm_runtime_put(tmu->dev);
+ 	}
+ 
++	tmu->mode = mode;
++
+ 	return 0;
+ }
+ 
+@@ -244,6 +250,7 @@ static int imx91_tmu_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	tmu->dev = dev;
++	tmu->mode = THERMAL_DEVICE_DISABLED;
+ 
+ 	tmu->base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(tmu->base))
 -- 
-2.50.1
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
