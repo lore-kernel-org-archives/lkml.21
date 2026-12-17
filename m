@@ -1,69 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526036;
-	b=YwTIowlhUiYP+trwetDfXZOOmThwsDD+gdvj5bFlhqHYgLwGtFr9mwyVBSVYnMp3WegQ
-	 2l1XQylqXRbZu4C0844BG1konnLdLUsmrtsr59AxAc3VtF/NwYnm7dUjmyEYPewYbCz7D
-	 2cRmfqyPLL3sg0U/rkz7cCj7tS4KhXMr0tt2ShnuA8DFweIaDq6rtDakeelo0PD8SAJ8+
-	 YfibQep+1UWkZdcv7e4F/Jhh6nsCSNwaI7vU6gYWuJhnJbj3RnMkf8dCOSrnNFSVZ2EK9
-	 M1AqKd0tMSeQt9URnWrqYh5b5nBAtNqo4kpQaZJiTkEjs6E2mUjT5zZU3sV4/XB7dAg==
+	t=1797526100;
+	b=NLm+prEcBdDUbQzgFTGKBoz+zZDv7z6kE7+AGwUTlF98bU+aDKyV3BG8S3GE9m5XiD1m
+	 nFg2TpiuxeugdnbSlnZANEk3GXa69XBdcMzvw6Y8cuJ0Ie0Sz6pzO/2KsrfnwZbEH29m7
+	 akRIP9MRYHYH+05pqsj5bVgzv2zIbcubNaAboDrT/j1x7V75O7XALVxiYxdaJzZJRhg2/
+	 3aXMARwlmAthUyDMiPzTk8s6VirCNnN8c2tcBURonnvo8yGD+oqO1bges2tlwQugEsfOk
+	 zhpfqHN+O3u6RQIqKu/NJHKrUWCHLSJNzV7gCNENZg+B7W+Ifs0RvX04X/3f20ht1sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526036;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h67PGltCOf/FzINVGKaJa1+6YFJdmCjUQkG0CRaupUQ=;
-	b=N7eMVGL82YofDFMPDhRZj71FyY5FWTVcN//MkKCc3VwDjAUJBD5pNNtbZNrnTLm0Dvkc
-	 cVrPfAFaUg/CCRlyySkEvOx6FCxoXvccm+zJkzjOp5dHwI09Tyf2UAoLP4KNaSCZt29QB
-	 w3zQv4lM6EbpdONNnAslpGieWyUmVloNvuiAO/O0W/t/osp/gJR2vc38mdEKc27ijWW+W
-	 Ck8vAwLlKiFwpA99htarqflIlihgnNYFzddMXWXQDtG77rPcfwvrAAz4+pn+IbJ2LLpEX
-	 igQV/V4DYI6r00C/Zfqy5q0xNrdjfZwLzIjm9KhoMSdLJVMUX2xNncZJvqCv4uxGjAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526100;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=U5dh6vjFlhQVqHDs8h+R1e6rm/tcDv+HNMuNM6oGXek=;
+	b=hAddnNRCBVSC54TO/H/V4nBm6lfT5mgjY2pQEv73jc/focJYdWUc9ZaMjgGmugzffmxt
+	 lw4re2S8janwVesgnKSb7OP1ArrKIM6BuiSYvjNnDFmpI571conXpK+2kUeDEt5TCAZ4O
+	 26KNThko7h06FTllpfGxwGYBMgRi68oeJ9RLI18ZqaOcuQa2LgNiw2q/3memklMzAdYfj
+	 Cm34FJX9uLGN4gniorWQJXnotjh5SJBWmMhOtxuNmz8hDtfsHwE6183Q/THrxWHm0Tpkr
+	 W9DIujkRcLSJZbFBKeA9qkXh9EdHujR1Bq+9aXeT+7YpUYLmjJeA69LUvqoz9eKKsiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+jQpZUd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="i/4HVrig";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q3U7XR2b;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E1706606A31D;
-	Thu, 17 Dec 2026 16:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1153606A331
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:48:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1153606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+jQpZUd
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C05181F000D9;
-	Thu, 17 Dec 2026 16:47:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526035;
-	bh=h67PGltCOf/FzINVGKaJa1+6YFJdmCjUQkG0CRaupUQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b+jQpZUddrqn30H1/w9AZSRRW8Upy6/3EFocRTx0RNWyuibCsDumGrHwgKQanptuo
-	 2iMdkXK6fU0ogITGPQKmhucL0gK6ecGPSxTCcGYP7VbGY2LrZuo5lvSdvjA7Hfv+Cu
-	 5SyB66tryTyrQKtk4FRvKDdiB84VrzMUnaJPU7b1CxEK8ZuDL/PSR3oU7bbPR3eBul
-	 NPmcXx/qwdVEBI1j9IK8fpFjAHwUineHQgV23WplB2KTz5pONbKg94CLvY3bAiOP3w
-	 zIgC5+qQCkkpznOLJ1XFHRzsobFy6NnG2O2SHQyE017yesF8qwp1P0/5E//z38kayr
-	 3Jpt7Grn/6++A==
-Date: Thu, 17 Dec 2026 18:47:11 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
-	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
-	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
-	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
-	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
-	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
-	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
-	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
-	serge@hallyn.com, skhan@linuxfoundation.org,
-	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
-Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayQSDzqPPEf38i9Q@kernel.org>
-References: <20261217000802.3450604-38-jarkko@kernel.org>
- <20261217074342.237968-1-jarkko@kernel.org>
- <ayOS3wBg816YgUDh@kernel.org>
- <ayOh0N0rA4LCcEUx@kernel.org>
- <ayP_88KSPe21y09f@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=i/4HVrig;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q3U7XR2b
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797526098;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=U5dh6vjFlhQVqHDs8h+R1e6rm/tcDv+HNMuNM6oGXek=;
+	b=i/4HVrigoADRDlgyLEcvA2R5kzOHvlfsdViE8OxGMdxeQPmrJYiSwMcsz82Vd5MBuZ3ggB
+	y76j5ZYl6L9uVVTGSIAvA0iOkIgilB2nw0p9r6rjTzqn/7t6WOHZu++AvV/aKsX+xoyubI
+	zavJcKWMUsw0nOoKi5AAYTTC1I+5dWU=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-259-wfMhB75cMa-E1bxNj8lkew-1; Thu, 17 Dec 2026 16:48:15 +0000
+X-MC-Unique: wfMhB75cMa-E1bxNj8lkew-1
+X-Mimecast-MFC-AGG-ID: wfMhB75cMa-E1bxNj8lkew_1797526094
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc1a133e70so9112975e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:48:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797526094; x=1798130894; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=U5dh6vjFlhQVqHDs8h+R1e6rm/tcDv+HNMuNM6oGXek=;
+        b=q3U7XR2bEVWdmSzjZCDeIJYddQsCpltu/PS46UE88ULgoRd8+VpMqFqvQhjFQ5ljw1
+         cenUN5OMo3WhHj9neavNvVdYf2HyJn69S/PoavxKn7jkDnigmSVahx2ITJQCC+bAWhva
+         9ZyzZKfUyXG0cNC/JZqbSPwmvsN+QG2tuuQzZ8LNGoGxJ7KHEdCXooNu5xSaq7A6HDCa
+         WtLLog+HnvZ2Zy3Z1TS1Ch7VciIh27eQtOeOiH01OF38kO4PVlkJT3olU+HjxWyLgRtD
+         mYo/qJ0Pv9anWIPZiE5YYfPBJqRMHhDgHeXOMRuEpJsZOePSmXv/ObTVdN9shDw/SDHF
+         OguA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797526094; x=1798130894;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U5dh6vjFlhQVqHDs8h+R1e6rm/tcDv+HNMuNM6oGXek=;
+        b=k6NLjApdAcVwxDHw69vxcHAo9dZBAVsPZKPUEOmaCuOsA2AA/VxL3ewVKvArNHe2Qg
+         Ex5qMEsu5RrWOntPv730iuC0G2JQK3hqwQ1ylAMWFZZOSLwAVBE88UC9u3tAtCaLtwR1
+         +lYk+Znwsw0C9cji1SgErOTl9y5EAIjjA7Jfr4yB/W7fAGWabtBQwTnOxGasbIOoYV6G
+         dOm6mtn5u0HsH2j+5Z4xwN0Qh+NbErOby1gXAen9gha2QStmwSfHTIlOFQEzAsc3xfEd
+         lAgAs2TozGBO6vHzaPg6wt+TJ5ZMIzvTuWjWOjB1j666v7fKyBRlth87FnvUtOupTS7m
+         8dhQ==
+X-Forwarded-Encrypted: i=1; AL+hErGMOgMh/ulGq8Jfsb48fVDgYmSF9sKOV8tY34H723NoZhGDqh6ObLKAqzX/xJUguSboZ5BYWB6Y0GywAmE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrrFRnUKxETXcTWFoDiDyIK0ZfKNOp3I75VVPtnu/KQo+ljJEy
+	PzVU9tE6w3Inr6PRllPy85OllYzycyj+Z6uZZXdfp04n6hZNGxNi6y1JH0OLdpKVzuElrH0lBnS
+	GXgP4QX8IWub2dUzZ384gCFVwEhzoHHjMNbcmIenfBsqM1CAgd9ChP9Syrek0+qJ9wg==
+X-Gm-Gg: AZFdTZcqFcBSLYbsC4ropQaHjc9PrimYDnB8Aw1pZBq+o/XbKIvCmtbEOW0EpDPB/wi
+	YLdlNvxNxTc8uY+IFpixSG41qcc3ctklT6AgDKt9eP3nHZULGRPXiSrLh/bTAiVri57Qw0gA1ha
+	dTelT2znjbZ70eymD9CD+oUVfeTR4DTEcybJ85HcQKjRi4YG1XK/RF4BOqkSwEPkJXCvmV2mvTv
+	0wxOu/eypZQCjTwIr5gCdnVA60Yp6HLyQVlFwqdZsZOKVqj5cMEPmnCMuCqgT0YPYwnJ8tiA7jB
+	rY7qAIbrjfM936DkZp66NBhncrsmlzhJDMsc+PlDFn7gwbq9RarJNO5v/VB6BNc9ruuHnG31WXS
+	yGoxoWbZf8sTYEzySxVYv3UhHL86DFNK3VZibbicXPtBeiev6KxjG
+X-Received: by 2002:a05:600d:84ca:20b0:4bd:97b4:bf3c with SMTP id 5b1f17b1804b1-4bd98faf29emr60358035e9.1.1797526094321;
+        Thu, 17 Dec 2026 08:48:14 -0800 (PST)
+X-Received: by 2002:a05:600d:84ca:20b0:4bd:97b4:bf3c with SMTP id 5b1f17b1804b1-4bd98faf29emr60357775e9.1.1797526093849;
+        Thu, 17 Dec 2026 08:48:13 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb84ef5ae2sm8418732f8f.34.2026.12.17.08.48.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 08:48:12 -0800 (PST)
+Date: Thu, 17 Dec 2026 11:48:10 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>
+Cc: Yuho Choi <oss.patchbox@gmail.com>, Jason Wang <jasowangio@gmail.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Jens Axboe <axboe@kernel.dk>, virtualization@lists.linux.dev,
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] virtio_blk: set up the queue locks before finding the
+ virtqueues
+Message-ID: <20261217114742-mutt-send-email-mst@kernel.org>
+References: <20261215180458.3089298-1-oss.patchbox@gmail.com>
+ <20261217163517.GC18287@shajnocz.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,69 +122,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayP_88KSPe21y09f@kernel.org>
+In-Reply-To: <20261217163517.GC18287@shajnocz.csb>
 
-On Thu, Dec 17, 2026 at 05:30:00PM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 17, 2026 at 10:48:20AM +0200, Jarkko Sakkinen wrote:
-> > On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
-> > > On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
-> > > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > > 
-> > > > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
-> > > > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
-> > > > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
-> > > > 
-> > > > Use tpm2sh from Bash to build the policies and load the keys. Skip the
-> > > > tests if tpm2sh 1.4.6 or newer is unavailable.
-> > > > 
-> > > > For modular trusted keys, also test recovery after reloading trusted.ko
-> > > > and rebinding the TPM driver. Run these tests before dm-crypt pins
-> > > > trusted.ko and look up the default TPM again after a rebind.
-> > > > 
-> > > > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> > > > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> > > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > 
-> > > This makes so much more sense.
+On Thu, Dec 17, 2026 at 11:35:17AM -0500, Stefan Hajnoczi wrote:
+> On Tue, Dec 15, 2026 at 06:03:59PM +0000, Yuho Choi wrote:
+> > init_vq() initializes each queue's lock and records its virtqueue only
+> > after virtio_find_vqs() returns, but the virtqueues are live inside it,
+> > and vblk->vqs comes from kmalloc. A device that sends a used
+> > notification that early (the spec forbids it before DRIVER_OK) makes
+> > virtblk_done() take an uninitialized spinlock and pass a garbage
+> > pointer to virtqueue_get_buf().
 > > 
-> > Additional test [1].
+> > Initialize the locks before finding the virtqueues, and let
+> > virtblk_done() use the virtqueue it is given.
 > > 
-> > serial_lookup()
-> > {
-> >        local key blob result
+> > Fixes: 6a27b656fc02 ("block: virtio-blk: support multi virt queues per virtio-blk device")
+> > Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+> > ---
+> > An LLM helped write and run this reproduction test.
 > > 
-> >        key=$(add sealed "$seal")
-> >        blob=$(keyctl pipe "$key")
-> >        unlink "$key"
-> >        blob=$(with_policy "$blob" "$policy")
-> >        key=$(load_policy "serial-$$-$RANDOM" "$blob")
-> >        ring_contains "$key"
+> > Tested on 09a36f3815fa (v7.4-rc6, same virtio_blk.c as this base) with
+> > KASAN, in a QEMU/KVM q35 guest with virtio-blk-pci. A test-only QEMU
+> > change posts a used entry and raises the queue interrupt as soon as the
+> > driver enables the queue. Without this patch the guest crashes in probe
+> > (3/3 with one vCPU, and once more with two):
 > > 
-> >        keyctl setperm "$key" 0x0a000000
-> >        result=$(keyctl pipe "$key")
-> >        [[ $result == *"$policy"* ]]
-> >        if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
-> >           [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
-> >                echo 'Expected the other session to be denied access'
-> >                return 1
-> >        fi
-> >        unlink "$key"
-> > }
+> >   Oops: general protection fault, probably for non-canonical address 0xdffffc0000000009: 0000 [#1] SMP KASAN PTI
+> >   RIP: 0010:virtqueue_get_buf_ctx+0x2d/0x2360
+> >   Call Trace:
+> >    <IRQ>
+> >    virtblk_done+0x199/0x2f0
+> >    vring_interrupt+0x204/0x560
+> >    ...
+> >    vp_modern_find_vqs+0x7f/0xd0
+> >    init_vq+0x425/0x8b0
+> >    virtblk_probe+0x464/0x1eb0
+> > 
+> > Here the stale vq pointer happened to be NULL. With the patch, the
+> > driver logs "req.0:id 0 is not a head!", the disk returns I/O errors and
+> > the guest keeps running (3/3, and with two vCPUs). Without the QEMU
+> > change, both kernels read the disk normally. A W=1 build of the file
+> > shows no warnings.
+> > 
+> >  drivers/block/virtio_blk.c | 5 +++--
+> >  1 file changed, 3 insertions(+), 2 deletions(-)
 > 
-> I'll post a new version because supporting signed policies via policy
-> subcommand was not a great idea.
+> This doesn't hurt as additional hardening or to avoid confusing LLMs
+> that are looking for bugs, but note that the real fix is
+> CONFIG_VIRTIO_HARDEN_NOTIFICATION. With that config option, used buffer
+> notifications do not invoke vq callbacks until virtio_device_ready() has
+> been called.
 > 
-> Thus signed_policy() bash function was still a mess, and my first trial
-> for tpm2sh signed policies does not work in use.
-> 
-> I'll upgrade tpm2sh and then the patch set.
+> In an environment where this bug matters, build the kernel with
+> CONFIG_VIRTIO_HARDEN_NOTIFICATION.
 
-I'll do a new patch set version once I'll release tpm2h v1.5.
+It is sadly broken.
 
-tpm2sh v1.5 has better signed policy definition and also Windows support
-as someone contributed that to the project but it only lacks cli wiring,
-which I'm adding.
+> Michael: Is it time to make CONFIG_VIRTIO_HARDEN_NOTIFICATION the
+> default again? Commit c346dae4f3fbc ("virtio: disable notification
+> hardening by default") indicated that not all drivers use
+> virtio_device_ready() correctly yet, but that was 4 years ago.
 
-Release pages will also contain prebuilt x64/arm64 Win32 executables.
+Wasn't the only issue.
 
-Br, Jarkko
+> Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
