@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797504018;
-	b=aNAWkL2hBh8pfVk2czOhK6gPzFJjTHqKKCHg6OlV0VafhfDeHTKiuwQHq/H2rZJ6PSqO
-	 /lL0nWCWz/EKY8WkKQZnwYYTpKTnvjc3B0mlJYVZ1cXvcCPzKmbj5r0lbaO1VzAbyVV0B
-	 Fz+H5pBZ8WU1zLOk14kBbAHM7STzfnS7U5BwaZoOlqMZwBi/Dll6KgHW5SvhqIoYemDE/
-	 fgeIua7bjYcFy1tz0/gWwbDa5ach9IRYsmyzQax62+KVem+2hZPlKn5Xw7b2UV1CTbIB4
-	 nS/q7AD73dQcjQrs9dYaa85LFocvq3U/NHdp8/TpeYgkyjdGayhpVcUjJKUtY3Q1urA==
+	t=1797504084;
+	b=Q14II0j/3B094UAnO0Q7iU05OFsBK0zKSd8qBF1Iq/eTTfC2mGnvFpvnRtPE7JxCFruo
+	 21obQvKatcOWTw4K9P5WwTDsiu5NBIG2F90fFeErUAwI6RNL3LYOcMuyL9kV+HGADIBnG
+	 8SHNqV37wqcevsKDo07l/fmOy0NCS9dMVSWujqyBGvPqhNXLj5opBOyD1Llk04ktesJGx
+	 wLdSzzyS6jaH35vFijtpFnxk1mgXh0nj/NDSi1rVUyT9FdUnAJ5rzYF0fSFlMTItemXPR
+	 IgmaqX09jthsLmqQBHGQ7jrIFgxVCEdRHVG9QDknBDAdh/xKOBZolSMCNzF2C3PGNvA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504084;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V6z7vIB4jcIzYTzI6fhFRfeS2VjZTpjGSJo0nC4XB0U=;
-	b=uewZ5hTnvStwdOM68TdYb18h5XPKLwlb0iqp9ufitUhG4Frxl/bFWH+ibcWQr4KSX3k7
-	 S510CUN9Or7abwkHk4a4ymRDmucaxCfIocIafWvPZeInlVaIyMQq8Nn1Yz34bhB+5/Iht
-	 1Bar6Sm1olua9HNd4+vEINm8aJyxcllJt6U3Yq/c/BL6TFD8dgTLagZZVLI0gV/nVRJw3
-	 1MTSe9+qsslpMMBuZjVWmkyH73k5auus/aAw4omwaFGivbxBHwc9q5nr07slZmx2/3I5M
-	 DBOXIImPJ2CbNiTq6CH5TMG7O2TAu6tKUWBM8MtaKDtrTITZpqJ06BBEE+7fNw8o/ZA==
+	bh=UH85tttwXhNOQrg4mVVoMOXKXQIrDCsLj8JdA7P1JPg=;
+	b=QNiQZ9012pc+a/mlP0EtD29aazo+AX/dgryEaeQJmMsKOHZBdpwwmEHu6aH2IqC19/yn
+	 XDMnfteYY2ZNE1frde/sH4mPgmW2vbwnlbYc8vHKm/6D0wRJgGLWqqHYPaLZQ0ju6K8jV
+	 4CG71/TPlLntFhNKet4tVxfVEs0XIgggqSFpVVdjPEoNZROrbTCMRjv3oh5zbKP5M5FNF
+	 fQ5ADl5lMjd8fl9QQAYOT5n2vo2NIt9V2oFOYLNMtWPhqVQD7TpAtML/Mxe3UnuRGkw17
+	 L0BiaBZXQGVjYsAHQ6qrDsaLH5uddNY+95xHHlMVwqnQLZACjyZNgzJWS2yQ6DsL6ww==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crHdovnd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlUzf1ZE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A16606A332;
-	Thu, 17 Dec 2026 10:40:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B218B606A337
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crHdovnd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlUzf1ZE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797504018;
-	b=VgN/DIh2P9/hJHqyQRa60D1FONJXANDrzrofHHtqWDcj3E8fTL59Hx5xu5WZarLyy5fO
-	 Hy3M1cpW38jItfAfCqKVSKpzN6n2bN9XaXorbQPv+mGXKhQwAZ5Kj/dHlHXn1w8pqIwig
-	 Wn9g3UD/Vv4JLZHaRSQHiR62jou10aqyVZVdtRDdk4RH6X+h6wmMje2rHyQgLqamzBgAD
-	 paGiMZlfrFDG0c7cMvSM9WVXTrrrVjguhADKzYbjWOScycv+vsh9YvQDgM9pTwN8UOz2z
-	 JqlLPLAZ7EVMwLUdQB4BhEnj0TD+hlSeyN0QBa7eHYdbEaf1yDwfdwYZIiVr5+5Tu4w==
+	t=1797504084;
+	b=xAVSRnxT3idQlM6ZQSZBp6ANk0sxc+aV0Dv4NTDqdFPwBS49CASguPnoBrVjhgjnkas/
+	 coxUVAmgqBPKAAhEZ3MULv3wgLua5pqDiStwLrJVjF/gLWlSYBUktxXFtF7gwReYwiaG3
+	 82ldmGBLgaGEhRC7g6vWaznaZA/+wD0Sxlv/nAKnlRA69dOV+GQAep49aHoqzolUglNdi
+	 oV4vrZJTupwJikt4S5HB3rxpRDgtwNZsLtx2XHvB6X247RHDaHwdkgx+jAPeE08jom3Co
+	 KfBybsWs31hziklzfxiLxW0/r05ohFRE2GFYRCUztPAHOq1Tg1zpZUNxGnblj3tzBng==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797504018;
+	c=relaxed/relaxed; t=1797504084;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V6z7vIB4jcIzYTzI6fhFRfeS2VjZTpjGSJo0nC4XB0U=;
-	b=C6xGNDx1e2+eaGFS7fTEb+dzUB13aE3S+/nz5xLCihAlTedu9KwxrwFc13cUKslIjJ9L
-	 5Pn7MIPX6eGrNFHcF+onOMsuYvXT20FfGlBMSnP09nsjE/p8u0wQdiSJ516dWEuB9piFP
-	 DI1DPm6U7+93Kv4/tNqlHeTlnxj59jdYVLUnLT09ZL79YTraz6xTGBqqm5fre/lscuLKl
-	 9uNQiH/mOB8+Ulc7RrwFm6Fo+HmlLh/sMRRvlb4rHNoahsgzorte1LclkHGHAEZTje62z
-	 Ck3vqm/7JyW5H37Uc87UL50USwOliwKQGR7SWIKO/RjATNHUzZ+FurlneMyIGRqQbTg==
+	bh=UH85tttwXhNOQrg4mVVoMOXKXQIrDCsLj8JdA7P1JPg=;
+	b=SPOXkmDldJroL2WcA2AdjDyUjnI7/PBqGFMJKXRv+LrFlfjY3ASsJhOb66QvzgwbvmMV
+	 XgLch0yvFrFEblDtEbi5x31mUReopn1qe7X3ogt0B/Gcg8ojysOb1/bvzIqLJj5b3jpnr
+	 dcdtn261IwRtrAcMBNM9KEq0x9SvjX5ZXmwVyrN5aglvWXvcK2y15Y5ZyFYY0VP80g5uz
+	 Tn86fH3Ueuh7hrE27dd8YOlZ1+jbFMPksH6wQKWSjl+s1lmFtYu5sQ7xCgc5oRN6DvT48
+	 mUhz00n4FuezrHdE1iFpXQlwfTjywKFk3A7+iiY9e1MCeXM7QuM4Q1dWkMAi6HmSweQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C44631F01566;
-	Thu, 17 Dec 2026 10:40:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A8EA31F01564;
+	Thu, 17 Dec 2026 10:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797504018;
-	bh=V6z7vIB4jcIzYTzI6fhFRfeS2VjZTpjGSJo0nC4XB0U=;
+	s=k20260515; t=1797504084;
+	bh=UH85tttwXhNOQrg4mVVoMOXKXQIrDCsLj8JdA7P1JPg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=crHdovnd5/tmsgFeQ0hgp4UkHMpkckrw8LjJCrGzHDe0FsHO51FwQ0E1OShsKuXvc
-	 +jEM3DiBD8zNhZC8vu4mUtjrIgpJfMkbbtkQsQ95FdFytxEajmq9GS13ryQhHf3Tbg
-	 vf0YGfqrzi901ZyS3Dq9ix5l6oiTOkUtQatf84wjOxWHLspt+0S7VQlviB61Lij8te
-	 DTrhwaqMYF9KVf3N1lijQDVhDK75T975dY2Ls5syH98pMdwqqunIdIUOuARqOp9j82
-	 iC6w4KIwF5XCTaq9s84fLn982k2n/9+uzmLdIHeJNcA1pJCmuNQs12LCCXDdbq/ocE
-	 E0LmzjzGNTD2A==
+	b=KlUzf1ZEYIX4U+SA9vFg19nGRgnexy9408Vtnrw7vLPTUlKZnkT96Nvzz+CZLQyWQ
+	 o8vxm4rJ/bgrPTiwFQyooH48Qrx3Y1JDpy54zA1UVGBHAPfuRUM1VRhR0euq7JvGjF
+	 GMMRtwG/kP7I5txLzGA2lEzmgk6HEfsLHJsPWQtxZu8Oc6UHvtC7BxEwIoqiSEpQgC
+	 kpdOhan0kDOoeSQDpo2Hi0DiV2uOvgbQlPlKLOohMSE6CaoCg+bb6gMnufwLOkFaTz
+	 B+aoU6FK2EJ/OiL9D+Cgzx0P9+fJqlppycsFA1DLW235xcHLBxKQ3DF358le13ynwd
+	 yQPt0b3aC7duQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 56D0254BB2;
-	Thu, 17 Dec 2026 10:40:17 +0000 (UTC)
-From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
-Date: Thu, 17 Dec 2026 12:40:15 +0200
-Subject: [PATCH 2/2] KVM: selftests: Verify the MSR filter applies to
- fastpath MSR writes
+	by lkml.kernel.org (Postfix) with ESMTP id 3AE7A54BBA;
+	Thu, 17 Dec 2026 10:41:23 +0000 (UTC)
+From: Eric Yun Lin Chiang via B4 Relay <devnull+ericyunlinchiang.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 18:40:33 +0800
+Subject: [PATCH v2 1/3] mtd: spi-nor: spansion: fix the die count of 2 Gb
+ parts
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,119 +84,205 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-kvm-msr-filter-fastpath-v1-2-0b71a18a249b@ahmedabdelfattah.dev>
-References: <20261217-kvm-msr-filter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev>
-In-Reply-To: <20261217-kvm-msr-filter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev>
-To: Sean Christopherson <seanjc@google.com>, 
- Paolo Bonzini <pbonzini@redhat.com>
-Cc: Alexander Graf <graf@amazon.com>, kvm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797504016; l=3051;
- i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
- bh=20KkDF+XnTnchSrB/gFphGUUu/5e0fddUkc0ut70vnI=;
- b=0aviCpAGvrv1xXITVOY3aXSwr8ao9NYHF2RuumWNfNLFlPztAR0FyIcZPRbeBPasZpym42uO+
- 1nTZf5if0d7A9fc5vBKKk2zwa/xnE6FZEVNoNhGOGtJLBCg6O3/JoFP
-X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
- pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
-X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
- auth_id=1438
-X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-Reply-To: me@ahmedabdelfattah.dev
+Message-Id: <20261217-b4-spinor-dice-v2-v2-1-c3c9f1ade589@gmail.com>
+References: <20261217-b4-spinor-dice-v2-v2-0-c3c9f1ade589@gmail.com>
+In-Reply-To: <20261217-b4-spinor-dice-v2-v2-0-c3c9f1ade589@gmail.com>
+To: pratyush@kernel.org, mwalle@kernel.org
+Cc: miquel.raynal@bootlin.com, tudor.ambarus@linaro.org, 
+ linux-kernel@vger.kernel.org, richard@nod.at, vigneshr@ti.com, 
+ linux-mtd@lists.infradead.org, takahiro.kuwano@infineon.com, 
+ Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797504050; l=7026;
+ i=ericyunlinchiang@gmail.com; s=buildserver; h=from:subject:message-id;
+ bh=j0gexywJEjA3WkdhkY2mZ6eqrt9yiG0gEIERu+efaCo=;
+ b=764YIlxVYxoSX+l4ocNkt0QZcLwHfv6LUP9PQsbSaDq7op8a1qToP0wQ/psMVm1quz0nNKecB
+ uWgW/wz+hWfB/1HVrvWcNSQRYlWwk9yKOobYbiNx9+ygaow14A7jdk0
+X-Developer-Key: i=ericyunlinchiang@gmail.com; a=ed25519;
+ pk=SLmxL70hUNjRfGszN4A3xVdFdXkbmwKTu3X58JWsH2I=
+X-Endpoint-Received: by B4 Relay for ericyunlinchiang@gmail.com/buildserver
+ with auth_id=1832
+X-Original-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Reply-To: ericyunlinchiang@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 
-Add a testcase to userspace_msr_exit_test that denies writes to
-MSR_IA32_TSC_DEADLINE, which KVM handles in its VM-Exit fastpath, and
-verify that a guest WRMSR exits to userspace with
-KVM_MSR_EXIT_REASON_FILTER.
+The post_sfdp fixups of the s25hx_t and s28hx_t families set n_dice to 2
+on 2 Gb parts; the code comment says some SFDP tables advertise four
+dice. The assignment also raises the count when SFDP describes a
+single die, for example an SCCR map without an SCCR multi-chip map:
+spi_nor_parse_sccr() allocates one vreg_offset entry and sets n_dice to
+1. The per-die loops (page size detection and status checks) then read
+vreg_offset[1], which was never written, as a register address. The
+volatile quad enable and octal DTR setup loops use the same entry.
 
-Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+The parts are dual-die, so keep at most two of the SFDP dice. When SFDP
+describes a single die:
+
+- s25hx_t: add die 1 (the datasheet's die 2) with the volatile register
+  offset 08800000h from the public datasheet 002-12340 Rev *S (Chinese
+  edition), table 87, p.206 (SCCR multi-chip map DWORD-1), but only when
+  the die 0 offset from SFDP is 00800000h, the value of the same table on
+  p.197 (SCCR map DWORD-1). Otherwise warn and use die 0 only.
+- s28hx_t: no public document gives the die 1 offset, so keep the single
+  die and warn.
+
+Found, fixed and tested with an AI coding assistant (Claude); reviewed
+and submitted by the author.
+
+Fixes: df6def86b9dc ("mtd: spi-nor: spansion: Add support for s25hl02gt and s25hs02gt")
+Fixes: 68a86d183390 ("mtd: spi-nor: spansion: add support for S28HS02GT")
+Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 ---
- .../selftests/kvm/x86/userspace_msr_exit_test.c    | 46 ++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
+v1 -> v2:
+- Subject was "only lower the die count of 2 Gb parts": s25hx_t parts
+  whose single SFDP die is at 00800000h now get die 1 from the datasheet
+  (Takahiro); other single-die cases still keep one die, now with a
+  warning.
+- More than two SFDP dice are lowered to two, as in v1.
 
-diff --git a/tools/testing/selftests/kvm/x86/userspace_msr_exit_test.c b/tools/testing/selftests/kvm/x86/userspace_msr_exit_test.c
-index 2808ce727e5f..302e58164c19 100644
---- a/tools/testing/selftests/kvm/x86/userspace_msr_exit_test.c
-+++ b/tools/testing/selftests/kvm/x86/userspace_msr_exit_test.c
-@@ -66,6 +66,19 @@ struct kvm_msr_filter filter_gs = {
- 	},
- };
- 
-+struct kvm_msr_filter filter_tsc_deadline = {
-+	.flags = KVM_MSR_FILTER_DEFAULT_ALLOW,
-+	.ranges = {
-+		{
-+			.flags = KVM_MSR_FILTER_WRITE,
-+			.nmsrs = 1,
-+			/* KVM handles writes to this MSR in its fastpath. */
-+			.base = MSR_IA32_TSC_DEADLINE,
-+			.bitmap = (u8 *)&deny_bits,
-+		},
-+	},
-+};
-+
- static u64 msr_non_existent_data;
- static int guest_exception_count;
- static u32 msr_reads, msr_writes;
-@@ -352,6 +365,12 @@ static void guest_code_permission_bitmap(void)
- 	GUEST_DONE();
- }
- 
-+static void guest_code_filter_fastpath(void)
-+{
-+	wrmsr(MSR_IA32_TSC_DEADLINE, 0);
-+	GUEST_DONE();
-+}
-+
- static void __guest_gp_handler(struct ex_regs *regs,
- 			       char *r_start, char *r_end,
- 			       char *w_start, char *w_end)
-@@ -446,6 +465,11 @@ static void process_wrmsr(struct kvm_vcpu *vcpu, u32 msr_index)
- 	case MSR_NON_EXISTENT:
- 		msr_non_existent_data = run->msr.data;
- 		break;
-+	case MSR_IA32_TSC_DEADLINE:
-+		TEST_ASSERT(run->msr.reason == KVM_MSR_EXIT_REASON_FILTER,
-+			    "Unexpected reason (%d), expected KVM_MSR_EXIT_REASON_FILTER",
-+			    run->msr.reason);
-+		break;
- 	default:
- 		TEST_ASSERT(false, "Unexpected MSR: 0x%04x", run->msr.index);
- 	}
-@@ -693,6 +717,28 @@ KVM_ONE_VCPU_TEST(user_msr, msr_permission_bitmap, guest_code_permission_bitmap)
- 	run_guest_then_process_ucall_done(vcpu);
- }
- 
+Tests: a KUnit suite (not part of this series) runs the real
+spi_nor_parse_sfdp() under QEMU with a fake spi-mem controller, for 2 Gb
+s25hx_t and s28hx_t IDs, with the datasheet's die offsets. Results on
+x86_64 KASAN, ARM32 KASAN and x86_64 KMSAN, no sanitizer reports:
+- SCCR plus a multi-chip map of 2 or of 4 dice, both families: two dice,
+  die 1 registers read at 08800000h.
+- SCCR only, s25hx_t: two dice, die 1 registers read at 08800000h.
+- SCCR only with die 0 at another offset, s25hx_t: one die, one warning,
+  die 1 never addressed.
+- SCCR only, s28hx_t: one die, one warning, die 1 never addressed.
+- 4 Gb density on the s25hx_t 2 Gb ID: unchanged.
+On the unfixed base the single-die cases read die 1 at an unwritten
+offset: KMSAN reports it, KASAN does not (devres rounds the allocation up
+to the kmalloc bucket). The Write Any Register paths (quad enable, octal
+DTR) were read, not run.
+---
+ drivers/mtd/spi-nor/spansion.c | 83 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 77 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/mtd/spi-nor/spansion.c b/drivers/mtd/spi-nor/spansion.c
+index b1b14ed0f..fdcc4505d 100644
+--- a/drivers/mtd/spi-nor/spansion.c
++++ b/drivers/mtd/spi-nor/spansion.c
+@@ -22,6 +22,15 @@
+ #define SPINOR_OP_RD_ANY_REG			0x65	/* Read any register */
+ #define SPINOR_OP_WR_ANY_REG			0x71	/* Write any register */
+ #define SPINOR_REG_CYPRESS_VREG			0x00800000
 +/*
-+ * Verify that the MSR filter also applies to MSRs that KVM handles in its
-+ * VM-Exit fastpath, i.e. that a denied write exits to userspace.
++ * Volatile registers of die 1 (the datasheet's die 2) of the S25 2 Gb parts:
++ * datasheet 002-12340 Rev *S (Chinese edition), table 87 "JEDEC SFDP Rev D
++ * parameter table", p.206, SFDP bytes 1C8h-1CBh ("Status, control and
++ * configuration register map offsets for multi-chip SPI memory devices
++ * DWORD-1"). The same table gives SPINOR_REG_CYPRESS_VREG for die 0 on p.197,
++ * bytes 158h-15Bh ("Status, control and configuration register map DWORD-1").
 + */
-+KVM_ONE_VCPU_TEST(user_msr, msr_filter_fastpath, guest_code_filter_fastpath)
++#define SPINOR_REG_CYPRESS_2GB_DIE1_VREG	0x08800000
+ #define SPINOR_REG_CYPRESS_STR1			0x0
+ #define SPINOR_REG_CYPRESS_STR1V					\
+ 	(SPINOR_REG_CYPRESS_VREG + SPINOR_REG_CYPRESS_STR1)
+@@ -632,11 +641,75 @@ s25hx_t_post_bfpt_fixup(struct spi_nor *nor,
+ 	return 0;
+ }
+ 
++/**
++ * s25hx_t_fix_2gb_dice() - Correct the die count of the S25 2 Gb parts.
++ * @nor:	pointer to a 'struct spi_nor'
++ *
++ * The 2 Gb parts are made of two dice; keep at most two of the SFDP dice.
++ * When SFDP describes a single die at the datasheet's die 0 offset, add
++ * die 1 with the datasheet's offset. With any other die 0 offset the layout
++ * is not the datasheet's, so keep the single die.
++ *
++ * Return: 0 on success, -ENOMEM otherwise.
++ */
++static int s25hx_t_fix_2gb_dice(struct spi_nor *nor)
 +{
-+	struct kvm_vm *vm = vcpu->vm;
-+	int rc;
++	struct spi_nor_flash_parameter *params = nor->params;
++	u32 *vreg_offset;
 +
-+	rc = kvm_check_cap(KVM_CAP_X86_USER_SPACE_MSR);
-+	TEST_ASSERT(rc, "KVM_CAP_X86_USER_SPACE_MSR is available");
-+	vm_enable_cap(vm, KVM_CAP_X86_USER_SPACE_MSR, KVM_MSR_EXIT_REASON_FILTER);
++	if (params->size != SZ_256M)
++		return 0;
 +
-+	rc = kvm_check_cap(KVM_CAP_X86_MSR_FILTER);
-+	TEST_ASSERT(rc, "KVM_CAP_X86_MSR_FILTER is available");
++	if (params->n_dice >= 2) {
++		params->n_dice = 2;
++		return 0;
++	}
 +
-+	vm_ioctl(vm, KVM_X86_SET_MSR_FILTER, &filter_tsc_deadline);
++	if (params->vreg_offset[0] != SPINOR_REG_CYPRESS_VREG) {
++		dev_warn(nor->dev, "SFDP describes one die at register offset %#x, not the datasheet's, using die 0 only\n",
++			 params->vreg_offset[0]);
++		return 0;
++	}
 +
-+	run_guest_then_process_wrmsr(vcpu, MSR_IA32_TSC_DEADLINE);
-+	run_guest_then_process_ucall_done(vcpu);
++	vreg_offset = devm_krealloc_array(nor->dev, params->vreg_offset, 2,
++					  sizeof(*vreg_offset), GFP_KERNEL);
++	if (!vreg_offset)
++		return -ENOMEM;
++
++	vreg_offset[1] = SPINOR_REG_CYPRESS_2GB_DIE1_VREG;
++	params->vreg_offset = vreg_offset;
++	params->n_dice = 2;
++
++	return 0;
 +}
 +
- #define test_user_exit_msr_ioctl(vm, cmd, arg, flag, valid_mask)	\
- ({									\
- 	int r = __vm_ioctl(vm, cmd, arg);				\
++/**
++ * s28hx_t_fix_2gb_dice() - Correct the die count of the S28 2 Gb parts.
++ * @nor:	pointer to a 'struct spi_nor'
++ *
++ * The 2 Gb parts are made of two dice; keep at most two of the SFDP dice.
++ * The register offset of die 1 is only known from SFDP, so when SFDP
++ * describes a single die, keep it and only use die 0.
++ */
++static void s28hx_t_fix_2gb_dice(struct spi_nor *nor)
++{
++	struct spi_nor_flash_parameter *params = nor->params;
++
++	if (params->size != SZ_256M)
++		return;
++
++	if (params->n_dice > 2)
++		params->n_dice = 2;
++	else if (params->n_dice < 2)
++		dev_warn(nor->dev, "SFDP describes one die and the die 1 register offset is not known, using die 0 only\n");
++}
++
+ static int s25hx_t_post_sfdp_fixup(struct spi_nor *nor)
+ {
+ 	struct spi_nor_flash_parameter *params = nor->params;
+ 	struct spi_nor_erase_type *erase_type = params->erase_map.erase_type;
+ 	unsigned int i;
++	int ret;
+ 
+ 	if (!params->n_dice || !params->vreg_offset) {
+ 		dev_err(nor->dev, "%s failed. The volatile register offset could not be retrieved from SFDP.\n",
+@@ -644,9 +717,9 @@ static int s25hx_t_post_sfdp_fixup(struct spi_nor *nor)
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	/* The 2 Gb parts duplicate info and advertise 4 dice instead of 2. */
+-	if (params->size == SZ_256M)
+-		params->n_dice = 2;
++	ret = s25hx_t_fix_2gb_dice(nor);
++	if (ret)
++		return ret;
+ 
+ 	/*
+ 	 * In some parts, 3byte erase opcodes are advertised by 4BAIT.
+@@ -715,9 +788,7 @@ static int s28hx_t_post_sfdp_fixup(struct spi_nor *nor)
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	/* The 2 Gb parts duplicate info and advertise 4 dice instead of 2. */
+-	if (params->size == SZ_256M)
+-		params->n_dice = 2;
++	s28hx_t_fix_2gb_dice(nor);
+ 
+ 	/*
+ 	 * On older versions of the flash the xSPI Profile 1.0 table has the
 
 -- 
-2.55.0
+2.53.0
 
 
