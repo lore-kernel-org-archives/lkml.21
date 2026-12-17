@@ -1,82 +1,183 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505200;
-	b=CORytYptwMX2s0Etwx9C9ItL3mHLkNk+xIYka60/UuCVnZOxPrRKR21nawHl5zu5AEa9
-	 QXd/mZwt3+52UOAU5O59s5C/0lLF5OeT5+MY01wSdADqn72JppBK4UrNB2PsoQFL0K3cB
-	 931timLZIDthrPXBWg+KMbMySeeXIfIXD38U8Mx1c/LZZ3e7JCwmlhMDNQhtQgO56WV+E
-	 mtA1bfTFUXnjhEhmItidqQS5SP+nCXDZbNRll4oVSiiFp3dqyyKYsN6mehLcOtg5NkjCX
-	 12rdqwigc7kKM56G6pK50yq36IIcvDiQlDkLm3+lpKHGXnjFTmxtXdlM+Ir9FOpC0EA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505200;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=9NFUXeriuNIT/QQaoxF1v2ju1KglLq7ohlaCQSiS0hA=;
-	b=UkyjyEJvCsmz5Dj28k2JAR1ecynytYUqSeO5jH3fKAVvL5jfa2pZR7qfA4JaxhjSkFBM
-	 vc37DlLYUCXVq475OiVDkEAUIUt/Xed1rb5fHHIEL1daCG09lLt66KiesAX2eRxKULLRk
-	 e1MN21dGqBW405WC9yhhqAjevhe9ICD/MJUoAlZavqPUOnP2OEwDwNZg3/hctfwnFPROR
-	 HKDUeUHULXFUF20ShDl1EIpGCm1swFJV6Y557K53985IItWHtxxrTtCp/CAnXZONwEIls
-	 NpcOW44E/t3epICy3Gn6c3cgLSqQBPPZ7Vje5xxzhl8gv+Uel8iSt6C2f3QI2clGfFw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XtID6wN5;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797505205;
+	b=4ViQbi3KQs1p2mlUo/Gm+j9U+ZEM+ZxPXjoDIChoxfdt+9KNWhIIsiAmSeRyK4R/TqN8
+	 orY4AZLpg0xf7959nIm1lewEzjmcI2g5K1R89TGeVXYd48w5Jdj0lEbKkwMgdbAslKQUS
+	 JjYyz3N9mPL4w/Zj5Z93eyVjwBhL93uGuLHEdJmFx2dZ//lrZszeltjsRFyjVneO7n1R1
+	 4Y36s2DLv88ld4TEA8NZACcHgtpQJrErSqKWt6SKV96duv4ljrc8PAdgKbZfRHE9STX8m
+	 x4+Qveh998w7ahhxs74Wqd5wvhLtH3jRoy/MI+DhbVA6b2dcM4f6ZAl3Fsl8T5wUXhg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505205;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ld-processed:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
+	bh=4tlTY+JX2A0ZaauYBgZxndFj+nVkVjBHkPU+p/jclxI=;
+	b=H8c4kdErgPRmbx061ofhPkQMwt4GsBhXH0ofjdGK4I4/acFdsfS6oxhUuBRRb1M7P2/C
+	 vBhx82MrWJhzDf4umKhUF48xgiAHAnIr2sxSIlFmSl7yE4kcEZMILchiloDtY5mhSRjT5
+	 J6Pykpve/SOAusIp4hPAfkJapDAtN7gDz6BLziu8i1SowrSWFECex5gZ+sDQArLbFGlG9
+	 EEz7kmUfkW1pviZLCYFeim8VfgxTv5lONonXQP+ftgNg6NbTjlemWvS3n2JxHI21tZG3o
+	 y/63IZghp7n/t1yXpVAv0/Mj8fAY1rGOb3d9rcZzyHbM5sVRpWsFGjXkAj9YoV1Nl3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=nHYxO5cQ;
+	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=H8sU86K1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648C7606A32E;
-	Thu, 17 Dec 2026 10:59:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 648C7606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C504606A334;
+	Thu, 17 Dec 2026 11:00:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C504606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XtID6wN5
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH80AHu263002;
-	Thu, 17 Dec 2026 10:59:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=9NFUXe
-	riuNIT/QQaoxF1v2ju1KglLq7ohlaCQSiS0hA=; b=XtID6wN5FjBxeCT9zkxdmJ
-	Lm/YJfQ5ALG0EbRXwDUkSDVth2bs3+DhvTBLqNIdU4YjNLpPGrLMcd4dqMZtm4f6
-	Oq730nPzYOn5TsQNU+SRusDwvz3uU7FAwvl0LTOIFvge+ebX83uUhXg+mCFR5H4w
-	IKoQbKLk60loX3ysroUHZQNzzxVS+4BQ2hAljboD06OoTF5fHCmPNvryMZFMyefY
-	pg6wN3xdhNOMz8rYGsfqFQe5BuncjO7s0v/95onpsTaFUwqXTcwYSCDdhIFFfmn2
-	endGIt6j+Y4BhtA1uX2gdqAdV7r4R0d3lKX5XyNQM0puXC6N3LMTAPJkPonKyVuA
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemtp06-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 10:59:32 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7nIiB1156667;
-	Thu, 17 Dec 2026 10:59:31 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk7260tug-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 10:59:31 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BHAxUGm26411604
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 17 Dec 2026 10:59:30 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7CFD25805A;
-	Thu, 17 Dec 2026 10:59:30 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B7F0358060;
-	Thu, 17 Dec 2026 10:59:22 +0000 (GMT)
-Received: from [9.43.115.131] (unknown [9.43.115.131])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 17 Dec 2026 10:59:21 +0000 (GMT)
-Message-ID: <47b59b85-42ca-4b24-af68-c5b92a727b9c@linux.ibm.com>
-Date: Thu, 17 Dec 2026 16:29:20 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=nHYxO5cQ;
+	dkim=pass (1024-bit key, unprotected) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=H8sU86K1
+X-UUID: fca2c14efa0811f1b9cf3d4034dccee2-20261217
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:CC:To:From; bh=4tlTY+JX2A0ZaauYBgZxndFj+nVkVjBHkPU+p/jclxI=;
+	b=nHYxO5cQIKf37bRuX4Pb6ML9AXMjC8UaOoG3ShwbOsHuzeQQIQ5Gd9+cXwWFY8kzeMy6xPX9v8yTlJJqLZ74WGkPwEy55ooRFXIuCb/PceGftVoCJJgK19jGNHS+9IttnLDn0v8q0Ls6WV2ffFNpcPO3VgcTy71AuBbAnl/bvHA=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:e1ba0879-ee7f-41f3-8a8c-e0b2dd082a41,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:4357eacc-f14d-4915-b97a-72e083d17f88,B
+	ulkID:nil,BulkQuantity:0,SF:80|83|102|110|111|160|817|836|865|888|898,TC:-
+	5,Content:-10|-8|-5|14|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:-1,Bu
+	lk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:
+	0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: fca2c14efa0811f1b9cf3d4034dccee2-20261217
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw01.mediatek.com
+	(envelope-from <trevor.wu@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 2016605033; Thu, 17 Dec 2026 18:59:53 +0800
+Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
+ mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 17 Dec 2026 18:59:51 +0800
+Received: from SI4PR04CU001.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Thu, 17 Dec 2026 18:59:51 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=p5Gj7yBTe9TEYsu+HTixmClodmTlzF4/DRr+L648ed6fFWrE9FWiGVEJ0IPkb+nFQfxP8Hki4NsWwVFV8MXDWxN1LtQ5Z9SNgkTQT3ASRF2x9/v50altmuf7C95PlR7Tm7UjKrCWpAUc2Vngi8MZskxMQgtZeTwwgqDJkwxt5/43ZH9GOP2uvxJBYY9euAIvSjmf/5ak1uSL1U9uw8OCfch8eAqLzI1TO8RpuWK8U/dvhaccn20omKE3zScKVDJAusUiOiHmZ/7FN0Rl+AY5BnCOs0beS8mAdgWSTUsvjwyIPB1UcBMg5ebV0N529OpdJ0h490HlEK5jqldTtDS/aQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4tlTY+JX2A0ZaauYBgZxndFj+nVkVjBHkPU+p/jclxI=;
+ b=Jzg9vrC6xzOgQumJ8Ym6BBIau3paRbDqRzjUvlGZyu2EjEo1bjNer35qdqRdWUgCylNSnV4Ah1j7BL1oNKKaETgG0q4cWdHZk1d/CNc0lvkQZn+fegvVBftS05xS/t/qLzWUqyjFz9smKBvTbJ3qYMNp47hAUJvikd9oTdCkJUFzAgCk+d4r9WeuoYN/rVKEb58yVqKLaxGhxozdwlVxy5ENIiWX41MauSMHV4rqbksoaIxSOSKZPj7oZiBSpF/VNfWWLBk5It7+4LzRPmOcqjZ+bTjXh6Tu1h9fmjCKWCJMWoaX0ATXApRBcLCb+dvG9soxvxxO09NsUiHVTvRBSQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4tlTY+JX2A0ZaauYBgZxndFj+nVkVjBHkPU+p/jclxI=;
+ b=H8sU86K1fnfrUZ2n11F+6xYwx3zBH96wDte2yC335ExwTv8O6gUJbR7hqotpAgY0Yo0FiSRrkyD1k9pbjqkNdL5KPJHy8R+TttOlxFzU1ISKQQO+EXDIXfMLcKAhmiH9cc0NghTe7g9KHLwpEkBAyn/+wkWBE5xFsEQ/Xj+aGik=
+Received: from TYSPR03MB8591.apcprd03.prod.outlook.com (2603:1096:405:85::13)
+ by KUZPR03MB9414.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 10:59:48 +0000
+Received: from TYSPR03MB8591.apcprd03.prod.outlook.com
+ ([fe80::5922:8252:9e2e:3062]) by TYSPR03MB8591.apcprd03.prod.outlook.com
+ ([fe80::5922:8252:9e2e:3062%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 10:59:48 +0000
+From: =?utf-8?B?VHJldm9yIFd1ICjlkLPmlofoia8p?= <Trevor.Wu@mediatek.com>
+To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, Vinod Koul
+	<vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>, "Matthias
+ Brugger" <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>
+CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>,
+	=?utf-8?B?V2VpeWkgSHNpZWggKOisnee2reavhSk=?= <Weiyi.Hsieh@mediatek.com>,
+	David Cemin <dcemin@nvidia.com>
+Subject: Re: [PATCH 00/12] soundwire: mediatek: add MediaTek SoundWire master
+ driver
+Thread-Topic: [PATCH 00/12] soundwire: mediatek: add MediaTek SoundWire master
+ driver
+Thread-Index: AQHdjhW7JkLNFBR4O06K6UpcD5810w==
+Date: Thu, 17 Dec 2026 10:59:48 +0000
+Message-ID: f796544af01a953ad248360c2c2b6656edc454f8.camel@mediatek.com
+Accept-Language: zh-TW, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: TYSPR03MB8591:EE_|KUZPR03MB9414:EE_
+x-ms-publictraffictype: Email
+client-request-id: 89952d3b-8e9c-413b-93ad-ecaee0497b26
+request-id: a029ebb0-b6ef-4864-36ef-08df5c2cddf0
+x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|18002099003|261021135927099003|10067099003|261021130227099003|261021123027099003|261022113327099003|261026130827099003|261022105027099003|261009223027099003|261028144727099003|261022075727099003|261026140227099003|261022115727099003|261026121527099003|261021121427099003|261102123227099003|6133799003|11063799006|5023799004|56012099006|3023799007;
+x-microsoft-antispam-message-info: TuEVjYpOHqK3uzp4oflLhShbMkbdh16wJLBJ8fGfTBR0zAKCS533hVZc3XqDj+ojjL38Xh7+cas/wefEIEnV+7BIJe+RRTriS1UoXTicKbskpGOIpUnE6jDGmh0wyJ22cq+2TqDyL1OunOHnHOuzXEYzmXT+PhCX6eTAiwFP7CO7gsyQ6OuE3TZ0RgNQLhgf4qsd81H8I1Q8a5xF+E5x+Of3Vdq8TzZ/pLC6pP7yH0uGqXXEHGAApBJ6lzq/hEQOO9zU2pdG3Ae/bLTRTYLoYb0VE9jgrLq6HJsfUqPMpiS7R8Cjo2fdgrXI6Z8ImlyZqxdXUcMhjvefbDORrEZurhEVdH7epd3KcOguvOfYfmObfIKDgrFHuuBt9gsB0N7/0mcIzVgPlPielhESHw0TJ+A7qpjfamoucqfyqaOH0fcVfo0SVm+F54p6kML6MEG1fbICg1Kg4zCi7hByY1eLkvIz8L9JuZth8Tm88STb8TECA5MTola7dPRyIvweNmLDcCEUOVHuaye+xE4T9qP1dmqh2LEltZdKUd0kaDR/Xts5ZqdStbhWJv+5FJzpI2tivdDlY7Zlysg0vrDE16e/3tcZF7VWq6Yz9WvYHsiroeSXJzI8ijsvud2igtQylWZi+TNn+CGdZN/2wMUjCKcJM38NJVnxTQvihiccPXIXDs4=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(18002099003)(261021135927099003)(10067099003)(261021130227099003)(261021123027099003)(261022113327099003)(261026130827099003)(261022105027099003)(261009223027099003)(261028144727099003)(261022075727099003)(261026140227099003)(261022115727099003)(261026121527099003)(261021121427099003)(261102123227099003)(6133799003)(11063799006)(5023799004)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?NktadVlNdlcwcS9mR2x5V3F5K1dkSGhJQzRKUTBlRVpvR0xkVWJxMmxCTlpQ?=
+ =?utf-8?B?T3JGaGdrNmNuYzgzN1lHTGlSV2M2QkI2dWorUDl6YlBUKzg2SU5OQ3N3RytU?=
+ =?utf-8?B?UElmQzBTWDhnSXdFYnpmV1U3ZEpxNm5jYWdhczhsdnd4M0MzWGFVVlVQS0xQ?=
+ =?utf-8?B?Rmc3RHh1ZFFWK09CbzNjazFrT2xqRWNOT3BpQU1kVCtZRzlQNXBXUHg1YzBH?=
+ =?utf-8?B?TEZzM0VRekFFZmtYN2pFeUE1VGRCeXp5S0pLYjVuUm9COUI0RzZXL1NHaSs3?=
+ =?utf-8?B?VGxxVjI5cVJPVHI3QmxNNHY0bkhNbUI4ZDlkWnAvWG43NmduM0Q0MTEyRU56?=
+ =?utf-8?B?Y3hveWs4V2lkekZyMFdzTWtwdGZXbG44L0o2K1lybTFPSDcxcXRmNFJDa2xp?=
+ =?utf-8?B?aFc0aDkrbTl2M0IyV1pZVnhONTFTNzNWUFpERjlwd1Y3elRBdEdBYUhQcmZL?=
+ =?utf-8?B?V08vRmZ1UHZ4NXZtcFVTZmFsUE5STVVaV2ZqSHArY2hvWGpxbmJaMG9TYjdH?=
+ =?utf-8?B?SHJMVlF3bTluS1VhNnpGaUFwNEI2VzZYTEtCQ28xYllnNU5mZ0VFRnFjcGdV?=
+ =?utf-8?B?S0d6WVgxRGxyckVDSTc5ZndwM1VNZnUzVjJKSUZqS0dJaUdBSmxqaytTTlJz?=
+ =?utf-8?B?TDdpbXpsL0N0NkpVNWZPVUphSTFGL0hQcHhPbjF3RTJLSEgwR3pSWEJUaFVm?=
+ =?utf-8?B?WFNiL1cvdTZ3aXZwS1Y1RXIxUkI1RFlPYWtHYm1kQ3BTTDRielpIWnQ3TEN5?=
+ =?utf-8?B?c04vQVl6U2xCTDFZcDdBN3pjTHhSM2xYSHJjYXVzWlNDZCtqOHl6ajdUUzly?=
+ =?utf-8?B?K0FLQXN0TlpnZFBETndWbEFuOWRnSDJPZVl0S3kvYUlpU01PM09iM3Z5UVMr?=
+ =?utf-8?B?U1o0ZDBPTGZhOGJTbE5KQ0w0SjRTWHlVT0orbnN6RjVXL3JCTDFiVVFCSHNo?=
+ =?utf-8?B?ZkJMYVFjOHN0aURyVStJeVdSbjRlNEpxRldKVXVwUmpRa3ZhcGU1Wm8rbE9M?=
+ =?utf-8?B?cFFId3pCRXZBVFBST1pxTnVDRzFrVXNYT1NjVTlMOEFDbUxoT1AzemVYeEpB?=
+ =?utf-8?B?dVNxMHdLYlI1SDdZZy8rZmlVWlRHS0pSbVhaRWVYdDRkdGoxMjQxN1pTakpi?=
+ =?utf-8?B?QlBTRlF0TDEwUU45K25TdUhPZzhnTFlLeFZFUEFVZVlOenQzOE5wT1l4Q3cv?=
+ =?utf-8?B?VFJvc3pwaEZLc09sZGh4UHIzMmE1bFdwbXJFeFNyNVZocXd4dTlRTVdnZm1Z?=
+ =?utf-8?B?cGNzWjZMRWRYd285V2JiUWowSmUwQXVZMHlmQ2dRK3BmdTk4K3kxZSt0ZlBo?=
+ =?utf-8?B?dGhGN0MwOU1FbXExNm4yZHdPeFZqSExURUNPZ2lZbmR1VlRXaU5rZ1BLNnEy?=
+ =?utf-8?B?Q2JHVlQ4ck1INjF6ZXpkQUVBcnhHWEpPUEl4NHQzZTVLRVBkdFA1c29aSEF1?=
+ =?utf-8?B?eVdSUlFEV0luT1pFcFlzdk5Sa09JRFR3QWdtUDY2RllkMDZtdkIyUjN5c29U?=
+ =?utf-8?B?WmNvRUpab2h0MlJBd3RJNTRzajRlbG5HdGZ3NzdBMkJEUnZDQllnQWN5NThK?=
+ =?utf-8?B?bDZXam9mRHIvejhheHNTNmpVNE1BMUE4S2lGY0ZLZUd0cVNKdkNtTnRVRHN5?=
+ =?utf-8?B?RFR6cVhjM2I3M3Zxd25FQStkeFNaM095ZXM4L2pSc3lSdUZqN2FsVWJwQk9G?=
+ =?utf-8?B?L1Qyc3h5YVppS3N1Wk83T3lZclBRWXpRY210Z0dscHdhaTNuYjJLbms5T3lZ?=
+ =?utf-8?B?c0hDMUE3S2JKUmt6ajkrZXJYZXFRNVBOWU5rb1VvaU9DempMZ2w5RXhTc1hI?=
+ =?utf-8?B?aWtXYXFLSGFLbXJHbE4wK0E5dkxhNUpIN3FHN3RqMzd0VkpwWFlJSW1VNlVi?=
+ =?utf-8?B?MllGSkRPZEYzMXVDNUtVNXQxWkxBUkU0MGtNQ3BiN29UbGxHNTJGOHBXZzVB?=
+ =?utf-8?B?VmhDeU9sTDluNUZiQlVIZTlSVEtKMmt5Vnk3RzFseWtMK1pYeGRwWmRISlRT?=
+ =?utf-8?B?RzJuc2c5cEdyMDZhSzRSRVVLai9MZld1NWthcTRNOWRyZDlPQU1xNGFpSkxF?=
+ =?utf-8?B?MnBqYUloblU3U3h5dm1GWW11cnNLNFpsT0xKOTJEMWs1ZS9qRCttcEI4U0VN?=
+ =?utf-8?B?SzU4UU53bXpSSWd5WFJBMW5yWWpnVWR0ZlFhNm5aYlA2V0pPSDVIMVp4ZHlR?=
+ =?utf-8?B?TWxrZXFGTmtYb1NmQzhleUFmZG05S01wdmJwV0NkblhKQTNYSUVEbmFORFlw?=
+ =?utf-8?B?NXdqWGJ0VE90c011aG1SZ0tYL29GeGFFWkl6Q21HOFRWNUdtaThldmVYdU9l?=
+ =?utf-8?B?NkxMc0J2Ti9nRGZ4U1FISGlMYThxOUM5RFVaMnJiSUtLSExDMS9HQT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,673 +187,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 2/4] powerpc/pseries/eeh: Implement RTAS-based EEH
- error injection
-To: Narayana Murty N <nnmlinux@linux.ibm.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        "Oliver O'Halloran" <oohall@gmail.com>,
-        Timothy Pearson <tpearson@raptorengineering.com>,
-        Alex Williamson <alex@shazbot.org>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin
- <npiggin@gmail.com>,
-        Christophe Leroy <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org, sbhat@linux.ibm.com,
-        harshpb@linux.ibm.com
-References: <20261123102237.95860-6-nnmlinux@linux.ibm.com>
- <20261123102237.95860-8-nnmlinux@linux.ibm.com>
- <d9a9c743-ed90-442f-9ce2-a91d901fa081@linux.ibm.com>
- <50f0cda3-931f-4c41-a536-2fb415f31168@linux.ibm.com>
-Content-Language: en-US
-From: Sourabh Jain <sourabhjain@linux.ibm.com>
-In-Reply-To: <50f0cda3-931f-4c41-a536-2fb415f31168@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfXydyaZOSlvJDn
- vs+s04y4zkuykBX2p6+n4kyO6XrDLK6gk3+lAvBxOWTjKtfSA7E3SAkhBWt/2adAZjlPouG7ecG
- ynIOZrL8BXhAmZ6EVNReU4IB9i4SE78=
-X-Proofpoint-GUID: aQUzygG7buTAaiN5N7ayI2c1Am-6jm_a
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b23c094 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=ap03a53fgogvodLwno4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=O8hF6Hzn-FEA:10
-X-Proofpoint-ORIG-GUID: eUT9ElnrBEaEbQeToUE_brTSz8zvGVLC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfX5OtotFpdFfjh
- 1aVbFetrmzKdJJvPccrOyOzdourz7GPnTUn5wyNkfWmnbILnw+UpXqG0yIxpKMrnTRnP2qWJHKl
- lGSftghDtanQMdj3CBS30U4pruGFgWaKXC1PdiRxSFVitYMXMjt/+ycSyQaTme2Vjs5mk24WC1T
- 1KGjIIHkMMVAT2IHnWlirP9Jmv2PkWNC45LkpyHBlCL0N6NguW6LSGvx5dNwX6ABM8TkodinMcE
- o5Ltk88c3QC8tZB8cu+xXxZL9LF7g5zhPBHw5lpE2esY0WrKiP0Iq2trnI7r2DzpMf26cP9I+Dv
- ejRJRx8v+eReia3MRso26tLGklwMAvjZ4EkYeArg0hxRBTCxAdjWfLYTjFBTMaSaiEIYWBRnlQA
- HO9Ibpha+I4D0Ca/659YBX8EEdKkXXth5sUtjNz+/SNTyuDVqb9zSW9bEX7jQ8VxBc1cfIiaTLb
- TR5hR/jQaXTqz8GMFGA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170041
+X-Exchange-RoutingPolicyChecked: nuqM19L8uw5/QXMd4IgfMXoGh4CHTZljM8PFeRCGRWtOoVoqZLDF00MkgsnQBgg4T3k2Q+nhPoeZNHNNbPFJrOo15DNfxhrAt1sLwWtnoL3si+EMSNnjQENhgshM3d/2Qt0agjA0Kb4H2DrY98Xw4X4Tdsnp8AhlLA8WPpiGM0rzT3sWfbPCAQyDL7dp+tMbn3/iA31T1y/WJg6DaE/M3lndkfh8i/ehrDN8lnz2FdrGW6ClkKS7CMEZX4n/QWeiOvfcpwmcpw7rdIsEJvwQM2nmzDtab42Ay45zMhL8G/QtUHTgRbNi6FqpMYdU/vy/JgGccSLq54cUdvr7XkcfiA==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYSPR03MB8591.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a029ebb0-b6ef-4864-36ef-08df5c2cddf0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 10:59:48.1205
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: QztDVCDvp/8lHeF8nrGuLaxGDsHWrY2Gnubp7A1Z3oVjQY/U/5qWOg9cY3kMaTpdfBXgCBW6XDm6XjAiLRJSjg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUZPR03MB9414
+X-MTK: N
 
-
-
-On 16/12/26 12:02, Narayana Murty N wrote:
-> Hi Sourabh,
->
-> Thanks for the review.
->
-> On 15/12/26 8:19 PM, Sourabh Jain wrote:
->>
->>
->> On 23/11/26 15:52, Narayana Murty N wrote:
->>> pseries_eeh_err_inject() only emulates MMIO errors in software and
->>> ignores the address and mask.  Use the PAPR RTAS services
->>> ibm,open-errinjct, ibm,errinjct and ibm,close-errinjct instead, so the
->>> platform raises the error for a given IOA bus address.
->>>
->>> EEH_ERR_TYPE_32 and EEH_ERR_TYPE_64 select the ioa-bus-error and
->>> ioa-bus-error-64 classes and the matching parameter buffer layout.  The
->>> class token is read from the "ibm,errinjct-tokens" property of 
->>> /rtas; if
->>> the class is not advertised the request fails with -EOPNOTSUPP.  The
->>> buffer comes from the RTAS work area allocator, and the session is 
->>> closed
->>> on every exit path after a successful open.  A mutex serializes 
->>> sessions
->>> started through this backend.  Statuses specific to these services, 
->>> such
->>> as "already open", are mapped to errno locally; rtas_error_rc() is
->>> unchanged.
->>>
->>> For memory and I/O load/store functions the address must be a PCI bus
->>> address within an assigned standard BAR (BAR0-BAR5) of the matching 
->>> type,
->>> memory or I/O, of a device in the PE. pci_lock_rescan_remove() protects
->>> the PE device list walk and snapshots the PE address and BUID before
->>> releasing the lock and opening the RTAS session.  Config-space and DMA
->>> functions, and requests with address and mask both zero, are not 
->>> checked.
->>> The mask is passed to firmware unchanged.
->>>
->>> Remove eeh_pe_inject_mmio_error().  eeh_break_device() is now used 
->>> only by
->>> debugfs, so build it only with CONFIG_DEBUG_FS.
->> [...]
->>> Firmware without the ERRINJCT services or class token no longer gets 
->>> the
->>> software-emulated injection; the request fails with -ENODEV or
->>> -EOPNOTSUPP.
->>>
->>> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
->>> ---
->>>   arch/powerpc/include/asm/eeh.h               |  26 +-
->>>   arch/powerpc/kernel/eeh.c                    |  10 +-
->>>   arch/powerpc/platforms/pseries/eeh_pseries.c | 334 
->>> +++++++++++++++++--
->>>   3 files changed, 338 insertions(+), 32 deletions(-)
->>>
->>> diff --git a/arch/powerpc/include/asm/eeh.h b/arch/powerpc/include/ 
->>> asm/eeh.h
->>> index b7ebb4ac2c71..f7743dcf75a4 100644
->>> --- a/arch/powerpc/include/asm/eeh.h
->>> +++ b/arch/powerpc/include/asm/eeh.h
->>> @@ -9,6 +9,7 @@
->>>   #ifdef __KERNEL__
->>>   #include <linux/init.h>
->>> +#include <linux/ioport.h>
->>>   #include <linux/list.h>
->>>   #include <linux/string.h>
->>>   #include <linux/time.h>
->>> @@ -310,7 +311,30 @@ int eeh_pe_reset(struct eeh_pe *pe, int option, 
->>> bool include_passed);
->>>   int eeh_pe_configure(struct eeh_pe *pe);
->>>   int eeh_pe_inject_err(struct eeh_pe *pe, int type, int func,
->>>                 unsigned long addr, unsigned long mask);
->>> -int eeh_pe_inject_mmio_error(struct pci_dev *pdev);
->>> +
->>> +/*
->>> + * Return the resource type (IORESOURCE_MEM or IORESOURCE_IO) of 
->>> the BAR that
->>> + * error function @func addresses, or 0 if it does not take a BAR 
->>> address.
->>> + * Config-space functions take a config register offset and DMA 
->>> functions
->>> + * take a DMA address.
->>> + */
->>> +static inline unsigned long eeh_err_func_to_res_type(int func)
->>> +{
->>> +    switch (func) {
->>> +    case EEH_ERR_FUNC_LD_MEM_ADDR:
->>> +    case EEH_ERR_FUNC_LD_MEM_DATA:
->>> +    case EEH_ERR_FUNC_ST_MEM_ADDR:
->>> +    case EEH_ERR_FUNC_ST_MEM_DATA:
->>> +        return IORESOURCE_MEM;
->>> +    case EEH_ERR_FUNC_LD_IO_ADDR:
->>> +    case EEH_ERR_FUNC_LD_IO_DATA:
->>> +    case EEH_ERR_FUNC_ST_IO_ADDR:
->>> +    case EEH_ERR_FUNC_ST_IO_DATA:
->>> +        return IORESOURCE_IO;
->>> +    default:
->>> +        return 0;
->>> +    }
->>> +}
->> [...]
->>>   /**
->>>    * EEH_POSSIBLE_ERROR() -- test for possible MMIO failure.
->>> diff --git a/arch/powerpc/kernel/eeh.c b/arch/powerpc/kernel/eeh.c
->>> index 2d7898ef6b8c..d4c018849787 100644
->>> --- a/arch/powerpc/kernel/eeh.c
->>> +++ b/arch/powerpc/kernel/eeh.c
->>> @@ -1571,6 +1571,8 @@ static int proc_eeh_show(struct seq_file *m, 
->>> void *v)
->>>   }
->>>   #endif /* CONFIG_PROC_FS */
->>> +#ifdef CONFIG_DEBUG_FS
->>> +
->>>   static int eeh_break_device(struct pci_dev *pdev)
->>>   {
->>>       struct resource *bar = NULL;
->>> @@ -1664,14 +1666,6 @@ static int eeh_break_device(struct pci_dev 
->>> *pdev)
->>>       return 0;
->>>   }
->>> -int eeh_pe_inject_mmio_error(struct pci_dev *pdev)
->>> -{
->>> -    return eeh_break_device(pdev);
->>> -}
->>> -
->>> -#ifdef CONFIG_DEBUG_FS
->>> -
->>> -
->>>   static struct pci_dev *eeh_debug_lookup_pdev(struct file *filp,
->>>                            const char __user *user_buf,
->>>                            size_t count, loff_t *ppos)
->>> diff --git a/arch/powerpc/platforms/pseries/eeh_pseries.c b/arch/ 
->>> powerpc/platforms/pseries/eeh_pseries.c
->>> index b12ef382fec7..c8466017d1e4 100644
->>> --- a/arch/powerpc/platforms/pseries/eeh_pseries.c
->>> +++ b/arch/powerpc/platforms/pseries/eeh_pseries.c
->>> @@ -17,13 +17,17 @@
->>>   #include <linux/export.h>
->>>   #include <linux/init.h>
->>>   #include <linux/list.h>
->>> +#include <linux/mutex.h>
->>>   #include <linux/of.h>
->>>   #include <linux/pci.h>
->>>   #include <linux/proc_fs.h>
->>>   #include <linux/rbtree.h>
->>>   #include <linux/sched.h>
->>>   #include <linux/seq_file.h>
->>> +#include <linux/sizes.h>
->>>   #include <linux/spinlock.h>
->> [...]
->>> +#include <linux/string.h>
->>> +#include <linux/unaligned.h>
->>>   #include <linux/crash_dump.h>
->>>   #include <asm/eeh.h>
->>> @@ -32,6 +36,7 @@
->>>   #include <asm/machdep.h>
->>>   #include <asm/ppc-pci.h>
->>>   #include <asm/rtas.h>
->>> +#include <asm/rtas-work-area.h>
->>>   /* RTAS tokens */
->>>   static int ibm_set_eeh_option;
->>> @@ -786,41 +791,324 @@ static int pseries_notify_resume(struct 
->>> eeh_dev *edev)
->>>   }
->>>   #endif
->>> +/* Size of the ibm,errinjct work buffer */
->>> +#define RTAS_ERRINJCT_BUF_SIZE            SZ_1K
->>> +
->>> +/*
->>> + * Look up the ibm,errinjct class token for a generic EEH error 
->>> type in the
->>> + * "ibm,errinjct-tokens" property of the /rtas node.  The property 
->>> is a
->>> + * packed list of (NUL-terminated class name, big-endian 32-bit token)
->>> + * entries, so tokens are not necessarily aligned.
->>> + *
->>> + * rtas.dev holds a reference on the /rtas node for the life of the 
->>> system,
->>> + * so none is taken here.
->>> + *
->>> + * Return: 0 and *@token set on success, -EINVAL for an unsupported 
->>> @type,
->>> + * -EOPNOTSUPP if fixrmware does not advertise the class, -EIO if the
->>> + * property is malformed.
->>> + */
->>> +static int pseries_eeh_get_errinjct_token(int type, u32 *token)
->>
->> Should we use rtas_token() instead?
->>
-> rtas_token() looks up an RTAS service token by its name, whereas
-> the tokens for "ioa-bus-error" and "ioa-bus-error-64" are error
-> injection class tokens embedded in the "ibm,errinjct-tokens"
-> property of the /rtas node.
-
-Ah, okay, I get it now. Earlier, these were statically defined:
-https://lore.kernel.org/all/20261023073642.59657-3-nnmlinux@linux.ibm.com/
-
-Now you are fetching them dynamically, and IIUC, the kernel
-fetches them for every error injection.
-
-Given that they are not expected to change, could we fetch them just
-once, cache the data, and reuse it for subsequent injections?
-
-- Sourabh Jain
-
->
-> This property contains a packed list of class names and their
-> corresponding tokens, rather than individual RTAS service
-> properties.
->
-> Hence, rtas_token() cannot be used directly for these class
-> tokens. The RTAS service tokens themselves are already obtained
-> using rtas_function_token() in pseries_eeh_err_inject().
->
-> I think retaining this helper is appropriate here.
->>> +{
->>> +    const char *name, *p;
->>> +    size_t namelen, remaining;
->>> +    int len;
->>> +
->>> +    switch (type) {
->>> +    case EEH_ERR_TYPE_32:
->>> +        name = "ioa-bus-error";
->>> +        break;
->>> +    case EEH_ERR_TYPE_64:
->>> +        name = "ioa-bus-error-64";
->>> +        break;
->>> +    default:
->>> +        return -EINVAL;
->>> +    }
->>> +
->>> +    p = of_get_property(rtas.dev, "ibm,errinjct-tokens", &len);
->>> +    if (!p)
->>> +        return -EOPNOTSUPP;
->>> +
->>> +    for (remaining = len; remaining; ) {
->>> +        namelen = strnlen(p, remaining);
->>> +
->>> +        /* Need the NUL terminator and a whole token after it. */
->>> +        if (namelen == remaining ||
->>> +            remaining - namelen - 1 < sizeof(u32)) {
->>> +            pr_warn_once("EEH: malformed ibm,errinjct-tokens\n");
->>> +            return -EIO;
->>> +        }
->>> +
->>> +        if (!strcmp(p, name)) {
->>> +            *token = get_unaligned_be32(p + namelen + 1);
->>> +            return 0;
->>> +        }
->>> +
->>> +        namelen += 1 + sizeof(u32);
->>> +        p += namelen;
->>> +        remaining -= namelen;
->>> +    }
->>> +
->>> +    return -EOPNOTSUPP;
->>> +}
->> [...]
->>> +
->>> +/*
->>> + * Return true if @addr, a PCI bus address, lies within an 
->>> assigned, enabled
->>> + * standard BAR (BAR0-BAR5) of @pdev whose resource type is @res_type.
->>> + * Expansion ROM, SR-IOV resources and bridge windows are not 
->>> supported.
->>> + *
->>> + * On pseries, unassigned BARs are zero-based and flagged 
->>> IORESOURCE_UNSET,
->>> + * so they would otherwise translate to a bus range starting at zero.
->>> + */
->>> +static bool addr_in_pdev_bars(struct pci_dev *pdev, unsigned long 
->>> res_type,
->>> +                  unsigned long addr)
->>> +{
->>> +    struct pci_bus_region region;
->>> +    struct resource *res;
->>> +    resource_size_t len;
->>> +    int bar;
->>> +
->>> +    for (bar = 0; bar < PCI_STD_NUM_BARS; bar++) {
->>> +        res = &pdev->resource[bar];
->>> +
->>> +        if (resource_type(res) != res_type)
->>> +            continue;
->>> +
->>> +        if (res->flags & (IORESOURCE_UNSET | IORESOURCE_DISABLED))
->>> +            continue;
->>> +
->>> +        len = pci_resource_len(pdev, bar);
->>> +        if (!len)
->>> +            continue;
->>
->>
->> IIRC you mentioned pcibios_resource_to_bus() is not needed in v6 and 
->> region.start and region.end is good enough. So I would recommend the 
->> below check to be something like:
->> if (in_range(addr, region.start, resource_size(region)))
->>      return true;
->>
-> My earlier comment in v6 was about avoiding the redundant BAR
-> length calculation, since the resource-to-bus translation
-> preserves the size of a valid BAR.
->
-> We still need pcibios_resource_to_bus() to obtain the PCI bus
-> address range, as the address passed to the RTAS error injection
-> service is a PCI bus address.
->
-> Agreed on using in_range(). Since region is a struct
-> pci_bus_region rather than a struct resource, and we already
-> have the BAR length, I'll simplify the check to:
->
->     pcibios_resource_to_bus(pdev->bus, &region, res);
->     if (in_range(addr, region.start, len))
->             return true;
->
-> This also retains the existing zero-length BAR check without
-> recalculating the resource size.
->
-> I'll incorporate this in v8.
->
-> Thanks,
-> Narayana Murty.
->>
->> - Sourabh Jain
->>
->>> +
->>> +        pcibios_resource_to_bus(pdev->bus, &region, res);
->>> +        if (addr >= region.start && addr - region.start < len)
->>> +            return true;
->>> +    }
->>> +
->>> +    return false;
->>> +}
->>> +
->>> +/*
->>> + * Check that @addr, a PCI bus address, lies within a standard BAR 
->>> of type
->>> + * @res_type of a device in @pe. Must be called with 
->>> pci_lock_rescan_remove()
->>> + * held to protect PE device list traversal and PCI resource 
->>> consistency.
->>> + */
->>> +static int validate_addr_in_pe(struct eeh_pe *pe, unsigned long 
->>> res_type,
->>> +                   unsigned long addr)
->>> +{
->>> +    struct eeh_dev *edev, *tmp;
->>> +    struct pci_dev *pdev;
->>> +
->>> +    eeh_pe_for_each_dev(pe, edev, tmp) {
->>> +        pdev = eeh_dev_to_pci_dev(edev);
->>> +        if (pdev && addr_in_pdev_bars(pdev, res_type, addr))
->>> +            return 0;
->>> +    }
->>> +
->>> +    pr_debug("EEH: addr 0x%lx is not within any matching BAR of the 
->>> PE\n",
->>> +         addr);
->>> +    return -EINVAL;
->>> +}
->>> +
->>> +/*
->>> + * Fill the ibm,errinjct work buffer.  The layout depends on the 
->>> generic EEH
->>> + * error type, not on the firmware class token.  @addr is a PCI bus 
->>> address
->>> + * and @mask is passed to firmware unchanged.  Word layouts are 
->>> defined by
->>> + * PAPR for ioa-bus-error and ioa-bus-error-64.
->>> + */
->>> +static void prepare_errinjct_buffer(void *buf, u32 pe_addr, u64 
->>> buid, int type,
->>> +                    int func, unsigned long addr,
->>> +                    unsigned long mask)
->>> +{
->>> +    __be64 *buf64 = buf;
->>> +    __be32 *buf32 = buf;
->>> +
->>> +    memset(buf, 0, RTAS_ERRINJCT_BUF_SIZE);
->>> +
->>> +    switch (type) {
->>> +    case EEH_ERR_TYPE_32:
->>> +        buf32[0] = cpu_to_be32((u32)addr);
->>> +        buf32[1] = cpu_to_be32((u32)mask);
->>> +        buf32[2] = cpu_to_be32(pe_addr);
->>> +        buf32[3] = cpu_to_be32(BUID_HI(buid));
->>> +        buf32[4] = cpu_to_be32(BUID_LO(buid));
->>> +        buf32[5] = cpu_to_be32(func);
->>> +        break;
->>> +    case EEH_ERR_TYPE_64:
->>> +        buf64[0] = cpu_to_be64(addr);
->>> +        buf64[1] = cpu_to_be64(mask);
->>> +        buf32[4] = cpu_to_be32(pe_addr);
->>> +        buf32[5] = cpu_to_be32(BUID_HI(buid));
->>> +        buf32[6] = cpu_to_be32(BUID_LO(buid));
->>> +        buf32[7] = cpu_to_be32(func);
->>> +        break;
->>> +    }
->>> +
->>> +    pr_debug("EEH: errinjct buffer: type=%d func=%d addr=0x%lx 
->>> mask=0x%lx\n",
->>> +         type, func, addr, mask);
->>> +}
->>> +
->>> +/*
->>> + * PAPR allows only one open ERRINJCT session: while one is open,
->>> + * ibm,open-errinjct returns -4 ("already open") to any other 
->>> caller.  Hold
->>> + * this mutex across open/inject/close so concurrent requests 
->>> through this
->>> + * backend run one after another instead of failing.  It does not 
->>> exclude
->>> + * direct sys_rtas() users of the same facility, who still get the 
->>> firmware
->>> + * status.
->>> + */
->>> +static DEFINE_MUTEX(errinjct_mutex);
->>> +
->>> +/*
->>> + * Map an ibm,{open,errinjct,close}-errinjct status to an errno.  
->>> rtas_error_rc()
->>> + * does not know the statuses specific to these services, so the 
->>> mapping is
->>> + * local.  A -1 may be a firmware hardware error or a kernel 
->>> lockdown denial,
->>> + * which rtas_call() does not distinguish, so it is reported as -EIO.
->>> + */
->>> +static int pseries_errinjct_errno(const char *op, int rc, bool 
->>> is_open)
->>> +{
->>> +    pr_debug("EEH: %s failed: status=%d\n", op, rc);
->>> +
->>> +    switch (rc) {
->>> +    case RTAS_HARDWARE_ERROR:
->>> +        return -EIO;
->>> +    case RTAS_INVALID_PARAMETER:
->>> +        return -EINVAL;
->>> +    case -4:
->>> +        /* open: already open; others: not the opener, or not open */
->>> +        return is_open ? -EBUSY : -EIO;
->>> +    case -5:
->>> +        /* open: PCI error injection is not available */
->>> +        if (is_open)
->>> +            return -EOPNOTSUPP;
->>> +        fallthrough;
->>> +    default:
->>> +        pr_warn_ratelimited("EEH: %s failed: unexpected status %d\n",
->>> +                    op, rc);
->>> +        return -ERANGE;
->>> +    }
->>> +}
->>> +
->>>   /**
->>>    * pseries_eeh_err_inject - Inject specified error to the 
->>> indicated PE
->>>    * @pe: the indicated PE
->>> - * @type: error type
->>> - * @func: specific error type
->>> - * @addr: address
->>> - * @mask: address mask
->>> - * The routine is called to inject specified error, which is
->>> - * determined by @type and @func, to the indicated PE
->>> + * @type: generic EEH error type (EEH_ERR_TYPE_32 or EEH_ERR_TYPE_64)
->>> + * @func: error function (EEH_ERR_FUNC_*)
->>> + * @addr: address; its meaning depends on @func
->>> + * @mask: address mask, passed to firmware unchanged
->>> + *
->>> + * Inject the error using the RTAS ibm,open-errinjct, ibm,errinjct and
->>> + * ibm,close-errinjct sequence, with the ibm,errinjct class token 
->>> taken from
->>> + * the "ibm,errinjct-tokens" property.
->>> + *
->>> + * For memory and I/O load/store functions @addr is a PCI bus 
->>> address within
->>> + * a standard BAR (BAR0-BAR5) of the matching resource type (memory 
->>> or I/O)
->>> + * of a device in the PE; otherwise -EINVAL is returned. Expansion 
->>> ROM,
->>> + * SR-IOV resources and bridge windows are not supported. This 
->>> includes @addr
->>> + * of zero with a non-zero @mask. Config-space and DMA functions 
->>> pass @addr
->>> + * through unchanged. A request with @addr and @mask both zero 
->>> carries no
->>> + * address and is passed through. EEH_ERR_TYPE_32 uses 32-bit 
->>> address and
->>> + * mask words and EEH_ERR_TYPE_64 uses 64-bit ones.
->>> + *
->>> + * pci_lock_rescan_remove() is held while validating device BARs and
->>> + * snapshotting PE configuration parameters, but is released before
->>> + * acquiring errinjct_mutex and entering RTAS to avoid holding the 
->>> global
->>> + * rescan/remove lock across firmware latency.
->>> + *
->>> + * Return: 0 on success, negative errno on failure.
->>>    */
->>>   static int pseries_eeh_err_inject(struct eeh_pe *pe, int type, int 
->>> func,
->>>                     unsigned long addr, unsigned long mask)
->>>   {
->>> -    struct    eeh_dev    *pdev;
->>> +    int open_token, errinjct_token, close_token;
->>> +    struct rtas_work_area *area;
->>> +    unsigned long res_type;
->>> +    int session_token;
->>> +    u32 class_token;
->>> +    u32 pe_addr;
->>> +    u64 buid;
->>> +    int close_rc;
->>> +    int rc;
->>> -    /* Check on PCI error type */
->>> -    if (type != EEH_ERR_TYPE_32 && type != EEH_ERR_TYPE_64)
->>> +    if (!pe || !pe->phb)
->>>           return -EINVAL;
->>> -    switch (func) {
->>> -    case EEH_ERR_FUNC_LD_MEM_ADDR:
->>> -    case EEH_ERR_FUNC_LD_MEM_DATA:
->>> -    case EEH_ERR_FUNC_ST_MEM_ADDR:
->>> -    case EEH_ERR_FUNC_ST_MEM_DATA:
->>> -        /* injects a MMIO error for all pdev's belonging to PE */
->>> -        pci_lock_rescan_remove();
->>> -        list_for_each_entry(pdev, &pe->edevs, entry)
->>> -            eeh_pe_inject_mmio_error(pdev->pdev);
->>> -        pci_unlock_rescan_remove();
->>> -        break;
->>> -    default:
->>> -        return -ERANGE;
->>> +    if (func < EEH_ERR_FUNC_MIN || func > EEH_ERR_FUNC_MAX)
->>> +        return -EINVAL;
->>> +
->>> +    rc = pseries_eeh_get_errinjct_token(type, &class_token);
->>> +    if (rc)
->>> +        return rc;
->>> +
->>> +    /* The 32-bit buffer format carries 32-bit address and mask 
->>> words. */
->>> +    if (type == EEH_ERR_TYPE_32 &&
->>> +        (upper_32_bits(addr) || upper_32_bits(mask)))
->>> +        return -EINVAL;
->>> +
->>> +    res_type = eeh_err_func_to_res_type(func);
->>> +
->>> +    pci_lock_rescan_remove();
->>> +    if (res_type && (addr || mask)) {
->>> +        rc = validate_addr_in_pe(pe, res_type, addr);
->>> +        if (rc) {
->>> +            pci_unlock_rescan_remove();
->>> +            return rc;
->>> +        }
->>>       }
->>> -    return 0;
->>> +    pe_addr = pe->addr;
->>> +    buid = pe->phb->buid;
->>> +    pci_unlock_rescan_remove();
->>> +
->>> +    open_token = rtas_function_token(RTAS_FN_IBM_OPEN_ERRINJCT);
->>> +    errinjct_token = rtas_function_token(RTAS_FN_IBM_ERRINJCT);
->>> +    close_token = rtas_function_token(RTAS_FN_IBM_CLOSE_ERRINJCT);
->>> +
->>> +    if (open_token == RTAS_UNKNOWN_SERVICE ||
->>> +        errinjct_token == RTAS_UNKNOWN_SERVICE ||
->>> +        close_token == RTAS_UNKNOWN_SERVICE)
->>> +        return -ENODEV;
->>> +
->>> +    mutex_lock(&errinjct_mutex);
->>> +
->>> +    do {
->>> +        rc = rtas_call(open_token, 0, 2, &session_token);
->>> +    } while (rtas_busy_delay(rc));
->>> +
->>> +    if (rc) {
->>> +        rc = pseries_errinjct_errno("ibm,open-errinjct", rc, true);
->>> +        goto out_unlock;
->>> +    }
->>> +
->>> +    /* ibm,errinjct takes the physical address of a 1KB work 
->>> buffer. */
->>> +    area = rtas_work_area_alloc(RTAS_ERRINJCT_BUF_SIZE);
->>> +    prepare_errinjct_buffer(rtas_work_area_raw_buf(area), pe_addr, 
->>> buid,
->>> +                type, func, addr, mask);
->>> +
->>> +    do {
->>> +        rc = rtas_call(errinjct_token, 3, 1, NULL, class_token,
->>> +                   session_token, rtas_work_area_phys(area));
->>> +    } while (rtas_busy_delay(rc));
->>> +
->>> +    if (rc)
->>> +        rc = pseries_errinjct_errno("ibm,errinjct", rc, false);
->>> +
->>> +    rtas_work_area_free(area);
->>> +
->>> +    /* Always close the session; keep the injection status if it 
->>> failed. */
->>> +    do {
->>> +        close_rc = rtas_call(close_token, 1, 1, NULL, session_token);
->>> +    } while (rtas_busy_delay(close_rc));
->>> +
->>> +    if (close_rc) {
->>> +        close_rc = pseries_errinjct_errno("ibm,close-errinjct",
->>> +                          close_rc, false);
->>> +        if (!rc)
->>> +            rc = close_rc;
->>> +    }
->>> +
->>> +out_unlock:
->>> +    mutex_unlock(&errinjct_mutex);
->>> +    return rc;
->>>   }
->>>   static struct eeh_ops pseries_eeh_ops = {
->>
->
-
+PiAKPiBXZWxsLCBpdCdzIG5vdCBldmVyeSBkYXkgdGhhdCB3ZSBoYXZlIHN1Y2ggYSBiaWcvbmV3
+IHBhdGNoc2V0IHRvIHJldmlldy4KPiAKPiBUaGFua3MgZm9yIHNoYXJpbmcgdGhpcy4KPiAKCkhp
+IFBpZXJyZSwKClRoYW5rIHlvdSBmb3IgeW91ciByZXZpZXcuIFBsZWFzZSBmaW5kIG15IGlubGlu
+ZSByZXNwb25zZXMuIFRoaXMgaXMgb3VyCmZpcnN0IHRpbWUgc3VibWl0dGluZyB0aGUgU291bmRX
+aXJlIG1hbmFnZXIgZHJpdmVyLCBzbyBhbnkgc3VnZ2VzdGlvbnMgZm9yCnN0cnVjdHVyYWwgcmV2
+aXNpb25zIHdvdWxkIGJlIGFwcHJlY2lhdGVkLiAKCj4gPiBUaGUgbWFuYWdlciBpcyBiYXNlZCBv
+biB0aGUgQ2FkZW5jZSBTb3VuZFdpcmUgSVAsIGFuZCBpdHMgbWFzdGVyCj4gPiBjb250cm9sCj4g
+PiBwb3J0IHJlZ2lzdGVycyBsYXJnZWx5IGZvbGxvdyB0aGUgQ2FkZW5jZSBsYXlvdXQuIFRoaXMg
+ZHJpdmVyIHN0aWxsCj4gPiBkb2VzCj4gPiBub3QgdXNlIGNhZGVuY2VfbWFzdGVyLmMsIGJlY2F1
+c2UgdGhlIGNvbnRyb2wgZmxvdyB2ZXJpZmllZCBvbiB0aGlzIFNvQwo+ID4gZGlmZmVycyBmcm9t
+IHdoYXQgdGhhdCBjb2RlIHByb3ZpZGVzIHRvIGl0cyBleGlzdGluZyB1c2Vycy4gVGhlIGZsb3cg
+aW4KPiA+IGNhZGVuY2VfbWFzdGVyLmMgbWlnaHQgd29yayBvbiB0aGlzIFNvQyBhcyB3ZWxsLCBi
+dXQgY2hlY2tpbmcgZXZlcnkKPiA+IGFzcGVjdAo+ID4gb2YgaXQgaGVyZSB3b3VsZCB0YWtlIHNp
+Z25pZmljYW50IGVmZm9ydC4gU3VwcG9ydGluZyB0aGUgdmVyaWZpZWQgZmxvdwo+ID4gaW4KPiA+
+IGNhZGVuY2VfbWFzdGVyLmMgd291bGQgbmVlZCBtYW55IG5ldyBvcHRpb25zIGluIHNoYXJlZCBj
+b2RlIHRoYXQgSQo+ID4gY2Fubm90Cj4gPiB0ZXN0IHdpdGggaXRzIG90aGVyIHVzZXJzLiBLZWVw
+aW5nIHRoZSBJUCBjb250cm9sIGluIGEgc2VwYXJhdGUgZmlsZQo+ID4gYXZvaWRzCj4gPiBkaXNy
+dXB0aW5nIHRoZW0sIGFuZCBhbHNvIG1ha2VzIGl0IGVhc2llciB0byBmb2xsb3cgYW55IGZ1dHVy
+ZQo+ID4gY3VzdG9taXphdGlvbiBvZiB0aGUgSVAgYnkgTWVkaWFUZWsuCj4gSSBtdXN0IGFkbWl0
+IEkgZmluZCBhIG51bWJlciBvZiBkaXJlY3Rpb25zIGNvbnRyb3ZlcnNpYWwsIHNwZWNpZmljYWxs
+eQo+IHRoaXMgc3VnZ2VzdGlvbiB0byBmb3JrIGFuZCByZS1pbXBsZW1lbnQgdGhlIENhZGVuY2Ug
+SVAgc3VwcG9ydC4KPiAKPiBJdCdzIHBvc3NpYmxlIHRoYXQgaXQncyB0aGUgcmlnaHQgZGVjaXNp
+b24gaW4gdGhlIGVuZCwgYnV0IHlvdSdsbCBoYXZlCj4gdG8gZXhwbGFpbiB3aHkgd2l0aCB0ZWNo
+bmljYWwgZGV0YWlscy4gSXQgd291bGRuJ3QgaHVydCBlLmcuIHRvIGRlc2NyaWJlCj4gd2hhdCBw
+YXJ0cyBvZiB0aGUgSVAgYXJlIHVzZWQgZGlmZmVyZW50bHkuIElJUkMgdGhlIENhZGVuY2UgSVAg
+aGFzIGJlZW4KPiBhcm91bmQgc2luY2UgMjAxNSBhbmQgaXQncyByYXRoZXIgc21hbGwuIEkgZmlu
+ZCBpdCBzdXJwcmlzaW5nIHRoYXQgeW91J2QKPiBmaW5kIHdheXMgdG8gdXNlIGl0IGluIGNvbXBs
+ZXRlbHkgaW5jb21wYXRpYmxlIHdheXMgcmVxdWlyaW5nCj4gZHVwbGljYXRpb24gb2YgZXZlcnl0
+aGluZy4KPiAKPiBPbmUgZGlmZmVyZW5jZSB0aGF0IEkgc2VlIGluIHBhdGNoIDIgaXMgdGhlIHVz
+ZSBvZiBwb2xsaW5nIGZvciBjb21tYW5kcwo+IHYuIGFuIGludGVycnVwdC4gVGhhdCdzIGEgdmFs
+aWQgdXNlIG9mIHRoZSBJUCwgYnV0IEkgZG9uJ3Qgc2VlIHRoaXMgYXMgYQo+IGdvb2QtZW5vdWdo
+IHJlYXNvbiB0byBpbnRyb2R1Y2UgYSBkaWZmZXJlbnQgbW9kdWxlIHRoYXQgdXNlcyB0aGUgc2Ft
+ZQo+IHJlZ2lzdGVyIGxheW91dCwgdGhlIHNhbWUgTUlQSSBEaXNDbyBwcm9wZXJ0aWVzLCB0aGUg
+c2FtZSBjb25jZXB0IG9mCj4gcG9ydHMgYW5kIFBESXMuCj4gCgpJbml0aWFsbHksIHdlIGRpZCBu
+b3QgcHJvY2VzcyBjb21tYW5kcyB1c2luZyBGSUZPIGFuZCBvbmx5IHZlcmlmaWVkIHRoZQpwb2xs
+aW5nIGZsb3cuIFdlIGFsc28gZW5hYmxlZCB0aGUgd2FrZXVwIGludGVycnVwdCwgd2hpY2ggd2Fz
+IG1hc2tlZCBhbmQKYmxvY2tlZCB3YWtlIGluIGNhZGVuY2VfbWFzdGVyLmMuIFRoZXNlIGFyZSB0
+aGUgcHJpbWFyeSBkaWZmZXJlbmNlcyBJCmlkZW50aWZpZWQgYXQgdGhlIGJlZ2lubmluZy4KCk5v
+dGFibHksIHdlIGhhZCBuZXZlciB2ZXJpZmllZCB0aGUgaW50ZXJydXB0IGZsb3cgYmVmb3JlLiBB
+cyBJIG1lbnRpb25lZCBpbgp0aGUgY292ZXIgbGV0dGVyLCB0aGUgZmxvdyBpbiBjYWRlbmNlX21h
+c3Rlci5jIGlzIHBvdGVudGlhbGx5IGFjY2VwdGFibGUKZm9yIHVzLCBidXQgaXQgcmVxdWlyZXMg
+bW9yZSB0aW1lIHRvIGV2YWx1YXRlIGl0cyBmZWFzaWJpbGl0eS4KQ29uc2VxdWVudGx5LCBJIGRl
+Y2lkZWQgdG8gdGFrZSBhIHNob3J0Y3V0IGZvciBicmluZy11cCBhbmQgY3JlYXRlIGFub3RoZXIK
+ZmlsZSBmb3IgTWVkaWFUZWsncyB1c2FnZS4KCkFzIHlvdSBtZW50aW9uZWQsIHRoZXJlIHdpbGwg
+YmUgdHdvIG1vZHVsZXMgdGhhdCB1dGlsaXplIHRoZSBzYW1lIHJlZ2lzdGVyCmxheW91dC4gSWYg
+eW91IHN0cm9uZ2x5IGRpc2FncmVlIHdpdGggdGhlIHBhcnRpdGlvbiwgd2UgY2FuIGV2YWx1YXRl
+CndoZXRoZXIgdG8gYWRvcHQgdGhlIGV4aXN0aW5nIGNhZGVuY2VfbWFzdGVyIGZsb3cgaW5zdGVh
+ZCBvciBkZXRlcm1pbmUgaWYKd2UgY2FuIGZvcmsgdGhlIGV4aXN0aW5nIGZ1bmN0aW9uIHRvIGVu
+c3VyZSB0aGF0IHdlIGNhbiByZXBsYWNlIHRoZSBzYW1lCnJlZ2lzdGVyIGNvbnRyb2wgaW4gdGhl
+IE1lZGlhVGVrIGRyaXZlciB3aXRoIEFQSXMgZGVmaW5lZCBpbgpjYWRlbmNlX21hc3Rlci5jLiBB
+ZnRlciBjb21wbGV0aW5nIGVpdGhlciBhY3Rpb24sIHRoZXJlIHdpbGwgYmUgbm8gY2FkZW5jZQps
+YXlvdXQgc2hvd24gaW4gdGhlIE1lZGlhVGVrIGRyaXZlci4KCj4gQXQgdGhlIHNhbWUgdGltZSwg
+dGhlIGNhbGN1bGF0aW9uIG9mIGJsb2NrIG9mZnNldHMgYW5kIGJhbmR3aWR0aAo+IGFsbG9jYXRp
+b24gaXNuJ3QgZGVwZW5kZW50IG9uIHRoZSBDYWRlbmNlIElQLCB0aGF0IHNob3VsZCBiZSBpbmRl
+ZWQgcGFydAo+IG9mIGEgTWVkaWF0ZWstb25seSBtb2R1bGUgLSBqdXN0IGxpa2UgSW50ZWwgZGlk
+Lgo+IAoKQ3VycmVudGx5LCB0aGVyZSBpcyBubyBzaWduaWZpY2FudCBkaWZmZXJlbmNlIGluIGlu
+dHJvZHVjaW5nIHRoZSBuZWNlc3NpdHkKb2YgaW1wbGVtZW50aW5nIHRoZSBNZWRpYVRlayBwcml2
+YXRlIGFsbG9jYXRpb24gbWV0aG9kLiBXZSBhcmUgdXNpbmcKZ2VuZXJpY19iYW5kd2lkdGhfYWxs
+b2NhdGlvbi5jIGFuZCBhIHBvc3QtZml4IHRvIG1lZXQgb3VyIHJlcXVpcmVtZW50cy4KCj4gQW4g
+YWRkaXRpb25hbCBjb21tZW50IGJleW9uZCB0aGUgY29kZSBwYXJ0aXRpb25pbmcvcmV1c2Ugb3Bl
+biBpcyAiaG93IGlzCj4gdGhpcyBJUCBjb25uZWN0ZWQgdG8gdGhlIHJlc3Qgb2YgdGhlIHN5c3Rl
+bSI/Cj4gCj4gLSBQYXRjaCAxMSBpbnRyb2R1Y2VzIGEgc3RhbmQtYWxvbmUgX0hJRCBBQ1BJIGRl
+dmljZSwgdGhhdCdzIHNvbWV0aGluZwo+IHdlIGhhdmVuJ3Qgc2VlbiBzbyBmYXIuIEkgc2VlIHRo
+aXMgYXMgcmFpc2luZyBpbnRlcmVzdGluZyBzdXNwZW5kLXJlc3VtZQo+IHByb2JsZW1zIGlmIHRo
+ZXJlJ3Mgbm8gcGFyZW50LWNoaWxkIHJlbGF0aW9uc2hpcCB3aXRoIHRoZSByZXN0IG9mIHRoZQo+
+IGF1ZGlvIHN1YnN5c3RlbS4gSSBkaWRuJ3Qgc2VlIGFueSBtZW50aW9uIG9mIHN1c3BlbmQtcmVz
+dW1lIGJ0dywgd2hpY2gKPiBpcyBwcm9iYWJseSA5MCUgb2YgdGhlIGpvYiBmb3IgYSBjb250cm9s
+bGVyIGRyaXZlci4uLgo+IAoKV2UgYXJlIHJldmlzaW5nIHRoZSBzdXNwZW5kL3Jlc3VtZSBmbG93
+IHRvIGluY29ycG9yYXRlIHN1cHBvcnQgZm9yIGNsb2NrCnN0b3AgbW9kZS4gQWRkaXRpb25hbGx5
+LCB0aGUgcG93ZXIvY2xvY2sgY29udHJvbCBtZXRob2QgaXMgc3RpbGwgdW5kZXIKaW52ZXN0aWdh
+dGlvbi4gVGhpcyBpcyB3aHkgeW91IGRvIG5vdCBzZWUgdGhlIHN1c3BlbmQvcmVzdW1lIGNvbnRy
+b2wgaW4gdGhlCnNlcmllcy4gVGhlIHN1c3BlbmQvcmVzdW1lIGZsb3cgd2lsbCBiZSBtYW5hZ2Vk
+IGJ5IHRoZSBQTSBvcHMgaW4gdGhlClNvdW5kV2lyZSBjb250cm9sbGVyIGRyaXZlci4KCj4gLSBJ
+biBhZGRpdGlvbiwgaXQgd291bGRuJ3QgaHVydCB0byBkZXNjcmliZSBob3cgZGF0YSB3aWxsIGZs
+b3cgZnJvbSB0aGUKPiBhdWRpbyBzdWJzeXN0ZW0gdG8gdGhlIFBESXMgYW5kIGRhdGEgcG9ydHMu
+IFRoZSBDYWRlbmNlIElQIHdhcwo+IGRlbGliZXJhdGVseSBkZXNpZ25lZCB0byBhbGxvdyBmb3Ig
+YWxsIHNvcnRzIG9mIGNvbm5lY3Rpb25zLCBiZSB0aGV5Cj4gRE1BcywgRklGT3MsIHlvdSBuYW1l
+IGl0LiBJIHNlZSBhIGRlc2NyaXB0aW9uIG9mIGRhdGEgcG9ydHMgYXMgUEdBcywgYQo+IGRlbXV4
+IHRvIHJlYWNoIFBESXMsIGJ1dCBub3RoaW5nIGFib3V0IHRoZSBob3N0LWZhY2luZyBjb25uZWN0
+aW9ucy4KPiBTb21laG93IHRoZXJlJ3MgZ290IHRvIGJlIGEgREFQTSBncmFwaCBjb250aW51aXR5
+IHdpdGggc29tZSBlbGVtZW50cyBvZgo+IHRoaXMgSVAgdGllZCB0byBGRXMsIEJFcyBhbmQgREFJ
+cywgbm8/Cj4gCgpUaGUgY29ubmVjdGlvbnMgYXJlIGVzdGFibGlzaGVkIHdpdGhpbiB0aGUgbWFj
+aGluZSBkcml2ZXIsIHdpdGggUERJCmNvbm5lY3RpbmcgdG8gdGhlIGludGVyY29ubmVjdGlvbiBs
+aWtlIG90aGVyIE1lZGlhVGVrIEkvTyBpbnRlcmZhY2VzLiBJCmhhdmUgaW5jbHVkZWQgYW4gYXNj
+aWktYXJ0IHN0eWxlIGRpYWdyYW0gYW5kIGFkZGl0aW9uYWwgZGV0YWlscyBhdCB0aGUgZW5kCm9m
+IHRoZSBlbWFpbC4KCj4gQW5kIGJlZm9yZSB5b3Ugc2F5ICJ0aGlzIGlzIGFsbCBhZGRyZXNzZWQg
+aW4gdGhlIG90aGVyIHBhdGNoc2V0IiwgSSBkaWQKPiBsb29rIGF0IHRob3NlIGFkZGl0aW9uYWwg
+MTUgcGF0Y2hlcyBhbmQgZm91bmQgKmFub3RoZXIqIEFDUEkgTlZEQTkwMjIKPiBfSElELCBhbmQg
+eWV0IGFub3RoZXIgcGxhdGZvcm0gZGV2aWNlIGZvciB0aGUgbWFjaGluZSBkcml2ZXIuIFNvIDMK
+PiBwbGF0Zm9ybSBkZXZpY2VzIGFuZCBzdGlsbCBubyBwb3dlciBtYW5hZ2VtZW50Pwo+IAoKQXMg
+SSBtZW50aW9uZWQgYWJvdmUsIGRpc2N1c3Npb25zIHJlZ2FyZGluZyBtdGNtb3MgYW5kIGNsb2Nr
+IGNvbnRyb2wgZmxvdwphcmUgc3RpbGwgb25nb2luZy4gQXMgYSByZXN1bHQsIG5vIHBvd2VyIG1h
+bmFnZW1lbnQgZmVhdHVyZXMgaGF2ZSBiZWVuCmludHJvZHVjZWQgaW4gZWl0aGVyIHNlcmllcy4K
+Cj4gQ2FuIEkgcGxlYXNlIGFzayB0aGF0IHlvdSBzaG93IHdpdGggYXNjaWktYXJ0IG9yIHNpbXBs
+ZSB0ZXh0IGhvdyB0aGUKPiB2YXJpb3VzIHBhcnRzIGFyZSBjb25uZWN0ZWQ/IEFsc28gYSB0ZW50
+YXRpdmUgcGxhbiBvbiBpZi93aGVuIHBvd2VyCj4gbWFuYWdlbWVudCB3b3VsZCBiZSBpbnRyb2R1
+Y2VkIHdvdWxkIGhlbHAgcmV2aWV3LiBUaGFua3MhCj4gClRoZSBwb3dlciBtYW5hZ2VtZW50IHJl
+d29ya2luZyBpcyBleHBlY3RlZCB0byBiZSBjb21wbGV0ZWQgd2l0aGluIG9uZQptb250aCwgbWFr
+aW5nIGl0IHJlYWR5IGluIFExIDIwMjcuIENvbnNlcXVlbnRseSwgcG93ZXIgbWFuYWdlbWVudCBp
+cwpzY2hlZHVsZWQgdG8gYmUgc2VudCBhZnRlciB0aGUgYmFzZSBzZXJpZXMgaXMgbWVyZ2VkIGFu
+ZCB0aGUgbXRjbW9zL2Nsb2NrCmNvbnRyb2wgZmxvdyBpcyBmaW5hbGl6ZWQ7IGl0IHdpbGwgYmUg
+c2VudCBpbiBIMSAyMDI3LgoKVGhlIGZvbGxvd2luZyBkZXRhaWxzIGhvdyBBU29DIHJvdXRlcyBh
+cmUgY29uc3RydWN0ZWQuIEkgaG9wZSB0aGlzCmluZm9ybWF0aW9uIGlzIGhlbHBmdWwgZm9yIHlv
+dXIgcmV2aWV3LgoKVGhlIHNpbXBsZSBEQVBNIGdyYXBoIGZvciB0aGUgZXhpc3RpbmcgTWVkaWFU
+ZWsgZHJpdmVyLCBleGNsdWRpbmcKU291bmRXaXJlLCBpcyBjb25zdHJ1Y3RlZCBhcyBmb2xsb3dz
+LgoKIEZFICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIEJFICAgICAgICAgICAgQ29k
+ZWMKICAgICAgICArLS0gSW50ZXJjb25uZWN0IC0tLSsKICAgICAgICB8ICAgICAgICAgICAgICAg
+ICAgIHwKKy0tLSsgICB8ICArLS0tKyAgICAgKy0tLSsgIHwgICArLS0gRVRETSAtLSsgICArLS0g
+Q29kZWMgLSsKfERMeXwtLS0tLT58SXh4fC0tLS0+fE94eHwtLS0tLT58ICAgICAgICAgIHwtLT58
+ICAgICAgICAgIHwKKy0tLSsgICB8ICArLS0tKyAgICAgKy0tLSsgIHwgICB8ICAgICAgICAgIHwg
+ICB8ICAgICAgICAgIHwKICAgICAgICB8ICAgICAgICAgICAgICAgICAgIHwgICB8ICAgICAgICAg
+IHwgICB8ICAgICAgICAgIHwKICAgICAgICB8ICAgICAgICAgICAgICAgICAgIHwgICB8ICAgICAg
+ICAgIHwgICB8ICAgICAgICAgIHwKKy0tLSsgICB8ICArLS0tKyAgICAgKy0tLSsgIHwgICB8ICAg
+ICAgICAgIHwgICB8ICAgICAgICAgIHwKfFVMeXw8LS0tLS18T3h4fDwtLS0tfEl4eHw8LS0tLS18
+ICAgICAgICAgIHw8LS18ICAgICAgICAgIHwKKy0tLSsgICB8ICArLS0tKyAgICAgKy0tLSsgIHwg
+ICArLS0tLS0tLS0tLSsgICArLS0tLS0tLS0tLSsKICAgICAgICB8IFN3aXRjaCBwZXIgcGFpciAg
+IHwKICAgICAgICArLS0tLS0tLS0tLS0tLS0tLS0tLSsKCgpUaGUgREFQTSBncmFwaCB0aGF0IGlu
+dHJvZHVjZXMgU291bmRXaXJlIHN1cHBvcnQgaXMgc2ltaWxhciB0byB0aGUgb3RoZXIKZXhpc3Rp
+bmcgZHJpdmVycywgYXMgc2hvd24gYmVsb3cuCgogRkUgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgIEJFICAgICAgICAgICAgICAgICAgIENvZGVjCiAgICAgICAgKy0tIEludGVy
+Y29ubmVjdCAtLS0rICAgKy0tIFNvdW5kV2lyZSBtZ3IgLS0rICAgKy0tLVNEVyBjb2RlY3MtLS0r
+CiAgICAgICAgfCAgICAgICAgICAgICAgICAgICB8ICAgfCAgICAgICAgICAgICAgICAgICB8ICAg
+fCAgICAgICAgICAgICAgICB8CistLS0rICAgfCAgKy0tLSsgICAgICstLS0rICB8ICAgfCAgKy0t
+LS0rICAgICArLS0tKyB8ICAgfCAgKy0tLSsgICAgICAgICB8CnxETHh8LS0tLS0+fEl4eHwtLS0t
+PnxPeHh8LS0tLS0tLS0+fFBESXh8LS0tLT58RFB4fC0tLS0tLS0+fERQeHwgICAgICAgICB8Cist
+LS0rICAgfCAgKy0tLSsgICAgICstLS0rICB8ICAgfCAgKy0tLS0rICAgICArLS0tKyB8ICAgfCAg
+Ky0tLSsgICAgICAgICB8CiAgICAgICAgfCAgICAgICAgICAgICAgICAgICB8ICAgfCAgICAgICAg
+ICAgICAgICAgICB8ICAgfCAgICAgICAgICAgICAgICB8CiAgICAgICAgfCAgICAgICAgICAgICAg
+ICAgICB8ICAgfCAgICAgICAgICAgICAgICAgICB8ICAgfCAgICAgICAgICAgICAgICB8CistLS0r
+ICAgfCAgKy0tLSsgICAgICstLS0rICB8ICAgfCAgKy0tLS0rICAgICArLS0tKyB8ICAgfCAgKy0t
+LSsgICAgICAgICB8CnxVTHh8PC0tLS0tfE94eHw8LS0tLXxJeHh8PC0tLS0tLS0tfFBESXl8PC0t
+LS18RFB5fDwtLS0tLS0tfERQeXwgICAgICAgICB8CistLS0rICAgfCAgKy0tLSsgICAgICstLS0r
+ICB8ICAgfCAgKy0tLS0rICAgICArLS0tKyB8ICAgfCAgKy0tLSsgICAgICAgICB8CiAgICAgICAg
+fCBTd2l0Y2ggcGVyIHBhaXIgICB8ICAgfCAgICAgICAgICAgICAgICAgICB8ICAgfCBBbXBzL2ph
+Y2tzL21pY3N8CiAgICAgICAgKy0tLS0tLS0tLS0tLS0tLS0tLS0rICAgKy0tLS0tLS0tLS0tLS0t
+LS0tLS0rICAgKy0tLS0tLS0tLS0tLS0tLS0rCgoKVGhlIFNvdW5kV2lyZSBtYW5hZ2VyJ3MgQVNv
+QyBjb21wb25lbnQgbW9kZWxzIHRoZSBQREktdG8tRFAgcm91dGluZy7CoApGb3IgUERJMuKAk1BE
+STYgKHBsYXliYWNrKSB0aGUgcm91dGUgaXMgUERJbiAtPiBQREluIERlbXV4IC0+IERQeC7CoApG
+b3IgUERJN+KAk1BESTE1IChjYXB0dXJlKSBpdCBpcyBEUHggLT4gUERJbiBNdXggLT4gUERJbi7C
+oApBIFBESSBpcyBjb25uZWN0ZWQgdG8gYXQgbW9zdCBvbmUgRFAuIFRoZSBjb21wb25lbnQgdGhl
+biBhZGRzIERQeCAtPgpTRFduX1BsYXliYWNrTSBhbmQgU0RXbl9DYXB0dXJlTSAtPiBEUHggZm9y
+IGVhY2ggREFJLgpCUkEgc3VwcG9ydCBpcyBub3QgaW5jbHVkZWQgaW4gdGhpcyBzZXJpZXMsIHNv
+IHRoZSBCUkEgUERJcyBoYXZlIG5vIERQCnJvdXRpbmcuIE9ubHkgdGhlaXIgQUZFLXNpZGUgd2lk
+Z2V0cyBhbmQgcm91dGVzIGFyZSBwcmVzZW50LgoKV2hpY2ggQUZFIGludGVyY29ubmVjdCBJL08g
+cG9ydCBhIFBESSB1c2VzIGlzIFNvQyBpbnRlZ3JhdGlvbiBkZXRhaWwsIHNvCnRob3NlIHJvdXRl
+cyAoZm9yIGV4YW1wbGUgTzE1MCAtPiBQREkyLCBQREk3IC0+IEkxNjgpIGFyZSBpbiB0aGUgbWFj
+aGluZQpkcml2ZXIuwqAKVGhlIEkvTyBwb3J0IHdpZGdldHMsIHRoZSDigJhPeHh4IEl5eXkgU3dp
+dGNoIG1peGVyc+KAmSBhbmQgdGhlIEZFLXRvLXBvcnQKcm91dGVzIGFyZSBvbiB0aGUgQVNvQyBz
+aWRlLCBhcyBpbiB0aGUgZXhpc3RpbmcgTWVkaWFUZWsgZHJpdmVycy4KClRoZSBtYWNoaW5lIGRy
+aXZlciBidWlsZHMgdGhlIEJFIGxpbmtzLCBhbmQgdGhlaXIgY29kZWMgbWFwcGluZyB1c2VzIHRo
+ZQpjb21tb24gc29jX3Nkd191dGlscyBoZWxwZXJzLCBhcyBJbnRlbCBzb2Zfc2R3IGRvZXMuCgpV
+c2VyIHNwYWNlIHNlbGVjdHMgdGhlIHJvdXRlIGJ5IHNldHRpbmcgdGhlIOKAmE94eHggSXl5eSBT
+d2l0Y2jigJkgY29udHJvbHMgYW5kCnRoZSBQREkgZGVtdXgvbXV4IHNlbGVjdC4gV2hlbiBhbiBG
+RSBvcGVucywgRFBDTSB3YWxrcyB0aGUgREFQTSBncmFwaCBmcm9tCnRoZSBGRSBEQUkgYW5kIGNv
+bm5lY3RzIHRoZSBCRSBEQUkgdGhhdCB0aGUgZW5hYmxlZCByb3V0ZXMgcmVhY2guCgoK
