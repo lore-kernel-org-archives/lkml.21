@@ -1,47 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516955;
-	b=FloPFQW9D3jsKp948q+xgu1QBD2/ctMDAfEkMtr+AJwmlESUZsA37ZuGqv7o2zkR57SN
-	 RzQTsBjyHsRMN9jZqEDhOL5PzWSAOWpdgmbsiA2GidO0fdbhUqzH+4JqmM7HooejsgPUp
-	 CrJrge6y8ZjX8+T/NW73YanHPN5KRazEY0kNc0MMHtqeDnexo0jHTkIiAwjz4D7ccU1nw
-	 JNVBpAeQ9wSbIb1g+LkJ93PZbeMDAfEuKjk4Dd2uMbppTSK7F7ZmE2B4v+nGgDjTJpH2k
-	 +Q/+ghDsFiICxtGTJ4C5vcZQaIXAKpAb9OSKRwyWt6G1HZeNdj28WMs62X2JEmMqTxg==
+	t=1797516992;
+	b=XdC8yo30Q2MOOy+Hq51Phk2QpaZWEJNA3VsILKu+/08xMNE51wp+1DzPFh+UCULSuhNv
+	 NMjoEIzVCrD567/vfw7O+aZ73JPzVBjhtJFHlOv6xK+dASb2FPHZV/KRyV76DLs2ZhU0P
+	 mx8M4SH2TG77Bsw5u3Vajv1rpC74gqWCsJY1gdvnjDiD/RVRvit4K6i9V4JCulMooyWjy
+	 8Ko6m/ZZuKdeCeb2ZnCOWlj6aALe7yEdDaet8BgDdln9My2eWF00X4mRHf/MVpgPcjCTd
+	 rpRnQt0VWxqoTshO5h9/M+E7gJtzvSnabdnJa9CZr3n04dx7KoBEQeGWpE52JA+ndAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516955;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+Ic7LyxyVm/p7ytDZpdEwBv+VUaqAJezQBPhL2f9Ba0=;
-	b=sZk7iBMKdTXl4U13m0aX3phHeac0B2p20txnSw/ruYK7xSMwRZ0LWPgtpAGnU6UhRGoE
-	 jZz0miVq+XhsT0e3L0o/KG9BpdJXVfueTe9b8fJ1qYwjhqQV52LPtbdW48ilf6lHB6LC+
-	 lhHCr5+niVwtW3U3KXHfEj8qg7V2lcuEE0Z1IuBmFL/dk+dLw6EdXrAq0d9o90tZCPQiE
-	 94syHg6nbJ12n84CaRD0eHeudSZbZzrmIXTjujFtGQ0sEDq8d29CYp1ra2HOGEWbGxH/m
-	 pxNMqWN8xLUV0sV0TDxvJQKCw9noXtP78wtbyInxQq3cWhqh33l8rBGL1LbgXF1Q6IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516992;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oAeuv8FLQRQc9oOmcQmsO6nXTH7xPLVZGkBRoJDsyZ8=;
+	b=WI4QVHHeXwSlrCZFGbohvBjhjsTnTVONgxXpYRVzbYXX4dZPzEqesvBIC5zZVzBTIMYc
+	 EuI1mlXRqVxdeQcRa6za6z0vl9UOaB5klLIJqSUcwNsnRtMWygiT0ucXPfLWC3WVrV/33
+	 I3fXpRQ9sg6ixqzFBbaULcW5cun/LEw1+RLfo7882zsPXcbyLGwN4aTX6pOjGo1yYDgXX
+	 7ESq60Hla3+Vvf9Jr/g9CDYgyS1XLAgoiH3XxOG/XhkO1LbLEQhQxAZWr7/7Cblc5thuU
+	 I0oKZjmih7xyE7xnAbmHImNRLS3LCiAjToUrabgMaFXx6zHJkapLov1Yzp9kdun78kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOJbD+E+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OFH3Kel6;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JvAJTY9A;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47351606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:15:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D151606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D151606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOJbD+E+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825041F00936;
-	Thu, 17 Dec 2026 14:15:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516954;
-	bh=+Ic7LyxyVm/p7ytDZpdEwBv+VUaqAJezQBPhL2f9Ba0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oOJbD+E+EgPltjOAc8CbMgIPnW8+ZMFc/70od99GnPpoXBY1OBS5sJXGu23JLHdHR
-	 EXNUScsAUVqKdqbgxPpYIScVoGlusqPvy6OT2VrlcpDEi+ADfVG3DIGYxUsfBihbe3
-	 B347sk4lWpSQ4rvi8oF8WzVURGbnK78iVtzPniTzBo9K3zENR/BwkT4627ryM+8Fsh
-	 pN+x/xHEh8Y9GIzgXF7EGcx69yA0zcUQ9g/22sK6QDEsFxsJkHev1AUgufiJVCanm5
-	 aQ2mZ0n8rgFQAOlkCP9NDBFb8mB6PzLAa5jtMSQKQEZ/ubkQ265pjpAR/O/toccFAj
-	 vLWvSRY6kWVXA==
-Message-ID: <5e1231d2-6a28-4d34-a607-b09a51c476b4@kernel.org>
-Date: Thu, 17 Dec 2026 15:15:48 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OFH3Kel6;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JvAJTY9A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797516991;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oAeuv8FLQRQc9oOmcQmsO6nXTH7xPLVZGkBRoJDsyZ8=;
+	b=OFH3Kel6KcbwQuHfCWVVK3qeS68FK1RvAt/tbwdCInuP1E3a5fd08SYuUPhVleZa5VFmrJ
+	SMTOr6fjPGPBV2DA9KUtOVc08oKKYHrd9ZecE+/+W4PfFCO7ajZgfCkQhEgBcaO34QAcnK
+	RcyvwH9aNKrgMw0J2w5ZK/JripwtfNQ=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-247-QKqLaiUzOsGB08oVTy56gA-1; Thu, 17 Dec 2026 14:16:29 +0000
+X-MC-Unique: QKqLaiUzOsGB08oVTy56gA-1
+X-Mimecast-MFC-AGG-ID: QKqLaiUzOsGB08oVTy56gA_1797516988
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4bbc86e1eb0so740375f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:16:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797516988; x=1798121788; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oAeuv8FLQRQc9oOmcQmsO6nXTH7xPLVZGkBRoJDsyZ8=;
+        b=JvAJTY9AnKRUkuXmLEDVryE1C31NogRIx3jNVq+PSwZrbLjqxpJylbBl98k/SXPjUb
+         JnhFueyljxRHlzGdegudwG2rxSy5M4u5abqZN5m+RLQXoZHpvCUEAQJxogCIbPMRIAv5
+         CH9bO6whs62TsBvLCBJTF9HfmzWES+FrGDMmSSw0IggBlFU784hc7IDVvnWdTLMz6iVr
+         oVAZsx7mlkHjJBsyAPVSOAtvFZUI3xytMTjVmcqPTVJ8ci0K3E80Wr3znFlTgZxPkPAQ
+         C89QTZreyeviKpfpsS+8+Cn+ZRnQx3YiQeM3PfxIjEFTxO9ewVAIRMPXFTTbaDd2GE2u
+         HGOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797516988; x=1798121788;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oAeuv8FLQRQc9oOmcQmsO6nXTH7xPLVZGkBRoJDsyZ8=;
+        b=UKOPZptZwcFvi/GoWwsA4jyEPZH2Cnm5V9uvGz0+Ua7EyErUBXu6SjvpFIWOxcZXxK
+         MHIwdBVsv1R7hywdt9T29yUZmqRDFGUKfeh7De9u1ZZuAqZ/6lhbnc7JPHGrPRj66O3H
+         vVIesSRaQ0+vinQOrNleAoIuLMEVF0h/TWfbUk2w5T3PqqWfO0k4rcY57QeJiKJHjz/l
+         2vNDbg5YqslGEGJmQ5BnUgExL7It5LoS+SCnvuEDpTO8HuDARbN5WkdjjkMiIE1mjTlJ
+         6Orn9fniaMsPC+IezRDXI/gIbdqVrJA20PdkfswVq3QQ58WwwGK14v1qUiRBecBTEF6M
+         LWlQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYSH4Br5q1e53R3uF6LOoo4uVdO1T31QMvvMr5ONmev6wGrNgkutMfsiPfZuZQGiMpuR9z20+kWZoP6JM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEiNZpmmjoPjosJl3PtDby77NsEOLU328FkigzwmGKb8Cgk/4g
+	87z0mPPQybmzqYBHZzGqDmRwaetKkApi7AUb+VBmx5qj0CqKPC9xYFzhZa5NBphlxNLVabmbrpW
+	EgGRnVOxLqZmWjUzjJqcRYNF/PkPmsOAhVz431oqfy3U0f4KXUWUQILETbJy4MYpFLA==
+X-Gm-Gg: AZFdTZe28YMRioHn91Y8DcMRqMg9akpqgLYP+ezAzuT5PbMATfy3Lvr/9x86tP0nkLs
+	3VfnXahbzpGutm9VWKTCm/+Bal5plqkHgRGox4ZJ5/txAGhH3ng7nV7pGLX+Yx7+Y/YtJt/Z5Fz
+	/7AzErHRzq3XW5Yp9p9z90CDlZxfr6dwmLe42/lBKMjOTpr1Ls0c4d8APCBuSvKs1ZHmvEGSQot
+	5VbgjjRZBYwgjd616Gkwd+FWkynCl2KAsjJleyw0KTLo8F1dUgXNa47H2VHqYeSiD8jy9IKpEiw
+	i61+fGgEALcAvejM2mlrx7sHgIpnOpyYDAUAZL40tLNrMW2ojt74sEAzCgZaMPtX0h002BG3JR3
+	HtxkZBFv7gbLObOsOonepCGhItt1JED+tgrPx++J8QBeQhf/J6SLna6fvBytGrLUcHUt0oIXpFZ
+	B5uIBL8HgrA99y3A==
+X-Received: by 2002:a5d:5f49:0:b0:4eb:3754:5c74 with SMTP id ffacd0b85a97d-4ec1b30f146mr4289729f8f.5.1797516988166;
+        Thu, 17 Dec 2026 06:16:28 -0800 (PST)
+X-Received: by 2002:a5d:5f49:0:b0:4eb:3754:5c74 with SMTP id ffacd0b85a97d-4ec1b30f146mr4289666f8f.5.1797516987749;
+        Thu, 17 Dec 2026 06:16:27 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e600sm12383529f8f.13.2026.12.17.06.16.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 06:16:27 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:16:24 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+Subject: Re: [PATCH v16 01/58] rtmutex: Pass a deadline donor change down the
+ chain
+Message-ID: <ayPuuC0FPD3LVMMV@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <fa8684fcfdd77cf35bdf3feb86ac5687a76535e3.1797258820.git.mathieu.desnoyers@efficios.com>
+ <ayFAVM6krV5w6oDw@jlelli-thinkpadt14gen4.remote.csb>
+ <fd14cc3f-67ec-4714-a9b1-034b28a6daf9@efficios.com>
+ <ayO-mwcdEeex7ks0@jlelli-thinkpadt14gen4.remote.csb>
+ <3017d71d-c317-45e7-b9d0-839a7f56aeb4@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,84 +133,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] mm/cma, crash: fix wrong reserved CMA size in log
- messages
-To: Sang-Heon Jeon <ekffu200098@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>, Baoquan He
- <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>
-Cc: Frank van der Linden <fvdl@google.com>, Jiri Bohac <jbohac@suse.cz>,
- kexec@lists.infradead.org, "Liam R. Howlett" <liam@infradead.org>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- Michal Hocko <mhocko@suse.com>, Vlastimil Babka <vbabka@kernel.org>
-References: <20261214174009.95841-1-ekffu200098@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261214174009.95841-1-ekffu200098@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3017d71d-c317-45e7-b9d0-839a7f56aeb4@efficios.com>
 
-On 12/14/26 18:39, Sang-Heon Jeon wrote:
-> Hello,
+On 17/12/26 08:44, Mathieu Desnoyers wrote:
+
+...
+
+> Can I add your Signed-off-by to it? Here is the changelog I wrote for
+> it:
+
+Sure, thanks for testing it.
+
+> sched/deadline: Do not refill a boosted owner whose donor did not change
 > 
-> cma_declare_contiguous_nid() and reserve_crashkernel_cma() print the
-> requested size, but the reserved area is rounded up to
-> CMA_MIN_ALIGNMENT_BYTES. This series makes them print the size of the
-> reserved area instead.
-> 
-> Patch 1 fixes the message in cma_declare_contiguous_nid().
+> One priority value covers all deadline tasks. So rt_mutex_setprio()
+> never returns early for a deadline task.
 
-IIUC, only patch #1 remains to be picked up, right?
+Maybe "All deadline tasks share one priority value." reads a bit
+easier.
 
-I'd do that after the merge window.
+...
 
--- 
-Cheers,
+> Fix this by returning early when the priority and the donor are both
+> unchanged. dl_donor_unchanged() makes the same choice of donor as the
 
-David
+I don't think it returns early? It takes the rq lock first and only
+skips the re-enqueue. So maybe "Fix this by skipping the re-enqueue when
+the priority and the donor are both unchanged."
+
+The rest looks good to me.
+
+...
+
+> One more thing: after 01, the kerneldoc of rt_mutex_setprio() is no
+> longer true. It says "Call site only calls if the priority of the task
+> changed.", but the chain walk now calls it at every owner of a
+> deadline-boosted chain. The comment added by the patch above says so
+> too. Do you want to update the kerneldoc, in 01 or in this patch?
+
+Good catch. I'd say in this patch. The sentence wasn't quite true for
+deadline tasks even before 01: they all share one priority, so a walk
+already calls rt_mutex_setprio() when only the deadline of the top
+waiter changes. With this patch, rt_mutex_setprio() handles a call
+where nothing changed by itself, so something like:
+
+ * Used by the rt_mutex code to implement priority inheritance
+ * logic. When the priority of the task, and for a deadline task its
+ * donor, stay the same, it only records @pi_task as the top waiter.
+
+Thanks,
+Juri
