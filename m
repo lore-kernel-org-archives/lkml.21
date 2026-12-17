@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497309;
-	b=x3ERsKCNTHK4cJhiRmKSHtdU52+cI358rbQQInN1JxeuCl3X6MR1xqgy1PhKEhL7NJyX
-	 CrtX+QWN3OVuv1haeDnfKQtR+K7BSAlUQ8SRHFdiCa/ZhJrhYjnWRT6Jrk83NfZ82nYZh
-	 zBlFO7JOKjZmu3rD86qlGr+gQ5isR42o8hAPNlaFAbtUBwe5LfOcUI2I6BSJ47WvYpHk9
-	 X3mcJ+T0jtNwLa3UN1VCaxk3oM/y3F107Y3zJaH5g1RrltYbOk1Ghzh5CwPmdN4XyuQSm
-	 4gJsIwAnXr6hzesQTkDTkRfOdjSNiIFwMtriN4UN4UrIoFbmX57g5VRtLhxRgyRqvkw==
+	t=1797497326;
+	b=hAyjmJhc2/UO9GN/WFSrwt2jX6tkNkOlBr7ot8pHkOqfa0a8dfWSY/UbFDZTcIAkiOTO
+	 Q3FOwhvEVPBM3iLdoDRcNS0G2HZmllcVqEcYYgHASvvdrjnPqLZ0TZ5JvFLWZkXouhOpM
+	 DC0rVyfpEcx1LkyZpZDDmgAfv16D9iCqVGdB/I+JWRjqwGx5Bkflfb9BRGBuJkJT1zQmm
+	 lAn7blY1XZSBMzoSs09NbMY6UeS54xiQgznbkZqcWWMuN1hac8CV5/uMKrIBpHEBukcHj
+	 6L/QEzk+aI4jkrqjCic9IxldH05ghmYJ+mGPz2HQZPC6OoF1FTZxxxBrf98qBuP7uHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497309;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=LUr+L9PX/+8piSKoIe9yj3qlnPS66x43EzHzWO72XoE=;
-	b=BI+00cI+3Cc+4Q3W2a0PjqINKCRl8vmu0Br337hSvb3baNirKxR39mMou/TluOE9XQxk
-	 4jqHErHylWZ1YZo5Gb7iITetUPhF1wnMXLDlzp2O1SggScBbz5R999HHoL1po2blXB+sa
-	 czoABW3qXxkwPn5fr9XP8sp+QO5N1zKvzx5EEKYToDv62IrU0ifCuDZeih5QNl4X0ssv8
-	 9UxDdCttosFpeGGK9ylL5rR1CYg30ZuuGmcoPpUdS2nXTmOnIICJs/BOuUqYWKcgFzzwa
-	 h7uUKskY2cOmBC6ML3XsJaGF9ui6wzG988JrZ9weRMFA1/8/LaEARH+bz+EffokZGCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497326;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 User-Agent:MIME-Version:Content-Type:X-Spamd-Result:X-Spam-Score:
+	 X-Spam-Flag:X-Spam-Level;
+	bh=8nDTK2g/ZxK1/XWJZwBQz3TuZzDsfEtvJ5KJaWlycUk=;
+	b=4Xy4tp0XKm4UVr5yDzbxo8SCP8inrG+lCViuIX4BjeQ+Bt28zfUBCkNpw+uQSDthlhcE
+	 yPk76rhMDNOrBWOXBfk2xYoJlCiODm0GbIdaYwGFuxAziv8ya3xWpSqsBrCpQVH+/7ByE
+	 bmDmnGO2UNpTyrmHbjOMc/CBcBqtfh7QRK5cbjz6JvUWCFbN/RlmpeTOTL1NtLW3Onvy8
+	 Y0hOV2O4h/rr0RZYnO4xCDQHbn7dryuNU/+r4oZgzCrebgCHxlj8vwrgkN1jraxBgl5Iq
+	 i4u/4PkWnuin3e+kANEJGYbqt4AC8muSKeTKOjmzuk+a/s0GaTetDRn4RPsJ0nfrP2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bLaxTOM4;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rmVCrxnM;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=erppJsdd;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rmVCrxnM;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=erppJsdd;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DCF606A6A2
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:48:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82DCF606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B002606A333;
+	Thu, 17 Dec 2026 08:48:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B002606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bLaxTOM4
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57fc242db57so347306b6e.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:48:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797497307; x=1798102107; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LUr+L9PX/+8piSKoIe9yj3qlnPS66x43EzHzWO72XoE=;
-        b=bLaxTOM4eQFXXWb4/Q9R5bPslGrvPnEyZIoqMdBv4x7jWuaVKuO3E45SK7MeKSaePW
-         yXWJz9NmHKBD/O1QYjzyDY7ko30nbEqXCDuZ5JpinxdPjlcxkmn1dEhLNFK70w030gDY
-         W/3HOMGCv80nFmasUzkXwFXUIJHepG3h731Kpv6MmouBW8+IAjxOZaUfcMdJCnzJDWnH
-         6dbxtTOoOnSzQeE3NZovDixOaBd3oL7H/ED00xGg9295uHL/wLUznROw4o7w5mu4KM/M
-         ZVQhP8NBXpCsm4yA7lxQGishke54EzV8MPZu9OkHjWnAjkfOi7Tbv/ueBJxiK6h6ghHG
-         DmFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797497307; x=1798102107;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LUr+L9PX/+8piSKoIe9yj3qlnPS66x43EzHzWO72XoE=;
-        b=yccnpAhH3Od1H/+OliVVLTB6PSdlXfTrP5oIb3iBfMozJxtxwR2IcHHFhbgD3kcugL
-         7iKrzjoHmRBNtLMlewcRF5FfrtOHdy68PUEhpMOdxx1sJFKlwHKddyZYy136sGse6fHR
-         ynZdqIVqll7Y7JBxUWPSYA83WJmqgn7KprTVlsniEge7HNp5X/bKDEKmgUxC0u7JgC+s
-         l18XffheYKyQropenHaYitoFS2b9i1Nn9IRvisoytIiUz1SRmieeaS8xPu3xge7JmGIG
-         7TiGAefK/6BifFhxhPkJc43nvKNH+m3F5cDnUx3UYez62jr9URyf5c3c9j5ugsHngP0X
-         rIwQ==
-X-Forwarded-Encrypted: i=1; AL+hErG7t7wX1yCdC2psAX3UV3p/Hldxqo5T28PGFaRo4gRdcOuy12CjH74yYzRUWYbYWJtVj0Bu6+CLWk38FWA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfb+7d6+KbtptT98Eso1gVQH70BxpPCQPsY6rlFn20ZtuSSEWi
-	LoOwSJ7WlFF1G0KamnArA77FBbrQDL0WSkyesHtM9XOpxuClyNsSwT6j8ZD47y5rwlIEM61+BCF
-	LcIfPNpbvJLjtyQ==
-X-Received: from iopp11.prod.google.com ([2002:a05:6602:a1eb:b0:9eb:6433:315])
- (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:179f:b0:573:4ad5:7e4d with SMTP id 5614622812f47-582730cb554mr675076b6e.35.1797497307188;
- Thu, 17 Dec 2026 00:48:27 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:47:05 +0800
-In-Reply-To: <cover.1797408126.git.powenkao@google.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rmVCrxnM;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=erppJsdd;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rmVCrxnM;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=erppJsdd
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id B3D8B22034;
+	Thu, 17 Dec 2026 08:48:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797497323; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type;
+	bh=8nDTK2g/ZxK1/XWJZwBQz3TuZzDsfEtvJ5KJaWlycUk=;
+	b=rmVCrxnM4gk0/3CSyyouN3LX6CWFJLohiY/1ZAZ/Wf7V38ujFxQMc5fNPndx0PzWMq9p3g
+	B3+QrpKx4Jq2aCPV2UjtWldP66/1NCEgJE1a4GsLl7+izE/tevgInQ8P1UWLZPZrWCC2U3
+	5B14KyATDAhH9Vx9qxyljuWBwAc7xWo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797497323;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type;
+	bh=8nDTK2g/ZxK1/XWJZwBQz3TuZzDsfEtvJ5KJaWlycUk=;
+	b=erppJsdd7GEoGp9/bI73zrV1K278ab/I+9Su/bAn6OSNIPkal+5FeFAJPG4O3XVbJWHkwv
+	6v7MiqvK56MKUhCA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797497323; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type;
+	bh=8nDTK2g/ZxK1/XWJZwBQz3TuZzDsfEtvJ5KJaWlycUk=;
+	b=rmVCrxnM4gk0/3CSyyouN3LX6CWFJLohiY/1ZAZ/Wf7V38ujFxQMc5fNPndx0PzWMq9p3g
+	B3+QrpKx4Jq2aCPV2UjtWldP66/1NCEgJE1a4GsLl7+izE/tevgInQ8P1UWLZPZrWCC2U3
+	5B14KyATDAhH9Vx9qxyljuWBwAc7xWo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797497323;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type;
+	bh=8nDTK2g/ZxK1/XWJZwBQz3TuZzDsfEtvJ5KJaWlycUk=;
+	b=erppJsdd7GEoGp9/bI73zrV1K278ab/I+9Su/bAn6OSNIPkal+5FeFAJPG4O3XVbJWHkwv
+	6v7MiqvK56MKUhCA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5C02213408;
+	Thu, 17 Dec 2026 08:48:43 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Am03EuuhI2t+MwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 17 Dec 2026 08:48:43 +0000
+Date: Thu, 17 Dec 2026 09:48:42 +0100
+Message-ID: <87o6akz40l.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Linux Sound Mailing List <linux-sound@vger.kernel.org>, Linux Kernel
+ Mailing List <linux-kernel@vger.kernel.org>
+Subject: [GIT PULL] sound fixes for 7.4
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,213 +103,96 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1797408126.git.powenkao@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <ab594db50c69d7c66cda68d35c026b8c289bac6a.1797408126.git.powenkao@google.com>
-Subject: [PATCH 5/5] scsi: ufs: core: Fix PM recovery after failed runtime resume
-From: Po-Wen Kao <powenkao@google.com>
-To: linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
-	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Brian Kao <powenkao@google.com>, stable@vger.kernel.org, 
-	Peter Wang <peter.wang@mediatek.com>, Can Guo <can.guo@oss.qualcomm.com>, 
-	John Garry <john.garry@linux.dev>, Hyeoncheol Jeong <hyenc.jeong@samsung.com>, 
-	Praveen Talari <praveen.talari@oss.qualcomm.com>, 
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, open list <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_DN_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[kernel.org,gmail.com,vger.kernel.org];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-From: Brian Kao <powenkao@google.com>
+Linus,
 
-Since commit eef1d74bf88f ("PM: runtime: Only set runtime_error on
-suspend callback failures"), a failed runtime resume leaves hba->dev or
-ufs_device_wlun in RPM_SUSPENDED with runtime_error == 0. Because of
-this, __ufshcd_wl_resume() never schedules EH (letting a later retry
-mask the failure while consumer LUNs stay stalled in blk_queue_enter()),
-W-LUN runtime PM can race with reset, and ufshcd_recover_pm_error()
-skips activating both devices and the W-LUN request_queue. Leaving
-hba->dev suspended also makes pm_runtime_get_sync(&starget->dev) re-run
-hba->dev's resume callback on an already-restored HBA and fail W-LUN
-activation with -EBUSY if it errors.
+please pull sound fixes for v7.4 from:
 
-Fix this by:
+  git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git tags/sound-7.4
 
-- Scheduling fatal EH on __ufshcd_wl_resume() failure when
-  !hba->shutting_down (after clearing pm_op_in_progress), and setting
-  hba->shutting_down under host_sem in ufshcd_remove(), matching
-  ufshcd_wl_shutdown(), so removal does not schedule or run EH.
-- Returning -EIO immediately in __ufshcd_wl_resume() while fatal EH is
-  scheduled so retries cannot mask the failure (this also intentionally
-  aborts system suspend in ufshcd_suspend_prepare()).
-- Disabling W-LUN runtime PM in ufshcd_err_handling_prepare() (with
-  check_resume = false) and re-enabling it in unprepare().
-- Activating suspended hba->dev in ufshcd_recover_pm_error() via
-  disable/pm_runtime_set_active()/enable while holding its parent active
-  (when RPM is enabled), activating suspended W-LUN, resuming its queue
-  via blk_pre_runtime_resume() and blk_post_runtime_resume() (since
-  pm_runtime_set_active() skips sdev_runtime_resume(), leaving it
-  pm_only), and waking consumer LUNs. Standalone ufshcd_runtime_resume()
-  failures are left to new I/O retries because runtime_error remains 0.
+The topmost commit is 48f4c2276a92de7f89ecd1dd1c6609bd20658ed3
 
-Fixes: eef1d74bf88f ("PM: runtime: Only set runtime_error on suspend callback failures")
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Brian Kao <powenkao@google.com>
+----------------------------------------------------------------
+
+sound fixes for 7.4
+
+Hopefully a final batch for 7.4, just a handful small device-specific
+fixes, mostly quirks and fix-ups.
+
+* HD-audio:
+- Mute and micmute LED quirks for HP Laptop 15s and EliteBook 6 G2a
+
+* ASoC:
+- Fix volume limit calculation for SX controls
+- fsl_sai: Enter cache-only mode before disabling clocks
+- Intel / SoundWire: RT722 SDCA support on RPL, quirk for HP OMEN 16,
+  and CS42L43 headphone volume limit on ASUS Zenbook S14
+- AMD: Quirks and DMI overrides for Acer Aspire AG14-21P, Huawei
+  BOM-WXX9, and MSI Claw A8
+
+----------------------------------------------------------------
+
+Avishek Sen (1):
+      ALSA: hda/realtek: Add mute LED quirk for HP Laptop 15s-gr0xxx
+
+Bard Liao (2):
+      ASoC: Intel: soc-acpi-intel-rpl-match: add rt722 l0 support
+      ASoC: Intel: sof_sdw: Add quirk for HP OMEN 16 board 8A4D
+
+Clark Wallace (1):
+      ASoC: amd: yc: Add DMI quirk for Acer Aspire AG14-21P
+
+Derek J. Clark (1):
+      ASoC: amd: acp-config: Add DMI override for MSI Claw A8 BZ2EM
+
+James Fu (1):
+      ALSA: hda/realtek: Add micmute LED quirk for HP EliteBook 6 G2a
+
+Maciej Strozek (2):
+      ASoC: ops: Fix volume limit for SX controls
+      ASoC: sdw_utils: cs42l43: Limit headphone volume on ASUS UX5406AA
+
+Shengjiu Wang (1):
+      ASoC: fsl_sai: Enter cache-only mode before disabling clocks
+
+Valery Teslenko (1):
+      ASoC: amd: acp3x-es83xx: Add HP GPIO active-low quirk for Huawei BOM-WXX9
+
 ---
-Note: relies at runtime on commit 657d7c48b84f ("block: Keep RPM_ACTIVE
-in blk_pre_runtime_resume() when already active") (v7.4-rc4, Cc: stable
-# v7.3+) to avoid a second blk_clear_pm_only() on retried resume.
-
- drivers/ufs/core/ufshcd.c | 68 ++++++++++++++++++++++++++++++---------
- 1 file changed, 52 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 5ebfb43ab467..b4c0c1536bd0 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -6891,6 +6891,8 @@ static void ufshcd_err_handling_prepare(struct ufs_hba *hba)
- 	 */
- 	pm_runtime_get_sync(hba->dev);
- 	ufshcd_rpm_get_sync(hba);
-+	/* Skip pending resume before reset. */
-+	__pm_runtime_disable(&hba->ufs_device_wlun->sdev_gendev, false);
- 	if (pm_runtime_status_suspended(&hba->ufs_device_wlun->sdev_gendev) ||
- 	    hba->is_sys_suspended) {
- 		enum ufs_pm_op pm_op;
-@@ -6934,6 +6936,7 @@ static void ufshcd_err_handling_unprepare(struct ufs_hba *hba)
- 	ufshcd_release(hba);
- 	if (ufshcd_is_clkscaling_supported(hba))
- 		ufshcd_clk_scaling_suspend(hba, false);
-+	pm_runtime_enable(&hba->ufs_device_wlun->sdev_gendev);
- 	ufshcd_rpm_put(hba);
- 	pm_runtime_put(hba->dev);
- }
-@@ -6951,6 +6954,7 @@ static inline bool ufshcd_err_handling_should_stop(struct ufs_hba *hba)
- static void ufshcd_recover_pm_error(struct ufs_hba *hba)
- {
- 	struct scsi_target *starget = hba->ufs_device_wlun->sdev_target;
-+	struct device *wlun_dev = &hba->ufs_device_wlun->sdev_gendev;
- 	struct Scsi_Host *shost = hba->host;
- 	struct scsi_device *sdev;
- 	struct request_queue *q;
-@@ -6959,27 +6963,48 @@ static void ufshcd_recover_pm_error(struct ufs_hba *hba)
- 	hba->is_sys_suspended = false;
- 
- 	/*
--	 * Ensure the parent's error status is cleared before proceeding
--	 * to the child, as the parent must be active to activate the child.
-+	 * Ensure the parent's error or suspended status is cleared before
-+	 * proceeding to the child, as the parent must be active to activate
-+	 * the child. A failed runtime resume leaves RPM_SUSPENDED with
-+	 * runtime_error == 0.
- 	 */
--	if (hba->dev->power.runtime_error) {
--		/* hba->dev has no functional parent thus simplily set RPM_ACTIVE */
--		pm_runtime_set_active(hba->dev);
--		resume_sdev_queues = true;
-+	if (hba->dev->power.runtime_error ||
-+	    !pm_runtime_active(hba->dev)) {
-+		struct device *parent = hba->dev->parent;
-+
-+		if (parent)
-+			pm_runtime_get_sync(parent);
-+		__pm_runtime_disable(hba->dev, false);
-+		if (!pm_runtime_set_active(hba->dev))
-+			resume_sdev_queues = true;
-+		pm_runtime_enable(hba->dev);
-+		if (parent)
-+			pm_runtime_put_sync(parent);
- 	}
- 
--	if (hba->ufs_device_wlun->sdev_gendev.power.runtime_error) {
-+	if (wlun_dev->power.runtime_error ||
-+	    pm_runtime_status_suspended(wlun_dev)) {
-+		int ret;
-+
- 		/*
- 		 * starget, parent of wlun, might be suspended if wlun resume failed.
- 		 * Make sure parent is resumed before set child (wlun) active.
-+		 * W-LUN runtime PM is already disabled by prepare().
- 		 */
- 		pm_runtime_get_sync(&starget->dev);
--		pm_runtime_set_active(&hba->ufs_device_wlun->sdev_gendev);
-+		ret = pm_runtime_set_active(wlun_dev);
- 		pm_runtime_put_sync(&starget->dev);
--		resume_sdev_queues = true;
-+		if (!ret) {
-+			q = hba->ufs_device_wlun->request_queue;
-+			if (q->rpm_status != RPM_ACTIVE) {
-+				blk_pre_runtime_resume(q);
-+				blk_post_runtime_resume(q);
-+			}
-+			resume_sdev_queues = true;
-+		}
- 	}
- 
--	if (!pm_runtime_status_suspended(&hba->ufs_device_wlun->sdev_gendev)) {
-+	if (!pm_runtime_status_suspended(wlun_dev)) {
- 		if (hba->dev_info.b_rpm_dev_flush_capable) {
- 			hba->dev_info.b_rpm_dev_flush_capable = false;
- 			cancel_delayed_work(&hba->rpm_dev_flush_recheck_work);
-@@ -6988,10 +7013,10 @@ static void ufshcd_recover_pm_error(struct ufs_hba *hba)
- 	}
- 
- 	/*
--	 * If wlun device had runtime error, we also need to resume those
--	 * consumer scsi devices in case any of them has failed to be
--	 * resumed due to supplier runtime resume failure. This is to unblock
--	 * blk_queue_enter in case there are bios waiting inside it.
-+	 * If wlun device had runtime error or stayed suspended, we also need
-+	 * to resume those consumer scsi devices in case any of them has failed
-+	 * to be resumed due to supplier runtime resume failure. This is to
-+	 * unblock blk_queue_enter in case there are bios waiting inside it.
- 	 */
- 	if (resume_sdev_queues) {
- 		shost_for_each_device(sdev, shost) {
-@@ -10607,6 +10632,10 @@ static int __ufshcd_wl_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
- 	int ret;
- 	enum uic_link_state old_link_state = hba->uic_link_state;
- 
-+	/* Fail retries fast while runtime_error is 0; fatal EH recovers PM. */
-+	if (hba->ufshcd_state == UFSHCD_STATE_EH_SCHEDULED_FATAL)
-+		return -EIO;
-+
- 	WRITE_ONCE(hba->pm_op_in_progress, true);
- 
- 	/*
-@@ -10694,8 +10723,6 @@ static int __ufshcd_wl_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
- 	ufshcd_vops_suspend(hba, pm_op, PRE_CHANGE);
- 	ufshcd_vops_suspend(hba, pm_op, POST_CHANGE);
- out:
--	if (ret)
--		ufshcd_update_evt_hist(hba, UFS_EVT_WL_RES_ERR, (u32)ret);
- 	/*
- 	 * Keep clock gating suspended (and the suspend hold paired with the
- 	 * suspended W-LUN) across any failed resume (both runtime and system
-@@ -10704,6 +10731,11 @@ static int __ufshcd_wl_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
- 	if (!ret)
- 		ufshcd_clk_gating_resume(hba);
- 	WRITE_ONCE(hba->pm_op_in_progress, false);
-+	if (ret) {
-+		ufshcd_update_evt_hist(hba, UFS_EVT_WL_RES_ERR, (u32)ret);
-+		if (!hba->shutting_down)
-+			ufshcd_force_error_recovery(hba);
-+	}
- 	return ret;
- }
- 
-@@ -11044,6 +11076,10 @@ static void ufshcd_wl_shutdown(struct scsi_device *sdev)
-  */
- void ufshcd_remove(struct ufs_hba *hba)
- {
-+	down(&hba->host_sem);
-+	hba->shutting_down = true;
-+	up(&hba->host_sem);
-+
- 	if (hba->ufs_device_wlun)
- 		ufshcd_rpm_get_sync(hba);
- 	ufs_hwmon_remove(hba);
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+ sound/hda/codecs/realtek/alc269.c                 |  5 +++
+ sound/soc/amd/acp-config.c                        |  7 ++++
+ sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c     |  6 ++-
+ sound/soc/amd/yc/acp6x-mach.c                     |  7 ++++
+ sound/soc/fsl/fsl_sai.c                           |  5 ++-
+ sound/soc/intel/boards/sof_sdw.c                  | 10 +++++
+ sound/soc/intel/common/soc-acpi-intel-rpl-match.c | 45 +++++++++++++++++++++++
+ sound/soc/sdw_utils/soc_sdw_cs42l43.c             | 11 ++++++
+ sound/soc/soc-ops.c                               |  9 ++++-
+ 9 files changed, 100 insertions(+), 5 deletions(-)
 
