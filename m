@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533859;
-	b=JcUvb8NTjYQS6vV4DvQPaIFk1zsaSptmzEEXwDILj+DbH3TNZBwFYcsbZ/Odmj3KJkva
-	 I3PKISCDSk0OOakaBAm5PzUq1GIOPAwnp3m9l3bPLTgzmvdy9VHvoHx514dy51Wb3vUAt
-	 sBljjPj+LKjtqHYFgIlD0dRa3ifvByznV2iGNXVAoRsv+ISs4+cWKZB+zFpIhsbPSb7Hi
-	 5ciN8lVt/t4zGSA0Mh/YIaETjNDGq2FtglIDL9Fvn1yajeL03GhCkVlapuRoi6BW9nnvC
-	 kAAmiOExFV8Z05bdv0zd04yh3qvk4sQlKBQtNnHdb2yTxjd7Sl7PGhz8NlxsnuwPpgg==
+	t=1797533884;
+	b=O6F4c80/9huuYJrqZ7rjs2qxEWnqBbyLyt4DajPobgvXpj5X9GRX26jLYCsvHFqGyL/1
+	 G3kOhgvuoRk0LH8WNLo5sm5fH1Rvnn72CXFVKaj/VIvN9l2TdfvgkvLzno/WHHQBXIxFi
+	 XRu7laeDo+fUt3NMegH7nqyjnKIPFlHIrhz7tnSdYXhdN4bTLL7KvpHVZD0Q2kFpl314s
+	 uWegNRFzZX6y90ln0eab+r9kXHgAMeZFYwi4T+Zbqlo+3bWxHj+5E6DmjBQTOCZruL8UX
+	 e9Ir7izMPgqDcx8dVjCDvcANfvncYg1sX5xmGKV2BEGXpK5hNxT6ww3PsETTn6n95nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533859;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SW54VRKgWle8JWFmtFma+ELy417oxA7Oiaq1WPLMCqY=;
-	b=PLm/9KxHBhRsI8qvde8C/a5dWRzAmsQE12WHYG+sOMQQMEp5yxzcMvi9VDsHP5nymQOT
-	 ZZcGJkQ1sD6RjDXlo7nIOtXymC8DuBSwxxIFXrqJOn2vOFHAKiyvY/otKRjMhvcSvTMD0
-	 S6sWo0FLjcESEaMETjr46mmjar8xhDRqOcBUNeHtQlNc9cOPK14vgidS5wLPeDudwNSoI
-	 XOdwqBDVLJ6xd61DXfCbwRHvp+c/98+qcIGHPvOBtTxjDGvgFVbMqAkisKAb31nzGjaev
-	 rJyX4xMTbYR4m6IA2c5VJwMovuiSDubnykDDpXhER2GqttbiUaQFOa11bfCODteEC2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533884;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
+	b=Sw96e6UpC88z7r3em32Je4CKM7eqc1thJP4NggxV9oDNoaAUJhmeQcTlGYEO9SInB57g
+	 oUcSADkdDFl4aHwasCIUt5v1w45sTtSb7t3oz7kMHALrlSDjvv2Hrhz5kQzwIkXs5zNYW
+	 q+s2MiC4dUCvw2kqxJn0xl4QQAe8zlIVIEKQ4f/7vhK6NRv4B4GjOJZ2FPFBn3eYyn+nh
+	 LmmGwvCKsTZ/yjNerlAoIHtmLXSPAvpFOFBrjQJrMHu9KJAoXB+tx8G8D+7Ecml1OZo3n
+	 Dq+D9vyT9NCUzXL4A4fPQ5gin4Iz+HKP2FgwoU+XIEHMxj4FtQkFKockyMaHhsAboxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNFW978F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmoBESF6;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C0F3606A31D;
-	Thu, 17 Dec 2026 18:57:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC9F606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:58:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDC9F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNFW978F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F36E81F000D9;
-	Thu, 17 Dec 2026 18:57:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533859;
-	bh=SW54VRKgWle8JWFmtFma+ELy417oxA7Oiaq1WPLMCqY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MNFW978FiERfcIZ8GmYHDs2WQ2TH+/t5KgOh1x7ikhRdKnyDuC4Qp34reul6jf4VW
-	 VkeT3yOsVMzrmvAI4wmeP+LZ7tB1T3jHAZh18NgcSEHcBsNWLFUC2Z5dFl6WAtOZhL
-	 M7L2Hd6ptyyc166CCmD7dXCGQIwgBjFJ6NYi49X09ObDmY7igMFxkv7wFQigAjl3wz
-	 OkvFc/zo4GM6UklremV81Ma4y4yZjUrcNyLPo81dWylHZ+vqPggP73SAKA/UbA4v/i
-	 bAMB1VMcaSOB2BNNcX0TUzXRujUKsQJfCv9GfrzwAhV3D8VqTUq0cJJYAhVqfKUO7n
-	 MeLhuahbUty3Q==
-Message-ID: <sashiko-outbox-275965@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 7/8] selftests/futex: Wait for the waiter to block in
- futex_wait and futex_waitv
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261217184253.949709-8-mathieu.desnoyers@efficios.com>
-References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
- <20261217184253.949709-8-mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmoBESF6
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9308eafb465so275230285a.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:58:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797533883; x=1798138683; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
+        b=dmoBESF6OFyeaN6SuPv6fjsmRl7G2Msc/6KDADNX5aTSG91j1qiFnzR8RBh9waZ4z3
+         9jTMto9DzWQs5kzAZpQDBq/KcTdcKutLInafRD5h4Z05N7FiVUzrln57Ep/F5r+lHrVw
+         ADCeVbe7/XfzoYoxY6UNuxMUOaq4pFVMlzG56XfBB33sr2aQEfFd04QbKGs6CQODie+c
+         PzFWxhJ1i8JJIioVRdAZRIC1XhJbZ6M2fMmAQUAIg8VahQayyXh3F4DWGPeyhn1xJzMO
+         ijDI8yyWjpa1bDxTYW1rI4s6stUk3ZJoXazdonCqmPwh4LK3HigzzHYlIG0+FWscCCWZ
+         ZBSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533883; x=1798138683;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
+        b=A4wj/D4Sz+9RYydZMHfwiV7F8h8piUhlyM0py9KY6cZ6BG9VzM9jDB7fw1EEOc0Fol
+         8v16j3WLG71A5+SaovNq0LV01wGd9ZWkxFeGAGyIuDllvq5RrbB2NGcdZLPn34Qh6hq9
+         ISzzuFD03eOsv5557KPOlejpqQFH8vFlptxE+Z3WD+LCvQRaKz0zKpNsfOk/WPyR6kuV
+         a3eSg7pb/2G18XKET9gALZDiE4MISkfqb/X98eA33d/1aRi4+/TACtgMwOp2ORM1X/QG
+         cockwEuBiCmsAUpb0kbPweRi2N7wFZPd0QYyRzpm5U3SzocKr9HVqI4ckBCtuiNu+fU3
+         U/4Q==
+X-Forwarded-Encrypted: i=1; AL+hErH4S5YOPQOHUehEj8oJ7tkvW3VzfKaFG8Iq8po7CpXMgANnjKeGDbDOTjNukySdVNdanfzXCXS3rsGAQPE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOJb0tvaTRF6ATgVdGKBbnv0Mu0PYbwffNOM9eCp1ZgxchgHPd
+	zdZ3Ed5K/BhUzNfILbpm+KcseA+e4ubHjY8xFRCf+H+yVllG42vUztizO6DbEGAWhcdFvuRkYYa
+	jV0FCQQtHFU+F3eUotB+r/w==
+X-Received: from qvqh4.prod.google.com ([2002:a0c:fca4:0:b0:921:db34:3254])
+ (user=madhavadas job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:a2d7:10b0:94d:81c9:82c5 with SMTP id af79cd13be357-94f1307d5a7mr391773185a.48.1797533882661;
+ Thu, 17 Dec 2026 10:58:02 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:57:55 +0000
+In-Reply-To: <20261217185756.3837321-1-madhavadas@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,95 +78,146 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 18:57:38 +0000
+Mime-Version: 1.0
+References: <20261217185756.3837321-1-madhavadas@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217185756.3837321-2-madhavadas@google.com>
+Subject: [PATCH v3 1/2] usb: typec: ucsi: Handle GET_ERROR_STATUS as a bitmask
+From: Madhavadas Pottekkat <madhavadas@google.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Benson Leung <bleung@chromium.org>, Andrei Kuchynski <akuchynski@chromium.org>, 
+	Madhavadas Pottekkat <madhavadas@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] selftests/futex: duplicate waiter sync in futex_wake_blocked()
-- [Low] selftests/futex: early timeout truncation in
-  futex_wake_blocked()
---
+Per the UCSI specification, the Error Information field returned by
+GET_ERROR_STATUS is a 16-bit bitmask rather than a single enum value,
+and a PPM may set multiple error bits simultaneously (for example,
+UCSI_ERROR_OVERCURRENT | UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90).
 
-commit 026dd2ca7c8f7b407fde68ff8d39210b3dc9b0b2
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+ucsi_read_error() currently evaluates the returned value with a scalar
+switch statement. When multiple error bits are set, execution falls
+through to the default branch, logging "unknown error" and returning
+-EIO instead of reporting each set condition and returning an
+appropriate error code such as -ECOMM.
 
-selftests/futex: Wait for the waiter to block in futex_wait and futex_waitv
+Evaluate all defined UCSI_ERROR_* bits with bitwise checks so every
+active condition is logged, specific errno mappings (-EINVAL, -EPERM,
+-EOPNOTSUPP, -ECOMM, -EPROTO) are preserved for both single-bit and
+composite error masks, and zero or unknown error bits are logged at the
+end before returning.
 
-This commit adds a futex_wake_blocked() polling helper and updates the
-futex_wait and futex_waitv selftests to use it instead of a fixed 10ms
-sleep, while also joining the waiter thread in futex_waitv.
+Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
+Cc: stable@vger.kernel.org
+Assisted-by: Google Gemini
+Signed-off-by: Madhavadas Pottekkat <madhavadas@google.com>
+---
+ drivers/usb/typec/ucsi/ucsi.c | 74 +++++++++++++++++++----------------
+ 1 file changed, 41 insertions(+), 33 deletions(-)
 
-> diff --git a/tools/testing/selftests/futex/include/futextest.h b/tools/te=
-sting/selftests/futex/include/futextest.h
-> index df33f31d69940..bc76b5a2dbadc 100644
-> --- a/tools/testing/selftests/futex/include/futextest.h
-> +++ b/tools/testing/selftests/futex/include/futextest.h
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 9e453d216c16..dbf3a80c9561 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -168,6 +168,21 @@ static int ucsi_run_command(struct ucsi *ucsi, u64 command, u32 *cci,
+ 
+ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+ {
++	const u16 driver_bug_errors = UCSI_ERROR_INVALID_CON_NUM |
++				      UCSI_ERROR_UNREGONIZED_CMD |
++				      UCSI_ERROR_INVALID_CMD_ARGUMENT;
++	const u16 known_errors = driver_bug_errors |
++				 UCSI_ERROR_INCOMPATIBLE_PARTNER |
++				 UCSI_ERROR_CC_COMMUNICATION_ERR |
++				 UCSI_ERROR_DEAD_BATTERY |
++				 UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL |
++				 UCSI_ERROR_OVERCURRENT |
++				 UCSI_ERROR_PARTNER_REJECTED_SWAP |
++				 UCSI_ERROR_HARD_RESET |
++				 UCSI_ERROR_PPM_POLICY_CONFLICT |
++				 UCSI_ERROR_SWAP_REJECTED |
++				 UCSI_ERROR_REVERSE_CURRENT_PROTECTION |
++				 UCSI_ERROR_SET_SINK_PATH_REJECTED;
+ 	u64 command;
+ 	u16 error;
+ 	u32 cci;
+@@ -179,49 +194,42 @@ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	switch (error) {
+-	case UCSI_ERROR_INCOMPATIBLE_PARTNER:
+-		return -EOPNOTSUPP;
+-	case UCSI_ERROR_CC_COMMUNICATION_ERR:
+-		return -ECOMM;
+-	case UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL:
+-		return -EPROTO;
+-	case UCSI_ERROR_DEAD_BATTERY:
+-		dev_warn(ucsi->dev, "Dead battery condition!\n");
+-		return -EPERM;
+-	case UCSI_ERROR_INVALID_CON_NUM:
+-	case UCSI_ERROR_UNREGONIZED_CMD:
+-	case UCSI_ERROR_INVALID_CMD_ARGUMENT:
++	if (error & driver_bug_errors)
+ 		dev_err(ucsi->dev, "possible UCSI driver bug %u\n", error);
+-		return -EINVAL;
+-	case UCSI_ERROR_OVERCURRENT:
++	if (error & UCSI_ERROR_DEAD_BATTERY)
++		dev_warn(ucsi->dev, "Dead battery condition!\n");
++	if (error & UCSI_ERROR_OVERCURRENT)
+ 		dev_warn(ucsi->dev, "Overcurrent condition\n");
+-		break;
+-	case UCSI_ERROR_PARTNER_REJECTED_SWAP:
++	if (error & UCSI_ERROR_PARTNER_REJECTED_SWAP)
+ 		dev_warn(ucsi->dev, "Partner rejected swap\n");
+-		break;
+-	case UCSI_ERROR_HARD_RESET:
++	if (error & UCSI_ERROR_HARD_RESET)
+ 		dev_warn(ucsi->dev, "Hard reset occurred\n");
+-		break;
+-	case UCSI_ERROR_PPM_POLICY_CONFLICT:
++	if (error & UCSI_ERROR_PPM_POLICY_CONFLICT)
+ 		dev_warn(ucsi->dev, "PPM Policy conflict\n");
+-		break;
+-	case UCSI_ERROR_SWAP_REJECTED:
++	if (error & UCSI_ERROR_SWAP_REJECTED)
+ 		dev_warn(ucsi->dev, "Swap rejected\n");
+-		break;
+-	case UCSI_ERROR_REVERSE_CURRENT_PROTECTION:
++	if (error & UCSI_ERROR_REVERSE_CURRENT_PROTECTION)
+ 		dev_warn(ucsi->dev, "Reverse Current Protection detected\n");
+-		break;
+-	case UCSI_ERROR_SET_SINK_PATH_REJECTED:
++	if (error & UCSI_ERROR_SET_SINK_PATH_REJECTED)
+ 		dev_warn(ucsi->dev, "Set Sink Path rejected\n");
+-		break;
+-	case UCSI_ERROR_UNDEFINED:
+-	default:
++
++	if (error & driver_bug_errors)
++		ret = -EINVAL;
++	else if (error & UCSI_ERROR_DEAD_BATTERY)
++		ret = -EPERM;
++	else if (error & UCSI_ERROR_INCOMPATIBLE_PARTNER)
++		ret = -EOPNOTSUPP;
++	else if (error & UCSI_ERROR_CC_COMMUNICATION_ERR)
++		ret = -ECOMM;
++	else if (error & UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL)
++		ret = -EPROTO;
++	else
++		ret = -EIO;
++
++	if (!error || (error & ~known_errors))
+ 		dev_err(ucsi->dev, "unknown error %u\n", error);
+-		break;
+-	}
+ 
+-	return -EIO;
++	return ret;
+ }
+ 
+ static int ucsi_send_command_common(struct ucsi *ucsi, u64 cmd,
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
-[ ... ]
-
-> @@ -118,6 +119,34 @@ futex_wake(futex_t *uaddr, int nr_wake, int opflags)
->  	return futex(uaddr, FUTEX_WAKE, nr_wake, NULL, NULL, 0, opflags);
->  }
-> =20
-> +/**
-> + * futex_wake_blocked() - wake one task once it is blocked on uaddr
-> + * @timeout_ms:	how long to wait for a task to block, in milliseconds
-> + *
-> + * A thread that was just started may not be blocked on uaddr yet. Call
-> + * futex_wake() every millisecond until it wakes a task or fails, or unt=
-il
-> + * @timeout_ms have passed on CLOCK_MONOTONIC. Return 1 if it woke a tas=
-k,
-> + * 0 on timeout, or -1 with errno set.
-> + */
-> +static inline int
-> +futex_wake_blocked(futex_t *uaddr, int opflags, int timeout_ms)
-> +{
-
-[Severity: Low]
-Could futex_wait.c and futex_waitv.c reuse the existing helpers in
-tools/testing/selftests/futex/include/futex_thread.h instead of adding
-futex_wake_blocked()?
-
-Commit 6c4a1b972643 ("selftests/futex: Provide thread creation and
-synchronization helpers") added futex_thread_create(),
-futex_wait_for_thread(), and futex_thread_destroy() for this pattern.
-
-Both futex_wait() and futex_waitv() sleep in kernel functions whose wchan
-starts with "futex", and futex_thread_destroy() already calls
-pthread_join().  Extending futex_thread.h to allow a longer timeout on
-loaded systems would avoid maintaining a second polling helper.
-
-> +	struct timespec start, now;
-> +	int res;
-> +
-> +	clock_gettime(CLOCK_MONOTONIC, &start);
-> +	for (;;) {
-> +		res =3D futex_wake(uaddr, 1, opflags);
-> +		if (res)
-> +			return res;
-> +		clock_gettime(CLOCK_MONOTONIC, &now);
-> +		if ((now.tv_sec - start.tv_sec) * 1000 +
-> +		    (now.tv_nsec - start.tv_nsec) / 1000000 >=3D timeout_ms)
-> +			return res;
-> +		usleep(1000);
-> +	}
-> +}
-
-[Severity: Low]
-Can this timeout check return early when now.tv_nsec is less than
-start.tv_nsec?
-
-In C, signed integer division truncates toward zero, so a negative
-(now.tv_nsec - start.tv_nsec) / 1000000 overcounts elapsed time by up to
-1 ms.  For example, with start { 10, 500000001 } and now { 15, 500000000 }
-(4999.999999 ms elapsed), it evaluates to 5000 + 0 >=3D 5000 and returns 0.
-
-A caller passing timeout_ms =3D 1 can time out after 1 ns without sleeping.
-Computing elapsed time in 64-bit nanoseconds or precomputing a normalized
-deadline timespec avoids the truncation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184253.9497=
-09-1-mathieu.desnoyers@efficios.com?part=3D7
