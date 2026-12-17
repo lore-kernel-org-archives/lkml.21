@@ -1,73 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.35
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797526436;
-	b=gXFQ5EZidNy61VC86ylsJfDCAAS0sd2InUdAETd/OWtXcw2MQpLzXH/+oWglvmKbrI/1
-	 tboW57cDcmUEDSQNDUxGQ0+K0hk32y2hpSyNKFM/6Ptloq+iHRheOb7Tmme3c2RflaC0T
-	 KiHVXODC+HjKo2YQWoojHoSN4hP0P+oYsJdIAHDFVimG9+F615yzXrNzSjqYRcQ35TO7s
-	 rk6nF9HwxIpMdt/tZj1GPTwbDrJdJq17ehV8d1Ux9rhlXDbgfC46XurzGfnKKm7cx8MPQ
-	 4lxUZVNFcz7EtaduCnANZaDbJYsOiIJxf127qxb5g1XhcITMyFV0Jfg3VITRWM3Gf0w==
+	t=1797526441;
+	b=TA2IYiGBd3MYjIhu54t/BO1dSUjTJf7/fOaoCJmfAnR5v60xx+Hv05hE2nDjT6DwZK5m
+	 JLt3yTa94YcubrHQ9Bndsg5tFFVIaOA5ysXOWMTZ9No4NjSR1keH2idhIJu8u8M9lgMtu
+	 rL/xOGaBnMmmqEeN8zIAYCCpw9yuj20OBhJtH5wuhLKeNyJf3FL/484pI2gMQMdoNKS3v
+	 5Yg5bfhLsJe4jp9Zsmm1wsIarriiXFw3YpcXzN2q3GmfeAXDDU3xMsgdbpljfmDSug0PY
+	 d6EOQLi1y+wKr/XEBpY3Q7nC4QzRQpq24ZZqXhUpKgGLIzOjcsNFealJwjnEDTsEFOw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526436;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=XWFKifV9MfE1cSl9o4QofpDWFzZrBkZAUnrKSzLZIJc=;
-	b=0VW2Guevy5n2VdPLqTDNo0ZPeNvQhlwOvMaFdHE/Qjesw5Vawxy1wabJeRcAplLNC/rW
-	 SYv3A6ZbRnERbOG5Iw0UGsCXJeIi0jveAvfQ64I9+2n3L02WSWvNfc7mXRU6nb8LaPZaA
-	 Nz/QX2Ku/+x+0Ia3d4mvekkepcHpDaHlF7rxNh49a51DnzifrxNPpuJvIOhxCKVKJZzAz
-	 3Gt6uSqPwmFxGkOv+oPaW+j06waVKK7zCpin5zkCSIFQRMnOfzUee0XBDcnXce/l7qvRV
-	 luTx3Oxzs6soLLKuxR/L42CfAQaOU0NTxUBaikTesJzIYFcJtu7XiZA+4eYeHWBY+1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526441;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2a809+MEKsN6zWuG+HDrFK5EUIgMe8BsgntE2yU0U3E=;
+	b=ps4B6e7dlG1QkP1DBsbW+sKw63sFt1/IoZZgAYDBdsyUeNs1FXfo6skV1UVy2M9222XK
+	 Kr8xTwpQhnqRq6IUJLBYO7eR1Q6wcEc7iljzBlERz8Ux42CecFC50F2rq3whuhIh6gVcQ
+	 k8V3KvLxa1aFanoKzE4v61naBi0lrAW5ZW9E4Wnj7pbEPJYIVUwyI/AKthTx44zu4mLBK
+	 /VhSy4X4BC8UmqNjPgXxBW0cBDINkERF1e2V26sf3alxgXSI+u3LqKOarOxkb823DBfjw
+	 de1oNjJvWR9FIqgUnKuWivuJDh0pKnfmEOktR6LUaoxWOEPpGYa05VNAxwrhUJ2nw9Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dyMByq1Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lItqSNkC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.35
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011035.outbound.protection.outlook.com [40.107.208.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526D8606A31D;
-	Thu, 17 Dec 2026 16:53:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 526D8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9BD606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:54:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A9BD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dyMByq1Z
-ARC-Seal: i=1; a=rsa-sha256; t=1797526405; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Ya/EOPCK/SvuLlwuusN1/BjeXvysQBjpDnvfrVGhY4PnU6PEyJWG+5DR1Jrcn84oqn2OBQUhXg/VB/kNQnrgmsiUxp62yiKcODnmPFt5/lLCZsieFyD/ixGedzYBNRLeLrOEvYg5DHqwviKCeRQQDS7joqJTKxQhSNXOl+wKDRU=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797526405; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=XWFKifV9MfE1cSl9o4QofpDWFzZrBkZAUnrKSzLZIJc=; 
-	b=FsD9FKYCixJAh3WNZOWse449tpW2aQovRnEN3g2979jsnW6MM8uz1OUAH62Qy6+dqq500ZYN+izYACMuqU4NEoSnWM2PDyOhYeT8gD/JZOjTrET15ZflWs7zwM5UosKVEjTsJ35RzFn1O51SrARjA2Jd3lNjQQcRoykdB6Y9wRY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=dyMByq1ZwPlUyzj2655AzMUpKcfO0L7An60cgCabk5w32pmMUDAFklabX8iN8IYAj+ulkH/2I9jrDbxzfWgXd8kfFY/RkXq8hvJlAdomM2x50tbKpJhA6EojJ79jBmiwgZ+lPGPV3EQ41axYX5nOrNdOywGeh9KGwFLtIq514wg=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=XWFKifV9MfE1cSl9o4QofpDWFzZrBkZAUnrKSzLZIJc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797526404219499.2942381625868;
-	Thu, 17 Dec 2026 08:53:24 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Matthew Brost <matthew.brost@intel.com>,
- Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>,
- Christian =?UTF-8?B?S8O2bmln?= <ckoenig.leichtzumerken@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Boris Brezillon <boris.brezillon@collabora.com>,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, phasta@kernel.org
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
-Subject:
- Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during teardown
-Date: Thu, 17 Dec 2026 17:53:18 +0100
-Message-ID: <LbUgZsVORuuoWKAUIr3UGQ@collabora.com>
-In-Reply-To: <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
-References:
- <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
- <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
- <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lItqSNkC
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VwBCYe1r//5Q3v7U6FTbcNTWxt3r2Cuy/p/PZ9fik7i8mNddcaLfwXMKvDNY0FIM5EYTzMf1suNVN+xRAfM6ioQqtdah+pasucLWlx5pc1gf0DJn9OdyYFIzWBWNQfChA+8bj29EdNXybEwQD7RRpbIBvQl0nPP9bFi1cArTiKwm8jFbQW8MTH4JQMBkFihixvnqFxZpwU6IeDAapmfzih+aloUgpw4M0UsaPJvYhungdHpNh4m98vN+3+B3JggBaepU2flrYnwTh7yu738rm4lYYKn45ukGzgFnXOqUusP7SX8ezqM+x6kvUEXlGkm5NH2ahCiPyGuHwSqegPV4MQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2a809+MEKsN6zWuG+HDrFK5EUIgMe8BsgntE2yU0U3E=;
+ b=m53ayEGqdwJI7VATq+X6jj2POHAFvuI64DxJU2Q9xcpAneqy/Y5aVVQZ8lX2v2j8/mSRTU6ROwLZ9775eS7n1OK1XRqMPAmo4URP0iBqe4rE2AHDjlIzFFZHzpOVBGlIL5RwxT3xiIl8eF9RUjQwe24n1biaGisWQVLRJSv3xPOCXF7Rq50HcVYuu19cgNJiUP51EEyTbC+XcyjxU1v53hxL5lYxNRwrQsdvEVUm19kkYbss1vwcy/hkU5C/jPz8g8FUrcdOaufWlzi87oJ5BgY8rZqoAhtZ0oeAZM0XGLWbOKExPYOSaHEOasgpu2xbuUBPXwAX7sFZxwbqBEQmMg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2a809+MEKsN6zWuG+HDrFK5EUIgMe8BsgntE2yU0U3E=;
+ b=lItqSNkCdZ115WaLG6ki30tCjLZvpLuP2T2fUjodDs1x9MWsb0492ZpDqUx7e12bkxvThqLJ//Al2y8LxKSWwtZRbwuWGnB6cX01GBHBiOQ/1oa2L9B3mRGEA9J9TMTHhUzd2L1Kb2h7I7ba6AO/vB0eWVJUKr1ZwlvR+mIjnyioDaH2E/8tLmMKN020BuVBaScXb/c5O7c8DJ5l3ih5rvNGM76iX3Kr28V1Vv5AGqa5MlFjEmAFiWatpbUmbnoRfz70fVryEI3UfR/S1xAezhdEgPtT/Ifmczf5ITZmHLx3mgzuupBWS5aznMda2xnehfqxerru9nrokY9uQXfm+A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by BY5PR12MB4243.namprd12.prod.outlook.com (2603:10b6:a03:20f::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Thu, 17 Dec
+ 2026 16:53:55 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
+ 16:53:53 +0000
+From: Andrea Righi <arighi@nvidia.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Tejun Heo <tj@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	John Stultz <jstultz@google.com>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Tao Cui <cuitao@kylinos.cn>,
+	Peng Huang <penghuang@google.com>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/4] sched/proxy: Handle retained donors on scheduling class transitions
+Date: Thu, 17 Dec 2026 17:52:33 +0100
+Message-ID: <20261217165341.2976299-1-arighi@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR2P281CA0029.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:14::16) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,243 +109,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|BY5PR12MB4243:EE_
+X-MS-Office365-Filtering-Correlation-Id: a3447955-739e-46d0-e9e3-08df5c5e54ef
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|261022075727099003|18002099003|261028144727099003|10067099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|261021121427099003|261021123027099003|6133799003|11063799006|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	25k/Suz35fQR8gRMtylzhlmqTPqV18kGQFc/2IsO4PqFZCL8gwNp6gBb+M4L5qqbGgaVXJW9xn+lX3j3kq3U7fQO4YHLLZPt7INyJ9DVs/77+q74CFL29V4UYouJCWQWiDgsTOACraj8bUBvcU1VFaJZ+XBGEe4JDYdzIBLvmIjY1y1b89tC9Os/iG1/kZ0wA9nv8htYSOl3eyCNmlm5huzXCFUlwaF5ASF1+s/hYUUQL/2mQugX/H411JPYuaytG+pOpyCaz+tWHkPqQ39qe8E1yU+n5ikuqzcmZj8oglpoYDZM8Ytix2IkE6DOBjL0oT49AhXzES4lnBE1jmmbbzwH3aINSuclzLAoZs4LhEy1/ql/ug0awBWEu++ElHG08hs4DW5XoHJO/3XVccSJ9DCV9aSZ6X3Qt7lW4JGeU0nWxnNBoc9ooJMd/eJMwuMkUp1t61QU8/KfiqEkcXGOLc4f2WH720iOVPark5YrW8yA8e/uQr+xI3i1Zc4jS6bZQmk7bjMofSwcWkFf9OcPxWcouJYS/QsBsOIrXsoSIhOK1NIQMNIHn00H3FdVWbmpr6glnGJFRFAqQWuxZt+JJbChx67YhN0gmZfd33GhzQGO6xTrIMOUks7GPqdS4t8lKq7snWeS5xr9qyehQTOLpWEIH05if+dgKjnkrwwKSJs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(261022075727099003)(18002099003)(261028144727099003)(10067099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(261021121427099003)(261021123027099003)(6133799003)(11063799006)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?dEsPbTT4mLcF+r0ehTkbQfC18LeUeo97IywcmXlcfl6I7RFyt5uBoo2hyF4M?=
+ =?us-ascii?Q?8yK9Jc3Y+TliOSS6BXqzDbgCj2DB2XUwA7pyuQo6UlNJvaIUXYWx//b9+AXg?=
+ =?us-ascii?Q?YajreBrxp9O1b9QnqP5VKNWGQuiqL+u38vrl7vc1/r6VQtUYZQu/elHeBgUN?=
+ =?us-ascii?Q?eZM3S6D7P2KYrZm997gMc5yhWZu8nc3+vWnZhovKL1Fe0g0gL5t+z5KEiuXY?=
+ =?us-ascii?Q?cSuMcZG9vtJLB8CZ7bpOFn+cIaC4uuYC9r6zxTcjxZGnrQptSwkhEmGwo098?=
+ =?us-ascii?Q?GRa25H2169e85Y+8pcCA20usXfOktD+8cG9gNGw88Lr5uKEh6LOrJzVcRKxA?=
+ =?us-ascii?Q?bVJ3HhL2oK56EmO7tmvcu9TnY944oJfl0UvPhm0Pn/oOVNR3nYR5IYXlbxko?=
+ =?us-ascii?Q?55HotvVjrg86IEdpEcocAFGBKP8wLS0moYij7RXkjrpdC88LVl3SqSWCAUHx?=
+ =?us-ascii?Q?bhGsKgY2M1NtRCJnKtDZUvFnlnoEBQOo0UIbwwUijKpehpmi9eOiC5cVdjCd?=
+ =?us-ascii?Q?X+8G5Vk+VG1G47oqD5xgKm7ggB9/tBN6pXltmN0egX6TzqH+Fi42NVAMm224?=
+ =?us-ascii?Q?aLBlD4rspWI/RKv3R5Uj7bJnj8dbw6JEKyIczQ3FGX9tRaUJfKbJZ95UnUq6?=
+ =?us-ascii?Q?M0/igEOTidzKY0DAtwdJ3TGkS1aEZbTaRL4VW1v2LhNca8PkPFCNh9xolQ6C?=
+ =?us-ascii?Q?oLqaqb6PE+rZJ9MZqARERNjd9yYNW9sJ9Pn5z0w7AieZgi+bZFcQ896uylts?=
+ =?us-ascii?Q?E1J/aa5cqE0TZvKm17yI419i0TwLVr4PtzlvrpKiGdbtX2Jh5CmjNSorKZvg?=
+ =?us-ascii?Q?VNQq/O1Ows7IkR6qYV7sPlrvTDkqHfP8hUvbQc+3JWvEvu/mt3rhgYU0uNep?=
+ =?us-ascii?Q?A3X2IUKrqWtPHHPJ2Sm/DX2ha5yA/4q9EBCzb2f7DWBL2WysSMgpNaMUFhCR?=
+ =?us-ascii?Q?BbBJs4zwCDSDT1R6muBnLUDtHam9waagtchdHPcQnd4vEOj6GeuRpmIceUf1?=
+ =?us-ascii?Q?W2bEIJrz6ePLO/vkEvAHRQno9eh5IOj0Ug42w02ouEqz1bkFKXt0aS999GE8?=
+ =?us-ascii?Q?c9RgkVdfMxMzOHYvOtcFicPlu1lu2XAchlhuObYaFwZp8kZkwwZQGHiJkzSw?=
+ =?us-ascii?Q?J1Snrh53mfbaCPyxI8QI/JMpIgBA+xEQBPvmw8lahi+OCIarxMJfIWh/LFEe?=
+ =?us-ascii?Q?qTSqsM6WlnrU0LUPNcFqAtzbaqMwNmCOcb/qBr5oNzvhN5LEontC7tCinuKv?=
+ =?us-ascii?Q?knv4XrBA2hoADMfBk+AZ68MVTZhCnSzm/uaVOItxEdsa8cmkNJvdFJO4CnRD?=
+ =?us-ascii?Q?V3ZOGTwiQm61Y2P9ytoFfEiJ3fJ4VgF6GVpB5KeAcM8lV4o6SGbuFH9btAm9?=
+ =?us-ascii?Q?zHn6UkhVs9rDpAQFCo0YK38XKqvfLGioH5T5NiXdzNzKOlsLOr2hE/2fQvjj?=
+ =?us-ascii?Q?UbyB9Bt+rGvg1uRuEQsHcKvJq3mekWdk/DwCVwPZw+XHNbAw405A/v883J6q?=
+ =?us-ascii?Q?ht3jh6IDXD3gFqICfTrGw7apbTEsVrmWooSNdApn7gnW0W+sKD37Coc+aAfe?=
+ =?us-ascii?Q?7oYu1b4QGGfR6d+GXLF8peiO8wNw4EoECFo5Lp68KDeUrWUTmJf8SHgxtKca?=
+ =?us-ascii?Q?U5kTWIW3s9+Ay9JAwAoCGuJ7sKkkOHuWEtlgcfJREcR0Mr5lHdBsBrVc/JxC?=
+ =?us-ascii?Q?H3iKFb/ZcYS63e1x4Tl3BsMIN5Os3Y2Wcni+cxpWKAzN8s8PsK1w9rrCp0po?=
+ =?us-ascii?Q?yLTCY7kyFw=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a3447955-739e-46d0-e9e3-08df5c5e54ef
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 16:53:53.7349
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9K3CZpxMjPpWv5QECjdQSi4aYZCZmOPfoCSB1joLOW7NeLHsyXDvC5PuU+btP98rr4Mkc9i2yT3KQ2zGejhJLQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4243
 
-On Thursday, 17 December 2026 13:54:11 Central European Standard Time Phili=
-pp Stanner wrote:
-> On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
-> > a single atomic register does not a mutual exclusion primitive
-> > make.
->=20
-> Hm, what does that mean?
+Proxy execution keeps mutex-blocked donors on the runqueue. A BPF
+scheduler with SCX_OPS_ENQ_BLOCKED admits donors that block while it
+owns them, but sched_ext is not currently designed to pass it donors
+retained elsewhere, regardless of SCX_OPS_ENQ_BLOCKED. To enforce this,
+explicit hooks at the entry points into sched_ext block a retained donor
+before sched_change_begin() records its queued state.
 
-That making pause_submit alone atomic would not fix the issue with the
-approach taken in this patch, and the SRCU is needed to make sure any
-concurrent starts that haven't seen the new atomic value are done.
+Tao Cui reported [1] that rt_mutex_setprio() has no such hook: an EXT
+task that is PI-boosted into RT/DL and blocks on a second mutex while
+boosted is retained by RT/DL, and when the boost goes away it is handed
+back to sched_ext as a queued blocked donor that the BPF scheduler never
+admitted.
 
->=20
-> > The effect of this is that work_run_job and work_free_job could re-queue
-> > each other. More pressingly, work_tdr could restart the wqueue entirely,
-> > as it might trigger a drm scheduler reset. This means that during
-> > drm_sched_fini, a late running timeout job could re-start the work
->=20
-> s/timeout/timedout
->=20
-> Important little difference :)
->=20
-> Or maybe better "timewout worker"?
->=20
-> > queue, queue jobs, and cause a null pointer dereference on sched_rq in
-> > the work function.
-> >=20
-> > To fix this, use SRCU as a handy way to define a critical section during
-> > wqueue_start which teardown can synchronise with. pause_submit is
-> > replaced with a "running" atomic, which can emulate both the old (but
-> > busted on SMP systems) unbalanced starts/stops behaviour, and serve as a
-> > teardown flag during drm_sched_fini.
->=20
-> I would cut the "emulate" wording. It's a more robust replacement for
-> the old mechanism.
->=20
-> > To initialise the SRCU, the drm_sched_init function is lightly
-> > refactored. Doing a debug print during -ENOMEM is generally agreed to be
-> > not very useful as the print itself will also be unable to allocate, so
-> > it's removed altogether.
->=20
-> The print tries allocate?? O=C3=B4
+The same can happen in __sched_setscheduler(). It calls
+scx_prepare_setscheduler() to block a retained donor, but only when the
+requested policy is SCHED_EXT. When the BPF scheduler takes over all
+tasks (no SCX_OPS_SWITCH_PARTIAL), switching an RT/DL task to
+SCHED_NORMAL, e.g., via sched_setscheduler(2) or sysrq-n, also moves it
+into EXT without blocking the donor. In both cases, a BPF scheduler
+without SCX_OPS_ENQ_BLOCKED receives a queued blocked donor it never
+admitted: the donor is enqueued without SCX_ENQ_BLOCKED and, once
+picked, proxy execution runs the mutex owner on its behalf, even though
+the BPF scheduler opted out of it.
 
-AFAIK generally yes, kprint may allocate. I've been told off before for
-having them as part of -ENOMEM paths for this reason.
+As suggested by Peter [2], instead of adding more hooks, let the
+incoming class decide: switching_to() now returns whether the class
+accepts a retained proxy donor, and sched_change_end() blocks the task
+when it doesn't. This handles every class transition into sched_ext,
+including PI deboost, and replaces the existing explicit hooks.
 
-> Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
-> these in the past.
+Moreover, moving a task between BPF schedulers (sub-sched enable,
+rehome, punt) doesn't change its sched_class, so switching_to() doesn't
+run there. Rather than keeping a separate hook for these paths, let the
+root scheduler decide donor admission for the whole hierarchy, as
+suggested by Peter [3] and Tejun [4]: if the root sets
+SCX_OPS_ENQ_BLOCKED, a sub-scheduler must set it too or it fails to
+load; if it doesn't, a sub-scheduler's flag only declares that it
+supports blocked donors. This makes the remaining scx-specific donor
+blocking, and sched_proxy_block_task(), unnecessary.
 
-In my opinion, it would not make sense to change the wording of the print
-in this patch to not assume ENOMEM, just to then get rid of it altogether
-in a subsequent patch.
-=20
-> >=20
-> > @@ -1223,13 +1230,17 @@ void drm_sched_fini(struct drm_gpu_scheduler *s=
-ched)
-> >  {
-> >  	int i;
-> > =20
-> > +	atomic_set(&sched->running, -1);
->=20
-> The semantic meaning of -1 did not get clear to me.
->=20
-> What do you need the third state for? Shouldn't true and false be
-> sufficient?
+Behavior change: a BPF scheduler with SCX_OPS_ENQ_BLOCKED now inherits
+retained donors on class entry instead of having them blocked. A queued
+donor is passed to ops.enqueue() with SCX_ENQ_BLOCKED as soon as the
+scheduler isn't bypassing. The current donor, like any running task
+entering sched_ext, keeps running without going through ops.enqueue(),
+and gets SCX_ENQ_BLOCKED the next time it does.
 
-No. We need to ensure wqueue_start does not see running=3D=3D0 and decide
-to restart it, we need to have a state other than 1 and 0 for the
-cmpxchg to do its job and return early on starts where it's already
-started as well as starts where teardown is indicated, but *not*
-return early on stops where teardown is indicated (but return early
-when it's already stopped).
+This also supersedes Peng Huang's series [5], which fixes the same
+problem with an scx-specific hook in core.
 
-So, for wqueue_stop:
-=2D Entering with running=3D=3D0  -> exit early without touching queues
-=2D Entering with running=3D=3D1  -> normal, disable the queues
-=2D Entering with running=3D=3D-1 -> normal, disable the queues
+[1] https://lore.kernel.org/r/20261112144935.583937-3-cui.tao@linux.dev
+[2] https://lore.kernel.org/r/20261112160136.GF1922751@noisy.programming.kicks-ass.net
+[3] https://lore.kernel.org/r/20261112164149.GE1813469@noisy.programming.kicks-ass.net
+[4] https://lore.kernel.org/r/0e09857f3adcb5a83711458cd7d1b6f9@kernel.org
+[5] https://lore.kernel.org/r/cover.1797477291.git.penghuang@google.com
 
-and for wqueue_start:
-=2D Entering with running=3D=3D0  -> normal, re-enable and queue
-=2D Entering with running=3D=3D1  -> exit early without touching queues
-=2D Entering with running=3D=3D-1 -> exit early without touching queues
+Git tree: git://git.kernel.org/pub/scm/linux/kernel/git/arighi/linux.git scx-proxy-donors
 
->=20
-> > +	/* Wait for all concurrent starts that haven't seen the teardown flag=
- */
-> > +	synchronize_srcu(&sched->srcu);
->=20
-> I think the comment would be unnecessary if 'srcu' had a better name.
-> 'is_running_srcu_syncer' or sth, and running -> is_running?
->=20
->=20
-> >  	drm_sched_wqueue_stop(sched);
-> > =20
-> >  	/* Wakeup everyone stuck in drm_sched_entity_flush for this scheduler=
- */
-> >  	wake_up_all(&sched->job_scheduled);
-> > =20
-> >  	/* Confirm no work left behind accessing device structures */
-> > -	cancel_delayed_work_sync(&sched->work_tdr);
-> > +	disable_delayed_work_sync(&sched->work_tdr);
->=20
-> Is that change for performance reasons? Has the comment above to be
-> adjusted?
+Changes in v2:
+ - Assert DEQUEUE_SAVE in sched_change_block_task() (Peter).
+ - Let the root scheduler alone decide donor admission: a sub-scheduler
+   with SCX_OPS_ENQ_BLOCKED now loads under a root without it, and
+   scx_allow_proxy_exec() becomes a static key set at root enable
+   (Tejun).
+ - When sched_change_block_task() hands the donor role back to
+   rq->curr, drop the balance callbacks queued by that set_next_task(),
+   like proxy_reset_donor() does, but keep the pulls queued earlier by
+   switched_from_rt/dl(). rt_mutex_setprio() runs balance callbacks with
+   p->pi_lock held, and sched_ext's kick_sync wait would drop the rq
+   lock, enable IRQs and spin on other CPUs there. The next pick queues
+   them again.
+ - Do sched_core_dequeue()'s forced idle reschedule after blocking the
+   donor, which the DEQUEUE_SAVE dequeue skipped.
+ - Rebase on tip/master.
+ - Link to v1: https://lore.kernel.org/r/20261126111649.208476-1-arighi@nvidia.com
 
-A remaining job that has been woken up in the line above might call
-drm_sched_fault asynchronously, which mod_delayed_work's the work_tdr,
-which in turn re-queues it. We do not need work_tdr after this point
-and most definitely do not want it running, so disabling it rather
-than cancelling it is the safest option.
+Andrea Righi (4):
+  sched: Let switching_to() decide whether to keep a retained proxy donor
+  sched_ext: Make SCX_OPS_ENQ_BLOCKED a hierarchy-wide setting
+  sched: Remove sched_proxy_block_task()
+  selftests/sched_ext: Check that blocked donors are never enqueued unadmitted
 
->=20
-> >=20
-> > @@ -1314,9 +1327,14 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
-> >   */
-> >  void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
-> >  {
-> > -	WRITE_ONCE(sched->pause_submit, true);
-> > -	cancel_work_sync(&sched->work_run_job);
-> > -	cancel_work_sync(&sched->work_free_job);
-> > +	int ret;
-> > +
-> > +	ret =3D atomic_cmpxchg(&sched->running, 1, 0);
-> > +	if (!ret)
-> > +		return;
-> > +
-> > +	disable_work_sync(&sched->work_run_job);
-> > +	disable_work_sync(&sched->work_free_job);
->=20
-> In JobQueue we do a synchronize_srcu() here to ensure that everyone has
-> seen the update. Only this way you know that all workers have really
-> stopped once this function returns. Why is that not done here?
-
-It's not a strict requirement for fixing the bug. A start that is
-concurrently running with a stop will either cause a bailout on
-one of the two at the cmpxchg stage, or it'll find a sequential
-point at the queue-internal enable/disable accounting. Knowing
-whether all workers have stopped when exiting the function
-requires mutual exclusion outside of the stop, e.g. the
-synchronise_srcu() the drm_sched_fini does after setting a flag.
-Even if you synchronise_srcu() here, doing
-
-drm_sched_wqueue_stop()
-if (!atomic_read(&sched->running))
-  do_something_assuming_stopped();
-
-is a potential TOCTOU bug. Similarly, omitting the if condition
-and assuming it's stopped also doesn't fly. In both cases, you
-either need to guarantee that nothing can concurrently call a
-sched_wqueue_start(), or do what drm_sched_fini does, which is set a
-running state start can't undo and then synchronise_srcu().
-
->=20
-> >  }
-> >  EXPORT_SYMBOL(drm_sched_wqueue_stop);
-> > =20
-> > @@ -1331,9 +1349,13 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
-> >   */
-> >  void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
-> >  {
-> > -	WRITE_ONCE(sched->pause_submit, false);
-> > -	queue_work(sched->submit_wq, &sched->work_run_job);
-> > -	queue_work(sched->submit_wq, &sched->work_free_job);
-> > +	guard(srcu)(&sched->srcu);
->=20
-> What does the guard achieve here?
-
-It allows drm_sched_fini to synchronise_srcu() to ensure that no
-drm_sched_wqueue_starts are occurring that still operate based on
-running !=3D -1. It is *the* mutual exclusion primitive used to make
-this entire thing sound.
-
->=20
-> > +
-> > +	if (atomic_cmpxchg(&sched->running, 0, 1))
-> > +		return;
-> > +
-> > +	enable_and_queue_work(sched->submit_wq, &sched->work_run_job);
-> > +	enable_and_queue_work(sched->submit_wq, &sched->work_free_job);
->=20
-> If you unconditionally queue the workers, as we used to do, then they
-> will always see the flag in the right state. workqueue ensures
-> ordering.
->=20
-> Right?
-
-The cmpxchg here is to make sure enable_and_queue_work isn't run during
-the teardown when running =3D=3D -1. In sched_wqueue_stop, the cmpxchg is
-for making sure we don't reach a disable depth higher than 1, which would
-change the semantics of these two functions if we allowed that.
-
->=20
-> >  }
-> >  EXPORT_SYMBOL(drm_sched_wqueue_start);
-> > =20
-> > @@ -1345,7 +1367,7 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
-> >   */
-> >  bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
-> >  {
-> > -	return READ_ONCE(sched->pause_submit);
-> > +	return !atomic_read(&sched->running);
->=20
-> So how do you interpret -1 here? 0 and -1 are both just "stopped =3D=3D
-> true", aren't they?
-
-I don't think anyone should be using drm_sched_is_stopped for any purpose
-other than personal amusement due to its inherently race-y nature. If I
-change this to "return atomic_read(&sched->running) !=3D 1", that's equally
-incorrect, because during teardown the scheduler may either still be
-running (we set running=3D=3D-1, but wqueue_stop() hasn't been called yet) =
-or
-we are actually already stopped (after wqueue_stop() has executed).
-
->=20
->=20
->=20
->=20
-> But in general we're going to the right direction here, thx for working o=
-n it
-
-=46wiw Boris disagrees with the direction, he pointed out that since wqueue=
-_start
-can never make the queue disables less than 0, a reordering to disable work=
-_tdr
-before then disabling the other two work items such that we know we're one
-disable above whatever the driver is doing with wqueue_start/stop is enough.
-This would rid us of the need for srcu entirely. That's an alternate approa=
-ch
-that may ultimately be simpler.
-
->=20
-> Philipp
->=20
-
-
-
-
+ kernel/sched/core.c                               | 188 ++++++++++++++------
+ kernel/sched/ext/ext.c                            | 106 ++++-------
+ kernel/sched/ext/ext.h                            |  10 +-
+ kernel/sched/ext/internal.h                       |   5 +-
+ kernel/sched/ext/sub.c                            |  12 +-
+ kernel/sched/idle.c                               |   2 +-
+ kernel/sched/sched.h                              |  16 +-
+ kernel/sched/stop_task.c                          |   2 +-
+ kernel/sched/syscalls.c                           |   2 -
+ tools/sched_ext/scx_qmap.c                        |   2 +-
+ .../testing/selftests/sched_ext/enq_blocked.bpf.c |   9 +
+ tools/testing/selftests/sched_ext/enq_blocked.c   |  18 +-
+ 12 files changed, 222 insertions(+), 150 deletions(-)
