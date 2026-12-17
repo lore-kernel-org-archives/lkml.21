@@ -1,95 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521684;
-	b=ZlFMdus/4XeJynvVS6enUgDePyV3PN5YMF6Le0pcbcKix22fI+v11D2gD88IFR5WnZPV
-	 fCUpQIkSL01cEexfi+x7ZM59fOWHAQu14VMllKvJo9xBj5gEMhGqwVk5bylBGbP5s3mGQ
-	 KdQj+lsI+sea5lTwPqt1SaD+kObl35BxgfO10Kr9QZL9O768sjQG9flCwov4+sj7nEPH3
-	 dyzNNjptqQjiepATBc9mcGSF6ZqEAL9iZoou7rXhFVStXYVO/2dKoiiyy3J2CgxPOjWSo
-	 NS4etv6MaOfsWH/wmVVf/AxGECLwXP072qvZQBCrpWQJmpQZFH78ZXVZf+YA1svWPaQ==
+	t=1797521698;
+	b=p6tH6YqkXMMYtdcWznU7uHSNFmmxn/Wi29rNHwkaf9RZDSZoqQcOaKg9AJLDLfhkynbq
+	 i2VeMjtPpX9Ve6emJ8YlSlBscdNcs6kyS5s7yaXvAleEPGvaiJPlDUwiqWCGph2jhMXiC
+	 eci6NHgre6443ynfnife9zhCxYrpG1RaiAF5lhVlz7fAqSBzkIWtRRapA+cT6ogp/39uS
+	 73B3o50pErR4eJplJdRfltse8m3OWl9qj3eS3qhFz8qeD/vnuiCRjMvB0oYUrN65NYX44
+	 OwYhhDl6PKkE7KeD+aIahmd2t/KxCjZVfNE4bvzPtl4p7MOMSqMzZTDMzB4IvKdJwAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521684;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2HpCWzjCU6c8+iHEwUiVxHo++/kYXbr4gKm+QWiU1fk=;
-	b=opV2cAW2zSslXdm5Nw0dmoIH2JLZGsq4NrfAUlhlLXaMQ8JmgfMpJFKgToGJzWmYe+uS
-	 hYM9TTeFfm8/Sr/B0qO7EXu2cVlCwIJDCQ8EUsG4E4so8xFLGbN6bPvoYhG3DWvtp/cic
-	 0xJv8fcrcHzIhKEUbJmRidJMVWHd2jcgCVEbpFXtgLIYoP37KkeM24CJ9aK9J6EKkDaA+
-	 RvC0xvraKvg8Tcp1+TSAPMgduOZkd7P5XpwW5BKsv4iDKuz4X9PlTgE2yYQquoVgNIT/1
-	 ZOs5rN+flASuGWaLZ6Wu6Le5MlA2MxXeLlQ/CIzT7SZaLTHmZfyWh5X0c9X9rDKsxmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521698;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=G1cOCs5xs91fNsYY+LMUBH6W5DrSx2OiN0xrpSuLaGQ=;
+	b=1AX/xn1WC1ltWjb/z2Q5asUpJpqZOA2Y3UC9PjNFbMEOMiGT0qNQui8/83m1ljmrl1sq
+	 ti91kwVfc8JnyXY8fYFh0zu4YkgFr8MPiHSiEG2XwxIHRfoeCmOmWdgIjPjKjPAhHqqHF
+	 NpdPoASw1CJNo03ERpLKG0jeoFMoIQ1kJZhlo9c1iyE0nkinehjFLoZDu/eLYVkvDcTGp
+	 1s2ja/orYNfPORLu1b2ZJn87t9n5UeCBZ4N2wsOVfwTzsp6b5FyxCbN11/GJeznYXB+4A
+	 VfepxWsMtwdv0D42VkvP+7gkEEj9nDJuSXUruWg42TCv3kuSJmuR0wIxl00UcGRyR3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eny752b7;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=N795Pg2y;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="j/XWysi2";
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FC7606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:34:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31FC7606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C32A606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:34:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C32A606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eny752b7
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5ffcf160dso712658c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:34:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797521682; x=1798126482; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2HpCWzjCU6c8+iHEwUiVxHo++/kYXbr4gKm+QWiU1fk=;
-        b=eny752b77b1nY9BuxdqmJxzmCrpTghFECSv7oyZAKLPXL0MZPCu1cUH+y19VDbTYk8
-         tPXIVAx1kHQCOtdc9+c487YVJ6CMODCUv2dljo/+/yQZ65hoyc09+MiygME9ouUUZxPx
-         US7q17dxQRfj1tEjUmnkilZ9taBx2DPXbMOV7uYc0fo05bKxNthFojDnTF31Jq5T+RdU
-         pvYod66/nkFUNpl3jKvxlBbjLco+Awvelp0Vv2NVjOtMzqnlliZp0VJzPeKm9UW894UX
-         qcRJaOCdyIl46D43E+N451vbdKXkgMGTBilrVs1MzF29Y8As9ccISOp+4AnXnSRB+7i4
-         7rdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797521682; x=1798126482;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2HpCWzjCU6c8+iHEwUiVxHo++/kYXbr4gKm+QWiU1fk=;
-        b=bSrxOQlirSIf9qeurRDl9TVYZjglKrwvItBxTj2rHWtt34tuAHCZnrV+GS1Qfx/F13
-         SsrFL6ZrjanRJvgsi3tnO6nGo6N8CLYkNxezF16TFX9438A8BNr8cvyQMt25xmiD3/io
-         kimBeWQfgwJZUoZT6ntzPu0Rz/V07gVrH50EOJmGMLrkSXR1aqVRcbYFpFK2OOZmFWwV
-         I2qS/EqQSFi/7/CG3EYBBZsAnw4LfPh+M0vFYZSYTuwdhRic6Tj1/fcArgHZjB1PjKKx
-         PBK+Buua/fUFxnIyYqvttI704dJwPyW9KF8HCtAiTzYoZE/qoKV6fqyfxzKdtKyIcWEK
-         LpmQ==
-X-Forwarded-Encrypted: i=1; AL+hErHcGeGw6xnLW9qq47xNLUhLDsw9/wPnjCAm+MgzMHX1eOS3OExUCWYyGhQBt4zfMNwaLXklRl1u3rG2lbw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPPuXWiocwOJ4iCFJhkleCMN6QEUhcx8Dc3IcuVM0nef71c+80
-	nzXtpzFi3xATV8at5Vmeo3YA9DPjL81hhVUKbzCt2uaiUZIDclUkyHEx
-X-Gm-Gg: AZFdTZdRBWEMiuO/zr0s9EXZnmXDz3f5cWesu+2HTdsOvW7wftpJHclKovLAtcQ30Ty
-	f1TOpiw9d4/iAW+QB9SJ1WbGZ7DawlEWJ0HzslgDIBF68NRtezfLai2cQ7a5u99PZNBY8wcHJjd
-	ujlxZMH0RWduHp/mQCtT/z7gfnHxic8PLVTZu23u2JtYuxUa9tAIch1aYHt3qdKaiwdss3gHDuG
-	ED+5CC9itMaGOu1s0ll88mjHdve6wdpH5/dqAnB5RntS4EniPcEjuvFP8V2d8xJGhzPjMqW1WDJ
-	9xgrHt2VuGOJhJpasmNZbieBYD8xsKnp7gIpBcTP/GxW2oe+KcoRfX2DYKOYtymhagbUnvXP3Gh
-	quVeDH5SGIHWuVmGKHT6LAHosKgCYMB9MMvG2sdJtA4/ZLQF8D32J6FxqbovBvoXogGGvuKoKw0
-	0lxOmUFxcr4hrDNIczHmFMp5uoQkblfJLBG4AfnPg+EIbtzn9C71EU8mQSenIkmH9AB4arh32Sm
-	LKRuoCW6XKyen+zebHwUOBLchq3nNzy+0adIxqflyMef3XblnWi4YhX8OFxyej4kKR80YEdgf+U
-	Z5oFFejvtZ5dnFmswrTcMJuLjlxoo6YkM9f99fsuLs8Yba1Ek4r29eGO0OE=
-X-Received: by 2002:a05:7023:d20f:20b0:1b7:8073:c15e with SMTP id a92af1059eb24-1bc0a8e448dmr1985879c88.17.1797521681839;
-        Thu, 17 Dec 2026 07:34:41 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm17728384c88.12.2026.12.17.07.34.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:34:41 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Ricardo Ribalda <ribalda@chromium.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH] media: uvcvideo: Fix lock order inversion in uvc_ctrl_add_event()
-Date: Thu, 17 Dec 2026 23:34:34 +0800
-Message-Id: <20261217153434.3949054-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=N795Pg2y;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j/XWysi2
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id BFF5E130057E
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:34:57 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:34:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521696;
+	 x=1797525296; bh=G1cOCs5xs91fNsYY+LMUBH6W5DrSx2OiN0xrpSuLaGQ=; b=
+	N795Pg2yTkA2siMR3IqR5xD4WBkPPxSuHrES1l8egYsy/FV4Z+ysaNcYimKhyzh8
+	h0D+Fp9PPF83xgxEqXzqEmj5if2E0/FW85BKLlydh6FBefSJGS4MrEeZRLG3mPOt
+	BXQ692Zn6OjzU+494VYIm+4gwYl2msrwwYD92oISznKMXOra1B0F3W1nrRSTILD0
+	DBUBlxkyXI/vhU8jjSFTFgfCnemGCuCW6Hg7+8rPJgOZEBcPMqhUZr8hY7WTM9ze
+	eDNmOB3kJ6u6FMscFpdvqj/fe4emyyVpjgAiYpp1vF1SqfYybuTYOn4KeWWQnHTB
+	AIS1+X6w5g4a04QIdic7kg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521696; x=
+	1797525296; bh=G1cOCs5xs91fNsYY+LMUBH6W5DrSx2OiN0xrpSuLaGQ=; b=j
+	/XWysi27qtuUpceGtpGexstLc0ZZrbaI/sRkd7wXSNyNtb60jo57yi37kczIU8+o
+	FGMCqZBM83NhhYdp06SzJzYHALI1I3EYDdwuxJ8EUtwtzMu38cBWxQJwMAY1O41n
+	zMriC2pDcLdcbPZ5GsYEf5usXRMMptjoZxig3Y1gzoiBlnw/9KdH22tQ5Wdt2rFZ
+	FTVaQAES5b4LuqwjQrRmE7WVJs54hjVtLfCRM3clr4+tn3nzGkJyfgDMcBMdUefw
+	TUyQqy6gRj6D+sJCEP2vd3HnhiGLAnCmsVMHct/Azx7Ip8d5Wldd7MCCTWtfOV3D
+	lln/ytFQzmABVcFCMM2VQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797521696; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:mQ+aAa/vVD/19NT+vbFHSyy0sQupMg7C6MuTvuje14/4bf7
+	5lgIAyg+0kRG/GSyuVmNJWEY0cfv0yUgN20UB1uZC9sbAN3v4ihlrFjCU265G+Om
+	UIos2LTDGJ+6h58VaB7xyKGtk7I80742lNEExv0dwcGRU3YcyE7sfGbb7IRhy4PS
+	BZl3/jPY1sP9rSFL89irvj+APl8KZeZXFof2BYUgzy0lZrBV0ygaR6s2Jc84tyzP
+	N7FHsXjtFhS0LhLkQ5XEtaj8xxbFyzVxLvJe+A/oxLvcTp+htPcJJ34EPCkrbwTi
+	umfOfA2Fds6WeQNfyf4HJOfZJVPX0rA648IFQEQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:yyzUwZ1R6a1vrWbO6QtoKf2UO0fe4utJA6FMPxBql4Q=:G1cOCs5xs91fNsYY+LMUBH6W5DrSx2OiN0xrpSuLaGQ=;
+X-ME-Sender: <xms:HgEka5-jey9qgcsZnzkODNOHL5p4sjffFH02z5TXL31HsfdZJKisQw>
+    <xme:HgEka4hYyOBYmg5HNQjo3BQKPCBj5Wdy_D9wtciAWTXmHyRyqRkqvvZmrQ4ZxcwKv
+    6Kawh0mc_scQ5k3NA4pEoCZcxkJqvj1pMlFuuzc-iGooDrE4df09a4Z>
+X-ME-Proxy-Cause: dmFkZTFDI6+t0HLUPHGRtlzmtP61TONRDO/inWZWLYZ4pPsNuFxOx9VT5lw8ApmKRota/W
+    CUEl9C+MqZQu3XDn65PUBihnycJFbPmr5XT6qSwdYXc/T2nwpNwCgOz8vRXS4csEzvFX1u
+    OUm1DnB3xDWxnPFdjMDe8v9VKC/4CUnMHJDduXGxQyLfZmDV68EETsiinuy/mbRyQ5pTmE
+    F8fNfEGwD1f0oIBrD78HdbaSmI57L4MM6DbkzrgUtcgrkf+Ae6XLInVDFx5GlVzSA312DR
+    dtuPLrABUXqyLzHtUA7hTJl/KV3NhYLIz4ufrjUy/8FwzFKCBkZbMDSls+WLSXL7fqs+SJ
+    fi4ad0AUBlJXqjgThdMAP5CIHImNsFAUoTzUAwwkkAIm+AnPLOatuJ3EOKX6vXb/lBX5pa
+    Vd9vqN+zAmoKAOS6B5tKw7QXh3qHimA58SAVaWcEspJAebf3N5vGOvFnAGJVeygKG7hr97
+    X0cu+1lrtpPCgZ36zYLKLyP/ESwOvNB06/IM6/VvEbxEQkxTP490RSTRLnW6HG2ANEKBg7
+    05JTkMB/3cvox76D5EhEIuGPNd+6TQNfUNK4QODqUHH2jXNl27ePe4fZ8cmLkwxVm0FR5u
+    XBuSX7Xm/VX5LmTU5bEL9jdIxpzGoNo6KFUhpS5sjIFNxHwiKkyEG47NEdkg
+X-ME-Proxy: <xmx:HgEkaz8jaWL8WVVNUp1KpcP4H5JKnAprlvsTFAOokSsOHRLXsRt8Qg>
+    <xmx:HwEka8SCTvQF6VlresZMFIFNME9ks0VfQrxFTIgUA2nAW5y8YSMoFg>
+    <xmx:HwEka1f-P4dZz-myq8qcoFgYtdT20P3C1vccKsi5zoFof5i2QjZH9g>
+    <xmx:HwEka2R2ai-9Mc-BEDTIaA3E8bFkasUpNTUKRGdd9q32NizawYxtpg>
+    <xmx:IAEka1RqmmBMhE0O4ivM02oaSyJZqOeQ5-60DVm6BxJCAiEQKmHCEyml>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id D3F79B6006E; Thu, 17 Dec 2026 10:34:54 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,113 +115,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A0g5GDdiuFX7
+Date: Thu, 17 Dec 2026 10:34:34 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Tao Cui" <cui.tao@linux.dev>
+Cc: axboe@kernel.dk, hch@lst.de, yukuai@kernel.org,
+ linux-block@vger.kernel.org, nbd@other.debian.org,
+ linux-kernel@vger.kernel.org, "Mike Christie" <michael.christie@oracle.com>,
+ "Tao Cui" <cuitao@kylinos.cn>
+Message-Id: <1797494557.c093692fe9ba@bacik.io>
+In-Reply-To: <20260817141027.48423-1-cui.tao@linux.dev>
+References: <20260817141027.48423-1-cui.tao@linux.dev>
+Subject: Re: [PATCH] nbd: clamp the timeout before converting it to jiffies
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-uvc_ctrl_add_event() calls uvc_pm_get() and uvc_pm_put() while holding
-handle->chain->ctrl_mutex. Both acquire dev->status_lock, establishing
-the lock order ctrl_mutex -> status_lock.
+On Mon, Aug 17, 2026 at 10:10:27PM +0800, Tao Cui wrote:
+> Setting NBD_SET_TIMEOUT to 2^32 left the debugfs timeout at 0 before
+> this change and at 4294967000 after it.
 
-However, uvc_status_start() and uvc_status_stop() wait on
-dev->async_ctrl.work (and uvc_status_stop() can call
-uvc_ctrl_status_event() directly) while holding dev->status_lock, and
-uvc_ctrl_status_event_work() acquires chain->ctrl_mutex. Subscribing to
-a control event with V4L2_EVENT_SUB_FL_SEND_INITIAL while async control
-status events are arriving triggers a circular locking dependency and
-can deadlock:
+Acked-by: Josef Bacik <josef@bacik.io>
 
-  WARNING: possible circular locking dependency detected
-  repro_20_sub/165 is trying to acquire lock:
-  ((work_completion)(&dev->async_ctrl.work)){+.+.}-{0:0}, at: __flush_work+0x21d/0x560
-  but task is already holding lock:
-  (&dev->status_lock){+.+.}-{4:4}, at: uvc_status_put+0x1a/0x60 [uvcvideo]
-  Chain exists of:
-    (work_completion)(&dev->async_ctrl.work) --> &chain->ctrl_mutex --> &dev->status_lock
-   -> #2 (&dev->status_lock){+.+.}-{4:4}:
-          uvc_status_get+0x1c/0x60 [uvcvideo]
-          uvc_pm_get+0x2b/0x50 [uvcvideo]
-          uvc_ctrl_add_event+0x120/0x1d0 [uvcvideo]
-   -> #1 (&chain->ctrl_mutex){+.+.}-{4:4}:
-          uvc_ctrl_status_event+0x3e/0x120 [uvcvideo]
-          uvc_ctrl_status_event_work+0x19/0x70 [uvcvideo]
-   -> #0 ((work_completion)(&dev->async_ctrl.work)){+.+.}-{0:0}:
-          cancel_work_sync+0x69/0x80
-          uvc_status_stop+0x39/0xb0 [uvcvideo]
-          uvc_status_put+0x44/0x60 [uvcvideo]
+Thanks,
 
-Call uvc_pm_get() before locking chain->ctrl_mutex and uvc_pm_put()
-after unlocking it when V4L2_EVENT_SUB_FL_SEND_INITIAL is set, matching
-uvc_v4l2_unlocked_ioctl().
-
-Fixes: a03e32e60141 ("media: uvcvideo: Turn on the camera if V4L2_EVENT_SUB_FL_SEND_INITIAL")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
- drivers/media/usb/uvc/uvc_ctrl.c | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/media/usb/uvc/uvc_ctrl.c b/drivers/media/usb/uvc/uvc_ctrl.c
-index d2f722b..e4173ea 100644
---- a/drivers/media/usb/uvc/uvc_ctrl.c
-+++ b/drivers/media/usb/uvc/uvc_ctrl.c
-@@ -2298,11 +2298,20 @@ static int uvc_ctrl_add_event(struct v4l2_subscribed_event *sev, unsigned elems)
- 	struct uvc_fh *handle = container_of(sev->fh, struct uvc_fh, vfh);
- 	struct uvc_control_mapping *mapping;
- 	struct uvc_control *ctrl;
-+	bool send_initial = sev->flags & V4L2_EVENT_SUB_FL_SEND_INITIAL;
- 	int ret;
- 
-+	if (send_initial) {
-+		ret = uvc_pm_get(handle->chain->dev);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = mutex_lock_interruptible(&handle->chain->ctrl_mutex);
--	if (ret < 0)
--		return -ERESTARTSYS;
-+	if (ret < 0) {
-+		ret = -ERESTARTSYS;
-+		goto err_pm;
-+	}
- 
- 	if (__uvc_query_v4l2_class(handle->chain, sev->id, 0) >= 0) {
- 		ret = 0;
-@@ -2315,15 +2324,11 @@ static int uvc_ctrl_add_event(struct v4l2_subscribed_event *sev, unsigned elems)
- 		goto done;
- 	}
- 
--	if (sev->flags & V4L2_EVENT_SUB_FL_SEND_INITIAL) {
-+	if (send_initial) {
- 		struct v4l2_event ev;
- 		u32 changes = V4L2_EVENT_CTRL_CH_FLAGS;
- 		s32 val = 0;
- 
--		ret = uvc_pm_get(handle->chain->dev);
--		if (ret)
--			goto done;
--
- 		if (uvc_ctrl_mapping_is_compound(mapping) ||
- 		    __uvc_ctrl_get(handle->chain, ctrl, mapping, &val) == 0)
- 			changes |= V4L2_EVENT_CTRL_CH_VALUE;
-@@ -2331,8 +2336,6 @@ static int uvc_ctrl_add_event(struct v4l2_subscribed_event *sev, unsigned elems)
- 		uvc_ctrl_fill_event(handle->chain, &ev, ctrl, mapping, val,
- 				    changes);
- 
--		uvc_pm_put(handle->chain->dev);
--
- 		/*
- 		 * Mark the queue as active, allowing this initial event to be
- 		 * accepted.
-@@ -2345,6 +2348,9 @@ static int uvc_ctrl_add_event(struct v4l2_subscribed_event *sev, unsigned elems)
- 
- done:
- 	mutex_unlock(&handle->chain->ctrl_mutex);
-+err_pm:
-+	if (send_initial)
-+		uvc_pm_put(handle->chain->dev);
- 	return ret;
- }
- 
--- 
-2.34.1
-
+Josef
