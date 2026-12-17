@@ -1,107 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797518293;
-	b=pxHgv7SiBxxTx3VJlAGnRcUsvEIkKVJcvtq8OzWJ4rEsw3U/YWCwAVWvoAUIcx0SUodi
-	 EggeNuAHdUq8Sxqd8hQkd0xMgGg923R/0Xy8bKEy4Xhc10vryd5TWAOKP9Yaiakaa5VY6
-	 nhG7tt7FvwDVzfGv4ermE5QIpFwXSc9mBN0wXUyX2DCm99UwRcwmrK2zFwWrugrzlY9fi
-	 tI5EX0zRX6wzY2YQW4xI87h0n73haNCoHizVMwECyQeJc02IPJQbaMR7ojta4zyrc9a29
-	 D+QSHu1VjIUNBA2N7PUSXLpeNQ+C9394/3zCWnu4yc0ik3E15AkqxBLiRc9PzKiYaIg==
+	b=k29G1/hnWcn2g7TGp/hrMUBHsBTApwZneZd20WZ2vh9OpLs4fplpQgie9u3PBt5oj2OM
+	 Q+N8I/+vvrN/WpEeTxE9n0iAXwZ+K6vkfPSLFL9x7vNA00aFgS6ekhag5i5UySBp+BWHl
+	 NtlAgmVML72hcAxNyBx5YN0amhS1kpsCmKKBOcdTT3bUrm2KQapzHgzo/QiPMHC3rgktk
+	 i0H4omeUHITfYGu8U75sSsD31Fwbg8TbaSHrk3ha0sdni6DHntHKTppobXsGqBtaXZtYv
+	 kz7cBWRXHrWjqZNWijK7cs9USEogIQXIy4PVcQog2IMx+XRQ9thNzmootplzCYFNdCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797518293;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=8KLnFjASOT4m8pRefdpc1S7mpwM55iILK1PaKDtIbxk=;
-	b=YsdXIwgjNdUDUt/CwsuCM9QugrEANP6U6gyrILzGbKeDWSDGE1vMNEGXZRlLafHUAu6M
-	 N4zQtPapVoNSRHkYFq+nYQyXbrKb2xwqjzXXws5BI+0h8fUX2Hp9RSRmKlE8Ds+6Gjj/w
-	 D3TpiTIzjPVUEUKrw2dtoIlX9A5Dw+BcR6+YV3tFaS9xcn2dq8HNIw4EoaH5tNKv9f38m
-	 yF/q9C0m0z5bTu5CbxrPOf+Os5ivODDBDsYFnuRmw1L39psAREoPkXjseBymFsUIJQCGd
-	 rrO6PsXfgvQv6LSYICQuc8Qo41GvuA0JSQRvOgVg/3WSPn+6YjiCxpKu+4DY1yhWenA==
+	bh=Pn3+hiKVkSOuzAw78Z7XaqTXbo2Nh1kez0AwEhZTweI=;
+	b=YfCPDOm8G3BZe+VjxRbgrjHBch6xZxbX8L9cTYwjLx4oxXVtPiv3CvTvm4CkdACO7H5Q
+	 b7y8zG0G7Ih1NTh/HTsopozot0/JINmEnaRkmup4I8V/UY4tgipTk8DVotsKhKI/bBT+j
+	 YAfFtLXgC7ZXMBqsLJuAEAhhrn+OoGLU/q5KPwlId89L6Yex6fT8K+MSd0qiNqcclR1XE
+	 awgIWzJaT/Nunei+eSpNp/WEt9StLf/WEwedtmGNuLnl7GFS4EYfvQ+C+k4hqxMoHNQgq
+	 pQgVh8Uixu82jOwsqAUjub7yDX+kLXjveNlq5GLMeNehx5XlXXu7D4JYWJmLV89GZvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FTwJn+rp;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GaLALoSK;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="lHoa/GjK";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cce67gh8;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E89606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48BC4606A686
 	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:38:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48E89606A687
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48BC4606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FTwJn+rp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GaLALoSK
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQwqv3290003
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:38:12 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lHoa/GjK;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cce67gh8
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQXKI3295419
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:38:11 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=8KLnFjASOT4
-	m8pRefdpc1S7mpwM55iILK1PaKDtIbxk=; b=FTwJn+rpu3cOoD73Jy0zyK4uYa2
-	W3fZotlyF+cx/81dvbCBAGh+hrGn6mqZbZj6JiYzEhyNM6rqzTsxz8yTj6lrIpPG
-	Osuapn/oJuFKIQSJdNT7qKkG/cTY0D7JgH7G+e/l6hx56Y9uOwkkD8OZiQFm5yC3
-	CSyFsnvhFtEcxnBbeBM9dN0di6JEt6nus2kmz7xW6FL6uMKs8l6yi0yGXCi47IsW
-	roaVmwUoHNXubuGhRYL+xspXo7lJCtbKV9s81i7cxV4h1t4KC39hhOnyjcWKDVUI
-	Wf/ZO5nvuNyvkAS2/bDUTbNvDTfn9VZEGEtxm7mOpyuH78154wwphYgQoqQ==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmb0yhphj-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=Pn3+hiKVkSO
+	uzAw78Z7XaqTXbo2Nh1kez0AwEhZTweI=; b=lHoa/GjKfr4XIf6QBqC9I2mmD+S
+	GdSwZQ+YwRfMNqy0k49p9sBDNdSKSh7l4FwbkiNETiO4wBPYZDMtzBU4kUQ9kzu5
+	hp24z2PBj6cyD4ck/Z6Ye3lYbVKLhF0brgYossDMq7qZEznhj0VgjIiuLknJiyYX
+	mLh7XbBAWjjL/XpFzRyP30GAoFVhtUJ6/RUwabsVnyIDnoMxIqQ3jjR8JVOwbC/o
+	UDeWVdYI1SwnfDAigz3pgMYAEBkGzOzw1yOf3srqG/6kcsAzZtradySEW8NeYJFH
+	p1fv1N8yC3Der+Q/cnVW3FYrqM9z5IBQi3uwVkwZ/yM8Xp/0/5n93I+LnaA==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01e4cw2-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:38:12 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5e0a8cdso578158c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:38:12 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:38:11 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f0e191so702082c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:38:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797518292; x=1798123092; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797518291; x=1798123091; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8KLnFjASOT4m8pRefdpc1S7mpwM55iILK1PaKDtIbxk=;
-        b=GaLALoSKe5qXHLrxQ0brzeTDJ/afTSNukS6lFYMuJ39H1JlCD7r8dYhtWjit+Kl+7S
-         7Y5Begcb2na8ZsuF4Msai3Bo90JBnbjn/Ko367+4YPYfwO20N0xeI4obhK6XG2SGCKUI
-         F1mY3EAUbBYVn0zyPgPbxeQKI+dW+PKcRoSWYw0irFejyTcbGBL7dYDiL0L5whnHAt6s
-         h1h89OcGJPRrmOn5SfpwSZuNcYdMMfMWkqygq9SroPsJt/bufBGoPwAI1pYR3IpQNISE
-         Vb6jGs8DlOZwRJM3dnDzzvunt9NrvNQya5+wzMgtnsoOssRVgLxJMrZNB3h3uVaI5jrR
-         z4iw==
+        bh=Pn3+hiKVkSOuzAw78Z7XaqTXbo2Nh1kez0AwEhZTweI=;
+        b=cce67gh8NPrWHjnixxA67z4JePzj1rLWFBHjIB9XjBuqPlntTr3hSvViGgMajSMWsR
+         X3ZfIBJlyf1ZF1fWKKUfQneXxbOtxwMmUxDqnFU1pF9mhvY3//0hqzj+/nZEm1Cqn91D
+         67iYaTAixNcAdYPqu2c6tgbHXA/FjjJm99q8urYmQG3LENBZxOGcDAgiDmA1TF2iRnoV
+         2jOorWitSmtyD32WyUa3ofVIhJZYUDIFkPqZeKijkVJcLM5UL4MdLGFL+DA0hCuVZZww
+         ihHWMIP6yFGeFwiYu9Yc8k8s7D2LG5uQPimd+SNTE4rP7lzKMb/5cFB0DxDpA8rx7T9C
+         +SPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797518292; x=1798123092;
+        d=1e100.net; s=20260707; t=1797518291; x=1798123091;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8KLnFjASOT4m8pRefdpc1S7mpwM55iILK1PaKDtIbxk=;
-        b=Qrm5yAUWwn4M+kxMJnULlhFkHJq6BIpt7igPmWN7l/AAgbVC1p68x8AAtRO6GnutkF
-         SMBEs4XFUe3Kr19rU9f+B+Hos+kmf00T2pcI7h5Rw3EWkriFBGu+PCrIvyiN8sayRIOh
-         zRBVqBkzdjWX08y7AqWB1IxviaPyb8kr1jDc03YA9DN4TIeZHnIsrJS5UZGGbSuUzUr6
-         szCDTonAWe8xNb813R3253lALiXpFT8+18vzyBxlLN5RdLvwM9d1+Vulv8gvFAW043EF
-         50GCTlWq6AvLYQh/xsU8z0LVrZZu135Y+pvcGcUIadq0+qvXJytyT+uHnGZMQp+o+wii
-         PKMQ==
-X-Forwarded-Encrypted: i=1; AL+hErE07hp/kJW2c9CJKLwYgETtUe+l4OX6SmY0Il8lp23TTff04MLQkZatV2drqVu2Uf0EdE2dxfgehwuLDAE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFa28AcdbX4sHE6GDmqJA2BFWMyfRu7GpFQBputzZ7yZb+UcU2G
-	gb4yPRVq9anOn9YV/HiXWZHkr5XDWxJKCg1JEN2RoR9F3HfVptps8yUDL849rKYTH9EEGGZzVbQ
-	Bk8lFulmxj25Dwr5Fd6oD9RYP8weHqX9Conw1NHihNdHLLsTm5sRLqgW/wl5RIiOBJ2ZTclYzbh
-	vDN9n1
-X-Gm-Gg: AZFdTZd0Ml2dXdsWNTv94dHkwQiEx/DAZ3+ajdc99NfIhqRdFR5SuehiiPiAxXISlGJ
-	R8oxNCXb5xm9OgxovsVWuohsA+VEvYZAb+lf2mGMWlABk5LmDGmR+0TiwmyXLH+BIRhsYZQ7G/p
-	hvpwtgK2Q2Q16kx07v0WcqDAzAPiiVC/01lQkNxgUKxZtQO2EeXWLDcipCK6aAMtuKJDE36Awj/
-	DXG4m6TKQ8gwjgoqL1J7NW6IPo9BqqYbYgQ8HAPHfhi2b7OXyE6w1JtVUTVExnJN/08ob4kLRJj
-	0b9vfAFBa9GD9fMs7+cuYJVpAUg/nWs/hr76ji/36PB8ktWyKE0ij9vsuQqTdI6o/sPlyn0xhH5
-	CuS/qbxYcHdZRiHTiMmaZkmEOxErUqENnfwLKE9ucVluleBdNc7Xp1uMG9C3zOZ+R4mDAt/L0J4
-	k1K6HYwkfdaAUf922XyGoWXeuDH+xbgZ1irJ4=
-X-Received: by 2002:a05:701a:6987:20b0:1b6:2693:9d1d with SMTP id a92af1059eb24-1bc09e4874emr1676190c88.29.1797518291605;
-        Thu, 17 Dec 2026 06:38:11 -0800 (PST)
-X-Received: by 2002:a05:701a:6987:20b0:1b6:2693:9d1d with SMTP id a92af1059eb24-1bc09e4874emr1676159c88.29.1797518290926;
+        bh=Pn3+hiKVkSOuzAw78Z7XaqTXbo2Nh1kez0AwEhZTweI=;
+        b=0deP7+C/+M9Ma9WRcm+5bv0tnf673lpGTqLS/NgBzMRd1dZDn2IGQqT9v93oucEY6a
+         3vC8Ftd3yv9SEFzt0oaZVZAtctuK1YrHDEuGy7cJMDjI2E69E82oCWT2eSF778CV1D8+
+         9lBYXoWfKUoCBioxlR8wBv+lw2DNwuJUoX+Nx+jpdStHKVL8PfHBzjzKRk+6tIhj92Qt
+         TlVEys/jEJqEIx80EJiON8EpvesXNI389P4AGTn8EFQ+dHSGPrTnyzPGM2GKGdSaSHym
+         YuvdTxdBSpN+iWJi787Ar94t+EtKftupDqppyRxP+OgJfyCl13g2LgyUTFrrqwPYPphx
+         w/OQ==
+X-Forwarded-Encrypted: i=1; AL+hErHysevStiga7meKjKjtzk3+4XeBYixj/PEeXEu+0wGfJ828YMuYZt+nqYZLyvu1NmPXxoPmyebkksmXMNc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmZTtVc5A0xO/CeHDTllTvTxdkhrhIHpiaMdYe/KEdB/82R4dM
+	ZB9yhj7EfXMkR2QG+2O6EAbJm+qaULkpJPSqFlhxQQowpRx/bokPpw4/jU1/N7XJjsJOA8SxioS
+	ycQfMsV+WhYCdD4f716AL9ohi3ppohFFQKpcFJohqpMfMG8/lizAqNGsAl1LhoQjLM6E=
+X-Gm-Gg: AZFdTZcu7gpvqnjdoKDfb64uNFMe/5uH12LTQZ9YjJNIXSHYxkoemcKqcVCl5eTIvnT
+	T9m5oIhdEg3pGzhFMCbqMjU4f3izb9j9Q4sAY6OB2nDP50zZdtxKb9tN5XG0AwBcImEc265cGRH
+	mXnI/gbtGPX8LE9mrqD93jwztIFIUGR2L2V+fsqRrwIUTSjFnt5M+BnUhABpZAphpbExalAmiFH
+	/KXX+C0/g6iqgJZ8Ll4ay0TH6/6hr/ib3SBjCYqkfRWPr0i5aOHT+8Ir6922I8MtFCZALiEZcOE
+	HNYT+8/juRoUhCuxXqk2SnAyCtO7/rylzDdBiE3VihfqZEFHP8R5QrWL3Aidkc+iBCcHOs+F5Z+
+	LF1VuZvzJS4YuuUwFJUPB/9Ur2xyrIowwnyiApN+mPxnjCD3csFJqSUoZtfgwcNvjdyPtChWBgd
+	97k5Tm5YH1RrPl6JGm0GGFo5oup53j6KnirTc=
+X-Received: by 2002:a05:701a:cc61:10b0:1b5:1a6c:af64 with SMTP id a92af1059eb24-1bc086fe1famr2015280c88.17.1797518290378;
         Thu, 17 Dec 2026 06:38:10 -0800 (PST)
+X-Received: by 2002:a05:701a:cc61:10b0:1b5:1a6c:af64 with SMTP id a92af1059eb24-1bc086fe1famr2015235c88.17.1797518289713;
+        Thu, 17 Dec 2026 06:38:09 -0800 (PST)
 Received: from hu-jinlmao-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841be541sm18094635c88.10.2026.12.17.06.38.09
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841be541sm18094635c88.10.2026.12.17.06.38.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:38:10 -0800 (PST)
+        Thu, 17 Dec 2026 06:38:09 -0800 (PST)
 From: Jinlong Mao <jinlong.mao@oss.qualcomm.com>
 To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
         James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
@@ -111,9 +110,9 @@ To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
 Cc: Yingchao Deng <yingchao.deng@oss.qualcomm.com>,
         tingwei.zhang@oss.qualcomm.com, jie.gan@oss.qualcomm.com,
         jinlong.mao@oss.qualcomm.com
-Subject: [PATCH v11 4/5] coresight: cti: expose banked sysfs registers for Qualcomm extended CTI
-Date: Thu, 17 Dec 2026 06:37:56 -0800
-Message-Id: <20261217143757.1367045-5-jinlong.mao@oss.qualcomm.com>
+Subject: [PATCH v11 3/5] coresight: cti: add Qualcomm extended CTI identification and quirks
+Date: Thu, 17 Dec 2026 06:37:55 -0800
+Message-Id: <20261217143757.1367045-4-jinlong.mao@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261217143757.1367045-1-jinlong.mao@oss.qualcomm.com>
 References: <20261217143757.1367045-1-jinlong.mao@oss.qualcomm.com>
@@ -127,171 +126,308 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=GdqCDgXL c=1 sm=1 tr=0 ts=6b23f3d4 cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+X-Authority-Analysis: v=2.4 cv=NbFzRGD4 c=1 sm=1 tr=0 ts=6b23f3d3 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
- a=7CQSdrXTAAAA:8 a=yoa6GI8vE20v00mW0vsA:9 a=vBUdepa8ALXHeOFLBtFW:22
- a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1OCBTYWx0ZWRfX28YlxokXQTNy
- D/sOnD/cMY5QJ/xiCNcBFyptlF1DDFHW4X698zNl8L3SbxEIGE4Oh8g46OTfWu6n44iyGmiei0y
- +EqnR7ePivKio4ew6OZd8OLvjKlJcZM=
-X-Proofpoint-ORIG-GUID: mFKdVe4x6FplX6xMaM4v1L7HY3QPfjry
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1OCBTYWx0ZWRfX8Ki8BKpyqoKo
- zgFyBEAsKlohKdeDNnpz4TA++rQ8Te9MmxIgLFCN5KxRl4ohCUWdhylrnXgHLziRFXxxxVj2x3J
- DyhmAyZz7tF21kHo08NOHD5uv5BUGpuAAeef9sbMmt4rRDOhzDy3PYAK3CfyVUeHuAsO2zwlKUv
- XgT0toARMK2JbuOvxwQ+P++KEYPzrE7WwQMTUMuSL+cb2xF7/9DO3DYS0PQeL5jemAxgX3m+QHd
- MJN98Afz5n+qpno2mvUuFCNwHH1hkHHJbOOYdnJjX2EY7WF+lDofZiTKLMtPDOyC8ylx3JzaVcg
- r47pZeLNmZdhOij4okNLcmdbjpMJL16b8YAD3fzdDofp+oa19vIvOhqZ/ARps/LapOyxHWey1LU
- uhHX4YA0lVBLV+C8qYW0sWo3HyJEl9wg+2FYWZoEz32gR0uCQrvwEge9du7gIlVl06COhdK5+uM
- Ehv2ey+t1Ej1hFNT15g==
-X-Proofpoint-GUID: mFKdVe4x6FplX6xMaM4v1L7HY3QPfjry
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=ladfeVqpya4hk_f6tOwA:9 a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-GUID: pgGoDAN0LXZsmVCYX-VXiiiDWW_Rf6Iu
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1OCBTYWx0ZWRfXxxqeOs6Fmgug
+ TBF2JL7yiDC86cQZ6pjXgw+d1KmaySEdTdASNOatGXugqWhydkb7sg/qiQ2VoV1Q+O6EokvNdne
+ GUgwPTSNrDEaftX1wyNbADWWIPvjx1g=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1OCBTYWx0ZWRfX+Y5T1Nu+MR3L
+ 8Pr9sHjan9PZqsqu2uzHjniGu1wCb6jukp/jEUoXKIPdZiCeGQ4eHu66LrbgA8xO8zbIF/B1fiJ
+ cAsb5lGiXl4Dz63fml8wLCgAPQnS1CZicwx1T8ANQKkmVNfA8+knQ7HyEiVuBNvPUNKB9SDhfMV
+ O49PIJRcdWU9+w32D04sm6JBtqE5tNKnqd5e7VUwqOStzrxy6aGWVewRGYoS+l0UdP559Y1pEmG
+ JGM2R1OwnUQjZXZdpygU2OCOy1BfN+Z8u6LujPK9DxgigZJyZCsLYiauTDVpyvX3FIuwrNT0uHt
+ h0qr9BKD0zR9YQRPiSk3LImJekUpiAgKkX0T5jD1HOFcnyAxZuZijitlSHzRNa27NbtprGs1wz5
+ TqYjnq2zMdL3xG5QYtBPRtMAC1s6rYgllTTvDuuNlebf9g7IlHdmzs38nbMEXP9//km19h/rlEp
+ Uz1r31cAqgF+7I9boZg==
+X-Proofpoint-ORIG-GUID: pgGoDAN0LXZsmVCYX-VXiiiDWW_Rf6Iu
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 adultscore=0
- bulkscore=0 clxscore=1011 lowpriorityscore=0 spamscore=0 suspectscore=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0 phishscore=0
+ suspectscore=0 clxscore=1015 spamscore=0 impostorscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170058
 
 From: Yingchao Deng <yingchao.deng@oss.qualcomm.com>
 
-Qualcomm extended CTI implements banked trigger status and integration
-registers, where each bank covers 32 triggers. Multiple instances of
-these registers are required to expose the full trigger space.
+Qualcomm implements an extended variant of the ARM CoreSight CTI with a
+different register layout and vendor-specific behavior. While the
+programming model remains largely compatible, the register offsets differ
+from the standard ARM CTI and require explicit handling.
 
-Add coresight_cti_reg_index(), coresight_cti_reg_rw_index(), and
-coresight_cti_reg_wo_index() macros that carry the bank index in the
-cs_off_attribute.index field, keeping the base offset and index
-separate rather than encoding them together.
+Detect Qualcomm CTIs via the DEVARCH register and record this in the CTI
+driver data. Introduce a small mapping layer to translate standard CTI
+register offsets to Qualcomm-specific offsets, allowing the rest of the
+driver to use a common register access path.
 
-Add static sysfs entries for the banked CTI registers and control
-their visibility based on the underlying hardware configuration.
-Visibility is determined by comparing the attribute's index against
-the number of banks implied by nr_trig_max (32 triggers per bank).
-Registers beyond the hardware capacity are hidden, preserving the
-existing ABI on standard ARM CTIs while exposing the full register
-set on Qualcomm CTIs.
+Additionally, handle a Qualcomm-specific quirk where the hardware does
+not implement the CoreSight Claim tag protocol. Instead of clearing the
+CLAIMSET register at probe time, bypass the claim/disclaim operations
+entirely for Qualcomm CTIs by wrapping coresight_claim_device(),
+coresight_disclaim_device_unlocked() and coresight_clear_self_claim_tag()
+in thin helpers that early-return when is_qcom_cti is set.
 
-Reviewed-by: Leo Yan <leo.yan@arm.com>
+No functional change is intended for standard ARM CTI devices.
+
+Co-developed-by: Jinlong Mao <jinlong.mao@oss.qualcomm.com>
+Signed-off-by: Jinlong Mao <jinlong.mao@oss.qualcomm.com>
 Signed-off-by: Yingchao Deng <yingchao.deng@oss.qualcomm.com>
-Signed-off-by: Mao Jinlong <jinlong.mao@oss.qualcomm.com>
 ---
- .../hwtracing/coresight/coresight-cti-sysfs.c | 58 +++++++++++++++++++
- 1 file changed, 58 insertions(+)
+ .../hwtracing/coresight/coresight-cti-core.c  | 62 ++++++++++++++---
+ drivers/hwtracing/coresight/coresight-cti.h   | 69 +++++++++++++++++++
+ 2 files changed, 123 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/hwtracing/coresight/coresight-cti-sysfs.c b/drivers/hwtracing/coresight/coresight-cti-sysfs.c
-index 8616c200dce0..ec171604b07d 100644
---- a/drivers/hwtracing/coresight/coresight-cti-sysfs.c
-+++ b/drivers/hwtracing/coresight/coresight-cti-sysfs.c
-@@ -207,6 +207,15 @@ static __maybe_unused ssize_t coresight_cti_reg_store(struct device *dev,
- 	   }								\
- 	})[0].attr.attr)
+diff --git a/drivers/hwtracing/coresight/coresight-cti-core.c b/drivers/hwtracing/coresight/coresight-cti-core.c
+index d0e5545aad7f..69d52db21995 100644
+--- a/drivers/hwtracing/coresight/coresight-cti-core.c
++++ b/drivers/hwtracing/coresight/coresight-cti-core.c
+@@ -73,6 +73,35 @@ void cti_write_all_hw_regs(struct cti_drvdata *drvdata)
+ 	CS_LOCK(drvdata->base);
+ }
  
-+#define coresight_cti_reg_index(name, offset, idx)			\
-+	(&((struct cs_off_attribute[]) {				\
-+	   {								\
-+		__ATTR(name, 0444, coresight_cti_reg_show, NULL),	\
-+		offset,							\
-+		idx							\
-+	   }								\
-+	})[0].attr.attr)
++/*
++ * Qualcomm CTIs do not implement the CoreSight Claim tag protocol, so
++ * bypass coresight_clear_self_claim_tag() for them.
++ */
++static void cti_clear_self_claim_tag(struct cti_drvdata *drvdata,
++				     struct csdev_access *csa)
++{
++	if (drvdata->is_qcom_cti)
++		return;
 +
- #define coresight_cti_reg_rw(name, offset)				\
- 	(&((struct cs_off_attribute[]) {				\
- 	   {								\
-@@ -217,6 +226,16 @@ static __maybe_unused ssize_t coresight_cti_reg_store(struct device *dev,
- 	   }								\
- 	})[0].attr.attr)
- 
-+#define coresight_cti_reg_rw_index(name, offset, idx)			\
-+	(&((struct cs_off_attribute[]) {				\
-+	   {								\
-+		__ATTR(name, 0644, coresight_cti_reg_show,		\
-+		       coresight_cti_reg_store),			\
-+		offset,							\
-+		idx							\
-+	   }								\
-+	})[0].attr.attr)
++	coresight_clear_self_claim_tag(csa);
++}
 +
- #define coresight_cti_reg_wo(name, offset)				\
- 	(&((struct cs_off_attribute[]) {				\
- 	   {								\
-@@ -226,6 +245,15 @@ static __maybe_unused ssize_t coresight_cti_reg_store(struct device *dev,
- 	   }								\
- 	})[0].attr.attr)
- 
-+#define coresight_cti_reg_wo_index(name, offset, idx)			\
-+	(&((struct cs_off_attribute[]) {				\
-+	   {								\
-+		__ATTR(name, 0200, NULL, coresight_cti_reg_store),	\
-+		offset,							\
-+		idx							\
-+	   }								\
-+	})[0].attr.attr)
++static int cti_claim_device(struct cti_drvdata *drvdata)
++{
++	if (drvdata->is_qcom_cti)
++		return 0;
 +
- /* coresight management registers */
- static struct attribute *coresight_cti_mgmt_attrs[] = {
- 	coresight_cti_reg(devaff0, CTIDEVAFF0),
-@@ -515,18 +543,36 @@ static struct attribute *coresight_cti_regs_attrs[] = {
- 	&dev_attr_appclear.attr,
- 	&dev_attr_apppulse.attr,
- 	coresight_cti_reg(triginstatus, CTITRIGINSTATUS),
-+	coresight_cti_reg_index(triginstatus1, CTITRIGINSTATUS, 1),
-+	coresight_cti_reg_index(triginstatus2, CTITRIGINSTATUS, 2),
-+	coresight_cti_reg_index(triginstatus3, CTITRIGINSTATUS, 3),
- 	coresight_cti_reg(trigoutstatus, CTITRIGOUTSTATUS),
-+	coresight_cti_reg_index(trigoutstatus1, CTITRIGOUTSTATUS, 1),
-+	coresight_cti_reg_index(trigoutstatus2, CTITRIGOUTSTATUS, 2),
-+	coresight_cti_reg_index(trigoutstatus3, CTITRIGOUTSTATUS, 3),
- 	coresight_cti_reg(chinstatus, CTICHINSTATUS),
- 	coresight_cti_reg(choutstatus, CTICHOUTSTATUS),
- #ifdef CONFIG_CORESIGHT_CTI_INTEGRATION_REGS
- 	coresight_cti_reg_rw(itctrl, CORESIGHT_ITCTRL),
- 	coresight_cti_reg(ittrigin, ITTRIGIN),
-+	coresight_cti_reg_index(ittrigin1, ITTRIGIN, 1),
-+	coresight_cti_reg_index(ittrigin2, ITTRIGIN, 2),
-+	coresight_cti_reg_index(ittrigin3, ITTRIGIN, 3),
- 	coresight_cti_reg(itchin, ITCHIN),
- 	coresight_cti_reg_rw(ittrigout, ITTRIGOUT),
-+	coresight_cti_reg_rw_index(ittrigout1, ITTRIGOUT, 1),
-+	coresight_cti_reg_rw_index(ittrigout2, ITTRIGOUT, 2),
-+	coresight_cti_reg_rw_index(ittrigout3, ITTRIGOUT, 3),
- 	coresight_cti_reg_rw(itchout, ITCHOUT),
- 	coresight_cti_reg(itchoutack, ITCHOUTACK),
- 	coresight_cti_reg(ittrigoutack, ITTRIGOUTACK),
-+	coresight_cti_reg_index(ittrigoutack1, ITTRIGOUTACK, 1),
-+	coresight_cti_reg_index(ittrigoutack2, ITTRIGOUTACK, 2),
-+	coresight_cti_reg_index(ittrigoutack3, ITTRIGOUTACK, 3),
- 	coresight_cti_reg_wo(ittriginack, ITTRIGINACK),
-+	coresight_cti_reg_wo_index(ittriginack1, ITTRIGINACK, 1),
-+	coresight_cti_reg_wo_index(ittriginack2, ITTRIGINACK, 2),
-+	coresight_cti_reg_wo_index(ittriginack3, ITTRIGINACK, 3),
- 	coresight_cti_reg_wo(itchinack, ITCHINACK),
- #endif
- 	NULL,
-@@ -537,10 +583,22 @@ static umode_t coresight_cti_regs_is_visible(struct kobject *kobj,
++	return coresight_claim_device(drvdata->csdev);
++}
++
++static void cti_unclaim_device_unlocked(struct cti_drvdata *drvdata)
++{
++	if (drvdata->is_qcom_cti)
++		return;
++
++	coresight_disclaim_device_unlocked(drvdata->csdev);
++}
++
+ /* write regs to hardware and enable */
+ static int cti_enable_hw(struct cti_drvdata *drvdata)
  {
- 	struct device *dev = kobj_to_dev(kobj);
- 	struct cti_drvdata *drvdata = dev_get_drvdata(dev->parent);
-+	struct device_attribute *dev_attr;
-+	struct cs_off_attribute *cti_attr;
-+	int max_bank;
+@@ -86,7 +115,7 @@ static int cti_enable_hw(struct cti_drvdata *drvdata)
+ 		goto cti_state_unchanged;
  
- 	if (attr == &dev_attr_asicctl.attr && !drvdata->config.asicctl_impl)
- 		return 0;
+ 	/* claim the device */
+-	rc = coresight_claim_device(drvdata->csdev);
++	rc = cti_claim_device(drvdata);
+ 	if (rc)
+ 		return rc;
  
-+	dev_attr = container_of(attr, struct device_attribute, attr);
-+	if (dev_attr->show == coresight_cti_reg_show ||
-+	    dev_attr->store == coresight_cti_reg_store) {
-+		cti_attr = container_of(dev_attr, struct cs_off_attribute, attr);
-+		max_bank = DIV_ROUND_UP(drvdata->config.nr_trig_max, 32);
-+		if (cti_attr->index >= max_bank)
-+			return 0;
-+	}
+@@ -101,7 +130,6 @@ static int cti_enable_hw(struct cti_drvdata *drvdata)
+ static int cti_disable_hw(struct cti_drvdata *drvdata)
+ {
+ 	struct cti_config *config = &drvdata->config;
+-	struct coresight_device *csdev = drvdata->csdev;
+ 
+ 	guard(raw_spinlock_irqsave)(&drvdata->spinlock);
+ 
+@@ -118,7 +146,7 @@ static int cti_disable_hw(struct cti_drvdata *drvdata)
+ 	/* disable CTI */
+ 	writel_relaxed(0, drvdata->base + CTICONTROL);
+ 
+-	coresight_disclaim_device_unlocked(csdev);
++	cti_unclaim_device_unlocked(drvdata);
+ 	CS_LOCK(drvdata->base);
+ 	return 0;
+ }
+@@ -144,24 +172,36 @@ void cti_write_intack(struct device *dev, u32 ackval)
+ /* DEVID[19:16] - number of CTM channels */
+ #define CTI_DEVID_CTMCHANNELS(devid_val) ((int) BMVAL(devid_val, 16, 19))
+ 
++/* DEVARCH[31:21] - ARCHITECT */
++#define CTI_DEVARCH_ARCHITECT(devarch_val) ((int)BMVAL(devarch_val, 21, 31))
 +
- 	return attr->mode;
+ static int cti_set_default_config(struct device *dev,
+ 				  struct cti_drvdata *drvdata)
+ {
+ 	struct cti_config *config = &drvdata->config;
+ 	u32 devid;
++	int nr_trig_limit;
+ 
+ 	devid = readl_relaxed(drvdata->base + CORESIGHT_DEVID);
+ 	config->nr_trig_max = CTI_DEVID_MAXTRIGS(devid);
+ 
++	/*
++	 * QCOM extended CTIs implement more triggers than the architectural
++	 * limit - standard ARM CTIs keep the 32 trigger maximum so that no
++	 * unused trigger state is allocated for them.
++	 */
++	nr_trig_limit = drvdata->is_qcom_cti ? QCOM_CTIINOUTEN_MAX :
++					       CTIINOUTEN_MAX;
++
+ 	/*
+ 	 * no current hardware should exceed this, but protect the driver
+ 	 * in case of fault / out of spec hw
+ 	 */
+-	if (config->nr_trig_max > CTIINOUTEN_MAX) {
++	if (config->nr_trig_max > nr_trig_limit) {
+ 		dev_warn_once(dev,
+ 			"Limiting HW MaxTrig value(%d) to driver max(%d)\n",
+-			config->nr_trig_max, CTIINOUTEN_MAX);
+-		config->nr_trig_max = CTIINOUTEN_MAX;
++			config->nr_trig_max, nr_trig_limit);
++		config->nr_trig_max = nr_trig_limit;
+ 	}
+ 
+ 	config->trig_in_use = devm_bitmap_zalloc(dev, config->nr_trig_max,
+@@ -684,6 +724,7 @@ static int cti_probe(struct amba_device *adev, const struct amba_id *id)
+ 	struct coresight_desc cti_desc = { 0 };
+ 	struct coresight_platform_data *pdata = NULL;
+ 	struct resource *res = &adev->res;
++	u32 devarch;
+ 
+ 	/* driver data*/
+ 	drvdata = devm_kzalloc_obj(dev, *drvdata);
+@@ -708,6 +749,10 @@ static int cti_probe(struct amba_device *adev, const struct amba_id *id)
+ 
+ 	raw_spin_lock_init(&drvdata->spinlock);
+ 
++	devarch = readl_relaxed(drvdata->base + CORESIGHT_DEVARCH);
++	if (CTI_DEVARCH_ARCHITECT(devarch) == QCOM_ARCHITECT)
++		drvdata->is_qcom_cti = true;
++
+ 	/* initialise CTI driver config values */
+ 	ret = cti_set_default_config(dev, drvdata);
+ 	if (ret)
+@@ -753,7 +798,7 @@ static int cti_probe(struct amba_device *adev, const struct amba_id *id)
+ 	cti_desc.groups = drvdata->ctidev.con_groups;
+ 	cti_desc.dev = dev;
+ 
+-	coresight_clear_self_claim_tag(&cti_desc.access);
++	cti_clear_self_claim_tag(drvdata, &cti_desc.access);
+ 	drvdata->csdev = coresight_register(&cti_desc);
+ 	if (IS_ERR(drvdata->csdev))
+ 		return PTR_ERR(drvdata->csdev);
+@@ -767,7 +812,8 @@ static int cti_probe(struct amba_device *adev, const struct amba_id *id)
+ 
+ 	/* all done - dec pm refcount */
+ 	pm_runtime_put(&adev->dev);
+-	dev_info(&drvdata->csdev->dev, "CTI initialized\n");
++	dev_info(&drvdata->csdev->dev,
++		 "%sCTI initialized\n", drvdata->is_qcom_cti ? "QCOM " : "");
+ 	return 0;
+ }
+ 
+diff --git a/drivers/hwtracing/coresight/coresight-cti.h b/drivers/hwtracing/coresight/coresight-cti.h
+index 634bdce5cdfd..889ba44ea65f 100644
+--- a/drivers/hwtracing/coresight/coresight-cti.h
++++ b/drivers/hwtracing/coresight/coresight-cti.h
+@@ -59,6 +59,39 @@ struct fwnode_handle;
+  */
+ #define CTIINOUTEN_MAX		32
+ 
++/* QCOM CTI extension */
++#define QCOM_ARCHITECT		0x477
++
++/*
++ * QCOM extended CTI supports up to 128 trigger signals per direction.
++ * Only applied to devices identified as QCOM CTIs, so that standard
++ * ARM CTIs keep the architectural 32 trigger limit and do not allocate
++ * unused trigger state / register banks.
++ */
++#define QCOM_CTIINOUTEN_MAX	128
++
++#define QCOM_CTIINTACK		0x020
++#define QCOM_CTIAPPSET		0x004
++#define QCOM_CTIAPPCLEAR	0x008
++#define QCOM_CTIAPPPULSE	0x00C
++#define QCOM_CTIINEN		0x400
++#define QCOM_CTIOUTEN		0x800
++#define QCOM_CTITRIGINSTATUS	0x040
++#define QCOM_CTITRIGOUTSTATUS	0x060
++#define QCOM_CTICHINSTATUS	0x080
++#define QCOM_CTICHOUTSTATUS	0x084
++#define QCOM_CTIGATE		0x088
++#define QCOM_ASICCTL		0x08C
++/* Integration test registers */
++#define QCOM_ITCHINACK		0xE70
++#define QCOM_ITTRIGINACK	0xE80
++#define QCOM_ITCHOUT		0xE74
++#define QCOM_ITTRIGOUT		0xEA0
++#define QCOM_ITCHOUTACK		0xE78
++#define QCOM_ITTRIGOUTACK	0xEC0
++#define QCOM_ITCHIN		0xE7C
++#define QCOM_ITTRIGIN		0xEE0
++
+ /**
+  * Group of related trigger signals
+  *
+@@ -168,6 +201,9 @@ struct cti_config {
+  * @spinlock:	Control data access to one at a time.
+  * @config:	Configuration data for this CTI device.
+  * @node:	List entry of this device in the list of CTI devices.
++ * @is_qcom_cti: True if this CTI is a Qualcomm vendor-specific
++ *		 variant that requires register offset translation
++ *		 via cti_qcom_reg_off().
+  */
+ struct cti_drvdata {
+ 	void __iomem *base;
+@@ -176,6 +212,7 @@ struct cti_drvdata {
+ 	raw_spinlock_t spinlock;
+ 	struct cti_config config;
+ 	struct list_head node;
++	bool is_qcom_cti;
+ };
+ 
+ /*
+@@ -229,9 +266,41 @@ struct coresight_platform_data *
+ coresight_cti_get_platform_data(struct device *dev);
+ const char *cti_plat_get_node_name(struct fwnode_handle *fwnode);
+ 
++static inline u32 cti_qcom_reg_off(u32 offset)
++{
++	switch (offset) {
++	case CTIINTACK:		return QCOM_CTIINTACK;
++	case CTIAPPSET:		return QCOM_CTIAPPSET;
++	case CTIAPPCLEAR:	return QCOM_CTIAPPCLEAR;
++	case CTIAPPPULSE:	return QCOM_CTIAPPPULSE;
++	case CTIINEN:		return QCOM_CTIINEN;
++	case CTIOUTEN:		return QCOM_CTIOUTEN;
++	case CTITRIGINSTATUS:	return QCOM_CTITRIGINSTATUS;
++	case CTITRIGOUTSTATUS:	return QCOM_CTITRIGOUTSTATUS;
++	case CTICHINSTATUS:	return QCOM_CTICHINSTATUS;
++	case CTICHOUTSTATUS:	return QCOM_CTICHOUTSTATUS;
++	case CTIGATE:		return QCOM_CTIGATE;
++	case ASICCTL:		return QCOM_ASICCTL;
++	case ITCHINACK:		return QCOM_ITCHINACK;
++	case ITTRIGINACK:	return QCOM_ITTRIGINACK;
++	case ITCHOUT:		return QCOM_ITCHOUT;
++	case ITTRIGOUT:		return QCOM_ITTRIGOUT;
++	case ITCHOUTACK:	return QCOM_ITCHOUTACK;
++	case ITTRIGOUTACK:	return QCOM_ITTRIGOUTACK;
++	case ITCHIN:		return QCOM_ITCHIN;
++	case ITTRIGIN:		return QCOM_ITTRIGIN;
++
++	default:
++		return offset;
++	}
++}
++
+ static inline void __iomem *__reg_addr(struct cti_drvdata *drvdata,
+ 				       u32 off, u32 index)
+ {
++	if (unlikely(drvdata->is_qcom_cti))
++		off = cti_qcom_reg_off(off);
++
+ 	return drvdata->base + off + index * sizeof(u32);
  }
  
 -- 
