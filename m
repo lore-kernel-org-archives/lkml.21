@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797484482;
-	b=nCH7y4JV6m2XWomA0K+LvD9deb8hvxS3TIiSZ/3vOKBGIHYPIrrwUhI3etnRjQC/rEVZ
-	 lSCMcOAEayy+OjmqMH3u8e3Q3Rva/E2C+W69pDn3V87+NSkWTgbxIynhZImdCbNpa/IJE
-	 Ezxi38A+irYqGyuOVCcV9ADFwVdOZNwijDXVwt0GKdvJdzGqBl4Cwnaut/8hnKYMeGGP7
-	 wCPsDQwKMEt8w95DWM3Jqe4cAdsQ6yhvv98oDweSNW5/ItYsRvFnoKW7k2oRDEvRKcSdU
-	 s2mNE1I20ew40w7Zdi4BQua7dxlD7nJ4pmblZ8pUiIEOJGmapJPMr1ZgJZktBpKPnQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797484482;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ElTCz5UK7Cl2pD0bZ31JmDgkueHo83djqVoKTcu3YfY=;
-	b=2bhQiWmQvgqWV9CMLx0No1ry4lsQsLwAsT8HS90OENa2oE0FTl0q2JMrhtRY6d2mATMM
-	 gvZANJ0lwyQFDx1N/jnppI56wy0fahHeZGiP3v37KsyUirvA94S53scln1WBzh1jCobVo
-	 TcvtV48XLyrVbSolZavQ2VOVeY2fpnshsOGp0wB0m3IQEWOj6iQ8BfQGDP5g8PoFc8ymh
-	 LZtgQ0OmLvwZ0TcJ7IrFSqGMEmLHrCUwH+zvWQMldeXC4ICJhXAn+Zu8UHdOylTMwZkJ2
-	 c56w9xS/jEcqRdrA3NWxARn1UTi6HSIfgtwUYaOVixC0dtRv4lVi2xd46qJ7GAN9eeg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMYi8Pc1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797484521;
+	b=Q1Gnl05CmVes9vpSKT5fDVxo43B0Acz2buEAa/OIWRI5UydqaVbiLArczsg79wH8l5M3
+	 lSaGGtO5uTpMWJGeYoc/7iT7dmNNIb4Mp98cffyMVt4/WaILxEP0TRqyCV/KnKOLxLc2X
+	 +I3C0OnxIgCg+BF07VR8jENkJohycP+PAaYF1UPqCVtaQCQj13JgcYKVAF6XS7XEgq4Pm
+	 zv95oc4WlooyGOaIXYhDU4CpKyZ9VNHxMfSJCUHq0k0HGMd4s4s5VyV3uFiJ2XwMk6rDP
+	 NuvpChDoS5MchFdgzxqMk2NmXdAf5WKmJ0vphtWMDSNZ6rCGRL/+9WB14qB+vapIanA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797484521;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cqWlFE3eO3C866RBfdVujYB4rvvkkyxBFuEB8GFfXVA=;
+	b=nDHOKgpSZ1ETq7+bej3IJK2rIEKmkKRaN4a4P0jNtY0aKrL/kJ8aT5j/ufaZ5jHj/T33
+	 +DJe2zJqVEoACjdJR8jqSPzoZA1cykgsT1wzFivn2PXHl3ZhctytKCYkKzwYJ3ICnIgXH
+	 l/GCz60zAyPTDglLMJGZOfUK1DTHfc3g3zIu6jT7q0gpmT+8sAg7cXDWknTG3aEciy5FM
+	 mL8fFr4nAy4hM9QKIo3is+MaPDtwDEjNa4lpF8w/+vYOAUXi9dB++vAyoVj1NSFj4elir
+	 wm/JXMNW4avR8M0m5tdrD5/UK5qjQ8Duf8/sd6ZkXmhwUU/qMpWfkXHeq/i3IdhLySw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G74fVFfr;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73077606A327;
-	Thu, 17 Dec 2026 05:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54DD606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 05:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMYi8Pc1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797484482;
-	b=IEnBNnz2ukn2ICFPq5lkf6FCPfAWLckqbYpSzQPOPjf3kVGpBC6+BsxhnFrvnuk57Xc+
-	 ZhUvky1SEAYd+ZiWOnu45Qbvv/sh4ufcCWhwlehy9g4lzes6fy/JxIaYbb0Pt5qEmTdJP
-	 DGJbQAJ923G7mpwoWrNb/oas4+Mn4HHi1krklZOgiL3K3LkRkSJi0uMU0dAq4Mnnw6R+q
-	 UJTn55V85k/uZHqmmP3Dry+/Y2TKFEXIvfA3N8iR1w9FmFBAC+rSWIt7zXriCrjab11n3
-	 D9Ngm5gXGW/g15cTQfThmsJhcpe+PdtoLZ5WvARXpvi231CVZAxxsT0gB5ljOi9f2nQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797484482;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ElTCz5UK7Cl2pD0bZ31JmDgkueHo83djqVoKTcu3YfY=;
-	b=kKzw/zcyM+Mn5NsdcqILWozg5uUwFLDQqJFsf0VVJyKQ25IeD1OCRjDkXIHQQkuxJjkt
-	 RY/dAhsJNq/46Px5CAEzej0SHYOGRr0KPugg03GQC8QQfR45XjJ3FKveBS18rE5vMTPhq
-	 WQ9H9KCtzYLw0mshH/U4UNs95eVBVxcpMnjWwyzTGVssV9fTc7xlXnApFp5P4MdtiGUGe
-	 kPHWoCb59Go2EmoJBweyFco/b9lGnnXXM/gi8p3TGahRhlBhJhK1o5vXeLFLpHMpDUksF
-	 owGoUlq7ELcO/8O6yUZxrudQPR+wv8Y2A0qQ/bUgH2gbG/iLMmr6WuCde9rXXPg56bQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 78DC41F01564;
-	Thu, 17 Dec 2026 05:14:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G74fVFfr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F8061F00936;
+	Thu, 17 Dec 2026 05:15:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797484482;
-	bh=ElTCz5UK7Cl2pD0bZ31JmDgkueHo83djqVoKTcu3YfY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=UMYi8Pc1Yxoq/PprR5PM2RjQzMYlQ6TeNiMDk1AnzqwDeEQoXJygXVyreMyVyj0Sd
-	 cCrWOMFo3UGx1+IBhlomf6cqui5zX3bLDwB9OP7gxzUiDeB6eKW92BaVxYeh8E0PnQ
-	 9rfwHZ0t0rqoWonj+wt7pIJeaHZIYIArJwHigPx/YBKKBBtWITF2gfgnQ/4zpvHs81
-	 F5CPsgwPauH1YkGUBD5w1OifZF4WTjo5IBda2z064slicbTa6qlXuDOtzZpY/ld0FC
-	 kn07U2++BYWTlHFoOWXSjuDPOfZDcqnoXydVJqQH/MDvUyOPPdT1kTUeesmpc5NO9q
-	 HzXbD28nzCHew==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0729854A74;
-	Thu, 17 Dec 2026 05:14:41 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
- Mikulas Patocka <mpatocka@redhat.com>, 
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH v2 1/2] dm-integrity: validate recalc_sector alignment in
- superblock
-Date: Thu, 17 Dec 2026 13:14:40 +0800
-Message-ID: <20261217051439.478-2-luob87709@gmail.com>
-In-Reply-To: <20261217051439.478-1-luob87709@gmail.com>
-References: <20261217051439.478-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797484521;
+	bh=cqWlFE3eO3C866RBfdVujYB4rvvkkyxBFuEB8GFfXVA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G74fVFfrPfaUyltHkv/yGDEt+S2+WmLf1R/ktSoUtBL2gOH27TxwjlY4/uUkUQQI3
+	 bsMggGbGVo7uEW5cFQ9KKYWqlSwaIs861LN5v/Y10LI3pI28DGh9cwyo70PLmjZXIx
+	 EQ2Bh9wEfOIV/HvoGKk1LmDr5zy8vNWgwYm4DzQyYSn3LM4kE3iCJRZO0tosBOajWl
+	 NjEAnnE4oTyJnJN9ai64SyLIffdvfOib8QWana8l+17//NqraX9n7bxNMRRHl7ujhz
+	 jOB9PYUbKGe5ugF7PYWIzlxzZM6hc4uBCc+2bt+N/v9xU26Z/4ui8AomY1Xi5btlQI
+	 wVXW+D4XJ/+Ag==
+Date: Wed, 16 Dec 2026 21:15:21 -0800
+From: Kees Cook <kees@kernel.org>
+To: Cong Wang <xiyou.wangcong@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Andy Lutomirski <luto@amacapital.net>,
+	Will Drewry <wad@chromium.org>,
+	Christian Brauner <brauner@kernel.org>
+Subject: Re: [RFC PATCH 0/9] seccomp: report the result of continued system
+ calls
+Message-ID: <20261217051515.828f66-kees@kernel.org>
+References: <20261020001124.974063-1-xiyou.wangcong@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,109 +58,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797484479; l=3906;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=Y71G04iEN1uubtzs5I/RJM5eP0ehmyGiqzPRr56onRY=;
- b=Q61ZI/JZkpAlgKiZ6B5te7MY8WVS8Fa0l5XnQx59iqPTbDZb1OehIvBmSUJ6UEvzz5F8bmhUa
- blhNNwxGm20DGme1SSjsTJozq1ulUg/kZsZr5AvpPfHp0OEVzHsrSx1
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261020001124.974063-1-xiyou.wangcong@gmail.com>
 
-From: Bin Luo <luob87709@gmail.com>
+On Mon, Oct 19, 2026 at 05:11:15PM -0700, Cong Wang wrote:
+> A seccomp user notification supervisor that continues a fork never
+> learns whether it succeeded or which task it created, so it cannot track
+> the tasks below it. Today the only way is ptrace fork events, which take
+> the one tracer slot from every task, may be forbidden by Yama or an LSM,
+> report nothing for a failed fork, interfere with signals and waitpid(),
+> and cost several stops per fork.
 
-When SB_FLAG_RECALCULATING is set in the on-disk superblock, dm-integrity
-assumes sb->recalc_sector is aligned to ic->sectors_per_block.  With
-block_size > 512 (ic->sectors_per_block > 1), neither dm_integrity_ctr()
-nor dm_integrity_resume() checks this alignment.
+Sorry for the slow reply! I think the problem is real, and I like the
+shape of RESULT: it's opt-in per reply, it keeps struct seccomp_notif
+the same size, and allocating the record at SEND means the syscall
+itself never has to. The tests and documentation are thorough too.
 
-If a crafted or corrupted superblock has SB_FLAG_RECALCULATING set with an
-unaligned recalc_sector (either on initial load or after the superblock is
-modified while the device is suspended), or has SB_FLAG_RECALCULATING clear
-with an unaligned recalc_sector when opened with the "recalculate" option
-(so dm_integrity_resume() merges saved SB_FLAG_RECALCULATING back into
-ic->sb->flags after reloading the on-disk superblock),
-dm_integrity_resume() triggers immediate kernel BUG() crashes:
+The series doesn't apply to v7.4-rc2: patch 5 conflicts with commit
+f7952251ecc37 ("seccomp: allow restarting interrupted unreceived
+notifications"), which changed the same wait loop. There are also two
+fixes coming for the RECV rollback that this series touches[1]. Please
+base the next version on v7.5-rc2, which I'm hoping will have both.
 
-- In journal, direct, or inline mode, integrity_recalc() and
-  integrity_recalc_inline() pass the unaligned recalc_sector to
-  add_new_range_and_wait() -> add_new_range():
+>   - SECCOMP_USER_NOTIF_FLAG_HOLD, given with RESULT, reports the result
+>     as a notification the supervisor must answer, and the task waits
+>     until it does. For a fork, the new task does not run until then
+>     either, so the supervisor can act on it before its first
+>     instruction.
 
-    kernel BUG at drivers/md/dm-integrity.c:1226!
-    RIP: 0010:add_new_range+0x2c0/0x490
-    Call Trace:
-     integrity_recalc+0x36c/0x1650
+This is the part I'm least comfortable with. Holding the parent before
+wake_up_new_task() leaves the child in TASK_NEW, which the freezer cannot
+freeze. The supervisor is an ordinary process, so if it gets frozen
+first, nobody answers, and suspend fails for as long as the fork is held.
+Any unprivileged user who can run a supervisor can do that.
 
-- In bitmap mode without SB_FLAG_DIRTY_BITMAP, dm_integrity_resume()
-  passes the unaligned recalc_sector directly to block_bitmap_op():
+Could the child be held instead, at its first return to user space,
+with task work queued on the child and a killable, freezable wait? That
+keeps the guarantee you want (the child executes nothing in user space
+before the answer) without leaving it in TASK_NEW, and the parent
+wouldn't need to wait inside kernel_clone() at all.
 
-    device-mapper: integrity: invalid bitmap access (1,7def,3,12,2)
-    kernel BUG at drivers/md/dm-integrity.c:604!
-    RIP: 0010:block_bitmap_op+0x501/0x610
-    Call Trace:
-     dm_integrity_resume+0x1804/0x2040
+A held notification also reuses the id of the notification it reports
+on. Since that id has already been replied to, a late or duplicate SEND
+for the original notification can now release the hold. A fresh id, with
+the original one carried in struct seccomp_notif_result (the union has 32
+spare bytes), would avoid that.
 
-Reject an unaligned recalc_sector in dm_integrity_ctr() whenever
-SB_FLAG_RECALCULATING is set or ic->recalculate_flag is enabled (before
-recalculate_flag clears recalc_sector in memory), and validate it again in
-dm_integrity_resume() against (ic->sb->flags | flags) after re-reading the
-superblock (restoring ic->sb_copy and failing the device on mismatch before
-persisting saved flags).
+I'd also like to see HOLD split out from RESULT, so the RESULT part can
+move on its own while HOLD gets worked out.
 
-Fixes: a3fcf7253139 ("dm integrity: recalculate checksums on creation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v2:
-- Check (ic->sb->flags | flags) in dm_integrity_resume() so saved
-  SB_FLAG_RECALCULATING cannot bypass the alignment check when the on-disk
-  superblock has SB_FLAG_RECALCULATING clear with an unaligned recalc_sector.
-- Check recalc_sector alignment in dm_integrity_ctr() before
-  ic->recalculate_flag zeroes it in memory, covering both on-disk
-  SB_FLAG_RECALCULATING and the "recalculate" constructor option.
+> The interface is generic; only the fork family is supported so far.
+> Results are reported from task work on the way back to user space,
+> which needs nothing per system call. A successful fork is the one
 
- drivers/md/dm-integrity.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Reporting from task work means the record can carry the kernel's
+internal -ERESTART* values, as the documentation patch says, and that
+makes them ABI. They won't be rare for forks: copy_process() returns
+-ERESTARTNOINTR whenever a signal is pending, so a shell reaping its
+children will produce them routinely. get_signal() runs task work before
+the restart is resolved, so the record can't know which way it went
+either. I'd rather the record said the call was restarted (a flag, say),
+since the restarted call comes back through the filter as a new
+notification, than expose the raw values.
 
-diff --git a/drivers/md/dm-integrity.c b/drivers/md/dm-integrity.c
-index 6968e38..c6f2d42 100644
---- a/drivers/md/dm-integrity.c
-+++ b/drivers/md/dm-integrity.c
-@@ -3941,6 +3941,14 @@ static void dm_integrity_resume(struct dm_target *ti)
- 		goto skip_writes;
- 	}
- 
-+	if (unlikely(((ic->sb->flags | flags) & cpu_to_le32(SB_FLAG_RECALCULATING)) &&
-+		     (le64_to_cpu(ic->sb->recalc_sector) & (ic->sectors_per_block - 1)))) {
-+		memcpy(ic->sb, ic->sb_copy, sizeof(struct superblock));
-+		DMERR("Corrupted superblock, recalc_sector is not aligned to block_size");
-+		dm_integrity_io_error(ic, "superblock check", -EINVAL);
-+		goto skip_writes;
-+	}
-+
- 	if (ic->mode == 'R')
- 		goto skip_writes;
- 
-@@ -5390,6 +5398,13 @@ try_smaller_buffer:
- 	DEBUG_print("	log2_buffer_sectors %u\n", ic->log2_buffer_sectors);
- 	DEBUG_print("	bits_in_journal %llu\n", bits_in_journal);
- 
-+	if (((ic->sb->flags & cpu_to_le32(SB_FLAG_RECALCULATING)) || ic->recalculate_flag) &&
-+	    (le64_to_cpu(ic->sb->recalc_sector) & (ic->sectors_per_block - 1))) {
-+		ti->error = "Corrupted superblock, recalc_sector is not aligned to block_size";
-+		r = -EINVAL;
-+		goto bad;
-+	}
-+
- 	if (ic->recalculate_flag && !(ic->sb->flags & cpu_to_le32(SB_FLAG_RECALCULATING))) {
- 		ic->sb->flags |= cpu_to_le32(SB_FLAG_RECALCULATING);
- 		ic->sb->recalc_sector = cpu_to_le64(0);
+One more small one: the pointer and the callback_head in struct seccomp
+add 24 bytes to every task_struct. If the callback_head lives in struct
+seccomp_kresult, only the pointer has to be in the task.
+
+The pidfs parts need Christian's ack.
+
+Thanks for working on this!
+
+-Kees
+
+[1] https://lore.kernel.org/all/CAMsnJWwwAyF-tprKnnwY8sCVVSBvSQEs=3JKevstZXCWAvRhiA@mail.gmail.com/
+
 -- 
-2.43.0
-
-
-
+Kees Cook
