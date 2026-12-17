@@ -1,79 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.9
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533372;
-	b=LHLH9GLsSnVUBRcq7L1YWgZgb2J1GDcKFD9m8GuqETQFsZpjj5fXMcU0V8J/eVxu03Us
-	 Wrr9AOviUJ24wXp+lBQzytMoBZE68NUTLVkyGM+w1ofAycedhTyVmFjWkuJqHwkC2EagQ
-	 VL7/E5gTPLrCq06B+TYe3Kyu6NLdzvs+VV/5ruuhF42eh2gVRzCEMw1fxDavjd5Cl34ZN
-	 mCj0FmbmM0dzsm0mhy6D/s+0SEdOa8AYjieonxOPvujnruRg9a8gAvO99FQtNg+LlexoO
-	 LJCWOFs5YtbmpxZcJpEP67/QdWx6o83tnTPRPw1lIO++t1zVEonVNa1o4yfQB6yeAnw==
+	t=1797533383;
+	b=iO9CwywQA2VTOaUG8g5zk8kq2ruOR0+ctuv/RFgeDdVcxcvP8zw0Me8+9uBIRSvybMmy
+	 7FsJiT+lUPY8U+fpkcKcyj2UE7pEsghXEg4LTfDQYTe2zRKvy7KKeHp/zBRNrBkvX+K7h
+	 tK7IHGsrcOl3fD8z7JozliJ0yO2+/0pA7y9g3YmFQsJCPWcJ1P+2f5bnF5I3oXctuwrUy
+	 Pbbn1cGUNDuGD44peI5BYUvU8uiMpu/BQjG/k/FFvVdqwDhUzK3KLOZAlKpppEUsuwsIw
+	 dOIDWB+PHppJ+NaoZ+KfArReJMCNPL6RsdIfwoch8qmZAVlvdWhx10RNAFh2KvM9JBw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533372;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9WdinDCaxDu17HrHVzbi3rOXA8XY+M9RYnri0CXAg0U=;
-	b=M0yPicAs9mOK/JHMI+BHjzs2851O1jCX4IAxKf3TgTDPEgyWP6ltRQmZtyKdPJUAgb2k
-	 SzFyp8hZ4UrwVVp6/VTJX/NW36GFLbXYP7+cYvDWN05wUbJyGBYvTZwo7vVPJpB2WWV0L
-	 1IluL28irgRtGlKNiZzC27zvb++AwX4jtR5UHFA2SaBlSj5287kacZul+ObSyl7vNbEgZ
-	 S2GX8uFobqtTYVP8wdqyscmzfkpumgn2qL2mB9PuINiBzJMWlLx8Y+nv7itiPfjTCYFGZ
-	 zF9GIXEfSxUtnKdQ61qIzroD5VDDAxaiSOAURnf9pVWuESp0Y8RaiQkiZAvaHZgBTsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533383;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=85RN9w07XdoK/6V2X9W/I5eFvZ8pUU3QwvH/+Qyqd1I=;
+	b=tu7dN9K9Hjh93HIO5jQYlDS7DasRhLzQ+r7DmDvekSUHkLEt8XioMA38NdoLjE/6E9pW
+	 h5JKoP2+qVijXnRnWdV9ZqOBaLY+zU1nu9TdF0YpH7u1XFc7aJ5fYHtinMSrDVkgK6i3U
+	 ZIKNjDmghVgQMIOOI5+GYqlxobYg9JZ8QuLNKiiKzzJuHrgluEkhOX7Jzhnesrttuo521
+	 /EL9Fej5lIEPhPKWA4IbF0EF5sdB3wPF3AHvYpGRP5KmA1/1gKjQInTqJboteW78bbyJK
+	 OxAl7g5I6VhUXCo8TUdUl9vPInqvpMBAzpy4YjY36YMsX7V1h7UgveVp1nfE1AcEODw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9nnujUK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oqFFpPdQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.9
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012009.outbound.protection.outlook.com [52.101.48.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F58606F3DA;
-	Thu, 17 Dec 2026 18:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6783560A3815;
+	Thu, 17 Dec 2026 18:49:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6783560A3815
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9nnujUK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797533372;
-	b=OAiL4C5I1e8Mye+20ETKhPFopO6H4dCgD+u8erpcZFSP7jdg6yJThwdcVLX6H6u3R1O1
-	 JZL/3KXVloPL1c8Rnnzxa3k1dv8wpAMRDABnHcqls9Nff8l6tKsAXjha2ZOdZRr/HjC2D
-	 Cs0hqOCtLrpf5hqiIKsMhtGiL9B21dxN8r53fO4/LH/EyOh3Iz+dVxb5m7F7k1ege6vYI
-	 KET5K7UFu3x74TUXd9fMD2PyyBCpX67TizgjRFMQDHGrnw8BAgenPgkUrPAOv8HQ7eiA6
-	 kKU9Ix6pY4yn6dVfcqqvxvL0nO0ibTfRG/xtVSoOy7UlyPVHkd8e1vtchbBwTOUvhUw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533372;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9WdinDCaxDu17HrHVzbi3rOXA8XY+M9RYnri0CXAg0U=;
-	b=IPiXq2aQ5Fi4WUHgfbwj5D6Xo/4lC4VvcXgD0qrY9Z90AjeP+5ouWqsa7eLvpDpNYhP3
-	 Hf7M5+LXkKUdP/MrAKQO5GjDIdwhxdkbVM1xE85ESXCh2M5LTP7sw0ZpixRyXOrdLiWjW
-	 OgmqPOqGY21BTK+qMzBvJoLg05uHOaMyg2V0L6YSLZjzAQwgHTGaTXHlfNYpl12N7SLxr
-	 kxWQT6t0Zn6gREdEafjGsdv0yAprQZjDO0mmnPnCRWbwlrRmW6Nn4WPRGv/GsJaCyriXF
-	 029hyQHSVoMIf+z6i1tTlkmBAUWSI9TAm9F9eritvzTrJtZORHC+IqCUWSVDi1hox2g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B891E1F000DE;
-	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533372;
-	bh=9WdinDCaxDu17HrHVzbi3rOXA8XY+M9RYnri0CXAg0U=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Y9nnujUK9bVgkPrWO+R6Eva60IDvN7vXfFA0B9/VdR8S3P4U94zH0BDTzLCK/MVZc
-	 wpO3qbG1ZqPDeza6TKz8CNVXyEEaWhHh5q3dDhohiFYHNClezGRjCsRqdH6tGZT8Rp
-	 yX47ITkCmzCEG0YxAZJen6/5ayBxzfygUlyaZ5rupCYWKRRmdISjaWsfMqlNOy/5r3
-	 kdt9hGcHr+Q1aFU8MiItzcelz/vsa6KPxm+HDviNf8rarYtPk068X3+nXysZv33YHq
-	 UGsWBojod+/cGnawD2R4GtK4tmQqpKozqCPKCDHMfmkFe3sEi3apUCupl5WvB6FGCl
-	 QB0YqYceCvp8A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D1E0F4122F;
-	Thu, 17 Dec 2026 18:49:21 +0000 (UTC)
-From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
-Date: Thu, 17 Dec 2026 10:49:08 -0800
-Subject: [PATCH rdma-next v4 10/14] RDMA/core: create a queue pair ready to
- send
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oqFFpPdQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=unWmhcD97tP9GN2a0yTMSBSwARhjlA6lTWgeXOoxr5phkmV0Q/CAidtR1Q1FaPydwamcQFFLeInDGNWDjdpr8zSJQYRIYoZ/ojEYkDp7ajXEDP5f1aqF6UJgHzkKx+GQVllUpdL4AMHjc0niDn7VCdE4GJ9L8nFLdR6dPI/slWYEm+65QFXbCP1Dw2V/ZQ+esvJjVAr3bNxffD77vHoN/MKZKv1Z+F9k8BfPrPygvh9dDtj9mow0jXQdmvi45fon0Gy87G0tuNLMdgu8Q+YTDt8jA9Um5aBJZd4MACTQnC9yW16urNRr7Tuo8zCoPGk/KwrSJ/Xtvpr1o45SJlOxlA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=85RN9w07XdoK/6V2X9W/I5eFvZ8pUU3QwvH/+Qyqd1I=;
+ b=Gb71ewarxZ+/d0mrt+SpxwUk4hcscrkzLi2YiHIi274FMbbNpm/v+1r9LM8GvdFsCoExzJxOsdDXOfITmloutn5VZjRfYM9EvWY7dQZYkYyAheWjbfqvNLdQBmM2UzVGeIs7QHqry/jZBgMKMTk7xuJPXfHjwhq+m2rO2EiWyb5VukQiGr4kNPNt5IpaQaePiZI+CpJI36p1cqCdQCefIvt9vbQnEQ+guEEcbSAJAfmjBUyVLR9tHe4PHEizxDyDBW6b9I34/ecWZgjjQHWCaaWx8Rax+KKuOKDJnhkgkhsJRbx8+q60UBsefoyXci54/8hOZSX4tCFeUQLRpgzbrQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=85RN9w07XdoK/6V2X9W/I5eFvZ8pUU3QwvH/+Qyqd1I=;
+ b=oqFFpPdQSX3XBepJUk/qXFlayBA5kzpR/t1xfYfMLrdxZa22L2Vgf1YIj5m0YNs2PQwIw4E/jIEHqYTVsEqy65gSs43xI89YfyaPyxqNxU6PfUmEtKqksOoHKWIg7OQirdePe/1sgR7QEwI0br98E3FMd32ARIoNt5qv9NuhcbYSRe8/WVQEQaEgTJY786/70wFjgFF02RnkTdw3QYwlo4mUG9QXDqbsho6WUTTPKGiG2+l8G8rtpxrN4GXZJTTlw1ZGmezPMg6ztI37/8B7guh/OI1kvH7gA2AW7y4bId3tENRBrqkzslrSGhtinESG4MauSXygajbyiYSpLlCCOQ==
+Received: from PH8PR05CA0001.namprd05.prod.outlook.com (2603:10b6:510:2cc::22)
+ by MW3PR12MB4412.namprd12.prod.outlook.com (2603:10b6:303:58::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 18:49:37 +0000
+Received: from CY8PEPF00000059.namprd21.prod.outlook.com
+ (2603:10b6:510:2cc:cafe::8e) by PH8PR05CA0001.outlook.office365.com
+ (2603:10b6:510:2cc::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
+ Dec 2026 18:49:37 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CY8PEPF00000059.mail.protection.outlook.com (10.167.247.22) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.3 via Frontend Transport; Thu, 17 Dec 2026 18:49:37 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 10:49:12 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 10:48:57 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v8 15/32] gpu: nova-core: vgpu: add r000 plugin bindings
+Date: Fri, 18 Dec 2026 00:14:23 +0530
+Message-ID: <9cb903ead7f35b88a93cc1529b0d99327ca3f17b.1797530386.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
+References: <cover.1797530386.git.alkumar@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,263 +126,298 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-uet-ib-core-v4-10-e4e3e9075b44@broadcom.com>
-References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
-In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=9419;
- i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
- bh=qY15z9wb/PvEz/W+8IVi0x+q/L+rRjO0Y14jARyCF/Y=;
- b=ttB4Fcv4uJSP08GpLpQSPjE70cKAdyslYRHd+0Q94eLSj6WBUkNbZhYenfzGfXoT0Jjm/HfkW
- G7UCcewQnPhD65ucOHstw0olU/0hxpwxi4tML1P3vjNaLF7EG8jBtOO
-X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
- pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
-X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
- auth_id=1186
-X-Original-From: Eric Davis <eric.davis@broadcom.com>
-Reply-To: eric.davis@broadcom.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PEPF00000059:EE_|MW3PR12MB4412:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7e02704a-4741-4712-b99f-08df5c6e7ffb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|82310400026|23010399003|1800799024|36860700016|11063799006|56012099006|3023799007|18002099003|22082099003|260925021911599003|260925021311599003|260925022911599003|261026121527099003|261028144727099003|261102123227099003|261021135927099003|261021121427099003|261022075727099003|261022113327099003|261026140227099003|261022105027099003|261102130727099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	6bkYOETE9KJgeP9Fn5Fdk64Kh1CHEUY8o2Xla4GmaXNzDoYzaHyZLh5/foDLN1XQVUNR9Errsn2Rd4blcRuZ+OC66yF61DxV+fYCdo9LjHZRcn31nONUpjh7iTzth0aj3eGokZe1Q9rMluzaMY1ygsGJXc/GVbxkY81zwS+x7dUuN9M3j+z8+qEgaak7nxOvulFW8o2J5AF7frW5uV3QXaz24ETfMmD249VuhVZ2/nO/YuJS/IMqP7nBD92xzl5zmOfTZnpwTfnRKnE8Eg6qI0uGXl7sT5EWw6JCAAH9IwyErkM3T2YY1kMhJFeHPmy2xSXGjFZWGGCog3jHrooAj0E/Fde2fFrXiDEJpfbDsaiziLVYK1h50MBd54ee6ixsP3kg6XsCpZM8HCVV9i1mHsrCXgPX+9sLAD/OCNP9jEPZZaQYq/XC+lX9JeAMrPMOGLoCegh8wmpPci8CR7Ar9J4538I7lLGwi/aHlIWA+EXI7HVZyM/Y+DDdAoxjW3789ir5Qn5xSx7bUmxZQ88i66XNE9BPYRIjIXnYpCCw30WKt8OOTPM4+H6zm1Dxo27sGaWNVBV3Awyrg2cOG9+kMPj5HVpO7v2T9O3XcMuAx4spfpbAsKY4Q6NsQZ+XZGw9ZUA8TDiOxyK7HNR6TgnV+fr+aaJcgWJ6MwjxwoKwpS1lZVPd/Hkp7FZhBkJ957/MjgYKXJjfTQw1aneIPLmDuA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(23010399003)(1800799024)(36860700016)(11063799006)(56012099006)(3023799007)(18002099003)(22082099003)(260925021911599003)(260925021311599003)(260925022911599003)(261026121527099003)(261028144727099003)(261102123227099003)(261021135927099003)(261021121427099003)(261022075727099003)(261022113327099003)(261026140227099003)(261022105027099003)(261102130727099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	aM17R+La0bb/AfhtqNJIYBw0RdvHREFxKOHL8I/9O1go2AnLMTgV2/GVfk/56owwIBE0G58bjKbe8nPrRD2YeFiCy3wffYHYO+2RIFxVDZQy+moqECgyBNlC8ofwsgFKhMh3nr1jgK6OIQulNcSmTwWiBdTv0zikibR/WugyAwPmZBZdiSdAzmDcfQftPxj3dX3/MaPxL/2UITLDUgpfZRSb8zqoEXqcZX1qcZ/59o/3jqJtR+dnpfm8ZUc+OLh5/j/wh5wgRP/ak3/T8tJnVRFxB/BranDvsyYrWvyJ8lEACbYQRQoet4x4lk/1J5eJ1sf08fn13qSmw6ueZkyaM+mLcDn+Chw+3W4HAdtNdYqqAMJs3+dYRdH6zjhFn3aRi47nTiAq1Wso2hcWe/B0u2JEelWKgTCsoGlj5hSz5ZGANFV+luiW2hGTFxFC8F4P
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:49:37.2757
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7e02704a-4741-4712-b99f-08df5c6e7ffb
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY8PEPF00000059.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4412
 
-From: Eric Davis <eric.davis@broadcom.com>
+From: Zhi Wang <zhiw@nvidia.com>
 
-Some transports have nothing to negotiate, so a queue pair can be ready
-to send the moment it exists and the modify sequence carries no useful
-information. Let a queue pair be created with the attributes that
-sequence would have supplied, in the same form the modify command uses,
-and apply them as that modify to RTS once the queue pair exists, so its
-checks run. Without them, the queue pair starts in RST as before. The
-modify command's own rules apply too: an address vector must come with
-the port it names, and the fields a modify ignores for the queue pair
-type are dropped. The driver refuses it for a queue pair type it can't
-do this for, and a queue pair whose modify fails is destroyed. RST to
-RTS isn't in the core state table, so a driver that checks the move
-with ib_modify_qp_is_ok() refuses it. A counter in auto mode binds the
-queue pair on that move to RTS, as it does on the move to INIT.
+Add the bindgen declarations Nova needs from dev_vgpu_gsp_shared.h for
+the r000 vGPU plugin interface. These describe the control and response
+regions, RPC message IDs, and firmware-defined buffer sizes.
 
-A reliable unconnected queue pair takes no attribute of a connection,
-there or in a later modify. It becomes creatable through the ioctl with
-the attributes of the following patch.
+Keep the plugin bindings in a private vGPU module so they can be
+updated separately from the main GSP bindings.
 
-Note that the QP handle and current state fields are refused, since the
-create is what makes the handle and the queue pair has no state yet.
-
-Signed-off-by: Eric Davis <eric.davis@broadcom.com>
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- drivers/infiniband/core/uverbs.h              | 11 ++++
- drivers/infiniband/core/uverbs_cmd.c          |  8 ++-
- drivers/infiniband/core/uverbs_std_types_qp.c | 82 +++++++++++++++++++++++++++
- drivers/infiniband/core/verbs.c               |  8 ++-
- include/uapi/rdma/ib_user_ioctl_cmds.h        |  1 +
- 5 files changed, 107 insertions(+), 3 deletions(-)
+ drivers/gpu/nova-core/vgpu.rs                 |   1 +
+ drivers/gpu/nova-core/vgpu/fw.rs              |   4 +
+ drivers/gpu/nova-core/vgpu/fw/r000_00.rs      |  25 +++
+ .../gpu/nova-core/vgpu/fw/r000_00/bindings.rs | 182 ++++++++++++++++++
+ 4 files changed, 212 insertions(+)
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw/r000_00.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs
 
-diff --git a/drivers/infiniband/core/uverbs.h b/drivers/infiniband/core/uverbs.h
-index c8bd4f547ce4..8bb0fd194329 100644
---- a/drivers/infiniband/core/uverbs.h
-+++ b/drivers/infiniband/core/uverbs.h
-@@ -325,6 +325,17 @@ int ib_uverbs_copy_qp_attr(struct uverbs_attr_bundle *attrs,
- 			   const struct ib_uverbs_ex_modify_qp *src,
- 			   u32 mask);
- 
-+int modify_qp_mask(enum ib_qp_type qp_type, int mask);
-+
-+/* what a reliable unconnected QP may be created ready to send with, and
-+ * all a later modify may change: no attribute of a connection. A driver
-+ * refuses what it doesn't support.
-+ */
-+#define QP_ATTR_RU_MASK		(IB_QP_STATE | IB_QP_PKEY_INDEX |	\
-+				 IB_QP_PORT | IB_QP_ACCESS_FLAGS |	\
-+				 IB_QP_PATH_MTU | IB_QP_QKEY |		\
-+				 IB_QP_SQ_PSN | IB_QP_RNR_RETRY)
-+
- int ib_uverbs_kern_spec_to_ib_spec_filter(enum ib_flow_spec_type type,
- 					  const void *kern_spec_mask,
- 					  const void *kern_spec_val,
-diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
-index a00a584006e4..09d421309bf1 100644
---- a/drivers/infiniband/core/uverbs_cmd.c
-+++ b/drivers/infiniband/core/uverbs_cmd.c
-@@ -1738,7 +1738,7 @@ static int ib_uverbs_query_qp(struct uverbs_attr_bundle *attrs)
- }
- 
- /* Remove ignored fields set in the attribute mask */
--static int modify_qp_mask(enum ib_qp_type qp_type, int mask)
-+int modify_qp_mask(enum ib_qp_type qp_type, int mask)
- {
- 	switch (qp_type) {
- 	case IB_QPT_XRC_INI:
-@@ -1923,6 +1923,12 @@ static int modify_qp(struct uverbs_attr_bundle *attrs,
- 		goto out;
- 	}
- 
-+	if (qp->qp_type == IB_QPT_RU &&
-+	    (cmd->base.attr_mask & ~QP_ATTR_RU_MASK)) {
-+		ret = -EINVAL;
-+		goto release_qp;
-+	}
-+
- 	if ((cmd->base.attr_mask & IB_QP_AV)) {
- 		if (cmd->base.attr_mask & IB_QP_STATE &&
- 		    cmd->base.qp_state == IB_QPS_RTR) {
-diff --git a/drivers/infiniband/core/uverbs_std_types_qp.c b/drivers/infiniband/core/uverbs_std_types_qp.c
-index 30fc20fb251f..17c082828b69 100644
---- a/drivers/infiniband/core/uverbs_std_types_qp.c
-+++ b/drivers/infiniband/core/uverbs_std_types_qp.c
-@@ -79,6 +79,62 @@ static void set_caps(struct ib_qp_init_attr *attr,
- 	}
- }
- 
-+/* The attributes the QP would be modified with via modify_qp calls. Used for
-+ * implementations that support having QPs be in RTS immediately after QP
-+ * creation. These attributes arrive in the same format the modify command
-+ * uses so that converter serves both, and they are applied as that modify
-+ * to RTS, once the QP exists.
-+ */
-+static int create_qp_attr_set(struct uverbs_attr_bundle *attrs,
-+			      struct ib_device *device,
-+			      struct ib_qp_init_attr *attr,
-+			      struct ib_qp_attr *qp_attr, u32 *mask)
-+{
-+	struct ib_uverbs_ex_modify_qp uqpa = {};
-+	int ret;
-+
-+	*mask = 0;
-+
-+	if (!uverbs_attr_is_valid(attrs, UVERBS_ATTR_CREATE_QP_ATTR))
-+		return 0;
-+
-+	ret = uverbs_copy_from_or_zero(&uqpa, attrs,
-+				       UVERBS_ATTR_CREATE_QP_ATTR);
-+	if (ret)
-+		return ret;
-+
-+	/* the create is what makes the handle, can't be one specified */
-+	if (uqpa.base.qp_handle)
-+		return -EINVAL;
-+
-+	if (uqpa.reserved || uqpa.base.reserved[0] || uqpa.base.reserved[1])
-+		return -EINVAL;
-+
-+	/* a QP being created has no current state to name */
-+	if ((uqpa.base.attr_mask & IB_QP_CUR_STATE) ||
-+	    (attr->qp_type == IB_QPT_RU &&
-+	     (uqpa.base.attr_mask & ~QP_ATTR_RU_MASK)) ||
-+	    ((uqpa.base.attr_mask & IB_QP_STATE) &&
-+	     uqpa.base.qp_state != IB_QPS_RTS))
-+		return -EINVAL;
-+
-+	/* as on a modify, an address vector is on the port the QP is set to */
-+	if ((uqpa.base.attr_mask & IB_QP_AV) &&
-+	    (!(uqpa.base.attr_mask & IB_QP_PORT) ||
-+	     uqpa.base.dest.port_num != uqpa.base.port_num))
-+		return -EINVAL;
-+
-+	ret = ib_uverbs_copy_qp_attr(attrs, device, qp_attr, &uqpa,
-+				     uqpa.base.attr_mask);
-+	if (ret)
-+		return ret;
-+
-+	/* drop what a modify ignores for the type */
-+	*mask = modify_qp_mask(attr->qp_type, uqpa.base.attr_mask);
-+
-+	return 0;
-+}
-+
- static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
- 	struct uverbs_attr_bundle *attrs)
- {
-@@ -86,6 +142,8 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
- 		uverbs_attr_get_uobject(attrs, UVERBS_ATTR_CREATE_QP_HANDLE),
- 		typeof(*obj), uevent.uobject);
- 	struct ib_qp_init_attr attr = {};
-+	struct ib_qp_attr qp_attr = {};
-+	u32 qp_attr_mask;
- 	struct ib_uverbs_qp_cap cap = {};
- 	struct ib_rwq_ind_table *rwq_ind_tbl = NULL;
- 	struct ib_qp *qp;
-@@ -214,6 +272,11 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
- 		attr.create_flags |= IB_QP_CREATE_SOURCE_QPN;
- 	}
- 
-+	ret = create_qp_attr_set(attrs, device, &attr, &qp_attr,
-+				 &qp_attr_mask);
-+	if (ret)
-+		return ret;
-+
- 	srq = uverbs_attr_get_obj(attrs,
- 				  UVERBS_ATTR_CREATE_QP_SRQ_HANDLE);
- 	if (!IS_ERR(srq)) {
-@@ -264,6 +327,21 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
- 	obj->uevent.uobject.object = qp;
- 	uverbs_finalize_uobj_create(attrs, UVERBS_ATTR_CREATE_QP_HANDLE);
- 
-+	/* Given the attributes, the QP is ready to send once created. They
-+	 * are applied as the modify to RTS they stand in for, so the modify's
-+	 * checks run, and the driver refuses it for a QP type it can't do
-+	 * this for. A failure here destroys the QP.
-+	 */
-+	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_CREATE_QP_ATTR)) {
-+		qp_attr.qp_state = IB_QPS_RTS;
-+		/* the driver's data was for create, there is none for this */
-+		ret = ib_modify_qp_with_udata(qp, &qp_attr,
-+					      qp_attr_mask | IB_QP_STATE,
-+					      uverbs_get_cleared_udata(attrs));
-+		if (ret)
-+			return ret;
-+	}
-+
- 	set_caps(&attr, &cap, false);
- 	ret = uverbs_copy_to_struct_or_zero(attrs,
- 					UVERBS_ATTR_CREATE_QP_RESP_CAP, &cap,
-@@ -325,6 +403,10 @@ DECLARE_UVERBS_NAMED_METHOD(
- 	UVERBS_ATTR_FLAGS_IN(UVERBS_ATTR_CREATE_QP_FLAGS,
- 			     enum ib_uverbs_qp_create_flags,
- 			     UA_OPTIONAL),
-+	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_CREATE_QP_ATTR,
-+			   UVERBS_ATTR_STRUCT(struct ib_uverbs_ex_modify_qp,
-+					      reserved),
-+			   UA_OPTIONAL),
- 	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_CREATE_QP_SOURCE_QPN,
- 			   UVERBS_ATTR_TYPE(u32),
- 			   UA_OPTIONAL),
-diff --git a/drivers/infiniband/core/verbs.c b/drivers/infiniband/core/verbs.c
-index f7a202b25309..641826f15b6e 100644
---- a/drivers/infiniband/core/verbs.c
-+++ b/drivers/infiniband/core/verbs.c
-@@ -1960,10 +1960,14 @@ static int _ib_modify_qp(struct ib_qp *qp, struct ib_qp_attr *attr,
- 
- 	/*
- 	 * Bind this qp to a counter automatically based on the rdma counter
--	 * rules. This only set in RST2INIT with port specified
-+	 * rules. This only set in RST2INIT with port specified, or in the
-+	 * RST2RTS a QP may be created with, as no other move to RTS takes a
-+	 * port. As on RST2INIT, a modify the driver refuses keeps the binding,
-+	 * and destroy releases it.
- 	 */
- 	if (!qp->counter && (attr_mask & IB_QP_PORT) &&
--	    ((attr_mask & IB_QP_STATE) && attr->qp_state == IB_QPS_INIT))
-+	    (attr_mask & IB_QP_STATE) &&
-+	    (attr->qp_state == IB_QPS_INIT || attr->qp_state == IB_QPS_RTS))
- 		rdma_counter_bind_qp_auto(qp, attr->port_num);
- 
- 	ret = ib_security_modify_qp(qp, attr, attr_mask, udata);
-diff --git a/include/uapi/rdma/ib_user_ioctl_cmds.h b/include/uapi/rdma/ib_user_ioctl_cmds.h
-index 0ece324d5689..711bff330448 100644
---- a/include/uapi/rdma/ib_user_ioctl_cmds.h
-+++ b/include/uapi/rdma/ib_user_ioctl_cmds.h
-@@ -184,6 +184,7 @@ enum uverbs_attrs_create_qp_cmd_attr_ids {
- 	UVERBS_ATTR_CREATE_QP_BUF_UMEM,
- 	UVERBS_ATTR_CREATE_QP_RQ_BUF_UMEM,
- 	UVERBS_ATTR_CREATE_QP_SQ_BUF_UMEM,
-+	UVERBS_ATTR_CREATE_QP_ATTR,
+diff --git a/drivers/gpu/nova-core/vgpu.rs b/drivers/gpu/nova-core/vgpu.rs
+index c445a6ae4cf1..7f73d8be1142 100644
+--- a/drivers/gpu/nova-core/vgpu.rs
++++ b/drivers/gpu/nova-core/vgpu.rs
+@@ -21,6 +21,7 @@
+     gsp::commands::FifoEngineList, //
  };
  
- enum uverbs_attrs_destroy_qp_cmd_attr_ids {
-
--- 
-2.56.1
-
-
++mod fw;
+ mod hal;
+ 
+ /// vGPU state detected during GPU construction.
+diff --git a/drivers/gpu/nova-core/vgpu/fw.rs b/drivers/gpu/nova-core/vgpu/fw.rs
+new file mode 100644
+index 000000000000..e4571cfe11a3
+--- /dev/null
++++ b/drivers/gpu/nova-core/vgpu/fw.rs
+@@ -0,0 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0
++// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++
++mod r000_00;
+diff --git a/drivers/gpu/nova-core/vgpu/fw/r000_00.rs b/drivers/gpu/nova-core/vgpu/fw/r000_00.rs
+new file mode 100644
+index 000000000000..77d6b06961f7
+--- /dev/null
++++ b/drivers/gpu/nova-core/vgpu/fw/r000_00.rs
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: GPL-2.0
++
++//! Bindings generated by `bindgen` from the r000 GSP firmware headers.
++//!
++//! Use them only through the parent module, which abstracts or re-exports the symbols that the
++//! driver needs.
++
++#![allow(
++    dead_code,
++    clippy::all,
++    clippy::undocumented_unsafe_blocks,
++    clippy::ptr_as_ptr,
++    clippy::ref_as_ptr,
++    missing_docs,
++    non_camel_case_types,
++    non_upper_case_globals,
++    non_snake_case,
++    improper_ctypes,
++    unreachable_pub,
++    unsafe_op_in_unsafe_fn
++)]
++use kernel::ffi;
++use pin_init::MaybeZeroable;
++
++include!("r000_00/bindings.rs");
+diff --git a/drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs b/drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs
+new file mode 100644
+index 000000000000..85f965335b64
+--- /dev/null
++++ b/drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs
+@@ -0,0 +1,182 @@
++// SPDX-License-Identifier: GPL-2.0
++
++pub type __u8 = ffi::c_uchar;
++pub type __u16 = ffi::c_ushort;
++pub type __u32 = ffi::c_uint;
++pub type __u64 = ffi::c_ulonglong;
++pub type u8_ = __u8;
++pub type u16_ = __u16;
++pub type u32_ = __u32;
++pub type u64_ = __u64;
++pub const GSP_PLUGIN_BOOTLOADED: u32 = 1315261039;
++pub const VGPU_CPU_GSP_CTRL_BUFF_VERSION: u32 = 2;
++pub const VGPU_CPU_GSP_CTRL_BUFF_REGION_SIZE: u32 = 4096;
++pub const VGPU_CPU_GSP_RESPONSE_BUFF_REGION_SIZE: u32 = 4096;
++pub const VGPU_CPU_GSP_MESSAGE_BUFF_REGION_SIZE: u32 = 4096;
++pub const VGPU_CPU_GSP_MIGRATION_BUFF_REGION_SIZE: u32 = 2097152;
++pub const VGPU_CPU_GSP_ERROR_BUFF_REGION_SIZE: u32 = 4096;
++pub const VGPU_CPU_GSP_INIT_TASK_LOG_BUFF_REGION_SIZE: u32 = 131072;
++pub const VGPU_CPU_GSP_VGPU_TASK_LOG_BUFF_REGION_SIZE: u32 = 262144;
++pub const VGPU_CPU_GSP_KERNEL_TASK_LOG_BUFF_REGION_SIZE: u32 = 65536;
++pub const VGPU_CPU_GSP_GUEST_RPC_TRACE_BUFF_REGION_SIZE: u32 = 65536;
++pub const VGPU_CPU_GSP_COMMUNICATION_BUFF_TOTAL_SIZE: u32 = 2637824;
++pub type VGPU_CPU_GSP_BOOL = u32_;
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_VGX_VERSION {
++    pub major_number: u32_,
++    pub minor_number: u32_,
++}
++#[repr(C)]
++#[derive(Debug, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_GUEST_INFO {
++    pub vgx_version: VGPU_CPU_GSP_VGX_VERSION,
++    pub guest_driver_version_buffer_length: u32_,
++    pub guest_version_buffer_length: u32_,
++    pub guest_title_buffer_length: u32_,
++    pub guest_changelist_number: u32_,
++    pub guest_driver_version_buffer: [ffi::c_char; 256usize],
++    pub guest_version_buffer: [ffi::c_char; 256usize],
++    pub guest_title_buffer: [ffi::c_char; 256usize],
++    pub guest_branch_buffer: [ffi::c_char; 256usize],
++}
++impl Default for VGPU_CPU_GSP_GUEST_INFO {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++#[repr(C)]
++#[derive(Copy, Clone, MaybeZeroable)]
++pub union VGPU_CPU_GSP_CTRL_BUFF_REGION {
++    pub buf: [u8_; 4096usize],
++    pub __bindgen_anon_1: VGPU_CPU_GSP_CTRL_BUFF_REGION__bindgen_ty_1,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_CTRL_BUFF_REGION__bindgen_ty_1 {
++    pub version: u32_,
++    pub message_type: u32_,
++    pub message_seq_num: u32_,
++    pub __bindgen_padding_0: [u8; 4usize],
++    pub response_buff_offset: u64_,
++    pub message_buff_offset: u64_,
++    pub migration_buff_offset: u64_,
++    pub error_buff_offset: u64_,
++    pub guest_rpc_trace_buff_offset: u64_,
++    pub migration_buf_cpu_access_offset: u32_,
++    pub is_migration_in_progress: u8_,
++    pub __bindgen_padding_1: [u8; 3usize],
++    pub error_buff_cpu_get_idx: u32_,
++    pub guest_rpc_trace_buff_cpu_get_idx: u32_,
++    pub attached_vgpu_count: u32_,
++    pub is_gr_init_done: u8_,
++    pub __bindgen_padding_2: [u8; 3usize],
++    pub host_info: [VGPU_CPU_GSP_CTRL_BUFF_REGION__bindgen_ty_1__bindgen_ty_1; 16usize],
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_CTRL_BUFF_REGION__bindgen_ty_1__bindgen_ty_1 {
++    pub vgpu_type_id: u32_,
++    pub host_gpu_pci_id: u32_,
++    pub pci_dev_id: u32_,
++    pub vgpu_uuid: [u8_; 16usize],
++}
++impl Default for VGPU_CPU_GSP_CTRL_BUFF_REGION {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_VERSION_NEGOTIATION: MESSAGE = 1;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_SETUP_CONFIG_PARAMS_AND_INIT: MESSAGE = 2;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_RESET: MESSAGE = 3;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_STOP_WORK: MESSAGE = 4;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_CANCEL_STOP: MESSAGE = 5;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_SAVE_STATE: MESSAGE = 6;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_CANCEL_SAVE: MESSAGE = 7;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_RESTORE_STATE: MESSAGE = 8;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_RESTORE_DEFERRED_STATE: MESSAGE = 9;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MIGRATION_RESUME_WORK: MESSAGE = 10;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_CONSOLE_VNC_STATE: MESSAGE = 11;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_VF_BAR0_REG_ACCESS: MESSAGE = 12;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_UPDATE_BME_STATE: MESSAGE = 13;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_RESET_MIGRATION_BUFFER_PTR: MESSAGE = 14;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_RELEASE_CLIENT_DATABASE: MESSAGE = 15;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_CHECK_IS_ALIVE: MESSAGE = 16;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_SEND_STATIC_INFO: MESSAGE = 17;
++pub const MESSAGE_NV_VGPU_CPU_RPC_MSG_MAX: MESSAGE = 18;
++pub type MESSAGE = ffi::c_uint;
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_DISPLAYLESS_SURFACE {
++    pub sequence_update_start: u64_,
++    pub sequence_update_end: u64_,
++    pub effective_fb_page_size: u32_,
++    pub rect_width: u32_,
++    pub rect_height: u32_,
++    pub surface_width: u32_,
++    pub surface_height: u32_,
++    pub surface_size: u32_,
++    pub surface_offset: u32_,
++    pub surface_format: u32_,
++    pub surface_kind: u32_,
++    pub surface_pitch: u32_,
++    pub surface_type: u32_,
++    pub surface_block_height: u8_,
++    pub __bindgen_padding_0: [u8; 3usize],
++    pub is_blanking_enabled: VGPU_CPU_GSP_BOOL,
++    pub is_flip_pending: VGPU_CPU_GSP_BOOL,
++    pub is_free_pending: VGPU_CPU_GSP_BOOL,
++    pub is_memory_blocklinear: VGPU_CPU_GSP_BOOL,
++}
++#[repr(C)]
++#[derive(Copy, Clone, MaybeZeroable)]
++pub union VGPU_CPU_GSP_RESPONSE_BUFF_REGION {
++    pub buf: [u8_; 4096usize],
++    pub __bindgen_anon_1: VGPU_CPU_GSP_RESPONSE_BUFF_REGION__bindgen_ty_1,
++}
++#[repr(C)]
++#[derive(Debug, Copy, Clone, MaybeZeroable)]
++pub struct VGPU_CPU_GSP_RESPONSE_BUFF_REGION__bindgen_ty_1 {
++    pub message_seq_num_received: u32_,
++    pub message_seq_num_processed: u32_,
++    pub result_code: u32_,
++    pub guest_rpc_version: u32_,
++    pub migration_buf_gsp_access_offset: u32_,
++    pub migration_state_save_complete: u32_,
++    pub is_migration_allowed: VGPU_CPU_GSP_BOOL,
++    pub __bindgen_padding_0: [u8; 4usize],
++    pub surface: [VGPU_CPU_GSP_DISPLAYLESS_SURFACE; 4usize],
++    pub error_buff_gsp_put_idx: u32_,
++    pub grid_license_state: u32_,
++    pub guest_os_type: u32_,
++    pub frl_config: u32_,
++    pub guest_info: VGPU_CPU_GSP_GUEST_INFO,
++    pub is_guest_info_populated: VGPU_CPU_GSP_BOOL,
++    pub guest_rpc_trace_buff_gsp_put_idx: u32_,
++}
++impl Default for VGPU_CPU_GSP_RESPONSE_BUFF_REGION__bindgen_ty_1 {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++impl Default for VGPU_CPU_GSP_RESPONSE_BUFF_REGION {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
