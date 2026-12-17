@@ -1,72 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533883;
-	b=NS9dqDUosyryDnPH92nBXpmGk/e1mWTlUhyAc5EK+VO9/W9KUvaCamIo0xlSGPmQcSMm
-	 iDgHz5uc0H5EHNEZkL2ysiiB6q/YKci5cfAA8MrzAY3cBjZOzqZD43Os3YAVzGGOiSq4S
-	 5gn8qtQ347hHr4E3BolGb+5JiE4QENHWytcYlMQxHTYSsquLp3mNq0pSnDzufLygLST1G
-	 LwtJRJ1t7zlW9hACc9WhTWrxsMCzZlB7dTnnJsrqi9ADygYYOLWYlVv+RQ82Fdxrea+wF
-	 dOC6O+Dw6GKsT+sO+Y4xB/kKeHhOwrrhCQhdq7Dtqe/XvsKAmu+TTUNFlYcsN8oLWTg==
+	t=1797533911;
+	b=0NyL+bmVKsun2m1ZGQHemEHoNZR9EwHwo5AN7uwmkaobm3VvkC3pA5UrlKcvjlAn9xU/
+	 vreNhCBX3Tj7X3uifWikCrq0Qi0QPV/n3fqQUMUo3/SB8lkuxjJBxduM4hFXa22rjZ18h
+	 eviJbTHcqkNNS2je0RpWsF/fmZYJsQoCFOlAo5p1uW2L2ZpB2zZm7340ii/1/9eEjDJPJ
+	 /AkgXtYxFhS9kCcHKBa4aiRDBNUB0fjD7kJr18UfLF13ic4ORLCFg+MemHd76EU5JoOme
+	 1Wep670XQAJvKfZcjWVowsv5XnHX2J4eF/wWAYDmqrqfMwqWupxN5Fv4nvpNNsADUxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533911;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=v7VWMQkhBIueDeQNuG3u28wbpc9KPm6fcNYf8kUO2WU=;
-	b=U9gBY+l4Gd+4Xb7S2cDWC0A1Z340n5cABrh8GReamE0xYH3+EOHIGWhCXDTD//BBMsz6
-	 2hxQqDBaPBbF0WmyMFF6eLlQj5S+Lb7zJ+v4J7//7QiuNF9JwDppgzeQTFDc4JdMgbUla
-	 sJBPDZcWOdGD8zYyvJYvKQHbgOQXUG/sc8ubN6Fv5m32oLHpB9aQ/AUGwhMj3A5tR8hpP
-	 6X8IfOBdK/v/vg+URPlOFqaQ9Nl2FeIKRcGU5ceBq2maJzsPK2nSldW3YLdL7yKXvQbl3
-	 9QqxjPRnUA/wl5EqhUDHG9U78lDygiS4vjjo/psGnC7SfpnydPoAg0txZM/uM8Q1Gig==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=68fhfNhMiA0ZkXroPQUEkKtCK/NXNs2Ime/OIp5dYF0=;
+	b=SfaxSuf5zi+4ot0ilyzrU4NOmeYeiaWzjuL2IVg4/hiUvu1KLKOkJIHTUv7QbZtMGsKp
+	 SnA6yY8I240VeE2cgSL4vduUhiq7jp23FazAVWP17/t2xgVtR3vnDdrojWUYPsp7icZ5U
+	 xAJIKNsL8Ipc4Wg8lQ5b2o44FRwTrDXU8gt2+UV9Kp+Z45+kZ6B7afWG4U+FCFxrFpMGk
+	 bNDgT8BX01h6Dz87GlxVoLR26qAAsDR3lwKTxvGc8J9txHmA3bMWz4B2RfBtZpFnkNV2E
+	 RF17ngw2NYcvfcvGgWLeG8S2Y2bjsliGLvCovrFrgjOJOQn85cqqwfOF5qOzUsPiwHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h165REYq;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGcezWBk;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E81606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E81606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B02A4606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:58:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B02A4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h165REYq
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f26dd2165so317179685a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:58:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGcezWBk
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so9842305e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:58:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797533882; x=1798138682; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v7VWMQkhBIueDeQNuG3u28wbpc9KPm6fcNYf8kUO2WU=;
-        b=h165REYqAbZtWFn1Ae1D9MRfnE2dmJzXLe4cu/1YgnAQNAYmKhqUfTpfmAIuJPmr47
-         IRPRZl/mGKTMc7SHo8fBRwFZHmAzNjPQzC2R3MQR+A8xlbqsqKQ9f5zC8V/Emga4E/Wj
-         ueB7JDeCp06an2dc788Kcxccm05b6Susc1Bsc3rzkdkvxuHyZghNgcrUi9ONZh846Enr
-         +XB8WtTQ+Wp5tQWef3dAwSeuLxtmMMd11tZOeOExj0cycPb0PICMQFilBz3KvRMOovzH
-         K29ZEgxeySKkWiGiMqMR2H5y2wFnvrEc/gLoQ2saJUYygolXKSGdLmOnmJGz83aDZZNX
-         MlIQ==
+        d=gmail.com; s=20260707; t=1797533909; x=1798138709; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=68fhfNhMiA0ZkXroPQUEkKtCK/NXNs2Ime/OIp5dYF0=;
+        b=JGcezWBka0Jg24s+RwVPspvUmLSOfZ6T0otB69NHM+mFj/+I5Ca5Pywj3owIldx+KD
+         gIoRf599dl5L64KMTg+HvF68Dt1b62Ie9MuDIYHNMJdN+jtVG0B1+p8yMfzVknxgJO4X
+         1KU8jg9JbnvnlWHnVTC+GUl5/HjRfABZqEFH4J5DUqJxAf8YpNJwOrcW91AiOx6yVSrP
+         tA+GY6C3kKex1m1tjv2y0E0vJtzWAHcXjpKabZ4tWTuibJQdH1cb7IDhy8GwqVzSb8WZ
+         zClPe/VKbEKlExsAJUukW81GHAwkjQNypuMvNGeHokEy3g0bSAGJk1b9L2d22u6eV9CK
+         jMFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533882; x=1798138682;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v7VWMQkhBIueDeQNuG3u28wbpc9KPm6fcNYf8kUO2WU=;
-        b=PzIYf8QCrP2phwEdbgadMkYFMFh66gM8oArMKNSq2L9NAY8ftm9tB0874um4DeejLK
-         3LmrND/2cNl7niZYn6WClQ8H316+kemV6KnFVtvpVES+WaJ9RZNTlM2y6O1vRpHf8IaQ
-         Dh3zeENb8fyeCKy/fMSbKoaiJlhu2ZQIDzH74hgQ0FexUJYPi/V0JoUYJh/J77qiIRqM
-         uHRRgHSzkZT5SdI+X4c7FQUxrTH+dt/0phSfmpijV8K2poRDDLs3GZDtISL952gZc5xi
-         zbyky5xxpmuJ4a7nG6hgBlcG2urFiDnbo8egx7ID9z3k29xS8XNo1MYFC/OR0cZ9nGnJ
-         KH3w==
-X-Forwarded-Encrypted: i=1; AL+hErHxQuZXZzKA5OzLtyirAQje/1B0U++01OVb8OIBe/kfQCLYx13JiS51qY+ELX7sIZ9r6jz14+yQHYVXecY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFumqy+3gW0zwdX4zfaDfA/eFx1GoYnWHGzNWS7F5lRCuSHzZmv
-	j+jfNIiNEdu71KJnvLoxNiPUPKoT3yTWfUlnP2VrUF3PHGwJQ3PRzEZ6cVu3kgXFpCcRGESJQU8
-	CEIXHYz6Ng09rQ6fy5nOTjw==
-X-Received: from qkntr14.prod.google.com ([2002:a05:620a:2d8e:b0:94c:8dca:a13f])
- (user=madhavadas job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:4556:b0:93e:49eb:a274 with SMTP id af79cd13be357-94f11ff6c8emr512182085a.23.1797533880111;
- Thu, 17 Dec 2026 10:58:00 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:57:54 +0000
+        d=1e100.net; s=20260707; t=1797533909; x=1798138709;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=68fhfNhMiA0ZkXroPQUEkKtCK/NXNs2Ime/OIp5dYF0=;
+        b=APYKx5llUfz4ninpce8XWPfpQwyChHmhjTPxUY7aumeh+9el9VAk2mMLdhXKXiQWzE
+         gRaRVjCItEpQpFNr7Up9/LlPrgD4HC7AezTVTvSC27Fuxv5hAuEY/5qzk05x7ANWOLTe
+         2O8aJis9PCfNfMVaV1LQWM+fqUIbW0cmsQA3SJFYNIGJdjX4d1QnIZHtD9sjs4FFyHJF
+         COH7U978T0HMK2bOQW34QRFrncr1Sb8rct9H7JEvRjvxFeb6aD/LgxAEfEaYK+ZPsGkB
+         dRZI7H7XLYr9jCZbgRS6TnzwVJK4EesVvkcenibZjc2rO7G+JLC+IrTCKcM9hczuH6BJ
+         oQIw==
+X-Forwarded-Encrypted: i=1; AL+hErHSUZp3Lo2uD+/F8RzPMiw5QddYKI89GDDV7SutdpTJCUtU/KeYBO0Iy0QvXM2QGakkcYVO+fZa5HnzLzc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqO08RFWVOskJzz+qTToPTCUBBXfYURrDVNxfHuOjzVi5vfDD5
+	3hWL5dA8SrQ0DduiQafGBIfIpa/9ZKhYF/5tzKKwgEV/TGZiGZUhpTkT
+X-Gm-Gg: AZFdTZdpfFO2AuPUYDjf/qVa+rvRhKTcOmH7Jd03+ie3GNPSZfq1yHg6LV5rJZxWu9D
+	9J9MWDe29v7Zu5ChS4ckrtCbnqKiIF1b2Ud7Z5B++6/BgPnn3hVEDkdUkCGqAXjMAd3ZpoDnNDE
+	U7zSyjZo8l7rH07CpAtCcfAqxlgiY0b8pOxxIr3UJ+Ni4BnUcLXw5jT1n6TpB30eA8s5vhlJhOC
+	E0r3zM4uVm1eHmsTAQe4Fi8mesqeX860HSjgAPXpg86RbP2E0XYiIudITnHtymW+pUiPTahLnss
+	Cg0hrzGxdqc58clvC6YqPjJertCO5XSBR8iI9ujWKxvbZk77r48b7gSE1KYxEmuMmSt546QhcFs
+	KtRGCbdUBDxCykAxc+HsSDzKKUHmXJY9ODY+3QLYd4bQWCuH9h1IrBEk+z9sSzojOfUjZ7rGtkP
+	UalnqTdQJfm8AxzVhYr9ersXbldROG+P3VHgp3+0/YR7NyOnYUQ1YgECHHrf598AR/S2BjAhxft
+	efONBP0qPmbGYo7lGNJdqLRUFzGXgyDPhkVIzz3i7WnUZdS++8ObANr8kY1D3NrotM69VCHy+//
+	IjIogFHP7qxzwOEJiOTp647UR/innIc7ld+u+K5BdwY5IcUnZyI6TVyZUMkbeTu2ACI5iGLIEZu
+	5xVeMr5rC1QBZ9hOA9eI0WQV+iDA=
+X-Received: by 2002:a05:600c:37c4:b0:4bd:97b3:51e6 with SMTP id 5b1f17b1804b1-4bd9e0ea1e5mr49011915e9.35.1797533908705;
+        Thu, 17 Dec 2026 10:58:28 -0800 (PST)
+Received: from thinkpad (79-139-186-80.dynamic.spd-mgts.ru. [79.139.186.80])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8a17sm199098305e9.5.2026.12.17.10.58.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:58:28 -0800 (PST)
+From: Andrey Zakharov <dedemorow@gmail.com>
+To: linux@weissschuh.net
+Cc: luto@kernel.org,
+	tglx@kernel.org,
+	vincenzo.frascino@arm.com,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	broonie@kernel.org
+Subject: Re: [PATCH 3/5] selftests: vDSO: vdso_test_abi: Drop the getres syscall comparisons
+Date: Thu, 17 Dec 2026 21:58:08 +0300
+Message-ID: <20261217185808.1276740-1-dedemorow@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261205-vdso-selftests-alarmtimer-v1-3-da2313f7e6b3@weissschuh.net>
+References: <20261205-vdso-selftests-alarmtimer-v1-3-da2313f7e6b3@weissschuh.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,69 +102,39 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217185756.3837321-1-madhavadas@google.com>
-Subject: [PATCH v3 0/2] usb: typec: ucsi: Handle composite error masks and
- retry -ECOMM
-From: Madhavadas Pottekkat <madhavadas@google.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Benson Leung <bleung@chromium.org>, Andrei Kuchynski <akuchynski@chromium.org>, 
-	Madhavadas Pottekkat <madhavadas@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-This two-patch series improves UCSI error handling and transient CC
-communication error recovery in drivers/usb/typec/ucsi/ucsi.c:
+Hi Thomas,
 
-1. Handle GET_ERROR_STATUS Error Information as a 16-bit bitmask rather
-   than a single scalar value in ucsi_read_error(), so composite error
-   codes reported by a PPM (such as UCSI_ERROR_OVERCURRENT |
-   UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90) log each active condition,
-   return the appropriate errno (-ECOMM), and log zero/unknown error
-   bits at the end instead of falling through to "unknown error" and
-   -EIO.
-2. Retry partner polling tasks in ucsi_poll_worker() when a callback
-   fails with -ECOMM, capped at UCSI_ECOMM_RETRIES (3) and paced with at
-   least HZ delay to bound lock contention on persistent errors. Also
-   mark queued partner_tasks stale in ucsi_unregister_partner() so stale
-   retries cannot fire against a newly connected partner, preserve
-   cached connector state across failed reads via temporary buffers in
-   ucsi_get_connector_status(), ucsi_get_src_pdos(), and
-   ucsi_check_connector_capability(), defer publishing 0 alternate modes
-   until no non-stale ucsi_check_altmodes() retries remain, and suppress
-   dev_err() for -ECOMM alongside -ETIMEDOUT in ucsi_read_pdos() and
-   ucsi_check_altmodes().
+A small question on this patch, in case I'm missing something.
 
-Changes in v3:
-- Patch 1: Unchanged.
-- Patch 2:
-  - Keep ucsi_register_partner_pdos() and ucsi_check_cable() unchanged
-    to avoid single-role PDO re-queries on power events, doubled 10s
-    -ETIMEDOUT stalls on passive non-eMarked cables, and SOP' plug
-    altmode retry issues.
-  - Mark queued con->partner_tasks stale in ucsi_unregister_partner()
-    under con->lock so delayed retries from a disconnected partner are
-    dropped even across rapid unplug/replug.
-- Link to v2: https://lore.kernel.org/linux-usb/20261217062650.2954177-1-madhavadas@google.com/
-- Link to v1: https://lore.kernel.org/linux-usb/20261217055646.2906771-1-madhavadas@google.com/
+> --- a/tools/testing/selftests/vDSO/vdso_test_abi.c
+> +++ b/tools/testing/selftests/vDSO/vdso_test_abi.c
+> @@ -16,7 +16,6 @@
+>  #include <sys/time.h>
+>  #define _GNU_SOURCE
+>  #include <unistd.h>
+> -#include <sys/syscall.h>
+>  
+>  #include "kselftest.h"
+>  #include "vdso_config.h"
 
-Testing and tooling notes:
-- Verified with scripts/checkpatch.pl --strict and W=1 compilation of
-  drivers/usb/typec/ucsi/ucsi.o.
-- Drafted with AI coding assistance (Google Gemini) for patch
-  implementation, changelog drafting, and build/checkpatch verification.
+With this include removed, __NR_clock_getres_time64 no longer seems to
+be defined for vdso_test_abi.c on a 32-bit (-m32) build on x86-64: "gcc
+-m32 -E -dM" shows the macro on the tree I used (next-20261204) and does
+not show it with the series applied (I checked at patch 5/5). If I read
+the code right, "#ifdef __NR_clock_getres_time64" then takes the #else
+branch, so vdso_test_clock_getres_time64() reports every clock as SKIP
+on such builds.
 
-Madhavadas Pottekkat (2):
-  usb: typec: ucsi: Handle GET_ERROR_STATUS as a bitmask
-  usb: typec: ucsi: Retry partner tasks on -ECOMM
+Is that intended, since vdso_test_correctness covers clock_getres_time64
+after patch 5/5? Or would it make sense to keep the include (or take the
+macro from another header) so that vdso_test_abi keeps running that test?
 
- drivers/usb/typec/ucsi/ucsi.c | 162 ++++++++++++++++++++++++----------
- 1 file changed, 115 insertions(+), 47 deletions(-)
+What I did not check: I only ran the preprocessor and "gcc -m32
+-fsyntax-only -Wall" (no warnings before or after). I did not run a
+32-bit binary and did not look at other 32-bit architectures such as arm.
 
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Thanks,
+Andrey
