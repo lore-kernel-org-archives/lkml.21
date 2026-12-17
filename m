@@ -1,105 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797479298;
-	b=tAs9Wa+9t1uXdjPvSXioPU6m+tN3h5mRKXjuMX+12eMkh54rD9Oxlm/b2WMQP2KGyP2H
-	 BSx1jz/O6UB3wuK5CQSgzKxC3WHtAfPPpQx/iW9cHOnbrnvOIQ/3yI6G6Mp7iNqKl4TD+
-	 bogmjgui1h4aAfc7p54Q8EIuyOy1thzomBRLQHKSmJMOqHAubmJvHwXFZjzkiejHO0wtH
-	 xL+v5okhK71riyU832gicJn4MjKTeYHLzZLS/20mOZcro9d+dxCJ5Cym7QV7gz/X49XW4
-	 78gV8ncmjwUxXgJuL9x2PQEE/FGFmf41IVJzXKE7xqan4A/QfLNjrzY0zyRIU32+GxA==
+	t=1797479329;
+	b=MqePv6vSuG6+WXyft4xbYtPBhYmwSADdUHXw+jFfol8YxJ1leS/JcGw4ZzDRRLF/WPng
+	 QqmztRtGiXqw6Zecnd0CNpk93tPuCQuvyEGBjDb3rV+mibV7DjAJVeh/zYlgAyfRGrm+L
+	 uwq8vTFJK1dPiQZw1izGAEqkD8nU9J+oj3Q8PoynmpxrEXrorXXJ48DeamxhLZgFD7J7y
+	 DbBcMDzBWpMErwukGIdKCoU5tXBgqlIiEXElfYk0jRsHBm+9E+WnEyf93y1liJ3tqEZf9
+	 NHwZKdXOClsf2LF+8jQkNqZCKqGc/Q9cUG3bk404tV/uKzdNOi8z2gqjqnTZ+k3WQEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797479329;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2zQi0AgttpEJp90gGdlKlUsyOSZiSi5BtTpU9+kT1rQ=;
-	b=YKi84DC745tbn+6SxLfBFYgzMq8HkhnRwCbIl66dTmgobsUrJ7EQGjFG44Ui01cWVUeX
-	 c+Tw1xJihBO2O2IOS7iQhcjI144B4rESU7pV1w1cFNyx+2zGj1DVOxMAQtB5qszYFFVL9
-	 m22pNVA8YChgg176tRR0B377E9/ICKCvw8FKePuO5eBnPmiyu3rWY5TElyuObdygLEdWl
-	 ukQAj3h3C32ducqWfaI7h2XORIo8Tl7awm78lwAp9+PuhYyDwqr8zZV7wC+Jo03vEPnXy
-	 f+dfRgslBWHnErLLnTnodD2FVT396GCCFMTp5lsHNqEEwM9e149N0XRVDt1T2X33Vfg==
+	bh=K3Hg5PmtG2cmV3hMz/W4w/T25x6LgQph8vX0gn7pbIw=;
+	b=RrkLgWdJW1DZW0BNHOkFB0US5i7OXNldYc0oBU4se3OhuQQpOL6L9XUBUC8JGuISk3se
+	 uVH/mb7sR1t2C2VkExb/3Zth6wdwwmzZ+nyJdUMAvzt5qVcoE3wSi3qJDZUcaHcY2XOpj
+	 S+1VD9YvUtw9uFLHvq2HocOQ2yqbS1WYh0k+SMqulZVXp6IQMoWHJ4dN/uF2aVMxMFaUq
+	 0FTyEiA/QXJCubeSgfFjNYI+yEurPl52ic675b3OhDrsqyZvF+mMKqk+nLWDfp8IpTamk
+	 jbTBlZZNmokaFnVaoH5MQMp3Fxyq1SySvLkljUkCZQgs7133P5xFjysmW0cMj4md61w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DnX4/XJz";
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b="P60/YTc7";
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE581606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:48:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE581606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B918606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:48:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B918606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DnX4/XJz
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so138993b3a.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:48:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=P60/YTc7
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso172119f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:48:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797479297; x=1798084097; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2zQi0AgttpEJp90gGdlKlUsyOSZiSi5BtTpU9+kT1rQ=;
-        b=DnX4/XJzIRiJg2i0e+49SwUBMPLBG9AZ9ibD4pGyvP0N0K/7ZndKo22B0b51id3D7a
-         3TGyKeAdOAxAQFRvCyZbOKXgoIq62P9L5tB7RRwnQhue+4jTbw4vHOaVzuUYFuX45BDe
-         M/U7GtNttHQJvCH8PiXuhINIyhRaD4nYliV81VXM0acnqC2r6wDfu1h8sv7ooPENNkZR
-         Uo1IT1cWG1oCare7dZ6rFk84bpzNQFREs//hOAUYww4a/AYer5ZQoY2sdCTmT9DnxoVr
-         PIQLGfzDyJqENGHX6gBTyv59HUtpoH+ufTHEzaRMWp5JFXLAKdrmNy20+mfuUhD5zww+
-         e9iw==
+        d=googlemail.com; s=20260707; t=1797479328; x=1798084128; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K3Hg5PmtG2cmV3hMz/W4w/T25x6LgQph8vX0gn7pbIw=;
+        b=P60/YTc7BoMYTjrtmpYDzwbmbc1Z36hQ+UX/MGcTsngsYvp5A4Tb7TXaXE1/0tIBCN
+         mpdp+YQen1eVOpwnr5hWrs8iKDzooAP+8g7paJP76Aw+79mK1HeKF0SnTDNMegK4kcu0
+         bbTENdYqxE77XzD63qjIF66XZBXqHZirwgnx7AeTlI4nfHvLZOBLLcKfYHpKfvrt845D
+         gcMtUETvwZJdG3UbKWrvURmdD0DSwg5DG6sm9XNEWcQ101S0KY7kGMVAYUcWYbnRHIdI
+         y46cg2E/OXC0Wr+d9WzjGwNcglBFoUbJw+Svt7eQlJBb2KoQPGXs8eYbUCeUzsCjQ/50
+         Ue4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797479297; x=1798084097;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797479328; x=1798084128;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2zQi0AgttpEJp90gGdlKlUsyOSZiSi5BtTpU9+kT1rQ=;
-        b=yAyA8+SEM56CC7JF6ZEy0O0FzA41MpL0lqiHUf6cPQHAFernAnq5vFjzVjZQh79bMd
-         Cw3RjlH9cv2kC1rGb4ZqOJtLtZ5cyn0KwY41ySpYjPQNO2U4hViEFV3Ryv2iXynbMqHl
-         ik2FrS2vnTIjGchbH31MjMGuuB93tOd/CJjIEOkAFO+yDpErUHgdwtQ0+izLLEw9y47y
-         v/xD5APGEVBMkYEq5ob+KB5JM951W7/n087Z2DhRDpaezw7E9dvP1H+07tAn5cCC+qrQ
-         GNRtupA3IkQbpCeIpoEBLu9XA1eOsbKL1U7wrMb5F79dz7CuaqzB45yvVnYXd+C2OMRx
-         V5XA==
-X-Forwarded-Encrypted: i=1; AL+hErGcacGpPmcUgy4htMhNnfbGfTj9T4PlXdFVBHX8+YSjRN7fg8RC64tuHh83xtIJkQaIW9bdN5rDcVP6Mco=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHti1avKx/pJ2jA84ptkrZnbQuyxjDKA7J0+2qSKUVRnDTMPtYD
-	itjPUR/lXYEjB2q08AU2Q7fcxOisjZuTrKrwSpPFoeis6iKxeWc9VkPp
-X-Gm-Gg: AZFdTZcAPQNh7dKIFYtgxMaFIXnSlRp8gPnbqnK8xyXRsdkROJgaNurALTLoEQPaYCI
-	FdNV+LwTs772oCqQeJqxkgCcn/BSMpsOvgYtr/PGMQi6UwEHA+ZdL2O00cGz0slCoCknpUoORcf
-	efjIlYk9Po3NaDOwzwcVrDiOu+64iTUhzuG7qIGrFqO1yjLwxqwos0qQVdkC4CgFf291hmWyBN5
-	w9kLh7RYkzLhunE60i0A+lb9BUbspzdMP14ludE7DOA/e0OUqWGcxrsyDDmpGqhG6ibMmad3VSM
-	iPSWMVCxWgm8yowXfVDfyBAaqKKCwMrOKxpYKWX7ml7Sk6QgzDJPuAAIpCJOny7U60HxNIXwYGo
-	I/3NFr2Ov7DjieQAwzBRknJjKtNKO6C6w1fi8JsvPj91SV6uH65fExAy7ge6BAEGZv1UO9zbTrP
-	uT/Pr5j/Q3mLt4r1lMeDTD84ClcTxXHKZkk6ONxSB1li6z0ThaJuuH5WW2Wtw2AuddqpmHPPdcI
-	y8NR0RyYKGz4qha9l1MDPzaNyWp5va7wASWaim7cUk2kOby+a0IsNUBceEiqYTFV1M4ui03WV18
-	KrJa2FFHUQKWs1ubtpxvMw7eHD7IT4Gs5dVdQbjtBCfikCKPNV2YZlUv06WWZPd41rhnZZ44
-X-Received: by 2002:a17:90b:2fd0:b0:3b3:b417:607e with SMTP id 98e67ed59e1d1-3b96ffd7091mr400326a91.44.1797479297050;
-        Wed, 16 Dec 2026 19:48:17 -0800 (PST)
-Received: from aayush-windows.localdomain ([182.77.78.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b958b0cc91sm4813409a91.12.2026.12.16.19.48.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:48:16 -0800 (PST)
-From: Aayush Khanna <ayush25khanna@gmail.com>
-To: Alexandre Courbot <acourbot@nvidia.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	rust-for-linux@vger.kernel.org
-Cc: Aayush Khanna <ayush25khanna@gmail.com>,
-	Yury Norov <yury.norov@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] rust: num: Enforce bit-width invariants in Bounded::default
-Date: Thu, 17 Dec 2026 03:48:09 +0000
-Message-ID: <20261217034809.97544-1-ayush25khanna@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        bh=K3Hg5PmtG2cmV3hMz/W4w/T25x6LgQph8vX0gn7pbIw=;
+        b=QCH0mR9PpuiL3WyiN+Qvnwb/YI9Mg19ffmgcfNG1NGJRViEWDwGeQuwqb1geIkHaRY
+         8HM3Ffy1g+EJgKLy7ZXH4ZRmJw4p04UjIQXuNFE2rcpVCzinEKiuEuCiV/quPt/RaFcc
+         T5Vsc/BI4rvMwIJ0dvT1KP3OkfwTAj2XT5gsbpX4VhVlrfb2p3gA/RWNds742Ev8C/M/
+         ORR2gK73oN83AeqcZpkvJoPSKtv8feSee3wCRhpjNvAc2yZ6lzLMl7NNx6rFuqbsoLDm
+         zlHbKFzTu3RHj8PY4MygLdDFpE+XgC0jtRA3QIIleIgmiN7Xx4aR+vwUu0LCdkGIe/h5
+         KYBw==
+X-Forwarded-Encrypted: i=1; AL+hErFNpoMXxkaijs+Il+NWfOwf5LqS0jTEqmvYtncjGKhAeqeI1yExbQXrSzPhRn7pylJ6W0xzLS1OWXuVZKg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtN1fVu/OSZ2w77SQm1ZeeTQngTI7bTQMhoixjVohLHFJsSNSY
+	tVVBBqFr0DPEC/v5pDXyDqJ1lOcQ8eJpXLqfS94EjxtwqRzSaqZJUXE=
+X-Gm-Gg: AZFdTZc0x+KHrM8z7RfK81DcaQ5yXTaCX6O2OgK2ENJ04ds4ksN/5FMTEM7n5hihj2N
+	D8wZZa7zqKDFZaBOqOs+bYOlH/joipqvyjLC/5A9m2NaCd/i1QNu+QNhL7uJoihrZSSOPeBxz0w
+	WO0rSmDY7v+lRUwdqjj2v9fnzZ8uIQQj/I4XxUqYORBO7GbkcQ4czeJdQxfrMiotTtHZL69TvMZ
+	cuAX1bm9nCHULiz2fUlsxlEWwUENDXKje6K5iclKJKj8GKh2o2pPVjk4vG6J4cHy+Am6OnTdmcI
+	yKpM93esFnEyXXOVCmVIwGNc70Oo16uqceEIAcY03z8jr3uUmoAKyYJyv46JmdWCsn7WqCRGfuf
+	gUHH6gggKkdbn7/UE6yMOXzQCFFbwqXkeiiFLUL4Epy+yXSf1okwpcuOfC8FtwP1arbOhUfG3Xh
+	P+zNpsCu1wpd7+SUwlj2VGTdyKHbZwjPDeWc4OhUSOCaYpzV7gZlA9m2+spueQsKlW4cguTwXQX
+	t1mB87ln5KwLsLNXYZjASiLr3OcS+ysAnHrGFBkZRTsHOjqN6dFPtxWPceqL9F+tVmzjW9GBYUd
+	P63mlq/pNoKJiknVGu9bTOCLcSrNBVTLafuSwJumZ5BajHYjLxSZZRHqoqoNmlUO3wiK/yPeb0p
+	f6d/EP5VrNHGa2askhotsxCoq
+X-Received: by 2002:a05:6000:2dc7:b0:4e9:afdd:f87 with SMTP id ffacd0b85a97d-4ec1f679864mr835297f8f.45.1797479327654;
+        Wed, 16 Dec 2026 19:48:47 -0800 (PST)
+Received: from [192.168.1.3] (p5b2b4153.dip0.t-ipconnect.de. [91.43.65.83])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm11020842f8f.14.2026.12.16.19.48.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 19:48:47 -0800 (PST)
+Message-ID: <7b470bbb-be8e-4f14-a2ab-58b422bd0fc6@googlemail.com>
+Date: Thu, 17 Dec 2026 04:48:46 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,62 +92,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
+Content-Language: de-DE
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145245.998752809@linuxfoundation.org>
+From: Peter Schneider <pschneider1968@googlemail.com>
+In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Bounded<T, N> requires N > 0 and N <= T::BITS. __new() enforces both,
-but the derived Default implementation sets the inner value directly
-and skips them. Safe code can therefore build invalid values like
-Bounded::<u8, 0>::default(), and dereferencing one can trigger an
-arithmetic overflow panic or break the type invariants.
+Am 16.12.2026 um 15:44 schrieb Greg Kroah-Hartman:
+> This is the start of the stable review cycle for the 6.1.196 release.
+> There are 540 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-Implement Default by calling __new() instead. Invalid bit widths are
-then rejected at build time. The default value of the backing integer
-is zero, which fits in any nonzero number of bits.
+Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
 
-Fixes: 01e345e82ec3 ("rust: num: add Bounded integer wrapping type")
-Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Closes: https://github.com/Rust-for-Linux/linux/issues/1280
-Signed-off-by: Aayush Khanna <ayush25khanna@gmail.com>
----
-Thanks for the feedback. I addressed the comments by adding #[inline] to
-Default::default() and a Fixes tag, then reran checkpatch.pl --strict,
-rustfmt, the full x86_64 kernel build with the same Rust config, and the
-compile-time checks. All passed.
+Tested-by: Peter Schneider <pschneider1968@googlemail.com>
 
-Changes in v2:
-- Add #[inline] to Default::default().
-- Add Fixes tag.
 
-v1: https://lore.kernel.org/rust-for-linux/20261217031838.48743-1-ayush25khanna@gmail.com/
+Beste Grüße,
+Peter Schneider
 
- rust/kernel/num/bounded.rs | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/rust/kernel/num/bounded.rs b/rust/kernel/num/bounded.rs
-index eed1544c6..e175ffb26 100644
---- a/rust/kernel/num/bounded.rs
-+++ b/rust/kernel/num/bounded.rs
-@@ -239,9 +239,19 @@ fn fits_within<T: Integer>(value: T, num_bits: u32) -> bool {
- /// assert_eq!(v, None);
- /// ```
- #[repr(transparent)]
--#[derive(Clone, Copy, Debug, Default, Hash)]
-+#[derive(Clone, Copy, Debug, Hash)]
- pub struct Bounded<T: Integer, const N: u32>(T);
- 
-+impl<T: Integer + Default, const N: u32> Default for Bounded<T, N> {
-+    #[inline]
-+    fn default() -> Self {
-+        // SAFETY: `Integer` is sealed and only implemented for primitive integers,
-+        // whose default value is zero, which fits in any nonzero number of bits.
-+        // `__new` checks the bit width at build time.
-+        unsafe { Self::__new(T::default()) }
-+    }
-+}
-+
- /// Validating the value as a const expression cannot be done as a regular method, as the
- /// arithmetic operations we rely on to check the bounds are not const. Thus, implement
- /// [`Bounded::new`] using a macro.
 -- 
-2.53.0
+Climb the mountain not to plant your flag, but to embrace the challenge,
+enjoy the air and behold the view. Climb it so you can see the world,
+not so the world can see you.                    -- David McCullough Jr.
 
+OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
+Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
