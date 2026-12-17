@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797549432;
-	b=5j3kk1AlMZ0E2k5DonG3Zpd5/vKXYeACGUBXNs6aFbNPUYrqAx41Ch3TlHxAe7rlPQ95
-	 Sml4LW8YMo9UTWV+sR/4K06uYuKSAIankUwOagrsXXJ63r34qrj/e11IzRy2Xn++k/5Wq
-	 GDWEj0RnH1dBPzrAJYsF+eU/L0vLiz0pbvfHZZbVJwC6pvz0BJ6mz2tlfdhlWggiYsuKR
-	 1XmL7Y63bBuAnC7NQF8plN20AZ+9bpVYe1ovXoj3X/+UqPQgcteRVINvrEJvNFJVPZ6Yw
-	 FjxqspzQq3aOmMFziUzcIqsxWbaVMVgcclm+6zwWp1Hm64ylr99FjBcQ0JWgdMwyRMg==
+	t=1797549437;
+	b=mfqIe3dNykmRzLkasZoN6y5Kn2jBxq3vl1Tj+k7hpu4K1sdvUUFR9vsvDQpg+/gAMsXr
+	 pIDuusx3Mq96yiHeUYObXp3n1xEOARefkwp7RuRZgKxbNA+CLQCy0C6KV0Py7cRhJh+TC
+	 xGoyAT6xVeP4qJB+Z3u/NOJlicT36OowBk3MBWqSh2kk7N0/9wOr+ieWSSUvtY745QNgZ
+	 7D561GWCdxfNVg5kRvzhBVoPf6GKz68m2zcg8+irYPBD7JrX4GY7JJJSPYeZZunch7BYs
+	 XeJFJUjGWjZDeAJhodV5b4kNJbxH5F/wcund87BdyfzUB+dhdWfPiK/hmigZIUF61DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797549432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549437;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RVky4Rwl+UwUh1L+zU7Wiwa1tsJe9Ll8TdFS9MOcyNI=;
-	b=EM3jf27HEsimfvRYVewqz7TEpPdhd7YypvkhF9rwspS2WTJMEwiyFtmpYlwsNTaLporv
-	 AmsKFD3BZ3CaoiekfHRhAHabM9G1F3joM74kGAFX6obcxzPkjfwrT7RwVsLkjoPzvS33A
-	 cqGJeJTC3dqqQJTfC1mMPk5YqrPs8cPMXvx8tF4VnArYPR7Vn6UiboFdRPKaz8+4lbRSL
-	 cd4NaKMYV8r/gWiARQdS6aGrPxk9fpdZ+fwIujezqFKG/9S4BvFgKffaoMewT+7IOReo9
-	 nthVSeshFrdZQg1Xl2M5/5y+1Gk/xWMnRB1aWNtrz0zYEoYG38nue1jZmtj/wjA0CFA==
+	bh=I2tL4deiesc9G0wzePGSpTe4t0x+lVwmF5lWbsEqp48=;
+	b=CIXcFqILJ2Gofge1Rdwso79ZxtFCfkasMh/aZAl5JeF3gdK00WCHeyTuMeGAjXptoEi1
+	 aKYBAvr7b5OT2xwnltNv5Dqs55w/oXC0EEgb9uJ3LcI6NxFEO8bQqIJRnixKuE2XYq+YJ
+	 6PsfDtA7cagsOHG5Gxu53sO/bLID42AeeKORjgsPsBy29RJ1PB/zzIwIrwF0rN17pJTCm
+	 e28bp3GLDmy8JxGNuRULoiy9r0IqpF0TCnVoXcFi7Q/GqYtICG91iyn7vYr0yjPxaigJm
+	 tl5SiahJAjADKcty34DD77iJhWf2kUTeOjeL1AXW+cuNsMcrLExIx5okdVbviKnSt7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNPAfIpn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ks6X77eA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E08E606A68B;
-	Thu, 17 Dec 2026 23:17:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2AF60A2633;
+	Thu, 17 Dec 2026 23:17:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNPAfIpn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234251F000DE;
-	Thu, 17 Dec 2026 23:17:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ks6X77eA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E28B71F008B5;
+	Thu, 17 Dec 2026 23:17:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797549432;
-	bh=RVky4Rwl+UwUh1L+zU7Wiwa1tsJe9Ll8TdFS9MOcyNI=;
+	s=k20260515; t=1797549437;
+	bh=I2tL4deiesc9G0wzePGSpTe4t0x+lVwmF5lWbsEqp48=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TNPAfIpnz6FwUe/XAPJNJity8/Tdj5YbFCMIuQhk2krOp6PjOk9ifWfsu1dCASaRQ
-	 yuuWqJGHlbSeisGfEIXk1YV//gAU3uo0K3uIhT6bu08drtlJrDnw4DosL5aaqo5DmQ
-	 N7cGXS0hMK3ZEQfT9Xmt8XtF8Gv63EVHYpAIkemKf7/gIgQW5J5+rF+MfpysFaJ9YV
-	 t5rCKJVDapwNnzbEItCVfOp4fVdDYWJhllo9j+HonLzKbqgdk758/Mfd7JgRzpmzDJ
-	 AHcWYYt/lGaM+JRVRBHWyXWsIctFOZ7GLWoWBvLqPiaG8v2i8kwmwJtp9J57JslV03
-	 ZM3kdo7S5hBBw==
+	b=ks6X77eAqT/ZsTT4jDm0bAWhoiU+Utk6Fk4vsy6mtwszB2uq50f3VQN5qa7f1M2Jz
+	 VyM4NDxqGYmvfRNVZc/bYj98VH23K5xuppVefK/stvU1P18dJc0EBxBAjzIRF8hBBR
+	 isVspKmqG2uOSwxNe++oH1f8CE6HtzWMRZi57zcx9Sen/BsM2AyysGO/fMsNKT+i0i
+	 RNVBHUF5f344IuvW6GbT2q9c/ex/mMcgrOOIdGf6xZTanTsLEM5Xzn4c4sjXl8HATx
+	 fH0rRVWRMUGewU4oIdU2YmTEB54EwKHY33FJ1Hi8uITmet8oWDIUsk8NJHWi37y2xD
+	 dLAyrGDVsu2Ww==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v8 06/19] perf dso: Pass binary type to dso__data_read_offset()
-Date: Thu, 17 Dec 2026 15:16:50 -0800
-Message-ID: <20261217231703.1736290-7-namhyung@kernel.org>
+Subject: [PATCH v8 15/19] perf dso: Preserve file size on LRU fd eviction
+Date: Thu, 17 Dec 2026 15:16:59 -0800
+Message-ID: <20261217231703.1736290-16-namhyung@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261217231703.1736290-1-namhyung@kernel.org>
 References: <20261217231703.1736290-1-namhyung@kernel.org>
@@ -67,299 +67,179 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add an enum dso_binary_type parameter to dso__data_read_offset() instead
-of assuming dso__find_binary_type(dso), and update existing callers to
-resolve and pass the binary type (after map__load() where applicable).
+When close_first_dso() evicts an open DSO fd due to RLIMIT_NOFILE
+pressure, close_entry_fd() previously cleared entry->file_size to 0 even
+though entry->cache still kept its cached pages.  Because the fast paths
+in __dso__data_file_size() and data_read_write_offset() require a
+non-zero entry->file_size, subsequent reads of already-cached pages
+fell back to file_size(), acquired dso__data_open_lock, reopened and
+fstat()ed the backing file, and evicted another active DSO.
 
-Tested-by: Alireza Haghdoost <haghdoost@uber.com>
+Pass reset_size to close_data_fd()/close_entry_fd() so explicit
+dso__data_close() continues to reset regular-file entry->file_size while
+close_first_dso() preserves it.  Extend test__dso_data_multi_type_cache()
+to verify that cached reads on an evicted DSO succeed without reopening
+its fd while uncached reads still reopen it.
+
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/builtin-script.c        |  4 ++--
- tools/perf/tests/code-reading.c    |  1 +
- tools/perf/tests/dso-data.c        | 14 +++++++++-----
- tools/perf/tests/namespaces.c      |  3 ++-
- tools/perf/util/cs-etm.c           |  3 ++-
- tools/perf/util/disasm.c           |  7 ++++---
- tools/perf/util/dlfilter.c         |  4 +++-
- tools/perf/util/dso.c              |  7 +++++--
- tools/perf/util/dso.h              |  1 +
- tools/perf/util/intel-pt.c         | 13 +++++++++----
- tools/perf/util/thread.c           |  3 ++-
- tools/perf/util/unwind-libunwind.c |  3 ++-
- 12 files changed, 42 insertions(+), 21 deletions(-)
+ tools/perf/tests/dso-data.c | 46 +++++++++++++++++++++++++++++++++----
+ tools/perf/util/dso.c       | 17 +++++++++-----
+ 2 files changed, 53 insertions(+), 10 deletions(-)
 
-diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-index 0cb78630fe2e1d59..6877a0621216a85b 100644
---- a/tools/perf/builtin-script.c
-+++ b/tools/perf/builtin-script.c
-@@ -1229,8 +1229,8 @@ static int grab_bb(u8 *buffer, u64 start, u64 end,
- 	map__load(al.map);
- 
- 	offset = map__map_ip(al.map, start);
--	len = dso__data_read_offset(dso, machine, offset, (u8 *)buffer,
--				    end - start + MAXINSN);
-+	len = dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-+				    offset, (u8 *)buffer, end - start + MAXINSN);
- 
- 	*is64bit = dso__is_64_bit(dso);
- 	if (len <= 0)
-diff --git a/tools/perf/tests/code-reading.c b/tools/perf/tests/code-reading.c
-index 7b80c4ab691687b7..3dabc0b77d05e506 100644
---- a/tools/perf/tests/code-reading.c
-+++ b/tools/perf/tests/code-reading.c
-@@ -445,6 +445,7 @@ static int read_object_code(u64 addr, size_t len, u8 cpumode,
- 
- 	/* Read the object code using perf */
- 	ret_len = dso__data_read_offset(dso, maps__machine(thread__maps(thread)),
-+					dso__find_binary_type(dso),
- 					al.addr, buf1, len);
- 	if (ret_len != len) {
- 		pr_debug("dso__data_read_offset failed\n");
 diff --git a/tools/perf/tests/dso-data.c b/tools/perf/tests/dso-data.c
-index ad0fb5a904c36fa5..5f1f379abc144255 100644
+index e454f2d06bfa02c7..c8e802a803f468f6 100644
 --- a/tools/perf/tests/dso-data.c
 +++ b/tools/perf/tests/dso-data.c
-@@ -155,8 +155,9 @@ static int test__dso_data(struct test_suite *test __maybe_unused, int subtest __
- 		u8 buf[10];
+@@ -718,10 +718,11 @@ static int test__dso_data_multi_type_cache(struct test_suite *test __maybe_unuse
+ 	for (i = 0; i < dso_cnt; i++) {
+ 		struct dso *dso;
+ 		char name[64];
++		size_t fsize = i == 0 ? 2 * DSO__DATA_CACHE_SIZE : DSO__DATA_CACHE_SIZE;
  
- 		memset(buf, 0, 10);
--		size = dso__data_read_offset(dso, &machine, data->offset,
--				     buf, 10);
-+		size = dso__data_read_offset(dso, &machine,
-+					     dso__find_binary_type(dso),
-+					     data->offset, buf, 10);
+ 		scnprintf(name, sizeof(name), "/bin/dso_%d", i);
+ 		scnprintf(path, sizeof(path), "%s%s", symfs, name);
+-		if (write_test_file(path, DSO__DATA_CACHE_SIZE, i))
++		if (write_test_file(path, fsize, i))
+ 			goto out_cleanup;
  
- 		TEST_ASSERT_VAL("Wrong size", size == data->size);
- 		TEST_ASSERT_VAL("Wrong data", !memcmp(buf, data->data, 10));
-@@ -174,8 +175,9 @@ static int test__dso_data(struct test_suite *test __maybe_unused, int subtest __
- 		/* First iteration to fill caches, second one to read them. */
- 		for (c = 0; c < 2; c++) {
- 			memset(buf, 0, TEST_FILE_SIZE);
--			size = dso__data_read_offset(dso, &machine, 10,
--						     buf, TEST_FILE_SIZE);
-+			size = dso__data_read_offset(dso, &machine,
-+						     dso__find_binary_type(dso),
-+						     10, buf, TEST_FILE_SIZE);
- 
- 			TEST_ASSERT_VAL("Wrong size",
- 				size == (TEST_FILE_SIZE - 10));
-@@ -291,7 +293,9 @@ static int test__dso_data_cache(struct test_suite *test __maybe_unused, int subt
- 			u8 buf[BUFSIZE];
- 			ssize_t n;
- 
--			n = dso__data_read_offset(dso, &machine, 0, buf, BUFSIZE);
-+			n = dso__data_read_offset(dso, &machine,
-+						  dso__find_binary_type(dso),
-+						  0, buf, BUFSIZE);
- 			TEST_ASSERT_VAL("failed to read dso", n == BUFSIZE);
- 		}
+ 		if (i == 0) {
+@@ -742,13 +743,25 @@ static int test__dso_data_multi_type_cache(struct test_suite *test __maybe_unuse
+ 		dso__put(dso);
  	}
-diff --git a/tools/perf/tests/namespaces.c b/tools/perf/tests/namespaces.c
-index 48ad2f836b361f03..63feb661366f3e92 100644
---- a/tools/perf/tests/namespaces.c
-+++ b/tools/perf/tests/namespaces.c
-@@ -1004,7 +1004,8 @@ static int run_mountns_and_chroot_tests(void)
- 	dso__set_binary_type(dso, DSO_BINARY_TYPE__SYSTEM_PATH_DSO);
- 	dso__set_bintype_searched(dso);
- #endif
--	if (dso__data_read_offset(dso, &machine, 0, magic, sizeof(magic)) != sizeof(magic) ||
-+	if (dso__data_read_offset(dso, &machine, dso__find_binary_type(dso),
-+				  0, magic, sizeof(magic)) != sizeof(magic) ||
- 	    memcmp(magic, "\x7f" "ELF", 4) != 0) {
- 		pr_debug("failed to read ELF header from binary inside mountns\n");
- 		dso__data_close(dso);
-diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-index ebe69e107777236b..1b95f895c73a9bd2 100644
---- a/tools/perf/util/cs-etm.c
-+++ b/tools/perf/util/cs-etm.c
-@@ -1206,7 +1206,8 @@ static u32 __cs_etm__mem_access(struct cs_etm_queue *etmq,
- 	map__load(al.map);
  
- 	len = dso__data_read_offset(dso, maps__machine(thread__maps(thread)),
--				    offset, buffer, size);
-+				    dso__find_binary_type(dso), offset,
-+				    buffer, size);
+-	/* Open two binary types on dsos[0] (uses 2 fds). */
++	/* Open two binary types on dsos[0] (uses 2 fds) and cache EOF page of binary. */
+ 	if (!dso__data_get_fd(machine.dsos.dsos[0], &machine,
+ 			      DSO_BINARY_TYPE__SYSTEM_PATH_DSO, &fd)) {
+ 		pr_debug("failed to open binary type on dsos[0]\n");
+ 		goto out_cleanup;
+ 	}
+ 	dso__data_put_fd(machine.dsos.dsos[0]);
++	{
++		u8 buf[16];
++
++		if (dso__data_read_offset(machine.dsos.dsos[0], &machine,
++					  DSO_BINARY_TYPE__SYSTEM_PATH_DSO,
++					  2 * DSO__DATA_CACHE_SIZE - 8,
++					  buf, sizeof(buf)) != 8 ||
++		    buf[0] != (u8)((2 * DSO__DATA_CACHE_SIZE - 8) % 251)) {
++			pr_debug("failed to cache initial binary data on dsos[0]\n");
++			goto out_cleanup;
++		}
++	}
+ 	if (!dso__data_get_fd(machine.dsos.dsos[0], &machine,
+ 			      DSO_BINARY_TYPE__FEDORA_DEBUGINFO, &fd)) {
+ 		pr_debug("failed to open debuginfo type on dsos[0]\n");
+@@ -790,20 +803,45 @@ static int test__dso_data_multi_type_cache(struct test_suite *test __maybe_unuse
+ 		goto out_cleanup;
+ 	}
  
- 	if (len <= 0) {
- 		ui__warning_once("CS ETM Trace: Missing DSO. Use 'perf archive' or debuginfod to export data from the traced system.\n"
-diff --git a/tools/perf/util/disasm.c b/tools/perf/util/disasm.c
-index 6cf72e3da0ad171e..86f75f8ecfdb0a8f 100644
---- a/tools/perf/util/disasm.c
-+++ b/tools/perf/util/disasm.c
-@@ -1372,7 +1372,8 @@ int symbol__strerror_disassemble(struct map_symbol *ms, int errnum, char *buf, s
- }
+-	/* Reopening both types on dsos[0] must work cleanly. */
++	/*
++	 * Cached reads (including crossing a 4 KiB-aligned EOF) on evicted
++	 * dsos[0] must succeed without reopening the fd, while uncached reads
++	 * and uncached types reopen cleanly.
++	 */
+ 	{
+ 		u8 buf[16];
  
- static int symbol__disassemble_raw(char *filename, struct symbol *sym,
--					struct annotate_args *args)
-+				   enum dso_binary_type dbt,
-+				   struct annotate_args *args)
- {
- 	struct annotation *notes = symbol__annotation(sym);
- 	struct map *map = args->ms->map;
-@@ -1397,7 +1398,7 @@ static int symbol__disassemble_raw(char *filename, struct symbol *sym,
- 	if (buf == NULL)
- 		goto err;
- 
--	count = dso__data_read_offset(dso, NULL, sym->start, buf, len);
-+	count = dso__data_read_offset(dso, NULL, dbt, sym->start, buf, len);
- 
- 	line = (u32 *)buf;
- 
-@@ -1743,7 +1744,7 @@ int symbol__disassemble(struct symbol *sym, struct annotate_args *args)
- 		extern const char *sort_order;
- 
- 		if (sort_order && !strstr(sort_order, "sym")) {
--			err = symbol__disassemble_raw(symfs_filename, sym, args);
-+			err = symbol__disassemble_raw(symfs_filename, sym, dbt, args);
- 			if (err == 0)
- 				goto out_remove_tmp;
- 
-diff --git a/tools/perf/util/dlfilter.c b/tools/perf/util/dlfilter.c
-index 7e179d1d84d78358..c702b28377ec7f0e 100644
---- a/tools/perf/util/dlfilter.c
-+++ b/tools/perf/util/dlfilter.c
-@@ -285,12 +285,14 @@ static struct perf_event_attr *dlfilter__attr(void *ctx)
- 
- static __s32 code_read(__u64 ip, struct map *map, struct machine *machine, void *buf, __u32 len)
- {
-+	struct dso *dso = map__dso(map);
- 	u64 offset = map__map_ip(map, ip);
- 
- 	if (ip + len >= map__end(map))
- 		len = map__end(map) - ip;
- 
--	return dso__data_read_offset(map__dso(map), machine, offset, buf, len);
-+	return dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-+				     offset, buf, len);
- }
- 
- static __s32 dlfilter__object_code(void *ctx, __u64 ip, void *buf, __u32 len)
++		if (dso__data_read_offset(machine.dsos.dsos[0], &machine,
++					  DSO_BINARY_TYPE__SYSTEM_PATH_DSO,
++					  2 * DSO__DATA_CACHE_SIZE - 8,
++					  buf, sizeof(buf)) != 8) {
++			pr_debug("failed to read cached dsos[0] binary\n");
++			goto out_cleanup;
++		}
++		if (buf[0] != (u8)((2 * DSO__DATA_CACHE_SIZE - 8) % 251)) {
++			pr_debug("wrong cached binary data\n");
++			goto out_cleanup;
++		}
++		if (dso__data_is_open(machine.dsos.dsos[0],
++				      DSO_BINARY_TYPE__SYSTEM_PATH_DSO)) {
++			pr_debug("cached read should not reopen evicted fd\n");
++			goto out_cleanup;
++		}
+ 		if (dso__data_read_offset(machine.dsos.dsos[0], &machine,
+ 					  DSO_BINARY_TYPE__SYSTEM_PATH_DSO,
+ 					  0, buf, sizeof(buf)) != sizeof(buf)) {
+-			pr_debug("failed to reread dsos[0] binary\n");
++			pr_debug("failed to reread uncached dsos[0] binary\n");
+ 			goto out_cleanup;
+ 		}
+ 		if (buf[0] != 0) {
+ 			pr_debug("wrong reopened binary data\n");
+ 			goto out_cleanup;
+ 		}
++		if (!dso__data_is_open(machine.dsos.dsos[0],
++				       DSO_BINARY_TYPE__SYSTEM_PATH_DSO)) {
++			pr_debug("uncached read should reopen evicted fd\n");
++			goto out_cleanup;
++		}
+ 		if (dso__data_read_offset(machine.dsos.dsos[0], &machine,
+ 					  DSO_BINARY_TYPE__FEDORA_DEBUGINFO,
+ 					  0, buf, sizeof(buf)) != sizeof(buf)) {
 diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index fa7ac54ce2bde841..85df222f00299501 100644
+index 8e47930fea39ec69..9cd4dbde4729d963 100644
 --- a/tools/perf/util/dso.c
 +++ b/tools/perf/util/dso.c
-@@ -1756,6 +1756,7 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
-  * dso__data_read_offset - Read data from dso file offset
-  * @dso: dso object
-  * @machine: machine object
-+ * @type: binary type of DSO data file
-  * @offset: file offset
-  * @data: buffer to store data
-  * @size: size of the @data buffer
-@@ -1764,9 +1765,10 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
-  * dso data file and use cached_read to get the data.
-  */
- ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
-+			      enum dso_binary_type type,
- 			      u64 offset, u8 *data, ssize_t size)
- {
--	return data_read_write_offset(dso, machine, dso__find_binary_type(dso),
-+	return data_read_write_offset(dso, machine, type,
- 				      offset, data, size, true);
+@@ -751,21 +751,25 @@ void dso__put_filename(struct dso *dso __maybe_unused, char *filename, bool deco
  }
  
-@@ -1930,7 +1932,8 @@ ssize_t dso__data_read_addr(struct dso *dso, struct map *map,
+ static void check_data_close(void);
+-static int close_entry_fd(struct dso_data_entry *entry) __must_hold(&dso__data_open_lock)
++static int close_entry_fd(struct dso_data_entry *entry, bool reset_size)
++	__must_hold(&dso__data_open_lock)
  {
- 	u64 offset = map__map_ip(map, addr);
+ 	int fd = entry->fd;
  
--	return dso__data_read_offset(dso, machine, offset, data, size);
-+	return dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-+				     offset, data, size);
+ 	if (fd >= 0) {
+ 		entry->fd = -1;
+-		entry->file_size = 0;
+ 		WARN_ONCE(dso__data_open_cnt <= 0,
+ 			  "DSO data fd counter out of bounds.");
+ 		dso__data_open_cnt--;
+ 	}
++	if (reset_size && entry->type != DSO_BINARY_TYPE__OOL &&
++	    entry->type != DSO_BINARY_TYPE__BPF_PROG_INFO)
++		entry->file_size = 0;
+ 	return fd;
  }
  
- /**
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index a080d204cef17f30..b9b9ad9ff4c88415 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -964,6 +964,7 @@ int dso__data_set_file_size(struct dso *dso, enum dso_binary_type type, u64 size
- off_t dso__data_size(struct dso *dso, struct machine *machine,
- 		     enum dso_binary_type type);
- ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
-+			      enum dso_binary_type type,
- 			      u64 offset, u8 *data, ssize_t size);
- uint16_t dso__read_e_machine_endian(struct dso *optional_dso, int fd, uint32_t *e_flags,
- 				    bool *is_big_endian);
-diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
-index 3791ce5ec23dc464..a7da72f79563786f 100644
---- a/tools/perf/util/intel-pt.c
-+++ b/tools/perf/util/intel-pt.c
-@@ -730,12 +730,14 @@ static inline bool intel_pt_jmp_16(struct intel_pt_insn *intel_pt_insn)
- #define PTWRITE_MAGIC		"\x0f\x0bperf,ptwrite  "
- #define PTWRITE_MAGIC_LEN	16
- 
--static bool intel_pt_emulated_ptwrite(struct dso *dso, struct machine *machine, u64 offset)
-+static bool intel_pt_emulated_ptwrite(struct dso *dso, struct machine *machine,
-+				      enum dso_binary_type type, u64 offset)
+-static void close_data_fd(struct dso_data *dso_data) __must_hold(&dso__data_open_lock)
++static void close_data_fd(struct dso_data *dso_data, bool reset_size)
++	__must_hold(&dso__data_open_lock)
  {
- 	unsigned char buf[PTWRITE_MAGIC_LEN];
- 	ssize_t len;
- 
--	len = dso__data_read_offset(dso, machine, offset, buf, PTWRITE_MAGIC_LEN);
-+	len = dso__data_read_offset(dso, machine, type,
-+				    offset, buf, PTWRITE_MAGIC_LEN);
- 	if (len == PTWRITE_MAGIC_LEN && !memcmp(buf, PTWRITE_MAGIC, PTWRITE_MAGIC_LEN)) {
- 		intel_pt_log("Emulated ptwrite signature found\n");
- 		return true;
-@@ -810,6 +812,7 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
- 
- 	while (1) {
- 		struct dso *dso;
-+		enum dso_binary_type type;
- 
- 		if (!thread__find_map(thread, cpumode, *ip, &al) || !map__dso(al.map)) {
- 			if (al.map)
-@@ -856,10 +859,11 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
- 		/* Load maps to ensure dso->is_64_bit has been updated */
- 		map__load(al.map);
- 
-+		type = dso__find_binary_type(dso);
- 		x86_64 = dso__is_64_bit(dso);
- 
- 		while (1) {
--			len = dso__data_read_offset(dso, machine,
-+			len = dso__data_read_offset(dso, machine, type,
- 						    offset, buf,
- 						    INTEL_PT_INSN_BUF_SZ);
- 			if (len <= 0) {
-@@ -888,7 +892,8 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
- 					goto out;
- 				/* Check for emulated ptwrite */
- 				offs = offset + intel_pt_insn->length;
--				eptw = intel_pt_emulated_ptwrite(dso, machine, offs);
-+				eptw = intel_pt_emulated_ptwrite(dso, machine,
-+								 type, offs);
- 				intel_pt_insn->emulated_ptwrite = eptw;
- 				goto out;
+ 	struct dso_data_entry *entry;
+ 	int fds[4];
+@@ -783,7 +787,7 @@ static void close_data_fd(struct dso_data *dso_data) __must_hold(&dso__data_open
+ 				more = true;
+ 				break;
  			}
-diff --git a/tools/perf/util/thread.c b/tools/perf/util/thread.c
-index c7f9999bddd3158f..43544ccdc0204c2c 100644
---- a/tools/perf/util/thread.c
-+++ b/tools/perf/util/thread.c
-@@ -697,7 +697,8 @@ int thread__memcpy(struct thread *thread, struct machine *machine,
- 	if (is64bit)
- 		*is64bit = dso__is_64_bit(dso);
+-			fd = close_entry_fd(entry);
++			fd = close_entry_fd(entry, reset_size);
+ 			if (fd >= 0)
+ 				fds[nr_fds++] = fd;
+ 		}
+@@ -805,7 +809,7 @@ static void close_data_fd(struct dso_data *dso_data) __must_hold(&dso__data_open
+  */
+ static void close_dso(struct dso *dso) __must_hold(&dso__data_open_lock)
+ {
+-	close_data_fd(dso__data(dso));
++	close_data_fd(dso__data(dso), /*reset_size=*/true);
+ }
  
--	ret = dso__data_read_offset(dso, machine, offset, buf, len);
-+	ret = dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-+				    offset, buf, len);
- 	addr_location__exit(&al);
+ static void close_first_dso(void) __must_hold(&dso__data_open_lock)
+@@ -816,7 +820,8 @@ static void close_first_dso(void) __must_hold(&dso__data_open_lock)
+ 		return;
  
- 	return ret;
-diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-libunwind.c
-index 35de6b5780f6f8af..ed1a5c89ff707fc4 100644
---- a/tools/perf/util/unwind-libunwind.c
-+++ b/tools/perf/util/unwind-libunwind.c
-@@ -181,7 +181,8 @@ static int unwind_spec_ehframe(struct dso *dso, struct machine *machine,
- 	u8 *end = (u8 *) &hdr.data;
- 	ssize_t r;
+ 	dso_data = list_first_entry(&dso__data_open, struct dso_data, open_entry);
+-	close_data_fd(dso_data);
++	/* Keep entry->file_size so cached pages stay reachable without reopen. */
++	close_data_fd(dso_data, /*reset_size=*/false);
+ }
  
--	r = dso__data_read_offset(dso, machine, offset, (u8 *) &hdr, sizeof(hdr));
-+	r = dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-+				  offset, (u8 *) &hdr, sizeof(hdr));
- 	if (r != sizeof(hdr))
- 		return -EINVAL;
- 
+ static rlim_t get_fd_limit(void)
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
