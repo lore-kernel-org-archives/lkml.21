@@ -1,76 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530835;
-	b=jJHGK1zrE5WjPnLwGudgMukgrPnv1zq9bNBfAD7buQEtuPQ30UjOTDyYYStNtm+UtKCE
-	 yhxXh/d3unymWD9y9Xr+OQ4+3IRo4YoXI5/Tq33yTrlneus1egvSLRUurXBllSH4VAQTg
-	 J96e/EyNOOxa2oGq/oDIjQUKoT/TWS75tnz5GOn5d3SqjmeOoJEzRRdwJFZNxfGpefdkq
-	 tBC4UzuSIkR59bTDNjcsDySjuB+zHYX4M4L5vngYQ3xaX2wnB/uvaIPRqzfqQv6jNR2k+
-	 1YsMmMqZJAMBr5qUDa5LhdwRYmqy4LZShf4mCJNd17KlbvNgMx2KtyRCHIaVhBJbwOw==
+	t=1797530852;
+	b=3WhZJy0wT/GTBA/LGDH2+ynTNL8AvmTAs0bU/kjD1CWB2LmqROimjUx5o7PTQnY3JDRs
+	 IvHNNwDARC+fgeKO6cy3bykiJDdIHdip8wjQTJBHbzRQAH4ZbQJpQOO9jVTJ+AobsWMdG
+	 iUcvYuxbBFr9DoJDEgsSfraHwc4KzhRSMH0o2edaH9b6OmfB2MY+dEuj4t/C0nGBoOic3
+	 nk+E+tJu3dNS6x1yh5/XkBWHOOeCHcN9tpal1DXPlX1SlQFdZqawNyBJ3jm4iaqDC+PT2
+	 COlA6wnze1/dYZB4T2Ynr0BEjcKjXHTAzeZdT3osid1n3KqOE8Ib9RVCJqjzhCMCFLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530835;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=7rzFOGQXKHMaqT/im/rAh5VxdHcNhpRUqZZTco7cjeo=;
-	b=1KUP3fyTZs5Do2W4wLihmzAN4Nfmf9BCZmjzGdvhACZrH3QgTwUuJNhLZW26PkSNb2tm
-	 AWKkc2TQL+N8Q7O6jjiuT15bvuVEXgenF0NOocXfzlrIaK/rC4llMRtKychXK5LrSKfnw
-	 zcbplF/QCFUjNyz/ya4O3lVEFbTdByoisAbSptOU8GZ01yeeHPn4mOArggPP5wrQHZejg
-	 Wlt83+deCL3BAkDF0iC8e12q4ktygkhaadIzChrWX8/g2poC7i5Hl8ryVkFOIwaSvfW7T
-	 Q/xU1vOjFiwOXAgtOvXGFv0kswUWCdzxdyP7hLi0Dq9fYtIj0sN00BFuyecEmxSVtpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530852;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=koRbFGkB1zjE0Vh3BvK4xjrsnK4jsMH265DthS2xuy0=;
+	b=oYIdk7sF1cAA+jaFF7s+TDDyu6gfjmky4agLCz9XiGZ7xHN8chrNtrMxJR1a0EjGtACO
+	 DAAB2a9GxO95rMxhNF+VOKMtYROvELOv9kaqVR9gSInazMWWhqxMzfI+w0Xm2OGRrDMkM
+	 jsBj0R769Pr7qMBE8MnWJhdT2W9052Mpj6R/1u6fDNp3M9iQiNLL6Gsq7rRRTBbApf+CY
+	 AoRWFIhVzftmiFruD0T57t7/T1MRXqygQoOQ7wZrR+ZXOl3vOEgNIgBpklh1x5fCSdBlB
+	 F4Y8KspOfwONVkXqeYK60VSxMHHpYkBbp32noKss2v+6CT5pShiHQCW7LURy7KZA2iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=V76+ZdZK;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0OrI4JW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC531606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC531606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44046606A31D;
+	Thu, 17 Dec 2026 18:07:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=V76+ZdZK
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id AA2CEC072AB;
-	Thu, 17 Dec 2026 18:07:30 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0979E60439;
-	Thu, 17 Dec 2026 18:07:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 078E4103C1126;
-	Thu, 17 Dec 2026 19:07:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797530828; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=7rzFOGQXKHMaqT/im/rAh5VxdHcNhpRUqZZTco7cjeo=;
-	b=V76+ZdZKY1DptK3Iq/uLKle9wKQc9MbI/Q0hu6a46NLGD6sc5S+BqlOdAT83Yr0i9dFOKE
-	H3R2oSd093+JFq6SrvTpkpmq0fI8jcnUs+eEm5/Qx7xwipKV5tRbuh+SDnset89G/OXbyz
-	2AhxwPK2wfzz779oC8yUmzsIDHd+AWdhujVflloPiMuLDuA1e1yG7m2PGt3OfIbmkOIYjo
-	jHKkd0/3g39bmImxfaGCcwwWJoqSAYP5unX+UKNfQQYkezp+xXZ+qsJ18z/1OdcBfoVZLe
-	wW7+h/lz6XTBlcyAe/f8/2LafnkR5dokMOwVxxj+CCFLMGanCI9PR6bonn7nPA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Wong Steve <shyckless@gmail.com>
-Cc: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>,
-  alex.aring@gmail.com,  linux-wpan@vger.kernel.org,  pabeni@redhat.com,
-  edumazet@kernel.org,  andrew+netdev@lunn.ch,  davem@davemloft.net,
-  linux-kernel@vger.kernel.org,  michael.hennerich@analog.com,
-  horms@kernel.org,  netdev@vger.kernel.org,  kuba@kernel.org
-Subject: Re: [PATCH wpan v2 3/3] mac802154: Hold the RTNL while the scan
- worker restarts the device
-In-Reply-To: <CA+X8SdgWyTycCPU849SSQKJpWiboEQfDJZ5V+BJj--cD6=oEXA@mail.gmail.com>
-	(Wong Steve's message of "Fri, 18 Dec 2026 01:56:10 +0800")
-References: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
-	<20261214-wpan-v2-3-c4688fefa57a@gmail.com>
-	<87bj6l9tr1.fsf@bootlin.com>
-	<CA+X8SdiyX-zGXcr0CL3aq22jyZXbN-=1UZ1OQAA5JEPi=LcUow@mail.gmail.com>
-	<874iccdjbz.fsf@bootlin.com>
-	<CA+X8SdgWyTycCPU849SSQKJpWiboEQfDJZ5V+BJj--cD6=oEXA@mail.gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 19:07:01 +0100
-Message-ID: <8733rvdbne.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0OrI4JW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABDE91F000D9;
+	Thu, 17 Dec 2026 18:07:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797530851;
+	bh=koRbFGkB1zjE0Vh3BvK4xjrsnK4jsMH265DthS2xuy0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=g0OrI4JWTb8P7ECMHhwPiIXf873IUrPxicf4BRQQHLJa43DawhGTe+kfQJPdhvBKo
+	 9wAwqoJF8lyW0jQ38GSW1s9mxlXW+OIzfximR5raPdXPMpFaoAmkUcpoec0ABswza2
+	 5CzwyGFAbhSxWjkHJzgMph2EEAj3l6MstlhGgO4L8npqbEvGG9sEEMd9XEXpMACdfJ
+	 +E+VvH2M9CdNoCsO2f5G0FFy/Yz21rq23tjFk/WXLQAwlCkaGBWf//DXyHj2ja7cRR
+	 AeWfyAlGLK4e8V8RhGDER1o/ICso9IB4SLgL/F+sfgYmRIAMEBr6jSWSBv6Gx4jkhk
+	 pxHpVAfqxWMgg==
+Date: Thu, 17 Dec 2026 12:07:30 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: linux-pci@vger.kernel.org
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Leon Romanovsky <leonro@nvidia.com>,
+	Hans Zhang <18255117159@163.com>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	linux-kernel@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>
+Subject: Re: [PATCH v1 0/3] PCI: Replace whitelist/blacklist
+Message-ID: <20261217180730.GA2761905@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,23 +60,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210232256.2020426-1-bhelgaas@google.com>
 
-On 18/12/2026 at 01:56:10 +08, Wong Steve <shyckless@gmail.com> wrote:
+On Thu, Dec 10, 2026 at 05:22:53PM -0600, Bjorn Helgaas wrote:
+> Rename whitelist -> allowlist, blacklist -> denylist.
+> 
+> Bjorn Helgaas (3):
+>   PCI/P2PDMA: Rename whitelist -> allowlist, blacklist -> denylist
+>   PCI: Rename whitelist -> allowlist, blacklist -> denylist
+>   PCI/ASPM: Rename pcie_aspm_sanity_check() to pcie_allow_aspm()
+> 
+>  drivers/pci/controller/vmd.c |  2 +-
+>  drivers/pci/p2pdma.c         | 50 ++++++++++++++++++------------------
+>  drivers/pci/pci-pf-stub.c    | 10 ++++----
+>  drivers/pci/pci.c            |  4 +--
+>  drivers/pci/pcie/aspm.c      | 22 ++++++++--------
+>  drivers/pci/vpd.c            | 30 +++++++++++-----------
+>  6 files changed, 59 insertions(+), 59 deletions(-)
 
->  Hi Miqu=C3=A8l,
->
->   Fair enough, I'll drop 3/3.
-
-You can try another approach maybe, but this requires a wide human
-understanding of the problem.
-
->   1/3 and 2/3 don't depend on it. Can they be applied as they are, or
->   should I resend them as a v3 without 3/3?
-
-Please resend.
-
-Thanks,
-Miqu=C3=A8l
+I squashed the first two and applied on pci/p2pdma to avoid conflicts,
+and applied the last on pci/aspm, all for v7.5.
