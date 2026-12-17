@@ -1,94 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493007;
-	b=EGec/VLuVwR7TmpWOxKyffNKaByOx08oRf+fltLoNJxlzkH9OBkpQ/9XosOBK1hIuFmv
-	 7VSY/kcDcdIGy8PH4XHa9jSLvrEi4y9rJ7MpJzrFTFPV+JaU0aeoIzSLC8+jGYzgYnDce
-	 GTZaLdMGBsZ35xkaTFv/GdXoA2W4mzzyy3m+lqW3kXlWiop3aJ/wUD9BrG5jkaF/GM45M
-	 RhNmxTGzHRKQeCei/F24YUVc4pq5jNV00sJ072+Ljs2E/hyWOD5sj24C7qRqiwg/ob3E3
-	 NZeSSc4WXTdNSq8IAl/bGxDrdXspUybr1WwcjwDu2Q4MAF4sqGgH5/p9abMq2HprE9g==
+	t=1797493019;
+	b=dZT/V4lW6uQ0YXYLKmsdXYIpCdGo/n3/0hZzkVn8ixhv7q9Eitgg+v+F4XhsB0WcAacv
+	 83npHCQ8rhaMHd1CNOpN2gFaIf5ka4t3FRzJanWRYcw5HIFFpZh9ROWd7dQiHOCPqCK42
+	 dWu/uofR7hbWD3tuagWkX+NFAFLTCI30nnm4CXvca1PDiTQQoW0bA8MnDYa4bwIHYd5et
+	 /JRxCi8OiJAEPa38DVBJPJuJrokulHhmFizEmgbZlrrkVos0hU9xpg/iibVNPuNNISZcz
+	 O+iGC/YG5NBzA9jLFsy8a2/RV1exp+wn+0JAUFmRSq2rqkOT24G7k0B67XEZDkZUt3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493007;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dliQSXsjHKN2onDx2sEfWSTeG0xBpeENRcyHfuNdeFE=;
-	b=dtjhOIAzKZ0sQTg/Wh3sMMXXLnIDeuc3byuavJ+p17rPyM6Z4TiWz3P/bARY/JNwALxH
-	 R1e+bM11ZGemwmcgafBn0PGqlx43C1ZRU+g4lWzgagB6fBCSPePbES2cLMdBY3AtnQpN5
-	 DQkD5FXT8R2cDaIs9B8fd1ldxpTc68R1o9UkJlsndzZGf/QQE6fq3RSGaJ/NdPzS6Q95F
-	 52D+0Dyk3d6meOP9Ifo046hvPKsVy6RbYhivsEhSYCVjWLcdESi+c2ZN8JeRYbEQhb/F4
-	 yqnnpN0GlpQjmyB58qsH0szj/2p5IU29sDAVf+PJp/2ynkFJweBoR5vlWxTitJF5JeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493019;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=GT+6stTAGShecyEkd0C+uxl3xxcJkCXCRBQZcWJwofE=;
+	b=bNYXTw8c+F35PVbSby0M39rPqEUOFjQVC81Ao1PQva+KlapAlr4KGYgK2IDqa8O43hPN
+	 CYsRjtGmPjLfMzYERncnx9/7g46ms2Lm5MKTvUJqDfuzFikuAIUjSco8lH5ru9vDJXP9o
+	 e4LZKfBKCM2QyHfPprK1HaJiDc5Vqaayym1luPY44PggosueC8s9XQNQxRyMMaP2nUf9v
+	 oGaj4nmgkgc81u8ZbwIPjboSqfEI4F7irUywW9fSfvXUBFhIuY8y9iCz0Ef3+dCbaBMEx
+	 t1KPUKbY6eRoSRxSv3gMzhroV/UeqSv2JN95ihbybzt0+NoYdHDUAJm7Fq+l1g9z/yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d1wmb+xS;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vLlrOY62;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEE7606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:36:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEEE7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8D2606A31D;
+	Thu, 17 Dec 2026 07:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA8D2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d1wmb+xS
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a456f1491so1133474eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:36:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797493006; x=1798097806; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dliQSXsjHKN2onDx2sEfWSTeG0xBpeENRcyHfuNdeFE=;
-        b=d1wmb+xS5OO/RS3hUoF4ca79sZocclHUZ7rPbC7kl8AVKOuA7wv5oURhIFESU9hAmV
-         tfYZPMia7sUeaLiktjnVduIpkjYK34t+saPO9MQ/AjciZR0csvUB9koT/IHbuqi9OgE2
-         DEts5hK/QOTTbJ3G8FvrKr+GNCgq0PJXe2tTw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493006; x=1798097806;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dliQSXsjHKN2onDx2sEfWSTeG0xBpeENRcyHfuNdeFE=;
-        b=S/1ikGe5x/EHgiBMcwT4X9wSskrbW/2Or108zixNBSmJzyV7RabVoItMtP53RDhWHT
-         sNqVz6Iq9VWrZEzKEnGlWwRtMfgA/Q/s99YBCdS1jFURG0aYGJqidFRNq4oAOVYXgRIN
-         ls9PYdZ/4q/pr1MJNAaWLiUPfz3divAongNihvgO7fQ6CRp6h0qXpyZoA+O3yxqB2Jjv
-         GG8GOKP6JBSpTqKFmnVCqmC3zzihEZJubJOPWf1IOXX1hVeg7YxUDoDzcGLfbu307Bbu
-         j4qzva4C5LQ5R3qkLqVDqAUkVHxkKoWEDPM+I7UteUhSwJLn2j85XjLyqx5gTlun1C+g
-         6LNw==
-X-Forwarded-Encrypted: i=1; AL+hErHWQfggd6LCNBXeKwBiZDk97IacTYzmJ3yei8x18HBpNLEZeE3gnvBpp3fRTrA97Q5bZrBVqn1oqCRQ1EQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOIUBQkulYlXmKjYiwJdm1SjJzxTSHiGQOMuQ88L4NrUUsVT3J
-	VU4E/FHwccvskZA+CogFiHgYR27WfH2/M5r2oahTkfRTN6pxjfPEDp9aIEfO0eu3HA==
-X-Gm-Gg: AZFdTZcjF5ImU6lmzNNPtGxdKhdLIkSpm/C7i84fQ3E2cFWRdusibAocgY9esZ5NIiY
-	zc+gEV98tsVEeH7wy7ELlG0AlzpHC9AEtwnh2Zgij5y1ZIItBwdMy8e9fel0EugBLNUh+7eLrI9
-	p+ndIQw1lkGxkcn2xLukANE+CJ9hEqP4QyXKKg6Xe80pD0KBCoBGU+yZMLn2cJjWSPhjHSy10Py
-	oW4+9YmiqcTRIV2AuFQhYKaNaFWYF5tqcVIQSZOSvF0TdhLKaZOzMJOcsaXHnsCb1J2SeWcOw0n
-	kX/vz3USExELoMQQVYI4ju39gV7uMDP9L/PdubUGSe97wxU9lFEDH3EzJpBKnTamM0SrvzXr7NW
-	MATlm6funUILBAtrsHbv/Mgy4OUKmNXzd8BTHDICoWS1RToDdTfvAocouYHJTCRIT8VT+yztBfG
-	5wTSSi/Tce/HmIog/VlBnizvAxein8IALH2YXgF79OEzl7jvntxEMwrOB/umBLBZt09OsQMzRQc
-	15YM5WiAZFMnqLxpS1PUhrgtxdAylPDOR2yZ1dJsg/Q4e9uHPHl9fzEwzTNTXBb9PJtpjEeE2FE
-	de8VWYEomr0EoMT3qgqyXSpGEMz6OrfQokjcxqGV59qt7rgEoeanq8QAJta0e7UExOOuPXHCVgH
-	S2WnOFqE/R0s67o4=
-X-Received: by 2002:a05:693c:2d94:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-38a7262aa18mr1276649eec.27.1797493005468;
-        Wed, 16 Dec 2026 23:36:45 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:d977:9565:d36c:70d8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm19397568eec.27.2026.12.16.23.36.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:36:44 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:36:40 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Yingjie Wang <flashhhhha@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Jens Axboe <axboe@kernel.dk>, Brian Geffon <bgeffon@google.com>, 
-	Richard Chang <richardycc@google.com>, linux-block@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] zram: fix bitmap size truncation for large backing
- devices
-Message-ID: <ayOPfobfGBWx40aq@google.com>
-References: <20261217052442.223608-1-flashhhhha@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vLlrOY62
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B63EF4E419F8;
+	Thu, 17 Dec 2026 07:36:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7ADF7604ED;
+	Thu, 17 Dec 2026 07:36:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EFB26103C1FFB;
+	Thu, 17 Dec 2026 08:36:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797493015; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=GT+6stTAGShecyEkd0C+uxl3xxcJkCXCRBQZcWJwofE=;
+	b=vLlrOY62JELBB/8ht7czGdQ4xE96yf/6tZ98qA05Z9EMyX8Z8hV9vFaAOUOUsGjAUseOoL
+	rVnoSVFdiBzwvYQm0BplHuLB24G72Qj0sAOXVCt9Q3nINZ5JP4RggRzlJqZpSaBUP+xt7c
+	7VmKgn0ODovSeZdeCCFemfdWxopX9GwZOGCwA1woDzoavv9oltDuXSrN5pNZdDhzWLvlWN
+	1rNXMnGr++kynex4kyX8qIR3tU0Jot/VwaVz75aSvVZvpy3iKA2hNeS5nTJsk0daycJTD8
+	rKm+QFEmwf68vjkXqovU1BOxyPbpbzNArrGwuB+U3KvAAVge+TwvErRAcxCLqA==
+Message-ID: <e6bc3cbd-acd1-4c6f-8d9b-03ee3e993f4b@bootlin.com>
+Date: Thu, 17 Dec 2026 08:36:48 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,49 +62,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217052442.223608-1-flashhhhha@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest for
+ ethtool EEE
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+ Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Russell King <linux@armlinux.org.uk>, Heiner Kallweit
+ <hkallweit1@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Florian Fainelli <f.fainelli@gmail.com>, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org
+References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+ <20261210155631.149671-3-maxime.chevallier@bootlin.com>
+ <37e6bb37-9cd5-42e7-ae37-541fc4c451e8@lunn.ch>
+ <5ceb7e9f-6423-4ce7-ae22-2154cd241db9@bootlin.com>
+ <81eff0ba-ec42-47a5-92dd-5f8aca93cfd7@lunn.ch>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <81eff0ba-ec42-47a5-92dd-5f8aca93cfd7@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On (26/12/17 13:24), Yingjie Wang wrote:
-> backing_dev_store() computes the size of the writeback bitmap in an
-> unsigned int, but keeps the full page count in zram->nr_pages, which
-> zram_reserve_bdev_block() later passes to find_next_zero_bit().
-> 
-> With 4 KiB pages, a backing device of about 128 TiB or more needs a
-> bitmap of 4 GiB or more, so bitmap_sz wraps and a much smaller bitmap
-> can be allocated.  Once the bits that fit in the allocation are used
-> up, find_next_zero_bit() scans past its end and set_bit() can then
-> write there.  With a 128 TiB + 1 MiB null_blk device as the backing
-> device the bitmap is 32 bytes, and writing back 2048 pages triggers:
-> 
->   BUG: KASAN: slab-out-of-bounds in _find_next_zero_bit+0xe4/0x110
->   Read of size 8 at addr ffff8880100871a0 by task zram_bitmap_tes/310
->   Call Trace:
->    _find_next_zero_bit+0xe4/0x110
->    zram_writeback_slots+0x5e0/0xee0
->    writeback_store+0x785/0xdf0
->    dev_attr_store+0x58/0x80
->    ...
->   The buggy address is located 0 bytes to the right of
->    allocated 32-byte region [ffff888010087180, ffff8880100871a0)
-> 
-> On 32-bit, BITS_TO_LONGS(nr_pages) itself overflows when nr_pages is
-> above ULONG_MAX - 31, for example with a 16 TiB - 4 KiB backing device,
-> and the computed size is 0.  When the size is 0 (also a 128 TiB device
-> on 64-bit), kvzalloc() returns ZERO_SIZE_PTR, which is accepted as the
-> bitmap and dereferenced on writeback.
-> 
-> Compute the size in 64-bit arithmetic and keep it in a size_t.  On
-> 64-bit such a bitmap exceeds INT_MAX, which kvmalloc() refuses with a
-> WARN_ON_ONCE().  The size depends only on the backing device chosen by
-> the administrator, so pass __GFP_NOWARN and let the store fail with
-> -ENOMEM when the bitmap cannot be allocated.  This also removes the
-> warning already hit by devices between 64 TiB and 128 TiB, whose
-> bitmap size fits in an unsigned int but exceeds INT_MAX.
-> 
-> Fixes: 1363d4662a0d ("zram: add free space management in backing device")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
 
-Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+
+On 12/17/26 08:33, Andrew Lunn wrote:
+>> I was also wondering if we should throw-in some tests that would actually
+>> run traffic through the interfaces with LPI on/off on each end, as a poorly
+>> configured EEE can also create instabilities, but that would also substantially
+>> increase the tests's runtime...
+> 
+> Is it possible to actually determine if LPI is being signalled? I
+> don't think there are any standardised counters we can use.  It seems
+> to me actually testing EEE is working is pretty hard. I ideally wanted
+> these tests to find the issues being pointed out by review. Review
+> cannot actually say EEE works, just that the negotiation looks O.K.
+
+Some drivers report these kind of stats, but we don't have an EEE stats
+group :( maybe we should, but for later then
+
+Maxime
+
