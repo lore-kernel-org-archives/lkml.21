@@ -1,62 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491751;
-	b=rONzNSCojPwlq5ugN/PT32NnZHaiWN5dUWCMt/DL01ScNSC2vT2HDhigiJ4FV/MU/B0q
-	 ITg4P+WuWTVSZIU6yAb+/hPrVV5iSgaRBgKQYqVpDqj7WTshcGdH6u3CkWKLM3wMOjVv2
-	 NCeqKog4a3eGgiMT/8ORFVO8plgIaj8FSTI9mYnBZPPcd2uAyqDqoJt13eevxF/nZxWP3
-	 jb0o+57Oz0MQhEMDQDzMqA8omxGGfSkbgs9KFWp8jITlVPbG0DxIRGdUFDOdROwTp74RX
-	 0QNZrq7+VIdDIZTDgVnzLaHUTnQE6hZGPsO6Hfj4lgJLlp0D7EMofgCMJ1MMjuhOZIQ==
+	t=1797491755;
+	b=dNb7sZ+Qanx0m092AeCnkYwF+bVW9UlbGp30AmZ89wIn0mIallU0YQW35RMp3hVjhUuo
+	 WTGVz3xAJxjFonn8qjkgzmTVum0+RQ59sEPcBSnNHicUYofHXnu3gagy1pgKe5T7oMFw8
+	 KXd1MqrLniQcRZzg44F/iQ0FEmWB7pDblhppWY4hcNZk1q11ZKXCCfBSEV15MXzByqe1R
+	 xINqgzFmvphQ10GUVrywMrCwSCEtsAIU/rcWfSefzNY7J+endrSqgzw9vaGCabUNCPalT
+	 xBis6K8ALx+1p/pJNfkwJVK5IUqnhdiABENeFH50heQ5QqpiV2PapukJee648oJ33dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491755;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nudY/rnOfNTaDVzTkDxM0Us35f2KV6aDVJ2LxDa8/jk=;
-	b=lNorPHHIlCtqOSBRrV/m/73mfNVJAArLDZsT2J5q91EcxIrdUXLt6zOcw7vCiOgkSwkW
-	 k+qpSXzda2RZHGlhH25xQtjskf3k3caL1BScsGeSc/RciJ7id6qpkYHKYYUQhb331s0PS
-	 jC1KRMuZjE/OHQUcznoZjACznJYIYC1Vl1GJaGG0HFD7bEaMDFadml9Nu1Lk6avGm7L3z
-	 QYEt0+MtgEvMx5in3cpLapBtKzPZahUFc47Y3i/X9UgWIDEeRvZsRS/gf+yPL18rmhdzJ
-	 oX+4Tz/FOHwtJ8kz04RicLWzEbKkCd3D30vIpU8ctlBBcliFiXC3e3CZoCzvtJ3ZfpQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ANHDA2bkhqxQeeDpfjojw/r/N1/w/B+W2XYrak6QwDg=;
+	b=FYE27c/Dbhfjw3GRbDZNBMdu05HlgYWyQ9aPF4bbSeoHckSdIML6Vyn6agdIavE8r5ce
+	 vVYvbq0qYGptZgkmYCWEuHJxQ48qCDoTAEzNjWq6zqK9voeSRy8MDaQQ1VqkwKo+Br2RO
+	 tyaypunm+M0GV6pqTdoxsCvu+ptkEljC767odnvsuUkusp3UGFws7jugai9+DtQodMg98
+	 frROvDz3A7pvZ3PPXlpcwMAwaOYMkF2SinHCkQ1iDwPBMNif8VVu0Am9U0EU8UmBUFQkh
+	 535Hli1h7/G4hFdZHe5H/G1ESGDiZIqcxzO+Hx5V2lng9uDT5Hvo39kxek/f8L96iHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tw/QDNxs";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbIeuiDC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A415606A31D;
-	Thu, 17 Dec 2026 07:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18BD606A31D;
+	Thu, 17 Dec 2026 07:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tw/QDNxs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E1341F0156F;
-	Thu, 17 Dec 2026 07:15:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbIeuiDC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6BE31F01565;
+	Thu, 17 Dec 2026 07:15:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797491751;
-	bh=nudY/rnOfNTaDVzTkDxM0Us35f2KV6aDVJ2LxDa8/jk=;
+	s=k20260515; t=1797491754;
+	bh=ANHDA2bkhqxQeeDpfjojw/r/N1/w/B+W2XYrak6QwDg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Tw/QDNxskDpHlZe1Jc/fe+SbPkQQEq0znDqVtn+W03LWZVYn9OtTOARkrfcwTIG1Y
-	 YJE3nmz3LCZxeQsID7Z+QcEJyzeRZqNUaeEhCRkrFyoxnZqQdQsL3sY4Oqt2Euv6Wq
-	 42H9E+m0LkhqXz6dNams5G4IyrlWTPTFk3SbfvyCvrgC7MSjOejTJj/gfn0wyeOtON
-	 Bq9PT/yyWn1Icq3dIt40fyrzsldZbHSAQ6OBHArUqgRq7R8bON/dosK1qpjbxb4u5+
-	 +k2qFmijhDepn3ABdLf/wmQ7eod7UwyLv5dEnhElQqU5alRN/r0j0hoZh/5+yURGsP
-	 P4QZrSL8swWIw==
-Date: Wed, 16 Dec 2026 23:15:48 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
+	b=dbIeuiDCYoWeW6GZ5oG81UlCYjYSdOReZH5kfRL7Xu/mS0ZDKPYLW/TVk7ZZlJm/k
+	 9nxLuAJDxz0M1WhrLA6bGbIOnIYEnBEGEoLCFff8O85ldKml7ApDmre1YHpQEtVhje
+	 T60dwWbvp+weZOzgKyI6a0pAV2DMcgDnY9NEXqkVpFaNeeBGpwrHoyuH2HqF0zptUs
+	 U2oUDK/HrOckoMX4EXcDpIpGXr2lSWfCsYFliOPhGzIBoW3WnldIHro99WLkvzU7zk
+	 RDapIDScQec+9nuapoxLgMq2UpnEhXRUzOeQS2psOkeI0LkCMAHiBpRED423u+dRyJ
+	 HxSvuWxC9Qeyg==
+Date: Thu, 17 Dec 2026 09:15:45 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Ryan Roberts <ryan.roberts@arm.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Nick Piggin <npiggin@gmail.com>,
 	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: Re: [PATCH v7 21/29] perf dso: Allow standalone DSOs in
- dso__list_add()
-Message-ID: <ayOMJMAUUMoJRDi3@google.com>
-References: <20261216210357.1287996-1-namhyung@kernel.org>
- <20261216210357.1287996-22-namhyung@kernel.org>
- <CAP-5=fVktEzPESq=69VXFg00Z__Pf-s3-oBgJcQK6S7btWfxpA@mail.gmail.com>
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
+	Linu Cherian <linu.cherian@arm.com>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v1 02/14] mm/userfaultfd: flush pending reclaim batch
+ before filling private shmem PTEs
+Message-ID: <ayOMIVopPVCpY5jO@kernel.org>
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
+ <20261214164156.176202-3-ryan.roberts@arm.com>
+ <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
+ <64cfe338-9699-4900-9e12-99840fed2f5d@arm.com>
+ <b1933fef-20ff-45da-bd64-469b4d8e8220@kernel.org>
+ <6a2b28a1-3632-4b4e-a4c2-2ca180e00961@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,61 +73,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fVktEzPESq=69VXFg00Z__Pf-s3-oBgJcQK6S7btWfxpA@mail.gmail.com>
+In-Reply-To: <6a2b28a1-3632-4b4e-a4c2-2ca180e00961@arm.com>
 
-On Wed, Dec 16, 2026 at 07:44:36PM -0800, Ian Rogers wrote:
-> On Wed, Dec 16, 2026 at 1:04 PM Namhyung Kim <namhyung@kernel.org> wrote:
-> >
-> > dso__delete() calls dso__data_close() before freeing the struct dso,
-> > ensuring dso_data is removed from dso__data_open before release even
-> > when the DSO is not part of a struct dsos list (such as dso__new_map()
-> > or unit tests).
-> >
-> > Drop the assert(dso__dsos(dso)) in dso__list_add() so lazy symbol
-> > loading and other callers can use the DSO data cache on standalone DSOs.
+On Tue, Dec 15, 2026 at 08:25:37AM +0000, Ryan Roberts wrote:
+> On 14/12/2026 19:51, David Hildenbrand (Arm) wrote:
+> > On 12/14/26 18:25, Ryan Roberts wrote:
+> >> On 14/12/2026 16:50, David Hildenbrand (Arm) wrote:
+> >>> On 12/14/26 17:41, Ryan Roberts wrote:
+> >>>> Reclaim can clear a read-only PTE mapping that maps a shmem folio and
+> >>>> release the PTL while the TLB flush is still pending. For a MAP_PRIVATE
+> >>>> mapping, UFFDIO_COPY can fill that empty PTE with an anonymous page
+> >>>> containing data supplied by userspace. UFFDIO_ZEROPAGE can install the
+> >>>> zero page. Neither operation needs the old shmem folio's lock, so either
+> >>>> can complete before reclaim flushes the old translation.
+> >>>>
+> >>>> On x86 and arm64, a thread can therefore read the old shmem data even
+> >>>> after the ioctl has returned and another thread sees the new contents.
+> >>>> On arm64, installing the replacement PTE before the old translation has
+> >>>> been invalidated can also violate break-before-make requirements.
+> >>>>
+> >>>> CPU 0 (reclaim)          CPU 1 (UFFD handler)     CPU 2 (reader)
+> >>>> =======================  =======================  ======================
+> >>>>                                                   Cache VA -> A (RO).
+> >>>> Clear the PTE for A.
+> >>>> Batch the TLB flush.
+> >>>> Drop the PTL.
+> >>>>                          UFFDIO_COPY takes PTL.
+> >>>>                          Find the PTE empty.
+> >>>>                          Install VA -> B.
+> >>>>                          Drop PTL and return.
+> >>>>                                                   Load VA through the
+> >>>>                                                   cached mapping to A.
+> >>>
+> >>> I think I argued somewhere already why we don't really care about it, and why i
+> >>> skipped this (and more similar things, like during UFFDIO_MOVE). In short:
+> >>> that's not how UFFD is used. UFFD users either zap or never fault in in the
+> >>> first place.
+> >>>
+> >>> Otherwise your UFFDIO_COPY / MOVE / ZEROPAGE will just fail unpredictably.
+> >>>
+> >>> So I don't think we have to worry about this in the context of this series.
+> >>
+> >> Hmm, I think you're saying that if user space does dumb stuff with the API, and
+> >> end up losing coherence, when we don't care? Dev has a reproducer that shows the
+> >> user definitely can do this.
+> >>
+> >> I guess on x86 the user is only hurting themself, but on arm64, this also
+> > 
+> > Ah, yes, that's what I meant. "nobody cares" but in fact "arm64 cares for
+> > different reasons" :)
+> > 
+> >> violates BBM requirement, so left unfixed, a rogue user could theoretically
+> >> force amalgamation in the TLB, which would be a security escape.
+> >>
+> >> I can look into fixing it only for arm64 if that's preferred?
+> > 
+> > I guess we can fix this here for all. I was just confused for a second why we
+> > should care ...
+> > 
+> > Would it really hurt if we just unconditionally flush_tlb_batched_pending() and
+> > get rid of mfill_sync_tlb?
 > 
-> Eww. If we have a standalone dso why not have a standalone dsos owning
-> it? The assert's intent is to avoid leaking a DSO.
+> I have no idea; I was trying to minimise the chances of actually flushing.
+> 
+> I'm using mfill_sync_tlb() in a later patch as a convenient place to put the
+> sync_tlb_flush_for_bbm() call. But I guess we are going to try to figure out a
+> cleaner way to do that.
+> 
+> If we don't care about performance here (or are convinced this won't hurt it),
+> I'm happy to change this to unconditional flush_tlb_batched_pending().
 
-Ok, I'll add a standalone dsos then.
+Normally UFFDIO_COPY/ZEROPAGE are completion of a page fault reported to
+the userspace, which is not exactly a fast path.
 
-Thanks,
-Namhyung
-
+It's still worth benchmarking, but I believe there won't be measurable
+difference in realistic scenarios.
  
-> > Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-> > Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-> > ---
-> >  tools/perf/util/dso.c | 11 ++++++-----
-> >  1 file changed, 6 insertions(+), 5 deletions(-)
-> >
-> > diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> > index a047cb45da77c9f3..19bfd39da927ed26 100644
-> > --- a/tools/perf/util/dso.c
-> > +++ b/tools/perf/util/dso.c
-> > @@ -543,13 +543,14 @@ static void dso__list_add(struct dso *dso) __must_hold(&dso__data_open_lock)
-> >  {
-> >         struct dso_data *dso_data = dso__data(dso);
-> >
-> > -       if (list_empty(&dso_data->open_entry)) {
-> > -               /* Assume the dso is part of dsos, holding it live while on dso__data_open. */
-> > -               assert(dso__dsos(dso));
-> > +       /*
-> > +        * dso__delete() calls dso__data_close() before freeing dso, so
-> > +        * dso_data stays valid while on dso__data_open.
-> > +        */
-> > +       if (list_empty(&dso_data->open_entry))
-> >                 list_add_tail(&dso_data->open_entry, &dso__data_open);
-> > -       } else {
-> > +       else
-> >                 list_move_tail(&dso_data->open_entry, &dso__data_open);
-> > -       }
-> >         dso__data_open_cnt++;
-> >  }
-> >
-> > --
-> > 2.98.0.rc1.278.g4ba0cf19fe-goog
-> >
+> Thanks,
+> Ryan
+> 
+
+-- 
+Sincerely yours,
+Mike.
