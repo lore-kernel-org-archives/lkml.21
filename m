@@ -1,75 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478129;
-	b=GhIWmsSc0/OZAtTCXGWGiWZ4hAFHFzC2dB2ltZVlC8XfDh4lTi1sNmxEY1im1em+dMBN
-	 YTEWC36lG+dhUhMaWXx4LSNSz+iQmyDNSfYh+16V7IPGD9rjkhDKEGCYAAT5FVjvtDKig
-	 Z67N6yRY54HRanzvZpjHmU/4QjlphZt/OGZ5o1KCLV63A4Bz9AkCwAVD3xbM7tVY4RRGQ
-	 eacTC1vYf5CN0tPMgXF4508Spc/YG2P6qgXTiRvl3Rub46lwdEiRWYXt/7Ef+PXKdRlYu
-	 ul2H18ebSyu+H+0fpo4ZsN9R6Q7Ihnl/oGwiGfBjCkZNxPN2nQe4aDH6kLhq3k5Z/cA==
+	t=1797478147;
+	b=qeSGkvGAIS0I8o/NY2qbENgmqndDbiHGjUXptqBXj6iWQUyaZGVwQ6zxD42Bx2zhJyLM
+	 K7F2DtgSrqqmUoE9opbwg9f+rgMjbXNpzILpwbYu4lNJI45kLcW97tHRG7LWidNYpErb9
+	 Rn0ZYlJCFgUTOj/V3c7gj2c80aRWoOITLwILMVOOmXNyLl7LgvdRF9pPVFnwLRILe7NDS
+	 eKC6FHij/jIYKjZv40MuPrp/0PUITsavjTw+Cf3RP2lPSCFlsUlH0H9+YSgUFPjmnB9nt
+	 zQB/axb/10QsucxIMNHjEIKlM4oKVYFCktfUJUSUZ3gOFdWL5i6F9EeS2LbUdy7eJNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478129;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=jQnQIswc9tNDcTTqp+yTy94Prv50jrQQbYVG8ctewsc=;
-	b=VIBOcJZFTplNMRq+mtq22E3GBnGe0LsF0F+QOwzbdG7N4yaw/7n4kXByM1fGmgrNg0FP
-	 oBRKFO47pGEYURlqtsGVfX0OmNEaR4+cdl1l+12GGhLHHi9hwrW9wBH1DBwySESDrFE/f
-	 akwXVFsXsDT6RrzhNUUExTiNCPLaoZ7TbNw7X6p2+KrVcM546og9gbznBeUECzrjxtlaX
-	 6kRIL9rb4lDuV5GIpDxMQiDSZ578n8Bu8Kp6KLM33M2VAWe6uRetXLjAJdtpSPyYiKF5X
-	 c9l5oLP8OAFddusVMSSsRTlTPfR7hJ2P+a5gSjiSMS7eMvqzMCNsVwanU7UAgmsKddA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478147;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=G4prNHD/BftmBxLdhhmPweazTs1UTS15qpSBG/xjttE=;
+	b=Rmt3nnkvnKRxgetoaZ1QMK9uNQg2gyWowzqWt9EFDY/nrp99jCanyx3+P8f4Vwy5X5/p
+	 /YK8l2G7NhfpwmiBZQq7VsEZAZn5kVNTrh8r+e9SxbBpHKPh44yWGFjl+gMeKc8eIl85N
+	 FbANUuA1sbwbkPXDXICXgn1+XJmiS4l3H8NJbCuC4CUFbQ7YrUQ1da7da1jYG+8YgJb3W
+	 h7TR6me+1UVq/CC6/SooR7eVLGRDLL8vwNlSYWrX1xFOpbQggCVx2IIUGgz4/MzF62V+m
+	 u1EXw4EHVps2Z6Ohesg+0supeRpB5d7bzW9cY73CKGLTwQxuqGePDSIaxpKu9LuDpIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RaOeQPlW;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d0Lyyl3M;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EA4606A337
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:28:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55EA4606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874E0606A320;
+	Thu, 17 Dec 2026 03:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 874E0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RaOeQPlW
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b5dd3ea77eso251544a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:28:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d0Lyyl3M
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797478128; x=1798082928; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jQnQIswc9tNDcTTqp+yTy94Prv50jrQQbYVG8ctewsc=;
-        b=RaOeQPlWTaucnM6F3hNExuAavMiPBeTM5+K44RSEmScA4bhhA2FgzNASbgQmRRdcte
-         QSeqVoxvV7c8XPvV/Arp2ry+s5STTzNabf8MCZH2JQiGubrrSAU/N/JT2zWFk1TAH645
-         BRKtkLqJfNbByETYrPeGkdrPBF5o0rmN3yZ3AH0nfLdnLPTETid3DGlXQVL5mYDVCAXO
-         E3quSky1NVRSn8Nwm73yTsg6/DtVwXOC4iOzBNX6V7Q103Tx50SeIK8l8Dzn2w/ZhTki
-         HOY+jUYaJ6QdBo2AlRkmlk4wsyi8pf9ZrjgKkSqdf2S88W0nw8wdOnYEu0lIUeQAOrPB
-         Rc0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478128; x=1798082928;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jQnQIswc9tNDcTTqp+yTy94Prv50jrQQbYVG8ctewsc=;
-        b=qnghwkauI7iEPBKXR6jIpUAjxhzIvMjjwwyGyT12Ew5KGNh+QDXBdBxNMt7ej4BZd2
-         7cGqzcccSGoRQp5eOW+zhx1gBOjTCfmrCz03QRZYfXtiBSDVALU8Cs4gAdgWGbP+kxnW
-         N7Nz3tOBlcw6AQc53nvsMAYd19HluC15mPcBHIDul3hzwXI3NDzYNU7Vr3O8N0GXol4L
-         GZkPwb1MEoB45F0utRH3DJ54DoVo6/RtYIbwccZ9OnmnwORzNJMbFZj2I6lmzMoWwn4H
-         W7SzAE7ft7qDS1c8exTpsTVvhMDN1pwecvxUxYi3OU+A4lqnovMYxwZakAlljUH2trjF
-         oy5A==
-X-Forwarded-Encrypted: i=1; AL+hErGBjX7IUYiIksWJsNn1ci0jEm1FBLhFdeGb1HX/lKQsi6jsvC731pIhnpitHBx6QqZdtV5PUXhbBTI3JtQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3EddH50+uyZs6kqSU8xWwyhsIOpQ+k9/cdNJy/Kt0aqC3oZIN
-	qnggtRZ3liJX1NOB6XfthvUVTdeDruWWuueACYzhjUOlPrlBmr2jVQtPsVBblRkNBNlXTKjg0Cv
-	678WPhQeCZs7Mevx1LYa7d2VJUw==
-X-Received: from pjbds3.prod.google.com ([2002:a17:90b:8c3:b0:3b4:f94e:f40b])
- (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:224e:b0:3b8:4e7c:ad79 with SMTP id 98e67ed59e1d1-3b96ff98010mr304675a91.37.1797478127479;
- Wed, 16 Dec 2026 19:28:47 -0800 (PST)
-Date: Thu, 17 Dec 2026 03:28:32 +0000
-In-Reply-To: <20261217032833.1541166-1-dylanbhatch@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797478147; x=1829014147;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=G4prNHD/BftmBxLdhhmPweazTs1UTS15qpSBG/xjttE=;
+  b=d0Lyyl3MLnbL+zsn2++fghEBDjTf+NyxNUyy+Xlk3WBDlzSMZQ6uAF8g
+   bvW6B/15pX9PRlvNq9xqXZq9IjCDaJh6nJoJvC6SbqPqk9bcsHTOBkRSU
+   O7ECj55faT85K0vjPvEcDutYvSOYRT+07Xg3YEe+0ptrjk4ySpSFLeTRE
+   LmH0BZAzhc2HFYCXEArnm+jj/wgalk3b1g1cLu5F505SBvkYeluIibAGG
+   2CXwelH+0ejNY/fUz/6SrlFj1/2U8whSeSATH0is1y36NTXJ1S51xWnz2
+   PlSuuyztqeGnBHZKolfpxCxju3c6+EQkimz4/Maw7gIadhUbyKavfbI5n
+   g==;
+X-CSE-ConnectionGUID: A21WxObsQ2a/17/8bN+y8g==
+X-CSE-MsgGUID: j6woATRZTOKY1HWxjVDMTw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6633352"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6633352"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 19:29:06 -0800
+X-CSE-ConnectionGUID: KjcuhM88TRO/LvUxcQfnMw==
+X-CSE-MsgGUID: 3y0kkmyZRe+UfE5zMwWy4w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18239655"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa010.fm.intel.com with ESMTP; 16 Dec 2026 19:29:02 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xe2At-00000000MGx-3xOM;
+	Thu, 17 Dec 2026 03:28:59 +0000
+Date: Thu, 17 Dec 2026 11:28:30 +0800
+From: kernel test robot <lkp@intel.com>
+To: Justin Yeh <justin.yeh@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
+	Project_Global_Chrome_Upstream_Group@mediatek.com,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
+Subject: Re: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
+ detection driver
+Message-ID: <20261217111836.UrsmM4ng-lkp@intel.com>
+References: <20261216103924.1202381-3-justin.yeh@mediatek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,208 +91,124 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217032833.1541166-1-dylanbhatch@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217032833.1541166-5-dylanbhatch@google.com>
-Subject: [PATCH v3 4/5] freezer, livepatch: Try livepatch switch in freezer
- entry points
-From: Dylan Hatch <dylanbhatch@google.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Shuah Khan <shuah@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Thomas Gleixner <tglx@kernel.org>, 
-	Clark Williams <clrkwllms@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Jiri Kosina <jikos@kernel.org>, Ian Rogers <irogers@google.com>, live-patching@vger.kernel.org, 
-	linux-pm@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Dylan Hatch <dylanbhatch@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216103924.1202381-3-justin.yeh@mediatek.com>
 
-Freezable kthreads and tasks checking for freezing call try_to_freeze()
-or kthread_freezable_should_stop() at voluntary, well-defined points in
-their loops. When no freeze is in progress, these helpers return without
-entering __schedule(), missing a clean opportunity to transition the
-task for a pending livepatch.
+Hi Justin,
 
-Add klp_try_to_freeze() and invoke it from try_to_freeze() and
-kthread_freezable_should_stop(). Because these sites run in normal
-process context without an in-kernel interrupt pt_regs frame on the
-stack, they complement klp_sched_try_switch() by allowing freezable
-kthreads and kthread workers to switch reliably even on architectures or
-configurations where arch_stack_walk_reliable() rejects in-kernel
-exception frames.
+kernel test robot noticed the following build warnings:
 
-Keep the fast path gated inline on klp_sched_try_switch_key and
-TIF_PATCH_PENDING, and disable preemption out-of-line in
-__klp_try_to_freeze() (re-checking klp_sched_try_switch_key under
-preempt disable so a task preempted past the inline gate cannot enter
-__klp_sched_try_switch() before klp_resched_enable() in a subsequent
-transition). Because try_to_freeze() is an inline helper called from
-loadable modules, export both klp_sched_try_switch_key and
-__klp_try_to_freeze with EXPORT_SYMBOL().
+[auto build test WARNING on 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0]
 
-Suggested-by: Peter Zijlstra <peterz@infradead.org>
-Signed-off-by: Dylan Hatch <dylanbhatch@google.com>
----
- include/linux/freezer.h         |  8 +++++++-
- include/linux/livepatch_sched.h | 10 ++++++++++
- kernel/kthread.c                |  3 +++
- kernel/livepatch/transition.c   | 25 ++++++++++++++++++++-----
- 4 files changed, 40 insertions(+), 6 deletions(-)
+url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261216-183904
+base:   25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+patch link:    https://lore.kernel.org/r/20261216103924.1202381-3-justin.yeh%40mediatek.com
+patch subject: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face detection driver
+config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261217/20261217111836.UrsmM4ng-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217111836.UrsmM4ng-lkp@intel.com/reproduce)
 
-diff --git a/include/linux/freezer.h b/include/linux/freezer.h
-index 0a8c6c4d1a829..479e35b4f2cf6 100644
---- a/include/linux/freezer.h
-+++ b/include/linux/freezer.h
-@@ -9,6 +9,7 @@
- #include <linux/wait.h>
- #include <linux/atomic.h>
- #include <linux/jump_label.h>
-+#include <linux/livepatch_sched.h>
- 
- #ifdef CONFIG_FREEZER
- DECLARE_STATIC_KEY_FALSE(freezer_active);
-@@ -56,6 +57,7 @@ extern void thaw_process(struct task_struct *p);
- static inline bool try_to_freeze(void)
- {
- 	might_sleep();
-+	klp_try_to_freeze();
- 	if (likely(!freezing(current)))
- 		return false;
- 	if (!(current->flags & PF_NOFREEZE))
-@@ -87,7 +89,11 @@ static inline void thaw_processes(void) {}
- static inline void thaw_kernel_threads(void) {}
- static inline void thaw_process(struct task_struct *p) {}
- 
--static inline bool try_to_freeze(void) { return false; }
-+static inline bool try_to_freeze(void)
-+{
-+	klp_try_to_freeze();
-+	return false;
-+}
- 
- static inline void set_freezable(void) {}
- 
-diff --git a/include/linux/livepatch_sched.h b/include/linux/livepatch_sched.h
-index 2ab45b090e3f0..e4e63c898311a 100644
---- a/include/linux/livepatch_sched.h
-+++ b/include/linux/livepatch_sched.h
-@@ -8,6 +8,7 @@
- #ifdef CONFIG_LIVEPATCH
- 
- void __klp_sched_try_switch(void);
-+void __klp_try_to_freeze(void);
- 
- DECLARE_STATIC_KEY_FALSE(klp_sched_try_switch_key);
- 
-@@ -20,9 +21,18 @@ static __always_inline void klp_sched_try_switch(struct task_struct *curr,
- 		__klp_sched_try_switch();
- }
- 
-+/* Try a livepatch transition at voluntary freezer entry points. */
-+static __always_inline void klp_try_to_freeze(void)
-+{
-+	if (static_branch_unlikely(&klp_sched_try_switch_key) &&
-+	    unlikely(test_thread_flag(TIF_PATCH_PENDING)))
-+		__klp_try_to_freeze();
-+}
-+
- #else /* !CONFIG_LIVEPATCH */
- static inline void klp_sched_try_switch(struct task_struct *curr,
- 					bool try_switch) {}
-+static inline void klp_try_to_freeze(void) {}
- #endif /* CONFIG_LIVEPATCH */
- 
- #endif /* _LINUX_LIVEPATCH_SCHED_H_ */
-diff --git a/kernel/kthread.c b/kernel/kthread.c
-index f8a7df2d2825f..642333be9631f 100644
---- a/kernel/kthread.c
-+++ b/kernel/kthread.c
-@@ -24,6 +24,7 @@
- #include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/freezer.h>
-+#include <linux/livepatch_sched.h>
- #include <linux/ptrace.h>
- #include <linux/uaccess.h>
- #include <linux/numa.h>
-@@ -198,6 +199,8 @@ bool kthread_freezable_should_stop(bool *was_frozen)
- 
- 	might_sleep();
- 
-+	klp_try_to_freeze();
-+
- 	if (unlikely(freezing(current)))
- 		frozen = __refrigerator(true);
- 
-diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
-index 2616afe650a3c..e6a761915e1f4 100644
---- a/kernel/livepatch/transition.c
-+++ b/kernel/livepatch/transition.c
-@@ -8,6 +8,7 @@
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
- #include <linux/cpu.h>
-+#include <linux/export.h>
- #include <linux/stacktrace.h>
- #include <linux/static_call.h>
- #include "core.h"
-@@ -29,10 +30,12 @@ static unsigned int klp_signals_cnt;
- 
- /*
-  * When a livepatch is in progress, enable klp stack checking in
-- * schedule().  This helps CPU-bound kthreads get patched.
-+ * schedule() and freezer entry points.  This helps CPU-bound kthreads
-+ * get patched.
-  */
- 
- DEFINE_STATIC_KEY_FALSE(klp_sched_try_switch_key);
-+EXPORT_SYMBOL(klp_sched_try_switch_key);
- 
- static void klp_resched_enable(void)
- {
-@@ -411,12 +414,11 @@ static bool klp_try_switch_task(struct task_struct *task)
- void __klp_sched_try_switch(void)
- {
- 	/*
--	 * This function is called from __schedule() while a context switch is
--	 * about to happen. Preemption is already disabled and klp_mutex
--	 * can't be acquired.
-+	 * This function is called from __schedule() and __klp_try_to_freeze()
-+	 * with preemption disabled, where klp_mutex can't be acquired.
- 	 * Disabled preemption is used to prevent racing with other callers of
- 	 * klp_try_switch_task(). Thanks to task_call_func() they won't be
--	 * able to switch to this task while it's running.
-+	 * able to switch this task while it's running.
- 	 */
- 	lockdep_assert_preemption_disabled();
- 
-@@ -444,6 +446,19 @@ void __klp_sched_try_switch(void)
- 	klp_try_switch_task(current);
- }
- 
-+void __klp_try_to_freeze(void)
-+{
-+	guard(preempt)();
-+	/*
-+	 * Re-check after disabling preemption in case this task was preempted
-+	 * past the inline static branch during a previous transition and
-+	 * resumed before klp_resched_enable() in a subsequent one.
-+	 */
-+	if (static_branch_unlikely(&klp_sched_try_switch_key))
-+		__klp_sched_try_switch();
-+}
-+EXPORT_SYMBOL(__klp_try_to_freeze);
-+
- /*
-  * Sends a fake signal to all non-kthread tasks with TIF_PATCH_PENDING set,
-  * wakes up kthreads sleeping interruptibly, and forces still-running tasks
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217111836.UrsmM4ng-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   In file included from include/linux/io.h:12,
+                    from drivers/media/platform/mediatek/aie/mtk_aie.h:10,
+                    from drivers/media/platform/mediatek/aie/mtk_aie_drv.c:9:
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c: In function 'aie_execute_face_attr':
+>> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:54: warning: right shift count >= width of type [-Wshift-count-overflow]
+    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
+         |                                                      ^~
+   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
+      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
+         |                                                                                   ^
+   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
+      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
+         |                                                                  ^~~~~~~
+   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
+      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
+         |                                           ^~~~~~~~~~~~~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:17: note: in expansion of macro 'writel'
+    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
+         |                 ^~~~~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:49: warning: right shift count >= width of type [-Wshift-count-overflow]
+    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
+         |                                                 ^~
+   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
+      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
+         |                                                                                   ^
+   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
+      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
+         |                                                                  ^~~~~~~
+   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
+      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
+         |                                           ^~~~~~~~~~~~~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:17: note: in expansion of macro 'writel'
+    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
+         |                 ^~~~~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:49: warning: right shift count >= width of type [-Wshift-count-overflow]
+    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
+         |                                                 ^~
+   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
+      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
+         |                                                                                   ^
+   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
+      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
+         |                                                                  ^~~~~~~
+   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
+      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
+         |                                           ^~~~~~~~~~~~~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:17: note: in expansion of macro 'writel'
+    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
+         |                 ^~~~~~
+
+
+vim +2323 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+
+  2296	
+  2297	/*
+  2298	 * Start the FD or the attribute engine. Both modes program the same set of
+  2299	 * registers; attribute mode is selected by passing nr_pyramid == 0.
+  2300	 */
+  2301	static void aie_execute_face_attr(struct mtk_aie_dev *fd, u32 nr_pyramid)
+  2302	{
+  2303		u32 loop_num, loop_reg_val;
+  2304	
+  2305		writel(0x0, fd->fd_base + AIE_START_REG);
+  2306		if (nr_pyramid) {
+  2307			writel(0x00000111, fd->fd_base + AIE_ENABLE_REG);
+  2308			loop_num = FD_LOOP_NUM / 3 * nr_pyramid;
+  2309			loop_reg_val = (loop_num << 8) | (nr_pyramid - 1);
+  2310			writel(loop_reg_val, fd->fd_base + AIE_LOOP_REG);
+  2311		} else {
+  2312			writel(0x00000101, fd->fd_base + AIE_ENABLE_REG);
+  2313			writel(0x00001A00, fd->fd_base + AIE_LOOP_REG);
+  2314		}
+  2315		writel(0x1, fd->fd_base + AIE_INT_EN_REG);
+  2316		writel((u32)fd->reg_cfg.rs_adr, fd->fd_base + AIE_RS_CON_BASE_ADR_REG);
+  2317		writel((u32)fd->reg_cfg.fd_adr, fd->fd_base + AIE_FD_CON_BASE_ADR_REG);
+  2318		writel((u32)fd->reg_cfg.yuv2rgb_adr,
+  2319		       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_REG);
+  2320	
+  2321		if (fd->variant->hw_version == 31) {
+  2322			/* The base address registers only hold the low 32 bits. */
+> 2323			writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
+  2324			       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_MSB);
+  2325			writel((u32)(fd->reg_cfg.rs_adr >> 32),
+  2326			       fd->fd_base + AIE_RS_CON_BASE_ADR_MSB);
+  2327			writel((u32)(fd->reg_cfg.fd_adr >> 32),
+  2328			       fd->fd_base + AIE_FD_CON_BASE_ADR_MSB);
+  2329		}
+  2330	
+  2331		writel(0x1, fd->fd_base + AIE_START_REG);
+  2332	}
+  2333	
+
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
