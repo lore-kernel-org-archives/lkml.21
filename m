@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492154;
-	b=tSfmrueYrAlTy0KMpaBkejQbJvwbBBv4qhvvTqOZV2lILe6wj5bfuTn51Zi24TSP2iML
-	 9/doL5KKuA6ejylU47fX8/b5DXG/XXGtI2yz0hYVVBrugm9ZzIu5abgAi7ECQM2P7mlEs
-	 ESriApQPQFr4k8XCO5eGFNREGvRAAZT9UzYAmH70fdgGleaMlPalbV0xfrUYjtntOdUtP
-	 9LdWlP1BEvNwPDyVqQflUCgIU1pCUR7A47KoZZuxHUrqE1iqv+P4NEpfIfIbUXSMYAdut
-	 1SOE1PTTkf5r1Pnqo6k+XURmm3nT881YJy1KGSg5dCwio8p8Uu0qb1rvLGG4nRGmExg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492154;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WraYqfO02IxMRrHZAS7Tz97grc5qPO7iAD6RyGwVX5s=;
-	b=0mzucEkb4VceNVtlu3UNOwY2AeEjUO2BfyT050ce5aeQMCUZV7i6DTj99DbUTO/kWG3p
-	 3SPRv98oKMG1S/nrop6EgIjSF34LKKJegYS0geWWRPe0xyegxR2zcxtpAkswiP5ZoC8o6
-	 IFoipWaZApWYFM1HR0zk7D3CJRIMX3putbzUgQLVza02QIju6tUDklUgEzRrnjFPnk4uj
-	 e9hncejYQX+prOpG+VInz3XFEe9ZSN4urB8jRw7rs5XXkdDd1cAEMfrrrnsvKrbla5UL/
-	 ZYv/p1ALfZSlfxfQY2fN5n7j6DVUBz6eIxR6dsN/qNnyq7aEkvvK2o2nEqkZ8GNfJ0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCd8sPn5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797492165;
+	b=G2AjTvmEpQycMKXcZogp+ZD1TPRY6xc5AaSc2xQxUqYwKvkYPQ/c7vLFpPfpkgCrgt6d
+	 OfSK/IJe6v+byfMCk5nmhaC8ktR0F/MfciKW1BVFwn+Qw6VxIei8tYf7JOTG1VBq9WDUB
+	 zLIKKXENdNWT7p18YCZROc2DKyCUgmWcN5gl4fsh4BTEJvd48y79WCTzJn4QLIA6rmx6f
+	 7HbWwid5s+adtqqe7w3Oq9NFRB1WLYVyIp961bMKI982442KFsOI9IM5TfCRx2rS/b8ni
+	 eUaI/1FbnU7mbR2WktCFaOh+KbX4Kv/axLiwz4tIx5WL8UmxV2AjBpkfHhgJmLmkowg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492165;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=80NZI5WvEYbAjxiBISTewTln3GamUZUkRKM5b8ePckg=;
+	b=uhisXO9ouTtLTjehfdcxa2nGcFIai0S+LlqYT9fhSfS60kUvjui7kKL5xLokWhrC7toU
+	 9PwsQuSY41f08RWMnZH7kxCyNbCy7pDpyM7clIiqAl0zi5UuxTi8/8c989rKQ2pyk/NtI
+	 Vhu70Uf32F5HVcJvpgcmV2U/vgDaIpFDAwvVzqKBuHcpgJb6wZS5HYh1RxmWfVzQ2EpGD
+	 9dN6dulgPJXFlizUbEALP4LEUWYRE8TSQqz4or9kLiXsxtItpvQ4s3hXq3T/2/UR/GaOI
+	 az/fDXOyvAy0jRFLDFLzAu0kK5S3OgVgKpoC6nATp/AkYr8/WmkqsicFO/i4k0WJ2cg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=bOg1qTj8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
+Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D97606A31D;
-	Thu, 17 Dec 2026 07:22:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E12606A329;
+	Thu, 17 Dec 2026 07:22:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13E12606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCd8sPn5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC32B1F00936;
-	Thu, 17 Dec 2026 07:22:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797492153;
-	bh=WraYqfO02IxMRrHZAS7Tz97grc5qPO7iAD6RyGwVX5s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PCd8sPn5wESHAk5DEojGRNYcET5cfWP4g3nh2DIMcqBdaeE5qyylukh/mVD8Ka75t
-	 1YpMi2a/mTHyVfzCN6eS4MESsrEkO6+CmWQORBYABx+303ZpAcie9QyIiy89UXDCaT
-	 BsS7tgQGxANcuJ/MthRh6SHOCn51umHr1jgh88xqj2UxAHaoAh5D06QjRSi9wzeR4I
-	 vUHsk65jJRQ8PYJz6+9UxWMDLN2YQQvIicG9GOImU/YDjZdQ+fpdNhCZhjwxjzPf83
-	 MQEXpxIBoz8+Q4FpCfYZQrpuLUdzhTGnB9IftkBlvqXqjGEE453JCZVq+MHKPkgFyK
-	 8Iqnekggx9tLg==
-Date: Thu, 17 Dec 2026 08:22:30 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Richard Cochran <richardcochran@gmail.com>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: clock: qcom: document the Seca main
- Global Clock Controller
-Message-ID: <20261217-impressive-mutant-sidewinder-cb5b7d@quoll>
-References: <20261215-seca-gcc-segcc-v1-0-005852d6ae90@oss.qualcomm.com>
- <20261215-seca-gcc-segcc-v1-1-005852d6ae90@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=bOg1qTj8
+ARC-Seal: i=1; a=rsa-sha256; t=1797492147; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=M+n/urD0cnb+EV6o0ahoDfc4W4gYuZqq4sYarKKakczUnLLIJZHQcKikZOvt4NuUlYS7uEc889geEtVXDQ6O7+IQFh2i8eglg1xNAO7ndSz+GQxPpgp8ghczK/fNL5W+42vp6kimbcvgWavSkSMd8c1dWSQTw8wbBi6r2BZb2k8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797492147; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=80NZI5WvEYbAjxiBISTewTln3GamUZUkRKM5b8ePckg=; 
+	b=Lsjhsjl5jSDDfI8jgcS/w/m77kCYswGhKP2kDGnAVwfgmUyy+vCBro8xWstXsDxI9Zx2KUDOR/ePLwXO9HpEGH5d487L+LR/DjhzicOKUb1BBzMEsjSESyWNxZhS2fj/7r/uhsKST2BMsiSfBVa1XBooUE+tRs3UGG0qsYOq8n4=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=bOg1qTj8PsUJf/56VzSLprJuegijqoHR9IPZGmj1LhXnGbUzz5jPrpk99uLr4QIEr0+NOzxNWzWHyaQbRvzrl4ndLWfKmTtGWpwnlRWBolm2q7xuYYDKcbQGpeHlfxs8DZCFPyqq5kevXJaniSWB1AS3SRRUq3tSFlhfP6OBiBw=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=80NZI5WvEYbAjxiBISTewTln3GamUZUkRKM5b8ePckg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797492143864845.619122922789;
+	Thu, 17 Dec 2026 08:22:23 +0100 (CET)
+Date: Thu, 17 Dec 2026 09:22:22 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Lucas Tanure <tanure@linux.com>
+Cc: Igor Velkov <iav@iav.lv>, Yue Wang <yue.wang@Amlogic.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Andrew Murray <amurray@thegoodpenguin.co.uk>, linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] PCI: meson: Add system suspend/resume support
+Message-ID: <20261217-090733-re-e9718c38@iav.lv>
+In-Reply-To: <20261215225803.459886-1-tanure@linux.com>
+References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv> <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv> <20261215225803.459886-1-tanure@linux.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,25 +64,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215-seca-gcc-segcc-v1-1-005852d6ae90@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 04:18:19PM +0100, Bartosz Golaszewski wrote:
-> The main Global Clock Controller (GCC) on Qualcomm Seca provides the
-> PCIe clocks, power domains and resets. It is similar to the one on Nord,
-> but it lacks the QUPv3 wrapper 3, which lives in the North-West module
-> on Seca. Describe it in DT bindings.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/clock/qcom,seca-gcc.yaml   |  58 +++++++++
->  include/dt-bindings/clock/qcom,seca-gcc.h          | 138 +++++++++++++++++++++
->  2 files changed, 196 insertions(+)
-> 
+On Tue, Dec 15, 2026 at 22:58 +0000, Lucas Tanure wrote:
+> 0x14 is L1 idle; ASPM L1 is enabled on this link. So the pulse on bit 12
+> of PCIE_CFG0 does not take the link to L2 here
 
-Sashiko comments look valid.
+On ODROID-HC4 (S905X3), v2 backported to v7.4-rc6 (plus N_FTS 255 on the
+Root Port), the same pulse takes the link from L1 to L2: with the
+ASM1061 unbound from its driver, LTSSM is 0x14 on entry to
+meson_pcie_pme_turn_off() and 0x15 (L2_IDLE) on entry to
+meson_pcie_stop_link(), 4 of 4 suspends, no timeout. So L1 itself is not
+the obstacle on SM1. That leaves what differs on your side: the T7 glue
+(bit 12) or the NVMe; I can test neither here.
 
-Best regards,
-Krzysztof
+Thanks for testing.
 
+Igor
