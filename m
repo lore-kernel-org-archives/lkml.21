@@ -1,90 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510347;
-	b=KNprNKZtIOOOEYB5S8er1YIRfWEpu1irH/l6AQX3yDEB9EUBswzVLLCVtQpQE/yVFhLa
-	 h9qOUBoB1eAlCHgdjzVHabi6WeHz7aCErQS4mLG0GJT+mKUPQ2RKURIrBTSCdMcwETa19
-	 wuyKLv2bMQGlMM9mIfrNaNOITj/ZA0VmSMOg9YQiJfzLbIvfSzwy9Crw78kH8r3n0q0Dg
-	 d75pavOiS1K2g96XB5331TMXMq+Yq50NsQBxjFATGXzyZatnCU9Ic6jMGm3MD04cr0GWu
-	 JVeZOwuMos6F6BKvx2YI64ea1Jav7a7p4KB3LjJvraIhcVskc1It2BoX1ssrBRdB/1A==
+	t=1797510395;
+	b=YcQOOZl/edjzVld8GU7BcOPMf3gv9jgp7A0I2wwEW0q8TCEh3PQOFiU7/qi+5Bh5WKst
+	 7bWG+14uEZr8r0F/klSikdJ0QahzlsBa33oXsHmzppr7rfeaxzKZJnpQMUVDcUvLQZpNc
+	 +iBMIaLy1L8a5NxTGH4S6c6W+KPfprCQBGaKNBPuabbg8/VUvUkYsIUvlXudR0WerORHt
+	 VmkrJON8fvszcle558r7jyx0x/zGnBeDsYRQugSoU1QVVdE3lu8M87CrixoeiTY6MEBmh
+	 AOc8OGMKTGJJxgejX1IMfBD/LIwMb/C/AoYMC+AT9DFmRe6N2kHTsK7tw5u0TpONIZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510347;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
-	b=TQ1N77MG843dwevv/KzEqXdWliA2SExa8Q3kYpVvy/yQ4qVNIG+fSiZz0nAIgHB1EUJ3
-	 F891Y4b8vKMv/XDAneaOy/QqqnsYF/TXTiwG0exIIihMBEj81jPIkmvz7dGfRo29H2KFc
-	 SS7CFwOFgMHoOo+w6ZmETCHNEG4j+bsMkrclM9yCN6pKAMsXIcHwYPkzsDBjz9TwR/ZO2
-	 xbUj9yBEwDAgFoXEcQ1cyWj/xfBmYQSB9L4UeYzLyvHkCzXNtumP5CNdo7dsYNajRhvL3
-	 I8yViZLYl7cR1YwV0EdSDqtV2LQccvqAs2FGFUwq42Xc2eWXrIyXALKaDQBofaT4ShQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510395;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=/UKM9VwzFTjXoBLq2a8vSWUOGrVzo0mpSrz3Za8a65M=;
+	b=hv8CEpz1SdfvKANcb6T3AwSpUWXfLZvKSn9BGb2jqQ6glWe72TyJMsFzWQrAt9J2lB2U
+	 jest+fF1UyAS4oPxRob/7NzlJQt1yfji2qgo/12G+cDZO1IcBIg2axsVEe6DZfhHCck0T
+	 iGS3pV2zt2iMCE81dXILKIeqNTiBmcr6JNiJ4Bq08KByaEEeXuwTGWbbHuVsRh6ZC2Gw1
+	 6rDLMqwNpMq/jpmmllq1D22Uxxp6epiaJznUGv9vMY0Ugo1Ydcl0mp+BBTOonmm6A7cdg
+	 Pi0Xg99rNNi0v6ah2BvcTRS80jR9xOe8Xzq+w8i69dMnEkrCCrGRT7KM19rffXI3Lnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morknet.de;
-	spf=pass smtp.mailfrom=morknet.de;
-	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43;
-	arc=none smtp.remote-ip=212.227.126.135
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=guYey5UY;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981C4606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 981C4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA056606A32C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:26:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA056606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43
-DKIM2-Signature:  i=1; m=1; t=1797510338;
- mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=morknet.de;
- s=s1-ionos:rsa-sha256:hew2GLaxoYgz0vDW+YvNAGD+REiI
-   hwrDbLMzhrAmkFfW3VkEscRUgy0uRt54M+9NfPR0z/jJBuHOFh3a0RksfmQ0FQR+BnKzxetXSlY
-   oQiBuUWiLLhi+/UF7+FhXAgnKk97u1ZAQLA7YjuAh4bUbcLmOGHwXTguIV9uOZW47TV23xYvZYk
-   6+rV6y0OPyxzKLhvfjuWEKx1xQK7ELMbSrnCIgaxTMOTZKM13B/qpXdnAwVEbfYaNJmmd2IIlZC
-   5QZeJ2gg6mqP91UHI+Ye0BjABBRcFehPwHOJmD6rDv4wNk1DmlihshKbvBrXI/fi7zCKux4F0iP
-   5f1xWlOX2m7HhA==;
-Message-Instance:  m=1;
- h=sha256:
-   6F95OckhkFjRJM6oKloZvtZUaAjoeRwdazn0/YVRNss=:
-   5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=,
-  sha512:
-   jMlnvkhP26akxzn4spf03sz55DiKk5XCPciI79UQcYvOrbfo6+KueVq8RscngAsJrGGxqL4gobaYBB26BquW1A==:
-   eG7YANGtKMZWCewMmOxrNq3+QcX3JVZvHZHL381OG87fOMhUQa81ZBCtJqjz/gK43fA2t8KV47pRXhMu5DS7Vw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
-	s=s1-ionos; t=1797510338; x=1798115138; i=linux-dev@morknet.de;
-	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=JMz7JN43XDFb6r0UuDkcijB0KT1roexResW9FlDWvb7DcQfiFj36zrM46q+DFwJd
-	 4/C7y7PEskqlbIOLJeiM7P/TZ+/Sm0DNrHNGhAA+5qnC/oDaoJxZLLfWGMWh66Dy8
-	 lbC7+7YJEZg9X3761CSldw5z1nLQ7U7pmZlIWpolRhrMmb5j0zHZEcdIC2DQi1bqT
-	 FUYhnKf0yJ+7VodDObV4VxvGRF9mTTMxqnSxzK3DJmAoF2pjR7YhunjRs8stBYRih
-	 C1dSHe2YBBn7a4KZrYlAQY/wBtRxGxFQrgyKuDLPceck6tSzb4EEYV4mGlHw/U1XZ
-	 YgSYzFCQ4njSX9TFXg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
- [212.227.15.167]) with ESMTPSA (Nemesis) id 1M3D7V-1xhCQR0Eqz-001zUj; Thu, 17
- Dec 2026 13:25:38 +0100
-Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
-	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6BHCPaZJ295431
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Thu, 17 Dec 2026 13:25:36 +0100
-Received: from sagittarius.morknet.de (localhost [127.0.0.1])
-	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTP id 6BHCPanX1587218;
-	Thu, 17 Dec 2026 13:25:36 +0100
-From: "Steffen A. Mork" <linux-dev@morknet.de>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Daniel Palmer <daniel@0x0f.com>, linux-m68k@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-        "Steffen A. Mork" <linux-dev@morknet.de>
-Subject: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
-Date: Thu, 17 Dec 2026 13:25:18 +0100
-Message-ID: <20261217122518.1587192-1-linux-dev@morknet.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=guYey5UY
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so5803225e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:26:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797510393; x=1798115193; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/UKM9VwzFTjXoBLq2a8vSWUOGrVzo0mpSrz3Za8a65M=;
+        b=guYey5UYkRlc+gbVpFQxXIYsnWoJEqCkcB5wq40w6uaB2ivviOHduswdeoolnRevLT
+         3u8hdw68z6c5SsKc9sAmU1uQrcc547MvWZMHfAhYela3qDOjv1sq5tWQBqkbhjP6oQ4+
+         dPUfBiEIydxtbuQuhezhvIXETsSrv5qgZDCtWI+ZNIDfxMYGn2EM1iwf+VqgF7tzghpu
+         ILcM7pNHY20otLPl4FzDxAgzHinM1FHQCyebdH7iXbnkaltcJn4QFaekmlp3DtiX2YCX
+         7i8l9NspcXJ13rrXnRo2/LNOXzSP+ii21h2oRSlXofrS1T09gsbcqSDNCI7TlaD2vqp0
+         vjPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797510393; x=1798115193;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/UKM9VwzFTjXoBLq2a8vSWUOGrVzo0mpSrz3Za8a65M=;
+        b=xn4DHTZ7p2qTWuSRzoxo7T4WiKwG6p2xWWgKqYg7jgLQA9bZpa2J/lMSkuIULX9BTu
+         WBUMEbfEsh0EgBpwH+jV8N93pP1zzsNqFQcna4mi57ucwauhavXGJb8MlZUWEKYmBuE9
+         iTJtGP7fKqcjLrIx93fwZ2G2zOUvrIZyYVg8hdlCveS0VBYpK5yshe5KJgvdfOpQSUsp
+         IuVLa/3d/SB5md+8AErfKRnCLxj9m5gxTfDbIPY8HOJftNSVrPDVkuoeGB5oJEcNTSu6
+         wZva9GkacCtGZKcf1kOd6rpJWv0KUdxbVz9qYgkCII00NTNX4T4iAZwAqQbTktN91olb
+         cSbw==
+X-Forwarded-Encrypted: i=1; AL+hErG445O6MkE/W6Yw9eSsvEwN5mlpPacCM2URQ58zdoHsdR57r/ObZGUKsN585V9NDcubACqaZmuiRJHZtOA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcYdSnC8KxJr0TPLNVWCcqycjaRC/+8Qh4Uvm5YtoJRIw2MFJd
+	9zJ0XBs2V1wU9WzoKlkDlWnWn4XC1MPxOBNhzGnbivaG2R3KdePKnE8u
+X-Gm-Gg: AZFdTZc44rjYuaglB3AjlEmLCEHzkkmXM+/iep/F/i/c958BwdiqF2J+GZiSh3gdmR0
+	RYROELjkLE5Y4TQUDb04cAL/AS/oBgwo/VHoYHX4bjn0SbyqdFRsuZuXVjPuwFeyaXP9fNEfmlX
+	h++lLNX8aGd1VlxQ2w4JQNF2qRWGoUqBc/Znuz+nUJuHVPRcCdtX8+Z46wUxs4G8R12z/NuE3pw
+	+mMVGquT687snV0Ml9mtDEXHI/Nqy79LuWK37wSJ6pLgUFlSmnQ1r5vx4NXc/+4pNtFl7AaF/1g
+	eVL7naGCJDiKMlyi7lj3hdSeSnBn+QAmL9fnLOf2WeuDw8RFhPcq5W9wo8CflHGLIMpTnU3ljbi
+	oS/Bkbfa88k5BTaaP5YKbXXAj3zDld67hZNcYSgcXdHusVY/TknacmxQMSImAcXOBOqnFEGr/ia
+	0HUlaPiFTMOA0OZ5MIIXfj5HgUG1ozGoreU07ARB3Pc6XLWBqZDmCAtEul3N2ocicMdhig3/bSE
+	Qx8Rnj4JSu1UvFiEsBLad6nNOhylL77a0jCXLdMkBj+l2OwyIpsHINbof/xgUlTno85OD9cCNh4
+	6tSqeEdsNObYG99zhuChAgXBVICWG2o8JwhymhE3zN5GCR98ZxvF5w==
+X-Received: by 2002:a05:600c:384f:b0:4bb:6814:7391 with SMTP id 5b1f17b1804b1-4bd9e116e16mr32399125e9.25.1797510392944;
+        Thu, 17 Dec 2026 04:26:32 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm12613559f8f.32.2026.12.17.04.26.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:26:32 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Zack Rusin <zack.rusin@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	David Airlie <airlied@redhat.com>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+	Gurchetan Singh <gurchetansingh@chromium.org>,
+	Chia-I Wu <olvaffe@gmail.com>,
+	Louis Chauvet <louis.chauvet@bootlin.com>,
+	Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	Min Ma <mamin506@gmail.com>,
+	Lizhi Hou <lizhi.hou@amd.com>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	Lijo Lazar <lijo.lazar@amd.com>,
+	Ian Forbes <ian.forbes@broadcom.com>,
+	linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	amd-gfx@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	virtualization@lists.linux.dev,
+	spice-devel@lists.freedesktop.org,
+	rust-for-linux@vger.kernel.org,
+	nova-gpu@lists.linux.dev
+Subject: Re: [PATCH v3 10/14] drm/vkms: report the device type
+Date: Thu, 17 Dec 2026 13:26:14 +0100
+Message-ID: <ayPU3gowgWOdwRrv@Oarora>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216-amd-staging-drm-next-v3-10-d86f404866f2@kernel.org>
+References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org> <20261216-amd-staging-drm-next-v3-10-d86f404866f2@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,95 +149,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: clamav-milter 1.5.5 at scorpius
-X-Virus-Status: Clean
-X-Provags-ID: V03:K1:HlKMrZD1+IqSkXBjBheyLet4h4ObDvdhkr8XYqMRTbwR/lubr9v
- 3/Yt5fCnNuri+M6grRQ6HsS0G8WAM5EPfvnaf8DRLlvTVjmxnMspV+v8pRqpLA+VTnDNxX7
- +V6uaFGdFwlWYzChJcH4wyyQyPffaylq1+rFdsK7FVCR0x4aG+Vbw1X0Lw7Jl+NEYhG671y
- GAEi/CFUZpwCYYXH/QwzA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:yckAoira2xs=;JcDaea9LxgvtOg84j3vW2Ddk2X8
- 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
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On Debian/Sid, systemd is the preferred init system. It strictly
-requires CONFIG_CGROUPS support; without it, systemd will refuse to
-proceed with the operating system boot process. To prevent further
-warnings, the options CONFIG_CGROUP_PIDS and CONFIG_CGROUP_BPF are
-also enabled.
+On Wed, Dec 16, 2026 at 11:52:53PM -0600, Mario Limonciello wrote:
+> Set the DRM device type via drm_dev_set_type() so that the generic
+> dev_type sysfs attribute reports the device as virtual.
+> 
+> Signed-off-by: Mario Limonciello <superm1@kernel.org>
+> ---
+>  drivers/gpu/drm/vkms/vkms_drv.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
+> index f851cef4ffa68..56984725a4e5f 100644
+> --- a/drivers/gpu/drm/vkms/vkms_drv.c
+> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
+> @@ -201,6 +201,8 @@ int vkms_create(struct vkms_config *config)
+>  
+>  	vkms_config_register_debugfs(vkms_device);
+>  
+> +	drm_dev_set_type(&vkms_device->drm, DRM_DEV_TYPE_VIRTUAL);
+> +
+>  	ret = drm_dev_register(&vkms_device->drm, 0);
+>  	if (ret)
+>  		goto out_devres;
+> 
+> -- 
+> 2.53.0
+> 
 
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3=
-000
-Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
-=2D--
- arch/m68k/configs/amiga_defconfig | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/arch/m68k/configs/amiga_defconfig b/arch/m68k/configs/amiga_d=
-efconfig
-index e2d474e8cb8f..c32c9627e331 100644
-=2D-- a/arch/m68k/configs/amiga_defconfig
-+++ b/arch/m68k/configs/amiga_defconfig
-@@ -4,6 +4,9 @@ CONFIG_POSIX_MQUEUE=3Dy
- CONFIG_BSD_PROCESS_ACCT=3Dy
- CONFIG_BSD_PROCESS_ACCT_V3=3Dy
- CONFIG_LOG_BUF_SHIFT=3D16
-+CONFIG_CGROUPS=3Dy
-+CONFIG_CGROUP_PIDS=3Dy
-+CONFIG_CGROUP_BPF=3Dy
- # CONFIG_UTS_NS is not set
- # CONFIG_IPC_NS is not set
- # CONFIG_PID_NS is not set
-@@ -552,8 +555,6 @@ CONFIG_CRYPTO_USER_API_AEAD=3Dm
- CONFIG_PRIME_NUMBERS=3Dm
- CONFIG_CRC_ENABLE_ALL_FOR_KUNIT=3Dm
- CONFIG_CRC_BENCHMARK=3Dy
--CONFIG_XOR_BENCHMARK=3Dy
--CONFIG_RAID6_PQ_KUNIT_BENCHMARK=3Dy
- CONFIG_XZ_DEC_TEST=3Dm
- # CONFIG_SECTION_MISMATCH_WARN_ONLY is not set
- CONFIG_MAGIC_SYSRQ=3Dy
-=2D-=20
-2.43.0
-
+Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
