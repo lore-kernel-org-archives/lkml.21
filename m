@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541216;
-	b=gxjozSAlTqRSBodQ0HUinx5FsrMiOsktob0Yggs5TgNMC71sqJN6HG3bVgfsRcAgEj+j
-	 lcbcGsAERIstkAYUA8g4QBLCr+piBAKG7Vd6siMUxR95tmjGyX0IWfCIUrpNC7IZDErWx
-	 p+zb1jgvoet47YNNAnn1me78srvc0+PdRr3YurO9nIR0VLIgEaIS/kZvFglXa7a6CsgIJ
-	 fjTcfgCm8okh3xCSX+FA1f0Ypcri+DEK+r8Uqku5vW6nUHgeHiHcCNIxFipx3lOxfhD9D
-	 y6pz0+cT3j8YiSl6EkKPAqIQwif4zLHXh/TaUF4ypCO0+hpE8FVvKvom8EGcDdGWZkw==
+	t=1797541219;
+	b=uoB08cU4cEh7X1oE1550lPbppJLjG3yMIT52LEbeZH7Rj8IiPzKIciEh5u5/IkysBrmR
+	 WNSemRz6ZJIsjHOBbQBZdhF3P0yo1sEPa1+pe9QCbOdvctKqO7S42qWnLNpjjSpG1MDm+
+	 hAI71a9OSmXCA1polL8++ITTOEo/8xvlvHVAHzhrwfb9s5Li9wywvwIvGBRE+69ZAMfH4
+	 8/4czwfxwqCMVGTTI5H8PObFhxZrNAzZPxu7q28JrUQ7Zl1C655K7uXO81Ic9s51SMQFK
+	 VFL/iUJWHA7epDHmk6IX5P2oIFoH5+8jeMJXtYZmbFRd8z8BCRxWDSaF6lHm9W5MRYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541219;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qxokySaI6oHczEmvIw1yXVvxqTD4H5QgYt8KWIx7hgc=;
-	b=NvkE1iHVB/S3vJkm2ff84e/v3z48T5cmGsI9uRK7j6w48fX6iT8QGf4DvasanUjP98jr
-	 8OjE9xTGa10Yll20WXl/B3NqXx6DOuNfxfR2sQuPr+2jd/66Yk7X9nZdZE7LYLxmJ8zJX
-	 e2wJTB5pErY6Y7p3ECcWkd88RH21c9KU7G9sbmrzMZ2xv7hJZb/AdGNahnOnLfzwnq/Ng
-	 YOMCJlMwVroZmh1soHaMCBVtMwuo0L/1bIHiyphA2W+vsZrK99T1s3lQJNKn5USvJtN+1
-	 GpM4Up75GAt5OcR/0T1wBRhxZTaSYgH2B06eoUIhb3ITGPV957fmulcjSHVxdWH1BVg==
+	bh=9xV8p41f3nCYuAgxWHObZixj0tWLf+a5R8zgIYrEGBw=;
+	b=Q2BA4+NIWLjt0HSPibAJA8Rsm5W/jy3EcPJbJHbQBZuoLRO0xu/83MmHxnwPn2HPe7pk
+	 PJko7otfuOB7xGTMiLVdiPvX7g0FLP0eBm+4xF/mSmqFALJSsVZC9HjUPsKmm64h/bFOx
+	 t98j8evOQFIQ9fhn56GYfWi7BUCKDtnh4doxPEcSnyFP44XMG1KYBXgXYQPbqHNeT+gy1
+	 qi6J86pOrsms0sl0+UAl3G/KmkWGMEBGfbvd5zqsdFy7tDysLF4mPgi363w4Qw+qEyquJ
+	 oAaVNOAgpIEcjsq5iyvvMhh9QFO0xHjg8PbBZOwyuCmVXmUvbQ9hZrNis+57eGu6IcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eKKDHv+a;
-	arc=none smtp.remote-ip=74.125.224.133
-Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UUHnN1Pi;
+	arc=none smtp.remote-ip=74.125.224.132
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08679606A334
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:00:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08679606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7728C606A32C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:00:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7728C606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eKKDHv+a
-Received: by mail-yx2-f5.google.com with SMTP id 00721157ae682-8b7d067fa27so2221067b3.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:00:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UUHnN1Pi
+Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-680a99b55a4so491700d50.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:00:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541215; x=1798146015; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797541217; x=1798146017; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qxokySaI6oHczEmvIw1yXVvxqTD4H5QgYt8KWIx7hgc=;
-        b=eKKDHv+aKaQHB0HTzJdUMzUllD4XtnwixIsw+tu5xBqALNKhfapg3r4J0Q36x/LexH
-         CJncJiXcDCCdTMDTc3IQXxTdkglPIzO+PudFS81kxh+e46fFhlpr9xgpN301cYaR0d0n
-         FoCC24rjQNf65e1TWxmR3eKTBMZAl46b7x93TFJS/X6cM5k3qzIwa+kokgeBeXWIL+gP
-         XSKU/oeN7tBU0KPfc6Shh2xg2RrjqoGMT3/wwPUGQc+ji4RJPH1pK0ZCeQI0DR7UfsdM
-         Te5JqZLACeF5FDUVHmlWq5AXT5jFzIDXxm/XhYu/YfZiL0AuQPAluEk5y3/pvOBWd4qR
-         IrXw==
+        bh=9xV8p41f3nCYuAgxWHObZixj0tWLf+a5R8zgIYrEGBw=;
+        b=UUHnN1Pi2hkU4qZ6LF/ITQZNcCb24+RyC+/oOPqL/6j4Uf0yx/E3N+7qZ3QgcLoQAz
+         i55PJv7mAB48xwPdUzjZpWdQ/tw1U3mEy6J4wk6uddtityRxgtCdi2fvOUxmfgNdJcU2
+         /AuT/HVPEaDqC+BhbJH7TspW7kOPIPsH4n/m+jwtxe+GC8fS8wnN6eRbPRxcQqJgqehv
+         Y3yGv1qttKa7ljGl04SeUSdOvz6sML143tFbpaZnKrfSQ5o2n+K1lGEPfVI+pyBjKHTk
+         7aJaNG5jd92oN/oY8bcFnR9P5mJH+9KhELxkND7Mlt34lMYxNiGIKrqA0uZiO8pDJUAN
+         Fi2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541215; x=1798146015;
+        d=1e100.net; s=20260707; t=1797541217; x=1798146017;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qxokySaI6oHczEmvIw1yXVvxqTD4H5QgYt8KWIx7hgc=;
-        b=1FdI8iKiM3NR+rH+7EmcBV3Ke8QuEOtBr/WMVMGSBTJrk9SLSkEdlH8fZJZDEk+ICj
-         rGsH4kQBuC6WOAbHR3u5xTDwONatXTCmD1Y9hNu554gaziakEMd1OVUJysvuIVEwVXga
-         pPz7AMAk4hfs9egHVwmDnBmTn6rYKfa6EbRyeafshirCS8cYsvWFvdLs7GOHhl+KPGKa
-         X2i9LYEOSqoNeRMLJQ64yWhLzXausz7nWdkOmGobIKBtpHDEBBP+LMbPTJ1L3DKHvsj3
-         CVLkb1RevF40Pcl0Dzq+2yQ0pqtTp04G4MtDuZCZPmckvoq/8P2hNx+6JUEI/vGaQB4Q
-         6lUw==
-X-Forwarded-Encrypted: i=1; AL+hErFUDR/NvergNScYMYbLSiCycwzCigN97VY2Dbk3cBndmaZVJuK2nP9sc9e1Aaq50a6Uuuaxv0h27oT00xY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGS2RHM0uo8vUsk4QEZayQsUo4v4fEYLlHmMiW/4UQTn3NQ+uEm
-	kp1XEywW/63JDfKCARxbXdKCKM+NI/AU/hNSrnuYlA5j8bIsOtRA8Yw=
-X-Gm-Gg: AZFdTZf7Okty72rWdBVuL85zZc38a1JIiRluvNR72JdESjHQgd6HZTAbMjyFvb4a3Z+
-	29HHOgtHjEHOxdJ3dH4YRrqQluUbXgcfK7LE71raZOQjD1f6YFmD8sE7ed/+/8ESXlo8LHlmnKu
-	GhdObYm7MpQqhhz9jsUCIZTYvghRxSmUph40AX0ZJwZItRe8LKiAzdSC1E+P6yuZP1BXk5qG00x
-	u5Sg7otZ+TKdF9p9m1ybb9vY/2zuIoKzobC6CcwqWcmWwFw3TiNs/kMfO0faFxd/keHFqy1HkR/
-	r6H+XhKTA2f/1wHzZhqhLa68BwiaLA91Y0zBKjyMloJ9UuyMSjcbHKQFbLEWiiSIB+FAO1t5Cxd
-	lc15YQlYypStIUqzKmWunXtxzxFYeWnjBArTf5YrVwM6swAIR1KlsnnhFCc5XPY8LuJFDsgk1sL
-	UvodnsKTxaylIkUZjGcq5x3FldH84kMzPZZkSPAKk2sGbtUMnUNPUwiO+bmPZnS1IoSdrc3ZIzi
-	JAyAGtuxwjLKSscGm3DowGw6AN8Ge1S2LId0r0423AjaIXiu1mvSLWbm3brB3QdRydVWRYiKUF+
-	McmGLlBDRvLvwCDBXtwXvjihYqs75Gpj+mhLfQALBc8Z6yjUaXbANYzcVnJNY8B7koj7PsbiYIH
-	TaYTefokferR7BPzruNTm8UGFWKV0eiQ2WTyg/q4=
-X-Received: by 2002:a05:690c:c0c3:b0:8b4:f7fc:6352 with SMTP id 00721157ae682-8b7d8a2dd0amr12268057b3.69.1797541214847;
-        Thu, 17 Dec 2026 13:00:14 -0800 (PST)
+        bh=9xV8p41f3nCYuAgxWHObZixj0tWLf+a5R8zgIYrEGBw=;
+        b=TCml8uwQpMEK+Tvav4q9rqdae4ydh9UviTcjjQr9BbiNfL0nLYwB81BVHtXtEjtBRn
+         Vs1eh4mp/y3rjtr0YK2LYuTlLlyx9+BjV4NAJESCQFKpgM7yuBqB9hIT5oz2g6XK/PSz
+         eK+ePqxS2OiOlbSdPwUPUq6lYmf9kUhkSApfa191H+FEb+RikEtxzsBeZjIIKb9qQlvo
+         u7r/xHRpjkY2lT9Yg87pNeZHQ0D+tef9pWABrNw3KxuyUTYYlhSzxhIHOXvkezHjoTeS
+         b09ZVI/sRQC/gVrAYTd2IKZPsYDx229/OmUFjrkdH3+/G76wGWMQtbjlnL+Qq3ZpBwfM
+         b5Bw==
+X-Forwarded-Encrypted: i=1; AL+hErGG2PyscDcjwM831RC4Q0hqk9FVwCT13DyDeGbsQVdBy0nNuw0VSh+3ux1/UvkV0S6KYxHA5DP+2qU3HiM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXAC9amg4x3gfhUGnbY9NWx4XfFRPOEZOgHv87va7WFtO+HrXL
+	LbkAFpDhCbwTpuOvgnngx384IPRfnTGW+/siy3liwUdnjn2uPgYljJU=
+X-Gm-Gg: AZFdTZfvXpfgv7yZaZ7zTHYy68AcbfmNlW93N4FlfAthaxlJD0G6HHhFzLsCBfmy1Dh
+	8Gsv0yfhZB7W99VM45tLDV93aSs/NpHXIAWellti7NKVramMs+/RuYuWIH7TDDnKkopdXkEBp+O
+	ZtayQwmCqj2cv5THzkoDGad8PEAyEHg/NGJFU5FbzZSuLKv/STJmZff2la6CMCsVaqWOCYDrWxU
+	QPwtbEvTrg8blFKfuX43DyqXf7lnwEaemhTt/Hu9iaSFriyQ2utwtHXcgcwA+qv01yocREjZFRt
+	fWdHWBobeI2i6Jbm7vHa9YnBX3UHsK1uFxEGdwPEjkQlX5JnniaS2jPfwDTHDA7I8TSEx9oy7b1
+	PYEQFg4b5KrxrtG2mWBEVeQm4Q+2KGsVThYSX75nfuntFAu96tRwSGR85IDXHVDQEpc2HieshQJ
+	hNZZodBPvMNXQ350wHApWVE0Goy2KdW+VBn0pF+1CWPQuQq8OfhL/TO47jaPYMWkEujxhtJa15u
+	aBWPEIie/ZHg/7RcQTPlou5oG7yONQ/8YRs62mOd1V2AlqHiHTgFUkERiUMBsy8MAF9QT6sMQGU
+	tCq19/tLcDRcujTwZNa5TU/O5q5m+dR5KajV+Bv7ehQPxV0WNVs0M0yhtky+JqGapgNEXJXV/Jf
+	+fycwKWfra2upEVhYS3S2lJmYlpvVg0Xp4Yz5qZs=
+X-Received: by 2002:a05:690e:134b:b0:680:a869:9b0a with SMTP id 956f58d0204a3-680bd5bd6e6mr1282261d50.94.1797541217316;
+        Thu, 17 Dec 2026 13:00:17 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:24ea:629f:b005:f95b])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8430aaasm44253857b3.9.2026.12.17.13.00.12
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8430aaasm44253857b3.9.2026.12.17.13.00.15
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 13:00:14 -0800 (PST)
+        Thu, 17 Dec 2026 13:00:16 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: sj@kernel.org,
 	akpm@linux-foundation.org,
@@ -99,9 +99,9 @@ Cc: damon@lists.linux.dev,
 	kunwu.chan@gmail.com,
 	jic23@kernel.org,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [RFC PATCH v5 4/6] mm/damon/sysfs: add producer_id and report_made filter_producer_id
-Date: Thu, 17 Dec 2026 13:00:00 -0800
-Message-ID: <20261217210002.42911-5-ravis.opensrc@gmail.com>
+Subject: [RFC PATCH v5 5/6] mm/damon/sysfs: expose perf_event config and stats under producers
+Date: Thu, 17 Dec 2026 13:00:01 -0800
+Message-ID: <20261217210002.42911-6-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261217210002.42911-1-ravis.opensrc@gmail.com>
 References: <20261217210002.42911-1-ravis.opensrc@gmail.com>
@@ -116,193 +116,357 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When multiple report producers share the global report queue, probes
-filtering only on report_type cannot distinguish which producer emitted
-a report, and recreating producer directories could reuse slot indices.
+To configure hardware-sampled perf producers through DAMON's existing
+reports/producers/<P>/ hierarchy, userspace needs sysfs files for
+staging perf_event_attr fields and inspecting runtime producer stats.
 
-Assign a monotonic non-zero read-only producer_id to each sysfs
-producer directory instance, tag submitted user reports with it, and
-expose filter_producer_id on report_made probe filters (serialized
-under damon_sysfs_lock, with 0 matching any producer).  Document both
+Add a perf_event/ subdirectory under each producer directory with
+attributes mirroring struct damon_perf_producer_cfg and a read-only
+stats file (serialized under damon_sysfs_lock, rejecting edits with
+-EBUSY while the producer is enabled).  Manage subdirectory setup and
+teardown with producer creation and removal, and document the
 attributes in sysfs-kernel-mm-damon.
 
+Co-developed-by: Akinobu Mita <akinobu.mita@gmail.com>
+Signed-off-by: Akinobu Mita <akinobu.mita@gmail.com>
 Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 ---
- .../ABI/testing/sysfs-kernel-mm-damon         | 17 ++++++
- mm/damon/sysfs.c                              | 56 +++++++++++++++++++
- 2 files changed, 73 insertions(+)
+ .../ABI/testing/sysfs-kernel-mm-damon         |  24 ++
+ mm/damon/sysfs.c                              | 254 +++++++++++++++++-
+ 2 files changed, 277 insertions(+), 1 deletion(-)
 
 diff --git a/Documentation/ABI/testing/sysfs-kernel-mm-damon b/Documentation/ABI/testing/sysfs-kernel-mm-damon
-index 125b615e32ec..5ac010e5d935 100644
+index 5ac010e5d935..41a335537852 100644
 --- a/Documentation/ABI/testing/sysfs-kernel-mm-damon
 +++ b/Documentation/ABI/testing/sysfs-kernel-mm-damon
-@@ -240,6 +240,16 @@ Description:	If 'report_made' is written to the 'type' file, writing to and
- 		reading from this file sets and gets the 'report_type' of the
- 		reports that this filter is working for.
+@@ -747,6 +747,30 @@ Description:	A file for requesting actions including enablement and
+ 		disablement of the producer.  Refer to
+ 		Documentation/admin-guide/mm/damon/usage.rst for more details.
  
-+What:		/sys/kernel/mm/damon/admin/kdamonds/<K>/contexts/<C>/monitoring_attrs/probes/<P>/filters/<F>/filter_producer_id
++What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/perf_event/{type,config,config1,config2,sample_period,freq,sample_freq,sample_phys_addr,precise_ip,wakeup_events,exclude_kernel,exclude_hv,single_instance}
 +Date:		Dec 2026
 +Contact:	SJ Park <sj@kernel.org>
-+Description:	If 'report_made' is written to the 'type' file, writing a
-+		non-zero integer selects only reports tagged with that
-+		monotonic producer_id.  0 matches any producer of the
-+		selected report type.  Only physical address ('paddr')
-+		operations evaluate this field; virtual address operations
-+		ignore it.
++Description:	Perf event attributes staged for an 'hw_sample' report
++		producer.  Writable only while the producer is off (-EBUSY
++		otherwise).  Fields mirror struct perf_event_attr, plus
++		'single_instance' (1 to open one counter for a system-wide
++		PMU, 0 for per-online-CPU counters).  Leaving wakeup_events
++		at 0 arms with wakeup_events=1 and watermark=0 so Intel
++		PEBS delivers samples through the overflow handler.
++		Per-CPU mode covers CPUs online at arm time; newly onlined
++		CPUs require disarm and re-arm, while offlined CPUs drop out
++		of cpus_armed.  single_instance mode allocates per-possible-CPU
++		rings so PMU migration across CPUs does not drop samples.
++		Arming requires CONFIG_DAMON_PERF_SOURCE.
 +
- What:		/sys/kernel/mm/damon/admin/kdamonds/<K>/contexts/<C>/targets/nr_targets
- Date:		Mar 2022
- Contact:	SJ Park <sj@kernel.org>
-@@ -717,6 +727,13 @@ Description:	Writing a number 'N' to this file creates the number of
- 		directories for controlling each DAMON report producers
- 		named '0' to 'N-1' under the 'producers/' directory.
- 
-+What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/producer_id
++What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/perf_event/stats
 +Date:		Dec 2026
 +Contact:	SJ Park <sj@kernel.org>
-+Description:	Read-only monotonic non-zero identifier assigned to this
-+		producer directory instance.  Never reused when directories
-+		are recreated.
++Description:	Read-only summary of hardware sample producer submission,
++		missing-address (no_addr), unmapped-CPU (no_ring), ring
++		drop, high-water-mark, and live armed-CPU (cpus_armed)
++		counters.
 +
- What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/report_type
+ What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/addr_start
  Date:		Nov 2026
  Contact:	SJ Park <sj@kernel.org>
 diff --git a/mm/damon/sysfs.c b/mm/damon/sysfs.c
-index 246a01e831fb..a870c5e8fd6c 100644
+index a870c5e8fd6c..1c6f5981c086 100644
 --- a/mm/damon/sysfs.c
 +++ b/mm/damon/sysfs.c
-@@ -978,6 +978,7 @@ struct damon_sysfs_filter {
- 	unsigned long range_min;
- 	unsigned long range_max;
- 	enum damon_report_type report_type;
-+	u64 report_producer_id;
+@@ -3151,7 +3151,15 @@ static const struct kobj_type damon_sysfs_kdamonds_ktype = {
+ 	.default_groups = damon_sysfs_kdamonds_groups,
  };
  
- static struct damon_sysfs_filter *damon_sysfs_filter_alloc(void)
-@@ -1235,6 +1236,38 @@ static ssize_t filter_report_type_store(struct kobject *kobj,
- 	return ret;
- }
+-/* producer dir */
++/* producer perf_event dir */
++
++struct damon_sysfs_producer;
++
++struct damon_sysfs_perf_event {
++	struct kobject kobj;
++	struct damon_sysfs_producer *producer;
++	struct damon_perf_producer_cfg cfg;
++};
  
-+static ssize_t filter_producer_id_show(struct kobject *kobj,
-+				       struct kobj_attribute *attr, char *buf)
+ struct damon_sysfs_producer {
+ 	struct kobject kobj;
+@@ -3159,10 +3167,217 @@ struct damon_sysfs_producer {
+ 	bool enabled;
+ 	u64 producer_id;
+ 	struct damon_addr_range addr_range;
++	struct damon_perf_producer *perf;
++	struct damon_sysfs_perf_event *perf_event;
+ };
+ 
+ static atomic64_t damon_sysfs_next_producer_id = ATOMIC64_INIT(0);
+ 
++struct damon_sysfs_perf_event_attr {
++	struct kobj_attribute attr;
++	size_t offset;
++	bool is_u64;
++};
++
++static ssize_t perf_event_attr_show(struct kobject *kobj,
++				    struct kobj_attribute *attr, char *buf)
 +{
-+	struct damon_sysfs_filter *filter = container_of(kobj,
-+			struct damon_sysfs_filter, kobj);
++	struct damon_sysfs_perf_event *pe = container_of(kobj,
++			struct damon_sysfs_perf_event, kobj);
++	struct damon_sysfs_perf_event_attr *pattr = container_of(attr,
++			struct damon_sysfs_perf_event_attr, attr);
++	void *field = (char *)&pe->cfg + pattr->offset;
 +	ssize_t len;
 +
 +	if (!mutex_trylock(&damon_sysfs_lock))
 +		return -EBUSY;
-+	len = sysfs_emit(buf, "%llu\n", filter->report_producer_id);
++	if (pattr->is_u64)
++		len = sysfs_emit(buf, "%llu\n", *(u64 *)field);
++	else
++		len = sysfs_emit(buf, "%u\n", *(u32 *)field);
 +	mutex_unlock(&damon_sysfs_lock);
 +	return len;
 +}
 +
-+static ssize_t filter_producer_id_store(struct kobject *kobj,
-+					struct kobj_attribute *attr,
-+					const char *buf, size_t count)
++static ssize_t perf_event_attr_store(struct kobject *kobj,
++				     struct kobj_attribute *attr,
++				     const char *buf, size_t count)
 +{
-+	struct damon_sysfs_filter *filter = container_of(kobj,
-+			struct damon_sysfs_filter, kobj);
-+	u64 val;
-+	int err = kstrtou64(buf, 0, &val);
++	struct damon_sysfs_perf_event *pe = container_of(kobj,
++			struct damon_sysfs_perf_event, kobj);
++	struct damon_sysfs_perf_event_attr *pattr = container_of(attr,
++			struct damon_sysfs_perf_event_attr, attr);
++	void *field = (char *)&pe->cfg + pattr->offset;
++	int err;
 +
-+	if (err)
-+		return err;
 +	if (!mutex_trylock(&damon_sysfs_lock))
 +		return -EBUSY;
-+	filter->report_producer_id = val;
++	if (pe->producer->enabled) {
++		mutex_unlock(&damon_sysfs_lock);
++		return -EBUSY;
++	}
++	if (pattr->is_u64)
++		err = kstrtou64(buf, 0, field);
++	else
++		err = kstrtou32(buf, 0, field);
 +	mutex_unlock(&damon_sysfs_lock);
-+	return count;
++	return err ? err : count;
 +}
 +
- static void damon_sysfs_filter_release(struct kobject *kobj)
- {
- 	struct damon_sysfs_filter *filter = container_of(kobj,
-@@ -1265,6 +1298,9 @@ static struct kobj_attribute damon_sysfs_filter_max_attr =
- static struct kobj_attribute damon_sysfs_filter_filter_report_type_attr =
- 		__ATTR_RW_MODE(filter_report_type, 0600);
- 
-+static struct kobj_attribute damon_sysfs_filter_filter_producer_id_attr =
-+		__ATTR_RW_MODE(filter_producer_id, 0600);
++static ssize_t stats_show(struct kobject *kobj, struct kobj_attribute *attr,
++			  char *buf)
++{
++	struct damon_sysfs_perf_event *pe = container_of(kobj,
++			struct damon_sysfs_perf_event, kobj);
++	struct damon_perf_producer_stats stats;
 +
- static struct attribute *damon_sysfs_filter_attrs[] = {
- 	&damon_sysfs_filter_type_attr.attr,
- 	&damon_sysfs_filter_matching_attr.attr,
-@@ -1273,6 +1309,7 @@ static struct attribute *damon_sysfs_filter_attrs[] = {
- 	&damon_sysfs_filter_min_attr.attr,
- 	&damon_sysfs_filter_max_attr.attr,
- 	&damon_sysfs_filter_filter_report_type_attr.attr,
-+	&damon_sysfs_filter_filter_producer_id_attr.attr,
- 	NULL,
- };
- ATTRIBUTE_GROUPS(damon_sysfs_filter);
-@@ -2410,6 +2447,8 @@ static int damon_sysfs_set_filters(struct damon_probe *probe,
- 			filter->range_max = sys_filter->range_max;
- 		} else if (filter->type == DAMON_FILTER_TYPE_REPORT_MADE) {
- 			filter->report_type = sys_filter->report_type;
-+			filter->report_producer_id =
-+				sys_filter->report_producer_id;
- 		}
- 		damon_add_filter(probe, filter);
- 	}
-@@ -3118,9 +3157,12 @@ struct damon_sysfs_producer {
- 	struct kobject kobj;
- 	enum damon_report_type report_type;
- 	bool enabled;
-+	u64 producer_id;
- 	struct damon_addr_range addr_range;
- };
- 
-+static atomic64_t damon_sysfs_next_producer_id = ATOMIC64_INIT(0);
++	if (!mutex_trylock(&damon_sysfs_lock))
++		return -EBUSY;
++	damon_perf_producer_get_stats(pe->producer->perf, &stats);
++	mutex_unlock(&damon_sysfs_lock);
++
++	return sysfs_emit(buf,
++			  "submit_ok=%ld submit_busy=%ld submit_inval=%ld no_addr=%ld no_ring=%ld\n"
++			  "ring_dropped=%lu ring_hwm_max=%lu cpus_armed=%d\n",
++			  stats.submit_ok, stats.submit_busy,
++			  stats.submit_inval, stats.no_addr, stats.no_ring,
++			  stats.ring_dropped, stats.ring_hwm_max,
++			  stats.cpus_armed);
++}
++
++static struct damon_sysfs_perf_event_attr damon_sysfs_perf_event_attrs[] = {
++	{
++		.attr = __ATTR(type, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg, type),
++		.is_u64 = false,
++	},
++	{
++		.attr = __ATTR(config, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg, config),
++		.is_u64 = true,
++	},
++	{
++		.attr = __ATTR(config1, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg, config1),
++		.is_u64 = true,
++	},
++	{
++		.attr = __ATTR(config2, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg, config2),
++		.is_u64 = true,
++	},
++	{
++		.attr = __ATTR(sample_period, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg,
++				   sample_period),
++		.is_u64 = true,
++	},
++	{
++		.attr = __ATTR(freq, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg, freq),
++		.is_u64 = false,
++	},
++	{
++		.attr = __ATTR(sample_freq, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg, sample_freq),
++		.is_u64 = true,
++	},
++	{
++		.attr = __ATTR(sample_phys_addr, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg,
++				   sample_phys_addr),
++		.is_u64 = false,
++	},
++	{
++		.attr = __ATTR(precise_ip, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg, precise_ip),
++		.is_u64 = false,
++	},
++	{
++		.attr = __ATTR(wakeup_events, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg,
++				   wakeup_events),
++		.is_u64 = false,
++	},
++	{
++		.attr = __ATTR(exclude_kernel, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg,
++				   exclude_kernel),
++		.is_u64 = false,
++	},
++	{
++		.attr = __ATTR(exclude_hv, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg, exclude_hv),
++		.is_u64 = false,
++	},
++	{
++		.attr = __ATTR(single_instance, 0600, perf_event_attr_show,
++			       perf_event_attr_store),
++		.offset = offsetof(struct damon_perf_producer_cfg,
++				   single_instance),
++		.is_u64 = false,
++	},
++};
++
++static struct kobj_attribute damon_sysfs_perf_event_stats_attr =
++		__ATTR_RO_MODE(stats, 0400);
++
++static struct attribute *damon_sysfs_perf_event_group_attrs[] = {
++	&damon_sysfs_perf_event_attrs[0].attr.attr,
++	&damon_sysfs_perf_event_attrs[1].attr.attr,
++	&damon_sysfs_perf_event_attrs[2].attr.attr,
++	&damon_sysfs_perf_event_attrs[3].attr.attr,
++	&damon_sysfs_perf_event_attrs[4].attr.attr,
++	&damon_sysfs_perf_event_attrs[5].attr.attr,
++	&damon_sysfs_perf_event_attrs[6].attr.attr,
++	&damon_sysfs_perf_event_attrs[7].attr.attr,
++	&damon_sysfs_perf_event_attrs[8].attr.attr,
++	&damon_sysfs_perf_event_attrs[9].attr.attr,
++	&damon_sysfs_perf_event_attrs[10].attr.attr,
++	&damon_sysfs_perf_event_attrs[11].attr.attr,
++	&damon_sysfs_perf_event_attrs[12].attr.attr,
++	&damon_sysfs_perf_event_stats_attr.attr,
++	NULL,
++};
++ATTRIBUTE_GROUPS(damon_sysfs_perf_event_group);
++
++static void damon_sysfs_perf_event_release(struct kobject *kobj)
++{
++	kfree(container_of(kobj, struct damon_sysfs_perf_event, kobj));
++}
++
++static const struct kobj_type damon_sysfs_perf_event_ktype = {
++	.release = damon_sysfs_perf_event_release,
++	.sysfs_ops = &kobj_sysfs_ops,
++	.default_groups = damon_sysfs_perf_event_group_groups,
++};
++
++static struct damon_sysfs_perf_event *
++damon_sysfs_perf_event_alloc(struct damon_sysfs_producer *producer)
++{
++	struct damon_sysfs_perf_event *pe;
++
++	pe = kzalloc_obj(*pe);
++	if (!pe)
++		return NULL;
++	pe->producer = producer;
++	return pe;
++}
++
++/* producer dir */
 +
  static struct damon_sysfs_producer *damon_sysfs_producer_alloc(void)
  {
  	struct damon_sysfs_producer *producer;
-@@ -3129,9 +3171,19 @@ static struct damon_sysfs_producer *damon_sysfs_producer_alloc(void)
- 	if (!producer)
- 		return NULL;
- 	producer->report_type = DAMON_REPORT_TYPE_USER_REPORT;
-+	producer->producer_id = atomic64_inc_return(&damon_sysfs_next_producer_id);
+@@ -3175,6 +3390,34 @@ static struct damon_sysfs_producer *damon_sysfs_producer_alloc(void)
  	return producer;
  }
  
-+static ssize_t producer_id_show(struct kobject *kobj,
-+				struct kobj_attribute *attr, char *buf)
++static int damon_sysfs_producer_add_dirs(struct damon_sysfs_producer *producer)
 +{
-+	struct damon_sysfs_producer *producer = container_of(kobj,
-+			struct damon_sysfs_producer, kobj);
++	struct damon_sysfs_perf_event *pe;
++	int err;
 +
-+	return sysfs_emit(buf, "%llu\n", producer->producer_id);
++	pe = damon_sysfs_perf_event_alloc(producer);
++	if (!pe)
++		return -ENOMEM;
++
++	err = kobject_init_and_add(&pe->kobj, &damon_sysfs_perf_event_ktype,
++				   &producer->kobj, "perf_event");
++	if (err) {
++		kobject_put(&pe->kobj);
++		return err;
++	}
++	producer->perf_event = pe;
++	return 0;
 +}
 +
- static ssize_t report_type_show(struct kobject *kobj,
- 		struct kobj_attribute *attr, char *buf)
++static void damon_sysfs_producer_rm_dirs(struct damon_sysfs_producer *producer)
++{
++	if (!producer->perf_event)
++		return;
++	kobject_del(&producer->perf_event->kobj);
++	kobject_put(&producer->perf_event->kobj);
++	producer->perf_event = NULL;
++}
++
+ static ssize_t producer_id_show(struct kobject *kobj,
+ 				struct kobj_attribute *attr, char *buf)
  {
-@@ -3199,6 +3251,7 @@ static ssize_t producer_state_store(struct kobject *kobj,
- 		if (producer->report_type != DAMON_REPORT_TYPE_USER_REPORT)
- 			return -EINVAL;
- 		report.type = DAMON_REPORT_TYPE_USER_REPORT;
-+		report.producer_id = producer->producer_id;
- 		report.addr_range = producer->addr_range;
- 		err = damon_submit_report(&report);
- 		if (err)
-@@ -3254,6 +3307,8 @@ static void damon_sysfs_producer_release(struct kobject *kobj)
- 	kfree(producer);
- }
+@@ -3354,6 +3597,7 @@ static void damon_sysfs_producers_rm_dirs(
+ 	int i;
  
-+static struct kobj_attribute damon_sysfs_producer_id_attr =
-+		__ATTR_RO_MODE(producer_id, 0400);
- static struct kobj_attribute damon_sysfs_producer_report_type_attr =
- 		__ATTR_RW_MODE(report_type, 0600);
- static struct kobj_attribute damon_sysfs_producer_producer_state_type_attr =
-@@ -3264,6 +3319,7 @@ static struct kobj_attribute damon_sysfs_producer_addr_end_type_attr =
- 		__ATTR_RW_MODE(addr_end, 0600);
+ 	for (i = 0; i < producers->nr; i++) {
++		damon_sysfs_producer_rm_dirs(producers_arr[i]);
+ 		kobject_del(&producers_arr[i]->kobj);
+ 		kobject_put(&producers_arr[i]->kobj);
+ 	}
+@@ -3394,6 +3638,14 @@ static int damon_sysfs_producers_add_dirs(
+ 			return err;
+ 		}
  
- static struct attribute *damon_sysfs_producer_attrs[] = {
-+	&damon_sysfs_producer_id_attr.attr,
- 	&damon_sysfs_producer_report_type_attr.attr,
- 	&damon_sysfs_producer_producer_state_type_attr.attr,
- 	&damon_sysfs_producer_addr_start_type_attr.attr,
++		err = damon_sysfs_producer_add_dirs(producer);
++		if (err) {
++			kobject_del(&producer->kobj);
++			kobject_put(&producer->kobj);
++			damon_sysfs_producers_rm_dirs(producers);
++			return err;
++		}
++
+ 		producers_arr[i] = producer;
+ 		producers->nr++;
+ 	}
 -- 
 2.54.0 (Apple Git-157)
 
