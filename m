@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797501227;
-	b=qynmm5WDhVMxfjhLV8mb/yw4aqut64CaLnXZR9+S3/h/PDEThcqn7ZxfMiD5SmciYzF6
-	 r9hQhhS1XIeiWj37PRmm7r+8VuTbRBZLCP3yC7syxsRR1geFfkslOVXKqgg0rjghy/q5C
-	 50L0COTwv2WkItGdxQucdDsXTONoiiIod+L3u0e1nmP91MGfSqRUiwaVIUibl4/KIVC4A
-	 ZzvgKjjdl3ckaK8S+OqvrH64+u1lkNLkWypxwDJ3TC9FHv3AkXTKuq3YS+QkSZQTh1oZT
-	 bmCBFDP81UB+OqGDT+XNSTkLgdmqhI6BULJgtY2QrFN2oEzr4KRCqWpAc+EWv5jfvZw==
+	b=nZiIAK4yjdJIk7V0CCV7SRRo65I5hy3apcwMlD7KnbQdM9G4YIwKmbzApAam3yBPRkPA
+	 yL1Ueb+BphEpxeAHFdc8oPXdPxFB0N2sKDXf4CfGRWfAYX13F69sO8WffXrtFwWRm8nzJ
+	 90KjzmKv6OInS800VjF+Ks0b9jby4QYeFyU/KcK0auBWTHV3yqwkPAkDfk/uYUP4ZQr4w
+	 C8E+PYuoTdL7dDgmCbYaf57KtOtCEyDi6Co2A+r/2EBCSAazvhEHWS5qHHONxJNUYrcdw
+	 C1FL2q4uvXifAO87MKwpziOpsqkeJ9hGF6ewbpXsCdM4KuyJMEcNLFeYx20977f67JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797501227;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+AwdZ48tErCu5kvT4RnCwyNEYTOMKXhuH7fVLdn1UE0=;
-	b=QIm8dNOVWk2Xtn9IR7FMBmE+7GeWao/mJQKVSHo8NxIA4ggEIK24I7PWoF11kvJlFh4a
-	 nkoRgF77jEn/VNIqJrDptWt2ci/G7MOtWyv+8x3pHzknVGy1582LMtXidrQBkcaG5OP3S
-	 wTyOBpIGSKRx6WL663Gf8FDmEdRfd4KBCbYX8n9yiKho7jK4uPcI524B2RhpowYSvdMJw
-	 1WFDaISN7EIJkmb3H7zN3wNFQiolzp9z/t76M0GapF9OeVgEilXE7u3eeEuJGHEVzKpY1
-	 Bxr+XktLourPLe1crTEf6dwSO918f3qO7CxG3Xqhk5ibBQrwTuIwPG8WAA6q7OP2olw==
+	bh=acswsei5vQRZdMJA6eMdK6ApECTQTVSGG5MhA+pKbn8=;
+	b=v79jWaPfSghXQ5OkA4+D6lrTwLgyOTt+ybdkMs+GLrR9NSPLi3AxAT35ddP7fmOiFClg
+	 UhHEb5c00u2JkC1zJhmYO3m8HRFJRm4o4P+flkCRWt3+mOYLdgBoKpQId6Js+7G3ks8jm
+	 +yDJhj+UZHrj8hbwfHJbfETL6oKZGGu6genukP6Gxc5s2lBBHiMYWh7OhO0XMlQGAv2S0
+	 zidhaeQpltIHsMgc5xy/9ESlO+5uB1xuAtb+ci9oBREvtctZwp1Ubz8g7Mv8HlrFH/nvw
+	 7ygwgUvwJRHUPf1JoJ5xXzI4hOMF4z3F20aNrQmOIMjvoNuowkK872kT/hA+8FFze+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=TLfLDp9D;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=svxfwz+F;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A1F606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD2D606A33A;
 	Thu, 17 Dec 2026 09:53:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A1F606A333
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFD2D606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=TLfLDp9D
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=svxfwz+F
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 2F9B11716;
-	Thu, 17 Dec 2026 10:50:47 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id D6D0DDA8;
+	Thu, 17 Dec 2026 10:50:45 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501048;
-	bh=VxbO3zkGCFm2fi4ygS4sN625N9Fw0/qtl0tI7ALu83s=;
+	s=mail; t=1797501047;
+	bh=P6Ua2j/6wJAdGBRMy8tSkmA5Oju17eMLGQnY+IoqfpU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=TLfLDp9DXKpE2JgwNq+uw5p+c58Sb6D/DK5jUBqwzAe+oBsJLIJyghIsZy/Uee5h0
-	 lD+YdUQThb1LlNBOTI8Ln1zLHjWSxjAu9ApIlolD+2XYWjyxXX31dxBzrRU9tDkA9P
-	 20R4a+0Tzcu9uZnyERJsT6yt3mV6H5zEZG53fhbs=
+	b=svxfwz+FrzTF2Jtes+SKK9MGCo/Y/rUIPlv7mXwqi/kPiZYxcqsc1lKiNStCEmFYv
+	 y4nYwDEsJ2SCM+lSwDEtlSZwPNh7qoGLRxtIdqesTDowgAwW1UBdb6TyhFIO5jztoe
+	 6yRcvNYM/dOsw6WXD29nvGqDPMM+C2DeUToGKLgU=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:18 +0100
-Subject: [PATCH v3 05/24] media: v4l2-dev: Introduce video device context
+Date: Thu, 17 Dec 2026 10:53:17 +0100
+Subject: [PATCH v3 04/24] media: media-device: Introduce media device
+ context
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-5-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-4-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -86,268 +87,538 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9328;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=18626;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=VxbO3zkGCFm2fi4ygS4sN625N9Fw0/qtl0tI7ALu83s=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EXSrOnDtFwFEGwEKfY62bxYMPfvztb4wG86
- N0gAFffCWSJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxFwAKCRByNAaPFqFW
- PKY3D/9dd70Inad84ruS0jobeJlmGEOUtsdbN2eUFt8bW3hfjb9DB+KqRGGCAkZGN0arVeQ9iHD
- hlbxWG8WfdQ5WUpnTds9WhWbZf/K5z8KZSukmAZ2brDnUvVV48RD6AhJJ2uGQQ/BLLS72E50Wyo
- 06MLUOvzqatFEAho6kG8vkl6H1k2Drc9wD3bwiy2ZoVCbkBw30VGl5md7U1T9RBIkIvL60FZmv5
- j6ZeKr8MNqTzAsc6q5uDj/BBPgqQ4qF1nSbFKG5ygkIl/+Ud6iOix5vBo9Ao6/6I3WaVYoWGYeG
- +nWxor9ksqZbBJ0Sa9+Gw6vAFdNHnEqBkvwKtaQh9pwAi87Skvbofup69sY/+ogSxZEsbTRuWwx
- V8bFNgact2cF4aLxZU/QShW+yUm7g+0BzPsS68X+wUL1tXVeXvB/O3UrKVld+0XYIgG80VaA87m
- EWYnkzoNFLAJOm1rpBALCBAAWr9PMYOKDDhvQyiigNNgRcIASmNrIfjO1b2qjX6ER1sAT77Bxy/
- 0S8as2cXKFLfgowjaimW23QKT2cXm4mMU/dXkvXslc6X/2ukQsMZP21BU4EW/UoTsdGpPA+gNag
- 9naxFmno2vq+dNFL0AyYs4CIRWC3Rc8Mwt2hLQjjVgj3AIbclKN3+jpfJNbMEdCPP73SQUDFyhd
- 2MnBM/qSRGUmWNw==
+ bh=P6Ua2j/6wJAdGBRMy8tSkmA5Oju17eMLGQnY+IoqfpU=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EX6WfbZcCKDfVLked7XH+mmwur3lN+Vnu1I
+ ikQPU271ISJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxFwAKCRByNAaPFqFW
+ PJgHEACJ6oo5iOM7QQ0y4cybdoPPoFXyBktZgQKkqGaMXCKhaJULHEZ1/IR1BkBpTGVcL+LUF5n
+ 4/g0bSOCnb16dv4R2L24bdDiDbVOQsQcvsW0rihAwwbdeQ+aCnNd+CZj+ilq1iiVZ70XZ4701T/
+ euR2AVSW0UX0tdk1wN3mjw8EiDZKfO+XWHcC5lwf53JiOT7deLz1BD2HS1lJ+zLsIKj4mvp4USz
+ r8OEr5X8xeJI/LarHi1YJTXiCjv0GPLkbIBJG4HyGQauiwkOyS3GPymv0PvYvChe5y6GddrYCg0
+ 4+LTQcA+kJtB4xDWSOfffSsQ273Qx1NiwZ6C207DOtED6wxEgLL2tB8WK1B6WrlhapazMvuF8n7
+ Fzuwadw+Gib/Ly6TVtVIiPZ+lVdF/bEBvCl2wiASTAhEqudO/XqJOT0ao3voauN+Hf0yzjFUzMe
+ esyLu3zrsJTUU9+CwWRPcrYJo14q0j+I73jXb97Ig1+gWwRvsaINWYQJNYQH3KnHJUrr5RDdq5m
+ i6E8yEHH/xptPCUjPNOANqLfv9wljzkU9OCQSMZq3g5cKEwlYwJt6m0NcD6Usa+aRADGo1Iwj81
+ zzMJUZRno2Pu1It8kK8k7abeN13PBXaXm2bhW8kx924Vd5wpnC0uSUmQ1D+Y9ZZeB9UQfQ9ZoeK
+ DyPu3fvE4SYcWQA==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 
-Introduce a new type in video-device that represents a video device
-context. It extends 'struct media_entity_context' to include
-video-device specific data and configuration. The new type is intended
-to be extended by drivers that can store driver-specific information
-in their video device derived types.
+Introduce a new type in the media-fh.h header that represent a media
+device context.
 
-The next patch will introduce the VIDIOC_BIND_CONTEXT ioctl that allows
-to create a video device context and uniquely associate it with a media
-context.
+A media device context is allocated when the media device is open
+and released when the last reference to it is put. A new pair of
+media_device_ops is added to allow device drivers to allocate and
+release a media context.
+
+The media context groups together the media entity contexts that are
+associated with it to form an isolated execution context.
+
+Provide helpers in mc-device.c for drivers and for the v4l2-core to
+handle media device contexts and to bind/unbind entity contexts
+to it. Once an entity context has been bound to a media device
+context it is possible to retrieve it by using a pointer to the entity
+the device is represented by.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/v4l2-core/v4l2-dev.c |  41 ++++++++++++
- include/media/v4l2-dev.h           | 129 +++++++++++++++++++++++++++++++++++++
- include/media/v4l2-fh.h            |   3 +
- 3 files changed, 173 insertions(+)
+ drivers/media/mc/mc-device.c | 166 +++++++++++++++++++++++++++++++++
+ drivers/media/mc/mc-entity.c |   1 +
+ include/media/media-device.h | 216 +++++++++++++++++++++++++++++++++++++++++++
+ include/media/media-fh.h     |   4 +
+ 4 files changed, 387 insertions(+)
 
-diff --git a/drivers/media/v4l2-core/v4l2-dev.c b/drivers/media/v4l2-core/v4l2-dev.c
-index fd267fb74905..f7e34ae6af87 100644
---- a/drivers/media/v4l2-core/v4l2-dev.c
-+++ b/drivers/media/v4l2-core/v4l2-dev.c
-@@ -1230,6 +1230,47 @@ struct media_pipeline *video_device_pipeline(struct video_device *vdev)
- }
- EXPORT_SYMBOL_GPL(video_device_pipeline);
+diff --git a/drivers/media/mc/mc-device.c b/drivers/media/mc/mc-device.c
+index 0df884d9fff8..633f5d3f25b3 100644
+--- a/drivers/media/mc/mc-device.c
++++ b/drivers/media/mc/mc-device.c
+@@ -12,7 +12,9 @@
+ #include <linux/export.h>
+ #include <linux/idr.h>
+ #include <linux/ioctl.h>
++#include <linux/kref.h>
+ #include <linux/media.h>
++#include <linux/mutex.h>
+ #include <linux/slab.h>
+ #include <linux/types.h>
+ #include <linux/pci.h>
+@@ -49,11 +51,31 @@ static int media_device_open(struct media_devnode *devnode, struct file *filp)
+ {
+ 	struct media_device *mdev = devnode->media_dev;
+ 	struct media_device_fh *fh;
++	int ret;
  
-+struct video_device_context *
-+video_device_context_get(struct media_device_context *mdev_context,
-+			 struct video_device *vdev)
+ 	fh = kzalloc_obj(*fh);
+ 	if (!fh)
+ 		return -ENOMEM;
+ 
++	if (mdev->ops && mdev->ops->alloc_context) {
++		if (WARN_ON(!mdev->ops->destroy_context)) {
++			kfree(fh);
++			return -EINVAL;
++		}
++
++		ret = mdev->ops->alloc_context(mdev, &fh->context);
++		if (ret) {
++			kfree(fh);
++			return ret;
++		}
++
++		/*
++		 * Make sure the driver implementing alloc_context has
++		 * called media_device_init_context()
++		 */
++		WARN_ON(!fh->context->initialized);
++	}
++
+ 	filp->private_data = &fh->fh;
+ 
+ 	spin_lock_irq(&mdev->fh_list_lock);
+@@ -73,6 +95,8 @@ static int media_device_close(struct file *filp)
+ 	list_del(&fh->mdev_list);
+ 	spin_unlock_irq(&mdev->fh_list_lock);
+ 
++	media_device_context_put(fh->context);
++
+ 	kfree(fh);
+ 
+ 	return 0;
+@@ -890,6 +914,148 @@ void media_device_unregister(struct media_device *mdev)
+ }
+ EXPORT_SYMBOL_GPL(media_device_unregister);
+ 
++/* -----------------------------------------------------------------------------
++ * Context handling
++ */
++
++static void media_device_release_context(struct kref *refcount)
 +{
-+	struct media_entity *entity = &vdev->entity;
-+	struct media_entity_context *ctx =
-+		media_device_get_entity_context(mdev_context, entity);
++	struct media_device_context *context =
++		container_of(refcount, struct media_device_context, refcount);
 +
-+	if (IS_ERR_OR_NULL(ctx))
-+		return NULL;
++	/*
++	 * All the associated entity contexts should have been released if we
++	 * get here.
++	 */
++	WARN_ON(!list_empty(&context->contexts));
 +
-+	return container_of(ctx, struct video_device_context, base);
++	context->mdev->ops->destroy_context(context);
 +}
-+EXPORT_SYMBOL_GPL(video_device_context_get);
 +
-+void video_device_context_put(struct video_device_context *ctx)
++struct media_device_context *
++media_device_context_get(struct media_device_context *ctx)
++{
++	if (!ctx)
++		return ERR_PTR(-EINVAL);
++
++	kref_get(&ctx->refcount);
++
++	return ctx;
++}
++EXPORT_SYMBOL_GPL(media_device_context_get);
++
++void media_device_context_put(struct media_device_context *ctx)
 +{
 +	if (ctx)
-+		media_entity_context_put(&ctx->base);
++		kref_put(&ctx->refcount, media_device_release_context);
 +}
-+EXPORT_SYMBOL_GPL(video_device_context_put);
++EXPORT_SYMBOL_GPL(media_device_context_put);
 +
-+int video_device_init_context(struct video_device *vdev,
-+			      struct video_device_context *ctx)
++struct media_device_context *media_device_context_get_from_fd(unsigned int fd)
 +{
-+	media_entity_init_context(&vdev->entity, &ctx->base);
++	struct media_device_context *ctx;
++	struct file *filp = fget(fd);
++	struct media_device_fh *fh;
 +
-+	ctx->vdev = vdev;
-+	mutex_init(&ctx->queue_lock);
++	if (!filp)
++		return NULL;
++
++	fh = media_device_fh(filp);
++	ctx = media_device_context_get(fh->context);
++	fput(filp);
++
++	return ctx;
++}
++EXPORT_SYMBOL_GPL(media_device_context_get_from_fd);
++
++int media_device_init_context(struct media_device *mdev,
++			      struct media_device_context *ctx)
++{
++	ctx->mdev = mdev;
++	INIT_LIST_HEAD(&ctx->contexts);
++	mutex_init(&ctx->lock);
++	kref_init(&ctx->refcount);
++
++	ctx->initialized = true;
 +
 +	return 0;
 +}
-+EXPORT_SYMBOL_GPL(video_device_init_context);
++EXPORT_SYMBOL_GPL(media_device_init_context);
 +
-+void video_device_cleanup_context(struct video_device_context *ctx)
++void media_device_cleanup_context(struct media_device_context *ctx)
 +{
-+	mutex_destroy(&ctx->queue_lock);
-+	media_entity_cleanup_context(&ctx->base);
++	mutex_destroy(&ctx->lock);
++	list_del_init(&ctx->contexts);
 +}
-+EXPORT_SYMBOL_GPL(video_device_cleanup_context);
++EXPORT_SYMBOL_GPL(media_device_cleanup_context);
 +
- #endif /* CONFIG_MEDIA_CONTROLLER */
++int media_device_bind_context(struct media_device_context *mdev_context,
++			      struct media_entity_context *context)
++{
++	struct media_entity_context *entry;
++
++	if (WARN_ON(!mdev_context || !context))
++		return -EINVAL;
++
++	guard(mutex)(&mdev_context->lock);
++
++	/* Make sure the entity has not been bound already. */
++	list_for_each_entry(entry, &mdev_context->contexts, list) {
++		if (entry == context)
++			return -EINVAL;
++	}
++
++	list_add_tail(&context->list, &mdev_context->contexts);
++	context->mdev_context = media_device_context_get(mdev_context);
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(media_device_bind_context);
++
++int media_device_unbind_context(struct media_entity_context *context)
++{
++	struct media_device_context *mdev_context = context->mdev_context;
++	struct media_entity_context *entry;
++	struct media_entity_context *tmp;
++
++	if (WARN_ON(!mdev_context || !context))
++		return -EINVAL;
++
++	guard(mutex)(&mdev_context->lock);
++	list_for_each_entry_safe(entry, tmp, &mdev_context->contexts, list) {
++		if (entry != context)
++			continue;
++
++		list_del(&entry->list);
++		media_device_context_put(mdev_context);
++		entry->mdev_context = NULL;
++
++		return 0;
++	}
++
++	WARN(true, "Media entity context is not bound to any media context\n");
++
++	return -EINVAL;
++}
++EXPORT_SYMBOL_GPL(media_device_unbind_context);
++
++struct media_entity_context *
++media_device_get_entity_context(struct media_device_context *mdev_context,
++				struct media_entity *entity)
++{
++	struct media_entity_context *entry;
++
++	guard(mutex)(&mdev_context->lock);
++
++	list_for_each_entry(entry, &mdev_context->contexts, list) {
++		if (entry->entity == entity)
++			return media_entity_context_get(entry);
++	}
++
++	return ERR_PTR(-EINVAL);
++}
++EXPORT_SYMBOL(media_device_get_entity_context);
++
+ #if IS_ENABLED(CONFIG_PCI)
+ void media_device_pci_init(struct media_device *mdev,
+ 			   struct pci_dev *pci_dev,
+diff --git a/drivers/media/mc/mc-entity.c b/drivers/media/mc/mc-entity.c
+index b28e1830378f..0b4d2127efb6 100644
+--- a/drivers/media/mc/mc-entity.c
++++ b/drivers/media/mc/mc-entity.c
+@@ -1724,5 +1724,6 @@ EXPORT_SYMBOL_GPL(media_entity_init_context);
  
- /*
-diff --git a/include/media/v4l2-dev.h b/include/media/v4l2-dev.h
-index 2e0f6d2e6a78..dcdc1b4adfe0 100644
---- a/include/media/v4l2-dev.h
-+++ b/include/media/v4l2-dev.h
-@@ -18,6 +18,7 @@
- #include <linux/videodev2.h>
+ void media_entity_cleanup_context(struct media_entity_context *ctx)
+ {
++	media_device_unbind_context(ctx);
+ }
+ EXPORT_SYMBOL_GPL(media_entity_cleanup_context);
+diff --git a/include/media/media-device.h b/include/media/media-device.h
+index 2d2d2e2a8946..e8f5beca6720 100644
+--- a/include/media/media-device.h
++++ b/include/media/media-device.h
+@@ -19,10 +19,73 @@
  
+ #include <media/media-devnode.h>
  #include <media/media-entity.h>
-+#include <media/videobuf2-core.h>
++#include <media/media-fh.h>
  
- #define VIDEO_MAJOR	81
- 
-@@ -660,6 +661,134 @@ __must_check int video_device_pipeline_alloc_start(struct video_device *vdev);
-  */
- struct media_pipeline *video_device_pipeline(struct video_device *vdev);
+ struct ida;
+ struct media_device;
  
 +/**
-+ * struct video_device_context - The video device context
-+ * @base: The media entity context base class member
-+ * @vdev: The video device this context belongs to
-+ * @queue_lock: Protects the vb2 queue
-+ * @queue: The vb2 queue
++ * struct media_device_context - Media device context
++ * @mdev: The media device this context is associated with
++ * @refcount: The kref reference counter
++ * @lock: Protects the entities contexts list
++ * @contexts: List of entity contexts associated with this media device context
++ * @initialized: Flag set to true by media_device_init_context()
 + *
-+ * This structure represents an isolated execution context of a video device.
-+ * This type 'derives' the base 'struct media_entity_context' type which
-+ * implements refcounting on our behalf and allows instances of this type to be
-+ * linked in the media_device_context contexts list.
++ * A media device context is created every time the media device gets opened by
++ * userspace. It is then uniquely identified for applications by the numerical
++ * file descriptor returned by a successful call to open() and is associated
++ * with an instance of &struct media_device_fh.
 + *
-+ * By storing the data and the configuration of a video device in a per-file
-+ * handle context, userspace is allowed to multiplex the usage of a single video
-+ * device devnode by opening it multiple times and by associating it with a
-+ * media device context. This operation is called 'bounding' and is performed
-+ * using the VIDIOC_BIND_CONTEXT ioctl.
++ * Media device contexts are ref-counted and thus freed once the last reference
++ * to them is released.
 + *
-+ * A video device context is created and stored in the v4l2-fh file handle
-+ * associated with an open file descriptor when a video device is 'bound' to a
-+ * media device context. The 'bounding' operation realizes a permanent
-+ * association valid until the video device context is released by closing the
-+ * file descriptor that identifies it.
++ * A media device context groups together the media entity contexts registered
++ * on a video device or v4l2 subdevice that has been associated with a media
++ * device context. The association between a media entity context and media
++ * device context is called 'bounding', and the result of bounding is to create
++ * an 'execution context' independent from other execution contexts.
 + *
-+ * A video device can be bound to the same media device context once only.
-+ * Trying to bind the same video device to the same media device context a
-+ * second time, without releasing the already established context by closing the
-+ * bound file descriptor first, will result in an error.
++ * An entity context is bound to a media device context by a call to the
++ * VIDIOC_BIND_CONTEXT ioctl on video devices and by a call to
++ * VIDIOC_SUBDEV_BIND_CONTEXT on subdevices by userspace. The bounding operation
++ * groups together entity contexts to the same media device context. As video
++ * devices and v4l2 subdevices devnodes can be opened multiple times, each file
++ * descriptor resulting from a successful open() call can be bound to a
++ * different media device context.
 + *
-+ * To create a video device context userspace shall use the VIDIOC_BIND_CONTEXT
-+ * ioctl that creates the video device context and uniquely associates it with a
-+ * media device file descriptor.
++ * Creating execution contexts by bounding video entity contexts to a media
++ * device context allows userspace to effectively multiplex the usage of a
++ * media graph and of the device nodes that are part of it.
 + *
-+ * Once a video device file descriptor has been bound to a media device context,
-+ * all the operations performed on the video device file descriptor will be
-+ * directed on the just created video device context. This means, in example,
-+ * that the video device format and the buffers queue are isolated from the ones
-+ * associated with a different file descriptor obtained by opening again the
-+ * same video device devnode but bound to a different media device context.
++ * In order to create an execution context userspace should:
 + *
-+ * Drivers that implement multiplexing support have to provide a valid
-+ * implementation of the context-related operations in the media entity
-+ * operations.
++ * - Open the media device to create a media device context identified by the
++ *   file descriptor returned by a successful 'open()' call
++ * - Open the video device or v4l2 subdevice and bind the file descriptors to
++ *   the media device context by calling the VIDIOC_BIND_CONTEXT and
++ *   VIDIOC_SUBDEV_BIND_CONTEXT ioctls
 + *
-+ * Drivers are allowed to sub-class the video_device_context structure by
-+ * defining a driver-specific type which embeds a struct video_device_context
-+ * instance as first member, and allocate the driver-specific structure size in
-+ * their implementation of the `alloc_context` operation.
++ * All devices bound to the same media device context are now part of the same
++ * execution context. From this point on all the operations performed on a file
++ * descriptor bound to a media device context are independent from operations
++ * performed on a file descriptor bound to a different execution context.
 + *
-+ * Video device contexts are ref-counted by embedding an instance of 'struct
-+ * media_entity_context' and are freed once all the references to it are
-+ * released.
-+ *
-+ * A video device context ref-count is increased when:
-+ * - The context is created by bounding a video device to a media device context
-+ * - The media pipeline starts streaming
-+ * A video device context ref-count is decreased when:
-+ * - The associated file handle is closed
-+ * - The media pipeline stops streaming
-+ *
-+ * The ref-count is increased by a call to video_device_context_get() and is
-+ * reponsibility of the caller to decrease the reference count with a call to
-+ * video_device_context_put().
++ * Binding an entity context to a media device context increases the media
++ * device context reference count. This guarantees that references to media
++ * device context are valid as long as there are valid entity contexts that
++ * refers to it. Symmetrically, unbinding an entity context from a media
++ * device context decreases the media device context reference count.
 + */
-+struct video_device_context {
-+	struct media_entity_context base;
-+
-+	struct video_device *vdev;
-+	struct mutex queue_lock;
-+	struct vb2_queue queue;
++struct media_device_context {
++	struct media_device *mdev;
++	struct kref refcount;
++	/* Protects the 'contexts' list */
++	struct mutex lock;
++	struct list_head contexts;
++	bool initialized;
 +};
 +
-+/**
-+ * video_device_context_get - Helper to get a video device context from a
-+ *			      media device context
-+ *
-+ * @mdev_context: The media device context
-+ * @vdev: The video device the context refers to
-+ *
-+ * Helper function that wraps media_device_get_entity_context() and returns
-+ * the video device context associated with a video device in a media device
-+ * context.
-+ *
-+ * The reference count of the returned video device context is increased.
-+ * Callers of this function are required to decrease the reference count of
-+ * the context reference with a call to video_device_context_put().
-+ */
-+struct video_device_context *
-+video_device_context_get(struct media_device_context *mdev_context,
-+			 struct video_device *vdev);
-+
-+/**
-+ * video_device_context_put - Helper to decrease a video context reference
-+ *			      count
-+ *
-+ * @ctx: The video context to release
-+ */
-+void video_device_context_put(struct video_device_context *ctx);
-+
-+DEFINE_FREE(video_device_context_put, struct video_device_context *,
-+	if (_T) video_device_context_put(_T));
-+
-+/**
-+ * video_device_init_context - Initialize the video device context
-+ *
-+ * @vdev: The video device this context belongs to
-+ * @ctx: The context to initialize
-+ *
-+ * Initialize the video device context. The intended callers of this function
-+ * are driver-specific implementations of the media_entity_ops.alloc_context()
-+ * function that allocates their driver specific types that derive from
-+ * struct video_device_context.
-+ */
-+int video_device_init_context(struct video_device *vdev,
-+			      struct video_device_context *ctx);
-+
-+/**
-+ * video_device_cleanup_context - Cleanup the video device context
-+ *
-+ * @ctx: The context to cleanup.
-+ *
-+ * Cleanup the video device context. The intended callers of this function are
-+ * driver specific implementation of the media_entity_ops.destroy_context()
-+ * function before releasing the memory previously allocated by
-+ * media_entity_ops.alloc_context().
-+ */
-+void video_device_cleanup_context(struct video_device_context *ctx);
-+
- #endif /* CONFIG_MEDIA_CONTROLLER */
- 
- #endif /* _V4L2_DEV_H */
-diff --git a/include/media/v4l2-fh.h b/include/media/v4l2-fh.h
-index aad4b3689d7e..761ce516d3b8 100644
---- a/include/media/v4l2-fh.h
-+++ b/include/media/v4l2-fh.h
-@@ -20,6 +20,7 @@
- 
- struct video_device;
- struct v4l2_ctrl_handler;
-+struct video_device_context;
- 
  /**
-  * struct v4l2_fh - Describes a V4L2 file handler
-@@ -38,6 +39,7 @@ struct v4l2_ctrl_handler;
-  * @sequence: event sequence number
+  * struct media_entity_notify - Media Entity Notify
   *
-  * @m2m_ctx: pointer to &struct v4l2_m2m_ctx
-+ * @context: The video device context
+@@ -63,6 +126,13 @@ struct media_entity_notify {
+  *	       request (and thus the buffer) must be available to the driver.
+  *	       And once a buffer is queued, then the driver can complete
+  *	       or delete objects from the request before req_queue exits.
++ * @alloc_context: Allocate a media device context. The operation allows drivers to
++ *		   allocate a driver-specific structure that embeds a
++ *		   media_device_context instance as first member where to store
++ *		   driver-specific information that are global to all device
++ *		   contexts part of media device context. Returns 0 on success a
++ *		   negative error code otherwise.
++ * @destroy_context: Release a media device context.
   */
- struct v4l2_fh {
- 	struct list_head	list;
-@@ -54,6 +56,7 @@ struct v4l2_fh {
- 	u32			sequence;
- 
- 	struct v4l2_m2m_ctx	*m2m_ctx;
-+	struct video_device_context *context;
+ struct media_device_ops {
+ 	int (*link_notify)(struct media_link *link, u32 flags,
+@@ -71,6 +141,9 @@ struct media_device_ops {
+ 	void (*req_free)(struct media_request *req);
+ 	int (*req_validate)(struct media_request *req);
+ 	void (*req_queue)(struct media_request *req);
++	int (*alloc_context)(struct media_device *mdev,
++			     struct media_device_context **ctx);
++	void (*destroy_context)(struct media_device_context *ctx);
  };
  
  /**
+@@ -307,6 +380,149 @@ int __must_check __media_device_register(struct media_device *mdev,
+  */
+ void media_device_unregister(struct media_device *mdev);
+ 
++/* -----------------------------------------------------------------------------
++ * media device context handling
++ */
++
++/**
++ * media_device_context_get - Increase the media device context reference count
++ *			      and return a reference to it
++ * @ctx: The media device context
++ */
++struct media_device_context *
++media_device_context_get(struct media_device_context *ctx);
++
++/**
++ * media_device_context_put - Decrease the media device context reference count
++ * @ctx: The media device context
++ */
++void media_device_context_put(struct media_device_context *ctx);
++
++/**
++ * media_device_init_context - Initialize the media device context
++ *
++ * @mdev: The media device this context belongs to
++ * @ctx: The media device context to initialize
++ *
++ * Initialize the fields of a media device context. Device drivers that support
++ * multi context operations shall call this function in their implementation of
++ * media_device_operations.alloc_context()
++ */
++int media_device_init_context(struct media_device *mdev,
++			      struct media_device_context *ctx);
++
++/**
++ * media_device_cleanup_context - Cleanup the media device context
++ *
++ * @ctx: The media device context to clean up
++ *
++ * Cleanup a media device context. Device drivers that support multi context
++ * operations shall call this function in their implementation of
++ * media_device_operations.destroy_context() before releasing the memory allocated
++ * by media_device_operations.alloc_context().
++ */
++void media_device_cleanup_context(struct media_device_context *ctx);
++
++/**
++ * media_device_bind_context - Bind an entity context to a media device context
++ *
++ * @mdev_context: pointer to struct &media_device_context
++ * @context: the entity context to bind
++ *
++ * This function creates a mapping entry in the media device context that
++ * associates an entity context to the media entity it belongs to and stores it
++ * in a linked list so that they can be retrieved later.
++ *
++ * Binding an entity context to a media device context increases the media
++ * device context refcount.
++ *
++ * The intended caller of this function are the VIDIOC_BIND_CONTEXT and
++ * VIDIOC_SUBDEV_BIND_CONTEXT ioctl handlers that bind a newly created entity
++ * context to a media device context.
++ *
++ * Returns 0 on successs, -EINVAL otherwise.
++ */
++int media_device_bind_context(struct media_device_context *mdev_context,
++			      struct media_entity_context *context);
++
++/**
++ * media_device_unbind_context - Unbind an entity context from a media device
++ *				 context
++ *
++ * @context: the entity context to unbind
++ *
++ * An entity context is unbound from a media device context when it is has no
++ * active users left (or, in other words, when its reference count drops to 0).
++ *
++ * Unbinding an entity context from a media device context decreases the media
++ * device context refcount.
++ *
++ * Returns 0 if the context was bound to a media device context, -EINVAL
++ * otherwise.
++ */
++int media_device_unbind_context(struct media_entity_context *context);
++
++/**
++ * media_device_context_get_from_fd - Get the media device context associated with a
++ *				      numerical file descriptor
++ *
++ * @fd: the numerical file descriptor
++ *
++ * A media device context is created whenever the media device devnode is opened
++ * by userspace. It is then associated uniquely with a numerical file descriptor
++ * which is unique in the userspace process context.
++ *
++ * This function allows to retrieve the media device associated with such
++ * numerical file descriptor and increases the media device context reference
++ * count to guarantee the returned reference stays valid at least until the
++ * caller does not call media_device_context_put().
++ *
++ * Caller of this function are required to put the returned media device context
++ * once they are done with it.
++ *
++ * The intended caller of this function are the VIDIOC_BIND_CONTEXT and
++ * VIDIOC_SUBDEV_BIND_CONTEXT ioctl handlers which need to get the media device
++ * contexts associated to a numerical file descriptor.
++ */
++struct media_device_context *media_device_context_get_from_fd(unsigned int fd);
++
++/**
++ * media_device_get_entity_context - Get the entity context associated with
++ *				     a media entity in a media device context
++ *
++ * @mdev_context: pointer to struct &media_device_context
++ * @entity: pointer to struct &media_entity that the entity context is
++ *	    associated with
++ *
++ * An entity context is uniquely associated with a media device context after it
++ * has been bound to it by a call to the VIDIOC_BIND_CONTEXT or
++ * VIDIOC_SUBDEV_BIND_CONTEXT ioctls. This helper function retrieves the entity
++ * context in a media device context for a specific entity that represents a
++ * video device or a v4l2 subdevice.
++ *
++ * The reference count of the returned entity context is increased to guarantee
++ * the returned reference stays valid until the caller does not call
++ * media_entity_context_put() (through the video device and v4l2 subdevice
++ * context_put() helpers).
++ *
++ * Drivers are not expected to call this function directly but should instead
++ * use the helpers provided by the video_device and v4l2_subdevice layers,
++ * video_device_context_get() and v4l2_subdev_context_get() respectively.
++ * Drivers are always required to decrease the returned context reference count
++ * by calling video_device_context_put() and v4l2_subdev_context_put().
++ *
++ * If no entity context has been associated with the media device context
++ * provided as first argument an error pointer is returned. Drivers are
++ * required to always check the value returned by this function.
++ */
++struct media_entity_context *
++media_device_get_entity_context(struct media_device_context *mdev_context,
++				struct media_entity *entity);
++
++/*------------------------------------------------------------------------------
++ * Media entity handling
++ */
++
+ /**
+  * media_device_register_entity() - registers a media entity inside a
+  *	previously registered media device.
+diff --git a/include/media/media-fh.h b/include/media/media-fh.h
+index 6f00744b81d6..70331d3e3470 100644
+--- a/include/media/media-fh.h
++++ b/include/media/media-fh.h
+@@ -13,6 +13,8 @@
+ 
+ #include <media/media-devnode.h>
+ 
++struct media_device_context;
++
+ /**
+  * struct media_device_fh - File handle specific information on MC
+  *
+@@ -22,6 +24,8 @@
+ struct media_device_fh {
+ 	struct media_devnode_fh fh;
+ 	struct list_head mdev_list;
++
++	struct media_device_context *context;
+ };
+ 
+ static inline struct media_device_fh *media_device_fh(struct file *filp)
 
 -- 
 2.56.1
