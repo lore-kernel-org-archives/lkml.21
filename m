@@ -1,64 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797537078;
-	b=OJUlCEqCH/gHG0YsrFHIIGVdaV6n/b5B4E+z/aMbLNVLY2P4jsztj5FzvswBbqYtzMKx
-	 W63D2nT3MYAHfMe9vgdOa7DSeG8zT4GODOqSrrtniACJCbtBEzMp2j1tdR0HUUj2J4feS
-	 N6zpsewLKGPNQ+Xkc6XKCGBPnWzUjRfga05jRlS89D2exfi4Dlqjj+8DbRa3t1EmP11qO
-	 GzFWp8gRJDjf5Y+CojcDpeXd0is2diNWEDLTncgqaGopFHwaN7CL8AKzbWQ0kC3Hkrvdl
-	 5mY8R2UJpiHFZPjgdSfHGcdPEmQLltqTbddJnQgyAmLFu/cMWYW0gq3OmFhsKMPM4Tg==
+	t=1797537086;
+	b=5d+qI7OB9dvqfFF663LmRmW27zH2W6q3mk/sSu1WEBnC7IhlnqabAU+I1OTtgX+tH6Z5
+	 o2kzvpjO4zg+7beela3Itb2eDmVcHQ1foGE+5FvawoI9XlabQ60scYdUJFC3qPINfEYSH
+	 +whpGcUUWgENd59QMxH+NtS6LbpF3w+vzBsn1bTZhgKB1g8t2bu/5We8dYcb5dhsaUUPw
+	 LAvcVR3wvaMUHEfk2lu9kq4sDfn1N2uufECcaZTKMnYnym3mMIuoOneKSHwnQNJ0KSoP8
+	 gpiCrkmKixbrpbR/8cBsm44wG2vjkSfeTOXfRrGLjO0RqHJZYFAkT8Llb6+2R/TrTew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537078;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=ZUvf8GDgSWqc1IGngbneqi6zlOeOkNZjaQvKdKbT0I8=;
-	b=0rFxq+IXfTIHgcvKgYYkA+uaMpbDiMdqRpMysHV478pGfqOMDfwdkA5qD3vyMoWF8uyO
-	 8cFwku3Pv+6/UhOzakJKZKLX3hesTd2F0xxhO6/nmO2bbmOcaAe/iC+0vdYvEmck6aEsI
-	 Yg/Y4/SE+EK1aEQztehK0n2bxfctL5e+EgBkkdO9OM/TxRVo440MZ+3kldk8RTW7LgkO0
-	 ysfi0inliJ0EVxUG9FPRdxbDxxpA5OlPu91W8jo//Gkhs1k8E7/QA66edz6HquCgvROQs
-	 lP++PWQXL2/DFKQQLtu6mpT2juutWeBjcmmLGp+Fcw6KcogpJK379VED2y7MOrYILbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537086;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=U7UP7ny1EmpaFkaX60GmZmTBX0WunWTRgDl4+Yy2pHE=;
+	b=uSegliudYTf4tI0kilVGcN9U+k0Zgj4zVi8jDBvMC6mxcxWiB1J1h7E1OPAmABEX4Nn1
+	 5T0KYK4CZv9xBrHfWo6ABvMV0MRObzIHchKcbvyVzfuT8yAj3fo67+Jki9XoZu7uV4/Yi
+	 t/dRYsHhUS5H14YLIZlHxyw5aggL7EEv8kgKfn6RJ2YiRsrK1l1EXyZke9WZPMBX1xl9L
+	 xpfSYFS8T6jZtZiTObhlSkBwIrmXJl2nncXhgCCzybrp3HzBWV/RT+NJiuDuHfa9tBEFU
+	 66w0J+ysLH2OWFQ4axPScTpNzeP3dqxgiVW3u5rAlI+znsxOlbjrXv2rCdf+ClCjKBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ymp3LlVp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FFB606A31D;
-	Thu, 17 Dec 2026 19:51:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ymp3LlVp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786D91F000D9;
-	Thu, 17 Dec 2026 19:51:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797537077;
-	bh=ZUvf8GDgSWqc1IGngbneqi6zlOeOkNZjaQvKdKbT0I8=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=Ymp3LlVpRO7JxgcxCrqSIXKJUtLYk4aAK+o5WHOHN1GXT5Gr5nvcRzHmEhCVD3kME
-	 P9HPRvvqomideQ4o1LdwywtoHSJkCJZVdiT80JdlC5U5nJ1+g2muVOsDUdc399/AB3
-	 4WLoju4v6TYIOzWfxxR2ep752/AHKqAQwKQ+fLvDUr0IbtC2owObHlKjEHnNroudN1
-	 Ef3/MkszVWGuDP4kAgzjkVVRqy5wvMjZbCOMmvl1h+YaYHf1z/gtdXFdV7ijimSbTR
-	 jXPjVnFaj89jyeZXLB6ofjgScIULXmdYwOqOD+79N2UrM268tpkDDO6QCQfq4nuPY+
-	 7JvfXjs8ahPhA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FCC5380823D;
-	Thu, 17 Dec 2026 19:51:17 +0000 (UTC)
-Subject: Re: [GIT PULL] hwmon updates for v7.4-final
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261217155251.2474614-1-linux@roeck-us.net>
-References: <20261217155251.2474614-1-linux@roeck-us.net>
-X-PR-Tracked-List-Id: <linux-hwmon.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261217155251.2474614-1-linux@roeck-us.net>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hwmon-for-v7.4-final
-X-PR-Tracked-Commit-Id: 50c9c7edca13087158c7df415d27d0582d989c89
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 0278c3a6ad649570436954167db30e18e9338b8b
-Message-Id: <179753707609.669018.13472189375439671584.pr-tracker-bot@kernel.org>
-Date: Thu, 17 Dec 2026 19:51:16 +0000
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A43E606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:51:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A43E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-5735cd94235so1140103b6e.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:51:25 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797537084; x=1798141884;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=U7UP7ny1EmpaFkaX60GmZmTBX0WunWTRgDl4+Yy2pHE=;
+        b=KuK75AT/spRHJeIZTDPMY1VvNa6WXMIP9n6fCiLAs8KrHjU2g243Rf91cadM8I+pj/
+         VhdK/QcxNmBECz7tLECl92P81GjRWIo4oLDs7469PSwagDkPDAT54byLdUtV/bV8ckOI
+         kK9nsJpmJ+3N1qNyQCl+IHi+coxWJ/9xu5g07Wt87J9tzjUAOnjPv8M5E/lY/9uifR18
+         sLdgL7r2bkKDfgVITfCGLCOj/1qAoAd3TNOnJJpRMDGKZtHBBDFDi4k1DKsDjUi/P/uD
+         9s9hmD0HoxY2NmGTEgVFzi6FeekBijzqOm6WsofQpguV+itoV8TPvJkond9SR/wyFozJ
+         nDgw==
+X-Forwarded-Encrypted: i=1; AL+hErFvSF59w1FJaniUG42sbYfFuIPuysrhizFAt0LA7owg6T82/xR9DZC7mMQ9tAiEV7Pubjz1YPWP6lkNTn4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZziL3vbt4kkO6LII6cQAkDb42KL/izdyzLGKWkfiQ0jVaI21n
+	Tbjs1FFqAo6Gzji6ZeBlPk2/W7Q2Jl3EeP3W7wmJOz7CIbqGmJmgj9v0mUKbGszSgV0GYMsOtFg
+	IOx1ES8r8Ltq3sR9Kjt1muIdOBRxnV68cbbjGKiDzK+WhIK7qcZM1cly4ogU=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +57,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-Received: by 2002:a05:6808:250e:b0:580:4716:dfb0 with SMTP id
+ 5614622812f47-5826ec9aff8mr2288717b6e.3.1797537084770; Thu, 17 Dec 2026
+ 11:51:24 -0800 (PST)
+Date: Thu, 17 Dec 2026 11:51:24 -0800
+In-Reply-To: <6a2c4b8f.be3f099c.2836ae.0001.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b243d3c.24c498d1.e8363.000b.GAE@google.com>
+Subject: Re: [syzbot] WARNING in update_curr_idle
+From: syzbot <syzbot+e671c2192fed8645642e@syzkaller.appspotmail.com>
+To: bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
+	linux-kernel@vger.kernel.org, mingo@redhat.com, peterz@infradead.org, 
+	syzkaller-bugs@googlegroups.com, tglx@kernel.org, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The pull request you sent on Thu, 17 Dec 2026 07:52:51 -0800:
+This bug is marked as fixed by commit:
+c095741713d1 sched/fair: Fix newidle vs core-sched
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hwmon-for-v7.4-final
+But I can't find it in the tested trees[1] for more than 90 days.
+Is it a correct commit? Please update it by replying:
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/0278c3a6ad649570436954167db30e18e9338b8b
+#syz fix: exact-commit-title
 
-Thank you!
+Until then the bug is still considered open and new crashes with
+the same signature are ignored.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Kernel: Linux
+Dashboard link: https://syzkaller.appspot.com/bug?extid=e671c2192fed8645642e
+
+---
+[1] I expect the commit to be present in:
+
+1. for-kernelci branch of
+https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
+
+2. master branch of
+https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git
+
+3. master branch of
+https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf.git
+
+4. main branch of
+https://git.kernel.org/pub/scm/linux/kernel/git/davem/net-next.git
+
+The full list of 11 trees can be found at
+https://syzkaller.appspot.com/upstream/repos
