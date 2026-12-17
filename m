@@ -1,73 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508240;
-	b=gn2NXUSrWb2ChwrVuHogK2VG4GvoXpNRzXJlY3mhGG2v+ueqiXureW8FgCc3cR07Y39M
-	 SU5Ws8UAelmfchLa8LAN3HXT28DA3/6AIJh58Xdv/HGJkG27l2QbkW1eo06se7fLyqq08
-	 VXsR7btlprK6ZlS7VFqtQsG20jPisLeNFl8oAYgrzUbocTny6WURMpQM8m2A8FbEkFRo4
-	 BJ9Q1HP6cYN39VMytWe44Ai3c2Mu2K74Xv/ny/Bmfiz5wp89/3ACvvRyJp+Qx5PPiy9Dn
-	 mETkipHqGR1+iKWlymFHm2PAjN0soRcog6JOtZvFFu5eXobaSceX7cwIh1c0vbYVO8A==
+	t=1797508258;
+	b=nFn5OOBNp/WBtTr6Q70YvK5HmQKHjWF4dZ0ZqyA5EJdKeMQV5SUhqf8+T3ojwUIwtgye
+	 ZPJyCJeYF3rrdZ0DkpH2ydCzzaFK3UBE1/R6euzq44BsSnYNUoeRhrgG4sHYLTs/4Xauv
+	 pw1aPW+dy58zhJk/ngmtKVqA+BQdU8geNX0uvHSEGrqiAtLVBEWOUuDyF4Xck9smd78aC
+	 gB00qHExgfJ8x1sqjurtmskv7r/VmbMNK1vvHbtuM3dwM6eNeGfIiIjY/FzezqIb+7cip
+	 G29a022Q7HEsdJYa5MbD2xzrDTQH/H9HDzQTx9EUvswQaV6EST+EnOsV1hTJug5nDVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508240;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=RnVOV6A9rcNz0G4ulwSMDbauH5LbWyYbF5p8PJq7Pes=;
-	b=eUJC+rnthl3Mjirlm4VwmP6U4Wv5yFSeQST7dbUrecfdPM+7HeQda/IFecsbQD/FpefA
-	 6OuJFp/UDlCIKwBpSDTFAK+PXIfZV7OLMWWFDB2Or+aIuQ8xgWfY4J6IvcYd5cCgKxnxP
-	 4fpd18itI+V/6yGD/zANtjG+muI/x6ggn0F1lzu9OfQ/fac7W0cuLEzJ6FUAFSE7CIbWX
-	 gisIGKP+M0zz+ME81X9LA6rOT9bMyc49c8ANbajm4eIlH7OKCp/Y0AXPhM7+WgAMaQdeA
-	 EbHaA8g4errlSEbnQW1f43zW2J3ojBUHIbobUfc5KqwoS3xR8k7xBq27SgCEFEH+ceg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508258;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rleF5RkIu3Wpe1G4Cosfs7zxpf9eSnU7M/y3nTr6E2o=;
+	b=rR0uEuwvaoBmBZFbTdEjurbFQaP82c6z96mANBNyl6pBzMW0LU+GhwDcKtvs+8I6ttcD
+	 MCiOmK0XbWEbvk3oXw/3GOehq2dP+xMMAHXtpjuUqxXoEyCc63JrQHXy3Rn/0R5A7GM54
+	 YgxpfrOO/gnIOEFDHPZxSKjaGR8486Zl8jtIxeLjKih5u1FRo8XpvU16ElvzzNn7OKGLQ
+	 aiJ0cfw7cC+LinlqjrbxRDF69WlZlSsFlMsm2W2ACW6cxxOYrSLBFO/zfIpDZiLao7P5q
+	 J+e6upAG3+lemyATndbbMa2h+5yqSOkKFZpUQYYA+KN6efyjDBBjp0fA8UjCO82vECA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=US3G8lK3;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=fPfzYgq0;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0EDAW++P;
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1425606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:50:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1425606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1159D606A32C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1159D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=US3G8lK3
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 663A91A1AE0;
-	Thu, 17 Dec 2026 11:50:38 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3B138604ED;
-	Thu, 17 Dec 2026 11:50:38 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 951DD103C128E;
-	Thu, 17 Dec 2026 12:50:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797508233; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=RnVOV6A9rcNz0G4ulwSMDbauH5LbWyYbF5p8PJq7Pes=;
-	b=US3G8lK3gD2jjIqm0qemuhGuZZiOKaGd7G9o9cllV16BihMqYnn8ODcBNcj7arEfcgHD0i
-	0XYV5+u/JV19FM4sFB3sXBx2nuxFexKRjfmL9Y1w+4ExD6HZEcD5mnSQ9eWeHH2yrUs+cn
-	9R03gmhZi0IO1ShwF6/vFEaVMgkGg68zK46FK4VP0fPljXBB0S88KtejvEv0RqQ1V42RWS
-	t0ljIgzp3keDBt2HaylwEoVB2M2pwnMx0/dB1+13+tjREIsSytisLeefzy5EzXKWv4wIJj
-	R1aqC3UKgn4pFNonAOwKck6WMWPd8UJX9OUe5B8Xbvh69HETfgtuLJ/HB5p+WQ==
-Date: Thu, 17 Dec 2026 12:50:28 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
- Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
- Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v1 1/4] ASoC: simple-amplifier: Extract reusable gain
- range helpers
-Message-ID: <20261217125028.29644f07@bootlin.com>
-In-Reply-To: <faaff9c45a0df6bb5c900b25ddc6f9d8824477f5.1797436020.git.chleroy@kernel.org>
-References: <cover.1797436020.git.chleroy@kernel.org>
-	<faaff9c45a0df6bb5c900b25ddc6f9d8824477f5.1797436020.git.chleroy@kernel.org>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=fPfzYgq0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0EDAW++P
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id 7B7101D00118
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:50:57 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 06:50:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797508256;
+	 x=1797594656; bh=rleF5RkIu3Wpe1G4Cosfs7zxpf9eSnU7M/y3nTr6E2o=; b=
+	fPfzYgq0Y8Fvhyvetbriho5OokpqChPCW6nIjUYo2Pl4z1FZq3hSSsM2wSlXEHEP
+	7BVA9/zP7EZNCQDR4cBaA/1BtlQitCWPZg7ryAe4pY2ICxn0vyzZkcF8KXzuntLa
+	UdRyb+8fQ08FcuHObGsUaYHdL3qNvcteE0Ry5pMWODAdrttvUSc2ha9KIHLwhlrZ
+	+EUcy4QRKafhIpSztksX99GlL8bEhJ3Ov5h/pbQV+vjzJpVicMQNx9503AN6oaK9
+	rSHUMFRjTf9Iusj7qh+OXfhsfER2JA3txjF9icEVpRYcZKmBLPjnLW3+mZmmKodX
+	JVqz14pksFFwGti8XZFdqw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797508256; x=
+	1797594656; bh=rleF5RkIu3Wpe1G4Cosfs7zxpf9eSnU7M/y3nTr6E2o=; b=0
+	EDAW++P2sRZeLWeQUaJ5XJxMQ1c0mYQM07DPxhfBZJHdRtb8cenLvQygpZkcYZa1
+	XvoWG6ZHxcB07MYX0UQSy0tYd4b98sOijoJ747olf5+hQ9CkgSaVUACYeeSKpUp7
+	Ge8WzDXMN8bIE0RwNycSKJ6C0h+DFfmLwrP7GhjlLEjppBnR2EL293GMFQYcR1Qe
+	U8HjE7MG4ohmPJcsUz6pEjlfCLTRBfeMJNkcCRVOzjdeqaOrw6QtxwIa6wkzn3VV
+	JAEpLceryWusb1zMbwB5Pvwf8dGreXShu5j/E6VBdz5RQ4+xqAP3+DCIOKM3bEG3
+	kA2cOn6DENQH7qiUrQC0A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797508256; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:FeLbQm24cDx9Y4t2pqnlngDLgXFvATbF4ajfBzTbr5BdjBt
+	rfjQJ2mS5rlJtrzX2O/kHGN2LFb65qtFkuiLshGMLLhodSeCbTEHHAXu3ulUYVpY
+	lKOHmSLcstfGIUhhN2uBZcI3yaxBGswvCFjvv868h+3UqYBDxqN9+L34K7QTweRg
+	U4lAfsrZQVnQp9ZO/QLiq3ESMqhlDG1iR17cWrNYkaaa/ou5j34CHeP2TLyAUF1S
+	/43BPXoNObbCUTY1Vkayymr4VeGp9McA4h37YOEIQbYMVozmg6EWlELtx22Gn/v4
+	ZuLGRzQOGjfLEYsahrNEHq9QZWwQlT5nYAkczlw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:T7ucjwlj1orBdBLfL1CBJ7Cva893cK0+bvOpHqK+wjE=:1V+/5wDUvioRNoU143c9XyArdDQTcFgnL1lqIEk77e0=;
+X-ME-Sender: <xms:n8wja9ewy_HuZPXQ1NuKZcly9Tz05wHIUClUFwKXke5tdZKVfJRI8Q>
+    <xme:n8wja3HE0kjHbK35efp54uKF_c5QsNmVVd2jyUvaIqtF1OHGgJLxzKwnRn__6xqTl
+    rOC1oNafDQcb-qAkVxQFKDa6mU3Bpr4xH7XDi0Pqiei9cp2Gc-crgXH>
+X-ME-Received: <xmr:n8wjayARe3169YGb6qwBZncO7lZaO-DapkYZfAF5ET7ays7RdTPsjTkXeQFFFutpGg4JXJjN8DWHgRD-xDYev6gdLqCQ6LzH>
+X-ME-Proxy-Cause: dmFkZTGgHkzSEHdf+zapyPLVM3eOt2G1p4PXFBblPZvWsMxk05eh/rXp7Tqy2wV5WZq8P+
+    bkfi6k+reEw3avPi4WGyGEwmu2od0Y9tSxMktfqsE/UhAQZ9c/W4NxTuh1kGrDuhYNpMVr
+    xE8mT5bE55jFyCgcMgXv8eSdGh9IU5XF0KC7ewDazWyCMPPykeEBSQFi5x8TD/NO9cdNU3
+    SdcGlwFo7ieuAXRikphmQKJwpXVIauwZ63ynTOJ/ujS17uAQAyYOgwoHWDvgkKWFHC1FHW
+    lvOQ6nE9b8glQgqn3IySvfL1G70dYyAym6e3vE0cdZbY9Jogq6496QAVnynax7BA0nXGVj
+    v09nXUcBsRImTf6qbtkRG31C4VM6Z43aBl797yzHmkUEH7397W9mI7nPmIMJ7zgLIbz9NH
+    KVHmaXZrZo4w9lt632ImMqaMzYGZp0Ez2T0UzQxWj5nRCkdXa/PUweLbZctbIRQLirXq4K
+    k21+6oIBz6UNI71v3sNL3ycOoCiEyUqiLOZYolEPLHhbum34aSYr0kN3DlgQz4eNjwsWtY
+    TwYFMrXvoLvJQCaQuxl5wFY3euNO41l0r82D+eG/HX4TV9g/Ls5MwQ6eGYw+gFsNssxkTX
+    0Mj+nMBShIRsHNquQ8eLJMQvNX+9xgUh7gxE3TbnOugBwdWod376Zrf0MKPA
+X-ME-Proxy: <xmx:n8wja670u9sIS2OJggX81qnW11bbjQcwbBjqVRIf1ErmIpwaMSbnIw>
+    <xmx:n8wjaxk7r1wlm0zJHwD_nVFwiqqnwTsZuQC1hQJGTBA6VJuWn3rXbw>
+    <xmx:n8wjaz42HM9Nvj6s0AZmqRPIiGSTNwtsThaK31qKnNhc7hacNtnUpQ>
+    <xmx:n8wja_XtsFbJsYcCBLd3mHPsleIX9Kdzj4f96afttQE7nogmHeIvKQ>
+    <xmx:oMwjazzgaj436okGPAfgc39gJZjoTnUkR5P-uftIx5mCG3r93MevI415>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 06:50:53 -0500 (EST)
+Message-ID: <dcb7d628-4344-409b-9c3c-a9b27d54745a@pobox.com>
+Date: Thu, 17 Dec 2026 03:50:52 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,47 +119,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145245.998752809@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Christophe,
-
-On Wed, 16 Dec 2026 17:06:07 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
-
-> The gain range handling in simple-amplifier can also be used by
-> audio-iio-aux.
+On 12/16/26 6:44 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.1.196 release.
+> There are 540 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 > 
-> Move the gain range structures, property parsing, control value
-> mapping and TLV allocation into gain-ranges.h. Use snd_soc_gain_
-> prefixes and rename gpio_val to io_val to make them independent
-> of the underlying I/O interface.
+> Responses should be made by Fri, 18 Dec 2026 14:51:49 +0000.
+> Anything received after that time might be too late.
 > 
-> Keep GPIO handling in simple-amplifier and preserve its existing
-> behaviour and allocation lifetimes.
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.196-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
+> and the diffstat can be found below.
 > 
-> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-> ---
->  MAINTAINERS                         |   1 +
->  sound/soc/codecs/gain-ranges.h      | 226 ++++++++++++++++++++++++++
->  sound/soc/codecs/simple-amplifier.c | 243 +---------------------------
->  3 files changed, 235 insertions(+), 235 deletions(-)
->  create mode 100644 sound/soc/codecs/gain-ranges.h
+> thanks,
 > 
+> greg k-h
 
-IHMO, having all functions inline in gain-ranges.h is not a good solution.
+I tested 6.1.195 + stable-queue as of commit
+ac050406152a1e564a64355d3430e2aba612d01f ("6.1-stable patches"). This
+includes all of the changes after 6.1.196-rc1, as of this writing.
 
-Why not create a gain-ranges.c and only have the API in gain-ranges.h.
+Tested on my Lenovo ThinkPad T14 Gen 1 and 2 virtual machines (1 arm64,
+1 amd64). Working well, no regressions observed.
 
-Even more, gain-ranges.c should become soc-gain-ranges.c and move to the
-sound/soc/ directory.
+Of particular note, the amd64 VM I tested has an f2fs root filesystem;
+I have confirmed that this kernel fixes the 6.1.191-6.1.195 f2fs oopses.
 
-This gain-ranges.c should then have its own Kconfig entry and dependencies
-should be expressed in Kconfig related to simple-amplifier.
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
-Later, audio-iio-aux will use also this API and express the dependency in
-its Kconfig entry.
-
-Best regards,
-Hervé
+-- 
+-Barry K. Nathan  <barryn@pobox.com>
