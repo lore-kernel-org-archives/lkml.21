@@ -1,63 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509408;
-	b=WfPq54m7+nlS2OMe8FIawt5ATs07kpGTT9kGxEIyUl4ylAcD8msM6bh0gOmNMN2fAdQW
-	 s48NV5imjfetkgPnR9YO1/L4vv6yftWVrD1BGsJk+7fK+7c+6PwqCf83np0KirSSNq/5b
-	 HnNXivk/72nFKGwS1W66z29poB8fgLf42RW0QnzzQFsO2WFtQEtqz0DfvtWO9wAN1QacW
-	 9wVflkyTdxLpkatK5eGPAQol32jorSjnRgV+Rb6Z8TR96XTYl2audikjKCuwqGGWsSvXL
-	 Pw91PyGWj1KNJgvQFusC5rXeJ4ylYCMYewucgUudUyDyzXX7hgpQzCde5SNPjexfdmQ==
+	t=1797509419;
+	b=m9IMZ9+pyz0JvxTXEJi9252KMDmNBbHFb3j3r/BtVDYqWIPJeGhD8Ro7IHpBFKlPHib6
+	 4s+PsHNDyyjOCXpFNhTwXhXRGey2dI8kTG4Z/R23Y9Bst/OBFU/yQlm9ddKXsDyH83Mmu
+	 HkOi4P69IzVy3uFttGjC2qK/kU1JYQSt2xGLBZt7wFEl2KyxdWpBQmhnfBcPaFHk7NEOz
+	 gAh6zwnA20EPWV68rs8pgkYBPN0c5IwTilisrxkRRvd1/B3lIC1ahowG0qajHYiWTCcr+
+	 JQPliqqVITHd0QxskIvSVEZtikzBI0Bjg2Xww9n3RAMBdvTJ5w4aF8CLESsiBXa/SXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509408;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=QCpC65oeyy8waCiUz8jop/BP0k5Rs55HW28T6mevtpQ=;
-	b=2TyDe5XPm46i3i4ppjGD5+45yDpLRSRohGDsVuk+m58M8WXDinqlLto+fq6jAO6fN7qZ
-	 nYF8jVS1Tno9mfmVmD3u+vUl4SbBG6fJXTZbbnC6dR0jsOY2Vr+dxYJYiMBoYQHYb6d3D
-	 ERSjA5BIpv9mkz55RoVz7MoG/mNOlMk6/S+qsMJ/W6k/Q7gZilFps2qMclqpfkDUh8MWr
-	 W81LLBvztkINhQ7BLQ9+oWGqwOEd79v9lk8d14GOcqLzlqRBnuvCp1jAy2jw/Z5ZOiorY
-	 35iuc2o6Zhul6zs+yXPAX9WFyOUYradW91rhWHbw9iiO+6JIH8Ta10PInMa/i/7UDYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509419;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MDdMWWx6ykr/BXuEYII8rWBTgUzZAmyfyaNvbpnQNLc=;
+	b=mkPn/mNtfQMJhAFE/6Sz5Nmxm3SbgEqFGWF93hmTIgeEcFmId4wvWaFfCzInmvFvU/9Y
+	 MBgSg957YWoeIg8qNC6+9tbUQTHQY8GlIaBv8x/oWwIZcSgu/OUtVvD4aq4bIBmNUW1z5
+	 Bx5Yzwu43xFG3SOM9Sr8nq9/D42H//YnF2anY2UB/b3v3j3EnrGVclHed+CCFgCUCEPD4
+	 XXPwO0S5YVIfYw5XrtW8K784x7kR1Z5GSCuqOcLNdN1n4vxzARJ3LWjhMDpvzHpYFj/FN
+	 PeD3pi/ZtJC77j0oyfaySSc39nybOnFN+95eA4TUh2dfBLBUkO2qSBGOv0rwiU1Zosg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=jcYa3BGt;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IdA0hZl1;
+	arc=none smtp.remote-ip=91.218.175.227
+Received: from mta0.migadu.com (out-227.mta0.migadu.com [91.218.175.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB6A606A31D;
-	Thu, 17 Dec 2026 12:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB6A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2C2606A331
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:10:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E2C2606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=jcYa3BGt
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=QCpC65oeyy8waCiUz8jop/BP0k5Rs55HW28T6mevtpQ=; 
-	b=jcYa3BGtdLWbdfYoMvzpbI1A9c7TtYK49NLzpXSIBP9nCcUJ6AtOVouxgkuxmf2Xa3oavB2PNT6
-	1qNzVqr/6wsEbiKj+FLj+1zrflVo0QqIK6fxqyovjLjgh+eMWVVjcg5J3t/walg/a0MuZCXFzTNVz
-	XcsS1Xu2PSS92pZj5hHZtgO9Ic5DfuTTr30Ay1BHx3DD+MdeQjoWLnJ16hdDQGCpIA3K6qILKKto9
-	l3miEhVWPnCjIYt1c2kz21Gy53PyVBMcCvq7QzLr9vn2EPIIbczqNUmmJnp8OzXoMjln1OewE21L2
-	BnPuQAhkwV9NtLxa5ntIJ8FAnu4hi5SivkHA==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xeAJ9-0000000AJx3-1gmX;
-	Thu, 17 Dec 2026 20:10:04 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:10:03 +0800
-Date: Thu, 17 Dec 2026 20:10:03 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: shyckless@gmail.com
-Cc: clabbe@baylibre.com, heiko@sntech.de, davem@davemloft.net,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	john@keeping.me.uk
-Subject: Re: [PATCH] crypto: rockchip - Don't unmap the destination if
- mapping it failed
-Message-ID: <ayPRGyu8OEBSOqNt@gondor.apana.org.au>
-References: <20261209-rockchip-sgs-unmap-v1-1-602cfb0bef93@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IdA0hZl1
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=23QXzBhCQ2il3G1VI13DY4DpNMVm9HmDjOFICUiHmCo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797509416; v=1; x=1798114216;
+ b=IdA0hZl1FhCI7GduWAZC7nxa/J8ncTZPD+DnWsoYzLQwZI+6M5WOQJFy6zZn1Uh4IzhjI1EV
+ ixN7uOQgQ3InoElJ17WNYLKlHa73ZEwb7/PHGHcEefrUsKJm5qAY4UAIP5S6Fi7TSVXCM0KpXJf
+ ASXBCU4m2W8mVD0fGD+x/Q4k=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id afd3bb40d1e89ab5;
+	Thu, 17 Dec 2026 12:10:14 +0000
+X-Mizu-Trace-ID: afd3bb40d1e89ab5
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <699d6c31-d999-4ac5-998c-e0068d1346b1@linux.dev>
+Date: Thu, 17 Dec 2026 20:10:01 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,46 +58,367 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-rockchip-sgs-unmap-v1-1-602cfb0bef93@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 05/13] cgroup: Move the css_set iteration state of
+ css_task_iter into its own struct
+To: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
+ Zhan Xusheng <zhanxusheng1024@gmail.com>
+References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261215205342.1042564-6-tj@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261215205342.1042564-6-tj@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 02:00:03PM +0000, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> When the source and destination scatterlists differ, rk_cipher_run()
-> maps the source first and then the destination:
-> 
-> 	err = dma_map_sg(rkc->dev, sgs, 1, DMA_TO_DEVICE);
-> 	...
-> 	err = dma_map_sg(rkc->dev, sgd, 1, DMA_FROM_DEVICE);
-> 	if (err <= 0) {
-> 		err = -EINVAL;
-> 		goto theend_sgs;
-> 	}
-> 
-> This is the only jump to theend_sgs. But theend_sgs unmaps both the
-> source and the destination, so it calls dma_unmap_sg() on the
-> destination entry that was never mapped.
-> 
-> Only unmap the source there.
-> 
-> Found with a static analysis tool and checked by hand.
-> 
-> Fixes: 57d67c6e8219 ("crypto: rockchip - rework by using crypto_engine")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> Compile tested on arm64 (W=1, no new warnings); I don't have an RK3288
-> or RK3399 board.
-> ---
->  drivers/crypto/rockchip/rk3288_crypto_skcipher.c | 7 +------
->  1 file changed, 1 insertion(+), 6 deletions(-)
 
-Patch applied.  Thanks.
+
+On 12/16/2026 4:53 AM, Tejun Heo wrote:
+> css_task_iter walks the css_sets of a css and the tasks on each. Most of its
+> state is about the former and about holding a position on a list of the
+> css_set being walked, neither of which is specific to tasks.
+> 
+> An iterator over the processes of a css is going to be added and needs the
+> same. To prepare for sharing it, move that state into struct css_set_iter
+> and embed it in css_task_iter as ->csi. ->task_pos becomes ->csi.pos. No
+> functional change.
+> 
+> Signed-off-by: Tejun Heo <tj@kernel.org>
+> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> ---
+>   include/linux/cgroup.h |  24 ++++++---
+>   kernel/cgroup/cgroup.c | 119 +++++++++++++++++++++--------------------
+>   2 files changed, 77 insertions(+), 66 deletions(-)
+> 
+> diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+> index 98b9e194a654..a01f47485bf9 100644
+> --- a/include/linux/cgroup.h
+> +++ b/include/linux/cgroup.h
+> @@ -57,10 +57,12 @@ enum css_task_iter_flags {
+>   	CSS_TASK_ITER_WITH_DEAD = (1U << 2),  /* include exiting tasks */
+>   };
+>   
+> -/* a css_task_iter should be treated as an opaque object */
+> -struct css_task_iter {
+> +/*
+> + * Walks the css_sets of a css and, in each, the entries on one of its lists.
+> + * Embedded in the iterators below.
+> + */
+> +struct css_set_iter {
+>   	struct cgroup_subsys		*ss;
+> -	unsigned int			flags;
+>   
+>   	struct list_head		*cset_pos;
+>   	struct list_head		*cset_head;
+> @@ -68,15 +70,23 @@ struct css_task_iter {
+>   	struct list_head		*tcset_pos;
+>   	struct list_head		*tcset_head;
+>   
+> -	struct list_head		*task_pos;
+> +	struct css_set			*cur_dcset;
+>   
+> -	struct list_head		*cur_tasks_head;
+> +	/* the css_set being walked and the next entry to look at in it */
+>   	struct css_set			*cur_cset;
+> -	struct css_set			*cur_dcset;
+> -	struct task_struct		*cur_task;
+> +	struct list_head		*pos;
+>   	struct list_head		iters_node;	/* css_set->task_iters */
+>   };
+>   
+> +/* a css_task_iter should be treated as an opaque object */
+> +struct css_task_iter {
+> +	struct css_set_iter		csi;
+> +	unsigned int			flags;
+> +
+> +	struct list_head		*cur_tasks_head;
+> +	struct task_struct		*cur_task;
+> +};
+> +
+>   enum cgroup_lifetime_events {
+>   	CGROUP_LIFETIME_ONLINE,
+>   	CGROUP_LIFETIME_OFFLINE,
+> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+> index 5268f430bf37..f23782536702 100644
+> --- a/kernel/cgroup/cgroup.c
+> +++ b/kernel/cgroup/cgroup.c
+> @@ -871,7 +871,7 @@ static void css_set_skip_task_iters(struct css_set *cset,
+>   {
+>   	struct css_task_iter *it;
+>   
+> -	list_for_each_entry(it, &cset->task_iters, iters_node)
+> +	list_for_each_entry(it, &cset->task_iters, csi.iters_node)
+>   		css_task_iter_skip(it, task);
+>   }
+>   
+> @@ -895,9 +895,9 @@ static void css_set_splice_mg_tasks(struct css_set *cset)
+>   		return;
+>   
+>   	/* an iterator which is done with ->tasks is at its head */
+> -	list_for_each_entry(it, &cset->task_iters, iters_node)
+> -		if (it->task_pos == &cset->tasks)
+> -			it->task_pos = cset->mg_tasks.next;
+> +	list_for_each_entry(it, &cset->task_iters, csi.iters_node)
+> +		if (it->csi.pos == &cset->tasks)
+> +			it->csi.pos = cset->mg_tasks.next;
+>   
+>   	list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
+>   }
+> @@ -2159,12 +2159,12 @@ int rebind_subsystems(struct cgroup_root *dst_root, u32 ss_mask)
+>   			 * all css_sets of scgrp together in same order to dcgrp,
+>   			 * patch in-flight iterators to preserve correct iteration.
+>   			 * since the iterator is always advanced right away and
+> -			 * finished when it->cset_pos meets it->cset_head, so only
+> -			 * update it->cset_head is enough here.
+> +			 * finished when cset_pos meets cset_head, so only
+> +			 * update cset_head is enough here.
+>   			 */
+> -			list_for_each_entry(it, &cset->task_iters, iters_node)
+> -				if (it->cset_head == &scgrp->e_csets[ss->id])
+> -					it->cset_head = &dcgrp->e_csets[ss->id];
+> +			list_for_each_entry(it, &cset->task_iters, csi.iters_node)
+> +				if (it->csi.cset_head == &scgrp->e_csets[ss->id])
+> +					it->csi.cset_head = &dcgrp->e_csets[ss->id];
+>   		}
+>   		spin_unlock_irq(&css_set_lock);
+>   
+> @@ -5336,16 +5336,17 @@ static void css_task_iter_clear_cur_cset(struct css_task_iter *it)
+>   {
+>   	lockdep_assert_held(&css_set_lock);
+>   
+> -	if (it->cur_cset) {
+> -		list_del(&it->iters_node);
+> -		put_css_set_locked(it->cur_cset);
+> -		it->cur_cset = NULL;
+> +	if (it->csi.cur_cset) {
+> +		list_del(&it->csi.iters_node);
+> +		put_css_set_locked(it->csi.cur_cset);
+> +		it->csi.cur_cset = NULL;
+>   	}
+> -	it->task_pos = NULL;
+> +	it->csi.pos = NULL;
+>   }
+>   
+>   static struct css_set *css_task_iter_next_css_set(struct css_task_iter *it)
+>   {
+> +	struct css_set_iter *csi = &it->csi;
+>   	struct list_head *l;
+>   	struct cgrp_cset_link *link;
+>   	struct css_set *cset;
+> @@ -5353,44 +5354,44 @@ static struct css_set *css_task_iter_next_css_set(struct css_task_iter *it)
+>   	lockdep_assert_held(&css_set_lock);
+>   
+>   	/* find the next threaded cset */
+> -	if (it->tcset_pos) {
+> -		l = it->tcset_pos->next;
+> +	if (csi->tcset_pos) {
+> +		l = csi->tcset_pos->next;
+>   
+> -		if (l != it->tcset_head) {
+> -			it->tcset_pos = l;
+> +		if (l != csi->tcset_head) {
+> +			csi->tcset_pos = l;
+>   			return container_of(l, struct css_set,
+>   					    threaded_csets_node);
+>   		}
+>   
+> -		it->tcset_pos = NULL;
+> +		csi->tcset_pos = NULL;
+>   	}
+>   
+>   	/* find the next cset */
+> -	l = it->cset_pos;
+> +	l = csi->cset_pos;
+>   	l = l->next;
+> -	if (l == it->cset_head) {
+> -		it->cset_pos = NULL;
+> +	if (l == csi->cset_head) {
+> +		csi->cset_pos = NULL;
+>   		return NULL;
+>   	}
+>   
+> -	if (it->ss) {
+> -		cset = container_of(l, struct css_set, e_cset_node[it->ss->id]);
+> +	if (csi->ss) {
+> +		cset = container_of(l, struct css_set, e_cset_node[csi->ss->id]);
+>   	} else {
+>   		link = list_entry(l, struct cgrp_cset_link, cset_link);
+>   		cset = link->cset;
+>   	}
+>   
+> -	it->cset_pos = l;
+> +	csi->cset_pos = l;
+>   
+>   	/* initialize threaded css_set walking */
+>   	if (it->flags & CSS_TASK_ITER_THREADED) {
+> -		if (it->cur_dcset)
+> -			put_css_set_locked(it->cur_dcset);
+> -		it->cur_dcset = cset;
+> +		if (csi->cur_dcset)
+> +			put_css_set_locked(csi->cur_dcset);
+> +		csi->cur_dcset = cset;
+>   		get_css_set(cset);
+>   
+> -		it->tcset_head = &cset->threaded_csets;
+> -		it->tcset_pos = &cset->threaded_csets;
+> +		csi->tcset_head = &cset->threaded_csets;
+> +		csi->tcset_pos = &cset->threaded_csets;
+>   	}
+>   
+>   	return cset;
+> @@ -5417,9 +5418,9 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
+>   		 * freed.
+>   		 */
+>   		css_task_iter_clear_cur_cset(it);
+> -		if (it->cur_dcset) {
+> -			put_css_set_locked(it->cur_dcset);
+> -			it->cur_dcset = NULL;
+> +		if (it->csi.cur_dcset) {
+> +			put_css_set_locked(it->csi.cur_dcset);
+> +			it->csi.cur_dcset = NULL;
+>   		}
+>   		return;
+>   	}
+> @@ -5441,15 +5442,15 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
+>   	 */
+>   	css_task_iter_clear_cur_cset(it);
+>   	get_css_set(cset);
+> -	it->cur_cset = cset;
+> -	list_add(&it->iters_node, &cset->task_iters);
+> +	it->csi.cur_cset = cset;
+> +	list_add(&it->csi.iters_node, &cset->task_iters);
+>   
+>   	/*
+>   	 * Start on ->tasks whether it has tasks or not. css_task_iter_advance()
+>   	 * moves on from an empty list like it does from one it is done with.
+>   	 */
+>   	it->cur_tasks_head = &cset->tasks;
+> -	it->task_pos = it->cur_tasks_head->next;
+> +	it->csi.pos = it->cur_tasks_head->next;
+>   }
+>   
+>   static void css_task_iter_skip(struct css_task_iter *it,
+> @@ -5457,8 +5458,8 @@ static void css_task_iter_skip(struct css_task_iter *it,
+>   {
+>   	lockdep_assert_held(&css_set_lock);
+>   
+> -	if (it->task_pos == &task->cg_list)
+> -		it->task_pos = it->task_pos->next;
+> +	if (it->csi.pos == &task->cg_list)
+> +		it->csi.pos = it->csi.pos->next;
+>   }
+>   
+>   /**
+> @@ -5468,7 +5469,7 @@ static void css_task_iter_skip(struct css_task_iter *it,
+>    * Return the next task which @it should visit and move @it past it, or %NULL if
+>    * the walk is over.
+>    *
+> - * ->task_pos is the next entry to look at. It isn't looked at until this
+> + * ->csi.pos is the next entry to look at. It isn't looked at until this
+>    * function gets to it, so it may be a task which is going to be filtered out or
+>    * the head of a list which @it is done with. This is what allows
+>    * css_task_iter_skip() to just move it to the next entry.
+> @@ -5479,28 +5480,28 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
+>   
+>   	lockdep_assert_held(&css_set_lock);
+>   repeat:
+> -	if (!it->task_pos)
+> +	if (!it->csi.pos)
+>   		return NULL;
+>   
+>   	/*
+>   	 * We go through cset tasks, mg_tasks and dying_tasks, when consumed we
+>   	 * move onto the next cset.
+>   	 */
+> -	if (it->task_pos == &it->cur_cset->tasks) {
+> -		it->cur_tasks_head = &it->cur_cset->mg_tasks;
+> -		it->task_pos = it->cur_tasks_head->next;
+> +	if (it->csi.pos == &it->csi.cur_cset->tasks) {
+> +		it->cur_tasks_head = &it->csi.cur_cset->mg_tasks;
+> +		it->csi.pos = it->cur_tasks_head->next;
+>   	}
+> -	if (it->task_pos == &it->cur_cset->mg_tasks) {
+> -		it->cur_tasks_head = &it->cur_cset->dying_tasks;
+> -		it->task_pos = it->cur_tasks_head->next;
+> +	if (it->csi.pos == &it->csi.cur_cset->mg_tasks) {
+> +		it->cur_tasks_head = &it->csi.cur_cset->dying_tasks;
+> +		it->csi.pos = it->cur_tasks_head->next;
+>   	}
+> -	if (it->task_pos == &it->cur_cset->dying_tasks) {
+> +	if (it->csi.pos == &it->csi.cur_cset->dying_tasks) {
+>   		css_task_iter_advance_css_set(it);
+>   		goto repeat;
+>   	}
+>   
+> -	task = list_entry(it->task_pos, struct task_struct, cg_list);
+> -	it->task_pos = it->task_pos->next;
+> +	task = list_entry(it->csi.pos, struct task_struct, cg_list);
+> +	it->csi.pos = it->csi.pos->next;
+>   
+>   	/*
+>   	 * Hide tasks that are exiting but not yet removed by default. Keep
+> @@ -5517,12 +5518,12 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
+>   			goto repeat;
+>   
+>   		/* and dying leaders w/o live member threads */
+> -		if (it->cur_tasks_head == &it->cur_cset->dying_tasks &&
+> +		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks &&
+>   		    !atomic_read(&task->signal->live))
+>   			goto repeat;
+>   	} else {
+>   		/* skip all dying ones */
+> -		if (it->cur_tasks_head == &it->cur_cset->dying_tasks)
+> +		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks)
+>   			goto repeat;
+>   	}
+>   
+> @@ -5549,15 +5550,15 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+>   
+>   	spin_lock_irqsave(&css_set_lock, irqflags);
+>   
+> -	it->ss = css->ss;
+> +	it->csi.ss = css->ss;
+>   	it->flags = flags;
+>   
+> -	if (CGROUP_HAS_SUBSYS_CONFIG && it->ss)
+> -		it->cset_pos = &css->cgroup->e_csets[css->ss->id];
+> +	if (CGROUP_HAS_SUBSYS_CONFIG && it->csi.ss)
+> +		it->csi.cset_pos = &css->cgroup->e_csets[css->ss->id];
+>   	else
+> -		it->cset_pos = &css->cgroup->cset_links;
+> +		it->csi.cset_pos = &css->cgroup->cset_links;
+>   
+> -	it->cset_head = it->cset_pos;
+> +	it->csi.cset_head = it->csi.cset_pos;
+>   
+>   	css_task_iter_advance_css_set(it);
+>   
+> @@ -5608,14 +5609,14 @@ void css_task_iter_end(struct css_task_iter *it)
+>   {
+>   	unsigned long irqflags;
+>   
+> -	if (it->cur_cset) {
+> +	if (it->csi.cur_cset) {
+>   		spin_lock_irqsave(&css_set_lock, irqflags);
+>   		css_task_iter_clear_cur_cset(it);
+>   		spin_unlock_irqrestore(&css_set_lock, irqflags);
+>   	}
+>   
+> -	if (it->cur_dcset)
+> -		put_css_set(it->cur_dcset);
+> +	if (it->csi.cur_dcset)
+> +		put_css_set(it->csi.cur_dcset);
+>   
+>   	if (it->cur_task)
+>   		put_task_struct(it->cur_task);
+
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Thanks.
+
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+Best regards
+Ridong
+
