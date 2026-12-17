@@ -1,65 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.240
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797481049;
-	b=sH2Gmqz84+/vSXRnI3mZ2e6qDkrRFNOSou6Lpi/3u5Jv5NW+hzLTHCgcquh+PwQ8KyQ1
-	 I+cQGSAdFuexKVNsT17jgBr9ht/MnwtSUbRWvNk6jR65AEHJUAfgR8TyCIxQo+0JgPeli
-	 KZdkDCmnYVMG9vy/ENxKTPxvcoZ+X9vI9F1sKGyB/L82CzhUrdsDslpCIi8Yq4dotz+Ru
-	 6LZ8zPLV1hUlrVqW2DwWQvAiC7i+bzSEp/37wqelg7PncWg6pAQ7HyRHuuPbkPoTL56Bm
-	 1IJVzX9Rwqh63iZ5KpJmTkCe2k9FIzulttCtr3vRZY44o8QQ/uVnW9hXEZLMwCZShPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797481049;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=d+evjXKUOaVwo6z/SaQsLP32SMHOH93Ulxy6IswbNgY=;
-	b=yokk62//JmzsmQ8ayh1aoBwzWhYGmJq9UcjW+VVkoqkHAl7gUupCMveRntphb6SI+8Y2
-	 4fX+qjpUTBIXm/TbqcMz2lRa6kM+NPwEaDWAzg00fE/LyJROnVga141AsGyBIpMcHQVzn
-	 lFzO3oniR9b5Pd00CqztAykoqpc+UfvD+s1/rOP9GxhtU76hpBY01e67mSXtfnJ0rYh1Y
-	 Mf7Gh4GqSjP/uZ7MIHMijFWEDRgJ6wc1c2oTchTm8edwjyfj9K8pMalg2zfi2JYIASs8M
-	 YJ8laAKdZxjV+WlGfp3R0KCF/Lm9mVQHVIfFezXWsmrYHpBrqMpSpXsdCm9xppcvxVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lRGU0fDO;
-	arc=none smtp.remote-ip=91.218.175.240
-Received: from mta0.migadu.com (out-240.mta0.migadu.com [91.218.175.240])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797481045;
+	b=LLsm0l86nit3JAqWa6AtRvxmCzOuUoBHHsOnojWN6SCDpaviYb4bf+bS83VfuCy4NryB
+	 gEV4qWFAdsDvxc/pNz64DZ8/SyuK6lGaiCpsLTfoe/kQwN/M+GA8BB15AmJvUZgrpDnCm
+	 8XEBmoxKcOsZ0e+RG/oJ6d0aO263EniKU8yj3ui4yyfhP4l9LkMEUw9CLXhJbW7qNXtTa
+	 ivPbSb4YyEon5rLXjnnGhlje+qZFehHXLfXKRDWLmPsYUWcnqzeGlTbQKKskTkOzgZ1YX
+	 rCf+303M97I3PUhHVufeYYZ6vs5QlLlmEMAvVvUu4D1/Qn7dhgrrsn4TkW5DtHLI0+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797481045;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KuEYAh943PyuniSGMtrFT+0Vbf/XfyYRgDtaoQBunXg=;
+	b=gfK4mAvMoO9KZLRrURRepuQPjEE6CoD0JtzsNS4UTR4qDijteX7QZonOJCnqYvF+M0f/
+	 x0v7RTtDzBhbfExFT/UBszM2Y59bY6sm1QGn21OtHDdXz1WQ+QwYplzU9xOy/pGvvTN3r
+	 dRwGckSiJvoYEg/vpEd5JANnvCquSemFhBEHLF/DJR33+zPSeHZBPtdq5GVaK/2uk2bJu
+	 POiSSoJiOe3TBc1HznND/oArRFz/eL6ajVhtLErGmwQFyQQYckrrencT+BOoUbp5pZEaC
+	 tGoh5hh7eCQ4/SSSZddv6fWA8/T4hxi0pC/339S04fikPXjPA2QxN++H0US7uCApdxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=processmission.com;
+	spf=pass smtp.mailfrom=processmission.com;
+	dkim=pass header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=KyLTTrCs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.112
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023112.outbound.protection.outlook.com [40.107.44.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD343606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:17:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD343606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B7A606A31D;
+	Thu, 17 Dec 2026 04:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0B7A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=processmission.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=processmission.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lRGU0fDO
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=W4YOgNHLaD1EBEnsDhZkHQXsSM/MlpIEaCurH9/hB+A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797481046; v=1; x=1798085846;
- b=lRGU0fDOMPitEb96s6P8KR9FzK41GN/XJPJscNJ/uxq/lp/6qu3h0+QR3t+Q/5h52rB1lwIo
- f6qka9h5UHk1ZCz1HncZbdn/csH1ZJRzRerj+9NisEvjK2Tajv/c7ClGtMn9xAy8p/HQLEDpXZe
- GfoaShdvsxx0WS/m3R/LdtdM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 361facf7fce424a6;
-	Thu, 17 Dec 2026 04:17:25 +0000
-X-Mizu-Trace-ID: 361facf7fce424a6
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 17 Dec 2026 04:17:15 +0000
-From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v3 0/2] iio: chemical: Add driver and bindings for acd10
-Message-ID: <20261217041715.GA2070727@u5ce4748bae3b54.ant.amazon.com>
-References: <cover.1796958811.git.akhilesh.patil@linux.dev>
- <20261213033954.06af8851@jic23-hlaptop>
+	dkim=pass (2048-bit key, unprotected) header.d=processmission.com header.i=@processmission.com header.a=rsa-sha256 header.s=selector1 header.b=KyLTTrCs
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BMLZBu+h05Oo/nzHYFPE78LmynyD5wQruHI9RHOJ1ocQ55YMHyLWUkxvI9z8pYzDq/eRags0/Y/22rFvEh4Ah07lr4gOrdT2oyfqwaAjLkmjFf9Skm79NMnEqY65ziEWAMkmlnztG/eQjUawr9KZ3RO5hc7KhrTKNrL863G3jxVr2MRk4TU5O/nI8nrNvGkW8984PxvAB1a+FaPdCw5AoMEkOngXzcRDIfTlcsC4KHMaIx5x1E0MFy8qc2FdYgsAxUX0bdMeVq11QY8FqQOP8nXbAVd685a4XoejdTb4G8kmRbrXj83zyExSRdqSYAWhGjGoA01jT3DXv88dr5Q8Jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KuEYAh943PyuniSGMtrFT+0Vbf/XfyYRgDtaoQBunXg=;
+ b=wF7oCFV/sOIYOA92x/jrEVv7UoFDlGLhjOw92r5DEcqT66/mrKmiIl+EkY3UXfydVaevmfi3LTrga8V+EiNepLx9f6sKIAJQO11wCzZj6LhHHqRfzT9DMfmZ+j4AzqNxKHgRZAzHs063sFTd8jiRYCQiRDEMma0gov89ML14R0shEduYAasvCnXBzFP3YZRqad7sBv41GU86x1b3duZcV8kPo6gvIATgkQ7iFuS9K2M0IcNtXpt8IBtOjUFpp2EtjeUszmM0AP+1tpKsNE4x35+BVJWDQNNPcpxcmIEKmG/KY5DcLRhOYFYvERK7XV95uGgVvksuSYE5fQajYhXf5Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=processmission.com; dmarc=pass action=none
+ header.from=processmission.com; dkim=pass header.d=processmission.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KuEYAh943PyuniSGMtrFT+0Vbf/XfyYRgDtaoQBunXg=;
+ b=KyLTTrCsms2WHBKWVbYKhsrZPlXver5PpDvKwdWnZ6t70GrLtIwfor5w8ImULqUREoMfYRA18H/fIDpX/tKeS5gWPSGXFj7qBjBBpfZphoLc8CIsVZZClZtAgYh0qN8/IaGWGZ2dSaOMyorDPiTLE73jush48xmWN2l/PYTdffTuw9+5PecNEqWC10WNIA+GxFhIME7mQcGaa7vKKkSx/tiwCZxz4QehJgmT1/7rGKJrKJW0ESqHCLyb4R9GENz+FdEHOB4tyHUhuorto7kC8mtPj/F+7RNe92aqMXFIW9wBTXufz2S91nUXUluvvqqlhAKwLvnTFw6w8+IeNp64dQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=processmission.com;
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com (2603:1096:405:3d0::15)
+ by KUXPR02MB9432.apcprd02.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 04:17:20 +0000
+Received: from TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934]) by TYNPR02MB9351.apcprd02.prod.outlook.com
+ ([fe80::e5f3:5fb7:3d29:5934%3]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 04:17:19 +0000
+From: Chao Liu <chao.liu@processmission.com>
+To: Weijie Yuan <wy@wyuan.org>
+Cc: Chao Liu <chao.liu@processmission.com>,
+	Ronghan Yu <dDostalker@foxmail.com>,
+	alexs@kernel.org,
+	si.yanteng@linux.dev,
+	dzm91@hust.edu.cn,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] docs/zh_CN: translate admin-guide/perf-security.rst
+Date: Thu, 17 Dec 2026 12:17:02 +0800
+Message-ID: <20261217041703.45779-1-chao.liu@processmission.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <ayNXK8uSBeNvIb0_@wyuan.org>
+References:
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: PH7P222CA0030.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:510:33a::13) To TYNPR02MB9351.apcprd02.prod.outlook.com
+ (2603:1096:405:3d0::15)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,141 +102,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213033954.06af8851@jic23-hlaptop>
+X-MS-TrafficTypeDiagnostic: TYNPR02MB9351:EE_|KUXPR02MB9432:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 6eaf6480-3c05-4a04-8f3c-a3d37f7015b1
+request-id: fa715928-08c0-45a1-2fc1-08df5bf4a411
+X-MS-Office365-Filtering-Correlation-Id: fa715928-08c0-45a1-2fc1-08df5bf4a411
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|56012099006|261009223027099003|18002099003|22082099003|260925022911599003|260925021311599003|260925021911599003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	sy8lTHdlI76C/vs4oF9dcMPFM6XyxU4jyhPooM26gSWKidoLOoegp8sPa4fwtRLqGNSscCP/fxRkPHE6oKEz0VLQ3a2+1rnRw/hgJOyxua8HDXwh+mLOtJxZram6ZznPm7zurgsaVQDFUy0LgAvQ0nP5YWpNP0OTOcCKbAi9k34O7xSF31slg2HUBqQLGanqkT65GYmxal/kHo+q8pF4GdTWVin4whdwjpVTEabnPlL4KO7Z085GwsURPkHkolA+17XAw0dCdDMfPffRQ0mHq2T51FQS/idjxQOEttOyKj/pvLc9ghdWgegkhGOUbhtUs8/bhmV/MSLVe4DQB9P/9vlB4xCY/Eo193tEJFTzJo3hKP0jWPMeQIRATgSulvdT2I42qcomw+YY2AAoen4zVCLFMIwyQIKbtelRt/cthxqM+JVQog+ff+NL9qwKxfhC+RLPxg3fTjunVCR2gAAHL+A16IrfaXNz4fPAsvwPS2svxMMSjMdC+Mz0/arFXsJJtOHCI6F8AJl6wK0HYQyJcV3gLP43LXeOhPlPvR2g+lAehBMzIyHHvB9Nev+oR1qEyiemB2SDJu/3pFoMuFFiBHFB4j4cNe2hDosXruL4t3QeKrXJ0mTSfvD2jUT0842j
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(56012099006)(261009223027099003)(18002099003)(22082099003)(260925022911599003)(260925021311599003)(260925021911599003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cU1mR2xta0JWMVl5WnJtWldwbGZkZXo3UWt3TlpnQ0d5L0VseVZRMDRxV1Vs?=
+ =?utf-8?B?Nng3R3labldxOGhRZHA1WEpiS1pvd2w1WlB0d21XU0txT0tXaXhHMEk2U005?=
+ =?utf-8?B?NFhUYzhKVnhBWEN1anZYWVJKRHBlVENRNkFDbHpkc1BZM01XQjhkU3Y1OFZY?=
+ =?utf-8?B?NUlFMWM1WDhiUUpFdzM5KytHdTdveWx2VnZheVM2ZjJkOXNMNDNjdWFQeUVu?=
+ =?utf-8?B?MVUyUXBnaDRtVGZ5SE90Vmhtd0UzaGNtSkttajZqYjFpaUpORmxzOHkvQUE4?=
+ =?utf-8?B?V0M2Sy94aGpya0xYdUFmZWI3bFhuVDJjejM2SVNxOFh1eWtVV0xoanlZUC9p?=
+ =?utf-8?B?Q3dDVGw4eHpybzNpTklaZisvMzZoTWpRdEhvZ0ZnWmoyOU1MMU1ILzdMUHZ6?=
+ =?utf-8?B?M2cyeTkyKzA5QW1sZWk1ejBxNGVFVkFxOVR4R0IvblFtd1hPeU9pUjkxdEQx?=
+ =?utf-8?B?STFoeElxd3BqUkYxQWY0N1cxS21jU3lTeldzd0ZMbXk2UWpJSmlmQ2wzR2l5?=
+ =?utf-8?B?TWIzd2lQb3BZRzRFSTZ4d3ZWL09YS1RGTE56bDY4Tis1YUhZUHl1aFNEOHB1?=
+ =?utf-8?B?UEorbGR0Ym84Smh4dm0zeVZZcFJjSEhjSkpyZlNPTWFmczJvTUpsRDE2UTBh?=
+ =?utf-8?B?Q0RHL29jTTZGTHhzNjZqWEgzY3JFUTEzNUVsYnUvSHpEc053ZEFCOHBRWUFw?=
+ =?utf-8?B?Y2xqNXVXdHJpbzlCY1F5UDRObWY1MzliU1lVSVNSRk9QQVV0TWM5cGxaRm41?=
+ =?utf-8?B?ZWUvbjMvc0pkZlZQa0JDSVBnOWdJWXp6MVFHMjFHU2pHOXF0TzJFd1VXakE1?=
+ =?utf-8?B?KzVMK3c2NjQ4REVXMWI1b0ZmRHpsWERmd1NKL1dleHFmNFJUWEZTbERXanV4?=
+ =?utf-8?B?WUlIcDcySTczVTJMU25TZ0Z2Y2xma211QUtvMlN2R2FIeUdnSXZPWU5vRVY4?=
+ =?utf-8?B?V0l6K3dJcXVHNmVPMU5kNjAzeHZSMVRsVEk4ZUNmMVgrY2I0WnRLbDlyR1dO?=
+ =?utf-8?B?ZXdlMWxyWFVEdzBpWXZBQ0lINjE0TSsxMnVUMEJ5MDZhUS85djJtbzhQTk5n?=
+ =?utf-8?B?bzdEZ0hRTDh6V3pFTkhaZko4aGN4SmMyOFJUakRQbjYvbXN0QmJPV1VxN1dn?=
+ =?utf-8?B?c0t0SXRSMStJRkU3N29Xc0Q5RXF0a3V3T0RkeDFGQWRteHFuUWE4M2xXS2Iy?=
+ =?utf-8?B?aVZ5YmVXUEZ5Q3lVTUdQY2RHYURLaXI3TExYUkhYdkpLRi9EQjVpcjl4Tlpy?=
+ =?utf-8?B?dGhYcEYrWFRTR1BiT2J5ZGN6ZDB6N2NTdlZSNVdUdnlITkR3Wm4zclNnR1Zn?=
+ =?utf-8?B?K0RyWWdRaHNEc1lkOHNQVUphb3l1aC9kRnhjVy82c0IwelgraUx3bEh6Z1lo?=
+ =?utf-8?B?N2JKQVhHdlM3UVR6R21LaGdEdlp0M0VUNjh4MUgzZUp6akpYVFVodkw5MWg1?=
+ =?utf-8?B?SFBNbkU5aEZCeXZvQUhpOUFTdXNweElreXdoQjZCNmwvWDFhWkFXZWFzTlZO?=
+ =?utf-8?B?ZHE1M1JQeHJaanVneml4aFRFZkhwODA5eTB3ZG5PYmppeGIwUy9JMGgvbllF?=
+ =?utf-8?B?dGkwUnE2V0FmUTdZVkJoNWxjZWpOQUhnUzM5bC9XVEJRaStQSHl0NVNZRGN6?=
+ =?utf-8?B?SUhkUWRqODFLb1VGaDJhNkZ3cVpEdW5Lc1hGYnBlZ2xhVS9ONGwzaG5NVHdL?=
+ =?utf-8?B?UjdNTXRnZmQ3M1RhaVIzKzMwTlliR0Zsdzk4VlJVMnJwOG81TnhuZnFCcnFG?=
+ =?utf-8?B?blBFeGdITjJSRk9mSWh2WEFNRFZTUEpoV3VXRXJKbS9BTzRPL3NRL0Fsam02?=
+ =?utf-8?B?TTdFb05xeXZSTE1OVEk1OTFkWUV6YnY2ajhhL3owZ21kbDdERnk2K1R5RHNK?=
+ =?utf-8?B?cUg4YVNYQ1JNYmdsQmkxT3VPM2Ftdk4wTWtmVHpZeUFGNDFYa1Y3dStIaWxF?=
+ =?utf-8?B?QVdIa3E4WmlHZWM3S2tCcEJvY2ZQazZSWmxQNkJ5aC9zSjVKcTBnWnBYRHlh?=
+ =?utf-8?B?ZzNIYldHQ1BaQTkybGRxZHNQelBnc1hSV3BwQ2lPMFdsRk01OWJWMGxDYjh5?=
+ =?utf-8?B?a1NSOGdhQStmUXY2SGdDclgzTzFoc290ckZMbHVEM3NoQ3RMY09vUWg1T0ha?=
+ =?utf-8?B?clBtRzIvLzhLWmFQSHBIZnhFNm5PMTRwVWFaN0JCeThDRnZHWVBZK2p0bkxy?=
+ =?utf-8?B?YjBubG55K2xleFhzOXRiZ01aUUErQ1I5TkVydWw4Q3JoT2NFeG81b2s0c2Vj?=
+ =?utf-8?B?SXJGQnFTRmo3WmY2SGFCTHVROU1IZ1c4K3pGV0NTamZvSitDR3NOdlBwSEtS?=
+ =?utf-8?B?YlNEcWN5K0hnUWdUaytDampna0JUbERTQUJjSG9IcUg0d2dJQnpkdDNpS3M4?=
+ =?utf-8?Q?1P+qnAxPACtCIJ30=3D?=
+X-OriginatorOrg: processmission.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fa715928-08c0-45a1-2fc1-08df5bf4a411
+X-MS-Exchange-CrossTenant-AuthSource: TYNPR02MB9351.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 04:17:19.5190
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Sj3g1Qo30DJrYa03HHG885imwc1gfpKdWlPWRr2AbktZsXTtN1Q0zEGysM9+Y4ODvzIH+Hakf9gMmsOenFVgXqKbDEQPrr5EPV5GRQsAkjc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR02MB9432
 
-On Sun, Dec 13, 2026 at 03:39:54AM +0000, Jonathan Cameron wrote:
-> On Fri, 11 Dec 2026 04:11:55 +0000
-> Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
-> 
-> > This patch series adds support for Aosong ASAIR acd10 CO2 (Carbon
-> > dioxide) sensor driver in IIO subsystem. 
-> 
-> Sashiko raises a possible race
-> https://sashiko.dev/#/patchset/cover.1796958811.git.akhilesh.patil%40linux.dev
-> 
-> If that's wrong, then just reply here to say why.
-> I haven't looked into this one.
-> 
-> thanks,
-> 
-> Jonathan
+On Thu, 17 Dec 2026 11:29:47 +0800 Weijie Yuan <wy@wyuan.org> wrote:
 
-Sashiko had raised the same concern on v2.
-I had analyzed it at:
-https://lore.kernel.org/linux-iio/20261211035925.GA486261@u5ce4748bae3b54.ant.amazon.com/
-
-It will most likely raise the same on next revision - v4. 
-
-This race is theoretically possible, however timing window is very 
-narrow, and with my judgement it is very rare and less likely.
-So, according to me, it is - rare and self-recovering even if happens.
-
-There was a buffer overflow finding raised by sashiko on v1, that was 
-applicable and got fixed in v2.
-
-Regards,
-Akhilesh
-
+> On Thu, Dec 17, 2026 at 10:59:11AM +0800, Chao Liu wrote:
+> > > --- /dev/null
+> > > +++ b/Documentation/translations/zh_CN/admin-guide/perf-security.rst
+> > > @@ -0,0 +1,299 @@
+> > > +.. SPDX-License-Identifier: GPL-2.0
+> > > +.. include:: ../disclaimer-zh_CN.rst
+> > > +
+> > > +:Original: Documentation/admin-guide/perf-security.rst
+> > > +
+> > Miss '翻译' filed, please add it.
+> > 
+> >    :翻译:
+> > 
+> >        Ronghan Yu <dDostalker@foxmail.com>
 > 
-> > 
-> > Patch 1: Adds bindings for this hardware
-> > Patch 2: Adds driver code for acd10 under drivers/iio/chemical
-> > 
-> > Why new driver under iio/chemical ?
-> > I have checked existing chemical drivers from iio/chemical.
-> > Many of the drivers are for other vendors and are I2C based with
-> > different register layout. They do not match with serial interface of
-> > acd10 co2 sensor. ags02ma is the same vendor, but it is an I2C based 
-> > with a different protocol. There are few drivers with serial
-> > interface - scd30, pms7003, sps30, and mhz19b. however their framing,
-> > command positions, padding, checksum calculation, supported commands, reply etc,
-> > all differ from acd10. Given the above differences from existing drivers,
-> > it is my judgement to add a new driver for it.
-> > 
-> > Quick overview of acd10: 
-> > - This is CO2 sensor based on NDIR technology.
-> > - Can measure CO2 concentration up to 5000ppm
-> > - Supports serial interface over UART with 1200 baud rate. 
-> > 
-> > Datasheet: https://www.es.co.th/Schemetic/PDF/ACD10.PDF
-> > 
-> > Protocol: 
-> > acd10 defines 4 types of UART frames - read co2, get software version,
-> > get instrument number and set single point calibration.
-> > Frame format: fixed header, length of data, command code, Actual data,
-> > checksum. Response from the sensor follows same format. 
-> > Total length of each tx and rx frame for 4 commands is fixed and defined in
-> > the datasheet. Driver uses this information to write and read from
-> > sensor for each command over serdev interface.
-> > 
-> > Testing: 
-> > Driver is tested on Texas Instruments am62x sk board with sensor
-> > connected on UART5 on 40pin IO expander. Additional 3.3 to 5v
-> > bidirectional logic translator is used to interface with 3.3v IOs of
-> > am62x. Values are read using iio sysfs interface. Also I have blown into
-> > the sensor to observe sensor output increase due to CO2 in my exhale.
-> > Waveforms for read co2, get sw rev and get ins num commands are
-> > validated on logic analyzer. 
-> > 
-> > Slight deviation from datasheet: 
-> > For command get software version, datasheet mentions frame length of 16
-> > bytes including D11 reserved, however it is observed that sensor sends
-> > 15 bytes with length field 0xb (11 bytes of data), but actual data is 10
-> > bytes. Hence, this is handled in the driver.
-> > 
-> > Scope of this series:
-> > Driver supports reading co2, getting sw version and instrument number(serialnumber).
-> > As sensor serial protocol is fairly simple, I have intentionally kept receiver
-> > implementation simple. Single point calibration and preheat implementation is left for
-> > future contributions and are maked as TODO items in the driver file.
-> > 
-> > Changes in v3:
-> > - Removed <linux/mod_devicetable.h> as it is supposed to come from serdev
-> > - Coding standard/style changes: remove extra commas
-> > - Removed sw_rev[] member from driver state structure due to it's
-> >   limited usage.
-> > - Directly printed sw rev from drv_state buffer and printed it as %.10s
-> > - Made vcc-supply as required property in device tree bindings, updated
-> >   example accordingly. 
-> > - Split MAINTAINERS file entry between dt-bindings patch and driver
-> >   patch.
-> > - Reviewed AI tool Sashiko reports.
-> > - Link to v2:
-> >   https://lore.kernel.org/linux-iio/cover.1796211342.git.akhilesh.patil@linux.dev/ 
-> > 
-> > Changes in v2:
-> > - Fixed possibility of buffer overflow in acd10_receive_buf() by doing bound checks.
-> > - Added regulator support in driver.
-> > - Added missing MODULE_DEVICE_TABLE() for loadable kernel modules.
-> > - Dropped device.h from include files.
-> > - Initialized all enum acd10_cmds members explicitly.
-> > - Used __must_hold markings for acd10_serdev_transfer() mutex usage.
-> > - Protected functions acd10_get_sw_rev() and acd10_get_instrument_num() with mutex lock.
-> > - Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX wherever applicable.
-> > - Removed obvious comments from acd10_serdev_transfer().
-> > - Used dev_dbg() instead of dev_info() wherever applicable to avoid more bloated kernel logs.
-> > - Mapped instrument number to standard IIO ABI serialnumber and added sysfs attribute code to export it.
-> > - Used guard() instead of scoped_guard() inside acd10_read_raw()
-> > - Arranged _probe function's local variables as per reverse xmas tree convention.
-> > - Used sizeof(*drv_state) instead of sizeof(struct acd10_state) inside _probe function.
-> > - Used dev_err_probe() to handle err during probe wherever applicable.
-> > - Clean up of devm_iio_device_register() call from _probe function.
-> > - Added section "Why new driver" in cover letter of the patch series.
-> > - Link to v1: https://lore.kernel.org/linux-iio/cover.1795326744.git.akhilesh.patil@linux.dev/
-> > 
-> > Akhilesh Patil (2):
-> >   dt-bindings: iio: chemical: Add aosong acd10
-> >   iio: chemical: acd10: Add driver for ACD10 CO2 sensor
-> > 
-> >  .../bindings/iio/chemical/aosong,acd10.yaml   |  36 ++
-> >  MAINTAINERS                                   |   7 +
-> >  drivers/iio/chemical/Kconfig                  |  10 +
-> >  drivers/iio/chemical/Makefile                 |   3 +
-> >  drivers/iio/chemical/acd10.c                  | 384 ++++++++++++++++++
-> >  5 files changed, 440 insertions(+)
-> >  create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-> >  create mode 100644 drivers/iio/chemical/acd10.c
-> > 
+> Hi,
 > 
+> This requirement has been removed, see commit 644fa4ac4115 (docs/zh_CN:
+> remove Translator field in header template, 2026-11-30), but hasn't been
+> upstreamed yet :).
+ohh, understood. Thanks for the heads-up! :)
+> 
+> https://git.kernel.org/pub/scm/linux/kernel/git/alexs/linux.git/commit/?h=docs-next&id=644fa4ac41156cd9724363974bd96f8040dbdd67
+> 
+> Thanks.
+> 
+
+Sent using hkml (https://github.com/sjp38/hackermail)
