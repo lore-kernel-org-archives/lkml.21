@@ -1,71 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492587;
-	b=Tj82mlqIpHPBDLPazDTAZarbcHowvNkxyl6tejenqZYBhIBxVX4wQ4AiMx1xob4oMmRj
-	 0IvXHqBjEiD2mQBELPEZnej06csixHqKgDWmaYwgrGQUiVPmWSkL29Pxll41MwfvLlpVi
-	 WhZ1uC5HZ944h9aFeBvfzcjtUUvLMRH5rk3KInGP9axzCxJo3kNV9kDMG1ikspqH69ZqO
-	 uMzSGm5SXoFMVOvjiecpV7ETHGbI2bwGmFcQclf7UwGuLuw+ae5cNMwrjNVijthDNE2tL
-	 z3eAzS/lazXOulSG67Ra/D932OYTFfqqM26l/i+ksH1wWsBgQycTTegTKKE6FRhuh1w==
+	t=1797492607;
+	b=zCRwG6x1rqAIqvwkQmVUYbLndUWjpkKJkzkbIor9uLbKopt8jPRJEN3Auu6O6Ij6XqLH
+	 jcKLHOCuBLTDXzFiB4/c4tskYT6rScSgPvwZWDp18cfAYX2yrsDNfJH658PfgTnnL23x6
+	 +sYkx8L800mvo6SakpScGqa7Ro2eqMeHWI+qpu6X7RjnkXMxtfSAnG+BuKGEL9uH7ydC+
+	 CmW3gaTiZxktvwO+kRhPYu2n++yc0en6QdB/NRi/hs1DUAsdzmuYgIwsX97AGkwWJKLFf
+	 RMU9D8bwZnKfznkoxNEz+lrZrAGRlyriutCwO6IeU4wPZ9w9Q7kIY4l0LNX58/nzH5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492587;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=idC/vbO0jMFoxxx6E5p1fYn4zWli1u+UymIS21vnrxM=;
-	b=FIlxOpFgEC9EuDdf1f0w7rkTyg/p8ZG+Ld+6aDLVZ084uJ+NGVGQTs8p9CVVXatNQJJO
-	 SgHyBMS+Due/K8cEMg1f+JiDpA5dPWjZPvuzWgCQIyKtRw6E7NZy5ffR6TDxmIItg9+mD
-	 tpuCXZxWTv1XOdznFoU5PwMxJ+Awy4wvP9q3Al1mv8w37aMcpityqPs3ED/12WLDXA6pt
-	 TvdvW3/7qsf4fa71Eyzjmr173jRBURxw7ceVs4aHlR6v7k9odMEC3YUlNJ3eiDEEb4Xwy
-	 jK14QDdhPj5d2e3o6WJWtwGnvvouexnU8NSUyIFi1q1TZuyCnVXyvwrHTHqA+oui3OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492607;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ZQIDUpIbwBqzrJ8fdmxoZEKYFIkd1ukn8DxlKLc9OIM=;
+	b=BeeFPHBHWPRBa+cilI8dUEYPd2Twz/0Rx9ynADghzrWArh55Sm5PIpu+AV0g4X3M5abu
+	 64Ta1h/OrTi68Bd63h4J7OrxOo4ZLXXBKk3hvXepUCUacScFNg8ClXyZg9c5qPxHT2J5P
+	 s6vIeiaOnETbjZWT+IytvLxl46I7S3vXkKv2PwQ1166QLdsRt5B3APkkCmWjnoA1Ha1dA
+	 7aRHYuZpPU5OJIZq4C8v70FmWDA5fFTKN/amlQ1b2J7WiaajSjSNY7amoC6Dz/4iiyxaE
+	 3cwZj7nwzZOErDzKBGlV0uNPLs3yUvPNReHU5rNh0imQe/l56L9qHXoU0XDcBpkrWxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i2Joez6/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTEqloOl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B267606A32E;
-	Thu, 17 Dec 2026 07:29:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03360606A31D;
+	Thu, 17 Dec 2026 07:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2Joez6/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9483A1F00936;
-	Thu, 17 Dec 2026 07:29:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTEqloOl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53B241F00936;
+	Thu, 17 Dec 2026 07:30:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797492586;
-	bh=idC/vbO0jMFoxxx6E5p1fYn4zWli1u+UymIS21vnrxM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i2Joez6/PxpR9pQVTrJf9Ejl8nB84AlkSMBh64pEEom394jRj0rsXGLkcgYOQwW5I
-	 ouWcNmaJpbC1k1qmLuIhzRHYzmGx6bEZNwvhDR3wf1FI44PmbAfhfTvq+OGr0u55Ba
-	 JHuZnh8MVGMhXlHrixRy1xE5zP2vcRAWSdEIV/SfQh6djm3V3yrbPsnarMRL89/KVm
-	 s7zjwclR4A0lCySGhj6Behp8W6rnuN9FfW2gnMorxWYY/ZbDcrpsz806SwIrgKVLiI
-	 2Oh8z2sUC9gv3Y9rM1mIjX1yTyg1OGk1pk9tfj2rdn9V6/lkcuDKO2iw9ED/DJJKbZ
-	 fKySusMpY2nuw==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: achill@achill.org,
-	akpm@linux-foundation.org,
-	broonie@kernel.org,
-	conor@kernel.org,
-	f.fainelli@gmail.com,
-	hargar@microsoft.com,
-	jonathanh@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	lkft-triage@lists.linaro.org,
-	patches@kernelci.org,
-	patches@lists.linux.dev,
-	pavel@nabladev.com,
-	rwarsow@gmx.de,
-	shuah@kernel.org,
-	sr@sladewatkins.com,
-	stable@vger.kernel.org,
-	sudipm.mukherjee@gmail.com,
-	torvalds@linux-foundation.org,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
-Date: Thu, 17 Dec 2026 08:29:34 +0100
-Message-ID: <20261217072934.25742-1-ojeda@kernel.org>
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-References: <20261216145305.510565757@linuxfoundation.org>
+	s=k20260515; t=1797492606;
+	bh=ZQIDUpIbwBqzrJ8fdmxoZEKYFIkd1ukn8DxlKLc9OIM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KTEqloOl1D7eEz6nVzlgTyE8Wv9IRevU4efE1HwK9/ASUKDmiKEaj1vyTBhuuBe6V
+	 hW/XhfBMcAavQWLwBWWMO7NIlJVlMAny2SU/zZclsTzQVNGoz9oQZ5kv17Sql5kSnJ
+	 ZWbLHxPfc2Sm06zfnKVDN5udzdvpFSKHsG3lM6dQlUJvVHLvbKmjTlvhqqCFKbE7xw
+	 jY4DgppCb08RyjXA+dD+6T+IcKUwCYUQ7QwNXPohLzLAQKhkzBTq5qzXONRk08y89V
+	 colRAXlAlIbXAClQQXYKqyRf8xFIiC0SY/Tr8b//UfHhOCTf/XPiwN/Z6t1qSGgnaf
+	 kogAMjC1YxwIw==
+Date: Wed, 16 Dec 2026 23:30:04 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: Re: [PATCH v7 20/29] perf dso: Reuse resolved binary_type in unwind
+ and intel-pt
+Message-ID: <ayOPfFNwEmDZh4pf@google.com>
+References: <20261216210357.1287996-1-namhyung@kernel.org>
+ <20261216210357.1287996-21-namhyung@kernel.org>
+ <CAP-5=fVFrrdh_Kas2wUmmVimdFqT9Y1fVfPvjYtDwcuaCFUBsA@mail.gmail.com>
+ <ayNp4g674DqYt6G0@google.com>
+ <CAP-5=fVv+vVe4Y58Hw-dQ4rMSbpaxc0W-Gdq+VJeLgvBsr7jCA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,24 +68,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fVv+vVe4Y58Hw-dQ4rMSbpaxc0W-Gdq+VJeLgvBsr7jCA@mail.gmail.com>
 
-On Wed, 16 Dec 2026 15:41:10 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
->
-> This is the start of the stable review cycle for the 6.12.123 release.
-> There are 747 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+On Wed, Dec 16, 2026 at 08:58:56PM -0800, Ian Rogers wrote:
+> On Wed, Dec 16, 2026 at 8:49 PM Namhyung Kim <namhyung@kernel.org> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 07:46:50PM -0800, Ian Rogers wrote:
+> > > On Wed, Dec 16, 2026 at 1:04 PM Namhyung Kim <namhyung@kernel.org> wrote:
+> > > >
+> > > > In __libunwind__find_proc_info(), resolve binary_type once via
+> > > > dso__find_binary_type() and pass it to read_unwind_spec_eh_frame(),
+> > > > unwind_spec_ehframe(), and read_unwind_spec_debug_frame() instead of
+> > > > calling dso__find_binary_type() repeatedly.
+> > > >
+> > > > In intel_pt_cache_size(), intel_pt_cache_add() runs after map__load()
+> > > > and dso__find_binary_type() have resolved binary_type, so read
+> > > > dso__binary_type() directly instead of re-checking
+> > > > dso__bintype_searched() via dso__find_binary_type().
+> > > >
+> > > > Tested-by: Alireza Haghdoost <haghdoost@uber.com>
+> > > > Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+> > > > ---
+> > > >  tools/perf/util/intel-pt.c         |  3 ++-
+> > > >  tools/perf/util/unwind-libunwind.c | 27 +++++++++++++++++----------
+> > > >  2 files changed, 19 insertions(+), 11 deletions(-)
+> > > >
+> > > > diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+> > > > index a7da72f79563786f..44ab9eb7e489b960 100644
+> > > > --- a/tools/perf/util/intel-pt.c
+> > > > +++ b/tools/perf/util/intel-pt.c
+> > > > @@ -585,7 +585,8 @@ static unsigned int intel_pt_cache_size(struct dso *dso,
+> > > >  {
+> > > >         off_t size;
+> > > >
+> > > > -       size = dso__data_size(dso, machine, dso__find_binary_type(dso));
+> > > > +       /* intel_pt_cache_add() runs after map__load() and dso__find_binary_type(). */
+> > > > +       size = dso__data_size(dso, machine, dso__binary_type(dso));
+> > >
+> > > So we're changing dso__find_binary_type to dso__binary_type, why not
+> > > just lazily compute the binary type? What happens when there is >1
+> > > binary type?
+> >
+> > dso__binary_type() is cheaper than dso__find_binary_type() and we know
+> > it's already computed at this point.
+> >
+> > Again, this is specific to *binary* type... sorry for the confusion.
 > 
-> Responses should be made by Fri, 18 Dec 2026 14:51:45 +0000.
-> Anything received after that time might be too late.
+> Don't all files contain binary data? :-) Is binary a synonym for text,
+> or code, .. is debug information not binary? I guess the naming is a
+> legacy thing, perhaps some kernel-doc could clarify this.
 
-Boot-tested under QEMU for Rust x86_64, arm64 and riscv64; built-tested
-for loongarch64:
+Yep, please see my comment in the patch 1.  I guess it used to have
+dso->binary_type only, then added ->symtab_type and ->dbginfo_type
+later.
 
-Tested-by: Miguel Ojeda <ojeda@kernel.org>
+There is a comment in the struct dso but it could be improved.
 
-Thanks!
+Thanks,
+Namhyung
 
-Cheers,
-Miguel
