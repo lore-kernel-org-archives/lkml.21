@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509057;
-	b=DJk50CmQVX7c/nievzeTrA4ioCYxhzazoGohgZ7+8k527jtp1XY7aMP/drGplSn66VNS
-	 ckhuODJXSulZRGIzJqukt6HsE8tp34O5D9Z1MXQyBdKc7dokiZ2nGbvpbBKS4Q2pXawgl
-	 4zUHjfKazZgP/rjl5J2H6iM4HYphQtZs+zw4wTau5atxWciiKcri0fcaAinrcFtFLskeT
-	 sO3pdS4KMOMEQ/RMc0OE1d8NlKrgvgmspRqHODqySJnVafw7smCL0654/WdWh+BNqTGbF
-	 x1N1cC1n9e8q47etCijQAO4tm5G4SGaQVclJPQT0+BB15rgFH6xr6gLOeqAz3FV4aQQ==
+	t=1797509087;
+	b=ZICUtR1I17cG0IX0hN2Ax3t8XOTJonuZnlJ2XwO4n78zUlRiTOFkOu2j2hwxsPLnHJLi
+	 gmXMLdXDdcCcYdjLFSN3rkLB854mmDKUvA5l/+KxQcyqluoebxGd9V7pLTAnkmZLnezQv
+	 jTyUg3Rb/ptnMHRunnmYLN0RpEhXvgwCnl8pSWyfZphDQSqxCwHt2cVn0wicdzjor8pLS
+	 2+Z6kXgOxbm3QIy9egGAjkJqDltL9zySYcqhVvfn+2HZZJ3s7dnqJvbmzlabnew9j77Ug
+	 xjaIm9tW5SJZpG3k+VPphFbtzeem70X+ZqYSElZdukDpCzJDW9Zf5JooSbu19Uy3+mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509057;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mEvm+FshtJdvPwEKDdkbHbz3u3Jstm5iJVhvpB0w/Bk=;
-	b=qkxKhDqDW89m3RkHRMk2LePcIy5gZ7/0u8+imTAnvZjFhXEDR0/YG6p9DcQs7HnBMnpt
-	 56nhhDdwtT1veGrK0OCn5IyqBIw9fCxl2AzlBkFwmd6kXhAC19CyYNfirGLMBDbppDZwf
-	 uUjRm7UHoh/A1MOZ+GS42PJzy5kXX5UsU8bl1gG8ps6EUDeUW55n0CoaacRCIN8bURFAI
-	 ZBUijHHDx1BkoVcDcf8Ck68AQzZt5ZD/tt655w/DgnpD2CR2S0bjJgyh7/IUOQuq2F3dd
-	 z6pmQve57e8IgDUleerMoyfjcf4ppB+2gj0KmnqZfnO/Rhju8wkcVrcj4Q/CGxBEOnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509087;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=zLpcBPHRZvUoCwT8GiUWBJgsPFSmYqjdHbdSngwn09Y=;
+	b=nj5vqsXio/GN3uhYNMFSSX9iwFc+RDe5MBa7MQbrfQpyIs7F7IsguUW8GkuZ24VO0WXY
+	 JT6xp0pilj2M9wQv5PFhr/rXkIMTj+ABSsWblP5rtZZGIeKqkatjLI1W6HRBKY0ksMpv8
+	 +Bqd6Oo8gYcCjcW8+5uxflM/fn1SK5dJXdJr+hCOmJuVwImCOSnaEjixfV57cDBnYksM4
+	 R4/Tw4Ym+lgkfyyWvOh6EYDt3KISlaDu72fgbggagh2Q0BvW6ZJjl9s1FXX9TK04F/zRX
+	 hbSuw7ll2EPs84WTjnabJSqv0VODldfolbJ8YiIIL5FqSMEJYHyzaRUJVMNMwDvpsIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Il1ljScC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	arc=none smtp.remote-ip=211.20.114.72
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92C1606A31D;
-	Thu, 17 Dec 2026 12:04:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Il1ljScC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C72B1F00936;
-	Thu, 17 Dec 2026 12:04:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797509056;
-	bh=mEvm+FshtJdvPwEKDdkbHbz3u3Jstm5iJVhvpB0w/Bk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Il1ljScCkU/FFFj04kLsxAUbDB2rt4fQ/ktPG3wLk7rFYsZIpsY14rGVFej/DwOO6
-	 VO8foa6pTvSlldyJjKE2GEbHU8iXIrcsFN3qZux+MPnC2n0LORPCjvy71ypuD0dydQ
-	 FRcaMWStMHHm5cUEcgCpzsLGJlDu8gYlSWb0TqUOkbh1QWcNdihmQ9C4d8WbvXHCyM
-	 meUmqIFqh5hwoQvu018SXcQXxWnU/T+n7xocj2uoK65wsAcFkQHJ77JQaAtkeOKxT4
-	 qBlN3VL2E9EM7l8KXiuwJ/0oMDS5i1BxmXqaYSMxmEEqeh3kmOQy86tKLVvsMqKMil
-	 h4SX/ui1v+KCQ==
-Date: Thu, 17 Dec 2026 12:04:11 +0000
-From: Simon Horman <horms@kernel.org>
-To: Ramakrishna Koduri <ramakrishna.koduri@broadcom.com>
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, andrew+netdev@lunn.ch, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, vsrama-krishna.nemani@broadcom.com,
-	vikas.gupta@broadcom.com, bhargava.marreddy@broadcom.com,
-	ajit.khaparde@broadcom.com, mkubecek@suse.cz
-Subject: Re: [PATCH net-next v2 0/3] bnge: Add ethtool register dump support
-Message-ID: <20261217120411.GS192805@horms.kernel.org>
-References: <20261211043201.170957-1-ramakrishna.koduri@broadcom.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B38606A31D;
+	Thu, 17 Dec 2026 12:04:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38B38606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Thu, 17 Dec
+ 2026 20:04:37 +0800
+Received: from aspeed-fw03.aspeed.com (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Thu, 17 Dec 2026 20:04:37 +0800
+From: Cooper Huang <cooper_huang@aspeedtech.com>
+To: Mo Elbadry <elbadrym@google.com>
+CC: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>,
+	=?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>, Mark Brown
+	<broonie@kernel.org>, Joel Stanley <joel@jms.id.au>, Andrew Jeffery
+	<andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>, "Billy
+ Tsai" <billy_tsai@aspeedtech.com>, <linux-spi@vger.kernel.org>,
+	<linux-aspeed@lists.ozlabs.org>, <openbmc@lists.ozlabs.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 1/2] spi: aspeed: Iterate HCLK dividers from fastest to slowest during calibration
+Date: Thu, 17 Dec 2026 20:04:23 +0800
+Message-ID: <20261217120423.2075873-1-cooper_huang@aspeedtech.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <1797369397.series_1_spi_aspeed.01.elbadrym@google.com>
+References: <1797369397.series_1_spi_aspeed.cover.elbadrym@google.com> <1797369397.series_1_spi_aspeed.01.elbadrym@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,58 +60,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211043201.170957-1-ramakrishna.koduri@broadcom.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On Thu, Dec 10, 2026 at 10:31:58PM -0600, Ramakrishna Koduri wrote:
-> Hi,
-> 
-> This patch series adds ethtool register dump support (`ethtool -d`) for
-> the Broadcom BNGE Ethernet driver by implementing the `.get_regs` and
-> `.get_regs_len` ethtool callbacks.
-> 
-> Patch 1 adds the HSI definitions. Patch 2 dumps the PXP registers and
-> the extended PCIe statistics. Patch 3 adds the adaptive QoS RX/TX MBUF
-> counters.
-> 
-> The dump buffer is laid out as follows:
-> 
->   Dump offset         Size   Content
->   0x0000 - 0x310f   0x3110   PXP registers
->   0x3110 - 0x3347    0x238   PCIe statistics
->   0x3800 - 0x3877     0x78   Adaptive QoS RX MBUF info
->   0x3878 - 0x38db     0x64   reserved, not written
->   0x38dc - 0x392b     0x50   Adaptive QoS TX MBUF info
-> 
-> ethtool_regs.version tells userspace which data is present, and each
-> version includes the data of the previous one: 0 is PXP registers only,
-> 1 to 3 add the PCIe statistics (96 bytes, up to 567 bytes, and the full
-> 568 bytes), and 4 adds the MBUF blocks.
-> 
-> A decoder for the bnge driver is being added to ethtool community separately.
-> 
-> v2:
->    Addressed comments from Sashiko
->    https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124100751.179270-1-ramakrishna.koduri%40broadcom.com
->    - Split the register dump patches into three: HSI definitions,
->      PXP and PCIe statistics, and the MBUF counters.
->    - Report version 4 only when the complete PCIe statistics (version 3)
->      were collected, so a version 4 dump always carries valid PCIe data.
->    - Copy the PCIe equalization time as one 64-bit little endian value,
->      as it is defined in the firmware interface.
->    - Describe the dump layout, the version rules and the reserved gap in
->      the commit messages.
-> 
-> v1: 
->    https://lore.kernel.org/netdev/20261124100751.179270-1-ramakrishna.koduri@broadcom.com/
-> 
-> Ramakrishna Koduri (3):
->   bnge: Add HSI definitions for register dump
->   bnge: Register dump support for extended PCIe statistics
->   bnge: Register dump support for adaptive QoS TX/RX MBUF counters
+Hi Mo,
 
-For the series:
+Thanks for working on this, and for the detailed analysis. Stopping at
+the first good divider is the right fix, and we have the same change in
+our tree.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+On Tue, Dec 15, 2026 at 09:16:38PM +0000, Mo Elbadry wrote:
+> In addition, on AST2400/AST2500 (aspeed_spi_calibrate()), a subsequent
+> failing faster divider leaves its last failed sweep value in the timing
+> register after a slower divider already succeeded. On AST2600/AST2700
+> platforms where aspeed_spi_ast2600_calibrate() performs a full 2D
+> HCLK/DI delay sweep, calibrating every slower divider performs 2x-4x as
+> many calibration sweeps (1-3 redundant divider sweeps) during controller
+> probe and delays kernel boot unnecessarily.
 
+I think the description of the register problem could be a bit more
+precise. The last failed sweep value is written to the field of the
+faster divider, which is not used afterwards, so it is harmless. The
+actual problem is the field of the slower divider: both
+aspeed_spi_calibrate() and aspeed_spi_ast2600_calibrate() start from
+fread_timing_val = 0 and write the whole timing register, so the sweep
+of the faster divider clears the field that was just calibrated for the
+slower one. If the faster divider then fails, the slower divider is
+used with a zero timing field.
+
+This also affects AST2600/AST2700, not only AST2400/AST2500. I could
+reproduce it on an AST2700 EVB (HCLK 200 MHz) with spi-max-frequency
+set to 100 MHz on both FMC flashes. HCLK/3 passes, then HCLK/2 fails at
+every point, and the driver ends up with:
+
+  ctl 0x406c0e41 (HCLK/3), timing 0x000000fd
+
+The HCLK/3 field is 0x00 (hcycle 0, no DI delay), which is a point that
+failed in the HCLK/3 sweep, while that sweep had selected 0x9c. With
+your patch the same board ends up with timing 0x00009c00, as expected.
+
+Would you mind updating the commit message along these lines in v2, and
+adding the following tag?
+
+Fixes: eeaec1ea05c0 ("spi: aspeed: Calibrate read timings")
+
+With that, please feel free to add:
+
+Reviewed-by: Cooper Huang <cooper_huang@aspeedtech.com>
+Tested-by: Cooper Huang <cooper_huang@aspeedtech.com> # AST2600 EVB, AST2700 EVB
+
+Thanks again,
+Cooper
