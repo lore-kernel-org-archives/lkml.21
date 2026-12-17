@@ -1,58 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505420;
-	b=4WUFIEJA6eV4HOtXKxemDV1d/JJlZ0j3QRWtjN+1BnhMo29AEx6Il8/icDmAdaw66dny
-	 xv63ed5WDc9EVbGahrJmHi+iDYx6FI/oc2vcSUmSLbLz4Gt0icr3TDs+o/PQPZ0wiAUbA
-	 7R8Wg7ObyHlPBTcGo1sDu+Ao87qL+FRP9dpqC/1u0I6G1yeE5wppDdCHYPP9RZctQrS7Y
-	 ooUmOjkbDGTOC3WPEF7p7OYArAyLTWRwYHzMgO3ZB8uuGxqMOBXZBsAl71qBDlLdThiAZ
-	 RGMH3y+8izqX8QxCJIHtJLw0vVPBmz3+ocXe0oQAif1bamZO9B6U4KPRib2Gw6uTyuw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505420;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
-	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=HThkCtjR+bjf/Vhi9vrFUqo3LCFDl1kS94n5SrPkeV4=;
-	b=bhM7hYD5jk4a1NwPCQmnzhdJhGzuZQbrvdXHaZ1R9JEXcdR2bxsEGWr3dAJGRqfUtKAa
-	 5KMylKBTogdoDypfMMZ8qZJp9jsfDLcohiyK/7FXyhrgLh3f3ArkgWJusJHaHlNp8fyfd
-	 oQbCCjZBiuDqsEfTaMQAborxRYqIzNOPw9zgus9aySiNq3WNSUzhviZF1zAfy3lsn79rd
-	 qS7XKiW2AjMjk2G9BkC8qdyrh6bJxGyxz8QZ93I2XEDjn3rW6GvtRuuAN71dTuDlY3Qv/
-	 80WgNsPHqNdtQKd8UFMIXYg7UXEwyq1/gVwnBZOHEG2jsoov978rtp63CZBkFty9P/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=m.fudan.edu.cn;
-	spf=pass smtp.mailfrom=m.fudan.edu.cn;
-	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=uSjh6KIh;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797505421;
+	b=JcX+44V9vFjfatVJiOfTZmRVDm7WmiFoMe0iZKot4jz4hgHRF1Dmcm9SVcgoyVLxsV7F
+	 71/z9htWLjsB+Vdkt9FANLRmolQrf+hZfGDoYIaTd4KaEJ+HwPatY3tLK46o8RZJh1taa
+	 IBEPe15YQPTu/BMO8Vg/9XDB0VTdvn+Xru7BeTIweM3ZQOTPaXCeee+uYBwV5SvXyA99A
+	 PXpWzJajkBZ8eTvbe5B3TJUDu3CNOSOjxW00uMm8Ai5ia/aqIeXOFdyK7vPrJGk9jv0Gb
+	 aSH6DnpB/f0sI3JhHpKRGFM0YZNUMtKA4fn+7XnYvm2H+dz+tkY6ye0trCzUJLCOM2A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505421;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/lvd6MGwGJBiMGrscWxbrd1iA8LBcmDaKuJCvalEYXQ=;
+	b=AI/2rPqwt2AyEhBNcRg6NZug5CdMXo+KdoFJQ181LnP+BNiso99HOgOUJhIk97lVsJGH
+	 G4a5q8GdHVTE2olEykhPL9v1CwpnaEZcO/OVH+YNoR4oqQb6eg+mL422QBsrY+5HxBDKY
+	 /ZQmxpF4YzD5i5EWKl5vtkKeQH1iMPKL/LFgevzj9gpVclJviNJsJfQY6Rz1wA0Mjp5GY
+	 iExdDXDJBVaAiw/Kq7+fGBXjxehsMIxOBAlrgplCfPDFI0lFqwOxVW7g0uIKodLmvjaU/
+	 4wtc2A8FT9AY6FQp/FSHkzddmCIcauL9yzkluH8S10EoxD9xM3QYpE8IijQ4h4EahfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="kw/Y2/8H";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.30
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013030.outbound.protection.outlook.com [40.93.201.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A73606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:03:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47A73606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41B4606A33E;
+	Thu, 17 Dec 2026 11:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B41B4606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=uSjh6KIh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
-	s=sorc2401; t=1797505365;
-	bh=HThkCtjR+bjf/Vhi9vrFUqo3LCFDl1kS94n5SrPkeV4=;
-	h=From:Mime-Version:Subject:Message-Id:Date:To;
-	b=uSjh6KIhmlDqQkDe/hWBLabnweohXj4X+iyHdMZKOKkrzcb2W5G9zWM1qZIAockXe
-	 ltlu/MKR4agejuDS9ioEeZS5kb2Jqaa3vr8t/0SwD26JZpZ/m1WJpBylR+z0pozhu0
-	 TsG/jSbvqg2J1JVJ5WeMk/yl/otT0V6+IYakI1dc=
-X-QQ-mid: esmtpsz21t1797505360t12e7fe2d
-X-QQ-Originating-IP: 7QXxvNne+Z04YnM3vNxgnDJCjKHWqEDv+ObMjRnVjDA=
-Received: from smtpclient.apple ( [202.120.234.212])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 17 Dec 2026 19:02:38 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 11478865340582935318
-From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kw/Y2/8H
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ww1uJ7UVKECoRZ12HvHCprY1LBRkqcU/DcvxSvPbG745A0UA5GSGtepUMEI3Pt93G5XK1XVC0gYYt7Ig4M8DsYXCF4AUhmlXj7takTM0tLRaRm2rKfln5/aZTlXeZ/CjbdRzosvPIhE4sL7Du8CwdXG7lFyCO5ki8HSs9N2yWyNstJgpbsIoERZDb9FW3DibKrxcKetDm5e6g9nCASkLHVlH0kqalDGQG2e0PlReV2oHCi4xZeOV5lN2KyElB57XB/ft2YZR1kPuoaVGe4f6slDKt8aAJa2RoUP4azN3OiOsb6MnxuY1Gekgihi+wt0hjH/Zpy/sovGgRG7k6KgrWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/lvd6MGwGJBiMGrscWxbrd1iA8LBcmDaKuJCvalEYXQ=;
+ b=WAJs8/75M4+g6IAkywaf0mDvjObxmSKDasjlvctNUa1vWgHd9I/VtAyhLvbsW7Ot8MQz6OZRWbqRxIgBfv8Fkgh0jis0TVB49ykOZe8hGi+OHxZ1a/pClbP0gd4kAhfDFr6qZ79QF8l7KPhu3GKiY70fyaUWK9HwXdvlOjV9YQpILcy873xwWVgzawsl9QPMP4Y+TQ7GJqSlTrhH1hQBLRKXRVL/1ZjxkKonLdGNeBrPDGdPcamtvqsJKRrktjCj/5EFJ6BamjH0WM2OUPliN0p28KE1fGz+sWYF5mNKDvxM6sK1HUgOX6LJgPHMKs2fNMr/I8X3dXK7jQrIP9HeOg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/lvd6MGwGJBiMGrscWxbrd1iA8LBcmDaKuJCvalEYXQ=;
+ b=kw/Y2/8HYZsa2LOf84y1UxnTu2L1pkrSCLSvLGTS4VGmXFb9oAogmL611tllZOo1MopzvA/6nv7sbwtgXENkmRvRhlKfK0KR1mGJZai9kOTAKy8u+El6oAtF6lAi6+/fE1WeQDTPBHb7BbF+0yMFGnQLHLXj4Bs0wK6+rO/lu04=
+Received: from CH5P223CA0018.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:1f3::25)
+ by PH0PR12MB7012.namprd12.prod.outlook.com (2603:10b6:510:21c::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 11:03:33 +0000
+Received: from CH1PEPF0005BD5E.namprd02.prod.outlook.com
+ (2603:10b6:610:1f3:cafe::14) by CH5P223CA0018.outlook.office365.com
+ (2603:10b6:610:1f3::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 11:03:33 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CH1PEPF0005BD5E.mail.protection.outlook.com (10.167.244.247) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 11:03:33 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
+ 2026 05:03:30 -0600
+Received: from amd-System-Product-Name.amd.com (10.180.168.240) by
+ Satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57
+ via Frontend Transport; Thu, 17 Dec 2026 05:03:27 -0600
+From: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+To: <vkoul@kernel.org>
+CC: <yung-chuan.liao@linux.intel.com>, <pierre-louis.bossart@linux.dev>,
+	<Sunil-kumar.Dommati@amd.com>, <venkataprasad.potturu@amd.com>,
+	<Syed.SabaKareem@amd.com>, <Mario.Limonciello@amd.com>, <Poojitha.N@amd.com>,
+	<deep.harsora@dell.com>, <lee@kernel.org>, <Richard.Gong@amd.com>,
+	<linux-sound@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Vijendar
+ Mukunda" <Vijendar.Mukunda@amd.com>
+Subject: [PATCH v10 13/23] soundwire: amd: defer dev_set_drvdata() until after INIT_WORK()
+Date: Thu, 17 Dec 2026 16:25:55 +0530
+Message-ID: <20261217110108.3531886-14-Vijendar.Mukunda@amd.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
+References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,131 +112,69 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: [BUG] jfs: slab-use-after-free in dbFreeBits() via
- jfs_truncate_nolock() racing with jfs_reconfigure()
-Message-Id: <4B47E878-B379-4AD0-B6B9-AE0A6A18C9A2@m.fudan.edu.cn>
-Date: Thu, 17 Dec 2026 19:02:26 +0800
-Cc: jfs-discussion@lists.sourceforge.net,
- linux-kernel@vger.kernel.org
-To: Dave Kleikamp <shaggy@kernel.org>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: NDgMZBR9sMmak5g1Y0VYMCSh1wiphkLBpyjMsmC5HqjiDuoBNV/a4Xjk
-	bYRrmoS+FWa1NnI5lRzvmrDdHDFIaNH0RCom6wD0nPqYYrqs1mAgvXMEPssegfhkvoFsk3g
-	gfcDDH6BFqLnWFgkplEmUY7h2CrEPb6gi4ty4k00S2asED1eTbL95lgGx0V8iryrOjRGQBE
-	lEfGP/SgIQXpI4wu0JUawuJfL5sIISfQRsARxPtUeftrwPTMq5P14dZvDNJLMU1yJUg8VSH
-	u9+zF3deYpsWsIxOclxkznrZFqPGk2xIDmrroM3XaSn9Uoj9ktS2qZHhV6uBpZ35OC48HHt
-	b9qm1BhT4hOqx/4gvHihe7sdkACnHT1ZhApPMo7tURmedJABEC4mP8xaIunJ++MskjLWSPr
-	H0ejzihY2gtMdQy8fOun8iNLHhYzAe3NF4mUScAYN5kJV74WH0NGfLiom9gVUf9OXQi0v5h
-	XAJxELstW3AOXmbJb+HoTooqaBwqaRSvz8XGdmK/qdS+UGvTxvbddP1Zrk4gnhHhX8+O8WT
-	KZYRr+300WB1CxaaUEqd0kLdhWhtTbXfMcyN+NvB8NxI2tzKiKrk6Z2Y3+CJ+bpLMnRg+uB
-	d/W9R5Sd1bBiWQGhlRMM638vHyOxI9RC43oGQLMMFJVaht0ktHCO2BveXrg6+OECQNcOaWF
-	Gzm5THisL/MtZPS/zmRxw/VARo6/65INnUeR7PGPbNJ7xFLy+sNndKNnQ7QLcmVfHjzCbhk
-	MZaW6JZ2gq7MKrSOWlDMk0O1yTwUZaVZpPkPNVA56vLSi7nWBvtYpbkSu7Exr1SLGRGId5A
-	+etpPqnoqxZ/WK54jBAvp0GwzkzD5RjlBUzA225jsZJ5Nd7oFomIuZTvsQ/cYgYqqXvQ1Oh
-	bM2FhjpGIIsqOMWjqGm9dLC0MaGUqL3doIkCRYr5pYkZpt6xTvF6SCdIT5C9o/6DsRF+Qwu
-	lP4dSdw335WUZ8ZGJchOb7g4PPN7eor9XM0MEo6HVp6GM+W1uHj/+OsJt4Wn4cUe08mTdP/
-	ylHA4gh5Unt/aMqP4O
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD5E:EE_|PH0PR12MB7012:EE_
+X-MS-Office365-Filtering-Correlation-Id: e4d3aa25-25ff-46ae-fbc9-08df5c2d642b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|376014|1800799024|82310400026|22082099003|18002099003|10067099003|261021123027099003|261026121527099003|261021121427099003|261102123227099003|261009223027099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	MRSrjZvEaBNk5IZoXzn0OyhV0nAhP/dxgoEwVebtWxbUtj5Lk3vng4bTVdHLy8fB6f+3208iiuqGaiI/a43AnXqgGJtMuvaGpqk0Dn3A0UJy+Rn9iY8WKWABWJgW+E4TI1EMiBqgQm3r+oTjUTamaW6vNlN+OPGvi7fqzuZ+XX07qFz9gtpDYnVfXvYWAZBldNuszCsLXtt6eDlnmpLeTXwUrh6/KA0shWo+ftQgEJKMSb0Itq9SGyGCZWuLk1G6IsJBWfRwBKGogjzpg4AODAFHuo6mnOrseHIX3Ioehuyz3SfJ1eAXPfkUI7Q1zxLCgHr4ybTGz5hnRfY7F7arVVlybRRxIN1EwmuwoN3IIaX7V1qZQSzVygCKlhVKPbAq4aBaGudMN4h+89+NCDHRCzwhW+LU4x5GI4CgEgV+PDD1eYMzgrEhFuRG3m0WnNk+4PEd2us3T5CTYkLSz3cYBfl35DFdLnoMblPH3KhUgQw9DUvtNHE/6L/igirt5pTE3/Gen7OeAjuc4kh3dJLLcaIv6kWrzAuYlWF5Mu9D7OEIbk+It95aYCr/yPB2z8NDwq0PcXU5Jt0AoSiuUmDbsLWgtcdDxEFjsm8KY348fpDuh1o2sxT+7sUecg3YWxcpfswESeG09IJDjFUkZULKtg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(376014)(1800799024)(82310400026)(22082099003)(18002099003)(10067099003)(261021123027099003)(261026121527099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	nGmfYDN3NdO2d8iXuiiRBAgPyn8tv2wwiDtRpur6LDhU/iKGRmwd9d6JyQy7GGVi06xlZZdZkFgfq/mkQBf3kNP8rMM/BNGX57LIB4VCwJFvakZXbLCx4nCgqvb2gzpLJbRg4Tv23k+ofFy1IqjQHe9oDDDtNBWWlcVJd6SVuxUo4gUm2sXGlXC23YgWFKEZC/I6puAo3h5v8D8RKT4GrPx4bva/Rtg8USQdFOCkuQYObP/3hGe+GVE0UBsiblR8nYG0NfioJFbv3zVY+cHdG4RJfyjUngtUpwEONWe26zBy+ydZAmlaNvVZ7JWjATx9Q6hr0hjAf8tr+/P3uQ2Ul3pYsu3fB8vOrtMx+b0ljP8jvD53E4wpFLqLEuOM96QuliaeSMXY49T1TVOA9PzE9FbBU/EXx8aTWqrOtfi1d+vQt/0sMmWFdpt637fXCsQY
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:03:33.3224
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e4d3aa25-25ff-46ae-fbc9-08df5c2d642b
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH1PEPF0005BD5E.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7012
 
-Hi Dave,
+amd_sdw_manager_probe() called dev_set_drvdata() before initialising
+the amd_sdw_irq_thread and amd_sdw_work structures with INIT_WORK().
+An interrupt arriving in that window could call the IRQ handler which
+enqueues amd_sdw_irq_thread before the work struct is initialised,
+leading to undefined behaviour.
 
-While auditing the completeness of commit d6c1b3599b2f ("jfs: Fix uaf
-in dbFreeBits"), we found a remaining slab-use-after-free on struct
-bmap that still reproduces on linux-next (next-20261216, commit
-7689e5ba871e9f586cf016f475187f3a31f645bd).
+Move dev_set_drvdata() to after both INIT_WORK() calls to close the
+race window.
 
-Root cause
-----------
-Commit d6c1b3599b2f serialized jfs_ioc_trim() against remount by taking
-down_read(&sb->s_umount). However, another caller of dbFree() reaches
-JFS_SBI(sb)->bmap without holding sb->s_umount:
+Fixes: 65f93e4096a0 ("soundwire: amd: add SoundWire manager interrupt handling")
+Reported-by: Lee Jones <lee@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-9890e8dc-4b7d-44d3-bfb0-171dc421e28c
+Tested-by: Deep Harsora <deep.harsora@dell.com>
+Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+---
+ drivers/soundwire/amd_manager.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  do_ftruncate() -> jfs_truncate() -> jfs_truncate_nolock()
-    -> [COMMIT_Nolink / isReadOnly branch at fs/jfs/inode.c:393]
-    -> xtTruncate(0, ip, length, COMMIT_WMAP) -> txFreeMap()
-    -> dbFree() -> dbFreeDmap() -> dbFreeBits()
+diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
+index 3a827ea27bbc..1de913969c40 100644
+--- a/drivers/soundwire/amd_manager.c
++++ b/drivers/soundwire/amd_manager.c
+@@ -1255,9 +1255,9 @@ static int amd_sdw_manager_probe(struct platform_device *pdev)
+ 		sdw_bus_master_delete(&amd_manager->bus);
+ 		return ret;
+ 	}
+-	dev_set_drvdata(dev, amd_manager);
+ 	INIT_WORK(&amd_manager->amd_sdw_irq_thread, amd_sdw_irq_thread);
+ 	INIT_WORK(&amd_manager->amd_sdw_work, amd_sdw_update_slave_status_work);
++	dev_set_drvdata(dev, amd_manager);
+ 	return 0;
+ }
+ 
+-- 
+2.53.0
 
-When an open unlinked inode (COMMIT_Nolink) undergoes ftruncate()
-concurrently with a ro->rw remount (jfs_reconfigure() ->
-jfs_mount_rw(sb, 1)), dbUnmount() at fs/jfs/jfs_dmap.c:354 frees
-JFS_SBI(sb)->bmap while dbFreeBits() is locking BMAP_LOCK(bmp) at
-fs/jfs/jfs_dmap.c:2477.
-
-Environment
------------
-- Tree: linux-next next-20261216 =
-(7689e5ba871e9f586cf016f475187f3a31f645bd)
-- Arch: x86_64 (QEMU)
-- Relevant config: CONFIG_JFS_FS=3Dy, CONFIG_KASAN=3Dy,
-  CONFIG_BLK_DEV_LOOP=3Dy, CONFIG_MAGIC_SYSRQ=3Dy
-
-Decoded KASAN report
---------------------
-BUG: KASAN: slab-use-after-free in mutex_lock =
-(include/linux/instrumented.h:112 =
-include/linux/atomic/atomic-instrumented.h:4456 =
-kernel/locking/mutex.c:161 kernel/locking/mutex.c:318)
-Write of size 8 at addr ff1100000b817450 by task poc/252
-
-CPU: 1 UID: 0 PID: 252 Comm: poc Not tainted 7.4.0-rc7-next-20261216 #1 =
-PREEMPT(lazy)
-Call Trace:
- <TASK>
- dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
- print_address_description.constprop.0 (mm/kasan/report.c:378)
- print_report (mm/kasan/report.c:482)
- kasan_report (mm/kasan/report.c:595)
- kasan_check_range (mm/kasan/generic.c:194 mm/kasan/generic.c:200)
- __kasan_check_write (mm/kasan/shadow.c:37)
- mutex_lock (include/linux/instrumented.h:112 =
-include/linux/atomic/atomic-instrumented.h:4456 =
-kernel/locking/mutex.c:161 kernel/locking/mutex.c:318)
- dbFreeBits (fs/jfs/jfs_dmap.c:2477)
- dbFreeDmap (fs/jfs/jfs_dmap.c:2176)
- dbFree (fs/jfs/jfs_dmap.c:485)
- txFreeMap (fs/jfs/jfs_txnmgr.c:2517)
- xtTruncate (fs/jfs/jfs_xtree.c:2481)
- jfs_truncate_nolock (fs/jfs/inode.c:394)
- jfs_truncate (fs/jfs/inode.c:433)
- jfs_setattr (fs/jfs/file.c:122)
- notify_change (fs/attr.c:560)
- do_truncate (fs/open.c:68)
- do_ftruncate (fs/open.c:194)
- ksys_ftruncate (fs/open.c:206)
- __x64_sys_ftruncate (fs/open.c:211)
- </TASK>
-
-Allocated by task 249:
- dbMount (include/linux/slab.h:984 fs/jfs/jfs_dmap.c:251)
- jfs_mount_rw (fs/jfs/jfs_mount.c:248)
- jfs_reconfigure (fs/jfs/super.c:415)
- reconfigure_super (fs/super.c:1275)
- path_mount (fs/namespace.c:3709 fs/namespace.c:4500)
- __x64_sys_mount (fs/namespace.c:4521)
-
-Freed by task 254:
- dbUnmount (fs/jfs/jfs_dmap.c:354)
- jfs_mount_rw (fs/jfs/jfs_mount.c:247)
- jfs_reconfigure (fs/jfs/super.c:415)
- reconfigure_super (fs/super.c:1275)
- path_mount (fs/namespace.c:3709 fs/namespace.c:4500)
- __x64_sys_mount (fs/namespace.c:4521)
-
-The buggy address belongs to the object at ff1100000b817000
- which belongs to the cache kmalloc-part-06-2k of size 2048
-The buggy address is located 1104 bytes inside of
- freed 2048-byte region [ff1100000b817000, ff1100000b817800)
-
-Notes
------
-This issue was found with the assistance of automated testing / LLM
-analysis, and has been manually verified on linux-next. A standalone C
-reproducer and full .config are ready and can be shared privately with
-the maintainer upon request (or posted on-list if preferred).
-
-Best regards,
-Kun Hu=
