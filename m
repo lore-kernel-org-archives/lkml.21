@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494087;
-	b=bfpF5nDkHcHUHkUydjMCHPGL1OWeCTDaC2gTuLHuyQTMdJ1iAv23SlORe7ecETB9eAua
-	 K2NQHNi9a0c5iFaRyADcoZtiMvPMDxFHZX/coIDLR1Cx9220yZNRfO6qNfvev7jXbOiO2
-	 Scj36f1e4n5purVyvYfnbO6rxclnXs9jrGHQBawuCtbO/CMC/sHDDo5TahwX3H9S/QrhV
-	 9U0UFqiBog5FRW9XT9Qzza3w4H1X8v3TVKDUcZfGoD1hdLg40G/OFA3sNDWtA48JH2nwu
-	 1Y8lLHSwn4t0GOj6Afl8Ev2ajn1I0vhN3ULPZnwv84eQOFmil/83vkEsYnlXZtVg5mg==
+	t=1797494088;
+	b=227hYzCYHRAdmIQwTFm8e+gu1JtpzqGCY+1ZrTeJA4twxwkrKF/i83NguAoGvHSoOW+v
+	 aE7/ObzIdKMp/2BY4Xx7qsmnKCPF9sUOVS8LskyhGjlyknI4Dt1RtZ5ZcHLilxbyXp7cb
+	 3N8S48LjWn/QMt22KTC7p/vcFByUBexnYASOw07cEL8ylCVIq5OyZ2NdXlQNf71eB4bc9
+	 NGuV2qTH+dKsasWuQMqb70x6X48s10PGScIWhIXe+I63X14mL/ye7ofy0sav8oyQY10VZ
+	 g9nTgq2lz1+VPGlqs2ureuBqxSyrE3zyjQDyfGMERXSYW89vtw8FGIT8013hGFdyekA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494088;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cBSAUqgUVGPVEIJd+ykvVFH3DoRFhmMjw1NoL+jSO2g=;
-	b=ezd08C9ESb7ZgMmXyIvYLnRQYLsFGwnhM/NmSloqvxkFiBn4rilJS3ewHtkQ6ht22A6K
-	 9eRUPpRNEma6bt9ZDOuWP1JlCKXDxuC8CjEekufJ/1RzFVeUbU6ukK1Vz4pV99fmbXtf2
-	 IANLmv1VxCvaQPGeRCIPe+DJVozDrAVfcLyPQXm6B1G6rIX9/0haO9eRqt5QCfcLtO+4r
-	 i9Qgdzd+IAhfwfPyP6Vppm2F87B98s6+f/pg61uFCliHtPbLtWjhCU1dkQ43GAUVFmfYk
-	 ZO/74zPrNukPtXpDXobk1ob8rTblg3ZEJhl4xQPEP2dwWnINz0T0Lf3kdsRFUdoJd0g==
+	bh=UueysjaXpFOBVz+zPXCooszMXGTmUkuGm29TTK7NqhE=;
+	b=2eE7PCwZzr52QpemPZYte1nqivPJGainmx0kpbU1KnmEj5UNc1r0844cAwFNHaGTT9/i
+	 7p7dsSroYQ33zEu7nIEDbpxgLNKeU0P77HRa9mi922kRdr+xfOAEsQ5mU7OVj0TsaZ2c6
+	 lBaff7MbFqPw7jJypo/nGxJP3CGggMokuI491Kh68H5wgWxA8qgh8l5U4AL1amMWhw6u+
+	 7UxBuk2Uh/CGudjIGdxzVdoD3mf7YyaVgLMsL1SstB7MBw3+9gkGQL82sc3g1dtBSp98p
+	 jHpoaeB+qijZqslt2G0zT10Zp0V9libih5hucJF1K1wd9kzTGY611LKrqs9eiQDwW+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BF2aVw5f;
-	arc=none smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O6gb5k5p;
+	arc=none smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7125D606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D966606A33D
 	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:54:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7125D606A331
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D966606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BF2aVw5f
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso315880e87.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O6gb5k5p
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a0d969c4so318661e87.0
         for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:54:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797494085; x=1798098885; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cBSAUqgUVGPVEIJd+ykvVFH3DoRFhmMjw1NoL+jSO2g=;
-        b=BF2aVw5fMvLLX8xmXXJuQpGtMcEqDywS1FcRLjIjOm1N8cbAT2eC4sPMRKYTn+R+eW
-         Jv7r6jYqrAImtjCKsn90vw6RW8lIZpfzWyfBm/EovrP3vM99LJTJ2uBMwC3Fxwfhqs6U
-         EQ0vSfgW9Me0E8JMvLH/hVSaEYZqnEmJBo0mdIVZy4CzNrNyGsNO5FK3gIxDE5TR0Qm1
-         9ahEBZq7AgkxZCC+t5dKXjdyCoQ+bNviLEIjHs7/xod7KCBLSAnf9zFVzKy3hzqJ8WFv
-         MyrvF9MdS2TdZpcxcHLTpRsBTZm8jH5CM+XDsu5IUGw5sG0VvGXgZ5xveg58yzsLgp68
-         7L6Q==
+        bh=UueysjaXpFOBVz+zPXCooszMXGTmUkuGm29TTK7NqhE=;
+        b=O6gb5k5poFZCAcivG/o3qnRMbUN6pV87LSjux5+thgCPqYj64azStVbfMFbOt4DKAQ
+         J0zJ5GgZF9G+YMr6Hcl4ywpJZqWoY8YlrYSFXDa8EXJPNhZG2n/mQeqcsdY1aIhy/Tuc
+         /8oepZIWM7z+RFB5GY8Ow2UWO9QXsm3HYt2Vk5d2Md7xDmLV3ITsIc7AzNOMiTQE6SJb
+         Y2uArWrKiREoOS4xpmZB7JMJexgsflzFFplWQw/zyYZq5df23nVKAS0Xep0DpS/iDU4d
+         4T8gGOGDKCW3f4e4D+KZz13wdU5BDoN4qlsKUcVXWsNjBdGdYOxL/EaSCo3A+jz5zLmU
+         ECAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797494085; x=1798098885;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cBSAUqgUVGPVEIJd+ykvVFH3DoRFhmMjw1NoL+jSO2g=;
-        b=yJlTc8XVSlJ8c46tLRNHP5LFt7JD1TgH5LpJVJctJZpZUVXgS50iAm2rV9YMLmQ3zB
-         Iy6HWX+weYyNRH4xMedWy1lV3Cv/HfJVEyAvQmW+eZdiPKTTHagyAD9L1IlAk5UPS3s/
-         dC0o4yB9eDiqly7ho66XmlYqmZX/e9ypTJULvHKE3qJTbQ+tWIp6dxbdrE0/L461uL1D
-         vuimR+Omu7OV/LyOgvEXNN0aLniCwIbTmYdK5ImyT/9CYOpV0U36eOYw88l0ghovpEoM
-         X0K0ChhYsV/j6mmXmOxZzx5tFtT43j7oXmT+fR/h2duJqRseqwmaGvMLT6ZTLeaFKKFU
-         S/yA==
-X-Forwarded-Encrypted: i=1; AL+hErG94hpAr+RL7j4Pc35Bn9og0Mmbvk0AjtFmJkJeBiPn6DNsMWtR7c4geBrCiSeaaJwec8TiuFTH8ZkJ6SI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUD7o6/hQh/TOR7DQXbxMc6XopsHAmiUSDXZfX098RIY2h4M3u
-	Md+9LKjdp5XzavkYqB68lCGR+1ziLhiJQeY7psf+huZrLROkHwTvHL7gv5TL2p2d
-X-Gm-Gg: AZFdTZeKCHNsaX2PdKSLYdO+JWEheXRR2eqOFA7T7zHsKDLvpzu0YGNq9r8+RADTgpJ
-	21TAhG8HsAAL1lgHHxVJUV2oTLdYGYRPoKefM/5Jvp2Azc9W8/qWkQnrsE4Cif4iiO74l71IHOH
-	kllBe+i3W2mOLT3TUwZTE3TwvPOO24oVY8IcYeS6U7qox20ACjplAwjl/lqm/sSVESMseRh5ku4
-	+Ad+qrbP40+6tWaX5gE76Repr9VYXeb5jlZSUeyPPGjMHSfKgCn5/tOH4yLaWPdox36wOXgpr1/
-	+dlLIkSMIFkV1C/l2mVIwM1tLCsE8h+Vjc0BNZPGTZJaPZ6qeTaI1WqeDYzuz7+Bh452YQdXlcO
-	9t4TpjYjDh8z4hGGrAHii9u1OgFbPHiA+ZCLzBam91C3Vni9xvTgRiHvVKKAZEf5ZKbgmr7SlXN
-	SofrjHuXOPV1t1o/v7bIwfWWmUtR+Zy/8eylSuVybWMSyeu2poV3uGciYX4/oSSCXOWzKre/o31
-	SD4jRTTkDWTmcRy+P4vNTyFXIkKcTE5i278Twz3mXX3EUSGrqH3Gw4ysJOLyJLjgMnnsdshfJQQ
-	Lv9pwvcBFyEwWOg37HQDXJcR2w9/YcNYVSa6wgwofU73Y5UqOaAJwCQHmH9ohniXp29/YySnkSj
-	hY1cY
-X-Received: by 2002:a05:6512:31c6:b0:5c5:3c5b:2a58 with SMTP id 2adb3069b0e04-5c55af09d11mr259369e87.32.1797494084288;
-        Wed, 16 Dec 2026 23:54:44 -0800 (PST)
+        bh=UueysjaXpFOBVz+zPXCooszMXGTmUkuGm29TTK7NqhE=;
+        b=QNxcqSlvlALhJsSMDEJYEvyo4Pl6eykLLbGdNy00BiJJgiTsh0DPC+/FhwdFNPHO9l
+         l9IYsFKZbA7X7fYNO8E3Wm7blsejNOOllecU0FK6EmNbbS+8cqmJQMiot/HXUihCgSHI
+         MQZ7OtUkXyYYlirLzvnidZwVqcFX3pDr9t7kHuQMrk29Ro22OlGMIZOr7q4KyRRy8Nly
+         JWw2A9ZAT1AHLSGDfCUIXgoKjdpA50LUqI463yxlIT6wb/YJrfVR3RIM9xwziD9suD/w
+         GjZc1Xp7qt3G+ZeMrNIsLhvyXa6r1PtMFzeMh0cS2BSkN+z5+cxHs+HNxzBwKRmxnoxv
+         V6gA==
+X-Forwarded-Encrypted: i=1; AL+hErGBiO9cGHpLsFmb4AK75O9N3GlQ6EOjlJOsK9YkmlBW94qtHMLnFJ5gL17+gbL1vhy2uFqbXZgSxCkntG8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbgpElxd4MjRPeUUSIWYRStATDlt9e8xh7zD7yYozfe809Okue
+	LuFRkwpAcUK/SkWw4hx8nrXXuCZOhrfkgdnhlTK7asf0erdFP3CUvUdCsmmAdcY1
+X-Gm-Gg: AZFdTZd1XHLEZsCUD4J9u6FVAqrorvOTBLZqi8kEn4OKEDrZkWaq8Cd9nZskMsFQt9Q
+	BO94biI5+MiU1ZSotpkM7bwjTqnsk1ICgoe66dr0cF6iEjFddpHCPTkap5kA7JckdR6oagoSj6v
+	BeZrOUymAzIOegXiT0hnV6mVXqI3fkpxpvZoXmPttxrkN6LfJob7jXTLNa2NUWFT1tTOtBax7mV
+	0NyEgMfB7Y3deGq/CGfPsRjZMSZPehJlmoaBzx4JjQK1Inw1GNjSfdj+4SXJIHy0ktIwWMR157l
+	/+cA0t2JIe7weasP57pDW+d3NnDx2v6PDPWlkeaffPSIXUrc4PJlUeqS0MEpGMfuHEVE/y6G9u0
+	j4KyeCaVX27XbBDo1aIs88cetI/aSa9V5b/WB32VhyPvCDfqZQmNz17mFRllBZ0Fip5J+wHOGwB
+	6tgTioMFg2IA55qTdy4ziM35iVIHKmX9pGq4BvQWkGBvmE161wcd9sryF+MMRdMIT4RHmM1O/Dd
+	AKFvz0hg7lIHlMUbGy+j5PCQK2PRZZGIkY7G09qubdkXxCTubyZi9Pj9kv/dp+xE4YbnXIdGiWA
+	naiTt1R9bw8z+Fi+vaEn2aBBkOCoh4LXPomL+wWcuyaA8hkxenlQhVYYuR1faWjeo1JaSz7QVAp
+	1esW/yg==
+X-Received: by 2002:a05:6512:3d8f:b0:5bf:f2ec:452a with SMTP id 2adb3069b0e04-5c55aefc3bbmr274561e87.33.1797494085089;
+        Wed, 16 Dec 2026 23:54:45 -0800 (PST)
 Received: from xen ([2a03:ec00:b989:e414:8e0:afff:fea1:4b57])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043ea42sm1608664e87.78.2026.12.16.23.54.43
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043ea42sm1608664e87.78.2026.12.16.23.54.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:54:43 -0800 (PST)
+        Wed, 16 Dec 2026 23:54:44 -0800 (PST)
 From: Mark Shishlov <marks.sislovs@gmail.com>
 To: Dave Kleikamp <shaggy@kernel.org>
 Cc: jfs-discussion@lists.sourceforge.net,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Mark Shishlov <marks.sislovs@gmail.com>,
-	syzbot+8f731999dc47797f064f@syzkaller.appspotmail.com
-Subject: [PATCH RESEND 1/2] jfs: fix NULL bmap dereference in diRead() during remount
-Date: Thu, 17 Dec 2026 09:54:40 +0200
-Message-ID: <20261217075441.3360398-2-marks.sislovs@gmail.com>
+	syzbot+1d096d31de6a0491b55e@syzkaller.appspotmail.com
+Subject: [PATCH RESEND 2/2] jfs: don't mark the fs read-write when a rw remount fails
+Date: Thu, 17 Dec 2026 09:54:41 +0200
+Message-ID: <20261217075441.3360398-3-marks.sislovs@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217075441.3360398-1-marks.sislovs@gmail.com>
 References: <20261217075441.3360398-1-marks.sislovs@gmail.com>
@@ -103,144 +103,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a read-only JFS volume is remounted read-write, jfs_mount_rw()
-re-reads the inode and block maps from disk.  Commit a60dca73a1a8
-("jfs: makes diUnmount/diMount in jfs_mount_rw atomic") made the inode
-map replacement atomic with respect to diRead() by holding the imap
-rdwrlock, but the block map is still freed by dbUnmount() and re-read
-by dbMount() without any locking, so sbi->bmap is NULL in between.  If
-dbMount() fails, it stays NULL.
+When a read-only JFS volume is remounted read-write, jfs_reconfigure()
+calls jfs_mount_rw() and then clears SB_RDONLY and resumes quotas
+without looking at the result.  If jfs_mount_rw() fails, for example
+because chkSuper() rejects the superblock or lmLogOpen() finds a dirty
+log, the remount returns an error but the superblock is left marked
+read-write with no journal open (sbi->log == NULL).
 
-Since commit f73f969b2eb3 ("jfs: Fix array-index-out-of-bounds in
-diFree"), diRead() uses the block map through BLKTOAG().  A lookup that
-runs concurrently with the remount, or any lookup after a failed
-dbMount(), then dereferences a NULL sbi->bmap:
+Write paths then run on a filesystem that has no log.  txBegin()
+returns transaction id 0 when there is no log, and jfs_create() goes on
+to commit and end that transaction:
 
   Oops: general protection fault, probably for non-canonical address
-  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
-  RIP: 0010:diRead+0x41e/0xbc0 fs/jfs/jfs_imap.c:342
+  KASAN: null-ptr-deref in range [0x0000000000000678-0x000000000000067f]
+  RIP: 0010:txEnd+0xdd/0x490 fs/jfs/jfs_txnmgr.c:508
   Call Trace:
-   jfs_iget
-   jfs_lookup
-   __lookup_slow
-   lookup_slow
-   path_lookupat
-   filename_lookup
-   vfs_statx
-   __x64_sys_newlstat
+   jfs_create
+   lookup_open
+   path_openat
+   do_file_open
+   __x64_sys_open
 
-diRead() also uses the inode map (imap->im_nbperiext) after dropping
-the lock, so it can race with the remount freeing that map as well.
+Before commit c79d967de374 ("quota: move remount handling into the
+filesystem"), jfs returned the jfs_mount_rw() result directly and the
+VFS left the superblock read-only on failure.  That commit started
+clearing SB_RDONLY so that quotas could be resumed, but did so
+unconditionally.
 
-Read the new maps before dropping the old ones and replace both under
-the imap write lock.  If either new map cannot be read, keep the old
-maps in place instead of leaving NULL pointers behind.  In diRead(),
-hold the imap read lock until both maps are no longer needed.
+Return the error before touching SB_RDONLY or quotas, as ext4 does, so
+that a failed remount leaves the filesystem read-only with its quotas
+still suspended.
 
-Reported-by: syzbot+8f731999dc47797f064f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8f731999dc47797f064f
-Fixes: f73f969b2eb3 ("jfs: Fix array-index-out-of-bounds in diFree")
+Reported-by: syzbot+1d096d31de6a0491b55e@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=1d096d31de6a0491b55e
+Fixes: c79d967de374 ("quota: move remount handling into the filesystem")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Mark Shishlov <marks.sislovs@gmail.com>
 ---
- fs/jfs/jfs_imap.c  | 10 ++++++++--
- fs/jfs/jfs_mount.c | 29 ++++++++++++++++++++++++-----
- 2 files changed, 32 insertions(+), 7 deletions(-)
+ fs/jfs/super.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/jfs/jfs_imap.c b/fs/jfs/jfs_imap.c
-index b84ba4d7dfb4..7b4c699c2261 100644
---- a/fs/jfs/jfs_imap.c
-+++ b/fs/jfs/jfs_imap.c
-@@ -310,12 +310,16 @@ int diRead(struct inode *ip)
- 	/* determine the iag number for this inode (number) */
- 	iagno = INOTOIAG(ip->i_ino);
+diff --git a/fs/jfs/super.c b/fs/jfs/super.c
+index 8180d83d33fe..108723dd1664 100644
+--- a/fs/jfs/super.c
++++ b/fs/jfs/super.c
+@@ -407,12 +407,14 @@ static int jfs_reconfigure(struct fs_context *fc)
  
--	/* read the iag */
-+	/*
-+	 * read the iag.  Hold the imap lock until we are done with both
-+	 * the inode map and the block map, since jfs_mount_rw() can
-+	 * replace them on remount.
-+	 */
- 	IREAD_LOCK(ipimap, RDWRLOCK_IMAP);
- 	imap = JFS_IP(ipimap)->i_imap;
- 	rc = diIAGRead(imap, iagno, &mp);
--	IREAD_UNLOCK(ipimap);
- 	if (rc) {
-+		IREAD_UNLOCK(ipimap);
- 		jfs_err("diRead: diIAGRead returned %d", rc);
- 		return (rc);
+ 		JFS_SBI(sb)->flag = flag;
+ 		ret = jfs_mount_rw(sb, 1);
++		if (ret)
++			return ret;
+ 
+ 		/* mark the fs r/w for quota activity */
+ 		sb->s_flags &= ~SB_RDONLY;
+ 
+ 		dquot_resume(sb, -1);
+-		return ret;
++		return 0;
  	}
-@@ -329,6 +333,7 @@ int diRead(struct inode *ip)
- 	if ((lengthPXD(&iagp->inoext[extno]) != imap->im_nbperiext) ||
- 	    (addressPXD(&iagp->inoext[extno]) == 0)) {
- 		release_metapage(mp);
-+		IREAD_UNLOCK(ipimap);
- 		return -ESTALE;
- 	}
- 
-@@ -342,6 +347,7 @@ int diRead(struct inode *ip)
- 	agno = BLKTOAG(agstart, JFS_SBI(ip->i_sb));
- 
- 	release_metapage(mp);
-+	IREAD_UNLOCK(ipimap);
- 	if (agno >= MAXAG || agno < 0)
- 		return -EIO;
- 
-diff --git a/fs/jfs/jfs_mount.c b/fs/jfs/jfs_mount.c
-index dac822f15070..018448b38ab8 100644
---- a/fs/jfs/jfs_mount.c
-+++ b/fs/jfs/jfs_mount.c
-@@ -229,26 +229,45 @@ int jfs_mount_rw(struct super_block *sb, int remount)
- 	 * them.
- 	 */
- 	if (remount) {
-+		struct inomap *old_imap;
-+		struct bmap *old_bmap;
-+
- 		if (chkSuper(sb) || (sbi->state != FM_CLEAN))
- 			return -EINVAL;
- 
- 		truncate_inode_pages(sbi->ipimap->i_mapping, 0);
- 		truncate_inode_pages(sbi->ipbmap->i_mapping, 0);
- 
-+		/*
-+		 * diRead() can run concurrently from lookup and uses both
-+		 * maps under the imap read lock.  Read the new maps before
-+		 * dropping the old ones and swap them under the write lock,
-+		 * so that readers never see a NULL or freed map.  If reading
-+		 * either new map fails, keep the old ones.
-+		 */
- 		IWRITE_LOCK(sbi->ipimap, RDWRLOCK_IMAP);
--		diUnmount(sbi->ipimap, 1);
--		if ((rc = diMount(sbi->ipimap))) {
-+		old_imap = JFS_IP(sbi->ipimap)->i_imap;
-+		old_bmap = sbi->bmap;
-+
-+		rc = diMount(sbi->ipimap);
-+		if (rc) {
- 			IWRITE_UNLOCK(sbi->ipimap);
- 			jfs_err("jfs_mount_rw: diMount failed!");
- 			return rc;
- 		}
--		IWRITE_UNLOCK(sbi->ipimap);
- 
--		dbUnmount(sbi->ipbmap, 1);
--		if ((rc = dbMount(sbi->ipbmap))) {
-+		rc = dbMount(sbi->ipbmap);
-+		if (rc) {
-+			kfree(JFS_IP(sbi->ipimap)->i_imap);
-+			JFS_IP(sbi->ipimap)->i_imap = old_imap;
-+			IWRITE_UNLOCK(sbi->ipimap);
- 			jfs_err("jfs_mount_rw: dbMount failed!");
- 			return rc;
- 		}
-+		IWRITE_UNLOCK(sbi->ipimap);
-+
-+		kfree(old_imap);
-+		kfree(old_bmap);
- 	}
- 
- 	/*
+ 	if (!sb_rdonly(sb) && readonly) {
+ 		rc = dquot_suspend(sb, -1);
 -- 
 2.56.1
 
