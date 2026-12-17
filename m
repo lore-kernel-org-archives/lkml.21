@@ -1,122 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533256;
-	b=fHavOxIhD38W8PeWgtaVP0TGKYDkO/ZlADcfbANR7mKCNPyOFI6VkkoBTGZb6Od+duvV
-	 XA5vtUJGq4mm0kEneAVaycCjzIe97udSyCGwbAcp0R6Ia+Kozip9Vb3gIOhN8RDrDCZ7P
-	 Bfc8DXb7+luIMzWW6rU5Ad4JaN2XmVk2oYSk7gwyza1YApuF/QqOOy0QcaEz/zZatqGX3
-	 pQDAeGxyPncJNXC7sXhViFn8B7jqJMy6Mq3KW2aIa22wgSbrIWLw8g0WfqrhK/rX/2wYo
-	 PKhVgBooxGVEg41rtW9l6ANIysvtC+Cm7Lb/P5U+m2FdhdCsDtPGb5C0kRJluNtbRZg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533256;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/00r1Pz6tu9GNpfAhhsU/UNuKtfAVWwQDbwkEeEcOwY=;
-	b=qS9w94U4qTRi8d34i3Ib1b1h5cWRj47Qt2XQU682so+D6zWaOI5t2rbWgelCjIGUe/JL
-	 b2s+Q1lxUSyQt+XyRGW6OrxxOlOOuHF3FsCj7y4UxWZ34D7x3bmE1OdbQ3WmtbFULKvXt
-	 pTxrrLO4fYabR5T3TLOaJiq+W0SS6Bov2eZ1qadCY44FgLUA9sid04upQbK8IEaXWQDAs
-	 pS+W2qUwfy1xOMbVIBTVDGOaNY+mD9MxzWw1PbdQ8iUFSuarFK+82mQFVX4QCvtImsyHk
-	 0STnRbVJjwpuIEFzZL63OmEcC+wC7CtaFT0rB5THPgoH8DAARln5yEUS0Smt3V5VKnA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="Z/eBovaQ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.71
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012071.outbound.protection.outlook.com [40.93.195.71])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797533263;
+	b=MHw2P2eTHjL5Mv/y80vIoPiRBKrBHK26YexKMWhxBN/2SXKsghqCRR4dV51lIvtgSpDg
+	 l7XHP8g+WwTszJhbb5X9pvNAyH4qylEiaJVbM5823ODOOOxS7DqBF5iWzppZIDW2r10Aj
+	 IJFtgnD1onpTdddKWL5lRpAbR7HxB0fveSV7f0/+ejDnz0SQAjtPc9ETnPW9EI6VNZoX/
+	 Sy94fKvGdBu8gKrWGmNxpuzmR/EjLhpPTVuEUe2oBbBImhikencpN67I1jjM2Re6lhvm9
+	 bUnBeL0MdVdCeQCnYO9OjgjC24/N4nzuXtlgMp+hz/da4IzcWsBsFADZhQv+Q/fuPvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533263;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Y0eueRN54KD4/0Y8irHfisO8L9jfBQHtycJNmdaqpaA=;
+	b=n2UJxBF0BD6olKXPelVfU+SC+5QtXtMdDcAFsLoJvRxZ+p4X4NBd7C9FvjG8q1pLbfnQ
+	 LoEKfaOe07dSnj+qyA+oOy8KnSGhhg8/vEGbt+snMjqZfcSlAv5FvKxzHbluWKCqfbZ9S
+	 DLxhsd8p0L9CgJkkkhOWFHCfA+S+vjxzkOFYVqG/CQJE0P8M64YOCLjDZ0kpikSb7TGIe
+	 H0QIq8pS/1TiUjprUqLAUOOBVB712FwyvIpEMNZpCKIl9Q2kAijGfObjK/jybXkP9zoqj
+	 1ablKD9MYRFO2hYLLk9sOf11zBhXEmGa4hqTgLDr2PYI3hxuowO2jHw7iaBZDXIFawg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qes5VpCZ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QF4poeLB;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D003F606A32E;
-	Thu, 17 Dec 2026 18:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D003F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4105606A687
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:47:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4105606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Z/eBovaQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xZIqVl9Da6fJa0ggiLa4BQIqU3CYzQbkMbxasLO8Yfxe6EH+BpQwX10oOcMm+oFQJnL+z1fxQR3HlXjgBSG3R26AJLCdtoda6vjFN20x3DQP2EUfRjy+U579vGgxFfTxieZ7bVUPHmGwiJMzoY4BLMDI33MYP5e7Qik91sLG3sKD1TDxXgoD0cEcltBPaWsjqY7Eyn+EGlMITu8GSUnGvNDk3npY1H5M9V2tXtbnZW46D6U4+awJpcgvR81xWrD0FzX5TXefsv4paw146iMmRJS4K8yAlZd1Tbxj95w3abYm/4HJh41dddp+a3cehGmqorJp9/LtNLjijVZHPMI4tQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/00r1Pz6tu9GNpfAhhsU/UNuKtfAVWwQDbwkEeEcOwY=;
- b=Y5+o+YqwpJtgj2snKOuTVn7cRYqYmfKyrISFwsAc6cJq7IYEgZlLYkVVdjlvT4c7zBfq3JVrxUWjh92TnE6yTrul9fEq2+H0yQ4lHLopvJ165pmwkonHV2vAGZArH6Nea4wpcrK9NqPx6vxPlhkCUYjnO1nIvZIdghGogypB7mAl74agIsxeHMUmdhYny59nu6VQ2BnvfNP0RViMM3NZoDlAdz1jvNsF8uQ3T/AaCQ0XKhaRE05+cuxJwTGwwg6htvGNUoHPTDijmV2v2tq4ZVg4p+gDnLbJPronUPIHbR8lrAhHKnRSE3ah0+gHS4TLoxidam53PU8sXBJQDtZ71A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/00r1Pz6tu9GNpfAhhsU/UNuKtfAVWwQDbwkEeEcOwY=;
- b=Z/eBovaQw0qe+9lstzrCPg+aE5wM9ECn34ML32im+Lg3wRCNUmE+vSJmb8UpK0MYgg2vieKIlXa8vO2JEi2X+aiBv61ebcL3HJupc3rk6IygpvCo2sN9ORMttpd3091uuQpgyiPTuTS/xNYj9W7gDcJt/h9A2SYuIQ7QBwpv9jtIBr4RYdcNROhlXUQXA/bLv5+Y9XJeNMBuKlKY86UTzE8XW++XcDFl/WR0y0X2UfFflVFabLRNeXlBTfDgiNRFfQwlWUNY2FJ7JnsMDp+1MDmWa0PNwza2heZldjxY0o4AzqEqLUXgNSeAtAS9A4E7ydKnDO3fZZpabv+zxEGvZg==
-Received: from BYAPR06CA0010.namprd06.prod.outlook.com (2603:10b6:a03:14b::24)
- by DS2PR12MB941259.namprd12.prod.outlook.com (2603:10b6:8:3c2::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 18:47:29 +0000
-Received: from SJ1PEPF000037B5.namprd05.prod.outlook.com
- (2603:10b6:a03:14b:cafe::33) by BYAPR06CA0010.outlook.office365.com
- (2603:10b6:a03:14b::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Thu, 17
- Dec 2026 18:47:29 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- SJ1PEPF000037B5.mail.protection.outlook.com (10.167.244.200) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:47:29 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:47:00 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:46:45 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v8 06/32] gpu: nova-core: vgpu: reserve the 48-VM WPR2 heap
-Date: Fri, 18 Dec 2026 00:14:14 +0530
-Message-ID: <d3ecbc6a6fc1b71ffc54703f11031d02880e0fcf.1797530386.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
-References: <cover.1797530386.git.alkumar@nvidia.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qes5VpCZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QF4poeLB
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8UEM2713757
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:47:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=Y0eueRN54KD
+	4/0Y8irHfisO8L9jfBQHtycJNmdaqpaA=; b=Qes5VpCZH+6NIDeQoJOyyq0KLDE
+	/Ris6cSU9Ezf3iO1gKU1eh9bqjSuk3Fss9zpsjWp0nVzrXaSIf458hS/Qk4OASAk
+	0W7arh7raheHAvfBXeeX0In0SYAhLUtq6TyAI91Sldy1MAcLFBy8G2HMjClM2Gcs
+	R2lzL8KJY4cBRo20vBaQNmxhPNUuhmAlyLRCKdnsudWsw9pF6VaUEk5bCcY6F3m9
+	KV2WyLrKamAEZBAMi2wjJoVEe5mSHyMNrAeJUdHyIUzXYLx19zizn18/9M5AAkxR
+	uy31wPA2+uN07uEDa9+Sy2LF4OTBlwzpxV77uYCkfePx/7bsSRArbdqeKwg==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxu66r-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:47:41 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f400b34631so13579555ad.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:47:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797533261; x=1798138061; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y0eueRN54KD4/0Y8irHfisO8L9jfBQHtycJNmdaqpaA=;
+        b=QF4poeLBNj++ChI43HJ09H3ZmTQD4ivzCjeG/YdzjmLPxLaAXfJ8Qi9tOVjHiOAbVM
+         ZUgrFpUIkPurV2zySwaoP5CMbrrt0MUfE7oRWn5kEPpBJklCDG8HGAjpHjrnpIKNEvcq
+         IRrut+e5TOvQsi/hJMvybvkQHeZahre0p4hnrlBimcM1pRg+NtGAZCJXcqPEJwgIPHGj
+         GQ8zgtxQ2Ez/0OJzR7XAHxKCfNF++lpaIcrexQeomo78asITDY36cquyGAt8QPWc4Hu/
+         vsG+NstNh7SLmM8HdMdNm4pKvALrwmbXJ2P0+ZyOviTeZzgisxJzC6jmKPRWcqhWz3vD
+         iy5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533261; x=1798138061;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y0eueRN54KD4/0Y8irHfisO8L9jfBQHtycJNmdaqpaA=;
+        b=cOuI8Ox9JS8HvbqbkYPLAh8ke+r8bg91bfh2gyS7xfk/5d3O+xxuXs2Odtp34K1uEr
+         C+fn9PGjmQO2CvTS80QF+vw23Jqm2Q21Qo0pguEH2JXjH1lrAQFDMT5uUabymK6m6VEN
+         dvE/UcwzjOrdvlJ5FUGyV/WhIaYPFLZhVldT9rG4LRtFrJ/B3bAw5sGHUVELRvtXn647
+         hTxf8q8aFCLycP5JRdfFysoVuyVE9gpmuz1IXKlg0rN9jMbElQ3ajLp7JIwzeF4cFTe/
+         iZwVY87VzaAYV3pQYHOcLXysnhXCemNZw2aMqFRQYMH8CVJDtPGCkvYqGQyuQ7zhL/aa
+         t5OQ==
+X-Forwarded-Encrypted: i=1; AL+hErEsYpDNLzcGBBryVJVAsOKAEuKkvIG/1prnKIWlVnw4BZ8poeV0iFZtCdvWly8fIw1PkAeqWtKDtK+X5E8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEjGYamAcR+XLs/NjtWQrVaoG931A0XGW+ZCm9HepbaK8ghrt+
+	NJ95UG+MaWbq/V7no19LH4Xjpw2cRJpnCIWTQjtbuh+tZF9LsDuOS5i7KRDYhsRjtAbzkilM4XI
+	tazt9npIsAC68lZGsdlMy+Q0UbNQ4506LdLwWDqiT1EI8OkGRK64iU8aYS7n1g+heLNY=
+X-Gm-Gg: AZFdTZcgrEcViqE93HZh/uJ8CNOEGwIH22ksul6rzwA68b1CtzRWvil9L+HuoDNZD9L
+	9tJQ1g0Auqo3tmTf4yJHCwjLoUk6ol10vQSvsjVKS6aCncvlzUEfXdIkSAnO2QJ2zHd2EjIQobq
+	i4PjGnwivribLz29muQrqOltR6Ceea9ovmGMpgnVnrwZ1/pWAhKrS48JMJZgOpgcJOcQU/rsOYt
+	WbhKvhKbdGNepFks4duBzKAYSO3gIbwkfR501W6cMSobmOoo0rRn7SqGSpZXgM7xiRThVBt4S43
+	L4fTC8PvU+KEUocV5zhSymgj67/kdrN/fIdtwXS/y3ZefyTdRJHKNsTvTqZFG4kIU13Wr6q1oFn
+	qQynQ4GUPCIPqvs1u+0IMqSQ2nD+qgHIJjVfuOKSf8EwG0Ikv3D+t1teEmpBaC9vdRehH2jwXU7
+	B/xtBaaAN3Debg
+X-Received: by 2002:a17:903:2acc:b0:2f3:feb7:1cf8 with SMTP id d9443c01a7336-2f548fe94dfmr23803325ad.52.1797533260414;
+        Thu, 17 Dec 2026 10:47:40 -0800 (PST)
+X-Received: by 2002:a17:903:2acc:b0:2f3:feb7:1cf8 with SMTP id d9443c01a7336-2f548fe94dfmr23803035ad.52.1797533259825;
+        Thu, 17 Dec 2026 10:47:39 -0800 (PST)
+Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.47.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:47:39 -0800 (PST)
+From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
+        abelvesa@kernel.org, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH 06/36] media: qcom: av1e: Add the V4L2 encoder device
+Date: Fri, 18 Dec 2026 00:15:54 +0530
+Message-ID: <20261217184700.2460913-7-dipayaan.roy@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,93 +124,719 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B5:EE_|DS2PR12MB941259:EE_
-X-MS-Office365-Filtering-Correlation-Id: f8921478-158c-4e7d-7604-08df5c6e3394
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|7416014|82310400026|23010399003|36860700016|22082099003|18002099003|10067099003|261021121427099003|260925021911599003|260925022911599003|261021123027099003|260925021311599003|261022075727099003|261026140227099003|261102123227099003|261022105027099003|261028144727099003|261009223027099003|6133799003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	D1jXr0QfMXCpQY4o/V5zzP8GxXJ9C+P7jL2HlvMAinsm/IGGFeWqUc29RIz6hU7XaoVjvuopYBImUjnHSKsEfpyp9yOLWHGUCntMq0w8j0KCQ5vB974HsFMZF6RIpr+SdX6b2hJOXEqR74VjOsFsTkaG6gt08LyG/D0/sNNPBg3k8lS88FxHRcwT6js8ETVtNkLy/mJIjnzU9Qq2WLj+PZR6kamIDEtkzMAwj0fggxbCa1AZlD1RHp6mIYfPztud1WavU1rY2gmdmMdhbZ8AzKhRwO5M105dkzaHvGVEY/G/LyUfF+uzdLPKHI+IukJa5VL1Q794h9KGJWTELPIoPb+rHho5XK834k4wmivI4URvU49vVM3o+tExuy5sDtjL+wvWf+UqMOx2QZyh63phmjOwBE24XEZfv2c5qu/FGgu3ceJHtJ/HuSq7gouTtUnuyl136eLBuuTiexWND3O12cNQhDJzzgLkTtK55NV1ZdP2I1hcGG3RYke87SrBn0pmqmlQ8CH3xd1K1sjKtbqXK67qeUaf/zjdB1h0FKaXc3PgSBPLzofTYfnb+BBxy4yomiPl6aYoQ5jkro67scLv1IDSkIjmoHTRYQfbwux5GT13vOZ6Weyv0+/lvJ90tl3QE/ufDa0wgqBJkT6JpWxruqCGjngAwL1fvybeOR5peUiW4S+Urx4YfdZwb8/ete3Z
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(82310400026)(23010399003)(36860700016)(22082099003)(18002099003)(10067099003)(261021121427099003)(260925021911599003)(260925022911599003)(261021123027099003)(260925021311599003)(261022075727099003)(261026140227099003)(261102123227099003)(261022105027099003)(261028144727099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	qptzIsv5Si2V4Q2ctlZmldgg3JQ4b2ohUL+Gokfv7+9osInQKFWnS3pDvs38ZkIfqXjrk7hTg5mekVol1vNFetEW94ODbyhrr0Uhq0T7WsoUc+eMrlUKqApmHgLLJxSen2HqwkwKNcfrGiKJV8uAEWhjiv6JjOXnN4w04vjQAAI0JUVH6Dlg29zaMWAFmX0DP36FbxawG6ElU1kDaAcpTFkZl7GrVG3ZP7k7GbdCyqVfEvKNqx6ov5Y5YdjKUL1Hz8ioofr1uTbqh824tsgkzwjt3CAbsNWFDJ46YZEGUCmNkprz/vMFvIukb01GwupdLHMk1HU7Yshf6OcO+tRL8ervPmzytCvx3L73yydV3K6W0/FJq3WpUyfQN1XG+A+/jPtgEO1HIw8m00VLjicPNLMGo+l98zm41sCSsUcdiACPuRFlDBAbgj54PF51nIbA
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:47:29.1167
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f8921478-158c-4e7d-7604-08df5c6e3394
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037B5.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB941259
+X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b242e4d cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
+ a=DjiKvAQY8EyhrhoJH8kA:9 a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-ORIG-GUID: udT02vJzuY7jYRQPPvyc1dQkGfl8rGUj
+X-Proofpoint-GUID: udT02vJzuY7jYRQPPvyc1dQkGfl8rGUj
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX8l7uNjU4pVFK
+ FqU9pFL3HIGpVDXUgu8eOYIlCYM7sSZ//VcfRSxQzWyou/GrT14BrYLrHovgnt1YIXdwmsq7h4V
+ dtHbK1U+Vx4eKUFC7HFph1qi6KM8+y0jo474x5VTGcl4bO/E1DO8cuiA8D1BIHfQrBY7p5q3Ag8
+ dxiNjSjcF6kaQ0P0I2Cun9nsV9T6llA649PSZ24w+0SFRxB3rx/srrswR3RNA0HqW5w5tt4twdM
+ 40DljxmwBzt7rbD+NZhceG4BIzhceY/AUnzkjbCOcYDNDTBWMvP1kICrk0xMbWuxL0uWR2/N6+F
+ EPnzSdZ8xRQnCHaYrVcTqa3KiLh9E6747N5MX2FK4HAM4t623vhOdTos1o9fYeH8HjjMEFtHTMq
+ 7rUBueojnWX1gK8R1Gv7U8XmnJj/F/jP+mKjcu453HFGPSSV3WbcFuNtJ2kGREcM2nGbZNhjRsY
+ nLNaL1LbM4FX4X7skqw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX2Q2FTw0PFh/B
+ Wm4NoAgRJYaIjLvSIhVJal6jiFA9P5fZd4OQ1CFnoFCp84dcOXIQfb1AZQVhWR+HjuhrbcE+s3I
+ eEErNFVjREPbDg8QNdshvNyZBuq5xCA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
+ phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612170074
 
-From: Zhi Wang <zhiw@nvidia.com>
+Register a V4L2 device and a mem2mem video device for the encoder and
+implement the stateful encoder format negotiation: linear NV12 on the
+OUTPUT queue and AV1 on the CAPTURE queue, one temporal unit per CAPTURE
+buffer.
 
-GSP-RM needs the larger r000 vGPU WPR2 heap on devices that
-advertise more than 32 VFs. The default heap is too small for the 48-VF
-GB202 configuration and GSP-RM fails to start.
+The OUTPUT layout follows the firmware buffer requirements, which the
+driver computes itself: the strides and scanlines are aligned as the
+firmware needs and the CAPTURE size is derived from the frame size. The
+frame size is limited to 128..8192 until the firmware reports its own
+limits.
 
-Select the firmware-defined 48-VM size from the detected VF count while
-retaining the default size for configurations with 2 through 32 VFs.
+Open files may outlive the platform device, so the core is no longer
+devm allocated and is freed by the V4L2 device release.
 
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+Buffers and streaming come with the frame encoding, so the video device
+does not report V4L2_CAP_STREAMING yet.
+
+Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- drivers/gpu/nova-core/fb.rs                      | 2 +-
- drivers/gpu/nova-core/gsp/fw.rs                  | 7 +++++--
- drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs | 1 +
- 3 files changed, 7 insertions(+), 3 deletions(-)
+ drivers/media/platform/qcom/av1e/Makefile     |   4 +-
+ drivers/media/platform/qcom/av1e/av1e_core.h  |   3 +
+ drivers/media/platform/qcom/av1e/av1e_probe.c |  88 ++++-
+ .../media/platform/qcom/av1e/av1e_session.c   |  59 +++
+ .../media/platform/qcom/av1e/av1e_session.h   |  35 ++
+ drivers/media/platform/qcom/av1e/av1e_vidc.c  | 346 ++++++++++++++++++
+ drivers/media/platform/qcom/av1e/av1e_vidc.h  |  15 +
+ 7 files changed, 543 insertions(+), 7 deletions(-)
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_session.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_session.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_vidc.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_vidc.h
 
-diff --git a/drivers/gpu/nova-core/fb.rs b/drivers/gpu/nova-core/fb.rs
-index 7efb22fa6568..c271f45cb884 100644
---- a/drivers/gpu/nova-core/fb.rs
-+++ b/drivers/gpu/nova-core/fb.rs
-@@ -302,7 +302,7 @@ fn wpr2_heap_params(ctx: &gsp::GspBootContext<'_, '_>, fb_size: u64) -> Result<(
-         ),
-         VgpuState::Enabled { total_vfs } => (
-             u8::try_from(total_vfs.get()).map_err(|_| EINVAL)?,
--            gsp::LibosParams::vgpu_wpr_heap_size(),
-+            gsp::LibosParams::vgpu_wpr_heap_size(total_vfs.get()),
-         ),
-     })
+diff --git a/drivers/media/platform/qcom/av1e/Makefile b/drivers/media/platform/qcom/av1e/Makefile
+index bc25d6a705c2..1d941e462a7d 100644
+--- a/drivers/media/platform/qcom/av1e/Makefile
++++ b/drivers/media/platform/qcom/av1e/Makefile
+@@ -1,4 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+-qcom-av1e-y += av1e_probe.o
++qcom-av1e-y += av1e_probe.o \
++             av1e_session.o \
++             av1e_vidc.o
+ 
+ obj-$(CONFIG_VIDEO_QCOM_AV1E) += qcom-av1e.o
+diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
+index 3b26cdbeb9a5..7f6c2094b478 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_core.h
++++ b/drivers/media/platform/qcom/av1e/av1e_core.h
+@@ -7,6 +7,7 @@
+ #define __AV1E_CORE_H__
+ 
+ #include <linux/reset.h>
++#include <media/v4l2-device.h>
+ 
+ struct dev_pm_domain_list;
+ struct device;
+@@ -42,6 +43,8 @@ struct av1e_core {
+ 	void __iomem *reg_base;
+ 	void __iomem *ubwc_base;
+ 	void __iomem *ps_base;
++	struct v4l2_device v4l2_dev;
++	struct video_device *vdev_enc;
+ 	struct icc_bulk_data *icc_tbl;
+ 	struct clk_bulk_data *clock_tbl;
+ 	u32 clk_count;
+diff --git a/drivers/media/platform/qcom/av1e/av1e_probe.c b/drivers/media/platform/qcom/av1e/av1e_probe.c
+index 5e414890ad72..e3a2925b8e16 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_probe.c
++++ b/drivers/media/platform/qcom/av1e/av1e_probe.c
+@@ -13,6 +13,7 @@
+ #include <linux/reset.h>
+ 
+ #include "av1e_core.h"
++#include "av1e_vidc.h"
+ 
+ static int av1e_init_icc(struct av1e_core *core)
+ {
+@@ -157,40 +158,114 @@ static int av1e_map_registers(struct platform_device *pdev, struct av1e_core *co
+ 	return PTR_ERR_OR_ZERO(core->ps_base);
  }
-diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
-index 0b1b5b2db424..2f074a35572a 100644
---- a/drivers/gpu/nova-core/gsp/fw.rs
-+++ b/drivers/gpu/nova-core/gsp/fw.rs
-@@ -144,8 +144,11 @@ pub(crate) fn from_chipset(chipset: Chipset) -> &'static LibosParams {
-     }
  
-     /// Returns the WPR heap size to reserve when vGPU is enabled.
--    pub(crate) fn vgpu_wpr_heap_size() -> u64 {
--        u64::from(bindings::GSP_FW_HEAP_SIZE_VGPU_DEFAULT)
-+    pub(crate) fn vgpu_wpr_heap_size(total_vfs: u16) -> u64 {
-+        u64::from(match total_vfs {
-+            2..=32 => bindings::GSP_FW_HEAP_SIZE_VGPU_DEFAULT,
-+            _ => bindings::GSP_FW_HEAP_SIZE_VGPU_48VMS,
-+        })
-     }
++static int av1e_register_video_device(struct av1e_core *core)
++{
++	struct video_device *vdev;
++	int ret;
++
++	vdev = video_device_alloc();
++	if (!vdev)
++		return -ENOMEM;
++
++	strscpy(vdev->name, "qcom-av1e-encoder", sizeof(vdev->name));
++	vdev->release = video_device_release;
++	vdev->fops = &av1e_v4l2_file_ops;
++	vdev->ioctl_ops = &av1e_v4l2_ioctl_ops_enc;
++	vdev->vfl_dir = VFL_DIR_M2M;
++	vdev->v4l2_dev = &core->v4l2_dev;
++	vdev->device_caps = V4L2_CAP_VIDEO_M2M_MPLANE;
++	video_set_drvdata(vdev, core);
++
++	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
++	if (ret) {
++		video_device_release(vdev);
++		return ret;
++	}
++
++	core->vdev_enc = vdev;
++
++	return 0;
++}
++
++/* Last reference, all files are closed and the video device is released */
++static void av1e_v4l2_release(struct v4l2_device *v4l2_dev)
++{
++	struct av1e_core *core = container_of(v4l2_dev, struct av1e_core, v4l2_dev);
++
++	kfree(core);
++}
++
++static void av1e_remove(struct platform_device *pdev)
++{
++	struct av1e_core *core = platform_get_drvdata(pdev);
++
++	if (!core)
++		return;
++
++	/* No new open or ioctl, files already open only get to close */
++	video_unregister_device(core->vdev_enc);
++
++	v4l2_device_unregister(&core->v4l2_dev);
++
++	v4l2_device_put(&core->v4l2_dev);
++}
++
+ static int av1e_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct av1e_core *core;
+ 	int ret;
  
-     /// Returns the amount of memory (in bytes) to allocate for the WPR heap for a framebuffer size
-diff --git a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs b/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
-index 2d25cc39b323..b557c6959970 100644
---- a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
-+++ b/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
-@@ -84,6 +84,7 @@ impl<T> ::core::cmp::Eq for __BindgenUnionField<T> {}
- pub const GSP_FW_HEAP_PARAM_SIZE_PER_GB: u32 = 98304;
- pub const GSP_FW_HEAP_PARAM_CLIENT_ALLOC_SIZE: u32 = 100663296;
- pub const GSP_FW_HEAP_SIZE_VGPU_DEFAULT: u32 = 609222656;
-+pub const GSP_FW_HEAP_SIZE_VGPU_48VMS: u32 = 1436549120;
- pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS2_MIN_MB: u32 = 64;
- pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS2_MAX_MB: u32 = 256;
- pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS3_BAREMETAL_MIN_MB: u32 = 88;
+-	core = devm_kzalloc(dev, sizeof(*core), GFP_KERNEL);
++	/*
++	 * Not devm, open files may outlive the device. Nothing devres releases
++	 * may point into it (the reset and ICC arrays).
++	 */
++	core = kzalloc_obj(*core);
+ 	if (!core)
+ 		return -ENOMEM;
+ 	core->dev = dev;
+ 
+ 	ret = av1e_map_registers(pdev, core);
+ 	if (ret)
+-		return ret;
++		goto err_free;
+ 
+ 	ret = av1e_init_icc(core);
+ 	if (ret)
+-		return ret;
++		goto err_free;
+ 
+ 	ret = av1e_init_power_domains(core);
+ 	if (ret)
+-		return ret;
++		goto err_free;
+ 
+ 	ret = av1e_init_clocks(core);
+ 	if (ret)
+-		return ret;
++		goto err_free;
+ 
+ 	ret = av1e_init_resets(core);
+ 	if (ret)
+-		return ret;
++		goto err_free;
+ 
+ 	platform_set_drvdata(pdev, core);
+ 
++	ret = v4l2_device_register(dev, &core->v4l2_dev);
++	if (ret)
++		goto err_free;
++
++	ret = av1e_register_video_device(core);
++	if (ret)
++		goto err_v4l2_unreg;
++
++	/* From here on the core is freed by the last v4l2_device_put() */
++	core->v4l2_dev.release = av1e_v4l2_release;
++
+ 	return 0;
++
++err_v4l2_unreg:
++	v4l2_device_unregister(&core->v4l2_dev);
++err_free:
++	kfree(core);
++
++	return ret;
+ }
+ 
+ static const struct of_device_id av1e_dt_match[] = {
+@@ -203,6 +278,7 @@ MODULE_DEVICE_TABLE(of, av1e_dt_match);
+ 
+ static struct platform_driver qcom_av1e_driver = {
+ 	.probe = av1e_probe,
++	.remove = av1e_remove,
+ 	.driver = {
+ 		.name = "qcom-av1e",
+ 		.of_match_table = av1e_dt_match,
+diff --git a/drivers/media/platform/qcom/av1e/av1e_session.c b/drivers/media/platform/qcom/av1e/av1e_session.c
+new file mode 100644
+index 000000000000..6a22c11dad52
+--- /dev/null
++++ b/drivers/media/platform/qcom/av1e/av1e_session.c
+@@ -0,0 +1,59 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++/*
++ * Encode sessions.
++ *
++ * The buffer requirements of the firmware are computed by
++ * av1e_calc_buffer_reqs().
++ */
++
++#include <linux/align.h>
++#include <linux/string.h>
++
++#include "av1e_session.h"
++
++/* Session buffer start alignment */
++#define AV1E_BUFFER_START_ALIGN			4096
++
++/* NV12 linear stride/height alignment */
++#define AV1E_NV12_STRIDE_ALIGN			256
++#define AV1E_NV12_HEIGHT_ALIGN			32
++#define AV1E_NV12_SIZE_ALIGN			128
++
++/*
++ * Linear NV12 only. Fills @r (input layout) and @bits_size, with no session
++ * so that the format ioctls can use it.
++ */
++int av1e_calc_buffer_reqs(struct av1e_session_prop *p, struct av1e_res_reqs *r,
++			  u32 *bits_size)
++{
++	u32 y_size, uv_size;
++
++	if (!p->input_width || !p->input_height)
++		return -EINVAL;
++
++	memset(r, 0, sizeof(*r));
++
++	r->stride[1] = ALIGN(p->input_width, AV1E_NV12_STRIDE_ALIGN);
++	r->height[1] = ALIGN((p->input_height + 1) / 2, AV1E_NV12_HEIGHT_ALIGN);
++	r->size[1] = ALIGN(r->stride[1] * r->height[1], AV1E_NV12_SIZE_ALIGN);
++	r->height[1] *= 2;
++	r->size[1] *= 2;
++
++	r->stride[3] = ALIGN(p->input_width, AV1E_NV12_STRIDE_ALIGN);
++	r->height[3] = ALIGN((p->input_height + 1) / 2, AV1E_NV12_HEIGHT_ALIGN);
++	r->height[3] = ALIGN((r->height[3] + 1) / 2, AV1E_NV12_HEIGHT_ALIGN);
++	r->size[3] = ALIGN(r->stride[3] * r->height[3], AV1E_NV12_SIZE_ALIGN);
++	r->height[3] *= 2;
++	r->size[3] *= 2;
++
++	y_size = r->size[1];
++	uv_size = r->size[3];
++
++	*bits_size = ALIGN((y_size + uv_size) / 2, AV1E_BUFFER_START_ALIGN);
++
++	return 0;
++}
+diff --git a/drivers/media/platform/qcom/av1e/av1e_session.h b/drivers/media/platform/qcom/av1e/av1e_session.h
+new file mode 100644
+index 000000000000..ccd3e500ac4b
+--- /dev/null
++++ b/drivers/media/platform/qcom/av1e/av1e_session.h
+@@ -0,0 +1,35 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __AV1E_SESSION_H__
++#define __AV1E_SESSION_H__
++
++#include <linux/types.h>
++
++/* Input buffer requirements, plane order is Y meta, Y, UV meta, UV */
++struct av1e_res_reqs {
++	u32 stride[4];
++	u32 height[4];
++	u32 size[4];
++};
++
++struct av1e_session_prop {
++	u32 input_width;
++	u32 input_height;
++};
++
++/*
++ * struct av1e_session - one FW encode session
++ */
++struct av1e_session {
++	struct av1e_session_prop prop;
++	struct av1e_res_reqs yuv_req;
++	u32 bits_buff_size;
++};
++
++int av1e_calc_buffer_reqs(struct av1e_session_prop *p, struct av1e_res_reqs *r,
++			  u32 *bits_size);
++
++#endif
+diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media/platform/qcom/av1e/av1e_vidc.c
+new file mode 100644
+index 000000000000..a749f1241c73
+--- /dev/null
++++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
+@@ -0,0 +1,346 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++/*
++ * V4L2 stateful encoder interface.
++ *
++ * The OUTPUT queue takes linear NV12: Y plane of bytesperline x height
++ * followed by the UV plane, both aligned as the firmware requires. The
++ * CAPTURE queue returns one AV1 temporal unit (OBU stream, "Section 5" low
++ * overhead format) per buffer.
++ */
++
++#include <linux/sizes.h>
++#include <linux/slab.h>
++#include <media/v4l2-fh.h>
++#include <media/v4l2-ioctl.h>
++
++#include "av1e_core.h"
++#include "av1e_session.h"
++#include "av1e_vidc.h"
++
++#define AV1E_DRV_NAME			"qcom-av1e"
++
++/* Frame size limits and default format */
++#define AV1E_DEF_MIN_DIM		128
++#define AV1E_DEF_MAX_DIM		8192
++#define AV1E_DEF_WIDTH			1280
++#define AV1E_DEF_HEIGHT			720
++
++/* Room for the temporal delimiter and sequence header added by the driver */
++#define AV1E_BITS_HEADROOM		4096
++
++/* Upper bound for a user supplied CAPTURE sizeimage */
++#define AV1E_MAX_BITS_SIZE		SZ_32M
++
++/*
++ * struct av1e_inst - one open file
++ *
++ * @lock: serialises the ioctls.
++ * @in_width/@in_height: OUTPUT format size, the height is the aligned Y
++ *	scanline count.
++ * @dst_min_size: CAPTURE sizeimage the FW needs for the OUTPUT format.
++ */
++struct av1e_inst {
++	struct v4l2_fh fh;
++	struct av1e_core *core;
++	struct mutex lock;		/* see @lock */
++
++	struct v4l2_pix_format_mplane fmt_src;
++	struct v4l2_pix_format_mplane fmt_dst;
++	u32 dst_min_size;
++	u32 in_width;
++	u32 in_height;
++};
++
++static struct av1e_inst *av1e_fh_to_inst(struct v4l2_fh *fh)
++{
++	return container_of(fh, struct av1e_inst, fh);
++}
++
++static struct av1e_inst *av1e_file_to_inst(struct file *filp)
++{
++	return av1e_fh_to_inst(file_to_v4l2_fh(filp));
++}
++
++/*
++ * Compute the OUTPUT layout for @width x @height with the firmware buffer
++ * requirements and the matching CAPTURE size.
++ */
++static int av1e_calc_fmt(struct av1e_inst *inst, u32 width, u32 height,
++			 struct v4l2_pix_format_mplane *src, u32 *dst_size)
++{
++	struct av1e_session_prop prop = {
++		.input_width = width,
++		.input_height = height,
++	};
++	struct av1e_res_reqs r;
++	u32 bits_size;
++	int ret;
++
++	ret = av1e_calc_buffer_reqs(&prop, &r, &bits_size);
++	if (ret)
++		return ret;
++
++	src->width = width;
++	/* Y scanlines, so that UV starts at bytesperline * height */
++	src->height = r.height[1];
++	src->pixelformat = V4L2_PIX_FMT_NV12;
++	src->field = V4L2_FIELD_NONE;
++	src->num_planes = 1;
++	src->plane_fmt[0].bytesperline = r.stride[1];
++	src->plane_fmt[0].sizeimage = r.size[1] + r.size[3];
++	memset(src->plane_fmt[0].reserved, 0, sizeof(src->plane_fmt[0].reserved));
++
++	if (dst_size)
++		*dst_size = bits_size + AV1E_BITS_HEADROOM;
++
++	return 0;
++}
++
++static int av1e_set_src_fmt(struct av1e_inst *inst, u32 width, u32 height)
++{
++	struct v4l2_pix_format_mplane *dst = &inst->fmt_dst;
++	u32 dst_size;
++	int ret;
++
++	ret = av1e_calc_fmt(inst, width, height, &inst->fmt_src, &dst_size);
++	if (ret)
++		return ret;
++
++	inst->fmt_src.colorspace = inst->fmt_src.colorspace ?: V4L2_COLORSPACE_REC709;
++	inst->in_width = inst->fmt_src.width;
++	inst->in_height = inst->fmt_src.height;
++
++	dst->width = inst->in_width;
++	dst->height = inst->in_height;
++	dst->pixelformat = V4L2_PIX_FMT_AV1;
++	dst->field = V4L2_FIELD_NONE;
++	dst->num_planes = 1;
++	dst->plane_fmt[0].bytesperline = 0;
++	dst->plane_fmt[0].sizeimage = dst_size;
++	inst->dst_min_size = dst_size;
++	dst->colorspace = inst->fmt_src.colorspace;
++	dst->xfer_func = inst->fmt_src.xfer_func;
++	dst->ycbcr_enc = inst->fmt_src.ycbcr_enc;
++	dst->quantization = inst->fmt_src.quantization;
++
++	return 0;
++}
++
++static int av1e_querycap(struct file *filp, void *fh, struct v4l2_capability *cap)
++{
++	strscpy(cap->driver, AV1E_DRV_NAME, sizeof(cap->driver));
++	strscpy(cap->card, "Qualcomm AV1 encoder", sizeof(cap->card));
++
++	return 0;
++}
++
++static int av1e_enum_fmt_vid_out(struct file *filp, void *fh, struct v4l2_fmtdesc *f)
++{
++	if (f->index)
++		return -EINVAL;
++
++	f->pixelformat = V4L2_PIX_FMT_NV12;
++
++	return 0;
++}
++
++static int av1e_enum_fmt_vid_cap(struct file *filp, void *fh, struct v4l2_fmtdesc *f)
++{
++	if (f->index)
++		return -EINVAL;
++
++	f->pixelformat = V4L2_PIX_FMT_AV1;
++	f->flags = V4L2_FMT_FLAG_COMPRESSED;
++
++	return 0;
++}
++
++static int av1e_g_fmt(struct file *filp, void *fh, struct v4l2_format *f)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++
++	mutex_lock(&inst->lock);
++	f->fmt.pix_mp = V4L2_TYPE_IS_OUTPUT(f->type) ? inst->fmt_src : inst->fmt_dst;
++	mutex_unlock(&inst->lock);
++
++	return 0;
++}
++
++static int av1e_try_fmt_out(struct av1e_inst *inst, struct v4l2_format *f, u32 *width,
++			    u32 *height)
++{
++	struct v4l2_pix_format_mplane *pix = &f->fmt.pix_mp;
++	int ret;
++
++	/* Clamp first, ALIGN() of a huge size wraps */
++	*width = ALIGN(clamp(pix->width, AV1E_DEF_MIN_DIM, AV1E_DEF_MAX_DIM), 2);
++	*height = ALIGN(clamp(pix->height, AV1E_DEF_MIN_DIM, AV1E_DEF_MAX_DIM), 2);
++
++	ret = av1e_calc_fmt(inst, *width, *height, pix, NULL);
++	if (ret)
++		return ret;
++
++	if (pix->colorspace == V4L2_COLORSPACE_DEFAULT)
++		pix->colorspace = V4L2_COLORSPACE_REC709;
++	pix->flags = 0;
++	memset(pix->reserved, 0, sizeof(pix->reserved));
++
++	return 0;
++}
++
++static void av1e_try_fmt_cap(struct av1e_inst *inst, struct v4l2_format *f)
++{
++	struct v4l2_pix_format_mplane *pix = &f->fmt.pix_mp;
++	u32 sizeimage = min_t(u32, pix->plane_fmt[0].sizeimage, AV1E_MAX_BITS_SIZE);
++
++	*pix = inst->fmt_dst;
++	/* Bigger than the FW minimum is fine, never smaller */
++	pix->plane_fmt[0].sizeimage = max(sizeimage, inst->dst_min_size);
++}
++
++static int av1e_try_fmt_vid_out(struct file *filp, void *fh, struct v4l2_format *f)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++	u32 width, height;
++	int ret;
++
++	mutex_lock(&inst->lock);
++	ret = av1e_try_fmt_out(inst, f, &width, &height);
++	mutex_unlock(&inst->lock);
++
++	return ret;
++}
++
++static int av1e_try_fmt_vid_cap(struct file *filp, void *fh, struct v4l2_format *f)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++
++	mutex_lock(&inst->lock);
++	av1e_try_fmt_cap(inst, f);
++	mutex_unlock(&inst->lock);
++
++	return 0;
++}
++
++static int av1e_s_fmt_vid_out(struct file *filp, void *fh, struct v4l2_format *f)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++	struct v4l2_pix_format_mplane *pix = &f->fmt.pix_mp;
++	u32 width, height;
++	int ret;
++
++	mutex_lock(&inst->lock);
++	ret = av1e_try_fmt_out(inst, f, &width, &height);
++	if (ret)
++		goto unlock;
++
++	inst->fmt_src.colorspace = pix->colorspace;
++	inst->fmt_src.xfer_func = pix->xfer_func;
++	inst->fmt_src.ycbcr_enc = pix->ycbcr_enc;
++	inst->fmt_src.quantization = pix->quantization;
++	ret = av1e_set_src_fmt(inst, width, height);
++	if (!ret)
++		*pix = inst->fmt_src;
++unlock:
++	mutex_unlock(&inst->lock);
++
++	return ret;
++}
++
++static int av1e_s_fmt_vid_cap(struct file *filp, void *fh, struct v4l2_format *f)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++
++	mutex_lock(&inst->lock);
++	av1e_try_fmt_cap(inst, f);
++	inst->fmt_dst = f->fmt.pix_mp;
++	mutex_unlock(&inst->lock);
++
++	return 0;
++}
++
++static int av1e_enum_framesizes(struct file *filp, void *fh, struct v4l2_frmsizeenum *fsize)
++{
++	if (fsize->index)
++		return -EINVAL;
++
++	if (fsize->pixel_format != V4L2_PIX_FMT_NV12 && fsize->pixel_format != V4L2_PIX_FMT_AV1)
++		return -EINVAL;
++
++	fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
++	fsize->stepwise.min_width = AV1E_DEF_MIN_DIM;
++	fsize->stepwise.max_width = AV1E_DEF_MAX_DIM;
++	fsize->stepwise.step_width = 2;
++	fsize->stepwise.min_height = AV1E_DEF_MIN_DIM;
++	fsize->stepwise.max_height = AV1E_DEF_MAX_DIM;
++	fsize->stepwise.step_height = 2;
++
++	return 0;
++}
++
++static int av1e_open(struct file *filp)
++{
++	struct av1e_core *core = video_drvdata(filp);
++	struct av1e_inst *inst;
++	int ret;
++
++	inst = kzalloc_obj(*inst);
++	if (!inst)
++		return -ENOMEM;
++
++	inst->core = core;
++	mutex_init(&inst->lock);
++
++	v4l2_fh_init(&inst->fh, video_devdata(filp));
++
++	ret = av1e_set_src_fmt(inst, AV1E_DEF_WIDTH, AV1E_DEF_HEIGHT);
++	if (ret)
++		goto err_fh_exit;
++
++	v4l2_fh_add(&inst->fh, filp);
++
++	return 0;
++
++err_fh_exit:
++	v4l2_fh_exit(&inst->fh);
++	mutex_destroy(&inst->lock);
++	kfree(inst);
++
++	return ret;
++}
++
++static int av1e_close(struct file *filp)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++
++	v4l2_fh_del(&inst->fh, filp);
++	v4l2_fh_exit(&inst->fh);
++	mutex_destroy(&inst->lock);
++	kfree(inst);
++
++	return 0;
++}
++
++const struct v4l2_file_operations av1e_v4l2_file_ops = {
++	.owner = THIS_MODULE,
++	.open = av1e_open,
++	.release = av1e_close,
++	.unlocked_ioctl = video_ioctl2,
++};
++
++const struct v4l2_ioctl_ops av1e_v4l2_ioctl_ops_enc = {
++	.vidioc_querycap = av1e_querycap,
++	.vidioc_enum_fmt_vid_out = av1e_enum_fmt_vid_out,
++	.vidioc_enum_fmt_vid_cap = av1e_enum_fmt_vid_cap,
++	.vidioc_g_fmt_vid_out_mplane = av1e_g_fmt,
++	.vidioc_g_fmt_vid_cap_mplane = av1e_g_fmt,
++	.vidioc_try_fmt_vid_out_mplane = av1e_try_fmt_vid_out,
++	.vidioc_try_fmt_vid_cap_mplane = av1e_try_fmt_vid_cap,
++	.vidioc_s_fmt_vid_out_mplane = av1e_s_fmt_vid_out,
++	.vidioc_s_fmt_vid_cap_mplane = av1e_s_fmt_vid_cap,
++	.vidioc_enum_framesizes = av1e_enum_framesizes,
++};
+diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.h b/drivers/media/platform/qcom/av1e/av1e_vidc.h
+new file mode 100644
+index 000000000000..96d074e402f8
+--- /dev/null
++++ b/drivers/media/platform/qcom/av1e/av1e_vidc.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __AV1E_VIDC_H__
++#define __AV1E_VIDC_H__
++
++struct v4l2_file_operations;
++struct v4l2_ioctl_ops;
++
++extern const struct v4l2_file_operations av1e_v4l2_file_ops;
++extern const struct v4l2_ioctl_ops av1e_v4l2_ioctl_ops_enc;
++
++#endif
+-- 
+2.43.0
+
