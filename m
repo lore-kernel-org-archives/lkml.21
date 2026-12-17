@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797472855;
-	b=H+T+m/IeKlqd+QhujLm+g0tYidhZKUuFC4aoIbIqfAz8no6m4sif+thMLuVDyVkIdR0F
-	 IvsKwUxxZFAmVoHN2nRbFx9OE4LhSK1T1W0XE/NUGnQYr+cn0kEpJEeVTI57NyvgLqQHJ
-	 s92yOFPHQu0Q4l/yqb/rCI8jb7CA6c3T4YmMIEEfhlSKnhrd5h1bHFYMetYCY+gZo22ft
-	 hpSMBrBdFoyqhZAMJnm1Qfm/yo+tXa6FoTTNI5Mxcb5EB24WICINkrpIYBla03xrcyKS5
-	 KdPtQPqSc69JLc0e2P/PoHSkXg4kPGKoAul/ebjgTVAAHzPVSTWufaBWiK/dsbhcb7Q==
+	b=p0v3w8jUtxNdqSbNJvtSADk/3m70PevD7k60oV9cBSvIKU00ER11TBRilUvqjBugNRip
+	 DHNbce8ckgH2BVifR+dwSJ0FnT5BneiHPl4l75b5HO0pxJfOxpIUmVXgw5aoibPGBJHDr
+	 A2BhJSiC5EE0KgUy8/k1Lhv8VpXCGS0L0k23f+Nt733nQGv4FvAeNNASTIInYjZs2llLV
+	 lucM7NSQHHFzLVesEPJZ2UoSBWCT6LfX1nG7DitVBtqkld0OHBBCHqDmcBCKt0b/fmHrM
+	 Uccx+LIcuaIN69AfeEg5OWoX7DXOVO09cCdW7kMl10sBc9E+7J4zAjYsBKmP45jADbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797472855;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8eYydCvjtj/+3c2Bde9U5+MlgNyv0BerwjXNODLp58I=;
-	b=bP1eR3MhT8GHh2U5F9MZvTmjOhZ+WkPgXNyXQoW4qIH11uHolPeDmUSa4cAd2FQJCOyY
-	 307bH2V9YhTTZav3I4/qiylAgGHjRVegqjCvymaPtC+ec6ONbAAC+hj434rhVXr0WLLgl
-	 Mv3043L8CLLsdBHjbJgQHO53Ho3fsDuPrzyRmegl+uNpq4sRNW88QCbeWzSCxSvwzXBK9
-	 mOvU+6pWknp4M+VaK4BHPd/Nxb+gMAlj+cvNdr4Bud4byVOD2SbOx2M0NMsl3BQTBEXOY
-	 NIvpKJAHkGMO4T9eEmc8cqtQVuOjNYAut0S2SRIm4Dr9qOd3WrnA1ZKCZIekN6r0QZw==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=EFcIArWeZJmtbZvFwar5KUCbbqHNKGdgjr0uP/riKLI=;
+	b=C/6g07v7pS7KfbAQtvUz5N6vqeXTD40UduOpZ7eQt3J5J8eSsIxPetJZS94/p0bShXB+
+	 8+S7Da8wg3RYxJXHkrwtKj82YQo+hTK8zkkTZmTwqo0G5/yNlS22gRR5NvOnXNizDy6Mf
+	 9aqsv4pLfc94cdFWxZRVa/WahijMz/7ZAUsKrjkJX6NQMNaTicJXT8uI/EkcXENgz7wFV
+	 LkXm+LBF4pwlUriYtp+0oY+RqvF8e0LdhZJT5bdAU4/PGKEMh1Onqr7mH+AIxKP6TLSfY
+	 DkDvL/c+EkfKl8eGNqBrValo82MkUG3uGxFLRW2CBFBHmZkoQPnq/AYnDv1JsYRYX9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxTuSMaw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jPGkULHl;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5102C606A31D;
-	Thu, 17 Dec 2026 02:00:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C875606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:00:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C875606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxTuSMaw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8631F01565;
-	Thu, 17 Dec 2026 02:00:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797472854;
-	bh=8eYydCvjtj/+3c2Bde9U5+MlgNyv0BerwjXNODLp58I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QxTuSMawkb25gxm5XZCsZygV+/0nrLZkhKxQ97pid02aZZqf3VIx5BplWTxJXwH+M
-	 yZhmPp0hm6KXIZKbn4ULIr9vTGfZU3/H5M251uCUH0ch8Nnr4oELDm4WWVGnaiuA61
-	 6v6boHPh+xx8mvT6btEhZhOyAs76b3Ok+jiv+2JygzGIr4kKl+zWuiYm5ntbRsATBM
-	 7UoXzbpOQRP5GxWbgdtjDJIy2TxEd+57zivjH41JHTuJ/ZPDdBRXj415J2bbRgog+Z
-	 nnETnEnp0ZvdrCdj73+6262Tugzr0sd7NFnp+oufnngmgZmBZYDLO2IWx/peDkgDQz
-	 qffoujJVvQxmA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
-Subject: [PATCH v5 1/6] tracing: Clear RECORDED_CMD and RECORDED_TGID flags on register failure
-Date: Thu, 17 Dec 2026 11:00:51 +0900
-Message-ID: <20261217011654.75655-2-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261217011654.75655-1-mhiramat@kernel.org>
-References: <20261217011654.75655-1-mhiramat@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jPGkULHl
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b539019e1aso190646a91.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:00:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797472854; x=1798077654; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EFcIArWeZJmtbZvFwar5KUCbbqHNKGdgjr0uP/riKLI=;
+        b=jPGkULHlnaySzi32x+ypogW3altHBelitE8MMWB0GXVPuZc7Ada1jcyccZZbgS1B6O
+         UrJxDXU92bVkRtyB9dnCYYrjU7BvagGYfdbQGtvg/ew7rjO6bJmVS3GrjA1JYR/WmXiG
+         M9zeJprzQkaPiF9eSwUSMoPuzUyldOKZKio9GBeivLxpGSJHbz6IS839AeqPFV8CJZaV
+         NER9WFekd4JO1EZHQXfO3Zh1vOalbXFavjl53R+GtKl4J4V9jVEynxWPmHZj99et2+m8
+         S0NXgNr3qi3Lkg66j0BIFd4WWDd93hfoyxb2ZyLwldkkEjaQmUR/8cVO+zDAWYRyG5zU
+         yX4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797472854; x=1798077654;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EFcIArWeZJmtbZvFwar5KUCbbqHNKGdgjr0uP/riKLI=;
+        b=Pl8EZYz+0TvKTQluWoOa1fD8T5v7tW71ZQaZwfK+GQkzqQdx4SmQcOgHXyq5qQEl29
+         VeSMbrlloJhOPjyAkVCXJdnJxwUNIugmZQBnvcJGAXGDgco5QPH2NGmkhVGoIxF2rVL7
+         xtWSiPv5l9hr4Wx2www5rfJWannAcMARphRTDf49PfSiwsPAk9KTVZzYtP3vTkqzqspY
+         jqJn94kCkllczRAJDM+q526TSNWbHBifJjKuFAV4oNtSadi2Fp7QjtzDvVMmGypWKOUt
+         cSpj02paiZC6az5I5dPclNcd3aAljpTkEFkwHngA9ZoyDFcc7QOwICCXnS9fZljuHewf
+         jlkg==
+X-Forwarded-Encrypted: i=1; AL+hErHUEch/yVYezMZ4BViteqa3bkGlchPitzptBeGF2bJSF1Y41cDqKngFf0nTK5JBl3jgIOMO9khioYybMH4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoCTQRm+P+A6+vK8PzQqbux/nyTGufx54V+426OWEs/kxTg0qb
+	h2SV4zGRE3PEKakBmt+VyG4RjWPbhc3YbUcAcNR+zMEmHs30eVe2Wi6k1kTdeIE2OKRiSB4ix+v
+	zRMTmMYajNd6Sq3tI1atittSkBnlVDSXW8Q==
+X-Received: from pjm8.prod.google.com ([2002:a17:90b:2fc8:b0:3b7:f0bf:666e])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:2705:b0:3b9:48fe:a18e with SMTP id 98e67ed59e1d1-3b96fe5b787mr162433a91.22.1797472854197;
+ Wed, 16 Dec 2026 18:00:54 -0800 (PST)
+Date: Thu, 17 Dec 2026 02:00:52 +0000
+In-Reply-To: <sashiko-outbox-274299@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,88 +78,43 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <sashiko-outbox-274299@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217020052.2356407-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI/portdrv: Restore Bus Master on slot reset
+From: Priyank Rathod <rathodpriyank@google.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
+	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-In __ftrace_event_enable_disable(), when RECORD_CMD or RECORD_TGID is
-enabled, tracing_start_cmdline_record() / tracing_start_tgid_record() is
-called and EVENT_FILE_FL_RECORDED_CMD_BIT / EVENT_FILE_FL_RECORDED_TGID_BIT
-is set before calling call->class->reg(call, TRACE_REG_REGISTER, file).
-If reg() fails, tracing_stop_cmdline_record() and
-tracing_stop_tgid_record() are called, but the corresponding flag bits
-remain set on file->flags.
+On Wed, Dec 16, 2026 at 05:04:43PM -0800, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can this check of dev->is_busmaster race with a concurrent
+> pci_enable_bridge() call on the same port?
+>
+> report_slot_reset() holds pci_bus_sem and device_lock(&dev->dev) on the
+> bridge, whereas a subordinate enable path such as vfio_pci_open_device() ->
+> vfio_pci_core_enable() -> pci_enable_device() -> pci_enable_bridge(dev)
+> calls pci_set_master(dev) without taking either lock:
+[...]
+> is_busmaster and state_saved also share the same 32-bit bitfield word in
+> struct pci_dev.  pci_restore_state() clearing dev->state_saved concurrently
+> with __pci_set_master() setting dev->is_busmaster is a non-atomic data race
+> that can overwrite is_busmaster back to 0 before the check runs.
 
-If record-cmd or record-tgid is later turned off and the event is
-subsequently enabled and disabled, the stale flag bit triggers an extra
-stop call and underflows the global cmdline/tgid recording refcount
-(sched_cmdline_ref / sched_tgid_ref drops from 0 to -1), preventing
-tracing_sched_register() from running on the next enable.
+Thanks. I think this one's pretty narrow: portdrv already calls
+pci_set_master() at probe for any port with services, so is_busmaster
+is already set before recovery on those. The window is only there for
+a service-less port whose Bus Master is first set by a child's
+pci_enable_bridge() at the same time as slot_reset.
 
-Reproducer (using trace-events-sample module to fail register_fprobe()):
+That race (and is_busmaster sharing a bitfield word with state_saved)
+exists today without this patch; today Bus Master just stays off after
+slot_reset no matter what. Serializing pci_enable_bridge() seems like a
+separate fix, happy to look at it if folks think it's worth it.
 
-  cd /sys/kernel/tracing
-  echo 0 > options/record-cmd
-  echo 0 > options/record-tgid
-  modprobe trace-events-sample
-  echo 'f:fprobes/testfp sample_timer_cb' >> dynamic_events
-  rmmod trace-events-sample
-  echo 1 > options/record-tgid
-  echo 1 > events/fprobes/testfp/enable   # fails with -ENOENT
-  echo 0 > options/record-tgid
-  modprobe trace-events-sample
-  echo 1 > events/fprobes/testfp/enable
-  echo 0 > events/fprobes/testfp/enable   # underflows sched_tgid_ref
-  echo 1 > options/record-tgid
-  echo 1 > events/fprobes/testfp/enable
-  sleep 1
-  cat saved_tgids
-
-Before:
-  `cat saved_tgids` prints nothing (empty), because sched_tgid_ref only
-  increments from -1 to 0 and tracing_sched_register() is never called.
-
-Expected:
-  `cat saved_tgids` prints recorded "<pid> <tgid>" entries (non-empty).
-
-Clear EVENT_FILE_FL_RECORDED_CMD_BIT and EVENT_FILE_FL_RECORDED_TGID_BIT
-in the registration error path alongside the stop calls.
-
-Fixes: e870e9a1240b ("tracing: Allow to disable cmdline recording")
-Fixes: d914ba37d714 ("tracing: Add support for recording tgid of tasks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Changes in v4:
- - Kept unchanged as base context (already accepted for the next merge
-   window).
-
- kernel/trace/trace_events.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 60720d9236a1..f33fd00d2604 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -912,10 +912,16 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
- 
- 			ret = call->class->reg(call, TRACE_REG_REGISTER, file);
- 			if (ret) {
--				if (cmd)
-+				if (cmd) {
-+					clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT,
-+						  &file->flags);
- 					tracing_stop_cmdline_record();
--				if (tgid)
-+				}
-+				if (tgid) {
-+					clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT,
-+						  &file->flags);
- 					tracing_stop_tgid_record();
-+				}
- 				pr_info("event trace: Could not enable event "
- 					"%s\n", trace_event_name(call));
- 				break;
--- 
-2.43.0
-
+Thanks,
+Priyank
