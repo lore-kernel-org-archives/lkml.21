@@ -1,70 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496699;
-	b=ysyAA8O9Yls0QKqhdUPNkLZFYT1QlPBQmODpUKY6zRv6H9eDbYsomC2aOjfU54Y3Jmca
-	 SfrO2cWS2+U9LhM4oT8CoCfrIhFafMi2lhWxw4hKZtSWhVw9tDhJLM8OLAtaslDerjhGZ
-	 cavfHhiVsF7TZukGuvBeR8s8DM34ZWg8eBicoNYpjEvhnBzvRwIDpq1ZvHRoXbsITqM67
-	 cAwpWIgb0nSR9ImJrdiOsrCTPcnaFlv49YHOHA5yMslBT8D1MlyoBrXWKfRi0FFkAUEOz
-	 PuWo6rLlcOBVW3TGoiOC4+FFVh36AhwHyEAzRSw+zC9uj0wS7F1dpKhh1v0U7rrn26Q==
+	t=1797496723;
+	b=SP3tFOHOla5FhA5OwKK+xa8xBQBGGztpOVEI3GoeqI5Rfs1NaTEJ25chG/YSpo+xl3JX
+	 JTUXJkKDJAtvSLSYVwCQEg+Vo8L3wJNPePi9pUDBpyGqj28G+ld3zap9HExI0v/XHVcOE
+	 GujdaYu1eSLSqrQpuRBxPatk5WZOFux52hh7zCRVXJaCELLPcb7CNLBCtPR5aZM126Ote
+	 XwHw/2hAlYxsXArCGtEQu1fj7LB3qze9FstGNH08nqkjtaZj6nyKlcFR4R6pXTUpG50nR
+	 uk8f8kTWHFoXJJ8SYftHpeAb2u2tlrpANBju4CCJt5rP/C5P086IazhLVz4LozNT84g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496699;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GeEFEqwE/Jx9C6Vr0rxGtQgYN4SRZXbbeI+xZHAAkUc=;
-	b=zf/VagpFPNF6nntIrQ8gYPmZI4BXveyUGTbRpA7JQZp9RLITUQG2jMgxQ86jfP4ETdv2
-	 YzDLO2mkLiubA9fHW3oH2ygjyGOREjxaI33U0hsCi0nzhcu49ehZk7Dk4+O9+L+2tMFCk
-	 t1TmU9FJGp3BVdeG0SwBmPke3Gk+K8Y2aPxy8cYPgK+NsRtlJ7/Wikt5SXjEB/9aZnWD3
-	 KXzCiMkUyGK92kDbj6arCQrLcmODw7DSW6GKfee83qz1HJi5UqucXTlvEY1cm87tj9Zr+
-	 9C3qWPPpiei/VHgu/aD7A4tRAdk1vpt+Dm9Al2UZx50aMUxKMr1mOXZ0azyKU5vvVlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496723;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
+	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=9fxmTXb6KOXYGNquOJzRRkAwmP7ui03OKk9xpLmkMR4=;
+	b=PnWq5fXzhHr/Wc7HN86Fkszjlm4VQRu8ioAMdezTp8Ge6VBbqaM7lhM9Ff8+PrQQFXz6
+	 i+4zL5k0yEoKDgzVq+xOYQWfomM6YbOJRW6pJyrJP1pBKF7Is6qejHB+09A46UFGbpWdD
+	 Ql+3g2ytkisBrJ+M+CYM1TEb2XKvzl9xhS+aII0CtcbLNQbmPxPEUrHMKKTikAyocU1EB
+	 ntLRGzeusDieOoKdYgjeuvQNBiPJxI8Y1Xsq+9Lrh0WYQke1kRH1LQD19KDmxTV+CU3A4
+	 SpdH9SM7rBEolCY+3ZNGEpWmF+/zRZLi1DhndEvmP+TJx9uHcwGifaxi6v2N0qtxEGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2PfqHFi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qx8FSaSc;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=czUd8HGn;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qx8FSaSc;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=czUd8HGn;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BB49C606A6A3;
-	Thu, 17 Dec 2026 08:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7F9606A68D;
+	Thu, 17 Dec 2026 08:38:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A7F9606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2PfqHFi
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CE10C1F00936;
-	Thu, 17 Dec 2026 08:38:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797496699;
-	bh=GeEFEqwE/Jx9C6Vr0rxGtQgYN4SRZXbbeI+xZHAAkUc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T2PfqHFiSXc41x/CZLn+3mdPLpMMcFQ609f7hjjJ7KaA6kuJWKMYpAMkwEJ+fMhO/
-	 nL8o+uXsYB69MRWUM4JCD8CIipyZqQW5Hv/+8NAE/TYC1QdCFV0zsP41BPPsAKYsPU
-	 eU1hCEmyH8+g/rv3nmlekJtKyeOnRYsb9NKvaGY5qg3q2aLKqzBChLlobmsjzJGxdH
-	 swLg2d+SlhM+bzMCWvZJayuRgFIFt3DnbrAV+MMhjq9zIf9Y8bp+N0BuFWdqDwBSPU
-	 GS0Y65yV+egJpqsXa+xJjSghf6OXA0YoFVqktv0N5blSlUA+jTpJR1POBgJLObtx5p
-	 SSJDA6lBuZsxQ==
-Date: Thu, 17 Dec 2026 10:38:15 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Hannes Reinecke <hare@suse.de>
-Cc: Martin Belanger <martin.nvme.dev@gmail.com>,
-	Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v10 00/11] nvme-auth: switch to use the kernel keyring
-Message-ID: <ayOfd_5tLFD30UI6@kernel.org>
-References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
- <ayLcjNY4B3mUHORX@kernel.org>
- <75b5470f-ee1a-41d6-99ee-3c8d1856ffe5@gmail.com>
- <ayLjJVweTf-SlMY5@kernel.org>
- <ayLotkoKqplCNUgI@kernel.org>
- <c9679b24-c2a3-412a-b9cc-9560827cb076@suse.de>
- <ayOeFw4YZpWJYdBr@kernel.org>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qx8FSaSc;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=czUd8HGn;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qx8FSaSc;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=czUd8HGn
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 61BA22203D;
+	Thu, 17 Dec 2026 08:38:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797496711; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9fxmTXb6KOXYGNquOJzRRkAwmP7ui03OKk9xpLmkMR4=;
+	b=qx8FSaScLyRgSs6Erde9RPzvsDt/yNU7+2nLctEAUuAGbZ4lWYK7KmXA06gNdaaueJ2goK
+	KKQr++qLsN9RU9lqf3tHQG/AXPvhbggKqeFasyIOG42MDojDdQAQFH2ccrH/BXnvGYBwGl
+	5KqehRbfWL0KvVK6c52e4Sp1vDmWjyI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797496711;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9fxmTXb6KOXYGNquOJzRRkAwmP7ui03OKk9xpLmkMR4=;
+	b=czUd8HGnY/8jP7AfX1aBX5QcQwueu7ocaQ3F0wRIjV13EdMTjGCsFlXUqFy9nlPfRwWXtK
+	heFlM4CZMpqiXGBw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=qx8FSaSc;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=czUd8HGn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797496711; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9fxmTXb6KOXYGNquOJzRRkAwmP7ui03OKk9xpLmkMR4=;
+	b=qx8FSaScLyRgSs6Erde9RPzvsDt/yNU7+2nLctEAUuAGbZ4lWYK7KmXA06gNdaaueJ2goK
+	KKQr++qLsN9RU9lqf3tHQG/AXPvhbggKqeFasyIOG42MDojDdQAQFH2ccrH/BXnvGYBwGl
+	5KqehRbfWL0KvVK6c52e4Sp1vDmWjyI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797496711;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9fxmTXb6KOXYGNquOJzRRkAwmP7ui03OKk9xpLmkMR4=;
+	b=czUd8HGnY/8jP7AfX1aBX5QcQwueu7ocaQ3F0wRIjV13EdMTjGCsFlXUqFy9nlPfRwWXtK
+	heFlM4CZMpqiXGBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EDB7C13408;
+	Thu, 17 Dec 2026 08:38:30 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id TyYlNoafI2tOKAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 17 Dec 2026 08:38:30 +0000
+Date: Thu, 17 Dec 2026 09:38:30 +0100
+Message-ID: <87sdzwz4hl.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Yifei Gao <gyf161023@gmail.com>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ALSA: hda: beep: Cancel beep work at disconnect when beep is  disabled
+In-Reply-To: <20261216235127.69506-1-gyf161023@gmail.com>
+References: <20261216235127.69506-1-gyf161023@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,76 +112,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayOeFw4YZpWJYdBr@kernel.org>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.de:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -12.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 61BA22203D
+X-Spam-Flag: NO
 
-On Thu, Dec 17, 2026 at 10:32:27AM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 17, 2026 at 09:04:57AM +0100, Hannes Reinecke wrote:
-> > On 12/16/26 8:38 PM, Jarkko Sakkinen wrote:
-> > > On Wed, Dec 16, 2026 at 09:14:49PM +0200, Jarkko Sakkinen wrote:
-> > > > On Wed, Dec 16, 2026 at 02:00:13PM -0500, Martin Belanger wrote:
-> > > > > 
-> > > > > 
-> > > > > On 12/16/26 13:46, Jarkko Sakkinen wrote:
-> > > > > > I think it would make sense to support provisioning a dhchap key from an
-> > > > > > encrypted key backed by a TPM trusted key.
-> > > > > 
-> > > > > Some background on where the keys come from today. nvme-cli has a
-> > > > > daemon, nvme-keysd, that adds the keys to the .nvme keyring. It gets
-> > > > > them from a KMS (over KMIP) or from systemd credentials. A systemd
-> > > > > credential can be bound to the TPM, including a PCR policy.
-> > > > > 
-> > > > > The plaintext is in user space for a short time in both cases. With your
-> > > > > proposal, nvme-keysd could load an encrypted blob instead, and only the
-> > > > > kernel would see the plaintext. That would help for locally stored keys.
-> > > > > With a KMS, the secret arrives in user space anyway.
-> > > > > 
-> > > > > I think this can be a follow-up: another way to create a dhchap key,
-> > > > > while the NVMe code still finds the key by its serial. Hannes, do you
-> > > > > agree?
-> > > > 
-> > > > Thanks for very thoughtful response. The amount of work I request
-> > > > is the amount of making it possible to extend the feature later;
-> > > > or not doing anything that would block that path.
-> > > > 
-> > > > Keep in mind that I've not done a detailed look at your code, so
-> > > > this a non-factual concern in that sense :-) I'll do this part
-> > > > too later on.
-> > > 
-> > > With dm-crypt, trusted keys is the direction where we are at my work we
-> > > are considering shifting the school laptop org-provisioning process
-> > > (only provisioned laptops get to the cloud).  It's just so flexible at
-> > > initramfs when you can pass on a serial gotten from payload.pem to
-> > > dm-crypt, and after that just drain the trusted key out, and let the
-> > > boot process continue forward.
-> > > 
-> > > I.e., while you can throttle your way out with e.g., /dev/tpmrm0,
-> > > it's also management/flexibility update for all of this (which
-> > > often tends to translate into better security overall).
-> > > 
-> > The only 'real' restriction with these patches is that keys are
-> > lookup up by serial number in the session keyring via
-> > user_key_lookup(). If that works with trusted keys we're good.
-> > If not we'll have to work on that, but as a separate patchset.
-> > With the current patchset we only should ensure that we don't
-> > conflict with your series.
+On Thu, 17 Dec 2026 00:51:20 +0100,
+Yifei Gao wrote:
 > 
-> I don't believe there is conflict. Trusted keys are regular kernel keys,
-> and lookup_user_key() is agnostic to the key type.
+> snd_hda_beep_event() queues beep->beep_work for every SND_BELL and
+> SND_TONE event, whether or not the beep is enabled. The work is
+> cancelled only in turn_off_beep(), and beep_dev_disconnect() calls that
+> only when beep->enabled is set. beep_dev_free() then frees the hda_beep
+> object.
 > 
-> Once instantiated, it is just a trusted key with a serial number, as
-> before.
+> An event that arrives while the beep is disabled, shortly before the
+> codec is removed, can therefore leave the work pending. It then runs
+> after the kfree() and reads beep->enabled from freed memory.
+> 
+> Cancel the work in beep_dev_disconnect() regardless of the enabled
+> state. The input device is already gone at that point, so the work
+> cannot be queued again.
+> 
+> Fixes: 4c8d695cb9bc ("ALSA: hda: beep: Simplify keep-power-at-enable behavior")
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Yifei Gao <gyf161023@gmail.com>
 
-One use case that is simply not possible with /dev/tpmrm0 is that
-policy-enhanced trusted keys could be also passed to kernel before
-it starts running from firmware/bootloader as a PEM blob. It is
-not part of my patch set but it sets basic enablers for this.
+Applied to for-next branch.  Thanks.
 
-And generally I think it would be pretty ideal world is basic
-platform tied block device unlocking applications would not
-require a huge stack but you could get that with not much
-else than just kernel.
 
-Br, Jarkko
+Takashi
