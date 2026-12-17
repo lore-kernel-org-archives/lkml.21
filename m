@@ -1,91 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517587;
-	b=vVYxmlPZT0drydjT6ly63XwLJtHx9mhmbhRMak5JmhCL/SgbYMY5Z6p5O+hTX/FQlWvX
-	 lPK+/1bmFiOKbNDnJV7a65R8aLPH0Vm8Utr4XB+lT5PJfwIDtGsXC026nNHS0yW/3Qbfc
-	 xtvB2ayg5dcVh4f+jlL7CO1DnhzsiYu1yBpvWsQVKQjrhgP19eL+PGyEcToBnbIo2RaPM
-	 shAxQQEE/qBPPidtSk43BN6jSZoFgpCEsK9E5dO73xK0/gcLBWljeOVnXNmz849duaqVR
-	 uZ39u0UQBBsubkdKGAyOQ9l5AIasOgfleoGQ7coFk4sqYXYH2i9uKLhQP2pxHhJdTrQ==
+	t=1797517583;
+	b=qNYN+JcdM5KmVlo6lY1i7yDsOzB7RcLaOk83O8xXNVAAslU1cr3vTMd7wjyHd0q/E7T7
+	 M0CjkMGfoEktliG+U4ndAiLmBIdOCT61hhmAU8yMr2QudEkaouBO2bH22H19KVztYyoCb
+	 rNlhhR8FBeKXZchgKVU0n0bnnsCTQFA5uIy7xCfZ88P0HaOl1463RsDU6bF+7bSlNd7tT
+	 2N1M6R0zGDR2w0FBM1SVQBu4ebuEp9Etlw5ArVqXqtVvztMo9+szyo8+X4llKCsIYhYjJ
+	 YO4XENVLaIh8huLJvJzxuifC3bmlpNpGiM7Uzfdgejb8brgtMGQjhgYBXR9lem5j2KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517587;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=miJwbbC1rqLr69ycWT7bhzEBB2DiVX10YQq8wO4fzZU=;
-	b=pAwEwKRUIjVQF/MO8Y8Q0D1kGwQuY1+h3jc97ZSp4dFXqekWlj6E2fx7IyfUNeOatD15
-	 Gox3YIxNpZW8ykmYswmF2IWOyB9X853pmIU4dcZpwR00sVZLbmTKHQv7SD/haT/MOgE08
-	 ha0ewcLSUtwlCY+z/jQl+eMEpJg9pP52xzdkqZGnlaVoGnK8VEsWad5HtxHeMuWJRYzNO
-	 EYmjUxGQBUaUjqQeJkFYAyfXQnFN7jFraHlje+st/tQxY1eq0GrBXTTK7sUSUFDPBeg/z
-	 YYN/W4i9gjJRdTMNEuCdUc5Yzm+LLYh6h2Q+Hj8ngt6maSK4V++fR94rzdOnoWvFELQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517583;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ka2+Gf1dKoQldSqZjx9EVHNrn362VTR0Cs1PoxskQzI=;
+	b=nhFanwM9dwHYj1FTgU4g2DWeTq0j1dMo85JS0XuU0zOmteRI1az0owN3yhCPpbIedWIk
+	 ZtP3xmgR6lqsPf1n2uoN973/nsH6sMqxpbXrvqi29bFOhj6+AUOV9hbtIJegGePJWpn8T
+	 1dnW7NPRQ/MK1/f+ASYjwapXEE32acR3vWH+paJ+618KSfaFHl6AAPhPQa04ZyVGKnbSM
+	 wSEB5DrosVp6keUThfriYVYLsQrLIBZOv2o+68yHT39dJP8jkYM3cCM5aRhDAC3txdmhg
+	 q5CUXOz17ulsyGVZA8BdPAJdh/ZSOL4Ece3VVk6tCfXkKzLgCfM5yu69vJQ2au2rdUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SbgW57sR;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BP/hJJgR";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F21606A332
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:26:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F21606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CB1606A329;
+	Thu, 17 Dec 2026 14:26:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SbgW57sR
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f04e3bf46dso5615455ad.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:26:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797517586; x=1798122386; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=miJwbbC1rqLr69ycWT7bhzEBB2DiVX10YQq8wO4fzZU=;
-        b=SbgW57sRFYjLU0dGqEBY1EfZ9YzJadGyGDZxPLBoeD57UGY/oIg5W938rM/fxm6Dxi
-         aGqQBxLTi9ORG/nbc9d/pbB8V1ODFzVbjn4FQRTD0IF0Ml3+1xi5eU7FOiVRjrxKZiaI
-         ld76BrybsKoWeVnn5Z/tZ2vJbEYksZPthKzL5XNu4T/ZcR0HDrf+VirIk+LqIrjAbNLw
-         7ONyZrE0o3drY+ZBE7P+w3qY+GVimWdHQefRCkTAwp5XjZd4bxJHaZc01v3lTxTzBG0h
-         YWdJY9DEu+bAf7dlzmp0qNJ0UJ6hNtQxDNtg1ut9X+1bSkLyR6wlKTktzYh1I8OwDsWa
-         A6PA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797517586; x=1798122386;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=miJwbbC1rqLr69ycWT7bhzEBB2DiVX10YQq8wO4fzZU=;
-        b=Wmp/OUH0rcX6ceFn0+C15BWyn2DX13ZcS6S9Wt9Ae2o90ZynXxYjnJRBCrzfrkZEd9
-         6unOj0y2Q8G6cRN78yYB/lqOC2Ch3XTGWpClOHo3uVZ3mhCI2QGeLxJ1A7C6s66//o6I
-         yW/wPqTl8Qq/L9AqJKe6/WEb6SCvJpR0fGW0lCo/lYofflR0IpYl3cctaJMle76UU3C7
-         YSbL46OhnqvPkcrDysR3TlX4+JuH0Pysncvm5ROsg/zzHL9Mll4HfOEhOUQAABTvg67b
-         k/cfPI636cembaSKXkWzyAvJbp+yxr5+g31pdKWDF+zXZ+hzb20i70bF3zBR+QirSV0b
-         ai3w==
-X-Forwarded-Encrypted: i=1; AL+hErGf4zLVX44xtqmXnbsqtFYE0Cl8Z5n0Yws/Eu3MQ9O/oDGoXgYxlleBvawWb2h3uM0VNo0Hktaf1XmZXDc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYwi2yfFRrjXVNEyzyTsuzVf4a/FSfzcXbt1cIAcPrR7wU3Fj8
-	YnPn3OMPwgFvJuQxylvQwPCatUxpScwHjk5vBy5QmxWCMffjDNC9Ss/3OQlCB3+YngE=
-X-Gm-Gg: AZFdTZeBxs7DfhGTgt7wn7t9EzLQVsYALVlSwT+x4BuuZW8Kh6gktVmTjrd1wOnxxcM
-	dej5YpB704EUHb072ciSQ2cx2dtXGTxyAmT9JN/MHZFbiMTbberi0R+Z0n10X1fvlVHBWRi3Ilk
-	OfFLn6stOsRvaS4L6JbtoR97GjGCgK+DnlKV5tZIprxmY9MMMRjXcsFLhSQgfpOMEVlm9qb6LaB
-	wGJpuxmqSZZUh2KCsJapdx5dS+plxSVHEtfKssxEZBs4w06dAZPgGNuTDly7JhsQfpvWA4eAPrb
-	Tq53p6VZ4wTFx4kJt5PLUkJjJvpsJtGBiIudUZzkJAz1uhJuVojtVgTQWKuyHGqX6heGeST9zN6
-	bzd/8gwfM74TaXAsoVQuPFshaFrq6hz7b4gLb91WUp0LEUh85rcw1SA3PRSRRSporhJlQbdopF0
-	1S3aghX6J7v2f2azgHxPSU00b812AD+v6TveYINqbL1mz/MW0RUJ0RLMQYrdpcdHycVEHUJCm8+
-	t9FYf7atyZrcXhv1vtw9tqrh5EPL/LayD2JGt/+D11fSwr/GqQBUtBSN+AxGaeWe/NoVT6xh5uy
-	Nzhc3c21EENWL3tQ95HWWW1Zy7WeP9ow0DCY4wEupGWHt7J3FNMKua1KxQ/q1xp6BzwQ6mzOOSG
-	YSWuCYS4MZ0CrqUUG8nV/OnPucT6IKI1y0oLnB7rqMphPfuMS8XjWutvfAE3K0zsdOxvp
-X-Received: by 2002:a17:90b:2ecd:b0:3b4:bef:9bc7 with SMTP id 98e67ed59e1d1-3b96fe68aecmr1719677a91.7.1797517585496;
-        Thu, 17 Dec 2026 06:26:25 -0800 (PST)
-Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc2f8sm17398348a91.11.2026.12.17.06.26.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:26:24 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] hwmon: (xgene) fix teardown race in xgene_hwmon_remove()
-Date: Thu, 17 Dec 2026 22:26:21 +0800
-Message-Id: <20261217142621.2183503-1-shunsheng1218@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BP/hJJgR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03B981F01564;
+	Thu, 17 Dec 2026 14:26:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797517583;
+	bh=ka2+Gf1dKoQldSqZjx9EVHNrn362VTR0Cs1PoxskQzI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BP/hJJgRAmMnzdlsn2n+fmQaUsXcDEBUJzHIYlwSjq7rDQ5a5CHETfJQvH6DaTyB/
+	 Y0h0r0IBkb9IQPiqnQnterG2j8dF63fWrs7CCAWI8i1Ezw62GNK90C8r2edDCcOPde
+	 mxLqiXd6d6aU8JdEbJVvndWWnBXRYQFOjjj9euxtdcM15fAWSRSjhP0Qa4b3/v5tnz
+	 yLPVNzG1zHyjG/jeQcqPxGD8/CW0B1GRiaogYid5bMLAqafbcOfrWTWtwJyroocQLv
+	 axTUvQxVgA4G7XxvDs3VildQzAoHJwoRpAdde7uEPJa45nq+AMyotjAak4t+y66hzz
+	 YiZofw4O4e1/Q==
+Date: Thu, 17 Dec 2026 08:26:21 -0600
+From: Rob Herring <robh@kernel.org>
+To: Suraj Gupta <suraj.gupta2@amd.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, git@amd.com
+Subject: Re: [PATCH net-next v6 2/5] dt-bindings: net: xlnx,xxv-ethernet: Add
+ Xilinx XXV 10G/25G Ethernet
+Message-ID: <20261217142621.GA4026176-robh@kernel.org>
+References: <20261217072114.3620317-1-suraj.gupta2@amd.com>
+ <20261217072114.3620317-3-suraj.gupta2@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,56 +67,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217072114.3620317-3-suraj.gupta2@amd.com>
 
-Commit cb090e64cf25 ("hwmon: (xgene) Fix use after free bug in
-xgene_hwmon_remove due to race condition") added cancel_work_sync() to
-xgene_hwmon_remove(), but async_msg_fifo is still freed before the
-mailbox channel. An RX callback (xgene_hwmon_rx_cb() or
-xgene_hwmon_pcc_rx_cb()) firing before mbox_free_channel() or
-pcc_mbox_free_channel() can push into the freed FIFO and queue
-ctx->workq again right before devres frees ctx.
+On Thu, Dec 17, 2026 at 12:51:11PM +0530, Suraj Gupta wrote:
+> The XXV Ethernet IP integrates a 10G/25G Ethernet MAC with an in-core
+> PCS/PMA driving a high-speed serial transceiver. Its data is moved by an
+> external AXI DMA or MCDMA controller referenced through dmas/dma-names.
+> 
+> Add the "xlnx,xxv-ethernet-1.0" compatible with the 10gbase-r and
+> 25gbase-r phy-modes, the rx_core/drp/s_axi clocks and an optional "ref"
+> clock for the GT reference, for boards where Linux manages it.
+> 
+> The statistics counters are an optional build option of the IP and,
+> unlike the 1G MAC, no register reports whether they are present, so add
+> "xlnx,has-statistics-counters". Require "xlnx,rxmem", which the driver
+> needs to bound the MTU.
+> 
+> The subsystem has no MDIO bus and its PCS is in-core, so disallow
+> phy-handle (and its deprecated spellings), pcs-handle and fixed-link,
+> and constrain managed to in-band-status.
+> 
+> Signed-off-by: Suraj Gupta <suraj.gupta2@amd.com>
+> ---
+>  .../bindings/net/xlnx,xxv-ethernet.yaml       | 148 ++++++++++++++++++
+>  MAINTAINERS                                   |   1 +
+>  2 files changed, 149 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+> new file mode 100644
+> index 000000000000..0f969f480f63
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+> @@ -0,0 +1,148 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/xlnx,xxv-ethernet.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Xilinx XXV 10G/25G Ethernet Subsystem
+> +
+> +maintainers:
+> +  - Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+> +  - Suraj Gupta <suraj.gupta2@amd.com>
+> +
+> +description:
+> +  The Xilinx XXV Ethernet Subsystem implements a 10G/25G Ethernet MAC with an
+> +  in-core PCS/PMA driving a high-speed serial transceiver. It supports the
+> +  10GBASE-R and 25GBASE-R line rates, with 25G operation following the 25G
+> +  Ethernet Consortium specification. Because the PCS/PMA is integrated into
+> +  the IP, the subsystem has no MDIO bus master and is not managed through an
+> +  external MDIO PHY; link state is read from the MAC's own status registers.
+> +  As there is no PHY to manage, the link is always managed in-band.
+> +  Any SFP module management (e.g. I2C) is handled by separate IP outside this
+> +  binding. Its payload is moved by an external AXI DMA (or multichannel DMA)
+> +  controller referenced through the "dmas" property.
+> +
+> +properties:
+> +  compatible:
+> +    const: xlnx,xxv-ethernet-1.0
 
-Moving cancel_work_sync() after freeing the channel is not enough on its
-own, since in ACPI PCC mode xgene_hwmon_evt_work() reads
-ctx->pcc_chan->shmem, which pcc_mbox_free_channel() unmaps.
+Where does 1.0 come from?
 
-Unregister the hwmon device first, use disable_work_sync() to drain
-ctx->workq and block further queueing while the channel and PCC shared
-memory are still valid, then free the mailbox channel, and free
-async_msg_fifo last.
+Maybe I asked, but I'll keep asking if this patch doesn't answer the 
+question.
 
-Fixes: 2ca492e22cb7 ("hwmon: (xgene) Fix crash when alarm occurs before driver probe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
----
-Tested in QEMU with KASAN using a virtual SLIMpro mailbox; the ACPI PCC
-path was checked by code inspection only, as I don't have X-Gene
-hardware. Used AI assistance while auditing the teardown path.
+> +
+> +  reg:
+> +    maxItems: 1
+> +    description: MAC control and status register space.
+> +
+> +  clocks:
+> +    minItems: 3
+> +    items:
+> +      - description: RX AXI4-Stream clock.
+> +      - description: GT helper (dclk) stable clock.
+> +      - description: AXI4-Lite register clock.
+> +      - description: GT transceiver reference clock (refclk).
+> +
+> +  clock-names:
+> +    minItems: 3
+> +    items:
+> +      - const: rx_core
+> +      - const: drp
+> +      - const: s_axi
+> +      - const: ref
+> +
+> +  phy-mode:
+> +    enum:
+> +      - 10gbase-r
+> +      - 25gbase-r
+> +
+> +  # The subsystem has no MDIO bus master and its PCS is in-core, so neither
+> +  # an external PHY nor an external PCS can be attached. phy and phy-device
+> +  # are the deprecated spellings of phy-handle. The link state always comes
+> +  # from the in-core PCS, so a fixed link cannot be described either.
+> +  phy-handle: false
+> +  phy: false
+> +  phy-device: false
+> +  pcs-handle: false
+> +  fixed-link: false
+> +
+> +  managed:
+> +    const: in-band-status
+> +
+> +  xlnx,rxmem:
+> +    description:
+> +      Size in bytes of the Rx/Tx packet buffer memory built into the IP. It is
+> +      fixed by the hardware design and bounds the largest frame (jumbo MTU) the
+> +      device can accept.
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +
+> +  xlnx,has-statistics-counters:
+> +    description:
+> +      The statistics counters are an optional part of the IP, selected by the
+> +      "Include Statistics Counters" build option, and the subsystem does not
+> +      advertise whether they were included. Present when the design was built
+> +      with them, in which case the driver reports the MAC counters through
+> +      ethtool and ndo_get_stats64.
+> +    type: boolean
 
- drivers/hwmon/xgene-hwmon.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+vendor properties go after common properties.
 
-diff --git a/drivers/hwmon/xgene-hwmon.c b/drivers/hwmon/xgene-hwmon.c
-index 0823882189aa5..fe8629163fa3b 100644
---- a/drivers/hwmon/xgene-hwmon.c
-+++ b/drivers/hwmon/xgene-hwmon.c
-@@ -720,13 +720,13 @@ static void xgene_hwmon_remove(struct platform_device *pdev)
- {
- 	struct xgene_hwmon_dev *ctx = platform_get_drvdata(pdev);
- 
--	cancel_work_sync(&ctx->workq);
- 	hwmon_device_unregister(ctx->hwmon_dev);
--	kfifo_free(&ctx->async_msg_fifo);
-+	disable_work_sync(&ctx->workq);
- 	if (acpi_disabled)
- 		mbox_free_channel(ctx->mbox_chan);
- 	else
- 		pcc_mbox_free_channel(ctx->pcc_chan);
-+	kfifo_free(&ctx->async_msg_fifo);
- }
- 
- static const struct of_device_id xgene_hwmon_of_match[] = {
--- 
-2.34.1
+> +
+> +  dmas:
+> +    minItems: 2
+> +    maxItems: 32
+> +    description:
+> +      TX and RX DMA channel phandles, one per entry in "dma-names".
+> +
+> +  dma-names:
+> +    minItems: 2
+> +    maxItems: 32
+> +    items:
+> +      pattern: "^[tr]x_chan([0-9]|1[0-5])$"
+> +    allOf:
+> +      - contains:
+> +          const: tx_chan0
+> +      - contains:
+> +          const: rx_chan0
+> +    description:
+> +      Should be "tx_chan0", "tx_chan1" ... "tx_chan15" for DMA Tx channel and
+> +      "rx_chan0", "rx_chan1" ... "rx_chan15" for DMA Rx channel. The first
+> +      Tx/Rx channel pair ("tx_chan0" and "rx_chan0") is always required. There
+> +      is one name per entry in "dmas", in the same order.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - clock-names
+> +  - phy-mode
+> +  - xlnx,rxmem
+> +  - dmas
+> +  - dma-names
+> +
+> +allOf:
+> +  - $ref: /schemas/net/ethernet-controller.yaml#
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  # Single AXI DMA channel pair
+> +  - |
+> +    ethernet@80000000 {
+> +        compatible = "xlnx,xxv-ethernet-1.0";
+> +        reg = <0x80000000 0x10000>;
+> +        clock-names = "rx_core", "drp", "s_axi";
+> +        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
+> +        dma-names = "tx_chan0", "rx_chan0";
+> +        dmas = <&axi_dma 0>, <&axi_dma 1>;
+> +        phy-mode = "25gbase-r";
+> +        managed = "in-band-status";
+> +        xlnx,rxmem = <0x8000>;
+> +        xlnx,has-statistics-counters;
+> +    };
+> +  # Multichannel DMA (MCDMA) with multiple Tx/Rx channels
+> +  - |
+> +    ethernet@80010000 {
+> +        compatible = "xlnx,xxv-ethernet-1.0";
+> +        reg = <0x80010000 0x10000>;
+> +        clock-names = "rx_core", "drp", "s_axi";
+> +        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
+> +        dma-names = "tx_chan0", "tx_chan1", "rx_chan0", "rx_chan1";
+> +        dmas = <&axi_mcdma 0>, <&axi_mcdma 1>,
+> +               <&axi_mcdma 16>, <&axi_mcdma 17>;
+> +        phy-mode = "10gbase-r";
+> +        managed = "in-band-status";
+> +        xlnx,rxmem = <0x8000>;
+> +    };
 
+One example is enough.
+
+Rob
