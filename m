@@ -1,100 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797529709;
-	b=Gl/YjhSSF8hmBWTd/8mLZzj1E4OF83442s/r2sDgNjyPSjG8kjxIqQtSwTfqGsLK5LQQ
-	 X0eAkASNSvhkdIOm6isM1PNRluf7hw0bKYnzvgWOyeeisfn93im6wdPJi+RG87MbVqZBE
-	 A9macEHYh/qcvcOxCJJs87UFkV94jl0sfkc7x5mgk90iekfcPKQGCVnNmFpYwNyy6tDlk
-	 CTT0KYlfDSV4kgD3XVjrAwnR1fuXjTBNERVe2xPS6ZPW8wbIeV+pXmbdhKINCyKk/1R0F
-	 PGck9ovNtcahcD0FBv+9lkXhYHHglRPn9YszokEjO6f056GtNe+SspGh5iYWcl1h1Ew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529709;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IS8Ewvh/dMpLbSWCO51t5KYqgAUw7ZJNaWL2NH02O8U=;
-	b=eAInc81iLW5MEGOEbYBJ8JrDgglUiYnKm1xzkJv71dCqCoinzeg9eB0yyL98OZmdfDqE
-	 MwtlJqVF580rvH2PZcOgp1tvXPwfgHYSUOmBCRKLyCmvtUnbbd8zaahAnW2a3QLqPR14M
-	 tiOCPfgc+rvmchuDqsDNb6md9t23+vOoeTWD3X90IOVB2q5BVPQQg0wPDoG3MAHChGgPA
-	 A2dntkv9ZC2zrclYi+hwWrOD1BarxPIDyo6WyY6BcTXcLYbUKs84hx82QkDmF7cJOmAHr
-	 4AjRQDhLdJd/OexjRyn8VBiuH2VJHhTbUz7v+ISdC8IwB+qg4ehi/hNbiR9MGp5gVeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xphZ5kDd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE0C606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:48:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FE0C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797529802;
+	b=nJmSOPaEnYXQuKG+KWhkfy203n5mz9HivfCWWCOqmcIlTUnAKGaTWNG4JXMAjOQC5KGa
+	 VYw7mPImaMLIk9VNdClJGVf9hcP1BO596otNKHtzR/+O1Gr+4b/+aSCaxGDxxMx/wwmlP
+	 MvBrrmuZoCKwq+TOh2rD/epZHshrx1IsYPNXkISdLJ0RR8oIjaKk68rje1txfdDF3Jqgt
+	 bZH0F2ioWJALRD6WjUwD265uvT0+GR7rUV9ivTFloPql9xU6xzVQszf9hPHHxkrU9gneY
+	 FoYAIE1vWFq7iyBRIuRkRSINwi7ivWZcdtu+InDmeNqRFBotQ6y5YponiqfFbdug+1g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529802;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=dDZCqcc8xgJiUGsuT/PhU8y4jp6OTGPezxJ+GC4JgIg=;
+	b=KXwAUi1y0FAXhPnnTKzA6Yd+rXPnopHqis5nbCjySuTW5Q1rh5JAcTMJP3GA2EIqcX5R
+	 kZIV1cSqPj99lkjjS8nYxfXUr0ZCKydwn8/9SyWfC39YQ4d+r46qksP1yTeJC17PF2xY0
+	 CcFdfE5MP7b+KQ77KNjGIf9ZGetpPhSC9uHX2/2vU3LCZ+n3pXka+7gUir1N4ih9wvDmO
+	 SxP6+mjbWf6Ax+jIOXwiPwmyF9lth7r2COLWSHuEIgF+dkt6mTZTquudw7EbGfp0jj0jH
+	 JUtbSBLz2G9j+gfS+uTSTJWOKWjr80HihNR0+Aew+p1Fc57agOQVt3eWG+Ru27n4iBg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IEVQD4X9;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41A45606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:50:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41A45606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xphZ5kDd
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c521de65d01so184559766b.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:48:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797529707; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lcTTgwL5wImp05YM8TQscJkpTGKxWrSVI872L1bapIxUFE3Hijp4qsf/zRvupvPh/0
-         oyBJnwonjf8klUUYvAmFnsJyxcIJDp4OZMlH5actWMfB2D0veHUZNNgLEnGD7Z3zVyle
-         7OJnJrqst4ifdK7PPzIOH5F/yrKlbdVOMGeCIUBOUjFv3iZ1xZYKrZCmpgH+5ObUycEr
-         rrdEJRRsrVWAv2KbtbCoxIQPSW/O810b4wq2cDJK8wNG3hl3PZT++tVWcGbElZmscnnZ
-         7Z+NcsEmetL5sfjtWnrRkvHgkE3IoZi+npQvy05Id09hO85Zy0ZPx6yiVGRaQwWBQL+H
-         dFiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IS8Ewvh/dMpLbSWCO51t5KYqgAUw7ZJNaWL2NH02O8U=;
-        fh=od9SlZ/LadNknW/qi964qdL52PWdWbI1gwg8MFQjIOU=;
-        b=g60tkYPNqjr4yQp7yOJv3uBUqTSEiKg2tFjnJQhVcdCIAWwS7+OSgCVcOBjXlsi0La
-         gOZJnKkUJhNqvTLL/rfSKWiL31HjgMLmW/JtajXQldsruYOL/t1E1V29hFXRE4oePVP4
-         OEgEl5R/uzjuZ3c4GfnwA1QXqIYqtu6V8oETinmYbIpvrTbHK3N3kynbBwyn5XopcPr2
-         JpRy2qzJE2noBbwmnYKSHe6YVrnQDyAjLPy/8997nuHtRXKsRtcLWEyYvWVHgLIv6f7L
-         joBwVgeddqI2l0yPVDO/rce1mobuZIhX2fhPIlNEoxy53Uead+sU62qF+gq9TX6JqThh
-         U9Zw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797529707; x=1798134507; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IS8Ewvh/dMpLbSWCO51t5KYqgAUw7ZJNaWL2NH02O8U=;
-        b=xphZ5kDdRU6WnTMiTmZGu/+D4bdXJ/wGk7vod3t46aGdE+lERYQdoAV/rvhh0AFii5
-         MXb22cUWet5JnrgZXCFcuzpoTGovbc55QfdymP/8AqJe+gsAAIX2sIMuka5773NYKahk
-         8D2VXqa8l67aVo021XdOTEYnDWpRwH5ThLkaFgtnj/RzIcQVGTQmOOAMXrSIHZ1nh40L
-         LC/bxQv5N4T2dj8CphGjw5wus71/KAec00miyCxOAlp4xf62MpngGkqB1yq1ZxtETIbu
-         9xj+ukeqYAWVpVK2Za01pEk50mEpYinAoWKRG2nR/aFD96F5KrxDZxttciQaVTT/JsQV
-         txSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529707; x=1798134507;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IS8Ewvh/dMpLbSWCO51t5KYqgAUw7ZJNaWL2NH02O8U=;
-        b=bC1xxymOK9/mRN6nPUkB9UOwORmwu8DJ9s0YmBPLb2gMu+zxaD280am4U22snvQv/q
-         1LapWyG1ecFOCAnt0AEJ+3zcNVRdjusa7ErBI0VChogksnseupziqcR4m03dZYTBBXWU
-         ozy8ZVQEAmfHPQVcFCSSoV4WT6BbFfDWNtppDCoZHqDAEfgQuzqO/xL7xWBEZlx8EwyB
-         UnSkhk5rvqlMWuNuSO74FQcaZI7D1MDk9g/va1Speg/zvFqIfG29L6VxK0FxW1nldOxi
-         6dkD21hX094z6ainbhfhiHVtcX8kp6J0A/b0aARy8TjH+8saKXYTyzsbOa74gXl9j5l/
-         7rnw==
-X-Forwarded-Encrypted: i=1; AL+hErHr4dm2Xm7FQ/bAlVtip1PSzQt6K75Up0IISH13grypTA1QB/PMLuSKDJ6CNmhAo+DxWOt882cAVy2WU+w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE64VVD0rX4Z5PB2hZq1Oo9osKHxkvSA0PWoMKIxCztYDLGgvEv
-	ssQLQXNETXI2yaIm+qA8JLeHz6xVrhofzOG1DQMFmxbZGQ/HJtkPm1VB0EixBSFIrXgOHgnjHIx
-	ybHSJTJ/peD9TlQT2eI6vgDnIrXLeBEs=
-X-Gm-Gg: AZFdTZe8YNqd/KoHYOrod2oGXixzZIeVZbAFYAPatrR9WDbBeF6I6Ucvw8aaW3ZfK5r
-	HyHUJLjlpWf4exVLj6I4MThy5m0bSaOFWScv0QdFcIeuZOMJqZrP5xr+2oquDrm429qI8WViYKJ
-	Srj21Gi+B3MbnICsG/L0VbNiT/+9x3ts3Q+gWebgCQbATtFCYDZGsFTq5Aiv48QwFaDh7QnrE3k
-	3Og5JRJsiGw7oiaMaXhwSUJtJblULeRqEifSW/2VJFb1FgaWQ+Vydz6mjZOrJDYE23p+oaIN0JZ
-	wXAhHtmKV7YkUF/OIOoiyOdiXvxOsouo6H+ITpu+Sg24cSodFMgb/H/x+7vozBIaV6Wunz8HKHc
-	mFgoii49YiBXDDjnhaLpx/2btqogMZJD4d2pYcVqQckmhHD8X50YNhSAm8w==
-X-Received: by 2002:a17:906:7956:b0:c55:4202:ade0 with SMTP id
- a640c23a62f3a-c56a35a1a86mr204295666b.8.1797529707271; Thu, 17 Dec 2026
- 09:48:27 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IEVQD4X9
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C3248143D;
+	Thu, 17 Dec 2026 09:49:58 -0800 (PST)
+Received: from e132581.arm.com (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0B37A3F628;
+	Thu, 17 Dec 2026 09:49:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797529801; bh=kmTiZMNs38WVfqwaO80pZ4WABMPlWDx8F0tQsXKIdqU=;
+	h=From:Date:Subject:To:Cc:From;
+	b=IEVQD4X9TiHnEZ4qtREVmNHL7/4oi1P4MwQBhwMaQhB52/Gn9l74FV7a1sp0QzTMD
+	 9oVi+AkfhfOhffGEZfkTwFRSiFlLf1X3WovSkkfVDZip2Acxi94SxLDVH4zElC7hlj
+	 rXgwg2RGz4yqmj1M0bozpg5lvvHD+oBzcFN0tqyA=
+From: Leo Yan <leo.yan@arm.com>
+Date: Thu, 17 Dec 2026 17:49:53 +0000
+Subject: [PATCH v2] coresight: trbe: Enable runtime PM before registering
+ sinks
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,88 +56,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217113808.16536-1-zakinko@snowrabbit.org>
- <39870f9de27903fdb6a6731ad691ba0e6e4ad33b.camel@kernel.org>
- <20261218-acl-reply-jlayton-1@snowrabbit.org> <CALWcw=EWkgPGdg2tAU9Egj=3XP8awv8G6jf-BsfGwUGkX3AUvA@mail.gmail.com>
- <7307fe2f-22b4-48cd-8e89-53cfb8110aef@app.fastmail.com>
-In-Reply-To: <7307fe2f-22b4-48cd-8e89-53cfb8110aef@app.fastmail.com>
-From: Takeshi Nishimura <takeshi.nishimura.linux@gmail.com>
-Date: Thu, 17 Dec 2026 18:47:51 +0100
-X-Gm-Features: Aa3M54r5gQFdzpBNGLQxl3rYsRCu1C0rinIUgOkzYVnA5yUNS6m-MWdOgCeSoiY
-Message-ID: <CALWcw=FvoUpC_4RbGSeSDTW0-czCnyuitnYv4GwJyjZM-6=x_g@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/3] NFSv4 ACLs between filesystems and nfsd
-To: Chuck Lever <cel@kernel.org>
-Cc: Showta Ishizaki <zakinko@snowrabbit.org>, Jeff Layton <jlayton@kernel.org>, 
-	linux-nfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, NeilBrown <neil@brown.name>, 
-	Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
-	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
-	Andreas Gruenbacher <agruenba@redhat.com>, "J. Bruce Fields" <bfields@fieldses.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-coresight_fix_pm_runtime_regression-v2-1-6369dab60f2d@arm.com>
+X-B4-Tracking: v=1; b=H4sIAMAgJGsC/5WNSw6CMBCGr0JmbQ0tUtSV9zCkKTiFWZSSKRIN6
+ d0t3MDl9z83iMiEEe7FBowrRQpTBnUqoB/tNKCgV2ZQpdJSyUb0gTHSMC7G0cfM3vB7WsijYRy
+ ys/dFXWlpK3srS3eFvDQz5vDx8mwzjxSXwN/jdJW7+t/+KoUUrra6ujRd3Tn9sOzPffDQppR+0
+ ROYA9QAAAA=
+X-Change-ID: 20261217-coresight_fix_pm_runtime_regression-5361a3a900f8
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Ulf Hansson <ulfh@kernel.org>, 
+ Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>
+Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Leo Yan <leo.yan@arm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797529799; l=1959;
+ i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
+ bh=kmTiZMNs38WVfqwaO80pZ4WABMPlWDx8F0tQsXKIdqU=;
+ b=JVmylX4Dsm1pkriKoy/Gi2tzUJWILyqtVfMWSfwEl91/pJfQCTxnvuj/pFv+ebesELiCQo0Mx
+ bnxRmGCbMz/DzLE2fT4/N/iorVvXft4f7/hV1+v5GjuHkNAPvyEJfy5
+X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
+ pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 
-On Thu, Dec 17, 2026 at 6:17=E2=80=AFPM Chuck Lever <cel@kernel.org> wrote:
->
->
->
-> On Thu, Dec 17, 2026, at 12:04 PM, Takeshi Nishimura wrote:
-> > On Thu, Dec 17, 2026 at 5:41=E2=80=AFPM Showta Ishizaki <zakinko@snowra=
-bbit.org> wrote:
-> >>
-> >> On Thu, 2026-12-17 at 14:46 +0000, Jeff Layton wrote:
-> >> > It might be more palatable to do this with export_operations instead=
- of
-> >> > inode_operations. This mainly be of interest to nfsd anyway.
-> >>
-> >> Thank you for reading it. For these three patches on their own, I thin=
-k
-> >> you are right: nfsd is the only caller, and an export operation would =
-do.
-> >>
-> >> I went with inode operations because of what I would like to send afte=
-r
-> >> this. One part has the VFS present system.nfs4_acl and its dacl and sa=
-cl
-> >> siblings from the same operations, so a local nfs4_getfacl sees what a
-> >> client sees. The other has setattr_prepare() ask the filesystem, rathe=
-r
-> >> than the owner check, whether a chmod or chown is allowed when its ACL
-> >> says so. AFS-style directory ACLs are the case I have in front of me:
-> >> there a writer of the directory may chmod a file it does not own. Both
-> >> need the inode, not the export.
-> >>
-> >> If you would rather keep it to nfsd until those are worth discussing, =
-I
-> >> can rework this round around export_operations.
-> >>
-> >> > Quite a few sashiko comments on this, fwiw. You should probably have=
- a
-> >> > look.
-> >>
-> >> Thanks, I am going through them. Some are real, the ACL cache on the
-> >> client in particular, and I will fix those before the next posting.
-> >>
-> >> > The main question I have is what your use case is. What are you
-> >> > planning to do with this?
-> >> >
-> >> > Are you reexporting NFS from a 3rd party server with nfsd and want t=
-o
-> >> > pass through native v4 ACLs? Or are you doing this to get access to
-> >> > native v4 acls with an out-of-tree filesystem like ZFS?
-> >>
-> >> The second. What I want is ZFS with its native ACLs exported by nfsd,
->
-> A similar mechanism has already been proposed:
->
-> https://lore.kernel.org/linux-nfs/20260224192438.25351-1-snitzer@kernel.o=
-rg/
->
-> And NAK'd:
+The TRBE driver registers with runtime PM disabled. When builds a trace
+path, coresight_get_ref() calls pm_runtime_resume_and_get() on that
+device. The call can return error, causing path setup to fail.
 
-Which mechanism, or API, would you recommend to implement NFSv4 ACL
-access from nfsd to a Linux filesystem then?
---=20
-Internationalization&localization dev / =E5=A4=A7=E9=98=AA=E5=A4=A7=E5=AD=
-=A6
-Takeshi Nishimura <takeshi.nishimura.linux@gmail.com>
+Mark the TRBE platform device active and enable runtime PM before
+registering the sinks to acquire its runtime PM reference.
+
+The devm helper automatically disables runtime PM and marks the device
+suspended on probe failure or driver removal.
+
+Fixes: 8e3ac058be1b ("coresight: handle runtime PM resume failures")
+Reviewed-by: James Clark <james.clark@linaro.org>
+Signed-off-by: Leo Yan <leo.yan@arm.com>
+---
+Changes in v2:
+- s/so acquire/to acquire/ (James).
+- Link to v1: https://lore.kernel.org/r/20261217-coresight_fix_pm_runtime_regression-v1-1-f5a6347b5bf6@arm.com
+---
+ drivers/hwtracing/coresight/coresight-trbe.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/hwtracing/coresight/coresight-trbe.c b/drivers/hwtracing/coresight/coresight-trbe.c
+index eca8e13a97447b46a4b383049aacb3fa7ad3c329..46ff526181c9f96e02c73b6771988029aaa9f9e1 100644
+--- a/drivers/hwtracing/coresight/coresight-trbe.c
++++ b/drivers/hwtracing/coresight/coresight-trbe.c
+@@ -18,6 +18,7 @@
+ #include <asm/barrier.h>
+ #include <asm/cpufeature.h>
+ #include <linux/kvm_host.h>
++#include <linux/pm_runtime.h>
+ #include <linux/vmalloc.h>
+ 
+ #include "coresight-self-hosted-trace.h"
+@@ -1593,6 +1594,12 @@ static int arm_trbe_device_probe(struct platform_device *pdev)
+ 
+ 	dev_set_drvdata(dev, drvdata);
+ 	drvdata->pdev = pdev;
++
++	/* Enable runtime PM as required by coresight_get_ref() */
++	ret = devm_pm_runtime_set_active_enabled(dev);
++	if (ret)
++		return ret;
++
+ 	ret = arm_trbe_probe_irq(pdev, drvdata);
+ 	if (ret)
+ 		return ret;
+
+---
+base-commit: c6ce787f576b493595a65dfd80e74955fbb0d118
+change-id: 20261217-coresight_fix_pm_runtime_regression-5361a3a900f8
+
+Best regards,
+-- 
+Leo Yan <leo.yan@arm.com>
+
