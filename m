@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507490;
-	b=NxQwMXHTUFAG7SEbJjMppAttxkm4kYMKD6FKVYLwBKhXoyCPW76sriurYKh8w6VhrHg/
-	 52YdxzYWdL/mPr03lsfkABejS5YzHfZInSxVqyws7Zu4kBORyJgzNycflyRod71DDDRHW
-	 r8XoevV4ewgEy4MsbYDj7j4Nz6oVMScmaLfJe/mam2dmNW+u06qTCwSjt/5zlQmstWDPE
-	 JGsHKyaeh1ehwlq/z4jKXw05QFijPDEq21gBWywIXVOoa/+XRBknMz8aA4y2pdHS8r49G
-	 qg4kN8SRBIQCSP9m0NgwBsWZ7m8f169ROIPKcrWw1+JY+qn+DRw3Uq+qi8I9Jzmrr8Q==
+	t=1797507507;
+	b=Ev8xnmlbuqitbrdaS2LyVtMA75kPp1cJ0cpuGkdS1uqamswfHYwqKcWsQ39UUEBq+pqY
+	 g9SM5V5ky5EZqsKplokur2Y6IVkU7ZcKgNaAwImhWrRSxthVjnHry+w9gwfT0w1kuW5DX
+	 9vbbQwxUIRGW0LDeEEUyitGFZcOr25kuUhU4cePVBuxZaAtFBgkvSO8pM4qQAhU6dT+zN
+	 vvlYy5xEfGkdIWNEZ5qvkXYUi1thGhcLgIe8Bs1MSoghxTKfSHeB9T35PJNFQVnNJNoLx
+	 UW8I99xfRuNBsgoAoNb5yXRgGPfn+AHQa0Hk5EcnA6rDUP9d6LS3WhU0J8A8KSIfrdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507490;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZYQwitIVeJfTAH7XeUdpfXFQD9TfNUhebs3IG8Gz/JQ=;
-	b=Zy7rLzvQBLAbTLf114FqL8ma4NJsoqpObDSlXabidWAdhe7rnnx5og1q5QxSZ0I5PJ5w
-	 41yhY67IXbvu6ucddaPAlQSLse/zhCs6iSO6ECC/9CAO5ymmutHZVOT9oEQjO7274tcCB
-	 9TfpLan/SDuLchPatwvnt4FdVvwZJFIoXFsuI+vyTxElwkQe8bOpl02OeB8dvkiUSBQ2i
-	 wz9YhhDc5IsZrxTc82LFqzzjmFc9lgbm0UpNPxEweu8ph+CBADJ5ZsAuju23x4rMcrCg2
-	 6SVJE8JqR11EOqdfxnfD9S/pK8PVQgV12KOzwlt0/dMzYkDCduhUUjRC8KChUnyhOGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507507;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=dmBVeRagu5qFsu+EZHFhhQED5V0uUp/afBUu+vXkt0Y=;
+	b=PG5PI0VMqfddn+SHVyktg8Ct/HUReiwkGPVUz5NR4dDIcx0YAFG13/B9gWQE0+rS3TAJ
+	 03P3aCZpGzHO44ul3gKR5FFXGWeLBdj0bxBacFazy48XSqMqw9Vap+P84rJh7uWAS5UGT
+	 Z/2ufW/TqorZgG0FmU6AZi5OvzLQ3uonqjiudSR22x0Ld6RgfD6QOWcbrAn61wT4s6lYQ
+	 SiH5VbXsQhLb9ycQv2eJO1l/hA0/Ap/wzzq19SeRDexvkPs7ydcVbO0NYEeTsycJ+/Vzn
+	 GF/ViTaLzctnmrrD1ax9Ku7MqoXbMxrNx8V0IKZ4DFo6JCWzx1KLu7F3rzkC21p+Ldw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B67F9606A32D;
-	Thu, 17 Dec 2026 11:38:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B67F9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id E431FC935B; Thu, 17 Dec 2026 20:38:08 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: linux-nfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	zakinko@snowrabbit.org,
-	cel@kernel.org,
-	jlayton@kernel.org,
-	neil@brown.name,
-	okorniev@redhat.com,
-	Dai.Ngo@oracle.com,
-	tom@talpey.com,
-	brauner@kernel.org,
-	viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	trondmy@kernel.org,
-	anna@kernel.org,
-	agruenba@redhat.com,
-	bfields@fieldses.org
-Subject: [RFC PATCH 3/3] nfsd: pass NFSv4 ACLs through on filesystems that have them
-Date: Thu, 17 Dec 2026 20:38:08 +0900
-Message-ID: <20261217113808.16536-4-zakinko@snowrabbit.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217113808.16536-1-zakinko@snowrabbit.org>
-References: <20261217113808.16536-1-zakinko@snowrabbit.org>
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A8YENRFV;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F8D606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F8D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A8YENRFV
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55e717f7c9fso7784961cf.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:38:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797507506; x=1798112306; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dmBVeRagu5qFsu+EZHFhhQED5V0uUp/afBUu+vXkt0Y=;
+        b=A8YENRFV4Aio4/7gHjySeR8Bov+jBNyyXPTW79kQqwIwxuGUWEq8tT0EMrtZvdC9eE
+         /6SFUTk8BnVlD1GAybAWmbDnWp8z6FJbu86VF91+zMs/PGuV/0gaXSoYPRbBMTYochRp
+         hZhe0PFPJk16aP4Z5NQWz8cTAgfHojI0TIjplKks4HiBx9pc7Brdg1dal7ThPkcEWKkd
+         t4U2IrW0OArkOuq1vxK5CkM2od4/l6VKZatAQguoM2GJ87tg2sT3XoKgolBj1pqTn9Fp
+         EDV1bPlWa2kSEDyb5msl8uXXAzYwpn0nLVOctGRdmFbBIaeubbBh1la75PrWBe2dfiex
+         Y65w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797507506; x=1798112306;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dmBVeRagu5qFsu+EZHFhhQED5V0uUp/afBUu+vXkt0Y=;
+        b=0pUjwcY9b4xbv0Fxt+zJUF2n4YutVQFwlPbE9FFW5JuRjm19D66JkmDSyo5LnfjVqC
+         fSeAuvSisN62ZK4HSbXX4JpfVZ08OeJg1bLF1k66PHrCL45HO2qmoBjIupJAZVnNYIzg
+         T2NXro+q5AzY95kMbmDJnUnE4bJIgQYa7YMi65u/YwvLqD6PH9kbR3dvr5fhq9sGMC1X
+         C3cRWbqZ+s5WZrbqusKX0DzNT74Ttqp+RkNHayzRq4BqBzzYW+o5lhP8x9iX1Z4Tt9Nn
+         x+212B6+kDjzW9neRxVnnX8JELq9oAAPUA+mSZaDYECkmwmqY5C0jltg+swU18EXonrh
+         rtFg==
+X-Forwarded-Encrypted: i=1; AL+hErHG2ahmKV5p00d1cXdDiQpj2/FbMR0u/If5zfSVoTYgfkK20wTo2Agd07CH0p45VjCR9qgkaDoKGyZbzA8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOsEcsqdHylv1Q71wA/8xa53gbDMBUb2aXZ8nYHJQu7hcRcFUV
+	6jDfgfzL3eqwm3oH0/S0tScb+NCdoaRYAN4qY3XkTXrzlGLRjQIOfiks
+X-Gm-Gg: AZFdTZd6cjfyiL61Mhacx3e7DaXPzZABf87iJay/utZXpevFjNglqdZRWc2xlUu2mYk
+	94wscnihymdGF0zyEeaG5dq04W7VZ4yGAeX7buBVlF4pfikL1zBok5ngwOj0UW4uAXng+s/te3Z
+	KiELIHB+BIVDOa/sGFc3WibZmUjq3AJK3P/ps19IfVtba2+RZgjcoJgVBaDyfca2HHYX7cSRM3x
+	tVglgxZd44RuuOfzwfNEZWoDcZr3hEVLLcx+R+N50Z5t5mL1tDsPHGiIF7K6AHqRcOhNSl/q45P
+	aQvg3No03gcX9abwCTKzVwL3L7nKOdTG2hr83EU+DpJjGXvCG4Oh2wtpNFxvqUa3QDhTuVUUpjG
+	hIvrWV9bwY+1DQ97kOQGW+IN//lS4gY/BmphrJcWbuRMNnLhvWdSMPvguJPr/xc9behkKxRSv3A
+	CcK30aAyWMWWOpkcv3vqsKShHvQVIVx51fiZrwv7do9OyIsvl+reCnWdg4QVcvKUBTaEb14Z9nQ
+	iAIYWleaChXL/cNjSHAiMY6TUz62etEUvyH4OyIB09Mw9FjE5hgx98cL9UeqXkM7izyHBYeRR31
+	CJqSMOroNwaHYZkbFtFpMquUJ8VNSdykbuCnTcXP7LTMSTvL444JN/t2WnyuLYzwZwLSi2mraw1
+	aZlGAmw==
+X-Received: by 2002:ac8:6e88:0:b0:55d:6cfa:3e78 with SMTP id d75a77b69052e-56050abba83mr15509921cf.34.1797507506123;
+        Thu, 17 Dec 2026 03:38:26 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:47::])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243d9de52asm31766916d6.36.2026.12.17.03.38.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 03:38:25 -0800 (PST)
+Date: Thu, 17 Dec 2026 03:38:24 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3] mm/vmscan: don't demote in memcg limit reclaim while
+ the node has room
+Message-ID: <20261217113031.500509-9-joshua.hahnjy@gmail.com>
+References: <20261208121446.2571154-1-joshua.hahnjy@gmail.com>
+ <axrhndQ0Jy7qB0qj@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,720 +105,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axrhndQ0Jy7qB0qj@linux.dev>
 
-nfsd knows only POSIX ACLs, and an NFSv4 client mount has none.  On a
-re-export the ACL attribute is therefore reported as unsupported,
-although both ends speak NFSv4 ACLs.  Before commit 5aa8fd9cea2e ("fs:
-add a new SB_I_NOUMASK flag") a re-exported client looked as though it
-had POSIX ACLs, and the attribute came back as an ACL made from the
-mode, without the entries set on the server.
+On Thu, Dec 10, 2026 at 09:37:40AM -0800, Shakeel Butt wrote:
+> On Tue, Dec 08, 2026 at 04:14:45AM -0800, Joshua Hahn wrote:
+> > When a memcg hits a memory limit, reclaim demotes folios from toptier
+> > nodes and only swaps out the ones it fails to demote. This is so that
+> > limit reclaim participates in the cross-node LRU aging process.
+> > 
+> > But demoted folios still stay charged, so it does not bring the memcg
+> > closer to the limit. It still counts towards reclaim progress though:
+> > - try_to_free_mem_cgroup_pages(): if demotion can satisfy nr_pages,
+> >   the pages are not swapped out.
+> > - try_charge_memcg(): Demoted pages count towards progress, so retries
+> >   are not used up.
+> > 
+> > When toptier nodes have room, this is the undercommit case that commit
+> > 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
+> > describes at the end. A memcg at its limit keeps demoting its own memory
+> > to the lower tier with no bound, as long as demotion target nodes have
+> > capacity to take the demotions. This leads to memcg-limit bound
+> > workloads on otherwise empty machines to run mostly out of the lower
+> > tier. If NUMA balancing tiering mode is on, the demotions constantly
+> > churn against promotion that then brings those pages back to DRAM.
+> > 
+> > This has been observed in Meta production workloads, where we see
+> > pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
+> > continuously being hammered while DRAM still has 60% of its memory free.
+> > 
+> > In can_demote(), for non-proactive cgroup reclaim, don't demote from a
+> > node whose free pages are above WMARK_PROMO plus a watermark step, as
+> > long as memcg can swap. WMARK_PROMO is where kswapd stops reclaiming in
+> > tiering mode. The extra step keeps a node that kswapd has just balanced
+> > from immediately counting as having room.
+> > 
+> > The tradeoff is that while the toptier node has room, cold pages that
+> > the memcg already has on the lower tier (e.g. from proactive reclaim
+> > or earlier pressure on the node) can stay resident while warmer toptier
+> > pages get swapped out first.
+> > 
+> > This still leaves 3 participants in the cross-node aging process:
+> > proactive reclaim, kswapd / global direct reclaim, and memcgs that
+> > cannot swap out.
+> > 
+> > Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> 
 
-Where the filesystem has NFSv4 ACLs, read and write them without going
-through POSIX ACLs, and report ACL_MODEL_NFS4 as the true form.  A name
-with no local id is kept as a string; on a filesystem with POSIX ACLs it
-still gets NFS4ERR_BADOWNER, but when the ACL is converted rather than
-while decoding, so a request can now fail first for another reason, such
-as an unsupported attribute or a bad stateid.  ACE4_WRITE_RETENTION and
-ACE4_WRITE_RETENTION_HOLD are no longer masked off when an ACL is sent:
-an ACL made from a POSIX ACL never has them, and an NFSv4 ACL can.
+Thanks for your response, Shakeel!
 
-Serve the dacl and sacl attributes of NFSv4.1 where the filesystem has
-them.  RFC 8881 6.4.1 requires a request setting acl with either of them
-to fail with NFS4ERR_ATTRNOTSUPP, and 6.2.1.1 limits the ACE types of
-each.
+> Hi Joshua,
+> 
+> I think this patch is just papering over the corner cases of the
+> existing reclaim code, which is itself very confused about aging now
+> that we have tiering and demotion.
+> 
+> Before tiering, each NUMA node aged its memory independently (whether
+> that makes sense or not is a separate discussion). Once we define NUMA
+> nodes as tiers, aging spans nodes/tiers, and demotion is part of the
+> aging process, similar to deactivation from the active to the inactive
+> list. Johannes made the same point in 3f1509c57b1b. In that world,
+> avoiding demotion messes up the aging, and the tradeoff paragraph above
+> is exactly that. That said, activation and deactivation within a node
+> are much cheaper than promotion and demotion across nodes.
 
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- fs/nfsd/acl.h      |  12 +++-
- fs/nfsd/attr4.h    |   5 +-
- fs/nfsd/nfs4acl.c  |  62 +++++++++++++++++-
- fs/nfsd/nfs4proc.c |  47 ++++++++++++--
- fs/nfsd/nfs4xdr.c  | 156 ++++++++++++++++++++++++++++++++++++++++-----
- fs/nfsd/vfs.c      |  12 ++++
- fs/nfsd/vfs.h      |   8 ++-
- fs/nfsd/xdr4.h     |   6 ++
- 8 files changed, 279 insertions(+), 29 deletions(-)
+I think that is at the core of this issue that I'm seeing.
 
-diff --git a/fs/nfsd/acl.h b/fs/nfsd/acl.h
-index 2003523d0e65c..47ff191ed9e61 100644
---- a/fs/nfsd/acl.h
-+++ b/fs/nfsd/acl.h
-@@ -47,8 +47,16 @@ __be32 nfs4_acl_write_who(struct xdr_stream *xdr, int who);
- 
- int nfsd4_get_nfs4_acl(struct svc_rqst *rqstp, struct dentry *dentry,
- 		struct nfs4_acl **acl);
--__be32 nfsd4_acl_to_attr(enum nfs_ftype4 type, struct nfs4_acl *acl,
--			 struct nfsd_attrs *attr);
-+__be32 nfsd4_acl_to_attr(struct inode *inode, enum nfs_ftype4 type,
-+			 struct nfs4_acl *acl, struct nfsd_attrs *attr);
-+
-+__be32 nfsd4_acl41_to_attr(struct nfs4_acl *dacl, struct nfs4_acl *sacl,
-+			   struct nfsd_attrs *attr);
-+
-+static inline bool nfsd4_acl_supported(struct inode *inode)
-+{
-+	return IS_POSIXACL(inode) || IS_NFS4ACL(inode);
-+}
- void sort_pacl_range(struct posix_acl *pacl, int start, int end);
- 
- #endif /* LINUX_NFS4_ACL_H */
-diff --git a/fs/nfsd/attr4.h b/fs/nfsd/attr4.h
-index f942831bbdc71..4460ee8e3bdbc 100644
---- a/fs/nfsd/attr4.h
-+++ b/fs/nfsd/attr4.h
-@@ -54,7 +54,8 @@
- 	NFSD4_SUPPORTED_ATTRS_WORD0
- 
- #define NFSD4_1_SUPPORTED_ATTRS_WORD1 \
--	(NFSD4_SUPPORTED_ATTRS_WORD1	| PNFSD_SUPPORTED_ATTRS_WORD1)
-+	(NFSD4_SUPPORTED_ATTRS_WORD1	| PNFSD_SUPPORTED_ATTRS_WORD1 | \
-+	 FATTR4_WORD1_DACL | FATTR4_WORD1_SACL)
- 
- #define NFSD4_1_SUPPORTED_ATTRS_WORD2 \
- 	(NFSD4_SUPPORTED_ATTRS_WORD2	| PNFSD_SUPPORTED_ATTRS_WORD2 | \
-@@ -104,7 +105,7 @@
- #define NFSD_WRITEABLE_ATTRS_WORD1 \
- 	(FATTR4_WORD1_MODE | FATTR4_WORD1_OWNER | FATTR4_WORD1_OWNER_GROUP \
- 	| FATTR4_WORD1_TIME_ACCESS_SET | FATTR4_WORD1_TIME_CREATE \
--	| FATTR4_WORD1_TIME_MODIFY_SET)
-+	| FATTR4_WORD1_TIME_MODIFY_SET | FATTR4_WORD1_DACL | FATTR4_WORD1_SACL)
- #ifdef CONFIG_NFSD_V4_SECURITY_LABEL
- #define MAYBE_FATTR4_WORD2_SECURITY_LABEL \
- 	FATTR4_WORD2_SECURITY_LABEL
-diff --git a/fs/nfsd/nfs4acl.c b/fs/nfsd/nfs4acl.c
-index a0cf164109f18..c7cb9ea96333f 100644
---- a/fs/nfsd/nfs4acl.c
-+++ b/fs/nfsd/nfs4acl.c
-@@ -41,6 +41,8 @@
- #include "nfsfh.h"
- #include "nfsd.h"
- #include "nfserr.h"
-+#include <linux/xattr.h>
-+
- #include "acl.h"
- #include "vfs.h"
- 
-@@ -136,6 +138,16 @@ nfsd4_get_nfs4_acl(struct svc_rqst *rqstp, struct dentry *dentry,
- 	unsigned int flags = 0;
- 	int size = 0;
- 
-+	if (IS_NFS4ACL(inode)) {
-+		struct nfs4_acl *nacl = vfs_get_nfs4_acl(&nop_mnt_idmap, dentry,
-+							 NFS4ACL_ACL);
-+
-+		if (IS_ERR(nacl))
-+			return PTR_ERR(nacl);
-+		*acl = nacl;
-+		return 0;
-+	}
-+
- 	pacl = get_inode_acl(inode, ACL_TYPE_ACCESS);
- 	if (!pacl)
- 		pacl = posix_acl_from_mode(inode->i_mode, GFP_KERNEL);
-@@ -787,15 +799,29 @@ out_estate:
- 	return ret;
- }
- 
--__be32 nfsd4_acl_to_attr(enum nfs_ftype4 type, struct nfs4_acl *acl,
--			 struct nfsd_attrs *attr)
-+__be32 nfsd4_acl_to_attr(struct inode *inode, enum nfs_ftype4 type,
-+			 struct nfs4_acl *acl, struct nfsd_attrs *attr)
- {
- 	int host_error;
- 	unsigned int flags = 0;
-+	u32 i;
- 
- 	if (!acl)
- 		return nfs_ok;
- 
-+	if (IS_NFS4ACL(inode)) {
-+		/* RFC 8881 6.4.3.2: always clear in the acl attribute. */
-+		for (i = 0; i < acl->naces; i++)
-+			if (acl->aces[i].flag & NFS4_ACE_INHERITED_ACE)
-+				return nfserr_inval;
-+		attr->na_acl = acl;
-+		return nfs_ok;
-+	}
-+
-+	for (i = 0; i < acl->naces; i++)
-+		if (acl->aces[i].whotype == NFS4_ACL_WHO_STRING)
-+			return nfserr_badowner;
-+
- 	if (type == NF4DIR)
- 		flags = NFS4_ACL_DIR;
- 
-@@ -807,6 +833,38 @@ __be32 nfsd4_acl_to_attr(enum nfs_ftype4 type, struct nfs4_acl *acl,
- 		return nfserrno(host_error);
- }
- 
-+static __be32 nfsd4_check_acl41(const struct nfs4_acl *acl, u32 type0, u32 type1)
-+{
-+	u32 i;
-+
-+	/* RFC 8881 6.4.3.2 */
-+	if (acl->flag & ~NFS4_ACL_FLAGS)
-+		return nfserr_inval;
-+	/* RFC 8881 6.2.1.1 */
-+	for (i = 0; i < acl->naces; i++)
-+		if (acl->aces[i].type != type0 && acl->aces[i].type != type1)
-+			return nfserr_attrnotsupp;
-+	return nfs_ok;
-+}
-+
-+__be32 nfsd4_acl41_to_attr(struct nfs4_acl *dacl, struct nfs4_acl *sacl,
-+			   struct nfsd_attrs *attr)
-+{
-+	__be32 status = nfs_ok;
-+
-+	if (dacl)
-+		status = nfsd4_check_acl41(dacl, NFS4_ACE_ACCESS_ALLOWED_ACE_TYPE,
-+					   NFS4_ACE_ACCESS_DENIED_ACE_TYPE);
-+	if (sacl && status == nfs_ok)
-+		status = nfsd4_check_acl41(sacl, NFS4_ACE_SYSTEM_AUDIT_ACE_TYPE,
-+					   NFS4_ACE_SYSTEM_ALARM_ACE_TYPE);
-+	if (status == nfs_ok) {
-+		attr->na_dacl = dacl;
-+		attr->na_sacl = sacl;
-+	}
-+	return status;
-+}
-+
- static short
- ace2type(struct nfs4_ace *ace)
- {
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index e396245b8fcce..4b5ccbae9c5d2 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -145,8 +145,16 @@ check_attr_support(struct nfsd4_compound_state *cstate, u32 *bmval,
- 
- 	if (!nfsd_attrs_supported(cstate->minorversion, bmval))
- 		return nfserr_attrnotsupp;
--	if ((bmval[0] & FATTR4_WORD0_ACL) && !IS_POSIXACL(d_inode(dentry)))
-+	if ((bmval[0] & FATTR4_WORD0_ACL) &&
-+	    !nfsd4_acl_supported(d_inode(dentry)))
- 		return nfserr_attrnotsupp;
-+	if (bmval[1] & (FATTR4_WORD1_DACL | FATTR4_WORD1_SACL)) {
-+		if (!IS_NFS41ACL(d_inode(dentry)))
-+			return nfserr_attrnotsupp;
-+		/* RFC 8881 6.4.1 */
-+		if (bmval[0] & FATTR4_WORD0_ACL)
-+			return nfserr_attrnotsupp;
-+	}
- 	if ((bmval[2] & (FATTR4_WORD2_POSIX_DEFAULT_ACL |
- 					FATTR4_WORD2_POSIX_ACCESS_ACL)) &&
- 					!IS_POSIXACL(d_inode(dentry)))
-@@ -402,14 +410,19 @@ nfsd4_create_file(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 			/* Cannot specify both NFSv4 and Posix ACLs */
- 			return nfserr_inval;
- 		}
--		status = nfsd4_acl_to_attr(NF4REG, open->op_acl,
--						   &attrs);
-+		status = nfsd4_acl_to_attr(d_inode(parent.dentry), NF4REG,
-+					   open->op_acl, &attrs);
- 		if (status)
- 			return status;
- 	} else {
- 		attrs.na_dpacl = posix_acl_dup(open->op_dpacl);
- 		attrs.na_pacl = posix_acl_dup(open->op_pacl);
- 	}
-+	status = nfsd4_acl41_to_attr(open->op_dacl, open->op_sacl, &attrs);
-+	if (status) {
-+		nfsd_attrs_free(&attrs);
-+		return status;
-+	}
- 
- 	if (nfsd4_create_is_exclusive(open->op_createmode)) {
- 		u32 *verifier = (u32 *)open->op_verf.data;
-@@ -521,6 +534,10 @@ nfsd4_create_file(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 		open->op_bmval[2] &= ~FATTR4_WORD2_POSIX_DEFAULT_ACL;
- 	if (attrs.na_paclerr)
- 		open->op_bmval[2] &= ~FATTR4_WORD2_POSIX_ACCESS_ACL;
-+	if (attrs.na_daclerr)
-+		open->op_bmval[1] &= ~FATTR4_WORD1_DACL;
-+	if (attrs.na_saclerr)
-+		open->op_bmval[1] &= ~FATTR4_WORD1_SACL;
- out:
- 	nfsd_attrs_free(&attrs);
- 	return status;
-@@ -990,11 +1007,15 @@ nfsd4_create(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 			status = nfserr_inval;
- 			goto out_aftermask;
- 		}
--		status = nfsd4_acl_to_attr(create->cr_type, create->cr_acl,
--								&attrs);
-+		status = nfsd4_acl_to_attr(d_inode(cstate->current_fh.fh_dentry),
-+					   create->cr_type,
-+					   create->cr_acl, &attrs);
- 		if (status != nfs_ok)
- 			goto out_aftermask;
- 	}
-+	status = nfsd4_acl41_to_attr(create->cr_dacl, create->cr_sacl, &attrs);
-+	if (status != nfs_ok)
-+		goto out_aftermask;
- 	current->fs->umask = create->cr_umask;
- 	switch (create->cr_type) {
- 	case NF4LNK:
-@@ -1059,6 +1080,10 @@ nfsd4_create(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		create->cr_bmval[2] &= ~FATTR4_WORD2_POSIX_DEFAULT_ACL;
- 	if (attrs.na_paclerr)
- 		create->cr_bmval[2] &= ~FATTR4_WORD2_POSIX_ACCESS_ACL;
-+	if (attrs.na_daclerr)
-+		create->cr_bmval[1] &= ~FATTR4_WORD1_DACL;
-+	if (attrs.na_saclerr)
-+		create->cr_bmval[1] &= ~FATTR4_WORD1_SACL;
- 	set_change_info(&create->cr_cinfo, &cstate->current_fh);
- 	fh_dup2(&cstate->current_fh, &resfh);
- out:
-@@ -1514,10 +1539,14 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		}
- 
- 		inode = cstate->current_fh.fh_dentry->d_inode;
--		status = nfsd4_acl_to_attr(S_ISDIR(inode->i_mode) ? NF4DIR : NF4REG,
-+		status = nfsd4_acl_to_attr(inode, S_ISDIR(inode->i_mode) ? NF4DIR : NF4REG,
- 					   setattr->sa_acl, &attrs);
- 		if (status)
- 			goto out;
-+		status = nfsd4_acl41_to_attr(setattr->sa_dacl, setattr->sa_sacl,
-+					     &attrs);
-+		if (status)
-+			goto out;
- 		save_no_wcc = cstate->current_fh.fh_no_wcc;
- 		cstate->current_fh.fh_no_wcc = true;
- 		status = nfsd_setattr(rqstp, &cstate->current_fh, &attrs, NULL);
-@@ -1528,6 +1557,10 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 			status = nfserrno(attrs.na_dpaclerr);
- 		if (!status)
- 			status = nfserrno(attrs.na_paclerr);
-+		if (!status)
-+			status = nfserrno(attrs.na_daclerr);
-+		if (!status)
-+			status = nfserrno(attrs.na_saclerr);
- 		if (status)
- 			goto out;
- 		/*
-@@ -3820,6 +3853,8 @@ static u32 nfsd4_getattr_rsize(const struct svc_rqst *rqstp,
- 
- 	if (bmap0 & FATTR4_WORD0_ACL)
- 		return nfsd4_max_payload(rqstp);
-+	if (bmap1 & (FATTR4_WORD1_DACL | FATTR4_WORD1_SACL))
-+		return nfsd4_max_payload(rqstp);
- 	if (bmap0 & FATTR4_WORD0_FS_LOCATIONS)
- 		return nfsd4_max_payload(rqstp);
- 
-diff --git a/fs/nfsd/nfs4xdr.c b/fs/nfsd/nfs4xdr.c
-index 8681d96f44374..74e06bc187a4a 100644
---- a/fs/nfsd/nfs4xdr.c
-+++ b/fs/nfsd/nfs4xdr.c
-@@ -310,21 +310,38 @@ nfsd4_decode_nfsace4(struct nfsd4_compoundargs *argp, struct nfs4_ace *ace)
- 	if (!p)
- 		return nfserr_bad_xdr;
- 	ace->whotype = nfs4_acl_get_whotype((char *)p, length);
--	if (ace->whotype != NFS4_ACL_WHO_NAMED)
-+	if (ace->whotype != NFS4_ACL_WHO_NAMED) {
-+		/* RFC 8881 6.2.1.5 */
-+		ace->flag &= ~NFS4_ACE_IDENTIFIER_GROUP;
- 		status = nfs_ok;
--	else if (ace->flag & NFS4_ACE_IDENTIFIER_GROUP)
-+	} else if (ace->flag & NFS4_ACE_IDENTIFIER_GROUP)
- 		status = nfsd_map_name_to_gid(argp->rqstp,
- 				(char *)p, length, &ace->who_gid);
- 	else
- 		status = nfsd_map_name_to_uid(argp->rqstp,
- 				(char *)p, length, &ace->who_uid);
- 
-+	/*
-+	 * Only a filesystem with NFSv4 ACLs can use a name with no local id.
-+	 * Which one that is shows at nfsd4_acl_to_attr().
-+	 */
-+	if (status == nfserr_badowner && length) {
-+		char *str = svcxdr_tmpalloc(argp, length);
-+
-+		if (!str)
-+			return nfserr_jukebox;
-+		ace->whotype = NFS4_ACL_WHO_STRING;
-+		ace->who_str = memcpy(str, p, length);
-+		ace->who_strlen = length;
-+		status = nfs_ok;
-+	}
- 	return status;
- }
- 
- /* A counted array of nfsace4's */
--static noinline __be32
--nfsd4_decode_acl(struct nfsd4_compoundargs *argp, struct nfs4_acl **acl)
-+static __be32
-+__nfsd4_decode_acl(struct nfsd4_compoundargs *argp, struct nfs4_acl **acl,
-+		   u32 flag)
- {
- 	struct nfs4_ace *ace;
- 	__be32 status;
-@@ -345,6 +362,7 @@ nfsd4_decode_acl(struct nfsd4_compoundargs *argp, struct nfs4_acl **acl)
- 	if (*acl == NULL)
- 		return nfserr_jukebox;
- 
-+	(*acl)->flag = flag;
- 	(*acl)->naces = count;
- 	for (ace = (*acl)->aces; ace < (*acl)->aces + count; ace++) {
- 		status = nfsd4_decode_nfsace4(argp, ace);
-@@ -355,6 +373,23 @@ nfsd4_decode_acl(struct nfsd4_compoundargs *argp, struct nfs4_acl **acl)
- 	return nfs_ok;
- }
- 
-+static noinline __be32
-+nfsd4_decode_acl(struct nfsd4_compoundargs *argp, struct nfs4_acl **acl)
-+{
-+	return __nfsd4_decode_acl(argp, acl, 0);
-+}
-+
-+/* struct nfsacl41: RFC 8881 6.4.3.2 */
-+static noinline __be32
-+nfsd4_decode_acl41(struct nfsd4_compoundargs *argp, struct nfs4_acl **acl)
-+{
-+	u32 flag;
-+
-+	if (xdr_stream_decode_u32(argp->xdr, &flag) < 0)
-+		return nfserr_bad_xdr;
-+	return __nfsd4_decode_acl(argp, acl, flag);
-+}
-+
- static noinline __be32
- nfsd4_decode_security_label(struct nfsd4_compoundargs *argp,
- 			    struct xdr_netobj *label)
-@@ -509,6 +544,7 @@ nfsd4_decode_posixacl(struct nfsd4_compoundargs *argp, struct posix_acl **acl)
- static __be32
- nfsd4_decode_fattr4(struct nfsd4_compoundargs *argp, u32 *bmval, u32 bmlen,
- 		    struct iattr *iattr, struct nfs4_acl **acl,
-+		    struct nfs4_acl **dacl, struct nfs4_acl **sacl,
- 		    struct xdr_netobj *label, int *umask,
- 		    struct posix_acl **dpaclp, struct posix_acl **paclp,
- 		    struct timespec64 *deleg_atime,
-@@ -643,6 +679,20 @@ nfsd4_decode_fattr4(struct nfsd4_compoundargs *argp, u32 *bmval, u32 bmlen,
- 			return nfserr_bad_xdr;
- 		}
- 	}
-+	if (bmval[1] & FATTR4_WORD1_DACL) {
-+		status = nfsd4_decode_acl41(argp, dacl);
-+		if (status)
-+			return status;
-+	} else {
-+		*dacl = NULL;
-+	}
-+	if (bmval[1] & FATTR4_WORD1_SACL) {
-+		status = nfsd4_decode_acl41(argp, sacl);
-+		if (status)
-+			return status;
-+	} else {
-+		*sacl = NULL;
-+	}
- 	label->len = 0;
- 	if (IS_ENABLED(CONFIG_NFSD_V4_SECURITY_LABEL) &&
- 	    bmval[2] & FATTR4_WORD2_SECURITY_LABEL) {
-@@ -1024,6 +1074,7 @@ nfsd4_decode_create(struct nfsd4_compoundargs *argp, union nfsd4_op_u *u)
- 	status = nfsd4_decode_fattr4(argp, create->cr_bmval,
- 				    ARRAY_SIZE(create->cr_bmval),
- 				    &create->cr_iattr, &create->cr_acl,
-+				    &create->cr_dacl, &create->cr_sacl,
- 				    &create->cr_label, &create->cr_umask,
- 				    &create->cr_dpacl, &create->cr_pacl,
- 				    NULL, NULL);
-@@ -1177,6 +1228,7 @@ nfsd4_decode_createhow4(struct nfsd4_compoundargs *argp, struct nfsd4_open *open
- 		status = nfsd4_decode_fattr4(argp, open->op_bmval,
- 					     ARRAY_SIZE(open->op_bmval),
- 					     &open->op_iattr, &open->op_acl,
-+					     &open->op_dacl, &open->op_sacl,
- 					     &open->op_label, &open->op_umask,
- 					     &open->op_dpacl, &open->op_pacl,
- 					     NULL, NULL);
-@@ -1197,6 +1249,7 @@ nfsd4_decode_createhow4(struct nfsd4_compoundargs *argp, struct nfsd4_open *open
- 		status = nfsd4_decode_fattr4(argp, open->op_bmval,
- 					     ARRAY_SIZE(open->op_bmval),
- 					     &open->op_iattr, &open->op_acl,
-+					     &open->op_dacl, &open->op_sacl,
- 					     &open->op_label, &open->op_umask,
- 					     &open->op_dpacl, &open->op_pacl,
- 					     NULL, NULL);
-@@ -1526,6 +1579,7 @@ nfsd4_decode_setattr(struct nfsd4_compoundargs *argp, union nfsd4_op_u *u)
- 	return nfsd4_decode_fattr4(argp, setattr->sa_bmval,
- 				   ARRAY_SIZE(setattr->sa_bmval),
- 				   &setattr->sa_iattr, &setattr->sa_acl,
-+				   &setattr->sa_dacl, &setattr->sa_sacl,
- 				   &setattr->sa_label, NULL, &setattr->sa_dpacl,
- 				   &setattr->sa_pacl, &setattr->sa_deleg_atime,
- 				   &setattr->sa_deleg_mtime);
-@@ -3070,7 +3124,7 @@ static __be32 nfsd4_encode_fs_locations4(struct xdr_stream *xdr,
- }
- 
- static __be32 nfsd4_encode_nfsace4(struct xdr_stream *xdr, struct svc_rqst *rqstp,
--				   struct nfs4_ace *ace)
-+				   const struct nfs4_ace *ace)
- {
- 	__be32 status;
- 
-@@ -3083,10 +3137,17 @@ static __be32 nfsd4_encode_nfsace4(struct xdr_stream *xdr, struct svc_rqst *rqst
- 	if (status != nfs_ok)
- 		return nfserr_resource;
- 	/* access mask */
--	status = nfsd4_encode_acemask4(xdr, ace->access_mask & NFS4_ACE_MASK_ALL);
-+	status = nfsd4_encode_acemask4(xdr, ace->access_mask &
-+				       (NFS4_ACE_MASK_ALL |
-+					NFS4_ACE_WRITE_RETENTION |
-+					NFS4_ACE_WRITE_RETENTION_HOLD));
- 	if (status != nfs_ok)
- 		return nfserr_resource;
- 	/* who */
-+	if (ace->whotype == NFS4_ACL_WHO_STRING)
-+		return xdr_stream_encode_opaque(xdr, ace->who_str,
-+						ace->who_strlen) < 0 ?
-+			nfserr_resource : nfs_ok;
- 	if (ace->whotype != NFS4_ACL_WHO_NAMED)
- 		return nfs4_acl_write_who(xdr, ace->whotype);
- 	if (ace->flag & NFS4_ACE_IDENTIFIER_GROUP)
-@@ -3286,6 +3347,8 @@ struct nfsd4_fattr_args {
- 	struct kstat		stat;
- 	struct kstatfs		statfs;
- 	struct nfs4_acl		*acl;
-+	struct nfs4_acl		*dacl;
-+	struct nfs4_acl		*sacl;
- 	u64			change_attr;
- #ifdef CONFIG_NFSD_V4_SECURITY_LABEL
- 	struct lsm_context	context;
-@@ -3336,8 +3399,10 @@ static __be32 nfsd4_encode_fattr4_supported_attrs(struct xdr_stream *xdr,
- 	u32 supp[3];
- 
- 	memcpy(supp, nfsd_suppattrs[minorversion], sizeof(supp));
--	if (!IS_POSIXACL(d_inode(args->dentry)))
-+	if (!nfsd4_acl_supported(d_inode(args->dentry)))
- 		supp[0] &= ~FATTR4_WORD0_ACL;
-+	if (!IS_NFS41ACL(d_inode(args->dentry)))
-+		supp[1] &= ~(FATTR4_WORD1_DACL | FATTR4_WORD1_SACL);
- 	if (!args->contextsupport)
- 		supp[2] &= ~FATTR4_WORD2_SECURITY_LABEL;
- 
-@@ -3469,16 +3534,18 @@ static __be32 nfsd4_encode_fattr4_aclsupport(struct xdr_stream *xdr,
- 	u32 mask;
- 
- 	mask = 0;
--	if (IS_POSIXACL(d_inode(args->dentry)))
-+	if (nfsd4_acl_supported(d_inode(args->dentry)))
- 		mask = ACL4_SUPPORT_ALLOW_ACL | ACL4_SUPPORT_DENY_ACL;
-+	if (IS_NFS41ACL(d_inode(args->dentry)))
-+		mask |= ACL4_SUPPORT_AUDIT_ACL | ACL4_SUPPORT_ALARM_ACL;
- 	return nfsd4_encode_uint32_t(xdr, mask);
- }
- 
--static __be32 nfsd4_encode_fattr4_acl(struct xdr_stream *xdr,
--				      const struct nfsd4_fattr_args *args)
-+static __be32 nfsd4_encode_nfsaces(struct xdr_stream *xdr,
-+				   const struct nfsd4_fattr_args *args,
-+				   const struct nfs4_acl *acl)
- {
--	struct nfs4_acl *acl = args->acl;
--	struct nfs4_ace *ace;
-+	const struct nfs4_ace *ace;
- 	__be32 status;
- 
- 	/* nfsace4<> */
-@@ -3497,6 +3564,33 @@ static __be32 nfsd4_encode_fattr4_acl(struct xdr_stream *xdr,
- 	return nfs_ok;
- }
- 
-+static __be32 nfsd4_encode_fattr4_acl(struct xdr_stream *xdr,
-+				      const struct nfsd4_fattr_args *args)
-+{
-+	return nfsd4_encode_nfsaces(xdr, args, args->acl);
-+}
-+
-+static __be32 nfsd4_encode_nfsacl41(struct xdr_stream *xdr,
-+				    const struct nfsd4_fattr_args *args,
-+				    const struct nfs4_acl *acl)
-+{
-+	if (xdr_stream_encode_u32(xdr, acl ? acl->flag : 0) != XDR_UNIT)
-+		return nfserr_resource;
-+	return nfsd4_encode_nfsaces(xdr, args, acl);
-+}
-+
-+static __be32 nfsd4_encode_fattr4_dacl(struct xdr_stream *xdr,
-+				       const struct nfsd4_fattr_args *args)
-+{
-+	return nfsd4_encode_nfsacl41(xdr, args, args->dacl);
-+}
-+
-+static __be32 nfsd4_encode_fattr4_sacl(struct xdr_stream *xdr,
-+				       const struct nfsd4_fattr_args *args)
-+{
-+	return nfsd4_encode_nfsacl41(xdr, args, args->sacl);
-+}
-+
- static __be32 nfsd4_encode_fattr4_case_insensitive(struct xdr_stream *xdr,
- 					const struct nfsd4_fattr_args *args)
- {
-@@ -3768,8 +3862,10 @@ static __be32 nfsd4_encode_fattr4_suppattr_exclcreat(struct xdr_stream *xdr,
- 	u32 supp[3];
- 
- 	memcpy(supp, nfsd_suppattrs[resp->cstate.minorversion], sizeof(supp));
--	if (!IS_POSIXACL(d_inode(args->dentry)))
-+	if (!nfsd4_acl_supported(d_inode(args->dentry)))
- 		supp[0] &= ~FATTR4_WORD0_ACL;
-+	if (!IS_NFS41ACL(d_inode(args->dentry)))
-+		supp[1] &= ~(FATTR4_WORD1_DACL | FATTR4_WORD1_SACL);
- 	if (!args->contextsupport)
- 		supp[2] &= ~FATTR4_WORD2_SECURITY_LABEL;
- 
-@@ -3870,7 +3966,9 @@ static __be32 nfsd4_encode_fattr4_acl_trueform(struct xdr_stream *xdr,
- {
- 	aclmodel4 trueform = ACL_MODEL_NONE;
- 
--	if (IS_POSIXACL(d_inode(args->dentry)))
-+	if (IS_NFS4ACL(d_inode(args->dentry)))
-+		trueform = ACL_MODEL_NFS4;
-+	else if (IS_POSIXACL(d_inode(args->dentry)))
- 		trueform = ACL_MODEL_POSIX_DRAFT;
- 	if (!xdrgen_encode_aclmodel4(xdr, trueform))
- 		return nfserr_resource;
-@@ -3958,8 +4056,8 @@ static const nfsd4_enc_attr nfsd4_enc_fattr4_encode_ops[] = {
- 	[FATTR4_MOUNTED_ON_FILEID]	= nfsd4_encode_fattr4_mounted_on_fileid,
- 	[FATTR4_DIR_NOTIF_DELAY]	= nfsd4_encode_fattr4__noop,
- 	[FATTR4_DIRENT_NOTIF_DELAY]	= nfsd4_encode_fattr4__noop,
--	[FATTR4_DACL]			= nfsd4_encode_fattr4__noop,
--	[FATTR4_SACL]			= nfsd4_encode_fattr4__noop,
-+	[FATTR4_DACL]			= nfsd4_encode_fattr4_dacl,
-+	[FATTR4_SACL]			= nfsd4_encode_fattr4_sacl,
- 	[FATTR4_CHANGE_POLICY]		= nfsd4_encode_fattr4__noop,
- 	[FATTR4_FS_STATUS]		= nfsd4_encode_fattr4__noop,
- 
-@@ -4073,6 +4171,8 @@ nfsd4_encode_fattr4(struct svc_rqst *rqstp, struct xdr_stream *xdr,
- 	args.dentry = dentry;
- 	args.ignore_crossmnt = (ignore_crossmnt != 0);
- 	args.acl = NULL;
-+	args.dacl = NULL;
-+	args.sacl = NULL;
- #ifdef CONFIG_NFSD_V4_SECURITY_LABEL
- 	args.context.context = NULL;
- #endif
-@@ -4203,6 +4303,28 @@ nfsd4_encode_fattr4(struct svc_rqst *rqstp, struct xdr_stream *xdr,
- 		} else if (err != 0)
- 			goto out_nfserr;
- 	}
-+	if (attrmask[1] & FATTR4_WORD1_DACL) {
-+		args.dacl = vfs_get_nfs4_acl(&nop_mnt_idmap, dentry,
-+					     NFS4ACL_DACL);
-+		if (IS_ERR(args.dacl)) {
-+			err = PTR_ERR(args.dacl);
-+			args.dacl = NULL;
-+			if (err != -EOPNOTSUPP)
-+				goto out_nfserr;
-+			attrmask[1] &= ~FATTR4_WORD1_DACL;
-+		}
-+	}
-+	if (attrmask[1] & FATTR4_WORD1_SACL) {
-+		args.sacl = vfs_get_nfs4_acl(&nop_mnt_idmap, dentry,
-+					     NFS4ACL_SACL);
-+		if (IS_ERR(args.sacl)) {
-+			err = PTR_ERR(args.sacl);
-+			args.sacl = NULL;
-+			if (err != -EOPNOTSUPP)
-+				goto out_nfserr;
-+			attrmask[1] &= ~FATTR4_WORD1_SACL;
-+		}
-+	}
- 
- 	args.contextsupport = false;
- 
-@@ -4302,6 +4424,8 @@ out:
- 		security_release_secctx(&args.context);
- #endif /* CONFIG_NFSD_V4_SECURITY_LABEL */
- 	kfree(args.acl);
-+	kfree(args.dacl);
-+	kfree(args.sacl);
- 	if (tempfh) {
- 		fh_put(tempfh);
- 		kfree(tempfh);
-diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
-index 929f3c0ec4a09..0a8ac0aa0e286 100644
---- a/fs/nfsd/vfs.c
-+++ b/fs/nfsd/vfs.c
-@@ -692,6 +692,18 @@ retry:
- 		else
- 			attr->na_paclerr = -EINVAL;
- 	}
-+	if (attr->na_acl)
-+		attr->na_paclerr = vfs_set_nfs4_acl_locked(&nop_mnt_idmap,
-+							   dentry, NFS4ACL_ACL,
-+							   attr->na_acl);
-+	if (attr->na_dacl)
-+		attr->na_daclerr = vfs_set_nfs4_acl_locked(&nop_mnt_idmap,
-+							   dentry, NFS4ACL_DACL,
-+							   attr->na_dacl);
-+	if (attr->na_sacl)
-+		attr->na_saclerr = vfs_set_nfs4_acl_locked(&nop_mnt_idmap,
-+							   dentry, NFS4ACL_SACL,
-+							   attr->na_sacl);
- out_fill_attrs:
- 	/*
- 	 * RFC 1813 Section 3.3.2 does not mandate that an NFS server
-diff --git a/fs/nfsd/vfs.h b/fs/nfsd/vfs.h
-index 9054f002df357..e367806d09465 100644
---- a/fs/nfsd/vfs.h
-+++ b/fs/nfsd/vfs.h
-@@ -102,10 +102,15 @@ struct nfsd_attrs {
- 	struct xdr_netobj	*na_seclabel;	/* input */
- 	struct posix_acl	*na_pacl;	/* input */
- 	struct posix_acl	*na_dpacl;	/* input */
-+	struct nfs4_acl		*na_acl;	/* input, not owned */
-+	struct nfs4_acl		*na_dacl;	/* input, not owned */
-+	struct nfs4_acl		*na_sacl;	/* input, not owned */
- 
- 	int			na_labelerr;	/* output */
- 	int			na_dpaclerr;	/* output */
- 	int			na_paclerr;	/* output */
-+	int			na_daclerr;	/* output */
-+	int			na_saclerr;	/* output */
- };
- 
- static inline void nfsd_attrs_free(struct nfsd_attrs *attrs)
-@@ -120,7 +125,8 @@ static inline bool nfsd_attrs_valid(struct nfsd_attrs *attrs)
- 
- 	return (iap->ia_valid || (attrs->na_seclabel &&
- 		attrs->na_seclabel->len) ||
--		attrs->na_pacl || attrs->na_dpacl);
-+		attrs->na_pacl || attrs->na_dpacl || attrs->na_acl ||
-+		attrs->na_dacl || attrs->na_sacl);
- }
- 
- struct nfsd_net;
-diff --git a/fs/nfsd/xdr4.h b/fs/nfsd/xdr4.h
-index ecd65f7639eec..53b803f64b5f4 100644
---- a/fs/nfsd/xdr4.h
-+++ b/fs/nfsd/xdr4.h
-@@ -119,6 +119,8 @@ struct nfsd4_create {
- 	int		cr_umask;           /* request */
- 	struct nfsd4_change_info  cr_cinfo; /* response */
- 	struct nfs4_acl *cr_acl;
-+	struct nfs4_acl *cr_dacl;
-+	struct nfs4_acl *cr_sacl;
- 	struct posix_acl *cr_dpacl;
- 	struct posix_acl *cr_pacl;
- 	struct xdr_netobj cr_label;
-@@ -273,6 +275,8 @@ struct nfsd4_open {
- 	struct nfs4_ol_stateid *op_stp;	    /* used during processing */
- 	struct nfs4_clnt_odstate *op_odstate; /* used during processing */
- 	struct nfs4_acl *op_acl;
-+	struct nfs4_acl *op_dacl;
-+	struct nfs4_acl *op_sacl;
- 	struct posix_acl *op_dpacl;
- 	struct posix_acl *op_pacl;
- 	struct xdr_netobj op_label;
-@@ -374,6 +378,8 @@ struct nfsd4_setattr {
- 	u32		sa_bmval[3];        /* request */
- 	struct iattr	sa_iattr;           /* request */
- 	struct nfs4_acl *sa_acl;
-+	struct nfs4_acl *sa_dacl;
-+	struct nfs4_acl *sa_sacl;
- 	struct xdr_netobj sa_label;
- 	struct posix_acl *sa_dpacl;
- 	struct posix_acl *sa_pacl;
--- 
-2.54.0 (Apple Git-157)
+The LRU is a heuristic, and the active / inactive split makes sense
+since it's a cheap way to manage the heuristic. But when it comes time
+to move the hot / coldness across the tiers, there are two problems:
+- Demotion is more expensive than just moving folios from one list to
+  another, and
+- It requires an additional cycle to demote + swap out.
 
+I don't think we can realistically make migrating pages cheaper, which
+is why this patch tries to address the second part of the equation.
+
+> However the reclaim code is still structured around aging within a
+> node, and demotion is patched on top of it as a hack. For example,
+> get_scan_count() computes the scan targets of a node only from that
+> node's LRUs, and shrink_folio_list() treats demotion as one more way
+> to evict a folio and counts it as reclaimed. That is why demotion
+> counts as progress for a memcg at its limit even though nothing gets
+> uncharged. This patch adds one more hack on top, which decides who
+> takes part in the cross-node aging and who does not.
+> 
+> We need to take a step back and restructure the reclaim code so that
+> demotion is part of the aging process from the start, for example in
+> how we compute the scan count. I think aging needs to be done across
+> tiers/nodes, not within each node. I don't know yet what that will
+> look like concretely, but I think we should invest in that instead of
+> adding more hacks to reclaim.
+
+I think changing the scan count is reasonable, although I don't think it
+addresses the core issue which is that aging is no longer a cheap
+operation since it requires many more steps when it involves
+cross-tiers. Part of me wonders if each tier should be more aggressive
+with tiering within the tier, and be more conservative when it comes to
+moving pages in and out of each tier. That way we keep the cheap
+active / inactive management but become conservative about doing
+additional work to manage cross-tier migrations.
+
+Just spitballing some ideas here for better long-term management.
+I think maybe this could be something that could be worth discussing
+in the upcoming LSFMM.
+
+With that said, I wonder if there's anything short-term that we can do
+to mitigate the scenario that we're seeing here, or the special case
+that was outlined in 3f1509c57b1b ("Revert "mm/vmscan: never demote for
+memcg reclaim""), which is an underutilized system.
+
+Thanks again for your thoughts Shakeel! Looking forward to your reply.
+Have a great day!!
+Joshua
