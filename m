@@ -1,55 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534087;
-	b=S6Ighzkl6LfsLXCW9dzOy7g1fwWp0+VVwAmXD3VKH1cbIR/NKbmoRuTo6/Pg54Vyv0Jd
-	 awD1jPxI0f+0WQQnx3NJm6sVFz5Nyql50r5puVlh+wfzoBRQZWG00a9eMosWofmsGGo72
-	 hvolNGPDEKmoNWsG8TdiBwMH4z6ZoHdy9sMaaeTlzpRrrgikW01HRqnPBzDBklrcCT1iJ
-	 TJmCeYgW7/cNlckVZAOG0wx6dZNAPsDg78lx6rFbNUk5TQdXNRxLpJ+7thBnZJ6PGAGnI
-	 a0xr8VmknafcSiKSvQ4tlgwY3hWgp9VpDWPn3GQzWSXFfF83n3ubfGdyRLMe3oHwfpw==
+	t=1797534119;
+	b=bEcHtew5gItyN2XUROBBRH0FEEhWrF0qYBky0jxVInybYhWRdKYKmCLkNlcN3D7fFt8Q
+	 1v5mtD+yf1hjXLogb0tNeA2JurmbDv1hdQYSVb105cXCKnU3VqfaRsGbsyDbiQHdPX5sv
+	 v/Z3tGhxGsTOfwu0EcJ2PzTtsNS+aXjO4lDvrzqVs/RYA4EnBCZdHFjY6SY/6oUiIBKJL
+	 iR++pjXiZo90Oh1bu4WZu60bTmveu43mpe9m6XxGJrpM7+Ks89ycvUbj3oP6G41AqcHND
+	 T5JOWRCug8T3hRRgQe1IPh7gUv88ZxnKJRRJ9qNXhJwBrWuq2OYjohDpz7lj2u4LkyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534087;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QPFOmEGGV1IaoMa471D149bsVlSsiN9yJDMCUiRvhF0=;
-	b=uXIJ0tBNjXS9EB6/G1KgdhzrxCqxlYopVG1/L2DfD0utxoA0uFhxcFF/Ofoo860OS5kj
-	 DmtBQyuvmV32hNptX5iWa22gn7EqOpqqf4gBo87LX/h/M0kDmoaR2nY186zTlFLwOfupZ
-	 zs6jaj/qRJfqKMIZoAv33UX8deGOLZJJQUwBnZslq4oPOBZi38MfGfAhQ9IQHYQcUbdKr
-	 YH5KtRLFHqURvWpa2054AtvvoMiaZ/RsFbuUc2oGqtbzP//PhFqvP27f7dQZ0nrS395Fi
-	 xfJzOBM1wPqEEQLpMvA9sF6ZdwR11h04Cglnm4GPsLxU71/iygHqvjvdO2kixnEaHPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534119;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Kx7/LzlL5BXJuBo/8k/8ZkWT+yb9JAh9QHjx1JLOT2Y=;
+	b=fkS6yCB0QIFztraij09oUvx18TP4Epxz8u7R6g7YcO/9VQMOFlGWqvm/HYeA57ZKhUYr
+	 CsMr0ZR8xlaM12fIhqltVdhzlUBWjKdCwA08rk2Jq/fherCVqfd+6Uf1SY7PXpA72nK3A
+	 +5UIdvUiG87S46wJaFT9ahC/6EzLQbkdXQvdog63UDQyCYxUeoFxAaeFagTX872Uxydcn
+	 SQqBiDZJy9njU9u1j5yGYnqYnXfmBNj0cw8uUWc9fKB5Nus56eHEYWLmIWK/mTcMylnEb
+	 uCFp4jquL+X8jdkazqFgt3Ay2db/GatNSoDGwTFSdtW1zdbnfbUtajh8uO6+pKpVhgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXcegLCh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ihPk+5bY;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QmqZpOM+;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1BD606A33D;
-	Thu, 17 Dec 2026 19:01:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242E8606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:01:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 242E8606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXcegLCh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D081F000D9;
-	Thu, 17 Dec 2026 19:01:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797534087;
-	bh=QPFOmEGGV1IaoMa471D149bsVlSsiN9yJDMCUiRvhF0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WXcegLChSVToQ7reLyFmdMbD3M6ml6qFJuOq9ptmG4mo9ebd1yUyBWCzT0Yze9U1r
-	 /8nCbf/AID9cz3GjS26CRFmA8FiFMAczFAnfZO/EDPLPsSg4vTv3/D8XoTyW/e09Gp
-	 c/QFsQrIxkEu6KSWLQxP7A+gPzJlRciCrQ1GAGsZWOE77SumcbgXlmJiVt8UGJKTlW
-	 DpGcUuUKrYyDPIXmN+bza+qRb5ywdW3RNowxeit1ECBBAFEJkdIR0D1xBxqvUtZqp3
-	 zL2kNa6YSoVoa+OpR6ZxsrrlNkMQUBn4QODrJO1BJGqEnDkCHkcQx7ncwOJc/GWnj6
-	 ylMMAjxTg5J7A==
-Date: Thu, 17 Dec 2026 12:01:21 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: chenhuacai@kernel.org
-Cc: dongtai.guo@linux.dev, yangtiezhu@loongson.cn, hengqi.chen@gmail.com,
-	guodongtai@kylinos.cn, bpf@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
-	ast@kernel.org, memxor@gmail.com
-Subject: Re: [PATCH v4 3/6] LoongArch: BPF: Add support for exceptions
-Message-ID: <20261217190121.GA603259@ax162>
-References: <20261201095106.468000-1-dongtai.guo@linux.dev>
- <20261201095106.468000-4-dongtai.guo@linux.dev>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ihPk+5bY;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QmqZpOM+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797534118;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Kx7/LzlL5BXJuBo/8k/8ZkWT+yb9JAh9QHjx1JLOT2Y=;
+	b=ihPk+5bYOE+Y7ttNPmnQPz3+LSf8RUEBXQDrPFh21SV2Gf+zjpteBivyrRv85CtccnvTI+
+	gU1pWsiKDBAbBvB2KE4guoWXXr2tVWOf/dwSXLe63xZIkRNhj/OGb9tA8rHKtGCkG+JbT/
+	ILAXkfkxswZXyigYF2sHIFbzdbdyQ/o=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-279-jVCZb6L9MVWHcd7P9p-YCQ-1; Thu, 17 Dec 2026 19:01:55 +0000
+X-MC-Unique: jVCZb6L9MVWHcd7P9p-YCQ-1
+X-Mimecast-MFC-AGG-ID: jVCZb6L9MVWHcd7P9p-YCQ_1797534115
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4ebbed6ff76so829032f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:01:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797534114; x=1798138914; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Kx7/LzlL5BXJuBo/8k/8ZkWT+yb9JAh9QHjx1JLOT2Y=;
+        b=QmqZpOM+zqT/3RZXpromeNyZoPiutx6WxsQOUqoj6szh0P46tSLxoc5z3gs7Wy4oY1
+         NfW4tvieE+bQ0PvzXeu4v31ffKeyKi/cU+keCm2SuOj2iQgbz1Kj3P4sNE32UXLXxNfn
+         taJrMsZdZx5GszqWgjyn7dfd0rswAcYz63YUMA92qB/UC84GWE00Hxx0CSe7qYa+puxb
+         rM9zj01uxmPyKwPLNmLyLcfr4UvKNu5vA5+SwSAv3j+Ug0GVOHNc8z6sovX4nXTgfUiZ
+         4Pvgt6rN44Y79kU1z9dWVgtMwSblsY9wf+jaiNNhD144imS08SwtdOXz6pkyu6k0kL35
+         RR/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797534114; x=1798138914;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Kx7/LzlL5BXJuBo/8k/8ZkWT+yb9JAh9QHjx1JLOT2Y=;
+        b=SqJ+CHaaw/ub0HHwAE0ngoQ2a33GnmWOwzG/iGcdYtd6UbTdIIMZuPmByd5F7y5+us
+         fVjb62AL25MHaOEcS8CKokM3wJ/2Oppof0U+JrXQfS/w4ad91bHFYJyVJWGoGOg8ZCbw
+         yyq4zQ6w2/LffP6831KT1JTKZykjQB15rrzTUmqOKYuhckUak7y0yU+nMnJwgIqnhFBz
+         d1FjzurQU5PlUwwkBIR02DKeTfWFIgdRQcLJDd+G0SJro7ZYuN7ngynLYpPmx9nSVcs8
+         RMB7IpQ0ysj1BkIPWgaQ9uttT7LNv4HmQhpUln+av2mfvgisZLNpsJPwco2H/QTBXRkl
+         /rOQ==
+X-Forwarded-Encrypted: i=1; AL+hErHX+hL7ATelf0X4x212nKZlqR9aSZU931rE5xaY0zQ6YoZSrnEi5FHj+1e3wKy5Vh4v8ItL3n6VfrSx6A0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG95utXkhuCPdS6GliF4CoEiXbzDDwC9+JOWtfSmslD7rFNmCRr
+	pcb6YJ8ZS6btUI8sDA0ersg3XCIDuwRfSXecM/Fhf6Axkf0P7AVXBk9n0vic4emtbE8FxldkqCk
+	vVQU44SNzZadFZD6QJxWopuZhstxObDtTMU3sXjNtwvIU95XRDtm5q1J9okDI6azcCrNYgF8Uug
+	==
+X-Gm-Gg: AZFdTZfrAhCWtKULAnVyKXG58UxXzMzdqpkGsgZzCyfYtyI8ruVSv9zSHMQz2myJ4WG
+	7CN/UezdA6EMABv2U+iOtpnLJ+TwZIh2K/tgfDfdfGnW2KlDD5gmxJ+QmE7a9sr8kYl8bedMvQs
+	5bqCTtiTp2rPRXhNsqnfrrcW8PdZwKeefCCNu8JZwuoqVwKcD823/APjObdlM33BvZS4Yi7G/C8
+	VaPUP3WGS2Ob8Pmr11sPQPcAqVkwb4F7jl/y2aelQROgJqYYT/huFkiLxmvTxiJjM0QXbev2/9H
+	B9br0OgeGzpiqNe9dPdImL782hGMu20dk+R3GXiQgDcMm5vMn+C9Pj86WRANpV8gthASQ2EswfS
+	Is0Ixj3cegD5mhtViLVWyO9lcLE/UaSmAhD4hEMD9GaP1+SFvCV9KXST/whaCrIpbd8wGozsayp
+	JOTQawVYV38RQkrtSqoQyZ9lyZA78DheDzWbvznJ9MS2tSzoSWRgVufPE=
+X-Received: by 2002:a05:6000:40cc:b0:4e8:fa8c:7b77 with SMTP id ffacd0b85a97d-4ec1c92bb30mr5546835f8f.17.1797534114669;
+        Thu, 17 Dec 2026 11:01:54 -0800 (PST)
+X-Received: by 2002:a05:6000:40cc:b0:4e8:fa8c:7b77 with SMTP id ffacd0b85a97d-4ec1c92bb30mr5546778f8f.17.1797534114173;
+        Thu, 17 Dec 2026 11:01:54 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eca70db00bsm3867245f8f.1.2026.12.17.11.01.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:01:53 -0800 (PST)
+Message-ID: <6b5ebc6a-9aec-4cb3-a797-d332bec6343d@redhat.com>
+Date: Thu, 17 Dec 2026 20:01:52 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,107 +113,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201095106.468000-4-dongtai.guo@linux.dev>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Bluetooth: btusb: Fix broken HFP over HCI data path for
+ Intel 8087:0a2a
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Zijun Hu <zijun_hu@icloud.com>, Zijun Hu <zijun.hu@oss.qualcomm.com>,
+ Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+ linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Marcel Holtmann <marcel@holtmann.org>,
+ regressions@lists.linux.dev, Kiran K <kiran.k@intel.com>,
+ Adam Reeve <adreeve@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
+ Willem de Bruijn <willemb@google.com>
+References: <20261215-fix_hfp_0a2a-v1-1-c9462f4592d7@oss.qualcomm.com>
+ <24b3c354-8d55-4d8d-98e3-1ce91e572f55@redhat.com>
+ <CABBYNZKUhAXdLTjNWDGbdAo43nD5=c_s+8HQ56LjRxoE_L-nxw@mail.gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <CABBYNZKUhAXdLTjNWDGbdAo43nD5=c_s+8HQ56LjRxoE_L-nxw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Huacai,
-
-+ bpf folks from 0af9879da4c0 as an FYI
-
-On Tue, Dec 01, 2026 at 01:51:03AM -0800, George Guo wrote:
-> From: George Guo <guodongtai@kylinos.cn>
+On 12/17/26 19:43, Luiz Augusto von Dentz wrote:
+> Hi Paolo,
 > 
-> In order to implement JIT support for BPF exceptions, bpf_throw() needs
-> to find the frame of the exception boundary program by walking the
-> stack, and then call the exception callback with the stack pointer and
-> frame pointer of that frame.
+> On Thu, Dec 17, 2026 at 1:37 PM Paolo Abeni <pabeni@redhat.com> wrote:
+>>
+>> Hi Luiz,
+>>
+>> On 12/16/26 03:31, Zijun Hu wrote:
+>>> Broken HFP over HCI data path is also reported for the Intel btusb
+>>> controller 8087:0a2a
+>>>
+>>> Core spec requires [Input|Output]_Transport_Unit_Size of
+>>> HCI_Enhanced_Setup_Synchronous_Connection to be 0 for HCI data path,
+>>> but this controller rejects 0 with "Invalid HCI Command Parameters".
+>>>
+>>> Fix by setting HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE for this
+>>> controller.
+>>>
+>>> Fixes: 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path")
+>>> Cc: stable@vger.kernel.org
+>>> Cc: regressions@lists.linux.dev
+>>> Cc: Kiran K <kiran.k@intel.com>
+>>> Reported-by: Adam Reeve <adreeve@gmail.com>
+>>> Closes: https://lore.kernel.org/all/20261216005717.114512-1-adreeve@gmail.com/
+>>> Closes: https://bugzilla.redhat.com/show_bug.cgi?id=2596766
+>>> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
+>> This fixes one of the few known 7.4 regressions. Since we are closing the net-rc8 PR
+>> right now, do you have any objections if we pick the fix directly in the net tree,
+>> with your ack?
 > 
-> The stack walking is done by arch_bpf_stack_walk(), which was added by
-> commit e7103e5e3bde ("LoongArch: BPF: Add arch_bpf_stack_walk()
-> implementation") and only works with the ORC unwinder, so make
-> bpf_jit_supports_exceptions() return true only if CONFIG_UNWINDER_ORC
-> is enabled.
-...
->  arch/loongarch/net/bpf_jit.c | 82 +++++++++++++++++++++++++++++++++---
->  1 file changed, 76 insertions(+), 6 deletions(-)
-> 
-> diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-> index eafa8e8d3e15..04b40558a859 100644
-> --- a/arch/loongarch/net/bpf_jit.c
-> +++ b/arch/loongarch/net/bpf_jit.c
-> @@ -121,27 +121,45 @@ static void prepare_bpf_tail_call_cnt(struct jit_ctx *ctx, int *store_offset)
->   *                            +-------------------------+
->   *                            |           tcc_ptr       |
->   *                            +-------------------------+
-> - *                            |           arena         |
-> - *                            |         (optional)      |
-> + *                            |   $s6 (arena/exception) |
-> + *                            |        (optional)       |
-> + *                            +-------------------------+
-> + *                            |           $s7           |
-> + *                            +-------------------------+
-> + *                            |           $s8           |
-> + *                            |   (exception, optional) |
->   *                            +-------------------------+ <--BPF_REG_FP
->   *                            |  prog->aux->stack_depth |
->   *                            |        (optional)       |
->   * current $sp -------------> +-------------------------+
->   *                                        low
->   *
-> - * The area from $ra down to the optional arena slot is allocated on its own
-> + * The area from $ra down to the optional $s8 slot is allocated on its own
->   * and addressed with small offsets from $sp or $fp. The BPF stack below
->   * it can be up to MAX_BPF_STACK_JIT bytes plus the may_goto slots, which
->   * do not fit the 12-bit immediate of addi.d, ld.d and st.d.
->   */
->  static int jit_save_area_size(const struct jit_ctx *ctx)
->  {
-> +	const struct bpf_prog *prog = ctx->prog;
-> +	/*
-> +	 * Exception boundary and callback programs must agree on the frame
-> +	 * layout: the callback reuses the boundary's frame to restore its
-> +	 * callee-saved registers, so the s6, s7 and s8 slots are always
-> +	 * reserved for them.
-> +	 */
-> +	const bool is_exception_prog = prog->aux->exception_boundary ||
-> +				       prog->aux->exception_cb;
+> Ack, please go ahead and pick this one. I assume the one from the
+> Fixes tag has also been merged for 7.4, right?
+BTW the fix does not apply cleanly to net, because we don't have:
 
-I think this change as commit 051542e6c760 ("LoongArch: BPF: Add support
-for exceptions") in -next should be dropped/reverted, as it conflicts
-with commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()"),
-which appears to make this patch unnecessary?
+	{ USB_DEVICE(0x8087, 0x0a2b), .driver_info = BTUSB_INTEL_COMBINED |
+					     BTUSB_BROKEN_HCI_TU_SIZE },
+//                                          this ^^^^
+	{ USB_DEVICE(0x8087, 0x0aa7), .driver_info = BTUSB_INTEL_COMBINED |
+						     BTUSB_BROKEN_HCI_TU_SIZE |
+// 						and this ^^^
 
-  arch/loongarch/net/bpf_jit.c: In function 'jit_save_area_size':
-  arch/loongarch/net/bpf_jit.c:153:49: error: 'struct bpf_prog_aux' has no member named 'exception_boundary'
-    153 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
-        |                                                 ^~
-  arch/loongarch/net/bpf_jit.c:153:82: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
-    153 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
-        |                                                                                  ^~
-  arch/loongarch/net/bpf_jit.c: In function 'build_prologue':
-  arch/loongarch/net/bpf_jit.c:170:49: error: 'struct bpf_prog_aux' has no member named 'exception_boundary'
-    170 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
-        |                                                 ^~
-  arch/loongarch/net/bpf_jit.c:170:82: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
-    170 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
-        |                                                                                  ^~
-  arch/loongarch/net/bpf_jit.c:193:22: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
-    193 |         if (prog->aux->exception_cb) {
-        |                      ^~
-  arch/loongarch/net/bpf_jit.c: In function '__build_epilogue':
-  arch/loongarch/net/bpf_jit.c:292:49: error: 'struct bpf_prog_aux' has no member named 'exception_boundary'
-    292 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
-        |                                                 ^~
-  arch/loongarch/net/bpf_jit.c:292:82: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
-    292 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
-        |                                                                                  ^~
-  arch/loongarch/net/bpf_jit.c: At top level:
-  arch/loongarch/net/bpf_jit.c:2821:6: warning: no previous prototype for 'bpf_jit_supports_exceptions' [-Wmissing-prototypes]
-   2821 | bool bpf_jit_supports_exceptions(void)
-        |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-  make[6]: *** [scripts/Makefile.build:303: arch/loongarch/net/bpf_jit.o] Error 1
+are that somewhat related fixes or we can ignore?
 
--- 
-Cheers,
-Nathan
+Thanks,
+
+Paolo
