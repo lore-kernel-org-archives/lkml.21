@@ -1,84 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.249.96.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489471;
-	b=40TwdqHydXd1wu5ruWzGhEV/VIylKrtOSXTCZklngT0A6vwZzEnYbY6Pqffit+I2iSpE
-	 6xUHqZ2uWCF0tUXcxj84AGYQ/iDpTItq7ZevEGtyphUszLHhi75GusemDtN1OYd5SaSEj
-	 LKBCJjeYyDJnCAWQjZiFzE3aNLMA5kRxo2ijDpk9vGt5p3Z8Bfz34GrxKuNCA5FTeo8iY
-	 JWfpbFJxAzJ7NhaGA4rZwnjrRd/LknZshJKNS8sdCSWS36FzjGqJtH95oPsie071BqPAl
-	 3gIxDbU3boXzlIOa66W6Wy0lokTluUc6QHQrzynoUHFiX7+KCRy3lAUZ7gM5yXgVOzA==
+	t=1797489476;
+	b=E30tRcgRPELpBoR0WIVJ+3w/mEyqwVQFoTwL1l+FfohJG8iFpbY0kXE5XoeFVbejUEhK
+	 lcUI5aoPTPF3yfbJfSsSfOBffKtHNmv99UQ0aytnHc4FIDViPGRBvf2fgCqgyBcJ771Fz
+	 hpcbtYei9BpmP+uYAsvHMsu/Quhhwa37Ji51kYokA28+1MX+qkaQYtiMJLp81mDSyqDuz
+	 yX17y4IkrAKgtMRDgasIYF6VZl6RVyux2iRXejt1WXUaModjjJdHh+14uUBry3+LamxHx
+	 pf/oF1PVf93HpRjHdWdG1V0MPAxQYYXNMnr7IJP/wPANfj5khopCajGQEfN6SC9pdFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489471;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Original-SENDERIP:
-	 X-Original-SENDERCOUNTRY:X-Original-MAILFROM:X-Original-RCPTTO:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=knjIZkVDllAhP6vEe2V23F2Iuavx9arwvkclxm4MjII=;
-	b=Q7ik3oimg+Gz67JjzL7IZElaQMc+Qc/Y+kU1yiJuyIgdgB49yt5Bxu+dmffBYYDezG4M
-	 yFi7GfYpTCl6uPpbHPmvIzkKSGPoIKt9GMC7W8dMetAUHFzF9B72/g6qFGhHJxBzWS5Iy
-	 x7/ALpdNdPwJu5qvWKV0z6Xb+2bWhaZst9x55K6LfosioEIkK89PyK4AsR8ZUK3+e0dpk
-	 oLIUX65TDmxQ0PWQl+K6a5jv8ZNXd137WmLSLvKsZ7XZavomXvsEXh7Pi3Xfhk+ir2kSr
-	 RAoqD9kJp9r0ByB9lVZEVVz0QQqYZ3cT6EOe3t5ZXzQpLrFjH2ToqHbVB3STQPAjKQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489476;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=enUYWNRNhz6kNcMWqAD0vN8UdcKoMYoMdq1uq72rX3Y=;
+	b=NB39Qku5iAXoP3G/lbp1Slofl6LqDGHdZs5x7GuSs7bQCSLJ3z7WS30dQCg5bGV7PcLO
+	 xhz/L/Ah4QECtloTW95fl5C7spzzCo6S9F8snY8y+6i9qVXzVXxeqdlwn1RZFNcoE6pyr
+	 YEUSODorL7rEww0jvxJ6NaMmY9bZz7JYSL7rnNS0HPSIUy3p+sDIc6iiUZ187pcC5LLgw
+	 xDIBnMy83i7CghRiDfpOexKMPL2DUKT2oDG4Lgmwx3ZmIfC2pGeONG+GAzHRU+Fx7qtnv
+	 9mMaxV48E6TwZxs7PHGzd2n61iW4WOVufIn9Y8Qq7WPWIJdLqd/re50NSXYPx5DZ6rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uos.ac.kr;
-	spf=pass smtp.mailfrom=uos.ac.kr;
-	dkim=pass header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=Gq2X2pvn;
-	arc=none smtp.remote-ip=203.249.96.38
-Received: from sniper.uos.ac.kr (sniper.uos.ac.kr [203.249.96.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MXLdqPjs;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EEB606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:37:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EEB606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uos.ac.kr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uos.ac.kr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AE7606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:37:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95AE7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=Gq2X2pvn
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=uos.ac.kr;
-	s=spamsniper-2026; t=1797489460;
-	bh=vuAyXqamd/lawvcfXkzQnBBbe3zdDIvbpuwXoKCh2ss=; l=4704;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=Gq2X2pvn6gIRIYJdhE1P1EDvTTmrx6EKzQGZ/WzRjTRH/56KSKbSaTT+I6KVDsiAs
-	 3S0RyY8uP7ZUEXVciGvY6DnQLuE+l6SmBmsJlweK/3+7p6MQRt9Z3WJ4r05083NXnm
-	 O9nqe+Nnb/SZzdEcA6wxbXuiNkhs1iX9ngvQYTig=
-Received: from unknown (HELO localhost.taild276f1.ts.net) (love09010224@uos.ac.kr@1.242.174.244)
-	by 203.249.96.38 with ESMTP; 17 Dec 2026 15:37:40 +0900
-X-Original-SENDERIP: 1.242.174.244
-X-Original-SENDERCOUNTRY: KR, South Korea 
-X-Original-MAILFROM: love09010224@uos.ac.kr
-X-Original-RCPTTO: airlied@redhat.com,
-	kraxel@redhat.com,
-	dmitry.osipenko@collabora.com,
-	gurchetansingh@chromium.org,
-	olvaffe@gmail.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	simona@ffwll.ch,
-	mst@redhat.com,
-	eperezma@redhat.com,
-	dri-devel@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-From: Seojin An <love09010224@uos.ac.kr>
-To: David Airlie <airlied@redhat.com>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Dmitry Osipenko <dmitry.osipenko@collabora.com>
-Cc: Gurchetan Singh <gurchetansingh@chromium.org>,
-	Chia-I Wu <olvaffe@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Simona Vetter <simona@ffwll.ch>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Eugenio Perez Martin <eperezma@redhat.com>,
-	dri-devel@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 RESEND] drm/virtio: bound execbuffer commands to control queue size
-Date: Thu, 17 Dec 2026 15:37:31 +0900
-Message-ID: <20261217063731.14404-1-love09010224@uos.ac.kr>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MXLdqPjs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797489475; x=1829025475;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=enUYWNRNhz6kNcMWqAD0vN8UdcKoMYoMdq1uq72rX3Y=;
+  b=MXLdqPjs9oNcyHOKuPgFNqJZ6MQVPAuP8PBfKPvt7Fc3+MmkVrzRvIjS
+   u2WJE9/xmzFOk6kt9c6pRGA7Dnm/wSv9MxaEqQ1qr3m4xOhFvgznz63W8
+   wscmRJUKxF2KcHvjdfVRLjp7QQPZRX+gmqNt0WzmgU3rS9yuuaRU36w70
+   FxLXVWj55oTROQeN5L/KRoZLacdxvQ0e1r0aWnvzLnQXVW5w9H6lvVqTV
+   /TBmpJNPWI3L3KI3dVLivuwz3aqd3VQ9Murg9qQLdWV3MKXxm+iI+Q2ko
+   T8KCh//Ld9odu2kiI9DoV3iErJCn59pQUTE64TtYDIea9DRayzSRyK3BI
+   A==;
+X-CSE-ConnectionGUID: fJJeulC/TQ6zZHTmyA1OBA==
+X-CSE-MsgGUID: IdyQBh6kQ4SEUhMUWkS8TQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6478812"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6478812"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 22:37:54 -0800
+X-CSE-ConnectionGUID: lw3pEpd4SUq3bbFdmTOwrA==
+X-CSE-MsgGUID: XfV7PEn2Rv+5eOUuRYssIA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17481114"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 22:37:45 -0800
+Message-ID: <204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com>
+Date: Thu, 17 Dec 2026 14:37:43 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,108 +72,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Ning Sun <ning.sun@intel.com>,
+ Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>,
+ x86@kernel.org, iommu@lists.linux.dev, tboot-devel@lists.sourceforge.net,
+ linux-kernel@vger.kernel.org, Mateusz Mowka <mateusz.mowka@intel.com>,
+ Adam Pawlicki <adamx.pawlicki@intel.com>,
+ Pawel Randzio <pawel.randzio@intel.com>,
+ Ranjan Dutta <ranjan.dutta@intel.com>,
+ Periyakaruppan Kumaran Kalaiyappan
+ <periyakaruppan.kumaran.kalaiyappan@intel.com>,
+ Tian Teck Chong <tian.teck.chong@intel.com>, Lili Li <lili.li@intel.com>,
+ Chun Yee Kong <chun.yee.kong@intel.com>,
+ Stanislaw Remizowicz <stanislaw.remizowicz@intel.com>,
+ Prabu Renganathan <prabu.renganathan@intel.com>,
+ Ramanan Ganesan <ramanan.ganesan@intel.com>, Paul Mei <paul.mei@intel.com>,
+ Baoli Zhang <baoli.zhang@intel.com>,
+ Mirza S S Ilias <mirza.s.s.ilias@intel.com>,
+ Rabindra Paikaray <rabindra.paikaray@intel.com>
+Subject: Re: [PATCH v8 2/2] iommu/vt-d: Disable TXT TPRs before enabling
+ queued invalidation
+To: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
+References: <20261029134149.3498677-1-michal.camacho.romero@intel.com>
+ <c7c6a9e88e0ce6ef0e4bf868b87e1f388b04bc9e.1793357321.git.michal.camacho.romero@linux.intel.com>
+ <5c1bbc21-d148-4d56-b540-28ff32d67035@linux.intel.com>
+ <20261215102528.672366-1-michal.camacho.romero@linux.intel.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261215102528.672366-1-michal.camacho.romero@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-DRM_IOCTL_VIRTGPU_EXECBUFFER accepts a user-controlled command size and
-copies the command with vmemdup_user(). For a vmalloc-backed command,
-virtio-gpu maps each page to one SG entry, then adds a request and response
-entry before submitting the chain to the control virtqueue.
+On 12/15/2026 6:25 PM, Michal Camacho Romero wrote:
+> Hi Baolu,
 
-With indirect descriptors negotiated, the driver accounts for the chain as
-one free ring descriptor. An unprivileged render client can therefore
-submit more SG entries than the device Queue Size. A sufficiently large
-split-ring command wraps the indirect table's u16 next index. The device
-then consumes a chain different from the one constructed by the driver.
+Hi Michal,
 
-Reject command sizes whose vmalloc page count plus the fixed request and
-response exceeds the actual control Queue Size. This execbuffer check does
-not depend on the ring layout and applies to both split and packed
-virtqueues. The driver creates one command SG entry per page even when
-adjacent pages are physically contiguous. Read the queue size inside a
-drm_dev_enter()/drm_dev_exit() section so device unplug cannot free the
-virtqueue during the lookup.
-virtio_gpu_queue_ctrl_sgs() takes a separate lifetime reference for the
-later queue operation.
+> 
+> Thank you for reviewing "iommu/vt-d: Disable TXT TPRs before enabling
+> queued invalidation" [1].
+> 
+> I'm aware that memory wouldn't be protected from DMA attacks between the
+> TPR teardown in parse_dmar_table() and the point where intel_iommu_init()
+> enables DMA translation. Unfortunately, this gap can't be closed the way it is
+> for the PMRs. The PMRs never block the IOMMU itself: per the VT-d spec, it can
+> always reach its own remapping structures, even inside a protected region.
+> The TPRs have no such exception and block the IOMMU just like any other device.
+> If the TPRs are still active, the first QI submission in
+> intel_setup_irq_remapping() -> dmar_enable_qi() fails with an Invalidation
+> Queue Error and the boot hangs. We reproduced this on platforms that support
+> only Intel TPRs.
+> 
+> We looked for another way to keep memory protected from that point, until DMA
+> translation is enabled. Our team isn't familiar with the IOMMU driver internal
+> code, so we used an AI coding assistant to analyze the driver and propose a
+> potential solution. It suggested using abort DMA mode. The current VT-d spec
+> (Intel® Virtualization Technology for Directed I/O Architecture Specification
+> Revision 5.20, section 3.4.4) recommends this mode for protecting memory during
+> DMA remapping initialization and the spec names it as the replacement for the
+> PMRs. The v10 2/2 patch below implements the following features:
+> 
+> - dmar_take_over_tpr_protection() function, which puts every DMAR unit into
+>    abort DMA mode with DMA remapping enabled and only then disables the TPRs
+>    through tboot_disable_tprs(). It is called from parse_dmar_table(), after a
+>    successful parse. In this mode the hardware aborts all DMA requests without
+>    reading any structure in memory, so no translation tables are needed yet.
+> 
+> - iommu_enable_abort_dma() switches each IOMMU engine into abort DMA mode,
+>    following the flow recommended in VT-d spec section 3.4.4. It sets the Root
+>    Table Address Register to abort DMA mode (TTM = 11b), applies it with the Set
+>    Root Table Pointer command and then enables translation. From that moment the
+>    engine aborts every inbound DMA request.
+> 
+> - intel_iommu_init() now installs the real root table, after DMA translation is
+>    enabled, which takes the units out of abort DMA mode. If DMA remapping ends
+>    up not being used, it disables translation again, so DMA isn't blocked
+>    forever.
+> 
+> The handoff requires every IOMMU to support:
+>    - abort DMA mode (ECAP.ADMS);
+>    - enhanced SRTP (CAP.ESRTPS), so the driver can later leave
+>      abort DMA mode without turning translation off
+>    - scalable mode (ECAP.SMTS), since only then does the driver use the 256-bit
+>      invalidation descriptors that abort DMA mode requires.
+> 
+> The handoff is also not possible when the DMAR table reports RMRRs. Devices
+> that use them may still need DMA to their reserved memory during boot and
+> abort DMA mode would block it.
+> 
+> If the handoff can't be done, dmar_table_init() fails before QI is enabled.
+> A forced TBOOT launch then stops with a panic in intel_iommu_init(), rather
+> than hanging on the first QI submission. With intel_iommu=tboot_noforce, the
+> user has opted for weaker DMA protection, so the TPRs are disabled without the
+> handoff.
+> 
+> Could you please take a look and let me know whether this direction is
+> acceptable for the IOMMU driver? If you'd rather implement the handoff
+> differently on the IOMMU side, I'm glad to keep patch 1/2
+> (x86/tboot: Add support for parsing DTPR table and disabling TPRs) as the
+> TBOOT part, so that the IOMMU driver only needs to call its hooks at
+> the right point.
+> 
+> 
+> [1]https://lore.kernel.org/all/5c1bbc21-d148-4d56- 
+> b540-28ff32d67035@linux.intel.com/
+Overall, this direction looks promising. However, since this would be
+the first time the Intel iommu driver enables abort dma mode, it needs
+careful review of the details - particularly around hardware capability
+checks, cache consistency across mode switches, compatibility with the
+existing boot flow, and even RMRR handling.
 
-Perform the size check before command copy, object reservation, fence
-allocation or queue publication. Oversized execbuffers then cannot reach a
-pre-existing error path where virtio_gpu_queue_ctrl_sgs() warns when
-virtqueue_add_sgs() fails, advances sequence and pending-command state, and
-returns success.
+Because of that, I'd suggest splitting the Intel iommu changes out of
+this mixed (x86 and iommu) series. That way, we can take the abort dma
+mode support first, and then build the TXT TPR handoff on top of it.
 
-In a no-vIOMMU QEMU/virgl guest, the malformed chain let a render client
-substitute RESOURCE_ATTACH_BACKING and obtain guest physical read/write.
-The client then gained initial-namespace uid/euid 0. On a 256-entry control
-queue, 254 command pages continue to complete and 255 pages return E2BIG.
+> Thanks,
+> Michal
 
-AI tools assisted the source audit, reproducer construction and patch
-drafting.
-
-Fixes: 5edbb5608256 ("drm/virtio: fix ring free check")
-Reported-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Link: https://lore.kernel.org/all/20261126080044.2898223-1-love09010224@uos.ac.kr/
-Reported-by: GEONWOO HAN <gunwoo9643@uos.ac.kr>
-Link: https://lore.kernel.org/all/20261126080044.2898223-1-love09010224@uos.ac.kr/
-Suggested-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Suggested-by: GEONWOO HAN <gunwoo9643@uos.ac.kr>
-Cc: stable@vger.kernel.org
-Signed-off-by: Seojin An <love09010224@uos.ac.kr>
----
-Changes in v2:
-- Keep this change in virtio-gpu. Maintainer review concluded with no
-  virtio-ring change for now.
-- Clarify that the driver-side limit covers split and packed virtqueues.
-- Protect the control-virtqueue size lookup with
-  drm_dev_enter()/drm_dev_exit() so it cannot race virtqueue teardown
-  during device unplug.
-
-v1: https://lore.kernel.org/all/20261126080044.2898223-1-love09010224@uos.ac.kr/
-
-tools/virtio exercises virtio_ring, not virtio_gpu_execbuffer_ioctl(), so it
-does not cover this driver-side check. A rejection test in that harness would
-instead test the core rule that maintainers chose not to add for now. The
-Queue Size boundary and exploit-negative case were tested in a QEMU
-virtio-gpu guest.
-
- drivers/gpu/drm/virtio/virtgpu_submit.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
-index 6580ece658704..64d585bfdf626 100644
---- a/drivers/gpu/drm/virtio/virtgpu_submit.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
-@@ -482,7 +482,10 @@ int virtio_gpu_execbuffer_ioctl(struct drm_device *dev, void *data,
- 	u64 fence_ctx = vgdev->fence_drv.context;
- 	struct drm_virtgpu_execbuffer *exbuf = data;
- 	struct virtio_gpu_submit submit;
-+	u64 command_sgs;
-+	unsigned int max_sgs;
- 	u32 ring_idx = 0;
-+	int idx;
- 	int ret = -EINVAL;
- 
- 	if (!vgdev->has_virgl_3d)
-@@ -491,6 +494,20 @@ int virtio_gpu_execbuffer_ioctl(struct drm_device *dev, void *data,
- 	if (exbuf->flags & ~VIRTGPU_EXECBUF_FLAGS)
- 		return ret;
- 
-+	/*
-+	 * The command contributes one SG entry per vmalloc page in addition
-+	 * to the fixed request and response entries.  Virtio requires both
-+	 * direct and indirect descriptor chains to fit the device queue.
-+	 * Reject oversized commands before copying or queueing them.
-+	 */
-+	command_sgs = DIV_ROUND_UP((u64)exbuf->size, PAGE_SIZE);
-+	if (!drm_dev_enter(dev, &idx))
-+		return -ENODEV;
-+	max_sgs = virtqueue_get_vring_size(vgdev->ctrlq.vq);
-+	drm_dev_exit(idx);
-+	if (max_sgs < 2 || command_sgs > max_sgs - 2)
-+		return -E2BIG;
-+
- 	if (exbuf->flags & VIRTGPU_EXECBUF_RING_IDX) {
- 		if (exbuf->ring_idx >= vfpriv->num_rings)
- 			return ret;
--- 
-2.43.0
-
+Thanks,
+baolu
