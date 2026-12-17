@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501225;
-	b=aSOQU0cEnEYGuTWGDSWZk2MwTuLjo+NxJS4WifO1dpkrZY1JZqaox/P1QbmysqZRmgPI
-	 t//sV6dt2vYoCXximgiDVGBfWlco2CtqqjV0mf7dk2Mkb+SF3C7X748Y3nLvUHqbCg/W3
-	 zxCXmdb94IVC5galtt9S9utvGdoVrCqkF6SRDSNQ+ToTtd0g9uUaWGt5enVySG5JPviWD
-	 nUxQ6gbqkISmirjI6Dv3KixQjVmhBdYUL2/XnKF26PJdVxfy82T1rYjnq/+7rqGF/maUZ
-	 VonN3mUV2th7o6dQ8kklhoTKWWRlCyPurJ7b+qGMQtc9ddKRVeaUWIyTu9/GSsLgzdg==
+	t=1797501223;
+	b=Fw15NoFMJ0FWIbcvnpX6O6FpZ6MaOvWWVKNFVgwXG7kRmTWPnH5HQtqZvri7okP2ntFn
+	 BTh1Yd03lPY9xMXO3HBGmyXCBSImdld5QTFqfhqPC1H7kFRBU5tslK5ZyXLymrB5w9sYL
+	 4MedLFwsjWhr2w4vnpAf1PZb2x7F++cKowMrbC4mQAeCU1KQlWENX9uzIi0yWOXmlcdip
+	 NsLa5CKVZlXE4GPuNEf3PJ/UGJeR7pR+nXW4aXusKKfrIR46m2M72TpBU72ISUbJeY+Ph
+	 lyIL03aeObOt0JRR0bQn0d9YhjvA/3mPLkwgadkYoNCVMJUpDy+Zy1zf6Ns9396Uq5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501223;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BppCNg7//yIgPcGIM2fs4B+jYame/rcDbzNN9LZqboE=;
-	b=FOyl9bP9mIVcnV3opLWGWS2XpMLcJV1PwbbQ5RJgTCBv0SZ6uXI1eyTgc35cAr6sIOZn
-	 9kYMzSJkpLb6DOAuj8CeQaJIipgznVB+NqOQHEF2hzv75cXlrZnYFZVIOFEMn/1lkI3Gr
-	 zJtZWIwVgTXj3oyXBkCjLlEs3oksFWxrlstYTsFFh0PHqfIAOjHokjD1mRh4+bEKebHIn
-	 Pe77d6mP/K1BZkPi7SUu221KWdkKy9Hh8EvCFH53Myja7opTdnfMYjjgI7NonSvn+zQDP
-	 pb39iw5j/Et9qisp60lgNRTa1MCx/fgbhtQdLh0Oq5+jSF4NZOWJSoFQuRQEACGmeaw==
+	bh=L7r2O1eSTYdh0myT+OUiybJrxPriqnCAVWKFHKo6fPE=;
+	b=At4J480Hg/R9bS3GqeOE+eaPJeq441oQJqnXBUWjYVV+qPx+SMJ1X3I6adWU490oN72c
+	 qiwjr/DBiDvVqRZJ1sD1KVKP4LXoXpqfWIaDIblakm5oxB2f4kYV1EBBYdwljPbYbRMbI
+	 6CCNLSmk9PS15580GRR73K1M2poZSqigz2gXiDf2fM9b/5scRIN8lcHsv3irXRG3bZzzw
+	 DDuoEReziZzbPMT68D2Q5Mak3P8IYnTfFGfGnMZUdY4k9VgDpAnZ4SxWni9ti9d5yiOQd
+	 5TqNeltk1Ub1npkJuWLI0OEPy/dzZseT6w2ggyDHb+l5q3k0SOjykhnrfRbpptL5Hcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=o9QWUcB5;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=I8qM6RHT;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C011D606A32E;
-	Thu, 17 Dec 2026 09:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C011D606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F84606A329;
+	Thu, 17 Dec 2026 09:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F84606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=o9QWUcB5
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=I8qM6RHT
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 94BE6C6A;
-	Thu, 17 Dec 2026 10:50:44 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 00122269;
+	Thu, 17 Dec 2026 10:50:41 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501045;
-	bh=w71L2wGU5Gy/3vjjSYndVz8uKLeQFMQem7Y/9dIQTSw=;
+	s=mail; t=1797501043;
+	bh=fSsiLb4s+ywORXh8kut/sn93vQdPM3HRN5V6a3zWaZs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=o9QWUcB5K/z8/8Il5LcLNNXJhVWuhu4R7MJvNn2Rp9nhwj7f+pYZUFICGqVGqfCU1
-	 3OCtI0DCQkIgLMSFtllRpqSKgcg0uGkP8Jo+aqbN2WmdPEelP3gmQlklYWINaqzrO/
-	 cetdamBXZb+OVrUZ4JS58EYP5uWEJIYe7FUpQ+9s=
+	b=I8qM6RHTeyD66CiCC5n238FJEnR81tCe8pZVqjU97wtvRKq3HvPLKyOhW3CCJ1/x9
+	 jW+JJkymFA3pkgB4d9wDxW6WJ2gqcAmMv9tBJpchssbuItu/0BcDopSPsuNCysDmMv
+	 UHvPr8agqN1oJzZ/iodmGNm36bUVwNMjP1JQmf3c=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:16 +0100
-Subject: [PATCH v3 03/24] media: media-entity: Introduce
- media_entity_context
+Date: Thu, 17 Dec 2026 10:53:14 +0100
+Subject: [PATCH v3 01/24] media: mc: Add per-file-handle data support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-3-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-1-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -85,245 +84,246 @@ To: Sakari Ailus <sakari.ailus@linux.intel.com>,
  Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
 Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>, 
+ Hans Verkuil <hverkuil@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8093;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6803;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=w71L2wGU5Gy/3vjjSYndVz8uKLeQFMQem7Y/9dIQTSw=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EXXyTBekkydLk55HK4+fE6Jz4NTnnVIyJbl
- 29KFisz81GJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxFwAKCRByNAaPFqFW
- PLgqEACxwhP9Lv2rO1xr7i0hQ5/9sP70brjjvxKHnmhbDV7WA+HG7exLP0T0YUbWnex0kn+Yhqc
- pDbt2SuFWA+2gOVx1tEYSFkMDuF9ey5VROWM5+hkdXTKY7sppWR08MUV5thtFnCnygn1oG2d3qy
- v+ISjS+1pr8eUz3inYn0Wk08caxw+j2XtC0gu/4yfAc9AIET7OuWKGLPrUPGhX91Cc2M2yoY5cw
- a7plbB8cbrSUmPssQzRU//7DrgVT/2bOyerbTmlAfRPxXGkb70O1v3cYc4a6QR+hDhbL9I7bpUJ
- /hT6ROi6dU5oQinD8kZsadJ0IO4iG7HImtUuDukdj9VZwYA3Ov05isWxLur9UYTT9wNxyrD1Vx0
- /qQ1i0UZelqv1k0Zb7RxAF+mskVGztfH5Wm/EhpKygfEJs2xKOrrnvIMoC3aGBBr1IhMPILtzxn
- chZzPxcVT/8uVwZOw3MYvMQ9sdSMxjr/r4AOuHvS6xaNtn+Wh8EYr81iqX+bN+UAfqo3s6Wd7MY
- EUtWXzYTyllXQTgXJUwUCgZ4igtMllEjvHyDepeqkQ7W8gZglaAEt4mbFPxQqyQv9ew2aDQDvxc
- +I33mox+P2x1Fy7303NScnOIvLFqUMfb/s89wSDLq5bHDS/RfTNrP0hTGQo+PfcADn422evI4em
- ToUf4Fri1McfVUg==
+ bh=kJeBFTjz21u95grjRyFIcxod49t+TqIVyBeN8MmewAE=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EW9ynsxAM3/6cLAuOzavf8Uzdql1WJmB+oc
+ uxAAwZqr9WJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxFgAKCRByNAaPFqFW
+ PNnCD/488gQb1t3K3l6Y+hP4L/Y3LIo7B7YJGBABqenfl5aejpJvXeXPyGeW33fLnXBGdaKMOm6
+ HEnYZfOWN0wjPZpvf6Vc4WGcuauGCBy9mD6CcRj8W/Kt2BXc8LRs2qvlqqqb5lNayOcrgAGo/4w
+ jClkss4a0mlRxrBnb2LI6Ht6oUSPJFW1R340wLtrkDPgSDxXnj16fe26xN009ziG1B9+WgjORp4
+ 5BWcdYAov0cP82yq9OPYGrX+oA6PP9aCqzyYlCHegFEUi/3lt45Mg+PBEZnpV5nDEdhjM5ZAzLL
+ vsSsuNp8BBglMSpvtKqhGG3kYNC49LfnYU27UJC/V8209jKqxk/QtK0yZDxzTRzKNPkR/mI9mj7
+ lVoDuaryJ0CUg79+WmizQ3ma33+HFpdSe9C5L710jvyEkdBqu8mLgEfgtsIXjP3JsihRIXwG1oN
+ zdo1puQbYRUQjP4gnoqrjHOckE0xcWSvMj2xNZiQtVz9n4mUkNTQH9p6R7vnKERkF8LiD3OTkuM
+ I4gL7bxcm7XcuOy96k9DsVXUhD/c+SheTqqUzNG+6YApZAsZr7rtdPt4PyxfD5m+k+AUyvmPt7W
+ MsuKbDIoHPOSAaA1tXrDmnVeqSmjasU9LqR9uqIqytw1/5kU1DlExR0QSewngwxBhGZk9TvP14d
+ aF0FhzeIlt4TqLw==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 
-Introduce the 'struct media_entity_context' type, which serves for
-reference counting and introduce new media entity operations to
-allow drivers to allocate and free a media entity context and get
-notified when a context gets bound.
+From: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
 
-The newly introduced type will be used as a base type for the
-device context types (video_device_context and v4l2_subdevice_context)
-that will be introduced in the next patches.
+The media devnode core associates devnodes with files by storing the
+devnode pointer in the file structure private_data field. In order to
+allow tracking of per-file-handle data introduce a new media devnode
+file handle structure that stores the devnode pointer, and store a
+pointer to that structure in the file private_data field.
 
+Users of the media devnode code (the only existing user being
+media_device) are responsible for managing their own subclass of the
+media_devnode_fh structure.
+
+Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+
+Prepare struct media_device_fh to be used for maintaining file handle list
+to avoid shuffling things here and there right after.
+
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Acked-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/mc/mc-entity.c |  44 +++++++++++++++++
- include/media/media-entity.h | 111 +++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 155 insertions(+)
+ drivers/media/mc/mc-device.c  | 14 +++++++++++++-
+ drivers/media/mc/mc-devnode.c | 20 +++++++++-----------
+ include/media/media-device.h  |  7 +++++++
+ include/media/media-devnode.h | 18 +++++++++++++++++-
+ include/media/media-fh.h      | 32 ++++++++++++++++++++++++++++++++
+ 5 files changed, 78 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/media/mc/mc-entity.c b/drivers/media/mc/mc-entity.c
-index 7938f785e2e3..b28e1830378f 100644
---- a/drivers/media/mc/mc-entity.c
-+++ b/drivers/media/mc/mc-entity.c
-@@ -1682,3 +1682,47 @@ struct media_link *__media_entity_next_link(struct media_entity *entity,
- 	return NULL;
+diff --git a/drivers/media/mc/mc-device.c b/drivers/media/mc/mc-device.c
+index f8ea7cfe10b2..0ac771c7e58a 100644
+--- a/drivers/media/mc/mc-device.c
++++ b/drivers/media/mc/mc-device.c
+@@ -22,6 +22,7 @@
+ #include <media/media-device.h>
+ #include <media/media-devnode.h>
+ #include <media/media-entity.h>
++#include <media/media-fh.h>
+ #include <media/media-request.h>
+ 
+ #ifdef CONFIG_MEDIA_CONTROLLER
+@@ -35,7 +36,6 @@
+ #define MEDIA_ENT_SUBTYPE_MASK			0x0000ffff
+ #define MEDIA_ENT_T_DEVNODE_UNKNOWN		(MEDIA_ENT_F_OLD_BASE | \
+ 						 MEDIA_ENT_SUBTYPE_MASK)
+-
+ /* -----------------------------------------------------------------------------
+  * Userspace API
+  */
+@@ -47,11 +47,23 @@ static inline void __user *media_get_uptr(__u64 arg)
+ 
+ static int media_device_open(struct file *filp)
+ {
++	struct media_device_fh *fh;
++
++	fh = kzalloc_obj(*fh);
++	if (!fh)
++		return -ENOMEM;
++
++	filp->private_data = &fh->fh;
++
+ 	return 0;
  }
- EXPORT_SYMBOL_GPL(__media_entity_next_link);
-+
-+static void media_entity_release_context(struct kref *refcount)
-+{
-+	struct media_entity_context *ctx =
-+		container_of(refcount, struct media_entity_context, refcount);
-+
-+	ctx->entity->ops->destroy_context(ctx);
-+}
-+
-+struct media_entity_context *
-+media_entity_context_get(struct media_entity_context *ctx)
-+{
-+	if (!ctx)
-+		return ERR_PTR(-EINVAL);
-+
-+	kref_get(&ctx->refcount);
-+
-+	return ctx;
-+}
-+EXPORT_SYMBOL_GPL(media_entity_context_get);
-+
-+void media_entity_context_put(struct media_entity_context *ctx)
-+{
-+	if (ctx)
-+		kref_put(&ctx->refcount, media_entity_release_context);
-+}
-+EXPORT_SYMBOL_GPL(media_entity_context_put);
-+
-+void media_entity_init_context(struct media_entity *entity,
-+			       struct media_entity_context *ctx)
-+{
-+	if (!ctx)
-+		return;
-+
-+	ctx->entity = entity;
-+	kref_init(&ctx->refcount);
-+	INIT_LIST_HEAD(&ctx->list);
-+}
-+EXPORT_SYMBOL_GPL(media_entity_init_context);
-+
-+void media_entity_cleanup_context(struct media_entity_context *ctx)
-+{
-+}
-+EXPORT_SYMBOL_GPL(media_entity_cleanup_context);
-diff --git a/include/media/media-entity.h b/include/media/media-entity.h
-index fa393e840669..873392cf3491 100644
---- a/include/media/media-entity.h
-+++ b/include/media/media-entity.h
-@@ -15,11 +15,14 @@
- #include <linux/bug.h>
- #include <linux/container_of.h>
- #include <linux/fwnode.h>
-+#include <linux/kref.h>
- #include <linux/list.h>
- #include <linux/media.h>
- #include <linux/minmax.h>
- #include <linux/types.h>
  
-+struct media_device_context;
+ static int media_device_close(struct file *filp)
+ {
++	struct media_device_fh *fh = media_device_fh(filp);
 +
- /* Enums used internally at the media controller to represent graphs */
++	kfree(fh);
++
+ 	return 0;
+ }
  
- /**
-@@ -248,6 +251,34 @@ struct media_pad {
- 	struct media_pipeline *pipe;
+diff --git a/drivers/media/mc/mc-devnode.c b/drivers/media/mc/mc-devnode.c
+index 51260a7d6921..6efb5eb0f833 100644
+--- a/drivers/media/mc/mc-devnode.c
++++ b/drivers/media/mc/mc-devnode.c
+@@ -140,6 +140,7 @@ static long media_compat_ioctl(struct file *filp, unsigned int cmd,
+ static int media_open(struct inode *inode, struct file *filp)
+ {
+ 	struct media_devnode *devnode;
++	struct media_devnode_fh *fh;
+ 	int ret;
+ 
+ 	/* Check if the media device is available. This needs to be done with
+@@ -160,17 +161,15 @@ static int media_open(struct inode *inode, struct file *filp)
+ 	get_device(&devnode->dev);
+ 	mutex_unlock(&media_devnode_lock);
+ 
+-	filp->private_data = devnode;
+-
+-	if (devnode->fops->open) {
+-		ret = devnode->fops->open(filp);
+-		if (ret) {
+-			put_device(&devnode->dev);
+-			filp->private_data = NULL;
+-			return ret;
+-		}
++	ret = devnode->fops->open(filp);
++	if (ret) {
++		put_device(&devnode->dev);
++		return ret;
+ 	}
+ 
++	fh = filp->private_data;
++	fh->devnode = devnode;
++
+ 	return 0;
+ }
+ 
+@@ -179,8 +178,7 @@ static int media_release(struct inode *inode, struct file *filp)
+ {
+ 	struct media_devnode *devnode = media_devnode_data(filp);
+ 
+-	if (devnode->fops->release)
+-		devnode->fops->release(filp);
++	devnode->fops->release(filp);
+ 
+ 	filp->private_data = NULL;
+ 
+diff --git a/include/media/media-device.h b/include/media/media-device.h
+index 749c327e3c58..2d2d2e2a8946 100644
+--- a/include/media/media-device.h
++++ b/include/media/media-device.h
+@@ -112,6 +112,10 @@ struct media_device_ops {
+  * @media_dir:	DebugFS media directory
+  * @request_id: Used to generate unique request IDs
+  *
++ * @fh_list:	List of file handles in the media device
++ *		(&struct media_device_fh.mdev_list).
++ * @fh_list_lock: Serialise access to fh_list list.
++ *
+  * This structure represents an abstract high-level media device. It allows easy
+  * access to entities and provides basic media device-level support. The
+  * structure can be allocated directly or embedded in a larger structure.
+@@ -189,6 +193,9 @@ struct media_device {
+ 	/* debugfs */
+ 	struct dentry *media_dir;
+ 	atomic_t request_id;
++
++	struct list_head fh_list;
++	spinlock_t fh_list_lock;
+ };
+ 
+ /* We don't need to include usb.h here */
+diff --git a/include/media/media-devnode.h b/include/media/media-devnode.h
+index dbcabeffcb57..0912368ea049 100644
+--- a/include/media/media-devnode.h
++++ b/include/media/media-devnode.h
+@@ -59,6 +59,20 @@ struct media_file_operations {
+ 	int (*release) (struct file *);
  };
  
 +/**
-+ * struct media_entity_context - A media entity execution context
-+ * @mdev_context: The media device context this media entity is bound to.
-+ *		  The field is initialized when the entity is bound to a media
-+ *		  device context.
-+ * @entity: The media entity this context belongs to
-+ * @refcount: The kref reference counter
-+ * @list: The list entry to link the entity context in the media device context
++ * struct media_devnode_fh - Media device node file handle
++ * @devnode:	pointer to the media device node
 + *
-+ * This type represent the 'base class' used to implement execution context for
-+ * video device contexts and subdevice contexts. Those types embeds an instance
-+ * of 'struct media_entity_context' as their first member, allowing the MC core
-+ * to implement type polymorphism and handle video device and subdevice contexts
-+ * transparently.
-+ *
-+ * The main function of this type is to provide reference counting and a
-+ * list_head handle for the 'derived' context types
-+ *
-+ * Drivers are not expected to use this type directly, but only the MC core
-+ * will.
++ * This structure serves as a base for per-file-handle data storage. Media
++ * device node users embed media_devnode_fh in their custom file handle data
++ * structures and store the media_devnode_fh in the file private_data in order
++ * to let the media device node core locate the media_devnode corresponding to a
++ * file handle.
 + */
-+struct media_entity_context {
-+	struct media_device_context *mdev_context;
-+	struct media_entity *entity;
-+	struct kref refcount;
-+	struct list_head list;
++struct media_devnode_fh {
++	struct media_devnode *devnode;
 +};
 +
  /**
-  * struct media_entity_operations - Media entity operations
-  * @get_fwnode_pad:	Return the pad number based on a fwnode endpoint or
-@@ -269,6 +300,23 @@ struct media_pad {
-  *			media_entity_has_pad_interdep().
-  *			Optional: If the operation isn't implemented all pads
-  *			will be considered as interdependent.
-+ * @alloc_context:	Allocate a media entity context. Drivers are allowed to
-+ *			sub-class the entity context type by defining a driver
-+ *			specific type that embeds an instance of either a
-+ *			video_device_context or subdevice_context as first
-+ *			member, and allocate the size of a driver-specific type
-+ *			in the implementation of this operation. Returns 0 for
-+ *			success, or an error code < 0 otherwise. This operation
-+ *			is mandatory for drivers that support multi-context
-+ *			operations.
-+ * @destroy_context:	Release a media entity context previously allocated by
-+ *			the driver. This operation is mandatory for drivers that
-+ *			support multi-context operations.
-+ * @bound:		Callback for drivers after the media entity context
-+ *			has been bound to a media device context. The callback
-+ *			is useful for drivers that want to use information from
-+ *			the media context they have been bound to. Returns 0
-+ *			for success, or an error code < 0 otherwise. Optional.
-  *
-  * .. note::
-  *
-@@ -284,6 +332,11 @@ struct media_entity_operations {
- 	int (*link_validate)(struct media_link *link);
- 	bool (*has_pad_interdep)(struct media_entity *entity, unsigned int pad0,
- 				 unsigned int pad1);
-+	int (*alloc_context)(struct media_entity *entity,
-+			     struct media_entity_context **context);
-+	void (*destroy_context)(struct media_entity_context *context);
-+	int (*bound)(struct media_device_context *mdev_context,
-+		     struct media_entity_context *context);
- };
+  * struct media_devnode - Media device node
+  * @media_dev:	pointer to struct &media_device
+@@ -150,7 +164,9 @@ void media_devnode_unregister(struct media_devnode *devnode);
+  */
+ static inline struct media_devnode *media_devnode_data(struct file *filp)
+ {
+-	return filp->private_data;
++	struct media_devnode_fh *fh = filp->private_data;
++
++	return fh->devnode;
+ }
  
  /**
-@@ -1447,3 +1500,61 @@ struct media_link *__media_entity_next_link(struct media_entity *entity,
- 					     MEDIA_LNK_FL_DATA_LINK))
- 
- #endif
+diff --git a/include/media/media-fh.h b/include/media/media-fh.h
+new file mode 100644
+index 000000000000..6f00744b81d6
+--- /dev/null
++++ b/include/media/media-fh.h
+@@ -0,0 +1,32 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Media device file handle
++ *
++ * Copyright (C) 2019--2023 Intel Corporation
++ */
++
++#ifndef MEDIA_FH_H
++#define MEDIA_FH_H
++
++#include <linux/list.h>
++#include <linux/file.h>
++
++#include <media/media-devnode.h>
 +
 +/**
-+ * media_entity_context_get - Increase the media entity context reference count
-+ *			      and return a reference to it
++ * struct media_device_fh - File handle specific information on MC
 + *
-+ * @ctx: the media entity context
-+ *
-+ * Increase the media entity context reference count. The reference count
-+ * is increased by the V4L2 core when:
-+ *
-+ * - a new context is allocated when bounding a media entity to a media device
-+ *   context (by kref_init())
-+ * - the media pipeline the context is part of starts streaming
-+ *
-+ * Drivers are not supposed to use this function directly but rather go through
-+ * the video device and v4l2 subdevice layers.
++ * @fh: The media device file handle
++ * @mdev_list: This file handle in media device's list of file handles
 + */
-+struct media_entity_context *
-+media_entity_context_get(struct media_entity_context *ctx);
++struct media_device_fh {
++	struct media_devnode_fh fh;
++	struct list_head mdev_list;
++};
 +
-+/**
-+ * media_entity_context_put - Decrease the media entity context reference count
-+ *
-+ * @ctx: the media entity context
-+ *
-+ * Decrease the media entity context reference count. The reference count
-+ * is decreased by the V4L2 core when:
-+ *
-+ * - the file descriptor that refers to a bound context is closed
-+ * - the media pipeline the context is part of stops streaming
-+ *
-+ * Drivers are not supposed to use this function directly but rather go through
-+ * the video device and v4l2 subdevice layers.
-+ */
-+void media_entity_context_put(struct media_entity_context *ctx);
++static inline struct media_device_fh *media_device_fh(struct file *filp)
++{
++	return container_of(filp->private_data, struct media_device_fh, fh);
++}
 +
-+/**
-+ * media_entity_init_context - Initialize the media entity context
-+ *
-+ * @entity: the media entity this context belongs to
-+ * @ctx: the media entity context
-+ *
-+ * Initialize the media entity context by initializing the kref reference
-+ * counter. The intended caller of this function are the video device context
-+ * and subdevice context initialize functions.
-+ */
-+void media_entity_init_context(struct media_entity *entity,
-+			       struct media_entity_context *ctx);
-+
-+/**
-+ * media_entity_cleanup_context - Cleanup the media entity context
-+ *
-+ * @ctx: the media entity context
-+ *
-+ * Cleanup the media entity context. The intended caller of this function are
-+ * the video device and subdevice context cleanup functions.
-+ */
-+void media_entity_cleanup_context(struct media_entity_context *ctx);
++#endif /* MEDIA_FH_H */
 
 -- 
 2.56.1
