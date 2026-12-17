@@ -1,102 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797478287;
-	b=FXR8kizmoHGS1cxqRJu7/zhyu8ntG78xgUWWl86hdM/k6UPUUFQLkFtJQmrwJQgcJXVq
-	 baA74rHjHKnLV9r111iXdO6Y/Y0bxQOkZQzFwWI0nFMdmIC9Ucg46gXL2/o9rQUhLU71Z
-	 atVy6SDGPYEdxqDcaDLQaCp+x4oHOXcrzfefyK3xH3Mjbi4IzfFSJUbzXObz1qgumi1Yy
-	 Kbzwqy0pekRMcp9K49nhOULfo7zfQhxgmV+8HzNf3KSxxzZ2dBxaepjXZ8d8RAJibKT3W
-	 99zeGbRcMAcnou23FCnZrknMyN/knIJtU4iQyq1TOkmL4nssEzqd44cTf+b6AEB+uMw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478287;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797478293;
+	b=pueKAwg5sXSe7rqYeCg0PZJVJgj7tttVInMgC20WvJiEg6X5kfY/Q3yKJTQ75IfLcASY
+	 iZXdmwtVHSeuZLXbU+HEzdj+/Cb5AlgCiD0YwjD9qLtpflhsR/raCdoVOdCZXeHw9iS+S
+	 ZFnCEiejtbJTPVUHBs3dLWoJPKLLhMC/QEJk8C3DnBgMztwAlsWtq1txYlOTC62o2fXWY
+	 so3J3fM6EQ4xQY6r3oj5vxPMss6eDqQv3HdgFgUevqwhM9pPFhZv7cuIhNYneFFqPOMv5
+	 KbXzsqlbgYdXWWI2bATIipBQgqlcGYNibsEcyx2kTFbUiXEHbTDb4NF1vK9PopYSgmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478293;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=q8Zrek3w019SqezLx6uz+6UrVBn6zmzfKDNsCagJTEI=;
-	b=11bSPmaNpIVI5+R+KVbvMLnyDgRfSouIUh13bEGfF5scMx7TvD0InE2CkJrljFzkhlhX
-	 f8A8jITfiVYoPs2aP9oVKd8dyjGZHAXJwAs+AbttPbgiQDTJOWQyIdezKFezsfCWN9BGq
-	 Wto5vzaeSAKFR6Rv0UvHLPgZHDNLGcfoB1Qv6SgdZHDRVtoV9Wfke3U+QVgYWMA92muJz
-	 pGDaqO3e+doBe/AN1wBl+rLVGslXXJjiP5pszXE4FaHYg78qlJJ6T7M6v/42lXR8MIbm5
-	 uEQ3+cBXbjg8VQXnZpaJAj3onAv8om9Lq6MBtYQMNG/j1YUgok2bgfPg7b1Y5dgSaqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHvFY5S7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=NJTMIqNucDwJ6gv7aO7e9FwkYoScbUrWBctgL7n8xH0=;
+	b=TiTwuGlzCG1kt+k27tFQlynhLqocUreO9zdr9tj7/EnjTJSYaMWHB+Y+y1FgK9MrqKh9
+	 ZyaSTbpOT6P9gBYp9GropVGr4Kh8eoCXFdBJRTPjq3u+MklCr+tUOrmQ0Rv4C6/2qGt/V
+	 K976sAaqvOMWiFxkUtCLCV9lJrvDNePw4CADbmI8lMmMkYiqaGY9/wkvB6fLA35taxmhv
+	 gdE7ORydeLGpGQ/e9nPRumpU8Gw+ZSaUgznfJYe+bGfrytaZFJQxMj36/4YPpddouBeoF
+	 b/iVaOYpmZPt3ZhL/ArA8L5CQUd/cUbGz8+FEQsXJ4Y6mD6wm8YfaKSLHFjEKYaYkPA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mXjdzh2B;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B88606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:31:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26B88606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6FD0606A322
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:31:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6FD0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHvFY5S7
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so106694f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:31:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797478285; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bYiIxSDoFyl4RswNEdDGOCGIPpyWgi8hRg8aw+2HuOU50pSomZrGBM3BYq/APSoJRG
-         J/+BMbrMwwIbrHRfjgJH4KAtMe2K7nso7dULyko/y3D2Byr4cEJWeKoUY5Q9/OAks1VM
-         eWO/zIvNSgxliJZgbBvZO2SfD8fBYlkHPgf+m0JvA/n/SaiAFZTDVLWTWtgWnNeEc+2a
-         7TtXgrODe94fn48UDlGS6/9OWKMWOrgFiKSQeTs+XnafBUZ4KzOAmB2zKMiu4kThSoE2
-         6Ugok37lmwy/W3RoA7TCxCHh8W3tmDQsMy7CSzchsgJEUjpNqhpDqcHi93CaIS7PthEJ
-         4PiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=q8Zrek3w019SqezLx6uz+6UrVBn6zmzfKDNsCagJTEI=;
-        fh=fFzVfDL2ofNNaNau6FZsBTwF13Jq2RN0/1J4VBH57s4=;
-        b=C2F+cDeA0LbvdCkkFlrM6FkXmWmdczmtCuCCFHH8951Ygib0MJUJwl/jdQ7iCQ+v8e
-         ffBNusUXAsIGJS27xUXaxOITz3xJqdV4mCNk4zlyQCYBJlQVy3ONUZhXapX8A5vN6X7U
-         KlbyatzZItUk4+MP3749PRjWYS0/C1JJCSAbiDMVBOL4hJ3L83MHW0bTLdkb0E6gTEhC
-         cSzJ0e14Z367qxShYc8S48J2VV3Uj0wXRJcpvmrLuuB9H4vXWdyLj3vyEWeKSHxBcMUj
-         dDNrCzrLy/LCNxjiL+bUHqg2UXlcDKyegcFOKITY0DkS4G9Llp/kPCS8E64ZAyS15hAu
-         cc5Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mXjdzh2B
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9243bd38af6so6256776d6.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:31:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797478285; x=1798083085; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=q8Zrek3w019SqezLx6uz+6UrVBn6zmzfKDNsCagJTEI=;
-        b=iHvFY5S7EDRydzTRFpR95OhkCktDZBrzuHPKAYB3h2+/7/J1WuMiJwkoudD2U5xvcL
-         6LuypKmEyq7DtiAgExpUEcmV4gIpzfC1D3SXlnD7JHql3rnbFSpCZc8rAsrr2B9l83pV
-         fEgDL0ImrmVZU5I+gWNiQ14oNNML7dO8cIQxyy2FlNY71xcQ4DFlrCROZJwRwBodWgaJ
-         HRXSGIPvZZKdzDbbMBnhaL7L2YelkQXyE8t/wcOX+lKks40TQAtB3Ibg+VrE+ITGVm0Q
-         DQKOGNPSgMMynqlTcl/C7gXDgoFG6pUSHZzwU7jCpIAvCHlfv/pAQ6K010N+Rhnx9cE1
-         bwWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478285; x=1798083085;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797478292; x=1798083092; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=q8Zrek3w019SqezLx6uz+6UrVBn6zmzfKDNsCagJTEI=;
-        b=hhpcHsBPoKTrsXg7truaeVoSCg+c1qKliJdQa6/ipUf7zEH0dO2ubYI1uWdPvzgVIe
-         FJBTy+ItKjja2m6tnW1EdwxT8STecNjSyqDSS4Vrf6yLTMqaw3leGecARv3qA0dKi/tS
-         hGu4XXsndS99JVP7kFolLiHiNKv/B+kHNqivXjRnTRf4hpX0yETK6H9KRMfPP5QpmDcQ
-         GYEAb/ADhl4S5p11AnmyduOoURWWHDymTAZtGIqXxl0ZaW7Cv8gmkNjmsKErVF5XY1fI
-         zkF3tnlW7Q9h04AzukVzVUQSYvHrMQx1nz7MmRmpmTD3fEvc8IYnsBQgdv6/bdfqSUQc
-         Bx4Q==
-X-Forwarded-Encrypted: i=1; AL+hErHT3ziU8DFgSQz6FVjeRct3a4NKwymvXnO59z4jsXMQ5ZNN8f2a3LUcAbvZQohlavWNreQOie7l3nadBA0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2tasyWUoiSOFq4cdjqTfJ9uUDJ9fgT2/9PQgDAOnJ8oTUY8pS
-	GHTqzUlQr5tJ4n6QgPpHb8C50J3roLSAyt8o2oqnLVCxh8SMSGOJMR8VhvGevWrjioA5kPyG7Zt
-	X8KEb+a5AdJnwRVSoxVR40YKiCrJ+Qq4=
-X-Gm-Gg: AZFdTZfxdVovk4FWDFc3QFjkp9dSe9A3WiLdSYM2aEXWe0xvaomPN2QGR50AdEWbDT9
-	pgO2/X7UDnMSj4A7y8sJ/R/7C1jy/uVB/FRWiqOjQ0hfFd5yzE1+Zxkwm40kLDHZ2OmpjuL5+D8
-	UYYTJPW2ELAaCfefPw2OFlnbqs0X0cmGIuKMlmCjHhdUBGgetPvX79z6gBIerUS/HDHPWB+0MxJ
-	4emik8Z9BXahu+eJpCoL8uXZtUU23ndzzG9AXAbM4a/9oB154AGvikMjNOaeLV1Drx/tZ2FOo5S
-	b5RMwAqeUXUraFT9CXwVILYCNWlSpFRm1IOzvgZBgZR96hcQW6fhYfnwHGqPEGjIrpC5OM/B0Kz
-	0MBF3kWJAARiGQsFfIROyCRTw+ZpYSTHPgPP/Kq9ouEkDVqpooytOGgfRY3A+8BgThGBgBYZaKs
-	QImJmmb4ZCRTvVukUFls0yAk8YafzVFqaepILSQNHp4DaahH7NQyqqSX+FPBTBO2hai3fKsnrVd
-	vY=
-X-Received: by 2002:a05:6000:2c04:b0:4b7:7db4:2cd8 with SMTP id
- ffacd0b85a97d-4ec1f1ac119mr812635f8f.35.1797478285417; Wed, 16 Dec 2026
- 19:31:25 -0800 (PST)
+        bh=NJTMIqNucDwJ6gv7aO7e9FwkYoScbUrWBctgL7n8xH0=;
+        b=mXjdzh2ByGUkKRMI5zvs8Vh5/2iINl3usT2afSTuGQ1ZduAEJJadnT+AzMchNb4S5a
+         QYpgVOPFnUTuAXCax4kqK5eFyA2RJzQOIERprWz3KINFKiKbjhCnz+LAH5sBbc7ufkyn
+         gj3c1NMi4hHK6d5Xs8CJasPS0qf5ISevlcrDD765ODP0kpatqx4a/rI3wSeDmzTnleKI
+         k6phWNbDtsvLEUY9t7mrivfWT3wHMqJRqzSt1tzv7fHY+mxPUfRCXyFNy+HalYpxgJ1d
+         0cFg5/SU33JUPazLQMzuyasKBuopUoOu6xEyPae/OmvThtqkCzg9cAUgEFT7tv9dHGRD
+         uspg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797478292; x=1798083092;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NJTMIqNucDwJ6gv7aO7e9FwkYoScbUrWBctgL7n8xH0=;
+        b=TVtpa5zBtFfGN1qJ1u1kadUHJPkqxkMmO+uuI6Vk0fMQ4XCHeeNw+dDaBnr9GKoLNo
+         A1jGLUZLwiQdOWoRj3CEyTWihICwZLSrcamNJNtoxCsdxxTkJLUY/TqN+VLIuDPA5Wz/
+         pJ83dlrq5NXUFmnoBYgZcuJw1M1JTWYWlTdOA/LNjbomO+WwZzut4vOK2bqpoeMGVCua
+         qbbyj+D7998/pXyBUyF53gqw6hKctSkfzsWVNKWpkYjDrdbHZOc3NrMw3mWuuMtkgLV/
+         NwrymmEAq/ZMj0ZJY9bCVfAN1ErK+AdispbTzcaDELtMEwoNsCJb7J5lKvepFUt47Ayu
+         DDlQ==
+X-Forwarded-Encrypted: i=1; AL+hErH5hylfk0gVip1yybqpaiE/CAZ4/CkiMo2eVXWCB03bVaElxwC41+kmRrNLMNkrt2wEvS0SxjAzfqd5t9I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnEPU7bzdWZEJDkCcJsgwK3MFu2eQBRbMgAwukXXZGNBafRsDR
+	n/x12tZqVcFFd/GyHWgarpkEyFy1BbSCTsJg4d3PkyKUC/PA/9f8qy1lfJDANpHWurwHt1i1E3E
+	nALP/eTE5pQ==
+X-Received: from qtf17-n2.prod.google.com ([2002:a05:622a:6811:20b0:560:4f05:d7ce])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1a95:b0:55d:3721:8732
+ with SMTP id d75a77b69052e-56050afbd8amr5594581cf.35.1797478291553; Wed, 16
+ Dec 2026 19:31:31 -0800 (PST)
+Date: Wed, 16 Dec 2026 22:31:30 -0500
+In-Reply-To: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,219 +78,337 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <CAEmasaXtmnpxcP8aWRfrYQ-L1oX=ubD=AbVDtKYCWRXCek-Y6A@mail.gmail.com>
- <20261216201442.3233098-1-usama.arif@linux.dev>
-In-Reply-To: <20261216201442.3233098-1-usama.arif@linux.dev>
-From: Nhat Pham <nphamcs@gmail.com>
-Date: Thu, 17 Dec 2026 10:31:13 +0700
-X-Gm-Features: Aa3M54oFAavVhODXMdAPRJ3Jkg6-NzR9d_Z9BPb-w9c1cQWHJ1m-odgGC3aFi0Q
-Message-ID: <CAKEwX=PfqHrt_ZeY5Rze3OO0zwqytHrEPQw7gkLc9pRjhy_peA@mail.gmail.com>
-Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Alexandre Ghiti <alexghiti@meta.com>, Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, 
-	kasong@tencent.com, shikemeng@huaweicloud.com, baoquan.he@linux.dev, 
-	baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org, 
-	yosry@kernel.org, chengming.zhou@linux.dev, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
+Mime-Version: 1.0
+References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217033130.791194-1-willemb@google.com>
+Subject: Re: [PATCH net-next v5 0/8] Add Xilinx TSN Endpoint Ethernet MAC driver
+From: Willem de Bruijn <willemb@google.com>
+To: Srinivas Neeli <srinivas.neeli@amd.com>
+Cc: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Richard Cochran <richardcochran@gmail.com>, Michal Simek <michal.simek@amd.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev, 
+	git@amd.com, neelisrinivas18@gmail.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 3:14=E2=80=AFAM Usama Arif <usama.arif@linux.dev> w=
-rote:
+On Wed, 16 Dec 2026 23:30:57 +0530, Srinivas Neeli wrote:
+> Introduce a new network driver for the AMD LogiCORE 100M/1G TSN
+> Subsystem IP, also known as the TSN Endpoint Ethernet MAC IP, which
+> implements IEEE 802.1 Time-Sensitive Networking (TSN) features for
+> deterministic and low-latency Ethernet communication in real-time and
+> industrial automation use cases.
 >
-> On Wed, 9 Dec 2026 10:11:05 +0100 Alexandre Ghiti <alexghiti@meta.com> wr=
-ote:
+> The v1 posting sent all 20 patches (wrapper, endpoint and the DSA switch)
+> as one series. Following the review feedback to split it, this series
+> sends only the wrapper and endpoint side (patches 1-8). The DSA switch
+> driver, tag protocol, MDIO, phylink, PTP and bridge offloads will follow
+> as a separate series once this base lands.
 >
-> > Hi Usama,
-> >
-> > On Mon, Dec 7, 2026 at 10:07=E2=80=AFPM Usama Arif <usama.arif@linux.de=
-v> wrote:
-> > >
-> > > >
-> > > Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
-> > > synchronous devices") made the allocator take free clusters before
-> > > nonfull ones on non-synchronous devices, so that the slots of a recla=
-im
-> > > batch are contiguous and their writes can be merged.
-> > >
-> > > With zswap, swapout normally doesn't write to the device, so there is
-> > > nothing to merge. But slots still pin metadata: a cluster keeps its
-> > > swap and memcg tables until all 512 of its slots are free, and the
-> > > zswap xarray needs a node for every 64-slot range with an entry.
-> > > Preferring free clusters spreads long-lived entries across the device=
-,
-> > > so the metadata grows with the device size rather than with the amoun=
-t
-> > > of swapped memory.
-> > >
-> > > On a Meta production host with a 256G swapfile behind zswap, replayin=
-g
-> > > two hours of swap slot allocations and frees with free-first populate=
-s
-> > > more than twice as many clusters as nonfull-first, ~180M of extra
-> > > metadata, and it is still taking fresh clusters at the end. Left
-> > > running, it would populate the whole swapfile, for 640M of swap table=
-s
-> > > alone.
-> > >
-> > > Let's treat zswap like a synchronous device and fill nonfull clusters
-> > > first when it is enabled. Discard devices keep spreading their writes=
-.
-> > > The cost is that pages zswap still sends to the device, on a rejected
-> > > store or on writeback, may merge less well.
-> > >
-> > > In a VM with a 768M swapfile and a mix of short- and long-lived swap
-> > > entries, free-first ends up with all 384 clusters populated; with thi=
-s
-> > > patch, 129 are, against the 122 needed.
-> > >
-> > > zswap_is_enabled() can change at runtime, so evaluate the policy once
-> > > per allocation attempt. Otherwise, a toggle between the two checks in
-> > > cluster_alloc_swap_entry() could skip the free list entirely.
-> > > ---
-> > >  mm/swapfile.c | 21 +++++++++++++++------
-> > >  1 file changed, 15 insertions(+), 6 deletions(-)
-> > >
-> > > diff --git a/mm/swapfile.c b/mm/swapfile.c
-> > > index d59fa82208620a..76cae521135cee 100644
-> > > --- a/mm/swapfile.c
-> > > +++ b/mm/swapfile.c
-> > > @@ -1024,13 +1024,20 @@ static bool __swap_cluster_alloc_entries(stru=
-ct swap_info_struct *si,
-> > >
-> > >  /*
-> > >   * Prefer a new cluster over a nonfull one if the device needs disca=
-rd, to
-> > > - * spread out the writes, or if it is not synchronous, to keep the s=
-lots
-> > > - * of a swapout batch contiguous so that its writes can be merged.
-> > > + * spread out the writes, or if swapout writes directly to an asynch=
-ronous
-> > > + * backing device, to keep the slots of a swapout batch contiguous s=
-o that its
-> > > + * writes can be merged.  When zswap is enabled, swapout stores page=
-s in memory
-> > > + * rather than submitting contiguous device writes, so reuse nonfull=
- clusters
-> > > + * first to avoid fragmenting swap tables and zswap XArray nodes acr=
-oss the
-> > > + * entire swapfile.
-> > >   */
-> > >  static bool swap_prefer_free_cluster(struct swap_info_struct *si)
-> > >  {
-> > > -       return (si->flags & SWP_PAGE_DISCARD) ||
-> > > -              !(si->flags & SWP_SYNCHRONOUS_IO);
-> > > +       if (si->flags & SWP_PAGE_DISCARD)
-> > > +               return true;
-> > > +       if ((si->flags & SWP_SYNCHRONOUS_IO) || zswap_is_enabled())
-> > > +               return false;
-> > > +       return true;
-> > >  }
-> > >
-> > >  /* Try use a new cluster for current CPU and allocate from it. */
-> > > @@ -1174,6 +1181,7 @@ static unsigned long cluster_alloc_swap_entry(s=
-truct swap_info_struct *si,
-> > >         struct swap_cluster_info *ci;
-> > >         unsigned int order =3D likely(folio) ? folio_order(folio) : 0=
-;
-> > >         unsigned int offset =3D SWAP_ENTRY_INVALID, found =3D SWAP_EN=
-TRY_INVALID;
-> > > +       bool prefer_free;
-> > >
-> > >         /*
-> > >          * Swapfile is not block device so unable
-> > > @@ -1203,7 +1211,8 @@ static unsigned long cluster_alloc_swap_entry(s=
-truct swap_info_struct *si,
-> > >         }
-> > >
-> > >  new_cluster:
-> > > -       if (swap_prefer_free_cluster(si)) {
-> > > +       prefer_free =3D swap_prefer_free_cluster(si);
-> > > +       if (prefer_free) {
-> > >                 found =3D alloc_swap_scan_list(si, &si->free_clusters=
-, folio, false);
-> > >                 if (found)
-> > >                         goto done;
-> > > @@ -1215,7 +1224,7 @@ static unsigned long cluster_alloc_swap_entry(s=
-truct swap_info_struct *si,
-> > >                         goto done;
-> > >         }
-> > >
-> > > -       if (!swap_prefer_free_cluster(si)) {
-> > > +       if (!prefer_free) {
-> > >                 found =3D alloc_swap_scan_list(si, &si->free_clusters=
-, folio, false);
-> > >                 if (found)
-> > >                         goto done;
-> > > --
-> > > 2.53.1-Meta
-> > >
-> > >
-> >
-> >   For the record, Nhat suggested the same thing on my patch [1], and I
-> >   measured it at the time but never posted the results. That's why my
-> >   patch kept free-first for zswap: when the shrinker is enabled, most
-
-Yeah I can see that when shrinker is enabled we can still win with
-free-first allocation policy, although I suspect it depends heavily on
-access patterns. If we punch holes in the zswap lru I doubt we'd get a
-lot of wins.
-
-I was thinking of tenants who only use zswap. They'd be unnecessarily
-incurring metadata fragmentation.
-
-> >   stored pages end up on the device anyway, written to the slots
-> >   allocated at swapout, and nonfull-first regresses the workload under
-> >   iocost.
-> >
-> >   The test runs mysql/sysbench in a 256M memcg, with zswap and its
-> >   shrinker enabled (it wrote back ~90% of the stored pages) and iocost
-> >   on an NVMe swap partition. Nonfull-first relative to free-first, 5
-> >   runs each:
-> >
-> >     throughput                              -3%
-> >     p95 latency                             +10%
-> >     iocost wait                             +9%
-> >     device write requests per transaction   +8%
-> >     device read requests per transaction    +13%
-> >     pages per write request                 -8%
-> >     pages per read request                  -12%
+> IP Core Overview:
+> The AMD LogiCORE 100M/1G TSN Subsystem IP solution (named as TSN Endpoint
+> Ethernet MAC IP in the IP catalog) implements IEEE 802.1 Time Sensitive
+> Networking (TSN) Standards and provides a low latency Bridged Endpoint or
+> Endpoint only solutions. The bridged endpoint solution consists of a 3-port
+> switch that connects to an endpoint including Linux software drivers. For
+> Bridged Endpoint (Switch Endpoint), two ports connects to the network and
+> one port connects to an internal Endpoint. It supports the use of
+> GMII/RGMII interfaces connecting to a physical-side interface (PHY) chip
+> with full duplex 100 Mb/s and 1 Gb/s operations.
 >
+> Features:
+> - IP Customizable to generate TSN Endpoint or Bridged Endpoint solution
+> - Supports interface to network software stack
+> - Designed to comply with the following IEEE standards
+>     - 802.1AS  : Precision Time Protocol (PTP) synchronization
+>     - 802.1Qav : Credit-Based Shaper for traffic shaping
+>     - 802.1Qbv : Time-Aware Shaper for scheduled traffic
+>     - 802.1Qbu : Frame Preemption for ultra-low latency
+>     - 802.1CB  : Frame Replication and Elimination for redundancy
+>     - 802.1Qcc : Stream Reservation Protocol (SRP)
+> - IP is customizable to enable various TSN feature-sets
+> - Supports 2 to 8 priority queues for scheduled, reserved (IEEE 802.1 Qav
+>   Credit Based Shaper) and best effort traffic classes
+> - Provides feature rich Ethernet Switch that caters to various network
+>   needs
+> 	* 3-port Switch (2-external, 1-internal)
+> 	* Programmable cut-through and store-forward operations
+> 	* 4-port Switch (2-external, 2-internal) extension through
+>           'Endpoint Extension' and 'Endpoint Packet Switching' features
+> - Solution validated on ZCU102 & ZC702 AMD Evaluation boards.
 >
-> Thanks for the numbers. Your cgroup has writeback enabled and the pool
-> isn't full, what the current version does is fill nonfull clusters
-> first even though the shrinker writes most of those pages back.
+> Sample hardware architecture diagram for Bridge End Point like below:
 >
-> I could reproduce it in a VM, with a DB-like stand-in for sysbench in a
-> 256M memcg, the shrinker writing back ~90% of stored pages, and iocost
-> on an emulated NVMe. How much it costs depends on how full swap is. At
-> 25% used, nonfull-first needed 1% more write requests and lost about 1%
-> of throughput. Once swap was more than half full, so that every swapin
-> frees its slot, it needed 14% more write requests and 6% more read
-> requests, and lost 6% of throughput (1-4% with iocost off, depending on
-> how busy the device was). The memcg size didn't make it smaller: 1G to
-> 4G memcgs at the same overcommit gave the same results as 256M. How
-> full was swap in your runs?
-
-If I read this right, basically non-full-first always regresses when
-shrinker is enabled - just differs on the scale of the regression
-depending on how full the swapfile is?
-
-
+>              +------------------+
+>              |      MCDMA       |
+>              +---------+--------+
+>                     Q0---Q7
+>                        |
+>           +------------------------------------------------------------ +
+>           |            |	 TSN sub system(Bridge End Point)	|
+>           |            |                                                |
+>           |     +------+----+  Port 0   +-----------------------+       |
+>           |     |  EndPoint |<--------->|       TSN Switch      |       |
+>           |     |    (EP)   |           +----+-------------+----+       |
+>           |     +-----------+                |             |            |
+>           |                                  |             |            |
+>           |                              Port 1         Port 2          |
+>           |                                  |             |            |
+>           |                            +-----------+  +-----------+     |
+>           |                            |  MAC-1    |  |  MAC-2    |     |
+>           |                            |  (ETH1)   |  |  (ETH2)   |     |
+>           |                            +-----+-----+  +-----+-----+     |
+> 	  |			             |		    |           |
+>           |				     |              |           |
+>           +-------------------------------------------------------------+
+>                                              |              |
+>                                           RGMII           RGMII
+>                                              |              |
+>                                       +-----------+  +-----------+
+>                                       |  PHY1     |  |  PHY2     |
+>                                       | (Port 0)  |  | (Port 2)  |
+>                                       +-----------+  +-----------+
 >
-> I plan to keep free-first while the shrinker is enabled for the next
-> revision. In the same VM it is indistinguishable from free-first.
-> With the shrinker off and nothing written back, it still keeps the
-> populated clusters at the minimum (254 vs 2445 with free-first), at no co=
-st.
+> The endpoint is capable of Qbv scheduling and is connected to hardware
+> that implements time-triggered per-stream scheduling as specified in
+> IEEE 802.1Qcc-2018 Annex U.1.3.
+>
+> Software Driver Overview:
+>
+> This series adds the wrapper and endpoint side of the IP. The switch-facing
+> part is exposed through the Distributed Switch Architecture (DSA) framework
+> in a follow-up series, so that MAC1 and MAC2 show up to Linux as switch
+> ports with the endpoint acting as the CPU/conduit port. The endpoint frames
+> are already classified by source-port id and tagged with DSA port metadata
+> here, so the switch series can consume them without further endpoint
+> change.
+>
+> Since the endpoint must be exposed to users for Qbv and time-triggered
+> per-stream schedule configuration, it requires a user-facing netdev,
+> which also aligns well with the DSA model. In addition, the hardware
+> lacks a destination-port selector and does not provide an independent
+> per-port forwarding mask. As a result, standalone port isolation is
+> achieved using a private VLAN that contains only the selected port and
+> the endpoint. The DSA framework enables reuse of the tag_8021q helpers to
+> manage these VLANs, insert the destination-port VLAN tag (which is
+> stripped by the hardware before egress on the wire), and seamlessly
+> handle transitions between standalone and bridged operation.
+>
+> Wrapper driver:
+> - Binds the top-level IP node, acquires and enables the IP-block clocks.
+> - Spawns the endpoint (and, later, switch) blocks as child platform
+>   devices via devm_of_platform_populate() and carries no netdev or
+>   register access of its own.
+>
+> Endpoint driver:
+> - Implements the conduit net_device that Linux DMA traffic flows through
+>   on its way to and from the switch fabric.
+> - Manages multi-queue TX and RX descriptor rings using the dmaengine
+>   framework for high-performance packet transfer.
+> - Classifies each received frame by the source-port id carried in the RX
+>   descriptor sideband metadata and attaches DSA port metadata so the DSA
+>   core can demux it to the right user port netdev.
+>
+> Changes in v5:
+> - binding: move the MDIO bus and the PTP RX, PTP TX and MAC interrupts of
+>   each MAC into its ethernet-port node, keep the PTP timer interrupt on the
+>   switch node, and reference dsa-port.yaml from the port nodes. The MAC
+>   register windows stay on the switch node, as reg in a DSA port node is
+>   the port number.
+> - wrapper: use devm_clk_bulk_get_enable() for the IP clocks.
+> - endpoint RX: issue each RX descriptor as it is submitted, so the MCDMA
+>   IRQ coalescing threshold stays at 1 and received frames are not held
+>   until a batch completes.
+> - endpoint TX: drop new frames in ndo_start_xmit once closing is set, and
+>   call netif_tx_disable() before terminating the TX channels in ndo_stop,
+>   so a sender that bypasses the qdisc cannot submit to a channel while it
+>   is being terminated. Stop all queues again after the terminate.
+> - endpoint TX: take tx_lock with spin_lock_irqsave(), as netconsole calls
+>   ndo_start_xmit with interrupts disabled.
+> - Link to v4: https://patch.msgid.link/20261113-patches_v2_external-v4-0-56bb26f042a4@amd.com
+>
+> Changes in v4:
+> - Rebase onto net-next, which now carries the AXI MCDMA dmaengine changes
+>   merged for v7.4-rc1. Commit 5b585cc87781 ("dmaengine: xilinx_dma: Move
+>   descriptors to done list based on completion bit") keeps RX buffers
+>   owned by the engine until their descriptor completes, and
+>   commit 5f677afc9567 ("dmaengine: xilinx_dma: Extend metadata handling
+>   for AXI DMA and MCDMA") provides the RX sideband metadata the endpoint
+>   reads. The series no longer has an external dependency.
+> - binding: bound the queueN children from above as well as below, so a
+>   device tree with more queues than xlnx,num-priorities is rejected, and
+>   state that each priority queue must use a distinct TX channel. Add the
+>   optional xlnx,max-learning-entries switch property.
+> - Kconfig: drop the reference to the companion DSA driver, which is not
+>   part of this series.
+> - endpoint MAC: use alloc_etherdev() so the eth%d name is registered with
+>   NET_NAME_ENUM.
+> - endpoint DMA parse: use alloc_etherdev_mqs() for the multi-queue
+>   netdev, and reject xlnx,num-priorities outside the 2..8 range the
+>   binding allows.
+> - endpoint MCDMA bring-up: describe @dma_address as a DMA address in the
+>   kernel-doc.
+> - endpoint RX: report the ring as armed when the refill submitted at least
+>   one descriptor, so ndo_open no longer fails when a buffer completes
+>   before the ring is tested.
+> - endpoint TX: call skb_tx_timestamp() before dmaengine_submit(), add
+>   .get_ts_info so ethtool reports software TX timestamps, and terminate
+>   the TX channels before netif_tx_disable() in ndo_stop so a completion
+>   cannot wake a queue while the channels are freed. Extend the @closing
+>   kernel-doc to the TX completion.
+> - Link to v3: https://patch.msgid.link/20261016-patches_v2_external-v3-0-e33d3960ca1e@amd.com
+>
+> Changes in v3:
+> - cover letter: explain why the switch-facing part is implemented as DSA,
+>   what the endpoint netdev provides beyond being the conduit, and how RX
+>   demultiplexing and TX port selection map onto the hardware.
+> - binding: rename ports to ethernet-ports and port@0..2 to
+>   ethernet-port@0..2, the preferred names for a new binding. Require reg
+>   on the CPU ethernet-port@0 and pin reg to the unit address on the
+>   external ports (literal ethernet-port@1 reg=1 and ethernet-port@2 reg=2
+>   instead of a shared enum). Require queue0 in tx-queues-config, and add
+>   contains rules so dma-names must carry at least one tx_chan and one
+>   rx_chan.
+> - endpoint MAC: register the netdev with the standard eth%d name
+>   (NET_NAME_UNKNOWN) instead of a custom "ep%d".
+> - endpoint DMA parse: state the queueN to TX channel mapping in the commit
+>   body rather than only in the changelog. Rename the counting helper to
+>   ep_count_dma_channels() and the RX map to rx_dma_chan_map, keep the RX
+>   map in a probe local, and document the TSN_DMA_CH_INVALID sentinel in
+>   the tx_dma_chan_map kernel-doc.
+> - endpoint MCDMA bring-up: acquire every TX and RX channel at probe and
+>   hold them until remove, so ndo_open only builds the rings and no
+>   deferral can reach userspace. Reset the controller through the first
+>   held channel. Move the closing flag and the circ_buf.h and spinlock.h
+>   includes to the RX patch that first uses them, and drop the unused io.h
+>   include.
+> - endpoint RX: check the dmaengine_submit() cookie before advancing
+>   ring_head, and free the buffer if the submit fails. Use scoped_guard()
+>   rather than guard() for the rx_lock, per the netdev cleanup.h guidance.
+>   Introduce the closing flag here, alongside its first reader.
+> - endpoint TX: free a DMA-error frame with dev_kfree_skb_any() and a
+>   completed one with dev_consume_skb_any(). Add skb_tx_timestamp() at the
+>   hardware handoff. Skip the queue wake while closing, using
+>   __netif_txq_completed_wake() with the closing flag.
+> - endpoint RX to DSA: reword the commit message to describe the metadata
+>   this patch adds, and drop the claim that RX frames already reach the
+>   swpN netdevs.
+> - Link to v2: https://patch.msgid.link/20260909-patches_v2_external-v2-0-3a40babaff4c@amd.com
+> - This series has a dependency on the MCDMA patches, which are currently
+>   not present in net-next:
+> https://lore.kernel.org/all/20260818174151.1608971-1-srinivas.neeli@amd.com
+>
+> Changes in v2:
+> - Split the original 20-patch series. This v2 carries only the wrapper and
+>   endpoint (patches 1-8). The DSA switch driver, tag protocol and offloads
+>   will be posted as a separate follow-up series.
+> - binding: describe only the Bridged Endpoint configuration, drop reg from
+>   the wrapper node (it has none of its own, ranges covers the child
+>   windows), rename ep-mac@ to ethernet@ and mdio-mac1/2 to mdio-1/2, cap
+>   the DMA channels at 8 (dma-names maxItems 16, tx_chan/rx_chan [0-7],
+>   dma-channel-num max 7), use a ports/ethernet-ports container and require
+>   port@0, port@1 and port@2, add reg (enum [1, 2]) and require reg,
+>   phy-mode and phy-handle on the external ports (gmii/rgmii/rgmii-id), and
+>   add minItems on the switch interrupts.
+> - Kconfig: depend on OF_ADDRESS instead of OF && HAS_IOMEM, point the help
+>   text at the companion DSA driver rather than a symbol that does not exist
+>   yet, and drop the mod_devicetable.h include (platform_device.h pulls it
+>   in).
+> - endpoint: name the netdev ep%d instead of a fixed "ep", drop the mapped
+>   but unused register window, use dev_kfree_skb_any() on the drop path, and
+>   drop the mod_devicetable.h include.
+> - endpoint DMA: check xlnx,dma-channel-num against the channels dma-names
+>   lists, require one queue per tx_chan and num-priorities equal to the TX
+>   channel count, cap TX/RX at 8, error out on an unknown dma-names entry,
+>   and drop the unreachable count guards.
+> - endpoint MCDMA bring-up: request a channel at probe time so -EPROBE_DEFER
+>   stays in the probe path and never reaches ndo_open, and request channels
+>   by their real dma-names index instead of a dense 0..N-1 sequence.
+> - endpoint RX: serialise the refill against teardown under a per-channel
+>   lock, recover a drained ring with a refill timer instead of stalling,
+>   fail ndo_open if a channel cannot arm any descriptor, take the ring size
+>   from the channel, shut the refill timer down with timer_shutdown_sync()
+>   at teardown, and return true from the refill helper when it arms a
+>   descriptor.
+> - endpoint TX: take the scatterlist count from skb_to_sgvec(), check
+>   dmaengine_submit() before advancing the ring and charging BQL, publish
+>   the ring head and tail with WRITE_ONCE(), move tx_lock into the
+>   per-channel struct so independent TX queues do not share one lock, use
+>   the spinlock_bh guard class in the completion callback, and use
+>   dmaengine_prep_slave_sg().
+> - endpoint RX to DSA: attach the port metadata only when the netdev is a
+>   DSA conduit, take a counted dst reference (dst_hold() + skb_dst_set()) so
+>   the dst survives the __netif_rx() backlog handoff without skb_dst_force()
+>   in softirq, and release it with dst_release() at teardown.
+>
+> Previous versions:
+> v1 (full 20-patch series, now split):
+> https://lore.kernel.org/lkml/20260807104431.157230-1-nagadheeraj.rottela@amd.com/
+>
+> Test information:
+> - Validated these changes on the net-next branch with the MCDMA metadata
+>   patches cherry-picked from linux-next, along with the series listed below
+>   https://lore.kernel.org/all/20260713072146.45269-1-srinivas.neeli@amd.com/
+> - The endpoint RX path depends on AXI MCDMA metadata support in the
+>   dmaengine driver. On plain net-next, xilinx_mcdma_prep_slave_sg() does
+>   not attach metadata_ops and desc_metadata_modes stays 0 for
+>   XDMA_TYPE_AXIMCDMA, so dmaengine_desc_get_metadata_ptr() returns
+>   -ENOTSUPP and ep_dma_rx_cb() would drop every received frame. The series
+>   therefore depends on the MCDMA metadata support that extends metadata_ops
+>   to XDMA_TYPE_AXIMCDMA and returns the descriptor status word (index 0 is
+>   status, index 1 is the sideband word carrying TID/TDEST/TUSER, index 2
+>   onward is the app words). That dmaengine work is a prerequisite for RX to
+>   function and the TSN patches touch no dmaengine code. It will be posted
+>   to the dmaengine tree and this series carries a Depends-on note plus a
+>   lore link once it is on-list.
+> - Performed ping, iperf3 and multi-queue TX/RX tests on the ZynqMP ZCU102
+>   platform, with the endpoint conduit up and both external MACs cabled to
+>   peer NICs. Also ran teardown and probe-defer stress under KASAN and
+>   lockdep with no use-after-free or locking splats.
+>
+> Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
+> ---
+> Nagadheeraj Rottela (1):
+>       net: xilinx: tsn: deliver endpoint RX frames to DSA user ports
+>
+> Srinivas Neeli (7):
+>       dt-bindings: net: add Xilinx TSN Endpoint Ethernet MAC
+>       net: xilinx: tsn: add TSN endpoint wrapper driver
+>       net: xilinx: tsn: add endpoint MAC driver skeleton
+>       net: xilinx: tsn: parse endpoint DMA channel configuration
+>       net: xilinx: tsn: bring up the endpoint MCDMA channels
+>       net: xilinx: tsn: add the endpoint RX data path
+>       net: xilinx: tsn: add the endpoint TX data path
+>
+>  .../net/xlnx,tsn-endpoint-ethernet-mac.yaml        |  557 ++++++++++
+>  MAINTAINERS                                        |    8 +
+>  drivers/net/ethernet/xilinx/Kconfig                |    1 +
+>  drivers/net/ethernet/xilinx/Makefile               |    1 +
+>  drivers/net/ethernet/xilinx/tsn/Kconfig            |   15 +
+>  drivers/net/ethernet/xilinx/tsn/Makefile           |    2 +
+>  drivers/net/ethernet/xilinx/tsn/xilinx_tsn.h       |   15 +
+>  drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c    | 1100 ++++++++++++++++++++
+>  drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c  |   93 ++
+>  9 files changed, 1792 insertions(+)
+> ---
+> base-commit: 6584acd42820478910a771efb28a355a707e9cb0
+> change-id: 20260831-patches_v2_external-36421e557430
+>
+> Best regards,
+> --
+> Srinivas Neeli <srinivas.neeli@amd.com>
 
-Yeah that could be a cheap-ish compromise, if checking cgroup is too annoyi=
-ng :)
+This series fails the NIPA source_inline check by adding the inline
+keyword in .c source files. Netdev prefers leaving inlining decisions in
+.c files to the compiler unless there is a specific, justified reason.
+Please remove unnecessary inline keywords from .c files and resend as
+v6.
 
-Once vswap is in, I'll just have us do non-full-first on vswap
-allocation, always. For physical swap allocation it will follow the
-physical device's rule (which is free-first, most likely, except for
-zram). That way we'll get the best of all worlds: virtual swap address
-space are tightly packed, and once these entries are written back we'd
-favor contiguous physical swap space for IO efficiency.
+  patch 5/8: https://netdev-ctrl.bots.linux.dev/logs/build/1245815/15098851/source_inline/summary
+
+-- 
+pw-bot: cr
