@@ -1,121 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522585;
-	b=oW+PsrH2t7cdgwXLdFbtKruq3t6hn5i76XwVr8AfiCWlue5dSm4vw+bM7/xogmQPhCUu
-	 X52c72I6JCrLu9KvcdXMhOF0wOnUVX6E3RtVsu7bIApqYQJfIXbaNJlAeCJmA2kuomNPy
-	 l0HaWdCERnebkZGPKoVV5U1bxndlvZglIc3ZnQ2574V0/pn70HvQbKqD5D6RlEn2ztV28
-	 ZxcZeIZBSbW+eZ/k8Zdc4MvmnhyYuAX1Y0M207FZc3HqI0aWFPIq2GABmCWYNkhFYQMkZ
-	 iI4qv6kUYZDLb3TUQGUlGj9Elz2dY0yE6w6LerXHQWqA1Kg6E+5ytdN69HfKO5q8NmA==
+	t=1797522592;
+	b=yJ/dwiYnsIMegR22NDAi8PpNGhBKYlE46IqffMtYIKaZenJiB84qJ0bM+rH5f0cfTMUa
+	 JtoeeRV9No6efo5dmi8zRCI6QZvaNoTo0bDYuw5UZdimcDYOKSj4rCdO7fLJ3DAv8F3th
+	 x0Tx72rU7t5JCDF0VieyXg/DFD46yuCBSii6Er71DcK5hkISiCApEcMIqvS/pgVdU/3/v
+	 G8WeUzYBRjzER1ArcLFn2bm9F13Y3oNwtboZ0hJfz84Zzzw+E/iC1QH4M3GbZ0drafGFN
+	 NNx38edw5ve8UHKGQr6JlxEz350Bvj15Ka6uldRz5YDEiCaEEjZ8At85bx83TWl7uhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522585;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 From:To:Cc:Subject:Date:Message-ID:X-Change-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=YPRQMF2WeJTjXcCZffOtcuFZgSV6nS7EtjuN9cTSsMM=;
-	b=D0+f5hB1FHnRLpETcmcOiYEbbOeRArET+saS2AMX31JKvvL1QCTKzE5//lh3AqAWTa5o
-	 5mBjgsL0DkMAVeNT7JWeHeWxtA5pu6vRlFNLHH+Rk+M25A9gNx/p7l9u6jsKoAfMzwACc
-	 59hb+ZE8R9m5bUBF22+Jauqe9uTLQjpvOAuSyJS4lbzX2dBCjfpulmK0yhOzn/WQudVfP
-	 /aecvAxzl5G4AOq0+A8Gzkcf9EzYvXbAIM5mtlFlrajgZLq+LieKV9eJkp1eX+JBdLWbk
-	 u/oLlYVd7j1Hf6zf+0RES/lCzbTdJRyWMOG8MKHcIpbTi7nOmfPrhaN5ToGslyzERvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522592;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hdjMKNdiHCuXTo5M4PfNPllsUiGKMZ2P9vmhMA8XUdU=;
+	b=Ix2dLbqSuE8rxh6IA1jfQUQfUQUgHrgaH0Sd1vYk4Y0lLvHEnoUVwA/l2lQXxGGFhsel
+	 OiZ3OdO3tvjSxia48guARTa8Zwpi0470wnAFWpz0fehi3yO89ctHUpeHnkc9Jq1VdkHwH
+	 Ljberwg+QIRQUxdCjJul/rqxf4lzgcUlKe7cIKJ+SC/Q/JPfX9gtUPIt/dkD7VkslMi7S
+	 euDuCii8e63Fu3Hn4jeykY2YP8OgWOWB3sApx7DUxX1zwiQ9yAe3EKG7AJcye38ixOjmR
+	 CC9JIcfrNRGMyQWc3Ze+gw3LYcG5hWFV+1Wo5srexWxVtHxHoTWziTNFpigLH+TuZKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YNJPAVaa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ls1osmkd;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="TjC3F/4k";
+	arc=none smtp.remote-ip=203.205.221.209
+Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A3C606A338
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A3C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF15606A31D;
+	Thu, 17 Dec 2026 15:49:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CF15606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YNJPAVaa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ls1osmkd
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id A12BE130056E
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:49:43 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:49:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797522582; x=1797526182; bh=YP
-	RQMF2WeJTjXcCZffOtcuFZgSV6nS7EtjuN9cTSsMM=; b=YNJPAVaa0d+wwbkJ0b
-	W4v538MJ6LG3OD/FIBgSjys8jo9oIXLfPv20+mWtOSI34Fz0A7TseyS/NuH7gwHF
-	45wxsAav5NmPNpjHeDh1wMEbwIc3b+9q7umDYLhSppHRq2MQz7xU5NsBDmvNG2Gn
-	bJbkvnhmLMogXuskZo076cXXYCKceFfpkMQvlrvlb/+Y3+dRO5tHYrwWmLb0aKv6
-	6BP4O1/OLZU6jsKe+BG/Fy2cCS//J8BN+aIbn8G1BgLD0E0n6J4bmAUs0QwpNa3H
-	kH7IFERnHAhet9UI09EiC/GbbntFJfoT/dqD27CDLp1dQ+zCehh/GfltKqBfUvi3
-	B+EA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797522582; x=1797526182; bh=YPRQMF2WeJTjXcCZffOtcuFZgSV6
-	nS7EtjuN9cTSsMM=; b=Ls1osmkdemM38v62FK+agzeCRgOuhfp0b97eaWqNBLSN
-	N2uqrFfVpwnhoerOpy5I8OPVS8ADoa/1+AvKjGr702YzjblWNUo3mAxHUipN8aGL
-	c8FPK7hDFcQ830D8aNa0UAXpx2oGKSG+EZpxnkFynhPGmHvjoSxhmFlI0sfrtNQw
-	s1nQgvkD7dEmlt92xJb2beTEVMx9GMIVeMljbRs6h1YWCyATBjoMFDnA44zHhWkC
-	UVjg7fhhiBVmtHCo9iZDKrQdsjESgOTNqeA3awedqirXRXBJbJ6xG1rHfL+9woHg
-	KyvJa2RT8L40vQ0iPi38Zdjee6wsqTOhyiDtOrriGQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797522582; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:m7FT2MdiYhT5ia3R3HGsI1YeS/miWNFMid9lVBp/aKfq+Gs
-	vbGyNPUOW775s4Og4jjOWAvxgjmwLh5bBtgtOCrwTBRJ8Y2V6mD8OpkkkL2qtS/s
-	6GELZOGbxyyHodLwetmBYQc5rV84RxHqyVsCg7nvU+uLw/JZawmvOA4VVtZGn0+3
-	0VYf3qXzrgf3rEBjcyTSjRTQBA83GVtgYjGsPH20BUhKGBzwqrhLfHfdFVgueOj+
-	wORCZ1D+I0N+5TQQWSmW81BglXJhmUMlZHkrN+RmQjiKfR8xtW8djD6NXiAAw7NT
-	e6oABFPzLBC+4VthZ6graFi4OJv4TXaGQA7vphw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:XdPZzUiOXNqMhn+wkK+HySeHFnScrurJBIdVQ6Dl+ZM=:j0gPL6q6hYJJno233IC48vrq7l7hLs68TzQEbJTdC4I=;
-X-ME-Sender: <xms:lgQka-o-CaoLQsSZZUDGGf316XcJjNEhEnsUTb-2HRMUMG5DUBBpmg>
-    <xme:lgQka3fZvHv1--ATkgDSVqC9_IiiGwhuAL4gdtdqPVxuYVpkopUYEuiSypxJ4jzYy
-    fDW9wmHHHkBrTvlmOgRedjngzFIWNs3XAoh3jOXcj7FMAfFTkzw3adPfA>
-X-ME-Proxy-Cause: dmFkZTFqUm5mjIrphFE4h2ny8bT3SsWNnIUgqWjCBNh/tzNx6XdyHuIvVYQn6MY0Bvr4ZC
-    Vi9kvmbSjeJ0gyMPBRQ38CbRP4Mlz+0DnhLJMTIaCLElB7wfHAqercew5YWonQ2o2TfX/I
-    +R8kLbVSMeU/TNX3Uhb3il/dRm8TQAOUj/OIuTPryg7U7sprwzxG8BqTaJBUbbra8lMeDX
-    4GV8akklU3pIueeFYUzBUDgy/8deP8s4ZqPo3HnlIY45iv4IxAhX9wB0pbCufJQS/1LdeV
-    GQ/ZRE7gXVJjwSjQE8GdGROlJkZSmKLeKkTTzibZPPqIG6/ytP82SsFXnn3Qi9zFZ3ewgP
-    lcQKPaTrF55Vy5gBRtHJZYMkscGMsebBEprRdNcNuST87nY5EnW33WJ7CnSRpg7ycRXUOw
-    Q+SXXUR8sk0J7cVy8IkEC3KOQpf1vMWK9oggQEsEllOICyP14bBWJIkp1+EOxfU0lAGJKR
-    5jWmAt5kQ9ep00gfT5hnKA3Rx7bWGnHgGKLjJ7hSr5c+4wYjTVaFmGm0z1XWVrtn1XS1xy
-    ryViEAOx7Ok3//ApWopJhGVUHQWvDDDScKltC6hs/v3G8JJ6NhBPaAWwtJXUOK8/YEciWL
-    D0JGIB4b99WpulwWLE6RcBIP4K9oqSNi9RTbryFqOT7kX70cERipNecaawhw
-X-ME-Proxy: <xmx:lgQka_3xsN-C48Pn3MIbpiC4__YZz9Q2sxNn-rxFrrJNdf-IMfBDtw>
-    <xmx:lgQka3Cw-LYtAK2Q-Rro4xur93p378oDhulVSyf2c4on8aHKphvPag>
-    <xmx:lgQka7cH4XMbKEdr0DoaluAmGmv1kpISAxwLfKLmm0bw_uWBjTD1PA>
-    <xmx:lgQka07040nB_rGvQ8WarBqlQKgfu-86F3HuUxOomFaC_x0QeRBUTQ>
-    <xmx:lgQkaxHy2M8A-8XsBeFtl7MmzBVAO9KzQC2TQmRFxHHAs1kcHZRq5L4e>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 40941B6006E; Thu, 17 Dec 2026 10:49:42 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-From: Josef Bacik <josef@bacik.io>
-To:
- Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: David Woodhouse <dwmw2@infradead.org>, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] KVM: x86: Keep the master clock off if the host is a VM on kvm-clock
-Date: Thu, 17 Dec 2026 15:45:44 +0000
-Message-ID: <20261217-b4-kvm-clock-host-v1-1-ea1d2b74fc17@bacik.io>
-X-Change-ID: 20261217-b4-kvm-clock-host-8bf502940875
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TjC3F/4k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797522581;
+	bh=hdjMKNdiHCuXTo5M4PfNPllsUiGKMZ2P9vmhMA8XUdU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TjC3F/4kACZ+MuYRFk+bm43EgYe/pZCdpxPo3WTmfgjQptGCuoalszYb6bhX/zBYB
+	 2LQLfu5r57VPSZaYcMmMbWkBsMJpnLja0ubD1n2cy+TnpTAYwgbTquZFVhzfH1+c4j
+	 t6QDzszR0YYUvi6/DrI/5u5/junFAPtL8wzjID5A=
+Received: from dDostalker ([122.224.70.37])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id C6538EFE; Thu, 17 Dec 2026 23:49:37 +0800
+X-QQ-mid: xmsmtpt1797522577t5gagpxfz
+Message-ID: <tencent_BDCABD691DA9C5044EBB89ED8C7C6C1AF006@qq.com>
+X-QQ-XMAILINFO: OYfs7Sg8y+Cvq0x7WzNopMWzU7J3jpH2i9R56GYQ3gQfo3A5+VIUzUxGxd9xjV
+	 efKPtaLHFgmb3SS5VAGqegcHIXJnL5QavgnmpMObZog0iZULbEnrEjCksN+W7gKTSQFgd7+ngiKC
+	 2qA5WXnaAJb9Deb7S3J3MNIR+ZA07fjc+8QjqgYAxxykz7oTU7vRhWg4jCFqzdaoVoz0MXboaTMn
+	 ZW3WzBF8QJbQv+PeWLutCs8cahYgKTPnxVFxlr8CQmXzltMVxCazLzGC/EjgDoYDOt3uGzBYkB/d
+	 okOvx3Qeh5c89TTqAgye/6Q6Q+/AMEn3BeXxHL+vPwXw+dEMH6dS4d7b2SRsdpY8wE8h34OR1Jsl
+	 uwVoyKlzYnANBWKL80lyJlIvryGR/3tD7xXBNtU2Lg1R/oJTWTF+5R2BQHzcu3+yVDd9inrksR26
+	 Qx+/FzaIG/CYpLpADYEmqXxtxYoSztdO686lojY37TkfaKQt7+bJSizfvowo3R0WDJ8xAMMtUJPl
+	 Y8Bf6AJ0pxmXkBrdMA8khbl3BTALj32wsWrtEM+YbDZlSSafrhoSjSeLTmQj3aEcU4rE9mRjRD3w
+	 ETANvbYKiEBLOp2l+ZLg4L8lxilShholBSijRyTN+3Z2IzGkvYfsGJy4ftXNSFnkemwZUwjtiF+T
+	 ikUHF1EaoZmqf6WV2+a4paCe63kjKVGdXX8OVFxDPVziFMw115eE99JA6/m5PWTEaWJpil9dHVmi
+	 vU3XaGz1kMV+KrE0XzuVJbYCxU8kjb/oy1bZhhhAw2c0a2KdSg/eFmfVjKFDOl9sfU1LdMhDgW7w
+	 5gQIrbh4xqaLlXfhhKMDmRL//NM7x3VNp1fdnbGWoEZF5FMJp/DgsndNrHZGA4NbcjBu9QXTiZjP
+	 vp3jT66krYkH8mV99AnCOmuGBb0PTIL3FB4wB6YS7AoYRoYfpFT2a/mpBI7yT2+JEWUIHiTmNPSW
+	 Xn8RhG1kWxKTPxU0qqMbyH+07pYTYt9Hgk2m2rZjoUCAEiEll//nMcfM4a9KBu79QIwbjH7/UgVT
+	 1Tjzjdg55/3OhkcmxfJfJoJhfkwo22+CGv9zaeaBeMqgek5TE4RgQEt9eLJaZ80X6zOGiLlUwboJ
+	 Q91CknRZNF1FUnLU0DTo2ofIj/MQ==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+Sender: ddostalker@foxmail.com
+From: Ronghan Yu <dDostalker@foxmail.com>
+To: alexs@kernel.org,
+	si.yanteng@linux.dev
+Cc: chao.liu@processmission.com,
+	wy@wyuan.org,
+	dzm91@hust.edu.cn,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ronghan Yu <dDostalker@foxmail.com>
+Subject: [PATCH v2 0/2] docs/zh_CN: translate perf security and LSM BPF docs
+Date: Thu, 17 Dec 2026 23:49:33 +0800
+X-OQ-MSGID: <20261217154935.111292-1-dDostalker@foxmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215172340.944876-1-dDostalker@foxmail.com>
+References: <20261215172340.944876-1-dDostalker@foxmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,58 +88,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-In a nested virtualization setup, if the outer VM (L1) runs on kvm-clock,
-keep the master clock off.  Otherwise its KVM can get into a loop that
-interrupts all vCPUs of all inner VMs (L2) at every timer tick.  That makes
-the inner VMs slower, no matter which clock they use themselves.
+This series adds two Simplified Chinese translations. The first patch
+covers access controls and resource limits for perf events and links
+the translation from the admin guide.
 
-KVM gives a VM a master clock, which is a time base that all its vCPUs
-share, but only if the host has a stable TSC.  Here the host is the outer
-VM.  KVM has two checks for that, and since ef7d809987c9 changed one of them
-they disagree about kvm-clock:
+The second patch describes how to write, load and attach LSM BPF
+programs. It adds the Chinese BPF and program type indexes so readers
+can find the translation from the subsystem API documentation.
 
- - When KVM updates the master clock of an inner VM, kvm-clock is good
-   enough now, because it reports a TSC value.  So the master clock goes on.
- - At each timer tick of the outer VM, it's not good enough.  So if any
-   inner VM has its master clock on, KVM interrupts all running vCPUs of all
-   inner VMs for an update that's meant to turn it off.
+Codex helped prepare the indexes and patch descriptions, refine
+terminology and check the formatting.
 
-That update uses the first check, so the master clock stays on, and the
-next tick does the same again.  On Intel, with HZ=1000 in the outer VM, an
-inner VM with 24 vCPUs got 7 to 9% less work done than with this patch.
+The new files follow the current header template, which no longer
+carries a Translator field (644fa4ac4115).
 
-It takes one update to start that.  KVM_SET_CLOCK does one when an inner VM
-is restored.  An inner VM can also cause one itself, by switching vCPU0 from
-the old kvmclock MSR to the new one, and so slow down the others.
+Changes in v2:
 
-Make the first check reject kvm-clock again, like before that commit,
-because kvm-clock doesn't guarantee that the TSC is stable.
+- Patch 1: add a missing verb and a missing comma, drop a duplicated
+  word, fix an adverbial particle (de) usage, add the missing space
+  after CAP_SYS_ADMIN and remove stray spaces around Chinese
+  punctuation.
+- Patch 2: add a TODOList listing the entries of the English BPF index
+  that are not translated yet.
+- Both patches: run a full "make cleandocs && make htmldocs" build
+  instead of a partial one; no new warnings or errors.
 
-Fixes: ef7d809987c9 ("KVM: x86: Use kernel timekeeping snapshots for getting kvmclock time since boot")
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- arch/x86/kvm/x86.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Link to v1: https://lore.kernel.org/r/20261215172340.944876-1-dDostalker@foxmail.com
 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index d99ba2cb239ea..0b9486606741f 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -1455,7 +1455,12 @@ static bool kvm_snapshot_has_tsc(struct system_time_snapshot *snap,
- 		return true;
- 	}
- 
--	if (snap->hw_csid == CSID_X86_TSC && snap->hw_cycles) {
-+	/*
-+	 * kvm-clock also reports a TSC value, but doesn't guarantee that the
-+	 * TSC is stable.  Reject it to match gtod_is_based_on_tsc().
-+	 */
-+	if (snap->cs_id != CSID_X86_KVM_CLK &&
-+	    snap->hw_csid == CSID_X86_TSC && snap->hw_cycles) {
- 		*tsc_timestamp = snap->hw_cycles;
- 		return true;
- 	}
----
-base-commit: d82c92691a1e001ae75083f7d4eb9350d4a8ec27
-change-id: 20261217-b4-kvm-clock-host-8bf502940875
+Ronghan Yu (2):
+  docs/zh_CN: translate admin-guide/perf-security.rst
+  docs/zh_CN: translate bpf/prog_lsm.rst
+
+ .../translations/zh_CN/admin-guide/index.rst  |   3 +-
+ .../zh_CN/admin-guide/perf-security.rst       | 299 ++++++++++++++++++
+ .../translations/zh_CN/bpf/index.rst          |  46 +++
+ .../translations/zh_CN/bpf/prog_lsm.rst       | 152 +++++++++
+ .../translations/zh_CN/bpf/programs.rst       |  18 ++
+ .../translations/zh_CN/subsystem-apis.rst     |   2 +-
+ 6 files changed, 518 insertions(+), 2 deletions(-)
+ create mode 100644 Documentation/translations/zh_CN/admin-guide/perf-security.rst
+ create mode 100644 Documentation/translations/zh_CN/bpf/index.rst
+ create mode 100644 Documentation/translations/zh_CN/bpf/prog_lsm.rst
+ create mode 100644 Documentation/translations/zh_CN/bpf/programs.rst
+
+
+base-commit: 28ea7058275e78fdf512ade4a40f519552531394
+-- 
+2.56.1
+
