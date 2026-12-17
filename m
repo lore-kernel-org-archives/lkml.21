@@ -1,69 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477705;
-	b=4OA6XK7aG7d2+dqIA68SbdePYlyeq2ECA9SrANoDOxMR4b1CuERbjEok9M0pz1wkEyyI
-	 R3bYxOctJMeNRShXRu8VB3/uFFMhs0qdo1sO6GAGurlKHs6ltNMqPtdhzlA681oSPtf6n
-	 adk3MHfwDkd0aTykzb/R8JSX65ZesxaA+469JXeaoF/CHw5taly/NAJEshs1iUT1gx9VQ
-	 aeTjBcDasCHqtscNakgwN+ECEYr64Bntsnyfw4fxNYxz9wxIoJ5MfItlyfWlg/qp7cgO3
-	 HcD/4GwGTdbd1NRM0Jb6WAei9rtKsCcuzRncElZ+O/x9mJCT4JPIUX+ifQ5CDjSybhQ==
+	t=1797477710;
+	b=wLQl35UbAvVASE1XjEzCTPOhR+YVxEKWSQ7Z5NsvoSGLql+MQPrkBiSvvXkNx0kYGLAK
+	 YD2roLp/UU9myzXakUU4X6/P3DZwrpACZ+EXA9KuMKl/CVxsqftlzcCQouoSOREDkabZF
+	 xgvGCV4UWgfw8kY3ntEfA2bcBGjjeg2PTCRv1j+7E9k56ozjpEzBKlUBITBDUgv1ZhC7L
+	 jjNLtzwS/+NuuhmINQBlwEK587RElaUOk2Yq97X923g3b/3Ufcc2Tsy82QnjJ2j8I/k4T
+	 7f5VjGr3OJLCYfMghYgkBGol4PX6UsOx/8z4l+Ul8Y+J1MYlkTjx79U3N4BVPi2I0MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477705;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477710;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=mDerjvGRgB4/L9Vo6fJglBTLtzIcjb10p+jqPOBNcYE=;
-	b=BibYSA5yoUDEMBl7OrmSfIzD4knzKlGpqAEjPfsSdft7Zb8wNWffbI4THDqX6dZGCKS5
-	 xQrf53w6cF9GQMJEn5jTbYGMlHgCsURl0PafOlcT8zi3ADwROPODTOyUQeUP/PZQO/byF
-	 ++29t6Atplz5lhRcsvDmcRu4Z6BlpUfrUnK9ngYtdIfrbfWWcYLp14392U7w2OXVKChyI
-	 0HTQga1VpJpVTfy5jYto9hJBPe51RFkGG7Ahb1u4KZsaJ0ip2kSu0IU65b3Y+UTQgoMNM
-	 HDPaDuNi2AXc6bWLKUeL3DtXXXDSzLXs8gpF1UAMfrkTvXnXts0Whnl8G2zlHqEstiw==
+	bh=N4a0WIm+GPJXHHb4xCKUlqqvgwl0seYtB2Rg9qijn2A=;
+	b=ne4tzM5gxIlJcFaRkGKSd0Pxvn6WPUueRJiuFxHJLQ+klxFMZ9PTjAhhRzg5ZRqC4CMl
+	 i9ivS+oMTXl3jrX+2KLX0X+qo2yXcQ3TrqcBp7zO7ITAlB+OjA5o7DZSag4CL1svnqnXz
+	 KyNWsnDEqeq5mZPVPADG6aPPNoruKisn6n4APwSAp4yEzaC8bwTRbPGgqsxnQ5MaIrg4i
+	 iJxsyUg/m5/iRCjneY69F9mcZGAbvjjABddFKBwiE6Y4X1JuVv0r2wBcP88weBQ2gsJD3
+	 PA+0FZF1iVyP+8EvCzlrfqG9ukX56DohQXHYwusEWX2x5ABjJZB+KQLpz2RVjvLpAzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WR6sHDXm;
-	arc=none smtp.remote-ip=91.218.175.44
-Received: from mta0.migadu.com (out-44.mta0.migadu.com [91.218.175.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28503606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:21:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28503606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WR6sHDXm
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xksTlp/Z8nud9TLyDrLAO6xesgJ/R/oXReOobRs201I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797477702; v=1; x=1798082502;
- b=WR6sHDXmOzc2+bgeSwNpNjF2+1bM5cNH0TqoeUp0Kia4TvESpwKClRcj9rnuHLxSphPMQGFG
- gUY8ykqFRv1oFMsOMWiRgCeGTitc1Wnk7UkxPCGzmyY2AKxreRo5I1wOQtRbIic3WydsB3q+rYr
- DEwZACN7V4KibLoulWd81B8A=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ef78edceedc71ce1;
-	Thu, 17 Dec 2026 03:21:42 +0000
-X-Mizu-Trace-ID: ef78edceedc71ce1
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: leon.hwang@linux.dev,
-	feng.tang@linux.alibaba.com
-Cc: akpm@linux-foundation.org,
-	pmladek@suse.com,
-	zhujia.zj@bytedance.com,
-	lance.yang@linux.dev,
-	mhiramat@kernel.org,
-	paulmck@kernel.org,
-	rostedt@goodmis.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] hung_task: honor the default kernel_sys_info mask
-Date: Thu, 17 Dec 2026 11:21:33 +0800
-Message-ID: <20261217032133.37751-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <6d0d73fe-c201-4d8b-94a3-8b57b1372385@linux.dev>
-References: <6d0d73fe-c201-4d8b-94a3-8b57b1372385@linux.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58DB606A31D;
+	Thu, 17 Dec 2026 03:21:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C58DB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: f824bfc2f9c811f19a56ed5b684f684d-20261217
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:7493075c-e038-4f66-82d5-d7ae401000f5,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:7db8b62,CLOUDID:4e10ac83d61bb5391a1a08ddea46aa6b,BulkI
+	D:nil,BulkQuantity:0,SF:80|81|82|83|102|865|898,TC:nil,Content:0|15|50|99,
+	EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
+	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: f824bfc2f9c811f19a56ed5b684f684d-20261217
+X-User: liwang@kylinos.cn
+Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <liwang@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 2072444135; Thu, 17 Dec 2026 11:21:37 +0800
+Message-ID: <cb126765-2281-4cbe-ae21-9724f9f546d2@kylinos.cn>
+Date: Thu, 17 Dec 2026 11:21:34 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,28 +62,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim
+ sends a FORGET
+To: Chris Down <chris@chrisdown.name>, Miklos Szeredi <miklos@szeredi.hu>,
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>
+Cc: =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kernel-team@meta.com
+References: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
+Content-Language: en-GB
+From: Li Wang <liwang@kylinos.cn>
+In-Reply-To: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
+Hi Chris,
 
-How about a single sys_info_adjust(mask, extra, exclude) helper?
+On 16/12/2026 17:52, Chris Down wrote:
+> While running memory pressure tests in VMs with a virtiofs root for
+> another series, I saw this warning from both kswapd and direct reclaim:
+...
+>  static void virtio_fs_hiprio_dispatch_work(struct work_struct *work)
+>  {
+>  	struct virtio_fs_forget *forget;
+> +	struct fuse_forget_link *link, *next;
+>  	struct virtio_fs_vq *fsvq = container_of(work, struct virtio_fs_vq,
+>  						 dispatch_work);
+>  	pr_debug("virtio-fs: worker %s called.\n", __func__);
+> +
+> +	spin_lock(&fsvq->lock);
+> +	link = fsvq->deferred_forgets;
+> +	fsvq->deferred_forgets = NULL;
+> +	spin_unlock(&fsvq->lock);
+> +
+> +	for (; link; link = next) {
+> +		next = link->next;
+> +		forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOFAIL);
+> +		virtio_fs_init_forget(forget, link,
+> +				      fuse_get_unique(&fsvq->fud->chan->iq));
+> +		kfree(link);
+> +		spin_lock(&fsvq->lock);
+> +		list_add_tail(&forget->list, &fsvq->queued_reqs);
+> +		spin_unlock(&fsvq->lock);
+> +	}
 
-void sys_info_adjust(unsigned long mask, unsigned long extra,
-		     unsigned long exclude)
-{
-	mask = mask ?: READ_ONCE(kernel_si_mask);
-	__sys_info((mask | extra) & ~exclude);
-}
+The worker allocates all virtio_fs_forget structures from deferred_forgets 
+up front before sending them. For the test case mentioned in the patch, that
+could mean allocating up to 200,000 virtio_fs_forget entries at once.
+Under memory pressure, the worker could end up waiting for a long time.
+Instead, we could allocate and submit one at a time, since the existing
+logic already handles retrying when the vring is full via the completion
+callback.
 
-void sys_info(unsigned long mask)
-{
-	sys_info_adjust(mask, 0, 0);
-}
+During unmount, virtio_fs_conn_destroy() sets connected to false on the 
+hiprio queue before calling virtio_fs_drain_all_queues(). The drain waits 
+on in_flight requests, while the worker would still try to allocate all 
+those FORGETs that are going to be dropped anyway. Under low memory, 
+unmount could end up stalling unnecessarily while waiting for allocations.
 
-That way hung_task could use sys_info_adjust(mask, extra, 0) and watchdog
-could use sys_info_adjust(mask, 0, exclude).
+> +
+>  	while (1) {
+>  		spin_lock(&fsvq->lock);
+>  		forget = list_first_entry_or_null(&fsvq->queued_reqs,
+> @@ -1299,25 +1334,26 @@ static struct virtio_driver virtio_fs_driver = {
+>  static void virtio_fs_send_forget(struct fuse_iqueue *fiq, struct fuse_forget_link *link)
+>  {
+>  	struct virtio_fs_forget *forget;
+> -	struct virtio_fs_forget_req *req;
+>  	struct virtio_fs *fs = fiq->priv;
+>  	struct virtio_fs_vq *fsvq = &fs->vqs[VQ_HIPRIO];
+> -	u64 unique = fuse_get_unique(fiq);
+> -
+> -	/* Allocate a buffer for the request */
+> -	forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOFAIL);
+> -	req = &forget->req;
+>  
+> -	req->ih = (struct fuse_in_header){
+> -		.opcode = FUSE_FORGET,
+> -		.nodeid = link->forget_one.nodeid,
+> -		.unique = unique,
+> -		.len = sizeof(*req),
+> -	};
+> -	req->arg = (struct fuse_forget_in){
+> -		.nlookup = link->forget_one.nlookup,
+> -	};
+> +	forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOWARN);
+> +	if (!forget) {
+> +		spin_lock(&fsvq->lock);
+> +		if (!fsvq->connected) {
+> +			spin_unlock(&fsvq->lock);
+> +			kfree(link);
+> +			return;
+> +		}
+> +		link->next = fsvq->deferred_forgets;
+> +		fsvq->deferred_forgets = link;
 
-We could keep the existing semantics of sys_info() and leave __sys_info()
-static as well. wdyt?
+Inserting new forgets at the head of the list reverses the order 
+compared to eviction; preserving the eviction order might be better.
 
-Cheers, Lance
+Thanks,
+Li Wang
+
