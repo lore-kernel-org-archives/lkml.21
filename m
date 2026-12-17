@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797487776;
-	b=KT377lRMTszW5qeGm5OwimwqJoNwWJtAQI+KgXq7fYxCS8blFL1dVT4IF9RASLppCi8Q
-	 pWOJshCN1fBIP22Ue4c2qaVwSDX5+epFfxNvqbVpzkycCILmaR1UKVZ0yw/VtmLn2hW7C
-	 VT+JIiYSk0X60Luzfw2RXxc2LcwzIUcznmR2EXlutmZ03NuxM/s6Mb5XVfMrSJawcZmEC
-	 9SoACKmQxJ5JVshmmvrVIF8LFtRHUsYvuV9Vr5GEF6tbi56324OJMIu+MRqswlET/CfWQ
-	 S8hZYfuKe9Sp8SsVSdKobGCrhTQwOYpKA3amkHGPfifFrbNasf7PewR/lkvF9DjbEPQ==
+	t=1797487919;
+	b=fkTkWeger6tftowFRrGsGUA1bUXtx/WlPe4oRZkS+zOqM6KTDDI5hR2aPRA+1MMUX/+N
+	 TOkOQJufaFB0OJq+GpXPRX4D8riAqjauNMbcHQqm4hWu3JLmBnnjZLpZ6NzJxGwjIOPv1
+	 nzKoJ39dB+AEHfM3T2MxIiTm7hySx/AGD3DhK3tO4q0kxRLPsXLpH5SM3bhdbHP0th7qB
+	 q19rZQRAd8xPOEeUCyf/6IAyCIt+dTLG0me+g6syS6S4rOzArJU5E2Cq+j+IC6moBEc3U
+	 M9rhhQ5qN7KSM9piZMoOFzxKaYPNGnql/6oss7fxcC4J9g1ICmhMCTzu02A+bHjjbIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
-	b=Fz96L6gsF0kCk5pRBkYpPasbNB4NsD7l/paCYMl5AATs1Hwm0a2KsUEjijySCT1hXJQe
-	 JJqmVCsX3gYd6fYDfRrr/EmdAW+PmzAEOwyfFYremobpmLCgQhuDERgyestk5rURCEcXT
-	 LAAUk3cE400Mf3sZEm/LIjF0ffvIGvFVmcNVNt6V8SbfViLrvP0zqXZ9K/OSFD4ko2b6A
-	 8NAIwLudYu/o/aS9YZzioLg/G6mHxcB89qXdtfziTKJzbmeDv4j+lmhzmVw9lnqZQmVm8
-	 wu94BcTPIlZo56DCMqliAVkac3d6jVJJXKy92vFa5y4D9F/KAB4e4euH6Iu+saH0trQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487919;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=cVYIyI9hXI7iI4oMvdMGgEnlGS5YNE3RxLc6vi2Uue8=;
+	b=hzjP3w6ZQsyE261FSYS5sWkvaFVVh6goAuGLODVzazynNZs5Rb6SFBEt5cUjszU2ydPT
+	 osPA7Je7xE9pQwDWlxKFUI7NkjANVH+qGZr4xZTSbZtg+jrTEXwfGEW5bAeQU5awiVGKi
+	 EbWsjwWN5gWEwxJ6IKUNhsffgc+/T1jhXU/XzqJGt4KUH3BmPCXlogaTVDVYk+uULCHjL
+	 Fyzx9MbDW+nF3zDOofDpGbfjj+ZsclypoN19YhW6nEWbp4CrfnSm9JrG3g1lzs5CsJC/y
+	 A0MmRSe1kz2nIEXaOYkSAdrdDqlOuhciYC2sqLSywXnEIGQxcC55E9eJ8DqPLArG/Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3luuM5u;
-	arc=none smtp.remote-ip=74.125.231.138
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=EmFgJHG7;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE412606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE412606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0741B606A31D;
+	Thu, 17 Dec 2026 06:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0741B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3luuM5u
-Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8654beabcaaso106445a34.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:09:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797487775; x=1798092575; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
-        b=y3luuM5uHXHIfqK1hJcpu10manK2/9z9XXPUus8TTWVYSyDowj9l3qFF6FedgMlOdw
-         lwIphHjjx83fHYeoNhKXr/MZ6hiplMTw/HgQ9YCNJfiTl1dKpRqzks0951hd+AZ8aGhQ
-         /tnXJ0dv18RWEMcj8FnVjaKBMyheqIVQVWjKsIXq218TaPBNVRl21HDsYO7bqKD01A2d
-         gkqPJ5tJ0YtPiHp7azZgXA16as28DyOhGGm/OF59jCnfS0t0NoYqmgy1Mvaa9vEIRcz9
-         NwYOaavVWPogve+yEuFOUxbIcZg8qBwT+/aR07w7+F2VBKfhNFDWna2zmNWf8eb9wdOr
-         VZkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797487775; x=1798092575;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
-        b=NANUhXcyIBu8zl5AKIwfNJ1TC4jUuhirgFljBIVrx2T/FIRFfTTf3Jz6UnmWz5xMNs
-         6srTJd301OxFOCCSWpEzp8Wn3i8n2aKN6pxyknbcxhwwAyPIs2rupcqc3PpCg4ehTtZe
-         WGT3AFuL4AAGdRIDADCYZY9sOjtYsElqil2IMFIbF32kmxpFSABAbE5QqSQh5nwdxq05
-         Cku0zvuEM7UuPD+QJtztfdov+ILg0D3fVkJ758tiUNcQMV0RaGE0Ci+jY1NhqCqZuzIE
-         VrpLiJnafQfyoG9g13vbBvWs9aAoC/qhiSWM80AGylrLec66OVmOl2nSQySqVtJX9V7T
-         K2Vw==
-X-Forwarded-Encrypted: i=1; AL+hErEGEgeXUk5EcFU3lduM01TOWG6Kew/Msub7+SmHcj6qEHERPgoVUrZWSwn58/rMyeYMslO2T/ywz0SJ1nU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5RDxc+AEmsUVMbqaNMwsd6yscEuEKi2dDalaBzFhRJK6YPdUX
-	lfUGIi7p4Rd1uwXTldPmjGaPeI4OWEiK+a7CkjFx/F62rFr3W73TjMHj
-X-Gm-Gg: AZFdTZcL7GO4bIDrt8XHihSebDhXJAfj5G5i6OVFIoUw817F4QV1fDYwap13gGp+pY2
-	O5fDWv9UIlDYbdn6Fy9ijO6o/n71bEsnj0GlvBmGHZ/jXTYPMzfD7YoyV9UDuhapBY6ZMxT0ZkF
-	fju2kMq0N6EyLUih2aLAPa1Epjp72evbVbOD4KkUxld2+WB2NO/rdOq/RKF5qj3zlbT5NfHWDBk
-	jhgPjLIfwZDJRzXplxvWsEypFxeEjAWlgk3kyzlk+bUKFmV1aXbmOKxeaquXdxbOkf+adY7w1mO
-	KhdGBSFBpXspztqOGoIcARWGFN0jnG92INEvxc9UYT6rxEtba83Ya3X0FYf+IwPbk+1UzHA8rmK
-	CPHcf4JRSM6B0uEaGM1M/TwthQxAnMv46DgoALZKxH0XIQBVNjlLj62RLvhbw3oAEOPZk83NPh4
-	lqVXUwA1r3qmy0w0irbsrtSmih7xUFWgox264EP7wnV3LmZEoyXPsSwg+VlswnRBTLM4lN9HcAE
-	yQDHFh7j3rRzHFYqelc255m3NDNKrc16mZfLLHgIE88XYeONTOqPGwQ55vLa8LPxXkbX2jJaFZQ
-	1SZDnRntkEFfMwDprZpGn0v1LFD/IHVSLOeA78J36bIVig==
-X-Received: by 2002:a05:6820:2015:b0:70d:d3a7:24bd with SMTP id 006d021491bc7-725d7d63ab3mr556821eaf.49.1797487774938;
-        Wed, 16 Dec 2026 22:09:34 -0800 (PST)
-Received: from [192.168.18.110] ([2600:8804:5716:d800::236f])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71e01122e7bsm6303123eaf.7.2026.12.16.22.09.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 22:09:33 -0800 (PST)
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Thu, 17 Dec 2026 00:09:27 -0600
-Subject: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
- resume
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=EmFgJHG7
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=cVYIyI9hXI7iI4oMvdMGgEnlGS5YNE3RxLc6vi2Uue8=;
+	b=EmFgJHG7d+f4tTQpkiy6EPh4Z6IbBSTcNkKZxHeP8mOy8JwGfTG4+UTuNUlJfqPb2KpJsjlv9
+	OJu9SM5IolkzbHMSvFLxJDg5YAQBWWS0/OAwWnhPn+x5lg0kBI5ZQFRPTaYRlNoknkpmoyzX3FV
+	j9nMC28IEFGJWuTMSMoMWXk=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jqgPF4hsvz1cySj;
+	Thu, 17 Dec 2026 14:10:09 +0800 (CST)
+Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
+	by mail.maildlp.com (Postfix) with ESMTPS id EB2774057C;
+	Thu, 17 Dec 2026 14:11:48 +0800 (CST)
+Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
+ (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
+ 2026 14:11:48 +0800
+Message-ID: <1bf02c0c-f60f-4610-aa08-94cda08b8bb9@huawei.com>
+Date: Thu, 17 Dec 2026 14:11:47 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,159 +62,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwG4KuE/9mArVi2XmXswaVxCzgrqYyBe
- PfBvgN8B5q6aUOmA64fa1ZXZAodQV7T+lS2gkyIfUwhhsSy6OTste68vZXLIHUpLPPl+uhl1DE
- N6Aib62zf/3u7n+cPK1K18mcAAAA=
-X-Change-ID: 20261216-clear-root-pme-d3cold-cf89b0c5e563
-To: Bjorn Helgaas <bhelgaas@google.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
- Lyude Paul <lyude.paul@maintainer.cc>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
- John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, stable@vger.kernel.org, 
- Ryan Brue <ryanbrue.dev@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797487772; l=4530;
- i=ryanbrue.dev@gmail.com; s=20261217; h=from:subject:message-id;
- bh=apNJZ/vosM1qlkVsZzhbml6uvrRGRv9xgfaCuur4KSg=;
- b=NlLXCdaTlD0MAdmXKct7KF14yVzfxL1hVYLWQh4hvC2p6/HXQvQUyRjMJSaiukgKtshHGvwuH
- cTJqB2sLlF/A69OT8Qlc7YNyLD18o4XCVK8lnLK3blHvSVKebMA4Kro
-X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
- pk=lHwLMCz2WUWpOw8xFJojfw46M6Y4vlnANWryXC4RZFw=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] mm: memfd_luo: pick up seals added after preserve
+ at freeze
+To: Pasha Tatashin <tatashin@kernel.org>
+CC: <rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
+	<shuah@kernel.org>, <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
+	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>
+References: <20261130023247.2728481-1-longwei27@huawei.com>
+ <179721961025.2127881.7900370718141885444.b4-review@b4>
+ <6e2e475d-6e95-4baf-a531-5b76d8e992b7@huawei.com>
+ <179746008421.365485.9323261742568399381.b4-reply@b4>
+From: "longwei (I)" <longwei27@huawei.com>
+In-Reply-To: <179746008421.365485.9323261742568399381.b4-reply@b4>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ kwepemo200009.china.huawei.com (7.202.195.26)
 
-On some Lenovo Legion and LOQ laptops, powering up the Nvidia GPU's Root
-Port from D3cold sets its PME Status, with the port itself as the
-requester. No interrupt is raised, so nothing clears it. The next runtime
-suspend then triggers a wakeup right away, and the GPU never stays in
-D3cold again.
+Hi Pasha,
 
-Check for this on runtime resume, and let the existing work item handle it.
-Since this can happen on every resume, make the message about spurious PMEs
-a debug message.
+Thanks for the detailed answers.
 
-Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
-Cc: stable@vger.kernel.org
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
----
-This replaces the broken-GPE quirk I sent as v4 [1]. The GPE isn't really
-broken: it fires because the GPU's Root Port still has PME Status set from
-when it was powered up. Handling that fixes the problem without a list of
-laptop models.
+We'll go with your suggestions and send a v3 shortly: reject
+seal additions with -EBUSY while the mapping is frozen, keep
+in-range content writes as they are, and replace the kexec
+round-trip selftest with a non-kexec case.
 
-I don't know why powering up the port sets PME Status.
+Thanks again for the review,
+Long Wei
 
-Tested on a Legion 16APH8 (RTX 4060 Mobile, Nvidia's open driver), on
-v7.4-rc7:
-- The GPU stays in D3cold after being woken, including after
-  suspend/resume (s2idle).
-- Skipping the new callback on the same kernel brings the problem back, and
-  enabling it again stops it.
-
-The other models from v4 haven't been tested with this patch yet. It needs
-native PME, which I've only confirmed on the 16APH8.
-
-Two limitations:
-- Nothing stops the port from suspending again before the work item runs.
-  In practice the autosuspend delay prevents it, and otherwise the next
-  resume tries again.
-- The work item clears pme_poll for the port, even though there was no
-  interrupt. pci_acpi_wake_dev() already does the same.
-
-The investigation and patch were done with the help of an LLM, and the
-patch was reviewed locally with Sashiko until only low items were
-remaining.
-
-I would appreciate testing from anyone with a Legion laptop experiencing
-this issue as well. Send me Tested-bys if working, otherwise let me know.
-
-[1] https://patch.msgid.link/20261110-broken-gpe-legion-v4-1-c672bb1c4d91@gmail.com
----
- drivers/pci/pcie/pme.c | 34 +++++++++++++++++++++++++++++++++-
- 1 file changed, 33 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
-index 4996cc4789f3..b6a26b692b52 100644
---- a/drivers/pci/pcie/pme.c
-+++ b/drivers/pci/pcie/pme.c
-@@ -204,7 +204,7 @@ static void pcie_pme_handle_request(struct pci_dev *port, u16 req_id)
- 
-  out:
- 	if (!found)
--		pci_info(port, "Spurious native interrupt!\n");
-+		pci_dbg(port, "Spurious PME!\n");
- }
- 
- /**
-@@ -439,6 +439,31 @@ static int pcie_pme_resume(struct pcie_device *srv)
- 	return 0;
- }
- 
-+/**
-+ * pcie_pme_runtime_resume - Runtime resume PCIe PME service device.
-+ * @srv: PCIe service device to resume.
-+ *
-+ * Some root ports report a PME from themselves when powered up from D3cold,
-+ * without raising an interrupt.  Handle it, or it wakes the port again on the
-+ * next runtime suspend.
-+ */
-+static int pcie_pme_runtime_resume(struct pcie_device *srv)
-+{
-+	struct pcie_pme_service_data *data = get_service_data(srv);
-+	u32 rtsta;
-+
-+	/* The service is being removed. */
-+	if (!data)
-+		return 0;
-+
-+	pcie_capability_read_dword(srv->port, PCI_EXP_RTSTA, &rtsta);
-+	if (!PCI_POSSIBLE_ERROR(rtsta) && (rtsta & PCI_EXP_RTSTA_PME) &&
-+	    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) == pci_dev_id(srv->port))
-+		schedule_work(&data->work);
-+
-+	return 0;
-+}
-+
- /**
-  * pcie_pme_remove - Prepare PCIe PME service device for removal.
-  * @srv: PCIe service device to remove.
-@@ -447,10 +472,16 @@ static void pcie_pme_remove(struct pcie_device *srv)
- {
- 	struct pcie_pme_service_data *data = get_service_data(srv);
- 
-+	/* Keep pcie_pme_runtime_resume() from running until data is cleared. */
-+	pm_runtime_get_sync(&srv->port->dev);
-+
- 	pcie_pme_disable_interrupt(srv->port, data);
- 	free_irq(srv->irq, srv);
- 	cancel_work_sync(&data->work);
-+	set_service_data(srv, NULL);
- 	kfree(data);
-+
-+	pm_runtime_put(&srv->port->dev);
- }
- 
- static struct pcie_port_service_driver pcie_pme_driver = {
-@@ -461,6 +492,7 @@ static struct pcie_port_service_driver pcie_pme_driver = {
- 	.probe		= pcie_pme_probe,
- 	.suspend	= pcie_pme_suspend,
- 	.resume		= pcie_pme_resume,
-+	.runtime_resume	= pcie_pme_runtime_resume,
- 	.remove		= pcie_pme_remove,
- };
- 
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261216-clear-root-pme-d3cold-cf89b0c5e563
-
-Best regards,
--- 
-Ryan Brue <ryanbrue.dev@gmail.com>
+=E5=9C=A8 2026/12/17 6:28, Pasha Tatashin =E5=86=99=E9=81=93:
+> On 2026-12-14 14:37:14+08:00, longwei (I) wrote:
+>> Hi Pasha,
+>>
+>> Thanks for the suggestion. I agree with the general direction: consist=
+ently restricting what can be done to a preserved memfd would remove this=
+ class of corner cases altogether, instead of chasing each of them indivi=
+dually.
+>>
+>> Looking at the current tree, much of this is already in place: SHMEM_F=
+_MAPPING_FROZEN (set at preserve, cleared at unpreserve or, across kexec,=
+ at finish) already makes ftruncate, fallocate and writes past EOF fail w=
+ith -EPERM while a memfd is preserved. So the remaining gaps are seals ad=
+ded after preserve, and in-range writes / writable mappings.
+>>
+>> Before I start on an implementation, a few points to confirm:
+>>
+>> Should in-range writes and writable mappings also be blocked while pre=
+served, or stay allowed? The folios are already captured at preserve, so =
+later in-range writes would be carried over naturally; I want to know whe=
+ther the intended invariant covers content as well, or only properties li=
+ke size and seals.
+>=20
+> The invariant is about keeping the index-to-folio mapping and serialize=
+d=20
+> properties (size, seals) immutable while preserved, not freezing the=20
+> contents. Workloads (e.g., VMs backed by memfd) preserve their memory=20
+> while still running and need to keep reading and writing the existing=20
+> folios right up until kexec (and after retrieve before finish). Since=20
+> the folios are already preserved in place and marked dirty, content=20
+> writes carry over naturally.
+>=20
+>>
+>> Should F_ADD_SEALS on a preserved memfd return -EPERM for all seals? N=
+ote that adding F_SEAL_WRITE already fails today with -EBUSY because pres=
+erve holds references on the folios; if the frozen check comes first, tha=
+t errno becomes -EPERM. I'd lean toward -EPERM for consistency with the o=
+ther frozen-path failures, unless you prefer otherwise.
+>=20
+> Actually, -EBUSY is better than -EPERM for F_ADD_SEALS. On F_ADD_SEALS,=
+=20
+> -EPERM would signal a permanent condition.
+>=20
+>=20
+>>
+>> Since the restriction rides on the same frozen flag, it would also app=
+ly after retrieve() until finish(), like the existing restrictions. I ass=
+ume that interval is intended for seals too, and will make the selftest c=
+over it; please confirm.
+>=20
+> Yes, that interval is intended too.
+>=20
+>>
+>> For implementation I would put the check in memfd_add_seals() itself, =
+keyed on the shmem frozen flag (generic shmem state, so no LUO internals =
+leak into mm/memfd.c). Any preference against that?
+>=20
+> I would say, that's the right place.
+>=20
+> A small memfd_file_is_frozen() helper in mm/memfd.c (mirroring
+> memfd_file_seals_ptr() and calling a shmem helper in
+> include/linux/shmem_fs.h) keeps LUO internals out of mm/memfd.c.
+>=20
+>> Once the scope is clear, I'll replace the freeze-time re-sampling patc=
+h with one that rejects these operations while preserved, and convert the=
+ selftest to a non-kexec case in liveupdate.c as you suggested.
+>>
+>> I've also replied to Mike's review of the current patches separately a=
+nd mentioned this direction.
+>=20
+> Sounds good, thanks!
+>=20
 
