@@ -1,67 +1,35 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512706;
-	b=28+63cVYmRAcbSeuhf71v5UED+ZiKltGfhLPwJpvwjn032c0fwfy+0xFrgB4NbuAEu1h
-	 vtkTSoryzX6Y57lhmzzNwW5rUECRDk28vl1g0JIwrzWE4+08UP/XBqq12IaUbWAcvJMK0
-	 zKO2FitF00+dIpq3iXkmLTrgSaGlc/8CJPis1oLlSoZfwOGfaLj9nVheaZg0vxB/9HUPq
-	 lSEtSaaP5Ehge6iE2/STNl3EQsuVp9/TNiPnd8CporP0/4C4PppVN2KLONET7IUSi2ZUU
-	 LL5fgrHWk2hWMxJ4Dgqk4eqOrKr86WSlzKf0iOiUvtZdDOXd4yci8azb6wpGBVaugXw==
+	t=1797512728;
+	b=yr6tK+XCO/HTzojH1G6x9OInj1x+S91Ox6BgQI8flLxFhXW/LK4bPrTHrOh4suQEGwSH
+	 S6t7qMB+EyXe6M74DjC6EIcXDi1Zm3h2UaQzJeYdlCTHfrLxx5YsJy0H7Gj1uzRHDFl+b
+	 2DTEEWo4SEnsmALwRDKnJV8fFoT5Fupz4kkx8BmdcDUCmVoP/EkhBctf9j0/H+VTpF6/X
+	 HdFMPOMi/ULpvkMub4lS57UkT3t8ZSeFvWSXdPB3YElbd2TCyjUIQ+sZkZawrp5c6lOMs
+	 cOsGTtmhaR54T8GT7rbybyYBHlqph4mYsXGDbN/Z8wGesylRz4/oDlqbBY9mkWgw6jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512706;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=1Bwpzx4N4T6aAwCnbaAgoB2MNsiCOimbmI6pm2ncYxA=;
-	b=Vyx4QU8SwA9nN90WznWOxlXqK22o3HRObTCt/mYi2BziWAOIPSUl70fqGfDqdAoPuhdB
-	 mKwkb0GBIEJpwFy7w/xSH8CYr3m/VHOwyntYUxck3Ka63PgHoiS2SWU0a4qE9+FuQy6bV
-	 9YREKBuzECFopfXy+djGoA8RoqlNnzU2ceOxsEZmFaKP7ztM+6TE2QZzHQhj8JNXBsTe9
-	 61HftlCppmGUFh5N/9TVevY3fqeMGQQK4wvuLwEjWO+pEneFFWNRQF8XRGBDmbMP3GgQN
-	 Oq3DhajQ6Yw79SxJCCiHIh9WY4KlCa5VqxfNYT5WVmJLeQU1o/vnkcOM1Y1qLKZUasw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512728;
+	h=Received:From:Subject:Date:Message-ID:To;
+	bh=qU5w1xL83z27qfgG7p9yOcN3/3cQ1n1SyY6Y8TsbBzo=;
+	b=aiI6qwv21yrvzW61JttF8xNS5He4X6+YSnTF+/ieE8kN4e7a3GI51fpsJmhGmT/57bf8
+	 G+BurzMg45AJz3Jy0HF2dVeNW19v1R1ltx+exk3j2ovWzAQJOEuSJmDHc9cFYzE61FxoX
+	 2y0caebAvpJeV14Xo2eNbb6UV9kcxl/lWSKRBRdZDc29mLlNTNBVJHVPoGzXj97o6SmuJ
+	 p2WXFUKNLLHNcPSYIejNpE13cQhvZnMClcLJLjQXxFZ069s7tKCOT8EsyE+g8c1CKEzjN
+	 tqneK04p43kqRKyKIKbzK+V4QCUvD4y5BmYN6r56Cj5mnJza2lhwhbXTPv3GUpp5olQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=rVRiKTgs;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D54606A334;
-	Thu, 17 Dec 2026 13:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03D54606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=rVRiKTgs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=1Bwpzx4N4T6aAwCnbaAgoB2MNsiCOimbmI6pm2ncYxA=; b=rVRiKTgsJchi4KOX03wX64bNhN
-	bboyTcK8NvSX6+u9FyTZd0xb0itWwMTakV1C7FNLmXlWV5/0JKNaGN4JLGO/L06/XyvSj1h5dpByf
-	agptpmnMnhtoXYoGz7nL5crxbLIhBFpkSxO4Lj4jeixWMYzSDKDj8BTmEiWywvsHFfsSGjw/ILDAK
-	IHhMH1w6T1lO2jruQf38yhNoPNyo1yu7Bxd/+uJmS3dnwg5YnSqGgMcJsYtOZrpzWl/qHf3GHpf8X
-	ltabg2zN/BjPvYZDlCZ5jOYXy4W0B0kzH/UtQO82jKoiGtN5KlIXoPIVyKJvrDklAzYpfd3W+byXN
-	drcjF2SQ==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xeBAL-0061vx-0z;
-	Thu, 17 Dec 2026 13:05:01 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Even Xu <even.xu@intel.com>,
-	Xinpeng Sun <xinpeng.sun@intel.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 2/2] HID: intel-thc-hid: quickspi, quicki2c: Skip empty DMA reads
-Date: Thu, 17 Dec 2026 21:04:43 +0800
-Message-ID: <20261217130443.11-3-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261217130443.11-1-emfox@debian.org>
-References: <20261217130443.11-1-emfox@debian.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9121606A31D;
+	Thu, 17 Dec 2026 13:05:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2086D1F00936;
+	Thu, 17 Dec 2026 13:05:28 +0000 (UTC)
+From: Clark Williams <williams@redhat.com>
+Subject: [ANNOUNCE] 6.6.165-rt87
+Date: Thu, 17 Dec 2026 13:04:19 -0000
+Message-ID: <179751265954.1612931.6026090130924329636@demetrius>
+To: LKML <linux-kernel@vger.kernel.org>,linux-rt-users <linux-rt-users@vger.kernel.org>,Steven Rostedt <rostedt@goodmis.org>,Thomas Gleixner <tglx@linutronix.de>,Carsten Emde <C.Emde@osadl.org>,John Kacur <jkacur@redhat.com>,Sebastian Andrzej Siewior <bigeasy@linutronix.de>,Daniel Wagner <daniel.wagner@suse.com>,Tom Zanussi <tom.zanussi@linux.intel.com>,Clark Williams <williams@redhat.com>,Pavel Machek <pavel@denx.de>,Joseph Salisbury <joseph.salisbury@oracle.com>,Luis Claudio R. Goncalves <lgoncalv@redhat.com>,Stable RT List <stable-rt@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,55 +38,26 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
 
-thc_rxdma_read_safe() can return success without reading a frame,
-reporting a length of zero. Both interrupt handlers currently process
-the buffer even in this case.
+Hello RT-list!
 
-QuickSPI rejects the stale buffer as an invalid frame length, while
-QuickI2C interprets the previous frame again and may resend its
-report.
+I'm pleased to announce the 6.6.165-rt87 stable release.
 
-Skip buffer processing when the DMA read length is zero. This still
-allows QuickI2C to handle a reset acknowledgment: its protocol length
-field is zero, but the DMA read contains a frame.
+You can get this release via the git tree at:
 
-Fixes: 4138f21115ae ("HID: intel-thc-hid: intel-quickspi: Complete THC QuickSPI driver")
-Fixes: 66b59bfce6d9 ("HID: intel-thc-hid: intel-quicki2c: Complete THC QuickI2C driver")
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c | 3 +++
- drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c | 3 +++
- 2 files changed, 6 insertions(+)
+  git://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable-rt.git
 
-diff --git a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-index 387a2d643..a91a3bb76 100644
---- a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-+++ b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-@@ -301,6 +301,9 @@ static int handle_input_report(struct quicki2c_device *qcdev)
- 		if (ret)
- 			return ret;
- 
-+		if (!report_len)
-+			continue;
-+
- 		if (!pkt->len) {
- 			if (qcdev->state == QUICKI2C_RESETING) {
- 				qcdev->reset_ack = true;
-diff --git a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-index 636c8dd79..f7e6fc7f6 100644
---- a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-+++ b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-@@ -335,6 +335,9 @@ static irqreturn_t quickspi_irq_thread_handler(int irq, void *dev_id)
- 				goto end;
- 			}
- 
-+			if (!input_len)
-+				continue;
-+
- 			quickspi_handle_input_data(qsdev, input_len);
- 		}
- 	}
+  branch: v6.6-rt
+  Head SHA1: 7f2ad14c6a69b699ee457e4a0e9af488e78e2a07
+
+Or to build 6.6.165-rt87 directly, the following patches should be applied:
+
+  https://www.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz
+
+  https://www.kernel.org/pub/linux/kernel/v6.x/patch-6.6.165.xz
+
+  https://www.kernel.org/pub/linux/kernel/projects/rt/6.6/patch-6.6.165-rt87.patch.xz
+
+
+Enjoy!
+Clark
