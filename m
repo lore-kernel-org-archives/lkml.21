@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495009;
-	b=sClJC+6FR6jYH1fwKQVjQShpJQLyruLcm8wXexGUT6MYPA9v5BJHaKjAExUh4CC/h4c1
-	 EPUN0QNVkHm4AE/X2B0p7OfvBM0/8CQHEpqFLbyan/hla/VHBsTDwxGtDjU85g7mo9L6B
-	 KI5dJ8QXD9tqsvf/aYe571woEo1R71CsL7yKCoJpWGGKHBFENBo88L0+8BKwj8mW/Q0Sg
-	 YHZxDNhMhE86YWx5JepY/uzFGnxpk1pfYInUh49w8dwgnypoAFzDCGNBrTbyiIW5PwNNu
-	 pqY22as1vojmKPj/wMK2w+JM1bZrQyhl18zrNJY2OEcs/92n3IzWUPbzhnpWyyzs+gQ==
+	t=1797495015;
+	b=jTbWfR2U5C+N4TBVPzcXVHuVjIx42ltsEcTRxPaf9F14jnEtutWNZNy7PUMICyWODyMz
+	 hWY7wnuHiNg1aHI6Bw7PnmI+cKb6eFk3M9HlDv53xfjn9uXFGecuDBinn9LWRVlkQq5NB
+	 2E+JPhCAIvlux6uRDHUT2+grAyOAxNvzW5LE1nJD2vWMYwC6oFV3BZhi1sxCk8887cQMQ
+	 MLDi+KEfFgTXuYNxwhR5DtZORvyF9MtpMhTGin7HqJfuhBDq9V4t9ngdioBbH5ryLw3Lg
+	 5SWrZTb5+wXM2O6/ebVYMb4YRCsArAapEwIWVj8eAvkMVZ0SBXbBjl0j3KKjxiThwgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495015;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Re2dgkzHEB4juOKhGenml9rvRltjoGwmP1qmD0vyVdM=;
-	b=rksd6bZMoqobxFe+30okTrUy+CbK1UWKZoRWHZGWxWe+KApDGn7PubXgsc9V3eh1EcyY
-	 v5IiMlFkhOpa0ueV49E53aPTLJqOipoH+mycdOGc6J+uj6KUxuA1a/TlWj7ZJwpThaiwV
-	 4cbt4Qfg+4FCwPchtCpRyxSC9L9gzgZ8wJgJdofV0VU1F2iK0LsRV4OL3i+lY/DDWhxWB
-	 ijZ0i1d55h111DwdMYZa7+6CAxVkqL5Xr4UzUre9k396Ia0L55Qcw66n5UIC4KH9AT1ho
-	 heqcI/CLGTHmxDitpAII0Sylrrh9g96I9QENrwDsgjzB/LLkG2jmFh9tvqli4msmyWQ==
+	bh=CbA0OaFjjWAlM/Ss0sVXCLe+OcgqTOptlvGBmOZNqME=;
+	b=kr97YF1inggzEdb3evwGxF6bVk98k1nXShJ1v+t9R58nIsPs8v/4vt6inyToRj2I0y9l
+	 wmcSZJemk+t1SExybLKTnG+/XRmN4+Fpfle5XBV8PteryiSl0YYlMLzKoA56t1hMrLuOM
+	 Z5KAI9ZzZ+nxAxefk6MjFyIEhsHEbmnHfQ9+i8G4hIorSDKP/VHjdw1TBDLu9oT7jeD71
+	 KVq7yOTRs+CEVYyUHT5dBYZJXkmmTuQaPlMwVjHqsdIv09b8DcQFGypJGiWiulapBoNgx
+	 lmhMWPG/i4On3XdjElQ+yoOE28sGF6kKfG+A0M1bCe04qXfgl4HjxqsGRpt8Wuit3QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xt6eCF2W;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R6q30uTf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F240606A31D;
-	Thu, 17 Dec 2026 08:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3623606A31D;
+	Thu, 17 Dec 2026 08:10:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xt6eCF2W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 764881F00936;
-	Thu, 17 Dec 2026 08:10:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R6q30uTf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F55F1F01564;
+	Thu, 17 Dec 2026 08:10:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797495009;
-	bh=Re2dgkzHEB4juOKhGenml9rvRltjoGwmP1qmD0vyVdM=;
+	s=korg; t=1797495014;
+	bh=CbA0OaFjjWAlM/Ss0sVXCLe+OcgqTOptlvGBmOZNqME=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Xt6eCF2W6WH0Z2khSWDWOlqyKrtKMjTEpl0nWLDo9XkQt8vrMDzpj9qAUZhYnhT6T
-	 vtWRmz0MG6CYK2AMqc3IjRujW3/3ONBgw3bonNUni3c6x7LGw/qeynA1XdTrilLp8w
-	 xmwwh4LsXt4BTvO2vRdlN404GqVp1pmIthfVaxb4=
-Date: Thu, 17 Dec 2026 09:01:21 +0100
+	b=R6q30uTfS1QV3APb8puz5KMlngYqYzI/usvkRZB9HEf8opMQJvhcLnu+i1ycqTgBJ
+	 RZXKDmToNVcAcsyRexwOzTh0sAI3haiQDzJGOB3YfkJDVwBX+/wazGL7TyCzaYeOm8
+	 hENa2dA76rO4pA0AbAN/SVUr+6klblYW0uePSpkg=
+Date: Thu, 17 Dec 2026 09:03:33 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: =?utf-8?Q?Rare=C8=99-Mihai?= Vladu <vladurares@gmail.com>
-Cc: linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] staging: octeon: replace printk_ratelimited() with
- net_ratelimit() helpers
-Message-ID: <2026121707-clique-improper-6755@gregkh>
-References: <20261204160722.3749740-1-vladurares@gmail.com>
+To: =?iso-8859-1?Q?Vin=EDcius?= Bruno <vinibruno.dev@gmail.com>
+Cc: Rui Miguel Silva <rmfrfs@gmail.com>, Johan Hovold <johan@kernel.org>,
+	Alex Elder <elder@kernel.org>, greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: greybus: light: use sysfs_emit() in show
+ functions
+Message-ID: <2026121713-impound-recreate-1334@gregkh>
+References: <20261204202423.92623-1-vinibruno.dev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,26 +56,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204160722.3749740-1-vladurares@gmail.com>
+In-Reply-To: <20261204202423.92623-1-vinibruno.dev@gmail.com>
 
-On Fri, Dec 04, 2026 at 04:07:22PM +0000, RareÈ™-Mihai Vladu wrote:
-> The rx, tx and rgmii code use printk_ratelimited() without a log
-> level, so these messages are printed at the default level.
+On Fri, Dec 04, 2026 at 05:24:23PM -0300, Vinícius Bruno wrote:
+> Replace sprintf() with sysfs_emit() in the sysfs show callbacks
+> for fade_in, fade_out, and color.
 > 
-> In tx and rgmii a net_device is available, so use netdev_err() and
-> netdev_info() guarded by net_ratelimit(). This also prints the
-> interface name, so the "%s: " prefix with dev->name is dropped. In rx
-> there is no net_device at these points, so use net_warn_ratelimited().
+> The sysfs_emit() function is the recommended way to format the output of
+> sysfs attributes, as documented in Documentation/filesystems/sysfs.rst.
+> It accounts for the PAGE_SIZE-sized buffer provided to show() callbacks
+> and prevents buffer overflows.
 > 
-> Note that net_ratelimit() uses one shared ratelimit state for
-> networking, instead of a separate state for each call site.
+> No functional changes are intended.
 > 
-> linux/ratelimit.h is no longer used in these files, so remove it.
-> 
-> Found by grepping the driver for printk_ratelimited(). Compile tested
-> with COMPILE_TEST on x86_64, with W=1 and sparse.
+> The commit message was drafted with the help of an AI assistant
+> (Claude) and reviewed by the author.
 
-needs to be tested with real hardware please.
+Please read:
+	https://lore.kernel.org/r/2026080354-skater-urgent-31b2@gregkh
