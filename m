@@ -1,84 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797493523;
-	b=YwuRsneCgr1ee78fcOcEM8f7tT7TMAkfsnqfCSGO2Ufrl5PFrvsr9R3ykaJq14DlLJB6
-	 DylGnLhtn2Vrz8kfFKOpglS9u7qyELjt80UFP8IqU9ToR+YRvuYV66z40MPv3XrjhUB5A
-	 L/OUK0y3aqxilx6JYw5v8yj8MKl7KaaM7od8kWCztL24TB3VX9o48AitVSbVHahpueipq
-	 6FTxyDgRYWwIa2eN+wxp/aBdNHxYn3s6NW8vNQMCH3GrlmVvbDzHE5ct4E3H/snrunxGr
-	 yFGoawi5hX36uVxurpQ6z6WHeVzgbuuCD2Z3sxkSypdS/pN7+SxhbK06A5KST+0IxjA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493523;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=dP1p+ALrG/gnTGAh6cOKK0/OpZ4B6BV1sWWYP+LYaAw=;
-	b=urGrL4dR0dA+gzgnR2T+J+CVLTWSlZWKBV2/hIJ8QDOLa9LVulKMRx+x0T5MZ1emMjII
-	 9I30JTmqRzTOHHrKjaEnTNSaakq8TWEkrflHKpbbrxWWEcjNh6XM/6LQcnrC856w52sCq
-	 dqc8LDsIG4afbUaiORyXyZ1tuE8EAI4GpnqeW/R2VVzN99KLg+V1GJ0FQoIOmnQ9M78bh
-	 W8wSkbnvS0iBjSshVEOr6fatvf9mz4WjKvxeJ+YXFs7cRqOJ5MMtXLNpVYZlvmFuxDQHF
-	 rvaDvbr9CJ08fBYgvAXu+VLU54K6XuFQ7peGVWnGfjeXDHCzxdHq1V/626J9wZ6ckJw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg3nzTiL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB450606A332
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:45:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg3nzTiL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797493523;
-	b=RWM+DsaeEpEap57A4BEsdMUFBKLWEaKeU9kMJN9HCjM3FemzDWmX44rbRjUnqSfh/Kg7
-	 yJ+HnuwYMmOhPXCF6nj3CKS5hWI0Gcd9gJT90i7vLOhTpZhbQqGubxwNCs8+hMHkgJgYO
-	 a1RQdHWmcTVTAAsRl0ATD4KU/5qhXDxw/dmRVXr06obaJL+Yp9XdHrt/oBTqMKyqR8V5o
-	 CsJDJ5pI0fcE6MGLKdvDxe2CoKAiLDdLMw/+FmEIym1fDVLllT98xBOqDeAZxcpdF8clB
-	 J+M7eekL4OkZDpFT/hQZ+YBIyWWbEFprCuLbeh3TK/oSzyCoDSXaFHm8WaCIxPv1vpQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797493523;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=dP1p+ALrG/gnTGAh6cOKK0/OpZ4B6BV1sWWYP+LYaAw=;
-	b=acEnQODnltwmUPH9EhXLK+fnYsRbcU9oe/mxk8mZ8fWrurEsCMyHLroUyG/sPFDWPdXR
-	 Tj5Y93xDEZJrcLX+qJNBOD6qQIAd/MR5QH73Fu5ynZpd8neuwMXv8ia/qIT8sn56NX4MX
-	 /8Ir6ULTl6Ec5FJ+calOcIugIAzhN+2RSf2pVz6/Oq6DbqHXque68QEpMIpa45QSFzkaB
-	 QW2g6YvZQpqV0/BNwuhjCodMY4SHlS4dbS0LYs4hyEDqohzwRQVuwAiyklqvHmKSHjq1U
-	 gdRJYWYC6plMEEtqH6i5uH83rD6jmcxog7NAgFEdxYLY1w96MXyuVIg6O3YybKaFeDg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797493608;
+	b=RvVDPQHWlyVh9XRpNq2AhMI/agOzQ5F08kqSYiqKkJhC2KUlmIvwU5tE22Cz+RPBDM2r
+	 htiIHqlXtYemuMACgimo26WJzyZ0eC9rpxkWc3xWYpY9N120zJZ+UV1twSD2nqRUhNZ9J
+	 Wg51vGXyVhG2GFexlOjiU8FZPifSosyJkMp8wMjkXwzLsRJHLHZ4h+XgrmvHrQ959Wvd9
+	 IJOTTE8xSWSRQ+eOg6VWQg9i8FDdgahCI3m3bRcduphnwstFEfQdDUhMePUE5UQQCFpD5
+	 rwFkDB1uiwHfSgect0zo8PpLzqfI6lVHf8lThTwNpfF5JPbCAUhveOf7OLRAQiY4g0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493608;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=S6YLgIQEf+u3EhRrFfunVMw2QMu4cIpo/Iq2BjtyHFo=;
+	b=mYL65Yft6ipX6JsFv5jWaUa/HpSGsUMWClZA1Rp8uECHnEkPPbxC/sCFQBtCmq5coQ3j
+	 N55X2hV5sASjEosGSFTPk5B3fCU98kUUVeFF/Hc43xJe90HpToNswqsEbtMxtcIBPHiTO
+	 fRw9HoDl8XBwem06LgE7Baj1hI6lqEZvVqWyaQq8MAB9Cy7dwkyfh3IDd1OE3WVmvK3/u
+	 p8Y8+uDZmyrWfVro2PdXrHhBaH4AkmYBcQgJld8M55A0RnV32zaEqCpbDsVOjNx0crL88
+	 BkwYwgTPOtKxCZRXshpgtW9wfUc5jp4jbM3XatLpUjous80URaeHoSW48aDhsuHCIyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tQWfL0a5;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EFC611F00936;
-	Thu, 17 Dec 2026 07:45:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493523;
-	bh=dP1p+ALrG/gnTGAh6cOKK0/OpZ4B6BV1sWWYP+LYaAw=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=bg3nzTiL6rE4W+XyZar5/IOTOKaBPasOWAh/Dh5+Gdanq4Wtu6b0FWCeEuhwOyhNK
-	 7EFyyYwS6Gjwa+MIFL0jbmf3JPF3g09UeJ5osLawCGSeFSSHbS9U8limc30+szihpQ
-	 zCn8ukhdwPpMIKYdr6DFlUTqo7b8H6cgtGfBTREDGDFE45RctxtxPNcqp1o6S3mw/c
-	 f27f9kic4dCe3n1om2h62c5P2ECQ6uVkGkLH3kcJR66bHr9HOxAAHEFcxrI+aoe6qn
-	 y9rqWDeZjCgIuES3aye+npwFRbD2YpuUd+SxwLRIhpZJcO5DJZLg2uzw+5+bzZjKnf
-	 H0C+urwZxc5hg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 80F7E54AE0;
-	Thu, 17 Dec 2026 07:45:22 +0000 (UTC)
-From: Qianyou Wu via B4 Relay <devnull+qianywu.gmail.com@kernel.org>
-To: Alexander Usyskin <alexander.usyskin@intel.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org, 
- Qianyou Wu <qianywu@gmail.com>
-Subject: [PATCH] misc: issei: Enable PCI runtime PM autosuspend
-Date: Thu, 17 Dec 2026 15:45:27 +0800
-Message-Id: <20261217-misc-issei-rpm-1-1797493497@gmail.com>
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B39606A682
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:46:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63B39606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tQWfL0a5
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so219562a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:46:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797493608; x=1798098408; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S6YLgIQEf+u3EhRrFfunVMw2QMu4cIpo/Iq2BjtyHFo=;
+        b=tQWfL0a5DdLhEALEUwq91iXgQ6wjIQoelXCrBqCMClZ+1LTMdQoD6lv73ilCcTABqX
+         nwzdeiwKuaAyrklFX4QvcgkLGHFp3phBlsD9F94+HQ0WPviKkJjbTR2LsO+mEzOUENsD
+         niiRswxf8R7hZk4uH6ZtSQYPcZSOSgOgKo6NtX38nAwNi2Kw1oX2VlpHwFdZc8uCiUBN
+         dTwcDkrN7JZoJeGak6KwmLm66JGGhYXCEFY/2j9d+VK5M/y0AYVZtIpwfKwefV0cvdSc
+         jCO8duuwWO6NRsGZhDcTW3PN+eoEDMBCddzkKyUBHlT6Bw8jUTcS2kgBwTSoD4Y5f1iE
+         JsdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493608; x=1798098408;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S6YLgIQEf+u3EhRrFfunVMw2QMu4cIpo/Iq2BjtyHFo=;
+        b=jqopuVWWxI1fYP3yxxh3Y46iKJ+aHFAz9QuDGf02KM3TpTzihmuP2wPhs2SrgrYIWr
+         heuQGteZXdIVcRq+sjZnDGa19G14aHWCFmEyevwLxtU/5Wk/3NhexL41OzptzMuYgY29
+         j068S6j7Df7TKYgWxsv9M243UAEay/e2bWv0LtxPi/e3rjXr7WYpVug9qrVJul+wxt/J
+         iT0JoFaXUNXUUKpBCEfDVKYuPO8LkTYwsWq8Ol6hpI8Ozgnf7UH2KbPj8reM5wbR+I7v
+         1hc73Lg+2HOYhZ+JtxGkk7BQIQKeZ7MHH7UoVVfM1eP9cBPZwhRYlSrCRjjJVX13N4rA
+         6Olw==
+X-Forwarded-Encrypted: i=1; AL+hErFsS6/VZkL+KR+ulygbesQGuyniTmFpK0AFiMXAQlllCN2QwT+fotjmcbiy8WYTMRxB9C5j//wZwhu5xsY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRS9zxc0+7qplmvfHoatB7aQVQn/e2jAQQIdVHqsv3K6jbh5ks
+	EzXhxj8q7mhv9O9kDkPhcZhO923d9IipuT0j7R7u4TK7XJBDZ0zRXbxP
+X-Gm-Gg: AZFdTZcrWIiZPDAb1fr3ukAUAp8NrB1s7i8B1GcSBMzfuanxDQx5XMmRryJkjceY5SY
+	lHhey0wPKiE4vdLYxqIk0s6hUD8NyRuy4tqtb9RTrix6De2Tk1CHL882gS6C+nJBnVylP/zC7Bn
+	fkVjxHOg8xp0pt0lrFOUWwWKShtHtbrF2eXREdL1l4lnJKY7/ZJK61ZT2ZPP2RopmElBPyCb5Wq
+	shg19q4po2XN6HPB60prlpmGSToDPRWlJ9+LYY1sGCn/sPdLQr7wodAt7njGlRlWgLp+61BzSq2
+	ePa6LJ+JNXRkKvqYtn5uBHVHxT1hEsUkOFJT3zJUFqj4pYggstfWxdogr7riK702IrJUwISbkBd
+	rWPjbYN0w1B0Nqyz1kzpUS5i1ngLc+fkkMQAkmzzSVIaPl1gVVVzCIRpMWJkOAOoSdxK7ftjGim
+	u8ATWnClcp8e4KTQWY1VMECmsLxiSJ/wnJUYj3kguVN6jdQGUUcGjijJXbgWCbgWf8B9Z0FBHXj
+	Z6/XYW+u6K9AXePEdDFuCqSUQib6Q5gwY9JtJo7nIhBiPxV9wAq5X7rbu8hemqVRRYhmcaogQrw
+	mo+0Or9yIyUypPZ/Tm4+ZDukBB4uD6RO9RRjvAgThT/SsbQ054n4KV40jVAfXz5+vUG/Ts0DuXp
+	oeupFezBEY26hs0Zci/2UxHDRiYO3
+X-Received: by 2002:a17:90b:4d87:b0:3b4:fea3:180 with SMTP id 98e67ed59e1d1-3b96fe34db6mr782746a91.11.1797493607580;
+        Wed, 16 Dec 2026 23:46:47 -0800 (PST)
+Received: from mi-HP-ProDesk-680-G6-PCI-Microtower-PC.mioffice.cn ([43.224.245.226])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b970a5a0dcsm1829821a91.3.2026.12.16.23.46.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 23:46:47 -0800 (PST)
+From: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
+To: Peng Huang <penghuang@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Tejun Heo <tj@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org,
+	sched-ext@lists.linux.dev,
+	stable@vger.kernel.org,
+	zhidao su <soolaugust@gmail.com>
+Subject: Re: [PATCH v4] sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+Date: Thu, 17 Dec 2026 15:46:41 +0800
+Message-ID: <20261217074640.4124384-2-soolaugust@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209033523.680024-1-penghuang@google.com>
+References: <20261209033523.680024-1-penghuang@google.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,169 +114,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797493522; l=4986;
- i=qianywu@gmail.com; s=20261217; h=from:subject:message-id;
- bh=uoS03SjI5NldamOCp9t4lZqvuCi/3yBNX/1Jj3ooQ3Y=;
- b=DbyUWj3Qc2ynBH3xLLDR72GE536VXyTUzFk+XmF0+Ii10n41U6Jk3qNQBkvJH6HC5C5s5Z3r9
- kjYZTOcDdUwCZeFPazSTY/2tfA8diR3988EhPlE7t3k5I98IQyG1CFh
-X-Developer-Key: i=qianywu@gmail.com; a=ed25519;
- pk=Nthg+JDZMJ66YGVlWLzIr5xCrxmmrALxLFo1e+2MFcg=
-X-Endpoint-Received: by B4 Relay for qianywu@gmail.com/20261217 with
- auth_id=1905
-X-Original-From: Qianyou Wu <qianywu@gmail.com>
-Reply-To: qianywu@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Qianyou Wu <qianywu@gmail.com>
+On Wed, Dec 9, 2026 at 03:35:23AM +0000, Peng Huang wrote:
+> Tasks that exited or migrated while sleeping before the switch leave
+> their PELT averages in cfs_rq->removed instead of subtracting them
+> right away. If a cfs_rq has no live fair tasks left when the switch
+> runs, switched_from_fair() never visits it, so those removed entries
+> stay in rq->cfs.avg. Once __scx_switched_all is set, sched_tick()
 
-The Intel Silicon Security Engine Interface (ISSEI) HECI PCI driver
-already implements system sleep callbacks (issei_heci_pm_suspend() and
-issei_heci_pm_resume()) to tear down and restart the hardware cleanly,
-but does not wire up RUNTIME_PM_OPS or allow runtime PM.  As a result, the
-PCI function stays permanently in D0 even when no character device
-client is open.
+I ported this to a 7.1 tree and traced it with a small probe (QEMU,
+single vCPU, CFS_BANDWIDTH, cpu.max=1ms/100ms, scx_simple). The flush
+does run once per CPU right after __scx_switched_all is set. But when a
+cfs_rq is throttled and has no queued task, tg_throttle_down() takes it
+off rq->leaf_cfs_rq_list, and the flush never visits it: I never saw an
+update_cfs_rq_load_avg() call for that cfs_rq from the flush (its
+pointer stayed untouched from throttle to SCXFLUSH and after).
 
-Wire RUNTIME_PM_OPS via pm_ptr() and enable 5-second runtime PM
-autosuspend in issei_heci_probe() once issei_start() completes.  Balance
-runtime PM references during driver unbind and system shutdown in
-issei_heci_remove() and issei_heci_shutdown(), and take a parent runtime
-PM reference across issei_open() / issei_release() so the hardware
-resumes before creating a host client and autosuspends again once the
-last file descriptor is closed.  Note that issei_dmam_setup() reuses the
-existing dmam_alloc_coherent() buffer when dma->vaddr is non-NULL across
-suspend/resume cycles.
+The other half is harder: I couldn't construct a case where such a
+cfs_rq actually holds removed entries. A sleeping task's wake+migration
+in my setup didn't call remove_entity_load_avg() on the throttled
+cfs_rq, and a throttled task can't run to exit. So I can't show the
+stale util_sum itself; what I have is the coverage observation above.
 
-Tested on an Intel Panther Lake platform (PCI ID 8086:e45d, Xiaomi
-Book Pro 14 2026): 0000:00:18.0 enters D3hot after 5 s idle, wakes to
-D0 when /dev/issei0 is opened, returns to D3hot after close, and
-survives repeated unbind/rebind cycles without warnings or refcount
-imbalance.
+If the intent is to drain removed on empty cfs_rqs before fair stops,
+the unthrottle path looks like the place: tg_unthrottle_up() re-adds the
+cfs_rq to the leaf list without flushing removed, and after switch_all
+nothing will. Or maybe throttled cfs_rqs can't hold removed entries for
+a reason I'm missing - would be good to know which one it is.
 
-Signed-off-by: Qianyou Wu <qianywu@gmail.com>
----
- drivers/misc/issei/cdev.c     | 12 ++++++++++++
- drivers/misc/issei/pci_heci.c | 17 ++++++++++++++++-
- 2 files changed, 28 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/misc/issei/cdev.c b/drivers/misc/issei/cdev.c
-index b7d65e2..f97e1a9 100644
---- a/drivers/misc/issei/cdev.c
-+++ b/drivers/misc/issei/cdev.c
-@@ -12,6 +12,7 @@
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/pm_runtime.h>
- #include <linux/poll.h>
- #include <linux/sched/signal.h>
- #include <linux/slab.h>
-@@ -34,6 +35,7 @@ static int issei_open(struct inode *inode, struct file *fp)
- {
- 	struct issei_host_client *cl;
- 	struct issei_device *idev;
-+	int ret;
- 
- 	xa_lock(&issei_minor_xa);
- 	idev = xa_load(&issei_minor_xa, iminor(inode));
-@@ -43,8 +45,16 @@ static int issei_open(struct inode *inode, struct file *fp)
- 	if (!idev)
- 		return -ENODEV;
- 
-+	ret = pm_runtime_resume_and_get(idev->parent);
-+	if (ret < 0) {
-+		put_device(&idev->dev);
-+		return ret;
-+	}
-+
- 	cl = issei_cl_create(idev, fp);
- 	if (IS_ERR(cl)) {
-+		pm_runtime_mark_last_busy(idev->parent);
-+		pm_runtime_put_autosuspend(idev->parent);
- 		put_device(&idev->dev);
- 		return PTR_ERR(cl);
- 	}
-@@ -59,6 +69,8 @@ static int issei_release(struct inode *inode, struct file *fp)
- 	struct issei_device *idev = cl->idev;
- 
- 	issei_cl_remove(cl);
-+	pm_runtime_mark_last_busy(idev->parent);
-+	pm_runtime_put_autosuspend(idev->parent);
- 	put_device(&idev->dev);
- 
- 	return 0;
-diff --git a/drivers/misc/issei/pci_heci.c b/drivers/misc/issei/pci_heci.c
-index 86c567a..5150732 100644
---- a/drivers/misc/issei/pci_heci.c
-+++ b/drivers/misc/issei/pci_heci.c
-@@ -8,11 +8,14 @@
- #include <linux/module.h>
- #include <linux/pci.h>
- #include <linux/pm.h>
-+#include <linux/pm_runtime.h>
- 
- #include "cdev.h"
- #include "hw_heci.h"
- #include "hw_heci_regs.h"
- 
-+#define ISSEI_HECI_RPM_TIMEOUT_MS 5000
-+
- static int issei_heci_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- {
- 	struct device *dev = &pdev->dev;
-@@ -70,6 +73,12 @@ static int issei_heci_probe(struct pci_dev *pdev, const struct pci_device_id *en
- 		goto free_irq;
- 	}
- 
-+	pm_runtime_set_autosuspend_delay(dev, ISSEI_HECI_RPM_TIMEOUT_MS);
-+	pm_runtime_use_autosuspend(dev);
-+	pm_runtime_mark_last_busy(dev);
-+	pm_runtime_allow(dev);
-+	pm_runtime_put_autosuspend(dev);
-+
- 	return 0;
- 
- free_irq:
-@@ -87,15 +96,20 @@ static void issei_heci_shutdown(struct pci_dev *pdev)
- 	struct issei_device *idev = pci_get_drvdata(pdev);
- 	struct issei_heci_hw *hw = to_heci_hw(idev);
- 
-+	pm_runtime_get_sync(&pdev->dev);
- 	issei_stop(idev);
- 
- 	idev->ops->irq_disable(idev);
- 	free_irq(hw->irq, idev);
- 	pci_free_irq_vectors(pdev);
-+	pm_runtime_put_noidle(&pdev->dev);
- }
- 
- static void issei_heci_remove(struct pci_dev *pdev)
- {
-+	pm_runtime_get_noresume(&pdev->dev);
-+	pm_runtime_forbid(&pdev->dev);
-+	pm_runtime_dont_use_autosuspend(&pdev->dev);
- 	issei_heci_shutdown(pdev);
- 
- 	issei_deregister(pci_get_drvdata(pdev));
-@@ -120,6 +134,7 @@ static int issei_heci_pm_resume(struct device *device)
- 
- static const struct dev_pm_ops issei_heci_pm_ops = {
- 	SYSTEM_SLEEP_PM_OPS(issei_heci_pm_suspend, issei_heci_pm_resume)
-+	RUNTIME_PM_OPS(issei_heci_pm_suspend, issei_heci_pm_resume, NULL)
- };
- 
- static const struct pci_device_id heci_pci_tbl[] = {
-@@ -140,7 +155,7 @@ static struct pci_driver issei_heci_driver = {
- 	.remove = issei_heci_remove,
- 	.shutdown = issei_heci_shutdown,
- 	.driver = {
--		.pm = &issei_heci_pm_ops,
-+		.pm = pm_ptr(&issei_heci_pm_ops),
- 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
- 	},
- };
--- 
-2.56.1
-
-
-
+Would a per-cfs_rq flush in tg_unthrottle_up() be the right shape, or is
+there a reason not to?
