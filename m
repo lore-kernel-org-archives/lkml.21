@@ -1,111 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502663;
-	b=1IpD1gNVuUzbJRv8Rpt2gPcVKVCYJiNhaueGPcnejwVy+UTPcA03vFq+iyDQbzlpHGpK
-	 4xR2T9f5WBywACReQsyMYbVxmkbDfzrSgAG4Aou94gGIKUUHs9jSNJS3kgISQCuWnq66u
-	 mrN1GnZHaOhM9EpdctiokeMvOfXf3zMphqswxld8Wvogx4DPe5CW5s4MODCeFMO+8000i
-	 nADs4trWE+scTCrTdYL7qoNrPT4tz9ntv8G2pgBtTia2eABVpihC5USqHa8iyObBL7j0+
-	 f0d2Im/LteBrSmtiJ1nsfHabqFMi0Ve7Bh0pIGATfYew9cXllb9OBGIwnidkiflz4QQ==
+	t=1797502745;
+	b=t1T8w3fC8rdaYoYC+ZSK6FoxOq6ib9ClhrUdExbB7c7m4ZRH2+Z89WzAlBSp6rnARPif
+	 v1tg1im98l3K6jQvciCLh0WF/7Jw49gUckS77PrJD9Ha0cC3S2/rvCh+Kcij0gsMkIJEn
+	 IV6ylDJXxaquAxaU0vi9+7BWOxYnClyZnr4Vq5hy7ao5MjgyQk7HyhrsbACunwvlu/37P
+	 qmJTlCkFUtD97nY1nAjTo7kq5Ih+u9kTcI/qhGUNYxCsdgzhIbouFCw86mR9c8tAktSFx
+	 KGQBJlUwqVOTowiLyFiLOHFkiiqewks/GaE7f/Hlb0dfkzg0LU07YHMHKXqkBdNYC3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502745;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
-	b=uCb6jGo2VCX1TCGISYJLTkVK3XnYZJl/PiGSDe3YqbilHqPJQofmpQAbluTvgV3Hn/UM
-	 z17RZhT1iH/Qzgbd7cVyfbcyljbqx6noRn5qmQuywl2O/gAFsiW2OAIr5sh9cN4fw5asT
-	 MCcKSMuD0l7PhNiDUGXvPd0a7lkVr3OPqLjf3HRG0LTliO29TCc+wKbDbArvCXEP/XXk2
-	 nWcX3mEoWqEwpSjqdNXY89fIdSGCIAmoe8TfdEW46BLUmVTJvkCTXmpxOhCqH4t+Vk8PQ
-	 reFtXDio+u6iceuYxPfyU3syBtQq2DAPGgpopUawDUJ5I5pdFB0dwsCs8eq0DWgGzNg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XNXzpXppX7J/aLIxZsYvBsasRqKORDnidtSXARhlLXI=;
+	b=WE74NlMHISEqQJedEVioJohkQVUeSjX8VSsdzr9bnoW9WZ4EQpHNtWwQ0tpPO8IMq87g
+	 4tvaznFNVXSNC0sOcq8I3P9jeAR/yWia+8MXNEkUuANg39CX6Ol7UcIL3cCG29akb+LLQ
+	 9BIQEhXLJgew1p2omVcbHTm2Vs/q+wr9mYAW3B4JeTalyGc7NwRliEaKWywy4cqVUTIMN
+	 aoGmzDi2lYkts5L92iJKn/MwExH8gcBqvIHesBZI3e8oaK78H+pGWpbsyEXlGyMKzA5kv
+	 F1BpvgpvMSkUZho3vg9fR1Y5KqyCnqyxL9jeqGQLYYFDOLZ2evHv3bA90BdV5vUJbAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akrsb+gr;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dmarc=pass header.from=mechasystems.com;
+	spf=pass smtp.mailfrom=mechasystems.com;
+	dkim=pass header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=nD6L1Qsw;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE5D606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EE5D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F56606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:19:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4F56606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mechasystems.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mechasystems.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akrsb+gr
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ebe34a780dso318150f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:17:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=nD6L1Qsw
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so552516a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:19:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797502661; x=1798107461; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
-        b=akrsb+gr06cji4HlwaufoKzCDlixBFfku6Fxlwn/cEc3IUIR8IgO+zZZo+JsozhLEQ
-         aSi+QWgXCIjhhVMebLdhmXqDf0ObmfhmCAU85uJ7sTY8bXNPH7/z6QvwuijDTyrN9dpS
-         WU72YjLx2DgV4yL9ugF5rq9x0zePbm7/LAH+yISMcXR5lJPHIMWZqPaMRvr8e0pdWv9D
-         0ryHYvlbZ8F5Lv9wA+IsuO+xYgJRJkf0kW4vyZKrg76G8uLaLibf6paccDu6hM0JvQVU
-         rUJF3S58FaAx4Sc6nu5W/bP2sFID8AD7/2iGPkyccrcfgCX+4dleIlGQixz+9+B1b/3z
-         bJng==
+        d=mechasystems.com; s=google; t=1797502744; x=1798107544; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XNXzpXppX7J/aLIxZsYvBsasRqKORDnidtSXARhlLXI=;
+        b=nD6L1Qsw/p6wVkMs8bt9RzZbllYpRoM5RgQPjqv9Qu5Qv9Uk7oFocAVWjH1JjmAzbj
+         2yDc6v31dCcm1tgY/YfyhWbmVV6uioBYRn2VHy4citSFwAovJjWvi48IN1VmgavGHK7l
+         iLUk1AQO+lt/4/zoKusMeCsYLrDTLzEenggtpOb6EQEIX4UDtA9oX0bGZlJCUw4bHu0l
+         e3/Og0l/gO3wxIe5XxL7ne2Xi7D8bInY5FNe0bPmgUkROG5BSkOQjo+/RtqOCyDuUZvd
+         x88Jsm9GFgrAPfqHti/p1n0tJCZijykUM/lgLaZMNhMZ+gTKn6QrNqpbo0JyNmnAR3fK
+         YiXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502661; x=1798107461;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
-        b=a7eSfQyJ5P5ZaiZAoqhCPnwNBlYANIDW8VqPxefX74+/tCWQnX08L2uTackfh5DX+p
-         YkWV4SLpQdOPLs1fC+wLRmu2l5e78hWcZXvgwDiL6S6G7jwOLgnFsCkEeOQnSdCvxJQo
-         voQBlja7pnnNDbNkFiRQM+FsyF2CrTijeyO0Ek5djvBr3cMNChUzV7rUSnEhJPzZUvvu
-         FovdcDlhALdp6T8gclR8bQ35OBaeICz3ATOtQicT9nRb+KsUuvYRwJSl97tGSTRjmvem
-         eqPwXOwA+YQrcTbjSiYCh1K0qNJvllS9g042SDwyNh6c7tGwfvOsppAK86nfWTCRfapo
-         Q73A==
-X-Forwarded-Encrypted: i=1; AL+hErGsQiMP0rPlr8AJraWWCyIC9/9yqlZXuNRW2Kdg6LEDdTU8eH+Y3i+tOeTYqt5f6fdEaAVvrz11z1ZGwaE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrH1ND1RefIGiSjlKTFsGEn3GUBu6kdS44EZkRHVjM4237y9wX
-	Jg2gcarHrlEz0RA8CdXTju7ucugjto1AbonU1Re7mhpUEL2pCokN2ytT
-X-Gm-Gg: AZFdTZezpRchDvSgNM2y8lRvCLEYRi7zAC2bKznk66dmh0+qDiBJdu2vGR4hLXS7t7p
-	ScxxOSQrUU0c7A+7/Fa1oEd0443ihT3Mn33ATXRC1bRZzCAfv0cUgqcIN+8dm3lChRIU3y3Q2A2
-	EHoH5ylU4Z279ED0SgP4GotyBjoExYjFX1iIFmq5uNJgPAaGNQq8KpxQhPzgOlreBkQXJEeZzA4
-	4iQ51OHO4rwBOoQpubxcNTq7Tynve3Cerbv6BWiWEz0S+MGtmZV3Pj7zZVR/ObPZ4GO6B5Ykhqv
-	UqAL/tm3kU0MS3QnRZ/eHaIHtKidyjUcA9S0cQ1pZmRRGM58G+rb0VFOHRXfc9XXehXYGRNFjlm
-	SoUyqkDihsn7xK5uWxdcGYltWy/NkL6qLp4mHIxfMOV+//tqFfiEFNHQnBshEPtSJ8KwBb93iM5
-	4+HdIm4yZ9w1fPtdI3fSGtoFpMPEToBbQy1BsgqEvs3ZoPmvuJTfVywQl15s5la8MpSgrfxkLm1
-	kQNaimM/NAVRWo41dmjG8L9WqwnbcPxW8dF5SkQhjKGJ8ZQVrsYY/cd80rEOKdYLGa35FIcwp8e
-	yYGx5iq0wgpFTddgnmbyZ5XLH7Y84c6EhrIeafdBsjNSfHZYtMdU2L7Ug/tSXOFDJFB53//foH2
-	Du3Yh2Wb12SHMfQZzek53VLdt7MeEYefH8ZRwGEpYuH2CGjF+zv+NDU7kIOQDjj0Da8OiACUMIz
-	QSBqopowGkGG6tqQ==
-X-Received: by 2002:a05:6000:310a:b0:4e1:934c:e029 with SMTP id ffacd0b85a97d-4ec1de5bea1mr2425916f8f.30.1797502660830;
-        Thu, 17 Dec 2026 02:17:40 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e7f7sm11681823f8f.9.2026.12.17.02.17.39
+        d=1e100.net; s=20260707; t=1797502744; x=1798107544;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XNXzpXppX7J/aLIxZsYvBsasRqKORDnidtSXARhlLXI=;
+        b=DsPxIsfaCIjCsM0wJ37QCQ1jUcZIl5PL7g+oI0o527UbgR8dh2cuGNMugELq75BqUu
+         oKMxuvj8nrGUqt8ofjZvH+xFHhmIxQKfu+F9UhbPzTbY/KaIDWYMgInm4nOo8cZT9m0Y
+         gxhrjnhAOlLU4o3sBGHBOrcVYg8A+aFGGe03a4WocOcF+RbZogMGzgjXZYmtKgmmno/e
+         3Af2a5f2amvjpnTJZrWIip2H9QqGNuDRZlf6g/7tQ2eZ4ecYyjlPSQzkZ7k7/PoQmR1t
+         2lbaX3QCuX31MdB9VWR0bAToIqutik/YvjYcRvk2uXgwcAO0as0ucbfMWynMn8pmZECS
+         IGZQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzizLCrJq4pabPxg8s5k0nLLCFrS/89a1sat9FFmmNiLYmX54ueyYyh7GjcSOl0hdgkWSgEXAMZQTOKHY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGxCuzckkXAsI2JkBq971UVf42wuCNia7SE1DmD8Ea/swoI6KP
+	aHRZ4V5/osYU6NDM/Z9QRAVcYBZoUxYqYU7C+X/VCGHs4EIvKIEW2YKYAVA/e/RRckU=
+X-Gm-Gg: AZFdTZeXv+NVi3u4ash/fDp8ONWAfQGgeWrLpISfgcNTenQ0Y/uww+yZwVCkRf4NCGv
+	MWUmRpY6sDipSfvEpfQJ18XyccqpnRIpfOqDeuOHSA13jSwmKLKP4ZandCaKMzBBWVvMgRP78mS
+	zrh7n+rfCRTY25C2ZKe0UWlFy5xc/NSO5IFtHdKzOoJLOsYfiA8YV//P67C5hX/jarOH+dtzwML
+	AXAqaqcJDTC+6GD9tAI/V7S6evCaWgTTRORIKXoOCh8iRPlPkNeF7g4fQmi3E4qh4w5xROuUn/D
+	sU1kBKsujSckY/AMCq2yCwm6GhP2OZzsF3zr+GpVOXYBULEdUGwb7CeyaowG5/PQGUHmmReQwd0
+	4YgKpiyIomIkAMgPCGsVbhiS+V22O7ARlFeTSyljdcHPUp06nm7aQ+WYh1sUFDfbigKEM2YhxKh
+	NVP8nyra7t/6cQkj9lD2oHZtmBVD4qo2UaRq+mRfgCft+UECdg2phefiLzti+w6KrRvgieFJODl
+	uHSFUk29rIFn/jNkJXaoWKsU1Wtyy2KMnbzr0YT4eeFMxl+UoiO9ruPEyXOt5XG5BOjwEXCixO7
+	U51MNDfBHJQIqbZGY6t8pabW9tpDCyRYd/nykObAYSuTjrQKOJf/8iTrfSj8SBk7vqEo/p6nP9o
+	hQu8p
+X-Received: by 2002:a17:90b:1c81:b0:3b5:9a2:c8ab with SMTP id 98e67ed59e1d1-3b97002e4a9mr1119134a91.67.1797502744019;
+        Thu, 17 Dec 2026 02:19:04 -0800 (PST)
+Received: from fedora.taild9c4b8.ts.net ([2001:df0:e1c0:3414::dde])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b970a5a0dcsm2740347a91.3.2026.12.17.02.19.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:17:40 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:17:36 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Richard Cheng <icheng@nvidia.com>
-Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
-	dave.jiang@intel.com, alison.schofield@intel.com,
-	vishal.l.verma@intel.com, djbw@kernel.org,
-	karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
-	ogabbay@kernel.org, yangxingui@huawei.com,
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
-	jeff.hugo@oss.qualcomm.com, iweiny@kernel.org, ming.li@zohomail.com,
-	carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-	mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
-	qat-linux@intel.com, dmaengine@vger.kernel.org,
-	linux-media@vger.kernel.org, netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org,
-	linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org,
-	linux-staging@lists.linux.dev, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
-	newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
-	kobak@nvidia.com
-Subject: Re: [PATCH v4 0/7] PCI: Guard device accesses during reset recovery
-Message-ID: <ayO2wGVKedL8oW7a@stanley.mountain>
-References: <20261217091617.24097-1-icheng@nvidia.com>
+        Thu, 17 Dec 2026 02:19:03 -0800 (PST)
+From: Advait Dhamorikar <advaitd@mechasystems.com>
+To: Xavier Roumegue <xavier.roumegue@oss.nxp.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Advait Dhamorikar <advaitd@mechasystems.com>
+Subject: [PATCH] media: dw100: require 16-pixel width alignment for semiplanar formats
+Date: Thu, 17 Dec 2026 15:48:44 +0530
+Message-ID: <20261217101844.113854-1-advaitd@mechasystems.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,43 +100,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217091617.24097-1-icheng@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 05:16:10PM +0800, Richard Cheng wrote:
-> PCI state restoration may proceed even when a device is inaccessible.
-> Accessing the device in that state can cause additional errors,
-> including Downstream Port Containment (DPC), as observed during
-> MSI-X table restoration.
-> 
-> A PCI device may become inaccessible at any time for various reasons,
-> including surprise removal, power failure or DPC. Therefore, checking
-> device accessibility is inherently racy and can only be done on a
-> best-effort basis.
-> 
-> Reset and state restoration can fail independently. This series handles
-> the case for restoration failure, while leaving the reset part unchanged.
-> 
-> This patch series guards the restoration of PCI device state with
-> accessibility check and propagate the result so callers can decide
-> how to handle the situtiation by themselves.
-> 
-> The series is categorized in the following way:
-> 
-> Patch 1~2: Report inaccessible device and propagate the result
->            to the caller of restoration operation.
-> Patch 3: Pass restoration result to reset_done() and modify
->          the drivers without changing their behavior.
-> Patch 4~7: Modify the driver that will affect their original behavior
->            due to inaccessible device.
-> 
+The DW100 fails to process semiplanar input frames whose width is not a
+multiple of 16 pixels. With a 1640x1232 NV12 or NV16 input, as produced
+by the ISP for the 2x2 binned mode of an IMX219 sensor, every job aborts
+with an INT_ERR_X error interrupt. The same 1640x1232 input in YUYV
+format is processed correctly.
 
-Part way through reviewing these commits, I realized that maybe the
-cover letter explains the motivation and it does...  I guess it's fine.
-What's the story with the MSI-X table restoration?  That one mention
-that something occured is the only description we have of the bug...
+Report a 16-pixel width step for semiplanar formats, both in
+VIDIOC_ENUM_FRAMESIZES and when adjusting the format in try_fmt, and
+keep the 8-pixel step for packed formats.
 
-regards,
-dan carpenter
+Fixes: cb6d000fcaa6 ("media: dw100: Add i.MX8MP dw100 dewarper driver")
+Signed-off-by: Advait Dhamorikar <advaitd@mechasystems.com>
+---
+
+Tested on i.MX8MP Mecha Comet, rkisp1 -> dw100 path with an IMX219 sensor
+in its 1640x1232 binned mode, using libcamera. Without this patch, every
+frame triggers "dw100 32e30000.dwe: Interrupt error: 0x4" and the output
+is empty. With it, libcamera configures a 1632x1232 input and frames are
+processed without errors.
+
+ drivers/media/platform/nxp/dw100/dw100.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/nxp/dw100/dw100.c b/drivers/media/platform/nxp/dw100/dw100.c
+index 7787fdcdc67c..e5bb6777452b 100644
+--- a/drivers/media/platform/nxp/dw100/dw100.c
++++ b/drivers/media/platform/nxp/dw100/dw100.c
+@@ -37,6 +37,7 @@
+ #define DW100_MAX_H		3072u
+ #define DW100_ALIGN_W		3
+ #define DW100_ALIGN_H		3
++#define DW100_ALIGN_W_SP	4
+ 
+ #define DW100_BLOCK_SIZE	16
+ 
+@@ -755,6 +756,14 @@ static int dw100_enum_framesizes(struct file *file, void *priv,
+ 	fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
+ 	fsize->stepwise = dw100_frmsize_stepwise;
+ 
++	/*
++	 * The DW100 requires each input line to start on a 16-byte boundary.
++	 * Semi-planar formats have a line stride equal to the width, which
++	 * has to be a multiple of 16.
++	 */
++	if (fmt->reg_format != DW100_DEWARP_CTRL_FORMAT_YUV422_PACKED)
++		fsize->stepwise.step_width = 1UL << DW100_ALIGN_W_SP;
++
+ 	return 0;
+ }
+ 
+@@ -773,6 +782,7 @@ static int dw100_g_fmt_vid(struct file *file, void *priv, struct v4l2_format *f)
+ static int dw100_try_fmt(struct file *file, struct v4l2_format *f)
+ {
+ 	struct dw100_ctx *ctx = dw100_file2ctx(file);
++	struct v4l2_frmsize_stepwise stepwise = dw100_frmsize_stepwise;
+ 	struct v4l2_pix_format_mplane *pix = &f->fmt.pix_mp;
+ 	const struct dw100_fmt *fmt;
+ 
+@@ -782,8 +792,11 @@ static int dw100_try_fmt(struct file *file, struct v4l2_format *f)
+ 		pix->pixelformat = fmt->fourcc;
+ 	}
+ 
+-	v4l2_apply_frmsize_constraints(&pix->width, &pix->height,
+-				       &dw100_frmsize_stepwise);
++	/* Semi-planar formats require a 16-pixel width alignment. */
++	if (fmt->reg_format != DW100_DEWARP_CTRL_FORMAT_YUV422_PACKED)
++		stepwise.step_width = 1UL << DW100_ALIGN_W_SP;
++
++	v4l2_apply_frmsize_constraints(&pix->width, &pix->height, &stepwise);
+ 
+ 	v4l2_fill_pixfmt_mp(pix, fmt->fourcc, pix->width, pix->height);
+ 
+-- 
+2.56.1
 
