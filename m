@@ -1,104 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576224;
-	b=bkVEWiLFcqK7ZtXqi76a2gIViNYZ65jRk1ilJGixmZUs4Q113L3/5OtTCydwrCz7uHE3
-	 5G2n7yrKs3aBxAjXA7wf+ZetxZ/UaRKLi3YN6CvoZngmjCA84Ozhr1Gf51r+zHlskVg0H
-	 dyA+oymcMc7+07xTm9phH+yWo50kjWV4ZIquensRXjrqMYK6cZ1xHlKWZl39pSQO74BY/
-	 pbcjjXt1KIgO91nPV2E/N1tQq3lMat56xyCdGdlkBUV43Jw8XDEbIULWD2CZOOV1lvwnh
-	 qPdbtb9oKa3FOElYJgu2s+Ir90vaydt1Yah6Re8UFdQHKs9TQcR1TBESzuvltGonLvA==
+	t=1797576343;
+	b=CFoDxHlEIc5CmnPo7q/90ZgbZ1ObxleABfZFJRSIRZi2SsL0B9zvgPa/QijXjjAOlWxw
+	 avBjVTk7GTzt7kwPQ158XA53fZSS0+ASYQ31iQ1wOtZhb+O04Axq0io73yVNdi+dkHbSn
+	 Uu9TX2i01caw3rgQHtJGXx82OhdCRGlpYoAgaoQZ7LFGQMjcofUbA32OKp0WhZ2gj8hlj
+	 i1mc6rgE79jRQmVn20biQuQbYNk3OdKLIOuibP0VSrqZkYQHzk04dqaih3xbDvSPZqsXm
+	 i+V4beDULlNRw2344XJnCqUj2uQkiiqcd5a+8MLFLzxLK/Fq80/e8uT9SbxcsfbKSig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576224;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Be4JD9H7BxCCGizAkZXuj8vVDqYaGvqjKZ6fdeg8q0g=;
-	b=vfARDXwi6j/QZDyI9uIiCjvGcFCi4kqTp/+20pioDmxUhiNq9mafjULwvuqG5yT0iWPi
-	 S3K10BHWoiCtFR65u1jy+rBoR+AXqjN1RnyPNq9j1y6lz8GmPEaj9QDVfRw3VBbhemTks
-	 +JhG6eT6EFEZNeD6nYZcmLmFy6ma2eaecZpb/hRR47+Dj0cBGG946rDWGimFZWWNEiyp2
-	 fXFrJ0nGvI8tE/s8O86RNDyu66qmF6xfuEnpGB6oOfEHVlxSw+mQPD3qhT2x5dpqCQ+Sm
-	 bZsxo9/QT6pQpxv4lPZVltXWnsUdV7MEoQYAzCJbdI+CHDuh40RT8dWacv6bCA+eOLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576343;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:In-Reply-To:References:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=VW5Rs5f5tLaph0Jfprf+ZBrMGB3fProWpHxONAm553k=;
+	b=K2s2ftRby9Kj19ielIDfXdbUFYHRFYTq8T+pSpQw4tVM9FNkgWjg6mlzTfJU9TgPPPME
+	 +9lr6FALl8pq7H0lq4rKh1Kc9ifA5oK0oCn2H1rogR8x3ul0c9daE82IMNaj82qimiT1q
+	 +HBWzQZyp7IvqCUFoP+QxuI2Kvd8IGc4O5toXoKJ+AOoh6mcqVZ2G4QCq6u2qfTCcxcCN
+	 /qEFj+5/zJpjjpLOlGZW3hQf7FfjQDCAR2msBjQIq4UnqKgeGYjAge33CJPc1EkkTEBRS
+	 2NBfyaCcztdE95pnDOUDVZY26X7aNEBphtesAaKC0Ofm68FmEcQ2QvZ3VZryz+y3PpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=ILJsi4Au;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=WgXibGTL;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=MMQ7usDP;
+	arc=none smtp.remote-ip=125.209.209.16
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BA1606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24BA1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC2B9606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:45:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC2B9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=ILJsi4Au
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1754678c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:43:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797576222; x=1798181022; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Be4JD9H7BxCCGizAkZXuj8vVDqYaGvqjKZ6fdeg8q0g=;
-        b=ILJsi4AuZrHLmiwt72LA9DxCu935zoNpqwq+mW+sChhDuU4jm5N+Kx3Ykd9BSKr5XY
-         UuqraA9cchHenW88ENpiPgCLlsJlKTgpAauT7qTR+l4bub18F0YTKOaiYWGEVvRud1Jh
-         oWSVXgX0fMP8A862JwIIdj6PuVid+HjCENaru3QR9+NkkNGHMOa2q3nHcFaBgkEtcFIV
-         IVpowZKPPTfz86WetKvq6H0UwnEmPCXHcZwapvceNUkYnomklgSD9o2NQ95Z3PS5S/G3
-         DuFgs/xCwxDzDYERXV6k4MaqQbK1J6pIAOBCiqXYaBp/kEdCSEe/cdAQh5WJfwiVUkOC
-         o1mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576222; x=1798181022;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Be4JD9H7BxCCGizAkZXuj8vVDqYaGvqjKZ6fdeg8q0g=;
-        b=FRpz1I9wbbuf7hEmkP1IZC9YdrG5zTiuiV2SiTvOVh/ZAdioLZvlGYf1yJUcb/IYPj
-         0hj7/4vU9IK1Km5pYW9gVeGRifzN9YvY+gRszO+P1SiZFkgBErEppssfKnZOPVwrPz9W
-         mqU+VVuj+JNC+eo/DQs5An3tn2Mt+zgRCSzwS0RiZAR0/jk6mc8kcogMHCSLW7XdISKu
-         MTx8r6H3HcdtzCefl+KFtIJhevGWkGC9jWojGV96rVPEy39qhQyv7CcsuU/SNZMpJPhN
-         n0l9xWbNiisI4HyAOPk8KFhsGlbXWwZCVcMuYWjCJzJnWEu/fcqS08KDtLZwF8iNq2tv
-         IAxA==
-X-Forwarded-Encrypted: i=1; AL+hErF1yn9wKkt43wuJgoOfhNLoXqLmmjR9aNMXpMkdFadkIluWPe7Marfr0wwFeJOo+GcfDH3isM0Rh2vYHps=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEB32biFM+MCtTQ8mkr/jxZ0Vb+qeqHBT28/V5OvIjnIc6f7SYt
-	GLbJhSs+rjrur33itlcKtSKreCVw0MGBlBGamU1ZOQcKCgCi2NfDmUdh7qveL4cTX7bJFCO8kCl
-	1hHCvhrYJ
-X-Gm-Gg: AZFdTZcVoxnKZs7HL/sr+1qyp1Xxp5IxAHV4O2fIQkZ9oWBf5O6v9tE95znOSDmQlMH
-	IP3gHGr/6HdH9yOJH3KvAAbj5sicQMZ9JbehxmP6Da/KlgJ3ZXRGv1NtMQnPIZXHHeiHOl3mj0S
-	qcz9AVkLhkUnoh3MwTuF8BL0ZlI3IDEo43xzJw2KSoXClgPEemH1qYseeHw4fYv0rrkJBuLuHGW
-	8DbxujptiHummg7Qj7Km3HlOrQypRWWC/+58c6eBlmAB6tojp+V6mzzec5L13IpQ+OaxftNZmNx
-	+Bxkbh1iEy3yaW5n3dr7X5jtId2rhFAxYX/gZS/pd20YMZxA9z4JPVpY0CuFxBLhhPXVU+e4wXf
-	aLD1+d46rwTfv3Y59apnEU7ZsKZuyPJZcbHu72qGEkH+7XB51pm4HkznzeTAtJG2MbwRVVR5oOL
-	4Js5P/0SPtuFN+Jj1n3HGnecJvFDtRDAJ/y3I7SIDp1fkXFQVgh5Ii2HrktD/fBApdJL52rwpxw
-	Dj4v24Yq9CKEIWa5mFgze6Q0JoVRYVE62+nY4GgFiFLiJRvCs/4QjS89uPEQx7ciky9BlZBeddu
-	WmOPJysGl3iaIGgdAZSRrRYWRnunPtvAQETl2Rjmb6W+YnBMUYOK39rgLiOx+/KEw37bNBFJngz
-	9U4h15UQwYkCZpEa3KeCoWbAo9sFZUHRj
-X-Received: by 2002:a05:7301:37c4:b0:387:312c:1d5f with SMTP id 5a478bee46e88-38a84dab495mr1417529eec.21.1797576222092;
-        Thu, 17 Dec 2026 22:43:42 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a77fadeffsm7862022eec.29.2026.12.17.22.43.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:43:41 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Aaron Conole <aconole@ovn.org>,
-	Eelco Chaudron <echaudron@ovn.org>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	dev@openvswitch.org,
-	linux-kernel@vger.kernel.org,
-	co+8aaecb7730dc51f3@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: openvswitch: use skb_set_transport_header_careful() in check_iphdr()
-Date: Thu, 17 Dec 2026 23:43:38 -0700
-Message-ID: <20261218064338.469489-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=WgXibGTL;
+	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=MMQ7usDP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1797576333;
+	bh=HowdHInhF84MGeEvIB9cyvawOlIBC9Y5R2hRo6k9IbQ=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=WgXibGTLmkzFGmRGQl9BNFfmMecQiwMVBYXrA9GgeMoAI9oJnje9xRVy1IrLDvpaz
+	 YJYWkhHII+V+3Va5dSgsqSfiey1z0+zXyr2HyBDitcjI7KiSd3D5AEDRKMZGzpV2El
+	 5g00SAAAjLbzc4xHapWyI/4yIEK1SPW1eEscv+T30KwXKcQxMUWvi7H0KWBZ3rAkGz
+	 gKB5CvabSFycbBRZ4SRFyMTP/X1KjBDRe/cXs9EHwJ031gXt/tMXpaQ8VvF+w7ao9T
+	 4mZf169/0ZsHZP4FM3xkHpwAe42Nio+ZwaauI5OknZtd+n6GQQ6qFVOAeeoj5OhDhD
+	 hRdhtsTZ6nvZg==
+Received: from kr1-hmac-real-4 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id DUNAO7LJQOqKk-5YKZokIw
+  for <linux-kernel@vger.kernel.org>;
+  Fri, 18 Dec 2026 06:45:33 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1797576333; bh=HowdHInhF84MGeEvIB9cyvawOlIBC9Y5R2hRo6k9IbQ=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=MMQ7usDPhLamOXwYfs3ZTtMrT5XWXJkw4vHkgvISE6VYqvFcBpbQuuaOtACybbptB
+	 ot0Pz4Wrovgo08m4nQAqWe/e55180i3ep7fAU4hRKOB5A0xBDTcFWjhU7v7kPR+9Wy
+	 oB8rmq1bo+cRWc1iZpHQFeSBms1M6dLR0zOwbSxBs6UrPmXpQjuwO3rJqITC93edbB
+	 UWuVrgb8bo+5FYINtfnx52ALPzC6VsiP23X/Iv+ZvDSd09r48aEcYHAPdbTYPrKbLn
+	 +QJSRLmXIQohwUGZfciJFcQW1eeBU7joFMueJjgcvsjdtHsiPsTPUZIznfDg+5VVoz
+	 UKD5USxvOdkHw==
+X-Session-ID: eCMpSDH0TQO9nN6pkELNog
+X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: IqndFxblFqJZ+HmqKqvq+6E=
+Received: from [172.21.0.2] ([115.145.173.180])
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id eCMpSDH0TQO9nN6pkELNog
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 18 Dec 2026 06:45:33 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ Yangtao Li <frank.li@vivo.com>, Sergei Antonov <saproj@gmail.com>,
+ Hin-Tak Leung <htl10@users.sourceforge.net>, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] hfs/hfsplus: update the index key after inserting the
+ smallest key
+Date: Thu, 17 Dec 2026 09:24:57 +0900
+In-Reply-To: <c031d8db2888a85b08e6f386c4d2f86aa63d882f.camel@dubeyko.com>
+References: <cover.1797302738.git.kyuwon.cho@skku.edu>
+ <c031d8db2888a85b08e6f386c4d2f86aa63d882f.camel@dubeyko.com>
+Message-ID: <179746709772.4070357.12365738004690428673@skku.edu>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,55 +93,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-check_iphdr() computes its checks in unsigned int, so it cannot see
-skb_set_transport_header() truncate the 16-bit offset.
-Commit b9b77e243003 ("net: openvswitch: use
-skb_set_transport_header_careful() in parse_ipv6hdr()") converted the IPv6
-call site; this is the IPv4 one.
+Hi Slava,
 
-OVS_PACKET_CMD_EXECUTE builds a linear skb big enough to push
-skb->data - skb->head past U16_MAX, reached with a chain of
-OVS_ACTION_ATTR_POP_NSH plus OVS_ACTION_ATTR_RECIRC. The truncated offset
-points back into the skb's own headroom, and ovs_nat_update_key() reads
-udp_hdr(skb) there without re-validating, so OVS_KEY_ATTR_UDP returns
-uninitialised heap. The ovs genl ops are GENL_UNS_ADMIN_PERM, so an
-unprivileged user in its own netns can do this:
+On Wed, 2026-12-16 at 15:48 -0800, Viacheslav Dubeyko wrote:
+> Could you please explain for every patch the simple use-case
+> (reproduction path) that can show what is going wrong? I am trying to
+> follow to the long explanation but I still don't see the issue. If you
+> can simply explain how the issue can be reproduced by a simple command
+> sequence, then it will be much more clear.
 
-    head[08..0f] = 0xffff888016d5bd00
-    head[10..17] = 0xffff888016d5bd00
-    head[18..1f] = 0xffff888022151b00
-    head[20..27] = 0xffff88802219fa00
-    head[28..2f] = 0xffff888022d48700
+The sequences below need only coreutils, hfsprogs (mkfs.hfsplus,
+fsck.hfsplus) and, for the xattr case, attr. Run them as root in an
+empty directory. The volumes come from mkfs and see only ordinary
+writes; nothing is crafted.
 
-Use skb_set_transport_header_careful() and return -EPROTO, as
-parse_ipv6hdr() does. key_extract_l3l4() clears key->ip and key->ipv4
-before it inspects the error.
+Patch 1 (hfsplus)
 
-Cc: stable@vger.kernel.org
-Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
-Reported-by: co+8aaecb7730dc51f3@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
----
- net/openvswitch/flow.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Files B and C get 600 extents each, so the extents overflow tree has an
+index node above several leaves. After a remount, file A, created first
+and so with the smallest CNID, gets its first overflow extent record.
+That key sorts before every key in the tree, so it goes to the start of
+the first leaf, but the index key above that leaf is not updated, and
+later lookups of the record fail. The remount matters: the driver knows
+the parent of a leaf only after a lookup has gone through that leaf,
+and right after mount none has.
 
-diff --git a/net/openvswitch/flow.c b/net/openvswitch/flow.c
-index 5fbeb0cca9dc..46c26a693b95 100644
---- a/net/openvswitch/flow.c
-+++ b/net/openvswitch/flow.c
-@@ -201,7 +201,9 @@ static int check_iphdr(struct sk_buff *skb)
- 		     skb->len < nh_ofs + ip_len))
- 		return -EINVAL;
- 
--	skb_set_transport_header(skb, nh_ofs + ip_len);
-+	if (unlikely(!skb_set_transport_header_careful(skb, nh_ofs + ip_len)))
-+		return -EPROTO;
-+
- 	return 0;
- }
- 
--- 
-2.43.0
+  ap() { dd if=/dev/zero of=/mnt/hfs/$1 bs=64k count=1 oflag=append conv=notrunc status=none; }
+  truncate -s 256M hfsplus.img
+  mkfs.hfsplus hfsplus.img    # its data clump size is 64k
+  mkdir -p /mnt/hfs
+  mount -t hfsplus -o loop hfsplus.img /mnt/hfs
+  touch /mnt/hfs/A
+  for i in $(seq 600); do ap B; ap C; done
+  umount /mnt/hfs
+  fsck.hfsplus -n -f hfsplus.img
+  mount -t hfsplus -o loop hfsplus.img /mnt/hfs
+  for i in $(seq 10); do ap A || echo "append $i to A failed"; ap C; done
+  umount /mnt/hfs
+  fsck.hfsplus -n -f hfsplus.img
+  mount -t hfsplus -o loop hfsplus.img /mnt/hfs
+  cat /mnt/hfs/A > /dev/null
+  umount /mnt/hfs
 
+The first fsck reports "The volume untitled appears to be OK". Appends
+1-8 to A fit in its catalog record, append 9 adds the first overflow
+record, and append 10 has to find it. Without the patch:
+
+  dd: error writing '/mnt/hfs/A': No such file or directory
+  append 10 to A failed
+  ...
+  ** Checking extents overflow file.
+     Invalid index key
+  (3, 1)
+  ** The volume untitled was found corrupt and needs to be repaired.
+  cat: /mnt/hfs/A: Input/output error
+
+With the patch, all ten appends succeed, the second fsck reports the
+volume OK, and cat reads A.
+
+The attributes tree has the same problem. Here B gets 1000 xattrs, and
+after a remount A gets its first ones:
+
+  truncate -s 256M xattr.img
+  mkfs.hfsplus xattr.img
+  mkdir -p /mnt/hfs
+  mount -t hfsplus -o loop xattr.img /mnt/hfs
+  touch /mnt/hfs/A /mnt/hfs/B
+  for i in $(seq 1000); do setfattr -n user.b$i -v $i /mnt/hfs/B; done
+  umount /mnt/hfs
+  mount -t hfsplus -o loop xattr.img /mnt/hfs
+  for i in 1 2 3 4; do setfattr -n user.a$i -v $i /mnt/hfs/A; done
+  getfattr -d /mnt/hfs/A
+  umount /mnt/hfs
+  fsck.hfsplus -n -f xattr.img
+
+Without the patch, every setfattr returns 0 but getfattr prints
+nothing, and fsck reports:
+
+  ** Checking extended attributes file.
+     Keys out of order
+  (8, 1)
+
+With the patch, getfattr lists user.a1 to user.a4 and fsck reports the
+volume OK.
+
+Patch 2 (hfs)
+
+The same extents case on HFS. mkfs.hfsplus -h makes an HFS volume; on
+64M its data clump size is 6k. An HFS catalog record holds 3 extents,
+so append 4 adds A's first overflow record and appends 5 and 6 fail.
+
+  ap() { dd if=/dev/zero of=/mnt/hfs/$1 bs=6k count=1 oflag=append conv=notrunc status=none; }
+  truncate -s 64M hfs.img
+  mkfs.hfsplus -h hfs.img
+  mkdir -p /mnt/hfs
+  mount -t hfs -o loop hfs.img /mnt/hfs
+  touch /mnt/hfs/A
+  for i in $(seq 200); do ap B; ap C; done
+  umount /mnt/hfs
+  fsck.hfsplus -n -f hfs.img
+  mount -t hfs -o loop hfs.img /mnt/hfs
+  for i in $(seq 6); do ap A || echo "append $i to A failed"; ap C; done
+  umount /mnt/hfs
+  fsck.hfsplus -n -f hfs.img
+  mount -t hfs -o loop hfs.img /mnt/hfs
+  cat /mnt/hfs/A > /dev/null
+  umount /mnt/hfs
+
+The first fsck reports the volume OK. Without the patch:
+
+  dd: error writing '/mnt/hfs/A': No such file or directory
+  append 5 to A failed
+  dd: error writing '/mnt/hfs/A': No such file or directory
+  append 6 to A failed
+  ...
+  ** Checking extents overflow file.
+     Invalid index key
+  (3, 1)
+  ** The volume untitled was found corrupt and needs to be repaired.
+  cat: /mnt/hfs/A: Input/output error
+
+With the patch, all six appends succeed, fsck reports the volume OK,
+and cat reads A.
+
+I ran these on the hfs for-next base of the series (6ff40fdfc7e4) and on
+mainline (741be8d29b7e) with the outputs above, and on for-next with
+the series applied, where all three are clean.
+
+Kyuwon
