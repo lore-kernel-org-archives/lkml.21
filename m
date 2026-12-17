@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509885;
-	b=EAvVC87G3kUIE99kiED3xM+QDm2LKBoIJv1sA8jAuapVSKDW+ktGM23aU2j1/78zZLvB
-	 pcpaOFcAgDr0PgDbz1KIdnPYnSO9z5G2qZLev+BK0k2p4cB2awBr6J0nKg53GBaC0Zg7X
-	 MjGpq0icu84Lqzky9pGLThJQi2/+hFgvG86AEjG2mabRZ940MPUn4p1XpekEWi3i9XBYo
-	 BPDbtjMqvptDu+Z95mnCwGZ46Yhng2e6QgGkjbP54dYM3vE9I5JaVIiONw97hDEeEnJq1
-	 82RUFF9GkPMUamlPOq1dvNgyckpY5TY9rpT60BmylBm5E8HhIE2EjJDQVVRFoW1RS3g==
+	t=1797509896;
+	b=0BUA4y8glPxiP7l5Z/12cwfnYYywh2CZza/TivX8E7kxmv3pABS4kbrXfOlhGL7xYLjl
+	 HIv9LXDNhNEN3toO3ngZTjkYIobgpNZcNQ53wHLMD1D+gWJipJv8jjJ9TY9ZwJR1QvE+b
+	 D1o1BwvmVCwLtfnM41g1a4yq5ytcdO9rg3LR+VJeu8FuAkcx6zlwmnDDim+LMK5G2RLIT
+	 hkGcD4tY2Ohoy505VqTwMc9wwTroTpkHemGKVQGaGp8SfaopKwRawJX7xNKAkwUL/KDu4
+	 A362HsEDjcof0NWBlvcAad6iaXLNyAcY905yrDUCacfrfRg9mIk/ChCGX9kkT7zyXsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509896;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=j71YPCG0gFuk+kPurTfnUKer/f5wlo2O0KPp+xovltg=;
-	b=47ejh9TRguZFDiI6+fl6Rw69BTt3xH8K/I3Ae98pHXgBZc3BUq6nTe1tM2mL6YdXYdsn
-	 cu6jly0X20AW8FwTKyIknJ2TOdyvcACbhoAvBPRhYpw9xgHR+zZRyefjn1o84PmKIml5M
-	 DyhYAfvVSFf0U28+Jc5jntVZ+i6KEFTwdpUr9DrmuGsl7WBNaZ/X50pLIrNJExoL+09Si
-	 r4qP8DYR/oj3Jkzk2FORDbnEwHDoait57NBi/lPSHbikzuY1S1o5vTjoymk+kyMo3QkkK
-	 BsOk74S8djh8C18+z+ogV5vA+NTyuzlTzcxB+sedKipXnBjzE7glPfVYEzD7NahNQ7w==
+	bh=0bhH0sx4q16fAC5oSIn1coOn1nFiMoNaPHU0/qrbNF8=;
+	b=q8Vo1JiYVUwFlIr92vWnvSZERDoc5iXWBCOzr4ORVJE6/poycqdehWh1YwWIVUbQpSNX
+	 prCkESINADxoiYYdlrBvGrdnGVlyk6+sqzjBeJiRrI7/nGHOXywAvMQA5mOm1w3GOSr3c
+	 B7g3glzjt1pwNaYa2X54Ky2BJ1NKFHbAP3NKzBreJ/7K1CAYZ19E1s2hawygWmFSfUovL
+	 3svqcIBWUqOU+noEZMd03X2Zo/g/+4tWgZBhQrExS37Ceqjz8mv8BVjFoQeQuQ93WFk7b
+	 3GbBt1CN5dF06c32xWAb44iNb94RLTMx/3jKIET0hjjIb4XeGqf9ZYq7WBN2YA8unFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JYrPWgi4;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyvy9Obz;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B856E606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B856E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609ED606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:18:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 609ED606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JYrPWgi4
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso359070a12.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:18:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyvy9Obz
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1b586179dso399132a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:18:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797509884; x=1798114684; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797509896; x=1798114696; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j71YPCG0gFuk+kPurTfnUKer/f5wlo2O0KPp+xovltg=;
-        b=JYrPWgi4BZTDz2PpOmyN0AUeMkhz3LhdM89xBWL8jzSD/3QRvK6KYWc6s8Q8ejkP/r
-         i6mjJdO6JqK0dTJGlzu4tAsDwg4UzUMeqBE/kbsE0UpW2p11+yQax07o97oM3D8VVzwe
-         lX6hkEn5eS3qbFdncUSAcUAMLF+QFCED6/Mze+uYWdPk135vGVeKUDvZVSiapfRoM6Wl
-         GAXqhNH3dzVi7fFJTJ7UMYIGR62QasCjI4XvOn2p29GxxTgSIU/d6tTr1wAmymg10bcF
-         Vvu1wQdCOeTdz3IimjLL2BoUiZp+KQp6B61xl62zNjW0vBjwalzezNO6v+0R0FoELX9v
-         zeKQ==
+        bh=0bhH0sx4q16fAC5oSIn1coOn1nFiMoNaPHU0/qrbNF8=;
+        b=dyvy9ObzEcisLAVOpxsBLX7LiJVob3Y8J8cfFVSco9bYB19//58b/araqek8aYK6Jw
+         i0PJajHX2PfcLKk6Vylq+hN87dr21qazDI8h95KAai0xYKo5ywTTaLK3XlGLUoYt+Juk
+         xIX0fHh5s63f1d/O+PKTt/Y/URS2m/TKcFLhAt/exVvk/ZT2uOMigJoJaxxbn9OEP/g/
+         uVvBrEwbTjkcjCVgftSDbItdSnGFVPZ+CaBG2W8GZlJLLYJONlysCSE1y+4WA9VCwROe
+         A5yLoH8iRRy44FRJQ2KcXIwk1VS46WcbpgqSFLEiTEJg10LE59iIqZzvC/7fSZag4Kr8
+         6koA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797509884; x=1798114684;
+        d=1e100.net; s=20260707; t=1797509896; x=1798114696;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=j71YPCG0gFuk+kPurTfnUKer/f5wlo2O0KPp+xovltg=;
-        b=Ndd2OcndlBXUFn4vlTSQyYYqQRgXL+wdxIWFz3xMSVJXzR4tXbjZSXpPieH4UFhOoN
-         AkrUm9UMLRPiB9nETTdHrTNES2qy5yXiyXiJxkcjX9IWW3+U9bQs0wXqMdpV/zMsH4Ru
-         0oz4ew/h59T+Svl3Npe0Mw1O5K8oaNxHr7xECX29qAINSuossUkGCltZEYNZU9xYsGYA
-         PyoiI2D2F6UBia+QoSK7Tl/6Lm3yJ7wGQbdEbJvcxI0PoQOrcu/N/R7WcU3MK3nsgJK3
-         n27+S2Z4RbMlY/jcP0GqQu2qbEmGg4Z2ygc3eViT/FV/znidWolW1U4s8N3UycOvyU/5
-         ZntA==
-X-Gm-Message-State: AB4q+uEZ7QSN+zcR27IhXwDk6c0+I1Pi2lr0AN1DTdi3Epc65x5up+62
-	nX9OI/D/tFLLbf2WxdlpqolZnbh/86eMtPrtgE4OSXbz5q7SNybBkhDG
-X-Gm-Gg: AZFdTZet8NG1udOxQmHqX25Ptld4zfyJoZ/es4h5XU0Qjt/BFxlClENK7hKXThbFs02
-	2FBbPe/1GeXSXnpg4m71Q2+4zJZUocttKxPju833xmdUqV021qBCIU+tSsd67DKbERi3uM7AenC
-	WU5R4nG+A6FCviOD2+IAqyA7EvpTZegq1makTwmEhlWSGFmUZMRMX6Z0NgT3q3wV02pM+vlPvBr
-	npn2vzo9KgY99qpG3cdtGMbl43kmUdRc067Jv+jmmiZWFTPFmCSs3AkIzUyFG51V5HgrQVnEER9
-	3HPvSYShWpLDJbOyvAqJZiOE+3NhRtNpr5zV42UANn21S1fcl4tBo++xABKRjT60kClFbkRFi39
-	Alqf0650pcdcnOTgs2NSqz0mJMj7d85tvIm6ahRS826P8IONyJ8DrQsHUs5YcFxyWGkUhS8ZqMK
-	dpdxmkaBBKSrXVDwSg5iVwEImteGF9McSRYMTFQSgdMslSJwPYthbwutBrt5SNvArAMNK2TGHtA
-	qUrvjQfjZXZyVBu00YFG9JbsJe1p66c04k4ZrHnkdXQgso+yTvY8MijlgFCqFbD8Q8Zv6ggzLN0
-	RbQGLrKfGPNO1FKWFdaXU4HR5b8BEXpP8NghkI9N8g==
-X-Received: by 2002:a05:6a20:b798:b0:3ee:afb6:c3c2 with SMTP id adf61e73a8af0-429eac967a5mr951101637.71.1797509884030;
-        Thu, 17 Dec 2026 04:18:04 -0800 (PST)
+        bh=0bhH0sx4q16fAC5oSIn1coOn1nFiMoNaPHU0/qrbNF8=;
+        b=bxDCfk7kloBvg/xAWXrzpsGAjepG1evyUR+TgG7aujsEnZBHNUhp0BixOglPTdge/5
+         8rXVsxXuE7Blzp9YOzJKecyBcdZIfMtRGJ25p4NUBEQmpyDaLadtLYfE/lv3aGTl8okN
+         3UAXXDzahEJWuUPDJ4GOpmCZ+dukms5l8yeA5x+IZxZgun+QZrEG59YgXtMtQGyGrLpM
+         azIKRXVpBdgS6ZvaMG1DA9rUizPM2rX7SaZ3PC6ERJJVSHweEMAuoLIUtZFEQEF0Y39d
+         j6Pj2CxcU4we2HWkkUr52ArmGn2TwxMKBDR+0fM/mQmviGXvUs95lRBvcIShW1wgrTT0
+         NuVg==
+X-Gm-Message-State: AB4q+uGb3eCY9F5WDE4+8ddKnIT6mfzfQRi53OhUWP4ksvIVDo/mLqa3
+	mOkPd6faEDXTWxhAzUTblED8geMi1+upiFrXwseSPEX1pgGDOdZKpww4
+X-Gm-Gg: AZFdTZfDQuEemOTNtI87YGA/acTR0tM2Bmedl21jHDYpL83xXA9szR8DwXoC8BQijsN
+	xq4R6ddFfGTzAObJjUDR+5BeLtyj05e/fc/k6KHwd6/AuE4BHRqF85SiU8AIsGpaf4xosAKUa0r
+	osJGRFJMnzHeZZEFIgEb3xGM4zvyRdkie0SFCM5s6iDrQEq5KrX74xAdN34TmQF8OXrswtt2e42
+	leoJj12IPucsY3Wy4OVHf4NQq2e4yn+8bpXAgl3vEFwJ24cE2pQwndChfCSzjzXqEkM1XlMYkEI
+	T1yFz5Cc/+YpcNgcJ9pvIVdA4uprCcncaMT5WoEuHveUKVRWkSDT52jyIkrzc9/0DlUMgfDNVwr
+	MDrJA21BzNYNaz4xpK9oDIfM0Z6VqazUgXinpbLE+65Qpamjhzok/DNAIGmbmPrEfXE123WW/H9
+	6QGFg5yEKcRZG/gqDx1q/BqFWlYmfVHcUdLEleu3e1RYIq9BYAUIk8TTsdZgO990RjtNIuJxxrr
+	gCsUsRwe921wuZPboOQbyWVhPkfE4QsWTCSF0PhBtVIcleOrHjYhBhWD06UBchkVmJfG6tDWPLa
+	4Pdd1be4vjxqWUHOEUZXjpvlEmyAXI2517JoYZV/KA==
+X-Received: by 2002:a05:6300:2795:10b0:42a:1a3e:6467 with SMTP id adf61e73a8af0-42a1a3e6636mr734667637.27.1797509895629;
+        Thu, 17 Dec 2026 04:18:15 -0800 (PST)
 Received: from [30.26.58.38] ([119.147.10.200])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d88esm6111913a12.1.2026.12.17.04.17.53
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d88esm6111913a12.1.2026.12.17.04.18.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:18:03 -0800 (PST)
+        Thu, 17 Dec 2026 04:18:15 -0800 (PST)
 From: Olice Zou <zoucaox@gmail.com>
 X-Google-Original-From: Olice Zou <olicezou@tencent.com>
-Date: Thu, 17 Dec 2026 20:17:04 +0800
-Subject: [PATCH RFC 3/5] mm: thp: partial: support transfer to huge pmd
+Date: Thu, 17 Dec 2026 20:17:05 +0800
+Subject: [PATCH RFC 4/5] mm: thp: partial: support deferred split of
+ partial huge
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,8 +94,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-partial-huge-v1-3-9a3fbb223444@tencent.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-partial-huge-v1-4-9a3fbb223444@tencent.com>
 References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
 In-Reply-To: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
 To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -122,263 +123,157 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  linux-trace-kernel@vger.kernel.org, Olice Zou <olicezou@tencent.com>
 X-Mailer: b4 0.15.2
 
-Add the partial map and unmap refcount. When the partial mappings reach
-the huge pmd condition, transfer them into a huge pmd using a lazy TLB
-flush.
+Add TTU_SPLIT_PARTIAL_PMD in the anon walk. It splits the partial huge
+page and clears the anon map in rmap_walk_anon().
 
 Signed-off-by: Olice Zou <olicezou@tencent.com>
 ---
- include/linux/huge_mm.h |   3 ++
- mm/huge_memory.c        | 130 +++++++++++++++++++++++++++++++++++++++++++++---
- mm/memory.c             |   8 ++-
- mm/rmap.c               |  11 +++-
- 4 files changed, 144 insertions(+), 8 deletions(-)
+ include/linux/huge_mm.h |  1 +
+ include/linux/rmap.h    |  3 +++
+ mm/huge_memory.c        | 52 +++++++++++++++++++++++++++++++++++++++++++++++--
+ mm/rmap.c               |  9 +++++++++
+ 4 files changed, 63 insertions(+), 2 deletions(-)
 
 diff --git a/include/linux/huge_mm.h b/include/linux/huge_mm.h
-index eac7e1f7ee25..917d4a2279e1 100644
+index 917d4a2279e1..9d17dcbf8a93 100644
 --- a/include/linux/huge_mm.h
 +++ b/include/linux/huge_mm.h
-@@ -357,6 +357,9 @@ extern void split_partial_thp_pmd(struct mm_struct *mm, struct vm_area_struct *v
- 			   pmd_t *pmd, unsigned long addr);
- extern int clear_partial_huge_pmd_lock(struct mm_struct *mm, struct vm_area_struct *vma,
- 		 pmd_t *pmd, unsigned long addr, bool locked);
-+extern void partial_thp_dec_faulted(struct folio *folio);
-+extern long partial_thp_faulted_count(struct folio *folio);
-+extern void partial_thp_faulted_sub(long val, struct folio *folio);
- static inline bool thp_partial_vma_allowable(struct vm_area_struct *vma,
- 				       vm_flags_t vm_flags,
- 				       unsigned long tva_flags,
+@@ -349,6 +349,7 @@ unsigned long thp_vma_allowable_orders(struct vm_area_struct *vma,
+ }
+ 
+ #ifdef CONFIG_PARTIAL_THP
++extern void partial_thp_remap_clear(struct folio *folio, struct vm_area_struct *vma, unsigned long address);
+ extern int zap_partial_thp_pmd(struct mm_struct *mm, struct vm_area_struct *vma,
+ 			pmd_t *pmd, unsigned long addr);
+ extern vm_fault_t create_partial_huge_pmd(struct vm_fault *vmf);
+diff --git a/include/linux/rmap.h b/include/linux/rmap.h
+index c4a307ee0b9d..1c9b0f0994a7 100644
+--- a/include/linux/rmap.h
++++ b/include/linux/rmap.h
+@@ -102,6 +102,9 @@ enum ttu_flags {
+ 					 * do a final flush if necessary */
+ 	TTU_RMAP_LOCKED		= 0x80,	/* do not grab rmap lock:
+ 					 * caller holds it */
++#ifdef CONFIG_PARTIAL_THP
++	TTU_SPLIT_PARTIAL_PMD	= 0x100,	/* split partial PMD if any */
++#endif
+ };
+ 
+ #ifdef CONFIG_MMU
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index dcc5c5df69cf..cd8faf9dd5ee 100644
+index cd8faf9dd5ee..2fffa1b471bb 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -5431,14 +5431,17 @@ static inline long partial_thp_inc_faulted(struct folio *folio)
- 	return atomic_long_inc_return(partial_thp_faulted_ptr(folio));
- }
+@@ -3680,6 +3680,11 @@ static int unmap_folio(struct folio *folio)
+ 	if (folio_test_pmd_mappable(folio))
+ 		ttu_flags |= TTU_SPLIT_HUGE_PMD;
  
--void partial_thp_dec_faulted(struct folio *folio)
-+long partial_thp_faulted_count(struct folio *folio)
- {
--	atomic_long_dec(partial_thp_faulted_ptr(folio));
-+	return atomic_long_read(partial_thp_faulted_ptr(folio));
- }
- 
--long partial_thp_faulted_count(struct folio *folio)
-+void partial_thp_dec_faulted(struct folio *folio)
- {
--	return atomic_long_read(partial_thp_faulted_ptr(folio));
-+	if (partial_thp_faulted_count(folio) == 0)
-+		WARN_ON_ONCE(1);
++#ifdef CONFIG_PARTIAL_THP
++	if (folio_test_partial_thp(folio))
++		ttu_flags |= TTU_SPLIT_PARTIAL_PMD;
++#endif
 +
-+	atomic_long_dec(partial_thp_faulted_ptr(folio));
+ 	/*
+ 	 * Anon pages need migration entries to preserve them, but file
+ 	 * pages can simply be left unmapped, then faulted back on demand.
+@@ -5449,6 +5454,46 @@ void partial_thp_faulted_sub(long val, struct folio *folio)
+ 	return atomic_long_sub(val, partial_thp_faulted_ptr(folio));
  }
  
- void partial_thp_faulted_sub(long val, struct folio *folio)
-@@ -5680,6 +5683,112 @@ int clear_partial_huge_pmd_lock(struct mm_struct *mm, struct vm_area_struct *vma
- 	return addr;
- }
- 
-+vm_fault_t partial_meta_transfer_huge(struct vm_fault *vmf, struct folio *folio, pte_t *pte_base, spinlock_t *ptl)
++/**
++ * partial_thp_remap_clear
++ *
++ * need pte_lock to clear pte0.
++ */
++void partial_thp_remap_clear(struct folio *folio, struct vm_area_struct *vma, unsigned long address)
 +{
-+	spinlock_t *pmd_ptl;
-+	pmd_t pmd_entry;
-+	pgtable_t pgtable;
-+	int j;
-+	int bad = 0;
-+	unsigned long pmd_start = vmf->address & HPAGE_PMD_MASK;
-+	int index = (vmf->address - pmd_start) >> PAGE_SHIFT;
-+	pte_t *pte_check = pte_base - index; /* point to pte0 */
-+	struct vm_area_struct *vma = vmf->vma;
 +	struct mm_struct *mm = vma->vm_mm;
++	pte_t *pte0;
++	unsigned long pmd_start = address & HPAGE_PMD_MASK;
++	spinlock_t *pte0_ptl;
 +
-+	pmd_ptl = pmd_lockptr(mm, vmf->pmd);
-+	if (!spin_trylock(pmd_ptl)) {
-+		pte_unmap_unlock(pte_base, ptl);
-+		return 0;
-+	}
++	pmd_t *pmd = mm_find_pmd(vma->vm_mm, address);
 +
-+	/* Re-verify PMD is not huge (another thread may have collapsed) */
-+	if (pmd_trans_huge(*vmf->pmd)) {
-+		spin_unlock(pmd_ptl);
-+		pte_unmap_unlock(pte_base, ptl);
-+		return 0;
-+	}
++	if (!pmd)
++		return;
 +
-+	/* Lock folio for rmap transition */
-+	if (!folio_trylock(folio)) {
-+		spin_unlock(pmd_ptl);
-+		pte_unmap_unlock(pte_base, ptl);
-+		return 0;
-+	}
++	clear_partial_huge_pmd_lock(mm, vma, pmd, address, false);
 +
-+	/* Verify all 512 PTEs are present and belong to the same folio */
++	pte0 = pte_offset_map_lock(mm, pmd, pmd_start, &pte0_ptl);
++	if (pte0) {
++		pte_t pte0_val = ptep_get(pte0);
 +
-+	for (j = 0; j < HPAGE_PMD_NR; j++) {
-+		pte_t pteval = ptep_get(pte_check + j);
++		if (!pte_none(pte0_val) && !pte_present(pte0_val)) {
++			//swp_entry_t entry = pte_to_swp_entry(pte0_val);
++			softleaf_t entry = softleaf_from_pte(pte0_val);
 +
-+		if (!pte_present(pteval) ||
-+			page_folio(pfn_to_page(pte_pfn(pteval))) != folio) {
-+			pr_debug("collapse_partial_thp: verify failed j=%d pte=%lx present=%d folio_match=%d faulted=%ld pmd=%lx partial=%d\n",
-+				j, pte_val(pteval), pte_present(pteval),
-+				pte_present(pteval) ? (page_folio(pfn_to_page(pte_pfn(pteval))) == folio) : 0,
-+				partial_thp_faulted_count(folio), pmd_val(*vmf->pmd), pmd_partial_thp(*vmf->pmd) ? 1 : 0);
-+			bad++;
++			if (softleaf_is_thp_partial(entry)) {
++				struct page *page0 =
++					pfn_to_page(swp_offset(entry));
++				folio_remove_rmap_pte(folio, page0, vma);
++				pte_clear(mm, pmd_start, pte0);
++				folio_put(folio);
++			}
 +		}
++		pte_unmap_unlock(pte0, pte0_ptl);
 +	}
 +
-+	if (bad) {
-+		pr_debug("collapse_partial_thp: %d/%d bad PTEs, aborting\n",
-+			bad, HPAGE_PMD_NR);
-+		folio_unlock(folio);
-+		spin_unlock(pmd_ptl);
-+		pte_unmap_unlock(pte_base, ptl);
-+		return 0;
-+	}
-+
-+	pgtable = pmd_pgtable(*vmf->pmd);
-+
-+	/* Remove PTE-level rmap for all 512 pages */
-+	folio_remove_rmap_ptes(folio, &folio->page, HPAGE_PMD_NR, vma);
-+
-+	/*
-+	 * partial_meta_fault sets PageAnonExclusive on each PTE-mapped
-+	 * subpage.  folio_remove_rmap_ptes() does not clear it; stale flags
-+	 * on tail pages survive promote and cause do_wp_page() to REUSE
-+	 * instead of COW after fork + split.
-+	 */
-+	for (j = 0; j < HPAGE_PMD_NR; j++)
-+		ClearPageAnonExclusive(folio_page(folio, j));
-+
-+	folio_clear_partial_thp(folio);
-+	/* Adjust refcount: 512 PTE refs → 1 PMD ref */
-+	folio_ref_sub(folio, HPAGE_PMD_NR - 1);
-+
-+	/* Deposit pgtable and install huge PMD */
-+	pgtable_trans_huge_deposit(mm, vmf->pmd, pgtable);
-+	pmd_entry = folio_mk_pmd(folio, vma->vm_page_prot);
-+	pmd_entry = maybe_pmd_mkwrite(pmd_mkdirty(pmd_entry), vma);
-+	folio_add_anon_rmap_pmd(folio, &folio->page, vma, pmd_start,
-+				RMAP_EXCLUSIVE);
-+	set_pmd_at(mm, pmd_start, vmf->pmd, pmd_entry);
-+	update_mmu_cache_pmd(vma, pmd_start, vmf->pmd);
-+
-+	/*
-+	 * The deposited PTE page is not walked once the huge PMD is live.
-+	 * Clear stale entries so a later split withdraw sees empty slots
-+	 * (__split_huge_pmd_locked expects pte_none).
-+	 */
-+	for (j = 0; j < HPAGE_PMD_NR; j++)
-+		pte_clear(mm, pmd_start + ((unsigned long)j << PAGE_SHIFT),
-+			  pte_check + j);
-+
-+	/* Release: pte_lock first, then pmd_lock */
-+	spin_unlock(ptl);
-+	pte_unmap(pte_base);
-+	spin_unlock(pmd_ptl);
-+
-+	folio_unlock(folio);
-+
-+	/* lazy flush tlb*/
-+	inc_mm_tlb_gen(mm);
-+
-+	return 0;
 +}
 +
- vm_fault_t partial_meta_fault(struct vm_fault *vmf, bool is_swap)
- {
- 	struct vm_area_struct *vma = vmf->vma;
-@@ -5692,7 +5801,7 @@ vm_fault_t partial_meta_fault(struct vm_fault *vmf, bool is_swap)
- 	pte_t pte0;
- 	spinlock_t *ptl;
- 	swp_entry_t swp_entry;
--	int index;
-+	int index, faulted;
+ /**
+  * split_partial_thp_pmd - Split a partial THP folio in-place into order-0 pages.
+  *
+@@ -6013,10 +6058,9 @@ vm_fault_t create_partial_huge_pmd(struct vm_fault *vmf)
+ 	page = folio_page(folio, 0);
  
- 	pmd_start = vmf->address & HPAGE_PMD_MASK;
- 	index = (vmf->address - pmd_start) >> PAGE_SHIFT;
-@@ -5798,8 +5907,17 @@ vm_fault_t partial_meta_fault(struct vm_fault *vmf, bool is_swap)
- 					RMAP_EXCLUSIVE);
- 	set_pte_at(vma->vm_mm, vmf->address, index_pte, entry);
- 	add_mm_counter(mm, MM_ANONPAGES, 1);
-+	faulted = partial_thp_inc_faulted(folio);
- 	update_mmu_cache_range(vmf, vma, vmf->address, index_pte, 1);
+ 	folio_add_new_anon_rmap_pte_partial(folio, page, vma,
+-						pmd_start, pmd_start);
++					pmd_start, pmd_start);
+ 	folio_add_lru_vma(folio, vma);
  
-+	/*
-+	 * All 512 pages faulted in? Try to collapse to huge PMD right now
-+	 * while still holding pte_lock. This avoids the race window that
-+	 * exists if we release pte_lock first.
-+	 */
-+	if (faulted == HPAGE_PMD_NR)
-+		return partial_meta_transfer_huge(vmf, folio, index_pte, ptl);
+-
+ 	swp_entry = make_thp_partial_private_entry(page_to_pfn(page));
+ 	entry0 = swp_entry_to_pte(swp_entry);
+ 
+@@ -6038,6 +6082,10 @@ vm_fault_t create_partial_huge_pmd(struct vm_fault *vmf)
+ 
+ 	spin_unlock(vmf->ptl);
+ 
++	/* Enqueue for deferred_split_shrinker so memory pressure can split
++	 * the partial THP back to order-0 pages for individual reclaim */
++	deferred_split_folio(folio, true);
 +
- 	pte_unmap_unlock(pte_base, ptl);
- 
  	return 0;
-@@ -5913,7 +6031,7 @@ vm_fault_t create_partial_huge_pmd(struct vm_fault *vmf)
- 	 * The partial flag on PMD lets do_anonymous_page's mTHP path
- 	 * detect this is a partial THP and bail out (goto release).
- 	 */
--	new_pte->__folio_index = (void *)folio;
-+	new_pte->__folio_index = (long unsigned int)folio;
- 	mm_inc_nr_ptes(mm);
- 	smp_wmb(); /* make pte0 write visible before PMD */
- 	pmd_populate_partialthp(mm, vmf->pmd, new_pte);
-diff --git a/mm/memory.c b/mm/memory.c
-index 2237462f2c9b..094dd709bc0f 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -1793,6 +1793,12 @@ static __always_inline void zap_present_folio_ptes(struct mmu_gather *tlb,
- 		/* We don't need up-to-date accessed/dirty bits. */
- 		clear_full_ptes(mm, addr, pte, nr, tlb->fullmm);
- 		rss[MM_ANONPAGES] -= nr;
-+#ifdef CONFIG_PARTIAL_THP
-+		if (folio_test_partial_thp(folio)) {
-+			partial_thp_faulted_sub(nr, folio);
-+			WARN_ON(partial_thp_faulted_count(folio) < 0);
-+		}
-+#endif
- 	}
- 	/* Checking a single PTE in a batch is sufficient. */
- 	arch_check_zapped_pte(vma, ptent);
-@@ -2170,7 +2176,7 @@ static inline unsigned long zap_pmd_range(struct mmu_gather *tlb,
- #ifdef CONFIG_PARTIAL_THP
- 		} else if (pmd_partial_thp(*pmd)) {
- 			// clear partial thp and go to zap pte
--			zap_partial_thp_pmd(tlb->mm, vma, pmd, addr);
-+			clear_partial_huge_pmd_lock(vma->vm_mm, vma, pmd, addr, true);
- #endif
- 		} else if (pmd_none(*pmd)) {
- 			if (details && details->single_folio)
+ 
+ out_free1:
 diff --git a/mm/rmap.c b/mm/rmap.c
-index 79ba99efb2c8..bd449404a56a 100644
+index bd449404a56a..a61720a7ace6 100644
 --- a/mm/rmap.c
 +++ b/mm/rmap.c
-@@ -2377,6 +2377,10 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
- 			}
+@@ -2485,6 +2485,11 @@ static bool try_to_migrate_one(struct folio *folio, struct vm_area_struct *vma,
+ 	if (flags & TTU_SYNC)
+ 		pvmw.flags = PVMW_SYNC;
  
- 			goto finish_unmap;
 +#ifdef CONFIG_PARTIAL_THP
-+		} else if (folio_test_partial_thp(folio)) {
-+			partial_thp_dec_faulted(folio);
++	if (flags & TTU_SPLIT_PARTIAL_PMD)
++		partial_thp_remap_clear(folio, vma, address);
 +#endif
- 		} else {
- 			/*
- 			 * This is a locked file-backed folio,
-@@ -2766,8 +2770,13 @@ static bool try_to_migrate_one(struct folio *folio, struct vm_area_struct *vma,
++
+ 	/*
+ 	 * For THP, we have to assume the worse case ie pmd for invalidation.
+ 	 * For hugetlb, it could be much worse if we need to do pud
+@@ -2809,7 +2814,11 @@ void try_to_migrate(struct folio *folio, enum ttu_flags flags)
+ 	 * TTU_SPLIT_HUGE_PMD, TTU_SYNC, and TTU_BATCH_FLUSH flags.
+ 	 */
+ 	if (WARN_ON_ONCE(flags & ~(TTU_RMAP_LOCKED | TTU_SPLIT_HUGE_PMD |
++#ifdef CONFIG_PARTIAL_THP
++					TTU_SYNC | TTU_BATCH_FLUSH | TTU_SPLIT_PARTIAL_PMD)))
++#else
+ 					TTU_SYNC | TTU_BATCH_FLUSH)))
++#endif
+ 		return;
  
- 		if (unlikely(folio_test_hugetlb(folio)))
- 			hugetlb_remove_rmap(folio);
--		else
-+		else {
- 			folio_remove_rmap_pte(folio, subpage, vma);
-+#ifdef CONFIG_PARTIAL_THP
-+			if (folio_test_partial_thp(folio) && pte_present(pteval))
-+				partial_thp_dec_faulted(folio);
-+#endif
-+		}
- 		if (vma_test_any_mask(vma, VMA_LOCKED_MASK))
- 			mlock_drain_local();
- 		folio_put(folio);
+ 	if (folio_is_zone_device(folio) &&
 
 -- 
 2.34.1
