@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508999;
-	b=3o+invHLXpxMbuO1VKlQv/6jNgJ48PQzHLq2HFqAjgUE/l0D9k8QOAV9OICDxQJYEcno
-	 WqsKmJD41g+pYlrzcUg/3AIgpv97Blz1gSqunhZBO8Rh1kqMQfEd+kGFW9hodvSBfdQBz
-	 w1EFh05rLAAUKf1GjypcNcwgSFbuIFiUiTBtKUE5sdL1VcGMj6rjRJ99BvvWWVek8dGvl
-	 uxYZoUbQ3QonieCTy5nNmJywNY5jDejSAkCdi6HcyTGPZuZ9l5qKrFp1EI1eP79XoXboj
-	 F6n0J44qLK36Fy1nuvBSE7rCflm64D2ZrxKV6hdKKtQW30HMDFwAXY4TgqArMSTGbHQ==
+	t=1797509007;
+	b=J+E9TuhNCWatjbGnRHwpet4u1abHdo2j8kxH4qIt9Hr6UpzeUmYQVIJNl5ZjzAoEXqXV
+	 b0bXnjUohvdsnfKBrrWsv2ZJd0aP/2fgqlmn4f0/TqgYx6zlHkj0BdJcKrwmbORrn+djF
+	 TJoE/d0620EopX/2AFtg2ZTIExRfm+vrTPvAUI8S00eY7VUEd4tdogqqbEcazMtyOeC4A
+	 GaN0rWjiqPIMrdJlmvIgnMnHLyj0rSxypGAi1A2nfYcZNyIzBr8O6veYEvOrcW69oj0Ec
+	 35wYM52lSW+KL1837clycO8FGoCfzdSVJ4ez7Ae3UIZGb3HJXHs3tqlN3meW2mASJdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509007;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LeuteeSf9AgPmNUOQxYxIU1fRrMe7bp8CdHUtbBfv4w=;
-	b=fEgUdUbv9lbPex1e8dxgppV3aiKQ2SK5+koBOH6ymGfdF2FUA6weLEKHoniHjiyA9xL/
-	 mej/vNU6HaKg7WSHNiQsVBSbNkpp6+h9/RxMm3hQkY7KftW3B9nyZUL7R9JzAS/7y23wM
-	 ZfGxxNGTKAV/VnvjpXan0mDIiL9vKHrNBNmrM5Ep/tcFhSxUJXZrziWLQMctBnae3rLK7
-	 /283Gz3tcWc0JZBQFp2wXuYZM0TZcrZd7nrWFAZJnhddD7CS9pSQtuHfkUdwC07kCAdD3
-	 atRaIqmbwnaPZAliMLSCgwbyp2ynP7T3wy5n8gFailql3D/5PVyaADfRVaWx0KTJ9fA==
+	bh=S0i7J18z61CzV/pUhNaMG6sMyCcQHXu5t+EswWxLky8=;
+	b=f5pFVpfiWRWAZP40iIVGJF+2pTrB2DXQSaJqfN0R41TLNdL1AlRPnG01JghYzoEd+oK1
+	 0H+uF2r0DHPI37ZORus8ucXxsybzIrxwuzDpjnvaYu3NycvIWgDovnX3fPDrg817Jsndd
+	 opjqbqUmwEsdhwUBWHigFSQa+LqEYYORy09Sj9TaKJPBZILhWMDsvxzSeyuToE9tTkDQY
+	 Cujgo4l2E0s2duSorzHaXsaALn7eXnF8rJNkhpAz+I5ShkLUAhZYMGSuPtCZcWnoguRyZ
+	 Xzw//Fx3Ktt21RJo7Oq2v+TVCuyoiIt9XRSC3EMsb2WR+kV9G3bwhW3mfrQAs5MMZKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OPVBOVNu;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXITCBWv;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09361606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09361606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A908606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:03:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A908606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OPVBOVNu
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e42d1a7eccso66419b3a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:03:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXITCBWv
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b957ad05caso78375a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:03:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797508998; x=1798113798; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797509007; x=1798113807; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LeuteeSf9AgPmNUOQxYxIU1fRrMe7bp8CdHUtbBfv4w=;
-        b=OPVBOVNuAtKebCqiBLhzK/DNO59Fwh5a6aA9nUzqeXpfyZvIjKspu2+T0D367Oez96
-         VaH700RdsSvd0VWsFxTGArZ47BQakr/fnHdWnv5ihzCx+CcbEtCVI2SPaDA1cwuBkyWL
-         oAJX2JX8au6bMIb9h0qolubH3IDXVL13oDOgnYD1823tuqSK+TzwW5AJWmxJtyZpt9t6
-         3R4hsIBwJ+M0+HCurVlsm3SD26G9wY1OGzfigA9mm0T7KZvKbCIrRxegF56nNjXOJGln
-         GonIUKR1DTqbCnQXOqz0Lk2G1KYnEre4WPrf3seDUcK2rzZng2I/l96H0EWPD3faEWwi
-         YsPA==
+        bh=S0i7J18z61CzV/pUhNaMG6sMyCcQHXu5t+EswWxLky8=;
+        b=dXITCBWvNetbGUdLcPZ/6xvEQShoiGHzXPx8tmJ++etqviRlXi2qWZ4NMnXYhg3Clj
+         87ic61snoAdhAwAnhS2QxHgsaIbRzPGd225vv5CLCsyH5HvzxugH4tzWZAVkPBG6q0sV
+         cHY5AfOxx40jNig+iQ4M3UYnZaI5oqCmLUdcq6e9FnNyOL3RAn6iLzGqrjulhHc3qwQ4
+         PENlRxHbX+b4T8SuNJ6u3ce51EHnPyguXtfsLROdE+kaxAf6IsHwgCDt2/rcbKWAUc4T
+         Ds+Wf0Q0tPCQ1KYb5oFict4RFVNf5OXjako1N1/OFmvjMJ7KcWHihVNrk9HVZDySym6n
+         Utrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797508998; x=1798113798;
+        d=1e100.net; s=20260707; t=1797509007; x=1798113807;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LeuteeSf9AgPmNUOQxYxIU1fRrMe7bp8CdHUtbBfv4w=;
-        b=NtyuFuo7EwP3CcgOP7e1CdBsoKlqeE1OuttwO9P0J4M+awgn5w6VHDQcrWXMuc/MFl
-         l5RG0taS7iXMUfcEj8UtEJfhQ6YttlkiiQLJKmIDR9bob5BXQHT9tSlLbqxglkdsIP1O
-         BCbHHil+lHZ1ZYRrec039agH4OmUhNPSUB8RSg8nmjHdn61hrJIhX38Zdrhl8aV4rdvk
-         nmFPCCucBliNX2Ofrju0yHPFChod8idL9AZnu1mtxXZyBcO4sz8oHr2uAH7Ft9aQbY3q
-         TDyitSHgbo0LakDYmo5mzOQ8d9PDMwVON6j9mk0WF5YIaxTHpR/MUXX6FPYkPB3liwsg
-         lnww==
-X-Forwarded-Encrypted: i=1; AL+hErGoDFu1Cx0kllUoBhBrvdWYhKvBoCuF9fn5KKo8V0VvT7ml4Cazrkk8gVRqAyJH7MxqoQKUhx8oj/SMlR8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEk3970lbcF2cAkkop/ZG/C7bQQG7saixo5tb92laBCY84opLy
-	e+Bsl7s0H93WU9OUKDp5GN+ydTXvoPlsFXaR64nMfgvExWtYz96Jtt6v
-X-Gm-Gg: AZFdTZfe22tPtjkreV7tNETHNsqHEOWB+FGKyIUqqtTB6E/lLunyJ7ecHNY8yfnkF48
-	VW99YoMdSP+Qx1NeM3L3Ua/8N1je8DVLnqvj3DQ9dvViiJnVqESSZqxQXt/OZqt+/CrZ03YEPbL
-	k2wn6GzAaYUva0VzM2+/dMjTlBDxitX8CruNck53GcDInyxgQZdNSf10SKDGL26cLw3wXtXjK/e
-	PADnJvEYIwHboNAyZFPBm8i6mmm5etf36yg4yQHiaof9HMDHXJ+3iUUaowradsNaeRcMKITEOZ/
-	5qnuDQQC93jcJpp8L1jaKhofU7Ls2Y+rwtv7Ve9ep1k0q0B/1vIhsYoyKyBTkChCNaprC7ZNUI5
-	j4yf2GSFYeAV3fTHzbXniNruS/mxkoNyOqynL/PwgyMtpWvpAOJoU1UFBzpGTHcm/EkdM1cIgJs
-	anj6/gqKboOYhzBQpu3HYtWNVL7+Jt6WgLes4yG2YrzVyw17qGFGinBLdOGsjnF2x7qzSVaiQU6
-	IzKCkjJK6ytywoNyG0pWhmPfoOvU37qQyM/n9ufwqcbPHcm3rxI6vUrhjPDOf8+iCwxEZEO1bCB
-	iLJZGM/WaMV2wucwQS1vjCCUxBoFhS4f7lLnw9mEdk/25kQuvUkq1hJRBLovQ1/I/fDQuSE37Z2
-	zdeeYMhij0ZWS8lD8WSvL4ABuWt8Smw==
-X-Received: by 2002:a17:90b:1843:b0:3b0:9e2c:9b55 with SMTP id 98e67ed59e1d1-3b96fbfe5f7mr2309356a91.2.1797508997834;
-        Thu, 17 Dec 2026 04:03:17 -0800 (PST)
+        bh=S0i7J18z61CzV/pUhNaMG6sMyCcQHXu5t+EswWxLky8=;
+        b=qOMrQ/Pejdq/2lDBPANHVYs5rMq12Wn+SQX6k9thb2jSMERjPRorE0KnGbg3tYQevb
+         l3hCEXIMsqAC1wDGDp4TlL4+nMJ0EqypgAKDKOf109tJkfEQmRvBylGktx5AjRxGkvkR
+         LSJHh0AmgxLPT3YfOHcF3IPd1/b3TAEPmlPOqtItD2RrNqEHpNj2ZhSxYYLSyuy2CVg4
+         jTF/mj97SM8q7pgP0HUlcO5xy/7XgP8H2HMbmQge7kqZHSBxCKK1fiMf/VMO4UG7ZbdN
+         Y2kVJXBfKAFPfnDQX9OMitkXntxbtgzAAUqYksIq2Oy/P8elxYDEgfLEOYgwq9VlntKg
+         amHw==
+X-Forwarded-Encrypted: i=1; AL+hErEQ2c8f7mmh4/211DTt8/vvLMQUmmy/j6Ho4Phnn1fTjuEcW7bcZoS4OdB/MEYUB+0eJVFOKmyX/I92g3Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWTV/50CLv9DPM1dwYGvYuBnuVYSCPE0wSA/9X0tHxr230WfEX
+	06mWqMDSrHqnVIRzcXQetivIZ1fAQoOucpFCKjZ3vVcpfGYnqoj9/EVx
+X-Gm-Gg: AZFdTZdtEuApiClgLtNkal1mck4ILKbK52St6WF6G3LOtD/gTHzxV6OmIXQE1RtH480
+	/DGSTXO+bunN1/t6mJ2zO8+IsF2axCV8F+vxGYZYmVyknJH9qt9doeFqOx1/6+iqEEXtmO/74rt
+	HwlPsq+w/KUbd3w0xbVHxNKlWzNQIBR8EE8QPsUD64nCVVFmZz48fdK1DbpkkvidpAwM7XxC1Cs
+	uWSoI2tRlVY/Xx487abe+iNwoE8MLnSkU1tejz0F1earHJUFMn6GR2FTgZa56UCfWD3Q6+ki0QQ
+	OkTpPm0GapybkDHOFNCqK2OAK8Uf6qFkbQGQKaRw2dtj+9fgZ+LhYzhPufubo5h1QwGHuwtXGAX
+	fwqT+pIwTmj8grWUFuLfGRt0iv//L0u//kQ7kalpkmioCoauM3KmCZhH//+K+UVJK1nrZKjC43r
+	f6eHJk6vzuBSEFpqKEmnZ6o+FOLGrlNDUDrggEv8owjO/E1/PJfOVZhPDDE0pEYpJSFWi4Zqdz3
+	XDXGIl7G17HDwsJ7tP/84Vmvb6oLT46TYhI1OW65YMMd/OhmTZIhZRRfB1PLHBvD3QmfrkXDQme
+	T9cdOGnOS2iqYw51nGf2D9ik+neAwEUAqhNOIA91zs/rjhCr4OUsoOzoclK7eHctN1/dODxzlRH
+	Jnwm2DpoS
+X-Received: by 2002:a17:90b:1802:b0:3b0:9a3e:bf8b with SMTP id 98e67ed59e1d1-3b97013b327mr2273638a91.6.1797509006795;
+        Thu, 17 Dec 2026 04:03:26 -0800 (PST)
 Received: from mi-ThinkCentre-M760t.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b9a35csm15400537a91.0.2026.12.17.04.03.08
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b9a35csm15400537a91.0.2026.12.17.04.03.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:03:15 -0800 (PST)
+        Thu, 17 Dec 2026 04:03:26 -0800 (PST)
 From: Chuanhua Han <hanchuanhua802@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	linux-mm@kvack.org
@@ -114,9 +114,9 @@ Cc: Chuanhua Han <hanchuanhua@xiaomi.com>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v2 2/4] mm/mglru: walk page tables under per-VMA locks
-Date: Thu, 17 Dec 2026 20:02:19 +0800
-Message-Id: <20261217120221.4124777-3-hanchuanhua802@gmail.com>
+Subject: [RFC PATCH v2 3/4] mm/mglru: hand off VMA locks without dropping the PTE lock
+Date: Thu, 17 Dec 2026 20:02:20 +0800
+Message-Id: <20261217120221.4124777-4-hanchuanhua802@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
 References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
@@ -133,508 +133,192 @@ Content-Transfer-Encoding: 8bit
 
 From: Chuanhua Han <hanchuanhua@xiaomi.com>
 
-Since commit bd74fdaea146 ("mm: multi-gen LRU: support page table
-walks"), the aging path of MGLRU walks the page tables of each mm on
-the mm list with mmap_lock held for read. walk_mm() takes the lock
-with mmap_read_trylock() and keeps it until the walk finishes, or
-until a PUD boundary where it needs to reschedule or the batch is
-full. This causes two problems:
+Under mmap_lock, walk_pte_range() moved on to the next VMA in the same
+PTE table while holding the PTE lock. Since the previous patch, it
+drops the PTE lock at each such handoff, looks the next VMA up from
+the root of the VMA tree, locks it, and then maps, locks and
+revalidates the table again. Userspace allocators often map many
+small adjacent VMAs, for example Scudo [1], the default allocator on
+Android, so one PTE table can span many VMAs, and the walk pays this
+for each of them.
 
- - A writer such as mmap(), munmap() or mprotect() that arrives during
-   a walk waits until the walk drops the lock, and page faults that
-   fall back to mmap_lock queue behind that writer.
+In the worst case, 512 one-page VMAs in one PTE table, the walk does
+little but hand off. On x86_64, aging this layout takes 48 us with
+this patch instead of 88 us with the previous patch alone, about
+79 ns less per VMA boundary, as the handoff keeps the PTE lock and
+continues the VMA iterator instead of searching the tree from the
+root at each boundary. Aging 5000 VMAs of mixed sizes, as in an app,
+takes about 5% less time, and the other layouts tested do not change
+beyond run-to-run variation.
 
- - When the trylock fails because a writer holds or waits for the lock,
-   the whole mm is skipped for this walk, even if only one VMA is being
-   modified.
+The handoff does not need to drop the PTE lock:
 
-On Android, this makes the foreground app drop frames: its main or
-render thread waits for an aging walk of the same mm in kswapd, either
-for the write lock in mmap(), or for the read lock behind such a
-writer. On a Pixel 6 running a daily-use script, these threads waited
-9-30 ms for the walk in frames that missed their deadline. In a
-microbenchmark on x86_64, mprotect() on one VMA waits 15.3 ms on
-average for an aging walk that also covers two 512 MB VMAs. With this
-change, the walk takes no mmap_lock, and mprotect() takes 0.13 ms on
-average.
+ - The current VMA stays locked until the next one is, and the next
+   one lies in the same PTE table, so munmap() cannot free the table,
+   as at the other levels.
 
-Walk the page tables under per-VMA read locks instead:
+ - khugepaged collapses an anonymous PMD range under the write lock of
+   the VMA that covers it, and collapse_pte_mapped_thp(),
+   retract_page_tables() and MADV_DONTNEED with CONFIG_PT_RECLAIM take
+   the PTE lock to clear the PMD entry, so none of them can free the
+   table while the walk holds the current VMA lock and the PTE lock.
+   They also free it only after an RCU grace period, and the handoff
+   runs in the RCU read side critical section of pte_offset_map().
 
- - walk_mm_per_vma() read-locks the next VMA with trylock_next_vma(),
-   checks it with should_skip_vma(), and walks it with
-   walk_page_range_vma(). trylock_next_vma() only tries the lock, and
-   the walk never falls back to mmap_lock: a VMA that cannot be locked
-   is skipped, and the rest of the mm is still walked. If the VMA tree
-   changes under the lookup, trylock_next_vma() returns -EAGAIN, and the
-   walk looks the range up again.
+So keep the PTE lock, continue a VMA iterator from the current VMA
+within the RCU read side critical section of pte_offset_map(), and
+read-lock the next walkable VMA with trylock_next_vma() before
+releasing the current one. trylock_next_vma() keeps the RCU read
+side critical section of pte_offset_map() held, along with the PTE
+lock, and does not drop an mm synchronously when the VMA was recycled
+for another mm, so it can be called under the PTE lock. A VMA that
+should_skip_vma() rejects is unlocked right away: the table is
+protected by the lock of the current VMA, not by the skipped one.
 
- - Within a page table, the walk hands the VMA lock off to the next
-   walkable VMA in the same table, instead of walking down from the
-   PGD for each small VMA, as get_next_vma() did under mmap_lock.
+The lock is only tried, never waited for. A writer such as mprotect()
+holds the VMA write lock and then takes the PTE lock in
+change_pte_range(). If the walk waited for the VMA lock while holding
+the PTE lock, the two would deadlock. A VMA that cannot be locked is
+skipped, as at the other levels. If the address space changed under
+the lookup, the handoff stops for this table instead of repeating the
+lookup under the PTE lock.
 
- - No lock is held between two rounds, which is where batches are
-   flushed and cond_resched() is called. walk_pmd_range_locked() ages
-   the PMD entries recorded in a bitmap using the VMA they were found
-   in. A handoff in the last PTE table of the range may release that
-   VMA, so the bitmap is flushed before walking that table.
-
- - The walk pins mm_users with mmget_not_zero() only while it looks up
-   the first VMA of a round. Commit d14514c66cb9 ("mm/vmscan: prevent
-   MGLRU reclaim from pinning address space") had replaced the pin with
-   mmgrab(), which does not keep the maple tree nodes that exit_mmap()
-   frees without RCU. exit_mmap() write-locks every VMA before it frees
-   the tree, so a locked VMA keeps the tree, and the walk then drops the
-   pin with mmput_async(). A walker preempted within a round therefore
-   does not hold off exit_mmap() of a killed process.
-
-walk_pmd_range() and walk_pud_range() compute the table pointer once,
-and keep using it after get_next_vma() moves on to the next VMA in
-the same table. free_pgtables() frees a table only when no remaining
-VMA maps any part of it, so the table stays valid as long as the walk
-holds the lock of a VMA inside it. If the walk released the current
-VMA before locking the next one, munmap() could free the table in
-between:
-
-  CPU 0 (aging)                     CPU 1
-  walk_pmd_range()
-    holds A, pmd points into T
-    get_next_vma()
-      unlock A
-                                    munmap() of all VMAs in T
-                                      free_pgtables() frees T
-                                    mmap(MAP_FIXED) of C
-                                      maps C in a new table T'
-      lock C
-    goto restart
-    pmdp_get_lockless(pmd + i)
-      use-after-free of T
-
-So the handoff follows two rules:
-
- - walk_trylock_next_vma() locks the next VMA before it releases the
-   current one, so no VMA in the table is unlocked in between.
-
- - get_next_vma() looks for the next VMA only up to the end of the
-   current table, so the VMA locked still maps part of the table.
-
-With both, munmap() waits for the walk, and then keeps the table:
-
-  CPU 0 (aging)                     CPU 1
-  walk_pmd_range()
-    holds A, pmd points into T
-                                    munmap(A)
-                                      vma_start_write(A) waits
-    get_next_vma()
-      lock B, which is in T
-      unlock A
-                                      free_pgtables(): T is kept,
-                                      B still maps part of it
-    goto restart
-    pmdp_get_lockless(pmd + i)
-
-If B is unmapped as well, the writer waits for B until the walk is
-done with T.
-
-The same applies to the PUD table in walk_pud_range(), where the
-handoff is bounded by the P4D entry. A VMA within the current table
-also lies within every table above it, so those stay valid too. The
-walk does not hold rcu_read_lock() while it uses these pointers, so
-freeing page tables after an RCU grace period would not cover it.
-
-PTE tables are different: retract_page_tables(), since
-commit 1d65b771bc08 ("mm/khugepaged: retract_page_tables() without mmap
-or vma lock"), and MADV_DONTNEED with CONFIG_PT_RECLAIM, since
-commit 6375e95f381e ("mm: pgtable: reclaim empty PTE page in
-madvise(MADV_DONTNEED)"), can free them without any VMA write lock,
-after an RCU grace period. So at the PTE level the walk drops the PTE
-lock, hands the VMA lock off, and maps the table again. As for any PTE
-table walk, pte_offset_map_rw_nolock() maps it under RCU, and
-walk_pte_range() rechecks the PMD entry with pmd_same() once it holds
-the PTE lock.
-
-This trades one mmap_lock acquisition per round for one VMA lock per
-VMA walked, so a writer waits at most for the walk of the VMA it
-modifies, not of the whole mm. The extra locking shows only where the
-walk does little but move from one VMA to the next, a worst case built
-for this. On x86_64, with 512 one-page VMAs, one per PTE table, it
-costs about 60 ns per VMA boundary at the PMD level, and 65 ns at the
-PUD level. A VMA must also be locked before should_skip_vma() can
-check it, which costs about 17 ns per VMA skipped by its flags, such
-as a PROT_NONE guard region. With the next patch, aging one 512 MB
-VMA, 512 x 2 MB VMAs or 5000 app-like VMAs takes as long as before,
-within run-to-run variation. At the PTE level, this patch also drops
-and retakes the PTE lock at each handoff, which the next patch avoids.
+[1] https://llvm.org/docs/ScudoHardenedAllocator.html
 
 Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
 ---
- include/linux/mmzone.h |   3 +
- mm/vmscan.c            | 251 +++++++++++++++++++++++++++++++++--------
- 2 files changed, 210 insertions(+), 44 deletions(-)
+ mm/vmscan.c | 92 +++++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 83 insertions(+), 9 deletions(-)
 
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index d65c75f46562..3f79906ae48c 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -559,6 +559,7 @@ enum lruvec_flags {
- 
- struct lruvec;
- struct page_vma_mapped_walk;
-+struct vm_area_struct;
- 
- #ifdef CONFIG_LRU_GEN
- 
-@@ -669,6 +670,8 @@ struct lru_gen_mm_walk {
- 	int batched;
- 	int swappiness;
- 	bool force_scan;
-+	/* the VMA read-locked by the walk, which may change mid-walk */
-+	struct vm_area_struct *locked_vma;
- };
- 
- /*
 diff --git a/mm/vmscan.c b/mm/vmscan.c
-index fbd087f664e6..11781fb1eb6d 100644
+index 11781fb1eb6d..5413b467b9fe 100644
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -3717,41 +3717,137 @@ static bool should_skip_vma(struct vm_area_struct *vma,
- 	return !mapping->a_ops->read_folio;
+@@ -3850,6 +3850,80 @@ static bool get_next_vma(unsigned long mask, unsigned long size,
+ 	return true;
  }
  
--static int test_walk_skip_vma(unsigned long start, unsigned long end,
--			      struct mm_walk *args)
--{
--	return should_skip_vma(args->vma, args->private);
 +/*
-+ * Lock the first walkable VMA in [@addr, @limit) (0: no limit), or return NULL.
++ * PTE level variant of get_next_vma() that keeps the PTE lock, so the table
++ * needs no remap. The PTE lock pins the tables, so skipped VMAs are not kept
++ * locked, and the VMA lock is only tried, so it cannot deadlock against a writer.
 + *
-+ * Each VMA locked takes over walk->locked_vma, locked before the previous one
-+ * is released. With @limit set, it lies in the page table bounded by @limit,
-+ * so the table stays pinned. On return walk->locked_vma may be a skipped VMA.
++ * trylock_next_vma() runs in the RCU read side critical section of
++ * pte_offset_map(), which stays held, along with the PTE lock.
 + *
-+ * VMAs which cannot be locked are skipped. The lookup is repeated if the
-+ * address space changed under it.
++ * @rvmi is only valid within the RCU read side critical section of
++ * pte_offset_map(). On success, it is left at the VMA handed off to, where the
++ * next call continues.
 + *
-+ * exit_mmap() frees the nodes of the VMA tree without RCU, but only after it
-+ * write-locks every VMA. So a locked VMA keeps the tree, and with no VMA locked
-+ * yet, mm_users is pinned until one is.
-+ *
-+ * Context: no page table lock held, outside any RCU read side critical section.
++ * Return false if nothing is left, or if the address space changed under the
++ * lookup. In the latter case, the rest of the table is not walked this time,
++ * as for a VMA that cannot be locked.
 + */
-+static struct vm_area_struct *walk_trylock_next_vma(struct mm_struct *mm,
-+						    struct lru_gen_mm_walk *walk,
-+						    unsigned long addr,
-+						    unsigned long limit)
++static bool get_next_vma_rcu(struct mm_walk *args, struct vma_rcu_iter *rvmi,
++			     unsigned long *vm_start, unsigned long *vm_end)
 +{
-+	unsigned long end = limit ? limit : ULONG_MAX;
-+	bool pinned = !walk->locked_vma;
-+	struct vm_area_struct *vma = NULL;
-+	struct vma_rcu_iter rvmi;
-+	struct vma_iterator vmi;
++	struct lru_gen_mm_walk *walk = args->private;
++	unsigned long start = *vm_end;
++	unsigned long end = (*vm_start | ~PMD_MASK) + 1;
++	struct vm_area_struct *vma;
 +
-+	/* all users are gone */
-+	if (pinned && !mmget_not_zero(mm))
-+		return NULL;
++	VM_WARN_ON_ONCE(walk->locked_vma != args->vma);
 +
-+	rcu_read_lock();
-+	vma_rcu_iter_init(&rvmi, mm, &vmi, addr);
-+	while (addr < end) {
-+		vma = trylock_next_vma(&rvmi, addr);
++	/*
++	 * Nothing is left in this PTE table, or this is the last table in the
++	 * address space and end wrapped to 0, which means no limit below. No
++	 * user memory lies in that table.
++	 */
++	if (!end || start >= end)
++		return false;
++
++	for (;;) {
++		vma = trylock_next_vma(rvmi, start);
 +		if (IS_ERR(vma)) {
-+			if (PTR_ERR(vma) == -EAGAIN) {
-+				/*
-+				 * The tree changed under the lookup: look again.
-+				 * This repeats only while VMAs in the range keep
-+				 * changing. RCU only covers the lookup, so let it
-+				 * go between tries, and start again from the root,
-+				 * as the maple state may point to freed nodes.
-+				 */
-+				rcu_read_unlock();
-+				rcu_read_lock();
-+				vma_rcu_iter_init(&rvmi, mm, &vmi, addr);
-+			} else {
-+				/* skip a VMA which cannot be locked */
-+				addr = vma_rcu_iter_last_end(&rvmi);
-+			}
-+			vma = NULL;
++			if (PTR_ERR(vma) == -EAGAIN)
++				return false;
++
++			/* skip a VMA which cannot be locked */
++			start = vma_rcu_iter_last_end(rvmi);
++			if (start >= end)
++				return false;
 +			continue;
 +		}
 +
 +		if (!vma)
-+			break;
++			return false;
 +
 +		if (vma->vm_start >= end) {
 +			vma_end_read(vma);
-+			vma = NULL;
-+			break;
-+		}
-+
-+		if (walk->locked_vma)
-+			vma_end_read(walk->locked_vma);
-+		walk->locked_vma = vma;
-+
-+		/* might be the last user: don't run exit_mmap() in reclaim */
-+		if (pinned) {
-+			mmput_async(mm);
-+			pinned = false;
++			return false;
 +		}
 +
 +		if (!should_skip_vma(vma, walk))
 +			break;
 +
-+		addr = vma->vm_end;
-+		vma = NULL;
-+	}
-+	rcu_read_unlock();
-+
-+	if (pinned)
-+		mmput_async(mm);
-+
-+	return vma;
- }
- 
- /*
-- * Some userspace memory allocators map many single-page VMAs. Instead of
-- * returning back to the PGD table for each of such VMAs, finish an entire PMD
-- * table to reduce zigzags and improve cache performance.
-+ * Hand the VMA lock off to the next walkable VMA in the page table containing
-+ * *vm_start, bounded by @mask, without walking down from the PGD again.
-+ *
-+ * Upper level tables stay valid: they are freed only once no VMA maps them, and
-+ * the VMA held lies within them. retract_page_tables() may free PTE tables
-+ * without any VMA lock, so walk_pte_range() revalidates the PMD entry.
-+ *
-+ * Return true with walk->locked_vma and args->vma set to the next VMA and
-+ * *vm_start, *vm_end set to its range here. Otherwise return false, with them
-+ * set to the VMA still held.
-  */
--static bool get_next_vma(unsigned long mask, unsigned long size, struct mm_walk *args,
--			 unsigned long *vm_start, unsigned long *vm_end)
-+static bool get_next_vma(unsigned long mask, unsigned long size,
-+			 struct mm_walk *args, unsigned long *vm_start,
-+			 unsigned long *vm_end)
- {
-+	struct lru_gen_mm_walk *walk = args->private;
-+	struct vm_area_struct *next = walk->locked_vma;
- 	unsigned long start = round_up(*vm_end, size);
--	unsigned long end = (start | ~mask) + 1;
--	VMA_ITERATOR(vmi, args->mm, start);
-+	unsigned long end = (*vm_start | ~mask) + 1;
- 
- 	VM_WARN_ON_ONCE(mask & size);
--	VM_WARN_ON_ONCE((start & mask) != (*vm_start & mask));
-+	VM_WARN_ON_ONCE(!next || next != args->vma);
- 
--	for_each_vma(vmi, args->vma) {
--		if (end && end <= args->vma->vm_start)
--			return false;
--
--		if (should_skip_vma(args->vma, args->private))
--			continue;
-+	/* this page table is already fully covered */
-+	if (end && start >= end)
-+		return false;
- 
--		*vm_start = max(start, args->vma->vm_start);
--		*vm_end = min(end - 1, args->vma->vm_end - 1) + 1;
-+	VM_WARN_ON_ONCE((start & mask) != (*vm_start & mask));
- 
--		return true;
-+	/* keep walking a VMA left locked below, unless it was skipped */
-+	if (next->vm_end <= start || should_skip_vma(next, walk)) {
-+		next = walk_trylock_next_vma(args->mm, walk,
-+					     max(start, next->vm_end), end);
-+		args->vma = walk->locked_vma;
-+		if (!next)
++		start = vma->vm_end;
++		vma_end_read(vma);
++		if (start >= end)
 +			return false;
- 	}
- 
--	return false;
-+	*vm_start = max(start, next->vm_start);
-+	*vm_end = min(end - 1, next->vm_end - 1) + 1;
++	}
++
++	vma_end_read(walk->locked_vma);
++	walk->locked_vma = vma;
++	args->vma = vma;
++
++	*vm_start = max(start, vma->vm_start);
++	*vm_end = min(end - 1, vma->vm_end - 1) + 1;
 +
 +	return true;
- }
- 
++}
++
  static unsigned long get_pte_pfn(pte_t pte, struct vm_area_struct *vma, unsigned long addr,
-@@ -3872,6 +3968,7 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
+ 				 struct pglist_data *pgdat)
+ {
+@@ -3967,8 +4041,9 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
+ 	struct pglist_data *pgdat = lruvec_pgdat(walk->lruvec);
  	unsigned int nr;
  	pmd_t pmdval;
++	struct vma_rcu_iter rvmi;
++	struct vma_iterator vmi;
  
-+remap:
+-remap:
  	pte = pte_offset_map_rw_nolock(args->mm, pmd, start & PMD_MASK, &pmdval, &ptl);
  	if (!pte)
  		return false;
-@@ -3887,7 +3984,6 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
+@@ -3983,7 +4058,11 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
+ 		return false;
  	}
  
++	/* only valid in the RCU read side critical section of pte_offset_map() */
++	vma_rcu_iter_init(&rvmi, args->mm, &vmi, end);
++
  	lazy_mmu_mode_enable();
--restart:
++restart:
  	for (i = pte_index(start), addr = start; addr != end; i += nr, addr += nr * PAGE_SIZE) {
  		unsigned long pfn;
  		struct folio *folio;
-@@ -3935,12 +4031,17 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
+@@ -4031,17 +4110,12 @@ static bool walk_pte_range(pmd_t *pmd, unsigned long start, unsigned long end,
  	walk_update_folio(walk, args->vma, walk->lruvec, last, dirty);
  	last = NULL;
  
--	if (i < PTRS_PER_PTE && get_next_vma(PMD_MASK, PAGE_SIZE, args, &start, &end))
--		goto restart;
--
++	if (i < PTRS_PER_PTE && get_next_vma_rcu(args, &rvmi, &start, &end))
++		goto restart;
++
  	lazy_mmu_mode_disable();
  	pte_unmap_unlock(pte, ptl);
  
-+	/*
-+	 * Hand the VMA lock off to the next VMA in this PTE table. The table
-+	 * may be retracted while the PTE lock is not held: map it again.
-+	 */
-+	if (i < PTRS_PER_PTE &&
-+	    get_next_vma(PMD_MASK, PAGE_SIZE, args, &start, &end))
-+		goto remap;
-+
+-	/*
+-	 * Hand the VMA lock off to the next VMA in this PTE table. The table
+-	 * may be retracted while the PTE lock is not held: map it again.
+-	 */
+-	if (i < PTRS_PER_PTE &&
+-	    get_next_vma(PMD_MASK, PAGE_SIZE, args, &start, &end))
+-		goto remap;
+-
  	return suitable_to_scan(total, young);
  }
  
-@@ -4052,7 +4153,7 @@ static void walk_pmd_range(pud_t *pud, unsigned long start, unsigned long end,
- 	 */
- 	pmd = pmd_offset(pud, start & PUD_MASK);
- restart:
--	/* walk_pte_range() may call get_next_vma() */
-+	/* walk_pte_range() may hand args->vma off to a later VMA */
- 	vma = args->vma;
- 	for (i = pmd_index(start), addr = start; addr != end; i++, addr = next) {
- 		pmd_t val = pmdp_get_lockless(pmd + i);
-@@ -4088,6 +4189,13 @@ static void walk_pmd_range(pud_t *pud, unsigned long start, unsigned long end,
- 
- 		walk->mm_stats[MM_NONLEAF_FOUND]++;
- 
-+		/*
-+		 * walk_pte_range() may release @vma on its last entry: flush
-+		 * the PMD batch, which uses @vma, first.
-+		 */
-+		if (next == end)
-+			walk_pmd_range_locked(pud, -1, vma, args, bitmap, &first);
-+
- 		if (!walk_pte_range(pmd + i, addr, next, args))
- 			continue;
- 
-@@ -4097,6 +4205,10 @@ static void walk_pmd_range(pud_t *pud, unsigned long start, unsigned long end,
- 		update_bloom_filter(mm_state, walk->seq + 1, pmd + i);
- 	}
- 
-+	/*
-+	 * Flush the rest. If the last walk_pte_range() handed @vma off, the
-+	 * batch was flushed before it, so @vma is not used.
-+	 */
- 	walk_pmd_range_locked(pud, -1, vma, args, bitmap, &first);
- 
- 	if (i < PTRS_PER_PMD && get_next_vma(PUD_MASK, PMD_SIZE, args, &start, &end))
-@@ -4145,39 +4257,90 @@ static int walk_pud_range(p4d_t *p4d, unsigned long start, unsigned long end,
- 	return -EAGAIN;
- }
- 
--static void walk_mm(struct mm_struct *mm, struct lru_gen_mm_walk *walk)
-+static const struct mm_walk_ops vma_walk_ops = {
-+	.p4d_entry = walk_pud_range,
-+	.walk_lock = PGWALK_VMA_RDLOCK_VERIFY,
-+};
-+
-+static void walk_unlock_vma(struct lru_gen_mm_walk *walk)
-+{
-+	if (walk->locked_vma) {
-+		vma_end_read(walk->locked_vma);
-+		walk->locked_vma = NULL;
-+	}
-+}
-+
-+/*
-+ * Walk @mm under per-VMA locks. Each round starts from one locked VMA and may
-+ * hand the lock off to later VMAs sharing a page table with it. VMAs that
-+ * cannot be locked are skipped. No lock is held between rounds, which is where
-+ * cond_resched() and batch flushes happen.
-+ *
-+ * mm_users is pinned only until the first VMA of a round is locked, see
-+ * walk_trylock_next_vma(), so a walker preempted in a round does not hold off
-+ * exit_mmap(), which frees the pages before it write-locks the VMAs.
-+ */
-+static void walk_mm_per_vma(struct mm_struct *mm, struct lru_gen_mm_walk *walk)
- {
--	static const struct mm_walk_ops mm_walk_ops = {
--		.test_walk = test_walk_skip_vma,
--		.p4d_entry = walk_pud_range,
--		.walk_lock = PGWALK_RDLOCK,
--	};
--	int err;
- 	struct lruvec *lruvec = walk->lruvec;
-+	unsigned long addr = walk->next_addr;
-+	struct vm_area_struct *vma;
- 
--	walk->next_addr = FIRST_USER_ADDRESS;
-+	VM_WARN_ON_ONCE(walk->locked_vma);
- 
--	do {
--		DEFINE_MAX_SEQ(lruvec);
-+	while (addr < ULONG_MAX) {
-+		unsigned long start;
-+		int err;
- 
--		err = -EBUSY;
-+		DEFINE_MAX_SEQ(lruvec);
- 
- 		/* another thread might have called inc_max_seq() */
- 		if (walk->seq != max_seq)
- 			break;
- 
--		/* the caller might be holding the lock for write */
--		if (mmap_read_trylock(mm)) {
--			err = walk_page_range(mm, walk->next_addr, ULONG_MAX, &mm_walk_ops, walk);
--
--			mmap_read_unlock(mm);
-+		vma = walk_trylock_next_vma(mm, walk, addr, 0);
-+		if (!vma) {
-+			/* the lock may have been handed off to a skipped VMA */
-+			walk_unlock_vma(walk);
-+			break;
- 		}
- 
-+		start = max(addr, vma->vm_start);
-+		walk->next_addr = start;
-+
-+		err = walk_page_range_vma(vma, start, vma->vm_end,
-+					  &vma_walk_ops, walk);
-+
-+		/*
-+		 * Resume where a round cut short stopped, else past the last VMA
-+		 * walked, to which the lock may have been handed off.
-+		 */
-+		if (err == -EAGAIN && walk->next_addr > start)
-+			addr = walk->next_addr;
-+		else
-+			addr = walk->locked_vma->vm_end;
-+
-+		/* a writer waiting for this lock holds mmap_lock for write */
-+		walk_unlock_vma(walk);
-+
-+		/* flush after each page table walk */
- 		if (walk->batched)
- 			reset_batch_size(walk);
- 
- 		cond_resched();
--	} while (err == -EAGAIN);
-+	}
-+}
-+
-+static void walk_mm(struct mm_struct *mm, struct lru_gen_mm_walk *walk)
-+{
-+	DEFINE_MAX_SEQ(walk->lruvec);
-+
-+	if (walk->seq != max_seq)
-+		return;
-+
-+	walk->next_addr = FIRST_USER_ADDRESS;
-+
-+	walk_mm_per_vma(mm, walk);
- }
- 
- static struct lru_gen_mm_walk *set_mm_walk(struct pglist_data *pgdat, bool force_alloc)
 -- 
 2.34.1
 
