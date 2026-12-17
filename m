@@ -1,79 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533374;
-	b=CRREY3Ale3qCesvApVOJydIr2Ngvenlkqjmvp4527ffXzn5cTlIRNOd2y/+lmPMX8YXo
-	 0N+Um3N34yLPcIOC/7o5BoUCwnplQ4uIy0mi0npLq7pyt456eIvKsS23A/bRSO1C3aUzL
-	 HZYVN7o3T2Xf4GbUqrY7TtrG4jt4QyIewp6RHK5xkQMiFb6+McpW4FoUJiMc58Gwneh+1
-	 H6uUPbpKLX0ISXGeBoYqS2+ks6uKl7hD3g6/kpbRaWAZGCxu1wUgVo5X9xfH5E+TNVc4R
-	 M/SoTyBBMisUt/OXzGpXdbnHJk4g7kidxuZBu0nWyCnx9f65ZZ2pZa8FM0kE9uxmDzw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533374;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ulfFovj5avVmorKeAuGlN3uwjNwG8ODRgz72JQEwjks=;
-	b=1j7QWyOz8TVxKu1zDG71joTtaHKwAXhbZPTjIBLPl2hujkv0fu6ZcHe8GZJivw81Sr53
-	 1XyXgCTmxnRMrV3oL1L9mX1ChPW7nGcNp8dhKRDPHTxWfMnuOuppwYYKVHd60U4xZeS8l
-	 9XBWQXGVSDQcI8wzHkckabzpXnZcq6Op9XGqzHvohCX9gkWF1qHJai1R52x4iQ70VrN5a
-	 mr29irIFn/k8nTJaeG70Q2C5IPsjzy9DSeu+ZEcSG4QSb+wNvOBBvFZVQfFDLuldr4GRA
-	 exsIV6Y+ib/yxNcFaARj6fVIBTcI+Ccbumm4mdReiETPTI7g9KMTr18slVqfC7ZIBkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7mTcROt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3341F606F3EF;
-	Thu, 17 Dec 2026 18:49:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7mTcROt
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797533373;
-	b=f/p0W0cRuM1mivxoWeInX4DpLLBJtM56wMuLFHckx+kz4Vkn4QuTypopQ3zRdiwZN1fc
-	 JhHDmQadscsnGt+DcNlZGY3edgPR0qCEvubi1T5JE++I9oSzaRJoY1RZDx5y7xT4m5UyC
-	 tuYirwZJRDzTM+DkQz45Yc+94/o2DhDvNsgteAHqLzEMR4fLV9QzryO6i+Ko/2zg3NXyd
-	 ua05JjA7xnAP8KVd26R02iwfs+B/Q8TM8pFZ7KhBzZXoxu3LU2JeoF5SwlN6XK1Awdfj9
-	 54629hd/oAdcYO6mHaLclVtm2eRY/9joI0W1hWvnWXr712Bcz8V7gx2p9GG/SYTLbkw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533373;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ulfFovj5avVmorKeAuGlN3uwjNwG8ODRgz72JQEwjks=;
-	b=qK1JmzrRFOGOLoZTFxXT7oTeGQ3nBa+LoJho+Zh9UNMBhrTQ4KUJDkuMZdmV038hJUqH
-	 gOfH+JUbFHIOegRWGZkw8FiOOwGvqTBPb0uwoeHlSVtGTl1AY45yyVoqxYdxpnsGEaCtg
-	 ViQV9Ex2voaxsbsBo/NAesB51IktYVzW36o4nw1ZWSJZ1PAV1Y7+YTW0ZZMGbltMRs9x4
-	 a6Qffksqqg+YQB2j2yujP0j9bsT2n6wKoapgLP0zYmHpv/XjLSB4h8MMSN7mChywc4oSH
-	 4LmL3qEYPJKHPkBr+rZuCGgnistXJaH6vaH2+MvwuF4FjM66GVNq2Af2pY7Q7nBT8WA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797533380;
+	b=UPyUFGvRKYerNfDiM1+QL6iBH6uKqwbafqxnHSsw8XzZeV6yMZv+CDSZ915oyCjhA+Y2
+	 hVK2K6gI2lAzbx4N4iP80NhzKLQo4brcskC371Q9eMGF2e5GcXQuM9SX+ILJYnhfJ54eQ
+	 ihp2X4mefNWbdvQ+5jfoidZvfCZc/9vt0fZbk19qkZrLurq/pef/0CYOBqyDWoJUnrevq
+	 iLMVbBuMR/aAjyvNl/4N2Dij8x49QKOMxXuDkJ5QDWGjiFaHSZ13RkiSWIUIhR54VwD8E
+	 +Qb/9VqBXvP6H/vqbga+Abz2C1v+dZq8GE2L8uKnUkTpGlXcV+KOVw/3WoJiKKCjtxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533380;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=IYttUs/O/CyKSbF2qIQXKl79Rq8FIKzFbznibhQhhho=;
+	b=dsIT3gVYZ6fdQVjP/fiKCbUp3rdA8FW9Z9NaGoJTefNN3FfbVVYEbL3c6cQmV7z6uTPt
+	 GfuuNCMJjJFncHKz3/uS1/y/zSYMMQh/fB8BvOx5ugqzB1wCzw6l1eumbaqpwNTNfyK3c
+	 bmt7aWUIqIjZ7V6up8aI7mmbUY5AjbgS6Ni4nBwlDBbW01Klb8hiiry9Bqh//sE6x7rec
+	 ZrNDSmD/+9ScXtcHBLXh+6flpuBjYF1FShRsYIyLqfnVfzt3fJwG9bpfV+xAItvfYOu3y
+	 TBT7ul1eghIYqnDMFXUINED7ZG8XqLLQDInrhCAej178xnqhORbDVQxEEq2b6zFD5KQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="F2I/u2nm";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kDao4rnb;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DDDE31F00AFD;
-	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533373;
-	bh=ulfFovj5avVmorKeAuGlN3uwjNwG8ODRgz72JQEwjks=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=B7mTcROtfo8Kw2Nms/WsQ4s85WzCbHzN8uKxTIjW9vQx2L44FvjA2Ewb+Shb/hEoX
-	 P+x67eSGDy5doFuvWVYqobCTL1EjEocI+pw6RDkGza/cGwem+cBJHmENL8QrYuff43
-	 8Ma0wKbYEgsCxkA9LLt3i+dUydKaeE0NRDXO0G/YNVhSS0s/IUzXJ+1ZT/WJPMyop1
-	 NXO6H247JPjpb7DCe7lrBTTK93epbMayXtURZsMzTk08no5O7YUH5Kec9nyjVd31zD
-	 KsGynel2KDwHT1ZNwJzqNAGU9jSkQ2LR08+npNWl9Noh4NUIA5w+O/jC2LNg/VbWj2
-	 fGU0ylK5GGW+g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 17DF941233;
-	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
-From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
-Date: Thu, 17 Dec 2026 10:49:09 -0800
-Subject: [PATCH rdma-next v4 11/14] RDMA/core: queue pair attributes for
- unconnected transports
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F3E6071251
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F3E6071251
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F2I/u2nm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kDao4rnb
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8UqW2713749
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=IYttUs/O/Cy
+	KSbF2qIQXKl79Rq8FIKzFbznibhQhhho=; b=F2I/u2nmcGOoZfKIOUlBlSfwP5q
+	cU2AMoPaR4gRbSawzhX7/WXFyZzbPSGUK3xkoNa1JFkZCHTZX9151L0NgVnq0cqY
+	wmYLzxis7miPmpR1/LnO7ikKYXHPkD/T/ChKPZHMfJg57B/yIjwKamtkoOe8m4Oa
+	fSw6xI6N4IDy72ECQPhCjGhWHfLKKt542im75dkKFNo/ypxuj4l/Ta0WJkulSRU2
+	WQKNP7osb8k6t7hPb/sz0V4VxDZDftmwuJ9YXULk6nG2E84kr9sam3d0gEqhrtG7
+	n6K3uTcPCDRbul3EkFj5O71cNhVlApWIjAsguSwkz0HMvxqVOPeHt8nv2Gg==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxu6jr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:38 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f53a47041bso9561685ad.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:49:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797533378; x=1798138178; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IYttUs/O/CyKSbF2qIQXKl79Rq8FIKzFbznibhQhhho=;
+        b=kDao4rnbDhVkgj027jTRJlNQ/dEdx7ReN3s3wVq+ljz7sP2m6JcxevSpqVG0xTv0ZB
+         Ga48n0w5YWXyjI1EbxOi/4H9mQCFTADniYAeO9tEmVo2bl1+U/4p/Aa+SeXcrc1a1qnz
+         4aamppDSiO9xrbrYYvRM0HTvnWc979WkPcZNeHkp51l1FowgLJqBIaUBKlcjDKYr+Ozj
+         NBKxg+zkcvyiuMujx1kvQv7GCFv+PTXx/gGc8tLud7bzI/eEAz45AqD7DbOCQvd7m+66
+         fylGMC5Lse2+ANJxKytd51RKJrilC/AcmBbxBNMI4MdynsSZuJxGigZzNhVkouNE857B
+         uoCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533378; x=1798138178;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IYttUs/O/CyKSbF2qIQXKl79Rq8FIKzFbznibhQhhho=;
+        b=sf/riL4wGVGB5FythP9NrC/INmrwXAWkFEfPABbRVEn6SIHEZXEW7r7CmKtbIVqaAP
+         nE0ZM4LkuYPspBmH83NXVoJIYog+Yi27l97NfMf44c0xp6DibkZXXO6iAYltPeDIsmb1
+         bzqUPexb+9CDheD9O8Qe60ZATQ0ONkkGOlqxQK07sjECLWrHWcn1t0V+9iR4Ow+7Axrn
+         hTxvFvS5wC0LJhv8NqCbCXVcPGqzsw0tkMS5dV+NEK+Swn3UdiqIKREREvJj/QgoYCgN
+         A4yqUdkxZujWaxUd+MxXTjjkAl2poFIXmXyVyFX6T9dKvmqFxbUGx/aEG0yCCcEPzrbX
+         GvaQ==
+X-Forwarded-Encrypted: i=1; AL+hErG9w7iicH+pnYuuR8Oe8YM1Al7wVASj4EP9pbrdHLQgqIszZJCZhi4DTNKNytvUzvEZfYrqKMsVuPQfA8A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLG7PvmTFNo0fueQ/HJLAGxWwNhDpdy9/a8RDalFgNDtgNAo1F
+	ESCOsidMFcZwNKD94aCqrtnV0mA/wTtdtadX3gTwXN5ZgHCVCLvYv5TQVOezClX5NtA9k8QPslf
+	VfAInWR+3eqXlLhy4tsEwigy/jEecxi3sitZGAObiJBqcn2NdGAWDPxYydkO3Gr8TNFU=
+X-Gm-Gg: AZFdTZcwpQ/5az8iKDUTeIef0XTdIYWDghcknHJMkWXrEtzMhi7O9oz152tPwrj+Bee
+	ErT8pRuFSz+wnsgYQNi9ZZbQjQrvtaBh6zvAVuhUcxMNAYgXd3Lj71JBXvHKXQlPJ95FgWR/eE/
+	9c73McNmwKBeE2pSBRR7ZAciGHoGZPvaZMbfGXKTTSeE27Jsy86QXqargS92szKOLJKp8V1fVLL
+	1UEB/aTu9v9oByebeTf83zb6SHy3GncwdubShI9DIx69V7jia164gli5xUZVGqMPZiyIZN3oBtJ
+	r3lP28MxbqM0HnvrKxHYNDV0GQ+yIHkDqxtNaMSMglq+JY44e+W1GF+gEi5GrhuK9s7McPr5rPr
+	SDljcSnEyeUDFTpQNBsNCnHazrzqPo2XGG6zWby1H7bQV0uBNHCoXBi4/oAmE/ibG1/9i4uLRgG
+	avqhAHYTcyqylB
+X-Received: by 2002:a17:903:160c:b0:2df:90d4:7758 with SMTP id d9443c01a7336-2f548b4e0c1mr23457635ad.23.1797533377815;
+        Thu, 17 Dec 2026 10:49:37 -0800 (PST)
+X-Received: by 2002:a17:903:160c:b0:2df:90d4:7758 with SMTP id d9443c01a7336-2f548b4e0c1mr23457315ad.23.1797533377188;
+        Thu, 17 Dec 2026 10:49:37 -0800 (PST)
+Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.49.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:49:36 -0800 (PST)
+From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
+        abelvesa@kernel.org, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH 25/36] media: qcom: av1e: Add the encoder controls
+Date: Fri, 18 Dec 2026 00:16:13 +0530
+Message-ID: <20261217184700.2460913-26-dipayaan.roy@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,401 +123,403 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-uet-ib-core-v4-11-e4e3e9075b44@broadcom.com>
-References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
-In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=13917;
- i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
- bh=/B2o+pAfTNmGa7v5vMQK7Si0PteLKctKhdU2UB6hi1Q=;
- b=rHokN4Bb5dS/2U/9Dj400/TFwfv/BuBfoS3286BU7G8nIPAkF4AWgwDuVCWX7VmDeh35NshSl
- 0ZIjgyiuq9bCWjzrmsd/JUNqaYhDGo2bODS0Po1XHJI+OQuyrRpTo2Z
-X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
- pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
-X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
- auth_id=1186
-X-Original-From: Eric Davis <eric.davis@broadcom.com>
-Reply-To: eric.davis@broadcom.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b242ec3 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
+ a=EfeVuM9TtzXR1PeKmowA:9 a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-ORIG-GUID: 3cqRQcqxoc79UlPdoL3J5KL0tHEbMOG_
+X-Proofpoint-GUID: 3cqRQcqxoc79UlPdoL3J5KL0tHEbMOG_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX1XxPnC9cy3PN
+ uLtKfOeAEbEBkWRa34seMLBV1DTca1C7t4dqF4yjFN0t8zK3p+4bzq3RoVNB2xgfwEq6qttkIYE
+ svlNhAnZYBIqGLFbrYcEPIOTWAE063H7Fw1QBJoLjvgUjTFNniC3cOR5XCiYzWyV5pYoSohgmzw
+ bCkSb45ip7Z83Nlfl6dTnHno8hISKOYp+/6vZDdZBtxghl9VgKWtKnBBkbPTjKGc9UlbyAl+pUX
+ OtXMMxaAJ231ZD6VmmCKGSAEMXnejM1OGD5KiQnffZVit/p5YRkbjMC1EwDU2ctk6v3v6QFRQLP
+ FfX5uQBxstNHk2Ocxbyz6Qrgcu4vAUKgXo1eNIvd+xi9wBXFWerK7xDkVsUVmiuoZYcs9JCZGVy
+ xZcrjQOIZcwkH7NI61SI+d8DbL7gQJMst7mmaYkCG0KDSOyvdIL6A4tHNJPJdXiFO8VtYQc4Jip
+ Hy0KmlHrGJspg/mELmA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX/YQ+alHyahf2
+ 7tkUYf5xmeJs8JKFWgTGM0+cl44osdcDIPXtOwoRaORzQDrJXqx2DXIT9cslIprBIVbP9gZ0mqO
+ KFURsguxTr0BxP2O4Ona77hygQ5PEBM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
+ phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612170074
 
-From: Eric Davis <eric.davis@broadcom.com>
+Add the rate control mode (VBR or CBR), bitrate and peak bitrate, GOP
+size, B-frames, AV1 profile and level, the key frame request and
+MIN_BUFFERS_FOR_OUTPUT. The limits come from HFI_PROP_CODEC_CAPS where
+the firmware reports them. B-frames are kept at 0 until reordering is
+validated.
 
-A queue pair on an unconnected transport is created with more than the
-connected attributes. A job key authorizing it to act within a job, the
-initiator identity it sends under, and the ordering guarantees the caller
-wants it to keep.
+The controls that configure the session are grabbed while it runs. The
+bitrate and the key frame request are dynamic, they are sent with the
+next frame. The bitrate and the peak bitrate are a control cluster, a
+peak below the bitrate is raised to it, and the GOP and B-frames feed
+into the reference count of the buffer requirements.
 
-A create that doesn't select an immediate data mode gets the one
-consuming a posted receive if the device reports it, else the one it
-reports, so a queue pair has at most one. Asking for the posted receive
-mode by setting neither flag reaches the driver as IMM_DATA_RQ.
-
-The QP holds a reference to its job key for as long as it lives, so the
-job cannot go away underneath it.
-
-Signed-off-by: Eric Davis <eric.davis@broadcom.com>
+Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- drivers/infiniband/core/uverbs_std_types_qp.c | 191 ++++++++++++++++++++++++++
- drivers/infiniband/core/verbs.c               |   5 +
- include/rdma/ib_verbs.h                       |  21 +++
- include/uapi/rdma/ib_user_ioctl_cmds.h        |   3 +
- include/uapi/rdma/ib_user_ioctl_verbs.h       |   5 +-
- 5 files changed, 224 insertions(+), 1 deletion(-)
+ drivers/media/platform/qcom/av1e/av1e_core.h  |   3 +
+ .../platform/qcom/av1e/av1e_hfi_packet.c      |   5 +
+ drivers/media/platform/qcom/av1e/av1e_vidc.c  | 194 +++++++++++++++++-
+ 3 files changed, 194 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/infiniband/core/uverbs_std_types_qp.c b/drivers/infiniband/core/uverbs_std_types_qp.c
-index 17c082828b69..de1b56e7de0f 100644
---- a/drivers/infiniband/core/uverbs_std_types_qp.c
-+++ b/drivers/infiniband/core/uverbs_std_types_qp.c
-@@ -79,6 +79,175 @@ static void set_caps(struct ib_qp_init_attr *attr,
+diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
+index 2c1a1dcaad24..93fa80400a27 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_core.h
++++ b/drivers/media/platform/qcom/av1e/av1e_core.h
+@@ -114,6 +114,9 @@ struct av1e_codec_caps {
+ 	u32 min_height;
+ 	u32 max_height;
+ 	u32 max_frame_rate;
++	u32 max_bit_rate;
++	u32 max_peak_bit_rate;
++	u32 max_level;
+ 	u32 min_qp;
+ 	u32 max_qp;
+ };
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
+index d2ce136045d3..5ac48efcc42f 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
+@@ -426,6 +426,11 @@ int av1e_hfi_process_prop_caps_resp(struct av1e_core *core, struct av1e_hfi_pkt
+ 
+ 	/* Q16, saturated so a large FW value cannot wrap to no limit */
+ 	caps->max_frame_rate = min_t(u32, payload[7], U16_MAX) << 16;
++	caps->max_bit_rate = payload[8];
++	caps->max_peak_bit_rate = payload[9];
++	caps->max_level = payload[14] & 0x0000ffff;
++	dev_dbg(core->dev, "caps: fps %u bitrate %u peak %u level %u\n",
++		payload[7], caps->max_bit_rate, caps->max_peak_bit_rate, caps->max_level);
+ 
+ 	/* QP range, not reported by the FW */
+ 	caps->min_qp = 0;
+diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media/platform/qcom/av1e/av1e_vidc.c
+index 9695e6d0bb38..e7258c4ce05f 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_vidc.c
++++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
+@@ -26,6 +26,7 @@
+ #include <linux/sizes.h>
+ #include <linux/slab.h>
+ #include <linux/workqueue.h>
++#include <media/v4l2-ctrls.h>
+ #include <media/v4l2-event.h>
+ #include <media/v4l2-fh.h>
+ #include <media/v4l2-ioctl.h>
+@@ -49,6 +50,9 @@
+ #define AV1E_DEF_GOP			60
+ #define AV1E_DEF_FPS			30
+ 
++/* Used when the FW reports no bitrate limit in HFI_PROP_CODEC_CAPS */
++#define AV1E_DEF_MAX_BITRATE		160000000
++
+ /* Room for the temporal delimiter and sequence header added by the driver */
+ #define AV1E_BITS_HEADROOM		4096
+ 
+@@ -79,6 +83,8 @@ struct av1e_buf {
+  *	It is the vb2 queue lock as well.
+  * @buf_lock: protects the in-flight lists and the state flags, which are
+  *	touched from device_run, the IRQ thread and the ioctls.
++ * @rate_ctrls: BITRATE and BITRATE_PEAK, a cluster so that the peak is
++ *	never below the bitrate.
+  * @in_width/@in_height: OUTPUT format size, the height is the aligned Y
+  *	scanline count.
+  *	It is the crop bounds, @crop is what gets encoded.
+@@ -98,6 +104,8 @@ struct av1e_inst {
+ 	struct av1e_core *core;
+ 	struct mutex lock;		/* see @lock */
+ 	spinlock_t buf_lock;		/* see @buf_lock */
++	struct v4l2_ctrl_handler ctrl_handler;
++	struct v4l2_ctrl *rate_ctrls[2];
+ 	struct av1e_session sess;
+ 	struct work_struct work;
+ 
+@@ -109,6 +117,13 @@ struct av1e_inst {
+ 	struct v4l2_rect crop;
+ 	struct v4l2_fract timeperframe;
+ 
++	enum av1e_rc_mode rc_mode;
++	u32 bitrate;
++	u32 peak_bitrate;
++	u32 gop_size;
++	u32 b_frames;
++	u32 level;
++
+ 	struct av1e_dyn_props dyn;
+ 	struct list_head src_inflight;
+ 	struct list_head dst_inflight;
+@@ -179,6 +194,8 @@ static int av1e_calc_fmt(struct av1e_inst *inst, u32 width, u32 height,
+ 		.output_width = width,
+ 		.output_height = height,
+ 		.color_format = HFI_COLOR_FMT_NV12,
++		.gop_size = inst->gop_size,
++		.max_b_frames = inst->b_frames,
+ 	};
+ 	struct av1e_res_reqs r;
+ 	u32 int_size[2], bits_size;
+@@ -874,18 +891,19 @@ static void av1e_fill_session_prop(struct av1e_inst *inst)
+ 	p->output_height = inst->crop.height;
+ 	p->color_format = HFI_COLOR_FMT_NV12;
+ 	p->profile = HFI_AV1_PROFILE_MAIN;
+-	p->level = V4L2_MPEG_VIDEO_AV1_LEVEL_5_1;
++	p->level = inst->level;
+ 	p->tier = HFI_AV1_TIER_MAIN;
+ 	p->frame_rate = av1e_fps_q16(&inst->timeperframe);
+ 	if (caps->max_frame_rate)
+ 		p->frame_rate = min(p->frame_rate, caps->max_frame_rate);
+ 	p->quality_vs_speed = 50;
+ 	p->low_power = false;
+-	p->gop_size = AV1E_DEF_GOP;
++	p->max_b_frames = inst->b_frames;
++	p->gop_size = inst->gop_size;
+ 	p->secure = false;
+-	p->rc_mode = AV1E_RC_PEAK_CONSTRAINED_VBR;
+-	p->bitrate = AV1E_DEF_BITRATE;
+-	p->peak_bitrate = 2 * AV1E_DEF_BITRATE;
++	p->rc_mode = inst->rc_mode;
++	p->bitrate = inst->bitrate;
++	p->peak_bitrate = inst->peak_bitrate;
+ 	p->min_qp = caps->min_qp;
+ 	p->max_qp = caps->max_qp;
+ 	p->initial_qp = (caps->min_qp + caps->max_qp) / 2;
+@@ -926,6 +944,30 @@ static void av1e_return_buffers(struct av1e_inst *inst, struct vb2_queue *q,
  	}
  }
  
-+/* A QP may relax what its type guarantees on this device, but not ask for
-+ * more than the device advertises for it.
-+ */
-+static int create_qp_semantics_check(struct ib_device *device,
-+				     enum ib_qp_type qp_type,
-+				     const struct ib_qp_semantics *req)
++/* Controls that go into the FW session at start, -EBUSY while it runs */
++static const u32 av1e_static_ctrls[] = {
++	V4L2_CID_MPEG_VIDEO_BITRATE_MODE,
++	V4L2_CID_MPEG_VIDEO_BITRATE_PEAK,
++	V4L2_CID_MPEG_VIDEO_GOP_SIZE,
++	V4L2_CID_MPEG_VIDEO_B_FRAMES,
++	V4L2_CID_MPEG_VIDEO_AV1_PROFILE,
++	V4L2_CID_MPEG_VIDEO_AV1_LEVEL,
++};
++
++/* Under inst->lock, the handler lock, so no v4l2_ctrl_find() */
++static void av1e_grab_ctrls(struct av1e_inst *inst, bool grab)
 +{
-+	struct ib_qp_semantics adv = {}, eff;
-+	u32 m = req->comp_mask;
-+	int ret;
++	struct v4l2_ctrl *ctrl;
++	int i;
 +
-+	if (!device->ops.query_qp_semantics)
-+		return -EOPNOTSUPP;
++	list_for_each_entry(ctrl, &inst->ctrl_handler.ctrls, node) {
++		for (i = 0; i < ARRAY_SIZE(av1e_static_ctrls); i++) {
++			if (ctrl->id == av1e_static_ctrls[i])
++				__v4l2_ctrl_grab(ctrl, grab);
++		}
++	}
++}
 +
-+	ret = device->ops.query_qp_semantics(device, qp_type, &adv);
-+	if (ret)
+ static int av1e_start_streaming(struct vb2_queue *q, unsigned int count)
+ {
+ 	struct av1e_inst *inst = vb2_get_drv_priv(q);
+@@ -986,6 +1028,8 @@ static int av1e_start_streaming(struct vb2_queue *q, unsigned int count)
+ 	memset(&inst->dyn, 0, sizeof(inst->dyn));
+ 	spin_unlock_irqrestore(&inst->buf_lock, flags);
+ 
++	av1e_grab_ctrls(inst, true);
++
+ 	return 0;
+ }
+ 
+@@ -1006,8 +1050,10 @@ static void av1e_stop_streaming(struct vb2_queue *q)
+ 	spin_unlock_irqrestore(&inst->buf_lock, flags);
+ 
+ 	/* The FW is done with every buffer afterwards */
+-	if (started)
++	if (started) {
+ 		av1e_session_stop(&inst->sess);
++		av1e_grab_ctrls(inst, false);
++	}
+ 
+ 	av1e_return_buffers(inst, q, VB2_BUF_STATE_ERROR);
+ 	if (started) {
+@@ -1089,6 +1135,128 @@ static int av1e_queue_init(void *priv, struct vb2_queue *src_vq, struct vb2_queu
+ 	return vb2_queue_init(dst_vq);
+ }
+ 
++/*
++ * Called for the BITRATE cluster whichever of the two was set, with both
++ * new values. A peak raised here is committed with the bitrate.
++ */
++static int av1e_try_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct av1e_inst *inst = container_of(ctrl->handler, struct av1e_inst, ctrl_handler);
++	struct v4l2_ctrl *peak = inst->rate_ctrls[1];
++
++	if (ctrl->id == V4L2_CID_MPEG_VIDEO_BITRATE && peak->val < ctrl->val)
++		peak->val = ctrl->val;
++
++	return 0;
++}
++
++static int av1e_s_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct av1e_inst *inst = container_of(ctrl->handler, struct av1e_inst, ctrl_handler);
++	unsigned long flags;
++
++	switch (ctrl->id) {
++	case V4L2_CID_MPEG_VIDEO_BITRATE_MODE:
++		inst->rc_mode = ctrl->val == V4L2_MPEG_VIDEO_BITRATE_MODE_CBR ?
++				AV1E_RC_CBR : AV1E_RC_PEAK_CONSTRAINED_VBR;
++		break;
++	case V4L2_CID_MPEG_VIDEO_BITRATE:
++		/* The cluster master, BITRATE_PEAK is set with it */
++		inst->bitrate = ctrl->val;
++		inst->peak_bitrate = inst->rate_ctrls[1]->val;
++		spin_lock_irqsave(&inst->buf_lock, flags);
++		if (inst->started) {
++			inst->dyn.bitrate = ctrl->val;
++			inst->dyn.bitrate_chng = true;
++		}
++		spin_unlock_irqrestore(&inst->buf_lock, flags);
++		break;
++	case V4L2_CID_MPEG_VIDEO_GOP_SIZE:
++		inst->gop_size = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_B_FRAMES:
++		inst->b_frames = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_AV1_PROFILE:
++		break;
++	case V4L2_CID_MPEG_VIDEO_AV1_LEVEL:
++		/* V4L2 and HFI number the AV1 levels the same, 2.0 = 0 */
++		inst->level = ctrl->val;
++		break;
++	case V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME:
++		spin_lock_irqsave(&inst->buf_lock, flags);
++		inst->dyn.inject_key_frame = true;
++		spin_unlock_irqrestore(&inst->buf_lock, flags);
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static const struct v4l2_ctrl_ops av1e_ctrl_ops = {
++	.try_ctrl = av1e_try_ctrl,
++	.s_ctrl = av1e_s_ctrl,
++};
++
++static int av1e_init_ctrls(struct av1e_inst *inst)
++{
++	const struct av1e_codec_caps *caps = &inst->core->caps;
++	struct v4l2_ctrl_handler *hdl = &inst->ctrl_handler;
++	u32 max_bitrate = caps->max_bit_rate ?: AV1E_DEF_MAX_BITRATE;
++	u32 max_peak = caps->max_peak_bit_rate ?: max_bitrate;
++	u8 max_level = V4L2_MPEG_VIDEO_AV1_LEVEL_7_3;
++	u8 def_level = V4L2_MPEG_VIDEO_AV1_LEVEL_5_1;
++
++	/* The peak sent is at least the bitrate, so it bounds the bitrate too */
++	max_bitrate = min(max_bitrate, max_peak);
++	if (caps->max_level && caps->max_level < max_level)
++		max_level = caps->max_level;
++	def_level = min(def_level, max_level);
++
++	v4l2_ctrl_handler_init(hdl, 9);
++	/* S_CTRL waits for STREAMON, which sends the controls and grabs them */
++	hdl->lock = &inst->lock;
++
++	v4l2_ctrl_new_std_menu(hdl, &av1e_ctrl_ops, V4L2_CID_MPEG_VIDEO_BITRATE_MODE,
++			       V4L2_MPEG_VIDEO_BITRATE_MODE_CBR,
++			       ~(BIT(V4L2_MPEG_VIDEO_BITRATE_MODE_VBR) |
++				 BIT(V4L2_MPEG_VIDEO_BITRATE_MODE_CBR)),
++			       V4L2_MPEG_VIDEO_BITRATE_MODE_VBR);
++	inst->rate_ctrls[0] = v4l2_ctrl_new_std(hdl, &av1e_ctrl_ops, V4L2_CID_MPEG_VIDEO_BITRATE,
++						1, max_bitrate, 1,
++						min_t(u32, AV1E_DEF_BITRATE, max_bitrate));
++	inst->rate_ctrls[1] = v4l2_ctrl_new_std(hdl, &av1e_ctrl_ops,
++						V4L2_CID_MPEG_VIDEO_BITRATE_PEAK, 1, max_peak, 1,
++						min_t(u32, 2 * AV1E_DEF_BITRATE, max_peak));
++	v4l2_ctrl_new_std(hdl, &av1e_ctrl_ops, V4L2_CID_MPEG_VIDEO_GOP_SIZE, 1, S32_MAX, 1,
++			  AV1E_DEF_GOP);
++	/* B-frames are not supported, the FW is kept at P frames only */
++	v4l2_ctrl_new_std(hdl, &av1e_ctrl_ops, V4L2_CID_MPEG_VIDEO_B_FRAMES, 0, 0, 1, 0);
++	v4l2_ctrl_new_std_menu(hdl, &av1e_ctrl_ops, V4L2_CID_MPEG_VIDEO_AV1_PROFILE,
++			       V4L2_MPEG_VIDEO_AV1_PROFILE_MAIN,
++			       ~BIT(V4L2_MPEG_VIDEO_AV1_PROFILE_MAIN),
++			       V4L2_MPEG_VIDEO_AV1_PROFILE_MAIN);
++	v4l2_ctrl_new_std_menu(hdl, &av1e_ctrl_ops, V4L2_CID_MPEG_VIDEO_AV1_LEVEL, max_level, 0,
++			       def_level);
++	v4l2_ctrl_new_std(hdl, &av1e_ctrl_ops, V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME, 0, 0, 0, 0);
++	/* Read only, one OUTPUT buffer is enough to encode */
++	v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_MIN_BUFFERS_FOR_OUTPUT, 1, 1, 1, 1);
++
++	if (hdl->error) {
++		int ret = hdl->error;
++
++		v4l2_ctrl_handler_free(hdl);
 +		return ret;
++	}
 +
-+	/* check against what the query reports */
-+	qp_semantics_reported(&adv);
++	v4l2_ctrl_cluster(ARRAY_SIZE(inst->rate_ctrls), inst->rate_ctrls);
 +
-+	if (m & ~adv.comp_mask)
-+		return -EINVAL;
-+
-+	if (((m & IB_UVERBS_QP_SEMANTICS_MASK_MSG_ORDER) &&
-+	     (req->msg_order & ~adv.msg_order)) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_RAW) &&
-+	     req->max_rdma_raw_size > adv.max_rdma_raw_size) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_WAR) &&
-+	     req->max_rdma_war_size > adv.max_rdma_war_size) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_WAW) &&
-+	     req->max_rdma_waw_size > adv.max_rdma_waw_size) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_PDU) &&
-+	     req->max_pdu > adv.max_pdu) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_IMM) &&
-+	     req->imm_data_size > adv.imm_data_size) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_USAGE) &&
-+	     (req->usage_flags & ~adv.usage_flags)))
-+		return -EINVAL;
-+
-+	/* Selecting neither immediate data mode asks for the one consuming a
-+	 * posted receive, which the device has to report. A create that
-+	 * doesn't select usage_flags gets that mode if the device reports it,
-+	 * else the one it reports.
-+	 */
-+	if ((m & IB_UVERBS_QP_SEMANTICS_MASK_USAGE) && !req->usage_flags &&
-+	    !(adv.usage_flags & IB_UVERBS_QP_USAGE_IMM_DATA_RQ))
-+		return -EINVAL;
-+
-+	/* The driver keeps its advertised value for an ordering field not
-+	 * selected, so check the ordering the QP ends up with: none whose
-+	 * data-ordering size is 0.
-+	 */
-+	eff = adv;
-+	if (m & IB_UVERBS_QP_SEMANTICS_MASK_MSG_ORDER)
-+		eff.msg_order = req->msg_order;
-+	if (m & IB_UVERBS_QP_SEMANTICS_MASK_RAW)
-+		eff.max_rdma_raw_size = req->max_rdma_raw_size;
-+	if (m & IB_UVERBS_QP_SEMANTICS_MASK_WAR)
-+		eff.max_rdma_war_size = req->max_rdma_war_size;
-+	if (m & IB_UVERBS_QP_SEMANTICS_MASK_WAW)
-+		eff.max_rdma_waw_size = req->max_rdma_waw_size;
-+
-+	if ((!eff.max_rdma_raw_size && (eff.msg_order & QP_ORDER_RAW_SIZED)) ||
-+	    (!eff.max_rdma_war_size && (eff.msg_order & QP_ORDER_WAR_SIZED)) ||
-+	    (!eff.max_rdma_waw_size && (eff.msg_order & QP_ORDER_WAW_SIZED)))
-+		return -EINVAL;
-+
-+	return 0;
++	/* Takes the defaults into inst */
++	return v4l2_ctrl_handler_setup(hdl);
 +}
 +
-+/* Process the optional creation attributes. A job to act within, a source
-+ * identity, a set of ordering guarantees to ask for. They belong to a
-+ * reliable unconnected QP. A requested QP number is validated by the
-+ * driver.
-+ */
-+static int create_qp_opt_attrs(struct uverbs_attr_bundle *attrs,
-+			       struct ib_device *device, struct ib_pd *pd,
-+			       struct ib_qp_init_attr *attr,
-+			       struct ib_qp_semantics *sem)
-+{
-+	struct ib_uverbs_qp_semantics usem = {};
-+	struct ib_jkey *jkey;
-+	bool has_semantics;
-+	u32 m;
-+	int ret;
-+
-+	has_semantics = uverbs_attr_is_valid(attrs,
-+					     UVERBS_ATTR_CREATE_QP_SEMANTICS);
-+
-+	if (attr->qp_type != IB_QPT_RU) {
-+		if (has_semantics ||
-+		    uverbs_attr_is_valid(attrs, UVERBS_ATTR_CREATE_QP_SRC_ID) ||
-+		    uverbs_attr_is_valid(attrs, UVERBS_ATTR_CREATE_QP_JOB_KEY))
-+			return -EOPNOTSUPP;
-+
-+		return 0;
-+	}
-+
-+	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_CREATE_QP_SRC_ID)) {
-+		ret = uverbs_copy_from(&attr->src_id, attrs,
-+				       UVERBS_ATTR_CREATE_QP_SRC_ID);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_CREATE_QP_JOB_KEY)) {
-+		jkey = uverbs_attr_get_obj(attrs,
-+					   UVERBS_ATTR_CREATE_QP_JOB_KEY);
-+		if (IS_ERR(jkey))
-+			return PTR_ERR(jkey);
-+
-+		/* a key acts within the PD it was made on */
-+		if (jkey->pd != pd)
-+			return -EINVAL;
-+
-+		attr->jkey = jkey;
-+	}
-+
-+	if (has_semantics) {
-+		ret = uverbs_copy_from_or_zero(&usem, attrs,
-+					       UVERBS_ATTR_CREATE_QP_SEMANTICS);
-+		if (ret)
-+			return ret;
-+
-+		m = usem.comp_mask;
-+		if ((m & ~QP_SEMANTICS_MASK_ALL) ||
-+		    ((m & IB_UVERBS_QP_SEMANTICS_MASK_MSG_ORDER) &&
-+		     (usem.msg_order & ~QP_ORDER_ALL)) ||
-+		    ((m & IB_UVERBS_QP_SEMANTICS_MASK_USAGE) &&
-+		     ((usem.usage_flags & ~QP_USAGE_ALL) ||
-+		      /* at most one immediate data mode */
-+		      (usem.usage_flags & QP_USAGE_IMM_MODES) ==
-+		      QP_USAGE_IMM_MODES)) ||
-+		    memchr_inv(usem.reserved, 0, sizeof(usem.reserved)))
-+			return -EINVAL;
-+
-+		/* only the fields comp_mask selects reach the driver */
-+		sem->comp_mask = m;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_MSG_ORDER)
-+			sem->msg_order = qp_order_expand(usem.msg_order);
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_RAW)
-+			sem->max_rdma_raw_size = usem.max_rdma_raw_size;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_WAR)
-+			sem->max_rdma_war_size = usem.max_rdma_war_size;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_WAW)
-+			sem->max_rdma_waw_size = usem.max_rdma_waw_size;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_PDU)
-+			sem->max_pdu = usem.max_pdu;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_USAGE)
-+			sem->usage_flags = usem.usage_flags;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_IMM)
-+			sem->imm_data_size = usem.imm_data_size;
-+
-+		ret = create_qp_semantics_check(device, attr->qp_type, sem);
-+		if (ret)
-+			return ret;
-+
-+		/* the posted receive mode reaches the driver as its flag */
-+		if ((m & IB_UVERBS_QP_SEMANTICS_MASK_USAGE) &&
-+		    !(sem->usage_flags & QP_USAGE_IMM_MODES))
-+			sem->usage_flags |= IB_UVERBS_QP_USAGE_IMM_DATA_RQ;
-+
-+		attr->qp_semantics = sem;
-+	}
-+
-+	return 0;
-+}
-+
- /* The attributes the QP would be modified with via modify_qp calls. Used for
-  * implementations that support having QPs be in RTS immediately after QP
-  * creation. These attributes arrive in the same format the modify command
-@@ -144,6 +313,7 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
- 	struct ib_qp_init_attr attr = {};
- 	struct ib_qp_attr qp_attr = {};
- 	u32 qp_attr_mask;
-+	struct ib_qp_semantics qp_semantics = {};
- 	struct ib_uverbs_qp_cap cap = {};
- 	struct ib_rwq_ind_table *rwq_ind_tbl = NULL;
- 	struct ib_qp *qp;
-@@ -198,6 +368,7 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
- 	case IB_UVERBS_QPT_UC:
- 	case IB_UVERBS_QPT_UD:
- 	case IB_UVERBS_QPT_XRC_INI:
-+	case IB_UVERBS_QPT_RU:
- 	case IB_UVERBS_QPT_DRIVER:
- 		if (uverbs_attr_is_valid(attrs,
- 					 UVERBS_ATTR_CREATE_QP_XRCD_HANDLE) ||
-@@ -249,6 +420,11 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
+ static int av1e_querycap(struct file *filp, void *fh, struct v4l2_capability *cap)
+ {
+ 	strscpy(cap->driver, AV1E_DRV_NAME, sizeof(cap->driver));
+@@ -1315,6 +1483,8 @@ static int av1e_subscribe_event(struct v4l2_fh *fh, const struct v4l2_event_subs
+ 	switch (sub->type) {
+ 	case V4L2_EVENT_EOS:
+ 		return v4l2_event_subscribe(fh, sub, 2, NULL);
++	case V4L2_EVENT_CTRL:
++		return v4l2_ctrl_subscribe_event(fh, sub);
+ 	default:
  		return -EINVAL;
  	}
+@@ -1348,16 +1518,21 @@ static int av1e_open(struct file *filp)
  
-+	/* only a device that implements the transport takes an RU QP */
-+	if (attr.qp_type == IB_QPT_RU &&
-+	    !(device->attrs.device_cap_flags & IB_DEVICE_RU))
-+		return -EOPNOTSUPP;
-+
- 	ret = uverbs_get_flags32(&attr.create_flags, attrs,
- 			 UVERBS_ATTR_CREATE_QP_FLAGS,
- 			 IB_UVERBS_QP_CREATE_BLOCK_MULTICAST_LOOPBACK |
-@@ -272,6 +448,10 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
- 		attr.create_flags |= IB_QP_CREATE_SOURCE_QPN;
- 	}
+ 	v4l2_fh_init(&inst->fh, video_devdata(filp));
  
-+	ret = create_qp_opt_attrs(attrs, device, pd, &attr, &qp_semantics);
++	ret = av1e_init_ctrls(inst);
 +	if (ret)
-+		return ret;
++		goto err_fh_exit;
++	inst->fh.ctrl_handler = &inst->ctrl_handler;
 +
- 	ret = create_qp_attr_set(attrs, device, &attr, &qp_attr,
- 				 &qp_attr_mask);
+ 	av1e_dim_limits(core, &min_w, &max_w, &min_h, &max_h);
+ 	ret = av1e_set_src_fmt(inst, clamp(AV1E_DEF_WIDTH, min_w, max_w),
+ 			       clamp(AV1E_DEF_HEIGHT, min_h, max_h));
  	if (ret)
-@@ -403,6 +583,17 @@ DECLARE_UVERBS_NAMED_METHOD(
- 	UVERBS_ATTR_FLAGS_IN(UVERBS_ATTR_CREATE_QP_FLAGS,
- 			     enum ib_uverbs_qp_create_flags,
- 			     UA_OPTIONAL),
-+	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_CREATE_QP_SRC_ID,
-+			   UVERBS_ATTR_TYPE(u32),
-+			   UA_OPTIONAL),
-+	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_CREATE_QP_SEMANTICS,
-+			   UVERBS_ATTR_STRUCT(struct ib_uverbs_qp_semantics,
-+					      imm_data_size),
-+			   UA_OPTIONAL),
-+	UVERBS_ATTR_IDR(UVERBS_ATTR_CREATE_QP_JOB_KEY,
-+			UVERBS_OBJECT_JKEY,
-+			UVERBS_ACCESS_READ,
-+			UA_OPTIONAL),
- 	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_CREATE_QP_ATTR,
- 			   UVERBS_ATTR_STRUCT(struct ib_uverbs_ex_modify_qp,
- 					      reserved),
-diff --git a/drivers/infiniband/core/verbs.c b/drivers/infiniband/core/verbs.c
-index 641826f15b6e..b74fa9049403 100644
---- a/drivers/infiniband/core/verbs.c
-+++ b/drivers/infiniband/core/verbs.c
-@@ -1343,6 +1343,7 @@ static struct ib_qp *create_qp(struct ib_device *dev, struct ib_pd *pd,
- 	qp->qp_type = attr->qp_type;
- 	qp->rwq_ind_tbl = attr->rwq_ind_tbl;
- 	qp->srq = attr->srq;
-+	qp->jkey = attr->jkey;
- 	qp->event_handler = __ib_qp_event_handler;
- 	qp->registered_event_handler = attr->event_handler;
- 	qp->port = attr->port_num;
-@@ -1438,11 +1439,15 @@ void ib_qp_usecnt_inc(struct ib_qp *qp)
- 		atomic_inc(&qp->srq->usecnt);
- 	if (qp->rwq_ind_tbl)
- 		atomic_inc(&qp->rwq_ind_tbl->usecnt);
-+	if (qp->jkey)
-+		atomic_inc(&qp->jkey->usecnt);
- }
- EXPORT_SYMBOL(ib_qp_usecnt_inc);
+-		goto err_fh_exit;
++		goto err_ctrls;
  
- void ib_qp_usecnt_dec(struct ib_qp *qp)
- {
-+	if (qp->jkey)
-+		atomic_dec(&qp->jkey->usecnt);
- 	if (qp->rwq_ind_tbl)
- 		atomic_dec(&qp->rwq_ind_tbl->usecnt);
- 	if (qp->srq)
-diff --git a/include/rdma/ib_verbs.h b/include/rdma/ib_verbs.h
-index dcb895bcc642..4676102a74d0 100644
---- a/include/rdma/ib_verbs.h
-+++ b/include/rdma/ib_verbs.h
-@@ -1243,6 +1243,9 @@ enum ib_qp_create_flags {
-  * callback to destroy the passed in QP.
-  */
+ 	inst->fh.m2m_ctx = v4l2_m2m_ctx_init(core->m2m_dev, inst, av1e_queue_init);
+ 	if (IS_ERR(inst->fh.m2m_ctx)) {
+ 		ret = PTR_ERR(inst->fh.m2m_ctx);
+-		goto err_fh_exit;
++		goto err_ctrls;
+ 	}
+ 	inst->fh.m2m_ctx->q_lock = &inst->lock;
  
-+struct ib_jkey;
-+struct ib_qp_semantics;
-+
- struct ib_qp_init_attr {
- 	/* This callback occurs in workqueue context */
- 	void                  (*event_handler)(struct ib_event *, void *);
-@@ -1263,6 +1266,15 @@ struct ib_qp_init_attr {
- 	u32			port_num;
- 	struct ib_rwq_ind_table *rwq_ind_tbl;
- 	u32			source_qpn;
-+
-+	/* The initiator ID this QP sends with, the caller's rank in its job.
-+	 * UET lets the caller choose it; the JobID is what is trusted.
-+	 */
-+	u32			src_id;
-+	/* the job this QP belongs to */
-+	struct ib_jkey		*jkey;
-+	/* what the caller asked the QP to guarantee, NULL if it didn't ask */
-+	struct ib_qp_semantics	*qp_semantics;
- };
+@@ -1368,6 +1543,8 @@ static int av1e_open(struct file *filp)
  
- struct ib_qp_open_attr {
-@@ -2010,6 +2022,8 @@ struct ib_qp {
- 	enum ib_qp_type		qp_type;
- 	struct ib_rwq_ind_table *rwq_ind_tbl;
- 	struct ib_qp_security  *qp_sec;
-+	/* the job key this pair was created within, NULL if none */
-+	struct ib_jkey	       *jkey;
- 	u32			port;
+ 	return 0;
  
- 	bool			integrity_en;
-@@ -2753,6 +2767,13 @@ struct ib_device_ops {
- 			  struct ib_udata *udata);
- 	int (*query_srq)(struct ib_srq *srq, struct ib_srq_attr *srq_attr);
- 	int (*destroy_srq)(struct ib_srq *srq, struct ib_udata *udata);
-+	/* For an RU QP, the core checks only that a jkey is of the PD; the
-+	 * driver validates a source_qpn and the jkey's job for its transport.
-+	 * qp_semantics is valid only during the call, and a plain ordering
-+	 * bit in it comes with its RDMA_ and ATOMIC_ bits. A field it doesn't
-+	 * select gets the driver's default, for usage_flags IMM_DATA_RQ if
-+	 * the device reports it.
-+	 */
- 	int (*create_qp)(struct ib_qp *qp, struct ib_qp_init_attr *qp_init_attr,
- 			 struct ib_udata *udata);
- 	int (*modify_qp)(struct ib_qp *qp, struct ib_qp_attr *qp_attr,
-diff --git a/include/uapi/rdma/ib_user_ioctl_cmds.h b/include/uapi/rdma/ib_user_ioctl_cmds.h
-index 711bff330448..539919a70e75 100644
---- a/include/uapi/rdma/ib_user_ioctl_cmds.h
-+++ b/include/uapi/rdma/ib_user_ioctl_cmds.h
-@@ -184,6 +184,9 @@ enum uverbs_attrs_create_qp_cmd_attr_ids {
- 	UVERBS_ATTR_CREATE_QP_BUF_UMEM,
- 	UVERBS_ATTR_CREATE_QP_RQ_BUF_UMEM,
- 	UVERBS_ATTR_CREATE_QP_SQ_BUF_UMEM,
-+	UVERBS_ATTR_CREATE_QP_SRC_ID,
-+	UVERBS_ATTR_CREATE_QP_SEMANTICS,
-+	UVERBS_ATTR_CREATE_QP_JOB_KEY,
- 	UVERBS_ATTR_CREATE_QP_ATTR,
- };
++err_ctrls:
++	v4l2_ctrl_handler_free(&inst->ctrl_handler);
+ err_fh_exit:
+ 	v4l2_fh_exit(&inst->fh);
+ 	mutex_destroy(&inst->lock);
+@@ -1402,6 +1579,7 @@ static int av1e_close(struct file *filp)
  
-diff --git a/include/uapi/rdma/ib_user_ioctl_verbs.h b/include/uapi/rdma/ib_user_ioctl_verbs.h
-index 260626160ba9..222f126ff22a 100644
---- a/include/uapi/rdma/ib_user_ioctl_verbs.h
-+++ b/include/uapi/rdma/ib_user_ioctl_verbs.h
-@@ -371,7 +371,10 @@ enum ib_uverbs_qp_msg_order {
- };
+ 	v4l2_fh_del(&inst->fh, filp);
+ 	v4l2_fh_exit(&inst->fh);
++	v4l2_ctrl_handler_free(&inst->ctrl_handler);
+ 	mutex_destroy(&inst->lock);
+ 	kfree(inst);
  
- /* How an RDMA write with immediate is received. The query reports every
-- * mode the device supports. A send always consumes a posted receive.
-+ * mode the device supports. A QP is created with at most one, and with
-+ * neither it consumes a posted receive. A create that doesn't select
-+ * usage_flags gets that mode if the device reports it, else the one it
-+ * reports. A send always consumes one.
-  */
- enum ib_uverbs_qp_usage_flags {
- 	/* an RDMA write with immediate consumes a posted receive */
-
 -- 
-2.56.1
-
+2.43.0
 
