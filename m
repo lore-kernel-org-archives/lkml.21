@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530766;
-	b=Qs7y9RA0qB6TcEG3PzgHtpNrZnoC7hSaKJr5d5eBVb7KAG3BJYmcyI/XQ/UYNOp693q2
-	 /XEhiQ6/hoXMNIuDiLUBAUJ6mt54iNateAqr88KG2eivrgBICoZffCX1dlP+NwHeMgxP8
-	 n+6cAQ2fCxpRcGLaYFxxV0O0zRYo8TLWLderbEhH+991xA7+6dCYLS7cWlBO3XzkS4E7d
-	 bThZyMq4+uKyycbhOQJBU+GL6s+UtDeISeAz/ast/yPEzAsy/SvzQGeHKxvtyuBiACsf4
-	 sXzsLnIXS4JjvOndXbBNG5++uok91RJahMtzlgr22PUfYAAtVlzt867S2/nKH9D5FxQ==
+	t=1797530773;
+	b=1Ipy218cneaXAJ/ncPJfqTlJhBe58J2GXeDuvLlwkYUwIJKf4gJjm02OSpx9M+GbAiq0
+	 Kj59gUvFZRlpst4pkUkevCHoJaXp4ct6Z7qJQdZhgOdAFfM/zwW9MEz1kOREOLZ5Ll7GQ
+	 Tnd0TcEUmMRwwbltSKax3Q+nnEhXuu3PWIu8MUSy9b+wzkToymR8TXUf9ulXrTQSt+qJB
+	 63IKsW+4W4D12nYPzAMO6Iah6uHf8zWQWVD9ARk1xpMT9z55rjvENXDaZO/AimWWAiyjz
+	 T1pHSh16VUj8ok2NGpW7TNBZl6tzzvHrChSxgpHeLMqBL/u6G0lhqern4eMhIcHH1Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530766;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:Subject:
-	 Cc:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=o72b6E3xTrzsyaG9uTV8y7YrEEu3WoS9VCew5j1QOiQ=;
-	b=g1HOtMmO7hkXg1jj5PX9IzLiuKzqxc2W62GTYPMLxED6xT53CNY1fLA98/+QVdwtJr5j
-	 CIaRX4reomsrCkhzJNpbVMb1Xo0xQdGJ2X8XhHE+Mufs/RCvD+Xrv+KB41v/qzeU9uFTU
-	 aQ8XF/UAe39gudgo5zKHDMbLKJ835HaqaeEmb+34ykjkpsi7GK0ys6cPagOgvEVKrwA1k
-	 CmqwwOVv6OB/YOaNXQ2tLBGjLMMHxgWT9Ap03Xzm7SHjKOKLnmWBu0J4aB1bLTLgxk8OE
-	 Wn6kWNbYZRO4tbZCOukyZXy8bkuxM9iyBlP23MWTkTYpoNRLBokvJd3SxN1QQLqcaIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530773;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
+	b=OvRUkmNBzlk3JhIUAKRnrhGvpCiIjSvdAuZe1fTVMUuHezTPMG9b5mBURcHcpP5P+lxY
+	 aJFeUs+M3E8aNFS+dYLEfU72wrtTFAvkFJunrw5zV3Zc2UuqUt+eMrET9/sKcs2nhsrEW
+	 GXJx5f5cXv/Gl3SIFiwvyRcD1XrTIRbC6moWkNhG9EHLYRGjXONcXMucWSDOXK9xipU5z
+	 vOqOiSBLKw318fazLE9sIJsPiCkWizdLMqJSLL8d90dqVBK2VD+kiRwIImpBrV1izt6aj
+	 LNwqgvZB7X+vv0M4AQkecGxHz1zeCQcLqeT6gnqMkKC+QlBpBE3HYQJWs5/2gsGQq+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MPUUolQ+;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO;
+	arc=none smtp.remote-ip=209.85.215.200
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D444E606A33B
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:06:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D444E606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2357B606A32C
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:06:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2357B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MPUUolQ+
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 0D16E4E419DA;
-	Thu, 17 Dec 2026 18:06:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id AEA8A60439;
-	Thu, 17 Dec 2026 18:06:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6ECF7103C1126;
-	Thu, 17 Dec 2026 19:05:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797530757; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=o72b6E3xTrzsyaG9uTV8y7YrEEu3WoS9VCew5j1QOiQ=;
-	b=MPUUolQ+efYs9d4RuwJMGWRFZXw2VG07Xto3gkD07HMMcBuIFy8dz/LoWIOa+2sWNTNvzk
-	SiZg/kw08cAymAyV1Q1izhJBTjs06BpwavSLug+0hDM1m4RJh8PWj2kCSpcjotzfmf368o
-	wd8c1q7Ns8+Xo7cvy8j7tTW+wv1HWCpZ5hZMFOXTOxP8lyFrnyoZIaI1WMDgTL7D6osDaE
-	wdDzckqKWQMF7ErKpw2+IzgHuhKPWLopOIMSx9JubIIyVS20euGvCzfG61xkWnl5shEhIW
-	+fdrDTsdwdcCA2aB0+0yHCUmtms7DycLKYjMX4LqjHnSAJlH1a6VBORJQZ34Pg==
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce1abe80f8bso977974a12.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:06:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797530772; x=1798135572; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
+        b=OOMaMBZOPSxngmLPFHumfBSpSli+wfNwBv11AlRygJoCtfQMZyAARWeqK++72VrBwH
+         mX5ysuyrHirD/2zOhWGo7UEJFKvd6UuvZClZRLedhZEt2aXANMo2KJOoGtN/q6IKwGpk
+         NM7Vy39jHG9QPXwrYUd6S8QvYb2FEIjkNpklw+GqTrLWsRw0km2xxVhEI8meTmoKCcxg
+         xTcVCHycAjC7fLLvCtPyfrLoHpxu0h2qXy0n0PTdAgDSJ44mov1H6oalBRqy/GnlYaaW
+         CEy2duoYaGOjANejmzZ/sK5qYgZAHKkmIFG6f1klAbtcRkOExGse9YI6QszkI6FJsbDq
+         gRcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797530772; x=1798135572;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
+        b=uNbL3Fk1KfH2YwqsaFxQM+tCmIjWwSLWMKWaPYQTFbTn0B0OIBpc7ABFFIvUH15cmM
+         iS5PvVX1HSpnu7zQd9zlzze0baw6zH2r+L72yEQuTqXjsu+jP/zSNdZ5r3XhX85zR8EW
+         ixbFb4zNRmP31uZzxqtkNHY5o2G+9/XF6YgZwuFfvv05j3yp0GdN38yUry/y6jCUVUBM
+         vk2VyMQwlWE8FNpC2w8VsgGcOD48jrwqQCYR/W+CqCSwZ+cr4eEyfn6agrD60JtO+TUO
+         v0YYQW+52Y91r84IVbJtMsSHOf85uZno8ZG5auNs1gIyLsffwcMBbOqm+aQinuq4LlVl
+         vt4w==
+X-Forwarded-Encrypted: i=1; AL+hErFYyILZCPi35vjJ0upXIYHGTtJcA0MGS83r2G3xEfQrtg8T/I6HQjKMAiR295eCdAWdPriCfDsnkoJv1Q0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3WYIkrMPF+ZQgQluqiS3Mt1mvp3M8BH3WsDIny4ejEHAyHR8C
+	+CxkB5IBbgoPrratRIi3TinFSOos6785cHIM777Y12migYdaATbZMmI26GTS7i2y70vsKLHDaJg
+	enj5irwac3KZn/SljedHKdcMPhXHeBYzFSQ==
+X-Received: from pgcle14-n1.prod.google.com ([2002:a05:6a02:8b8e:10b0:ce1:47f7:7b69])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a20:10d1:b0:42a:1e17:e659 with SMTP id adf61e73a8af0-42a1e17e71amr2814917637.44.1797530772229;
+ Thu, 17 Dec 2026 10:06:12 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:06:11 +0000
+In-Reply-To: <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,121 +80,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+ <sashiko-outbox-274606@kernel.org> <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217180611.1137866-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime resume
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
+	Lyude Paul <lyude.paul@maintainer.cc>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
+	John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 17 Dec 2026 19:05:45 +0100
-Message-Id: <DNN7GWGWVQ9U.2RVJH0YD8D4TH@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v11 68/74] drm/connector: Remove
- drmm_connector_hdmi_ini2()
-Cc: <kernel@collabora.com>, <linux-kernel@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-sunxi@lists.linux.dev>, <linux-rockchip@lists.infradead.org>,
- <linux-fbdev@vger.kernel.org>, "Diederik de Haas" <diederik@cknow-tech.com>
-To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Dave Stevenson"
- <dave.stevenson@raspberrypi.com>, "Dmitry Baryshkov" <lumag@kernel.org>,
- "Andrzej Hajda" <andrzej.hajda@intel.com>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Robert Foss" <rfoss@kernel.org>, "Laurent
- Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman"
- <jonas@kwiboo.se>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Chen-Yu
- Tsai" <wens@kernel.org>, "Samuel Holland" <samuel@sholland.org>,
- =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, "Raspberry Pi Kernel
- Maintenance" <kernel-list@raspberrypi.com>, "Raphael Gallais-Pou"
- <rgallaispou@gmail.com>, "Sandy Huang" <hjc@rock-chips.com>,
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, "Andy Yan"
- <andy.yan@rock-chips.com>, "Algea Cao" <algea.cao@rock-chips.com>, "Daniel
- Stone" <daniels@collabora.com>, "Liu Ying" <victor.liu@nxp.com>, "Phong LE"
- <ple@baylibre.com>, "Helge Deller" <deller@gmx.de>
-X-Mailer: aerc 0.22.0
-References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
- <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
- <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
- <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
-In-Reply-To: <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Cristian,
+Hey Ryan,
 
-On Fri Dec 11, 2026 at 6:43 PM CET, Cristian Ciocaltea wrote:
-> Hi Luca,
->
-> On 12/11/26 4:30 PM, Luca Ceresoli wrote:
->> Hello Cristian,
->>
->> On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
->>> All callers have been converted to the new drmm_connector_hdmi_init()
->>> signature.  Remove the transitional drmm_connector_hdmi_ini2() function=
-,
->>> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
->>>
->>> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS,=
- Rock 5B
->>> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
->>
->> Any news about removing the old drmm_connector_hdmi_ini2()?
->>
->> As of current drm-misc-next it is used only by tests, so I guess the tes=
-t
->> need to be converted to the new _init() API first. After all, testing a
->> function that is unused outside of testing is pretty useless, isn't it? =
-:)
->>
->> So I was wondering whether you have a specific series to do that.
->
-> Yes, this is handled in [1].  We could merge the first 20 patches if Maxi=
-me is
-> happy with:
->
->   [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject connectors lack=
-ing HDMI funcs
->
-> The remaining 5 patches are just tests that need R-b/A-b, and some of the=
-m have
-> a runtime dependency on a couple of commits from drm-misc-fixes that have=
-n't
-> been merged back to drm-misc-next yet.
->
-> Now I'm wondering why b4 didn't pick you among the target email recipient=
-s. The
-> only bridge-related changes in that series are for
-> drivers/gpu/drm/tests/drm_bridge_test.c, so I've just done a quick test:
->
->   $ scripts/get_maintainer.pl --file drivers/gpu/drm/tests/drm_bridge_tes=
-t.c
->   Maarten Lankhorst <maarten.lankhorst@linux.intel.com> (maintainer:DRM D=
-RIVERS AND MISC GPU PATCHES)
->   Maxime Ripard <mripard@kernel.org> (maintainer:DRM DRIVERS AND MISC GPU=
- PATCHES,commit_signer:7/10=3D70%,authored:4/10=3D40%,removed_lines:114/120=
-=3D95%)
->   Thomas Zimmermann <tzimmermann@suse.de> (maintainer:DRM DRIVERS AND MIS=
-C GPU PATCHES,commit_signer:3/10=3D30%)
->   David Airlie <airlied@gmail.com> (maintainer:DRM DRIVERS)
->   Simona Vetter <simona@ffwll.ch> (maintainer:DRM DRIVERS)
->   Luca Ceresoli <luca.ceresoli@bootlin.com> (commit_signer:5/10=3D50%,aut=
-hored:2/10=3D20%)
->   [...]
->
-> So you are not listed as maintainer, and b4 seems to trigger separate
-> invocations, and both exclude non-maintainers:
->
->   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-pengui=
-ns --norolestats --nol
->   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-pengui=
-ns --norolestats --nom
->
-> I added you manually to the recipients list in the cover letter so you wo=
-n't
-> miss the next revision(s).
+On Thu, 17 Dec 2026 09:01:55 -0600, Ryan Brue wrote:
+> Both are valid, thanks. v2 will hold a runtime PM reference until the=20
+> work item has run, flush it in pcie_pme_suspend(), and only clear=20
+> port->pme_poll if the port=E2=80=99s own PME Status was set.
 
-And indeed I got the v3 in my inbox, and reviewed it. Thanks! :)
+Instead of scheduling data->work and downgrading the spurious-interrupt
+pci_info() globally, clearing PCI_EXP_RTSTA_PME synchronously in
+pcie_pme_runtime_resume() under data->lock (with spin_lock_irq) might
+be cleaner.
 
-Luca
+pci_pm_default_resume() has already cleared the port's PMCSR.PME_Status
+and pci_pm_bridge_power_up_actions() has already resumed subordinate, so
+pcie_pme_handle_request() ends up walking an active bus for nothing and
+still shouldn't clear port->pme_poll when no IRQ fired. Clearing
+RTSTA_PME directly avoids the pcie_pme_suspend()/D3cold races, keeps
+pme_poll intact, and lets hardware raise any PME Pending event via a
+normal IRQ.
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Thanks,
+Priyank
