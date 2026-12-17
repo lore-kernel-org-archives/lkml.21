@@ -1,49 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797488081;
-	b=Bs4/3dvX1UyD5/jnpgsLp9r1mtiVJ+WKjNp1gliiYoXcBhQkdefgcfUJuMcVYN3k01BE
-	 lInrTxQUNusuPlfROem6Gu/GXxjoPEP/jZ7kVY2o04L5VeZWK9ZOqs94UOeVrFe+tvZXo
-	 VV6ifSXZ+693Hx4Y8HREka3yynPP3RkElWRjG7yCnP64kUHsytfueEXRk+qu43Wldu286
-	 glmledZ70g9+ucz9R0UBYvAsndcWCTgIOu7GCplnXc3o/NS3Ufn+0gvBSpycRqzhNuDDC
-	 vQChKaCONhxgBJGZ10C2r0L9COK1EDw9YPzn2w9ZsUlYMk/UwJG9VWa9OEs+9akLR6Q==
+	t=1797488108;
+	b=sLVZ9DbeW9qsXunfY4H7hGGrl1/I1S7E7WxwxZi7qk2o/re+6961rOgl3OAd0fRYSyI4
+	 ifacNaq1dDPpy/s9f2KqO/6D7niFfZJOAFH4pL/h8S+pISGVhNpkio/9Ysj357XYTZErP
+	 e017QND5mW1e16bgV90/V2eUTsrP4LICeEAyrAIz9aXT/gbx/7fmJnY5+/xIoCL85mSzA
+	 2X2svGVYRvzvbpy1dqFX5qeJh1s2xEm+Nd91iKxlKV9Z9p5QetcSk1aE4FgWChIZSyPgN
+	 9kxTXAi/AE0ANSQlSGw7MdjEZ2+6bf7H3f+YiMuDtQqqqVQHpZ0MDIiDWbktAEX7Nfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488081;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ZL9E5xwl3rj3HLY/gb7LdsDlmaFlEREjlV4Zzpc8SEM=;
-	b=PlelSoZUctyKrx56TD8DNg3Wl+JpJzXmdgUJlNAoYA4eOPgNPQGOQx4CDYcnYQHngpSP
-	 odRCwm5X4LFTsfPY8oHM5J3YW78NbEXVkc87xFpkhjzwA84eu8/U/j9ByG//u8aonsTRq
-	 9t9/f+Qtd357/l4+vgoWfNNYUPYBmOdjM/jyxhM/FPrEcqwU64LEpv6Qm6dMpNh4FEOxD
-	 1YesuXFnjFvxaRChDTQ+JM/7z41sKqIOLbNsNAa2EYs4p4OFEwGBjAR6feC6Ht8UMiuXg
-	 HSYgvEvETwH5HGftFly+LfLlovIY+SmOevHBwec3eAE8IBLlVF125nYE1Zs0tyqJTbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488108;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8Yzu4D1QWCxtpI2K2sT0EhlhiIq6ZTBTTGtGchBRUcQ=;
+	b=459ukZlE5fjHjcIcda2x9+BHoCJA8UkHzkIM2qlAwxwvluevI02HbXEXq4yHQmh4Wb6c
+	 K8+e4d0p+PQL0hb+EDFJ9UV4XluJ4htB9kUaeBf7uh3Ngr9HyqnS3ZPfkVJC2PvnFOL90
+	 L+KRZxcxtKCUFWWC6E3kv6dKpZab7+JX9SPikAO2VUWXfTQ6C3/9LdwEBqiouw1+kROLN
+	 zwl0ftTcpMg94Og2Wq8WZr13jPRdRPBak9+eNjn7rQMOo2sutbRIfVdaN8RCO78WxkY9w
+	 7mEWxdImPVLOa2vEucTQZBJVwNoPID8HnHTzuLec8RIBE7eOELYA2XKc2oKBVfcJcaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Q7qzzCS1;
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxaSi7xZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0A2606A31D;
-	Thu, 17 Dec 2026 06:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 20CB6606A31D;
+	Thu, 17 Dec 2026 06:15:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Q7qzzCS1
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797488075; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=ZL9E5xwl3rj3HLY/gb7LdsDlmaFlEREjlV4Zzpc8SEM=;
-	b=Q7qzzCS1TfZHXuF8DHKC/bIWHyyyrdO3iPjoiGTeMzi+Td1w2lcaMkKv8l82ybClbMk8P/dC7PtEWUwkO+S0NkBm6wklfuEhJCbh/bIdS14O3CEH9tVHujGAABvv/nvonXUboRuWQSbyt6TTsVi/8pOq9eHs8yCiWqGzpUjqqcY=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R941e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=guwen@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHap-zI_1797488073;
-Received: from 30.221.130.211(mailfrom:guwen@linux.alibaba.com fp:SMTPD_---0XHap-zI_1797488073 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 14:14:34 +0800
-Message-ID: <1decc62c-c15f-4fb4-b951-23dedf432a9a@linux.alibaba.com>
-Date: Thu, 17 Dec 2026 14:14:33 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxaSi7xZ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4396A1F00936;
+	Thu, 17 Dec 2026 06:15:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797488108;
+	bh=8Yzu4D1QWCxtpI2K2sT0EhlhiIq6ZTBTTGtGchBRUcQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IxaSi7xZDs7uhbX7rS8Z4oeIvcFhuuYWeR0r4z5W8cTI+MJcy+IFSZ2AFiUMS/BdK
+	 RReKDF1Qu1/vEhQbOuHwREJNHH1kT1KrkvMVEVJTBYrxySj8kfTjT7FHf6hNs9IkRI
+	 VKCRBb8labwybBay3h7HSEv0q+CrGi+za3/q8mrWOlFdJ/piLSHpPx9EIpNev7Vw2i
+	 Dh90WfQqEikcHgx6Fw8sitaZoQFqZ8xKV5hNDk+JEcPs71mehMc/dIwmxYfhwxReO4
+	 vcwxHTThfK9ekYAnRhwiHadGeyZ9V8UHgc2gQxe/xvEwqa3//19xvkWxp2Rv9IL+2w
+	 S/U3ndfTjswRA==
+Date: Thu, 17 Dec 2026 08:15:04 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v4 37/37] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayN96CdUfQDO1Mxg@kernel.org>
+References: <20261217000802.3450604-1-jarkko@kernel.org>
+ <20261217000802.3450604-38-jarkko@kernel.org>
+ <ayN5yBOdiMQcgh_x@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,72 +84,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] vxlan: fix NULL deref when joining a group without
- a socket
-To: Wentao Luo <luowentao077@gmail.com>, netdev@vger.kernel.org,
- Jiri Benc <jbenc@redhat.com>, Fernando Fernandez Mancera <fmancera@suse.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Kuniyuki Iwashima <kuniyu@google.com>,
- Antonio Quartulli <antonio@openvpn.net>, ecree.xilinx@gmail.com,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
-From: Wen Gu <guwen@linux.alibaba.com>
-In-Reply-To: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayN5yBOdiMQcgh_x@kernel.org>
 
+On Thu, Dec 17, 2026 at 07:57:32AM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 17, 2026 at 02:08:02AM +0200, Jarkko Sakkinen wrote:
+> > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > 
+> > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
+> > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
+> > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
+> > 
+> > For modular trusted keys, also test recovery after reloading trusted.ko
+> > and rebinding the TPM driver.
+> > 
+> > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> 
+> OK, so this could be whole a lot simpler if written in bash. I was just
+> in mindset that I could not use tpm2sh command in it, and this is why
+> the somewhat large C based kselftest.
+> 
+> If that is fine, I could do that, and this would become much more useful
+> for review purposes. It would of course have `command -v tpm2sh` as the
+> skip-gate.
+> 
+> This is something I wanted to do but somehow ended up into this odd
+> conclusion that I now regret.
+> 
+> I mean this is whole a lot more digestable and easier to cross-check:
+> 
+> 	id=$(tpm2sh load 40000001 --kernel volume -I volume.pem)
+> 	trap 'keyctl unlink "$id" @u' EXIT
+> 	sectors=$(blockdev --getsz /dev/vdc)
+> 	dmsetup create data --table \
+> 	        "0 $sectors crypt aes-xts-plain64 :64:trusted:volume 0 /dev/vdc"
+> 
+> 	# ...
 
+Another thing I regret was moving tpm_transmit_cmd but it does not
+really change anything functionally. It was just convenient during
+developing this but should have been reordered at the end (but I
+forgot).
 
-On 2026/12/16 20:23, Wentao Luo wrote:
-> vxlan_nl2conf() and vxlan_dev_configure() allow combining
-> IFLA_VXLAN_COLLECT_METADATA with an IPv6 multicast group (e.g.
-> "external group ff05::1"), even without vnifilter. Before commit
-> d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter"),
-> vxlan_sock_add() failed with -EAFNOSUPPORT under ipv6.disable=1 before
-> vxlan_open() could join the group. Since then, vxlan_sock_add() ignores
-> -EAFNOSUPPORT on the IPv6 socket, creates the IPv4 socket, and returns 0
-> with vn6_sock NULL; vxlan_open() then proceeds to vxlan_multicast_join()
-> -> vxlan_igmp_join() and dereferences vn6_sock.
-> 
-> The same crash is also reached on an external vnifilter device when
-> adding an IPv6 multicast group while the device is up:
-> 
->    BUG: KASAN: null-ptr-deref in vxlan_igmp_join+0xb8/0x18c
->    Read of size 8 at addr 0000000000000010 by task bridge/729
->    Call trace:
->     show_stack+0x18/0x24 (C)
->     dump_stack_lvl+0x78/0x90
->     print_report+0x468/0x5cc
->     kasan_report+0xa4/0xf0
->     __asan_load8+0x7c/0xd0
->     vxlan_igmp_join+0xb8/0x18c
->     vxlan_vni_update_group+0x2b4/0x390
->     vxlan_process_vni_filter+0xfe0/0x1750
->     vxlan_vnifilter_process+0x218/0x270
->     rtnetlink_rcv_msg+0x1ec/0x514
->     netlink_rcv_skb+0xc0/0x1f0
->     rtnetlink_rcv+0x18/0x24
->     netlink_unicast+0x4b8/0x558
->     netlink_sendmsg+0x2b8/0x584
->     ...
-> 
-> Return -EAFNOSUPPORT from vxlan_igmp_join() when the socket for the
-> address family is NULL, and return 0 from vxlan_igmp_leave() since
-> there is no membership to drop.
-> 
-> Note that vxlan_igmp_leave() can still be reached with vn6_sock NULL
-> after a failed join: vxlan_multicast_join_vnigrp() runs its rollback
-> loop when the first join fails (vgood is NULL), and
-> vxlan_vni_update_group() stores vninode->remote_ip before joining so a
-> subsequent stop, delete, or group update calls vxlan_igmp_leave().
-> Returning 0 lets those callers continue instead of aborting on a missing
-> socket.
-> 
-> Fixes: d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wentao Luo <luowentao077@gmail.com>
-> ---
-Reviewed-by: Wen Gu <guwen@linux.alibaba.com>
+Br, Jarkko
