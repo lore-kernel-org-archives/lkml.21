@@ -1,61 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540460;
-	b=yUYkMXgloui5dYcNDuQuokJWWo0W1V1Qbrl6FoswL0ToiaqAD0kewE+xyXuyWcEaAv9D
-	 IC8Yxs4I3LGjfsKyELy4d5ViD7vlXbD9tCLnx5my+Fb4uVX63gPyOv8cdzOXU3j5d4CQJ
-	 NJYIVS1T5iOqc9h8EhA5kDbs+cZQLoJ5GpDtBrEm8RQNW94lgmcKI3m1/U5w45pLWlG2G
-	 IoiZScPKRXIlwwm/VlKdQAVI3yR+GpEjrX8AMEUEY1FYwoKKB+VFck6T+kjVg+7WSgBvU
-	 in3vv4IMe8X+sOOoAParpuSvtkqcDtLLqmpzDJ0QcmzGbmWWccxshSYKjU33NnMJu6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540460;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Xn2X5TNjmiuVPFMWGQ9HLFssRQwyCe/2WHGQMPGS4U8=;
-	b=UmF3utBZwoZHGQEhnhhVvAJG7D7vjA6hhFAWeAfrDAfa3f0J7G5pOvkDIYundPBkhMdD
-	 X+TFrn+3DX6k/FRP5W5hT7FxksdX73cB6k5Ei0slqmNCgBLejEBGoHQjHycqkBVpSCfEQ
-	 xC4qYSuD5PlOu8Byuy82mNoGit3pYQbqcPMfb+ighpywFTU0FqsXw2qAnFAkPLdRf+iQG
-	 meX/MBnkce1/qen+sETGzHlpJFoBUfzVbRaT1OX1s7R/rnFf6Sm8/tpREZJHoCkGGKjzV
-	 ZWFaucWopZu96d+7UrSIb1Y6EkowmhDo2ZbzV+cbvWtz9RmZI4/kO8Y5rJPb1le9b8w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WerAFPZN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797540465;
+	b=xOM/PSx5BjlxwiCmllHM2Ce4IOK4ahxdSo4XJw/NmU6dfqofyFmAe5DJPBLBHTkIDnrk
+	 j2naCEX3IhMKac25tctwmSWYgptMTnyocEdyLpjwSYMRL2JD3haPzfNKNIXdwT73aFIJ3
+	 f+GUmlxxU+ZK1msAi1ehiWZb/xLf4kry0eNfH7mMWRNTavosVR9B/wnzT5Xwr2D0Hbb3G
+	 L1GviZhlQWoop5lIpkAytsyh1GmJE3KOZ8g5Au4ksqTivmw11oObTeqRVkVPWV2Qz3yn3
+	 lgUKVigAvH5TInI2r9RaNhsJQKnNtge0S+88wFUxsVAYq6wkmPfv++xpym/Q/OA0iXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540465;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=rtCbEhlQEpAMRvIsof2Sfv2u0n4R4FF6/xXVmKGfMtM=;
+	b=hLpYFYL2nPhJB/vHq0LC6QdUfugVpL/XtaJ6fRksiHBhOAGIaSZ+JU4cxNl7SNIn+2Kz
+	 6Nn0T+vdbM2/XQAPTys35YFfVR0Ql9rtg7ODgsyT0L+bdritj7+7Ug0ky5DZVC4yY4b/J
+	 X4Dh/V51r20wT+PremJcSdWRR0q+rfuo6farkfLBDxT90XrDmIspyaFS1UMfdZApnHx5C
+	 aoMDUFGyNOYbC02ePCJ1Jq9UNCNYD06/x1M2RE3gbdsjTWNatHvafypsldKK+S1CQ6OIE
+	 eFvRnHH7LGXUzRxbeBrpoHNSWHEy3fPnJZdFzyOXGTomhwYP7uM2WU9IZ5wTi/bKDIg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qPRjdOQH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.65
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011065.outbound.protection.outlook.com [52.101.57.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B33606A6A1;
-	Thu, 17 Dec 2026 20:47:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01526606A690;
+	Thu, 17 Dec 2026 20:47:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01526606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WerAFPZN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC7B1F000DA;
-	Thu, 17 Dec 2026 20:47:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540460;
-	bh=Xn2X5TNjmiuVPFMWGQ9HLFssRQwyCe/2WHGQMPGS4U8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WerAFPZNSvmLZcZHXADHRWYxQqtHp1IHMZK1td1pjjxXJ/K+98jgN+o+JK+CzWWXY
-	 1ZdMcomH9ub67W3jAd0Nos3S2LeZNw8Uc6MHwbyulFXZkFNZ9yu0fdWhkwwGUmEvj/
-	 1Rc2QaB0KZz9RjAMnEZbTzvaoJ7OM2kLyMStqsNME6B52VKRUfZWD6R8zSkshOzUXl
-	 hTUSGMpKte/WevkgSG/HwQm4rM3wfRmSyL2TgbM6xKS8+JaJNLAff2PHUI0XnJUXTy
-	 4wJIQftK1PwUimUANELalskeT19VOwWMWVcFYXMH6k6iXEMRV/xAd3+zJ8KVB8JmE+
-	 Zx3esOuHms3BQ==
-Subject: Re: [PATCH net-next v7 07/10] net: add dev_addr_set_sync() for driver
- address updates
-From: netdev-bot+sashiko@kernel.org
-To: satishkh@cisco.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sebaddel@cisco.com,
- aradhana@cisco.com, rfaucett@cisco.com, sdf@fomichev.me, shuah@kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 20:47:39 +0000
-Message-ID: <179754045905.3147.12422127988378471022@kernel.org>
-In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-7-242d103cf9dc@cisco.com>
-References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-7-242d103cf9dc@cisco.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qPRjdOQH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=el4PXDcheujxVo2t1Wqiqmu8zLTQIOJLNKOf7yx6EISP789FYN6jIR8FJsmih3DCFxlj+4rPyPTL3DTP/g98X5wPIt5hjZ4rr/DZO8QuXzTjA9P/+/A9ARIW/XaP40Opfl7dV+Ycw2USKjilfIOB969p+AR5NcY0pQLELFYpxFA0LkyVNKA+5QOH0YKh6V1RjeCRE0J3eDeRZyovd/s9URvnmrnPPvRyn6bzg4J6g8rpvOr2MozzNtn0sC2omksMYyg/i3NRXpSoUCKGT/JNj3/FhZYSth/mOicIFKfY0/pofDk98DlCXMHZM/V1MS5gcryc7cIEtL4BiqSTLx8DtQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rtCbEhlQEpAMRvIsof2Sfv2u0n4R4FF6/xXVmKGfMtM=;
+ b=fotj2ee0qMui6yiQZdU2bEwAd4x7CQXuNWEW965G11Ry6x5dE69YPwD1QB1vdiFZY/PpCwNVKKQTrheZgjW5yFAqWQqdjuLNiJEVNLQ4vfjzOBrRA1dgpKT40tBb4cJbFBfq2A1+SOy2eiYbqXq+W2dxVtONLppzW4z5EINVcOgWdytHmOkKdWFq0BujneKN1tEyCLPCrvCATid+h2iXvePunkycBaPHgC56tJ2en56NTxFzLL3CKPfF+SWNsibjdinRUzyMefPxKlHxvVLD22W3P2tpQKsc+OegUa5rMEgnQIQhVeLX4zSRrbm2pqRDtnZgtDpwMtEhiYmfEuYSkQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rtCbEhlQEpAMRvIsof2Sfv2u0n4R4FF6/xXVmKGfMtM=;
+ b=qPRjdOQH8M/h7S8JOtvpdPXDYxveezs12KRWmnn3dSNn//S9/YszcaIzVPnlxbcmlqEbL1lPj5RdrVdHUhyoxp/Nwlzpm7sX+VzrJ32nUIlx5CZulmLhUx8/oCEOJYLjaVX4wkgPdSaTie/8go2e/EoLd9qh7nM5kaR0joB9q2stp/4y0t0AfM/5BeTLt+RFVqr3P1kT8vktAHD+enH4UZRZX0Q8JYKSLTXwgpuuPc6A3OQHEhcYC5sVqlwNzpvzIk3ShHNpRhBgsnee8tl4zwa9amA2tXc4yScuwX3kBSk3cx4/4IqP7VU00zookI5iQSpi/CHFbZ2qqJnu3Xf3YQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by SN7PR12MB7275.namprd12.prod.outlook.com (2603:10b6:806:2ae::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 17 Dec
+ 2026 20:47:28 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 20:47:28 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Hugh Dickins <hughd@google.com>,
+ Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
+ Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
+ linux-doc@vger.kernel.org, Phillip Lougher <phillip@squashfs.org.uk>,
+ Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
+ Lyude Paul <lyude.paul@maintainer.cc>
+Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
+ and their pages
+Date: Thu, 17 Dec 2026 15:47:24 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <ADE7CB21-7DD5-4C27-AC11-534F66FAAC70@nvidia.com>
+In-Reply-To: <809ce62e-d7b6-4ab5-879e-3911c3c69526@kernel.org>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+ <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
+ <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
+ <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
+ <809ce62e-d7b6-4ab5-879e-3911c3c69526@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+X-MS-Reactions: disallow
+X-ClientProxiedBy: IA4P220CA0012.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:208:558::17) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,137 +150,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|SN7PR12MB7275:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5d05df5c-60a6-4940-c197-08df5c7ef667
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|7416014|376014|1800799024|23010399003|4143699003|11063799006|56012099006|22082099003|18002099003|10067099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003|261022105027099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	puNaXh3EyCZ7ji9OAyJKUj++5f0ZURnNcz0RPeqI/L72pDUSb7TSnn4nmTtLmu2cJgJpYBexmG20qP9Si8Cf9KOUdQYI6Cpzag0JaB/9XCYy8ymYe0wvmboViPMaN18bDlNXPUxNCELJ8E8fi1Qf4ztLiU73Fjk+mTd5mIatjvLSMXttnwQLThxivFfBnufliAmXUfueDEn5pPijNsLWmTA6Jtn0hKi01v/PqCB+LJs04HZkerGr5y4e7QriDdLX0DagD5gbYQEMhTQe6nvowvKdPIQVo2PEfNCUu18h5yx3Apx7A8yGpVeWVE0d7dLGp4LUuFCcphI58r/DIG+U4dv7mn+X9aS7MRBVsSLYaHMFpvLTgEDRn0BPsnp1yyldw0o6dIGVxxztMtsm5RU4XrGdCl5RAIlOz8zbtpA/eZ/Whq3k6G+V3zSVHSFCQLOoyJtbz2Ik/nn8NCscUHYrcB6oYs9Y+2NoEbTyAKuvLOZAyuDCdS4krTCOjI2k0OCkh4M5fOuXH6owphldLkykEIQLR9muM1zJj4MBptwJ/tYCDNo7O17gmqmausrfE6yglR5mXCMAKbl+Q0cxxLLXRg26NeTR2m05TJv3X2Pj9/qhMHKyblA+HkTl4HkwI7pIuHmSZRZelMgsNWYf2POJNRSA5T0R3Mvay4HsznW1ZSU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(23010399003)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(10067099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003)(261022105027099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SHl5R093V250eUZySnAyS0Mxb0tYVVlGMGR2bDduRjRrODMvT3E4UUg2dUU3?=
+ =?utf-8?B?dUxZMnRGdkMvRDVtVkFQQlRkOUZDanczZTZHQkVuUXk1RUpNaTlRN1VVRWtW?=
+ =?utf-8?B?alZHcDE0RDVsY2hjVzZVaXVqTVRBVVVHN21RNmF1R0pqWjhiVTQrU1pPRVJM?=
+ =?utf-8?B?em1IWGIwbDh1bVJUUkVFM0JJdWZ2M0dEWVIrdlBmMllXVGphS3F4c25JbjNO?=
+ =?utf-8?B?bHAyS2FMY1NkOUwzNnVxYU5BNS9NZmJBWW1NOVpVYy9BUzZrNUdJL005VDdo?=
+ =?utf-8?B?N3lIS0JKclRXRkwxK3loNzdpZmNvSTdqYmJibmc3THZVNml1SktJK0FLbEVv?=
+ =?utf-8?B?OHJ6OXM0N0FLTzE5bUd1UjlLdHVmeTNkeXBYa1VjODdYdTNaRlFMcmhCMG9Z?=
+ =?utf-8?B?a2syQmxxOElEYi9vR1BKZkxJdnJxVWpPTlpGUEZ6ZlpLK2U0RjFmdmRLa20y?=
+ =?utf-8?B?VTlPa1Q1QkZua2FsUmUxNkgxL2pBVkRKby9raHNrYit2VUI4cFdpYjVCU3JP?=
+ =?utf-8?B?YlNzeUtqWi8vclhoUVVNMWpCZmJ0enRsOVNrVVBTUnN3NHhaWWZZTTJnYmN5?=
+ =?utf-8?B?Rm1DWGZFdTFNSHdYR1Q3RFMrNTRDYnlyYmVydUp0YW1nOWl1U3dMcTBZdVBQ?=
+ =?utf-8?B?S3RDNGhrWUtMa2ZhUVI5ZXlDWDZtR2FXU0djYkVWWW11Q0RmeUtnMXM5bTZP?=
+ =?utf-8?B?UjBtWC9MbURIaWg0bUhVWSs4NzdPejRrcjRTYnlOQW52MTlXQ3hBVExwWTg0?=
+ =?utf-8?B?MWZLTUJocU0zcnpxc3Z2dHpEeTVxN0pUUUI2QUFJcGxsRCs2VmdqeFhCRzI1?=
+ =?utf-8?B?UWU3alR6UVdsYjJvNXRoWUExR3pXRGQxTkVFYmpoYjRHaldKcVFuK1VqUUR2?=
+ =?utf-8?B?MWdGU1hwMk1PcEJBYU5WTURaQ1ZlcitnTXg4Y0UrdU5XMmF1UjdSM0NBWFJ3?=
+ =?utf-8?B?eFU5RGNmelZCV0pLbnZ3R202ajF6bExMNjZ6L3IvTzdaWkMwSzZEQmxzbHFZ?=
+ =?utf-8?B?b0ZzNE8xbGhKVHZDeEFmUkE3bXgwemtmTnphelNpK3p4aEtQUHZ3RzdIU1h6?=
+ =?utf-8?B?bDduNmw5bVNMQ1dLT2ZzRk1iMy9YdkpyNUI1VjFsMXNhemt2T25oRmpUQmdq?=
+ =?utf-8?B?a2RoTkZMUWUyZ3BQalI2WmN5dDZPSHl0UW1SdEhGdUhOdEdPYmdBS2JKVVRr?=
+ =?utf-8?B?dEtuK0JtTG9lbFVLdHJ1WjRhZUNiKzVHTzlTNE1TSHhMTzZ6Q0NWUUpIU1Uv?=
+ =?utf-8?B?OWtiWkV5R2VIY3dUdmd4V3V3MVAxalFGdXRGTGp6bFA3N3VISVlaQVdNWlpZ?=
+ =?utf-8?B?RmxvQjc1L0dhTkw3V1Z3cnZzWU5lYUlOSU93ZFVNblQ4eW1DNHRMUkZoNHhG?=
+ =?utf-8?B?ZERwcThLZ1pSQ3VROGZzZDBETk5JR2h3MFlDSDhFNko2T1kzWnI5emZrUTJQ?=
+ =?utf-8?B?elFxOWY3RTZ1U2VsYXVGNHg5d0VibXFPMHJvbFUwTVQvcnNkZUpiSUtWQjVF?=
+ =?utf-8?B?dDJYTGgyQlcrM2JqNU40VEh2RElQY214QUgzYjlDeUphcWdyOHNiZXUyOFIx?=
+ =?utf-8?B?YUlrUE5QUjlJRVI2OXBUOFBYYUVvR3lZODVCZVpHSVZYak5jNXFnbk9ncjY5?=
+ =?utf-8?B?d29pZWh4MVlZUW9DR202RERSUEhtOXh1SFNQcEl1SW85K1VjdVBzc2g1S0NO?=
+ =?utf-8?B?VlhNenI1NEp5eWFGR2hSZGlveDlzMmoxbU1KeTA0aXlqVTd0TWVMVmNibUFo?=
+ =?utf-8?B?UGJzMGI1Rm4xQ3F2RGVOZmdZMUg3aFk3Y2RwdEx5UUNwTjAyWmZPZGorNkQv?=
+ =?utf-8?B?UGdMUTBHLzJaMjBScktZQmYvOXNsTEtMenIraUdRNHd0WGxxSFpaa2Mxalhw?=
+ =?utf-8?B?c25LcDZFcWZGa2lEaWhtZ09CZVJ6azFPbEpqNGNzNWdLZG45M3lHWXQ2bDhI?=
+ =?utf-8?B?dldsdVM5eEhHVExHNDZCOHpQZmRQcU5OYVJaeHg4VEtKSXFKWFJ1SlNpT0Vp?=
+ =?utf-8?B?a05odEpudHdGM3U3NGVMUkJhQ1g5T0J5dS9TOG9KZnBjUmMwMUNUL2pieVR6?=
+ =?utf-8?B?Q2txM25SZHZZb005emQvMUl4b2JDQWZsN0E3ck03cndSREMrV2JBNzdjcStT?=
+ =?utf-8?B?SklxV01KdVh2UTFUV29qM3ZTTFc3ZG9reXFubStJczJNVHNQbHRBRHBxODFY?=
+ =?utf-8?B?SXB0YTk2cHJHU0pEWmVPTWVHYVdDSnZqZU5ua01rRHZwTCtnUHF5K2RneVhq?=
+ =?utf-8?B?R0RBQU9SR3lkSDI0L1o5LzlCeGRtRXFRTFJsR044elF5ZjhzUjRLU3pzWHJ0?=
+ =?utf-8?Q?gptLthrXqKUwIUd56p?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5d05df5c-60a6-4940-c197-08df5c7ef667
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 20:47:28.1958
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Iq7NX4lN+SqPyabiRFxthTN5RC6shepMdr3HOthUXmt4muOv9c28zx8ppeSPiDZM
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7275
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 17 Dec 2026, at 4:28, David Hildenbrand (Arm) wrote:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+>>
+>> Again, this is really frustrating.
+>>
+>>>
+>>> Why do you want hugetlb to get PG_folio?
+>>
+>> Just curious. Because as you said PG_folio is meant to rmappable memory, but
+>> hugetlb is also rmappable.
+>
+> Yeah, if it's a folio, it should later have PG_folio.
+>
+> IIRC back when I discussed the rmappable thing with Willy, we agreed that it
+> should also be set for hugetlb. But I think the added implementation effort made
+> him not set it for now. But it's something that should be handled I think.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I discussed this with willy in today’s THP cabal meeting and confirmed
+that hugetlb will get PG_folio.
 
-- [Medium] dev_addr_set_sync() (net/core/dev_api.c:99-108) changes
-  dev->dev_addr and the dev->dev_addrs rbtree while holding only RTNL…
-- [Low] The kernel-doc for the newly exported dev_addr_set_sync()
-  (net/core/dev_api.c:88-98) calls it a way to 'publish a driver-…
+My plan is to get this patchset merged then come up with a new series of
+adding PG_folio to hugetlb. That probably would add folio_test_hugetlb()
+in a few places in core-mm.
 
---
-
-net: add dev_addr_set_sync() for driver address updates
-
-This commit adds dev_addr_set_sync(), an exported helper for callers
-that already hold RTNL. It takes dev_addr_sem for writing around
-dev_addr_set(), so drivers that update the MAC in response to firmware
-are serialized with sysfs and SIOCGIFHWADDR readers. Notification and
-hardware programming are left to the caller.
-
-> diff --git a/net/core/dev_api.c b/net/core/dev_api.c
-> index 437947dd08ed5..d632614f6eafe 100644
-> --- a/net/core/dev_api.c
-> +++ b/net/core/dev_api.c
-> @@ -85,6 +85,29 @@ void dev_set_group(struct net_device *dev, int new_group)
->  	netdev_unlock_ops(dev);
->  }
->  
-> +/**
-> + * dev_addr_set_sync() - publish a driver-selected device address
-> + * @dev: device whose address is being updated
-> + * @addr: new address, with dev->addr_len bytes
-> + *
-> + * Serialize the update with sysfs and SIOCGIFHWADDR readers.
-> + * The caller holds RTNL and must hold neither dev_addr_sem nor the
-> + * device instance lock.
-> + * An ops-locked driver's ndo_work() callback holds the instance lock
-> + * and cannot call this helper directly.
-> + */
-
-[Severity: Low]
-This isn't a bug in the current series, but the kernel-doc only covers
-locking. It doesn't say what the caller still has to do after
-"publishing" the address.
-
-The peer path netif_set_mac_address() in net/core/dev.c does these steps
-around the address change:
-
-	err = netif_pre_changeaddr_notify(dev, ss->__data, extack);
-	[ ... ]
-	dev->addr_assign_type = NET_ADDR_SET;
-	call_netdevice_notifiers(NETDEV_CHANGEADDR, dev);
-	add_device_randomness(dev->dev_addr, dev->addr_len);
-
-Only the changelog says "leave notification and hardware programming to
-the caller", and the changelog doesn't end up in the tree.
-
-The ENIC caller later in the series sets addr_assign_type and calls
-call_netdevice_notifiers(NETDEV_CHANGEADDR) itself, so nothing goes stale
-in-tree today.
-
-Could the kernel-doc list these caller duties? A future user of the
-exported helper might otherwise leave uppers such as bridge, bond,
-macvlan or addrconf with stale state, and leave addr_assign_type wrong.
-
-> +void dev_addr_set_sync(struct net_device *dev, const u8 *addr)
-> +{
-> +	ASSERT_RTNL();
-> +	lockdep_assert_not_held(&dev_addr_sem);
-> +	lockdep_assert_not_held(&dev->lock);
-> +
-> +	down_write(&dev_addr_sem);
-> +	dev_addr_set(dev, addr);
-> +	up_write(&dev_addr_sem);
-
-[Severity: Medium]
-Should this helper also take the instance lock inside the dev_addr_sem
-section, like the other writers of the primary address?
-
-dev_set_mac_address_user() in this file does:
-
-	down_write(&dev_addr_sem);
-	netdev_lock_ops(dev);
-	ret = netif_set_mac_address(dev, ss, extack);
-
-do_setlink() in net/core/rtnetlink.c uses the same order:
-
-		/* dev_addr_sem is an outer lock, enforce proper ordering */
-		down_write(&dev_addr_sem);
-		netdev_lock_ops(dev);
-
-On ops-locked devices, ndo_set_rx_mode_async() and ndo_work() run with
-only the instance lock and without RTNL. For example,
-__fbnic_set_rx_mode() in drivers/net/ethernet/meta/fbnic/fbnic_netdev.c
-copies netdev->dev_addr into the hardware MAC table while holding only
-the instance lock.
-
-The update in dev_addr_mod() takes several steps and is not atomic:
-
-	rb_erase(&ha->node, &dev->dev_addrs.tree);
-	memcpy(&ha->addr[offset], addr, len);
-	memcpy(&dev->dev_addr_shadow[offset], addr, len);
-	WARN_ON(__hw_addr_insert(&dev->dev_addrs, ha, dev->addr_len));
-
-Suppose an ops-locked driver calls dev_addr_set_sync() from a worker
-that holds RTNL. Could one of those callbacks then read a half-written
-dev->dev_addr, or see dev_addr and dev_addr_shadow disagree, and program
-that into hardware?
-
-Documentation/networking/netdevices.rst also says the dev_xxx/netdev_xxx
-functions take the instance lock themselves, and every other dev_*
-wrapper in dev_api.c calls netdev_lock_ops()/netdev_unlock_ops(). Would
-calling netdev_lock_ops() between down_write(&dev_addr_sem) and
-dev_addr_set() follow that convention? It would also keep the
-RTNL -> dev_addr_sem -> instance lock order that do_setlink() uses.
-
-The only caller in this series, ENIC, is not ops-locked, so
-netdev_lock_ops() would be a no-op there and nothing in the series is
-affected today. The gap is in the exported API, for future callers.
-
-> +}
-> +EXPORT_SYMBOL_GPL(dev_addr_set_sync);
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc%40cisco.com
+Best Regards,
+Yan, Zi
