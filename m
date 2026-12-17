@@ -1,119 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533391;
-	b=uL7JDnAuqBrYdgho9fGzmTp6AxSYX7j3w7GZxf+7g8ig6/+vkfSsKorDjylHUPa5b6I3
-	 Vu7jlDJ3fqfwEh5HWPD0IrtphqT1BstF6qeSsdybHlZVtc8e8qWwzTXYgH9FOQOQEy6mi
-	 OuNYtGfKPvy18sZL3epJeJ+8Ic/oUC44IHIfutosNqMIpwoDMsK76c7+Um3SsoZ8B/Eur
-	 JwfM984Cuh/A7m3hVAYhnBfgDkSeMEDVyG1J4pz2y92xeudVNPnLtObU/lCCYTTPsXmX7
-	 yoTyAjdRgqyNovLb8DVcFyzxM1yEuQ6yaNprGZpBOgmvocEG+VL7xPPgpNxn9m5rzOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533391;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=bB6BI9RAI5dRwue+UTu89ShECAPmkGnH3zfPnhAiZIY=;
-	b=WP5t7nYihziPynOdmU5YkfYYrLnwNY6SMiwBe3gTo5XLZOqkdNAdgSCxc2fwKYWaBZkI
-	 JWIvnUIHpoEVWnDkNLNPxoWrCd3BHBVj6O8vVqrzAlZ12vBbHdArGOCKHjT3XA60xVSzo
-	 uuLOy3Vth/66Yzgv7GPai4nLv3WDwfseGGP6C1Wo/NqgUE9ceLE5S8EPzQspgejWX4CR0
-	 9V2npK6t3ta4MYP4quF171Ss4MEK2+wTxlSGXEYxP/hVXSQ9euWTxACYlwUd2uC9tIK8V
-	 thjlsGC9k/AUFtYz01yQr0otjc9YXnbPKJaDRP9XZLY/ocWQxUr3LiBrF0tf47NsKgw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ouEP0QQE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EvNuotkY;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797533382;
+	b=N/955PLoSZOu6+Ff1gV9CNPYhm938RpZHCnLxWgyCmDdmVoxspuMJ3vqLHMVnY6bxhH+
+	 Bpyxr0M5Dj00XmE9K8f5v0EhIRQEbWM+/baQ4n7zRCwQ4MHoD7aWCKp3VdHMny+q9yu/+
+	 shgriF0JZ5hBuHIb+u2YMXp/4B9agGXgQsmjm9pFrpdvzclPu5S+FDv1qFuV5a4lsM4m8
+	 HrpM+68MCMwuAao1t5PkkYOXCJpvSUxl6fzw2S3PWEUCwvdwT/n3QrsXr2k57pPLLnHqE
+	 G4NPOS0DKzgnLU9PuDiXP+pNcStaD1ZiKPZKDZ4H9AhRKfQbq9bthHn1CPOTaC8INBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533382;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SO51AudDkxBfKxWApy+xJssioiop2uu+CjNEXwu6PAQ=;
+	b=z9UzgUQfDPXaLRsoqa7yZGD+g8shzSJN+FI0mzcy/J6vIbR/hnp13x5Ndn8iw8TWSwhx
+	 UMwE/Mf2AomMZZtl2k+a8Jd8BeWgEbRHCosW5gW+jGWgmKROL5joq7UsdOfT9u9izK6ZB
+	 uEkPWx8Xny8FHBebazuBOMu3jXAftUtqFb9NcmiPJ3cb/AsMBEu6M++5TBCBVhb8XnGUN
+	 RbNQK0b4rqj5XCyQp8lGYTP9tUz3HA6yut7s7IpcaZQNmdQ5+ugNJBFHNSrfjWH+RRcbR
+	 81p/YzraEuoTqo8COnd/VP0gP2GE0aphHb58V5KOpTDxcmxELEp9rkqdRtESIgvf25A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrA6zQEh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F066071272;
+	Thu, 17 Dec 2026 18:49:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrA6zQEh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797533381;
+	b=IGSkvWf9mnMOeD5x167b2JI/opCjwskKhstb3d56L9gK2mGHF6/3+GJ1wR4f7Rrr/1kj
+	 L8KBLAwypJgyQt2iqMomiZ6U85THlqi5denEBjb/ZTmgdoUfzxl5Z19240mp3+8BAng/C
+	 RvAT6nOc74c75aSrkVXq85LJDzysyTaQzrMRE/6c0Dni+GKw94hq+NIHierwquVU88Pvu
+	 OMuiHfm5lvSliWpbWh4eQKCNHu8iQ6k+bt7dQ+PVuKacb66w5MKPzwDpsKsKq1UJVjkh1
+	 H5IBQ/hgBigebsKwNJHPxAMEyD7PnKF/ClN0A9wMpWB3zC1oLOxxK/89ALq4MoCPZlw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797533381;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SO51AudDkxBfKxWApy+xJssioiop2uu+CjNEXwu6PAQ=;
+	b=fYw6KxZsrTR32L2G6QrKopAyxoT2+Q91OSAHYMOGZfO7FBcszSY2zdympWWPu/umRylS
+	 7D0qq1qiufPqBOov+fAOmNlrMbJv8mfXuxQduACe4ZIdMWyvgISRS2cjLaliIJnWwvchO
+	 MzkQzYiYb96psEQe++ZOqJAHnrGBpcsBWEMBDnoamtzcGQio0aDYeQEU9lI2ajAtqEb29
+	 IQCrdjh049JqZytXNpYuMZQax7ggoVT2VN/m7gkbSVFajxrgV9K8P8Hr5nGGqditMedMI
+	 lAfXQYWnhfMx9VCjfJlpvQWj1+f2pQ3DU9nmdR1mNy8FGtFVWGM8yh7f0jjx7S4wK5g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79B0C606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79B0C606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ouEP0QQE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EvNuotkY
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8Vgb2713775
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=bB6BI9RAI5d
-	Rwue+UTu89ShECAPmkGnH3zfPnhAiZIY=; b=ouEP0QQEUTOlOdZLpbELkVVSsyW
-	CXbs9b3opKRyZcwRwQBAQINSeBzcXswP5YQGK4Mimg9oxPujN5tpMMZzAXeeS/JK
-	mBBiWf8qGdC8ZV8yTy64b4vJVLkwGlLpwz0FZrGVP2wpqcKInlJfRFGIY28G2ZQm
-	o1Q9RHO16t81Hqu9tP/kPOewoHGiciat7OiFxMbwBqQoPJroQ5UPM0HKqZ24Rq04
-	orsDmqdJWi9M2ZBM2cRaNP/eTxeTOYMlOVq9c9QLYTdTh7COyGKCDUjP5KXkoZGw
-	uAGnWGy0cjSny5vKETRM2r9EhRoKRfPlVSQi6nw1eLE7K4rhTPHFnNfOWcg==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxu6k9-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:49:49 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f20dc236b7so9735255ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:49:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797533388; x=1798138188; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bB6BI9RAI5dRwue+UTu89ShECAPmkGnH3zfPnhAiZIY=;
-        b=EvNuotkYZmp8HCmdtXn4+RGq0zqruLXI3O2ec/U5YqUpm95FJgPyPdJ543RyJB3YWa
-         9+phxOSEQDyJDtgvOXFxQ8k2I2DcOulpEXk+8kcSGxWlvi+IEKK+4sk1UwWmpOG7zPM4
-         S1/0l3EmXxYzrH0KrA9WDh1DYHT8Z11UYVTUUqvbGJzKNoZmjExiE3qoX2YV2iBts3KQ
-         y+p0FqWWBVTJ5Ef8VXnWsG76c3V/SmNQBkkstE8Z0V0MQFREnjQhAymQomk15xsX2eIh
-         +ki03OM+qjcsY5Wpr0scid6/m/WKAredvm5ApGQfaMP/PtxlJVXZAGHUfozBr7VwiJhz
-         oTkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533388; x=1798138188;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bB6BI9RAI5dRwue+UTu89ShECAPmkGnH3zfPnhAiZIY=;
-        b=U8i/cNgQBhxgTmfebyOUgJM5S7KBX03efKDjiCfRP/75y0GENnTsKfgGzBDXUU96Lf
-         jtQkkt39MfH7BVHACl1Q9yIe2lDqeovO+mH0WCrekDkFARiFJnQZ5dxh8C2pqZrP2Mrq
-         VFmtF03SKuQRoz6kQUkRVFX/vyUrzbVJNN4VuAnKLx4Brr1CaxFY5dfgBhbbpHLa+1/f
-         k+/kJsWqoYylRYQevN++4bwQNdgywUILZV9nTZkcW3zn9z/A1MacwpVprWmsR7XptUed
-         lJRr+7iOQf+5o6oktslFVrgbSxtM9LueZfS8h2iyPA8och5t0mz2jtLz3vz/QfazBA9I
-         zB/g==
-X-Forwarded-Encrypted: i=1; AL+hErHgUUHgL2BTT9SduPnBHhzRnjuXhoAHwEPl7FWmcOte5ec0Br3PxGyfLg22erELqFfGRWrtMkAcWaql7V8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFaIN8C39MC/1a3/Mea7kSK6hvByEulaXOM95y4uH94PDvDu/S
-	Y8ud1t+UwCw9DrHGaRSMt9Tfrz8Y38JuhOJ+eJT2curczqnMAT9WY9YbSqzBlS8isDAUfw5Yc3L
-	9PJehUDKjnspfj0l1NGs4LbuCkVa79YOSVL6DTEw4/Yg8j/ch32gv8Hscel671wq45M4=
-X-Gm-Gg: AZFdTZdOorXV0fqcfML0lDqnGJQIsKD05Obu2oxwVjDFrR8UrbTUjmRlRzXhiqX4El7
-	KPoQMNUGqWSIEH2o7NeEFntQfgmd5uRMOV5O/pOhmHIpr1fG9k3joMU+M/g22WIFl0keIHY9cqn
-	8aUaPDUPSqt6ZLyL1DMlY3wl0qf7AVeTZU4+AlPgB313dphEesrQdKKA6mCDizNJ9HI/Dn/2YGG
-	dZPA+bx3tg73yDbDFQ1FVaqr08p3JpK62qNhKswNRUf+BoTRK3UND7TllmjlKYdtvhyypmEm+pq
-	oi+SBnYAP170JS+g4xiPiRjn4kGJjLxkYB0JfhQqPppjOdL00lO5d7M+avwWqBKfBUFMpP8pxTT
-	bU1/MfBmv4j9/eGPDxOqTF0O+b7VzAE/iP1baQpK94Fb40ljD2cwGI6qitp/z0zcLoloZDLIgNf
-	+Hx3yf5WUZNDjC
-X-Received: by 2002:a17:903:2a8e:b0:2e9:787c:8e68 with SMTP id d9443c01a7336-2f54871f14cmr24253445ad.0.1797533388416;
-        Thu, 17 Dec 2026 10:49:48 -0800 (PST)
-X-Received: by 2002:a17:903:2a8e:b0:2e9:787c:8e68 with SMTP id d9443c01a7336-2f54871f14cmr24253245ad.0.1797533387895;
-        Thu, 17 Dec 2026 10:49:47 -0800 (PST)
-Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.49.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:49:47 -0800 (PST)
-From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
-To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
-        abelvesa@kernel.org, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: [PATCH 27/36] media: qcom: av1e: Add crop and frame rate setting
-Date: Fri, 18 Dec 2026 00:16:15 +0530
-Message-ID: <20261217184700.2460913-28-dipayaan.roy@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
-References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E18A81F00AFE;
+	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797533381;
+	bh=SO51AudDkxBfKxWApy+xJssioiop2uu+CjNEXwu6PAQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DrA6zQEhNbJbDaXoXJr9vwo2tdvqrKI3DbgbYgj0BzjR/PQn4xSyakwJRj2yWSE1d
+	 7kbY+23iYHH5KarZvTbWDlssySLdH2zGNjUD2xpU80FJtGOtPvEUPXKYW9XfQUtUuV
+	 oHflwQQHVUd29F5W37ubZZlDuiNA4muHNiNl9LOm59hdqjA/DAh5wDPbYlEZuQ5oCE
+	 4r3gp+zNTKmC9lWH+LSmBEaBUznwCszlAkYUrM0QW4DyJD7/VMD3x6Cb/N9zwO6aWL
+	 eS2wpn+lKC96hMv8P7pRo8wWxrOphRpxSpKD+i77WuX0+L/zwIeRgWN9vue3YBs9YK
+	 IksVeMLfXdQzQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 529CA41237;
+	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
+From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
+Date: Thu, 17 Dec 2026 10:49:10 -0800
+Subject: [PATCH rdma-next v4 12/14] RDMA/core: extended memory registration
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,189 +82,482 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b242ecd cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=quTAxaJA8hW8urJSp8AA:9 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-ORIG-GUID: S2n12lALSBcIosaR5enRxRu0TMveS1Pa
-X-Proofpoint-GUID: S2n12lALSBcIosaR5enRxRu0TMveS1Pa
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX13P7LmB0HZxL
- b3gGRLvjjF9FXnGXDbqVkiTGoS5GewmhBLaCPYiw4obgnnjM7N9oDeVODMVsML+K+KyGJTxK1pa
- 4aoXtFlPNcaj5qFASvmd5N1B2hmZ/3xbRzEGbJAy7WUovm93atKlCPvt565p73GUEuv6pxdRXCi
- hIwIx3kqfD+LLFf982HUlGwLiShv/6Ip8vmwrnoBtTjdqKuuTlpvIMUF4AE7qSeayzHC9ZOM52B
- Ul74Hfwy4cB7nljCMQGLzfxsiJWWriI2tDTkVA3iTvS9LKTKoKthzqheJbjuZLNA+2i5dwwkKCQ
- 9NZkQ476T/NE1C0FJMpjGp+xnb2ig8XglPGdiobkJKIhHEII18EyrygOvv098MeSOHZ8omVUz+Z
- cMiRXSoBbO0T1xLpLwcPqAABEzTmiIYl2nilajyFSOJFC8MfHKsMqwfDYj3KlkLF0DF4xv+tOTS
- iICaROj/eWWqzGadJbA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX6yHnvCIDAL3z
- 22NPIP2n5ckquoGtVELCGQqg9HIGD7lwSPYpX1ls+F8qRKOW3A+VDI7XYQDrVdimGRLArXuU0qY
- ACdtoI9VTF+ucHTHCsxwlU9Vj9mb15E=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170074
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-uet-ib-core-v4-12-e4e3e9075b44@broadcom.com>
+References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
+In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=15438;
+ i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
+ bh=7lUXPMUjXPJRg/EQvCMQ+B9d6GHrNbcsJwV+1hqnbz4=;
+ b=5PLzHn5qrN+flwCJFpkSPdJcOTuA24OqG6fzMJsCLxnhz43dTW3X8bkhfmOGvPnAXVynk4BI8
+ sftehvYJcr+CnZf8mjV6wxNmXFjtmtC0tyFzCe1/Ir757150JWbX70y
+X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
+ pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
+X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
+ auth_id=1186
+X-Original-From: Eric Davis <eric.davis@broadcom.com>
+Reply-To: eric.davis@broadcom.com
+Content-Transfer-Encoding: 7bit
 
-Support VIDIOC_G/S_SELECTION on the OUTPUT queue for the crop rectangle,
-which is what gets encoded inside the source frame, and VIDIOC_G/S_PARM
-for the frame rate. Both are sent to the firmware when the session is
-configured on STREAMON. A frame rate set while streaming goes to the
-firmware with the next frame as HFI_PROP_FRAME_RATE. S_PARM reports
-back the rate the firmware gets, from 1 fps up to the firmware limit.
+From: Eric Davis <eric.davis@broadcom.com>
 
-Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+Memory registration for an unconnected transport may take more than an
+address and an access mask. A job to bind the region to, a key the caller
+chose, or a region carved out of another. None of it fits the write()
+command, so add a device method that takes the wider set of attributes
+and reach it when the ioctl carries any of these new fields.
+
+A region bound to a job holds a reference to its job key until it is
+deregistered.
+
+Core now records a region's address and length on the ioctl paths as the
+write() command does, so QUERY_MR reports them for every driver and a
+derived region can be checked against its parent. Keys wider than 32
+bits are returned by the following patch.
+
+Signed-off-by: Eric Davis <eric.davis@broadcom.com>
 ---
- drivers/media/platform/qcom/av1e/av1e_vidc.c | 124 +++++++++++++++++++
- 1 file changed, 124 insertions(+)
+ drivers/infiniband/core/device.c              |   1 +
+ drivers/infiniband/core/uverbs_cmd.c          |   6 +-
+ drivers/infiniband/core/uverbs_std_types_mr.c | 191 +++++++++++++++++++++++++-
+ drivers/infiniband/core/verbs.c               |   6 +
+ include/rdma/ib_verbs.h                       |  36 +++++
+ include/uapi/rdma/ib_user_ioctl_cmds.h        |   5 +
+ include/uapi/rdma/ib_user_ioctl_verbs.h       |  10 ++
+ 7 files changed, 250 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-index 551cd35a989f..c52ed5774292 100644
---- a/drivers/media/platform/qcom/av1e/av1e_vidc.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-@@ -1466,6 +1466,126 @@ static int av1e_s_fmt_vid_cap(struct file *filp, void *fh, struct v4l2_format *f
+diff --git a/drivers/infiniband/core/device.c b/drivers/infiniband/core/device.c
+index 7eb252098ad1..3569a8e4eb60 100644
+--- a/drivers/infiniband/core/device.c
++++ b/drivers/infiniband/core/device.c
+@@ -3037,6 +3037,7 @@ void ib_set_device_ops(struct ib_device *dev, const struct ib_device_ops *ops)
+ 	SET_DEVICE_OP(dev_ops, reg_dm_mr);
+ 	SET_DEVICE_OP(dev_ops, reg_user_mr);
+ 	SET_DEVICE_OP(dev_ops, reg_user_mr_dmabuf);
++	SET_DEVICE_OP(dev_ops, reg_user_mr_ex);
+ 	SET_DEVICE_OP(dev_ops, req_notify_cq);
+ 	SET_DEVICE_OP(dev_ops, rereg_user_mr);
+ 	SET_DEVICE_OP(dev_ops, resize_user_cq);
+diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
+index 09d421309bf1..8d2cae3ece4d 100644
+--- a/drivers/infiniband/core/uverbs_cmd.c
++++ b/drivers/infiniband/core/uverbs_cmd.c
+@@ -795,7 +795,11 @@ static int ib_uverbs_rereg_mr(struct uverbs_attr_bundle *attrs)
+ 
+ 	mr = uobj->object;
+ 
+-	if (mr->dm) {
++	/* A region bound to a job or to another region can't be re-registered,
++	 * so those bindings can't be lost or bypassed. Userspace deregisters
++	 * it and registers it again instead.
++	 */
++	if (mr->dm || mr->jkey || mr->parent || atomic_read(&mr->usecnt)) {
+ 		ret = -EINVAL;
+ 		goto put_uobjs;
+ 	}
+diff --git a/drivers/infiniband/core/uverbs_std_types_mr.c b/drivers/infiniband/core/uverbs_std_types_mr.c
+index ce6c9aaea95d..265e74dc4d28 100644
+--- a/drivers/infiniband/core/uverbs_std_types_mr.c
++++ b/drivers/infiniband/core/uverbs_std_types_mr.c
+@@ -40,8 +40,13 @@ static int uverbs_free_mr(struct ib_uobject *uobject,
+ 			  enum rdma_remove_reason why,
+ 			  struct uverbs_attr_bundle *attrs)
+ {
+-	return ib_dereg_mr_user((struct ib_mr *)uobject->object,
+-				&attrs->driver_udata);
++	struct ib_mr *mr = uobject->object;
++
++	/* regions derived from this one still use it */
++	if (atomic_read(&mr->usecnt))
++		return -EBUSY;
++
++	return ib_dereg_mr_user(mr, &attrs->driver_udata);
+ }
+ 
+ static int UVERBS_HANDLER(UVERBS_METHOD_ADVISE_MR)(
+@@ -246,6 +251,11 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_DMABUF_MR)(
+ 	mr->device = pd->device;
+ 	mr->pd = pd;
+ 	mr->type = IB_MR_TYPE_USER;
++	/* as the write() command does, and a derived region is checked
++	 * against them
++	 */
++	mr->iova = iova;
++	mr->length = length;
+ 	mr->uobject = uobj;
+ 	atomic_inc(&pd->usecnt);
+ 
+@@ -266,6 +276,119 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_DMABUF_MR)(
  	return ret;
  }
  
-+static int av1e_g_selection(struct file *filp, void *fh, struct v4l2_selection *s)
++/* Attributes that an extended MR registration uses. */
++static const u16 reg_mr_ext_attrs[] = {
++	UVERBS_ATTR_REG_MR_FLAGS,
++	UVERBS_ATTR_REG_MR_JKEY_HANDLE,
++	UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE,
++	UVERBS_ATTR_REG_MR_DERIVE_CNT,
++	UVERBS_ATTR_REG_MR_REQ_RKEY64,
++};
++
++static bool reg_mr_has_ext_attrs(struct uverbs_attr_bundle *attrs)
 +{
-+	struct av1e_inst *inst = av1e_file_to_inst(filp);
++	unsigned int i;
 +
-+	if (s->type != V4L2_BUF_TYPE_VIDEO_OUTPUT)
-+		return -EINVAL;
++	for (i = 0; i < ARRAY_SIZE(reg_mr_ext_attrs); i++)
++		if (uverbs_attr_is_valid(attrs, reg_mr_ext_attrs[i]))
++			return true;
 +
-+	mutex_lock(&inst->lock);
-+	switch (s->target) {
-+	case V4L2_SEL_TGT_CROP:
-+		s->r = inst->crop;
-+		break;
-+	case V4L2_SEL_TGT_CROP_DEFAULT:
-+	case V4L2_SEL_TGT_CROP_BOUNDS:
-+		s->r.left = 0;
-+		s->r.top = 0;
-+		s->r.width = inst->in_width;
-+		s->r.height = inst->in_height;
-+		break;
-+	default:
-+		mutex_unlock(&inst->lock);
++	return false;
++}
++
++static int reg_mr_ex_attr(struct uverbs_attr_bundle *attrs, struct ib_pd *pd,
++			  struct ib_mr_ex_attr *ex)
++{
++	u64 caps = pd->device->attrs.device_cap_flags;
++	int ret;
++
++	ret = uverbs_get_flags32(&ex->flags, attrs, UVERBS_ATTR_REG_MR_FLAGS,
++				 (IB_UVERBS_REG_MR_USER_RKEY |
++				  IB_UVERBS_REG_MR_IDEMPOTENT_SAFE));
++	if (ret)
++		return ret;
++
++	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_REG_MR_JKEY_HANDLE)) {
++		struct ib_jkey *jkey = uverbs_attr_get_obj(
++			attrs, UVERBS_ATTR_REG_MR_JKEY_HANDLE);
++
++		if (IS_ERR(jkey))
++			return PTR_ERR(jkey);
++
++		/* a key acts within the PD it was made on */
++		if (jkey->pd != pd)
++			return -EINVAL;
++
++		if (!(caps & (IB_DEVICE_MR_JOB_RESTRICTED |
++			      IB_DEVICE_MR_QP_JOB_RESTRICTED)))
++			return -EOPNOTSUPP;
++
++		ex->jkey = jkey;
++	}
++
++	/* a region carved out of another, execute the range check */
++	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE)) {
++		struct ib_mr *parent = uverbs_attr_get_obj(
++			attrs, UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE);
++
++		if (IS_ERR(parent))
++			return PTR_ERR(parent);
++
++		if (parent->pd != pd || parent->type != IB_MR_TYPE_USER)
++			return -EINVAL;
++
++		/* a window stays within its parent's job */
++		if (parent->jkey &&
++		    (!ex->jkey || ex->jkey->job != parent->jkey->job))
++			return -EINVAL;
++
++		if ((ex->iova < parent->iova) ||
++		    (ex->length > parent->length) ||
++		    ((ex->iova - parent->iova) >
++		     (parent->length - ex->length)))
++			return -EINVAL;
++
++		ex->parent_mr = parent;
++	}
++
++	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_REG_MR_DERIVE_CNT)) {
++		ret = uverbs_copy_from(&ex->derive_cnt, attrs,
++				       UVERBS_ATTR_REG_MR_DERIVE_CNT);
++		if (ret)
++			return ret;
++	}
++
++	if (ex->flags & IB_UVERBS_REG_MR_USER_RKEY) {
++		if (!(caps & IB_DEVICE_USER_RKEY))
++			return -EOPNOTSUPP;
++
++		ret = uverbs_copy_from(&ex->req_rkey64, attrs,
++				       UVERBS_ATTR_REG_MR_REQ_RKEY64);
++		if (ret)
++			return ret;
++
++		/* zero names no key, so it can't be one */
++		if (!ex->req_rkey64)
++			return -EINVAL;
++
++		if (ex->req_rkey64 > U32_MAX && !(caps & IB_DEVICE_KEY64))
++			return -EOPNOTSUPP;
++	} else if (uverbs_attr_is_valid(attrs,
++					UVERBS_ATTR_REG_MR_REQ_RKEY64)) {
++		/* a key with no flag to say it is the caller's */
 +		return -EINVAL;
 +	}
-+	mutex_unlock(&inst->lock);
++
++	/* Idempotent-safe is a property of the key so it can only be asked
++	 * for on a key the caller chose.
++	 */
++	if ((ex->flags & IB_UVERBS_REG_MR_IDEMPOTENT_SAFE) &&
++	    !(ex->flags & IB_UVERBS_REG_MR_USER_RKEY))
++		return -EINVAL;
 +
 +	return 0;
 +}
 +
-+static int av1e_s_selection(struct file *filp, void *fh, struct v4l2_selection *s)
-+{
-+	struct av1e_inst *inst = av1e_file_to_inst(filp);
-+	u32 min_w, max_w, min_h, max_h;
-+	int ret = 0;
-+
-+	if (s->type != V4L2_BUF_TYPE_VIDEO_OUTPUT || s->target != V4L2_SEL_TGT_CROP)
-+		return -EINVAL;
-+
-+	av1e_dim_limits(inst->core, &min_w, &max_w, &min_h, &max_h);
-+
-+	mutex_lock(&inst->lock);
-+	/* The crop sets the CAPTURE size, as S_FMT it waits for the CAPTURE buffers to go */
-+	if (vb2_is_streaming(v4l2_m2m_get_src_vq(inst->fh.m2m_ctx)) ||
-+	    vb2_is_busy(v4l2_m2m_get_dst_vq(inst->fh.m2m_ctx))) {
-+		ret = -EBUSY;
-+		goto unlock;
-+	}
-+
-+	/* The FW encodes from the top left corner of the input */
-+	s->r.left = 0;
-+	s->r.top = 0;
-+	/* Clamp first, ALIGN() of a huge size wraps. The input size is even */
-+	s->r.width = ALIGN(clamp(s->r.width, min(min_w, inst->in_width), inst->in_width), 2);
-+	s->r.height = ALIGN(clamp(s->r.height, min(min_h, inst->in_height), inst->in_height), 2);
-+	inst->crop = s->r;
-+	inst->fmt_dst.width = s->r.width;
-+	inst->fmt_dst.height = s->r.height;
-+unlock:
-+	mutex_unlock(&inst->lock);
-+
-+	return ret;
-+}
-+
-+static int av1e_g_parm(struct file *filp, void *fh, struct v4l2_streamparm *a)
-+{
-+	struct av1e_inst *inst = av1e_file_to_inst(filp);
-+
-+	if (a->type != V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
-+		return -EINVAL;
-+
-+	mutex_lock(&inst->lock);
-+	a->parm.output.capability = V4L2_CAP_TIMEPERFRAME;
-+	a->parm.output.timeperframe = inst->timeperframe;
-+	mutex_unlock(&inst->lock);
-+
-+	return 0;
-+}
-+
-+static int av1e_s_parm(struct file *filp, void *fh, struct v4l2_streamparm *a)
-+{
-+	struct av1e_inst *inst = av1e_file_to_inst(filp);
-+	struct v4l2_fract *tpf = &a->parm.output.timeperframe;
-+	u32 max_q16 = inst->core->caps.max_frame_rate;
-+	unsigned long flags;
-+	u32 q16;
-+
-+	if (a->type != V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
-+		return -EINVAL;
-+
-+	if (!tpf->numerator || !tpf->denominator) {
-+		tpf->numerator = 1;
-+		tpf->denominator = AV1E_DEF_FPS;
-+	}
-+
-+	/* Report back the rate the FW gets, 1 fps up to the FW limit */
-+	q16 = av1e_fps_q16(tpf);
-+	if (q16 < 1 << 16) {
-+		tpf->numerator = 1;
-+		tpf->denominator = 1;
-+		q16 = 1 << 16;
-+	} else if (max_q16 && q16 > max_q16) {
-+		tpf->numerator = 1 << 16;
-+		tpf->denominator = max_q16;
-+		q16 = max_q16;
-+	}
-+
-+	mutex_lock(&inst->lock);
-+	inst->timeperframe = *tpf;
-+	a->parm.output.capability = V4L2_CAP_TIMEPERFRAME;
-+
-+	spin_lock_irqsave(&inst->buf_lock, flags);
-+	if (inst->started) {
-+		inst->dyn.frame_rate = q16;
-+		inst->dyn.frame_rate_chng = true;
-+	}
-+	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+	mutex_unlock(&inst->lock);
-+
-+	return 0;
-+}
-+
- static int av1e_enum_framesizes(struct file *filp, void *fh, struct v4l2_frmsizeenum *fsize)
+ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
+ 	struct uverbs_attr_bundle *attrs)
  {
- 	struct av1e_inst *inst = av1e_file_to_inst(filp);
-@@ -1666,6 +1786,10 @@ const struct v4l2_ioctl_ops av1e_v4l2_ioctl_ops_enc = {
- 	.vidioc_try_fmt_vid_cap_mplane = av1e_try_fmt_vid_cap,
- 	.vidioc_s_fmt_vid_out_mplane = av1e_s_fmt_vid_out,
- 	.vidioc_s_fmt_vid_cap_mplane = av1e_s_fmt_vid_cap,
-+	.vidioc_g_selection = av1e_g_selection,
-+	.vidioc_s_selection = av1e_s_selection,
-+	.vidioc_g_parm = av1e_g_parm,
-+	.vidioc_s_parm = av1e_s_parm,
- 	.vidioc_enum_framesizes = av1e_enum_framesizes,
- 	.vidioc_reqbufs = v4l2_m2m_ioctl_reqbufs,
- 	.vidioc_querybuf = v4l2_m2m_ioctl_querybuf,
+@@ -276,10 +399,12 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
+ 	u32 valid_access_flags = IB_ACCESS_SUPPORTED;
+ 	u64 length, iova, fd_offset = 0, addr = 0;
+ 	struct ib_device *ib_dev = pd->device;
++	struct ib_mr_ex_attr ex = { .fd = -1 };
+ 	struct ib_dmah *dmah = NULL;
+ 	bool has_fd_offset = false;
+ 	bool has_addr = false;
+ 	bool has_fd = false;
++	bool has_ext;
+ 	u32 access_flags;
+ 	struct ib_mr *mr;
+ 	int fd;
+@@ -293,6 +418,10 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
+ 	if (ret)
+ 		return ret;
+ 
++	has_ext = reg_mr_has_ext_attrs(attrs);
++	if (has_ext && !ib_dev->ops.reg_user_mr_ex)
++		return -EOPNOTSUPP;
++
+ 	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_REG_MR_ADDR)) {
+ 		ret = uverbs_copy_from(&addr, attrs,
+ 				       UVERBS_ATTR_REG_MR_ADDR);
+@@ -318,7 +447,8 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
+ 	}
+ 
+ 	if (has_fd) {
+-		if (!ib_dev->ops.reg_user_mr_dmabuf)
++		/* an extended registration hands the fd to reg_user_mr_ex */
++		if (!has_ext && !ib_dev->ops.reg_user_mr_dmabuf)
+ 			return -EOPNOTSUPP;
+ 
+ 		/* FD requires offset and can't come with addr */
+@@ -358,7 +488,27 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
+ 	if (ret)
+ 		return ret;
+ 
+-	if (has_fd)
++	if (has_ext) {
++		ex.addr = addr;
++		ex.length = length;
++		ex.iova = iova;
++		ex.access_flags = access_flags;
++		ex.dmah = dmah;
++		if (has_fd) {
++			/* -1 already names host memory to the driver */
++			if (fd < 0)
++				return -EBADF;
++			ex.fd = fd;
++			ex.fd_offset = fd_offset;
++		}
++
++		ret = reg_mr_ex_attr(attrs, pd, &ex);
++		if (ret)
++			return ret;
++
++		mr = pd->device->ops.reg_user_mr_ex(pd, &ex,
++						    &attrs->driver_udata);
++	} else if (has_fd)
+ 		mr = pd->device->ops.reg_user_mr_dmabuf(pd, fd_offset, length,
+ 							iova, fd, access_flags,
+ 							dmah, attrs);
+@@ -373,12 +523,28 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
+ 	mr->device = pd->device;
+ 	mr->pd = pd;
+ 	mr->type = IB_MR_TYPE_USER;
++	/* as the write() command does, and a derived region is checked
++	 * against them
++	 */
++	mr->iova = iova;
++	mr->length = length;
+ 	mr->uobject = uobj;
+ 	atomic_inc(&pd->usecnt);
+ 	if (dmah) {
+ 		mr->dmah = dmah;
+ 		atomic_inc(&dmah->usecnt);
+ 	}
++
++	/* hold a reference to the job key, deregistration will drop it */
++	mr->jkey = ex.jkey;
++	if (ex.jkey)
++		atomic_inc(&ex.jkey->usecnt);
++
++	/* and to the region this one was derived from */
++	mr->parent = ex.parent_mr;
++	if (ex.parent_mr)
++		atomic_inc(&ex.parent_mr->usecnt);
++
+ 	rdma_restrack_new(&mr->res, RDMA_RESTRACK_MR);
+ 	rdma_restrack_set_name(&mr->res, NULL);
+ 	rdma_restrack_add(&mr->res);
+@@ -529,6 +695,23 @@ DECLARE_UVERBS_NAMED_METHOD(
+ 	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_REG_MR_RESP_RKEY,
+ 			    UVERBS_ATTR_TYPE(u32),
+ 			    UA_MANDATORY),
++	UVERBS_ATTR_FLAGS_IN(UVERBS_ATTR_REG_MR_FLAGS,
++			     enum ib_uverbs_reg_mr_flags,
++			     UA_OPTIONAL),
++	UVERBS_ATTR_IDR(UVERBS_ATTR_REG_MR_JKEY_HANDLE,
++			UVERBS_OBJECT_JKEY,
++			UVERBS_ACCESS_READ,
++			UA_OPTIONAL),
++	UVERBS_ATTR_IDR(UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE,
++			UVERBS_OBJECT_MR,
++			UVERBS_ACCESS_READ,
++			UA_OPTIONAL),
++	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_REG_MR_DERIVE_CNT,
++			   UVERBS_ATTR_TYPE(u32),
++			   UA_OPTIONAL),
++	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_REG_MR_REQ_RKEY64,
++			   UVERBS_ATTR_TYPE(u64),
++			   UA_OPTIONAL),
+ 	UVERBS_ATTR_UHW());
+ 
+ DECLARE_UVERBS_NAMED_METHOD_DESTROY(
+diff --git a/drivers/infiniband/core/verbs.c b/drivers/infiniband/core/verbs.c
+index b74fa9049403..d7957f095eb5 100644
+--- a/drivers/infiniband/core/verbs.c
++++ b/drivers/infiniband/core/verbs.c
+@@ -2393,6 +2393,8 @@ int ib_dereg_mr_user(struct ib_mr *mr, struct ib_udata *udata)
+ 	struct ib_pd *pd = mr->pd;
+ 	struct ib_dm *dm = mr->dm;
+ 	struct ib_dmah *dmah = mr->dmah;
++	struct ib_jkey *jkey = mr->jkey;
++	struct ib_mr *parent = mr->parent;
+ 	struct ib_sig_attrs *sig_attrs = mr->sig_attrs;
+ 	int ret;
+ 
+@@ -2405,6 +2407,10 @@ int ib_dereg_mr_user(struct ib_mr *mr, struct ib_udata *udata)
+ 			atomic_dec(&dm->usecnt);
+ 		if (dmah)
+ 			atomic_dec(&dmah->usecnt);
++		if (jkey)
++			atomic_dec(&jkey->usecnt);
++		if (parent)
++			atomic_dec(&parent->usecnt);
+ 		kfree(sig_attrs);
+ 	}
+ 
+diff --git a/include/rdma/ib_verbs.h b/include/rdma/ib_verbs.h
+index 4676102a74d0..6f664c28b8ae 100644
+--- a/include/rdma/ib_verbs.h
++++ b/include/rdma/ib_verbs.h
+@@ -2085,6 +2085,13 @@ struct ib_mr {
+ 		struct list_head	qp_entry;	/* FR */
+ 	};
+ 
++	/* the job this region is restricted to, NULL if it is unrestricted */
++	struct ib_jkey	  *jkey;
++	/* the region this one was derived from, NULL if registered fresh */
++	struct ib_mr	  *parent;
++	/* regions derived from this one that are still registered */
++	atomic_t	   usecnt;
++
+ 	struct ib_dm      *dm;
+ 	struct ib_sig_attrs *sig_attrs; /* only for IB_MR_TYPE_INTEGRITY MRs */
+ 	struct ib_dmah *dmah;
+@@ -2099,6 +2106,28 @@ struct ib_mr {
+ 	struct rdma_restrack_entry res;
+ };
+ 
++struct ib_mr_ex_attr {
++	u64			addr;
++	u64			length;
++	u64			iova;
++	u32			access_flags;	/* enum ib_access_flags */
++	u32			flags;		/* enum ib_uverbs_reg_mr_flags */
++	int			fd;		/* -1 = host memory addr */
++	u64			fd_offset;
++	struct ib_dmah		*dmah;
++	/* bind the region to a job, NULL leaves it unrestricted */
++	struct ib_jkey		*jkey;
++	/* carve/derive the region out of this one, NULL registers fresh. The
++	 * driver refuses a region outside the parent's memory, or with access
++	 * the parent lacks.
++	 */
++	struct ib_mr		*parent_mr;
++	/* how many regions the user expects to derive from this one */
++	u32			derive_cnt;
++	/* the key the user chose, valid with IB_UVERBS_REG_MR_USER_RKEY */
++	u64			req_rkey64;
++};
++
+ struct ib_mw {
+ 	struct ib_device	*device;
+ 	struct ib_pd		*pd;
+@@ -2810,6 +2839,10 @@ struct ib_device_ops {
+ 	int (*query_comp_cntr_caps)(struct ib_device *dev,
+ 				    struct ib_comp_cntr_caps *caps,
+ 				    struct uverbs_attr_bundle *attrs);
++	/* Every op that returns an ib_mr, reg_dm_mr included, returns it
++	 * zeroed. Core sets only the fields a registration uses and reads
++	 * the rest, such as dmah and jkey, back on deregistration.
++	 */
+ 	struct ib_mr *(*get_dma_mr)(struct ib_pd *pd, int mr_access_flags);
+ 	struct ib_mr *(*reg_user_mr)(struct ib_pd *pd, u64 start, u64 length,
+ 				     u64 virt_addr, int mr_access_flags,
+@@ -2824,6 +2857,9 @@ struct ib_device_ops {
+ 				       u64 length, u64 virt_addr,
+ 				       int mr_access_flags, struct ib_pd *pd,
+ 				       struct ib_udata *udata);
++	struct ib_mr *(*reg_user_mr_ex)(struct ib_pd *pd,
++					struct ib_mr_ex_attr *attr,
++					struct ib_udata *udata);
+ 	int (*dereg_mr)(struct ib_mr *mr, struct ib_udata *udata);
+ 	/* Report what a QP of the type guarantees, setting comp_mask for each
+ 	 * field filled in. Called in process context and may sleep. The core
+diff --git a/include/uapi/rdma/ib_user_ioctl_cmds.h b/include/uapi/rdma/ib_user_ioctl_cmds.h
+index 539919a70e75..0b3a8d5b63da 100644
+--- a/include/uapi/rdma/ib_user_ioctl_cmds.h
++++ b/include/uapi/rdma/ib_user_ioctl_cmds.h
+@@ -374,6 +374,11 @@ enum uverbs_attrs_reg_mr_cmd_attr_ids {
+ 	UVERBS_ATTR_REG_MR_FD_OFFSET,
+ 	UVERBS_ATTR_REG_MR_RESP_LKEY,
+ 	UVERBS_ATTR_REG_MR_RESP_RKEY,
++	UVERBS_ATTR_REG_MR_FLAGS,
++	UVERBS_ATTR_REG_MR_JKEY_HANDLE,
++	UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE,
++	UVERBS_ATTR_REG_MR_DERIVE_CNT,
++	UVERBS_ATTR_REG_MR_REQ_RKEY64,
+ };
+ 
+ enum uverbs_attrs_create_counters_cmd_attr_ids {
+diff --git a/include/uapi/rdma/ib_user_ioctl_verbs.h b/include/uapi/rdma/ib_user_ioctl_verbs.h
+index 222f126ff22a..d0011f05382f 100644
+--- a/include/uapi/rdma/ib_user_ioctl_verbs.h
++++ b/include/uapi/rdma/ib_user_ioctl_verbs.h
+@@ -305,6 +305,16 @@ struct ib_uverbs_buffer_desc {
+ 	__aligned_u64 length;
+ };
+ 
++/* Extended memory registration, for devices whose memory keys are 64 bits
++ * wide and may be bound to a job. See UVERBS_ATTR_REG_MR_FLAGS.
++ */
++enum ib_uverbs_reg_mr_flags {
++	/* REQ_RKEY64 carries the key, rather than the device assigning one */
++	IB_UVERBS_REG_MR_USER_RKEY		= 1 << 0,
++	/* the region tolerates a replayed idempotent operation */
++	IB_UVERBS_REG_MR_IDEMPOTENT_SAFE	= 1 << 1,
++};
++
+ /* A UET reliable unconnected queue pair number uses all 32 bits:
+  *
+  *	[ absolute 1b | reserved 7b | resource index 12b | PIDonFEP 12b ]
+
 -- 
-2.43.0
+2.56.1
+
 
