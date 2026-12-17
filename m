@@ -1,52 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=99.33.87.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533212;
-	b=G18oYSwdckqFI45u59639F8Ijcmjbk3ySMmNmPIa4L6q5y6aSAwfmGZJDXl5VoaOaY+x
-	 aNUhgPaaF9qnT4hSdzdet/hAp3gDWnRZb9FEVDqTwv301TuQ3rDzhWOTW/LVW0YhXfhg8
-	 OyQGTSq1X47Ywkk3LR0PPj2hABP3vb3iP4tZO71dL++ncmms/4j3TeHrZd/8ATs8WyCm6
-	 O1H7P5VdPRHmtSARHHwYFtIY+UBth54AElbHcrCM2p4rXNnValbW1MjRTRcrirYBe43b8
-	 8nErMJhpq9307aJ6DTLfb3JR1zUQp9eooBcZ4pjFsk2WubQkLQnl1ETmyR97SzxbtVg==
+	t=1797533214;
+	b=TNwW4M+l1cMBuUgcQHqg6eRm6FKZLh6+tmhrIZVtVoYCN9QmcANMx7znaQBsFg4+UcGa
+	 viZsNq1YPyqjEfLLt8k9rXLxCLk7+Gb5k7ZBqB+U4oc2/PSS3mERCIIQTMnR9d2nbXja4
+	 5mqh3zYgCuWFJ7wpcf8DGMSwyPIODjmTtpaW6JEL4DxoWt12aqxNFTy2X9+lqdeyNfkUS
+	 rykf5lEURp2pUB/xY7Yyqg/MSE/klUtZ3xvced/aASTvJIVIUsTdOkiD12WnMmJVDqQwm
+	 pfmLf9+m1m4cY5CUR2qyxhsw7x1qx8Zd+6qk3H3Uyna5nx8WMFBLTYph8BDM4btoiFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533212;
-	h=DMARC-Filter:Received:Date:From:X-X-Sender:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=003JSvALuw7ME7XdZzywLQTos3r+s+C0Jl2XZJ9iVNM=;
-	b=yXB4+YnDHSx62Bu8/ooFJPY6wui74tB5Attj8oqD6e4w5qztoGkb+MAZNr0nrzh902/S
-	 ZRGHJjBRBsn7H0U/bn5fgMEr2CMWPJhLrZQ+zmKl7bw6vIBPezeLGcZ0HiqK7+iw+aMci
-	 EzEjIufgvZ7DzTyxJ92Tr9eS6A4WJPVuxtI1VV+5ExFk1YgdjkSzAuO9MjHNhgzNCAKP6
-	 C1yiz1pkZPhG6aLsVxlkRc2So2hMc9YQrdr1A6ZYilgI2NvEtiYzRQftJvELPNPBY1yYv
-	 DPKxgUFB+SQU9hxB2C/FuY+Jn4INXag+UuGez1b0vHWt4GkqeI1mW0Jh8Ornpt7JdAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533214;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+lrQ2R/4ZJKFYOGjoNCPpxzU/3u1BZOnx8ssiUoJhBk=;
+	b=zQkkRy+wA6q0MfgKb3PDJxp14Blm/1QRerYUylsUFUECGd9ejD3Hsb2/Boa+iWIC+oaw
+	 LBn+uZYPjWfdP+xJOf8nvZbwYnM8BPmnD5YUSdFb9fnWkQMU8TwbHLYrI01rgWO3CRDVs
+	 dKZxu6/uvjeCO+nySWhCXii/vUBat15hAQwZ9q4IzCL5OnhYXCvyGyA1ZIvkhKUYMRQh2
+	 KD1aed479AaX/OxnI0SuO61gmDw1DcYxIbHIQSKkmSFZDuSBEVm2A/GOBCs2GVCJb5Lbn
+	 zFzkOCaUAtarRUqvMegaikq0t1Hj7MOFKwkIs5GrYvyQxgnuWKpeY+qdgv4D7dEixjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=aaazen.com;
-	spf=pass smtp.mailfrom=aaazen.com;
-	arc=none smtp.remote-ip=99.33.87.210
-Received: from mail.aaazen.com (99-33-87-210.lightspeed.sntcca.sbcglobal.net [99.33.87.210])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VKdknx56;
+	arc=none smtp.remote-ip=91.218.175.232
+Received: from mta0.migadu.com (out-232.mta0.migadu.com [91.218.175.232])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C389606A323;
-	Thu, 17 Dec 2026 18:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C389606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=aaazen.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aaazen.com
-Received: from localhost (localhost [127.0.0.1])
-	by thursday.test (OpenSMTPD) with ESMTP id b538d82b;
-	Thu, 17 Dec 2026 10:46:45 -0800 (PST)
-Date: Thu, 17 Dec 2026 10:46:45 -0800 (PST)
-From: Richard Narron <richard@aaazen.com>
-X-X-Sender: richard@thursday.test
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-cc: stable@vger.kernel.org, patches@lists.linux.dev, 
-    linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, 
-    akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, 
-    patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, 
-    jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, 
-    rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, 
-    achill@achill.org, sr@sladewatkins.com
-Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-Message-ID: <7fbae113-5c90-209e-a243-b091cd91724@aaazen.com>
-References: <20261216145305.510565757@linuxfoundation.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4801606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:46:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4801606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VKdknx56
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=WtdI/soOKmrULmcaxczciPnP1mywnDHXnImWG4SfABs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797533210; v=1; x=1798138010;
+ b=VKdknx56qTxc1v7hY6rWCde9PrVHgrLfIQlwj69H0K/vJtrylu6ryuQMYhLWiPeDjUpo+m/B
+ 5RcY0aVNb6etGoe9lJr6RnL0Ey8FxbUSgm6nMWOb18WHnF+u+FcsO5SzW/7ssbaUu8xwKvFn98M
+ 9zKYLZUnL4hQVR/jPHonBX4c=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id c0f7df16ab70121e;
+	Thu, 17 Dec 2026 18:46:50 +0000
+X-Mizu-Trace-ID: c0f7df16ab70121e
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: brauner@kernel.org,
+	oleg@redhat.com,
+	adobriyan@gmail.com,
+	avagin@google.com,
+	linux@rasmusvillemoes.dk,
+	jannh@google.com,
+	jaime.saguillo@gmail.com,
+	rdunlap@infradead.org,
+	alexjlzheng@tencent.com,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com,
+	Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH] proc: print signal masks a word at a time
+Date: Thu, 17 Dec 2026 10:46:46 -0800
+Message-ID: <20261217184647.3297903-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,26 +79,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026, Greg Kroah-Hartman wrote:
+render_sigset_t() prints a signal mask one hex digit at a time: it
+tests four signals with sigismember(), assembles the nibble and calls
+seq_putc() for it. On 64-bit, the five masks in /proc/PID/status cost
+320 bit tests and 80 seq_putc() calls per read, and ps, pgrep and
+friends read that file for every task in the system.
 
-> This is the start of the stable review cycle for the 6.12.123 release.
-> There are 747 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Fri, 18 Dec 2026 14:51:45 +0000.
-> Anything received after that time might be too late.
->
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.123-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
->
+That is unnecessary. Each sigset_t word already holds its signals in
+output order, with signal 1 in bit 0 of sig[0], and on every
+architecture _NSIG is _NSIG_WORDS words of _NSIG_BPW == BITS_PER_LONG
+bits. So print the words from high to low with seq_put_hex_ll(),
+zero-padded to _NSIG_BPW / 4 digits, like render_cap_t() already does.
+The output does not change. The "sigmask" line in signalfd fdinfo
+uses the same helper.
 
-Tested on   AMD  amd64 12-core and 4-core                systems
-and    on Intel x86-64             4-core and x86 1-core systems
+On AMD Zen 5 this makes reading /proc/PID/status about 7% faster in
+a KVM guest. With the SRSO "Safe RET" mitigation, the default on Zen 3
+and Zen 4, every return is expensive and the gain grows to about 13%.
 
-Tested-by: Richard Narron <richard@aaazen.com>
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+---
+ fs/proc/array.c | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/fs/proc/array.c b/fs/proc/array.c
+index f6f75d206762ac..c56208061f82f1 100644
+--- a/fs/proc/array.c
++++ b/fs/proc/array.c
+@@ -55,7 +55,6 @@
+ 
+ #include <linux/types.h>
+ #include <linux/errno.h>
+-#include <linux/hex.h>
+ #include <linux/time.h>
+ #include <linux/time_namespace.h>
+ #include <linux/kernel.h>
+@@ -229,19 +228,8 @@ void render_sigset_t(struct seq_file *m, const char *header,
+ 	int i;
+ 
+ 	seq_puts(m, header);
+-
+-	i = _NSIG;
+-	do {
+-		int x = 0;
+-
+-		i -= 4;
+-		if (sigismember(set, i+1)) x |= 1;
+-		if (sigismember(set, i+2)) x |= 2;
+-		if (sigismember(set, i+3)) x |= 4;
+-		if (sigismember(set, i+4)) x |= 8;
+-		seq_putc(m, hex_asc[x]);
+-	} while (i >= 4);
+-
++	for (i = _NSIG_WORDS - 1; i >= 0; i--)
++		seq_put_hex_ll(m, NULL, set->sig[i], _NSIG_BPW / 4);
+ 	seq_putc(m, '\n');
+ }
+ 
+-- 
+2.53.1-Meta
 
