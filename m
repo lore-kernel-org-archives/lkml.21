@@ -1,98 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495488;
-	b=aWX+IUeKq7WtX7xkYEKwkvRpcr4L78omJfI9gdTUwUCZsIhPmQ+p2RtouG8EqhrFBbVD
-	 dyFzGLU2axygC2uReaklqiWY/YeCqmerJUOGUZ4GkHkx682zoo3Tu6fowQ6ldJ16Zwg4v
-	 JSQwMA5RX8cPNmmmLFgbKa+vYNYzZ6u7PDmtc6EA8gwx6BBResf9/SVc+3teOeEaYdA6C
-	 YcWGXxQzv9V7gOYBP3Qmn29TjGkv+Dftb65kzuyNBeolrTapEdZ8ovKsUKqZrmtuXmGKJ
-	 nxQWnUcmIaC+PWMqqU2br7IVWEHzdaXd/P/yrlYFxTfIuBzCPEb/K1r9fGz6/xHlxvw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=b/PRandkMPriEJk9BUeTh7/tHGq23iNVmDCJsmI7fj8=;
-	b=LqVz4rJhwEGfiVfq1oqLbQ1uDifSwMumT3hHepHrPn4HnEyZGcPVH4SMmTAWNmfmkEZr
-	 +IWotxjI1m5AuEmSUhEu8D5AOUt4A7Ol9H6uOY9dAC+MSpNb0IzOrLNpHCrKdeEmXexeh
-	 9C7q1fagQRWH3ZWzxQjhFHnH0FP4+vq8/waIDfJBA+wJIs40YzzaKHOdDmMTW4SQ5iTnE
-	 zKIBDYmFSXOwcyv2wpPFz7yO8nt5qr5YiSnnHQLM5ao6v26WNuyNjVpURaK0X+kryObjm
-	 pnN38O0BgwwOvF5CeNKNAP2zpaoNOLZL4JXyFen8XmmvoFd7knLqZoaBEGnFBjRXnDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=GKzDqV8F;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797495522;
+	b=HPfDrHmuUOIb05kX2CSzIFRqCH6Z66olfhg7vrsT5BPDBPwLp+viAtZ0abELlnnnxHZR
+	 eS8w/qN7yvP5uq6qEq1zARMKjUXpTH52awDD73jLSoL4Zvvc4YFfs/YaV5d1on+N3HWce
+	 9tIr4YOXQZK24/2/abmpBxUpKFBfb0opArdS+TaHBATq5cDSnQj2iRSHdffRZvtMrJCQV
+	 8CrRETAMo7vv5dUBAnW9x3pL3E0wyIvHlIytb0k4XUQa1gUT0R/HK1qKVpk+PK9JxnjSI
+	 daI5MQ6sMAruiwI/SdcSd7Ubo97WBWl0rWwExk3uZAg8fYz1dYPV8z59M4Q1R9q7zNw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495522;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Z6dZVhKLk5feL6+KfTVHd0s4r9eIfyC0htN0argk2vE=;
+	b=K69Z1jfI+dZuNxbbQjIJdgIoF4ZOZZFioTQaYp40fDAP3Qbof0qxPQQP7Db2umrACiP1
+	 E5fxcWzFs7EZD1eOlCGcd08K6GN6N1UKA1+M6l/csItESLXFK4SAx9wBX6XDjSz2nyo0D
+	 Vpk7i9NCDuzIgRhxFcP66TyYm2LB3dQjR1KgZ2AK8uwYUyTbShRnGbN2JGYDjFoo6JaM5
+	 OBfW0mZIsyTXsNsu0GsKptEN39F7r57Wt073GoilJ9AxFh1z9zyzQT8S16bkGsdit59L1
+	 MV3Jp6kl3rClBTxkmMj0oTp12bShCS/bl/0OrLq1nndCzgO/71NwmL7T5LCccUZd4aA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGgU0X06;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CFB606A31D;
+	Thu, 17 Dec 2026 08:18:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGgU0X06
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797495521;
+	b=nmwSozI3q03lRI5GYAHuiMrdtgy7fGzFULL6aWFkIlg0hnhdRsiIc/nsQtbM+Z0ncbL7
+	 z0G50gQTq9XJk7/v3NYNFx1Ue4hmMXdJBskoDZwSLa1gTCowNJlH6LV8ziTfRmC2H/iAx
+	 RZg740ATcqxqz2wFd8qeMJNku8XkABGMpm2YrwrVOxlOYfE6vJxGXurX+ggbplExIAFlU
+	 O777Gc+SOFcpE+tuFM0PFziTd3OKLweIwDle1+8JeOBXhdYYQPJlpw/K7Vk0Jz7D45qUG
+	 Do3nYtwyRwyRRMcYgAmzGxs+j2kI2TLJw89UIOMCIKSkA+tRnOSzy4TwU9TsWkwxm0Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797495521;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Z6dZVhKLk5feL6+KfTVHd0s4r9eIfyC0htN0argk2vE=;
+	b=3Ydv59gRA6VcrLNtwr9klblIKNZm99A8eA7asKrvKlKjyWfAqAHYqWb7EKLMr/8IIbUp
+	 kfZhU/ulsV30qEwaAdZ9NUSwNVeGe2fSdgfmdpxPSv3TFKrN+dIu/PXybgR3OThqQNwat
+	 eCF2vA+xrnAjjMYLIgJBsVwkugkfmFsAdZQh//EwqYtshNGNCFPLKhIUkV0HnQzrm7VpE
+	 pk+ZQXf+N4aBNGTZO7kValqb3PRob2NgqwNULybZS4GI29s8F6yNCcTeR5ECCfxMMWawb
+	 b1MFUzlXiuRC8Hajjiu3Dnk/m8pPCFajls1Bm9AxXzAHu0wa0DWhhoFicbZ3Oyd8WQQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E906606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:18:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E906606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=GKzDqV8F
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3869f03af6aso444656eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:18:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797495487; x=1798100287; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=b/PRandkMPriEJk9BUeTh7/tHGq23iNVmDCJsmI7fj8=;
-        b=GKzDqV8Fp4n3h75vkueFsZcu4D9ZN2YfRTbe9Y2XLcj++d3j71HEqbgJnpyauPbazT
-         vY33VS6GtfUk+fm7lsyfIE786imZOzufXW+bgCX1/ZHmrC+CLmTlj02m9PAXn/D8nGGd
-         fW5TPoAsqF+y83GT6pRZ8hOZk374IBvMWZbj0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797495487; x=1798100287;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b/PRandkMPriEJk9BUeTh7/tHGq23iNVmDCJsmI7fj8=;
-        b=WjZw8ssV8YkwMZWMISPDCQ4NrF1UonLajStXJO3Lx6cwtbGXevKu7mpgOSUnrICNHO
-         3yjHi3/WSiQsgpS+W8fFIsoj92MvOhJJ7h5Tw8CSXSWPIhzvvxl/QZw0Qh//COGms3/S
-         +68GllWjKRWpArQqJiEDTzwpZxsh/xaAfnZ5U7Ehh+4dQTsTjuTyHB/YX7MyNgSd2RXX
-         fj84sx2y01eJRxu3G5lFlZ9U74s0OpDwiV7pgXzezjJgMviPzPGIxiJtZ5enOvn0Pyq1
-         njX2Lq+rTCmUulaDX3PeALd55X/JYFUXY8zUKBWLykas7gsKvu9yNTH09tJoFEeV3DIR
-         dx6w==
-X-Forwarded-Encrypted: i=1; AL+hErFnaWVUYDc/N2mnIgIQC7+Fy+j2/bKPRlPoPTpqq2rIw3jsY+8ZuZiR/P3Cu9BLX2WsD4X8kOZRkm5v9Kk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaQocNrdEpys1pqIAp1MtADrPtK1mwZ2HbdVjtwLZPNmeoGA/X
-	xh+RFzkfDg9uw9G45KUwAnte+TuSUoxqcDMgYixFw6GLCkb2Bl4tNRWRuGE3jg7gsQ==
-X-Gm-Gg: AZFdTZfigzDrJnUz09LazcZSGza36e3xBMWFTcfrrmQ5BCfmSIdtr09xsvHnGbQ1iiv
-	C3k7oFer4olx2EFPGera4wlrpZxAc1k/raEawjtmzP8Bm0qPKt8XEgwRlYXz0Yf8uU4LOHXpGWL
-	+Im7mhlGfazzGvILrP8B3mku6jH5SAzeF3MsxEIkX3a4qQmCqAn02KFWkBL/IjckJ7Fev8iqMQw
-	bO9ubV+7sOtfYREvM6mMURGbasX6Y+1vZu+/Km2An4/14ZtOGzPCcatxZ6zUoG9WLBqIOArQwLn
-	sSf6UnqCFhXgO5zEdRGUI5F5BO+NnpGvJOvSRuJV3S5WgrLYTJTKs+PIkVesBhDAJTpnui/y4Cq
-	kPf58qCjmZX+0Ngp2wEwVQAdWNP1wkhq8DduvmYxqFfgHfTma6a83Wku48mmQrmzhieuQS/ZF9S
-	v8SOOOsHKo3NoE8ATFirdwwRnHwNYKtJKy+aShgXBRwPq9JqPvs6L0RXI166royX4eWoANxx3/S
-	4YRDxC6ItQBpC71gPoJcKQcgx4eEnxYXz3It6YbutaLIOIM8LVKY7j4uB5jC81jL0snJECozePk
-	LkutACpHlhJytPF3/ce21d7ruddrf5yQBhxbXVC2+d09XNQGkroSU7nmoq/S0RwLkLLVoHFPihS
-	/DR61yohOuWUE78Y=
-X-Received: by 2002:a05:7301:fc07:b0:38a:37d:d600 with SMTP id 5a478bee46e88-38a65931d5amr2749941eec.14.1797495487305;
-        Thu, 17 Dec 2026 00:18:07 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:d977:9565:d36c:70d8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a684182a8sm5181688eec.25.2026.12.17.00.18.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:18:06 -0800 (PST)
-Date: Thu, 17 Dec 2026 17:18:02 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Nhat Pham <nphamcs@gmail.com>, Minchan Kim <minchan@kernel.org>, 
-	Hongfeng Chen <hongfengchen@xiaomi.com>, Hongfeng Chen <chenhongfeng0212@gmail.com>, 
-	Barry Song <baohua@kernel.org>, Chengming Zhou <chengming.zhou@linux.dev>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when
- freeing
-Message-ID: <ayOY0_tqWVyBpEWA@google.com>
-References: <20261211163954.2782889-1-yosry@kernel.org>
- <20261211163954.2782889-10-yosry@kernel.org>
- <ayIjmOQFqxfKdU8x@google.com>
- <CAO9r8zMOJBNzSiPiitebqAFU0_DqNpciGFdszmBA+7jPGcZO3g@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 129BE1F00936;
+	Thu, 17 Dec 2026 08:18:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797495521;
+	bh=Z6dZVhKLk5feL6+KfTVHd0s4r9eIfyC0htN0argk2vE=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=QGgU0X06QX4IGIflMe1eHAX2Ox02lP9EHaisvdk1kWJ0p3uGf97CAkSdPsV/JEbqj
+	 fvGbf8YotqyC0tcnifT6ZUd2rR5kA778+e4bCTEkc0Sx0l+nnHj2e4GYzeqULy/Iun
+	 x2hgNh2QBWaCYqMTdvt9QhiRPxzR0ayCl8TkWY9p62XZr0TivIxar6QTaKjL5RUMnC
+	 n8ThXXn3yCCSHDAk5EWY0yMxwsOlPy+QRkb41uI2mvw+WQkRjqsD76fnNLc23U0Uje
+	 xpk6DkPC28ydCDFY3jpVspWCHanRFt1rFQEOx1Gw6xuCixla0DYZRSmpOWjMVNFPwr
+	 fPOBXGo1DgRfA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 64EC954B17;
+	Thu, 17 Dec 2026 08:18:40 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH v4 0/2] ALSA: aloop: Fix format mismatch bypass via
+ paused/suspended capture
+Date: Thu, 17 Dec 2026 16:18:38 +0800
+Message-ID: <20261217081838.453-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,28 +89,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAO9r8zMOJBNzSiPiitebqAFU0_DqNpciGFdszmBA+7jPGcZO3g@mail.gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797495518; l=1814;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=eVFeLO0SWfO12DVMdZUGgGmhTdCatszM8eemdrA5AQk=;
+ b=I+IV1OxHlaWHbqHOzUxWfBSHAUmT5aLht1x2HVbKqqRX9sG9foByDoqh8AyV1Heuty9zquVSk
+ 4QhOwmmlUzIA38L9B7wU564cYbdhoqijpPSrsqPFkBwOL0JkWsfYQ2K
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-On (26/12/16 08:44), Yosry Ahmed wrote:
-> No worries, I expect people to be busy around this time.
-> 
-> > [..]
-> > > On an uncontended single process with 16 interleaved size classes,
-> > > sorting adds +8.5% overhead, trading part of the single-process batched
-> > > zspage freeing gain for the multi-process contention wins above.
-> >
-> > That's painful :)
-> 
-> The previous patch adds a 25-29% improvement for the single-process
-> case, and this one takes away 8.5% of that to improve the
-> multi-process case further. I don't think it's a big deal. Anyway,
-> Hongfeng is trying to collect more data about this.
+This series fixes a kernel panic in snd-aloop where a paused or suspended
+capture stream bypasses format compatibility checks when playback starts
+with incompatible parameters, as well as the locking and linked-group
+hazards when stopping the mismatched capture stream.
 
-So in general this is an interesting approach and I'll be supportive
-of it.  zram side batching is a little different, because of flat
-meta table for slots/entries, so there are some implementation
-difficulties there.  As of how many entries we can batch, I think
-on zram side we might be hard-limited by MAX_LOCK_DEPTH constant
-(which is still probably plenty).
+Changes in v4 (addressing all 5 Sashiko AI review items on v3):
+- Split into a 2-patch series adding snd_pcm_stop_single() in ALSA PCM
+  core (matching snd_pcm_drain_done()), so loopback_stop_capture_work()
+  stops only the mismatched capture substream without disturbing linked
+  playback/OPEN peers or dropping self_group.lock under group->lock
+  contention.
+- Check cruntime->suspended_state (RUNNING or PAUSED) when matching
+  SNDRV_PCM_STATE_SUSPENDED so suspended PREPARED/XRUN capture streams
+  are not forced into DRAINING.
+- Schedule stop_capture_work on err >= 0 (instead of !err) so delayed
+  global snd_timer_start() returning 1 does not skip stopping capture.
+- Fix the Fixes: trailer to reference commit 826af7fa62e3 ("ALSA: aloop:
+  Fix racy access at PCM trigger").
+
+Changes in v3:
+- Defer stopping mismatched capture to cable->stop_capture_work taking
+  pcm_stream_lock_irq(); return -EIO on mismatched capture PAUSE_RELEASE
+  and RESUME; guard ops->stop() on was_active and clear stale bits on
+  prepare/hw_free/close.
+
+Changes in v2:
+- Replace cable->running ^ cable->pause with cable->running & ~cable->pause
+  and add copy_play_buf() mismatch guard.
+
+Bin Luo (2):
+  ALSA: pcm: Add snd_pcm_stop_single()
+  ALSA: aloop: Fix format mismatch bypass via paused/suspended capture
+
+ include/sound/pcm.h     |   2 +
+ sound/core/pcm_native.c |  21 ++++-
+ sound/drivers/aloop.c   | 197 ++++++++++++++++++++++++++++++++++------
+ 3 files changed, 191 insertions(+), 29 deletions(-)
+
+-- 
+2.43.0
+
+
+
