@@ -1,59 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527754;
-	b=RSPctYMdjusAPQRkEL6wI0FHSgASK2HFPePQ51I1T0sCfIFSzuazMvMgUxZEK7f/2sqG
-	 5reWuWvzaaMMsaHiet3Tw4MqKH9oa22sLe1Fb7EguCcbKCkLvMJAvQrT5S2IuNJn7oemc
-	 IVS+xOYaNxeLJ3CPeYiL+xhB2GykDdbzDW9KMsiWNF0oEp3TUwReyH3r1SBmpXyMN6Tpw
-	 6vp6nzldDMXhMnSKM7UMfFq1uy64Lqf8r34aDloGlZpzAEKKr6C0rpu6yVEfs8P0bNoUZ
-	 nB2QqUVaI8mF/HU29jvi0PwiGtwiy6lNSD81K3ECR05+28ZkqHYJzRsSXspubSqZw9g==
+	t=1797527758;
+	b=uOB6uwljdHbqn9QWsXeUNkc11zlq9GubqjYGkf58IyevR7SEwgY3z+58CqdkLu46CN42
+	 HrABBzSEZTpZ6l5avs1uhk8tKeW+6NXFgCUjBv+ySlC0KF4+o9orYqZNhSAvHZAEzBY/0
+	 EJRFsfyi40eSeo0cWkrSL5E0m0lN1j+SgqE/AcuNb1EcYQqQJ8MgV3+n5TSWV/+7Fv3Ze
+	 WDLss/H1hbc+slXXJtwxujawZ/O5rRLlNAJ7CSyCeNgYAMMf+AZv0SSRKhqEcwowHlaV1
+	 6WB01+t7S0PDP/RKuarD061x7QjyUtmsfXTSVdY2SS2DT6SrOwyk2OVPNIiyNMAj5dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527754;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cWNVdSFp7WkPFiQV3bBSRvQbfSfhQTn91cpbS8w2seI=;
-	b=QSGpxD7X2gWPZDWpRRW76jn5abxEvE6Xni96nPxg4HGHgnkaWZHqaPzTY8jybFM+gzt7
-	 jbVsz/od1m6bPl6t4rTBKtn1udTqVFKuYbFw2G+iVTu0wgFMJ5wLqz65pSpgL8luZSUei
-	 T3uEZ5hc+GLdHN7EuBilKCgfdn7niAEmQ+Q9eapiRYbNZFhGGQ9BKxnvVr6gKJ1RVlT/2
-	 kHj8Yey9LW6YNPm2eFzDKwDvxLYLDlxuPiJc7B2pp5knfjAjrbTbh/bvMxpcMqhSKq/l2
-	 W7vGSZizicHkOlnZt9Z1lkR9cPsX2mci7yTd4NOf8s9KFQ0yFFBo1mwVWQBG0yUt1nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527758;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=nnKxztRlAJJA+P30uFyBgn/QI7sj7pFHklZ/4767oLY=;
+	b=24Hbg9Roua2gaC9L46rIW/HjC+/lSKc/z0a/wZpMZQBSujP1k/r6o9uRMvNgoWbGtcgt
+	 LDFzAH54wFScgxtr+CfhEBpi4Zj5Otf7yDid/bu9MuH2USQzjiXqk0+yPd1t9CXiJ0IXZ
+	 HNbJ4flH/iBsOJeio7DrgdglLd9+iBadoeYoVygPjX6HeeETczp0KhDzQ5pomAu7C1yoK
+	 xxi///ROl4CTqGVWC/PjMlrbmVhcILuCNkShGf2Bz8M9/+ecnOyqyKldemvSe65+dYSyT
+	 xyz7/7v40rFY4wvFPYa1/MHys5JzDYJl9Z6Ff4qePiGYalATp6HSnjyRmEK92VyzGBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0yapHVU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=hZeDyTNr;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PQ+R6LDe;
+	arc=none smtp.remote-ip=202.12.124.138
+Received: from flow-b3-smtp.messagingengine.com (flow-b3-smtp.messagingengine.com [202.12.124.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57252606A333;
-	Thu, 17 Dec 2026 17:15:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2FA606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:15:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE2FA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0yapHVU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 964141F000DB;
-	Thu, 17 Dec 2026 17:15:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527754;
-	bh=cWNVdSFp7WkPFiQV3bBSRvQbfSfhQTn91cpbS8w2seI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I0yapHVUzqgCp57PbexpV1CWtfEtOaHwRTBXX+I+JAG7Yks0DS6PsHqiQhDPWp64y
-	 dHe5qsUuvDV+cZX5GkA70zdyOVzuoV6TbKD5fcb3jDSWdgBvVg/+ULXONRYIW7fJlo
-	 UovPNr2tgdmcAsUlI1lN/gfF7iwng62x+oZI4742cubl+YK+FvFMx1to+g8mH91ia/
-	 CiXUrrR6r3yG0okbGXoqcR3pzdrOuSmbhbDboWRi7UpHCFAl9uToMa0TNvk558tfYG
-	 HIfecufhHrYEVkQgjAs0rKWIOQhDAhLBttP8rTjWKTSmzs6u+YCnwRVVtIlfN5ePBp
-	 ZpJhlTOpMJdNg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Hans de Goede <hansg@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jeff LaBundy <jeff@labundy.com>,
-	linux-input@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 5/5] Input: goodix_berlin_spi - validate SPI max transfer size
-Date: Thu, 17 Dec 2026 17:14:46 +0000
-Message-ID: <20261217171512.3330867-6-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261217171512.3330867-1-lee@kernel.org>
-References: <20261217171512.3330867-1-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=hZeDyTNr;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PQ+R6LDe
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailflow.stl.internal (Postfix) with ESMTP id 6832813004EB
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:15:57 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-08.internal (MEProxy); Thu, 17 Dec 2026 12:15:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797527756; x=1797531356; bh=nnKxztRlAJ
+	JA+P30uFyBgn/QI7sj7pFHklZ/4767oLY=; b=hZeDyTNrGsFjfLmdXuckOYBXsC
+	O5VHRR2JfFIyF/KAsvfl/nrDcRBIbZVquWV4ton2NQclmsoDhaUN0hcXlWISaGYE
+	EjINyrCkgLQR+zp7E337BI+gAQ3UyyMMNnPUoFaaNcCnoNVTYG58AobyUHw69p18
+	VqGErvUfQKXIqHm3T1ysc1ImmHROrCOdePJkug8rOlE5y6W+4pQWGNV13oBZjqVd
+	lLRP+YwiNGXk/+tu0IZtSK8oa+eBxosJ9ba+Rq/lde49uXY1jInm9oSui3EPJa+4
+	Kgtq2pXX/c0iTmSbrekB/lT4WOJQPPkcbWKnx1y1MslAyoHl8s/+5nfNJnFg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797527756; x=1797531356; bh=nnKxztRlAJJA+P30uFyBgn/QI7sj7pFHklZ
+	/4767oLY=; b=PQ+R6LDejnWYMkAMnFCJ4ZexXeq+wlMjGYNeYAOGrhurcYYAT7Y
+	ONWNFMmaL5a4YynkQuhErTundVDj7hj5en8ASAJ+GPpfiNP7L64ns0CZzpki5br4
+	dRIEdcLLYisTwgWWtCH/fReJH72NihKtWXiKna8ynLfeCsdIKyhMIgVH8KwCWkaG
+	yc4o9ce+40nyWIgxePgJAPUnR7HuKzgZOw+Pepnh9/Rz8e97DYm2pfPuuHPuGriV
+	oda5tRWQs7388Mz8cE1Tsaoeq6ob4okvfGW+HRg7iXEG0jZ1IwPdF2GGmn6UUag/
+	KkSQDsbN4w1fAruDb2CSA2BMNBgd97V+/UA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797527756; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:MC3yVPjw7Y2S5zOHmtyIQR9lMZXHRDtxi69lDx78Lu/A3gN
+	VFdEQCeBxp1qd9S9Oyz6dRDuSGBXgzO8cFNI2JElal+MNoeWF7I81eZlajMvxV1m
+	Rlxs4idM0Ek7xFTdP3Agfh8HH7PXkIEXharZvOi6SKtAC8km9iPg0IagrlhucmxG
+	JTG4Nmgw6D3/OZXEycWXjAl/pZmiOqG4wi8Jn2pDbeolZ8T4LErDSBsJ1HZrhpw0
+	Y8YEg8qr3MEE6CUH/v0Oeg6Z1E9SJJNwCgL9FrmxLJUAZf91DPhBFqFuDycodxKL
+	aKIw6oxF2zbsai7efTHV3FnJXNTbjq3s1jQaTjA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:mBU2uI9exAwqeRYtoUIfdG/sOHgV1kYcUUtRR76i9dU=:nnKxztRlAJJA+P30uFyBgn/QI7sj7pFHklZ/4767oLY=;
+X-ME-Sender: <xms:yxgkawULIw1tYOdjtwH4yH4SEYX4MdtyxWgueqOmAZcaobJXu3GOlQ>
+    <xme:yxgkawktJnOa_qic16bwDwoyjg6OtC8nZMZD32EquC6Tdo3gV4UtPz2P0TOj5WYrh
+    1sWCAlv_bRRxVrx4U3zq-ljTr0gEIihZXToKyxB4i9BCQ4bk_lphgU5>
+X-ME-Received: <xmr:yxgka2mTxig4B69ukYFdWqVc17FqZ7jG5uerSVyzp2UrBExqzIby6kosU3KUis4hVIrqeFm8>
+X-ME-Proxy-Cause: dmFkZTFYaYxB+479RCzMVed0xBCrG75+tiAfPve+tOBOuKrU59xSOmF8OWKMOuYVeukwd8
+    kWeNFWhMzlej3pPrdrYPWe1REa+YfOyYTKJfIdbRVPuL+fF1OqE7vt2yE/AG+XCNa9IlLu
+    Gb2lhMwtFtJ6Z70eAtQpBPIPDP2eWwU92DPQMDHNpYvuarIcKefrABYxV+9ugwo5aQcNpZ
+    PphwSO+dMJhxUDGLMXHDQJnElybde8G8OBFmBgM3PakcleNUcSh49A8tKH6NcYb8B5x589
+    4vUVlIMiC+WoVLKJOmk9Kmt5kcheXrQ4E0HhXdsmWlpQaBbWm6BaoeUwoq6oUKUEL8l8n9
+    ik8BRDsZAArR+B8p2EosydQ3ac5h8dhDNidet1qmnkEgg1XTX/zPkUquP54yNvUHWigFRi
+    ax1seRoHPSwNCsTLvFlsys7df3hBnSDMvvpI6YEcFOOdIJvEZ6eTSUNUIN3/ceNz0iUXu0
+    yubJ1OF7Sn70aPMpu/mpN0agIMadYIaNirW0kPgEiwr57SEtrtCb52+/NQRed43VOx6zc0
+    AYqCqgjb8DZvXT+pdVZOourC9Ua1cgGwlnjUD+p7ewQkxVmMM9pTD/unprByopsraZ0ynT
+    ncSWLCmqeyCbFbRz69Y2j6rKdLZOJisBDboEV9iEt5ON5BgK2hd8xyzabowQ
+X-ME-Proxy: <xmx:yxgkawb6fOpYThoOEL0CrxsHrpcL0UpwD0Q3YPE0DfePngpkesBkEg>
+    <xmx:yxgka4StfVgE0lzENkj3B6jfqsSRhsIuHMcCbb6pBmMkS2J40WTr6g>
+    <xmx:yxgka6supBKVOnYVUJy1m8ARv58FJqU0yDgljVFcRM3mWZaE2f8ikA>
+    <xmx:yxgka6Gw-UIm94Bsj_J-pSaVuxlO5ND3imVgoEJeJLIIJhfHpqCN8A>
+    <xmx:zBgka7amzLyzR-_cSudelhXHlNkEBNhKA521Y2tQXDZw--OC3n6kTf8o>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 12:15:54 -0500 (EST)
+Date: Thu, 17 Dec 2026 12:15:54 -0500
+From: Josef Bacik <josef@bacik.io>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Micah Morton <mortonm@chromium.org>, Paul Moore <paul@paul-moore.com>, 
+	Alexander Mikhalitsyn <alex@amutable.com>, linux-security-module@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Mimi Zohar <zohar@linux.ibm.com>, 
+	Christian Brauner <christian@brauner.io>
+Subject: Re: [PATCH] safesetid: don't print the raw value of a kuid_t
+Message-ID: <1797527289.bdf261c5d0c570de@bacik.io>
+References: <20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io>
+ <ayMGEE8umU+y4T4s@hallyn.com>
+ <ayMG6nruT+JAv70w@hallyn.com>
+ <1797520657.2b5adf290519e3b8@bacik.io>
+ <ayQO+N8BCxSszTEG@hallyn.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,47 +127,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayQO+N8BCxSszTEG@hallyn.com>
 
-goodix_berlin_spi_probe() subtracts the SPI read and write prefix
-lengths from spi_max_transfer_size() without checking that max_size
-exceeds both prefix lengths.  A controller reporting a small maximum
-transfer size causes an unsigned size_t underflow (or zero
-max_raw_read/write), bypassing regmap transfer chunking.
+On Thu, Dec 17, 2026 at 10:34:00AM -0600, Serge E. Hallyn wrote:
+> Is there a mailing list or git tree where the changes for 'isolated user
+> namespaces' have been posted for review?
 
-Return -EINVAL if max_size is not strictly greater than both the read
-and write prefix lengths.
+Not yet, Alex is still working on them, they're a required pre-requisite
+to the cells work. You'll for sure be cc'ed on it when he sends it out.
+We were hoping to get it out before the holidays but there's weird
+corner cases that we need to get nailed down, so it may not be until
+after the holidays. Getting these random silly fixes out first helps
+keep that series limited to just the feature and not all this prep work
++ the feature. Thanks,
 
-Fixes: 3aa182bbc5b6 ("Input: goodix-berlin - add SPI support for Goodix Berlin Touchscreen IC")
-Closes: https://sashiko.dev/#/bug/linux-a8b8e506-08b4-44c4-bf67-3c8ef31c6da7
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
-
-v1 => v2:
- - Drop the match_data NULL check and only validate max_size as
-   requested by Dmitry Torokhov
-
- drivers/input/touchscreen/goodix_berlin_spi.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/input/touchscreen/goodix_berlin_spi.c b/drivers/input/touchscreen/goodix_berlin_spi.c
-index 01f850f484c2..c01e37aa3d94 100644
---- a/drivers/input/touchscreen/goodix_berlin_spi.c
-+++ b/drivers/input/touchscreen/goodix_berlin_spi.c
-@@ -140,6 +140,9 @@ static int goodix_berlin_spi_probe(struct spi_device *spi)
- 		return error;
- 
- 	max_size = spi_max_transfer_size(spi);
-+	if (max_size <= max_t(size_t, ic_data->read_prefix_len,
-+			      GOODIX_BERLIN_SPI_WRITE_PREFIX_LEN))
-+		return -EINVAL;
- 
- 	regmap_config = goodix_berlin_spi_regmap_conf;
- 	regmap_config.max_raw_read = max_size - ic_data->read_prefix_len;
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Josef
