@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517456;
-	b=fMIrNi+uWlcuT0ytfJ2wiPNHsaCktnNe0KhOxcRg5RA8TzOJQPEDA3BcThlSycXwpuTp
-	 bF/b/4vzpsOwRSH7f3BphKKGdDKP9nKmu8hVhbI9/8QLXVUZLDXpyPqCaFvaD9K376uZp
-	 9GzvEteTRNmT/OoyfxcXevR2YoCJNxi7Qoixh4N58RPrWRPeeZgBQWW/6umM/yX9L/xR9
-	 +PGYMuR6zIhE2L07txqdxs04ltu2Apqexlh6ivEmnVkVsGN+t0mMcHnrNycxKzRRu3qbN
-	 Li+aAwCsOP55siOku9qvo/wRgSaPcOQtLga0WITkPNOK/1DEj44ROq5vXlFw1FpiOpg==
+	t=1797517494;
+	b=pO8Z0JmyzyS2ZsfLRcb1xQs1C0/uV7qfWqoXLZU7RLevk+gqDXPB1+w5FfhGphVcbV1h
+	 L4Vn/fRyac7OqKgvaRC375AjldxGzgWPP9+RORsE0yXdcEwwCSs+Q9x/fcu+cGUj6zugZ
+	 ZV0uKF4Ae4/FR6S1BHPOGIPXolHaDndJ06CEKzzbwOMJu6W3LcQayxGbj0S8IAFaoWTxN
+	 64F9F4iPPqY7JTIov/6B0NEaH1MmVWwSe9x+kQilkzyyjrHjibiIlifNeqa76JBrQ32/l
+	 VUdYsVCJ1tfo2M4xbhKDtEkNhVlW3ThHDMIBr6ZkrB++k5IR+HgwNYr2gV/9Y3dJt8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517456;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=GV5EuPJabtttNFC6vM3JhqV6ytLB+nEA9TyeMv/LTUI=;
-	b=jzNlDGjl9dAVmN2z5vXvba1d8VhtMh/4zS3rbVwG+yeTtFrIPo0HAKawLdQp6jXekomM
-	 /3lhXJ/dE+/6yz3BiuhnXtyzu+RlY28+w8Nlw82ELKn/DtkqmBKaEdOsARUjCsJ6yc1Gj
-	 ZUa/qVU27WxUxkvZnD7G5Ttj5uCnhfAWCClIcDTBXpNzo7LSrOz6JiqytAguPeVhaK1Du
-	 IkWbXh/e9WwLw9jRjjF+7J65ZPHQVyxv8bGPDUs/3ZPKjNzwojSWMr8tGRoLxYbiF3VHW
-	 lSwJ+nY3zt2D8y7CKNHdrduSE+uI3EcoeLstvSClsq8sUGqgsPaHJH5Ou3mqh+FdmPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517494;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=CQUOpVPueZnju2e53/1BRYf3GprnFXhrz9Topcds71c=;
+	b=P7dHvEwknD/FBJ3gDfXU7pU5eOW+Vav/uaLtl0akDdXUJJXB7n8Ra4fTgOcGRnASdGjK
+	 kHWH1UQDDW7Rp4EipDs7LuQqrlVEHH+Ux1nisTb7jbrN56hmeFAQmozU10R7WgXo8E5t4
+	 KWif6mnqw1aaQEA3oA5wEpRnD2IZ80fL9Alb26enx1uxaGAlHU8NHHRrAthP+p4ICXW4z
+	 I59rzs5vxfjYffIY5gk6Xo2TV+I/wUfmRfd4vhqMrHzyusa2cybjk78UZHnLyaDIEx8b0
+	 u+gdf/N0WKS4AKw/+Mlm78EhVhrFp7p1WJ9NjNvehneIliS1bbrf+666z+HB+8DPw1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RRWkXgJM;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcU+kFFS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA48E606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:24:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA48E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021D7606A31D;
+	Thu, 17 Dec 2026 14:24:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RRWkXgJM
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6650D4E41A02;
-	Thu, 17 Dec 2026 14:24:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3A18D604ED;
-	Thu, 17 Dec 2026 14:24:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4FAB6103C1195;
-	Thu, 17 Dec 2026 15:24:05 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797517452; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=GV5EuPJabtttNFC6vM3JhqV6ytLB+nEA9TyeMv/LTUI=;
-	b=RRWkXgJMUg39nctXPxqknPdWtm+OKI4mBpKreTSPAw0200hsX0EA1fsT9FVMktXtIzWRBE
-	GlJBtRAhGtgr3BM0AJ5TZ3AsrQBcRcKlMy+qh44QmYoA1HDn3+Fih8hKq6m2YxetP3UkNx
-	tG+s3cEmojEzJtUp/XjwzD2OTy3rCvREFe6NtfavOgkIRc33lX9BmbV217fHnD4b/psSkn
-	RR3cUPe+9/LP4QPtWp7z2ZNDB9NbqadLs3JPkGdGVhpbSJELfTmVMlogidG/oBbYPrAsTN
-	+1vE+5sYQ8y7D6DmFQ9K/V+Vk3LM4JgXzcPupszPXpC+QyaFWTc0xALS9CKC9Q==
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Date: Thu, 17 Dec 2026 15:21:42 +0100
-Subject: [PATCH 23/23] drm/bridge: ti-sn65dsi86: stop using
- devm_drm_of_get_bridge(), handle bridge refcounting
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcU+kFFS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11B8B1F00936;
+	Thu, 17 Dec 2026 14:24:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797517493;
+	bh=CQUOpVPueZnju2e53/1BRYf3GprnFXhrz9Topcds71c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jcU+kFFSOljLrjloN86GXxRp+3gH5brhxsiGWHCHcVZc4jQMzdsA83RrmjLNeTTLL
+	 zwVF9x2yUZmPqxlcPuocFxAorVepcfxq5YTWkQeMvjqWvy1LzuSavG5ocwT55f1IWP
+	 hxodLrHZI02ePJvroQctBc5vH+c7MAfMY41EYiyuX0WhjH5AsdPRqf8PRSM5KQS+FN
+	 xyQ2INk9YnMn8tHd78OWehcjhfvUC/c56y/aSeQ4Zvs/1TPbSMTRD9Mt6LJwo1DEO3
+	 DLKc9wFSKplMtzgrCX+7N2FNjcGdPhGowxKLCko0WU09flZi2w2jsjrEIC/fdIIncI
+	 er9iPV6fd6YIw==
+Date: Thu, 17 Dec 2026 14:24:49 +0000
+From: Mark Brown <broonie@kernel.org>
+To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Networking <netdev@vger.kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Qingfang Deng <qingfang.deng@linux.dev>, soc@lists.linux.dev
+Subject: Re: linux-next: manual merge of the net-next tree with the arm-soc
+ tree
+Message-ID: <aa0d8569-193e-4b85-a058-b7bb017cf3b9@sirena.org.uk>
+References: <ayFIqFBEUi3CuW-j@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,121 +62,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-23-ef065e26b301@bootlin.com>
-References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
-In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
- Jagan Teki <jagan@amarulasolutions.com>, Liu Ying <victor.liu@nxp.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- Manikandan Muralidharan <manikandan.m@microchip.com>, 
- Dharma Balasubiramani <dharma.b@microchip.com>, 
- Hari Prasath Gujulan Elango <hari.prasathge@microchip.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Douglas Anderson <dianders@chromium.org>
-Cc: Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="u+OTgFNc4l+b3Edq"
+Content-Disposition: inline
+In-Reply-To: <ayFIqFBEUi3CuW-j@sirena.org.uk>
+X-Cookie: Oh, Aunty Em, it's so good to be home!
 
-devm_drm_of_get_bridge() is deprecated and does not get a reference to the
-returned bridge. Switch to of_drm_get_bridge_by_endpoint() and ensure the
-returned bridge is put by using bridge.next_bridge.
 
-Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
----
- drivers/gpu/drm/bridge/ti-sn65dsi86.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+--u+OTgFNc4l+b3Edq
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-diff --git a/drivers/gpu/drm/bridge/ti-sn65dsi86.c b/drivers/gpu/drm/bridge/ti-sn65dsi86.c
-index 3d11024bbcc1..a90c9a98ab95 100644
---- a/drivers/gpu/drm/bridge/ti-sn65dsi86.c
-+++ b/drivers/gpu/drm/bridge/ti-sn65dsi86.c
-@@ -156,7 +156,6 @@
-  * @host_node:    Remote DSI node.
-  * @dsi:          Our MIPI DSI source.
-  * @refclk:       Our reference clock.
-- * @next_bridge:  The bridge on the eDP side.
-  * @enable_gpio:  The GPIO we toggle to enable the bridge.
-  * @supplies:     Data for bulk enabling/disabling our regulators.
-  * @dp_lanes:     Count of dp_lanes we're using.
-@@ -196,7 +195,6 @@ struct ti_sn65dsi86 {
- 	struct device_node		*host_node;
- 	struct mipi_dsi_device		*dsi;
- 	struct clk			*refclk;
--	struct drm_bridge		*next_bridge;
- 	struct gpio_desc		*enable_gpio;
- 	struct regulator_bulk_data	supplies[SN_REGULATOR_SUPPLY_NUM];
- 	int				dp_lanes;
-@@ -761,8 +759,8 @@ static int ti_sn_bridge_attach(struct drm_bridge *bridge,
- 	 * Attach the next bridge.
- 	 * We never want the next bridge to *also* create a connector.
- 	 */
--	ret = drm_bridge_attach(encoder, pdata->next_bridge,
--				&pdata->bridge, flags | DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-+	ret = drm_bridge_attach(encoder, bridge->next_bridge,
-+				bridge, flags | DRM_BRIDGE_ATTACH_NO_CONNECTOR);
- 	if (ret < 0)
- 		goto err_initted_aux;
- 
-@@ -1416,10 +1414,11 @@ static int ti_sn_bridge_probe(struct auxiliary_device *adev,
- 	const struct i2c_client *client = to_i2c_client(pdata->dev);
- 	int ret;
- 
--	pdata->next_bridge = devm_drm_of_get_bridge(&adev->dev, np, 1, 0);
--	if (IS_ERR(pdata->next_bridge))
--		return dev_err_probe(&adev->dev, PTR_ERR(pdata->next_bridge),
--				     "failed to create panel bridge\n");
-+	struct drm_bridge *next_bridge __free(drm_bridge_put) =
-+		of_drm_get_bridge_by_endpoint(np, 1, 0);
-+	if (IS_ERR(next_bridge))
-+		return dev_err_probe(&adev->dev, PTR_ERR(next_bridge),
-+				     "failed to get next bridge\n");
- 
- 	ti_sn_bridge_parse_lanes(pdata, np);
- 
-@@ -1427,8 +1426,9 @@ static int ti_sn_bridge_probe(struct auxiliary_device *adev,
- 	if (ret)
- 		return ret;
- 
-+	pdata->bridge.next_bridge = drm_bridge_get(next_bridge);
- 	pdata->bridge.of_node = np;
--	pdata->bridge.type = pdata->next_bridge->type == DRM_MODE_CONNECTOR_DisplayPort
-+	pdata->bridge.type = next_bridge->type == DRM_MODE_CONNECTOR_DisplayPort
- 			   ? DRM_MODE_CONNECTOR_DisplayPort : DRM_MODE_CONNECTOR_eDP;
- 
- 	if (pdata->bridge.type == DRM_MODE_CONNECTOR_DisplayPort) {
-@@ -1465,6 +1465,7 @@ static int ti_sn_bridge_probe(struct auxiliary_device *adev,
- 
- err_remove_bridge:
- 	drm_bridge_remove(&pdata->bridge);
-+	drm_bridge_clear_and_put(&pdata->bridge.next_bridge);
- 	of_node_put(pdata->host_node);
- 	return ret;
- }
-@@ -1477,7 +1478,7 @@ static void ti_sn_bridge_remove(struct auxiliary_device *adev)
- 		return;
- 
- 	drm_bridge_remove(&pdata->bridge);
--
-+	drm_bridge_clear_and_put(&pdata->bridge.next_bridge);
- 	of_node_put(pdata->host_node);
- }
- 
+On Tue, Dec 15, 2026 at 02:03:20PM +0000, Mark Brown wrote:
+> Hi all,
+>=20
+> Today's linux-next merge of the net-next tree got conflicts in:
+>=20
+>   arch/arm/configs/footbridge_defconfig
+>   arch/arm/configs/h3600_defconfig
+>   arch/arm/configs/spitz_defconfig
+>=20
+> between commits:
+>=20
+>   71a0ba7b39ad4 ("ARM: remove legacy pxa board files")
+>   e6f3817ff3caf ("ARM: remove footbridge")
+>   aed54038a668c ("ARM: remove sa1100 platform")
+>=20
+> from the arm-soc tree and commit:
+>=20
+>   8bfefbc8a6569 ("ppp: retire BSD-Compress")
+>=20
+> from the net-next tree.
 
--- 
-2.56.1
+This conflict is now between arm-soc and mainline.
 
+--u+OTgFNc4l+b3Edq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEyBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj8LAACgkQJNaLcl1U
+h9Dhuwf4ipczuA3MHKrfWG9qZFRUc0mm2fQBYBlYV39FfNYG/LxcLqkMLRscXsdw
+/PpUJnP30xw89Sa2x7ztLt82S/fb8nvtF6Wgmeeok4+Rzm3bhc8p/a8Gkl9CMsjm
+LXWkID+ki0SIheowtZl+Z4kCWzWfPMadRt9bHuTvc1H6VpiYQrRBMOP0qypa2Dkf
+4n95k51HAJyBhGumEtZNFNTyaetxYYlVKG9nYQQlm7Hc0T9zwRZp2NCxoG18caEl
+Z3ZQ8+ycInF9vRIidRlqp8aX7+EBZLYTLXyPjcy+isRkIlv3QzyCywcuKM/Dm/8Q
+k26REfdVgzY15AJM7CU+u31Fr8H+
+=+S6b
+-----END PGP SIGNATURE-----
+
+--u+OTgFNc4l+b3Edq--
