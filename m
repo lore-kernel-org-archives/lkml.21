@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533823;
-	b=vrwfnbZKkTUyY+EP25h/JaOzcYJAxVemYd6MxnSH5GF54RVb/FLhNq+hYdfBEZaryhoD
-	 HBIkj7cCI89L7F6n0Id+1Qi3twjY2B95ClRxIVXKi5RTULCNf9t+OmczDhaR/bhirwv2X
-	 vljlAWoCezjxFmoFu4rnWSAKpFffMpU5oRPB5nyvTsq/VZD059VgKa/uSb+ua8pDjGcJv
-	 Gw2ahqDf1DU8pO2WLS3y5f30pkl6wLevqgBwKNFcwhi6mNRZgcFmOuIpB2rB/8s7QTnvF
-	 0yvvYA62ulnM7XndpT73vwkb0M0eCCXHlkMMWu7StpR0PnQIzz2MYsThcnURWM1nWeQ==
+	t=1797533859;
+	b=JcUvb8NTjYQS6vV4DvQPaIFk1zsaSptmzEEXwDILj+DbH3TNZBwFYcsbZ/Odmj3KJkva
+	 I3PKISCDSk0OOakaBAm5PzUq1GIOPAwnp3m9l3bPLTgzmvdy9VHvoHx514dy51Wb3vUAt
+	 sBljjPj+LKjtqHYFgIlD0dRa3ifvByznV2iGNXVAoRsv+ISs4+cWKZB+zFpIhsbPSb7Hi
+	 5ciN8lVt/t4zGSA0Mh/YIaETjNDGq2FtglIDL9Fvn1yajeL03GhCkVlapuRoi6BW9nnvC
+	 kAAmiOExFV8Z05bdv0zd04yh3qvk4sQlKBQtNnHdb2yTxjd7Sl7PGhz8NlxsnuwPpgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=m5OqRw/AmfAfiIupCFOcZ3u2QaSSBiR8y0wX5Bsf4zs=;
-	b=NQXQFJCn0XsVn9KeImAjn3DN7zsTwIHcWRww2a4JOCGQAhHkRo3pPkU7wsEQVYiddmxK
-	 ws44LP83TwCowo0dMbic/VQlqvwXNAO/fPpuBKWD5Ux2lkyDNHeR4O419ClojS2onpM1m
-	 m8uctKIO5QU+kriohOaU4tCHhXDIZDcB9jSyl9HZlplZAokcB0iOCXUj51T4n8NG3Al9E
-	 4ny5FbZQcay52LggD9xlk/5c5aNPwMzV43PshfzUexR3Ps/bpP9eWTkwBIFFKDSEzGk7l
-	 BQ20EXPy6hvwkYJOxfcBOGhbIaiRfJZi56k/fbXDGV6BlzsKq2jYACp3o2yLSWKx9uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533859;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SW54VRKgWle8JWFmtFma+ELy417oxA7Oiaq1WPLMCqY=;
+	b=PLm/9KxHBhRsI8qvde8C/a5dWRzAmsQE12WHYG+sOMQQMEp5yxzcMvi9VDsHP5nymQOT
+	 ZZcGJkQ1sD6RjDXlo7nIOtXymC8DuBSwxxIFXrqJOn2vOFHAKiyvY/otKRjMhvcSvTMD0
+	 S6sWo0FLjcESEaMETjr46mmjar8xhDRqOcBUNeHtQlNc9cOPK14vgidS5wLPeDudwNSoI
+	 XOdwqBDVLJ6xd61DXfCbwRHvp+c/98+qcIGHPvOBtTxjDGvgFVbMqAkisKAb31nzGjaev
+	 rJyX4xMTbYR4m6IA2c5VJwMovuiSDubnykDDpXhER2GqttbiUaQFOa11bfCODteEC2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AMVSZcfS;
-	arc=none smtp.remote-ip=209.85.210.199
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNFW978F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA86E606A331
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:57:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA86E606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C0F3606A31D;
+	Thu, 17 Dec 2026 18:57:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AMVSZcfS
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8df6e0c8d9bso699168b3a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:57:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797533822; x=1798138622; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m5OqRw/AmfAfiIupCFOcZ3u2QaSSBiR8y0wX5Bsf4zs=;
-        b=AMVSZcfSh2XI6+biNxMpsnEHi5NZcXk270/omGljfMeSjmmLGdW8vYjIzUeKuTI52J
-         JS2bo3WjyjicvTm72z9PZqCmi5Wz4/+cJcKtvg5dtixTCjLTV5b1CR9meVeuzWyidqTv
-         YGenO52KWKJhdUth6ldsGRWflJK8JJjQWNsUEEZhJouIcmOKeZZXKl6IWecSaI0gsKC3
-         RUuHZM8aSiw/byKDAO0PswB4riGTfXG4KLqQJkhp/jAJRajLdmvDbctWOVPaJZ/D4vg8
-         yVSF7IiB+In1LHIjHT3d+WHzavA4qeCRL9oWGfQRgAsWdC/RqfGrMom63C50C8Gaup/J
-         ldYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533822; x=1798138622;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m5OqRw/AmfAfiIupCFOcZ3u2QaSSBiR8y0wX5Bsf4zs=;
-        b=ovJPHfx98waCnp46Aii4jsWkyLEQvdIh0o0VXSWgynQorM0fv/4udq0pg396GN4aqQ
-         ZTf8tcPa4ToZe9JTEzLGr0N5DUeUrqgSFDfG6MqW15A6akXDltPhE5TDPOEi+3xTyXFt
-         NqWrYc9Cifiy/4qIfk/GI43NSbWWtorc6uV/mr40ZkX2r/vsTizPLj0XznqEGkX+Ez46
-         DgJ9UoIlTOIZ2bY8g3mqkyaglfFTRxyo8M0+T5jWJgKx2pXZDcBC84iMCYd2MN8ZpaNF
-         5QLVeVAIaxAyYp60JfI4UwgBSXgikPY23ws0ZUD+dQsUSrfRnhx8iOLJvaXqyWzIKZeT
-         OUNw==
-X-Forwarded-Encrypted: i=1; AL+hErGxNechqk2zgGNXJlPSO2m505PjvEaT6DaUMhLgHNPb8voKECnV2NUjlXbg9HwtKh/oWJP0h04Dmxi5kb0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdzGt+uOil8eJRyL83eJJCq/XoBh7oFUiKChX7Xt+D5TV47Lnk
-	L1AUZm9coN/ejSUVg+EKJpqQ1hnFmAdITACFjtYgxlvjrpHjanEgVT3zTAYi2Xx6NYVBN71zR+n
-	V+CgKguRDqHQeL6M62ei6hqP6VG3743DK3Q==
-X-Received: from pjwo18.prod.google.com ([2002:a17:90a:d252:b0:3b5:7aed:d10])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:2709:b0:3a6:f1d2:57f3 with SMTP id 98e67ed59e1d1-3b9702eacefmr1973124a91.58.1797533821919;
- Thu, 17 Dec 2026 10:57:01 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:57:01 +0000
-In-Reply-To: <20261217131140.84093-1-sieberf@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNFW978F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F36E81F000D9;
+	Thu, 17 Dec 2026 18:57:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797533859;
+	bh=SW54VRKgWle8JWFmtFma+ELy417oxA7Oiaq1WPLMCqY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MNFW978FiERfcIZ8GmYHDs2WQ2TH+/t5KgOh1x7ikhRdKnyDuC4Qp34reul6jf4VW
+	 VkeT3yOsVMzrmvAI4wmeP+LZ7tB1T3jHAZh18NgcSEHcBsNWLFUC2Z5dFl6WAtOZhL
+	 M7L2Hd6ptyyc166CCmD7dXCGQIwgBjFJ6NYi49X09ObDmY7igMFxkv7wFQigAjl3wz
+	 OkvFc/zo4GM6UklremV81Ma4y4yZjUrcNyLPo81dWylHZ+vqPggP73SAKA/UbA4v/i
+	 bAMB1VMcaSOB2BNNcX0TUzXRujUKsQJfCv9GfrzwAhV3D8VqTUq0cJJYAhVqfKUO7n
+	 MeLhuahbUty3Q==
+Message-ID: <sashiko-outbox-275965@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 7/8] selftests/futex: Wait for the waiter to block in
+ futex_wait and futex_waitv
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261217184253.949709-8-mathieu.desnoyers@efficios.com>
+References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
+ <20261217184253.949709-8-mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,38 +60,95 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217131140.84093-1-sieberf@amazon.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217185701.1397594-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI: pciehp: Power on an occupied slot whose power
- control reads off
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Fernand Sieber <sieberf@amazon.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Shuai Xue <xueshuai@linux.alibaba.com>, 
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	nh-open-source@amazon.com, Hendrik Borghorst <hborghor@amazon.de>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 18:57:38 +0000
 
-Hey Fernand,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] selftests/futex: duplicate waiter sync in futex_wake_blocked()
+- [Low] selftests/futex: early timeout truncation in
+  futex_wake_blocked()
+--
 
-On Thu, 17 Dec 2026 15:11:40 +0200, Fernand Sieber wrote:
-> If the platform hands over such a slot with Power Controller Control
-> set to off, nothing ever writes it on.  A later removal request then
-> skips device teardown because __pciehp_disable_slot() refuses to proceed
-> when the power controller already reads off.
+commit 026dd2ca7c8f7b407fde68ff8d39210b3dc9b0b2
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-Syncing PCC and PWR_IND_ON for populated slots handed over with power
-control off makes sense, especially since PCIe r7.0 7.5.3.10 leaves PCC
-without a defined default value after link reset.
+selftests/futex: Wait for the waiter to block in futex_wait and futex_waitv
 
-As Sashiko noted, though, checking ctrl->state == ON_STATE alone isn't
-safe if the card was pulled, the MRL is open, or SLTCTL reads 0xffff
-(poweron = 0) at probe, and PCI_EXP_SLTSTA needs clearing after the
-POWER_CTRL() writes so latched DLLSC/PDC/CC doesn't hit
-pcie_init_notification(). Also worth checking __pciehp_disable_slot(),
-which still leaves enumerated devices stranded whenever PCC reads off.
+This commit adds a futex_wake_blocked() polling helper and updates the
+futex_wait and futex_waitv selftests to use it instead of a fixed 10ms
+sleep, while also joining the waiter thread in futex_waitv.
 
-Thanks,
-Priyank
+> diff --git a/tools/testing/selftests/futex/include/futextest.h b/tools/te=
+sting/selftests/futex/include/futextest.h
+> index df33f31d69940..bc76b5a2dbadc 100644
+> --- a/tools/testing/selftests/futex/include/futextest.h
+> +++ b/tools/testing/selftests/futex/include/futextest.h
+
+[ ... ]
+
+> @@ -118,6 +119,34 @@ futex_wake(futex_t *uaddr, int nr_wake, int opflags)
+>  	return futex(uaddr, FUTEX_WAKE, nr_wake, NULL, NULL, 0, opflags);
+>  }
+> =20
+> +/**
+> + * futex_wake_blocked() - wake one task once it is blocked on uaddr
+> + * @timeout_ms:	how long to wait for a task to block, in milliseconds
+> + *
+> + * A thread that was just started may not be blocked on uaddr yet. Call
+> + * futex_wake() every millisecond until it wakes a task or fails, or unt=
+il
+> + * @timeout_ms have passed on CLOCK_MONOTONIC. Return 1 if it woke a tas=
+k,
+> + * 0 on timeout, or -1 with errno set.
+> + */
+> +static inline int
+> +futex_wake_blocked(futex_t *uaddr, int opflags, int timeout_ms)
+> +{
+
+[Severity: Low]
+Could futex_wait.c and futex_waitv.c reuse the existing helpers in
+tools/testing/selftests/futex/include/futex_thread.h instead of adding
+futex_wake_blocked()?
+
+Commit 6c4a1b972643 ("selftests/futex: Provide thread creation and
+synchronization helpers") added futex_thread_create(),
+futex_wait_for_thread(), and futex_thread_destroy() for this pattern.
+
+Both futex_wait() and futex_waitv() sleep in kernel functions whose wchan
+starts with "futex", and futex_thread_destroy() already calls
+pthread_join().  Extending futex_thread.h to allow a longer timeout on
+loaded systems would avoid maintaining a second polling helper.
+
+> +	struct timespec start, now;
+> +	int res;
+> +
+> +	clock_gettime(CLOCK_MONOTONIC, &start);
+> +	for (;;) {
+> +		res =3D futex_wake(uaddr, 1, opflags);
+> +		if (res)
+> +			return res;
+> +		clock_gettime(CLOCK_MONOTONIC, &now);
+> +		if ((now.tv_sec - start.tv_sec) * 1000 +
+> +		    (now.tv_nsec - start.tv_nsec) / 1000000 >=3D timeout_ms)
+> +			return res;
+> +		usleep(1000);
+> +	}
+> +}
+
+[Severity: Low]
+Can this timeout check return early when now.tv_nsec is less than
+start.tv_nsec?
+
+In C, signed integer division truncates toward zero, so a negative
+(now.tv_nsec - start.tv_nsec) / 1000000 overcounts elapsed time by up to
+1 ms.  For example, with start { 10, 500000001 } and now { 15, 500000000 }
+(4999.999999 ms elapsed), it evaluates to 5000 + 0 >=3D 5000 and returns 0.
+
+A caller passing timeout_ms =3D 1 can time out after 1 ns without sleeping.
+Computing elapsed time in 64-bit nanoseconds or precomputing a normalized
+deadline timespec avoids the truncation.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184253.9497=
+09-1-mathieu.desnoyers@efficios.com?part=3D7
