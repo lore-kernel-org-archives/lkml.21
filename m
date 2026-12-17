@@ -1,101 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797528199;
-	b=yReZNIWGwWpzH5REKiJGgzG3GE5zAP4r+FB+Rul/GEXB4CTJp8T1qgvkXL13PMSiuyn7
-	 jMLvqSx16fsxcc43sGYmNuE3twJLYwdJlC++y+4IJgR0vqkklnu+Td+k+pL0TuQhPpK8D
-	 JUQ8898jhzjgwU3QXwKJIcRF5He4mATWXxI1kYmZ3r0qXmhFCkioEabEALxOPt1BtyKeX
-	 AxHKTNludekcQDDqiZLKB31NmkCmpu3k0d5x+qTtKAeyKjEOm1mdu1CpjombjX6wZGP0y
-	 8EbtJWVMHAuoACTuanjjtvTg1SffacjCH3OYQZPqDefznYBWvsfv30P55fnWDntRTPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528199;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797528246;
+	b=4HB3L6Tg7CR/BsI9L7tQnD15wZUkSLkyNBdZ9A4UBcD0x/zThwlZ1n9B5kY5XcA3bGNZ
+	 2rDsCpUQwsxf0p/KUUGFrAd3yGpXMpVNXtoYXmQveHzuGOn/gqi4KRI2p+X4e76YD6QWX
+	 oZjWSO+CISlrHvL6KSXbZSpsbcRt+GQrtHmVHX0Uz9BKMW+Eab1hiJUtAsj7wjSPaQzEK
+	 wCnpZE44XM7Yo0s4Sded/rUNRV+jx1cTMS3zSzB8gfonCYu4++6qvUgxBjG+hr+NGcMEm
+	 MsHBd9co6VFoH/ZOrknbEYmy561XCsi3llHQW/yXlpl0VvNzo6J/wIbzuJFdKgCwBZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528246;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rdv7lzPUJX60V10LaS3ZJtaxrxHA+eVVRMKSsqau/kg=;
-	b=UbpnbDF+ikqiadZl5L/hDgVZ8qUzHRJh3eN3VwLk3WthPNbsKNrUm+9fXVk+5E2+IWK3
-	 wvGnsKxWIjQTd6xUQP039O1cJjfkxsGdRbrHBLQrc9SvdtVBgLhKS/r+9keWO3UT2+h2O
-	 lv/SB10BFxY3VBKpX/dEAUgfKV2z79YUZSYqwujJbeLNmikORVtF4SuUjKmxsg3bdZRD2
-	 GOCoSqgGk0Mg+P8uXdiIGe86t8Bg8SsmrAmaaQF0pz93n30DKJcVdgOE5gxXr4FZCFSnI
-	 VyeT81qVhwVIEhO/T3oayCKqi9DC6hkAkvStRy6k9FOe8nD++ALhqzWBNR8UKMvkybg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iWJNezbh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=IMFdCe5KUFwcbMq+2r/UDZ6yoFY8EkHdgZ2lsD3umW8=;
+	b=AMVipBnXH2AUl97ZBxiAIbVu3J+tB05z7u/mhxhUesdnHETJ6+UQyubEyYt+IG13BSqJ
+	 S+HKdYa6c8MS0QwprUFrr0gB86BSe4UTbCv2Lt5+fR3L5ziDPWGiI0zqv5/SzVonn9yPQ
+	 F7VuybKENGS8y+QJgP+oVRqz3BXA7N9H4dOnFpnPz8yD0IPXl+GY6yn1hzWqn1HlvoANJ
+	 6bHwHmXvg+5cxMVi8rY6Csy8BoZzPdpPd9mpf/r6jGWImFKIouF2pXb1YMfkUgaNsfZ+x
+	 Ggy60yIG3S32Fn06l2gX13F/FJG+4/1n6+KYelb6aIqn+Et+mliK//v8Uey6Xe3dQog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Nublv0g9;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE305606A686
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:23:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE305606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6427606A68F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:24:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6427606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iWJNezbh
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c567aacc198so177806666b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:23:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797528197; cv=none;
-        d=google.com; s=arc-20260327;
-        b=O+lAH04QUkRyejDcWOoR+55IDMvUC9eJjYENQf3q0JGF4WNfQkKP+dNf1fDTXxw/mw
-         gOTpeTnnD82sv5dcXR9nJrAvUU71D7BBzAXNBg+ap1axyNv05i8coxhmfuZtaUopwVEm
-         EgmSDYtyTgEYmT7vyTNXpmrtB/Ohz6fLZ01/GrVplOgZKxqrKvoU5fp0C1Bd3iCfmk75
-         KIVdPia1Q76A3rkEnUVIVce2MlqQwCVG6w4XWzR/cHXygZSHPlavZwTkrFniGwSF4iMf
-         WWXsP2xaCE9+GwYgEnKqrTrI6xFndKOLgfBczKHhW/ziJQ9K9EWs+2co1Kqr7QAGBfsS
-         Ymhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rdv7lzPUJX60V10LaS3ZJtaxrxHA+eVVRMKSsqau/kg=;
-        fh=bJm++UxC331a7J+yfcLQyccacwej27Jv7T+Q8Yz050o=;
-        b=TgQD9JuRNvIOBGP29I56R7/sDC3pMV+XwzwSxKZRYEHKR1hCs0wii2oJzRb93cgiOI
-         wEpYKlx7Eyjs0Wvu0hLmpHaxiLIuurgotl8M/frdh0KJ49wYqHDa9ogJXkxP8JJw4csm
-         ALtS0rC8xEcTghDUDVFUxubWVzboAc7ys6lo6vpdFURM8sI46XA3vbusjIgAqCUHQe+f
-         dId7GMoaA4tpiUChmeNUGuMd4FvjjFt6ZbbBPVBNntM76USlwdJX9a9GVD3nSUrpbjXt
-         OFNYwB5GsEzfxNYqgdKbjVpGXJ4P3jqycYa28xebVT6RmddugauPeIzMPsEf1PKDgfOP
-         4BOA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Nublv0g9
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso790574f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:24:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797528197; x=1798132997; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rdv7lzPUJX60V10LaS3ZJtaxrxHA+eVVRMKSsqau/kg=;
-        b=iWJNezbh0Q0PvA8zA2noJUwYbn8mRu8pLxW+NzjK0gXePThvq/ml1BZ6YmoAHjbexI
-         qSGms+OTKbc5nEdXKa8q6UyrjBVP0uQYXSY2A9DhpHeh/WSeAtl4bNM5mj//zivXWSDb
-         v57JnT10AEbfdS22ZQlt8CDCIibk9EB/PCiqMI1AS8yvFXGwfhRuEfESY3kzH9LNpJ4G
-         DoDnpNnIT6HdDPjnTdBBeZpBJkFhy6ilpFGnk+4z9Sd77uIFpIXxi2eemWrxEHcUYzGE
-         GisJepWoUX9+W+kw0UQ+GYWCVRKmAI5iUxDUH54XYeLQ4Z8vrs3Hpv9iUDNzHr6mttu8
-         hpXQ==
+        d=9elements.com; s=google; t=1797528243; x=1798133043; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IMFdCe5KUFwcbMq+2r/UDZ6yoFY8EkHdgZ2lsD3umW8=;
+        b=Nublv0g9b8wg8lhoIZE1zkkD4mdRnHWvPT0dvZ6uJN9icTqQGybamT0uBuctkYZA3S
+         DhSWi/AfmhJ8VIcFUMUBEjkYxIbgY94nykQpzr69z4I7lNaGsn+3twfukZ7JfetR37pb
+         blLHns2RyrZKHtVeCo0CA/sW5gwmqfRN6isZKudhUdXpk0ZT31w4LRq8cnjHgPeYoj03
+         +LD3ReSATEuCWIbcd1fyxtAgkpSYduuR0H6ZsuKjTLn8G8t46TOIYMb/766zH0KIqI0Z
+         zWM5Uf8SPkvkoNjfZYaNcElkotGgaTIlrep1OBM+0KYeroSfYR0RkY5/P6UBG59gTGpl
+         46aw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528197; x=1798132997;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797528243; x=1798133043;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rdv7lzPUJX60V10LaS3ZJtaxrxHA+eVVRMKSsqau/kg=;
-        b=P9Q5wDZ1RqLqMaav1BWgA8rj+c0wMuIR3IbYX8knuBF4J/y54Ye8C2uVNARRNdj+gc
-         iTlZOVUkXaulanLIJKQQeCPS+WDmFA781SoJYsnCJtGjha7/gZvqtPKbadPQgSAZnJR+
-         G04T7/U/8hRFW/2zL6UQ83ctRHok+XR8lBwG3le2qGpw9NYkPlOC2YBrZdpB87r4viiy
-         yOpv8GpAdWjrGuQurJm6iy6f68HiEPSl2Mg0JZie9EAwkvXXvw7WIkzhH3f9Y76NrSic
-         VMyIT3M0EZPTcCDgbO8H0cLQpeWzP2s9y96czswnvdEP1PWGc8bmZqRRBuhTJrK4TRKQ
-         +5CA==
-X-Forwarded-Encrypted: i=1; AL+hErFxZHnTBUlcwSX7iwMjJWnrJOxYO7E8izkmUPCgCmki2iOdpjCm0+NUqoCTyvfIXS/NDmHKw4ccsjIqzB0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAEyAE3gVeNdc7rBe46pgUB80+KVR8DoQbvcH4332f2jBhrYos
-	r3WkVwt1SyDZbKNqXfy7EEseb/aOVGwn+DJGP4M0sOuYokB9GlDsxoydAiH0ayFu9ARYTQEU2h4
-	rA4yhpz1uVjR64g7BHf1raZFz5YxPLcI=
-X-Gm-Gg: AZFdTZe5LJPbBYHavkGfePwohpI5BukCkIMNn5M9+h+RCOYuLv6wmqMB715ZO7oO9pD
-	asgvyTlvbNAk09yIIA4nt8xPSjyA1o3DYffmKb7orTC43Is9SbUMewLbAtU85bsIo1iP795+lfK
-	vr3B7XRYVbivLGEaE5jSTXefWoQQGB5OIDyuP3zqFDvcDKQshxAbl+W1xMSkoLNuk3znf34zmcR
-	KXdgupgOs4dkYnP3Z8+UYN3rcPVMX+mdfFSfhXMRBlhrWD9tvqWGtxsdRaePg0kwSjwtnrZ+gBY
-	WXsmZMvKYaWffzKm/8/yufRpf0nnAJPHaN525bFmrkA0IVKOPvWZOj/EEoJvUAsXLiNhTiWMsKB
-	HiojEwozUQQbLWxLuo4UvApSMX26rbwvFllT8WYBpkY1zV5PuHxRv6Yl6EHl2+PlZJxV3Vjfs04
-	Arj9M=
-X-Received: by 2002:a17:907:6b05:b0:c56:af30:98f1 with SMTP id
- a640c23a62f3a-c56af30994fmr177234066b.14.1797528196912; Thu, 17 Dec 2026
- 09:23:16 -0800 (PST)
+        bh=IMFdCe5KUFwcbMq+2r/UDZ6yoFY8EkHdgZ2lsD3umW8=;
+        b=2v+Q1OIHMUUW9eU8nt+eDHqYDfxBz8ot12cSzSL909zsNGhsYFekyZ0UzyXRDhqdwQ
+         RF3GtAFGF3cVWRHbegI622GfZpWzUEaBGDsVzinbbjcah2mThSrwhRT5DIZ6sEe6nbi8
+         8gSiQcySKO9f6ONsDXVUS2XG4YjSqeUtllXlBZmaK5yCO49JBxz/TQJbhcAan0qDlT+l
+         8zaDoM8HqAr5LQmbSLppsE6fkE5opkk77CWd1Z4CpZeSIuZcCodFrqYkEBOX4JbFvVxc
+         yakdkzPTZcR0G+xxLgic8zS/i9QqxwJe703uzI/DnVLVOGhA+5t+M7Ug6ikZ4bXZ16l+
+         Cf6Q==
+X-Forwarded-Encrypted: i=1; AL+hErGm+NMpJ3oWe4mICf1NW3gojlrCnqcQn93GcWtfQRtCyJrdBqBBkh0v/HHn1SWW+aPPCiALcIekEaogB1g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgo3WeWaCkCmDPste9umhrH0EQhotYt/KaN8hBeeYVOEvm9k66
+	BP7FN3QUCA4s19w/aWpxPidfsB72n9dV0mdPINqxYvJ69TmfYHhsCNh/2IJXd7WinsIINgZ9+WR
+	eWt5u9g==
+X-Gm-Gg: AZFdTZewwER7aTZGvSOabP69+U1Dx6nCAcPAYnhOJ7SxfIieG1lgvt1cH3+SnGO8XwW
+	YaLhqcGVtdNUEIJ9drolegLpy0kReCGLCF5URo4IIl10wCJQhgIqhElFkVfYZhnawygr8Jcu7ik
+	MgtFJkdhp6sF+r4SkMtLY1FE3IEjS5g1fiDHG2B0sMOpkNGlruSZLuuneYMq1LVrV6eZcwWEPnU
+	/PmVLp9eTRyyp89AfVLwOy+nVfD5KNc96e1IhUVp0NozUBAk8tT/MLB8tV3NG/JlcqTXwiVDX1n
+	sWVuq75F5hUrp8LBXTQRCCMAgFSXdClNqEuEOvw4XToCXiD19xbb92uOnFX0zi3awE6bxjWU1HI
+	ec9KJdkC4B0RgnvelZ6Evu/b4rKFK/cCWfI/5KXfbCQpXwDUBRAwtZGrXW23dSTnFnyKXkddtvF
+	PPH88W1loEpmFA35oPaSzJpdlBzMZ8poR5eLOsy2qVQeR/clXewqp2ZpYe6EJ2vbJqzTIRgrB8f
+	5oVT2Lx3RVhkaMpEO/BYYcUxgfk5lcRXkMsCbKoDeJ7yTTwpfto2Vk4DKJ4D8c2bS1l5JEcx3JD
+	GmuvKu4sqTkQueyTiYd3WRKfvIyXKcTbLjE4fBPEmmqzMEsnhB6UFmaGvLvC
+X-Received: by 2002:a05:600c:5397:b0:4bd:980f:53c0 with SMTP id 5b1f17b1804b1-4bd9e0d589fmr42681735e9.26.1797528243335;
+        Thu, 17 Dec 2026 09:24:03 -0800 (PST)
+Received: from [127.0.0.2] ([151.241.171.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3712e39sm3531625e9.5.2026.12.17.09.24.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:24:03 -0800 (PST)
+From: Michal Gorlas <michal.gorlas@9elements.com>
+Date: Thu, 17 Dec 2026 18:23:36 +0100
+Subject: [PATCH net-next v4 1/6] dt-bindings: reset: add HPE GXP reset
+ controller
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,103 +94,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217113808.16536-1-zakinko@snowrabbit.org>
- <39870f9de27903fdb6a6731ad691ba0e6e4ad33b.camel@kernel.org>
- <20261218-acl-reply-jlayton-1@snowrabbit.org> <CALWcw=EWkgPGdg2tAU9Egj=3XP8awv8G6jf-BsfGwUGkX3AUvA@mail.gmail.com>
- <7307fe2f-22b4-48cd-8e89-53cfb8110aef@app.fastmail.com>
-In-Reply-To: <7307fe2f-22b4-48cd-8e89-53cfb8110aef@app.fastmail.com>
-From: Takeshi Nishimura <takeshi.nishimura.linux@gmail.com>
-Date: Thu, 17 Dec 2026 18:22:39 +0100
-X-Gm-Features: Aa3M54o8MYEXXdCNmjKtWEDlDAj_wiFISJFag77vDPkmQznbyPKiAyZt8oTR-3Q
-Message-ID: <CALWcw=FuF3h1dGqKZXmRU5QACzFxzTrt_9BjJdBhT3P66q7FCg@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/3] NFSv4 ACLs between filesystems and nfsd
-To: Chuck Lever <cel@kernel.org>
-Cc: Showta Ishizaki <zakinko@snowrabbit.org>, Jeff Layton <jlayton@kernel.org>, 
-	linux-nfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, NeilBrown <neil@brown.name>, 
-	Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
-	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
-	Andreas Gruenbacher <agruenba@redhat.com>, "J. Bruce Fields" <bfields@fieldses.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-umac-v4-1-5b09ed224277@9elements.com>
+References: <20261217-umac-v4-0-5b09ed224277@9elements.com>
+In-Reply-To: <20261217-umac-v4-0-5b09ed224277@9elements.com>
+To: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Heiner Kallweit <hkallweit1@gmail.com>, 
+ Po-Yu Chuang <ratbert@faraday-tech.com>, 
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1617;
+ i=michal.gorlas@9elements.com; h=from:subject:message-id;
+ bh=2vymrweYYqssmaWrZsZxGrsTkR13twRcRwSpxxa1oHQ=;
+ b=owEBbQKS/ZANAwAKAWKaksyA3pPLAcsmYgBrJBqkeLE1xjFB1kd2tYZZSShFWTx1vkeZdQCSx
+ UB8U6D61KGJAjMEAAEKAB0WIQTgoC0bQQLz7jVH2W9impLMgN6TywUCayQapAAKCRBimpLMgN6T
+ yzWbD/4+dRW8dlAIIZgFZQqeDJ/v4+QlCwfrh8cevPNgGQcyP97oIjFcxZJSLX/Qa2vCA/hM27a
+ XB8XLcUbfgoDq9wwECx6DKM+eGh5HsnH+9QeaauOv0s4irBtl22CgNwic4BxnN2Uy0INuaRvG0d
+ 7ioWS1BKnt5tYnjhcQdOpbH4oKli0ezPNdL7dDwi9gmOFZV2FGDQnoZNLJ5PDBC9BWhaj8xOC11
+ smDZsFrWZRB/0YkuP112gn2I5DEeBdVojBkDOkKmmhSqohzXUloM6kGmMbc9a1GySM/RTNbYX4v
+ ATs38whu6m3dESD3rANbUEgzQFVsZ1STr3Z1n1Ojooz+5Croa4XQlAwHa1rubG50wlOmJFVsaGE
+ Jfr4Pf70PcgOjIj0eP2yABK8+MY6jwMX3nkWYWGHaerYARagbVeNQA+h/X6MXiDbC1NTC/1kfJU
+ nuBvi/NSZKzonmJxXsLNIyG/fRBdKKuOLFwtOyzzN5hrpcRtvQ4pMgh1bNhl8QCm1vpoWFR4GKi
+ ocJ0YzBtGYwMZeiI0LN8ZhLOi/KfIwP+0VygEs19kBz5MW5r4cOFLlOK5XxFObxA1/Fb0YxfYqP
+ s5VwSQSrrcpNFdQfzzAR1AzWG+cZnCUlzDoKFvXNpi4lhH87pyPgFqyEnmSZro8mzNaZsztg13E
+ rvf0HtnqODtdgHQ==
+X-Developer-Key: i=michal.gorlas@9elements.com; a=openpgp;
+ fpr=B4EB74EA41969D1140A4D1791596726986433F8C
 
-On Thu, Dec 17, 2026 at 6:17=E2=80=AFPM Chuck Lever <cel@kernel.org> wrote:
->
->
->
-> On Thu, Dec 17, 2026, at 12:04 PM, Takeshi Nishimura wrote:
-> > On Thu, Dec 17, 2026 at 5:41=E2=80=AFPM Showta Ishizaki <zakinko@snowra=
-bbit.org> wrote:
-> >>
-> >> On Thu, 2026-12-17 at 14:46 +0000, Jeff Layton wrote:
-> >> > It might be more palatable to do this with export_operations instead=
- of
-> >> > inode_operations. This mainly be of interest to nfsd anyway.
-> >>
-> >> Thank you for reading it. For these three patches on their own, I thin=
-k
-> >> you are right: nfsd is the only caller, and an export operation would =
-do.
-> >>
-> >> I went with inode operations because of what I would like to send afte=
-r
-> >> this. One part has the VFS present system.nfs4_acl and its dacl and sa=
-cl
-> >> siblings from the same operations, so a local nfs4_getfacl sees what a
-> >> client sees. The other has setattr_prepare() ask the filesystem, rathe=
-r
-> >> than the owner check, whether a chmod or chown is allowed when its ACL
-> >> says so. AFS-style directory ACLs are the case I have in front of me:
-> >> there a writer of the directory may chmod a file it does not own. Both
-> >> need the inode, not the export.
-> >>
-> >> If you would rather keep it to nfsd until those are worth discussing, =
-I
-> >> can rework this round around export_operations.
-> >>
-> >> > Quite a few sashiko comments on this, fwiw. You should probably have=
- a
-> >> > look.
-> >>
-> >> Thanks, I am going through them. Some are real, the ACL cache on the
-> >> client in particular, and I will fix those before the next posting.
-> >>
-> >> > The main question I have is what your use case is. What are you
-> >> > planning to do with this?
-> >> >
-> >> > Are you reexporting NFS from a 3rd party server with nfsd and want t=
-o
-> >> > pass through native v4 ACLs? Or are you doing this to get access to
-> >> > native v4 acls with an out-of-tree filesystem like ZFS?
-> >>
-> >> The second. What I want is ZFS with its native ACLs exported by nfsd,
->
-> A similar mechanism has already been proposed:
->
-> https://lore.kernel.org/linux-nfs/20260224192438.25351-1-snitzer@kernel.o=
-rg/
->
-> And NAK'd:
->
-> https://lore.kernel.org/linux-nfs/abAb8NYJECfXkRLg@infradead.org/
->
-> I don't necessarily agree that Linux NFSD is better off without an NFSv4
-> ACL bypass, but a NAK is a NAK.
->
->
-> > Please add Linux NTFS here too.
->
-> Please do not add NTFS. As far as I am aware, Windows ACLs are not
-> compatible with NFSv4 ACLs. Adding NTFS here would make this mechanism
-> more complex and wouldn't fix the ACL rewriting needed to make that
-> work anyway.
+Add bindings for the HPE GXP SoC reset controller. Consists
+of a single register which holds one reset line per bit. A
+line is asserted while its bit is set. The reset controller
+is a standalone device on AHB bus of the GXP SoC.
 
-NFSv4 ACLs are based on WinNT ACLs, with intentional compatibility in
-both directions.
-SAMBA even has a NFSv4 ACL module which does SID2nfs_owner and
-nfs_owner2SID translation and then passes the ACL through.
---=20
-Internationalization&localization dev / =E5=A4=A7=E9=98=AA=E5=A4=A7=E5=AD=
-=A6
-Takeshi Nishimura <takeshi.nishimura.linux@gmail.com>
+Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
+---
+ .../devicetree/bindings/reset/hpe,gxp-reset.yaml   | 40 ++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+new file mode 100644
+index 000000000000..715e26f8fe41
+--- /dev/null
++++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+@@ -0,0 +1,40 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/reset/hpe,gxp-reset.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: HPE GXP Reset controller
++
++maintainers:
++  - Michal Gorlas <michal.gorlas@9elements.com>
++
++description: |
++  Reset controller of the HPE GXP SoC. The register holds one reset
++  line per bit. A line is asserted while the bit is set.
++
++properties:
++  compatible:
++    const: hpe,gxp-reset
++
++  reg:
++    maxItems: 1
++
++  '#reset-cells':
++    const: 1
++    description: Bit number of the reset line.
++
++required:
++  - compatible
++  - reg
++  - '#reset-cells'
++
++additionalProperties: false
++
++examples:
++  - |
++    reset-controller@c00000c0 {
++        compatible = "hpe,gxp-reset";
++        reg = <0xc00000c0 0x4>;
++        #reset-cells = <1>;
++    };
+
+-- 
+2.56.1
+
