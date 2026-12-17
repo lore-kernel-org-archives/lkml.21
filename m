@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797467870;
-	b=4awFnJBvb1U6dbNp8JEKFSqv+iwya9NY8rEA8/RvO7pktlw0YgB7guRznjqNxtKKVZGF
-	 9e4ESQoyBmXNelIgg12CrvRUQp8BTCR6PXm1ludB8RJ8zWpFsWZ86OuoTXQluX67cAvUC
-	 63lbLnAg4JR3gLzGKtn93tjg2WOP48ptCp2Fl81dkrIWVOMLF6Qt45yeac9pMvj/uNvtX
-	 dJ6Pcs2HHEyFYk8/8teb5WLKuOJncRmevSJiw4vCnPcNkkZV/IK7cpMIGQKu9GO+uWzFj
-	 DHTfE6vHmmM2Z5e4ReynJA1kvQDZY2jrwp0ERdRPUtmuwlbaMzLi96Q+ehkoSbdmXUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797467870;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=71+RU2YAAtyqi7rnOx+U0N0gUOg+FZ/B494RYk5bbnI=;
-	b=N3i5/0O9pih+YQfIppiIxdoOXiXxTH1IHnJBsCFG4MH3VvW50f3LFlJvYZ0PpZWFueYX
-	 Z9rKhB1bnIG9w0xQDYVTbIV19ckflrvHn403iWZub8c8NJpAVsIgANWpKK08auLkIXAOh
-	 dUt7BzucIgUm9NWgDLwIZoptQzjy7vdMyI+xh6ytMTBaGdpNl9BY0xJs1qD4yCU6my9I0
-	 8UUi93TBS1FdHxh+EUKDiBzbQ0C/0t9uKJsuKzTaKkJv1rkE3eiESF6vSSR5/r/ARjYO+
-	 iqvLE7qpkV8K+o4SsQS5ZjHW2RqrzTxjuftnEeWmiAlZsn3u8zGlljsO3/Dp55qWdMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=AZ4K4wMO;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797467887;
+	b=nBB1MpVwa9zJzj4OnWkGFOh5tgGnl5s8r9j7RxbQjxRK+iIDG+cPl1La3UMb7+iBqRbc
+	 s+2yCXYUPAPS/WNcGLHjBB9HlTpeHtzNOv0nbP3C/yq3ocpRUHbWyxf3zc9oeIDRzNW0a
+	 xvPP+0JoQkRmwN/FkEUmRTfdjKwmUQ7huC7cgcJMiLfsdjpUilOGTUkjl+oJPvjUAlhp7
+	 VoLmbBHTnnEskZ1W4rVxMMhBHsRp1AaJJ1HVIkNGtOkcvbRQGAQ2Re5EGUzQNxU+rPYY3
+	 XcGdjzU6qC/zYupufF8B4vOoAtugoCzYpIs/olcXGZWIFbaO0nIGmYw92TlDXJpb2Yw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467887;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ASLdzMsbQeVAZ6y1qCsG+YBshruKBe/U28o3KpRBMpw=;
+	b=2+EhBQ9d7M7Yh4pLlKh/vs4kuoIYFnrvpUa+wBWO6TCEvxoFw5/BCMPzYGt1Otq7+j0t
+	 Vj7vAUYWHSroUG0bbc6X1kl+ABjfMDo5bqvLGVipXNdF0lbjJ1Y0PMSwEpZ61G8Y0COg7
+	 yOOPS0UPoV8EWnVseHueCMoFAMDeaVy6R0yogK2DS0gs9xIzUviX9uODDcEMoRgYUbt5/
+	 Y3oh5GQEiWCd0D6Q+/mGdkj79ljEk20Roaz7d6nZ98AhcpuyQ9C0Ya+iRn9a/QMCWWVzR
+	 WSrvL61z3Rsk7wvKgmJNxNWSBkDZD3rDVHwRe3CaMU0yK+TmO+17AOn9ab1FgvbK9SA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C6L+OovO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC096606A322;
+	Thu, 17 Dec 2026 00:38:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C6L+OovO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797467886;
+	b=DqyP31XjH8ePrx7tRcvcH3aEXuWHclfpSRu0/HP1XOLhUo0KaoQs+irR3rY2fKU9aLDK
+	 mL8lPKMwq8djzaBk1slv6F6knOdIICww6q17nAgGWNXbWMN119hGmjHiIE2iZ1Qu2BiVj
+	 rhG9qMAw+JjD9dqb9qpRvoqE+kfufbJVbhT/DijDaqTnNrIXqGJDKHTMBWRk22i18Pvqu
+	 7d1JeMIp4YG4pGwEutdh8xYC5cRtGybn4eR8ek8fjIEF/O2lQvzERPLhG3ocj8z1dcf6n
+	 Xk++fcLYdFwNvk/i9oLHDFuHffD2UggQSEKWD5MblDLOHjanZfmMsqjVD9uzqD+SoIQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797467886;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ASLdzMsbQeVAZ6y1qCsG+YBshruKBe/U28o3KpRBMpw=;
+	b=fLwNDc3EElx2eW1YHX3NcqmhBIHdCD6K7V86+8yETZegxc8yHaFWg4tAP4wvP4i4MTUK
+	 FJZgx0+liBHr85oxsc2kF8mPNHus391NLT+BuSx2s5EP0w4cipREoLwQF+aAniipt/6eI
+	 1NXXQUmyhjJmTw3h6CpdduS5cFR7RzeYSGHYImj2rvIHW5JM3WZaiv7Oy8+Jtwf88YgSg
+	 IdrvDuC9bm9085SRs6DTetk5tousv8BgVnC/19YblrQOeygwKjMr/v3u6SOtRZhWiWba3
+	 wV+StQR1WKP1IRj7V3lNFaBvcHUTDUmW6D1DE7Uy3NlLfm0eviHsmMoqwNQV6VpCatQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B79606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:37:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88B79606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=AZ4K4wMO
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so2030465e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:37:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797467868; x=1798072668; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=71+RU2YAAtyqi7rnOx+U0N0gUOg+FZ/B494RYk5bbnI=;
-        b=AZ4K4wMOeXi1EwmVTfio9DhVorQOTs+sRMo5IrVTYolpGC9beA6kik+1VKnCoFBisg
-         FqOxngY6xnJ8/EdS09VNZ1Rd/Tep29FUME/t9SS/vjA2gD25tA4BScJlQciaDxF9/W+W
-         HgnoGRAujMCafZ2AC/Pl4pm6wWyXmJ8EK2s9/p4oZd3aZCKhVuT3xeA1hXl7jNkJ47Gp
-         kc1O/mJrLNTN64janyhda8JR/z0/WSpcSN95JJDi/vFGXLi7xY3u0wM59Uk8//SinCDv
-         ApxdrudxnlsxsscGapJ2Z8Upp+r4DUl10lR5qZzgD+zG6OTIk/YfibwJIcWPxnNl0Rx+
-         +/yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797467868; x=1798072668;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=71+RU2YAAtyqi7rnOx+U0N0gUOg+FZ/B494RYk5bbnI=;
-        b=pBNrEsRsfXnqwLRghDUPIlxNISUmlZbyX+Xkaz3BzLAVGgN57mP1Nv1aDuJqRZJvUA
-         XkUoepeyxJuK1ca3nHFMcwhfeL7IFkL/g9YX3G0QMUy2/jw6ocXYUv+6q7ZNBuccY27D
-         CzIcNNLMx6q94WdWAwjz7uVDfPp20JJGbbe2bNd5iaqJDFPd3/XWJ7yeAcVUvgPLoifr
-         RecYqmYyv54DV+/TXCkt7p2NKodFWJ9Y20wqZ+KRk/qVKKVcVnW/pIZ1pwycD9mXhwR1
-         zV6yk/XKqagdScqyOautgq5QeKfcl0g386XNayrGUUYttA+fauhAEdKUFLf7kJtzeDT7
-         kQrg==
-X-Forwarded-Encrypted: i=1; AL+hErGOXyLYydH5aZsa41nlm27KCP/5bB0uMJ6Ab2dB39Uf4yC/9GOluMTM3huJ4Q5X3PXQpKvAtTcvEYmGqfU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2UWiZH/CxqJiD+zUU88tOQXci5Lw8Td9T6YTVQMPB1JtQ40YQ
-	s7eWvihiaCq61l/Rhss0rKo6sOoRy8wUOx52p6xQMCZFs6P72LtG6bBpihZLI3szrT0=
-X-Gm-Gg: AZFdTZc2AN+LVxCazlBJjAfFDekr+JtylhgG0agFmuybi5ryiP1HIJiMTv1ouV6w8NJ
-	UCrelyIWc72q9c/Otaygf8shhp3/MlvarO9GwE2wfR3ScsFXPKbFL4J+svk2SCvZD2dJkKXiEA1
-	EXcDB0Naz+HRFjyJ4y0+2NCsDlbxBayO6c9r0+6Serj8BBZdYv4jamMIc+QImhTLnPwQKrjEpFN
-	poY2+JfaBwuH9QAFul2dfmS00hybWD7A9jvfcKreFBhrD9h6OHdnn/uz1KrX36BGK+Ff215xZ6r
-	VQ+zb/z03BxRq+AuAYkx/ymgXfy1kiGUMadnp9O1495EqdQIL/rz1xCh30aFdafSAsXkgPjFyaH
-	czNYRzs36nEaKLdoCesrNgumugNwDXhFAA5rCf2F8LRlnDQPJRfttEyTFcoGoO5EzqGHAXiLNwg
-	YQmSXky6mr/v21ozBg9hs2xff6KWWrckPCP7sTM0CQURVjrMe56Fy+n4204puasdQteL0UDJ6/b
-	3/KxaMbbNX6NErnbmytDm5/8mf5Dt6yt0cnXCXiHLg943Gdsx3Rj/EJAj6MrCDJ++P92RExMORl
-	qG0QlQBNNz2nShTIiOq2sIKRSZEPXZL2ETXWNObz4CIWsnQJp6UuZWiT15p9rr5OX5UPA1QRb41
-	dRio6RTWfoUI89TQeaTlBjvEO91RxDhRgW0mUTuXoc/UUvX959kgkm+v92hgWLfv/01dwFhJ9MM
-	p4xNSZAWc=
-X-Received: by 2002:a05:600c:3146:b0:4bd:8ecf:55b1 with SMTP id 5b1f17b1804b1-4bd9e0c02f9mr3397075e9.24.1797467868047;
-        Wed, 16 Dec 2026 16:37:48 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc6895sm58307435ad.64.2026.12.16.16.37.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 16:37:47 -0800 (PST)
-Message-ID: <12365d1c-8ae7-4ad0-8853-84711abefe32@clyso.com>
-Date: Thu, 17 Dec 2026 01:37:43 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 4090C1F01564;
+	Thu, 17 Dec 2026 00:38:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797467886;
+	bh=ASLdzMsbQeVAZ6y1qCsG+YBshruKBe/U28o3KpRBMpw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=C6L+OovOyjzHuNhvgSA6apCp8m06329EmU/uHqdsZZ0hwvb7/H8I2tk4Ure2o70WO
+	 haj5m1dyvdLglnOui2UNOjRgzYIdaV0qplBi+LGZrfIgawVXmC6ybp8f6NemAv/8/n
+	 z6taDh7MkN/ZVeJHxa6evkzmDlQdYRVTC6BUKGArb0qXc+KDHGX3ZX1FYzPheLkE9N
+	 FtkUnao9A+TipC9jrqqILs8i3+YEHJopF7xWovO2QnbLV/uMCTzd+8SvIflBBKD12W
+	 lq2Cusp9wxuOtWLLtEnERTOOJHCA600LeCNc+YR4Mm21TEbwBTuOd0JlsyLHLdjwQY
+	 SX+kxQtCUyl4w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BF1F8549B1;
+	Thu, 17 Dec 2026 00:38:05 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Thu, 17 Dec 2026 01:37:58 +0100
+Subject: [PATCH v4 1/3] ceph: stop writepages once nr_to_write is used up
+ again
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,54 +83,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] ceph: don't let a mapped write overwrite other
- clients' writes
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko
- <slava@dubeyko.com>, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261210-ceph-mmap-no-overwrite-v3-0-260336a2ba7d@clyso.com>
- <20261215132455.3651188-1-amarkuze@redhat.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261215132455.3651188-1-amarkuze@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-ceph-mmap-no-overwrite-v4-1-a672de671598@clyso.com>
+References: <20261217-ceph-mmap-no-overwrite-v4-0-a672de671598@clyso.com>
+In-Reply-To: <20261217-ceph-mmap-no-overwrite-v4-0-a672de671598@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797467882; l=2014;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=aHQljvRtIhlwm7qNfo7BcxaSttfV3i0ljYiTBdCuDNM=;
+ b=/V+8IJ0HEPhCvYH5493tH8YyFyYyBgVejhFhGUq81g5e1FcyzrNzMDTQBUT1Jv4XWEliwgqSc
+ DLXCYcT16jwDepNpME5q/637S/jzU6c5HlArST3qO7k2O61fsX73Yd5
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 Content-Transfer-Encoding: 7bit
 
-Hi Alex,
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Thanks a lot for the careful review.  I reproduced all of these on v3
-with injected delays/failures and a test module that pins the page and
-stores into it:
+has_writeback_done() has returned "done && index > end" since writepages
+was split into helpers, while the loop it replaced ran on "!done &&
+index <= end".  So setting ->done when wbc->nr_to_write is used up no
+longer stops a WB_SYNC_NONE writeback: it goes on to the end of the
+range, whatever chunk the flusher asked for, and holds up the
+writeback of the other inodes of the bdi meanwhile.
 
-- i_size: a pwrite() extending EOF into the last kept folio during a
-   head writeback lost its tail on the OSD, though fsync() returned 0.
-- Pinned folio: the WRITE sent live pages, so an intermediate store
-   through the pin ended up on the OSD.
-- Redirty before folio_end_writeback(): a second fsync() skipped the
-   folio and returned 0 without the store on the OSD.
-- Snapshot: the write fault spun in ceph_find_incompatible() with the
-   folio locked, and the unpin hung on that lock.
-- Op 0 of CMPEXT+WRITE: on v3's base a failed message allocation freed
-   a stale SPARSE_READ op (double kfree); testing zeroes r_ops now.
+Stop when either holds, as before.
 
-v4, rebased on testing and following shortly, fixes them as you
-suggested: the length comes from the size read under the folio lock; a
-pinned folio is compared, sent and taken into the copy from one image;
-a folio under writeback is waited for and rechecked, not skipped; a
-pinned folio whose older-context data is out moves to the current snap
-context, and ceph_find_incompatible() waits with the folio unlocked;
-the allocation hint and write metrics are added to the kept requests.
+Seen with the next patches of this series, whose writeback of folios
+stored to through a mapping in MIX is per object: B dirties one byte in
+each page of a 64 MiB file through a mapping while C has it open for
+writing, and the flusher writes it back (KASAN + lockdep kernel,
+writeback_single_inode trace events):
 
-Going over the kept path again found more of the same kind, all fixed
-in v4 and listed in its changelog, e.g. write() bytes that could look
-unchanged and were never sent, unsent runs dropped when another diff
-request failed, a retry redirty missed by fsync() and direct I/O, and
-evict() waiting for its own writeback.
+  |                  | Calls | Asked/call | Written/call |
+  |------------------|-------|------------|--------------|
+  | Without this fix |     1 |      13312 |        16384 |
+  | With it          |    16 |       1024 |   about 1054 |
 
-The tests for all of these pass on KASAN and release kernels, as do
-the earlier tests and fsx.
+(Calls of ->writepages; pages asked for in wbc->nr_to_write and written
+per call.  The chunk asked for is the flusher's, from its bandwidth
+estimate.)
+
+Plain writeback sends up to wsize per request and stops after such a
+request anyway, so there one call wrote about 25K pages with or without
+the fix, for a 256 MiB file and 13312 pages asked.
+
+Fixes: ce80b76dd327 ("ceph: introduce ceph_process_folio_batch() method")
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+ fs/ceph/addr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 66aeb41d0a73..4f9cc784a88d 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -1508,7 +1508,7 @@ int ceph_define_writeback_range(struct address_space *mapping,
+ static inline
+ bool has_writeback_done(struct ceph_writeback_ctl *ceph_wbc)
+ {
+-	return ceph_wbc->done && ceph_wbc->index > ceph_wbc->end;
++	return ceph_wbc->done || ceph_wbc->index > ceph_wbc->end;
+ }
+ 
+ static inline
+
+-- 
+2.53.0
 
 
-Thanks,
-Xiubo
