@@ -1,64 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.12.200.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543287;
-	b=nw3Zb+kqgasmcri03XABr8Sul4lcHsKpjpm7rDRuYj57ZsoeDm4JHZ0U0T31MfveUlau
-	 UTEZYwCuY1hZxIzmJw/nEkl0r3x/86RYXh+SLeVPKW6JH2Gi8lxRjr+QDAB7PbAkKUlZJ
-	 cNZIU/lJM/MldtUnJbKMVFuxJsOV5qVj8fsXnzwM2m2/1hF5+Fs+hXSPnf5zVe9NBiRQB
-	 o1/EdAtdt38C8OR/pVyXwAN4umVG9+yeBL+DGdthwHXlfv0NJqJR+njJn3ZAzitvt9V+Y
-	 nHPimQ5svIZ0J2G5pfc++MYI+DwFJYfPldgONk61rqiqvowwuOTH05rCjGcR7rPLpUA==
+	t=1797543439;
+	b=IJChvU6Wz4pmjqvxYEroJjMggSJLqhDb5VkKdvQAhTEEMgYQNwkS6/p+j60b1H3Gc0dD
+	 G0Nr8GwNLglbR0mnkrDw1EPuOIcJOBmDCAYzyGQMLU4skOYVOpMVDHkDPp/whWGpVYTzw
+	 xEnR8c9iY19Y/+/rqr5TLJVDTVX94ZMtv8m9NbRWgfqVx7VG+lWlqKbnfRsytA73GcZyQ
+	 OVTtxEhaCrO6gwGwdroylz2/QHQkvdqD+9j6neYcqBKkgj8f/HgLbtm+DruKcN6agCHqI
+	 NOR84aoH6oeZSFKndGrpRV8lBgB3gdNs4ZGbpfqwYXBEmGx6jmoA2TBH5LK+tpvnMhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543287;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=OMMO0lsAyEZ2SWliVxD47TT1+vYjbQBFzm0UmoWPauI=;
-	b=Dt/IqYC7/9WegHZ5e/EfPpcQvWClo4RU26dT+P6Ok1AKG1usXu0aowJAsmo17iRe1aum
-	 CkFb+VuZ9k3gE7VGedLzEZQHWN/66MmkBhFr1zWFDI8gZBtjelublqlj+ja18DWpD59qB
-	 IwjjYTWp5xM+WGAPNqh+p/KxceRxmmLGzCd+XqY/bEMf3g0qhHrrJx8YpxXlLQqwJpUkI
-	 plxk6SBDnX3/KBKHjd18jFUJqB4VZebF/cPXz7fyyiF62AvOQLgZ7S9DBkY3tx3SxglTn
-	 ftXxxoC5QSCET/hgwh1FjoLtuuNsmt1efmAwgqaC6ENF/73H/0GDSvaXZLQTDR+c3Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543439;
+	h=DMARC-Filter:Message-ID:DKIM-Signature:Date:MIME-Version:Subject:To:
+	 Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Spamd-Bar;
+	bh=3TWhUFvmCAivhqDBERKCtFj+UdPs3r+x6z2QPswSBbQ=;
+	b=VyHoSHE5wSd0cPU3pF0or28spfXYoO5ucTVojhKN8FwQ6OZvwERXKrhEvIfNsyoU05N3
+	 HWqrStZUO0AJbYjvWI7/Dc3Mjp2absfNuyqdRBl5MuYS6xJbARIbquc13jCbGWt5BO86s
+	 bF8MxntTq4MiPcSst9WouyuZY2NLiFrXQ4XNUh9WHv269MN+ZusLGADupS9NlmMO0GY8I
+	 DOhU/c09ndmUkpnU1fKkKJbW8o5zXc1Q4uiXIUugLUmUIBp18lw5zfKgJP8zung4ZYoNi
+	 rx3VWoGFeCDXkRddfaG2y6I5PkVsz5gFF/hDjHH6sr3dFdW5l4gUT12VmcRfUTOtMFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvkZ0X+O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rondom.de;
+	spf=pass smtp.mailfrom=rondom.de;
+	dkim=pass header.d=rondom.de header.i=@rondom.de header.a=rsa-sha256 header.s=dkim header.b=cbCB2hlR;
+	arc=none smtp.remote-ip=49.12.200.44
+Received: from non.nonmodosedetiam.net (non.nonmodosedetiam.net [49.12.200.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E3F606A31D;
-	Thu, 17 Dec 2026 21:34:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE2D606A323;
+	Thu, 17 Dec 2026 21:37:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEE2D606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rondom.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rondom.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvkZ0X+O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B3451F000D9;
-	Thu, 17 Dec 2026 21:34:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797543286;
-	bh=OMMO0lsAyEZ2SWliVxD47TT1+vYjbQBFzm0UmoWPauI=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=FvkZ0X+O5hci9jwWah06lOReKTF93Y89qDSrx+ZNnv4olyq46keKyWuea9bbD4JmF
-	 ESuvfEE9PGa+jux/o4ZrnIxaMYPX+TzAkTzg0yX0s4yKA05ykI+7hXm9vIs2xBmIFf
-	 nfypAyDIhudX0PMLlBAsYlBD90lPW2/1BkYDRteDEDF4JBXfYEzyAvWkcd+1qf+1ET
-	 aasfp2+cVsQq1CH2s9mrjDK1eqPm2EpJAm1HATPoWHvtrxXeaFGo7x3ncjjI8+mGQa
-	 fwEr3KVHVVyBi9QNlP9MeQZicIzEq7l0kBJRK7h71yd9rG/LNtm24xpl4LG5bQImaq
-	 1d3J3j+BjL/pQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FE11380823D;
-	Thu, 17 Dec 2026 21:34:46 +0000 (UTC)
-Subject: Re: [GIT PULL] Networking for v7.4-rc8 / final
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261217210443.2497224-1-kuba@kernel.org>
-References: <20261217210443.2497224-1-kuba@kernel.org>
-X-PR-Tracked-List-Id: <netdev.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261217210443.2497224-1-kuba@kernel.org>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git tags/net-7.4-rc8
-X-PR-Tracked-Commit-Id: f1dc90163e7e78033f1b37a8a331f4c98a42c829
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: f6d1bb828be5f391126146200bc99f4b4ad0fee3
-Message-Id: <179754328488.725221.252600510255414001.pr-tracker-bot@kernel.org>
-Date: Thu, 17 Dec 2026 21:34:44 +0000
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: torvalds@linux-foundation.org, kuba@kernel.org, davem@davemloft.net, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, pabeni@redhat.com
+	dkim=pass (2048-bit key) header.d=rondom.de header.i=@rondom.de header.a=rsa-sha256 header.s=dkim header.b=cbCB2hlR
+Message-ID: <02ae1a4c-5414-40d1-a134-50c2a30782e6@rondom.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rondom.de; s=dkim;
+	t=1797543429;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3TWhUFvmCAivhqDBERKCtFj+UdPs3r+x6z2QPswSBbQ=;
+	b=cbCB2hlRcM+xPr2w+PVcNk+yzvUiqX0WfHE0PCvexS1uvbTFitzMP6xe0v3Gdc2GvhJ3mT
+	/bCDjeaqjU2/pbhYEAvmHku+bvdi4yk8zeyAjqU7Raznw6Q9HOz91+Hsq0pBordairisoW
+	EdH/u9lovxOU7a+iGNlGkXIdRP31b2tl5HY5QcTetN/2JEs8ZXLZhd4sGiCwL3+Ykp+b9J
+	HNMc+eSDdB/pSq11Q5Lp+leJk/UnUZkui6K5FtOL19xzQU8N/kMOnsubGlVhLwkY62ioW1
+	f3CJaNJvQjgKTcakUblAnK6eD77Ju1O0W2ceA8aobDk07PsnLLiG/xPXKDuZ9w==
+Authentication-Results: non.nonmodosedetiam.net;
+	auth=pass smtp.mailfrom=rondom@rondom.de
+Date: Thu, 17 Dec 2026 22:37:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +57,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Subject: Re: [PATCH v4 3/3] ARM: dts: broadcom: Add ASUS RT-AX56U
+To: Wadim Mueller <wafgo01@gmail.com>, linux-arm-kernel@lists.infradead.org,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ William Zhang <william.zhang@broadcom.com>,
+ Anand Gore <anand.gore@broadcom.com>, Kursad Oney
+ <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>
+Cc: Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
+ mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261212125311.1494299-1-wafgo01@gmail.com>
+ <20261212125311.1494299-4-wafgo01@gmail.com>
+Content-Language: en-US
+From: Andreas Gnau <rondom@rondom.de>
+In-Reply-To: <20261212125311.1494299-4-wafgo01@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spamd-Bar: -
 
-The pull request you sent on Thu, 17 Dec 2026 13:04:43 -0800:
+On 12/12/2026 13:53, Wadim Mueller wrote:
+> BCM6755, 512 MiB RAM, 256 MiB NAND, CFE bootloader.
+> 
+> Working: serial, 4 CPUs, watchdog, reboot and NAND (read-only, stock
+> layout). The base MAC address in the CFE NVRAM is described as an NVMEM
+> cell for the Ethernet controller, which will be added together with its
+> binding.
+> 
+> CFE loads and starts the PMC firmware at 0x4000000, so this memory is
+> reserved.
+> 
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+> ---
+> <snip>
+> diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+> new file mode 100644
+> index 000000000000..329b79bbcb1c
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+> @@ -0,0 +1,150 @@
+> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+> +/*
+> + * ASUS RT-AX56U (BCM6755, BCM47622 family)
+> + *
+> + * Author: Wadim Mueller <wafgo01@gmail.com>
+> + *
+> + * Stock CFE has no PSCI, so the SoC uses brcm,bca-smp for the secondary CPUs.
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include "bcm47622.dtsi"
+> +
+> +/ {
+> +	model = "ASUS RT-AX56U";
+> +	compatible = "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcmbca";
+> +
+Not sure what others think, but given that you followed Williams 
+suggestion, wouldn't the following compatible represent things more 
+accurately:
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git tags/net-7.4-rc8
+     "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcm47622", "brcm,bcmbca"
+?
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/f6d1bb828be5f391126146200bc99f4b4ad0fee3
-
-Thank you!
-
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+ > <snip>
