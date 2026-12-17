@@ -1,123 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533275;
-	b=4V0/ThA5VtYAI82I8EYQh5o9/o8RsgfI73gU7MWQXRkkGtHwbEhE6EilP4yM7NWalvMM
-	 Mxp4ORshCjuRnXMHS9gi3znZy8LhOiIEt9tqxEZW+d34c84mF+ukzUhUbW2yzu+5u1+7V
-	 con7dCT3felgd6qwkp48sYM/FW3tYKBSp9AstTIWemTmlKOH+AB+SKFRj/cKyifjqwGjY
-	 VNRIDZTD4Ty048La9kpQW6LnGy9rYUjCwh1gc7uFY10E0BSVoxIOrkeaAlEesl6V2YvFM
-	 6iRpt8xnZ4t3bt7e4oDRVLWpFdLYfG9VsqvJSOUBoLgKsR2Hz8dhCL0G+8x4nuQMEgg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533275;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=TptSBlcCRHxnLJG7P0vN8W5soyfiDHVgqmFUh55FPIE=;
-	b=DIKvOlbxzQNH+Sfzr/Bhsl6igDDYP1CPi3WfAAd9a15jibxNuK5QnInsdKU3L5/NXUC9
-	 bxlVXWDGdy/1DfmuMNHTBJl3gKAJCfjoGE3hNaJsPJh61jR1Y3+IRCQRtejrt0RQr1Luc
-	 pKO2lGZt5bQY5rN8nT95KDD42IAgi5ommfwow7Wb8sUN9sCEQoZ5+kji7uBvpGcoMuqRo
-	 9wGlrQre5WD3bUaUrz0gH7MMAOzLdyJPjK7+ffq/Wr+HPw1dF5t2H06i0lHlSaC1UuDrx
-	 4pR7Z85B69Tb9qzqcGME1ui0C7E4kkltd01gVXm14YQHr2AImX0OXBakGdxXC2uYhfg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=a08HDaHk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.67
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011067.outbound.protection.outlook.com [40.93.194.67])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797533281;
+	b=hHtvSSBD40cnUiVP3Ta2GQdhM3XiW6GbfmHCLUO3KHuz96vHXmzqLNxtLqv3OA9HFSui
+	 V7byezIbTFHO6pnZcf2jxLviYUQEj0w9VIWbApYBVFbd5dTuR+VRTGOo3VZZ/xs72Cp4G
+	 JB9tDHa+qFb3/ffNWQpk6VNVAHHT79kS6a6udRJFb+sxP8mOsOCobotUofFoM83MVHbTB
+	 q9cuuBaykhZl4v0sH2+7pxbfqmJ/eiP/ijBwvVn/VCpQAEVTGSsAimbRpnd0gMFJ5aQvc
+	 5w+RuVJDkUQBoUKAAk+WGEIZMotoWHqrmchcxreqUCOg2b95r8k3EXqChbkjrlVLnRw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533281;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=+zVPzUhgaJ49KI6iTuXun8zdM4s2nLH41itahLmyo/I=;
+	b=gktQYMLKbnhtiy0v0zX2esadfknKRYCrg6bd2loOzsH21ScMHNj6cmOEhHcxHovaKZHY
+	 jptt0kpwmaOBuU15synbWodVnz3jRKxKxZLFVNTPZCyamHqZKuhpxl5Z+kRcuZ6VQEswY
+	 B30jKEf7sVS/B5aToSF1QHcs1DC6uHIgjUhAlV+xFx9/JjsQecUfr+1GkpUTkXy+xcVGT
+	 z11JxHRKGObYtS939UZhBNv1hRzyT6WkQLWzyrNQZmwpAO1zVAsBAFFwz8pZgbmJMZrSS
+	 30PKx6iFl1P/+kvtHgJ4DQaCUIUKJWNfTO6lOEfg+T6pWjQVe5mTkK8SwwREQLicytA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pUoBb7HV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=abDC2ezj;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE28606A323;
-	Thu, 17 Dec 2026 18:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE28606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A55606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47A55606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=a08HDaHk
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rOo/cI4DJlqdvKYpgpW0iyJR42zPK9F2c6NPKmL7R64ODA7ItVbsB+a/3E3uwutmPwg5XEiAI32maK3+6hlWNinmiAhgsBWKiM2eMo2ZzfzMZWs0Vf9OYCcokA/ha7W9nsDSt4loEMEGUq2MkrBnhJZQZDs7R/7jX3v4BT+UxSYEvQXIHVlcS1wUaT6LA6dhSoXY0Qu9eNp/Gue5IDzKxD4U8JvqhKQUJhOjDHb1WbM0GfcgvfF4ALVXEqg+uLvaHNGSv5EDlnAfZs9nEi1D6O8q7/+uGHt5lrRYSy4JhMy5Hb8Z7wI/mKfmqJMaB+uIX95YQX8L7hCC/Hi+glz//w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TptSBlcCRHxnLJG7P0vN8W5soyfiDHVgqmFUh55FPIE=;
- b=JHdnz128BEFqcSCyrtw1AmhdLofXwxqi5mdDnWlPM9vO22xVGQaE+ZGJyEP+7kS7fD5NUSBsdfkA7n5tmcwovJ4AkzHbWMkuF6p8rynWi2Ctd2EUqKwB0Tbr3QLKhCFRdoCHW9x0/g2Es6aO5B/7u4XKCi7bdbpzIohjg69rVMfWZrRF8nfhA/fuGYgIiIASGBJExGWbIWX1LNd/MuMKitJJbTr6jxB1wJNp+KBf51t4O7z/kq+UETtEy0MF/cs0qbNd5Xb3aUAKaFiDErcMiUgn7gEHLbh4d2+g8SjuvM/+Idu4aJdPlXqXtqAIoBZ7mpPyxm1OHLiuZJ8Tbv6b2A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TptSBlcCRHxnLJG7P0vN8W5soyfiDHVgqmFUh55FPIE=;
- b=a08HDaHkX42CKCerwMDNvyd5xuBratE2kLJKD8rOZwVoGjn0seVZ66iaBGvuaNe6RmOHJHxJC3qKLjkFtJCiKxeBIH2Xn9D1eDB/lNukpldmOqwhhZ5YbvapeXf1RxZLJAF+xAPDxlc4lTc1wYWK/f1qGcSAh7u8m3qCpxsgyLD8rsAMRxGupf/jXd1dZ+fLP0FtsvoHZF+F3Mn5+NjtUklA4pXV57Gr2S92SX4nmjraO9R1DxwXPC953vU+6RlwWlUC3nOBng1FS4N3SZysiPPdsDG5Z0/oRzyWT7yq++exZYANutxlrxqPfmI2nn5GS2fUZWImTLkCky2ArxbZww==
-Received: from BY3PR05CA0054.namprd05.prod.outlook.com (2603:10b6:a03:39b::29)
- by PH0PR12MB8029.namprd12.prod.outlook.com (2603:10b6:510:26c::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Thu, 17 Dec
- 2026 18:47:46 +0000
-Received: from SJ1PEPF000037B4.namprd05.prod.outlook.com
- (2603:10b6:a03:39b:cafe::56) by BY3PR05CA0054.outlook.office365.com
- (2603:10b6:a03:39b::29) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
- Dec 2026 18:47:46 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- SJ1PEPF000037B4.mail.protection.outlook.com (10.167.244.196) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:47:46 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:47:15 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:47:00 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>, Alexandre Courbot
-	<gnurou@gmail.com>
-Subject: [PATCH v8 07/32] gpu: nova-core: mm: replace BarUserAccess accessors with typed MMIO view
-Date: Fri, 18 Dec 2026 00:14:15 +0530
-Message-ID: <dd4069486ce27e07735513234a6dee19f2fd4a3c.1797530386.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
-References: <cover.1797530386.git.alkumar@nvidia.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pUoBb7HV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=abDC2ezj
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8dCe045728
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=+zVPzUhgaJ4
+	9KI6iTuXun8zdM4s2nLH41itahLmyo/I=; b=pUoBb7HVHgdKi6e2RRSNUzmNfA9
+	1wtM0wZr3dUYCvZTG8JwmkR4ERCAFuvMuVHFROdrwcGBdtqy+4gcvBrMyqxlSbuz
+	RF0LKXQvnZePSzhuwEFrdB+ygOkS2fSuLwfsRLNRBmwIjil8jzH6sHnKg3G1YJu/
+	1uh+C8wBUirf6vvjmI5OaBhiiNSXqnk9AMAs0+EZ7nBRkFzc7BT0fGie8kWafSrX
+	J7w4MrlHi0W5Mm/mWU92TQ5o/lE1FvdyrAYGbIZ3HBLTK5qLSIPqVzx+ur/4+5/1
+	07d1imD1X9H/XTVvzMNKqwtsk6h6hv3sABQvZYAcQ6la/BobYiHtx815cAw==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm7hgknee-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:48:00 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f53b32627eso15369235ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:48:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797533279; x=1798138079; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+zVPzUhgaJ49KI6iTuXun8zdM4s2nLH41itahLmyo/I=;
+        b=abDC2ezjQb3ltilI5aQRAOsSXXeo9WN3ZhP62xieNpNnpq244kU0P/yLxQLntTH+UX
+         6kr2XBH4655pN7TPrmpFb3IpEgawWbg2bp9QQjIot/GapEyZ4tc2hUZUWI09+LTFr3io
+         xFiex1j0Dx8Y6ibP2I9eaKPAhrXajHAxxhihUvkZL65tJpUj4YS0zMJ4L+inFUjCE6pm
+         zMGl7vnRuLagT+F49GiH2UY7OhhC3oW3JIZJTdGYxbvWo5TpMYxlEmV7DanUtweiDXBK
+         GwSSCOtThu02PY+JU7o4np2oHT7Z8nZFGA8yYRyk2EWQeeYsYkhDmgK2e1bncmpCRxC+
+         C2RQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533279; x=1798138079;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+zVPzUhgaJ49KI6iTuXun8zdM4s2nLH41itahLmyo/I=;
+        b=v+V/SKU7CefCM1K0HiKBmGtDDqncG/3ujSd+iv9WE458WH2aduFyrFGoQZ+73HIG1Y
+         GheENtN3PUA+o9BUl/LObTy/wWVDPOSIo7YcA5851c3r+EaQJCTha6e7abmY/JJ9l+0S
+         wamFJkHRCGsUYOimwQY5HQ99opVpkD3HQfG6ejEZEwVJKkV5WRZGPDo4Eukx60+zOhIi
+         Hey34Tv+sw30rKXSPwVjxSxt4QkzrB4YhsHE9Qiaa2lFKnS4fO1lpuduke4IC37W1jmq
+         CzRXekHeMRvtYX7x5qbZOodG8wRUqfWW5WB30NrqEqyu4S4vESLnHb8Zuy3VBwZ85tbE
+         JBfg==
+X-Forwarded-Encrypted: i=1; AL+hErF7XatQLh9jwSy/RCDZ2Xe6C1GxjmGGDCuzeoGdZhw0epwUXZcqq3KjkNw7VOIMmAl1/fNSl74Fvl/YrJc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCSdC0KqaRl/exkRilJrthf2R1lO/j/eyx+O/3UQh12DSuVf9h
+	WfiHK5w9kiSbiBVlCOiTb7/TWCgB2k+WJ8bROBIGvAbwaepacsm82x2sUw0F4dojBPZmGHUR519
+	u2XAdc0RwIju76iB9mfWMCMnTk+c2Td9srbcfrpvpEQZ2asu1lz1wadUimZOOhhSP0k1i37YRoT
+	g=
+X-Gm-Gg: AZFdTZe2AJCMOd2iNQ1CPp6JVGoz+oVHNOe2Apg4TmISMRDeDLMPGPVmI3y5Ue1vPpC
+	1ycrUVPKA4fhLisBWcqLSR71CBMkH4unolswRP5hvyVG+k+aMwIOduR3Ofiw6XGj3Ppab9SAW8B
+	XuNUgeHwsalnasloLLsXCQmc2ZXxI/HtPjjN96RapiO03CzVxNWZfEFYGXue9mn6Dfws1eK4MY5
+	mQ74jpVsGwNvJ0rsoNpZP+Ben+O/rKuCHlSyRBitIr4Qwz6Y+QlLUHK8oY/7wL/thDyq5DRhkgt
+	tY4UjoGGu20zivEs2Ppip2O6gQ+INSeHmXZFiiclQNQKapKu1n2zl9sdG8P6fkGp3ugpY1V4g5O
+	z3hyjJGB9xqhXmUDw5GWrmSvDK2lSG1xsTJ+ja1exUIJn64ioi996ch5RPfV7RxQLzL/5Op0RnE
+	CCKbCXMeRDLaFp
+X-Received: by 2002:a17:902:e890:b0:2f5:59dc:2441 with SMTP id d9443c01a7336-2f559dc29f9mr15221855ad.33.1797533279135;
+        Thu, 17 Dec 2026 10:47:59 -0800 (PST)
+X-Received: by 2002:a17:902:e890:b0:2f5:59dc:2441 with SMTP id d9443c01a7336-2f559dc29f9mr15221635ad.33.1797533278644;
+        Thu, 17 Dec 2026 10:47:58 -0800 (PST)
+Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.47.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:47:58 -0800 (PST)
+From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
+        abelvesa@kernel.org, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH 09/36] media: qcom: av1e: Load the firmware
+Date: Fri, 18 Dec 2026 00:15:57 +0530
+Message-ID: <20261217184700.2460913-10-dipayaan.roy@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,158 +125,329 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B4:EE_|PH0PR12MB8029:EE_
-X-MS-Office365-Filtering-Correlation-Id: ead9362f-cd4a-420b-4ba2-08df5c6e3daa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|7416014|376014|82310400026|36860700016|1800799024|11063799006|56012099006|6133799003|18002099003|22082099003|261022105027099003|261026140227099003|261021121427099003|261021123027099003|261102123227099003|261028144727099003|261009223027099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	XVnBAYlei8XznL1y8ty008ZBc/RE7TDjwFHeIMWLP5j2962KpeNYKVCgCxO/FYOItsK7r0zE9X/GGKBENKN6Wc+A8SKw24lCicyg9qRsB3X8g+gFNOXjcQGLnGqIZ55wLpKPmk9kHtlaLDHHNQuiag/matTI3zdPyXVCCoioFoudf0SvBdaZqP7KbAwb2G4w8upY2JiCUzpvHOq+0MFThfz8dXYcL9Lvlirc1Bd8Py/MkIN119SBLzLNIRHI7pO6cV/ABHTVZ1nYndci/J/nN9csP/GDBMBQZCp0qa8INOAOqt2XupDUv0wGaIOVEllfgUROPaiWefebSA/fGnV21hsE+2Zcx+wzLdpgZuOITSLI0G4zE7dg4PsBI9mOv9b0XL1O8fzZD/tQaudVRmbwyJYiDSply6lhj75vcC6ttM2tMZ9NblWlh9ukZk0cVTdK+rYu2TNPd4V+N7ldC5ghKeNYRC6qUAoyx3yoPenpcNw9FZ3/iJeO/UdnnjX+83GpgoiQcjnIbRsFxYiL9bBZ0Z0GN9ilvM/SHuGIC9Tn3zpnSw0e7pmU4GUIGdItgygVythRPWlUHJUHQAztCbfp9PAEWdQYUxUjFkugFN2qytM1zKPbmvnODwiTpWOKUvPN+lD7p5RVWxJoygzF5YTUvFS8YumQeaVstTZiublC9bZcQbeTPyMI5JtG0GDp24gnzwYcewXTCyCKiFQ61HBpEQ==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(82310400026)(36860700016)(1800799024)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261022105027099003)(261026140227099003)(261021121427099003)(261021123027099003)(261102123227099003)(261028144727099003)(261009223027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	DqXIojHGa76Td1s0icrDQtXTOskezI2U5rpm2usDk7p3Hrk8ye1C9eBrQKgksNbHHgxyCBzvwCMQ2QvEJzCrBho7MaUuLVJPUPkEbvDXPD8F9EOtE/4FgBETTf2x+n/0LpHlcPVfm8Tz/eXcxSfJ4Yu/g9EJy7qxgtzpoYH/lsFiMwHlycdEULmkzzw+wW+7wbUJUCAe/w9QzE0o6ehCTAWtE2Ul6Gf4lFDaaaVy80RTtmxPeC8CT20W5aN0YxR0HXTGlzQKQO5Gqm4CN+1PwP8WLXB3Z7BehKdAIM3KzqTftadsmzhk1ToZjolihNb5OIrVJt3fKGz0Es1Emz4IJSjqOFzGbQk8u/fqD1NTWREXbviHJ0JSuFwr+/seaPe+T4woAmkYmA9XBY60HZAUJcfY16KVP/WGGvhFzY6zOJM9KWfPUev1ZZR6J114Dgd2
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:47:46.0360
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ead9362f-cd4a-420b-4ba2-08df5c6e3daa
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037B4.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8029
+X-Proofpoint-GUID: UWc18rAolQOkI93HVzA7rmKY2llTNCCH
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX3jgmDvVFrKnZ
+ q1aFoQtGru+lUrXtqRd/YXr7xZO9yo3N3+15HRbkcG46dR9zQSiBpmHa1RRndwAGKRqM2ZAQ5zm
+ 58cDlMv65tIwDopSaxhjN20CemkHc6Ty28OEJdsoyh+mgC7KgX4LtRSccc154xhHJwHIdQgZzSj
+ JWVYsIpBU03A5Wxedwe/or6G4Cd2+mwyzIBDsODN/n47otFG2Dbm4TxbyVABT8LyU2FG0vuIWqd
+ 7DgGACoNyC4yBvhZZUTBTCFButLbHGDbVMQnpTE1O0JldXJ4M+GEbd0/YvZveNVA0uH7JGirZ4P
+ BQdsstpC/qtQiTG/03+mPXTZd17/wqVq9Vc9/qfqchqAyFOuz0hvhAYqO8iEmcZAzLVYuQ3rIV2
+ 4DxvVTLLFZlGgQwOEduYiK5nOEvffiR/gplCYMZ4YwZPzs/1k8VfQwZ0qpEoXchDbNJYW05VThp
+ btGeeoDkH1/xYcrsDyA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX1mlIqbRKGKW9
+ lfgv19FUueKbgHppX9w4aVgC3yhpYDrfu4p3pIoi5nskV/8sj8bcYcpyk+bqrtOtpvKOAx5M/HB
+ 21cOptd8xLaGUt6VYupnCowd/nluvtY=
+X-Authority-Analysis: v=2.4 cv=LdmpeTfi c=1 sm=1 tr=0 ts=6b242e60 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=M-r2i_GoMZJScrraQ9wA:9 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-ORIG-GUID: UWc18rAolQOkI93HVzA7rmKY2llTNCCH
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 adultscore=0 priorityscore=1501 clxscore=1015 phishscore=0
+ spamscore=0 bulkscore=0 malwarescore=0 suspectscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
 
-From: Alexandre Courbot <gnurou@gmail.com>
+Request the firmware image at first open, before the block is powered,
+so that a missing image costs no rail vote. The request is made
+outside the core lock, a missing image can take the loader timeout. The
+default name comes from the per-SoC match data and can be overridden
+with the DT "firmware-name" property.
 
-`BarUserAccess` exposes one fallible accessor per access width, each
-translating its offset into BAR1 before doing the access.
+Once the block is on, the MDT image is loaded into the reserved memory
+region and authenticated through TZ PAS, which takes the core out of
+reset. With Linux at EL2 the carveout is first mapped in the IOMMU
+domain of the firmware device. At remove the firmware is shut down
+through TZ PAS before the block is powered off.
 
-Replace them with a single `view()` method returning a `Mmio<T>` of the
-requested type at a given offset of the mapping.
+The firmware is not told to start yet; the VPU boot handshake comes in
+the next patch.
 
-This lets callers describe the layout of a mapping with a type instead
-of offsets, and to use the regular I/O API.
-
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- drivers/gpu/nova-core/mm/bar_user.rs | 65 ++++++++++++++--------------
- 1 file changed, 32 insertions(+), 33 deletions(-)
+ drivers/media/platform/qcom/av1e/Kconfig      |  1 +
+ drivers/media/platform/qcom/av1e/av1e_core.c  | 47 ++++++++-
+ drivers/media/platform/qcom/av1e/av1e_core.h  |  2 +
+ .../media/platform/qcom/av1e/av1e_firmware.c  | 95 +++++++++++++++++++
+ .../media/platform/qcom/av1e/av1e_firmware.h  |  4 +
+ drivers/media/platform/qcom/av1e/av1e_probe.c |  2 +
+ 6 files changed, 149 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
-index ce3b95fb406c..e06a88180321 100644
---- a/drivers/gpu/nova-core/mm/bar_user.rs
-+++ b/drivers/gpu/nova-core/mm/bar_user.rs
-@@ -4,7 +4,11 @@
- //! for GPU work submission, and applications to access GPU buffers via mmap().
+diff --git a/drivers/media/platform/qcom/av1e/Kconfig b/drivers/media/platform/qcom/av1e/Kconfig
+index fffc710ec0d9..14a0703571c1 100644
+--- a/drivers/media/platform/qcom/av1e/Kconfig
++++ b/drivers/media/platform/qcom/av1e/Kconfig
+@@ -5,6 +5,7 @@ config VIDEO_QCOM_AV1E
+ 	depends on ARCH_QCOM || COMPILE_TEST
+ 	depends on IOMMU_DMA || COMPILE_TEST
+ 	depends on PM
++	select QCOM_MDT_LOADER
+ 	select QCOM_SCM
+ 	select QCOM_PAS
+ 	select PM_OPP
+diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media/platform/qcom/av1e/av1e_core.c
+index 576a48c0553a..c8824edab082 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_core.c
++++ b/drivers/media/platform/qcom/av1e/av1e_core.c
+@@ -10,9 +10,28 @@
+  * av1e_core_deinit() undoes it at remove.
+  */
  
- use kernel::{
--    io::Io,
-+    io::{
-+        io_project,
-+        IoLoc,
-+        Mmio, //
-+    },
-     new_mutex,
-     num::casts::arch::IntoSafeCastArch,
-     prelude::*,
-@@ -37,6 +41,15 @@
-     }, //
- };
- 
-+/// Byte offset for a BAR1 projection known at runtime.
-+struct RuntimeOffset(usize);
++#include <linux/firmware.h>
 +
-+impl<Base: ?Sized, T> IoLoc<Base, T> for RuntimeOffset {
-+    fn offset(self) -> usize {
-+        self.0
-+    }
+ #include "av1e_core.h"
++#include "av1e_firmware.h"
+ #include "av1e_vpu_common.h"
+ 
++static int av1e_core_vpu_init(struct av1e_core *core, const struct firmware *fw)
++{
++	av1e_vpu_init_top_regs(core);
++
++	return av1e_fw_load(core, fw);
 +}
 +
- /// BAR1 user interface for virtual memory mappings.
- ///
- /// Owns the [`Vmm`] for the BAR1 address space.
-@@ -131,41 +144,26 @@ pub(crate) fn num_pages(&self) -> usize {
-         self.mapped().num_pages
-     }
++static void av1e_core_vpu_deinit(struct av1e_core *core)
++{
++	int ret;
++
++	ret = av1e_fw_unload(core);
++	if (ret)
++		dev_err(core->dev, "PIL unload failed %d\n", ret);
++}
++
+ static int av1e_core_power_on(struct av1e_core *core)
+ {
+ 	int ret;
+@@ -42,7 +61,18 @@ static void av1e_core_power_off(struct av1e_core *core)
+  */
+ int av1e_core_init(struct av1e_core *core)
+ {
+-	int ret = 0;
++	const struct firmware *fw = NULL;
++	int ret;
++
++	if (READ_ONCE(core->state) == AV1E_CORE_INIT)
++		return 0;
++
++	/* Not under @lock, a missing image can take the loader timeout */
++	ret = av1e_fw_request(core, &fw);
++	if (ret) {
++		dev_err(core->dev, "firmware request failed %d\n", ret);
++		return ret;
++	}
  
--    /// Translate an offset within this mapping to a BAR1 aperture offset.
--    fn bar_offset(&self, offset: usize) -> Result<usize> {
--        if offset >= self.size() {
-+    /// Returns a typed MMIO view of a `T` located at `offset` within this mapping.
-+    ///
-+    /// Returns an error if a `T` at `offset` does not fit within the mapping
-+    /// or is not properly aligned.
-+    pub(crate) fn view<T>(&self, offset: usize) -> Result<Mmio<'_, T>> {
-+        // The I/O layer only knows about the bounds of BAR1, not the ones of this mapping.
-+        let end = offset.checked_add(size_of::<T>()).ok_or(EOVERFLOW)?;
-+        if end > self.size() {
-             return Err(EINVAL);
-         }
+ 	mutex_lock(&core->lock);
+ 	if (core->removed) {
+@@ -56,10 +86,22 @@ int av1e_core_init(struct av1e_core *core)
+ 	if (ret)
+ 		goto exit;
  
--        let base_vfn: usize = self.mapped().vfn_start.raw().into_safe_cast_arch();
--        let base = base_vfn.checked_mul(PAGE_SIZE).ok_or(EOVERFLOW)?;
--        base.checked_add(offset).ok_or(EOVERFLOW)
--    }
--
--    // Fallible accessors with runtime bounds checking.
--
--    /// Read a 32-bit value at the given offset.
--    pub(crate) fn try_read32(&self, offset: usize) -> Result<u32> {
--        let off = self.bar_offset(offset)?;
--        self.bar_user.bar1.try_read32(off)
--    }
--
--    /// Write a 32-bit value at the given offset.
--    pub(crate) fn try_write32(&self, value: u32, offset: usize) -> Result {
--        let off = self.bar_offset(offset)?;
--        self.bar_user.bar1.try_write32(value, off)
--    }
--
--    /// Read a 64-bit value at the given offset.
--    pub(crate) fn try_read64(&self, offset: usize) -> Result<u64> {
--        let off = self.bar_offset(offset)?;
--        self.bar_user.bar1.try_read64(off)
--    }
-+        // Offset of the `T` within BAR1.
-+        let base_vfn: usize = self.vfn_start().raw().into_safe_cast_arch();
-+        let bar_offset = base_vfn
-+            .checked_mul(PAGE_SIZE)
-+            .and_then(|base| base.checked_add(offset))
-+            .ok_or(EOVERFLOW)?;
+-	av1e_vpu_init_top_regs(core);
++	ret = av1e_core_vpu_init(core, fw);
++	if (ret)
++		goto err_power_off;
++
++	release_firmware(fw);
  
--    /// Write a 64-bit value at the given offset.
--    pub(crate) fn try_write64(&self, value: u64, offset: usize) -> Result {
--        let off = self.bar_offset(offset)?;
--        self.bar_user.bar1.try_write64(value, off)
-+        // This also checks that the `T` is within BAR1 and properly aligned.
-+        Ok(io_project!(self.bar_user.bar1, try: RuntimeOffset(bar_offset)))
-     }
+ 	core->state = AV1E_CORE_INIT;
++
++	mutex_unlock(&core->lock);
++
++	return 0;
++
++err_power_off:
++	av1e_core_power_off(core);
+ exit:
++	release_firmware(fw);
+ 	mutex_unlock(&core->lock);
+ 
+ 	return ret;
+@@ -74,6 +116,7 @@ void av1e_core_deinit(struct av1e_core *core)
+ 	mutex_lock(&core->lock);
+ 	core->removed = true;
+ 	if (core->state != AV1E_CORE_DEINIT) {
++		av1e_core_vpu_deinit(core);
+ 		av1e_core_power_off(core);
+ 		core->state = AV1E_CORE_DEINIT;
+ 	}
+diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
+index 0c519cfe2ba8..626c06565b33 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_core.h
++++ b/drivers/media/platform/qcom/av1e/av1e_core.h
+@@ -44,10 +44,12 @@ enum av1e_icc_path {
+ /*
+  * struct av1e_soc_data - per-SoC data, from the DT match
+  *
++ * @fw_name: firmware image, unless DT has "firmware-name"
+  * @max_core_clk: core clock at the top OPP
+  * @ddr_max_kbps: peak DDR bandwidth vote
+  */
+ struct av1e_soc_data {
++	const char *fw_name;
+ 	unsigned long max_core_clk;
+ 	u32 ddr_max_kbps;
+ };
+diff --git a/drivers/media/platform/qcom/av1e/av1e_firmware.c b/drivers/media/platform/qcom/av1e/av1e_firmware.c
+index 7fec5f6ad1ac..fc2c4e53af05 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_firmware.c
++++ b/drivers/media/platform/qcom/av1e/av1e_firmware.c
+@@ -6,18 +6,23 @@
+ /*
+  * Firmware handling through TZ PAS.
+  *
++ * The image is loaded with qcom_mdt_pas_load() and authenticated with
++ * qcom_pas_prepare_and_auth_reset(); qcom_pas_shutdown() unloads it.
++ *
+  * When Linux runs at EL2 it owns the SMMU, and the carveout has to be mapped
+  * for the firmware stream (DT "video-firmware" child, its own SID) before TZ
+  * releases the core from reset, as qcom_q6v5_pas does for remoteprocs.
+  */
+ 
+ #include <linux/dma-mapping.h>
++#include <linux/firmware.h>
+ #include <linux/firmware/qcom/qcom_pas.h>
+ #include <linux/iommu.h>
+ #include <linux/of.h>
+ #include <linux/of_device.h>
+ #include <linux/of_reserved_mem.h>
+ #include <linux/platform_device.h>
++#include <linux/soc/qcom/mdt_loader.h>
+ 
+ #include "av1e_core.h"
+ #include "av1e_firmware.h"
+@@ -117,3 +122,93 @@ void av1e_fw_deinit(struct av1e_core *core)
+ 	core->fw_dev = NULL;
+ 	core->fw_iommu_domain = NULL;
+ }
++
++static const char *av1e_fw_name(struct av1e_core *core)
++{
++	const char *fw_name;
++
++	if (of_property_read_string_index(core->dev->of_node, "firmware-name", 0, &fw_name))
++		fw_name = core->soc->fw_name;
++
++	return fw_name;
++}
++
++/*
++ * The image is requested with the per-SoC name, overridable with the DT
++ * "firmware-name" property. Called before the block is powered so a missing
++ * image costs no rail vote.
++ */
++int av1e_fw_request(struct av1e_core *core, const struct firmware **fw)
++{
++	return request_firmware(fw, av1e_fw_name(core), core->dev);
++}
++
++static int av1e_load_fw_to_memory(struct av1e_core *core, const struct firmware *firmware)
++{
++	struct qcom_pas_context *ctx = core->pas_ctx;
++	ssize_t fw_size;
++	int ret;
++
++	fw_size = qcom_mdt_get_size(firmware);
++	if (fw_size < 0 || ctx->mem_size < (size_t)fw_size)
++		return -EINVAL;
++
++	ret = qcom_mdt_pas_load(ctx, firmware, av1e_fw_name(core), NULL);
++	qcom_pas_metadata_release(ctx);
++	/* TZ may have taken the image before the load failed */
++	if (ret)
++		qcom_pas_shutdown(ctx->pas_id);
++
++	return ret;
++}
++
++/* Load and authenticate the image, then take the core out of reset */
++int av1e_fw_load(struct av1e_core *core, const struct firmware *fw)
++{
++	struct qcom_pas_context *ctx = core->pas_ctx;
++	int ret;
++
++	ret = av1e_load_fw_to_memory(core, fw);
++	if (ret) {
++		dev_err(core->dev, "firmware download failed %d\n", ret);
++		return ret;
++	}
++
++	if (core->fw_iommu_domain) {
++		ret = iommu_map(core->fw_iommu_domain, 0, ctx->mem_phys, ctx->mem_size,
++				IOMMU_READ | IOMMU_WRITE, GFP_KERNEL);
++		if (ret) {
++			dev_err(core->dev, "firmware IOMMU map failed %d\n", ret);
++			goto err_shutdown;
++		}
++	}
++
++	ret = qcom_pas_prepare_and_auth_reset(ctx);
++	if (ret) {
++		dev_err(core->dev, "auth and reset failed: %d\n", ret);
++		goto err_unmap;
++	}
++
++	return 0;
++
++err_unmap:
++	if (core->fw_iommu_domain)
++		iommu_unmap(core->fw_iommu_domain, 0, ctx->mem_size);
++err_shutdown:
++	qcom_pas_shutdown(ctx->pas_id);
++
++	return ret;
++}
++
++int av1e_fw_unload(struct av1e_core *core)
++{
++	struct qcom_pas_context *ctx = core->pas_ctx;
++	int ret;
++
++	ret = qcom_pas_shutdown(ctx->pas_id);
++
++	if (core->fw_iommu_domain)
++		iommu_unmap(core->fw_iommu_domain, 0, ctx->mem_size);
++
++	return ret;
++}
+diff --git a/drivers/media/platform/qcom/av1e/av1e_firmware.h b/drivers/media/platform/qcom/av1e/av1e_firmware.h
+index 54d798a6bbfe..5ede584260e0 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_firmware.h
++++ b/drivers/media/platform/qcom/av1e/av1e_firmware.h
+@@ -7,8 +7,12 @@
+ #define __AV1E_FIRMWARE_H__
+ 
+ struct av1e_core;
++struct firmware;
+ 
+ int av1e_fw_init(struct av1e_core *core);
+ void av1e_fw_deinit(struct av1e_core *core);
++int av1e_fw_request(struct av1e_core *core, const struct firmware **fw);
++int av1e_fw_load(struct av1e_core *core, const struct firmware *fw);
++int av1e_fw_unload(struct av1e_core *core);
+ 
+ #endif
+diff --git a/drivers/media/platform/qcom/av1e/av1e_probe.c b/drivers/media/platform/qcom/av1e/av1e_probe.c
+index 6ed7cbbd0def..990a3ffc493c 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_probe.c
++++ b/drivers/media/platform/qcom/av1e/av1e_probe.c
+@@ -303,6 +303,7 @@ static int av1e_probe(struct platform_device *pdev)
  }
  
-@@ -199,6 +197,7 @@ pub(crate) fn run_self_test(
-             GpuBuddyAllocFlags,
-             GpuBuddyAllocMode, //
-         },
-+        io::Io,
-         ptr::Alignment,
-         sizes::{
-             SizeConstants,
-@@ -414,7 +413,7 @@ pub(crate) fn run_self_test(
-         Ok(())
-     })?;
+ static const struct av1e_soc_data glymur_soc = {
++	.fw_name = "qcom/vpu/qcav1e8480.mbn",
+ 	.max_core_clk = 600000000,
+ 	/* 5800000000 bytes/s */
+ 	.ddr_max_kbps = 5800000,
+@@ -328,4 +329,5 @@ static struct platform_driver qcom_av1e_driver = {
  
--    let readback = access.try_read32(0)?;
-+    let readback = access.view::<u32>(0)?.read_val();
-     let test4_passed = if readback == PATTERN_BAR1 {
-         true
-     } else {
+ module_platform_driver(qcom_av1e_driver);
+ MODULE_DESCRIPTION("Qualcomm AV1 encoder driver");
++MODULE_FIRMWARE("qcom/vpu/qcav1e8480.mbn");
+ MODULE_LICENSE("GPL");
+-- 
+2.43.0
+
