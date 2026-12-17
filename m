@@ -1,72 +1,142 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480056;
-	b=wXGEhZgU34n7y40HEpYg8oijXFxgX4e1418k8fqYE0MQrMH3cGAm5olia6NDxAnmVRNP
-	 Jn5JlU0EtGzNyV6ORp/IeuEgvVpkZfRoEi3bXQCyfBy5lnJy8B+y5JEBiNsyuRSlrWHbE
-	 Uw41WNNV5ZOBRDiJi1Oa2Z3XNouHpF6i3oJaEAMdkLlIwgsBzb7mWvVugkHuhnFtUKbCW
-	 JPHpd+YwZsuGEnUzGMERQ3qFM1pI8iBX78oImj8bamnM774z/zRRV8mWhqvrT5g9P1Z2+
-	 t+Z7lmd5cSwLF8PtwLGPkoHUGtFU3yv9mJBS4P7LILOP4q2nXs3fQdqrNdc5S7lu8cA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480056;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=3TqeXignvkjqxIi5C/q8IglybIRbZc6y3c/HOC2skds=;
-	b=Kc2SvF5nOTe8wlQfnWqO29a6/GZLH3kvJykJJVbYtFzDxau7TnLactDwyPEZ3xEVY8lu
-	 ur/fNS9s6Qcom9tU1HuZtRWseq30mLHwNBA05aVz+V5zM6SEsf39eVN2335abm4+eiLne
-	 QDUlyDFo2ziELat4ckliCqwZsuQuuQGj5lglD/huiVh8J1DJISVCWyW0CbACkSS1tZUkU
-	 Mpcd07Ps5YaJl3l/3CfBP4mILejrilj9U/A7pUg+mwXAkj/hi7Zlu4/VddCQ+eMVSEQbU
-	 ts3eYPj1v5C9vWVLZ04HwhEnk0inCKlk0OmVpKfaiKi+7+RqsAbdUzZVZRRcYx/4ntw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ssHZzvRj;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797480208;
+	b=pEj2V1SaNXgID6xKxGikJb2FITua2Yie30M/boLut7jlPXc1ug+XQc2PTTRhXn8FVd+k
+	 H1vfKt5SunIPWtH1She+19DRpI+NdZFLDt8ybTTtZvzc/wMfb0GKHV0ElvOXTGQutUiQT
+	 MiXtk3N1vEpLqH81OnBSepIaluLamMdptIRaH3hhhB2zhegLMOtPS4+V/L6K70EEvVOfV
+	 h+QMc+yu7tasA3CucOGRoFmUxXFw3eIFvKCcFgB0DqmiBmuVqGmZF86qWwpH6j+h/Zt4B
+	 U4DPM7Sc78/6BMeweYh2KbCRnkL91XWuA9kyIGuL+neVBFOta5Y96E0BimI3N57uPaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480208;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yd8BlDTxs+owQ1h1S9rtnNsILHu8HZefEMuDCrPIj+I=;
+	b=PPSHoYQ66WeKv+q8LxIbRYeCmxwcKqaDMF0fFE7LnDcyb+7uS9sDq/ouJtJOYndP93qc
+	 CFBWu4No8D06vXJycXJulLXAL29M1Bb0OQd9sALCj3cU/kIvHsL05n0AHnTmqsckoQ8tR
+	 YisMBlR8/+h/AoFkC01O0nMojDmay5uO2J3mQEZhs8b6fDfEkTG4fFcFq2cMpI+XAHLo5
+	 oyy8OJmT7j0O4Y0g1+xLFaEVVTYWhHXClp2ZA+wMIjsPGpkbE6eeeQSOi2Lu69vHACqOo
+	 kBCEINCTd8tXDv3qhqEY1g3XX3j5PrfYNVIB8ya51zoq2GDaU09A4OKI84r0X5sUCoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mW2kqKyY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.60
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010060.outbound.protection.outlook.com [52.101.46.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3677606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:00:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3677606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7578D606A31D;
+	Thu, 17 Dec 2026 04:03:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7578D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ssHZzvRj
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
-	by cmsmtp with ESMTPS
-	id doDwxCDy5AR1ie2fnxlyrY; Thu, 17 Dec 2026 04:00:55 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id e2fmxtSsHZHbue2fnxfnpA; Thu, 17 Dec 2026 04:00:55 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b235e77
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=UqCG9HQmAAAA:8
- a=_jlGtV7tAAAA:8 a=P5fTzTnWAAAA:8 a=JefcEGolqPUxQCu9M1IA:9 a=QEXdDO2ut3YA:10
- a=nlm17XC03S6CtCLSeiRr:22 a=WMhvHrFGSISPJ_Yv1js4:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=3TqeXignvkjqxIi5C/q8IglybIRbZc6y3c/HOC2skds=; b=ssHZzvRjiTJp
-	jjlEaBDZsecBUUXLa3WZkDIM+3bpW5z4Rqtox8h1pRCnBKUtEkoCvuxFCev5oD0j6Zt3QaA833zRJ
-	SWvE9YrOqZd8UvNdo6CSNK1HCMHCxxApoieCk0iVJgJcHyGaUcqUY/HJ0/AHtoP/9e7qWl+4YoxrU
-	MAd+SEu4c2LlflNB+XiavV/WzjTok2MnK7n/zZjyvUb/TAq4SgmDlzcVDuUDny8W3olWP7+VBV14j
-	JvvkMA34IGT8ucVVGTom67OBEPB7XztjpzTla9P8hkp5bPUEWs+n+ziuxEUBd/NtgNK1osLe6OpzK
-	0dPMRw3Q1HrPkL/r7VLJtA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34910)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xe2fm-00000000EJe-0Qh1;
-	Thu, 17 Dec 2026 09:30:54 +0530
-Message-ID: <a456d5c3-fb72-4b40-ae93-492ed9c40972@roeck-us.net>
-Date: Wed, 16 Dec 2026 20:00:52 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mW2kqKyY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zQdKmWOViiYf0N9TvRkpGvJtdczDQYTRJEtdwuJfkKcPjdyZP2Q43C/Rlc/mn1HVqz9n+llQgmLCb/zpK6PNEb9OC0TBizqVUJJFkL/rr2mP3qvTY7Nb48Yofdha8nEwMQql4+ZzPo8VH7yiTTHuN3+cwL1h15W/AS1/jIfjL8Vjagw09bR4BQAu/JoVjD/L69G5/ZPYtxNc+Ambdq9VNJgJBj8bg+iAt398joslu+Y/jsQWxMtq2dEIZPQcHBme4RYJ3+FwNIPh+H79NWmOxb1RUIngbqo/19pwiNeYjMUWvvU07iKY6e1mtGuUe/WEnszRMIJnSKQYe4lJTn/rVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yd8BlDTxs+owQ1h1S9rtnNsILHu8HZefEMuDCrPIj+I=;
+ b=dCUAhzrUJZ8yId9Q64vhLdP9jXI7xJhoQXht/j8Wmq1G4GjEgkhPvFBeRSJfyB2GZSIrsf64jLQ+I6dy+uQ/Lwrhn3YCUECfI9cWrcGqDVymOj5POSCe7KExTB1YrO0fPhpJtzMV4MjvwBRkedNEl7m2OkGpgHrwxr70EmDRUeyWAQNcWzFOiugVm1FRPZ2fuOJWGJo3oasrr5RFHE8YfRD4oQkMOCvKtd2aXNhuJ+JXX0Y3mp7ZJ8mizSWDfKxLqfsUeESgzHJIePD34qovY0Ae862QHsxHz+y5kx9deH/B/IAHWAjxr+Y8f/hmyFz7WTYEDvcKXgKfflvXv7ICJg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yd8BlDTxs+owQ1h1S9rtnNsILHu8HZefEMuDCrPIj+I=;
+ b=mW2kqKyY7djVcgIf1w1WTUbUSo1AhpTfvqjZ7isMVLC//sG31TMfd2/pzpisxtJcII9Uy01QBRlLE6AwZFXztVEe7Ijfk+RWZv3IUSzCPAAwKcG/TQ3OD0OxpmSKpLIa+dfxXzUofJ5FINu/uLGRzlSkjPbCvuoJu8TXi32Q5qy2gFwTIKCP5TPZ+O9hLxi+ewAhl8w+DrLhnR5jb/S1KRYQ/tG8T9SrijRsfVZc5EJNfJg7ia1xaZR9Pdu1knuA/g5IBm4ycQpDEjjhtnMe3jK+UCrVwaoW0+xBJCyX4/985pVi5I/yqzxXLDXUsgDRShv/ARLqFBh1t4CxdhHp7A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by IA3PR12MB807852.namprd12.prod.outlook.com (2603:10b6:208:715::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 04:03:22 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 04:03:21 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: Muchun Song <muchun.song@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Oscar Salvador <osalvador@suse.de>,
+ Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
+ linux-doc@vger.kernel.org, Phillip Lougher <phillip@squashfs.org.uk>,
+ Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
+ Lyude Paul <lyude.paul@maintainer.cc>
+Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
+ and their pages
+Date: Wed, 16 Dec 2026 23:03:17 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
+In-Reply-To: <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+ <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-MS-Reactions: disallow
+X-ClientProxiedBy: MN2PR11CA0016.namprd11.prod.outlook.com
+ (2603:10b6:208:23b::21) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,186 +146,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: kfan: don't build up channel list manually
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <SN1PR12MB2528EB625BDA1167959002E5A55D2@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <SN1PR12MB2528EB625BDA1167959002E5A55D2@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xe2fm-00000000EJe-0Qh1
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:34910
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfN1y8h8uHkmrfe//f+SdzT27aOIkfwAU2LcFfSlkUN+zMn798YsuzQBL1sv9Zvzgk54kN3Zx+so+rhnblp+Nfc3BrHo+jUn4pj2wgHtd8DGOrACwfjMB
- El/AR6azYpjWVcw4cKIlppk7b59B7bj4z3NMNLizBfR4PwHsEmIkq1MwENtpDj0p+0q7oimnJdJ1TsTpx/XAqq4/jxYCKuHEJT2XI3A1puCC/tT/z/ytz9Eu
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|IA3PR12MB807852:EE_
+X-MS-Office365-Filtering-Correlation-Id: c5cbe5f5-a06f-4643-e2bb-08df5bf2b0a3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|366016|23010399003|376014|11063799006|4143699003|56012099006|261009223027099003|18002099003|22082099003|261026140227099003|261022105027099003|261102123227099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Ew9ywv1M08goR9Mg67cpVka2bw5v7LNOndxHYOpf+uHr3asjeM+FiLw4rE5w3N53QTEGQYkDt+D2KQ/A/skDDJI59nxGOEYFwVEEYTVSo926qQ4o4hJMHxFV5D7DL/vRifrDg7gmizAciVz2q+o3C7piZ/igYZaTsdmTE3B4hMkB/l0otUQKE/iS1pfWT0Bt/2e+wqRzlNWzOMwUXQi9ZJ21oNLoNh7EoCENdOcjZnMwW5/93jeV1XmMh2+SvjnxyawxqEyH/YXAaS/XprOWG430vWj1w7GFwtEay27l9waBQSXfIFUTaMT8X9JIJWPZfZiP1DKhp5lKhtd4TdGWLeWBlnbYk3lJe7RhCyYcEJn194Y8wAmQNyBH/CM+MTm4qX/VQXyrGiNYviN6qye1h69bPhsdl/lc4KBIE6l8QIa080sHOkB2unkRJEZtbFB+LXWhLO9nZmhNVblzA8dzNSYDTatkK/Ii3XhuAgXGzQDkLz2wI9XGEVp238BstrHbuazDcg/2F83QhKBNZDiRrY5z0Zr5hKlA563gqJkK03g7tGl1PCahMuJET7mk7l/fp7MJny9JIWyJzaMu2LSJr89MdhOIVGCy4PPNUIHaMxWhx9PruzYe/4jm04JsV5rVeLBnXCJ806MSVTOxzDbeEe6ALS1v15ZjoJoH5mrzjdQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(366016)(23010399003)(376014)(11063799006)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MU1iU0hlZ3ZxbCtoNjcrcFYxNjdkNG5XcTlqWTVTeDFKVEdwMkFSZDJTclJI?=
+ =?utf-8?B?aDVkb0srNkMwMzF5S3FUY2pKMFk5T3Era3dUaDJtcU1HK3hwMGVramxEZjRa?=
+ =?utf-8?B?VGRDSEN3djdOSVV4Y2RSV01oeTA1OGZQY3I5SWJPTFV4Qm1oUzdFMERlNHEw?=
+ =?utf-8?B?bERZNHprYW91V0tqeW9IWFBEeGVVYnBCcU1PZHVxeWVDZmVOR2d0blNlcFVh?=
+ =?utf-8?B?TVZ3LzlZNWZrR0NBLy92ME1QbmMwR1dRSDFEMFByMzN5LzVyN3EycFpIOTZ3?=
+ =?utf-8?B?MWxLYmFjd1N1ZWQ0K3M3Y0JONWpMWlIyNnFNK1RNRWVQdzNPRVFEUlhJWGNl?=
+ =?utf-8?B?WHNWMHM5UHdDTGFwK2VSNVE4d1FCaWxCdkx4ckRKOVRzbVIzZkluajNVVkp6?=
+ =?utf-8?B?SDN0TWhscW02bURVTTQ1T0gvOTFZemxVK0ptT0xDT1JXeEdlMlBxR2pEZG5k?=
+ =?utf-8?B?WDZZbDdZVk5xK1dFeUFIeFhkTXh5dU4xanFRbjFQMzBMN3pPb3NXL0QzME1Y?=
+ =?utf-8?B?S0tOTS9UNmNseitsaTZDTnoyMzhET3pyYlk1dXZvSzlteE02RnlTeWNPZi9n?=
+ =?utf-8?B?UlQ4cC8rL1hxM25LcldTM1NOWHlNSzZRZ2NWaG5YK2dIQTFpNUNPSmJNQ0RD?=
+ =?utf-8?B?ZWJ2NHkwT1V4Z2JWSHpqNFlsL1pJVnZ5UHR1VHRBUEFHSldaQkQzSnJmY3Jh?=
+ =?utf-8?B?UHlVUkVsNVFuaEdQS1NrVGR6RTgrUWQ0eTIwYXd2VmdFL1dCNEpiQkNTY3Nr?=
+ =?utf-8?B?NzI0N2J1b29pdnh2eFI0aHplNWgxZzMwU1UrWHJ0bGt4TjhIem52NGRXYThB?=
+ =?utf-8?B?ZnFFa05JSlFSZFYxc0h2ZlRyNkd1eFlZQ2xSakdnbnpVeFp3MVNyWElkdFUr?=
+ =?utf-8?B?b3pIc0c5VVp4bWJpTlZ3Tzl1MkJnOHlXVm9mWEpUMkpVZnhDUmFnblY3WTFu?=
+ =?utf-8?B?eFl5K2JTMkZaeTdEaEQzT21XemhxdWhscGJYN051eElJcnkxZ1FBOUJ0ZlZZ?=
+ =?utf-8?B?SXo0SjZmZStjTzdwb0pzSkk0UDI5Ni93SG1QcERaWWNldEZrbTBUbDdaYXhq?=
+ =?utf-8?B?OUpWY29RMi9nSXhreE1DbGhOdDI4Vzc5d1NlQnpMWW1zUnB1Qmg5NlJWOThK?=
+ =?utf-8?B?Rk5UQWhWMGxrYjFZNVNjbTE2Ym12QzBzK3MxSjU1UTVJOTA0U04vTmVtNllE?=
+ =?utf-8?B?U0Y4aXlCWHhuK0QvbElwMC9zaGlaZVFHTzNnTmd6cVk0VEg4M0d5c1ZWMUNW?=
+ =?utf-8?B?ak1pS3dhbHlHQ3RzWXVQQ0Z3Z2JHQXgyQmxRVGJLQ3hSYWVvRHJVMnJ6MjVa?=
+ =?utf-8?B?c0M2TDB4VEM0VXhoZ1BzVVBxdi9ZRjlmRHNrd0hmN3ZDaWNoYXdtMTVTWGI0?=
+ =?utf-8?B?WWxKdmJLMW5ZRmQ5eVBFZmRINWVHZVdoNytLa0NIVFBWSnpGWGx0VG01MGVm?=
+ =?utf-8?B?Z0h0V2NUcXdnclFTNXJzYnlLUzBkV2diblYvbUszTkRRZGpmV0pDQkF2UzlQ?=
+ =?utf-8?B?VkRFODJwYTBwdWNCZ1Q3TzE4MGJpZzNpZUt6dVlQM09EbGE2em81Mldsa0E5?=
+ =?utf-8?B?V1djY2hvQ0R0TXpmY0g0eUhleXlCU2gwbG9zc1hOOW1jaUYrWkZZWDUrWkhk?=
+ =?utf-8?B?N3gwc2Z3dkZtRjhYKyt2dUs0b0NueHhkQ2pYekc3ci9HY1czcWdPU3ErZzdQ?=
+ =?utf-8?B?alJ6SXB1S1pTWkhvZXFYdlgyNURjb0xaSElOQXhDOEhDeSttaE9GVUVtWVJV?=
+ =?utf-8?B?NlcrOFNZeW96RnNWVy9nMUZxK3FEa2liM3o4SDF3d0tuYkdGNlROVCtNYkxQ?=
+ =?utf-8?B?SlAzNFZJd29EYXJYak0vYlJYbzU4MDZvK3JpaG1NbHpGcXIybnptUGtKNkl6?=
+ =?utf-8?B?TnZ5MkVsZ2p6SzdWaWFkS1lWWU5OMzNwOFBud0tqTjV5Q0tXMko3clVRSWpZ?=
+ =?utf-8?B?QmhzZWpHMU1yN05vT2oxbWNLTzJ3ekZWWklIL3NheWVsaStucGswRFgyNVN1?=
+ =?utf-8?B?ejVZT1NEVENQKzQ1ZTBlUDByVWlKMVVSRlNjd1F0bWNtODBjWnlQUVBRUnhu?=
+ =?utf-8?B?aTJuVkN0L1VrUFlvZHNzaFlVSnZqUjBsVFdpZlRsNHVkNzlGNTNqaEVOeTZN?=
+ =?utf-8?B?TC9ESDFMbEcvNVdDVUI5OEhzZlVHd3RXWnNjTzBhVGV4bHRMamFpdW5zZktZ?=
+ =?utf-8?B?ZWNOMHVZVmxkR0JEUmxYWkkrNVBNN084NEZJNnpFNlJtUE5hVEtacEdrc0lE?=
+ =?utf-8?B?Vm4zNlRwR2NJVWEza0E1WDRjME85RWVxZzhlZFRuSWd2bkdKODR6Vkx2UkUy?=
+ =?utf-8?Q?wUzQAtO3/VVP3QmOAh?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c5cbe5f5-a06f-4643-e2bb-08df5bf2b0a3
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 04:03:21.6080
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: TqFnVYFR3bbis+85qdWupxwP6nOKrXXhQE009SYM419O1JfulOx2lLg05ifZrzJW
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB807852
 
-On 12/16/26 19:23, Victor Chernyakin wrote:
-> This driver wants to conditionally set HWMON_F_INPUT on its
-> fan channel. It currently does this by manually building up
-> its channel list, but it's simpler to define a constant channel
-> list and conditionally return 0 from hwmon_is_visible.
-> 
-> Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+On 16 Dec 2026, at 22:20, Muchun Song wrote:
 
-For my reference:
+>> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
+>>
+>> This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
+>
+> Hi Zi Yan,
+>
+> I'd like to understand the semantics of the PG_folio page flag, both
+> currently and in the future.
+>
+> Judging by its name, my impression is that it marks whether a page (or
+> a contiguous memory block) is part of a folio. I understand that's not
+> what it does today — it seems more narrowly scoped. Is the intent that
+> it will become a general "this page belongs to a folio" marker in the
+> future, or will it remain a specialized flag for a specific subset of
+> folios?
 
-Reviewed-by: Guenter Roeck <linux@roeck-us.net>
+I want to clarify the definition of “folio” first. folio was added by
+willy to represent a chunk of memory managed as a whole (order-0 or
+compound pages), but as willy converted more and more struct page,
+we discovered that the initial definition of folio is too broad and
+wanted to limit it to only rmappable memory, i.e., anonymous memory
+and pagecache memory and give other kinds of folio different names.
+More details can be found at: https://kernelnewbies.org/MatthewWilcox/Memdescs.
 
-I'll apply the patch after the upcoming commit window closes.
+To answer your question, PG_folio is going to identify rmappable memory
+only. For other types of pages, we are planning to have different
+structs for them. For example, we already have struct slab and
+struct ptdesc, where the former can be a compound page. There will be
+more struct page types coming.
 
-Thanks,
-Guenter
+>
+>> "mm/page-flags: remove PG_private") to identify pages belonging to
+>> non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
+>> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
+>> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+>>
+>> It is on top of mm-next-2026-12-16.
+>>
+>> It is almost the end of the year, but I would like to push this out, so
+>> that people are aware of the fundamental changes in MM.
+>>
+>> Happy New Year! :)
+>>
+>> Background and design
+>> =====================
+>>
+>> User-mapped driver/kernel pages have no anon_vma or page-cache mapping for
+>> reverse-mapping walks; calling into rmap only maintains mapcount,
+>> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
+>> rmappable-folio invariants in rmap (see the TODO in
+>> __folio_rmap_sanity_checks() in the base tree).
+>>
+>> For ordinary buddy-allocated folios, PG_folio is set at allocation time in
+>> page_rmappable_folio() on every page of a non-hugetlb rmappable folio
+>
+> This is really frustrating. HugeTLB is getting singled out for special
+> treatment again. I haven't looked deeply into the code implementation, so
+> I just wanted to ask: can't we really unify this?
 
-> ---
-> Tested by compiling.
-> 
-> ---
->   drivers/hwmon/kfan.c | 41 +++++++++++++++--------------------------
->   1 file changed, 15 insertions(+), 26 deletions(-)
-> 
-> diff --git a/drivers/hwmon/kfan.c b/drivers/hwmon/kfan.c
-> index f353acb66749..89335899680e 100644
-> --- a/drivers/hwmon/kfan.c
-> +++ b/drivers/hwmon/kfan.c
-> @@ -31,14 +31,6 @@ struct kfan {
->   	void __iomem *base;
->   	bool tacho;
->   	bool regulable;
-> -
-> -	/* hwmon API configuration */
-> -	u32 fan_channel_config[2];
-> -	struct hwmon_channel_info fan_info;
-> -	u32 pwm_channel_config[2];
-> -	struct hwmon_channel_info pwm_info;
-> -	const struct hwmon_channel_info *info[3];
-> -	struct hwmon_chip_info chip;
->   };
->   
->   static bool kfan_get_fault(struct kfan *kfan)
-> @@ -150,11 +142,13 @@ static int kfan_read(struct device *dev, enum hwmon_sensor_types type,
->   static umode_t kfan_is_visible(const void *data, enum hwmon_sensor_types type,
->   			       u32 attr, int channel)
->   {
-> +	const struct kfan *kfan = data;
-> +
->   	switch (type) {
->   	case hwmon_fan:
->   		switch (attr) {
->   		case hwmon_fan_input:
-> -			return 0444;
-> +			return kfan->tacho ? 0444 : 0;
->   		case hwmon_fan_fault:
->   			return 0444;
->   		default:
-> @@ -176,12 +170,23 @@ static umode_t kfan_is_visible(const void *data, enum hwmon_sensor_types type,
->   	return 0;
->   }
->   
-> +static const struct hwmon_channel_info *const kfan_hwmon_info[] = {
-> +	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_FAULT),
-> +	HWMON_CHANNEL_INFO(pwm, HWMON_PWM_INPUT),
-> +	NULL
-> +};
-> +
->   static const struct hwmon_ops kfan_hwmon_ops = {
->   	.is_visible = kfan_is_visible,
->   	.read = kfan_read,
->   	.write = kfan_write,
->   };
->   
-> +static const struct hwmon_chip_info kfan_chip_info = {
-> +	.ops = &kfan_hwmon_ops,
-> +	.info = kfan_hwmon_info,
-> +};
-> +
->   static int kfan_probe(struct auxiliary_device *auxdev,
->   		      const struct auxiliary_device_id *id)
->   {
-> @@ -206,24 +211,8 @@ static int kfan_probe(struct auxiliary_device *auxdev,
->   	if (status & KFAN_STATUS_TACHO)
->   		kfan->tacho = true;
->   
-> -	/* fan */
-> -	kfan->fan_channel_config[0] = HWMON_F_FAULT;
-> -	if (kfan->tacho)
-> -		kfan->fan_channel_config[0] |= HWMON_F_INPUT;
-> -	kfan->fan_info.type = hwmon_fan;
-> -	kfan->fan_info.config = kfan->fan_channel_config;
-> -	kfan->info[0] = &kfan->fan_info;
-> -
-> -	/* PWM */
-> -	kfan->pwm_channel_config[0] = HWMON_PWM_INPUT;
-> -	kfan->pwm_info.type = hwmon_pwm;
-> -	kfan->pwm_info.config = kfan->pwm_channel_config;
-> -	kfan->info[1] = &kfan->pwm_info;
-> -
-> -	kfan->chip.ops = &kfan_hwmon_ops;
-> -	kfan->chip.info = kfan->info;
->   	hwmon_dev = devm_hwmon_device_register_with_info(dev, KFAN, kfan,
-> -							 &kfan->chip, NULL);
-> +							 &kfan_chip_info, NULL);
->   	return PTR_ERR_OR_ZERO(hwmon_dev);
->   }
->   
+It is the other way around. HugeTLB has its own code path in rmap code,
+that is why it does not get PG_folio. HugeTLB even does not have
+PG_large_rmappable set in current code base, so a lot more effort will
+be required to bring PG_folio, which can be seen as PG_rmappable for
+any order, to hugetlb.
 
+There were discussions on removing hugetlb special code and merging hugetlb
+into core-mm, but none got into real code changes. Adding PG_folio
+to hugetlb in current code base would add more !folio_test_hugetlb()
+checks in core-mm.
+
+Why do you want hugetlb to get PG_folio?
+
+
+Best Regards,
+Yan, Zi
