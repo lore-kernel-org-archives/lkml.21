@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524647;
-	b=i6ZMylac+3RWbwJ/l96SxDSs6Ouq/89kLv82gKFd+/CJCl1dNMMBn0SnKSThxlaAWmyJ
-	 XCYjPhqmgTTEZrH5S6TYTvRiHUVDLzJJP+NFLggSYnF4/RbFxYIWUptq4BPnBztut7JBf
-	 VUTpRLGfoFzkn1BilzXnqXVKbmx3ApMpSX7hkiBAbYMTEpc1H0QAaPvJD0LEV04iqp6NG
-	 prbn5HhF5mlx6hr416fRICf7k7sZMh20xNwoJtJKywOuvxxvbgdljRXJRG4m9aW0v3xUj
-	 ixqVWq+uJDpuSDqQBrC0U/cl8S5Z+diqG9O4Gk1Wk8GfAqbhQSHy7b7jVD5TSa2QG9Q==
+	t=1797524677;
+	b=TWcOYZdE1TxuVTGlMM4uvbBbHAASgQ2kPy+pytPWZyWK/QwI6BRFha8bx8Y6VFQiRjUR
+	 /Z+mrBYB5sSbKZ16fc+RXyz00Iglc78nzW1a6+YM5fASbYj3zM0LL6BsgUrK5COSCtPnI
+	 EW+C00OIiQZxRyNgch80oe9E8g4gT+32jYUxlplq2ptC34nOxueu7MJetqzC5DoGcH9Lt
+	 XmRJ11ZKHnVtRClSKaRONZ9SuaalwNMZNtLH72cdcd3LDaWOCYJZNipoVyUcMjm2mv0Fo
+	 gy2WpLXhygPkf12f3QE8OpoccJhTkQAlUtKsbXZSmCh8ZxvPDTXjU3Lq0nHcGOSwP/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524677;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=A3u0XjvW6ysz/j7wkVisXBeTG1FUDpo4+1/3QXqCaL0=;
-	b=18xrDSjAiYTpbsMt40UsAJEpQ6MF8w6QNGE4u9nCipJdLSV4OUvnp5T9VpdfYOAMr5iC
-	 d5zwI7EybvJ2IXqFyHKqRgh+ZntFmv2sqQZleOzCXMrERIfpGnUAbEOWDk48WxtZwC+Fo
-	 u23WUVcGUxUCcS+1abO8g+RpxEjcpgqLdaV0s44nT3LS3J0ts+zR5WdWdHaSk7Cxc5M/4
-	 zWPYsW+7FGIn+516c6oUt9aCWSS6fFbQQ70jVgRtNBCYT80hVooCHJmAXEaL6oa3F4qHB
-	 rsYLhFAYKnmbug9qzXSYRU0HlaTwe9V9e+SN1rKFWdtA0HbCVoTh0Ki+7SDA1SQfDBQ==
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=pecvW5C6VyTbWJar4PaECIIUVGQx6FwYSrwjLnSi5dk=;
+	b=jm4O5iRxczs7jgI4xIjVEwtE6mDPPCgsQFZ7lFRJeTBCB3alNbotciap2f1N6TbiU2IT
+	 zUkRj+AcTQcXEiDcjDGhPhMt5d4r7fo+QENxeQAfsgsOZ8vu7idg/cY0kvrF/v8YmBrRx
+	 zP+21i6Vt0YUeubRj1HTp+O3hdpM1X4qBHghDUI6G3NIb5Dr6EVdPjXB5Re1AqH0UKz4P
+	 +P97orbbsHQHKUNyUqF2JnMNI9ttw9njnxss8hDN291A21OyCVAejveV7KpS+Thg52cRd
+	 S7Yj7LmBs3bNdADOE1zUobPJvNNj7C+V42E3d+BRBtA0YGq0EgleohiaaL5rBx2kGHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FMuRGBRx;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dmarc=pass header.from=amazon.co.uk;
+	spf=pass smtp.mailfrom=amazon.co.uk;
+	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=dFh+HQ1V;
+	arc=none smtp.remote-ip=52.42.203.116
+Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA9D606A31D;
-	Thu, 17 Dec 2026 16:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA9D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDD1606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:24:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BDD1606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FMuRGBRx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797524647; x=1829060647;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=OGdVGSRhc/AvEnHgOeQrYtNYNO+2R7zLrx1YsUvvqL8=;
-  b=FMuRGBRxQglBe30BrpPLchUq+jsULpYnQB+ThkYah8VcKv2H9ZmsfI68
-   4rpUslexf7pbJd4ACEjoRsmQkPFdVtKxgCbnMvPqWDkuGaEY/yg1p3pj0
-   FdpkBjYBRdDRGXNCOmZidRL7CZTrt4UfZb0Fra1+j3TjsvPiqsM6cXrXG
-   ERLps6C8zvzNe5iyuHPkwQvDlVIH/QormG+Tbi28oa0osx5KZKqW4LHMx
-   v8P8gkJMP9JJONUd9JeJsPhx7ZKoDMrv3VTGL0b9FtzTEph/PG94gBkio
-   Wa01hnm0VGfGV7ctEbFFMwpl5aP5v63fLnvgvmgFACY9u59OzZFJ2PCUX
-   g==;
-X-CSE-ConnectionGUID: XlI4gfY6SzOhrP6/tkK4lg==
-X-CSE-MsgGUID: Jt/O7vrkT4uz5rLd9mZlYQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="1416589"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1416589"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:24:06 -0800
-X-CSE-ConnectionGUID: H7/T4BpFR7+lOoRNDq2eSg==
-X-CSE-MsgGUID: 5J0mct6bSnCBu3MaLiPq4Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17711827"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.243])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:24:02 -0800
-Date: Thu, 17 Dec 2026 18:24:00 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v4 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <ayQMoO_tAeqsy_HG@ashevche-desk.local>
-References: <cover.1797475662.git.akhilesh.patil@linux.dev>
- <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=dFh+HQ1V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
+  s=amazoncorp2; t=1797524676; x=1829060676;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=pecvW5C6VyTbWJar4PaECIIUVGQx6FwYSrwjLnSi5dk=;
+  b=dFh+HQ1VnIsWSboOxQ6/EooKD5wKXrcOPXE9SYewnW9To1d7Fld5+GEa
+   2GgLaiKSSp60LP1QdrMuQNewRruoIoUOpkGNcKJnPUsf8N3kkv74qKNDe
+   791VVwryXzhIX/QxaKn+66WD+xo8mxqwMF3i1d8hMRRIjmWQOJvrra7V1
+   pMUZp/Ybj6Xq0hFfzpX7+72URQW5RJeGBMrYvOXYaN1Vd50PGTqdz1W7I
+   DOJmlMtZX0sa5YtnptewD+aFdIRZGbSeNOiXrUVOblviTieN45wABD5dO
+   8yE7WZU2XCtWFoxc+Y1lbgJkqycn5xOx1kLuoxfCNhrx58HbqVoyeRoG9
+   w==;
+X-CSE-ConnectionGUID: UuAJPUlrRmSJEvh/ECpOMw==
+X-CSE-MsgGUID: PP2kgbNwTPaIu5WmBQdYig==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37318422"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:24:32 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:11377]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.20:2525] with esmtp (Farcaster)
+ id 2748680f-4d02-4227-9787-2e549f3824be; Thu, 17 Dec 2026 16:24:32 +0000 (UTC)
+X-Farcaster-Flow-ID: 2748680f-4d02-4227-9787-2e549f3824be
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:24:32 +0000
+Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:24:30 +0000
+From: Jasper Wise <jaspwise@amazon.co.uk>
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
+CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
+	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
+ Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
+	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH v3 07/14] virtio_pci: read the device memory buffer registers
+Date: Thu, 17 Dec 2026 16:19:17 +0000
+Message-ID: <20261217161924.1174113-8-jaspwise@amazon.co.uk>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,172 +87,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Thu, Dec 17, 2026 at 04:30:18AM +0000, Akhilesh Patil wrote:
-> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> Use serdev interface to communicate with sensor over UART.
-> Implement read co2, get software revision, get instrument number
-> commands.
-> 
-> Tested on TI am62x sk board on UART5 with 1200 baud rate.
+From: Alexander Graf <graf@amazon.com>
 
-...
+In preparation to support VIRTIO_F_DMB, read the two registers a device
+uses to describe its Device Memory Buffer. Both are read-only le16
+fields at the end of the common configuration structure. dmb_shm_id
+names the VIRTIO_PCI_CAP_SHARED_MEMORY_CFG capability that
+virtio_pci_find_shm_cap() has to find to map the region, and a device
+reports it from the moment it offers the feature. dmb_mem_type describes
+the memory the region is made of: VIRTIO_DMB_MEM_TYPE_COHERENT means a
+write by either side becomes visible to the other with no cache
+maintenance by the driver. It is reported from the offer too, so a
+driver that does not support the value it reads can decline the offer
+instead of failing the device afterwards.
 
-> +CONTEXT_ANALYSIS_acd10.o := y
+Add both fields, VIRTIO_PCI_COMMON_DMB_SHM_ID and
+VIRTIO_PCI_COMMON_DMB_MEM_TYPE for the offsets check_offsets() asserts
+them against, and vp_modern_get_dmb_shm_id() and
+vp_modern_get_dmb_mem_type() to read them. vp_modern_probe() capped the
+common cfg mapping at the end of admin_queue_num, exactly where
+dmb_shm_id starts, so extend it to the end of dmb_mem_type.
+vp_modern_map_capability() takes that as an upper bound, so a device with
+a shorter common cfg maps what it has and mdev->common_len records how
+much.
 
-Why?
+Link: https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspwise@amazon.co.uk/
+Assisted-by: Kiro:claude-opus-5 checkpatch sparse
+Signed-off-by: Alexander Graf <graf@amazon.com>
+Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
+---
 
-...
+  - Say the device reports both registers from the offer
 
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/completion.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/errno.h>
+---
+ drivers/virtio/virtio_pci_modern_dev.c | 47 +++++++++++++++++++++++++-
+ include/linux/virtio_pci_modern.h      |  2 ++
+ include/uapi/linux/virtio_pci.h        | 20 +++++++++++
+ 3 files changed, 68 insertions(+), 1 deletion(-)
 
-> +#include <linux/iio/iio.h>
-> +#include <linux/iio/sysfs.h>
-
-Move it to a group...
-
-> +#include <linux/jiffies.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/serdev.h>
-> +#include <linux/string.h>
-> +#include <linux/sysfs.h>
-> +#include <linux/types.h>
-> +#include <linux/unaligned.h>
-> +
-
-...somewhere here.
-
-> +#define ACD10_SERIAL_BAUDRATE		1200
-> +#define ACD10_SERDEV_TIMEOUT		msecs_to_jiffies(500)
-
-...
-
-> +struct acd10_state {
-> +	struct serdev_device *serdev;
-> +
-> +	/* Lock to acquire during CMD/RESP sequence */
-> +	struct mutex lock;
-> +	struct completion buf_ready;
-> +
-> +	/* Single buffer to hold tx and rx data */
-> +	u8 buf[16];
-> +	u8 buf_idx;
-> +	u8 rx_expected_len;
-> +
-> +	u8 inst_num[10];
-
-__nonstring
-
-> +};
-
-...
-
-> +static const struct acd10_cmd_info cmd_info[] = {
-> +	[ACD10_CMD_READ_CO2] = {
-> +		.cmd_code = 0x01,
-> +		.tx_frame_len = 5,
-> +		.tx_data_len = 0,
-> +		.rx_frame_len = 9,
-> +	},
-> +
-> +	[ACD10_CMD_CAL] = {
-> +		.cmd_code = 0x03,
-> +		.tx_frame_len = 7,
-> +		.tx_data_len = 2,
-> +		.rx_frame_len = 5,
-> +	},
-> +
-> +	[ACD10_CMD_READ_SWREV] = {
-> +		.cmd_code = 0x1E,
-> +		.tx_frame_len = 5,
-> +		.tx_data_len = 0,
-> +		/*
-> +		 * Note: datasheet says sw rev response is D1-D11 with D11 reserved.
-
-SW rev
-
-or even
-
-SWREV
-
-(assuming this is the acronym used in the datasheet for this register).
-
-> +		 * However, sensor actually sends only D1-D10 (10 bytes).
-> +		 * Hence, rx_frame_len is 15 and not 16.
-> +		 */
-> +		.rx_frame_len = 15,
-> +	},
-> +
-> +	[ACD10_CMD_READ_INS_NUM] = {
-> +		.cmd_code = 0x1F,
-> +		.tx_frame_len = 5,
-> +		.tx_data_len = 0,
-> +		.rx_frame_len = 15,
-> +	}
-> +};
-
-...
-
-> +	drv_state->buf[ACD10_FRAME_START_IDX] = ACD10_FRAME_START;
-
-Be consistent and do *not* rush. I already commented on previous version which
-is not addressed here. Wait at minimum 24h for the simple changes and a few
-days like for this. I would *not* expect to see any new version before Monday.
-
-...
-
-> +static size_t acd10_receive_buf(struct serdev_device *serdev,
-> +				const u8 *data, size_t len)
-> +{
-> +	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
-> +	struct acd10_state *acd10 = iio_priv(indio_dev);
-> +	size_t consume;
-> +
-> +	consume = min3(len, acd10->rx_expected_len, sizeof(acd10->buf) - acd10->buf_idx);
-
-This requires minmax.h.
-
-> +	for (unsigned int i = 0; i < consume; i++)
-> +		acd10->buf[acd10->buf_idx++] = data[i];
-> +
-> +	acd10->rx_expected_len -= consume;
-> +
-> +	if (acd10->rx_expected_len == 0) {
-> +		acd10->buf_idx = 0;
-> +		complete(&acd10->buf_ready);
-> +	}
-> +
-> +	return len;
-> +}
-
-...
-
-> +	baudrate = serdev_device_set_baudrate(serdev, ACD10_SERIAL_BAUDRATE);
-
-> +	dev_dbg(dev, "baud rate set to: %u\n", baudrate);
-
-Do we really need this? The below check and error message already enough to
-tell the same information (just needs to be deducted from: driver probed
-successfully, driver didn't spill the below error message).
-
-> +	if (baudrate != ACD10_SERIAL_BAUDRATE)
-> +		return dev_err_probe(dev, -EIO, "baud rate expected: %u, got: %u\n",
-> +				     ACD10_SERIAL_BAUDRATE, baudrate);
-
+diff --git a/drivers/virtio/virtio_pci_modern_dev.c b/drivers/virtio/virtio_pci_modern_dev.c
+index 062053f516bd..52a6be2bd337 100644
+--- a/drivers/virtio/virtio_pci_modern_dev.c
++++ b/drivers/virtio/virtio_pci_modern_dev.c
+@@ -217,6 +217,10 @@ static inline void check_offsets(void)
+ 		     offsetof(struct virtio_pci_modern_common_cfg, admin_queue_index));
+ 	BUILD_BUG_ON(VIRTIO_PCI_COMMON_ADM_Q_NUM !=
+ 		     offsetof(struct virtio_pci_modern_common_cfg, admin_queue_num));
++	BUILD_BUG_ON(VIRTIO_PCI_COMMON_DMB_SHM_ID !=
++		     offsetof(struct virtio_pci_modern_common_cfg, dmb_shm_id));
++	BUILD_BUG_ON(VIRTIO_PCI_COMMON_DMB_MEM_TYPE !=
++		     offsetof(struct virtio_pci_modern_common_cfg, dmb_mem_type));
+ }
+ 
+ /*
+@@ -306,7 +310,7 @@ int vp_modern_probe(struct virtio_pci_modern_device *mdev)
+ 	mdev->common = vp_modern_map_capability(mdev, common,
+ 			      sizeof(struct virtio_pci_common_cfg), 4, 0,
+ 			      offsetofend(struct virtio_pci_modern_common_cfg,
+-					  admin_queue_num),
++					  dmb_mem_type),
+ 			      &mdev->common_len, NULL);
+ 	if (!mdev->common)
+ 		goto err_map_common;
+@@ -758,6 +762,47 @@ u16 vp_modern_avq_index(struct virtio_pci_modern_device *mdev)
+ }
+ EXPORT_SYMBOL_GPL(vp_modern_avq_index);
+ 
++/*
++ * vp_modern_get_dmb_shm_id - read the Device Memory Buffer shared memory id
++ * @mdev: the modern virtio-pci device
++ *
++ * The value identifies the VIRTIO_PCI_CAP_SHARED_MEMORY_CFG capability that
++ * describes the Device Memory Buffer region.  Valid whenever the device
++ * offers VIRTIO_F_DMB, and the caller has to have established that the common
++ * configuration structure is long enough to hold the field.
++ *
++ * Returns the shared memory id.
++ */
++u16 vp_modern_get_dmb_shm_id(struct virtio_pci_modern_device *mdev)
++{
++	struct virtio_pci_modern_common_cfg __iomem *cfg;
++
++	cfg = (struct virtio_pci_modern_common_cfg __iomem *)mdev->common;
++	return vp_ioread16(&cfg->dmb_shm_id);
++}
++EXPORT_SYMBOL_GPL(vp_modern_get_dmb_shm_id);
++
++/*
++ * vp_modern_get_dmb_mem_type - read the Device Memory Buffer memory type
++ * @mdev: the modern virtio-pci device
++ *
++ * The value describes the memory the Device Memory Buffer region is made of.
++ * VIRTIO_DMB_MEM_TYPE_COHERENT means the region is cache coherent.  Valid
++ * whenever the device offers VIRTIO_F_DMB, and the caller has to have
++ * established that the common configuration structure is long enough to hold
++ * the field.
++ *
++ * Returns the memory type.
++ */
++u16 vp_modern_get_dmb_mem_type(struct virtio_pci_modern_device *mdev)
++{
++	struct virtio_pci_modern_common_cfg __iomem *cfg;
++
++	cfg = (struct virtio_pci_modern_common_cfg __iomem *)mdev->common;
++	return vp_ioread16(&cfg->dmb_mem_type);
++}
++EXPORT_SYMBOL_GPL(vp_modern_get_dmb_mem_type);
++
+ MODULE_VERSION("0.1");
+ MODULE_DESCRIPTION("Modern Virtio PCI Device");
+ MODULE_AUTHOR("Jason Wang <jasowang@redhat.com>");
+diff --git a/include/linux/virtio_pci_modern.h b/include/linux/virtio_pci_modern.h
+index 9a3f2fc53bd6..80643c895495 100644
+--- a/include/linux/virtio_pci_modern.h
++++ b/include/linux/virtio_pci_modern.h
+@@ -162,4 +162,6 @@ int vp_modern_get_queue_reset(struct virtio_pci_modern_device *mdev, u16 index);
+ void vp_modern_set_queue_reset(struct virtio_pci_modern_device *mdev, u16 index);
+ u16 vp_modern_avq_num(struct virtio_pci_modern_device *mdev);
+ u16 vp_modern_avq_index(struct virtio_pci_modern_device *mdev);
++u16 vp_modern_get_dmb_shm_id(struct virtio_pci_modern_device *mdev);
++u16 vp_modern_get_dmb_mem_type(struct virtio_pci_modern_device *mdev);
+ #endif
+diff --git a/include/uapi/linux/virtio_pci.h b/include/uapi/linux/virtio_pci.h
+index e732e3456e27..ca7013726083 100644
+--- a/include/uapi/linux/virtio_pci.h
++++ b/include/uapi/linux/virtio_pci.h
+@@ -193,6 +193,24 @@ struct virtio_pci_modern_common_cfg {
+ 
+ 	__le16 admin_queue_index;	/* read-only */
+ 	__le16 admin_queue_num;		/* read-only */
++
++	/*
++	 * Reports the shmid of the Device Memory Buffer region.  Valid
++	 * whenever the device offers VIRTIO_F_DMB, so that a driver can read
++	 * it before it accepts.
++	 */
++	__le16 dmb_shm_id;		/* read-only */
++
++	/*
++	 * Reports the memory type of the Device Memory Buffer region.
++	 * VIRTIO_DMB_MEM_TYPE_COHERENT means the region is cache coherent: a
++	 * write by either side becomes visible to the other with no cache
++	 * maintenance by the driver.  Every other value is reserved, and a
++	 * driver must not accept VIRTIO_F_DMB unless the value is one it
++	 * supports.  Valid whenever the device offers VIRTIO_F_DMB, so that a
++	 * driver can read it before it accepts.
++	 */
++	__le16 dmb_mem_type;		/* read-only */
+ };
+ 
+ /* Fields in VIRTIO_PCI_CAP_PCI_CFG: */
+@@ -235,6 +253,8 @@ struct virtio_pci_cfg_cap {
+ #define VIRTIO_PCI_COMMON_Q_RESET	58
+ #define VIRTIO_PCI_COMMON_ADM_Q_IDX	60
+ #define VIRTIO_PCI_COMMON_ADM_Q_NUM	62
++#define VIRTIO_PCI_COMMON_DMB_SHM_ID	64
++#define VIRTIO_PCI_COMMON_DMB_MEM_TYPE	66
+ 
+ #endif /* VIRTIO_PCI_NO_MODERN */
+ 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.50.1
 
