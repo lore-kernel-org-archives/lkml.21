@@ -1,97 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519587;
-	b=pEKUlGInIgq8RYbeXYehQGghE4uT7NpVJ9tbZ7FYztn9NHSsKQjj2YmNWeVtilizLVkV
-	 JZ59VWQz6LaKl8rMnia9m8FZ3D91lXc0WfEYjK+mR+3Qusx5atlmHp+c4iSrukjb3zYb2
-	 YjfMPJxzvVOXQp3TFtHL9ikffEmED+0LTB+sYmsV2fSVYFgAbskAlD3vvZ3kYGRVjTzvg
-	 E6uF5oV3onKfBfvvOcUdSQV00IDKjXwfS+tpMws5nXOm61Ad/K+QxGYJ7XNLQKKvwFTZB
-	 akS7Pm9Nz2PhXIOutoJnV5mcPrTgAwBRK9DYYQJA/OaxFuOEAPH5bo6AleLoh/fgTDQ==
+	t=1797519592;
+	b=mUhMq1YHd2g6ys7if4jLuWOC4JuYZ6ST0PCkNHPswrRr/UfbfzHETtK9FjRS3bc9/ARw
+	 ZJeJJ7SlMDeYKxIRKXOlYCt3SOTCvPGKGtH4lFpFlHjKhiS87mSJHj1pKJ4IFAH1q8D/W
+	 9LzF5LboUoEeEjbjBkCwph7Ee4oVVR9cuWv2Pjt80cQKTZA7YKaLWk/79d6G1LzsfA4x6
+	 uN0A6ur1im4qMM4s8b+N5PY4keqD1nBsuHLcHwjl1hl6v7WuPfDfpM+JyJrAbdF91Hmfq
+	 heTzmdCG6JR2Nga87zeJRBSzZ/CojVl8ddQq+2J92bukOQ5O5LX8K9BWRmHzTaSJPQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519587;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TjjHnSB3QUtwlJBQM30s4avvTyZWzqnhbQf3+VpMxkY=;
-	b=iTs+kiS/gqqGTJ70s/jVvxEuh5N5svS4jDfkgTT/7ZGCnZ79RLiyVfxxS5sAPMH1Lv5f
-	 8TlcJHzAaV0zdPnkdOHrVcLmE8gIMxON6kDJBQm5LKbjTlYUmd8bdLWChL9vYpdmo7UkN
-	 nGkIPEXhayjqh6EojbSkc+lU3JN7MpkJGX3LcVcP7lKOYSHw3/3WhfummnPNfueOXrFOK
-	 BLsYeLMWsbU7lpaHaD7lgDpmAqEEhamQ0mQq59G1LX8/cJljI6QzDSQWsFHWlaztH/Bny
-	 buMorTVzlv+wUSmUs9rcZgY6c7RraWwagaAwAziDCoQsx1AwokOrGudCjFWYWn+c5YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519592;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
+	b=rcI0t6At86JBflUBqzAOmfP7Z6Xy32DFHMLgl/wCR9MAxkVWD88AdXwtcgW6fiQ6Gf/G
+	 a7TAuXLa3fvTm9WPnLAjfccKAzCVu1pDyWktmPRpos3GBCIkRciEAtk3LKmzCF/a8GxBS
+	 qg1/t0AT8iMdj9iJBjG9QT62fCK58Ojb66GUDa98xtvPp4SkigYD2FE4PsVuvag0dTkGy
+	 J1mbkQaF3TKd+v4Pce19sbQCnTvW0Fc7z5ug31VytR2rHJsoM5ZdYmb7wOWWYEE87lUnn
+	 Ao1wh7Ft9I+T5fId12br3GIPxEABUtv89fuYnpnm0Amz6SBUKpr8Z0qd+h4Gq6WjWAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fs9Ktdyj;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=htDdlsNg;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Vd9n2ern;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E831606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:59:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E831606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE92606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:59:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FE92606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fs9Ktdyj
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so7143825e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:59:46 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=htDdlsNg;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Vd9n2ern
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797519590;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
+	b=htDdlsNga8RuJIsH4bJ29SoZU4nosuhAZSFIGjs9g8A8upbh/jjrKunQAHU8XA1QhQZWY1
+	yDIRHCwyhX7Ct2hewv8pR2qY/rJZn9gY8iPRxUijQe0jIXOzlTfcL3B2VpL4icHazx/vH6
+	VUeVN83P48R61obkVba1tyhodvQok/8=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-97-eQaxqNfPN26F9VejkB6Olw-1; Thu, 17 Dec 2026 14:59:47 +0000
+X-MC-Unique: eQaxqNfPN26F9VejkB6Olw-1
+X-Mimecast-MFC-AGG-ID: eQaxqNfPN26F9VejkB6Olw_1797519587
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc0a182ed9so10087135e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:59:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797519585; x=1798124385; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TjjHnSB3QUtwlJBQM30s4avvTyZWzqnhbQf3+VpMxkY=;
-        b=fs9KtdyjfR2X871IpVFBAWrRdr/FNa8AcV+ASKoUP1Xk/wU85LZvef/U/b7ZFOQLjE
-         1VLcJZa0tYaV9G5DAdVScsVmWybOvwoevlc+EwCMRSvoRd/BdyGAp8RQl1+m+YfoWD9r
-         GdXIzs8bzZ4ha+4ZvNMaibqg++jYGBwvBhTaDUv1RSf82XiFbE4XRrl7GpYxULss6HlR
-         WIdolP7wB5zSzbvuXx9WDlYoBnzmkAR9WAV4ta7YkSOfityvLE3ZFKyKx6M8LU3lZHq4
-         0kQj8mYSn/tj1zdJ6qHpnsPmHgDp7o1u4sx1v15hv8PhhlSOluwMYiTTrJy8SU02Hm5c
-         rhjg==
+        d=redhat.com; s=google; t=1797519587; x=1798124387; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
+        b=Vd9n2ernASK/I4zQMxYNWC4R800jP+9tRnVkgsYTYUnGbOKLfx0Udiuc/QHFy9oWAe
+         p9WI1SfxpprF5Xnv2l5uU5v6mcBPhHPpvIxs03ZFllhGuVd/iiF0VIsPA+9e2SpWt/Qp
+         r53EYXcYkkLFvH7D/SaVbRmOlk+V9Qq7TXJmCYET3fUxPSh2N0X43jCWz40hyj6r9Xb7
+         HRRm+dZ2m7lX7IhVM3CNs7fMidmJ3e5+LdQUSdNkZxfr6bhTDxZjtRKRVJzmjg/Btn3D
+         gcFfENrIAlM65wX2q/A7cnpoxo8AoEHaMknK+CrDl/QYS2wqSJgaOWcRCLXavbyd7j8i
+         RtQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519585; x=1798124385;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797519587; x=1798124387;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TjjHnSB3QUtwlJBQM30s4avvTyZWzqnhbQf3+VpMxkY=;
-        b=X5IUOzz80BXmAXcaxO0K/LV67qAj0wLdULdtWE8zFkxqIruFBcgl1FSHya16IXH2Mw
-         GuVQ2ravz4Wr6CktP/ADV5kimP1ghabgsA90SDF+RIILlBSdvH2pZsQrLl9fCVDX0TXw
-         RXUENsPOOV18VMdr4gETg9EZ1GPj7c9XF91WY4qtmP1Rb1+PtrS/7631C7gUU9K6D57T
-         hD13H1f6z71SaA5e96sMj+A7a4CzDXI8tCVNF3HwmvDO1O7q0R+T/NNq9vwKcfO54eT7
-         /438vpuWKbvsPD3DGnSzt6bYmFjvBbkixrqXfgeHA1umwVBfAWWd5t945JQSpBAPmHOG
-         +hQQ==
-X-Forwarded-Encrypted: i=1; AL+hErFvetY8pa4JyYi3uF31kzE9yvcF+zvZouOwI57xVVB1av1jNgYzJguF15nTVGzYkozS9EGoYOwo7mTC45o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGF5OnqVHhEzMc+D47lB63Gr/9RI/XMru2QN3wUTbALNA+pO1ln
-	3s02gEc3gZ4YJNpX/4XGf+xWhlTHiaYNxdUboOU0UlkWwQK/n7QAiGgU
-X-Gm-Gg: AZFdTZfR/s7OhOlrrU0qiA3DoGQb1ptDpc9zHpihU3DRt3W1Z1aiiD4QVsCyWPuuOMa
-	GDQzGwpYocLyqkykDoeqbbYoxHkIsc1K187DlSUyn+Ke/AXlL1TFRB85u8caeQe0hkouRARTJl9
-	Bsxcp06pVxm29VWo8TjDek/E0BIqI1Ldmvaxmm2LSBLS69w71xHMi9pQKjfNvui9VcYeNX8/5Wb
-	TfdF81UxNLsoTc3MgbCxICznemkHtrDGaCaTq1BDz8Xyf8t6Z/kqIw4/qwdXwbhtPxtQMBFKl3r
-	VlEzl2dM/hN6R6lF8izksy9PpRrVU73KJusCIWtXv+Ji/fCrJHF/4yds9EIY+8tlsTz57j7ZUCh
-	m9PJQBUz8uzwiBcb+V6HwqkZtBcTEILiUhSvJn4Wnpagq6vgGJHJgS458oJOcWJsWHdjhhtFkzD
-	e/rben6LqmBVxEmu8V+vbVYIJnjM4FS6dMj4O/RLGNhmlTJTtdJyj5R9pvXYO9W+xYsrkEU7AmT
-	zA/QKM3Gz4gujO1MOLDDqz5wX25JDnxqxEe/bxkPqiJwMe1mNZbvcOsoobOBvnfe6LLup2FlIsH
-	fiXfQpNuxKZWJmcxhNOi+1otfbtcwY6Bph2G16ADYpzmwsusKXk4EuC+zv1FvE/UnO9MIVitWS+
-	8IOBySgh9oiYg8/74
-X-Received: by 2002:a05:600c:4e86:b0:4bd:8168:edb5 with SMTP id 5b1f17b1804b1-4bd9e069893mr43926545e9.2.1797519584482;
-        Thu, 17 Dec 2026 06:59:44 -0800 (PST)
-Received: from emanueleg-nb (93-38-146-150.ip71.fastwebnet.it. [93.38.146.150])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b5d08sm223075515e9.14.2026.12.17.06.59.43
+        bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
+        b=I3hgdbOL4VMuTGIkX8EBdyLX+xSnbfAz9Uz1aQxG73xmS1VP4nUiob/TJ5hWQupFi+
+         hRmJSdsbrG5PWpI30Pwl3AUvTcPc11jkYc0PmRaFm6n40pn4UV5dsFMfcmc6u0l5aPt+
+         uM7I7HMdvjJ9kEXP4fF+2TMhMaN/8Td9Z1C1+NjKVZtYPvQJEbfubVfCihtVVDUt0C8A
+         DBrWivAlkcqd9zMpIrbH9CQaRvVxokn0g7H0Ca9N4cYsitrf+yBoo9Dpde8xzkqe31fy
+         kvjpL5+mWnjHjnb8aZDbfOMDEmBePTz3TyyFUcwQzW/NDy1uwm83uGkqFZFOmCDmPEy9
+         U5kg==
+X-Forwarded-Encrypted: i=1; AL+hErFuaW09AzS8qPp+6tGuMGMcvaFwB5svms9ITYe8eLutfyz2wAOIftox0raScQ9RJoNBtQMTptxH1OvEWYo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiI2wwDb2TMUJ31suGkQxxolgU2FyaOajS1PGdsBJVi9tMfNff
+	UGYSbBlfn79448eEkjRauGDAYyALi0gslH9k/0EtaGWUojW1zoPkVqXPKtWoc5tFxCp+gLKI4sK
+	uFFVtw1X4E6Hw2QCNwIk3V3XJwwhUyULyV2EtEf0Yvck5C7TfPHk5xiLSWjjetsqwsQ==
+X-Gm-Gg: AZFdTZcbvd2zyblTYBzAIlpcZFVmRNMfKhpwlpwspkEpHgXFTPa4zsb/jsrD0Dvdd2p
+	+BmuSQtYo05E+OtyJLAAshn7WlVC78SlACM8RZ3Im0vUDo/kDAN4BXU96C4CQxTeIKghxRJeV4u
+	gOJNl3GiOssVJFvalO+xHqp9DXPPCzDeTLqOGBPbNNx8oGdfu1uCHsFzRsNMnDoQbXO97z6pQW8
+	1w3piA6LR3NqUxf1KiXRqV2eyY+fCiGQ+PP230r8enIwWsQ6q5QHZ1tBYsq1y4jm9ZZOvzm7aHz
+	XeTFpxLFfjoj24GexG1NYodtJMzK0qCYArRwnftF7TQuoQoyhIPo6XE/BIAiags/5mnI7G7GpkH
+	7KUmO1BawgFnC1mpwKTofCF8Dr/W59rv43QrVgsg9xDSX6XMvOoScAAxi/FK6I9T1NidxTQ8Yof
+	PqH/pUETIryLIHCg==
+X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr29582335e9.28.1797519586692;
+        Thu, 17 Dec 2026 06:59:46 -0800 (PST)
+X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr29582035e9.28.1797519586265;
+        Thu, 17 Dec 2026 06:59:46 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm14587258f8f.36.2026.12.17.06.59.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:59:44 -0800 (PST)
-From: Emanuele Ghidoli <ghidoliemanuele@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Praveen Talari <praveen.talari@oss.qualcomm.com>,
-	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-Subject: [PATCH] serial: qcom-geni: allow the console on any serial alias
-Date: Thu, 17 Dec 2026 15:59:20 +0100
-Message-ID: <20261217145925.1129184-1-ghidoliemanuele@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Thu, 17 Dec 2026 06:59:45 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:59:43 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-rt-users@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Cc: Tommaso Cucinotta <tommaso.cucinotta@santannapisa.it>,
+	Paolo Valente <paolo.valente@unimore.it>,
+	Andrea Righi <arighi@nvidia.com>, Phil Auld <pauld@redhat.com>,
+	Juri Lelli <juri.lelli@redhat.com>
+Subject: [ANNOUNCE] Power Management and Scheduling in the Linux Kernel IX
+ edition (OSPM-summit 2027) - save the date
+Message-ID: <ayP434R9t1GiSUGS@jlelli-thinkpadt14gen4.remote.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,123 +117,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-From: Emanuele Ghidoli <emanuele.ghidoli@toradex.com>
+Power Management and Scheduling in the Linux Kernel (OSPM-summit) IX
+edition - save the date
 
-The debug UART probes only when its alias is serial0, with any other
-alias, probe fails with "Invalid line N".
+May 3-5, 2027 - UNIMORE, Modena (Italy)
 
-Serial aliases are board specific: they follow the UART names on the board
-connectors. On Toradex Aquila the family specification [1] defines UART_3
-as the debug port of the main OS, so the board uses serial2 for it.
+.:: SAVE THE DATE
 
-The console currently uses a single static port with line 0.
-Allow the console on any serial alias by turning it into an array
-indexed by the alias, so that serial2 becomes ttyMSM2. Boards using
-serial0 keep ttyMSM0, and more than one debug UART can now probe.
+OSPM is coming back to Italy!
 
-All debug UARTs share a single struct console. When one of them is
-added and the console is not registered, the serial core registers it
-and calls the console setup for the line selected by console=, which
-can belong to a debug UART that has already been removed. Its static
-port keeps the old membase, so check the port type instead: the serial
-core leaves it PORT_UNKNOWN until the port is added and sets it back
-when the port is removed.
+Please note that this is a "save the date" announcement only. The call
+for topics and registrations will open in early 2027. More details will
+follow. Stay tuned!
 
-The array costs about 6 KiB with the default of 8 ports. Since the port
-count now sizes an array, limit it to 1-256.
+.:: FOCUS
 
-Link: https://docs.toradex.com/116801-aquila_family_specification.pdf [1]
-Signed-off-by: Emanuele Ghidoli <emanuele.ghidoli@toradex.com>
----
- drivers/tty/serial/Kconfig            |  4 +++-
- drivers/tty/serial/qcom_geni_serial.c | 25 +++++++++++++++++--------
- 2 files changed, 20 insertions(+), 9 deletions(-)
+The IX edition of the Power Management and Scheduling in the Linux
+Kernel (OSPM) summit aims at fostering discussions on power management
+and (real-time) scheduling techniques. The summit will be held at the
+University of Modena and Reggio Emilia (UNIMORE), in Modena (Italy), on
+May 3-5, 2027.
 
-diff --git a/drivers/tty/serial/Kconfig b/drivers/tty/serial/Kconfig
-index 3864cef711a6..1790c9672aad 100644
---- a/drivers/tty/serial/Kconfig
-+++ b/drivers/tty/serial/Kconfig
-@@ -931,10 +931,12 @@ config SERIAL_QCOM_GENI_CONSOLE
- config SERIAL_QCOM_GENI_UART_PORTS
- 	int "Maximum number of GENI UART ports"
- 	depends on SERIAL_QCOM_GENI
-+	range 1 256
- 	default "8"
- 	help
- 	  Set this to the maximum number of serial ports you want the driver
--	  to support.
-+	  to support. The "serial" alias of the debug UART, used as console,
-+	  must also be lower than this.
- 
- config SERIAL_VT8500
- 	bool "VIA VT8500 on-chip serial port support"
-diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/qcom_geni_serial.c
-index 123d1395c7ce..9ea623385bb9 100644
---- a/drivers/tty/serial/qcom_geni_serial.c
-+++ b/drivers/tty/serial/qcom_geni_serial.c
-@@ -84,7 +84,11 @@
- #define UART_OVERSAMPLING		32
- #define STALE_TIMEOUT			16
- #define DEFAULT_BITS_PER_CHAR		10
-+#ifdef CONFIG_SERIAL_QCOM_GENI_CONSOLE
-+#define GENI_UART_CONS_PORTS		CONFIG_SERIAL_QCOM_GENI_UART_PORTS
-+#else
- #define GENI_UART_CONS_PORTS		1
-+#endif
- #define DEF_FIFO_DEPTH_WORDS		16
- #define DEF_TX_WM			2
- #define DEF_FIFO_WIDTH_BITS		32
-@@ -176,12 +180,13 @@ static inline struct qcom_geni_serial_port *to_dev_port(struct uart_port *uport)
- 	return container_of(uport, struct qcom_geni_serial_port, uport);
- }
- 
--static struct qcom_geni_serial_port qcom_geni_console_port = {
--	.uport = {
--		.iotype = UPIO_MEM,
--		.ops = &qcom_geni_console_pops,
--		.flags = UPF_BOOT_AUTOCONF,
--		.line = 0,
-+static struct qcom_geni_serial_port qcom_geni_console_ports[GENI_UART_CONS_PORTS] = {
-+	[0 ... GENI_UART_CONS_PORTS - 1] = {
-+		.uport = {
-+			.iotype = UPIO_MEM,
-+			.ops = &qcom_geni_console_pops,
-+			.flags = UPF_BOOT_AUTOCONF,
-+		},
- 	},
- };
- 
-@@ -283,7 +288,7 @@ static struct qcom_geni_serial_port *get_port_from_line(int line, bool console,
- 		if (line < 0 || line >= nr_ports)
- 			return ERR_PTR(-ENXIO);
- 
--		port = &qcom_geni_console_port;
-+		port = &qcom_geni_console_ports[line];
- 	} else {
- 		int max_alias_num = of_alias_get_highest_id("serial");
- 
-@@ -1616,7 +1621,7 @@ static int qcom_geni_console_setup(struct console *co, char *options)
- 
- 	uport = &port->uport;
- 
--	if (unlikely(!uport->membase))
-+	if (unlikely(uport->type == PORT_UNKNOWN))
- 		return -ENXIO;
- 
- 	ret = pm_runtime_resume_and_get(uport->dev);
-@@ -1906,6 +1911,10 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
- 	if (uport->private_data)
- 		return -ENODEV;
- 
-+	/* Console ports are indexed by their alias, unique in the DT */
-+	if (data->console)
-+		uport->line = line;
-+
- 	uport->dev = &pdev->dev;
- 	port->dev_data = data;
- 	port->se.dev = &pdev->dev;
--- 
-2.53.0
+We welcome anybody interested in having discussions on the broad scope
+of scheduler techniques for reducing energy consumption while meeting
+performance and latency requirements, real-time systems, real-time and
+non-real-time scheduling, tooling, debugging and tracing.
 
+Feel free to take a look at the reports from last year's edition:
+
+https://lwn.net/Articles/1078697/
+
+.:: FORMAT
+
+The summit is organized to cover three days of discussions and talks.
+
+The list of topics of interest includes (but it is not limited to):
+
+- Power management techniques
+- Scheduling techniques (real-time and non-real-time)
+- Energy consumption and CPU capacity aware scheduling
+- Real-time virtualization
+- Mobile/Server power management real-world use cases (successes and
+  failures)
+- Power management and scheduling tooling (configuration, integration,
+  testing, etc.)
+- Tracing
+- Recap/lightning talks
+
+Presentations (50 min) can cover recently developed technologies,
+ongoing work and new ideas. Please understand that this workshop is not
+intended for presenting sales and marketing pitches.
+
+.:: SUBMIT A TOPIC/PRESENTATION
+
+Important dates and instructions on how to submit topics will be
+announced with the call for topics in early 2027.
+
+.:: ATTENDING
+
+Registration to the event is mandatory and is scheduled to open in early
+2027. As in previous editions, we aim to keep attendance free of charge.
+However, a small registration fee might be necessary to help cover the
+costs of organizing the event. Further details will be provided when
+registrations open.
+
+.:: VENUE
+
+OSPM27 is hosted by the University of Modena and Reggio Emilia (UNIMORE)
+in Modena, Italy. We appreciate UNIMORE's generous support in providing
+the venue. Further details about the venue and logistics will be
+provided in subsequent announcements.
+
+The summit is organized by and for the open-source community, and
+everyone is welcome to take part in an open, collaborative environment.
+
+.:: ORGANIZERS
+
+Juri Lelli (Red Hat)
+Tommaso Cucinotta (SSSA)
+Paolo Valente (UNIMORE)
+Andrea Righi (NVIDIA)
+Phil Auld (Red Hat)
