@@ -1,60 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797470886;
-	b=DHas68ukjxAE8/7VpaPzz92eYLZ4S9vujBOseqbqk+Slj7wG13XyPUhtzDYTS/pMAaP6
-	 1RU9SFbTV7cF5Xk1GC5Mc+bL6zbar0Gk70Oyf7RPWRtOEHqZr2hSTWL1WfB9cQ8u179zE
-	 q+MycEtLCvU3m4vi6/WKSZW9d1jJrOY/ETXYWk5TgQrgWfgppVpZPQYzYK99kPMysXFxp
-	 wtZxQzNNt7sGSevY7yVz/AOu5JlGtaKETBjUdWKdrjwif2CGCMqnj17rMRNdRjEmSkoze
-	 CDcSexMtO9govZ3qSGUW2JNcQN49Q1Cge+W3nRmpOWAnLRqDX8Gqe/uCrR5fFhkdSag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797470886;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=td5mQ94uV8dQZFxzAnThx+Tlc75Od9a1zaha+8uLXSA=;
-	b=ICsFwAZVQENQT8MmmMzh9Kbs9supomLJDGzPg5zgdvosm6WW91Fd6CRN+eFWR9Ru88fB
-	 fskOf+hVR/0JQxn0kgurBiFGOCO10KwxxkWmZ5GW9wuruepH0Vxs9gw3ioRJv9TdDYDJ2
-	 74JVfTRoLVFmOQBFeoh8t1FvAQK8pBSN+Z4QCZsbZB3BSqUMRx6pxwgvCSeIEpHdiDorh
-	 IJcU0eIxSTXnKcnBEPT0ReVh3RFavYTmsK7g+29KCfvfP4hr8mz106Nquio236nsdDP1T
-	 apwsx1iDZwCgnQyLCvcJXzujWqGZ5nHz0v+UxPDxp64ytBYMyNCHk5GWbGF2CIfqU0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7eU+7p8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797471088;
+	b=EHnTteDArYbkNVXcgPGi+i3MwJXctoKaLXHYipwnY+gUfbSMZ2bospcmrRFN6WTh6kHD
+	 HwQAcvuXhIFaDHADqdXbb8RVl+Vs4H9DTO8YjS2PJXZm6u1EY1MUxNL4xQjeNnzEUhZAm
+	 yRcY8ZHxMwKFArnwgLvgQ2M6COFkB4v2FJ+sr69BfNDIUv68hKLZHKG+cNBz+GZEQJpLi
+	 AIGJGGl5ZZW6bc34OWdRkTSwBSboIoUlKfnu3e7YFRibfwsVxgEA/KF+ALhvpkN/6FNqM
+	 asNw3OROzbnxAtKTKbwCR4s+I0Xtghl3YCMsw6xub6OyVCBfA93/tuRLN20nErKS1iw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797471088;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=R076vXAoRFhnNM887k5RNZuNaYkjhOQOUH2NO4+sePo=;
+	b=cZGi6vI6pksN6R4aABm5ueTdkY5Ve6oudCr5NyyXUO3CeN9EEJl3BtODqKBWQBmbfI/S
+	 iC6wd35gigCx0ErDagHHSwgK7H9Atp1CXSvinxYqzEKCTTHWne6jkPtV6q7TjlNHRT7Y9
+	 0mOkP1oclXKTd+uf6dwCWyfUlPM6FioMAr6dZsX0BO+/+ppXC43xIxLlMM5Lg0fy72zLa
+	 9ey/3CwKxEqISxFezrxECz0QRAiwyYP/+d2JEWRS4vQ3xs2MqhigGuGOUYizUQjjBKylB
+	 lubmF7VSBs7VdvMFU++BTUegVHNWEceJQs0s/fOo4dHLoNoXlbM/U19Ne7wR4UJJkgw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MEa7+y3Q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.55
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013055.outbound.protection.outlook.com [40.93.201.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A2D606A31D;
-	Thu, 17 Dec 2026 01:28:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28915606A31D;
+	Thu, 17 Dec 2026 01:31:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28915606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7eU+7p8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72F801F00936;
-	Thu, 17 Dec 2026 01:28:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797470886;
-	bh=td5mQ94uV8dQZFxzAnThx+Tlc75Od9a1zaha+8uLXSA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=F7eU+7p8d6WVYc/UxRnNmRFu29TRZejd4UWsexk43CiGnrjFJc3xvEnD2Yc7PQs7N
-	 PsKpwVSHBGHrG8dx3xphbVS12gCUZg1U64gZM0HBurGvrj6qZDb312HoPH/lVPvLle
-	 34/0WmodM/8ISu8Qs9RF1jfIaTzLGHFPhYCF39IrARGSMss9TwhFJ7oUBdAleletTo
-	 m+oEuJpr+NS6TApVSNYMh+80qTTjDG4IrowC6Bqv496Io7+lYBQ/PK28KSBVX61ukA
-	 a0eLZ6Z6XF9JNxxaXTNBKXZxBc8+/d8nkG/V3XmakRkP1JTOLHt+3y6XzDoRO7T8Nq
-	 NkmEf+TBZtJiA==
-Subject: Re: [PATCH net] e1000e: clear buffer_info on ring setup failure and
- guard ring free
-From: netdev-bot+sashiko@kernel.org
-To: zihengw03@163.com
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 01:28:05 +0000
-Message-ID: <179747088502.3147.12514557710100646658@kernel.org>
-In-Reply-To: <20261214132621.227871-1-zihengw03@163.com>
-References: <20261214132621.227871-1-zihengw03@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MEa7+y3Q
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r2SfGBe9BDhoKY8k75ObnN8fg7p5ZbSltmkewYUCjWUn0lfjZGR2W3jMj9a/Tyav1QOd84rVHOMNNeYoh7yxk9y8EOx07mDvtnkcE5k2UUuoBRkRbf2L9YetmfQSlIs0jKVG2SiJm7TRaKip3exCIV/iDGZb9MjpPe9N7xN8bC5mDDvDsRNiII2NqTt5rOFU96PVXPvECxjA6PUduA16ngCIdk3Ulgy0L+Vbf+dcSx/8YIHpfJ+mdy6kxeSsRwwQiqcrx+cKUjpeowvPV/Krm5MZgWY0QvjTUelORABmPeoLFu/CWy9dV3VxkVtjbvriF5jkaaQxuLHYZ+l7ER07GA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=R076vXAoRFhnNM887k5RNZuNaYkjhOQOUH2NO4+sePo=;
+ b=MuMB/ni68FZMWgouf49lrW0FMw/Eusu6lb1BcA75zInJXszrVMzv2FAkHpmQtTziBl4uSi/U1PlyrTZ/UJOCXODBO4CFEeRkU67GkYs7zT5FKNPrkvKjRO/k88pVCZUvNiqknjfm++PaTYrig5r2Xl8GFzcJLhhNYT5mZotebOzAVo8TF54p3EnpNPoITwn2hS/pOPW0DYmk3nZD6r+idl2z3GgtecdY6/47ZByAxIC9qWKXZOqE6kcAxQiwF0aosSg8eXTZNtIIn3uVhHO80xT0IURIvhTphHMbJItkP/GdJ4Dc4YE+BafWyRD5OGF8kiwoNFQ+isVyOlNn9sv8fw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=R076vXAoRFhnNM887k5RNZuNaYkjhOQOUH2NO4+sePo=;
+ b=MEa7+y3QweDaWTfOmZ/GfbAkMQUetdqBLxpiQhtToNM/zBq7pti4I8hB6jjktGARXxiAiGtLDKx34NbHF6CSTZcfRrBL6KKl2XJt7uZGUoe/OmBhWE9Vv9STxLlwFS06AtWe7fQTeLPmx52fizD3//5n86riEOb9zLNoee4tWnb7bCVowKAaedORKaKKGXTgs5WyK5f+UK0K/O2w7Q/y5Col/hVAGcW1MoXwSPY5NS/44c/sbslVthryAi3ALH5FRfaJAgW4xhaGQjHAPJH9z58Mvx0IY4c7290gecMfXV1Tr9O6K2rJFpcfWk2q/yEmgiFMfDmtPiPfw1KuUAyDJg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB9322.namprd12.prod.outlook.com (2603:10b6:8:1bd::14)
+ by CY5PR12MB6178.namprd12.prod.outlook.com (2603:10b6:930:25::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 17 Dec
+ 2026 01:31:15 +0000
+Received: from DS0PR12MB9322.namprd12.prod.outlook.com
+ ([fe80::92a8:28c9:d1f3:babd]) by DS0PR12MB9322.namprd12.prod.outlook.com
+ ([fe80::92a8:28c9:d1f3:babd%2]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
+ 01:31:15 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 10:31:11 +0900
+Message-Id: <DNMMBEUVDOJO.K69GP484AYYX@nvidia.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
+ <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH v3 12/18] gpu: nova-core: gsp: drain the message queue
+ while waiting for GSP suspend
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261216-b4-r000-switch-v3-0-613f7bf5ec08@nvidia.com>
+ <20261216-b4-r000-switch-v3-12-613f7bf5ec08@nvidia.com>
+In-Reply-To: <20261216-b4-r000-switch-v3-12-613f7bf5ec08@nvidia.com>
+X-ClientProxiedBy: TY4PR01CA0017.jpnprd01.prod.outlook.com
+ (2603:1096:405:2bf::14) To DS0PR12MB9322.namprd12.prod.outlook.com
+ (2603:10b6:8:1bd::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,254 +112,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB9322:EE_|CY5PR12MB6178:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8f13b3b9-c297-41cf-7756-08df5bdd70da
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|10070799003|23010399003|376014|7416014|366016|11063799006|4143699003|5023799004|921020|22082099003|18002099003|56012099006|261028144727099003|261022105027099003|261102123227099003|261021121427099003|261022075727099003|261026140227099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	aHkqGA19vl3D+HixNiKtla1+ONsoM9sz3JMnLyvu16gKHIC4IMUO7r+7VL7iCajwxDE7lklPq1HQRjw2CLyti2HJ7JfQB4qVLF/bZ5sYZHiP7CUsGs/vSZ+iPXV4YzNiX+bkYEJ/aAsvHoUym3Ym8feU4OCR63CE5oET1qp0wdJ/1IkVxiOEAQopbHTmD7gKVThfco6vLGs1XB5kqeZ5rw5ebtQxSOn3bLgp2T7S56lpNzEv5Y1TaN+2nxLyPnAauDekuL5/Me/1RaqN5Mua/F6Sz2+8YmAK4VoEQbXeuwfbsUWmPlbWDWYy7CE5yOj+Hdq2mIGV5fpCUaFwfA/sH3HBls7EVvKTGzZF7Y7QeMM3mY+UMzN45PRyCLSwMJGB4dqdSJ0al7qHbIl2slf4jiV0xBNJ+jHbog1Oi9wljjrYMUHVXVj8cJxypjrZ6ppwq/lj+5WebXNL1VF7PrZK/xKqkIBUoauKwHzdkHxMn6opVtLWtjSbtZrJn0fz9danUX/BME8w1WouOLnALJZ6EJ9Avi4BmL4nUsr4gjCtkqr7iUx7H3uDqTvSsXYHcHdtywsKuPzCbqbMNU9OZ8nRxXsRn0184DeJfcXzqrqnKwK2GMde9kyTOjHYBsX/qLZ8qjaZizmJS94Ney3CrTmlfN4C6tvHbc7KdH5W2UdyL9+jQLWoUXNsCUB0smbtYZ/J1vLJ8ueY/RGqWDKPLSwAyg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB9322.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(23010399003)(376014)(7416014)(366016)(11063799006)(4143699003)(5023799004)(921020)(22082099003)(18002099003)(56012099006)(261028144727099003)(261022105027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ak9ycUhERERmVjdrTFZFcGxWbloydXU0OS9YTndtdnVqM1UzTUhQM0FPNExo?=
+ =?utf-8?B?cC9KT2dENmtmbDVDb0cyVWdEemhaZTZVS2tBR296WHlwWDlSL2MzaG81SUYr?=
+ =?utf-8?B?RUFwc3BPak0zbjI2amZYbkxrUmIvT3RhNWRWSXdwVkRrTVJGaStBWGx0R3FD?=
+ =?utf-8?B?enMzand2YUpMWkhzV0ViYUlSRDNnTG9yRVZwRVZpdTRQbGFFcFBkMnh0Zm1r?=
+ =?utf-8?B?MjYyMEV2VEovYWdhdldrQXFuRktabytnV296M1lRNTZyS2VvNVJZeEptek1J?=
+ =?utf-8?B?SUJWdkd0NEVSb1pac0tZdHNjU0dvQTFXcVdGb2dxSytiSnB4dkI5YjllY0VC?=
+ =?utf-8?B?cWdhWjRDLzIyYThxTnQxcWJUM2YvakhVTFZyVm5VbVpOVGNINGhaT3NlS091?=
+ =?utf-8?B?Z2ZrSC9vcEhNK2JvY0didFltK1owa0xia2lMV3kzN05LcWkrSHZIeW5tWFA2?=
+ =?utf-8?B?UXM1Y2dWK25JbDJDZE9GQldwK0lBbWpWOElBU0ptK0VFQ3dCc0VNSy9qM3FX?=
+ =?utf-8?B?NGI5bzQ1eUxjdDU1Sk5SYTd0L0cvLy9UTmt6b0FnQ3F4bE9pNjI2VVFOVnFh?=
+ =?utf-8?B?Vlh2aVpyVEVSSHNtT3pHQmxWdEt0ZUZobFRPWElwNElBRkVkQTN5eGJOZUFQ?=
+ =?utf-8?B?TEdOeDN1bVRuTG1sUzBWUVZkalNWaVJmNEh6WUZpcm5wZzdaYktVdUVaU2F2?=
+ =?utf-8?B?cmkwOTVidGRDYVl6Z1BrVUE2L3E2SVpvY211YmNOZkJudUtJRXo4TGJEQUp4?=
+ =?utf-8?B?S1V6V0E5YjFNQStoL2hYMjczNnMvVVB2dzEyQ203V1U5N2RnQkl0Y0ZIY20z?=
+ =?utf-8?B?Y0xLUHFBUEJkbDRzUXhlcEh4QWtkNHM0c0FBcVBiN2l0YUFSUmlFdllMNi9G?=
+ =?utf-8?B?Z0pGbjBCZk9HWFBzM0xOVWw5SUhXTEVXNmoza0hiaUZqUk5TdEw4T2NrQTVU?=
+ =?utf-8?B?VDdkWVFxTllPNVg0VUV5Rnh2ZmRibFd1RmI0WUlHa0xKNHJNT256K2pTZ2hq?=
+ =?utf-8?B?K1drckpSdjB1WUpMYnE1UGtpSWFSK2VSRkp1R3lFWE5zR0dsRTlDWmJZTGxo?=
+ =?utf-8?B?L0NNYnY2dmtnbjc2c2MrcHBBVlBQQlBmUVFEWlJWejFlQWRVbHllUkFWN0RY?=
+ =?utf-8?B?a0R4ZkgzQ1RFc3J1d244UERBcmhYdWtWeWFtUUdLQ3VVRURXSUlVS3c3RDBq?=
+ =?utf-8?B?a1h6VDJzNm5vdG5WcG10eFJ4Ty8xeTdSc1IzTHhTZUVpb0h0OVpnT1NrSEpE?=
+ =?utf-8?B?RzN1Sy9PblNPSWlBcU5MbjlkWDNhbUNXM09zSUhXRjkxZVA3RUJra0sxdzhw?=
+ =?utf-8?B?TzJIb3YyOTlsKzdRU3EzalRONGVZaEJzUklwYlRzd05jclZuL0xrakJma2hH?=
+ =?utf-8?B?QnRKc29nbHBWQWcxQlp1SndleW1mdFZnSnArbXZ5Y3laVzFCWmwrblBrMlR4?=
+ =?utf-8?B?aG4xSEdHc2U3bTROWkFTVG1mQ2Zrd01tV3IyYU9IVHBQaGlVbEdHYmk5OC9n?=
+ =?utf-8?B?TlNHYmVndWNNZkM3U21TK0FtNWx2V0xsbjRoa0dqaWF2UGJmampoQjlKeVp1?=
+ =?utf-8?B?dTdIWWFEeDl0bmU3UnZiQlpiTTVCNzhBejdxRHFXc0liQmhSTDNKMk9yeGl3?=
+ =?utf-8?B?RTJqcnZaVVRrTU1OTUx3bkF6YURYMDFLamlBc3FKcmNGZnBBMS9uMithdGh0?=
+ =?utf-8?B?bFBnZkVHcnl2UUNnMFVXbWtSTENEWFg0b29uM0owTmVNc1h5dmVVb1J6YXdN?=
+ =?utf-8?B?TTFsUm95ai9ERFViY1ZVbldIY3FDVGVOWmRCNTFncWhBaDFyYmxsVUoyUWF0?=
+ =?utf-8?B?ekVVNmJ0VE00QnVxaEo5d3h1bHl5VFRCdU9HQjU0VHQwUUFqZEh4emxLbEVk?=
+ =?utf-8?B?bVN3ZnhQem4xL1hWb0hpQlI5WnU3VmpDeGgyV1VHdThJdUdCQlorRGxSYnBW?=
+ =?utf-8?B?a3hhZHc0LzdOS3hiSXN5QzZnbVVNM1daenQ2WjRURzkzUFozT2JUL0hwcmJy?=
+ =?utf-8?B?Vk8ycSt4MjNsTnhZRDZkb2I1eDhpRG80RE0rejZTbnd1R3BjQWJxSUFtL1Yr?=
+ =?utf-8?B?SU9HUFRHZFhOMFVaU3c5VmtuMTVoR2puK2FPODgzVEdTL1hZUW45MkZsZlZL?=
+ =?utf-8?B?YVI0VjZWVGk1RkVobFhaKytiQjlZZUJrNUY4U3dJRC9aUVlDMCtBTHhYeEc2?=
+ =?utf-8?B?MFNFcGQ4aTVkNU13dHlKY2JOYWxIRzc2Wkhxa2FrYi9rYThYajVRMW9NRlRV?=
+ =?utf-8?B?NGVYYWZOYkgwbUNjVGhCd1RkM09sdEl6YkVNMlgxdFFTZFlMZ1JVdzFrTmQz?=
+ =?utf-8?B?dFdBb1A3bDJtcUg0bEc1d3NMdXJyRW9zd1pGNFRVd1FNOTd1MjZYUCtlTzBC?=
+ =?utf-8?Q?7zoMIQHsROc9JB3PH6p+N8gD58G3EfW6/mP+X1N2ryD1z?=
+X-MS-Exchange-AntiSpam-MessageData-1: 3JuSj0kntSAnFQ==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8f13b3b9-c297-41cf-7756-08df5bdd70da
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB9322.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 01:31:15.1689
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +4reM2qdYXJ0NYRVONgLDVx+t6DgEKK5oxuU0oy7n1kFgLylsCV3PMispDifEzEO8fa4EtBJntfkSFV5TCn+uw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6178
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Wed Dec 16, 2026 at 11:28 AM JST, Alexandre Courbot wrote:
+> From: John Hubbard <jhubbard@nvidia.com>
+>
+> Unlike r570's UnloadingGuestDriver RPC, which GSP-RM answers only once
+> it is ready to suspend, r000's GSP_SUSPEND command has no reply, and
+> GSP-RM posts messages while tearing down. Because the GSP event
+> interrupt is already unregistered before unload(), nothing drains the
+> queue during the wait for the RISC-V core to suspend.
+>
+> Drain the message queue on each poll iteration of shutdown_gsp(). On
+> r570, drain() returns immediately when no message is pending and
+> consumes any trailing events posted after the UnloadingGuestDriver
+> reply.
+>
+> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
 
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 1
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix does not stop the crash or hang it describes.
-- [Medium] The commit message gets the crash site wrong.
-- [Low] e1000e: Fixes tag cites bc7f75fa9788 instead of d5ea45da1f04
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the
-  e1000e_open() error path frees the RX DMA memory while the receiver is…
-
---
-
-e1000e: clear buffer_info on ring setup failure and guard ring free
-
-This commit sets ring->buffer_info to NULL after vfree() in the tx and rx
-ring setup error paths. It also makes e1000e_free_tx_resources() and
-e1000e_free_rx_resources() skip cleanup when buffer_info or desc is NULL.
-The target is a use-after-free and double vfree() after a failed
-e1000e_open() in the ethtool offline self-test.
-
-> The ethtool offline self-test calls e1000e_open() without checking its
-> return value and later calls e1000e_close(), which invokes
-> e1000e_free_tx_resources() and e1000e_free_rx_resources(), causing
-> use-after-free accesses and a double vfree() on buffer_info (or NULL
-> dereference if guarded without checking buffer_info/desc).
-
-[Severity: Medium]
-
-Is this description of the crash site accurate?
-
-In e1000_diag_test(), the offline test calls e1000e_close() first and
-e1000e_open() last. So the later close comes from ifdown, unregister or a
-second self-test, not from the self-test itself.
-
-Also, e1000e_close() always calls e1000e_down() before
-e1000e_free_tx_resources() and e1000e_free_rx_resources():
-
-- On SMP, e1000e_down() hangs in napi_synchronize().
-- On !SMP, the unguarded e1000_clean_tx_ring() and e1000_clean_rx_ring()
-  calls in e1000e_down() fault first. That is a use-after-free on the
-  dangling tx buffer_info, or a NULL dereference.
-
-The double vfree() in the free helpers does not appear to be reached on
-this path.
-
-Could the commit message be updated so it doesn't suggest that the
-reported crash is fixed?
-
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-> index 6f85dab5c55c5..36714aea8f6ba 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-
-[ ... ]
-
-> @@ -2463,14 +2465,17 @@ void e1000e_free_tx_resources(struct e1000_ring *tx_ring)
->  	struct e1000_adapter *adapter = tx_ring->adapter;
->  	struct pci_dev *pdev = adapter->pdev;
->  
-> -	e1000_clean_tx_ring(tx_ring);
-> -
-> -	vfree(tx_ring->buffer_info);
-> -	tx_ring->buffer_info = NULL;
-> +	if (tx_ring->buffer_info) {
-> +		e1000_clean_tx_ring(tx_ring);
-> +		vfree(tx_ring->buffer_info);
-> +		tx_ring->buffer_info = NULL;
-> +	}
->  
-> -	dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
-> -			  tx_ring->dma);
-> -	tx_ring->desc = NULL;
-> +	if (tx_ring->desc) {
-> +		dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
-> +				  tx_ring->dma);
-> +		tx_ring->desc = NULL;
-> +	}
->  }
-
-[Severity: High]
-
-Does this fix actually stop the crash or hang it describes?
-
-The root cause looks like it is in e1000_diag_test() in ethtool.c, which
-ignores the return value of e1000e_open():
-
-		clear_bit(__E1000_TESTING, &adapter->state);
-		if (if_running)
-			e1000e_open(netdev);
-
-Since these are direct driver calls, IFF_UP and netif_running() stay set.
-When e1000e_open() fails, its err_req_irq/err_setup_rx/err_setup_tx unwind
-leaves the device in this state:
-
-- Both rings are freed, and with this patch buffer_info and desc are NULL.
-- The PM QoS request has been removed.
-- No IRQ is held.
-- NAPI is still disabled from the e1000e_close() at the start of the
-  offline test, because napi_enable() never ran.
-
-The next e1000e_close() can come from ifdown, unregister_netdev on unbind,
-or a second offline self-test. It runs e1000e_down() before it reaches the
-newly guarded free helpers:
-
-e1000e_close()
-  e1000e_down()
-    napi_synchronize(&adapter->napi);
-    ...
-    e1000_clean_tx_ring(adapter->tx_ring);
-    e1000_clean_rx_ring(adapter->rx_ring);
-
-With CONFIG_SMP, napi_synchronize() loops on msleep(1) while
-NAPI_STATE_SCHED is set. That bit is still set from the earlier
-napi_disable(). Wouldn't this hang forever with RTNL held?
-
-On !SMP, e1000_clean_tx_ring() has no NULL checks:
-
-- e1000_put_txbuf() dereferences tx_ring->buffer_info[i].
-- It does memset(tx_ring->buffer_info, ...).
-- It does memset(tx_ring->desc, ...).
-
-Before the patch this was a use-after-free on the dangling buffer_info.
-With the patch it becomes a NULL dereference.
-
-After that point, e1000e_close() also does three things on state the
-failed open has already torn down:
-
-- e1000_free_irq() on IRQs that are not held.
-- napi_disable() on an already-disabled NAPI, which waits while
-  SCHED|NPSVC are set.
-- cpu_latency_qos_remove_request() a second time.
-
-Other paths gated on netif_running() reach the same unguarded
-e1000e_down()/e1000e_up():
-
-- e1000_set_ringparam()
-- e1000_change_mtu()
-- e1000e_reinit_locked() and reset_task
-- suspend
-
-e1000e_up()->e1000_configure() would program the stale ring DMA bases and
-call alloc_rx_buf() through the NULL buffer_info/desc.
-
-Would it be better to handle the e1000e_open() failure in
-e1000_diag_test() instead? For example, it could use dev_close() or
-otherwise leave the device in a consistent down state, rather than only
-making the free helpers NULL tolerant.
-
-> @@ -2485,17 +2490,21 @@ void e1000e_free_rx_resources(struct e1000_ring *rx_ring)
->  	struct pci_dev *pdev = adapter->pdev;
->  	int i;
->  
-> -	e1000_clean_rx_ring(rx_ring);
-> +	if (rx_ring->buffer_info) {
-> +		e1000_clean_rx_ring(rx_ring);
->  
-> -	for (i = 0; i < rx_ring->count; i++)
-> -		kfree(rx_ring->buffer_info[i].ps_pages);
-> +		for (i = 0; i < rx_ring->count; i++)
-> +			kfree(rx_ring->buffer_info[i].ps_pages);
->  
-> -	vfree(rx_ring->buffer_info);
-> -	rx_ring->buffer_info = NULL;
-> +		vfree(rx_ring->buffer_info);
-> +		rx_ring->buffer_info = NULL;
-> +	}
->  
-> -	dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
-> -			  rx_ring->dma);
-> -	rx_ring->desc = NULL;
-> +	if (rx_ring->desc) {
-> +		dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
-> +				  rx_ring->dma);
-> +		rx_ring->desc = NULL;
-> +	}
->  }
-
-[Severity: High]
-
-This is a pre-existing issue and was not introduced by this patch. Since
-this path is being touched, though: can the e1000e_open() error path free
-the RX buffers and descriptor ring while the receiver is still enabled?
-
-Before e1000_request_irq() runs, e1000e_open() has already called
-e1000_configure(). That sets E1000_RCTL_EN in e1000_setup_rctl() and
-writes it in e1000_configure_rx():
-
-	/* Enable Receives */
-	ew32(RCTL, rctl);
-
-It also posts buffers to the hardware via alloc_rx_buf().
-
-If e1000_request_irq() or e1000_test_msi() fails, the unwind is:
-
-err_req_irq:
-	cpu_latency_qos_remove_request(&adapter->pm_qos_req);
-	e1000e_release_hw_control(adapter);
-	e1000_power_down_phy(adapter);
-	e1000e_free_rx_resources(adapter->rx_ring);
-err_setup_rx:
-	e1000e_free_tx_resources(adapter->tx_ring);
-err_setup_tx:
-	e1000e_reset(adapter);
-
-e1000e_free_rx_resources() unmaps and puts each posted page, then
-dma_free_coherent()s the descriptor ring. Nothing clears RCTL.EN or waits
-for in-flight DMA until e1000e_reset() runs afterwards.
-
-e1000_power_down_phy() may not power down the PHY when manageability or
-WoL is active, so the link can stay up.
-
-Could a frame that arrives in that window be DMAed into freed pages, or
-have its descriptor status written into freed coherent memory?
-
-e1000e_down() avoids this by clearing RCTL.EN, flushing and resetting
-before it cleans the rings. Would a similar order make sense here?
-
-[Severity: Low]
-Does the cited commit actually contain the scenario described in the
-changelog?
-
-In bc7f75fa9788, e1000_diag_test() used dev_close() and dev_open()
-around the offline test. A failed dev_open() leaves IFF_UP clear, so no
-later close would run e1000e_free_tx_resources() or
-e1000e_free_rx_resources() on a ring whose setup had failed.
-
-The only other caller of the setup helpers at that point was
-e1000_set_ringparam(). It did not free a ring after that ring's setup
-failed either.
-
-The direct e1000e_close()/e1000e_open() calls in e1000_diag_test(),
-with the e1000e_open() return value ignored, came in with d5ea45da1f04
-("e1000e: call ndo_stop() instead of dev_close() when running offline
-selftest"). That is the change that makes this path reachable, because
-IFF_UP and netif_running() stay set after a failed open.
-
-Should the Fixes tag point at d5ea45da1f04 instead? That would let
-stable backports and bisection target the right range.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214132621.227871-1-zihengw03%40163.com
