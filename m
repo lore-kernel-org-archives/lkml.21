@@ -1,93 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502654;
-	b=3t5il0cvtNPfmDgt6ndjC75yg3NhuOCiJQFWpGtM8INcLQDRqmEO8BDG1IGj+z1xhW/U
-	 nhGJmxI18u49TUtRdFA6pIYaA9Ef4i4NcwReBEyRFgipoqgZZurHdKz4B/AqXJb6ANQie
-	 K09MGE4qMpRvNpnB7CJqblplMrTI9iHWywF04/F0Q2lHKyVTPJcFXIMCdAvp9cQ0KhE8/
-	 m2tyh6+5VpURYR9n9WKJTw6emOxb0GofOmdABCez/JloSIOyXDGcXFPXNst79EJdQPF+y
-	 FXPE6trpyKTj5yk51mFL4MFUO2sKQjb8gDKiClkeQF8bwdrcAIpO0sNwJyMkwvZwvKw==
+	t=1797502663;
+	b=1IpD1gNVuUzbJRv8Rpt2gPcVKVCYJiNhaueGPcnejwVy+UTPcA03vFq+iyDQbzlpHGpK
+	 4xR2T9f5WBywACReQsyMYbVxmkbDfzrSgAG4Aou94gGIKUUHs9jSNJS3kgISQCuWnq66u
+	 mrN1GnZHaOhM9EpdctiokeMvOfXf3zMphqswxld8Wvogx4DPe5CW5s4MODCeFMO+8000i
+	 nADs4trWE+scTCrTdYL7qoNrPT4tz9ntv8G2pgBtTia2eABVpihC5USqHa8iyObBL7j0+
+	 f0d2Im/LteBrSmtiJ1nsfHabqFMi0Ve7Bh0pIGATfYew9cXllb9OBGIwnidkiflz4QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502654;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=Vx/687+ddza6xx8YWazrYTtsItHYtpke8CmRfnA4AOI=;
-	b=YSws1TQr69UiiT3QZz1+PaDMznOGmRHnYS1QB42ZctX4vHjt2pV7wuLB47OumBpcbFMT
-	 sKS2Lr0qGiiuc9VqjhmyXexfEW2Kc8Jkg1/Dk/bB56KX/0UZtOrp24tkfLjGfphxdzBbd
-	 RTydCe/pMHLJ2YHizvfZpPvVNb0FFgHFiZczyyWNMLl9RWGRQM4E9IYgLqRh2EfRldV6u
-	 xzaM58jmVhBxDVTlcdggXo7R5k60VJF37+nxzZf3gMJ7lmnqRQ1/YAJStlDaQ5YZ9lFAC
-	 hTIY+XX6T7qYnqIQ36RiG+szwnuZMT/9iMdCFlmvX/mDjZm8lkeRG5Tmx4ESlLZBwvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502663;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
+	b=uCb6jGo2VCX1TCGISYJLTkVK3XnYZJl/PiGSDe3YqbilHqPJQofmpQAbluTvgV3Hn/UM
+	 z17RZhT1iH/Qzgbd7cVyfbcyljbqx6noRn5qmQuywl2O/gAFsiW2OAIr5sh9cN4fw5asT
+	 MCcKSMuD0l7PhNiDUGXvPd0a7lkVr3OPqLjf3HRG0LTliO29TCc+wKbDbArvCXEP/XXk2
+	 nWcX3mEoWqEwpSjqdNXY89fIdSGCIAmoe8TfdEW46BLUmVTJvkCTXmpxOhCqH4t+Vk8PQ
+	 reFtXDio+u6iceuYxPfyU3syBtQq2DAPGgpopUawDUJ5I5pdFB0dwsCs8eq0DWgGzNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=cUz65jbx;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akrsb+gr;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE36606A31D;
-	Thu, 17 Dec 2026 10:17:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FE36606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE5D606A333
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EE5D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=cUz65jbx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1797502596;
-	bh=Vx/687+ddza6xx8YWazrYTtsItHYtpke8CmRfnA4AOI=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=cUz65jbxW20wYlJ6H86o0zPAJtutgbxp51FwIipRHkeNCEFBm8TWFK9L4Hxy2dSXX
-	 AX8IdLm6PJvTd9COlMTkrZhVsasYslJindlIMTIO7AtvfYOhMRaGAhuklQ4rN5lPGi
-	 vvhCSUIv7EHTY40NA/mXjKcLJRQY5L+V5gj+nciY=
-X-QQ-mid: esmtpgz14t1797502589t94c673e5
-X-QQ-Originating-IP: eRTCE7qA7LkPFsm3zhN1rspBUfDg9qAvkQHcphXx5VY=
-Received: from work.tailfc8e48.ts.net ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 17 Dec 2026 18:16:25 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 10438083604493038623
-EX-QQ-RecipientCnt: 31
-From: Gou Min <goumin@linux.spacemit.com>
-To: Krishnamoorthi M <krishnamoorthi.m@amd.com>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	Mark Brown <broonie@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Gou Min <goumin@linux.spacemit.com>,
-	linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	chrome-platform@lists.linux.dev,
-	linux-acpi@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org,
-	openbmc@lists.ozlabs.org,
-	spacemit@lists.linux.dev,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor@kernel.org>,
-	Aurelien Jarno <aurelien@aurel32.net>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	YC Hsieh <yc_hsieh@aspeedtech.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Akshata MukundShetty <akshata.mukundshetty@amd.com>,
-	Maciej Lawniczak <maciej.lawniczak@intel.com>,
-	Wang Yang <yang.wang@deepcomputing.io>,
-	Yixun Lan <dlan@kernel.org>,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Subject: Re: [RFC PATCH 0/4] espi: introduce eSPI bus framework
-Date: Thu, 17 Dec 2026 18:16:25 +0800
-Message-ID: <E70E1778B3DBAA62+20261217101625.2492362-1-goumin@linux.spacemit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <fc08b0f9-feba-4635-b029-f1d865f0112d@amd.com>
-References: <20260804115259.4065638-1-krishnamoorthi.m@amd.com> <9FBAA501C911673B+20261209141920.770591-1-goumin@linux.spacemit.com> <fc08b0f9-feba-4635-b029-f1d865f0112d@amd.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akrsb+gr
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ebe34a780dso318150f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:17:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797502661; x=1798107461; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
+        b=akrsb+gr06cji4HlwaufoKzCDlixBFfku6Fxlwn/cEc3IUIR8IgO+zZZo+JsozhLEQ
+         aSi+QWgXCIjhhVMebLdhmXqDf0ObmfhmCAU85uJ7sTY8bXNPH7/z6QvwuijDTyrN9dpS
+         WU72YjLx2DgV4yL9ugF5rq9x0zePbm7/LAH+yISMcXR5lJPHIMWZqPaMRvr8e0pdWv9D
+         0ryHYvlbZ8F5Lv9wA+IsuO+xYgJRJkf0kW4vyZKrg76G8uLaLibf6paccDu6hM0JvQVU
+         rUJF3S58FaAx4Sc6nu5W/bP2sFID8AD7/2iGPkyccrcfgCX+4dleIlGQixz+9+B1b/3z
+         bJng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797502661; x=1798107461;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
+        b=a7eSfQyJ5P5ZaiZAoqhCPnwNBlYANIDW8VqPxefX74+/tCWQnX08L2uTackfh5DX+p
+         YkWV4SLpQdOPLs1fC+wLRmu2l5e78hWcZXvgwDiL6S6G7jwOLgnFsCkEeOQnSdCvxJQo
+         voQBlja7pnnNDbNkFiRQM+FsyF2CrTijeyO0Ek5djvBr3cMNChUzV7rUSnEhJPzZUvvu
+         FovdcDlhALdp6T8gclR8bQ35OBaeICz3ATOtQicT9nRb+KsUuvYRwJSl97tGSTRjmvem
+         eqPwXOwA+YQrcTbjSiYCh1K0qNJvllS9g042SDwyNh6c7tGwfvOsppAK86nfWTCRfapo
+         Q73A==
+X-Forwarded-Encrypted: i=1; AL+hErGsQiMP0rPlr8AJraWWCyIC9/9yqlZXuNRW2Kdg6LEDdTU8eH+Y3i+tOeTYqt5f6fdEaAVvrz11z1ZGwaE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrH1ND1RefIGiSjlKTFsGEn3GUBu6kdS44EZkRHVjM4237y9wX
+	Jg2gcarHrlEz0RA8CdXTju7ucugjto1AbonU1Re7mhpUEL2pCokN2ytT
+X-Gm-Gg: AZFdTZezpRchDvSgNM2y8lRvCLEYRi7zAC2bKznk66dmh0+qDiBJdu2vGR4hLXS7t7p
+	ScxxOSQrUU0c7A+7/Fa1oEd0443ihT3Mn33ATXRC1bRZzCAfv0cUgqcIN+8dm3lChRIU3y3Q2A2
+	EHoH5ylU4Z279ED0SgP4GotyBjoExYjFX1iIFmq5uNJgPAaGNQq8KpxQhPzgOlreBkQXJEeZzA4
+	4iQ51OHO4rwBOoQpubxcNTq7Tynve3Cerbv6BWiWEz0S+MGtmZV3Pj7zZVR/ObPZ4GO6B5Ykhqv
+	UqAL/tm3kU0MS3QnRZ/eHaIHtKidyjUcA9S0cQ1pZmRRGM58G+rb0VFOHRXfc9XXehXYGRNFjlm
+	SoUyqkDihsn7xK5uWxdcGYltWy/NkL6qLp4mHIxfMOV+//tqFfiEFNHQnBshEPtSJ8KwBb93iM5
+	4+HdIm4yZ9w1fPtdI3fSGtoFpMPEToBbQy1BsgqEvs3ZoPmvuJTfVywQl15s5la8MpSgrfxkLm1
+	kQNaimM/NAVRWo41dmjG8L9WqwnbcPxW8dF5SkQhjKGJ8ZQVrsYY/cd80rEOKdYLGa35FIcwp8e
+	yYGx5iq0wgpFTddgnmbyZ5XLH7Y84c6EhrIeafdBsjNSfHZYtMdU2L7Ug/tSXOFDJFB53//foH2
+	Du3Yh2Wb12SHMfQZzek53VLdt7MeEYefH8ZRwGEpYuH2CGjF+zv+NDU7kIOQDjj0Da8OiACUMIz
+	QSBqopowGkGG6tqQ==
+X-Received: by 2002:a05:6000:310a:b0:4e1:934c:e029 with SMTP id ffacd0b85a97d-4ec1de5bea1mr2425916f8f.30.1797502660830;
+        Thu, 17 Dec 2026 02:17:40 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e7f7sm11681823f8f.9.2026.12.17.02.17.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 02:17:40 -0800 (PST)
+Date: Thu, 17 Dec 2026 13:17:36 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: Richard Cheng <icheng@nvidia.com>
+Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
+	dave.jiang@intel.com, alison.schofield@intel.com,
+	vishal.l.verma@intel.com, djbw@kernel.org,
+	karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
+	ogabbay@kernel.org, yangxingui@huawei.com,
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
+	jeff.hugo@oss.qualcomm.com, iweiny@kernel.org, ming.li@zohomail.com,
+	carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+	mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
+	qat-linux@intel.com, dmaengine@vger.kernel.org,
+	linux-media@vger.kernel.org, netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org,
+	linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org,
+	linux-staging@lists.linux.dev, kvm@vger.kernel.org,
+	virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
+	newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
+	kobak@nvidia.com
+Subject: Re: [PATCH v4 0/7] PCI: Guard device accesses during reset recovery
+Message-ID: <ayO2wGVKedL8oW7a@stanley.mountain>
+References: <20261217091617.24097-1-icheng@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,42 +115,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: OQU/7PlyeDUPMQPx8qUs+dBP9nZluWWQKBwbkkxAat/QM9/VL7akZzfE
-	uBa72+X19pmLSh3bPnQ6RAnjLEWL4u1HPaIOlNLJUEG84dIqOiyetlBSSW0IHWs1ChW4T02
-	CEbQVSqvLqtKijWL0u8KTUrGga30KS3wAHgrWpcby+te6Wtnqzgv1ryABHjDBsl4zR0wAFI
-	h5ZkybvlnRL/0XSqzN/kZcZuQtKxcN8PsIUXPGVTeShbjpbyx+91bQ1X1JWIEbEe/40iD/z
-	pjV0l8gU9tnNTa5z4GldK8iMXZP6LCsmaNLK2eiAmXRPI7qSXSjsKWjX/H2Kky1Ee4K6Klx
-	wu295DAAdGwpRLnU6iKnH0lEh/hhhpNKs7Ub5WIp+6MOiexmXR1fj2p1N7+hJSTai9r9L/s
-	RYFP//vYvN4dWaC+pNE2CbkM2gPb8sNrUQZQZ1BqKukXlplNKjU0sIf1jlSsVmiLafw3Sew
-	cZtH88625zDh+/rQXnPsh24mAT/ANEjq/geInaeBtLyplVeM3q+bbwJFEEF/YGPHjlvrROX
-	iLKrV5wd8QVDgGbVswCpErF8rjCf3vWW52swt67DUoesTvLAyRKKJn3OFjhbaXoYRrhb1zh
-	TyLFpaQDt2vUuE/zbhlktOvYn8EXG5sneYG0D7cdISJoQHpUbsdWXkioODB0xVrT4KzbeFr
-	9BhKAqYifOLT73fCai25Y5LqOi3wkYdqHDpWQB6lAJ2xGQu7wOJDAuxGx5FF0dJ24l7qhYo
-	pBf9+81c9x/9r6V4Q8e0hMFbVF6iLj3LApqPV3MtUKke+JSdQgfyWDtIUVQyWB3Yz9GyDvw
-	mWV4udyT9s3KHcnJvSGnHlWTqiW7m0M4ugbecFYeXPxdq86UDkNVn/5PiCsJezvmJ5oS9wc
-	rpD+oAj4trXLOf2VFGI4LaHyz2ewba5h52IZDAOx8IvoKUVZEObxGkyEes+MpUNGrMxmzPT
-	tncwlj5QVTF9a/w2aHWpht17eF4ouUFcwu+AiQygcuyXv10Wg57HukT4Pz+AKV0f7pLoBFx
-	z0iv4udnAuL/QMrDzbrFvZ07YLlteKpC9BVjrudGfnhzxRfrTyfL9Pp7I+k9/kDSRYSVnVl
-	H4OJ8TJnbFYk5lYf0KCupQ=
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217091617.24097-1-icheng@nvidia.com>
 
-Hi Krishna,
+On Thu, Dec 17, 2026 at 05:16:10PM +0800, Richard Cheng wrote:
+> PCI state restoration may proceed even when a device is inaccessible.
+> Accessing the device in that state can cause additional errors,
+> including Downstream Port Containment (DPC), as observed during
+> MSI-X table restoration.
+> 
+> A PCI device may become inaccessible at any time for various reasons,
+> including surprise removal, power failure or DPC. Therefore, checking
+> device accessibility is inherently racy and can only be done on a
+> best-effort basis.
+> 
+> Reset and state restoration can fail independently. This series handles
+> the case for restoration failure, while leaving the reset part unchanged.
+> 
+> This patch series guards the restoration of PCI device state with
+> accessibility check and propagate the result so callers can decide
+> how to handle the situtiation by themselves.
+> 
+> The series is categorized in the following way:
+> 
+> Patch 1~2: Report inaccessible device and propagate the result
+>            to the caller of restoration operation.
+> Patch 3: Pass restoration result to reset_done() and modify
+>          the drivers without changing their behavior.
+> Patch 4~7: Modify the driver that will affect their original behavior
+>            due to inaccessible device.
+> 
 
-On Thu, Dec 17, 2026 at 02:58:45PM +0530, M, Krishnamoorthi wrote:
-> Yes. RFC v2 will be posted shortly and I will Cc you. It reworks the
-> series based on the v1 feedback: a per-Chip Select# target with one
-> device per channel, a per-channel tx() boundary with channel semantics
-> in the core, and a direct ->event() callback in place of the notifier
-> chain. Collaborating on top of v2 for window accessor APIs would be very
-> welcome.
+Part way through reviewing these commits, I realized that maybe the
+cover letter explains the motivation and it does...  I guess it's fine.
+What's the story with the MSI-X table restoration?  That one mention
+that something occured is the only description we have of the bug...
 
-Sounds good, thanks for the update. Looking forward to RFC v2. Once it
-is posted, I will review and test it on SpacemiT K3 and help follow up
-on the window accessor APIs on top of v2.
+regards,
+dan carpenter
 
-Best regards,
-Gou Min
