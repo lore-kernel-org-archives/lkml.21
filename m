@@ -1,85 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532386;
-	b=Bfzs6PdI4wBMson3JXwDPAVbkT/QmQOVONblPrjZ7oSHrOwnzsKnDRRbppgVL3CazQSx
-	 qNyZUGWoIvkK0Tg3nDwPPZdTNgJJ+GESR12IEEhWSvLjrXfK7j7oOkEskatXS9fM5+YFD
-	 V+PwXtV8naQDqr/aiAV0lL2RD6ulUj4aK+asPmGWtBoPnrtqNyJdSkyh3WEkTq+FeVHKO
-	 VCcvFtipnmAbKqhyWebOvlPi8BvBO/FYT8trt15TH2hJg925u0e+XrMzsKm2jBWIAccyy
-	 dDGaucgSzhSfd+04LAmLuxvvZBJlu8u0gwyk00pZ9pMbdf7A7sDQFFm0+L+EABTSY9A==
+	t=1797532418;
+	b=S8h9llDnPcTSEbJ8Nlp4dS3kiocKhn004guOKi3C3KcOY+73bJchbXIfNmk3BpewXLYk
+	 9RD2wcwxkNTRoufpkMTNAM4LrlLABln9HTEkuWnEJWlszI3KK1huCqhHxK1G7tpqkzrc7
+	 d5rih3FIesX9H76Ux8oqX7uyvTD6R8BLnTJyNWVHUPBYEq7MCwTfqPcuQxqcI04oOoBIy
+	 4xvSQjpGsyMDm8i7Ti619gt4DJ88JtDJsYL77sA87cubcRylS0gNF9fWPhWiUA/1aJ4Ki
+	 HA92NBoxEFZeLeNzIgfQ0vYs1nGnA7xXt0VysHINR080fEnTCXn+fs43YZt0LL3MxAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532418;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=2iVpYVCA9KHZoSolqFfvx6HqwvUWMcjSI5O3GhEkIyE=;
-	b=mB/Gm+IQ5JdXLjbc10WU+jaT1J9SwP1e0MMQiBH0M0clWCe4rqC48y68HQpHkMiDovYa
-	 5vR8wdXOLnac9ueTRBZtXQXVA6JdXONjQAjUoW2n3//QxH31Znv/z9GLLVK6ZfnWS2LkK
-	 35HPQTvw/ZGjcODqVWH1aFmqUvhtHTUskZ/JkZWNh1SxU4wEcnWHQXCSCpHyYPQ3kyAVu
-	 nPkIMIJEMWqM9as+Jd5bDv6XgS82IXOaMsniXmVDv5iu2B97vTkGvwGKRfdLBq9rBNjEh
-	 VEcT7vjK7S2cDWmYxvrTDyth7qIU5FtYrQJEQpJEQwhdlW5aU0OpXpIfpvtbFTBVJ9w==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=T6grYt3bwiUtz97eMSqrSE51Hde8XZ+WFMbrQL9gdWo=;
+	b=v6uxkxrqmgToBJt7ON27qN93haDIssFnN0d5+OLFCUQs/3fD5STKq3DinzWHLMq3zGHU
+	 dpnC/nZEGjh43crDqDP7uCVreNBHHSHCslrUrLEiGd+j62uQZ+4nAjLLCk6JL689+tJKN
+	 XYpsnOaaH0Oovk+vrhzcjswnzijrsl8m87oLhGQxbUpcbNTKJgajlJxndKfLaUJ/7x4ro
+	 BpEETebZA6wWTqvCL1XCgJfZJyWF4verrMyt5w3RGOZtwyIcw7+dLhT1Bafawq70jddo9
+	 ygFUUT+WbdfrAKokqOsErJW2ECaaI9cy5zuCScvi9fBEvg1Rj1nrqvmQ7Bwr4TTNzDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=gJHKCzOe;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c3clRZmP;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7599606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7599606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7FA606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C7FA606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=gJHKCzOe
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-945e6d9ceeaso100839185a.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:33:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c3clRZmP
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f17334f36fso10142345ad.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:33:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797532385; x=1798137185; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2iVpYVCA9KHZoSolqFfvx6HqwvUWMcjSI5O3GhEkIyE=;
-        b=gJHKCzOe7VNt5giiBIxyXQVvsJ47TgVqWo7DkFKv8NPiR9OrSj/oJTT03wQX5VgDTm
-         efHzxVmcXWJ3XeuxcDj2k56Y2Dk4Oj8JnkS94tkOav31XwGnoXPrLKllP0UgAwSfT9wX
-         kMlmUjjPSyViUsx837k7C1V/H30v2a0pfyVuUdlDCclE93L1W6LjZPqngkS27AjoYQIC
-         OEISgua/ICQnSWAN0BawKNS4aOBuEDvo9vRqaZ04HIvlQjJw358UlQxqKGEvo0iBBhHE
-         hK5jsYNYi0FD7PJ6/BUiW8zUetj45XTA3YvwyV1YkKJckG9yh82iz483riuXeCB59xEH
-         3seQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797532385; x=1798137185;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797532418; x=1798137218; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2iVpYVCA9KHZoSolqFfvx6HqwvUWMcjSI5O3GhEkIyE=;
-        b=0tTl3wNySDB4P+hRRJZ43x3RJHJXdIJIhvJJacfdCwiUjr5O/EY4Hhg/p7e8sKSqGr
-         LdMqvDRDEXPkfwBEdZ6b52KRmtwfiuUH6Rt/pBnAnYRqb/mbp2rXIkw/a0RU0dIttgkD
-         NXHZ1VyqRXhXn/jNv818APnvulPUGHcctfsBJTArB6zDwjEdTMQiYNmlM4IpBQZWA0f2
-         7TbZYQSxgtoM5zJgcLVIbzP7iQ+A33DK4doKjbJacUgSlVWNwU5lg4GWi6OJgEha5wBD
-         +HI8ojLv55ezFiaOrT/3WKNa2xa6X8egn4IHIKF0YZOu9z77DAG/OA03eCjMX5ZoUnj5
-         jK0g==
-X-Forwarded-Encrypted: i=1; AL+hErHWVr2NjU1syxaP5ZYEo9UCxlZQz1i8dPF6h3DMYxg9ObXjWwx/hqj5uQUPACDgxFgDZGiV0yO24hH/sG0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBg/TXVIjLgcSfOM55B1qx835fnuwdFDH9Zpx+gMs/sAVpBagc
-	R+lATPEFoXsGtsHuDuwX80EceYgvTWLt7YzF5JI8nkESL3Ip7NL7B3hK1RI0KVsSZjM=
-X-Gm-Gg: AZFdTZeK4Tr+79GVqv2pRSIPt9eJABrIZIj1GvgQsSC+A6GnHj8quYWUCwcpr3sbKvl
-	E0IsojjYUW8G3yeTZWgDZHILBNn6z0Um0hlBiDrnApFPnkg+hzAM9ydQ6/3MnSfnJY8du9mCbBU
-	uzTGQad91ZoeKiTXasJMSfqrGR4CJm3UNTvAFx27Jj5M0RuaeeRwwLsWgQ6W4SUpH0YqaqhojL0
-	IfRTGcm/igalrEQrKYMGMfLmdyA77exaIDQvhdJAcw8pdRftGiMSQeDZ6c/JAS4ow8Pk3bpYxQX
-	ISvZ3AozG//QiOmnm7WjV+D/i3Sr8qIrRylkYoKBkcmPZJXz+aS7uoIys3ASHu5d3zDkF9n2s8k
-	erGxbmEWgjwJuCTDlz08St/tzjChujX0P7o+PbPa6XzkROaJ9rRHFy8mjNZZbI2yKXE8/Ofu7k5
-	hGd2TSm2N27aEAnr5KwcAW0fb8VbIPWKXcDstTvmr23MQk8HVCA/YHV+gDWyZ4qV3kj5zQUaqIU
-	TdYeu1CdLtOqPSIimMvhj47UjMYlqIRnkD+y+lL5fLTBstaJef+6txJjfo8kRQmFWNdOv4qHhUI
-	J+n46ga0laZ/D/LP26ZnPeFbeH19jZLNgy+tsUFQnM8hzkHxo6Fl1JRoYA9nnHly4NrmqdXVyBO
-	+kGM6F9pjur2gp+oSeyIUpJUb/yg=
-X-Received: by 2002:a05:620a:4447:b0:93e:746e:235c with SMTP id af79cd13be357-94f1161e071mr472005485a.15.1797532384707;
-        Thu, 17 Dec 2026 10:33:04 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26c51csm470623585a.36.2026.12.17.10.33.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:33:04 -0800 (PST)
+        bh=T6grYt3bwiUtz97eMSqrSE51Hde8XZ+WFMbrQL9gdWo=;
+        b=c3clRZmP+hcfBXoyhPZaw//qVuE01miFzCQ+qJzGGE0Sq1nGm4NQuVTMVeq6K/2VmO
+         /KjGOhGDoRoZNQ6KRCkqF9cOs4Ssv4V3mvgMqgRm69/pxVBLuaFXby/Ay6nAFn+dAnkb
+         UeFeLpAw+aMD+Rvw9FaocTRXSxWlot7RYrVsH0wYY0Phd+vXECvvWMt7UENXB6QE3OOS
+         hhE/OxzjtNe46ZDLjjgQ9mGmqLciQhOPKo8Vb9W2VdjVa4jAP1FKosw0r2Obc25EK1pA
+         jgej6daVchXZakzFLQpe2xvfThFgh9GOeaPhBG273jOfX4lyAHb5pDzE6lFh5e0+pEwK
+         kRzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797532418; x=1798137218;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T6grYt3bwiUtz97eMSqrSE51Hde8XZ+WFMbrQL9gdWo=;
+        b=Agj49hPXSqA5snTZcIpx/Mg4tfpLnn9fiD3MbwDeKQyMTydpLyxVSr0HfdKa9jF48n
+         SvHF0425OnAs6cUJ3NNEhNaSUPX21G3ZZpE/Xhtw88lgm1ZncR08xyN6CoASdeeEwBOS
+         paJbAJRyQ/28cV61KT6c2NXwP1JhrVeXWRGLJrEJmgDwe9+6ojlW2UG0skGFrPNuRIJM
+         07qHhM+EjTd4a03DjNN8FQH9R54Ep8mwEgdH7Xt4ynvBT76RbZw9NM5G6PCA9lC2ZGHP
+         OTYqj4qL8s3R1jMe/ZxSbEN46SvSmzpdPtJbdLah4eEUr15IqVxuCCDDV8G9Z+AUsJ19
+         0k6g==
+X-Forwarded-Encrypted: i=1; AL+hErHbH/0YHI9dJkPEvvxbfB1r6mJpSPGo3R7DCAisdzERv2FjZi+zyBUf3FlLfycaejojHWpWln1qVl78O8s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTmd0i5PBBX1jqNcsqkwNaCH/BONg3Ka8YFZq7FRTOW7JW309q
+	IJ8pC+2eWKIvmP303iMtbKvRb+GWbB4uft55Ye1NyQ+2tDAQpPSKYJn4SVMVMei/qEJWMdE0s/y
+	+nj5zVAXkl5jfV5COFPX2jIdaw4I6EpbDzA==
+X-Received: from plbml8.prod.google.com ([2002:a17:903:34c8:b0:2e9:4bb7:2719])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:252:b0:2f5:4756:5aa8 with SMTP id d9443c01a7336-2f548a01eabmr21073605ad.23.1797532417615;
+ Thu, 17 Dec 2026 10:33:37 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:33:36 +0000
+In-Reply-To: <20261217082106.2056676-1-runyu.xiao@seu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,64 +78,41 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 3/4] fs/proc/task_mmu: stop PAGEMAP_SCAN walk on
- partial hugetlb page
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
- Peter Xu <peterx@redhat.com>, 
- =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
- Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
- Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>
-In-Reply-To: <20261217-sashiko-bug-fixups-v2-3-87011d1a841f@kernel.org>
-References: <20261217-sashiko-bug-fixups-v2-0-87011d1a841f@kernel.org>
- <20261217-sashiko-bug-fixups-v2-3-87011d1a841f@kernel.org>
-Date: Thu, 17 Dec 2026 13:33:03 -0500
-Message-Id: <179753238355.2329398.11813575849614586957.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Mime-Version: 1.0
+References: <20261214055035.643728-1-runyu.xiao@seu.edu.cn> <20261217082106.2056676-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217183337.1294062-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2] PCI: shpchp: Fix poll timer teardown and cleanup ordering
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Runyu Xiao <runyu.xiao@seu.edu.cn>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Jianhao Xu <jianhao.xu@seu.edu.cn>, 
+	Ziwen Wang <ziwenwang@seu.edu.cn>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-17 18:14 +0000, Lorenzo Stoakes (ARM) wrote:
-> When using the PAGEMAP_SCAN ioctl specifying PM_SCAN_WP_MATCHING, hugetlb
-> pages cause a bit of a headache in do_pagemap_scan().
-> 
-> This ultimately calls (via the pagewalk API) pagemap_scan_hugetlb_entry(),
-> and if a written hugetlb page does not fit within the remaining
-> max_pages budget (i.e. a partial hugetlb page), it skips the range by
-> resetting walk_end to the start of the page.
-> 
-> However, when it does this, it still returns 0, so the walk continues.
-> 
-> Subsequent smaller entries may still fit, meaning that pages beyond
-> walk_end are reported and write-protected, and walk_end may then be
-> overwritten such that the hugetlb page is skipped altogether.
-> 
-> Fix this by returning -ENOSPC to stop the walk.
-> 
-> Since the range was reset, do_pagemap_scan() would then retry from the
-> same hugetlb page indefinitely.
-> 
-> To avoid this, introduce a stop field in struct pagemap_scan_private, set
-> it at this point, and terminate the loop there, if set.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Hey Runyu,
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+On Thu, 17 Dec 2026 17:21:06 +0900, Runyu Xiao wrote:
+> Snapshot ctrl->poll_mode in shpc_init(), mark ctrl->releasing before
+> cleanup_slots(ctrl) with timer_shutdown_sync() in poll mode or
+> synchronize_irq() in interrupt mode, and skip slot event dispatch in
+> shpc_isr() while ctrl->releasing is set so CMD_INTR_PENDING wakeups and
+> RW1C slot status clears still function until cleanup_slots() completes,
+> then mask global/command interrupts and free the IRQ.
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+The ctrl->poll_mode snapshot and keeping interrupts alive across
+cleanup_slots() make sense, though cleanup_slots() still looks racy
+during drain:
+
+- list_del(&slot->slot_list) runs before destroy_workqueue(slot->wq)
+  and pci_hp_deregister(), so a draining remove_board() can hit NULL in
+  shpchp_find_slot() and dereference p_slot->is_a_board.
+- cancel_delayed_work(&slot->work) is non-sync and runs before
+  destroy_workqueue(slot->wq), so an already-queued INT_BUTTON_PRESS
+  item running during drain can re-arm the 5s slot->work timer right
+  before slot->wq and slot are freed.
+- Masking SLOT_REG(i) before timer_shutdown_sync()/synchronize_irq()
+  can also race with shpc_isr() doing a read-modify-write on SLOT_REG.
+
+Thanks,
+Priyank
