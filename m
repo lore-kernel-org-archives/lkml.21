@@ -1,49 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511321;
-	b=GwuR4zzm1KHnvHoSxzQ1yoCrgEIhyt3gef3vfWqXDoeVsYTH5Ctapx+7TbY8yo7N8R3O
-	 sdj9J8qJUcnaBcx4zAaBwS9r3rzngCAQsciJdsf6mvzrFyky6Oet/0UX7dgwlSqzGI0tF
-	 mhuor0s+dJWeVHRjO6rZcU9NkwconhoPr86IWVc/2G8ZIrPIrJcLQHy+g6UIA37PFOE24
-	 U/aEgzcszSuM3g/I8sLqBimGNL/FKnzqZKvSXjF371ViyXebgaowAcsCpPmxH/NOZFhsT
-	 iPnbmqsLeZ/hGNFpJ6GSsGcaGNjMBgcmJwlwnivL2go5SVMgPGgt7+1baPeENmbjO3Q==
+	t=1797511359;
+	b=Hb76PDO9rZL7pghIiAsVc4BeBamEzKrjrVUs2UrUiQ1Tp5sqFNIffJg7MZUJZ/4S3JHI
+	 FG7m0cI++/Wxd4/slabeaPFcqo+uB/3X2MDKbgZ8P839o5B944lUjz5zHZHvOAMeMpOar
+	 YLuXbRih8Q0chiW+R4NA6ZuYBhgKcgu1zFT1d3XwyX4prMUts1C4/rRyGU3vcvHRi9V0q
+	 RiKRR3eEqUAi8MZmZ+q8a9M8hGG5GlUHA+fghE83fuVh4Rmgkvn3/1oqI+uSyi2Qq7fdp
+	 p7YA3V/TLwzQAR2sNBBzENbbZ7AFpme/1WI77VO+ONuV/Pi7cDI2iQPGVWN1z2B1mrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511321;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1QZgp1fsGUpEFIJnrn0Duo8Ga2twsVP7fB5wDko3ABo=;
-	b=3Fj2nxZzchbOjltS9/zkZ/HECJOZLXKI57QhhwOjBkNyW0p5+LDS1NogsEINY7xxSVpr
-	 27mJ5Eu/k8Nv6BZ3xUWOvzGG81rwnYkkBSGmamq4b0lu65nIEsTOj6PVuoQjpc6MENgsj
-	 XSW7eypaQXFI39hYndCwTWA5/h0507IH/sIFUz6P23Lyx1ctpICJr0Tgkdm0RRpPnksCI
-	 /1jN0IOBJ1ENchsS5L9+2pDTT+USBcVtPl2JYuxYmzDkuavHsu969tKJAO9j75XmOOaBM
-	 EViHGLeId+gvsf0lkjtcN38j9mGqQOIAa4F0UeY+xpv0o9iaut0mIUpnM9yUePRjFDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511359;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=oRqWOTWlvxsXqW6tUmkilZystndbkK4aEvMk/Bwnvrs=;
+	b=aQEiWdJmaFa/lEfW7BKEHL4hzz52d6LYEuGtziriFpFRoiKPE8fOrV5c0yJ+GVYhi7G4
+	 4Vh6LGJS75ap2TCTjW2b8PRTZAQOmGMI2KUkTNMM65P2RNn9Al60UvBa4zAbh42oSdUgZ
+	 +pfncZiI4qH/oWc9E8YrvMn/knLnKgpx6wT8qpneQXTzyF3siHy0vwvLQrYBEGo/Kr61/
+	 OqB9SKeOUuOngM2VyaSNk7SOyw1LXzurynYLbC6Pw+4TywwVVKEqwPs1cmV/TjR6FEtUt
+	 UVhseapUqIOJIIKhcnJyX+blHnZ3+mdznftrCRSoOsvxchA+4SRH+L647y14FJAuwZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JBau0G1a;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF368606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:42:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF368606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="nVWL4OT/";
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5713D606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:42:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5713D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JBau0G1a
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D21091476;
-	Thu, 17 Dec 2026 04:41:56 -0800 (PST)
-Received: from [10.57.35.237] (unknown [10.57.35.237])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E118B3F628;
-	Thu, 17 Dec 2026 04:41:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797511319; bh=X9iwW42zBiSwsoK0THft2CAch+txqzyy1YVZu3J1cFw=;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=nVWL4OT/
+Received: from [192.168.88.20] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E9EA66DC;
+	Thu, 17 Dec 2026 13:39:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797511187;
+	bh=QpMkfQBeMvl2kL9UJMgFhifudnIQPhReLnrcik6IAi8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=JBau0G1aa0rhSpIL6YBXmGgLDTE3v09f0j+/C2+doiY5Laq5lLraRgit3dXSEzXmo
-	 fG8YFxdWpA/gZIKLfqP3e8tSayB6xef4TGCmgYPSGAeurFK+bYItndktml1JvVkPja
-	 ZMO2heOdRwsS8rWHsfwFMlXYoKnEIae4k2PKzL5g=
-Message-ID: <59b7eee7-20c8-4186-867f-eb9dc8676681@arm.com>
-Date: Thu, 17 Dec 2026 12:41:56 +0000
+	b=nVWL4OT/HHCSqtc0BN2di07XFUGTXsZc1Rwe3qCIfNKCkd5SGFhQ+2rX+dHacJUA7
+	 bKPkTi+wO/c3JvaumSEE+0zwI0uAC5ZhFwHManf4B4stGUY2KJYDsr+ltZHIaSiBcz
+	 N06bYzLP6T5arUhAerQIT4iW7+1casdKMfs6mVDo=
+Message-ID: <b1d2964f-9fff-4a83-ba7f-43a75b23d294@ideasonboard.com>
+Date: Thu, 17 Dec 2026 14:42:33 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,154 +55,174 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/prime: Respect the max segment size in
- drm_prime_pages_to_sg()
-To: Bagus Hanindhito <hanindhito@bagus.my.id>
-Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+Subject: Re: [PATCH] drm/bridge: lontium-lt8912b: Do not generate HFP
+To: Max <max.oss.09@gmail.com>, Francesco Dolcini <francesco@dolcini.it>
+Cc: Adrien Grassein <adrien.grassein@gmail.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>
-References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
- <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
- <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
- <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
+ Maxime Ripard <mripard@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20250728150059.2642055-1-max.oss.09@gmail.com>
+ <5bae156e-feda-4c7e-9e6c-7b2f672b438f@ideasonboard.com>
+ <6f97318b1584081ba6fb6da2d98314ecf2706299.camel@gmail.com>
+Content-Language: en-US
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Autocrypt: addr=tomi.valkeinen@ideasonboard.com; keydata=
+ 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
+In-Reply-To: <6f97318b1584081ba6fb6da2d98314ecf2706299.camel@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-16 8:27 pm, Bagus Hanindhito wrote:
-> On Wed, Dec 16, 2026 at 05:08:05PM +0000, Robin Murphy wrote:
->> On 16/12/2026 12:14 pm, Christian König wrote:
->>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
-> [...]
->>>> Drivers that do not call dma_set_max_seg_size() get the default limit
->>>> of 64 KiB, which is also the PCI default, so their exported sg tables
->>>> can have more and smaller segments than before.
+Hi Max,
+
+On 17/12/2026 14:26, Max wrote:
+> Hi Tomi
+> 
+> As I'm retired I no longer have access to documentation
+
+Ah, so beach and margaritas? ;)
+
+> and HW. I added some notes below from memory and hope
+> Francesco can chime in with better information.
+> 
+> Am Donnerstag, dem 17.12.2026 um 12:43 +0200 schrieb Tomi Valkeinen:
+>> Hi,
+>>
+>> On 28/07/2025 18:00, max.oss.09@gmail.com wrote:
+>>> From: Max Krummenacher <max.krummenacher@toradex.com>
 >>>
->>> Yeah that is clearly a no-go.
->> TBH, for the regularity with which this seems to come up, if we don't
->> anticipate any real DRM device having the DMA limitations of a 1990s ATA
->> controller, I wonder whether we shouldn't just do something like the
->> below...
-> 
-> Thanks, that would solve the 64 KiB problem. For PCI devices the
-> default boundary of 0xffffffff gives 2 GiB, which also keeps a segment
-> plus its boundary padding below 4 GiB, so drm_prime_pages_to_sg() could
-> then use dma_get_max_seg_size() without hurting drivers that never set
-> it.
-> 
-> One detail: drm_prime_pages_to_sg() uses drm_dev_dma_dev(dev), which is
-> dev->dma_dev for drivers like udl and gud, so the check would need to
-> look at that device rather than dev->dev.
-
-Oh, that's a good point - we should *not* be messing with DMA proxy 
-devices like USB host controllers that are not owned by a DRM driver, so 
-maybe this idea doesn't really work anyway. In fact from memory I think 
-USB 2.0 *is* genuinely limited to 64KB segments, so all the more reason 
-to respect the constraints of dma_dev in case it isn't the GPU/display 
-itself.
-
-Thanks,
-Robin.
-
-> 
-> Christian, thanks for the swiotlb note. I will drop that comment.
-> 
-> If you are both fine with this direction, I can send a v2 as a series
-> with Robin's change first and the drm_prime change on top, and test it
-> on the B70 setup again. Robin, would you rather send your patch
-> yourself, or may I include it with your Signed-off-by?
-> 
-> Thanks,
-> Bagus
-> 
-> On Wed, Dec 16, 2026 at 11:08 AM Robin Murphy <robin.murphy@arm.com> wrote:
->>
->> On 16/12/2026 12:14 pm, Christian König wrote:
->>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
->>>> From: Bagus Hanindhito <hanindhito@bagus.my.id>
->>>>
->>>> drm_prime_pages_to_sg() limits the segments of the sg table it builds
->>>> with dma_max_mapping_size(). That is the largest mapping the DMA backend
->>>> can handle, and the direct and IOMMU backends return SIZE_MAX for it
->>>> unless swiotlb bounce buffering is used. The segment size limit that
->>>> drivers set with dma_set_max_seg_size() is not used, so physically
->>>> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
->>>>
->>>> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
->>>> padding that iommu_dma_map_sg() adds for the segment boundary can
->>>> overflow the 32-bit sg->length. Its dma-buf exports of system memory
->>>> BOs did not get the limit, and a second GPU behind an IOMMU failed to
->>>> import BOs larger than 4 GiB. A pending xe fix builds that sg table
->>>> itself [1].
->>>>
->>>> Use the smaller of the two limits, min_not_zero() of
->>>> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
->>>> the same code in videobuf2 [2].
->>>>
->>>> Drivers that do not call dma_set_max_seg_size() get the default limit
->>>> of 64 KiB, which is also the PCI default, so their exported sg tables
->>>> can have more and smaller segments than before.
+>>> The datasheet of lontium-lt8912b doesn't require blanking during
+>>> the HFP period. Thus use LP during HFP.
 >>>
->>> Yeah that is clearly a no-go.
->> TBH, for the regularity with which this seems to come up, if we don't
->> anticipate any real DRM device having the DMA limitations of a 1990s ATA
->> controller, I wonder whether we shouldn't just do something like the
->> below...
+>>> Tested with a samsung-dsim (i.MX8 MM) and a tc358768 DPI to DSI bridge
+>>> as the DSI host.
 >>
->> Cheers,
->> Robin.
+>> I'm a bit curious about this change. I started looking at this, as it
+>> broke output with Renesas' DSI (rcar-dsi).
 >>
+>> Studying the issue with a DSI analyzer showed me one issue with
+>> rcar-dsi: it didn't support MIPI_DSI_MODE_NO_EOT_PACKET, and always sent
+>> EoTp. lt8912b doesn't like EoTps, but looks like it didn't bother it
+>> when the EoTps are only in the vertical blanking. But when HFP was
+>> changed to LP blanking, we get EoTps after every line, and that wasn't
+>> ok with lt8912b.
 >>
->> diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
->> index 0cdc606af8d1..d52be252fc31 100644
->> --- a/drivers/gpu/drm/drm_drv.c
->> +++ b/drivers/gpu/drm/drm_drv.c
->> @@ -29,6 +29,7 @@
->>    #include <linux/bitops.h>
->>    #include <linux/cgroup_dmem.h>
->>    #include <linux/debugfs.h>
->> +#include <linux/dma-mapping.h>
->>    #include <linux/export.h>
->>    #include <linux/fs.h>
->>    #include <linux/module.h>
->> @@ -1055,6 +1056,22 @@ static void remove_compat_control_link(struct drm_device *dev)
->>          kfree(name);
->>    }
+>> Adding EoTp support to rcar-dsi helped there. However, I still see blank
+>> screens with certain modes, and I can't see what's wrong with the DSI
+>> transmission. So a few questions:
 >>
->> +/* Drivers forgetting to set max_seg_size is a common issue */
->> +static void drm_dev_check_dma_parms(struct device *dev)
->> +{
->> +       size_t sz;
->> +
->> +       if (!dev->dma_parms || dma_get_max_seg_size(dev) != SZ_64K)
->> +               return;
->> +
->> +       sz = rounddown_pow_of_two(dma_get_seg_boundary(dev));
->> +       if (sz == SZ_64K)
->> +               return;
->> +
->> +       dma_set_max_seg_size(dev, sz);
->> +       dev_warn(dev, "max_seg_size apparently not set by driver; adjusted to %zu\n", sz);
->> +}
->> +
->>    /**
->>     * drm_dev_register - Register DRM device
->>     * @dev: Device to register
->> @@ -1126,6 +1143,8 @@ int drm_dev_register(struct drm_device *dev, unsigned long flags)
->>          drm_panic_register(dev);
->>          drm_client_sysrq_register(dev);
+>> Where does the lt8912b datasheet say it supports LP-11 for horizontal
+>> blanking?
 >>
->> +       drm_dev_check_dma_parms(dev->dev);
->> +
->>          DRM_INFO("Initialized %s %d.%d.%d for %s on minor %d\n",
->>                   driver->name, driver->major, driver->minor,
->>                   driver->patchlevel,
->>
+>> tc358768 driver doesn't support MIPI_DSI_MODE_VIDEO_NO_HFP, so what is
+>> the value of testing with tc358768?
 > 
-> Bagus sent from smartphone; Apologize for brevity.
+> The patch addressed an issue we had with
+> samsung-dsim -> lt8912b -> monitor.
+> The other system where I had access was
+> RGB -> tc358768 -> lt8912b -> monitor.
+> So this was regression testing. It worked with and without the
+> patch.
+> 
+>>
+>> What video modes did you test? The EoTp fix on rcar helped with many
+>> modes, but I still see multiple modes failing, which get fixed if I
+>> change HFP blanking to blanking packet: 1680x1050@59.88,
+>> 1280x1024@75.02, 1280x1024@60.02.
+>>
+>> A quick look at samsung-dsim hints that it doesn't deal with the case
+>> where HFP size is too small for LP-11 blanking. Did you try with short
+>> HFPs to validate the functionality?
+> 
+> I only tested with modes the various monitors we use for testing
+> provided in their EDID.
+> 
+>>
+>> And last, why was this change made? I feel using LP-11 blanking in
+>> horizontal blanking is a bit tricky with DSI. It requires quite exact
+>> timing calculations, involving analog HS-LP-HS times that are not at all
+>> obvious on most platforms. Does it really help with saving power? How much?
+> 
+> In the samsung-dsim case at least some modes didn't produce a
+> useful picture. IIRC the monitor showed output like it wasn't
+> able to sync.
+
+Do you mean that without this change, some modes didn't work, but with 
+the change all modes (from your monitor) worked?
+
+> It for sure wasn't about saving power. I didn't do any measurements.
+
+Alright.
+
+Based on that, I'd almost lean towards reverting this change. lt8912b 
+works fine with horizontal blanking packets. LP-11 blanking brings 
+additional restrictions, not handled by rcar-dsi and, afaics (I haven't 
+tested), samsung-dsim.
+
+The behavior you saw suggests to me that there's an issue with 
+samsung-dsim, and, somehow, using LP-11 for HFP helped with this 
+particular encoder. This is just a guess, of course.
+
+That said, the change is not wrong as such: lt8912b does support LP-11 
+horizontal blanking, and possibly all the modes would work fine on 
+rcar-dsi if the driver fell back to blanking packets when HFP gets small 
+enough (but, I think, samsung-dsim would break if not improved similarly).
+
+But my feeling is that LP-11 blanking in general is just more risky 
+(wrt. drivers supporting it correctly) than blanking packets, and its 
+only point is to save power.
+
+And that said, if rcar-dsi doesn't support the LP-11 blanking limits 
+correctly, maybe it should just ignore MIPI_DSI_MODE_VIDEO_NO_HFP (and 
+the other flags) and always use blanking packets. But the same goes for 
+samsung-dsim, yet there LP-11 blanking helps with the issue you saw...
+
+I love DSI! ;)
+
+  Tomi
 
