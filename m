@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472592;
-	b=A8kgaG9F+okT9XnndCTFPwhT0mkw+BCDXQxfx+Cas54uTd5Dq+QRyEOf8nHtwHixWOMm
-	 7pbiTwrHFjN2GKYHI1jZeyxK2DrRiFZHsyIRU6hIPIvi/cTsLTVDV7H5jCoJLcYJ14Znf
-	 AzAjnvqh2YMuXb2X3nThQ+X6KjtGEsX5AJWbuqC61hHpNIXuKg8KnnaIy2pNiRsi6VGW6
-	 cb0JajxjeXEBrub4cdoufhDJNsvOQOnbjqNzcGBRGHzqM8UJhd6el9taOMa+nrOxMZUV2
-	 FJKVm+UvAQgvcSMJ5vmI5vO/L9/Fitkqo0GOqDhEFl+Cg5/AhRqfTBtPbzBrGNoOYQw==
+	t=1797472597;
+	b=hC0fUrYpW1dJbhuwG9T3Ic/ij/e9oDeH/dMAxtmu0fjJ+XCyL3YMlCuDGyPNcRs0iVgt
+	 RWDLRZ4Q6qiA0oRuuqm4fTcL+ZPk4UoAb7kBFkyWVPf3E4NgwXWru0yTTGAkQxeMkfpyi
+	 e6N58WNjgxJbukhKqG6XelO2H4YTj5Xcgzr5spKqc3w9s9pBzb0iJmCwPp4lczdF3XGFJ
+	 m6Wu4NUUa2rAueYSlEyJkpdkNsEaln5LrtiVb0hSovpjXKNL2KBNIX58ewGIxy2KFd7ld
+	 mOAetHWfv5l6yxUCmSSior43nuHEjf4ORFaoIvRmvMbDUb1Q1qerTKBRB1y5klxAfhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472597;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dNuZ6m7opzx5PnRZA9MWq7XyqIA18KgMZROLer8GrB0=;
-	b=ZgDXiu8kbKloGqyUKg7NlNm/16OnZAoyquFZ+JXKQrQl0sN5i8oHGzHGh4UdsRdFvzB5
-	 0pFRlFoBZEwrgn1BKzqhT435AfNzi9IvqpRgYTKSDorLd1K2aJ905bq1lzal0hcP+Ig/S
-	 zpgVIETzWHKRWqgOQbTcqlT1oCZtDcaQoCyj++YQln21ifNhHEn46mo7p7BQ0vTQM0/MS
-	 My4znqEe6k7OPQq8SXPtfbg1cvaqdhiOIQnB6W4/lyBGEZeSFpVT18Z5+eM9P7Vy8rq0R
-	 DF4UcnqrWJ01xydCZfNFgWiaFZn7gCM21nw4yFA27gkcxZPV5cI1aD6Pmge7Qrj2Lcg==
+	bh=fw9+TaCxqmo6/qYkBjfNBWLmPT9XFIbAbslm8UJG79M=;
+	b=DZJvgAzWEDEr1BM7oKXz5pfZss0B3P8X6gn9wOROI51WjbmR4T5t/m7zola63iTtTini
+	 iA7Q1djqiTrLZBzBNwNWbE8DYXysUSBsWB3XJTLxlL+KU9Hsx2fWLt1UEwnsmkjE2dYmm
+	 P2bbFmGLErkx4D+CDX3FvH5lzQCkC9ZLd8atBWq+v9/VSEdCwe/Mmxnc19xVZAv69kmtI
+	 M7OpJO8lB5CHnqZa7lBr119wT5fGk4psvp2NkZxdb0BIhYfRZ1RNd1xunLHtWH+alNQom
+	 uttScE2dfW4ZIRAJQXQkfu6zsT2BSe5raTsB+0BkIN+4MUGIJLMjVdH2uN98UxDOk+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kjc7TpoN;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Zqwx/bMf";
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1EF3606A321
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:56:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1EF3606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614B2606A322
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 01:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 614B2606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kjc7TpoN
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so108719e87.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:56:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zqwx/bMf
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so2560261fa.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:56:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797472590; x=1798077390; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797472595; x=1798077395; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dNuZ6m7opzx5PnRZA9MWq7XyqIA18KgMZROLer8GrB0=;
-        b=Kjc7TpoNCMmAryx4Rbls31oxiQwf27+liPX62eLO/io6frWzEJrZ9RqSz2rp4MyK/D
-         7yx6u8y55b4HoJAsggnZXocqwqRWdxeqQcr5It4JekAO1C+EwbI7a6ASgypPwi3YGCyj
-         On2qKSRn8uywbP9cLTMgj4+/532yUxauV+/StvpLp+MwvBcWqmUehR0bBG+yFqDgrRGj
-         RUuP3Kn6mkHfdRwRNpmbZM8luNAcnAwmd8bC+Pqnuxbva5IVMNLyV02cA3jBHUmh8qnZ
-         fNiH3Kug28au649cNSHq12NQfqP3IvyJkjeWbKlVZU47MdX+yhzNzMYx+i2wsXpzcLVM
-         SD8Q==
+        bh=fw9+TaCxqmo6/qYkBjfNBWLmPT9XFIbAbslm8UJG79M=;
+        b=Zqwx/bMft/h9nNZotQL1wK7kZ+Nvz6mATrvuhMY1DS+La7b0tSAB+lD2RyudrkXa2H
+         FT75u4PKbGQM0BxehVFj6eLZHsfkpfj/8939DWdcbsqK7/TV0KIQ2BImwwXs5h3Pf+kW
+         IVG1KJ9vI/CtUOoKYtV+5s6tZQuHSqycbwaRxxToKNbpbsoKp7CZqrQ5SEsXuwbRM0Qf
+         VdnJKtnge3PRNAk5C9h63R7zvgvsUPekkgx+WID9EFcEKoZWhT4asAnLLMgK6+7Jdgu4
+         v1eoDoTAEy9cBQy+GoO+exEJl4/H22uVGkbmLNYx0HdWYqnf+uj+UC2M4l0ZfFW0yHlp
+         SsKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797472590; x=1798077390;
+        d=1e100.net; s=20260707; t=1797472595; x=1798077395;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dNuZ6m7opzx5PnRZA9MWq7XyqIA18KgMZROLer8GrB0=;
-        b=RiF+RVEYyaPlkrFfFdWZGPG9U8yoZAXW2z170zNhE/w7xZ9QwpU1Sm3sBW/O2lsRU3
-         HSyH5j+h2kiTc3qU8rfSSjs9C1whyz9hdqw2tNFG3c+iqaErZjZAM9Rc5C7EdKUmJjNI
-         lUO1qFV+Jx4qaR/KfZtnkWC3ST2+wSKWypHzC+M/oRZhcZK1wNFd+zqqXSYHpyfQegVK
-         l3I2Jj1pwOBQUMwzw+8uYr5w2n1hediQfRnobQdogVR9PegDc5xVGLjuHhOT6U+p3Vho
-         LGgOKtYeg6uZwdG2N0+KHPxjd8tyo9x3WK50MmgMqBhvGc6F2NCIUqmPFxRm11FoYyai
-         h2yg==
-X-Forwarded-Encrypted: i=1; AL+hErHLrdJyfl/1hvj4BNVJkGpIEBdeSTlso73pCQe2qMZ19fSNbF2DfralG5WKfuwJmGZswH1LLuTH2K1foY4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEplYsSW1Ih4woCLMxyClHaIE8aAyuw+YAiqx6a044Eh/vr13G7
-	jGVv7X42yboywotCOUMIJw0hTYQlB38JF1QFuRJVkqlQ8xj+6d9B4YCn7CymPICA
-X-Gm-Gg: AZFdTZc9JJC4tG6mQ/2vbxTZ5dlDPISwURzjKcar1QV4aHTd7LjPI/JG0oA6caibPBq
-	E1tmrld0qgvxYmNqJwte+Bv6FklMTbqHhiRgis5+T2HNglPAR2jkjiWsZSDfj4VXdKzbvYOm58U
-	wtepOpWLPtykxnZqELRe6dpzfLhSqKa3pkUwP9BluSydCnHp53l78RwzynmCPmdvajmTUuDM8+W
-	ORF3dUNfdtNUwTF0C8pphyBBwkkqzG0V1QH/C6XVHlO0dgxsWVKWWn+RdXZOQj9ywegcmPilhFH
-	TZKYhcPYRCFFz8pxgfhw53uhHEtu+UUbYFUXBTv7MNiIAjq7oQOWRuogJEuHh1DWNMaEipRgUfd
-	c02y5bsXI3fLQ4Lk0q2+FeZqIq28K1zy0BK4pp0rAtP9+w/GqyHVtwId3NxsSZfsO9Qp893gtkF
-	o0AQ86WeN0+XXamBo/Hj5g5eP2zIyG0S01etrZBscoFh2P4SIg37J8PGAq8c4krObp1i/xvvoar
-	IYE5naWwjFgzRhyB0rXC7SH5eIl8MhYBtNiOGz9W7CgMgjX8i0JIPdWPuE8D5hI2E6egz3Zxm+9
-	Hx1VRwjME7tDfK03IV27mj74ECu51lJ9zawg4MISOWCF0AGlNuSDw+NzcTGhfhUQfxMA7Lkthf8
-	H6PIpKdhMaFMVuFwlpKmbug==
-X-Received: by 2002:ac2:4f16:0:b0:5c3:a326:5e80 with SMTP id 2adb3069b0e04-5c55ac759b6mr105871e87.4.1797472590063;
-        Wed, 16 Dec 2026 17:56:30 -0800 (PST)
+        bh=fw9+TaCxqmo6/qYkBjfNBWLmPT9XFIbAbslm8UJG79M=;
+        b=WrKT39HwQxe70yN79y0stTuAgFP82EJBWYupKTZftaqVfahaxIne+65TZhibH1VGI7
+         ZTegJvG1TWqRboacSrmO+GGX7J740/+hGCuSvrFe9BGEtbRhgrwzFiCryMgu7UBadQ5E
+         ky23+GyLnPEiabk6A9zwrFIC4DX5V5YfpmcwQsyFmaM7CO33g835/QcQ9Y0sFSa+c1Ly
+         R8o3WKsh9WuF60+IgX/XPET8un9t2vZ8XxDDeeH+G1Q7EdgSPOhChKURU1cKlXbid8Of
+         UepyM3Er8tYNIKrrzsnLTrobKdXC1JeONP/s7g7LrHiwfv40p3XMrtBvxsoz69L4iBNl
+         XoVg==
+X-Forwarded-Encrypted: i=1; AL+hErFbySDmTQZ+cgEwdybEgNTQja4r2wTYhAmAUb2JSwWxlll4NjqeEqxEzEBrCVA4kCD8WEEtKfdHfpt2awc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9n3wa7yJ3fMHYVDVwGq+ScGXBL1Ot+P7maQ3QEFCcffoIFjrs
+	GQOp5Dpsrn9E0xMewqq53CTyZ2f3dpI1/q3eG3eFH0Pn5UMntALFjJxC
+X-Gm-Gg: AZFdTZflIMR2Rr8JlRT9tFX7lAElfJiDFP47kif/DwFpg8ceRDn3ZQZJ6RHEwPPJYDJ
+	vA5g79tFmasUMJOGzE3Rwei/96OReGkA46NJyj1ymo+Y/LqsMoS94wd8x3pwm8ixu+BzYlj3yzN
+	cyZB3Dq+XC7qpBIuHahqhLXpz3Lk4G3a8+mKPuqySoWzfFDnZi+dDes3tGAFCnNTvE5S7ZMljyF
+	FIDJfbhPyPGo0ODVc/gNP1D1/b8AW7ou4cu4nOWIQsqrCP07GL+pTADhzvWCg3l2YKiChHUTxTA
+	NdbZP0QOF5fIyyqjBA5Qx5Y/DQmehr4M3TL8yFBFSr5vFVLmo2UDO6FMzCvmJW3ftnEJ0xvteH2
+	48kKDb0XRvabsYYXhLjdfgS6ddWidmAv9t6b2O/EQgbZviNj0n556MPDUIYOjVCtQ32u0sJR17v
+	i63NiRy32wUNCglrY1caQsTe5ucqiU4wbgCAZwWpokjfs2PyJiDuIYivHGXgYdT0EURmmzCtGBP
+	GnPUNRqjFf2ZhkPYpwhQloyAPoDJ0SYGtZ/wW3tIKRGKHwoonGdkpGwxRF39mTXe3fN4ja3Td3d
+	q6A1RWZMklPhyV6xX4hNOZQonRGfvjO0lERZclBZghWlT6OrTeudwJf0QyJdLeOz7i26JxFcVkw
+	kCOmqCLP/LUqyKPzavQOpIg==
+X-Received: by 2002:ac2:4f0a:0:b0:5c1:4c4a:f026 with SMTP id 2adb3069b0e04-5c55ac691e6mr95437e87.4.1797472594323;
+        Wed, 16 Dec 2026 17:56:34 -0800 (PST)
 Received: from localhost.localdomain (nat-239-161.ksat.no. [192.146.239.161])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040d1f4sm1468166e87.55.2026.12.16.17.56.26
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040d1f4sm1468166e87.55.2026.12.16.17.56.31
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 17:56:28 -0800 (PST)
+        Wed, 16 Dec 2026 17:56:33 -0800 (PST)
 From: Odin Bjerke <od.bjerke@gmail.com>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -105,9 +105,9 @@ Cc: Odin Bjerke <od.bjerke@gmail.com>,
 	Matt Bobrowski <matt@bobrowski.net>,
 	Shuah Khan <shuah@kernel.org>,
 	KaFai Wan <kafai.wan@linux.dev>
-Subject: [PATCH bpf-next v2 3/4] bpf: Remove inherited uprobe_multi breakpoints outside the target
-Date: Thu, 17 Dec 2026 02:55:43 +0100
-Message-ID: <20261217015555.30191-4-od.bjerke@gmail.com>
+Subject: [PATCH bpf-next v2 4/4] selftests/bpf: Add uprobe_multi fork removal test
+Date: Thu, 17 Dec 2026 02:55:44 +0100
+Message-ID: <20261217015555.30191-5-od.bjerke@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261217015555.30191-1-od.bjerke@gmail.com>
 References: <20261217015555.30191-1-od.bjerke@gmail.com>
@@ -122,66 +122,200 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A uprobe_multi link with a pid installs its breakpoints in the target
-only, but a child forked from the target inherits them. The program
-never runs there, as uprobe_prog_run() checks the thread group, yet the
-child traps at each hit for as long as it runs.
+Add filter_fork_remove: the target's thread group leader exits after
+the attach, and another thread forks a child that hits the probe. The
+child mustn't keep the breakpoint after its hit, and the target must
+keep its own. A vfork() child shares the target's mm, so its hit must
+leave the breakpoint in place. The program must run for the target's
+hit only.
 
-Return UPROBE_HANDLER_REMOVE when the filter rejects current->mm,
-as Jiri suggested [1] and as perf has done since
-commit f42d24a1d20d ("uprobes/perf: Teach trace_uprobe/perf code to
-use UPROBE_HANDLER_REMOVE"), so the child removes the breakpoint at its
-first hit. Check same_thread_group() first, as uprobe_prog_run() does,
-so that hits in the target don't reach the filter.
-
-A vfork() child isn't in the group, but shares the target's mm. The filter
-must accept that mm, also once the leader has exited, or the child removes
-the target's breakpoint. That relies on the filter fix earlier in this
-series.
-
-This leaves return-only links unchanged, as they register no entry
-handler.
-
-Suggested-by: Jiri Olsa <jolsa@kernel.org>
-Link: https://lore.kernel.org/all/ahNzlAfUnymDDGOR@krava/ # [1]
 Signed-off-by: Odin Bjerke <od.bjerke@gmail.com>
 ---
-Sashiko pointed out return-only links on v1 [2]. An entry handler for
-them, as suggested, makes them sessions to the uprobes core, so they'd
-no longer run on returns whose entry they didn't see. That changes
-their semantics, and would belong in a separate patch, as I see it.
+ .../bpf/prog_tests/uprobe_multi_test.c        | 164 ++++++++++++++++++
+ 1 file changed, 164 insertions(+)
 
-[2] https://lore.kernel.org/all/sashiko-outbox-271505@kernel.org/
----
- kernel/trace/bpf_trace.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index f20f5f7c30ba..ff2694a58a85 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -3228,9 +3228,21 @@ uprobe_multi_link_handler(struct uprobe_consumer *con, struct pt_regs *regs,
- 			  __u64 *data)
- {
- 	struct bpf_uprobe *uprobe;
-+	struct task_struct *task;
- 	int ret;
+diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c b/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
+index bd826f36d5ba..49f3a7228b19 100644
+--- a/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
++++ b/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
+@@ -1339,6 +1339,168 @@ static void test_pid_filter_leader_exit(void)
+ 	uprobe_multi_pid_filter__destroy(skel);
+ }
  
- 	uprobe = container_of(con, struct bpf_uprobe, consumer);
-+	task = uprobe->link->task;
++/*
++ * Like uprobe_filter_leader_exit(), probed by one test only: a consumer
++ * without a pid would keep the breakpoint in a forked child.
++ */
++noinline void uprobe_filter_fork(void)
++{
++	asm volatile ("");
++}
 +
-+	/*
-+	 * A child forked from the target inherits the breakpoint, but the
-+	 * program never runs there, so have it removed. The target's own
-+	 * threads always pass the filter; skip it for them.
-+	 */
-+	if (task && !same_thread_group(current, task) &&
-+	    !uprobe_multi_link_filter(con, current->mm))
-+		return UPROBE_HANDLER_REMOVE;
++/* uprobe_filter_fork()'s first bytes, copied before the attach */
++static char fork_insn[4];
 +
- 	ret = uprobe_prog_run(uprobe, instruction_pointer(regs), regs, false, data);
- 	if (uprobe->session)
- 		return ret ? UPROBE_HANDLER_IGNORE : 0;
++static bool fork_probe_armed(void)
++{
++	return memcmp((void *)uprobe_filter_fork, fork_insn, sizeof(fork_insn));
++}
++
++struct fork_result {
++	bool child_removed;	/* the forked child's bytes match the copy */
++	bool target_armed;	/* the target's don't */
++};
++
++static void *fork_remove_thread(void *arg)
++{
++	struct child *child = arg;
++	struct fork_result res;
++	int status, i;
++	pid_t pid;
++
++	/* wait for the leader to exit */
++	for (i = 0; !leader_is_zombie(); i++) {
++		if (i == 5000)
++			_exit(1);
++		usleep(1000);
++	}
++
++	/* a forked child mustn't keep the breakpoint after its first hit */
++	pid = fork();
++	if (pid < 0)
++		_exit(1);
++	if (pid == 0) {
++		uprobe_filter_fork();
++		_exit(fork_probe_armed());
++	}
++	if (waitpid(pid, &status, 0) != pid)
++		_exit(1);
++	res.child_removed = status == 0;
++
++	/* a vfork() child's hit must leave the shared breakpoint in place */
++	pid = vfork();
++	if (pid < 0)
++		_exit(1);
++	if (pid == 0) {
++		uprobe_filter_fork();
++		_exit(0);
++	}
++	waitpid(pid, NULL, 0);
++
++	/* the target still traps, and the program runs */
++	uprobe_filter_fork();
++	res.target_armed = fork_probe_armed();
++
++	/* let parent know the results */
++	if (write(child->c2p[1], &res, sizeof(res)) != sizeof(res))
++		_exit(1);
++	_exit(0);
++}
++
++/*
++ * Forks a child whose leader exits once the parent has attached, while
++ * another thread carries on.
++ */
++static int spawn_fork_remove(struct child *child)
++{
++	pthread_t thread;
++	char c = 0;
++
++	/* pipe to notify child that the parent has attached */
++	if (pipe(child->go))
++		return -1;
++	/* pipe to notify parent that child is ready, then of the results */
++	if (pipe(child->c2p)) {
++		close(child->go[0]);
++		close(child->go[1]);
++		return -1;
++	}
++
++	child->pid = fork();
++	if (child->pid < 0) {
++		release_child(child);
++		return -1;
++	}
++
++	if (child->pid == 0) {
++		close(child->go[1]);
++		close(child->c2p[0]);
++
++		/* let parent know we are ready */
++		if (write(child->c2p[1], &c, 1) != 1)
++			_exit(1);
++
++		/* wait for parent's kick */
++		if (read(child->go[0], &c, 1) != 1)
++			_exit(1);
++
++		if (pthread_create(&thread, NULL, fork_remove_thread, child))
++			_exit(1);
++		pthread_exit(NULL);
++	}
++
++	/* so that read() sees EOF if the child exits before it writes */
++	close(child->c2p[1]);
++	child->c2p[1] = -1;
++
++	if (read(child->c2p[0], &c, 1) != 1) {
++		release_child(child);
++		return -1;
++	}
++	return 0;
++}
++
++static void test_pid_filter_fork_remove(void)
++{
++	struct uprobe_multi_pid_filter *skel = NULL;
++	struct bpf_link *link = NULL;
++	static struct child child;
++	struct fork_result res;
++	char c = 1;
++
++	memcpy(fork_insn, (void *)uprobe_filter_fork, sizeof(fork_insn));
++
++	if (!ASSERT_OK(spawn_fork_remove(&child), "spawn_fork_remove"))
++		return;
++
++	skel = uprobe_multi_pid_filter__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "uprobe_multi_pid_filter__open_and_load"))
++		goto cleanup;
++
++	skel->bss->pids[0] = child.pid;
++	link = bpf_program__attach_uprobe_multi(skel->progs.uprobe_multi_0,
++						child.pid, "/proc/self/exe",
++						"uprobe_filter_fork", NULL);
++	if (!ASSERT_OK_PTR(link, "bpf_program__attach_uprobe_multi"))
++		goto cleanup;
++
++	if (!ASSERT_EQ(write(child.go[1], &c, 1), 1, "kick"))
++		goto cleanup;
++	if (!ASSERT_EQ(read(child.c2p[0], &res, sizeof(res)), sizeof(res),
++		       "results"))
++		goto cleanup;
++
++	ASSERT_TRUE(res.child_removed, "child_removed");
++	ASSERT_TRUE(res.target_armed, "target_armed");
++	ASSERT_EQ(skel->bss->test[0][0], 1, "pid");
++	ASSERT_EQ(skel->bss->test[0][1], 0, "unknown");
++
++cleanup:
++	bpf_link__destroy(link);
++	release_child(&child);
++	uprobe_multi_pid_filter__destroy(skel);
++}
++
+ static void test_session_skel_api(void)
+ {
+ 	struct uprobe_multi_session *skel = NULL;
+@@ -1589,6 +1751,8 @@ void test_uprobe_multi_test(void)
+ 		test_pid_filter_process(true);
+ 	if (test__start_subtest("filter_leader_exit"))
+ 		test_pid_filter_leader_exit();
++	if (test__start_subtest("filter_fork_remove"))
++		test_pid_filter_fork_remove();
+ 	if (test__start_subtest("session"))
+ 		test_session_skel_api();
+ 	if (test__start_subtest("session_single"))
 -- 
 2.50.1 (Apple Git-155)
 
