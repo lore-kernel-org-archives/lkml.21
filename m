@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532974;
-	b=Mxqas1EieO5RmpvVBtjK88TJGes7nsN9M/qcraCrDZV/Bn7xoCuv4zm82AB1Fu8jqt4/
-	 eP0vHftdyTPAtg+eh9FcNTuHx8bExyzmMJlvPsGV2ms/6pDXz/rrYFrAUyPPrWamds0af
-	 bNJ310z6mApFz/XFA8kqd0uRwkKE9zraopwTky6IM9934jDpbMQ/YuFe9JoOSlYQJOiad
-	 lTu6Roaa7m/K7ZFiXxk5QOARGPYwX1sgb1tzpWgqJMDw2gjDbI0LdZfSvfEwktooZ5Oam
-	 lJVGObFSSyNy7U1KDhamdaMf8ilF4G0Xn0AuRNRBaMiwiULTN31lFLaMWeORzhDmmAg==
+	t=1797532975;
+	b=QqGStB6Tnt3q7dvrDno6OLVXe2TnDkeBYdmqQoJv0/uFHXD6B+oi7oetixes4gKsCECA
+	 Z9tJvALD8pq5aUYsDxu7+QRrkWQgy63XPww/zzclX64Uk0oTRsbcVTZP9fHfDjtD5qgdB
+	 bPN1q54z+vxlcOuQpBo1L5pmw2I4iAOYc2VtH75vhcevKreq8KiqT8/3KJ0mLrriAaHfH
+	 KR1xEtnLbHsXoptCF3FYK7j6IYGCk8v9fj/ZR61JSkVNAQHFErZHTs8TBcYvHtefdmMxi
+	 zmapXjjSCNIGhWW8OJYNH8eBCjA9V6WwKbriH8cYx4Z4ljANPONb1YV+otOKno+NjnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532975;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yGsuRs3XGEeS9Dr2pJoA4xdbB5IC9NHbW60bbt7wclc=;
-	b=QBE0R+kv/rTmR9erQzEDkqiRQThqNP66yohksn67BWm/p1UhwGNc/SbYBXC9DO07tq86
-	 M8xUjGsd4qFZ9HcAHJioJXMDHPQQksAb3EwS82OQdwYb1gIQk5LECNRh1n35DQfjBfuWf
-	 9IIpFDrb6LDN38GFVC0J31nNM5yYy/ozwbgVUUbHsiXG6suKa37VWduJs78c5PB4+bHqB
-	 QBmych7e5jGHaPtAJOfDD+jfJfFVIG7bhRufvs+tSXchT8sP+mubyzHXRLBM6YHXZCQ80
-	 ZjWNFSLICmJeOSR2w4DCXFh0FVTSpB57QCCdcjFfINwCeKqGwOPZjjb4xaa+ppKiTlg==
+	bh=qKKLmS2euGyaY97pbe44WW0KTnyBrDHET9xPOtsfuPU=;
+	b=vL764gEcnid1xhJc073533vo9fuT6iSZhNV5VlfkyH1OlyA+EGMSEBm3FZUEAk7V9ocz
+	 XEocI1uteRCORMV46hPpnFMTrGkB60um48pWuhLPd9RIG6Z7UxmQIg0FXhef2k6JEVTBI
+	 k1giTIMlws0OKaH6lSJjiir5r78FVeFGgD5CcQ+VNmywowFpS6kTH8xaMDreJzo0qaaNG
+	 tCJQ9dLPjUWsWjo1rQbnoBZBLAMeVFVijycDiAHl5zlDlJNiHyIncnhJXr1TvKHEeJ7N7
+	 uXVYZENTOxrk/hF9Jfs1ZpHzqcUPMBjUcndmBKbgXxpGVl6WQLt5bHZ1FEWc/gFDJPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pJgZorHb;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=k3MXRm2D;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 416AE606A336;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563CA606A33A;
 	Thu, 17 Dec 2026 18:42:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 416AE606A336
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 563CA606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pJgZorHb
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=k3MXRm2D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797532973;
-	bh=yGsuRs3XGEeS9Dr2pJoA4xdbB5IC9NHbW60bbt7wclc=;
+	bh=qKKLmS2euGyaY97pbe44WW0KTnyBrDHET9xPOtsfuPU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=pJgZorHbP4tcJ4WTQbOIyWy2JNh1L//U2LhaN7lsOjVavhfUnXaRp6zAGJmC1Rt6K
-	 IASomLxKzr8mfNS0dn4PbRepPsUOowf7JHAK35rQhnwSC/ueJTlGa7L1jhMUXcLsld
-	 mvHf5VLRaVfnjAA7GNG2/zuQ2vNxI9zYWSCjIE2Pl/67HVCBBxoXPPw+cHPRWoykgW
-	 G/IjQtUtxWJ0N0vXUG/XF2hpH0AQnaY8f5olw+5nMW4M53nqay7Ra4+0kNx9qazV/u
-	 yFdG14LJjgXHH3yG3z2e0Y27Rwh2rB1a6ralADpdM+SwHa+DFOiMFktmNAvvJf3DnU
-	 2wPATb09feS8g==
+	b=k3MXRm2DV2Z5YccjYog+Qs8H+MC0Y8+mEptDx5IsC7zYG6CF4js0C3iAgMPn8lSq2
+	 5TwB1PPEMyxji9meqfpieArXeTYPodhg1BqzxAxS6vnum7KPb3zyZlHPVieQgnPkTQ
+	 NDv7ZpLzqWhMNkZnjWZN4LaOEU3tZnvS7oAXE39ZZ4lBSoyzwIupqjR+8nPe0Isuvu
+	 inIe0lL/+G68TevXyFfd61CvNXTkJWhV4sQz96gkrJGHNaLNk2lGaHq/tNXTVrLRD/
+	 SfgftnNS8AJeyw/oLljw33+UnbO1Swq11wkyEB3ZSqvTyWKPydt+szhtQk5EiBkSz2
+	 hAZ+AN6hot9VQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jr05n26TwzhdW;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jr05n46Xszhfk;
 	Thu, 17 Dec 2026 13:42:53 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: peterz@infradead.org,
@@ -65,9 +65,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH v4 1/8] locking/rtmutex: Stop spinning on the owner when the waiter is woken
-Date: Thu, 17 Dec 2026 13:42:44 -0500
-Message-ID: <20261217184253.949709-2-mathieu.desnoyers@efficios.com>
+Subject: [PATCH v4 3/8] locking/rtmutex: Clone the sort keys in rt_mutex_enqueue_pi()
+Date: Thu, 17 Dec 2026 13:42:46 -0500
+Message-ID: <20261217184253.949709-4-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
 References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
@@ -82,82 +82,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rtmutex_spin_on_owner() does not abort spinning if the task state
-returns to TASK_RUNNING. This can happen if the task receives a signal
-or timeout. It will continue to spin on the lock as long as the owner is
-on the CPU and so delaying the processing of the signal or timeout
-condition.
+Only the top waiter of an rt_mutex is in its owner's pi_waiters.
+Commit f7853c342418 ("locking/rtmutex: Fix task->pi_waiters integrity")
+gave each waiter two copies of its sort keys. waiter->tree sorts the
+waiters of a lock, under its wait_lock. The owner can hold several
+locks, so one wait_lock cannot protect its pi_waiters. waiter->pi_tree
+sorts them, under the owner's pi_lock. That commit copies the keys when
+a task blocks, and in the chain walk for a new top waiter.
 
-This affects PI futex users in general and ww_mutexes users on
-PREEMPT_RT.
+It missed two other places. A waiter which is not the top waiter keeps
+old pi_tree keys when its priority changes. remove_waiter() and
+try_to_take_rt_mutex() can later add it to pi_waiters as the new top
+waiter, without a new copy.
 
-Stop spinning when the task state changes to TASK_RUNNING. Return true
-to let the caller check condition again instead going to the scheduler.
-Skip this in rtlock_slowlock_locked() which can not be interrupted and
-always needs to acquire the lock.
+For example, L1 and L2 are PI futexes. A task points to the lock it
+waits on, and a lock points to its owner:
 
-Fixes: 992caf7f1724 ("locking/rtmutex: Add adaptive spinwait mechanism")
+  W1 (FIFO 80, timed) -> L1 -> O (SCHED_OTHER)
+                         ^     ^
+  W2 (FIFO 70) ----------+     |
+                               |
+  W3 (FIFO 50) -> L2 ----------+
+
+Another task sets W2 to SCHED_FIFO 10. Its pi_tree keys keep FIFO 70.
+Then W1 times out. remove_waiter() adds W2 to O's pi_waiters, ahead of
+W3. O inherits the current priority of W2, SCHED_FIFO 10.
+
+This is a priority inversion: O runs below the priority of W3, which
+waits for it. It needs no race.
+
+Fix this by copying the keys in rt_mutex_enqueue_pi(). All callers hold
+the wait_lock and the owner's pi_lock, as waiter_clone_prio() requires.
+Remove the three copies the callers made.
+
+With this patch, O runs at SCHED_FIFO 50. The futex_lock_pi_inherit
+selftest, added later in this series, tests this example
+(promoted_waiter). It fails on v7.4-rc1 without this patch.
+
+Fixes: f7853c342418 ("locking/rtmutex: Fix task->pi_waiters integrity")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Cc: stable@vger.kernel.org
 ---
- kernel/locking/rtmutex.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ kernel/locking/rtmutex.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
-index 5a9534c715b8..0ea27f442d03 100644
+index 0ea27f442d03..9944e00c9806 100644
 --- a/kernel/locking/rtmutex.c
 +++ b/kernel/locking/rtmutex.c
-@@ -1494,7 +1494,8 @@ static __always_inline void __rt_mutex_unlock(struct rt_mutex_base *lock)
- #ifdef CONFIG_SMP
- static bool rtmutex_spin_on_owner(struct rt_mutex_base *lock,
- 				  struct rt_mutex_waiter *waiter,
--				  struct task_struct *owner)
-+				  struct task_struct *owner,
-+				  bool check_wakeup)
+@@ -517,6 +517,8 @@ rt_mutex_enqueue_pi(struct task_struct *task, struct rt_mutex_waiter *waiter)
  {
- 	bool res = true;
+ 	lockdep_assert_held(&task->pi_lock);
  
-@@ -1510,6 +1511,11 @@ static bool rtmutex_spin_on_owner(struct rt_mutex_base *lock,
- 		 * the rcu_read_lock() ensures the memory stays valid.
- 		 */
- 		barrier();
-+		/* If became running, trylock again or abort (signal/
-+		 * timeout)
-+		 */
-+		if (check_wakeup && task_is_running(current))
-+			break;
- 		/*
- 		 * Stop spinning when:
- 		 *  - the lock owner has been scheduled out
-@@ -1531,7 +1537,8 @@ static bool rtmutex_spin_on_owner(struct rt_mutex_base *lock,
- #else
- static bool rtmutex_spin_on_owner(struct rt_mutex_base *lock,
- 				  struct rt_mutex_waiter *waiter,
--				  struct task_struct *owner)
-+				  struct task_struct *owner,
-+				  bool check_wakeup)
- {
- 	return false;
++	/* @waiter->tree can change while @waiter is not in pi_waiters. */
++	waiter_clone_prio(waiter, task);
+ 	rb_add_cached(&waiter->pi_tree.entry, &task->pi_waiters, __pi_waiter_less);
  }
-@@ -1665,7 +1672,7 @@ static int __sched rt_mutex_slowlock_block(struct rt_mutex_base *lock,
- 			owner = NULL;
- 		raw_spin_unlock_irq_wake(&lock->wait_lock, wake_q);
  
--		if (!owner || !rtmutex_spin_on_owner(lock, waiter, owner)) {
-+		if (!owner || !rtmutex_spin_on_owner(lock, waiter, owner, true)) {
- 			lockevent_inc(rtmutex_slow_sleep);
- 			rt_mutex_schedule();
- 		}
-@@ -1890,7 +1897,7 @@ static void __sched rtlock_slowlock_locked(struct rt_mutex_base *lock,
- 			owner = NULL;
- 		raw_spin_unlock_irq_wake(&lock->wait_lock, wake_q);
+@@ -1005,7 +1007,6 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
+ 		 * and adjust the priority of the owner.
+ 		 */
+ 		rt_mutex_dequeue_pi(task, prerequeue_top_waiter);
+-		waiter_clone_prio(waiter, task);
+ 		rt_mutex_enqueue_pi(task, waiter);
+ 		rt_mutex_adjust_prio(lock, task);
  
--		if (!owner || !rtmutex_spin_on_owner(lock, &waiter, owner)) {
-+		if (!owner || !rtmutex_spin_on_owner(lock, &waiter, owner, false)) {
- 			lockevent_inc(rtlock_slow_sleep);
- 			schedule_rtlock();
- 		}
+@@ -1022,7 +1023,6 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
+ 		 */
+ 		rt_mutex_dequeue_pi(task, waiter);
+ 		waiter = rt_mutex_top_waiter(lock);
+-		waiter_clone_prio(waiter, task);
+ 		rt_mutex_enqueue_pi(task, waiter);
+ 		rt_mutex_adjust_prio(lock, task);
+ 	} else {
+@@ -1243,7 +1243,6 @@ static int __sched task_blocks_on_rt_mutex(struct rt_mutex_base *lock,
+ 	waiter->task = task;
+ 	waiter->lock = lock;
+ 	waiter_update_prio(waiter, task);
+-	waiter_clone_prio(waiter, task);
+ 
+ 	/* Get the top priority waiter on the lock */
+ 	if (rt_mutex_has_waiters(lock))
 -- 
 2.47.3
 
