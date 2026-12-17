@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797550104;
-	b=LkoUTEZx/77gNrnQc03N5BLOpGtYPTsmQzFCmraI+8elJOT6AtZW6a3gE/T1/QBjwvHV
-	 311BEtABekVmf51pHLxCjtjadIi/cI7iazn0XnlG9U9bL41eBOKoWJQ6zb1iO16UQ4FvU
-	 H6cm9hROsyv0yQ3YzbNwyIYVAxAViEBxqW4EjOPhQyr6DuZH5UfOGfRwbLG51yRXJE4e0
-	 rBGs9snTJcl1+/wPu7LkhJ5hhpjt/Ekvsi9j6SNUfx8OxTdwVvtSnJSdzzktwhSMZVDRf
-	 WwQCXMMee+yN/5N/shksrXRm5tCh4/HHgL5vfbYQ0rZy/EukUSJ1CfCMKipf3GSFULg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550104;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797550197;
+	b=ujGG6QFuTUaGT3XrDFdPKNRQ5m+d3Fz2koWsxKIxvcsSXTDYo6+I+ZWoix0oJvn6QtLl
+	 af1+pejKEltfcOmF/2wC4zG3ILDH8skqXue8jqxDidixTAgGwRjgwHHcmxPwkbtZ+4V3p
+	 ARGw5I4U94pHTrcsNsD1avkhJ7f2PLRqhKUEpJkOIAqJTaBgPM8NgVJJBjRgjiOYIeXMf
+	 HqOovYKoIiCmHpHAOspfJD2JNyQhrZp9wd1B3g99o01WU3qKNbPGge+2BiWC+Gq+WIfY+
+	 phwx6x63AwnL+8HfrlBQDP4WN3zkK19SvuZ02TBVr0102LxN43GsTuTlcpyzQn4ahiA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550197;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/U+Rr4joxuo5vaX92TMt8/LsR7Z7yiI2/skwKw/CGPc=;
-	b=KdTd0BGnHQzFmEYgL+hwzcZT4nBkuFMXOrVpPCIFR1NwvVpmur2iLf2W2XIj0i3QC9Qq
-	 UcieNGJutHDNBDoD6xhuDnmxxYBTlSELJHRnZs4svQlChvCeTqKr0TY3WeLVlBece9bjZ
-	 Ue7RTdlHqxSo4PL4CJAh5JTk6/EsUAjSv+P6nwbogVEM6wY623R+ZozLI1VWT4/cnMPXr
-	 TUQqAiSOIr5EfNDNE5HW3ieC7pU90eYGXa56q8fJ56lv0BPChIJb2sfgL0tcDNRa2AyMU
-	 EmGl4GZ9lpy7tCwvYsA7M52r+ppVBmlVjlhtVgdGEbXwwc5aKB5RS4kzQDh0ymG6M8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=izDbrPu5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2yjNWt41t0hXaghW7GMw9hGw+40wSAAETqj9T3FACkc=;
+	b=gf/ISWT+ZzcsTATrSrBy6NNcysVkqUvXjUDTDEKtCBMk/flaxmb7igt8J3OTCvxHM69o
+	 cLre67vs6yhVLVmFsPHyKwVKrRFMquv43Jcf+FbPazzQh70IikO7eE1LwsXye71lQb5Wr
+	 n9JjGd+4pV5sArBPxvc/cbETcDJKCZ2WQLSyG5GyqYu8KhV5aCgkWT1B/9Gw+YSKqwTaO
+	 ope+A68XnMP2sfXe2MHsT6PedPb2R3uvpzuTf/muJNDGTNbYcoAoCQwYJVG4N0yB1ZXO8
+	 luMILvntCc6KS6Kyr6IcptbO+8e5BjWREjuhjlqsCQ8NKVxXAD6U3JqnibxJdKIRvyA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SOKYudNy;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03ACB606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:28:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03ACB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E84D7606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E84D7606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=izDbrPu5
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-54492d8a988so142151cf.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:28:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797550103; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Q7iArKb1qTsyPmFnDEC3b5NBvkPVFouf5OMxV7PztOvXv2SkH8zC4E+FpEYP++BLtO
-         +Kp6cwCONixNL5YmG6ujMsz7JMeZ0WFYbokamMmWRH4Kfjnq5qZ97ywKj/wsPHzmfUDo
-         QaCnCs1q6/v2Oghdx9TJ7QJSZ7NMGH8kzdJJPaCGTn39bUchKg56DuFvKo733A0cV1B3
-         dTg3E5LrGW4qDrEbIaRl2S4XHNH5UOA+5XJuZyhvn4PExOwZjEJYeevIhABrLtYjbTqp
-         wgWAd4XOa68FWh3LkA0MwBsjITB1mC7PyyGTiWgdymUbwYlQfJcvjdCPKZTLmCxVWvQ3
-         O+Ig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/U+Rr4joxuo5vaX92TMt8/LsR7Z7yiI2/skwKw/CGPc=;
-        fh=5zP9WF+WAlpoLU+ZGeFH83OVwnhz/pGsmPT2zHMAxHI=;
-        b=jPvWEksyHx7USYi2nUe2BaRWGW0LTxWax+cXByMs7yaJD6MBdzTNxsSSGAuvuUZM91
-         SY8SPD5NRJ12euHxn7jFrklKli6vPHuRzg6HiBI6ndSBpLZ035FpCAXJUTL3SNfBBClK
-         6TiwUhvObTuc4JWV9jjn+PxQ5VqXbfhP3GvahnXRIuY256MXm78HizPMDGGS3EuqEfSz
-         ofdJ5p/ABWjA+7N9BAdFttUv8EClRaVFgLBwCXYI0X1IK4FwJ2vQH/VtGCW3KbEWI0ar
-         9J6GiFhf5UU+kaKqtuEnexrIWQiH7y4//AuMWAc/dAOIgmYrgt+dchRAQ7cht6fmVQkd
-         QCIw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SOKYudNy
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3282db206d3so3317191eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:29:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797550103; x=1798154903; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/U+Rr4joxuo5vaX92TMt8/LsR7Z7yiI2/skwKw/CGPc=;
-        b=izDbrPu5AcbS070mSXEVH/NpiYHP6t/xiASww8rP0yHS5S634YVrlkLWGnj6UBDCfZ
-         rKWMLvtAjWomL2TIh3jJjji2b5NCoePc1Apccw2T5hdESgabMocQkGnbMlrAmpC5gdHo
-         1jQyXPnKcRdK6sieo81DTY3zL1OF1fxZj9sa1xovD3EoExBK61Ea8pa0qrZ44F6xadg/
-         trZF6vtgbEhH8bYPA6Kc4i0KBPLU1SFJ2JprkxfSuGiCjMG0DztfzMDB2OXAvZAPgyOH
-         48FjpR1uDkEjQvgB4kIUeNcx1oFTS02ougYJIaAwpluZKIdMPzQstZ0AL7FUpTnGNcKQ
-         MUCA==
+        d=kernel.dk; s=google; t=1797550195; x=1798154995; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2yjNWt41t0hXaghW7GMw9hGw+40wSAAETqj9T3FACkc=;
+        b=SOKYudNy532RBsBU1LrmEWMIMLhILD81OayR1KlM3KThE3pg81poqEAk28J04bJ/QB
+         t80oYuBjGdjLPuJFdpL0tjO8O071S3gt5ZGb47Uw3oKT3Wd8XwyEAptf5+bi4jgPjtxL
+         LCxv0KQtsYnM7TXKeKn/PzoqpPL8Pt4ZmGtblEOaO5YkN/10PbrCLUQ++8gYLjLmd/Vx
+         dlQmDqs2ZjlJYJ/2sFvSFA228Y48orlrIAyLIBw718zr9nJnT/fiWCEG4WXF1rKjP1dp
+         jgZTSZz7BXrrvEd317HRE9ZIwgi28o5UWev19VID8rtFhd3LWveiVD91RUF1cfUoKdGN
+         cbaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550103; x=1798154903;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/U+Rr4joxuo5vaX92TMt8/LsR7Z7yiI2/skwKw/CGPc=;
-        b=xdH2YPzXePWWYFgPBYL8Yteru4sS2uu7aNt7ulYi+q04Xz+gLQ5ELUM038+KvxapeD
-         s4kc/JCmU7rJtjzo/WWY/NQPg+oBb8U82QDQ45aMYOzVnacpVVzaMDVpzN87f6EbboNz
-         raSTOD3yKPylV6p+rVlaCrpFAygPXpQRXtEyLYBVM0stbEe/8c/v3LzTiE8LMri36TJx
-         plULGlt4VK05ZTOzzbFMEfTpcrcqXnaOH5/hkcfDF0U/+nyKd2CKxzD18FgnVIpC/rui
-         M6Ipuk6nxb1RCguuef205o/VvkAhl4z9mWiX9vYbWk8Oz3cnzW7FN0qtf2jfzqUyQWe8
-         /8ng==
-X-Forwarded-Encrypted: i=1; AL+hErGm0R557Avb5bv4uk24MhiMFnL3TvyyB9dQBWCnNtYhKB6leyVrSbVtDihGIHMUKV6Gu3QOb9TG8UmzYMM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzEgNgT30r28W94pojZ0Wwna5Ffm67FKlToEST5V/5SCaekIle
-	q/CUujNZMuV6Z8dpjYB1fsdzk5RrDlylvUl9kWq3uW4wwWrJE0j6x5pyKn/KLkAqzhBNM+dC4DP
-	v+jKXBsC/Eblsn12/+13EBLYo9IphJGm9SdveE93D
-X-Gm-Gg: AZFdTZcvJ8AfNVXGMzy3IEbNKCTXPQgH8ay17NEVNHGYCh85MZ4WN76eBcTr5bVH8rX
-	3DzJq4cm2rzXg08Y7MuRSb7gKsTfCJ7aGS7eisSVsSjOJ2Jl4ZX+ZQj1PL4ZS67GFb6M6TY9Ecd
-	8mNw+9YaKpr0iVgrlAmlmDinRNLrYzNsaKvSBi+EpCJCwlJPhKhpt6H9WyfnTXYOaWXP6Y7SFbV
-	RyOh9WhS0OSU3HGzbVouNz3HOEJwFHkQeaxgUEeVyE19o+Ri00GNTwOOSSW819J7Q51LLyF8dA1
-	3b3ZX+3oSCXmQNg5W9ihZlCQyueV9VqO3UhBcOcuOStUooV4809g8i8gSHWv7m2d5LhdwBVVHHq
-	6mzc03fhTy4fDyp0yQg5yxCv4UZSnoWNVnLvN+0uhUQcTJllm/3yHQxdkZ2y71AHbaEsC6obogi
-	Fd6jePvpj0Z548
-X-Received: by 2002:ac8:690d:0:b0:560:44de:3f5c with SMTP id
- d75a77b69052e-5605c353b74mr3461651cf.22.1797550102170; Thu, 17 Dec 2026
- 15:28:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797550195; x=1798154995;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2yjNWt41t0hXaghW7GMw9hGw+40wSAAETqj9T3FACkc=;
+        b=2uR3yj6Fg7e3eufvEun20Co8CWW5pjvpr3GRBSKMxp9xqU5w4OOc2/Xbhmy4Ko66aH
+         gxgaJY+AHYxm4Xpe9dJwWLmLYSJdZbQSzshA7G+/bgir8MNs7Gd3e29bl1PnU0Gxvs55
+         jQjpSPIyTaPPNurFcF1VlHCPsB4Miik/s9H/nHKlCAWB1DpEgEmSlSuMQGRjdIloyPEE
+         L9WEVmHJGhFErmt2YKtI/+TiPs+48DRz5GT3GdorV3S4GpRGbYMRRVRrT9Se0rqWfE9s
+         FoxeNDcp6Clk11ms6GRw27ThFa4zPUfzKQWDKp6R//NEwp5vC8KtWHvKqJS0+bOloWKf
+         VABQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLCL5zC57R30TFsGrGjdmHcljPMara/RG1HVNt/xXnPuBD11zpj9b1klMvx/exdB49sk9fZFuXsi2i47o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkxStHAbLYMvNS7pWIWOBsbm71HjQAHYJpucqlJ5M+aUSRZg44
+	8PRwwkvW7ZZ41ukRCOoRBnJTAg27PbhRM7s6Mpqn1eKrcHk9q8yjEXOZiDgR+tp8YgA=
+X-Gm-Gg: AZFdTZfqS6fW0vkrLx8SWThhOGjReSICA1Tx64Yhg2XWBVO3xu+fqafy41Jc9ZPKX+B
+	V3UJcfvI6gUlxu29lbkEprlBX3ou7T/27hYg5Yem8tieaAU9eGpvE+FpQHPvN4bx2jrXWkjR8y+
+	Hgl9bbrP+b2V3RvchmSOQVuoDtlDy/8u1y1i9TdMoezMPzy7qeVvP4aL4Mvlh4Um8XSf1APGYa0
+	rFN9I9S6t25Y3o2GRpwfTmjA1DJzc+HAov0XnDn6nlSvxIA5t/AVPXrFKpmLZU9lRqF4c+h1Yr9
+	F0e/zSuNwYCHYvO3129+UhrjE5hlymoLwn7cZTbtrKLvFxDGeEg7wAnxfr2D417XnQ10FTcFxsR
+	8ZvqH9kq0TKLPuY9IVPEA/KDAuPc3hqglxeC3F4/yNiDVobClPRhS7fwvyoRzSWWbwLOyGc6CFN
+	QasJPE+fTy0YgJlYvUzn7HjuwLbMH02tSCDCPASBSJhZhVgAQsE15hbMxOVL5vbaH4xDnkwqwQt
+	x925iWUSdA7v8ZBrlWelrzzMnOZFk+1Yu0oOwYkzkKpYofOhD7vmofKg4CJMT6c5qCefRg4aWZs
+	TFOTYkdg7WAvKiyosZhUUZsBL+Lk/TH1EcDoxgjar2CgFBK5pnoFWfgBp483s1IFJgMLkxpILWU
+	Qa4Le81vgfIPdyJe5eIpNPUp2LrZ7g5rLxfXshv87tR7bShdc9r5R/6ou8nVg+bK27xFoaT8=
+X-Received: by 2002:a05:7300:7244:b0:389:acac:40f1 with SMTP id 5a478bee46e88-38a7264cc68mr4609459eec.29.1797550194582;
+        Thu, 17 Dec 2026 15:29:54 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb30dsm22517728eec.5.2026.12.17.15.29.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 15:29:53 -0800 (PST)
+Message-ID: <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
+Date: Thu, 17 Dec 2026 16:29:53 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,405 +91,238 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261111183209.1892421-1-ctshao@google.com> <av6k5QSkHPLjCyp7@google.com>
- <CAJpZYjVJ-A-=hdJGAUw4vCpm1nxW1DF3esvZjZfVBeidN91YHQ@mail.gmail.com>
-In-Reply-To: <CAJpZYjVJ-A-=hdJGAUw4vCpm1nxW1DF3esvZjZfVBeidN91YHQ@mail.gmail.com>
-From: Ian Rogers <irogers@google.com>
-Date: Thu, 17 Dec 2026 15:28:11 -0800
-X-Gm-Features: Aa3M54pTIKJeIaBHubjVjs_9NsBNVTKQbnVob98tkDAYcQw2gCK5CFXsYpwX2Yc
-Message-ID: <CAP-5=fUL9BhXye6Ovj3-DnfU-SPv5iva7C1v=sNU2Q9UhScnCQ@mail.gmail.com>
-Subject: Re: [PATCH v8] perf stat: Include PMU name and split uncore events
- per PMU in metric-only JSON output
-To: Chun-Tse Shao <ctshao@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
+ Nested Activity
+From: Jens Axboe <axboe@kernel.dk>
+To: Mateusz Guzik <mjguzik@gmail.com>, Christian Brauner <brauner@kernel.org>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>, linux-api@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ oleg@redhat.com
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+ <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
+ <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
+ <20261215-eiern-banken-stark-433308821f35@brauner>
+ <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
+ <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk>
+Content-Language: en-US
+In-Reply-To: <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 2:45=E2=80=AFPM Chun-Tse Shao <ctshao@google.com> w=
-rote:
->
-> On Wed, Nov 18, 2026 at 11:27=E2=80=AFPM Namhyung Kim <namhyung@kernel.or=
-g> wrote:
-> >
-> > Hi CT,
-> >
-> > On Wed, Nov 11, 2026 at 10:32:09AM -0800, Chun-Tse Shao wrote:
-> > > When running `perf stat` with `-A` (--no-aggr) and `--metric-only` in
-> > > JSON output mode (`-j`), `perf stat` evaluates metric expressions
-> > > across all matching PMUs (including uncore PMUs like `uncore_iio_0`,
-> > > `uncore_iio_1`, etc.).
-> >
-> > What about other outputs like stdio and csv?
-> >
-> > Thanks,
-> > Namhyung
->
-> Hi Namhyung,
->
-> Sorry for the late reply. I would like to focus on JSON output first
-> which I am more familiar with. Will take a look csv and stdio later to
-> see what can be done.
->
-> To Ian, can you help me to review it?
+On 12/17/26 8:58 AM, Jens Axboe wrote:
+> On 12/16/26 7:48 AM, Mateusz Guzik wrote:
+>> On Tue, Dec 15, 2026 at 08:18:34PM +0100, Christian Brauner wrote:
+>>> On Tue, Dec 15, 2026 at 10:19:52AM +0000, Bradley Morgan wrote:
+>>>> On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote:
+>>>>> So yes, I do think io_uring is the right interface for this, and your
+>>>>> refactoring is certainly useful for the last few io_uring optimizations.
+>>>>> Not strictly needed, but they do get us further.
+>>>
+>>> I don't think it has to be one or the other. Multishot waitid makes a
+>>> lot of sense for anything that already runs a ring.
+>>>
+>>> So I'm fine with having both. Both can easily sit on top of the same
+>>> code and report the same thing. IOW, the claim/finish split goes in once
+>>> and the system call and multishot waitid are just two ways to get at it.
+>>> That's how sys_waitid() and IORING_OP_WAITID work today.
+>>>
+>>>> Thank you, so so so sooo much for trying my series and deciding io_uring
+>>>> should be the home, I have one short question tho, what about rusage? Have
+>>>> you tested/accounted for that? Since it seems you've got a better rig(s)
+>>>> then me :)
+>>>
+>>> waitid_batch() always collects rusage for every child and there's no way
+>>> to turn it off. Rusage needs to be opt-in in both.
+>>>
+>>> For the system call it can just follow the model where the array size is
+>>> determined by userspace and we have a reasonable cap in the kernel.
+>>
+>> I don't know if there are real programs where this helps and I'm not
+>> going to argue otherwise.
+>>
+>> I'm going to argue that the first order of business is removal of read
+>> locking in the waitpid path and whatever further work should build on
+>> top of it. Note this would also help the new machinery. Worst case,
+>> whatever new code must make sure to not get in the way of removing said
+>> lock acquire.
+>>
+>> Everyone's favourite workload of building stuff does have the following
+>> characteristic: first call to waitid & co after fork finds there is
+>> nothing to reap. If the call is blocking, the wakeup finds someone to
+>> reap. This can happen on all CPUs in parallel leading to quite a bit of
+>> contention on tasklist_lock when paired with fork and exit paths.
+>>
+>> The first iteration which typically does not find eligible processes
+>> justifies taking tasklist_lock for reading. Even then, actual reaping
+>> requires a write lock.
+>>
+>> While the fact that the lock is global puts a ceiling in scalability,
+>> the read -> write usage pattern exacerbates the problem.
+>>
+>> I have not seriously looked into this in the Linux kernel and it may be
+>> there is nasty stuff making it complicated.
+>>
+>> However, chances are decent this is solvable with a per-process (not
+>> task!) sequence counter updated on every reaping, reparenting and
+>> whatnot in lists the caller would look at. The fast path should be able
+>> to reliably walk the list and "consider" all threads without resorting
+>> to taking the tasklist_lock at all as long as the counter did not
+>> change.
+>>
+>> This is my $0,03. I am not signing up to doing any work here.
+> 
+> Promising idea imho, I'll take a look at that.
 
-Reviewed-by: Ian Rogers <irogers@google.com>
+OK, so I did that, and ran some testing too. One interesting fallout is
+that the mutex of the percpu allocator in mm_init() is the limiting
+factor for a plain fork(). That's kind of sad, honestly. Taking a look
+at that separately, not included in the below, just worked around it
+with vfork()/exec
 
-Thanks,
-Ian
+Find the mix of patches here:
 
-> Thanks,
-> CT
->
-> >
-> > >
-> > > However, `perf stat` previously formatted JSON output by printing onl=
-y
-> > > "cpu" : "<id>" and grouping all metric values on a single line per CP=
-U
-> > > without identifying which PMU instance evaluated each metric. As a
-> > > result, when an uncore event spans multiple PMU boxes, `perf stat`
-> > > printed repeated, ambiguous metric keys without PMU names.
-> > >
-> > > Fix this by:
-> > > 1. Including "pmu" : "<pmu_name>" in print_aggr_id_json in metric-onl=
-y
-> > >    AGGR_NONE mode (-A) when evsel->pmu is a non-core hardware or hybr=
-id
-> > >    PMU. Software and tool events don't belong to a hardware PMU insta=
-nce
-> > >    and so are not labeled.
-> > > 2. Starting a new JSON metric line in AGGR_NONE mode (-A) whenever th=
-e
-> > >    PMU name changes, so that a line only has metrics from the PMU it =
-is
-> > >    labeled with.
-> > > 3. Opening a metric line only for events that have a metric, as other
-> > >    events print nothing in metric-only mode. This avoids spurious lin=
-es
-> > >    like {"cpu" : "0", "pmu" : "tool"} for events like user_time, whil=
-e
-> > >    metrics on tool events, like tma_info_system_time (duration_time),
-> > >    are still printed with the line prefix.
-> > > 4. Updating perf_json_output_lint.py to recognize the new "pmu" key i=
-n
-> > >    the JSON test suite.
-> > >
-> > > Before the fix:
-> > >   $ perf stat -M iio_bandwidth_read -a -A --metric-only -j -I 1000
-> > >   {"interval" : 1.001017947, "cpu" : "0", "MB/s  iio_bandwidth_read" =
-: "0.0", "MB/s  iio_bandwidth_read" : "0.0", "MB/s  iio_bandwidth_read" : "=
-22.5", "MB/s  iio_bandwidth_read" : "0.0", "MB/s  iio_bandwidth_read" : "0.=
-2", "MB/s  iio_bandwidth_read" : "0.0", "MB/s  iio_bandwidth_read" : "0.0",=
- "MB/s  iio_bandwidth_read" : "0.0", "MB/s  iio_bandwidth_read" : "0.0", "M=
-B/s  iio_bandwidth_read" : "0.0"}
-> > >
-> > > There is no way to determine which uncore device generated the metric=
-s.
-> > >
-> > > After:
-> > >   $ perf stat -M iio_bandwidth_read -a -A --metric-only -j -I 1000
-> > >   {"interval" : 1.000314908, "cpu" : "0", "pmu" : "uncore_iio_0", "MB=
-/s  iio_bandwidth_read" : "0.0"}
-> > >   {"interval" : 1.000314908, "cpu" : "0", "pmu" : "uncore_iio_1", "MB=
-/s  iio_bandwidth_read" : "0.1"}
-> > >   {"interval" : 1.000314908, "cpu" : "0", "pmu" : "uncore_iio_11", "M=
-B/s  iio_bandwidth_read" : "0.0"}
-> > >   ...
-> > >   {"interval" : 1.000314908, "cpu" : "56", "pmu" : "uncore_iio_0", "M=
-B/s  iio_bandwidth_read" : "0.0"}
-> > >   {"interval" : 1.000314908, "cpu" : "56", "pmu" : "uncore_iio_1", "M=
-B/s  iio_bandwidth_read" : "0.0"}
-> > >   {"interval" : 1.000314908, "cpu" : "56", "pmu" : "uncore_iio_11", "=
-MB/s  iio_bandwidth_read" : "0.0"}
-> > >
-> > > Assisted-by: Gemini:gemini-3.1-pro-preview
-> > > Signed-off-by: Chun-Tse Shao <ctshao@google.com>
-> > > ---
-> > > v8:
-> > >   - Gate "pmu" output in print_aggr_id_json() on metric-only mode and
-> > >     skip software PMUs via perf_pmu__is_software(), keeping plain
-> > >     `perf stat -a -A -j` unchanged and avoiding splitting default
-> > >     metrics onto a separate "software" line. (Hang Zhengyang)
-> > >   - Rebase onto the latest perf-tools-next.
-> > > v7: lore.kernel.org/20261030192537.3079368-1-ctshao@google.com
-> > >   - Pass the evsel to print_metric_begin() explicitly from all caller=
-s
-> > >     instead of falling back to evlist__first(). (Ian)
-> > > v6: lore.kernel.org/20261027203115.2647914-1-ctshao@google.com
-> > >   - Open metric lines for events that have a metric instead of skippi=
-ng
-> > >     tool events, so metrics on tool events (e.g. tma_info_system_time=
-)
-> > >     keep the line prefix and are terminated properly. (Sashiko)
-> > >   - Split JSON lines only when the shown PMU name changes. Tool event
-> > >     metrics are no longer mislabeled with an uncore PMU name, and the
-> > >     STD and CSV output are no longer split.
-> > >   - Rebase onto the latest perf-tools-next.
-> > > v5: lore.kernel.org/20260811230518.3360-2-ctshao@google.com
-> > >   - Fix perf test "perf stat JSON output linter" failure.
-> > > v4: lore.kernel.org/20260804210659.112192-1-ctshao@google.com
-> > >   - Fix the line splitting issue, causing spurious empty {"pmu": "too=
-l"}
-> > >     objects and order-dependent PMU mislabeling.
-> > > v3: lore.kernel.org/20260729170416.41904-1-ctshao@google.com
-> > >   - Add before the fix output.
-> > > v2: lore.kernel.org/20260715203055.2981363-1-ctshao@google.com
-> > >   - Fix print_metric_begin() initialization in print_no_aggr_metric()
-> > >     to ensure tool events always open lines cleanly.
-> > >
-> > >  .../tests/shell/lib/perf_json_output_lint.py  |  1 +
-> > >  tools/perf/util/stat-display.c                | 79 ++++++++++++++++-=
---
-> > >  2 files changed, 68 insertions(+), 12 deletions(-)
-> > >
-> > > diff --git a/tools/perf/tests/shell/lib/perf_json_output_lint.py b/to=
-ols/perf/tests/shell/lib/perf_json_output_lint.py
-> > > index 8cde22ac9d97..0a16cae92766 100644
-> > > --- a/tools/perf/tests/shell/lib/perf_json_output_lint.py
-> > > +++ b/tools/perf/tests/shell/lib/perf_json_output_lint.py
-> > > @@ -65,6 +65,7 @@ def check_json_output(expected_count):
-> > >        'metricgroup': lambda x: True,
-> > >        'node': lambda x: True,
-> > >        'pcnt-running': isfloat,
-> > > +      'pmu': lambda x: True,
-> > >        'socket': lambda x: True,
-> > >        'thread': lambda x: True,
-> > >        'unit': lambda x: True,
-> > > diff --git a/tools/perf/util/stat-display.c b/tools/perf/util/stat-di=
-splay.c
-> > > index b337cc23f413..6c9358b64b38 100644
-> > > --- a/tools/perf/util/stat-display.c
-> > > +++ b/tools/perf/util/stat-display.c
-> > > @@ -1,6 +1,7 @@
-> > >  #include <stdlib.h>
-> > >  #include <stdio.h>
-> > >  #include <inttypes.h>
-> > > +#include <string.h>
-> > >  #include <linux/string.h>
-> > >  #include <linux/time64.h>
-> > >  #include <math.h>
-> > > @@ -23,6 +24,7 @@
-> > >  #include "pmu.h"
-> > >  #include "pmus.h"
-> > >  #include "tool_pmu.h"
-> > > +#include "metricgroup.h"
-> > >
-> > >  #define CNTR_NOT_SUPPORTED   "<not supported>"
-> > >  #define CNTR_NOT_COUNTED     "<not counted>"
-> > > @@ -361,9 +363,34 @@ static void print_aggr_id_csv(struct perf_stat_c=
-onfig *config,
-> > >       }
-> > >  }
-> > >
-> > > +/*
-> > > + * In no-aggregation metric-only mode, JSON output includes the PMU =
-name of
-> > > + * non-core hardware and hybrid events so that metrics from differen=
-t PMU
-> > > + * instances, like uncore_iio_0 and uncore_iio_1, can be told apart.=
- Software
-> > > + * and tool events don't belong to a hardware PMU instance and so ar=
-e not
-> > > + * labeled.
-> > > + */
-> > > +static const char *json_pmu_name(const struct evsel *evsel)
-> > > +{
-> > > +     if (!evsel || !evsel->pmu || perf_pmu__is_software(evsel->pmu))
-> > > +             return NULL;
-> > > +     if (evsel->pmu->is_core && !evsel__is_hybrid(evsel))
-> > > +             return NULL;
-> > > +     return evsel->pmu->name;
-> > > +}
-> > > +
-> > > +static bool json_pmu_name_changed(const char *name, const char *prev=
-)
-> > > +{
-> > > +     if (!name || !prev)
-> > > +             return name !=3D prev;
-> > > +     return strcmp(name, prev) !=3D 0;
-> > > +}
-> > > +
-> > >  static void print_aggr_id_json(struct perf_stat_config *config, stru=
-ct outstate *os,
-> > >                              struct evsel *evsel, struct aggr_cpu_id =
-id, int aggr_nr)
-> > >  {
-> > > +     const char *pmu_name;
-> > > +
-> > >       switch (config->aggr_mode) {
-> > >       case AGGR_CORE:
-> > >               json_out(os, "\"core\" : \"S%d-D%d-C%d\", \"counters\" =
-: %d",
-> > > @@ -397,6 +424,11 @@ static void print_aggr_id_json(struct perf_stat_=
-config *config, struct outstate
-> > >                       json_out(os, "\"cpu\" : \"%d\"",
-> > >                               id.cpu.cpu);
-> > >               }
-> > > +             if (config->metric_only) {
-> > > +                     pmu_name =3D json_pmu_name(evsel);
-> > > +                     if (pmu_name)
-> > > +                             json_out(os, "\"pmu\" : \"%s\"", pmu_na=
-me);
-> > > +             }
-> > >               break;
-> > >       case AGGR_THREAD:
-> > >               json_out(os, "\"thread\" : \"%s-%d\"",
-> > > @@ -1010,13 +1042,16 @@ static void print_counter_aggrdata(struct per=
-f_stat_config *config,
-> > >               fputc('\n', output);
-> > >  }
-> > >
-> > > +/*
-> > > + * Start a metric-only line. @evsel only provides the line prefix: t=
-he
-> > > + * aggregation id, the PMU name in JSON (see json_pmu_name()) and th=
-e cgroup.
-> > > + */
-> > >  static void print_metric_begin(struct perf_stat_config *config,
-> > > -                            struct evlist *evlist,
-> > > +                            struct evsel *evsel,
-> > >                              struct outstate *os, int aggr_idx)
-> > >  {
-> > >       struct perf_stat_aggr *aggr;
-> > >       struct aggr_cpu_id id;
-> > > -     struct evsel *evsel;
-> > >
-> > >       os->first =3D true;
-> > >       if (!config->metric_only)
-> > > @@ -1031,7 +1066,6 @@ static void print_metric_begin(struct perf_stat=
-_config *config,
-> > >               else
-> > >                       fprintf(config->output, "%s", os->timestamp);
-> > >       }
-> > > -     evsel =3D evlist__first(evlist);
-> > >       id =3D config->aggr_map->map[aggr_idx];
-> > >       aggr =3D &evsel->stats->aggr[aggr_idx];
-> > >       aggr_printout(config, os, evsel, id, aggr->nr);
-> > > @@ -1069,7 +1103,7 @@ static void print_aggr(struct perf_stat_config =
-*config,
-> > >        * Without each counter has its own line.
-> > >        */
-> > >       cpu_aggr_map__for_each_idx(aggr_idx, config->aggr_map) {
-> > > -             print_metric_begin(config, evlist, os, aggr_idx);
-> > > +             print_metric_begin(config, evlist__first(evlist), os, a=
-ggr_idx);
-> > >
-> > >               evlist__for_each_entry(evlist, counter) {
-> > >                       print_counter_aggrdata(config, counter, aggr_id=
-x, os);
-> > > @@ -1095,7 +1129,7 @@ static void print_aggr_cgroup(struct perf_stat_=
-config *config,
-> > >               os->cgrp =3D evsel->cgrp;
-> > >
-> > >               cpu_aggr_map__for_each_idx(aggr_idx, config->aggr_map) =
-{
-> > > -                     print_metric_begin(config, evlist, os, aggr_idx=
-);
-> > > +                     print_metric_begin(config, evsel, os, aggr_idx)=
-;
-> > >
-> > >                       evlist__for_each_entry(evlist, counter) {
-> > >                               if (counter->cgrp !=3D os->cgrp)
-> > > @@ -1131,7 +1165,8 @@ static void print_no_aggr_metric(struct perf_st=
-at_config *config,
-> > >
-> > >       perf_cpu_map__for_each_cpu(cpu, all_idx, evlist__core(evlist)->=
-user_requested_cpus) {
-> > >               struct evsel *counter;
-> > > -             bool first =3D true;
-> > > +             const char *line_pmu =3D NULL;
-> > > +             bool line_open =3D false;
-> > >
-> > >               evlist__for_each_entry(evlist, counter) {
-> > >                       u64 ena, run, val;
-> > > @@ -1146,12 +1181,32 @@ static void print_no_aggr_metric(struct perf_=
-stat_config *config,
-> > >                               if (config->aggr_map->map[aggr_idx].cpu=
-.cpu =3D=3D cpu.cpu)
-> > >                                       break;
-> > >                       }
-> > > +                     if (aggr_idx >=3D config->aggr_map->nr)
-> > > +                             continue;
-> > >
-> > >                       os->evsel =3D counter;
-> > >                       os->id =3D aggr_cpu_id__cpu(cpu, /*data=3D*/NUL=
-L);
-> > > -                     if (first) {
-> > > -                             print_metric_begin(config, evlist, os, =
-aggr_idx);
-> > > -                             first =3D false;
-> > > +
-> > > +                     /*
-> > > +                      * Only events with a metric print something in=
- metric-only
-> > > +                      * mode, so let the first of them open the line=
-. For JSON,
-> > > +                      * start a new line when the PMU name changes s=
-o that all
-> > > +                      * metrics on a line share the same "cpu" and "=
-pmu" prefix.
-> > > +                      */
-> > > +                     if (config->iostat_run ||
-> > > +                         metricgroup__lookup(evlist__metric_events(e=
-vlist), counter, false)) {
-> > > +                             const char *pmu_name =3D json_pmu_name(=
-counter);
-> > > +
-> > > +                             if (line_open && config->json_output &&
-> > > +                                 json_pmu_name_changed(pmu_name, lin=
-e_pmu)) {
-> > > +                                     print_metric_end(config, os);
-> > > +                                     line_open =3D false;
-> > > +                             }
-> > > +                             if (!line_open) {
-> > > +                                     print_metric_begin(config, coun=
-ter, os, aggr_idx);
-> > > +                                     line_pmu =3D pmu_name;
-> > > +                                     line_open =3D true;
-> > > +                             }
-> > >                       }
-> > >                       val =3D ps->aggr[aggr_idx].counts.val;
-> > >                       ena =3D ps->aggr[aggr_idx].counts.ena;
-> > > @@ -1160,7 +1215,7 @@ static void print_no_aggr_metric(struct perf_st=
-at_config *config,
-> > >                       uval =3D val * counter->scale;
-> > >                       printout(config, os, uval, run, ena, 1.0, aggr_=
-idx);
-> > >               }
-> > > -             if (!first)
-> > > +             if (line_open)
-> > >                       print_metric_end(config, os);
-> > >       }
-> > >  }
-> > > @@ -1523,7 +1578,7 @@ static void print_cgroup_counter(struct perf_st=
-at_config *config, struct evlist
-> > >                               print_metric_end(config, os);
-> > >
-> > >                       os->cgrp =3D counter->cgrp;
-> > > -                     print_metric_begin(config, evlist, os, /*aggr_i=
-dx=3D*/0);
-> > > +                     print_metric_begin(config, counter, os, /*aggr_=
-idx=3D*/0);
-> > >               }
-> > >
-> > >               print_counter(config, counter, os);
-> > > @@ -1573,7 +1628,7 @@ void evlist__print_counters(struct evlist *evli=
-st, struct perf_stat_config *conf
-> > >               } else if (config->cgroup_list) {
-> > >                       print_cgroup_counter(config, evlist, &os);
-> > >               } else {
-> > > -                     print_metric_begin(config, evlist, &os, /*aggr_=
-idx=3D*/0);
-> > > +                     print_metric_begin(config, evlist__first(evlist=
-), &os, /*aggr_idx=3D*/0);
-> > >                       evlist__for_each_entry(evlist, counter) {
-> > >                               print_counter(config, counter, &os);
-> > >                       }
-> > > --
-> > > 2.56.0.542.g3ef89b7020-goog
-> > >
+https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git/log/?h=io_uring-waitid-ms
+
+A wait takes tasklist_lock for reading to look at its children. Each
+fork, exit and reap takes it for writing. With many CPUs, a workload
+that makes and reaps tasks spends most of its time on that one lock.
+
+This series has two parts. The first part removes tasklist_lock from
+the wait path. The second part lets io_uring reap many children at a
+time.
+
+The kernels
+-----------
+A is mainline at 7.4-rc7 and later, commit d74658b96e25.
+
+B is A, plus for-7.5/io_uring, plus patches 1-13:
+
+  1      Add signal->wait_lock, a spinlock for each process.
+  2-9    Take that lock where a child or a tracee changes: fork,
+         exit, release, reparent, ptrace attach and detach, and
+         exec. The lock that is taken is that of the parent and of
+         the tracer.
+  10     A wait holds ->wait_lock of its own process. It does not
+         take tasklist_lock for reading.
+  11-12  Preparation: pidfs_exit() can run with interrupts off, and
+         release_task() is split into a locked and an unlocked part.
+  13     A task that nobody waits for releases itself when it exits.
+         It did that with two write acquisitions of tasklist_lock,
+         now it is one. This applies to threads and to children of
+         a parent that ignores SIGCHLD.
+
+C is B plus patches 14-21:
+
+  14-15  Helpers: free a batch of pids, and get the CPU time of a
+         thread group once for accounting and rusage.
+  16-17  Split release_task() and the wait helpers into a claim
+         step and a finish step.
+  18     Add __do_wait_batch(). It claims many children in one
+         scan and releases them with one write acquisition of
+         tasklist_lock.
+  19-20  io_uring helpers for the next patch.
+  21     io_uring multishot waitid reaps in batches.
+
+Setup
+-----
+AMD EPYC 9754, 2 sockets with 128 cores each. The test runs in a KVM
+guest with 128 vCPUs and 32G of memory. Each vCPU is pinned to its
+own core on one socket. Guest memory is bound to that socket. The
+guest uses 3.2G at most and has no swap.
+
+Each kernel ran 8 times, in the order A B C. Each data point is a
+10 second run. The tables show the mean of the 8 runs.
+
+"k/sec" is thousands of operations per second. "sys" is system time
+of the full guest for one operation, in microseconds.
+
+The children share the mm of the parent. Thus the tests measure the
+cost to make, end and reap a task, and not the cost of an mm.
+
+Syscall results
+---------------
+                              k/sec               sys
+                          A     B     C      A      B      C
+vfork + waitpid(pid)
+   16 procs             218   255   254    73.3   59.3   59.6
+   64 procs             190   231   230   302.7  226.0  224.6
+  128 procs             235   293   290   301.2  236.5  238.1
+
+16 children per proc, wait for any
+   16 procs             240   282   282    94.8   84.7   85.7
+   64 procs             213   258   257   293.5  242.8  243.3
+
+thread create + join
+   16 procs             372   372   373    35.4   35.1   35.2
+   64 procs             302   413   424   190.8  132.5  127.8
+  128 procs             310   427   429   202.4  142.7  141.7
+
+vfork, parent ignores SIGCHLD
+   16 procs             342   358   356    54.2   44.7   45.1
+   64 procs             269   322   322   223.5  159.7  159.8
+  128 procs             315   396   385   228.0  170.8  172.2
+
+Job server results
+------------------
+32 procs. Each proc keeps 64 short lived children in work and reaps
+them. "idle" adds 2000 children per proc that never exit. Mainline
+has no multishot waitid.
+
+                              k/sec               sys
+                          A     B     C      A      B      C
+no idle children
+  waitpid(-1)           212   251   252   229.3  201.7  200.7
+  io_uring waitid       218   259   264   225.5  197.4  185.5
+  io_uring multishot      -   241   240       -  213.6  212.0
+
+2000 idle children per proc
+  waitpid(-1)            24   104   104  1773.2  450.7  458.3
+  io_uring waitid        25   106   105  1653.5  438.1  447.5
+  io_uring multishot      -   211   226       -  240.6  224.7
+
+Summary
+-------
+B against A:
+
+- A parent that waits is 17% to 24% faster.
+- Thread exit is 37% to 38% faster at 64 procs and more.
+- Children of a parent that ignores SIGCHLD are 20% to 26% faster
+  at 64 procs and more.
+- System time for one operation is 10% to 30% lower.
+- With 2000 idle children per proc, a wait for any child is 4 times
+  faster. That wait looks at all children. In A, all procs do that
+  with tasklist_lock held. In B, each proc holds its own lock.
+- 16 procs that only make threads do not change.
+
+C against B:
+
+- The syscall results are the same. The claim and finish split has
+  no cost there.
+- Multishot waitid with idle children is 7% faster.
+- The other results are less than one standard deviation apart.
+- In this job server the children exit 20 usec apart, so one wakeup
+  finds few children to reap. A load with bursts of exits shows more
+  from the batching.
+
+The standard deviation is 1% to 6% of the mean at 16 and 64 procs,
+and 10% to 16% at 128 procs.
+
+Testing
+-------
+- A stress test of wait4 and waitid against fork, exit, reparent,
+  ptrace, stop and continue, process groups, exec from a thread,
+  and ignored SIGCHLD. It ran for 180 seconds on a kernel with KASAN
+  and lockdep. It passes, and dmesg is clean.
+- The pidfd, clone3 and ptrace selftests give the same results as
+  mainline.
+- The liburing waitid and waitid-mshot tests pass.
+
+All done in a 128 cpu vm, no bare metal testing done just yet.
+
+Known change in behavior: a wait holds ->wait_lock with interrupts
+off while it looks at its children. Before, it held tasklist_lock
+for reading with interrupts on.
+
+-- 
+Jens Axboe
