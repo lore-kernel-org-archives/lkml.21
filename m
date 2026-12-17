@@ -1,96 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540646;
-	b=GgjKk9swsVnhEg13mJGjYNrzBQlzCJe54fFVs4tM/peE8pu3m5czO5reSGoflClnNMj+
-	 W4/MJtN8QO4S3Ji2SgkW/tRis+xf9AgKSWasEV+7zQC5rigpbFNMQpgFUch75/OWoeZJG
-	 8Y9RVLJ98y1/WHWzcWfhbX8ad3+HMUG5E4IfsLHWK5ZDHde7FHh8rFEfO1z14Nym+V3Xz
-	 AJx5zIxmBk09LRH3uQjFkK8wkHkEPnDGIn9Tg5LKNYlRY6I+Eoknhdvp5YbA46iG31tEu
-	 3y0jJmTnTOZUrIKHquxt5lFdE57tbQw16oBirTGMEz7xSmuV+1k62DE2iaWaDeVBUtg==
+	t=1797540833;
+	b=iawzOZn1f9aAI23SdvqZ7rWuNz3vWi+p4J+U8aBYW4x2cDYmEwKEfmjCRie9v/+lcEN0
+	 zUo82LqgZWNGeB2/msPzhpcDfqoLa7E5pQ34N54o9OUeD1wStmQieAfbesIq/w0EgdbxX
+	 8vSto5uX38Sg9tb/fgTVDdKhiQ1SW7v4biP4RewouUpw+cE2QW5/RBnkgUQrt8U4s4uaR
+	 sBsW4F63APp4l94BAqcUgaQrq5cLmVY1mprTu2IvRCPLIn2N7RhXNhP+3plYGPvMh7CYM
+	 ZkRUP3BMO1rxFTNde9NPeXdZRDeXsiQjsdlWL+rV7UgRUggbh23MrxFQivtACl7c/Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540833;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=v0NU7N2OF5oFA9YNOWUjkmOLlctQ5PWfW1/MJ78WLiE=;
-	b=fqzqgBfTrzd2MiTrOBT0HcrcODw9pyBxd/BGiQukiTj7Uc7ZWf4bYtebTJeL3e8pKpKk
-	 RnU6TugnMM/WIH2yZHzZljl5j2IvIL5iIVRabH+UmU0ARtWI6FdzsyvMUexzUFgDmqsyS
-	 IobpX2gHT77EwhJ8OtZ/SFL24Gk2kSCKRFlz/TDJitBYv67mIdQoiifikznLOcjB28yRd
-	 H8xPU7DyccYQzHZHA2TNqY75fZTHlQKE4r3FadxQDsoZZ6Pl6YQjkkuJLBx/BMq6JirhR
-	 BuaGd8kK7ilHSPYxkKaJcJaEiQkSp5yZGUhWXcl9l5/wKozTFEdHXCVLVfBYHwpBF3w==
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:User-Agent:MIME-Version;
+	bh=mExA4/2rzNIBfK8DjNSZU2COS8sJTj6GHJBOYZ7tGb0=;
+	b=xc2wkS99GVh0qVOymnDC/IBluBO7a2NNmGrzJSltCLN4UL7G7L4RRCp3UUgwZY5D1bsy
+	 liG/Agm2ii2KrPgkCPRbOessq1lezdYSFIGlbWCKH2paUJjOmLa0JsY8L6M82ERoifTnb
+	 i7LAI7ybtpNyB6Z6vnI7nLrGIilN4FTL1dJAXHRL65Htf2n9qJVMzK8zMBprPUsoavBgK
+	 wwQ7TOeLMoGtNtxHDE2M+BL8Z6X34bTmtfp/s+EAH/y0+D2pbk3eJfaAUgJqAzvJJSZJl
+	 2sTed2gj8Oz7vqE4ErLrtk5qBTgugB/9RLQEsisLAFe/iPJVTBl45aPzmqGje3NMOWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZ8IZ+kv;
-	arc=none smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	dmarc=pass header.from=ndufresne.ca;
+	spf=pass smtp.mailfrom=ndufresne.ca;
+	dkim=pass header.d=ndufresne-ca.20260707.gappssmtp.com header.i=@ndufresne-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=k8AvzerQ;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60B8F606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:50:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60B8F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C5B606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:53:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C5B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ndufresne.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ndufresne.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZ8IZ+kv
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8479f46ecd8so475812a34.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:50:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ndufresne-ca.20260707.gappssmtp.com header.i=@ndufresne-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=k8AvzerQ
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5365d26ccbdso14421311cf.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:53:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797540645; x=1798145445; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v0NU7N2OF5oFA9YNOWUjkmOLlctQ5PWfW1/MJ78WLiE=;
-        b=FZ8IZ+kv6p5BOQAqV1+yxN16YOxd53SDEO2GcTcCUyNnmsl58qQuaQwa1Xb+oc0EHz
-         82Iu95p29cf7th7qnB5x8sAlSFtxfsedzrs9HL+7BvQV4E52ifKIkxWfAiAR+oO+6JlQ
-         cvR1ZyH2ewuCgvpKN3pq3It7G2D1l5YWR6YGL/5ocuiav26SiaZ/re34nXyISCWMO0Ka
-         EPTk7opKRWGK8KeoYagzV3Hk203vyrQcM9lpNDls5J4WEaLFuCcNzRoUijmzWd4OQPF+
-         a2F54wdtOJVJU9OUXLDqm2G3CofbnQXnUBq4+bM2fDD/gt+TTQu1diDA+8uaKAaTm0Kq
-         YinQ==
+        d=ndufresne-ca.20260707.gappssmtp.com; s=20260707; t=1797540831; x=1798145631; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-type:autocrypt:references
+         :in-reply-to:date:cc:to:from:subject:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mExA4/2rzNIBfK8DjNSZU2COS8sJTj6GHJBOYZ7tGb0=;
+        b=k8AvzerQbvaYKkZjMeVUjPRQf8+W02sRbF1mq70NNP2nbur236wXfImUTIr3APqv6H
+         O6IQxNKOWeXS+lj4IdEF92sslo/sx5QHLPdIl3Zim2e+MCmZho0pAz2dwNnXq0pA+/Gl
+         CmkbWB3X3F2HtVKLOCt1W0ycMVXip3tKQ5P0B1TcdCchZOft1wbQDuAAl1+km5sME/ts
+         bPkKhbDui++kEl3GTDerNtb4w2Niq0JS/M8FpITHfBBp1o7xJZcp/WssesdSehtb88bW
+         VAWrK+1ZUkdRWLUbhNw7GnNSj2WmU3M8iy+wWE6y1vR+Q8+TdGobGcm6TCh4VzBy55Xg
+         kSpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797540645; x=1798145445;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=v0NU7N2OF5oFA9YNOWUjkmOLlctQ5PWfW1/MJ78WLiE=;
-        b=fpn42x1V5hnNdRiuvjNpBbAnn21hauQMO88nmaX1pXOdpBWQz+d1xWK0siqbTFEAMq
-         JzAKzoNjAghipR3Q7PEuYakXZn/LWLJkrBJJec6aHgMsdSPCYVusG53+jO68jmyII0ZC
-         rEM56eYq267NmtW9bcct404vUkB9BtVH0+ys+EBQfGZvzFAtngYdMi8AJ8eq8bNNhbyE
-         Bzh/dZzCADL6bWoHLAvy35m3REGe6W2rd/0LdORhX95GjO5LZUwEH/4zOBwYA2IWJ6W5
-         xNcLSkmFAecTZtKtHc+HBnDFBN39xJ/WigI5IdfLwM+27iosIP2VXc7dUcrtzw8lmdXs
-         8NuA==
-X-Forwarded-Encrypted: i=1; AL+hErEfYU0oUgxN4hgBFVEVUcpFt9Vxd0ViHDtsAkEkhlTvhpKA7+dB+JVnABnSeoVFp7gYoaUy2iulnkgJy80=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGzzyogIHNL5SH4YzWa4Wje3MOGpv7b983zOnAPY412y9lfXce
-	kMBsEw521t89vuPISKB37Z5pwLWVLEsJeEg6ROsvhzZyqpP2qB9guzdXn5FSfA==
-X-Gm-Gg: AZFdTZfTmR2pCJBlhw5o9KnUfXCaNiGGfD0xX4q7BGkqfDz6BSWJ3iT3IpD+021x66I
-	yDou6fpseYMMkhxTXmpMAp7j7+ogftBwuiDAVeEWNiC6syxHj1j+XBZ1cVzRFT6OkWAp35uKOgJ
-	v9Y9D+mO78Ma0yech4RNLGaHJE86txu6ddcni2P3Plfl/OjVKIeNT0gSSUK2h2pr7QFvNlY8SpJ
-	icLy6L+Ftb2PsmagxBsX8N/oHKhNSN5GaN7Fng1BOiw5kVk+qITGaM2FSBqNyJ33NTxK552ESN7
-	Tzmej+ytmQrVpqRRhoOXr6bF6JWySPFZ6hW2H+9lVdOb98rJEUqFJceQCh58bqTBPbt1e8Un9Ro
-	jFXWPm7oqpBAeStsDzFPJMcX9goGBWxQ/VtOvND4rcNr7m+f+eXXuBYe9aM2OyHU4bjUvoaNdFc
-	Zz2y/KdngziqnbfFjm6tQqG0e/0CkxtD9hYZ/hdVy/X0kjizO80lqmZMj/vK3FSZxxoI8FgvgFn
-	dG7wX/5u4G1kFhn/Bi5ckiQorajd5f9uf/CowKGq9Yyks26inIVjyncx5hdEbUVsXYhBg8GLhXi
-	Q5HPD1HlXVv6xMBGLsW8tnMtcyaYrN2Bqz1ctiVE+vRx3Z82d8gAKtPCHG9KM7Zjztog64RuO1a
-	di9ud0LQq22nfi7MBHEUYrRaZvwT0slVYJaL4NIZzhJxnI+eljaAsjUTaFa3TV2077uY2iHvHUp
-	M/okiWwuo9dEci
-X-Received: by 2002:a05:6820:1386:b0:71b:78f0:73b6 with SMTP id 006d021491bc7-725d9183cb0mr2545414eaf.48.1797540645198;
-        Thu, 17 Dec 2026 12:50:45 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86618ab6da5sm6624773a34.0.2026.12.17.12.50.43
+        d=1e100.net; s=20260707; t=1797540831; x=1798145631;
+        h=mime-version:user-agent:content-type:autocrypt:references
+         :in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mExA4/2rzNIBfK8DjNSZU2COS8sJTj6GHJBOYZ7tGb0=;
+        b=lA+Ora4DSxFZJecfgoLDoQxCdKvi/2meOvhh1Ci4mOGQaksXEzHPrWVXKkjy89CGrs
+         pVktswP17HWjX6GEAMEXgDeJNFTyNvIe/hcgdBjVzUXAGRCHue2rLz/ehMRfRjmP9k8y
+         DfHvrQZPVY6/FPZ8scxuJ39/TkWbM2P6YmLd+zzCr3n4KoP2qIwJTQrfOrSz+2S2mkQl
+         lO1oI+qyP/Vdy+0sgXIwc1mOgCFpATT+R1j58Gn+aKaiCyoA/ewWjNVVGaekD5/e0DDC
+         LfxOCiX/6Ft/gz8JKeuG1i+LQuDomZtGuNCqLUWcR7cHkmuTQMlsHehZN1XC2eB33uaV
+         QRGg==
+X-Forwarded-Encrypted: i=1; AL+hErFGu0AcMSbUzOsxH81lkX6buZvHRG+f33Zw1cWUIRgscBLalsAdZofWVvK6gs15H1xfJbahIuCboaLJSf4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGemCUdOq7QAgmaK52Sk795tR968MBl2086jCwWej6b+JnoGaUE
+	nB7OfPiVqPizxYDrwUTzzYkgSmYDhxyZVZ6+104h83uHk1mcYdOG8KseRY3qblkIxeg=
+X-Gm-Gg: AZFdTZcqcMH9DLlqH84ADTJucn3bC443WJ7ZVZpvqXTFF7PtGyx49CVD9DvnYc/odeT
+	X+kXoXms6rl5vvyroTZLGey1l05++De/wQo2G/3KYiH6/lcUdq0DIlULnySTuGQbmFQQPxx+mSI
+	blmtCN/UGbXlpTlPIkE7zFFlwAyRIek1ZyRBllDLMsvjldUjfOv8ecu1YBQrxpo1FDp3CufZAUT
+	fXmQfe531zLBB5G/Dh2De63/WaavC3hTw+h1LCyFMnOV6qasqyg3JuknoS/735eOe2OHbHp+LBz
+	PF+kkWs10eARvbGu+ndVm+KYMZ2zI2XXIYYgS3Od1J1jhhcuwBTsGBnmy576kuCPimP2n57yDN1
+	5dTqPwgGsS1pEYoaPtFveV8xHRAZCoufWEvAagxftvSUelPRVMB5goyOdXVtK8gBrxbihfq8bzL
+	gcB2iZdPL0qBuNi/Q+MxorD/0Fa4OfGVbJ/uZqHyBHaSaSsA+qT4bHxNf/dloBqfNZ23YfLb08F
+	L6xFTTTNjRUVrDXRPTHxYzA+8K/1rbWIcLM1mXPINxH+O5mM/t3Jgp6GjlrwybVY44IeHAWU0nR
+	is3lT6Bui2H7UGTTcttzorq/2zdi1qHaqIh21RzDUMTa5YZRyCWMZ+u08LQM0CQEUlhw8wHjGbd
+	aHw==
+X-Received: by 2002:ac8:5e10:0:b0:560:32a4:1c65 with SMTP id d75a77b69052e-56050a34fb9mr52695511cf.33.1797540831361;
+        Thu, 17 Dec 2026 12:53:51 -0800 (PST)
+Received: from ?IPv6:2606:6d00:11:46a9::c07? ([2606:6d00:11:46a9::c07])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd8a8dsm53703821cf.2.2026.12.17.12.53.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 12:50:44 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: jgross@suse.com,
-	sstabellini@kernel.org
-Cc: oleksandr_tyshchenko@epam.com,
-	oleksandr_andrushchenko@epam.com,
-	xen-devel@lists.xenproject.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] xen/front-pgdir-shbuf: allocate the page directory with alloc_pages_exact()
-Date: Thu, 17 Dec 2026 20:44:51 +0000
-Message-ID: <20261217205040.1285857-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Thu, 17 Dec 2026 12:53:50 -0800 (PST)
+Message-ID: <799392220c098f40d69b8a594ee1e3fa01b2737d.camel@ndufresne.ca>
+Subject: Re: [PATCH 00/13] RK3568 NPU support for the rocket accelerator
+ (RFC v6)
+From: Nicolas Dufresne <nicolas@ndufresne.ca>
+To: MidG971 <midgy971@gmail.com>, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
+Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org,
+ joro@8bytes.org, 	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ 	chaoyi.chen@rock-chips.com, xxm@rock-chips.com, gahing@gahingwoo.com
+Date: Thu, 17 Dec 2026 15:53:48 -0500
+In-Reply-To: <20261216081143.2332759-1-midgy971@gmail.com>
+References: <20261216081143.2332759-1-midgy971@gmail.com>
+Autocrypt: addr=nicolas@ndufresne.ca; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-L470+pCzWX9NLDYI6fSu"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,86 +118,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The page directory is granted to the backend but allocated with
-kcalloc(). If the backend still maps it at free time,
-gnttab_end_foreign_access() defers the grant and takes a page reference
-to keep the memory, but get_page() refuses slab and large kmalloc pages
-with a warning, so kfree() returns memory the backend can still write.
+--=-L470+pCzWX9NLDYI6fSu
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Use alloc_pages_exact()/free_pages_exact() as grant_table.h requires,
-like commit 5cadd4bb1d7f ("xen/9p: use alloc/free_pages_exact()") did
-for 9p.
+Hi,
 
-Fixes: b3383974fee2 ("xen: Introduce shared buffer helpers for page directory...")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-I used an LLM to help write and run this test.
+Le mercredi 16 d=C3=A9cembre 2026 =C3=A0 09:11 +0100, MidG971 a =C3=A9crit=
+=C2=A0:
+> From: Midgy BALON <midgy971@gmail.com>
+>=20
+> RFC v6 of the RK3568 NPU support for the mainline rocket accelerator,
+> addressing the sashiko review of v5 and Chaoyi Chen's comments, rebased
+> onto v7.4-rc7 (no changes in the touched files since v7.4-rc4).
+>=20
+> Patches are ordered by subsystem (dt-bindings, dts, accel driver, iommu) =
+so
+> each maintainer can pick theirs; happy to split into separate series if
+> preferred.
+>=20
+> Changes since v5 (series-id 20261215104332.1959585-1-midgy971@gmail.com):
 
-Tested on xen/tip for-linus-7.5a (8ad9434335a2) in a KASAN and DEBUG_VM
-guest running as an HVM domU under QEMU's KVM-based Xen emulation. A test
-module calls xen_front_pgdir_shbuf_alloc() and then unmap + free, as
-dbuf_free() in xen_drm_front.c does, and a test-only hook in grant-table.c
-makes ending access to the directory refs fail for 3 s, as if the backend
-still had them mapped. With a one-page directory (kmalloc-4k), without
-this patch:
+Versioning should go in the [], so [PATCH v5 00/13]. None of the tooling
+will figure-out. Also, is this really an RFC at this point?
 
-  WARNING: include/linux/mm.h:2318 at gnttab_end_foreign_access+0x6e3/0x9d0, CPU#0: insmod/78
-   xen_front_pgdir_shbuf_free+0xd0/0x180
+Nicolas
 
-With 2100 buffer pages the directory takes three pages (large kmalloc).
-kfree() gives them back to the page allocator while they are still
-granted, and when the backend unmaps, the deferred put_page() hits a
-free page:
+>=20
+> - All split subject lines rejoined; checkpatch --strict clean.
+> - 08 (was 04): reset-before-detach comment shortened; carries
+>   Reviewed-by: Chaoyi Chen.
+> - 09 (was 05): the attached IOMMU domain is tracked via a refcounted
+>   struct rocket_vm * (attached_vm) instead of a raw iommu_domain *,
+>   with the kref taken after a successful iommu_attach_group() and
+>   dropped right after every iommu_detach_group() (domain switch, timeout
+>   reset, core fini), clearing the pointer at the same time including the
+>   error path.  This fixes a use-after-free when a client closes its DRM
+>   fd while its domain is still attached to a core (sashiko Critical),
+>   and the WARN_ON in rk_iommu_domain_free() from rocket_postclose.
+> - 11 (was 13): GEM create_bo reads dma_bits from the soc_data cached in
+>   struct rocket_device (refcounted with the DRM device) instead of the
+>   devm-allocated cores array, fixing a UAF on unbind while an fd is open.
+> - 10 (was 09): regcmd_count sanity check is scale-aware (PC_DATA_AMOUNT
+>   holds ceil(n/scale)-1; on RK3568 the limit is 16 bits, not 17).
+> - 07 (was 03, folding was-10): the probe-time 1 GHz clock kick is gone
+>   entirely; the compute clock rate is left to DT assigned-clocks and
+>   later devfreq, and the NPU works correctly at the assigned 200 MHz.
+> - 01-04: dt-bindings first, then dts; rockchip,pmu dropped (per Jonas
+>   Karlman); pd_npu in its own VD_NPU group with PCLK_NPU_PRE; CLK_NPU
+>   assigned 200 MHz; vdd_npu boot-on/min-825 mV disclosed +
+>   regulator-enable-ramp-delay; sram-supply and duplicate &power override
+>   removed (RK3568 has no NPU SRAM rail).
+> - 13 (was 14): per Simon Xue (via Chaoyi Chen), the RK3568 v2 IOMMU
+>   walkers are 32-bit for table fetches but PTEs can still carry a 40-bit
+>   PA, so only the page-table allocation is constrained: GFP_DMA32 with
+>   the 40-bit DMA mask kept.  Matched on the IOMMU node's own
+>   "rockchip,rk3568-iommu" compatible (covers RK3566 too).
+> - 07/10/12 carry Co-developed-by + Signed-off-by of Jiaxing Hu for the
+>   patches folded from his Armbian work (confirmed by him); 12 keeps
+>   him as author.
+> - 06 (was 02): probe bounds check uses rdev->max_cores; soc_data cached
+>   once in probe.
+>=20
+> Verified on a Radxa ROCK 3B (RK3568, 8 GiB): conv2d-cal int8 maxdiff=3D1,
+> MobileNetV1 int8 top1 match class 550, maxdiff=3D1, exact=3D99.2%, ~129 m=
+s NPU
+> vs ~156 ms CPU, 0 BUS_ERROR/timeouts, and no WARN_ON on fd close.
+>=20
+> Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+> reviewed, modified and verified by the author on a ROCK 3B board; the
+> submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+> changes are Jiaxing Hu's own work (Armbian build PR #11860).
+>=20
+> Jiaxing Hu (1):
+>       accel: rocket: Return the error when a job of a submit fails
+>=20
+> Midgy BALON (12):
+>       the remaining 12 patches (see shortlog below)
+>=20
+>  .../bindings/npu/rockchip,rk3588-rknn-core.yaml    | 21 ++++++-
+>  arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts    | 18 +++++-
+>  arch/arm64/boot/dts/rockchip/rk356x-base.dtsi      | 39 ++++++++++++
+>  drivers/accel/rocket/rocket_core.c                 | 16 ++++-
+>  drivers/accel/rocket/rocket_core.h                 | 22 +++++++
+>  drivers/accel/rocket/rocket_device.c               | 17 ++---
+>  drivers/accel/rocket/rocket_device.h               |  4 +-
+>  drivers/accel/rocket/rocket_drv.c                  | 28 ++++++++-
+>  drivers/accel/rocket/rocket_drv.h                  |  6 ++
+>  drivers/accel/rocket/rocket_gem.c                  | 23 +++++++
+>  drivers/accel/rocket/rocket_job.c                  | 72 ++++++++++++++++=
++-----
+>  drivers/iommu/rockchip-iommu.c                     | 26 ++++++++
+>  12 files changed, 258 insertions(+), 34 deletions(-)
+> Midgy BALON (ceab4147f):
+>       iommu: rockchip: Keep RK3568 v2 IOMMU page tables below 4 GiB
+> Jiaxing Hu (dbb7275a7):
+>       accel: rocket: Return the error when a job of a submit fails
+> Midgy BALON (ed19f4456):
+>       accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+> Midgy BALON (ff68c16cc):
+>       accel: rocket: Count the RK3568 command stream in single entries
+> Midgy BALON (c1ed03bd8):
+>       accel: rocket: Keep the IOMMU domain attached across jobs
+> Midgy BALON (3287c91aa):
+>       accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+> Midgy BALON (097f1717d):
+>       accel: rocket: Add RK3568 SoC support
+> Midgy BALON (daacac5f6):
+>       accel: rocket: Derive DMA width and core count from match data
+> Midgy BALON (635fd3ada):
+>       accel: rocket: Introduce per-SoC rocket_soc_data
+> Midgy BALON (56a11a27f):
+>       arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for t=
+he NPU MMU
+> Midgy BALON (90c7c7285):
+>       arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU
+> Midgy BALON (4b1d74b49):
+>       arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
+> Midgy BALON (30ffe6f2d):
+>       dt-bindings: npu: rockchip,rk3588-rknn-core: Add RK3568
+>=20
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
 
-  WARNING: include/linux/mm.h:2320 at gnttab_end_foreign_access+0x6ec/0x9d0, CPU#0: insmod/77
-  page dumped because: VM_BUG_ON_PAGE(page_ref_count(page) == 0)
-  kernel BUG at include/linux/mm.h:1990!
-  RIP: 0010:gnttab_handle_deferred+0x3f5/0x5a0
+--=-L470+pCzWX9NLDYI6fSu
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
 
-With this patch both cases are clean, 3 of 3 each: the directory pages
-keep a reference until the backend unmaps them. W=1 is clean.
+-----BEGIN PGP SIGNATURE-----
 
- drivers/xen/xen-front-pgdir-shbuf.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCayRL3AAKCRDZQZRRKWBy
+9JGIAQDSKNzEIUcCciks/VlXLAJmhQJWf8VCR5DFSr4Xb8noaAEAzZBwMwzCH0lW
+/4kiGbjM+//bXAdD69YcHvNtpB3oowI=
+=PXI1
+-----END PGP SIGNATURE-----
 
-diff --git a/drivers/xen/xen-front-pgdir-shbuf.c b/drivers/xen/xen-front-pgdir-shbuf.c
-index 428187edf85d..3326d016274f 100644
---- a/drivers/xen/xen-front-pgdir-shbuf.c
-+++ b/drivers/xen/xen-front-pgdir-shbuf.c
-@@ -123,6 +123,8 @@ int xen_front_pgdir_shbuf_unmap(struct xen_front_pgdir_shbuf *buf)
- }
- EXPORT_SYMBOL_GPL(xen_front_pgdir_shbuf_unmap);
- 
-+static int get_num_pages_dir(struct xen_front_pgdir_shbuf *buf);
-+
- /*
-  * Free all the resources of the shared buffer.
-  *
-@@ -138,7 +140,9 @@ void xen_front_pgdir_shbuf_free(struct xen_front_pgdir_shbuf *buf)
- 				gnttab_end_foreign_access(buf->grefs[i], NULL);
- 	}
- 	kfree(buf->grefs);
--	kfree(buf->directory);
-+	if (buf->directory)
-+		free_pages_exact(buf->directory,
-+				 get_num_pages_dir(buf) * PAGE_SIZE);
- }
- EXPORT_SYMBOL_GPL(xen_front_pgdir_shbuf_free);
- 
-@@ -480,7 +484,8 @@ static int alloc_storage(struct xen_front_pgdir_shbuf *buf)
- 	if (!buf->grefs)
- 		return -ENOMEM;
- 
--	buf->directory = kcalloc(get_num_pages_dir(buf), PAGE_SIZE, GFP_KERNEL);
-+	buf->directory = alloc_pages_exact(get_num_pages_dir(buf) * PAGE_SIZE,
-+					   GFP_KERNEL | __GFP_ZERO);
- 	if (!buf->directory)
- 		return -ENOMEM;
- 
-
-base-commit: 8ad9434335a28a826943eed95420f99b19d69f98
--- 
-2.56.1
-
+--=-L470+pCzWX9NLDYI6fSu--
