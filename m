@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533364;
-	b=bKPBbC3y1MVyHw2LfrnS3gQ44IfLRsP01tBSqWBtlNZTpUdh3FaVRm5G4EZXqCMD5hx0
-	 MzWdtDEna+sJAYkK6eF+70aRE7CuAkRyv03GfMoMzBrYDM/nRvSnnvP9JLIjdSGpp5jM2
-	 OXfW0iLH4xcIQaQvhX9AzT54Gh5woX4QviY+Kfb8QUoQ1AH/7Br4VsjZ+Z87c12WjvD9z
-	 mqYAF7gpDNriIS0HKRuECh+JEMrDpxbmNEc45kO10QmD2ffZKZpocKV4qv5q8b6mxN3e9
-	 kfkgPH9AYpLYv3F2n6Zb//7Fd0zm5UutS7pyeQ57PvCPiW2nNDaWm8ryN2fTXCmHAcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533364;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=QIe9r5Vf7GIj54KG3i5OmjIbhmKZElXIY55hEASEPEo=;
-	b=frVwsZIhHuJbGNVUYpwKlOyQo7AGyWSHeL99L+an8IjeAzTnxC5IIB3/9noHijKzr9k8
-	 nybGUDDtIpOaSxH/pTtolpEhUTQrGI3ebyqbCiwl8eUCgvJBx6UwheS4DqeVT32CEuqy7
-	 MPwz9uQwX3Xb648l3LdFGptdqNya1WSpjacJ0/o3vJSYbktz0nUo5R+0cJZED8/VjF9x2
-	 kbdTMsmwJC5GrfajdqNGX9iq9DLndUuBuPzGiEqyqg6r6JzMJ3ld5QJiOMMYzm9p8z/mX
-	 xD8T1//W6M/Bq71NSJPFB7FZS4JaJNbBU1ixBMSfgi3kaPASlPIie6bmCtWI49O944w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail2.sysu.edu.cn;
-	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=ZfVgBu5I;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797533362;
+	b=nq9PwQBSptSsbD2zI2FINJ1kQxmEysIWukkofSdgGpm5CUIdW70ln3sfocN7v5BETfgw
+	 sReJYcJdHxVOXfEct1VwLFVx6GDO+dG4x7P7ghk9Vq5DP5/Zkty2GPPcSvuF8oGmhsSz1
+	 LC7u783aO4WW5cX0xx1BR++Jp30sBhpMltbKxOgmlTkxK0djwWod5HI4/yUjW6zl9O3FA
+	 y5IbP3PTPoK20FgYLuFf3fbwCk5ejvDZ9XXDDLL2h0KrCJMw6OapwngdGyCXCaNMQxEeN
+	 F3W6PZVmV7aai+9jEzdSiZJZUlL8+XH6xv91aBX7umZR1+MgAenvPpTQWMvmg+GeBww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533362;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+pP3srI6df1DhoJqLGS3k/E8eMHZVBLHPspAATdwXWI=;
+	b=mkUUtyoYs4cSBLaoqWQye8zA0K8bhYC9fOZSxwcsLXY68nAuZibTF/rNE0zv3fl3pKvI
+	 wUPtWSZ02E+qvnDfAcVVzmpRKLU7hj0MbWK60WlKh3d760+JsBzA2xFky0DNQL3KU9kZ6
+	 Hi8jo3a9DApdNdAFr4e9UgybZWvhPDVstR0fH/Dv1Cf7DwVLpzLhfnwostLOZMPipNOq4
+	 dNGAFayMZY0oajItEAghe6pr20OV2sUbs6MLaZ7ptFK94xfn4eeVnb0vh8bygW87K+x6u
+	 6JtnySx2qiSUcVQcY5/nIz7XoW6aZBoqOHZs8Qei0kuv9nKa8XDx9clG9K5c3YOHf6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUVkOZdV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92656606B79C;
+	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUVkOZdV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797533362;
+	b=uCc0LshhvEvsWuuGfjOj/JuDw6cciTUHGtwMGsETqEZfPJzeFfOhmWwA7ie1gadJGTGl
+	 DK2aRm0+VQnAcscIpYYy1GjTbt30oCFJ0IhY73zUTn72h9Xu/Of3qOCwuNTuajuUkzXci
+	 btpmEPmMYjUaW0rLBW2HSDUYq3FhrIdMAQEyd9NzTCRpzfYf2+oiu+FzRX4stnQFTbIrP
+	 Wz7aJu8tWWqB2MxBpmoOHalOolsbm4d+UOuf0IerSrTzRO9FsfN2jKJkw1e8BYI8X4ElM
+	 +qDmLTnV0tAo9ukbJpu4gUxHX/q/JlENsIIeOlqFLIaL+yf2Lc1ZTskqbwsyCl0+fvQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797533362;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+pP3srI6df1DhoJqLGS3k/E8eMHZVBLHPspAATdwXWI=;
+	b=DxZQMtoriMYTKu86RYyocvxBsHx3uuKrThQAMG/kvFzK3xcrubDAqcSgQ/t3BoIItZ+A
+	 Xtusvlzpk2d1fgT/I74j33+Gr8PE7VtieQWw4ykZV+l58TmcN5aGaK2dqXjA98Dsi2/3c
+	 01AhalKoryTscvpLEzKG4LRQsc0/SlKp5QYUie2WDJ/eRK2bzKMX1zFJKgWdCuUBV39sV
+	 KFMvTxJqUyFUheYiurOqxinKzUFflFyEdQ6G9Fp3a5wRD8pmxe8mnWFHcd0a8O+1CiiTX
+	 1/JTIXqrUzBR4qr1XlpFMytR/PSVSi3dBsv2eyjDh1GSSSbIU5lf2rEhMjjnYhi70jg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A29D606B796;
-	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A29D606B796
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=ZfVgBu5I
-Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 715572bba;
-	Fri, 18 Dec 2026 02:49:19 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH v3 4/4] misc: fastrpc: validate VMA and bounds for mapped invoke args
-Date: Fri, 18 Dec 2026 02:49:16 +0800
-Message-ID: <20261217184916.26987-5-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217184916.26987-1-hujt25@mail2.sysu.edu.cn>
-References: <20261217184916.26987-1-hujt25@mail2.sysu.edu.cn>
+	by smtp.kernel.org (Postfix) with ESMTPS id 577391F000D9;
+	Thu, 17 Dec 2026 18:49:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797533362;
+	bh=+pP3srI6df1DhoJqLGS3k/E8eMHZVBLHPspAATdwXWI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=AUVkOZdV/yfJqy8ybrJgE8e8FUGApb3fRKzKkfAXiUO0c5QYmvI0CuGJV3/n8mfyz
+	 3al1W3kbauYeLty9Np8KYZnhA9UezAfajsnrdvQHP5QcScdMGtcLOP/llk7ZuCAjnS
+	 9GKjCOe9hjy4yNiEwMB2JYxKsOwGo/qn14MX2NYtvI8l+Yw8CjDqxn2SYqf4iCJiRd
+	 /bC6xL8QNCxtsXOdooYvedb4g+aJGrpX3yyGFAkrDNSURzNk7pZltxwJI3La8jOpGz
+	 XQKW4v0IGLELm3GbQtpSWzOLtv8JaohBis0+NfuD6POsiCFTyuJ/LoEYBu/xpiqc8P
+	 w7pdXy0YG60LA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D7D5241210;
+	Thu, 17 Dec 2026 18:49:19 +0000 (UTC)
+From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
+Date: Thu, 17 Dec 2026 10:49:00 -0800
+Subject: [PATCH rdma-next v4 02/14] RDMA/core: widen the uverbs object key
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,119 +82,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa285565e5903a1kunm278146ac9e0e
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQk4YVkxCQxgZH01JTkhMTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=ZfVgBu5IwITsaKFMnknQo9nmFpkpom9/g2zbsf4Sayg+KvZT47Ef/6kEDe9wSq+p3+i7F0LKufNSvKnYvsEmi5HwvU52ovCmYvcA9vLUjUPQ9WpvblgzkiIVozRKsJyw4vOJ90/W285z6FNNt7XD85mRI0wn4XuRBlxFjPDV87g=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=QIe9r5Vf7GIj54KG3i5OmjIbhmKZElXIY55hEASEPEo=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-uet-ib-core-v4-2-e4e3e9075b44@broadcom.com>
+References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
+In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=1286;
+ i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
+ bh=y2p2p7aIaESL00SFH3Xn6pNg6Yf62+BJwA0Tmnrzc0U=;
+ b=wKIFJz5DaHQAR2k7nOvWT6xBkZRAwu1NFWEzABR5Ph/yd7yTmWz9w595RjnYC75qlnx8ea8Zs
+ /nTJQ39c/nRAPPM3uxTMLi0xwqdHWtuKiMPOCM0Wkqsk40ztVtYru7j
+X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
+ pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
+X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
+ auth_id=1186
+X-Original-From: Eric Davis <eric.davis@broadcom.com>
+Reply-To: eric.davis@broadcom.com
+Content-Transfer-Encoding: 7bit
 
-In fastrpc_get_args(), mapped (dma-buf-backed) invoke arguments add
-(ctx->args[i].ptr & PAGE_MASK) - vma->vm_start to
-ctx->maps[i]->dma_addr whenever vma_lookup() finds a VMA containing
-ctx->args[i].ptr, without verifying that the derived offset and length
-stay within the VMA or ctx->maps[i]->size.
+From: Eric Davis <eric.davis@broadcom.com>
 
-A caller can allocate a small dma-buf, map an unrelated larger VMA, and
-pass a pointer deep inside that VMA to add an arbitrary offset to the
-DSP IOVA, causing out-of-bounds DMA or SMMU context faults. Furthermore,
-ctx->args[i].ptr + len - 1 is not checked for u64 overflow, masking
-with PAGE_MASK truncates high bits on 32-bit builds, and cached lookups
-via fastrpc_map_lookup() do not re-check len against ctx->maps[i]->size.
+Three more core objects would leave drivers nine object keys, and mlx5
+alone uses ten. Add a bit to the object key.
 
-Verify that ptr + len - 1 does not overflow, require non-zero pointers
-to lie within a VMA without crossing vma->vm_end, compute the
-page-aligned offset with round_down(), and bound both the byte offset
-and length against ctx->maps[i]->size. Keep allowing anonymous VMAs so
-FASTRPC_MAP_FD_NOMAP callers that pass sub-buffer offsets via an
-anonymous VMA continue to work while remaining strictly bounded within
-ctx->maps[i]->size.
-
-Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Signed-off-by: Eric Davis <eric.davis@broadcom.com>
 ---
-Changes in v3 (addressing Sashiko AI review feedback):
-- Drop the !vma->vm_file check so userspace callers using
-  FASTRPC_MAP_FD_NOMAP with an anonymous VMA to encode sub-buffer
-  offsets are not broken, while keeping full overflow, vma->vm_end,
-  and ctx->maps[i]->size bounds enforcement.
-- Use round_down(ctx->args[i].ptr, PAGE_SIZE) instead of PAGE_MASK
-  when computing page_offset for 32-bit cleanliness.
+ include/rdma/uverbs_ioctl.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Changes in v2:
-- Drop vma->vm_pgoff handling to avoid breaking DRM PRIME fake VMA
-  offsets (drm_gem_prime_mmap()) and MAP_PRIVATE remap_pfn_range()
-  mappings where vm_pgoff stores the physical PFN.
-- Compute pg_start/pg_end directly via >> PAGE_SHIFT.
+diff --git a/include/rdma/uverbs_ioctl.h b/include/rdma/uverbs_ioctl.h
+index 1aaaadb8daf6..a920e57ce990 100644
+--- a/include/rdma/uverbs_ioctl.h
++++ b/include/rdma/uverbs_ioctl.h
+@@ -108,7 +108,7 @@ struct uverbs_attr_spec {
+  *  object_id, attr_id, method_id
+  *
+  * Which is a 48 bit value, with most of the bits guaranteed to be zero. Based
+- * on the current kernel support this is compressed into 16 bit key for the
++ * on the current kernel support this is compressed into 17 bit key for the
+  * radix tree. Since this compression is entirely internal to the kernel the
+  * below limits can be revised if the kernel gains additional data.
+  *
+@@ -144,7 +144,7 @@ enum uapi_radix_data {
+ 		UVERBS_API_METHOD_KEY_BITS + UVERBS_API_METHOD_KEY_SHIFT - 1,
+ 		UVERBS_API_METHOD_KEY_SHIFT),
+ 
+-	UVERBS_API_OBJ_KEY_BITS = 5,
++	UVERBS_API_OBJ_KEY_BITS = 6,
+ 	UVERBS_API_OBJ_KEY_SHIFT =
+ 		UVERBS_API_METHOD_KEY_BITS + UVERBS_API_METHOD_KEY_SHIFT,
+ 	UVERBS_API_OBJ_KEY_NUM_CORE = 20,
 
- drivers/misc/fastrpc.c | 44 +++++++++++++++++++++++++++++++-----------
- 1 file changed, 33 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 52472e61d..8b27ccd65 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -1254,21 +1254,43 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 			continue;
- 
- 		if (ctx->maps[i]) {
--			struct vm_area_struct *vma = NULL;
-+			u64 end, offset = 0, page_offset = 0;
- 
--			rpra[i].buf.pv = (u64) ctx->args[i].ptr;
-+			if (check_add_overflow(ctx->args[i].ptr, len - 1, &end)) {
-+				err = -EINVAL;
-+				goto bail;
-+			}
-+
-+			rpra[i].buf.pv = (u64)ctx->args[i].ptr;
- 			pages[i].addr = ctx->maps[i]->dma_addr;
- 
--			mmap_read_lock(current->mm);
--			vma = vma_lookup(current->mm, ctx->args[i].ptr);
--			if (vma)
--				pages[i].addr += (ctx->args[i].ptr & PAGE_MASK) -
--						 vma->vm_start;
--			mmap_read_unlock(current->mm);
-+			if (ctx->args[i].ptr) {
-+				struct vm_area_struct *vma;
-+
-+				mmap_read_lock(current->mm);
-+				vma = vma_lookup(current->mm, ctx->args[i].ptr);
-+				if (!vma || end >= vma->vm_end) {
-+					mmap_read_unlock(current->mm);
-+					err = -EINVAL;
-+					goto bail;
-+				}
-+				offset = ctx->args[i].ptr - vma->vm_start;
-+				page_offset = round_down(ctx->args[i].ptr,
-+							 PAGE_SIZE) -
-+					      vma->vm_start;
-+				mmap_read_unlock(current->mm);
-+			}
-+
-+			if (offset > ctx->maps[i]->size ||
-+			    len > ctx->maps[i]->size - offset) {
-+				err = -EINVAL;
-+				goto bail;
-+			}
-+
-+			pages[i].addr += page_offset;
- 
--			pg_start = (ctx->args[i].ptr & PAGE_MASK) >> PAGE_SHIFT;
--			pg_end = ((ctx->args[i].ptr + len - 1) & PAGE_MASK) >>
--				  PAGE_SHIFT;
-+			pg_start = ctx->args[i].ptr >> PAGE_SHIFT;
-+			pg_end = end >> PAGE_SHIFT;
- 			pages[i].size = (pg_end - pg_start + 1) * PAGE_SIZE;
- 
- 		} else {
 -- 
-2.34.1
+2.56.1
+
 
