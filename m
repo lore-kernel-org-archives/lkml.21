@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529038;
-	b=dXtF00nFBPlS8wNFbjrjmdRcnQvHkEzp9C3tkfC4bW69Ra5/30G1X0R0gLTKvjIOc9vF
-	 eDbAwc3j3Ht/J1XSmvJUciJA02qZIIrGwXCQ+fSIvxzkjL+BQhNvJZ0kmoHDLr0RVdiEr
-	 wdFAKEFWORtBUrxRxUsoTgMhZGcEvBYC9aALoJRc5uuz3KQd1GguxkFZQzV75ktIo4kDb
-	 NFxKTKFU4hwxX+YNRvyO7oL1qdTMSObADOEEjM3RaWn/vI9U0NOPLXzsvyKHNHhwdyDxv
-	 pCctl7zuqBRHQwtTNP1kEMFKKNC5WItY0IO8JNvVH0r9kiPrWnZ6RZjAdEueFQ4sCaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529038;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=t14j8WT4mroplpNP7yeXV0e//CkLqeX6eePNn7nlpYw=;
-	b=ubzJO1gvWPLqzjYQ6ddoGdyYMQyfAt5o+Ues9Kh5Lo+cjNIvS2SoHBmGfuDJZPDJtPMj
-	 c2d4ihXNotxkNszHMKVeYt+BErO6gAd1wFHAroqAphzIXjcmqRqxYEmGIipDvGRoczvTS
-	 C+1eJBS56pdC8JY9Hw4VMm4r29Q0x0CzRjQM6kbHYWDMX6Mn93c1ypFtPmc1aedgM8cI1
-	 uY2wA0JqjjNzrSMOX3kbhOh5W2pYubNpuk9CbZluy0TCfhVO0VjKJenmxBfvAVf6+1RWy
-	 Pa3Wu++RRdgkKBOfs7xVTypKvccFA3jbqoQaJGlyGG7EMRjBFE2h8G+OtpjDGUtYLaw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="kR/I4IkM";
-	arc=none smtp.remote-ip=209.85.160.54
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797529034;
+	b=qDlCuT7WCIOL+0A0c3XARLCdcFm2177jKvrB6RbSWLS39eTBlKZ4RZjpKBYCDaarqpPo
+	 EP3d+hjMxuWQbCstm+L4sJSK9HBn4E+q9IBjcu3LuZyB1NIVfMqInkl0KqYaC2ElI8NfI
+	 4ajcXS+cQ7YHwpyqvR7qPl6piKrLlUvaeiJM5vLN4oP1nIC1vNh4FsV1EHPNSfkdWdcQ+
+	 TlGXAiPEelKYlBp3NTQvYs7v0V5BsXzZBlHtc0TqcZHOx5yzDyQ9z8bYJ9e5PxH+mCm5P
+	 peWbTg2d98XmtkEbWO4X78R5Y/oHw8PXjFq4YDaLJItAVM2GCAPCzgX1NWMNQQG7SVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529034;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=8egt4d2ZedFzc9uTijdXFXp+gQ+EoSXFSvEWBwOOwBs=;
+	b=s3mQ7WsiiXG0gekfj64pS/II6/0axih2D+FKvVEpzwpHGadRH4sbzGgTiWOfaj5toc+d
+	 Wg5NJjXhx5naojiy4ysyKR7TCozejaCjsZRR6mFqWUCZVU6pHLN6kVZs2Pz/Oj/1dDMkR
+	 oL1bPhrIXU2T5vkyvv7xRC4hNrWLH58c4kEbx6P4k8sQUTKU6TENjMs9926U7J03afmaZ
+	 zRdJ4Jm6ucaovpw3uscTUSrVWVOj8xsrzzdFLKOrHxbvoeqluzJ6v/0YdaB2PpuXzvUDL
+	 PjbZa+Gdh4KY2vGhu6hyhhJ8bALKxqVQaNfEvc2kVEamrris0UuY5ux41DNtt11WsoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EyB22rbr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C7BE606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:37:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C7BE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C01606A332;
+	Thu, 17 Dec 2026 17:37:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C01606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kR/I4IkM
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-4d3dc583029so625487fac.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:37:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797529037; x=1798133837; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=t14j8WT4mroplpNP7yeXV0e//CkLqeX6eePNn7nlpYw=;
-        b=kR/I4IkMyWwdkcuCrpjh8isJbVAXo42/gccJ0IthHZKTPgoMDo4Q9JlYpSMMlvnhDB
-         AEbOHohOaGEdQPSoxmHw2uTrRuAwZNkCxLTkOEK7t2L2af3KILT1zvwC0qkUYXK5QlEP
-         qM3axN+C5y+rQLTK1NISCLN70Vi0VF+75fa0GOWAguomTuC2Zuqc30aSTK/fus6kzz3A
-         6apLdR4YrfR+vJQBad4zZxr6BWELH6kIdKr9OQ5Mmpnv3vR5/k+qAj6l2m7iq7mf3rkK
-         zlxdcGkIf4E8CJf7BhTOXVMJUB4/Sn5CM30ssXQHk4/6otyW3LwJ9ztP680PvMU7G2MJ
-         8Ivg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529037; x=1798133837;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=t14j8WT4mroplpNP7yeXV0e//CkLqeX6eePNn7nlpYw=;
-        b=coZMVjLXuvy2h934rn39YRalj3JtAF60qE9ofyd0Me3TdCV5+VdAByCDkQyZiskH38
-         n1qey8S2fprYIwlRv8y4bHFqCZcAkDSluVJQBQH/lvaYuERs/5GI5ia1VD4fr79JcU2k
-         Nxfb3i2NoL9uliH4z2DGd0Wu4awFiGZgJCMbpmTvYztwjehP+G48aBv+DbpKSUQJNFhs
-         0o9Y0/QQKrIj9yQu3/wxI5t5BraF5hDoBpUSp1WiNlCypsiiZAM8NVdxMQmz+V/pMOfL
-         k2DklmBNUEOGGc6IBg3voBCZCP2L6TH5gGSMI6tYqdUNy9uH2D9RFIXw0VgTQCFl4GO3
-         L4Hw==
-X-Forwarded-Encrypted: i=1; AL+hErGN9wHDwWowBCL36db4Ml2dmAfbc1WIcRBrr86n8axgOkboi5IgZtskXyu6bw++gP7qWPG8jKmIB8TYSxM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHW9LLygQ8TW0T27h3a4VUngyO6sqLBEmfa+/x7Qw+2yu8RNWVT
-	HLLVKYKZdIVTajGogprd8LOudXH53Q1Bs91MS3bJMzeupPTSCcKIa4RRAdCG+3lCf/r7xCDyR+3
-	E91Domf4=
-X-Gm-Gg: AZFdTZdsOu5c60lzL0BUy29w71yCTTd7L/Yf6AEedACYK59N+THv2WWfAqPcq02OzIC
-	ruDiD4RwUfm5YM89XlHiqpxaqdQGcl+0R9dxKLFpDOLr6MWsVDNCJxU6xBLZ0dHCd8KLUnFwT5x
-	8XX0ZfMl9+NnyEywVuAmFMp5O0PnZt9IBGRBmumdkvSI2dWuD18lwsQ1pZ9v3dUYWdjBIhmkfew
-	odnkQddJ7kJwJN9JpiZalRuoXrGDXWMNCvutH5zGLMhpAjlsI2TrQZGq5G143r9MSY65TinyZkF
-	my+OZ34VftSGEnh0OZaMWTHJ7VrwjzKpq2kXdQf7JFTJw7cco6zNKjEK2Ws9lEzaW0mZB1MApc/
-	RyRdUs6XNM4+bBGOPlxigB3bZjMO6/99g/CbfYKtQyLMIZyxTLRA9ZMj6YwAQGPSooM0QncHaAr
-	CN7qg/VTeJnuhiFuqWr6fVTjgVFuZ84E/tcejhO0iKEWF4SDOkvbBgiVZrLR41B2TvDTwksa5M/
-	/0Qr87nknaKI+o/E9eGP0G+ZeI0bNMpIPoc55/jYPTPVQBq1gCFpLSk8JWHecRZcOMMX8QiCVb0
-	GPmqVQAz8oTEy41uQyYVK8Q3uCZpTpAEfvHmB2FjXMpkVOOb/TlGtWxdT7fOrMNVphYsL1Uxe3T
-	hK0Wn5JDDjtUwV3YQuWLCH2fHX0kX5KpvZqsSiMOGl3HFpX61mo8JJGgxb3BLqatOeGwd
-X-Received: by 2002:a05:6870:b91:b0:447:1ceb:7cc6 with SMTP id 586e51a60fabf-50c8de33372mr1878308fac.15.1797529036995;
-        Thu, 17 Dec 2026 09:37:16 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506baa1732csm8090334fac.6.2026.12.17.09.37.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:37:16 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Josef Bacik <josef@bacik.io>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261217-b4-io-uring-iopoll-1-v1-1-cdbcaf0a04ff@bacik.io>
-References: <20261217-b4-io-uring-iopoll-1-v1-1-cdbcaf0a04ff@bacik.io>
-Subject: Re: [PATCH] io_uring/cancel: don't miss the last completion
-Message-Id: <179752903610.1987321.585320897891605326.b4-ty@b4>
-Date: Thu, 17 Dec 2026 10:37:16 -0700
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EyB22rbr
+ARC-Seal: i=1; a=rsa-sha256; t=1797528991; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=UtMqXNmSzLeM/j/m46o9gfZfgns6nlnGUFpkoqprGyvEQFoFMeRxkiAiUWYHxl3SnCruA+qoR+AxgYx5Mj6pRN7IIlivIlDIUSO8oT11OUJ0w5yT8nvT2UVNGTdlqtHmxcfwCkvaBwuRFUqRygofReJjvrC0aIdukksbuKxxaz4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797528991; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=8egt4d2ZedFzc9uTijdXFXp+gQ+EoSXFSvEWBwOOwBs=; 
+	b=R+MDwFJj3lwGFjDLfHU35DWdzf+vEZ7h5SwJncfYJ94Byzqgo4zUzuE867O3KD9maQctQnz5L7ZOPQlgG4D9+EpYLo6qfyfUphl0gOnnPKPDFc+NqJCst+Bm/m3r8MyFr9v7nJuP8iiRMfYssm7v7CNDlwtsq84wqBUCciP5YR0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=EyB22rbrAeVtp0dkFfEceWTjnWbBmOqHc6hga6GbSOJrXtQzjU2EtbLhqSAk6aPzsPhWyFWi39vQhSKvpO9CpbgXineydoY1rmAbynTWUBOd5RHMCymFH2cMr0xhrRjb2t0ktZIrzO4utF7XSa6oqMr/hZsKczreabDm/WLt0aZAnQUCN/AYPBnmOGTZ+Y8FLmMOVYuqlHPOc47WoYcThtp2ZnGKF6janKH91FNLEBwEDHYLzx+PkGZA9xLH0xIRmRT/bvqqplZT+Vn6DIznCeVSGq9PAR2EE0gqBx015z5crPS9wZQtCHSwRIt1wgJa70hZA4xirjCIvIn/DZcEEw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=8egt4d2ZedFzc9uTijdXFXp+gQ+EoSXFSvEWBwOOwBs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797528990513861.0814486302777;
+	Thu, 17 Dec 2026 09:36:30 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Date: Fri, 18 Dec 2026 01:35:35 +0800
+Subject: [PATCH v3 3/6] platform/x86: ideapad-laptop: Use switch statements
+ for battery extension properties
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,28 +62,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Message-Id: <20261218-ideapad-battery-temp-v3-3-b6f5feef30da@rong.moe>
+References: <20261218-ideapad-battery-temp-v3-0-b6f5feef30da@rong.moe>
+In-Reply-To: <20261218-ideapad-battery-temp-v3-0-b6f5feef30da@rong.moe>
+To: Ike Panhc <ikepanhc@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Sourajyoti Basak <wiz28@protonmail.com>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Rong Zhang <i@rong.moe>
+X-Mailer: b4 0.17-dev-106ec
+X-ZohoMailClient: External
 
-On Thu, 17 Dec 2026 16:54:49 +0000, Josef Bacik wrote:
-> If threads that share an IOPOLL ring exit with I/O running, one of them can
-> hang forever.
-> 
-> An exiting thread checks if it has any requests left, reads how many are in
-> flight, and then sleeps until that number changes.  With IOPOLL another
-> thread can complete its requests.  If that completes the last one right
-> between the check and the read, the number is already the final one.  It
-> never changes again, so nobody wakes the thread up.
-> 
-> [...]
+Refactor battery extension callbacks to match properties with switch
+statements, instead of assuming POWER_SUPPLY_PROP_CHARGE_TYPES as the
+only property. In this manner, we can add support for more properties
+later.
 
-Applied to for-7.5/io_uring, thanks!
+No functional change intended.
 
-[1/1] io_uring/cancel: don't miss the last completion
-      commit: 6a4bd313743bea55b703539123031f4f16b184aa
+Signed-off-by: Rong Zhang <i@rong.moe>
+---
+Changes in v2:
+- New patch.
+---
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 33 ++++++++++++++++++++--------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
-Best regards,
+diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
+index a038fe12391e..9e3366042292 100644
+--- a/drivers/platform/x86/lenovo/ideapad-laptop.c
++++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
+@@ -2504,7 +2504,12 @@ static int ideapad_psy_ext_set_prop(struct power_supply *psy, const struct power
+ {
+ 	struct ideapad_private *priv = ext_data;
+ 
+-	return ideapad_set_charge_types(priv, val->intval);
++	switch (psp) {
++	case POWER_SUPPLY_PROP_CHARGE_TYPES:
++		return ideapad_set_charge_types(priv, val->intval);
++	default:
++		return -EINVAL;
++	}
+ }
+ 
+ static int ideapad_get_charge_types(struct ideapad_private *priv, unsigned long result,
+@@ -2540,14 +2545,19 @@ static int ideapad_psy_ext_get_prop(struct power_supply *psy, const struct power
+ 	unsigned long result;
+ 	int err;
+ 
+-	scoped_guard(mutex, &priv->gbmd_sbmc_mutex) {
+-		err = eval_gbmd(priv->adev->handle, &result);
+-		if (err)
+-			return err;
+-	}
++	switch (psp) {
++	case POWER_SUPPLY_PROP_CHARGE_TYPES:
++		scoped_guard(mutex, &priv->gbmd_sbmc_mutex) {
++			err = eval_gbmd(priv->adev->handle, &result);
++			if (err)
++				return err;
++		}
+ 
+-	return ideapad_get_charge_types(priv, result,
+-					(enum power_supply_charge_type *)&val->intval);
++		return ideapad_get_charge_types(priv, result,
++						(enum power_supply_charge_type *)&val->intval);
++	default:
++		return -EINVAL;
++	}
+ }
+ 
+ static int ideapad_psy_prop_is_writeable(struct power_supply *psy,
+@@ -2555,7 +2565,12 @@ static int ideapad_psy_prop_is_writeable(struct power_supply *psy,
+ 					 void *data,
+ 					 enum power_supply_property psp)
+ {
+-	return true;
++	switch (psp) {
++	case POWER_SUPPLY_PROP_CHARGE_TYPES:
++		return true;
++	default:
++		return false;
++	}
+ }
+ 
+ static const enum power_supply_property ideapad_power_supply_props[] = {
+
 -- 
-Jens Axboe
-
-
+2.55.0
 
