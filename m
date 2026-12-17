@@ -1,73 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500292;
-	b=1J3rEFtJi6fp4ZfTs3lzJ3aNUrn+w+gyIS75bY4wBSdIuHu1SzJUg05snM5boY67GT4n
-	 TWGIstobh4kSfDXnY7CYWg3ZlX9AZ4qoXouLCPABsZ5Pb5qQhiUeJu+KVt3hyNvMfOeJv
-	 ir7m5YJ5swcyOZ0Jiw3TjeT+c/3GL6g5AQBHqK+pn0jGuKDcyPE3T/4wmBJYabRflBcfm
-	 4iMkQGRez3/M8fGQS3e+DZPVwogGqigMGDVwX68JUl3S91v6Z+MKKZnwi1uoGavBsIn0Q
-	 rR3UAArcWcvL/i5YD50ptBQbiturY6wZRFKJll4w21B6w+3k9AWRLjXZJpY/0CyPHgA==
+	t=1797500424;
+	b=mVla70BCDxLSfm0GYX9Fih6Zg3HCqLId6krJIi3sYTyU5nMzpax4R9naz3njjiYZt32E
+	 ChMlLvJhsXkxVDUIiDDmiwI4XdWIzBCH4ysFxzSbp++27bLn5s6IpES3WMLIVUUuIL/oB
+	 3a36t/AyUu8Fm3NgKptdnxvQaP8FWIYMQc8xtjwA0Kdc4IKSJZ4BkyTEpNojnKZVPFzSY
+	 z4bQZ3yJIkBHpsMEDWpqFlypmkdQE8iyzGNqBxIFM/lmh0B+LQacB6lkfxxWT4tHTK67O
+	 dowD6ryTMifOFrPnkSfntKdOLOX5NMSgNrxeYMXJy+KYEIE6DcJ5Mn24ActjnXDFphA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500292;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=Fh54xNkXe+S8UmXX1YY0vy058f0Hfet4Ht8t/HC4hRs=;
-	b=iEoRs4LHdhVVS7pdVy3uIuX5wUFd4aU/xxWnWlMIDR4JallDSTDZcz1qgYlFvY/KZX6B
-	 7nQQqirmv6J9ZJSSTgL06F0XjID6uxGvDjuMnT1zS+VvHq8hbIBO0qbvGUhTuaGYOzHK/
-	 9d5QL0RF/afGw9l4YcAMiUSwOiV4F0+kVTzDjrCP6RNRu1pY5iaXikicUSm9Xbipuhusy
-	 QgasQiBwmsLSyB1kebWyjwC5zug19M11bd+aZs3V0RqsSMIwyKfvqHkyIbQ6VpdoB5p7F
-	 4Hc8DdAM3tsyQDa152jflAaQlf/TI+wEuKys0L/NjwHsPys9LMRCQNTqS5SO3IBkxtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500424;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6+r0TBbbh9QSmwDOO+BUdlug2MqovRxRfeiFos3y5iM=;
+	b=4X6Nm3DHvTwVjEJyLJAlKbOtd0lcl3xrVUiXMKMnMv93KRaIJBUV/K+IuwEaA1HAhe3p
+	 2jD4acH2CSjAccCBgiS+zEFl4MtqVOGEGabvWoNZHCbz63iNZdu3kucXXO32QCLRjAkEU
+	 gfbnkk4QJaVtPXymBiLhI60qQgV7ARvO8kl0IUUpgGhbJvfH4TFLdXB7UW92AfGPoe7rn
+	 vGDVQajmD5CM0TPvYq4MStYyE4/rHFjEqWCwRnZBbwdttOxMJYxdNojVhMAtZuKzUsEZd
+	 LcUXKQ4Vv+TBrWISQK8u2D/OPVxj8zq+1aiAMWe1qSSyRHGiSDMu+wyTnWANqSzSEnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6YdG7N3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSn22ED5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAB5606A31D;
-	Thu, 17 Dec 2026 09:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3799606A31D;
+	Thu, 17 Dec 2026 09:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6YdG7N3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CF5D1F00936;
-	Thu, 17 Dec 2026 09:38:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSn22ED5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 112C01F01566;
+	Thu, 17 Dec 2026 09:40:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500292;
-	bh=Fh54xNkXe+S8UmXX1YY0vy058f0Hfet4Ht8t/HC4hRs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=E6YdG7N3epUpRxP7Iu1MxPqNGdu1nDxQ+BEFhymoza+Z+kpl8BTmGeOtA7WQsX50P
-	 VhoPCFfU4ZBF0PRSp7IlR6LSmkbMfPGba4vBeNPR37NOZNFMzJdjatVKdesHTfy+aZ
-	 xsBjY/sjDGSoJUzC8EAWvbA5dqSoUx6L01SPsq8si/dReClCTDmryI++9/eF8U7aiS
-	 rzy2e+XmhksHMGF6O4N24GaT2N+KF/oALzGMtyFPpnfQgIfnU1WI2l/u6icESn0ZSm
-	 WbFOfkvxSb+26mzEdsBNiqsYbcCBJsDDeFQeHEby0bkl8XZiThb6paDnGlFDAyH/tk
-	 +PoOA8XK695Xw==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xe7wA-0000000CXfX-0QqT;
-	Thu, 17 Dec 2026 09:38:10 +0000
-Date: Thu, 17 Dec 2026 09:38:09 +0000
-Message-ID: <86zeu4tfge.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Mayank Rungta <mrungta@google.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Douglas Anderson <dianders@chromium.org>
-Subject: Re: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against concurrent affinity updates
-In-Reply-To: <20261216182337.2106581-2-mrungta@google.com>
-References: <20261216182337.2106581-1-mrungta@google.com>
-	<20261216182337.2106581-2-mrungta@google.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1797500424;
+	bh=6+r0TBbbh9QSmwDOO+BUdlug2MqovRxRfeiFos3y5iM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LSn22ED5OMmuOv5jrZ4NBXAARzyuELC6bUA1DK8BU+/iE3AQbQ/2uG74iduXMaFbv
+	 6PrGc7+wJ3tDGszX8Kq3vdZaPLHA4mJstruiRtcsoBAfEl6gMdiNTwmQLvVYePeM+n
+	 uPOquWewocdgnBlVxzNiu5Lkom3os0TIDWktd9FMfSBF+83ghT4KOrxInCuo+g2M36
+	 MIpiPlscY92M6E22q+bs76m91gNb7xcfMtokJf/vq8B+OhD6B+b+ubg9a8x0mNLWRl
+	 /pD3xYVyGYCA/s8AiCCJzcjSPWqNuPl+3XZE3rFTiB8OvpY85YoQ9jum7A0LYcRcaq
+	 5kRZbrWN9PFXw==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xe7yG-0000000CoQs-37Qu;
+	Thu, 17 Dec 2026 10:40:20 +0100
+Date: Thu, 17 Dec 2026 10:40:20 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 04/19] USB: serial: Register USB drivers with their
+ owning module
+Message-ID: <ayOuBBTcI6lHeOFy@hovoldconsulting.com>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,119 +86,29 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: mrungta@google.com, tglx@kernel.org, radu@rendec.net, wim@linux-watchdog.org, linux@roeck-us.net, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, konrad.dybcio@oss.qualcomm.com, dianders@chromium.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
 
-On Wed, 16 Dec 2026 18:23:33 +0000,
-Mayank Rungta <mrungta@google.com> wrote:
+On Wed, Dec 16, 2026 at 06:55:24PM +0200, Leon Romanovsky wrote:
+> From: Leon Romanovsky <leonro@nvidia.com>
 > 
-> In preparation for allowing global SPIs to be requested as NMIs without
-> requiring IRQF_PERCPU or forcing IRQF_NOBALANCING, GICv3 NMI EOI needs
-> to be safe against concurrent affinity updates on another CPU while
-> handle_fasteoi_nmi() runs without desc->lock.
+> The USB-serial core allocates each USB driver on behalf of its serial
+> module, which deregisters and frees it during module exit. Registering
+> through usb_register() instead identifies the USB-serial core as its
+> owner, so a module reference does not retain the driver's allocation.
 > 
-> AI-assisted patch review (Sashiko) flagged two theoretical races by
-> code inspection that would only be exposed if a global SPI NMI is
-> moved across CPUs:
-> 
-> - On GIC-700 silicon affected by erratum 2941627, reading
->   effective_affinity locklessly in gic_arm64_erratum_2941627_needed()
->   could race with gic_set_affinity() and skip the required
->   GICD_ICACTIVER deactivation.
-> - Reading immutable flags in state_use_accessors (irqd_is_per_cpu(),
->   irqd_is_forwarded_to_vcpu()) during NMI EOI could race under KCSAN
->   with concurrent updates to sibling bits (such as IRQD_AFFINITY_SET)
->   under desc->lock.
+> Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> Keep the module name separate from the USB driver name so built-in drivers
+> also link to the correct module.
 
-Why aren't these annotations placed in the helpers instead, rather
-than individual drivers? If they are deemed safe when the lock isn't
-held, this must be true in *any* case, and therefore the helpers
-themselves that should take care of it.
+I'd still prefer a mention somewhere that this is not an issue today as
+nothing takes a reference to the usb driver owner currently.
+ 
+> Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 
-> 
-> To address these, unconditionally take the erratum 2941627 deactivation
-> path for non-per-CPU SPI/ESPI interrupts in NMI context, and wrap the
-> immutable flag reads in NMI EOI with data_race().
-> 
-> Signed-off-by: Mayank Rungta <mrungta@google.com>
-> ---
-> Note that this issue was found solely by AI-assisted code inspection
-> and has not been observed in practice. I do not have GIC-700 hardware
-> to test erratum 2941627, could not reproduce the KCSAN warning under
-> stress testing on SC7180/GICv3, and have not seen any problems running
-> the qcom-wdt driver without this patch.
+But since Greg has already picked these and the change itself is fine:
 
-You don't have a QC machine based on X1 or X2? I'm... surprised.
-
-> 
-> I am not deeply familiar with the GIC-700 erratum internals, so I am
-> including this out of caution and deferring to the irqchip maintainers'
-> expertise on whether it is actually needed. Please let me know if it
-> would be better to drop this patch.
-> 
->  drivers/irqchip/irq-gic-v3.c | 22 ++++++++++++++--------
->  1 file changed, 14 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
-> index 94873646d46..ab7c7a6e384 100644
-> --- a/drivers/irqchip/irq-gic-v3.c
-> +++ b/drivers/irqchip/irq-gic-v3.c
-> @@ -660,13 +660,17 @@ static bool gic_arm64_erratum_2941627_needed(struct irq_data *d)
->  	range = get_intid_range(d);
->  
->  	/*
-> -	 * The workaround is needed if the IRQ is an SPI and
-> -	 * the target cpu is different from the one we are
-> -	 * executing on.
-> +	 * The workaround is needed if the IRQ is an SPI and the target CPU is
-> +	 * different from the one we are executing on. Because handle_fasteoi_nmi()
-> +	 * invokes EOI without desc->lock, a migratable (non-per-CPU) SPI NMI can
-> +	 * race with gic_set_affinity(); always apply the workaround in that case
-> +	 * to avoid reading effective_affinity locklessly (IRQD_PER_CPU is
-> +	 * immutable while active).
->  	 */
->  	return (range == SPI_RANGE || range == ESPI_RANGE) &&
-> -		!cpumask_test_cpu(raw_smp_processor_id(),
-> -				  irq_data_get_effective_affinity_mask(d));
-> +		((in_nmi() && !data_race(irqd_is_per_cpu(d))) ||
-> +		 !cpumask_test_cpu(raw_smp_processor_id(),
-> +				   irq_data_get_effective_affinity_mask(d)));
-
-I don't really see what the irqd_is_per_cpu() check buys us. NMIs are
-rare and few, SPI NMIs are almost non-existent, and those that would
-eventually be global are a count of exactly *one*.
-
-Please keep things simple.
-
->  }
->  
->  static void gic_eoi_irq(struct irq_data *d)
-> @@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
->  static void gic_eoimode1_eoi_irq(struct irq_data *d)
->  {
->  	/*
-> -	 * No need to deactivate an LPI, or an interrupt that
-> -	 * is getting forwarded to a vcpu.
-> +	 * No need to deactivate an LPI, or an interrupt that is getting
-> +	 * forwarded to a vcpu. Use data_race() because handle_fasteoi_nmi()
-> +	 * runs EOI without desc->lock while sibling state bits may update
-> +	 * concurrently (e.g. during affinity migration).
->  	 */
-> -	if (irqd_to_hwirq(d) >= 8192 || irqd_is_forwarded_to_vcpu(d))
-> +	if (irqd_to_hwirq(d) >= 8192 || data_race(irqd_is_forwarded_to_vcpu(d)))
->  		return;
-
-As I said above, I don't think this belongs here. Either the helpers
-are always safe and the annotation belongs to the helper, or this
-isn't safe at all.
-
-Thanks,
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
+Acked-by: Johan Hovold <johan@kernel.org>
