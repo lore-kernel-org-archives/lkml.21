@@ -1,76 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530773;
-	b=1Ipy218cneaXAJ/ncPJfqTlJhBe58J2GXeDuvLlwkYUwIJKf4gJjm02OSpx9M+GbAiq0
-	 Kj59gUvFZRlpst4pkUkevCHoJaXp4ct6Z7qJQdZhgOdAFfM/zwW9MEz1kOREOLZ5Ll7GQ
-	 Tnd0TcEUmMRwwbltSKax3Q+nnEhXuu3PWIu8MUSy9b+wzkToymR8TXUf9ulXrTQSt+qJB
-	 63IKsW+4W4D12nYPzAMO6Iah6uHf8zWQWVD9ARk1xpMT9z55rjvENXDaZO/AimWWAiyjz
-	 T1pHSh16VUj8ok2NGpW7TNBZl6tzzvHrChSxgpHeLMqBL/u6G0lhqern4eMhIcHH1Tg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530773;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
-	b=OvRUkmNBzlk3JhIUAKRnrhGvpCiIjSvdAuZe1fTVMUuHezTPMG9b5mBURcHcpP5P+lxY
-	 aJFeUs+M3E8aNFS+dYLEfU72wrtTFAvkFJunrw5zV3Zc2UuqUt+eMrET9/sKcs2nhsrEW
-	 GXJx5f5cXv/Gl3SIFiwvyRcD1XrTIRbC6moWkNhG9EHLYRGjXONcXMucWSDOXK9xipU5z
-	 vOqOiSBLKw318fazLE9sIJsPiCkWizdLMqJSLL8d90dqVBK2VD+kiRwIImpBrV1izt6aj
-	 LNwqgvZB7X+vv0M4AQkecGxHz1zeCQcLqeT6gnqMkKC+QlBpBE3HYQJWs5/2gsGQq+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797530798;
+	b=QB40RtIUGbuLr62SvpnwP/jEZSAT2P9m6IpO4TDK9NCsvu0N5AcFDyZIeFq13mSBj00z
+	 ufHdQPKKts8GuUEEQHdcMyoiEb6tWoFS0RjfeS2RrC9fv6JDvkm96MBnJvotRjAYTKuUB
+	 VbJdN4osEQmbct6EDh24wFF7CZj9N9DdwpRJ9BEuN2jTm5iMagtOoDpihTcW89cWWzvj7
+	 LixycIvpLrYzIQXs0W4p3u7o3yi+CKbGaSTB+s+b61m9E79EqDgl5NBH65qaZDex29ab/
+	 GP0s8CxzGXutVr27qDBqnfrq85L23KCfeUovPBF7WJOjnlPPyFi7RafHB2RjK9Ih5XA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530798;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pysP6It1IxWI0uAsegfzrpGPE5k3QJK440nEeuNIfoQ=;
+	b=4/78aAEwEyyFLTPzDoQ/bOCnKuHTzRflTJTzIqWbKNQzlzy/o09fo7aRVqCZothsa/D6
+	 1a8SXWtpXJ5z/pQdeJ4s3EjRhsmPijoPMOHbbch64qZvfpNTiEb6l2gM/laLV4A1jV0Si
+	 QNsjkssaKQylkmYDrZKaOt2DelzXkX1bObVSPLNd0WZE5TaGZY14jmzneCgLcl5WYkXXX
+	 dRz2MGoruN/aTGdlOFk0KGHVXwP/90BBzqRlJu6IPsgStVgxgJPOcLWyYfwdv5CHHLKY1
+	 mv9Fh2OLFhRMEbx/d0X3g+zQitnUDD8AddU1FmVulhEy2fosW+YF3PX5vlb//Ei3+bA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pi8ADVNQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.30
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012030.outbound.protection.outlook.com [40.107.200.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2357B606A32C
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:06:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2357B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451E5606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:06:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 451E5606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce1abe80f8bso977974a12.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:06:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797530772; x=1798135572; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
-        b=OOMaMBZOPSxngmLPFHumfBSpSli+wfNwBv11AlRygJoCtfQMZyAARWeqK++72VrBwH
-         mX5ysuyrHirD/2zOhWGo7UEJFKvd6UuvZClZRLedhZEt2aXANMo2KJOoGtN/q6IKwGpk
-         NM7Vy39jHG9QPXwrYUd6S8QvYb2FEIjkNpklw+GqTrLWsRw0km2xxVhEI8meTmoKCcxg
-         xTcVCHycAjC7fLLvCtPyfrLoHpxu0h2qXy0n0PTdAgDSJ44mov1H6oalBRqy/GnlYaaW
-         CEy2duoYaGOjANejmzZ/sK5qYgZAHKkmIFG6f1klAbtcRkOExGse9YI6QszkI6FJsbDq
-         gRcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530772; x=1798135572;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
-        b=uNbL3Fk1KfH2YwqsaFxQM+tCmIjWwSLWMKWaPYQTFbTn0B0OIBpc7ABFFIvUH15cmM
-         iS5PvVX1HSpnu7zQd9zlzze0baw6zH2r+L72yEQuTqXjsu+jP/zSNdZ5r3XhX85zR8EW
-         ixbFb4zNRmP31uZzxqtkNHY5o2G+9/XF6YgZwuFfvv05j3yp0GdN38yUry/y6jCUVUBM
-         vk2VyMQwlWE8FNpC2w8VsgGcOD48jrwqQCYR/W+CqCSwZ+cr4eEyfn6agrD60JtO+TUO
-         v0YYQW+52Y91r84IVbJtMsSHOf85uZno8ZG5auNs1gIyLsffwcMBbOqm+aQinuq4LlVl
-         vt4w==
-X-Forwarded-Encrypted: i=1; AL+hErFYyILZCPi35vjJ0upXIYHGTtJcA0MGS83r2G3xEfQrtg8T/I6HQjKMAiR295eCdAWdPriCfDsnkoJv1Q0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3WYIkrMPF+ZQgQluqiS3Mt1mvp3M8BH3WsDIny4ejEHAyHR8C
-	+CxkB5IBbgoPrratRIi3TinFSOos6785cHIM777Y12migYdaATbZMmI26GTS7i2y70vsKLHDaJg
-	enj5irwac3KZn/SljedHKdcMPhXHeBYzFSQ==
-X-Received: from pgcle14-n1.prod.google.com ([2002:a05:6a02:8b8e:10b0:ce1:47f7:7b69])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:10d1:b0:42a:1e17:e659 with SMTP id adf61e73a8af0-42a1e17e71amr2814917637.44.1797530772229;
- Thu, 17 Dec 2026 10:06:12 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:06:11 +0000
-In-Reply-To: <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pi8ADVNQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=U0lm7tRWhxBQL01/hYBSjGevfUWkGKvhwSjolvAfllszL5bACKgttsRZ86VrLZbAXH98WgGAU5jIeh4ffYcXHrbT9F0MMjdG0eMuF92u2HuUGAAcW49nukmzpEr9LGZbsHxKunLFV5IFCndBM1/cPz4MsjFkWL4u2vsR1TLUINXsx9fUupm7UuCZgc/t0+ES/UUcPgGetmGdGL93YB5zka3oKAncXJ7VHD7e99zYeXRJAPUI19OC/3aHcH/CjAg3PzqFcV86vbhk/7Dda+hy8XF0YtZN1iU8e1NTfKoUSRhRcDGCWpf+Uv9+p68hbiDl1pZ2Xi0kkuKZjg+FoW/Pkg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pysP6It1IxWI0uAsegfzrpGPE5k3QJK440nEeuNIfoQ=;
+ b=Ur+ZEIJQD/YdQ+O77b8ezXyWS5VZcCkOi2lNtpsRV+9PA5/v51k+iJYFBcYb1t1IOKtTQIASUx/l24F+aixbrGDNqCOChl2rJEzlvkWHj+Ecpme+iTq6iVdH+YFtJISx2Lo2p22V2L/1Y9wo3OpAXBdWOlCCo1m0ogKbQY01tLldtZH/LC9l2lqZYLiGeQdVNhSVyb49KqVpYGDv33/feiMzV5tQSCu7do2IwVvTxhGpT+vmsGsblRDGU2VVbCpMCXjgLblGpFLAkv9LxhuxE6D/CgpWFs8EVaWaUitNTTXh/asMRFEs0mhHTxKOggmI70siY+1uF72AcqO7Xl2XeQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.118.233) smtp.rcpttodomain=arm.com smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pysP6It1IxWI0uAsegfzrpGPE5k3QJK440nEeuNIfoQ=;
+ b=pi8ADVNQL7cNS8+WK8ZM4JYg91jGZX+eenrFfZpWEhSVwrx58x22e6zpZ3UjtaLfF1HTL8jl9EhTcRAOQW4E88AjBsFNxfS3MpZ6RKVEp+CXYzaOobvsvimo5i/Uyu8SNgJ+ux7GfXacjX9x9F4fUCONxRXj5KylaoTXoAd+CPiHxYF355+aaYcm/Jf5y+ryWa0n36dqaxJE7IGbh5h5Slhi+l+dA4JXANLtuG/11qmEfNJzbJTE93zZnHzKkNEAo72iG6js7il98CDX199Leb5K+0z1LRKKCAEGe3hFnfVARZFj8O8E6cunB5byJcNUcsf0k/yjoQqaan6wGd/4LQ==
+Received: from MW4PR03CA0244.namprd03.prod.outlook.com (2603:10b6:303:b4::9)
+ by PH7PR12MB6980.namprd12.prod.outlook.com (2603:10b6:510:1ba::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Thu, 17 Dec
+ 2026 18:06:14 +0000
+Received: from SJ1PEPF000037BB.namprd05.prod.outlook.com
+ (2603:10b6:303:b4:cafe::af) by MW4PR03CA0244.outlook.office365.com
+ (2603:10b6:303:b4::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 18:06:13 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.118.233) by
+ SJ1PEPF000037BB.mail.protection.outlook.com (10.167.244.202) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:06:13 +0000
+Received: from drhqmail203.nvidia.com (10.126.190.182) by mail.nvidia.com
+ (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 10:05:48 -0800
+Received: from drhqmail201.nvidia.com (10.126.190.180) by
+ drhqmail203.nvidia.com (10.126.190.182) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 10:05:48 -0800
+Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.126.190.180)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
+ Transport; Thu, 17 Dec 2026 10:05:46 -0800
+Date: Thu, 17 Dec 2026 10:05:44 -0800
+From: Nicolin Chen <nicolinc@nvidia.com>
+To: Robin Murphy <robin.murphy@arm.com>
+CC: Jason Gunthorpe <jgg@nvidia.com>, <joro@8bytes.org>, Will Deacon
+	<will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, <aneesh.kumar@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, Pranjal Shrivastava <praan@google.com>,
+	Mostafa Saleh <smostafa@google.com>, <linux-kernel@vger.kernel.org>,
+	<iommu@lists.linux.dev>, <driver-core@lists.linux.dev>, Sonang Patel
+	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+	<shameerali.kolothum.thodi@huawei.com>
+Subject: Re: [PATCH v4 5/6] iommu: Use the blocking domain for a bypassed
+ confidential vIOMMU
+Message-ID: <ayQkeLl7AtvjEy2e@nvidia.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <940a7b791a0dd92686f885e0ade80cc75f9a9a58.1796069375.git.nicolinc@nvidia.com>
+ <179675319894.947151.6138163221081549696.b4-review@b4>
+ <13fb5b58-1945-4c4d-9b68-0dd6d048405e@arm.com>
+ <20261211203448.GA3108195@nvidia.com>
+ <axx1rksrpuHf7Yg8@nvidia.com>
+ <e68352b9-7f0e-406f-80c2-680a239a9839@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,44 +127,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
- <sashiko-outbox-274606@kernel.org> <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217180611.1137866-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime resume
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
-	Lyude Paul <lyude.paul@maintainer.cc>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
-	John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <e68352b9-7f0e-406f-80c2-680a239a9839@arm.com>
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037BB:EE_|PH7PR12MB6980:EE_
+X-MS-Office365-Filtering-Correlation-Id: 163127bb-522c-4f40-cd71-08df5c686fd8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|376014|7416014|1800799024|22082099003|18002099003|261026121527099003|10067099003|261021135927099003|261009223027099003|261102123227099003|261021121427099003|56012099006|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	mo1tFPZsiBW1t+m5Jqrk3uOTiWTn4BezLx9tD4b6yoWfK8NwgTEKNtJoxqpB7uFLixpj2PIiAhK87g+iC+a6ZmdjUIpwtQJy7GACEzX2B3qnw2f9OLu+t8Pb7Mtsj8v5ATJp06T+WEFDR1K/rB5DD8S5QTsP7Lw5MGjHtvEgdeKMhXVKi+5SHT2kmdbd9aI1Qudea88p7CCgRUgifg2jxzPtiURnYgvWj2cwFYeztYKTKITgU7/BAF01X2eiylNFJL9U9FO1et9nNtJ4qGlXA3ICiqR/4Do8QV6ixAuWhiC/yQWn3ShK87qmjRBYOaFDsNqtQXbyv0WGgw/CBQGyYBvC30MYoUgBmBg1Y2PZ0X65gL5kvgqExagDrTTCoobSlfcfCvTRa8gYk+SsVB3S/1rpXwPlEYYUHDFQ3Ok/Kme/078sMjqfrLqOcfQEW0N54vjwg/ZaZdKtsKacSz9hrBWxWLsfDNeBIHj9Cl/DoQhAD1R8Dgcj8WhKsrZTbY5xSy2+nMzINAnHNrb8eZebm5lv5xa9qXhnRcVAu2o/z24y569rVIZ0fifRbrYNWF3cKf838HwtFAN56cLnFY/0XrriUccS+CBrmiJsKLjFotGYJ0/6YqDVCw/jpR5j6AxRi9Qs56Y9Ne2OgFWMMhf7t+VlUgNfQ7Rh153ennOxzdSNL86gfHHTXDkFZPdxgYIJVFgBfuYOvQFb6kC3vHRVOQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(376014)(7416014)(1800799024)(22082099003)(18002099003)(261026121527099003)(10067099003)(261021135927099003)(261009223027099003)(261102123227099003)(261021121427099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	jHa/ceqR8ptethaHjnpL6S0nFixtezKUpjwZM5aufj7cEkB9JluSQDeNKgv+4qDD3+H9CxdHbNymRaptPjm5sMA4A2bskb08dTMArJWC0r/yrKi/IGDGMWMgsPCCkxHwHR5TMfOFMgQtf45Ld5rrIcX4kXdzQ5B8GDsBrzXec9OEByEHl8k6axXRPySuNjzL0Lc/Vbr7qTGYn8D13o6uo6D4w4kwzfWFoLvfnucYE9O8Xzyjg3fLE6UoQ3Y+TLwTKY+3b6RrIH0L01aWb9ZmrFuJUzNByaYjnxzzlWapaCUJRvzYwtGSJiyJHNIRs5+GQ48wBgTiyG+ZzMdsdqRicYmbutUpoElvSiSV01bnRq5Mugv42aCLM62Lo6IJTDmVvz9GRSELFKOXcnh7xK0Gpnd8E+h3AnB9FnFynitLfZktTjF9eaUWwdtTRKkZtDlb
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:06:13.2405
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 163127bb-522c-4f40-cd71-08df5c686fd8
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037BB.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6980
 
-Hey Ryan,
+On Wed, Dec 16, 2026 at 04:06:12PM +0000, Robin Murphy wrote:
+> On 11/12/2026 10:14 pm, Nicolin Chen wrote:
+> > In that case, maybe arm_smmu_rmr_install_bypass_ste() should error
+> > out for T=1 vSMMU, instead of silently skipping?
+> 
+> Yes, that is where I believe we should start from, at least. If we're
+> booting up our confidential environment and find we're being told "oh hey
+> here's this unidentified device you didn't necessarily ask for and by the
+> way you must give it uninterrupted access to all your private memory at all
+> times", does it really seem like a good idea to blindly accept that?
 
-On Thu, 17 Dec 2026 09:01:55 -0600, Ryan Brue wrote:
-> Both are valid, thanks. v2 will hold a runtime PM reference until the=20
-> work item has run, flush it in pcie_pme_suspend(), and only clear=20
-> port->pme_poll if the port=E2=80=99s own PME Status was set.
+OK. I added a check before rsi_arch_dev_activate() so such a case
+wouldn't be allowed to activate the vSMMU at all.
 
-Instead of scheduling data->work and downgrading the spurious-interrupt
-pci_info() globally, clearing PCI_EXP_RTSTA_PME synchronously in
-pcie_pme_runtime_resume() under data->lock (with spin_lock_irq) might
-be cleaner.
++static bool arm_smmu_has_rmr(struct arm_smmu_device *smmu)
++{
++       struct list_head rmr_list;
++       bool has_rmr;
++
++       INIT_LIST_HEAD(&rmr_list);
++       iort_get_rmr_sids(dev_fwnode(smmu->dev), &rmr_list);
++       has_rmr = !list_empty(&rmr_list);
++       iort_put_rmr_sids(dev_fwnode(smmu->dev), &rmr_list);
++
++       return has_rmr;
++}
+[...]
++static int arm_smmu_probe_realm_vsmmu(struct arm_smmu_device *smmu,
++                                     const struct resource *res)
++{
+[...]
++       /*
++        * An RMR describes DMA that goes on from boot into the OS. Only T=0 DMA
++        * can do that, but a Realm SMMU only translates T=1 DMA. So an RMR on a
++        * Realm SMMU is a firmware bug. Reject the SMMU.
++        */
++       if (arm_smmu_has_rmr(smmu)) {
++               dev_err(dev, FW_BUG "RMR found on a Realm SMMU\n");
++               return -EINVAL;
++       }
 
-pci_pm_default_resume() has already cleared the port's PMCSR.PME_Status
-and pci_pm_bridge_power_up_actions() has already resumed subordinate, so
-pcie_pme_handle_request() ends up walking an active bus for nothing and
-still shouldn't clear port->pme_poll when no IRQ fired. Clearing
-RTSTA_PME directly avoids the pcie_pme_suspend()/D3cold races, keeps
-pme_poll intact, and lets hardware raise any PME Pending event via a
-normal IRQ.
-
-Thanks,
-Priyank
+Thanks
+Nicolin
