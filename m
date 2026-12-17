@@ -1,105 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502035;
-	b=YpxRcfXIXmnWjlAw/S4A1HksTg8h4/nEEJes7Ke/gUDz3XypomyvbCNSOJ1LZSQSnTx1
-	 HY+KDqv2i12ZUUkAXxrNuVE4UY/S5zmVSEi74r4gX/0EsWBU5ex4YiSG4LEs3n1pQlsXi
-	 l+gLU3dmhuOhnaqBZCZPfF0gfxPWg6QKP2Ojl/5HQxsvsYwq6hgFJopRMir2lvvvuGwin
-	 t0tltv96NqQ67rA5w1w6+/2rECxR6XEXYqFOmmKlreG9Vf4cgTk6k0E3bi3f7duz7orF5
-	 0WhK9K8UoENjFiHkqZXbVNxPOirZEV2/MXWwO6uVDaEjAp1aH1Kwv+v8SC98fPK5UBQ==
+	t=1797502056;
+	b=nu7m0fhR8FgfZJG4x2BH5uwjk6/zTdu0JLgdi0gloHs/3m68e7YdY/yQOuOQX/RZZsXu
+	 Dl6Yb6jEmHDp7fk0qlAw++1PdxoszKRYvlVs69hNHQAWBnSVQp3mIqCk26J7LZdnG7a1m
+	 DT6fQNj/MeJu/QbMb8F1Y173dxd+BPuYvE73S/PMonFZ91WJ6PFQ8WhmWOUPQc+BvIh7C
+	 csrw7d1/dBmTudsQukHHJ7vWnEYD+EBjL9AIklisGRgXs/f7ZqN8P8GQC76amd+AnVWjv
+	 WiVfV80Xy31vrKupNEIA2uBEsiSK9sFPNkW2C1/MYGTDJ2Sw0LKzS6q8o+n4l3cIIlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502035;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0xVbGG6ok/UVQ0IbLuu7DBwoRZuzu/NAxPUh7Q0GT4I=;
-	b=uW4/hJjJ2qhb3rJQwylyfSPkrMbn6qmys8iYxtoqFGy0K+tiQPItv8nIdT8gq3fnf9sL
-	 F9kcf9FsO3SE8WEBIhIQP5dliCVLEJRCDwMVTy1b0lvduww1iSEl3QB+XrkbbSfasEIfE
-	 8WllHLBglTmACBmQY5cXmGQ0y23NrVqZnMyk3TaiyDqFUkqSTdnfs4EQsm+Jjo/qLt+QM
-	 VKOC0xpjvkA0bTSp9mR8HWa4wv6EU0ExLliL5ZpJQXCrw90qISAJnSVg2bntA9kU57ExS
-	 LqgxlMFM0RpoDrACvuRCfdySyOq3aYB2ADCAecsz/NKg5p5BIrmBMfH6jP1bnJB0fVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502056;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=58CHBvapB9Kxu1JhqYGCNMDu6oBWy/76UQ/IFw9KsuQ=;
+	b=qmUk3R/owhRpaTWBbHeVr7niVdLVzn9ty+ODQ5WvavTjjy+1HEVDKL9gqQ6ndHLoUuD7
+	 29hronih9KBMBL2nFJMPkYaLRWYjqiANJmHYqM8xS5M/HyBXTRF6gqlO7Eh3IYBu5dJaX
+	 fa9XN7YOqs1X/uk+viHHn8AQS3cz29yrRz1fhTw/x1yABAQr9eeltuNTvH+HCNKYKdNUp
+	 usfb9GvvxyH5CmSFJnTaMNu8UsQUqb2vHufQegjdOCVoEoi14H4NtXyZD6MwRNIv+SqXE
+	 fRsdWkvwV38Yja+gSKuTWtwSIVn5wD97fR4YRUfakyoZ7TGxM0B5oHsQqOHSwAUlGlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEIJcHkX;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDDF606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCDDF606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pi63OpJX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91363606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91363606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEIJcHkX
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b413997581so294659a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 02:07:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797502034; x=1798106834; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0xVbGG6ok/UVQ0IbLuu7DBwoRZuzu/NAxPUh7Q0GT4I=;
-        b=KEIJcHkXeWGvBkZ+v0T9fYymdv8dEtpF19o0y8tnVMpWddJYoOC5NgfUb4AhtIBn1A
-         ueDHzbNNoO3gyVW0X9ai36YR+tQlY3uKN3rGMmDzUuWcpthrT9HmA5wSDm2Qtj9zLyvL
-         S7tEynXN9+JU3rZtPfxUERIXPzdyxh/xEqSKtf5/SDDDHR9O5w2P0NsBStWS9VNSAbdO
-         BUN2IZmE36tb+dhMm6MHxazCD7SSUBv5MwnLPNitRcOtfWxYym61Z4rgm0mBAI1Dm6T2
-         7OmcXXqw02XdRkj1WZsxCu14eKO1bss9DvQrGkfTIh5N8A2BWXfLPC8VgeDPqHjJT8QE
-         zEqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502034; x=1798106834;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0xVbGG6ok/UVQ0IbLuu7DBwoRZuzu/NAxPUh7Q0GT4I=;
-        b=Pi8CB9YRl31YhS3TPzdDJaJB0TS9sdKNIFUyGNlChScKdgecijbzrRPSlZqnzKVWIx
-         p7WAi7s0NlbdvqWrMOzweIjrwTX78D/vbpRxDXVJwrRHJpqLEic8T/8JL1w9aST7/H7g
-         YS4LXAaA1GIz6c37pIiVEN9yW09CcyJzxTMC24FFur/JouHEJbsRt1WdI0tHWa3fUd5S
-         +cUxL6TlKCfxiaYT4l5VtCbJwfATMiSz7L8Jfnm/bMeZjd3Td3KmEfZBFEv055s1Th4i
-         1Qo25y6JPBPIvdBUWT2QKzpS4kzdNgMNROtX7mQstLkWwpzrtZWj7yjDNplRufWKbWKh
-         wkZg==
-X-Forwarded-Encrypted: i=1; AL+hErEte2JSCmeswbLbgkwThTEEBs0Ey7e/01nZ5Re9StuDkVUE9HtfO9dhjmkFj7H6rxBqw0pGZkyDkXE+cmM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhzPbqhuqheaq2a9w/NtAAy5ZcEzVfA3E9Gwh9XRkiu3FsRRP/
-	coYCx1j7g8aShL0pPofLijYR/h6VOKUFj29bSN5xYMXuNJNu8ziBm4vN
-X-Gm-Gg: AZFdTZfeFpZw8KnVabLDmekNWt1Xdk+DEm/yqsIDaXUOvRJA8VPiwgrW4JBdsWTI+pc
-	YXTdCEj56l2L5+HK+1CXna/lchYqQIEkRylTkLkYgAX/rnZ2eGFIV+uqOdqp/FdcfzpsixvCXjf
-	CHtHpLwczXKQQUkH4Zd0bJHsY3AI5pB5zPc6O+5MTazMlE6bRbpa12d40V94neaIvWfe3WmHqrr
-	Gjtqz3WCZioMuP4z2nLftk/t3B6amDDDn7gOkzH2kbRPgem7HXagqmUBlqIuuGTdO3GFumKGDgh
-	3cms+ZruywAMY2ngMTgfGfuQbngmqfjgcTEAuDtjxZXfR31Re9Y/UfivuhAuz2TjFRERpD3OlYO
-	Vg4AmICcJK1fB4Ra0RLsMGzQ1BgxyeKzx3J65mPJFA33UP+P3acL/zMepTFGLplMrRPvLKlkh57
-	cNWuWZbfBipBlnsys2snMPUl4/iooSedHHfN3/6wNQMiQ3B0cjXFeomqAMkrtJBx/G/gBqg3TvW
-	Xcl9gveUhoO68G6NzWBSCUjAqN9pxqqqUzwdxsEF895+qBIKbiSP0mxY9mvPgiVzc0XRlmdhTVM
-	qEgG0bacMGC2wrcCnpxHw7W+fvzyOjAjRxVA7L5lqg==
-X-Received: by 2002:a17:90b:4a8a:b0:3b9:7cd0:2eac with SMTP id 98e67ed59e1d1-3b97cd035fbmr232175a91.9.1797502034154;
-        Thu, 17 Dec 2026 02:07:14 -0800 (PST)
-Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93488cdccsm16053853a91.0.2026.12.17.02.07.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:07:13 -0800 (PST)
-From: TAKANO Mitsuhiro <takano32@gmail.com>
-To: linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PATCH v29 2/3] perf record: Avoid looping on a weak group that was reset
-Date: Thu, 17 Dec 2026 10:07:01 +0000
-Message-ID: <20261217100702.3502292-3-takano32@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217100702.3502292-1-takano32@gmail.com>
-References: <20261216195829.2632064-1-takano32@gmail.com>
- <20261217100702.3502292-1-takano32@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pi63OpJX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 302991476;
+	Thu, 17 Dec 2026 02:07:32 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.92.171])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8E5ED3F628;
+	Thu, 17 Dec 2026 02:07:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797502054; bh=vaq14Et6ZGahpPsq03ugND7Eh049LkwRveTM/2LOqrQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=pi63OpJXZ8PsWQQrxwQPET1lvh8jqoCKlaYYBctn75b+/HsPJAFg2YfgMFR2eD85e
+	 iVmPLBTLJiqc+ygtn0InFexO+3Xit+WsDgdMAt8jFbNrHPoOrwHWdeoyAHkeAb17HT
+	 KdPX+CVw7kNF9iDn8MU1QF1n2sjniSjH1Rz2MrrA=
+Message-ID: <c7b274b1-1fe9-487e-aacc-9aeafb2ee8e2@arm.com>
+Date: Thu, 17 Dec 2026 10:07:30 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,126 +53,291 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Thunderbird Daily
+Subject: Re: [RFC PATCH] arm_mpam: Share error IRQ actions among MSCs
+To: clarke.li@hj-micro.com, james.morse@arm.com, andre.przywara@arm.com
+Cc: reinette.chatre@intel.com, fenghuay@nvidia.com,
+ srivathsa.rao@oss.qualcomm.com, jonathan.cameron@oss.qualcomm.com,
+ gshan@redhat.com, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261126020029.686144-1-clarke.li@hj-micro.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261126020029.686144-1-clarke.li@hj-micro.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-record__open() retries a weak group when a member fails with EINVAL or
-EBADF: it calls evlist__reset_weak_group() and goes back to the start
-of that group.  Two ways through that retry loop are wrong:
+Hi Hongnan,
 
-- A member that cannot be taken out of the group, because
-  arch_evsel__must_be_in_group() holds it, fails again and is reset
-  again without end.  Require !pos->reset_group; the reset sets it on
-  every member of the group it walks, including one that
-  evsel__remove_from_group() leaves in the group.
+On 26/11/2026 02:00, clarke.li@hj-micro.com wrote:
+> From: Hongnan Li <clarke.li@hj-micro.com>
+> 
+> On our arm64 platform, 128 L3 cache MSCs share one error interrupt. The
+> MPAM driver registers an IRQF_SHARED | IRQF_ONESHOT action for each MSC.
+> On this 64-bit system the IRQ core has 64 ONESHOT thread-mask bits per
+> IRQ, so registering the 65th MSC fails with -EBUSY and MPAM does not
+> initialize:
+> 
+>   mpam_msc.195: error -EBUSY: request_irq(58) ...
+>   mpam_enable_once: Failed to register irqs: -16
+>   mpam_disable: MPAM disabled due to Failed to enable.
+> 
+> MSC 195 is the device identifier in the log; it was the 65th MSC
+> requesting this shared IRQ.
+> 
+> Register one action per shared Linux IRQ and dispatch it across the MSCs
+> protected by the existing SRCU list. Process MMIO MSCs in the hard
+> handler and firmware-backed MSCs in the thread. Preserve the ONESHOT
+> masking required by firmware accesses and release the shared actions
+> after disabling the MSC interrupt sources.
+> 
+> On the test platform, running a kernel based on Linux 7.4-rc4, MPAM
+> initialized and /proc/interrupts showed one MPAM action for the IRQ
+> shared by 128 MSCs. Basic resctrl L3 allocation and occupancy monitoring
+> also worked.
+> 
+> An error was injected into one of the MSCs sharing that IRQ. The driver
+> reported the expected MSC and error, disabled MPAM, and released the
+> shared IRQ actions. No IRQ storm or kernel warning was observed in this
+> test. Error-path testing has so far covered one MMIO MSC; firmware-backed
+> MSCs and all teardown scenarios have not yet been tested.
+> 
+> 
+> Fixes: 453654684a0d ("arm_mpam: change MPAM-Fb error IRQ to use a threaded IRQ handler")
+> Signed-off-by: Hongnan Li <clarke.li@hj-micro.com>
+> ---
+> We could not find a limit on the number of MSCs sharing an interrupt in
+> either the MPAM MSC specification or the MPAM ACPI specification.
 
-- evlist__reset_weak_group() returned the group leader.  The CPU map
-  propagation can unlink a leader whose CPU map is empty, as on a
-  hybrid machine under -C, leaving its node self-linked; putting that
-  leader back into evlist__for_each_entry() walks its node forever.
-  Return the first former member of the group instead when the
-  leader's node is empty, so the members before the one that failed
-  are reopened as well.
+I think the guidance is that you can use the interrupt sharing that is provided for the os. If you're asking about what
+arm recommends to build then that's a question for support@arm.com. Do you have an existing platform that shares an
+error interrupt with more than 64 MSC?
 
-Stopping the retry also sends a skipped member of such a group down the
-skippable path, where evlist__remove() unlinked it without taking it out
-of the group: leader->core.nr_members stayed high and write_group_desc()
-recorded the count in HEADER_GROUP_DESC.  Take the event out of its group
-when it leaves the evlist, as evsel__remove_from_group() does, even when
-arch_evsel__must_be_in_group() holds it, so the leader is left with the
-count of the members it still has.
+> 
+> Should the driver support platforms where more than 64 MSCs share an
+> interrupt?
 
-Fixes: d98079c05b5a ("perf evlist: Keep topdown counters in weak group")
-Fixes: f7e36d02d771 ("libperf: evlist: Fix --cpu argument on hybrid platform")
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
----
-v29: Address the Sashiko review of v28 and a four-way review of the first v29.
+The 64 MSC limit looks to come from an implementation detail of how the ONESHOT masking is done. Have you looked into
+changing the oneshot mask to a reference count and allowing more shared ONESHOT interrupts in general?
 
-     Let __evlist__enable() and __evlist__disable() reach the member walk
-     for a leader without a descriptor, treat a descriptor-less event as a
-     no-op before the tool PMU branch, normalise non-errno tpebs returns to
-     -EIO, and do not mark the thread as bad when the group leader failed.
+ If so, does grouping the MSCs under one IRQ action look like
+> a reasonable approach?
 
- tools/perf/builtin-record.c | 18 +++++++++++++++++-
- tools/perf/util/evlist.c    | 16 +++++++++++++++-
- 2 files changed, 32 insertions(+), 2 deletions(-)
+It doesn't seem terrible but I would like to know whether or not extending the general irq support is workable first.
 
-diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index 085d3648a30a..d13c2de951ae 100644
---- a/tools/perf/builtin-record.c
-+++ b/tools/perf/builtin-record.c
-@@ -1384,7 +1384,7 @@ static int record__open(struct record *rec)
- 			}
- 			if ((errno == EINVAL || errno == EBADF) &&
- 			    pos->core.leader != &pos->core &&
--			    pos->weak_group) {
-+			    pos->weak_group && !pos->reset_group) {
- 			        pos = evlist__reset_weak_group(evlist, pos, true);
- 				goto try_again;
- 			}
-@@ -1429,6 +1429,22 @@ static int record__open(struct record *rec)
- 		/* Remove evsels that failed to open and update indices. */
- 		evlist__for_each_entry_safe(evlist, tmp, pos) {
- 			if (pos->skippable) {
-+				struct evsel *leader = evsel__leader(pos);
-+
-+				/*
-+				 * The event is leaving the evlist, so it
-+				 * leaves its group too.  Do not let
-+				 * arch_evsel__must_be_in_group() keep it in
-+				 * the group, or the leader would carry a
-+				 * count of a member that is not there any
-+				 * more and write_group_desc() would record
-+				 * it in HEADER_GROUP_DESC.
-+				 */
-+				if (leader != pos) {
-+					evsel__set_leader(pos, pos);
-+					pos->core.nr_members = 0;
-+					leader->core.nr_members--;
-+				}
- 				evlist__remove(evlist, pos);
- 				continue;
- 			}
-diff --git a/tools/perf/util/evlist.c b/tools/perf/util/evlist.c
-index 6a7bb83968b8..faf28460c06e 100644
---- a/tools/perf/util/evlist.c
-+++ b/tools/perf/util/evlist.c
-@@ -2217,7 +2217,7 @@ void evlist__force_leader(struct evlist *evlist)
- 
- struct evsel *evlist__reset_weak_group(struct evlist *evsel_list, struct evsel *evsel, bool close)
- {
--	struct evsel *c2, *leader;
-+	struct evsel *c2, *leader, *first = NULL;
- 	bool is_open = true;
- 
- 	leader = evsel__leader(evsel);
-@@ -2233,6 +2233,8 @@ struct evsel *evlist__reset_weak_group(struct evlist *evsel_list, struct evsel *
- 		if (c2 == evsel)
- 			is_open = false;
- 		if (evsel__has_leader(c2, leader)) {
-+			if (!first)
-+				first = c2;
- 			if (is_open && close)
- 				perf_evsel__close(&c2->core);
- 			/*
-@@ -2252,6 +2254,18 @@ struct evsel *evlist__reset_weak_group(struct evlist *evsel_list, struct evsel *
- 	/* Reset the leader count if all entries were removed. */
- 	if (leader->core.nr_members == 1)
- 		leader->core.nr_members = 0;
-+
-+	/*
-+	 * A leader whose CPU map ends up empty is unlinked from the evlist
-+	 * by the CPU map propagation, as on a hybrid machine under -C, so
-+	 * its node is self-linked.  record__open() feeds the return value
-+	 * back into evlist__for_each_entry(), which would walk that node
-+	 * forever.  Start again from the first member the group had, so the
-+	 * members that come before the event passed in are reopened too.
-+	 */
-+	if (list_empty(&leader->core.node))
-+		return first ? first : evsel;
-+
- 	return leader;
- }
- 
--- 
-2.53.0
+Thanks,
+
+Ben
+
+> 
+>  drivers/resctrl/mpam_devices.c  | 125 +++++++++++++++++++++++++-------
+>  drivers/resctrl/mpam_internal.h |   1 +
+>  2 files changed, 100 insertions(+), 26 deletions(-)
+> 
+> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+> index 27abf60f4d67..e0f14f33868e 100644
+> --- a/drivers/resctrl/mpam_devices.c
+> +++ b/drivers/resctrl/mpam_devices.c
+> @@ -2959,49 +2959,124 @@ static irqreturn_t mpam_ppi_handler(int irq, void *dev_id)
+>  	return __mpam_irq_handler(irq, msc);
+>  }
+> 
+> +/* One action per shared Linux IRQ, regardless of the number of MSCs. */
+> +struct mpam_shared_irq {
+> +	struct list_head list;
+> +	int irq;
+> +	bool requested;
+> +	bool has_fb;
+> +	atomic_t hard_handled;
+> +};
+> +
+> +static LIST_HEAD(mpam_shared_irqs);
+> +
+>  /*
+> - * MMIO based MSC accesses must run in non-preemptible context, as they
+> - * might have affinity requirements to check.
+> - * MPAM-Fb based MSC accesses must NOT run in hard-IRQ context, as they
+> - * can sleep.
+> - * So split the IRQ handling up, depending on the MSC access type.
+> + * The MSC list is protected by SRCU, including during device removal.
+> + * MMIO accesses must run in hard IRQ context for the CPU affinity check;
+> + * firmware accesses must run in the thread because they can sleep.
+>   */
+>  static irqreturn_t mpam_shared_hard_irq(int irq, void *dev_id)
+>  {
+> -	struct mpam_msc *msc = dev_id;
+> +	struct mpam_shared_irq *shared = dev_id;
+> +	struct mpam_msc *msc;
+> +	irqreturn_t ret = IRQ_NONE;
+> +
+> +	guard(srcu)(&mpam_srcu);
+> +	list_for_each_entry_srcu(msc, &mpam_all_msc, all_msc_list,
+> +				 srcu_read_lock_held(&mpam_srcu)) {
+> +		if (msc->error_shared_irq != irq || msc->iface != MPAM_IFACE_MMIO)
+> +			continue;
+> +		if (__mpam_irq_handler(irq, msc) == IRQ_HANDLED)
+> +			ret = IRQ_HANDLED;
+> +	}
+> 
+> -	if (msc->iface == MPAM_IFACE_MMIO)
+> -		return __mpam_irq_handler(irq, msc);
+> +	if (!shared->has_fb)
+> +		return ret;
+> 
+> +	/* Preserve hard IRQ handling for the threaded spurious-IRQ accounting. */
+> +	if (ret == IRQ_HANDLED)
+> +		atomic_set(&shared->hard_handled, 1);
+>  	return IRQ_WAKE_THREAD;
+>  }
+> 
+>  static irqreturn_t mpam_shared_thread_irq(int irq, void *dev_id)
+>  {
+> -	struct mpam_msc *msc = dev_id;
+> +	struct mpam_shared_irq *shared = dev_id;
+> +	struct mpam_msc *msc;
+> +	irqreturn_t ret = IRQ_RETVAL(atomic_xchg(&shared->hard_handled, 0));
+> 
+> -	if (msc->iface == MPAM_IFACE_MMIO)
+> -		return IRQ_HANDLED;
+> +	guard(srcu)(&mpam_srcu);
+> +	list_for_each_entry_srcu(msc, &mpam_all_msc, all_msc_list,
+> +				 srcu_read_lock_held(&mpam_srcu)) {
+> +		if (msc->error_shared_irq != irq || msc->iface == MPAM_IFACE_MMIO)
+> +			continue;
+> +		if (__mpam_irq_handler(irq, msc) == IRQ_HANDLED)
+> +			ret = IRQ_HANDLED;
+> +	}
+> 
+> -	return __mpam_irq_handler(irq, msc);
+> +	return ret;
+> +}
+> +
+> +static int mpam_add_shared_irq(struct mpam_msc *msc, int irq)
+> +{
+> +	struct mpam_shared_irq *shared;
+> +
+> +	list_for_each_entry(shared, &mpam_shared_irqs, list) {
+> +		if (shared->irq == irq)
+> +			goto found;
+> +	}
+> +
+> +	shared = kzalloc_obj(*shared);
+> +	if (!shared)
+> +		return -ENOMEM;
+> +	shared->irq = irq;
+> +	list_add_tail(&shared->list, &mpam_shared_irqs);
+> +
+> +found:
+> +	msc->error_shared_irq = irq;
+> +	if (msc->iface != MPAM_IFACE_MMIO)
+> +		shared->has_fb = true;
+> +	return 0;
+>  }
+> 
+>  static int mpam_register_irqs(void)
+>  {
+> -	int err, irq;
+> +	struct mpam_shared_irq *shared;
+>  	struct mpam_msc *msc;
+> +	int err, irq;
+> 
+>  	lockdep_assert_cpus_held();
+> +	lockdep_assert_held(&mpam_list_lock);
+> 
+>  	guard(srcu)(&mpam_srcu);
+> +	/* Complete every group before any shared IRQ can invoke its handler. */
+> +	list_for_each_entry_srcu(msc, &mpam_all_msc, all_msc_list,
+> +				 srcu_read_lock_held(&mpam_srcu)) {
+> +		irq = platform_get_irq_byname_optional(msc->pdev, "error");
+> +		if (irq <= 0 || irq_is_percpu(irq))
+> +			continue;
+> +		err = mpam_add_shared_irq(msc, irq);
+> +		if (err)
+> +			return err;
+> +	}
+> +
+> +	list_for_each_entry(shared, &mpam_shared_irqs, list) {
+> +		err = request_threaded_irq(shared->irq, mpam_shared_hard_irq,
+> +					   mpam_shared_thread_irq,
+> +					   IRQF_SHARED | IRQF_ONESHOT,
+> +					   "mpam:msc:error", shared);
+> +		if (err)
+> +			return err;
+> +		shared->requested = true;
+> +	}
+> +
+>  	list_for_each_entry_srcu(msc, &mpam_all_msc, all_msc_list,
+>  				 srcu_read_lock_held(&mpam_srcu)) {
+>  		irq = platform_get_irq_byname_optional(msc->pdev, "error");
+>  		if (irq <= 0)
+>  			continue;
+> 
+> -		/* The MPAM spec says the interrupt can be SPI, PPI or LPI */
+> -		/* We anticipate sharing the interrupt with other MSCs */
+> +		/* The MPAM spec says the interrupt can be SPI, PPI or LPI. */
+>  		if (irq_is_percpu(irq)) {
+>  			if (msc->iface != MPAM_IFACE_MMIO) {
+>  				dev_err(&msc->pdev->dev,
+> @@ -3018,14 +3093,6 @@ static int mpam_register_irqs(void)
+>  			smp_call_function_many(&msc->accessibility,
+>  					       &_enable_percpu_irq, &irq,
+>  					       true);
+> -		} else {
+> -			err = devm_request_threaded_irq(&msc->pdev->dev, irq,
+> -							&mpam_shared_hard_irq,
+> -							&mpam_shared_thread_irq,
+> -							IRQF_SHARED | IRQF_ONESHOT,
+> -							"mpam:msc:error", msc);
+> -			if (err)
+> -				return err;
+>  		}
+> 
+>  		guard(mutex)(&msc->error_irq_lock);
+> @@ -3041,8 +3108,9 @@ static int mpam_register_irqs(void)
+> 
+>  static void mpam_unregister_irqs(void)
+>  {
+> -	int irq;
+> +	struct mpam_shared_irq *shared, *tmp;
+>  	struct mpam_msc *msc;
+> +	int irq;
+> 
+>  	guard(cpus_read_lock)();
+>  	guard(srcu)(&mpam_srcu);
+> @@ -3062,13 +3130,18 @@ static void mpam_unregister_irqs(void)
+>  			if (irq_is_percpu(irq)) {
+>  				msc->reenable_error_ppi = 0;
+>  				free_percpu_irq(irq, msc->error_dev_id);
+> -			} else {
+> -				devm_free_irq(&msc->pdev->dev, irq, msc);
+>  			}
+>  			msc->error_irq_req = false;
+>  		}
+>  		mutex_unlock(&msc->error_irq_lock);
+>  	}
+> +
+> +	list_for_each_entry_safe(shared, tmp, &mpam_shared_irqs, list) {
+> +		if (shared->requested)
+> +			free_irq(shared->irq, shared);
+> +		list_del(&shared->list);
+> +		kfree(shared);
+> +	}
+>  }
+> 
+>  static void __destroy_component_cfg(struct mpam_component *comp)
+> diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+> index 1f86cc158100..698632ee7859 100644
+> --- a/drivers/resctrl/mpam_internal.h
+> +++ b/drivers/resctrl/mpam_internal.h
+> @@ -83,6 +83,7 @@ struct mpam_msc {
+>  	bool			has_extd_esr;
+> 
+>  	int				reenable_error_ppi;
+> +	int				error_shared_irq;
+>  	struct mpam_msc * __percpu	*error_dev_id;
+> 
+>  	atomic_t		online_refs;
+> --
+> 2.43.0
+> 
 
