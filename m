@@ -1,135 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527237;
-	b=Y4R8KBy9++0gmD4VozNmjAosW7kBdnrWYAnWK/S2byDYIzFJSZjgNyWqWK6S5A8GLI4F
-	 qN8qeQfEUhqbVqkMRDxllgXCsAblW4HTvnM2hjB+/lbGIIjJ1Ipl54axFueOLJBsI+8qa
-	 eVxrBslLeJe9+jAf11QC3t4OK6VKDaXs93sMbg4t+ihzQHudNbY3PaSfuT5kVNftnFkMy
-	 XmtbGrMt5ge8Od/FwJrCDiTY0PkOCgMh0dRDrftcnsr70OiqgSVdUtxMFgsE530zcI9S9
-	 oD3tWoeH5i5bcEeDPEyUpM6qXnHfmkTu2v9lfs3dSMCPy2nw8f3P+Pyg5xjJ6uMsvOQ==
+	t=1797527242;
+	b=gp31W2xk5txlI6w83ACZIere2qXqExh8sI7lTc/nDS8agxlDlcxotaTdlCljH+VM2Fb3
+	 WnWqxghD7tNqArR/4rdMnFN/ZM81w7BFQjpy3TqUCK5biT795/vzDTkIYnaI++PbHopT/
+	 Y8+eWlDXkCL0UipreqX5QhzLOyDOOi2dni+pzJJ5Z/7FclxtdoS5a2ESfmRBtpyjdd3ZQ
+	 j3zb4vLOeSo3P7X4x9keMaFuhFy0nA0sNK0BfgEucnNHLxA8B9rznJWb/H+gBUhaI5HRD
+	 XLhE1y9qwa2HMXuPPppXOkbAs9tx05bMgOTsSIQNgWX4cQFpTbYz6xqZK+1M7jvCQgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527237;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=6sEvWu3fjbKjFpJTJg1OoahusM0NSkuDOqIAqc8dw3g=;
-	b=o5pOQzSM5//BoykPZIt5uneBzzdNmHSB0FHFnCi4tonyH1pNF0s24/yHUH6xP2PW6pdO
-	 8M07ofsAYsXuhWqwyJzQtH0o39biIz+oYPnrOnUOOgLLBpV5YZEOnY9Ek61Ke//qYFviy
-	 pVyCai9vJ3A8r58VjaBnM3Ou7pg2AXPdCfmXs8dvcLgTkoQ3dt9EKuDZ+qeHAbVjHdwnn
-	 eUA+KuK4RPA30B5pUh4wY1qRhXNkogE+orK7YRXGk25ohQQ3qwlKIbbtg3s1pXadM2vR6
-	 Nu5w5m9+CTFxqxYngdSEJ2dGwcM8DC1p9Y8keKTo4NXFrlYVLdw8S6dtkHi1Tu5IQlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527242;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SPt3ECRezKd0UjrlLK+BwOILg+f45m9ca5s4M4qV+RQ=;
+	b=kRhjBrx5eym2JkoN93pV29XI77FhPYaiLaAo30AswCTj4b7HUR/Cuk29xInS2AOMfb4Y
+	 mOL8PEYD8QQSnK2WTTK8owAg3+zrIzu5Mt07tRFK4KtR5r0RlNIR25cRxUWhfMPFcbAG4
+	 Gc5iRjGe92LthqFH6IJU30wypog1/otqGuK5KpgIMjFkxj4/lfhk9CdBSujmXr4AZA1ad
+	 hu1B+9v8l70O07GakV7N/kCsnXg8+2Bnoi+eKsAwy5VvNeJr2hkzJBuF8E/IeKDBZCdUX
+	 +r+mM6EuotQ5EV1eIeyY7mrHZko7aXan3gR1R3AUV0nMoEWsi2u+9NMzqWQ2s7UmPVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="V3/wDSjU";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=js+VLM9O;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a8l7Q36g;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0967606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:07:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0967606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C92606A697
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:07:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C92606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V3/wDSjU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=js+VLM9O
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHFciP0463754
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:07:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=6sEvWu3fjbKjFpJTJg1Ooahu
-	sM0NSkuDOqIAqc8dw3g=; b=V3/wDSjUDktaUe2B1zAgzKjnaYa+hjhks6Q4a8So
-	+YqCfCAhQobWtgnyZrExKT6SboGA3j9RZKvrnII/TQUuxLV2/SuYBidUXJ83oR47
-	RifJ/YYnlz6xzlIRoVOVyIECJf3OQbuA1nBxwCHTc22L4OB93evmgPo86x6OY+NL
-	bTEZhvucMzepqCbftC5tocLUU4rhUbv2UNZXb7rWFZem6VhRed7HWZJYzUEZ3Gd9
-	MwW5BtYQot92HCEWvmHTXYX7566DQozsFEKRrLl5UdOcJVa4aIFy8RisHJnGj8Ge
-	yIbNiem9guzMAek5bU61vZS6OFsoYYl9BIPHHqIBZl7Sjg==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdce9rdk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:07:15 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7cc4149b885so607786137.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:07:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a8l7Q36g
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so559656f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 09:07:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797527234; x=1798132034; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6sEvWu3fjbKjFpJTJg1OoahusM0NSkuDOqIAqc8dw3g=;
-        b=js+VLM9O9p0ghXYU1vil3jjvfyy+3tDXBXwKBEaL3/IGBeR3AQ4r4rBzPXJbRi7Onl
-         5mj0PEKHmmCRA5XMMsM5FV4JD+2q+nBgWW2srTIalD831ho7QVFWKMHO2FizxhC7JXl4
-         b44zYYBjHJgVQenUniFgvGQER+wUp/qc007QIBxDmi7S1ZZWKJZ6StVnxcbuBVkSENof
-         Gc1XhO+lFBpcQLZty9YALnvIh+mFWzd6yLCS5YZWfupZsxrAKTmPtJFpArWkxx9ADaHI
-         gIZKB0SJHdv8A44baR7zkSNrw19YdTZJa9wCKaEOCK0E4dL1cxXDgJtDn+MKTxgO1JGc
-         fSXw==
+        d=gmail.com; s=20260707; t=1797527240; x=1798132040; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SPt3ECRezKd0UjrlLK+BwOILg+f45m9ca5s4M4qV+RQ=;
+        b=a8l7Q36gEHVNuCnTEUF7fN4O1SdONKjwGjfuaKSNmYh2izKfijkxlE0+m0ftbPWDza
+         NNc68Hp6g7iA48mhwVidUrDzr2Zw/Bmeqg21szkcvLZGYF3lM9l78PhDeX1IM3SttyeD
+         MhrLYjXM/gODtQ9g5BbPn+cEUVFcX9bpiONS9xeobDa5eww3x2nccb1Pbv3Jn68dK9dN
+         tJLW1d9iNMIDoX/Sa6r7x/Fku7WdXgrFn+HnyLY8RKtc9KOJ9SdiJss3x4MF6u38aFse
+         fruM5LsxIM7rf/Mnhvm6+YYMzhWsFys+XCAKVIBcATxaotYYnwd964sadYrLGDMnDS0l
+         RrDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527234; x=1798132034;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6sEvWu3fjbKjFpJTJg1OoahusM0NSkuDOqIAqc8dw3g=;
-        b=fhGA4sz3cnt5ktvsJpDQtsNxE1SYrEUyCqykWC5OgsToXjVq+PXcpjNC6gX1quyiu9
-         hjY5vPXbUnhjOOaFKqYP8noxRT5OwLp7z87fnSOmm87yifDXNQ2OZ3s94pl20OwX288q
-         VXw6M/2Xa7D0jbgTZjjq3vFRRxbU8nzczql+FvIe5FoGI7SqVHnraXn36NGYK3nkLG7N
-         6dptfT6IWOx/an+0F4y6hktg8udEjyI9QfC2UJX0IFUW0Kl4wF6aphPTFH6O12WEsVsj
-         2JxRapQEmGB2gb8DKv9xBUUfodG8IcMsI9z2BxboRn38dN0qSU/FlCsU60U55loQFbg8
-         r8aQ==
-X-Forwarded-Encrypted: i=1; AL+hErGhbhJGMBAnmsRsX/HRPOZ1uomZA8s+INFJmB8muekUEvYCRqtmtVDHq4iwTAgYbN7FI1J8t6L0PPWgOeY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgXyvAumD1AUBTrsPsTzOgOsSM9LqZbthFYsvLHqZjlmFJhTeg
-	+O+T7jbc515TFHO+umiKnT8qtgkVfNwiLGxuj6d7c2VyUkfie2RhJOPBbbPO4bqLNnic2ZWPIf/
-	EynEjVyB2HzAzJlmPeztrRUYZ7Aw8YLYdcR8L7lV3Ur9g2M1USeRqtCU1lg79Ib6cNZI=
-X-Gm-Gg: AZFdTZeBGjk2eH5zempw13V5DBNkahu1wvE5U1yKW/RI8MRazDrawuvJMfBbidZmyEA
-	6OAOHk9Jjj2uRaSH3rWrHcGm+1oEdLkjrMcoEyQ/K2+5qrwtJCBKfyUkeiWFmg3QfCk6kWAkT+k
-	toeii1RrV2Uh1cayEBE8+x3QS58o+E3zWEkmov59y6mXQvw4tQSOFToyK5HJ6E6xMc/7MEbvTVv
-	RgfdwCFeaTDRWNh8ShgrowUSS6S22vrpfMLZlbN9OH+bXhT4jTu/x31+OxcCt5wEikRfu+HU/q3
-	l499ID7dLE1/QR9r8SJii7F5fbvIXa6IbgS292xRx9/i/PuDMInTcsE6rucDHsUNCOhl/cXv9n2
-	AmPS1niZRJaIc1uUxkSpnjjPC2kQ4XQwF4QK9BN8rTL0EpuGLta1KbPbuNNUFo0hAFzv3IhEk+D
-	c=
-X-Received: by 2002:a05:6102:3f41:b0:7db:27ad:6ce4 with SMTP id ada2fe7eead31-7dd6c3567f1mr1572156137.34.1797527234499;
-        Thu, 17 Dec 2026 09:07:14 -0800 (PST)
-X-Received: by 2002:a05:6102:3f41:b0:7db:27ad:6ce4 with SMTP id ada2fe7eead31-7dd6c3567f1mr1572047137.34.1797527233850;
-        Thu, 17 Dec 2026 09:07:13 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda36fd65bsm2414185e9.3.2026.12.17.09.07.12
+        d=1e100.net; s=20260707; t=1797527240; x=1798132040;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SPt3ECRezKd0UjrlLK+BwOILg+f45m9ca5s4M4qV+RQ=;
+        b=b4CD4vPCGFQrNaPBnG5GLHUdjdZfTxTEeac6soPaxcUfeObvaRkAjqdFy0PykcoOU+
+         +U7T/fskxzJGdK6UPXQ2wV5eyfAqhxz6qtpPXhPWLv/alaRoVqKNSLhPQdRsakYNpPkH
+         ayrhbww1E2bUlaOF/LcI+ReuI6814U/qKMWoDjDbZtkx8+KvbqX6/J1nRjmhHRRJrqGW
+         IvJi2DKxXpJMFi1qmHLqbTBKR/+Kh0fvT8srIz7yQPRowunpixq0Fd9/7df/++DQ3mps
+         9j5/6qqjc8Pp9pPpEOCLk4jb01WmDvv6W+KXP9ZI9O2dVKCMVKKOwWAb5ei7+m3V64uU
+         IU8w==
+X-Forwarded-Encrypted: i=1; AL+hErHKcrTXnsIlWO4Pbo6kvB4rOjzu63FfWi5s2iavx4uW3NqbYEGeBCCnVhTeNA5pYiTxK5bwlH+1p8NGDsI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRsR5KTdchnQZXg7mTtNe2liEFTt5Pfkxjf3gfcZWORX6zB43H
+	70kZ3/JgnLn53/wC4PNXEP1V95Z1tCmlOPNOdp8ps9SFYCopOBsBQWXo
+X-Gm-Gg: AZFdTZcphscf/iyfu94Y3l2WVL5IgfQdIRk+RcXoIKCWgxCY82feNnh2LuOwesGesCh
+	2XrH6tOalJyAypkGfuApQpCOxZP0Od1O3Vm5IiBdeRGprvN3OvXxQeO6B5dVf1PBDT+u1/zRN2C
+	ATHWJk6FlRgVv8U1tt/iBXkaMwaRa7XUgELBRMKJzjKl3I0OgvL4v249wqSm6iRX2Z6ohUdP+c5
+	AU/XfqOkyeMiKYlQm9LyiMzPKkfGLHwXZBEdBh6qvXOywDwLNZEih8yP0NQ0pYv4vbLdzQXxAPD
+	DCYDDp7pzwFaFyOBnE5HI1o/ZvVJP7OktC4hnwFC0y00ydd2ceI5mFJyy7L6PEBfKi4Ifm6wkaP
+	vukskR83Q4DX65SoKwV4gNXyFYKUJHPOSSg++EyCHpQJqMBQDEXn7dZnCfLKC7KMRiNiVu7e450
+	r1hzFqCidbfsBtr2hvTW4zKPiRy4PRBf+7fimVdslN3b4ReRtyuU6SoNeN4sZWDo0ReEkg6VS/H
+	TPA82ZTZCu91pv8HxhOETsJVRIV4kUEHS+60X6vjtkzFU/So1MQX/HCNLptv8hrCWpz0TivQSOp
+	dCKGL0/I+6aqPH3tAbyPd2/R10BGC8vUkuGSG4LctqXy2DI88ZQfONHUB/0oVJRH9gp1F4nlFf8
+	teg4RPbSvGEbPOjIzBJhnik4QPgY5qx6jKvCiDIRXDx6XlhgIVfn/gX3H/+nZHy+/4UjFWkT0/q
+	xPEw==
+X-Received: by 2002:a05:6000:1445:b0:498:bc2a:8f31 with SMTP id ffacd0b85a97d-4ec1e7ff0c8mr4543427f8f.19.1797527239938;
+        Thu, 17 Dec 2026 09:07:19 -0800 (PST)
+Received: from kali ([95.86.84.21])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm13232013f8f.43.2026.12.17.09.07.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:07:12 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:07:11 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Andrew Davis <afd@ti.com>,
-        Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-        Jose Abreu <joabreu@synopsys.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>, netdev@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next v5 01/10] dt-bindings: net: ti,dp83867: add
- supply properties
-Message-ID: <ayQWvxBXgjn6LDxS@lore-qca>
-References: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
- <20261214-shikra_ethernet-v5-1-ea0221089a80@oss.qualcomm.com>
+        Thu, 17 Dec 2026 09:07:19 -0800 (PST)
+From: Nave <naveh.me123@gmail.com>
+To: krzk@kernel.org,
+	kuba@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com,
+	Nave <naveh.me123@gmail.com>
+Subject: [PATCH net v3] nfc: nci: stop queuing cmd_work when unregistering device
+Date: Thu, 17 Dec 2026 19:02:38 +0200
+Message-ID: <20261217170238.19271-1-naveh.me123@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -139,116 +103,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="aZcw7aU1xG8LAPLd"
-Content-Disposition: inline
-In-Reply-To: <20261214-shikra_ethernet-v5-1-ea0221089a80@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=NrhE4MdJ c=1 sm=1 tr=0 ts=6b2416c3 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=kBgcdTnnRznAZsmHZvIA:9 a=CjuIK1q_8ugA:10
- a=kbBBzulqT5t3MiJsfN0A:9 a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-ORIG-GUID: gNcnCF4zLygiuNRw5y8ElVYib2JCgDNT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfX/Sw84yJcuq0A
- BYUtKLnHQcsYSxfdX/0Lh/sY0qojXue58F+5VJ3nzh9DAUmZrYc2YE0XLAiV8VJA3yucwP4iXXM
- bmq8TGuGn7JJoFf+Ob6h+LKfuj2v6BE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfX8nL8GbvLPvC+
- uwm7SlasOqxJE70cr5XS5X7D9dHm17lPhymnrFAC/Ye65LEUF/IRNBTqzYwV/PS3HpDM2H7Kugy
- whjGhWFVaoxarmUnIaJJD38eRjuSPmu6l7zJAvLqy06hmEXd+E2ZvKDj4oxsL6iG+VkZNqOXwqa
- d+8qNl2LjgiUPSLmFoo5rEPBOBdvXQgWDZhS844Mq/EFdw1cKBx5GDc11DUp1i/oykDLE5phIxr
- pt8h90M7GoH3/xJBUxE4JcQwoKApI2A3C0pgZoR5cR8jOKFV9HJ2R2sNEdHf06oHs2WBBm6pJgb
- 2t/XYULQCN0QywDl6DY+n7c1zGZ7fP41g3iYHt5JIP0t8MDT5tH54ZxWEqjLhPor2uFEYCaNDu6
- P8ij8vUhucIh8FYJ56E4TMeViZcOm9GPoiCsZBjCBqs7gnJqhZvZHSn3EfhTS4QtVE7YaWh0kwq
- XjqZhqheYokwKFSW1Qw==
-X-Proofpoint-GUID: gNcnCF4zLygiuNRw5y8ElVYib2JCgDNT
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 impostorscore=0 suspectscore=0
- lowpriorityscore=0 bulkscore=0 adultscore=0 clxscore=1015 phishscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170068
+Content-Transfer-Encoding: 8bit
 
---aZcw7aU1xG8LAPLd
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+syzbot hit a "pwq busy" warning in destroy_workqueue() when removing an
+NCI device in nci_unregister_device().
 
-> The DP83867 PHY has four distinct power supplies:
->=20
->   VDDA2P5 -- 2.5V analog supply
->   VDD1P0  -- 1.0V digital supply
->   VDDA1P8 -- 1.8V analog supply
->   VDDIO   -- I/O supply, which can be 3.3V or 2.5V or 1.8V
->=20
-> The DP83867E/IS/CS datasheet (section 8.3) describes two power supply
-> configurations - "two-supply" and "three-supply".
->=20
->   1. Two-Supply Configuration: VDDA2P5 and VDD1P0 connected, and the
->      VDDA1P8 pins are left unconnected.
->   2. Three-Supply Configuration: VDDA2P5, VDD1P0 and VDDA1P8 are all
->      connected.
->=20
-> VDDIO is a separate fourth supply present in both configurations. The
-> datasheet specifies that it can either be 1.8V or 2.5V or 3.3V.
->=20
-> Some embedded board design expose a GPIO-controlled regulator to control
-> any one or more of these supplies. Therefore, document all four of the
-> available supply properties.
->=20
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+After commit 4527025d440c ("nfc: nci: fix circular locking dependency in
+nci_close_device"), there is a small window where new work can still get
+added to cmd_wq during teardown. Even after nci_unregister_device() sets
+NCI_UNREG and nci_close_device() flushes cmd_wq, concurrent callers in
+nci_send_cmd(), an expiring nci_cmd_timer, or incoming responses in
+nci_rsp_packet() can still queue cmd_work before
+destroy_workqueue(ndev->cmd_wq) runs. Also, nci_cmd_work() can restart
+cmd_timer after teardown has started.
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Add an NCI_DESTROYING flag set under ndev->cmd_q.lock in
+nci_unregister_device() after nci_close_device() completes. Check this
+flag under the same lock before queuing cmd_work in nci_send_cmd(),
+nci_cmd_timer(), and nci_rsp_packet(), and before re-arming cmd_timer in
+nci_cmd_work(). Finally, synchronously cancel cmd_timer and cmd_work and
+purge any remaining skbs from ndev->cmd_q right before destroying cmd_wq.
 
-> ---
->  Documentation/devicetree/bindings/net/ti,dp83867.yaml | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/net/ti,dp83867.yaml b/Docu=
-mentation/devicetree/bindings/net/ti,dp83867.yaml
-> index 4bc1f98fd9fe..e78f08ded3d0 100644
-> --- a/Documentation/devicetree/bindings/net/ti,dp83867.yaml
-> +++ b/Documentation/devicetree/bindings/net/ti,dp83867.yaml
-> @@ -118,6 +118,20 @@ properties:
->        Transmitt FIFO depth- see dt-bindings/net/ti-dp83867.h for applica=
-ble
->        values.
-> =20
-> +  vdda-2p5-supply:
-> +    description: 2.5V analog supply (connected to the VDDA2P5 pins).
-> +
-> +  vdd-1p0-supply:
-> +    description: 1.0V digital core supply (connected to the VDD1P0 pins).
-> +
-> +  vdda-1p8-supply:
-> +    description: 1.8V analog supply (connected to the VDDA1P8 pins).
-> +
-> +  vddio-supply:
-> +    description: |
-> +      I/O supply (connected to the VDDIO pins). The supply can be 1.8V,
-> +      2.5V or 3.3V.
-> +
->  required:
->    - reg
-> =20
->=20
-> --=20
-> 2.34.1
->=20
+Reported-by: syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com
+Closes: https://appspot.com
+Fixes: 4527025d440c ("nfc: nci: fix circular locking dependency in nci_close_device")
+Signed-off-by: Naveh Medalion <naveh.me123@gmail.com>
+---
+Changes in v3:
+- Replace early NCI_UNREG/NCI_UP checks with a dedicated NCI_DESTROYING
+  flag serialized under ndev->cmd_q.lock after nci_close_device(), so
+  nfcmrvl firmware downloads and device reset during close are not blocked.
+- Also guard queuing cmd_work in nci_rsp_packet() and re-arming cmd_timer
+  in nci_cmd_work() under ndev->cmd_q.lock.
+- Purge ndev->cmd_q after cancel_work_sync() in nci_unregister_device() to
+  avoid leaking queued command skbs.
+---
+ include/net/nfc/nci_core.h |  1 +
+ net/nfc/nci/core.c         | 38 +++++++++++++++++++++++++++++++-------
+ net/nfc/nci/rsp.c          |  8 ++++++--
+ 3 files changed, 38 insertions(+), 9 deletions(-)
 
---aZcw7aU1xG8LAPLd
-Content-Type: application/pgp-signature; name=signature.asc
+diff --git a/include/net/nfc/nci_core.h b/include/net/nfc/nci_core.h
+index 664d5058e..6d560dcb3 100644
+--- a/include/net/nfc/nci_core.h
++++ b/include/net/nfc/nci_core.h
+@@ -31,6 +31,7 @@ enum nci_flag {
+ 	NCI_DATA_EXCHANGE,
+ 	NCI_DATA_EXCHANGE_TO,
+ 	NCI_UNREG,
++	NCI_DESTROYING,
+ };
+ 
+ /* NCI device states */
+diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
+index 73e3a9647..54e7b1559 100644
+--- a/net/nfc/nci/core.c
++++ b/net/nfc/nci/core.c
+@@ -622,11 +622,15 @@ static int nci_close_device(struct nci_dev *ndev)
+ static void nci_cmd_timer(struct timer_list *t)
+ {
+ 	struct nci_dev *ndev = timer_container_of(ndev, t, cmd_timer);
++	unsigned long flags;
+ 
+-	atomic_set(&ndev->cmd_cnt, 1);
+-	queue_work(ndev->cmd_wq, &ndev->cmd_work);
++	spin_lock_irqsave(&ndev->cmd_q.lock, flags);
++	if (!test_bit(NCI_DESTROYING, &ndev->flags)) {
++		atomic_set(&ndev->cmd_cnt, 1);
++		queue_work(ndev->cmd_wq, &ndev->cmd_work);
++	}
++	spin_unlock_irqrestore(&ndev->cmd_q.lock, flags);
+ }
+-
+ /* NCI data exchange timer function */
+ static void nci_data_timer(struct timer_list *t)
+ {
+@@ -1329,6 +1333,14 @@ void nci_unregister_device(struct nci_dev *ndev)
+ 
+ 	nci_close_device(ndev);
+ 
++	spin_lock_irq(&ndev->cmd_q.lock);
++	set_bit(NCI_DESTROYING, &ndev->flags);
++	spin_unlock_irq(&ndev->cmd_q.lock);
++
++	timer_delete_sync(&ndev->cmd_timer);
++	cancel_work_sync(&ndev->cmd_work);
++	skb_queue_purge(&ndev->cmd_q);
++
+ 	destroy_workqueue(ndev->cmd_wq);
+ 	destroy_workqueue(ndev->rx_wq);
+ 	destroy_workqueue(ndev->tx_wq);
+@@ -1411,8 +1423,15 @@ int nci_send_cmd(struct nci_dev *ndev, __u16 opcode, __u8 plen, const void *payl
+ 	if (plen)
+ 		skb_put_data(skb, payload, plen);
+ 
+-	skb_queue_tail(&ndev->cmd_q, skb);
++	spin_lock_irq(&ndev->cmd_q.lock);
++	if (test_bit(NCI_DESTROYING, &ndev->flags)) {
++		spin_unlock_irq(&ndev->cmd_q.lock);
++		kfree_skb(skb);
++		return -ENODEV;
++	}
++	__skb_queue_tail(&ndev->cmd_q, skb);
+ 	queue_work(ndev->cmd_wq, &ndev->cmd_work);
++	spin_unlock_irq(&ndev->cmd_q.lock);
+ 
+ 	return 0;
+ }
+@@ -1630,10 +1649,15 @@ static void nci_cmd_work(struct work_struct *work)
+ 			 nci_opcode_oid(nci_opcode(skb->data)),
+ 			 nci_plen(skb->data));
+ 
+-		nci_send_frame(ndev, skb);
+ 
+-		mod_timer(&ndev->cmd_timer,
+-			  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
++				nci_send_frame(ndev, skb);
++
++		spin_lock_irq(&ndev->cmd_q.lock);
++		if (!test_bit(NCI_DESTROYING, &ndev->flags))
++			mod_timer(&ndev->cmd_timer,
++				  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
++		spin_unlock_irq(&ndev->cmd_q.lock);
++
+ 		kcov_remote_stop();
+ 	}
+ }
+diff --git a/net/nfc/nci/rsp.c b/net/nfc/nci/rsp.c
+index 02024c942..f356e26ef 100644
+--- a/net/nfc/nci/rsp.c
++++ b/net/nfc/nci/rsp.c
+@@ -454,8 +454,12 @@ void nci_rsp_packet(struct nci_dev *ndev, struct sk_buff *skb)
+ end:
+ 	kfree_skb(skb);
+ 
+-	/* trigger the next cmd */
++		/* trigger the next cmd */
++	spin_lock_irq(&ndev->cmd_q.lock);
+ 	atomic_set(&ndev->cmd_cnt, 1);
+-	if (!skb_queue_empty(&ndev->cmd_q))
++	if (!test_bit(NCI_DESTROYING, &ndev->flags) &&
++	    !skb_queue_empty(&ndev->cmd_q))
+ 		queue_work(ndev->cmd_wq, &ndev->cmd_work);
++	spin_unlock_irq(&ndev->cmd_q.lock);
++
+ }
+-- 
+2.53.0
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayQWvwAKCRA6cBh0uS2t
-rHBMAQD96NRFshYZKcKwnBlPdDdYodRdgpPOpFzCzV+ozOOzwAD6Aw/1EQs4UFYk
-HsFIAU8SI2rq+bwo8EbU43VaTYiWyQY=
-=ZHFr
------END PGP SIGNATURE-----
-
---aZcw7aU1xG8LAPLd--
