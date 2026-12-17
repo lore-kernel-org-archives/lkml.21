@@ -1,111 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523727;
-	b=egw2jzJ1BshrR8ss+O6qApu8YJ2atxyGsVT4qGbuYuJLBYV6IyixFKIpbs6TjFik78Hd
-	 H89yyNiLbtL5oGYBXH1d2rYglVSHhyg9vKHCW3dQSTThLPEOjuiTkkd027eeN5nIG/2Fh
-	 ca43bVhOeaDgxLxxS0/mQj82f5CMIMeE2xsyVUJDFWXWURtj8cC0mANoQDjAkPMW0XUaY
-	 tdA92jBWbdVfr6TzD4t6IeF4xJTBBa6YrWViNcmze4WtUKg1w3X2RkfIqQnMSEbCDfY+X
-	 9FW7MaqAqe/xHsc2C/eOkLcObfw+3bk7e7dKC1f+EVlMtkGvPQSeQl/jhtbIWTj9X3g==
+	t=1797523846;
+	b=e1XJlkTbAWQ2wXLJD6+lkQs2yBXU2RpiT625phXbhuYBgQkvuwrxGuCF/jZ5C6sKZ+er
+	 moRxPy0+WpDOVjTSq9s2WGaAUKCpFw8wKQZGls63nFJww6m2slsy9fMcbvxA+6W3+l7tg
+	 4arZjTiT+QfS83Y8Bhz0lLb9XbtYl0Wef08W+57ob2emChEoV2fScfo7BjrivMh6qOxNa
+	 /rr73AIUitxUz2vgpVEqBoLLdboYc2U7g8Je98Iz3sdj3BxCJcB3pHbEUnCz3uDBF8MUs
+	 LMdlU45ZSAAR7abd0L6h6p3U4zBlPkwj07YFRePKBUboiT0ChBq1PcRzwPlmTg7J0wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523727;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=OOR17qYb5OKwa9GpzafBvuEtxNZn85ERtGzF7X97aG4=;
-	b=iG8NyPRsIFULpso3SHkb9BevKpDNnYmebTsjJ6CUbt/FW/8RxtQIXySbJ+mp6oj0mNqD
-	 Q/dLyhNRbjRa8j1Em1Dpa0q3k1OGIr+U3IRq3Wn1zopqtuKiPR4cQA2SIXhJztMYcf+Qu
-	 ERve3Bysn48A/YeRvUi20FydYm/Ce4VpW5GMqKZcHtGrlZhib4+NWc24gLWumLJKkbBwR
-	 b4/gKWx983ktkomn19m4XSHOwb9LE4DNtPyIQbZiDl81QAi7njcK+O6B+pRpvI++X1c1w
-	 H9tpqNmD2FFF5rYuyAA9BZckkSqoVHiE8bg2lc1SsiY55Zw+5ZS58Z752XZU4LZpACQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523846;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=tZKD1g8pIkPvmFRfu/k0yhQOI68cJi+Hi7g5Su75ieI=;
+	b=Zl0AQ9ObkC5tcpkeNLJQRLr/kZCobnAp5kmizI/ksgq71N2rGbrIu9xJzvNHF7tPNzsi
+	 GrMZxeHeZj4h6eFJ+dzV+L6gKgwWlf5PYZoFp81cqQWYox62Qllr0L91ljF98EA28HysA
+	 ECkLFdz9sfF8S4ZJlgvmxCjFjbEUvvH7iTL3u5zwH8OnvwR+B/ojIbuxgvKBkNyQgrPFT
+	 AsecVyZ1cRoQCfCiDmBbUDzVDJGAcGdzN71WNITm6kXLhgVi4Ka2jru02D5ZeNJDJkYvB
+	 VREGTVasSBI/h99JQ5swZ60OcAi2BaepE7+DuKUqznP0TtW9q9j9j520+MUNYtGQucA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=XyGnQPOn;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=G9z8AtG4;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nA5OB68/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A18606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:08:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73A18606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2D1606A337;
+	Thu, 17 Dec 2026 16:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=XyGnQPOn;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=G9z8AtG4
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id E4AA51300250
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:08:46 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 11:08:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797523725;
-	 x=1797527325; bh=OOR17qYb5OKwa9GpzafBvuEtxNZn85ERtGzF7X97aG4=; b=
-	XyGnQPOnP3/u3OV464sndUgK6DeW5aoBdNN3Xq0RpjU3xdZoXeNoNzIXhBcKc8zk
-	rMvZbQSdA0+SSioQibld/K0gVWpMmSX8VU2z3geEDJc7xGuDXP5wPtw+vY8YOnE/
-	36RQP9p1AKoN70zC3KWgU4NyzDT1UyVgyHuvPcUGOpygj6R1mfGB8hIY1yXX2KT+
-	UwLquy4aQyXQnk1qqD0bfIAHk29dU115f+p7lAaCTCVOgbMYGza5ZbJoKE0Kx/ig
-	BlxpXDILXA/9q9L8tCq95AIOYFGvjl+LtLX1ivwN2YYEd1RvyfL60sVUQFOiVynD
-	ZRUKYYps1YgwlHxXMFUtIA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797523725; x=
-	1797527325; bh=OOR17qYb5OKwa9GpzafBvuEtxNZn85ERtGzF7X97aG4=; b=G
-	9z8AtG4tzQkE2b6bqXGw8iO5ArFqr1O2sU3k6tvZuZWaldeAvtwesFFsFZan/OL4
-	WZQzRBSrt/L1VaZr90kQUhHu7dGDw1onacgVf4FE/vQ8rzrh7kt/b143cYI20xA+
-	hKKU4CCX0ws7qmxU7CZPV5ok+Gp48iqjc5ni7jlOQmd9rbAokq2On6q29zRM+3vg
-	iJq8uiXRS57aXZdRhEkJvMzUcPiO30rW+bC/s8VaT1Q3jer5Z21s637kQqUeEPZJ
-	BOn+lelyZonYbThxVGGnJYGEf714KeGXn8ZDckCFkamPs48BW5GdktIzB1EM46d8
-	PX0AL2CZ0LGfucqaj+Hlg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797523725; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:kZXmsGsgFAQ20GSOcQQ759/1V2aMoFE1zjiWYleBLnJtWpI
-	JfhkBOLPjhi10yUeFw6Hh+AuL9YsDL2XpJJM5b7wHHhG4x85pt1cvJRrdaodWvvI
-	U4hgsV7JAmP72OztTMXfPTOddK7CfjVMwnx2WJciBChgCd91NAxY815A95DTqDoe
-	6HQgMdnw4oeGl1/rYuwpGxlzxbiw8G3MXu1EmNh12L4aC6OArdMvldlQv/kxUtPa
-	DyNO6ar4asguzlAgz5geBAzfKClTM5j2rFCUOukfWeps+HuY48nDVTvkG9DTNG0D
-	uuVII5+NdZzLkYsGmUV7DC/VlaxwvxC490jkjow==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:cqQaw/fPqN5VM6hOM4GJJee4ZsiFFYdojP/3tq3iLvE=:RFkGT8y+ELjEGBJ9H7ft6QXV2hW2g+djb6GD09x4A94=;
-X-ME-Sender: <xms:DQkka6xIYiq7PXPC5G9CnmVkla0nvNi7e-5hdP-QvFNYnZI7DZx5uA>
-    <xme:DQkkaxFNQlu66JzVc-eVD22jv_Dy9NEk6nuQrSTB8uohJc2VP4GyeukHCZPZd0Lws
-    tilrBFkifiB7VZOSsriwbs-LK3-UVSHmqn4kDlyi9o4PsaC75tzpXUT>
-X-ME-Proxy-Cause: dmFkZTEGwDwpHbBcCJ76iK/dIYskuMV4akk1qIAgYC6BPlk6xON2Bm2fQpKNkGwEpkE8OM
-    dEo82B6/flv17GSVG8VFcoeiINrhXjXzTIUaJeMhEegPLwshrO5h3uEIPyqJFtRCOL2LUS
-    LR2Km3Txml8Mw/ctIoQBOWB2YK8whkIQzuSbsYbHLLRMdvl2lquyGEeN4hcMJ0bhwJjQdp
-    Q8zsIJtRMkaBuDKgMb5pziIUAS/GIaDjHE3qlp+rVvyVCFFYS3fyOep/Fo0DxdOGLQtUxv
-    5XYERWoMI+r2WAxkGEBanwHNyqpJGNieUU2sC2eKagJUH1QdXZYha45m2ZL4FHnIal6rKL
-    62pwpK8loIwyJdGr9nPxDzzGCDVI6hTP+13MlVNhI/40XChjbsyC6W0HP//hrerC2bfOFr
-    jKaQcm5Wq0xEk/ncGHjtLyozVY3uxp+44wmEa6oNX7+BS3GG0yZdZaGcoGhUwooFgAtulf
-    4eyepJhDYcz6XrrRE8wpgequkY8owWPesZvUe6+Xrd51sgGGVwP9jsdqhJNIU1IA63f9wP
-    4g0S9iHaSS7KIu4tDmrzjyHcfq3dClJ6dZEBcwYt439m60FwoCZk3/VPwDM+KXZCYk20PI
-    3PPRZJZWC9Q4fHt9h31JlXrYnjBY+t12BxnXlgpxk43k5plIsyH4h9Ci9BQg
-X-ME-Proxy: <xmx:DQkka5IQKHPwiuU3FxeAALw_2ZX8fOGDw4olzojIGGKmF1dnJ47wBQ>
-    <xmx:DQkka6rQFDDAPlIXqTWkMRJZwtLSF_PPegYWFDswpXQlDm69PNNqhg>
-    <xmx:DQkkawxmDCCrCxBIBKh-1CUEELEckgKzDRplNHWNxPJ6hmfOUOwmlg>
-    <xmx:DQkka-tInw0MLDSGN9OAuflXaUOl-aOZOBZIEDuDSM9TO8CgRfPClQ>
-    <xmx:DQkka34yIhGJR6Et71W5BdLa6Hu-Y4BbOT-GSxKtWQMPq-40JdtqHgsb>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 1EFA8B6006F; Thu, 17 Dec 2026 11:08:45 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nA5OB68/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B545D1F031C9;
+	Thu, 17 Dec 2026 16:04:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797523463;
+	bh=tZKD1g8pIkPvmFRfu/k0yhQOI68cJi+Hi7g5Su75ieI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nA5OB68/d3Ih53d+VciEuRRh/54JiHksaRZAjM4zsPby62L9f9/NiLrqmfav/yGUU
+	 Ya66mzIK53088HeTdh4tjwK9lRd0+eZPmf40P1OHV/lbgcpOJxLP/iO+vFgPkXEkNW
+	 ETJ+3jpJuiGPeqVqH5v66kv+1ItrX7FkOi4uamXB/PnmFKUwjYHH6a9kcJZWeJlJBk
+	 suC8HnQ10HqmglekMqC64AOWqSEK+e0hdQpdSKTYI/DWsQ0h94aRMno6SErBv8b8kZ
+	 v7FEsYOriV97NDODBwUda4aR2TLBQK/T7jOVYmosjCgikSR1IlT3JBjH/eM4R8Vl8a
+	 8UYT536prIaIw==
+Subject: Re: [PATCH net v2 2/3] vlan: fix MTU propagation over macsec
+From: netdev-bot+sashiko@kernel.org
+To: xiaolinkui@126.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
+ netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
+Date: Thu, 17 Dec 2026 16:04:22 +0000
+Message-ID: <179752346228.3147.2240246137327129296@kernel.org>
+In-Reply-To: <20261214100406.2291385-3-xiaolinkui@126.com>
+References: <20261214100406.2291385-3-xiaolinkui@126.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,42 +63,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A_MR-yNkAS_-
-Date: Thu, 17 Dec 2026 11:08:24 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Daan De Meyer" <daan@amutable.com>
-Cc: "Jens Axboe" <axboe@kernel.dk>, "Christian Brauner" <brauner@kernel.org>,
- "Daan De Meyer" <daan.j.demeyer@gmail.com>, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org, nbd@other.debian.org,
- "Christoph Hellwig" <hch@infradead.org>,
- "Bart Van Assche" <bvanassche@acm.org>,
- "Shin'ichiro Kawasaki" <shinichiro.kawasaki@wdc.com>, stable@vger.kernel.org
-Message-Id: <1797494506.d721b5d09781@bacik.io>
-In-Reply-To: 
- <20261023-b4-loop-nbd-stale-partitions-v4-2-2baf05e4b2cb@amutable.com>
-References: 
- <20261023-b4-loop-nbd-stale-partitions-v4-0-2baf05e4b2cb@amutable.com>
- <20261023-b4-loop-nbd-stale-partitions-v4-2-2baf05e4b2cb@amutable.com>
-Subject: Re: [PATCH v4 2/2] nbd: drop stale partitions on NBD_CLEAR_SOCK
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-On Fri, Oct 23, 2026 at 09:47:21AM +0200, Daan De Meyer wrote:
-> With the default max_part=16 they linger until the next
-> connect sets GD_NEED_PART_SCAN again. With max_part=0 nothing ever sets
-> it, so they are never removed at all, even though nbd does not set
-> GENHD_FL_NO_PART and partitions can therefore still be added with BLKPG.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-I only get this with max_part=0, otherwise nbd_open()
-sets GD_NEED_PART_SCAN and they're gone after the next open.  With
-max_part=0 your patch fixes it for me, so can you just change the message?
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-The loop patch doesn't apply anymore, because d4fabede1da0 ("loop: remove
-support for swapping loop fds") in linux-next took LOOP_CHANGE_FD out.  Can
-you resend this one alone?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Acked-by: Josef Bacik <josef@bacik.io>
+- [Medium] The new guard in vlan_dev_work()
+  (net/8021q/vlan_dev.c:1099-1101), `if (vlandev->mtu > max_mtu &&…
+- [Low] The updated VLAN_WORK_MTU comment in net/8021q/vlan.h:139 reads
+  "clamp mtu to vlan_max_mtu(real_dev)".
 
-Thanks,
+--
 
-Josef
+vlan: fix MTU propagation over macsec
+
+This patch makes vlan_device_event() (NETDEV_CHANGEMTU) and vlan_dev_work()
+(VLAN_WORK_MTU) use vlan_max_mtu(). As a result, a VLAN over macsec is
+clamped to real_dev->mtu - VLAN_HLEN when the lower device shrinks. The
+clamp is skipped when the lower device is macsec and the saturated limit
+is 0.
+
+> diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
+> index c23704e2a04b9..a8eae98e11078 100644
+> --- a/net/8021q/vlan.h
+> +++ b/net/8021q/vlan.h
+> @@ -136,7 +136,7 @@ void vlan_filter_drop_vids(struct vlan_info *vlan_info, __be16 proto);
+>  /* netdev_work events propagated from the real device, see vlan_dev_work(). */
+>  enum {
+>  	VLAN_WORK_LINK_STATE	= BIT(0), /* sync up/down with real_dev */
+> -	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to real_dev's */
+> +	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to vlan_max_mtu(real_dev) */
+
+[Severity: Low]
+This isn't a bug, but the commit message says the comment was updated "to
+match the new behavior". The new comment describes a clamp that always
+happens.
+
+vlan_dev_work() skips the clamp when vlan_max_mtu(real_dev) is 0 and
+real_dev is a netif_reduces_vlan_mtu() device:
+
+    (max_mtu || !netif_reduces_vlan_mtu(real_dev))
+
+Should the comment mention that exception?
+
+>  	VLAN_WORK_FEATURES	= BIT(2), /* re-inherit real_dev features */
+>  };
+>  
+> diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+> index c51a6b9b12560..369aa3cf84e69 100644
+> --- a/net/8021q/vlan_dev.c
+> +++ b/net/8021q/vlan_dev.c
+> @@ -1093,8 +1093,13 @@ static void vlan_dev_work(struct net_device *vlandev, unsigned long events)
+>  		}
+>  	}
+>  
+> -	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
+> -		netif_set_mtu(vlandev, real_dev->mtu);
+> +	if (events & VLAN_WORK_MTU) {
+> +		unsigned int max_mtu = vlan_max_mtu(real_dev);
+> +
+> +		if (vlandev->mtu > max_mtu &&
+> +		    (max_mtu || !netif_reduces_vlan_mtu(real_dev)))
+> +			netif_set_mtu(vlandev, max_mtu);
+
+[Severity: Medium]
+Does this still leave the state the commit message says it fixes, "the
+VLAN device keeps an MTU that the lower device can no longer carry", when
+the macsec lower device is set to an MTU between 0 and VLAN_HLEN?
+
+macsec_setup() sets min_mtu = 0, so something like
+"ip link set macsec0 mtu 2" is accepted. vlan_max_mtu() then saturates to
+0 and netif_reduces_vlan_mtu() returns true. netif_set_mtu() is skipped,
+so a VLAN at 1464 stays at 1464.
+
+The commit message says there is "no meaningful clamp target" in this
+case. But 0 looks like a valid target. vlan_setup() sets min_mtu = 0, and
+vlan_dev_change_mtu() accepts new_mtu == 0 when vlan_max_mtu() is 0:
+
+net/8021q/vlan_dev.c:vlan_dev_change_mtu() {
+    ...
+	if (vlan_max_mtu(real_dev) < new_mtu)
+		return -ERANGE;
+    ...
+}
+
+vlan_newlink() already uses 0 for a VLAN created over the same macsec
+device:
+
+net/8021q/vlan_netlink.c:vlan_newlink() {
+    ...
+	max_mtu = vlan_max_mtu(real_dev);
+	if (!tb[IFLA_MTU])
+		dev->mtu = max_mtu;
+    ...
+}
+
+The mtu_limit_no_wrap selftest that goes with "vlan: saturate VLAN_HLEN
+subtraction in the MTU limit" expects that.
+
+So a VLAN created over macsec at MTU 2 gets MTU 0. An existing VLAN whose
+macsec lower device shrinks to MTU 2 keeps 1464, and
+vlan_dev_change_mtu() would reject that value with -ERANGE. Is this
+difference intended?
+
+Does this also change behavior when the macsec MTU is exactly 0? Before
+this patch, vlan_dev_work() called netif_set_mtu(vlandev, 0) and
+vlan_dev_change_mtu() accepted it, so the VLAN went to 0. With this patch
+the VLAN keeps its old MTU.
+
+The VLAN MTU never drops below the IPv4/IPv6 minimum, so the IP
+configuration on the VLAN is not torn down. Routes keep pointing at a link
+that silently drops full-size frames.
+
+vlan_device_event() also has no matching exemption. Every
+NETDEV_CHANGEMTU on the macsec device still schedules VLAN_WORK_MTU, and
+vlan_dev_work() then does nothing with it.
+
+The later patch "selftests: net: add VLAN over macsec MTU test" does not
+change this. Its mtu_shrink_below_vlan_hlen case asserts that the VLAN MTU
+stays unchanged.
+
+Would it be simpler to drop the max_mtu/netif_reduces_vlan_mtu() guard and
+always clamp to vlan_max_mtu(real_dev)?
+
+> +	}
+>  
+>  	if (events & VLAN_WORK_FEATURES)
+>  		vlan_transfer_features(real_dev, vlandev);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214100406.2291385-1-xiaolinkui%40126.com
