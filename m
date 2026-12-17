@@ -1,60 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518000;
-	b=HJ4gJ0E9WcDzt2P5uCDqIx/Xl2ba7FDKjE8gbLCseEMNd8k6QpMkCUe8OvE+DltsuBPU
-	 fGwL126FraI9jYP6Zn+e821zsO8vszJ2E/8ICXBwT5KxG42V5p1i+MzdeRHAbfs3sE3uq
-	 auUuX4y8Rh81SQV0+F/UOJfzEBrk1t12zVCDdSBbC2vuzkHJPHVaAM4dLI/cmh1QcdaIA
-	 4DA8T9dAw9cW89f2leBb83Oq2L5rO7IbjPlJ02Mc52tM43arh82qIdsBTcxzidcwxim2M
-	 z4TvJE2MelJW9NeNmi6RMn3UEv396P1P75Twh99WQytPezfq3qbB95DHd8VmuapIeJA==
+	t=1797518033;
+	b=YIQoI4GFebfqauHVsFuICG78a3YRRlB7StFh7yIPO7u7YHBSLv1Rt3hXYTE0vkg8zq+3
+	 uaYzXTl75Q/ezBoLWOCxMzfe0rY0YUGOKhhxNr5GTrRJsl4Wlct9U2uqu+3Zduk8500zp
+	 oQPxvl3HrhgTCx5UXAvDVyXKWKVgJayMUqT3mWgkUKfONE2bftY35dX/aINVrp4OYZD8j
+	 hCL6186cco9gh9wiJftA3vCVpfQEuR2beGhER+AOMgsvB/QGLu6Sj7Qh0x+v0G3oG5g2Q
+	 jigYW6qai4corz/Cy7n1Alo2pjz3biNXzA+sU2WVBF1IzJO/gIIrT1NUN89BIAk4Vjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518033;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=U+ko7+SUA+WW9k/OWk6/uDJHAk/n4NXugEYum57spzk=;
-	b=Rlj8NQXuJalqwOBOFbGn5pszyrYH+gMRVWRGYf74l8u/mHY5jrsT/AkJV1fnemDFcn28
-	 oPo0k9gAEtZniYl9hEAMZUEVBgYiXwrmKSdtsCMZT2T4y1ZHurVSZHc4Y1wkPhMhWZALb
-	 qbQmLeUli+xM973Rqmv/k3wzi4P3gfZygeTONnq87j+fuUqCrTkk5En5IA5xgKW3rqqnU
-	 EcEBrHM6LL83VddS9kM3k+HO76/wElx9+sSlnkU6Fcx/MEnU7BLe4UYm1cPm1LBmLRESk
-	 a0EYTvYvb7D7nR+T9ffVRN70W0KZaWR2A4/F15I/dIAAacdBbNSvxjYNlsblpijWcqA==
+	bh=IQ93mJjvtTxlodYAwjvg+Ri3MuXkjzYlC6/WjVA2eCY=;
+	b=zbHzyGYsc39WRmmElxIQJ6m4mpXtLqJss7gi+C/yZcWtWH7Qwl2pForPprttOYp9TcRj
+	 lO9I0M7uZJxNueGoGL4QkoPnAc1G4Uet+BlMZOmguYi+cKwSvUmcJDniwNIC52uJUzY0x
+	 hR4FCcSGbtA/qrpvTzgSqZj2/D7JvF8G4Mznyvlb/ZtHZubc/ByIFNsNmzGharr/8NQd5
+	 iDHYZt8W7NV1NcnmtmNE1sJkx3JFo/UUlKuFkU7CdkkVrmZ3pdZcLjI8Zvf/MjXejf3pU
+	 hpogEo+yEUdOO0esDveoKHPFvHut7MQR1KMifDYPKfSw0DpKzp4AdW9a1k08n0vAcwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZE7jb9m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQadLLAr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E49606A31D;
-	Thu, 17 Dec 2026 14:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CAAC606A31D;
+	Thu, 17 Dec 2026 14:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZE7jb9m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 568FD1F00936;
-	Thu, 17 Dec 2026 14:33:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQadLLAr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AE571F00936;
+	Thu, 17 Dec 2026 14:33:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517999;
-	bh=U+ko7+SUA+WW9k/OWk6/uDJHAk/n4NXugEYum57spzk=;
+	s=k20260515; t=1797518033;
+	bh=IQ93mJjvtTxlodYAwjvg+Ri3MuXkjzYlC6/WjVA2eCY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AZE7jb9mE6jVGUg+MhxA3hf4Bkqj5+RbXb1T51jeggAfFiufTPIIdKCTSYxyOPN5F
-	 FysSPfKjShwIODpO3JBiGJwFvIe1nL3k/97P7l3kdf3P4mB+NIO8TUaBQdKGHG0lM8
-	 B0xVGA9HGsUQ69PDASPP/4JY24d65MG3R5Aj0hcSOlbAz4v60QD1kfkgduClFS+HOS
-	 KwXcRte8DFN27LNaPpd81YfqRuE316MLZiSo8HiBOJ2+OHX9Q/gT+h8NIWrkVhKuk5
-	 6GdBpbLDZUi/iGGbd/QQWxuBkFrG4EEcHb3ogFl0TUX747ozvYDUPdr5SGwihtwdvd
-	 gFu7/AnbPoKXw==
-Date: Thu, 17 Dec 2026 08:33:18 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, joel@jms.id.au,
-	ryan_chen@aspeedtech.com, conor+dt@kernel.org,
-	linux-kernel@vger.kernel.org, andrew@codeconstruct.com.au,
-	srini@kernel.org, linux-aspeed@lists.ozlabs.org,
-	billy_tsai@aspeedtech.com, ndesaulniers@google.com,
-	morbo@google.com, nathan@kernel.org, krzk+dt@kernel.org,
-	justinstitt@google.com, llvm@lists.linux.dev,
-	devicetree@vger.kernel.org, neal_liu@aspeedtech.com
-Subject: Re: [PATCH v5 1/2] dt-bindings: arm: aspeed: sbc: Describe OTP NVMEM
- provider
-Message-ID: <179751799741.72688.8402936282395252045.robh@kernel.org>
-References: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
- <20261211022228.124778-2-prasanth.padarthi10@gmail.com>
+	b=gQadLLAr5e9vEWIlfKafhpFB9z08rBYtx5sycJt/FZizajAWv+ehTkOa25HYjBiqv
+	 i9+Oig4Rqihnj4U+hMqKId6GMLiHRs7M4b1kWEQTHA4GCfk1FYcWEyfzGD0gMi77R6
+	 g708/QjJ4aqqfwcfzODHIJUnXrhMUpPyPxk4TTseAOo4FQCbGU+6MxUvbh1DPzcPQr
+	 3WfyWkSXQhTTajU8ByK8h7eruAmatgaVGoTwJpQrbpUOXzFgew8SrjYAjWofwEQ0xn
+	 KtPNPtuhUiVl8m1uxz/867Z5/K/td2ZBZe6wB7w4kndor882OSYQg7DrNy86OIZ44Z
+	 EMtxS+kw3MMJQ==
+Date: Thu, 17 Dec 2026 14:33:43 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Wandun Chen <chenwandun1@gmail.com>, vbabka@kernel.org, 
+	rostedt@goodmis.org, hannes@cmpxchg.org, akpm@linux-foundation.org, 
+	bigeasy@linutronix.de, clrkwllms@kernel.org, hughd@google.com, 
+	Alexander.Krabler@kuka.com, liam@infradead.org, rppt@kernel.org, mhocko@suse.com, 
+	mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
+	vschneid@redhat.com, kprateek.nayak@amd.com, surenb@google.com, 
+	brendan.jackman@linux.dev, ziy@nvidia.com, matthew.brost@intel.com, joshua.hahnjy@gmail.com, 
+	byungchul@sk.com, gourry@gourry.net, apopple@nvidia.com, shakeel.butt@linux.dev, 
+	pfalcato@suse.de, jannh@google.com, riel@surriel.com, harry@kernel.org, 
+	lance.yang@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
+ memory
+Message-ID: <ayPyoqXi8Z_zhnge@gremlin>
+References: <20261216041725.3378564-1-chenwandun1@gmail.com>
+ <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,27 +70,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211022228.124778-2-prasanth.padarthi10@gmail.com>
+In-Reply-To: <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
 
+On Thu, Dec 17, 2026 at 03:32:04PM +0100, David Hildenbrand (Arm) wrote:
+> Why is this so complicated? For try_to_unmap() we already have we already have
+> TTU_IGNORE_MLOCK to decide whether to refuse unmapping in mlocked VMAs (and to
+> restore a missed mlock while at it).
+>
+> Can't we just mirror that for try_to_migrate(), and fail to unmap / install
+> migration entry when walking the VMAs+page tables?
 
-On Fri, 11 Dec 2026 07:52:26 +0530, Prasanth Kumar Padarthi wrote:
-> The AST2600 secure boot controller also provides access to its OTP data
-> region. Reference the NVMEM provider schema and use unevaluatedProperties
-> so common NVMEM properties are accepted while unknown properties remain
-> rejected. Cell offsets address OTP data rather than controller registers.
-> 
-> Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-> ---
-> Validation: dt-doc-validate and the selected dt_binding_check target passed.
-> The binding target used dtschema 2026.4 with a local diagnostic lookup fix
-> for trailing # in schema IDs. No validation rules were disabled. Two
-> unrelated TI type diagnostics remain; no SBC diagnostics were emitted.
-> The valid example passed, and an unknown-property negative control failed
-> as expected.
-> 
->  .../devicetree/bindings/arm/aspeed/aspeed,sbc.yaml     | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
+Agreed, but I think the more pertinent question is - why should we bother
+looking at this if the author ignores feedback? :)
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-
+--
+Cheers, Lorenzo
