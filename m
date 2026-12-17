@@ -1,54 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530636;
-	b=xYhgXZ6zFi0ucEnipBe6knUJpYjjDDhzfr/rLSQNsy4tnRZ17CR4QinFnjAUUcth5taJ
-	 4njfrjVYyqw79svlLDQd1X9/eH1Ls32w0xaP0XZMrndHHI+Xu06wUGWkp30+21CBPP2pm
-	 zxuHVIFVBgofo08I/OYe2O9AM9G1y9WWFxL00Tkng2HzoR3z9DUbtdu/vpKKP/iFCfo/4
-	 +BwOJnl380493SJdt9Z+ligLv+I3E+4gCNoXYGly68L07FL0czbRsJhWRn89ezez9X+W0
-	 C55KJSUBgRGTXRklz1zgSZBl4+MpX9/gAimJtolLCCyqGgd/JJbpAZywkS/tDRRyLyw==
+	t=1797530639;
+	b=XOS1/B9VH1w6Hh4xg8yq9FQsIw46OTCqbc6qMxpGCW2J/1gVCeHpk+PR3CtuFw+4sb68
+	 DRY0VHMRlno6Td8Z++moNGPWCV7eTpF+B6UrggFsqG1CD3RfcTlMCuwpTDKWvl/+H8PoU
+	 zvKNLfHzc+yGAU4T/w7sOH2VCbEbtidokE6FgMvtDOxIrAiQ9MMaqsg8kT+0yk7D3lX5T
+	 y5zsRO5gwT7aCIdWGIJfL0ufRRYUYOrGXplbBjruRE1LDrbtXjzu+SLlrD+xgsrbqjKoP
+	 26Zeiz00H8lsb3z+Gg+IGB2aE/fCPpwJqdvc+Lig1W158ZJdK7DwD0S+6bo5MJLVMAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530636;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=TR+zWVquXmuU/FaaaZWFeRPDXYsmxolyzYIFqvbH2cI=;
-	b=SRMCbOPoNjAxTQ290TwMI8e4S9tq6DZ1JbRoSk0MtQqrVD0qBe3nkYUgzqPEtr3QMCov
-	 UIGsdfjbXr3pEYr8nTf38sTzQOiUdJ6ldxUfFH1NwxHE1rMOPCJMSeHaIKhZi5bsmjD5n
-	 NYHXSn2R2uvbd8e+MvDdHgKY2m2K5EZLr1ZY0kJlyAsf4AL1rZcCDccmUSMAsQMZc6DdH
-	 /IpK43GKnVQJWrdhgAtLGrQim0azJnxXmos0bpDASHtdhzlQTQrCPTGs14m/Mn5tkjVHf
-	 yqCENUcir/QjDC4mKXhoBHjUHKsPVn2zKgwvKFCXv/+oBccaYDiH4T6zLidzGvhglgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530639;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=PK2/NtZWJI1yiyzomgscmvF8f9TmYKTQJbaI8BAbaKg=;
+	b=QIpYpF/fqwfGB4LkBG5EjD/3LCZ+/NIp4F4pLdNRMVkH4WMznArRX2hlIwFCGVifMvuc
+	 lLBfAEEUSpa+0uFGg8iL2jD1BHZuq2iuM0kbOhSgofphTrLc24lEVEB7K12gIdHIFD57Z
+	 SoALzdyWwsS3ZD6DatJcAtmY/h2KeMrRV7/1IakMPqvAZxyjL1L2NhHt+38HXRhocMejX
+	 ACC91SulR10fHhTx4i967TWAj2Nb0iTr3kRw9BUTxffJ7gmrqZ3gdnHluMhB/s8PBWWzk
+	 LE1GYLL+vfWmURpQcVmcPIRQThOoxfD6/XWvQf2vpqcxDcXEukrLQqJ2SDDqovH9X0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.134
-Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qikpct58;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9E4606A687
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:03:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C9E4606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-864cea376b5so147749a34.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:03:56 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530635; x=1798135435;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TR+zWVquXmuU/FaaaZWFeRPDXYsmxolyzYIFqvbH2cI=;
-        b=abDgWR5PpgtYpj9QG1mCUirgewbLCwzn//yes3Xvg94MEPQd9PzThKcRbYThQcioeF
-         XkTAxj6hvqBAh91Vbb8e1i6i2zYqillBODt1aaQMwiu8LZ5/XZaSm48wloXa9oQEDsKF
-         GIFiMeCWesOcNpo/n+itRsEjH7TI3BrXCuTKOWWRXBhc8+0Hmepgsi4825bzCG++AHRD
-         HMLKUqPrATb9TIGa6GHjD4WIKLppAsr/ifk62AegSrSDU1lMI3Goslz1Z5T/Dm7vBxyE
-         Pf1lv75wnhb7qeSC/dOGSosvlGjz0KJigvTXRMT9j4MW1YVcwhxFDiqCQoA0Ly9X0UTe
-         2CBQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6N7zWdyNXOD/UwPoxmdCXRhaaKO3wgVnTDZHYm1OVmNrcG1D/YZhuAaD38Ch2t0hyPwqgZe66P+XzoQY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEr3/4IWAng8WClrGXrnbq9VJB4oYEO+MlMe+ZMhH1oxQmCnYf8
-	xq+XjzMJ+1Ivmo55oybrdIVyenWSc6VQlGSutg5/bYsnc31DZhfIgQbTd1ALnUbgLpueW5d3hpQ
-	1IlWZz3sz2D4RHGymOgd1IS8PCH12Pba2XLi7BdAd2B/XJifCWjO0pwHJeSY=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFE9606A333;
+	Thu, 17 Dec 2026 18:03:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qikpct58
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB1E1F000E4;
+	Thu, 17 Dec 2026 18:03:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797530638;
+	bh=PK2/NtZWJI1yiyzomgscmvF8f9TmYKTQJbaI8BAbaKg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Qikpct58wCjyzkm6URR/gVcuYYSFwjmq6WdpXIGHi3rNH84wDOMhu3Rus7kEjgyJ5
+	 rjvWcWYzS/PqTWkt5R76zYYDKU/zmu946Al3mSXU3LgZI6XiQJQr5+5gfHNuNSyRcY
+	 r4GLYEa6o66EJ8nde+Q+gXi59e7+z7TJgGg7Z27p4DHUmGyNR61eCdzIkolK2VbIrT
+	 06McE4yruGI1aaTaXXvopNNELxZKZeeKYKEO7Q9NzdF6L10Zc8R8a+uKtiWFPXnzLx
+	 xBdFRfqZJpRg18HpGCC1+qTqb5VsW7nkki1LT0bavnPtGf4C8lgGYbk4m/CsUhn/ZC
+	 arvnrTapymQAA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Sathya Prakash <sathya.prakash@broadcom.com>,
+	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
+	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
+	Ranjan Kumar <ranjan.kumar@broadcom.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	MPT-FusionLinux.pdl@avagotech.com,
+	Arnd Bergmann <arnd@arndb.de>,
+	MPT-FusionLinux.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 05/12] scsi: mpt3sas: Advance prp_entry_dma by prp_size in _base_build_nvme_prp()
+Date: Thu, 17 Dec 2026 18:01:46 +0000
+Message-ID: <20261217180314.3449707-6-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+In-Reply-To: <20261217180314.3449707-1-lee@kernel.org>
+References: <20261217180314.3449707-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,112 +68,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c235:b0:580:36ec:ef68 with SMTP id
- 5614622812f47-58271b1bc2emr1711133b6e.24.1797530635301; Thu, 17 Dec 2026
- 10:03:55 -0800 (PST)
-Date: Thu, 17 Dec 2026 10:03:55 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b24240b.85da8077.280ac3.000d.GAE@google.com>
-Subject: [syzbot] [wpan?] KCSAN: data-race in dgram_bind / dgram_sendmsg
-From: syzbot <syzbot+ae451ab6de0dfd4bd9cc@syzkaller.appspotmail.com>
-To: alex.aring@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
-	horms@kernel.org, kuba@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-wpan@vger.kernel.org, miquel.raynal@bootlin.com, netdev@vger.kernel.org, 
-	pabeni@redhat.com, stefan@datenfreihafen.org, syzkaller-bugs@googlegroups.com, 
-	willemb@google.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Commit d8335ae2b453 ("scsi: mpt3sas: fix dma_addr_t casts") replaced
+the __le64 pointer prp_entry_phys with the scalar dma_addr_t
+prp_entry_dma, but left prp_entry_dma++ in _base_build_nvme_prp().
+Incrementing a scalar dma_addr_t advances by 1 byte instead of 8 bytes
+(prp_size), breaking page-boundary detection and producing corrupted PRP
+list chain pointers for multi-page NVMe encapsulated transfers.
 
-syzbot found the following issue on:
+Advance prp_entry_dma by prp_size in both increments.
 
-HEAD commit:    9e74372f2d5d Merge tag 'fsverity-fix-for-linus' of git://g..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=1566e5bb580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=56904b035e217f5a
-dashboard link: https://syzkaller.appspot.com/bug?extid=ae451ab6de0dfd4bd9cc
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/b843f5f7a726/disk-9e74372f.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/8e5524edc47e/vmlinux-9e74372f.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/861f7409b83e/bzImage-9e74372f.xz
-
-AI-generated root cause summary:
-In net/ieee802154/socket.c, struct dgram_sock packs bound, connected, want_ack,
-want_lqi, secen, secen_override, seclevel, and seclevel_override into a shared
-bitfield word. While dgram_bind() modifies ro->bound and ro->src_addr under
-lock_sock(sk), dgram_sendmsg() reads these bitfields and address fields without
-acquiring lock_sock(sk). As a result, dgram_bind() performing a
-read-modify-write to set ro->bound = 0 races with dgram_sendmsg() reading
-ro->secen_override from the same 2-byte bitfield location, causing the reported
-KCSAN data race.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ae451ab6de0dfd4bd9cc
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+ae451ab6de0dfd4bd9cc@syzkaller.appspotmail.com
-
-==================================================================
-BUG: KCSAN: data-race in dgram_bind / dgram_sendmsg
-
-read-write to 0xffff888100371bd8 of 2 bytes by task 18081 on cpu 1:
- dgram_bind+0x50/0x2d0 net/ieee802154/socket.c:503
- ieee802154_sock_bind+0x64/0x90 net/ieee802154/socket.c:105
- __sys_bind_socket net/socket.c:1945 [inline]
- __sys_bind+0x1e4/0x290 net/socket.c:1976
- __do_sys_bind net/socket.c:1981 [inline]
- __se_sys_bind net/socket.c:1979 [inline]
- __x64_sys_bind+0x3f/0x50 net/socket.c:1979
- x64_sys_call+0x1ac7/0x2550 arch/x86/include/generated/asm/syscalls_64.h:50
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-read to 0xffff888100371bd8 of 2 bytes by task 18073 on cpu 0:
- dgram_sendmsg+0x3ae/0x780 net/ieee802154/socket.c:678
- ieee802154_sock_sendmsg+0x51/0x60 net/ieee802154/socket.c:96
- sock_sendmsg_nosec net/socket.c:798 [inline]
- __sock_sendmsg net/socket.c:816 [inline]
- ____sys_sendmsg+0x50f/0x550 net/socket.c:2711
- ___sys_sendmsg+0x1c8/0x220 net/socket.c:2768
- __sys_sendmmsg+0x1b6/0x310 net/socket.c:2857
- __do_sys_sendmmsg net/socket.c:2884 [inline]
- __se_sys_sendmmsg net/socket.c:2881 [inline]
- __x64_sys_sendmmsg+0x57/0x70 net/socket.c:2881
- x64_sys_call+0x1fb4/0x2550 arch/x86/include/generated/asm/syscalls_64.h:308
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-value changed: 0x0007 -> 0x0006
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 0 UID: 0 PID: 18073 Comm: syz.2.5010 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-==================================================================
-
-
+Fixes: d8335ae2b453 ("scsi: mpt3sas: fix dma_addr_t casts")
+Closes: https://sashiko.dev/#/bug/linux-c96b2152-a915-4a2b-ba5b-513b837882f9
+Cc: stable@vger.kernel.org
+Acked-by: Arnd Bergmann <arnd@arndb.de>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+v2 => v3:
+ - Rebase onto latest linux-next (no functional change)
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+v1 => v2:
+ - Correct variable name typo in commit message (prp_entry_dma)
+ - Collect Acked-by tag from Arnd Bergmann
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+ drivers/scsi/mpt3sas/mpt3sas_base.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/mpt3sas_base.c
+index b33a3e49608d..db0f6a7000d9 100644
+--- a/drivers/scsi/mpt3sas/mpt3sas_base.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
+@@ -2359,7 +2359,7 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 			 *     contiguous, no need to get a new page - it's
+ 			 *     just the next address.
+ 			 */
+-			prp_entry_dma++;
++			prp_entry_dma += prp_size;
+ 			*prp_entry = cpu_to_le64(prp_entry_dma);
+ 			prp_entry++;
+ 		}
+@@ -2417,7 +2417,7 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER *ioc, u16 smid,
+ 			 */
+ 			*prp_entry = cpu_to_le64(dma_addr);
+ 			prp_entry++;
+-			prp_entry_dma++;
++			prp_entry_dma += prp_size;
+ 		}
+ 
+ 		/*
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
-If you want to undo deduplication, reply with:
-#syz undup
