@@ -1,65 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797483065;
-	b=R/+jVcJlmMobp0Wa9vskGIDuuFKhgCvp8H/vH70VXQ9pyRghuae+zGSDArjJc7f/kcsX
-	 WurcbzBZ0AjYe7jp2gQs44bS9ZiQNXBa9qBtyGhGFG3FK+uZ6dg9c/mtk8dLemGITRm5k
-	 b1GyohHkOA8jydPgIqNMhZsawnAOYJvJBWjPynmGggsP/A3HffoA1RkFPJf8KblV6kUne
-	 6YsAtPza18+aYNYUpOIj6PzvUvwH3iu+CkJMqjnoKZ+bqagXJgfAXMLaw0Mq2axY75g9J
-	 HOZ9sJj3JlLamEFxGmAT3BcBdPensiFnPqtCQ/eDs0Z2UWMpER6WLAZA8IkTw1ePCMQ==
+	t=1797483115;
+	b=UtAOLZSABYzIpcaz24uluJlOlshXuQOPxp+uePvAzMb1iSZjrwB57fRmpBmMqPs1wDwK
+	 2Pa+kOBM8KQVyLghrr4C039127VBuqwdoYt4lzUtBX7aPihUCvmFD0qArpn2qacpTZoOB
+	 n27LVK2oVErsIbobudWpN3QSfCnLZihO8PabyuT/Ztzowtd9VS+QCuhzlFP4R3kdmO2A7
+	 fh9l7AdFI28V+VEcXYo8Nr5Hge+UbMD5bmVu6yT20GCVk9rCX7nbzrQ6rtDfLWEQ0WJdV
+	 +AWBJQehY6WBM+kyJEnYdtMQH7AcOVheGd3Dr1fQlHCI70uaUg0y5dATqkt9ARs1avQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797483065;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date:Message-ID;
-	bh=eqxAQ7+fSTcQmWlKt87v5jsh+4WQkCQMZ+xZr1Jea2o=;
-	b=CpjKWqgWrByO1t86Sy4bUDfFEADYQlRofRbWjj34+lx+xk/+1z2j8NgRcBc/JZfr58LS
-	 1iaS0jLLDx7/qhfpTolpdIq1CiI/iQdEuLIBDftfBxAoMk+nrVV3s3Fv1fnKd5bgQ3aaJ
-	 jnqYp6vkWgi1qpzqirVmVSCNv816xOw4yHuWWGCGubuEF99FXHPjjZ9fV3LVatjmdf3lJ
-	 8F+6wWEcldGX9RM4l7WCrlNK9AtfhGe0grdZgzBAtjd4S2CXqtWPiqOcj/CwDXTJhhKc4
-	 pX3r8hWcA+L9dPtDtARjJdMzCyi7oX/kKcqoZoIkpl5093slCuCEzh5+2T3uEQFVxeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797483115;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Bvw3KAYbqMWwXKslfXFl52rxcL8csKqHzAODHwPFp94=;
+	b=2BJwffoMhmlBwqooiwNTkc1Mdamou5ifYFaGGo+5DMyiCHMZ2qx376RuVq5izv9ahklU
+	 MG0kgoAI0XcE2kMYuTqnTYRJtHD75SxTEX0o0rij3wZz9FvgpbDkd2s3JMmMHWDPPUMJi
+	 P6xIQrNFdBRwBuW4B8eaCCMeamzmyni4+ZSlst2ZZjEp1Smj/w/V8h4tcapLBiY6an1iw
+	 OcgLHVPOA7zf/67UMD2Hv6VNJj4nFiQ50UB45REBeU3DUwF2XU1lFyWMnNMFRaSznE8fk
+	 fvn99T6ZWKS1J3kl4weNkIM4V262zm4ATF18s6Ny3EyH8symAVU0lW6fPDpooiFYpRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FLpXsSG+;
-	arc=none smtp.remote-ip=115.124.28.77
-Received: from out28-77.mail.aliyun.com (out28-77.mail.aliyun.com [115.124.28.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="fW/KR3XP";
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B8D4606A321;
-	Thu, 17 Dec 2026 04:51:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B8D4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 545DD606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:51:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 545DD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FLpXsSG+
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797483052; h=From:To:Subject:MIME-Version:Content-Type:Date:Message-ID;
-	bh=eqxAQ7+fSTcQmWlKt87v5jsh+4WQkCQMZ+xZr1Jea2o=;
-	b=FLpXsSG+7RuU3YFFBZf+TzRe/nBBcpve2UZQDbxR2bHNNl/iFD9yxQUcBez08ZVAaEYDn4LQ9BKslu92N+KzZO/TTlLuqbgVPNVvYOfxBHegv614OIDj5ixnHDAp8E4Z0FrWzrODwtKvgPCWj1HsIUsteetxDBccLEgTSZCmamk=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09253594|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.0279886-0.00167359-0.970338;FP=4455142996750479387|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=14;RT=14;SR=0;TI=SMTPD_---.kPsJuIM_1797483051;
-Received: from 127.0.0.1(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kPsJuIM_1797483051 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 12:50:52 +0800
-From: Weibin Liu <liuwb@xiaopeng.com>
-To: linux-integrity@vger.kernel.org
-Cc: linux-security-module@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>,
- Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>,
- "Serge E. Hallyn" <serge@hallyn.com>,
- Steven Chen <chenste@linux.microsoft.com>,
- stable@vger.kernel.org,
- Zhu Guanglei <zhugl3@xiaopeng.com>,
- Lin Qiaojie <linqj@xiaopeng.com>
-Subject: Re: [PATCH v4] ima: fix races when deleting measurement list records
-In-Reply-To: <20261113145610.1826692-1-liuwb@xiaopeng.com>
-References: <20261113145610.1826692-1-liuwb@xiaopeng.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fW/KR3XP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797483115; x=1829019115;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=+D0cfvytTeNWitgFCT12kpVwXMg9oxnAByUjjQ2oRnQ=;
+  b=fW/KR3XPFBNtlYEEEyXchVQ039jD/YrqQotpLow9o+NWsPwfRN1staso
+   Xz2QetfnKA++yEOUGXL2kxEpi/wdQrs8AOkniTbdQG6KmmILNCXbCvuKy
+   Y10XVVPzje6Q9DY4ZM+Oi7PWlZ3EnP+r0I5f+cPCTMQ5k0CO6ppHg6W29
+   Ha72xUBPDZH1dUQWDJV8Oy0ZlmrHsIyPZ4BoEDhF2ucXczyb5t0NzKFCq
+   DNTmij7kpsXgelDjl62q00VQ9Nnr191mmd3orM1tSl5y1Hbd1Bcg5TKgT
+   B7+Kv8V1QgS3nJ0h8Cg4dBSb3yUzmF/WeS5DrsuwpN+6hggNLHMZOEiUK
+   A==;
+X-CSE-ConnectionGUID: thfLMmN0RgqTzipeFzMDrQ==
+X-CSE-MsgGUID: YktNxSQyRE6lAzum5EdT1g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="164515"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="164515"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 20:51:54 -0800
+X-CSE-ConnectionGUID: KdbM4VBkQ9e1OSZthHijzw==
+X-CSE-MsgGUID: aoWZesOgTSWqaDiQ7SzEJQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19548979"
+Received: from xiaolu.sh.intel.com ([10.239.146.103])
+  by fmviesa013.fm.intel.com with ESMTP; 16 Dec 2026 20:51:50 -0800
+From: Eriksen Xie <xiaolu.xie@intel.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Jani Nikula <jani.nikula@intel.com>,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
+	Eriksen Xie <xiaolu.xie@intel.com>
+Subject: [PATCH v3] drm/edid: Don't prefer reduced blanking for standard timings on EDID < 1.4
+Date: Thu, 17 Dec 2026 12:49:55 +0800
+Message-ID: <20261217044955.1359487-1-xiaolu.xie@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,24 +84,205 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Thu, 17 Dec 2026 12:50:51 +0800
-Message-ID: <179748305111.410950.8798816957147379359@xiaopeng.com>
 
-Hi Mimi,
+drm_monitor_supports_rb() can only read the reduced blanking flag from
+the range limits descriptor on EDID 1.4. For older EDIDs it just assumes
+that every digital sink supports reduced blanking.
 
-Thanks for cleaning up the patch description, the rewritten version
-reads much better than the original.  Please go with your version
-as-is, and thanks for taking care of it without asking me to repost.
+drm_mode_std() uses that to prefer the reduced blanking variant of a
+standard timing. The preference was added by
+commit f6e252bac45c ("drm/edid: Allow drm_mode_find_dmt to hunt for reduced-blanking modes")
+and only took effect once
+commit 383a6d5fdd9a ("drm/edid: Add the reduced blanking DMT modes to the DMT list")
+added the RB entries to the DMT table.
 
-One small note: the original also mentioned the resulting lock order
-(rwsem first, then ima_extend_list_mutex on the write side and the
-seq_file lock on the read side).  I don't feel strongly about it, but
-if you think it would help future readers, feel free to keep a sentence
-on that.  Either way works for me.
+As a result a sink that lists, for example, 1920x1200@60 as a standard
+timing (DMT 0x45, 193.25 MHz) gets DMT 0x44 (154.0 MHz, RB) instead,
+even if its EDID is 1.3 with only GTF range limits and never claims RB
+support. 1680x1050@60 and 1280x800@60 are replaced the same way. A DELL
+P2715Q (EDID 1.3) is one such sink.
 
-Thanks again for the review and the patient feedback.
+The EDID of that DELL P2715Q (edid-decode: EDID 1.3, standard timings
+include DMT 0x45 1920x1200@60, GTF range limits 29-75 Hz V, 31-140 kHz H,
+max dotclock 600 MHz, no reduced blanking flag):
 
-Regards,
-Weibin
+    00 ff ff ff ff ff ff 00 10 ac ce 40 4c 35 33 32
+    1d 1b 01 03 80 3c 22 78 ea ee 95 a3 54 4c 99 26
+    0f 50 54 a5 4b 00 d1 00 d1 c0 b3 00 a9 40 81 80
+    81 00 71 4f 01 01 b8 ce 00 50 f0 70 5a 80 18 10
+    8a 00 55 50 21 00 00 1e 00 00 00 ff 00 34 30 46
+    48 46 37 37 48 32 33 35 4c 0a 00 00 00 fc 00 44
+    45 4c 4c 20 50 32 37 31 35 51 0a 20 00 00 00 fd
+    00 1d 4b 1f 8c 3c 00 0a 20 20 20 20 20 20 01 ff
+    02 03 3b f1 55 61 60 5f 5e 5d 10 1f 20 05 14 04
+    13 12 11 03 02 16 15 07 06 01 23 09 1f 07 83 01
+    00 00 6d 03 0c 00 10 00 00 3c 20 00 60 03 02 01
+    67 d8 5d c4 01 78 c8 00 e2 0f 03 08 e8 00 30 f2
+    70 5a 80 b0 58 8a 00 55 50 21 00 00 1e 04 74 00
+    30 f2 70 5a 80 b0 58 8a 00 55 50 21 00 00 1e 02
+    3a 80 18 71 38 2d 40 58 2c 45 00 55 50 21 00 00
+    1e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 43
+
+Where the support is only a guess, keep the plain DMT mode if it is
+within the sink's range limits and only fall back to the reduced
+blanking mode when it is not, or when there is no range limits
+descriptor. That keeps RB for sinks that need it to fit their pixel
+clock limit. EDID 1.4 sinks that explicitly declare reduced blanking are
+unchanged.
+
+Signed-off-by: Eriksen Xie <xiaolu.xie@intel.com>
+---
+v3: Address the Sashiko AI review of v2:
+    - Only prefer the plain DMT mode if the range limits give a max pixel
+      clock; with it unspecified there is nothing to show the higher
+      pixel clock of the plain mode is fine, so keep the RB fallback.
+    - Don't look for the range limits descriptor on EDID 1.0.
+    - Keep the plain DMT mode across the RB lookup instead of freeing it
+      and looking it up again.
+    Not added: a Fixes: tag, the heuristic is 14 years old and this changes
+    which mode is picked rather than fixing a regression.
+
+v2: Don't nest drm_for_each_detailed_block() in drm_mode_std() (Jani).
+    Look up the range limits descriptor once in add_standard_modes() and
+    pass it down. Rebased on current drm-misc-next.
+    https://lore.kernel.org/r/20261217043148.1355264-1-xiaolu.xie@intel.com
+
+v1 review: https://lists.freedesktop.org/archives/dri-devel/2026-December/627582.html
+
+ drivers/gpu/drm/drm_edid.c | 65 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 62 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index cb1e9e522..a6b5413dd 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -155,6 +155,7 @@ static const u8 amd_vsdb_min_len[] = {
+ struct detailed_mode_closure {
+ 	struct drm_connector *connector;
+ 	const struct drm_edid *drm_edid;
++	const struct detailed_timing *range;
+ 	bool preferred;
+ 	int modes;
+ };
+@@ -3402,12 +3403,20 @@ drm_gtf2_mode(struct drm_device *dev,
+ 	return mode;
+ }
+ 
++static bool std_dmt_mode_in_range(const struct drm_edid *drm_edid,
++				  const struct drm_display_mode *mode,
++				  const struct detailed_timing *range);
++
+ /*
+  * Take the standard timing params (in this case width, aspect, and refresh)
+  * and convert them into a real mode using CVT/GTF/DMT.
++ *
++ * @range is the monitor range limits descriptor of the sink, or NULL if it
++ * has none. It is only looked at before EDID 1.4.
+  */
+ static struct drm_display_mode *drm_mode_std(struct drm_connector *connector,
+ 					     const struct drm_edid *drm_edid,
++					     const struct detailed_timing *range,
+ 					     const struct std_timing *t)
+ {
+ 	struct drm_device *dev = connector->dev;
+@@ -3473,10 +3482,29 @@ static struct drm_display_mode *drm_mode_std(struct drm_connector *connector,
+ 
+ 	/* check whether it can be found in default mode table */
+ 	if (drm_monitor_supports_rb(drm_edid)) {
++		/*
++		 * Before EDID 1.4 reduced blanking support is only guessed, so
++		 * don't let the guess replace the timing the sink listed: keep
++		 * the plain DMT mode if it is within the sink's range limits.
++		 */
++		struct drm_display_mode *plain = NULL;
++
++		if (range && drm_edid->edid->revision < 4) {
++			plain = drm_mode_find_dmt(dev, hsize, vsize,
++						  vrefresh_rate, false);
++			if (plain &&
++			    std_dmt_mode_in_range(drm_edid, plain, range))
++				return plain;
++		}
++
+ 		mode = drm_mode_find_dmt(dev, hsize, vsize, vrefresh_rate,
+ 					 true);
+-		if (mode)
++		if (mode) {
++			drm_mode_destroy(dev, plain);
+ 			return mode;
++		}
++		if (plain)
++			return plain;
+ 	}
+ 	mode = drm_mode_find_dmt(dev, hsize, vsize, vrefresh_rate, false);
+ 	if (mode)
+@@ -3735,6 +3763,22 @@ static bool mode_in_range(const struct drm_display_mode *mode,
+ 	return true;
+ }
+ 
++/*
++ * Whether a standard timing's plain DMT mode may be used instead of the
++ * guessed reduced blanking one: it has to be within the range limits, and the
++ * range limits have to give a max pixel clock, otherwise there is nothing to
++ * show that the higher pixel clock of the plain mode is fine.
++ */
++static bool std_dmt_mode_in_range(const struct drm_edid *drm_edid,
++				  const struct drm_display_mode *mode,
++				  const struct detailed_timing *range)
++{
++	if (!range_pixel_clock(drm_edid->edid, (const u8 *)range))
++		return false;
++
++	return mode_in_range(mode, drm_edid, range);
++}
++
+ static bool valid_inferred_mode(const struct drm_connector *connector,
+ 				const struct drm_display_mode *mode)
+ {
+@@ -4025,7 +4069,8 @@ do_standard_modes(const struct detailed_timing *timing, void *c)
+ 		const struct std_timing *std = &data->data.timings[i];
+ 		struct drm_display_mode *newmode;
+ 
+-		newmode = drm_mode_std(connector, closure->drm_edid, std);
++		newmode = drm_mode_std(connector, closure->drm_edid,
++				       closure->range, std);
+ 		if (newmode) {
+ 			drm_mode_probed_add(connector, newmode);
+ 			closure->modes++;
+@@ -4033,6 +4078,15 @@ do_standard_modes(const struct detailed_timing *timing, void *c)
+ 	}
+ }
+ 
++static void find_range_limits(const struct detailed_timing *timing, void *c)
++{
++	struct detailed_mode_closure *closure = c;
++
++	if (!closure->range &&
++	    is_display_descriptor(timing, EDID_DETAIL_MONITOR_RANGE))
++		closure->range = timing;
++}
++
+ /*
+  * Get standard modes from EDID and add them. Standard modes can be calculated
+  * using the appropriate standard (DMT, GTF, or CVT). Grab them from EDID and
+@@ -4047,10 +4101,15 @@ static int add_standard_modes(struct drm_connector *connector,
+ 		.drm_edid = drm_edid,
+ 	};
+ 
++	/* Only EDID 1.1 to 1.3 needs the range limits, see drm_mode_std() */
++	if (drm_edid->edid->revision >= 1 && drm_edid->edid->revision < 4)
++		drm_for_each_detailed_block(drm_edid, find_range_limits,
++					    &closure);
++
+ 	for (i = 0; i < EDID_STD_TIMINGS; i++) {
+ 		struct drm_display_mode *newmode;
+ 
+-		newmode = drm_mode_std(connector, drm_edid,
++		newmode = drm_mode_std(connector, drm_edid, closure.range,
+ 				       &drm_edid->edid->standard_timings[i]);
+ 		if (newmode) {
+ 			drm_mode_probed_add(connector, newmode);
+-- 
+2.43.0
+
