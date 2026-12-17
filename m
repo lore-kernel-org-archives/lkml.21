@@ -1,68 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.155.132
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797544554;
-	b=eaWgysCWBZ5n/UXfUkMHn7H7JnGEOA8b9rbeXHLJRB4qPXf79pxC/+KHkzKtLc8KMTDF
-	 JyPTc/Ixz2Br0U18NaqWAe6HnGYjMSijYKWyKpvcHbJepxPhuew3yvpofgc304CsZ/gms
-	 HZevPBYHshoarR83UrUszWUHzQFzWTM9LsxleRITKdr4eHEDAReRYTKx+FcEcKhi6tut+
-	 SrMi7N2MrAZqSH5hldEc1ZYiS5KJ1GY71G0E391JtIEUHPdM/efiCKutH+9JDWQCxM+PU
-	 CPI7jLE63fLpJgNmUJUN2/ixw0LUAH+Mrq9nGQXBoAat8zSmxBrcnJGzzH509Eks1qA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797544554;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CMAE-Envelope;
-	bh=l9ia2h5xY9Gl6RoaI3tAbyO4mX8PIqauE8vO1oNO46g=;
-	b=ddno8XLG50YW5eH3KDIyxEMCVdrnlx4ifnGYTbH+sH5UHqx0e4QV3SxYYcPkdh06TS2g
-	 L/Ag6+JDuy8tI0K3OyDkdg33M59ovh3wEJwZ9gb4Oqrmeot1OomcHUlBR1LHxvLi/JaV/
-	 Vuv7PrClC3lJjvVKKrq9HtiQM+0vRKAI16JhQ7SlO2piFgtcLFmJbP6FiBcBqzZi9O/dh
-	 QpfqlwoowGvP3Nri2yTMsIkFcebqdt3PWWeY1ZnBLGjowQQExu+YgXkS8w+3f32PwPivF
-	 PRAHfv5heyRLzeDLT5yurnKCyrIia22OwgXmdqwZ1Rq5kLF59EAJZLZ+SBwD49AqlNg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Aynz+ICO;
-	arc=none smtp.remote-ip=62.149.155.132
-Received: from smtpdh18-1.aruba.it (smtpdh18-1.aruba.it [62.149.155.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797544605;
+	b=zmGp8Jh9vD4BwCnEZ4oOd5H00Z8UaNi8kFhjewkf50UCiDCotxdkpYBB3hdN5LipNzyt
+	 FsBUcEi5XHrZ8gw67JbM/AGhGMMRtcHbPrwRrFcCnZhz0m1bxkS8eITDrhu9YM8u7r6K6
+	 +qv0dcvM4nblszEXUtau9sVgtyAlAjjysMDjJrKGgN1/tCjyxD8DAi2nf6wsW4GQ5p1RN
+	 qZ9zzlN+WyBOg8+oIRM/AW+ovXaX5ypRK8y1aCdDhS9jF5SUNRFEXs5DfGjpzZricg/c2
+	 ERLcirjo89MNa0ax1Vs95JDTqByvYqK3eyM9gpNtL6hm6zB7vrG1M2XAEUDNF6XuGdA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797544605;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=EaHdkjPqjI1Rr2ZCoy+POCB+ybGC2yveXchkntdPViI=;
+	b=s/o5TmDh11AOmNPmwac0slf0x2zC8yv9/6/vkeorO0avl0EgUWDOqFtISm6MGBDyQBVP
+	 kYPKyiGeubR/ak40wLpk0eS8eQivhhbYxM8nznckL52XDuwcE50ix9SaFtxDgbzBJFCza
+	 944Uf+CFb+6BJyo6wPky0j5I0Zij6tV05psvGm4R5QbdTkIcnhi1B+jb5A8LNlKwyPVqn
+	 ak9VJGT8usmni/3DSYcFwVj6ExnX1gZBSxxQRj4OtGGluT2X1X3MSCnorrl+0bX2MM6D+
+	 7uLS9IokhmnnhnDLXqG3QYeRvYdkLFNBfKUhf0CAvyZtkRHpk5nlaONCdGGUzV6Qz7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kQJ4du1h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305F5606A33B
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:55:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305F5606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670AC606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:56:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 670AC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Aynz+ICO
-Received: from localhost.localdomain ([87.6.138.161])
-	by Aruba SMTP with ESMTPSA
-	id eJRvxYAUsFYYXeJRvxjmoB; Thu, 17 Dec 2026 22:55:44 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1797544544; bh=mvdoYKtZ5OtjZvru8cnM8xkB8ulyBi5Xb/m74nOJaRg=;
-	h=From:To:Subject:Date:MIME-Version;
-	b=Aynz+ICOPS8Hxz0RCcQ42CGC0s7h3j9T0239qM3tTVkhLfae3jF3qQTUwZFI/hiWf
-	 DA24jEDy7OHku2kM0zxg0fzIMWq/0Dah2B6GifWzmv3nrG0x49w505tIAqCWtGgOyD
-	 BRQ89xlnI9vJvF99cdo5En2Bd+b0RKjXBgsjJEWe7JjvCW3MeuIHmYieoiDkU+f57l
-	 y4ymx5U3UzSUVDN0OimTHr+ElkFclE/MgP2HQ+QweCvCQLEPzBHWQKimhXbgrjUO+F
-	 ONHXOALDpn++KCcdIxGExQBR+QbcGKWOSiiN8G3tcEUQot6Sm7WoxHQjk425DAjHq/
-	 LwMeoPdcipbFA==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>,
-	Rob Herring <robh@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	=?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Heiko Stuebner <heiko@sntech.de>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/panfrost: keep the GPU clock low while runtime suspended
-Date: Thu, 17 Dec 2026 22:55:43 +0100
-Message-ID: <20261217215543.3502753-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kQJ4du1h
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a9be758734so763390f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:56:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797544603; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dwqfTPQOZhwPLiOegXq8bEE3G2Qus+IHQol6F0Zps4q0mYHnypRA/oZM4AZF5HXSri
+         Hvf83e5NPdb7ipem0uy7ek9k+u4h/Dk/EkLS6lRB4EEOLmtlW3NsP9rDOltDGiKsfVeN
+         vNWK61bIHiSBZPmqRDgbZ1+3B7LA5vKOduR90n9oDN+oukLdlHNuJ779VjYofsi7vN0E
+         BIubdbp7Jdxerh5Iu+HGNBiuONR6aRzqQLl1jvW1MqDAKglLXKI/Ue+p7FQBSInOs7u2
+         yt1la+DpI91x4XC533Upya57GJX/6Cw6RaslVvHRk+uatEe1LjBs5UVcYUA2YvIA6n5R
+         YCuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EaHdkjPqjI1Rr2ZCoy+POCB+ybGC2yveXchkntdPViI=;
+        fh=EBBB+VrxTV9xiwJGdyXBNfqL9T6MznVjLusoheOKqcY=;
+        b=gTGWahsZ4lrSPxQAVc5X1GQ9LfM+BOaBFmOwuyweU8FM/AYSFyGuj5capT7exIOANN
+         OSXcf9vNKPdGJXO0JSH02ThNqQABLFA7i2UJi77BupwPJGrhhddflUtodxpdqrdlsEDo
+         92paSfHhnub/0XW+CTSfT1dVQqurdl8eI9HyXBuLNqwEL1BIMUzan5ni3SWlw/uYot5U
+         0jhWaF5c3Rv5BLdN3Si6Y5pi/sd6ejY56V1uWEJUXkzVworrS0ybZjSHrSA1Dqb5Sh6W
+         sglPscnz5OhGEIIxnokHhAn8GRrl7bHu4gm19vHkh9cFdp2P8lN4z9crVjvdx9jbJvby
+         ebkA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797544603; x=1798149403; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EaHdkjPqjI1Rr2ZCoy+POCB+ybGC2yveXchkntdPViI=;
+        b=kQJ4du1hS9L546/EnM2ZvXAXw4agGMvhuza53fAm4z5OY3Q+pKR//dfK236JZ9/8nJ
+         +cp5p2Fd4ku+j2IrNbk2EuSdV6clAgB868MocgSw3fqyP75W9SH9ht02QAfrJs5rwCkn
+         sYtt0CLKVCwzTqBBtqn+a4QzM19XkS0fAKucSlsA5Al6jN17PFtGZ46hRqPt1MGHgcZn
+         8BJbhiZ0tAqZ2eu9JSNYSBG+XS9SJZ3OigZzLVDDFVjvOC7TRUwkMdf/x8aoTf/o9Tbu
+         uWqmcOlHN4dbLsdb+f51jPoyz5XvJJmz3cD7+tKWZrQF1GW6WnBF6KWHXuJHqU/idEG1
+         eyFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797544603; x=1798149403;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EaHdkjPqjI1Rr2ZCoy+POCB+ybGC2yveXchkntdPViI=;
+        b=d0DJeYjsgXavDNUTFwNmNwKrtPramCPv104+UD5XdTebZdAR3IKjH3UAtpFVNuz2rt
+         cldRt+tCbOEXBX1gf9Ml6B57YN1MXIeILTiiv60stRGIdkL3NtWvuaD061sH/AcUvl3n
+         hjEsp/6zs0tEM/bLwNnzczFcFrGl9wD09B7q4iUiHfmZSX72TDAzDQo1eYVFfqDaTPSx
+         HEGxQb3OXawe2Pe6N9qzrZgPtfzIw6GWPhmub1tVqwvCKBqobY018g+oqgZQgRZLOm6H
+         AYRFLA4mwoY0xEtGSu+GrxJqkpv9b5kqDpq/jFJRyRJ++yPlZjUKe99eVLZuHRKxmzfD
+         7uiQ==
+X-Forwarded-Encrypted: i=1; AL+hErH1IIEf/B4WLmT+nGTUXV+4jMlQx768BfcdvaPk9wQOfUvJQe0r79Ny3ts2QbRohpVlw+aDKUm48MdfMdk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAFMwf8UInElcxl32PpwlmUJ9mNPTxGaU4Cb9ZzjZKYfBiN6fw
+	Y2/Kwpt+lluwzY9Yy6ZCsqivz7Kj3G8UEk0gahH0gNMRdepQvh8PyXhKzKoYTVepKlaqzjg5o8E
+	aCCbtazys/wgtbHQT8bMUPsXBIfjuJ5EtIVCvcpA=
+X-Gm-Gg: AZFdTZeeEmWKoAWUZaHepzEw2SVmHwRobdyi7+9yQEvh9FUQB13sHTA+uA3B4HfLwbf
+	Ocs5y1+Irz5iWZUlsXk7Q3VjFfRuDXrqEq9MXfBqA8CZ++KzNIok3nlZykUcfiDTIPFTmUlWxBR
+	SN0VdaM+OxApvZwiUAX9EUgMMePvqUHBM8y09aqYFwb4kyz+9a0QgC43V7tUFqvKsuLZd+LCOAK
+	Ok5noNE/nWlUur6Cx2u2ukmi4RIAt73GOOtolKkqPlCZB3cZgXsZWt4g+xhxDs1tR26lM+GAUn9
+	GttXoykxiV50OTiS7XHTQiW5yPNKD/VSg1ktxfU6TXU98L+5ODbq79BDteEKiH9VIIQdNRK1j7a
+	jIgP5LTSc4PKhQrVJdHOGtmehIAkMiWJyq8904/y/zmSJuhMgj+Yio5RtFlN4DguTQyrhAIT7r6
+	TJ8g592Q6zijQSasG5FbPuVYqN6JKm2oAAkCQgDMt2iHrw2uczC5c7LwF0MZ7X4A41FJ/QGNpzt
+	eQuEoKOZdAUeCYIapPcO3iT2j+X9NwZhfYzINf0iYxat5AQ3jOb6TPx21gaueJuWqyopeiRh1NT
+	7QfZsEreBgLQB/h6FunZ
+X-Received: by 2002:a05:6000:29cd:b0:4e8:ce77:9a6f with SMTP id
+ ffacd0b85a97d-4ec1d891d4dmr4210533f8f.14.1797544602303; Thu, 17 Dec 2026
+ 13:56:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,152 +107,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfJos3KzNi/TQ8FoU8fgx3gerlXbqPxa7NrRPuEOf0a2Up1bvZxKnTJ7LTkrg2Mvu2VbLf5TINcarvZj2yzBVuSLtJfS7C42DIPlyP0g5va9COTig/UYk
- GcwDqOYsfL1eb0JhypcvjwCAcnWqfGvOPmf+a931Jc0CnaRR1DPU8GiRk/RN/MYcSOO4frRjwn0Y9TED496GID94BLpnBNUcUAsOTvr8hvmPQThTSanQ0Zhb
- 0j+wo/NFXy05ThVTFTTwqYHym/wsY1m+49e1V6tCCrWJiuFFGgtdtsZVMrQXOCE1TzdPlXcOwz2gyo4CKosTob7wygRzKhI3G8aYj4SbApBsHe9tR9MxllCc
- oTRgwtqu0obOIMfOXUf1Q+BTZLD+oBe8hpCFL7BPWdYu6skr6r2FJKYiqbd5ht2qjCota+fhmeJyZoaM89QTf1c6l6oD05FbPqcoeV+CEk2qi4fOsCx+Fqly
- 5ou1+lelKb5GzhHY7NKPzJY+mhUdDuPsS+ajNjAvkDLEF7YYCYDOU1QJIUio8KD635ESCzNUEoOO6iBKrWgteLjerandQxZUxmcGMwg0ugN+1B0IIS3X2Xe0
- 7JMGqt4rK0/2yA/Civ+RMWhEOxfJxkVY4xayQCoKK7Zz3z+NSpU2tUE+yaONZdO9D3k=
+References: <20261217165341.2976299-1-arighi@nvidia.com> <20261217165341.2976299-2-arighi@nvidia.com>
+In-Reply-To: <20261217165341.2976299-2-arighi@nvidia.com>
+From: John Stultz <jstultz@google.com>
+Date: Thu, 17 Dec 2026 13:56:30 -0800
+X-Gm-Features: Aa3M54qKyBc0V32_7HCfhdHH2_388FGikytLr_FHCEitdL_KpSnwKR-Ihbzs3jc
+Message-ID: <CANDhNCoscWBZeqS__jkJMysq6RLoPT7FLCd0V_vFFemY+SNPgA@mail.gmail.com>
+Subject: Re: [PATCH 1/4] sched: Let switching_to() decide whether to keep a
+ retained proxy donor
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Tejun Heo <tj@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, Tao Cui <cuitao@kylinos.cn>, 
+	Peng Huang <penghuang@google.com>, sched-ext@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The power domain of the GPU is switched off and on by the generic power
-domain core around the runtime PM callbacks of panfrost, with the GPU
-clock at its last rate. On the Rockchip PX30, when devfreq keeps the
-clock at the highest operating point (480 MHz, as with the userspace or
-performance governors), powering the domain up fails:
+On Thu, Dec 17, 2026 at 8:54=E2=80=AFAM Andrea Righi <arighi@nvidia.com> wr=
+ote:
+>
+> Proxy execution retains mutex-blocked donors on the runqueue. A BPF
+> scheduler with SCX_OPS_ENQ_BLOCKED admits donors that block while it
+> owns them, but sched_ext is not currently designed to pass it donors
+> retained elsewhere, regardless of SCX_OPS_ENQ_BLOCKED. To enforce this,
+> explicit hooks in __sched_setscheduler() and in the root enable path
+> block a retained donor before sched_change_begin() records its queued
+> state.
+>
+> These hooks don't cover every way into sched_ext. For example,
+> rt_mutex_setprio() has no such hook: an EXT task that is PI-boosted into
+> RT/DL and blocks on a second mutex while boosted is retained by RT/DL
+> and handed back to sched_ext as a queued blocked donor on deboost. The
+> __sched_setscheduler() hook also only triggers when the requested policy
+> is SCHED_EXT. When the BPF scheduler takes over all tasks (no
+> SCX_OPS_SWITCH_PARTIAL), switching an RT/DL task to SCHED_NORMAL, e.g.,
+> via sched_setscheduler(2) or sysrq-n, also moves it into EXT without
+> blocking the donor. In both cases, a BPF scheduler without
+> SCX_OPS_ENQ_BLOCKED receives a queued blocked donor it never admitted:
+> the donor is enqueued without SCX_ENQ_BLOCKED and, once picked, proxy
+> execution runs the mutex owner on its behalf, even though the BPF
+> scheduler opted out of it.
+>
+> Rather than adding more hooks, let the incoming class decide: make
+> switching_to() return whether the class accepts a retained proxy donor.
+> When it doesn't, sched_change_end() blocks the task instead of
+> enqueueing it; sched_change_begin() already dequeued the task from its
+> old class, so finish the block without dequeueing it again: hand the
+> donor role back to rq->curr if needed, account the sleep and clear
+> p->on_rq. The callers hold p->pi_lock, so the task cannot be woken and
+> migrated underneath.
+>
+> On the sched_ext side, switching_to_scx() refuses retained donors unless
+> the BPF scheduler admits them, which covers every class transition into
+> sched_ext, so the explicit hooks can go. The root enable path also drops
+> DEQUEUE_NOCLOCK, since the hook was the one updating the rq clock.
+>
+> A BPF scheduler with SCX_OPS_ENQ_BLOCKED now inherits retained donors on
+> class entry instead of having them blocked. A queued donor is passed to
+> ops.enqueue() with SCX_ENQ_BLOCKED as soon as the scheduler isn't
+> bypassing. The current donor, like any running task entering sched_ext,
+> keeps running without going through ops.enqueue(), and gets
+> SCX_ENQ_BLOCKED the next time it does.
+>
+> Update the enq_blocked selftest, which checked the donor state after
+> root enable, accordingly.
+>
+> Fixes: be8be8acb268 ("sched_ext: Block proxy donors before taking control=
+")
+> Reported-by: Tao Cui <cuitao@kylinos.cn>
+> Closes: https://lore.kernel.org/r/20261112144935.583937-3-cui.tao@linux.d=
+ev
+> Reported-by: Peng Huang <penghuang@google.com>
+> Closes: https://lore.kernel.org/r/20261122042605.2996910-1-penghuang@goog=
+le.com
+> Suggested-by: Peter Zijlstra <peterz@infradead.org>
+> Signed-off-by: Andrea Righi <arighi@nvidia.com>
 
-  rockchip-pm-domain ff000000.power-management:power-controller: failed to get ack on domain 'gpu', val=0x41244124
+I have also been getting automated AI review reports on this, similar
+to what Tao and Peng raised, so I'm glad to see this getting sorted!
 
-and the next GPU register access ends with an SError and a kernel panic.
-At 200 MHz the domain powers up fine.
 
-So let's put the clock at the lowest operating point once the GPU is
-powered off in runtime suspend, and also when devfreq changes the rate
-while the GPU is suspended, then restore the devfreq rate at runtime
-resume, when the power domain is on again.
+> -#ifdef CONFIG_SCHED_PROXY_EXEC
+> -static void zap_balance_callbacks(struct rq *rq);
+> -
+> -static inline void proxy_reset_donor(struct rq *rq)
+> +/*
+> + * Make the execution context the donor again once the old donor has bee=
+n put
+> + * and rq->curr has been set as the next task.
+> + */
+> +static inline void proxy_set_curr_donor(struct rq *rq)
+>  {
+> -       WARN_ON_ONCE(rq->donor =3D=3D rq->curr);
+> -
+> -       put_prev_set_next_task(rq, rq->donor, rq->curr);
+>         /*
+>          * A pick that dropped the rq lock checks next_class after relock=
+ing to
+>          * catch a higher class wakeup, see rq_modified_above(). Don't lo=
+wer it.
+> @@ -3856,10 +3868,21 @@ static inline void proxy_reset_donor(struct rq *r=
+q)
+>         if (sched_class_above(rq->curr->sched_class, rq->next_class))
+>                 rq->next_class =3D rq->curr->sched_class;
+>         rq_set_donor(rq, rq->curr);
+> -       zap_balance_callbacks(rq);
+>         resched_curr(rq);
+>  }
+>
+> +#ifdef CONFIG_SCHED_PROXY_EXEC
+> +static void zap_balance_callbacks(struct rq *rq);
+> +
+> +static inline void proxy_reset_donor(struct rq *rq)
+> +{
+> +       WARN_ON_ONCE(rq->donor =3D=3D rq->curr);
+> +
+> +       put_prev_set_next_task(rq, rq->donor, rq->curr);
+> +       proxy_set_curr_donor(rq);
+> +       zap_balance_callbacks(rq);
+> +}
 
-Tested on a Rockchip PX30 EVB (Mali-G31) with glmark2-es2-drm and the
-GPU clock pinned at 480 MHz with the userspace governor: without this
-patch the board panics at the first runtime resume, with it glmark2
-runs repeatedly.
+So something here I'm trying to work out in my own fixes series that
+has been driven by AI reports, which collides a bit with your change:
+I'm thinking of going back (basically) to proxy_resched_idle() instead
+of proxy_reset_donor().  I've gotten a lot of different issue reports
+that all come back to proxy_reset_donor() being called when a
+rq->donor is woken.  Switching rq->donor suddenly from what
+pick_next_task() gave us, to the owner (rq->curr), means we can end up
+running a task that just blocked, or a throttled task (which can cause
+list corruption), or with a sched_ext task where we skip
+dispatch_one().  The older method of breifly switching the donor to
+idle before rescheduling seems like the safest approach (though I'm
+trying to recall if K Prateek's original suggestion for
+proxy_reset_donor() this was driven by a corrrectness issue or
+efficiency).
 
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
- drivers/gpu/drm/panfrost/panfrost_devfreq.c | 49 +++++++++++++++++++++
- drivers/gpu/drm/panfrost/panfrost_devfreq.h |  2 +
- drivers/gpu/drm/panfrost/panfrost_device.c  |  4 ++
- 3 files changed, 55 insertions(+)
+I don't know if that might reduce the need for some of the logical
+changes here, or not, but I wanted to raise it, as this seems to be
+the source of a lot of trouble in edge cases.
 
-diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.c b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-index 0fe81d259274..3de05179deb2 100644
---- a/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-@@ -7,6 +7,7 @@
- #include <linux/nvmem-consumer.h>
- #include <linux/platform_device.h>
- #include <linux/pm_opp.h>
-+#include <linux/pm_runtime.h>
- 
- #include <drm/drm_print.h>
- 
-@@ -28,6 +29,46 @@ static void panfrost_devfreq_update_utilization(struct panfrost_devfreq *pfdevfr
- 	pfdevfreq->time_last_update = now;
- }
- 
-+/*
-+ * The power domain of the GPU is switched on and off with the GPU clock at
-+ * its current rate, and the Rockchip PX30 fails to power the domain up
-+ * ("failed to get ack on domain 'gpu'") when that is the highest operating
-+ * point, which happens when devfreq keeps the clock there (userspace or
-+ * performance governor). So keep the clock at the lowest operating point
-+ * while the GPU is runtime suspended.
-+ */
-+void panfrost_devfreq_set_suspend_rate(struct panfrost_device *pfdev)
-+{
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
-+	unsigned long freq = 0;
-+	struct dev_pm_opp *opp;
-+
-+	if (!pfdevfreq->devfreq || !pfdev->clock)
-+		return;
-+
-+	opp = dev_pm_opp_find_freq_ceil(pfdev->base.dev, &freq);
-+	if (IS_ERR(opp))
-+		return;
-+	dev_pm_opp_put(opp);
-+
-+	if (clk_get_rate(pfdev->clock) > freq &&
-+	    clk_set_rate(pfdev->clock, freq))
-+		dev_err(pfdev->base.dev, "Failed to set the suspend clock rate\n");
-+}
-+
-+void panfrost_devfreq_restore_rate(struct panfrost_device *pfdev)
-+{
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
-+
-+	if (!pfdevfreq->devfreq || !pfdev->clock ||
-+	    !pfdevfreq->current_frequency)
-+		return;
-+
-+	if (clk_get_rate(pfdev->clock) != pfdevfreq->current_frequency &&
-+	    clk_set_rate(pfdev->clock, pfdevfreq->current_frequency))
-+		dev_err(pfdev->base.dev, "Failed to restore the clock rate\n");
-+}
-+
- static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
- 				   u32 flags)
- {
-@@ -44,6 +85,14 @@ static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
- 	if (!err)
- 		pfdev->pfdevfreq.current_frequency = *freq;
- 
-+	/*
-+	 * The rate is restored when the GPU is resumed, after its power domain
-+	 * is switched on.
-+	 */
-+	if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-+		     READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-+		panfrost_devfreq_set_suspend_rate(pfdev);
-+
- 	return err;
- }
- 
-diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.h b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-index 48dbe185f206..86df87f19031 100644
---- a/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-+++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-@@ -38,6 +38,8 @@ void panfrost_devfreq_fini(struct panfrost_device *pfdev);
- 
- void panfrost_devfreq_resume(struct panfrost_device *pfdev);
- void panfrost_devfreq_suspend(struct panfrost_device *pfdev);
-+void panfrost_devfreq_set_suspend_rate(struct panfrost_device *pfdev);
-+void panfrost_devfreq_restore_rate(struct panfrost_device *pfdev);
- 
- void panfrost_devfreq_record_busy(struct panfrost_devfreq *devfreq);
- void panfrost_devfreq_record_idle(struct panfrost_devfreq *devfreq);
-diff --git a/drivers/gpu/drm/panfrost/panfrost_device.c b/drivers/gpu/drm/panfrost/panfrost_device.c
-index 40eda3612f84..16b294fcf95f 100644
---- a/drivers/gpu/drm/panfrost/panfrost_device.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_device.c
-@@ -528,6 +528,9 @@ static int panfrost_device_runtime_resume(struct device *dev)
- 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
- 	int ret;
- 
-+	/* The power domain is on: go back to the devfreq rate */
-+	panfrost_devfreq_restore_rate(pfdev);
-+
- 	if (pfdev->comp->pm_features & BIT(GPU_PM_RT)) {
- 		ret = reset_control_deassert(pfdev->rstc);
- 		if (ret)
-@@ -558,6 +561,7 @@ static int panfrost_device_runtime_suspend(struct device *dev)
- 	panfrost_mmu_suspend_irq(pfdev);
- 	panfrost_gpu_suspend_irq(pfdev);
- 	panfrost_gpu_power_off(pfdev);
-+	panfrost_devfreq_set_suspend_rate(pfdev);
- 
- 	if (pfdev->comp->pm_features & BIT(GPU_PM_RT)) {
- 		panfrost_clks_disable(pfdev, true);
--- 
-2.47.3
-
+thanks
+-john
