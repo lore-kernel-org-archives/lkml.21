@@ -1,101 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526377;
-	b=1RTFVcuUFqL4VESuy9HtmM0Xg2v19xXCe/gSderk44qSfciM38N0QH95cwSfE/jcpBdV
-	 1yjuE6bZhJChdUZIRUaYOSWSelqZEV3B1GitCD5hIT5C+rvSKkF8APqLl8hdhW23gqKWs
-	 zBM/dgBOgTLUqUJJXqLVN6XtVUpMU2Mzphy04k4NEB75Crj3430MgGzMkBXkHWBks9AS/
-	 ZB0zPG+92fJdLGQYgQuRjjRvhH4NbKIMaMXKUS4kDXTaIsBgMslg2ybDZa2mnnqcxXZ05
-	 clPeuqrge07wJ6Y+zS3c6OgVtXfbySMPk+yCTpomYl/iPFJKUlJ9Wv87mXTzaNiLtuQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526377;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SgwT2Rfh6wk0kq53fO1svD8lM2576nLEprldGvf133M=;
-	b=DX7HZAFaArAeG4XQyCKt07vf96CR57RAZ8ysAXtLI3pCxeBofGf2yV1cPHN3DsU5vveN
-	 FPFCwNKEhqc4mpBlhLCfbWR9x5P2Feq72IpoUv5iREGElpK9StGztItUqXsnGzXba62Xf
-	 3TRtRXrZlbbMo/oxiZDy5sq2cYhd/BTO1EYl8m1nJG2NIthf0DPfUZD685SSsNuSXFmwK
-	 Nhm02h8lSVOCXNtpvW8SxXJYZ4f04mO1+GtHzFeFsuJr8l7SbtNJeNRaOb753qFke9+0H
-	 RQMOB60Xp8ST/c7zHm9BZM8nyeQTBh/OfZdiRmkycgIuuzuGiK79zzPZoaOxWJ3QpLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bx0kLPr6;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797526436;
+	b=gXFQ5EZidNy61VC86ylsJfDCAAS0sd2InUdAETd/OWtXcw2MQpLzXH/+oWglvmKbrI/1
+	 tboW57cDcmUEDSQNDUxGQ0+K0hk32y2hpSyNKFM/6Ptloq+iHRheOb7Tmme3c2RflaC0T
+	 KiHVXODC+HjKo2YQWoojHoSN4hP0P+oYsJdIAHDFVimG9+F615yzXrNzSjqYRcQ35TO7s
+	 rk6nF9HwxIpMdt/tZj1GPTwbDrJdJq17ehV8d1Ux9rhlXDbgfC46XurzGfnKKm7cx8MPQ
+	 4lxUZVNFcz7EtaduCnANZaDbJYsOiIJxf127qxb5g1XhcITMyFV0Jfg3VITRWM3Gf0w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526436;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=XWFKifV9MfE1cSl9o4QofpDWFzZrBkZAUnrKSzLZIJc=;
+	b=0VW2Guevy5n2VdPLqTDNo0ZPeNvQhlwOvMaFdHE/Qjesw5Vawxy1wabJeRcAplLNC/rW
+	 SYv3A6ZbRnERbOG5Iw0UGsCXJeIi0jveAvfQ64I9+2n3L02WSWvNfc7mXRU6nb8LaPZaA
+	 Nz/QX2Ku/+x+0Ia3d4mvekkepcHpDaHlF7rxNh49a51DnzifrxNPpuJvIOhxCKVKJZzAz
+	 3Gt6uSqPwmFxGkOv+oPaW+j06waVKK7zCpin5zkCSIFQRMnOfzUee0XBDcnXce/l7qvRV
+	 luTx3Oxzs6soLLKuxR/L42CfAQaOU0NTxUBaikTesJzIYFcJtu7XiZA+4eYeHWBY+1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dyMByq1Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C33B2606A6A5
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C33B2606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526D8606A31D;
+	Thu, 17 Dec 2026 16:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 526D8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bx0kLPr6
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386bd881d39so1929931eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:52:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797526375; x=1798131175; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SgwT2Rfh6wk0kq53fO1svD8lM2576nLEprldGvf133M=;
-        b=Bx0kLPr6DanyiFDGpQW1RoZlFgH/HDiisc4u5XLTDO9bqYsPhJdBAicDknGxSvTnUm
-         JdGYnW8fn/7r2uBLC5s5cYihbaY3wdNnVxrPBHmLP46S2pWhZSOwiQ/t1JZ92D1rjJMG
-         +fRD2iEtRG+uc53X3PAM/UcE9Uh3OSUxlFHV+KWqF9qPdiNU4ZnhvYI+/tghLGJkbHLZ
-         H2m/jl+feIoRRvRBC+0ljVhOLpjfrvG76GdA0lF0AqJU+pqv4Sg92b++uFwYrcDt+ox6
-         kRyOPinAOXC/E3S8DUnNi4AJhtumGbjHK/QERWbAvuOn1Bq80QfdvAxdORRoejps9CVs
-         82Qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797526375; x=1798131175;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SgwT2Rfh6wk0kq53fO1svD8lM2576nLEprldGvf133M=;
-        b=YwZreRTA20+RTkz3xJOcwyVIAi2fgkzAI1q/0CQhrUaq6Co5pQWA05Zoqwmhshsqrp
-         KPFYOGBb2SUn+ZrQpWMwn35/eH9DsKZBfiHnfDGD7vn3Cs4T92C0xRP0Hmvx//RS2mbL
-         NlwuJMZzxtX08xvrOPuUj0ulkfUhhp+Avxlg6arFpvwkG+QeoXpBNitkzlG94ZvGV7jC
-         ktZYEPbn5sxUj4Cp0N30JmqgfZvV7+87SNEjmWZEbmrLQHqFb4zDkJSC+TN8AuJItG3q
-         2SdxEU8pTwam/4wVf2TEvi5pCS/EPJo5ZbqzCiTCHLIDQqQ9x0lrSKazUhjF9BJRxuve
-         JYmg==
-X-Forwarded-Encrypted: i=1; AL+hErFScx/hx8Wl2XbVe8KENrmMBnVr3+hlhvj2LbvnI665SNltTwXTjuruvDIBBEmdrl5FKo3TS+zgbKoN+Og=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDPdb/nuv7cjBZrG7zncUvnDjU/6xOorJgE2RFasoqffDPfMx7
-	0a0jaWekrASgbSHGqV7RpvRCcwMVIBoYuIZRSj+O3KdFVeNJaaomGsSh
-X-Gm-Gg: AZFdTZdCM2gN0OKneRRytd4yImw+6cvfRjiZKTAZ8Mcfyk5D0dOT3XnttjOR78Gznhm
-	sGkEUIFxYEZAe0/uotcsbPDBuMtwVwpHSy1fCSWLAgKKHH7wrQRffE8E2nJGZwM8g7HWr3q92HY
-	MaMOi4PoOrdkkkldrAJI/IyMkJGhTm6YqepRQxpTFHhEeTFheDDiQwpeTNESyLLx2t3OlYQvE1g
-	4Tu1HpPpXWEWjlFSG6ZowQtE8NwF85KcCTP1GkInbZQFSFZdGs2viXJbIEblJ9QYCnLetuzSN57
-	y0ixr/585bqVqJf3qkeoLywJaLntQRMNB1ZAFHfWMlPGDonKS47hfohHzW61gxrSlaUqpi4Dn6U
-	SH0wCuwEVjrgWFaPqIj8Q9HPNCVZckKGeGdkRReRtJxjiGHv70cpHnbGX+sHxjd+Px9GYAEzwJF
-	jJAfsn+t7oqpI6eZgy2YCCA/iokjI8rzbp0BSGl6LyHicw7hvgT/322mPSHJPLRNMVeESUcQqca
-	jQGlCbiHWTgw6xkPc3oTNNeWPANxGyJWHTMtZQyYl1Nmo7iPu2Wcf3G/Ct+QWE4RMxiJVmEkLhT
-	Iadlp1C7pXI/WuZoBsLCeJNSyvMILVdjAQWiXoDbYwjlsim9QjghBHwXZu7Nak97vfaowmvO/IX
-	aHIchJIm0s1PbodK+efM5xjQvEtoanP/mi4a4yVob+g==
-X-Received: by 2002:a05:7300:2d04:b0:38a:65f0:2bc with SMTP id 5a478bee46e88-38a72653d90mr3011635eec.30.1797526374435;
-        Thu, 17 Dec 2026 08:52:54 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm22600755eec.27.2026.12.17.08.52.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:52:53 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Zhang Yinkui <yinkui.zhang@nanocode.cn>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH v2 3/3] arm64: dts: rockchip: Add YourLand CodeBook
-Date: Thu, 17 Dec 2026 16:52:44 +0000
-Message-ID: <20261217165244.2284702-4-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217165244.2284702-1-weihong.guan@gmail.com>
-References: <20261217165244.2284702-1-weihong.guan@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dyMByq1Z
+ARC-Seal: i=1; a=rsa-sha256; t=1797526405; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Ya/EOPCK/SvuLlwuusN1/BjeXvysQBjpDnvfrVGhY4PnU6PEyJWG+5DR1Jrcn84oqn2OBQUhXg/VB/kNQnrgmsiUxp62yiKcODnmPFt5/lLCZsieFyD/ixGedzYBNRLeLrOEvYg5DHqwviKCeRQQDS7joqJTKxQhSNXOl+wKDRU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797526405; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=XWFKifV9MfE1cSl9o4QofpDWFzZrBkZAUnrKSzLZIJc=; 
+	b=FsD9FKYCixJAh3WNZOWse449tpW2aQovRnEN3g2979jsnW6MM8uz1OUAH62Qy6+dqq500ZYN+izYACMuqU4NEoSnWM2PDyOhYeT8gD/JZOjTrET15ZflWs7zwM5UosKVEjTsJ35RzFn1O51SrARjA2Jd3lNjQQcRoykdB6Y9wRY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=dyMByq1ZwPlUyzj2655AzMUpKcfO0L7An60cgCabk5w32pmMUDAFklabX8iN8IYAj+ulkH/2I9jrDbxzfWgXd8kfFY/RkXq8hvJlAdomM2x50tbKpJhA6EojJ79jBmiwgZ+lPGPV3EQ41axYX5nOrNdOywGeh9KGwFLtIq514wg=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=XWFKifV9MfE1cSl9o4QofpDWFzZrBkZAUnrKSzLZIJc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797526404219499.2942381625868;
+	Thu, 17 Dec 2026 08:53:24 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>,
+ Christian =?UTF-8?B?S8O2bmln?= <ckoenig.leichtzumerken@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Boris Brezillon <boris.brezillon@collabora.com>,
+ Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, phasta@kernel.org
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
+Subject:
+ Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during teardown
+Date: Thu, 17 Dec 2026 17:53:18 +0100
+Message-ID: <LbUgZsVORuuoWKAUIr3UGQ@collabora.com>
+In-Reply-To: <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
+References:
+ <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+ <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
+ <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,1496 +77,243 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-The YourLand CodeBook is a 14-inch laptop built around the Rockchip
-RK3588, made by Gedu Information Technology. Add a devicetree for it,
-covering:
+On Thursday, 17 December 2026 13:54:11 Central European Standard Time Phili=
+pp Stanner wrote:
+> On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
+> > a single atomic register does not a mutual exclusion primitive
+> > make.
+>=20
+> Hm, what does that mean?
 
-- two RK806 PMICs on SPI2
-- CPU DVFS, the GPU and the NPU
-- 1920x1080 eDP panel on eDP1 with PWM backlight, HDMI0 with audio
-- NVMe on PCIe 3.0 x4, eMMC, microSD, SPI NOR flash
-- AP6275S Wi-Fi (SDIO) and Bluetooth (UART1)
-- ES8326 audio codec: headphones, speakers through an amplifier,
-  internal and headset microphones (see below)
-- an internal USB 2.0 hub on USB host 1 for the keyboard, touchpad and
-  both USB-A ports, each port with its own VBUS switch; the camera on
-  USB host 0
-- the left USB-C port's USB 3 lines on USB host 1's xHCI and USBDP PHY1
-- HYM8563 RTC, lid switch, 12 V jack detection, charge LEDs
+That making pause_submit alone atomic would not fix the issue with the
+approach taken in this patch, and the SRCU is needed to make sure any
+concurrent starts that haven't seen the new atomic value are done.
 
-The PMICs' rails are Rockchip's dual-RK806 setup, as on the RK3588
-EVB1; the machine's vendor devicetree takes them from the same file of
-Rockchip's BSP (rk3588-rk806-dual.dtsi).
+>=20
+> > The effect of this is that work_run_job and work_free_job could re-queue
+> > each other. More pressingly, work_tdr could restart the wqueue entirely,
+> > as it might trigger a drm scheduler reset. This means that during
+> > drm_sched_fini, a late running timeout job could re-start the work
+>=20
+> s/timeout/timedout
+>=20
+> Important little difference :)
+>=20
+> Or maybe better "timewout worker"?
+>=20
+> > queue, queue jobs, and cause a null pointer dereference on sched_rq in
+> > the work function.
+> >=20
+> > To fix this, use SRCU as a handy way to define a critical section during
+> > wqueue_start which teardown can synchronise with. pause_submit is
+> > replaced with a "running" atomic, which can emulate both the old (but
+> > busted on SMP systems) unbalanced starts/stops behaviour, and serve as a
+> > teardown flag during drm_sched_fini.
+>=20
+> I would cut the "emulate" wording. It's a more robust replacement for
+> the old mechanism.
+>=20
+> > To initialise the SRCU, the drm_sched_init function is lightly
+> > refactored. Doing a debug print during -ENOMEM is generally agreed to be
+> > not very useful as the print itself will also be unable to allocate, so
+> > it's removed altogether.
+>=20
+> The print tries allocate?? O=C3=B4
 
-The eDP panel's 141 MHz pixel clock needs V0PLL at 2256 MHz: from the
-CPLL the VOP gets 136.36 MHz, a 58.08 Hz refresh.
+AFAIK generally yes, kprint may allocate. I've been told off before for
+having them as part of -ENOMEM paths for this reason.
 
-The left USB-C port is a host only for now: its VBUS has no switch, and
-its role belongs to the USB-C PD controller, left for later.
+> Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
+> these in the past.
 
-The microSD slot is limited to 150 MHz, as in the vendor devicetree: at
-SDR104's 200 MHz reads fail with data timeouts on this machine.
+In my opinion, it would not make sense to change the wording of the print
+in this patch to not assume ENOMEM, just to then get rid of it altogether
+in a subsequent patch.
+=20
+> >=20
+> > @@ -1223,13 +1230,17 @@ void drm_sched_fini(struct drm_gpu_scheduler *s=
+ched)
+> >  {
+> >  	int i;
+> > =20
+> > +	atomic_set(&sched->running, -1);
+>=20
+> The semantic meaning of -1 did not get clear to me.
+>=20
+> What do you need the third state for? Shouldn't true and false be
+> sufficient?
 
-The ES8326 switches to the headset microphone only from its own plug
-detection, which simple-audio-card doesn't set up, so for now the
-built-in microphone is used even with a headset plugged in. The battery
-charger, fuel gauge and USB-C PD controller are left for later.
+No. We need to ensure wqueue_start does not see running=3D=3D0 and decide
+to restart it, we need to have a state other than 1 and 0 for the
+cmpxchg to do its job and return early on starts where it's already
+started as well as starts where teardown is indicated, but *not*
+return early on stops where teardown is indicated (but return early
+when it's already stopped).
 
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
-Changes in v2:
-- nanocode,codebook, file rk3588-nanocode-codebook.dts
-- dropped comments that only repeated the node (Heiko)
-- added vcc5v0_usba1/usba2, the USB-A ports' VBUS switches
-- &sdmmc: max-frequency 150 MHz
-- &gpu sram-supply; vcc_3v3_sd_s0 not always-on; no cap-mmc-highspeed;
-  charge-leds -> leds, dc-in -> charger (Sashiko)
-- commit message: the left USB-C port host-only, the microSD limit, the
-  headset microphone
+So, for wqueue_stop:
+=2D Entering with running=3D=3D0  -> exit early without touching queues
+=2D Entering with running=3D=3D1  -> normal, disable the queues
+=2D Entering with running=3D=3D-1 -> normal, disable the queues
 
- arch/arm64/boot/dts/rockchip/Makefile         |    1 +
- .../dts/rockchip/rk3588-nanocode-codebook.dts | 1418 +++++++++++++++++
- 2 files changed, 1419 insertions(+)
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dts
+and for wqueue_start:
+=2D Entering with running=3D=3D0  -> normal, re-enable and queue
+=2D Entering with running=3D=3D1  -> exit early without touching queues
+=2D Entering with running=3D=3D-1 -> exit early without touching queues
 
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-index 175c788e69..a362b0b657 100644
---- a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/Makefile
-@@ -213,6 +213,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-jaguar-ethernet-switch.dtbo
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-jaguar-pre-ict-tester.dtbo
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-lubancat-5io.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-mnt-reform2.dtb
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-nanocode-codebook.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-nanopc-t6.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-nanopc-t6-lts.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-nanopc-t6-plus.dtb
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dts b/arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dts
-new file mode 100644
-index 0000000000..0725212516
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dts
-@@ -0,0 +1,1418 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * YourLand CodeBook, a 14-inch laptop built around the Rockchip RK3588
-+ */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/input/gpio-keys.h>
-+#include <dt-bindings/leds/common.h>
-+#include <dt-bindings/pinctrl/rockchip.h>
-+#include <dt-bindings/soc/rockchip,vop2.h>
-+#include "rk3588.dtsi"
-+
-+/ {
-+	model = "YourLand CodeBook";
-+	compatible = "nanocode,codebook", "rockchip,rk3588";
-+
-+	aliases {
-+		mmc0 = &sdhci;
-+		mmc1 = &sdmmc;
-+		mmc2 = &sdio;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial2:1500000n8";
-+	};
-+
-+	backlight: backlight {
-+		compatible = "pwm-backlight";
-+		enable-gpios = <&gpio4 RK_PB5 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&bl_en>;
-+		pwms = <&pwm15 0 25000 0>;
-+	};
-+
-+	/*
-+	 * The 12 V jack: it powers the system and charges the battery on a
-+	 * path of its own, beside the USB-C's charger. Its detect is GPIO0_D1,
-+	 * low.
-+	 */
-+	charger {
-+		compatible = "gpio-charger";
-+		charger-type = "mains";
-+		gpios = <&gpio0 RK_PD1 GPIO_ACTIVE_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&dc_det>;
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&lid_switch>;
-+
-+		switch-lid {
-+			label = "Lid";
-+			gpios = <&gpio0 RK_PD2 GPIO_ACTIVE_LOW>;
-+			linux,input-type = <EV_SW>;
-+			linux,code = <SW_LID>;
-+			debounce-interval = <20>;
-+			wakeup-source;
-+			wakeup-event-action = <EV_ACT_DEASSERTED>;
-+		};
-+	};
-+
-+	hdmi0-con {
-+		compatible = "hdmi-connector";
-+		hdmi-pwr-supply = <&vcc5v0_hdmi0>;
-+		type = "a";
-+
-+		port {
-+			hdmi0_con_in: endpoint {
-+				remote-endpoint = <&hdmi0_out_con>;
-+			};
-+		};
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&led_charging_pin>, <&led_full_pin>;
-+
-+		led-charging {
-+			color = <LED_COLOR_ID_WHITE>;
-+			function = LED_FUNCTION_CHARGING;
-+			gpios = <&gpio3 RK_PD4 GPIO_ACTIVE_HIGH>;
-+			default-state = "off";
-+		};
-+
-+		led-full {
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_CHARGING;
-+			gpios = <&gpio3 RK_PD3 GPIO_ACTIVE_HIGH>;
-+			default-state = "off";
-+		};
-+	};
-+
-+	vcc_cam: regulator-vcc-cam {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_cam";
-+		enable-active-high;
-+		gpio = <&gpio2 RK_PB6 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&cam_en>;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vcc5v0_host>;
-+	};
-+
-+	/* The system supply: the 2S battery, the 12 V jack or the USB-C port */
-+	vcc_sysin: regulator-vcc-sysin {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_sysin";
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vcc_wl: regulator-vcc-wl {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_wl";
-+		enable-active-high;
-+		gpio = <&gpio3 RK_PC6 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&wifi_vbat_en>;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+	};
-+
-+	vcc3v3_lcd: regulator-vcc3v3-lcd {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc3v3_lcd";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&vcc_3v3_s0>;
-+	};
-+
-+	vcc3v3_pcie30: regulator-vcc3v3-pcie30 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc3v3_pcie30";
-+		enable-active-high;
-+		gpio = <&gpio3 RK_PC3 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pcie30_pwr_en>;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		startup-delay-us = <5000>;
-+		vin-supply = <&vcc_sysin>;
-+	};
-+
-+	/* The HDMI0 port's 5 V and level shifter */
-+	vcc5v0_hdmi0: regulator-vcc5v0-hdmi0 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc5v0_hdmi0";
-+		enable-active-high;
-+		gpio = <&gpio4 RK_PB0 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hdmi0_en>;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vcc5v0_sys>;
-+	};
-+
-+	vcc5v0_host: regulator-vcc5v0-host {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc5v0_host";
-+		enable-active-high;
-+		gpio = <&gpio4 RK_PC3 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&vcc5v0_host_en>;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vcc5v0_usb>;
-+	};
-+
-+	/*
-+	 * VBUS of the internal USB 2.0 hub on USB host 1: the keyboard and
-+	 * touchpad, and both USB-A ports
-+	 */
-+	vcc5v0_hub: regulator-vcc5v0-hub {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc5v0_hub";
-+		enable-active-high;
-+		gpio = <&gpio3 RK_PC0 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hub_en>;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vcc5v0_host>;
-+	};
-+
-+	vcc5v0_sys: regulator-vcc5v0-sys {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc5v0_sys";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vcc_sysin>;
-+	};
-+
-+	vcc5v0_usb: regulator-vcc5v0-usb {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc5v0_usb";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vcc_sysin>;
-+	};
-+
-+	/* VBUS of the front right USB-A port, a port of the internal hub */
-+	vcc5v0_usba1: regulator-vcc5v0-usba1 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc5v0_usba1";
-+		enable-active-high;
-+		gpio = <&gpio3 RK_PD2 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&usba1_en>;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-always-on;
-+		vin-supply = <&vcc5v0_usb>;
-+	};
-+
-+	/* VBUS of the rear right USB-A port, a port of the internal hub */
-+	vcc5v0_usba2: regulator-vcc5v0-usba2 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc5v0_usba2";
-+		enable-active-high;
-+		gpio = <&gpio2 RK_PB5 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&usba2_en>;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-always-on;
-+		vin-supply = <&vcc5v0_usb>;
-+	};
-+
-+	sdio_pwrseq: sdio-pwrseq {
-+		compatible = "mmc-pwrseq-simple";
-+		clocks = <&hym8563>;
-+		clock-names = "ext_clock";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&wifi_enable_h>;
-+		post-power-on-delay-ms = <200>;
-+		reset-gpios = <&gpio0 RK_PC7 GPIO_ACTIVE_LOW>;
-+	};
-+
-+	sound {
-+		compatible = "simple-audio-card";
-+		simple-audio-card,name = "CodeBook";
-+		simple-audio-card,format = "i2s";
-+		simple-audio-card,mclk-fs = <256>;
-+		simple-audio-card,widgets =
-+			"Microphone", "Internal Mic",
-+			"Microphone", "Headset Mic",
-+			"Headphone", "Headphones",
-+			"Speaker", "Speakers";
-+		simple-audio-card,routing =
-+			"MIC2", "Internal Mic",
-+			"MIC1", "Headset Mic",
-+			"Headphones", "HPOL",
-+			"Headphones", "HPOR",
-+			"Speaker Amplifier INL", "HPOL",
-+			"Speaker Amplifier INR", "HPOR",
-+			"Speakers", "Speaker Amplifier OUTL",
-+			"Speakers", "Speaker Amplifier OUTR";
-+		simple-audio-card,aux-devs = <&speaker_amp>;
-+		simple-audio-card,pin-switches = "Speakers";
-+
-+		simple-audio-card,cpu {
-+			sound-dai = <&i2s0_8ch>;
-+		};
-+
-+		simple-audio-card,codec {
-+			sound-dai = <&es8326>;
-+		};
-+	};
-+
-+	speaker_amp: speaker-amplifier {
-+		compatible = "simple-audio-amplifier";
-+		enable-gpios = <&gpio2 RK_PB7 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&spk_en>;
-+		sound-name-prefix = "Speaker Amplifier";
-+	};
-+};
-+
-+&cpu_b0 {
-+	cpu-supply = <&vdd_cpu_big0_s0>;
-+};
-+
-+&cpu_b1 {
-+	cpu-supply = <&vdd_cpu_big0_s0>;
-+};
-+
-+&cpu_b2 {
-+	cpu-supply = <&vdd_cpu_big1_s0>;
-+};
-+
-+&cpu_b3 {
-+	cpu-supply = <&vdd_cpu_big1_s0>;
-+};
-+
-+&cpu_l0 {
-+	cpu-supply = <&vdd_cpu_lit_s0>;
-+};
-+
-+&cpu_l1 {
-+	cpu-supply = <&vdd_cpu_lit_s0>;
-+};
-+
-+&cpu_l2 {
-+	cpu-supply = <&vdd_cpu_lit_s0>;
-+};
-+
-+&cpu_l3 {
-+	cpu-supply = <&vdd_cpu_lit_s0>;
-+};
-+
-+&edp1 {
-+	force-hpd;
-+	status = "okay";
-+
-+	aux-bus {
-+		panel {
-+			compatible = "edp-panel";
-+			enable-gpios = <&gpio1 RK_PC4 GPIO_ACTIVE_HIGH>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&edp_panel_en>;
-+			backlight = <&backlight>;
-+			hpd-absent-delay-ms = <200>;
-+			no-hpd;
-+			power-supply = <&vcc3v3_lcd>;
-+
-+			port {
-+				panel_in_edp1: endpoint {
-+					remote-endpoint = <&edp1_out_panel>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&edp1_in {
-+	edp1_in_vp2: endpoint {
-+		remote-endpoint = <&vp2_out_edp1>;
-+	};
-+};
-+
-+&edp1_out {
-+	edp1_out_panel: endpoint {
-+		remote-endpoint = <&panel_in_edp1>;
-+	};
-+};
-+
-+&gpu {
-+	mali-supply = <&vdd_gpu_s0>;
-+	sram-supply = <&vdd_gpu_mem_s0>;
-+	status = "okay";
-+};
-+
-+&hdmi0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&hdmim0_tx0_cec &hdmim0_tx0_hpd
-+		     &hdmim0_tx0_scl &hdmim0_tx0_sda>;
-+	status = "okay";
-+};
-+
-+&hdmi0_in {
-+	hdmi0_in_vp0: endpoint {
-+		remote-endpoint = <&vp0_out_hdmi0>;
-+	};
-+};
-+
-+&hdmi0_out {
-+	hdmi0_out_con: endpoint {
-+		remote-endpoint = <&hdmi0_con_in>;
-+	};
-+};
-+
-+&hdmi0_sound {
-+	status = "okay";
-+};
-+
-+&hdptxphy0 {
-+	status = "okay";
-+};
-+
-+&hdptxphy1 {
-+	status = "okay";
-+};
-+
-+&i2c2 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2c2m0_xfer>;
-+	status = "okay";
-+
-+	hym8563: rtc@51 {
-+		compatible = "haoyu,hym8563";
-+		reg = <0x51>;
-+		#clock-cells = <0>;
-+		clock-output-names = "hym8563";
-+		interrupt-parent = <&gpio0>;
-+		interrupts = <RK_PD4 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&rtc_int>;
-+		wakeup-source;
-+	};
-+};
-+
-+&i2c3 {
-+	status = "okay";
-+
-+	es8326: audio-codec@19 {
-+		compatible = "everest,es8326";
-+		reg = <0x19>;
-+		clocks = <&cru I2S0_8CH_MCLKOUT>;
-+		clock-names = "mclk";
-+		assigned-clocks = <&cru I2S0_8CH_MCLKOUT>;
-+		assigned-clock-rates = <12288000>;
-+		interrupt-parent = <&gpio1>;
-+		interrupts = <RK_PD0 IRQ_TYPE_EDGE_RISING>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hp_det>;
-+		everest,jack-pol = /bits/ 8 <0x07>;
-+		#sound-dai-cells = <0>;
-+	};
-+};
-+
-+&i2s0_8ch {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2s0_lrck
-+		     &i2s0_mclk
-+		     &i2s0_sclk
-+		     &i2s0_sdi0
-+		     &i2s0_sdo0>;
-+	status = "okay";
-+};
-+
-+&i2s5_8ch {
-+	status = "okay";
-+};
-+
-+&pcie30phy {
-+	status = "okay";
-+};
-+
-+&pcie3x4 {
-+	reset-gpios = <&gpio1 RK_PB2 GPIO_ACTIVE_HIGH>;
-+	vpcie3v3-supply = <&vcc3v3_pcie30>;
-+	status = "okay";
-+};
-+
-+&pd_gpu {
-+	domain-supply = <&vdd_gpu_s0>;
-+};
-+
-+&pd_npu {
-+	domain-supply = <&vdd_npu_s0>;
-+};
-+
-+&pinctrl {
-+	audio {
-+		hp_det: hp-det {
-+			rockchip,pins = <1 RK_PD0 RK_FUNC_GPIO &pcfg_pull_down>;
-+		};
-+
-+		spk_en: spk-en {
-+			rockchip,pins = <2 RK_PB7 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	bluetooth {
-+		bt_reg_on_h: bt-reg-on-h {
-+			rockchip,pins = <3 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		bt_wake_host_h: bt-wake-host-h {
-+			rockchip,pins = <3 RK_PA6 RK_FUNC_GPIO &pcfg_pull_down>;
-+		};
-+
-+		host_wake_bt_h: host-wake-bt-h {
-+			rockchip,pins = <4 RK_PC4 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	charger {
-+		dc_det: dc-det {
-+			rockchip,pins = <0 RK_PD1 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+
-+	display {
-+		bl_en: bl-en {
-+			rockchip,pins = <4 RK_PB5 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		edp_panel_en: edp-panel-en {
-+			rockchip,pins = <1 RK_PC4 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		hdmi0_en: hdmi0-en {
-+			rockchip,pins = <4 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	leds {
-+		led_charging_pin: led-charging-pin {
-+			rockchip,pins = <3 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		led_full_pin: led-full-pin {
-+			rockchip,pins = <3 RK_PD3 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	lid {
-+		lid_switch: lid-switch {
-+			rockchip,pins = <0 RK_PD2 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+
-+	pcie {
-+		pcie30_pwr_en: pcie30-pwr-en {
-+			rockchip,pins = <3 RK_PC3 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	rtc {
-+		rtc_int: rtc-int {
-+			rockchip,pins = <0 RK_PD4 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+
-+	sdmmc {
-+		sdmmc_det_pin: sdmmc-det-pin {
-+			rockchip,pins = <0 RK_PA4 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+
-+	usb {
-+		cam_en: cam-en {
-+			rockchip,pins = <2 RK_PB6 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		hub_en: hub-en {
-+			rockchip,pins = <3 RK_PC0 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		usba1_en: usba1-en {
-+			rockchip,pins = <3 RK_PD2 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		usba2_en: usba2-en {
-+			rockchip,pins = <2 RK_PB5 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		vcc5v0_host_en: vcc5v0-host-en {
-+			rockchip,pins = <4 RK_PC3 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	wlan {
-+		wifi_enable_h: wifi-enable-h {
-+			rockchip,pins = <0 RK_PC7 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		wifi_host_wake_irq: wifi-host-wake-irq {
-+			rockchip,pins = <0 RK_PC4 RK_FUNC_GPIO &pcfg_pull_down>;
-+		};
-+
-+		wifi_vbat_en: wifi-vbat-en {
-+			rockchip,pins = <3 RK_PC6 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+};
-+
-+&pwm15 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pwm15m1_pins>;
-+	status = "okay";
-+};
-+
-+&rknn_core_0 {
-+	npu-supply = <&vdd_npu_s0>;
-+	sram-supply = <&vdd_npu_mem_s0>;
-+	status = "okay";
-+};
-+
-+&rknn_core_1 {
-+	npu-supply = <&vdd_npu_s0>;
-+	sram-supply = <&vdd_npu_mem_s0>;
-+	status = "okay";
-+};
-+
-+&rknn_core_2 {
-+	npu-supply = <&vdd_npu_s0>;
-+	sram-supply = <&vdd_npu_mem_s0>;
-+	status = "okay";
-+};
-+
-+&rknn_mmu_0 {
-+	status = "okay";
-+};
-+
-+&rknn_mmu_1 {
-+	status = "okay";
-+};
-+
-+&rknn_mmu_2 {
-+	status = "okay";
-+};
-+
-+&saradc {
-+	vref-supply = <&vcc_1v8_s0>;
-+	status = "okay";
-+};
-+
-+&sdhci {
-+	bus-width = <8>;
-+	mmc-hs400-1_8v;
-+	mmc-hs400-enhanced-strobe;
-+	no-sdio;
-+	no-sd;
-+	non-removable;
-+	status = "okay";
-+};
-+
-+&sdio {
-+	#address-cells = <1>;
-+	#size-cells = <0>;
-+	bus-width = <4>;
-+	cap-sd-highspeed;
-+	cap-sdio-irq;
-+	keep-power-in-suspend;
-+	max-frequency = <150000000>;
-+	mmc-pwrseq = <&sdio_pwrseq>;
-+	no-mmc;
-+	no-sd;
-+	non-removable;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&sdiom1_pins>;
-+	sd-uhs-sdr104;
-+	vmmc-supply = <&vcc_wl>;
-+	status = "okay";
-+
-+	wifi@1 {
-+		compatible = "brcm,bcm43752-fmac", "brcm,bcm4329-fmac";
-+		reg = <1>;
-+		interrupt-names = "host-wake";
-+		interrupt-parent = <&gpio0>;
-+		interrupts = <RK_PC4 IRQ_TYPE_LEVEL_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&wifi_host_wake_irq>;
-+	};
-+};
-+
-+&sdmmc {
-+	bus-width = <4>;
-+	cap-sd-highspeed;
-+	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
-+	disable-wp;
-+	max-frequency = <150000000>;
-+	no-mmc;
-+	no-sdio;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&sdmmc_bus4 &sdmmc_clk &sdmmc_cmd &sdmmc_det_pin>;
-+	sd-uhs-sdr104;
-+	vmmc-supply = <&vcc_3v3_sd_s0>;
-+	vqmmc-supply = <&vccio_sd_s0>;
-+	status = "okay";
-+};
-+
-+&sfc {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&fspim1_pins>;
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		spi-max-frequency = <100000000>;
-+		spi-rx-bus-width = <2>;
-+		spi-tx-bus-width = <2>;
-+	};
-+};
-+
-+&spi2 {
-+	assigned-clocks = <&cru CLK_SPI2>;
-+	assigned-clock-rates = <200000000>;
-+	num-cs = <2>;
-+	status = "okay";
-+
-+	pmic@0 {
-+		compatible = "rockchip,rk806";
-+		reg = <0x0>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+		interrupt-parent = <&gpio0>;
-+		interrupts = <RK_PA7 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pmic_pins>, <&rk806_dvs1_null>,
-+			    <&rk806_dvs2_null>, <&rk806_dvs3_null>;
-+		spi-max-frequency = <1000000>;
-+		system-power-controller;
-+
-+		vcc1-supply = <&vcc5v0_sys>;
-+		vcc2-supply = <&vcc5v0_sys>;
-+		vcc3-supply = <&vcc5v0_sys>;
-+		vcc4-supply = <&vcc5v0_sys>;
-+		vcc5-supply = <&vcc5v0_sys>;
-+		vcc6-supply = <&vcc5v0_sys>;
-+		vcc7-supply = <&vcc5v0_sys>;
-+		vcc8-supply = <&vcc5v0_sys>;
-+		vcc9-supply = <&vcc5v0_sys>;
-+		vcc10-supply = <&vcc5v0_sys>;
-+		vcc11-supply = <&vcc_2v0_pldo_s3>;
-+		vcc12-supply = <&vcc5v0_sys>;
-+		vcc13-supply = <&vcc5v0_sys>;
-+		vcc14-supply = <&vcc_1v1_nldo_s3>;
-+		vcca-supply = <&vcc5v0_sys>;
-+
-+		rk806_dvs1_null: dvs1-null-pins {
-+			pins = "gpio_pwrctrl1";
-+			function = "pin_fun0";
-+		};
-+
-+		rk806_dvs2_null: dvs2-null-pins {
-+			pins = "gpio_pwrctrl2";
-+			function = "pin_fun0";
-+		};
-+
-+		rk806_dvs3_null: dvs3-null-pins {
-+			pins = "gpio_pwrctrl3";
-+			function = "pin_fun0";
-+		};
-+
-+		regulators {
-+			vdd_gpu_s0: dcdc-reg1 {
-+				/* regulator coupling requires always-on */
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_gpu_s0";
-+				regulator-enable-ramp-delay = <400>;
-+				regulator-coupled-with = <&vdd_gpu_mem_s0>;
-+				regulator-coupled-max-spread = <10000>;
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_npu_s0: dcdc-reg2 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_npu_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_log_s0: dcdc-reg3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <675000>;
-+				regulator-max-microvolt = <750000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_log_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_vdenc_s0: dcdc-reg4 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_vdenc_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_gpu_mem_s0: dcdc-reg5 {
-+				/* regulator coupling requires always-on */
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <675000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-enable-ramp-delay = <400>;
-+				regulator-name = "vdd_gpu_mem_s0";
-+				regulator-coupled-with = <&vdd_gpu_s0>;
-+				regulator-coupled-max-spread = <10000>;
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_npu_mem_s0: dcdc-reg6 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <675000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_npu_mem_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc_2v0_pldo_s3: dcdc-reg7 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <2000000>;
-+				regulator-max-microvolt = <2000000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vcc_2v0_pldo_s3";
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <2000000>;
-+				};
-+			};
-+
-+			vdd_vdenc_mem_s0: dcdc-reg8 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <675000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_vdenc_mem_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd2_ddr_s3: dcdc-reg9 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-name = "vdd2_ddr_s3";
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+				};
-+			};
-+
-+			vcc_1v1_nldo_s3: dcdc-reg10 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1100000>;
-+				regulator-max-microvolt = <1100000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vcc_1v1_nldo_s3";
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <1100000>;
-+				};
-+			};
-+
-+			avcc_1v8_s0: pldo-reg1 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "avcc_1v8_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd1_1v8_ddr_s3: pldo-reg2 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd1_1v8_ddr_s3";
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <1800000>;
-+				};
-+			};
-+
-+			avcc_1v8_codec_s0: pldo-reg3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "avcc_1v8_codec_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc_3v3_s3: pldo-reg4 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vcc_3v3_s3";
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <3300000>;
-+				};
-+			};
-+
-+			vccio_sd_s0: pldo-reg5 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vccio_sd_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vccio_1v8_s3: pldo-reg6 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vccio_1v8_s3";
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <1800000>;
-+				};
-+			};
-+
-+			vdd_0v75_s3: nldo-reg1 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <750000>;
-+				regulator-max-microvolt = <750000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_0v75_s3";
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <750000>;
-+				};
-+			};
-+
-+			vdd2l_0v9_ddr_s3: nldo-reg2 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <900000>;
-+				regulator-name = "vdd2l_0v9_ddr_s3";
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <900000>;
-+				};
-+			};
-+
-+			vdd_0v75_hdmi_edp_s0: nldo-reg3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <750000>;
-+				regulator-max-microvolt = <750000>;
-+				regulator-name = "vdd_0v75_hdmi_edp_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			avdd_0v75_s0: nldo-reg4 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <750000>;
-+				regulator-max-microvolt = <750000>;
-+				regulator-name = "avdd_0v75_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_0v85_s0: nldo-reg5 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <850000>;
-+				regulator-max-microvolt = <850000>;
-+				regulator-name = "vdd_0v85_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+		};
-+	};
-+
-+	pmic@1 {
-+		compatible = "rockchip,rk806";
-+		reg = <0x1>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+		interrupt-parent = <&gpio0>;
-+		interrupts = <RK_PA7 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&rk806_slave_dvs1_null>, <&rk806_slave_dvs2_null>,
-+			    <&rk806_slave_dvs3_null>;
-+		spi-max-frequency = <1000000>;
-+
-+		vcc1-supply = <&vcc5v0_sys>;
-+		vcc2-supply = <&vcc5v0_sys>;
-+		vcc3-supply = <&vcc5v0_sys>;
-+		vcc4-supply = <&vcc5v0_sys>;
-+		vcc5-supply = <&vcc5v0_sys>;
-+		vcc6-supply = <&vcc5v0_sys>;
-+		vcc7-supply = <&vcc5v0_sys>;
-+		vcc8-supply = <&vcc5v0_sys>;
-+		vcc9-supply = <&vcc5v0_sys>;
-+		vcc10-supply = <&vcc5v0_sys>;
-+		vcc11-supply = <&vcc_2v0_pldo_s3>;
-+		vcc12-supply = <&vcc5v0_sys>;
-+		vcc13-supply = <&vcc_1v1_nldo_s3>;
-+		vcc14-supply = <&vcc_2v0_pldo_s3>;
-+		vcca-supply = <&vcc5v0_sys>;
-+
-+		rk806_slave_dvs1_null: dvs1-null-pins {
-+			pins = "gpio_pwrctrl1";
-+			function = "pin_fun0";
-+		};
-+
-+		rk806_slave_dvs2_null: dvs2-null-pins {
-+			pins = "gpio_pwrctrl2";
-+			function = "pin_fun0";
-+		};
-+
-+		rk806_slave_dvs3_null: dvs3-null-pins {
-+			pins = "gpio_pwrctrl3";
-+			function = "pin_fun0";
-+		};
-+
-+		regulators {
-+			vdd_cpu_big1_s0: dcdc-reg1 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-coupled-with = <&vdd_cpu_big1_mem_s0>;
-+				regulator-coupled-max-spread = <10000>;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <1050000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_cpu_big1_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_cpu_big0_s0: dcdc-reg2 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-coupled-with = <&vdd_cpu_big0_mem_s0>;
-+				regulator-coupled-max-spread = <10000>;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <1050000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_cpu_big0_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_cpu_lit_s0: dcdc-reg3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-coupled-with = <&vdd_cpu_lit_mem_s0>;
-+				regulator-coupled-max-spread = <10000>;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_cpu_lit_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc_3v3_s0: dcdc-reg4 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vcc_3v3_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_cpu_big1_mem_s0: dcdc-reg5 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-coupled-with = <&vdd_cpu_big1_s0>;
-+				regulator-coupled-max-spread = <10000>;
-+				regulator-min-microvolt = <675000>;
-+				regulator-max-microvolt = <1050000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_cpu_big1_mem_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_cpu_big0_mem_s0: dcdc-reg6 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-coupled-with = <&vdd_cpu_big0_s0>;
-+				regulator-coupled-max-spread = <10000>;
-+				regulator-min-microvolt = <675000>;
-+				regulator-max-microvolt = <1050000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_cpu_big0_mem_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc_1v8_s0: dcdc-reg7 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vcc_1v8_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_cpu_lit_mem_s0: dcdc-reg8 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-coupled-with = <&vdd_cpu_lit_s0>;
-+				regulator-coupled-max-spread = <10000>;
-+				regulator-min-microvolt = <675000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_cpu_lit_mem_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vddq_ddr_s0: dcdc-reg9 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-name = "vddq_ddr_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_ddr_s0: dcdc-reg10 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <675000>;
-+				regulator-max-microvolt = <900000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_ddr_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc_1v8_cam_s0: pldo-reg1 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vcc_1v8_cam_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			avdd1v8_ddr_pll_s0: pldo-reg2 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "avdd1v8_ddr_pll_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_1v8_pll_s0: pldo-reg3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_1v8_pll_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc_3v3_sd_s0: pldo-reg4 {
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vcc_3v3_sd_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc_2v8_cam_s0: pldo-reg5 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <2800000>;
-+				regulator-max-microvolt = <2800000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vcc_2v8_cam_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			pldo6_s3: pldo-reg6 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "pldo6_s3";
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <1800000>;
-+				};
-+			};
-+
-+			vdd_0v75_pll_s0: nldo-reg1 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <750000>;
-+				regulator-max-microvolt = <750000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "vdd_0v75_pll_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_ddr_pll_s0: nldo-reg2 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <850000>;
-+				regulator-max-microvolt = <850000>;
-+				regulator-name = "vdd_ddr_pll_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			avdd_0v85_s0: nldo-reg3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <850000>;
-+				regulator-max-microvolt = <850000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "avdd_0v85_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			avdd_1v2_cam_s0: nldo-reg4 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1200000>;
-+				regulator-max-microvolt = <1200000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "avdd_1v2_cam_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			avdd_1v2_s0: nldo-reg5 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1200000>;
-+				regulator-max-microvolt = <1200000>;
-+				regulator-ramp-delay = <12500>;
-+				regulator-name = "avdd_1v2_s0";
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&tsadc {
-+	status = "okay";
-+};
-+
-+&u2phy1 {
-+	status = "okay";
-+};
-+
-+&u2phy1_otg {
-+	status = "okay";
-+};
-+
-+&u2phy2 {
-+	status = "okay";
-+};
-+
-+&u2phy2_host {
-+	phy-supply = <&vcc_cam>;
-+	status = "okay";
-+};
-+
-+&u2phy3 {
-+	status = "okay";
-+};
-+
-+&u2phy3_host {
-+	phy-supply = <&vcc5v0_hub>;
-+	status = "okay";
-+};
-+
-+&uart1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart1m1_xfer &uart1m1_ctsn &uart1m1_rtsn>;
-+	uart-has-rtscts;
-+	status = "okay";
-+
-+	bluetooth {
-+		compatible = "brcm,bcm43752-bt", "brcm,bcm4329-bt";
-+		clocks = <&hym8563>;
-+		clock-names = "lpo";
-+		device-wakeup-gpios = <&gpio4 RK_PC4 GPIO_ACTIVE_HIGH>;
-+		interrupt-parent = <&gpio3>;
-+		interrupts = <RK_PA6 IRQ_TYPE_LEVEL_HIGH>;
-+		interrupt-names = "host-wakeup";
-+		max-speed = <1500000>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&bt_reg_on_h &bt_wake_host_h &host_wake_bt_h>;
-+		shutdown-gpios = <&gpio3 RK_PB1 GPIO_ACTIVE_HIGH>;
-+		vbat-supply = <&vcc_wl>;
-+	};
-+};
-+
-+&uart2 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart2m0_xfer>;
-+	status = "okay";
-+};
-+
-+&usb_host0_ehci {
-+	status = "okay";
-+};
-+
-+&usb_host0_ohci {
-+	status = "okay";
-+};
-+
-+&usb_host1_ehci {
-+	status = "okay";
-+};
-+
-+&usb_host1_ohci {
-+	status = "okay";
-+};
-+
-+&usb_host1_xhci {
-+	dr_mode = "host";
-+	status = "okay";
-+};
-+
-+&usbdp_phy1 {
-+	status = "okay";
-+};
-+
-+&vop {
-+	/*
-+	 * The eDP panel's 141 MHz pixel clock: V0PLL at 2256 MHz divides to
-+	 * it exactly, the CPLL's 1500 MHz does not.
-+	 */
-+	assigned-clocks = <&cru PLL_V0PLL>, <&cru DCLK_VOP2_SRC>;
-+	assigned-clock-parents = <0>, <&cru PLL_V0PLL>;
-+	assigned-clock-rates = <2256000000>, <141000000>;
-+	status = "okay";
-+};
-+
-+&vop_mmu {
-+	status = "okay";
-+};
-+
-+&vp0 {
-+	vp0_out_hdmi0: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
-+		reg = <ROCKCHIP_VOP2_EP_HDMI0>;
-+		remote-endpoint = <&hdmi0_in_vp0>;
-+	};
-+};
-+
-+&vp2 {
-+	vp2_out_edp1: endpoint@ROCKCHIP_VOP2_EP_EDP1 {
-+		reg = <ROCKCHIP_VOP2_EP_EDP1>;
-+		remote-endpoint = <&edp1_in_vp2>;
-+	};
-+};
--- 
-2.47.3
+>=20
+> > +	/* Wait for all concurrent starts that haven't seen the teardown flag=
+ */
+> > +	synchronize_srcu(&sched->srcu);
+>=20
+> I think the comment would be unnecessary if 'srcu' had a better name.
+> 'is_running_srcu_syncer' or sth, and running -> is_running?
+>=20
+>=20
+> >  	drm_sched_wqueue_stop(sched);
+> > =20
+> >  	/* Wakeup everyone stuck in drm_sched_entity_flush for this scheduler=
+ */
+> >  	wake_up_all(&sched->job_scheduled);
+> > =20
+> >  	/* Confirm no work left behind accessing device structures */
+> > -	cancel_delayed_work_sync(&sched->work_tdr);
+> > +	disable_delayed_work_sync(&sched->work_tdr);
+>=20
+> Is that change for performance reasons? Has the comment above to be
+> adjusted?
+
+A remaining job that has been woken up in the line above might call
+drm_sched_fault asynchronously, which mod_delayed_work's the work_tdr,
+which in turn re-queues it. We do not need work_tdr after this point
+and most definitely do not want it running, so disabling it rather
+than cancelling it is the safest option.
+
+>=20
+> >=20
+> > @@ -1314,9 +1327,14 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
+> >   */
+> >  void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
+> >  {
+> > -	WRITE_ONCE(sched->pause_submit, true);
+> > -	cancel_work_sync(&sched->work_run_job);
+> > -	cancel_work_sync(&sched->work_free_job);
+> > +	int ret;
+> > +
+> > +	ret =3D atomic_cmpxchg(&sched->running, 1, 0);
+> > +	if (!ret)
+> > +		return;
+> > +
+> > +	disable_work_sync(&sched->work_run_job);
+> > +	disable_work_sync(&sched->work_free_job);
+>=20
+> In JobQueue we do a synchronize_srcu() here to ensure that everyone has
+> seen the update. Only this way you know that all workers have really
+> stopped once this function returns. Why is that not done here?
+
+It's not a strict requirement for fixing the bug. A start that is
+concurrently running with a stop will either cause a bailout on
+one of the two at the cmpxchg stage, or it'll find a sequential
+point at the queue-internal enable/disable accounting. Knowing
+whether all workers have stopped when exiting the function
+requires mutual exclusion outside of the stop, e.g. the
+synchronise_srcu() the drm_sched_fini does after setting a flag.
+Even if you synchronise_srcu() here, doing
+
+drm_sched_wqueue_stop()
+if (!atomic_read(&sched->running))
+  do_something_assuming_stopped();
+
+is a potential TOCTOU bug. Similarly, omitting the if condition
+and assuming it's stopped also doesn't fly. In both cases, you
+either need to guarantee that nothing can concurrently call a
+sched_wqueue_start(), or do what drm_sched_fini does, which is set a
+running state start can't undo and then synchronise_srcu().
+
+>=20
+> >  }
+> >  EXPORT_SYMBOL(drm_sched_wqueue_stop);
+> > =20
+> > @@ -1331,9 +1349,13 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
+> >   */
+> >  void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
+> >  {
+> > -	WRITE_ONCE(sched->pause_submit, false);
+> > -	queue_work(sched->submit_wq, &sched->work_run_job);
+> > -	queue_work(sched->submit_wq, &sched->work_free_job);
+> > +	guard(srcu)(&sched->srcu);
+>=20
+> What does the guard achieve here?
+
+It allows drm_sched_fini to synchronise_srcu() to ensure that no
+drm_sched_wqueue_starts are occurring that still operate based on
+running !=3D -1. It is *the* mutual exclusion primitive used to make
+this entire thing sound.
+
+>=20
+> > +
+> > +	if (atomic_cmpxchg(&sched->running, 0, 1))
+> > +		return;
+> > +
+> > +	enable_and_queue_work(sched->submit_wq, &sched->work_run_job);
+> > +	enable_and_queue_work(sched->submit_wq, &sched->work_free_job);
+>=20
+> If you unconditionally queue the workers, as we used to do, then they
+> will always see the flag in the right state. workqueue ensures
+> ordering.
+>=20
+> Right?
+
+The cmpxchg here is to make sure enable_and_queue_work isn't run during
+the teardown when running =3D=3D -1. In sched_wqueue_stop, the cmpxchg is
+for making sure we don't reach a disable depth higher than 1, which would
+change the semantics of these two functions if we allowed that.
+
+>=20
+> >  }
+> >  EXPORT_SYMBOL(drm_sched_wqueue_start);
+> > =20
+> > @@ -1345,7 +1367,7 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
+> >   */
+> >  bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
+> >  {
+> > -	return READ_ONCE(sched->pause_submit);
+> > +	return !atomic_read(&sched->running);
+>=20
+> So how do you interpret -1 here? 0 and -1 are both just "stopped =3D=3D
+> true", aren't they?
+
+I don't think anyone should be using drm_sched_is_stopped for any purpose
+other than personal amusement due to its inherently race-y nature. If I
+change this to "return atomic_read(&sched->running) !=3D 1", that's equally
+incorrect, because during teardown the scheduler may either still be
+running (we set running=3D=3D-1, but wqueue_stop() hasn't been called yet) =
+or
+we are actually already stopped (after wqueue_stop() has executed).
+
+>=20
+>=20
+>=20
+>=20
+> But in general we're going to the right direction here, thx for working o=
+n it
+
+=46wiw Boris disagrees with the direction, he pointed out that since wqueue=
+_start
+can never make the queue disables less than 0, a reordering to disable work=
+_tdr
+before then disabling the other two work items such that we know we're one
+disable above whatever the driver is doing with wqueue_start/stop is enough.
+This would rid us of the need for srcu entirely. That's an alternate approa=
+ch
+that may ultimately be simpler.
+
+>=20
+> Philipp
+>=20
+
+
+
 
