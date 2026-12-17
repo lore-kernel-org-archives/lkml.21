@@ -1,152 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533722;
-	b=pgfVyFoIfbQWoCaXv1NvLaAHFu2DXecbaPuJl2N283OTxLm27pQWHrVrpQ0dLpqwpI8Q
-	 rm5PJNG3XgK6jtlsQKhuYMzsbQMmfJPOY98CXZMFeRb7eJra8O7+E8jVHIiekNNVvdcFq
-	 3XZIjW3z83+P/JUzpJ0nDf9J92r7XKCLdFR10YMr4eMcn8TTImoX3Sv+XkaB6GXw1soq+
-	 JcgoQHsEVNbkg2L6GzLThh829M7dE0MAzE/Jw/q+iG9KclUKR6dbZS7n8Ubxp2fALOyTY
-	 KKSJPAThBGZGwgE5fMaeZddApOHOXzswauB15VToUDVi5EbEiGiCJqkFx9Xd7l9BzRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533722;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6cczo/kOuKaWvCV9o1VJM/yxPDhb3NkMxkETd+frUNU=;
-	b=fXD1YwqaJ88NKoyoIb2MjjOW98wne7HGF4tSzgt+LEQZ9jSfPYgTE27zsCSscvvaamgP
-	 ArundqWEXdqdokVhsriYK5cFJLkkvu8icq/l0l8FJ7kvqKX2UD3+r79OH2RCbUfthxLj/
-	 i+l7+gwBQIgHQQt/Qj6IkRGPREMLqhPXoqelLHpeVnUs7PP9PozRjY9F2QZ9x5BozcKmC
-	 UHToXPWH9lXUDXzgaS1YtQDyaKw48jDNdpGUoScAfr0ZrgC8GIZyHXWSIduLAnKTZnJSE
-	 lO5xUSq/CS8Imm3kJBhVdE6kKb7SzJomSLDUH6yW6Jot1/N+lW/etZftrrmjS0zBryQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=DuXmz94t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.42
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010042.outbound.protection.outlook.com [52.101.229.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797533735;
+	b=TaqxZD/K23QuN11Gc3iXUTiy2Cqxu1MiUkjTMG1hWegmBpQoKKqfK38DDxgv6uiu8HSb
+	 RQTAnOcW6cpK899yL6VKYMxf1KP5ylNEJYEy0tyiztw1V4adEHK5t6sXxyJNku0GTC8Wj
+	 jiBdA62OBCQhUoUBmAj+PKLwt9h01BQ9svRzvPAazFdnplln8x8Av2gMJlPS6UHCPjsNg
+	 /9qFN8vKh7gB/IYI7FWd/BsvE44LXvNQ3dZm7t7H/yRNikB8QBLlRYSQZW/IuZtL0ZCpJ
+	 6bUmoWORLBvKrFKX39RrD7kfrC+vfBULpkiqeDf/EDVJ14aPKhiF1i1mMi5pc4MaOIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533735;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=th2Qe7tDSKyNX/D6Ai+sDYfVo0Y8D+hjmhfIMFj2BKY=;
+	b=DLp2GbxJnppLdiTC2gcoX87sy5cPUgqyIHnNfCwX7OfiOjTgmEkv9nmLqNTm1WV4b/au
+	 fGld2bem44Z70mNIJVhG/tvIWxGv2gKt2K1oHRJ/wpQer2ciziihIwMAvB5S7q2CzbxNl
+	 ZmpykOajgRpJ9dao9udBOXpIs9TID9yLc8MOWFG1DkSKdqB3a29Nw0iCBU/K8dkxctVrJ
+	 B84gmBuWiykIBYjzwvJXFqfa/6QNRfb7nZf1k6912o9bjDQsWMkdjvJyQY7QoW9q51KPd
+	 jVTlakRm+qmldTVVHIzTq8LDCS+RG8qJGf1502scwgS1mrRNBb36WgbVpmu7PrdaXog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k2Y+ZfvO;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0800606A31D;
-	Thu, 17 Dec 2026 18:55:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0800606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBB5606A690
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:55:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FBB5606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=DuXmz94t
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NU2zRxRLwQtNmwi23A0SqjlvmltykD9JZy4uoXGWvU6Upfe8Lxi9h/GNTlO8fEbTWB+8YnTeqbxn8/sqvSsEEJg5fsDGG/MMuqqxqQh4KtTHLQcO9QochcerP27tA4Jy92DyVonOZrsJ9derx7goCGEJ87OnHzLQEhNCh2j/UHAOf94yoVGFA2sJkshVPGO6U7swsjUdCkDs7E/REWSNIggTk+DRE9ylSz0MgbWyCarQMyd0lvdy+zfFfeiVLHLOdoEYFjfFaF0/ogtDMkrIIPqpzHliwo2bYnoxxa4YFdcH7M6jAklx5a7wHBKNqf2ihoiwfrINCK9fotHCB1VrOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6cczo/kOuKaWvCV9o1VJM/yxPDhb3NkMxkETd+frUNU=;
- b=opPIL1benqP6M12jRij7+4oEtivNtA2w4GNnd3CYvjgm8hSfKpU9LFnG/a7MOkfKRikps/zomVMDlofons/nJ1YT6RZJfqfmxdUwYMpS3tjU05jICFLSbkT86/aAvAO/GjZ6IL/dBSWV5g6U4AbNg2POvA0L6UIeM5Jzd0qJw5xtfL4LRpXial9AeHNhldfYnG/rFG1LssZLMMUCXBaVRYXXFirm73cTI/tpk9rRx6FnNiabLEF4s+3MAKFSQ/lxzpjihHLqvdzaLG4g12rzD8kRwAPv0Ix6ogREvC9TVDnF67dZQFM1ZFC1OUDcaxZxZfziJvcC83qJWaKPUzHBSQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6cczo/kOuKaWvCV9o1VJM/yxPDhb3NkMxkETd+frUNU=;
- b=DuXmz94t8tUBdkcmDMjMreO4K3C6HPtfjcW0q94HIaAVCIZYCO+ZktTzRZGzI5HKqEcGdt9QlZM0AA1XGt4sZXZt0Tp6uxRjZf3Tt3cQJ00W0QclgfIZeOQOXlaqOw4tGTUDsKY4ThhBIDpoHw7vKGY5UuQt1d2HzABTl9w5I60=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by TY4PR01MB14651.jpnprd01.prod.outlook.com (2603:1096:405:23c::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 18:55:18 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.018; Thu, 17 Dec 2026
- 18:55:18 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: geert renesas <geert+renesas@glider.be>, "biju.das.au"
-	<biju.das.au@gmail.com>
-CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-serial@vger.kernel.org" <linux-serial@vger.kernel.org>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, "Jiri Slaby (SUSE)" <jirislaby@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, "magnus.damm" <magnus.damm@gmail.com>,
-	Prabhakar Mahadev Lad <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: RE: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N
- support
-Thread-Topic: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N
- support
-Thread-Index: AQHdhNmWwThmR6zntEaJu2vqgnz5cLdhovOAgAADMFA=
-Date: Thu, 17 Dec 2026 18:55:18 +0000
-Message-ID:
- <TYYPR01MB6603A9FD4DE9B373035B9F4D865D2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
- <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
- <e1c10d98-2828-4fee-a48b-51984023c4b9@app.fastmail.com>
-In-Reply-To: <e1c10d98-2828-4fee-a48b-51984023c4b9@app.fastmail.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TY4PR01MB14651:EE_
-x-ms-office365-filtering-correlation-id: b6e56968-57eb-4574-aa35-08df5c6f4b40
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|38070700021|261028144727099003|10067099003|261022105027099003|261009223027099003|261021135927099003|261026121527099003|261026140227099003|56012099006|4143699003|11063799006;
-x-microsoft-antispam-message-info:
- kItqjuhMNaycWifMemmQXwDZ77iX63aA9VMOEKyewpB5cazuWeqMRdZxCUa2VR3LBDt0unAVqfF8/RIc/Y7eFzOYafVPnuen8sRBrk4Na3PmGTD+PO5SeIJeN2vnYyV1/deBcjpLKK/h/0flDOsuausHEiQUIxD4LW3Jg44HtkW8j5R9f40SSFVP//YwwMJLDDhk36RxA9A523bAelOAH8BQv0vxQzmVuX2LjbLqNnUf0F1b3KZvndB7SqN3CBZ/KLyNlTSKy0qlmtcKaVHiWBx2XNtYvzKc4nW+weE1neb7v3KCDMgOgsXHBh4IJJH5M8xD3MSh6Osc1NZNgNIih436scsnmm7NYyd4L9On0qu9XcvqhU6jQCZzAQcg+eAjNne/iaaSgjEpPUa4axc0S08WmVAYNssqC+uF9ShQGxkkUQ313HgtGcGVp+rblUa44bvSgXiBkq6yAPl62Nn8d1jpyXk/gHL+sV4ATysgFmL1sU/gAkFumMu+Eaw0K4KjU/1keWaIqKXsRg0bJQ5oN8ESzTGWmVGMv09dlBNlcMqKy52ks0/a017f966esfYGfynsyXiMHelti4zLRpmh2TVtV/lu4y+aQhCWNefT5IuMkoFrgo9Y2hFK0a1am1tGrgyGp4H4a0Lx6kPB1CJzAnMvZ4szUu2dtBCVt3L4YDQX6pvLoJws+c/fHh1GMgaOCuYRT4gxXcSaSDX/2IUuNvnlBIbgkeJC1novVcgkMFM=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(38070700021)(261028144727099003)(10067099003)(261022105027099003)(261009223027099003)(261021135927099003)(261026121527099003)(261026140227099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?LOnB8JoxSvjFudDnOZE4LSAeJQXHhdMgnn621QCX3/mrZOyz+aRBk0bh3JbF?=
- =?us-ascii?Q?iqBT4Z8quW9QyDS1zUEJwDTjaz+Dz6qNMJN5lfyTv7B6eV+h4x8X9dPwdkQa?=
- =?us-ascii?Q?8EhaHE4ZXsl4FnipVS/jKG0ioa4Ws2+9kAgYp0JsZ5WcxaURIfPTn/ioegwz?=
- =?us-ascii?Q?IVVStEcbBVQ+nTwqMWciJbWvbWMAeDYfEiKsRjtKTHKTGgiV+Xvt66MGTMcf?=
- =?us-ascii?Q?tjsSKlKpCExUHNXCLiW3COgbJnEf53UxpHrc/42HDQFEiKJ0ySBDf3it3cHJ?=
- =?us-ascii?Q?SULdKSRQvXsnpTbomE6HNsNMkVSNeuj1/cPUF0h7Jn3gofee7CSrjeEpxAXV?=
- =?us-ascii?Q?M3rMoXEIf/eUCC4MgohnaJmusCjUrO4njelXQJvsrEJ+1mwH6QtGD3Mkmd3t?=
- =?us-ascii?Q?SY3f2vSyibCzVvUp4UoYOmJtu3iiCTfoJhwN6PBwwzZx42KpGfW+hmA+RVdG?=
- =?us-ascii?Q?A5WkGW/scdbVLcQfzFS+k6nfe3pBpVEUJZrnOUMEAWV80Uj9f5an6wGUNfFV?=
- =?us-ascii?Q?/bwnN2qme12x6ENK19978HNq2HnbBjilwgVc8O8GhhOkJcMZsaNycrBcMuEQ?=
- =?us-ascii?Q?mG8SeGKZY2QEK6O73tiD9N0/7g3F1AAbyN0EYnximJ6XUucAEVXM29N+RWw8?=
- =?us-ascii?Q?nyoibBYItktqkVvZ1IKaDobHdFdlJC1rjdqiMmfcjD6VIQkpDK7KZZsvkQds?=
- =?us-ascii?Q?+FeO945dRbLzUjaPiyvura7xknr9q8mS1e6eTOka6b9E74YWGSrPgTSV6Va8?=
- =?us-ascii?Q?He0XuamJ2V0QfkMspN22S1TCwsoZeqrFXzawc2LC4WOWfuoSO22ueeLrGQxi?=
- =?us-ascii?Q?gRUbrd6iCy7m4+5bdHrQ7TlxVog3ueQDhmIz+zl+jfn4vuWpQAysxZl2tz64?=
- =?us-ascii?Q?9m30ZNqlCPCJVRaerfFfZwkNXk9JCsX/xKgC3Ge6IXHyRHrGHIxORAshiGyw?=
- =?us-ascii?Q?suB9bofS1YLIXtMxIKbnKF1jAGNHxmqBUn4qVubEf5a5rQg3AOTE9YJBQh+r?=
- =?us-ascii?Q?yUtiUq+aCIMKrB7DOvzHH0FXiJhfe6JKeWURuIJJe0VqdEOgqH9Ygos8pW/O?=
- =?us-ascii?Q?VSPtaShUsXD4m8Ae6u8v7kJETEQUCzb/DzJMieFPiaVmYRc3oyIqDf6FbWQB?=
- =?us-ascii?Q?ZuQfBqo1cltvMOSwtWmyYZxpyP/uCl+Ow1z7hL2cphrjstJcziJdRsis5hPx?=
- =?us-ascii?Q?32TKTU9ieHxiVR5YzUKplzOyhMJjlvXsdZNug4+jUBzTMNc3wJXPo2oxYxVI?=
- =?us-ascii?Q?iDHg8ab5R7nXRN5wJD8ZEYXjcKtSeN6KCJmG/XxTzMiaI4CM3t7Od5y4qm6L?=
- =?us-ascii?Q?JpNQlV+dau4ZxqvkiyirUWn9J2zekpyqX54lC3HnMcOI5boahJgwVZnkoXG8?=
- =?us-ascii?Q?YV5ibdtA2N/qbxqmWQ4DTdyyXM/50X9aW7LGYAan8A6YluAW4XUiFLkQv8Xz?=
- =?us-ascii?Q?X0doSZS4bEfT/2wBNairNZzhzPwwNhoeyNnszZJKIK7o+/J3AOgMPVrDXygr?=
- =?us-ascii?Q?VEjr4+rCNeoGtvuToc4AyheE8sjDtxhvG16yiUuNmfJU1URmE+51OrBJNmaQ?=
- =?us-ascii?Q?VUq6mIbqZrYGjyDZ1GyKUX+OhROOAXUORXJTZ3k7c53Tv0uAF04cLJwLc0eF?=
- =?us-ascii?Q?Qo+UurHfLICmrJCzAUGf1K7S5NDqR7hJwpH3X/t7EPpFhilA1j0J3BOnPqjH?=
- =?us-ascii?Q?mmGIBbVJGpMCmimhqJcLPEBaPhF14hsLRcWw/BWIp99EReeC0VfVIxrpV9hp?=
- =?us-ascii?Q?Mo9RZ0phTA=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k2Y+ZfvO
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387609bc451so1216004eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:55:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797533734; x=1798138534; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=th2Qe7tDSKyNX/D6Ai+sDYfVo0Y8D+hjmhfIMFj2BKY=;
+        b=k2Y+ZfvOIKaZ0sbRrRzh1I1RCFZnvefTAHF8IA7yK0DjJbzd8tyN8ZjSeCvYQkejVo
+         0Kr2Hc+Oeds+BRXkyv/e9FLkexJG00gheZhIMpgzd61GZY4m3llvBoYzV1Kte7ltNr0P
+         LxicHS7bV4JecQe6QFjWFi5DcreJWZrPlTDfI2hh6EKHZQ594/6Ug3DbemeRHqzJ6YYN
+         xmHm/tp2pOeWWlei0q8zEwaV6BEyNw4QhXL7oWUqvN+TBBpZ+8DaMSDLkx8aMrjcwP1q
+         ZAkrv6w7miMEelXw1n06cN0KTOBOHwXtp+8+HRXUM0/g2MDAX+vvxJv1clZTEGbQFaey
+         Jmgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533734; x=1798138534;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=th2Qe7tDSKyNX/D6Ai+sDYfVo0Y8D+hjmhfIMFj2BKY=;
+        b=k8ENzmX1Z39byR4YQz5fq6qkfY/cCcwPM9pP4UaW9xCQp3Qthled9KFAFVMBJOhVYg
+         ljHBQ9D5GvdWYZO5cgkw6ZkjGd2Q+lbqtnKmNtfOrXNddfYg8p4hZB9B+f8hwKRTHXqY
+         YxwyRLdrAlLA+CwqXSCUHUSV3EXxcqN9RrSBPVp+o6X3mHavuDqilI5/qdBzSAm0Du4U
+         xNhmCqlwQly5LwwRRNlwxgJlGm8ClcmjUCT07J2pHDAZaENov4N9OuvhcmZS2U1ywJp4
+         lwK45E7I6rChsxVc5cRoXeCdDSnZamGK/CJLsytZAac5yQYbheMIRVXxo2yGeO31beig
+         u0zA==
+X-Forwarded-Encrypted: i=1; AL+hErEZe+EVV2PEEYT5ouzbXMd5PTM0RHeTxYFXsD4nCnzM3r+fMkfvaglVj+d2F+CH72D6BNKGcfeIvz4Ai4A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAtVamPLDUSjmBuSnL0HGz7C0q5cutC9weEdyGqDyfFm4Bolyj
+	2MOBxnzevc+2MqVX3twpw24IGLSKVfEp+MfLA44O42GwHw/f2FILNW4V
+X-Gm-Gg: AZFdTZeb3Pcm8v7qjV7wsExr7XIFkmA2AtC/53uJG3WRFbV4KCL4e06S/j0Syiz8mYV
+	pk/d8nWtk7gmFT2yFV2RSshnq5y53SzobcryIioF2J42yf/VcYZvS5P68vX8zo5csm1lv0zsq9l
+	amWv4Ao0LeE+WbdkGOSKbz2SJHyhL4+FajFA4ebELpmOi3eid+irVj+dWEd1mtfx6FBHaM4mmaJ
+	CmeJpmpj/8K+veT8f4DbsXe72nqX+0S6tOijls3mYGjIM42/htdGRqLTlJ5o3+5wseuv41ucXJ+
+	WqVO8X5ek/nnwD8JCXZLpaW/x6QxtMb/zsANuQwh/y59TNn1HgpFjVQrmf3baKLhWX2iNiE5rz6
+	7UnYuMp1S3a6FTXO0rk5u13o3l53AUzWzauzkb5jC3DUimXndUWFotr5pmtsYjGjKRJxdNpX4Au
+	ESsMn5/10UK7xVXzLK3U/11MYLPuQymtirs+Bt8V6c2s8p84RDac3N6evNgrHQePOonD4HQSUYy
+	6Nr51mQkKNlNoTppBqHR3/fIzSeehvAD6yJ/KQyVFX48AXMAEVGK3LFS4e4XT/ajXrZrv5eZpVN
+	D+72dcxTuFOnLO7Mg/cP4nC/BIe31MLtQqRWmY4FL9p49YdVwt848TX1CyOIYa61B3NAONEzpEX
+	tMLroIf1wXnFAlQuFzwgWBssRa9n5CIxDE788Wq6D0qLhOSnnTGw+gF6UlBCJdpnp
+X-Received: by 2002:a05:7300:1485:b0:38a:2582:f241 with SMTP id 5a478bee46e88-38a658dff0emr6097996eec.8.1797533734040;
+        Thu, 17 Dec 2026 10:55:34 -0800 (PST)
+Received: from ?IPV6:2601:646:a101:439d:1083:41d5:7d94:8824? ([2601:646:a101:439d:1083:41d5:7d94:8824])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm9555226eec.23.2026.12.17.10.55.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 10:55:33 -0800 (PST)
+Message-ID: <386f6ddd-a386-4359-86be-c4783c6dbc69@gmail.com>
+Date: Thu, 17 Dec 2026 10:55:32 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -156,100 +93,210 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b6e56968-57eb-4574-aa35-08df5c6f4b40
-X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 18:55:18.3335
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 4hrKLqyA6K98F/cOCMF1x5C7PD5jHLajui9P7wQc5BuktF8s5OTwqs4stAuXm/OGslT8zvESiMqdae1DxPWorOmT/D0dxDKoRIeaxUZ6xWE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB14651
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 06/11] selftests: drv-net: tc_flower_police:
+ Test police parameters
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261215234136.574254-7-mohsin.bashr@gmail.com>
+ <179751860997.3147.5151441985546446790@kernel.org>
+Content-Language: en-US
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
+In-Reply-To: <179751860997.3147.5151441985546446790@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Geert,
 
-Thanks for the feedback.
 
-> -----Original Message-----
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> Sent: 17 December 2026 18:42
-> Subject: Re: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T=
-2N support
->=20
-> Hi Biju,
->=20
-> On Sat, Dec 5, 2026, at 17:56, Biju Das wrote:
-> > From: Biju Das <biju.das.jz@bp.renesas.com>
-> >
-> > Document the serial communication interface (RSCI) found on the
-> > Renesas RZ/T2N (R9A07G076) SoC.
->=20
-> Thanks for your patch!
->=20
-> > The RSCI IP on RZ/T2N is similar to that on RZ/T2H (R9A09G077), but
-> > its serial clock (SCK) is not a fixed bus clock. It is fed by a CPG
-> > mux that
->=20
-> s/SCK/PCLKSCIn/
+On 12/17/26 6:43 AM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The `peakrate` variant of `police_params()` in
+>    tools/testing/selftests/drivers/net/hw/tc_flower_police.py sets the…
+> - [Low] selftests: drv-net: multi-line stderr breaks KTAP output in
+>    police_params()
+> 
+> --
+> 
+> selftests: drv-net: tc_flower_police: Test police parameters
+> 
+> This commit adds a police_params test to tc_flower_police.py. It has
+> variants for the pipe exceed action, peakrate, overhead and pkts_rate.
+> Offloaded rules are expected to limit traffic as configured. If the
+> device rejects the rule, the test reports an expected failure.
+> 
+>> diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+>> index 00175747c4663..95f99bf0e1991 100755
+>> --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+>> +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+> 
+> [ ... ]
+> 
+>> @@ -67,9 +68,9 @@ def _add_secondary_addr(cfg, want=None):
+>>       return addr
+>>   
+>>   
+>> -def _police(rate_mbit):
+>> +def _police(rate_mbit, extra="", exceed="drop"):
+>>       return (f"action police rate {rate_mbit}mbit burst 1m "
+>> -            "conform-exceed drop/ok")
+>> +            f"conform-exceed {exceed}/ok {extra}")
+> 
+> [ ... ]
+> 
+>> +@ksft_variants([
+>> +    KsftNamedVariant("exceed_pipe",
+>> +                     f"{_police(RATE_MBIT, exceed='pipe')} "
+>> +                     f"{_police(RATE_MBIT // 2)}",
+>> +                     RATE_MBIT + RATE_MBIT // 2),
+>> +    KsftNamedVariant("peakrate",
+>> +                     _police(OFFERED_MBIT * 2,
+>> +                             extra=f"peakrate {RATE_MBIT}mbit mtu 65535"),
+>> +                     RATE_MBIT),
+> 
+> [Severity: Medium]
+> Does this variant actually test how peakrate is handled?
+> 
+> The committed rate here is OFFERED_MBIT * 2 (400mbit) with a 1m burst.
+> The peakrate is RATE_MBIT (100mbit), and the offered load is 200 Mbit/s.
+> At that load the committed bucket never limits the flow. A measured
+> 100 Mbit/s therefore only shows that the device applies some 100 Mbit/s
+> limit.
+> 
+> tcf_police_offload_act_setup() passes the two buckets to drivers as
+> separate fields:
+> 
 
-Will fix it.
+This is deliberate. With rate below peakrate, a steady-rate measurement 
+only sees the rate. A driver that accepts peakrate and ignores it would 
+then pass. Setting peakrate below rate makes it the limiting bucket as 
+opposed to the rate, so that case is caught.
 
->=20
-> > selects between the PLL1/PLL4 dividers and an external clock input.
-> > Since
->=20
-> The RZ/T2H serial clock is also fed by a mux, but that mux lacks the exte=
-rnal clock input
-> (SCIEXTCLK), and only selects among PLL1/PLL4 dividers (4 dividers instea=
-d of 3).  On both SoCs,
-> the mux is part of the CPG, i.e. external to the SCI.
->=20
-> > the clock topology and the resulting clock handling differ from
-> > RZ/T2H, add a separate compatible instead of reusing the RZ/T2H one.
->=20
-> Comparing the SCI chapters of RZ/T2N and RZ/T2H, I see no differences in =
-the SCI block itself.
-> Hence I think you should list renesas,r9a09g077-rsci as a fallback...
+> net/sched/act_police.c:tcf_police_offload_act_setup() {
+>      ...
+> 		entry->police.burst = tcf_police_burst(act);
+> 		entry->police.rate_bytes_ps =
+> 			tcf_police_rate_bytes_ps(act);
+> 		entry->police.peakrate_bytes_ps = tcf_police_peakrate_bytes_ps(act);
+>      ...
+> 		entry->police.mtu = tcf_police_tcfp_mtu(act);
+>      ...
+> }
+> 
+> With rate set above peakrate, these broken drivers would all pass:
+> 
+> - A driver that swaps the fields, using peakrate_bytes_ps as the CIR with
+>    the 1m burst and rate_bytes_ps as the PIR.
+> - A driver that ignores rate and burst and polices only at peakrate.
+> - A driver that sizes the peak bucket from burst instead of mtu.
+> 
+> In each case the extra 1m burst drains in about 0.08 s at a 100 Mbit/s
+> surplus. That falls inside the omitted first interval, which _rx_ivals()
+> discards:
+> 
+>                  for i in res["intervals"]
+>                  if not i["sum"].get("omitted")]
+> 
+> Even if that interval were counted, the burst would add only about
+> 1.6 Mbit/s over MEASURE_SEC. That is well within TOLERANCE.
+> 
+> The only peakrate bug this variant can catch is a driver that ignores
+> peakrate entirely, which would show about 200 Mbit/s. That does not match
+> the docstring, which says "A device that offloads the rule must limit the
+> traffic as configured".
+> 
+> There is a second problem. Hardware with trTCM-style policers usually
+> requires PIR >= CIR. A driver that correctly rejects this inverted setup
+> gets reported as XFAIL, so its peakrate support is never tested.
+> tcf_police_init() has no peakrate >= rate check, and neither does the
+> test.
+> 
+> Would it be better to set rate below peakrate, as in the usual
+> configuration?
+> 
+> This variant is unchanged at the end of the series ("selftests: drv-net:
+> tc_flower_police: Test policing with RSS contexts").
+> 
+>> +    KsftNamedVariant("overhead",
+>> +                     _police(RATE_MBIT, extra=f"overhead {UDP_PAYLOAD}"),
+>> +                     RATE_MBIT * IP6_PKT_LEN / (IP6_PKT_LEN + UDP_PAYLOAD)),
+> 
+> [ ... ]
+> 
+>> @@ -333,6 +334,53 @@ def police_dst_prefix(cfg):
+>>           ksft_pr("LOCAL_PREFIX_V6 is a /120, shorter masks not checked")
+>>   
+>>   
+>> +def _xfail_rejected(cfg, err, pref, what):
+>> +    reason = err.partition("\n")[0]
+>> +    if _filter_info(cfg, pref) is not None:
+>> +        raise KsftFailEx(f"Rejected {what} left behind: {reason}")
+>> +    raise KsftXfailEx(f"{what} not offloaded: {reason}")
+>> +
+>> +
+>> +@ksft_variants([
+>> +    KsftNamedVariant("exceed_pipe",
+>> +                     f"{_police(RATE_MBIT, exceed='pipe')} "
+>> +                     f"{_police(RATE_MBIT // 2)}",
+>> +                     RATE_MBIT + RATE_MBIT // 2),
+>> +    KsftNamedVariant("peakrate",
+>> +                     _police(OFFERED_MBIT * 2,
+>> +                             extra=f"peakrate {RATE_MBIT}mbit mtu 65535"),
+>> +                     RATE_MBIT),
+>> +    KsftNamedVariant("overhead",
+>> +                     _police(RATE_MBIT, extra=f"overhead {UDP_PAYLOAD}"),
+>> +                     RATE_MBIT * IP6_PKT_LEN / (IP6_PKT_LEN + UDP_PAYLOAD)),
+>> +    KsftNamedVariant("pkts_rate",
+>> +                     "action police pkts_rate 1000 pkts_burst 100 "
+>> +                     "conform-exceed drop/ok", 1000 * IP6_PKT_LEN * 8 / 1e6),
+>> +])
+>> +def police_params(cfg, action, expect):
+>> +    """
+>> +    Check police parameters beyond the rate and burst. A device that
+>> +    offloads the rule must limit the traffic as configured. A device may
+>> +    reject it, which is an expected failure. The test skips if tc
+>> +    cannot add the action in software.
+>> +    """
+>> +    _setup_clsact(cfg)
+>> +    rule, dst = _dst_ip_rule(cfg)
+>> +
+>> +    _check_baseline_rate(cfg)
+>> +    res = cmd(f"tc filter add dev {cfg.ifname} ingress pref 9 {rule} skip_hw "
+>> +              f"{action}", fail=False)
+>> +    if res.ret:
+>> +        raise KsftSkipEx(f"tc cannot add the action: {res.stderr.strip()}")
+>> +    tc(f"filter del dev {cfg.ifname} ingress pref 9")
+>> +
+>> +    added, err = _try_filter(cfg, rule, action, pref=10)
+>> +    if not added:
+>> +        _xfail_rejected(cfg, err, 10, "Police parameter")
+>> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
+>> +    _check_rate(got, expect, "policed flow")
+>> +
+>> +
+>>   def main() -> None:
+>>       """Ksft boilerplate main."""
+>>       with NetDrvEpEnv(__file__, sw_test=False) as cfg:
+> 
+> [Severity: Low]
+> When the skip_hw probe fails, police_params() puts the whole of
+> res.stderr.strip() into the KsftSkipEx message. Can that break the KTAP
+> output?
+> 
 
-Ok will use fallback.
+This can be a problem with other tests as well so maybe we can handle 
+this in ktap_result() as a separate fix?
 
->=20
-> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
->=20
-> > index 85ebb3056066..4fc9a7b0a9e8 100644
-> > --- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-> > +++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-> > @@ -14,6 +14,7 @@ properties:
-> >    compatible:
-> >      oneOf:
-> >        - enum:
-> > +          - renesas,r9a07g076-rsci # RZ/T2N
->=20
-> ... hence  this compatible value should be added to the RZ/N2H and RZ/T2H=
- block below...
 
-Agreed.
-
->=20
-> >            - renesas,r9a08g046-rsci # RZ/G3L
-> >            - renesas,r9a09g047-rsci # RZ/G3E
-> >            - renesas,r9a09g077-rsci # RZ/T2H
->=20
->=20
-> > @@ -102,7 +103,9 @@ allOf:
-> >        properties:
-> >          compatible:
-> >            contains:
-> > -            const: renesas,r9a09g077-rsci
-> > +            enum:
-> > +              - renesas,r9a07g076-rsci
-> > +              - renesas,r9a09g077-rsci
->=20
-> ... and this part can be dropped.
-
-Will send v2, fixing all those above.
-
-Cheers,
-Biju
