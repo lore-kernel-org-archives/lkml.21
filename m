@@ -1,98 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497543;
-	b=SkcOqOgUK0EthtqIDZxXg/IBttUSL585Vf25EOgOVmgEQVCYmGfaGyyLOJQ+WE2E9OQi
-	 1l2QImsrvx+EpkAd8szTMknj4d0jHUcAxB48vdzOp3zKiilO9O35+T0QLEzlmoz/T5eOx
-	 uwt0lMOyCbzftEk6J1taknYdb5AGYHirQt3f2HcZycrTrSnbmVa9HlXxXhxY6m/TtynOi
-	 NOrxNO/EGCz/0bYswd+Oc50Qi0GW899ebUkBqka2QSyIMpCVXIpbl9u+D11g6BMrJUc8D
-	 BXrxIMjdrECbqxUXI3p8cD1xvQa5Vlhiui/dtbzKInk2SJ6oTfSB2vhRc9tK7f6W+Zg==
+	t=1797497540;
+	b=5G54oEUIubW+19/3kW8yRLrt9pIsII/P32YNuT89qGjo4mCUnsOYvdYX+/M9HNY8LPYa
+	 5LqboshjhlFiQMgkfxjm/jfDr3M3XuA3Nm1hLKU7GB60RVfAlSHDqH7CXofRtrEIvCMQ2
+	 zKiidc+Km20aFL+e2zPbH/0bWc3Nto0HcPLCbTqtTOxVUZPps5QniMD/7x0WDSCg4NKnz
+	 9ER/btud7XkRh4d9nBBiNQYDq66C/UtCDT+2YQ4X4m8SEcxh/mYfXsYhaVrqt0hKXjTsR
+	 13J1MBkcpL1sa4l/erhRAWG0BjLOlAb/KoZhyNTfPS+TAR8mcrA6vImUgyuSyOELHeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497543;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qPuxgWznnRzMOe59EHeqx2VXwGpDOq+25VhvaH7eV2U=;
-	b=fbGr8EShG171Enygprs+V+fDDWdTMJB6Y9rQ4RTiwn4NGpwGmOGwX0y1H7p3yCfZ/lT2
-	 gwcLZERL5+feuiVrz9vx1yX5azS55Z8I/LgbSKuR1coNWiS9hPHItDq+/0bGY+kaHh2Pq
-	 6mq/EOt5WjUCDfv6y3iSPJsifkakfkU80IRc9uz/joMC/C4qkr5CJo1hqOXpdrlIuoGf7
-	 +qPcid0ucYybbN9/cFUIFT8pn8xGiolWyD6Bb6Loi2NvH1a7/IGmGbb42SM9AwmbaSKfQ
-	 zsGbZRy5lNNbBOwwHZ68kktFo7eiEx6nuEbRZd6Htdlh0TORY4YGtOylQ3FuD8IMiwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497540;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bDx5RZ8rajYJLWmhPgmInnSU2EzSj5UgvOUbzl/RCnI=;
+	b=fBCr/5fC0I1gc5t5sssTvc5UX9MFfUO51rolGC3ETurH6ZrwgStH6k54NmUn390coVOV
+	 7MuvM234G+MdvElDDtbrmrOhXhYRFYvqAtnMoV1AUIOEE7kIFRNz9PCRitLhLqe2/BXgk
+	 U0t8QC+xHagC1WniUxZnShGtlaEppdBpC79YO8jHvlA8saToxW1aTbgaxhvY/YjpKSlUA
+	 HSn7aXIC/mvLFvKJJHab5Pd5zhpd/aGJ+HXJQpysRrq+CcOsxbVZT0CV/5g9Tc3/xuPoS
+	 XMxvLg/cn2yBxVx6UdCvuE3Q815fzgMW6AKbC0G49dnXBZajJwfvZEmGpKhWgU6DI9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cWVcvTse;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LeU/VUfM";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5674606A681
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 08:52:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5674606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7C3606A683;
+	Thu, 17 Dec 2026 08:52:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cWVcvTse
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso291026f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:52:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797497538; x=1798102338; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qPuxgWznnRzMOe59EHeqx2VXwGpDOq+25VhvaH7eV2U=;
-        b=cWVcvTsecMXZ1kBU+ST9WucBfQswLI8NW99bhinq6I/4kNHkM+zAuMTsSIuOgMkD2C
-         e6zud6nVd0Z+eMcr5qs0rrNQhrfWDl+fXpOVtqWZ1szkUaN+400T8JCqCz0uyeamkOtN
-         P8AbiztxVcf9nXpixFlUJXHT9vnt0mtAviKtGWUKwyS5CcB/1SoDgSDhe1mkk5j7tGIA
-         aN4H5mQQBxKm/+KKaQTrAH1A0fTFTS3pfTmrrZELlFlLn4GjoCjgj7TJCZdIRP3vqQSm
-         yWo+gw0lE01lMjKcYQQmiV0vMTwl+hRUoozJ3IreYl91LtHU1CTh9U9y/CeD/oiQzXPq
-         0bjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797497538; x=1798102338;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qPuxgWznnRzMOe59EHeqx2VXwGpDOq+25VhvaH7eV2U=;
-        b=R9Iyjd5TFgu02KV9zE9Gycnq0YFqwIuUDNJwhLcULqD0bZTol0BWs243K86jZQ40Mh
-         fRYjOn52Yp5EDb4cjEFss14Ki8v/bf7Pm08g1wxpZtNNqnmjcVL1p/I+rhhDMDM6eVEY
-         Ag+zZBGAYzPsK3T2D6ZbE+AiCfHdAOiVEBVsekMYl7qXwStEBOcHOF816clCCeSNamdU
-         EXnKW2Vz6HwxiqTb1MkpBwt1f3yTTYsqVMrT2OrSukx28ijwamJAPSgevO7dypY6rf4w
-         0yiv4QyMWJrbcjjNTdwq87A1Bo5tm2LChfJWtXj0FiORh/w51Qy/PhagXvHbuWnPfoIh
-         QoZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGVFEtmiU5eGvz+N3sQGmNt8Ut3iLq4IfK8nW14RmhdnuGqYT7WSNkDyfBhLYspYkPZbOIaTzTDbzyNq4Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFW7uk9VaBWe+DMjRmzsPj3fWo/2xZ32BhaIZBwQdGQ2F/8fkjs
-	YndU7PUz2VZfQjrGsTf0vyenwNTC3k7FpHBZ+Vt2+L85+6xwX+rrwmux1fVKK3rsgbg=
-X-Gm-Gg: AZFdTZcURZ9PEJoI4t883ROBLL7myoANkHl9DXnA5DBGqSUtgUsmbTnAsNFOAHC5Rn2
-	iXpT8wCGjchXs68vaG0tGIaBOZiSEJqUeTml0Ig/SmouGXpa7JvZOkj/vgCjbtNBMR1pV+1As9M
-	t2TxFajBf3ODCdznTWUTSLOoK0jF5opEABRg5XIWUaSKDVs6pq4BJ/D+dPsELHRB8rgeKelu2Kq
-	DgWrowQsE6X+TPhp0lW87jTkxITH/apivPWxtUVDoOC6iwJLHA07oyANew7QQRb+wHvYHUvSqzu
-	T42kMYIQFHTt1oMB4xYalJEEdTY5iiyLqHilaTb0+Y+HxH/NqWi3Kknfs9WACP8nD0OfqDX7mG5
-	zlvH+eLNu1lFani9F+jp/RkofG+MlKGTpOpn4jKImO1VDDFOFXybbsam+zM4vgw3gjLilNrG7wM
-	WtL0YJTfvs0W9gkuO8EI/smLCSk3a6yWBiJhMeA5yDogz2sScHSUbbXHNdXX/47cJ2X8P0rDwPk
-	PrrEMpRqqzPs6zijAjCb8UZNkiAmUt2+Ls4ogiOMqOLad2NtNUwzq2dmHMKxLo9EVCqF9wduIBS
-	EZ3RP3ctUlwVIo2l5rB/m9n5KIZuOoDIYz+IevkYVMmT6YEed5nuIz3ZXpABZruoztMMSg==
-X-Received: by 2002:a05:6000:40cc:b0:4a6:4687:2cec with SMTP id ffacd0b85a97d-4ec1a883baemr2157057f8f.5.1797497537741;
-        Thu, 17 Dec 2026 00:52:17 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm11103458f8f.58.2026.12.17.00.52.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:52:17 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
- <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, Martin
- Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
-Subject: Re: [PATCH] clk: meson: g12a: restore the CPU clocks after a
- firmware suspend
-In-Reply-To: <20261217-b4-g12a-cpu-clk-resume-v1-1-6a48319e3514@iav.lv>
-References: <20261217-b4-g12a-cpu-clk-resume-v1-1-6a48319e3514@iav.lv>
-Date: Thu, 17 Dec 2026 09:52:16 +0100
-Message-ID: <1jtskc2ssf.fsf@starbuckisacylon.baylibre.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeU/VUfM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9BE1F00936;
+	Thu, 17 Dec 2026 08:52:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797497540;
+	bh=bDx5RZ8rajYJLWmhPgmInnSU2EzSj5UgvOUbzl/RCnI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LeU/VUfMErzt92cRzzEMo6jVIo0GYmPJsRJvXmL4rTkA1+oTTcfspz1oN/KgutIZ7
+	 NAx0J5uJmc9hSuYPtK2AyMvA08VCDWPe/nZvnkEoAx9Qyn9LPSvBaP6y5Urn++HRRv
+	 OHtDSdAUfEFF1qfaM8SlmBpFxNEEn3e9iQFBiBSKA/jW6U0u4YOU4itjO5tuuHnyh3
+	 uD8diwmP4wb/ciy4OImbWdCgTsdpJNj6OaKKck9J8nmGA4ttQKDI68ox7ukjx6ibW2
+	 AHm0aJIROwXij/3UlbiKk5qXwDxhfvMfWWvlICiwv0siLX4leBf8/TgttLcS87+2b4
+	 Z2w8EqAKpv+Og==
+Date: Thu, 17 Dec 2026 09:52:03 +0100
+From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Hongfu Li <lihongfu@kylinos.cn>,
+	Jinmeng Zhou <jinmengzhou22@gmail.com>,
+	Mina Almasry <almasrymina@google.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Andy Whitcroft <apw@canonical.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Guillaume Morin <guillaume@morinfr.org>,
+	Yang Shi <shy828301@gmail.com>,
+	James Houghton <jthoughton@google.com>,
+	Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
+	Hongbo Li <lihongbo22@huawei.com>,
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	David Rientjes <rientjes@google.com>,
+	Joern Engel <joern@lazybastard.org>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org,
+	linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v3 19/33] mm/hugetlb: don't zap non-present entries when
+ unmapping a folio
+Message-ID: <ayOis6w7msA5Hd8M@localhost.localdomain>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,375 +107,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org>
 
-On jeu. 17 d=C3=A9c. 2026 at 06:13, Igor Velkov via B4 Relay <devnull+iav.i=
-av.lv@kernel.org> wrote:
+On Tue, Dec 08, 2026 at 03:50:11PM +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> When the owner of a private hugetlb mapping fails to allocate a folio
+> for COW, unmap_ref_private() unmaps the old folio from the forked
+> children, and marks them with HPAGE_RESV_UNMAPPED, so they get a SIGBUS
+> on their next access.
+> 
+> hugetlb_unmap_range() is supposed to only unmap that folio, but it
+> clears non-present page table entries unconditionally.
+> 
+> A child can silently lose its COWed folio while it is getting migrated,
+> or a hwpoison entry or uffd poison marker, without HPAGE_RESV_UNMAPPED
+> getting set. Consequently, it would not SIGBUS on the next access.
+> 
+> Let's fix it by ignoring non-present entries when unmapping a folio. As
+> the folio is locked, migration entries of that folio do not apply.
+> 
+> This has low urgency, as it requires a failing COW allocation in the
+> owner racing with migration or memory failure in the child. Let's not CC
+> stable.
+> 
+> Fixes: 8c4894c6bc79 ("hwpoison, hugetlbfs: fix "bad pmd" warning in unmapping hwpoisoned hugepage")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust comment and description ]
+> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-> From: Igor Velkov <iav@iav.lv>
->
-> After PSCI SYSTEM_SUSPEND the firmware leaves the CPU clocks in a state
-> CCF does not know about. On SM1 (ODROID-HC4) cpu_clk_dyn0_sel ends up
-> on the xtal (HHI_SYS_CPU_CLK_CNTL0 0x80000801 -> 0x80000800 across a
-> suspend entered at 2.1 GHz), and after a suspend entered at 1 GHz
-> sys_pll is disabled and in reset (HHI_SYS_PLL_CNTL0 0xd80104af ->
-> 0x280104af). The 1 GHz OPP then runs from the 24 MHz xtal (a 3.46 s
-> busy loop takes 163.9 s), and the first switch above 1 GHz moves the
-> CPU to the stopped PLL and hangs: sys_pll_dco is CLK_IS_CRITICAL, so
-> CCF never calls its enable op again, and meson_clk_pll_set_rate() does
-> not start a disabled PLL.
->
-> Save the CPU clock and PLL control registers on suspend and restore
-> them after a firmware resume: both dyn channels and the dyn mux when
-> any of them differs, each channel while it is not selected; then, if
-> needed, the PLL with the CPU on the dyn path; then the final mux,
-> unless the PLL failed to lock. Before the first write and after each
-> mux write, the hook polls the read-only state bits (31, 30, 28 per the
-> S905X3 and S922X datasheets) for up to 1 ms; on timeout it warns and
-> waits 100 us more.
->
-> The cluster with the boot CPU is handled in syscore hooks, before the
-> secondary CPUs come up. The G12B A73 cluster is handled in the noirq
-> callbacks of the clock controller: its HHI_SYS_CPUB_CLK_CNTL reads 0
-> once its CPUs are offline, and after a firmware suspend the CPU_ON that
-> brings them back during resume sets 50 MHz and disables sys_pll, both
-> outside the syscore window. If the A73 cluster is offline at suspend,
-> 0 is saved and still read at resume, so only its sys_pll is restored.
->
-> The hooks do nothing after a hibernation restore, which is not a
-> firmware resume. struct syscore is not available in 6.18 and older.
->
-> Fixes: ffae8475b90c ("clk: meson: g12a: add notifiers to handle cpu clock=
- change")
-> Cc: stable@vger.kernel.org # 6.19.x
-> Signed-off-by: Igor Velkov <iav@iav.lv>
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 
-Hi Igor,
+ 
 
-Notifiers handling cpufreq sequences, or other form of DVFS, is causing
-problems CCF and it is someting we'd like get rid off, not extend so
-I'm not keen on taking a change like this one.
-
-As I've explained here [1], I think best would be to use cpufreq-dt
-instanciated through an aux device. That would maintain DT stability
-while removing the needs for notifiers.
-
-I'll eventually get around to do it unless someone else beats me to it.
-Let me know if you'd like work on this.
-
-Once it is done, we'll see what is the best way to handle the FW changes.
-Having both the SCP and Linux poking the same registers is certainly
-not ideal.
-
-> ---
-> Tested on Armbian's 7.4-rc6 meson64 kernel; its patches do not touch
-> drivers/clk/meson, but add the 2016 and 2100 MHz OPPs on SM1.
->  - HC4 (SM1): 20 suspend-to-RAM cycles, two entered at each OPP from
->    1 to 2.1 GHz, each followed by an OPP switch.
->  - N2 (G12B): 25 at 1 GHz followed by a switch to the top OPP; 16, two
->    entered at each OPP, each followed by an OPP switch; 4 with the A73
->    cluster offline, 3 of them followed by bringing it back and raising
->    it to the top OPP.
-> After every resume the PLLs were locked and a busy loop ran at the
-> speed of the selected OPP. G12A is not tested.
-> ---
->  drivers/clk/meson/g12a.c | 199 +++++++++++++++++++++++++++++++++++++++++=
-+++++-
->  1 file changed, 197 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
-> index beed610e4a82..0e3c01e96cec 100644
-> --- a/drivers/clk/meson/g12a.c
-> +++ b/drivers/clk/meson/g12a.c
-> @@ -12,10 +12,13 @@
->=20=20
->  #include <linux/clk-provider.h>
->  #include <linux/init.h>
-> +#include <linux/iopoll.h>
->  #include <linux/of.h>
->  #include <linux/platform_device.h>
->  #include <linux/clk.h>
->  #include <linux/module.h>
-> +#include <linux/suspend.h>
-> +#include <linux/syscore_ops.h>
->=20=20
->  #include "clk-mpll.h"
->  #include "clk-pll.h"
-> @@ -1755,9 +1758,13 @@ static struct g12a_cpu_clk_dyn_nb_data g12b_cpub_c=
-lk_dyn0_nb_data =3D {
->=20=20
->  struct g12a_sys_pll_nb_data {
->  	struct notifier_block nb;
-> +	struct syscore syscore;
->  	struct clk_hw *sys_pll;
-> +	struct clk_hw *sys_pll_dco;
->  	struct clk_hw *cpu_clk;
->  	struct clk_hw *cpu_clk_dyn;
-> +	u32 saved_cpu_cntl;
-> +	u32 saved_pll_cntl;
->  };
->=20=20
->  static int g12a_sys_pll_notifier_cb(struct notifier_block *nb,
-> @@ -1820,8 +1827,187 @@ static int g12a_sys_pll_notifier_cb(struct notifi=
-er_block *nb,
->  	}
->  }
->=20=20
-> +/* Fields of the CPU clock control register, the same for both clusters =
-*/
-> +#define G12A_CPU_CLK_DYN0_EN	BIT(26)
-> +#define G12A_CPU_CLK_DYN0	(BIT(26) | GENMASK(9, 4) | GENMASK(2, 0))
-> +#define G12A_CPU_CLK_DYN1	(GENMASK(25, 20) | GENMASK(18, 16))
-> +#define G12A_CPU_CLK_DYN_SEL	BIT(10)
-> +#define G12A_CPU_CLK_SEL	BIT(11)
-> +#define G12A_CPU_CLK_MUXES	(G12A_CPU_CLK_SEL | G12A_CPU_CLK_DYN_SEL)
-> +/* Read-only: bits 31:30 report the inputs in use, bit 28 a switch in pr=
-ogress */
-> +#define G12A_CPU_CLK_STATE_SHIFT	20
-> +#define G12A_CPU_CLK_SWITCHING	BIT(28)
-> +
-> +static bool g12a_cpu_clk_switched(u32 val)
-> +{
-> +	return !(val & G12A_CPU_CLK_SWITCHING) &&
-> +	       (val >> G12A_CPU_CLK_STATE_SHIFT & G12A_CPU_CLK_MUXES) =3D=3D
-> +	       (val & G12A_CPU_CLK_MUXES);
-> +}
-> +
-> +/* Count the timeout in delays: syscore order does not guarantee timekee=
-ping */
-> +static void g12a_cpu_clk_wait(struct regmap *map, unsigned int reg)
-> +{
-> +	unsigned int val =3D 0;
-> +	int ret, err;
-> +
-> +	ret =3D read_poll_timeout_atomic(regmap_read, err,
-> +				       err || g12a_cpu_clk_switched(val),
-> +				       1, 1000, false, map, reg, &val);
-> +	if (ret || err) {
-> +		pr_warn("cpu clock muxes report no switch: reg %#x =3D %#x\n", reg, va=
-l);
-> +		udelay(100);
-> +	}
-> +}
-> +
-> +static int g12a_cpu_clk_suspend(void *data)
-> +{
-> +	struct g12a_sys_pll_nb_data *nb_data =3D data;
-> +	struct clk_regmap *cpu =3D to_clk_regmap(nb_data->cpu_clk);
-> +	struct clk_regmap *pll =3D to_clk_regmap(nb_data->sys_pll);
-> +	int ret;
-> +
-> +	ret =3D regmap_read(cpu->map, clk_get_regmap_mux_data(cpu)->offset,
-> +			  &nb_data->saved_cpu_cntl);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return regmap_read(pll->map, clk_get_regmap_div_data(pll)->offset,
-> +			   &nb_data->saved_pll_cntl);
-> +}
-> +
-> +static void g12a_cpu_clk_dyn_restore(struct regmap *map, unsigned int re=
-g,
-> +				     u32 mask, u32 val)
-> +{
-> +	/* Set the dyn enable bit first, as meson_clk_cpu_dyndiv_ops does */
-> +	regmap_set_bits(map, reg, mask & G12A_CPU_CLK_DYN0_EN);
-> +	regmap_update_bits(map, reg, mask, val);
-> +}
-> +
-> +static void g12a_cpu_clk_resume(void *data)
-> +{
-> +	struct g12a_sys_pll_nb_data *nb_data =3D data;
-> +	struct clk_regmap *cpu =3D to_clk_regmap(nb_data->cpu_clk);
-> +	struct clk_regmap *dco =3D to_clk_regmap(nb_data->sys_pll_dco);
-> +	struct clk_regmap_div_data *od =3D
-> +		clk_get_regmap_div_data(to_clk_regmap(nb_data->sys_pll));
-> +	struct meson_clk_pll_data *pll =3D dco->data;
-> +	unsigned int reg =3D clk_get_regmap_mux_data(cpu)->offset;
-> +	u32 pll_mask =3D SETPMASK(pll->m.width, pll->m.shift) |
-> +		       SETPMASK(pll->n.width, pll->n.shift) |
-> +		       clk_div_mask(od->width) << od->shift;
-> +	u32 saved =3D nb_data->saved_cpu_cntl;
-> +	u32 idle =3D G12A_CPU_CLK_DYN1, busy =3D G12A_CPU_CLK_DYN0;
-> +	unsigned int val;
-> +
-> +	/* Only the suspend firmware reprograms the CPU clocks */
-> +	if (!pm_resume_via_firmware())
-> +		return;
-> +
-> +	g12a_cpu_clk_wait(cpu->map, reg);
-> +	regmap_read(cpu->map, reg, &val);
-> +	if (val & G12A_CPU_CLK_DYN_SEL)
-> +		swap(idle, busy);
-> +
-> +	/* Reprogram a dyn channel only while cpu_clk_dyn does not select it */
-> +	if ((val ^ saved) & (idle | busy | G12A_CPU_CLK_DYN_SEL)) {
-> +		g12a_cpu_clk_dyn_restore(cpu->map, reg, idle, saved);
-> +		regmap_update_bits(cpu->map, reg, G12A_CPU_CLK_DYN_SEL, ~val);
-> +		g12a_cpu_clk_wait(cpu->map, reg);
-> +
-> +		g12a_cpu_clk_dyn_restore(cpu->map, reg, busy, saved);
-> +		regmap_update_bits(cpu->map, reg, G12A_CPU_CLK_DYN_SEL, saved);
-> +		g12a_cpu_clk_wait(cpu->map, reg);
-> +	}
-> +
-> +	regmap_read(dco->map, od->offset, &val);
-> +	if ((val ^ nb_data->saved_pll_cntl) & pll_mask ||
-> +	    !clk_hw_is_enabled(&dco->hw)) {
-> +		/* The CPU runs from the dyn path until the PLL locks */
-> +		regmap_clear_bits(cpu->map, reg, G12A_CPU_CLK_SEL);
-> +		g12a_cpu_clk_wait(cpu->map, reg);
-> +
-> +		meson_clk_pll_ops.disable(&dco->hw);
-> +		regmap_update_bits(dco->map, od->offset, pll_mask,
-> +				   nb_data->saved_pll_cntl);
-> +		if (meson_clk_pll_ops.enable(&dco->hw)) {
-> +			pr_err("%s: no lock after resume, CPU left on %s\n",
-> +			       clk_hw_get_name(&dco->hw),
-> +			       clk_hw_get_name(nb_data->cpu_clk_dyn));
-> +			return;
-> +		}
-> +	}
-> +
-> +	regmap_update_bits(cpu->map, reg, G12A_CPU_CLK_SEL, saved);
-> +	g12a_cpu_clk_wait(cpu->map, reg);
-> +}
-> +
-> +static const struct syscore_ops g12a_cpu_clk_syscore_ops =3D {
-> +	.suspend =3D g12a_cpu_clk_suspend,
-> +	.resume =3D g12a_cpu_clk_resume,
-> +};
-> +
-> +static void g12a_cpu_clk_unregister_syscore(void *data)
-> +{
-> +	unregister_syscore(data);
-> +}
-> +
-> +static int g12a_cpu_clk_register_syscore(struct device *dev,
-> +					 struct g12a_sys_pll_nb_data *nb_data)
-> +{
-> +	nb_data->syscore.ops =3D &g12a_cpu_clk_syscore_ops;
-> +	nb_data->syscore.data =3D nb_data;
-> +	register_syscore(&nb_data->syscore);
-> +
-> +	return devm_add_action_or_reset(dev, g12a_cpu_clk_unregister_syscore,
-> +					&nb_data->syscore);
-> +}
-> +
-> +/*
-> + * The firmware stops the clock of a cluster without the boot CPU when i=
-ts
-> + * CPUs go offline, before the syscore hooks run, and programs its own o=
-ne
-> + * when they come back, after them. Handle that cluster while its CPUs r=
-un.
-> + */
-> +static struct g12a_sys_pll_nb_data *g12a_cpu_clk_noirq_nb_data;
-> +
-> +static int g12a_clkc_suspend_noirq(struct device *dev)
-> +{
-> +	if (!g12a_cpu_clk_noirq_nb_data)
-> +		return 0;
-> +
-> +	return g12a_cpu_clk_suspend(g12a_cpu_clk_noirq_nb_data);
-> +}
-> +
-> +static int g12a_clkc_resume_noirq(struct device *dev)
-> +{
-> +	if (g12a_cpu_clk_noirq_nb_data)
-> +		g12a_cpu_clk_resume(g12a_cpu_clk_noirq_nb_data);
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct dev_pm_ops g12a_clkc_pm_ops =3D {
-> +	.suspend_noirq =3D g12a_clkc_suspend_noirq,
-> +	.resume_noirq =3D g12a_clkc_resume_noirq,
-> +};
-> +
-> +static void g12a_cpu_clk_unregister_noirq(void *data)
-> +{
-> +	g12a_cpu_clk_noirq_nb_data =3D NULL;
-> +}
-> +
-> +static int g12a_cpu_clk_register_noirq(struct device *dev,
-> +				       struct g12a_sys_pll_nb_data *nb_data)
-> +{
-> +	g12a_cpu_clk_noirq_nb_data =3D nb_data;
-> +
-> +	return devm_add_action_or_reset(dev, g12a_cpu_clk_unregister_noirq,
-> +					NULL);
-> +}
-> +
->  static struct g12a_sys_pll_nb_data g12a_sys_pll_nb_data =3D {
->  	.sys_pll =3D &g12a_sys_pll.hw,
-> +	.sys_pll_dco =3D &g12a_sys_pll_dco.hw,
->  	.cpu_clk =3D &g12a_cpu_clk.hw,
->  	.cpu_clk_dyn =3D &g12a_cpu_clk_dyn.hw,
->  	.nb.notifier_call =3D g12a_sys_pll_notifier_cb,
-> @@ -1830,6 +2016,7 @@ static struct g12a_sys_pll_nb_data g12a_sys_pll_nb_=
-data =3D {
->  /* G12B first CPU cluster uses sys1_pll */
->  static struct g12a_sys_pll_nb_data g12b_cpu_clk_sys1_pll_nb_data =3D {
->  	.sys_pll =3D &g12b_sys1_pll.hw,
-> +	.sys_pll_dco =3D &g12b_sys1_pll_dco.hw,
->  	.cpu_clk =3D &g12b_cpu_clk.hw,
->  	.cpu_clk_dyn =3D &g12a_cpu_clk_dyn.hw,
->  	.nb.notifier_call =3D g12a_sys_pll_notifier_cb,
-> @@ -1838,6 +2025,7 @@ static struct g12a_sys_pll_nb_data g12b_cpu_clk_sys=
-1_pll_nb_data =3D {
->  /* G12B second CPU cluster uses sys_pll */
->  static struct g12a_sys_pll_nb_data g12b_cpub_clk_sys_pll_nb_data =3D {
->  	.sys_pll =3D &g12a_sys_pll.hw,
-> +	.sys_pll_dco =3D &g12a_sys_pll_dco.hw,
->  	.cpu_clk =3D &g12b_cpub_clk.hw,
->  	.cpu_clk_dyn =3D &g12b_cpub_clk_dyn.hw,
->  	.nb.notifier_call =3D g12a_sys_pll_notifier_cb,
-> @@ -5348,7 +5536,13 @@ static int g12b_dvfs_setup(struct platform_device =
-*pdev)
->  		return ret;
->  	}
->=20=20
-> -	return 0;
-> +	ret =3D g12a_cpu_clk_register_syscore(dev,
-> +					    &g12b_cpu_clk_sys1_pll_nb_data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return g12a_cpu_clk_register_noirq(dev,
-> +					   &g12b_cpub_clk_sys_pll_nb_data);
->  }
->=20=20
->  static int g12a_dvfs_setup(struct platform_device *pdev)
-> @@ -5380,7 +5574,7 @@ static int g12a_dvfs_setup(struct platform_device *=
-pdev)
->  		return ret;
->  	}
->=20=20
-> -	return 0;
-> +	return g12a_cpu_clk_register_syscore(dev, &g12a_sys_pll_nb_data);
->  }
->=20=20
->  struct g12a_clkc_data {
-> @@ -5465,6 +5659,7 @@ static struct platform_driver g12a_clkc_driver =3D {
->  	.driver		=3D {
->  		.name	=3D "g12a-clkc",
->  		.of_match_table =3D g12a_clkc_match_table,
-> +		.pm	=3D pm_sleep_ptr(&g12a_clkc_pm_ops),
->  	},
->  };
->  module_platform_driver(g12a_clkc_driver);
->
-> ---
-> base-commit: a4b9f7723cd96be08908ebf3928efe5c3a835884
-> change-id: 20261215-b4-g12a-cpu-clk-resume-cd4c5561a227
->
-> Best regards,
-> --=20
-> Igor Velkov <iav@iav.lv>
->
->
-
---=20
-Jerome
+-- 
+Oscar Salvador
+SUSE Labs
