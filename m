@@ -1,71 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505858;
-	b=AEqrt8HSVSEodTy3FBhZlZwxvUKaoJ2RpOFK1J16X66wt6wJT4BxHJdTm9kMvwwEeo8A
-	 fH0c3da+R4p5jn5jLC/RtYqnZEJAz3ahIpRyWFyxG7eZj3MNNbALAemJOS9GKJ6/CqUpp
-	 V0VEHEGcEzcV+Dn87i1Tc7VP6InN32OllHa0G66Ao+fMHYng4+CCmqoYCqKfhpcigc0Cy
-	 odxVVVZpIkbhYot/3+ETjQpQa6nqVfnIpBpFTPKH+5NxLZlrKtS6+WJy3/5cBZ3IBkkMf
-	 sVLma9riZN/6AHM2gMGXZ3Dnq9ALkDhBUCOMNtLx9QOUrKgRrvZeCbv3Ya70Zf7nafg==
+	t=1797505911;
+	b=A0ifOT5Ql3Nu8cEBQnf9e4kUsRxcu51vhKMttsm5APddTx2GB0STdO/zPn7ee7e6usko
+	 dcmFfMBFkuLh74ZDLS3buu0zYkoN4c9Sdqq7HokoNGJ99TmEE9/ZQePhUFe5MPzm1075z
+	 zMWKvUBSA0iGI5Iuh69AlcJTf1zd6YSDRTZIpnfNFpn9MXpWFO6zLi7QrEv+k53uub3XA
+	 hZnawgioXB3oBCX7AfModE33OZWclrNS3016pF+RvlgWZzk7mHx5WFNp726vvAxsGYgpr
+	 VjdIeVWbPoCFrlDq8G3Y+vFJ/ABs6tIQidAqFDqkf95xIg+ZFlAjUpQLC/Mut8+RFLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505911;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=3Ay9PHlxvGdkevQcDxTuhONsO9EIKXWR3D5G/GkY/3k=;
-	b=BxWGRJaLG7XQPi4Qa292hyFdA9MGcutyTa06Jp3k1Y5ZkDsLm286wfbR480WU1lufnfq
-	 QHYOCIXN8ADSoffndfkpj1/OOxcBfJF4oNsCEhEsQFQ2PXCwowqxrY/GRuD+o4EaLvmqK
-	 e5Rut7aGh5kYi7Krwob1Cs2+ug/egy2lGCVl+ynvLnmCR8mvNp8clZkYuwcQwMKvwts95
-	 XYpNmr7agqSkvqbcuya6U7VFwbzqM4TcBQBjQgT60O07AUmKNdS5mGp1d2Ne6rlW8NclK
-	 AVqKz5WInuZhAuqhsjJYO2n3vFji6saSk8IwawaHCrMpm1B12Z43kEIxxO3LIH67ULQ==
+	bh=uEbAUalh0GYF4g5wVcU+PbQEYEoLBaDoOXCB9vCGHuE=;
+	b=A6PhOMkPAb68eZrwSBul3WT+OgAteiY9vWJWo0lIWNcbQOrQgw5STc8z6nI7aGud5Fa1
+	 RX+dZeQYL96Ycv7hTOP0ofGGiKZs5GYRqQ/EBgwKdzXqeemjQhdja+h/25g2GfWToocCp
+	 0+muoJ2owxUk4cC3u8THQiEFZeygckCJ8enL+rD4kc2GUAkypY5xWW8W82DGqivS7FHHO
+	 PSBLbizAg6vC17rhsjnFLLrFserUh79eBmoEUPnHWdF+IXFKrtILvpMTXbxXnH+3B91qd
+	 2e2jikRurgPNfEWYKPfPxtKbdE+xxczkuzjdKbglGssvzShG9J8N+mTzWMaezDl4NBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=f0Sd2L+s;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FVGUOpO4;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D197606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 11:10:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D197606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43DE8606A31D;
+	Thu, 17 Dec 2026 11:11:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43DE8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=f0Sd2L+s
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FVGUOpO4
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 5D45AC072A0;
-	Thu, 17 Dec 2026 11:11:14 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id CF4C34E419FF;
+	Thu, 17 Dec 2026 11:11:49 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D29A0604ED;
-	Thu, 17 Dec 2026 11:10:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E8959103C1F92;
-	Thu, 17 Dec 2026 12:10:49 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A561E604ED;
+	Thu, 17 Dec 2026 11:11:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E9287103C1F6E;
+	Thu, 17 Dec 2026 12:11:45 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797505852; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797505909; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=3Ay9PHlxvGdkevQcDxTuhONsO9EIKXWR3D5G/GkY/3k=;
-	b=f0Sd2L+smKQjIwZ+OixEyZX/5ZzoSGrsuYl1h42zyQSKEwJK0lktWhIYU658J8n5OpWgHR
-	/E0UJ51dquUMasAlv/0+Gt5fvU4sSWZJboShygcsbpIOhaNh9qNOC6pusZ5G/2RNCkj4gG
-	2El96LxRsAY/BnkstHyVJDmqPZsXGILvwU8RYfyp0oQD+hjnjNoYi1Et/nSEgTKn0QuVy7
-	FImjbfKyj9vI1iJ7EXY2s29TSDe5Fq78nfciaENR85ruV7o233SPfJ2oZJEdIwHQ6Ce/WR
-	9T9TSOSZ1zQyfpQ7fkGsyW36nTpBQ46n5RF7AMzOx3aXl43R7ilZkvfiDNZ08w==
+	bh=uEbAUalh0GYF4g5wVcU+PbQEYEoLBaDoOXCB9vCGHuE=;
+	b=FVGUOpO4DJO0Xt1znxYC5EasCEvF6cXOUNZMkOiV2plwzsKwfCHHLbKCAdFd/cl7yszwyb
+	rzupRwTjkQpJq/t6go0lOrpsd9KzqmDZbAxxLLJv6YmbsE7t02ol4sstKevDT4L8xL0s8/
+	8WL4G3Cb0NrdISIrHUd6Issr4CjzFKx0sN1ZMC3PsPWf1m7Y2sEl8kJjZAdBYDu9qo2Jwp
+	BqUI4YQXFoax/Y63XC4WtpP1pmb+3SMcvoYElL1f4RNTJq1x/uyYJGMSx27EaHSAG5c2ZC
+	hzP9B9KjtPIJ7lKeBNaawewZp9IhycHVjsgeT8P1a/4gNhQBUUna3UynernhcA==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Orgad Shaneh <orgads@gmail.com>
-Cc: richard@nod.at,  vigneshr@ti.com,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  lkp@intel.com,
-  oe-kbuild-all@lists.linux.dev
-Subject: Re: [PATCH v2] mtd: cfi_cmdset_0002: point() only through map->cached
-In-Reply-To: <20261211113551.3798996-1-orgads@gmail.com> (Orgad Shaneh's
-	message of "Fri, 11 Dec 2026 11:35:51 +0000")
-References: <20261207081122.1626801-1-orgads@gmail.com>
-	<20261207192032.1839464-1-orgads@gmail.com>
-	<179681337719.2394714.10900429171974972380.b4-ty@bootlin.com>
-	<20261211113551.3798996-1-orgads@gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 12:10:49 +0100
-Message-ID: <8733rwf9hi.fsf@bootlin.com>
+To: Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, linux-mtd@lists.infradead.org, 
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261213143701.1154661-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261213143701.1154661-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH] mtd: spear_smi: initialize the wait queue before
+ requesting the IRQ
+Message-Id: <179750590561.94611.13142303744562305033.b4-ty@bootlin.com>
+Date: Thu, 17 Dec 2026 12:11:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,24 +71,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Orgad,
+On Sun, 13 Dec 2026 22:37:01 +0800, Yuanfu Xie wrote:
+> devm_request_irq() starts the interrupt before cmd_complete is
+> initialized, so a pending SMI interrupt left by the bootloader runs
+> spear_smi_int_handler() and wakes an all-zero wait queue.  Initialize
+> the mutex, wait queue and hardware before requesting the IRQ.
+> 
+> 
 
-On 11/12/2026 at 11:35:51 GMT, Orgad Shaneh <orgads@gmail.com> wrote:
+Applied to mtd/next, thanks!
 
-> Hi Miquel,
->
-> Thanks! mtd/next was rebased after you applied this, so the commit it
-> fixes is now 3f633d7f4f88 and the tag in 630e1e5cf3ba points at the old
-> hash. It should read:
->
-> Fixes: 3f633d7f4f88 ("mtd: cfi_cmdset_0002: implement point() for simple =
-linear maps")
+[1/1] mtd: spear_smi: initialize the wait queue before requesting the IRQ
+      commit: 714477f6119df563d305f4e231a12bda5e812cbb
 
-Thanks a lot for pointing that out, now fixed.
+Patche(s) should be available on mtd/linux.git and will be
+part of the next PR (provided that no robot complains by then).
 
-Thanks,
-Miqu=C3=A8l
+Kind regards,
+Miquèl
+
