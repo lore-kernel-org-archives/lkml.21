@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515336;
-	b=t6qFhJTaG4LvsVde+FsyoSoHeAnpPUw8AQvo1jWOT6Bw36ipHR4uL7M97czPJnv4p3NH
-	 B78F1K/1WhSrdxD0v4HjI9ybb8zqbWkTJZuYQU7Rqsz8rVBlxBnqdZgnErY+aAwVSAS4n
-	 ZIkqmPM6JnZTqbrzTPClS7jfpGYno1J9otfB/4497OCoNzA2aUd4N8mlIRbXZ2Matmo3e
-	 2Zyx0YqHwQkDxsyyXaTpCNugYEroKwMP+gpdcjaDV2s8nv0YBnQtn9GeakyBC2JEZ6EUr
-	 nb5Wm8RsKRQsNLeyA4XWuy+pMh7tRkiJkrTmdDFd7hlsV0BsdLkAtQ88Fps2or3SyTg==
+	t=1797515358;
+	b=iCL5uwMcezk8B817xIdjEnnMe+PCdI35reVRG++ixUlMwEygnVefIz5cboONfJV+q3jH
+	 b3ZOAFj9r/nxbWucepfgXzlR8kKAC4u9zQwQhOtf2tU0wfYE95OtJI2Qq8/LXgwG15Qfu
+	 TP75TVehfT77yKQzbBftM/oCBBrQPn2rJ/e+8UY04sp/ctq3wdN9PFYWjwwJ59mbl+b1L
+	 DBZGGRarzfQTTrB9NgM1ViMar2MxW1uXRKWI4DVSp5AGksilVJ5HNQFj9A9IFVFhe1L91
+	 xJmGf8yWEMLgcaILjJP7PWheRhMI1H0MkTeJBcW3HU7DyZRMmqSpbKDZiJ8n8bXvVUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515336;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=OfRDRmVKOUkELL2QVPB0o0rm2TlEGMWYl2Rt0JHRVXM=;
-	b=TztOf96/42smKpfVyANaj1j4K2Uizb20C6MxujqqpMeQndW8NrUqsZTob4VwJJY6gt9j
-	 yqsVwp7TgfqZev4iNqSWl1amlZODOKupOa8az5EwqoubqFHV93EqUWAjGzTjIrBuvze6T
-	 Ehp/gZ3NBR+iElvyq9gZ/OKdxk1U3P67AUcUglm5IVD82D3Wta4oYE+EpOp31Eo45MWIv
-	 hSfF14SmIP5PRLzHvnMRb/P40ICtsF71gRhzvBbNXA27IEidP6oCGe/k4AhnbB+b1r+OF
-	 wVxYFaYy7G75bkX49c1WfpK/fJnGQeKjAu4PE33PSGEFluUYHRlAAvDOFOqqz1/vsrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515358;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8GZzieMbkp1C+Wc+DJ5bxZglx9D+9Gaf491BdNGXCAA=;
+	b=ZKMQwSasp6h5H4euojMUgLcdqtULT0/UbjquO/YG7YUcbSuz7ucSN1Qrg607Dom0zj6Y
+	 6lQZ1jkHLS8p9IC39Mxo1oFOL/3fufRCbA3idWblrYvZWvCqmdaixY+pVbMk7KaYH2WQJ
+	 xcIvbWOpMaBqfquMP5KWoz53CBvhlSXte7vVFFIqbmrN7Ag0t+ee5RdwfiWcy8Mhc+8JI
+	 OpyJ7r8y6Az1kwRkKcwSO/mo+Wau3b8hhKH6uu4NGyRCXw1QpU+vBzXNDFM2CKWENpwR/
+	 8pKScb+SNWQB2H3vD3Du5Qa1tXhHi4zIqACHPhJrPRjOAmrg6qvGI0hb1qHcbbuRBxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XyuWP4oS;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25490606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:48:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25490606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XyuWP4oS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797515335;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OfRDRmVKOUkELL2QVPB0o0rm2TlEGMWYl2Rt0JHRVXM=;
-	b=XyuWP4oSCm8+HPp9A9Ay/1WCWhRqPymPcHE2UBlDp6v26yFBWSeJmKla0WafT0X8PvBfy5
-	iM7HDcx4cDjSOkVzIAF+obUlfvu1obqNFlLNFpvZFFgpgwm+w4Vl2Io1pRq9RwbHme1l2q
-	zQ5ZsyopUcMTHEz1iwV8NmA+DSqK5LE=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-653-wbS3ao5YMseqIz1R6-i0lQ-1; Thu,
- 17 Dec 2026 13:48:49 +0000
-X-MC-Unique: wbS3ao5YMseqIz1R6-i0lQ-1
-X-Mimecast-MFC-AGG-ID: wbS3ao5YMseqIz1R6-i0lQ_1797515327
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 974D4180047B;
-	Thu, 17 Dec 2026 13:48:47 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 236CF1800BFE;
-	Thu, 17 Dec 2026 13:48:44 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: David Sauerwein <dssauerw@amazon.de>
-Cc: Sean Christopherson <seanjc@google.com>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Woodhouse <dwmw@amazon.co.uk>,
-	nh-open-source@amazon.com,
-	Darshit Shah <darnshah@amazon.de>,
-	Mina Petrovic <petmin@amazon.de>
-Subject: Re: [RFC PATCH] KVM: Let userspace lock down KVM_ENABLE_CAP
-Date: Thu, 17 Dec 2026 14:48:43 +0100
-Message-ID: <20261217134843.129053-1-pbonzini@redhat.com>
-In-Reply-To: <20261217132631.62269-1-dssauerw@amazon.de>
-References: <20261217132631.62269-1-dssauerw@amazon.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BCF606A31D;
+	Thu, 17 Dec 2026 13:49:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83BCF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xeAG0-000000005j5-187R;
+	Thu, 17 Dec 2026 13:49:04 +0000
+Date: Thu, 17 Dec 2026 13:49:01 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Ross Cawston <ross@r-sc.ca>
+Cc: Kory Maincent <kory.maincent@bootlin.com>,
+	Carlo Szelinsky <github@szelinsky.de>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Chad Monroe <chad@monroe.io>, John Crispin <john@phrozen.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] net: pse-pd: do not re-enable the PI being disabled
+Message-ID: <179751523683.1861308.10829266586324036051@makrotopia.org>
+References: <ffd0ced13f1d9de3e73d8136ec93f890fac80f79.1797334293.git.daniel@makrotopia.org>
+ <20261216211125.2152-1-ross@r-sc.ca>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,34 +60,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216211125.2152-1-ross@r-sc.ca>
 
-On Thu, 17 Dec 2026 13:26:31 +0000, David Sauerwein wrote:
-> Once a VM is set up and running, typically only a few KVM capabilities
-> need to be toggled on and off. A VMM that sandboxes itself would like to
-> refuse the rest from that point on, so that a VMM compromised later
-> cannot grant itself capabilities the VM was never configured with.
->
-> A seccomp filter cannot express this. KVM_ENABLE_CAP is one ioctl number
-> for every capability, and which capability is being enabled sits in
-> struct kvm_enable_cap behind the ioctl's pointer argument, where a
-> filter cannot reach. Denying the ioctl outright would also deny the
-> capabilities a VMM legitimately toggles while the VM runs, such as
-> KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2.
+Hi Ross,
 
-What is the usecase for toggling it?  That said, if there's one
-I would make it an in-kernel, unmodifiable list of capabilities,
-triggered by KVM_CAP_LOCK_ENABLE_CAP itself (and of course including
-KVM_CAP_LOCK_ENABLE_CAP itself).
+On Wed, Dec 16, 2026 at 02:11:25PM -0700, Ross Cawston wrote:
+> I hit the same bug in October, and have a fix for it on the list:
+> https://lore.kernel.org/netdev/20261019220835.613-1-ross@r-sc.ca/
 
-Paolo
+I missed that one, sorry.
 
-> KVM_CAP_LOCK_ENABLE_CAP only locks down KVM_ENABLE_CAP. Capabilities
-> enabled beforehand stay enabled. Behaviour is unchanged for a VM that
-> never installs an allowlist.
->
-> The allowlist bitmap is KVM_ENABLE_CAP_ALLOWLIST_BITS (512) wide. That
-> also caps the KVM_CAP_* numbers it can express; the highest capability
-> today is 253.
+> Would you be fine with going with that series? A test on your hardware
+> would be very welcome then. Which PSE controller do you see this on?
 
+Yes, please go ahead with your series, I'm dropping this patch.
+
+I see it on the SmartRG SDG-9000, which has two Skyworks Si3474, with
+interrupt support for the si3474 driver that I'm about to post. With
+the interrupt the core controls the power of each PI, and an admin
+disable of a port with a PD attached left the port powered, as you
+describe. Moving the retry into pse_pi_disable() and the disconnection
+branch of pse_set_config_isr(), after they update the PI's state, as
+your v2 does, fixed that on the board in admin disable and enable
+cycles, unplug and replug, and a disable during power-up.
+
+I'll test v3 on the SDG-9000 once you send it, please Cc me.
+
+pw-bot: rejected
+
+Daniel
