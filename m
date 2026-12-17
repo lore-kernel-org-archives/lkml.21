@@ -1,107 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466373;
-	b=BUyW6QNC1z/fiMQmSXf6JhXO00sOi00id93j0oLRddkgJWCCvg/j5ik4BlNt1M3Wik8E
-	 6MxIC9rzrjzZAToCyeS/h39kX+/t1woReItn+E4TkvfOb9OME6/uH+os9qg9BKij3xDnK
-	 UVEjlBfPalUz8+6u/YpXT/HZq2spnEjIOLTYrCKrkNxsy8L083r6/Nb7lTxNOZgtGb1jF
-	 CDiezWwi/q0x4cfJzznVPcXEiWImzqZVhhT4+PqN2d96SFZYJJyx1ewI+WQ717rfW2u2K
-	 sBAO51XziK0UDvbCdwtturCS6hm5LGkJll8R1in/yxHyqQFI4vIDVeiQ5cvWy/fcl6A==
+	t=1797466437;
+	b=pXB0fL1YDw56E4cKP6wRRGGS49060On32RE+CllRrpOF6lsq5TYPyBYBd7EHt0HwCVsQ
+	 6eNR2B22LyrjNDMr4/d7LvnRDb3Hfb4zuVYE8yzg/zOy8ed6/WuK6MGEd4R4t3H+27Dbp
+	 sB2HLBu1xMhU/qazFreWGe6I/b4UzfSfuQz8gwIcwN7RVD8vXIa6F5vJRMo+cvsWCtxCy
+	 HACodWxKWLRcogCCWEPOpiCeftcEsfysCkfKvgw3FxZ+hkl95w1TiSfu1MEDpmtr/NOV+
+	 K74wNGY484azLnlF4SqeC79rXAZo4qjhDyhTHvUUqg8XkaQgSpcT+9L6MGO9YUId5ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466437;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ncTq2MK0nqsWCny8VQSQ9X9VceMxJked5XlJj9FBONc=;
-	b=NiXOl7RuWfZqs1KkzGgVPB8NJgPJU4tmz7WpDuML63wrQCr95Y8091HpzEiyYxNKIqXL
-	 l02T44xC1tdquY+pI9JuII2+rRvKCS29S2ivssHdKPObKKH5eike3yZhOisStvKmldHSY
-	 V9ZdUPOGKKqBkTtgYyZGQCwXIaljfvrJQpUxq186ULr8NbCroefh+4MfWe7OaDc2s8AUc
-	 rEngFDr394fsyQDY3iAv2u00YG7GVXaOLeRY8aZQ0IXjm6PR13Hdeq1RzadUnI1+n8k2e
-	 hYE3zhyu9WwDUrJ00S+mo+InmieQ0wlSR7hjWndpRGc9fJn6AiTRsJjMavtEUEpB2lw==
+	bh=GCGODWH+GF6xdfuKe7HVnL4Cgts4ADE2S7PeSjfxUD4=;
+	b=zXb07L9kgxJQXMXnaAFulg82SwHmSqP4HfjNBxx6d2GwHLJIPHzBmWG+cRcs/DLtkawD
+	 wlKO7HSja0q3Sm9jOSVDaxykDmdNLYL3ym8fcsBplaNQatdso7R5wEQgA5EKcnG106ICN
+	 Tvjpsg/tQf06qVCSE0We8ipxS/0BznvHGDmY29UlijuX640n+D69N9FmqoE0Htf29InId
+	 7WqWdvP43sCZmn/AxjlbQ3hH7s2SIqq8j5RzhrCBqk92ylYrq3W9el/FSS5Fq5j+641Xj
+	 R/5ewmFBEYylwh8vG4CLBYuaER0IOOx9GLKtONq3DJwul5bSs34m3p9iQCy92sDU9hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lQzE9iyT;
-	arc=none smtp.remote-ip=209.85.160.51
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=TW2HkxFW;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C7B606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:12:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C7B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BFB0606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 00:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BFB0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lQzE9iyT
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-50bc4276797so80264fac.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:12:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=TW2HkxFW
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so1477945e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:13:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797466371; x=1798071171; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ncTq2MK0nqsWCny8VQSQ9X9VceMxJked5XlJj9FBONc=;
-        b=lQzE9iyTLtBG22UK7ztjzwxEO6nWfm38lCbIFAkbfib1+0NR++r6qCGD3FfFijg5hW
-         ta1plVo8Gymh0rBmbktSRo9OM5KN9q21NWEnedQFXYXeL/ist3NI39gpc/N0vGXNPYep
-         IP8t9+ri0WdrjTwsRnD2mULzCefT1AcdNDjCQUobNjO7BFkD8mvy2FoearaodhYDzk3t
-         uioDmxTHCaYXY+gKsg0APnVwyZ0eypExDkMMiHSxYmfaKvdAk74N36aqn6ID18cswhM/
-         L4igQ09bysB42efvEBXTyAGvO2y5ork00RT6HUwlUPWEwopA1k/eyH1dIjGnHLyxCr42
-         Wy9w==
+        d=clyso.com; s=google; t=1797466435; x=1798071235; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GCGODWH+GF6xdfuKe7HVnL4Cgts4ADE2S7PeSjfxUD4=;
+        b=TW2HkxFW8SYQ//pIFziXojau8Y/9ZZPrWg5qD/r9qrvIIy+O4/auL5X591DgOTq3Nd
+         Clo4jNAC0ovJGVzX6kbXFqN1V8BXB2nbhbcMy3lALA+gmg6c3ObbJaV5F4y1fHT78O6J
+         i+MknuNBhJSpc/OjMd7eN2ulFNWKBQUelYRJu65+3vhKy47OmcRGqgzQrFBDtwyqVCCa
+         cDI5K99st2/2B+061YeUCA4yLg4vbaRvRAqZrf7cC/YXE/eH5LoR64wHbZhJRMrfG0/R
+         ReDq/GtFLAYqc1N6sjCm/wCSCiWUhp44wPc52EdXjuCYeKvycT31iVnT96TFnnOo4E5f
+         YUGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466371; x=1798071171;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797466435; x=1798071235;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ncTq2MK0nqsWCny8VQSQ9X9VceMxJked5XlJj9FBONc=;
-        b=yBIENA3qVonwbFImL73bWnOsk5UU6pEPh4+Vxky5KcfzZkxlSCey8gJPZ+S5umVnqF
-         DMCjf37nR9ojKWQkljOn5kTqBcv70ogqvjqJ3owGVfi2s6AhqHPqu0DwVgkPrMBlB6dE
-         t3Zk22iC97h1GiTydfptgXisQWhn3tc4uY6BNjPY4XEI1CGvrpI9/gtjUd3mdhChW71d
-         huDHZBAVVfsnX39Vuv4mIYHy1ROX4Odgi9nzhzTg8XgMF1lNJD6kz357us9AhHg6c15Y
-         ZU9OkYUoXoBgjvWCCz1nc6upxILFd01h5CWIFxWb+Z7Sj0Ex07pH00zE5YUzbISkL9Ii
-         b1NA==
-X-Forwarded-Encrypted: i=1; AL+hErExyZC2T1l7BlZB1Ydoda3Hu67A2ZxGrezMJtBKq6b6MInS4uIGAA0ExaN8M6YSrEqiLI97l9vLefnDwo4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+4FKlFbrpVV4VAzG0xy/DRPipC32VCIEzmT82xoY7LlBvybhW
-	mnXUwTA5mMaT1YwduR65scZY4d6MJDQAnt6uCXhEwxxFF6381bwQThvriC97YFcvtRc=
-X-Gm-Gg: AZFdTZffgEkwqtgHVPuKBbns+iuQ+MOSnjR0Y0fPppANsC5oK4DRAyGRdUvsbS5PA00
-	R5e4XkwK9cF2+QEieFFsY6tLxTJ33HKKD6z8PZALYTa1Bxsznvjukexc9CM/RZIeJGfP9oKJ1G4
-	y8j8hWej8SOEghIRWB0p2CmLKxZHBiireb9UA08P2f7oLIjaPSMQ2iC9TiK+0uliGjyHbqkb8jx
-	UOB28P7kIJTOsPx99jc90C/WonHAm+YGpUnocwy4fqk3mDMnTVxDnwMRLedlDrPPOWtrly3c/JX
-	D1cc88O+2jo32RHoz0Uu5NHpU9Sa37cFkvvYefy83mCjcef8gDomQaUNY07TJpp0E2i8Wc0gtiU
-	Vm3yTuHZYO+l/iZfT+5mZriZTGTgibeU8AMWKy2qp5XBlCZhlldsnNjBvkQ7jJUIxwlli5i20zv
-	tJl+/L6m09ZMxrLQOabodEcyiMwIGQOFWO3QAUaslD7zvAu4Gj3mHOngsqUBoiK+4XBVEg3bUXG
-	/sYgI4/Abl4JHpRfNcsehyWEjdWmj0ZS8CQuO0L8Dc0oSBRRZ5DxeHZN/Jo+MOOP21bXs9oT28b
-	5sGFv/xsdxInBIxZzwUOcGMgp5pQAxQkhXjBM7SC30AixTzE0NgVmEL7xifpdKPyxgoOb5rWyX3
-	5kZE=
-X-Received: by 2002:a05:6870:e249:b0:50b:3765:cf5 with SMTP id 586e51a60fabf-50c8bcb71d5mr45545fac.26.1797466371672;
-        Wed, 16 Dec 2026 16:12:51 -0800 (PST)
-Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506b5d06f1esm6077088fac.2.2026.12.16.16.12.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 16:12:51 -0800 (PST)
-From: Alex Elder <elder@riscstar.com>
-To: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	hkallweit1@gmail.com,
-	linux@armlinux.org.uk
-Cc: ansuelsmth@gmail.com,
-	donggeunyoo.kernel@gmail.com,
-	mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com,
-	daniel@riscstar.com,
-	devicetree@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 0/2] net: phy: qcom: add qca808x support
-Date: Wed, 16 Dec 2026 18:12:45 -0600
-Message-ID: <20261217001248.2558159-1-elder@riscstar.com>
-X-Mailer: git-send-email 2.53.0
+        bh=GCGODWH+GF6xdfuKe7HVnL4Cgts4ADE2S7PeSjfxUD4=;
+        b=EEE/Rq3bBUaMDR5fYuCx8Sg4asMdkjpLFRMf4D0s+vX12UhnRTQhR066YTIxhEHBZp
+         4f/9oNw6/RHxTyWKWI0q/1DVuEq50aX3v9csTJiKsJzQgaP39Rq8nkrkY1sdQPw6Ti+k
+         +5+/3sCy5e0OED3Xeu7iSaac1aR5TqSuoDnYYMP3aJlg+/Bhz92lqvxb9yGrMxUXOGBx
+         nc4y5RRP31kZgRVad+GbdjUMb1JGhpbf91WTQNpFyQHWZ4MFNPxUtW2OrO4xmr4upEfj
+         pWKGmfY/dDJE/XkXeEDOM2MqSUsSweF+K1+HZFeAffceYZ6h0dsVUC7PLONICn9ttQ+N
+         3rKQ==
+X-Forwarded-Encrypted: i=1; AL+hErEIrMzy4FvyFRmc9Nea173LewIbGX0MBCsoaoTCBo4dH2afBr0gJUn/cUKgdiQFg1YthDIXivCcYuZ9HwU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhWtUALqDfZZib5a0QP/gd4SdRGRG+PeINNbIM6qHMGbRheYfW
+	ZOCcfeNVuFJgK1dW8u0wvg9/Lb6SzZOW76Iex9+ew76tTdaTbccpwaDrntaSMvDHt98=
+X-Gm-Gg: AZFdTZeBwbZ4sD1yoHywbeGekRSRnPJa/pCCWccTguCs73oet9yyiNL5KWw5l8tudxy
+	qeeA9HdDaKc15sKzlVLhAMwVco7qI4aAkLyZ889/dT9Z5y3RULLz9j7GyOBWk6lqBedxuGQI359
+	AhOqL5vRayUqjKZ0LUQSAuZb9oU6EHmxZf5zJCRtDjaKziduiwGzSq7yFx843gHP+jD/SjxekL5
+	pizF1OMr6cB4wTlKKAfK4xSD1beqnbVmV93D5E0p9F2giSBzJcp4aRjUgc9rTmirf4pRegDxJMI
+	eqVEtQG4EDhWQQqlBgdLLuV07OY3sTpOPHH6QD6t5SuDjrDnghtTQdOs/mwhdZyCrrWknKHgBnM
+	/M7yKdIVWqzI/6bFSbm0ZHy+hWbsbish0hNyGQwYIjZb1dHdovck+SuettGFsErAcnqRewIe/RO
+	jyhiwZA/FFICZizs9NZ53bo7f+VjZkWLTw3NSZJH79iL/LhXtZgvRShy4owIwDyjuHOapAgnxWn
+	irkAj06b44XbqHGzecm9IeKnstAofr88uQkBXApLFui49aljpjvEfn6kXI+R5Oc3Yaqp+qt0I1Y
+	soQ520Vd62myauO5EFLSmNawZBU0fjfsctQXrYfkSR2uw1erOstbhZ8rDMiDYJudVMPrSui/6dF
+	AFw6dYAVpQPdxxl71twml7PgqnwL+son68hFxN5boXeDD/v9erWhP3d0X9bkjxBUnYx9Ih5oMJR
+	r0VIiPiBY=
+X-Received: by 2002:a05:600d:84ca:20b0:4bd:97b4:bf3c with SMTP id 5b1f17b1804b1-4bd98faf29emr26792245e9.1.1797466434827;
+        Wed, 16 Dec 2026 16:13:54 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96e788d9asm37007a91.16.2026.12.16.16.13.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 16:13:53 -0800 (PST)
+Message-ID: <2cb89710-4977-42d2-9ed0-02b203dc62a2@clyso.com>
+Date: Thu, 17 Dec 2026 01:13:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,50 +94,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] ceph: validate the split lists in
+ ceph_handle_snap()
+To: Max Kellermann <max.kellermann@ionos.com>, Xiubo Li <xiubli@kernel.org>
+Cc: idryomov@gmail.com, amarkuze@redhat.com, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261214110600.3744103-1-max.kellermann@ionos.com>
+ <20261214110600.3744103-2-max.kellermann@ionos.com>
+ <CAOuZWzyYQ3rcOb5o1thg4XEhHUrFXmeJ+SoP6xQbiwnMCN=UOw@mail.gmail.com>
+ <CAKPOu+-oi04y7SYUX8zxUsEy1fJ=KUt9P-AO_T4e5g7jWJsy=g@mail.gmail.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <CAKPOu+-oi04y7SYUX8zxUsEy1fJ=KUt9P-AO_T4e5g7jWJsy=g@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-The Qualcomm QCA8081 PHY (and compatible devices) has four power inputs
-available.  Not all designs need to control them, and some might connect
-multiple power inputs to the same rail.  This series makes it possible
-to optionally specify these regulators.
+Hi Max,
 
-The four optional regulators are looked up by name, and each one
-that is defined is enabled.  When this process completes, if any
-regulators were successfully enabled, a delay is imposed.  The
-delay period is defined by the PHY's "reset-assert-delay" property.
+On 12/16/26 4:51 PM, Max Kellermann wrote:
+> On Mon, Dec 14, 2026 at 2:22 PM Xiubo Li <xiubli@kernel.org> wrote:
+>> Two things, though:
+> 
+> Both things here are older pre-existing bugs, and while fixing these,
+> I found many more old Ceph bugs, turning my simple bug fix into a
+> rather large project. My stgit stack is at 15 patches now. Sigh.
+> 
 
-The datasheet indicates that 23 msec exceeds the worst case power-up
-time, so that is what will be used for the TC9564 board we have that
-uses this PHY.
+I also found that many new issues found are not introduced by the 
+patches themselves, in this case I suggest to sent a new series to fix 
+them. Else we will need to update the series again and again without ending.
 
-					-Alex
+Thanks
+-Xiubo
 
-Between version 2 and version 3:
-- Added Krzysztof's Acked-by tag to patch 1
-- Added Maxime's Reviewed-by tag to patch 2
-
-Version 2 is available here:
-  https://lore.kernel.org/lkml/20261015143849.483339-1-elder@riscstar.com/
-
-Between version 1 and version 2:
-- Add a devicetree binding update that was not provided in v1
-- Remove #ifdef CONFIG_OF from the body of qca808x_power_on()
-
-Version 1 is available here:
-  https://lore.kernel.org/lkml/20261014172300.292324-1-elder@riscstar.com/
-
-					-Alex
-
-Daniel Thompson (2):
-  dt-bindings: net: qca,qca808x: Add regulator properties
-  net: phy: qcom: qca808x: Add regulator management
-
- .../devicetree/bindings/net/qca,qca808x.yaml  | 16 ++++++++++
- drivers/net/phy/qcom/qca808x.c                | 29 +++++++++++++++++++
- 2 files changed, 45 insertions(+)
-
-
-base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
--- 
-2.53.0
+> Will post v3 soon.
+> 
 
