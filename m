@@ -1,67 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591721;
-	b=GkqH9Ymmf09VXbhgN4KbPs32nfRyNb23qsuDtrquRj0IZIXpCSONWDCHWZ8Vpv/VdOfd
-	 pM69XHcqgDBHdl5ieCoCrbDZAXP2borKSIQImn02leqDNeQFV8bqXr0m+laWRDQww0NJt
-	 YMoF0QJDGr9JneVketP54ojvpPyyf+ioGvj5/wDkfy9OyUgMe+h2hCq0xe5N3Qrp8qv0a
-	 z4eHq4xMOgrQFwFRvYR9/0V0VUNDQ1rItOApJ7IV4ifko/zZzM1e/Rca0N5MPu2WBveuX
-	 H4l/Vu3S5rGoO55k/ADzu3CxSeCPkXx8FNdGTz2it9YvWqv0P8/w/CaV0+oIhQIno1Q==
+	t=1797591763;
+	b=0vLpUeSWThbbuVaBz0SAn1XEA6N0BBJ/NonNGG0sR7zSLG0FtXzbg//Aj6AcaNWNk0Dr
+	 hHd3B7yD99r1Y2zyESVYVQgu/Jt9A6yHyoMpPywPIbla8Sp0qrq8hWAlYbouq+teq57bz
+	 shI+wCT93pr/g2g4z9xoaWmxePtp97l9aeSrBX/xweQoL/SMVfD+l7xxN6Lr8lpd1mkS8
+	 KwGE17zUPKoZwyOhgBybtK3uity574Gzq2I0pNtecMhRNVU3eYhRrCGeLDIzu9mEa9KUY
+	 fI5dYXWgmI4o7ajBbRrr3LdTXOLl7LkHY7GlmCNfDM0AQecIn90mwmvBZpLox4cZiaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591721;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=GAzTaEqSbd7Z1pu0bDJ8PgP8h1ilbZmgNcNOPtqWCWw=;
-	b=qU45JWOuCgnpxP5tPqiASbRRBrfLO+OHb7lhu0xFpQZx/retyWVyw/TLdG4WR7dn4FZf
-	 pidAF+J55cTzg/hc79o5fWvjw5sXjOs0IJgb88IpTR7ciQPzflqX1HZjho4cmsqxg5bb9
-	 VpAz92EeTSgQBwkta3NZ76QKI0EmF77R0Mk34a4WGjJ6hgyHsX5iqNg+VNRjCwsS85z2l
-	 eu4tpYVtGM3oBpX6UxCLdFF2UaiocYkN6B5LtWjtpXTOU8LeiszarIOkdejCKefay07KC
-	 2s4Wwrq3wEeNnwiC+wbox6TFxBjZASkoDvaA5xe0JGgJJWHQ3kYlwyErqyH+ZlfmciQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591763;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=BMK5YcoNRif0CqBBKI9Eu2ROHpa/LzDpPCC5aB4BYV4=;
+	b=EdUa99EqZWuyj6siSyhETp5CqpO7qRdmf+C6tFa1a4ehFpRS9vQXczIVWjrMwTAhDUNj
+	 VJBObmY0kl8bASXSFaMqsnwKx6vdbvgivRLoqoN0iYe2RRtMbvFNaPmD/TDTvL81mgaX5
+	 wYt0K8Tj2JS0rnV7BLrUvMbPwA/YIzhQqaxwJg+VZomXNCVzXCn/VOPlVDUP5wxUD1BtV
+	 ayReE9J2Ms5mTbHhQr1fRwHfmDmoBvFP3881rUVuMxdsNOKsScIV6pSb5uT7mSUEcHy4d
+	 eCAeZsd9snvO7CL8jGe0BcFTEv/8Y+VtoKrRC20X5EuRlwdMvsCWHXsshyEYaXqZNRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=L1JUmaLI;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqOb2oJN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16683606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:01:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16683606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E569606A32D;
+	Fri, 18 Dec 2026 11:02:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=L1JUmaLI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=GAzT
-	aEqSbd7Z1pu0bDJ8PgP8h1ilbZmgNcNOPtqWCWw=; b=L1JUmaLIrmek6YM2ZF8I
-	54lxr9EUjvze6CMpxEh6fmK0QhdfzOYrDrzn1G9FWR3XUzktas18oLyfg5x3EF3/
-	a4Zv6Hq/VVuiCvq6MJZCwReGdRz3LvQzB/l8ENAF8Xa/bxhFGiXXZBcTsmRtX50z
-	M71uI42VjFFlCk9pX5NU6s82W3kRojgqWbt1e2L5ILuGalONfIfuP5U8xkGx8rDK
-	UihgPVoGplU3O38CtA7YBBPEbhUS1YlOuXswyNyB/mGlh3VafxOHNpdlAfjmaNPJ
-	k3PJr4QslJXlSHuWJFsNnhWiUMcmVHdgPGWzGP8o0cCEoc26lFSopzn0HEiNTFMz
-	/w==
-Received: (qmail 272074 invoked from network); 18 Dec 2026 12:01:54 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 18 Dec 2026 12:01:54 +0100
-X-UD-Smtp-Session: l3s3148p1@J9CWb+ZiVKQujnuQ
-Date: Fri, 18 Dec 2026 12:01:53 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Marcus Folkesson <marcus.folkesson@gmail.com>
-Cc: Michael Hennerich <michael.hennerich@analog.com>,
-	Bartosz Golaszewski <brgl@bgdev.pl>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v13 1/8] i2c: core: add callback to change bus frequency
-Message-ID: <ayUSoTEMwQutk5xz@shikoro>
-References: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
- <20261015-i2c-mux-v13-1-778a12cfe93b@gmail.com>
- <ayGwnoIZA94appxy@shikoro>
- <ayUPzwC-HyvIcDFu@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqOb2oJN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95AE71F000DA;
+	Fri, 18 Dec 2026 11:02:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797591762;
+	bh=BMK5YcoNRif0CqBBKI9Eu2ROHpa/LzDpPCC5aB4BYV4=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=XqOb2oJNW92URosLY0BOwh7t553mWVZ4JAYfLQtr/m48rzfPNbPBLDY/OrQLAz6BR
+	 +S2a+mrgimtk/LQPKIsBv1Ljz2H+QaTdyPOaFE+uAb4NowtlZqGRssThQJz7hHhK5b
+	 xYbJqpz0/UqR/hDGUIH6fCwCT+ya8BANKdL0sJEpTpjHCJv5+Kx6IBoMTKZDW93eyZ
+	 v/tB3umPCxhasLTS3fO+RmV+TS/hz27vl6yQINNVyUKARjrNu8Jmso5rXE/Y53owaK
+	 9yzRS/uzUFS8etakUXNU4CM5855qrFyDUXlwEzPL3doPr1Sqx4SmhvX4nxDTmGXagk
+	 zYboTa29aD4EQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id BB24738FFC82;
+	Fri, 18 Dec 2026 11:02:35 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, Ian Rogers <irogers@google.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Romain Perier <romain.perier@collabora.com>, linux-sound@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261215224051.2181247-1-irogers@google.com>
+References: <20261215224051.2181247-1-irogers@google.com>
+Subject: Re: [PATCH] ASoC: rockchip: rk3288-hdmi-analog: Set .owner =
+ THIS_MODULE in snd_soc_card
+Message-Id: <179752753962.285774.12736892903736184188.b4-ty@b4>
+Date: Thu, 17 Dec 2026 17:12:19 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,30 +66,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayUPzwC-HyvIcDFu@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1168; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=onu6ZIFJtk+CGPxj4Qsn68YYb3zOBNh/pQUxAH+e2kk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJVhU4f5Hu9/P7Do5NTl7Gxyv1r+yepft7D/GVa9sS52
+ THFX9v7O0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRvIcM/7MvmN7P2L0v4+u0
+ eQsvx0nbnvviJqD5NqDyvmuVdOPO+GcM/71ezqn/F5ey9vGkpXfvRCaKFjZu/2fbdf652XkH4TO
+ f5rMCAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, Dec 18, 2026 at 11:49:51AM +0100, Marcus Folkesson wrote:
-> On Tue, Dec 15, 2026 at 10:26:54PM +0100, Wolfram Sang wrote:
-> > > +	u32 clock_Hz;			/* bus clock speed */
-> > 
-> > If the comment needs to explain the variable, then the variable name can
-> > probably be improved. I think this is the case here. 'clock' can mean a
-> > lot of things, what about 'bus_speed_hz'? I know that DT uses
-> > 'clock-frequency' but I was never happy with that name. It sadly was
-> > already defined back then. I also understand that this rename will be
-> > quite intrusive to your patches because some local variables later are
-> > also named "clock". But I think it will make maintenance in the future
-> > easier.
-> 
-> Just to be sure before I start with the renaming;
-> Is bus_speed_Hz with capital H is okay for this subsystem or do you prefer
-> _hz?
+On Tue, 15 Dec 2026 14:40:51 -0800, Ian Rogers wrote:
+> ASoC: rockchip: rk3288-hdmi-analog: Set .owner = THIS_MODULE in snd_soc_card
 
-I personally prefer _hz but if there is a tree-wide movement to _Hz, I
-will not object.
+Applied to
 
-I am soon finished reviewing patch 3, and that should be all for this
-series, then.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+
+Thanks!
+
+[1/1] ASoC: rockchip: rk3288-hdmi-analog: Set .owner = THIS_MODULE in snd_soc_card
+      https://git.kernel.org/broonie/sound/c/2350cf6a1ebe
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
