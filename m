@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520649;
-	b=WVzEzU5dCDV7ahf8DfuAA7PgmGqNv4wvwAlMoIvAvd+tA/CyEZ/1bGdNyVdF+XKJbN2O
-	 G/EVngXQbtbIEP6dRvaliY4qPVcC0ocCN3emBJ0AgNkJbxtoliQUovVs2S8a3vDFb0z5e
-	 ngkd0Z1945cBhxuLaC4rIPQLoTyjzT96qe36SflOO8mMnzijrQEv2B3a9lQBLk7G3AFLf
-	 sPdU49/e++irif1UVYxMVkAY8KSTN0IOfaEapDUff+fdFxgZcJs/92QMrgBANcIkNkJiR
-	 dEm4MeukPknMJSCTn57r61JS83QeiNGCUaOP+isnhYhFmcV77MQqzkBjx7i4OVhZ1tQ==
+	t=1797520663;
+	b=RdPI1NLCIaaQ5VzYrAn0AGWFmfd7ytUP6QgD+0ZB0iszKl/ZklwyRs4FgoswQ4vZIKmK
+	 WEvmXkdrAGFRdpIlzNgcjU9jedocLBoIAkmWn1lxaOyYYb6ew6vR4dOOvbNLWv0zkHJyy
+	 B9kT9T9P/iATjad1M0mLZZx7kMEdVST1IiIzajqxBA8I5RBeiLhY4nGesN8JC5va7LRjI
+	 6XIyHcEnSrxsNSohHfnoCb3b7LU6fLzzsTxmZZRj3HGO8lAeQrMgJyIwE90gfZyNXitLw
+	 W2cdoQDBQ6fj0RYwSmCHjiTPDZVyJD6KWC0noQXska1cyzoKhhJL4EUrmcjIctNDMyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520649;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vCIV7rMBkx3I06lgBBuIhiTTnw/eO36ZQiJjUTaNKB8=;
-	b=wwIvO3uO1EEUQUV0bniE5LVzJQewix3O01+otZAgatQgs0cApkCrg7Nfeemr8NiGaypQ
-	 MVapCYvUD6xlf02+GinILGE4cWLmfHdnbAmhBKel5J7wR7nbhoanAUcAwjz8NO0hqy1UI
-	 HaKDifdbaYXFpfra71Yfu1liIBlTxe2lhTKGOq6OW5YP6VLYaGwfqxny+Uzw9ziIJi6sG
-	 MT9AT3GMgrbiHyOBC/+Qkahj1Ze1bJo8JsVFZX3q+HZyZxNXii3sRLxEN2nDDQpXIbsUm
-	 2h44WwF3gSYpdaRGQINRIdWQlO9G6B+EvblTUJXQtpci2jPufoMfUEjjf25/ik7i0DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520663;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=6wcBeE8/yVJt04teK7xEDl+xw9ovT/ZJ7z3YBkowQZo=;
+	b=YyeaySJEI0QgeMuJ2m7hLmGOGsOo7CfIL4eNL8RpchGrFwIc83xBMT3Zzlp5Y+974g3K
+	 +PweJItcbtw0i3mVCud4jHikaRmQmWpOhyy0M2LXALUUnFrlIvYm1PK3DQtuzuAJaQopr
+	 xiBrnTLfiOXnbisxDX0+FoBT4qZsRXyl1LHg9EXKJNBm5ge/WTJjB9IG5WvLG5Yudx3F8
+	 f88Alvb6Kp4D38MQpa6iJxq/Rvwvnz562PlA99qqKT09WHiJTrBNYGIF5FocWGmZYQJxk
+	 6zpTVkmE6UIE82/EYlcViVJtIdGqZN1pxhAFprjqL8xt9wF4QI/e2QK88zLdqYH0Jrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSSZbxaW;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z3aaMHxu;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76445606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:17:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76445606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF49D606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF49D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSSZbxaW
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1014171c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:17:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797520647; x=1798125447; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vCIV7rMBkx3I06lgBBuIhiTTnw/eO36ZQiJjUTaNKB8=;
-        b=QSSZbxaWLfg4gKPL65bUXhIh48eqwZ/Ea7xSQL7DhLBCgjks6TCgpDV4TXBOabaX/k
-         WM+4BAXkravQ5KW5P9sRsgugY6MJCDYlrL84FjS7xb2as2YTgk7YLHQQNqbpTzWhPues
-         4rLJahAgC0YmJvoz8mJ9Q541+SCqMiVWrYvfxUskg4+SKdFMHUZ74CVvAJVTTqVIz2Jl
-         bD3wTntY0AE+Trmofg7pvVhLKhQwDDOlO1ZxK792fZStY8HzsD/3gYswPrJw1s868ilr
-         pIhJ9YXX23Cz/b1m4klwcC7F6kq06NasysOQFhQ7QB30dxs/21/s/wYvUu5L7Qx538Y3
-         Tbtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797520647; x=1798125447;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vCIV7rMBkx3I06lgBBuIhiTTnw/eO36ZQiJjUTaNKB8=;
-        b=16Q7/uAcsuYgWEEo/4jETXRdW+cnpYPbrdOgfZ6Vp1p2jmjurIxDf1SvKf+0ogPhwA
-         33Z4IRbENJxmdIZM7WtQfrDpL3YOYfAzvXXbzvO2E6/XYeedJoWQOUIBBo8chFeHnHlI
-         i9/wuoDljf/OsWXajLfe0uO2U4LsKguGO60F1tp+6ycz9T6204/88Stgg1dDf+N8KziH
-         ywscIzF09IZPbDyPT838vlH7IVzB034hLk3ldK0nfxeaK60DzuC91xpCqY01ZqD39RXO
-         vMB3MPoaalGNyZCHGrtPa1XczXoZ62Zh88IRVbtRNn6OEhqHk9oVd+V7miI5kOvRJKwv
-         tbjQ==
-X-Gm-Message-State: AB4q+uHq+RTxfzpxJNrAfeKF2onRGtUl0AYsjTX/x9F3jmfASc+NecGg
-	4pQIESCMVCCqOWDS35LiVQ2SYGrxLp4sPSiYHDOPT0nR53gzVuZ5HfCc
-X-Gm-Gg: AZFdTZeY69/zmOU7oL2deK6BLtBdj4r1ck6xfVnYjwVYxnZwxmoYyxGYvrIWHhcAcNR
-	yMpnOCLT/BppZ7GssqHm32FJPHY5jGc/Hfi04MiIJtxZoJLrKN8On2fkb8+G3YPlglMBlVSHeBf
-	ej+3+5TWzHVA1s46MnnOhX2G1f4Fdtof6mo3V3XtDjdMRGKiAtQs30UOwu6s4pnWPYep+dmOZUr
-	7R09Ge/xBjfYG4a9nFSfjFrMwg8IC3gZPkxR+pLsgmid81w7VXaBw/raG5VzGZJdpLsYPwJhYOM
-	y/8TxOKuQ52528PrkkRF18t53MQQkvte7vHr8VceV+QE+QNUQJnDVgW0RtAjEagbYPyWE1l+WH+
-	p8MH4/oJaGmqJLHnQx3hrP5uLpWHzdor+/5ye9jeHFXc64KRNMd0oErSCyB1rRLgpkLhXUOAWs+
-	O/0R5ZZALaBKGVWZW5B5QmcmQBel4CFpDLZD1Mn6z3Ts8SMw642Bc3aMEiXz+2qFWZi49P/zZbq
-	H7rDQDRGCAaAeBKfAi2ZCWtc6iHjPVGc2ZtTh+Eubs4qZgMH/S3VrzaxtLryusI1EKQf2ZLsVys
-	/9yLTq8HArKo9Ixj4gYVOgHpu3EWWFETJZG9DzqnRP2AwYJ6QJv1UXMwrpRSpZrFN0rQamBMPdO
-	bMBqa
-X-Received: by 2002:a05:701a:cc9b:10b0:16c:3408:760b with SMTP id a92af1059eb24-1bc09e4a227mr1890377c88.32.1797520646881;
-        Thu, 17 Dec 2026 07:17:26 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm18519689c88.1.2026.12.17.07.17.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:17:26 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Dave Penkler <dpenkler@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH] gpib: ni_usb: unlock transfer mutexes before freeing ni_priv
-Date: Thu, 17 Dec 2026 23:17:19 +0800
-Message-Id: <20261217151719.3943446-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z3aaMHxu
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 7641E1A1AF7;
+	Thu, 17 Dec 2026 15:17:41 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4104C604ED;
+	Thu, 17 Dec 2026 15:17:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1ABD1103C110D;
+	Thu, 17 Dec 2026 16:17:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797520660; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=6wcBeE8/yVJt04teK7xEDl+xw9ovT/ZJ7z3YBkowQZo=;
+	b=z3aaMHxuiLGdM14ss/TXQgNynI3h6+4Y1MonUVs3pihSu5PiVq3IpZnAdwwkQhv/YTEr7+
+	3q4NW/PHbcCeGG8zlpBVxUxwQCnxlfTvLFb4IMs6oO56rO5OljbP+5CODvO4HF6LnIWzH+
+	ICzx98q10Rtt2Y0XafTzDPMKeZ+9sMB9Xg1WG9DnQv5Joq4HYox1qYp1XfMKdkr20kF2de
+	CPocO4+6+ummCPN/nzrr2E9do58QZWPpoT/YB5572qx/veD2A8Qkax5IqbM0BqZzTL6RCI
+	UAwfymm2VhTgTRO9nkAnIU+AKfazU3eRbZ8GYmsSoX/JGVrQg0hl8LpKbWEtvQ==
+From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
+Subject: [PATCH bpf-next 0/8] samples/bpf: drop many kprobe-based samples
+Date: Thu, 17 Dec 2026 16:17:22 +0100
+Message-Id: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,55 +62,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBAAf6Xs2YDZQ0B/RaRkm43GR7LsVimU/
+ rtRj8Mws4KxFjY4Disov4uVVjv43QDTNdYLu5I6A+4xePTBJW0y3kUb8WjxKQ82FwnTgTAkyh5
+ 6Kcq5LL/rCUiyq7zMcP4be9GNp/k7hW37AKs+inGBAAAA
+X-Change-ID: 20261216-drop_kprobe_samples-ab2d9b26dbf1
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Rong Tao <rongtao@cestc.cn>, 
+ "Daniel T. Lee" <danieltimlee@gmail.com>
+Cc: ebpf@linuxfoundation.org, 
+ Bastien Curutchet <bastien.curutchet@bootlin.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, bpf@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-ni_usb_detach() acquires ni_priv->bulk_transfer_lock,
-ni_priv->control_transfer_lock, and ni_priv->interrupt_transfer_lock and
-then frees ni_priv via ni_usb_free_private() without unlocking them or
-clearing board->private_data, triggering lockdep when the board is taken
-offline:
+Hello,
+this series continues the migration/cleanup effort in the samples/bpf
+directory, aiming to eventually get rid of it once everything is
+properly covered in tools/testing/selftests/bpf. This series drops basic
+tracing samples based on kprobes, as they are already quite extensively
+covered by selftests.
 
-  WARNING: held lock freed!
-  ni_emu/87 is freeing memory ffff9d7b41dd4400-ffff9d7b41dd47ff, with a lock still held there!
-  (&ni_priv->bulk_transfer_lock){+.+.}-{4:4}, at: ni_usb_detach+0x5b/0xc0 [ni_usb_gpib]
-  locks held by ni_emu/87: 5, on CPU#0:
-   #0: (&board->big_gpib_mutex){+.+.}-{4:4}, at: ibioctl+0x76/0x1bf0 [gpib_common]
-   #1: (ni_usb_hotplug_lock){+.+.}-{4:4}, at: ni_usb_detach+0x17/0xc0 [ni_usb_gpib]
-   #2: (&ni_priv->bulk_transfer_lock){+.+.}-{4:4}, at: ni_usb_detach+0x5b/0xc0 [ni_usb_gpib]
-   #3: (&ni_priv->control_transfer_lock){+.+.}-{4:4}, at: ni_usb_detach+0x69/0xc0 [ni_usb_gpib]
-   #4: (&ni_priv->interrupt_transfer_lock){+.+.}-{4:4}, at: ni_usb_detach+0x77/0xc0 [ni_usb_gpib]
-  Call Trace:
-   debug_check_no_locks_freed+0x134/0x170
-   kfree+0xbc/0x450
-   ni_usb_detach+0xaa/0xc0 [ni_usb_gpib]
-   iboffline+0x52/0xa0 [gpib_common]
-   ibioctl+0x42e/0x1bf0 [gpib_common]
+Two samples are voluntarily excluded for now from this series:
+- task_fd_query: the bpf selftests only cover the BPF_TASK_FD_QUERY
+  command for tracepoints and raw tracepoints program. The sample goes
+  further and also test kprobes and  uprobes. It does so while testing
+  attachment to tracefs-based events, or perf-based events.
+- spintest: it validates that bpf programs can execute correctly and
+  that maps can be manipulated in a wide variety of contexts. While
+  selftests cover large parts of the sample, they are lacking a few
+  specific combinations that may be worth testing, like updating a map
+  from a program running in an atomic context (eg: attached to spinlock)
 
-Clear board->private_data and unlock the three transfer mutexes in reverse
-order before calling ni_usb_free_private(ni_priv).
-
-Fixes: 4e127de14fa7 ("staging: gpib: Add National Instruments USB GPIB driver")
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
 ---
- drivers/gpib/ni_usb/ni_usb_gpib.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Alexis Lothoré (eBPF Foundation) (8):
+      samples/bpf: remove already dropped tests from gitignore
+      samples/bpf: drop the trace_output sample
+      samples/bpf: drop the tracex1 sample
+      samples/bpf: drop the tracex3 sample
+      samples/bpf: drop the tracex4 sample
+      samples/bpf: drop the tracex5 sample
+      samples/bpf: drop the offwaketime sample
+      samples/bpf: drop the lathist sample
 
-diff --git a/drivers/gpib/ni_usb/ni_usb_gpib.c b/drivers/gpib/ni_usb/ni_usb_gpib.c
-index 28de1d543ad6d9..105476283f5ed0 100644
---- a/drivers/gpib/ni_usb/ni_usb_gpib.c
-+++ b/drivers/gpib/ni_usb/ni_usb_gpib.c
-@@ -2377,6 +2377,10 @@ static void ni_usb_detach(struct gpib_board *board)
- 		mutex_lock(&ni_priv->control_transfer_lock);
- 		mutex_lock(&ni_priv->interrupt_transfer_lock);
- 		ni_usb_cleanup_urbs(ni_priv);
-+		board->private_data = NULL;
-+		mutex_unlock(&ni_priv->interrupt_transfer_lock);
-+		mutex_unlock(&ni_priv->control_transfer_lock);
-+		mutex_unlock(&ni_priv->bulk_transfer_lock);
- 		ni_usb_free_private(ni_priv);
- 	}
- 	mutex_unlock(&ni_usb_hotplug_lock);
--- 
-2.34.1
+ samples/bpf/.gitignore          |  10 ---
+ samples/bpf/Makefile            |  30 -------
+ samples/bpf/lathist_kern.c      |  99 ----------------------
+ samples/bpf/lathist_user.c      | 130 ----------------------------
+ samples/bpf/offwaketime.bpf.c   | 141 -------------------------------
+ samples/bpf/offwaketime_user.c  | 153 ---------------------------------
+ samples/bpf/syscall_nrs.c       |  24 ------
+ samples/bpf/trace_output.bpf.c  |  29 -------
+ samples/bpf/trace_output_user.c | 105 -----------------------
+ samples/bpf/tracex1.bpf.c       |  47 -----------
+ samples/bpf/tracex1_user.c      |  50 -----------
+ samples/bpf/tracex3.bpf.c       | 100 ----------------------
+ samples/bpf/tracex3_user.c      | 183 ----------------------------------------
+ samples/bpf/tracex4.bpf.c       |  54 ------------
+ samples/bpf/tracex4_user.c      |  96 ---------------------
+ samples/bpf/tracex5.bpf.c       |  93 --------------------
+ samples/bpf/tracex5_user.c      |  98 ---------------------
+ 17 files changed, 1442 deletions(-)
+---
+base-commit: a003b9ddae7d517d52279bb0ccec45a986b618ed
+change-id: 20261216-drop_kprobe_samples-ab2d9b26dbf1
 
+Best regards,
+--  
+Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
 
