@@ -1,61 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797482492;
-	b=Csju5ABorzhBzQuMEnh6Tea54hc5QEmFKguuCurre8BuXfwmxeP1HR0p0nNJeKoxqJOI
-	 Y0qr7tQp4aHU8N4spyiS9iugt3gn5c7wAa8ewKtJlyuwsZLyLt1IFgChEStWqsplUwYOS
-	 c1GlMIkIsH3fGUSk4/thF0dscc+H5+Xv6LvTWBDOOH4xIihtOJVxc37rHptinWWAwO9yO
-	 ZKHaYipeLrRatQBfYwcvAa4PS2mOnMXFTA0E2UZ3EzHSHvS93LxbylvEwzfnOBUkWJIY6
-	 1LJspwvhZtcoZ7YPgMHaIl3nJvcv9G2mInZPbuK8EyecxGgNaBD3uhFYa3qpbjrVr6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797482492;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=vcZpuosopBQ03dghaw5JXD2uZxxTCHTR2cVLVOGe7i8=;
-	b=kKYd/LUa2leUDmvb5t8tpenX7dzB97rbRlBMq0QdhjU9NRtAjY2LmCo0mJ4s8go7exfJ
-	 Ek0fhQ64wcVcfAzGjinIsqlBtdjBlffy1cPrToqEGtIkTR6JzxH0W7epgzeTaFXmxpm+G
-	 D+AVhVFy74bfqn0VJX9tJtweYPyfL9cf2KBG0f5CVhnu12I58P6fo+i8eqWdmsELi5YHb
-	 /af4MQ+I7uak7eDZVXCESd44LH3yvXeyJaRz9FtUbsoUcalCw28uKIuDx7EMnCkAs8qkr
-	 IuSUhjJhf5TZHQtHJDvaJV/sSNzALj6FlHqrX6x1b45wuJg0MNxuSWBWpx9i75HYMMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WQHq/pfU";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797482507;
+	b=pNikx7gfoaJiovz11wpAEygN2SBsNOD6kcHPitS9iSf7X/ChRYHawJ7tJNG8qeBSj2fT
+	 P2hh5qOvpgzbYyVz5uKGUUqPaUUhLFMkcerwUx7x4K7HsthPewdgOa++L61wd54LRDJ6w
+	 x0YVM52itl1H8MrngQWpvZxmjijMXCLvU0co26OB04qJM0ocs0acDYDYbmqxGe4MXHdrq
+	 mMCDfQXFGVj4PYUqGya6m3AOqzUsfdN14UJkSNnzG3IriOmvRyn7lPxjMVEXoKpzVXzIv
+	 KKsA4soVDRfNM8fvSlt87YkynoUm18oqOVtC63VLDl8dDzuvdsIZ7gYOcWbGmRg2CXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797482507;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=x0Pzzw1YMP9c9PWYEOgNbaFko5C1yzFHWhc7JiHKSQA=;
+	b=tBcTo9twkfSyB9gD1yCsPpdVmu6TUoxdlfKTBj7QjqxAM8nBppMaRT3JGXIagFyg6bBJ
+	 t2gfKHeIoRc0e8uHrVHRKus2BQJrh7Icr53IjvxX4WNpRZfW445AYd/1D7a+nio1v6sb6
+	 50CV4WGqX/XsSpsDM3yRU9fgDXSTRi3ZBNMsnBs6k88NvN7HoUP+OUvALQM0UuScG9REK
+	 X8aad78ksTKEv24gDOMUCggbsnYefvXgTaVqIYxV48VO5jrsQ2TylxOZPKYPvWfh9MORl
+	 dU+LiqQcSLNqyhOugw9/taZKE6a5q3DbQ4zE8QNKP0O/hbRB4Lv8dF+fXyIqLHLELjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHCdLL2P;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2795606A31D;
-	Thu, 17 Dec 2026 04:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949AC606A320;
+	Thu, 17 Dec 2026 04:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQHq/pfU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19CC41F00936;
-	Thu, 17 Dec 2026 04:41:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHCdLL2P
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797482507;
+	b=a+5kIm4qzVCokOTuplRcts1ToWtd+lAaPYI+FoqwdKru88pGEE00WxRaDURmvDQSPx8D
+	 lxWgzlywzWE1WeJpdH2ipHBVwb60uG1ddadExBs/NiEXVLQ5pE58eL/QD34jjhZZ0V81I
+	 gUUhdjqRLog+Qg6c+VRJM/Q04x/sP+dxio20y1FHYDQH9RAPEGbi2b6I4BgcDmsvVHWZ0
+	 3f0LZCMsmLoG5xggpJLJ/0Fq9wA5MrgzEe3F8RuVsPrchLhIdvoBy6AJwmDefN9VfarJB
+	 SSFZmMosdbnNp/6C6YzYGcyzooKm8x71/0/PkmnBhVFxhdHtA0muMX1LWkRa6c4/6Ng==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797482507;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=x0Pzzw1YMP9c9PWYEOgNbaFko5C1yzFHWhc7JiHKSQA=;
+	b=21gCfMTk9Qvgj8amciodI8bQkhCrHKKcU4HlKIMgahKuYMeZCXT8b2Ougw3YlUCk15k2
+	 dgesXHDxu2dfwoukc+Kk1uzWoF0d0pvBOW/J/GLf9QG+KjOWLSFFZfo1J7wLaOc4LOCFe
+	 8E87D/gyXze6CpkdA3m+o6MvHuO/iA3H+DyBjGlFBVSoUbv+qNwM79q1Zt2pkYUVE5G4H
+	 IpD2oEWTRa/MIu3ldIN9jImKMp/jqawe/k4cSuUG1ic4sKLaMI8l+W8OP6RtXob63Ac9u
+	 BttRM44wtSB8dSFrxkqgIcjyLn7IV+Dats/t8Zb0s+jEyMaDFXjbxT211yF3aqtkrjA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id ABCE81F00936;
+	Thu, 17 Dec 2026 04:41:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797482492;
-	bh=vcZpuosopBQ03dghaw5JXD2uZxxTCHTR2cVLVOGe7i8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WQHq/pfUDQQh0H/qDsi0UTYEA5iWclrVMBJoMRPHgqnE7wf1rEvMnWqQXnSEcTUc+
-	 riXPK3+5N+3aP/vt61S5IvjjsJZolK5cRI+NwZEpRq9jW9EC5w3WhdlQPqe33UhfHW
-	 hE43M3w9/XPB0HgP7w14jx8eAumhqn9leRK3w6kKEvXbNsWUzaPHLjM3inmXB05EUW
-	 PfiZFcUKEbPjqBOO8tjiDxvovu81k6buTQGiGDXG6eZC1cZrEXSNEsOIur8H8IHLHo
-	 V+XoouwvSrmYCRC60mNEIGECXvSzUAuxGNIJnsnTbrRKO6zTWUDu0Kk6bUL75lE171
-	 dhiGkJKcWkSUg==
-Date: Wed, 16 Dec 2026 20:41:30 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: Re: [PATCH v7 14/29] perf dso: Pass binary type to dso__data_get_fd()
-Message-ID: <ayNn-n0oiQDdfuoY@google.com>
-References: <20261216210357.1287996-1-namhyung@kernel.org>
- <20261216210357.1287996-15-namhyung@kernel.org>
- <CAP-5=fXJg6gGQdu5DW5jP-nU-H9M5t+OKnYAk7u90Ms-8AU0Yw@mail.gmail.com>
+	s=k20260515; t=1797482507;
+	bh=x0Pzzw1YMP9c9PWYEOgNbaFko5C1yzFHWhc7JiHKSQA=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=BHCdLL2PCh4hzLdtD0LAkBzWOG4RwxN5vbWfb9HMRoQ4tOfCwSPB10Kmaf9N2YIEC
+	 G5ZY6w/k4Q7BjWil9l4IZLP/q93n92/5t01ts6gtthCo+8QzUt/jZAP2h03qde2Gkh
+	 WM+EqBCVFxsFigf6Ed9ChHZ94EHKp75Z48Pab/zgh3B+6M9zKFWOoSGDmrRyjhU0jz
+	 I1mUqJ0xHFFv7gOGQwCvBQb3jzdNs1GaG/wZX0TFTOetnhUyvvye++z+D0wOGMOC8F
+	 bEQOXdV7MQ4hRJVAXOiRfW/b2pEl0u4WkyZEexd1bmYkMW99DkYBV6WyZYVSbspnzM
+	 BEE9I0/GGShnQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 09F4554A54;
+	Thu, 17 Dec 2026 04:41:46 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
+ Mikulas Patocka <mpatocka@redhat.com>, 
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH 0/2] dm-integrity: fix superblock validation crashes on ctr
+ and resume
+Date: Thu, 17 Dec 2026 12:41:44 +0800
+Message-ID: <20261217044144.492-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,74 +91,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fXJg6gGQdu5DW5jP-nU-H9M5t+OKnYAk7u90Ms-8AU0Yw@mail.gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797482504; l=1249;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=fbX05bX9cLznbUbEpaQQtmcljEz0rJqvYjssCsfrHTI=;
+ b=AW9Cmco9SML1Aw6JD+K3CV7v8bkSaRk0pOjDPUveBIqvag5Zgd+tq5rnmw9BuddjEz0xDit/R
+ vpOdq2/nmg0DImhhDxfwV4GSnvF80L62UMC99Is666tozMPDbSbfk5L
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-On Wed, Dec 16, 2026 at 07:28:59PM -0800, Ian Rogers wrote:
-> On Wed, Dec 16, 2026 at 1:04 PM Namhyung Kim <namhyung@kernel.org> wrote:
-> >
-> > Add an enum dso_binary_type parameter to dso__data_get_fd() instead of
-> > assuming dso__find_binary_type(dso), and update existing callers.
-> >
-> > Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-> > Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-> > ---
-> >  tools/perf/tests/dso-data.c        |  2 +-
-> >  tools/perf/util/dso.c              | 33 ++++++++++++++----------------
-> >  tools/perf/util/dso.h              |  3 ++-
-> >  tools/perf/util/unwind-libunwind.c |  6 +++---
-> >  4 files changed, 21 insertions(+), 23 deletions(-)
-> >
-> > diff --git a/tools/perf/tests/dso-data.c b/tools/perf/tests/dso-data.c
-> > index edcecc73235e615c..ad0fb5a904c36fa5 100644
-> > --- a/tools/perf/tests/dso-data.c
-> > +++ b/tools/perf/tests/dso-data.c
-> > @@ -108,7 +108,7 @@ static int dso__data_fd(struct dso *dso, struct machine *machine)
-> >  {
-> >         int fd = -1;
-> >
-> > -       if (dso__data_get_fd(dso, machine, &fd))
-> > +       if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &fd))
-> >                 dso__data_put_fd(dso);
-> >
-> >         return fd;
-> > diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> > index 4b2153a02e42177e..beba06b1ed4a3983 100644
-> > --- a/tools/perf/util/dso.c
-> > +++ b/tools/perf/util/dso.c
-> > @@ -1129,8 +1129,19 @@ bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
-> >         return open;
-> >  }
-> >
-> > -static bool __dso__data_get_fd(struct dso *dso, struct machine *machine,
-> > -                              enum dso_binary_type type, int *fd)
-> > +/**
-> > + * dso__data_get_fd - Get dso's data file descriptor
-> > + * @dso: dso object
-> > + * @machine: machine object
-> > + * @type: binary type of DSO data file
-> > + * @fd: pointer to store file descriptor
-> > + *
-> > + * External interface to find dso's file for @type, open it and
-> > + * returns file descriptor.  It should be paired with
-> > + * dso__data_put_fd() if it returns true.
-> 
-> nit: It may be clearer to say that true is returned on success with
-> the fd being set to the new file descriptor value. Perhaps the API
-> would be simpler if the file descriptor were returned, with -1
-> indicating an error. It makes the 'get' and then 'put' scoping a bit
-> unusual since the put is conditional on the return value of this
-> function. Could we just skip inside the put if the fd is -1?
+This series fixes two superblock validation crashes in dm-integrity that
+can be triggered by a corrupted or modified on-disk superblock during
+target construction or resume:
 
-I had exactly the same thought at first.  I guess there is a historic
-reason for that.  IIUC 'get' and 'put' contains internal locking so it
-needs to be called even if 'get' failed.  Will update the doc.
+1. Unaligned sb->recalc_sector when SB_FLAG_RECALCULATING is set with
+   block_size > 512 triggers deterministic BUG() crashes in
+   add_new_range() (via integrity_recalc() / integrity_recalc_inline())
+   and in block_bitmap_op() (directly in dm_integrity_resume() in bitmap
+   mode).
+2. Inline mode ('I') leaves ic->journal as NULL, yet fails to reject
+   SB_FLAG_DIRTY_BITMAP in dm_integrity_ctr() and superblock_changed(),
+   triggering a NULL pointer dereference in rw_journal_sectors() on
+   resume; replay_journal() also omits an early return for inline mode.
 
-I'd rather not change the API in this series as it's already grown up
-too much.  We can revisit it later.
+Both bugs were reproduced on unmodified v7.4-rc4 KVM (loopback and virtual
+NVMe with 64-byte inline metadata) and verified fixed with W=1 builds and
+full functional + negative regression tests.
 
-Thanks,
-Namhyung
+Bin Luo (2):
+  dm-integrity: validate recalc_sector alignment in superblock
+  dm-integrity: reject dirty bitmap and skip journal replay in inline
+    mode
+
+ drivers/md/dm-integrity.c | 33 ++++++++++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
+
+-- 
+2.43.0
+
+
 
