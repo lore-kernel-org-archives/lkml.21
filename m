@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.2
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797541904;
-	b=ZkXparusJ9bhrxGdvP5waN9/tBAVeZbqFK5hcKTq/3j3jeLJNXubIH6q4XJEw202+hV+
-	 lGp+dF0NKiAtWJNzUO9ogXaHASaLgdxr8dIZDCmRY+9uGlocnRs5wkGxc8qxMAjsKj7CY
-	 /jRHC3Tiwnp6PcsM5VRReIn9U5KcYmu2uG4KVyJDXfDkQYpFHZ/6/KwHrGIsVb7r9WpuR
-	 1AnDHRSlKHVVvdjXpF9i+x4bli6m2cnfUzrFnhXyI2LweAvEBjw6i7szQFf+LR5iJzRuW
-	 GJ19jwnFhqpbjLmV8BdVHjxPSW5Lm92LzUQUANH2FB+0jP0+jKWRwJE3AsyS4HvPihw==
+	t=1797541976;
+	b=jaDRDOIfmjmy7hHwiddIrn9+vNheWiP67Wi0MxePdQTTJYWqJG1rdHVKsBV7WW39hqT3
+	 8K7y3JqR0+fMnEmM8mprCDBWo4NZQmnsNMy9ZXeb6fUCaSj0Y4eP7drQD7rLYLEYGZZpf
+	 wQ7acykzddKfqhnMqO/2Wrv33/e6LhM1kLSIp1Wtpd5S4kEBgQ1UwmgDBUWrfWmnQ2XWQ
+	 Yf399bAJuT6z1fpW9ioIvB9QdvUzeFvbyY2tV7NDmhipAHD51a9oeZMC7kD1vT2kP8ZcZ
+	 CZtO40dgVW+FhypdFrqRfqu8PwzY8EUhwx5szGwf2RTTzvQ6BWXUa2EUqFyO2fiR0WA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541904;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-	b=T/tak9ZWYdAAt0MtI8MqvoZTOim3qitQd11HlCYNTAVlnogt/G1NcKZ+KEdXiCukXV93
-	 IY746XuS8WN9xUKtwsBmPW7kEGZHI83etT3aYptokUuHkCcyZyXUPSScWtd9ArRxJOiY+
-	 8LpmfbjWvUu53mA9k3UHwlYI7XnM9aNMA2l9xJhQW+MvUr1FUG4JPzXw8E4uBxZBtWG5E
-	 RsJ7g/MzecdF/eUPdLTIRdw74xrF8DEgEp4sWm15Ab5T1sH+5rks/gGPgjiKXrvCDKvHs
-	 Xc4gEsa1UxLYBeeHT+iqnIErJ7AurGHOfU+O4Yb8jwUBeK5yNNefEzdoy+CuNCflNUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541976;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:From:To:CC:References:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=9BzrxoZ6oWqsD61JCItgBDfD/0+h/yUNCSzxQeKF4mg=;
+	b=CpNcmXdT6enuMf3clWaD8Ze3kFuHtxlid9LMl/yBxJEYLTbGSOQT5vZJMyogNmPFeIdd
+	 /ln+cjZnCQbo2QRjVh8bPxLMvJRJwBLtuYSZBNklTnDh5Pcp2QThDmDsFVXeWFRm8dp6k
+	 P7bQEd+Few8otXgpwdrfeL2FtAFtfPYlDli2ReTk+1P2CTz45yUD7GqoR5d6p/YfLJXN1
+	 0xD5+Y/JVl4C0VzhXQA4N99Hgd5AVTtgX9jssjOEbYYFza/wLG8+dGo/FCKKho3WZeu4d
+	 Cjhs4bNo9gfLFzPZ+JTHkvfZVlb0z8T8JS6c8YJaEjDut/Hvsep7+aIIc/CMAHw5J+Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pn97U5di;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5jVrEt8F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.2
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012002.outbound.protection.outlook.com [40.93.195.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565BD606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:11:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 565BD606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09625606A31D;
+	Thu, 17 Dec 2026 21:12:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09625606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pn97U5di
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so1615755a12.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 13:11:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797541902; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PenSnhuYi1HwA4F3FVVL7vrDysTix40LGYpRb5w323YBJstf52VWWVSy8sU5UdfLzM
-         6ZYeTLv4Ntm+Sn8gIUyfK/6LC79Eb0a2cVOCy+H0YznP+JwLb6pT4WpkzUIkHSPydHuk
-         t1NLwVt+wWrYGk4vppgPeOy4/6PTpeMC7CNGNVp+UQXaUgy0yTKjNyeDN0ZPPODmoJ67
-         O1m6xeWQb0hct1d5NriDUMbDuTUhrzmOP94R31CeOSMEBdY71agAawLpCw3UBTTRcF5+
-         +Nw9CPm2kQyT3LMLrViTM1+gWU3uwUae9zT/fx7VApCUF7QTgIxL9JOlM8BRQz1yoUXa
-         p0Gw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-        fh=gN1hhIiPS1drdsKeV0ZEEZfutjvn7PDfQESDhgqj5AM=;
-        b=Nz/sHi7PuOkvGYDS/h7h6qntyGOHhh4T+xVudNvxhH2PxokLF8fVOcZoul5Bn/tkPa
-         bvLe4GDT9I8yOR1fuLCu41OOCOBpnqTroJVVKnyOHZDfViA6hwHNp8Y5neQdJ+5JL4ex
-         JvUA/jcizJEMNy9gSD53t7ppSnVe6bQJeStkekVBqwxRJzWXLXE9xaaD8wB+OqhxdXn2
-         aUyyLAjALAqcf399BuBzf2xjjj0sIiDg36vhtX6CRkJ+xP4u8tQWoA/RFhZZY41Z+Gl0
-         UTyi8sU56GfG1lImyqWbUiGfZRf31BIEhYHYg3pN9Dh25DTAfa0Ev7TrcxfzZAfVD+u9
-         SmuQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541902; x=1798146702; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-        b=pn97U5dieSP6SyvgpIiPsRYBHbvW16oLo4IPhnIVic19aWh9JpZ9HO2z2wpHpI4T5g
-         TnpD/gaI1+QUiLXAG1hOI8u1mZpnEFwA0ZKITnsiaK8ECp3I+oqDNrlkogCrsmxCO8gw
-         O/d394rVdw3obpwCH3V7TfvObNYQ2xutchm5BQSegHuavFq3IL6IvlROarzVuK7SGQLF
-         c6BIwEGp9CbuMKJE6sdPrhmcPTlOlJLyaDvsoJ6Ft3RUws4EwpjIA63Oi4SpEfW9NM/7
-         sm+DzsptDJmK2HnHGhUxWiaKcWrN8DgQi4jLXg3BKpCDhsQiVy8SeXcSdUbl0odhGhMR
-         B5vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541902; x=1798146702;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-        b=guArHwCye6Bty+WGlAxwauEtIRTwr4Ea5/USELYq1Y0vViL1r6fhVqAyOCFdInQAX6
-         +4AlvQ51LulBQQK5cH/pRsSnx3x0O8PoTSLhtBkqr0Df0P3YqdjCWXL2FIfB42DXuASb
-         Dp98dkvChKwPqPRZeoLJ6f/nvhV+I0y8xNc1mANCDWP//nq5VoWsAJX9mg7LNTsTuapW
-         FrPRkyLQRmkmeNIfAwpV3mlxvkc5ppTyH7BlGV8Fsf8cYhDFpVpFgGm36422r8MtJA3x
-         csTeDfGlelbIpZnlutsXkv67Xuj06iNHGQAI5mmWdQt7oG0Zl08o9iI5cGKfUtDUU3Jf
-         oLZQ==
-X-Forwarded-Encrypted: i=1; AL+hErHV12sfkZ83g0qWyijuVQJQh/SLDdwiA/ICi+ip01OJUbkNqwj+k5O/KfcUKalkWIaprvhJLHV1DAeIaj0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBl7RfCfetNymihgLuZnQ9THrJoWFTtAhnIvF7Yri9qLq+nuv/
-	5MRj3bKOmflfxfxopTKF3G172WSmaM0jf7yUn8sWnSkll+7q+EE3jIWQCvOW1o9RjqaWshxFUOu
-	R4PolAXOwO6YOplgBoeKXGCCDa1RJ5LM=
-X-Gm-Gg: AZFdTZdnA2fHwnvrrYGKxzFMDt201qxG0K9OF80BRveHUyr6N9IP32CajQO/cVJ+pod
-	biyHa4jfk9yjpjabO1AhiOxijnAUvH/yGvpk1vEBC6vWSCLBCnI670XcZOIEtPgbTwpWcGC7Oo3
-	0gJSybYR7CMtEIfwHikPVm70Rf/El2vjs74DyExWRDb/QCl7G4wXRjkk+sLHxfqww6xTB7H56Hq
-	8k8Ogzt1ZQfzuuW8xFt/6mIXbf2Q3zrrtFrgxVozra34TvTzhm8/TgLLCAPQ7Fq2lfb1QuUem29
-	e2ozJ8SRvStyE73IJvJ2NZc9XZCka9qU+2Zx0HbW8LVPJloz0ipSOI1IPOsjtc/nO4gWcPF53qF
-	olgBAAmZ7MXR9N99o7/kQsDOrFrjrF5s01XykoDsH5tIWtSCap4Mlt70Rdsn1MAzxfh+R63JYtW
-	OrIgI+kXU84xtEy/8=
-X-Received: by 2002:a05:6402:c51f:20b0:6c7:721b:9d72 with SMTP id
- 4fb4d7f45d1cf-6cb349b838amr1477549a12.19.1797541901485; Thu, 17 Dec 2026
- 13:11:41 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5jVrEt8F
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qOjqmu7ShtPqUaeX+3xrwxMKC7dL1KVsLGs/V5TuWjt5ownxZkw3TcMoWXNrbQ75kFVv4zmDePlLDZ4hVAlbONg1RxqJtq52Sy5SXFI01Hv1vS9/eAzkqr0EGb4o/HFqMjFke7d14JAe3Elavq4OesmaxwMT8RdzXA29TlT7X+onE3d/aWNUChphq7Md6e6uxbQu0ZgGm1wnPLF0B/cmAyZHlODzYy1kT/5n/wPL+V7GDLBeSRzewcw2CGjJMWngHf6qoNysQ8xU8GOZaTVYrUe1JUwUX0CCWmVu1Cmg9k9Zxq55axqtJmBcsrnBWFnJhGofRUQZmKQv1hKtw8v7LQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=9BzrxoZ6oWqsD61JCItgBDfD/0+h/yUNCSzxQeKF4mg=;
+ b=TEl1pzhONbZx9XYb6lJx2d0XkoatXgj4mZEI4cdPGFsCSgDMqJ/8zPkxOr7IzuMgLiM84prmVALNfAJZ6t7KytrXFtenEhRLg0W9mKh6L67SF8mPhtdWQGAiKTtAqs48kDXW5SD+Cg8+1Rflk7nipdzYtZ9K8oAo34UQhBwHplb5ljK+1FL1Eb+ylLrqwe//TLiq9IRXEZvaug+oZHGuz4nqZ7SC3WC5oDzynQpeqBPOxj0rjgnL9o0kM6YEBykEvp2gDnlLEorwU0K6OIDvrT5xxWSSOZ5OCKqjfmgU+nUv/xcWibJfBpXflt0uGrd1XHCqCEF4mPfkvdpsqAlIaA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=163.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=9BzrxoZ6oWqsD61JCItgBDfD/0+h/yUNCSzxQeKF4mg=;
+ b=5jVrEt8FD1WrKp+VC+czSDdec9WQ4aCJIQUcShvsVlNA/J2TjOjJd12CxkKB2ke3kuw+bTW5MK6QZWTu2CXwWcjg/qnlVCs1o/hdLpjmsU+70TFuje04DHzfTZs3wtWtxsLl59bezfIgVeRY+w0iuGjbaU2u9m1ECl4Vwd4aTeU=
+Received: from PH8PR07CA0024.namprd07.prod.outlook.com (2603:10b6:510:2cd::8)
+ by SA1PR12MB6703.namprd12.prod.outlook.com (2603:10b6:806:253::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Thu, 17 Dec
+ 2026 21:12:43 +0000
+Received: from BY1PEPF0001AE1C.namprd04.prod.outlook.com
+ (2603:10b6:510:2cd:cafe::8f) by PH8PR07CA0024.outlook.office365.com
+ (2603:10b6:510:2cd::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 21:12:40 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ BY1PEPF0001AE1C.mail.protection.outlook.com (10.167.242.105) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 21:12:39 +0000
+Received: from SATLEXMB12.amd.com (10.181.35.171) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
+ 2026 15:12:39 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB12.amd.com
+ (10.181.35.171) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Thu, 17 Dec
+ 2026 13:12:39 -0800
+Received: from [172.19.71.207] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Thu, 17 Dec 2026 15:12:38 -0600
+Message-ID: <116e9067-72e2-96b6-be81-e2182b215cfb@amd.com>
+Date: Thu, 17 Dec 2026 13:12:38 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,116 +105,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io> <20261211-b4-ovl-containerized-sync-v8-6-38df60ef4bec@bacik.io>
-In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-6-38df60ef4bec@bacik.io>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 17 Dec 2026 22:11:28 +0100
-X-Gm-Features: Aa3M54owFACQq7OEZMQnXVzNWhTcKqoE5oh5t1H0WOc2vZ53Y74-a-dTqx-uT08
-Message-ID: <CAOQ4uxjOsu1PbvQO=Xn9fLNa8P0cJWjckxg6mV1i_DHio0hR7Q@mail.gmail.com>
-Subject: Re: [PATCH v8 6/9] ovl: keep i_nlink above zero while the file has a name
-To: Josef Bacik <josef@bacik.io>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Christoph Hellwig <hch@infradead.org>, Chris Mason <mason@kernel.org>, 
-	Chengguang Xu <cgxu519@mykernel.net>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
-	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.11.0
+Subject: Re: [PATCH v2] accel/amdxdna: Fix hwctx use-after-free in
+ amdxdna_cmd_submit()
+Content-Language: en-US
+From: Lizhi Hou <lizhi.hou@amd.com>
+To: ZiYue Luo <yyymoon3@163.com>, <mamin506@gmail.com>, <ogabbay@kernel.org>
+CC: <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261212064524.165914-1-yyymoon3@163.com>
+ <aa655d0b-8884-c8a3-112b-76ecb8afa86d@amd.com>
+In-Reply-To: <aa655d0b-8884-c8a3-112b-76ecb8afa86d@amd.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BY1PEPF0001AE1C:EE_|SA1PR12MB6703:EE_
+X-MS-Office365-Filtering-Correlation-Id: cc8ee9f2-c945-47c0-d3f7-08df5c827b70
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|376014|23010399003|22082099003|18002099003|261009223027099003|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261026140227099003|261022075727099003|261026121527099003|11063799006|5023799004|4143699003|261021121427099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	n+96W1mBudbWuhyH4qr3khjjCZJEy9ovdnEjw6+IUP7yPTJdAhUERy0cMZyS87ln+HNs5MlDvLu4hjR0929o5C6oozF7f2/l9t0wfi9SXpVA9xkxE93LJvu6Txe6Pw9T00180U5Kcc3S0xGZvcb+rLjqZ0dbSTJIgLSzqK2x83h85gvE4qVgygvuOXfcJ3xfrm0767VoJxzR8Bc12RDBs79sAVaaPHloztjQ3tLNQQCi5XGr5f26Jst4hJrtMwaNdwKDiXQcwCua9Gvn3ut2bqtyTEjKiTAP76+sf73Nr3lfHpkr2q0TwSotI15lG6AmFpjzYpiHn8p6PydgPWGetJ3iBgZG26oGOgRwTAXES5CGh0RvqyrY9em31Ay4mI/euq5KEf5Jxtcrs7stLBnDDVkLyDxvejLRt1RKARfQgzCtDeSsix0aMOHMCn6B7jCFJuD3HOeX7glSbSvJCP4SfmaMQ+0438+kIcbVNnYd9lxBR3+KRZcvCvOwkpVdX+J8ZbpMR2Zxu5DXm++NhEFiyAQPO/YA7uwhhuJV9J2RFuxC20TbliEAoNBmEc9g65rZ+uZxXxQ2wPSzIv5Na0ddATUjxRHaHU8qjv/Clt65ow7EZVY69hYU3xESPSMPhzQ/Xs7nVhJk2JssTerjtoGPjL93ScqhP8qZygIjp8K7rj8POjbqpciFurJjiVIanygmMNu1q2w1crozYv74VEY13Q==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(376014)(23010399003)(22082099003)(18002099003)(261009223027099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261022075727099003)(261026121527099003)(11063799006)(5023799004)(4143699003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	Qt3a4SHrRGCevMjuH0d1OAOgnBAes4ddN9UsPTHzr9noL0NGFdARxIy+21wSKXpqbqzhjZwgI7LDnc9kB8mINSQ5i9Sjj5Kdc3SLF+21T1bqLtLYtMd1RGFCh9gE3SZeCtf55n7wWzSYdeR5g1BNyXWB/BCJjdPtqHu5FgFV+BZFyYOY+S5fdVJ9fTS1Zpk0LbU/NNJzaB5MfJ1M6v9BraFYBfzeUiYadkwLRJWHIRaS+F9uLM6U/jsPwv3L55jwUUc7cZD1iMrHFceZLfTV/3LgEiYnzlJfXbTbgn7aMzyjdzqL3vra5edljof2bsv6N19ClOCHRU+LoiJTQHImEmN5+zqO1rMZcaTkRjGsLk0Or0Q4oylOyy5fVM9MhRcB0S4P7guDshmBX+Ryt+dDynFZURDoWJIrsvYpHosg3vqOqqMQWW5pzO1TGozif7nD
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 21:12:39.5388
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: cc8ee9f2-c945-47c0-d3f7-08df5c827b70
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BY1PEPF0001AE1C.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6703
 
-On Thu, Dec 17, 2026 at 6:31=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
->
-> An overlay inode can have a link count of zero while its upper inode stil=
-l
-> has a name.  Two ways were reproduced:
+Applied to drm-misc-fixes
 
-How was #1 reproduced? changes to upper fs while overlayfs is mounted?
-In that case please see my suggestion about ovl_warn_tampered()
-
+On 12/15/26 13:58, Lizhi Hou wrote:
 >
->  1. i_nlink is lower than that of the upper inode, and an unlink finds no
->     other hashed alias, so ovl_drop_nlink() lets it reach zero.
->  2. A fuse lower reports a link count of zero, and copy up keeps that.
->
-> So far such an inode is evicted with its last dentry, but a modified inod=
-e
-> is about to stay in memory until a sync.  Until then a read-only remount
-> would fail with EBUSY, and link() with ENOENT.
->
-> In the first case a watch gets IN_DELETE_SELF too early.  With the count
-> kept at one, it may not get that event at all.
->
-> Fix by keeping the last link while a non-indexed upper inode has one, and
-> by setting a link count of zero to one at copy up.
->
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-> ---
->  fs/overlayfs/dir.c  | 9 +++++++--
->  fs/overlayfs/util.c | 4 ++++
->  2 files changed, 11 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
-> index 8fec18dc5fc75..f1c23dda2f06d 100644
-> --- a/fs/overlayfs/dir.c
-> +++ b/fs/overlayfs/dir.c
-> @@ -926,7 +926,9 @@ static bool ovl_pure_upper(struct dentry *dentry)
->  static void ovl_drop_nlink(struct dentry *dentry)
->  {
->         struct inode *inode =3D d_inode(dentry);
-> +       struct inode *upper =3D ovl_inode_upper(inode);
->         struct dentry *alias;
-> +       bool linked;
->
->         /* Try to find another, hashed alias */
->         spin_lock(&inode->i_lock);
-> @@ -939,9 +941,12 @@ static void ovl_drop_nlink(struct dentry *dentry)
->         /*
->          * Changes to underlying layers may cause i_nlink to lose sync wi=
-th
->          * reality.  In this case prevent the link count from going to ze=
-ro
-> -        * prematurely.
-> +        * prematurely.  The remaining name may not be cached, so ask the=
- upper
-> +        * inode as well, unless one of its links is the index.
->          */
-> -       if (inode->i_nlink > !!alias)
-> +       linked =3D alias ||
-> +                (upper && upper->i_nlink && !ovl_test_flag(OVL_INDEX, in=
-ode));
-> +       if (inode->i_nlink > linked)
->                 drop_nlink(inode);
->  }
->
-> diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
-> index da704878293c6..735707768a65a 100644
-> --- a/fs/overlayfs/util.c
-> +++ b/fs/overlayfs/util.c
-> @@ -595,6 +595,10 @@ void ovl_inode_update(struct inode *inode, struct de=
-ntry *upperdentry)
->
->         WARN_ON(OVL_I(inode)->__upperdentry);
->
-> +       /* A fuse lower can report no links, but the upper inode has one =
-*/
-> +       if (!inode->i_nlink)
-> +               set_nlink(inode, 1);
-> +
-
-Not very happy about dealing gracefully with bas fs which
-vfs treats with WARN_ON(inode->i_nlink =3D=3D 0).
-
-I would feel much better if we could say this is out of scope, but in any
-case, fixing this in ovl_inode_update() covers only an inode that is
-already cached when it is copied up.  A fresh lookup still gets the zero fr=
-om
-the lower in ovl_get_inode(), and ovl_get_nlink() does not treat 0 like 1,
-so it looks for an nlink xattr that a non-indexed file does not have and
-warns on every lookup.
-
-so if you feel that this must be fixed, how about:
-use max(realinode->i_nlink, 1) for a non-dir in ovl_get_inode(),
-and goto fail in ovl_get_nlink() for nlink <=3D 1?
-
-Thanks,
-Amir.
+> On 12/11/26 22:45, ZiYue Luo wrote:
+>> From: Ziyue Luo <yyymoon3@163.com>
+>>
+>> In amdxdna_cmd_submit(), trace_amdxdna_debug_point(hwctx->name, *seq,
+>> "job pushed") is called right after 
+>> srcu_read_unlock(&client->hwctx_srcu,
+>> idx).
+>>
+>> Once srcu_read_unlock() returns, a concurrent
+>> DRM_IOCTL_AMDXDNA_DESTROY_HWCTX ioctl running 
+>> amdxdna_hwctx_destroy_rcu()
+>> can pass synchronize_srcu(), tear down the hardware context, and free 
+>> both
+>> hwctx->name and hwctx. Tracing hwctx->name after unlocking SRCU 
+>> therefore
+>> causes a use-after-free.
+>>
+>> Move trace_amdxdna_debug_point() before srcu_read_unlock() so 
+>> hwctx->name
+>> is accessed while still protected by the SRCU read-side critical 
+>> section,
+>> which is safe since trace_amdxdna_debug_point() does not sleep.
+>>
+>> Fixes: aac243092b70 ("accel/amdxdna: Add command execution")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+>> ---
+>> v2:
+>> - Drop inaccurate reference to amdxdna_drm_wait_cmd_ioctl() from the
+>>    commit message. (Sashiko)
+>>
+>> Note: This issue was identified during an AI-assisted static code audit.
+>> The full call chain and preconditions (including 
+>> amdxdna_hwctx_destroy_rcu()
+>> freeing hwctx->name and hwctx after synchronize_srcu(), and the 
+>> tracepoint
+>> being safe inside the SRCU read-side critical section) were manually 
+>> traced
+>> and verified against drm-misc-fixes and torvalds/linux. 
+>> Compile-tested on
+>> x86_64 with W=1 and checked with Sparse (C=2); no hardware runtime 
+>> testing
+>> was performed.
+>>
+>>   drivers/accel/amdxdna/amdxdna_ctx.c | 3 ++-
+>>   1 file changed, 2 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/accel/amdxdna/amdxdna_ctx.c 
+>> b/drivers/accel/amdxdna/amdxdna_ctx.c
+>> index 888e857ec..0a8ac086b 100644
+>> --- a/drivers/accel/amdxdna/amdxdna_ctx.c
+>> +++ b/drivers/accel/amdxdna/amdxdna_ctx.c
+>> @@ -659,6 +659,8 @@ int amdxdna_cmd_submit(struct amdxdna_client 
+>> *client,
+>>       if (ret)
+>>           goto put_fence;
+>>   +    trace_amdxdna_debug_point(hwctx->name, *seq, "job pushed");
+>> +
+>>       /*
+>>        * The amdxdna_hwctx_destroy_rcu() will release hwctx and 
+>> associated
+>>        * resource after synchronize_srcu(). The submitted jobs should be
+>> @@ -666,7 +668,6 @@ int amdxdna_cmd_submit(struct amdxdna_client 
+>> *client,
+>>        * For here we can unlock SRCU.
+>>        */
+>>       srcu_read_unlock(&client->hwctx_srcu, idx);
+>> -    trace_amdxdna_debug_point(hwctx->name, *seq, "job pushed");
+> Reviewed-by: Lizhi Hou <lizhi.hou@amd.com>
+>>         return 0;
