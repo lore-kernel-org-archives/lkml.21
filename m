@@ -1,121 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518384;
-	b=pKKVZhmu3R+vM0NnfWDly1aAvnn5Y1aWoepgBQLIQO7soyj6g7Yjq4MnoQpPmf140tm4
-	 6mSv1cdS2VxNXVfHeOhq1zimr4ZbKP6SGi+kmwbsbh/6mjOY126C/AE/BFZyrWPCQG7TL
-	 UuWD3nkn/Qek6ivTxYsbJv57RSddirCXzUAweQQe0kFkxJSGjiiWtDP3ZeIGR/HcSGT/x
-	 eNKJ0Mo3WaXrCFv/RIKUYax2TvcYVVnlbTdQDR62c+ANAV634t6B0KF7hUnOtAXrlTp2R
-	 VZpndpAqpYYRlx+qfhNsN4GYZvW8kG4oZR+q5vzaloyUKWV8BelLuo9X5zUrIW1oEYw==
+	t=1797518387;
+	b=HRb4FDxJCvqhw9pb96nfwSUSoALQvI8i7QgnYkMIk/KUaOyjhpSR+paxYjUBYgbCrmAV
+	 /yytT2CCwkEO6xgjocxbARjhfDeiMawnzRBBMD9GyFp3zVFbR3KqUPOvfNgpGDB4uEkz1
+	 jJ/UgqHmLEobKIOwNmpqA/TM0M8foWXNxSH6dfek1a4Wv+gFC5kJyC4+DelgwVYuJOA98
+	 LfmSgUrz3xrYixOd1InCeIyt8+CHsOsXf8vg+Qu5PnX1Y2nCHZ9kGyLWlrhznGeJr4pFd
+	 XgnBqU8TJ+5psykrFljuu/HqMRcqgMhetj+q8ugl60WRTXfEDMGGB1tZIP/X4iwi+cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518384;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2WTEa8c+WuOOCU13QYaVOoKOu8M9WMZL1g+uFQyR4Go=;
-	b=R7DuIOfKaL5rgaCfKZTacdqlb49x1PdeleIh+CgWY8fhWK4o61bZA2vPbvqM/OOCUc8o
-	 0GF4gHj1T6oi3/KIe0P/jGT6SKDGWDFB218+fOjtBPmSbCLpi7NhlOjI3aknMgDWfY9FP
-	 RT6BI184N7rq2BhxhaQnISOt7HnOvTQM7TcIH2/1j2WV3PKCSeR8RpyLxHsVPHwQ1obWO
-	 t7YhO59SFUUHv/Js8sAoOo842ThtVMzqEUw4q4zWjJdnC1ydJEMeUkR+EMWdjvl+ET4qf
-	 M5OOamirZQEcrruYe1hwS1vpdeCtWzy2VFx1MzV28dNYW9OGjbci8/BJCuqj9akUvqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518387;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=NyMuX/RC9jkVbnE5pNQAcG1oTwBcrBgjybUI1F8Z24U=;
+	b=xUMC/clIHqUQLoqr7OB8lMrF+jzbB5JnNga0DTGERsBIVIjoA5eBtlvk5rf4hfGyYPHX
+	 zFkTrN6jMjcwf8XklWbjBqtWJ3t6MX4grMnUnyO1bIdS+AoIr8riuRdzFNF5gEeuznHCQ
+	 ndfMVrFgLMrURE+J85WtoWQq+lhY4wzyPg1RnTa1OsYnfiO4bOB3qh0JrHY80TQmnrYiR
+	 c3OaLH7ygbLmfhg2HJiKVlHMn/6MAVnRS8CBr+OQzHdlVKvGotqWzeqVKqEwwwRh8+Tdu
+	 nIQb6KxRubBryFOeUbD0SYYDVSSoVvmR+vB5nz6d+4OsuibqHtX+7KdZuKkrJy3G11g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NLPGJxim;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=T4MQn62W;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MBShrNdJ;
+	arc=none smtp.remote-ip=209.85.128.71
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC52C606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:39:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC52C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 781B7606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 14:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 781B7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NLPGJxim;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=T4MQn62W
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797518382;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2WTEa8c+WuOOCU13QYaVOoKOu8M9WMZL1g+uFQyR4Go=;
-	b=NLPGJximAtkl/KE1EfYzqF1Ir66vtcw/yVXIvPlbeBGHORoAIaTVaYPiCmCBmHbCcVcjyZ
-	W7ayYJtkFb8opooq9NjZirm3n1EMs1YOVHMf5mx58ftKOF+o880nFepKXzOyQg1LnilZgP
-	VpZFsDDEjKtCZZYv2rorFhyL1UyYwmU=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-404-2PEgNbISNe2og4tezWoFww-1; Thu, 17 Dec 2026 14:39:40 +0000
-X-MC-Unique: 2PEgNbISNe2og4tezWoFww-1
-X-Mimecast-MFC-AGG-ID: 2PEgNbISNe2og4tezWoFww_1797518379
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc23a9d3ddso8812005e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:39:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MBShrNdJ
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc070a980bso5400765e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 06:39:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797518379; x=1798123179; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2WTEa8c+WuOOCU13QYaVOoKOu8M9WMZL1g+uFQyR4Go=;
-        b=T4MQn62WWgGJF1buzqfCUjGLer+5CAmQyLj5oqIdzROHYUmIiyYAt8l0+J0XYfIEuS
-         oefH4FdQZz+OHPumvemoppP8Xz6fBhSqbMW5jj+1E4Cky6olyzElce4Xsjkau5TNlEV+
-         bpSjCAP6imbZesnsGoMH5MCZq5cxRTzbEzn22LsZa7JY/AQWjrrPdfzlvaTUHjf810uG
-         doEL9r+DtubFJQGGq28zJtx5jjTXEgT9RLardsdqZcobVBtEqkbt9C3OPUTz4AZqOGQm
-         AtGrE9HAW/ti5oYY+LgZxwh7CmvW+UgMSi0TD7hzkV97igM8ygVIfSWxh3DlEQuzVfpi
-         30zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797518379; x=1798123179;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797518386; x=1798123186; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2WTEa8c+WuOOCU13QYaVOoKOu8M9WMZL1g+uFQyR4Go=;
-        b=n8AFezgOGgbO1ylnrpo5ILlS8LM7h1UX5JFafJm0wUuGIH0LqApYjC8xJkykRgISno
-         FKuac/BQkWb7C3U1eSzN/27FQxnF/fRzNe03Tpf24WW3jyyPwDjuhxr7fzbDKMU5/DSv
-         DZNIT1yItOTUBJxri0rOr8cFIQN7BlgS3DdD2VZbQ426Hy/TGmF+26/2QTw/M9eauQ7r
-         mRmDNXvLLFWL1zIE3lCu0k+H9LicLqjbSmu6/PmWcicJnjsekpsVDMrjJi1z7NsF5BoV
-         yMKMGLWXUy1uTjdWENfkhTVS4HQDwUJyg52//g6rfBDZG0Z9BKljBBpyJxaVSNeHG4xJ
-         s7Qw==
-X-Forwarded-Encrypted: i=1; AL+hErFkDEzWEYtQaHPWw05dWa9/DDSBAeVMZqKuhpDkWx9DMO0vjRoLRPlMJ4lP0WTM6cxSmFCFK2EHauf4GFM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdJeDATUvR6qkQTsYwJY6dRN/5Six9Ybvq74aG0vqXbos2tNCt
-	gd79TJ0OWb6u9NPLuIwRVEil1YsH1xxKjSR/8pyFlUHLZzUWw+8xhuDZwiWY6vcYdnRyAwfWf4I
-	aRhe9YjuFG0QRHazcaSR7i6YWA1Vf1d89m85yDxCHhuTlNcyfIIF8wjyPnYHZvluDsw==
-X-Gm-Gg: AZFdTZc99bXxlCyWzpAy0PNbiPikOuBeuf9m0qQYWdznwr9XTAvFHTuING7FEKS8o4X
-	Tq6wGlmpXC0MlcwGf5TJa4DGyzsbiGAJLE+hx1BfHcIWzKLu99fN+JMATOu6r8C6CHN9W6jvrfI
-	KxEI4qqrAofpqANy47IA0ruZ7dQO5a5A6tRmT+XQI/yC+ngDCwEKAKMoNiHboiROF3A9QxRjn+V
-	cG3vpNXGxA/VscPDY6xNvHNsgUZjAuBWUhn2F+BHvxbpOFBIfsg1StUoMRZEteegNyCLbibGD1I
-	onEQpu+e3NDrkVvDM43L5PK5Kr+St/XTqFrxc039m+bQ1QyKSsQn8EyJCOmTN8KkE1Yljx9pdHB
-	sXjZl/Akb1E5Xkp0hS5wcM7IpGs08UHaACbp7jqEb3xZlxP62sZTzkT8Sd2Y3DX20oyhZndQozd
-	Pj644Rr6chbwpZKg==
-X-Received: by 2002:a05:600c:4f51:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bd9e0ddc31mr36005515e9.27.1797518379456;
-        Thu, 17 Dec 2026 06:39:39 -0800 (PST)
-X-Received: by 2002:a05:600c:4f51:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bd9e0ddc31mr36005315e9.27.1797518379094;
-        Thu, 17 Dec 2026 06:39:39 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327cc2sm12706197f8f.37.2026.12.17.06.39.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:39:38 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:39:36 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] sched/deadline: Use rd->online for DL affinity checks
-Message-ID: <ayP0KG3tCL6LPljs@jlelli-thinkpadt14gen4.remote.csb>
-References: <20261207144504.294612-1-keisuke.nishimura@inria.fr>
- <ayPi7bjXf-i_P5g1@jlelli-thinkpadt14gen4.remote.csb>
- <ec5386fc-11c5-406d-9669-7e38b80695db@inria.fr>
+        bh=NyMuX/RC9jkVbnE5pNQAcG1oTwBcrBgjybUI1F8Z24U=;
+        b=MBShrNdJGUbpxhzZmNnpnx/1PDUAW+Nbgk63IRTPjaiWtUVe6hUiQobr01hn0ME3pk
+         PvOKDKLNZzOOUoXJCOsHzG68InwnpkTn0k13rfpaS+bSXFGv01+eysKRG/0xGGIdAYWA
+         tBP1VOVzSgr7ZPkvKupa0a6JRvqEKwIgGMTclimM3XHLYcx1wlgprVrdFIy9tXMph44x
+         r2F+EO5CHVhX46MXVsjhdw02G7l7uxIRbukrbWwOMYLg6ei3F1qq0AxQUpWgdAXYdbbm
+         /3ke7XbIVEgs48xKZ4PfVjPA5/TDrSmFiTx4pI4umOxRquto+kXYWeoouEix3HSlsbNi
+         AOsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797518386; x=1798123186;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NyMuX/RC9jkVbnE5pNQAcG1oTwBcrBgjybUI1F8Z24U=;
+        b=Y/u/55NZCqTbw5xN6f9aLYDGkIVQTuDFcv6tj4DHjuOfRJyKCULLenO7RmTyK0OSO0
+         N115Hs4ZfhJsCstp8DIDg3EHqOuvdOSd7OeBhZfraJuN1hE8QJnEavByIwuwkHdnDDnO
+         DI/QGXmi1BU5HppUwET9TgrvPoDJelOZR0GFcJaxMbHh/vyy3xxhZWxg+oMqkhEq73YN
+         q4gW6R3/ejRVJIvwXUPFziDbp1h/2uOLS29q0qvtBZnV41fiEt2rBRgeLbYqIdJkMNpJ
+         K3AkqIoc2dBU278+zQIuUT6BkFfDAeBNEYVCjbCZvcPx3wJJcx9aG/xCw8K3UNCLOwxy
+         6awQ==
+X-Forwarded-Encrypted: i=1; AL+hErFMisrb1Scv4FdiipdIBZfHtcrw0zBo1QUb1B27B9LkO/FYxIlKFyiozvCSSAjwt0eXYMtCi3njr8IpjpY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcphNeMF/1vk1xukMFCTkytNtTN0lHy5IktmWMTLxBjCsrxfFD
+	HJ6YV2szdvxHW2nvEy0v5OPmWCjvXeLANNpd75sa9jUNRW7TmJShHUgXQjd2JkXhmEjJ/I53vVa
+	av9KBOxT2fy6TQg==
+X-Received: from wmbz2.prod.google.com ([2002:a05:600c:c082:b0:4bd:8165:d056])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:e552:b0:4bd:83e3:2db4 with SMTP id 5b1f17b1804b1-4bd9e0cc917mr30999925e9.18.1797518385678;
+ Thu, 17 Dec 2026 06:39:45 -0800 (PST)
+Date: Thu, 17 Dec 2026 14:39:44 +0000
+In-Reply-To: <20261216090127.GG2160990@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,35 +78,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ec5386fc-11c5-406d-9669-7e38b80695db@inria.fr>
+Mime-Version: 1.0
+References: <20261130130447.2225810-1-jpiecuch@google.com> <20261130130447.2225810-2-jpiecuch@google.com>
+ <20261216090127.GG2160990@noisy.programming.kicks-ass.net>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217143400.1425832-1-jpiecuch@google.com>
+Subject: Re: [PATCH v3 1/2] sched/core: Preserve WF_RQ_SELECTED across queued wakeups
+From: Kuba Piecuch <jpiecuch@google.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
+	Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>, sched-ext@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+On Wed, 16 Dec 2026 09:01, Peter Zijlstra wrote:
+> Can someone test if we get better code-gen when WF_MIGRATED and
+> WF_RQ_SELECTED are consecutive bits? I think it should be able to do all
+> this with a few less bitops, but who knows.
 
-On 17/12/26 14:43, Keisuke Nishimura wrote:
-> Hello Juri and Mathieu,
-> 
-> Thanks for the review. Your points (and Sashiko's findings) make sense to
-> me, and I am happy to have the fix included in Mathieu's series.
-> 
-> Is there anything I should do on my side?
+I tested on sched_ext/for-7.5 (defconfig) with GCC 12.5-15.2 and Clang
+19.1/21.1 on x86_64, plus Clang 21.1 on arm64 and riscv64.
+__ttwu_queue_wakelist() was inlined into ttwu_queue_wakelist() in all
+builds.
 
-Yes, a v2 please, on the current base, with the changes from my
-previous reply: test rd->span & cpu_active_mask instead of rd->online,
-keep failing when that set is empty (the sleeping task on an offline
-CPU), and update the changelog and the comments. Mathieu can then
-adapt it to his series when he picks it up.
+Making WF_MIGRATED and WF_RQ_SELECTED consecutive by swapping
+WF_RQ_SELECTED (0x80 -> 0x40) and WF_CURRENT_CPU (0x40 -> 0x80) gives
+the full win on Clang, dropping both sched_ttwu_pending() and
+ttwu_queue_wakelist() back to pre-patch instruction counts. GCC does not
+fold either site on its own and slightly regresses ttwu_queue_wakelist().
+Replacing the two :1 bitfields with a single 2-bit sched_wake_flags
+field plus FIELD_GET()/FIELD_PREP() gets the full win on GCC too.
 
-The first commit of [1] has deadline_bw_test cases for it:
-hotplug_isolated checks your isolated partition case, and
-hotplug_sleeper_pinned the sleeping task Sashiko found. They could go
-with the fix.
+Below are the deltas for both functions (instructions / bytes, excluding
+alignment NOPs). "swap" swaps WF_RQ_SELECTED and WF_CURRENT_CPU with the
+C code unchanged; "2-bit" uses sched_wake_flags:2 with
+FIELD_GET()/FIELD_PREP():
 
-(Mathieu was dropped from Cc, adding him back.)
+                          sched_ttwu_pending    ttwu_queue_wakelist
+                          swap       2-bit      swap       2-bit
+  x86_64 GCC 12.5/13.4    +0 /  +0B  -5 / -15B  +1 /  +3B  -5 / -14B
+  x86_64 GCC 14.3         +0 /  -1B  -5 / -17B  +2 /  +6B  -4 /  -9B
+  x86_64 GCC 15.2         +0 /  -1B  -5 / -18B  +2 /  +5B  -4 / -14B
+  x86_64 Clang 19.1/21.1  -4 / -11B  -4 / -11B  -4 / -16B  -4 / -17B
+  arm64 Clang 21.1        -2 /  -8B  -2 /  -8B  -4 / -16B  -4 / -16B
+  riscv64 Clang 21.1      -3 /  -8B  -3 /  -8B  -3 /  -8B  -3 /  -8B
+
+With "2-bit", both functions match pre-patch size and instruction count in
+every build tested (the 1B difference on x86_64 Clang vs "swap" is just
+a REX prefix on the store).
+
+- Clang: "swap" collapses the flag extraction/packing at both sites to a
+  single shift+mask on x86_64, and to single ubfiz/bfxil instructions on
+  arm64 (down from 3 and 5 bitops). This relies on WF_MIGRATED being the
+  lower bit (matching LE bitfield order); reversing them prevents
+  folding.
+
+- GCC: "swap" does not fold the two :1 bitfields (the -1B on GCC 14/15
+  is just 'or $0x80,%sil' -> 'or $0x40,%esi'). Moving WF_RQ_SELECTED off
+  bit 7 also drops an 8-bit 'shr $7' (which needed no 'and $1'), causing
+  the +1..2 insn growth in ttwu_queue_wakelist(). Putting the pair at
+  0x40/0x80 instead (WF_CURRENT_CPU=0x20) leaves GCC at +0 / +0B while
+  still folding on Clang.
+
+- Other functions in kernel/sched/{core,fair,build_utility}.o: moving
+  WF_RQ_SELECTED to 0x40 and WF_CURRENT_CPU to 0x80 also shrinks x86_64
+  ttwu_do_activate() by 2B (GCC and Clang), try_to_wake_up() by 3B
+  (Clang), and select_task_rq_fair() by 1B (Clang); other changes are
+  same-size immediate updates.
+
+I can send a follow-up patch if you'd like -- either reordering the
+flags (WF_CURRENT_CPU=0x20, WF_MIGRATED=0x40, WF_RQ_SELECTED=0x80), or
+switching to a 2-bit field with FIELD_GET()/FIELD_PREP()
+(WF_MIGRATED=0x20, WF_RQ_SELECTED=0x40, WF_CURRENT_CPU=0x80).
 
 Thanks,
-Juri
+Kuba
 
-1 - https://github.com/jlelli/linux/commits/tests/dl-offline
+--
+
+AI transparency note: An AI agent drafted this email and ran the
+experiments, with independent verification of the results by another
+agent. I revised it manually.
