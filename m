@@ -1,62 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797482980;
-	b=H8tdY91pEGIsewCbSl5CaIWSsfCAYMWzsVaXA+tjAbVozqG0q4f74Sz3dh2bFEfZcsa4
-	 QXI+H5BgnAp2MXSGuAFWbyHBxRSLQKSQXuvU3PmkgfQDx0RT+9jo+RH2F4hhicbV9/245
-	 IEJ+xZnte1Bg2ukzli/H/HUTxFzoESYAYFM4QvG06I+Eqwc+Qq0TL4Ncn8OzenoA4loke
-	 n9bPceArCpRz7RFDEXGWUz2OOCzGSbIWz8wssEp3JZpFy1DbLWEM2rNjpeQWHM2maY2I0
-	 CBpCokyewMU2IL3abyw7dxv0dtUx6b/iuseOYQSEvb2jVFe9IZQShuqGdmjOPUiXZrw==
+	t=1797483023;
+	b=CJz3H1ja3gKgVEl/+toeM7SIkFgRNIK9NmjqLL0i1A3/A3mNCswhj+26QN/k0I5IAoPW
+	 1M5CR+z8C7tmcnkVG++FRzOYHtnbBZyvb0LYiI3bbJJmqlundhNbgpgjfUZ0wiW1F8r2R
+	 ENZEG2OogN1gruAay7WX6v+zz9/fTa86QTT2O5/R6B/dZsMec6pZJGBmWtVVzSo9yGIhT
+	 9yXFHwnFrXW985dGDCxT7o2SOMUreuqWeqf88i84g1pont9aTDqJeU0mSPj1sFwOjobq5
+	 /YfPR21BN+5UfOzmsuRdCSm1UrVpZOe5ROOm3MfOiVghmnDtppjs2GnYCrwd7Z4izbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797482980;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=qgLXpAObxPY22S1v5cxoFhbJPOZA1rPoZpTqZG8WOXQ=;
-	b=UD/0buKyYADJbImt8iAWXUT0y0lp/8CLVal88w7K8TmzFFRFYpzX/xJ8AJcf1TXG6PcW
-	 JgAS/fTKeHPfocyQPT6ZC19Jtrg99rOJhH6Eklt3WScbKHgj8mUnj0YnJONSH2DqD03zh
-	 uovSAaSUcaBTPsgiaXgHGitJua1z6v1nkOdsmZedTBUzwkfm8fXrHhZhf7Ul53x+tEoCR
-	 oGtq4AjJquGtZjVDx1D5j9CPXeyPEyp1amWPnMePAMpy6sI8NXXi0gsv8YtpFo9aoo0fa
-	 g+lzdDeCkAp3EQjtby8q29h+Issv6ePBorAtbXUY29DAXICbtueWMQIlRYzb8nkvnYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797483023;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=l3A29F/vWnMAUbJQ/zQVdAPX8fhbsZwzbF3iTlKl0bc=;
+	b=jf2ruy8NcreDQj+8Gu+lclH/RNXpPuInSDCySB8aLkIeTnWvhsJ33ie4K2InLCvRHqHY
+	 vEKeUpWu1lxXbIk7WarH46eI4sNSi2HrUIWd6POxU3hNYlCqmWcu8GGF33Ftdg5tSpaCi
+	 IJndLfWL5Hv5ur4FWfKizbxz+6hfLv0QIwl3O6Dgipu8W1f+MvYJBMAUHsOoovKp4e3TB
+	 yaNQAh0oV4NLnkKd+Tnxk8Y5Ae0gNwV+RYrubn5vaBR8ZmZtvBAJCyB7j5ncq20JhSANB
+	 B/sTE+obEe42M+5Kyxbm/vAxrDdFY8UcH6q8LLkQQkpZ/HM8THbKjrLr428TRG0Y5CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iC83QndF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=VooDOtX3;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43583606A31D;
-	Thu, 17 Dec 2026 04:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2C9606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B2C9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iC83QndF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BECE1F01564;
-	Thu, 17 Dec 2026 04:49:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797482979;
-	bh=qgLXpAObxPY22S1v5cxoFhbJPOZA1rPoZpTqZG8WOXQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iC83QndFX1tU52Y1AendFnx/HxKn0P8nq3VlQv04xo0rmruT+hPI0sW7lyLfO2wXf
-	 RKm6YNULVSggP5zmbQ+v5RqkKsUhAWBq9nj+7myvxMHtQiJnnWS+ANU9f0FAFtCIiz
-	 89IIk2YhPKpOHxxKG3WhRJFpMGcJkr7EnXLoVIkAsGoAHuSB42A4Qei5Gaafrb6I2Q
-	 dWwYjRpo1GXu5FLZK8prcDNLr99iuVhzjqLpYVb41nWx4GYsDju9lASnQqbEaV6A2G
-	 nCvuOjmQAGIENPEFWspGdtm+qXDRWRZIeJsge9LAfQtL7GYYT3QG32JHkR+4r5Yqsy
-	 RpwNNF2j9Xt2A==
-Date: Wed, 16 Dec 2026 20:49:38 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: Re: [PATCH v7 20/29] perf dso: Reuse resolved binary_type in unwind
- and intel-pt
-Message-ID: <ayNp4g674DqYt6G0@google.com>
-References: <20261216210357.1287996-1-namhyung@kernel.org>
- <20261216210357.1287996-21-namhyung@kernel.org>
- <CAP-5=fVFrrdh_Kas2wUmmVimdFqT9Y1fVfPvjYtDwcuaCFUBsA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=VooDOtX3
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38699cf08dfso443363eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:50:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1797483022; x=1798087822; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=l3A29F/vWnMAUbJQ/zQVdAPX8fhbsZwzbF3iTlKl0bc=;
+        b=VooDOtX3SslDoFw3WR5RTP0ItA/WVGI414fZNEgwYmC6zXuX5kUbaVdTR7llmmP8Ms
+         aifWl1yqPrwPtyjjZ0BqKDkE/769nAuOZlh1kXZfEIssPqFeNfdRkxsggucULNErGnxA
+         l7TvwWG7dcg17sORpUvLJIbWQpP/CF9lO7HSGF9QLw75skidtenBSDxdRYF9+nj2sMj8
+         +lGgI9uS1KCQA0VXKhIk+enXh+E7hLgfradOYVCiLA9HM8M9xbtjLvdE5RF387XHjBrp
+         uHuwyZkbSOLaL491ervvGQ9YEfvN7qsxDRgaqXAJCzxBldo+IP6KtnLKguDFxRdi9Xw9
+         KfGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797483022; x=1798087822;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=l3A29F/vWnMAUbJQ/zQVdAPX8fhbsZwzbF3iTlKl0bc=;
+        b=t/bLiIQMkv2wXtRn4Im5PIK3yd5J5JLLgZ1fnWAxKe+eWuTS1dl5djeVc2eYJ2zp4z
+         0rw2RxmML8BXpS3HpeOK7ngR3xbhstcJfkw4XnRbqjx1Ud5/HYEA9qOBvejzNguILNvi
+         qI3keOuFtbKAT8ZYexkjlyXnvC6t0mRxYD0eYRMURPTsRS5neQuGhvSoWbMkOwfgn6lI
+         g3RqFL1cDUKnE/lnI0KPrPfWoTX17USfOi4YVLCGrxxuXSB3pJvkGKpSV2VWCaIb/w6T
+         hRN/gsMRK+n85ZpEPEnqzp0ZXafCmbuBI3RXoEk7i3n3DfPTRzkWh+eECayM6qcWIt9o
+         B+bA==
+X-Forwarded-Encrypted: i=1; AL+hErHDqV/HNSUafUDbXNWfrnq0cp6twRVbsYlcRq0FokSwmw0zWrqc//RfNI2doebOL6FjXyNRwW5dT5kHzrs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHHH36ZTJVk5GqKW6LBWqxvJh1ApUFYNUnR9K+idrNwbC+DpLv
+	HbD1LNSjwK3KFczlBBJ/AtegArjJ0ws/zJuYf9Affv2Uir/UmJyF5ifYpFMSYFY0NO4=
+X-Gm-Gg: AZFdTZdc+vfLK8o7f82KqY/l0Tq9Re9BKSOZcLCek+G3GqhGyvprBLEMobuSBILZTfM
+	zJRL3rLEF7S64rDakEnHFtB8VJglIl+0m/Awyox0vQJBm7pwLVZdCAHVeUtx2VxSTvkpBYeU2SM
+	wRqKLF4Clx/MKWWgZI06Ms5Gzb4dSOfC5ikxXGIWIUs9N069s/PR5subnnc2o46+XT5Ka1FK1kt
+	aSpRAoaVgUs9k8BYxK9UeFghHcOqqd9yazhUHFJhbgw2jm0hYmB2wCIOFK5LmAVGG9r6GaUCjDU
+	JdU/5P2zaEgCy+gBmPmloroggiHO2ApEYYTcQVAsUODkLNSyNBwDObbz49eK4bd95ZX1iNY6xeA
+	z1pvJru7z9QMajOIQ3TyDEfCiqXfnFGcsQM1Gu2AsGhb91QGiXIJiBZAghYg+mbqXhCQqZylBN9
+	cNpaQVDRGGcdKJ7gC01ilCZOhUz5+3Qaa65/uPgsufMOVyLJw1VX6iCw8EQwWRpgD1FgxI1cRQU
+	BolkcD4ixVt6Z0KGbC9ZvunIxu7oD0hBg5qsFerjRB9K031MwP4mE9mBImZO2oykzkvsPbVOxZz
+	6LOFKoZON4JW3GeqBQZUI0qh7a+uJNcjlKJblyYH79FztvpdIkXyHBJlkgDfDULn0yLXQCs=
+X-Received: by 2002:a05:693c:23c9:b0:386:c6dd:261e with SMTP id 5a478bee46e88-38a725faf7bmr614558eec.19.1797483022146;
+        Wed, 16 Dec 2026 20:50:22 -0800 (PST)
+Received: from sw07.internal.sifive.com ([4.53.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a414b0710sm16450212eec.0.2026.12.16.20.50.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 20:50:21 -0800 (PST)
+From: Yong-Xuan Wang <yongxuan.wang@sifive.com>
+Date: Wed, 16 Dec 2026 20:50:18 -0800
+Subject: [PATCH] riscv: remove --no-relax from LDFLAGS_vmlinux
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,52 +91,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fVFrrdh_Kas2wUmmVimdFqT9Y1fVfPvjYtDwcuaCFUBsA@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-rm-no-relax-v1-1-3cae68797270@sifive.com>
+X-B4-Tracking: v=1; b=H4sIAAlqI2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Mz3aJc3bx83aLUnMQK3SRTA6MUc8MUY5PkRCWgjoKi1LTMCrBp0bE
+ QfnFpUlZqcgnICKXaWgBBNAf+bwAAAA==
+X-Change-ID: 20261216-rm-no-relax-b502d71d34ca
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
+Cc: greentime.hu@sifive.com, vincent.chen@sifive.com, zong.li@sifive.com, 
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Yong-Xuan Wang <yongxuan.wang@sifive.com>, 
+ Craig Chen <craig.chen@sifive.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797483019; l=912;
+ i=yongxuan.wang@sifive.com; s=20260424; h=from:subject:message-id;
+ bh=1kuHDWr3QmsYUbDWh86lW8yGAnNkm2A5xgo5s6qMom8=;
+ b=otlnvDcUZcd7rVPRNnFtmIUvgJCddc/dgOKuXOebQvYKEWHEmMZVkLXBtILFDtWE61t3zmB0f
+ zTvE7Vip2yKDAOnbJBTWMdV326u1cC1DGiKbyHXxOpQu+jir1CrC+5Q
+X-Developer-Key: i=yongxuan.wang@sifive.com; a=ed25519;
+ pk=+8NCHB1ZJvZthQAmZspOAaqjo+/snaW8mFSiDx45HxY=
 
-On Wed, Dec 16, 2026 at 07:46:50PM -0800, Ian Rogers wrote:
-> On Wed, Dec 16, 2026 at 1:04 PM Namhyung Kim <namhyung@kernel.org> wrote:
-> >
-> > In __libunwind__find_proc_info(), resolve binary_type once via
-> > dso__find_binary_type() and pass it to read_unwind_spec_eh_frame(),
-> > unwind_spec_ehframe(), and read_unwind_spec_debug_frame() instead of
-> > calling dso__find_binary_type() repeatedly.
-> >
-> > In intel_pt_cache_size(), intel_pt_cache_add() runs after map__load()
-> > and dso__find_binary_type() have resolved binary_type, so read
-> > dso__binary_type() directly instead of re-checking
-> > dso__bintype_searched() via dso__find_binary_type().
-> >
-> > Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-> > Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-> > ---
-> >  tools/perf/util/intel-pt.c         |  3 ++-
-> >  tools/perf/util/unwind-libunwind.c | 27 +++++++++++++++++----------
-> >  2 files changed, 19 insertions(+), 11 deletions(-)
-> >
-> > diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
-> > index a7da72f79563786f..44ab9eb7e489b960 100644
-> > --- a/tools/perf/util/intel-pt.c
-> > +++ b/tools/perf/util/intel-pt.c
-> > @@ -585,7 +585,8 @@ static unsigned int intel_pt_cache_size(struct dso *dso,
-> >  {
-> >         off_t size;
-> >
-> > -       size = dso__data_size(dso, machine, dso__find_binary_type(dso));
-> > +       /* intel_pt_cache_add() runs after map__load() and dso__find_binary_type(). */
-> > +       size = dso__data_size(dso, machine, dso__binary_type(dso));
-> 
-> So we're changing dso__find_binary_type to dso__binary_type, why not
-> just lazily compute the binary type? What happens when there is >1
-> binary type?
+--no-relax was originally added to support MCOUNT-based ftrace,
+which required disabling linker relaxation.
 
-dso__binary_type() is cheaper than dso__find_binary_type() and we know
-it's already computed at this point.
+Since riscv ftrace now uses PATCHABLE_FUNCTION_ENTRY instead,
+this flag is no longer needed and can be removed.
 
-Again, this is specific to *binary* type... sorry for the confusion.
+Signed-off-by: Yong-Xuan Wang <yongxuan.wang@sifive.com>
+Signed-off-by: Craig Chen <craig.chen@sifive.com>
+---
+base-commit: 52318cf0fa6e095371c3a93715fb7634ce71ac46
+---
+ arch/riscv/Makefile | 1 -
+ 1 file changed, 1 deletion(-)
 
-Thanks,
-Namhyung
+diff --git a/arch/riscv/Makefile b/arch/riscv/Makefile
+index 44f5a439741a..f69303e4b90c 100644
+--- a/arch/riscv/Makefile
++++ b/arch/riscv/Makefile
+@@ -12,7 +12,6 @@ ifeq ($(CONFIG_RELOCATABLE),y)
+ 	KBUILD_CFLAGS += -fPIE
+ endif
+ ifeq ($(CONFIG_DYNAMIC_FTRACE),y)
+-	LDFLAGS_vmlinux += --no-relax
+ 	KBUILD_CPPFLAGS += -DCC_USING_PATCHABLE_FUNCTION_ENTRY
+ ifeq ($(CONFIG_RISCV_ISA_C),y)
+ 	CC_FLAGS_FTRACE := -fpatchable-function-entry=8,4
+
+
 
