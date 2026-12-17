@@ -1,117 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797479142;
-	b=B9gcnzNIr9xzndcddqcwOwTKXeCJJirwEHCe77po8n1Q3FBXb0E/atX//x5V2briOUxg
-	 bDYp69/Q9SS6TuZNr/Dz55B++gt2O5lcglXOnX960F0kkfvRS1A2eQbyX7upgQt4rfUbb
-	 rflCuOdkmuhvieI0plKMVRg8wVcRY+ZbJ5FoLB+9UGRwqm04CBcQctxDd3nstp4nQWHQ3
-	 lGybBTphKpN6psT41zDTqWs3dGYmWwIwi/LVEtlPPhJXSIu7BHfk1JK0Hn3m4my0S4DXr
-	 xDqwcr0TZ3jjaCYrAiJCOxjob7yj52LfAxwqV9bePl/V5EabFw6FAfv/wTlKkFapFMA==
+	t=1797479210;
+	b=EtSV/QBJ52l3ZcoHT18cIXmou+aWAYL6PQ1YRgeZjnND7k9Q2HkVV3MoJq7vtjEOnMX1
+	 LWKPuTOmqOFeM/eWP7fDsyVehTyQ++tMlXjbTmYiLxw2dzoWkXVFR9qql1V9CNjT9doRd
+	 CyHZDVHXoE3xJt/G1NV0dSjhOfZfpaHOaDfvA0B3R/PQxGOawRgptv7lz/XJhC7dYGkCO
+	 eUHEq5z/CkJzKZ7s1BWxMNj5ukS0XutsabKJ6nsaJRtrIfqarIgNmPn7rJ2tQ6qLMd8Kh
+	 Frj2LKgHzq6kCqndTAPOPbEOjqCBcCUoTJP0B6VP39AaJRSLGTJisaCMgd5vQGLBpyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479142;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=BIEXBPexfLOowqZH+GIJsp9o1gfD7FBIc31bmJAnHsg=;
-	b=K6PXOt5t2w7QGcb70f5GDhoSnA/BSAnVWI3BRUMZvEEM5EWbxpmPhDTiBe0htDsJdX7M
-	 nMTI2BPCWhKif2c0sW/+iL7xsI9cFW9YbfoZdSQuJ83SSGoP3zJHiww66VOcVhoAm1v7u
-	 O9iyokAi2QRU5/L+C1zbzt6vDTW3xhEaB2HfDCiLZ42Z/pleHHC5oawCZnzhBrMhQa4K/
-	 d6Dx+SXVkhtgIdWYcnlvpu0/o11aXofcBieaO7P458t8Jx/Y1JsrQChBpJCfeI70MqKNV
-	 +EB8sCNCYwhSXZd9p+pN/d5JVwn1SEtRv2vIbYfSO0QaRJIXZUbv8D8lJ9mWAsOGoBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797479210;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=usilsKtMYjzB1spnZOYcGvlgavGJUClNX8jj9zMKvNI=;
+	b=CAWmDbsgP8YC2D/Q31AOqFmzqP+MTMM0fruN5GCTsBZtSDp3UIl683kmmvTSJrHA6Inm
+	 ANUg4whNYu6ihgTEuxLLlAJhputYKu5uIo7RcUepKGNqs4DIueO0IY+856B65yWQ6pidq
+	 sfz/RsgfcdD7nFIUBu78Y17v1tpCYt+D1mMaR08hGdy8ILAQhJdrc0Jf2/DVaXKH0q5iO
+	 BcjKoAnJSu95/Wa5m5SCZYYqSOJSSXsW7xchM3jvQPPR0uLLj/gPUHwF1oUUZvVH1UwdA
+	 3O8emwWPanF8ANyksqv3tRe/5u8PQy/MTEpf+wSBNEqS4BH43ORbnsxpw8A88mrpoUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BCAENsGf;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gYPhRYJs;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o5Q9C2zC;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A80606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A80606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579D7606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:46:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 579D7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BCAENsGf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gYPhRYJs
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3b09p2231260
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:45:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=BIEXBPexfLOowqZH+GIJsp9o1gfD7FBIc31
-	bmJAnHsg=; b=BCAENsGfrdUkZrpvQlOgBkX8OQc4BE8X9VHBYmexqDFNT4k/BdY
-	dA7xoaaN/q4E65kASFqpz1Zwnf9G/mgFuDSWj9R/PhvR1Gf4mO0GsuJPle2LFbOt
-	UW0yzMo2dbnCEOkdj437AUC9RPnUdiVeCVFsN06+JsDnSHlFzq519+flQKskKewD
-	qrBMcA0LUrKIEs5QKIi+maqrn4ujZ9CSPpaZYbiI/+7X25Z/zTpkITl4XbEotTzj
-	qep1R0+9Dim8C96t+poPa9kj6/GVsY9LYbEM0sWl6/XsZ8A/DrruAXcYLbT8MBLM
-	jRr1gkaOJQqQtYLaxIcF2tU7KCax1awfn7Q==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscsutk7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 03:45:40 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33713e5e6daso364870eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:45:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o5Q9C2zC
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-38753d0732aso62729eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:46:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797479140; x=1798083940; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797479209; x=1798084009; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BIEXBPexfLOowqZH+GIJsp9o1gfD7FBIc31bmJAnHsg=;
-        b=gYPhRYJsMYqGPnsF0H5Sd+L4yqiLnJcxP71QdPzPk7YFwIWNVaG9fEMeLSBZdnKCS7
-         mCgiQIptLumM+8VvcJL01B3bv7tSX83DxST2cqFLapMlOD5sBOmAJkukNrb6oyjdPNo5
-         LWZSISoS/Ncy5VQYJrpnWlbjHApdYor4+Ttnc6OKdGJs5CUrSo4gNcupt/RXbmLZUGrP
-         yMDWXul4TZGaIdfCE3RQ98Oumqxc4pD9oLYZ4x8Zcp61wxb5vXhW82K8lmU4gS587p8R
-         OnsnuxntZYVQUSqTd6R57s2NqhgoGdQ5VNZKYUCRQApQmZYvqR66+IGHH5QYdqFvSzIh
-         yvOQ==
+        bh=usilsKtMYjzB1spnZOYcGvlgavGJUClNX8jj9zMKvNI=;
+        b=o5Q9C2zCppl/PXRN229jd60gxIW6Fwppnn185p0TtLntXwD7QehcVpXY7qbesDTQDY
+         Dyy2j+TXnQ5pmBJLOrT204GkUglNqMzL1Nx/QlB4JxXKhTUm/C6pXO/dcTCSea3EN/u8
+         llYYrDunjqEo67yNdt8X/7VQZfAgxZd2V0ODxfDipPE8KbM+TbYkD6Bza3spPzjm9nqG
+         M/BrB7eVA2+SV3U4OpnydkdVqPset5EkQ3JvsizjyUzuZWeYl2RahPJHCL12oDnaUVZ2
+         +m7tt+X019JQXLSaL4UQoFVLUlMj3c4ssXYJy9oaaIt4UZ6waozM7MU6ZKuljW3epg/Q
+         TPDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797479140; x=1798083940;
+        d=1e100.net; s=20260707; t=1797479209; x=1798084009;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BIEXBPexfLOowqZH+GIJsp9o1gfD7FBIc31bmJAnHsg=;
-        b=CQkJp7nm/WV+jR3Pd8NvXWepRTje55lOXdGBbnbdH4+bnS09bR5ovPlVlLDL79oGR1
-         4wrGdeq8dtHKGUfFRQJrxEg2lNGHGzPaZQ/N3h//SU/eZ3BU1u9X+zL+y6Df15fANiyn
-         Sqrsn0TfQqJ5GVn3IhRfzel79tLtVXuKQzYemmN+zHwMqeNODARXW8TtzWqthzshGLRY
-         rdn4PGWtCOeWu0QTS04zkdZlNFad4953QbGRsidxCwID0iyD79VJzjYH3fUkzao2n0Jw
-         Lc5yiq5Qtmj7o9WDpFtgwrmqABl6kBQPJKxWxBNrlp+1173J+ERyIgafjlZwbwTMcGxu
-         VbcQ==
-X-Forwarded-Encrypted: i=1; AL+hErHaMjRyzRRiJmJ9yAVzcEk6oEUnAPxz0aWBIzcGDYjgofKIkPv3/XEBBbVJOMnNhkajwuXMN9AiCQnNwnk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6eIKTu1yTKhbkN7NbRsa70s6tRhrzYq9Ywq3MCfejd8tWZV4b
-	Xd+mkUFM7qNyfimUh/HWavT8Bz3RjoE9jPfNbPowNdAqbPIYFUZQJ9+71EGUwKDyh4A9V1S4EnD
-	mxMn3iYvNiOb7AcpwiI6qAWTkl1X/B8H2t2hoZsPy+YHATaWt5szasV6MFM6BUm9LNh4=
-X-Gm-Gg: AZFdTZcBJSRjL8okSERuhnBSDyfVKefgZeTtZTwP/RzBl4f9uTVRuLQTIngTibXQPY/
-	IXifXFnx/T18+yTxFz2bnXGqlnR/q24h/itPJv0efMpgyvJ1dxlYIFpQHn4sTxfAC0KNc/j5+FJ
-	ntucG1acxDseRRnUoP7GoZEZRHJ+h1xpAiIyJtTKezoA2vrgd4OV6xPnMsm6x95JZp9w0TySXmV
-	UGieM86GGbRo1AXHKsLwJeu55IBVN8J5BQhhmjrr7+II9qlyaGU2xwGKCnzpL0jgwJmeigMnLgZ
-	z7V9PksTLYLZSRakegoAdQxWVcOY0T9n1x4RqpyRFD/cLYLlCPrTcGwI1/HeZnUXsLAwGj/Z99R
-	dmGw0Ou95IhiTqbvGI4+6m3/7bvGXk4xmM656VCpnN+u+tOXGvYo9lH0wQMXViKTrN8a1Kjb1HP
-	G4h9gEs5o0MZdr0lAD1JKW18i/A7memaNUuqvJ02uZENE=
-X-Received: by 2002:a05:7022:b197:20b0:14a:d8fe:3390 with SMTP id a92af1059eb24-1bc0c2fa250mr441814c88.32.1797479140037;
-        Wed, 16 Dec 2026 19:45:40 -0800 (PST)
-X-Received: by 2002:a05:7022:b197:20b0:14a:d8fe:3390 with SMTP id a92af1059eb24-1bc0c2fa250mr441797c88.32.1797479139501;
-        Wed, 16 Dec 2026 19:45:39 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm15262244c88.1.2026.12.16.19.45.35
+        bh=usilsKtMYjzB1spnZOYcGvlgavGJUClNX8jj9zMKvNI=;
+        b=Cf8nDL3cV/c2ZfTLBN6/niHU8yFKenbqt0vG0KN7+dcEWmEva6OybKY5FjpqiK/6Gh
+         DfBvrHqpyPgHe3vQcHmKDhwu99vWAaI4RUqIfypXiRKKGfMD1Wm6plrbVrNwuleXf4dm
+         jmrLRNunNn7FfMpazK57dNMUtBIz7hhA2T7nq0jIjYeQ5Xgb6OrKZOxNWL2hut0ab9RU
+         KYUS/Afk6BaBSPhdumSuDNwHR3clkEemkX75sT88I5OzQMAizyf+iiPVIPy74qy4BIxg
+         njiUHVDdYMEg5Qbmem7/+zoZ632xLJRjJptGZ2E7E2CzyXBUhATrcJCcqcy40aMeo52O
+         gwjg==
+X-Forwarded-Encrypted: i=1; AL+hErEzSfQ6e4ocHNJgoP7N/82IeStj/6hBAKq3egxajIHKUNOXTJP/DBwpQHX439hRdoA5d4oxTkmfsjn57jQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVAX2TomNBv8OxPKFwRQYlLYFmRZLwabbMXWqZ99jdYiYsUZCK
+	afGJioBpFj5p2nq4OiZ/01X2S1qfJAfyX/ptqHnvXTCGTpZ6TCcGTuRU
+X-Gm-Gg: AZFdTZd3CiGe7kYaeDZ7bsD8UqEb96vmoWHjoisWV07ubVJ1tAiGQT+9+7vCpcA2+in
+	1B0f8vhHNrwP1P8ygFmPesUYH7DssD4Ujx25lmVlq7rWU7UdtI9lMi/mCV3f7kTQMEn8ZLXrgCq
+	b4NLKli/muP8r6RP34iLkI83YKe+2F2mcAthtf26NHU46Kl1W/g1aGdGD/PMyEqqFB/nWT/+Whk
+	JkDOy4bEMgbvMK+uDAHJIDU8sntCZj/YHqumLKdHZp2gX/BmIlLF1uglHSLfCFyvuWSX3wtlqA1
+	IUVbFdvXzjCHGUwmFXwQyPH8P6T87JGjj10JE5CNWEuOH/NDlM9beDKIR/cc/YNWfArhyFKFGy4
+	XrgEPD4Px1eDh5pxptGNdbSXGxceyXEEmN79msdJzmKynh/ULzqAZa/ZZDdPII7Ook4QjvONJXz
+	0PJlJEsXrYtxplyvW+9/c+Twz1jCnSCWleJ/4a9NJG4BlMTJsp7Ed2a4NWkXhTzWdl+9UBP6L4T
+	P2gWXmpdGC6pR0MTSC4g7xeD3OEEJ1Avuyw2nu/a3leuB7Jabt8ACZjLos9zVky+NfHO0MTWdoD
+	kgxHVEdxwidryN51n2kXQLiFnf7ERrLq+Xz6YURGztlVFw==
+X-Received: by 2002:a05:701a:815d:10b0:1bb:f3a1:f542 with SMTP id a92af1059eb24-1bc0a6fb7b7mr476647c88.14.1797479209245;
+        Wed, 16 Dec 2026 19:46:49 -0800 (PST)
+Received: from MS-A2.. ([38.71.27.225])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78418aec6sm15485425c88.4.2026.12.16.19.46.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:45:38 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>, stable@vger.kernel.org
-Subject: [PATCH] pinctrl: qcom: lpass-lpi: Keep the LPASS votes while pins are in use
-Date: Thu, 17 Dec 2026 11:45:27 +0800
-Message-ID: <20261217034527.259113-1-shengchao.guo@oss.qualcomm.com>
+        Wed, 16 Dec 2026 19:46:48 -0800 (PST)
+From: Li Ruijian <li.richking@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] fixp-arith: Keep the 16-bit negative peak in range
+Date: Thu, 17 Dec 2026 11:46:40 +0800
+Message-ID: <20261217034640.4138679-1-li.richking@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -123,122 +98,63 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b235ae5 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=Sa0itzCnNq9i3QZJeSoA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-GUID: VFrvc8lXK0mHIxbNU7Jl10b1jAAqQBXM
-X-Proofpoint-ORIG-GUID: VFrvc8lXK0mHIxbNU7Jl10b1jAAqQBXM
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAxNCBTYWx0ZWRfX/Vvzl+ay5oS2
- QDe7odiPy872U5BgwtA7ubxEaFqa0AcV+MtIac3G8ZlkQiLDf3JPhQlUg9CvHcaKlT2/X5VuLmK
- BSj+LFz3xj3FhQVPz2WS4iR2Suc9Erc8H42EboE5ixtK+jDcjIouS4Lbs3i+MrHab2w9H5/mJx4
- VwO66V2xqM4m51Gnkzs9gSgI8fZzkT9RnhBlH+PFHzMMKMH1/a/jDik1InWVJC1DS7mmOQSWmMZ
- i/nL4oLGnjz8zVxyBvudV6xmY122ZMKie5SEEqwsZtMk+NKAOwMAxbJlxfVJtGo6B4/nnzgdSKF
- GAw+/DnSBIuk+uvygVzzdaGT9gVbX2nvQ5DRokaq+zlBx+EBeuulgwGqP2DtTAc44qhINuKPnyS
- /nFqrp/fGvg6dkZEqOBaU0GYu2FeU44pZH1nW4f9PXIZlTBJhWr8f9QFWmoMsKU+cFHmgjpkPXV
- 5hJDrfv3GQUL6Bin4Uw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAxNCBTYWx0ZWRfX+H2dF76TgAVt
- TlkKnYai/nQ2PLJjGmyKyNXoqW5Cgbx75+/Cs4LU+Dw2yHNmqyfWIIRZEwyP/IslYdIrxFwc9NA
- g+Q8evrdjfq2I8PvAHiInID1iwSxNNU=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
- bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170014
 
-Since commit b719ede389d8 ("pinctrl: qcom: lpass-lpi: Switch to PM clock
-framework for runtime PM"), the pin controller drops its LPASS clock
-votes whenever it is runtime idle. Its consumers being idle doesn't mean
-that its pins aren't needed: an idle SoundWire controller stops its bus
-clock, but expects the peripherals on the bus to keep their state.
+fixp_sin32() returns values in [-0x7fffffff, 0x7fffffff], where every
+non-zero entry in sin_table[] has non-zero low 16 bits. Using an
+arithmetic right shift by 16 rounds negative values toward negative
+infinity, biasing all non-zero negative angles by -1 and pushing
+fixp_sin16(-90) and fixp_cos16(180) to -32768, outside the documented
+[-0x7fff, 0x7fff] range.
 
-On the Lenovo Yoga Slim 7x, the SD_N lines and the SoundWire clock and
-data lines of the four WSA884x amplifiers are LPI pins. Once the pin
-controller has runtime suspended, the amplifiers are found reset at the
-next clock stop exit, with their device numbers lost. Enumerating them
-again doesn't always succeed, and when it fails, the speakers stay
-silent until the next reboot. Keeping the pin controller runtime active
-avoids this.
+Beyond breaking the documented symmetry, returning -32768 causes 16-bit
+signed overflow in callers that negate or scale full-scale forces, such
+as ff-memless and hidpp_ff_upload_effect() in hid-logitech-hidpp (where
+(-32768 * -32768) >> 15 produces 0x8000 and wraps to -32768 in s16).
 
-Hold a runtime PM reference from when a pin is first muxed or configured
-until the driver is removed, so that a board using LPI pins keeps the
-votes as it did before that commit, while one that doesn't use them
-can still drop them. System sleep still forces the pin controller to
-suspend.
+Use signed division by 0x10000 instead of a right shift so truncation
+toward zero keeps fixp_sin16() and fixp_cos16() symmetric within
+[-0x7fff, 0x7fff] without pulling in <linux/minmax.h>.
 
-Fixes: b719ede389d8 ("pinctrl: qcom: lpass-lpi: Switch to PM clock framework for runtime PM")
-Cc: stable@vger.kernel.org # v7.2+
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Claude and Codex helped prepare the v2 update, verify the angle table
+outputs, and draft this description.
+
+Fixes: 559addc25b00 ("[media] fixp-arith: replace sin/cos table by a better precision one")
+Link: https://lore.kernel.org/all/20261119170443.1513294-1-irogers@google.com/
+Signed-off-by: Li Ruijian <li.richking@gmail.com>
 ---
- drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+Changes in v2:
+- Use signed division by 0x10000 instead of max(..., -0x7fff) to avoid
+  including <linux/minmax.h> and eliminate the -1 bias across all
+  negative angles (Dmitry Torokhov).
+- Drop the standalone Kconfig option and KUnit test module (Dmitry
+  Torokhov).
+- Format author name as "Li Ruijian" (Dmitry Torokhov).
+- Note the 16-bit signed wraparound in hid-logitech-hidpp in the commit
+  description (Ian Rogers).
+- Link to v1: https://lore.kernel.org/r/20261210144727.1265192-1-li.richking@gmail.com
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-index d855fa3bb3a6..b368045102f7 100644
---- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-+++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-@@ -40,6 +40,8 @@ struct lpi_pinctrl {
- 	DECLARE_BITMAP(ever_gpio, MAX_NR_GPIO);
- 	/* Pins in gpio-reserved-ranges, possibly protected by the firmware */
- 	DECLARE_BITMAP(reserved, MAX_NR_GPIO);
-+	/* A pin was configured, see lpi_pinctrl_hold() */
-+	bool pins_in_use;
- 	const struct lpi_pinctrl_variant_data *data;
- };
+ include/linux/fixp-arith.h | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/include/linux/fixp-arith.h b/include/linux/fixp-arith.h
+index 4d4f4a7d4749..b9fb53f76b8c 100644
+--- a/include/linux/fixp-arith.h
++++ b/include/linux/fixp-arith.h
+@@ -86,8 +86,12 @@ static inline s32 fixp_sin32(int degrees)
+  * The returned value ranges from -0x7fff to 0x7fff
+  */
  
-@@ -121,6 +123,22 @@ static int lpi_gpio_get_function_groups(struct pinctrl_dev *pctldev,
- 	return 0;
- }
- 
-+/*
-+ * The pins need the LPASS clock votes even while all the consumers are idle:
-+ * an idle SoundWire controller stops its bus clock, but expects the
-+ * peripherals on the bus to keep their state. Keep the votes once a pin has
-+ * been configured, by holding a runtime PM reference. Called with the
-+ * device runtime active.
-+ */
-+static void lpi_pinctrl_hold(struct lpi_pinctrl *pctrl)
+-#define fixp_sin16(v) (fixp_sin32(v) >> 16)
+-#define fixp_cos16(v) (fixp_cos32(v) >> 16)
++static inline s32 fixp_sin16(int degrees)
 +{
-+	if (pctrl->pins_in_use)
-+		return;
-+
-+	pm_runtime_get_noresume(pctrl->dev);
-+	pctrl->pins_in_use = true;
++	return fixp_sin32(degrees) / 0x10000;
 +}
 +
- static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
- 			    unsigned int group)
- {
-@@ -169,6 +187,7 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
++#define fixp_cos16(v) fixp_sin16((v) + 90)
  
- 	u32p_replace_bits(&val, i, LPI_GPIO_FUNCTION_MASK);
- 	lpi_gpio_write_reg(pctrl, pin, LPI_GPIO_CFG_REG, val);
-+	lpi_pinctrl_hold(pctrl);
- 
- 	pm_runtime_put_autosuspend(pctrl->dev);
- 
-@@ -356,6 +375,7 @@ static int lpi_config_set(struct pinctrl_dev *pctldev, unsigned int group,
- 	u32p_replace_bits(&val, output_enabled, LPI_GPIO_OE_MASK);
- 
- 	lpi_gpio_write_reg(pctrl, group, LPI_GPIO_CFG_REG, val);
-+	lpi_pinctrl_hold(pctrl);
- 
- 	pm_runtime_put_autosuspend(pctrl->dev);
- 
-@@ -672,6 +692,9 @@ void lpi_pinctrl_remove(struct platform_device *pdev)
- 	struct lpi_pinctrl *pctrl = platform_get_drvdata(pdev);
- 	int i;
- 
-+	if (pctrl->pins_in_use)
-+		pm_runtime_put_noidle(pctrl->dev);
-+
- 	mutex_destroy(&pctrl->lock);
- 
- 	for (i = 0; i < pctrl->data->npins; i++)
+ /**
+  * fixp_sin32_rad() - calculates the sin of an angle in radians
 -- 
-2.47.3
+2.43.0
 
