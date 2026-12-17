@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511877;
-	b=S7sm8WZ4IwU5w/iE5S0fM/AlFUtoW88MvVRhPGxovHwhI35R/NOhvv8ASYH1+YBYhiM7
-	 MtfqpKegAhtNbX0uDLt4vUDx7sc3jveVcGLhAwy+HOiCJiM2OJwh5XxGwfGG6ZGSPqSiB
-	 R/hXxa8/wRGnkXEVkCGRk3zQ7A29+PYHvABObaf9WwG0FgfoNuYl0cAps8uHPJi5ca6z1
-	 7KVGkUDaJj9DuG1hWYW9XeeQ/v+YZCCMIPjCaYL/FFGPpmV36Wujd+TzbK+n9OOQOrekA
-	 39dxZG3Tqjos8BkeivmmVjAjiRzXcuIqy3RTQy3kTdB7X9dz/CGvsBgoZHKVP4X9twg==
+	t=1797511874;
+	b=elCF+lDQH74sV1VDYZyz0RBGrP7EL9tlCfz09uM3vKmfKlB+Mxo7RNWhkC0bqvKpDkFh
+	 4OVOmDxUKArsd+30GI1tV+2mjF9Ev59HTJPS8mfi/lMeb3lVn6zBI5gpgsNpm5rEmesfN
+	 fEWfLNEKrUluc1J/apt485DozMyMZii2Ab/C0mzWJ3rjGuJEtJLPxwsxO8NU0JOeBDyyK
+	 QsfGTiJRCrbyBXPy9/nrjl98ZYloC/HDnfGiUSX/jaqxKF0Uyxc/ebDEllw6fl3GJ0Rbe
+	 olVIqTE5Gc8aIGsd1PT0IibiV74uio3o7ywx1sFp/P7I7N4NA0x6KcZ22gYsCEsYACg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511874;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZdGsJoBTpL8x70vwwMTA7epJi1hHRsNyltuyPqWKDJY=;
-	b=k2zzWheRimLIAcpx1jo+NnEB+4n4j1KX7yd8hv35Lt6lf1wB+rSWn4l31keaTOXIP46z
-	 dZKnMY8e8gejb9c+BrjEQHS5OY3hhGjK3lCVkdDchpruRQaPNAFa4cPxBNcCzhnwvAory
-	 m4QkRLjXZ+3tCUAqtBDPLVs99TlSAwvpvijpZ7xQX0cBTPZrXigVRPCvQcab5sVKF7kRe
-	 UMbOxTfJrn1jjlz6dxwNYnkKCPB6Fg4gUFxPm4FROEYo1gpQ0gyRbwIZ+VyxeRxLWqY9a
-	 S8iBFX/l7b8NcrLdVOM41Kj6Lz0VemAz4WJvhAjJAnC0y3DyGObi9Q7hc0IyOjqlAMA==
+	bh=kNyRAtKx4zKP5yJauMUF0jGwFgCu8KSb6AG9dBOHNPw=;
+	b=d9DJB7tkvh4fFSa4LrNYmV788rO7VBjIJrV7fwdgv6SCPB6fmQx/X3fsxX0OThHojkAp
+	 C1VnJUpRK+zsjDe/hBYB7J49o6OR76KHY97kjuustSC561z44Wi2QYsvJ2F/C5fRvwqDP
+	 y9F9SN1gkarOLgOFCHH2vmPSnH4/GrbweMGJbwGJrf4KBpqyylO7fC9yDurwDj/wlAUbi
+	 x9lGoGyHxASPA1xdbpBdIWFqdyAcqagq/m5le2mrABRTcWrYXGAww/VqJaMAIpKuiDT3v
+	 udqme9TwR5dyOZNQyxCs7oDeyp6fF5KZS8vJoQesUGn78S1wjdE7EZ7hLO5uAdfCykQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yGQSUx74;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bmc40hoK;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10030606A693
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:51:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10030606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC224606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 12:51:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC224606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yGQSUx74
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so411618f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:51:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bmc40hoK
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ebc89fc808so489494f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 04:51:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797511875; x=1798116675; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797511872; x=1798116672; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZdGsJoBTpL8x70vwwMTA7epJi1hHRsNyltuyPqWKDJY=;
-        b=yGQSUx74LfJN0JoV3P8m6wa1sEKcu7qSIzEWhIFlHzCv0J0E7PVn17vs1Ef1wqikNX
-         cao11aF3Qrwkp6SIaM4VF0HkCP+OSbc9cnQHuCn5ijDUCqNRq0xYzczNI0HXtteCwfjK
-         wBEGUajOtr3RaignZ0tbnGFyvDX1v6L/70nY9V+dslJtTKB7SnY8FlxxNEGuWJFeVsa6
-         aNBm1dfNQDJYVazsO5xLV+MrR3Iu8BZUhh3QYSBRXQ0YYm7cqRqwYWkDKjfQJs9Qg5hk
-         aFLzw2gMMgFTnh1sv2DwYOtJjFbgO5/Md/k2Rrk4EzFQD5YqY2+aljM5wU3T/xpPgsV+
-         8w8g==
+        bh=kNyRAtKx4zKP5yJauMUF0jGwFgCu8KSb6AG9dBOHNPw=;
+        b=bmc40hoKyrGmTIFCp2OH1WvADxobH2w+5N8s8GkaqnkZinHuxU1/vOQfADCFb+JgIT
+         pI/KZQ4Of8CMqEzM5Gx2twLgrnfazJB8PqT8BZYlkqbRRmK4U/IGkEQyehSkeixKsOdA
+         RQORqud88gMaYTvegoFgLCgaAooJdSYFT2EWj84FlGlBbzUPJSzCT6D3KjJxwCMtaprk
+         M77nksMma9c3BX6zqad1rJ61ukV069jXmCJL95gL6rJhjD/2MfMfJszn9NCUE5saWF+i
+         vNmD5Ua95kBcrdYp/Lw3RFzKrFeTLCZfSXzX2XrB7EYy+uO8cNPFufaEUlOkAj83QeBu
+         SGHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797511875; x=1798116675;
+        d=1e100.net; s=20260707; t=1797511872; x=1798116672;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZdGsJoBTpL8x70vwwMTA7epJi1hHRsNyltuyPqWKDJY=;
-        b=GmU2fefIKIRV5q0AMkVNtZR4tVeFvGPwN1hNVD5UFE/vA5ChwkvB79nEjGdT8XG3xS
-         0/HKXSbnAg/RSa4eD+Ofdd3Rrf4t6t/ffq++FmBub5lZtw2D16FY60UoZgd/5qbR9oXI
-         icxrBYyluObYWOYnlJ6HtIopUEWwD4KDGH8SBeSFENFZoiLsQdjmnUbkT1wKvGM5nR/8
-         c/ILP1lR2xwaqP58VPgd3vEYVxG2pOo4pKpZ/dja+9W2lfQ+HsfSubyG5MXUyixkf0Dh
-         zn+ITLh0sqhV2dDbCw4ZVGgCuXCS+xA/uISkvCjhkfnAxrcDt7iM2Ims6CV76bKWxQLo
-         E50w==
-X-Forwarded-Encrypted: i=1; AL+hErGA8nQDTIJDSGM7QnDk6r11Id6kbPSBiFKVCUEaAK3NryMH7j4tgpahHNejL3jXvWxQZ5NafcWoBEsdZl0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfc5my2x0RTc5C6lce/qWtk7GgLxAhYkUcDgLmUo24sB1VlOTH
-	NMxmxi/elQdK2pgbThUJKRsX3mBGidmviBCqOqLEVr2yTLxIjQkdyBlo
-X-Gm-Gg: AZFdTZenJYKZd1yBL/xm9bt3zmL3CE7yhWv9PGsD3PJOlZzFKLv4ofdQxl2a+6ZF4o3
-	Ilg8gBlfPBQwQ3vZWc5xIV+aTTYkkuDp8QuPfZcCMQINISQhERNi1uHNdItwq0fq5bAPpA1zD2w
-	sx4CQg2HUU/C9rBK/ytp19uJaEJ2eVBKdqqoBHAsZ026H2VPg2yWN9uGv+enwSYzSTgjvAJqh8G
-	euEurivM3dreP+Vcu3NYxJFrZNY8EX23CPSGnacmSJdhp5XLAo5szO8WvcQpHW2lwhIwJChMhkT
-	DINzDI4ukVSuxbx2QJftkMvyr9YrA1iLkw/whA6gIMO5df/M7G2c2FCxfzYUgG3SZWF6ijTlfkj
-	R1uUkxgRGbqFmJFiITgo8KRZzllL/1HKP6lwb9O9xXVNFFe926tylblEl4rmRX9d9As2cn6lgT5
-	YDYyWSjsfI+h0SMgDdTerUnJyK+vn73JSvFvH2XlDn2eve2ADpzy39xetoLwzklOaG6qfkUvWac
-	B48bIFVfcZ8pV1TueUzj8L2cEHEbjcXvqH7cggf6pMPk17Mrb6aA7tP9LlJKPgJOhHUtny7Na3F
-	IkociP27/cjAUmGZOfrGSUO3a1I/Fpqyn8bwQmwViPDxOv4m+lKKq9EDJtJryPqzTNqCVWLEhd6
-	BLQzgCsbNcRbEYgYnfwSysID1uDJJ6t7Xghuv3wjloocsoF8z2dYIXUGxNfBiPzaxEN3dMuEywV
-	DDwbDmftL+oFaghV7QKjltaHPAbX0x6mTG
-X-Received: by 2002:a05:6000:29c2:b0:488:7496:15b5 with SMTP id ffacd0b85a97d-4ec1dc6a044mr2561089f8f.47.1797511875382;
-        Thu, 17 Dec 2026 04:51:15 -0800 (PST)
+        bh=kNyRAtKx4zKP5yJauMUF0jGwFgCu8KSb6AG9dBOHNPw=;
+        b=d8JfBHQw0Fd6nS+PLxX36H8RSnBVd5WnXkeveFb0fo5IDVfx+AXyJM6VRYETcmrlsH
+         kDrRgJX0P+fYM6B0nBWsuIrfPkGUvTHaY6KaU0fe/Mu00cHMI+wRY3n98a+uiqigvoQ2
+         bbu5j5yODaz12K7UtyvWRWwF5G94MEKgeFiiyUVYfs0wI0z8qkD+osjV8mjnO1H0KW23
+         IrgIyO2eaXfirqR0ftpmGm1J6xnVhXhaRCMbCBX4d1zr4EvmYe2w0AfrIyoGnw0WZtSf
+         i+drkXqxr/FSAMDCIuTu4unkvXTnS1Nmnj5VW1xpIiQNDGlYfnRaFT5dOee5YR6KoozY
+         ZuKQ==
+X-Forwarded-Encrypted: i=1; AL+hErGq/kTVu39I8jl+xJF4D8b+vKenhWAKu+mX+yjuazYI0YRaN4TQlz/W8YRGSGw/Qdsa2LW8DdsDYPdMsWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGc+thiLHqfM9Z+Zpe7rakfo8Q17CfV1AmB1IIzGKnfnA3ws4qJ
+	gZ+rKPqwW+IxN5HU+Ph9pWxgdSMp16YJv7XHN1fgVUV4H6jiIUOkr9YL
+X-Gm-Gg: AZFdTZcgkA1bQyGfv9j+NRy7cSTsVUt+d/lVKjASs6+pJprennZ/whbw8BWzHD5exhm
+	EhAO/hA84lea4Mg2sSukANw/v/4Yupb8ThNpWkzmXe8GuPpe8i7Yd0bFR1TodkzWyYn8aCWuWmI
+	KQbAYdHHLoGy+XMJucksOkh4Ze+t1WF1pOvO1mIAJofaT+jC3hDgCPtAe6HN6qYgx9twdkiirH0
+	46nhROYyLOv7yha2PwBUwzsDnQU/Mu7EocYCVaJCBFBJPC1vSfpIGX/ZmJlS12QsT+sUtEm3e1e
+	a4qwrHNzMSSXdqZnK3Rc9tV+Rr4gpLQBQfUfYxV8G2P2pP3gms5UEvCZA87F+Jil8YIs9dpt+TK
+	ZJ6EvJFzYoGEUc6C/hBjTBdMR1dduYFFwZ2MCK9INkyNTBYHKujjIou7nWAeCnybzLIazD2p5Jz
+	Q+ti9ftjM63Fr8RWVt7j+tO4iFZDxkjCNzPwzmwauFJzdAfot285h2+CcSxTB2sERRHZp0RBWVu
+	M4y+2MvzuMS5ugLtNIkGev4Zlqr2RxMVB3DfYbyAkkcNSg+UEoRGHmPu9Zk6dYjAUhz5hj6ijcX
+	EtrcWUZUUCPZptHw2lkI5dfN4e0NZGwUetzwHok+P0H6AqHKkM0ibY5HP/n2kwXk0UuFENJ4Sen
+	10LLVCnWoaMabdOr+wn9EGiEduWWOc98SxGq6sWS4aHzm+gG0WLCIrl8z3KEvwJFRKJw9GKZ5qT
+	c4AL4aJGjnn4w=
+X-Received: by 2002:a5d:6f0a:0:b0:4ec:7b4f:39c8 with SMTP id ffacd0b85a97d-4ec7b4f3b23mr1814223f8f.27.1797511872012;
+        Thu, 17 Dec 2026 04:51:12 -0800 (PST)
 Received: from bojack.localdomain ([187.13.215.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm12870195f8f.40.2026.12.17.04.51.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm12870195f8f.40.2026.12.17.04.51.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:51:14 -0800 (PST)
+        Thu, 17 Dec 2026 04:51:11 -0800 (PST)
 From: Stefano Radaelli <stefano.radaelli21@gmail.com>
 X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
 To: Frank Li <Frank.Li@nxp.com>,
@@ -109,9 +109,9 @@ Cc: pierluigi.p@variscite.com,
 	Qiu Guochang <guochang.qiu@cn.bosch.com>,
 	Shawn Guo <shawnguo@kernel.org>,
 	Antonin Godard <antonin.godard@bootlin.com>
-Subject: [PATCH v7 14/19] ARM: dts: imx6ul: Identify the VAR-SOM-6UL Broadcom Wi-Fi option
-Date: Thu, 17 Dec 2026 13:50:10 +0100
-Message-ID: <edae9e1f792166f031ace2959d513bac5d689aea.1797508448.git.stefano.r@variscite.com>
+Subject: [PATCH v7 12/19] ARM: dts: imx6ul: Enable ADC1 on VAR-SOM-6UL and DART-6UL
+Date: Thu, 17 Dec 2026 13:50:08 +0100
+Message-ID: <a2891e1a47235e25dbe7331580a5c799e8098df7.1797508448.git.stefano.r@variscite.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797508448.git.stefano.r@variscite.com>
 References: <cover.1797508448.git.stefano.r@variscite.com>
@@ -128,70 +128,147 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefano Radaelli <stefano.r@variscite.com>
 
-Give the Broadcom include a distinct name so boards can select
-their SDIO module. Allow the host to maintain power to the
-Broadcom module during suspend.
+Connect ADC1 to the fixed 3.3 V reference on i.MX6UL and i.MX6ULL
+modules so the ADC driver can report the voltage scale.
 
 Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
 ---
 v6->v7:
- - Split the Broadcom Wi-Fi changes out of the storage patch and update
-   both existing users alongside the rename.
+ - Group the ADC changes for both modules in one patch. Add the 3.3 V
+   reference regulator together with its first users.
 
-v4->v5:
- - Rename the existing Broadcom file, update both users and add
-   keep-power-in-suspend.
+v5->v6:
+ - Move the VAR-SOM-6UL reference regulator to the codec patch.
 
 v2->v3:
- - Share the Broadcom Wi-Fi description between both modules.
+ - Set the ADC reference voltage to 3.3 V on both modules.
 
- arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts      | 2 +-
- .../{imx6ul-var-som-wifi.dtsi => imx6ul-var-som-wifi-brcm.dtsi} | 1 +
- arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts     | 2 +-
- 3 files changed, 3 insertions(+), 2 deletions(-)
- rename arch/arm/boot/dts/nxp/imx/{imx6ul-var-som-wifi.dtsi => imx6ul-var-som-wifi-brcm.dtsi} (98%)
+ arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi | 8 ++++++++
+ arch/arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi         | 5 +++++
+ arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi   | 8 ++++++++
+ arch/arm/boot/dts/nxp/imx/imx6ul-var-som.dtsi          | 6 ++++++
+ arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi        | 5 +++++
+ arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi         | 6 ++++++
+ 6 files changed, 38 insertions(+)
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-index 7288122c26da..caac6c58e2ad 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-@@ -11,7 +11,7 @@
- #include "imx6ul-var-som.dtsi"
- #include "imx6ul-imx6ull-var-emmc.dtsi"
- #include "imx6ul-var-som-concerto-board.dtsi"
--#include "imx6ul-var-som-wifi.dtsi"
-+#include "imx6ul-var-som-wifi-brcm.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
- #include "imx6ul-var-som-enet1.dtsi"
- #include "imx6ul-imx6ull-var-wm8904.dtsi"
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi-brcm.dtsi
-similarity index 98%
-rename from arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi.dtsi
-rename to arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi-brcm.dtsi
-index 6d16ff7909da..36db8b87e806 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi-brcm.dtsi
-@@ -64,6 +64,7 @@ &usdhc1 {
- 	pinctrl-2 = <&pinctrl_usdhc1_200mhz>, <&pinctrl_32k_clk>;
- 	no-1-8-v;
- 	non-removable;
-+	keep-power-in-suspend;
- 	mmc-pwrseq = <&usdhc1_pwrseq>;
- 	vmmc-supply = <&reg_sd1_vmmc>;
- 	status = "okay";
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-index 62ff3a50951f..22a3232074ef 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-@@ -11,7 +11,7 @@
- #include "imx6ull-var-som.dtsi"
- #include "imx6ul-imx6ull-var-emmc.dtsi"
- #include "imx6ull-var-som-concerto-board.dtsi"
--#include "imx6ul-var-som-wifi.dtsi"
-+#include "imx6ul-var-som-wifi-brcm.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
- #include "imx6ul-var-som-enet1.dtsi"
- #include "imx6ul-imx6ull-var-wm8904.dtsi"
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
+index 415154c8e19d..e4c3ffff8176 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
+@@ -27,6 +27,14 @@ reg_gpio_dvfs: regulator-gpio-dvfs {
+ 		states = <1300000 0x1
+ 			  1400000 0x0>;
+ 	};
++
++	touch_3v3_regulator: regulator-touch-3v3 {
++		compatible = "regulator-fixed";
++		regulator-name = "touch_3v3_supply";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-always-on;
++	};
+ };
+ 
+ &fec1 {
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi
+index 617224662492..cceec59334fd 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi
+@@ -10,6 +10,11 @@
+ 
+ #include "imx6ul-imx6ull-var-dart.dtsi"
+ 
++&adc1 {
++	vref-supply = <&touch_3v3_regulator>;
++	status = "okay";
++};
++
+ &iomuxc {
+ 	pinctrl_enet1_gpio: enet1-gpio-grp {
+ 		fsl,pins = <
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
+index 13fec4cfe450..14357015dc90 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
+@@ -38,6 +38,14 @@ reg_gpio_dvfs: reg-gpio-dvfs {
+ 		states = <1300000 0x1
+ 			  1400000 0x0>;
+ 	};
++
++	touch_3v3_regulator: regulator-touch-3v3 {
++		compatible = "regulator-fixed";
++		regulator-name = "touch_3v3_supply";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-always-on;
++	};
+ };
+ 
+ &clks {
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som.dtsi
+index feea24c0e068..3164e05a2cd9 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som.dtsi
+@@ -4,6 +4,7 @@
+  *
+  * Copyright 2019 Variscite Ltd.
+  * Copyright 2025 Bootlin
++ * Copyright (C) 2026 Variscite Ltd.
+  */
+ 
+ /dts-v1/;
+@@ -16,6 +17,11 @@ / {
+ 	compatible = "variscite,var-som-imx6ul", "fsl,imx6ul";
+ };
+ 
++&adc1 {
++	vref-supply = <&touch_3v3_regulator>;
++	status = "okay";
++};
++
+ &iomuxc {
+ 	pinctrl_brcm_bt: brcm-bt-grp {
+ 		fsl,pins = <
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi
+index 369d5d452913..f88209152931 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi
+@@ -10,6 +10,11 @@
+ 
+ #include "imx6ul-imx6ull-var-dart.dtsi"
+ 
++&adc1 {
++	vref-supply = <&touch_3v3_regulator>;
++	status = "okay";
++};
++
+ &iomuxc_snvs {
+ 	pinctrl_enet1_gpio: enet1-gpio-grp {
+ 		fsl,pins = <
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
+index 7049ac0283bd..88e64afa0a61 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
+@@ -4,6 +4,7 @@
+  *
+  * Copyright 2019-2024 Variscite Ltd.
+  * Copyright 2026 Dimonoff
++ * Copyright (C) 2026 Variscite Ltd.
+  */
+ 
+ #include "imx6ull.dtsi"
+@@ -14,6 +15,11 @@ / {
+ 	compatible = "variscite,var-som-imx6ull", "fsl,imx6ull";
+ };
+ 
++&adc1 {
++	vref-supply = <&touch_3v3_regulator>;
++	status = "okay";
++};
++
+ &iomuxc_snvs {
+ 	pinctrl_brcm_bt: brcm-bt-grp {
+ 		fsl,pins = <
 -- 
 2.47.3
 
