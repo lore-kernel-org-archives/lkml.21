@@ -1,88 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522583;
-	b=lWu2jDNWfebDxv4I95aPkjFoYsBxYaGRMHRS1zyx4WunlcBi/N3CAvbJGqWRd86nPcs9
-	 xFNc6hIyVt+79r+BbdNyyUZvjmiLtKP8vyBuKwuBZJFp2PYlUpU/CeI5GPY3bFTgkPCxq
-	 d0vqsV94Wsxs4mVUfqEHSnazXsbFebYEZbBYR40VV2SAJNtpHmiTWxKkZ9uXvW8zfyS/x
-	 JKXraIcvYVyn/yw/jF521oyj/gECszo0mxS84r1aXA1J0MGruZXpADRBTyzmuWeOatA+9
-	 uxwzSDsQLOX1NKz9w1xxoDlTz0j8Mgh3X1CBpGwbmVxbL3/9B8ntO1uPEAnbkhXGYkw==
+	t=1797522585;
+	b=oW+PsrH2t7cdgwXLdFbtKruq3t6hn5i76XwVr8AfiCWlue5dSm4vw+bM7/xogmQPhCUu
+	 X52c72I6JCrLu9KvcdXMhOF0wOnUVX6E3RtVsu7bIApqYQJfIXbaNJlAeCJmA2kuomNPy
+	 l0HaWdCERnebkZGPKoVV5U1bxndlvZglIc3ZnQ2574V0/pn70HvQbKqD5D6RlEn2ztV28
+	 ZxcZeIZBSbW+eZ/k8Zdc4MvmnhyYuAX1Y0M207FZc3HqI0aWFPIq2GABmCWYNkhFYQMkZ
+	 iI4qv6kUYZDLb3TUQGUlGj9Elz2dY0yE6w6LerXHQWqA1Kg6E+5ytdN69HfKO5q8NmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522583;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=CtCvmc4hqtZfl5wJOiC6FMnmsd1vGu6lpFBHKmP/YtY=;
-	b=PWaMSG2trQWcoFfsNCZgPUMBdTCtlREekqKSIizubpbOYu/qMfRvNipR/Xdt7UXWwjsz
-	 urTr4g3NumyuikukOUF6Gubnkc8COh6S7LxVoC3Nrb39TxshsASCmpoac4FY08NyPQKFc
-	 lZ4/WAxlPOPYtYhxCgoPIaV7ekg4ygJ5d0V/wE1d5c16l3qu47D4a+OIVsZfknToiWTjE
-	 6zmfFCIXVuXPQHR5YrlyDPCI/pLm8hOgUzdysshyHov4ME4DjRfE8orEKOAVm8cEMAAzT
-	 BcG2Yo+3Z6E0VY1ANdxo6RA8WHWL87DW21GKEJK/5P2Bmeyf93NHU+KRD5rqXN96qMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522585;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 From:To:Cc:Subject:Date:Message-ID:X-Change-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=YPRQMF2WeJTjXcCZffOtcuFZgSV6nS7EtjuN9cTSsMM=;
+	b=D0+f5hB1FHnRLpETcmcOiYEbbOeRArET+saS2AMX31JKvvL1QCTKzE5//lh3AqAWTa5o
+	 5mBjgsL0DkMAVeNT7JWeHeWxtA5pu6vRlFNLHH+Rk+M25A9gNx/p7l9u6jsKoAfMzwACc
+	 59hb+ZE8R9m5bUBF22+Jauqe9uTLQjpvOAuSyJS4lbzX2dBCjfpulmK0yhOzn/WQudVfP
+	 /aecvAxzl5G4AOq0+A8Gzkcf9EzYvXbAIM5mtlFlrajgZLq+LieKV9eJkp1eX+JBdLWbk
+	 u/oLlYVd7j1Hf6zf+0RES/lCzbTdJRyWMOG8MKHcIpbTi7nOmfPrhaN5ToGslyzERvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=w9SwnVvC;
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YNJPAVaa;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ls1osmkd;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B52A606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:49:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B52A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A3C606A338
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 15:49:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A3C606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=w9SwnVvC
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-57ed36fe509so497579b6e.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 07:49:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797522581; x=1798127381; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CtCvmc4hqtZfl5wJOiC6FMnmsd1vGu6lpFBHKmP/YtY=;
-        b=w9SwnVvCbbQk08nPONyRTluShsn4qd1D/HqiYXraFMXsBDt4c14lTkI5k9DDAGK7Yf
-         nE2sao4B5kDKCgQTlmkwZvaGCeYEkwCS9Imnxu5z54N/51ASD+eRpc2ylmFdTKAxqJKq
-         I8cRu/EZeFEhT02AsdyCrgB+K833SsAgkZg0llvfMsuuXLIUqVotQXGpsIvvqwpDnkqu
-         Fd/5m4Y93RDS06nmwhPbTq4TNSeszrhNJRP4uDzdySiIs+fZnZK3dNoa3t+gyilQPHRA
-         F3Xe9zwvXtxcVjEhLz2jnm3vyScnxvMW4ae8eSlw3XaC+ztPa7kRKwmvtyi85wCIxLsd
-         Q1oQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797522581; x=1798127381;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CtCvmc4hqtZfl5wJOiC6FMnmsd1vGu6lpFBHKmP/YtY=;
-        b=Oswf7/3Zt8GV8f/h4GormiJHJdS17NmKdAYmIDibNK7NODL+PbHUnuSEFys79mIha9
-         glXLIWhz7DqIH+DGB2y1WnHkaxcwpun+hBLgMzPMlPdJfCrKC+YHPWH/yE9oaloTQ9nK
-         RgcYRA8QKmvgu+uE6yMKzHx9OHhCKJ4n3rnXpM2iRzdReLWsyilcpVyRRjoan9r9uFhH
-         4rE/91NiwhpOcPb4REqXBxbA2dGbBDFMCxpuOXAZPXWtCa1aWkxCUE8PrLBUpykD9LPF
-         ktjo/CSeOpFTwkQl+qmynOuciZti61kFdNn6NH/jwztVjJHsGqk//WnH9ipqgzo+iVsA
-         hgOQ==
-X-Gm-Message-State: AB4q+uF5jM0J6CIXJIj/GMYHoNvQRbwsqbSmRb80gmXkrX7ZpdhYW7Vc
-	DnV5sXZ8XwrjHm1e1assTreDK37AURrpUPQkixmqWC6Nsm4dQQZ9l/4ZTOlpIZwvxfRmNae9K7u
-	2vTOVIoo=
-X-Gm-Gg: AZFdTZf/gV3YRvGLkG1yD2ae1Hh66pDut1iGmxMJXIdLrZ9ZT/rlggFdpGeuitP2IX1
-	tdlm5dTVxFRuUrU6LKxMN6diQepc5Hojo2r2dlxplC9GN0ZK26Ux6cyCSiSRNPlzhIgTDvJmp52
-	sNT9boInxETwyGjdHPXjaAKOTjA3TivIHngm8fu+TxIP1D/nt5X9c4ldCXpoN+acDy56cygZ53Q
-	3PrIUGlG93Ik4GLrMl0M83NO0Rb1ayAahWn22OTZMlvTh2XTGoS5x6vvHi0iQ0kWILBsRH7rXDa
-	lP2UXKfxp8NXRw8PzX/Bjn+41jct1Nzk7Sf3YbmuH2WWEWyYv6JdrU3ikrP9MDEHTJvR1cZpcld
-	Qrwl9CX/ruziEK20H12WmJBCur98xS30ubZay/hcLUrozZJeYoUjRJlis3E7MkKxmLPhm3Pye3R
-	ijgloXjJUgnJvDrfDYWnzQsm85Yz4y6kNlcL2/Y2iIrv4K35mIPu+c443+59+4d3Wzs+vrueRIZ
-	/AwmrF9k+NT9K3/p2xHXgdQIgP9qBhDbUa8LIblndjTvsJMhMvAcrHkQ5fxytyZDUl6mMOjtV1O
-	sGuI0E8HYzc6bt2jyGUQWm8E4vVD2vPqR7szDDI+dl723dqq6huBUIHtme2Y8DZoinbH5oml6Oy
-	tw8TO7wf1TzNOMBeT/4/X7H3Glxdo+ZK1kD1/8sb0nbcOGLp3JUJU8zLwv0nW4iJtPzbXRQ==
-X-Received: by 2002:a05:6808:f13:b0:572:e0b1:18dc with SMTP id 5614622812f47-58272c9df03mr1406352b6e.22.1797522581297;
-        Thu, 17 Dec 2026 07:49:41 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043e90b5dsm6876072b6e.12.2026.12.17.07.49.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 07:49:40 -0800 (PST)
-Message-ID: <3ae72851-1df9-406a-86e2-4edb35ef5645@kernel.dk>
-Date: Thu, 17 Dec 2026 08:49:38 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YNJPAVaa;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ls1osmkd
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id A12BE130056E
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 10:49:43 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:49:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797522582; x=1797526182; bh=YP
+	RQMF2WeJTjXcCZffOtcuFZgSV6nS7EtjuN9cTSsMM=; b=YNJPAVaa0d+wwbkJ0b
+	W4v538MJ6LG3OD/FIBgSjys8jo9oIXLfPv20+mWtOSI34Fz0A7TseyS/NuH7gwHF
+	45wxsAav5NmPNpjHeDh1wMEbwIc3b+9q7umDYLhSppHRq2MQz7xU5NsBDmvNG2Gn
+	bJbkvnhmLMogXuskZo076cXXYCKceFfpkMQvlrvlb/+Y3+dRO5tHYrwWmLb0aKv6
+	6BP4O1/OLZU6jsKe+BG/Fy2cCS//J8BN+aIbn8G1BgLD0E0n6J4bmAUs0QwpNa3H
+	kH7IFERnHAhet9UI09EiC/GbbntFJfoT/dqD27CDLp1dQ+zCehh/GfltKqBfUvi3
+	B+EA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797522582; x=1797526182; bh=YPRQMF2WeJTjXcCZffOtcuFZgSV6
+	nS7EtjuN9cTSsMM=; b=Ls1osmkdemM38v62FK+agzeCRgOuhfp0b97eaWqNBLSN
+	N2uqrFfVpwnhoerOpy5I8OPVS8ADoa/1+AvKjGr702YzjblWNUo3mAxHUipN8aGL
+	c8FPK7hDFcQ830D8aNa0UAXpx2oGKSG+EZpxnkFynhPGmHvjoSxhmFlI0sfrtNQw
+	s1nQgvkD7dEmlt92xJb2beTEVMx9GMIVeMljbRs6h1YWCyATBjoMFDnA44zHhWkC
+	UVjg7fhhiBVmtHCo9iZDKrQdsjESgOTNqeA3awedqirXRXBJbJ6xG1rHfL+9woHg
+	KyvJa2RT8L40vQ0iPi38Zdjee6wsqTOhyiDtOrriGQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797522582; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:m7FT2MdiYhT5ia3R3HGsI1YeS/miWNFMid9lVBp/aKfq+Gs
+	vbGyNPUOW775s4Og4jjOWAvxgjmwLh5bBtgtOCrwTBRJ8Y2V6mD8OpkkkL2qtS/s
+	6GELZOGbxyyHodLwetmBYQc5rV84RxHqyVsCg7nvU+uLw/JZawmvOA4VVtZGn0+3
+	0VYf3qXzrgf3rEBjcyTSjRTQBA83GVtgYjGsPH20BUhKGBzwqrhLfHfdFVgueOj+
+	wORCZ1D+I0N+5TQQWSmW81BglXJhmUMlZHkrN+RmQjiKfR8xtW8djD6NXiAAw7NT
+	e6oABFPzLBC+4VthZ6graFi4OJv4TXaGQA7vphw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:XdPZzUiOXNqMhn+wkK+HySeHFnScrurJBIdVQ6Dl+ZM=:j0gPL6q6hYJJno233IC48vrq7l7hLs68TzQEbJTdC4I=;
+X-ME-Sender: <xms:lgQka-o-CaoLQsSZZUDGGf316XcJjNEhEnsUTb-2HRMUMG5DUBBpmg>
+    <xme:lgQka3fZvHv1--ATkgDSVqC9_IiiGwhuAL4gdtdqPVxuYVpkopUYEuiSypxJ4jzYy
+    fDW9wmHHHkBrTvlmOgRedjngzFIWNs3XAoh3jOXcj7FMAfFTkzw3adPfA>
+X-ME-Proxy-Cause: dmFkZTFqUm5mjIrphFE4h2ny8bT3SsWNnIUgqWjCBNh/tzNx6XdyHuIvVYQn6MY0Bvr4ZC
+    Vi9kvmbSjeJ0gyMPBRQ38CbRP4Mlz+0DnhLJMTIaCLElB7wfHAqercew5YWonQ2o2TfX/I
+    +R8kLbVSMeU/TNX3Uhb3il/dRm8TQAOUj/OIuTPryg7U7sprwzxG8BqTaJBUbbra8lMeDX
+    4GV8akklU3pIueeFYUzBUDgy/8deP8s4ZqPo3HnlIY45iv4IxAhX9wB0pbCufJQS/1LdeV
+    GQ/ZRE7gXVJjwSjQE8GdGROlJkZSmKLeKkTTzibZPPqIG6/ytP82SsFXnn3Qi9zFZ3ewgP
+    lcQKPaTrF55Vy5gBRtHJZYMkscGMsebBEprRdNcNuST87nY5EnW33WJ7CnSRpg7ycRXUOw
+    Q+SXXUR8sk0J7cVy8IkEC3KOQpf1vMWK9oggQEsEllOICyP14bBWJIkp1+EOxfU0lAGJKR
+    5jWmAt5kQ9ep00gfT5hnKA3Rx7bWGnHgGKLjJ7hSr5c+4wYjTVaFmGm0z1XWVrtn1XS1xy
+    ryViEAOx7Ok3//ApWopJhGVUHQWvDDDScKltC6hs/v3G8JJ6NhBPaAWwtJXUOK8/YEciWL
+    D0JGIB4b99WpulwWLE6RcBIP4K9oqSNi9RTbryFqOT7kX70cERipNecaawhw
+X-ME-Proxy: <xmx:lgQka_3xsN-C48Pn3MIbpiC4__YZz9Q2sxNn-rxFrrJNdf-IMfBDtw>
+    <xmx:lgQka3Cw-LYtAK2Q-Rro4xur93p378oDhulVSyf2c4on8aHKphvPag>
+    <xmx:lgQka7cH4XMbKEdr0DoaluAmGmv1kpISAxwLfKLmm0bw_uWBjTD1PA>
+    <xmx:lgQka07040nB_rGvQ8WarBqlQKgfu-86F3HuUxOomFaC_x0QeRBUTQ>
+    <xmx:lgQkaxHy2M8A-8XsBeFtl7MmzBVAO9KzQC2TQmRFxHHAs1kcHZRq5L4e>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 40941B6006E; Thu, 17 Dec 2026 10:49:42 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+From: Josef Bacik <josef@bacik.io>
+To:
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: David Woodhouse <dwmw2@infradead.org>, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] KVM: x86: Keep the master clock off if the host is a VM on kvm-clock
+Date: Thu, 17 Dec 2026 15:45:44 +0000
+Message-ID: <20261217-b4-kvm-clock-host-v1-1-ea1d2b74fc17@bacik.io>
+X-Change-ID: 20261217-b4-kvm-clock-host-8bf502940875
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,53 +125,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Missing signoff in the block tree
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org,
- Yu Kuai <yukuai@kernel.org>
-References: <ayPvap44K7SVmgDO@sirena.org.uk>
- <0c19f319-d299-4fdc-af24-3ae40a4ef9c9@kernel.dk>
- <ae85c1e6-aca2-404a-8254-515aae883294@sirena.org.uk>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <ae85c1e6-aca2-404a-8254-515aae883294@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/17/26 8:45 AM, Mark Brown wrote:
-> On Thu, Dec 17, 2026 at 08:15:40AM -0700, Jens Axboe wrote:
->> On 12/17/26 7:19 AM, Mark Brown wrote:
->>> Commit
-> 
->>>   a8a5057be6f46 ("md/raid5: grow stripe hash table with the size of stripe cache")
-> 
->>> is missing a Signed-off-by from its committer
-> 
->> Would be great if the committer would be CC'ed on these kinds
->> of emails too, as they are the ones that messed up.
-> 
-> The expectation is that anyone who can commit to a tree should be in the
-> -next contacts list for the tree, that's who gets these mails - if
-> there's people missing for block let me know and I can update it (or
-> send a patch for:
-> 
->    https://git.kernel.org/pub/scm/utils/next-utils/etc.git main
-> 
-> in control).
+In a nested virtualization setup, if the outer VM (L1) runs on kvm-clock,
+keep the master clock off.  Otherwise its KVM can get into a loop that
+interrupts all vCPUs of all inner VMs (L2) at every timer tick.  That makes
+the inner VMs slower, no matter which clock they use themselves.
 
-That seems odd - so if I add all the sub-trees that get pulled, they'd
-all get notified, whether or not it's relevant to them at all? Seems
-like a much better idea would be to:
+KVM gives a VM a master clock, which is a time base that all its vCPUs
+share, but only if the host has a stable TSC.  Here the host is the outer
+VM.  KVM has two checks for that, and since ef7d809987c9 changed one of them
+they disagree about kvm-clock:
 
-1) CC whoever pulled that tree (that'd be me, you did)
-2) CC whoever committed that patch and messed it up. That'd be Yu.
+ - When KVM updates the master clock of an inner VM, kvm-clock is good
+   enough now, because it reports a TSC value.  So the master clock goes on.
+ - At each timer tick of the outer VM, it's not good enough.  So if any
+   inner VM has its master clock on, KVM interrupts all running vCPUs of all
+   inner VMs for an update that's meant to turn it off.
 
-Then people don't get unrelated noise, of which there's PLENTY of these
-days in general... Your scheme either sends extra emails to people that
-need not care about them, they will just delete them or be puzzled why
-they received it in the first place. Or it creates extra work for
-maintainers, which also seems like a terrible idea.
+That update uses the first check, so the master clock stays on, and the
+next tick does the same again.  On Intel, with HZ=1000 in the outer VM, an
+inner VM with 24 vCPUs got 7 to 9% less work done than with this patch.
 
--- 
-Jens Axboe
+It takes one update to start that.  KVM_SET_CLOCK does one when an inner VM
+is restored.  An inner VM can also cause one itself, by switching vCPU0 from
+the old kvmclock MSR to the new one, and so slow down the others.
+
+Make the first check reject kvm-clock again, like before that commit,
+because kvm-clock doesn't guarantee that the TSC is stable.
+
+Fixes: ef7d809987c9 ("KVM: x86: Use kernel timekeeping snapshots for getting kvmclock time since boot")
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+ arch/x86/kvm/x86.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index d99ba2cb239ea..0b9486606741f 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
+@@ -1455,7 +1455,12 @@ static bool kvm_snapshot_has_tsc(struct system_time_snapshot *snap,
+ 		return true;
+ 	}
+ 
+-	if (snap->hw_csid == CSID_X86_TSC && snap->hw_cycles) {
++	/*
++	 * kvm-clock also reports a TSC value, but doesn't guarantee that the
++	 * TSC is stable.  Reject it to match gtod_is_based_on_tsc().
++	 */
++	if (snap->cs_id != CSID_X86_KVM_CLK &&
++	    snap->hw_csid == CSID_X86_TSC && snap->hw_cycles) {
+ 		*tsc_timestamp = snap->hw_cycles;
+ 		return true;
+ 	}
+---
+base-commit: d82c92691a1e001ae75083f7d4eb9350d4a8ec27
+change-id: 20261217-b4-kvm-clock-host-8bf502940875
