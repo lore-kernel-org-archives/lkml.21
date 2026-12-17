@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540456;
-	b=R2dqVBLcBO303BfVPw/NHLl9jCujUamy0aBOf7ghks9xEqGjBHGGodM9wW/ki0ioioLg
-	 55DO17qgOVnjmWr0rzCrXwa6ioEHN7O2seKzIa56i9z6yxurvbq5yVP1uyKbFpxC/B9g0
-	 JL1KF1bpGd6y5m4jrc0CNQCX0hFQBMvmExqfmX2wU0lFHrqNpiVRwI6m0D0GgR8e+U/P7
-	 VuIucq280p7FTsmUIFLIi29DymcMy1k3RsQ37D9WQaIRQ/rz4m4FKwqqIwH7jz9pBUrnl
-	 bhJa7IHPznaBb5AvkWMG+WTvHSs6yEkm/iMl7O54GRhMTg1QNW5angdWYJrwUJ5dGDw==
+	t=1797540463;
+	b=QJOsxyZVcGX1u94eg5RQcWSo3uXwq5v+lGvO4bqKctm533pjZeQT/cshD7qyqr8zXctQ
+	 mMUON4+F+T7Yq6AeiVeNPkAthu3WmnAfVMbcdK/hLq0Nxqb7/gLMIbIFredOeP+tUO2JU
+	 wPZ/YyyzJFjaI2I+wNB/jhQatpaS4xtDjp0v7igG88h0V+QMAXtuyGqG/qkqftr7z4CO8
+	 a50sQ9zkKT4u8DqhjIhL33yT2uIS0/yGos5fYv//kXpXYjEKd5SrMfX5k0p93ATeAUsTU
+	 RqKM1ouMJVp4DEELeSiHaCVzgb6xo7MrxjbN6Yjs253VGTSDz5fuvdk6qrc62eER75A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540463;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=CD2OqY4stLBL1V+BTCsOWqoAm1ZdzHOOY3fPM7gxQoA=;
-	b=gpLOWCvyJDB8fFrsBf07jy14vrMWkaWmAqLkk/fiP8a3VmI/1IrQIU1DS9vsQKPqrWb5
-	 LpuDBincFU6uWt2GXpQpyhn0NWHBGmA2hB/G74xRuqMZzWLr2tKK78+Xox9FNx0YFIFcG
-	 Y/N20Ni54DLfEO0uI3VDLJ4euxnYugOJ3ORpG48QdYmoViax0QDq4iBA5aqUOwQskg+f5
-	 EdOcWDnpYAFoBZ1C9Rk1n32vD5sCCxoNRzfsJdyL3Edx80i0k0xxf6ij695ooxI8QRNG+
-	 TswXfno2Aq0/C6dCY+/9nAKBcxz6ron7C/V3MkI+AefzICR5qwzLYwzZW9v3d6PULPg==
+	bh=Zv0bxVshdDjREYb8WAyit1ZcgQdbKW7ZVe47eUh/5E8=;
+	b=cWob8XvDZD0LbnPA5CxzvlNiYzlgF9AkL1CV2ZSryVykGs7ftB7Q8wFg5UwzqhcO9GLO
+	 XJ2VZFrDMfTTZRyj0v6OdwlPNosmYbHD+NE3DPAhz0e2qrjbV7nnB4dgWCkxqJ0Hc3TMB
+	 fCXpgQyY/NjDFBbatovWir4v0ytHz1KlDW69JbBOli8GBYsn3VlrK5lUB+L9hA8Cr15qU
+	 2oHspBd1ZEupaYFmHOTfzJHlC58i1bZZS/9MKKEk+Q7OEG+Q9MOxvYhPPKtf83xZKI1bH
+	 20k3A/h4w/K9uhowfP3BneNOeDyF8C5gZrVHS7r3nelEV2du/hjZYEH+rou7i4zwRAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qbdi1Txt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrSnGPf0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5488D606A32F;
-	Thu, 17 Dec 2026 20:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5790A606A68E;
+	Thu, 17 Dec 2026 20:47:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qbdi1Txt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF251F000D9;
-	Thu, 17 Dec 2026 20:47:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrSnGPf0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 696691F000D9;
+	Thu, 17 Dec 2026 20:47:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540456;
-	bh=CD2OqY4stLBL1V+BTCsOWqoAm1ZdzHOOY3fPM7gxQoA=;
+	s=k20260515; t=1797540463;
+	bh=Zv0bxVshdDjREYb8WAyit1ZcgQdbKW7ZVe47eUh/5E8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Qbdi1Txt70EXgfxhGKaBXPnyRRKblbVl1oow34HYa0JHk5c+4Bv7Hjm3EGyxBgjum
-	 psHp9xEWiT7P6V191FnM6P3ZPgio6XkZehM/a/Z0eYlOyyV1hJCRzDlLF7Zqs/IreZ
-	 4zsW6tWkzUK8xFFT3SCDJy0Z6LxLF7A3X2Cmmlhhoq4kCTAEqBHhrCEnIcSVAkQOtG
-	 qrgL/UtUj/aAi/7WcltbnSd7pIrOQb96nQKqH1Bs7aKQD4b6kgrYD1VQ/+iaygNWS/
-	 /3nloxgV/lbB/btil19X9LKpdUda8DB8avpoEaFAq6gpi/Os2NAWyYxfsNS1qmBixl
-	 b4Adh+CelCiFg==
-Subject: Re: [PATCH net-next v7 02/10] enic: track datapath state through stop
- and reset
+	b=jrSnGPf0QD60BziSosaWVNAeXsUY3LQEMBqd4zM1XIXBnwnFSA+d5/RySXcPcA+dX
+	 zvRwJDUP77lBWM1wsxopSOqVRt6Xj3cqzxeuPUE7fyPBvGy179Y6LUH6HXYKMEMPb1
+	 yWTkAyR/Ki5GKbui3crO/hEVmv6O+2phpFj4XwvyAexskbnz0r1LiKnsrSyL56plKh
+	 IvQjvURG1X31fLAYo282PF3JWuZND5Tzh75V1PWy1aG8QYDl/0ubh/MtLgnN0f4rDY
+	 7GsSb2BL0MYwKW+knyV7dj6ejc2MDem0UtqHBvYePCIrC7atrgY+NnXuA9pa71CiIZ
+	 SCBbKchIPWSCw==
+Subject:
+ Re: [PATCH net-next v7 10/10] enic: configure V2 VF receive mode over mailbox
 From: netdev-bot+sashiko@kernel.org
 To: satishkh@cisco.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -49,11 +49,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sebaddel@cisco.com,
  aradhana@cisco.com, rfaucett@cisco.com, sdf@fomichev.me, shuah@kernel.org,
  linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 20:47:34 +0000
-Message-ID: <179754045483.3147.9461552270752026056@kernel.org>
-In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-2-242d103cf9dc@cisco.com>
-References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-2-242d103cf9dc@cisco.com>
-X-sashiko-severity: High
+Date: Thu, 17 Dec 2026 20:47:42 +0000
+Message-ID: <179754046200.3147.7245313341584141652@kernel.org>
+In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-10-242d103cf9dc@cisco.com>
+References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-10-242d103cf9dc@cisco.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (2) · Medium: 5 · Low: 1
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,449 +77,231 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] When vnic_wq_disable()/vnic_rq_disable() fails, a queue can
-  still be RUNNING.
-- [Medium] enic_reset() and enic_tx_hang_reset() can leave the device in
-  a stopped-but-UP state that still accepts a user reopen, which skips…
-- [Medium] After a queue-disable failure, enic_stop() takes the new
-  stop_failed path.
-- [Medium] Both recovery workers now skip the firmware device reset
-  whenever enic_stop() reports a queue-disable failure.
-- [Medium] enic: missing presence and MTU guards in
-  enic_change_mtu_work() after reset
-- [Medium] enic: interrupts left unmasked after napi_disable() and
-  enic_free_intr()
-- [Low] The commit fixes several long-standing upstream bugs but has no
-  Fixes: tag, and it bundles many independent changes into one patch.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  edits this function and leaves the error path unchanged.
-- [High] This problem wasn't introduced by this patch, but
-  vnic_dev_notify_unset() frees the coherent notify buffer before…
+- [Medium] A permanently rejected secondary address keeps taking an
+  exact-filter slot on every update and can push a valid address out of…
+- [Medium] When enic_set_vf_rx_mode() needs to enable a new broad mode
+  and that request fails, it returns before exact-filter synchronization.
+- [Medium] In enic_set_vf_rx_mode(), any error from
+  enic_vf_sync_mac_filters() other than -EACCES returns before the final…
+- [Low] enic: duplicate broad-mode denial logs in enic_set_vf_rx_mode()
 
 --
 
-enic: track datapath state through stop and reset
+enic: configure V2 VF receive mode over mailbox
 
-This commit adds a datapath_open flag so that enic_stop() tears down
-software state only once. enic_stop() now frees IRQs before the queue
-disables, tries every disable, and detaches the netdev if a stop, reset
-or init fails. Runtime reset and INIT devcmds are now serialized under
-devcmd_lock, the legacy hang reset fallback polls for soft reset
-completion before INIT, and ring changes are rejected on a detached
-device.
+This adds an asynchronous ndo_set_rx_mode_async callback for V2 VFs. The
+callback sends unicast/multicast exact filters and packet-filter flags to
+the PF over the mailbox. It orders broad-mode enable and withdrawal around
+the exact-filter sync, tracks per-address results from the PF reply, and
+replays receive mode after internal reopen.
 
-> diff --git a/drivers/net/ethernet/cisco/enic/enic_ethtool.c b/drivers/net/ethernet/cisco/enic/enic_ethtool.c
-> index 61541fb8db7b7..d69963755b6be 100644
-> --- a/drivers/net/ethernet/cisco/enic/enic_ethtool.c
-> +++ b/drivers/net/ethernet/cisco/enic/enic_ethtool.c
-
-[ ... ]
-
-> @@ -409,6 +412,8 @@ static int enic_set_ringparam(struct net_device *netdev,
->  	}
->  	if (running)
->  		dev_close(netdev);
-> +	if (!netif_device_present(netdev))
-> +		return -ENODEV;
->  	c->rq_desc_count =
->  		ring->rx_pending & 0xffffffe0; /* must be aligned to groups of 32 */
->  	c->wq_desc_count =
-
-[Severity: High]
-This isn't a bug introduced by this patch, but this function is being
-changed here. What happens if enic_alloc_vnic_resources() fails after
-dev_close()?
-
-	err = enic_alloc_vnic_resources(enic);
-	if (err) {
-		netdev_err(netdev,
-			   "Failed to alloc vNIC resources, aborting\n");
-		enic_free_vnic_resources(enic);
-		goto err_out;
-	}
-
-This leaves every vnic_rq and vnic_wq freed, and vnic_rq_free() sets
-rq->ctrl = NULL. err_out only restores the old descriptor counts.
-
-A later ip link set up would then reach:
-
-enic_open()
-  vnic_rq_enable(&enic->rq[i].vrq)
-    iowrite32(1, &rq->ctrl->enable)
-
-with rq->ctrl == NULL. Can this oops?
-
-There is a second case. If dev_open() fails after a successful
-reallocation, err_out restores the old c->rq_desc_count and
-c->wq_desc_count, but the rings are sized for the new counts. Is that
-intended?
+Link: https://lore.kernel.org/r/179648809991.3146.3389639661633696532@kernel.org
 
 > diff --git a/drivers/net/ethernet/cisco/enic/enic_main.c b/drivers/net/ethernet/cisco/enic/enic_main.c
-> index a35ec6929f45e..e0908adfa7f0d 100644
+> index 3ec26f9b1231e..b031301dc8b95 100644
 > --- a/drivers/net/ethernet/cisco/enic/enic_main.c
 > +++ b/drivers/net/ethernet/cisco/enic/enic_main.c
 
 [ ... ]
 
-> @@ -1846,8 +1861,14 @@ static int enic_stop(struct net_device *netdev)
->  {
->  	struct enic *enic = netdev_priv(netdev);
->  	unsigned int i;
-> +	int stop_err = 0;
->  	int err;
->  
-> +	/* IFF_UP can outlive a failed internal recovery. Stop software once. */
-> +	if (!READ_ONCE(enic->datapath_open))
-> +		return 0;
-> +	WRITE_ONCE(enic->datapath_open, false);
+> @@ -1669,17 +1671,482 @@ static int enic_set_mac_address(struct net_device *netdev, void *p)
+
+[ ... ]
+
+> +static int enic_vf_collect_mac_ops(struct enic *enic,
+> +				   struct netdev_hw_addr_list *list,
+> +				   const struct netdev_hw_addr_list *other,
+> +				   bool add, unsigned int *projected_uc,
+> +				   unsigned int *projected_mc,
+> +				   struct enic_mac_addr *macs,
+> +				   struct enic_vf_mac_op *ops,
+> +				   u16 *num_ops)
+> +{
+
+[ ... ]
+
+> +		peer = enic_vf_link_local_peer(other, ha);
+> +		if (add) {
+> +			if (ha->sync_cnt || !enic_vf_addr_wanted(ha) ||
+> +			    *projected >= limit)
+> +				continue;
 
 [Severity: Medium]
-enic_change_mtu_work() is not touched by this patch. Does it still
-behave once a failed or blocked reset leaves the netdev IFF_UP with
-datapath_open false?
+Can a permanently rejected address keep pushing a valid address out of the
+exact-filter table here?
 
-On dynamic vNICs and SR-IOV VFs, enic_mtu_check() queues
-change_mtu_work from the notify path. Nothing cancels it before
-enic_remove(). If it runs after an aborted reset, enic_stop() has
-already called enic_dev_notify_unset(), so vnic_dev_mtu() returns 0.
-The worker then does:
+Every ADD collected here increments *projected, whatever the PF later
+answers. When the PF returns a PERMANENT_MASK result (OVERFLOW,
+NOT_PERMITTED or INVALID), enic_vf_sync_mac_filters() only records:
 
-enic_change_mtu_work()
-  new_mtu = vnic_dev_mtu(enic->vdev)   <- 0, notify unset
-  _enic_change_mtu(netdev, new_mtu)
-    enic_stop()                        <- returns 0 at once
-    WRITE_ONCE(netdev->mtu, new_mtu)
-    enic_open()
+	if (flags & ENIC_MAC_ADDR_FLAG_PERMANENT_MASK) {
+		if (add)
+			permanent_add = true;
+		...
+		continue;
+	}
 
-The reset worker may have detached the device. In that case
-enic_open() fails with -ENODEV and netdev->mtu stays at 0. The return
-value is discarded, and the worker logs "interface MTU set as 0".
+ha->sync_cnt stays 0 and the filter counter is not raised.
+enic_set_vf_rx_mode() then maps -EACCES to 0, so the core does not retry.
 
-The worker may instead have bailed out without detaching, for example
-through the enic_control_dma_unresolved() branch or a plain
-enic_open() failure inside the reset. The device is then still
-present, and enic_open() can succeed with netdev->mtu == 0.
-enic_rq_alloc_buf() sizes RX buffers as netdev->mtu + VLAN_ETH_HLEN,
-so the RQs get 18 byte buffers. The datapath also comes back up
-without the soft or hang reset that the worker refused to issue, and
-the V2 VF admin channel stays closed.
+On the next callback the same address passes the check above again and
+takes a projected slot again. enic_vf_count_addrs() also keeps counting it
+in uc_count/mc_count.
 
-This path also bypasses netif_set_mtu_ext(), so ENIC_MIN_MTU and
-ENIC_MAX_MTU are never enforced on the firmware value.
+Take 31 valid unicast addresses plus one NOT_PERMITTED address that comes
+first in dev->uc. The rejected entry and 30 valid addresses fill the
+31-entry projection, so only 30 filters are installed. The last valid
+address is never tried, even though the PF has a free slot.
 
-This patch makes an IFF_UP netdev with a stopped datapath an expected
-outcome of failed recovery. It adds netif_device_present() checks to
-the reset workers and enic_set_ringparam(), but not to this worker.
-Should _enic_change_mtu() or enic_change_mtu_work() check
-netif_device_present() and datapath_open, and reject a zero or
-out-of-range MTU? Or should the reset workers cancel change_mtu_work
-before they stop the datapath?
+Because uc_count is 32, PROMISCUOUS is requested. If PF policy denies it
+(an untrusted VF), is traffic to that untried valid address silently
+dropped? Multicast behaves the same way with 32 valid addresses plus one
+rejected address.
 
-[Severity: High]
-After a queue disable fails and enic_stop() takes stop_failed,
-datapath_open is already false. Does that turn every later enic_stop()
-into a no-op, including the one that unregister_netdev() calls from
-enic_remove()?
+The all-zero exclusion in enic_vf_secondary_addr_valid() covers only one
+INVALID address:
 
-If so, the queue disables and enic_dev_notify_unset() are never
-retried. enic_control_dma_unresolved() does not account for a failed
-datapath stop either:
+	!is_zero_ether_addr(ha->addr) &&
 
-static bool enic_control_dma_unresolved(struct enic *enic)
-{
-	return enic_admin_channel_is_quarantined(enic) ||
-	       READ_ONCE(enic->sriov_stats_dma_unresolved);
+The commit message acknowledges this limitation ("a rejected ADD can leave
+an exact filter slot free while a later eligible address remains
+untried"). It says the problem was reproduced with a mocked PF and that
+reproduction with a supported PF is still pending.
+
+Could permanent ADD denials be remembered per address, so they are not
+collected and counted again on every update? As it stands, every
+receive-mode update also resends ADDs that the PF has already denied
+permanently.
+
+[ ... ]
+
+> +	broad_enable_needed = flags & broad_modes & ~applied_broad;
+> +	broad_withdrawal = applied_broad & ~flags;
+> +	if (broad_enable_needed) {
+> +		/* Establish newly required broad coverage before an independent
+> +		 * exact-address rejection can block it. Retain currently applied
+> +		 * broad modes while establishing the newly required modes.
+> +		 */
+> +		prefilter_flags = flags;
+> +		prefilter_flags |= applied_broad;
+> +		err = enic_vf_set_pkt_filter(enic, prefilter_flags,
+> +					     &applied_flags);
+> +		if (err) {
+> +			/* A combined transition retains the old applied broad mode
+> +			 * until the new one is established. If that request fails, the
+> +			 * stale mode may remain active outside the requested policy.
+> +			 */
+> +			if (broad_withdrawal &&
+> +			    !READ_ONCE(enic->mbox_tx_poisoned) &&
+> +			    !READ_ONCE(enic->vf_mbox_reconnect_required))
+> +				enic_mbox_vf_require_reconnect(enic);
+> +			return err;
+> +		}
+
+[Severity: Medium]
+Should this early return apply only when broad_withdrawal is set?
+
+If broad_enable_needed is set and broad_withdrawal is not, there is no
+stale broad acceptance to fence. A failed enable still skips
+enic_vf_sync_mac_filters() for this snapshot.
+
+enic_mbox_vf_handle_set_pkt_filter_reply() maps an ENIC_MBOX_ERR_GENERIC
+ret_major to -EIO without requesting reconnect. Suppose the PF keeps
+rejecting the broad request as a whole-request error instead of returning
+a reduced applied mask. Then every callback fails here while
+IFF_PROMISC/IFF_ALLMULTI is set or a class overflows. The core gives up
+after a bounded number of retries:
+
+net/core/dev_addr_lists.c:netif_rx_mode_schedule_retry() {
+	...
+	if (dev->rx_mode_retry_count >= NETIF_RX_MODE_RETRY_MAX) {
+		netdev_err(dev, "rx_mode retry limit reached, giving up\n");
+		return;
+	}
+	...
 }
 
-So enic_remove() takes the ordinary teardown path:
-
-enic_remove()
-  unregister_netdev()
-    enic_stop()               <- returns 0
-  enic_dev_deinit()           <- frees WQ/RQ/CQ rings
-  enic_dev_close()
-  vnic_dev_unregister()       <- dma_free_coherent() of vdev->notify
-  ...
-  pci_disable_device()
-
-Can a vNIC whose queue never cleared RUNNING still DMA completions,
-descriptor fetches or notify writes into this freed memory before
-pci_disable_device()? The comment in enic_remove() saying "All generic
-queues and CPU entry points followed ordinary teardown" would not hold
-here.
-
-The enic_open() error path has the same problem: it detaches the
-device after an RQ disable fails, while that RQ still has posted
-buffers.
-
-The commit message says "This software flag does not prove DMA has
-stopped". In the baseline, the reset workers still issued a soft or
-hang reset after a failed stop. With this patch they skip that reset
-when stop_err is set, and remove no longer retries the stop. Is
-anything left that quiesces the device before these frees?
-
-> +
->  	for (i = 0; i < enic->intr_count; i++) {
+Would new multicast joins or macvlan unicast addresses then never get
+their exact filters installed, even though installing them could only add
+coverage? This assumes the PF answers SET_PKT_FILTER with a whole-request
+error rather than an applied mask.
 
 [ ... ]
 
->  	for (i = 0; i < enic->rq_count; i++) {
->  		err = vnic_rq_disable(&enic->rq[i].vrq);
-> -		if (err)
-> -			return err;
-> +		if (err && !stop_err)
-> +			stop_err = err;
->  	}
-> +	if (stop_err)
-> +		goto stop_failed;
->  
->  	enic_dev_notify_unset(enic);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but enic_dev_notify_unset()
-ends up in vnic_dev_notify_unset(), which frees the notify buffer
-before it tells firmware to stop writing to it:
-
-int vnic_dev_notify_unset(struct vnic_dev *vdev)
-{
-	if (vdev->notify) {
-		dma_free_coherent(&vdev->pdev->dev,
-				  sizeof(struct vnic_devcmd_notify),
-				  vdev->notify, vdev->notify_pa);
-	}
-
-	return vnic_dev_notify_unsetcmd(vdev);
-}
-
-vnic_dev_notify_unsetcmd() sends CMD_NOTIFY with paddr = 0 only after
-the free. Can firmware DMA a notify update (link state, error, msglvl)
-into the freed coherent buffer during that window?
-
-Would sending the unset command first and then freeing the buffer
-close the window?
-
-> -	enic_unset_affinity_hint(enic);
-> -	enic_free_intr(enic);
->  
-
-[Severity: Medium]
-enic_stop() masks every vector and calls enic_synchronize_irqs()
-before napi_disable(). A NAPI poll that is already scheduled still
-runs to completion inside napi_disable(). enic_poll(),
-enic_poll_msix_wq() and enic_poll_msix_rq() all finish with
-vnic_intr_unmask().
-
-On a shared INTx line, enic_isr_legacy() also unmasks io_intr when
-another device's interrupt arrives:
-
-	pba = vnic_intr_legacy_pba(enic->legacy_pba);
-	if (!pba) {
-		vnic_intr_unmask(&enic->intr[io_intr]);
-		return IRQ_NONE;	/* not our interrupt */
-	}
-
-Nothing masks the vectors again after that. With this patch,
-enic_free_intr() runs before vnic_wq_disable(), vnic_rq_disable() and
-enic_dev_notify_unset(). Any completion, error or notify event raised
-while the queues are being disabled then has no handler.
-
-For INTx the line is level triggered and shared. Could an unhandled
-assertion from the vNIC make the kernel report "nobody cared" and
-disable the line for the other devices on it? For MSI, free_irq()
-does not mask the source in the device either.
-
-On the stop_failed path this window has no end. The queue that failed
-to stop may still be running, and the notify buffer is still
-registered with firmware. A clean stop does not mask the vectors
-either, because vnic_intr_clean() only clears the credits.
-
-Should enic_stop() mask all enic->intr[] entries again after the
-napi_disable() loop and before enic_free_intr()?
-
-[ ... ]
-
-> @@ -1903,6 +1928,13 @@ static int enic_stop(struct net_device *netdev)
->  		vnic_intr_clean(&enic->intr[i]);
->  
->  	return 0;
-> +
-> +stop_failed:
-> +	/* Prevent another open from treating this partial stop as a clean one.
-> +	 * Generic queue DMA lifetime after a stop failure is separate work.
-> +	 */
-> +	enic_detach_after_recovery_failure(enic);
-> +	return stop_err;
->  }
-
-[Severity: Medium]
-Does this path leak the RX page pools?
-
-stop_failed skips vnic_wq_clean(), vnic_rq_clean() and
-page_pool_destroy(). The driver never re-attaches the netdev, and
-datapath_open is already false. That means the enic_stop() call from
-unregister_netdev() in enic_remove() returns 0 at once, and removal
-continues:
-
-enic_remove()
-  unregister_netdev()
-    enic_stop()                  <- returns 0
-  enic_dev_deinit()
-    ...
-    enic_free_vnic_resources()   <- WQ/RQ buf arrays freed, outstanding
-                                    TX skbs and DMA mappings lost
-    ...
-    kfree(enic->rq)              <- last reference to the page pools
-    kfree(enic->napi)
-
-The pools were created with pp_params.napi = &enic->napi[i], and only
-page_pool_destroy() clears p.napi. The pools stay listed, so a netlink
-page pool dump would still reach:
-
-page_pool_nl_fill()
-    napi_id = pool->p.napi ? READ_ONCE(pool->p.napi->napi_id) : 0;
-
-Is this a use-after-free read of the freed enic->napi array?
-
-The enic_open() error path above does the same for any RQ whose
-vnic_rq_disable() fails. It keeps that RQ's pool and then detaches the
-device.
-
-[ ... ]
-
-> @@ -2305,19 +2409,34 @@ static void enic_reset(struct work_struct *work)
->  		goto reset_out;
->  	}
->  
-> -	enic_stop(enic->netdev);
-> +	stop_err = enic_stop(enic->netdev);
->  	if (enic_is_sriov_vf_v2(enic))
->  		enic_mbox_vf_link_state_reset(enic);
-> +	if (stop_err || enic_control_dma_unresolved(enic)) {
-> +		netdev_err(enic->netdev,
-> +			   "Recovery blocked after close (datapath stop %d)\n",
-> +			   stop_err);
-> +		goto reset_out;
+> +	err = enic_vf_sync_mac_filters(enic, uc, mc);
+> +	if (err == -EACCES) {
+> +		/* Do not spend the core retry budget repeating an exact operation
+> +		 * that the PF rejected permanently. Finish any independent packet
+> +		 * policy change below before returning success.
+> +		 */
+> +		err = 0;
 > +	}
-
-[Severity: Medium]
-What state does this leave the device in when enic_stop() succeeds but
-enic_control_dma_unresolved() returns true? That can happen when
-sriov_stats_dma_unresolved is set on a PF without an admin channel,
-for example with V1 SR-IOV.
-
-In that case this branch goes to reset_out without detaching and
-without calling dev_close(). Every other new failure branch in these
-workers detaches the device.
-
-The netdev stays netif_running() and present, with datapath_open false
-and carrier off. A later ip link set down does nothing because of the
-datapath_open check in enic_stop().
-
-The following ip link set up runs enic_open(). That only checks device
-presence and VF V2 quarantine, not sriov_stats_dma_unresolved.
-
-Wouldn't that re-enable the WQs and RQs without the soft reset this
-worker refused to issue? The admin channel closed earlier in the
-worker would also stay closed. enic_tx_hang_reset() has the same
-branch.
-
-[ ... ]
-
-> @@ -2368,19 +2491,48 @@ static void enic_tx_hang_reset(struct work_struct *work)
->  	}
->  
->  	enic_dev_hang_notify(enic);
-> -	enic_stop(enic->netdev);
-> +	stop_err = enic_stop(enic->netdev);
->  	if (enic_is_sriov_vf_v2(enic))
->  		enic_mbox_vf_link_state_reset(enic);
-> +	if (stop_err || enic_control_dma_unresolved(enic)) {
-> +		netdev_err(enic->netdev,
-> +			   "Recovery blocked after close (datapath stop %d)\n",
-> +			   stop_err);
-> +		goto reset_out;
-> +	}
+> +	if (err)
+> +		return err;
 > +
-> +	err = enic_dev_hang_reset(enic, &needs_init);
-
-[Severity: Medium]
-When enic_stop() fails a queue disable, this skips enic_dev_hang_reset()
-entirely. The device stays detached: enic_stop() has already called
-enic_detach_after_recovery_failure(), and nothing re-attaches it.
-
-A TX hang seems like the case where a WQ is least likely to clear
-RUNNING within the short poll in vnic_wq_disable():
-
-	for (wait = 0; wait < 1000; wait++) {
-		if (!(ioread32(&wq->ctrl->running)))
-			return 0;
-		udelay(10);
-	}
-
-CMD_HANG_RESET is the firmware command meant to recover that state.
-
-IRQs are now freed before the disables. Could the worker issue the
-reset, re-check the queues and then reopen? As written, a transient
-stall leaves the interface detached until rebind or reboot.
-
-The commit message says recovery stops on a failed stop, but not why
-the reset itself is skipped. The same applies to enic_dev_soft_reset()
-in enic_reset().
-
-In the baseline, an MSI/MSI-X reopen after a failed stop also failed,
-because the IRQs were still requested. So the lost recovery mainly
-affects INTx.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/cisco/enic/vnic_dev.c b/drivers/net/ethernet/cisco/enic/vnic_dev.c
-> index 92eec1455ceb8..a78bd58f950f5 100644
-> --- a/drivers/net/ethernet/cisco/enic/vnic_dev.c
-> +++ b/drivers/net/ethernet/cisco/enic/vnic_dev.c
-> @@ -721,17 +721,23 @@ int vnic_dev_hang_reset(struct vnic_dev *vdev, int arg)
->  {
->  	u64 a0 = (u32)arg, a1 = 0;
->  	int wait = 1000;
-> -	int err;
->  
-> +	vdev->hang_reset_uses_soft_reset = false;
->  	if (vnic_dev_capable(vdev, CMD_HANG_RESET)) {
->  		return vnic_dev_cmd(vdev, CMD_HANG_RESET,
->  				&a0, &a1, wait);
-> -	} else {
-> -		err = vnic_dev_soft_reset(vdev, arg);
-> -		if (err)
-> -			return err;
-> -		return vnic_dev_init(vdev, 0);
->  	}
-> +
-> +	/* enic_dev_wait() polls SOFT_RESET_STATUS. INIT follows reset completion
-> +	 * in the driver, after the ordinary close has succeeded.
-> +	 */
-> +	vdev->hang_reset_uses_soft_reset = true;
-> +	return vnic_dev_soft_reset(vdev, arg);
-> +}
+> +	if (!target_filter_updated && filter_needed) {
+> +		err = enic_vf_set_pkt_filter(enic, flags, &applied_flags);
 
 [Severity: Low]
-This isn't a bug, but this hunk fixes long-standing upstream behaviour.
-The legacy fallback used to send CMD_INIT right after starting
-CMD_SOFT_RESET, without waiting for the reset to finish.
+With dynamic debug enabled, doesn't this report the same PF denial
+more than once per callback?
 
-The same applies elsewhere in the patch. enic_stop() used to return on
-the first disable error while IRQ handlers were still registered. The
-reset workers also ignored a failed enic_open() and later ran
-enic_stop() a second time.
+enic_set_vf_rx_mode() calls enic_vf_report_pkt_filter_denial() three
+times:
 
-Should these fixes carry Fixes: tags? Would they be easier to review
-and backport if they were split out from the devcmd_lock
-serialization, the detach-on-failure policy and the ring change
-rejection?
+- after the broad-enable phase
+- after the broad-withdrawal phase
+- unconditionally here
 
-The commit message only says the issues were found "while reviewing
-the V2 VF mailbox series", so it is hard to tell which hunks fix
-upstream behaviour.
+When either earlier phase ran, target_filter_updated is true, so both
+final branches are skipped. applied_flags still holds the mask from the
+earlier phase, so the same flags/applied_flags pair is reported again.
+
+A standalone broad enable, or a partial withdrawal, that the PF denies
+therefore logs "PF policy denied promiscuous receive mode" twice. A
+combined transition, for example promiscuous to all-multicast, logs it
+three times.
+
+The else-if branch that copies enic->vf_pkt_filter_applied into
+applied_flags is also effectively dead. It runs only when filter_needed
+is false. That requires (flags & broad_modes) == 0, so the report that
+follows can never print anything on that path.
+
+This is only debug noise. Would it be simpler to report once, for
+whichever phase last set applied_flags? For example: drop the two
+intermediate calls, remove the else-if branch, and make this trailing
+report conditional on target_filter_updated || filter_needed.
+
+[Severity: Medium]
+Can the other exact-sync errors block packet-filter changes that are only
+applied in this final phase?
+
+Only -EACCES is cleared above. These errors all return before this
+enic_vf_set_pkt_filter() call:
+
+- -EAGAIN from a SKIPPED ADD
+- -ENOMEM from the kcalloc() calls
+- -EOPNOTSUPP
+- a whole-request ADD-only -EIO
+
+Changes that are only applied here include:
+
+- clearing CMD_PFILTER_MULTICAST or CMD_PFILTER_BROADCAST, for example
+  "ip link set dev X multicast off"
+- narrowing a broad mode that was requested earlier but denied by the PF.
+  In that case applied_broad is 0, so neither broad_enable_needed nor
+  broad_withdrawal is set. filter_needed is true only because
+  vf_pkt_filter_requested != flags.
+
+The bounded retry recovers from transient errors. If the PF keeps
+answering an ADD with SKIPPED, every later callback returns at this point.
+Would the PF then keep the stale flags indefinitely? For example, it could
+keep delivering multicast after the user disabled it, or keep a
+PROMISC/ALLMULTI request the VF no longer wants.
+
+The -EACCES path already aims to "Finish any independent packet policy
+change below". Could the other ADD-side errors take the same path before
+returning?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc%40cisco.com
