@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515358;
-	b=iCL5uwMcezk8B817xIdjEnnMe+PCdI35reVRG++ixUlMwEygnVefIz5cboONfJV+q3jH
-	 b3ZOAFj9r/nxbWucepfgXzlR8kKAC4u9zQwQhOtf2tU0wfYE95OtJI2Qq8/LXgwG15Qfu
-	 TP75TVehfT77yKQzbBftM/oCBBrQPn2rJ/e+8UY04sp/ctq3wdN9PFYWjwwJ59mbl+b1L
-	 DBZGGRarzfQTTrB9NgM1ViMar2MxW1uXRKWI4DVSp5AGksilVJ5HNQFj9A9IFVFhe1L91
-	 xJmGf8yWEMLgcaILjJP7PWheRhMI1H0MkTeJBcW3HU7DyZRMmqSpbKDZiJ8n8bXvVUA==
+	t=1797515484;
+	b=cG9Hj3t+iCgEKYD9jodxhctE0xTl6JGSogr5tzFTwsEwG/M+bBNt9/x0O8F0KpggGgW0
+	 vendAa0pVUzW74psJXCA7QQBa/TY6YUZomQaN57P8kRfZOtPa2ahmXO2SBqXb4wK52ny8
+	 pJ8UgvHkhb62Xu8Jy5UTYMEP49EesS/JDS2yo34t0mVGoxHw2EY22qa/fHPc+8DnH45Ow
+	 a2KGPNRjgpVr59dpl+VQpidisfiC3i3KlFGyeGJpl1Ibu9N+styImr7f/i1WcVSkM0uxz
+	 dCSxdowDR2bk2LYoZYX+JplmDSE/SZ8HU8ipCHXf6kL21FNf4oL/YhZj9cEk5gZ1J+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515358;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8GZzieMbkp1C+Wc+DJ5bxZglx9D+9Gaf491BdNGXCAA=;
-	b=ZKMQwSasp6h5H4euojMUgLcdqtULT0/UbjquO/YG7YUcbSuz7ucSN1Qrg607Dom0zj6Y
-	 6lQZ1jkHLS8p9IC39Mxo1oFOL/3fufRCbA3idWblrYvZWvCqmdaixY+pVbMk7KaYH2WQJ
-	 xcIvbWOpMaBqfquMP5KWoz53CBvhlSXte7vVFFIqbmrN7Ag0t+ee5RdwfiWcy8Mhc+8JI
-	 OpyJ7r8y6Az1kwRkKcwSO/mo+Wau3b8hhKH6uu4NGyRCXw1QpU+vBzXNDFM2CKWENpwR/
-	 8pKScb+SNWQB2H3vD3Du5Qa1tXhHi4zIqACHPhJrPRjOAmrg6qvGI0hb1qHcbbuRBxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515484;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CWNmkqUuI5/FykyP3fXQrhUeuyONTbWkf+WsrZiZB1w=;
+	b=k7IFaenEWNVrjiMVEm4cyuOioikSP4HVNNXz2vn5s1KLDCehfqFO5+Tm1evTqtrJh4d8
+	 XALwkYoGWJasZobuipouGdSPQbjzuuhPj8/tFd00Qm2vwjLYlGMwdI4JXNC8z5nbamMi2
+	 4eyfZkHMp/Y2U+mhvDJ5uoh/KjZiFg5QxnW6kPOeAUewiAqJ0cwhx7hPXQ4wYfVJihHU/
+	 3uP9Z+HvNwiY2AenvGZaZY6ijcZuQXdk5qtldT4ciqr/G3HnWu35zd+B+ngQd4y5XdNG6
+	 mpPMR0y2D9wpu8aEI7tI8ES9IWqJ8Q1uyRUguEGsVhLPgyDylWgkXTJNeHEp/suc2Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=im48aCdj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BCF606A31D;
-	Thu, 17 Dec 2026 13:49:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83BCF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xeAG0-000000005j5-187R;
-	Thu, 17 Dec 2026 13:49:04 +0000
-Date: Thu, 17 Dec 2026 13:49:01 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Ross Cawston <ross@r-sc.ca>
-Cc: Kory Maincent <kory.maincent@bootlin.com>,
-	Carlo Szelinsky <github@szelinsky.de>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Chad Monroe <chad@monroe.io>, John Crispin <john@phrozen.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] net: pse-pd: do not re-enable the PI being disabled
-Message-ID: <179751523683.1861308.10829266586324036051@makrotopia.org>
-References: <ffd0ced13f1d9de3e73d8136ec93f890fac80f79.1797334293.git.daniel@makrotopia.org>
- <20261216211125.2152-1-ross@r-sc.ca>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B86606A323;
+	Thu, 17 Dec 2026 13:51:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=im48aCdj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1121F01564;
+	Thu, 17 Dec 2026 13:51:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515484;
+	bh=CWNmkqUuI5/FykyP3fXQrhUeuyONTbWkf+WsrZiZB1w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=im48aCdjA6LXlxI3XgCIJaLNgdAUYa1J9nV0yAQ/8/Xxfdcze3z78lBQPuceVzICo
+	 3RSPXOuFLEq6bgtlKLUrmPP0xTurRzAzBrbnrPEmYZhqlYRz5vw7/ySsfOHmWMeIgK
+	 MZG9X/xpMH1jJ71BRvPNcFH73u4umLr3flLV9jBOfk6+SDj0l3UUWEaYVb6sHdlhIw
+	 WCw/MM47nzwEE+ozUZR3Um7+SjTcQXWWc7RMpf+Tmw7neCKERhrmNst7ODhb0P9Yd0
+	 WL5hZeHfzzSUnJd06l9cZg12BDQM4a20IjYxG+fb8QdNBPMsZqI2GkRN2mjUvLnCbl
+	 ahgABXnt5nBZA==
+Date: Thu, 17 Dec 2026 15:51:16 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>, Pasha Tatashin <tatashin@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Alexander Graf <graf@amazon.com>, linux-doc@vger.kernel.org,
+	kexec@lists.infradead.org, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH] kho: docs: note that early allocations use memory
+ without preservations
+Message-ID: <ayPo1HVFBQRdjddz@kernel.org>
+References: <c290893412df36aae1ce31d2abc0e9cbefaf0f1e.1796934988.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,32 +64,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216211125.2152-1-ross@r-sc.ca>
+In-Reply-To: <c290893412df36aae1ce31d2abc0e9cbefaf0f1e.1796934988.git.chris@chrisdown.name>
 
-Hi Ross,
+Hi Chris,
 
-On Wed, Dec 16, 2026 at 02:11:25PM -0700, Ross Cawston wrote:
-> I hit the same bug in October, and have a fix for it on the list:
-> https://lore.kernel.org/netdev/20261019220835.613-1-ross@r-sc.ca/
+On Thu, Dec 10, 2026 at 03:37:07PM -0500, Chris Down wrote:
+> The boot memory regions section says that after kexec the new kernel
+> only allocates from bootmem until the page allocator is up. That stopped
+> being true with commit 14773e2aa4c5 ("kho: extend scratch"). Once
+> kho_discover_noprsrv() has marked each 1 GiB block with no preserved
+> memory MEMBLOCK_KHO_NOPRSRV, memblock allocates from those blocks as
+> well as from bootmem. HugeTLB pages that memblock allocates at boot are
+> kept out of bootmem altogether, and since commit fdd843f2be1a ("kho:
+> exclude hugetlb memory from scratch size calculation") they are not
+> counted when sizing it.
 
-I missed that one, sorry.
+This is too wall-of-texty :)
+ 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+> This is based on the liveupdate tree's next branch, since it needs
+> 8bf088cb4aa5 ("kho: docs: update description of bootmem regions") from
+> liveupdate-7.5, which mainline doesn't have yet.
+> 
+>  Documentation/core-api/kho/index.rst | 18 ++++++++++++++----
+>  1 file changed, 14 insertions(+), 4 deletions(-)
+> 
+> diff --git a/Documentation/core-api/kho/index.rst b/Documentation/core-api/kho/index.rst
+> index b09547e10ba2..92860ed1bdd2 100644
+> --- a/Documentation/core-api/kho/index.rst
+> +++ b/Documentation/core-api/kho/index.rst
+> @@ -47,8 +47,8 @@ Boot Memory Regions
+>  
+>  To boot into kexec, we need to have a physically contiguous memory range that
+>  contains no handed over memory. Kexec then places the target kernel and initrd
+> -into that region. The new kernel exclusively uses this region for memory
+> -allocations before during boot up to the initialization of the page allocator.
+> +into that region. The new kernel uses this region for memory allocations
+> +during boot up to the initialization of the page allocator.
+>  
+>  We guarantee that we always have such regions through the boot memory regions:
+>  On first boot KHO allocates several physically contiguous memory regions. Since
+> @@ -63,9 +63,19 @@ Regions that would be empty are not allocated. For example, there is no low
+>  memory region when ``ARCH_LOW_ADDRESS_LIMIT`` covers all memory, and there is
+>  no global region when ``CONFIG_NUMA`` is disabled.
+>  
+> +The boot memory regions are not the only memory that early allocations can use
+> +after kexec. Right after ``setup_arch()``, the new kernel finds every 1 GiB
+> +block that holds no preserved memory and marks it ``MEMBLOCK_KHO_NOPRSRV``.
+> +From then on, memblock allocates from these blocks as well as from the boot
+> +memory regions. HugeTLB pages that memblock allocates during boot only come from
+> +these blocks and never from the boot memory regions, because they can be
+> +preserved. Allocations made from ``setup_arch()``, such as the area reserved for
+> +``cma=``, happen before this and can only use the boot memory regions.
 
-> Would you be fine with going with that series? A test on your hardware
-> would be very welcome then. Which PSE controller do you see this on?
+I wouldn't mention setup_arch() here. Just distinguish "very early" vs "not
+too early".
 
-Yes, please go ahead with your series, I'm dropping this patch.
+And HugeTLB part should be a separate paragraph IMHO.
 
-I see it on the SmartRG SDG-9000, which has two Skyworks Si3474, with
-interrupt support for the si3474 driver that I'm about to post. With
-the interrupt the core controls the power of each PI, and an admin
-disable of a port with a PD attached left the port powered, as you
-describe. Moving the retry into pse_pi_disable() and the disconnection
-branch of pse_set_config_isr(), after they update the PI's state, as
-your v2 does, fixed that on the board in admin disable and enable
-cycles, unplug and replug, and a disable during power-up.
+> +
+>  By default, the size of the boot memory regions is calculated based on the
+> -amount of memory allocated during boot. The ``kho_bootmem`` kernel command line
+> -option may be used to explicitly define the size of the boot memory regions.
+> +amount of memory allocated during boot, not counting those HugeTLB pages. The
 
-I'll test v3 on the SDG-9000 once you send it, please Cc me.
+The free memory KHO finds is not necessarily for HugeTLB, it just happens
+to be the largest and in some cases the only consumer.
 
-pw-bot: rejected
+> +``kho_bootmem`` kernel command line option may be used to explicitly define the
+> +size of the boot memory regions.
+>  
+>  The boot memory regions are declared as CMA when the page allocator is
+>  initialized so that their memory can be used during system lifetime. CMA gives
+> 
+> base-commit: f527cc23a314f16773b2d1f75cd57ef08d1f2f24
+> -- 
+> 2.56.1
+> 
 
-Daniel
+-- 
+Sincerely yours,
+Mike.
