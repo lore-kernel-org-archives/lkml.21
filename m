@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797614325;
-	b=DY3n3cSgQMn2AOoAgMz6+fTGyE5cydOx+K/A6VcX0MhV6EvG0oNYSbDwGIvOKNlQ05bl
-	 A+gHJHhW90v3HYNDykh9gY2ocWy5eCQQvrF/34W71OWINS4vZwR4997vbZ21KMzzRzoEV
-	 S3lXcOQtRA0IxOXjyDLoUz+obOkngM/rKuFErngmnw1I3sCZqS7+RlI0XXv74ZgoTmbr2
-	 lxTHNHrDueko+crAK/MEsvvPnMDpPJ30R5/hUZ8c6XcEDO50QPtf/k8GLNMdZcLRCvnTN
-	 P+q8VPBRux8qfq8ypJ9lsVR+gGwJ+0AB4K6QI+0CYvnE6N8P2apIK/ZKrlacmjeK5tw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614325;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797614333;
+	b=o2flfBhDs2XnGh57Aqqg3KvjE5ku5sS5MWyCYnpNTPPPO22tEyoRlY16re58k3Jp/cju
+	 tHRsLh5PhoRSH8/jT8YsJmjFMV2s6utmO5m5WYLmkMdXBJ/rSX848IPBmq6UjJG5S9Oqf
+	 Zy9V0ogRzYWqU1wBhlOw1CylwgDCmKhXg0dDtPDgK7ORml/GBXk91FmbfBePcZn0Oa2+z
+	 W9b4dE39FSI3pfMC3GDqMHvn/+fE4940wv2GeScpn90QuDvv6qFh6cvj7V1MjNtlDhmLu
+	 QIKmsKpPr4zKE9Z/AYSgvbtIP1WzfYVfgeEHWlrEwcg0qSn7SXIkyFoF7Xf3W8onApA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614333;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Wjba2wrCg/EkLJbq2mH1jHXFfSRTk1aAqIhdRjdaK54=;
-	b=xJnVfAPmetdndY9vsEc2XO5ilrv7Wff9f6RloaoPljv06G6cUYp1KzdytxnZ8EgdDq3W
-	 jzjIAlvJNWI8jFfjIveksFyOFlIExvk74a1NhFSLvxiUDQd+/sKC9+HroyF5Ee53f8PfU
-	 cUc1fPcliXoyw8BpkM+vV0uC6fYLqyerXaqLumL2FEFOAyoJXDvneMG8Hl1q+RG5UgJTZ
-	 dk/HUZdgO9FzIi0ZmJH4DoEmtNEz/1PqHwVtkMi6ntLGrKVE1mkb4OJNBopgfKwueGAyL
-	 XrpNYO8MBjNKn05LMFPUcidE34YKghsM3OYphpAZS+tD8fNYUQPrzQ0u0Ezb625LjBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=+rqYrWlzPmwpCzUpWSRObwtUS/fl7WD+/v12Lp6S3Bc=;
+	b=x1tkX1dEWZoyGiK7EDj6jTv5gytyqbJ6xEZ7DurG/WZNxyLjBVoG5hV1j6LRhd5JdfDe
+	 WDGpJlJiMnk63BBFIRWwx7yM2pHp5dfNafUaAr9COo+Vt0IP2aV6XwvbZAFPg0Sza9/+b
+	 H5EnnMV2h6N7vI4mumni1hhvPr1ovVcIJrQqEMSqorRqqkdqXC8950AmhbypqEVkNNZ3I
+	 oofgH3GXfTFj+2dypHLeTPvCC+8dvG/KXzZAx8VFhjQPQSXM8uBCq+/UegJVj8p92fw15
+	 UacMci0sLelYLb1QfnfdBsIuAaiagzE6dEK2Pj8+6OgRpoEaWbaPZKpOMS7g1D5lIXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qg5hMPTu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivh6z8eb;
+	arc=none smtp.remote-ip=74.125.229.136
+Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4828D606A68F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:18:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4828D606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFBF606AF0B
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:18:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CFBF606AF0B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qg5hMPTu
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67db0791748so2005034d50.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:18:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797614324; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LySnKuVKEXu813jNPjJx5J2ZS2Ic/zWMs90Ow+LKDdCDA6PqsKAA+9oj9bTRwkVW47
-         nkgWosjuTe/vf39CfpN+rczazMY23AK654AUdxX1Lkma/4301kCabxNMGv5eFiDwCPXD
-         3utMvs2yExexz0e9XuobqymF+y63DdjGzeDthwo6J/19aSOklQFeyWPW4QpYsiWJNQH7
-         3972z3reHxdezlk8vZ7lwzyXpaW305yksHOS6uyW6WVLJpUkWPh0J8JnI38dE1fgQqhq
-         AtJMcTW/+2Om3/3BeFr9ugjFrbc5VvEaz9wFOjUfAZ9qCAAxiKnCbd+EzGEHkwbLAkwa
-         Pu7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Wjba2wrCg/EkLJbq2mH1jHXFfSRTk1aAqIhdRjdaK54=;
-        fh=j2a4peoU7nXsXQnkkLL3FPuYks/f0OEMlvUScPlx2uw=;
-        b=p/JRwPuwudXyFd4/3b4VhiUhg0SyIsRRBHS+JNn6HuQucLcd1hEdUIwV4m+zA41V8V
-         ZfAW/vpCCjXiHqpzF3xWD+GhR2uBOTEb1+/9aXYpyEu7UQ1G6IERmHCKLNCI7Hyej0zG
-         gH7jnFbTaX8YCnlLMAiq7QVY3GHexfXHAbSUI+6EUZGCLI35DKCUPqtpyJLCE+4HmxGa
-         xEnTCQaPG5Tv1c0HZRTncH42Ni7QMxPuFZKCYL2EiYEcZ3azKDYP63Ih9n6nQTSFRm+q
-         RFfvErDNauIN3YDxiE3rV5Gr+xHec/GbscN5zT2Ayuhmmn/fn96I8kneDR5plogGafI0
-         mIgg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivh6z8eb
+Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1379d236149so712330c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:18:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797614324; x=1798219124; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Wjba2wrCg/EkLJbq2mH1jHXFfSRTk1aAqIhdRjdaK54=;
-        b=Qg5hMPTuFM8WU7PwjLPSWRAoYgbpyAX4+Ls0IqivUJMA3ntTQWDFA7u16b4Gfa1z5L
-         ScVyGnfX0+h39pFLCL69yvQ3Cg5SQnJyVmXHnBfHZ8cdCzYGutFawlkmerkYwlHLlpCC
-         Duy7+izZA//AVDeSWVTGAKoLG6SF8J5kOIjxGExlnWZeyKuFs/u+7zOPQ0yhYQNYjlF3
-         SpavBPIe8eAvdQMnYxsMnKVzGiMOc//E5OVZIjqO6zBB9b5WfpA1GDSPUf5kRPnlRMP+
-         9xDIEoRxv1V53qbG4EYMi0AGi2a1KIjGU3iyCIfw52fOZTByQ3hl0MAXWadmEC7NAPht
-         x0Fg==
+        d=gmail.com; s=20260707; t=1797614331; x=1798219131; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+rqYrWlzPmwpCzUpWSRObwtUS/fl7WD+/v12Lp6S3Bc=;
+        b=ivh6z8ebc1J2fNOO3GswMI7gBAT9Y2aLDcKg2rDObRuZ131m0xJK74cv8qn2SDG5a1
+         0LosG4K9FaoCZRqA2C6E+fkwQtc5SAXSH5r4x4kKmI/BRVlC0RcBK9F6xT7x0z13s2Dl
+         bBibLforrbdmDa9yQWZ3ZnIbKMAHgLvWnzvwUwYPb4O2EcBmYzjLK0r6X14otM6FlTpS
+         ojzipxjYf6wzw/LKDDgvb+ZMzUHQEsiv8DBBypj9EGXW0h4stDBKqsNAlDR5dbKaHUbc
+         mhmdQ3Cc2Z3fEP6V5wmJCGM0Nrba9Ur2B+GId26211xJz2l+Tbcm2kituAp4E65wmIRI
+         4uPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797614324; x=1798219124;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Wjba2wrCg/EkLJbq2mH1jHXFfSRTk1aAqIhdRjdaK54=;
-        b=hF74tPcbD+2vFGLDGN4rCY/J1Kum9/tO15Y87ZTXG0Su2149QWYyDs/jWqDH+nrJEz
-         pq2yqOt5xoLSzlJ4BDXpcn+fpj3dTOqVI4bHy1eToQ+QEZxpwAp7pK1aKf/IovOT7QyD
-         LuUXF2q7peWsSoVlR15uekqSO7mTzBkRb4ElO6eUdN5uvfQuU4dwaSlDm2N/D1nWccoK
-         KFBLXOWyKACV4FDdDFgraoGkjEJwROoPT1Xk9pp9b1TF0D1F9Sj8/0dqcTjkDY0xIFRh
-         aE9mVT3aA+W8nUHpMaVwOX3eK3ImQTyLYnIAm6FeK+WqK0d+Zlhk3yOm3A31iL4DRnzP
-         uMKg==
-X-Forwarded-Encrypted: i=1; AL+hErFbXFSGAKgCLpnlY2potqxVKiEtIdl8bTvBtrbSDSfyBsW3ly78P6wR+rElR9mZVo+6KjHzEJSTKgSLLpo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvqHQrzvYhgmMSOy0SOFPV5ndR0UpHS1pbCnMjGfPAu7ppATdJ
-	+aEQsJVlST5GKakRCEATB0U6h9Q+hw7kr9sIzw/T3E3xRJL3+CwnRSz7hjF7GHbgZK1sah5uqzX
-	WFnLo8PZARnDgq6mJ83uhP5lQCY+Tzbo=
-X-Gm-Gg: AZFdTZeRsQFylT/mEEsM5L6aTtepIxxjDEisynmbMl0MvVtRvlPK8SxU86AgwVeVv8B
-	Gl0IEN5vG8RMT1UZ2LHOxsVRsezvE/Xbzl5edL1/jg8ofDeFm8yYepIpFJYlWBIFnuVESOMAD7t
-	tqDB7ePtrF2FCLYDMMdNr+5ZmN9RSXClodlaWTfPIMzrRDC7hnHFXqCcfdh8ncRwRBzN7Uv2J7h
-	uGW697J7Ria6FIo7C91EIDYSV1xntDkn4VJIe89AHEmiz/aDS/8q4d+GdVMKbZm9mwWbtQgRiTn
-	lBOsUZz7xOpa+rv9DPKV3MozFywq4LB165bQqAScMy96tpJMSTSMSbbKxxxDVswZqBsgNm2T3i6
-	LmA206RuIttLDLcctQ82Cgg6vjj/lE9pQe4smAE9RWQv6Br5weYymNbMQFIpm8eUtrYGjRdZO4u
-	8dlwv8h4pQ98Mhy6juNIgAowRMacuao2+VuE40zU6k0/0LeXXl0+E0jb/4DrezQviltDAw
-X-Received: by 2002:a05:690e:118b:b0:67c:3484:f8e6 with SMTP id
- 956f58d0204a3-680bd5c153bmr2608701d50.38.1797614323897; Fri, 18 Dec 2026
- 09:18:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797614331; x=1798219131;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+rqYrWlzPmwpCzUpWSRObwtUS/fl7WD+/v12Lp6S3Bc=;
+        b=hF6Z2JdctIQBXdkak0QF8y1zZV57mVrI3DfYuI61mxFVOA3o2+daUR0TVgPjrtpPZe
+         X8wf/wrj0cT65OuDrkHyys53gd4VEotJi7tZruZ8UNHBKVnK8NPoPIDCGVgbRK/jh7yR
+         Q9k9CIzMKX4rF9bm8bASeGqB4qXUBlt8pP1kjfdLVYgrMVD+DzxxsAwbLgmZ6Hggdg0W
+         q2oL0p121qAUrDH049mrDZ+SoK4N+ue0cbpF3XyGa95ck8skZRnbDBjvsyCN3d6wL1Kd
+         6fRPd7ghfjngK3W66neASMkCdj/xJfwOU79q5XBK8IQBoOK3bvwp105379uBI4PoG1Fx
+         ywCg==
+X-Forwarded-Encrypted: i=1; AL+hErGsEOsEGsoArUGicHMPQlYknPrumA4ExcXfDDtk4EF4AXeS7nNv1idPlLeXKtofJBvUKjOmwAemz61hAWE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEx8UMPznn9bOQ07gD6b3PRM1YH38IlB6CyIO1CyXDU1H0l/1n
+	bafo3XqB6oGCjNs5+94Y9WynRDg2RnD4bG1AStIWM7PloLPjK2Gl4sVh
+X-Gm-Gg: AZFdTZd3VSVPjv38oaxMDgjACgN6xZAeADuHQUVMrlr4YF7UU+lyhe9ysyLerjKfxut
+	CZvMgDRfux5P3LiRgcSdlXaD5gL5gwLhQRrBFKeFswQzTu3QYa7kqnWbv1UFyu3tSiB2v7lkNxl
+	GtgkEbaaJkQXLTR/FEWcxJU/b8t8Khd8UlbkFOoDgw0nXTWYtKoZJpwwyPveig+0BJT8ehGIs63
+	hsqMopgbGiMO8ZKOx8xi/b76DHbuxtfD9o5dC2APiTXgmSMMj7TSxkaKHSEFdI6nJTPPLLnW8iH
+	8ipJaXYDn9Yg4SigvCusGTMOrt/2l0HVhLiKIfmss9DfsOPMz850WxPXg+KjeQ/LnSohTkpskeT
+	zTAKH0+zzf+EmiKAMX145bVSp1cjT1HtzQI7snYpRCzVAJgzRqINAtws5WpvucWK2bBsLJd37F7
+	/iVJqj5Z0Hnv/WjgRRBZOfvfGL9Efij0eLyRarO7hc7KajksesZ9ywzPgH4oOxb1lOeZP4+EJpI
+	bOcMjqge4vWJXzN3EC89Ef3gQ/r/0QKJghbiVYhxt5Ukgttlu7PpRKJBIcFI8xWMBXzCMpzadut
+	NpQGnJjzNrf6RTi1ggpcim+Ub1zZrvhFgWiPLZPB/3Ol
+X-Received: by 2002:a05:701b:464e:10b0:1b6:233a:65 with SMTP id a92af1059eb24-1bc08bcaa1fmr5674561c88.14.1797614331009;
+        Fri, 18 Dec 2026 09:18:51 -0800 (PST)
+Received: from localhost ([2a03:2880:9ff:74::])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78418aec6sm28396878c88.4.2026.12.18.09.18.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 09:18:50 -0800 (PST)
+Date: Fri, 18 Dec 2026 09:18:46 -0800
+From: Stanislav Fomichev <sdf.kernel@gmail.com>
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+	kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
+	edumazet@kernel.org, shuah@kernel.org, bjorn@kernel.org,
+	sdf@fomichev.me, maciej.fijalkowski@intel.com,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 0/4] selftests: replace iperf with kperf and
+ add RR
+Message-ID: <ayVq9lTz4UPfH7Zf@devvm16445.scu0.facebook.com>
+References: <20261209172046.715934-1-sdf.kernel@gmail.com>
+ <willemb.1e0237b31d9e9@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,136 +102,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
-In-Reply-To: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
-From: Joel Winarske <joel.winarske@gmail.com>
-Date: Fri, 18 Dec 2026 09:18:32 -0800
-X-Gm-Features: Aa3M54oCmb-hLomRgbotAmVWnxZLyZt24zEYla0-d9iEwOVw9MO56Y2-tXYR2RI
-Message-ID: <CABKMkPKrTXy6TkHyEBe_Wz9WGS0CqJA8jgjqhX=d-dXrdVSccA@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/vkms: fix CPU lockup when a commit spans two CRTCs
-To: Oarora Etimis <oaroraetimis@gmail.com>
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>, Haneen Mohammed <hamohammed.sa@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Luca Ceresoli <luca.ceresoli@bootlin.com>, =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito89@gmail.com>, 
-	Harry Wentland <harry.wentland@amd.com>, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <willemb.1e0237b31d9e9@google.com>
 
-Hi Oarora,
+On 12/16, Willem de Bruijn wrote:
+> Stanislav Fomichev wrote:
+> > From: Stanislav Fomichev <sdf@fomichev.me>
+> > 
+> > Recently added iperf throughput runs (918696-924166) have not been stable:
+> > 
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":99.60508305201279}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":90.65816851430006}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.02795621872379}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":98.78863365714747}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.38157195808748}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":93.64137239021106}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":101.73578035463773}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":78.15304223077422}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.79536587818043}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":91.48843017237692}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":75.27885187718259}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.5323033205535}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.04284599832805}
+> > 
+> > Compared to kperf devmem:
+> > 
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.588}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.606}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.54}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.552}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.561}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.616}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.532}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.62}
+> > 
+> > This is most likely due to --pin-off we are doing with kperf. So replace
+> > iperf with kperf (add regular and zerocopy variants).
+> > 
+> > At the same time, add closed loop RR stats to estimate the amount PPS
+> > we can take (so I can follow up with open loop RR).
+> > 
+> > v3:
+> > - rebase on net-next, pass sw_test rather than nsim_test to
+> >   NetDrvEpEnv in rr.py and stream.py, as commit 4a8b57fed52a
+> >   ("selftests: drv-net: rename nsim_test to sw_test") renamed it
+> >   (Willem)
+> > - add Björn's Reviewed-by
+> > 
+> > v2:
+> > - fix the ruff UP045 warnings (Willem)
+> > - send with matching From and Signed-off-by addresses (Willem)
+> > - say that the first value kperf reports for each metric is kept, rather
+> >   than the values of the first flow (Sashiko)
+> > 
+> > Stanislav Fomichev (4):
+> >   selftests: drv-net: kperf: support request-response tests
+> >   selftests: drv-net: add a closed-loop request-response test
+> >   selftests: drv-net: add a kperf stream test
+> >   selftests: drv-net: remove the iperf performance test
+> > 
+> >  .../selftests/drivers/net/lib/py/kperf.py     | 33 ++++++++++++-
+> >  .../selftests/drivers/net/perf/Makefile       |  3 +-
+> >  .../selftests/drivers/net/perf/iperf.py       | 23 ---------
+> >  .../testing/selftests/drivers/net/perf/rr.py  | 47 +++++++++++++++++++
+> >  .../selftests/drivers/net/perf/stream.py      | 40 ++++++++++++++++
+> >  5 files changed, 120 insertions(+), 26 deletions(-)
+> >  delete mode 100755 tools/testing/selftests/drivers/net/perf/iperf.py
+> >  create mode 100755 tools/testing/selftests/drivers/net/perf/rr.py
+> >  create mode 100755 tools/testing/selftests/drivers/net/perf/stream.py
+> > 
+> > -- 
+> > 2.53.1-Meta
+> > 
+> 
+> How serious are the Sashiko Medium findings. Fix in v4, fix separately,
+> or safe to ignore? In particular zerocopy test while falling back onto
+> copy when prereqs are not met.
+> 
+> 1. Patch 2/4 (rr.py): _report() passes optional KperfResult RR fields
+> (defaulting to None) directly to ksft_metric(), so a parse miss silently
+> passes with eight null metrics and no kperf log dump. Please validate the
+> expected RR metrics before calling ksft_metric().
 
-Thanks for the quick fix.  I tested v2 in a QEMU VM on Fedora's
-7.3.9-200.fc44, building vkms out of tree with and without the patch.
+Let's deal with this one when it happens? Maybe, presumably, this is
+for the failed kperf runs?
 
-- Debug kernel (lockdep), two-CRTC configfs device, 600 flips per
-round: without the patch, the recursive locking report on
-vkms_out->lock on the first round.  With it, no lockdep report in 8
-rounds, with CRC capture running on both CRTCs.
-- Non-debug kernel: the unmodified reproducer did not hang this time,
-with or without the patch, so I widened the window.  I added mdelay(1)
-after the spin_unlock_irq() in atomic_flush() in both modules, and a
-random sleep before each flip in the reproducer.  Without the patch, 6
-of 6 VMs locked up in the first round.  With it, 6 of 6 finished all
-1600 flips.
+> 2. Patch 3/4 (stream.py): tcp.zerocopy passes --zerocopy-rx without
+> configuring the can_map_frag() prerequisites (tcp-data-split,
+> hds-thresh=0, rx-gro-hw/MTU) or checking mapped pages, and ran slower
+> than copy in v2 NIPA. Please either configure/verify those prerequisites
+> (skipping when unsupported) or drop the zerocopy variant until the
+> follow-up setup/kernel fix is ready.
 
-Tested-by: Joel Winarske joel.winarske@gmail.com
-
-Thanks,
-Joel
-
-On Fri, Dec 18, 2026 at 5:26=E2=80=AFAM Oarora Etimis <oaroraetimis@gmail.c=
-om> wrote:
->
-> Hold vkms_output->lock across event handling and the composer_state
-> update in vkms_crtc_atomic_flush(), drop the now empty
-> vkms_crtc_atomic_begin() hook, and keep event_lock under the output
-> lock.  With two CRTCs in one commit this avoids the old begin/flush
-> split re-enabling interrupts while the second output lock was held and
-> deadlocking the vblank hrtimer.
->
-> Fixes: 64229b846a7e ("drm/vkms: Allow to attach connectors and encoders v=
-ia configfs")
-> Cc: stable@vger.kernel.org # v6.19+
-> Reported-by: Joel Winarske <joel.winarske@gmail.com>
-> Link: https://lore.kernel.org/all/CABKMkP+JCX7V_WPM4u4bVFU4ZKxeQY3Ax7nnLr=
-Mk9E5V8jMf5Q@mail.gmail.com/
-> Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
-> ---
-> Joel's configfs two-CRTC reproducer triggers lockdep on
-> vkms_output->lock, or a CPU stall in the vblank hrtimer without lockdep.
->
-> Stable backport note: v6.19 uses struct drm_atomic_state * in
-> atomic_flush(), so context adaptation is needed there.
-> ---
-> Changes in v2:
-> - Also hold vkms_output->lock across event handling in atomic_flush(),
->   keeping event_lock under it.
-> - Link to v1: https://patch.msgid.link/20261218-vkms-lock-scope-v1-1-f013=
-90694a12@gmail.com
-> ---
->  drivers/gpu/drm/vkms/vkms_crtc.c | 16 ++--------------
->  1 file changed, 2 insertions(+), 14 deletions(-)
->
-> diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms=
-_crtc.c
-> index ab8ef23d93c4..42c278760f4b 100644
-> --- a/drivers/gpu/drm/vkms/vkms_crtc.c
-> +++ b/drivers/gpu/drm/vkms/vkms_crtc.c
-> @@ -159,23 +159,13 @@ static int vkms_crtc_atomic_check(struct drm_crtc *=
-crtc,
->         return 0;
->  }
->
-> -static void vkms_crtc_atomic_begin(struct drm_crtc *crtc,
-> +static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
->                                    struct drm_atomic_commit *state)
-> -       __acquires(&vkms_output->lock)
->  {
->         struct vkms_output *vkms_output =3D drm_crtc_to_vkms_output(crtc)=
-;
->
-> -       /* This lock is held across the atomic commit to block vblank tim=
-er
-> -        * from scheduling vkms_composer_worker until the composer is upd=
-ated
-> -        */
-> +       /* Keep event handling and composer_state update atomic for vblan=
-k. */
->         spin_lock_irq(&vkms_output->lock);
-> -}
-> -
-> -static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
-> -                                  struct drm_atomic_commit *state)
-> -       __releases(&vkms_output->lock)
-> -{
-> -       struct vkms_output *vkms_output =3D drm_crtc_to_vkms_output(crtc)=
-;
->
->         if (crtc->state->event) {
->                 spin_lock(&crtc->dev->event_lock);
-> @@ -191,13 +181,11 @@ static void vkms_crtc_atomic_flush(struct drm_crtc =
-*crtc,
->         }
->
->         vkms_output->composer_state =3D to_vkms_crtc_state(crtc->state);
-> -
->         spin_unlock_irq(&vkms_output->lock);
->  }
->
->  static const struct drm_crtc_helper_funcs vkms_crtc_helper_funcs =3D {
->         .atomic_check   =3D vkms_crtc_atomic_check,
-> -       .atomic_begin   =3D vkms_crtc_atomic_begin,
->         .atomic_flush   =3D vkms_crtc_atomic_flush,
->         .atomic_enable  =3D drm_crtc_vblank_atomic_enable,
->         .atomic_disable =3D drm_crtc_vblank_atomic_disable,
->
-> ---
-> base-commit: 9d3951739d71e676a1be144df83b6e3fcb6ef78a
-> change-id: 20261218-vkms-lock-scope-77f74f231121
->
-> Best regards,
-> --
-> Oarora Etimis <oaroraetimis@gmail.com>
->
+Yes, it does currently run slower, I will follow up with fixing the env
+(and then we'll track perf to make sure it does not regress, or maybe
+add % mapped parsing as well, not sure yet). (and there is that pp
+issue I think you should be aware about)
