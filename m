@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598852;
-	b=RUhGgUTf3DObu9vpFJ8vv0VsbAexOBeFd49xqdJVFoO3r4SW0G/sdcdy0My8tEZoZXGn
-	 7ICgdVr+HK1OBgSvucXr3JFIMYGNxcq5i1XGEkPbT2UhiIECsUPvKGCsqYeic3CjyVjB/
-	 W4pz5v126IDcE37vyMADKu9/lOPBnqPHHNjpeq7uRjT+guiFDYfEUS6fn91UHu2XI1R8W
-	 +fQyWtK7ZLPkpTYTSpOHI1C3lbOcDpDFhM5jDOYEY+fq55fCd7jmrc0MTh/W0uXHFtMq3
-	 04mXEiLFG9tsG16V6UWq++iB857zaOhpvz3l2lAYnvZS1r7mJxCBMgPm15UYeOJ5MGg==
+	t=1797598859;
+	b=ur5xXVN7phofAgezlSmbzpi2vXON6UjPxhPJxv0cb9BQ9Zv2UgqN5ksI0MgOeOFyJNAj
+	 uX/WO0jB1egp0Zm/I4lFaktiIcN2saOGw37EOBZ8y/uy/Z7JTTEzEdTv7jJtf5uQ9vk69
+	 Go98mtbWsnGbmQhFlHb4r2ad7NQuiSl035YjNZ/knr24DSpbCWvQjgVlpRUfPKCgafi8/
+	 Cl/Id9PDLWY3lGTeMoQq8WpO5HAXlG+0q5JXY1CDSElhuxRiVPAacnB16rpqlb1kNvd5j
+	 jwtwLM9FzlU6vlJQY96yFzg+W5Bp6BAtLKydc6UXBzo7rz9zb4RAI9o+M3SAXcn4tKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598852;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ehP/1OC1eQELa/rd4SVIR2YKymiFRwD3QACcph/1sb0=;
-	b=icvPqg+0vhO4Xu1jJZzo2ZAxoCCEK070qZ9fKpMOtmFT2VmFt4y083o6PLNtC/ekw/z7
-	 9lXUX+Z9EMDvijRlx/KVW4ywcEy1Pg23v7YNH8l4TNkz1TbCaynVhaNCrmAS33THo3nrk
-	 fZty0LIf2JFMZ8sPLCcIrqIBahmrYmHDjD53xWuvTDJfhxumY6qfPrXXMUzRqLhyEg0+c
-	 reheUnnzzhoNTC6J1A/mxvgYPzaR0fywnQLUxENLaEPFgdALzVdlfzjxj30htY5Ivjf5m
-	 KwbL9uAW4QmG5ZC7UO58aGkYG1ZtHaVBwOqvoqqO6NKVY57tWnqdM5/34Vlmu61ODpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598859;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=t+ryPJD3liR7wCUo5UyhnNt2/Pl2vcrWNUNH8j7rfy0=;
+	b=YMuEzPt9NW2IaF/Ot7dzMINvbS2hqrxvt1oal/ELxEgqss46otG7rh0T1nAJWQbzRCYi
+	 7qOZGfkSCQxu2p3tTYNOAtUMhIw21kH1+Jsf/pUq7ddajZW/Sx7YbV+kfXMUbsr/qldgb
+	 1QxkVH3zVs0gXKkjF5rGpNeME9rr2g2rlPP77GG+R4w/Gp9BQ8Z0CC4K3qyERKjBbmNcF
+	 9LzCwQDTZy5qVThjJzJDmcGZtIyuNO2lURO2fZTzhlEMFRDGsbY9GMfJkkDkmdeM68qFG
+	 r5ISbnRzjZNmDh/DtniZSu8NUgNTdFX7sEp2zmz2bKtPuOJnQwnFdu82pUsZbuOhpoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=obaFX6Hk;
-	arc=none smtp.remote-ip=95.215.58.83
-Received: from mta1.migadu.com (out-83.mta1.migadu.com [95.215.58.83])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dc0jgs2z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AEE4606A690
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AEE4606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B9D606A69B;
+	Fri, 18 Dec 2026 13:00:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=obaFX6Hk
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5iRp3hV0xGNM8HZEds/Nj7iIPpWHX7Woaisi8M1w85w=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797598849; v=1; x=1798203649;
- b=obaFX6Hkb0qrw501j/afdUEwQ6Mj/wLAOTaa3O0yf4PVJWje3fQo25rsLkHmwy9B+cLBldlK
- fb2m+n01+9VvyIEUuNVi0StiFHb182o7O2s4sWbTQr61UU+j+JpGmPmGrC7JxMdsUF0j5+eUg5d
- RMg+GbzloFkXJ/aGbux2VnYo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f4fe879616ca3e22;
-	Fri, 18 Dec 2026 13:00:33 +0000
-X-Mizu-Trace-ID: f4fe879616ca3e22
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <21635ae8-4289-4d63-8c32-78e3811b852a@linux.dev>
-Date: Fri, 18 Dec 2026 21:00:18 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dc0jgs2z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B9EA1F000DB;
+	Fri, 18 Dec 2026 13:00:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797598859;
+	bh=t+ryPJD3liR7wCUo5UyhnNt2/Pl2vcrWNUNH8j7rfy0=;
+	h=From:To:Cc:Subject:Date;
+	b=dc0jgs2ziU4uBjefPs5QBQ44z1Vxtay01v6u+CceMIUlHNwFh+mu8HajvpIyTJsW8
+	 ZDZCj9dkbuXyoSMwsnkFCmgq6ERH24rNuW7RfQPGOJ1IJG3wDAYilwvQoKIhS6zUtJ
+	 8si3PER9ueb2rjHOQCdIVfOpDitspw7Oqux8IniK+aKTIzUF4YNLX5jORtJtPmJDKV
+	 GSo5wqVthhSravXm+0nRVrkkYlfZZBCB5vwZioZEko6QtrLxXJAB5//kEGwkyGOVMc
+	 1N88aGOpoOdFPB6X5UgKKDXR78fWsW4xVfF5Ff2SJgCNVPXM9UZlYyvZti9titeuSu
+	 nJt6UtGhwu4+Q==
+From: Helge Deller <deller@kernel.org>
+To: Geert Uytterhoeven <geert@linux-m68k.org>,
+	linux-mips@vger.kernel.org,
+	Andreas Schwab <schwab@linux-m68k.org>,
+	linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	TAKANO Mitsuhiro <takano32@gmail.com>,
+	Chris Zankel <chris@zankel.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	sparclinux@vger.kernel.org,
+	linux-parisc@vger.kernel.org,
+	Max Filippov <jcmvbkbc@gmail.com>
+Cc: Helge Deller <deller@gmx.de>
+Subject: [PATCH v5 0/7] Drop architecture-specific msgbuf.h header files
+Date: Fri, 18 Dec 2026 14:00:47 +0100
+Message-ID: <20261218130054.3105-1-deller@kernel.org>
+X-Mailer: git-send-email 2.54.0
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,86 +67,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
-To: Emil Tsalapatis <emil@etsalapatis.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- Jakub Sitnicki <jakub@cloudflare.com>, Sechang Lim <rhkrqnwk98@gmail.com>,
- Michal Luczaj <mhal@rbox.co>, Mattia Meleleo <mattia.meleleo@coralogix.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
- <DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com>
- <dd5c1c7c-354b-42ce-9e71-25c76c044a75@linux.dev>
- <DNHM77LQM2YG.39LDH8WJ0AC1@gmail.com>
- <0a83445a-3f5f-4aaa-b9ea-10f561518071@linux.dev>
- <CABFh=a5np8-9gRD2TriW=VqFo1QgR2pwOoCUyr3ZY3KEi1vNKg@mail.gmail.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <CABFh=a5np8-9gRD2TriW=VqFo1QgR2pwOoCUyr3ZY3KEi1vNKg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+From: Helge Deller <deller@gmx.de>
 
+The msgbuf.h header file holds the msqid64_ds struct.
+Patch #1 fixes the generic header to support all 32- and 64-bit
+architectures.
+All other patches drop the architecture specifc headers, so that
+all architectures then use the generic header going forward.
 
-On 12/18/26 2:50 PM, Emil Tsalapatis wrote:
-> On Fri, Dec 11, 2026 at 3:39 PM Jiayuan Chen <jiayuan.chen@linux.dev> wrote:
->>
->>
->>
->> On 12/11/26 12:22 PM, Alexei Starovoitov wrote:
->>> On Thu, Dec 10, 2026 at 08:11 PM Jiayuan Chen <jiayuan.chen@linux.dev> wrote:
->>>> sk_skb verdict and sk_msg have real users, so I'd rather not disable
->>>> them. How about disabling only strparser here, and fixing the bare FIN
->>>> case with Eli's patch? The rest of the table is not strparser related,
->>>> I can resend those fixes without the strparser parts.
->>>
->>> Can you disable most of the sockmap and keep sk_skb/sk_msg only?
->>
->>
->> The map itself, as a container of sockets, is stable. What is not is
->> the sk_skb/sk_msg progs on top of it. They run on several protocols,
->> and TCP is the one I know is in use.
->>
->> So my idea is to disable the parser plus the corner cases below, and
->> fix the rest:
->>
->> bug                                       this patch  how to solve
->> ----------------------------------------  ----------  --------------------------
->> 1: copied_seq passes rcv_nxt              gone        -
->> 1: recvmsg() moves copied_seq back        stays       fix (few lines)
->> 3: empty sk_msg blocks recvmsg()          stays       disable empty redirect
->> 4: UAF of psock->cork with two senders    stays       fix (tx mutex)
->> 5: old data after reconnect               stays       disable reconnect
->> 6: redirect locks child before accept()   stays       disable redirect to child
-> 
-> Can we try to make this case work without disabling the redirect? It looks
-> possible and is needed if we want to use the sockmap to bounce data
-> between local TCP sockets.
+v5: (based on analysis from sashiko-bot)
+- Drop defined(__mips64) check, which lets MIPS n64 use __BITS_PER_LONG == 64
+  while MIPS n32 falls through to the paired 32-bit branches that match struct
+  compat_msqid64_ds
 
+v4: (feedback by Thomas Weißschuh <linux@weissschuh.net>)
+- integrate all x86 variants, specifically x32 which uses
+  the same 64-bit layout as x86-64. Drop x86 header.
 
-Yeh, same issue happend under bpf_iter_tcp_seq_show and tcp_abort.
-I'm think a thorough‌ way to cover those issues.
-> 
->> 6: map free locks child before accept()   stays       fix (unlink without lock)
->> 7: apply_bytes after a partial redirect   stays       later, not a memory bug
->> EPIPE on a bare FIN                       stays       skip empty skb in backlog
->>
->> Disabling the parser also makes 1, 5 and 6 easier. The copied_seq
->> accounting between read_sock and recvmsg() is gone, and so is
->> strp_done() on a child.
->>
->> The parser patch stays a single patch for bpf. The rest of the table
->> comes as one series after it.
->>
->> I'm fine with cutting more, but that needs more input on what is
->> still in use. UDP and af_unix are the next ones to look at.
+v3: (feedback by sashiko-bot)
+- add defined(__mips64) to handle MIPS n32 target
+- mention big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
+  sh-be, and arc-be which use the low/high layout
+
+v2: (feedback by Arnd Bergmann <arnd@arndb.de>)
+- drop "defined(__BIG_ENDIAN)" as it breaks existing BE targets that use the
+  low/high layout
+- add comment that powerpc uses high/low layout for both big-endian and
+  little-endian userland
+- rephrase commit message in patch #1
+
+Helge Deller (7):
+  uapi: Fix struct msqid64_ds for big-endian architectures
+  parisc: Use generic uapi/asm/msgbuf.h header file
+  xtensa: Use generic uapi/asm/msgbuf.h header file
+  sparc: Use generic uapi/asm/msgbuf.h header file
+  powerpc: Use generic uapi/asm/msgbuf.h header file
+  mips: Use generic uapi/asm/msgbuf.h header file
+  x86: Use generic uapi/asm/msgbuf.h header file
+
+ arch/mips/include/uapi/asm/msgbuf.h    | 68 --------------------------
+ arch/parisc/include/uapi/asm/msgbuf.h  | 40 ---------------
+ arch/powerpc/include/uapi/asm/msgbuf.h | 36 --------------
+ arch/sparc/include/uapi/asm/msgbuf.h   | 37 --------------
+ arch/x86/include/uapi/asm/msgbuf.h     | 35 -------------
+ arch/xtensa/include/uapi/asm/msgbuf.h  | 50 -------------------
+ include/uapi/asm-generic/msgbuf.h      | 55 ++++++++++++---------
+ 7 files changed, 33 insertions(+), 288 deletions(-)
+ delete mode 100644 arch/mips/include/uapi/asm/msgbuf.h
+ delete mode 100644 arch/parisc/include/uapi/asm/msgbuf.h
+ delete mode 100644 arch/powerpc/include/uapi/asm/msgbuf.h
+ delete mode 100644 arch/sparc/include/uapi/asm/msgbuf.h
+ delete mode 100644 arch/x86/include/uapi/asm/msgbuf.h
+ delete mode 100644 arch/xtensa/include/uapi/asm/msgbuf.h
+
+-- 
+2.54.0
 
