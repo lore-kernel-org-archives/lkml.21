@@ -1,106 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797623587;
-	b=uJFMiYYevPIBkLVW4Fy/G/Q8y0J7z6AsWlALWmv3GwP+C0lSM/rhNTKTAmXqqKfX7gJ1
-	 al60pFUdp7RaA9cQZQFuV4o62hjA3CXl6sfkYOMZMYft2aZlOM2VzbRhoaTRxi7tbysFB
-	 EmDIuICBVjeRH3TWNG0I33Ydmu29FaMQeBfIPZBrWj0uTug/+KJKp/JhHA89CdjqOR1Ra
-	 IRZna7MOiy5fKpANJold+64UL1Knviv+pbN2forCNELEDTK8l0r9/JqAolMzz6xGWv6Zv
-	 ifvprqDGA3d3mDo/jcW+scaR3UsVw9xgP7uiVetcHxBYgGI0rlAQDmc80Ac+NCscHKg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623587;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797623662;
+	b=A3n+Vbjl6LZH9210HYROvWDDJ4uqdwmZUaxozU421KLkIbjlIJRkqUrz8Afr0a2B5Ico
+	 Kc8Oeq9BNxUVUf+9h1fYvFXB/janDB5B2MK+i1Wtso/B8BS/v8j5FhmjbBJmv0hoXg6Ht
+	 uA4nmnsep5zBTbnchlQ8Z4c46qNZ9pFvof/lfCrbfPOaUYSvzLBYJyhfr/f90z+VyOfFb
+	 dW3DzaIvIeQIdBrPMLGC07gTNMMJdwYKuAD0koPPFl5dj1CVIeN3HhstbCgSrWD5g8Eo1
+	 1feO990/TMTycT0aKEkuutp0tropsOpHioRyULsoVUORTmmkTLhuX97Mrqng3Av/SWw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623662;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-	b=bB7cNcexV6WgFHYEdYTS8+BOShCYgaSf/3PE0J+vBzCwfkdz4Mwdw8UE3uMr/btChkjS
-	 oL9iPfrz5aAGk0lj9qvGlBYpHQXcUPNJCaitBktRaUyKYLNetGwKhuBCLIyMV9UouWd9E
-	 obY/pDG3S3ADvLN0R/udDtzaP5+fGkIYdq01+4WAbBBLA7zBVsElGb1VD5vmuC1lMWaiU
-	 pyc9RZKkmxxLNnfI36ezr6rgEtNo8FR9vRlwGHLgQKJv8BdnvyZMq1uKNBcPRM4py4wfx
-	 mQEXnlWSU+ylCtSwLkiaxKgqXJZz4Y5nvwrcQJ5zMM+5XN8nHnsci1+kLhtnL2/4DlQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wuid6MXb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=PQDCDEn6cVL6+x9akUQUBp9OHCHm9IxUV+IDE0ACTS0=;
+	b=HEn7xWp9E8wFfKXOYLhnE2Q22P0NiP+l/0riyXUVHSEZ12wz9ewEvgPRvylDje/J5ZR/
+	 LDJspjAmJV2wFNAcyUeldTZotUjASTmET2DERxGOl7apQW7Ym2tEz0bc8P59WT/UEoBXg
+	 iMzEh1dCbaj+oWIcfeQ/jondXzzjUzPJ2ZGVO9uW4zWhko20dZ8y04wGZ7hxOU/NDMpV9
+	 +FC5PGEYPo99vcNxtQSK3TjduN4xovj8s/5pyz9og19OH70Z+b9oSDYqQOKaDaErNn1kJ
+	 /7w7NcWgrpflRocKYbGpWABpXNDkjgWPjo0TY5UVcBVqZC5C6fCSkfHUqtnEAbbkozg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tF0OGRSa;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A653606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:53:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A653606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC00606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:54:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEC00606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wuid6MXb
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-9245325b810so23203126d6.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:53:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797623586; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MXYuE5Ip0pOF5BT6/f1nYU23fp9EOMKlLnoIMrC9sOqkoqB4/UMHdIwJ1PKhmhK8To
-         M6VuZsy3VUfN85XD4Wo90nqAk35cbuHAE7vv7aLHWQpdOI8AhiB0qf1UtCr71yvcZCkD
-         z+zOczRrm5wrc2eUHhH53pAW+RigeOD3sY2UgPyHW3uWbY+zcdQcdUjmATISgOBdJuTt
-         sp8BUJtoWWBSZLJdpcA2oRnJ/jJhCv0dm30Fej8Vk/V9po8awdnvTZGng9XvgwhL1Q+f
-         JP12AvySPYiprl/M5IvN0ihIlxP+DLlD71YEZmVlbsXlZMugoJMAyrmOc4LnhLREpED4
-         rdyA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-        fh=rDkPDEMDuhwhzY3g+U0xVf+rGTzyI8ZKfLAba7aL4As=;
-        b=BxzY9g6AGTSOwC8bLakEWj7YGtdzn3DUzD1uffULe8MpKp30HCBepvowieZMenFsBY
-         TzDkFVUGD62EzGJ4OeQJOy6770VTWx5KV706hPGLqe260zrjoD0ZPde1KJMUV2l1elSC
-         K84nddE/bd2UrOVGlk1nHYmfzwrYD25uSISYOQRmwbSfVeOPqVnpVmvWLZ/MxBSSoP76
-         4G5JNFd6X6NGISyxphjpJB4d1CofMUyrrtV+93VFFzyWWgIoD4P+WLTflonRP84W6ehJ
-         DIFWUZm5MkfSdCjuuLUnQLd/sIP4+c2d+lcc15+deXkTJFDoko/5p19SAamYKoEF+gxo
-         sX9A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tF0OGRSa
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ffcf160dso2126842c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:54:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797623586; x=1798228386; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-        b=Wuid6MXbRPYKT7HSL7d0yzEIv7t2pTGJyd2nLu/bOJV/36H+IXp3aIYji4jVQ34zjd
-         Z+nLKzLY7Zew0NqkMnOdkpoUICVXyg83Eh8PYNtpDRyLVfjtdw2dvJpkJiZgu+j+xR62
-         AcSRINxXa+ZuYvVbgfcyPfpTXgKhCHIdwWeOqt+WQ3JFClHyJno2zw034lgiIzW9XRas
-         bNnfFPQr//+vr6De14oZclqba7V5x76Ido9xf4yEY87emV2HRGbzVxr6tZxbl36ZetXG
-         8tSJ5Qt53vTwk6YTHmYeT1rhIuCQcPVvG4MrvraPHRF4H7prRdCMjPr0J9vLobdhI6hk
-         4iAQ==
+        d=gmail.com; s=20260707; t=1797623661; x=1798228461; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PQDCDEn6cVL6+x9akUQUBp9OHCHm9IxUV+IDE0ACTS0=;
+        b=tF0OGRSaammUhqKh3t65azQNIwoRA+kzFPQRlklnfrrnBrqmjbIpkTy+6RNdh5mNuC
+         /T6uh2asK2WlXRpU7/1mMEoRSYa81zLHJNZ4jwy5ESi1O+zQEu6XE6flsbdE1yVvhgNI
+         WEXQ7+BamBETWU+NAXQ9afL6zeryU65VLyavGlb6WeooKvBH4VDzknd3U3C68lPnm8NJ
+         vPHmxeDPd3PUoerKz+l1YW8bbrX4dL0MkVfmaYilImU5OxPguhIKbb11Fb540oFKErUY
+         x+JlxlHoJTLYYDNtBj7V5S+dawaxj4Nln3l1Nlkx6+P/FG+BEAuK8lTPnEBxVe/u+M3D
+         O5yw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797623586; x=1798228386;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-        b=I8rLpvrma1iMkm9pCHLz9qJMj7VHNOx04etjseU/SP4HMIzBXqkUj9GgLZ6/GWkKzp
-         bIk11riSxV7Nk7TvHIcUyZdpCN1zEiAf0ALGJG2MSbX8le9ufaKC4nCp7l2snoAN7B6L
-         Bi9HV3ZxVihP2rD8LnSmRNI9L2ApFd6SX5G2Tk+jrnKwXSy2nnGCYKy+AUuWOxaIPYjv
-         2xDG7GXdDKo+s/tRpMuawVUuzcV/lTZpGKK/H20UKIrlsZt/rVPFMl7nasAJQIz0Ts1D
-         ++wa4TbV4zqPJ1qYCYL6P/KQLIkGc9HShC3T9ppBuRwA8AHavh2tr/WTleqCXEOSB+XE
-         HQ2g==
-X-Forwarded-Encrypted: i=1; AL+hErEtTjQaZGoIfqfr3zgYlYM+JjfzkCJubvOwPqAPcBzjuNaCbCgUmdp0IZaAKtmEuQHsMc03kTrL/4tWDFI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPPFb4JEpe9C3dmf9pSDucIE7mHT+O4E4zH9Joe5cZiR8WxFkE
-	ulkZVDEGPCbjrvpap2f4xWMSSKJ+VOA4u+wOrlWsbtK0pUQIJYP57HTef3tMnmi0KyCJyvNHzPP
-	4sU/lCaJky1VwyoV5FI46aGuTAEddwAiWn7Js8iTT
-X-Gm-Gg: AZFdTZfTCBb7bSy0RR2Q9hNWHx+Z7RgDHBEPHEKwSVa0nwzyfotUdnkaRhg4nWkiphe
-	1GuLdHWzBR8k24PLWYOhb/cIinzGptWZTj5IBtMztKtw/kCcZpYcEXpdne15ALPfD8nkakSFiWe
-	h/etrjc8hXuQhLy3Y/qaXIhXmVMikRIU7HlZwmsrc3eElMG8QeuryK4YvyxAxuTs2eqpWc3tePL
-	/F33jmQb+rEWKfbaV0sacmA7/xub0YsUkNmbsM6NxYkmv9vkM9j3eoEUdKlek4u3QXnQMAc/PbO
-	dqqHrbLFbMSByfxSOBOvMB7pkwBJ3pX0TY8u77w7U9RAbNBFbc7FviF2OOZgxg6EA2FDAor6PZ/
-	niM8lIdm8SWGQFbagcBt7OatCXXWRnOpLjpnR/pF2trj3BpabWRRfroEG4A2/GG233/PnV6n++H
-	Ja15kst4eap+1sS+vh7PGNKUHVR5LzhwOveeLgciGHE246
-X-Received: by 2002:a05:6214:5913:b0:921:69ec:ebb1 with SMTP id
- 6a1803df08f44-9246044a5aemr59897586d6.12.1797623585272; Fri, 18 Dec 2026
- 11:53:05 -0800 (PST)
-Received: from 176938342045 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 11:53:04 -0800
-From: Ackerley Tng <ackerleytng@google.com>
-In-Reply-To: <d3326f16-8703-496b-bd98-30c30bc28ed4@gmail.com>
-References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
- <20261213-hugetlb-accounting-v1-21-643564f4f9c6@google.com> <d3326f16-8703-496b-bd98-30c30bc28ed4@gmail.com>
+        d=1e100.net; s=20260707; t=1797623661; x=1798228461;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PQDCDEn6cVL6+x9akUQUBp9OHCHm9IxUV+IDE0ACTS0=;
+        b=n3Z2z6sZEQQIjEgZ+yEs09Y0JVVdmM58+S8+r1RfUYPBAW1nSVwkKNpeLghRzS8uIk
+         NsXMPe+gCQppJna4PJKuA05xRpndtT1hGMJJD8uoqRuDyWSKqk08TeOu5zp5UmV/LgiD
+         JI1u7HcmH4aiMGWP22dUIiVasgyeXlFNQlZMXNh/yWBuE9rywrhot2Yt0I23d7yEPvNA
+         msBeOSd9PSLzH/BMT53AoW/7+4ghFBrvbwDK7G6fK5LErWM7aRsJYuiK7Z221ZnAJgVc
+         dkv832PFcUijXoDPyde1Uav/fVV4bBRykkqz9bf0wNTbmYp08A1MhaLcm876F+cEj+45
+         Hkhg==
+X-Forwarded-Encrypted: i=1; AL+hErGyPO0PQB8W7lWsX5Wtm/lRK9QQsyMJyDgsNnpAKH3nlF0VSfb4Npe1VcTfavLAlo07GN6qZf6RaomBqDA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHCJhdLv/haZUOpI2/E7hXSMqdmWy/6nawFEDbivVqe+mgDbBu
+	RbW2TNvTeTdmhIb/gb8OCN4Q1Ejf78H5fnCXokm08z0M9BGjMC+yimK7x8l3Pw==
+X-Gm-Gg: AZFdTZdmkXE4YvUsIk5G/M0Gfl4ZGHCvG8hVgbmEQsDNCHMsWe5xBtYIp0n/l8zO/hY
+	CPsKSYD9TEhuZeCTQFrv91TwIPI2oWRtE5Hfjx1o7N9IxH1ujI0OeKdIFEIS0jX4hcXSRsnU6U0
+	yDhfUe9ul/eAlvd4MffmYKjjPVCDqwlEP+sdONQoknMNuWtkE7/GWCmQRXKltIfsDS7918MztAm
+	Pz4Fh87HdapVWAeatERQ1VYoE6MAyNRo4Fa9VXGzt4lAXRsP5vJQ46LoHe6s0h0uohI/T75Tsja
+	WHMIXQzcqOBOK6MNq7jyi4MQSXPp0oXzdThL11mn3X72e0OzMOfZZeUgiUtezoLiEHKTUxsrd+j
+	yF0BLMcTd6irECz9dUC1lFVUTLvi7xI7EMPOpP1fB2XaI4jMWkv0WgcRASYNFAiufFV+5JH9nWp
+	fM1J/551A6GtPaY3qERU6L8tWfvD0bLMXF9YPSeF+khhj9gfn++7Jtr7ea1yERUR9L4bKeU5nzj
+	ASDV0T7UQBIHFoQts9RE0GOc23FHw0pi2IGSAwr/HlHymzcPD6Pkcx8mgBKmMBsTi/DeTMA2E2E
+	KTFRdUGFsrqNv0p5T+1Y6eLTL6IqUhMBYQ72eQ6/3Y1qqw5pEygGQsXlsMJWy5ONLdZLbyYHsAh
+	mB8rjWENWNk5l53pO
+X-Received: by 2002:a05:701a:cc88:10b0:14a:8df8:56c5 with SMTP id a92af1059eb24-1bc0bc403cbmr5697013c88.26.1797623660668;
+        Fri, 18 Dec 2026 11:54:20 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:acc0:723a:cde9:fb73])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bc19604856sm14392027c88.15.2026.12.18.11.54.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 11:54:20 -0800 (PST)
+Date: Fri, 18 Dec 2026 11:54:17 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Joshua Perry <josh@6bit.com>
+Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ACPI: button: Send lid events via netlink
+Message-ID: <ayVtNeVu4jqQHAhr@google.com>
+References: <20261217113809.20630-1-josh@6bit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,80 +97,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:53:04 -0800
-X-Gm-Features: Aa3M54rq6GyVmhWFa5ek2Rl1qplzP3LoWNN6v6Q9Sqwf4oftX3sGufSsk9Am9HM
-Message-ID: <CAEvNRgGM8o2s8xrvzQH6tp_CsvRV4ue_ywfMJ8YxrCXRDcCR0Q@mail.gmail.com>
-Subject: Re: [PATCH RFC 21/21] selftests/mm: add shared unreserved allocation
- rollback HugeTLB test
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Shuah Khan <shuah@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>
-Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Aveline Noir <jm5905938@gmail.com>, 
-	Chris Mason <mason@kernel.org>, David Carlier <devnexen@gmail.com>, Gregory Price <gourry@gourry.net>, 
-	Hanxiang Xu <xuhx@hust.edu.cn>, Hongfu Li <lihongfu@kylinos.cn>, 
-	Jianyue Wu <wujianyue000@gmail.com>, Jinmeng Zhou <zhoujinmeng@bytedance.com>, 
-	Josef Bacik <josef@toxicpanda.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Kaitao Cheng <kaitao.cheng@linux.dev>, Karl Mehltretter <kmehltretter@gmail.com>, 
-	Lance Yang <lance.yang@linux.dev>, Lisa Wang <wyihan@google.com>, 
-	Usama Arif <usama.arif@linux.dev>, Wupeng Ma <mawupeng1@huawei.com>, 
-	Zhao Li <enderaoelyther@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217113809.20630-1-josh@6bit.com>
 
-"Jose A. Perez de Azpillaga" <azpijr@gmail.com> writes:
+Hi Joshua,
 
-> On 12/14/26 3:56 AM, Ackerley Tng via B4 Relay wrote:
->> From: Ackerley Tng <ackerleytng@google.com>
->>
->> When an unreserved shared mapping allocates a hugepage using a subpool
->> minimum reservation and then fails before instantiating the page, the
->> error path removes the reservation map entry while leaving the
->> restore-reserve flag set on the folio. Freeing the folio then
->> increments the global reservation count without returning the page to
->> the subpool, draining subpool minimum reserves and leaking subpool
->> usage and global reservations that survive unmount.
->
-> if I'm not wrong, with the flag set the entry stays in the reserve map,
-> and truncation gives it back to the subpool, so nothing survives unmount.
->
-> [snip]
->
->> +	nr_rollbacks = variant->min_hpages > 0 ? variant->min_hpages : 1;
->> +	for (i = 0; i < nr_rollbacks; i++) {
->> +		uffd_copy.dst = (unsigned long)addr;
->
-> all the copies hit the same index, so the floor never drains and
-> min_only passes even without David's fix.
->
-> maybe use a different index each time, min_hpages + 1 of them?
->
+On Thu, Dec 17, 2026 at 04:38:09AM -0700, Joshua Perry wrote:
+> Lid changes are reported only through the SW_LID input switch, so any
+> process that wants to follow the lid has to open the lid's evdev node.
+> That needs root or membership in the input group, and the group grants
+> the same access to every keyboard. The power and sleep buttons, by
+> contrast, also send an ACPI genetlink event. The acpi_mc_group multicast
+> group has no GENL_MCAST_CAP_* flags, so any local user can listen.
+> 
+> The lid had a channel like that until /proc/acpi/event was dropped by
+> commit 1696d9dc57e0 ("ACPI: Remove the old /proc/acpi/event interface").
+> After that, a netlink event came back for the power and sleep buttons
+> only, in
+> commit 0bf6368ee8f2 ("ACPI / button: Add ACPI Button event via netlink routine").
+> That fixed a reported shutdown regression (bug 71721). The lid was not
+> mentioned in that bug or on the list, and has had no event outside the
+> input layer since.
+> 
+> Send a "button/lid" netlink event whenever the lid state reported to
+> the input layer changes. The event type is ACPI_BUTTON_NOTIFY_STATUS
+> (0x80) and the data is the new state as returned by _LID: 1 for open,
+> 0 for closed. This matches how ac_adapter reports its state.
 
-You're entirely, right, thanks for your review!
+I guess there is already precedent, but by relying on netlink you
+confine whatever solution you build to only work on devices that report
+LID state over ACPI, excluding a lot of ARM devices and I am pretty sure
+some of x86 Chromebooks and Android tablets that report SW_LID through
+other channels.
 
-Even after hitting multiple indices, min_only still passes because with
-min_only, statfs always returns -1 and doesn't expose the subpool's
-used_hpages state (which is what caught the error for the min_and_max
-case).
+Thanks.
 
-I'll be adding an additional allocation so that we can use the global
-reservation count to expose the accounting error.
-
-I'll hold back on sending out the new revision for now to get more
-reviews and opinions on the direction. :)
-
-Also, actually imo this test is a little too dependent on uffd to
-exercise something deep within the kernel, I think we should probably
-use a kunit test.
-
-That would require more refactoring of the kernel and the accounting,
-which is perhaps the next phase.
-
-I'm thinking to use this test to check the process of refactoring
-HugeTLB accounting, then as part of that refactoring, also make it
-testable from ground up.
-
-> --
-> cheers,
-> jose a. p-a
+-- 
+Dmitry
