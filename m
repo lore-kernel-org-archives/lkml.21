@@ -1,89 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616131;
-	b=3Aya+V3OsMpmVDuMppOxC8quwSvvICtziYdyIqvrxZdV3+/PrJ1gaCc5Z0zB6Kpf3IEn
-	 i9Go7x83mow1HHtRvpi6w1G1e0fshNPbnMTQblyuv0owvf5HK26rE0KvWqJF5rD897lKy
-	 wiw0Pt9nzUmdXOkBAN+9Lmmb1u00B5C4vmJZM2hgJAE3OmIKUlc5ROZznoeAP7nKuoMSw
-	 mKQgaImCFjr4pRaGtwYXLYOP9tFd++69InWfBBDAMokgxrA+ezpRURCutvDSwHaB1bza0
-	 tU5gDgZRrcK038+j+sVOC1/K65RTapkeoqjTzf2f3rfywVg0Hu/TXz0r4qGUaKxF1lw==
+	t=1797616126;
+	b=H8f0DV6LpRz9TIoM4RZvq2Um5DnhZbVj5ZZ/JDovwoPZ4DARcwQ2lDgTHe+vrN0qiL3i
+	 os31hK4H8fgMv+hiCZ1gFPnSj9mpUJT67bWmOjswpv8nO9IM+Mxup85rwMe/5LOLpQZf+
+	 fLjvBdVTEVDrIS6IOGe0q40X3L3raFUHUY4nlrUr8BZv9+wlySxd40MDEe9cD6217icQ9
+	 PjCITu38EBd8rgghNZY3WPMPbaEJYVIShE1ExoFDD8sxt83FJX8koSu9m3VnvhaAwxqi+
+	 0oNYNiGdigtkttEa4mkXs1o8dA689BSTkAM6tU6WHh0SEIueFB8aTFhmDWdX/8VWpeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616131;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=i+1NGFSDLMQijDWmGgNGDYndvTXh0fBALRqSnNOMIM0=;
-	b=p3rb51q3v3t7SRzyQCEOaXt4IP58Ik7tt0xuhvUzrg9wvw/RK/M/qOYlSNMOG3GDRKOl
-	 Xb0R8VSgC34Do80vkx5eBAE9zknybuvmzxTKm305eYjdtOR6rLAZEqJZPKTsvdb3JHJk5
-	 WY+y6IkxCypfCdD/pmSBWGfi6p07Ip4rH4AuEp5P8D7cEepawfbSlUwMm3UFrznwM09Kq
-	 Pnh0Vx8NviMY/Tw/I7CSPJaj1XdDmqGIEJlby0nVNNYjGTIhtV9dKNDZfapKbrmwVAl07
-	 zhi7mR6tCEYIMpX7B4dGn9blP5newoaNMCzvRY1l6gQFNJcwyNeUvWfRTnTy11a/2uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616126;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pgAUqzaspgVWc4tZblxl0W3wkx9yEFxRqR3L8RsHXhY=;
+	b=Q/oJjhDL1CgaImYPSw4tZ1yB+PVCh+COjG+MWD0KI8QRO+JOG8opTZ7OWPk8jkyrPUgT
+	 ddFi1Ko7ZDX7HR8aSfBwvo9Eh3EHs8CxK3DWOQQtp0b81FCa737zYUXWn1dj+ISFYEUa+
+	 n7lIsdwO9L+sDiiJU/6KxAVviAA3lMjamr5cHkNh03vd8jh6i00iRKf/o/roqI3UGTEAp
+	 uTegRgnOB8bFf1aOcNqMboLeccE1gqUkn97B52vA4Tn5j4C0uzma9lJEmt6gPt5FMdtW7
+	 9FubgYdsFcVDUiRNr8QyYIitPO9oqkfyCSIXbPQ9yAqND1o+5WSZM/tEJwWO89Hydcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=aJQdt+mC;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUKGwcGZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD14606A332
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BD14606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A148A606A32D;
+	Fri, 18 Dec 2026 17:48:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=aJQdt+mC
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f237ff31d0so363570b3a.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:48:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797616130; x=1798220930; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=i+1NGFSDLMQijDWmGgNGDYndvTXh0fBALRqSnNOMIM0=;
-        b=aJQdt+mCxWVmCN3CHS14tyOqJwhKZ6U0tyHNL/mxCtpKSZcFE3+st7CHJcMQMLP0Ha
-         Ra0F27VJYtf+t1K7i3unxkqWQoyZv9ROuSexiwa8AB8Mpg5CVBJDprKog9yw30ux+KRq
-         VwK0bjHS7+JNG6FKnoqL3UX0OeCFqgoAhT916PXfXIjPdVW3AFSswhYeNbJAPufuN1Kr
-         mi8r5Wy6K4r2y9NKeHelAJJjmaPgDPTKMKmEJKyfA/sirlNjICy3YYff3odWsbSM1CJA
-         3IvECh+qAN5paFrmP3Hs2eN5sl32goLeoWMCtMrfaQEh8jl8NS9h6ZO5IVW6ZJPD/2G0
-         /QUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797616130; x=1798220930;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=i+1NGFSDLMQijDWmGgNGDYndvTXh0fBALRqSnNOMIM0=;
-        b=jWH8NdE0Qo9t4G35xS78lw64t87J+JwPkrnTgvi/7+gTmNwCYxWfVd8744jDTpK18g
-         9KW3HzQbCihVa09gA4TpDJM+BSVGS0UX9ApFmgMOIFdWlLZ88/NZiVwodrOAm4DFlehx
-         IuOF0OgEzCN+vxc9ZhB9n8m5UGF/gRiYCkXNOijZj4if1u8UVbSWzxaoWcHfTgYSldRn
-         jAmOqp+eLROjD65UEN3b/XOQ4G2m+lOAjkSVsdkWVEHq3a2KazeouxTaCfBLOaUv3Mni
-         Ws54ghaDvrdRG4vZMisiMxRz9J7chzklLxn+emHsku/JX0ijlajlVTW/p6HuNmMqUXMb
-         pu2g==
-X-Forwarded-Encrypted: i=1; AL+hErGXSsw9TpgwKhlyljg3fYGfmDwTk00xvHtOodNdmlboLge1/6MmG6LtTl2M5QsMUOUpfta40ob8cAsHHaU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uET7MBgVCIqAYt3zVsyvb0JAToVxdAY8Q7IyiEn/7MPWKn/KokX
-	Xhj0k/IcIIy56wIOLmM5NaLUKP3OK15I6QpyBhxMoVAoQTgKixY+iXif6HoqlUb1DZlmMsMFn8c
-	xhWVB
-X-Gm-Gg: AZFdTZcikc3CxNxCT+90wyctF8GHkirquYweZaGlc4CLp/LNTX2V6NRfbWGvPd+IYVI
-	n1cEUyxUjQ7CYm93BbMX61p4IEHp9SmqG8cyaca4DxfkrNxxMBxFYBvWNWrrU8/2Vk5IhKXwaN2
-	jRjqAgwknYWnR/qriTttdQEdAlszZiWzTcgnmEwnpN5T3isYeBJo3MtdTVEjiUOrM4tiSHD2j23
-	Nhqkp6N6UlSI3MPD3Vl/r3i+asTvDBNOrBlpV91r9z1bbXOt/LeLmdgywddRTI4eEocaYix3oGU
-	2rGlo+qPLRKOpFEhNo5TWu0KW4VScFnvTNtNepNA+qPpH3PK7IOuZcxoA+RqO0UpHzARs9/Ak/D
-	wEM/O8LSjSRl/6SAtdGwop3NafDEqpvuEc6CFlQyjohFDHt5tKWMzhH2xCcL3rB1K+N+xM3/FYU
-	ynGBTBo30m+k7OBmbxJal5jqPdMjxUgqrvUtuChzgLSAyAUGPixDVNQmc4H52mOGFnUy94476M8
-	ceaC5gyZ686Tiwiradt0yCxvcGnpcZLYIaRWRuX/eQdtlramVqoGgJO1umtf9IIheHFdE4JzG2d
-	ytvMf7NalC082X3ZTU2H7uDmap1Vzd8vdTWqREHsKa9rpN47
-X-Received: by 2002:a05:6a00:b8f:b0:8e2:89a4:d2f1 with SMTP id d2e1a72fcca58-8f22c5a86b5mr2317688b3a.60.1797616129543;
-        Fri, 18 Dec 2026 09:48:49 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8ef7a1b61f2sm11527735b3a.40.2026.12.18.09.48.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:48:49 -0800 (PST)
-From: "Kevin Hilman (TI)" <khilman@baylibre.com>
-Subject: [PATCH 0/2] MAINTAINERS: OMAP2+ tree and AM33xx/AM43xx PM drivers
-Date: Fri, 18 Dec 2026 09:48:39 -0800
-Message-Id: <20261218-omap-maintainers-v1-0-a422a3e440cc@baylibre.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUKGwcGZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99C851F000D9;
+	Fri, 18 Dec 2026 17:48:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797616126;
+	bh=pgAUqzaspgVWc4tZblxl0W3wkx9yEFxRqR3L8RsHXhY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=RUKGwcGZN4yGODTL/jcdOOt3YHTRiz73thCmdX4+BdXjPxabW9R+j09L8c2z3mGfz
+	 nq1bUHZilKykqOpPuexdwJtUdr6ZrQZ4xtuVO/eKoNnryB6Cs20tUg4xh4YzEud6V3
+	 crm6BC+v5vkHt0V59tsaLiiq/C32/es5il1VlEiW9uGeBIQyDxQ20vm3fQXNH4389K
+	 YZ0urWxfdcgrlcQD6jshzX8OnWKssZlWdNWnjQ9TaODKtfV9apLChr1+kM6GtXn3dL
+	 QqwRLc8DF7NWQtBVnEGxcVwToe9YiSWYXuhqY/vnRjZwRZ+pECv7AadRtVtNY54yde
+	 qy7PzbWs3NBWQ==
+Date: Fri, 18 Dec 2026 17:48:37 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Andreas Kemnade <andreas@kemnade.info>, Michiel van Beers
+ <michielvanbeers@gmail.com>, Pablo Mazzini <pmazzini@gmail.com>, hrdl
+ <git@hrdl.eu>, antoine@ayakael.net, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "linux-iio@vger.kernel.org"
+ <linux-iio@vger.kernel.org>
+Subject: Re: [PATCH 0/2] hwmon: consumer interface
+Message-ID: <20261218174837.6881d91d@jic23-hlaptop>
+In-Reply-To: <987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
+References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
+	<987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,55 +63,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPdxJWsC/y2NwQ7CIBBEf6XZs2sKNpb0V0wPgIuuCVCBNk2a/
- rtoPczhJTNvNsiUmDIMzQaJFs4cQwVxasA+dXgQ8r0yyFZehRQKo9cTes2h1FDKqFzbXzpyymg
- HdTYlcrz+lLfx4DybF9ny9fwbid5z/SpHDYzOhDZ6z2Volv7cYbICxn3/AEpzv8KgAAAA
-X-Change-ID: 20261218-omap-maintainers-8f0734ef8baf
-To: soc@lists.linux.dev
-Cc: Nishanth Menon <nm@ti.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
- Tony Lindgren <tony@atomide.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Roger Quadros <rogerq@kernel.org>, 
- linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=769; i=khilman@baylibre.com;
- h=from:subject:message-id; bh=vI/jrNse1NLL3CNFL87XSxq8SZS/JgoiOTUX94OfxMM=;
- b=owEBbQKS/ZANAwAIAVk3GJrT+8ZlAcsmYgBrJXIAQ1c0nTIqaQEb0H3PB0nvFZiwWhVEXUisJ
- xIJu3hORW+JAjMEAAEIAB0WIQR7h0YOFpJ/qfW/8QxZNxia0/vGZQUCayVyAAAKCRBZNxia0/vG
- ZZ5FD/9ePWDFWCttRFZms3DxYn68Z3F4pVETZkd97ndrLClyFJvxFaVKu+IHK7EZfC7pLlwtyiH
- pIkU5Q/qyVKYjhJyCZRZu0KBPKQQBVYFxFGLlCn+phv4IjhbLV9ISvkN4mbqF5Ynazo8q6GKbkP
- wDwFDppE3M4vzHlfDCaa1+pT1yWw8fG2MggIJlqfXcV3kla+IsuR+MsbVr3g6c0f8BPTbYBBC9Z
- QbjuwCWJRoG8CukAMh8nWQ68MNwND3aRGEB7nhq/X3ePVZuP2nFHSjmqC+iidl5Hy9CkHVl9MjL
- 24iYYUTW5lILJJrzRvBp2wVvKp7k0vYfHHxpZBrO8EyWEYuwMKV9ZkX09yEcUJ2RbiivCz+xs48
- JjF2KrWdsDRBqCCV07OBXeSLTtU0SKiOVO1DmmZCJ53g1R/YoUNA4N0y9tfhNRTXjDiLh3gV1Wm
- Em1f/qLSCqz7JDGkE458Na0Jb1oUIk/G5Nj+oE195Cvviz2onnFjhzVkq+lSx5l0BhqWKBZBqSv
- 3hlDRzxqUmRYHxyE/Q+VwqlhyQ6KV+NzVYXglClIAa75xjo7Qw2o6rsq0do9AO1nOx+B0rPJLzQ
- B8mDQSDlK1rMMqpmtUmdDe887qLscgUb1bUn5TzPF2+0CiXmZ0z98uQIsB+gKSN3+B4hJ8YkwzG
- s/43yr9oi4q3jMw==
-X-Developer-Key: i=khilman@baylibre.com; a=openpgp;
- fpr=7B87460E16927FA9F5BFF10C5937189AD3FBC665
 
-Two updates to the OMAP2+ SUPPORT entry: point it at the tree where
-OMAP2+ patches are now queued since I took over from Tony, and add the
-AM335x/AM437x suspend drivers under drivers/soc/ti (pm33xx,
-wkup_m3_ipc), which until now only the drivers/soc/ti/* wildcard
-covered.  Nishanth agreed to the second one:
-https://lore.kernel.org/r/20261217204730.iw4clkc47tqdfdox@unsent
+On Fri, 18 Dec 2026 08:49:50 -0800
+Guenter Roeck <linux@roeck-us.net> wrote:
 
----
-Kevin Hilman (TI) (2):
-      MAINTAINERS: update the OMAP2+ git tree
-      MAINTAINERS: add AM33xx/AM43xx PM drivers to OMAP2+
+> Hi Andreas,
+> 
+> On 12/18/26 07:04, Andreas Kemnade wrote:
+> > A bunch of patches pops up these days regarding EPD PMICs. These chips
+> > usually also provide temperature information to tune the refresh of
+> > EPDs.
+> > Provide an interface to hwmon now, so everyone can build upon that.
+> > That prevents people from creating iio duplicates or thermal zone wraps
+> > like described in Documentation/devicetree/bindings/display/repaper.txt
+> > To be useful this needs of course #hwmon-sensor-cells added at several
+> > places.  
+> 
+> I keep thinking about this. I suspect it won't solve the problem that some
+> people just prefer IIO. Those people will come up with other reasons to
+> implement IIO drivers. I tried myself with a random driver, just asking an
+> AI agent to give me reasons for implementing an IIO driver instead or in
+> addition to a hwmon driver, and it gave me lots of compelling sounding
+> arguments.
+> 
+> I wonder it a better approach might be to finally implement a hwmon->iio bridge,
+> similar to HWMON_C_REGISTER_TZ (i.e., add HWMON_C_REGISTER_IIO and, if provided,
+> register the driver with the IIO subsystem). I never found the time to do that,
+> but now it should be quite straightforward to implement (or, rather, ask some
+> AI agent to do the work). Drivers with HWMON_C_REGISTER_IIO set could then simply
+> access the data provided by the driver through the existing IIO in-kernel API.
+> 
+> Would that work for your use case ?
+> 
+> Copying the IIO subsystem mailing list and maintainer for thoughts/input.
 
- MAINTAINERS | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
----
-base-commit: bc71431221f5ba8bb33918399552636e059c2c45
-change-id: 20261218-omap-maintainers-8f0734ef8baf
+First a side note,
+One things that was always an aim for IIO was to allow for drivers that
+only provided the in kernel interfaces. We never got there and it was never
+entirely obviously what information would indicate that a given driver
+should not provide the userspace interfaces. The bridge Guenter is suggesting
+perhaps provides us with a use case where that would be desirable?
 
-Best regards,
---  
-Kevin Hilman (TI) <khilman@baylibre.com>
+Even if not, I fully agree that bridge from hwmon to IIO should be easy
+enough to pull together and if is opt in on a driver basis we avoid the
+controversial nature of the dt-binding used to bring up the iio->hwmon bridge.
+Ancient history but the issue with the dt binding is that it describes a
+usecase rather than anything about the actual wiring.  The desire was always
+to find a way to decided to register the bridge from what was wired to an
+ADC, but we never figured out how to do that.
+
+So seems like a sensible approach to explore at least.
+
+I'm assuming that we only care about the polled interfaces so that
+avoids a bunch of complexity.  Mostly it's going to be papering
+of the differences in channel descriptions.
+
+Jonathan
+
+> 
+> Thanks,
+> Guenter
+> 
+> 
 
