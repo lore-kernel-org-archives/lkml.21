@@ -1,45 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591200;
-	b=SsFltfrkHW/YfZbK2BdiIQJNyC42Sr8v3JmZTZswdL5RARrVtTOB0urVds3S0N9Qgmok
-	 fG7oNk74fEZmPeE4G4mLaSFUFeIeGVq8/Nu0BnCkayALkq2I7zm1FNhjVwUJnoi2JooEq
-	 TIRNzt4CQbWuznIw0XIEe0i/WiyBpLc5a6a1O9bmikU/Pto6QI8D/V0UOCvQaDsDhWpMl
-	 HOTg4eQ7n8Po667LeF0CSE5op5EPO5Hr+iVbMyMSRHZhUnVQI2KwVrFlZtA1dd6wAm+bE
-	 IPLepaBNo8zZWBcUc6qYvTKvqtC1queIXWWuBax3hJpsERGQS3XdYA5rT/DEtoWY2fA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591200;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+hnt4uoFsnjemnK3y3meFxjHpofS1ggg/LCc3gZnRyo=;
-	b=NhCW6zH/j4GuNA257tfuiEnJzNaStKbac7f3dJ9YnXb1C0n5puHTj6i38+zscThVDDpE
-	 13LXzx7A9Jcrvi/1sOhetVxKyI8Zik/C1GeoymPtS/B/RrO1iyXSIgxSkhq/U370QFh04
-	 ILc6Cy/5DKMvdaHchCTf4VQ8Q/f+cVpEOKRCTWI2SYw6XoXDs14bW/6YhoAZbfiTyDJy9
-	 4z/Si+1RhdB7eIJIvALAYFfKs/ZOsnprJRjuhoCM8F7uwU4IKw2adUemv52UKcHmyiI3Z
-	 1AoPvtzBYzX3LVWwCiXTFc5cKrF5oZyspYZOH0WABdTdD78NPMJNrIMY5X/ve0Q0Ozw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIWIihC6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797591322;
+	b=uicy5NYZCLYLgQBPdOMh2CWnGY5xdT6SuG8SVzXNm1g97Onth976qrNKJZk9n4Q+dl34
+	 euI2FH6wuTtuLMl4zjhOS/xNozd29Mv8rPSxjZem3WR0YoqYUUHeaQ18DXR968PSjKxi8
+	 NXGWZXESpA+9yWFWw3fzHCpNdXkM69EhMK/Kbdf8kLP5E+ftOTV9hHrYgx57QhZf/n3Ft
+	 JQg6A/UTPcmWNtCEYIf3tPA68W8y+QMZ6Hg8cI9H3K58ZLTAT3NZCkW9QxnpTc9wDHBDv
+	 IpHTk2EMZ2a76UB4J/qeeNd0WlUW0CzB2yfUW2SaVOZ0C2oSd0efrCjIN9J8Xymkqcg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591322;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
+	b=lHYetGTOcwFGcsPzpe8nXaop67aEX0wGH7rW2GaBS2Yw22zHwnL7Qxs9UYfWVCAjAiud
+	 JzkHiT5woqRfsTnfW9lvGD0m0kb9RqryrAc906cRDBBi8wfaCPQF4Mvvfg69PYJbj4t8Q
+	 /rFyrPoYlJn9DXZ5Lf4MglPtuuBmOeSXJXEw6QN/2fwoW5vhlWSwNXuZKlc284Ry5zbsk
+	 WD0gKfdTcwuVJhl8sZ4e1AoSglgllakfiSPRKxI/D3QyykNLjDXJvXFHyJU5gCldCxs7b
+	 x8FlmGJnP0g2yHBSRJp+Y7VP6IhzA+yAMnFKWWTW0u3e1g8vyBXNub3L8bMBe3EVx9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JlSH5yo9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C790F606A334;
-	Fri, 18 Dec 2026 10:53:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F12606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:55:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F12606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIWIihC6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1661F000DA;
-	Fri, 18 Dec 2026 10:53:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797591200;
-	bh=+hnt4uoFsnjemnK3y3meFxjHpofS1ggg/LCc3gZnRyo=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=NIWIihC6plV693RzYlo4H15+SFCdnysNurHcNo3EO40bW218nb9IsigZVR3Gl1tMs
-	 fXsREaVU83zyaLsDQfm10PXyk6RBaGEXwHidErlq1/PvKhgG90uK1jZDOQqdLqvjZK
-	 2FGR4SZ/8i1cjVZPIKQrqgphRx+hE9MyeC7zNZDOYoHR+SU4T3t++nWsmvVGvINwGi
-	 kFhCDP+TU1iOjFjg9W5omAPquQRo+cl3+3unY06syrTh0PffJBVCdOSmcnGTVkkCyl
-	 NmFgxcC4I0Q32j4X841edzUtaWEwSroVBAK4ZOBz+RuZKHV9Gnm9/KKGI4Gyh9JICR
-	 OlW2a1gH81XLA==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JlSH5yo9
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so10663445e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:55:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797591320; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZYoOGzJKFOUp9X8VrvQx53rUgrTRfCGPAfF8eJodPGjUtUNLhboWuwnfUpSrWZQuQP
+         m1xDhzQbxYAnY9j2ChSuDyQosIKfFkvi1P3CP4z0U8Saoxdtguzc19aT5KrmT1dkUeNR
+         TX073YYhTi6MVaqSwmU/t8+na/1hudbRcZ9sdV6v8oQ+DJ210Xl9Nd/xNZrGFnPE58AE
+         t40Mv88zf84RAum7jCtFFfgfstZ0FwEjueoIGU9pDdbVc2bjEhluZVaGcxxb2Y1qFITG
+         3DVDTUX7hx1ObUkHEJXn63KJ7xU+mEHYS2Zd5YLbAKTWiTEE+v7KeMfTxSpVn0BTWNsH
+         8/OA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
+        fh=Hg2WQJYoNUro71Df+EL6yIp09idMdVmBEFoTy+9ToJU=;
+        b=N0/twwKi8vPr0d2pE+CoYL714DDQUIFV+68jPJKu8PA8CQGYR8LbdJDI0KNlOkit8H
+         FXPC8n1n8XYrW6lYXEK2rFqJgdf71zc7Jq5bfmG7ntk5w26oB3th2Bc+1Zdu5oses07o
+         umBIIIyZbP8NEsBCM0hXFOWIjiYEl3PHp7iKxu/fTd7PmxyY7Ngxt0HtxPzUYDIXNwgX
+         isS2DHgsRw5A/iNZrbiiqa1b57OaxET9Q84lmSEAP5PBlXnS9W7a+ZMVk7LxvGEvQtA4
+         RD2hdggY3CO5RbzBq3hOLUojGIGjbCC9/hJydpNviiqt+VuC9jMsTAUZsGNqyGyZ1+oB
+         798w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797591320; x=1798196120; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
+        b=JlSH5yo9YlHrunXtove0xx+btylV4OZZlg/cBkRoOaRXBHCxtlWrNP5x7+l7ngSuRb
+         efUgrE7k4YsRhcF+ACU0VEF2c1/9Sy29PYiaKQYr4W/lvVSNVcEWwHc5dvvOYunY2S4U
+         H4DEM8j8r58qINA6AxcskCNf5miyuxsIL3ZsNKN1+eIii53uW2qnebZQ9ri16fv2GP4Z
+         o1c+7nnr+M+PmFC9dVmySk3zOKSWK9S59Srv93sB/KpY4rA+bRKXr3DAybpkaGmdDcOu
+         kIcsPmNgaOAZL0icdCDMppfOrBYQyBwmGxeIAgG8em45PVCjeBRUAOUfQNrdbiNJ3ou6
+         3RGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797591320; x=1798196120;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
+        b=TXsOqDwxYMzDqMfZONw/FIXajE1p1rg980gosyX+NEwqstyfFRX1hTVl4rQ29do/VP
+         4M8dDIc08YrfAfw/lWEd063usXgvIWT17V5C+jlb0H6UDePti0cpeCSwd55s2hAnAEEl
+         nRPjuxzophbojmu0KULfWgrVEhajrmYSdaatRMMxe/C01EPw0vtrzdfaLYWCfJLRojat
+         9vSpUc8hlx4ojfoua1psCbEknPYV8t3AKw8S5XLthvDieGOHh0WDL0JFglI92JxAKMB6
+         fo63ihfFuUGlkkiUVLUcXGhSxNPmHprhGnmzZIInN2kZ4ugQhoev2GytUlNxpcJOXEGk
+         yvtA==
+X-Forwarded-Encrypted: i=1; AL+hErEJqH/iKAB5mQeI/kieiOISVq+UWPQv2X3kV8pm0+FzSLFzODdl5oBoRERt6JEIOjiKkU+J/ZRDcfy3mYA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGf0eMvwch+1WvsbFOjDXypJN+38ioP59liCSPbPesIiye+ipyl
+	KS8yrtq+8YKsOUx5QeR7+eGnqVg6OAYFa9LzrGJySfxPV+fHUqyTwMoKiao3af1VuY7K5I9vZxA
+	/51AX6Lm5P87ol3CmqR+cnbkUeb37wyQ=
+X-Gm-Gg: AZFdTZdsz1WXOq3H8lq1/leJSj8fYsljq79FTVduujE9hVdc1QUonY/K59135sfKTin
+	BLR+oQAIuh4+ZhGJOoZT3nrlHr14zARNQplWB4QEvxy+OYCF/MPe3xTMCnPs/xMrqa9nLwOtz8I
+	Trv3CecleRDvbgxH8XS4dhd+wu04ERNn3fEKN25Kami4erPF6dR9ljeJNrNM4vExA/FyFh2UXf0
+	GdTq7TzuQL5OPnFbOfDqiILY/kTJVl47VqI0Dxgg4Mv8Pyodoc6xADgijdPpeSrfOd0VS0rLur5
+	Y/1zYMm+/ke1slLgdB/mnQdlYtunGG0RPGwPIQPf2veuruOKGFQuQGDzv7KmJfkWXSLeHkOd89M
+	9qWURlhUjqJmLsFYK7lvrMkIjUvKqTgkwUeTlWA4ZeS/CFnmO0vC1y9TfWYrsPFYwb8tqtLIrT/
+	bwd+OfrigzVv7xhPsv3f0=
+X-Received: by 2002:a05:600c:8b27:b0:4bd:a3dd:189c with SMTP id
+ 5b1f17b1804b1-4bda3dd1b21mr38459165e9.7.1797591320026; Fri, 18 Dec 2026
+ 02:55:20 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,96 +104,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] optee: avoid phys_addr_t truncation in dynamic
- protected memory pool
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Jingyi Sun <1045704958@qq.com>
-Cc: Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
- op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <tencent_503B7C2FDA544BCD29B3FBB7AE5E059C9006@qq.com>
-References: <20261206113813.9768-1-1045704958@qq.com>
- <tencent_503B7C2FDA544BCD29B3FBB7AE5E059C9006@qq.com>
-Date: Fri, 18 Dec 2026 16:23:06 +0530
-Message-Id: <179759118652.13118.3549383462564913693.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2950; i=sumit.garg@kernel.org;
- h=from:subject:message-id; bh=EQYVwEvNWuD7NbU92i8aKo9AhC9o2HOSsV8fiPDWH6s=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVBWZPeG371Sp765QtzgskLlrbTy062m86x7Jw445Cw
- cYc0fqtHaUsDGJcDLJiiiypX79N2yb0rzbU6gQPzBxWJpAhDFycAjCRE1oMf7hDctnXHpqmFvZa
- V7PpuE/1zt6KtYH3tfbvvanJdXhyWjMjww67Rq/6/+EsLTvfpPVlPb8n9OPTtJVrDFKf5BYue5P
- bwwoA
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+References: <20261204145156.2564382-1-poilandgginchi@gmail.com> <179758821666.3884985.13618926476705991402.b4-review@b4>
+In-Reply-To: <179758821666.3884985.13618926476705991402.b4-review@b4>
+From: Poil Zero <poilandgginchi@gmail.com>
+Date: Fri, 18 Dec 2026 18:55:06 +0800
+X-Gm-Features: Aa3M54rmq_7X_lsDSP4fdtkJGe6tPbPIV3W2ZzCYfFCtm_V-zEtgddO85u6xboI
+Message-ID: <CAGdLfDcfM-qOm_GpRxUWQJ_UxNqoiJAEvQ6k71QiSeLFATeYMA@mail.gmail.com>
+Subject: Re: [PATCH v3] rnull: reject device size overflow
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Jens Axboe <axboe@kernel.dk>, Boqun Feng <boqun@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Asahi Lina <lina+kernel@asahilina.net>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Zhi Wang <zhiw@nvidia.com>, 
+	Joel Fernandes <joelagnelf@nvidia.com>, Carlos Llamas <cmllamas@google.com>, 
+	Yingjie Wang <x-professor@outlook.com>, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-> init_dyn_protmem() allocates DMA pages via tee_shm_alloc_dma_mem(), which
-> sets rp->protmem->paddr from page_to_phys(page) (a 64-bit phys_addr_t on
-> 32-bit kernels with LPAE, where optee_set_dma_mask() explicitly enables
-> pa_width > 32). It then passes rp->protmem->paddr directly to
-> gen_pool_add(), and protmem_pool_op_dyn_alloc() /
-> protmem_pool_op_dyn_free() pass physical addresses directly through
-> gen_pool_alloc() and gen_pool_free().
-> 
-> Because gen_pool stores addresses as unsigned long and treats 0 as an
-> allocation failure, a dynamic protected memory pool above 4 GiB on a
-> 32-bit LPAE kernel has its upper 32 bits truncated: allocations either
-> fail with -ENOMEM when the low 32 bits are zero, or return a bogus low
-> physical address that corrupts phys_to_page(pa) and underflows
-> *offs = pa - rp->protmem->paddr.
-> 
-> Use gen_pool_add_virt() with PAGE_SIZE as a non-zero synthetic virtual
-> base, obtain the full phys_addr_t via gen_pool_virt_to_phys(), and map
-> sg_phys(sg) back to the synthetic address on free. Also pass the aligned
-> size sz on the allocation error path to match gen_pool_alloc().
-> 
-> Fixes: 2b78d79cdf96 ("optee: FF-A: dynamic protected memory allocation")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
->
-> diff --git a/drivers/tee/optee/protmem.c b/drivers/tee/optee/protmem.c
-> index bf2c678108df..716e2b257ec0 100644
-> --- a/drivers/tee/optee/protmem.c
-> +++ b/drivers/tee/optee/protmem.c
-> @@ -57,14 +57,19 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
->  		goto err_put_shm;
->  	rp->protmem->flags |= TEE_SHM_DYNAMIC;
->  
-> +	if (!rp->protmem->size || rp->protmem->size > ULONG_MAX - PAGE_SIZE) {
-> +		rc = -EINVAL;
-> +		goto err_reclaim;
-> +	}
-> +
->  	rp->gen_pool = gen_pool_create(PAGE_SHIFT, -1);
->  	if (!rp->gen_pool) {
->  		rc = -ENOMEM;
->  		goto err_reclaim;
->  	}
->  
-> -	rc = gen_pool_add(rp->gen_pool, rp->protmem->paddr,
-> -			  rp->protmem->size, -1);
-> +	rc = gen_pool_add_virt(rp->gen_pool, PAGE_SIZE, rp->protmem->paddr,
-> +			       rp->protmem->size, -1);
->  	if (rc)
->  		goto err_free_pool;
->  
-> @@ -135,6 +140,7 @@ static int protmem_pool_op_dyn_alloc(struct tee_protmem_pool *pool,
->  {
->  	struct optee_protmem_dyn_pool *rp = to_protmem_dyn_pool(pool);
->  	size_t sz = ALIGN(size, PAGE_SIZE);
-> +	unsigned long va;
+On Fri, Dec 18, 2026 at 11:03:36AM +0100, Andreas Hindborg wrote:
+> You may even want to split it out to a separate patch: "block: move
+> BLK_DEV_MAX_SECTORS to blkdev.h", with a short commit message on why
+> the macro has to be public (the Rust abstraction needs it).
 
-FF-A is ARM64 only (ARM_FFA_TRANSPORT depends on ARM64) where unsigned long is 64
-bits wide, so the commit below can't hit this. The dynamic pool became reachable on
-32-bit with the SMC ABI support, so the Fixes tag should rather be:
+Thanks for the review, Andreas! I'll split out the macro move and
+address your other comments. I may need a little time to prepare
+and test v4.
 
-Fixes: dbc2868b7b57 ("optee: smc abi: dynamic protected memory allocation")
-
-Also, tee_shm_alloc_dma_mem() uses dma_alloc_pages() which only returns lowmem pages.
-Please share exactly what is the platform configuration where this problem is seen.
-
--Sumit
-
--- 
-Sumit Garg <sumit.garg@kernel.org>
+Shengqiang Zeng
