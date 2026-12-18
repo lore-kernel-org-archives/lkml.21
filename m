@@ -1,75 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618479;
-	b=ECQCFzBZbVeoCsrTteP38suMnNU94XbrOqtZyiz3uE9D4+Ed4+fZ6eULRdI+RsNJNmL1
-	 Fe/e9cU2RYgokUifMXjeTjzrNVK88c6kpIdsLqAz88fzIUZErHGLM0FKduPMbuudFIKNA
-	 GNzVY6Zfb5Aad3PEe0NUzQk2Sku0igYthyj7O9o4m1nPKR6fqOogt3XgVgZ2QIrUqv6Jd
-	 ua2E6dFrKie99Q+tHA12G51V6nXPCpl7vyJAgV6pGLvdS1TF3WgdkKj+dZaSUDGfH5Fdl
-	 83wYqSbZqjKdGWwx3obP3vpX3u2fZMFSd3rAlAt6dmKRZ+MIepyrQl5tVcdA88XkvOA==
+	t=1797618484;
+	b=0pdv9j3e3HfXnBklc1hxvldUxyxeRETGHOWOprPxftFu3lU2itOBsQzbwrkDPPb+HLUF
+	 FHfyP9SLlWQabvviUIQLeNFKBNUukQYDQRvf8FGsSmOBwCLtjGgDID/vr+NPRnmQxNBBx
+	 EOZEuvJBPIywFtGiUOBrH1Ivf5HJFn2GQfhDJ263hX5KY9bZco8NKsqIVm28Rbh3324dF
+	 GtBjEjCs9+qjeQ1Qa5uuCPolMiw24uz6UfKvKQMxgEI8/7ODkJEQF7Y/ub/FDrI3LCvP4
+	 EKdZ7rH9ujW7Zby2oMWx5pRYw+nh/1gPDJbfNmh1iZGY9hdpgZGtvkhTjrV4bR1k8gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618484;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=WU9PBJUKG2PWEwzJ6zo7G5wGz1I0Ieu8qAwh2DseckU=;
-	b=sqyQv1W13B5ekanI8DWAqP1XVRLBkgBeoKUuNwnhCqTPuM657hcVFqmhJl1hSRqyotFN
-	 IWRrGu/0lTNd4OOKS4V5C6NOAJtekWXEtZ5e3QXh8wxjhJp/tAzAXpSE0S8NHunisE2CI
-	 sLTayfsDdcgPCvgCkSYKkRtve/Ghi3UXrgmfLibGv/hF24QuD1FPmO3LNKW41dddZnqnU
-	 8eqaKrCZCAGIpJ3zwG/JBN8kfXsKOn1fjTLZnXHMnGaS/p73mP7cOKTB+KB5N1v+0pBW1
-	 yvWAI9sI3PXEvGN0jjmq9ITrba9tWUXLuVk7wt6zt74c6S0meAeTZaYLr4a3Y7MDoVg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rhzT4bzl+0yDLs77swBPPfy1+iEEZ+UCd9glMzQZ3nE=;
+	b=NSEIwOEBZ3c0CafL1EshQJbNWrD0j20E+PylehHDfGh9V+lJPYwEXww8PD5zMDHWlBLe
+	 3he7YLvUlJqeZPCYH5bWjFd+UeogA2Hn3pAfsdZpgO0WBn3dpD/5y7q5wDoHToUbxj//m
+	 SyAYYqf+mQwBf+kN5oufuU/T/PoUvnCFDWkzGPRUwy0M37KkW8rm0HltEDKO2JGhh6JH1
+	 jeMP406z182HTnGhCiJDXdYeOWrvA+YTEL58AroBena0LwgdKsudQqEGlkyFLB2A6xxxn
+	 S7huVQuQOWLVvWHivjhVOQf8CmLVuoryCoPCRJOwBi+h7iaAwY5naiprPLf5JzF8f+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lxwZerTK;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K6iTI4B5;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E2DF606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E2DF606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A88606A33E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3A88606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lxwZerTK
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f1426c0ee8so39688595ad.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:27:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K6iTI4B5
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5365f9a04c5so26345981cf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:28:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797618479; x=1798223279; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WU9PBJUKG2PWEwzJ6zo7G5wGz1I0Ieu8qAwh2DseckU=;
-        b=lxwZerTKZrxzefXgBq44GaoBMhcdsJcYHoKkcjY4SFL/amEKRFHFmNuqZAYSU+7/Ua
-         Y7oXlKYpWc8JwKY5xU2CNgNFYvzkJR1i9neWttsXlClE51n+8FNj4UfjrvroHnvV6UHJ
-         DdP/10VLAWGjoiHx+dyBSmCZl7DO+1G/r+iMjOkWnpuoT5a13zcCAUm0uBdoACuLm6Tj
-         qzFRtxAhl9wIOnDsplQ4sKawbE9vf8xjvah69N6HXf8wHIBMZTOGa4CivdepyUxsDasg
-         znLq20R55MusL1GDQ/ooiakBUzeM8VqCvzq4uGgfEtWnzXR+XJf7SGUQRAFz/y8l6cbq
-         oIyQ==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797618483; x=1798223283; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rhzT4bzl+0yDLs77swBPPfy1+iEEZ+UCd9glMzQZ3nE=;
+        b=K6iTI4B5kB52Ex0y+5AM2Ic0KgQWniiqy9K08Hv2wppnX9f09i8Au3ABHTbyHfy/Pa
+         RAbiXoUin7iJvvba7/6rqq07uPLui6xM/q9fEe25u+DcVuXCk/5nfvpala4FKO33Jq9D
+         AAFjkYc+cdOXrkQC4xJd5FF6cnyFM7kASH/dKSJwPREVNP1ZI/2XUYl3WawYGxxgMoK7
+         zgnlPlysqfWwZSPkaLPAFfGjgkf9s1sELkRt5nLB48mRcdUAkZuUuXJ4abxIg1Vrt8p1
+         7GVsLr2DmfiWsx+01h3JNcpOEnjATqiWjntQqsYzT6zDMZuDEa/NmhQhnneDF3xYj28l
+         Iepw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797618479; x=1798223279;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797618483; x=1798223283;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WU9PBJUKG2PWEwzJ6zo7G5wGz1I0Ieu8qAwh2DseckU=;
-        b=lbjICIlNVZ577G1qo6L8Wj6nrZdc8Bejwx551yVAOaNEaXUbOxPUZmRTmxygd1icOV
-         jPx4ZejYWGjb4wrQ1bsxX8heqkOZvDC26xn7V+o3WIA/rgn6769mN6gx0AnPLomLP63y
-         Z0yf6FOa7eGytF1Yu9XJ2/4wa3/zN+XwZoXnJZp13NcNx4sEKH/JJ+HVGMmy9oIovz8p
-         +yy6s+DEdcwYNpT+nCfviDc5JdzeoWO+hTIyPWlNweoe1tCECU0V9DY69eeN6Lz1DRDa
-         ksecN9BkA7HE/oScftDjK9Lto6dmoujhVOA7GfVeU31j7NqzjzFkpUbxPqrIZmf/yFlY
-         noaA==
-X-Forwarded-Encrypted: i=1; AL+hErHbbN0S8qHbeOf/fOrlYc6LeXDHTkOlbTaq6mWIcgetSoshNMJ/zZTYN09Iuv/zx7R8B8piUv1PYr4wr8o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvcQlJRsA7EZRL/lm0wScHGpAVnnehz1uRheYTmfQBUQRu/9pM
-	RgOsw6ocvG9MfgEmcxzeNwaUkQqaFU5uR6BKchhmZ5HGTFC466GTeEFduAu8y17KeeEEymhjAPY
-	jKxyv1HtiIdhBRBu1E4ZQDFQFOnepuf3gZQ==
-X-Received: from plbll11.prod.google.com ([2002:a17:903:90b:b0:2f1:7172:ee5c])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:f543:b0:2ef:d82a:e148 with SMTP id d9443c01a7336-2f548fe97c5mr59710065ad.41.1797618478750;
- Fri, 18 Dec 2026 10:27:58 -0800 (PST)
-Date: Fri, 18 Dec 2026 18:27:51 +0000
-In-Reply-To: <dc509bc1924dbefaf9f791c4ee0ae6b5ab78ee54.1797492790.git.josh@joshtriplett.org>
+        bh=rhzT4bzl+0yDLs77swBPPfy1+iEEZ+UCd9glMzQZ3nE=;
+        b=FBNFzYkyMB9FdBo1CgyPDk+sezGZEiSyfe6OPGmcDY9fXKoGlijf3MIhJNv8YUbu60
+         MkLdnVfQ+aDI/qMHmK2SxSxwAoQgKNDRRsOaoKxAzq46lzn6Y4QHaQm6ZElY48vJzsQM
+         TB4UcFWQXmPVoNW8QaveKzxvgWDGtwjLq9emPLGOoauDbAoZ68uySxjbSRFLT+xIBF+u
+         TjqaMJWZc+miFanlJBGsKSYWjv7N0/mSr47zT1oj1OVEzpy/AnN8Hv49BFd+4s0/2qPe
+         vwqD7CvYkx4dBSoOJnBOiO2DwwOFHmfigTb4Fo0cR2fhxaJEFJEZeZW6BUwK1goxAxy5
+         HtLw==
+X-Forwarded-Encrypted: i=1; AL+hErHC0HG47U/vml43JP++oXzmMr9weA23JiiPlTK7TBwBIQWBJzFExIEyerT1meAQ5tCLGyORLITT8skKTpQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMACXNx8VJYbgxGtRLf+LoMTa2jEywiR1fYn4K4KZBRyHJ3tQ7
+	mIjRoaDwqEJpIvsO6OaAbobhpgPgkkUj3AIPqjGfI/KqLwHmYerueh6Kza1aMKhbAeS4852Ia4P
+	bkbtSK/Q=
+X-Gm-Gg: AZFdTZfbVpvhKJOFPQFpaU42BLJCGKA0SaqUmzj1dE1/RPWUKHDcZzX3IvJ213RLAyp
+	hUYEXlrmMpCCEAhOs9ELvuRaTZtLhKxVjGKMkiZd9Fop0FMAmEjEHFkJwxppWLY8NUNDMuVNQ3k
+	h9iRSVEFcroA5GiJe0BXdPdb8pWZrxPgvWP1wGmcywXQXrJkHIFzGV5zumvXs6d5ipX9HtgI9hK
+	TdJvwaVb5nXrbyrTyW+k3Kv9ZP9QsGs72/+dCNPAgqTVPBJ4gfL5+gako96sQduk0EQRgJbeYX1
+	VLAKoHLF+1fD2Zae8r467O2Hg4IzB7S20jV2Ru94OzqPahOJaoOSa7rAXOLKpgyrgjXGNIFBoZo
+	0s4LHqOnR9GFREPdAqdT55uX0ehenzqj1KZJRt27OwGCP4wYVjLDfho0jPE1h5m1rwIfF491pr+
+	RbUQAsJyvfn07v47AL6Oef5oUgPI8QluCP/TWIVpbKHZh7YnMy7p879aNnFHEut8N/fTy5Thdfc
+	xeX5n+Zh1jEt6FDizDtVCMCbUu6JJvP8H6KwwGCl2AgGUkA4zOwps0PAHUm+Wi+hdh9xNo2JDq/
+	i2eENbnWANlGwwcHMhRuXwR8txsa3nA90NiR92rk2bo3J6iJCx5T4cs+lZOhW7EJlQvE3/8yEBv
+	GmYBF6m53lF2PCC9OYJpP6wv5aeF79xqJ2RHXLS9QKbKZ
+X-Received: by 2002:a05:622a:1a9d:b0:560:2217:32e4 with SMTP id d75a77b69052e-5605082684fmr102798871cf.0.1797618482445;
+        Fri, 18 Dec 2026 10:28:02 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3846:c538:3783:4275])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d190fsm76062586d6.9.2026.12.18.10.28.01
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 10:28:02 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] nvmet: pci-epf: complete commands on the SQ's bound CQ
+Date: Fri, 18 Dec 2026 13:28:01 -0500
+Message-ID: <20261218182801.61350-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,46 +99,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <dc509bc1924dbefaf9f791c4ee0ae6b5ab78ee54.1797492790.git.josh@joshtriplett.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218182751.2253747-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v4] pci: Prefer MMCONFIG for all config space accesses on
- x86-64, if available
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Josh Triplett <josh@joshtriplett.org>
-Cc: Borislav Petkov <bp@alien8.de>, Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org, 
-	x86@kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hey Josh,
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-On the v4 note about Sashiko's findings: the negative `reg` issue on
-domain 0 actually is new with this patch.
+The endpoint records which CQ an SQ is bound to but uses the SQ ID to
+select the CQ when allocating an IOD. If SQ 2 is bound to CQ 1, the IOD
+ends up on CQ 2 instead of CQ 1. Use the CQ bound to the SQ when
+allocating the IOD.
 
-Before this change, any `reg < 0` on domain 0 satisfied `reg < 256` and
-went to raw_pci_ops (pci_conf1_read()/write()), where PCI_CONF1_ADDRESS()
-masks `reg` into 0xCF8/0xCFC port I/O rather than indexing memory. Now
-domain 0 goes through pci_mmcfg_read()/write() first, where the signed
-`reg > 4095` check lets negative `reg` through and indexes `addr + reg`
-below `cfg->virt` (and xen-pciback's valid_request() only checks size
-and alignment, not `offset < 0`). Checking `(unsigned int)reg > 4095` in
-pci_mmcfg_{read,write}() (or `reg < 0` in raw_pci_{read,write}()) would
-close that.
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 
-Two smaller points while looking at this:
+Fixes: 94ee8708c91f ("nvmet: support completion queue sharing")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+---
+v2: use sq->nvme_sq.cq->qid as Damien Le Moal asked; Christoph's
+Reviewed-by from v1 kept.
+v1: https://lore.kernel.org/r/20261216151916.84147-1-bugs@stellman-greene.com
 
-- Under CONFIG_PCI_LOCKLESS_CONFIG, loading raw_pci_ext_ops multiple
-  times without READ_ONCE() in raw_pci_{read,write}() can race with
-  setup_mcfg_map() during ACPI host-bridge hotplug; caching it into a
-  local via READ_ONCE() avoids the KCSAN splat and reload.
-- `dmi_get_bios_year() < 2015` will also evaluate true when
-  dmi_get_bios_year() returns a negative errno (-ENODATA, -ERANGE, or
-  -ENXIO on !CONFIG_DMI / SMBIOS-less VMs), silently disabling
-  prefer_mmconf there unless that's intentional.
+Built pci-epf.o with W=1 for arm64 on nvme-7.5 aa83af9da4f6, with and
+without the patch, with no warnings. A userspace test of pci-epf.c showed
+an SQ created on CQ 1 completing on CQ 2 before the patch and on CQ 1
+after.
 
-Thanks,
-Priyank
+A reproducer is available on request.
+
+ drivers/nvme/target/pci-epf.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
+index 8bc660937a92f..d876d28bd3258 100644
+--- a/drivers/nvme/target/pci-epf.c
++++ b/drivers/nvme/target/pci-epf.c
+@@ -664,7 +664,7 @@ nvmet_pci_epf_alloc_iod(struct nvmet_pci_epf_queue *sq)
+ 	iod->req.port = ctrl->port;
+ 	iod->ctrl = ctrl;
+ 	iod->sq = sq;
+-	iod->cq = &ctrl->cq[sq->qid];
++	iod->cq = &ctrl->cq[sq->nvme_sq.cq->qid];
+ 	INIT_LIST_HEAD(&iod->link);
+ 	iod->dma_dir = DMA_NONE;
+ 	INIT_WORK(&iod->work, nvmet_pci_epf_exec_iod_work);
