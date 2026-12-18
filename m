@@ -1,71 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797588823;
-	b=xUu0scq/Bpcq/h6Q5/RfcfPxkzERRU8+hjqoyNP+37kiT8l8jhU+u9+EoDeN3o+p9F9h
-	 rpTTKatLMOZ54lgI3XR2tc9m2XN+epMhsTePI2oY3hv+2pLPvg9DW0Uiy/LddRQmmhqsJ
-	 Wd6/78SNe81I/z8n77IMPIvtGbHub8QuuIdARXjCBleIMosv/lkunLJ55BLubynR9HY8O
-	 ly3TFOCszANKimEc8olFxjBs+lJFu3EbaNQ70w0XKNM8pTcRDnrMx07Rca9poBiSFxUEx
-	 hWGjZ7pgODXKlL4tgjBl0RXXRTqxis4elMlPydYcpistSAjKK/7rNCnPaf7gpDLs9kA==
+	b=0GElDN0EgreymhlZDkYd6/ToeFH/qsnSTP7bmp5jKKbR0jz3xJWPWfi519E/Y16DIItX
+	 4Se5ksrPpQAq3rfNpxBFyYGP66+yH3C76vG9Utz3F2BwQJqkH0N9VrhcpkTozvO0qSX+4
+	 ybOYD1JPgtJFsPXOqfmtw/Un7Rk09AWKtyTxPM8JG00F3uOJjhdfzJAfWTIJrPUXyGyvp
+	 7wBL7xPV5+6A609smYM21w/Q2xXtQH0n3TBpG4LAP7Uex6JAgffEyt1XFALwVLTrdsccF
+	 msaWCKvND9XC/hCYd6oNzjnBzB9KZM04++rJs3WjmC13iZzwsugWhgh1BTCudIgc+Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797588823;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ExQih1SSYd4z8G7mlwUumJaC6Ye0azjp7rnvzcgjPmA=;
-	b=sbCSYv0etTsf47xY00G4zHmJa/Hf6+MWG3cQN1PdveXOKiElwjpbkvuVEQSlm/I56QOl
-	 HWuHxqgKr7aaT3/VElRuKpWYFQyJNwQsRwd9XAFSJQFBjPCE5+Por8mQrh5mbC7xIpwLl
-	 4nIYmIq7zxIumRW9oV3as8IzOzaNEVGQyfIBQbe9HM/wZGCPstQM4HAElH9pYiR6TGK18
-	 d1OfYosDD66WaR09lA/zlFDmND25GNzVlDZzQ6+it04Hf4kwv7E7PGLQ9BeJvXLlbMg4m
-	 K22TQ6RBKRSF/djLX4qfLzNHCNFn+EiO0gywV6arlokpFZoS2ImBz9hnq9QMNo14rnA==
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HVpxJUmuQvFgUOIWbyQOlUxvM1V2f41+xi23OriRrA0=;
+	b=2/nzJr8pKNYnsyrHEwY4NzmWWTJUtQzj7q/P62kM+tPCOW2qQ31KjqrDaf1KO7MEDcsp
+	 4x6yXWMQuuhebVqwT5ymIuTDGRF8ZolmcoEUPeUtQIy6XpKJHtfGdopHDJDHsjhyBZH+e
+	 Yd8owanVfF/K9YIxvxT7gmnuO6XpgFjVxVZXgNgQHGgw0VoI4+AtQCVx4xoad6a10UkjR
+	 r5mV0drKAVsA2k6J2y/AfTcl8UrjhH1cwDD6AOEn8IZIfSwJRIyw07J/z/2fbYpS2Qzhj
+	 9jlPcKI8+W9bEgy8ur3zntICwTjIaehedBPkGdeLzl47QdNeqcLdliWfDdszumEB7eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y0yjVODJ;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=32Na1LiS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=oFk7lmAd;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14DE606A33D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:13:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14DE606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD72606A33E;
+	Fri, 18 Dec 2026 10:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD72606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y0yjVODJ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 683AF4E41A1A;
-	Fri, 18 Dec 2026 10:13:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 337376054E;
-	Fri, 18 Dec 2026 10:13:41 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 724F6103C1D10;
-	Fri, 18 Dec 2026 11:13:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797588820; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=ExQih1SSYd4z8G7mlwUumJaC6Ye0azjp7rnvzcgjPmA=;
-	b=y0yjVODJ9w8tQpZ1DHKSZowATjsM+izcLVGs9Nv0oA9iwAYwh9eDED8+8olmRmnB3Tie/J
-	eE1D3/XwnvsXJRzuOOdya+SEziLhMPZuzasg3zuulnfDdZRBjzTnTVN5ln7W/qbjwgvLej
-	Uh5tCjQwbyiZWsn0/VF/oIbmn3B6ugT+vIpivTkoP/h06hZpFIdP0IB7ufdAw92T8HQEVW
-	rEjvH9oC0l/1S0c1s9A9a7ongAKQ1U74YoYWOQgxoIpJlZpr1BNmCZuzvw4wfkj+10wfFT
-	2J/4qw4ZzfMsJb8nFjQt5Aanvy9hKzSRjY7H0H94mOcN2ubKdusulmvuZKHwow==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: Pratyush Yadav <pratyush@kernel.org>,  Michael Walle
- <mwalle@kernel.org>,  Richard Weinberger <richard@nod.at>,  Vignesh
- Raghavendra <vigneshr@ti.com>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] mtd: spi-nor: release read lock and yield between
- read chunks
-In-Reply-To: <20261218095406.4156626-1-william@wkennington.com> (William
-	A. Kennington, III's message of "Fri, 18 Dec 2026 09:54:06 +0000")
-References: <20261218095406.4156626-1-william@wkennington.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 18 Dec 2026 11:13:37 +0100
-Message-ID: <87fqvuc2we.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=32Na1LiS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=oFk7lmAd
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797588821;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HVpxJUmuQvFgUOIWbyQOlUxvM1V2f41+xi23OriRrA0=;
+	b=32Na1LiSaxz6E4UpKkBlen9L7OLOO+Z2pn9zKlLnGCf701liRP/QU0kbiJ+eEbpapPxaiQ
+	RdVDsktXYTTKkeXhN9YCx6wtW4zFiyLpWPGqppZJ3oJ9q/duObX31YSHD2ty2bdi5fVQcC
+	+dNCXFYOfZ2b5NV1xBBheaiHU6vZ0NXqs3kjBlQOuWQPFld9a2vc7Za2WKuDJjMslC6bJ4
+	ifG+7L9KZs4KqqhZoDuH2ZGc0m1PEnzfi6TQ7VQRpC/FEHwY1J5wHIE0h9/IwhBlw7wYtP
+	Q829ozGfhwKW+8qB3Brl3qFXtbnyGy5aFYgQmPrJF/NNgpiXZcI9vgfmF7YH/Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797588821;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HVpxJUmuQvFgUOIWbyQOlUxvM1V2f41+xi23OriRrA0=;
+	b=oFk7lmAdEfJuWpyZV846cI/pzx8Cjy+M2X/NgL4xdFTv7ylMB7Zbhfywac6/KfCam4HHU7
+	xfS50QwME8NO0+Dg==
+To: linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Matteo Martelli <matteo.martelli@codethink.co.uk>
+Subject: [PATCH v8 2/6] sched: Issue a warning for sysctl sched_rt_runtime_us on !RT_GROUP_SCHED
+Date: Fri, 18 Dec 2026 11:13:27 +0100
+Message-ID: <20261218-sched_dl-v8-2-f0eef46f2941@linutronix.de>
+In-Reply-To: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,41 +109,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
 
-On 18/12/2026 at 09:54:06 GMT, "William A. Kennington III" <william@wkennin=
-gton.com> wrote:
+The sysctl interface used to control RT throttling which is no longer its
+purpose. It still controlls RT throttling but only within a RT group
+which requires RT_GROUP_SCHED to be enabled.
+Without RT_GROUP_SCHED there is just admission control for SCHED_DL
+which is currently at 1s/1s runtime/period.
+Writing -1 to sched_rt_runtime_us used to disable global RT throttling
+and disables also admission control for SCHED_DL.
 
-> When a controller splits a large read into smaller chunks (for example via
-> spi_controller_mem_ops.adjust_op_size() on a slow SPI-NOR bus),
-> spi_nor_read() currently holds spi_nor_prep_and_lock_rd() across the enti=
-re
-> while (len) loop. Concurrent flash callers waiting on nor->lock or
-> nor->rww.wait stay blocked until the whole read completes, and on
-> non-preemptible polling controllers no scheduling point occurs outside the
-> flash lock.
->
-> Move spi_nor_prep_and_lock_rd() and spi_nor_unlock_and_unprep_rd() inside
-> the while (len) loop and call cond_resched() outside the lock whenever mo=
-re
-> chunks remain. Releasing the lock unconditionally between chunks avoids
-> depending on need_resched(), which waiting flash callers do not set and
-> which IRQ-exit preemption or sleeping SPI transfers clear before the loop
-> continues. For single-chunk reads (ret =3D=3D len), the loop runs once wi=
-th no
-> extra lock/unlock or cond_resched() call.
->
-> For RWW flashes, scoping each iteration to the remaining (from, len) range
-> also narrows the locked bank set as chunks complete and pairs every
-> spi_nor_prep_and_lock_rd() with its matching unlock.
->
-> Signed-off-by: William A. Kennington III <william@wkennington.com>
+Add a warning in the !RT_GROUP_SCHED case if it is attempted to disable
+RT throttling to let people know that it does not disable RT throttling.
 
-Fine, the idea and the implementation is okay. It might invalidate my
-recent change in the Nuvoton driver since there would be no longer the
-need for individual controllers to call cond_resched() in those cases.
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+---
+ kernel/sched/rt.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-Thanks,
-Miqu=C3=A8l
+diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+index 6320d095e0c38..c040e7d0bac47 100644
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
+@@ -2855,6 +2855,16 @@ int sched_rt_can_attach(struct task_group *tg, struc=
+t task_struct *tsk)
+ #endif /* !CONFIG_RT_GROUP_SCHED */
+=20
+ #ifdef CONFIG_SYSCTL
++static void sched_rt_proc_warning(void)
++{
++	const char *msg =3D
++		"sched_rt_{period,runtime}_us controls on SCHED_DEADLINE admission contr=
+ol and\n"
++		"it has been disabled.\n"
++		"RT throttling is done by the fair server, see /sys/kernel/debug/sched/f=
+air_server/cpuX/{period,runtime}\n";
++
++	pr_warn_once("%s", msg);
++}
++
+ static int sched_rt_global_validate(void)
+ {
+ 	if ((sysctl_sched_rt_runtime !=3D RUNTIME_INF) &&
+@@ -2863,10 +2873,13 @@ static int sched_rt_global_validate(void)
+ 			NSEC_PER_USEC > max_rt_runtime)))
+ 		return -EINVAL;
+=20
+-#ifdef CONFIG_RT_GROUP_SCHED
+-	if (!rt_group_sched_enabled())
++	if (!rt_group_sched_enabled()) {
++		if (sysctl_sched_rt_runtime < 0)
++			sched_rt_proc_warning();
+ 		return 0;
++	}
+=20
++#ifdef CONFIG_RT_GROUP_SCHED
+ 	scoped_guard(mutex, &rt_constraints_mutex)
+ 		return __rt_schedulable(NULL, 0, 0);
+ #endif
+
+--=20
+2.55.0
+
