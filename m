@@ -1,140 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606783;
-	b=Ue56BngAc7K/zZgDQw3vg19l2CUnhm4Fhn03kXkxy9k8v1OdWOWE89RASKb+S9fS/3nu
-	 ryXc2dsvweidgIIAHFY9qlN0XQ/SK1M/we1xkXk5wW7T7GVPBZNEatvG9FMnmUJC8zmX2
-	 zfC/chUpS/kghuFSiF1q3uUCtlvRdf1FjnnQ+FXlUjuKTUb4HQPfDKUMNCVfP/ecNvwW5
-	 l3XW2IoUGjfqDqSHaT8TepyM9PrBa5UztuJhbFmqUFYqrqjNwVMNngH0Q9XLiNyJiF0lm
-	 eIWw7nP83x+VLQpJFokScoQkYif4lgwt7oVFxjjNnWAsR2GLenBP3cOA6IvaTuSJjkg==
+	t=1797606789;
+	b=2chk+6LwKmXR7P8rk7PO69AWM5SX16MZ8n23ZNEHIAhFoqzYcZEZRngvaFC9JculPnyZ
+	 alfQ6+TTTYsRMwfir4YkRDgsyyGD2WXkdZVo1gswnj/c2qOa9bwdIWL9uqgKK/nzyl9/A
+	 O6M8h4Bl/L8gi9uoTqnvkHsRXFVeo0TkJkfGKfXErL47VyOtNnQRsVNT4cGiL18sGTE/G
+	 26WZy/4fDFTcF64KNy5sT9PsLcufocon3mOxfPWhyQhthX5SFGIGqNnS19SMu7ujzNZy3
+	 /vR7JtsM6pYWGdv4cmTY73rHy8mynSfpAp6+5X1zqBrFbS+ewAxRNYGJm0ByOfWZHqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606783;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=CmKiaIozy5AgId/nHWpHmYx+vhlfmzKSUYxGM0eMKes=;
-	b=hFhJD3LLTt17vM20NTbdfdzC0PNqbuE4v0QYVvYxSpUTxbsIr6nxDhJIqrr0Q4IcmVjN
-	 iqyNXw1V/+RbrgGSr+SwnvpB7z1vVA7Hn8NSQb3IuH8COj5RZQa0SK092ccr+YlrWhvDS
-	 BDCvUgrCfdPi1wNcKGedVY3WBv4IcITd1/KJgSnic39yb2HIxNze3+zGuLYQki4kkUl4M
-	 9lVQpOh+Zaobszw4x0xE4X4itTpw1GpqDx1kaRGg6yz5Eq874V5MVCLzpMdVG905HACl2
-	 ZLF8PH18R9YzSXNDTvWT4fMu8Wy7lTPsXy4M1+3FD6c5gKu7AH1hurpAY5F9AzXe1cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606789;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=4DENKikom42Flq08K/+vmZ8Fi+dsmmR1rjUwGHn+bP0=;
+	b=TIlBU/4vnVxuHDmEPrE3D4yPQOtFqnbWm4TWHLKLAFLUI6Iw2e2wBzp5VeRns2PEo8ce
+	 NAI5hjPtkPxfnAS9jb3D6M3O48dDE59zXPbgd6UISyal9Xhht/UqvXnA/LNyyAAsRmVz5
+	 ZxPHpqblRPlxsMpIINCb3CijfEUokuRy7+zfq1s3eoPRlflFUo6VjwQBKmvOGvXme2JyL
+	 k/v4GW4/tdga+Fl15A8TtHKK68uu+EHntJ6ppqWURkBmJ5Mgw7f7EGOwp/xshxi8AXpys
+	 SHPrhhP+AL2zH3LUj1qQ8Azw7sjK2bq+uz2kAkJ4OdtXWBZPmUohtQiyYWb5eW+CCSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ka9EFIog;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xWMBo1l2;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=tFgL409F;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9071660A2618
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9071660A2618
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 817BF606A681;
+	Fri, 18 Dec 2026 15:12:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 817BF606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ka9EFIog;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xWMBo1l2
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 1E1C413008D9
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:12:59 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:12:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797606774;
-	 x=1797610374; bh=CmKiaIozy5AgId/nHWpHmYx+vhlfmzKSUYxGM0eMKes=; b=
-	ka9EFIog2ATEiQL36LSchfNhi00CFZ/NFp5/yfklmD0sz8EAyj/O0z0zXNsWG1A+
-	ZqB0p0msqfS3Cbi/hGaIoG0KUqlh39pi/QPjt91Ipebl+Yc0VwXNJyWBteEfsd4b
-	Uj3wuVPjOxr6IB6TK3JTU0Tke8v04msNV0zw+3y5srFx/N0gebiGhkw6K5bklK5K
-	CDp+k3ZrVbYRE0309rUP68sG7nF/u+QEc7kYL5CX5SP0kqAeEGa4YyL2ky2mPI6d
-	tlPzF4HAlYsiQHjM1j6tbiMTG4of8wzuKzdoQccDCOkra3wzHwApOGS7RiPdxCRs
-	ePFG5Q13TET6Ss/5pt2agw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797606774; x=
-	1797610374; bh=CmKiaIozy5AgId/nHWpHmYx+vhlfmzKSUYxGM0eMKes=; b=x
-	WMBo1l2YMrVcBwVh4SRA/oVQ+jLJ95MFQFhcgjT0Yk572HNWNUd6xCxVQknWBzpW
-	/awsY5zHBARZVcZGsasOm9IuOn9+BOx/gOikKRBBi3BMs+oBGdpWdR/oQ0LnEg65
-	0sKO8pIXRHa/Tc1qIVn5FF8BiHPM+Wy4dP4GEUpL8kCEnE/kmlPJJD8ZkRhC6L8z
-	skybE3oEr+o9rxM/3cBcsnd6pIFXeGo1eqTX4AGyLZgp6L7R3WfbC6ZnwxUZfKHF
-	/9IQg0HGR3JtcYoV9Sl1fr5APSngboXycID1GRNLyzHV+Mu1tiihucasclzsQwq7
-	TgE1aEDKCfvVzLP/q41ZA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797606774; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:RsWxuIvFZaMiImSU4k9ZnO94eLAsPYHHafH1ST0+7H8Lajt
-	h0DpOPeAdbzyDqtgiY3/qTpUoUb7iyuktfF9Evy+gFW3jB03Wc3BQJshDeR5t24K
-	nNvryFtTHgMw7oymgtjW6428oenu4tgO0dDq2m9BH1sX9fWd/pC6VGP7qCrmD1hG
-	7zgpzQgUzZRouVibwuVcduwJE8J00OtM2tjaCMO7N9MZMVoQGqTBVfa7614dj6tw
-	2wD1XgDiyT/rKimMACG+FD9S0NY9Bn0y1F/mWMFGyEUebuouOgyabiFYZPxa7o1S
-	fAawDY8r3uNYj1+bmjd77P155YZeM1JDPbAQipw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:UsxM71wtFXxaGrjnNF+U/RMWSB5CVyFR1HEKwDhRlgk=:WWjl2fxFT+DGZFnY/EY+DGAibC3/5GfkD8ie62e4z2Q=;
-X-ME-Sender: <xms:dU0la_3lecKuKC1WJS3w80wM4mjZl5ICb-GsnyyQtmgsTpfkotA2-A>
-    <xme:dU0la44OU5k4X0Bhf5lvVLDTdx8vTYSCr8hGPdThXw6aa4Z5bKaf-xcs1GL3EP0EF
-    -j0twUhzSJkuFnEvZssBNSq089dhRKqhUPgyjbXwjd5JVnGZOv-pEQL>
-X-ME-Proxy-Cause: dmFkZTFQ8pcpUyfpayS42+8F2YLb3xMgf5FRbqkd6sa1tU12A96xv42XI/AIKAk2WrCsaS
-    sB7KSbdR88fA4s3s9UfO6glIn+gX+mH8H5wjUEarNL7ob8jWCtPEBpp7JVfLkn76DX1bs7
-    d0s6mK1/cL38wOgj1YhTi/uiFviv6Tf9t2mL4CU0sPQ5eD+gqr3ej+LtlPm/GaXYG+rIKB
-    YGvVODCShUKViVIKIpwuiAOh19mRhz6JDuUYFKN2HLvT+aLHhXX3mwLQs7MTbAFtiP5IGs
-    VaWgh714kmcA1L+On0QMwb06JXxwVJCtH6TEilC9ieDM8BotbCA+AAIG7psziOS+DtX3Qn
-    H1AsmVAenoqHJ6NE+XeeVMZk1Cmkx1V10fbtnHy2ZPnuT69tG70GLZJ3fsUTKSoz8f3zoo
-    NXE5XH1rTZkKGBVQU3NwhonyhTaRLHs+KoWhQE0qZ8YoZn5H92JerPY1DMdsh1yhVJVRnT
-    pbBpdzWsMrwTyYxJcFchsZboj5AEueT2SrbuXozr2mJRod7rc8/q3sWvdVA87MDDCvci5u
-    QoO4k7yEJ9wiwESKROD/umPTaZTtkBDSAujA9gBB6dVSM5Ua1JXs/K99Lt6Bodvz5Ub1bQ
-    pdP6GiSxzWEN32UjsBZldjJ5jyBD5HF3Ra1fyLtiTKt5BLKeAvySKi1QlZcw
-X-ME-Proxy: <xmx:dU0la-xxtYaXBcuuFpsQUDJlqAVtG6liN4TrLVsuxbZul4_lPHmVsQ>
-    <xmx:dk0lawz_t_5AyS5rzHR82pzZfwIo1Ll6U6iQJixEK0xIVvq7T3Q7FQ>
-    <xmx:dk0lazgBiamagtRZUwLGDgPMGlFTTgt6Amgh_1_gnMFltIIJ1V91gQ>
-    <xmx:dk0la-hpbjRzYd3rzys13bis9RXq9CkwGF7Nn7u_EV_Tt7sja52xIg>
-    <xmx:dk0la4KD4J61pGbO_QS3AuDwC9HWaDGct7eIrpxSXEqcr-buXNa4hpS->
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id D7F7FB6006E; Fri, 18 Dec 2026 10:12:53 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-From: Josef Bacik <josef@bacik.io>
-To: Christian Brauner <brauner@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
- Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
- Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>,
- Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>,
- Kees Cook <kees@kernel.org>, Andy Lutomirski <luto@kernel.org>,
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?utf-8?q?G=C3=BCnther?= Noack <gnoack@google.com>,
- Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
- Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Simon Horman <horms@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
- netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH RFC v3 05/15] fs: add F_OFD_SEAL_FLAGS
-Date: Fri, 18 Dec 2026 15:09:37 +0000
-Message-ID: <20261218-b4-ofd-seals-v3-5-93593b025d9b@bacik.io>
-In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=tFgL409F
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=4DENKikom42Flq08K/+vmZ8Fi+dsmmR1rjUwGHn+bP0=; b=tFgL409Fs3MJ3oNK5ar3KGSEA4
+	z0i70CmTat4if4u1IDuDn8iDYHCg1dQzQzk33VKCByEIrDuwzpXdWK+rllMhbhLszjKqFglrY/GDE
+	PRT4M0yF4vpeF+kGMfswgVoLrq9Us9aCf/jhzSvj6HtJiiPCyVa/EeJGp4enULD+tEnXnam5BPqUL
+	2W36aLAvp1wcMVupiRfJ3hPkS/Yp4wxM9biPLnm0/fvet7XnWolZdHYS/MpGwGT3wSndct0Q7Q89G
+	HN+/zWR5se3oRsY20pmYJCv2PcNVW3UgfhPZbraXbB5pPzSSej+CezP1D3Wm+e5igCGE9vd7UcG/3
+	9h3xnndw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <fourdollars@debian.org>)
+	id 1xeZdS-000aib-1p;
+	Fri, 18 Dec 2026 15:12:43 +0000
+From: Shih-Yuan Lee <fourdollars@debian.org>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: Andrea Righi <arighi@nvidia.com>,
+	linux-sound@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Shih-Yuan Lee <fourdollars@debian.org>
+Subject: [PATCH v6 0/2] ALSA: hda/cs420x: Add MacBook8,1 speaker and headset mic support
+Date: Fri, 18 Dec 2026 23:12:29 +0800
+Message-Id: <20261218151231.8617-1-fourdollars@debian.org>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -144,189 +70,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Debian-User: fourdollars
 
-The file status flags and the owner are in struct file, so every task that
-has the file can change them for all others.  For example, it can turn off
-O_APPEND, or turn on O_ASYNC and choose the signal that the owner gets.
+This Cirrus-only 2-patch series adds full speaker and 3.5 mm combo-jack
+headset microphone support for the 12-inch MacBook (MacBook8,1, CS4208
+codec SSID 0x106b:0x6400), touching only sound/hda/codecs/cirrus/cs420x.c
+and Documentation/sound/hd-audio/models.rst:
 
-Add F_OFD_SEAL_FLAGS, which makes that fail with EPERM.  O_NONBLOCK can
-still be changed, because programs do that all the time.  RWF_NOAPPEND
-fails too, because it turns off O_APPEND for a single write.
+- Patch 1/2 configures the 4-channel TDM digital speaker path (pin 0x1d,
+  converter 0x0a, Boot Camp CONF_0807 NID 0x24 coefficients, GPIO0
+  amplifier gating, { FL, FR, NA, NA } chmap, and disabling analog-to-SPDIF
+  stream sharing).
+- Patch 2/2 adds CTIA/OMTP 4-pole headset microphone detection and
+  switching (GPIO4/GPIO5 DFETs, NID 0x24 CIR 0x19/0x1a/0x1b auto detector
+  with manual comparator fallback, pin 0x18 power/auto-mic integration,
+  and debounced runtime/S3 PM handling).
 
-F_SETLEASE, F_SETDELEG and F_NOTIFY fail as well, since they can change the
-owner and O_ASYNC.  A sealed file can't have a lease or a watch from
-before, because regular files and directories only get seals when you open
-them.  autofs turns on O_DIRECT for its pipe, so it doesn't accept a sealed
-one.
+As discussed earlier, generic ALSA / HD-audio core lifecycle and jack
+polling improvements (sound/core/jack.c input_dev refcounting,
+sound/hda/common/bind.c unbind runtime PM protection, software-managed
+jack flag in sound/hda/common/jack.c, unbind fixup cleanup in
+sound/hda/common/codec.c, and optional hda_gen_spec share_spdif
+suppression) are kept out of this series and will be submitted separately.
 
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- fs/autofs/autofs_i.h       |  4 ++++
- fs/fcntl.c                 | 29 +++++++++++++++++++++++++++++
- fs/ioctl.c                 |  9 ++++++---
- include/linux/fs.h         |  3 ++-
- include/linux/ofd_seals.h  |  2 +-
- include/uapi/linux/fcntl.h |  1 +
- net/socket.c               |  4 ++++
- 7 files changed, 47 insertions(+), 5 deletions(-)
+Changes in v6:
+- Rebased onto latest sound/master (220f033ef463, which already includes
+  fa6c7b8cc73f moving block_report out of the hda_jack_tbl bitfield).
+- Patch 2/2: In cs_init() on S3/S4 resume (sys_resume), call
+  cs4208_mb81_reset_hs_state(codec, false) so hs_mic_present is cleared
+  alongside hs_switch and hs_detected; previously hs_mic_present remained
+  true while hardware HS3/HS4 were grounded, which could leave capture
+  stuck on grounded pin 0x18 if re-detection aborted on a bus error.
+- Patch 2/2: Remove the custom SNDRV_DEV_JACK snd_device lifecycle hook
+  and codec->card->releasing checks (-91 lines) so cs420x.c stays
+  self-contained and never touches the unlocked card->devices list during
+  concurrent unbind/card removal:
+  * Run initial headset detection synchronously at the end of
+    cs_build_controls() while probe holds codec_bind_lock, the codec is in
+    D0, unsol events are gated by !codec->core.registered, and pin 0x18's
+    jack already exists with block_report set (0 ms when unplugged).
+  * Simplify cs_remove() to cs4208_mb81_stop_detect(mb81) and unify stop
+    checks in cs4208_mb81_is_stopping() (hs_stopping || card->shutdown ||
+    cs_is_shutting_down()).
 
-diff --git a/fs/autofs/autofs_i.h b/fs/autofs/autofs_i.h
-index 7729a876545d3..2c453340db11f 100644
---- a/fs/autofs/autofs_i.h
-+++ b/fs/autofs/autofs_i.h
-@@ -24,6 +24,7 @@
- #include <linux/spinlock.h>
- #include <linux/list.h>
- #include <linux/file.h>
-+#include <linux/ofd_seals.h>
- #include <linux/magic.h>
- #include <linux/fs_context.h>
- #include <linux/fs_parser.h>
-@@ -229,6 +230,9 @@ static inline int autofs_check_pipe(struct file *pipe)
- 		return -EINVAL;
- 	if (!S_ISFIFO(file_inode(pipe)->i_mode))
- 		return -EINVAL;
-+	/* autofs_set_packet_pipe_flags() turns on O_DIRECT */
-+	if (file_sealed(pipe, F_OFD_SEAL_FLAGS) && !(pipe->f_flags & O_DIRECT))
-+		return -EPERM;
- 	return 0;
- }
- 
-diff --git a/fs/fcntl.c b/fs/fcntl.c
-index 35f4808993cbe..ce81d079621ae 100644
---- a/fs/fcntl.c
-+++ b/fs/fcntl.c
-@@ -455,6 +455,32 @@ static int f_owner_sig(struct file *filp, int signum, bool setsig)
- 	return ret;
- }
- 
-+/* Does a seal on the open file forbid this command? */
-+static bool fcntl_sealed(struct file *filp, unsigned int cmd, unsigned long arg)
-+{
-+	unsigned int flags = arg, mask;
-+
-+	switch (cmd) {
-+	case F_SETFL:
-+		if (!file_sealed(filp, F_OFD_SEAL_FLAGS))
-+			return false;
-+		mask = SETFL_MASK & ~(O_NONBLOCK | O_NDELAY);
-+		/* setfl() ignores FASYNC for files without ->fasync */
-+		if (filp->f_op->fasync)
-+			mask |= FASYNC;
-+		return (flags ^ READ_ONCE(filp->f_flags)) & mask;
-+	case F_SETOWN:
-+	case F_SETOWN_EX:
-+	case F_SETSIG:
-+	case F_NOTIFY:		/* these can change the owner and FASYNC */
-+	case F_SETLEASE:
-+	case F_SETDELEG:
-+		return file_sealed(filp, F_OFD_SEAL_FLAGS);
-+	default:
-+		return false;
-+	}
-+}
-+
- static long do_fcntl(int fd, unsigned int cmd, unsigned long arg,
- 		struct file *filp)
- {
-@@ -464,6 +490,9 @@ static long do_fcntl(int fd, unsigned int cmd, unsigned long arg,
- 	struct flock flock;
- 	long err = -EINVAL;
- 
-+	if (fcntl_sealed(filp, cmd, arg))
-+		return -EPERM;
-+
- 	switch (cmd) {
- 	case F_CREATED_QUERY:
- 		err = f_created_query(filp);
-diff --git a/fs/ioctl.c b/fs/ioctl.c
-index 0cb1aa8922169..b3a9eee7f1d73 100644
---- a/fs/ioctl.c
-+++ b/fs/ioctl.c
-@@ -23,6 +23,7 @@
- #include <linux/mount.h>
- #include <linux/fscrypt.h>
- #include <linux/fileattr.h>
-+#include <linux/ofd_seals.h>
- 
- #include "internal.h"
- 
-@@ -374,11 +375,13 @@ static int ioctl_fioasync(unsigned int fd, struct file *filp,
- 
- 	/* Did FASYNC state change ? */
- 	if ((flag ^ filp->f_flags) & FASYNC) {
--		if (filp->f_op->fasync)
-+		if (!filp->f_op->fasync)
-+			error = -ENOTTY;
-+		else if (file_sealed(filp, F_OFD_SEAL_FLAGS))
-+			error = -EPERM;
-+		else
- 			/* fasync() adjusts filp->f_flags */
- 			error = filp->f_op->fasync(fd, filp, on);
--		else
--			error = -ENOTTY;
- 	}
- 	return error < 0 ? error : 0;
- }
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 30b4d65b2ea8d..2a8f396e008f0 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -3607,7 +3607,8 @@ static inline int kiocb_set_rw_flags(struct kiocb *ki, rwf_t flags,
- 		kiocb_flags |= IOCB_DSYNC;
- 
- 	if ((flags & RWF_NOAPPEND) && (ki->ki_flags & IOCB_APPEND)) {
--		if (IS_APPEND(file_inode(ki->ki_filp)))
-+		if (IS_APPEND(file_inode(ki->ki_filp)) ||
-+		    (READ_ONCE(ki->ki_filp->f_seals) & F_OFD_SEAL_FLAGS))
- 			return -EPERM;
- 		ki->ki_flags &= ~IOCB_APPEND;
- 	}
-diff --git a/include/linux/ofd_seals.h b/include/linux/ofd_seals.h
-index da740e08e528a..1e6994c6d2600 100644
---- a/include/linux/ofd_seals.h
-+++ b/include/linux/ofd_seals.h
-@@ -10,7 +10,7 @@
-  * The seals that each kind of file takes.  A directory takes none, because
-  * openat(fd, ".") gives a new open file that would not have them.
-  */
--#define OFD_SEALS_FILE		F_OFD_SEAL_REOPEN
-+#define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS)
- #define OFD_SEALS_DIR		0
- #define OFD_SEALS_SOCK		OFD_SEALS_FILE
- 
-diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
-index b463455cc6ad2..ea55cfd8576d7 100644
---- a/include/uapi/linux/fcntl.h
-+++ b/include/uapi/linux/fcntl.h
-@@ -99,6 +99,7 @@ struct delegation {
- #define F_OFD_GET_SEALS		(F_LINUX_SPECIFIC_BASE + 18)
- 
- #define F_OFD_SEAL_REOPEN	0x0001	/* prevent opening the file again */
-+#define F_OFD_SEAL_FLAGS	0x0002	/* prevent changes of the file flags */
- 
- /*
-  * Types of directory notifications that may be requested.
-diff --git a/net/socket.c b/net/socket.c
-index 08658a9b8065d..8691e9e83f4bf 100644
---- a/net/socket.c
-+++ b/net/socket.c
-@@ -90,6 +90,7 @@
- #include <linux/nospec.h>
- #include <linux/indirect_call_wrapper.h>
- #include <linux/io_uring/net.h>
-+#include <linux/ofd_seals.h>
- 
- #include <linux/uaccess.h>
- #include <asm/unistd.h>
-@@ -1384,6 +1385,9 @@ static long sock_ioctl(struct file *file, unsigned cmd, unsigned long arg)
- 		switch (cmd) {
- 		case FIOSETOWN:
- 		case SIOCSPGRP:
-+			err = -EPERM;
-+			if (file_sealed(file, F_OFD_SEAL_FLAGS))
-+				break;
- 			err = -EFAULT;
- 			if (get_user(pid, (int __user *)argp))
- 				break;
+Changes in v5 (https://lore.kernel.org/linux-sound/20261215102627.12834-1-fourdollars@debian.org/):
+- Patch 1/2: Propagate -ENOMEM from cs4208_probe() if allocating
+  spec->mb81 fails.
+- Patch 2/2: Propagate snd_device_new() errors, handle late-bind -EACCES,
+  and synchronize cold-boot detection with runtime PM.
+
+Changes in v4 (https://lore.kernel.org/linux-sound/20261214233714.30393-1-fourdollars@debian.org/):
+- Split into a pure Cirrus-only 2-patch series per Takashi's guidance.
+- Fixed jack_detect=0 in cs4208_mb81_hp_present(), share_spdif_kctl
+  notification order, hp_cb() recheck, bus_err out_abort preservation,
+  jack-bounce pending work handoff, and avoiding mid-stream re-detection
+  on normal runtime resume.
+
+Testing:
+- Tested on MacBook8,1 (CS4208 SSID 106b:6400) with both unplugged and
+  4-pole TRRS headset states: cold boot (~192 ms sync detect when plugged),
+  D3 runtime PM autosuspend/wake capture, sysfs unbind/bind from D3,
+  sysfs reconfig, and S3 deep suspend/resume followed by capture (all
+  clean with zero dmesg warnings/errors).
+- Compile-tested with W=1 under both CONFIG_PM=y and CONFIG_PM=n,
+  scripts/checkpatch.pl --strict (0 errors, 0 warnings, 0 checks), and
+  verified state-machine transitions with SPIN.
+
+Shih-Yuan Lee (2):
+  ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
+  ALSA: hda/cs420x: Support headset mic type detection on MacBook8,1
+
+ Documentation/sound/hd-audio/models.rst |   2 +
+ sound/hda/codecs/cirrus/cs420x.c        | 900 +++++++++++++++++++++++-
+ 2 files changed, 896 insertions(+), 6 deletions(-)
+
+
+base-commit: 220f033ef463fb0fd12984255bd5ed20989afe45
+-- 
+2.39.5
 
