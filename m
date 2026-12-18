@@ -1,45 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600182;
-	b=4KKuUt78qcM7MYQPKt2vHrqT7CNyvPOGNDz5XlbcZheLX0F7WG7qH5nBz7qepr9/Pv/y
-	 7SsJZwbfdr7rrZ3HIUJGZ4XfjXY/RzC42LQKcah5MFyuM2KhwxTqGpMk9x8/nV5QtMZpi
-	 TPOWmhrUZFrO6MYFQ1muoheiD20bJSy/970pciK6KLslcm/nRRnXnSZ0FcXC4itSUh69Q
-	 4rGCKYIFRWoICbeSqzu5MXs9WVF6rhjMMP/c0gERUNtlq6ddUZZZdW4GYgILAO6ebA2G1
-	 ZKaDjVb+0wj7ou4lSb0Yb0mDtACM0b4b6U831eBiaiZ+zfZb/Ox6dnTYblXcgHWNe6Q==
+	t=1797600278;
+	b=mjNuiOus4VzjkHanH1oGbjpLtJeNH+6oPormNPGkqcDczSIx9fN5oYBppYcrur02jI+1
+	 EvU8W1LQzI0TnGL/DKnbXZrZRKrznVfWBtl9+E2hKhVwPGIYxFz+O3RM2/8QAVjH7Nluk
+	 R/CIONru4/gniQlCtNEdOwrBAAHS1BXWZIvNLBws7X8XnqAX72jr7bR/17nK+tIVbCs7s
+	 ygFK1rrbsRnun0jiOXuURLUA4FApF5OKdZbmt763Iay+CFt7cfyBsBWY8yQDAHYum1szT
+	 hgfNIsNHUzeEzYmKFSmW+x03KLbS9KwI9MAq1QaHBnCaZ/7z4sfKYlH4EF8x3bwq4EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600182;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
-	 In-Reply-To;
-	bh=Lq8BVUR2Pnzk5XbZ21pNVNiRnFOh72uicjaj0Uu5/U4=;
-	b=YquP933OWtWilPMSXtRXbJ91mGwp+wTp2b5IIuyNfoTt5hExyTrKFjKZFgRej/0+i3Kz
-	 r0Kyc7fDL2MiKNyQsX+pkqOULYk+ligO6nQvph139cJMJSiImCT0GwONoFC9QtMnqFv/z
-	 grmMLCDUFW8IJdt3U9ylwZuhe3ps3NqG69u+VK7mK3hWQUOurdM1nIVoe8DNw3Podu8zH
-	 45G9GyNUZlf8MdfK/3/euR+WQS+Robg3tjZ2YQx1LrXIgHrw4Aa61ptMqgMK4j3aFmx5P
-	 V/pxGs3+V96pMjygMSoExW2k113dKCdlAoN4IOLWxpR/NQkjZ87LMv+dXCz2Md/En8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600278;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=11osHV47/6NqIAYRPKWmv8lojj+EAf4P16+tysI0ul8=;
+	b=yQnfuYwFRTtzRx1DpP60TOef+F8T67fEIyVbK9vBBFng2OCact7ACxLltWhbZlfpAcoX
+	 ECYUuL0DFdcHIDhj/BefrlUPLS3ipecnU7/10utaDk+Aq2VHseF82C/ffcWSb0vmsyK2P
+	 HcX8oWoIWt/cozvDhnPWzArMjalTiMnvWKlb5BCPosm1k15p0HePzZ9l4vRfKoKZxeah3
+	 8vmKsmqxGvyRLA7oCyyISSR7K019BRWaSaA1poSEoKOPDVQ8TmWmY1IyRQz+Ws37pkDIP
+	 8Z02d00RSlUaVh8l2CzCpOK8WkvL2WAcFsTZi596QzX7ISGSyLf4q1g7wlstg0wrtIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmC4Nhzh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BqfIxMNu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="IPHrMdn/";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C210B606A32E;
-	Fri, 18 Dec 2026 13:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D340D606A331
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:24:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D340D606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmC4Nhzh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC0141F008B0;
-	Fri, 18 Dec 2026 13:23:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600182;
-	bh=Lq8BVUR2Pnzk5XbZ21pNVNiRnFOh72uicjaj0Uu5/U4=;
-	h=Date:To:From:Subject:Cc:References:In-Reply-To;
-	b=jmC4NhzhWSNvPFRSFFzs1o3F6kabIGHyAuUSchzK3lTQMbXALOyyNqN7i8qIcyMHK
-	 SpYk3tU82OAqrpzOhPusde+sMM8Hm6Ox1Gn5ffgAHkVGByDgYvyfpnVIn8srHbJL9a
-	 Kuv1XyR+DLL9V+eIoMmHX+owSb/umpzbkBad7E8pfx2H1CyC0y8eT1o14Kz0Zb+uZI
-	 y9zHvYqL8QxtOWfb6JsPi2dtys5NBSVgwoztZ+43Km5S1FlwAD5kiMMTwtfVHl2CMD
-	 4i6spvy+KKMcAuAjT5WWA17SfR45tZm8awLhahhy1ZIcsmY4y11GSrOHdP93a6MK+c
-	 /7YO8CkWIvntw==
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BqfIxMNu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IPHrMdn/
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBg1EE1084150
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:24:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	11osHV47/6NqIAYRPKWmv8lojj+EAf4P16+tysI0ul8=; b=BqfIxMNudmXe73aD
+	WLzGgcE7bg8KzZUZquJh/rx/8JZyJfMxSMz8o3IeIKIr2djkHDMzhHcIzQZ4QY/b
+	tQ8XaGNrzao1ZMesqq1NlHjMMhdOIdtX6BnWC+YXpwK6/b+NW38nIOW9iBn9MTiu
+	OnRVMgEumyUbQ4aclTgjr5aS87TlvsOZQrM6ETGimIxQ9RZPNm2xe6ndGqJ32+8O
+	6/dqc/MZatQsbF5pql1cgzJnsuriB42+YjWJfju2xvIunsJudH66yybmmJJtqCuZ
+	WQzwOlt5yEbAP0lNH/lilbMi0B3X2T8OklvWj3abVkYrWW2rEWfsyYQ69IE712FU
+	/QJtxA==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hbvux-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:24:35 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f040c6e0ceso20630265ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:24:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797600275; x=1798205075; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=11osHV47/6NqIAYRPKWmv8lojj+EAf4P16+tysI0ul8=;
+        b=IPHrMdn/jjZcV9/dLKIiAcx9Mv+4F+UoXzELzR5WPw7aH77Nb5w2VR9ome5Xil3B9P
+         K2BUS6Y+wZNZVcacBTBJPm7XkOBVGL0fNpHH05Q3aGJKUNu3cptmhv6I7W9Oe8F0yDeY
+         pt5tH7AfmgXaAkmiz9THJufNQvnfoMGpGSTIq7g9cWHchoWxZf8bqukv2IAKY7h1TMLf
+         hSQQJAyJlzDeOEesGEKEOyco6tyxW2a4X+1fPcY9Z5uN4JHFILyQednD1GoDApHuDVGf
+         TELtprU85jmbCoYIvoVe1nno8H0leOSay3fVsPIm9kHvkWSV2cBEhObUOX9X3hN63K2Q
+         fljg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797600275; x=1798205075;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=11osHV47/6NqIAYRPKWmv8lojj+EAf4P16+tysI0ul8=;
+        b=X1vUjv2pkEb6nNdtaWfbi/1GKMRwNCEvZf8dRxngfvKlk7ceQWdxArN6THbRtVdgt4
+         jFS8D1n6nvXE2gBLKPj19iV6Fv13jf4WW7TG7i7+8N6Xv+t8y6dgHbPUkfdOKOx078+z
+         AHN6RfisRXL8KGwzHrvrepCgp8I8ygCfXMZlKFYFL1S+GIIw8bJzxPVuOxlGiprthReP
+         c9d7uPLUMMCZh4/W06gRVQ8oxp8Y2bAXEZjIFuCP0/PINN7oHLiOkHag3IukJsChR03/
+         4Kdi6oknsbO60AtbP0O/wSynILLkSJwyiZyt68vFwHwC+6066ycyIxK4CfqlXyUsZ1nH
+         CmKg==
+X-Forwarded-Encrypted: i=1; AL+hErEy/CieDs8l9yE2VbCrOv1QLPCgw2Iz4K1qqJV3WXFtnLFFTp/vn2xCMFDbBBMwFjjhthopj2vWjpjq10Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkakih1q0E8SuDYlzUF9xvsNFuJIRKdVJ6lr/BJxkS4z9I1xlW
+	U2u4V7cW1mjxYF4SN1v+Yz/eo5iw8E1yUyQmIIRm7t4HsZw/fY1gReqrtjcB3rscI4enbnbVy0a
+	gn0unhrYLjijdhcm0gsKTlbgvlhxOilPvpCGxpUM/oY44iXOpxT1MoYbMbnkJ7+aemgg=
+X-Gm-Gg: AZFdTZdRj5f8rX60RpzFGcsHOa3Aaq98g7qO6W9i76/syeqNJb/OEHOLiM/XNIKcoLC
+	dBgn6ccbxk5iOG/LLM4xtfq32uqjyoTRiB1rXVlUaX435fnKJ6eKxN8nTnzPhxhWw+/zTXfzlb/
+	OI1ExmnUQPL8EmhLNzypa5NenHYXfgYyV0ystChGCoX9Jr9Z0lVglpMaz6YiS2nhLFhwPYCmTUG
+	jRqeT7yp/2V7QCrz4XBwrnCl1h1VUAOucTowFYWgdqC42YVJoNctGkZ+rjVeWiUJqz6k/vRgJp6
+	Lkixbd60atms18N9SufWM/5ic6kbnr8jSxmbKPG50NytbGsMY5rHDhH0vvAaenDKNnPA3sYeQKu
+	7oU3VCUk41g1po1i+L8ULhoE3glKYOSVGr5m+/dOhYxWsH8TCDesmG8UX3EoA8u0C1UnyvnN8Rh
+	GKtg3RBC/XoU2arA==
+X-Received: by 2002:a17:903:3904:b0:2ef:f61c:f72 with SMTP id d9443c01a7336-2f548fe6bfamr43468045ad.72.1797600274504;
+        Fri, 18 Dec 2026 05:24:34 -0800 (PST)
+X-Received: by 2002:a17:903:3904:b0:2ef:f61c:f72 with SMTP id d9443c01a7336-2f548fe6bfamr43467625ad.72.1797600273934;
+        Fri, 18 Dec 2026 05:24:33 -0800 (PST)
+Received: from [192.168.0.6] ([183.82.184.176])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e39sm98038545ad.23.2026.12.18.05.24.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 05:24:33 -0800 (PST)
+Message-ID: <2122d896-bc66-4957-872f-caa8ad2b455d@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 18:54:27 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,287 +115,381 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 08/15] media: iris: add VP8 decode support on Gen1
+ firmware
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hans Verkuil <hverkuil@kernel.org>,
+        Stefan Schmidt <stefan.schmidt@linaro.org>,
+        Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261213-iris-vp8-v3-0-5ad9bb1e08a8@oss.qualcomm.com>
+ <20261213-iris-vp8-v3-8-5ad9bb1e08a8@oss.qualcomm.com>
+Content-Language: en-US
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+In-Reply-To: <20261213-iris-vp8-v3-8-5ad9bb1e08a8@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 14:22:59 +0100
-Message-Id: <DNNW2Y07E8KZ.3VU1W4S1V707Q@kernel.org>
-To: "Leon Romanovsky" <leon@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
- driver attachment
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Greg
- Kroah-Hartman" <gregkh@suse.de>, <driver-core@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <andrew@lunn.ch>,
- <dmitry.torokhov@gmail.com>
-References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
- <20261217-driver-attach-legacy-v1-2-64c90fd93600@nvidia.com>
- <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org> <20261217185243.GD32164@unreal>
- <DNNB8M70HSA3.1VKO6I24X9EQV@kernel.org> <20261218072916.GH32164@unreal>
-In-Reply-To: <20261218072916.GH32164@unreal>
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX4Xcy9LJAH8dO
+ 1WA867WEyKbUfy31gxfR1A+QL7XQvSrvU6pxGZH8FiVeCvTGtY0/167vtGPB6rhkGkAiS40ZMdr
+ E6bmAOcBEBbMdsvY7KQ0kfh7zEWLH6KB60kRvmBLcxLEAEK/Efvo5wbXxV17YWBuwMQEO+oMPp3
+ xr/odaiwlbMrcYbwx2Miz4FLwQselIy9+JHGG3IZGv50O4KtQGjKjvfW4o3titPjhU54s26q+CO
+ n+fbUZS35raW9PuIzqcUadRS0t0qdjJTtYT75kRHxf3ebAAkI3uj0MMpgTmb4dL2pE7x94sFVvS
+ cixgFY0C+XPeYz0GWk4rP+85mNqV1ikGoVLKH5tv/r4+NoYZAi0fAmVgicQAJrON83R68f6KAdN
+ eKtAWo03oY5S+85FoVBrvZrAan+1Y2XhKGnrUvqooG5Yxzyjn8HAzZOW55ODMGscV8fnp04vNjH
+ 1VaGdQcRSrqSr/IrFgw==
+X-Proofpoint-ORIG-GUID: FvdD2VnrqaaZdPLMeAtlBj1thDzJ64c6
+X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b253413 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=XMoqhDnEokvW6Sy6JsM86g==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=EX1PVT3NHuVfgy2sjlYA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX4AYQeP01s7T9
+ cM6UARravIcLAjf8o76TK5431N5K4W7a4qh6Thdl05hCl0nhgfPZZixuTBD00nRqNSnZ15O0dGk
+ Z2vk7JGNweoeizgMhuyr5knV5V7qTzo=
+X-Proofpoint-GUID: FvdD2VnrqaaZdPLMeAtlBj1thDzJ64c6
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180053
 
-(Cc: Andrew, Dmitry)
+On 12/13/2026 7:24 AM, Dmitry Baryshkov wrote:
+> The Gen1 firmware supports decoding VP8, but the iris driver never
+> advertised or wired up the codec.
+> 
+> Add the VP8 HFI codec code, map V4L2_PIX_FMT_VP8 to it in the Gen1
+> session open path, and compute the VP8 internal buffer sizes (bin,
+> collocated motion vector, line and probability-table persist buffers,
+> which reuse the shared VPX helpers). Advertise the codec through the
+> Gen1 decode format list.
+> 
+> Register the VP8 profile menu control read-only and fill it in from the
+> profile the firmware reports with the sequence change.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/iris/iris_ctrls.c      |  4 ++
+>  drivers/media/platform/qcom/iris/iris_hfi_gen1.c   | 22 ++++++-
+>  .../platform/qcom/iris/iris_hfi_gen1_command.c     |  3 +
+>  .../platform/qcom/iris/iris_hfi_gen1_defines.h     |  6 ++
+>  .../platform/qcom/iris/iris_hfi_gen1_response.c    | 36 ++++++++++++
+>  .../platform/qcom/iris/iris_platform_common.h      |  1 +
+>  drivers/media/platform/qcom/iris/iris_vpu_buffer.c | 67 ++++++++++++++++++++++
+>  drivers/media/platform/qcom/iris/iris_vpu_buffer.h |  3 +
+>  8 files changed, 140 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.c b/drivers/media/platform/qcom/iris/iris_ctrls.c
+> index f1903e028ea8..9c787339c710 100644
+> --- a/drivers/media/platform/qcom/iris/iris_ctrls.c
+> +++ b/drivers/media/platform/qcom/iris/iris_ctrls.c
+> @@ -29,6 +29,8 @@ static enum platform_inst_fw_cap_type iris_get_cap_id(u32 id)
+>  		return PROFILE_HEVC;
+>  	case V4L2_CID_MPEG_VIDEO_VP9_PROFILE:
+>  		return PROFILE_VP9;
+> +	case V4L2_CID_MPEG_VIDEO_VP8_PROFILE:
+> +		return PROFILE_VP8;
+>  	case V4L2_CID_MPEG_VIDEO_H264_LEVEL:
+>  		return LEVEL_H264;
+>  	case V4L2_CID_MPEG_VIDEO_HEVC_LEVEL:
+> @@ -180,6 +182,8 @@ static u32 iris_get_v4l2_id(enum platform_inst_fw_cap_type cap_id)
+>  		return V4L2_CID_MPEG_VIDEO_HEVC_PROFILE;
+>  	case PROFILE_VP9:
+>  		return V4L2_CID_MPEG_VIDEO_VP9_PROFILE;
+> +	case PROFILE_VP8:
+> +		return V4L2_CID_MPEG_VIDEO_VP8_PROFILE;
+>  	case LEVEL_H264:
+>  		return V4L2_CID_MPEG_VIDEO_H264_LEVEL;
+>  	case LEVEL_HEVC:
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
+> index 4b38af68625e..178de720246b 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
+> @@ -30,6 +30,17 @@ static const struct platform_inst_fw_cap inst_fw_cap_sm8250_dec[] = {
+>  		.hfi_id = HFI_PROPERTY_PARAM_WORK_MODE,
+>  		.set = iris_set_stage,
+>  	},
+> +	{
+> +		.cap_id = PROFILE_VP8,
+> +		.min = V4L2_MPEG_VIDEO_VP8_PROFILE_0,
+> +		.max = V4L2_MPEG_VIDEO_VP8_PROFILE_3,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_VP8_PROFILE_0) |
+> +				BIT(V4L2_MPEG_VIDEO_VP8_PROFILE_1) |
+> +				BIT(V4L2_MPEG_VIDEO_VP8_PROFILE_2) |
+> +				BIT(V4L2_MPEG_VIDEO_VP8_PROFILE_3),
+> +		.value = V4L2_MPEG_VIDEO_VP8_PROFILE_0,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+>  };
+>  
+>  static const struct platform_inst_fw_cap inst_fw_cap_sm8250_enc[] = {
+> @@ -425,6 +436,13 @@ static const u32 iris_hfi_gen1_dec_fmts[] = {
+>  	V4L2_PIX_FMT_H264,
+>  	V4L2_PIX_FMT_HEVC,
+>  	V4L2_PIX_FMT_VP9,
+> +	V4L2_PIX_FMT_VP8,
+> +};
+> +
+> +static const u32 iris_hfi_gen1_ar50lt_dec_fmts[] = {
+> +	V4L2_PIX_FMT_H264,
+> +	V4L2_PIX_FMT_HEVC,
+> +	V4L2_PIX_FMT_VP9,
+>  };
+>  
+>  const struct iris_firmware_data iris_hfi_gen1_data = {
+> @@ -842,8 +860,8 @@ const struct iris_firmware_data iris_hfi_gen1_ar50lt_data = {
+>  	.inst_fw_caps_enc = inst_fw_cap_gen1_ar50lt_enc,
+>  	.inst_fw_caps_enc_size = ARRAY_SIZE(inst_fw_cap_gen1_ar50lt_enc),
+>  
+> -	.dec_fmts = iris_hfi_gen1_dec_fmts,
+> -	.dec_fmts_size = ARRAY_SIZE(iris_hfi_gen1_dec_fmts),
+> +	.dec_fmts = iris_hfi_gen1_ar50lt_dec_fmts,
+> +	.dec_fmts_size = ARRAY_SIZE(iris_hfi_gen1_ar50lt_dec_fmts),
+>  
+>  	.dec_input_config_params_default =
+>  		sm8250_vdec_input_config_param_default,
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+> index ba0be31efa00..1f210a9a9a99 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+> @@ -105,6 +105,9 @@ static int iris_hfi_gen1_session_open(struct iris_inst *inst)
+>  	case V4L2_PIX_FMT_HEVC:
+>  		codec = HFI_VIDEO_CODEC_HEVC;
+>  		break;
+> +	case V4L2_PIX_FMT_VP8:
+> +		codec = HFI_VIDEO_CODEC_VP8;
+> +		break;
+>  	case V4L2_PIX_FMT_VP9:
+>  		codec = HFI_VIDEO_CODEC_VP9;
+>  		break;
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h b/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
+> index 699f22cc7255..07d128fe96ee 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
+> @@ -14,6 +14,7 @@
+>  #define HFI_SESSION_TYPE_DEC				2
+>  
+>  #define HFI_VIDEO_CODEC_H264				0x00000002
+> +#define HFI_VIDEO_CODEC_VP8				0x00001000
+>  #define HFI_VIDEO_CODEC_HEVC				0x00002000
+>  #define HFI_VIDEO_CODEC_VP9				0x00004000
+>  
+> @@ -61,6 +62,11 @@
+>  #define HFI_HEVC_LEVEL_61				0x00000800
+>  #define HFI_HEVC_LEVEL_62				0x00001000
+>  
+> +#define HFI_VPX_LEVEL_VERSION_0				0x00000001
+> +#define HFI_VPX_LEVEL_VERSION_1				0x00000002
+> +#define HFI_VPX_LEVEL_VERSION_2				0x00000004
+> +#define HFI_VPX_LEVEL_VERSION_3				0x00000008
+> +
+>  #define HFI_ERR_NONE					0x0
+>  
+>  #define HFI_CMD_SYS_INIT				0x10001
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> index a1167ce524ff..88d625589eab 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> @@ -12,6 +12,41 @@
+>  #include "iris_vdec.h"
+>  #include "iris_vpu_buffer.h"
+>  
+> +static void iris_hfi_gen1_update_profile_level(struct iris_inst *inst,
+> +					       u32 hfi_profile, u32 hfi_level)
+> +{
+> +	struct v4l2_ctrl *ctrl;
+> +	u32 profile_id = 0;
+> +	int profile = -1;
+> +
+> +	switch (inst->codec) {
+> +	case V4L2_PIX_FMT_VP8:
+> +		/* the firmware reports the VP8 version as the level */
+> +		profile_id = V4L2_CID_MPEG_VIDEO_VP8_PROFILE;
+> +		switch (hfi_level) {
+> +		case HFI_VPX_LEVEL_VERSION_0:
+> +			profile = V4L2_MPEG_VIDEO_VP8_PROFILE_0;
+> +			break;
+> +		case HFI_VPX_LEVEL_VERSION_1:
+> +			profile = V4L2_MPEG_VIDEO_VP8_PROFILE_1;
+> +			break;
+> +		case HFI_VPX_LEVEL_VERSION_2:
+> +			profile = V4L2_MPEG_VIDEO_VP8_PROFILE_2;
+> +			break;
+> +		case HFI_VPX_LEVEL_VERSION_3:
+> +			profile = V4L2_MPEG_VIDEO_VP8_PROFILE_3;
+> +			break;
+> +		}
+> +		break;
+> +	default:
+> +		return;
+> +	}
+> +
+> +	ctrl = v4l2_ctrl_find(&inst->ctrl_handler, profile_id);
+> +	if (ctrl && profile >= 0)
+> +		v4l2_ctrl_s_ctrl(ctrl, profile);
+> +}
+> +
+>  static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
+>  					      struct hfi_msg_event_notify_pkt *pkt)
+>  {
+> @@ -161,6 +196,7 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
+>  	if (ctrl)
+>  		v4l2_ctrl_s_ctrl(ctrl, inst->buffers[BUF_OUTPUT].min_count);
+>  
+> +	iris_hfi_gen1_update_profile_level(inst, event.profile, event.level);
+>  
+>  	if (event.bit_depth || !event.pic_struct) {
+>  		dev_err(core->dev, "unsupported content, bit depth: %x, pic_struct = %x\n",
+> diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
+> index 47bca539d50d..13f94af2a9d9 100644
+> --- a/drivers/media/platform/qcom/iris/iris_platform_common.h
+> +++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
+> @@ -131,6 +131,7 @@ enum platform_inst_fw_cap_type {
+>  	PROFILE_H264 = 1,
+>  	PROFILE_HEVC,
+>  	PROFILE_VP9,
+> +	PROFILE_VP8,
+>  	LEVEL_H264,
+>  	LEVEL_HEVC,
+>  	LEVEL_VP9,
+> diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+> index a8170e5fa9e6..8d5692c82afb 100644
+> --- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+> +++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+> @@ -293,6 +293,11 @@ static u32 hfi_buffer_persist_vp9d(void)
+>  		HDR10_HIST_EXTRADATA_SIZE;
+>  }
+>  
+> +static u32 hfi_buffer_persist_vp8d(void)
+> +{
+> +	return ALIGN(VP8_NUM_PROBABILITY_TABLE_BUF * VP8_PROB_TABLE_SIZE, DMA_ALIGNMENT);
+> +}
+> +
+>  static u32 hfi_buffer_persist_vp9d_ar50lt(void)
+>  {
+>  	return ALIGN(VP9_NUM_PROBABILITY_TABLE_BUF * VP9_PROB_TABLE_SIZE, DMA_ALIGNMENT) +
+> @@ -715,6 +720,60 @@ u32 hfi_buffer_line_vp9d(u32 frame_width, u32 frame_height, u32 _yuv_bufcount_mi
+>  	return _lb_size + vpss_lb_size + 4096;
+>  }
+>  
+> +static inline
+> +u32 size_vp8d_lb_fe_top_data(u32 frame_width, u32 frame_height)
+> +{
+> +	return (ALIGN(frame_width, 16) + 8) * 10 * 2;
+> +}
+> +
+> +static inline
+> +u32 size_vp8d_lb_pe_top_data(u32 frame_width, u32 frame_height)
+> +{
+> +	return (ALIGN(frame_width, 16) >> 4) * 64;
+> +}
+> +
+> +static inline
+> +u32 size_vp8d_lb_vsp_top(u32 frame_width, u32 frame_height)
+> +{
+> +	return ((ALIGN(frame_width, 16) >> 4) * 64 / 2) + 256;
+> +}
+> +
+> +static inline
+> +u32 hfi_iris_vp8d_lb_size(u32 frame_width, u32 frame_height, u32 num_vpp_pipes)
+> +{
+> +	return ALIGN(size_vpxd_lb_fe_left_ctrl(frame_width, frame_height), DMA_ALIGNMENT) *
+> +		num_vpp_pipes +
+> +		ALIGN(size_vpxd_lb_se_left_ctrl(frame_width, frame_height), DMA_ALIGNMENT) *
+> +		num_vpp_pipes +
+> +		ALIGN(size_vp8d_lb_vsp_top(frame_width, frame_height), DMA_ALIGNMENT) +
+> +		ALIGN(size_vpxd_lb_fe_top_ctrl(frame_width, frame_height), DMA_ALIGNMENT) +
+> +		2 * ALIGN(size_vpxd_lb_recon_dma_metadata_wr(frame_width, frame_height),
+> +			  DMA_ALIGNMENT) +
+> +		ALIGN(size_vpxd_lb_se_top_ctrl(frame_width, frame_height), DMA_ALIGNMENT) +
+> +		ALIGN(size_vp8d_lb_pe_top_data(frame_width, frame_height), DMA_ALIGNMENT) +
+> +		ALIGN(size_vp8d_lb_fe_top_data(frame_width, frame_height), DMA_ALIGNMENT);
+> +}
+> +
+> +static inline
+> +u32 hfi_buffer_line_vp8d(u32 frame_width, u32 frame_height, bool is_opb, u32 num_vpp_pipes)
+> +{
+> +	u32 vpss_lb_size = 0;
+> +	u32 _lb_size;
+> +
+> +	_lb_size = hfi_iris_vp8d_lb_size(frame_width, frame_height, num_vpp_pipes);
+> +
+> +	if (is_opb)
+> +		vpss_lb_size = size_vpss_lb(frame_width, frame_height);
+> +
+> +	return _lb_size + vpss_lb_size;
+> +}
+> +
+> +static inline
+> +u32 hfi_iris_vp8d_comv_size(u32 frame_width, u32 frame_height)
+> +{
+> +	return DIV_ROUND_UP(frame_width, 16) * DIV_ROUND_UP(frame_height, 16) * 8 * 2;
+> +}
+> +
+>  static u32 hfi_buffer_line_h264d(u32 frame_width, u32 frame_height,
+>  				 bool is_opb, u32 num_vpp_pipes)
+>  {
+> @@ -943,6 +1002,8 @@ static u32 iris_vpu_dec_bin_size(struct iris_inst *inst)
+>  		return hfi_buffer_bin_h265d(width, height, num_vpp_pipes);
+>  	else if (inst->codec == V4L2_PIX_FMT_VP9)
+>  		return hfi_buffer_bin_vp9d(width, height, num_vpp_pipes);
+> +	else if (inst->codec == V4L2_PIX_FMT_VP8)
+> +		return hfi_buffer_bin_vp9d(width, height, num_vpp_pipes);
+>  	else if (inst->codec == V4L2_PIX_FMT_AV1)
+>  		return hfi_buffer_bin_av1d(width, height, num_vpp_pipes);
+>  
+> @@ -976,6 +1037,8 @@ static u32 iris_vpu_dec_comv_size(struct iris_inst *inst)
+>  		return hfi_buffer_comv_h264d(width, height, num_comv);
+>  	else if (inst->codec == V4L2_PIX_FMT_HEVC)
+>  		return hfi_buffer_comv_h265d(width, height, num_comv);
+> +	else if (inst->codec == V4L2_PIX_FMT_VP8)
+> +		return hfi_iris_vp8d_comv_size(width, height);
+>  
+>  	return 0;
+>  }
+> @@ -1014,6 +1077,8 @@ static u32 iris_vpu_dec_persist_size(struct iris_inst *inst)
+>  		return hfi_buffer_persist_h265d(0);
+>  	else if (inst->codec == V4L2_PIX_FMT_VP9)
+>  		return hfi_buffer_persist_vp9d();
+> +	else if (inst->codec == V4L2_PIX_FMT_VP8)
+> +		return hfi_buffer_persist_vp8d();
+>  	else if (inst->codec == V4L2_PIX_FMT_AV1) {
+>  		caps = inst->core->iris_platform_data->inst_caps;
+>  		if (inst->fw_caps[DRAP].value)
+> @@ -1094,6 +1159,8 @@ static u32 iris_vpu_dec_line_size(struct iris_inst *inst)
+>  	else if (inst->codec == V4L2_PIX_FMT_VP9)
+>  		return hfi_buffer_line_vp9d(width, height, out_min_count, is_opb,
+>  			num_vpp_pipes);
+> +	else if (inst->codec == V4L2_PIX_FMT_VP8)
+> +		return hfi_buffer_line_vp8d(width, height, is_opb, num_vpp_pipes);
+>  	else if (inst->codec == V4L2_PIX_FMT_AV1)
+>  		return hfi_buffer_line_av1d(width, height, is_opb, num_vpp_pipes);
+>  
+> diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.h b/drivers/media/platform/qcom/iris/iris_vpu_buffer.h
+> index 2085e316a6bd..684b459c0cad 100644
+> --- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.h
+> +++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.h
+> @@ -66,6 +66,9 @@ struct iris_inst;
+>  #define MAX_SE_NBR_CTRL_LCU64_LINE_BUFFER_SIZE_AR50LT (32 / 8)
+>  #define VP9_UDC_HEADER_BUF_SIZE	(3 * 128)
+>  
+> +#define VP8_NUM_PROBABILITY_TABLE_BUF (5 + 1)
+> +#define VP8_PROB_TABLE_SIZE (3840)
+> +
+>  #define SIZE_SEI_USERDATA			4096
+>  #define SIZE_DOLBY_RPU_METADATA (41 * 1024)
+>  #define H264_CABAC_HDR_RATIO_HD_TOT	1
+> 
 
-On Fri Dec 18, 2026 at 8:29 AM CET, Leon Romanovsky wrote:
-> On Thu, Dec 17, 2026 at 10:03:00PM +0100, Danilo Krummrich wrote:
->> On Thu Dec 17, 2026 at 7:52 PM CET, Leon Romanovsky wrote:
->> > The full story can be seen here
->> > https://lore.kernel.org/driver-core/20261203-device-trust-core-v5-0-48=
-5cc6eddd46@nvidia.com/
->> > and here
->> > https://lore.kernel.org/all/20261216-usb-fixes-v2-0-a9e33604eecc@nvidi=
-a.com/
->>=20
->> [...]
->>=20
->> > This API is not intended for general use. It is intended for the three
->> > specific callers listed on the EXPORT... line. They perform manual bin=
-ding
->> > outside the driver core.
->>=20
->> Yes, I'm aware.
->>=20
->> What I meant is that the commit message does lack information about the =
-race
->> described, which might actually be true in a different way than I though=
-t. :)
->>=20
->> > These 3 users are safe as they are having their own locks which preven=
-ts
->> > concurrent bind/unbind.
->>=20
->> When I read this part of the commit message
->>=20
->> 	 Manual attachment can race normal probing and removal, releasing
->> 	 another probe's resources. Callers cannot always acquire the device
->> 	 mutex under subsystem locks.
->>=20
->> Since this was sent independently of the device trust series and also di=
-d not
->> mention it, I understood the commit message to describe a race that alre=
-ady
->> exists today.
->
-> Yes, it was general statement why calling binding driver without
-> device_lock() is not so good idea.
->
->>=20
->> So, I looked at the code and I could come up with e.g.
->>=20
->> Task 0
->> ------
->> 	rtnl_lock()
->> 	  ...
->> 	    ndo_open()
->> 	      ...
->> 	        phy_connect_direct()
->> 	          phy_attach_direct()
->> 	            device_bind_driver()
->> 	              mutex_lock(&dev->p->driver_lock)
->>=20
->> Task 1
->> ------
->> 	phy_driver_register()
->> 	  driver_register()
->> 	    bus_add_driver()
->> 	      driver_attach()
->> 	        __driver_attach()
->> 	          __device_driver_lock()
->> 	            device_lock(dev)
->> 	            mutex_lock(&dev->p->driver_lock)
->> 	              ...
->> 	                phy_probe()
->> 	                  ...
->> 	                    rtnl_lock()
->>=20
->> With this we would get
->>=20
->> Task 0				Task 1
->> ------				------
->> lock(rtnl_mutex);
->> 				lock(dev->mutex);
->> 				lock(dev->p->driver_lock);
->> lock(dev->p->driver_lock);
->> 				lock(rtnl_mutex);
->>=20
->> even without the device trust patches, which is why I said it should pro=
-bably
->> land with the users (or at least not in different major releases). The r=
-ace is
->> of course pretty narrow and rather unlikely.
->
-> Andrew explained the PHY design choices here:
-> https://lore.kernel.org/all/019fceab-1b0b-44a5-8cef-1f77d7d6ac07@lunn.ch/
-> The reason this cannot deadlock is that the bind is attempted only as a l=
-ast
-> resort, when it is already known that no driver is available for this PHY=
-.
-
-Sure, but AFAICT this only tells us that no driver is bound at the point wh=
-ere
-we check !d->driver in phy_attach_direct().
-
-Andrew mentions that the respective driver might be missing from the initra=
-mfs.
-He also describes a use case where the driver becomes available and is load=
-ed
-later.
-
-What prevents this from happening concurrently with opening the network
-interface, specifically between checking !d->driver and assigning d->driver=
- in
-phy_attach_direct()?
-
-I played around with this a bit and I was able to reproduce the deadlock in=
- QEMU
-with a stub MAC driver calling phy_connect_direct() from ndo_open().
-
-  1. Task 0 evaluates !d->driver successfully and stops before setting d->d=
-river.
-  2. Task 1 enters phy_probe(), passes !phydev->is_genphy_driven and stops
-     before assigning phydev->sfp_bus.
-  3. Task 0 resumes and reaches device_bind_driver().
-
-I captured the lockdep splat below [1] by temporarily giving each device's
-driver_lock its own lockdep class.
-
-Of course, that's pretty narrow, but it seems possible.
-
->> > There are several ways to say =E2=80=9Cno=E2=80=9D in English. These m=
-aintainers chose
->> > a polite way to express their reluctance to convert the interface.
->> > https://lore.kernel.org/all/20261217114236.GR32164@unreal/
->>=20
->> I mean, Andrew said
->>=20
->> 	FYI: This code is fragile, and causes issues. I will need to stare
->> 	long and hard at it before accepting it. So i'm unlikely to do that
->> 	until the basic idea is accepted.
->>=20
->> which is not a "no", but just deferred.
->
-> This is a chicken-and-egg problem. The change cannot be accepted until PH=
-Y is
-> converted, because the goal is to ensure that all bind operations are
-> performed while holding device_lock(), as the documentation requires.
-> PHY does not currently do this.
->
-> I cannot convert PHY until trust_level lands, and I cannot merge
-> trust_level until PHY is converted.
->
-> There are two ways to resolve this merge deadlock. We could disregard the
-> maintainers' wishes and merge the change without their approval,
-
-This is not an option (and I know that you are not actually proposing this)=
-.
-
-> or provide a "legacy" API that lets them migrate away from it once the ma=
-in
-> series lands.
-
-Does that mean that the plan is to remove the workaround in the driver-core=
- once
-the device trust series did land?  If so, can we please get confirmation fr=
-om
-the corresponding maintainers?
-
-Again, I'm not comfortable with this long term; locking in the driver core =
-is
-tricky and I am spending a lot of time with staring at code, reviewing patc=
-hes
-and looking at subtle race conditions.
-
-Adding yet another locking special case in the driver-core for two subsyste=
-ms
-should require a very good reason, and so far I haven't read one.
-
-That said, I'm perfectly fine to add this temporarily if people agree that =
-we
-look into cleaning this up subsequently.
-
-In that case, let's introduce this together with the corresponding users pl=
-ease.
-
-[1] Lockdep Splat
-
-[    1.545471] =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D
-[    1.545506] WARNING: possible circular locking dependency detected
-[    1.545622] 7.4.0-rc3-phy-lockdep #2 Not tainted
-[    1.545686] ------------------------------------------------------
-[    1.545721] load-marvell/36 is trying to acquire lock:
-[    1.545759] ffffffff81b1c8c0 (rtnl_mutex){+.+.}-{4:4}, at: rtnl_lock+0x1=
-2/0x20
-[    1.546151]
-[    1.546151] but task is already holding lock:
-[    1.546195] ff11000000c00568 (&dev->p->driver_lock#39){+.+.}-{4:4}, at: =
-__device_driver_lock+0x3e/0x50
-[    1.546266]
-[    1.546266] which lock already depends on the new lock.
-[    1.546266]
-[    1.546313]
-[    1.546313] the existing dependency chain (in reverse order) is:
-[    1.546359]
-[    1.546359] -> #1 (&dev->p->driver_lock#39){+.+.}-{4:4}:
-[    1.546431]        __mutex_lock+0xb8/0x4b0
-[    1.546471]        mutex_lock_nested+0x16/0x20
-[    1.546500]        device_bind_driver+0x1c/0x40
-[    1.546529]        phy_attach_direct+0x11e/0x3a0
-[    1.546559]        phy_connect_direct+0x25/0x50
-[    1.546588]        stub_open+0x50/0x70
-[    1.546615]        __dev_open+0xd1/0x120
-[    1.546641]        __dev_change_flags+0xb7/0x160
-[    1.546670]        netif_change_flags+0x21/0x60
-[    1.546700]        dev_change_flags+0x25/0x50
-[    1.546728]        dev_ifsioc+0x148/0x430
-[    1.546756]        dev_ioctl+0x3ab/0x420
-[    1.546782]        sock_ioctl+0x33d/0x380
-[    1.546808]        __x64_sys_ioctl+0x724/0x760
-[    1.546838]        x64_sys_call+0xba/0xe50
-[    1.546866]        do_syscall_64+0x8c/0x260
-[    1.546897]        entry_SYSCALL_64_after_hwframe+0x4b/0x53
-[    1.546947]
-[    1.546947] -> #0 (rtnl_mutex){+.+.}-{4:4}:
-[    1.546987]        __lock_acquire+0xd1a/0x1150
-[    1.547017]        lock_acquire+0x13a/0x250
-[    1.547045]        __mutex_lock+0xb8/0x4b0
-[    1.547071]        mutex_lock_nested+0x16/0x20
-[    1.547102]        rtnl_lock+0x12/0x20
-[    1.547127]        sfp_bus_add_upstream+0x21/0x70
-[    1.547158]        phy_probe+0x34e/0x480
-[    1.547184]        really_probe+0xf6/0x230
-[    1.547211]        __driver_probe_device+0xef/0x130
-[    1.547241]        driver_probe_device+0x1f/0x80
-[    1.547271]        __driver_attach+0xee/0x110
-[    1.547299]        bus_for_each_dev+0x7d/0xb0
-[    1.547327]        driver_attach+0x19/0x20
-[    1.547354]        bus_add_driver+0x107/0x200
-[    1.547382]        driver_register+0x9e/0xe0
-[    1.547410]        phy_driver_register+0x8b/0xb0
-[    1.547439]        phy_drivers_register+0x2e/0x80
-[    1.547468]        phy_module_init+0x1c/0x1000 [marvell10g]
-[    1.547641]        do_one_initcall+0xcb/0x230
-[    1.547669]        do_init_module+0x63/0x210
-[    1.547698]        load_module+0x176b/0x18f0
-[    1.547728]        init_module_from_file+0x9d/0xb0
-[    1.547758]        idempotent_init_module+0x12d/0x240
-[    1.547789]        __x64_sys_finit_module+0x62/0x90
-[    1.547820]        x64_sys_call+0xbaa/0xe50
-[    1.547846]        do_syscall_64+0x8c/0x260
-[    1.547876]        entry_SYSCALL_64_after_hwframe+0x4b/0x53
-[    1.547912]
-[    1.547912] other info that might help us debug this:
-[    1.547912]
-[    1.547964]  Possible unsafe locking scenario:
-[    1.547964]
-[    1.547995]        CPU0                    CPU1
-[    1.548021]        ----                    ----
-[    1.548049]   lock(&dev->p->driver_lock#39);
-[    1.548086]                                lock(rtnl_mutex);
-[    1.548127]                                lock(&dev->p->driver_lock#39)=
-;
-[    1.548179]   lock(rtnl_mutex);
-[    1.548207]
-[    1.548207]  *** DEADLOCK ***
+Reviewed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
