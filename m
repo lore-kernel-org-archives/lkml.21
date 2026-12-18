@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625582;
-	b=haRi9jDLLZhzd09vu+ncz4OhUc4AHYCfrNzfRqF7MGLI8y+AinA80bKmMf/xbpIZk0x7
-	 saJXF8mw9YDAMs7l7XYia8UTt5YLNRwDRP6wsFvFdPEaQjdmZUIU/DVfkhlvQ7jZCWWKU
-	 gNh5PEf6FrG4shYwQf23o1WRXUt7LxRJgfaUnPJMKJ6xS+oE4Q9mmwUWqqHwvPvXdKiBB
-	 ufPhlfNO+2GW9OsXsMRUn4DMCQf10Xn8+IP8GkepSUblk5cm0aKpIHnCRe7ltrdVzWjRS
-	 EcW0L9DNEkcveA7u43Kd/HdDL2XxwPIZjNhaOOMYvyAF8tW0OpY27Tgz/TtjK84tXsQ==
+	t=1797625667;
+	b=T2uG+umi7ssXsrW3sJJKo10ErTWH/FpOoKj4ydFY8KiXf4ikS1dzszyAhjRd5+oxAe6M
+	 7HHNGLrTUaMA1TxKxOmu7fVHVcCGLYWCK/wN72U2n55Gbm0WIuThoLbiFx0EBTpAJn4EC
+	 DS9T9U/OzOWR1DTQOFTL6GvqkKCYBAz0yOfvz+2+zCyBLNSdHUMyY37htvfUnFPLmHdPe
+	 5Npf1d975Goa4Ho9ionceM1kEY02bY4+2sxgiC0/UIIsRnfmSMb2dwL9GHEF7hepsW1D4
+	 RLq/cgXMOa5xC1vfGy31rLc9UElYP6kpPXFoWS9L2mX3UePlkmNw9/zJKg/l4JSe1PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625582;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hXPZOKlSBUOezLK2ueXC66hxUZKFNasCnpVbuopzVhs=;
-	b=L7iK18+5C8X8ocqkOqvIy9r2e5ygZbueN50k+zqfbVFJwx0tDUE56U2Zroat0teT6Slx
-	 JrZLEKazwqr4Bftw/mDBvfuTVxSfWGEx+VNZGdZQeuqZ+9M7vWsY140sovEZOOxBZFYXR
-	 F/5IWQ8eTdwTZTlyKiVrnF5DEozwOCv39sDWCzsaq3/E5aIkla7C4abyJFx8k1vTyigkK
-	 Xpw/K7eZc2QmjpbDwJdz+slIapiL+sii7Wid/EbSuMc8M+CyH0hjq6mOYv6JZQ/0ssiD1
-	 anyx76Ve1wM+04iQX45KrtPnwSPptwZ9aNVDc3kFDcnxxV0j4r0UtjQt7dffbuuOYrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625667;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=kt64wcJk3P7TXlMCSkQAyLwOBagHRmCWolpjf7ufhxQ=;
+	b=ukBywfId87h68LBizJxoYHFq/7GJ7e9ZXjviueEJ41EFBQaWK33/8dImX0vorNldmgev
+	 WByhT/nnNzJNGdNo0dL59dXCc/InA4meRh/Ju+PntnEGvT6F5RDo2oUmNEgfGXUn5BErr
+	 itzZxTVMXzqDmCYIx8OPnr6b+icrwvGRWBkmidUaLS65C8V7koT60cmQvv0lyKjTkcnIQ
+	 oj9LrhcsQ4kOufA0alKr8ysjRw+eK6545+j7u26kSzUmZzWn3Df/5zxT4iJaboQtVp0gl
+	 i9q5kBtNa25S7XE0QxBDNKW4FXGaMwlIv4oUAOCaXfcEytRNNMMUI7WukioSZCWz68g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUCbBzXP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CX5Sv7UX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB00606A32D;
-	Fri, 18 Dec 2026 20:26:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D01606A32D;
+	Fri, 18 Dec 2026 20:27:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUCbBzXP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE5281F000D9;
-	Fri, 18 Dec 2026 20:26:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CX5Sv7UX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEE021F000D9;
+	Fri, 18 Dec 2026 20:27:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625581;
-	bh=hXPZOKlSBUOezLK2ueXC66hxUZKFNasCnpVbuopzVhs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fUCbBzXPmBMQ4BgwftIaYeTMSNr88SLwxE4rcx9PtiEA28fPraW6pUiFnhOAoE3Cf
-	 C/xQqm8A1QMuG0/Ifaf8uZIOdYNineXSko4TZw0+ZbOsiL4AOMxlVgf2+QMDwZp2D/
-	 3IrRknrT3CCP7gLEFhITkl2HuxSI2Eyqp0vgf2MBansvs//l96beCr4XVNh3Na8KUX
-	 w2ppFzpc0NX/PvGL0FsO5F+OiyZQPxMrF3XBFIKuABM/xtD9yYcEoLQJ/nt5DNDRNO
-	 JZKmLIimiI1NfNMLyfRZ1EyZ+A8ULeEe2HzYXz8fehsX3yCCaUhk6Ke7TPFR/wU13A
-	 VyD7B04I25aZw==
-Date: Fri, 18 Dec 2026 12:26:21 -0800
-From: Kees Cook <kees@kernel.org>
-To: luob87709@gmail.com
-Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>, dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] dm-integrity: reject dirty bitmap and skip
- journal replay in inline mode
-Message-ID: <1797521252.f008d4c141365338@kernel.org>
-References: <20261217082656.470-1-luob87709@gmail.com>
- <20261217082656.470-3-luob87709@gmail.com>
+	s=k20260515; t=1797625667;
+	bh=kt64wcJk3P7TXlMCSkQAyLwOBagHRmCWolpjf7ufhxQ=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=CX5Sv7UX0D3RiuXg1QKS5P1lkdHHUDSsycpzKGFcYcPGTIIr+LJutGAoRIGfiHgWQ
+	 jH29cLhi8b7TTwDHJIGrPY0ii7HGdiJXeqBYBSU4UJAWAnBcv0Qr6KbIYV9FESIA4x
+	 j+2nnrzGZco3MKCl8oRWn/LW8ra5wXWfhIm/OVAHjHTw618yr/234UXG8S+Ai4mukh
+	 Ip7Qofac34iuVpgAdc7D4p0ZIDQhh2HfCBeOE5GvQMTskTvQlaavuFRRzdaU4sopRB
+	 R03qPpEK/SNPCAUkRJyKfhGIvGSyihlKEOlSahn+SHYl5kfQBzivYdYaaO2kaf8Qtr
+	 Dt7oZtVfnixhA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,50 +49,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217082656.470-3-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2] kbuild: modinst: Strip .llvm_bb_addr_map on
+ INSTALL_MOD_STRIP=1
+From: Nathan Chancellor <nathan@kernel.org>
+To: Yabin Cui <yabinc@google.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ Rong Xu <xur@google.com>, Han Shen <shenhan@google.com>, 
+ Nick Desaulniers <ndesaulniers@google.com>, linux-kbuild@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261218181038.2014416-1-yabinc@google.com>
+References: <20261218181038.2014416-1-yabinc@google.com>
+Date: Fri, 18 Dec 2026 13:27:27 -0700
+Message-Id: <179762564721.1098332.11013580792314042275.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1071; i=nathan@kernel.org;
+ h=from:subject:message-id; bh=2cP88Ir4ppQ+/uRdUCw3Uq+t1dnPOQkDrGdLuNPOMF0=;
+ b=owGbwMvMwCUmm602sfCA1DTG02pJDNmq000sv9ntfnTN9knqHhcL7WTHns/97yc5PFuioR2ck
+ FkTN+txRykLgxgXg6yYIkv1Y9XjhoZzzjLeODUJZg4rE8gQBi5OAZiIzQxGhqsJXHeU3s1lmPBh
+ 4hVblwqBky3iQgdXvP32cdP8qY4zJ0Uy/GZXXcY1d59qn3+nYNu5yPfiZ3muPWLOaGON5hONPcl
+ 6gxsA
+X-Developer-Key: i=nathan@kernel.org; a=openpgp;
+ fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
 
-On Thu, Dec 17, 2026 at 04:26:58PM +0800, Bin Luo wrote:
-> In addition, when SB_FLAG_DIRTY_BITMAP is clear, dm_integrity_resume()
-> calls replay_journal(), which only skips recovery mode ('R') and not
-> inline mode ('I').  If dm_integrity_failed(ic) is set (e.g. after a
-> superblock read error), replay_journal() jumps to clear_journal and calls
-> init_journal(ic, s, 1, erase_seq), which accesses ic->journal[0] (NULL).
+> A special metadata section, .llvm_bb_addr_map, is emitted by the
+> toolchain when building a Propeller instrumented kernel (along with
+> corresponding relocation sections and, on arm64, mapping symbols in
+> .symtab). This section is needed by offline tools like llvm-propeller
+> to generate profiles from unstripped .ko files, but it is unused at
+> runtime. On a sample arm64 build across 405 modules, leaving it in
+> installed modules costs ~4.2 MB (~5.7%) of uncompressed space.
+> 
+> Strip .llvm_bb_addr_map unconditionally from modules by default when
+> INSTALL_MOD_STRIP=1 to reclaim this space.
+> 
+> Fixes: d5dc95836147 ("kbuild: Add Propeller configuration for kernel build")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yabin Cui <yabinc@google.com>
 
-An LLM found the same two problems for me, too. It has tested your patch
-on linux-next under QEMU, with an NVMe disk that has 64 bytes of metadata
-per block, and it fixes both:
+Thanks, this looks a lot better to me.
 
-- A superblock with SB_FLAG_DIRTY_BITMAP crashes dm_integrity_resume()
-  without the patch, and is refused with it.
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
 
-- If the disk fails writes, and the table has "recalculate", the first
-  resume crashes without the patch:
-
-    device-mapper: integrity: Error on writing superblock: -5
-    KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-    RIP: 0010:init_journal.part.0+0x165/0x6c0
-     replay_journal+0x1f2/0x18a0
-     dm_integrity_resume+0xbd9/0x22e0
-
-  With it, only the error is reported.
-
-Data still reads back after a suspend and a reload of the table.
-
-Could you change the example in the message, though? A read error of the
-superblock doesn't get there anymore, since commit fc79aeb86a2c
-("dm-integrity: validate the superblock on resume"): dm-io clears the
-buffer when a read fails, so superblock_changed() is true, and
-dm_integrity_resume() skips replay_journal(). A write error does, as
-above.
-
-And then double-check the Sashiko findings. It does look like the
-journal_section_sectors length is right, e.g.
-
-Thanks!
-
--Kees
+I plan to send my final 7.4 fixes pull request tomorrow but I don't want
+to take this without soaking in -next for at least one cycle, so this
+will have to wait until 7.5.
 
 -- 
-Kees Cook
+Cheers,
+Nathan
+
