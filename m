@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613044;
-	b=bO16k/gk5n3Os+ipAhe/2yyr+Qhn8vuwmHRIdZT6mLU8vSfs9XMkgJjYNDV9Rzi7t/9X
-	 JInv7D25t8aeLpQGr4ZJ/487mz2HA0UFbUhi5986HW1x0V25yhYqlinxyQkOucBTjrVPa
-	 t/QZtOIxAeJkcxrBWLB1B3SrCI2SAXZ7nYOo8Jj674wfl4ICVUMF9tKNVvD4fmfp14IiN
-	 DXjYZRbrXkU6kVugIBYM7NpwK3n6K3Cnj+fGRJv2X22S0TKXq96PF8WI4lSCjOzOdJ0aG
-	 Z317PGJKsbSjhs/gRRrfPG/F8usbMbgeNwam4SsGnETVmHLrmH7kaGTBzkCDMPF9Tzw==
+	t=1797613048;
+	b=s9TsAuVvBt2VGGVOM3j+aIIavVh0rNdYS+ZYAWStVOLBA99QPLcv4KfFjdHu7VmFLkCe
+	 t++oDwC2KGVChqZhvoVUeZBCUxibsNlcAv2W9YzKvkoCxz3np2RC8LcD8N2n/9LxAHFJw
+	 WstQJvNBc2JNgBhGnfbIrUi7Wz9wV3obihqdOSYiwoJyduuR2WA/XGT7g4USTQ/xdLYj6
+	 V3BplZFt5UJZR1a7ekrDM4OODSktoEupI6Ljm/g3F8lEG13ZvOmHbd8ESaSd0C98Vod3o
+	 dqcOZpw7KUuU/HDHVJB+KgCGMlKtTSB7mNDazOHe9sAZ+E8PtcDQeXjPkRZroMtknIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613044;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=c1CftNlNuOXfgaehLk+zRrQrMoU63s2XmdS17ZPgMho=;
-	b=D+2uDX/qUqzw12WpDnCY1NKDSd4PNicDDqbmMKTfRpFaq3yldQRWtOPRdnikMoOgCzHJ
-	 myigU8LyNQMhuloULODO0FCHc3XMHHCXiS+YTRI55VGNlL5G7eheHRVDMTpm4ZflSHxS5
-	 8gKKsns8cLkkfByD7sKSMtmencc2A4gIIP1MKGLrjtkd6u3+uLu9doS97wIxn7GGKVmMf
-	 fvEsig28DNYiMb6CVmddFcyZGMMoMEgyXJhN+A/hPtcGUDIw031Xr2W57qywyeX0pU6Y4
-	 CVadNLmg6kPnzD4/yoXEZqUr060m6Z0Tgg/fiae5alUNM6FQVSXTVV0zMAELtUePONw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613048;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=h+O132wYUxNTIsQqqPfYf9VUCsstNSCqeqpLZ7MCa0A=;
+	b=sp5nqgXaKVvtfnpgDQO/KxL5Zrsz9VrET33zwjsP+OP8fMwmFEgGz3fFA8QNEfdx14em
+	 xXUgoM/fqN6GLFMu3ZpeWYx8kGAUDgdQUKvHUURBjjssOCHlCBNGX0Vm+NMk7Lcn3tTwL
+	 X+SBkLDCrw7bUvZZkOVbiwMIJNl2iDUoRHmnM8qO6lzzXU4h+tc/AK7AUtv2XNjz3mpUZ
+	 D3uDSbnxD9wZAaWv2nH4ADOEkdhIOVe/CH4WqsjgB291RzqlrUjHmlefnoU8khjgFoCDv
+	 SkNbAXaFqfm8QZch+SZg4LwEHyd6kl9c0ADpg+wmq9T0GRyr98DnsuZ3u4ghj8KyBUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=G+phM14P;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfBfk7GN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1047606A32E;
-	Fri, 18 Dec 2026 16:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1047606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB91E606A32D;
+	Fri, 18 Dec 2026 16:57:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=G+phM14P
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=c1CftNlNuOXfgaehLk+zRrQrMoU63s2XmdS17ZPgMho=; b=G+phM14PXW3hs4vgQ24evn5ggy
-	9J68DpxWRINV06tnaqliuF/Fbf9EnXaU6aqas9yFCSvhX1DGCah6FZqKRfkBkpsUNyDSiDvTUO4Hn
-	6eYqmRToWfEBx9sLttC0qLWQ5UR2OSxujBqnH/JxVHBa/AQASQGMva5ZrXkpd7aksx7k=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xebGa-005vuu-2K; Fri, 18 Dec 2026 17:57:12 +0100
-Date: Fri, 18 Dec 2026 17:57:12 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Rustam Adilov <adilov@disroot.org>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Taiga Ogawa <zectaiga@gmail.com>
-Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support
- for RTL9607C tag variant
-Message-ID: <6846f55f-ead8-46e4-99cf-d929558dbcee@lunn.ch>
-References: <20261213174812.54542-1-adilov@disroot.org>
- <20261213174812.54542-2-adilov@disroot.org>
- <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
- <18f875f55868396d0849392ec30c5b47@disroot.org>
- <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
- <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
- <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
- <aa325943985e5969fb1654086e7b87e1@disroot.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfBfk7GN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAAA21F000E7;
+	Fri, 18 Dec 2026 16:57:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797613048;
+	bh=h+O132wYUxNTIsQqqPfYf9VUCsstNSCqeqpLZ7MCa0A=;
+	h=Date:From:To:Cc:Subject;
+	b=HfBfk7GNqLXlfm3UeHbPQ1Lr3s45vuM8WUunEMoC+EqM1PS1Cu5NoW8vj+oawkCEK
+	 UnH+3NvO4sifgFvB3FTvmKRzMCka0FoPF+POCUwqwrE6anQ4GHLJHepiywwDkg0tRn
+	 CD6rWVHMzotnUPryMUg6X6NkRr4d2KKBDWNcnM1xzY4ATopPYgk/gU/xRER9bClUnf
+	 dI/XNblW9i3Px2+iZhVON8RAgefWksr44G8HnnFszerVnPDyH2YtcyM62/S8WwQE3X
+	 mw2/6ZaFlreVzDOu8AuQrXzrs5AkYN/eWZYP+QO5CTjNvD8aF9tsbuRASl9KzkRESs
+	 WjAvoe/2QMJWg==
+Date: Fri, 18 Dec 2026 16:57:24 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+	DRM XE List <intel-xe@lists.freedesktop.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Dave Airlie <airlied@redhat.com>,
+	DRI <dri-devel@lists.freedesktop.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Soham Purkait <soham.purkait@intel.com>
+Subject: linux-next: manual merge of the drm-xe tree with the drm-tip tree
+Message-ID: <ayVl9N0g0vZWv2zt@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,36 +60,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="aSfk3PCaez7QW+u3"
+Content-Disposition: inline
+
+
+--aSfk3PCaez7QW+u3
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aa325943985e5969fb1654086e7b87e1@disroot.org>
+Content-Transfer-Encoding: quoted-printable
 
-> I do know the basic gist is that i make a config and then run make to
-> compile it. But obviously the config is a challenging part. I was looking
-> through docs [1] [2] for more in depth but they are for compiling kernel
-> for my host machine... There is make defconfig but not for realtek machine.
-> And i can't seem to enable a specific config option like MACH_REALTEK_RTL
-> because any attempt at make menuconfig overrides with my host's x86_64
-> config file.
+Hi all,
 
-To cross compile the kernel, you need to set two variables. This is a
-MIPS machine?
+Today's linux-next merge of the drm-xe tree got a conflict in:
 
-export ARCH=mips
-export CROSS_COMPILE=mips-linux-gnu-
+  drivers/gpu/drm/xe/xe_ras.c
 
-and you need to install the mips compiler:
+between commit:
 
-sudo apt install gcc-mips-linux-gnu
+  364c28ac3339f ("drm/xe/ras: Skip page offline processing if page offline =
+policy is disabled")
 
-for a Debian system.
+=66rom the drm-tip tree and commits:
 
-If you can find the openwrt configuration file, you can call it
-.config in the kernel sources and them do
+  a9da8a6d742ed ("drm/xe/ras: Skip page offline processing if page offline =
+policy is disabled")
+  aafec03208f05 ("drm/xe/ras: Fail probe if page offline list is full")
 
-make oldconfig
-make -j <CPU cores>
+=66rom the drm-xe tree.
 
-and it will cross build the kernel using that configuration.
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
 
-    Andrew
+diff --cc drivers/gpu/drm/xe/xe_ras.c
+index e1a25b2c0e00b,b759fb11de6df..0000000000000
+--- a/drivers/gpu/drm/xe/xe_ras.c
++++ b/drivers/gpu/drm/xe/xe_ras.c
+@@@ -1544,11 -1594,16 +1594,18 @@@ int xe_ras_init(struct xe_device *xe
+  		return ret;
+ =20
+  	/* Fetch the offline list before queue to avoid duplication */
+- 	get_offline_list(xe);
+- 	get_offline_queue(xe);
++ 	ret =3D get_offline_list(xe);
++ 	if (ret)
++ 		return ret;
++=20
++ 	ret =3D get_offline_queue(xe);
++ 	if (ret)
++ 		return ret;
++=20
++ 	xe_drm_ras_register_retired_pages(xe);
+ =20
+ +	xe_drm_ras_register_retired_pages(xe);
+ +
+  	/*
+  	 * During probe, process and log any errors detected by firmware while t=
+he driver was not
+  	 * loaded. Critical errors such as Punit and CSC are reported through Pc=
+ode init failure,
+
+--aSfk3PCaez7QW+u3
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslZfMACgkQJNaLcl1U
+h9AGuQf+NruCH4vzO99u52qKv8dpFwla10Gc9fYIraFBGmVjYW7uGARP5skIV6Ws
+7Hulv7b2i4ymMDy9MR8hLLB3Tu3y5khdMYzb0/xD9g4aNp2Ho8cfFWLw6W9d3Q7Q
+IbshaVvTBgPTFK5Kn7tI+PR3H9zorWwJ5ex/SbbWANW/fGbH0xfJcXdPip5oSRAo
+ewMRGjx+HKvktrsJ0/+zghtnxJ+AfVeqVnvMvFiF6dk+3obNUQjJdMEumwdj9KLP
+p2BfV7pEC2IDzJhFuQ2hI1d4xG1W/XZ2DAiRAz8HuO6d5YUY+nypASKjMCvOcCnc
+3aK6fp+w6Bxn+jUCiXEN9m9rsQ+CYw==
+=uUv0
+-----END PGP SIGNATURE-----
+
+--aSfk3PCaez7QW+u3--
