@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586887;
-	b=xXRsGRLIcJpr8q8wXw3XApSHOw8bDDLwrNZ4nP1e/0ZVYUh7ICWAXySwZQ3Q5txJlsXh
-	 93czo5MOGYVvKPeQ6jJkNtK9zfVVL64H7j6YPFEjkhzTtPzevVy3nRw8UaoCHx+mZvcU4
-	 eoD8Gw2FHLSBM9CTNIZWHyFa92J4jU4lsSxmUTnj0Z1OVi/A7kP0S0v3mrJacA/YWSjCE
-	 9tVM+YCYwjfxO+X7Wh0/l6M7/cQRdDCduGsnhfoYHI+4mLu6r1ndqcSF7NxTMuBjGmpHH
-	 cepM/mQOblnvZvE1gDzZrqS52SvR1jSjKxrNevvFU+ReeDyfDIVgfbNzpvnbKFyqKIw==
+	t=1797587065;
+	b=1SfkBxUnbczgIqRtQkpSPu+llDqUYpvx9537cMXNrEUpFrCS+HrYFe8TTrp6KdVGFUmb
+	 HJK27/vogujukNmBRBFb2BUIed3rDVpBFmpGGiBeDGwAKdujboC4Gb6sNsGAweYNBBFrc
+	 IMyM/GGqbyoHoE0fPVS3HRylUcNUk4uxcwNKQa63dcXAr/KSE8nPIz7/ZpLh8Bc0IQQsB
+	 tARiTAq84bEW71gQhG/70z2LYUBFL6bgM0obKBUsB9SXipTAFtXOns3yEG4HrZINCn1Ud
+	 Hv1HW2G2GSuqeWdczYHn56ErdvQ5wnSKxhWXqUyd9Lr0EnsLWgpf1ybhBBXXCxkIUew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586887;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=FtUq7MWReh2Ah2zM/NDsZ5pNFSdq49fiRx/w2Hvt9K4=;
-	b=oX5DCgbvhUbDw4aV/PdVwZZp0UOnZvxWaRV8l6F5Bu1qldqDo4nS02m+XrYizJaJxc3R
-	 FBWoGxVmRgJQn1VQlBwaEoedNCiS+DHuMK54PgDzm1fdYgIRLdbE2ng8LfND/R45FgbZM
-	 lMflYi+y0JZLEABmMLKmI2VODUDG7jTiChKc8mUjZseq743TOQStHQuPBBKha+QPdp+sx
-	 q1l/WtjiCyQjA+OkU4gVjZ7LTS2iAPjTaigLXcRHuLqV+c0HwAV8ghSDWmt73hgv+eJCR
-	 Oh77bRCcfbD78SpnLqZrNScS8jXiESpMdWwc2bTGdoXS/DI+UiWjLvHDsHmSVXzls0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587065;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=WtF5qzdt5k+awVl8kjcvHncCjC/W339bSSZvYt8XddU=;
+	b=FVNOtpg3kfCY3v9/y9U6F2scgLF+H6kxrDIwK+jNP9VBcuggGHh6gGYyEPWWKmXx+dEl
+	 mGQya9/ceDL5/nNSuoobl/UNJFw3fDwacdStQzvugxyrIQ2bODFVrgDd/cBR/pM6w8++d
+	 6poDQM6Q/Jmb4GbgZCPIYHbQ4Oy10OTdLPX+oTD4GlbDZErbprpDL/pa8qSSGQN64ZqIb
+	 N3XwJSS3ji2zgXEC0jxT3RSokG/VzIZ24GOhkgYzkLFk/cde3MeCDgVK4Me0Dk5H8Ij5K
+	 K7aq/zR+L8KOwYRSe9LyB1ldYMUOpX0Vb0GQT+va2U0YjQIQ9ykVIyfRGZIb1s2oJ+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=u9AC+VIq;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B184606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:41:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B184606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=w+0C5pa2;
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0633606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0633606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=u9AC+VIq
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B1AC7143D;
-	Fri, 18 Dec 2026 01:41:23 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.81.85])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0FFC73F632;
-	Fri, 18 Dec 2026 01:41:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797586886; bh=MElMjVr7vvgml1359Cq612TdTwkB6bAJdx0KoU8HkUI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=u9AC+VIqivC7F1CkbAgpDR+L6DImmeg8TE8LajmvASIXFRVZxpM04xNkc8NvbZQiH
-	 AporG65Umc0IiKyGe6LZHA3LH3SciXFXEEZcwmUyAzk+4z/Wsc+xB4PuulmQP8cHMQ
-	 w4yn4aQoCD194Yw3WMQgpV7+u2JUPLA8klnQ0aLI=
-Message-ID: <ce804404-6f9b-400c-b959-801a627ff52c@arm.com>
-Date: Fri, 18 Dec 2026 09:41:23 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=w+0C5pa2
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=WtF5qzdt5k+awVl8kjcvHncCjC/W339bSSZvYt8XddU=;
+	b=w+0C5pa2cfd1NB89+NOALvgrMT8sE4FJ35sXJIvb0hJMKWGquAm78LGTkpsDN9MY3V/g3UiqI
+	jRqCIakHaacpkTDl3730DcWFnCvW5qCtG1mlsVsN/LWH2gfaIxkVncD3FqxpVtz9K6GsQTsFRmS
+	cWCn64kWwKOfx8kbVU0qqJQ=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jrN3y1vSDz12LDl;
+	Fri, 18 Dec 2026 17:42:38 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 98BD24057B;
+	Fri, 18 Dec 2026 17:44:14 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
+ 2026 17:44:13 +0800
+Message-ID: <1c1f6796-1560-41af-9ddb-c511e922db8c@huawei.com>
+Date: Fri, 18 Dec 2026 17:44:13 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,110 +62,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH] arm_mpam: Clean up monitor after CSU NRDY probe
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
- James Morse <james.morse@arm.com>
-Cc: Reinette Chatre <reinette.chatre@intel.com>,
- Fenghua Yu <fenghuay@nvidia.com>, Catalin Marinas <catalin.marinas@arm.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261218034814.71152-1-jiangtianfeng@linux.alibaba.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261218034814.71152-1-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH] arm_mpam: Share error IRQ actions among MSCs
+To: Ben Horgan <ben.horgan@arm.com>, <clarke.li@hj-micro.com>,
+	<james.morse@arm.com>, <andre.przywara@arm.com>
+CC: <reinette.chatre@intel.com>, <fenghuay@nvidia.com>,
+	<srivathsa.rao@oss.qualcomm.com>, <jonathan.cameron@oss.qualcomm.com>,
+	<gshan@redhat.com>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+References: <20261126020029.686144-1-clarke.li@hj-micro.com>
+ <00a2eba7-0630-4e4c-8d76-1eeba57dff57@huawei.com>
+ <5ca8aff3-81ca-4868-a591-6c3913e92cd0@arm.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <5ca8aff3-81ca-4868-a591-6c3913e92cd0@arm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-Hi Jiangtian,
 
-On 18/12/2026 03:48, Jiangtian Feng wrote:
-> mpam_ris_hw_probe_csu_nrdy() selects monitor 0, changes its filter and
-> enables it to test whether NRDY is hardware managed.  The monitor is left
-> enabled with the probe filter after a successful probe, and MMIO errors
-> after the enable write can also return without cleanup.
+
+在 2026/12/18 17:32, Ben Horgan 写道:
+> Hi Jinjie,
+
+Hi Ben,
+
 > 
-> A later real read can otherwise encounter the leftover configuration and
-> NRDY state instead of starting from a clean monitor configuration.
+> On 18/12/2026 03:22, Jinjie Ruan wrote:
+>> Hi Hongnan, could the following patch solve your problem?
+>>
+>> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+>> index 27abf60f4d67..ba8386d4c06a 100644
+>> --- a/drivers/resctrl/mpam_devices.c
+>> +++ b/drivers/resctrl/mpam_devices.c
+>> @@ -2959,30 +2959,19 @@ static irqreturn_t mpam_ppi_handler(int irq,
+>> void *dev_id)
+>>  	return __mpam_irq_handler(irq, msc);
+>>  }
+>>
+>> -/*
+>> - * MMIO based MSC accesses must run in non-preemptible context, as they
+>> - * might have affinity requirements to check.
+>> - * MPAM-Fb based MSC accesses must NOT run in hard-IRQ context, as they
+>> - * can sleep.
+>> - * So split the IRQ handling up, depending on the MSC access type.
+>> - */
+>> -static irqreturn_t mpam_shared_hard_irq(int irq, void *dev_id)
+>> +/* MMIO based MSC accesses must run in non-preemptible context. */
+>> +static irqreturn_t mpam_mmio_irq_handler(int irq, void *dev_id)
+>>  {
+>>  	struct mpam_msc *msc = dev_id;
+>>
+>> -	if (msc->iface == MPAM_IFACE_MMIO)
+>> -		return __mpam_irq_handler(irq, msc);
+>> -
+>> -	return IRQ_WAKE_THREAD;
+>> +	return __mpam_irq_handler(irq, msc);
+>>  }
+>>
+>> -static irqreturn_t mpam_shared_thread_irq(int irq, void *dev_id)
+>> +/* MPAM-Fb based MSC accesses can sleep, so run them in a thread. */
+>> +static irqreturn_t mpam_fb_thread_irq(int irq, void *dev_id)
+>>  {
+>>  	struct mpam_msc *msc = dev_id;
+>>
+>> -	if (msc->iface == MPAM_IFACE_MMIO)
+>> -		return IRQ_HANDLED;
+>> -
+>>  	return __mpam_irq_handler(irq, msc);
+>>  }
+>>
+>> @@ -3018,10 +3007,17 @@ static int mpam_register_irqs(void)
+>>  			smp_call_function_many(&msc->accessibility,
+>>  					       &_enable_percpu_irq, &irq,
+>>  					       true);
+>> +		} else if (msc->iface == MPAM_IFACE_MMIO) {
+>> +			err = devm_request_irq(&msc->pdev->dev, irq,
+>> +					       &mpam_mmio_irq_handler,
+>> +					       IRQF_SHARED,
+>> +					       "mpam:msc:error", msc);
+>> +			if (err)
+>> +				return err;
+>>  		} else {
+>>  			err = devm_request_threaded_irq(&msc->pdev->dev, irq,
+>> -							&mpam_shared_hard_irq,
+>> -							&mpam_shared_thread_irq,
+>> +							NULL,
+>> +							&mpam_fb_thread_irq,
+>>  							IRQF_SHARED | IRQF_ONESHOT,
+>>  							"mpam:msc:error", msc);
+> 
+> Doesn't this forbid sharing of interrupts between MMIO MSC and MPAM-Fb MSC?
 
-I don't see any real problem. If the mpam_read/write_monsel_reg() calls fail then a problem has happened in the MPAM-Fb
-transport and MPAM will be in the process of being disabled and so worrying about the state we're leaving a monitor in
-seems mute as we likely can't even change its state anymore. Am I missing something?
+You are right. If a platform supports both the MMIO MSC and MPAM-Fb  MSC
+and the ACPI table configures them to the same SPI interrupt number.,
+this solution has the problem you mentioned. If the platform supports
+only the MMIO or MPAM-Fb, I understand that this solution can be used to
+solve the problem simply.
+
+The extended per-action oneshot mask solution seems more universal, but
+it may be difficult to push for its merge.
 
 Thanks,
+Jinjie
 
-Ben
-
 > 
-> Clear the filter and disable the monitor on every exit after the enable
-> write.  Preserve the original MMIO error or the hardware-managed result.
-> Also clarify that only hardware-managed NRDY requires the firmware timeout.
+> Thanks,
 > 
-> Qoder, an AI coding assistant, helped identify and validate the probe
-> cleanup.  The source-derived checks are not runtime or hardware validation.
-> Cleanup is best-effort and preserves any original MMIO error.
+> Ben
 > 
-> Fixes: ccad6001be5c38426ccf45790c411467ad3c03c6 ("arm_mpam: Improve check for whether or not NRDY is hardware managed")
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-> ---
->  drivers/resctrl/mpam_devices.c | 24 +++++++++++++++---------
->  1 file changed, 15 insertions(+), 9 deletions(-)
+>>  			if (err)
 > 
-> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-> index 27abf60f4d67..61f2e853c55e 100644
-> --- a/drivers/resctrl/mpam_devices.c
-> +++ b/drivers/resctrl/mpam_devices.c
-> @@ -928,29 +928,35 @@ static int mpam_ris_hw_probe_csu_nrdy(struct mpam_msc_ris *ris)
->  		return ret;
->  	ret = mpam_write_monsel_reg(msc, CFG_CSU_CTL, ctl_val);
->  	if (ret)
-> -		return ret;
-> +		goto out_cleanup;
->  
->  	ret = _mpam_write_monsel_reg(msc, MSMON_CSU, MSMON___NRDY);
->  	if (ret)
-> -		return ret;
-> +		goto out_cleanup;
->  	ret = _mpam_read_monsel_reg(msc, MSMON_CSU, &now);
->  	if (ret)
-> -		return ret;
-> +		goto out_cleanup;
->  	can_set = now & MSMON___NRDY;
->  
->  	ret = _mpam_write_monsel_reg(msc, MSMON_CSU, 0);
->  	if (ret)
-> -		return ret;
-> +		goto out_cleanup;
->  	/* Configuration change to try and coax hardware into setting nrdy */
->  	ret = mpam_write_monsel_reg(msc, CFG_CSU_FLT, 0x1);
->  	if (ret)
-> -		return ret;
-> +		goto out_cleanup;
->  	ret = _mpam_read_monsel_reg(msc, MSMON_CSU, &now);
->  	if (ret)
-> -		return ret;
-> +		goto out_cleanup;
->  	can_clear = !(now & MSMON___NRDY);
-> +	ret = (!can_set || !can_clear);
-> +
-> +out_cleanup:
-> +	/* Do not leave the probe monitor enabled with a stale filter. */
-> +	mpam_write_monsel_reg(msc, CFG_CSU_FLT, 0);
-> +	mpam_write_monsel_reg(msc, CFG_CSU_CTL, 0);
->  
-> -	return (!can_set || !can_clear);
-> +	return ret;
->  }
->  
->  static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
-> @@ -1096,8 +1102,8 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
->  				hw_managed = err;
->  
->  				/*
-> -				 * Accept the missing firmware property if NRDY appears
-> -				 * un-implemented.
-> +				 * A missing NRDY timeout is an error only when
-> +				 * NRDY is hardware managed.
->  				 */
->  				if (fw_has_nrdy_err && hw_managed)
->  					dev_err_once(dev, "Counters are not usable because not-ready timeout was not provided by firmware.");
 
