@@ -1,45 +1,184 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579697;
-	b=INEzyUrDloVsvshYTAYzE6Rk566WKIvA6KA30qD7UBcC7wuYP4cAYzo6d7sf8+yByBWC
-	 dznamr4kYbdgrRW130mDcyMy8vnHLN68DrTKVAcVCAYzZgZYzTOkyCFhxBNvRI93sa5H8
-	 XHPJJBW7uSSmEEWRZpVMeG5DC9zg+i8wQvtdDeUf0QoBXRlyrSVhfb90KO8zblM3Shtfn
-	 jXoNWB4W4M9u91BDeVaRNHcfY9+C9ASNfxXyivdRkCdZv9ZSTKEdtyS9CeR3NlRygKi8i
-	 0ZaHjKGLJHjx+sPQTJBImv1uCP/tJlgWSMJxwiiQMTvtNWrwKJBi72VUEr9tC0gm2xQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579697;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=hhk9bHy/Qd3qd+yjLkpSifqvuSf1biXRzacCaNM4pcY=;
-	b=H8TeVlSznbROjqzq+Z3KREOjnJE1eABMDlKuQhDLJCgL2QmplmnRPsBXmaVDAdntPCf5
-	 vN85QyTKv4/QE4S4la6uX/iPV4CQV+6tH+F+VerN0f6/ZUayFNSoIo6a50neHtK4PBPCE
-	 N3kwYg+/a8icZzvmiK7Dr5akePuOIUhIQdjv5AJ7+2xHhpUeSsH+4QdDIgmcxu8jD+NJz
-	 sKkAhzX85z4w4eX+Ui2UQdR12pF0cT8naN9aHKsL/ycs6XB2WboYOrk9if/vefXzaIVQr
-	 7dtF7t3/xj894pdsS3fjGmpVHi5Sx7lsmHs7YHmUomGRC33znO12iOtOGq+dkp9gTCQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2b7o0lf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797579756;
+	b=h9sAZYX5rQeKM1L5YagMnMlhZmpkX2A74YV3Ps45/5SakX9mPLLnTsOMcPF9AxzNIDKk
+	 83Jb7+hp2qA0XBy6Eq9acEP/NZmUZARhgIzDrnbdtImA6WMIypNHD2V3SYIOk8qWaHgf5
+	 Ies/KQkJ2mBA/z0Z2ayDGaywQyFDglIiMWZJ0tNMxzbUaYf8fesgcnqbWrash04KkU85i
+	 LQFhAx0WCYszV6nXhsb1BvwJcamZkSuW5cn3qfFaVU0HPjuhpIhn0gBF4xn8IjnERuXXv
+	 1MYEJWHiWQ56T6z57tUs4My/nWHSZq6uuU2alGIJ/zfmn8pQ1AlH9i4Wz5Kz2o4S3TA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579756;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=ZYYhCjyuk20KGo6xjfoc8KvBwK2Ie2km4xjM2Q3rGeI=;
+	b=JKzUvyqrcSibwHvzwFfwPsxFepnEZX07MTrjaRRNLqhKo6ToJ2PlssDgWPxYm+Ewvrqw
+	 vX4AVXUNJUPMFmL8O8vPtu3AS5igLrGvVum9sRmBFjOCTyb3YeeidkCXfeaaR0a2zT/W5
+	 I9crRiGu1Ra6AJS5xJlOUm9/0UnhoTnl69SauB4aqpLhF5hjpIIy6M6bB5YorrXZZCXkL
+	 ZxCLyG50RYs+gZVgWEBZDhqbsUSWZSNAl3VKo4jfBiJDJN8kst+9LLBQZQGxRbUUAJsyH
+	 n8aqd6PiLeuCUuW9GDHgyj4c7Y+itaFI+IbVZaQxJs82/gTCMvWgwl8OuK+WFE0O/yA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="c/GN75+i";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F25606A32D;
-	Fri, 18 Dec 2026 07:41:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D25606A32D;
+	Fri, 18 Dec 2026 07:42:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D25606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2b7o0lf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93E9C1F000D9;
-	Fri, 18 Dec 2026 07:41:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797579696;
-	bh=hhk9bHy/Qd3qd+yjLkpSifqvuSf1biXRzacCaNM4pcY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=U2b7o0lfYF73o3+u1/KuYi5ToYPnzkbFhp2p5Pr5vu1E13mETJoErA/3uo8N4/Yz/
-	 XHsLqMsye+Ki3KmrUTSGr5dW7HcECdCdIgl0p7ro3P7C4EYoaFrFdNcm14XzQE70OU
-	 ltZPxSQjsaMPOV69A7ZT7S2o3I+pWW6PrVF2M67jCvux2Kkd3qhS5boZU4y1UFLsZN
-	 6unW/MwfrgfIv1jfsS3W/N5/Haw2obuo1E8XvGM1pIk5LErY9cB/7MzapRtRnpoPvl
-	 Q8dsGrVSv7CKVwugHojWGiJc6+PiQwwbSdLKWZyioMchNEfSLf18EFnJkW8uMidwBF
-	 XdamFw6x/g2cQ==
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c/GN75+i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797579756; x=1829115756;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=ZYYhCjyuk20KGo6xjfoc8KvBwK2Ie2km4xjM2Q3rGeI=;
+  b=c/GN75+iPt+9K+edQ5JPHyPFhjqQiPjppAzvlj0Dvp+V2kmsbgmfhk4z
+   ErhT5QV90HGYrWUVZb7RE7AFtgcZe6dqh6mGFCWxZTYPS2PHS4jMxahdn
+   fMrFGjkEi9c+jlr68MUCfWOiHaDWSEe6bRNmbCPmvVdZ5UaT6ut71T8he
+   eGWxkblWZMPqgrnlneuqVWK8Y/IJktTb3QFVDGAUb00ulr0/NhDG1HehM
+   O+lPVn0QOoo49aNiJ7x2KH7VbtXpFvzH8IuODg+uY4ZDfiPzm+IATfs9c
+   pbk3VoPSR/KnZ2R9n/qgQgGR72ssyL9HVTyVsTg8VsBrdhYZ2YufCa/AW
+   g==;
+X-CSE-ConnectionGUID: zG4JZSo4TTm6SZPZZH0PFQ==
+X-CSE-MsgGUID: iYB3ORqnR2OnJeK0yZNXMw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6648717"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6648717"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:42:35 -0800
+X-CSE-ConnectionGUID: Vk8dBro9QrCm0PNhTPXllw==
+X-CSE-MsgGUID: XqBBCjJ6S2aNTWIOWDejmg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="9454693"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:42:35 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 23:42:34 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 23:42:34 -0800
+Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.71) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 23:42:34 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sh2Bc9P9vFrnxYd2NmDqQDOPqiTTMlfHc1EoKtrXc92OnuP1/op3l2sGuUgJAE6adQEqAbb+UWB03ZPfSOJCBuoPATU9tnSosbX9LyhHGIh/3GCwNSzYR+hOBGnkn6+0EuzKHJxM+r9Xnyc+hNQ3fWDUuQsnrFAyWkNOeIBnoX+8pUhPOX2dCbnBj+Mov7lzhy2z7x8EiS+UEis0CJxTYPS2w79cvcZy1xLxhaKT0W7XVLhABycOfvmx8QomTebfdVNqy3fEyrPXdRrlju2+OAiH80IR6XmUs5OElVcZHMArvoXbtU0YpzL0PZWcMfqwDDqBORT99ybLpGstDuo1Rg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZYYhCjyuk20KGo6xjfoc8KvBwK2Ie2km4xjM2Q3rGeI=;
+ b=XaKPe+T99c98R55QyP1YjOaPI3fyH9KIXBdx54PsE+T5xTZ/WPYY0yoDan1wHj+GZXOFtT8E0RJzddvF+LkNirOdPQ8z/0XYWWhCjQLu2Nd7jCWuX4ULuwsOdZmhc27ZEKUjGygBMjFk8flBrYjt1hzc7c9YsZhDdr/ste+RsmKY+lyPAIS8FgLTQ0gyhTQj93udthwxni/6LgSokCxXfc9PWZTCT7jFnK4IcyapVw/Nq/ovv2RDZ5O9e627mRU+RzR2cWqCKA55Kg1WCNAzatvDauAiuwBhKicQwopfxxtGpIxglmI9WPDB2Ayb4Vw35PAOP0WrwGUP1CMDVqLKkQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SA2PR11MB4844.namprd11.prod.outlook.com (2603:10b6:806:f9::6)
+ by CO1PR11MB4867.namprd11.prod.outlook.com (2603:10b6:303:9a::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 07:42:31 +0000
+Received: from SA2PR11MB4844.namprd11.prod.outlook.com
+ ([fe80::61e5:7b38:b8a4:1abb]) by SA2PR11MB4844.namprd11.prod.outlook.com
+ ([fe80::61e5:7b38:b8a4:1abb%7]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 07:42:31 +0000
+From: "Tian, Kevin" <kevin.tian@intel.com>
+To: Lu Baolu <baolu.lu@linux.intel.com>, "iommu@lists.linux.dev"
+	<iommu@lists.linux.dev>, "x86@kernel.org" <x86@kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>
+CC: Jason Gunthorpe <jgg@ziepe.ca>, Kiryl Shutsemau <kas@kernel.org>,
+	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "yilun.xu@linux.intel.com"
+	<yilun.xu@linux.intel.com>, "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao"
+	<chao.gao@intel.com>, Binbin Wu <binbin.wu@linux.intel.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Joerg Roedel
+	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
+	<robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+	<mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+	<dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
+Subject: RE: [PATCH v4 2/6] iommu/vt-d: Block GCMD and ECMD writes while
+ acquired for TDX mode
+Thread-Topic: [PATCH v4 2/6] iommu/vt-d: Block GCMD and ECMD writes while
+ acquired for TDX mode
+Thread-Index: AQHdifA/yP1er0lzO02+ets4G+YqnLdicSLQ
+Date: Fri, 18 Dec 2026 07:42:31 +0000
+Message-ID: <SA2PR11MB48440989E5BC99CC756177D08C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-3-baolu.lu@linux.intel.com>
+In-Reply-To: <20261212035940.504658-3-baolu.lu@linux.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SA2PR11MB4844:EE_|CO1PR11MB4867:EE_
+x-ms-office365-filtering-correlation-id: 1cae3d58-36b4-49b0-ed02-08df5cda793e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|38070700021|10067099003|261102123227099003|261022105027099003|261026121527099003|261028144727099003|261026140227099003|261022075727099003|261021121427099003|56012099006|4143699003|11063799006|3023799007;
+x-microsoft-antispam-message-info: 97aZzjJECJjhmSb3R8U3exoegh4fs85X8Kg650KEe/LMOveUReMbyHMX32TViLg8JxGFCejokW2710Y5FIk1JS1TB9HtyXnFqK3LuNUi9EbvV86oXEbx/H4qPJcTN1N5Mcjoit1UZg4L+R1ZZEwN8dbM9g7xM7kbB6+IAW2usB/pPPPqC8OZsjpvRZwfg7UeHZBrdL3sBnU7XhsdBNrx2ICnGqO5VTZbUbkAq+vwBeDMLYRz98J4tcNJcqY9kBBJnjVOCSz91cM9EXK1oai40e2OsbPvu4zD/3VMrfJR6UroC2RCmqoTYiEAecwWFxOo3tKnKppWRLxIqRWy4HRwA1v+ZaeTg9fLOYgglm5WR65ksdAYeuUcWXwlNJI9YZwVamPM3CHi/vWzwcdyPoHhRvNmHGu1Xl2m9f1WZ5z+FqpsinCAXu56vHGJNzt2sE3geWb0MS4crnvpNELF1phMsKFzx5301uWF8/GG1dSux9VM5SoAP+VKzj8Xj+7rb6ByLn50Xq1uCxmNYAVZsVN9EFnEdCmB5naLTWlCasOFDGzo6TV7B8AaxP05goXPw7/N0ndLUa9VTHRR0qRLcpxgM75YzV1nhunAlIBeIa2PgambRDLu8GqlFdNX3jQD597pTfZJZhPkrN+bf28iEPxsE7VyCh9OUMIow+3nkR4S85CPVrdLYpXA8ew/Dt0nlz+aojoQEa9tMFXv8Q0MSWGe47OLyZ1ZrFVPMO8DaQ4oClo=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA2PR11MB4844.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(38070700021)(10067099003)(261102123227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022075727099003)(261021121427099003)(56012099006)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?RHrO0ohfB21YTJn1RjdN1BdRzg5w0WixXbGLp3LGF6XH3BuCHx4icfWWUAxA?=
+ =?us-ascii?Q?FkWI6kjVdbpv0bRB0hZeVF1YOa8eBbmPoLasMRvIH3m2lD+81JTILTisahxQ?=
+ =?us-ascii?Q?aKrZqZwHGc6Kb0X2vGjIfVh0MSbQxdwHi4FRnglt80ob3LUEHNpL4kEKYQzI?=
+ =?us-ascii?Q?mc3nfDJLaT7dPf5up6goSnTa6q6VyknDlG/nbJgjCdgcgXgkXoodOJbhPfzk?=
+ =?us-ascii?Q?bL8vmdqibN0PL766ZqPagiV7U/P5U317eAVxaA5cPpIoJ88uxMZhtBtC3uWU?=
+ =?us-ascii?Q?BPIhTO6F4CFSi/K9OqKiXisADR8JAeB9AMHPvX01ouc+uPQ5g3hxmS+NWot0?=
+ =?us-ascii?Q?FHXfTIJpDBz7FZrQ68KZU3vj/014dmnB345xmbLa1mWI3OXHolADI1l5UEqo?=
+ =?us-ascii?Q?9K50+Pir1IX5ZX6gBkcXPZzFFYILQintmrXeyq9fpFxHKC3gpDYE7kIA2fBv?=
+ =?us-ascii?Q?XqXkhJwc6Br2wNVOldI4VlY4wox9j42iY66PdlQglNw/YE+jd5Llxcpl4jgQ?=
+ =?us-ascii?Q?fdoj94GSLAmO91p5/zB/BBLF2+nQDEA2v+gEWfK4QAMjtKeDIrqMnWAlXTE0?=
+ =?us-ascii?Q?duSFwOHq7H/VZEPmdpv3ITYIPvsv6N3Xlr1NkqZSaHPflyibz7A65uUR8gU+?=
+ =?us-ascii?Q?8qGJOFp4TvY+luorCbevAeLZ7XUVg5pgWe9U7XUWyqvzajIQDYQ6TQYbv4L4?=
+ =?us-ascii?Q?/MF6CXUyT1WJXK0GD6nDJnflv7JHd8hid6fSyAt580HO2gJoGEwPO+qQymKb?=
+ =?us-ascii?Q?FbtWY2b7cD/1r+W3RZpAgNwHLIHgcBAuGLaA3CISLI9PKu7Bsz5wcWa90l9j?=
+ =?us-ascii?Q?vd65VM6OS396ZLv6sDuH3jKbiA7/susYzudZaZVJ0y9o/QcxtYUHJbbwDDjI?=
+ =?us-ascii?Q?npD1LftedGi4dfTnJfp7peg0dcD4no162kNui9WZRRE4VIcnUDNHhVwdLVEc?=
+ =?us-ascii?Q?9fW8MJlW5FIO5fZnzOiCeNllKl0R1zCrmZzx9A1ggP7/jBL84SVa5tftq6L9?=
+ =?us-ascii?Q?0mc9ESxwKLp81JJrNHu9znOP92kZQN0bubkZ2WRXidkGpP62jIZX1x7E0PSq?=
+ =?us-ascii?Q?n/r8GLk/b0OJblX/ei5gVtwtQpA486nN7URdPzhy2wPFdT+jnHi8EEK3Imrt?=
+ =?us-ascii?Q?OM4Vq/cS0zmESQ8zmyR21ETpIKLA+h09Fw31LTOEqvsvZbj/cjVCUQ91Iv5u?=
+ =?us-ascii?Q?N9dBoc+M/Ww0hxlGTRaPzs5CPxrzeL51q823SeWAtTcJ6OGomrx2Iz/UPtdg?=
+ =?us-ascii?Q?M/xe73BkCGB7ZlXeCZEJyMXqQpz/WvowDFok0l/5UejALze/n/eEeIs9IKyW?=
+ =?us-ascii?Q?386dh1xGPuOUDP5G875VEvniz3OqkwBcgIBVBdyROTfJgV0Ksc2626IbngUm?=
+ =?us-ascii?Q?mKarnrIXInKJ8OOggieW7kXCVZC//O+DbxryncIyUiflc4QNxmIXiAuwTtcz?=
+ =?us-ascii?Q?mC+BwPpJBhtfpfNrNuMRE5QbSw/oxcFaWVakkD3KEwy9AbYVUlb3UmaD86Lm?=
+ =?us-ascii?Q?HmCRpsirT4JBpvJ5utDYhYfCk0KAlgqbli48EIcI4oeY2AMyqiRcCysICE9E?=
+ =?us-ascii?Q?DZOTVqnsgb0yaCx9Q7UCPpLwGHdWJlfZGWglN+eszixYy/OkwkHIlOKWPTLw?=
+ =?us-ascii?Q?F0XInfeb3b0/bdqDkZGEZ7jR5GmMFJJEMu8omZVAZbnfS0r7VCrghddUgSai?=
+ =?us-ascii?Q?XlGhJYRBiO1iOIYSh000tpBhLTWxsK1/I8oUMbi6eWpQ8KflHkZV0FEcmPeX?=
+ =?us-ascii?Q?c/xFT6JyYQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,291 +188,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 3/6] firmware: qcom: Add a TEE bus based ICE
- back-end
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Harshal Dev <harshal.dev@oss.qualcomm.com>
-Cc: Eric Biggers <ebiggers@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, 
- Neeraj Soni <neeraj.soni@oss.qualcomm.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Sumit Garg <sumit.garg@oss.qualcomm.com>, 
- Selvam Sathappan Periakaruppan <selvam.periakaruppan@oss.qualcomm.com>, 
- Basant Kumar <basantk@qti.qualcomm.com>, linux-kernel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org
-In-Reply-To: <20261111-ice-migrate-tee-svc-v2-3-29d19f6c92ab@oss.qualcomm.com>
-References: <20261111-ice-migrate-tee-svc-v2-0-29d19f6c92ab@oss.qualcomm.com>
- <20261111-ice-migrate-tee-svc-v2-3-29d19f6c92ab@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 13:11:28 +0530
-Message-Id: <179757968833.13118.13801989760418265425.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7941; i=sumit.garg@kernel.org;
- h=from:subject:message-id; bh=hRZHPDBd1CFDHgT9NANh9za6cSAvtnaerOLNjwJBJ+k=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVHq+uVfjnqf5IO+Nx8FZZkRW9TF3XLM46/5jz5MkmT
- +1Wx7SzHaUsDGJcDLJiiiypX79N2yb0rzbU6gQPzBxWJpAhDFycAjCRYgZGhoZ3Jj49DHfeL1n7
- 9F2/7/KwhRMPJGU897cNjElt3jc58z/D//I5mQc5Nh7n7Mk/onLOUnSGztJH6xaksM9JOxp8vND
- +OjsA
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+X-Exchange-RoutingPolicyChecked: gd94Z/XkOFSqJTCnimebuS0c+gDxKSKlEMtQ11LOyuO4/bhoBqFINVT/w1Ti9/R0b1H64xSkdxRgLBlcO7R9jzTyBAGAwWQ8sXnAtfXjOfJMuYQ4D2uISaK3/SLWSJjllsd7G5At3z5nQuG4uuALu1q0BZ2sHlVzDRJgpui0fyoQCErwniKToAHd92JnyU96ITfL+VWbKdj7OSluSAOjZtINhSezZSO/2Ph1tWCjtzq9Z22tvUodf+OCg5H4oTzbhCUNZhaw3Bgu+Z51OwOWiiH0TTL/467vSfKX7rEpENhrF+LNX+gNq+Y4vF1wq/HLAWzP1NWFAo7z9jslSPSNDw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SA2PR11MB4844.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1cae3d58-36b4-49b0-ed02-08df5cda793e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 07:42:31.5551
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: bXxacgKhcF22t13fwYxcz99c3vThinkTJFTsa1+cHTj3VE889jsNpIFpW8jllQkOf0qSHP+iM0GPEmCu7FNM9g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR11MB4867
+X-OriginatorOrg: intel.com
 
-> Add support for a TEE client driver which forwards calls from the Inline
-> Crypto Engine (ICE) driver to the OPTEE ICE Pseudo-TA.
-> 
-> The ICE PTA supports both ICE Legacy and Standard modes. In Standard mode
-> Hardware Key Manager v1 is supported.
-> 
-> Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 93abbb315065..1d0896c4bc8f 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -23011,6 +23011,13 @@ F:	Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
->  F:	drivers/soc/qcom/ice.c
->  F:	include/soc/qcom/ice.h
->  
-> +QUALCOMM INLINE CRYPTO ENGINE TEE SERVICE
-> +M:	Harshal Dev <harshal.dev@oss.qualcomm.com>
-> +L:	linux-arm-msm@vger.kernel.org
-> +L:	linux-crypto@vger.kernel.org
-> +S:	Maintained
-> +F:	drivers/firmware/qcom/qcom_ice_tee.c
-> +
->  QUALCOMM INTERCONNECT BWMON DRIVER
->  M:	Krzysztof Kozlowski <krzk@kernel.org>
->  L:	linux-arm-msm@vger.kernel.org
-> diff --git a/drivers/firmware/qcom/Kconfig b/drivers/firmware/qcom/Kconfig
-> index 3ad22f8fc3e5..189ada7fdcd6 100644
-> --- a/drivers/firmware/qcom/Kconfig
-> +++ b/drivers/firmware/qcom/Kconfig
-> @@ -25,6 +25,15 @@ config QCOM_PAS_TEE
->  	  Enable the generic Peripheral Authentication Service (PAS) provided
->  	  by the firmware TEE implementation as the backend.
->  
-> +config QCOM_ICE_TEE
-> +	tristate
-> +	depends on TEE
-> +	depends on !CPU_BIG_ENDIAN
-> +	default m if ARCH_QCOM
-> +	help
-> +	  Enable the generic Inline Crypto Engine (ICE) firmware service TEE
-> +	  implementation as a backend.
-> +
->  config QCOM_SCM
->  	tristate "Qualcomm PAS SCM interface driver" if ARCH_QCOM || COMPILE_TEST
->  	select QCOM_PAS
-> diff --git a/drivers/firmware/qcom/Makefile b/drivers/firmware/qcom/Makefile
-> index 88ce74d74c3e..5ef64f17e6e5 100644
-> --- a/drivers/firmware/qcom/Makefile
-> +++ b/drivers/firmware/qcom/Makefile
-> @@ -11,3 +11,4 @@ obj-$(CONFIG_QCOM_QSEECOM)	+= qcom_qseecom.o
->  obj-$(CONFIG_QCOM_QSEECOM_UEFISECAPP) += qcom_qseecom_uefisecapp.o
->  obj-$(CONFIG_QCOM_PAS)		+= qcom_pas.o
->  obj-$(CONFIG_QCOM_PAS_TEE)	+= qcom_pas_tee.o
-> +obj-$(CONFIG_QCOM_ICE_TEE)     += qcom_ice_tee.o
-> diff --git a/drivers/firmware/qcom/qcom_ice_tee.c b/drivers/firmware/qcom/qcom_ice_tee.c
-> new file mode 100644
-> index 000000000000..694aa05847f0
-> --- /dev/null
-> +++ b/drivers/firmware/qcom/qcom_ice_tee.c
-> @@ -0,0 +1,402 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#include <linux/kernel.h>
-> +#include <linux/module.h>
-> +#include <linux/slab.h>
-> +#include <linux/tee_drv.h>
-> +#include <linux/uuid.h>
-> +#include <linux/firmware/qcom/qcom_ice_tee.h>
-> +
-> +#include <soc/qcom/ice.h>
-> +
-> +#define PTA_QCOM_ICE_INVALIDATE_KEY		0
-> +#define PTA_QCOM_ICE_SET_CONFIG_KEY		1
-> +#define PTA_QCOM_ICE_GENERATE_KEY		2
-> +#define PTA_QCOM_ICE_IMPORT_KEY			3
-> +#define PTA_QCOM_ICE_EXPORT_KEY			4
-> +#define PTA_QCOM_ICE_GET_RAW_SECRET		5
-> +#define PTA_QCOM_ICE_HAS_WRAPPED_KEY_SUPPORT	6
-> +
-> +#define TEE_NUM_PARAMS				4
-> +
-> +struct qcom_ice_tee_private {
-> +	struct device *dev;
+> From: Lu Baolu <baolu.lu@linux.intel.com>
+> Sent: Saturday, December 12, 2026 12:00 PM
+> Subject: [PATCH v4 2/6] iommu/vt-d: Block GCMD and ECMD writes while
+> acquired for TDX mode
 
-This isn't used anywhere, drop it.
+"Block certain host-side operations in TDX mode"
 
-> +	struct tee_context *ctx;
-> +	u32 session_id;
-> +};
-> +
-> +static int qcom_ice_tee_invalidate_key(struct device *dev, u32 index)
-> +{
-> +	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
-> +	struct tee_ioctl_invoke_arg inv_arg = {
-> +		.func = PTA_QCOM_ICE_INVALIDATE_KEY,
-> +		.session = data->session_id,
-> +		.num_params = TEE_NUM_PARAMS,
-> +	};
-> +	struct tee_param param[TEE_NUM_PARAMS] = {
-> +		[0] = {
-> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
-> +			.u.value.a = index,
-> +			.u.value.b = 0,
-> +		}
-> +	};
-> +	int ret;
-> +
-> +	ret = tee_client_invoke_func(data->ctx, &inv_arg, param);
-> +	if (ret < 0 || inv_arg.ret != 0)
-> +		ret = ret ?: -EINVAL;
-> +
-> +	return ret;
-> +}
-> +
-> +static int qcom_ice_tee_set_key(struct device *dev, u32 index,
-> +				const u8 *key, u32 key_size,
-> +				enum qcom_ice_cipher cipher,
-> +				u32 data_unit_size)
-> +{
-> +	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
-> +	struct tee_ioctl_invoke_arg inv_arg = {
-> +		.func = PTA_QCOM_ICE_SET_CONFIG_KEY,
-> +		.session = data->session_id,
-> +		.num_params = TEE_NUM_PARAMS,
-> +	};
-> +	struct tee_param param[TEE_NUM_PARAMS] = {
-> +		[0] = {
-> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
-> +			.u.value.a = index,
-> +			.u.value.b = cipher,
-> +		},
-> +		[1] = {
-> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
-> +			.u.value.a = data_unit_size,
-> +		},
-> +		[2] = {
-> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INPUT,
-> +		}
-> +	};
-> +	struct tee_shm *key_shm;
-> +	u8 *key_buf;
-> +	int ret;
-> +
-> +	key_shm = tee_shm_alloc_kernel_buf(data->ctx, key_size);
-> +	if (IS_ERR(key_shm))
-> +		return PTR_ERR(key_shm);
-> +
-> +	key_buf = tee_shm_get_va(key_shm, 0);
-> +	if (IS_ERR(key_buf)) {
-> +		ret = PTR_ERR(key_buf);
-> +		goto exit;
-> +	}
-> +
-> +	memcpy(key_buf, key, key_size);
-> +	param[2].u.memref.shm = key_shm;
-> +	param[2].u.memref.size = key_size;
-> +
-> +	ret = tee_client_invoke_func(data->ctx, &inv_arg, param);
-> +	memzero_explicit(key_buf, key_size);
-> +	if (ret < 0 || inv_arg.ret != 0) {
-> +		dev_err(dev,
-> +			"ICE set_key failed, idx=%u, ret=%d, err=0x%x\n",
-> +			index, ret, inv_arg.ret);
-> +		ret = ret ?: -EINVAL;
-> +	}
-> +exit:
-> +	tee_shm_free(key_shm);
-> +	return ret;
-> +}
-> +
-> +static int qcom_ice_tee_wrapped_key_call(struct device *dev, u32 cmd,
-> +					 const u8 *in, size_t in_size,
-> +					 u8 *out, size_t out_size)
-> +{
-> +	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
-> +	struct tee_ioctl_invoke_arg inv_arg = {
-> +		.func = cmd,
-> +		.session = data->session_id,
-> +		.num_params = TEE_NUM_PARAMS,
-> +	};
-> +	struct tee_param param[TEE_NUM_PARAMS] = { };
-> +	struct tee_shm *in_shm = NULL;
-> +	struct tee_shm *out_shm = NULL;
-> +	size_t out_buf_size;
-> +	u8 *buf;
-> +	int ret;
-> +
-> +	if (in && in_size) {
-> +		in_shm = tee_shm_alloc_kernel_buf(data->ctx, in_size);
-> +		if (IS_ERR(in_shm))
-> +			return PTR_ERR(in_shm);
-> +
-> +		buf = tee_shm_get_va(in_shm, 0);
-> +		if (IS_ERR(buf)) {
-> +			ret = PTR_ERR(buf);
-> +			goto exit;
-> +		}
-> +		memcpy(buf, in, in_size);
-> +
-> +		param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INPUT;
-> +		param[0].u.memref.shm = in_shm;
-> +		param[0].u.memref.size = in_size;
-> +	}
-> +
-> +	if (out && out_size) {
-> +		out_shm = tee_shm_alloc_kernel_buf(data->ctx, out_size);
-> +		if (IS_ERR(out_shm)) {
-> +			ret = PTR_ERR(out_shm);
-> +			goto exit;
-> +		}
-> +
-> +		param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_OUTPUT;
-> +		param[1].u.memref.shm = out_shm;
-> +		param[1].u.memref.size = out_size;
-> +	}
-> +
-> +	ret = tee_client_invoke_func(data->ctx, &inv_arg, param);
-> +	if (ret < 0 || inv_arg.ret != 0) {
-> +		dev_err(dev,
-> +			"ICE cmd %u failed, ret=%d, err=0x%x\n",
-> +			cmd, ret, inv_arg.ret);
-> +		ret = ret ?: -EINVAL;
-> +		goto exit;
-> +	}
-> +
-> +	if (out && out_size) {
-> +		out_buf_size = param[1].u.memref.size;
-> +		if (out_size != out_buf_size) {
-> +			ret = -EINVAL;
-> +			goto exit;
-> +		}
-> +
-> +		buf = tee_shm_get_va(out_shm, 0);
-> +		if (IS_ERR(buf)) {
-> +			ret = PTR_ERR(buf);
-> +			goto exit;
-> +		}
-> +		memcpy(out, buf, out_buf_size);
-> +		memzero_explicit(buf, out_buf_size);
-> +	}
-> +exit:
-> +	if (in_shm && !IS_ERR(in_shm)) {
+>=20
+> Once an IOMMU is in TDX mode, hardware ignores host writes to GCMD and
+> ECMD, so waiting for command completion would hang. Block GCMD and
+> ECMD
+> writes while an IOMMU is acquired for TDX mode.
 
-tee_shm_get_va() can't fail at offset 0 for a buffer allocated via
-tee_shm_alloc_kernel_buf(). Rather get the VA once right after each
-allocation and reuse it here, instead of looking it up again just for
-clearing. Also, the output buffer is already cleared above on success,
-so it gets cleared twice.
+let's list all locked registers then explain why some need special treatmen=
+t
+while others don't.
 
--Sumit
+>=20
+> Use register_lock to serialize GCMD/ECMD writes with tdx_acquired state
+> changes, blocking GCMD writes whenever tdx_acquired is set:
+>=20
+> - Write-buffer flushing is the only GCMD write on the runtime DMA map
+>   path, and only old hardware needs it. Reject acquisition in
+>   dmar_tdx_acquire() when write-buffer flushing is needed instead of
+>   checking on the runtime map path.
+>=20
+> - intel_iommu_shutdown() is an exception: normal shutdown and kexec exit
+>   TDX mode earlier via syscore_shutdown() and TDX shutdown, so clear
+>   tdx_acquired there to let translation shut down.
+>=20
+> - TDX disables S3 after syscore suspend runs, so iommu_suspend() can
+>   still be reached; return -EBUSY early if any IOMMU is acquired so
+>   syscore_suspend() aborts before touching hardware.
+>=20
+> - Other GCMD writes only occur during init or hotplug, neither of which
+>   can run while an IOMMU is acquired. Guard those paths with
+>   WARN_ON_ONCE().
+>=20
+> The IOMMU PMU is the only ECMD user and issues enhanced commands
+> from
+> perf callbacks that cannot fail. Simply rejecting ECMD calls once TDX
+> mode is active could leave active events stuck or unstoppable. Instead,
+> dmar_tdx_acquire() unregisters and frees the PMU before
+> TDH.IOMMU.SETUP (detaching any live events), and ecmd_submit_sync()
+> guards against unexpected calls with WARN_ON_ONCE() and -EBUSY.
 
--- 
-Sumit Garg <sumit.garg@kernel.org>
+this should really be split into multiple patches with each fixing a
+single path, with a clear explanation for each.
+
+after all violating paths are fixed then come with the rest of this patch
+to warn on undesired operations.
