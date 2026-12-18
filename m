@@ -1,64 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797632828;
-	b=ZgS2tyVwBNEXwPzwfe9jTGKtaaep3sC+XeETrS/tfcXJyeB1Xr+9EZ+oFvXCe2/dFzNV
-	 nm61gZsd8XG7k8NtP2PWVWQZ8h6mVYcdMR8qM5Y50oZy2jrsQzGGBafLkrcIcRC8ISp+M
-	 BASAB1kCbwa0PIDT3zY0JQ2CZNKToGenMnLdAyg3OOaqjxWKOnunHFSmhBzknSiU1K7ez
-	 L0sAbB9QAoECC7DpwQsRaT3gRAs4K7IWcNR/x9V9tvSWH94vNX/S5H4WXy0KfpcbbT1jL
-	 UQFfDEP4Vr/3rxqo/g/ZFB70lUaHC1QjVQkfJe5fkrX9io5+AVKMjUy18B73tvuNgJw==
+	t=1797632861;
+	b=VKgEJ5OaXbVNTzqtW8Ah+CzO7TTsmPlcwaeKE6ifMLylZjIqRPqRdCZhw/P+VxWq3sGt
+	 Pc6wYF0YNXp1OwN7GPECjnSN6PBiiEMIrnpvFofBRLl+9qCdvDZFWZ7205JTg2PZD+OnJ
+	 V+JeOnKDmzBay7Jm9KEz8e7fqEBhv936QIXWSwtAm3drNytqozOkPfNkOTbVK9x5jVGJ6
+	 danPug/Sj0UhkH2Vr0zGfaB1NszEeWua2OSBh1h4uic4K/7N9PQQ2tKWVdt319cX10vTW
+	 NZ/IK9t5zoUFBqoTJGApmBfcE1kc9XCjWcwL+OVXg3jn5P8FRspRCJy3hn12+mOyc6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797632828;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xm8W15OY1nthlHVVIkiqI3lsdl8XTYrxCaxy9WVGqcc=;
-	b=NFQdGZX7uqeoSy63ZQ0B+LOnH+xHzmym+FCB8vFfcBprWCVgPUx9BQRU3I10gk202TpC
-	 ucvp8P588lsaR+Hb+s+FAR34RAvIWrw3g2ExdYJJnnS8iE63rR5cuZCz2slm1Qc4cH/1N
-	 FFbuY2imN5tVZpQymkP4DUCHlmM4hi+RcxXBf/roVjWrGdhXB94vil6EXhSIib7jwAJm5
-	 uP4k+75Qu3AgkXeg0+bSsnmHXLUi8Bzj3kYaFBwq26ilML4VAzovxs17Bj1cvyFkAuK0S
-	 Xkiu2q4p7IGnaxNfyvFMy3EiVT1PQFsMVgqr4Y8+rhz9KhHR5enNl3gVDNWtPFSh+JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797632861;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=fqNfYEw7YrkhzRYaJkbUkfpXGtSFmQM1fy/fkKOIRK4=;
+	b=E2EQvWGYtjQnDrKcIRtKsmXX/7KVOKM6Zs/Mfzu1rx77cmg0vBQp4MEel7G8MWRpM/Xp
+	 4/vBaBZnW1YnisBHTI5efJ+gtk56Wsq5C8NLeumB8qnNcU3BVCPZhyt8wmUKX2TLdqChP
+	 vf2ERb1YH/IgfiJH0fGlzIFDmu3UXC0NkRZnloeqfASS6NR6ifydNth/IWKzcmUoF7tBX
+	 q6wY39u2zcDQ8Oj27q6JccmbHJEy3trZ65ORy48BCtOrAJ9EhKJHPLWTkTpk3KpYtwzVW
+	 kIkN/w7X5EifsThy9jLEEqVmP5PJJvHxuenhPFFL/UjwjqpU34FvbVKbUl+YejQel4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YjOz1CaB;
-	arc=none smtp.remote-ip=91.218.175.182
-Received: from mta0.migadu.com (out-182.mta0.migadu.com [91.218.175.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=arC1H2Yt;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5462606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:27:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5462606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D9B606A32D;
+	Fri, 18 Dec 2026 22:27:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5D9B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YjOz1CaB
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=iFiFjc+JiHbm/3Ml4jA0TklfYEQ6mrf7QwNXKgTJVYU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797632825; v=1; x=1798237625;
- b=YjOz1CaB259IZTSHVOzKgU/ezbHRl183M8WfjW3VaJj7+F4lk/r/ASjdoPjl4MhCL3bH+IjM
- h6LZ5rzGqa6FUIap+boyDlTT2xLgalr5wXIUpRkG7znGETSAR3N9rkS6S8UuIn2gKfnR4h8UxLU
- D1qmOAIdrav9CntzX6YwCk9A=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 19cd62033cc98699;
-	Fri, 18 Dec 2026 22:27:05 +0000
-X-Mizu-Trace-ID: 19cd62033cc98699
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 18 Dec 2026 14:27:00 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Viacheslav Dubeyko <vdubeyko@coreweave.com>
-Cc: cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, slava@dubeyko.com, 
-	sdimitropoulos@coreweave.com, bly@coreweave.com, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Kendall Clark <k@pentad.ai>
-Subject: Re: [PATCH] mm/page-writeback: flush memcg stats before throttling
- on them
-Message-ID: <ayWy1VwicI2CWpl_@linux.dev>
-References: <20261218220842.97513-1-vdubeyko@coreweave.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=arC1H2Yt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797632861; x=1829168861;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=fqNfYEw7YrkhzRYaJkbUkfpXGtSFmQM1fy/fkKOIRK4=;
+  b=arC1H2YtS9NteAg9QVx+LkGd57YIAr3nUh6SV+KIZ+YmVbLxwqWuimv+
+   hhYTEt5E8LBOGFAlVGWHOV+LlTj63LvGuEkWgy7etxy1nSwub7eaTXbPj
+   G4NLVeBi9PjGtsWIWv27/iNfjaMhXn2il6zzXw6QtqTcBDH60aq+pTcxW
+   8p2Wypci/xJZ05vteIb+q7rfqW5VW2xgNybWilowq3dYpPi+KzCzFolLX
+   R5ny1lraptAqjvVfu1ZumCZSUouASzzk8xIvo3/HN73SMl5kSf5HvUInm
+   fhFPDXzD4nFnlcWkrkE1yYPya++FAEZzWYZiVYCRYt36dloDeb8pKRxP1
+   w==;
+X-CSE-ConnectionGUID: R2umZrlRQQmE4ZiUuN6LPw==
+X-CSE-MsgGUID: YsM+Y+44SnupjRoBD5OQ2A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6725394"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6725394"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:27:40 -0800
+X-CSE-ConnectionGUID: q1xQEQMITIm89fRVyyznqw==
+X-CSE-MsgGUID: mFj4SgwJQ5CWeup+w/UlvQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18039466"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.243])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:27:38 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Sat, 19 Dec 2026 00:27:35 +0200 (EET)
+To: Sourav Nayak <nonameblank007@gmail.com>
+cc: LKML <linux-kernel@vger.kernel.org>, platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] platform/x86: hp-wmi: fix power limit failure
+ for Victus 15-fb0xxx (8A3D)
+In-Reply-To: <20261217211602.24441-3-nonameblank007@gmail.com>
+Message-ID: <396e2d57-62a9-a1d6-d0eb-78ee62ffbadf@linux.intel.com>
+References: <20261025073406.10085-1-nonameblank007@gmail.com> <20261217211602.24441-1-nonameblank007@gmail.com> <20261217211602.24441-3-nonameblank007@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,84 +78,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218220842.97513-1-vdubeyko@coreweave.com>
+Content-Type: text/plain; charset=US-ASCII
 
-+Kendall
+On Fri, 18 Dec 2026, Sourav Nayak wrote:
 
-On Fri, Dec 18, 2026 at 02:08:42PM -0800, Viacheslav Dubeyko wrote:
-> Since commit d9b3ce8769e3 ("mm: writeback: ratelimit stat flush from
-> mem_cgroup_wb_stats"), balance_dirty_pages() sees a memcg's dirty and
-> writeback counts as of the last periodic rstat flush:
-> mem_cgroup_flush_stats_ratelimited() flushes only when the flusher,
-> which runs every two seconds, is a full period late. That commit
-> accepted that "the dirty throttling might be decided on stale memcg
-> stats".
-> 
-> The stale stats can stall a writer for up to two seconds. A task
-> dirtying pages quickly in a memcg overshoots the memcg domain's limit,
-> because it runs free on the old counts. If the periodic flush lands at
-> that peak, the domain reads above its hard limit until the next flush,
-> even after writeback has cleaned the pages. task_ratelimit is then zero,
-> and the task sleeps max_pause at a time, making almost no progress.
-> 
-> Reproducer: an 8-CPU, 16 GiB VM, XFS on a brd RAM disk, and a 512 MiB
-> memcg (cgroup writeback in effect):
-> 
->   systemd-run --wait -p MemoryMax=512M -p MemorySwapMax=0 \
->     fio --name=w --filename=/mnt/xfs/f --size=2g --rw=write --bs=1m \
->         --ioengine=psync --end_fsync=1
-> 
-> 1 run in 20 drops from about 11 GB/s to 0.94 GB/s. During the stall the
-> balance_dirty_pages tracepoint shows the memcg domain (cgroup_ino set,
-> limit=25544 pages) with dirty frozen at 117956 pages for two seconds,
-> while wb_dirty is 0 to 37 pages. The task pauses about 230 times, with
-> task_ratelimit=0 and pause=4.
-> 
-> Before the first sleep on the memcg domain in a balance_dirty_pages()
-> call, flush the memcg's stats and evaluate the limits again. The free
-> run and the short-pause paths, which are what that commit made cheap,
-> keep the ratelimited read. mem_cgroup_flush_stats() also skips the
-> flush unless enough updates are pending, so a task that really is over
-> its memcg's limit pays at most one cheap flush per call before sleeping.
-> 
-> Results with the reproducer above. In 20 single-writer runs, before
-> the fix one run stalled for two seconds (0.94 GB/s); the others ran at
-> 8.2-11.9 GB/s. After it, no run stalls. Three still pause once for
-> 200 ms (5.1-5.5 GB/s), where the freshly flushed stats show the memcg
-> really over its limit; the others ran at 9.5-13.5 GB/s.
-> 
-> Eight writers doing 4 KiB random writes to the same 2 GiB file for 15
-> seconds (fio --rw=randwrite --bs=4k --numjobs=8 --end_fsync=1), 5 runs,
-> median [min-max]:
-> 
->   before  237K [214K-284K] IOPS
->   after   363K [350K-390K] IOPS
-> 
-> Flushing whenever the memcg domain was over its free run ceiling, before
-> deciding whether to sleep, also removed the stalls. But it cost about 4%
-> in the single-writer case, so the flush is limited to the sleeping path.
+> Victus 15-fb0xxx (8A3D) does not support 0x29 query,
+> Casuing severe CPU power limit after disconnect/connect of charger.
 
-This makes more sense then to always flush.
+Typo.
 
+Grammar error: comma and then capital letter.
+
+Please reflow paragraph to 72 chars.
+
+> On further investigation the firmware is managing power accordingly to
+> platform profile state. So, fix this by adding 'no_power_limit_reset' to
+> victus_s_ec_board_quirks.
 > 
-> Fixes: d9b3ce8769e3 ("mm: writeback: ratelimit stat flush from mem_cgroup_wb_stats")
-> Signed-off-by: Viacheslav Dubeyko <vdubeyko@coreweave.com>
-> Cc: Johannes Weiner <hannes@cmpxchg.org>
-> Cc: Michal Hocko <mhocko@kernel.org>
-> Cc: Roman Gushchin <roman.gushchin@linux.dev>
-> Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> Cc: Muchun Song <muchun.song@linux.dev>
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>
-> Cc: Jan Kara <jack@suse.cz>
-> Cc: cgroups@vger.kernel.org
-> Cc: linux-mm@kvack.org
-> Cc: linux-fsdevel@vger.kernel.org
+> Error output:
+> [ +14.861905] hp_wmi: query 0x29 returned error 0x29
+> [  +0.000036] hp_wmi: Failed to actualize power limits: 41
 
-Kendall, can you please test this patch.
+Can you put this after the first paragraph and intro it with a single 
+explaining sentence that an error is logged (not with just "Error 
+output:")
 
-The patch looks good to me.
+> Signed-off-by: Sourav Nayak <nonameblank007@gmail.com>
+> ---
+>  drivers/platform/x86/hp/hp-wmi.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+> index 5fc6820c3cab..982cfae7f255 100644
+> --- a/drivers/platform/x86/hp/hp-wmi.c
+> +++ b/drivers/platform/x86/hp/hp-wmi.c
+> @@ -189,6 +189,7 @@ static const struct hp_wmi_fan_profile_params victus_s_fan_profile_params = {
+>  
+>  static const struct hp_wmi_board_quirk_params victus_s_ec_board_quirks = {
+>  	.fan_speed_auto_reapply	= true,
+> +	.no_power_limit_reset	= true,
+>  	.restore_on_resume	= true,
+>  };
+>  
+> 
 
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+-- 
+ i.
+
