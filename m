@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585234;
-	b=yVAdiOtjhqLETmpcLmpXvMZL6lACuXzI+Tx11rS6hrRL2EKyiZJLXzgWuEKI1nv70cTg
-	 1N4Ng82JI4kihwc+DtjjV0HOkp4cabFtRpc5qjj26SBu09okq3efyPa+VA1bp7I9Q5BqV
-	 onuRrIqVyii5tlU+bWjZFtymYM4oNOIcPA7HEta6/zx6YWSpGWCEE5HrMYUfxus3pjoh9
-	 E78BzmCgRE3T+DYGEBy3DauasSjLrtF7h0jlM0Wf1mgSqRfANe4TdeHbAGrAvMCEFlDdj
-	 4AwBvXBHleVwxu1eaBzCjBeMifQ5k3DL70u7/ERt7J/WpBWqIbsRlxjLNCB+Ru+aflw==
+	t=1797585245;
+	b=3UA1iHzaRQMQ2sJdoEs0KT8u+tpLygtFEwO9ykcuD6yag+u6HHqfnb9KzKzZA9iwzhVE
+	 8BzMyuho9ODGm0V3epyD/4tmo0jcJvdtYgIbhurVnk+ysYd3wCtOXnKqJAiv7SDKlPZY0
+	 j6IHR0URDfB3CozDaSM3hq+unBKIYmc8BIR2IKayGGO1SwWgd5lUU204iKrdugKnycwb6
+	 fUZOX6U5lVSiru8UpPi/Pe7fmL5GEBuF0mXuNHxBY8I3pjQLapD5LWxmOKfBofmUFjhJq
+	 4unrEJSk/3mIACpVgvxG4eXpMIhat7aVr+N3iRv66oeoyTHircdRLfrbvUIlJtYnp8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585234;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=az+5g9rslgjI8Z5o0pDxNdlBAMFYdQy/Au+7gBieWT4=;
-	b=E7tIPJdoFR/hazZsG+xuUzYp9Jb9Ed3XGkC7NFvm8ZEC87Moyxh1PNNNZg3svzoieEi6
-	 2AGQuVs3Kx3zJz8nCGhApu/rnwpRlkYFFRuIE5xcR45Fd6EeRIO+8mjnlLuc6H+UY8soT
-	 F5i1dl8qZZMQOzHzZyWe0PLtE99/Dtta82duFDcRnYMb+K6ejI2tvQ63hl89WJ8bcETeP
-	 X23TLwfSrRfdNx7tZ9ZpmaqBPIRbyPKPk7Vgn35jKZ8Y1xbosB0sluX3XK+5Aevf2NDgH
-	 Fq2liuD4C9dlrgvGaZQ+z/ag3F9U5T6qaWj05mW5857y4u+UkeKVr/WhDQ65gKYe+sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585245;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=GvOi5fXTYJh96QQJekAqjl4aymUF2VVIOg+K3SNF6GA=;
+	b=KnsrXFiZKkLkO+52buFkeyjOaPYFD3mv28bGZwPYAbA23VE6kdFi3azPTZw0clCOVSzh
+	 UImJrOjMf+WOloO9FN6qB+QgOrYsV99moxzFgK35A18hrCiPKc3EHi8FZ9GbHCyua5kIC
+	 ZJYyW1Kan4qTXdrfHgJAcTzrwjGOpNw4WYuUm1EpL80ubOc722CyJ171OY9piXV/xLgYB
+	 eLS4a/dYHD6Gx/CMO9h1KNB8LElnCmprhlBDza4DymxT+p9Iz/8yZem4oU6drwu27aKlV
+	 +aXmOG/Z2+0634CWF37lfLWPM7TqY6SravnvnnZE/3Xy7S0D8RN7gZaKe6qHzL05b6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKy6zAFk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5zJPQu8W;
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6A3606A684;
-	Fri, 18 Dec 2026 09:13:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EFE0606A685
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:14:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EFE0606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKy6zAFk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989D21F000DA;
-	Fri, 18 Dec 2026 09:13:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585234;
-	bh=az+5g9rslgjI8Z5o0pDxNdlBAMFYdQy/Au+7gBieWT4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RKy6zAFkESypmIndAImVRwgGfx//OY2Vvq5vaq2iyNNBrTnbQ4i2Vkfn+4SI9bPTS
-	 g/3mOiIkKb28hAZMqR0q5TD5Ed/T/0pc1chM4wWvbIwc6IjyL3t6EvqaQw57vzMUHi
-	 gcDQD31UbpMOctrVPNngY0ntOiYe5ycAqPXmqGk3cLpxOzCi8z3r2hCkxQDvAovQhU
-	 8Pr7hhDza+x4bISCaj/A2ATPniENN67ySYZlml/Kge/+Lx1MObWacONGUXaMglOF0D
-	 ev+f7J7f6XyYGOJjI8lGt1laLTX7sQ2Vp+Qy5R+s5YASlSRKG7CHEq9e+ica2ku211
-	 jTMsfg6axyCHg==
-Date: Fri, 18 Dec 2026 09:13:48 +0000
-From: Lee Jones <lee@kernel.org>
-To: Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund@ragnatech.se>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 4/5] thermal/drivers/rcar: Disable delayed work and
- free IRQs on remove
-Message-ID: <20261218091348.GB13269@kernel.org>
-References: <20261217162622.3203486-1-lee@kernel.org>
- <20261217162622.3203486-5-lee@kernel.org>
- <20261217171447.GC1104229@ragnatech.se>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5zJPQu8W
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=GvOi5fXTYJh96QQJekAqjl4aymUF2VVIOg+K3SNF6GA=;
+	b=5zJPQu8WnPlkp91KOOBOy1j4kAJQl1imG6BeOX/cxQZkxCjHDghCLLVRN+njJ7h/HuuWvLOUm
+	KOS2/poFOfEjTHmdpkQZfUoFUVocSgyMcWbgh0QYAWwKuxLUNod+yp3Cmr38CuRUf4nLV3hPaHu
+	1s0ebF2SKMJAshxp3m7QC04=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jrMNw1flhznTc0;
+	Fri, 18 Dec 2026 17:12:16 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id C92ED40563;
+	Fri, 18 Dec 2026 17:13:54 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
+ 2026 17:13:54 +0800
+Message-ID: <ce83ebe7-2fcc-471b-aa64-d23f0d1c1b41@huawei.com>
+Date: Fri, 18 Dec 2026 17:13:53 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,119 +62,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 2/2] arm_mpam: Save and restore the MSC state
+ across system sleep
+To: Ping Li <leeonion.muyu@gmail.com>, Ben Horgan <ben.horgan@arm.com>
+CC: James Morse <james.morse@arm.com>, Reinette Chatre
+	<reinette.chatre@intel.com>, Fenghua Yu <fenghuay@nvidia.com>, Gavin Shan
+	<gshan@redhat.com>, Jonathan Cameron <jic23@kernel.org>, Catalin Marinas
+	<catalin.marinas@arm.com>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+References: <20261218085534.3024647-1-leeonion.muyu@gmail.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261218085534.3024647-1-leeonion.muyu@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217171447.GC1104229@ragnatech.se>
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-On Thu, 17 Dec 2026, Niklas S�derlund wrote:
+⚠
+*[ThunderAI | 批量停止] *已处理 25 封邮件后停止邮件处理：超出了 AI
+服务提供商的速率限制或配额。请稍后重试。
+⋮
+×忽略
 
-> Hi Lee,
-> 
-> Thanks for your work.
 
-Welcome.
+在 2026/12/18 16:55, Ping Li 写道:
+> Hi Jinjie, Hi Ben,
 
-> On 2026-12-17 16:25:33 +0000, Lee Jones wrote:
-> > rcar_thermal_probe() requests shared IRQs via devm_request_irq() before
-> > allocating per-sensor driver data, so devres frees those IRQs only after
-> > rcar_thermal_remove() has already torn down thermal zones, runtime PM,
-> > and per-sensor state.  Furthermore, calling cancel_delayed_work_sync()
-> > while the IRQ handler is still registered allows a racing interrupt to
-> > re-queue priv->work, and an in-flight rcar_thermal_work() can re-enable
-> > hardware interrupts after an earlier rcar_thermal_irq_disable().
-> > 
-> > Record the requested IRQ numbers in struct rcar_thermal_common.  In
-> > rcar_thermal_remove(), first call disable_delayed_work_sync() on every
-> > sensor's delayed work (draining any running worker and preventing the
-> > IRQ handler from re-queueing it), then permanently disable each
-> > sensor's hardware interrupts with rcar_thermal_irq_disable(), and then
-> > free the shared IRQs via devm_free_irq() before unregistering the
-> > thermal zones and tearing down runtime PM.
-> > 
-> > Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
-> > Closes: https://sashiko.dev/#/bug/linux-45588606-8892-47eb-8398-6b410ae17278
-> > Cc: stable@vger.kernel.org
-> > Suggested-by: Niklas S�derlund <niklas.soderlund@ragnatech.se>
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> > 
-> > v2 => v3:
-> >  - Call disable_delayed_work_sync() first, then disable hardware
-> >    interrupts and free shared IRQs via devm_free_irq() per Niklas
-> >    Soderlund; add Suggested-by
-> >  - Rebase onto latest linux-next
-> > 
-> > v1 => v2:
-> >  - Rebase onto thermal/linux-next (no functional change)
-> > 
-> >  drivers/thermal/renesas/rcar_thermal.c | 18 +++++++++++++++++-
-> >  1 file changed, 17 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
-> > index af6d09a75bb6..f4e93052d81a 100644
-> > --- a/drivers/thermal/renesas/rcar_thermal.c
-> > +++ b/drivers/thermal/renesas/rcar_thermal.c
-> > @@ -39,11 +39,15 @@
-> >  /* THSSR */
-> >  #define CTEMP	0x3f
-> >  
-> > +#define RCAR_THERMAL_MAX_IRQS	2
-> > +
-> >  struct rcar_thermal_common {
-> >  	void __iomem *base;
-> >  	struct device *dev;
-> >  	struct list_head head;
-> >  	spinlock_t lock;
-> > +	int irqs[RCAR_THERMAL_MAX_IRQS];
-> > +	unsigned int nirqs;
-> >  };
-> >  
-> >  struct rcar_thermal_chip {
-> > @@ -378,8 +382,14 @@ static void rcar_thermal_remove(struct platform_device *pdev)
-> >  	struct rcar_thermal_priv *priv;
-> >  
-> >  	rcar_thermal_for_each_priv(priv, common) {
-> > +		disable_delayed_work_sync(&priv->work);
-> >  		rcar_thermal_irq_disable(priv);
-> > -		cancel_delayed_work_sync(&priv->work);
-> > +	}
-> > +
-> > +	for (unsigned int i = 0; i < common->nirqs; i++)
-> > +		devm_free_irq(dev, common->irqs[i], common);
-> 
-> Since the interrupts can not re-arm itself with the delayed work being 
-> drained and disabled, do we really need to free the interrupts managed 
-> by devm here? If so shall we not just remove all devm from managing the 
-> interrupts altogether?
-> 
-> > +
-> > +	rcar_thermal_for_each_priv(priv, common) {
-> >  		if (priv->chip->use_of_thermal)
-> >  			thermal_remove_hwmon_sysfs(priv->zone);
-> >  		else
-> > @@ -444,10 +454,16 @@ static int rcar_thermal_probe(struct platform_device *pdev)
-> >  			idle = 0; /* polling delay is not needed */
-> >  		}
-> >  
-> > +		if (common->nirqs >= RCAR_THERMAL_MAX_IRQS) {
-> > +			ret = -EINVAL;
-> > +			goto error_unregister;
-> > +		}
-> 
-> This feels like it was added to satisfy the tool. The for loop this is 
-> part of
-> 
->     for (i = 0; i < chip->nirqs; i++)
-> 
-> Takes the bound chip->nirqs from const per-platform data. If you really 
-> really want to add a guard here can't we do
-> 
->     for (i = 0; i < min(chip->nirqs, RCAR_THERMAL_MAX_IRQS); i++)
-> 
-> ?
+Hi Ping.
 
-Let me have a think about it and get back to you.
+> 
+> On 26/11/2026 20:56, Jinjie Ruan wrote:
+>> Save the state from the driver's system sleep callbacks, which run
+>> while the MSC is still accessible, and restore it from the matching
+>> resume callbacks; hibernation runs the same pair. The cpuhp
+>> callbacks leave a suspended MSC alone, so the saved monitor state is
+>> not overwritten by a second save as the secondary CPUs go offline.
+> 
+> This covers exactly the case I described: the MSCs accessible from the
+> boot CPU cannot rely on the cpuhp callbacks to save and restore their
+> state across system sleep. Using the PM callbacks, together with the
+> pm_suspended checks to avoid the second cpuhp save/restore, looks good
+> to me.
 
--- 
-Lee Jones
+You are right, we also consider the boot cpu cannot offline issue, this
+patch is also based on our similar needs.
+
+> 
+> The handling of monitor reads and configuration writes during system
+> sleep also looks appropriate. From code review, I have no objections
+> and the series fits my use case, so there is no need for a separate
+> series from me.
+> 
+> I don't have a suitable environment for board-level suspend/resume
+> testing in the near term. Once I have one, I'd be happy to run
+> suspend/resume stress tests and check both configuration enforcement
+> and monitor continuity.
+
+I did some validation on QEMU using cold reset and Suspend-to-Disk, and
+the functionality works as expected. Really looking forward to your
+testing on real hardware—I'll also be running some related tests on
+actual hardware soon.
+
+> 
+> Thanks for the patches, and Ben for pointing me at them.
+
+Thank you for the attention and review of this patch.
+
+Thanks,
+Jinjie
+
+> 
+> Thanks,
+> Ping
+
