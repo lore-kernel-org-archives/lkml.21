@@ -1,97 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588758;
-	b=JQ4Hv8Ss3La1wRiC43Sb3QJlWtl3o4nj9amBHEyPp175PB2hVZ6BcD4KsgQgerGi2tHc
-	 s4gKY5vpwZbeFDkxMfs2HBlaEtrEukRdAnyOiPmVj4y+gmN9mxrdVXBklZVJTM7opnBQX
-	 86h4f3SuXRxqpZdpR8bt1injJaZIxYwjv/aY75ab4Wx0oKSY4tFc20okW6oAOXlfU8bsW
-	 RZ4cCrGPvtiM8jidlXBxTw5J0NtdGT8hQlnriqMD7I3lCM2yjopnDTLsANBaE2ySBK3Jg
-	 Z7kEdk7vbG4Z8bZn+mZenF96AuojWT+r3v/kmgqdjNfTuV2IYQfeghG8wQa5XLDdS6g==
+	t=1797588790;
+	b=d3cxfzKRCtvHDRu51tjOiWSndKxTo0ksN8+D8cqCAr+t3bztlOUQEdi/QJgYIxVwEYpp
+	 wrP6wi81FCA76tzHQYJTkF2DDmO0HpQuQrFMYEiNi15wSqh+iaLrerhXk6vmo9MF2/M08
+	 nxOs8+FHxlIKbO8hj+yqf+ZhjjaUn4M7RTt+/MchIOw3fTB8sUDjE+w24SSQ/4nMuye2O
+	 v+GaLRP/+kc0mdJMEH7mcVxeY5qjhJanmQb3PRvdcN7pstGgWgsI1ICc1xMutMEZK5/a0
+	 em2lengtsAZn48J99Y3/2g/tQLhGExJznavoc8GK35rBYfW2p4FHecowsAZBkm07UWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588758;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:Reply-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=43REhB0blsvRD3a5OKVU81Akzm2Zkmyc1zMMhwcV920=;
-	b=s8wKUpsHQqxUifadTpJH6F6eIkLS1/M9xl0uYPPZfN5OCcvsUAsHAG56UEUw0Ctb48tU
-	 cVdSoa6ttpB8/JnU8kxKhYqyGoz1RFzze4n6VIxL2U2NIkEF0fG9b9w7OAktLF5yF0WUP
-	 Rvap18BcYKUaNyR+4W43U9q1hS9/SyaD54M86LM7bvLcSBxGHlj9/vTHnYiShfPCuKfO9
-	 nS5kAiSaOceQbA0G8RUWkcjXrJECo61llgJ20GIegWFtU/caLFlsMJ1RpxR6CarPZjCrw
-	 bj+WjITmCHhQJcEDTT2+wlgEaa6PlOpUAHDuvgVG7f4yBGXNlngkli7IBPexhs++v0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=6q5B+GbFGSpQWJHHB3vn3dl7DLpLZOWIynVKVisIBhY=;
+	b=I3y+H2PSWPTqz6Raam0aXq14W93pcniyuVeeyEw9BQLI2Cku6csd1BYRi8KERQRjaGiL
+	 sWCNWiDT2SlUCv4bccQsMsYx1Zo/Ok3eTOJjWoL9N15sgiC/7cZbb6+lLozAVfXlZ/rmo
+	 YnS220oNyRICmmI0n19KLZbZsFjJg84FWqwjWHC1yrxWWytMF1CxH6FJ0BRj5g9TfYNyt
+	 uCmjFoCgx4w5sD4/1ysutxLVtAe+bx0UZq0FFU40P6RiED9Tv4qXrkzf0sI94DtVe1Kqy
+	 m4UpG4bvbqE7RgB2+x99LiN9PxboQZyDxMFusFYQwr6u1ha0oWOyRw29z98u4STuZOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=q2TgLGxT;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lE1HVi1K;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE36E606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:12:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE36E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDEA7606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDEA7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=q2TgLGxT
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7UG23677908;
-	Fri, 18 Dec 2026 10:12:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:to; s=pp1; bh=43REhB0blsvRD3a5OKVU8
-	1Akzm2Zkmyc1zMMhwcV920=; b=q2TgLGxTUqJduY59dcJdM9+NXepXmfqTLD49V
-	6Srj8EhUA/d8Qxhhv3JYdWjMRq8yOSEMtHbUemmhll82P2wYCxagItGXMmS4njmc
-	kkOBLCB5sLROEajSrvMHx5VK3s0YBuybYRgxXmuuAQx7BcMKcYFjcvLtlls8K/cQ
-	FgB62MVxdJOpppC6wkGzFeliKvcTv/D9+2SpS28xJQ/JLs2vcy8jqu7e0HjDVWGP
-	W3bRQ74DNIu9i4L/HU9r40+k1oenL9QNDBJ/ygpYE7P+hFDL3mu0Jrqm6gS4ruCr
-	rh2nMYixa1PEYKYbEKxM88S1hHHEY+ktUOIDIGWA6SFZtG3Fg==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbyc83-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 10:12:23 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7YJCU1995984;
-	Fri, 18 Dec 2026 10:12:23 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvfhnbg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 10:12:23 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BIACM8629164094
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 10:12:22 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 15B4158064;
-	Fri, 18 Dec 2026 10:12:22 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A19D858056;
-	Fri, 18 Dec 2026 10:12:18 +0000 (GMT)
-Received: from linux.ibm.com (unknown [9.126.150.29])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with SMTP;
-	Fri, 18 Dec 2026 10:12:18 +0000 (GMT)
-Date: Fri, 18 Dec 2026 15:42:17 +0530
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Nysal Jan <nysal@linux.ibm.com>, Samir Mulani <samir@linux.ibm.com>,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] pseries/hotplug: Improve CPU lookup during DLPAR
- operations
-Message-ID: <ayUHAfaVA_AAXbcw@linux.ibm.com>
-Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
-References: <20261218054322.698886-2-srikar@linux.ibm.com>
- <eacc7d19-e3cd-4596-99de-1ff8d628491c@linux.ibm.com>
- <0dc7518a-0003-406e-beff-19c2afed4145@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lE1HVi1K
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c55995a9ca3so237989866b.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:13:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797588788; x=1798193588; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=6q5B+GbFGSpQWJHHB3vn3dl7DLpLZOWIynVKVisIBhY=;
+        b=lE1HVi1KvZHW3gOo0nLlZ8Q/45eVxTic9gi6d9bYkqZoGw6kqMpc6v9bBnmoOHKkg7
+         REw9ZHzemMvpbC7bbPRoKlUBXBWWh80i9LozfDumoMLEPTV2B2EB8xsH8bXV/3VQbMZl
+         KU/sj1RGxFiAHalE47Qjhru7KMUoOiFZdLZsQkxXneDgY4ycltqAEw0CMcSRRQIcvKBn
+         x5ixgVhf8guypjT97tpz7rddd2bDHPKn2gWGQ7siRdD6qOsFeRv3v485V9n0waCF0DxH
+         RunzkIAPCrseJzAcanWOKiNIhXEBW28R/ZpxFuO5eK+17frbGBbAVfnn8M2wH1CltWLj
+         PzYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797588788; x=1798193588;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=6q5B+GbFGSpQWJHHB3vn3dl7DLpLZOWIynVKVisIBhY=;
+        b=KgbOX8120o/vuI7dSK7eGQuA7uQYhrG9bM7oyEEOMOR7a/ybhY/1sbqkq2BpigYSBU
+         1OL2e40cNM6k9LKzCZ18kpPD8xXs0PgoHl9EhxAl/GqXvNH7LqiM89+NbrrfHmiRRwqW
+         D/SqnLCsU8r3M5cNd7W8QN+72Ui8Ll6vdaekrkpG731bLZepo7y8m6G33UgbHMqvjf8t
+         bwhA0fmuVVrsRqBOrizohijV5Ux2A9ZIEwofRTvCkAkXF7n+1dNpgBoikBV8n2tyQddX
+         +FGtm6689CJsIcct+KgF2EqzZo/WXqW7rV3LOpJNaOdxh59N0CycqPOzZ5mq/ub85F7K
+         z3JA==
+X-Forwarded-Encrypted: i=1; AL+hErHbndBOTJdOtkWm/85NTDsGs1xRYtI37F/DV8g2Vqe+1BzOfhvnNsvWRf26zxz4SdFk1XrWzX/m6XQqUIU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGke1cYFKV6UMola8HPDoXBy9JQ/YnUbScfKDmhhNB6bKd+zOUp
+	Mi+Yf+lT8Drs/MB83hlcQfROtjIqrcU3pj/uxOyBr3BgUHdGAcQrFfg2
+X-Gm-Gg: AZFdTZeXxQSGiQmFumW9b3msQYqIFnaGk5n7kA4zvbM/G2OeSZpu4BqYda8M6XY94v0
+	l/DvFmsAjofPwPH2Dm87R5WIJpIWgnrMYqYxFYDIv7InDwd0Oj+a3ZCnmgCp+VhrwrZxEqTVv/A
+	PcFJRXDcl7NFSfa3npN8M5wBEAI7azahYWIvbypHQEsatwa4uKve8vZCaZoSfnrMRb6H2W02QDI
+	tSArm5AYcXqv1yhw2ftBYfUsjGXhAfs+S4yafvFRnSOcIlNGmKlOi1Qj6ByAGzZFx95mrOoOqfK
+	iP846GFx9l/hUDFnq3hpwK0NpWDyKmQiObufuJlSd0OyzXhig/KGlj2fRj9vfrI/9PNRiXzkXm0
+	pi5Q3SUXGhEvADUUTRNO4ncA7mH0yLl3xPo9mEOl7reHrFiFe4T+mob7a9BplL6fARsphZglGCS
+	TxeyknImmRPeEegEeXxGqfod7V/raHcImKRYXZroRSHhCVsVa1Y8KDYt4jOKPJjUyZ8ILAmE4bI
+	oTROBnEIBBUTQCeCAqdaASGBaiX3Vg9leuPX9PV3Lv6ywEnDnD5jFJZUnGkK6QxXJA0g3zdGwLH
+	A1Pf0w3zFxT1VO361FJDLJRJcBS317+jQMlD81tCf8RED8TGJUzIqzAg3pE=
+X-Received: by 2002:a17:907:3f1e:b0:c56:7855:1f42 with SMTP id a640c23a62f3a-c56a3532fcamr331578566b.14.1797588787511;
+        Fri, 18 Dec 2026 02:13:07 -0800 (PST)
+Received: from [192.168.66.14] ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb84ef5ae2sm13568852f8f.34.2026.12.18.02.13.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:13:06 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+Date: Fri, 18 Dec 2026 11:12:55 +0100
+Subject: [PATCH] drm/vkms: fix CPU lockup when a commit spans two CRTCs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,120 +90,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <0dc7518a-0003-406e-beff-19c2afed4145@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: jeOyOqJDKAxJ-KROR2E90tcU64YSySKF
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b250708 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=LXlk0np40WxXmkrEyL8A:9 a=wPNLvfGTeEIA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfXwDZfIR7Z7tSA
- XLYotYaT1IlsxQKhFzDDcGAqOobqKzWbzh5OZkiTprrGxsMtZT+LhamqgfR1JWUW1GWiJ7U73Sk
- ZjEH0AWnHQMQih6Fq+7NqF1xrrSy/iJd2u9eec7xiCj1K3wZzJOgG5JvwchnUl/gMeB+i4Mfg2P
- uLFMyZMFioynlnEgQsCl94fWGzaMx2U/eyJflXYt63hvYHdhiPTiUSex+rxFbWN+2NiGsmp4nHw
- elCR4Mn9O6grPeTfY6uTT6Gc3qGA+ZQJFFLDO7TLLWeNDV2ronlypRoH7lE1gQqZSoY3SsL7G0q
- s8k6Ru7gRZj20bgQl7FaRJHBcK4UYlSuE/b8yT9qKKM8Lllg+VFJDmNDoF+m17+s5hm4bPx7+oI
- ha2fVoEQ+6b6J5AP+MgZWFqmxTtRzvhuJQXzgzE5l79Z+Nd+25X+vevoS5bgIHugVooOjkeJ4L6
- seMb5nyaF3BizHl8x2A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfXwpcE/rd9pi5Q
- vZsbFgKTzQegHpuv0Yn2xKxvRwu/1ap0IGSOWgChSxoUDnfg89aPy26RHU9krXyq4O57V5b+JNl
- /q0Dw4EgaTYU3gue9haXXhh/xLZfiBs=
-X-Proofpoint-GUID: fUqe-vklAoCgHwc0JySKm7la1UrqYSxE
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180039
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-vkms-lock-scope-v1-1-f01390694a12@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDtgopjiVaSLGic6Wo1kqgji3
+ Y26/Hi8fwehwCRQJjsEWlnYTxHqlYDtvlNLyE006FQXSqs3rsMo+PN2QLF+JjTGmdzpTMUV4ms
+ O5Hi7i9XnsSx1T/Z/ZeA4TpBLbzJzAAAA
+X-Change-ID: 20261218-vkms-lock-scope-77f74f231121
+To: Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Melissa Wen <melissa.srw@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ =?utf-8?q?Jos=C3=A9_Exp=C3=B3sito?= <jose.exposito89@gmail.com>, 
+ Harry Wentland <harry.wentland@amd.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Joel Winarske <joel.winarske@gmail.com>, 
+ Oarora Etimis <oaroraetimis@gmail.com>
+X-Mailer: b4 0.15.2
 
-* Shrikanth Hegde <sshegde@linux.ibm.com> [2026-12-18 12:48:45]:
+Move vkms_output->lock from vkms_crtc_atomic_begin() to the
+composer_state update in vkms_crtc_atomic_flush(), and drop the now
+empty atomic_begin hook.  With two CRTCs in one commit, the old
+begin/flush pairing re-enabled interrupts while the second output lock
+was still held and the vblank hrtimer could deadlock on it.
 
-> [Completely untested and not seen in detail]
-> 
-> ---
-> 
-> diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> index 1ade9a811157..9be20789a483 100644
-> --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> @@ -202,6 +202,19 @@ static int find_cpu_id_range(unsigned int nthreads, int assigned_node,
->         return rc;
->  }
-> +static unsigned int dlpar_first_cpu(const __be32 *intserv)
-> +{
-> +       unsigned int cpu;
-> +       u32 thread = be32_to_cpu(intserv[0]);
-> +
-> +       for_each_present_cpu(cpu) {
-> +               if (get_hard_smp_processor_id(cpu) == thread)
-> +                       return cpu;
-> +       }
-> +
-> +       return nr_cpu_ids;
-> +}
-> +
->  /*
->   * Update cpu_present_mask and paca(s) for a new cpu node.  The wrinkle
->   * here is that a cpu device node may represent multiple logical cpus
-> @@ -293,10 +306,9 @@ static int pseries_add_processor(struct device_node *np)
->   */
->  static void pseries_remove_processor(struct device_node *np)
->  {
-> -       unsigned int cpu;
-> +       unsigned int cpu, first_cpu;
->         int len, nthreads, i;
->         const __be32 *intserv;
-> -       u32 thread;
->         intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
->         if (!intserv)
-> @@ -305,21 +317,23 @@ static void pseries_remove_processor(struct device_node *np)
->         nthreads = len / sizeof(u32);
->         cpu_maps_update_begin();
-> +
-> +       first_cpu = dlpar_first_cpu(intserv);
-> +       if (first_cpu == nr_cpu_ids) {
-> +               pr_warn("Could not find cpu to remove with physical id 0x%x\n",
-> +                       be32_to_cpu(intserv[0]));
-> +               goto unlock;
-> +       }
-> +
->         for (i = 0; i < nthreads; i++) {
-> -               thread = be32_to_cpu(intserv[i]);
-> -               for_each_present_cpu(cpu) {
-> -                       if (get_hard_smp_processor_id(cpu) != thread)
-> -                               continue;
-> -                       BUG_ON(cpu_online(cpu));
-> -                       set_cpu_present(cpu, false);
-> -                       set_hard_smp_processor_id(cpu, -1);
-> -                       update_numa_cpu_lookup_table(cpu, -1);
-> -                       break;
-> -               }
-> -               if (cpu >= nr_cpu_ids)
-> -                       printk(KERN_WARNING "Could not find cpu to remove "
-> -                              "with physical id 0x%x\n", thread);
-> +               cpu = first_cpu + i;
-> +               BUG_ON(cpu_online(cpu));
-> +               set_cpu_present(cpu, false);
-> +               set_hard_smp_processor_id(cpu, -1);
-> +               update_numa_cpu_lookup_table(cpu, -1);
->         }
-> +
-> +unlock:
->         cpu_maps_update_done();
->  }
+Also take event_lock with spin_lock_irq()/spin_unlock_irq() in
+atomic_flush(), as it is no longer acquired with interrupts disabled.
 
+Fixes: 64229b846a7e ("drm/vkms: Allow to attach connectors and encoders via configfs")
+Cc: stable@vger.kernel.org # v6.19+
+Reported-by: Joel Winarske <joel.winarske@gmail.com>
+Link: https://lore.kernel.org/all/CABKMkP+JCX7V_WPM4u4bVFU4ZKxeQY3Ax7nnLrMk9E5V8jMf5Q@mail.gmail.com/
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+---
+Joel's reproducer creates a two-CRTC vkms device through configfs.
+Lockdep reports the nested vkms_output->lock acquisition as possible
+recursive locking; without lockdep the CPU stalls in the vblank hrtimer
+interrupt.
 
-okay, the code gives clarity on what you were thinking.
-Yes, this should work.
+Stable backport note: v6.19 uses struct drm_atomic_state * in
+atomic_flush(), so context adaptation is needed there.
+---
+ drivers/gpu/drm/vkms/vkms_crtc.c | 21 ++++-----------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
 
-However efficiency wise, I think our both implementations look similar.
+diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
+index ab8ef23d93c4..3aa6d4f59bda 100644
+--- a/drivers/gpu/drm/vkms/vkms_crtc.c
++++ b/drivers/gpu/drm/vkms/vkms_crtc.c
+@@ -159,45 +159,32 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
+ 	return 0;
+ }
+ 
+-static void vkms_crtc_atomic_begin(struct drm_crtc *crtc,
+-				   struct drm_atomic_commit *state)
+-	__acquires(&vkms_output->lock)
+-{
+-	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
+-
+-	/* This lock is held across the atomic commit to block vblank timer
+-	 * from scheduling vkms_composer_worker until the composer is updated
+-	 */
+-	spin_lock_irq(&vkms_output->lock);
+-}
+-
+ static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
+ 				   struct drm_atomic_commit *state)
+-	__releases(&vkms_output->lock)
+ {
+ 	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
+ 
+ 	if (crtc->state->event) {
+-		spin_lock(&crtc->dev->event_lock);
++		spin_lock_irq(&crtc->dev->event_lock);
+ 
+ 		if (drm_crtc_vblank_get(crtc) != 0)
+ 			drm_crtc_send_vblank_event(crtc, crtc->state->event);
+ 		else
+ 			drm_crtc_arm_vblank_event(crtc, crtc->state->event);
+ 
+-		spin_unlock(&crtc->dev->event_lock);
++		spin_unlock_irq(&crtc->dev->event_lock);
+ 
+ 		crtc->state->event = NULL;
+ 	}
+ 
++	/* Publish composer_state under the same lock the vblank timer takes. */
++	spin_lock_irq(&vkms_output->lock);
+ 	vkms_output->composer_state = to_vkms_crtc_state(crtc->state);
+-
+ 	spin_unlock_irq(&vkms_output->lock);
+ }
+ 
+ static const struct drm_crtc_helper_funcs vkms_crtc_helper_funcs = {
+ 	.atomic_check	= vkms_crtc_atomic_check,
+-	.atomic_begin	= vkms_crtc_atomic_begin,
+ 	.atomic_flush	= vkms_crtc_atomic_flush,
+ 	.atomic_enable	= drm_crtc_vblank_atomic_enable,
+ 	.atomic_disable	= drm_crtc_vblank_atomic_disable,
 
--- 
-Thanks and Regards
-Srikar Dronamraju
+---
+base-commit: 9d3951739d71e676a1be144df83b6e3fcb6ef78a
+change-id: 20261218-vkms-lock-scope-77f74f231121
+
+Best regards,
+--  
+Oarora Etimis <oaroraetimis@gmail.com>
+
