@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797627607;
-	b=G8Ina4rKNnayrcWnFoOS3U0LskXhbB/vwhE6U0V5i879kS/3Bje0C3ZoM6at6DN0yADi
-	 H2CYXDxYLmAGbqDpp/OH5A9ja8igUY3vU+QprQd/6mm+a2+4cOkegMEKuObVSs/LVVzOK
-	 Jkiiyjxb+oVJjT147BND6GRNS9olTM9wasYRqndvO8+su9byC9J6wjZlTaiRZ6jORrVUa
-	 ZcPVLSuwqGlLWfNVlXDFDo18B0vmu3xOOuhi9vR2u3oRuNd3Tdxp05E9qBzqA2dmlaPpU
-	 HT1kGhr5qRhdSXSe6fQy6z50Zw/0ewOUXQZe8cbcXf/PIa5IZ3qMy/hxSqdAGqAoD9g==
+	b=SxeYzrAHfo5bT0ehJ8EAjXRqd+52Y/+rGEVBH2SwQjU+y/CG8HrlHr3OJnXCLMw3nRRi
+	 zCJQ2shufoSpX1lnHq+vNFCS2sezzQBTgr8N0KicjjckHrhZabm5qdZKIoYuB26R5iasc
+	 u7Ea9UxWU6g1xc+6RJsnXLxqHBaFCM02/yWXFDzC3eELpEFjBlRIek2PkvvWXk6IiURs+
+	 wIloTZqi3aSKOXO/t+/NGjwqZltQs2pedkHX/yYfpDNNZslkiWUc6teLwi5TQgMT3UGCM
+	 +9X+6W49C/TNZMvMxm3qVTDZwqFpmCuUKTaWaTfhDlspqQJ0H5zrk97JH4vDtvIgvcg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797627607;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Dtmmu9o5YGUWJp/L9x3LU737kI1MTiP/20AlDSG+rFE=;
-	b=M71LyqlJWEEoVoo+UCgt6/z5Bzp+JW9Fo1PnLi6wqonOoDvgIpl81ssN+R+DGZqe0R7/
-	 UCOpeRkKQ7XR++I/rvidD/Gc2eO2sZeC+YRE6K6h59J61tDcnT7xx28l6ikaPoVOtCkBK
-	 QXPQMluD3zNSE4DZO+Sxhr4R1UAmEkVYEPt+nttnk+uENIhxnEbilJN/RperlQZhi7FoU
-	 P6Miiu0RFIc51S97WH0LzMj7CFWOxBPC6t2t0g8z77KaGNS9nMq7ghZbF/cQvlxbqE1cQ
-	 xLzW0c+7jpjegwBLFx0P1HxOUFhNtp3a+noui4nVUYeImq497ZFIFhnN5695Rqv9Hhw==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=FGyXhMb3CdzwaPoglRzaUt4VV6ZiK3pCo5O2HHeGXjI=;
+	b=1EhQUTxb0iM19CRJLE+Ug5RxaI91yVZ9ZgnvyHpG/VTgm4mAYxbvJeyAXDZyaO1D+oCA
+	 ov6kF+ZRlx5zDnhaHO8Lr2BKP+UGwJ6SkN/rnLwAaNqduYnHQO83WpIUjoJJBhUG6V3Nh
+	 Gnt70FMccGDO6mugbLOhkQP/GKe11zl2tABeFLdctA5VSiRYM4zBTmMK2gKKDTRZAFMxu
+	 b660i58lFoMz4GUrIZalaRqcQGyHMj3VHro+d0sNlWJRdIUAj5HvFPQ+c5iqAtPO+rOr7
+	 jsHrn/teyiBamRal0wJTVbrw87imoNQZnqXVUYmd0WleXnXzMOsaIAaYWtHoe5Oto9A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Qa/gwX6r";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWWKrV0e;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B6D8606A331;
-	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E37606A32D;
+	Fri, 18 Dec 2026 21:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qa/gwX6r
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWWKrV0e
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797627606;
-	b=D12STjdFR4N8S64px6WlyD+k/gxb+7JcQL0LwCYfdMTshxYJ/coT3oHn+lZlMi46yKeU
-	 G+dNG+5mQLYdW1uz+wvJzaqCgHweHaQqMkCLgrI7mAeVp6LnRhwL3ZlV5o5hIm5bqdJRe
-	 XhI/YGnGJDrBWo4YzkuZBMFRB85t/6cn0lcmDZVW7AI+S0KPvxUUeZtTjbQc+W/n4HzYA
-	 m7lhG8boNwTL+SnFoW023Qr4NogzKL//4LIb+3oykVZM19VC5A+G06O1hI0hDImKm+qM0
-	 Ejhb8cPX8nZ61zpbbI+q/p7SX7YRNuz+j9S2o8QW/FUjvsUhTvTgMZy2Lv+po4H6n5g==
+	b=pDpRYmOWHXOfcXN/M/wwrwL6h9k2oxzaXYQpVu/QBWbM/ACkRoCTx/j64mLettlBGCUN
+	 xe0cYfhdXJwq91uO6K0COocjtZ6OOFpLCSnM3jOCd+HTIrt+jzDWDtSPyxO7aab0Buvdy
+	 FdMDmUjmggecRRDKy4F8C6bXo/tUtJiXzbRlkd+u5XlpQJ4ocUALWqr74Kghj7Vh/Vexs
+	 DWjmt+5xNKkU6aeBxyKstEpFb+LOVPp2zGRA3keYm9UqkcVGmZQE2Isr+lfCrk7zVslQX
+	 0m6NHPXd7FufuYjzTxw1EPKDwf0puqhxs4UTyEt/3ttc+b0qamd7rBA9eYEKT8jvP2Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797627606;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Dtmmu9o5YGUWJp/L9x3LU737kI1MTiP/20AlDSG+rFE=;
-	b=wK5d7iYG+lJc63dtbtAwIhJEV3dLRtpDROe3BfoRrINYGrZLJKOCFYHoU1nOJtUU2gl2
-	 gZ/JOWoFCHsyJsdDm01wuBjHuFxcnHTZuPrpqSPEsQHtOFUXyjgV2hhQ9WvyEtr2a/91B
-	 hpMdKTssLW5GAFidF+/ghlYE4rrztnDeFSQnDDID1CT6Fx4rZFJOXB7+NDBzyuvlmIofe
-	 sdRumw0BiM3mprYs/wAGc8IP2r1HSoPx/uhgA/6M7Dr406u0r5gorJ8yzFL8EwnZk0lil
-	 S1aAEcDTPLoueLaDmNKu9YLAHK3CMudifkIxH2YIXq60iqY0ZAsOpOgn17Z0gnXvShg==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=FGyXhMb3CdzwaPoglRzaUt4VV6ZiK3pCo5O2HHeGXjI=;
+	b=iLxpKs9B7MYYtfoaFx5k8BP/rQVMOEF3NNefwSn895T7R6OR3I7TbyU56s0CwY8KCTUo
+	 c/u/cNJJohCr4rdMIq43G0rb5blmfmsh7ftAptuJV1NZJJH40zSy+ZJyo/vzsHAF8Yq4c
+	 YVstYsn0z8iBqAkKUqOUvynbxr858st3XmMx/bdx8hjqe1JA1XBhuX5Ok3lDv0CR4VAAP
+	 RPK3Xba1twPRkTkY1cCEWEbnxDW7ZqI0T5NY+tp9x5sNU9/K577hSV3IBvjXDFIk9wmkZ
+	 7Ic10rymdZPN/IB4Fof0F402YPKoofNUNR/wvzU85rSuIafVOva6AG64P5qvAWk/Q4w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 519281F000DB;
-	Fri, 18 Dec 2026 21:00:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DE5E81F000DA;
+	Fri, 18 Dec 2026 21:00:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797627606;
-	bh=Dtmmu9o5YGUWJp/L9x3LU737kI1MTiP/20AlDSG+rFE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Qa/gwX6riTTVHn2eOVbA5SqpqxqPZprWQoYEOIyH/Nh2hZwaLKLjSgjUmc9t3exI6
-	 GDgl6LgPi3SjUrCzuByPUP8DD+X8F6wUhB5LGJRICs0nxCvDlDI1zN8rqUMi4x02HE
-	 UKbDQDFBpCEQ/RiV9xFnUITGhYITLRdzP9xn+c7fRWv82a+zE8DIvUm+/PTol2fs0m
-	 00mv7BMwDqKdlsQ0V5t8Rgy0HHWWs/gJ2fnoNTMHJ0V6UYq0OSLGyO5m50IltYCIUp
-	 eSiMiZjbrCyylBQLzxmwurzIZcnZuGHwpQ6U5l2tRS+2uUIsnrNDH52QwQvs/s5+gY
-	 j+dfPtoFOq7Tg==
+	bh=FGyXhMb3CdzwaPoglRzaUt4VV6ZiK3pCo5O2HHeGXjI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=gWWKrV0epLVy6oxMs1NotSrXZo9aSvi0bB2ajXItGJPvkMFxQBW0y48W0D09aFF5i
+	 gf4oAHygNxicrtf9tV4eWtpZEf+sm0vUtyPjZIcR/qKfKMDeSbDiZgTrBBOwChmu+h
+	 StfoKuNuZV1S78xf9+n/m5ZUDx1I8/T5FkmnEAp1LeP7sP0tXPyPzHmqHTCCVFw8jq
+	 kCek53NYyor/+ziMccBFTcVwUqzOjqN6PC0MfDZcaTqCC+GpuYDTCyxp2vJL2Dlw+Q
+	 EBvG+cegRrYXkrnNrdgwDQlPdER5ofsWCIObNukW3N7HcR3yrr8u4YWO2H4JPHEYnt
+	 Cpk2BC1LAoASw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D3018554C7;
+	by lkml.kernel.org (Postfix) with ESMTP id 6AE13554D7;
 	Fri, 18 Dec 2026 21:00:05 +0000 (UTC)
 From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
-Date: Fri, 18 Dec 2026 23:00:03 +0200
-Subject: [PATCH v3 1/3] KVM: x86: Bail from the WRMSR fastpath if the local
- APIC isn't in-kernel
+Subject: [PATCH v3 0/3] KVM: x86: Define when MSR_IA32_TSC_DEADLINE can be
+ filtered
+Date: Fri, 18 Dec 2026 23:00:02 +0200
+Message-Id: <20261218-kvm-msr-filter-fastpath-v3-0-6ad3cd764325@ahmedabdelfattah.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,73 +85,106 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-kvm-msr-filter-fastpath-v3-1-6ad3cd764325@ahmedabdelfattah.dev>
-References: <20261218-kvm-msr-filter-fastpath-v3-0-6ad3cd764325@ahmedabdelfattah.dev>
-In-Reply-To: <20261218-kvm-msr-filter-fastpath-v3-0-6ad3cd764325@ahmedabdelfattah.dev>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQrCMBBFryJZO9KJtrWuvIe4mCRTE7VVkhgU6
+ d1NK4KbroYHf957i8DecRC7xVt4Ti64W59hvVwIbak/MTiTWchCViixgkvqoAseWneNnA+FeKd
+ oQSvZsCmrhtcs8vfdc+uek/lw/HJ4qDPrOOrGhXUh3vxrSiccd79KPVtJCAUUqkbCLclNo/ZkO
+ zakDF9bipHsynASYzDJf+V2XikBQZe1QdLZbHBGOQzDB20NCWwuAQAA
+X-Change-ID: 20261216-kvm-msr-filter-fastpath-cb29ed569e3e
 To: Sean Christopherson <seanjc@google.com>, 
  Paolo Bonzini <pbonzini@redhat.com>
 Cc: Alexander Graf <graf@amazon.com>, kvm@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Sashiko Bot <sashiko-bot@kernel.org>, 
  Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797627604; l=1836;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797627604; l=3702;
  i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
- bh=hFITCnPXs9tlIXEzWS8EwJzSkKP3R7szKWx6I2bbAy8=;
- b=gQrCy8fzmQR+wRWFbXxgASJJDDsh6gWE6HAhAEWfAEp9PhATk2zmykiGPhhWl7vxuYiI23o0H
- Lq3U4/P8bsmDgfRgSPco4sc24Hrs9tTxeH7+HZkeSUhIXbF5pbVgQwb
+ bh=K6poBXFLjEUGENNqWEl/edxeCoR2CWIywenK+GQreJw=;
+ b=724lGx1ZraeNP/0yceweIunn32F5/oxiR3Vzr7heVl6wmLd3POxKPjxWibFgxQ0N2LwsnrHWH
+ glBtWWetyY3Ddedp9WEnRX6iwGmCh8k1MltbOiOcC69lZ9tX9XA5lQK
 X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
  pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
 X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
  auth_id=1438
 X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 Reply-To: me@ahmedabdelfattah.dev
-Content-Transfer-Encoding: 7bit
 
-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+KVM handles guest writes to MSR_IA32_TSC_DEADLINE in the WRMSR fastpath,
+which doesn't consult the userspace MSR filter, so a filter that denies
+writes to the MSR is ignored.
 
-Bail from the WRMSR fastpath if the local APIC isn't emulated in-kernel,
-as there is nothing for the fastpath to do without one: both MSRs that
-it handles, the x2APIC ICR and MSR_IA32_TSC_DEADLINE, belong to the
-local APIC.  Today only the x2APIC ICR case checks for an in-kernel
-local APIC.
+Per Sean's feedback on v1 [1], don't check the filter in the fastpath,
+and instead document that the MSR can't be filtered if the local APIC is
+in-kernel and TSC deadline mode is advertised to the guest (patch 3,
+the patch from v2).
 
-Without one, kvm_set_lapic_tscdeadline_msr() drops the write to
-MSR_IA32_TSC_DEADLINE, but the fastpath still skips the instruction
-without consulting the userspace MSR filter.  A filter that denies
-writes to the MSR is thus ignored: the guest doesn't get a #GP, and a
-VMM that emulates the local APIC in userspace can't intercept the write
-to emulate the TSC deadline timer.
+Sashiko pointed out [2] that the fastpath ignores the filter outside of
+that configuration as well, where KVM drops the write: with a userspace
+local APIC, and when TSC deadline mode isn't advertised.  Patch 1 is
+Sean's fix for the former [3], with the comment touched up, and patch 2
+handles the latter.
 
-Fixes: 1a155254ff93 ("KVM: x86: Introduce MSR filtering")
-Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-277968@kernel.org
-Suggested-by: Sean Christopherson <seanjc@google.com>
-Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+Sean, patch 2 is the one thing here that you didn't ask for.  If you'd
+rather not check guest CPUID in the fastpath, the alternative is to drop
+it along with the "TSC deadline mode is advertised" condition in patch 3.
+
+Tested on an Intel Core i7-7700HQ (Kaby Lake, no APICv), with the
+patched kernel running in a KVM guest and the tests running inside it,
+i.e. with KVM on nested VMX.  A throwaway selftest that denies writes to
+MSR_IA32_TSC_DEADLINE, with and without KVM_MSR_EXIT_REASON_FILTER, and
+has the guest write the MSR, shows whether the filter is honored:
+
+  local APIC   TSC deadline      base   patch 1   patches 1+2
+  userspace    not advertised    no     yes       yes
+  userspace    advertised        no     yes       yes
+  in-kernel    not advertised    no     no        yes
+  in-kernel    advertised        no     no        no
+
+I left the test out, as the selftests library always creates an
+in-kernel irqchip for x86 VMs.  I can add a way around that and send the
+test if you want it.
+
+The x86 KVM selftests, built from kvm-x86/next, and kvm-unit-tests (with
+kvm.force_emulation_prefix=1) give the same results with and without the
+series.  On this setup, vmx_preemption_timer_test and kvm-unit-tests'
+vmx fail intermittently and vmx_vmcs_shadow_test times out, with and
+without the series.  Also built with KVM_INTEL=m, KVM_AMD=m and
+KVM_WERROR=y, plus KVM_SMM, KVM_XEN and KVM_HYPERV.  Not tested on AMD,
+but the fastpath is common code.
+
+[1] https://lore.kernel.org/all/ayPosHeWqK0erOzy@seanjc-mac.roam.internal
+[2] https://lore.kernel.org/all/sashiko-outbox-277968@kernel.org
+[3] https://lore.kernel.org/all/ayVQ5YckJPW_ubAT@seanjc-mac.roam.internal
+
 ---
- arch/x86/kvm/msrs.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Changes in v3:
+- Bail from the WRMSR fastpath if the local APIC isn't in-kernel (new
+  patch 1, from Sean). [Sashiko]
+- Handle TSC deadline writes in the fastpath only if TSC deadline mode
+  is advertised to the guest (new patch 2). [Sashiko]
+- Adjust the changelog of the documentation patch to the above.
+- Link to v2: https://patch.msgid.link/20261218-kvm-msr-filter-fastpath-v2-1-c57d1ac0b7d1@ahmedabdelfattah.dev
 
-diff --git a/arch/x86/kvm/msrs.c b/arch/x86/kvm/msrs.c
-index c58889cf36f5..ab5307682c4f 100644
---- a/arch/x86/kvm/msrs.c
-+++ b/arch/x86/kvm/msrs.c
-@@ -927,9 +927,13 @@ static fastpath_t __handle_fastpath_wrmsr(struct kvm_vcpu *vcpu, u32 msr, u64 da
- 	if (!kvm_pmu_is_fastpath_emulation_allowed(vcpu))
- 		return EXIT_FASTPATH_NONE;
- 
-+	/* All fastpath MSRs are contingent on an in-kernel local APIC. */
-+	if (!lapic_in_kernel(vcpu))
-+		return EXIT_FASTPATH_NONE;
-+
- 	switch (msr) {
- 	case APIC_BASE_MSR + (APIC_ICR >> 4):
--		if (!lapic_in_kernel(vcpu) || !apic_x2apic_mode(vcpu->arch.apic) ||
-+		if (!apic_x2apic_mode(vcpu->arch.apic) ||
- 		    kvm_x2apic_icr_write_fast(vcpu->arch.apic, data))
- 			return EXIT_FASTPATH_NONE;
- 		break;
+Changes in v2:
+- Drop the fastpath change and its selftest, and document the
+  restriction instead, as suggested by Sean.
+- Link to v1: https://patch.msgid.link/20261217-kvm-msr-filter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev
 
--- 
-2.55.0
+---
+Ahmed Abdelfattah (3):
+      KVM: x86: Bail from the WRMSR fastpath if the local APIC isn't in-kernel
+      KVM: x86: Handle TSC deadline writes in the fastpath only if advertised
+      KVM: x86: Document that MSR_IA32_TSC_DEADLINE can't always be filtered
+
+ Documentation/virt/kvm/api.rst | 4 ++++
+ arch/x86/kvm/msrs.c            | 9 ++++++++-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+---
+base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
+change-id: 20261216-kvm-msr-filter-fastpath-cb29ed569e3e
+
+Best regards,
+--  
+Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 
 
