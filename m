@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797557981;
-	b=1ht3kXdbcJ/CKf9UzNKsR6XUo6RQQ+iEY05Na2y8H7AhxhMzq01l196iHkc/xDH6zEf4
-	 H6/g9X9BChXO7vS4KTk1bZVrAbUpp9vXLJKhBWmeoFaC8nZrHSIIh7AQ6TtkK2AemMlVa
-	 tAvbMfH7kXYEv9B/xBOLQEPUxGCWbXOKCHTN3dzTbr3T56NNttFPi4JnpFCxAHJi+vrt6
-	 x9tA8eDFo4xogkSaro9FD09oLw1t4VSJvTzQ/oHuDpT29bJd7k/x+3J4N+wPMMsKglNVI
-	 yxdLfQczPWe9i51cLcDUwWCToUxFwtqx3ZLDw3cya4ttiJblZD6IJU2FLQq1qqCqCUA==
+	t=1797558072;
+	b=icCgyYC8lHpfQYYqI1xxFdQI+nqwsKcs32/8p5funG/mEUOr6GfTYSrVvaKzwE3zspK4
+	 Jt9PAnaETbUkmG42e89JZjSgWAWVhXWy2wvLS1yDLqTUgKiTjzdLKUft3lpU2eK3Q4Xmw
+	 ojIRXh4BgNCG7Bwv/lACcwXeZF2UkJoGtcF0TjpiYD7bP3hZKMTVgecDmBMiGQ9yCxHPz
+	 CJDEufoL2lnTh0CIbor4q8z1T7zuO1rzdAaL8dIwt2WMSNT7uw/beI50GOzH6WoWaIiow
+	 e6aJaZ4YKXNXQR4hEZ6kkU6sVrIOkQla/thyxeTWLnfWhr+W3XzuwoFIYPtvsaIWsIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797557981;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UUdKTf/h0iBFs+B0Gtgv+leTeIAZNeFJHz8QXkdh5q0=;
-	b=WLsr5DClw3cUwoVxfaAe5UK63hX6a/Jp3Hgx+EV7sF+oEm1kTjmWoUWVsXpxIUcyprHr
-	 LD8E6GJq5qEA5XNCdy0Wouhe5ztdc/c9mdwegkHSgWbWUMyvqxwvw3SbZCb9z5SuYfUWu
-	 amxpiLn77T8rSjknWCoYv+blwgMeCzccCXZ0vXYtFAUAh3+Ze1Bevv/hv9ob8ZLChHwLE
-	 LmpCmrRNo+CNZbguHY7RE0bWW8mFTpGKX+1NzqRDkuHvQAErWt0V33AVEysyyQj49jNrZ
-	 UKghGxETYaaxfbF5Ri1BSyIOv58VlV9Y2EXF8+0HGAxRXatOr+JTQw59jV8I6ghd39g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558072;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=fyu2p56bP55JOd7FFaRj8x/a83wf7S73lDcearITwaU=;
+	b=XTZYFQNzbpeSKOAo50mBaQnjsBDyAQcjgbf65EiOHHVbeaggka1UROfFmNcAJj48MX7e
+	 iN3cRl7Rr0Q05Vky46mgkCSTIkgDYoRd71LQRa37WCDNilmSEGihzE3bECFpPrgio9SMi
+	 F0hHzXDjxKy4HG4rpIJPxqDwJbAW6gC9Ns/MyBKh7bdE4PkanQAjIZQQMxMBSxY4KsoBd
+	 1xEa8EV+sliHVAxxKLfkrJ4u0XDt8IZteSO0FsNHse2aA2Yfu2AFz3MGaIHCAd6pAPfou
+	 HuPIrTvgiVGrnM8XdODL3HKF6aWOSZmBjowxTrBx0S6+N1NqQE45VHtE8ys7JqNbPSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXhLeYTn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cTO+DCJe;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A90C606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE5D2606A31D;
+	Fri, 18 Dec 2026 01:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE5D2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXhLeYTn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C137D1F000D9;
-	Fri, 18 Dec 2026 01:39:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797557981;
-	bh=UUdKTf/h0iBFs+B0Gtgv+leTeIAZNeFJHz8QXkdh5q0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dXhLeYTnGpvq9O15we0kO8KXSq3wFbe/0fcytn3CLwXNsZyuxFYLwdVa/QDECxm1I
-	 kCFH1B+bUGWv21F68i+Xr2dzZ9JmOkTOhwr1M22mDtOubjtw/xi/RVRcSR/YdH44+d
-	 rutgwf/L2lPizYYEeGRhikTuyMSTXs2BfBJNaPRa7IXQs53oXW2USaYG5XOQuiyGKm
-	 C3HQ6cWeNFxh4Cjp1rfxjMGy/yJd4yLsFYzLTIy3+uJjl4S+HWVN9RuJcAsSLSaXCS
-	 yVjLcmyIWws7LoMVbgOKswLKAlFKs7AGPRPkWsva8Z200hKIyCMTbcoa1ge4Aimd1s
-	 3qAQZXwPWvyJQ==
-From: SJ Park <sj@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: SJ Park <sj@kernel.org>,
-	akpm@linux-foundation.org,
-	david@kernel.org,
-	hao.ge@linux.dev,
-	dennis@kernel.org,
-	abhishekbapat@google.com,
-	souravpanda@google.com,
-	tatashin@google.com,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] mm/percpu: move need_pcpuobj_ext() and clean up obj_exts ifdefs
-Date: Thu, 17 Dec 2026 17:39:32 -0800
-Message-ID: <20261218013933.181643-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217164853.3671152-2-surenb@google.com>
-References: 
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cTO+DCJe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=fy
+	u2p56bP55JOd7FFaRj8x/a83wf7S73lDcearITwaU=; b=cTO+DCJeiHHMk28Zk/
+	JH0G9jrhK8U7tB+pMRQii33gvMjWGm/BLhGV3NK1ZLkFroL9Df2i/x3VqZoDlKCT
+	4ggaBDFIwz6Q5If7nWtqneapBynRYdDbNv3982O0GqLNSH8uOsGjX9WCTlowb8Y3
+	W1yavrtO8Hg5maKzv3cX6bkVU=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAX9A_zjiRrfzoDPg--.55281S2;
+	Fri, 18 Dec 2026 09:40:16 +0800 (CST)
+From: XinCheng Wang <guomin16600@163.com>
+To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Liu Haijun <haijun.liu@mediatek.com>,
+	Ricardo Martinez <ricardo.martinez@linux.intel.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Shuo Qin <23159100078@stu.xidian.edu.cn>
+Subject: [PATCH] net: wwan: t7xx: Serialize FSM notifier callbacks with unregistration
+Date: Fri, 18 Dec 2026 09:38:57 +0800
+Message-Id: <20261218013857.65431-1-guomin16600@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,27 +73,117 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wAX9A_zjiRrfzoDPg--.55281S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw1xGF47GFyfAry7Wr15Jwb_yoWrZF1fpa
+	95Ga9YgFZ5Z34UWa1jqF4I9F1UW3yqgF17Wry8t34rArsFvr9xG3ykAry5JFWrtr9rWrsx
+	Zw4YqrnxAayUCw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjwZ7UUUUU=
+X-CM-SenderInfo: 5jxrzxbqrwliqq6rljoofrz/xtbC7ADHjWskjwDSTgAA36
 
-On Thu, 17 Dec 2026 08:48:52 -0800 Suren Baghdasaryan <surenb@google.com> wrote:
+QEMU Q35 fuzzing triggered a fault in fsm_state_notify() during modem
+shutdown. If the PRE_STOP wait times out, t7xx_md_exit() can unregister
+the CCMNI notifier while the FSM thread drops notifier_lock to run its
+callback. The next iteration then follows the poisoned next pointer.
 
-> need_pcpuobj_ext() has no users outside of mm/percpu.c, so move it
-> there from mm/percpu-internal.h.
-> 
-> While at it, wrap obj_exts initialization, allocation and freeing into
-> helpers with stubs for !NEED_PCPUOBJ_EXT, to remove the ifdefs from
-> pcpu_alloc_first_chunk(), pcpu_alloc_chunk() and pcpu_free_chunk().
-> 
-> No functional change intended.
+Hold a mutex across the list walk and callbacks so unregister waits
+for both to finish. All callers run in task context and the CCMNI
+callback can sleep without modifying the notifier list. Codex helped
+analyze the logs and draft the fix. Testing was limited to x86-64
+driver builds with W=1.
 
-Looks good to me.
+Fixes: 13e920d93e37 ("net: wwan: t7xx: Add core components")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: XinCheng Wang <guomin16600@163.com>
+---
+ drivers/net/wwan/t7xx/t7xx_state_monitor.c | 20 +++++++-------------
+ drivers/net/wwan/t7xx/t7xx_state_monitor.h |  3 ++-
+ 2 files changed, 9 insertions(+), 14 deletions(-)
 
-> 
-> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+diff --git a/drivers/net/wwan/t7xx/t7xx_state_monitor.c b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
+index 091d7cabd630f2b4607ceefb8fb43a2b0e29bd78..7c1dbd0db136f29ae120f4509e8d69eb7f0316c4 100644
+--- a/drivers/net/wwan/t7xx/t7xx_state_monitor.c
++++ b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
+@@ -57,42 +57,36 @@
+ void t7xx_fsm_notifier_register(struct t7xx_modem *md, struct t7xx_fsm_notifier *notifier)
+ {
+ 	struct t7xx_fsm_ctl *ctl = md->fsm_ctl;
+-	unsigned long flags;
+ 
+-	spin_lock_irqsave(&ctl->notifier_lock, flags);
++	mutex_lock(&ctl->notifier_lock);
+ 	list_add_tail(&notifier->entry, &ctl->notifier_list);
+-	spin_unlock_irqrestore(&ctl->notifier_lock, flags);
++	mutex_unlock(&ctl->notifier_lock);
+ }
+ 
+ void t7xx_fsm_notifier_unregister(struct t7xx_modem *md, struct t7xx_fsm_notifier *notifier)
+ {
+ 	struct t7xx_fsm_notifier *notifier_cur, *notifier_next;
+ 	struct t7xx_fsm_ctl *ctl = md->fsm_ctl;
+-	unsigned long flags;
+ 
+-	spin_lock_irqsave(&ctl->notifier_lock, flags);
++	mutex_lock(&ctl->notifier_lock);
+ 	list_for_each_entry_safe(notifier_cur, notifier_next, &ctl->notifier_list, entry) {
+ 		if (notifier_cur == notifier)
+ 			list_del(&notifier->entry);
+ 	}
+-	spin_unlock_irqrestore(&ctl->notifier_lock, flags);
++	mutex_unlock(&ctl->notifier_lock);
+ }
+ 
+ static void fsm_state_notify(struct t7xx_modem *md, enum md_state state)
+ {
+ 	struct t7xx_fsm_ctl *ctl = md->fsm_ctl;
+ 	struct t7xx_fsm_notifier *notifier;
+-	unsigned long flags;
+ 
+-	spin_lock_irqsave(&ctl->notifier_lock, flags);
++	mutex_lock(&ctl->notifier_lock);
+ 	list_for_each_entry(notifier, &ctl->notifier_list, entry) {
+-		spin_unlock_irqrestore(&ctl->notifier_lock, flags);
+ 		if (notifier->notifier_fn)
+ 			notifier->notifier_fn(state, notifier->data);
+-
+-		spin_lock_irqsave(&ctl->notifier_lock, flags);
+ 	}
+-	spin_unlock_irqrestore(&ctl->notifier_lock, flags);
++	mutex_unlock(&ctl->notifier_lock);
+ }
+ 
+ void t7xx_fsm_broadcast_state(struct t7xx_fsm_ctl *ctl, enum md_state state)
+@@ -629,7 +623,7 @@ int t7xx_fsm_init(struct t7xx_modem *md)
+ 	spin_lock_init(&ctl->event_lock);
+ 	spin_lock_init(&ctl->command_lock);
+ 	ctl->exp_flg = false;
+-	spin_lock_init(&ctl->notifier_lock);
++	mutex_init(&ctl->notifier_lock);
+ 
+ 	ctl->fsm_thread = kthread_run(fsm_main_thread, ctl, "t7xx_fsm");
+ 	return PTR_ERR_OR_ZERO(ctl->fsm_thread);
+diff --git a/drivers/net/wwan/t7xx/t7xx_state_monitor.h b/drivers/net/wwan/t7xx/t7xx_state_monitor.h
+index 6e0601bb752e51cdfc348e443a91c338964ccb0b..60480e168f5d7d30d4ffd83b48f283b91f7446ea 100644
+--- a/drivers/net/wwan/t7xx/t7xx_state_monitor.h
++++ b/drivers/net/wwan/t7xx/t7xx_state_monitor.h
+@@ -18,6 +18,7 @@
+ #define __T7XX_MONITOR_H__
+ 
+ #include <linux/bits.h>
++#include <linux/mutex.h>
+ #include <linux/sched.h>
+ #include <linux/spinlock.h>
+ #include <linux/types.h>
+@@ -94,7 +95,7 @@ struct t7xx_fsm_ctl {
+ 	spinlock_t		command_lock;		/* Protects command queue */
+ 	struct task_struct	*fsm_thread;
+ 	bool			exp_flg;
+-	spinlock_t		notifier_lock;		/* Protects notifier list */
++	struct mutex		notifier_lock;		/* Protects list and callbacks */
+ 	struct list_head	notifier_list;
+ 	u32			status;			/* Device boot stage */
+ };
+-- 
+2.34.1
 
-Reviewed-by: SJ Park <sj@kernel.org>
-
-
-Thanks,
-SJ
-
-[...]
