@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598705;
-	b=dGl/Ho1R28styBlfdk/oouROXLvEwRyYEaI/GPLKBd94nkuM7Fw3r/yJVp+d/H5F3E+w
-	 8I9PLAhRQtjQ43BQ9kQIor7Lx+QJe0Ffl6ItxSdht8ImcYWn6vTGdGuWSIi/1XGYBMOL9
-	 sFouWj28kxtC3ADAMqbeGp/jQBQ4hPGXnpz+yrhhBm5/LxRRb/xoHBTlbi10frlP+cH6U
-	 pOP8ljexCjdMP9EwVLUYoyEuP1wnVeWRdzn/ZgFzMibAdE0dfAOe8obvUi5PsVFPd3cOn
-	 mgIgzY3EsWLaYVIzS/Tlfb1zL/vudhoFsUM47Avz1CmzUKtiNL2a0/FiONkfiVfGAsw==
+	t=1797598712;
+	b=al6WrEgfHUU9KjMgtoJi2qOVJYfEVCZ7MWyoAe68cTAAuLy4l6yuZMQW9Ac8HcXSuPiN
+	 cZhUq535OyNbSjLlgDTaSRHvb75A1O/w2N/x6a59n5Dhc9J1plJdxS9ivP2NOUwp1gTWI
+	 yeznnB3KCv4kFWfS78ie2Uil7EWIg7da8hg4FmJIMVp+crytasd4i6GV8Ts+Lh+Ht7TRp
+	 IO47YjsxdcwrPe2OP4RlCRy/scyxvFzHCsD3ebu1HlNv+f54LL++qNIg8oi/Wj+ZYxJrM
+	 NN37dm6udpXqwGg+8JHjITr1wh763AZrC4l67DaIC7odTR1gYaD+JU9jq2BiR34s1UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598705;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/f4fpdJeDLtdjCNnMNzIqLrWXdOKvqlcs3SaADNstyM=;
-	b=l5NS+dpaL5z8PBGNTp8wIsgZeVOMwvbPtMh+shNorSzzTt8JYZj2XyxQhUOqMGMDYaqi
-	 6uR0klf9UbIh5V8QuvF3nDD15QT2dnKtRTMvXjLyY49KWWOfKYroJRdafN8wQ74x9dIH9
-	 DADMFSXxcka1xWiQyAOAJHR7wmv2WbVPIvADRyND1t0LRmph43U3tZU+gkJe5TSInNSue
-	 NJTTl0ZzC7yxGm/NRncMRt8+pZlGKV4g1jI9oqn68AUELyzVxRxqUP6u5lzvwNzJLkrtQ
-	 lZef2P2YNtkiFkkFxFOZsGXRI1PszamhPGjZy3cgFtb+AXfpE7uiw4+HAd5NEIMC2fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598712;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=/+koXHcGUuzjf8dnt92N0PZnPJMYlRZhWGjMePKQeQk=;
+	b=W1k2HYhHloESoGTNmbJ20KXTo3FXSg/Wst2bd3BuBM5H8BvpZSe2M/Gt7gXaWCMJ7rKs
+	 1dLHuDqFg8+2+Gzt2c8yYwpV1VeQtkqdqkqJaKrSo1z4dfYSSLH2rNn90cp1CQ4qHN1ZO
+	 mKuYIdpkUWHHgLWmpQuAE6l2TxYmbx621CndA22vLWAIUaVJWiGOjibnRbwgs53LbBo3u
+	 IuyOpZVHh5BgAw/RWSEmYqbxADV23lMa7wSTjHmqbrMSVYVSQML5UWiFMKVFCFM6DezHn
+	 x4lZN95ryra4wAQ3YnO6v+JoCjRLwfvSC9Q+wSpm6Uul3CIU3Bqc/KsFt4dwp7lEidg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4fyxnBT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaqSjIpE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D2E606A68F;
-	Fri, 18 Dec 2026 12:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD9E60A3817;
+	Fri, 18 Dec 2026 12:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4fyxnBT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B6D1F000D9;
-	Fri, 18 Dec 2026 12:58:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaqSjIpE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E5101F00AC4;
+	Fri, 18 Dec 2026 12:58:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598705;
-	bh=/f4fpdJeDLtdjCNnMNzIqLrWXdOKvqlcs3SaADNstyM=;
-	h=From:Subject:Date:To:Cc;
-	b=S4fyxnBTvbdLUhrEPrrN2zrH7xe+cvC41IBijHjOEitOtlk4szudGq1BADZNirSml
-	 s3lAyvdXeTYSOaU+KB/3UaBaMEpKY3D+8pEQHB7+2sP4FBFWZMuH7noJTcpRT0tLgl
-	 /InT0PLskjJfqf8QHavg5pQaUQZuz7W23hultym1CnUJXzvkRUw8SNQTOKzR03u3nd
-	 e+Gte7To8IOAgF2sV5JBeLqDYjIa+m4wEyQBEVPsLafr6hj86T9ySPt+W6244W1iow
-	 tfAZQ/xtuDdmZQvyf6nq7yk4mHDEHXNhAM2bHTngd1mSO2Bvs/Xy/cnQN2KTfY4fbw
-	 NAq9fYYI7Q8BQ==
+	s=k20260515; t=1797598712;
+	bh=/+koXHcGUuzjf8dnt92N0PZnPJMYlRZhWGjMePKQeQk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=ZaqSjIpEi/nL2Uoq1R+CG5/4tUVRYtRxcKnlccCIHljJRL/9ez7GFxcWNYuA9fa9I
+	 NlvhQT8j+2141ggI0STctU/W7rTSs/W0uorxIbLLA6FqE7VPwypnl3Pcf2JsdYvnBw
+	 7TNHi33l1GOAiBX4CUyf12Au8G4rNf9aSnIYYy0m9C9t8zr/3qOp1na4cK1AbuYvCp
+	 xeYpy+QICtrVUTPBH6Rjbr9YkAFREJcyO+78sFFHAe/3PFi9rfaZOdCYFcDg3OGRO9
+	 qchWknlaWIn1W6vEvAhjgxTw8LpsSWbsr2eArrGNBz79vtikU0cdJlFTg9p3x1iHVs
+	 DErOzuns5Fy3A==
 From: Jeff Layton <jlayton@kernel.org>
-Subject: [PATCH v4 00/13] nfsd: a pile of bugfixes
-Date: Fri, 18 Dec 2026 07:58:05 -0500
-Message-Id: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
+Date: Fri, 18 Dec 2026 07:58:12 -0500
+Subject: [PATCH v4 07/13] nfsd: don't requeue a callback that
+ rpc_call_async() has released
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,148 +55,159 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XNywqDMBCF4VcJszYlk+iYuup7lC68TDW0aEkkb
- RHfvSgUlNLtge8/EwT2jgMUYgLP0QU39FCINBFQd2XfsnQNFAK00oQaM9nwndsxyOcomXKdsqE
- UuYREwMPz1b3W2PmSCOhcGAf/XtsRl/WboW0molTSUoZW5XVT6up0Y9/z/TD4FpZO1Fub76yWS
- pJVZJEQqeIfa/5bs/wai0dlSmOs2tl5nj9WR8s9HQEAAA==
-X-Change-ID: 20261215-delegts-wt-e6724e3641ea
+Message-Id: <20261218-delegts-wt-v4-7-850eb03f1667@kernel.org>
+References: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
+In-Reply-To: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
  Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
  Tom Talpey <tom@talpey.com>, Shuah Khan <shuah@kernel.org>
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6693; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=TRz7mX/PQETNRuYdFbY3jZFTOZErm98Kx94X3AueiHI=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJS3okn31VgRGtnrG0uY2JysdoUPclO67Lo8ij
- e51bSE4G9qJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUt6AAKCRAADmhBGVaC
- Fd8cD/wKvZO6Tu/2zV1oOKZa+0LUGnYN/t6MkZtRJ4IznQG+67Kd89jmElscnGi+XliZMIAeDdv
- R3pBRcxy2xMSZI4SH4G6ICeWtX3uQ2H1RG7AHz90gPYRVFe+mSIAP3uMJRVEcAwX14fDnMmpwxI
- og+Gm7Z5WXlBkFHjiuxogs4y5X1uz0vU7Fc4DVh47jxy445BAhcWgoRaT1/wxHfB9LaPzMNnUb1
- 0xTNbMu7SJ3ntzddWFoC/obtXFkK/8A4fUVWIS+TB2TOigT/mduwFIoibhPDLazZ5BBbVO6HNCr
- ev+ttVQD4mmmil0dszHNxxAnnp5nX+7voBXSyhzu9Qp2pQY+966JfJqcenoN17qbFtmsqq+XdV2
- uQtzKILJFFRx/dWv3muUpcqsqFdHjhSd2ak/JautU+ACdVRDFpL3azgof9Z9eePpUrnZDIdkM7O
- zwL9v8topEcnRgCbF887RKNZq8hpkvBoJjRz36jL/wqACwo0UKzhVekfoQARLtXWFF46lLoCqJh
- EB8ZNEIp/dvD0mhCRaSh6/Lm6cBWWk0gwkH/5pL8iJthwpMuYkRqLDwyZiJm9KhySK62R4ZHKtD
- +3RNJV0Yezv7WH84GEPm7hJIbA5RvWNr8fifZ/ct9bzDSsLDgeQiFajJnoPPpnhRSj2VXWKuqdI
- +ZTGeidZkdliSDg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5570; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=aVB2ku2vSErLYLitNtBS4RXJRR3qdc66U8R8Xxr3OuY=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJS3uSvod/hjjYASfKa2u05ASM3DwOHWsOMXjH
+ RPTFXdJtEGJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUt7gAKCRAADmhBGVaC
+ FeBaD/9fnB5zyBp8H9+3r57NYSj6eiyZ3efM28xNfJuFgHwobrZsivpVfNr2p22KD7N06kMhjPV
+ 8rxCL2etaXB4qAyuDTD9O5JyK3mTT5RvCsy5XqwSmGpylnSE+xIPATamk33eAd3lTr04Y1GelXv
+ mMwUvdOrwQZS2cz2yyj4/lpW6QTuNfmtqgbsJy6DPTSXRwQKqhvCcyQC9zuXPxsTuZxcq4URnOh
+ 6qeW8UqeXLMUIoHXV7JWAaON7ivDl8FuI68sHb4888zZVGmkxhZDbnh9Ez9gyad6Hhj0fGqDShB
+ fqw2gXAyL1rPfY1LLgEShxN7bxvKVMfQvcE698P58Ehx1ItNpSSeNUxBL0BRwibiN8FlaA4Rqdc
+ 0mzc8/hz3Tb8eECxCYSZaAm6S+kTZSnOeUgO7doM1DLnjkgIJNfqO8lCQNgGr63OUCRKPgkCxo0
+ TUdKohD70eZv4zduZfBonYOSwm8AdnfntlYujbyTY++KN8D7UDe/TG0F1DXKBZXY92br3wRGzj6
+ yPPBQACb1iQzWcLl4DtoqNPCjljE/C4exn1XISgrkgg1yR0qCalN/2mYLtHGFljWgQkdZvm5LtO
+ WM0APPkjmfVzAeyVgcK+p2QL7YuzNh+7TkU05qTB1+bM4isIg+xV0XJ09dInukroeVsfDG/lisA
+ wNJ7XZQh7SYgMVw==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-This is a pile of random bugfixes, mostly involving the delegated
-timestamp code.
+When rpc_call_async() fails, nfsd4_run_cb_work() sets
+NFSD4_CALLBACK_REQUEUE and queues the callback to run again. The only
+way rpc_call_async() can fail, though, is when rpc_new_task() can't
+allocate an rpc_task, and rpc_new_task() calls the ->rpc_release op
+before it returns. That allocation can really fail: in a workqueue
+worker it is made with __GFP_NORETRY, and the mempool fallback uses
+GFP_NOWAIT.
 
+For a normal callback, ->rpc_release is nfsd4_cb_release(). It finds
+REQUEUE clear, so it destroys the callback: it releases the slot,
+clears NFSD4_CALLBACK_RUNNING and calls cb_ops->release(), which for
+most callbacks puts the reference that kept the owning object (such as
+the delegation) alive. nfsd4_run_cb_work() then queues the callback
+again anyway. It runs again without RUNNING and without that
+reference, which can be a use-after-free and a second ->release(), and
+because RUNNING is clear, a new callback of the same kind can start
+while the old one still runs. For the CB_NULL probe,
+nfsd4_cb_probe_release() puts the cl_cb_inflight count, and the
+requeued probe puts it again when it completes. The count is then off
+by one, so nfsd4_shutdown_callback() can stop waiting too early or
+wait forever.
+
+Add an NFSD4_CALLBACK_NO_TASK flag. nfsd4_run_cb_work() sets it before
+it calls rpc_call_async(), and the ->rpc_call_done ops clear it. A task
+that rpc_call_async() creates always runs ->rpc_call_done before
+->rpc_release, so NO_TASK is still set at release time only if no task
+was created. In that case nfsd4_cb_release() sets REQUEUE and queues
+the callback, which keeps RUNNING and the reference and skips
+->prepare on the next run, as the requeue was meant to do. Other
+completion and restart paths do not change, because ->rpc_call_done
+clears NO_TASK before it does anything else.
+
+The probe can't use the flag: RUNNING keeps every other callback to one
+instance at a time, but more than one probe can be in flight on
+cl_cb_null, and an older probe's release could take a newer one's flag.
+The probe's release does nothing but put the inflight count, though, so
+when rpc_call_async() fails for a probe, nfsd4_run_cb_work() sends it
+again with nfsd4_run_cb(), under a new count.
+
+Fixes: ff383e8f94402 ("nfsd: handle errors from rpc_call_async()")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
-Changes in v4:
-- Frozen unlock: split into five patches: the up-front check, cached
-  file closing for an export, COPY cancelling, the finalizing enum, and
-  the revoke walkers (Chuck). The walkers now only trylock st_mutex
-  under freeze protection, and retry for up to about a second before
-  returning -EBUSY. On overlayfs an OPEN can hold st_mutex while it
-  waits for the upper filesystem to thaw (sashiko).
-- New patch: stop cancelled COPYs after dropping nfsd_mutex, so that a
-  freeze starting before kthread_stop() returns stalls only the task
-  doing the unlock; nfsd shutdown waits for them (Chuck).
-- Frozen unlock: document that lockd's deferred final fput() can still
-  make the task doing the unlock wait for a freeze that starts after
-  the check, without holding nfsd_mutex (Chuck).
-- Ordering: test FMODE_NOCMTIME again under flc_lock after marking, so
-  that a delegation granted in between can't hide a missed mark
-  (sashiko).
-- Recall before a plain time set: wait up to 30ms for the DELEGRETURN,
-  as nfsd_setattr() does, before returning NFS4ERR_DELAY; check for a
-  lease before the permission check, and recall only after the ACL is
-  converted; WRITE_ONCE() dl_time (sashiko).
-- Link to v3: https://lore.kernel.org/r/20261217-delegts-wt-v3-0-8381903a3380@kernel.org
+ fs/nfsd/nfs4callback.c | 35 +++++++++++++++++++++++++++++------
+ fs/nfsd/state.h        |  1 +
+ 2 files changed, 30 insertions(+), 6 deletions(-)
 
-Changes in v3:
-- Do I/O through the delegation's file: check under fi_lock that the
-  delegation is still hashed, so a WRITE can't use the file of one
-  granted since to another client (sashiko).
-- Ordering: mark again after every data change that finds
-  FMODE_NOCMTIME set, and set the times if finalizing cleared it in the
-  meantime; covers a delegation returned and another granted during a
-  WRITE (sashiko).
-- Stale holder time: replaced the lag with a recall, retitled "recall a
-  timestamp delegation before its holder's plain time set". A holder's
-  plain time set now recalls its timestamp delegation and gets
-  NFS4ERR_DELAY; the retry after DELEGRETURN applies with no delegation
-  left. This drops the v2 lag and the fixes to it. Recall only if the
-  set would be permitted, not for a SETATTR that also sets delegated
-  times, and only once per delegation (sashiko).
-- Count as modified: CLONE/COPY mark the delegation when they stamp,
-  found through the inode's leases, instead of before the operation
-  through the destination stateid (sashiko).
-- Link to v2: https://lore.kernel.org/r/20261217-delegts-wt-v2-0-6806816116be@kernel.org
+diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
+index ac65ba4c4b7d..24e89c3c2c6a 100644
+--- a/fs/nfsd/nfs4callback.c
++++ b/fs/nfsd/nfs4callback.c
+@@ -1687,6 +1687,7 @@ static void nfsd4_cb_done(struct rpc_task *task, void *calldata)
+ 	struct nfs4_client *clp = cb->cb_clp;
+ 
+ 	trace_nfsd_cb_rpc_done(clp);
++	clear_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags);
+ 
+ 	if (!clp->cl_minorversion) {
+ 		/*
+@@ -1735,6 +1736,9 @@ static void nfsd4_cb_release(void *calldata)
+ 
+ 	trace_nfsd_cb_rpc_release(cb->cb_clp);
+ 
++	/* No task was created, so ->prepare has run but nothing was sent */
++	if (test_and_clear_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags))
++		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
+ 	if (test_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags))
+ 		nfsd4_queue_cb(cb);
+ 	else
+@@ -1859,7 +1863,7 @@ nfsd4_run_cb_work(struct work_struct *work)
+ 		container_of(work, struct nfsd4_callback, cb_work);
+ 	struct nfs4_client *clp = cb->cb_clp;
+ 	struct rpc_clnt *clnt;
+-	int flags, ret;
++	int flags;
+ 
+ 	trace_nfsd_cb_start(clp);
+ 
+@@ -1895,12 +1899,31 @@ nfsd4_run_cb_work(struct work_struct *work)
+ 
+ 	cb->cb_msg.rpc_cred = clp->cl_cb_cred;
+ 	flags = clp->cl_minorversion ? RPC_TASK_NOCONNECT : RPC_TASK_SOFTCONN;
+-	ret = rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
+-			     cb->cb_ops ? &nfsd4_cb_ops : &nfsd4_cb_probe_ops, cb);
+-	if (ret != 0) {
+-		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
+-		nfsd4_queue_cb(cb);
++	/*
++	 * rpc_call_async() fails only when it can't allocate an rpc_task,
++	 * and it calls ->rpc_release before it returns.
++	 *
++	 * The probe's ->rpc_release only ends its inflight count, so send
++	 * the probe again under a new one. More than one probe can be in
++	 * flight on cl_cb_null, so it can't use NO_TASK: an older probe's
++	 * release could take a newer probe's flag.
++	 */
++	if (!cb->cb_ops) {
++		if (rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
++				   &nfsd4_cb_probe_ops, cb))
++			nfsd4_run_cb(cb);
++		return;
+ 	}
++	/*
++	 * Every task that is created runs ->rpc_call_done before
++	 * ->rpc_release, and that clears NO_TASK. A release that still
++	 * sees NO_TASK requeues the callback, so there's nothing left to
++	 * do here when the call fails. RUNNING keeps a callback with ops
++	 * to one instance at a time, so its flag is its own.
++	 */
++	set_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags);
++	rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
++		       &nfsd4_cb_ops, cb);
+ }
+ 
+ void nfsd4_init_cb(struct nfsd4_callback *cb, struct nfs4_client *clp,
+diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
+index 093be3223200..746ad0e1e740 100644
+--- a/fs/nfsd/state.h
++++ b/fs/nfsd/state.h
+@@ -107,6 +107,7 @@ struct nfsd4_callback {
+ #define NFSD4_CALLBACK_RUNNING		(0)
+ #define NFSD4_CALLBACK_WAKE		(1)
+ #define NFSD4_CALLBACK_REQUEUE		(2)
++#define NFSD4_CALLBACK_NO_TASK		(3)
+ 	unsigned long cb_flags;
+ 	const struct nfsd4_callback_ops *cb_ops;
+ 	struct work_struct cb_work;
 
-Changes in v2:
-- New patch: order the dl_written test after clearing FMODE_NOCMTIME,
-  ahead of the delegation-file I/O patch, so that ALLOCATE and
-  DEALLOCATE mark the delegation before they use its file (Chuck).
-  CLONE and COPY don't mark it, which would make DELEGRETURN overwrite
-  the times they stamp; they stamp if FMODE_NOCMTIME was set before or
-  after the change, and CLONE after a failure too (Chuck)
-- Frozen unlock: take freeze protection in the revoke walkers, before
-  each lookup and until the put, not under st_mutex (Chuck); finalize
-  delegated times under the revoker's freeze protection; don't cancel a
-  COPY whose other file is on a frozen filesystem
-- Delegation-file I/O: leave a directory delegation's file alone, so
-  READ and SEEK get NFS4ERR_ISDIR again (Chuck); READ_ONCE() f_mode
-- CB_GETATTR samples: issue under fi_lock alone, without deleg_lock
-  (Chuck); publish only successful, complete replies and drop the
-  ->finalize callback op; drop the REQUEUE test in ->done; choose each
-  reply's change attribute and size under fi_lock, so a waiter with an
-  older sample can't pair its size with a newer change attribute (Chuck)
-- Stale holder time: during the lag, ignore any holder time but the
-  set's, so a forward set can't be rolled back; mark the set in progress
-  before nfsd_setattr(); check the lag under inode_lock for a SETATTR of
-  delegated times too; keep the lag's end in 64-bit jiffies; clear
-  dl_written and mark the file modified on a successful plain mtime set,
-  so DELEGRETURN doesn't restamp a backward set after a write (Chuck)
-- Count as modified: ALLOCATE and DEALLOCATE are now marked by the
-  dl_written ordering patch; CLONE and COPY set ncf_file_modified
-  instead of dl_written (Chuck)
-- Selftest: run with LC_ALL=C; re-exec through bash and the resolved
-  path; restore LOCALIO only once the test has changed it; exit with
-  KSFT_SKIP if neither test got a timestamp delegation; fail the flushed
-  write test if the client's mtime didn't move with its write (Chuck)
-- Link to v1: https://lore.kernel.org/r/20261216-delegts-wt-v1-0-8651807cda2b@kernel.org
-
----
-Jeff Layton (13):
-      nfsd: refuse to unlock a frozen filesystem
-      nfsd: don't close an export's cached files while it's frozen
-      nfsd: don't cancel a COPY that waits for another filesystem's thaw
-      nfsd: let a delegation's revoker hold freeze protection for finalizing
-      nfsd: hold freeze protection while revoking each state
-      nfsd: stop cancelled COPYs after dropping nfsd_mutex
-      nfsd: don't requeue a callback that rpc_call_async() has released
-      nfsd: order the dl_written test after clearing FMODE_NOCMTIME
-      nfsd: do I/O under a delegation stateid through the delegation's file
-      nfsd: publish complete CB_GETATTR samples by generation
-      nfsd: recall a timestamp delegation before its holder's plain time set
-      nfsd: count a timestamp delegation the holder wrote through as modified
-      selftests/nfsd: test timestamp delegations as a local process sees them
-
- fs/nfsd/filecache.c                              |  18 +-
- fs/nfsd/filecache.h                              |   2 +-
- fs/nfsd/netns.h                                  |   2 +
- fs/nfsd/nfs4callback.c                           |  42 +-
- fs/nfsd/nfs4proc.c                               | 228 +++++++-
- fs/nfsd/nfs4state.c                              | 680 +++++++++++++++++++----
- fs/nfsd/nfs4xdr.c                                |  20 +-
- fs/nfsd/nfsctl.c                                 |  48 +-
- fs/nfsd/state.h                                  |  77 ++-
- tools/testing/selftests/nfsd/Makefile            |   3 +
- tools/testing/selftests/nfsd/config              |   5 +
- tools/testing/selftests/nfsd/nfsd_deleg_times.sh | 312 +++++++++++
- 12 files changed, 1269 insertions(+), 168 deletions(-)
----
-base-commit: 70b4a5412c602c818fd56003d094a852d819a629
-change-id: 20261215-delegts-wt-e6724e3641ea
-
-Best regards,
 -- 
-Jeff Layton <jlayton@kernel.org>
+2.56.1
 
