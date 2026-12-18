@@ -1,86 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599622;
-	b=O4DDFctBBfMuvicr2CLCKConp54P88p0zCPvWcoR4jSkwhwQJWxKxzwPadXNNVi+tcW+
-	 I2XzLj6I/EiXuJSdtDsktqx5sa0f0ZRP1BVG8tTueG+nwaXZkdcDuxGxm/HJ6aETBptHX
-	 dNp2n2chlU2+J6q4uTdoEmGOoIbLVMJRUrXu4uiJ+dWa/DggkeUpNSlZrLBCXDrk/fYWk
-	 tKXkGJ4eXF0bRLNvshv1WezEA5dZ2nRYU3A4PYKt1fxQ5ln9q8RgOpiUNAdP6BJE3FlBU
-	 1VHfYLUfnKZ4avLeRQ2SRW8MjmgM6Lt/Tu2m89U/xxkqQAxHgrx2hz6YZg75hGUzAIQ==
+	t=1797599629;
+	b=WwDGF5pUdKM64EM5nj0otYy/C9R42xzuVK7T6jv6RbOR0MrrWiXAPV7srdVYOfBGpaIB
+	 eK9SwivZenoiS0tolNF/a/yAw09nbbuP4hO8ugcya4BgT0EWJxM8w/y0L2/uPNN7Xgclq
+	 9Z2cLjXq/Uf6XkqekzVnpXHaa1xwmwZhdfLnMbP6rkjQnkt0joDq6iWhPzs9cwEwFtFoy
+	 HXIM8MgO2/x7IHfPc5nAYhVf9+Q/XZGjiSl/Xdz46YsKUQYxibs6/Enk/gtlpOuXcLdlC
+	 l8P6srYSjFnnX3ks4UDs3PGIa9QL3quUMK1YgUZNGXX6esubr3GJFLfhUhtg7i3l32g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599622;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599629;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=L8L7LxI2faaQ1obquex/hWhSmvhSu+iUnedSR8DF480=;
-	b=Ivuq09YDYh/jrbscVfE+3NSMTADeY2reUaX59Fj6yiV0NJul2PGU9X4EYjHcYCebv0Py
-	 mG4FmXc9p+Nws3MUgxH6bNwHdyqfPMK76db2py1K84TQrTyo5+dqjTdZXviMKBlqdUlNs
-	 0cDBR/wD8gfWhgJe3Lz0SimluDYOQT8H8+CU63grKU4ERLNmETImDoEjnqeZtRIqRsT68
-	 rBecYYCTEI4QFvZ+ciqhLOo2Xam/Z5vOhCb1awr7PE8oW8kCmxbtC2ztY9Oa5C7nA3Rn0
-	 4AiKqGQOqlDjktMYt1q+QM7i7G05ZAnsm8hR5SVkxNpr8ZZLuZvuj0b92/hy1cJzjJw==
+	bh=4UVVuUmAh/ou0db1BkXHjGDb7cHpLNgfgbbuc2f5JAI=;
+	b=u/kMtInqd/fHLRNCosKY+NvZEvYDgDrUBPZxoaeYOLPfMkRjajwWMjXUXX5vpOVhGMlg
+	 0fnj6XaivtXTphcV5cE7z1Pwn190AlkcXrRxFP7gJfvZd+epDuBIOzt9+1YzJrdRRPT6i
+	 vPjIXtyNOdvR6mCMORkaaiztLCQxldJMtD85hceyd9NZNkMeHFDYdB6XDrGH03wUiDr3q
+	 9razqosgQ1kaE5w/cmWJJUXhexbt4phQQyh77S96bBK77K3lqQKvNl0gcTCeUTX4xNl+B
+	 B0facxPj8Uo0G7ly5ZEpdkfzEFtJG1kYaZ4rJPklHmCPulr20ZMzf4hJZ/tL3Sa7E1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ov1dGnqP;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246B1606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:13:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 246B1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L3mfSuzJ;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61BC2606A333
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:13:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61BC2606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ov1dGnqP
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1582037f8f.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:13:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797599620; x=1798204420; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L8L7LxI2faaQ1obquex/hWhSmvhSu+iUnedSR8DF480=;
-        b=Ov1dGnqPbRTy/KhpzG0u9iH4C85UHnN/oFCyVDVjmSTTINq3J4I1HjlqnI5bXe6569
-         cte9JH9V+FRC1+i9xq6F0ZHZxSvOJoynMZr6YukyYY4Kb22sPjnqmgb5wtsEF0QkQj1c
-         iqOwqQvaK4HyeMCdQd89XYNYZDpti2N7FCzFdEzkOI22Wmv5mTHYa7ybJua93r9KkWjt
-         a5m/n1Oj3DeV8HdGJeTEwYm3+jjFbBPI+xfg3dLTp1QExuwBoM5aljvIZer7qQCDM7XW
-         Tyzpz0x8xejkAuv5swWFk3Js45N1An3Ee6ZJwDYbMTd8YpY30S8ea1KshSeY06FTlLYC
-         PQKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797599620; x=1798204420;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L8L7LxI2faaQ1obquex/hWhSmvhSu+iUnedSR8DF480=;
-        b=EcRp3FEW2E7Gu+/R15mJdVGU1okUEML/wCxjB0HOINpUx/DxTNc8IdTxIVrq8JMp0H
-         KL/uWqx7pU9MpVM7ATa8TuZpcxSr6tJaPou5g5bDioeN2O/YaA3rXFfUQg5vyU8KCP06
-         xa6u6Ge6YestUfeVdZapHUQgoXj3+LZuJyJEr3HrGRPHQCg1fnLXz3J7mJn2o2+aZ11e
-         6fbYCaZAUMAcmxO5HWIXw62e2NnE6JbD6Vv/ymf2CKq2nqAcDKpjbQh4/DHlaGwOY5Vu
-         lMiSTHi6jpdgrgDzlvZNUgy9K96k71qEUWiQWbhpReuUo8fYaLVJj5mRzsSEZxEGF5J1
-         5DBg==
-X-Forwarded-Encrypted: i=1; AL+hErEywAPTqCbVoVfEWK4K1GPkyQR7RhcGTtA7IS24uNSaKq2s0vn6OIBsz8I+gPITn0+cBcFuHpZLvgRI7yM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8yMIqSb3AsV/PjxS2LyowjVXVpYaJrR/nKuoD2FJu5ZMB//OR
-	OOGdOq1i/yaNEtcRhRcdd1jcyvJhfAQAW/cU48X+UpwQ8rsPK6BUJQx+5VnlaIIAERE=
-X-Gm-Gg: AZFdTZcVgXvKGyREIWfpxYSzx1AWUVaoPT6W4N7PEYTLajIYLLOCI7xT2K4UaoOfZqu
-	7BVbqTE4YLLp5/1hQo+FcL/07nuE2v6gVm05Sl2yTudlkbzaq+5Sa/LA8nTj8KzTrQa7gIzhltb
-	nnRadU1GmUVRmmcS7Ackqf2R0dZpKRVQspUQSUE+vljyGcU2odEtD4NgZvhWRckDwpbU9XyAlj4
-	tjHx2BvI+yU1ilp6aHcTnVJa8r7FO3CXxAMrBoRyZ3e1Md3TTk6iZdDK856fM0yHXlhuEp4QqYH
-	rxqKRYa9XjvaZI76y7ooB0BcoSMraxAcJMALI+V0ZzNCXPKDp2cRhn/M5NqfLtGNRhRqFkAMa5m
-	cGUEThumBjKKuSSPwmt4qLdN+eLDx2qfeia+MMYbiYhBglwqFgMKncy1M74jEyROtMXPMXFZ/8u
-	rfuVHQUPoD6T6DUehvXjC1lurtyrYrrclyqQiXUuw5r2TJU0o+yxAvaDuZQ92y/cmWzldcPI3xy
-	3hH7QVxHqZ/rj+dIXeBHH0rTb51wnGfjnSYvNUHEf/QC5MHcwc5G0wf0hNQduRyMcAmZ9OUX9PT
-	Uq2P9gVyk3ewVa0KYp+Szg84jVBAWypyHm9VIWbK33uIjITS7tP3L3QRo+/enw==
-X-Received: by 2002:a5d:5d0c:0:b0:4ab:f5b0:a7f9 with SMTP id ffacd0b85a97d-4ed6e066f05mr3096260f8f.4.1797599620367;
-        Fri, 18 Dec 2026 05:13:40 -0800 (PST)
-Received: from [192.168.0.167] ([109.79.27.44])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ed325d63a4sm5395658f8f.29.2026.12.18.05.13.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:13:38 -0800 (PST)
-Message-ID: <dfec1d22-1fd0-43c7-adaa-771d072982ee@linaro.org>
-Date: Fri, 18 Dec 2026 13:13:37 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L3mfSuzJ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB3F41476;
+	Fri, 18 Dec 2026 05:13:44 -0800 (PST)
+Received: from [10.57.34.167] (unknown [10.57.34.167])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B41233F632;
+	Fri, 18 Dec 2026 05:13:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797599627; bh=A2GzcOcvFd0NPwSrldseGFZkFyTgljTelH8dVBohlvY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=L3mfSuzJyFNXhPuFgNFSaDQ5SPnCm/owNR7OBGN4AR7WPqEqkDr5EQegYCxOkP7VY
+	 srwJAs6L7/6h4ENEt0jXp2c85WA+7vmetphTxaVE1jhrgo9hLdWRb3v2M5hAMBlgoJ
+	 AjsM2q9MjtSstkD5NyRA8+gT85YVvC9VZ9TwbpAg=
+Message-ID: <1cd58bdd-88f1-4838-b78c-37972f8b5624@arm.com>
+Date: Fri, 18 Dec 2026 13:13:44 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,44 +54,161 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v14 8/9] arm64: dts: qcom: shikra: Add OPE node
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Bryan O'Donoghue <bod@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-hardening@vger.kernel.org,
- Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
- Abel Vesa <abel.vesa@oss.qualcomm.com>
-References: <20261106-camss-isp-ope-v14-0-49c426cd2715@oss.qualcomm.com>
- <20261106-camss-isp-ope-v14-8-49c426cd2715@oss.qualcomm.com>
- <e90a7ff2-ca28-473d-b31d-b29a217b1b28@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Subject: Re: [PATCH] iommu/dma: honor lazy TLB invalidation in
+ dma_iova_destroy()
+To: Roman Stingler <roman.stingler@gmail.com>, Joerg Roedel
+ <joro@8bytes.org>, iommu@lists.linux.dev
+Cc: Will Deacon <will@kernel.org>, linux-kernel@vger.kernel.org
+References: <20261217212441.12268-1-roman.stingler@gmail.com_quarantine>
+From: Robin Murphy <robin.murphy@arm.com>
 Content-Language: en-GB
-In-Reply-To: <e90a7ff2-ca28-473d-b31d-b29a217b1b28@oss.qualcomm.com>
+In-Reply-To: <20261217212441.12268-1-roman.stingler@gmail.com_quarantine>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 18/12/2026 12:23, Konrad Dybcio wrote:
-> do we need some sort of a limitation mechanism like iris is
-> now fighting for?
+On 2026-12-17 9:24 pm, Roman Stingler wrote:
+> The dma_iova_state API always does a synchronous iommu_iotlb_sync() in
+> dma_iova_unlink(), even when the domain is using DMA-FQ (lazy)
+> invalidation.  Unlike __iommu_dma_unmap(), which sets
+> iotlb_gather.queued from cookie->fq_domain and hands the range and its
+> freelist to queue_iova(), the dma_iova_state path never reaches the
+> flush queue.
 > 
-> Konrad
+> Every dma_iova_destroy() on a DMA-FQ domain therefore still pays a
+> synchronous TLBI.  On arm-smmu-v3 with a slow CMD_SYNC this is
+> measurable: a 128 KiB NVMe read at QD1 spent ~170 us per I/O in the
+> completion handler, in dma_iova_destroy() -> arm_smmu_iotlb_sync() ->
+> arm_smmu_cmdq_issue_cmdlist(), limiting throughput to ~480 MiB/s while
+> the same device reaches ~4.4 GiB/s once the invalidation is deferred.
+> 
+> Make dma_iova_destroy() use the same path as __iommu_dma_unmap() when
+> the domain is DMA-FQ: set iotlb_gather.queued, skip the synchronous
+> sync, and pass the gather into iommu_dma_free_iova() so queue_iova()
+> defers the invalidation, the IOVA reuse and the freed page-table pages
+> together.  Standalone dma_iova_unlink() stays synchronous because the
+> IOVA remains owned by the caller and cannot be queued there.
+> 
+> Strict-mode behaviour is unchanged.
+> 
+> Tested on a Snapdragon X2 Elite laptop (arm-smmu-v3, PCIe Gen5 NVMe):
+> 128 KiB QD1 read 478 -> 4352 MiB/s, clat median 194 -> 20 us, and a
+> full kernel compile stays AER-clean in DMA-FQ mode.
 
-Not for the writes - Iris has the problem that firmware generates 
-different SIDs depending on the IOVA address for reasons.
+This is already fixed by a0aa8306adbb ("iommu/dma: restore flush queue 
+use in dma_iova_destroy()") in linux-next.
 
-That's not to say we don't need our own device / iommu domain just that 
-"ordinary" upstream writes "should" be fine. YMMV.
+Thanks,
+Robin.
 
-I agree though its safer to exclude CDM for now.
+> Signed-off-by: Roman Stingler <roman.stingler@gmail.com>
+> ---
+>   drivers/iommu/dma-iommu.c | 51 ++++++++++++++++++++++++++++++---------
+>   1 file changed, 39 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 78742aeba932..c86d9e7dc79c 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -1869,7 +1869,8 @@ EXPORT_SYMBOL_GPL(dma_iova_try_alloc);
+>    * which unlinks all ranges and frees the IOVA space in a single efficient
+>    * operation.
+>    */
+> -void dma_iova_free(struct device *dev, struct dma_iova_state *state)
+> +static void __dma_iova_free(struct device *dev, struct dma_iova_state *state,
+> +		struct iommu_iotlb_gather *gather)
+>   {
+>   	struct iommu_domain *domain = iommu_get_dma_domain(dev);
+>   	struct iommu_dma_cookie *cookie = domain->iova_cookie;
+> @@ -1878,7 +1879,12 @@ void dma_iova_free(struct device *dev, struct dma_iova_state *state)
+>   	size_t size = dma_iova_size(state);
+>   
+>   	iommu_dma_free_iova(domain, state->addr - iova_start_pad,
+> -			iova_align(iovad, size + iova_start_pad), NULL);
+> +			iova_align(iovad, size + iova_start_pad), gather);
+> +}
+> +
+> +void dma_iova_free(struct device *dev, struct dma_iova_state *state)
+> +{
+> +	__dma_iova_free(dev, state, NULL);
+>   }
+>   EXPORT_SYMBOL_GPL(dma_iova_free);
+>   
+> @@ -2108,16 +2114,16 @@ static void iommu_dma_iova_unlink_range_slow(struct device *dev,
+>    *
+>    * Unlink a range of IOVA space for the given IOVA state.
+>    */
+> -void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
+> +static void __dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
+>   		size_t offset, size_t size, enum dma_data_direction dir,
+> -		unsigned long attrs)
+> +		unsigned long attrs, bool defer,
+> +		struct iommu_iotlb_gather *iotlb_gather)
+>   {
+>   	struct iommu_domain *domain = iommu_get_dma_domain(dev);
+>   	struct iommu_dma_cookie *cookie = domain->iova_cookie;
+>   	struct iova_domain *iovad = &cookie->iovad;
+>   	dma_addr_t addr = state->addr + offset;
+>   	size_t iova_start_pad = iova_offset(iovad, addr);
+> -	struct iommu_iotlb_gather iotlb_gather;
+>   	size_t unmapped;
+>   
+>   	if ((state->__size & DMA_IOVA_USE_SWIOTLB) ||
+> @@ -2125,14 +2131,27 @@ void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
+>   	     !(attrs & (DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_MMIO))))
+>   		iommu_dma_iova_unlink_range_slow(dev, addr, size, dir, attrs);
+>   
+> -	iommu_iotlb_gather_init(&iotlb_gather);
+> +	iommu_iotlb_gather_init(iotlb_gather);
+> +	if (defer)
+> +		iotlb_gather->queued = READ_ONCE(cookie->fq_domain);
+>   
+>   	size = iova_align(iovad, size + iova_start_pad);
+>   	addr -= iova_start_pad;
+> -	unmapped = iommu_unmap_fast(domain, addr, size, &iotlb_gather);
+> +	unmapped = iommu_unmap_fast(domain, addr, size, iotlb_gather);
+>   	WARN_ON(unmapped != size);
+>   
+> -	iommu_iotlb_sync(domain, &iotlb_gather);
+> +	if (!iotlb_gather->queued)
+> +		iommu_iotlb_sync(domain, iotlb_gather);
+> +}
+> +
+> +void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
+> +		size_t offset, size_t size, enum dma_data_direction dir,
+> +		unsigned long attrs)
+> +{
+> +	struct iommu_iotlb_gather iotlb_gather;
+> +
+> +	__dma_iova_unlink(dev, state, offset, size, dir, attrs, false,
+> +			  &iotlb_gather);
+>   }
+>   EXPORT_SYMBOL_GPL(dma_iova_unlink);
+>   
+> @@ -2152,14 +2171,22 @@ void dma_iova_destroy(struct device *dev, struct dma_iova_state *state,
+>   		size_t mapped_len, enum dma_data_direction dir,
+>   		unsigned long attrs)
+>   {
+> +	struct iommu_iotlb_gather iotlb_gather;
+> +
+>   	if (mapped_len)
+> -		dma_iova_unlink(dev, state, 0, mapped_len, dir, attrs);
+> +		__dma_iova_unlink(dev, state, 0, mapped_len, dir, attrs, true,
+> +				  &iotlb_gather);
+> +	else
+> +		iommu_iotlb_gather_init(&iotlb_gather);
+>   
+>   	/*
+> -	 * We can be here if the first call to dma_iova_link() failed and
+> -	 * there is nothing to unlink, so let's be more clear.
+> +	 * With DMA-FQ (lazy) invalidation the unmapped range, the freed page
+> +	 * table pages in @iotlb_gather.freelist and the IOVA range itself are
+> +	 * handed to the flush queue, so none of them can be reused before the
+> +	 * deferred invalidation is flushed.  In strict mode @queued is false
+> +	 * and the IOVA is freed immediately.
+>   	 */
+> -	dma_iova_free(dev, state);
+> +	__dma_iova_free(dev, state, &iotlb_gather);
+>   }
+>   EXPORT_SYMBOL_GPL(dma_iova_destroy);
+>   
 
----
-bod
