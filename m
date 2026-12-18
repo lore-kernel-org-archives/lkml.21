@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595265;
-	b=ZsU0I6PZFK6KMR5wfOTtz5RMP3w4vzI2fY8ooggI1/nCoUACpyOUgqB/O/Y9ZvNl8SPK
-	 cwq5X+0GoSz6tRRu6NYsd3ytg28XER7EELRKKzfPl99MMiHH2ah+UzSMlUyGbrMx2g6iY
-	 hZ7PdsFpRciW1vZm5//9Sxsp/jSd33+P1kGZwLrGdTQJjLD0AhdxEK2bwCTBvob7sI6q7
-	 JBUrgfB5uuYdsLiDEVGvBhEgzjLRkAaK9kq2zPZGoVMqQZBmIDjWTi9PXpm1sL7+Wy76e
-	 L/bqioAvwQmtq14aNC63RqXnq5FN7IfGg3AJ4EgCxY1E8HIXCh6iHnKf2ylLexJuNjw==
+	t=1797595277;
+	b=JqlvEEKKDu44QDjDvtlrSFgsvr81t4vhUpWrn4CIuh61plK/2rBY8cnKP5uvAp1BVIL3
+	 dFN2za+8qQAe9xoq50KHs/pBxZ9Vs/Hfh/DNe3gnaQmWobuJgmf/Rjb/SBSImwHAJMQrh
+	 E+0TKp33vXMtcpWZbl4+9noBb5E5cFADPUyRvgnoQHq8W4h3oZt981GifbjBriWkibyAJ
+	 Ip1cxrYBArfJX0P6UdQMuoQFlNBHS5k7WXKT5ECnC2n/BUlud4zY1JKHiVLhwfcWUM7uo
+	 SdxpSKitTYkTOPiTu6Gr3F7pllDiUlTQ35JC5ILJoAJsn92mE8eMQtcH7xSjHTjvJeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595277;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wao1lDLNbUFd8H98o11hNOXj6BtvvuLII7zQ8aDHCoA=;
-	b=BIldk42/ZiLpI9ApuQIbmdm5XCTBL3/CKydvh/L6ZvZE4Dapd0Ozhsjzm6NyKx8RKlV0
-	 4ZGjyKd81rxQNManOKqCHX/zgmD8vk4JKFYeD3e3P08xadOklK/zK4IbpNK+HTlSUsbdQ
-	 q0qTRJbJlIgI+jDJBBXIJEpyZFQEbagQvESdlETocHhGjnsP3kdBkNBoM6lAuFxMU8OX+
-	 EMwR1W82UScwf1zjp/2Ir8VJzwDCoptHkbenxoOiP4dM48ZPRF9FXH3pdCPFZZlsv3imH
-	 OL6n9wyl31fxNPbGRNFfiT6W8tWB5VuMctBXLmGuhqWqS43ZCHmGECjoSn9k2+9wGDQ==
+	bh=pVqS5lS0RoTOTBL4CoDpn/qs9ZBbwa0oy02KVDKJZu4=;
+	b=bCG8W8IvszGa9JO3VflSqFlE7bSoAvo7VkUTIiwRNN/BH+qmkNBHtTLbUQZ58836BvpW
+	 dh61oCaUeVpbYSxYkTxwsx3jE95gS+AZIQ5j4DKP3i0hZsVO/xAL9R/K5dxReQbxzjNen
+	 SiQGljnrGipTqAtkcFAd4zIa0qGVDqVEX+QtEXmoXDLA95E1uc0QYx4VoHFMaAnqKFK36
+	 E2PoYCEGYQYvbnvfatj7F4LCOWZW+NuLvveN+mkLcmPOGVsGUc9fO4UVdyhLT81KlPCWG
+	 mLUnOHho9lsmgFWuyaBlupwJmrAXWk455w7vMZ85AGEFTW67LcFSu9ou4yslWlFmiYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=armoriq.io;
 	spf=pass smtp.mailfrom=armoriq.io;
-	dkim=pass header.d=armoriq-io.20260707.gappssmtp.com header.i=@armoriq-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="e4qxDVP/";
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=armoriq-io.20260707.gappssmtp.com header.i=@armoriq-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ppd8Aeb1;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76039606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:01:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76039606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFB8606A331
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:01:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BFB8606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=armoriq.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=armoriq.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=armoriq-io.20260707.gappssmtp.com header.i=@armoriq-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=e4qxDVP/
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33fb4680717so2394001eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:01:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=armoriq-io.20260707.gappssmtp.com header.i=@armoriq-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ppd8Aeb1
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38699cf08dfso2639707eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:01:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=armoriq-io.20260707.gappssmtp.com; s=20260707; t=1797595265; x=1798200065; darn=vger.kernel.org;
+        d=armoriq-io.20260707.gappssmtp.com; s=20260707; t=1797595276; x=1798200076; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wao1lDLNbUFd8H98o11hNOXj6BtvvuLII7zQ8aDHCoA=;
-        b=e4qxDVP/9Aoebma8qEqC2KYLjLIdtIqWDhz8ewrEDAm62BpFuhaMzsv2d/MDTCvsFO
-         y8DEMceLi1AauEIbBlwabw+5i/ncCefzq053qw/XNivNpjmwMsWovE4VlP087aPucpxL
-         Y3DJbER3w06GaEFFr2usBfeYJ6oMFClZua6EYr/Ca3zEVIb9osreqMqfmf6lFvSzyRB9
-         BgrLBouiT+ObBqMGuKqFUFTKZhTwzeAB9kiCvgT0nAbN/+tfgsjOedtEjZI5V6X5uGTM
-         Zn5KZxodHgeEIu2AhJKGOEAirsEM+97XyaCSceHsSZFgIz3EB47ZmzMO07c5vNXqnETU
-         1NKA==
+        bh=pVqS5lS0RoTOTBL4CoDpn/qs9ZBbwa0oy02KVDKJZu4=;
+        b=ppd8Aeb1PBwQrqSLqm1f8bPlft3bQqutUH5zusJOSDMgjxPl8/YAOzg4J6Ob2Ci0+i
+         ueWFON3VMAqrjxyHvS1SHOKJygXVLiYpucPTtAuA2SyEAym2uBgirU4KvlTdCmtXsw9i
+         uvqmT3keOLkk1BeY+CbmpxckwUmI9mFxiW3NhMkuE4mborK+pPhQc36SLayOzQ6MmidX
+         VPtgNHqOMOlgv3xgIkUkJsIJuhVv9nGZnCUX+AnENvawQgP4tL7Ym78QS7d1xe2lqsWj
+         HK+NsFlEjND4YJQYSx4AyHkA7uZH9+yEzXzrhcuRXQtmOuaRjbQ8YMdDQK57xziUtLn1
+         QdBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797595265; x=1798200065;
+        d=1e100.net; s=20260707; t=1797595276; x=1798200076;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wao1lDLNbUFd8H98o11hNOXj6BtvvuLII7zQ8aDHCoA=;
-        b=mBNgjlwTwjtg6lxX/TbZAsDhmThOSD8tcApw/32eMwJ48vdQz8/uFz0yMpKcDMJGyq
-         1JL23xtnCRuHAzdmXVlsnfkzE3mYX0tYj1sNdbSVnU62SRpXCnakQoB3ynKg3ET6sOGw
-         bfFRYzCTIEziakmHxBWxN1ubzncvYXjYXRwsc5rQJ6ibTYDpXTS/7L/1ahqgrKiG5JgL
-         ZrlGT2krMjZ3IJwhGj4moFGDvk+vdToGr6I1iR1QEr7EoDeZh+CzK/fRKJrzgeDGASz9
-         l4pWImsAFXYlJqPv/AC/yC8CdiHMFZ68qY3nedklO++CuW9jhI2CloUX4BEq62nST9Us
-         4Kcw==
-X-Forwarded-Encrypted: i=1; AL+hErGiRezQTFiOrxDSNt4AQ+j7xbaxNQQpDYHr5D7BJ4Nk7zRBMjKiz08LM4M2ra5/EM65W4jIBDLcYs9zh9c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH02U/pBusFH8W+G1sdQUsFrpJZ8rLmxrsqKCarvoRYaju2PW11
-	+jIyxZpM4oleM6xcgKOEL+0eE1iOlMAF3ooWNXuvDQNZIMTBH5jE2bDDW8tId6bJoka2
-X-Gm-Gg: AZFdTZcjfWfNisnjDwP/CveNMNiijf1HmKI/e7xcl/b6IvuasNXyCpeRLZLNVxnlHAp
-	YDmshxtFM94Rw4dYtyBLXAiuSgR16lUalCDRVYcd+C1oG7TFx4Jvw5zOnbYjAUerHCw4DinPNF1
-	VD+zZQjuNmZ85vEM1Aq6BjO4WuVIVStX08aj+O+QN9Nzy/DVeSLBO+kxetlDQVGPAuZIDNX6CP8
-	fh3IWX2BePD4ckhPiS02p10ylsaopzWQNZzTukvmhBZeH3cgE2ZuorpQVFlr3nqAd/yacqxaUon
-	exjyOrJS/wUza9Ui/+C7kto1CFD8iV2G29GyLK2UmNARHQ0yDONZgVJgr4cldLKpCrRhQRVNxxa
-	yVPBfKAKNV3AKPw9xG758V1VK4/W0SUaftJ3ruFL+/+JcU3dm7eIyenVJeSynWtPFoJ+m/R+5W5
-	mIJPuwGIW6WiA695vhdXI69UVMiFC1Y10idqs6/zWiOUxa4CnlTo8CT3yBpLlGkhsfSUMCW+g8S
-	i897sYRD47C0gjZfgxUcCZh2ru1y/nk+EzA7sQw4YlrtZk953A9znDt8MKWQKAubFY0Oce2Ebpo
-	cbELqI2lqJSq7zqR5XoCkZPFK0QQizj+ixKsx4d7lRQTup4596iogtjeawEiT9jc4+9GUjuy7C2
-	eNikNW1P+xfYfUiFr0Ixtsn7W7tG49xZf3Le77SPrSMB3PGMGaQL62DGD7e7xAP80knM1DQ6mrs
-	8m93Gu9HJOcGn/X0K4get/y6xme81Vzb6I+kVrrQG+zFogYwEAv4QNLseo
-X-Received: by 2002:a05:7300:80d0:b0:36a:1709:458 with SMTP id 5a478bee46e88-38a7262b5bbmr6787353eec.27.1797595264358;
-        Fri, 18 Dec 2026 04:01:04 -0800 (PST)
+        bh=pVqS5lS0RoTOTBL4CoDpn/qs9ZBbwa0oy02KVDKJZu4=;
+        b=NGek0Axvqu+khQUqTsgRbvTQRphwmMGz3Et+Mt62pJ9YwSVKebIL63j3vJoh2wnAXv
+         pUr/1NmKFJs4CbCqv/b16Tk/ZR/cPb6EQ6v7tWGVSTyWJNOdZM7XAGfGP/OYNkJVerTA
+         UIjqyzQj1zdhNo0i5xZkwelUL4NzfP5SRLuAAVRO6k6cnotwCuJl+H+MWHbhhC7Gs/Th
+         gFHfvxx69WCce9Ia02SR0kXi23SEZhVw8uwh7zLCwWjosXiRcDIJvs/9MyL/HCJ4vR+h
+         TB6eodivlFqCcHb6F3JHtzb8ACo9khzVbss5vLc36TxnU3kEQJt7chy+HntrCbhoYZPF
+         vIKA==
+X-Forwarded-Encrypted: i=1; AL+hErG4Wr0cGwHPDXI3vy3sXCJSzA77qL9pivCyXkS/1ZfWJBpZ9wfukTo0V0z6ioN5J9/FttALyDnEPvIp3og=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiC9GG2s4IFOsGxeJEJFam1IytHNVO1WMGFTE5oNQSXtjrgveo
+	Mn8XPHfLSglf4YmnjGGq3VJM9rLV+jsr1z4FP9YrsFudS7w+WDCG7LG+oT1Vy9jeC74v
+X-Gm-Gg: AZFdTZcrMj4bnW3B+lV8zD2N4wCuEqtZjIg0A+kSjNp4aXSPAN9e0UalCPoN5ye2jGQ
+	yuc6d2M9M5fKsVVYHE6bJoT57SkjWZoeH4wnsVosMKV8LFIl6V/p8YoKWxUcXrGS0ir8QeuuPob
+	FgISJRCJKTvy3tyVLcBZfHdXB9cXfgNIZDHv1CYDM8K9HbFfawFBtdzD8F/4vjgTAB2fWs7f/eR
+	8A/XpULlR95qyN5PWrhJaZaX/Y2i9d8TpQ4Vw6C2+hFhPGFG1MZx4yp4BDkYWfxaDGQf/9RIF3A
+	JlZppQLBTg2/BKXYAHu/tVBvzHb/2en1n4gUrDZ1inhrf+0mIWaLfr+MxLIK7sHmnCiWwAAFt74
+	HP7Gey3TlinEgMjnE+LHF0qfVweLcaX1+C5jqtT41VIHh+UWPSHgYHTINH0w010b6r5OSH3YnPM
+	Q1Fm5Ud5Eau46I2L979v3eUNdUGitH+/WBnHW/C0kzewhOLgXJ3qe8NL1Yu4RN49lFuoKY55GHS
+	MkDwxGXw7PhNx49DBoSmhCpVu8YXBpLv9cNOFaHBPgBuOET3U+fiy3oUQ9nu3JnjG4D5xhMpM+6
+	Iq81u+39FQfIoDVeJjX9KLIHceIwgYdIn4G4PKhKQiI6+BN7p70nJNmH/g0LNwDabHM0N8vQIbO
+	NhZJdtE393ZtK5d29bJB5T17mmtk3Et9L4WagPy/zTzGo0mw7Md4FyZcLX+HyuNrS8hv1X2EnXd
+	sTpQc5RHU2LGLt1Sj5QRuNqXYHS9mDMuivW15NbVjhayQnXRZI+YU1c+Thwz1tULHAOP2eWIEaY
+	0UlOQ==
+X-Received: by 2002:a05:693c:2d8f:b0:386:3e56:d039 with SMTP id 5a478bee46e88-38a725a1433mr6997306eec.9.1797595276177;
+        Fri, 18 Dec 2026 04:01:16 -0800 (PST)
 Received: from localhost.localdomain ([2409:40f4:404a:aad2:c1ea:adf2:e4c7:32ea])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm26496707eec.2.2026.12.18.04.00.52
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm26496707eec.2.2026.12.18.04.01.04
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 04:01:04 -0800 (PST)
+        Fri, 18 Dec 2026 04:01:15 -0800 (PST)
 From: "HARIHARA SUDHAN. R" <harisudhan@armoriq.io>
 To: bpf@vger.kernel.org,
 	linux-doc@vger.kernel.org,
@@ -113,9 +114,9 @@ Cc: "HARIHARA SUDHAN. R" <harisudhan@armoriq.io>,
 	Valentin Schneider <vschneid@redhat.com>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Vlastimil Babka <vbabka@kernel.org>
-Subject: [RFC PATCH v5 5/6] kernel: add KAP checks for unshare and setns
-Date: Fri, 18 Dec 2026 17:29:46 +0530
-Message-ID: <20261218115947.11385-6-harisudhan@armoriq.io>
+Subject: [RFC PATCH v5 6/6] MAINTAINERS: add an entry for the Kernel Assurance Plane
+Date: Fri, 18 Dec 2026 17:29:47 +0530
+Message-ID: <20261218115947.11385-7-harisudhan@armoriq.io>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218115947.11385-1-harisudhan@armoriq.io>
 References: <20261218115947.11385-1-harisudhan@armoriq.io>
@@ -130,66 +131,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Check unshare and setns against the bound task's authority. Neither
-has an LSM hook, so they call KAP directly. Every namespace type is
-checked, and setns checks the type of the namespace it is given.
-
-Unbound tasks are not checked.
+Add the KAP maintainers and the files they look after.
 
 Assisted-by: Claude
 Co-developed-by: Ketan Bhardwaj <ketan@armoriq.io>
 Signed-off-by: Ketan Bhardwaj <ketan@armoriq.io>
 Signed-off-by: HARIHARA SUDHAN. R <harisudhan@armoriq.io>
 ---
- kernel/fork.c    | 4 ++++
- kernel/nsproxy.c | 5 +++++
- 2 files changed, 9 insertions(+)
+ MAINTAINERS | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/kernel/fork.c b/kernel/fork.c
-index eb198c8df..4216a2de3 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -52,6 +52,7 @@
- #include <linux/cpu.h>
- #include <linux/cgroup.h>
- #include <linux/security.h>
-+#include <linux/kap.h>
- #include <linux/hugetlb.h>
- #include <linux/seccomp.h>
- #include <linux/swap.h>
-@@ -3276,6 +3277,9 @@ int ksys_unshare(unsigned long unshare_flags)
- 			 current->fs != current->real_fs);
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f53047aa8..0946d151e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14118,6 +14118,16 @@ W:	https://linuxtv.org
+ T:	git git://linuxtv.org/media.git
+ F:	drivers/media/radio/radio-keene*
  
- 	err = check_unshare_flags(unshare_flags);
-+	if (err)
-+		goto bad_unshare_out;
-+	err = kap_check_namespace_flags(unshare_flags, "unshare");
- 	if (err)
- 		goto bad_unshare_out;
- 	/*
-diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 3fb1595a4..d41d7f5e9 100644
---- a/kernel/nsproxy.c
-+++ b/kernel/nsproxy.c
-@@ -25,6 +25,7 @@
- #include <linux/proc_ns.h>
- #include <linux/file.h>
- #include <linux/syscalls.h>
-+#include <linux/kap.h>
- #include <linux/cgroup.h>
- #include <linux/perf_event.h>
- #include <linux/nstree.h>
-@@ -589,6 +590,10 @@ SYSCALL_DEFINE2(setns, int, fd, int, flags)
- 	if (err)
- 		goto out;
- 
-+	err = kap_check_namespace_flags(flags, "setns");
-+	if (err)
-+		goto out;
++KERNEL ASSURANCE PLANE (KAP)
++M:	Ketan Bhardwaj <ketan@armoriq.io>
++M:	HARIHARA SUDHAN. R <harisudhan@armoriq.io>
++L:	linux-security-module@vger.kernel.org
++S:	Supported
++F:	Documentation/ABI/testing/securityfs-kap
++F:	Documentation/security/kap.rst
++F:	include/linux/kap.h
++F:	security/kap/
 +
- 	err = prepare_nsset(flags, &nsset);
- 	if (err)
- 		goto out;
+ KERNEL AUTOMOUNTER
+ M:	Ian Kent <raven@themaw.net>
+ L:	autofs@vger.kernel.org
 -- 
 2.43.0
 
