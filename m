@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578067;
-	b=DtJISx62/YhpBfZ3wumCCHgjRjuFgju4XKRE+w5N0KbAIHPCWniVeiBVq2iIvDQBYruB
-	 Jloq2m5y2695kJH9S1h/CoofnS3f7CsgRrbQIYBnFvxDt5NuA0UFmn2dMrd7xt9tN4M4Y
-	 jY8mRDd5Upi4vK34urqsglts/8/RK7o97Z2Qq4n2PaQsPPi+FFlJq98yw1JqOd+3mmPRY
-	 x2hQ0VGrbKqVCxPNJ6bxXxqkD3154TAwYVDk8ma8UszGbzPhRkBly571tswI6HyEGt3qV
-	 PjjctlxKocAiDFweXr006FQkxM82NKPVpYDE1ZerbpQWZxph8W77JGvlg6EsVFl0xuQ==
+	t=1797578101;
+	b=lq5n+Zr7TCK05sE1SOFXPwMyWpv/sSC+1MJJ2S4Pvwf0rpvRES3srom0TgUam8Cu+JDr
+	 zu3mYrOHU5YxEuzKbXknOJ87MBgjmaQ3BY6gK6ToQe10vx1Miq7nzwyHmHu0A9UQn0XDM
+	 HhQiFVkE0boh4yIF7/vxlo346b9pvQ1sr59lkhbDLyKUoLsh1ymRdvAcVJ2OGmt9syv1B
+	 9Gpcp1aTsh1wq7HrZKFHGgm4HAhFAh+56sj2oJbBImPbYTJrA6DBui55WXWIq+lfVZuyt
+	 HHm7EpGfiRMKfahuFPo/vNLcaEUK29cEBjTRD1YYgffMTMFtBZ1ZygTw0UkoqFU66UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578067;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wd9EIC1oqKULdWylXNObQJqn1neAoi3XmgFerO8W7E4=;
-	b=T+cMmwNl1Ei/hd1af41FRQfvNF7sqdR3BYqUsc+aK7Z8lqsAcNN3uLOGm7dWclirj8L2
-	 3VBkW5JWvUI8iMTYDBBa465eIO6pnel41gL3w7fq/+WlvWvfGpcebVBGmnXLPQuMpW85f
-	 RDHmPFZHnmUDb1T6AZUA9XcYL8qpbRAOawP0G1P0ua2DKpBvSF1EjnS6oxfB4eH6y2cmn
-	 GuEgwUWf8cqVqDBtGt3FkRmxfHovUgiwaiRtFdrOJ5Bchz3MD+rSUh2WCQVdnUFzIaqV7
-	 0HGCZ1UZPxsGq1Trx5jYzoodoBjPQi8we/sCc7lZkNuHPe9QDtuN9NdYeeU5XlFjrTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578101;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=z2xAYPuWsYTfxSmxY57y8WDIdXaQhGWHwRWnjVdNw84=;
+	b=pb38QHurLrXNSWmSr5Do+ynbAeP9wkWVG6NzGDGZqzewUwtydoZCOCTNFQ3sNVGTupvR
+	 fehINR24IdUZuUYExBgaAag6FIk8DyOwBVN3rzFNhErbdp/HkLK/01qQq3les64BaJuCF
+	 ItZ/pCIiRPzQrv0UqeWHu3Ri7cazC9H0l+N0Mzgpl8LiET/sxN9ljIMMN3UPH4kTrsHrD
+	 ZflrM09WrzZ4uW3JbRwcYuLKA8EWGI4Odv795dV6aFFSMkjjsX2t9HoddUr4bRj7WIPG4
+	 n5X4s9EINTXwcVb6ToqA3jR8xHCXYO7Fk4AIBOCzr4zyKcK9/utrFuRPK197Pz6Nypw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AiJ5lqv/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=synopsys.com;
+	spf=pass smtp.mailfrom=synopsys.com;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b="o5Vj/UKL";
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=USjYGcFX;
+	arc=none smtp.remote-ip=148.163.158.9
+Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A714606A32D;
-	Fri, 18 Dec 2026 07:14:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0AF606A32D;
+	Fri, 18 Dec 2026 07:14:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F0AF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiJ5lqv/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 297591F000D9;
-	Fri, 18 Dec 2026 07:14:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797578066;
-	bh=Wd9EIC1oqKULdWylXNObQJqn1neAoi3XmgFerO8W7E4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AiJ5lqv/u2wRJlgrQpgqC5mJPJNY4MxQ1xzUbcLcs9zYYPB5Gg40S9hdtjeytHMoJ
-	 hb9aww1oR1EctmcOqi0qJr3eQl1BvxIZkRRhkBPUAWS2s1yL0N6NMTpTvrUacH6/9T
-	 61MamisRMXCBZtby6q3AAF2aabb1xDHBT0Z+Gnab1dOLvAjoY6ENys5NQQORlhcctu
-	 nt+k4uVegTd9/wQRJwuViyLzvATcYzQM4Go4U5tgf7ixKqjhEilliApZd+pWfAz8xG
-	 HvJW6EbDG5TbDdfjvWGMqMHtInPbq9Ga8D3xVWlqxLsGqfLZtyHmDHS5ZudN5LfBdh
-	 PjKLbJUpFNbeQ==
-Date: Fri, 18 Dec 2026 08:14:23 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Fabricio Akio <fabricioakio@gmail.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Charles Keepax <ckeepax@opensource.cirrus.com>, Richard Fitzgerald <rf@opensource.cirrus.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, patches@opensource.cirrus.com, Lee Jones <lee@kernel.org>, 
-	David Rhodes <david.rhodes@cirrus.com>, Srinivas Kandagatla <srini@kernel.org>, 
-	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	mfd@lists.linux.dev, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v2 2/7] ASoC: dt-bindings: Add the SLIMbus device of the
- Cirrus Logic CS47L35
-Message-ID: <20261218-magnetic-athletic-wren-bdbf84@quoll>
-References: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
- <20261210-madera-slimbus-v2-2-dab7c9fbcab1@gmail.com>
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=o5Vj/UKL;
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=USjYGcFX
+Received: from pps.filterd (m0098572.ppops.net [127.0.0.1])
+	by mx0b-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3dYMi3308857;
+	Thu, 17 Dec 2026 23:14:55 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pfptdkimsnps; bh=z2xAYPuW
+	sYTfxSmxY57y8WDIdXaQhGWHwRWnjVdNw84=; b=o5Vj/UKLU/vdxu3uOnSVMd0G
+	DcGoax7cvnpuIY2GKNYlaMAdfh8xFdIRrYNhN7T3Zr9U7NOOyzP65JbPJQLfj6uk
+	dV3JV3uoYwk/MxkU7foO+FDl/TpFFz1Lc4RqOKN8DqrRuyV1JQKcoUAmA1O8byvG
+	G5D16GYaYrOfqYkgR6RlPdWqCp/9+bpxQYXX4DEMTbdb2EJHwaaOSqo1M/4PUT0j
+	4tfVseFaBzOP5G0crny8CWMQ4daQaRFS0R7J9ct8cVLnPHVLJMKrLXzDNCFdM4wS
+	2jKjPuwhmsRIBVAM1iM+bJDSE6zsgNSAS+uCpHRdnoEAWThHwILWbrhUn3TXpA==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
+	by mx0b-00230701.pphosted.com (PPS) with ESMTPS id 4jmp2mb0v1-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 23:14:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
+	t=1797578094; bh=9fXnUeo9uFOq75KoZlypzNMhsszwlM4XRWL1coVPlzY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=USjYGcFXTelGL5JN1UHnMV93qqUFmi1lMK3oMBwY3mUYk249Oqy2GFgA5bT3RzphR
+	 2TiHeP+wpEDY3LVNHTvzmvvBesqU9Ud0dO3ApiyOchvoziCrAdpEyYVZGFU3Ha/rOQ
+	 N60EDire0SGoC8Ahq7duR+4aFhps8Jp6nLlWONVcrBEWASTDlvd9vrxOVJF1cvOXBV
+	 kYoWJ82tzOVMYLw6fF6jM4zP0K4QZPLtAxi/JdkrYuJk+/JrqLs4x/P/Jc/6RLjja6
+	 g3Prd+C7Ond6piK1v4kCo2k2CkijYix28VcgursCNaI8e+HopTDloO/1kJ+uvaxptL
+	 qGQdMr1K7pUIw==
+Received: from mailhost.synopsys.com (eudc-mailhost1.synopsys.com [10.213.161.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 2C6F04028D;
+	Fri, 18 Dec 2026 07:14:54 +0000 (UTC)
+Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.13.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by mailhost.synopsys.com (Postfix) with ESMTPSA id D8312C15B6;
+	Fri, 18 Dec 2026 07:14:50 +0000 (UTC)
+X-SNPS-Relay: synopsys.com
+From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+        p.zabel@pengutronix.de, linux-spi@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Siddhant.Kumar@synopsys.com, Nelson.Costa@synopsys.com,
+        Jose.Abreu@synopsys.com
+Subject: Re: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
+Date: Fri, 18 Dec 2026 12:44:01 +0530
+Message-ID: <20261218071401.127541-1-prakriti@synopsys.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179685694166.65207.8072430929333538927.b4-review@b4>
+References: <20261207085728.190151-1-prakriti@synopsys.com> <20261207085728.190151-3-prakriti@synopsys.com> <179685694166.65207.8072430929333538927.b4-review@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,28 +100,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210-madera-slimbus-v2-2-dab7c9fbcab1@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: Jqm7lfse-kPCk5JjYH-C_CeLLyqOQxtp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyOCBTYWx0ZWRfX+xs99Sx/qGce
+ yomCc6bbV3w0QCLq+JyriPgjCoLuLlh5Zav4Y56YCQMhOS0E8gYce1w5qBzzGClAcqFGISVX0Wr
+ K9lcVYTUlw9b6ms1Jb3HYMDMQefOgqKZhsGlf5YrXZ/tzBZUIdbYDh3GmLDzHCJ2QVuoSitZebQ
+ WaNFDd5qU177bnkaqi1asiIj8HeCv08IqxA9/Pe3Id2roB60yRb1Ay3h0CJUpKtDBtP/ajpOPjH
+ ej/irl0HXhmIGbiVF4yriwqj7m93oSE6pdz1fK6iLH6IUVK7JIdIzlcRPgYohph1LgHnAuKSpxH
+ i3Cmqk4WdPMh/Ky7Zd7GAwHW2DDXoHGyB6sBfteBKw8LwauzygOBu0wFyXEGITrt4rzcjRVo0gq
+ hfB8xzrsvp6n0AjP5/vxRrxGfchPZdQNZyiyN1mTU1sKyYA+/MDtm5TOyqOd0G569xFWYySVnuO
+ IthTKnX0TFZEBtQYU3g==
+X-Proofpoint-GUID: Jqm7lfse-kPCk5JjYH-C_CeLLyqOQxtp
+X-Authority-Analysis: v=2.4 cv=dPIzC+Zb c=1 sm=1 tr=0 ts=6b24dd6f cx=c_pps
+ a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
+ a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=tU_645BZ7FZt8VqRJtHG:22 a=jSPayVjLy6xbsuKauFBc:22 a=PiWMhCrZgk4rakVrzK4A:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyOCBTYWx0ZWRfX5PQntELQ/lY8
+ mQE2+/Uh8dnCCwbyGUcQgZu6Eg/EykWYEZk2is5XlKUiEXY+vkBFNoV/5Y03/Ciu2OfMEn0dMX6
+ JCtz6lwdGTCbUy6L8ectIm+f/2sisyk=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
+ policy=outbound_active_cloned score=0 priorityscore=1501 lowpriorityscore=0
+ malwarescore=0 suspectscore=0 adultscore=0 spamscore=0 clxscore=1015
+ phishscore=0 bulkscore=0 impostorscore=0 classifier=typeunknown authscore=0
+ authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2612040000 definitions=main-2612180028
 
-On Thu, Dec 10, 2026 at 01:32:09PM -0300, Fabricio Akio wrote:
-> A Madera codec with a SLIMbus audio interface is a device of its own on
-> that bus, beside the node on its control bus. Describe the one of the
-> CS47L35, which announces itself as manufacturer 0x01fa, product 0x6360:
-> its generic device, device index 0. The codec's node on its control bus
-> refers to this node by phandle.
-> 
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
-> ---
-> v2: the schema fixes the device index at 0, which the text already
-> said. The message says what refers to the node.
-> ---
->  .../bindings/sound/cirrus,madera-slimbus.yaml      | 45 ++++++++++++++++++++++
->  MAINTAINERS                                        |  1 +
->  2 files changed, 46 insertions(+)
+Hi Mark,
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Thanks for the review, all three points are addressed in v4.
 
-Best regards,
-Krzysztof
+On Wed, Dec 09, 2026 at 10:55:41PM +0000, Mark Brown wrote:
+> > +config SPI_DW_SSI_G2
+> > +	tristate "Synopsys Designware SSI Gen2 controller"
+> > +	depends on SPI_DESIGNWARE
+>
+> This is a separate driver isn't it, not part of the current DesignWare
+> driver?
 
+Yes, it is a separate driver; the Gen2 register map is not compatible
+with spi-dw-core. v4 moves it out of the SPI_DESIGNWARE block, it only
+depends on HAS_IOMEM and SPI_MEM.
+
+> > +	dws->irq_xfer = false;
+> > +	dw_spi_g2_mask_intr(dws, DW_SPI_G2_IMR_XFER_ERR);
+> > +	dw_spi_g2_enable(dws, false);
+>
+> Does dw_spi_g2_enable() affect chip select?  We're doing it at the end
+> of each transfer, not as part of set_cs() or after the message.
+
+It does. The native chip select is only driven while the controller is
+running a transfer, it goes active once the slave enable bit is set with
+data in the FIFO, and is released when the transfer ends or the
+controller is disabled. So it cannot be held from one transfer to the
+next, and the set_cs() in v3 did not really control it.
+
+v4 drops set_cs(). transfer_one() selects the target last and the
+completion path releases it, and prepare_message() rejects messages
+that need chip select held between transfers or after the message.
+Devices that need that can use cs-gpios, which v4 supports
+(SPI_CONTROLLER_GPIO_SS, a spare native line starts the transfer).
+
+> We're ignoring tx_nbits and rx_nbits, the driver advertises support for
+> them.  It's mainly intended for spi-mem but regular clients could try to
+> use it it.  If they're not supported in this path return an error.
+
+transfer_one() now returns -EOPNOTSUPP for transfers wider than one
+line.
+
+Thanks,
+Prakriti
