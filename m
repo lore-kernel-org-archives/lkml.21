@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613669;
-	b=ro5/DMGvBX4rjDpb5aQwR5ldQdyVyx2mqwzvc2kdbEfldX5tvVr6+ruJVaC7r8+HrubS
-	 pe3FzKeO2ZZKvEmq6PSpPCQDwK2qclLgb+khas+6gmalqMCs0Tj28DM6eO0oBF9YzyFas
-	 67P23dxg/5mrXBaA1eodNGa5TAcPr87EcEiUgZ5HY7BkOpqXZ8G0JVlGYmpeglullFM6+
-	 MzbGLvVVbh24bHRC3f42NCN1NdINj0fpyDXDDPxO1feCb+sZCnkLYwpDOQRhB8fKibIxw
-	 ogGcSI0iZh5gtIKlEtZRg3yr7xwtsOKsVtlCngi8HdTtxOiAJ+nhs9j0QOi4D7QgvBw==
+	t=1797613670;
+	b=Tso/k6S9jrh6CKnwwmkw3W4vSHO8mD8xZpRbnDtwfUWOfG2CrHDMWl/+FKGb3PIEwRKm
+	 6lXlEppiXAucYMddPU5DjckEOI91TW3Xzt5P6mOdVRZwbpri8SVr1/JTdEVPeVLroX4Tc
+	 Ku5fQ4bpxozCH0vt45ex/PXHESZBsg3ALP2kWoq51sMi9QA4us6E1FgK8nv2cIEKcwoJS
+	 cGRmpE5MbKSReIIrNwY8nB/krvmPy3BXb60ZQP1poILNFZ9r/zWa9SxJivcHOpMPatjVP
+	 h7+nRRAic8UciSzgEf0S+hMNQN5jklXtm8xh0LPM+DgFYW8LFFMa9zmfMDhFG5tW+BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613670;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=U1U0DwlynFWv9EGb06UBsgn0d0jqclfoStloKb6ZJy0=;
-	b=2IU4m0c1sK7X+ge1p91cVzOvbow2mKyhQohLFKaZeZ3OQTMURARt7jdijGo9rKHsCaMU
-	 yIoozRRmUO3VekpbSd77oIW32QT4cZy8340tcqTLemGg9PQVg5whwmbd3WFMguCAPDDGu
-	 lmmdPkaUKS4G6ourJBinG9Mnze23nrQiw48BhSTI77n/urW5OdBiVynyZ0qs+bAe3uUps
-	 4ipxUIGM5ZPaEah5ebowsawFr5b41OIvaj5TMegt1Rz4r74lH7mxTz7ZwEUszaX6gdLsC
-	 qlojZ6061sCMUTaskVNUc40W9bSgN5FpQgMDYq21nXP1NHs+iPDqz6B0hAPpyC68zpg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rmQZB4JqubKnhCjxckgos+o5xDygRlgkiHzBBLdJuA0=;
+	b=AQHINo2rxv2zr0lQHOv4CX7aqO7X4z4DWXtmpgPS0IvmpkCeYAjhuT8cVr7rezju+ixm
+	 IrXWUUNdn3hPoweMJnGsav8f0eAhPqQC1ggJwTipziX4QjffRBnF1TBFYp/Aw/xD6AZTm
+	 SJ89E1FjxpI5AI46+erhLw2rAvS3yhqSaDWJ/JsI+tIhF4kQNfOGb3vm/tb1dcZEh1Wsh
+	 vH9t+LTX1RtcH1EZW8J6IKvROsb+2vpLu9T8yQMv6Lhg7dOz4mdIJtt3BMoqDOIWz9Vk5
+	 m0CRBd0yocCrws3QcCYAfu9aR0UNZzSHZXpHuBf2sbKB84hcBdfG+D13ELAQXuFgoTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X3JOLtMI;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FqkIxHx8;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376A7606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:07:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 376A7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA08606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:07:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EA08606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X3JOLtMI
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cc758830601so1653393a12.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:07:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FqkIxHx8
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so1056872b3a.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:07:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797613667; x=1798218467; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U1U0DwlynFWv9EGb06UBsgn0d0jqclfoStloKb6ZJy0=;
-        b=X3JOLtMIe9+V7MG3S4Mdup3zD9gynds2lAp/mB/+4MCwuwizVUHiWHG1bz7kBLl7zv
-         ciLOp5B5sgSNalZJxA7/oi9Dci6MTixyNfaC/emGgpwmrShNx0LmtB2neUd1zWMJdlch
-         0sV+D3mGxikdGxL2yEDceguUj8Ubhp9RXU1sv+YFPn/CHFqVlDI07Ej2ZcZZUmZSkpcG
-         QP0tMgu3jmnjA79QJYNPMKI5jQhC7b/d5Zg/p7QEhh6kmAEQFA71zIRxvZ3XLE51k4Of
-         RXzAI4uFxKEyWBvwTPkjaxES1seGSLM6oTjVKZo08Z55OE5aZVaenq6+kx0teUaADdm8
-         bPUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613667; x=1798218467;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797613670; x=1798218470; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U1U0DwlynFWv9EGb06UBsgn0d0jqclfoStloKb6ZJy0=;
-        b=Oll8mq6TQj5Lk59aKYktHWSXGFDFv95Iu7o2SmATlzt2KpJW52wgdm59egHRi9xPLX
-         9PXc+SG5BkX53LEbILhv8BttvwVyRSActeloNQSo3G5b1nqnEPDEeCH7es9/nns94edz
-         mXlSPeVhZyJWyP8f1u69Bf0hnhgtvxEYs0TuVQG4osjqE02EJ87qDs0c1ghX7i/GkVaV
-         Eq9uyP2ZBrvtpjtTs9IyExa/kEzhnz+ifiEy4LoiTYrUipTRSe0j5aWVRguob0rijFO2
-         /Z28CzwNOMqSZHecyJKd3Z45qfZl8udum3r806fRK9DTb3n/yaLjolma6obO4l6znHJn
-         RbAA==
-X-Forwarded-Encrypted: i=1; AL+hErEE1CniUdd578VU0XSA4OqegAcdFhb0gQrtVdu6QMtwIo2+h98c8e+vK30JqfF0Mw15rrojO+5h5dmAUBg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uERZJw5PNA2NaRQZgGHI7S+/+qheuIcvHPwHGUH75rA76/Rwhlj
-	/xwccmtROin+5l0WIjfmdG7JSTzW3u9Oni0Y7Sbj9nO21rd8OUIMyeVa
-X-Gm-Gg: AZFdTZc+Q74yQdiAKcdm2NBWbK3w+k//IWBOrm1fmUjnIXhiNKCMmWd7NTUf2GXZuAu
-	LzxQkumfOmK7CynM0ur3Ny6P3G7T6Sq0AQ0KTqDGQlLyzs2jHN3y3NYHs0D/L+FoIftOU4Md8Mj
-	/hb0pc+kPyKIuyoatgSna0vkZlyh5iTfPtvr7ufiVjiNp3B6ZODy4ahj3wdfzQmc8PvVGJAmqn/
-	/TlxDeuCc1LwFDwHw8btQPUJpzHN1Lw12PZiiq9N7Z/c33jwHaERpSbmCLykFxGA+t8sJML4xfW
-	3xx5A0FryPUwZnT6xo3wrkUXhjaLkIJpLwtJgV4ncrK+PZr4qfavFtP7XmwoIF2K3pvZQ40MpyY
-	8kqJzBqjtESeCmqY7TGKLHWlNseeTyXofNtO0fzQV2a13AtDoosuqXcJWqrcpIQr6XzhA+xm9pl
-	LBujmCgQ/M4lTsFjMNJ/3+87xwNSOmVX6RkLyWGZEG+JJxnZggdYszKrPNp+xwDgk4r+HQq9GQh
-	1wwgMimknIrK7akO4g2m5s0jzSFeAl1xir3qP8MY1M4AG4QDouGP5KAV0NEjwMxo8k0AOgYYq+8
-	MJ+Z29E6lnsApOoRJhr3J4QtZ0qQCu91Nxmj5aziCwCNxEHijTbc2wo7Zg+F3hpB4/1kAuVbNtX
-	t4hkfVP2cWtWvBjndT9/tSJqii//7fk+0gg==
-X-Received: by 2002:a17:90b:4fd0:b0:3b9:48ed:e89e with SMTP id 98e67ed59e1d1-3b970259f56mr4911949a91.43.1797613667428;
-        Fri, 18 Dec 2026 09:07:47 -0800 (PST)
+        bh=rmQZB4JqubKnhCjxckgos+o5xDygRlgkiHzBBLdJuA0=;
+        b=FqkIxHx8lX5sW2uGu462VXCEyGXBsd4g6W/GfKLH8LgP8oCoqy/2mh98AX+il92TXw
+         CGHzdPNTeFJ6NQorSxUcCHBS3NTo/bLu6YJDlnGY+ArQo9VGEQlrO8oyuvYNXjFPXN3P
+         KrbOLN9powTOE5O1Ehgdpguz++M/HMWMFGXHWzz2VSaLJAOMxI4h7v6Zv0j72P1wNQOg
+         sfl5EfaQ13/RHYIpunC4u6zmufSTmWmdXRK1F/ehG/4nERfz3BzsAanLeDvWIDwC9z2U
+         +TFzP7hGSMzZy9D0xTEm03zcEDT2aACGDKWgmeRK6Ec00rn46/y5jSGI7xgR6+DGqkob
+         vxFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797613670; x=1798218470;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rmQZB4JqubKnhCjxckgos+o5xDygRlgkiHzBBLdJuA0=;
+        b=Rz4D1R8OnZIzxR79PJLnk5OxxVPdY2cJXWnppCD2QnBHAD+lyb76MFqe2rhKDZ+ClM
+         PmEeyXBDls3l1+UaQZ/lwK3Kjwwp/hlc/G+hOpVO59ZrtYyritJKdduI123Tri46SZxr
+         Du5/Ilj/AcoOkep9vFHpY7XLJrU+5H6Wu6qk9e3cWlmbs1EBEVH0Gzy0fMWIn9u/AVm9
+         KsGLW7UiguaJJ9VsGhFSLK9juJNZ2KZ4aVCd2uVKoC8F9mn17t7FvNTpg3Lqej+x5Tvb
+         2yEtKgaS8Sfwoo7DBCI0qPPAqYnNE6ZkVJhjeNCGErZELgBTmSMe8p6kNRYMr+dilDF4
+         HW6g==
+X-Forwarded-Encrypted: i=1; AL+hErFQNCthUZoDdoMYWYdnDsCUgHj87vMTaFJraEmA3u+W7+C1rhBFEiie77FfI/UJtClfjgGHM3GhYsxlsTY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlhAT0Ltl0/cKADPbRYhPG/IUCiziudwDctjQGeQREywzKG0B5
+	Me33Rp42ln1D+RNAljsoNNmwCbUVLgbGdWqxz09cpjcAYD/cRQv3YFAq
+X-Gm-Gg: AZFdTZdTAnub6swGp8sLUH9hasomDGmpVcD/zpYfFG1wf1E9isjpquBfUUOC8hpiYBu
+	z6Aw8BmQnVp03bgEeKRnuljr2iDQIdioCzGiJZg4EfUh4EeZUTa/6z3LCgJGlIuZDkJpuivu+J4
+	thDXTjZcTTD5wWa/59VleEnCq9bkBATAXXA4m7JoZZ09KfeYCC3g6HGnD14EO7rir6i4I0FAGS/
+	T5o/TRl15J82g4k4+vWhiptS1+Ee9MmNB4q7W5pn31axGJiyOcrQUmKNGLsJM1eOpk4+KbdUdj5
+	uSTvLbL4nImG0I0OmME2phA3C+YvprL0dRxAAQFX131zaGidboyDG5c6+4QwgsUESeGEI7t7i4d
+	U0syDJW2+nHrRFi5ns7C9t65o907e0U9f+d7TaYJHMBrSzqfrINeCyDYGt+ylILRCNMs+8T85bb
+	IvWKZvziA8NGHpGaYERtdiL6hE5m77Hy2Fzg9j3OhNtbLVZimtmWbosuiMSBvCMoVRXL8Jcy/S8
+	RYU9cdo2UBRVufL3bqJacRBcN1ll+FI7dKYMwiOZYudnXmxSFor4LydDLQH1jsrHyQcBfKM3lO5
+	wBitJBg4AcZaaPmR7SKyI2iCLrcTsd2aWRqegluy0nEgAaVgCGBGg26ge18NX14HZxxzlkVa64X
+	CCNrGOGQD7lQ1cd8c3RGLP586rKbsvZ9N2g==
+X-Received: by 2002:a17:90b:53c8:b0:3b7:e5d2:6378 with SMTP id 98e67ed59e1d1-3b97023e2edmr4841859a91.29.1797613669740;
+        Fri, 18 Dec 2026 09:07:49 -0800 (PST)
 Received: from DESKTOP-GS8NDGJ.tail1c3199.ts.net ([150.117.25.129])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6aa88ccsm367299a91.14.2026.12.18.09.07.45
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6aa88ccsm367299a91.14.2026.12.18.09.07.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:07:47 -0800 (PST)
+        Fri, 18 Dec 2026 09:07:49 -0800 (PST)
 From: Tommy Hsu <toy26zq@gmail.com>
 To: linux-media@vger.kernel.org
 Cc: Michael Riesch <michael.riesch@collabora.com>,
@@ -88,10 +89,12 @@ Cc: Michael Riesch <michael.riesch@collabora.com>,
 	Mehdi Djait <mehdi.djait@linux.intel.com>,
 	linux-kernel@vger.kernel.org,
 	Tommy Hsu <toy26zq@gmail.com>
-Subject: [PATCH 0/2] media: synopsys: dw-mipi-csi2rx: Fix stream handling with routing
-Date: Sat, 19 Dec 2026 01:07:38 +0800
-Message-ID: <20261218170740.14325-1-toy26zq@gmail.com>
+Subject: [PATCH 1/2] media: synopsys: dw-mipi-csi2rx: Honour the stream in enum_mbus_code
+Date: Sat, 19 Dec 2026 01:07:39 +0800
+Message-ID: <20261218170740.14325-2-toy26zq@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218170740.14325-1-toy26zq@gmail.com>
+References: <20261218170740.14325-1-toy26zq@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,39 +106,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes two bugs in the way dw-mipi-csi2rx handles streams
-when the routing is not the default identity routing.
+The driver supports routing, but on the source pad
+dw_mipi_csi2rx_enum_mbus_code() ignores code->stream and always reports
+the format of sink stream 0.
 
-Patch 1 makes enum_mbus_code on the source pad use the requested stream.
-At the moment it always reads sink stream 0, so it can return the wrong
-code, or dereference NULL if the routing has no sink stream 0.
+With non-identity routing this returns the code of the wrong stream. If
+the routing table has no sink stream 0, v4l2_subdev_state_get_format()
+returns NULL and the dereference crashes the kernel.
 
-Patch 2 makes enable_streams and disable_streams translate the source
-pad stream mask to sink pad streams before they call the remote
-subdevice. At the moment they translate in the wrong direction.
+Look up the format on the other end of the route for the requested
+source stream instead, and return -EINVAL if there is no such route.
 
-Testing: both patches are compile-tested only, with W=1 and sparse on x86_64.
-I have no hardware with this receiver
-(the mainline i.MX95 device tree has no camera nodes), so I could not
-write a reproducer or run v4l2-compliance.
+The bug was found and this fix was written with the help of an AI
+assistant (Claude, by Anthropic). I reviewed the change and
+compile-tested it; it was not tested on hardware.
 
-AI assistance: the bugs were found by an AI assistant (Claude, by
-Anthropic) that I asked to review this driver for bugs. It also wrote
-the fixes and the commit messages. I reviewed both patches and built
-and checked them myself.
+Fixes: 355a11004066 ("media: synopsys: add driver for the designware mipi csi-2 receiver")
+Signed-off-by: Tommy Hsu <toy26zq@gmail.com>
+---
+ drivers/media/platform/synopsys/dw-mipi-csi2rx.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-The series is based on the media-committers next branch.
-
-Tommy Hsu (2):
-  media: synopsys: dw-mipi-csi2rx: Honour the stream in enum_mbus_code
-  media: synopsys: dw-mipi-csi2rx: Translate source streams to sink
-    streams
-
- .../media/platform/synopsys/dw-mipi-csi2rx.c  | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
-
-
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+diff --git a/drivers/media/platform/synopsys/dw-mipi-csi2rx.c b/drivers/media/platform/synopsys/dw-mipi-csi2rx.c
+index 745a180a1..62a1f1759 100644
+--- a/drivers/media/platform/synopsys/dw-mipi-csi2rx.c
++++ b/drivers/media/platform/synopsys/dw-mipi-csi2rx.c
+@@ -466,15 +466,20 @@ dw_mipi_csi2rx_enum_mbus_code(struct v4l2_subdev *sd,
+ 			      struct v4l2_subdev_mbus_code_enum *code)
+ {
+ 	struct dw_mipi_csi2rx_device *csi2 = to_csi2(sd);
++	struct v4l2_mbus_framefmt *fmt;
+ 
+ 	switch (code->pad) {
+ 	case DW_MIPI_CSI2RX_PAD_SRC:
+ 		if (code->index)
+ 			return -EINVAL;
+ 
+-		code->code =
+-			v4l2_subdev_state_get_format(sd_state,
+-						     DW_MIPI_CSI2RX_PAD_SINK)->code;
++		fmt = v4l2_subdev_state_get_opposite_stream_format(sd_state,
++								   code->pad,
++								   code->stream);
++		if (!fmt)
++			return -EINVAL;
++
++		code->code = fmt->code;
+ 
+ 		return 0;
+ 	case DW_MIPI_CSI2RX_PAD_SINK:
 -- 
 2.53.0
 
