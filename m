@@ -1,106 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608220;
-	b=AhvGJbVjNL7HRV3sk16m4KIQqDhZCYt4RphIU9IZQFNEc7amuDqKA62qrj7JZAPGngw2
-	 s+k3XBX41PaktacQmESN/SAEX4Bb/l+pI0Wk1arnDPu7zFy2Q2vus41EZzJFVNSCQyZP4
-	 fQpn/8CfzOFtrSufX93m50WSW6bT5+y3ia/u1mYWPfNv2zIuHJiXltOlMCVMy0bgDLz8J
-	 QlWSbiTyiVUi1tLChQMoSR0LtvQ1dbOn0FYe7oG/Px+siIMJkBsaTo3fd8SXrV3cj+RUZ
-	 Nm9qqnXQl8cdc6yHdlP0iQCPbrVVilo6bOYEFNlCL+EsJYXayrgmkjkaEpxZ2+OPERg==
+	t=1797608314;
+	b=uX6/Ms0faDLh3bKbnQLNbtsGca9l1vaVugxO42AE2JV3jBlbZO4g1/H+MljkZ22qb/2U
+	 iL9IbWl7ZuO2IVfaYjko0Q2Zk1Zj61RU9djzPIMDIm3NRx3i2OHjOcIEipM56p47rrgWH
+	 Xs0R8af0/OlyRVZzw12wPATPqRzTAepv/ftkvYjwiNad3ExgP+Tcch9B8TEZiPVQp7vxR
+	 sncLmUeZyGO3v0d2UNnK6i5AElHcyTApacywAhpneWEytkPtFHkaFEEVipjiUz1tdOyzh
+	 xaxlTrjoSi3mrxuVZ1rcSEfByEQhLXja6aTB5/EwoER8mra/wFBHj7gEWzu+ujC7u6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RAEmoKCmox/CG4ZH4ueGFz7vOJrov5PrwxSzEQMBZ7I=;
-	b=quC6MXQ0TTFiuY04FG2utQuF1MciRI159LShKWbFdgc6yX9mR2tYcZmrBe93LFGs3oDi
-	 mpYiCGEXVMG842aA0Nka37m3i68KQe/1UWr3ukfu7AOrqVXHjKzaw5t3Cf6pLeoXzNjy7
-	 6LRg30HASmkzYFjsgckOQLaUuWROvj7vfjdSU8JJUItM3Q3SJagE/Ok2sv8zS6h7Jlbhh
-	 D4/Y/ZYxw8N1/ypoiKDoX3wSqYoG4uNl5oAN9YABPREwNItRp5efIQHsiyvDOd88lrfDF
-	 spEwl68STsacyL3XojltBheekXP2IDy2+/Xb+/RsF7ZliDgktIwLdbmhlndVxlfYJlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608314;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=lo9wZe1TDjJt2kRbDtErM0F2xx1jj54k7gwX0qCab0o=;
+	b=jajO1ls7E/ZF5Z2VuqgBPW152oCc2FCsXrpyPwUHRKBBriWPzUbiTPle/rc2NNO0NzAC
+	 Yzs/CJRvAmpl6taMaDc4CJX4GKW/WNlFgCG9jUr+cbeDdJNnojraYi+I+1LRV+sDKNXp+
+	 wzBNpBWRy4w8VhyR6bxhyozlDb4FFqZOLIZswX8CHzfn7zOri34xUc+0DdVNTii47U68Y
+	 PUPTsKW1rGJ7Qjs9ZajWFXzYRO9i0Tziq6fZ836dNpWf8+kEscBEiwwYuMi8jUmVcVc6t
+	 qPGUCw25F8RO71qYDGCPkncJ6numrT6ESoQj+AnjqLrIbasL+QXrydWuhxJIss61xzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iw4WT7YE;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VADNzyo6;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Jhu0s6lC;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A0FC606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A0FC606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B280C606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:38:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B280C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iw4WT7YE
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd81927addso17013115e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:37:00 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VADNzyo6;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Jhu0s6lC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797608312;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lo9wZe1TDjJt2kRbDtErM0F2xx1jj54k7gwX0qCab0o=;
+	b=VADNzyo6wO0EUVgGKNbqXgFGHKIUumvgC3o3Gl59rMbrJqQ15vrEML98FDPU9PheIVq5nT
+	0ZlBRUVeWurnH1CnPNtmALDhhotwSQZykPGtKVGL9r5VS744BP7n4uErN5IMpyScrVbs07
+	tm9mEsaxjgzEoQ9QqcPfq3H3MjbIKDA=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-70-Ot-8sXJrMx6K-snPULWXeQ-1; Fri, 18 Dec 2026 15:38:28 +0000
+X-MC-Unique: Ot-8sXJrMx6K-snPULWXeQ-1
+X-Mimecast-MFC-AGG-ID: Ot-8sXJrMx6K-snPULWXeQ_1797608307
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bd84319f38so15426475e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:38:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797608219; x=1798213019; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RAEmoKCmox/CG4ZH4ueGFz7vOJrov5PrwxSzEQMBZ7I=;
-        b=iw4WT7YEEowV5+ptvNXkdsxjrO/m4JH7sQfbNtG3JSbT7JtM/CuAbVnPvt9YyfuO9N
-         CIVWJSrWymBHEtqS2di5reCWjvprxdGF3HaZsdcgX9IZs4hQM6iSPdPjDHYiFWWJUbTu
-         kujWeX8FzJBKTp5FsPQiopqXkeBLrlDBFAsCH1+yKRC+HR0HKzw50gm654XDT2BQ7YWl
-         +W60NgbvyS4D88X74mKylRMw4QfS5t+A8vwLhWXCWTBL4W/QX9a62rUnua1lfIKfYL9b
-         1eWLEfEKlXHsspEzVxA6EkbB596608RaBQJuaTVqFQDrAYIgy72LMcCjbq8DK8/0HIqi
-         xiCg==
+        d=redhat.com; s=google; t=1797608307; x=1798213107; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lo9wZe1TDjJt2kRbDtErM0F2xx1jj54k7gwX0qCab0o=;
+        b=Jhu0s6lCGgC4VtZ3i85tFcyraw9GpSw8Iws0V1tdWXKziszQYbDtxTOiIc37fMC5DW
+         3PntOh7s3Pfx/EGLhng0i7s6Bn36ClI7fi55Njuhwc+fSM444dyvnAbi/QchGcdG52aI
+         GmdorSoMqlfeOsu14kPEtYa/QxqFClWK4LinC5oW3GQXEnaBpmv9BsWv78bAau4NhZ7f
+         X6qBibXgDf+74SPqrxnpai7Q0lqyA3fZdhuQB+lHG6dM15ZdcqKQs2iyyg/KAabnlfHm
+         Bp7EbPjhwOSWq5KNTcKQUCYPYhQIlaFJhI851ipwsOl+LCkIlsX72v8afnlPnHedZz0O
+         jfFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797608219; x=1798213019;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797608307; x=1798213107;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RAEmoKCmox/CG4ZH4ueGFz7vOJrov5PrwxSzEQMBZ7I=;
-        b=14B2XkyMCvjAWcA/Hh3juk8MOskqptVxx2gWGi0xJ6htDhnajBYKtlmXB4Sbmab2+t
-         w4+NHR21DLmnnHX84CQdlxEdjT35YPEuCtvhOcHKdTuGKsR355h5Xx+1oprGIgKsss3c
-         LIkmwuaTgRjSN964pZF/m9AWNVKtNI5XvMJCU7Guh4B8hN+ssopNH3cnYDJCqA9+rK0j
-         04lDWd+5Ieb/Fp4p/vRSHdij8M8+otQwHFu5Rjt4KxTsLVNHGnlcZHBsqiDxylIM4iKy
-         Ns0OeA2SRU7IV45eiE0k2yebTRIzr/yPRI3YgnxuEbCVMmFxa6hmVMR+1hfD5Xj29y/r
-         4iGw==
-X-Forwarded-Encrypted: i=1; AL+hErHHpQf5hc2WxHsAtoHYcmvscN2KvZRbLfQA9TJ4QnQfvrsgZeFwt/d54z277Tehu0nvhmKO2ZQQHbt+D10=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqWzWmqE33pl9PvfZpcMo0sjTD2LCVf3yXVZVP3/sDPPZYF3vp
-	UkOduYI27gEo+/ELjk6tw2ZwYP2J7PUbxPdkXcCVrBMyn6X3H/Hoiic7
-X-Gm-Gg: AZFdTZd1H3TqONwiiJ3K3h3Od/RX9RwYg88gkUO4LBGMbSdhtXDB0HEOTqJz6/4Jhja
-	Pn+l24xDf3adcHC1XKEUzLQaK2xYZnyCIMNGmtnHaALfeJQJr2m2J975U7FCGXQkwK4XmZJmnSN
-	HK38DJ3sPic2C6zr5EoSUen07BYdtdp8JOhi6PEX0w/XDmPMnMZfDTlQ4VYQaaMxU81T72azM90
-	Kvv0ixO7PT5U289z3EY7B1o604ERRgbOCFLAWibb3u3GqJN0mLQmqjiib2cSokT+GqgRR/VUVFz
-	d1T/mYEowQP1Sxk/RmxtNkHgHi4KVhEI/xaClPU75l+2H/NcK5obkd0yYEzI7emPvQmN88zNFLN
-	m7HTW/H0qIW+IyLxqzXc/S7CrHR0oxTOXeijwqHT+KEri4dQ//7n2l5UK+/eFc4MMgWmNkQ5V9v
-	2Nz8qKv1MqjgKx2cLe0ibibb6meFTVB3smaggi/3+s9+gNlD8L1ccYHqLHtSq/59YYHZXhOQ0VV
-	8/72jMGZPbe9YHFdjI5m0tkCDz4C3s7dTsFUheHiafhmeIsn90tgtu+jH97FpiARQyyqQjDloO8
-	qUudbPuoZqN/HwBXWrysuXi+ijXHv4sfgidTYW+EaM0FvAuKp24z7n0+zPmojXaWKzHvQ1dXphU
-	nHNqbWVg6/4sa
-X-Received: by 2002:a05:600c:3ba2:b0:4bd:8fea:5795 with SMTP id 5b1f17b1804b1-4bda5ee1f50mr48682765e9.4.1797608218606;
-        Fri, 18 Dec 2026 07:36:58 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf5d87csm3558925e9.0.2026.12.18.07.36.58
+        bh=lo9wZe1TDjJt2kRbDtErM0F2xx1jj54k7gwX0qCab0o=;
+        b=yZ5vxaG4TuP0NKzd0Ean9DeGBUk3oQqkCJ8gv58XsTw9UEAXG4p+K+Ojj9wzTaBBw3
+         2Ot+odOebF3LP1mYOESTMzyVTTUzuvA0zi+74rTVhRxZvTbhGtxKba6pSW4yydsx0PAW
+         nZZnPq79tgtoW/RDyc5a/Uw21JYktuci18Oqr5ZenDs1eXJlFKAjMyll41dZ7ArV5+IB
+         uGDK57gBw7tvaW485QduOQ36vaWhHuFjcV06uTxBQPDKf7cZrlWcWyO2MS2WLYEaTXC+
+         koBBK1jNHGrdO1ul9pP+Wi3m1oofkfOFr2cv1ATSfr/bFpwnCsc/WdLGEHlW09dICg3A
+         EPKQ==
+X-Gm-Message-State: AB4q+uF9dHxFCpCFs5AKVefOnnqRc0WTg0EILSiV8hPMMnKSYjOLRJC6
+	7TWkoBwoP230xWbEZH0B6Uor3m7znrY7TcxY/VOiLM2TTaaYfCJkOvLk2GHTeALbckoByKeqkXv
+	oHKqrO3fm32/HreATPUPyGVIQ94B6dDZ87AUnEpcsHdk+0IG9G2O04P1kWV3ltOgIAQ==
+X-Gm-Gg: AZFdTZfyA7/IU20s0bBa6A5EPij2djMEIzY/qgOFnJyCxDeqjaNKv1yVW0KtcWjVlS5
+	SOFOWDx9mmmYweNF5vC0Rwrg8uEtYCN4bQQ2+DjBkLcXZLeOsZFfLioqtx372jrtrBfk+fthngB
+	mhTnnFvHB0RDrkOQa/s+xDeGXiTZEmpwRmqCQtOHm1CrIj8l/eWRwvRt7X63YwIH/pp7zDFZ6iC
+	Ox/EXOIldT/RKMofOs06O0Sif71QVYydNk1AVrb1naXYYpHNU3C3j5CzyeBDBf7lIW64UfKQ/xT
+	CY0NaJvvcJBezOJMSJLq3fE/c4/jWBAZcVORZ1rZJkDBkRgCQlXUgxsBch8aXYbCzJ/uAaf1JJ3
+	CQxnjBwZFj8L5v7kvje66f+LNxWbr8Wlz11fKVt4m9VnElG2afHJ0R4Q9Rmk5NNICs/ES03OVE6
+	pWx8HoIpwQlWzL5pixt1Cyy/6rTjbPmTNeRY4INwQvC/6LX4vhMQ==
+X-Received: by 2002:a05:600c:34d6:b0:4bc:9068:fc5a with SMTP id 5b1f17b1804b1-4bd9e114184mr106325335e9.19.1797608307269;
+        Fri, 18 Dec 2026 07:38:27 -0800 (PST)
+X-Received: by 2002:a05:600c:34d6:b0:4bc:9068:fc5a with SMTP id 5b1f17b1804b1-4bd9e114184mr106324715e9.19.1797608306718;
+        Fri, 18 Dec 2026 07:38:26 -0800 (PST)
+Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a9581sm4181125e9.4.2026.12.18.07.38.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:36:58 -0800 (PST)
-Date: Fri, 18 Dec 2026 15:36:56 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Arnd Bergmann" <arnd@arndb.de>
-Cc: "Helge Deller" <deller@gmx.de>, "Helge Deller" <deller@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- linux-mips@vger.kernel.org, "Max Filippov" <jcmvbkbc@gmail.com>,
- linux-kernel@vger.kernel.org, sparclinux@vger.kernel.org, "Chris Zankel"
- <chris@zankel.net>, "Geert Uytterhoeven" <geert@linux-m68k.org>,
- linuxppc-dev@lists.ozlabs.org, linux-parisc@vger.kernel.org, "TAKANO
- Mitsuhiro" <takano32@gmail.com>, Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?=
- <linux@weissschuh.net>, "Andreas Schwab" <schwab@linux-m68k.org>
-Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian
- architectures
-Message-ID: <20261218153656.382f5af9@pumpkin>
-In-Reply-To: <9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
-References: <20261217203946.4540-1-deller@kernel.org>
-	<20261217203946.4540-2-deller@kernel.org>
-	<20261218132811.70a09a6a@pumpkin>
-	<94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
-	<9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Fri, 18 Dec 2026 07:38:26 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: Albert Esteve <aesteve@redhat.com>
+Cc: linux-kernel@vger.kernel.org, David Airlie <airlied@gmail.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann
+ <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH] drm/ssd130x: Use DRM_SIMPLE_MODE() macro to set the
+ drm_display_mode
+In-Reply-To: <CADSE00Kz+J_SdaMZq4se6pyhgH6j7p32pQtK6=_rF0jJNK8dKQ@mail.gmail.com>
+References: <20261218144632.4102237-1-javierm@redhat.com>
+ <CADSE00Kz+J_SdaMZq4se6pyhgH6j7p32pQtK6=_rF0jJNK8dKQ@mail.gmail.com>
+Date: Fri, 18 Dec 2026 16:38:25 +0100
+Message-ID: <xlv1cxqyoaz2.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,128 +120,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 18 Dec 2026 16:03:50 +0100
-"Arnd Bergmann" <arnd@arndb.de> wrote:
+Albert Esteve <aesteve@redhat.com> writes:
 
-> On Fri, Dec 18, 2026, at 14:38, Helge Deller wrote:
-> > On 12/18/26 14:28, David Laight wrote:  
-> >> On Thu, 17 Dec 2026 21:39:40 +0100
-> >> Would it be clearer to use _u32 and _u64 rather than __kernel_ulong_t
-> >> for the msg_time fields.  
-> >
-> > It might be "clearer", but that would be very wrong.
-> > __kernel_ulong_t resolves sometimes to "long long" (u64) even on a 32-bit
-> > platform. x32 and MIPS n32 seem to be such platforms.  
-> 
-> It's only x32, and that is probably going away in the next merge window.
-> MIPS n32 has the normal 32-bit __kernel_{u,}long_t.
+Hello Albert,
 
-That means that n32 needs to be excluded from the initial check and
-select the correct one of the two 32-bit options.
-See bit lower down...
+> Hi,
+>
+> On Fri, Dec 18, 2026 at 3:46=E2=80=AFPM Javier Martinez Canillas
+> <javierm@redhat.com> wrote:
+>>
+>> The driver is basically open coding exactly what the macro already does,
+>> so just use that instead. No functional changes.
+>>
+>> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+>> ---
 
-> 
-> Please just leave x32 out of the change, to make it easier to remove
-> that later along with the other __kernel_ulong_t references, and
-> that means you don't have to pretend that these fields can ever
-> be accessed together on 32-bit architectures.
+[...]
 
-Doesn't that also mean that the __kernel_long are always just long?
-(which does let you use %lu)
+>>
+>> -       mode->type =3D DRM_MODE_TYPE_DRIVER;
+>> -       mode->clock =3D 1;
+>> -       mode->hdisplay =3D ssd130x->width;
+>> -       mode->htotal =3D ssd130x->width;
+>> -       mode->hsync_start =3D ssd130x->width;
+>> -       mode->hsync_end =3D ssd130x->width;
+>> -       mode->vdisplay =3D ssd130x->height;
+>> -       mode->vtotal =3D ssd130x->height;
+>> -       mode->vsync_start =3D ssd130x->height;
+>> -       mode->vsync_end =3D ssd130x->height;
+>> -       mode->width_mm =3D 27;
+>> -       mode->height_mm =3D 27;
+>> +       ssd130x->mode =3D ssd130x_mode(ssd130x->width, ssd130x->height);
+>
+> Since this is the only user, you could avoid the function altogether
+> and just do this:
+>
+> ```
+> ssd130x->mode =3D {
+>     DRM_SIMPLE_MODE(width, height, 27, 27),
+> };
+> ```
+>
 
-> Note that things are more complicated for shmbuf.h which only has 48-bit
-> timestamps on mips32 and sembuf.h, which has 64-bit timestamps but
-> has the upper bits out of sequence there.
-> 
-> >> And/or test sizeof(__kernel_ulong_t) == 8 instead of __BITS_PER_LONG == 64.  
-> >
-> > Not 100% sure. I kept the __BITS_PER_LONG because it was there before.  
-> 
-> You cannot use sizeof() checks in preprocessor conditionals, so __BITS_PER_LONG
-> is the correct thing to check for.
+That makes sense indeed.
 
-Brain-slap...
+AFAIK a compound literal assignment needs an explicity type, so you meant:
 
-> On new compilers, we could use the
-> builtin __SIZEOF_LONG__ constant, but that is not portable to all supported
-> userspace toolchains.
+       ssd130x->mode =3D (struct drm_display_mode){
+              DRM_SIMPLE_MODE(ssd130x->width, ssd130x->height, 27, 27),
+       };
 
-Would that be wrong for x32?
-Isn't long still 32bits.
+> Or is there any other reason I'm not seeing?
+>
 
-> 
-> >>> + * Note that
-> >>> + * - powerpc uses the high/low layout for both big-endian and little-endian
-> >>> + *   userland
-> >>> + * - MIPS n32 defines __mips64 and uses the 64-bit long types, even though
-> >>> + *   __BITS_PER_LONG == 32  
-> 
-> It looks like this was the case until 2019, but I broke the uapi header
-> with commit caf5e32d4ea7 ("y2038: ipc: remove __kernel_time_t reference
-> from headers"), failing to realize that __mips64 was defined on n32.
-> 
-> I checked glibc and musl, both of which have their own definition for
-> msqid64_ds that matches the compat_msqid64_ds layout that is actually
-> being used for n32, so neither kernel nor userspace actually used the
-> broken definition.
-> 
-> >>> + * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
-> >>> + *   sh-be, and arc-be use the low/high layout
-> >>> + * - x32 uses the same binary layout as 64-bit x86_64
-> >>>    *
-> >>>    * Pad space is left for:
-> >>>    * - 2 miscellaneous 32-bit values  
-> >> 
-> >> That pad is 64-bit values for 64-bit kernels
-> >> (and you might be changing it for n32 (which matters) and x32 (which
-> >> probably doesn't)  
-> >
-> > Right. I should change this in a v6...  
-> 
-> In practice we can only use two 32-bit values for any portable
-> extensions. In theory we could use a 'long' or a pointer.
+No reason. I guess is just that this convention is not that used in DRM
+(or at least I haven't seen it that much), and most drivers use helpers
+even when there is a single user.
 
-What to glibc and musl have for the pad?
-The kernel shouldn't do a RMW that goes beyond the end of the user
-structure - if you are really unlucky it might break something. 
+I like your suggestion though and will change in v2. Thanks!
 
-> 
-> >>> @@ -25,25 +29,34 @@
-> >>>   
-> >>>   struct msqid64_ds {
-> >>>   	struct ipc64_perm msg_perm;
-> >>> -#if __BITS_PER_LONG == 64
-> >>> -	long		 msg_stime;	/* last msgsnd time */
-> >>> -	long		 msg_rtime;	/* last msgrcv time */
-> >>> -	long		 msg_ctime;	/* last change time */
-> >>> +#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
-> >>> +	__kernel_long_t msg_stime;	/* last msgsnd time */
-> >>> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
-> >>> +	__kernel_long_t msg_ctime;	/* last change time */  
-> >> 
-> >> Any idea why those are signed?  
-> >
-> > No idea. Seems historic.  
-> 
-> The reason is that time_t is signed.
+> BR,
+> Albert
+>
 
-I guess it doesn't matter unless you set the system clock to 1960.
-Splitting signed values in two is a recipe for bugs.
-Especially since the static checkers (and clang?) don't like you
-using shifts (in either direction) on signed values.
+--=20
+Best regards,
 
-(I wish they wouldn't, it is only a problem for non 2's compliment
-systems (which I think the next C standard requires and I don't think
-gcc or clang support), and cpu without a sign replicating right shift
-(nothing I know of for the last 50 years). Next they'll be warning
-about memset() of structures containing pointers because NULL need
-not be the all-zero bit pattern.)
-
-David
-
-> 
->     Arnd
-
+Javier Martinez Canillas
+Core Platforms
+Red Hat
