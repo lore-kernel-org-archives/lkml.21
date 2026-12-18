@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797558704;
-	b=aKwQqNYeiqmWIbKVCedqb21s2Q5BpAB4oWU5HY/pzYthvjyv1tNW6lkpWg2mxBx6XctQ
-	 8qIttscSlEjoZJ6Y77mhJpV2SUMPjOaY7D9OKAYCxeMd2592oxkwcqSr8/PYyxB19FGzw
-	 L/ZAbbnnlT1BPfLFfnG4jlQ8cHZVDRB3aQbXbQGyRlDqt+70WvEVuXyRpdVvScptVKuGB
-	 dK9AlWdyYtajRZMHxfFVPJsKbuIaoGGcaurcEcuW+mPGsD/lv/zc9GJXmLWBMitclbS/G
-	 Xys11/GM07IY43S+MYfncXv+4JNScoxGoo2YviiHnJ47Bbre8cvcHv3jVquliT51voQ==
+	t=1797558842;
+	b=FqwP9Zt4eJUKHDsEDvQqqYUkFm7enJMDumG2smau8QRhyRm1hayl5qfMClTNU5rNAxwq
+	 Af4i6eO5pzfDKBDRWhxl9fub6kHAB0GzDZXFUyW9fhJJ7gUwhzOkjYBfyctfPy6c+3EeK
+	 KTeSjdWsPOsx7MF6cJbA6nJTYD07ZqF9FDLKWTe01Arxp9W90ND/mq8HFWxuOn7llvY0k
+	 zgOhgAsRwbcaGgen1srPKwKG5ixLu8DMj5saKmcn/0dxiB22P7fvIqTRIVw3023JkLZYE
+	 /upxnQlxO3iw/Xn8X9PNHjwJS6CQa0UE2Y6iDT8LuXd2B7owHU/n3P1RIQpXw3A8t0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797558704;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558842;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=aFD91psdHxF0ajdenyePsWSumBKcPIxfQc1JLBkuI+k=;
-	b=notSTqEqRCR2Kp3cnZLiaTQGM818wiD7a7b+X/mTaUZWvlY7Ofwcr/Cm8UhmJWPteGjx
-	 /KmYYNEj4iDozqbpeCkjHObsEyoElUntXfcUDB7ObY6FiiVJIT/HTuJ9cAlFO89GexnYN
-	 B1vBQV7EZeASf4skGSy1O6hCpNIOOiqCACQzb5R0mubI1Uzn9h9TrSoUulINyWilQge1H
-	 er4RcLdR987TmcuKqukbjPWfVxCM/vNYleyQwGyJIaeHY8/usETnkatZq6ZTr1h4oKSOw
-	 V9xvRvkmKYct2Q/HSdnaUGHrT/c212Z8t7TveVf979//mS6YX/R2Bqh3Y1RGq/5l2Lw==
+	bh=U8ZnIq1sLeB8F98n1+7BTulPjfDHnlZjRY+TqtDQs0k=;
+	b=0cMbrZiBa+KJeisW36XK1HhYUTaJ5C5afwIUC3miQgSabBjwDmWjgTkCc/qJC77MeEVx
+	 ODNzb57732xkXZy0D+p86OAjGlHo7WweTkOZAnW1VbHGUi6YU30IRuCAi/4WjMm3JL3pB
+	 bRDmKaxt0tZpdrFivsJnn3yoVOGXud9jDigQhQaxt2bvq06q962b6rMswImr80VUvKOYh
+	 D0K2s2PzqQfqo7B7WhJosJlq5NWmb5v0utHp9hRsHDEt9DdV5qpSE0WSIe3bzLnH9J14J
+	 j9IzYhbPJHiBENWVRHpFz+vUsP8+RpqCx1oatwyjwqAUOBwCnGyjSGmW4aH0BTER7HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRZWDElx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="U/r1Gzq5";
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC39606A31D;
-	Fri, 18 Dec 2026 01:51:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89436606A31D;
+	Fri, 18 Dec 2026 01:54:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89436606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRZWDElx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF86A1F000D9;
-	Fri, 18 Dec 2026 01:51:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797558704;
-	bh=aFD91psdHxF0ajdenyePsWSumBKcPIxfQc1JLBkuI+k=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CRZWDElxYKfS/ib30ZPGiDg+F0093V/AxW/twU5RnqLM918dAJ01TRiDT9ALttA6A
-	 OFVPxRppC466qB76sDlinFf04v3yqA4eFJ4EgKJvqQB0ciuXxMa7LIxDRypdcOQD3V
-	 hRR77hP29hLkjfZ5uGuxbZXT6vWOBM+r2Aiw7vD1/mDFEeMh8e1HnQk6LgaxPPCwO2
-	 hEGTq+l4spm2rfVxZ0mn3GMYFnTsI46TYy2u+tM2egzH9zw2OOsqDQTHMlRsIcLOPM
-	 phcm6PkUqY+KJJtCSmRKkWu/IEYzPm7d2dS2g4B9QxAGRnxkYouiEvx2yQqzmtTt3A
-	 WC/Q0hfyXzcGQ==
-Date: Thu, 17 Dec 2026 17:51:43 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Linkui Xiao <xiaolinkui@126.com>
-Cc: Paul Moore <paul@paul-moore.com>, netdev@vger.kernel.org, "David S .
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, James Morris
- <jmorris@namei.org>, linux-security-module@vger.kernel.org,
- linux-kernel@vger.kernel.org, Linkui Xiao <xiaolinkui@kylinos.cn>
-Subject: Re: [PATCH net] netlabel: fix a race in
- netlbl_unlhsh_condremove_iface()
-Message-ID: <20261217175143.0156c38a@kernel.org>
-In-Reply-To: <20261127092325.3563681-1-xiaolinkui@126.com>
-References: <20261127092325.3563681-1-xiaolinkui@126.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U/r1Gzq5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797558842; x=1829094842;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=U8ZnIq1sLeB8F98n1+7BTulPjfDHnlZjRY+TqtDQs0k=;
+  b=U/r1Gzq5oQtyECZNNiyOul5xS73v1r5Uysni2hOQOyOO0BOu2Ct4v/4T
+   OUKLUAVb8m2Bcba6tdH/4PFbiWnZqnrJO1Ey0ACeASiX5HhoMw1bInRs1
+   67Fa/7NY0YIY6zUukj1MYdy/nL28HNKnhyJuEhDQNZ1gBHsj1HulU7DoG
+   Bcd97Yyrh3LJVTSgzdLozYwA5J0N20L+PoJ7S0ZPdslJRIHlKtz0oTrZr
+   u7pmsqHy1JzikSaC8NBp2T8BEu49RYLf0I+IJ9Hz88Nwu42IRYb/J7JPD
+   45ywYtCxFAuIpsHADuTdWDVFTMqVHyNNyAnhz5KeUsa+e6V2sKHdi3VrB
+   Q==;
+X-CSE-ConnectionGUID: ydevY9UFSFqxfQejv8iQNQ==
+X-CSE-MsgGUID: mRvPmA1NSrK1gUsioWaXAA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6699113"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6699113"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 17:54:00 -0800
+X-CSE-ConnectionGUID: mHkpUNf+Sv204oVCoYv3tg==
+X-CSE-MsgGUID: IX09fXc3SLamKtY12xab5w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17735364"
+Received: from linux.intel.com ([10.54.29.200])
+  by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 17:54:00 -0800
+Received: from [10.238.144.109] (unknown [10.238.144.109])
+	by linux.intel.com (Postfix) with ESMTP id 7221D20B8CEE;
+	Thu, 17 Dec 2026 17:53:56 -0800 (PST)
+Message-ID: <f48dce14-2ece-4af4-b361-e1795eda614d@linux.intel.com>
+Date: Fri, 18 Dec 2026 09:53:55 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,10 +76,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3] bonding: fix use-after-free in
+ slave_kobj_release()
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, jv@jvosburgh.net, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, gregkh@linuxfoundation.org, jamie.iles@oss.qualcomm.com,
+ linux-kernel@vger.kernel.org, jiayuan.chen@linux.dev, horms@kernel.org,
+ liuhangbin@kylinos.cn
+References: <20261216015133.1142601-1-baoli.zhang@linux.intel.com>
+ <179751564147.3147.10963747181545446483@kernel.org>
+Content-Language: en-US
+From: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
+In-Reply-To: <179751564147.3147.10963747181545446483@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fri, 27 Nov 2026 17:23:24 +0800 Linkui Xiao wrote:
-> Subject: [PATCH net] netlabel: fix a race in netlbl_unlhsh_condremove_iface()
 
-Applied both patches from this thread, thanks!
+On 12/17/2026 9:54 PM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 · High: 1 · Medium: 0 · Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [High] The fix is incomplete for the problem it names.
+>
+> --
+>
+> bonding: fix use-after-free in slave_kobj_release()
+>
+> This patch removes the slave->bond dereference from slave_kobj_release().
+> With CONFIG_DEBUG_KOBJECT_RELEASE, the deferred release can run after the
+> bond has already been freed. ad_info is now freed unconditionally, which
+> relies on it being NULL outside of 802.3ad mode.
+>
+>> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+>> index 042d7c75548fa..a02d9c8218c22 100644
+>> --- a/drivers/net/bonding/bond_main.c
+>> +++ b/drivers/net/bonding/bond_main.c
+>> @@ -1732,11 +1732,9 @@ static void bond_upper_dev_unlink(struct bonding *bond, struct slave *slave)
+>>   static void slave_kobj_release(struct kobject *kobj)
+>>   {
+>>   	struct slave *slave = to_slave(kobj);
+>> -	struct bonding *bond = bond_get_bond_by_slave(slave);
+>>   
+>>   	cancel_delayed_work_sync(&slave->notify_work);
+> [Severity: High]
+> Is this fix complete for the deferred release case it describes?
+>
+> This cancel_delayed_work_sync() is the only cancel of slave->notify_work.
+> With CONFIG_DEBUG_KOBJECT_RELEASE it is deferred along with the rest of the
+> release, but the notify work still targets the bond's workqueue.
+>
+> __bond_release_one() queues the work while it holds RTNL:
+>
+> __bond_release_one()
+>    bond_set_slave_inactive_flags(slave, BOND_SLAVE_NOTIFY_NOW)
+>      bond_set_slave_state()
+>        bond_queue_slave_event()
+>          queue_delayed_work(slave->bond->wq, &slave->notify_work, 0);
+>
+> RTNL is held, so bond_netdev_notify_work() fails rtnl_trylock() and
+> re-arms itself:
+>
+> 	} else {
+> 		queue_delayed_work(slave->bond->wq, &slave->notify_work, 1);
+> 	}
+>
+> After that, __bond_release_one() drops the last reference with
+> kobject_put(&slave->kobj). It does not cancel the work first.
+>
+> When the bond is deleted, netdev_run_todo() drops RTNL and calls
+> bond_destructor(), which does:
+>
+> 	if (bond->wq)
+> 		destroy_workqueue(bond->wq);
+>
+> The kerneldoc for destroy_workqueue() says it does not wait for delayed
+> work whose timer is still pending: "All delayed_work must, therefore, be
+> canceled before calling this function." drain_workqueue() only checks
+> pwq_is_empty(), so it does not see an armed 1-jiffy timer.
+>
+> The timer can still be armed at that point. That happens if the last retry
+> failed rtnl_trylock() because another task held RTNL, or if the work
+> re-armed itself during the drain. Can the timer then fire into the
+> destroyed bond->wq?
+>
+> In that case delayed_work_timer_fn()->__queue_work() would hit this
+> WARN_ONCE:
+>
+> 	"workqueue: cannot queue %ps on wq %s\n"
+>
+> If the RCU-deferred free of the workqueue has already completed, it would
+> read freed wq->flags instead.
+>
+> Would it make sense to also call
+> cancel_delayed_work_sync(&slave->notify_work) in __bond_release_one()
+> before kobject_put(&slave->kobj), while the bond and its workqueue are
+> still alive? bond_netdev_notify_work() only uses rtnl_trylock(), so this
+> should not deadlock under RTNL.
+
+agree, this is a real issue.  will have v4 to add a 2nd patch that 
+cancels the work before the slaves i put in both places.
+
+pw-bot: cr
+
+>> -	if (BOND_MODE(bond) == BOND_MODE_8023AD)
+>> -		kfree(SLAVE_AD_INFO(slave));
+>> +	kfree(SLAVE_AD_INFO(slave));
+>>   
+>>   	kfree(slave);
+>>   }
