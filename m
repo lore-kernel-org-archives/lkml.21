@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627333;
-	b=gBG140DLf1FbJ42Vx53l8hToYWiv2h367YLVCe7st1MUhm5gF7tfvHjxk+I90jSNVAqs
-	 zonEj01qlhLKmFPSkuzXTpQAiDIF42+Qkz/6LPMUqk9Gbl8CtB/IZ65/BzlhOCNjCfctL
-	 m71bIM2ZGqLgLUFJhqqeyrc73AXnXXL7y9EW0SBu52IjiBcjfP+oPZFJL5s8aO7dYig4o
-	 i5ufYqbZZ8gTybLY6lLVP8ZzZ6D8fElfGZRZ3YgOGUMJWRuBgHAwd0MuIWgLPwzsNiTU6
-	 /irvoPfMtovBsQj27qq2AoeHJCkCiKCeCSJFtTGifU4G+wqzX0ADK053fQygUBpzmHg==
+	t=1797627371;
+	b=0EcchNElR49PkMP0RAkxIOGvTWb5X87sowky4eEvry9sohZhOBH0xK8CSnt7AeYugLzP
+	 4ueVNYWf9IsrHlOcdptArabBqMBhazleSnho2K5/mgKZ+NldrsZ9awPpdYFKtDA8jJGON
+	 ZNAdMmOdn0lJwbeIz917uEfjuBAClDKKyGY+nJdXiNNyaxvyMTpMTj/vZ1bCLCj/7JPf+
+	 X6NrbT+5W8xiw1HPutnMJ++/UbYPIDIyeufRebAOIUqmWOxO42ivzqPL0U7aIAp+emk0s
+	 +nkXh1QAT4NtHeCswewJiL/qiodiPWNtB4xB9D12A8lvPzO/YegG8qhyCJXHLfaSVIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627333;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IQpOu9Ze21EFVBwAIa4MfKzpg8XW8ZLpMo/ESbHghDo=;
-	b=5n27sS1Wc7/ttnYEiKanlsT6WvySl5x0Ub+VjwzoHVx/ktBh8LKRPGUw7qMkISdD5Wdh
-	 zdB5v3BUrKu5Eq7iaq/pxb6wvaJjE07Z6Ss9s3YzE5/UYI+BhKGv3x3/aMcL7ZFsJ92Vg
-	 gRh3CSBlJcF2WQ0Y97M/tIcJf1qjEmOizWx13tKHFviJ4ANBn5EpuJPGqeIqA6+dfUHYH
-	 2GmJ8W1LMcqqisq/gbvTMhI/TQlj1UhxO8mu2S00ioQt4OZoN7TFIWYjYmp/eO3BY11EU
-	 YICy3+VRR45vwBqhQl8NjE7KUw7sxGiSDh8xO36kkN6Z3tpYRCiDDafak510Rf55bSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627371;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BsDW/gBtOK37kTs6Z6gWkHBzGScwouk17qEIWXaaIe0=;
+	b=K8roQG3eyWcvcSGrVtts+W0b7Fbdxg5Ddg+TUMY/DczGAhMlm0zOdlYw6UVXmDqw5lko
+	 KTLv8FSmzf5bqKwB9iyY+cZxvSyemJb4BrnsU6Gs9HmNWMARySDUsk8Lx+Djbj830Qq2h
+	 /0PFcY7SxLb0MLOhtakzYhmOhYqR61DdvXCOK1nlQsOM8reVbNdPHNeizcy6AbCQHuKJ0
+	 Hlup+ChRZAqtK/23uEDfEJAHMlEpl6/PJp/iIiVhCwrWg3i7+tMHPhOM888RcMqrIics9
+	 gbhhl8maPV6SAFyHLfZLFAk977KBKphNgJQTfBw/w018fIm65/sYogKarjqTVn4rLPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CckUeAS8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A4E606A32D;
-	Fri, 18 Dec 2026 20:55:33 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DKsZzikI;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D58B6606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:56:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D58B6606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CckUeAS8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9EC21F000DA;
-	Fri, 18 Dec 2026 20:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797627333;
-	bh=IQpOu9Ze21EFVBwAIa4MfKzpg8XW8ZLpMo/ESbHghDo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CckUeAS8l37H7CtmHztQQrk4vgcQtOnjrocGnQD2yKow6+rWvpkpDKtS/+6jRo1P+
-	 GSz9CHCYkLvxJgjZz2ir0BKFtbd5sVdPOO41DW8GfwEMgv5hhzT1YztmSfbEplYdVB
-	 zUuI7/XHjv921jaVSkvVMQtly6FoNi9veWT1hOd4=
-Date: Fri, 18 Dec 2026 12:55:32 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Kurt Lin <lylin1023@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Shuah Khan
- <shuah@kernel.org>, Mina Almasry <almasrymina@google.com>, Sayali Patil
- <sayalip@linux.ibm.com>, Zi Yan <ziy@nvidia.com>, Song Hu
- <husong@kylinos.cn>, Li Wang <li.wang@linux.dev>, Guilherme Pinto Barros
- <bxrrosbusiness@gmail.com>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/4] selftests/mm: run all hugetlb cgroup reservation
- tests
-Message-Id: <20261218125532.d90b9d06120efbfc33937988@linux-foundation.org>
-In-Reply-To: <20261218193010.1244446-1-lylin1023@gmail.com>
-References: <20261205003359.261a676af447f5e8d90ef790@linux-foundation.org>
-	<20261218193010.1244446-1-lylin1023@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DKsZzikI
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 336CB1476;
+	Fri, 18 Dec 2026 12:56:07 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8BFF83F86F;
+	Fri, 18 Dec 2026 12:56:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797627369; bh=d8RFDOZpzG9ME7AmhpdoiWKCmX5QoFWmjUbt67aqf8Y=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=DKsZzikIl/uPeAr3aJNBUmPrjEFLEkdvpvNz8wl4Vf12WmRSs9dwTwZgL/oXGVMF6
+	 fHaFKEYSt9oyktMU8nV2Q81CYCwDEVejwqmKDF/hy8daMriXaxTyaekp1LWQhSUJwr
+	 UTizlil0f4OIWlDxuvkAs4+tv/ywy5OhKYs3uK7k=
+Message-ID: <95add800-0e0f-4f57-8ce6-88ef11c53cea@arm.com>
+Date: Fri, 18 Dec 2026 20:56:06 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,83 +52,178 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iommu/dma: Check deferred flush cap for DMA-FQ runtime
+ transition
+To: Jacob Pan <jacob.pan@linux.microsoft.com>
+Cc: "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ linux-kernel@vger.kernel.org, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>,
+ jroedel@suse.de, mrathor@linux.microsoft.com,
+ Zhang Yu <zhangyu1@linux.microsoft.com>
+References: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
+ <f8ae550d-593f-4d9f-bfa5-d291208a399c@arm.com>
+ <20261217210926.000002aa@linux.microsoft.com>
+ <7ecde5a5-692d-4036-b738-db3ed84db910@arm.com>
+ <20261218103458.00002351@linux.microsoft.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261218103458.00002351@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Sat, 19 Dec 2026 03:30:10 +0800 Kurt Lin <lylin1023@gmail.com> wrote:
-
-> Hi Andrew,
+On 18/12/2026 6:34 pm, Jacob Pan wrote:
+> Hi Robin,
 > 
-> On Sat, Dec 05, 2026 at 12:33:59AM -0800, Andrew Morton wrote:
-> > I'll grab these 4 on the grounds that they take the situation from
-> > "utterly awful" to merely "really bad", but tokenbot tells me that all
-> > this functionality (plus the functionality which the script fails to
-> > check) can be tested in about 1 second.
+> On Fri, 18 Dec 2026 13:06:47 +0000
+> Robin Murphy <robin.murphy@arm.com> wrote:
 > 
-> I'd like to take on rewriting charge_reserved_hugetlb.sh in C.
-
-Cool.
-
-> To keep review small and avoid mixing a rewrite with new assertions, I'm
-> planning to split the work into two parts:
+>> On 2026-12-18 5:09 am, Jacob Pan wrote:
+>>> Hi Robin,
+>>>
+>>> On Tue, 15 Dec 2026 19:14:59 +0000
+>>> Robin Murphy <robin.murphy@arm.com> wrote:
+>>>    
+>>>> On 2026-12-14 9:58 pm, Jacob Pan wrote:
+>>>>> For IOMMU drivers do not support IOMMU_CAP_DEFERRED_FLUSH, sysfs
+>>>>> transition to DMA-FQ should be prohibited. Otherwise, it may cause
+>>>>> null pointer dereference when flush queue is used w/o driver
+>>>>> provided flush_iotlb_all(). One example is the hyperv pv iommu
+>>>>> driver that implements hypercall based map/unmap ops without
+>>>>> direct IOTLB flush control.
+>>>>>
+>>>>> Fixes: a4fdd9762272 ("iommu: Use flush queue capability")
+>>>>
+>>>> Hmm, I'm struggling to see how that commit affected this path at
+>>>> all? If anything this assumption might go all the way back to
+>>>> 452e69b58c28...
+>>>>   
+>>> My thinking was that a4fdd9762272 could have addressed both init and
+>>> sysfs path (missed), in that sense it is incomplete, thus "Fixes".
+>>>
+>>> 452e69b58c28 introduced the special DMA to DMA-FQ shortcut
+>>> transition but does not prevent identity to DMA-FQ transition. But
+>>> this patch is trying to address all sysfs transitions to DMA-FQ.
+>>
+>> Prior to 452e69b58c28, any sysfs transition required reallocating the
+>> default domain, so a request for DMA_FQ would just fall back to DMA
+>> if the driver didn't understand DMA_FQ. At that point the original
+>> check for flush_iotlb_all was long gone since it was implied by being
+>> able to allocate a DMA_FQ domain, so AFAICS, in adding that code to
+>> call init_fq() and rewrite the domain type *without* going through
+>> domain_alloc or otherwise consulting the driver, apparently I created
+>> this bug there and then. Oops, sorry!
+>>
+> I will udpate the fixes tag. Thanks for the explanation.
 > 
-> 1. A C replacement for the existing scenarios, removing
->    charge_reserved_hugetlb.sh and write_hugetlb_memory.sh. No sleeps or
->    polling: counters are checked right after each syscall, and SIGBUS is
->    observed via waitpid(). It covers cgroup v1 and v2 and each huge page
->    size with enough pages (growing the pool when needed, via
->    tools/lib/mm/hugepage_settings.h). v1 is skipped when the hugetlb
->    controller is in use on v2 and cannot be mounted.
->    write_to_hugetlbfs.c stays, as hugetlb_reparenting_test.sh still uses
->    it.
-
-Sounds good.
-
-> 2. Follow-up patches for documented behaviour the script doesn't check
->    (e.g. MAP_HUGETLB|MAP_SHARED|MAP_ANONYMOUS, SHM fault-limit SIGBUS,
->    shared memory staying charged to its first user after that task
->    exits, hierarchical limits, and the failcnt/events counters).
-
-Ditto
-
-> Two questions first:
+>>>>> Signed-off-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+>>>>> ---
+>>>>>     drivers/iommu/dma-iommu.c | 11 ++++++++---
+>>>>>     drivers/iommu/dma-iommu.h |  5 +++--
+>>>>>     drivers/iommu/iommu.c     |  4 +++-
+>>>>>     3 files changed, 14 insertions(+), 6 deletions(-)
+>>>>>
+>>>>> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+>>>>> index 78742aeba932..868f85d120f9 100644
+>>>>> --- a/drivers/iommu/dma-iommu.c
+>>>>> +++ b/drivers/iommu/dma-iommu.c
+>>>>> @@ -86,6 +86,9 @@ struct iommu_dma_msi_cookie {
+>>>>>     static DEFINE_STATIC_KEY_FALSE(iommu_deferred_attach_enabled);
+>>>>>     bool iommu_dma_forcedac __read_mostly;
+>>>>>     
+>>>>> +static bool iommu_domain_supports_fq(struct device *dev,
+>>>>> +				     struct iommu_domain
+>>>>> *domain); +
+>>>>>     static int __init iommu_dma_forcedac_setup(char *str)
+>>>>>     {
+>>>>>     	int ret = kstrtobool(str, &iommu_dma_forcedac);
+>>>>> @@ -331,11 +334,14 @@ static int iommu_dma_init_fq_percpu(struct
+>>>>> iommu_dma_cookie *cookie) }
+>>>>>     
+>>>>>     /* sysfs updates are serialised by the mutex of the group
+>>>>> owning @domain */ -int iommu_dma_init_fq(struct iommu_domain
+>>>>> *domain) +int iommu_dma_init_fq(struct iommu_domain *domain,
+>>>>> struct device *dev) {
+>>>>>     	struct iommu_dma_cookie *cookie = domain->iova_cookie;
+>>>>>     	int rc;
+>>>>>     
+>>>>> +	if (!iommu_domain_supports_fq(dev, domain))
+>>>>
+>>>> Just check domain->ops->flush_iotlb_all - that's the thing we
+>>>> actually depend on, and it was always the intent that even if a
+>>>> driver doesn't think flush queues are worthwhile by default, the
+>>>> user would still be able to try them out via sysfs to check any
+>>>> performance difference.
+>>> But some drivers could have ops->flush_iotlb_all but don't want to
+>>> use it for certain devices. The cap check is per device,
+>>> device_iommu_capable()
+>>>
+>>> e.g. 53f8e9ad7653 for s390.
+>>>    case IOMMU_CAP_DEFERRED_FLUSH:
+>>> 		return zdev->pft != PCI_FUNC_TYPE_ISM;
+>>>    
+>>
+>> That is entirely the point I was getting at: since DMA_FQ was
+>> decoupled from explicit driver support, CAP_DEFERRED_FLUSH only
+>> indicates whether the driver knowingly implements optimisations that
+>> are likely to make flush queues significantly beneficial to
+>> performance, i.e. deferring the actual TLB maintenance work to
+>> iotlb_sync rather than issuing it directly from unmap_pages and only
+>> using iotlb_sync to wait for completion. Indeed that is free to be
+>> per-device if the driver really thinks so. However, if a driver
+>> implements domain_ops::flush_iotlb_all, it must work as expected,
+>> irrespective of which devices may or may not be attached to that
+>> domain, or the driver is just broken. Therefore, as long as the
+> Apparently, this is not true on s390. According to the commit message,
+> use flush_iotlb_all on s390 ISM device will render it in err state and
+> unusable.
 > 
-> - Keep it in tools/testing/selftests/mm/ with a small self-contained
->   v1/v2 cgroup helper, or reuse tools/testing/selftests/cgroup/lib/?
-
-Let's keep it in selftests/mm - it's an mm selftest.
-
-Can we use things tools/testing/selftests/cgroup/lib/ anyway?  Some
-preparatory refactoring/moving might help in this.  If that doesn't
-make sense then I'd say just duplicate some functionality - selftests
-already does a lot of that :(
-
-> - Is it okay to leave hugetlb_reparenting_test.sh alone for now and
->   handle it separately later?
-
-Yup.
-
-> Until this lands, the pgrep fixup [1] and Guilherme's /mnt/huge
-> patch [2] still fix the script as it is.
-
-I grabbed [2].
-
-I have the [1] series parked while I scratch my head over all the
-Sashiko things.
-
-> If there are no objections, I'll go ahead with part 1 and post it once
-> tested on cgroup v1 and v2 and multiple huge page sizes where
-> available.
-
-Cool.  I wonder it it makes sense to leave the existing test unaltered
-while the new test is under development - that's harmless as long as
-the new test isn't also horridly slow!  Then when everything's settled
-we can zap the old test.
-
-
-> [1] https://lore.kernel.org/all/20261213105029.4146866-1-lylin1023@gmail.com/
-> [2] https://lore.kernel.org/all/20261208173952.565813-1-bxrrosbusiness@gmail.com/
+> Quote from53f8e9ad7653
+>      ISM devices keep their DMA allocations static and only very rarely
+> DMA unmap at all. For each IOTLB flush that occurs after unmap the ISM
+> devices will however inspect the area of the IOVA space indicated by
+> the flush. This means that for the global IOTLB flushes used by the
+> flush queue mechanism the entire IOVA space would be inspected. In
+> principle this would be fine, albeit potentially unnecessarily slow, it
+> turns out however that ISM devices are sensitive to seeing IOVA
+> addresses that are currently in use in the IOVA range being flushed.
+> Seeing such in-use IOVA addresses will cause the ISM device to enter an
+> error state and become unusable.
+>> callback is present then the functional dependency for DMA_FQ to work
+>> is satisfied, so users should be able to choose it if they wish.
+>>
+>> There's a big difference between the user telling us "I want to try
+>> this", and us telling them "we think this is good enough that you
+>> probably want it by default". The whole point of the sysfs interface
+>> is to give the user fine-grained control to change things *away* from
+>> whatever our default choice was.
+> understood this sysfs knob can override perf policy, but I dont think
+> sysfs by design would let user to cause "device to enter an error state
+> and become unusable", where the kernel knowingly blocks such case.
 > 
-> Thanks,
-> Kurt
+> This is not performance tuning knob for s390 ISM, maybe it is an abuse
+> of the original intention?
+
+Yes, that's an issue. iommu_flush_iotlb_all() is a public API, anyone is 
+free to call it on any domain. If it can break a device then the driver 
+should not be allowing those devices to attach to domains advertising a 
+flush_iotlb_all op at all. Saying "don't choose to use a flush queue by 
+default" does not say "never call the op which flush queues happen to 
+call because it is dangerous".
+
+That said, sysfs in general is a privileged interface offering all 
+manner of ways to break all manner of things, so in terms of this 
+control, my view it would still be more a matter of how unexpected 
+and/or recoverable such a device failure would be, rather than the fact 
+that it might happen at all. For instance there may equally be devices 
+that effectively lose functionality when forcing an identity domain 
+because they depend on mapping larger things SWIOTLB can support. Is it 
+likely that an s390 user might happen to pick one of these ISM devices 
+to use for some dma_map_benchmark investigations without being aware of 
+the potential implications? I don't know, but I would like to assume 
+they have at least _some_ idea of what they're doing, if they have the 
+authority to do it.
+
+Thanks,
+Robin.
