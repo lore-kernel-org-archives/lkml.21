@@ -1,106 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.37
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797558969;
-	b=c2tdoMdNDFKFi6nJILynywhtnyzYGkZz/4lc8vCDnzCDgI9G3VF9JzjcGZB0gKMVCvVC
-	 NzwkpQNIEEKx7bIrag3Xv917sDtvR+C8pUH/BEbKiEh1ZSE4fRDl5Kj2JBI+eR3eoxfYw
-	 Eo4fwDkkUMVQ1drwDJl3nJTwa3A5UZN5ZuHy6TgNPTLsz+CuMIndphsav+aomioUmWInP
-	 ZFdiCGxhdUQXHgd8/jT1AMGJ4w+KcJv2QAV2xiXRJvoxv8pN1m/4NWao/d6/AVmlMNnvc
-	 R1Kx5iC2oe/0krZsG3/3E/oBAkd6/jhRzPiZWD5jel5LaBHgocGnJ/6eGancEb3Icmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797558969;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rmq/IaAQxRVyRIzJppjUTtwRs08Fq8WAjp+YibmxQq8=;
-	b=axpo2/dCBRH+9mTIk5I68TPpHGrKZFClE5N0T7OzEtWCdAjpJbwuaWceBzuc830OzWNd
-	 VQioGizEYXKIlcEMeqULRi2PA3QE9YbjFpz1tHJNpE5pXj+XI0N3EZqmVahC2WlSrb1w3
-	 Pu/ELNMEEwEUOkBWZzo62oG16dyyAfYtq1V1iCml0gYddxQIGktAAskadL35YfWTegoNN
-	 p9cR9XSLQOiHTWBgyAPlw/ih7GMxNedP2lBBItx+7vyx0Dz8UnambidxMpdoz/oBD95q2
-	 FIjChgbtLgoiP0zf7TVPe/4GZ9ZcwpG32Cu8tOoAydJNfVtyR8BZm1Tylqh/xbLJJDQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nEVFL8x4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.37
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011037.outbound.protection.outlook.com [40.107.130.37])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.19.144.207
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797558974;
+	b=bOU/SbNM1Hcs9Zi4iL4ZS/EeBITPuGu8W7UiugmbwWO1H7FKKve6P2jaCAZotr/7TmQU
+	 Sl+gU2AJXEeebn4qwDV2x82ouysdSMikz+ZdEdS3/k9Xc7gEnZXkyWcR5WcLJaJ9Hp1lY
+	 a0gAv4E7oW5OpZLso2jMrd+m2EOsK8hdAQSA23oppxAQt3vvB7V8QP9buyZUegAanKH5Z
+	 obWid0oTblP1v1NEa2RpMfgzWnv8VZaMMdtFaQRq5RfMkQi6MR1wlW502yX8ESptoXoUT
+	 2GEhrPBnjzrbOyTznHgEFH8rjPrw7fq7Yf7+uu0LA0j7gC4yv/BbJnpjW6bVpume1eA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558974;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=w/RMa+VxzH+nf5ddWE/3n9hmPt4C+N7fY1/fZvwULSM=;
+	b=JNZHtDP1s8vXRFKqdd0+YTou4qkS2j1r7RLcA/sVbcieQP6dPAL4LBgprNU79Fd0qau0
+	 akcCPcp4bNG2cILY1XQLkwsxZQbHhN2Epw+9YfGWz4H3cB9geOKBzyLaDGpKn4JGKczVh
+	 Wx1bvDX83xf8lHhR0pp9TvY7a2y+QSmD5URuc/R15xg6cW1/bjcxrAJ+U6hYFc/enNBJN
+	 XOnSRzn0aHcHTee/GeOwFunyf+dKXDCUV0M5J10FPJ/Pty3OhBLlzcs6lgjYTu0LkF0VD
+	 AfUey+HCQJflCZaXl53AXApRKxu/zkRZXJAGEWUIDJGAvvGYnykz0LjMTuTkap/Wa1Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=qhId8mVR;
+	arc=none smtp.remote-ip=192.19.144.207
+Received: from relay.smtp-ext.broadcom.com (relay.smtp-ext.broadcom.com [192.19.144.207])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36615606A334;
-	Fri, 18 Dec 2026 01:56:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36615606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90AAA606A6A3;
+	Fri, 18 Dec 2026 01:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90AAA606A6A3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nEVFL8x4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yBogPpCHTkxzAttq6xtd0EHJ1RcmK27nngjIFh7a0TswmDKaIBjn2DwXw34Z2CEklAECLFeBtIIg3JEX4aKaAthPmjwdWaNniNF5h0pGP12cbq/RYTYDlHIvFt/tuq/0g7Jvz6ty1M9frg+bBduDMekEbCpKCiCaNAGXQg/i5SsqLkm2msdPAo7LccRCIJKn/SsFA4ztMdeWgWF7LKD3MFb1KfbfJU2qxsyAlAneZ/9KIeBUQM8GLDMFDlL7QBm0PLmof/iqiHb5qv90bYyit/vndcRdBnYhG4gOcIIu35jBvLCa0KiTRl2XTwzy03/ZgYyCowHWRfYMeMt/g4bvsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rmq/IaAQxRVyRIzJppjUTtwRs08Fq8WAjp+YibmxQq8=;
- b=lZQ45/fKGscCKE51UxfAguMDm4t+6NKdHfBCa/oer0Qr5M2NpvlYiEcRrpTiFVUW2J7ZztIcE3hNxfnBa9iIRhyBcuwpMJ2dU7AUkXkOUd1JiDKJ770Zrmfivsy3MYZahCnk8cW61ICxwnyRr/vEvdytGVTm03W3h9IvwyF0Y4rVt3Yq5B/xVFe9nLQEFvQtZQ79OpAXmvEF6Vp1RpKKqGZszgQOPHEttwqjbZTFqaDSDbNu8Nr8a95uPzoTBz8e04m7zz9JQf2e5qCBdUzbKMobFbaYSyMUD0DScpxlqxc2IKk+E4xWj3zZT59m6aUQUINZAaqX0sU5Nk/Y157r2A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rmq/IaAQxRVyRIzJppjUTtwRs08Fq8WAjp+YibmxQq8=;
- b=nEVFL8x44sdOvVUANI8NzqJnfPFP7SCvo9ZnT2xd9Of61Gmu4vYDwBI485si8wikfOvI+RiUtXa31/VRqXX+FZ3//q6vY0d7gFU+yo/683iVJI9wtizOJTD1QYlkJehEtyhRsQiG4ZWosAcR1xeNS9lsdC/Nyt405ycCrNQveS/I/gjBdg/SnmnmPOwTusuPlK476A+eZjap54KADOMonuac3HYl39+R+7xjtPk1Khpkdw/Msaw0fW5VYjYBOCpeJcbRyaVNjS/ksr+piAEoHRICSqKpCtmRTy6JX3JtRifdmTROp6JDMVdH6KMxYnDpCyZVBdSiNx+SgggPSSZzrQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DB8PR04MB6667.eurprd04.prod.outlook.com (2603:10a6:10:10e::22)
- by PR3PR04MB7340.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 01:56:00 +0000
-Received: from DB8PR04MB6667.eurprd04.prod.outlook.com
- ([fe80::e1b:d361:7aba:6960]) by DB8PR04MB6667.eurprd04.prod.outlook.com
- ([fe80::e1b:d361:7aba:6960%5]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 01:56:00 +0000
-From: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Date: Fri, 18 Dec 2026 10:00:51 +0800
-Subject: [PATCH v7 5/6] media: imx8-isi: Add i.MX952 ISI support
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-isi_imx952_v6-v7-5-f745c3c4864d@oss.nxp.com>
-References: <20261218-isi_imx952_v6-v7-0-f745c3c4864d@oss.nxp.com>
-In-Reply-To: <20261218-isi_imx952_v6-v7-0-f745c3c4864d@oss.nxp.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: linux-media@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797559248; l=3889;
- i=guoniu.zhou@oss.nxp.com; s=20250815; h=from:subject:message-id;
- bh=jXVe/Qog7OGbu3gdnEgt4QSVUkZUPidNegOu7SpCa1w=;
- b=DSucs3438knBEaTUYJLAhUZ0GCbl7qQdSqL9EqU0yC7XvEe/JnPX9hIuwdCMMauhHuQc0zR/0
- roekZ68CM+/Aym4ikW4RQmsRdfDRQK6gqx0eh99ijq3x/TjSc5t9fAe
-X-Developer-Key: i=guoniu.zhou@oss.nxp.com; a=ed25519;
- pk=MM+/XICg5S78/gs+f9wtGP6yIvkyjTdZwfaxXeu5rlo=
-X-ClientProxiedBy: SI2PR02CA0025.apcprd02.prod.outlook.com
- (2603:1096:4:195::21) To DB8PR04MB6667.eurprd04.prod.outlook.com
- (2603:10a6:10:10e::22)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=qhId8mVR
+Received: from mail-lvn-it-01.broadcom.com (mail-lvn-it-01.lvn.broadcom.net [10.36.132.253])
+	by relay.smtp-ext.broadcom.com (Postfix) with ESMTP id 4F2AAC003E1D;
+	Thu, 17 Dec 2026 17:56:06 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 relay.smtp-ext.broadcom.com 4F2AAC003E1D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=broadcom.com;
+	s=dkimrelay; t=1797558966;
+	bh=QV4SfnQriXXP80IxlTagz+iNfNzP7UVS/OgUPegSEhE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=qhId8mVRh4LsT4KsLk7kUB/hh/cQpWPQMLoJxkkad7A/3ZGG7iNaSCbbs/rsnHAR6
+	 xRHv+KAslQyRo4AEyZMXnIqemNYTESdk6VWUEB3KifhY1DABcHAv9i6OFx1jT2Ijed
+	 GrpAPWgEolXek9QsUFvwEDMbhHQcgs5wGFC01WfM=
+Received: from lvnvdb8054.lvn.broadcom.net (lvnvdb8054.lvn.broadcom.net [10.17.214.29])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail-lvn-it-01.broadcom.com (Postfix) with ESMTPSA id F28B2A9A;
+	Thu, 17 Dec 2026 17:56:05 -0800 (PST)
+From: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
+To: netdev@vger.kernel.org
+Cc: maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	jitendra.vegiraju@broadcom.com,
+	richardcochran@gmail.com,
+	linux@armlinux.org.uk,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	bcm-kernel-feedback-list@broadcom.com,
+	bpf@vger.kernel.org,
+	horms@kernel.org,
+	florian.fainelli@broadcom.com,
+	quic_abchauha@quicinc.com,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com
+Subject: [PATCH net-next v10 3/4] net: stmmac: Add PCI glue driver for BCM8958x
+Date: Thu, 17 Dec 2026 17:55:59 -0800
+Message-ID: <20261218015600.162555-4-jitendra.vegiraju@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
+References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,166 +93,487 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB8PR04MB6667:EE_|PR3PR04MB7340:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 0fb1d976-ef6a-4ed9-9742-f3eefb3ec545
-request-id: 092b1333-1dfd-4606-dc28-08df5caa1074
-X-MS-Office365-Filtering-Correlation-Id: 092b1333-1dfd-4606-dc28-08df5caa1074
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|22082099003|18002099003|921020|10067099003|261022105027099003|261022115727099003|261021121427099003|261009223027099003|261021123027099003|261022113327099003|261022075727099003|261026140227099003|261102123227099003|261028144727099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	Adq9NgWKfUrQlhjENtQQwgqPpuJnwxWs5rEMprpW9qOULSKp4eTCh1/IdvVtgwvRO4oLGJvbM4k7HUrvK7SAsUBEo5BZeC0REUZQepJ259/7nlKTA+HaIOBKO59DPCPv172VOCzr470wQX6lCrj5nXsk8IFXfCR992pOEdVXl3xU7CTAkRBJk6K+EM2SJ0qbcQ28FYPbJIgyB1WAu4voctDKQIS9MzpHfu+U6J/QdbIC59Xng2sQ4FRnqIcbPKB9TIV5EypnPnrjK31UanZ5O6YArFahGeKjO3ufNUgSETFUxH34KTw5kv84sMOt17MI5O+5vK61S6WxbIVfEOlV6MH5sZa/UEJoWlzii9A3iRDheu45TaMlXWDXEF26gAsGwwsEaHtYtdeGN0pDoDVsBy/jMYz8/P6WNLCQR540mtazOlFWOESH4otjHgxiVIn8OiRTf5ImKV65BQEAM4nE182xHNsnAvVU315J2bd+vzZ1SWmsIxTHb3P4P5dqyb9S70bgx+6RJSugyKPtFxJWDmz/iNWCzpryrYr5LbndPEyqwyAXKsFt6VJcNCigeVhnQ6ufyouPHNjG26BKLf9ytR3vd8HvJxjxPtVjUpFxjx8YQWdrHtJwAMMRgYrnEqgi7rqd9sKBtMnzTd8VxqaLlaDkCD6WoktULpmu0gVLwtTxI0lusHCPZUjq8TfxbAe68OGD5+9FUrYO/yCWC8wQgg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(22082099003)(18002099003)(921020)(10067099003)(261022105027099003)(261022115727099003)(261021121427099003)(261009223027099003)(261021123027099003)(261022113327099003)(261022075727099003)(261026140227099003)(261102123227099003)(261028144727099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RW1VVDN4ME11MlR5VFFoU0pLNENGSjFjZGc1L2oxOHlSSkdxV1VGTzJlbEFQ?=
- =?utf-8?B?aWJMOHNCUk9nOXkyQnlYTUdGcHZmTVpLR0VhZHRKeW13TEdzdmFDWVF3dTJu?=
- =?utf-8?B?cVZwM3lueUpwSFFCUkNkb3cvazYwU2orUllNUVQ2TU9KcU9VaTEzcTJlRWp2?=
- =?utf-8?B?bWhtNkFYajhVNlAzNEpTQnpiZ0lBLzF6VWhCM2VoMUIva0ZwRU5mVDhvNHlq?=
- =?utf-8?B?QjJGdjF6bHY1OTdsWSs4OVR5eTcyV0tobFcwa3lVdDk5RnFXcFVERnZNY1M1?=
- =?utf-8?B?cWZYK2dxOWpNRlU1cGlFWTljRVVEUi8wbVBDT0pjMzdGRjR0YStNRnpLSWpQ?=
- =?utf-8?B?d1IyaElpdzdqZFY2b0Z3UVZUYk0vQkQvdS85MDh1Mktzcnk4SW9RQkpVOEZH?=
- =?utf-8?B?YXhlWitFMzJPWGhXV25GOWZQQVd2VWxXamUzUXVyR2ZSYzlwOURockIwQ2Fo?=
- =?utf-8?B?SzdUNlp6RS9MUmFKL0RLazltaHVNUWZCREFsVXZSbVE3V3Nid0FSbFV4Sy93?=
- =?utf-8?B?MjlpckNCdGV6ZWdEVjFHVDErV0xVYU1HWUpzYXJLdGJsd1lDU2p0TTZDUGp0?=
- =?utf-8?B?S3lXakZCTmhQbjRYZnowWEs0V0pKL0M2b2hDOFZEcm5HSCsyaktTdXc4N3RQ?=
- =?utf-8?B?RklNZ1ZTWXcybDRXeTBGOTZ0Z2xRS3U4NUFVUUx5Vy9mRGtoMEx3akxsR1Ey?=
- =?utf-8?B?S3ZqMnk2bkx3MG5ycGF0RHBJSHhGckhjVE1XYUFOTFRxYkxnWGhCVnU3VDFl?=
- =?utf-8?B?WUFIMTdYcDJRbWM5ZkFxdllkU01JZ1Ivd1gyd0VVUTdtYlNiL2dCMXRlcUNs?=
- =?utf-8?B?QngxOXEyTy9OK1hvT3FkV2IwY29HcVNtLzhTM3lsTnBXeWExQ2hCblhodUw3?=
- =?utf-8?B?cDJrWjRwcHptMzV6OEIxdlNIOXBIZkhuMStNTUNzZDBGUWlMbzdPQWM4eW0v?=
- =?utf-8?B?cHdiWjhOYTRmN3ozRUl0dklPa0J1MlJmaVJ4bVlmNFg1WU90dEJuR2ZiVU9S?=
- =?utf-8?B?TXoxb3JDakg5N29XNWZwSHBBY3RNbWdlNW80eDBFcmcya2ZUOVR3L1UwejZ1?=
- =?utf-8?B?MmppWUdwMVcxSSsxLzJoOXFHTWtPcks4eHdPcDZ4MGQza0VhZnhVL0VPMkY3?=
- =?utf-8?B?MVFUenZrazd3RTM4M1l4bzIyaG8wRW5Cam1YQ29nYU12Y3o4N1RpMUdVbGlt?=
- =?utf-8?B?WWgveGRaeEpZOU9jQjhEcHFienJSWDZDU3Nla0R2dkR3eUN5MEtTc0llVDNC?=
- =?utf-8?B?MFNTWnNhalc2UVVLMCtma0NKVTlxR2ZlTHlrU3AzUzk4S1pya1dhOWYrU2pl?=
- =?utf-8?B?U0FDcDJvcTB4cGx6NUxGQWhoVWxGRnFTTVJPaDBJak5wN2hieXNGSWJibWdT?=
- =?utf-8?B?RTVqbnRzZ0RnUWVPL1pxUGNwSG5oZGtVMThyUysvc3ZHS3F3WlFwRkVjYUdt?=
- =?utf-8?B?b3gzNnpPRUovSTVyc1k4VjlzVlBKb1Q5VGJJWFZtOVNQanBsS1lCWFp1bVVF?=
- =?utf-8?B?VWV2cHROMC81dzBHeWtDQjhPUE1jVjcvcWxyTGdmMFh1UUN1VGYweWRBWUFs?=
- =?utf-8?B?Y2U2TDhTNmVvVnZadWphWHl5WWpYekNqcnZ3ZHh0Tk9vbmI5RHViRXh6dGdQ?=
- =?utf-8?B?SmhCY1dQWEx6TFdCTjNNWG1uV1l3MzZCZXBMaTRVVXlHV1ZlMEpZQ0NCdDUr?=
- =?utf-8?B?d0RzeWgvbVlrZHBNd2o5RUExT2xYUnhQOHhUN3F6U2xBRkh2SWd1RFJhU2NP?=
- =?utf-8?B?V1pnbHUzdDMxenptVGhrTFgwUkJ4cTNpUE56RGl2dkxOakJRUDRBOEhyS2Ji?=
- =?utf-8?B?L2NkZC94RUxtbzVwb2pYdkhuMEVTTElqV2lMWXdZWWRBS3Q4bmJSRHRQY0M2?=
- =?utf-8?B?RVdTdzZ0OGhJN0RwTStxdkVadHVWcTVDMGVncWdsd1BQZzJoVlNvN1JObUlv?=
- =?utf-8?B?NkRrc1cxYVc2SS9FVUowdW44YWFXcXMzeitPS2NHYUZJOTRIOEw0SzlMZGIz?=
- =?utf-8?B?WUZKVUNmN3NKU2txeE9mZG9zcEgvOWdOMGVuN1hJajM0ZDJldkVtYnRkSVBD?=
- =?utf-8?B?K01tRC9UNXpIQmU4YVBxbjNlRnJjWWhzeUVmR09jMnF5Q3ZsN21aU3d0Z2lx?=
- =?utf-8?B?NUxBYS80YUtIS1FSdmlBMFoxSjFYaU5EVFdja0ZFanV6YXBMWXUrZzArNUZk?=
- =?utf-8?B?eFpnSitXbzhiVE42S0dVU3VYcU5iMHgwQmZNeHpUN3AzYVdkOW1ZWVBGY0Z1?=
- =?utf-8?B?a1ZDcTFKNm5LeEdDN0N3TlF5b2hzbzVPZzE1U2x3d2IwSnN6VVFIbVJvQm9j?=
- =?utf-8?B?ZjdCYUxQdGxVSEtFYW1TanVrWHdTUFBxTndOK0ozQ2xXaGc5L3krNURmdXVa?=
- =?utf-8?Q?YaGXbYnNF1pcwQJNSVS4KwNvit4Lm/AVrgpEx?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 092b1333-1dfd-4606-dc28-08df5caa1074
-X-MS-Exchange-CrossTenant-AuthSource: DB8PR04MB6667.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 01:56:00.2733
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nL81FnjhQ4ryTuItqHTwoQWIqD0cLMbFW2FB4hwyw/NVCPyJMkRqEvXWFp1Q7rbEBjS8F+TA6U/hr0Aq/ainxlub1Gog/qscmCJg3ZRNWheQz70mv86wR6rtpve6oGZW
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR04MB7340
+Content-Transfer-Encoding: 8bit
 
-The i.MX952 ISI is reused from the i.MX95 ISI with a minor silicon
-revision. It can process up to 8 image sources simultaneously and
-obtain image data from up to 4 pixel link sources.
+From: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Add PCI ethernet driver support for Broadcom BCM8958x SoC devices used
+in automotive applications.
+
+This SoC device has PCIe ethernet MAC attached to an integrated ethernet
+switch using XGMII interface. The PCIe ethernet controller is presented to
+the Linux host as PCI network device.
+
+The following block diagram gives an overview of the application.
+             +=================================+
+             |       Host CPU/Linux            |
+             +=================================+
+                        || PCIe
+                        ||
+        +==========================================+
+        |           +--------------+               |
+        |           | PCIE Endpoint|               |
+        |           | Ethernet     |               |
+        |           | Controller   |               |
+        |           |   DMA        |               |
+        |           +--------------+               |
+        |           |   MAC        |   BCM8958X    |
+        |           +--------------+   SoC         |
+        |               || XGMII                   |
+        |               ||                         |
+        |           +--------------+               |
+        |           | Ethernet     |               |
+        |           | switch       |               |
+        |           +--------------+               |
+        |             || || || ||                  |
+        +==========================================+
+                      || || || || More external interfaces
+
+The MAC IP block on BCM8958x is based on Synopsis XGMAC 4.00a core. This
+driver uses common dwxgmac2 code where applicable.
+Driver functionality specific to this MAC is implemented in dw25gmac.c.
+
+Management of integrated ethernet switch on this SoC is not handled via
+the PCIe interface.
+
+This SoC device has PCIe ethernet MAC directly attached to an integrated
+ethernet switch using XGMII interface. Since device tree support is not
+available on this platform, a software node is created to enable
+fixed-link support using phylink driver.
+
+Suggested-by: Russell King (Oracle) <linux@armlinux.org.uk>
+Signed-off-by: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
 ---
-Changes in v7:
-- Restore this as a standalone platform support patch.
+ .../net/ethernet/stmicro/stmmac/dwmac-brcm.c  | 420 ++++++++++++++++++
+ 1 file changed, 420 insertions(+)
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-brcm.c
 
-Changes in v6:
-- Update register field comments to include i.MX952 support (Laurent)
-
-Changes in v3:
-- Extend mask globally instead of per-platform (Laurent)
-- Add Reviewed-by tag from Frank
----
- drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c | 13 +++++++++++++
- drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h |  1 +
- drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h |  6 +++---
- 3 files changed, 17 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
-index 5effd0917fd7..645d3e357aba 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
-@@ -384,6 +384,18 @@ static const struct mxc_isi_plat_data mxc_imx95_data = {
- 	.has_36bit_dma		= true,
- };
- 
-+static const struct mxc_isi_plat_data mxc_imx952_data = {
-+	.model			= MXC_ISI_IMX952,
-+	.num_ports		= 4,
-+	.num_channels		= 8,
-+	.num_vc			= 8,
-+	.reg_offset		= 0x10000,
-+	.ier_reg		= &mxc_imx8_isi_ier_v2,
-+	.set_thd		= &mxc_imx8_isi_thd_v1,
-+	.buf_active_reverse	= true,
-+	.has_36bit_dma		= true,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-brcm.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-brcm.c
+new file mode 100644
+index 000000000000..06c2fa521cbb
+--- /dev/null
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-brcm.c
+@@ -0,0 +1,420 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Copyright (c) 2024-2026 Broadcom Corporation
++ *
++ * PCI driver for ethernet interface of BCM8958X automotive switch chip.
++ *
++ * High level block diagram of the device.
++ *              +=================================+
++ *              |       Host CPU/Linux            |
++ *              +=================================+
++ *                         || PCIe
++ *                         ||
++ *         +==========================================+
++ *         |           +--------------+               |
++ *         |           | PCIE Endpoint|               |
++ *         |           | Ethernet     |               |
++ *         |           | Controller   |               |
++ *         |           |   DMA        |               |
++ *         |           +--------------+               |
++ *         |           |   MAC        |   BCM8958X    |
++ *         |           +--------------+   SoC         |
++ *         |               || XGMII                   |
++ *         |               ||                         |
++ *         |           +--------------+               |
++ *         |           | Ethernet     |               |
++ *         |           | switch       |               |
++ *         |           +--------------+               |
++ *         |             || || || ||                  |
++ *         +==========================================+
++ *                       || || || || More external interfaces
++ *
++ * This SoC device has PCIe ethernet MAC directly attached to an integrated
++ * ethernet switch using XGMII interface. Since devicetree support is not
++ * available on this platform, a software node is created to enable
++ * fixed-link support using phylink driver.
++ */
++
++#include <linux/clk-provider.h>
++#include <linux/dmi.h>
++#include <linux/pci.h>
++#include <linux/phy.h>
++#include <linux/of_mdio.h>
++#include "stmmac.h"
++#include "stmmac_libpci.h"
++#include "dwxgmac2.h"
++#include "dw25gmac.h"
++
++#define PCI_DEVICE_ID_BCM8958X			0xa00d
++
++/* TX and RX Queue counts */
++#define BRCM_TX_Q_COUNT				4
++#define BRCM_RX_Q_COUNT				4
++
++#define BRCM_XGMAC_BAR0_MASK			BIT(0)
++
++#define BRCM_XGMAC_IOMEM_MISC_REG_OFFSET	0x0
++#define BRCM_XGMAC_IOMEM_MBOX_REG_OFFSET	0x1000
++#define BRCM_XGMAC_IOMEM_CFG_REG_OFFSET		0x3000
++
++#define XGMAC_PCIE_CFG_MSIX_ADDR_MATCH_LOW	0x940
++#define XGMAC_PCIE_CFG_MSIX_ADDR_MATCH_LO_VALUE	0x00000001
++#define XGMAC_PCIE_CFG_MSIX_ADDR_MATCH_HIGH	0x944
++#define XGMAC_PCIE_CFG_MSIX_ADDR_MATCH_HI_VALUE	0x88000000
++
++#define XGMAC_PCIE_MISC_MII_CTRL_OFFSET			0x4
++#define XGMAC_PCIE_MISC_MII_CTRL_PAUSE_RX		BIT(0)
++#define XGMAC_PCIE_MISC_MII_CTRL_PAUSE_TX		BIT(1)
++#define XGMAC_PCIE_MISC_MII_CTRL_LINK_UP		BIT(2)
++#define XGMAC_PCIE_MISC_PCIESS_CTRL_OFFSET		0x8
++#define XGMAC_PCIE_MISC_PCIESS_CTRL_EN_MSI_MSIX		BIT(9)
++#define XGMAC_PCIE_MISC_MSIX_ADDR_MATCH_LO_OFFSET	0x90
++#define XGMAC_PCIE_MISC_MSIX_ADDR_MATCH_LO_VALUE	0x00000001
++#define XGMAC_PCIE_MISC_MSIX_ADDR_MATCH_HI_OFFSET	0x94
++#define XGMAC_PCIE_MISC_MSIX_ADDR_MATCH_HI_VALUE	0x88000000
++#define XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST0_OFFSET	0x700
++#define XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST0_VALUE	1
++#define XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST1_OFFSET	0x704
++#define XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST1_VALUE	1
++#define XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST_DBELL_OFFSET	0x728
++#define XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST_DBELL_VALUE	1
++#define XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_SBD_ALL_OFFSET	0x740
++#define XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_SBD_ALL_VALUE	0
++
++/* MSIX Vector map register starting offsets */
++#define XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_RX0_PF0_OFFSET	0x840
++#define XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_TX0_PF0_OFFSET	0x890
++#define BRCM_XGMAC_MSI_MAC_VECTOR		0
++#define BRCM_PER_CH_INT_VECTOR_START		1
++#define BRCM_VECTOR_MAX		(BRCM_RX_Q_COUNT + BRCM_TX_Q_COUNT + 1)
++
++#define BRCM_MAX_VLANS				32
++
++static const struct property_entry fixed_link_properties[] = {
++	PROPERTY_ENTRY_U32("speed", 10000),
++	PROPERTY_ENTRY_BOOL("full-duplex"),
++	PROPERTY_ENTRY_BOOL("pause"),
++	{ }
 +};
 +
- /* -----------------------------------------------------------------------------
-  * Power management
-  */
-@@ -575,6 +587,7 @@ static const struct of_device_id mxc_isi_of_match[] = {
- 	{ .compatible = "fsl,imx91-isi", .data = &mxc_imx91_data },
- 	{ .compatible = "fsl,imx93-isi", .data = &mxc_imx93_data },
- 	{ .compatible = "fsl,imx95-isi", .data = &mxc_imx95_data },
-+	{ .compatible = "fsl,imx952-isi", .data = &mxc_imx952_data },
- 	{ /* sentinel */ },
- };
- MODULE_DEVICE_TABLE(of, mxc_isi_of_match);
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-index c5cceff67dd6..250e9d929a47 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-@@ -164,6 +164,7 @@ enum model {
- 	MXC_ISI_IMX91,
- 	MXC_ISI_IMX93,
- 	MXC_ISI_IMX95,
-+	MXC_ISI_IMX952,
- };
- 
- struct mxc_isi_plat_data {
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-index 17a7cc108f95..d8684bfd9ce2 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-@@ -20,10 +20,10 @@
- #define CHNL_CTRL_CHAIN_BUF_NO_CHAIN				0
- #define CHNL_CTRL_CHAIN_BUF_2_CHAIN				1
- #define CHNL_CTRL_SW_RST					BIT(24)
--#define CHNL_CTRL_RAW_IN_MSB_ALIGN				BIT(22)	/* i.MX{91,93,95} */
-+#define CHNL_CTRL_RAW_IN_MSB_ALIGN				BIT(22)	/* i.MX{91,93,95,952} */
- /*
-  * CHNL_CTRL_BLANK_PXL: i.MX8{QM,QXP} only
-- * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX95 only
-+ * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX{95,952} only
-  */
- #define CHNL_CTRL_BLANK_PXL(n)					FIELD_PREP(GENMASK(23, 16), (n))
- #define CHNL_CTRL_VC_ID_1(n)					FIELD_PREP(BIT(16), (n))
-@@ -90,7 +90,7 @@
- #define CHNL_IMG_CTRL_FORMAT_YUV420_3P10P			0x3a
- #define CHNL_IMG_CTRL_FORMAT_YUV420_2P12			0x3d
- #define CHNL_IMG_CTRL_FORMAT_YUV420_3P12			0x3e
--#define CHNL_IMG_CTRL_FORMAT_RAW14				0x41	/* i.MX{8ULP,91,93,95} */
-+#define CHNL_IMG_CTRL_FORMAT_RAW14				0x41	/* i.MX{8ULP,91,93,95,952}, used on i.MX952 only */
- 
- #define CHNL_IMG_CTRL_GBL_ALPHA_VAL(n)				((n) << 16)
- #define CHNL_IMG_CTRL_GBL_ALPHA_VAL_MASK			GENMASK(23, 16)
-
++#define BRCM_SWNODE_PARENT			0
++#define BRCM_SWNODE_FIXED_LINK			1
++#define BRCM_SWNODE_SENTINEL			2
++
++struct brcm_priv_data {
++	void __iomem *misc_regs;    /* MISC  Registers*/
++	const struct software_node *nodes[BRCM_SWNODE_SENTINEL + 1];
++};
++
++static void misc_iowrite(struct brcm_priv_data *brcm_priv,
++			 u32 reg, u32 val)
++{
++	iowrite32(val, brcm_priv->misc_regs + reg);
++}
++
++static void brcm_free_irq_vectors(void *data)
++{
++	struct pci_dev *pdev = data;
++
++	pci_free_irq_vectors(pdev);
++}
++
++static int brcm_config_multi_msi(struct pci_dev *pdev,
++				 struct plat_stmmacenet_data *plat,
++				 struct stmmac_resources *res)
++{
++	int vector;
++	int ret;
++	int i;
++
++	ret = pci_alloc_irq_vectors(pdev, BRCM_VECTOR_MAX, BRCM_VECTOR_MAX,
++				    PCI_IRQ_MSI | PCI_IRQ_MSIX);
++	if (ret < 0) {
++		dev_err(&pdev->dev, "%s: multi MSI enablement failed\n",
++			__func__);
++		return ret;
++	}
++
++	vector = BRCM_XGMAC_MSI_MAC_VECTOR;
++	res->irq = pci_irq_vector(pdev, vector++);
++	for (i = 0; i < BRCM_RX_Q_COUNT; i++, vector++)
++		res->rx_irq[i] = pci_irq_vector(pdev, vector);
++	for (i = 0; i < BRCM_TX_Q_COUNT; i++, vector++)
++		res->tx_irq[i] = pci_irq_vector(pdev, vector);
++
++	plat->flags |= STMMAC_FLAG_MULTI_MSI_EN;
++	plat->flags |= STMMAC_FLAG_TSO_EN;
++	plat->flags |= STMMAC_FLAG_SPH_DISABLE;
++
++	return devm_add_action_or_reset(&pdev->dev,
++					brcm_free_irq_vectors, pdev);
++}
++
++static int brcm_register_swnodes(struct pci_dev *pci_dev, struct brcm_priv_data *brcm_priv)
++{
++	struct software_node *parent, *fixed_link;
++	struct device *dev = &pci_dev->dev;
++	int ret;
++
++	parent = devm_kzalloc_obj(dev, *parent);
++	fixed_link = devm_kzalloc_obj(dev, *fixed_link);
++	if (!parent || !fixed_link)
++		return -ENOMEM;
++
++	parent->name = devm_kasprintf(dev, GFP_KERNEL, "brcm-swnode-%d",
++				      pci_dev->bus->number);
++	fixed_link->name = "fixed-link";
++
++	fixed_link->parent = parent;
++	fixed_link->properties = fixed_link_properties;
++
++	brcm_priv->nodes[BRCM_SWNODE_PARENT] = parent;
++	brcm_priv->nodes[BRCM_SWNODE_FIXED_LINK] = fixed_link;
++
++	ret = software_node_register_node_group(brcm_priv->nodes);
++	if (ret)
++		return ret;
++
++	device_add_software_node(&pci_dev->dev, parent);
++	return 0;
++}
++
++static int brcm_drv_init(struct device *dev, void *bsp_priv)
++{
++	struct brcm_priv_data *brcm_priv = bsp_priv;
++	struct pci_dev *pdev = to_pci_dev(dev);
++	int vector;
++	int ret;
++
++	/* This device is directly attached to the switch chip internal to the
++	 * SoC using XGMII interface. Since no MDIO is present, register
++	 * fixed-link software_node to create phylink.
++	 */
++	ret = brcm_register_swnodes(pdev, brcm_priv);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret,
++				     "failed to register software_node\n");
++
++	pci_write_config_dword(pdev, XGMAC_PCIE_CFG_MSIX_ADDR_MATCH_LOW,
++			       XGMAC_PCIE_CFG_MSIX_ADDR_MATCH_LO_VALUE);
++	pci_write_config_dword(pdev, XGMAC_PCIE_CFG_MSIX_ADDR_MATCH_HIGH,
++			       XGMAC_PCIE_CFG_MSIX_ADDR_MATCH_HI_VALUE);
++
++	misc_iowrite(brcm_priv, XGMAC_PCIE_MISC_MSIX_ADDR_MATCH_LO_OFFSET,
++		     XGMAC_PCIE_MISC_MSIX_ADDR_MATCH_LO_VALUE);
++	misc_iowrite(brcm_priv, XGMAC_PCIE_MISC_MSIX_ADDR_MATCH_HI_OFFSET,
++		     XGMAC_PCIE_MISC_MSIX_ADDR_MATCH_HI_VALUE);
++
++	/* SBD Interrupt */
++	misc_iowrite(brcm_priv, XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_SBD_ALL_OFFSET,
++		     XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_SBD_ALL_VALUE);
++	/* EP_DOORBELL Interrupt */
++	misc_iowrite(brcm_priv,
++		     XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST_DBELL_OFFSET,
++		     XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST_DBELL_VALUE);
++	/* EP_H0 Interrupt */
++	misc_iowrite(brcm_priv,
++		     XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST0_OFFSET,
++		     XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST0_VALUE);
++	/* EP_H1 Interrupt */
++	misc_iowrite(brcm_priv,
++		     XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST1_OFFSET,
++		     XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_EP2HOST1_VALUE);
++
++	vector = BRCM_PER_CH_INT_VECTOR_START;
++	for (int i = 0, offset = XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_RX0_PF0_OFFSET;
++	     i < BRCM_RX_Q_COUNT; i++, vector++, offset += 4)
++		misc_iowrite(brcm_priv, offset, vector);
++	for (int i = 0, offset = XGMAC_PCIE_MISC_MSIX_VECTOR_MAP_TX0_PF0_OFFSET;
++	     i < BRCM_TX_Q_COUNT; i++, vector++, offset += 4)
++		misc_iowrite(brcm_priv, offset, vector);
++
++	/* Enable Switch Link */
++	misc_iowrite(brcm_priv, XGMAC_PCIE_MISC_MII_CTRL_OFFSET,
++		     XGMAC_PCIE_MISC_MII_CTRL_PAUSE_RX |
++		     XGMAC_PCIE_MISC_MII_CTRL_PAUSE_TX |
++		     XGMAC_PCIE_MISC_MII_CTRL_LINK_UP);
++	/* Enable MSI-X */
++	misc_iowrite(brcm_priv, XGMAC_PCIE_MISC_PCIESS_CTRL_OFFSET,
++		     XGMAC_PCIE_MISC_PCIESS_CTRL_EN_MSI_MSIX);
++	return 0;
++}
++
++static void brcm_drv_exit_cleanup(struct device *dev, void *bsp_priv)
++{
++	struct brcm_priv_data *brcm_priv = bsp_priv;
++	struct pci_dev *pdev = to_pci_dev(dev);
++
++	device_remove_software_node(&pdev->dev);
++	software_node_unregister_node_group(brcm_priv->nodes);
++}
++
++static int brcm_pci_resume(struct device *dev, void *bsp_priv)
++{
++	/* Enable Switch Link */
++	misc_iowrite(bsp_priv, XGMAC_PCIE_MISC_MII_CTRL_OFFSET,
++		     XGMAC_PCIE_MISC_MII_CTRL_PAUSE_RX |
++		     XGMAC_PCIE_MISC_MII_CTRL_PAUSE_TX |
++		     XGMAC_PCIE_MISC_MII_CTRL_LINK_UP);
++
++	return stmmac_pci_plat_resume(dev, bsp_priv);
++}
++
++static struct plat_stmmacenet_data *
++brcm_plat_data_setup(struct pci_dev *pdev)
++{
++	struct plat_stmmacenet_data *plat;
++
++	plat = stmmac_plat_dat_alloc(&pdev->dev);
++	if (!plat)
++		return NULL;
++
++	plat->axi = devm_kzalloc_obj(&pdev->dev, *plat->axi);
++	if (!plat->axi)
++		return NULL;
++
++	plat->core_type = DWMAC_CORE_XGMAC;
++	plat->phy_interface = PHY_INTERFACE_MODE_XGMII;
++
++	plat->dma_cfg->pbl = DEFAULT_DMA_PBL;
++	plat->dma_cfg->pblx8 = true;
++	plat->dma_cfg->eame = true;
++
++	plat->axi->axi_wr_osr_lmt = 31;
++	plat->axi->axi_rd_osr_lmt = 31;
++	plat->axi->axi_blen_regval = DMA_AXI_BLEN64;
++	plat->force_sf_dma_mode = true;
++	plat->mac_port_sel_speed = SPEED_10000;
++	plat->clk_ptp_rate = 125000000;
++	plat->clk_ref_rate = 250000000;
++	plat->tx_coe = true;
++	plat->rx_coe = STMMAC_RX_COE_TYPE1;
++	plat->rss_en = 1;
++	plat->max_speed = SPEED_10000;
++	plat->maxmtu = ETH_DATA_LEN;
++
++	plat->tx_queues_to_use = BRCM_TX_Q_COUNT;
++	plat->rx_queues_to_use = BRCM_RX_Q_COUNT;
++	plat->tx_sched_algorithm = MTL_TX_ALGORITHM_SP;
++	plat->rx_sched_algorithm = MTL_RX_ALGORITHM_SP;
++
++	plat->init		= brcm_drv_init;
++	plat->exit		= brcm_drv_exit_cleanup;
++	plat->suspend		= stmmac_pci_plat_suspend;
++	plat->resume		= brcm_pci_resume;
++
++	return plat;
++}
++
++static int brcm_mac_setup(void *priv_data, struct mac_device_info *mac)
++{
++	struct stmmac_priv *priv = priv_data;
++
++	/* The BCM8958X uses an early adopter version of XGMAC v4.00a.
++	 * The MAC_Version register fields are reported by SoC as follows:
++	 *     MAC_VERSION.SNPSVER : 0x32
++	 *     MAC_VERSION.DEVID   : 0x76
++	 * Override these values with first official DW25GMAC release
++	 * versions so that the core driver treats this device as DW25GMAC.
++	 */
++	priv->synopsys_id = DW25GMAC_CORE_4_00;
++	priv->dev_id = DW25GMAC_ID;
++	dev_info(priv->device,
++		 "Overriding MAC Versions: devid 0x%x, snpsver 0x%x\n",
++		 priv->dev_id, priv->synopsys_id);
++
++	dev_info(priv->device, "\tDW25GMAC\n");
++
++	priv->dev->priv_flags |= IFF_UNICAST_FLT;
++	mac->pcsr = priv->ioaddr;
++	mac->multicast_filter_bins = priv->plat->multicast_filter_bins;
++	mac->unicast_filter_entries = priv->plat->unicast_filter_entries;
++	if (mac->multicast_filter_bins)
++		mac->mcast_bits_log2 = ilog2(mac->multicast_filter_bins);
++
++	mac->mii.addr = XGMAC_MDIO_ADDR;
++	mac->mii.data = XGMAC_MDIO_DATA;
++	mac->mii.addr_mask = GENMASK_U32(20, 16);
++	mac->mii.reg_mask = GENMASK_U32(15, 0);
++	mac->mii.clk_csr_mask = GENMASK_U32(21, 19);
++	mac->link.caps = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
++			 MAC_10000FD;
++	mac->link.xgmii.speed10000 = XGMAC_CONFIG_SS_10000;
++	mac->link.speed_mask = XGMAC_CONFIG_SS_MASK;
++	mac->num_vlan = BRCM_MAX_VLANS;
++
++	return 0;
++}
++
++static int dwxgmac_brcm_pci_probe(struct pci_dev *pdev,
++				  const struct pci_device_id *id)
++{
++	struct plat_stmmacenet_data *plat;
++	struct brcm_priv_data *brcm_priv;
++	struct stmmac_resources res;
++	int ret;
++
++	brcm_priv = devm_kzalloc_obj(&pdev->dev, *brcm_priv);
++	if (!brcm_priv)
++		return -ENOMEM;
++
++	plat = brcm_plat_data_setup(pdev);
++	if (!plat)
++		return -ENOMEM;
++	plat->bsp_priv = brcm_priv;
++	plat->mac_setup = brcm_mac_setup;
++
++	/* Disable D3COLD as our device does not support it */
++	pci_d3cold_disable(pdev);
++
++	/* Enable PCI device */
++	ret = pcim_enable_device(pdev);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret,
++				     "failed to enable device\n");
++
++	pci_set_master(pdev);
++
++	memset(&res, 0, sizeof(res));
++	res.addr = pcim_iomap_region(pdev, 0, pci_name(pdev));
++	if (IS_ERR(res.addr))
++		return dev_err_probe(&pdev->dev, PTR_ERR(res.addr),
++				     "failed to map IO region\n");
++
++	/* MISC Regs */
++	brcm_priv->misc_regs = res.addr + BRCM_XGMAC_IOMEM_MISC_REG_OFFSET;
++	res.addr += BRCM_XGMAC_IOMEM_CFG_REG_OFFSET;
++
++	ret = brcm_config_multi_msi(pdev, plat, &res);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret,
++				     "failed to configure IRQ\n");
++
++	return stmmac_dvr_probe(&pdev->dev, plat, &res);
++}
++
++static void dwxgmac_brcm_pci_remove(struct pci_dev *pdev)
++{
++	stmmac_dvr_remove(&pdev->dev);
++}
++
++static const struct pci_device_id dwxgmac_brcm_id_table[] = {
++	{ PCI_DEVICE(PCI_VENDOR_ID_BROADCOM, PCI_DEVICE_ID_BCM8958X) },
++	{}
++};
++
++MODULE_DEVICE_TABLE(pci, dwxgmac_brcm_id_table);
++
++static struct pci_driver dwxgmac_brcm_pci_driver = {
++	.name = "brcm-bcm8958x",
++	.id_table = dwxgmac_brcm_id_table,
++	.probe	= dwxgmac_brcm_pci_probe,
++	.remove = dwxgmac_brcm_pci_remove,
++	.driver = {
++		.pm = &stmmac_simple_pm_ops,
++	},
++};
++
++module_pci_driver(dwxgmac_brcm_pci_driver);
++
++MODULE_DESCRIPTION("Broadcom 10G Automotive Ethernet PCIe driver");
++MODULE_LICENSE("GPL");
 -- 
-2.34.1
+2.43.0
 
