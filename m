@@ -1,98 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588630;
-	b=quKjbu0oov6/RNeFYbsSHWBtRPyNsmoxHQYM7iVQBlGg0b3i24JQM1jtm2Ged1vEGUEK
-	 aJjn6uU9hKD5SpXAx8EvvS52Mg8OUwCeP7tbjkoWrhBwPKqkEp2bpDOlOzvE2TK6NIM0E
-	 OZaSV7NvpcqqL6SGJcv1shMmJv+weml+GiECBptmjIxBGtETNegDzkpgXMZgreLF1uUaB
-	 ANGIkOsu6hGkA+C/S5E/rkB+qkHjQI/iuAWdO/NEN+YOg9YW9BSzfwzSz7/Brvimc4sWG
-	 2RfVEjXSeFEje0mwmjtmCFMGiCZO5A55IN/3oUrxFOz9kjD1immgwv55nHuQlWKip4g==
+	t=1797588632;
+	b=pSz+O/tGB2TK+s3JrOpZ03FlKZ5aCzNMxPNeyA6J5+2Hil5kiO6RFOutiBdHL09FkKpj
+	 LVFNXGqlFjKlusNu81peZadM1m1OjNapshu5DDftxkvC8grNEwWJEJc0SLCYt+IjEwXLl
+	 IDFIf//F44ph+lEF9Hb4Jpth+s2+SBh6jofWkLr3cjs9bmQKbjb02PU2gYSjwvPc6h0Tt
+	 oBPSrKaDuex5Q/P5UdoElcRROgRPDHJxsPZF1z6a1bmxfY7q20v87Z3qWvJ2Lt7tJE/Dg
+	 HUtlSLx5OIrsOZweGyR5LPlZl0Nri74pQECXdjms2/PkDUERqEKtiEQo8ilPIJac+Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588630;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=;
-	b=GFSkz0bwGwY2soUSQPih9WaRMZ6GyqY+nITwI2MDFH+SCjHcohQ++pJz11jtWC3v2NR5
-	 zNmDL2GSGx6Qil8DCgXpzV2ok7SOqwl7X9BpMqE/rPrX7epHbpkj5AIwFKAGruE4pDmoP
-	 Hp4S4gUj/mEGBh7HANDzDbeNSKj5g1OeiGAVwhQK83RO5vk+WT7HHJLITCdC8SKpI5Azx
-	 KOqxF8O7L0eBYGjPq/7GzPyTJH70wpcxsDrmfim3SovHiowAHsr4FP65geMNGV5shP2lU
-	 Voa6bU4ezsZmWCWDqLxQGybzzhvtZ/5JCQCazXSteWfCZhdEoxYad/ox3jc3zkV44Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588632;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ro/0hWdOT4srNdEgMOJ1rD6vqho4SNHtpY8rd4rHbAU=;
+	b=WEsBjz4tDZT+PXbRUIP6J8eYhthFLu79CUIzp1zk6iH3EkPz81QIP0xzRtAIGpuTqRgE
+	 VDN0fMstHds+rcHijS3vJjPjqHpdqQEkgGHRlQHV6P71w96p9rC3UOMBFH05QP96+SFB/
+	 4Wso6Vss86Fh1jI9YwZoF7TcWwhGTImq9lHxm1a9qhqaapW8Wtq8iGlnZ2np5S9zoq8H7
+	 h5EyfFe7AxnDP4WI8+CXE6kgqlLkVD0BPu5IWgBIU0du9HbUPgRpps2QIBkdV96zDPz/T
+	 XdljTe4zSm0HwbKeXJDk1dhi4UAimVynhcglPqfvg+oWpgy61Yoo2NZbghYs4Te5zFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="zOM7xuP/";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=citrix.com;
+	spf=pass smtp.mailfrom=citrix.com;
+	arc=none smtp.remote-ip=160.101.131.9
+Received: from na1pdmzitismtp02.tibco.com (na1pdmzitismtp02.tibco.com [160.101.131.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6533606A32D;
-	Fri, 18 Dec 2026 10:10:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6533606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zOM7xuP/
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 70546C072B8;
-	Fri, 18 Dec 2026 10:10:44 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 76D266054E;
-	Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 87D9F103C1D10;
-	Fri, 18 Dec 2026 11:10:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797588624; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=;
-	b=zOM7xuP/RlIKIgI6guCrE2HV7zawueUrSbp0r1OaEtPSASEhkv/+1oYMR5hpkBdwE9BC6R
-	RdVvszd7qOCx6WsdcTzmcFFHAlHhurV/V74xmNoC8KXaMWVoiOrzPUOHJfA6k6kGRU58oE
-	ibOSrqqrBnxBXMA2YYxRg+TeZzIAVH0JOTdGIZueCxhsmsc11A2zEGgPP6ZwmJ0xiBYf/S
-	1D6htqiOkDrEj0OnNt2nXoViPCpW3YbBH0yJlg/oQVi6qv9SykwsbTyaMBmxBECJ0kDfOI
-	Y+e8k+SJb8AL9LHAg73gju8MYU7glIx7cMrurtr2Ltps4OwIT9eLQDW1TOruvA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: "Michael Walle" <mwalle@kernel.org>
-Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
- <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
- Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
- <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
- Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
-  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
-  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
- <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
- Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
- <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
-  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
- <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
-  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
-  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
- <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
-  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
-  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
-  <linux-riscv@lists.infradead.org>,
-  <linux-stm32@st-md-mailman.stormreply.com>,
-  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
-  <linux-trace-kernel@vger.kernel.org>,
-  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> (Michael Walle's message
-	of "Fri, 18 Dec 2026 10:56:53 +0100")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
-	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 18 Dec 2026 11:10:06 +0100
-Message-ID: <87ld5mc329.fsf@bootlin.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C267A606A32E;
+	Fri, 18 Dec 2026 10:10:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C267A606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+Received: from cdev-nkg (unknown [10.113.40.46])
+	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id F2591896ED83;
+	Fri, 18 Dec 2026 05:08:09 -0500 (EST)
+From: Lin Liu <lin.liu01@citrix.com>
+To: xen-devel@lists.xenproject.org
+Cc: linux-kernel@vger.kernel.org,
+	Lin Liu <lin.liu01@citrix.com>,
+	stable@vger.kernel.org,
+	Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Subject: [PATCH] xenbus: Avoid shutdown deadlock on requests to a stopped xenstored
+Date: Fri, 18 Dec 2026 10:10:04 +0000
+Message-ID: <7e7d9e58ef7404cdf6e582bd3ca2091a394e9bd7.1797588454.git.lin.liu01@citrix.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,54 +54,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+xs_reboot_notify() wakes all threads waiting for a xenstore reply so
+that they can give up when a local xenstored is no longer able to
+answer. However, the reboot notifiers run before system_state is
+updated, so a woken waiter still sees SYSTEM_RUNNING in xenbus_ok() and
+goes back to sleep. Nothing wakes it again.
 
-> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
->>> That being said, there is another angle to this: mode bits. At the
->>> moment, spi-nor just conflate both phases into the dummy phase,
->>> assuming they are only used for xip, which we don't support or ever
->>> intent to support. *But* the jedec standard says the controller
->>> shall tristate their output during dummy cycles, so they are not
->>> just wait states but also a turnaround time for bidirectional signal
->>> lines (so you don't have two drivers on one signal line). So if a
->>> controller will tristate it's output the (conflated) mode bits might
->>> sample as random values. Thus I think we must not conflate the mode
->>> cycles and the dummy cycles. During mode cycles the controller has
->>> to drive a known value on the bus; that is also what the standard
->>> says. If you prepare such a large series, I think it makes sense to
->>> then have both a ncycles for dummy and ncycles for the mode. For
->>> both, buswidth and dtr should be ignored. If I read the standard
->>> correct, it assumes the mode bit width follows the bit width of the
->>> address phase.
->>
->> There are no users of those mode bits, so I didn't plan to describe use
->> them. But if we ever have such a need, the conversion will be much
->> easier than today. I am also not aware of any mode bits in SPI NAND at
->> this stage.
->
-> Even if there are no users of the mode bits, they actively has to be
-> driven as either 0 or 1. While during the dummy cycles the IO lines
-> has to be tristate. Yes, we probably don't do this today either -
-> maybe some controllers do some magic - but that doesn't mean it is
-> correct. Thus we need do distinguish between the dummy cycles and
-> the mode cycles.
+If that waiter holds a device lock, reboot deadlocks in
+device_shutdown(). This was seen in dom0 when xenstored had already
+been stopped while xenwatch was removing a netback device:
 
-Yes, but maybe not now? I honestly don't think controllers today make
-any use of it, because it is too easy to just turn the lines tristate
-sometimes during the dummy phase. If we ever need this, we can add a
-spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
-'ncycles' in the dummy structure and fill those fields based on SPI NOR
-SFDP data.
+  INFO: task xenwatch:57 blocked for more than 120 seconds.
+   xs_talkv+0x248/0x330
+   xs_single+0x4d/0x70
+   xenbus_gather+0xd8/0x1a0
+   xenbus_read_driver_state+0x39/0x70
+   xenbus_dev_remove+0x9e/0xf0
+   device_release_driver_internal+0x19b/0x200
+   bus_remove_device+0xc2/0x130
+   device_del+0x158/0x3e0
+   device_unregister+0x13/0x60
+   xenwatch_thread+0x99/0x170
+  INFO: task systemd-shutdow:1 blocked for more than 120 seconds.
+   __mutex_lock.constprop.0+0x371/0x680
+   device_shutdown+0xee/0x200
+   kernel_restart+0x36/0x90
+   __do_sys_reboot+0x10d/0x200
 
-But at this stage I would like to spare myself the need to think about
-those other possible use cases. It's already quite complex to stop using
-bytes, bus width and DTR information everywhere without breaking all
-those controller drivers. Let's not extend this 70-patch series with a
-feature nobody uses today?
+Record that shutdown has started in the notifier before waking the
+waiters, and fail XS_LOCAL requests once it is set, as the comment
+above xs_reboot_notify() already intends.
 
-Thanks,
-Miqu=C3=A8l
+Fixes: fd8aa9095a95 ("xen: optimize xenbus driver for multiple concurrent xenstore accesses")
+Cc: stable@vger.kernel.org
+---
+ drivers/xen/xenbus/xenbus_xs.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/xen/xenbus/xenbus_xs.c b/drivers/xen/xenbus/xenbus_xs.c
+index 62274d377b3a..0c8600a04b84 100644
+--- a/drivers/xen/xenbus/xenbus_xs.c
++++ b/drivers/xen/xenbus/xenbus_xs.c
+@@ -72,6 +72,9 @@ static int xs_suspend_active;
+ /* Unique Xenstore request id (protected by xs_state_lock). */
+ static uint32_t xs_request_id;
+ 
++/* Set by the reboot notifier: a local xenstored may never reply again. */
++static bool xs_shutting_down;
++
+ /* Wait queue for all callers waiting for critical region to become usable. */
+ static DECLARE_WAIT_QUEUE_HEAD(xs_state_enter_wq);
+ /* Wait queue for suspend handling waiting for critical region being empty. */
+@@ -178,6 +181,8 @@ static bool xenbus_ok(void)
+ {
+ 	switch (xen_store_domain_type) {
+ 	case XS_LOCAL:
++		if (READ_ONCE(xs_shutting_down))
++			return false;
+ 		switch (system_state) {
+ 		case SYSTEM_POWER_OFF:
+ 		case SYSTEM_RESTART:
+@@ -897,6 +902,9 @@ static int xs_reboot_notify(struct notifier_block *nb,
+ {
+ 	struct xb_req_data *req;
+ 
++	/* system_state is only updated after the notifiers have run. */
++	WRITE_ONCE(xs_shutting_down, true);
++
+ 	mutex_lock(&xb_write_mutex);
+ 	list_for_each_entry(req, &xs_reply_list, list)
+ 		wake_up(&req->wq);
+-- 
+2.52.0
+
