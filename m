@@ -1,62 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585844;
-	b=d4wvO9NKKpUPTPBPvNXjr/hvoG82Hg4ruKTE+q8MF1fWrBBAk97G5UU/+TGdCyVunyEv
-	 pRGQnIu5e6Q8v7tvI7AmOsNGK24J68PAe+eJ3n3RtGmw3dBAv6oFTqGLedlbJahjq+vka
-	 FPgUMeGWNkqXusf8he5lBh1+30/ktzTz1acpBPIPMiFfV/l4t2hADoesEGMmj1CiLgZJr
-	 EPCqkaqOv538sAQG7a7Eg5ZjOo0JllobpamCWp96PH6xFp5llSl8PA/XfeaVocpGPRs93
-	 +8tuNx1yv85DySzQJoX025obY1z+qlAb7MTgo78qlKBqWDg+9lyrKHEpHEutfX6DMVA==
+	t=1797585838;
+	b=smM27csj2uxE6Izu5R6YjtHkMRsvtZ5uG6doP5290+U7CT7WMUWPG8vfVGZrYbKnvIMU
+	 qLUJS7xQ4DXg385XOLuPlT7cOfgrPT0kM+mRSVOmlcwljfmTBj8v4BM7/eHakH8sIkSWN
+	 Y/FUR6UqegaSOifEpT+TEPDvgWdJcoYkzNt77b7UwlHFaanCGrARsWjzFmGb27YHsHTWR
+	 O7pYad/bjI4zbmtGUzPmN+AEMNrjyRXG/74BJ87Xg35TPNAZrkovCA6755litYQjLjDPy
+	 muWIfYjvGtOBlWre3/XdILk8s9Gj8TV0VkncGU1Gnz7G45/EHRNu7lbF9eTdUrqBaqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585844;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=b/a/EzQSZnM9sygLhd1ub34uRyZTh3YUU3q1BHnCWSQ=;
-	b=HD/uqt4S5IQ6SdHXM06UDUZFfYoMLESnwSy6rEKvP12PooLcxBcRY66spH/dOF6wlKWB
-	 KxsyYwN4b+KskEIo1MQaS2D0In3jeCm3UrjGP0mRqAFmSRFbOKv2UtGLSmgSI4/nxrOXV
-	 tQzebUkCaBGNV0XPvgAMWxKxsFaSdtltL1djefQiUSDvEgnBSAZo1VExal1H52fVAqN3j
-	 OEqlOAc4GnMZn4pkqsYGNXk6HNSemmtSVoixBVLkIZXK7CNd3Jewrr8b8+dNhJzWComva
-	 qy8HLHJufAfxwg0ecKyiwslaI73YNHHEr4g+D35A8eiwa0YFUkx0DtP9ycO8JaFrhxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585838;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=bUbVu2wuaRtwjaj3i+aM8/xH3wyHlzWaak6kdvtBl7I=;
+	b=MEMJhCTRKxK3WwVSAeMqaXoIymRsPc0y/HPsvRrn6AvzY8M/rF8zJzGmwwwGAdKorvN6
+	 wjmPAxpLDNgNGD93R+KG5sFAjrY5qZVoqwRPIl9P4OVWA3sjVZC3I6TKEWft46V3fTkTQ
+	 kZnaXxqquwtRf8IPWuQ6evIeCcvYhyuS8gaX2eRvwSS0xPxEAcREiUr3YaSmJzlxs64+p
+	 lL6y3YLu8ivYlaNXnYNkZaYGNEBINsqxr94B2VMJ1aK6dblfA3n/6GK3H6WOmN/zorPwP
+	 jHkXY9BAX3DpLMhJnI8kaHIg5I8rXUFTsx7VIobqVF/HUm1KxoUtq2/z5HQExZDsczg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C20gacB+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=jXjIFJkr;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5264B606A333;
-	Fri, 18 Dec 2026 09:24:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653F6606A32D;
+	Fri, 18 Dec 2026 09:23:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 653F6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C20gacB+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 293F31F000D9;
-	Fri, 18 Dec 2026 09:24:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585844;
-	bh=b/a/EzQSZnM9sygLhd1ub34uRyZTh3YUU3q1BHnCWSQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=C20gacB+YAntmmgf5HMe24b2/P9havFqm6siBNCbj5SSo40nqTg6g8uQwaAuyJbrX
-	 uMNFv1bzBSU582GMQ97ODu05CxEIxDsSSZOFBrqHy5sn0vQxsaxTVdkPyBO6Rz4JhR
-	 e16UWDOHiDFbNOiupMpKTmae4wgmk90O947V8dWxdeF54/7JXexAsTqG0DwQOhBWt1
-	 QFnomrwtVrxKro1Z3txpLgU9UKtqM7wtAYrzFf6W0EyBBZjgQCr6v0TtAm9PX6IpRl
-	 buIu8S8V6mT643Cu7q66QEpT7rMYacro78RL1rGkdnXSTUSAPsgq4oHHTMs2Csd4ZD
-	 vq61b+rQzoLBA==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Gregory CLEMENT <gregory.clement@bootlin.com>, Vladimir Kondratiev
- <vladimir.kondratiev@mobileye.com>, =?utf-8?Q?Beno=C3=AEt?= Monin
- <benoit.monin@bootlin.com>, =?utf-8?Q?Th=C3=A9o?= Lebrun
- <theo.lebrun@bootlin.com>, Radu
- Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Thomas
- Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, Gregory CLEMENT <gregory.clement@bootlin.com>
-Subject: Re: [PATCH v8 2/5] irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI
- controller driver
-In-Reply-To: <20261216-eyeq5_msi-v8-2-16d09bfd72e9@bootlin.com>
-References: <20261216-eyeq5_msi-v8-0-16d09bfd72e9@bootlin.com>
- <20261216-eyeq5_msi-v8-2-16d09bfd72e9@bootlin.com>
-Date: Fri, 18 Dec 2026 10:24:00 +0100
-Message-ID: <87fqvvdjrj.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=jXjIFJkr
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jrMfC1lCwzMlqG;
+	Fri, 18 Dec 2026 10:23:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797585827;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bUbVu2wuaRtwjaj3i+aM8/xH3wyHlzWaak6kdvtBl7I=;
+	b=jXjIFJkrimKNGU0bbGoa/MJEV2na2fPVaf8HzD9/ssFWZGkMUpim5kX3MB0yNp52543ouZ
+	9wj6AEs70sxHzrWLCLlGB5Fs8cQuQWDGs6K2oYVdRdQOkmdzHr8LFSFiF1NF/aIA3397Ds
+	CFWxCAg3aEFyEIb5xfRGBupRdIHD5xSceg8Kf2Fre2MERw2KG12fVfySvYnwLaPlL42jWa
+	FrnF9/KbcXn4fOKC0gE4tUkfxqQUfC5tlAGZ40ge4qc03mTwOlD2FyAvUASXOOVnqGeVi7
+	TAltcEPWNrTmwQjd4lFDsugtL+qUf5SjPkVlStcAyAwaO0TLVxhBl49iZGQqMw==
+Date: Fri, 18 Dec 2026 10:23:45 +0100
+From: Benjamin Boortz <bennib@mailbox.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, akpm@linux-foundation.org, 
+	linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org, 
+	lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com, 
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, 
+	broonie@kernel.org, achill@achill.org, sr@sladewatkins.com
+Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
+Message-ID: <ayT7jDK4GVlSeQGc@bb-82jq>
+References: <20261216145342.712504757@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,198 +71,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+X-MBO-RS-ID: 583489b8f3a90b4b8d0
+X-MBO-RS-META: t3tma9sxzh6ynh7yxffg3ua43deec6es
 
-On Wed, Dec 16 2026 at 16:46, Gregory CLEMENT wrote:
-> +
-> +static irqreturn_t eyeq_msi_isr(int irq, void *data)
-> +{
-> +	struct eyeq_msi *msi = data;
-> +	void __iomem *status_reg = msi->gcsr_base + GCSR_IRQSTATUS;
+On Wed, Dec 16, 2026 at 03:35:41PM +0100, Greg Kroah-Hartman wrote:
 
-status_reg is only used inside the loop. So move it there.
+>This is the start of the stable review cycle for the 7.3.10 release.
+>There are 1124 patches in this series, all will be posted as a response
+>to this one.  If anyone has any issues with these being applied, please
+>let me know.
 
-> +	irqreturn_t ret = IRQ_NONE;
-> +
-> +	for (int i = 0; i < EYEQ_MSI_MAX_DRAIN; i++) {
-> +		unsigned long mask, pending;
-> +		unsigned int bit;
-> +
-> +		pending = FIELD_GET(GCSR_IRQSTATUS_MASK, readw(status_reg));
-> +		if (!pending)
-> +			break;
-> +
-> +		ret = IRQ_HANDLED;
-> +
-> +		/* Masked vectors stay latched; unmask re-asserts the parent IRQ. */
-> +		mask = FIELD_GET(GCSR_IRQMASK_MASK, READ_ONCE(msi->mask_cache));
-> +		pending &= mask;
-> +		if (!pending)
-> +			break;
-> +
-> +		for_each_set_bit(bit, &pending, EYEQ_MSI_MAX_VECTORS) {
-> +			if (generic_handle_demux_domain_irq(msi->msi_domain, bit))
-> +				continue;
-> +
-> +			/* Unmapped vector: mask and ack it, unless it was reallocated. */
-> +			guard(raw_spinlock)(&msi->lock);
-> +			if (test_bit(bit, msi->used))
-> +				continue;
-> +			__eyeq_msi_mask_irq(msi, bit);
-> +			__eyeq_msi_ack_irq(msi, bit);
-> +		}
-> +	}
-> +
-> +	return ret;
-> +}
-> +
-> +static int eyeq_msi_domain_init(struct irq_domain *domain)
-> +{
-> +	struct eyeq_msi *msi = domain->host_data;
-> +	int ret;
-> +
-> +	msi->msi_domain = domain;
-> +
-> +	ret = request_irq(msi->irq, eyeq_msi_isr, IRQF_NO_THREAD,
-> +			  "eyeq5-msi", msi);
+Build and boot tested with QEMU for x86_64, i386, arm64, and riscv
+across multiple configurations, and boots on AMD Ryzen 7 5800H.
+No regressions observed.
 
-No line break required.
-
-> +	if (ret)
-> +		msi->msi_domain = NULL;
-
-That's not really required. @msi is nowhere used after this point.
-
-> +	return ret;
-> +}
-> +
-> +static void eyeq_msi_domain_exit(struct irq_domain *domain)
-> +{
-> +	struct eyeq_msi *msi = domain->host_data;
-> +
-> +	free_irq(msi->irq, msi);
-> +	msi->msi_domain = NULL;
-
-Ditto
-
-> +}
-> +
-> +static int eyeq_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
-> +				 unsigned int nr_irqs, void *args)
-> +{
-> +	struct eyeq_msi *msi = domain->host_data;
-> +	unsigned long bit;
-
-Declare @bit inside the scope of usage please.
-
-> +	if (WARN_ON_ONCE(nr_irqs != 1))
-> +		return -EINVAL;
-> +
-> +	{
-> +		guard(raw_spinlock_irqsave)(&msi->lock);
-
-Eyes bleed.
-
-        scoped_guard(raw_spinlock_irq, &msi->lock)
-
-_irq is sufficient as this is thread context.
-
-> +
-> +		bit = find_first_zero_bit(msi->used, EYEQ_MSI_MAX_VECTORS);
-> +		if (bit >= EYEQ_MSI_MAX_VECTORS)
-> +			return -ENOSPC;
-> +
-> +		set_bit(bit, msi->used);
-
-The bitmap operation do not need the lock. They are serialized via
-domain->root->mutex in the core code.
-
-> +		/* Clear a stale latch so the new owner gets no spurious MSI. */
-> +		__eyeq_msi_ack_irq(msi, bit);
-
-This one obviously requires to hold the lock.
-
-> +	}
-> +
-> +	irq_domain_set_info(domain, virq, bit, &eyeq_msi_irq_chip, msi,
-> +			    handle_edge_irq, NULL, NULL);
-> +
-> +	/* Keep the vector masked while disabled to deassert the level parent. */
-> +	irq_set_status_flags(virq, IRQ_DISABLE_UNLAZY);
-> +
-> +	return 0;
-> +}
-> +
-> +static void eyeq_msi_domain_free(struct irq_domain *domain, unsigned int virq,
-> +				 unsigned int nr_irqs)
-> +{
-> +	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
-> +	irq_hw_number_t hwirq;
-> +	struct eyeq_msi *msi;
-> +	bool found;
-> +
-> +	if (WARN_ON_ONCE(nr_irqs != 1))
-> +		return;
-> +
-> +	if (WARN_ON_ONCE(!data))
-> +		return;
-> +
-> +	msi = irq_data_get_irq_chip_data(data);
-> +	hwirq = data->hwirq;
-> +
-> +	{
-> +		guard(raw_spinlock_irqsave)(&msi->lock);
-> +
-> +		found = test_and_clear_bit(hwirq, msi->used);
-> +		if (found) {
-> +			__eyeq_msi_mask_irq(msi, hwirq);
-> +			__eyeq_msi_ack_irq(msi, hwirq);
-> +		}
-> +	}
-> +
-> +	if (!found)
-> +		pr_warn("attempt to free unused hwirq %lu\n", (unsigned long)hwirq);
-
-More bleeding eyes.
-
-     if (test_and_clear_bit(hwirq, msi->used)) {
-		guard(raw_spinlock_irq)(&msi->lock);
-		__eyeq_msi_mask_irq(msi, hwirq);
-		__eyeq_msi_ack_irq(msi, hwirq);
-     } else {
-		pr_warn("attempt to free unused hwirq %lu\n", (unsigned long)hwirq);
-     }
-     	
-Would be too readable, right?
-
-> +static bool eyeq_msi_init_dev_msi_info(struct device *dev, struct irq_domain *domain,
-> +				       struct irq_domain *real_parent,
-> +				       struct msi_domain_info *info)
-> +{
-> +	if (!msi_lib_init_dev_msi_info(dev, domain, real_parent, info))
-> +		return false;
-> +
-> +	/*
-> +	 * Mask on disable through the parent chip, because __free_irq() clears
-> +	 * IRQ_DISABLE_UNLAZY and request_irq() does not restore it.
-
-Why are you setting the flag in alloc() at all?
-
-It's meant for drivers which want to set that for a particular
-interrupt, but interrupt chips simply provide the irq_disable() callback
-to enforce unlazy disable semantics.
-
-> +static void eyeq_msi_program_hardware(struct eyeq_msi *msi, bool is_rc)
-> +{
-> +	u16 control, value;
-> +	u32 match_bar;
-> +
-> +	guard(raw_spinlock_irqsave)(&msi->lock);
-
-s/irqsave/irq/
-
-> +	value = readw(msi->gcsr_base + GCSR_IRQMASK);
-
-Thanks,
-
-        tglx
+Tested-by: Benjamin Boortz <bennib@mailbox.org>
