@@ -1,61 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.240
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578109;
-	b=TgdR/rkEqlS2Hz7qR9qwJ57W9mfKlww85RqNxu9ECR5ZqIaKn3gu9bYCIMslzrbn6CfN
-	 pLfnUiBHTJugPDEogWZSUn2e1kmmd9EuAqDV4p7bFAr55Mv79PFBV5DheV83GjrIC0hmY
-	 EvVtGkLqyFulnJ4W6wBsWnk9LiSr01Y8EwxH/uOYqv5C2IUhwTLYW9a48EtavyvIuqlMG
-	 kDjYMpsDD3fIQRMc8DqQfB0t36frHYFf5pTR6hNJe4fJrVTVkISi/eg9dL2MCyE1nfKpF
-	 LmAXxMcRHvjUAGsnv2p1hoj0eN57dv5VLShBdDKtVID32nLxYC5LJ0Zq4wI7qpY1piw==
+	t=1797578174;
+	b=2dAHnl0/Xa4uV138nZrn8Cqpb40wBIF8bRX7UyaPhUenG7vY5TpgOsKPLUfQKnBlPLzg
+	 9W3bLQESQmesqViXm4QHbURytHVmF+U9QJXG33pkG0huiFALgVgLLUgOOaMzs3X5HwOSn
+	 +0UEBxdlJ/lbQiVra+kO9VhRZj0IKcbrl6HaBC/0Y1H+6lJ/8ofOpw66sLjIQwM3jL1Hl
+	 sY/FxexqUc87YoGU8M36R3q1xICuz5dg1RSYdnbKp4NpXcBY/ZBZRs/R1LbBhfLFnBn+1
+	 c+Yd8rsS4rippp07USiYyjue0stggmzZ+bSlhCjHmGBjQa18ViKk1/8wpSQ23GesRBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578109;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IuDSbOCprwRbIQfPC6CGTdsbO/PrHfLCqNIEVl8a66w=;
-	b=qq3nFru1Md0tNk05bBjrzDsDVhW/2FBNFynceudQMkjiCzP9pBL+RdRXAL8LJupjRZhP
-	 Ill/0l8hAqFQu4LKmFBevy7sbYwuB+qxC7AZvsBCVCks7RfGTNvN2K8FQypti4n3xDj4t
-	 3iRpbpWfK2ai8HX0lpZmVo3zTdleKTgtMuVyd7B+v8WW5MT58n4pJXPeyH1/NbP3F8t0C
-	 pPZoK9M9DvnBLGU5AtqkwuhnY44yQYSQ10oekJcM5qo/O9Yl7J4GMFVzk463TJMVW8mEG
-	 pOB7J2tyGevGHG/IlCPg+He6UwdyJ2vHjfEczwgnGPXvaOKZFk8mtcYIQXIEaePpH4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578174;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
+	 In-Reply-To:X-QQ-mid;
+	bh=0pjsfBj7PEqvrIL5Ce+zJjXI18+M7YUqVClm9z/2EpY=;
+	b=DJJ03WOXlxKSfHxQblJOQZQdmajK4oJ15XfcsaphD4LLkkF67wHErs6Q3m5xFEbUmvDb
+	 1R2wrEt9QnEYfE5CUsR7vCkKW3QSUw2M0czTaWKHjmGD1OtylXlAKyTnhP+GkFRlglH8Z
+	 NfCJ125SM8FiaydYlQ4D1Z/m/flju1K4G7NfkZRkqPtw8A03V011yMxG6/RWwU6oJOnB2
+	 yo1F0QkajVt2Jv5ZDlu0NcTOfgFEareGjH9t9wYPOnKwu8vB9Qvlhk9W5LI1eHtbCmrFU
+	 gmJpzHCq0kxWdFR9r3KBaNxZFmXbgLD5/0XgVvWRIeOEYbVas2c2hcta4fY8Z72uxAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BEVYzO7y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="GDaJbEh/";
+	arc=none smtp.remote-ip=203.205.221.240
+Received: from out203-205-221-240.mail.qq.com (out203-205-221-240.mail.qq.com [203.205.221.240])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF81F606A334;
-	Fri, 18 Dec 2026 07:15:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CE4606A32D;
+	Fri, 18 Dec 2026 07:16:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76CE4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BEVYzO7y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4911F000DA;
-	Fri, 18 Dec 2026 07:15:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797578108;
-	bh=IuDSbOCprwRbIQfPC6CGTdsbO/PrHfLCqNIEVl8a66w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BEVYzO7yGMkfUxETvO3neem0ggVHnCx8RjvKdnXS/tb7IQzgUmW4j1AEQNFsnvAgn
-	 CvPYXjq2W+15pWBAcsFdn3n9wMieA1mTEPOXxIGAfCY43xDlupqHua/SxQzZX1v1E0
-	 7UrjY1TwwhNlNaj3j752eifNiIB4ZTjNAH4nrnoGewjod9h0GrBrsoT88Cauptuskt
-	 BXHeyoHFQR6xaQzM7M3tR+aP5VTo2VqwhLEockbWq80g4NHUTgB5upN6bwhCl8oRWh
-	 3dGlkVUgI77/cYewQJQ/xP57suZsoRi31FNkUs2YY5uotZNEMDNw4rAcTNvfWlDx6j
-	 PAIEUrmzDTCJw==
-Date: Fri, 18 Dec 2026 08:15:05 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Fabricio Akio <fabricioakio@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>, linux-arm-msm@vger.kernel.org, 
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
-	Srinivas Kandagatla <srini@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Takashi Iwai <tiwai@suse.com>, Lee Jones <lee@kernel.org>, 
-	David Rhodes <david.rhodes@cirrus.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	devicetree@vger.kernel.org, patches@opensource.cirrus.com, 
-	Liam Girdwood <lgirdwood@gmail.com>, Charles Keepax <ckeepax@opensource.cirrus.com>, 
-	Rob Herring <robh@kernel.org>, Richard Fitzgerald <rf@opensource.cirrus.com>, 
-	Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH v2 3/7] ASoC: dt-bindings: cirrus,madera: Add the codec's
- SLIMbus device
-Message-ID: <20261218-funky-bulky-cougar-8dd4d9@quoll>
-References: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
- <20261210-madera-slimbus-v2-3-dab7c9fbcab1@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GDaJbEh/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797578163; bh=0pjsfBj7PEqvrIL5Ce+zJjXI18+M7YUqVClm9z/2EpY=;
+	h=From:To:Cc:Subject:Date:References:In-Reply-To;
+	b=GDaJbEh/J2yV3xsgLSj/xc71syUCDKUZ9D8huyRazNUOQXqFp+gTTZFSuF1t7eyNI
+	 9nKJj1OezkRg98ARRjbzAbXso+nhLqVd+q0rxZqEhP8Y/U8oEOC5wHqK/uzwJNlw83
+	 fvvZ+TI+7ju+qJ9kZHxIqD+5eAadpOn5aj3RmhbM=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-XMAILINFO: N8i9SvusUD3baNTIQBk1K4dZ3j+wH8SOSMNhH0GTtqCvrry3T5gOm6KAq6FPBF
+	 tsYsGqz1HDGD2T9af3CAeVrAruASdNYMsxf8+7kgYLAFqfCvQyTeU7/BzToZ0Ojq56MFmIzuSWgVj
+	 AmfqRbq3Bpg5VZyf+JhJJXTvqsOb+Cen5ahUY2ja1B0A8nsZu2/JJyNAnUbv7aF6rUpwBzXjLRAEl
+	 KXBZ6J/Sefp6IUQcmK3TK/nWDyP70jk3rbQ6zmSXBcEOWuXN8triMH7e9IY5bi7KQtIjbiDVXw/v8
+	 OzM1rZwdboAjfjr8doklq38bzJp6NoGNE1RB0HNY4w99E3UzJeU02o0inlW6B2KK2IsDlpkpJc+l5
+	 rhlQ1CjHVKuN0Z9TByiBeUe76TrLKKVyBu6IYYqhzVniklcKBqx/Wn1mFlP5IrhTDZN0EXsA0TEw+
+	 m6GFeJY1I6nkoWJpGHVPkj4C2Km7xEVn682lyHdXN134YJNuTw8MD1BHEC3e1X5PXo9j4InTCtNrL
+	 shzeDronYRaEDwr9eQzAsgKEPZmEWRJlMyJ0MyFDvawRGG/shJNgRbScmvhJVbpGivnClc/5zRk11
+	 nGDQm7ILiWGVS1DImmKWdc60+y1F2HFpZznvurQTKkvaIxS9xcnds8/CCAPO3qSw6yoIeWr6i7wiJ
+	 PP1SB+XGTp5nCAWchvea5HWMU67KAnrOgi/0gPAmhwljo4ITWJTjwS+gOdpMPdTVnED+HkvDgW8EA
+	 5D2B1th8iMNi+L3NblSe6JH6uKK3LjcpcyjcRIppK/3VoRtaM6CTsT3cPT3esM5gayzR6KxjngC//
+	 uNwqzPLO86v44DNL4PvP9zZZLxlwLZ1pnyC4YCwaot4x1fmvi9VBafW8atab+3Cd0WbmsQgFWdNE7
+	 pB0PJoHy/jJFE5XtIvW9aybPVdzTxOpXdAjtqCFnK37cFOJPklhezeWHF6fseE4It8Y1auWvutitK
+	 5Ku8+UglamvgMlE+aV6eHryFik3aryfHwRAnsnYZCXlKZkirRIRwHAiw5wPZRjrdlfGS5RM7fWk/+
+	 fpiKLTDDDxxBGaqPudigE+5BWirvZszwaG229M9NZhA/kWnY=
+From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
+To: "=?utf-8?B?bmV0ZGV2LWJvdCtzYXNoaWtv?=" <netdev-bot+sashiko@kernel.org>
+Cc: "=?utf-8?B?bWts?=" <mkl@pengutronix.de>, "=?utf-8?B?a2VybmVs?=" <kernel@pengutronix.de>, "=?utf-8?B?bWFpbGhvbA==?=" <mailhol@kernel.org>, "=?utf-8?B?aGVpa28=?=" <heiko@sntech.de>, "=?utf-8?B?c29ja2V0Y2Fu?=" <socketcan@hartkopp.net>, "=?utf-8?B?ZGF2ZW0=?=" <davem@davemloft.net>, "=?utf-8?B?ZWR1bWF6ZXQ=?=" <edumazet@kernel.org>, "=?utf-8?B?a3ViYQ==?=" <kuba@kernel.org>, "=?utf-8?B?cGFiZW5p?=" <pabeni@redhat.com>, "=?utf-8?B?aG9ybXM=?=" <horms@kernel.org>, "=?utf-8?B?Y29yYmV0?=" <corbet@lwn.net>, "=?utf-8?B?c2toYW4=?=" <skhan@linuxfoundation.org>, "=?utf-8?B?cmR1bmxhcA==?=" <rdunlap@infradead.org>, "=?utf-8?B?d2c=?=" <wg@grandegger.com>, "=?utf-8?B?bGludXgtY2Fu?=" <linux-can@vger.kernel.org>, "=?utf-8?B?bGludXgtYXJtLWtlcm5lbA==?=" <linux-arm-kernel@lists.infradead.org>, 
+	"=?utf-8?B?bGludXgtcm9ja2NoaXA=?=" <linux-rockchip@lists.infradead.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?bGludXgtZG9j?=" <linux-doc@vger.kernel.org>
+Subject: Re: [PATCH RESEND net v10 10/10] can: rockchip_canfd: serialize timecounter timestamp conversion
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,33 +68,41 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210-madera-slimbus-v2-3-dab7c9fbcab1@gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Fri, 18 Dec 2026 15:16:01 +0800
+X-Priority: 3
+Message-ID: <tencent_CF51DCAFAB698EE65F662E4164842C801505@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261216-rockchip-canfd-restart-close-v10-10-5343c16241a2@qq.com>
+	<179753141375.3144.9802801215053634027@kernel.org>
+In-Reply-To: <179753141375.3144.9802801215053634027@kernel.org>
+X-QQ-mid: xmsezb41-0t1797578161tu722z9m6
 
-
-On Thu, 10 Dec 2026 13:32:10 -0300, Fabricio Akio wrote:
-> Madera codecs other than the CS47L15 have a SLIMbus audio interface
-> beside their control bus, and on SLIMbus the codec is a device of its
-> own. Add a phandle from the codec's node to it, for boards that connect
-> the interface, and refuse it on the CS47L15.
-> 
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
-> ---
-> v2: the property is refused on the CS47L15, which has no SLIMbus
-> interface.
-> ---
->  Documentation/devicetree/bindings/mfd/cirrus,madera.yaml   | 3 +++
->  Documentation/devicetree/bindings/sound/cirrus,madera.yaml | 6 ++++++
->  2 files changed, 9 insertions(+)
-> 
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
-
-
+SGksCgo+IFtTZXZlcml0eTogTWVkaXVtXQo+IERvZXMgdGFraW5nIHByaXYtPnRpbWVzdGFt
+cF9sb2NrIGhlcmUgYWRkIGF2b2lkYWJsZSBwZXItZnJhbWUgb3ZlcmhlYWQKPiBvbiB0aGUg
+aGFyZGlycSBob3QgcGF0aD8KClRoZSBzcGlubG9jayBhZGRzIHNvbWUgb3ZlcmhlYWQgcGVy
+IGZyYW1lLiBJdCBmaXhlcyB0aGUgcmFjZSBieQpwcm90ZWN0aW5nIHRpbWVjb3VudGVyX2N5
+YzJ0aW1lKCkgd2l0aCB0aGUgc2FtZSBsb2NrIHRoYXQgMDkvMTAKdXNlcyBmb3IgdGltZWNv
+dW50ZXJfcmVhZCgpIGFuZCB0aW1lY291bnRlcl9pbml0KCkuIEkgc2VlIGEgc2VxbG9jawph
+cyBhIHBvc3NpYmxlIG9wdGltaXphdGlvbi4KCj4gQ29udmVydGluZyB0aW1lc3RhbXBfbG9j
+ayB0byBhIHNlcWxvY2tfdCB3aXRoIGEgbG9ja2xlc3MKPiByZWFkX3NlcWJlZ2luKCkvcmVh
+ZF9zZXFyZXRyeSgpIGxvb3AgaW4gcmtjYW5mZF9za2Jfc2V0X3RpbWVzdGFtcCgpCj4gd291
+bGQgcHJvdmlkZSB0aGUgc2FtZSB0ZWFyLWZyZWUgc25hcHNob3Qgd2l0aG91dCBwZXItZnJh
+bWUgYXRvbWljCj4gd3JpdGVzLCBjYWNoZWxpbmUgYm91bmNpbmcsIG9yIHR4X2xvY2sgbmVz
+dGluZy4KCkkgdGVzdGVkIGJvdGggaW1wbGVtZW50YXRpb25zIG9uIGFuIFJLMzU4OCBydW5u
+aW5nIGEgbm9uLVJUIGtlcm5lbCwKd2l0aCB0d28gQ0FOIGNvbnRyb2xsZXJzIGV4Y2hhbmdp
+bmcgQ2xhc3NpY2FsIENBTiBmcmFtZXMgYXQgMSBNYml0L3MKYW5kIGFib3V0IDkwJSBidXMg
+bG9hZC4gQSBzZXFsb2NrIHJlZHVjZWQgdGhlIG1lZGlhbiB0aW1lc3RhbXAKY29udmVyc2lv
+biB0aW1lIGZyb20gNDguNiBucyB0byA0Mi43IG5zIGZvciBib3RoIFJYIGFuZCBUWC4gQWNy
+b3NzCnNpeCBwYWlyZWQgcnVucywgSSBzYXcgbm8gY29uc2lzdGVudCBpbXByb3ZlbWVudCBp
+biBJUlEgaGFuZGxpbmcKdGltZSwgVFggbG9jayBob2xkIHRpbWUgb3IgdXNlci12aXNpYmxl
+IFRYIGxhdGVuY3kuCgpTd2l0Y2hpbmcgdG8gYSBzZXFsb2NrIHdvdWxkIGFsc28gcmVxdWly
+ZSBjaGFuZ2VzIHRvIGJvdGggd3JpdGVycy4KR2l2ZW4gdGhlIHNtYWxsIGdhaW4gYW5kIHRo
+ZSB3aWRlciBzY29wZSBvZiB0aGUgY2hhbmdlLCBJIGRvbid0CnBsYW4gdG8gc3dpdGNoIHRv
+IGEgc2VxbG9jayBpbiB0aGlzIHNlcmllcy4KCkJlc3QgcmVnYXJkcywKQ3VuaGFvIEx1Cg==
 
