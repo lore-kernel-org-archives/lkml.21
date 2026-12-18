@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576086;
-	b=TIuEHrcJCWMt+ZIuxKea6EahOLH4FpX85NxQwuUhpMt/jvqMAnxeyMRrc5tpBmHckxxX
-	 jNumJOBwyHAbXgqqZnisDuVSMTGfeThmKvRErAp+ttJshxhKh7kd1bKb0zV/FLRYYnLHU
-	 gl8p1C69nBgg5whmaRsfllOQPVU7epn5DKxxw1r/3jnEaq62qQmmXZD3dkrwK39wyTk9l
-	 SPNrwT42ZCC6N/0gEGF4j/XFw9DCxR8HPW+08CKLMBV8Sh/VStC3U7dM3mvxO1rBotApy
-	 Pg9XB3ybAlPKbTOCi8XqAD6/fTQvVwJzd7kz5/RQAwOpdLiTiKkFrqS71cw53bh1UpA==
+	t=1797576087;
+	b=e99EVeP7QQZ9RnTfJKBeAHWtN7oTbevQLdYpK6yqMKT3oC0u+JAQ88lQchfa+yBhS1lF
+	 7iUHLyEeenDhcTO9+m+PW9yyL9sV3wwNkWcoWRf6opOmhuAlSbTIDBHwsQ6LBeCq0KFci
+	 E2YzWO4gWxwiMwe6aJo2xEOohJLbCmpfdYV28Cf6ZiklicdfW5rmF9WNDhSnZPPx8L5LK
+	 ONjGB9ZqFLLeBtWj/YcsaDv1LCIE/I+ajPjT24gzVivzNi5FF/iS/F1YxirexMRJugBEm
+	 c2kFbAk9g2MYIWg3EJAufNgNvS5Hs8230IAA9sqQDTVzuPuGMKVjBZYmcdCS5aih24g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576087;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=lcpoxSDXm/5jVlyOVqX852EnyC4JdJySiz5m86OvdcA=;
-	b=fc60+J3ueIrWJ/nXqWDATF7qNS711QfjMDKAFeR8Xl9d8ATYNc+Bwo3i3Z/RJLiAn//f
-	 k2IcTATMbmweF6vf/glLoFOYbTjsgIMN7dou1FqYjhyDJvGQ3fpJV3S7NTj984jmvhLVB
-	 7pQJ4pS7mLDlPQiBmcuUXgo4Fee/4x5gAhqwS8Gk/KlIFiU5/Bqqz4iM25W/XFtHeHyuS
-	 WS4vv0ZjgTUmjQOA847d81xYoWyUTvb9MNefQ13ubgk1vQsfLMZQvm+hgUNuLL3SPU+sh
-	 WuJUQJW3kEkPio7XvOexDmVoANHCdT5aUUiRWvXJ5/XSgHpBB+ZCjyy8/f+DTkry1Ww==
+	bh=4u4gopnNMs5Q0ltRrrOtKLxwSR2Sy5XMQG4KzYQfkow=;
+	b=ovZo76ecFeA1xXHJqr4/K8H2oBCHYo+B9BtgyS1vcpsVqgm5KT0qgzod7NaW5Ngx3IkV
+	 vWapb7Gjfn34Q5NX/m0OGUEKp8NtMKaA2lgvB1nIMLFVP6GkmBOBvNawpDavFd/vz3pYI
+	 F7nxg47N3xKOOv2U2HDv+MLmUl+ImD5Wb7FqXpH4yJDNzkL//kIMKujRfxMkRmC/F+pke
+	 KDRbSjEoImZUz3MXcCnE4re49/ifmslht3nVAcqDspd3JrWnXe85ThjkfRier8W7awoDS
+	 ksJTM1FzjnvJ2PewchNWd6CU56XvI1ky6J0iGaCKGs9M1jTSzVZGd4zoj2Kzf1GJezg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHxRqZP2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DuAi/Hhc";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3056606A33A;
-	Fri, 18 Dec 2026 06:41:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9679606A69D;
+	Fri, 18 Dec 2026 06:41:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHxRqZP2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43DA31F000D9;
-	Fri, 18 Dec 2026 06:41:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DuAi/Hhc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 372901F000DB;
+	Fri, 18 Dec 2026 06:41:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797576085;
-	bh=lcpoxSDXm/5jVlyOVqX852EnyC4JdJySiz5m86OvdcA=;
+	s=k20260515; t=1797576087;
+	bh=4u4gopnNMs5Q0ltRrrOtKLxwSR2Sy5XMQG4KzYQfkow=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gHxRqZP2UUU/5FfTP2p4ud9AwgNXSqFpG++BUn3fZFaHAi0+4Eai4lpAIVqbz7Ut5
-	 /nuLUA92nR4Ol9o5rShilO91Kdr7o8NJ9L5+nvjfyWasXetUQNOzMfDfFuhxehfN2B
-	 v+XfY4SrAyXAFToGZl8/ZDfkJWjKDIXK9QuPOMKYY47hbt2PvMCwmP6ZcfhIMKCXW8
-	 7BUjJRjPIDebdDdHwzhGjYNOrQuahh5ho+EZGA113dfR4RH0dLvqC/cnAfFC4WiwKe
-	 dqvwuGx+ZVMqpxmWpgerqq/8L6ZXhQQ78EacGaWauzBlsPMGm+kuCdA6XwUUKnwOXb
-	 Ie+4p0hDpLN/Q==
-Subject:
- Re: [PATCH net-next v19 4/6] dt-bindings: net: dsa: add Motorcomm YT9224
+	b=DuAi/HhcwfLmo/Nc4Kw1rLBpTWDDmKgPpvLSvvxyHQremQu9N7TlR/Oxg3UtbFO1N
+	 vpsTZYg+d/lfisbJqi/mlQtX8KLAqdm82FkQP+0h3ytfpsGazP5D1qohwTNK9FHY09
+	 a7aRxcw3J6UmKPmcIJPoRMw0ZiCk5HVy+UwsZFkUW/3Sbqwp0KrEudD/oV3j4cOcKY
+	 cFhql8/0EQZNJXgAtkkhdD6j3Ja9x7lS0bd//YDS+gfJJ1ZkBGgKxCVZptM8F0FSrR
+	 7DlHVighn0WxT/5evWJZmCZLcAi+vBQvtS4OSnMb1P/3cZCAp0+X/xe1hn8Qmt5DZf
+	 6wOqLhP0r/vHw==
+Subject: Re: [PATCH net-next v19 5/6] net: dsa: tag_yt922x: add support for
+ Motorcomm YT922x tags
 From: netdev-bot+sashiko@kernel.org
 To: kyle.switch@motor-comm.com
 Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
@@ -51,10 +51,10 @@ Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
  conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
  xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
  sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
-Date: Fri, 18 Dec 2026 06:41:23 +0000
-Message-ID: <179757608379.3147.16722402046033837997@kernel.org>
-In-Reply-To: <20261215064004.2133749-5-kyle.switch@motor-comm.com>
-References: <20261215064004.2133749-5-kyle.switch@motor-comm.com>
+Date: Fri, 18 Dec 2026 06:41:25 +0000
+Message-ID: <179757608580.3147.600031510138379430@kernel.org>
+In-Reply-To: <20261215064004.2133749-6-kyle.switch@motor-comm.com>
+References: <20261215064004.2133749-6-kyle.switch@motor-comm.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,104 +74,166 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message for "dt-bindings: net: dsa: add Motorcomm
-  YT9224" gives two reasons for a separate binding file, and neither…
-- [Low] The new binding motorcomm,yt9224.yaml has no `reset-gpios`
-  property and sets `unevaluatedProperties: false` at the top level.
+- [Low] yt922x_tag_rcv() (net/dsa/tag_yt922x.c:77-114) never sets
+  skb->offload_fwd_mark.
+- [Low] This patch adds 'M: Kyle Switch <kyle.switch@motor-comm.com>' to
+  the existing 'MOTORCOMM YT921X ETHERNET SWITCH DRIVER' MAINTAINERS…
+- [Low] yt922x_tag_xmit() (net/dsa/tag_yt922x.c:61-62) always sets
+  YT922X_TAG_PRIO_EN (bit 13, documented as 'Inter priority valid').
+- [Low] The tag-layout header comment in net/dsa/tag_yt922x.c contradicts
+  itself and only partly covers the To-CPU format.
+- [Low] The concern makes two claims.
 
 --
 
-dt-bindings: net: dsa: add Motorcomm YT9224
+net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
 
-This adds a new DT binding, motorcomm,yt9224.yaml, for the Motorcomm
-YT9224 switch, which has 4 internal 2.5GbE PHYs on ports 4-7 and SerDes on
-ports 0 and 8. The commit adds a separate file rather than extending
-motorcomm,yt921x.yaml, and lists it in the existing YT921x MAINTAINERS
-entry.
+This adds a new DSA tag driver for Motorcomm YT922x switches. They use the
+same ETH_P_YT921X EtherType and 8-byte tag length as YT921x, but a
+different tag layout. The patch also adds Kyle Switch as a co-maintainer
+of the Motorcomm YT921x switch driver entry in MAINTAINERS.
 
-> The YT9224 port layout differs from the YT921x family described by
-> motorcomm,yt921x.yaml (internal PHYs on ports 0-7, SerDes on 8-9), so
-> give it its own binding instead of extending the existing one. This
-> also avoids the dt_binding_check failure caused by yt921x.yaml
-> declaring compatible as a const for motorcomm,yt9215.
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 30c7b27869eb8..f9ed51b9a4489 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -18938,6 +18938,7 @@ F:	drivers/net/phy/motorcomm.c
+>  
+>  MOTORCOMM YT921X ETHERNET SWITCH DRIVER
+>  M:	David Yang <mmyangfl@gmail.com>
+> +M:	Kyle Switch <kyle.switch@motor-comm.com>
 
 [Severity: Low]
-Is this rationale accurate?
+This adds a second maintainer to an entry that David Yang currently
+maintains. The only trailers are a Reviewed-by from Andrew Lunn and the
+author's Signed-off-by.
 
-motorcomm,yt921x.yaml doesn't seem to encode a port layout. Its only
-port-related constraint is:
+Could David add an Acked-by for this? Could the MAINTAINERS change also go
+in its own patch instead of being bundled with the tag driver?
 
-allOf:
-  - $ref: dsa.yaml#/$defs/ethernet-ports
+>  L:	netdev@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
 
-It already covers parts with different layouts under the single
-motorcomm,yt9215 compatible:
+[ ... ]
 
-    - YT9213NB: 2 GbE PHYs (Port 1/3) + 1 GMAC (Port 9)
-    - YT9218N: 8 GbE PHYs (Port 0-7)
-
-The tree also doesn't seem to have a dt_binding_check failure today. One
-would only appear if motorcomm,yt9224 were added to yt921x.yaml without
-changing the compatible const to an enum. That is a one-line change.
-
-The new file is nearly a copy of yt921x.yaml. It has the same reg enum,
-the same mdio and mdio-external definitions, and the same allOf and
-unevaluatedProperties. It also repeats the single const compatible
-pattern, even though it describes a "YT922x family" that the later driver
-patch says also includes YT9228.
-
-At the end of the series, the same yt921x_of_match[] in
-drivers/net/dsa/motorcomm/chip.c matches both compatibles:
-
-	{ .compatible = "motorcomm,yt9215" },
-	{ .compatible = "motorcomm,yt9224" },
-
-Could the commit message be corrected? Alternatively, could
-motorcomm,yt921x.yaml be extended with a compatible enum? With two files,
-any later fix to the shared mdio and mdio-external definitions has to be
-made twice.
-
-> diff --git a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
+> diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
 > new file mode 100644
-> index 0000000000000..3438627aa9f25
+> index 0000000000000..f4dd736cb7f54
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
-> @@ -0,0 +1,140 @@
+> +++ b/net/dsa/tag_yt922x.c
+> @@ -0,0 +1,128 @@
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    const: motorcomm,yt9224
-> +
-> +  reg:
-> +    enum: [0x0, 0x1d]
-> +
-> +  mdio:
+> +/*
+> + * To define the from cpu tag format 8 bytes.
+> + *
+> + * To-CPU (RX) tag format, 8 bytes:
+> + *
+> + *   tag[0]: TPID (default: 0x9988)
+> + *   tag[1]: VID lookup
+> + *   tag[2]: bit 5:2  - RX source port
+> + *   tag[3]: reserved (set to 0)
 
 [Severity: Low]
-Should reset-gpios be listed here too?
+This isn't a bug, but the first line says the block defines the from cpu
+tag format. The block actually describes both the To-CPU and From-CPU
+layouts.
 
-The sibling motorcomm,yt921x.yaml documents:
+For the To-CPU layout, only bits 5:2 of tag[2] are documented, yet the
+commit message says:
 
-  reset-gpios:
-    maxItems: 1
+    The new driver documents both the to-CPU and from-CPU tag layouts.
 
-Its example connects the switch reset to a SoC GPIO:
+Are the other bits of tag[2] reserved? Or do they carry something like a
+source port valid bit or a forward/trap reason code, as the YT921x tag
+does? Documenting them would make it easier to check what
+yt922x_tag_rcv() should validate.
 
-            reset-gpios = <&tlmm 39 GPIO_ACTIVE_LOW>;
-
-dsa.yaml#/$defs/ethernet-ports doesn't provide reset-gpios. This binding
-also sets unevaluatedProperties: false at the top level. A board that
-wires the YT9224 reset pin to a GPIO and describes it with reset-gpios
-would therefore fail dt_binding_check.
-
-There's no YT9224 datasheet in the tree, so this assumes the chip has a
-GPIO-controllable reset pin like the rest of the family. The driver
-currently resets the chip in software over SMI, so there is no runtime
-effect.
+> + *
+> + * From-CPU (TX) tag format, 8 bytes:
 
 [ ... ]
+
+> +#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
+> +#define YT922X_TAG_PRIO_EN	BIT(13)
+> +#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X_TAG_PRIO_EN)
+> +#define YT922X_TAG_RX_PORT_M	GENMASK(5, 2)
+> +
+> +static struct sk_buff *
+> +yt922x_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
+> +{
+
+[ ... ]
+
+> +	tag[0] = htons(ETH_P_YT921X);
+> +	ports = dsa_xmit_port_mask(skb, netdev);
+> +	/*To fill in the case where the port index is not 0 */
+> +	ctrl = YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
+> +	       YT922X_TAG_PORTS(ports >> 1);
+
+[Severity: Low]
+skb->priority is a 32-bit value, but YT922X_TAG_PRIO() puts it into the
+3-bit field at bits 12:10. When the argument is not a constant,
+FIELD_PREP() only masks it at runtime, so the priority wraps modulo 8
+instead of being clamped. 8 becomes 0, 9 becomes 1, and a classid-style
+value such as 0x10010 becomes 0.
+
+YT922X_TAG_PRIO_EN is always set, so every frame sent from the CPU forces
+this wrapped value as its internal priority.
+
+Should this use something like min(skb->priority, 7), or take the
+priority from the netdev prio_tc map or the queue mapping? The existing
+tag_yt921x.c masks skb->priority the same way.
+
+> +	tag[1] = htons(ctrl);
+
+[ ... ]
+
+> +static struct sk_buff *
+> +yt922x_tag_rcv(struct sk_buff *skb, struct net_device *netdev)
+> +{
+
+[ ... ]
+
+> +	/* Locate which port this is coming from */
+> +	rx = ntohs(tag[2]);
+> +	port = FIELD_GET(YT922X_TAG_RX_PORT_M, rx);
+> +	skb->dev = dsa_conduit_find_user(netdev, 0, port);
+
+[Severity: Low]
+tag_yt921x.c checks YT921X_TAG_PORT_EN before it trusts the source port
+field. Here, bits 5:2 of tag[2] are used without any check.
+
+dsa_conduit_find_user() already drops out-of-range values and CPU or
+unused ports. So this only matters if the switch can send a to-CPU frame
+without a valid source port.
+
+Does the YT922x to-CPU tag have a validity indication that should be
+checked here? Or does the hardware always fill in a valid source port?
+
+[ ... ]
+
+> +	/* Remove tag and update checksum */
+> +	skb_pull_rcsum(skb, YT922X_TAG_LEN);
+> +	dsa_strip_etype_header(skb, YT922X_TAG_LEN);
+> +
+> +	return skb;
+> +}
+
+[Severity: Low]
+Unlike tag_yt921x.c, yt922x_tag_rcv() never sets skb->offload_fwd_mark.
+
+In the rest of the series, yt922x_dsa_switch_ops in
+drivers/net/dsa/motorcomm/chip.c has no .port_bridge_join.
+yt922x_port_setup() also isolates each user port so it can reach only the
+CPU ports. Bridging therefore happens in software, and leaving the mark
+unset looks correct for now.
+
+Is that intended? If bridge offload is added for YT922x later, will this
+tagger need to set offload_fwd_mark for frames the switch has already
+forwarded?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215064004.2133749-1-kyle.switch%40motor-comm.com
