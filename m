@@ -1,91 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611800;
-	b=XYRwJ20ZA4Ltu6+nVcQDkxo3vt5hgLPcBQjnGTpt9KOhxEuW07xHia29B3x9jDXg8oVP
-	 /TJ75M+YSdrYg+R2B64zx6ifZUf5Y0942w3wdZe3BIWavW+By7IKc5iG6jtGQ6O69F1qI
-	 lYPcS8RLu+t/JhU3Nz8uRn6IRr4zE4oo63vK5/eIsvnKO1Gb/Ua9jXHctXMUNBppjVphv
-	 78XErkDNhQDA/xJRpgi58OdltscI3XBClrhyiJgsVaz9W46f2ju7zDiL9xc473Ylt1Hfo
-	 15PN9oOFDfLbDhc+VWEcKQWSegXmdOwXL5dpQB8awrLsB4vghlRXHDtlV3UJ58pIXZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611800;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mNCDA2L7hb45ce5pydiGAsLaz0LTMKMJNAljZfBGIQk=;
-	b=Gp4xL+VHPclfdKN3o9aAR56vAZFYx8SHH6HnttWNabv40dIyormB7bpYaTUlGzcpyXU5
-	 so0UVAFkKduqrgJpLSNTKRq2McmS9T0TmF8QztoGpZnV7SrPZF711kin9Bi0DAemf4rwU
-	 E60qw8VovL3JyrN0suxkjgWYgo5Eq5ervotSG1Ly1YuWHxxa3bGIS6Q67D9P5STSwGGtd
-	 h+aFFzGy2TZjNoik9/BSLg8+6Wq7T4SUKJ0CNFYzRDaDzEaIHbmFErJfAMlZ9Ag4TKFNF
-	 WGCP/s1in7zlh1XYCSQzrEPuHd9UOV2hMphRJ5AHSt3V5tGGYXYVrKRn9swsbfZ/Ruw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=mXFEuP7I;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797611917;
+	b=EQtCi27BR47iMjq4ki1D5HYVREH4oiR0AYFoOOA/drm8PAJ01vWZpY8p9sNy1i/5xRg8
+	 3YTooK6xHXenxCFCiGrATLcZos0vjF1LxPZ7x9We311huwV9o2ttLi4rY2BtFf1o7oUHk
+	 cgj1+v/6Qu+KFBdBBKg8HzwzlrIT3iPeUvR9SM9vNTvCQ3rJ/83HwE1lnW3ZK0zcLvLZs
+	 FD1dBIurT26RmeHSpqJNQm7EcG3ZkKysDXE2Wg15DuSFA/M9QWfArS7kDHonGgFIMXmFk
+	 +Q7+EMcUJNBgCqTcQ9I/BM4nXPpLbIOH+KW8lC/ew9JHXAX7XGlX0R+oWvRa4I49wjw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611917;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VnxF04bQD8GzJ29SDIJuJ4qv0Ut9y+N1ncnibFXriSg=;
+	b=wlRMG3o9Igsd03nxdD8tzwjvIkY8zODL6uOTlctV4ichP4nua3PStU0A2nYwZqCBBEDU
+	 c0EF09LMckFidz5gl2lvNLDjFtqcJ5UPas1NFcC17UulvZ+fq1gx0J+7Jx/tAlTkTiqdo
+	 rD9PMpnSZDIjJh3eIZ98cqWh0k10yMojEV0Q10JIYDFDDKB+kFE2BLdAtTPMAydct3P6+
+	 Nn5Qu88Oqjed0vys4D8ratWJhaK3V7GzM1PVTnU3ihZL25vgsfv7b1LluQFMuNnEXuNzd
+	 7upYzmK3CDfPtNGxos5xYSDwGmWTVsCMWGS//XPR4H8wWa3gKd6b3Fopd+eGHFgsByg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=GbW01Ozq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.124
+Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020124.outbound.protection.outlook.com [52.101.189.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CB8606A681
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29CB8606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FFE606A32D;
+	Fri, 18 Dec 2026 16:38:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FFE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=mXFEuP7I
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso2440747a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:36:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797611793; x=1798216593; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mNCDA2L7hb45ce5pydiGAsLaz0LTMKMJNAljZfBGIQk=;
-        b=mXFEuP7IDEIr7Q6zE8k6MDEEnNDcQzopVEtxWU+mwAZ/PU56vAgMc0Qj8eMiYC+J2o
-         wcquTYO1mE/DnZYkjBcteShEUzQeWLotnhIoOn+vtLY+7FNDSvQF5gYYu5ss+Zs1cmCr
-         G6u5OwqBbbYFePKygnRic5HaX0qfDzKWlZXRg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797611793; x=1798216593;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mNCDA2L7hb45ce5pydiGAsLaz0LTMKMJNAljZfBGIQk=;
-        b=FXr68LR9l+mcob19yuW4rA+4Az28VgeFcDYGFG31upVpMoBxXUXBtv4EpNvjIpnVNZ
-         4XE2ESFjh8XtA+yyg9hj2QK5fsMV0JRKecXpbN4IbkPxqdrp0wViD12089rfh7cY7PbI
-         Sx5WPwa/mGmt3BL8EZ/luL++3T71ie3k3ba4yYJY0IFyCynsAJBa7qdjTZD1NV7Xsjua
-         +zd+e2rvvzTWcy5ORl5ltWiHyPWfCoGngIogghXrnMc70uVssUJOGisJjsoJdwPge44c
-         VQ+0qXK3lfhbZLKX5DlDJYDUXLk4VPKfn4zrIdnrOTJm09EIEP68D7f7NrMh6W0pTA7n
-         ZwFw==
-X-Forwarded-Encrypted: i=1; AL+hErEJxxvb1e8AowaJ9ODTAOsQ7maocWnF/Ta1HcZscRxrU5nhME3Cn6JQ5E3C5j8XE8w2tMyokZTf+oQjG/I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHB6riFOoqRastjlsgdoBo662Tw/kT13cs2Ieq5jeopuRIw1zIV
-	11mfMS9Eh12z4zqsoOTgXUwgQa2cGIragHIv2rcG9jaJCEn3Tdtthj9eBqHLqcHGP9Y1uqtbx1A
-	Xd5sjT5zn
-X-Gm-Gg: AZFdTZclis40kqOi8WaTiSkljF7aC3JB/D4Myfc8L6BgGWPprQC5Hqs/0EzMWjgA2ns
-	XHgx7ArEgyP7wDxIIMoLEgADbDxj52jUi7pDGBcBk5kZjbrFO4bNd1c4hd4lJd2ml9XzsqKYap5
-	f89JhK2/tjYzhg+3/xUANkivb8yA3SMsZYTqCi9GgmSfrHw91i72VIH/kby744Tdj46hBbYZodZ
-	egnwY2sBU5lt0LHvROiN/sQVUvw5nhaI0NsDSgLpLA0Dpzc65N/VqkX3bmtzFgkB+njIOOoOy12
-	/x/UUw6Geip01AOhJYNR0DvgIf95KVQn+tQAOtkF7tsTDENO0gFfYRrCWa2d06MbXcPhFQ5/RCP
-	AM3tER7Ay52Ykx45EtGFu9eAyKA1Haohxq8oEdHCVfbJP2QMuGr4AEQHyGhQ+8G91Y/A5LZ4UPl
-	PWhg6hdhKnTgn6nrNNxEASeE1QswDuFLSf8343HAlytrA9wb5nNbhOwxqvV7yXT6trn4CKxINap
-	PpAae84tPdNPpGp9hHBcQpmR50afJSN/l2K4ETh7B65fW1/pd3WKU+mDx/PH7fBLYjzDce3LQDr
-	TJR0DsahdZWHmFmHB2j+IRTKMaGXp7kt/iEUTmYyx1x/NV3g51iWx9R82gmWDOSiLWRjZhXbEWD
-	5VMTvAOl/U637CzINqlJrzQvRymwMX6MF+Uk=
-X-Received: by 2002:a05:6402:d0e:b0:6bc:5423:2976 with SMTP id 4fb4d7f45d1cf-6ccac9c313amr1787708a12.2.1797611793532;
-        Fri, 18 Dec 2026 08:36:33 -0800 (PST)
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com. [209.85.128.46])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d8c37sm4051543a12.33.2026.12.18.08.36.31
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 08:36:32 -0800 (PST)
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso18450475e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:36:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHD6K6aHrHm+qBnm5ZPXVS0QndbbhPFz+wenMz+bwIiuSoXKjtfStZHmRARFoNFCXJSIBDvhqgLIKyEm1A=@vger.kernel.org
-X-Received: by 2002:a05:600c:e554:b0:4bd:8835:d13e with SMTP id
- 5b1f17b1804b1-4bda5f4d3acmr41274435e9.15.1797611790688; Fri, 18 Dec 2026
- 08:36:30 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=GbW01Ozq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ahq9/IursklGW+gUHBb7RyOJfbWWceE6d37CZRPMCGbowVV3Q0E0eQnIhDyfmiklHjaVgoT2dnI1gjIPqzujPHracggaCfCTC8wZKDoPA3XbO3hXpMRyjAS4qsszVN5qeQ+ep4Z5LtZlxz+Cs7lmT4bCc7q3t8L2ijbR3HgvpljOwEx/qpNLSXNd6KsO4B/QjxlwUzHTFY3r/biWpW65NQ1J6D7ji8cc5JxhJjCZFWQ2brcQjFV/zu64exW5zXTPpOYdWDADcxp1oCDdQc9DFkAYUdOx3LgVyya4bE3iz5NHOeWs+WX+j7xvGNUHGf5NytS+mfwa82fECTm7dW+f/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VnxF04bQD8GzJ29SDIJuJ4qv0Ut9y+N1ncnibFXriSg=;
+ b=IGppEtVkOE5dI7wdZ6Ec2y8xSoBgGSItRJO0dyfS1rYAsUn614VdBsCFyUA1iIVRHmkEi1GIAj7pRyDtfcDrlQh7TtoNENDb1J4cJ3dFyIS/ac27L/dmz11RqQYB3rmzITvR7KPDJ1o7E0BVE45Skx25ifgkbLGgIHHvhZhIwR4BWz2RIQX3ozW+gee6FbE+wnpG+nTtIFP8sf3V9P8AUWVFiODnX9VnWO71KodXhG2D0xvyS8oOroRqHHFqFYun8p+8zHtz3iD9XviDEI5L6k2OGufsNF+bqa1BR6A0Z1H9ThGNSIU+1S7hwFxl2XwXt66oLYh/S99yyad5NQbFHg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VnxF04bQD8GzJ29SDIJuJ4qv0Ut9y+N1ncnibFXriSg=;
+ b=GbW01OzqOxUPIxpxVDjKXMXYW9X45eVQvACjAxOShlueQGRii7gB2sGCc3scYDqvmY8HKNZaHTlgibXg/Wa9c8nfpA+AenBGr+QUk6MYpvZ6RA8RiIBiJB6LfEOg9gdpEDHO8FB5ovmIt23hrVFzShbrMt5Qz/x3OQRBzEZY2GtP9hPgDNA7j+58wW15bD96MpPscfs0y0Z6agilEohodFSG7Ah3y20QZTyHBYPjRTc6/ksS7eyqyLtGMTGuID9G7fOfxO2XpxnYA5Ey+KPQQ3aRAt8Rm1gJedBCQGCK0QrZfc/LDh/K6rCAGDpjfmuCZipkB5GCHAvifgMsSOJtuQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT1PR01MB8603.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:c6::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Fri, 18 Dec
+ 2026 16:38:27 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 16:38:27 +0000
+Message-ID: <dfdf8f6a-4f8d-4285-8315-01b5c4a3c7e9@efficios.com>
+Date: Fri, 18 Dec 2026 11:38:25 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 00/17] sched/deadline: second bandwidth accounting
+ fixes and selftests (Xmas edition)
+To: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
+ vincent.guittot@linaro.org
+Cc: tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+ will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
+ ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+ weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+ keisuke.nishimura@inria.fr
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YQBPR0101CA0149.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:e::22) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,38 +109,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
-In-Reply-To: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
-From: Doug Anderson <dianders@chromium.org>
-Date: Fri, 18 Dec 2026 08:36:18 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=WOOWRmgxSyGGJ_BdOm85j2Bxw_+n6Ysg3GqUeiMzv3fA@mail.gmail.com>
-X-Gm-Features: Aa3M54rDidljyQ5allNVfW8OEJ2_otKfaEAGtFIq2xc0b9ujq8jrUS8Yc94nQjw
-Message-ID: <CAD=FV=WOOWRmgxSyGGJ_BdOm85j2Bxw_+n6Ysg3GqUeiMzv3fA@mail.gmail.com>
-Subject: Re: [PATCH] MAINTAINERS: add google-soc mailing list
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Brian Norris <briannorris@chromium.org>, 
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com, google-soc@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT1PR01MB8603:EE_
+X-MS-Office365-Filtering-Correlation-Id: a5e2bd23-8f53-41a2-3bbe-08df5d255780
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|56012099006|22082099003|18002099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	XD3u8uZjlFc0nOqtTbWhqA3Er6vwveK5dzrElQi/pcrcgbOcnKV8diWMGDqL9/cPXtgwzDTUfCmRxEGVnLQD4uRtudB+kPX8YaCoRmNESs2Swfg8Hxin1Abu7/CAqWIJMG16NrfHW2e1I2e+N6TH4q97slJTNehkzchw+6fNVeDqfIzfoqjALEclCVqpcXBwqakijJdfrqfcnyoACFZo4jHzp35fnqEY836t/iOq3OtE3dJE1YnGWBp6I6EuBkOIfH8tj0ByocxIz7MDUdOcAWxSmxQGENyq3D/UyyFW4jMfDVj6Lj+jNr6l88D1uc/vsC8BGKWDGCxneBoiN2HNmpkHynlnYe2KXSj2KIuQK7/0cY9TPMVpeSM2YRIsCQDUX1MiPlgIcDVlzwJeog9h46ziAirBYoncZk9PRWNpuh68ByxFf2WBqlQuyST9vTHDjldgfXPLAw216O3qajJFe4FMvsQat3dsFJPzZs7dupPgfM/ezdAEwfp1a2SMdnC1XxQ1K8F4fMOC6yvOeVfARLgjZV2/jHrHQD/OUdvFWuJUMGGNGWvsh5FSYqE8D4CI8IyaJBYobmE3oAb1chS+K61gpJcxoznSvm2V6Xs8Lcw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(56012099006)(22082099003)(18002099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Rm9CYW5CV0Q4akEwclVRTlNaZ21zVzVIa09zZTBUVkROcTVKbDBNQ1JnWFhy?=
+ =?utf-8?B?b3phS1l0SjhBY0EvaHVLWXhFN1lubEF2eW9VRFNnMHZja3ZnMEVYUzNESkdB?=
+ =?utf-8?B?ZnJLdXlSSmVoRWpMalJUb1RxYjhwK1JOa1RlV2RJeHViRFhuS0k1UTRZVHRZ?=
+ =?utf-8?B?MldZNFloVXRKZlpoUmh3YmxjNGdvNlFNSVR6cVExby9YSGF6VjY5RE03bmRG?=
+ =?utf-8?B?WFlqUUxpTW9oQzAxZllSZ2tTam40ZjJXWEJGd3V6WmdPV2lzUmUycnQ4ZkNk?=
+ =?utf-8?B?NDRFekpUdWFLc08rRUxtZXRaZkh5UHJvUXhMZXhXSFJuRjJJc2t1QkhqR0ZB?=
+ =?utf-8?B?RnpraEVNbTJXNjVaZFFibUczSk5MeUZlSVhrMDhkMkFOUk5oSldDcS8zdTNM?=
+ =?utf-8?B?c2cyeTN2bFMzRlFUZ2dTYURhSjdXZ0J6R0dVTTFlOTVjRmEvbE14M1dReHhw?=
+ =?utf-8?B?bGF0MDB1MjJFdGtPK2FheWR1cXlOeDNEaXZ5MTUrL2ZDREJLeG8vK1pwZ3BP?=
+ =?utf-8?B?ZUliTlkwZEpuSGZUOGNNODVtVWd3d3YxNnRVMFRpWmJVRlRidCtlS1lrSmNC?=
+ =?utf-8?B?bDA2VnNBRXZtWGp4VEFYeDF6dGZSSnkzZnNleHArT0FvN3J3NFJMbWszbXlI?=
+ =?utf-8?B?YldzSTZJTmZnZFNRNjBpTmdnL0tIcDJRRDR5YjZIb3EwK3FCclFKTUVPaStT?=
+ =?utf-8?B?eVpubjNVWlBoMkRJM2N4SWp3bjduR2ZyMzJ6bis3T0xOZUROL0lsM05YcGd1?=
+ =?utf-8?B?SFF4eGF1MGIxRFM2MVJ3cDVOM1RTeHQ5UGV5SkhpUVkvdnhqbU5Ld09pTERk?=
+ =?utf-8?B?STBvRk1JNUZpMDlvODk1NnBUT2NVekZaSTFsSitBTHU4MHVGU1VsTENjZFBI?=
+ =?utf-8?B?UzhVekEySzV3K2F6dmI2aW1ZVWFFeXlkNzlDVHk1NktJM1BzUHBuNjdmT3dR?=
+ =?utf-8?B?Nm05NGczZXhsODN3NnpkYXZwMG85c3g0em9tVWROcXJFUmt6YzJjcHVmWjFm?=
+ =?utf-8?B?M3FTR3ZNS0RNUlE1ZGNEaGhkRE1hWitLay82YmsxMWl5c2pleWRmU0oyUUFU?=
+ =?utf-8?B?VWVYUkZDekludUtsUmdlbm9MU2x5RjRMSUtzUmRBUjZ0d0Vna3FRTDM2YTVl?=
+ =?utf-8?B?a0tsQWpCWW90REgxc0pSc0laT0NQdW9QT3k1aFV2OVRabU9rYit4aTVkaS9v?=
+ =?utf-8?B?UkFpam5EZmJvM1pQc2kvMDMwU0hoQ0hUbkZQd0o3elRJTXQ3QS9KWDRjaUZh?=
+ =?utf-8?B?NlBrWGhJdVZrYVprMmp4T1VoWU40SVhXbXZRNG8wdVpiSHBFMlE1RkNIYzVO?=
+ =?utf-8?B?QkhzVDdnc1NMTDI4M1RZMzZsLzBrWHhXMlYyanNaQnVuajFDdFU1YmhNZWlW?=
+ =?utf-8?B?aE5hN0ZlNVFlS1dlWWZJdk50SlBIMlFSTm9QK3kxbmFDU281bUFaK3VyTEJF?=
+ =?utf-8?B?OTZ1YzBLMXF4SlkxSmlodGJKaWRSbk5BS095ZUpuUTh1OUM2ZjNMNlE0RmRM?=
+ =?utf-8?B?ZGxUbnVvaFd6QTRKblpZNi8rd3gzcXhybE5aZ0ZTbUtXVEhVbXRFVHpwV01W?=
+ =?utf-8?B?OWI1MDRldUhqQ3hUMXR4S1RhYmJPTVZNSUphYXVNSVUyZ1FhbEg2ZVJZVm1E?=
+ =?utf-8?B?NlRkYVlMOGxGdkFnUEJKMDlGZjk5MVJCRGZGWDRhbzNuZXpaWWs2VkNrZkNP?=
+ =?utf-8?B?Yzkzc1p0a2owK1JPVlI0Wk1PMzc5ejB3QlZ2YmhFNjZWSnNqUnBEbjhHdnZB?=
+ =?utf-8?B?QVVaRTBJdDh6b0JrcHRIWEZESmJMVW52TGRnelFkaDBLS3ZhM1FNTDRzQzhY?=
+ =?utf-8?B?b2IxYWpLN2o1STZldExKRS9ZdURwdGRZcnYrQy9XdUovUWhWZlRBYVhaaVB0?=
+ =?utf-8?B?VitwNlI1Q0NyOWRDMU1zRGR2cERTdHgzVmgvZi9LK0hwNkN5TS9TL2sxaTRV?=
+ =?utf-8?B?bHBOSUUvMDBDbEJ1eUJINWhzZWo3eEl3SVBEdW1TUEdtUFJnWTE2OHdUa1lx?=
+ =?utf-8?B?VEYzR04raDZNRlFPc0Y3dEp2TW9mY2NGSVJ0dmJnbjFKcTNva1VNcEpVSWVu?=
+ =?utf-8?B?VmZXUEJDODVWQU5sa3I3VExYekEyNTZZdFAzZGQxVFFmQklIQUg0WXBGYzVB?=
+ =?utf-8?B?TkJoV25keVB4ejBqb3ZVNHpST1A5dTVnYms5a3BEK01kM0FNMjZSN1BQYmJ2?=
+ =?utf-8?B?eG9qamg5aE1hM01SSXlUWVRpV0ZHUGZYdHN4RHJqMTNGZDdDYkN2M01LcUp5?=
+ =?utf-8?B?Q3c2elFCMHZYK2YrVWVrQWFoTndtRkhaNFhhVndkdU1SMzREMW9GM3pYVEd6?=
+ =?utf-8?B?WVlhdUZaRjMzR05yN0RacHBURTU1UjVhRlo4MVdFZ2ZXdkpYRlA0SmswMVpG?=
+ =?utf-8?Q?8QkE9ZFbhLz6hhDU=3D?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a5e2bd23-8f53-41a2-3bbe-08df5d255780
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:38:27.4024
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zRymAMZLbbVIl+dYda5mEhw6/0bEDMdqOSQSwJKM5IpVnZiIJtYw8e5h+XzKlbAW7DlXmKCcomKKFvBkcyqnUrOMKptpC4yAzVHbnp6fNQw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT1PR01MB8603
 
-Hi,
+On 2026-12-18 10:48, Mathieu Desnoyers wrote:
+> Hi Ingo, Juri, Peter,
+> 
+Sashiko _still_ found relevant issues in this series, some
+of those are in Juri's patch. Please don't merge this series
+yet. It will need one more round.
 
-On Fri, Dec 18, 2026 at 7:46=E2=80=AFAM Andr=C3=A9 Draszik <andre.draszik@l=
-inaro.org> wrote:
->
-> A dedicated mailing list for Google Tensor SoC development is now
-> available at google-soc@lists.linux.dev, archived at
-> https://lore.kernel.org/google-soc.
->
-> Add google-soc@lists.linux.dev to the GOOGLE TENSOR SoC SUPPORT entry
-> alongside the existing lists.
->
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> ---
->  MAINTAINERS | 1 +
->  1 file changed, 1 insertion(+)
+Thanks,
 
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Mathieu
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
