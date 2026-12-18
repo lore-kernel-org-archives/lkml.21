@@ -1,89 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620733;
-	b=2fK3nDloXpJg62tjXirRTW3zMqaqatPC6CtcmMmwP6mfi9XJ05g284mjNg9W9b0ETX8z
-	 n4xrlv8I7iGdLeaMsLVkGXxZkrcOJgEktlfMkV66XXlRoMzu5sxFN/oQJOyTbGRvhzEFP
-	 +4RxPoToxhM6yNnsirz3PMtTyW4+D9R47ITl0brHcRpsM40Viobe+mlC+dvWuL5Q2pDWF
-	 8thkcNDBu6mvYUIwnoSS2k4VHHZnxQNz55MnAabxXbwZXCnfz9jCBXIF8v3co6qHpA0Nx
-	 l84ssL3eel1EZNKBVqs5/T9zwLb3oHgU6DNJgVTA4OZHTnseWsexSWMzxgnwA1ZxhzA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620733;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=mnXpcB0OYRQRZnj3O/uGUNxXz8h8vmQ1z8XutOZOjHM=;
-	b=CTF8I0T2Z2oiJFT0V9NiyaUPSsuvUjF7SwpOsGNE/0kUHBrSUrPRGaIUnpv3F1wnaSA6
-	 JdH8KNuY1kqujZtYSGJV20wWoQEH5tjOQQpwmRalKaZ6KZx1k54/egAVeVpqTS1FqZxmW
-	 CmsZSGxLpb7zFHNQ8jXuYc7eqxKu6s9BVx64dYkvdaQYwbt4bMRTjMKGh8iDiEPCXXOIO
-	 trmsvLIuev+66JUiddHmjlxKehVTQq3GAMSHmWhithTz4ME2Nx73+DQ4vU1E/gO1WHk2q
-	 +qNFWeDPFGShZiKWv87vdfLmGT75Aj4w+J/bzEJ3VuBLiDFhTxT7wHaHcLsV3cG6v0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lJRzT7EW;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797620753;
+	b=SA7Zc+L7Zkx+VD0h5lBwBBi5GNhNUK8LvaUy6Cc/3gY9eaLt5C8jRiIRgnC4CGpI4KR7
+	 UsN25TZn3viFYfbj2BxKOBw+tV+aba0JRjFmmohrGNBpIm6fDoI9CJy3gmuJbgJXuxiWt
+	 nMtKzoGr+FqpbRiep4SI6a6TZyNI57Eg43ssbuCjfOOigPKDgNrZqjjgYk11TF51JTCN6
+	 zetMRDfGFZOJYTqi0pYIfSEgmthT4hfGmAXQmmLv5FRjqxt56M8TPC3EOvCKMDeNyKqVx
+	 tDIATGVktebpjawzcoso31lgp51BUxO0rDT+cZNFMjVGfdrQ8UOfdPo8Afb1rS3HfyQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620753;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zIBXphO8t4nG2v2TimKiWItYm3yONvgMd0v2e3B/IPM=;
+	b=t4hFiadAAo0coWU5gx+h9fcGDdMwc4fG7V0EiUF33zah3aBQv4mFpk1j/dbAzBIoja41
+	 n4JHWxQ2h63MgxIZqBtVtsINI2bCy9rNn3K7KtYYVa2vaPVNua9IV7DlQeOjemEuGIWnr
+	 8F3xS4/EqMXBqcvqAVpilJWJP3kCLdFWm7hrYyJBbit19NfeIyf2yUS8jAvJeSr4VifxT
+	 0yCq31ANbt4euWzmiqvS7xrDqS6J9GiwWBzHmsMrTOut0P7FXOP9JODOo3ZtzKqXg0V3r
+	 ES7e9FnHpnoENXNFTC9DIge3bE4Ne1tiy2eI974Lu/o2CUC5i68UauNg1tVgpHxBMzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=F7tJp3i6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.51
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011051.outbound.protection.outlook.com [40.93.194.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ACFC606A338
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ACFC606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2241606A32E;
+	Fri, 18 Dec 2026 19:05:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2241606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lJRzT7EW
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso1846687f8f.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:05:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797620732; x=1798225532; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mnXpcB0OYRQRZnj3O/uGUNxXz8h8vmQ1z8XutOZOjHM=;
-        b=lJRzT7EWDVV/Jr/1DHci1GxQZVNVI5kz8i8jcYrvlGNrsEq3Yuw8q0pmyXx0G7lgfc
-         2EimhyrtO84yAMsr7iLebv5F0988zF9LK82lCyt+iJIRQwYQO96sQ3IdjHcPl5po+Gt3
-         KngnE+Wp74KIc+fvIL/zGrbCAwSLPOC1G8pW4ba0xcvY4U9bDHkGvlDXfxUGXKTHtl38
-         A0EZZQcsFcEvNqnb9iueN23y56qiq/IgLw1WiG9K9DsmIT+dgw97TKwtMwEDN11kG8pT
-         L6mfayR4n6GI6QYLmylzmGne5hQddy2SO98Lf0v3yDErkB9c6BYr6evdel69NM6qjqm2
-         oz/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797620732; x=1798225532;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mnXpcB0OYRQRZnj3O/uGUNxXz8h8vmQ1z8XutOZOjHM=;
-        b=harwjYyl7PsdWGPIYO98xih1RPqZnbmuYtmmLEk1q3Z1wTLEVEwRsUu/8/Kvr24XEQ
-         YpFhpGlzNm64eG21CVnM/f7GNd25V2THRRqVFXSRMB7qR12FDuFrRitGaWMd23nojCjZ
-         SxTV2F9PoW6mNmOdOsgK22mgFosMf4FQ9DFCHOBDPubXSVyE5bWaobo6K3KiryQPtvFH
-         sB/A8oJ6grCGK/NaRH/6vboSNyv1W4z1AM5y0wAEY1CW0HCcHAmEhpo+3m+xvV2fk0Mz
-         hU9VukFE0JzRTbQXht9QliyF2nXlKMgSkxhh1btouAos+F17MPdRrb7+VF8XxCayJ+q3
-         UsVg==
-X-Forwarded-Encrypted: i=1; AL+hErH3mVUyhKdZOrFnxi/0kryCLIiDHticyyX9j8v4Pr3CFQe6CWjvmetIUPDLECxFyZk/dXhqmFzu3/2qepw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE47CYn2sHcNCAF9RYXMyCXHXZEZjARx7mEVhheo1pTGXlGuTyf
-	d13WWw+nE898sTGHw+zFofuHLfZN7+/oziaDr4WdUIglG/vIIX6YExgGYoaz6FCSSJo=
-X-Gm-Gg: AZFdTZcyq4YEgfB637xC1g7YWCw9JefOLvIUg5T5de6y/3sM+nSLrnQKAsCqtbGSoQ2
-	zGc1t95CMeHdJQY4z2YIkco00JAzmL1vaWqG5s1oIyf8VDzpPiusQYhrfE8HvPghydPu6iR9Oix
-	KnDCgomKX6Hi5zUR+nMpWmwP4KQ6bV5AONUxF+0WZGsFv8SH+nWZCuwhm8HdO9mVHcEllfSRP+A
-	5OlF5rkUQ9XVVVY/66frGB58ThWFqWJYGTECfBObR0a7PKKzTTFCjvs/SxUw5W3G5ME/b4HMGwl
-	CZi2y6eJyzUGVVuQ8F1dLvSw1eGrLH2agMWmktFl9X8ymxS/FpcdKos8q77h5uwXfJZdKkGZqEp
-	Yu7YLSeYW5wuw5rcLfWDUAYHsObfstB+ziysyfRfuT5bQqBuALhm6cfq53yMF9HrO9H5uUkcCWz
-	NnFRMhT2goJmNL1u5LNqgCFsixccMyC7/t/mYe4xvPVQJXaY3RqW2LBxCj0Ex4ulQo5At3inkVU
-	iezvW6/FJdwgukVHrqxwnZCM5S1soTTtqGz5UnvOFn08ZFPvucYdLzAvGBCF3zA4z+xRcBiLZBh
-	uqadLSDJuMqVATmjkv9wwVXbjTy4jyuwKoLE+L8CHsduT+jbY8VQNK5h58nqJ6+Ambedklb7AqH
-	moBWwc4cGDWxkvfs=
-X-Received: by 2002:a05:6000:4545:b0:48e:412:3813 with SMTP id ffacd0b85a97d-4ec1df53f8fmr8627355f8f.20.1797620731845;
-        Fri, 18 Dec 2026 11:05:31 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3280b0sm23469479f8f.39.2026.12.18.11.05.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:05:31 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-Date: Fri, 18 Dec 2026 20:05:15 +0100
-Subject: [PATCH 9/9] clk: warn about pass-through clocks with recalc_rate()
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=F7tJp3i6
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=q/Bh8BBHegQoPOYlPRYs9x9KY1F9kgydh3xnP4evwl4zoaU2iCCDEbhdELWyvlf14pZiZxB6I/h8FtrAPkyMC4HbzNOws4BF2DPDcKIXXmsFvfecXfptn5WQNZgdL29JGcC1s27ZrDF/T2ELtbAmy3YDu1UNNSnzqbWmWRKeFQN4yZk601horEKE+77LDoACbtKlQLSI3zxWGcOnr4IDY3sJkwzodUFIOcDKAYiPcBCW4QX5G98iUtWtxt6TLHl9wBs3yZ/v0hgl6s/IJe8Kywn/EMHoR1IrK8VyFQtjlBTnRR09n26zH9gmip8DjIxN8KP/5JG+f8gWJMvLkImdLQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zIBXphO8t4nG2v2TimKiWItYm3yONvgMd0v2e3B/IPM=;
+ b=KKARVBiYjrDN12j9vEs0j6yGMx46fndn1yom5UF0p0qlFnRSO3jg8slewo+x/xtMLZw1+Cp0PwulWK1P4gJ+E9HKady6iVPmlDWaV+0+q4CVm+dTmfRNzt8jCQY4e0312+KRHFEbb9B1Qzi9lzfDXTJseug/P8Ak6+iXjL0BWiu4KGEqHbp/vEkbeaFGHL/fjjddZUa38wa/xWSEae21AQAFNE8IVrQmeqPIh+S32tVSy1CnRimii8PzEaDGbm4GATn+9XxrfM/lFrDJIYZd6ifV5g2dXYO1iucdIlq/iormvp6b8wRU9kvtB9aoSEqSF6RrLJ99BZGcD8cwJf5qxw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zIBXphO8t4nG2v2TimKiWItYm3yONvgMd0v2e3B/IPM=;
+ b=F7tJp3i6l4KCvHERK4LUfedtM2mCN2hUV5DffTLDM/QHB6qo9ETmLLSRXO+PnAGkpy8vx5HnF8f9iQwFL3Z0P9AV+5REXmNLPHTpL5g4cqR2N0nTOb8s4Mt6TKtTUILxqkb3eZmrEGzw+OBZZyHCLO97uCLfwNG9u3EGQ3n9TMA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+ by SA3PR12MB177419.namprd12.prod.outlook.com (2603:10b6:806:53f::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 19:05:50 +0000
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 19:05:50 +0000
+Message-ID: <549b8ec2-aa42-45d9-9a73-057e8c23a306@amd.com>
+Date: Fri, 18 Dec 2026 13:05:46 -0600
+User-Agent: Mozilla Thunderbird
+From: "Moger, Babu" <bmoger@amd.com>
+Subject: Re: [PATCH v8 12/20] fs/resctrl: Introduce kmode_cpus/kmode_cpus_list
+ per rdtgroup
+To: Babu Moger <babu.moger@amd.com>, tony.luck@intel.com,
+ reinette.chatre@intel.com, ben.horgan@arm.com, bp@alien8.de
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ x86@kernel.org, Dave.Martin@arm.com, james.morse@arm.com,
+ fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ kmehltretter@gmail.com, arnd@arndb.de, rppt@kernel.org,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ luiz.capitulino@linux.dev, seanjc@google.com, binbin.wu@linux.intel.com,
+ ewanhai-oc@zhaoxin.com, nikunj@amd.com,
+ ricardo.neri-calderon@linux.intel.com, ashish.kalra@amd.com,
+ peterz@infradead.org, thomas.lendacky@amd.com, superm1@kernel.org,
+ kim.phillips@amd.com, prsampat@amd.com, prathyushi.nangia@amd.com,
+ darwi@linutronix.de, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ eranian@google.com, peternewman@google.com
+References: <cover.1797449633.git.babu.moger@amd.com>
+ <f10029797f444f44292ffe2b7fcbd83f38f84292.1797449633.git.babu.moger@amd.com>
+Content-Language: en-US
+In-Reply-To: <f10029797f444f44292ffe2b7fcbd83f38f84292.1797449633.git.babu.moger@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SA9PR13CA0006.namprd13.prod.outlook.com
+ (2603:10b6:806:21::11) To BL1PR12MB5320.namprd12.prod.outlook.com
+ (2603:10b6:208:314::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,89 +111,272 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-clk-ccf-range-fixups-v1-9-3c515a04a7f4@baylibre.com>
-References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
-In-Reply-To: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, James Hogan <jhogan@kernel.org>, 
- Mike Turquette <mturquette@linaro.org>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, Ulf Hansson <ulfh@kernel.org>, 
- Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Stephen Boyd <sboyd@codeaurora.org>, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-doc@vger.kernel.org, 
- Jerome Brunet <jbrunet@baylibre.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2326; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=yBVJujqMS0npfA6ycbE4Jyb9JSZLdp4C16ddfSKQdgI=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmqza9Xir1ffqlytszZnqaLy8tPlBpIBdeEqi1dnPv75
- Ptk7aptHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZhIgQcjw5IsvUpJ+YlWhusL
- bHW+MZ+oDqqWKDMvu9NpzcS0yLPWiuG/O0NZRPHCJs3Pn9gT2KflLN+Sk/akKOzIinnBzDo7vr3
- gAwA=
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|SA3PR12MB177419:EE_
+X-MS-Office365-Filtering-Correlation-Id: bcba1f27-fd62-45d2-0478-08df5d39ee41
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|5023799004|11063799006|4143699003|56012099006|6133799003|3023799007|18002099003|22082099003|260925022911599003|260925021911599003|260925021311599003|261026140227099003|261022075727099003|261022105027099003|261026121527099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	8XQb5RxWDKvzgDGB2bx3djcMxn/+wl36ah5njqBxtn4gHQAQ71Sfoj1nUwyH7fCcuUJ/d4f6Z9kNV/k5PPm7F17l0dlVzG3nv0y1gH/XbcPmuS0U52ykHzHCc+ITDlNiHGmHMzKimWEB0ABrv17Fc2pcoGXWmykp9iiDysITjX5wTjDPuTe1XlxEAG3iqYi3CBMDYNHs9kwzIyeP5CHuGhZC+Gwob7DeQWI1TM8UhE1UQAebkb4gKhzFmIcP86QUuZc4DCljTejXOTHcLmaCY1Hp5J43h/eh6p9kzSdsGyy+KaUXnLEWTmUTkvUJkwvgiLpgdylvwtw9O/N5TaOZVlP/3AR6LZUBXczs9MBB7VzlBlAFdhfGna0nZhk4fiL2D+5kiRdOyqQGREFh5flnXFHF0MCi4cJV1nO0s8Qmp+h/V/B2h8/kpUAdRuZI9Sz9LS0PEy+AAS2nCHdGe/yiNL3J0Gayz/c0y/Wq1OUqd9M1bEQtzD0lLWnLftnDIC2MHhLKr5G13iPSP3KODILnKsWZwuNkEvFW+RzZwnF+EsWbjBDGZEs7+07dByUJYI3RddJ8ScHzp34ieipQkW1SKGZ+GO/0YucC7DCE0SYgpDk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(5023799004)(11063799006)(4143699003)(56012099006)(6133799003)(3023799007)(18002099003)(22082099003)(260925022911599003)(260925021911599003)(260925021311599003)(261026140227099003)(261022075727099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dyswaDdRNUZWNlpnNDdXcUxjNllLdi94MWx6OXAxUHBRSTdZYU81Z0x4ckw5?=
+ =?utf-8?B?MEE0bml0V0xpSFhISEd0eXNGc25QS3NhNU1YbkhlMXR4RmliRTVJb1VtSnNH?=
+ =?utf-8?B?M24wMkVRbGFiRGpETkZFMWJubXBEWVhDcTYvZkkvME9BS2Z4a0hBZFF5WUt6?=
+ =?utf-8?B?YW9nQ2syMlZmZUhaNWI4cy92eGhaTmhoL0NIbGpjV094emsvZTVxQTFsbWIw?=
+ =?utf-8?B?eG1zYVZhZi9pWGI0eVoyNTZ1Nm9qVUZiV0hMcW81bHRidWovVHMzbTVDNEcw?=
+ =?utf-8?B?SE1aL3M5LzZVamlsMUhlcW96VFFSVDk4cFZka1dIckZ0b3BzV3AyRGRkTnpz?=
+ =?utf-8?B?Rkd4b3FGTlFRRTVMa3h4VC9mREN1UFY0YjdzM2JvZUI2Kzk3WE43V1JlL1g2?=
+ =?utf-8?B?VFMveE9rd1BxV0pVNUdUVXdZbkdjMm8vQnRjQkdmSzJUNkNENUpoVmpnMjJ4?=
+ =?utf-8?B?eWJ4NXdwWnRSb2FCeUQ3SWxReDBvTmw5YTFoZ1o5MnN4NUdxOEVQdi85dzF0?=
+ =?utf-8?B?THB0UnYxakpCSnhNSVgwY0JYQXhYWVdmcHNIWGVwYS9VTWx3eUlvYVRrNW81?=
+ =?utf-8?B?MFd6aExNcm9HaHltUDRmNUhZUlQxQlYvYWZmUUhWT1dXTTErMG95Wk1DSllx?=
+ =?utf-8?B?RUZjMkl0MzBhT3cyL2N5TmcvcEozUDZsVzRCNG42MzM0djRuNjFhZk12ZzFq?=
+ =?utf-8?B?NmNzZGhKSTE4STd5MTJOdVhyR2dyVUdBVDJvWG1mWnhETGJxTUc0dEpmeklC?=
+ =?utf-8?B?bGJsNVo0OVlBZVRHUWsxRG1BT3QyeFEvQnhtNXVzT3RNMWtDMGxXOVJzTVFG?=
+ =?utf-8?B?bTFLcy9DTlRjelc2dThXd1BlUDE0RHU2NDhlUnVvS1Y5R0VJd1JQbDFHUWdS?=
+ =?utf-8?B?MDUwNVJWcVVjeURHTG1YOTRvbGRuWGFNeWM1U0RUVUJ1bi9iUGU3dnY0VGRu?=
+ =?utf-8?B?NE4vT1NERE9OVGUraXZnaVNqdmpaZjRHSnIrSEpyekNXalNYYTJZRVNYMDFu?=
+ =?utf-8?B?amMwdUtFV1ZZR3NBdUgxeGQ0ZWRzTU1rODFEb1F0eFc0aUtrd2E4ZWdVb21w?=
+ =?utf-8?B?cU5QNm9WSTVjT2RJWFNKcE9YRHBwdHlzMHlBekp4TUVYMTlsV040SXIzQ2J1?=
+ =?utf-8?B?MFBDUTJ5K2pvQm13dHh0VEtvTzNWblNVQUp0MG1nRlBMUU5UclQ2YUoxSXhP?=
+ =?utf-8?B?dmpkeE03MjREVHNPT2pWOEV4WGc1dGJ2YjRYTUZJRy9VRU02cy9obHh6NWRK?=
+ =?utf-8?B?VENndlRGTzlQdEZRT2FjRXZ4R2FhS0d1c3E3bkpGb0dYVWxhcUY4TXAwSjJV?=
+ =?utf-8?B?dFB5SHcrYkFmRmNGNkMxd0s2ZnFoSkFhaWRNWktLUWh0L0pETExlQVh5TmNQ?=
+ =?utf-8?B?YWt4RkZTRDZsclZBT1RKaVdXakRSby9PcUIxZXZ5dHJtUWNSNlhud2g0SVRy?=
+ =?utf-8?B?YllyWG1Gc016YXNRNzQ2SVhRaFAzNWlndDJzLzl4NGEzWUtGeUVUTi9qUmM0?=
+ =?utf-8?B?UGhyNitoUHlYdlo0cS9wQlBBcll4b0U1YjVuWDlUMk45S2Z1ZGwvbUdyZkV4?=
+ =?utf-8?B?a0swUERFZ1RuL3RSVXA2K3ZEZnlPM24wTGRZanlNOUlwMzAyR2xYWUpFZDJ3?=
+ =?utf-8?B?eUFNcUxPemU0c29NVFJIcGNNS2FiS3h4STgvc3h0YjdHTmpQSGJOZTZ2ZndC?=
+ =?utf-8?B?ZXUwcExDaDdpakpFaGJKcGNVU1Q0N2tzVlg1empHN2lPVnp1OXRPeGhxQVlk?=
+ =?utf-8?B?SWUxL3VnSzhMOGNVSndON3ZYckZ3T2dzVkJUV25TTHNpOUdVVy95bkhwWTE3?=
+ =?utf-8?B?RnZqSVNkV2dPbVNMUG9ud21kZ3hxUkhuKy9EUE1ZT21aaytjZmk5UHV4b2dk?=
+ =?utf-8?B?dk1nUEErN3c2d2RXQ251aEtqL2kybFV4d3FKV1Irc0VsK3lpdEgzejJQZS95?=
+ =?utf-8?B?d2p4aU01Rm1RSnQ2amhKSlNQejBJWHB5VXIvalFFWVY2alIyaWZieEdkL0Jh?=
+ =?utf-8?B?UGZWSFhCS3VrN3FhVWRzSC9YcE8wRFhwQTZCN21NUUhMOUFtTEkrQ1BjNnlD?=
+ =?utf-8?B?bXVYajlTRE5aUkRMK3FyY0w3alZZRm95WThlcjluejcwN1g4eGQvOVI0V2Fx?=
+ =?utf-8?B?WnVidjhpYlJZd0FUcHIyeUk1VlY4eVJmUG1XbVFRODdubVFreXdZNW8xOVZq?=
+ =?utf-8?B?Zm9zZEdmRU81N0s1WmM2dHo3T3IyZGJnUTlLZ0hFT1ZoeTczSmtNUzcyTUt1?=
+ =?utf-8?B?anFJcEhZVnJUOUgyUmY3QlZzNU9LU1lOblNHTmZjNTRxcnFNUTRScVJqWFpx?=
+ =?utf-8?Q?N8prqKWoN/HNMp4MqA?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bcba1f27-fd62-45d2-0478-08df5d39ee41
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 19:05:50.3396
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UcSN9R3z8wxQVSNismEbmN9bzPL76JNECe5cZK6IbtoQWflv9SJcwRjJ1BYOv8BD
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB177419
 
-The framework handles a clock that has CLK_SET_RATE_PARENT and no
-determine_rate() as a pass-through clock: it sends rate requests to the
-parent without change. This is correct only if the clock runs at the
-rate of its parent. A clock with recalc_rate() does not guarantee this.
 
-Give a warning when such a clock is registered, and add the rule to the
-documentation. The framework still registers the clock for now.
 
-Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
----
- Documentation/driver-api/clk.rst | 7 +++++++
- drivers/clk/clk.c                | 5 +++++
- 2 files changed, 12 insertions(+)
+On 12/16/2026 1:33 PM, Babu Moger wrote:
+> The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode is enabled per CPU. When
+> activated, all kernel work on the CPUs where it is enabled runs with the
+> CLOSID and/or RMID of a single resource group. Activating the mode enables
+> it on all online CPUs. User space needs to know on which CPUs the mode is
+> enabled.
+> 
+> Add kmode_cpus and kmode_cpus_list to display the CPUs on which the kernel
+> mode is enabled. Create the files hidden in every resource group in
+> preparation for showing them only in the resource group backing the active
+> kernel mode.
+> 
+> Only one resource group backs the mode at a time, so store the CPU mask
+> with the kernel mode configuration instead of in every resource group.
+> 
+> Signed-off-by: Babu Moger <babu.moger@amd.com>
+> ---
+> v8: Rewrite changelog and function comments.
+>      Move the CPU mask to struct resctrl_kmode_cfg. Add
+>      rdtgroup_backs_kmode_global() helper. Document the hidden file
+>      synchronization. Report an error in last_cmd_status when the group does
+>      not back the mode.
+> 
+> v7: Changelog updated with consistant terms.
+>      Code comment update.
+> 
+> v6: Drop rdtgrp::kmode. Rewrite changelog (not a bugfix; association).
+>      https://lore.kernel.org/lkml/ef8804d5-f20c-49a1-87cf-ab39437a5f0d@intel.com/
+> 
+> v5: Updated the changelog.
+>      Removed the RDT_MODE_PSEUDO_LOCKED check and added rdtgroup->kmode check.
+>      Files are created hidden.
+> 
+> v4: Rewrote the change to be generic.
+> 
+> v3: New patch to add "kmode_cpus" and "kmode_cpus_list" to support
+>      kernel_modes.
+> ---
+>   fs/resctrl/rdtgroup.c | 70 +++++++++++++++++++++++++++++++++++++++++++
+>   1 file changed, 70 insertions(+)
+> 
+> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+> index cb736657e75c..01d869cb0ab8 100644
+> --- a/fs/resctrl/rdtgroup.c
+> +++ b/fs/resctrl/rdtgroup.c
+> @@ -391,6 +391,59 @@ static int rdtgroup_cpus_show(struct kernfs_open_file *of,
+>   	return ret;
+>   }
+>   
+> +/*
+> + * Check if @rdtgrp is backing the RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode.
+> + * Caller must hold rdtgroup_mutex.
+> + */
+> +static bool rdtgroup_backs_kmode_global(struct rdtgroup *rdtgrp)
+> +{
+> +	lockdep_assert_held(&rdtgroup_mutex);
+> +
+> +	return resctrl_kmode.active == RESCTRL_GLOBAL_ENABLE_PER_CPU &&
+> +	       resctrl_kmode.rdtgrp == rdtgrp;
+> +}
+> +
+> +/*
+> + * Display the CPUs on which the RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode
+> + * is enabled.
+> + * Supports both "kmode_cpus" (bitmap format) and "kmode_cpus_list"
+> + * (range list format); the output format is selected accordingly.
+> + *
+> + * Return: 0 on success, or -ENOENT if the group was removed or does not
+> + * back the active RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode.
+> + */
+> +static int rdtgroup_kmode_cpus_show(struct kernfs_open_file *of,
+> +				    struct seq_file *s, void *v)
+> +{
+> +	struct rdtgroup *rdtgrp;
+> +	int ret = 0;
+> +
+> +	rdtgrp = rdtgroup_kn_lock_live(of->kn);
+> +	if (!rdtgrp) {
+> +		ret = -ENOENT;
+> +		goto out_unlock;
+> +	}
+> +
+> +	/*
+> +	 * Hiding the file does not wait for a reader blocked on
+> +	 * rdtgroup_mutex. By the time the mutex is acquired, the kernel
+> +	 * mode may have been deactivated or moved to a different group.
+> +	 */
+> +	if (!rdtgroup_backs_kmode_global(rdtgrp)) {
+> +		rdt_last_cmd_puts("Group is not backing the global_enable_per_cpu kernel mode\n");
+> +		ret = -ENOENT;
+> +		goto out_unlock;
+> +	}
+> +
+> +	seq_printf(s, is_cpu_list(of) ? "%*pbl\n" : "%*pb\n",
+> +		   cpumask_pr_args(&resctrl_kmode.cpu_mask));
+> +
+> +out_unlock:
+> +	rdtgroup_kn_unlock(of->kn);
+> +
+> +	return ret;
+> +}
+> +
+>   /*
+>    * Update the PGR_ASSOC MSR on all cpus in @cpu_mask,
+>    *
+> @@ -2251,6 +2304,23 @@ static struct rftype res_common_files[] = {
+>   		.flags		= RFTYPE_FLAGS_CPUS_LIST,
+>   		.fflags		= RFTYPE_BASE,
+>   	},
+> +	{
+> +		.name		= "kmode_cpus",
+> +		.mode		= 0444,
+> +		.hidden		= true,
+> +		.kf_ops		= &rdtgroup_kf_single_ops,
+> +		.seq_show	= rdtgroup_kmode_cpus_show,
+> +		.fflags		= RFTYPE_BASE,
+> +	},
+> +	{
+> +		.name		= "kmode_cpus_list",
+> +		.mode		= 0444,
+> +		.hidden		= true,
+> +		.kf_ops		= &rdtgroup_kf_single_ops,
+> +		.seq_show	= rdtgroup_kmode_cpus_show,
+> +		.flags		= RFTYPE_FLAGS_CPUS_LIST,
+> +		.fflags		= RFTYPE_BASE,
+> +	},
+>   	{
+>   		.name		= "tasks",
+>   		.mode		= 0644,
 
-diff --git a/Documentation/driver-api/clk.rst b/Documentation/driver-api/clk.rst
-index 294ead519bbf..f7d21b1296da 100644
---- a/Documentation/driver-api/clk.rst
-+++ b/Documentation/driver-api/clk.rst
-@@ -199,6 +199,13 @@ optional or must be evaluated on a case-by-case basis.
-    |.init           |      |             |               |             |      |
-    +----------------+------+-------------+---------------+-------------+------+
- 
-+A clock without ``.recalc_rate`` runs at the rate of its parent, and a
-+rate request made to it is passed unchanged to the parent if the clock
-+has ``CLK_SET_RATE_PARENT``.  A clock that implements ``.recalc_rate``
-+may run at another rate, so it must also implement ``.determine_rate``
-+to use ``CLK_SET_RATE_PARENT``: only that callback can tell which parent
-+rate gives the rate asked for.
-+
- Finally, register your clock at run-time with a hardware-specific
- registration function.  This function simply populates struct clk_foo's
- data and then passes the common struct clk parameters to the framework
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index e33f99c29f9b..e21057e036d2 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -4094,6 +4094,11 @@ static int __clk_core_init(struct clk_core *core)
- 		goto out;
- 	}
- 
-+	if (core->ops->recalc_rate && !core->ops->determine_rate &&
-+	    (core->flags & CLK_SET_RATE_PARENT))
-+		pr_warn("%s: %s must implement .determine_rate to use CLK_SET_RATE_PARENT with .recalc_rate\n",
-+			__func__, core->name);
-+
- 	if (core->ops->set_parent && !core->ops->get_parent) {
- 		pr_err("%s: %s must implement .get_parent & .set_parent\n",
- 		       __func__, core->name);
+Sashiko reported:
+https://sashiko.dev/#/patchset/cover.1797449633.git.babu.moger%40amd.com?part=12
 
--- 
-2.53.0
 
+commit 18bcdae1583a0f0d407f6d1de8b8a26c409cc56c
+Author: Babu Moger <babu.moger@amd.com>
+
+fs/resctrl: Introduce kmode_cpus/kmode_cpus_list per rdtgroup
+
+This commit adds hidden kmode_cpus and kmode_cpus_list files to each
+resource group to display the CPUs on which the
+RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode is enabled.
+
+> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+> index cb736657e75c6..01d869cb0ab8c 100644
+> --- a/fs/resctrl/rdtgroup.c
+> +++ b/fs/resctrl/rdtgroup.c
+
+[ ... ]
+
+> @@ -2251,6 +2304,23 @@ static struct rftype res_common_files[] = {
+>  		.flags		= RFTYPE_FLAGS_CPUS_LIST,
+>  		.fflags		= RFTYPE_BASE,
+>  	},
+> +	{
+> +		.name		= "kmode_cpus",
+> +		.mode		= 0444,
+> +		.hidden		= true,
+> +		.kf_ops		= &rdtgroup_kf_single_ops,
+> +		.seq_show	= rdtgroup_kmode_cpus_show,
+> +		.fflags		= RFTYPE_BASE,
+> +	},
+> +	{
+> +		.name		= "kmode_cpus_list",
+> +		.mode		= 0444,
+> +		.hidden		= true,
+> +		.kf_ops		= &rdtgroup_kf_single_ops,
+> +		.seq_show	= rdtgroup_kmode_cpus_show,
+> +		.flags		= RFTYPE_FLAGS_CPUS_LIST,
+> +		.fflags		= RFTYPE_BASE,
+> +	},
+>  	{
+>  		.name		= "tasks",
+>  		.mode		= 0644,
+
+Should kmode_cpus and kmode_cpus_list leave .fflags unset until
+resctrl_init() checks whether RESCTRL_GLOBAL_ENABLE_PER_CPU is
+supported?
+
+With .fflags = RFTYPE_BASE set statically in res_common_files[],
+rdtgroup_add_files() creates hidden kernfs nodes for both files in every
+resource group even on platforms without this kernel mode.
+
+Because hidden nodes stay linked in the parent's dir.children, mkdir of
+a group named kmode_cpus or kmode_cpus_list under the resctrl root fails
+with -EEXIST even though the files are invisible and unsupported.  Every
+group also carries two permanently unusable kernfs nodes.
+
+Other optional files in res_common_files[] (such as thread_throttle_mode
+and io_alloc) leave .fflags unset and enable it via
+resctrl_file_fflags_init() in resctrl_init() only when supported.
+
+=====================================================================
+
+Should we enable these .fflags only when the kernel mode is supported on 
+the system?
+
+Also there are other comments about creating these files hidden can 
+cause race condition.
+https://sashiko.dev/#/patchset/cover.1797449633.git.babu.moger%40amd.com?part=18
+
+Thanks
+Babu
