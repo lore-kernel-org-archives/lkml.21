@@ -1,58 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797553434;
-	b=Ty3Mfj/z7BD6dma0uAmXCg9NSYV3s1rnXbFBYYaAVB+b8FbllqtLbOqlXQv0VaBahXyh
-	 1mBuGX8P/pjH0CVfcRAP1Y5bxeNU06CcfjlgukBkqXO3pV3SsH/QHneiEfBf6ZJ0+EU2u
-	 Ey4TpdRpVx/peA99qwLVIphZwcwJRHQOToOy59F/w1Fh1nWuxRdnJMZkrehP18OBnhPhH
-	 GwthjvvG30lKVvidzPHWR54YKYs5XiGQgCmmCtdcLcb6htVG38fKky6gnOKpcaOunY8bo
-	 NzvgxwY4+PirLrjcL+n4KAzuRlzDKDcZGYSk9rodM32ZfCLKjKUXNBwixraNxfYuiSg==
+	t=1797553431;
+	b=s2bOsZAG2OgxXuRkvKmcRQoF4Sf37MMZN/lSBwUjXW33TTQPwcbiz7FUJeg1I8v6WQoK
+	 aan8L7VOK6ijFZZNfswUepspONoFrY0Fv69I7DFQ8VUgRlkt3u6aVr7TjB7zj7mzpoxNt
+	 r18y9riEF3ER9LzIfBkGyFfwMZ1URI6jiNNzFpS1wqyWPVk8PpFgZT5a3gixZ3f85G5Np
+	 IIkmiff+c5PUIpph6iXv7PttEo3dr4gJPUIBgikufSruAdDUwm7BisBSTDW3BbOMz7REW
+	 96uwSX7TtW//+kUT1fWJXJnjvjkXTzPHibDh6HW/JHq5c6feUIZv+2YkNGZRsq4FNMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797553434;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oO3UoRsNvt3WwQ/RyEPNJ/Xyn3Uj+wfl9xawxas+W6Q=;
-	b=Yd1unFJl0Jq2g1W90pKtjXExoCK4wQzMDKOcaGkWdPvtQEMwGaOn5EHb8EBIkWfzSNxJ
-	 0qieWek13dOcgp3QUdsHXTF0v6HDzucRY00SR8IYI1cSrAsLZDE1aboVkTMY+7x9PHEv0
-	 +4eXdAa15gc0N2SvDwcYaCDrSQChm0wNosMsKXXwlBqetMBH6Q+sl07MTtrAfWvXw7wlf
-	 HZRMToGwg/cXr7wbWPndGnJxY8leyYnx3zRYR8SHiAYwIAZWjFq6xB3FBDO4UjjkzK6C4
-	 9Lmbw8wt0YPRit5miG/WCQtKGCqxny/cjx2xnmH585yDOxUVRWPRL2LvZsCgI3DgGuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797553431;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=yCaqCPH5nXZEkXNQZm0dApHJOqqtlfcN0Wv3IFv/KkU=;
+	b=Cab0E4MA+DsqZYiHHHXD63LUPAmBgDB9stwLN/6Yz4uV6xidGF0abt4BWEWY2wbXxQ22
+	 HBFHo09oGQIokIKdMxRTLITTq91nXnUAKUPdM+FyUR45GHhLUwXINNjZcUlV0jBaqSdCw
+	 4ZS1YaIM7lqwt76WhFwCk0Re/my7InISLaaDru6QfGrW5wnjEfaA8u4kTkP+TctMWwPCy
+	 wTg+XpOsnwX8sdD4N0FVZ+YlAl69iQB87c4VZUuj/n/LWQtMqZtn56dG4tXPu2o1RyHdG
+	 nxicIvFs9genJGD/lbwFiqIILFs6KXCdMzuS12u+QJMyWEkXcQc1pyj2isVZHiTZqfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh2SaYtU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNwPLswf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E36606A32E;
-	Fri, 18 Dec 2026 00:23:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C5E9606A32D;
+	Fri, 18 Dec 2026 00:23:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh2SaYtU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 553C61F000E4;
-	Fri, 18 Dec 2026 00:23:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNwPLswf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88A671F000D9;
+	Fri, 18 Dec 2026 00:23:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797553434;
-	bh=oO3UoRsNvt3WwQ/RyEPNJ/Xyn3Uj+wfl9xawxas+W6Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Qh2SaYtU/4ah2Nyxin52uG+IiNaWuccSLymbSZzE+ep6IhZ1GInhOOkIk7QSOwW0y
-	 3T9XH7YlWrkHx2hdaxOI/ql6XmBHlhMnJ+IAktJvXICQjXs314AFRyoR3Xm7czTzvy
-	 AA9G6kSZTi0TJJpZ0K916TCTBA215cxaLvrMVj4xlKtJR6Qz0/NJU4jlJRjY+g4PpR
-	 HvEVr7kTlq4DZhbtQjL9X7bIsbR43nR+IdW1/BnUBWS4UUTSI312WpPbZ1uQkzCYwv
-	 bIvX5hIPGT9PJVhm/uIyxneXxvWZxYjWvTn+Aa7BKgR+ElfrTOovk/DA62fHke3vyi
-	 shuu8BMFxMpEA==
-Date: Fri, 18 Dec 2026 01:23:50 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Johan Hovold <johan@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev, driver-core@lists.linux.dev, 
-	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] mfd: core: Remove software node after unregistering
- platform device
-Message-ID: <ayR9AIL9lgiDPs8w@zenone.zhora.eu>
-References: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
+	s=k20260515; t=1797553430;
+	bh=yCaqCPH5nXZEkXNQZm0dApHJOqqtlfcN0Wv3IFv/KkU=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=lNwPLswfx+EKF0CcbJv/zLlg4xh0GQOcvuFbHru6O4qRABSrqgWBNBErMG3jpSDhK
+	 8QGl2eF7mKCjYBILiheYF85bqMYlLI3U8Vg7cEha0DlCibCgI6w1Y1U5LrX5h2Vo5b
+	 LfG+XibMEttBh6O9tWrUpE9qiMWMfCbpiuspt7eR2xwxdHWc2dWUK8GhiV9MWqzmF2
+	 mZKs1m/T4pX/7u3s292eJV7RXh8egipzrhbu+R5PmweH8ldp4+Ulib5FeaY/BY6ng+
+	 6sVHK/Sqz6nriBmdvbVEd4+R9y8EZoYxfLQRilnfrF8dorphP6m7mE3azoVjG2TBdr
+	 LOnPbriAEnZhA==
+Content-Type: multipart/mixed; boundary="===============0811330165338212748=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,47 +49,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
+Message-Id: <3718e1467136a65e20ac3638bc9fdbf7bb222c1355a82268b8aba7ea3b5be293@mail.kernel.org>
+In-Reply-To: <53726c8d67d68f49e0ce213a6dd90062da3f6039.1797549893.git.bgardon@google.com>
+References: <53726c8d67d68f49e0ce213a6dd90062da3f6039.1797549893.git.bgardon@google.com>
+Subject: Re: [PATCH bpf-next v6 23/36] bpf, preload, oomd: add generated lskel headers for threshold policy
+From: bot+bpf-ci@kernel.org
+To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org,lianux.mm@gmail.com
+Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,muchun.song@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,chris@chrisdown.name,peterz@infradead.org,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,mingo@redhat.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Fri, 18 Dec 2026 00:23:46 +0000 (UTC)
 
-Hi Cesar,
+--===============0811330165338212748==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 12:27:13PM -0800, Cesar Cibrian wrote:
-> mfd_add_device() attaches cell->swnode before calling
-> platform_device_add(), but mfd_remove_devices_fn() calls
-> device_remove_software_node() before platform_device_unregister().
-> 
-> If the child driver propagates dev_fwnode() to a sub-device (for
-> example, i2c-designware sharing its fwnode with the i2c_adapter
-> device on Intel LPSS), removing the software node first clears
-> fwnode->secondary while the sub-device is still registered. When
-> platform_device_unregister() subsequently tears down the child,
-> software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> sub-device and skips cleanup, leaking a swnode reference and
-> leaving a stale sysfs symlink that triggers a warning on rebind:
-> 
-> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-> 
-> Move device_remove_software_node() after platform_device_unregister()
-> so the secondary software node link stays intact until the child
-> driver and any sub-devices have been torn down, while still detaching
-> cell->swnode synchronously before mfd_remove_devices() returns rather
-> than deferring to platform_device_release().
-> 
-> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
-> acpi_unbind_one() moves the secondary node attached by this device
-> onto dev->fwnode and clears the shared fn->secondary, so the
-> subsequent device_remove_software_node() drops the reference taken in
-> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
-> so device_remove_software_node() clears the secondary node directly.
-> 
-> Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
-> Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> bpf, preload, oomd: add generated lskel headers for threshold policy
 
-Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
+TL;DR:
+- Typed weak ksyms vm_zone_stat/vm_node_stat may not resolve in the lskel, so
+  the threshold policy may silently never declare OOM when base_cgid is 0
+- Commit message wrongly says reactive headers gain new fields; only line info
+  changed
 
-Thanks,
-Andi
+> Add precompiled little-endian and big-endian light skeleton headers
+> generated from kernel/bpf/preload/oomd/oomd_threshold.bpf.c via
+> `bpftool gen skeleton -L`, and refresh the reactive light skeleton
+> headers to include proactive_min_priority and skipped_min_priority.
+>
+> Signed-off-by: Ben Gardon <bgardon@google.com>
+
+Is the description of the reactive refresh accurate?
+
+The parent commits already contain both fields.  For example, the parent
+reactive headers already have:
+
+    struct bpf_map_desc proactive_min_priority;
+    skel_closenz(skel->maps.proactive_min_priority.map_fd);
+
+Decoding the opts_data and opts_insn blobs of the parent and HEAD reactive
+headers (both endiannesses) shows opts_insn is byte-identical and the C
+code outside the blob is unchanged.  Only 19 bytes of opts_data differ, and
+they are all bpf_line_info line_col values for oomd_common.bpf.h, each
+shifted by 11 lines.  For example, the line for:
+
+    return cgrp ? BPF_CORE_READ(cgrp, kn, id) : 0;
+
+moves from line 101 to line 112.  That matches the lines added to
+oomd_common.bpf.h by "bpf, preload, oomd: add free memory threshold
+policy" (enum page_size_enum, the bpf_out_of_memory() declaration and
+oomd_page_size()).
+
+So no new fields are added here.  Could the changelog say that the reactive
+headers are regenerated to pick up the oomd_common.bpf.h line number shift
+(BTF line_info only), or could the reactive refresh be folded into the
+commit that changed oomd_common.bpf.h?
+
+> diff --git a/kernel/bpf/preload/oomd/oomd_threshold.lskel-little-endian.h b/kernel/bpf/preload/oomd/oomd_threshold.lskel-little-endian.h
+> new file mode 100644
+> --- /dev/null
+> +++ b/kernel/bpf/preload/oomd/oomd_threshold.lskel-little-endian.h
+
+[ ... ]
+
+> +	opts.ctx = (struct bpf_loader_ctx *)skel;
+> +	opts.data_sz = sizeof(opts_data) - 1;
+> +	opts.data = (void *)opts_data;
+> +	opts.insns_sz = sizeof(opts_insn) - 1;
+> +	opts.insns = (void *)opts_insn;
+> +
+> +	err = bpf_load_and_run(&opts);
+> +	if (err < 0)
+> +		return err;
+> +	return 0;
+> +}
+
+Can the embedded loader resolve vm_zone_stat and vm_node_stat?  The source
+declares them as typed weak ksyms:
+
+    extern const char vm_zone_stat __ksym __weak;
+    extern const char vm_node_stat __ksym __weak;
+
+Because char has a non-zero BTF type id, libbpf treats these as typed
+externs.  In the generated opts_insn there are 19 calls to
+bpf_btf_find_by_name_kind(): 17 with BTF_KIND_FUNC and 2 with
+BTF_KIND_VAR.  There are no calls to bpf_kallsyms_lookup_name().
+
+vmlinux BTF is built with --btf_features=encode_force,var,... in
+scripts/Makefile.btf, which encodes only per-CPU variables, and no
+global_var feature is used.  vm_zone_stat and vm_node_stat are plain
+globals:
+
+    mm/vmstat.c:
+    atomic_long_t vm_zone_stat[NR_VM_ZONE_STAT_ITEMS] __cacheline_aligned_in_smp;
+    atomic_long_t vm_node_stat[NR_VM_NODE_STAT_ITEMS] __cacheline_aligned_in_smp;
+
+So the BTF VAR lookup should return -ENOENT.  Since the externs are weak,
+the load does not fail, and the ld_imm64 is zeroed.  Then
+bpf_ksym_exists(&vm_zone_stat) and bpf_ksym_exists(&vm_node_stat) are
+always false:
+
+bpf_preload_oomd_threshold_init()
+  oomd_threshold_bpf__load()
+    loader prog: BTF VAR lookup fails, imm zeroed
+  start() arms the timer
+    timer_cb()
+      base_free_bytes(NULL, ...)
+        if (!bpf_ksym_exists(&vm_zone_stat))
+                return -ENOENT;
+
+timer_cb() and reclaim_wq_cb() treat that as err and only re-arm the
+timer, so with base_cgid == 0 OOM_THRESHOLD_STAT_OOM_DECLARED never
+increments and no error is reported.  host_clean_file_bytes() would always
+return 0.
+
+The series seems to expect kallsyms resolution, since
+CONFIG_BPF_PRELOAD_OOMD_THRESHOLD depends on KALLSYMS_ALL and the
+documentation says it "requires CONFIG_KALLSYMS_ALL=y" and uses host
+NR_FREE_PAGES when base_cgid is 0.  Data symbols are resolved through
+kallsyms only for typeless ksyms.
+
+The selftests always set base_cgid to a cgroup with memory.max set, so they
+would not catch this.  Should both externs be declared as const void
+(typeless) in oomd_threshold.bpf.c, with both the little-endian and
+big-endian headers regenerated?  The same applies to the big-endian header.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50186363312
+--===============0811330165338212748==--
