@@ -1,50 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626043;
-	b=KyXZbE4pxjcN1Fv+V0BZA4UdrshJfz4elKy/UjJRYjSRwTdX2vLv6IjZVQZK3NS/mZOg
-	 h68xFMtp1oDXRnJXPWm3Hjb47iCp7BqaLxRIKwz9QlsZru7gm9lh4BO6SZUTCwN8fTwKb
-	 r2FAM0iqjB02ERtBhsbMJZmidnj35HJSP2xbKGYpXF6/KgVKjqj0uDzrO61lMoMjH2yeU
-	 M1GzcUD1ktxKFXH+SzETaX++Qm/i4zxWOGIcVIh/H0mimIB6XhRIYTbu0OHZVCQ9ng82B
-	 OYelW5Z29GQqLVMEjyq/2ZXwyC2vaJt2y2bGRrpP8l8WfNULhmtHOR5+4OKfKJB8Mcg==
+	t=1797626188;
+	b=UZWeKnbkn9HgENceX6/ng2xX7lzHNJbifV0hYvgSQHguYyzhWTNcj0JDnYNQlXrctF40
+	 HcEPMX+QjvgyehqRcTKlw2UedlgGH5pvbLGOAPP0rlKGw8GY1+tvHwvWs8OWRktoZzk5S
+	 ecO+EpXPZz1coIAEhxD9KiVAeCNtp4HfqoJGOi9IHOobtT1HNMHRSZ0LpdGyBhmH02+b7
+	 drIDAc+GaqSTFTZADAGy/opAD0bRusJFHI9n4AeYzv5F4viamiaaIzAwj95ICxa0ZeASf
+	 O6PnEQ/khXvDCkQPFJRdeh9K5cmSEVyafliJVpE7hGA5+DV407BahPqrcIM9lcKLaDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626043;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=jb4pTCf4Z8+yZVsFjsvzRTvJEs59Gvdli0++8gsVDBg=;
-	b=Si45uanVNetsNdDP5T5BsUzC3FXWRyMDzeSZOTTx6kgaXbHrknKxMfsxEoX5DckiirsL
-	 SQdTMZIL7TWPNoDQDlnzvgX1gzjPXuaqv/yXIfJ2szSNNWleDSf3W1BIFptbnTa9T/e3l
-	 gPOAfqBSU4Z3hx62djJkM0C83a0ZtgbO0rh5/NA6MN6TsJtD5urTaPOKnz0wt/OewpQWo
-	 5fgHx3katGhC/1aC8IJZWADWm9jM3+qme2d456dTnr95gQHLzPzoS6yG5ZSb9Y60FYBI3
-	 bsyNZzfJ6LjuTFnNTgXKqCY6nObsCGhhUIcXoJkXuRi0824EiRbYfIyAVeZ04x/LMMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626188;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kFtIoAgXoW92tn1BpnZmmzr/jYeAtzDPM/H50O2zXYI=;
+	b=4wgmmRlSrNeZu6ulggQD8EhIEMgQaGMn3LRAMMRUI+yET8OtNRcMV7zkt222dhvm2Jfe
+	 HsKscVhCTPiv9VAaMGecO0OfyP6Fynni31DHv2AU3wry8y3vj6abpXoWf4lLY232nhK4p
+	 FK0piWR01qN2Nu10iBvqKsLvz+Mc8xNB15IQnxerTOUmAwixU0Gvjt2CYH2UWJDZ8Y01E
+	 wPO45q5ptOYdI8oGdo20bWkAqJdFZRd/DFtTowWsvWAvo2pLmagWe5yoC/dp/8nm354wi
+	 87wBeBJ4GL1CkfTb9NgdfrUITJMiAVNWNT5Pm3YDPdLMH02Eq9dGZDiGe16d2jppgVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmY5W8lc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=jVBXIZYE;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F6D606A32D;
-	Fri, 18 Dec 2026 20:34:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA748606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA748606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmY5W8lc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E6561F000D9;
-	Fri, 18 Dec 2026 20:34:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797626043;
-	bh=jb4pTCf4Z8+yZVsFjsvzRTvJEs59Gvdli0++8gsVDBg=;
-	h=Date:From:To:Cc:Subject;
-	b=KmY5W8lcrR/sssCxy5/UPIw2D8BumETfPvjVhROd0hS0FVAcF0ZVVklCDqQyUdmbj
-	 vS1CTLwlfKEji+KyveYN9YSra5Dc+QxptMRVmlHrKaGAKPIub8Hx4Z2FJzi6LFCwHe
-	 gY7RyCOPgr9o6ekgB8OEffSf90wFdSqm9ebMpc5Y3Ek/sPZn4ZURu9WmJx0HXCBtf3
-	 9DwHNandPe/fNr5I9dPhRiwZ3XrIPAruFjeZDA3m/ESbQRppPeW7QS/vqXQqTzTtrS
-	 elHn5S9fM1RBcy2W0mVfG0unT96gPjIPkrKpTtb21k49W1B1wuWhkRKc8J3jXAUvxC
-	 UEfsz/JR0iAjw==
-Date: Fri, 18 Dec 2026 21:33:58 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] pwm: Changes for 7.5-rc1
-Message-ID: <ayWTepvgCSNXp8WF@monoceros>
+	dkim=pass (2048-bit key, unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=jVBXIZYE
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1451617a91.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:36:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington.com; s=google; t=1797626187; x=1798230987; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kFtIoAgXoW92tn1BpnZmmzr/jYeAtzDPM/H50O2zXYI=;
+        b=jVBXIZYEWyGO3iqWokL3Rsyh0s7Cn0s6j0S6e/F3gl3u0p90sThO2fS/J6Yb9u6iKr
+         Jhhj1j4VOiDeF5cY3pqXzo7+piFBQcEI//78juxyR7UEaIFiM7NfK9spowGFEYJOwRnP
+         wW2aql7YE01V1HvK8Gc4dHsd6PV2sLrLC71+kWi2AkceWJhV6Ue7dsjU4ueL2c11jR3m
+         LDNYlMF4Rs6f7lVOTv1AfsApz8syWJJzguF6TMutKvcRcGjPiYnfyTKheEBhafffaBQC
+         HqJ5oBIkpEnZmyvxEXlrQEkujC4bdlfnwqJnP5QHtO91WycnPhi8m2lYueUx/3uLc7AN
+         lf2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797626187; x=1798230987;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kFtIoAgXoW92tn1BpnZmmzr/jYeAtzDPM/H50O2zXYI=;
+        b=KnRK8KfbTvUAIIGy2uzLTR5J/bacOoNs9UXuuBbKQWHEQbrdCVfIKC49vKe/tmRrsF
+         1ugsOMf/k0J4dKB+THWbef8VXxpwb9of7eR6OSuABJX6uAYO3qV0IeOEM2q40Vzv2C30
+         GSNNI4ZnPLsx2Fa6XqyD02+G28ru/MAuHndc3kgugL+7xUTIFmcyuA+D5FGOxVViYBxs
+         ++5G5qsZJhMt+FhSPgfyVSxdCZh1JzxOX0U/HNgYDvJn4eWok9lX8MDD6mEMRtNvyoBl
+         XgpYUU1JxFv/jvBi5vg2IEu1itEeebu2ewfGH6MjE5moH5UX98JuDMpYVqICjWDYRGQD
+         jm4g==
+X-Forwarded-Encrypted: i=1; AL+hErF2EyUVrcGtfXQ/5cxsNcFVONRM+YbJKQtRtOB3S711zjkiX01Zplp/8B2Xdh9DZFZ7b3sXhvSlTJBRVkM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgPT58dI5XUbDNKxZeoXQSnMRiydIk8/DcXK/upY1rvjMYsZ5B
+	r0sH7DAG4JI7UG+uq0UqDNp78twa6CQkUC/ZmSQDC65nUvuLRb5nR7OdVp2Fdor3mwlfZfVzzwo
+	wwhK2BSc=
+X-Gm-Gg: AZFdTZeheCIKKPGAnh76oHcb5jdssX6pKoGEtXszgWyO3bTJdV3H3gIaf4GV82/MahR
+	/cZ5e9za9F70woJ7NYTv7XR19j5OHg0UN/Unm2WF/kNDvzH5KO/hwgMykobOm4vljc2PyiAXvbD
+	T7jlwZQfQrLX7Pzdve0bBk7MRqxPkLj/LhwBuy1pY321/PjTLfRSWWqFCxqvuv5ZtfgaxH52Z+W
+	E8DsCOcWa0nVUPKCqqrjU+J9olwskZDrxDp/+gB7g9RtMctdNar2ltF89mxLxCg/AYkE5XXKtDG
+	1E4MB7DzP6pqf7vFVm8grf8WqRafCmzzWTV/GqsMOE5lf7F8jQhLzNglQET1Bjo4RLNSwYHzhqD
+	05QoCrJWZiFuF3rRzxbKDgJtv4ANBV2GW2Frsbg+Tp5SXQ2FGyWqUzNo2vyPG03KN7Zq2jidhVv
+	Q8LlKVSruB78rnzakebpZvCno0FmY5AfsD13E8PTS3VnoToLzfrRWsUM9VSB0bsjNzhyvhZC+tX
+	TCL42Wyr/9YL9HrNIEM7e3vD/HcUvaPBiCmrBIdWnDOJQACLPuMahiQY3zXKaNOPdAXkApZqbgU
+	IY5oqpLINz4p/ZDNAmajVehmTMEc2VlDH4gtUqIFWoNFZptl2VTTAcrEz+DC91LGUq2fqxmYu4L
+	Usipxr1xQNfpwtDAPVoTKFPN5Byqmt5bqYiE=
+X-Received: by 2002:a17:90b:388d:b0:3b3:c04e:4b61 with SMTP id 98e67ed59e1d1-3b96ffa96c4mr5513896a91.47.1797626187137;
+        Fri, 18 Dec 2026 12:36:27 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b229c3sm911383a91.7.2026.12.18.12.36.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 12:36:26 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH] mtd: spi-nor: release read lock and yield between read chunks
+Date: Fri, 18 Dec 2026 20:36:25 +0000
+Message-ID: <20261218203625.3992029-1-william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+In-Reply-To: <87fqvuc2we.fsf@bootlin.com>
+References: <20261218095406.4156626-1-william@wkennington.com> <87fqvuc2we.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,155 +104,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="uxitctnc7eux3hdw"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
+Hi Miquel,
 
---uxitctnc7eux3hdw
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: [GIT PULL] pwm: Changes for 7.5-rc1
-MIME-Version: 1.0
+On Fri, 18 Dec 2026 11:13:37 +0100, Miquel Raynal wrote:
+> Fine, the idea and the implementation is okay. It might invalidate my
+> recent change in the Nuvoton driver since there would be no longer the
+> need for individual controllers to call cond_resched() in those cases.
 
-Hello Linus,
+Thank you. We carry a similar downstream workaround in spi-npcm-fiu that
+calls cond_resched() after every 16-byte UMA chunk in npcm_fiu_read().
+That runs much too often and yields while still holding nor->lock,
+ctlr->bus_lock_mutex, and ctlr->io_mutex.
 
-the following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+In an isolated A/B test on an ARMv7 NPCM7xx board running Linux 5.15
+(HZ=250, addressed UMA reads capped at 4 KiB, ~2.3 MiB/s or ~1.65 ms per
+4 KiB chunk), comparing without vs with the 16-byte cond_resched():
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+- Uncontended raw reads (nice -15) stayed flat (2.22-2.34 vs
+  2.28-2.37 MiB/s), and same-CPU wakeup latency against a 64 KiB reader
+  dropped from p50 862-956 us to 72-73 us.
+- Even for 512-byte reads (which already drop nor->lock per read) with
+  two CPU spinners on the reader's core, a concurrent 64-byte read on
+  another CPU rose from p50 58 us (p95 242 us) to 1.89 ms (p95 2.21 ms)
+  because the reader could be scheduled out mid-transfer while holding
+  the locks.
+- For 64 KiB reads, our downstream test also paired this with an earlier
+  need_resched()-gated spi_nor_read() unlock; the 16-byte cond_resched()
+  cleared TIF_NEED_RESCHED inside the transfer and prevented the outer
+  unlock, pushing concurrent 64-byte reads from p50 0.59 ms to 16.46 ms
+  with no spinners (0.41 ms to 72.60 ms with two). Boot read_ticks on
+  the rootfs mtdblock device also rose from 24.3-29.7 s to 40.6-48.8 s
+  across two reboots each (~77k-79k sectors read).
 
-are available in the Git repository at:
+Unconditionally unlocking around cond_resched() in spi_nor_read() avoids
+holding those locks across a yield, and we sent the companion
+spi-npcm-fiu RFC to speed up UMA reads and cap addressed reads to 4 KiB
+via adjust_op_size():
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git tags/p=
-wm/for-7.5-rc1
+  https://lore.kernel.org/r/20261218095403.4156599-1-william@wkennington.com
 
-for you to fetch changes up to ec556da6a372f7799edc2053a39a5c9f5ba790b2:
+Specifically patch 2/2 adds the 4 KiB cap:
 
-  pwm: img: Unregister PWM chip before disabling runtime PM and clocks (202=
-6-12-17 17:17:34 +0100)
+  https://lore.kernel.org/r/20261218095403.4156599-3-william@wkennington.com
 
-=2E This is the first development cycle where I have the impression that
-many AI supported contributions fill my review queue and there are still
-more patches open in the PWM patchwork than I'm comfortable with. I plan
-to work on my workflow to improve here and get back on par with the
-submissions.
-
-Apart from the topmost fixes by Lee Jones the changes are in next since
-next-20261209. It merges fine into your current master and there were no
-reports about issues from the next integration tree, so as usual I don't
-expect any complications.
-
-Please pull this during the upcoming merge window for 7.5-rc1.
-
-Happy holidays =F0=9F=8E=84
-Uwe
-
-----------------------------------------------------------------
-pwm: Changes for v7.5-rc1
-
-The big part of this cycle's changes are small fixes for corner cases
-in individual hardware drivers. Apart from that very few changes from
-the usual mix: 1 driver converted to waveform, 1 dt binding conversion
-to yaml and 1 driver for an obsolete platform removed.
-
-----------------------------------------------------------------
-Alexandre Mergnat (1):
-      pwm: meson: Convert to waveform API
-
-Jeremy Dean Clifton (1):
-      dt-bindings: pwm: Convert NXP PCA9685 PWM controller to DT schema
-
-Joshua Crofts (1):
-      pwm: img: Remove redundant pm_runtime_dont_use_autosuspend() call
-
-Lee Jones (7):
-      pwm: loongson: Fix 32-bit control register truncation in pwm_loongson=
-_set_polarity()
-      pwm: axi-pwmgen: Enable clocks before accessing hardware registers in=
- probe()
-      pwm: mxs: Return early when disabling and fix error-path clock leak
-      pwm: fsl-ftm: Enable ipg_clk around regcache_sync() during resume
-      pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
-      pwm: tiehrpwm: Enable runtime PM before registering PWM chip
-      pwm: img: Unregister PWM chip before disabling runtime PM and clocks
-
-M=C3=A0xim Pedraza Padilla (1):
-      pwm: tiecap: Implement .get_state() and keep a running PWM
-
-Pengpeng Hou (1):
-      pwm: sti: Select REGMAP_MMIO
-
-Priya Bala Govindasamy (1):
-      rust: pwm: Track the owner module when registering `Chip`
-
-Rob Herring (Arm) (1):
-      pwm: Remove orphan HiSilicon hibvt driver
-
-Shao Mingyin (1):
-      pwm: dwc: Fix 32 bit overflow when computing duty/period in .get_stat=
-e()
-
-Shuoqi Yu (1):
-      rust: pwm: Remove unsound Device::chip helper
-
-Uwe Kleine-K=C3=B6nig (2):
-      pwm: tegra: Fix value discarding for duty and period
-      pwm: lp3943: Mark parent device's platform data as const
-
-Xianwei Zhao (1):
-      pwm: meson: Use bulk API for per-channel clocks
-
-Yu Zhang (1):
-      pwm: gpio: Unregister the chip on driver unbind
-
-Zhu Jun (1):
-      pwm: atmel-tcb: Fix the channel restart write on resume
-
- .../devicetree/bindings/pwm/nxp,pca9685-pwm.txt    |  27 --
- .../devicetree/bindings/pwm/nxp,pca9685-pwm.yaml   |  62 +++
- .../devicetree/bindings/pwm/pwm-hibvt.txt          |  23 --
- drivers/pwm/Kconfig                                |  11 +-
- drivers/pwm/Makefile                               |   1 -
- drivers/pwm/pwm-atmel-tcb.c                        |   4 +-
- drivers/pwm/pwm-axi-pwmgen.c                       |  20 +-
- drivers/pwm/pwm-dwc-core.c                         |   6 +-
- drivers/pwm/pwm-fsl-ftm.c                          |  12 +
- drivers/pwm/pwm-gpio.c                             |   2 +-
- drivers/pwm/pwm-hibvt.c                            | 285 -------------
- drivers/pwm/pwm-img.c                              |   5 +-
- drivers/pwm/pwm-loongson.c                         |   2 +-
- drivers/pwm/pwm-lp3943.c                           |   4 +-
- drivers/pwm/pwm-meson.c                            | 442 ++++++++++++-----=
-----
- drivers/pwm/pwm-mxs.c                              |  34 +-
- drivers/pwm/pwm-omap-dmtimer.c                     |  54 ++-
- drivers/pwm/pwm-tegra.c                            |  34 +-
- drivers/pwm/pwm-tiecap.c                           |  71 +++-
- drivers/pwm/pwm-tiehrpwm.c                         |  19 +-
- drivers/pwm/pwm_th1520.rs                          |   1 +
- rust/kernel/pwm.rs                                 |  19 +-
- 22 files changed, 507 insertions(+), 631 deletions(-)
- delete mode 100644 Documentation/devicetree/bindings/pwm/nxp,pca9685-pwm.t=
-xt
- create mode 100644 Documentation/devicetree/bindings/pwm/nxp,pca9685-pwm.y=
-aml
- delete mode 100644 Documentation/devicetree/bindings/pwm/pwm-hibvt.txt
- delete mode 100644 drivers/pwm/pwm-hibvt.c
-
---uxitctnc7eux3hdw
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmslmLQACgkQj4D7WH0S
-/k6vFggApC7ES/SZ+7+RSrVt7295J5PgOvQrc+agoGYiOrwOH9ek6uBAuRvGWL0r
-WbiJGmt/Yc4Nrpx93cz8ur4V+6mSCGJdtZXQujSklYesuwy5lpqqrx4n+IKOn1Od
-YaGnXlC1J04dasfQ9UQG+Um6xVwjeL54UAUoERGk/t1m3MVKAQNRK6xH4CIJBZSe
-dJfGW++D0odqlyFzaVCWErjF0NHR+IdjujRj7ZlimBB+y67hJTPVhRfa/dOlJejB
-QvzRYSdbDGjs9pP4LNWR37mBb5l1oWuMIXu0/R0alPeVe6eluIDgCA90kQ3KjUPo
-0+27FBN1A+w2Zz2BewwyISvkd7+0wg==
-=4UGu
------END PGP SIGNATURE-----
-
---uxitctnc7eux3hdw--
+Thanks,
+William
