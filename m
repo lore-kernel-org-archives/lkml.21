@@ -1,92 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797579658;
-	b=zt6FemqdaeYaHaYZ4v2URIDSymF3aqOwxEOBcml59hCxTNX0E9+9M2ELppX13/ZBD4Xw
-	 /+MSXXEXYztNZcbJZiiNc5pkoMhfIeeoKsbt2pmPd5KCO8CrDcMoRL51KykaZZqifhFAD
-	 tY1iZ7NOcwUt6XVD9tABTZX/fNFIRLTPY1pApb2JQ5h9UuvSFpuPM/McuPUF5Y1EBXQGw
-	 FO1wIfx8wWj0zFHDZDjyjgpWlEduteWTSMpbAiNc7wBVn7k11aH7wo8sM6VBDg13kPJxp
-	 pTBeSI+YebxKkaLpcTVvsnYIOV+MvKB9PqftZeW6lr1gsjVIwTkj24fw3tKVc874lmA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579658;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fo3XBi06QGnBNhh3m557CZg9hsVUcHrKLvK86IOaeTE=;
-	b=q7ohvTMV3Zi/FXOz6JbhmGcW8UpoEiuJxRdGi83HWKjxD06tNUG7QsdsQ+I8djFsIQ4k
-	 aWWSJr5SY9bIsihi8m9uluoYKXP/mrk6eB/1bV1dHXXx5BXmbkx68yAJqKW6hSYgEMLLK
-	 J4XgxqnEfw1BpHokQl7+gPKBUjpVYzhXGy7/xQ82mEGeZPpYA727zez1sh6VOq4zhL8Ko
-	 xwdxcNEkGrNaa896aRoAxVT/4SEE3ugOQG1vkZLW/oyttds/miKEe06z5cP9mM+s+rWyH
-	 m5IGTXhMNrYdMpA67LSU7xPx/L3/9bmZLBePOM+GgFAm/EvW1+GS+z+CgbMZl5VK/mg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=sWhWg10n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.50
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011050.outbound.protection.outlook.com [52.101.70.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797579702;
+	b=FUxX3xAY7+cxj7lqrfrldyGZQWMigjnS1H8dp16wrYsyAkMNkHXcajr6CqL9YcpMCn86
+	 jJfn9hUGQMX60xvy4Gle3ZYiOIagQItf6IEj7CM8aHukfhxjd0iMCyfIsZK/iIFvk/jh6
+	 wb62x+ivV48gvTm2dSFI5cicVYB/D6qtFGZuiKJOwzyayE7dVRIRhi1kpofrzgYuBMfoc
+	 fddd2jzNuFLtVJWzajg74bv15p84A1RLaWsNvh/tsJYsQSIOSIhMhbd+cI9IPDnMtvNj2
+	 Y0S8tTzu44z1N2YL9vcFY/s1AD/6NnlfKBrrUuRmcPboG28SRdZbqdhtQ8X5pUfIggA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579702;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=I/6Hlk3gthH5bWQM+M7lMQLZRsjJAupbqmmNIFFwS5E=;
+	b=gifsAZ/GmPZI9izHePNFUAgxbDtCZG8a9yMZI38AL+T5VzUy7EpUza1N3HkwFva/Xsbl
+	 rs2Ck8MfNR5BE36/lHiBX01IhHNEjTERiQbcj35nUzkhwUPec8LzS1YEgn/dDsfU9zgqv
+	 cBV3TGXach0OdS0thhHKdILegC/8UY/3Ec+LGIWihuTUDvCIifB+7fA2RqJwP8l3X/Mqc
+	 vacXJbvZ3bfoEfyHBeFIMG6MfQKzk/1RmUSCBSrPHxzP5aWcdiPSYqHY08vlDA6uRb578
+	 pTkOxj0PkhZ9CXv8mrxoklssid8qv3Ntg27FV1YEUOTuiIXzj4K1VLF17Ez+cRnyY8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="onBJ/jqQ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3BE606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:40:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C3BE606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0835D606A332;
+	Fri, 18 Dec 2026 07:41:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=sWhWg10n
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kd6KM5FJ5z1DGJIcDOu7wrIDueBH6hPXT5cWLFyWl2sjP9+WqUqxXujHnexnhs36L3216VUbbDMGeZmQMI5X8Uz3wDwUXQ/6/nm2ifmmlPhiwBWSqCqpkfvMX0iFURWAQh7eLsAVPGzzYh9lX8XAkCp8fk9FvfZs5cAYT6s3Fw7yJlq8uFH6u1TVgqlbIwfN8KTJUdkt49QoylFV09p28ibCDyWilEv+hLXUZy2PXvEC2SHQwe9G94SjSsmoiL8uuTkqqmC2sUg96yhb6hUVd2uEHJiN4Wgprygi2NAo6RfHlakS6oloq/B5bm7n6xRoYPtoelJXkfIXU8Mc4MnEhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fo3XBi06QGnBNhh3m557CZg9hsVUcHrKLvK86IOaeTE=;
- b=ynAo3CpFClQ4zfLJViRhjAJ0rmZWgYnxrp6SJ0EKwGl4KCYxW39C+ds5/K5Nypqv/vj1DwFE5gkyvCaZ9D5zK/qt6ViOwj+TP8Tynmb2605IotdxTsHp7DtUegmybZpsyhF6nqfTw9Ie8BoGrn7UOSWg3A2n9T4x/uZgeNm5KdwoB8CRO6XzXI2VB19KDmqVQV2FMwtOvCsPpLSGsSuEdHiQmeSmLHXekFPPnHajwsgBHZv1SPH4BHio++lK8lAN5FuVtIwfG/OzKwYcurwEYaSBJd2sP1k7Vmy3CaEzV18EWrNX97p69BmleSRUarEZOnQTJGgVfh3OpiEanULBxA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fo3XBi06QGnBNhh3m557CZg9hsVUcHrKLvK86IOaeTE=;
- b=sWhWg10nah247p9ozToAUXIza9iLj1wPC0y155qQn4x0XHlVcFU3iPMzbQdJ0t/KyJ+v5l6COGn/68qGwDBM6bAHVgSas8daC3W4xrroyJt+2GzsUteWIK6RFDTbhFVG4fWPsbkj+1sf+ZG1u0WrzgoMCh/qFXrPrDlhKkquZJJtyj6hjJ8Y5ZnOmTejMinbvJ5qF8TnW9bF3mS6DfgFodWtet4tVZcJ+v1ASPd7cjDipC55LPQTrGp4gU6XxHIluDYnk9U0D3DYTs5NR702TcaeLfsgP57MW8tPrWMr0bnwaksKqrItIjj5kGkx2RIJo1oGmEmcjjgSkGVSZWrkPA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by GVXPR04MB10134.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 07:40:54 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 07:40:54 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-Date: Fri, 18 Dec 2026 15:36:03 +0800
-Subject: [PATCH v2 3/4] regmap: irq: use cleanup API to simplify error
- handling
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-regmap-misc-v2-3-1ab2fc65b3ae@nxp.com>
-References: <20261218-regmap-misc-v2-0-1ab2fc65b3ae@nxp.com>
-In-Reply-To: <20261218-regmap-misc-v2-0-1ab2fc65b3ae@nxp.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
- Peng Fan <peng.fan@nxp.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: SI2PR01CA0036.apcprd01.prod.exchangelabs.com
- (2603:1096:4:192::22) To AM8PR04MB7874.eurprd04.prod.outlook.com
- (2603:10a6:20b:24d::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onBJ/jqQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC251F000D9;
+	Fri, 18 Dec 2026 07:41:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797579701;
+	bh=I/6Hlk3gthH5bWQM+M7lMQLZRsjJAupbqmmNIFFwS5E=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=onBJ/jqQvp0FyqsCf8PhIig4S125mLDzI3ZEihQiXucpwEa2ojkdQuq95346uGN2C
+	 bPwuUEO6w0ms87uytuGjISl8rTpfzrweR0GCUyVEkuWsG+HA7rBvmvmlBNtOtBk3US
+	 V8L8GY655akKL58egrb9M2ZisEBoFaDNMR4Fnv8p4eWwrNso2IPKpMbyq29owPHCZ+
+	 V8ppJvI+4fHd0VzDG7Dfp774k5LqHPf5IiVix5usv7eIrD1e0E3kGFgcvwMlanblLJ
+	 CXMt+a5MdfkznfLa3YSJxcfyo2TWF1CSz0XplfGK4CHTDYH2v+sAvNaWjt5QdXiHuU
+	 KMZk/dH2LprwQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,423 +49,267 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|GVXPR04MB10134:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f6beec0f-1846-4ec1-bc24-399fe55aa417
-request-id: e4bac21e-94b5-42c0-ab38-08df5cda3f3b
-X-MS-Office365-Filtering-Correlation-Id: e4bac21e-94b5-42c0-ab38-08df5cda3f3b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|19092799006|23010399003|366016|1800799024|22082099003|18002099003|10067099003|261026130827099003|261026121527099003|261026140227099003|261026135527099003|261022115727099003|261028144727099003|261022113327099003|261022105027099003|261021135927099003|261022075727099003|261102130727099003|261102123227099003|261021121427099003|261021123027099003|261021133027099003|261021130227099003|261009223027099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	6jMsaaMUc9mStNGFIRcxbvL/3aG3VDTTkFJzkVVh2nmNJx8NMKFdJuU4eTuMB15Emp+a5OEDJgZsQtRwQq/POMgN4IvSW9lKN/WzePBCcHIyP6Bdqq8ykYjpOb+LPOznDXNFTYoPkxkdV57pxxBSkRofW+7nsn/kVt0pE3nXMQ8LfgU+sMe5AlR5Pm/H5jrmE407GqJIIjHtJFYjeTSbBr106k4fcE/I6TB744qgKwQRcR5PB8Q9wFxsotgufX6aibZoGwprmYWcHGFRDpQYOjFaQCThRxs3UgXTYcF3SAnGuZIz6wDHztPO9gqCj4llA7ae+9E2OmgtUMjC3sgHKrq33H3HfAZHyz0Lk2WsCaFI5M7OgUzveTkh98AHQ/SSwiDr7ieopaoVbe/L8Jf4+KFKAcgKVaQbMN8EfUOYDTjYMYs/svKWgibHG1B6CbLklDC4Y2djCWv3g3E92PlJD458FmZyWbalBYDUt+8sJBgARZ1l0+ip+XPm3wYGBkF8zV1jFf69JLnu7A7UUJuO0K86ocJX9OqXHfu3FGsj545OIr05IlKAoplcq9OgMbGNsjmyukJWnx6ZXUKAvXtRs6br+uoKYvMBdNZubSOWCW7CTF53MaPlPCIxoa+z9Xl7Ou7RHzSrxv4my9HYLqo3dDj4wdqLkXwqzDa7+H+hHXQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(23010399003)(366016)(1800799024)(22082099003)(18002099003)(10067099003)(261026130827099003)(261026121527099003)(261026140227099003)(261026135527099003)(261022115727099003)(261028144727099003)(261022113327099003)(261022105027099003)(261021135927099003)(261022075727099003)(261102130727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261021133027099003)(261021130227099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?c3lnQk44ZTdiZHJPV0tiekNmanFrN3k3K1pRbGhaNXh3YnBodnlraU9rQ09j?=
- =?utf-8?B?V3oyRWNqNkN2aTYyKy93dzk3clhJTTVxS3VpWmVKSE1HL2hQa2EwSlJLdlA2?=
- =?utf-8?B?Q2tGMDRVZW1VWTQ1VHZNL1VnWnFSc3B0UkJWNUZ2M3dILytRQjI2ZEFmTzI1?=
- =?utf-8?B?ZHE4a3RwZ0RXV21KbmxNM0NFK0FLMXRmOW1HcnpMbS9Ic2YrNlFxOXo3S2J4?=
- =?utf-8?B?V29qcmk0WHhnNnNHVmxacGtSb2lKRGFxTy9rT1FxVGtVeUMwSkQyTlJPbTRW?=
- =?utf-8?B?bXVOamo3VUZZNDkrUG14d3FkRU16RU9MR0phbVNpK3VRU0o0bVg2UEhVWmRp?=
- =?utf-8?B?YlJONEN3SmlJUFl2b2ExQ214MTZ4OUtxYVlDSHBvMDZKWEpwcnd2STVGRnVJ?=
- =?utf-8?B?aUhteDdvK0hUYUJxS3VvN1RQekpQMzBUK29CRHZJejh0YjRlOUUrOHdFUS9C?=
- =?utf-8?B?eWQ0NUhJWHg5aUtHUHRHQjZEbE11QU5EOUl1VlY1MDBnZ1hJQ3NHWnA1SjBJ?=
- =?utf-8?B?Myt6MnJzZGlVaHgxdzhnVkFvNGlSMnZQK3hYWFpZYmk2MDhucFpCTTljR2Zn?=
- =?utf-8?B?dTFDU3FwbklYYUJ3QTQrRkhISmlyRFVDejdpWHZPYTVZZ1BmZlc2aDZpTXk0?=
- =?utf-8?B?WXdndE14ZUlsVG1tUEVCUG93L2czczRUYU1ITE5qc2xycDMvaGMweGlMVzhB?=
- =?utf-8?B?UUlvMTRpaHJmNXhpaGtjOURaMEFYKzV3cTJiR05iWHFUTW5nNUZhRWlOMVZE?=
- =?utf-8?B?UVJUSjcvQW5hVWJWd1hJYW9Qb2tIcDdPbklldWhzZ1YrTDhMb3VBU2RsQ1FY?=
- =?utf-8?B?SHNSdlo2RHROek1pc25NQzVWNzVicWxRNHZOSHFCMStxdjNFaWR4cEI0WmZR?=
- =?utf-8?B?RVJ4disvemZXSGRlVEpLaTM1ZGsra3UwdWZERTVQN3d3dlVWYlhuTG00dHpz?=
- =?utf-8?B?QXUxQjFYK0pzbk4xdkxHbGJNSngzVTVYY0cwYURUb1Y2WnVwd3BPUDQ3Unl6?=
- =?utf-8?B?ZDFqdjRSUTVnaGE4elhPc1JnOW43SzV4K1d6N0RxZWc0Ym1pQW1OZkR0WldL?=
- =?utf-8?B?WFdkenRtN2Y4OUhOSUR1d3VjQm05SkpRZkFlY3pTdU52Uk9HOWcrYWE5QWIy?=
- =?utf-8?B?WmNyTDhQM1pRZW5sUDRvNlFjSVh4QlR6djZMdk1qUjBqay8wZ2E1VDEzS0Vu?=
- =?utf-8?B?L29EaXpWWTE3R3lQb3JlL3RpK0pLcUozeHVjMFR5OUt3UzlqN2pNWUVwOFEv?=
- =?utf-8?B?SzRKZzJWbU9zR2cvYmNTcHJYZG9VWGlvU3ZTN0doNUFrM3VnOWJjYm9DNjJk?=
- =?utf-8?B?UytNcHcvbkIvME5zcXp5cG95bWNyUFl2WHdqajZPaE1VQ1Zla1Ywak9ITENn?=
- =?utf-8?B?TzhUaWZ5QmZ0cDdySXhQZ0xEZW5Xd1k5Y290YUdMT2tRQUNMbDRwM2VtSC9z?=
- =?utf-8?B?YmlHS0kvTmhiVXk5bTNsMVEwd2lQVDRkWlUyK1FPdkR0QWFWMk8zbTc0N3ZT?=
- =?utf-8?B?N3JodDFnbUFSUUN3UGU4VjE3YWhvSTM0WUthRHZvWTZ3emdmQUpKSExSeVpv?=
- =?utf-8?B?aUZNUU42YVA1cXQzTnFDU1ZFM2gydSsyNnVrVllLb0xidnRQbU5aTDlWZzF4?=
- =?utf-8?B?aitoamxBMllRTGJoUGRTUVlCMFU0OUJ6RHVRQ0VWbmk5cW9DTHdhaGVUUHNs?=
- =?utf-8?B?UDFKMGFIQnd5QmthSVp0QmxzUnk2UjJoUkE4UUhKNCt4TkxrUHZyZGZHbVVj?=
- =?utf-8?B?bFZaWW80SmxXYnN0NW9BU2xlNVhIWGthRGVMeDlabGlkUHVTTTZ5aURwRm4v?=
- =?utf-8?B?bXpuTHkycmJ6N1hjZGswOTJOVkxtMjJOMmZ3V0lSQzhhTUd4elBmTEFTa3dL?=
- =?utf-8?B?U2Yyd0kwMjBhb3pXRk1sbkh4aEQzeU4yVS9wNWpXSjdLZ2tIb0hKQ3VmMUoy?=
- =?utf-8?B?bXg5K0JVVllVL0hlLytUdFNvV3BJcnpqZHdKanEyLzhMamU2WDNDNjlzcElZ?=
- =?utf-8?B?QWV1SUFnWVlSVkh2V21tL0NENytpbWg3NlZIdlhpYjlZUlJTRklHMjdVd0xB?=
- =?utf-8?B?MXFHVEZNWnQ4OVlvTnFVdytTUnN2YUd6ZVQrSmd0eVlTWnJWY2t6b2JMQnpa?=
- =?utf-8?B?MnZYOUx0d2gxWjlJTXl5K3hGWmpsZnhFZkRMNm51Vlg3a0p3elRiUkFnd2ww?=
- =?utf-8?B?VHRsakF1QjhZYkJyVzM3c3p6bnhiOWIxWER6UUl4K3N1cWh2WUdUcm1XZ2tQ?=
- =?utf-8?B?TXhVbGwycytGaXY5Zlc5clIvUE5pTXlsZHJKWmxGcVdKMTYvTXV3eXliZWRv?=
- =?utf-8?B?M3h6d1NVcG8ycGx3RHcyeGdKMEZoMnRJTERXSURURXhqMndqZnQrVzVrem44?=
- =?utf-8?Q?jiLlvNYQdM9Z3pNy8pViV8kHsfWDZsIK1OHwF?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e4bac21e-94b5-42c0-ab38-08df5cda3f3b
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:40:54.4531
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rMd1OWN4n76ocOPsdyWyQMM3fjXbCEi9CbhlnY2rXYB7AKkQgGH7+7GGBnc9HAgoujtewdATlntaM5V0zX/GzvaxULbHaTRRLzYHGp97CjsjfBhwYTsO5tavErC01yGX
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10134
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 4/6] tee: optee: Register TEE devices on the
+ platform bus
+From: Sumit Garg <sumit.garg@kernel.org>
+To: Harshal Dev <harshal.dev@oss.qualcomm.com>
+Cc: Eric Biggers <ebiggers@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, 
+ Neeraj Soni <neeraj.soni@oss.qualcomm.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ Sumit Garg <sumit.garg@oss.qualcomm.com>, 
+ Selvam Sathappan Periakaruppan <selvam.periakaruppan@oss.qualcomm.com>, 
+ Basant Kumar <basantk@qti.qualcomm.com>, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org
+In-Reply-To: <20261111-ice-migrate-tee-svc-v2-4-29d19f6c92ab@oss.qualcomm.com>
+References: <20261111-ice-migrate-tee-svc-v2-0-29d19f6c92ab@oss.qualcomm.com>
+ <20261111-ice-migrate-tee-svc-v2-4-29d19f6c92ab@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 13:11:28 +0530
+Message-Id: <179757968833.13118.764308325163513742.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8416; i=sumit.garg@kernel.org;
+ h=from:subject:message-id; bh=0Lhl8tVQ0RfYwcakxGbi0FZE9OzeaBIcRg7r1Ro8dpA=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVHq/u72Ysiz5mFSIwL+TZub+H33W23Dj22J67/Uu/v
+ dz1PTe+dJSyMIhxMciKKbKkfv02bZvQv9pQqxM8MHNYmUCGMHBxCsBEmuYw/C9zn6afPOHX5fLi
+ o5H7Tj374il+efa/+2uPPbTz8HSqMVjGyNCdNMHcMdhPl3ffuytCKpm9/mlZOwU3bJz97/jslbX
+ bOjkA
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-From: Peng Fan <peng.fan@nxp.com>
+> The Qualcomm Inline Crypto Engine (ICE) driver is an independent platform
+> driver which polls on availability of a TEE interface (SCM driver) before
+> checking if the ICE secure service is supported by QTEE by querying the
+> qcom_scm_ice_available() API.
+> 
+> The TEE subsystem currently does not provide any way to notify regarding
+> the availability of a TEE interface, i.e. whether QCOMTEE or OPTEE have
+> probed. And so when migrating to the TEE subsystem via an ICE TEE client
+> driver, ICE needs to defer probe until the OPTEE ICE Pseudo TA becomes
+> available on the TEE bus. This means that for OPTEE builds without the
+> ICE PTA, the ICE driver would indefintely defer probe and the dependent
+> UFS/SDHC storage driver will fail to come online.
+> 
+> Add support for optionally registering the back-end TEE devices which
+> represent a particular TEE (say OPTEE) on the platform bus via the
+> tee_platform_device_register() API. This allows drivers which poll on
+> TEE secure interface availability to be notified even if the TEE service
+> itself is not supported.
+> 
+> Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 1d0896c4bc8f..b3458213848f 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -23017,6 +23017,7 @@ L:	linux-arm-msm@vger.kernel.org
+>  L:	linux-crypto@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/firmware/qcom/qcom_ice_tee.c
+> +F:	include/linux/firmware/qcom/qcom_ice_tee.h
+>  
+>  QUALCOMM INTERCONNECT BWMON DRIVER
+>  M:	Krzysztof Kozlowski <krzk@kernel.org>
+> diff --git a/drivers/firmware/qcom/qcom_ice_tee.c b/drivers/firmware/qcom/qcom_ice_tee.c
+> index 694aa05847f0..39f7094439d9 100644
+> --- a/drivers/firmware/qcom/qcom_ice_tee.c
+> +++ b/drivers/firmware/qcom/qcom_ice_tee.c
+> @@ -5,6 +5,7 @@
+>  
+>  #include <linux/kernel.h>
+>  #include <linux/module.h>
+> +#include <linux/platform_device.h>
+>  #include <linux/slab.h>
+>  #include <linux/tee_drv.h>
+>  #include <linux/uuid.h>
+> @@ -22,6 +23,9 @@
+>  
+>  #define TEE_NUM_PARAMS				4
+>  
+> +/* This represents the back-end OPTEE device */
+> +static struct device *__teedev;
+> +
+>  struct qcom_ice_tee_private {
+>  	struct device *dev;
+>  	struct tee_context *ctx;
+> @@ -281,6 +285,18 @@ static int qcom_ice_tee_import_key(struct device *dev,
+>  					     lt_key, lt_key_size);
+>  }
+>  
+> +bool qcom_ice_tee_is_available(void)
+> +{
+> +	/*
+> +	 * Paired with smp_load_acquire() in qcom_ice_plat_probe().
+> +	 *
+> +	 * This marks the availability of the OPTEE interface informing the
+> +	 * polling ICE driver that the platform supports a TEE.
+> +	 */
+> +	return !!smp_load_acquire(&__teedev);
+> +}
+> +EXPORT_SYMBOL_GPL(qcom_ice_tee_is_available);
+> +
+>  static bool qcom_ice_tee_has_wrapped_key_support(struct device *dev)
+>  {
+>  	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
+> @@ -398,5 +414,30 @@ static struct tee_client_driver qcom_ice_tee_driver = {
+>  
+>  module_tee_client_driver(qcom_ice_tee_driver);
+>  
+> +static int qcom_ice_plat_probe(struct platform_device *pdev)
+> +{
+> +	/* Paired with smp_load_acquire() in qcom_ice_tee_is_available() */
+> +	smp_store_release(&__teedev, &pdev->dev);
+> +	return 0;
+> +}
+> +
+> +static const struct platform_device_id qcom_ice_plat_id_table[] = {
+> +	{
+> +		.name = "optee",
+> +	},
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(platform, qcom_ice_plat_id_table);
+> +
+> +static struct platform_driver qcom_ice_plat_driver = {
+> +	.probe = qcom_ice_plat_probe,
+> +	.id_table = qcom_ice_plat_id_table,
+> +	.driver = {
+> +		.name = "qcom-ice-plat",
+> +	},
+> +};
+> +
+> +module_platform_driver(qcom_ice_plat_driver);
+> +
+>  MODULE_LICENSE("GPL");
+>  MODULE_DESCRIPTION("Qualcomm ICE TEE driver");
+> diff --git a/drivers/soc/qcom/Kconfig b/drivers/soc/qcom/Kconfig
+> index 535c8619197b..8dc75c252f52 100644
+> --- a/drivers/soc/qcom/Kconfig
+> +++ b/drivers/soc/qcom/Kconfig
+> @@ -296,6 +296,7 @@ endif
+>  config QCOM_INLINE_CRYPTO_ENGINE
+>  	tristate
+>  	select QCOM_SCM
+> +	select QCOM_ICE_TEE
+>  
+>  config QCOM_KRYO_L2_ACCESSORS
+>  	bool
+> diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
+> index 452896b1858f..4844621b7497 100644
+> --- a/drivers/soc/qcom/ice.c
+> +++ b/drivers/soc/qcom/ice.c
+> @@ -18,6 +18,7 @@
+>  #include <linux/platform_device.h>
+>  #include <linux/xarray.h>
+>  
+> +#include <linux/firmware/qcom/qcom_ice_tee.h>
+>  #include <linux/firmware/qcom/qcom_scm.h>
+>  
+>  #include <soc/qcom/ice.h>
+> @@ -132,7 +133,13 @@ static bool qcom_ice_tz_ops_registered(void)
+>  
+>  static bool qcom_ice_tz_is_available(void)
+>  {
+> -	return qcom_scm_is_available();
+> +	/*
+> +	 * Both back-ends should be available before we check for
+> +	 * qcom_ice_tz_ops_registered(), otherwise we could pre-maturely
+> +	 * assume that TZ does not provide any ICE secure interface.
+> +	 */
+> +	return (qcom_scm_is_available() & qcom_ice_tee_is_available());
+> +
+>  }
+>  
+>  static int qcom_ice_tz_invalidate_key(u32 index)
+> diff --git a/drivers/tee/optee/ffa_abi.c b/drivers/tee/optee/ffa_abi.c
+> index 702da7d98fbc..2c0065f3d9e4 100644
+> --- a/drivers/tee/optee/ffa_abi.c
+> +++ b/drivers/tee/optee/ffa_abi.c
+> @@ -1177,6 +1177,14 @@ static int optee_ffa_probe(struct ffa_device *ffa_dev)
+>  	if (rc)
+>  		goto err_unregister_devices;
+>  
+> +	/*
+> +	 * Device should only be visible on the platform bus once the
+> +	 * child devices have already been enumerated on the TEE bus.
+> +	 */
+> +	rc = tee_platform_device_register(optee->teedev, "optee");
+> +	if (rc)
+> +		goto err_unregister_devices;
+> +
+>  	INIT_WORK(&optee->rpmb_scan_bus_work, optee_bus_scan_rpmb);
+>  	optee->rpmb_intf.notifier_call = optee_rpmb_intf_rdev;
+>  	blocking_notifier_chain_register(&optee_rpmb_intf_added,
+> diff --git a/drivers/tee/optee/smc_abi.c b/drivers/tee/optee/smc_abi.c
+> index 51624443359b..85ee76173982 100644
+> --- a/drivers/tee/optee/smc_abi.c
+> +++ b/drivers/tee/optee/smc_abi.c
+> @@ -1920,6 +1920,14 @@ static int optee_probe(struct platform_device *pdev)
+>  	if (rc)
+>  		goto err_disable_shm_cache;
+>  
+> +	/*
+> +	 * Device should only be visible on the platform bus once the
+> +	 * child devices have already been enumerated on the TEE bus.
+> +	 */
+> +	rc = tee_platform_device_register(optee->teedev, "optee");
+> +	if (rc)
+> +		goto err_disable_shm_cache;
+> +
+>  	INIT_WORK(&optee->rpmb_scan_bus_work, optee_bus_scan_rpmb);
+>  	optee->rpmb_intf.notifier_call = optee_rpmb_intf_rdev;
+>  	blocking_notifier_chain_register(&optee_rpmb_intf_added,
+> diff --git a/drivers/tee/tee_core.c b/drivers/tee/tee_core.c
+> index 1aac50c7c1de..0d3c266b29c7 100644
+> --- a/drivers/tee/tee_core.c
+> +++ b/drivers/tee/tee_core.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/fs.h>
+>  #include <linux/idr.h>
+>  #include <linux/module.h>
+> +#include <linux/platform_device.h>
+>  #include <linux/overflow.h>
+>  #include <linux/slab.h>
+>  #include <linux/tee_core.h>
+> @@ -1225,6 +1226,26 @@ int tee_device_register(struct tee_device *teedev)
+>  }
+>  EXPORT_SYMBOL_GPL(tee_device_register);
+>  
+> +static void plat_tee_free(void *data)
+> +{
+> +	struct platform_device *plat_dev = data;
+> +
+> +	platform_device_unregister(plat_dev);
+> +}
+> +
+> +int tee_platform_device_register(struct tee_device *teedev, const char *teename)
 
-Convert the error unwinding in regmap_add_irq_chip_fwnode() to the
-scope-based cleanup API. A dedicated release helper unwinds a partially
-initialised regmap_irq_chip_data and is shared with regmap_del_irq_chip(),
-which also drops the duplicated free logic and all of the err_* labels.
+I agree with Eric here, registering a platform device from the TEE core just
+to signal that a TEE driver has probed isn't the right abstraction. Also,
+the OP-TEE SMC ABI platform driver is called "optee" too, so
+platform_match() will match it against this device by name.
 
-The lock and its lockdep key are initialised right after the data
-structure is allocated so the helper can always tear them down, and
-regmap_irq_create_domain() only stores the domain on success so cleanup
-never sees an ERR_PTR.
+And this approach isn't FF-A ABI compatible at all.
 
-No functional change.
+The alternative you proposed with a reserved UUID device on the TEE bus is
+also a hack, devices on the TEE bus are meant to represent services that
+clients can open sessions with.
 
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
----
- drivers/base/regmap/regmap-irq.c | 152 +++++++++++++++++++--------------------
- 1 file changed, 74 insertions(+), 78 deletions(-)
+OP-TEE enumerates the PTA based devices synchronously from optee_probe(),
+so once the OP-TEE device is bound, an ICE device missing on the TEE bus
+means the ICE PTA isn't there.
 
-diff --git a/drivers/base/regmap/regmap-irq.c b/drivers/base/regmap/regmap-irq.c
-index c8fbcdf8f168..3c9c444a84d0 100644
---- a/drivers/base/regmap/regmap-irq.c
-+++ b/drivers/base/regmap/regmap-irq.c
-@@ -663,16 +663,51 @@ static int regmap_irq_create_domain(struct fwnode_handle *fwnode, int irq_base,
- 		.host_data = d,
- 		.name_suffix = chip->domain_suffix,
- 	};
-+	struct irq_domain *domain;
- 
--	d->domain = irq_domain_instantiate(&info);
--	if (IS_ERR(d->domain)) {
-+	domain = irq_domain_instantiate(&info);
-+	if (IS_ERR(domain)) {
- 		dev_err(d->map->dev, "Failed to create IRQ domain\n");
--		return PTR_ERR(d->domain);
-+		return PTR_ERR(domain);
- 	}
- 
-+	d->domain = domain;
-+
- 	return 0;
- }
- 
-+static void regmap_irq_chip_data_release(struct regmap_irq_chip_data *d)
-+{
-+	int i;
-+
-+	if (!d)
-+		return;
-+
-+	if (d->domain)
-+		irq_domain_remove(d->domain);
-+
-+	kfree(d->type_buf);
-+	kfree(d->type_buf_def);
-+	kfree(d->wake_buf);
-+	kfree(d->mask_buf_def);
-+	kfree(d->mask_buf);
-+	kfree(d->main_status_buf);
-+	kfree(d->status_buf);
-+	kfree(d->prev_status_buf);
-+	kfree(d->status_reg_buf);
-+	if (d->config_buf) {
-+		for (i = 0; i < d->chip->num_config_bases; i++)
-+			kfree(d->config_buf[i]);
-+		kfree(d->config_buf);
-+	}
-+	mutex_destroy(&d->lock);
-+	lockdep_unregister_key(&d->lock_key);
-+	kfree(d);
-+}
-+
-+DEFINE_FREE(regmap_irq_chip_data_release, struct regmap_irq_chip_data *,
-+	    regmap_irq_chip_data_release(_T));
-+
- 
- /**
-  * regmap_add_irq_chip_fwnode() - Use standard regmap IRQ controller handling
-@@ -697,9 +732,8 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 			       const struct regmap_irq_chip *chip,
- 			       struct regmap_irq_chip_data **data)
- {
--	struct regmap_irq_chip_data *d;
- 	int i;
--	int ret = -ENOMEM;
-+	int ret;
- 	u32 reg;
- 
- 	if (chip->num_regs <= 0)
-@@ -728,51 +762,62 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 		}
- 	}
- 
--	d = kzalloc_obj(*d);
-+	struct regmap_irq_chip_data *d __free(regmap_irq_chip_data_release) =
-+		kzalloc_obj(*d);
- 	if (!d)
- 		return -ENOMEM;
- 
-+	d->chip = chip;
-+
-+	/*
-+	 * If one regmap-irq is the parent of another then we'll try
-+	 * to lock the child with the parent locked, use an explicit
-+	 * lock_key so lockdep can figure out what's going on.
-+	 */
-+	lockdep_register_key(&d->lock_key);
-+	mutex_init_with_key(&d->lock, &d->lock_key);
-+
- 	if (chip->num_main_regs) {
- 		d->main_status_buf = kzalloc_objs(*d->main_status_buf,
- 						  chip->num_main_regs);
- 
- 		if (!d->main_status_buf)
--			goto err_alloc;
-+			return -ENOMEM;
- 	}
- 
- 	d->status_buf = kzalloc_objs(*d->status_buf, chip->num_regs);
- 	if (!d->status_buf)
--		goto err_alloc;
-+		return -ENOMEM;
- 
- 	if (chip->status_is_level) {
- 		d->prev_status_buf = kzalloc_objs(*d->prev_status_buf,
- 						  chip->num_regs);
- 		if (!d->prev_status_buf)
--			goto err_alloc;
-+			return -ENOMEM;
- 	}
- 
- 	d->mask_buf = kzalloc_objs(*d->mask_buf, chip->num_regs);
- 	if (!d->mask_buf)
--		goto err_alloc;
-+		return -ENOMEM;
- 
- 	d->mask_buf_def = kzalloc_objs(*d->mask_buf_def, chip->num_regs);
- 	if (!d->mask_buf_def)
--		goto err_alloc;
-+		return -ENOMEM;
- 
- 	if (chip->wake_base) {
- 		d->wake_buf = kzalloc_objs(*d->wake_buf, chip->num_regs);
- 		if (!d->wake_buf)
--			goto err_alloc;
-+			return -ENOMEM;
- 	}
- 
- 	if (chip->type_in_mask) {
- 		d->type_buf_def = kzalloc_objs(*d->type_buf_def, chip->num_regs);
- 		if (!d->type_buf_def)
--			goto err_alloc;
-+			return -ENOMEM;
- 
- 		d->type_buf = kzalloc_objs(*d->type_buf, chip->num_regs);
- 		if (!d->type_buf)
--			goto err_alloc;
-+			return -ENOMEM;
- 	}
- 
- 	if (chip->num_config_bases && chip->num_config_regs) {
-@@ -782,13 +827,13 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 		d->config_buf = kzalloc_objs(*d->config_buf,
- 					     chip->num_config_bases);
- 		if (!d->config_buf)
--			goto err_alloc;
-+			return -ENOMEM;
- 
- 		for (i = 0; i < chip->num_config_bases; i++) {
- 			d->config_buf[i] = kzalloc_objs(**d->config_buf,
- 							chip->num_config_regs);
- 			if (!d->config_buf[i])
--				goto err_alloc;
-+				return -ENOMEM;
- 		}
- 	}
- 
-@@ -796,7 +841,6 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 	d->irq_chip.name = chip->name;
- 	d->irq = irq;
- 	d->map = map;
--	d->chip = chip;
- 	d->irq_base = irq_base;
- 
- 	if (chip->irq_reg_stride)
-@@ -814,17 +858,9 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 						  map->format.val_bytes,
- 						  GFP_KERNEL);
- 		if (!d->status_reg_buf)
--			goto err_alloc;
-+			return -ENOMEM;
- 	}
- 
--	/*
--	 * If one regmap-irq is the parent of another then we'll try
--	 * to lock the child with the parent locked, use an explicit
--	 * lock_key so lockdep can figure out what's going on.
--	 */
--	lockdep_register_key(&d->lock_key);
--	mutex_init_with_key(&d->lock, &d->lock_key);
--
- 	for (i = 0; i < chip->num_irqs; i++)
- 		d->mask_buf_def[chip->irqs[i].reg_offset / map->reg_stride]
- 			|= chip->irqs[i].mask;
-@@ -838,7 +874,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 						     d->mask_buf[i],
- 						     chip->irq_drv_data);
- 			if (ret)
--				goto err_mutex;
-+				return ret;
- 		}
- 
- 		if (chip->mask_base && !chip->handle_mask_sync) {
-@@ -849,7 +885,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 			if (ret) {
- 				dev_err(map->dev, "Failed to set masks in 0x%x: %d\n",
- 					reg, ret);
--				goto err_mutex;
-+				return ret;
- 			}
- 		}
- 
-@@ -860,7 +896,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 			if (ret) {
- 				dev_err(map->dev, "Failed to set masks in 0x%x: %d\n",
- 					reg, ret);
--				goto err_mutex;
-+				return ret;
- 			}
- 		}
- 
-@@ -877,7 +913,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 			if (ret != 0) {
- 				dev_err(map->dev, "Failed to read IRQ status: %d\n",
- 					ret);
--				goto err_mutex;
-+				return ret;
- 			}
- 		}
- 
-@@ -901,7 +937,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 			if (ret != 0) {
- 				dev_err(map->dev, "Failed to ack 0x%x: %d\n",
- 					reg, ret);
--				goto err_mutex;
-+				return ret;
- 			}
- 		}
- 	}
-@@ -923,7 +959,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 			if (ret != 0) {
- 				dev_err(map->dev, "Failed to set masks in 0x%x: %d\n",
- 					reg, ret);
--				goto err_mutex;
-+				return ret;
- 			}
- 		}
- 	}
-@@ -932,7 +968,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 	if (chip->status_is_level) {
- 		ret = read_irq_data(d);
- 		if (ret < 0)
--			goto err_mutex;
-+			return ret;
- 
- 		memcpy(d->prev_status_buf, d->status_buf,
- 		       array_size(d->chip->num_regs, sizeof(d->prev_status_buf[0])));
-@@ -940,7 +976,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 
- 	ret = regmap_irq_create_domain(fwnode, irq_base, chip, d);
- 	if (ret)
--		goto err_mutex;
-+		return ret;
- 
- 	ret = request_threaded_irq(irq, NULL, regmap_irq_thread,
- 				   irq_flags | IRQF_ONESHOT,
-@@ -948,35 +984,12 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
- 	if (ret != 0) {
- 		dev_err(map->dev, "Failed to request IRQ %d for %s: %d\n",
- 			irq, chip->name, ret);
--		goto err_domain;
-+		return ret;
- 	}
- 
--	*data = d;
-+	*data = no_free_ptr(d);
- 
- 	return 0;
--
--err_domain:
--	irq_domain_remove(d->domain);
--err_mutex:
--	mutex_destroy(&d->lock);
--	lockdep_unregister_key(&d->lock_key);
--err_alloc:
--	kfree(d->type_buf);
--	kfree(d->type_buf_def);
--	kfree(d->wake_buf);
--	kfree(d->mask_buf_def);
--	kfree(d->mask_buf);
--	kfree(d->main_status_buf);
--	kfree(d->status_buf);
--	kfree(d->prev_status_buf);
--	kfree(d->status_reg_buf);
--	if (d->config_buf) {
--		for (i = 0; i < chip->num_config_bases; i++)
--			kfree(d->config_buf[i]);
--		kfree(d->config_buf);
--	}
--	kfree(d);
--	return ret;
- }
- EXPORT_SYMBOL_GPL(regmap_add_irq_chip_fwnode);
- 
-@@ -1015,7 +1028,7 @@ EXPORT_SYMBOL_GPL(regmap_add_irq_chip);
- void regmap_del_irq_chip(int irq, struct regmap_irq_chip_data *d)
- {
- 	unsigned int virq;
--	int i, hwirq;
-+	int hwirq;
- 
- 	if (!d)
- 		return;
-@@ -1037,24 +1050,7 @@ void regmap_del_irq_chip(int irq, struct regmap_irq_chip_data *d)
- 			irq_dispose_mapping(virq);
- 	}
- 
--	irq_domain_remove(d->domain);
--	kfree(d->type_buf);
--	kfree(d->type_buf_def);
--	kfree(d->wake_buf);
--	kfree(d->mask_buf_def);
--	kfree(d->mask_buf);
--	kfree(d->main_status_buf);
--	kfree(d->status_reg_buf);
--	kfree(d->status_buf);
--	kfree(d->prev_status_buf);
--	if (d->config_buf) {
--		for (i = 0; i < d->chip->num_config_bases; i++)
--			kfree(d->config_buf[i]);
--		kfree(d->config_buf);
--	}
--	mutex_destroy(&d->lock);
--	lockdep_unregister_key(&d->lock_key);
--	kfree(d);
-+	regmap_irq_chip_data_release(d);
- }
- EXPORT_SYMBOL_GPL(regmap_del_irq_chip);
- 
+I think you should rather expose an API from TEE core to check when the
+TEE implementation device (in current case being OP-TEE) is available or
+otherwise defer probe until it is.
+
+Also, the TEE core, OP-TEE and ICE driver changes should be separate
+patches.
+
+-Sumit
 
 -- 
-2.51.0
-
+Sumit Garg <sumit.garg@kernel.org>
