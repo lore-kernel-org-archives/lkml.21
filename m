@@ -1,66 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797583436;
-	b=YFexfXypdCSJH8b0g0LEU7mP88P0KPsO06yNC7tMAZI+W6w1s0pf81aDwmc14IRlVMPv
-	 y0GLGp6CoebvZ9ZtUMzOuAExyQJta7oIlr71ABZHLirK06/ypEYpHkaSi1P6Lhuk5Gv91
-	 +InZagPZ6XvVWG6+NknSwgfV2MwSlqyj7HG/wS+GYdVCF2YiyzSusGxrcI2msLR93qymD
-	 DpVIrqITvNKbpjbvQmHk5wIZJS/LLjzSq9qwN0q4PhvS+rwAT5gVaBhSYoEi2Gr56AcLl
-	 pgXfBwVFbWFWRfqf2UkMiZqhmRirPAxTtWv8eNPxJqDL+1LnMhs/dLtDwjzcmyRaixw==
+	b=pJo5e2znkVPwcQSJEbzd2n11kiCEiF+Fi3MIYRyjwtKjgKpTvMdxHbBmjp5WmQyloMBS
+	 px+eH3BscZR0D2M/Hcfwcb77LlGJqxFhK/j3cGPkHGyceHGnU/qs0Y6PKnA5UY8tfKdQ0
+	 T2tolLa0SbBG+jFZ95RpCe0nE2RHXWIF5YtJxuLyKMxTWFmsFu7d5fUvxQc9Vj06JYqL5
+	 VsOz4VhaMCACvOae4d5rx+Wnz077Mb+fDnAAhMA+gTBlfU5s68/jiaxmgbdgR4h+UqjVP
+	 OgeWT/f6KnC+H1QFtaqfzudVRngbaCqH3+lRilLEPrFioSJOl0XE91YdCFMawqYmL0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797583436;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=d091zAbzOqkDtnVQ6AINl3szxJx8pSgsy6wZ1j7mZFk=;
-	b=HCUyiRD6HO14L7jgehRmZwVGV5xttvQoIz+nKxoIPotP7XwIDNwm3iR2yvt+iBbJ+tI1
-	 r0ZVrK8Ca5gK3/BL7gr7FfH6uf89tNQErNhbKLB4GGVoo5YLmbhwVzBN8EXDWV5xjExs2
-	 iaScnwFKFZL7yNspUeJj8bior9PvS/9NRWxJUntvqqNaRBjcU3iUABjgIdVfEl6pqlPnC
-	 ER8+/eFZJv5iFji+1gubvUh/Q4fD+YoDoYSGMsrEWadeT6ObJeXwQaiXzX6IsV1ojBog8
-	 EKTGqxMnW3sWmaK28osa9Kv+RS4sGb89WoMbfw0rU+3FLHmjAUzUCnB6E5xT0FjqFsg==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=OprJ69tOWJcy1kSI43hH5MpUH7y5nucT/QVwcSnS4jE=;
+	b=0llDWlQlYi+qwi16ztQdjtSXw68HIpNhIhxxioM6eIcenC87AnGQhR3vMyhdt5G/hVc8
+	 VeeueKKpxyRw90WqVB976vl+YsLGvN/XsLiZiC8gNUjTqy1EVYN5UL+U3VBACPJjGrEB3
+	 OpamPr+lBtqXLvVIOz0ceSD+/NEONT0aZqIC27O8SAFGLs/5XpazXOPQ9Fbjumw3/nLkq
+	 IOoZ5Wp9YPLRLK7fDshj4h2sYJvNskHT/Z+CtuEURI9qpCCvdSZoeiUyH+vIYs+i0IMrS
+	 lCW1qd4UlZuydSMcWxa3vsNif49MeZcRQB7xbWBMiugJk5yIQFaB3/8JzWtapMK60tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=FGWK1Ldn;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqmYHHAj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7586606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:43:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7586606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5063606A6B1;
+	Fri, 18 Dec 2026 08:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=FGWK1Ldn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=d091
-	zAbzOqkDtnVQ6AINl3szxJx8pSgsy6wZ1j7mZFk=; b=FGWK1LdniqxnSDR4Ge0c
-	m2NdzXEPUGQPV9M+YE7IggMCsyBWxjNnPDSGCTCk/NSmVBtpbRL1r7QLuS2TuJ/0
-	PMt2BFywFv3eFk8bDfqWySinAgyX74LVS3Hbgcw/NZeuulR0YxtDWp+7e8aV6Ru4
-	eWuAX1pSm/o/vUpTO01iWyIHQ1xh91Xe09MuMh1mpDc5XgYxNQKocr7h1OEt0Zs4
-	u6MYo4yjB85rGB6Uo7ttTmWg05Ct9rm4T5WeKaqJAWUVpDs4rdyu2nD+HpTCizAD
-	543uFVQOwfCCoQM/sIg7thz5EAozvt+FI+B2ssMOrvRG2pJBA6BhPdBZSiLag3Br
-	4A==
-Received: (qmail 221378 invoked from network); 18 Dec 2026 09:43:52 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 18 Dec 2026 09:43:52 +0100
-X-UD-Smtp-Session: l3s3148p1@mozzgeRiXswujnuQ
-Date: Fri, 18 Dec 2026 09:43:52 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Marcus Folkesson <marcus.folkesson@gmail.com>
-Cc: Michael Hennerich <michael.hennerich@analog.com>,
-	Bartosz Golaszewski <brgl@bgdev.pl>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v13 7/8] docs: i2c: i2c-topology: add section about bus
- speed
-Message-ID: <ayTySL3sl_u8J5Cj@shikoro>
-References: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
- <20261015-i2c-mux-v13-7-778a12cfe93b@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqmYHHAj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669C31F000E4;
+	Fri, 18 Dec 2026 08:43:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797583436;
+	bh=OprJ69tOWJcy1kSI43hH5MpUH7y5nucT/QVwcSnS4jE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dqmYHHAjbAgeX3RJwnETsv6Ku9BN4k20YL5JrU4etjSFdt6rxKoCS0NDyBIPxekVe
+	 cYMwLrP2OOhPBaUrT+aTFEFF13uZgye2s7plI7rUYPVb7eUMuSh3KE9I3lId7yKeiF
+	 SZEVSB/P7p0ThZzh6TugcFAuqkuCivBT5HEPpnUWWtQcI41yJjIH7ixqytM0435Rso
+	 B3KIf6T0gFh44e60d9KMFNCtpPE01i+1AGzNTk8vlXD058b0q11FVi72t91zKjnR+A
+	 20ThRoyGcM29JRGTZAGfHtXQUyeuYuWpc64TA1lbAoWou1qWhR79LTlJK5Oh+ZdJRQ
+	 mBL6tb+MDTdCg==
+Date: Fri, 18 Dec 2026 09:43:53 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Robin Murphy <robin.murphy@arm.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Georgi Djakov <djakov@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	linux-usb@vger.kernel.org, Frank Li <Frank.Li@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Radu Rendec <radu@rendec.net>, linux-phy@lists.infradead.org, 
+	Konrad Dybcio <konradybcio@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	Abel Vesa <abelvesa@kernel.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Will Deacon <will@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, iommu@lists.linux.dev, Viresh Kumar <viresh.kumar@linaro.org>, 
+	linux-crypto@vger.kernel.org, dmaengine@vger.kernel.org, Amit Kucheria <amitk@kernel.org>, 
+	linux-mmc@vger.kernel.org, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>, linux-kernel@vger.kernel.org, 
+	Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Zhang Rui <rui.zhang@intel.com>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	Bartosz Golaszewski <brgl@kernel.org>, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v2 13/22] dt-bindings: cpufreq: qcom-hw: document Camano
+ CPUFREQ Hardware
+Message-ID: <20261218-purple-finch-of-opportunity-6becf8@quoll>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-13-05cf157bf454@inferno0230.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,38 +75,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261015-i2c-mux-v13-7-778a12cfe93b@gmail.com>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-13-05cf157bf454@inferno0230.in>
 
 
-> +This is probably a bad topology ::
+On Mon, 14 Dec 2026 11:06:31 +0000, Aditya Choudhury wrote:
+> Document the CPUFREQ Hardware on the Camano SoC.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+>  Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
 
-Can't we remove 'probably'?
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-> +
-> +                     .----------. 400kHz .----------. 100kHz .--------.
-> +    .--------.400kHz |   mux-   |--------|   mux-   |--------| dev D1 |
-> +    |  root  |--+----|  locked  | 400kHz |  locked  |        '--------'
-> +    '--------'  |    |  mux M1  |--.     |  mux M2  |
-> +                |    '----------'  |     '----------'
-> +                |  .--------.      |  .--------.
-> +                '--| dev D3 |      '--| dev D2 |
-> +                   '--------'         '--------'
-> +
+Best regards,
+Krzysztof
 
-...
 
-> +Supported controllers
-> +---------------------
-> +
-> +Not all I2C controllers support setting the bus speed dynamically.
-> +At the time of writing, the following controllers have support:
-> +
-> +============================   =============================================
-> +i2c-davinci                    Supports dynamic bus speed
-> +============================   =============================================
 
-This list will be outdated soon. I'd rather add I2C_FUNC_DYNAMIC_SPEED
-so it can be even checked at runtime.
 
