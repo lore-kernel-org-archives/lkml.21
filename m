@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797636015;
-	b=Zfu1PMDo9XrEXFcWVxtPagz3Qt7Eafxzr3SEyV81wqRC2YPQAQEdCP1fihZer084LTXj
-	 rdEi6bNWxa3nMIN7lOfLVq/3WuCOxezb6kXffczpdEtt67dp3DkiWhM8xks4pqhKA9Jmw
-	 wJCtjo2OCnt4OYG30AqvHSP3ZnryF164xiz/W/i2lLx4dudLg8vBAxALqq9D7HPRHRa8u
-	 QbCOqAPbvfPO1qVtywnUsw1GohCUc+Ayxj33BBdbg+DjbYG28m9+0MYgkqwlYkKTgHdRi
-	 AxtJ7VjvmbP45/QBoasvsqXatxa27qe3W33txaOWYjKRyUBdbWE0uP3OwTZoOPm0yVA==
+	t=1797636198;
+	b=woTNPTeg4S9quJmPa6gL34uwZuO6zcxVjQG7Gi5KwRACamOLYxaPuNdQSddoprlOxW4O
+	 oZ0c/LJSKMJbdfUrh7DG/NcDAwZHOrqKHFUVQo3qTJ/swXSg2M55lDkzJeLMTOKecSZAs
+	 1cdCXwWJeIDBe4O19k8KPZKq0KZtvNYAaOIM9MtkIlKh7XY2jaKnmYc1+IBvsPc8jjagu
+	 MJ5W6cXEQeCRmXVkNqb5qA+nF+5JdeEGSOYC6Lr5kgnT4PTz879lvBx3o/b/tRpObeORf
+	 czXU8PkMe5Wv1SC28UOi3Zpp9dqGauP2kwLuVHEKBeIUicrx4x5+CbMedtvqI3jYNhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797636015;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=BooiSO+L0sG6UzQgL5LK2Ir+B3slv7YZMUNyHYDLCCs=;
-	b=ob69QfTE8Alh5r4p3tXUYR3U9rUVWplEeW0qKf1KM2nrktIZwpkiZsiXNXAah01DbLHl
-	 p69uEGG857vIoh+HQ+NwBJgPAP7RN8m7jUu0JVpDYn/s6jONLi+rE+xZqrCxGvsIxQFoi
-	 Q6oziV8xX80I0h+FuoxE3axOpfUQmyejvlDRsd49a/X3J1HMcyAyyALMjexNzkduxcYOF
-	 R9msU4K6B4M1gdh2QOeDpFjEe906hGF0SGdVTNsDInWh7aB6b99n7BV2OhCUar0g6wNl7
-	 q5CUgE3oNiboa/55MBlWePrFwnd8MewWNqkx8cetMBGKnFw9kK22f+UKyCiUHk2ttsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797636198;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=SWK5kY7U5f2OEVeBIkdmILcthFfNPRoeTEYp0BR6Lec=;
+	b=C6Dd4RgRn5AGWNqZUQ4LHFaQRJzu0m57aFCI32DxN9uf+BKOb+7IDGjcisqYyOM/VTf8
+	 WBRxImYr9zRsGlXJiKhbMXBkouIWbodLNNI8hRkSSLq2f03u7ECDIfiW2YQVH40t4OY7y
+	 ePCFiVi1A9rSpzW6ZHJo3V4BXakSccc1sLfLFWsqx5emevczX27zxV9ggoNJKv297wBbv
+	 /V5LtmiIQkWT/x+H6/cw1rKTlCpQpO1ncr6xuOpouJ/gVnuKnKd1g6HtSNhSPlRwHEg6O
+	 cm73CueGF+IAas7N/y/GpNpx7w7Awot555AY1TrFNqYCo9b9fyc20acYnEc7Hn7bA5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEkG8QEA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cQGfSdAB;
+	arc=none smtp.remote-ip=185.70.43.100
+Received: from mail-43100.protonmail.ch (mail-43100.protonmail.ch [185.70.43.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2895606A6B5;
-	Fri, 18 Dec 2026 23:20:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A24606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:23:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9A24606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEkG8QEA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ACEF1F000DA;
-	Fri, 18 Dec 2026 23:20:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797636015;
-	bh=BooiSO+L0sG6UzQgL5LK2Ir+B3slv7YZMUNyHYDLCCs=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=PEkG8QEAerVU4hQ6wwFSPDs/ymwTxJP9vuqDycFVijQbO0iYU/4LQI2IK5XqkvYWo
-	 DvCowPbVnfgaLEgCAZH9Gmzi2idkDIuiTXDWqXxZuuZwz0vsi+2JSlMg8ug/Zp0wyU
-	 4Ko9Q53pEevoXV0DPlkNdagB+MFSLgKsrjL/tn7tNijtVHFqbv+6YqGLXLzzKUOAZi
-	 YiloujelQ4nQQ2r2u7URQ8gVmWKdfjMj5zW0x/Ll+ujMJjyxO7fF95F7Pqm7c6cVI0
-	 3g51Tg/4Ciwza5ZRZ8b1fehq2V5eHpMGsxh0qBQxVmwH1Rv7+q/N8Zu82SV7RaT2Gr
-	 Ea8aN1QM7Vx3w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB1F392ED76;
-	Fri, 18 Dec 2026 23:20:15 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cQGfSdAB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797636194; x=1797895394;
+	bh=SWK5kY7U5f2OEVeBIkdmILcthFfNPRoeTEYp0BR6Lec=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=cQGfSdABuKNJooG3TOI+nVOGm6vEzZYj6xbf0EDlmAs00FwwQ7HuzuHpkjWIC4/M1
+	 rwshc65dYqrNWeNbIf2bMhONFNAlxv/N2akUucsNqV3zhWOCME+Gob1tMwI0+P9+Id
+	 I+FJtd9+LVpFvVjx3dP8ycpMO3C7FJwBfArdvbPcOa23VMwDx1PTOVs7MxJE/IqBE9
+	 d1KGhnhfp3sMlAHVat6HGTxcREC31AVnnHiB5HkQZZqdN9HZXUw02/7lH88ve9/kAH
+	 A78kv775gea9rMdS3jQD2phGZvgdkyeSoEejLZUKY22dD8WFMNhApjurHi3YLCIMy3
+	 GqrzOjAUicq8g==
+Date: Fri, 18 Dec 2026 23:23:10 +0000
+To: linux-bluetooth@vger.kernel.org
+From: Kyle Pepper <cochcoder@proton.me>
+Cc: luiz.dentz@gmail.com, artu72@gmail.com, marcel@holtmann.org, linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v8 0/2] Bluetooth: LE connection event hints and temporary interval preferences
+Message-ID: <20261218232240.784882-1-cochcoder@proton.me>
+In-Reply-To: <20261212060727.195676-1-cochcoder@proton.me>
+References: <20261210215230.929887-1-cochcoder@proton.me> <20261212060727.195676-1-cochcoder@proton.me>
+Feedback-ID: 97716137:user:proton
+X-Pm-Message-ID: 5e08526f3d50d7ffbad4bdd9102d82e8e5475b31
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,58 +64,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2 0/4] eth: mpnic: default RSS context
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179763601399.2024598.14453913456382207068.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 23:20:13 +0000
-References: <20261215-mpnic-rss-v2-0-3cf8fa0481f4@gmail.com>
-In-Reply-To: <20261215-mpnic-rss-v2-0-3cf8fa0481f4@gmail.com>
-To: Daniel Zahka <daniel.zahka@gmail.com>
-Cc: alexanderduyck@fb.com, kuba@kernel.org, kernel-team@meta.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, dimitri.daskalakis1@gmail.com,
- mohsin.bashr@gmail.com, edumazet@kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, bpf@vger.kernel.org, daskald@meta.com,
- hmohsin@meta.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
+From: Kyle Pepper <cochcoder@proton.me> Andrea Mastellone <artu72@gmail.com=
+>, Marcel Holtmann <marcel@holtmann.org>, linux-kernel@vger.kernel.org
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+This series gives userspace two controls for LE central links. A client
+can load a per-peer connection event length hint before connecting and
+set a temporary interval preference on an existing link. Neither
+operation sends an HCI update on its own.
 
-On Tue, 15 Dec 2026 03:20:59 -0800 you wrote:
-> This series hashes received frames over the active Rx queues with a
-> default RSS context. Until now the device delivered everything to Rx
-> queue 0.
-> 
-> The RSS parameters for a received frame are computed by the device's Rx
-> action metadata pipeline. A baseline set of actions is applied to all
-> frames, and then select actions can be overwritten as a result of TCAM
-> or table lookups with configurable priority. The device can store 64
-> 426b RSS keys, and a flat 2^14 entry indirection table. The action setup
-> used to implement default RSS is to have key id 0, and indir offset 0
-> and current size be applied to the default action set. Then the mask of
-> hash fields is selected by a higher priority table lookup keyed by the
-> packet type.
-> 
-> [...]
+Luiz pointed out that a hint for two ASHA links says little about what
+happens when other links or scanning compete for airtime. Andrea found
+one case on an AX210 where a keyboard link at 22.5 ms reduced delivery
+to 24 and 37 packets/s on two 20 ms ASHA links, even with 3.75 ms CE
+hints. Moving the keyboard to 20 or 40 ms restored 50 packets/s per ear
+with the hints in place. The keyboard then requested 20=E2=80=9325 ms. The
+controller picked 22.5 ms and delivery dropped again.
 
-Here is the summary with links:
-  - [net-next,v2,1/4] eth: mpnic: hash received frames over the Rx queues
-    https://git.kernel.org/netdev/net-next/c/7dc53a3b610c
-  - [net-next,v2,2/4] eth: mpnic: report per-skb Rx hashes
-    https://git.kernel.org/netdev/net-next/c/a2cee0c2ff71
-  - [net-next,v2,3/4] eth: mpnic: support configuring the RSS key and indirection table
-    https://git.kernel.org/netdev/net-next/c/70ce12a7edca
-  - [net-next,v2,4/4] eth: mpnic: support configuring the RSS hash fields
-    https://git.kernel.org/netdev/net-next/c/516f93048885
+Patch 2 lets a client prefer 20 ms for that keyboard while streaming.
+If the host accepts the 20=E2=80=9325 ms request, it sends 20=E2=80=9320 ms=
+ to the
+controller and keeps 20=E2=80=9325 ms for storage and MGMT reporting. A ran=
+ge
+that excludes the preference follows the existing path. The setting expires
+or ends on disconnect. A client can clear it at stream stop, and an
+already misaligned link still needs an ordinary connection update.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Would this be a reasonable split, with the kernel applying the
+preference before sending HCI and BlueZ choosing when and where to set
+it? The series has no BlueZ policy client. CE hints give no guarantee
+of scheduling or priority. Scan and BR/EDR coexistence and vendor LE
+ACL priority still need separate evaluation.
 
+Changes since v7:
+- Clear a CE hint during wildcard Remove Device only when its peer's LE
+  connection parameters are freed.
+- Accept interval preferences during remote feature discovery on a
+  central LE link and return Not Powered when the controller is off.
+
+GCC and Clang ASan/UBSan source fixtures reproduced these three findings
+on v7 and passed on v8. Bluetooth W=3D1 builds passed with BT_LE on and
+off. The previous MT7922 run verified hint propagation on v7. V8
+controller behavior and interval-preference coexistence remain untested.
+
+Previous RFC:
+https://lore.kernel.org/linux-bluetooth/20261212060727.195676-1-cochcoder@p=
+roton.me/
+Sashiko review:
+https://sashiko.dev/#/patchset/20261212060727.195676-1-cochcoder%40proton.m=
+e
+
+Codex revised both patches and the source fixtures in response to the
+three Sashiko findings, and drafted this cover letter and changelogs.
+
+AI assistance: gpt-6.2-sol
+
+Kyle Pepper (2):
+Bluetooth: Load per-peer LE connection event length hints
+  Bluetooth: Prefer a temporary interval in peer LE updates
+
+ include/net/bluetooth/hci_core.h | 16 ++++++
+ include/net/bluetooth/mgmt.h     | 20 +++++++
+ net/bluetooth/hci_conn.c         | 37 +++++++++++--
+ net/bluetooth/hci_core.c         | 95 ++++++++++++++++++++++++++++++++
+ net/bluetooth/hci_event.c        | 13 +++--
+ net/bluetooth/hci_sync.c         | 35 ++++++++----
+ net/bluetooth/mgmt.c             | 88 ++++++++++++++++++++++++++++-
+ 7 files changed, 281 insertions(+), 23 deletions(-)
+
+base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
 
