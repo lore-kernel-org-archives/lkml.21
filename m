@@ -1,59 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626648;
-	b=QKDEvSzuwOqwYDUl6xKOxKU+sIvjFc+Y8xtSz98hCLxpbUidGlAljdX84p9qN3N9mJU5
-	 y82RPL7jglH50AyU44LRedR9w1rp3HuHUCtEnxRbWBykptufT6ckMOnVBZDRvVaMch3Mo
-	 gq+np8paOQoQLDF8P2aTzTGUI9bGsnSHjmxqW54erkbfBzCz1gEZnAvmVoajKavhG7OnY
-	 RpLPoLXlayTbL44L6bq0hc4fVv07bejY2K9v1J7pyqLOlp9tMbZ1fvHVjwMjkR9Ohhtc7
-	 S55bnFWhB7eZS4wU7kf5eN7Nnpiea/J1Sv9wP5TKQH/rpUiQ3U4W61oBLcqsLAWT7Aw==
+	t=1797626641;
+	b=rygwvykaCdLwjH+Yu/IyirynLWR3PHHJsvqArVz4LL88dlhkiyiCIwzQsdmI+2uL/O3h
+	 iwIjLjxcGVVspxbw8m/hDAXvXuqFuofvZ6KKPADFdEUjvTaWMBrjnaa7MMQUEW/APP1PE
+	 1Khz35JbgG3P5FyPs34QW52/abMKKsDkRXGD1nEhnAobIWvpYcDHf0lqMrf6h1f352HiZ
+	 sxrNc4VfOimx2by+I51urEBA5G3v0Hnrw6MAkdSkX7NfhTCsRzExRsOblN6a/ZuC2ilY0
+	 DQyeMNC6JIsVRgP6IwPYrpUZFtctJih9DyqdaWDD5pJpG7kwKLAmDw5aWTR77+nLNxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626648;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=HQXnHIU6KllQFIsP6z+LY3V8OOzRE7y6zQYOp9KU9UU=;
-	b=TtkPbdqZ8ozdWxt9lpnDUmpGw5K56g0VjsVYSoTjOC3T8uCMzY3I74b12guKptxbe5u+
-	 awgHzZczWMdSkaDseGKQMj4R80yIXX0qwPrsMMpK5GbsphBbr5xMSqZZdxQV2lkv8m/Np
-	 4ASKJnODhqwUELrB0n/XTIqAtJozNUmJDIoRWoWQ17yg8LZYIyt6GZ7KO0y2OTLaCKk3e
-	 9OLLAPDjBtBSaactkl8IFPdoqCfizEVOxIl1zyZbI5VT7ejiQI6s/wx/j1WRZYRu6jxph
-	 iM7PfPrcKFbLL8qgx9dQogzAEu7YcxV3aZtN+AExdLqggX4BPkfoktYCaTUG28OwdZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626641;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=Mk1DD52Gim2WcVELjYjHdGmX/Pit3E6wopAhC+h+RNg=;
+	b=oWiXi7GCfdUfnUvEZgmzoJwLSGjEvK5nX5Ch2z24SuYg84E8cHM5434X/GD2TfRLo6r4
+	 SVYeHQrrpJVEXdvxcopYSFJfHKyAnZske3ITPMwouNyJ2lDSWbZHfnmwbsE2clQnOHG+T
+	 J5OsG8q4nEfd5fZLsttk4LN1g6xw8C8OYRjtUgn2211gDuMl/Dd4ENFhE8/zDclnCnbvN
+	 7P4rQw4vnBEXVeGuS6MT/2gNTmRBe1JaJHhep3fT+wQme1CgfyZbsKUTlXXF8lhe7N60r
+	 KujN+Ssr5nVTfNv7Kn0yVsw4+bqBymkESvRHEDfILGS8QOwOGiTKtoiUQ6J2xFootHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hAdIE6MI;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=cMaVR8Mt;
+	arc=none smtp.remote-ip=209.85.217.98
+Received: from mail-vs1-f98.google.com (mail-vs1-f98.google.com [209.85.217.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC5BE60A260E;
-	Fri, 18 Dec 2026 20:44:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC5BE60A260E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF23606A331
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF23606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hAdIE6MI
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 884BB4E41A34;
-	Fri, 18 Dec 2026 20:44:06 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 517F76044E;
-	Fri, 18 Dec 2026 20:44:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5FCF3103C1B92;
-	Fri, 18 Dec 2026 21:43:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797626639; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=HQXnHIU6KllQFIsP6z+LY3V8OOzRE7y6zQYOp9KU9UU=;
-	b=hAdIE6MIOs7LY77t9lYbFmVQv8JE7HwpK42/DvjbFCvqURU7KmyM8oMr7AQA79r2JAe8Be
-	rc4Phl+uAw6dP/7hetEPkRldisj+7HihBeBeY2gqWiA2086EyNXrXr61H9JzhKcIunmy1V
-	V9r96N0w7UcaQdrwwgayiHSzIFx2lYusQBKImnpeyZYNJGKmReGstJ0V1hzLWhXBeREmot
-	1M1n+UyWKOhtPeDwwB9VgRl9b8v8Xs9xXCn6xU7Pzgm8DJIauwg/WwS6rg8iZ1+xBG8pBe
-	B1UeKEvUmGanFLLfi0C1zdX2fAcaSkMFStFPik23iR5276spF65DWjEugWGb4A==
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Fri, 18 Dec 2026 21:42:56 +0100
-Subject: [PATCH 04/21] MIPS: perf: convert pmuint_rwlock to a raw spinlock
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=cMaVR8Mt
+Received: by mail-vs1-f98.google.com with SMTP id ada2fe7eead31-7d2d1b4a83aso643618137.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:44:00 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797626640; x=1798231440;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Mk1DD52Gim2WcVELjYjHdGmX/Pit3E6wopAhC+h+RNg=;
+        b=gut6EMBrcoGJrzyk/CgYkalvE/PzrrHy+sev/kPPfZLWjKpbse9x6q0Fd0KgQ80NHw
+         3QQdI9CpOn86eFw0iysld3TMyfLsqyml1R2LZ0dUj0KphQ0A88HGmaB7b5Osni0uyoPV
+         h0ZCORZ7n3WdZkL3Pv/mGZ0dH2K5/khqtW72WD1ADYDcx/laqxC/ZcTTgGApie5lEFtl
+         HDDBqnCXbfephhQ5+pVcXwCjnN+Nu/XB/ZO65KhHbuWOOPL2ozjkZ4xinkB4Y7WgAi78
+         U4X9w+gWn9YIUcUI7DgJjjk/rxS/FfUpf+XwaTobf90lZ7YdtLbjzwOXbfFo7r5qC2l0
+         QybA==
+X-Forwarded-Encrypted: i=1; AL+hErFnzhuv1rlGZYX+nmXZg7KELl95BXTbF3+3SuifD3EuMjxu4ERmH0sTP4JsVLAHONkLidscwEPXByZCKng=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpsdsbiJHD7GuP3Q47YOKb284ODQuhKWlxucifP2DBhv8KXo5N
+	HkPrf8oxiq8/3I7jMycIHw6L8dzZTcBwKwWtZWiQmtaMkCEF9RYAlwtNihAIGAeo2dPogPbB/l2
+	pr4mb98+MkHZV9TwzF0fLT3o3ZjMbgAAok02oLM2sb/dIps0/7q6QgPCyBGrhX88fYOAZqG5JOe
+	oNJxfjuzpFrsP8Uugtq0nu/HkusQ3UmBg63L2g2CawnkkV58X7RImXf6R2ArZ5iymHFNpVl+7jd
+	ee3UEgzOYmpK0pD
+X-Gm-Gg: AZFdTZdTPnO939EHvNMfsOUuL9K6J5f6mbr9vztg98iMKCYCGJIhgrbpNWNlYImiW+L
+	Cf8TH/E49xma7yx5YfwZxs0a2QazUhW3QJtNe7B92YZ5Q7jFkAzH4sRKZKsDslTspVcOL97/nQO
+	oiMV9Ll6dkcf/8Nf7HXiBlW7wfyMIK52PrnkrGLTbWzOc7LYsTmDzefs1zJ/fBkBn7JeJn9lGsX
+	jGVxfjSYxQhr/BvWiWfcsbICSV1+hAjxvdw7loId7upHg77LAp9rXUswWsldi9M4hDYfpifB5Mz
+	dOHSwq2IPpQOeJyVnG2XmN/sHjhZVqbDsdabR/oQhHAkdlZdHXkkq4aKIVwtMfXELrdsXopAsEx
+	mjSEGtjfHMw0d4m1UVZi1D45q2o0Cxe/p813vUvtXuPnD0nNrbaOhUNJcmcdTohIKreM1O20y0w
+	L/9vM0sqZMi5gqPRSFHAych9veBd8FSTwKH30FdfgOfAVKPQ==
+X-Received: by 2002:a05:6102:41a5:b0:7cd:3218:362e with SMTP id ada2fe7eead31-7dd6c3016b7mr2911201137.29.1797626639623;
+        Fri, 18 Dec 2026 12:43:59 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-9a17f0d769bsm589466241.13.2026.12.18.12.43.59
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 18 Dec 2026 12:43:59 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5fdc87a66so5524370c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:43:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797626638; x=1798231438; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Mk1DD52Gim2WcVELjYjHdGmX/Pit3E6wopAhC+h+RNg=;
+        b=cMaVR8MtL6Iwi+7jUEs29uZl9UU54PiUCATeDW0AzyMgbMX3x9HmIkHmAClBmtiYA+
+         Rg82x1Bt5dAEprnfzY3CzBbRmkQwu619qcu6E4oNN0pE9+teShrmkIFQ+N5pEnUvyBCv
+         YNeFoJsO0Ay7k+7C33FDPt4Gy0o/tui4etIiw=
+X-Forwarded-Encrypted: i=1; AL+hErG/herDamoCd6o01ydovHC5XD0N3Bs+2+fv+Lxxi4f64GhV4uJ/mkm5psq3ISnVHmTtdsMQHNwurefPvFE=@vger.kernel.org
+X-Received: by 2002:a05:701b:4519:20b0:1b3:b455:93db with SMTP id a92af1059eb24-1bc0b673e60mr5915821c88.24.1797626638478;
+        Fri, 18 Dec 2026 12:43:58 -0800 (PST)
+X-Received: by 2002:a05:701b:4519:20b0:1b3:b455:93db with SMTP id a92af1059eb24-1bc0b673e60mr5915789c88.24.1797626637773;
+        Fri, 18 Dec 2026 12:43:57 -0800 (PST)
+Received: from mail.broadcom.net ([192.19.144.250])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bf3f4d4bf2sm6803093c88.13.2026.12.18.12.43.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 12:43:57 -0800 (PST)
+From: Kamal Dasu <kamal.dasu@broadcom.com>
+To: linux-mmc@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: Kamal Dasu <kamal.dasu@broadcom.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-kernel@vger.kernel.org,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Subject: [PATCH v8 4/6] mmc: sdhci-brcmstb: Switch off the CQE for panic writes
+Date: Fri, 18 Dec 2026 15:43:38 -0500
+Message-Id: <20261218204340.226441-5-kamal.dasu@broadcom.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261218204340.226441-1-kamal.dasu@broadcom.com>
+References: <20261218204340.226441-1-kamal.dasu@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,123 +119,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-rt-mips-preempt-rt-v1-4-860f28dc63e9@bootlin.com>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Paul Burton <paulburton@kernel.org>, James Hogan <jhogan@kernel.org>, 
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>, 
- "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Kevin Cernekee <cernekee@gmail.com>, Jonas Gorski <jonas.gorski@gmail.com>, 
- John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>, 
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Wu Zhangjin <wuzhangjin@gmail.com>, 
- David Daney <ddaney@caviumnetworks.com>, 
- Atsushi Nemoto <anemo@mba.ocn.ne.jp>, Huacai Chen <chenhuacai@kernel.org>, 
- Paolo Bonzini <pbonzini@redhat.com>, Sanjay Lal <sanjayl@kymasys.com>, 
- Kevin Brodsky <kevin.brodsky@arm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Qi Zheng <qi.zheng@linux.dev>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
- kvm@vger.kernel.org, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-pmuint_rwlock is shared between the PMU interrupt handler, a reader in
-hard interrupt context (IRQF_NO_THREAD, or the timer interrupt through
-perf_irq), and the pmu_disable() callback, a writer called by the perf
-core with interrupts disabled.
+Allow panic-context writes with sdhci_host->panic_write, and set the
+CQHCI panic_disable operation to sdhci_cqe_panic_disable(), the
+counterpart of sdhci_cqe_disable() that takes no lock, so that the
+command queue engine can be switched off in panic context. Without it a
+panic write is refused while the engine is on.
 
-On PREEMPT_RT kernels, a sleeping rwlock_t is not the right lock and
-there is no raw rwlock: switch to using a raw spinlock, renamed to
-pmuint_lock.
-
-With that change, readers now fight with one another.
-
-Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+Signed-off-by: Kamal Dasu <kamal.dasu@broadcom.com>
 ---
- arch/mips/kernel/perf_event_mipsxx.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/mmc/host/sdhci-brcmstb.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/mips/kernel/perf_event_mipsxx.c b/arch/mips/kernel/perf_event_mipsxx.c
-index 196a070349b0..d4d96487cc3e 100644
---- a/arch/mips/kernel/perf_event_mipsxx.c
-+++ b/arch/mips/kernel/perf_event_mipsxx.c
-@@ -122,7 +122,7 @@ static struct mips_pmu mipspmu;
- #define CNTR_BIT_MASK(n)	(((n) == 64) ? ~0ULL : ((1ULL<<(n))-1))
+diff --git a/drivers/mmc/host/sdhci-brcmstb.c b/drivers/mmc/host/sdhci-brcmstb.c
+index 7c17a3cd6a6c..cccfe2aa5f31 100644
+--- a/drivers/mmc/host/sdhci-brcmstb.c
++++ b/drivers/mmc/host/sdhci-brcmstb.c
+@@ -330,6 +330,7 @@ static void sdhci_brcmstb_cqe_enable(struct mmc_host *mmc)
+ static const struct cqhci_host_ops sdhci_brcmstb_cqhci_ops = {
+ 	.enable         = sdhci_brcmstb_cqe_enable,
+ 	.disable        = sdhci_cqe_disable,
++	.panic_disable  = sdhci_cqe_panic_disable,
+ 	.dumpregs       = sdhci_brcmstb_dumpregs,
+ };
  
- #ifdef CONFIG_MIPS_PERF_SHARED_TC_COUNTERS
--static DEFINE_RWLOCK(pmuint_rwlock);
-+static DEFINE_RAW_SPINLOCK(pmuint_lock);
- 
- #if defined(CONFIG_CPU_BMIPS5000)
- #define vpe_id()	(cpu_has_mipsmt_pertccounters ? \
-@@ -561,7 +561,7 @@ static void mipspmu_read(struct perf_event *event)
- static void mipspmu_enable(struct pmu *pmu)
- {
- #ifdef CONFIG_MIPS_PERF_SHARED_TC_COUNTERS
--	write_unlock(&pmuint_rwlock);
-+	raw_spin_unlock(&pmuint_lock);
- #endif
- 	resume_local_counters();
- }
-@@ -571,9 +571,9 @@ static void mipspmu_enable(struct pmu *pmu)
-  * not be directly accessed across CPUs. Hence if we want to do global
-  * control, we need cross CPU calls. on_each_cpu() can help us, but we
-  * can not make sure this function is called with interrupts enabled. So
-- * here we pause local counters and then grab a rwlock and leave the
-+ * here we pause local counters and then grab a lock and leave the
-  * counters on other CPUs alone. If any counter interrupt raises while
-- * we own the write lock, simply pause local counters on that CPU and
-+ * we own the lock, simply pause local counters on that CPU and
-  * spin in the handler. Also we know we won't be switched to another
-  * CPU after pausing local counters and before grabbing the lock.
-  */
-@@ -581,7 +581,7 @@ static void mipspmu_disable(struct pmu *pmu)
- {
- 	pause_local_counters();
- #ifdef CONFIG_MIPS_PERF_SHARED_TC_COUNTERS
--	write_lock(&pmuint_rwlock);
-+	raw_spin_lock(&pmuint_lock);
- #endif
- }
- 
-@@ -1589,7 +1589,7 @@ static int mipsxx_pmu_handle_shared_irq(void)
- 	 */
- 	pause_local_counters();
- #ifdef CONFIG_MIPS_PERF_SHARED_TC_COUNTERS
--	read_lock(&pmuint_rwlock);
-+	raw_spin_lock(&pmuint_lock);
- #endif
- 
- 	regs = get_irq_regs();
-@@ -1609,7 +1609,7 @@ static int mipsxx_pmu_handle_shared_irq(void)
- 	}
- 
- #ifdef CONFIG_MIPS_PERF_SHARED_TC_COUNTERS
--	read_unlock(&pmuint_rwlock);
-+	raw_spin_unlock(&pmuint_lock);
- #endif
- 	resume_local_counters();
- 
-
+@@ -516,6 +517,7 @@ static int sdhci_brcmstb_probe(struct platform_device *pdev)
+ 	pltfm_host = sdhci_priv(host);
+ 	priv = sdhci_pltfm_priv(pltfm_host);
+ 	priv->match_priv = match->data;
++	host->panic_write = true;
+ 	if (device_property_read_bool(&pdev->dev, "supports-cqe")) {
+ 		priv->flags |= BRCMSTB_PRIV_FLAGS_HAS_CQE;
+ 		match_priv->ops->irq = sdhci_brcmstb_cqhci_irq;
 -- 
-2.56.1
+2.34.1
 
