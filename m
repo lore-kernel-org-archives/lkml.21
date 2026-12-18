@@ -1,81 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.196.243
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588572;
-	b=vdef6gq5SXndu9QCylf+Y05BAJqFAJsgxx6gBWnEWxI/5EBvsdJCJxk7wB90LaW0Bd5j
-	 3ooWjFFMJgdHCMju5SvMhots3lvL4elZqzWJpq8JLdn1rVzo/7MilNYb9DQuTLI/s0p+0
-	 Y4mpdBRj3xQWH+miyi5b6PLQ5TZxO0yrSrUCzVvg/eIfn3rkJNMZCybmNjJ7zhQqAPylS
-	 rxEZ7HWmXrvzKsN0iVk+noNG7+pi9S78AtEoKxGDQkUUvPzuAmrZYHza3rLfMguQBaeVh
-	 Hf4kU3AWURVYXrcyFC6bF0WoG28bpISY0ueo9t3DOJ6eZgQOgl2xxffzcVvcydk4Ktg==
+	t=1797588630;
+	b=quKjbu0oov6/RNeFYbsSHWBtRPyNsmoxHQYM7iVQBlGg0b3i24JQM1jtm2Ged1vEGUEK
+	 aJjn6uU9hKD5SpXAx8EvvS52Mg8OUwCeP7tbjkoWrhBwPKqkEp2bpDOlOzvE2TK6NIM0E
+	 OZaSV7NvpcqqL6SGJcv1shMmJv+weml+GiECBptmjIxBGtETNegDzkpgXMZgreLF1uUaB
+	 ANGIkOsu6hGkA+C/S5E/rkB+qkHjQI/iuAWdO/NEN+YOg9YW9BSzfwzSz7/Brvimc4sWG
+	 2RfVEjXSeFEje0mwmjtmCFMGiCZO5A55IN/3oUrxFOz9kjD1immgwv55nHuQlWKip4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588572;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
-	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
-	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
-	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
-	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
-	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
-	bh=i0RN31Sd05so7LoWBaPI73NfL1Qhjs6ayAPdnxdvFO0=;
-	b=SU3ofE9V+uMzn+xtsULxuCsp/AR3EIdu/1lIoj4BO3+tVdGX+jEFf2o4GACmngvRMPRW
-	 ZmMWVmjanPhMe3fmdtUwfnj/tarJZKgPNjG5oLZg4gMp0O2Wn0y+M1gb2OcqssJfr+0/9
-	 5z/tlntRX5uyYR/ftx1Kv7z7cRD5WMJ3Vs4/+NkvuJ8J/Q4eVEHXpJUv68tTV+Hr0847C
-	 ZfJ+Nd25mG0BgP/sfeNB3HLwce4/VaYE8Pkn8x7DXI/tJkfI9w3014l46aGrtx9x0S0YU
-	 OCjXGWRLuDFzYyCcL5Wbeby2wPmbrGu939OsYbp/TMB85xfo6KGdJ94Qclyfi+FrDfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588630;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=;
+	b=GFSkz0bwGwY2soUSQPih9WaRMZ6GyqY+nITwI2MDFH+SCjHcohQ++pJz11jtWC3v2NR5
+	 zNmDL2GSGx6Qil8DCgXpzV2ok7SOqwl7X9BpMqE/rPrX7epHbpkj5AIwFKAGruE4pDmoP
+	 Hp4S4gUj/mEGBh7HANDzDbeNSKj5g1OeiGAVwhQK83RO5vk+WT7HHJLITCdC8SKpI5Azx
+	 KOqxF8O7L0eBYGjPq/7GzPyTJH70wpcxsDrmfim3SovHiowAHsr4FP65geMNGV5shP2lU
+	 Voa6bU4ezsZmWCWDqLxQGybzzhvtZ/5JCQCazXSteWfCZhdEoxYad/ox3jc3zkV44Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=astralinux.ru;
-	spf=pass smtp.mailfrom=astralinux.ru;
-	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b="lM+/Cziz";
-	arc=none smtp.remote-ip=37.230.196.243
-Received: from mail-gw01.astralinux.ru (mail-gw01.astralinux.ru [37.230.196.243])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="zOM7xuP/";
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED263606A339;
-	Fri, 18 Dec 2026 10:09:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED263606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=astralinux.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astralinux.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6533606A32D;
+	Fri, 18 Dec 2026 10:10:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6533606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=lM+/Cziz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=astralinux.ru;
-	s=mail; t=1797588562;
-	bh=NdaF64cQtlh6cpRjyinN+a3pOHKkwTKuDvYlcLGM2Qw=;
-	h=From:To:Cc:Subject:Date:From;
-	b=lM+/CzizZqTLZeap4lKyjBU0eS4zWhr9hhTOabQBsAVkYvn8HKVesqPFANczSe137
-	 a5pICT7NqEcojJDGfZ72TjlskN6T0JH+eqlT4K4AbjcPAeYyqGR/ZUHxk3skOTY+6Y
-	 6Ab0A2nipFa+oleCzczguQEi8k5CjjsSoRYoMTiAaLHPOSDqL4QdutPCfwld17EJkE
-	 WgXBWBoReVYEfXQtq1Kbe/ktJuQdPG1KwFWnzXgjQCGqyESKU104amkvSXINpQl7E+
-	 cSSMMm8p18NuMNlnij+ulTaBqGvYfrJGycUeFxF/jbcq99H2fpU020PqnD8E9FpRL1
-	 gjKrgfUukIp+A==
-Received: from gca-sc-a-srv-ksmg01.astralinux.ru (localhost [127.0.0.1])
-	by mail-gw01.astralinux.ru (Postfix) with ESMTP id 0AA27259FC;
-	Fri, 18 Dec 2026 13:09:22 +0300 (MSK)
-Received: from mail.astralinux.ru (unknown [10.205.207.8])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail-gw01.astralinux.ru (Postfix) with ESMTPS;
-	Fri, 18 Dec 2026 13:09:19 +0300 (MSK)
-Received: from DESKTOP-D46TNHI (unknown [10.198.51.37])
-	by mail.astralinux.ru (Postfix) with ESMTPA id 4jrNfk5DB8zTW;
-	Fri, 18 Dec 2026 13:09:18 +0300 (MSK)
-From: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
-To: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: atomisp: gc2235: propagate write errors when setting exposure
-Date: Fri, 18 Dec 2026 13:08:19 +0300
-Message-ID: <20261218100820.1752-1-mdmitrichenko@astralinux.ru>
-X-Mailer: git-send-email 2.54.0.windows.1
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zOM7xuP/
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 70546C072B8;
+	Fri, 18 Dec 2026 10:10:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 76D266054E;
+	Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 87D9F103C1D10;
+	Fri, 18 Dec 2026 11:10:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797588624; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=;
+	b=zOM7xuP/RlIKIgI6guCrE2HV7zawueUrSbp0r1OaEtPSASEhkv/+1oYMR5hpkBdwE9BC6R
+	RdVvszd7qOCx6WsdcTzmcFFHAlHhurV/V74xmNoC8KXaMWVoiOrzPUOHJfA6k6kGRU58oE
+	ibOSrqqrBnxBXMA2YYxRg+TeZzIAVH0JOTdGIZueCxhsmsc11A2zEGgPP6ZwmJ0xiBYf/S
+	1D6htqiOkDrEj0OnNt2nXoViPCpW3YbBH0yJlg/oQVi6qv9SykwsbTyaMBmxBECJ0kDfOI
+	Y+e8k+SJb8AL9LHAg73gju8MYU7glIx7cMrurtr2Ltps4OwIT9eLQDW1TOruvA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: "Michael Walle" <mwalle@kernel.org>
+Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
+ <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
+ Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
+ <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
+ Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
+  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
+ <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
+ Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
+ <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
+  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
+  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
+  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
+  <linux-riscv@lists.infradead.org>,
+  <linux-stm32@st-md-mailman.stormreply.com>,
+  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
+  <linux-trace-kernel@vger.kernel.org>,
+  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> (Michael Walle's message
+	of "Fri, 18 Dec 2026 10:56:53 +0100")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
+	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Fri, 18 Dec 2026 11:10:06 +0100
+Message-ID: <87ld5mc329.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,73 +102,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-KSMG-AntiPhishing: NotDetected
-X-KSMG-AntiSpam-Auth: dkim=none
-X-KSMG-AntiSpam-Envelope-From: mdmitrichenko@astralinux.ru
-X-KSMG-AntiSpam-Info: LuaCore: 139 0.3.139 774ac3deb691ec43dc651ed21a61d7679e3f8555, {Tracking_from_domain_doesnt_match_to}, 127.0.0.199:7.1.2;astralinux.ru:7.1.1;mail.astralinux.ru:7.1.1;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1, {Tracking_test_seen_ips_negative}, {Tracking_test_seen_urls_domains_negative}, FromAlignment: s
-X-KSMG-AntiSpam-Interceptor-Info: scan successful
-X-KSMG-AntiSpam-Lua-Profiles: 208556 [Dec 18 2026]
-X-KSMG-AntiSpam-Method: none
-X-KSMG-AntiSpam-Rate: 0
-X-KSMG-AntiSpam-Status: not_detected
-X-KSMG-AntiSpam-Version: 6.1.1.29
-X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.0.7854, bases: 2026/12/18 09:06:00 #28997693
-X-KSMG-AntiVirus-Status: NotDetected, skipped
-X-KSMG-LinksScanning: NotDetected
-X-KSMG-Message-Action: skipped
-X-KSMG-Rule-ID: 1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-__gc2235_set_exposure() only returns the status of the last write
-to the pre-gain register. If either byte of the exposure or the
-global gain fails to reach the sensor, ATOMISP_IOC_S_EXPOSURE can
-still report success.
+On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
 
-Stop at the first failed register write and return its error to
-the caller.
+> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
+>>> That being said, there is another angle to this: mode bits. At the
+>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>> assuming they are only used for xip, which we don't support or ever
+>>> intent to support. *But* the jedec standard says the controller
+>>> shall tristate their output during dummy cycles, so they are not
+>>> just wait states but also a turnaround time for bidirectional signal
+>>> lines (so you don't have two drivers on one signal line). So if a
+>>> controller will tristate it's output the (conflated) mode bits might
+>>> sample as random values. Thus I think we must not conflate the mode
+>>> cycles and the dummy cycles. During mode cycles the controller has
+>>> to drive a known value on the bus; that is also what the standard
+>>> says. If you prepare such a large series, I think it makes sense to
+>>> then have both a ncycles for dummy and ncycles for the mode. For
+>>> both, buswidth and dtr should be ignored. If I read the standard
+>>> correct, it assumes the mode bit width follows the bit width of the
+>>> address phase.
+>>
+>> There are no users of those mode bits, so I didn't plan to describe use
+>> them. But if we ever have such a need, the conversion will be much
+>> easier than today. I am also not aware of any mode bits in SPI NAND at
+>> this stage.
+>
+> Even if there are no users of the mode bits, they actively has to be
+> driven as either 0 or 1. While during the dummy cycles the IO lines
+> has to be tristate. Yes, we probably don't do this today either -
+> maybe some controllers do some magic - but that doesn't mean it is
+> correct. Thus we need do distinguish between the dummy cycles and
+> the mode cycles.
 
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
+Yes, but maybe not now? I honestly don't think controllers today make
+any use of it, because it is too easy to just turn the lines tristate
+sometimes during the dummy phase. If we ever need this, we can add a
+spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
+'ncycles' in the dummy structure and fill those fields based on SPI NOR
+SFDP data.
 
-Fixes: a49d25364dfb ("staging/atomisp: Add support for the Intel IPU v2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
----
-The driver was compile-tested on x86_64 with W=1. No hardware test
-was performed.
+But at this stage I would like to spare myself the need to think about
+those other possible use cases. It's already quite complex to stop using
+bytes, bus width and DTR information everywhere without breaking all
+those controller drivers. Let's not extend this 70-patch series with a
+feature nobody uses today?
 
- drivers/staging/media/atomisp/i2c/atomisp-gc2235.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/staging/media/atomisp/i2c/atomisp-gc2235.c b/drivers/staging/media/atomisp/i2c/atomisp-gc2235.c
-index ee548c75c099..0854385130df 100644
---- a/drivers/staging/media/atomisp/i2c/atomisp-gc2235.c
-+++ b/drivers/staging/media/atomisp/i2c/atomisp-gc2235.c
-@@ -224,8 +224,13 @@ static long __gc2235_set_exposure(struct v4l2_subdev *sd, int coarse_itg,
- 
- 	ret = gc2235_write_reg(client, GC2235_8BIT,
- 			       GC2235_EXPOSURE_H, expo_coarse_h);
-+	if (ret)
-+		return ret;
-+
- 	ret = gc2235_write_reg(client, GC2235_8BIT,
- 			       GC2235_EXPOSURE_L, expo_coarse_l);
-+	if (ret)
-+		return ret;
- 
- 	if (gain <= 0x58) {
- 		gain_val = 0x40;
-@@ -240,10 +245,11 @@ static long __gc2235_set_exposure(struct v4l2_subdev *sd, int coarse_itg,
- 
- 	ret = gc2235_write_reg(client, GC2235_8BIT,
- 			       GC2235_GLOBAL_GAIN, (u8)gain_val);
--	ret = gc2235_write_reg(client, GC2235_8BIT,
--			       GC2235_PRE_GAIN, (u8)gain_val2);
-+	if (ret)
-+		return ret;
- 
--	return ret;
-+	return gc2235_write_reg(client, GC2235_8BIT,
-+				GC2235_PRE_GAIN, (u8)gain_val2);
- }
- 
- static int gc2235_set_exposure(struct v4l2_subdev *sd, int exposure,
+Thanks,
+Miqu=C3=A8l
