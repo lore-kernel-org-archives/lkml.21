@@ -1,69 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580820;
-	b=LRDRK4MSz+tazJs9nwohtFctqwf8ET0LMOtLU98VuFfg6IKbceEdKC2kW9Iq4pMcSZsv
-	 Q9/uz+pIz08QrtGVUo7XSVd3L40+yWR3jArH3hJBLGE6lIVeN750RIkGT2NhH+F2IqhE6
-	 1JoyHLmAvbOyxubtOqOR9L59M6LPBVwZvNH4gf8w3hQK9tLIslNx783+Y9zBQRy+ZPnrl
-	 44JkKEyTfzmbd+LHRjL5SVDdBlF06DjE3UbVtFhMDmXx0XoxjP7HYFKfUjKZ5yb7PkEE0
-	 T/ABjzlxUT7WhzUD7IJtmC/EvxseWrFuWHyslJU63MO1buNoVaaniE/2JJO5/58d9vg==
+	t=1797580876;
+	b=1fd+XppH6shxWwvNGuB+BOsWAUoBtOQ/o6XRZadPpoGjVomfhIaQNf2KCcgmTltWQRNM
+	 jqtBP/tcjJEpdxYks1tAkTiycNLknW5KpVIbfgGV+rklShcWkm7I9Jd/GXXZ0dN2L3K2e
+	 V9NTZMHi9m3zRv2eCt6RzSFjvJwpLzZ05Au8BIzgvUgELVniDNqx+J6qzFKD30sL23KpT
+	 Re8Z4EhogTllJP9jM99H4x2sG2+d3hIZlY++KAhGZzihiMVQkSFtK997xMjrHiF5t/L2M
+	 aCrS4410cUSPyPGK7WtAQ9H/jHvDDmmDtyqPpJDDsZNG1GMiO7L/RHtIethoHmbDmCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580820;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
-	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ShEJtiFcls3O5U10nEd7h/Iyb2+ezVa99H6md+jleVk=;
-	b=ZQOd/UNJxd6/js0Qh9XWGUrTaREDipeL4xkLJaxmmpPtoh0M7rLV7++x7vyG/VUcCDCu
-	 9oS9XixyUmk/4RGPnRBH+gSB/zntUmcCZqA3JJjR80mqkpkB91/ITJUD6dncXa/bTfbKU
-	 9nNoVojgKfapYJgmLAwmJKcxGnRpAG5t3TIouA1pBco4VR2Sl79MYpjqSrurfdjh5cN+O
-	 Sz5RUhM4Pljqmf5fFEAbJyL/rl9xIy1PEiLjpmJ0XN734hhtYs/ORoNiBMKObqf6dOVmd
-	 SCPnNqCN1ijj52JRgdTzrbPbQGB2bUlIste05KdD2FVwQfTS/J2/ZenSaX/8YMDicCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580876;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nfispAMr/5lfeYPiiC43flCwboA/E3pmrVG32VfkmhA=;
+	b=AX9JOmIiiOzphLj5Nn2RyjaLrt4gLXcvAlmMyLPwRnL2Ey/1yxs3tVzNw1tB5uMMPtAo
+	 TYRj5onP3vBOCO0o2/vXt0/4i75AONYHHE5i+/tppxoIw6CmyzOA9OB5Q3BsonMB/w23Q
+	 mk7z2YEfDi0Trc8SE7OnoL2d6reTkIiHrbPkod9noHH1wC0dcb0paLjanEV/y2clMgzoR
+	 pVmCr5GwAbpXQ3FcuIlHkOGZHkg5cLjmOq/DwK5tCNrIoP5xj90K0MoaI2E6OJTb2Egc6
+	 tIuiQytO1UbNr/hrRNy1AZ2Kn4munaeZi2LJOK+HvDsKbs041UR9SKOlX7asGgzseiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4A51606A33F;
-	Fri, 18 Dec 2026 08:00:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A51606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Message-ID:Date; bh=ShEJtiFcls3O5U10nEd7h/Iyb2+ezVa99H6md+jleVk=;
-	b=nEl/CesmscMJYFFv6zVwibV8Q6OVq4ybImCzmQP4rBSRe/Wo7MFfoifvJWpJXR
-	rZ5SpjYj702SHTy5GpcMrvrB+UREeWujuZPwjjtQBuEhTPFkczexOq4PGBS1YN0U
-	MJpPVhJ40AsSTkd1D/q6kMdxw6pe5QsJoAabAn30NpiU4=
-Received: from [127.0.0.1] (unknown [113.200.174.23])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkBGTTIJ6CRrmBwJAA--.16901S2;
-	Fri, 18 Dec 2026 16:00:09 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-    "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-    stable@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Bin Yu <byu@xidian.edu.cn>,
-    XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] scsi: arcmsr: Bound virtual target INQUIRY response copies
-Message-ID: <179758078377.15012.16508396554904449643@stu.xidian.edu.cn>
-Date: Fri, 18 Dec 2026 15:59:43 +0800
-X-CM-TRANSID:BLQMCkBGTTIJ6CRrmBwJAA--.16901S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZFW8Xr45WrW3Zw4xCw1UGFg_yoW8uryrpF
-	Zaq39akr4qya1jkw47uFWSgFy5Aas2gFy29a17t34kury5JrZ5WryUtr47XFy5t3s3X3W0
-	qr4UtF1UWF1Dt3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Gr
-	0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
-	rcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GFyl42xK82IYc2Ij64vIr41l4I
-	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
-	xVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
-	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
-	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r
-	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfU1GYLDUUUU
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQULCWsj9gGAgQAAs4
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROBnc8nr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E235B606A32E;
+	Fri, 18 Dec 2026 08:01:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROBnc8nr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ECEE1F000D9;
+	Fri, 18 Dec 2026 08:01:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797580875;
+	bh=nfispAMr/5lfeYPiiC43flCwboA/E3pmrVG32VfkmhA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ROBnc8nrLya+PTa4TEDaR46WoHz3hhTIwOD4j/hPiIoG8F2nJUgsJWh6gp+BLB5EZ
+	 qtIn2LdTonIA5qyTy8AlSndZznb+4VE+iEZ0hy2BhF++b/LJAZpgozsmtN3LT2OTJ9
+	 xFfU76Way4O9ttb335koa0hLtdoXb8SG56rzsTv1gLzCGJbma10x5RIilwZ8ZTaErB
+	 HcDeMW4xC5IbTQeszhONv0l/04yO/vC9l0sheAzeaALKIWoPYIJ97+kzKHpWYYhLFe
+	 HBcY7H9WEHM5LOp3zsikCru4Sfd9zRXclu0+w5TyKVsfN3yjsjQU7miSP7pHlA5IT2
+	 8E1/+oQICWD5g==
+Date: Fri, 18 Dec 2026 00:01:13 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 3/9] perf stat bperf cgroup: Cache leaf-to-ancestor
+ cgroup mappings per CPU
+Message-ID: <ayToSTrZ3FQAh2Xz@google.com>
+References: <20261216075243.1039370-1-irogers@google.com>
+ <20261216075243.1039370-4-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,59 +61,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216075243.1039370-4-irogers@google.com>
 
-The virtual target INQUIRY path directly maps the first scatterlist
-entry and copies the complete response without respecting the command
-buffer size. It also assumes that an entry is present.
+On Tue, Dec 15, 2026 at 11:52:37PM -0800, Ian Rogers wrote:
+> On every cgroup switch, bperf_cgroup previously walked up to
+> BPERF_CGROUP__MAX_LEVELS ancestors and performed a cgrp_idx hash lookup
+> per level.
+> 
+> Because a cgroup's parent chain is immutable and cgrp_idx is populated
+> before attaching on_cgrp_switch, add a per-CPU 2-way set-associative
+> PERCPU_ARRAY cache (cgrp_ancestors, 256..2048 sets holding 512..4096
+> leaf cgroups per CPU) mapping leaf cgroup IDs to their monitored
+> ancestor indices. On cache hits, one leaf-ID lookup and one per-CPU
+> array lookup replace the ancestor walk and hash lookups.
 
-Use the SCSI scatterlist copy helper to honor the available buffer and
-set the residual from the number of bytes copied. Initialize the response
-so all bytes passed to the helper are defined.
+I'm not sure if it's really needed.  Do you have numbers for this change
+only?  It seems to consume quite a big per-CPU memory and I don't know
+if it's a good trade-off.
 
-The data-buffer accessor conversion made the virtual INQUIRY path
-unconditionally map the first scatterlist entry.
+Thanks,
+Namhyung
 
-Fixes: deff2627cda9 ("[SCSI] arcmsr: convert to use the data buffer accessors")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/scsi/arcmsr/arcmsr_hba.c | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/scsi/arcmsr/arcmsr_hba.c b/drivers/scsi/arcmsr/arcmsr_hba.c
-index 8aa948f06cacf124c390866501facea5d5b33d83..3f75e28b64d131608c3f067f8d8510a0cea7659b 100644
---- a/drivers/scsi/arcmsr/arcmsr_hba.c
-+++ b/drivers/scsi/arcmsr/arcmsr_hba.c
-@@ -3268,9 +3268,8 @@ static void arcmsr_handle_virtual_command(struct AdapterControlBlock *acb,
- {
- 	switch (cmd->cmnd[0]) {
- 	case INQUIRY: {
--		unsigned char inqdata[36];
--		char *buffer;
--		struct scatterlist *sg;
-+		unsigned char inqdata[36] = { 0 };
-+		unsigned int copied;
- 
- 		if (cmd->device->lun) {
- 			cmd->result = (DID_TIME_OUT << 16);
-@@ -3291,12 +3290,9 @@ static void arcmsr_handle_virtual_command(struct AdapterControlBlock *acb,
- 		/* Product Identification */
- 		memcpy(&inqdata[32], "R001", 4); /* Product Revision */
- 
--		sg = scsi_sglist(cmd);
--		buffer = kmap_atomic(sg_page(sg)) + sg->offset;
--
--		memcpy(buffer, inqdata, sizeof(inqdata));
--		sg = scsi_sglist(cmd);
--		kunmap_atomic(buffer - sg->offset);
-+		copied = scsi_sg_copy_from_buffer(cmd, inqdata,
-+						  sizeof(inqdata));
-+		scsi_set_resid(cmd, scsi_bufflen(cmd) - copied);
- 
- 		scsi_done(cmd);
- 	}
--- 
-2.34.1
-
+> 
+> Using a strictly per-CPU array avoids cross-CPU locking and LRU
+> eviction races because on_cgrp_switch (IRQs disabled in
+> prepare_task_switch()) and trigger_read (preempt disabled or hardirq
+> IPI) never nest on the same CPU. Keep using
+> bpf_get_current_ancestor_cgroup_id() on cgroup v2 misses for
+> lockdown=confidentiality compatibility, checking leaf_id at each level
+> and only inserting into cgrp_ancestors from IRQ-disabled
+> on_cgrp_switch() (where perf_cgroup_attach()'s synchronous IPI under
+> cgroup_mutex prevents A->B->A task migration). Keep
+> get_cgroup_v1_ancestor_id() __noinline to prevent CO-RE hoisting, and
+> mark bperf_cgroup_count() __always_inline for the bpf-gcc verifier.
+> 
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
