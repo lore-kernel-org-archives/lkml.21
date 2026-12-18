@@ -1,112 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611031;
-	b=hzacQ0XpiaoAagYHjH3TmT7noialE+J3ZjDH3xwqSn+/yTUmp8o5wFhWvfzgUfffcHt0
-	 tmtTNq0HHJJnO7JGQrMV+tibKE8TJKHoA1dYazkVK7eJz/8PaIFGQN6yzHJcK5zuSMwAg
-	 4f5ek8r/j9tzbAwebg7AK0WHMJ1OVZEpt0caoB4AvmOFc5NTqsCn5DirNxbCrEr+G2at9
-	 gO5qe9VpPqejgJPP9qhwjKeoRhvzHV+P8eQX2v+swEPaDh/x1+AK8426GUhy7PIqrkW9p
-	 V4qeHm+s7zT+dqBxytniC4SFS9DDSzKSFFxtd7+thgoTQJbVh9y0aikrIS0rz4x2ISA==
+	t=1797611135;
+	b=v1kh5Ykshpvt2n6fKZXaSS3XYzofU5YmKupy1VfhgAbDyZXqtIT4p/cnqONZISGJT7fP
+	 plNexu9mj3D3ykn8jYxjYJfTB43/13voN58SZRT07sp1hacEM4gsGxI3Nj1vb6Q46prRk
+	 qcSaqr0TmID83sC1MHNtE7OtW7QcvT2s/PBHjEu2GDB7foEi39yxLFPgtFUo6sHQI8x64
+	 CT4RMemhYf9VIPg3hpf0YIMI/BC90Q3JWnfcMkIcc1t3bdfgYLyKDXzeBs14w7QffG9HH
+	 u2BftmGX/915WQQYkF2tMz75wof3tGrBJW6SFvJ3Fisg6eQ2XNPjZheEavOq9lBb+hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611135;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=YGfNjb/y/Hxc+pdrNYTcXjJHV7SciFasccMtmcLyh18=;
-	b=cpK8EcWn1L6MVzlJ3hW5vdfqKE9G3FNJdv4RdVrRWXcJB7Yalqd0bwJvtC6P6cB/fVCF
-	 ZXtOGwxgY9mdhOyrokpxxlNIH+sccVoh3gn1aqKQiHm4Lmzd9lurvmdGnuAn7YiQvB3tB
-	 MOKYUzJF4/8ZGqNn9gIVeNCQrs2BMEJk6f4AJNNuyeVZYSA8UVR1/jgAMVcLOXVK4Zii8
-	 TqTPQsA+JN5YEwB+F8VtUXPUUS+xlM77Tn3j4J9CWTd2l1Pvf+P6ZtiEGXBdHnggJ+9fs
-	 y+2Wkza3qn3iwmLuJf4sHsPbJN9GV/C0EnMnJ9wb2vM09ts3UcHvW73z/RQRYc0XMDg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HP/+Y4SYpAcDinRVie34uZdo5zoK1GXlojTMlKKTdiQ=;
+	b=pWbDbceXwWfJrUZ7BVR+yNH8q5Ogava+Ki1VeBxTTPRiybpdP3u2Yvh5PARZSubgWhac
+	 GByjmth3OQRsDcyFH8n2c0rXdUCXJQ8vpnpoH4h8POAZLu2BlATZQYf71oedjgMRiU/Zq
+	 P+Ww+pU+CzON1WKV4UIlsXQC0jXM5+poCczRsXY0x0fY4ZKEWS8kYqyLluAMz9e7ue7cU
+	 kayk0wQZK4K97fw8TRFNRgr72Df8nN4PZWbJyc3Dhjk/N02B3IePPwfPLAWUQ8vQKr0YM
+	 k605ikf9d/tezLsqUve8UsY7ZYNX08YuvjxcTpwQVKsfAz69wmxh14MlU02wkrA9AoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="L8WDMOE/";
-	arc=none smtp.remote-ip=209.85.221.179
-Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INgC0nbJ;
+	arc=none smtp.remote-ip=209.85.208.178
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C07606A6AB
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:23:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C07606A6AB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66157606A689
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:25:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66157606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L8WDMOE/
-Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f1cecbcc5dso165923e0c.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:23:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INgC0nbJ
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b008db1662so9354321fa.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:25:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797611030; x=1798215830; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YGfNjb/y/Hxc+pdrNYTcXjJHV7SciFasccMtmcLyh18=;
-        b=L8WDMOE/2xt2WYW+WAQZLdHNmgVtdvNEJb5ISm0Kjs+2pwoautqRXbelsoSlIl4iTl
-         efPwbiROk7fDC8mv21Jz04203ClLSSEOUNNysiI5SAY0CRz5HkqANVQBXx7nM4Q0RXny
-         2iXRCfSUSF6iM5a4PLPYUr0PLYbISXH2V+jBBpbugj3HQ5VY8+eJHZo6QYkob3YMj0RI
-         h3EUmjPHrBAvlfZeBg604mpoGqOEOBNKVGBJKNPPjvu4ztXrQUGwrgBI59AJFv9+t2Zx
-         MJOwsLEMQEqfcUhXD41iDUuONx6E3fxiA+dT18lnApZAsyWBi8VKkK63057jgukD2x99
-         Mucw==
+        d=gmail.com; s=20260707; t=1797611132; x=1798215932; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HP/+Y4SYpAcDinRVie34uZdo5zoK1GXlojTMlKKTdiQ=;
+        b=INgC0nbJhveY01zCgnVvFP5JYFUnsIfV8Mi2lTFXPYRBXLNMTvz9HJWblWN4mrtyB5
+         jmwPJULB5o9wFeqvtiYgG+KN5TwVSiPj3YmKqpqcBg/GZDzSNrfsqiZm4VnO/zy7J6ht
+         u6EebNPeKIaamrl7wCkBQQZClG0QskMQOblqF7uSIccxzngsA3PilVk54JiEFpNJuBng
+         k+8xLmJrj+pbdosV6ZQTMEe0UR4jWaMSWi3uUCnpkyScVe2VuBsPUKgW3GjLDAmZxHZ/
+         OQ0oJ9o11fVqfjJPlTrwx9zZWpvHU9n8V4gS25P68Xubn0QbbgTCPXrrWDK1Gt576QxT
+         P5vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797611030; x=1798215830;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YGfNjb/y/Hxc+pdrNYTcXjJHV7SciFasccMtmcLyh18=;
-        b=ACLw9VJxmy2b6wN9RlnmxMhO3HHdrMJYM7V/2OWN1D/hX7z0xt6bH8MzcTOu19fVt6
-         Jqv+D9IdOFLlWGgUxv7DBGIf+7VwrRfk25Ns/0fM2It88+CI4FKpYL5TlF6S2ELH1ezH
-         JEhR7/68SDIF0ffT+aHXhSTVypKO6a4kcoYSBQHXt45Lla4tW8tbz/W8SucJsDPTNY4H
-         MKB85JEiFw9ebaGy/DmPwI4YbDDqNkDHy3YTASpf8htjdELwHY9LyoaGlphpfZ9LxgAh
-         eAmGdJPEkHGUYGsXOef9oq8xmrY827+kDmYRQzo+IdTqxiJpLxOwQHnwJxW1DWhvI5Y7
-         4TCQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVL8CohOjerUsKA9YKAk+rCDQbLLo8iF6dW1VUhQkyDHUmcsoT+AkrMtvRqJlbCmbYUvBkxpZlKTxGmFE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGf4u2dyxwHJmqchc0KyWqtUjiH5tP7AmuqZFZ8XjiyzWG22Zpf
-	kZS/Nj2/74ZxKIVgQBJr36WhNxKf1REgpjTL8p1ddVN/DrHTJ8RIc7+O
-X-Gm-Gg: AZFdTZdBIIqO5mOSK9SLr8eBQ6tGxX/fVeh6ntJuvWljJQ5MLSnhAjZ8UQ0FSQgwdJo
-	DSFF5kLuwMs3dJh60P12uMzCWY8rngs1vyopOezlZmAXaz4btzzsUMJ72Ut/Qgl/LAdh21JA6xN
-	Yq4tER4t64DCU6+g5DEhGs3tjhWZmooM95GEZ81ekcxI01KHZGk0FucQ08yyStWl54hGEGx4kEW
-	csAfgM4CPLUkLLS1NtMMdxuT1hkmEBOSZ1mUprtoB+dddGLpq1AhF8dRorwMBL0yAH+X9rugcql
-	ouKG8Fs4eQKuqZIxJDkRtb6D/UZjAKRo27cXkWU8EHYuTxN6Z/fpkPH3/4j58ZJn/eSHHhW3oCm
-	tZRnflxX0iRRSnukeB5TeotjVHdEknvxpiEWQNPEdNyl4sKQbwKV+7kRf+tUa+N8vLCGic8Msye
-	4I3+TWwtP4YZmzTI07yDlOE2J6XvkYkzaqhG2MCsFoWslSyNxafP/8Z7TWP1ttOh6EFRO18HjxS
-	ik0Dp9QFsUJi/ez6u8P/RStgSmq3DnuBf3VpCnCsZOetIZQ1xZ15L6DgSqTZ9pjbhL0IEhdBsKj
-	fRvxsw+AEG4YNNtrtrTQsGskNIjCCrz0pUJEASUftGTjrLc1OgJLOVr7Kxx2Y1PEyK7+6ICD7YL
-	b7ebJGmG2UFt1B2ybyN7zeBi2RY1ssLBN9tF/xFzOxBsWfO7I3VCIJpA=
-X-Received: by 2002:a05:6122:1286:b0:5f1:c972:5f4e with SMTP id 71dfb90a1353d-5f1c9725f51mr1168117e0c.23.1797611029794;
-        Fri, 18 Dec 2026 08:23:49 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1cc2e90a3sm704864e0c.0.2026.12.18.08.23.49
+        d=1e100.net; s=20260707; t=1797611132; x=1798215932;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HP/+Y4SYpAcDinRVie34uZdo5zoK1GXlojTMlKKTdiQ=;
+        b=unmQ8jlg65yFCC0kASjknltPR4PoGy5TbQqszvwNUSEShoMZkC6LXHFQQibj+fXOya
+         MzoQTYdzIv/0CwnoZcZ+k1CjcGKVV3HcTn/N1DzWDoOLyz625hv/jHDcnr2Tpg1gR1ou
+         qtS6OcQP0yma9qflcoUQW0gbk7H/fqncog+q9ZHpwUjYSJQUDrSCjkNDt4bAvddxCKIY
+         cPFNJ7qzJTXaqw/2isykcSv14qTkZIhnjdnKiDhj9tg23ro674ajyEKoMnYEatN+uyA6
+         zfzIaw29VvcmUfFaA8Sn1eHNcwiG1kgNFN/wGkvO1OMnTUOiKxZEAhJTWKV286pDw9Wk
+         ANbQ==
+X-Forwarded-Encrypted: i=1; AL+hErE+Vbaf/itpIVxlWZaR8vApdXHezmh5OaBVLzw3q0nP1VdaG1ezjjRyEnqi422VZk9i7C+mLPsm4w/+PGY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbb3f7MPlP28VOMcvZkFgWyMqP3W4PpLQ7K6USr96NRCALGlzs
+	Rv899NfpsGRs3XZkMidYDP3LcGmfyIpnakGCCpI+JFwR13rWv62QjSHE
+X-Gm-Gg: AZFdTZdo3fCZau5Z/EfTXdwDNB5PKFmzvFxDcIQAw+fEt5EJ6mswMriX1PnCisYFTuk
+	wi1Xy5iHk6cixb/3p7bRL3CsejTn7y7JWpQPJz0ZFGdHV0NEyXoFRhfY0isBGJpv4N3A6/yd3TE
+	INNXqUssfG6RUkkrB1u9jO9QWXAUwUaQlbdMLac0cN++K7NLSvgzPk0h4b1dd4Yfh7W1HqIe0oR
+	LH+PvXQE5ebJcS0o9SIaLxScOhCbgwRwOQQXkmtcMBcz3tOmV4Mdbi9ek4f9/DikFYofQRrgUc7
+	IvXyhXhhfdJlDYBhI/kiK992bCe/rve8bzT7QxXWBbTMMCI3EiOKa21VgP1u5OXtNifd7RIv1wK
+	xkmOA+xo7zGMOTzJF+sUkM0n4AUk2vih2vKl054ZI/X7GPqkrAnc0xfuonzVUlHjf7/tH5vCOof
+	iXrAFSVU3lOGoX55k0fad86k/YNbhwAtmvqikqs1YzzrbGvatY23fZDOjpinS+q5SCEKQg7u+Bw
+	yV0r/nAbXLMKLNWup9F3CdJKBuZqsk0REfki6SZDQIHJ2d2Za+59J3xZ+ikKtvzljWmLpMLlu+L
+	Nfcq9nXhv+EBgtzX9CYPl2/1GD5N1gw1pSQO0P4/mJ3qapPGU0MM1+TuyDWcvFNZY5c5E/tW3nn
+	wnnL7LU94asC4FB4rJ9iFsqYQrwGdTNE=
+X-Received: by 2002:a05:651c:421c:b0:3b9:9d49:d77b with SMTP id 38308e7fff4ca-3bddc876134mr1262551fa.2.1797611131280;
+        Fri, 18 Dec 2026 08:25:31 -0800 (PST)
+Received: from xeon ([188.163.112.69])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bb82c1183bsm12371331fa.24.2026.12.18.08.25.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:23:49 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 08:23:47 -0800
-Message-Id: <DNNZXDNUC1BF.HHNHER7BQFBM@gmail.com>
-Cc: <kernel-team@android.com>, <linux-kernel@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <bpf@vger.kernel.org>, <linux-modules@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH v5 0/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME and
- KALLSYMS_QUERY_BY_ADDR ioctls
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Christian Brauner" <brauner@kernel.org>, "Jonathan Corbet"
- <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
- <rdunlap@infradead.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
- Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
- "Luis Chamberlain" <mcgrof@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>,
- "Daniel Gomez" <da.gomez@kernel.org>, "Sami Tolvanen"
- <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, "Samuel Wu"
- <wusamuel@google.com>
-In-Reply-To: <20261218-imstande-beiwohnen-entnimmt-732463346627@brauner>
-References: <20261211013215.2443888-10-wusamuel@google.com> <20261218-imstande-beiwohnen-entnimmt-732463346627@brauner>
-Content-Transfer-Encoding: 8bit
+        Fri, 18 Dec 2026 08:25:28 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v12 00/13] drm/tegra: Add support for Tegra20/Tegra30 8-bit CPU interface
+Date: Fri, 18 Dec 2026 18:24:54 +0200
+Message-ID: <20261218162507.144870-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,11 +110,223 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 11:14 AM Christian Brauner <brauner@kernel.org> wrote:
-> [3/8] bpf: Add bpf_kallsyms_query_name()
->       https://git.kernel.org/vfs/vfs/c/be3b1d4466a6
+The display controller in Tegra20/30 SoCs features an 8-bit SPI interface
+that closely resembles the MIPI DBI Type B protocol and is referred to as
+'8-bit CPU'.
 
-FYI there is a conflict with Emil's
-commit eb7f20bd44b7 ("bpf: Speed up kallsyms dumps") in bpf-next.
-It's one trivial hunk in include/linux/filter.h.
+Add MIPI DBI bus support along with 2 DBI Type B panels used in
+LG Optimus 2X which work with the 8-bit CPU interface.
+
+Convert rgb, dsi, hdmi and sor to use atomic versions of
+drm_encoder_helper_funcs needed for bridge state requesting.
+Refactor and expand DC header. Add DC parametrization options
+needed for fine tuning by bridges. Make panel parsing by
+tegra_output_probe() optional and document optional DSI port. 
+Add 8-bit CPU interface in form of a bridge linking to RGB port.
+
+---
+Changes in v2:
+- convert enums in the dc header into definitions list
+- add check in RGB if bridge_state is not NULL, if yes, use default flags
+- inverted FLAG_PIXDATA_SAMPLE flag setup logic since default value is set to
+  be on NEGEDGE while v1 set default to be on POSEDGE
+- 8bit-cpu schema renamed to dbi, removed compaible and set as DC child
+- expanded list of required properties
+- 8bit-cpu bridge remodelled into dbi interface as DC child
+- improve gpio handling
+- rework attach to get drvdata from parent
+- add panel supplies description
+- split panel driver into per-panel drivers
+- get DBI interface from the patent directly
+
+I have deliberately left GPIO parsing from device tree since it seems to
+be the most convenient and mainstream method of working with GPIOs.
+
+Changes in v3:
+- rgb: fix default bus_flags to match original behavior
+- dbi-schema: remove compatible from required props
+  remove dc@54200000 wrapper from example
+  restrict dbi nodes for tegra20/tegra30 only
+- dbi: remove unused idx from tegra_dbi_priv
+  wrap dbi registration in dc with devm_add_action_or_reset()
+  separate dbi into separate object
+  export tegra_dc_commit() and trace_dc_readl()/dc_readl()
+
+Changes in v4:
+- reorder patches to avoid errors on checking dbi schema
+- dbi schema renamed to nvidia,tegra20-dbi for consistency
+- fix DC_DISP_V_PULSE0_POSITION_* > DC_DISP_V_PULSE1_POSITION_*
+- add MODULE_ALIAS
+- swap width and height in panels
+- dropped use of init-sequence and gpios
+- dbi driver reworked to use only DC to operate pins
+
+Changes in v5:
+- added commit modelling DBI bus (suggested by Mikko Perttunen)
+- hitachi and lg panels converted to mipi_dbi_driver
+- dc header refactored and completed
+- added commit documenting DSI controller port
+- added commit which converts drm_encoder_helper_funcs to use atomic
+  enable/disable
+- added commit which makes panel parsing in tegra_output_probe() optional
+- dbi command/data converted to enum
+- dc com pins are now backed up into drivers private structure
+- magic numbers replaced with pin defines
+- dropped tegra_dc_readl() from tegra_dbi_pin_set
+- tegra_dbi_pin_set() accepts boolean third argument
+- tegra_dbi_write() second argument converted to use tegra_dbi_dc_signal enum
+- used field_get() to extract pin value
+- extended comment regarding init sequence
+- nvidia,index > generic reg property
+- adjusted tegra_dbi_atomic_enable() to properly handle shadowed registers
+- switched to use of_drm_get_bridge_by_endpoint() since panels are auto-wrapped
+  into bridge now
+- added support for mipi_dbi_host_ops
+- added resource managed helper to register DBI device and provided to DC via
+  header
+- dbi.o built with all other tegra drm files
+
+Changes in v6:
+- improved descriptions of new framework
+- mipi dbi bus commit authorship was changed with Mikko's permission
+- panel commits swapped with mipi dbi panel conversion commits
+- fixed tegra_output_probe() for hdmi
+- added CONFIG_DRM_MIPI_DBI select into CONFIG_DRM_TEGRA
+- devm_drm_bridge_add() moved into bridge probe to avoid possible issues with
+  deferred panel probing
+- setting LDC pin to V Pulse 1 moved before GPIO pin reconfiguration
+- DC_CMD_STATE_ACCESS is set to read and write in tegra_dbi_atomic_disable()
+- platform_driver_register() does not error out if driver is registered
+
+Changes in v7:
+- reduce changes in the panels when converting to mipi dbi
+- dropped of_node_get() in devm_mipi_dbi_device_register
+- remove enable()/disable() operations and add prep prev bridge flag
+- drop add DC header changes, add only strictly needed by the dbi
+- dropped tegra_dbi_iface and reg_entry enums
+- dropped reg from struct tegra_dbi_priv, com_pin_backup converted to u32
+- interface dropped from struct tegra_dbi_interface and init call added
+- BIT macro converted to PIN_UNMASK in the tegra_dbi_pin_set()
+- init functions and tegra_dbi_interface structure moved before probe
+- tegra_dbi_atomic_enable() split into pre_enable() and enable() phases
+  to squeeze interface into existing framework
+- DC_CMD_STATE_ACCESS and setting active true moved into init functions
+- reg reading moved before bridge allocation
+- reg renamed to nvidia,interface
+
+Changes in v8:
+- return of_node_get() in devm_mipi_dbi_device_register
+- add mipi_dbi_write_buffer_multi() and mipi_dbi_write_seq_multi()
+- remove return doc from void function
+- replace disable() removal in panel with mipi_dbi_write_seq_multi() conversion
+- removed of_node_get() in tegra_dc_dbi_probe() for dbi node
+- switch to drm_bridge_clear_and_put() in tegra_dbi_host_detach()
+- add check if DC is idle before reconfiguring pins
+- restored original tegra_dbi_atomic_disable() operation from v5
+
+Changes in v9:
+- store dbi node pointed in the driver's private structure
+- add tegra_dbi_stop_dc() helper
+- clarify "Set LDC pin to V Pulse 1" comment
+- add check for next_bridge != NULL in enable and disable 
+- add probe, remove and shutdown directly into mipi_dbi_device_pm_ops
+- removed match and uevent wrappers
+- fixed function documentation
+- switched to imroved PIN macros (suggested by Mikko Perttunen)
+- switched encoder->crtc into conn_state->crtc
+- switched struct tegra_dbi_pin to plain u32
+- added unified tegra_dbi_init_interface()
+- added and documented nvidia,contiguous-rgb-pins property
+
+Changes in v10:
+- added driver check into mipi_dbi_bus_shutdown()
+- switched to PIN_VALUE_BIT and PIN_UNMASK_BIT macros
+- fixed drm helpers in encoder_disable calls of dsi, hdmi and sor
+- DISP_ALIGNMENT configuration moved into DBI bridge
+- added bus flag checks into rgb atomic_check()
+- in dbi base_color_size and disp_data_alignment are determined in
+  the attach callback based on bus_width
+- dropped nvidia,contiguous-rgb-pins property
+
+Changes in v11:
+- tegra_dsi_get_state() dropped, tegra_dsi_state is passed directly to
+  tegra_dsi_configure() with co-responding adjustments
+- fixed mixing of clock and data polarity
+- tegra_dc_stop() and tegra_dc_wait_idle() add to dc.h
+- tegra_dbi_stop_dc() dropped
+- disp_data_alignment hardcoded to LSB for DBI
+- move BASE_COLOR configuration into RGB
+- documented port property of RGB
+
+Changes in v12:
+- drm_mipi_dbi_bus separated into its own Kconfig
+- improved documentation and commit descriptions
+- fixed mipi_dbi_write_buffer_multi() export
+- fixed mipi_dbi_write_buffer_multi() error logging
+- fixed possible panel->enable = false skipping
+- fixed function count of DC_COM_PIN_OUTPUT_SELECT() registers
+- dropped media-bus-format header from rgb
+- added timings->input_bus_flags fallback for bus_flags
+- set TEGRA_DEFAULT_BUS_WIDTH to 18
+- placed base_color_size parsing before tegra_output_probe()
+- switched cs and rw pins sequence in tegra_dbi_write()
+- removed bridge->type overwriting
+- added fix to avoid glitching active-low cs_pin and rw_pin
+  in tegra_dbi_init_interface()
+- tegra_dc_commit() set at the end of tegra_dbi_atomic_enable()
+- removed tegra_dbi_mode_valid() since there is no documentation
+  on actual limits
+- switched to -ENODEV return in tegra_dbi_probe() if dbi or
+  panel are not configured. DC does not treat -ENODEV as error
+  failing DC init and probe.
+---
+
+Svyatoslav Ryhel (13):
+  drm: Add MIPI DBI bus support for MIPI DBI Type A and B
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to use MIPI DBI bus
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to
+    mipi_dbi_write_seq_multi()
+  drm/panel: panel-lg-lh400wv3: Convert to use MIPI DBI bus
+  drm/panel: panel-lg-lh400wv3: Convert to mipi_dbi_write_seq_multi()
+  drm/tegra: dc: Add elements required by Tegra MIPI DBI
+  dt-bindings: display: tegra: Document Tegra20 DSI port
+  dt-bindings: display: tegra: Document Tegra20 RGB port
+  drm/tegra: output: Make panel parsing configurable
+  drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
+  drm/tegra: rgb: Parameterize configuration based on bus flags and bus
+    width
+  dt-bindings: display: tegra: Document 8-bit CPU parallel interface
+  drm/tegra: Add support for 8-bit CPU interface
+
+ .../display/tegra/nvidia,tegra20-dbi.yaml     |  97 ++++
+ .../display/tegra/nvidia,tegra20-dc.yaml      |  29 +
+ .../display/tegra/nvidia,tegra20-dsi.yaml     |   6 +
+ drivers/gpu/drm/Kconfig                       |   7 +
+ drivers/gpu/drm/Makefile                      |   1 +
+ drivers/gpu/drm/drm_mipi_dbi_bus.c            | 272 ++++++++++
+ drivers/gpu/drm/panel/Kconfig                 |   4 +-
+ .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 239 ++++-----
+ drivers/gpu/drm/panel/panel-lg-lh400wv3.c     | 119 ++---
+ drivers/gpu/drm/tegra/Kconfig                 |   2 +
+ drivers/gpu/drm/tegra/Makefile                |   1 +
+ drivers/gpu/drm/tegra/dbi.c                   | 500 ++++++++++++++++++
+ drivers/gpu/drm/tegra/dc.c                    |   8 +-
+ drivers/gpu/drm/tegra/dc.h                    | 131 ++++-
+ drivers/gpu/drm/tegra/drm.h                   |   2 +-
+ drivers/gpu/drm/tegra/dsi.c                   |  54 +-
+ drivers/gpu/drm/tegra/hdmi.c                  |  33 +-
+ drivers/gpu/drm/tegra/output.c                |  52 +-
+ drivers/gpu/drm/tegra/rgb.c                   |  96 +++-
+ drivers/gpu/drm/tegra/sor.c                   |  64 ++-
+ include/drm/drm_mipi_dbi_bus.h                | 150 ++++++
+ 21 files changed, 1575 insertions(+), 292 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+ create mode 100644 drivers/gpu/drm/drm_mipi_dbi_bus.c
+ create mode 100644 drivers/gpu/drm/tegra/dbi.c
+ create mode 100644 include/drm/drm_mipi_dbi_bus.h
+
+-- 
+2.53.0
+
