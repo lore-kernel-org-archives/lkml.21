@@ -1,79 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797637294;
-	b=mWmOVbgdDZZqxn97viCytGLhqpuu8zzkXvhqZNTk8H2yMcxKW6FCXDBjM5sbSQFHmRTM
-	 AARIhkGLxy5C3Ihq26bAvU6M+ge6mjt6s8oW09/EjGh2pRXZN8FZ64b7Fkqh4lNWoxHEa
-	 9RJ3GppAtWDBWknTvCP93N/Jj2kcqp46PDIgYup20FI5qCl6+41vB1ePIOzNMbDDBP2b8
-	 6t5i2PsRh9Euer0FEL/ru+4M4zza/isO+iVzQYyZlCjT9xNprq9/upwD46pqJug+R8BBt
-	 tFhbgH6s8B7oUZKbyFR+anCkU0RkDUvmXmwm1E74TDUJoKG1BPKrK5Ggnmy6HT5gfsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637294;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pbN9A61qos4EUNLC5sZQbSpHHoiCvp9jt+94YX+Sg8w=;
-	b=SQkTDaB36qvKo4YpbtJbVmq7piaeAX1dXKvb58mbo3LHBml18M2okm0PAzzFKcwJD0NI
-	 FSmdiV0nmFPth1AZhgqgAVYMWg4ZRPvZTmuqaJpfWqF68PFXXIFNGQvHB5YuEd7RoMdZ5
-	 f6zHqCBpimSfzpk68Y6BCZm+ylmYEzdWmSIhfMmqJxAI73FI799LMkxBohYFQivB/Inq/
-	 Un30fzaH/Sp5eYpPjd3rSQff86DVoAl+VYjUZvtTBBt4XGTvOlKLf1itlYUEsfygjzNbF
-	 m0kpAwu5HS6A7mrsU7LwC5nfmXM31hrTU647okRIMF43TjOFFRp5TrfVYEnDMVhD7Yw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqxjUV9u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAA5606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:41:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqxjUV9u
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797637294;
-	b=zmiADhgNF5YJ025IRHxDRGZtmHbIlhSxLngo+9EJUbEDjsTGduDWAPWKqVkPRMcOl4Ni
-	 qk9fyguV0kW+tMKuB5YkoQNexh6uPNArveGA+nbFtoZ3YNcUGLncRprVB6o+bIfxA5LzC
-	 jjYyN2zRRN5GGNj4mWSXe1J/QlIbvberdavYEtDSRUUJG3a5uAo7CkBMibCFM6F0Q5A0H
-	 EdA5zlw9rG1qaID6qsa4FMIT1K65NYQYQ5h7PylXDAE/rM9C4BDNkmc0t3fVboEjjMRaz
-	 FSGTx22ZN8c7Xm4oKtzitIObLoaUDwk89qBb/2Rf6Mpxy+93sCcfRTMw32Q2mwuSVzA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797637294;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pbN9A61qos4EUNLC5sZQbSpHHoiCvp9jt+94YX+Sg8w=;
-	b=hO48tZv0wEIddgihGTIVFAVDT/r3hg98Vtqo76oS4ureocz4yPyFCQ2xxrEhWywNCsYA
-	 yMcG2IrdBIqRlgbg3uShdCj9eP80npZ0T7jAvAtvdvl2eRbOeM0/oRkytcqNWXgsb+cKq
-	 v6RkPZdqMWUAnfVqfwkwcq0wIZ5CmVzMJvvQtc7L7EluIpEVl/L+yckdGJ01W3nE9018h
-	 6wafY2soKRFx0wqVQxHU+p+Zb0PDLBORjuO1mno/rueSFV7rmkslH3muHebVNhbWBB8HV
-	 Ib+zTOha1kgbO++X0E7CnLObqdtk+0W92zmaKDan3i9ClW8om/PZG/nKVd7mtZybp2w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797637515;
+	b=R48bCLyKctKS2vmZjxvYfJ+wtsxZ1aG1am8KmP3weiC73FsxdMb9CzLCV/yUZsaWgM6W
+	 xYs/lzIkf408Apl4et1NQMlEh98KU0cKpkq2XA0ArRMrsxt4IRq/YzctvrNBWk4ZbPXTT
+	 hlUW2et2YFU74Y9AyQivhN8Icrn04zKaPrgRiNLQ9jpQL7zuUsCjlthzbmmxVGbuLpuD0
+	 hMqlrvX9FwuGDUiN54+00+3/XR8LPvwvzKCpyDoxuE79SFuoQaz239TSscKDhvY2OBpVk
+	 Cs4CwbDPfsgM+RPMT0ExFWD0tUNzkpMYNvf8a8xc0RAFJMaUrelbIgV01KUOYCKdh2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637515;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Dw04RDGHghD68UWpwKM1ACrx+S9Fj3WiIh1ggxHfFJw=;
+	b=Iwjva2EpspFt9Yx6vBsAZiUgvqCE/rXm3Z49cGGpLeEXInQWB/wHtxmHtliUjSGAvR8v
+	 6e29AKRsQ4W+XEIdCo0V6m5iGzoOnz2wDOoakt4VDw/7T2BQuSV2I78c/CDDOg4e2Mxk2
+	 xJxDJA9EDUN2PxuqFJHmtRVarH0G/XprrirdbYZ/pohFogXVh1d7ZXJHPFzMU7toP6Wi9
+	 wnD6mFZKiIqCLmxV5Ut0OW1cJXeLOD5c3PZWL2O+1GLXC2W4DDvo2Wg/EoYhQHksUOzl3
+	 iLaINMPDpZ2IvpOgto9I/aGkcbNiAzpH56kPCm2gmIQiLXrp5U7o/1LZYHFB+T19eJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NTgjuT3H;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TY8Ct4sD;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 871C51F000DA;
-	Fri, 18 Dec 2026 23:41:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637294;
-	bh=pbN9A61qos4EUNLC5sZQbSpHHoiCvp9jt+94YX+Sg8w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=OqxjUV9uZaQTbyLxZ5LCf/QFnYIminVlFnBlMh59yAlEgDK3eL04ugZylT57wcnk8
-	 73fONSwa2Tyj/1GJcrrP7s6Yx8M4OV13trteusagjNdIEfFqG+3baQDk1MGxiAJnu1
-	 TL1vxcFEHBDvwDIPc8RmczVvxvPl9pMdbb2IDqw/c2OGmGoqPTfwst88IvJYVowcGg
-	 uLyjLtK5ywSll1DkzGeHcSasdH14qJfkyWu3At432/ZLEalgZh0Y3ubLgLqoDQXFUt
-	 SXYOSGdL+dA+wYX+Et9tka0yUdeVXvU6pTBJGk+JG+sUEjJTZvcdR8hve+Zcz5Sjgf
-	 OCHgDGM1D6e8Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D6FDA555A8;
-	Fri, 18 Dec 2026 23:41:32 +0000 (UTC)
-From: Bagus Hanindhito via B4 Relay <devnull+hanindhito.bagus.my.id@kernel.org>
-Date: Fri, 18 Dec 2026 23:41:32 +0000
-Subject: [PATCH v2] drm/prime: Limit segments in drm_prime_pages_to_sg() to
- 2 GiB - 4 KiB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA87606A334
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:45:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BA87606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NTgjuT3H;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TY8Ct4sD
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BINRcTq3119755
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:45:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=Dw04RDGHghD68UWpwKM1ACrx
+	+S9Fj3WiIh1ggxHfFJw=; b=NTgjuT3Hyywh0aRAhFVcREHcsYFQ66/HjnfScd/H
+	H4GLHib8KQEMJsM8drMS+ZNpHrzJSbhYUtUggjYTcwXwO82+tL85DrTGaiPh0nf6
+	pr9qLTCmzha6ItGWnzxcBWWngByh4kxno/hopMckifBgFKk5xWSJt7eRxPZmRQGk
+	ZCSOlO/4s9d9jN7Y++72Pk2kD/46+F3ZKmxxTB9neLJ5CrfUEqaJzx95Ym2Yld7P
+	GYoWOjsN+xcmh6plnR+jPgwQy1+sJfo4YOndacLogmLxSUxU2mZKyhY9IQg+wDZc
+	TtywtxNBc/aNB63tZ0qnkvWckuIN6A+iW9DCNZE97IlZ0g==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn4v3tchp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:45:13 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33713e5e6daso3124109eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:45:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797637512; x=1798242312; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Dw04RDGHghD68UWpwKM1ACrx+S9Fj3WiIh1ggxHfFJw=;
+        b=TY8Ct4sDUJg5V5lubff9QILWY0R1qQwAfxP/nvL9qkawPQ0QiERPgJ8nNcIHt6daEg
+         ParZTFtPV0fI9qxZvw+ZEgbILZ/oH6qy28s2svJm19nYaFL5zFk8lJvAeV+cAjkAaSTv
+         XWMZQRfe/7THhQNK2/JXdTc3CFGa03SO7AVn8nUVb7LS/O5m4omAQs0yBHKRuMwIJMMZ
+         x7ukx6cecmwswgOUMLCvMLFPd4A6Cj9TCcB6UmAcQB2hOB8pjgsGyl3v/mTyBc6kuGij
+         1oeepXYCJiRoSGjUY4XfAZgpHT4OmaTODrTDMN1AvpeqoAsxSDByzj3cz1/XXhI2SJlU
+         dA7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797637512; x=1798242312;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dw04RDGHghD68UWpwKM1ACrx+S9Fj3WiIh1ggxHfFJw=;
+        b=W5JV0XgtOBXnkZgiQ9o2X/5q/oCcfnphNnaGvQ9YYstkV7qBtW0Dx06wOpU1OFXHTz
+         HhYIwNZkZMnPhwtoxMR/JCWjXFeYPyyXjnHx96rqwhfKA7A8JnSMwiPpNgOFjKXPIG6W
+         HGWVxoClYdlqoccDqr+yWgepZFtjgw0c7BphDzRgMbLktu4ZKjezkT8MqVV9KzY4xE2A
+         8KwpqYgfAzr4sRMGHBEWDPy0Ojz3fMlkVKu6SxbunXvRbXtWlLXQ9WqowOsiWsb7OLO8
+         bbhSM8WKtmXnQP9S05FnTF12uz7+Fqkgh1Y/X9NdRIME6eahEFP76ROzgBz6Q4119U6X
+         Wfdw==
+X-Forwarded-Encrypted: i=1; AL+hErEZhIw39cdUHNptppH25iUERPnsTvTJtgpN55iCgu5OdGhMy2Uou/Hgx/rLrIKQQyUT5NWDd3kDunPoy20=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8LfXMJyfi5K2COwenWxUqD34K6l1Q8LPacXJ0gsRTeKhec+cn
+	Mqon8T3qhRDCW6qvXTQZjmwS2GJFRleo6i85f3dhCsko2z2I+45D43MS09HXewK1Rww0Wq2f0l/
+	6NIE0zSB2bNyy8h6HyC/3m0prfF517JvZbxs5vo1zmlSqUzy7yypGMxwTc0cL/4JljPs=
+X-Gm-Gg: AZFdTZdHPv/LgZrlXsXs3/SClSFCYIA8+mOlbrA0uKkl/BHDcuDz9KHhZ0yoOfei7b4
+	7HnJcV4gD15c9Udbt/+fU4UQOGGgCr72WGM3LqETMf3E7cTM1IN7g9FVIoXYYwkljzjbqr5FhJv
+	mow6PjIo5f9gFIdtaNYKzyF6/yubAzi58yMw7JTegJpbqS7hxyN03AjBm0BDb1FAh50OQy+0Oj9
+	Eyq31u2RMUTqTht2IcjrijTLS1/4859xf/KN2K7os/vXR8xdJMYUGuIbEime/1bmVxhbDGAv9l6
+	F/jCOFl4iCwVtIQpfa4BvtYfzJFPRA+vojiGs0ZpbSpaRZgCOoNzVyffQiV35F36HGXu06nECbV
+	4RPo87iWZdYUb8cE3PUADxClO3itrpyxmC7fPS540LV83uaYEt6oCP8ZQLQsbE55+7T+eHj5Npn
+	ApnNo0dLNeqLhUoJnGGh56Lj67Mg==
+X-Received: by 2002:a05:7300:cb85:b0:375:7be3:1bbd with SMTP id 5a478bee46e88-38a9a3af162mr137567eec.23.1797637512000;
+        Fri, 18 Dec 2026 15:45:12 -0800 (PST)
+X-Received: by 2002:a05:7300:cb85:b0:375:7be3:1bbd with SMTP id 5a478bee46e88-38a9a3af162mr137530eec.23.1797637511371;
+        Fri, 18 Dec 2026 15:45:11 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm250430eec.10.2026.12.18.15.45.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 15:45:11 -0800 (PST)
+Date: Sat, 19 Dec 2026 07:45:05 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] PCI: qcom: Mask PARF_INT_ALL_3 events on Nord
+Message-ID: <ayXFgQ0uMEITi8C8@QCOM-aGQu4IUr3Y>
+References: <20261210082249.828845-1-shengchao.guo@oss.qualcomm.com>
+ <20261218190646.GA3027310@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,135 +127,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-drm-prime-max-seg-v2-1-3d82ced087ca@bagus.my.id>
-X-B4-Tracking: v=1; b=H4sIAKvEJWsC/32OQQ6DIBREr2JY9xtBirar3qNxIfJVmqCGr0Zjv
- HvB7rt8ycybORiht0jsmRzM42rJjkMAcUtY09dDh2BNYCYyobjgCox3MHnrEFy9AWEHspStNkr
- dVSZZ6E0eW7tdznf1Y1r0B5s5imKitzSPfr9GVx5z//wrBw6FESYvH7LIM/3SdbdQ6vY0fKvO8
- /wCDni8IMYAAAA=
-X-Change-ID: 20261216-drm-prime-max-seg-484fbd665604
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Robin Murphy <robin.murphy@arm.com>, 
- Bagus Hanindhito <hanindhito@bagus.my.id>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797637292; l=4225;
- i=hanindhito@bagus.my.id; s=20261208; h=from:subject:message-id;
- bh=6JAhLj15vCs2rqCQPwmFb/xCbn7aYxPmb5uVkRHNvbI=;
- b=HLlhJ1ZCRnUAu4XtLVVMwuEy6doCqRDu6tdgPsPJ4hDMVcoi6WYIF/fR4UNlxTjpBhe7SCJNu
- Q4ko1/tRmCmDzuyJXVsjIGWlRwOiR1vVXjLS7H26pKJoXq9vdNcE4e6
-X-Developer-Key: i=hanindhito@bagus.my.id; a=ed25519;
- pk=0+Cz2ZVMrTO0M0BA4K5O3pTzRtODR/t9e15u1KX/sz4=
-X-Endpoint-Received: by B4 Relay for hanindhito@bagus.my.id/20261208 with
- auth_id=1807
-X-Original-From: Bagus Hanindhito <hanindhito@bagus.my.id>
-Reply-To: hanindhito@bagus.my.id
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218190646.GA3027310@bhelgaas>
+X-Proofpoint-ORIG-GUID: AkFptvN8bsneCfv8hraWm-H7u4bl8vuo
+X-Proofpoint-GUID: AkFptvN8bsneCfv8hraWm-H7u4bl8vuo
+X-Authority-Analysis: v=2.4 cv=dZYVTnXe c=1 sm=1 tr=0 ts=6b25c589 cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=ji4-GX6csshvNUGukUAA:9 a=CjuIK1q_8ugA:10 a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5NCBTYWx0ZWRfXzzsrSmJtog9B
+ 7NeCIvUuoHp99eH0eYbD7+E662fYqDHXFq1X9VQ3wuNMCNwyycPcB7R4f/KCfgFnBSVoP9jmzUZ
+ wXVoFMUOA64cbQfaumFNK2WvSRuCST2I2FAEDoU3fnR/JypMcOtk95mgkxZIjxJ/OUHmhqfrT9M
+ K0CSlwimWwjPInJaYx1Ass7AjkLK2CtSJtZ7mx1i2f8SBipt0LB6SqHgo0l3oTgkF2peW48qTM3
+ 9fuNAgb9HjDF48wHtvpjz5/saaKNhujITiIGSSdkoE56FGDzhoRfpofyc2D8C3IbGv9M48R2RKV
+ GGEBQOzDbW+KL/n2K87qKtcz1AqJ//Nk1yVFdInb+laJkPbzsn/6MRwpCIvsJiFVOhtCef0UB6q
+ r6cafjp+2t3ho2NW4vLCJRvl9wDhQC5kzYcheTIKurvqnR1J+SOse7PpM3cPFxrHxFUETPZcX8m
+ byGmXnk3zy79lkCGifg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5NCBTYWx0ZWRfX+HqvM5CG85Eo
+ uBrM3bgU8uujxGcwhsoDUQKoLn5Rg0IC5V41i8rIzhKV8nhB5tgNzh2oWn/1PH+wFJ4JN/tHYdj
+ LNqyGieqGNGzy91cuNNvy72be5W9YFI=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_06,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 spamscore=0 bulkscore=0 suspectscore=0
+ lowpriorityscore=0 impostorscore=0 clxscore=1015 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180094
 
-From: Bagus Hanindhito <hanindhito@bagus.my.id>
+On Fri, Dec 18, 2026 at 01:06:46PM -0600, Bjorn Helgaas wrote:
+> On Thu, Dec 10, 2026 at 04:22:49PM +0800, Shawn Guo wrote:
+> > On Nord, the PARF_INT_ALL_3 interrupt group is unmasked out of reset
+> > (PARF_INT_ALL_3_MASK reads 0x43fff), and its events are routed to the
+> > same 'global' IRQ as PARF_INT_ALL. The driver neither handles nor clears
+> > any of them, and the global IRQ handler only looks at
+> > PARF_INT_ALL_STATUS.
+> > 
+> > Some endpoints send a Device Readiness Status (DRS) message after link
+> > up, e.g. the SK hynix HFS001TFM9X186N NVMe drive (1c5c:1069). This
+> > latches DRS_MSG_RECEIVED (bit 12) in PARF_INT_ALL_3_STATUS and keeps
+> > the level triggered global IRQ asserted. The threaded handler then runs
+> > in a tight loop with PARF_INT_ALL_STATUS reading 0, starving other work
+> > and stalling the boot (RCU/SRCU stall warnings).
+> > 
+> > Mask all PARF_INT_ALL_3 events and clear any latched status on Nord in
+> > qcom_pcie_host_init(), after ops->post_init() and before PERST# is
+> > deasserted, so the mask is in place before the endpoint can send DRS.
+> > PARF_INT_ALL_3_MASK is reset along with the controller core, so doing
+> > it in qcom_pcie_host_init() covers every path that resets the core:
+> > probe (before the global IRQ is requested), qcom_pcie_reset_root_port(),
+> > and system resume through dw_pcie_resume_noirq().
+> > 
+> > Fixes: f75d2d64fff1 ("PCI: qcom: Add Nord PCIe controller support")
+> 
+> Since f75d2d64fff1 is still queued and hasn't been merged upstream
+> yet, would you object to squashing this fix into that commit,
 
-drm_prime_pages_to_sg() limits the segments of the sg table it builds
-with dma_max_mapping_size(), which is SIZE_MAX for the direct and IOMMU
-backends unless swiotlb bounce buffering is used. Because
-sg_alloc_table_from_pages_segment() takes max_segment as an unsigned
-int, physically contiguous pages are merged into segments of up to
-4 GiB - 4 KiB.
+Not at all. Feel free to squash, Bjorn!
 
-The table is mapped with the importer's device. When that device is
-behind an IOMMU, iommu_dma_map_sg() adds the padding for the segment
-boundary, 4 GiB for PCI devices, to the length of the previous segment.
-With segments that large the sum can overflow the 32-bit sg->length,
-and the mapping fails with -EOVERFLOW. Segments longer than the
-importer's max_seg_size also break the merging in __finalise_sg(),
-where max_len - cur_len wraps around. With xe on both sides, a second
-GPU behind an IOMMU failed to import system memory BOs larger than
-4 GiB.
+> so
+> there's no bisection hole, nobody will trip over this tight loop, and
+> it's one less thing to backport?
 
-Limit the segments to 2 GiB - 4 KiB. A segment plus its padding then
-stays below 4 GiB, and the segments are no longer than the max_seg_size
-that xe sets for the same reason. The exporter's own max_seg_size is
-not used, because the limits that matter are the importer's.
+Sure, it makes sense!
 
-Suggested-by: Matthew Brost <matthew.brost@intel.com>
-Suggested-by: Christian König <christian.koenig@amd.com>
-Signed-off-by: Bagus Hanindhito <hanindhito@bagus.my.id>
----
-Tested on two Arc Pro B70 GPUs with the Intel IOMMU in DMA translation
-mode, on drm-tip with this patch but without the pending xe fix [1]:
-the second GPU imports host buffers of 1 GiB, 4 GiB + 4 MiB, 8 GiB and
-12 GiB, five times in a row, with correct data and no DMAR errors or
-warnings. With a limit of exactly 2 GiB, the first import above 4 GiB
-crashes in VM_BIND because of the __finalise_sg() wrap-around described
-in the v1 thread.
-
-For other drivers, only physically contiguous runs longer than
-2 GiB - 4 KiB are split, so most tables do not change.
-
-[1] https://lore.kernel.org/all/20261215-xe-dmabuf-segsize-v2-0-bfeb50d8494d@bagus.my.id/
-
-Changes in v2:
-- Use a fixed limit of 2 GiB - 4 KiB instead of the exporter's
-  max_seg_size, because the table is mapped with the importer's device
-  (Christian, Robin).
-- Drop the swiotlb remark (Christian).
-- Link to v1: https://lore.kernel.org/all/20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id/
----
- drivers/gpu/drm/drm_prime.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
-index e27bda342..12425711f 100644
---- a/drivers/gpu/drm/drm_prime.c
-+++ b/drivers/gpu/drm/drm_prime.c
-@@ -30,6 +30,7 @@
- #include <linux/dma-buf.h>
- #include <linux/rbtree.h>
- #include <linux/module.h>
-+#include <linux/sizes.h>
- 
- #include <drm/drm.h>
- #include <drm/drm_drv.h>
-@@ -851,17 +852,25 @@ struct sg_table *drm_prime_pages_to_sg(struct drm_device *dev,
- 				       struct page **pages, unsigned int nr_pages)
- {
- 	struct sg_table *sg;
--	size_t max_segment = 0;
-+	size_t max_segment = SZ_2G - PAGE_SIZE;
- 	int err;
- 
- 	sg = kmalloc_obj(struct sg_table);
- 	if (!sg)
- 		return ERR_PTR(-ENOMEM);
- 
-+	/*
-+	 * This is just another hack for the sg_table abuse of DMA-buf: the
-+	 * table is mapped with the importer's device, so the exporter can't
-+	 * know its segment limits. Keep the segments below 2 GiB, because
-+	 * iommu_dma_map_sg() adds the padding for the segment boundary (4 GiB
-+	 * for PCI devices) to the length of the previous segment, and that
-+	 * has to fit into the 32-bit sg->length. 2 GiB - PAGE_SIZE also does
-+	 * not exceed the max_seg_size that drivers like xe set.
-+	 */
- 	if (dev)
--		max_segment = dma_max_mapping_size(drm_dev_dma_dev(dev));
--	if (max_segment == 0)
--		max_segment = UINT_MAX;
-+		max_segment = min_not_zero(max_segment,
-+					   dma_max_mapping_size(drm_dev_dma_dev(dev)));
- 	err = sg_alloc_table_from_pages_segment(sg, pages, nr_pages, 0,
- 						(unsigned long)nr_pages << PAGE_SHIFT,
- 						max_segment, GFP_KERNEL);
-
----
-base-commit: 49f94d85d71d12f81dd98decf285a86d757a41ab
-change-id: 20261216-drm-prime-max-seg-484fbd665604
-
-Best regards,
---  
-Bagus Hanindhito <hanindhito@bagus.my.id>
-
-
+Shawn
