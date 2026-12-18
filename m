@@ -1,114 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594994;
-	b=XCedb4sgBDFO/GOePGrqDS9hiWpa9lz3U11ZPly8tJykEj8BT8qukYrnLh2mMRxqaO1x
-	 lzYpAII7B3VQtBdCVtqrbOK5upNS3zTPbdUHPccMvVE4CyIoklFmwigIxmAXtUcK5+Aj0
-	 25VKwjNcZAl6RB1Z7aA7S5z0AAiO2HvEcoZ/0I1UIZplzw2V8//Pt92uoQZKP6bQQSAlY
-	 +pphU1v58XRLN3wAcnKGk8JkG2s+/NhoT+NKURJTEazeDkvrMTQuuNovOf6f63x1EcYTP
-	 3gTBnROZgR0JltYrVPgIRXPRg/cAnQEUMJddA1o9wuqfmZSRYFhLEAVskjBatXwGSgg==
+	t=1797595000;
+	b=PPfg54Uyi8olNS39uEOKY0aOEqPKdLO7wHGM2QgSNpWRU5shwjaf8HiuzGDGIB0MslVc
+	 iPRKBCHdXJnDfRVkjk8450hYL8OQ2mF7s36umXjeswfU6wvtiB0Nqy99J8YX/jrtD9Ohx
+	 5AxzpA3SV95ptEjS+KF/aEeQc/n4CO20O7i8paQH5rMoz8qYWUC3NrwMBMkmuB6eM2aGG
+	 7cJbIzZgZZs4VIQlYqbDa2nFuDnmyOiAjQSCTeQO0h8p7eLI5DsSBc90auHLmZmH+02Ul
+	 lBnBBwlIgU7V9x/JIKn1/v4RufbEICO2eAXpZ44+mhzN+od4RJZSRJvbDjPXOa5YXXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594994;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=l1N84wLiwzAlndz3jP2UObEzr/eYsMfzqqsb5lZ2hB4=;
-	b=l22pDpVopKtuhvUoVmQV0mn79Jpe2TbVGmefphVwpZLF0yZ+iciA9ch/dyJdoWIpu1tU
-	 9nsebMF1qcwLzXOewCw0CZhpclMYTkfnQovCWCdgVWnyTsvt1Jnh2efu/CpSo8m+IPRob
-	 8HDFStYRdCOTuDckfpX0DbNI7UYa8Ucc1OWNlcyyZu21GG91YzQFyX54ECGYs+A7Sa3MK
-	 deVxTKwI2WhpI6kXuCXFNWkvcgflXcf+JZKOUuzMS73P43SX7o2dNSCvNmrs/4tg2OxW2
-	 27cQJYynUe45cw+30ItcmldybcTI+o6vzZsr+AKELw4qOUZdRje1r20oaZaqNkyC3Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595000;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=PGPUaynZ8tXZAbzgcpfYJHyrSGUIMDcYnvz/U7v4iHc=;
+	b=Im+kDDyi+Ab7dMbN8/DNQ0SghttJKgS0Ue/Nk8a5NbJHpw5C66/jiaO2r1IyAhKOodL1
+	 Zd3wbX3Ep8Vacki3r9r68ZOleXiTK/IgT6LmOHFQOiPOiHV90909kKHiRk6OX6Z2VGKAa
+	 Ggb3ne576MGbv++Q9810BAsyDyd4WeEvqe+9RZE7iKaMxcXR+CFRXmDPG36t0EWNAWo9f
+	 2NIx/e47kitOCCDGZz668fdVzJ7zoJVIBvgawV/Pm4/YVDclmS9ZSKLSWl11CFNTrEVxH
+	 A55nHv8XZJeIvXRsP2WtjP84MiwC0jD5rFTmiqNHsTS5uJrC1apbX9mm+d3qGXNcxug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ez94iujZ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eOrZw7DU;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C69E960A6F52
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:56:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C69E960A6F52
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=A+zoB3hM;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86DCB606C349
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86DCB606C349
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ez94iujZ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eOrZw7DU
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfmFk3727560
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:56:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	l1N84wLiwzAlndz3jP2UObEzr/eYsMfzqqsb5lZ2hB4=; b=Ez94iujZ5239QAM6
-	Bqlsy77l0UzwhWxVQnyyRpysFUCti094dZr7SHreT4/+PYa1kPqDoP+Qsm+n6joS
-	ncddZP1nFB72QZwiACqyMoKb1Y5ffyvd7IPU+llNoNk9fweG9dktYtk3R204H4iA
-	o2pbRv4/bE7tazWS8u1KUWuRINzJu9OQzgb4xT5BQ0DxvrhlOnK+/rZhD4Lmq2DR
-	d0HaucrkIEte9vhfsDta2KsPYWIaEF8VK43HXnz1L0kfgKA5BF5NJzUUpBU1J407
-	F077OkZLC/Oxni/gaSEv4PTDCF6cB8IqlOSzeguHReaGay4OkvwlMEAT8P4a75Eh
-	RMOmrA==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea9a6m-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:56:33 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94e09c4d687so334272485a.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:56:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797594992; x=1798199792; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=l1N84wLiwzAlndz3jP2UObEzr/eYsMfzqqsb5lZ2hB4=;
-        b=eOrZw7DUYSTBT+90A+u76sBfbxT2BN9oLN294xp9kHxGQc8e4gR/KlRueV1LDKUzC3
-         Ym8kTn27cQ3suzL0UFAERpKn1KBtBgMuHz7NhVHIyleciWxuKdoYt2Cjs+Bmf3tYeBtj
-         2eZZ0Li0WXBKoHeEW+v6q/ViVSCZMcQTJ/pYcyLmDce9kLjEgMrjtmIUbIAYM7S9xyjq
-         9tFHF9zGQjgTk+BfuWyRhxoKhjtOJNHN1EOj4oqBnHFIudie+dZ5pFd9TnpOCN5QF2qJ
-         aVtBs1oCX66I5Z6prDOCBW8iYkasp+oiskDnD95EoViv6U079KOUpqHVx0ZDsyIzJxH3
-         s46A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594992; x=1798199792;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l1N84wLiwzAlndz3jP2UObEzr/eYsMfzqqsb5lZ2hB4=;
-        b=LQPGHZm3UKgat4pZZjVoR/D82XUrJf64AGqC1Dn1IhLzwqxnnvjr001mXbV4MwswQ9
-         l2Likx9ZYBLELwu1R6dp+K+f8hN/t3fq9XZy4k3pV50EN4CEfleIFc3huP3neHmnZhyv
-         hWvGf09M/TViIDSbD1Wu4mRFzwT7DxBSX6oFvoKkXUev6pbV3qNxdKkN1vtQOmBusGyV
-         izmAmSn9Bz9rXqq81UT7keulNG9je+UvuRwPCRwyt5+bc2+u9hNVW/dCoHMBgCj8js2k
-         WGccA6gVnD2oLHyTzLPJpnjL6ncYzTmHg/7JruUjvxnsK8D7QZj2lg7djUnuHLtvYMus
-         ybNQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmXUZvp3n5VKD73Xvfue9znJh7aKmzH8C6sxx1YIIz9zkhfMiPJgBhY8mFmA3myB0BwRLTbcx2STFlRTw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOYcjphzyZQOworChUpri1iSqmELqlxvmRP1vVSPQKPUjxJbcc
-	yaf6sQH1I8bEjEl9GQkhOgP5YRUZ4+M2RQKokNNYjqrhYU1/ceUkffrNx4BWEjaYW1PAQh78+m1
-	X0BN2+DWe27Vf6xauW4jOkymUfMnbaNpJUPH7/moTXNWG989l09Jyx5NdCeG/YnBCPRgv2Pl5CE
-	k=
-X-Gm-Gg: AZFdTZdmFAReC5uAaXq6ZbeYRbGUgnWOmgqLFJi5FsoyjHw802P/bH3VEMjXy0gf5Dk
-	BAojz+eO2/QN833Ep3pZHQLNQWxFDJL/jeBw6QE2I2/hUNAnxoEIWyJgfoeOQdu9Ir5nyWZL9oH
-	X4gdO/EcFTw/7qGwgM59Cy03yZ4pJCjqKYuIJMChr66zURTckE9RsDK+H2myc7AvScpD32g1ypz
-	xA+do5B0oGnvVsynxWIHMsW7jnbaut3lPyVP83k5vdIjqZhC3s4/Tk9XYN+DfyiMxnK3I/ktvAM
-	TAPLeW3eC8fN2gknMxbHmZdn8EYpYH+PmlShvlSjRmjJ59oP92/LPx8+yMasqYnKhmGUcJ4t97Z
-	WksEH1H6pZNVvv+i7VCFB5qiVF0fSdYYEI8hGLL2/erkmU8xqydB/3KLysanwWkyC921LXFe/nm
-	QbxbpW63LmeiHxKatOL9PmSHu2mIRSBRQS8tvLffl4m/rCK4YlHlzEtCUO3Vv3G/BGgdIhLEe9
-X-Received: by 2002:a05:620a:4152:b0:94b:735:c063 with SMTP id af79cd13be357-94f11149d16mr1026960885a.26.1797594992172;
-        Fri, 18 Dec 2026 03:56:32 -0800 (PST)
-X-Received: by 2002:a05:620a:4152:b0:94b:735:c063 with SMTP id af79cd13be357-94f11149d16mr1026957685a.26.1797594991564;
-        Fri, 18 Dec 2026 03:56:31 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c569802c1bsm536625e87.44.2026.12.18.03.56.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:56:30 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 13:55:45 +0200
-Subject: [PATCH v2 22/26] media: iris: allow level 5.0 H.264 and HEVC
- streams on Agatti with Gen2 firmware
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=A+zoB3hM
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4FD6E1A00
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:56:36 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id CA11F3F632
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:56:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797594999; bh=iHwDJLuGl4HwkHgZP11qhSigAcEIKSqTTZuUCBPbwCM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=A+zoB3hMSHMtHEAbcKw6DFBaZjXZlEn5tQvfFy3B/eBouNN0oVlpe4GkB68TLUbPk
+	 gSkVbyVQk7uScFl1m+34VVIRAkq4rn1+8OYeaygHsVIYdKRDzO8U+vcU250VJgJgPN
+	 ktGGB0Cvo5pgXtbo5/Eqvh9oICYvzLn+HvOhKCT4=
+Date: Fri, 18 Dec 2026 11:56:17 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
+	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
+	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
+	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
+	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v6 3/5] dt-bindings: gpu: Add CIX Sky1 Mali support
+Message-ID: <ayUfYWPJV0vq85YX@e142607>
+References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
+ <20261218113245.3008548-4-cunyuan.liu@cixtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,122 +68,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-iris-gen1-fixes-v2-22-5eaaf1d8b652@oss.qualcomm.com>
-References: <20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com>
-In-Reply-To: <20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hans Verkuil <hverkuil@kernel.org>,
-        Stefan Schmidt <stefan.schmidt@linaro.org>,
-        Hungyu Lin <dennylin0707@gmail.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2763;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=0a13qxcZCiLdVYERlkCo/cBuQbaU6QVHA6/HOcZkBpo=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJR88imTAnMJN062cG0nmp+Mwp3OWAtuWLDnGD
- rQWY1YPk16JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayUfPAAKCRCLPIo+Aiko
- 1XB6B/sFwKBCcGsXUjN+IcKGM2mDgukpqbYHTZUZI9JbCAXs9866fUgzrS47eX2pSUXLHKgZW50
- gbSVz8xATzGAv8dVPL21AEfvzECZzivq9iIbWY2e6zyrGS0ekDCwradvOBeSn04Yw/zrFqdXJPr
- h+O1pZhXpHcm+5e/lhsuW0Kq91IwzdZa0O6M3VT37q7WwujKJDcFJcbcGcyw7uRMZI0IKrPdwN8
- a9it9TGqmJ0u9ZDGBaXWNhwzuXl64cKxcG89K8KuTiWKfSW1cW3bDsn0nbEdES/uTP+kPYxYjJO
- Ot/0lLK6EwLn49iwFale0SWW02hRGcKBai2qUB7SdJIX9rgw
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NyBTYWx0ZWRfXyQ2TUZIIF9M8
- xaE7DJXCS6Ht+6ZYZe5Ve+VlpfboQUD6ne5ro7V5cX0SAOLP5IQcO0Cs1D+jMlanDwWLYqZKtZC
- VVM6HnF52xHoGiGmQRGA1tKaLqT2ILX+aK4+ktr54UcSEzF22/rUdvvsmZfy0IF4xXDiUJTrfX3
- Mh2GOFFqTk11WUyWhRtQkYHU/pY008gXdD+4GY5G9OvQgYEXC9q2g80LQ1+ulkAAl+aACezx1wG
- muUTeHxDWTLarahRKv9eHd7THtYz3M0U+s2mr6355Gp2pefT/e2IneYEukLUD8WAAYAWC7OIu6Y
- zvvCf8oC1UylDbuAEZXY8qBemH62jtHxpFz3JU3j6Z25LgXDp91bmZ/ZDVLTC6Wet8LgJ5V+GZ8
- Xosr1XFVD2XVF2SMLcwBLDqq5zwiPM4/ZGHIHu3DxnuSadGXZlzl/t4nG9IcqmAfKkfw6n06gl/
- jR2IIBdpHFr3kz2Zx3A==
-X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b251f71 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=5B8AXa6kyQ7LqHi1x20A:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-ORIG-GUID: uBhGaBgfGkocY9x_VzGtaq-C6oXpKLlh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NyBTYWx0ZWRfXycEOR7vBrQWD
- iU9c61aowPiTbJ2nyNDZATjLFwIn1NQdEcX+jnZ+RSjQ7EFmjdYxu9aB7ZUYHl5xtbIF8e08TqW
- AliZIJsrMhqDcm4ZI0/soGDJHT9t8v0=
-X-Proofpoint-GUID: uBhGaBgfGkocY9x_VzGtaq-C6oXpKLlh
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180047
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261218113245.3008548-4-cunyuan.liu@cixtech.com>
 
-The Gen2 decoder caps on Agatti cap H.264 at level 4.2 and HEVC at level
-4.1, the latter being the default rather than the maximum of the vendor
-driver, which allows both codecs up to level 5.0 on this core. GStreamer
-builds its sink caps from the level menu, so it refuses to link any
-stream signalling a higher level before the driver sees it, even a
-416x240 one. With the Gen1 firmware, which advertises up to level 6.2,
-the same streams decode.
+On Fri, Dec 18, 2026 at 07:32:43PM +0800, Cunyuan Liu wrote:
+> Describe the Mali CSF GPU on CIX Sky1. It uses core and stacks clocks,
+> an external reset and a GPU power domain.
+> 
+> Add the compatible string, resource requirements and an example.
+> 
+> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
-Advertise levels up to 5.0 for both codecs, as the vendor driver does.
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 
-Fixes: 4278c4e87a2f ("media: iris: add Gen2 firmware support on the Agatti platform")
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- drivers/media/platform/qcom/iris/iris_hfi_gen2.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Best regards,
+Liviu
 
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
-index 79bbd06ef8d2..4346c64775dc 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
-@@ -2094,7 +2094,7 @@ static const struct platform_inst_fw_cap inst_fw_cap_gen2_ar50lt_dec[] = {
- 	{
- 		.cap_id = LEVEL_H264,
- 		.min = V4L2_MPEG_VIDEO_H264_LEVEL_1_0,
--		.max = V4L2_MPEG_VIDEO_H264_LEVEL_4_2,
-+		.max = V4L2_MPEG_VIDEO_H264_LEVEL_5_0,
- 		.step_or_mask = BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_0) |
- 				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1B) |
- 				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_1) |
-@@ -2108,7 +2108,8 @@ static const struct platform_inst_fw_cap inst_fw_cap_gen2_ar50lt_dec[] = {
- 				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_3_2) |
- 				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_0) |
- 				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_1) |
--				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_2),
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_2) |
-+				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_5_0),
- 		.value = V4L2_MPEG_VIDEO_H264_LEVEL_4_2,
- 		.hfi_id = HFI_PROP_LEVEL,
- 		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
-@@ -2117,14 +2118,15 @@ static const struct platform_inst_fw_cap inst_fw_cap_gen2_ar50lt_dec[] = {
- 	{
- 		.cap_id = LEVEL_HEVC,
- 		.min = V4L2_MPEG_VIDEO_HEVC_LEVEL_1,
--		.max = V4L2_MPEG_VIDEO_HEVC_LEVEL_4_1,
-+		.max = V4L2_MPEG_VIDEO_HEVC_LEVEL_5,
- 		.step_or_mask = BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_1) |
- 				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_2) |
- 				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_2_1) |
- 				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_3) |
- 				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_3_1) |
- 				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_4) |
--				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_4_1),
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_4_1) |
-+				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_5),
- 		.value = V4L2_MPEG_VIDEO_HEVC_LEVEL_4_1,
- 		.hfi_id = HFI_PROP_LEVEL,
- 		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
+> ---
+>  .../bindings/gpu/arm,mali-valhall-csf.yaml    | 51 +++++++++++++++++++
+>  1 file changed, 51 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
+> index 8eccd4338a2b..a93acc6d91ec 100644
+> --- a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
+> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
+> @@ -18,6 +18,7 @@ properties:
+>      oneOf:
+>        - items:
+>            - enum:
+> +              - cix,sky1-mali
+>                - mediatek,mt8196-mali
+>                - nxp,imx95-mali            # G310
+>                - rockchip,rk3588-mali
+> @@ -51,6 +52,9 @@ properties:
+>            - stacks
+>        - const: stacks
+>  
+> +  resets:
+> +    maxItems: 1
+> +
+>    nvmem-cells:
+>      items:
+>        - description: bitmask of functional shader cores
+> @@ -146,6 +150,34 @@ allOf:
+>          - nvmem-cells
+>          - nvmem-cell-names
+>          - power-domains
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: cix,sky1-mali
+> +    then:
+> +      properties:
+> +        clocks:
+> +          minItems: 2
+> +          maxItems: 2
+> +        clock-names:
+> +          items:
+> +            - const: core
+> +            - const: stacks
+> +        power-domains:
+> +          maxItems: 1
+> +        power-domain-names: false
+> +        mali-supply: false
+> +        sram-supply: false
+> +        nvmem-cells: false
+> +        nvmem-cell-names: false
+> +      required:
+> +        - clock-names
+> +        - resets
+> +        - power-domains
+> +    else:
+> +      properties:
+> +        resets: false
+>  
+>  examples:
+>    - |
+> @@ -196,4 +228,23 @@ examples:
+>          power-domains = <&gpufreq>;
+>      };
+>  
+> +  - |
+> +    #include <dt-bindings/clock/cix,sky1.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/cix,sky1-s5-system-control.h>
+> +
+> +    gpu@15010000 {
+> +        compatible = "cix,sky1-mali", "arm,mali-valhall-csf";
+> +        reg = <0x15010000 0x480000>;
+> +        interrupts = <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "job", "mmu", "gpu";
+> +        clocks = <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
+> +                 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
+> +        clock-names = "core", "stacks";
+> +        resets = <&s5_syscon SKY1_GPU_RESET_N>;
+> +        power-domains = <&smc_devpd 21>;
+> +    };
+> +
+>  ...
+> -- 
+> 2.53.0
+> 
 
 -- 
-2.47.3
-
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
