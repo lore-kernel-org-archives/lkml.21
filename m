@@ -1,70 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616677;
-	b=JmCncbFDXqqm3/g1cBEQQqLYpU4hkdOD5+iON/Q3QMy/1jTFHTloHl+jbDztZvOan+PA
-	 jvokkyso1weUKBxePnSNsKkXtHlnh7GzHdpnBG2b+1A0JLZdoFHsHgxT2yfUlep+h8p3G
-	 /y7AnURpzfBoxJEdxUGnVUMzXBzpQoe5OGh1IKeNI/CwrNLcknP9C5jCGEv4SstxbH4kz
-	 gjbEw/dXfIxlWMoHnzYZz5ZPCrhwJluPnHpfVq6s7Izrl+hNenha3DJeAwF2Y27+vWYmt
-	 /IN5em3CxcSNDltawMGOiqVzG8iMUjoVxmb1OhpOhq9QXeupmGxbvY3tIWWwMZ7EFKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616677;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RavcexE8r6y14o2PYrsXCGHY9Z8OztfxiIZAwAkZ8MA=;
-	b=eOTxODuZflECb3SAgxetVvZOxV30uTVlK5Tb7A1AsvmvbKuZ9NCnBva7Beahz1nbwxbp
-	 EnZt1hIVfb4p/GkxUiI09Q55eANhazVlv1NP9SsYZE/T1hX81HWO9aQH7aAbQTFV7lkNR
-	 qv2SL9h5OAtLm9WeRwzgVVK8NGpInRFNdfwLuLTZM8L5QeUgYFdnb8DAF1VkmhkOORubw
-	 TcBM/R/BXp669uLCYb4Su0m8C4T/4rKfsF0Gx+vemehg0A47VjO/xIK/VKxxB2MM4gnSW
-	 fHBeFnaGD59ozAhdTMCvM1OoQSmbsH2uzaU2GlvMpGJP6bWepNCFTBd0nerrQ2RQfbQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTwjf45Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797616776;
+	b=i33P0TSyx1dXch63DLRJZRDfZawi1lq793Kh22q2MunFINRLcCwLNvo0E5yXdZfkmgdl
+	 1HjXqQhvL9LijQUKfWCIuHwyUj8oDCSwKRNWGkLMRPzIdn3lUn/FQA/SV+QirMgoFOcpy
+	 VoalEdgjHfN7c53L0xqMQtZcrgUCRwyLZemapzBYva85+kp+igciKj5U/MHiI3efYKGa9
+	 0os7o78bff06CxSo/m8PgpyWPfRjMlPjy6JXImAbtbS0h/iRAxb6oaAA7T04E8DpLlXPz
+	 LNvx3K7lOBpjnV4OUsakIU02gj/QCIEsnh09arHmjg6wfZq8iFuS6qPCYzshFN0EPeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616776;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp;
+	bh=86b5RZa1KJ8S4CBnBE69WTOYbLtUHVnYN21jKA/4xrY=;
+	b=b2r1hqT7NRJw+rHKfAKmFKFwGKbLOmNm+TT7IDa+bsIEo/P5geT9NjC+NH7tMxEDclBE
+	 oIosHcbWP3Dc2kFU7OLvsYGexdtXtu0hIgkaepNFJmGpO+2KU04U7cG09uESGtPm2RnOX
+	 Je7x9y1T4Qbs46ci/3kcVt4pBGa94m5HoF1h2gR1ZamntMWNaeodgM9m/Ghgcd0V8h8j8
+	 bk3ZKREyjY+u0KoxoEYQH3Ml4DTsxmWiwn6e1YkvtlHWCTJt0RrvNK28RoJXj2+/CA2Xa
+	 NTR1LvqRQJ8aNH3oFPURiNQ7uG8wmk9t9hhAGiAevPbYVzqAZ9LyO68nQ50khHYzG5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=h490OwPH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B568606A32D;
-	Fri, 18 Dec 2026 17:57:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E5E606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:59:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E5E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTwjf45Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 611161F000DC;
-	Fri, 18 Dec 2026 17:57:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797616676;
-	bh=RavcexE8r6y14o2PYrsXCGHY9Z8OztfxiIZAwAkZ8MA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=gTwjf45QA+Lv1Cbq2iGTsPn+75WuB4Ff8hrtBjowb0EhY7ukMhIcE4G/6wcOt7nLY
-	 BvtCoAYSWFOFZEX/WgwvGcbHMGwqhu42no3WEPOt8Odo6k9XkZsh3Db644xUWDz1YA
-	 5Thpx9EZaKsEUlHGQ22fcMBZ3vtZkRsn4X+xe5mgt6jxHhp52tfuC5eYeul1QeNDix
-	 vzTOarUJ1JfXBmPROIlHC1raorW104K7cHnjtyA8zlQzMxie/H7DCJD99otTbyxYhL
-	 QNxGhL88B6hWfpHX0Ec+gxj68uxtnSnlU3rEH4zjj/sAvnpMiX1vYcq9FtO0vDUzuR
-	 nfVMt0IFl7rug==
-Date: Fri, 18 Dec 2026 17:57:46 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>, George Mois
- <george.mois@analog.com>, linux-iio@vger.kernel.org, linux@analog.com,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
-Message-ID: <20261218175746.190cd651@jic23-hlaptop>
-In-Reply-To: <20261216135248.4eb6b42b6b3b4902@analog.com>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
-	<20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
-	<20261214183126.d5b222dc3a747a44@analog.com>
-	<rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
-	<20261215113012.50ff92155b256a65@analog.com>
-	<20261216004707.59454aeb@jic23-hlaptop>
-	<kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
-	<20261216131125.5121c628170d304f@analog.com>
-	<20261216135248.4eb6b42b6b3b4902@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=h490OwPH
+ARC-Seal: i=1; a=rsa-sha256; t=1797616765; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=X9g0YWTNuSF7rBHwaIwvUPPkgN5JL/C/5v6SGIVzYxe4JLtSvm634lCXKObBwBznYme/4IvbgGMqspH05cncp8CmlfodiPu5dbFdCBcXu/BCU6L16FDsgLDFiL6quv01+G66tEHjjhR01ja1NcC6ovQ4DxkcD/WvIj41at3gqwY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797616765; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=86b5RZa1KJ8S4CBnBE69WTOYbLtUHVnYN21jKA/4xrY=; 
+	b=du7nke5gz1enO77ZZYjMm2H4od9hislwTnRBEC6NwXjK/SxmnnaNKpsGLiYGqJ1fogfpueXLbtDPDv25FQeQFftWgx+yfM60Z/+D7AI5abPVwdBvtfVaw9/8V2v1yrcqCybfnDbJhVMsDIvh+sVn+sns9cZmUAH35F+coeQxzRM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=adrian.larumbe@collabora.com;
+	dmarc=pass header.from=<adrian.larumbe@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=h490OwPHJnoiNwbaJFIUkIR9tg2wuVsMZ9yANXhKGUeiXxj6LfTBibodTFX4MLXM+D3TEmwOj6Tr10ImBsUFyqhLo5PEd+uBAYKqfvkDGwv/zeINmILkH8abriFEQQRiJNHVDIno0nw7Y8EUOp+YzWDJYk6bMlY8mgJCWyE2On4=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=86b5RZa1KJ8S4CBnBE69WTOYbLtUHVnYN21jKA/4xrY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797616764030517.0126325761851;
+	Fri, 18 Dec 2026 09:59:24 -0800 (PST)
+Date: Fri, 18 Dec 2026 17:59:20 +0000
+From: =?utf-8?Q?Adri=C3=A1n?= Larumbe <adrian.larumbe@collabora.com>
+To: Dracen W <dracen1111@gmail.com>
+Cc: Boris Brezillon <boris.brezillon@collabora.com>, 
+	Steven Price <steven.price@arm.com>, Rob Herring <robh@kernel.org>, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] drm/panfrost: add SUBMIT2 ioctl with timeline
+ syncobj support
+Message-ID: <ayV0Dk3Q_ziB0xOx@sobremesa>
+References: <20261216052702.79263-1-dracen1111@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,149 +66,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216052702.79263-1-dracen1111@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.605.65
 
-On Wed, 16 Dec 2026 13:52:48 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+Hi Dracen, thanks for the patches.
 
-> On Wed, 16 Dec 2026 13:11:25 +0000, Nuno S=C3=A1 wrote:
-> > On Wed, 16 Dec 2026 09:51:25 +0000, Rodrigo Alencar wrote: =20
-> > > On 16/12/26 00:47, Jonathan Cameron wrote: =20
-> > > >  =20
-> > > > > > > > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_=
-ext_info[] =3D {
-> > > > > > > > +	{
-> > > > > > > > +		.name =3D "calibphase",   =20
-> > > > > > >=20
-> > > > > > > We already have calibbias and caliboffset so maybe this can b=
-e supported
-> > > > > > > though the "usual" mechanics? I can see Jonathan wanting at l=
-east a
-> > > > > > > second user of it though...   =20
-> > > > > >
-> > > > > > admv1013 also has a calibphase attr, but in a differential chan=
-nel.
-> > > > > > Then, maybe I could have it documented under:
-> > > > > >
-> > > > > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency   =20
-> > > > >=20
-> > > > > Also meant that maybe it's time to move it to a normal channel at=
-tr
-> > > > > mask. Up to Jonathan though. =20
-> > > >=20
-> > > > This one is 'natural' enough that I think that is a good idea.
-> > > > However I think we just ran out of space.
-> > > > So we'd need to add a new set of info_mask_* and the available
-> > > > counter parts.
-> > > >=20
-> > > > I don't have a particularly clean solution for that.
-> > > >=20
-> > > > Can either go u64 for each of them and have to bounce
-> > > > them through bitmap_from_u64() to use the iterators or
-> > > > add more unsigned longs.  I guess the first 32 lasted us
-> > > > quite a while so another 32 bits should take us through
-> > > > a few years.  After that we'll have to just add additional
-> > > > elements and have some.  So my preference is use u64 and
-> > > > have slightly more complex core code and set with BIT_ULL()
-> > > > for the upper bits.
-> > > >=20
-> > > > Means each iio_chan_spec on 32 bit goes up by 32bytes, but
-> > > > no impact on 64 bit systems.
-> > > >=20
-> > > > Whilst I have been assuming we'd need to do that sooner or later
-> > > > it feels a bit mean to make it Rodrigo's problem. =20
-> > >
-> > > I would not bother. However, read_raw() and write_raw() callbacks use:
-> > >
-> > > 	long mask =20
-> >
-> > Indeed that's a problem. Not the first time we get hit by something like
-> > this. I know it's not very encouraged (new typedefs) but for things like
-> > this I really think having a specific type would make sense. Then we
-> > could change this one place. =20
->=20
-> Ok, not the same problem in here! long mask is not BIT(mask) :). Still ha=
-ving our
-> own type and helpers to handle masks could still make sense.
+I'm unable to review them at the moment because I've no time left until early
+next year, but I'll make a point of reading through them as soon as I'm
+back from the winter break.
 
-It was a mask a very very long time ago which is why it is rather stupidly
-still called mask :(  I should have fixed it then - not sure why I didn't
-given every bit of coding using it changed.   Hindsight is a wonderful
-thing and all that.
+In the meantime, like Boris pointed out, you could have a look at the work
+I'm doing at present which is a superset of your proposal:
 
-That was on my long list of things to one day 'fix', but not a priority
-given the churn if we pushed the renaming out to all the call backs rather
-than just changing the definitions.
+https://gitlab.freedesktop.org/larumbe/mesa/-/commits/pangu-kmod-backend
+https://gitlab.freedesktop.org/larumbe/drm-misc/-/commits/panfrost-vmbind-heaps
 
-Jonathan=20
->=20
-> >
-> > Since your series also touches this, It is the same story with clock ra=
-tes. If
-> > we had it like
-> >
-> > typedef unsigned_long clkrate_hz (name does not matter much)
-> >
-> > Moving unsigned long to long long would be much easier without having to
-> > care with all the providers callbacks.
-> >
-> > Something that would be future proof would be:
-> >
-> > typedef struct {
-> > 	DECLARE_BITMAP(bits, IIO_CHAN_INFO_MAX);
-> > } iio_info_mask_t;
-> >
-> > But bitmap would not go well with how we normally statically define our=
- masks
-> > (I think it could be done with some nasty/tricky helper macros though).
-> >
-> > But,
-> >
-> > typedef u64 iio_info_mask_t
-> >
-> > could still be reasonable, even more if with time we have
-> > helpers/accessors in core so drivers don't directly mess with it. That
-> > way, it would give us more freedom to change things again if we need
-> > (without having to care with a ton of users - assuming we do things
-> > right of course :)).=20
-> > =20
-> > >
-> > > as parameter. That would be a massive refactoring, unless new callbac=
-ks
-> > > are introduced and the old ones deprecated. Maybe that would require a
-> > > separate patch series. And I suppose it would need to be done careful=
-ly,
-> > > for instance, instead of using val and val2, I would have an "union i=
-io_val"
-> > > to cover multiple formats in a single type, rather than having this i=
-nteger
-> > > breakdown. =20
-> >
-> > I mean, I don't see any other way right? Either we do something
-> > incremental with new callbacks for a new info type (even if "raw" u64)
-> > or just one massive patch converting all users to u64 followed by
-> > Jonathan's suggestion.
-> >
-> > What seems to be clear is that this is something we'll have to handle
-> > sooner or later.
-> >
-> > And FWIW, if we end up in the "big conversion" train, I can help with
-> > some of them.
-> >
-> > - Nuno S=C3=A1
-> > =20
-> > > With all the above, that might be too much for now.
-> > > =20
-> > > >=20
-> > > > Of course, maybe I can't count and we aren't there yet.
-> > > >=20
-> > > > Jonathan
-> > > >  =20
-> > >
-> > > --=20
-> > > Kind regards,
-> > >
-> > > Rodrigo Alencar =20
->=20
+Kind Regards,
+Adrian
 
+On 16.12.2026 13:27, Dracen W wrote:
+> Panfrost's existing DRM_IOCTL_PANFROST_SUBMIT interface only takes an
+> array of binary wait syncobj handles and a single binary out_sync
+> handle, so userspace cannot submit jobs with 64-bit timeline syncobj
+> wait or signal points directly.  As a result, panfrost has remained
+> without DRIVER_SYNCOBJ_TIMELINE and Mesa panvk on JM GPUs (arch < 10)
+> currently masks out VK_SYNC_FEATURE_TIMELINE and emulates timeline
+> semaphores in userspace, while Wayland explicit sync
+> (wp_linux_drm_syncobj_v1) also benefits from native kernel timeline
+> syncobj support.
+> 
+> This RFC proposes a minimal, incremental DRM_IOCTL_PANFROST_SUBMIT2
+> UAPI modeled after drm/panthor's extensible sync_op design:
+> 
+> - Patch 1 factors out BO lookup (panfrost_lookup_bos()) and job
+>   allocation/initialization (panfrost_job_create()) from
+>   panfrost_ioctl_submit() with no functional change to legacy SUBMIT.
+> - Patch 2 adds DRM_IOCTL_PANFROST_SUBMIT2 (0x0e), struct
+>   drm_panfrost_sync_op (16 bytes, stride-extensible via
+>   copy_struct_from_user()), and struct drm_panfrost_submit2 (48 bytes,
+>   reusing panfrost 1.5's jm_ctx_handle), unwraps container wait fences
+>   via dma_fence_unwrap_for_each() to preserve drm_sched deduplication
+>   and pipelining, pre-allocates dma_fence_chain nodes before
+>   panfrost_job_push(), bumps driver minor 1.7 -> 1.8, and advertises
+>   DRIVER_SYNCOBJ_TIMELINE.
+> 
+> Relationship to the 2021 batch-submit series & RFC questions
+> ------------------------------------------------------------
+> 
+> This builds on the motivation of Boris Brezillon's earlier 2021 series
+> [1], where submit queues (4/7) have since been superseded upstream by
+> panfrost 1.5's JM_CTX_{CREATE,DESTROY} ioctls.  Rather than bundling
+> multiple large UAPI changes at once, this RFC intentionally keeps the
+> scope focused on timeline syncobj submission while keeping the struct
+> extensible (sync_op_stride + reserved flags).
+> 
+> Before sending a non-RFC v1, feedback on two UAPI questions would be
+> very welcome:
+> 
+> 1. Is a minimal single-job SUBMIT2 ioctl (reusing jm_ctx_handle and
+>    panfrost's existing BO handle list) preferred for JM panfrost, or
+>    would maintainers prefer per-BO access flags (READ / WRITE /
+>    NO_IMPLICIT_SYNC) and/or multi-job batching folded into SUBMIT2 so
+>    we do not need another submit ioctl later?
+> 2. Is bumping minor 1.7 -> 1.8 and gating Mesa panvk native timeline
+>    support on driver version >= 1.8 the preferred discovery mechanism?
+>    (Note: if another pending series claims 1.8 first, this can rebase
+>    to 1.9.)
+> 
+> Userspace (Mesa panvk)
+> ----------------------
+> 
+> Companion Draft Mesa MR (2 patches: drm-uapi sync + panvk/jm SUBMIT2
+> and threaded QueueWaitIdle support, preserving legacy SUBMIT on
+> kernels < 1.8):
+>   https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47491
+>   Branch: https://gitlab.freedesktop.org/Dracen-W/mesa (main)
+> 
+> Testing
+> -------
+> 
+> Tested on Xiaomi Redmi Note 9 (merlinx, MT6768, Mali-G52 r1 MC2 /
+> Bifrost v7), Arch Linux ARM aarch64, Linux 7.4 (base verified
+> byte-for-byte identical to current drm-misc-next):
+> 
+> - Standalone DRM_IOCTL_PANFROST_SUBMIT2 UAPI test: 30/30 passed
+>   (driver 1.8, DRM_CAP_SYNCOBJ_TIMELINE == 1, 16 negative validation
+>   cases covering EINVAL/E2BIG/EFAULT/ENOENT, and 7 hardware Bifrost v7
+>   NULL job submissions covering stride=32 forward-compat, duplicate/
+>   out-of-order signal dedup, timeline chaining, and HW DONE status).
+> - Standalone Vulkan 1.2 timeline test on debugoptimized panvk
+>   (assertions enabled): 11/11 passed, including wait-before-signal
+>   triggering VK_QUEUE_SUBMIT_MODE_THREADED + vkQueueWaitIdle(), 0-job
+>   multi-wait merge + point-0 skip, mixed binary+timeline+fence,
+>   VkEvent trailing empty cmdbuf, and 50-iteration stress loop.
+> - Wayland explicit sync rendering (vkcube, vkmark, 1080x1080 fifo,
+>   glmark2) verified SUBMIT2 (0x4030644e) + SYNCOBJ_TIMELINE_* active
+>   via strace with zero dmesg errors; unpatched Arch vulkan-panfrost
+>   26.3.2 verified backward-compatible on the 1.8 kernel.
+> 
+> Note: Patches were prepared with AI assistance and manually audited
+> and hardware-tested on Mali-G52.
+> 
+> [1] https://lore.kernel.org/all/20210701091224.3209803-1-boris.brezillon@collabora.com/
+> 
+> Dracen W (2):
+>   drm/panfrost: factor out BO lookup and job creation helpers
+>   drm/panfrost: add SUBMIT2 ioctl and advertise DRIVER_SYNCOBJ_TIMELINE
+> 
+>  drivers/gpu/drm/panfrost/panfrost_drv.c | 461 +++++++++++++++++++++---
+>  include/uapi/drm/panfrost_drm.h         |  98 +++++
+>  2 files changed, 514 insertions(+), 45 deletions(-)
+> 
+> -- 
+> 2.54.0 (Apple Git-157)
