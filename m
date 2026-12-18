@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797552117;
-	b=EYkO5A6brtutI0mmWMiU4yTtIa66lrAvK2GocTE1wzCc8ntilbZxslfUtKahn8IQv4KO
-	 /9cZM0GSkTqAFLDRyFwXpHgI6ZYCZaHVpGLUBOETBWd+ZoqzuHOoWKRYeJmioMsKq4iTw
-	 GCuhxmhQae2AT0i2pHTp5NsdfSITv2LBj/N2y7k13y1sOUlSRf313X7DwkFCJORyLj5xY
-	 04969kLRF9SwoaiTaPsnLFJy061NtoabOWO+A0aI+4b//60qO73h1XRZXR8C9Nrtj3s9h
-	 x5KlEGX++hhWy7oKbjgtogEDc2w0CVjYxsT1KP7uUnGCTz77r5CfqeNvw6uooynOe7Q==
+	t=1797552115;
+	b=Oqj/mw2dtbIKUrUuPN8cwoDPT8PIuWn15ZywyaPAhM0UGK4Wdjm6IyjjjxwOn9pUvrUq
+	 V+bxRlb8Ax0YHQ7L6hZKEO+WUdGSYAPFEL5utuPRmDGxnlpg7yyK/TjrurYZexgeDglAV
+	 KV4rLmrky4xqt9Yye1/ZBlvsx4bQwlBnAImL6/JcRUAjMocs4kI0XksvbsiOfvfpH4cLy
+	 cPtfhuimSOPokpSieI/Q7CK6cXG6nbd8yGm72aiGAVCjcss/HXpOL87r2a3gWNHfEfERK
+	 DUdb86ATUuJZjY3uRJ4yh98rQ118euqGx07Y0pPxSiywAwpE7MswSV+FNVAW+VtykHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797552117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797552115;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7op9CxD5WHZ9F9yOyfS0UbN1obUlCmzb+Vgi4JQqhA0=;
-	b=fi24RGFkTGdkwXLmXU3F9cOKTvayFTxQKqEVqOISkOjrYDxrW0eppC0u9RXB0EEgsbq5
-	 iUibHjIckmXoDgfYZ1tku6pswqSSS/mE9FZSZOcVEBA0e+ubkC6m4r2iq+MqSRRWUjdIu
-	 0SIXuVUGUNqDDVrtCtgOHuR2cuk0prbOhum9okdwzjqkljdryF8fXcfsgH/AhhicvhnOP
-	 UKyI2sjeHqgkwSa8X5v10IEhW+BY/8gIbssQCAwULqaFe+r1ZUv7zW/Xpi/kibnGDzUhc
-	 RVk8s0yTW25DKCxIPZnoumYrNxkKIiWtr2YKVWMaPKmQ1a4JvZiTCzNYqtjJ5+ALkHw==
+	bh=QuwaMZvDyyCbMENRjLapJs01q3TGAWzYrOqVUD9gcZc=;
+	b=HNm3Cdud7gOoDj4D5Ucn2wfE3ezuSeOIbxEJD+n9DvhHskaLWBU4t1jOz9eSoVPWwwvp
+	 anW+PG2eespwD7Wl9XNSGnM0oSE7Gik19RPh4+pMRRhVgvY9D/8Wzv+BFhHwNP2p0dRNb
+	 OmL8UeV4pVXygjyFC0mbW/ghcMvEgm03VKsMTCnhFV3A0oHokk4+xZnGwBiWAWaoKKEBs
+	 O2kBuhNpf+FwU6SXK8GM46WAcJ7Rps5cPF37oiQikiTJYpSMC95Ijp4aPJZ1fuLUVxHYq
+	 LySvIVABlCFHwWO4yPdhZwgGtAnyQDID/1/dgvpccnPSM1URIKegSrj3fikBeTrnthA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cux3AJ/Z";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPmCNzHf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD7E606A691;
-	Fri, 18 Dec 2026 00:01:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D8FC606A685;
+	Fri, 18 Dec 2026 00:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cux3AJ/Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DC91F000DB;
-	Fri, 18 Dec 2026 00:01:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPmCNzHf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D00D1F000DD;
+	Fri, 18 Dec 2026 00:01:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552117;
-	bh=7op9CxD5WHZ9F9yOyfS0UbN1obUlCmzb+Vgi4JQqhA0=;
+	s=k20260515; t=1797552115;
+	bh=QuwaMZvDyyCbMENRjLapJs01q3TGAWzYrOqVUD9gcZc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cux3AJ/ZHP3TaX/lZ0WoXlEXnq3/C3XFnZNB2O8D4eF4cAGhM9bAYpSxcluoc3fzN
-	 JzjrOTh+zYr85E8nCbkXuWvZuFDT8GjC11RYDe49TK9iVcJfOCXtUfh2FXHtGtPv3e
-	 F+xiUOfp997WhBTeVXlD+qtHawj4G2+UUiWnvzUBfBPyIvuTFXev9ek746WFIjqmi+
-	 rNDZJn8KQNvUiO6uCVEuDG620U4uP3KW+2/cvf49b3S8uX2ixIcBajY0J4uqJIj6im
-	 KIkf8IHcBg31LxzL3FGomWhqfZge07srLI3QV4LA94L7VSEUMY1Gcun8SXkrVaqUkR
-	 QxFkYN6h+Si1A==
-Subject: Re: [PATCH net-next 6/6] netxen_nic: batch RX free-list removal under
- rds_ring lock
+	b=LPmCNzHfxPctd2wtrzD0rjcoauk168kd0jmvf/C8iKv6KO0ixwFyNVbiJdL9PiuI6
+	 z3c0yPmjQcJcvDwDL/sBE7GaWt17DGfKz8izxkI3NcBntXNb+IMS8qLrdCfbWmCRyQ
+	 PmxYgKFLpiLdPrZDxLWHJ1X0cALl0WJ6GHaJ3VdjAdDiRt6AT5fgMvRUaiIZhr1+UP
+	 5hYJKJrCGQdM5/58G1UztmS2eEViR49ntkPwDXEk7mYNbZ/b+MguXbUonYNlec29xS
+	 4inJNY5fiEHhnfhNPoog+UVL9PmnqcraiDeRAKBvNlIPcC/35T2bQgX9bbEjg/mjyL
+	 sYG7/jdqSeAyQ==
+Subject: Re: [PATCH net-next 4/6] netxen_nic: coalesce RDS ring locking and
+ skip idle ring cleanups
 From: netdev-bot+sashiko@kernel.org
 To: germanaizek0@gmail.com
 Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
  GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
  linux-kernel@vger.kernel.org, GermanAizek@yandex.ru
-Date: Fri, 18 Dec 2026 00:01:56 +0000
-Message-ID: <179755211645.3147.12669578325401866975@kernel.org>
-In-Reply-To: <20261215085913.21936-7-GermanAizek@yandex.ru>
-References: <20261215085913.21936-7-GermanAizek@yandex.ru>
-X-sashiko-severity: Low
+Date: Fri, 18 Dec 2026 00:01:53 +0000
+Message-ID: <179755211390.3147.4041400314169994511@kernel.org>
+In-Reply-To: <20261215085913.21936-5-GermanAizek@yandex.ru>
+References: <20261215085913.21936-5-GermanAizek@yandex.ru>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,231 +65,174 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-- [Low] The commit message presents this as an RX hot-path optimisation
-  backed by an A/B table, but the table does not support that.
-- [Low] The commit author is 'Herman Semenoff <germanaizek0@gmail.com>',
-  but the only Signed-off-by is 'Herman Semenoff…
-- [Low] In netxen_post_rx_buffers_locked(), the posted buffers are not
-  really detached from the free list.
-- [Low] The patch makes the exported netxen_post_rx_buffers() a thin
-  wrapper around netxen_post_rx_buffers_locked().
-- [Low] netxen_nic: data race between list_cut_before() and
-  list_empty_careful()
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message's own step measurements contradict the
+  patch's purpose, and the message never addresses this.
+- [Low] The test results in this commit message are copied boilerplate,
+  not measurements of this patch.
+- [Low] The author and sign-off identities do not match.
+- [Low] The patch adds two unlocked
+  list_empty_careful(&rds_ring->free_list) checks: one in…
 
 --
 
-netxen_nic: batch RX free-list removal under rds_ring lock
+netxen_nic: coalesce RDS ring locking and skip idle ring cleanups
 
-This commit changes netxen_post_rx_buffers_locked() to walk the RX free
-list with list_for_each_entry(). It detaches all posted buffers at once
-instead of calling list_del() for each one. It also turns
-netxen_post_rx_buffers() into a wrapper around the locked helper, and
-converts a list_for_each()+list_entry() loop in netxen_process_rcv_ring().
+This patch factors out netxen_post_rx_buffers_locked(). RX buffers are
+now posted in the same rds_ring->lock hold as the free list splice in
+netxen_process_rcv_ring(). It also skips idle RDS rings with a lockless
+list_empty_careful() check, and returns early from
+netxen_process_cmd_ring() when there are no TX completions to reap.
 
-> Iterate with list_for_each_entry() instead, hoist constant cpu_to_le32()
-> and ring-mask calculations out of the loop, and detach all posted entries
-> at once via INIT_LIST_HEAD() (or list_cut_before() on partial fill).
-
-[ ... ]
-
->   Test (eth2 -> 192.168.5.1)    Before (P1-P5)       After (P1-P6)
->   ------------------------------ -------------------- --------------------
->   ping -c 40 -i 0.1 min/avg      0.408/0.513 ms       0.380/0.507 ms
->   iperf3 TX 1 stream (run1/run2) 661 / 725 Mbps       671 / 749 Mbps
->   iperf3 RX 1 stream (run1/run2) 607 / 423 Mbps       632 / 604 Mbps
->   iperf3 TX 4 streams (run1)     909 Mbps             914 Mbps
->   iperf3 RX 4 streams (run2)     664 Mbps             667 Mbps
->
-> Full series (10s): Stock TX4 904 Mbps (391 retr) -> P1-P6 934 Mbps
-> (2 retr), RX4 655 (P1-P4) -> 673 Mbps, ping mdev 0.050 -> 0.037 ms.
+>     Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
+>     against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS, Linux 6.6.119) at
+>     192.168.5.1 (10s runs + 40-packet ping):
+>     
+>       Test (eth2 -> 192.168.5.1)    Stock                After (Patches 1-4)
+>       ------------------------------ -------------------- --------------------
+>       ping -c 40 -i 0.1 min          0.461 ms             0.434 ms
+>       iperf3 TX 4 streams -P 4 (10s) 905 Mbps (recv)      922 Mbps (recv)
+>       iperf3 RX 4 streams -R -P 4    649 Mbps (recv)      674 Mbps (recv)
+>     
+>     Back-to-back 6s step measurements in the same test run:
+>       Stock:   PING avg 0.658 ms, TX1 638, RX1 464, TX4 934, RX4 558 Mbps
 
 [Severity: Low]
-Do these numbers support calling this an RX hot-path optimization?
+Are these results specific to this patch? The whole test block, both the
+headline table and the step measurements, is identical to the one in the
+previous patch, "inline P3 MMIO doorbell and status register accesses".
+That means the previous patch's message also carries a "Patch 4:" result.
 
-In the Before column, one tree gives RX 1 stream results of 607 and
-423 Mbps, a swing of about 30%. The previous commit in the series,
-"netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass",
-reports RX1 615 Mbps for that same P1-P5 tree.
+The series also has two stock baselines that disagree. The messages for
+"use RX-only NAPI poll for secondary MSI-X rings" and "allocate ring
+structures and buffer arrays on device NUMA node" share a block labelled
+"After (Patches 1-5)" with "Stock: ... RX1 389 Mbps". This message reports
+"RX1 464 Mbps" for the same hardware and link partner.
 
-Every After delta is inside that spread: RX1 632/604, TX4 909->914,
-RX4 664->667, ping avg 0.513->0.507 ms.
+The later "fuse TX DMA mapping and descriptor fill into a single pass"
+message gives 389 Mbps as the P1-P4 value.
 
-The ring-mask hoist also produces the same expression as before, because
-get_next_index() in netxen_nic.h is already a mask operation:
+The run-to-run noise is as large as the claimed gains, so the stock vs
+"After (Patches 1-4)" table can't be attributed to this patch alone.
+Could per-patch A/B numbers be added for the RDS lock coalescing, the
+list_empty_careful() skip and the TX early return?
 
-#define get_next_index(index, length)	\
-	(((index) + 1) & ((length) - 1))
+>       Patch 1: TX1 714 (+11.9%), RX1 621 (+33.8%), TX4 954 (1 retr), RX4 626
+>       Patch 2: PING avg 0.426 ms (-35.3%), RX1 620, RX4 613 Mbps
+>       Patch 3: PING avg 0.411 ms (max 0.740 ms), TX4 935 Mbps
+>       Patch 4: TX1 642, RX1 393, RX4 635 Mbps
 
-The "Full series (10s)" line covers all six patches and is almost the same
-as the one in the previous commit. It says nothing about this RX free-list
-change. The P1-P5 and P1-P6 labels also won't mean anything once the series
-is in git history.
+[Severity: Medium]
+Do these step numbers support the change? Earlier steps in the same run
+show TX1 714 after patch 1 and RX1 620-621 after patches 1-2, with stock
+RX1 at 464. By these numbers, single-stream RX drops from about 620 to
+393, which is below stock. Single-stream TX drops from 714 to 642.
 
-Could this be described as a cleanup with minor micro-optimizations
-instead? Or could the claim be backed by repeatable RX measurements?
+The following patch, "fuse TX DMA mapping and descriptor fill into a
+single pass", independently measures "Before (P1-P4) RX1 389 Mbps", which
+matches this lower value.
 
-> Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+The headline table only compares stock against the cumulative patches 1-4
+result, so the per-patch effect doesn't show there.
+
+This patch also changes the refill in netxen_process_rcv_ring(). It used
+to be an opportunistic spin_trylock() post after unlocking. It is now
+done under the blocking lock together with the splice:
+
+    spin_lock(&rds_ring->lock);
+    netxen_merge_rx_buffers(&sds_ring->free_list[ring],
+                            &rds_ring->free_list);
+    netxen_post_rx_buffers_locked(adapter, rds_ring);
+    spin_unlock(&rds_ring->lock);
+
+Is there data showing that the longer rds_ring->lock critical section
+helps? If the TX1/RX1 drop is noise, could the commit message say so?
+
+>     Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 
 [Severity: Low]
-This isn't a bug, but the Signed-off-by address does not match the author
-address (germanaizek0@gmail.com), and checkpatch.pl reports
-FROM_SIGN_OFF_MISMATCH.
-
-The other commits in the series have the same mismatch. Examples are
-"netxen_nic: use RX-only NAPI poll for secondary MSI-X rings" and
-"netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass".
+This isn't a bug, but the Signed-off-by address doesn't match the author
+address (Herman Semenoff <germanaizek0@gmail.com>). checkpatch reports
+this as FROM_SIGN_OFF_MISMATCH. Every patch in the series has the same
+mismatch.
 
 > diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-> index 3779bf38c66db..d848d57df9fca 100644
+> index 006793d8d72b5..c8b383be18974 100644
 > --- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
 > +++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
 
 [ ... ]
 
-> @@ -1805,101 +1801,77 @@ int netxen_process_cmd_ring(struct netxen_adapter *adapter)
-
-[ ... ]
-
-> +	list_for_each_entry(buffer, head, list) {
->  		if (!buffer->skb) {
->  			if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
->  				break;
+> @@ -1718,10 +1721,11 @@ netxen_process_rcv_ring(struct nx_host_sds_ring *sds_ring, int max)
+>  			spin_lock(&rds_ring->lock);
+>  			netxen_merge_rx_buffers(&sds_ring->free_list[ring],
+>  						&rds_ring->free_list);
+> +			netxen_post_rx_buffers_locked(adapter, rds_ring);
+>  			spin_unlock(&rds_ring->lock);
+> +		} else if (!list_empty_careful(&rds_ring->free_list)) {
+> +			netxen_post_rx_buffers_nodb(adapter, rds_ring);
 >  		}
->  
->  		count++;
-> -		list_del(&buffer->list);
+> -
+> -		netxen_post_rx_buffers_nodb(adapter, rds_ring);
+>  	}
 
 [ ... ]
 
->  	if (count) {
-> +		if (list_entry_is_head(buffer, head, list)) {
-> +			INIT_LIST_HEAD(head);
-> +		} else {
-> +			LIST_HEAD(done);
-> +
-> +			list_cut_before(&done, head, &buffer->list);
-> +		}
-
-[Severity: Low]
-Can this race with the lockless checks of rds_ring->free_list done by
-the other SDS ring pollers?
-
-netxen_napi_add() registers one NAPI instance per SDS ring:
-netxen_nic_poll() for ring 0 and netxen_nic_rx_poll() for the rest.
-All of them run netxen_process_rcv_ring() against the shared
-adapter->recv_ctx.rds_rings[]. A poller whose own free_list[ring] is
-empty calls list_empty_careful(&rds_ring->free_list) without holding
-rds_ring->lock. netxen_post_rx_buffers_nodb() does the same check
-before its spin_trylock().
-
-On a partial refill, list_cut_before() updates head->next with a plain
-store. The list_del() this replaces went through __list_del(), which
-writes head->next with WRITE_ONCE(). The INIT_LIST_HEAD() branch used
-on a full refill also uses WRITE_ONCE().
-
-So this branch adds a new unmarked writer to rds_ring->free_list.next.
-It races with the smp_load_acquire() and READ_ONCE() in
-list_empty_careful(). KCSAN should report it under ordinary
-multi-queue RX traffic once an skb allocation or DMA mapping fails
-partway through a refill.
-
-The comment above list_empty_careful() also limits lockless use to the
-case where list_del_init() is the only concurrent modification. The
-list_splice_tail_init() in netxen_merge_rx_buffers() already breaks
-that rule, because __list_splice() stores head->next and head->prev
-without marking.
-
-That part comes from the earlier patch in this series that started
-checking the list before taking the lock. This patch adds another
-unmarked writer on top of it, so open-coding the cut with WRITE_ONCE()
-would not be enough by itself.
-
-The practical effect seems limited to a stale result. At worst a
-poller skips an opportunistic refill until the next poll.
-
-Would it be better to drop the lockless list_empty_careful() checks and
-rely on spin_trylock()? Or could pending buffers be tracked in a
-separate counter or flag accessed with READ_ONCE()/WRITE_ONCE()?
-
-[Severity: Low]
-Does this leave the posted buffers with list pointers into a dead stack
-frame?
-
-On a partial fill, list_cut_before() links the posted chain onto done,
-which is a LIST_HEAD scoped to this block. When the block ends, the first
-posted entry's ->prev and the last posted entry's ->next still point at
-that stack slot.
-
-On a full fill, INIT_LIST_HEAD(head) leaves the outer pointers of the
-posted entries pointing at the live rds_ring->free_list.
-
-Before this patch, list_del() set these pointers to LIST_POISON1/2, and
-CONFIG_DEBUG_LIST checked each removal.
-
-Right now, the only path that relinks a posted buffer is list_add_tail()
-in netxen_process_rcv_ring(), which overwrites both pointers. The driver
-has no list_del() or list_move() on rx buffers. A later list_del() or
-list_move() of an in-flight buffer would write through the stale
-pointers without hitting an oops on poison.
-
-Would it be cleaner to detach directly, for example:
-
-	head->next = &buffer->list;
-	buffer->list.prev = head;
-
-or to poison the endpoints of the posted chain?
-
->  		rds_ring->producer = producer;
+> @@ -1903,6 +1907,19 @@ netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
 >  		NXWRIO(adapter, rds_ring->crb_rcv_producer,
-
-[ ... ]
-
-> -static void
-> -netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
-> -			      struct nx_host_rds_ring *rds_ring)
-> +void
-> +netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
-> +		       struct nx_host_rds_ring *rds_ring)
->  {
-
-[ ... ]
-
-> +	netxen_ctx_msg msg = 0;
->  
-> -	if (count) {
-> -		rds_ring->producer = producer;
-> -		NXWRIO(adapter, rds_ring->crb_rcv_producer,
-> -				(producer - 1) & (rds_ring->num_desc - 1));
-> +	if (netxen_post_rx_buffers_locked(adapter, rds_ring) &&
-> +	    NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
+>  				(producer - 1) & (rds_ring->num_desc - 1));
+>  	}
+> +}
+> +
+> +static void
+> +netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
+> +			    struct nx_host_rds_ring *rds_ring)
+> +{
+> +	if (list_empty_careful(&rds_ring->free_list))
+> +		return;
 
 [Severity: Low]
-This isn't a bug, but netxen_post_rx_buffers() now calls
-netxen_post_rx_buffers_locked() without holding rds_ring->lock. Does the
-_locked suffix still describe how the helper is used?
+Is list_empty_careful() the right helper for this check and for the new
+one in netxen_process_rcv_ring()? Its kernel-doc in include/linux/list.h
+says:
 
-The other two callers hold the lock. netxen_process_rcv_ring() takes
-spin_lock(&rds_ring->lock), and netxen_post_rx_buffers_nodb() takes it
-with spin_trylock(). The only caller of netxen_post_rx_buffers() is
-netxen_nic_attach(), which does not take the lock.
+ * NOTE: using list_empty_careful() without synchronization
+ * can only be safe if the only activity that can happen
+ * to the list entry is list_del_init(). Eg. it cannot be used
+ * if another CPU could re-list_add() it.
 
-This is safe today because netxen_nic_attach() runs before
-netxen_nic_request_irq() and before NAPI is enabled. All of its callers
-(netxen_nic_open(), netxen_nic_reset_context(), netxen_attach_work() and
-netxen_nic_attach_late_func()) reach it on first open, or after
-netxen_nic_detach() has freed the IRQs and deleted NAPI.
+All SDS rings share rds_ring->free_list. Their NAPI instances on other
+CPUs modify it with list_splice_tail_init(), through
+netxen_merge_rx_buffers(), and with list_del() in
+netxen_post_rx_buffers_locked(). Both run under rds_ring->lock, which
+neither of these checks holds.
 
-The helper has no lockdep_assert_held(). If one were added later because
-of the name, it would fire on the attach path.
+In practice the result is only a hint. A stale non-empty result gets
+rechecked under the lock. A stale empty result only skips a post that the
+concurrent lock holder does anyway. Would a plain list_empty() hint state
+the intent more accurately?
 
-Would it make sense to take the lock in the wrapper, or to rename the
-helper to something like __netxen_post_rx_buffers()?
+This check also duplicates the one the caller, netxen_process_rcv_ring(),
+makes before calling netxen_post_rx_buffers_nodb(). Is it needed in both
+places?
+
+> +
+> +	if (!spin_trylock(&rds_ring->lock))
+> +		return;
+> +
+> +	netxen_post_rx_buffers_locked(adapter, rds_ring);
+>  	spin_unlock(&rds_ring->lock);
+>  }
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215085913.21936-1-GermanAizek%40yandex.ru
