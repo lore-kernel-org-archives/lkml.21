@@ -1,89 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588447;
-	b=HRBYY6STIfuqh+l5Hajm2CvuQxNfckBwvfzwow+8d+/7+XzXw5/LOVOErDRGcIjmuC1r
-	 WkdTcOUOy0RSZOILBGN04WjKjprBvIyjRnyd5EHody/gYOEetlRmHV55FJIwOkyZhaso3
-	 czDv23MLj1W4u2+B6l9ZdSH1OpisGKDFIxUCmvbjM1EAE1DTS6/iJgwfhIO2VDTk03ZPr
-	 XkAemmJ8JyhAE6bbhlcY90xSCQyo0joP251o1S4IiCvVxXZG4HNxeD8j7ImGwQU7VaZWy
-	 yGAyYB8QSztFkkcTSrzXzjo9+1OyVpQLrAANcWUZ5jaLMSk/hYGgXOxEvkUV23K+zig==
+	t=1797588481;
+	b=Id5IjtHtxrVQZBaDzkC08VIfVHlbgWx2z2K48fSJtNB6S1RaxWZ9WQiMhbd+VM9KIGtV
+	 fY+R2sFVIh9nFk3VSVOFvyyHgGg3sXL36zJDHp7eC/Ao+Zzn6lPE0LGrRKz3Yp/8Rm66s
+	 9paGhgycfnZ+49w8xTG2crbAm8TrGR4pV0WJNGtN6M0fQrmG0Sz3+Wg8PCMUPzJ9b+hTH
+	 9amPgMUfmK67t0EarwbhbStL031XFx5y6lznowHAN73M7227/NXdORwTmd8zVtS8CWt1X
+	 2H1pbMoQyh162UgjUVx4xqQ0lIDMIn1QIra6icBEwgNvR/EUq+f8fn+ISyuHR6ZFJRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588447;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QVdmhI9SmrUB1Hkz3+y0hXnsyWcZaMXp1lLbX92c6jg=;
-	b=TXTVV31ln80kDG+4brQSLXAzSrJC9jZt1gAbJXMuQMTvsFez4tN9gXdSk29mxl1ZnDTn
-	 vZLTgYxdYMjc22ok8EzOwD/A+Be8HdehDv+VuSoVKIGW/K14vpmZpsiV3DLQnY3oVQ3C9
-	 XKisWwQ9y9pPx3WFLTzCumuEJsSzypUOSSFRrhahReROsNrEqDX0KtjawMVuKwuV59dbR
-	 /Jav3Yp2WcdpLwPArlq4CVQZSTP+VyDkktjiJZjRVD5tIjGOSTHvWkm32dt/j/pIaeLT/
-	 OKr2jS2X7vW/AEpQim+adMX+GCRGJ0AeA55llqE4lCQ8/18mBj7ZU4FpQ/nD8H5nOWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588481;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=EdjkLj3ZfsWRKbJ4ZacGL/Fx0LRjstqSopiy1zh12DM=;
+	b=sY1UbfX/TaXvqJ7tIzWHs0LgDdnPd6CziFtAxDkPkywvZDv9mczTAkC3qONIwut9gjAb
+	 K+DZnJwsLwje+7KDBUdgs6dzoQdb2GHdgSnfmkBep0iuqn83kXPktiTPfcRhqO6R+jj5A
+	 DaR4ovHCy2bNYLDgv7hDHLNVPYhSRLJsai0CX1Uq1u8oGKsgBsPtiqVH36l6Q7AU5TpHB
+	 gjiPKFvT0/iY9lOcKZnBlM700NXGkYG14OtMmvt06wvb71bTBeEz33z8BDQvVDXZiLxh5
+	 UDOyYnCx0bsdeHkcBZBsGTgSv4gRglkp7+2aRnUJiFjHUjCv0jS1wBw16dRQlEbXfaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK3jbzwS;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yn3j2zBg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43F1606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43F1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0AD3606A32D;
+	Fri, 18 Dec 2026 10:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK3jbzwS
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so261477a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:07:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797588446; x=1798193246; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QVdmhI9SmrUB1Hkz3+y0hXnsyWcZaMXp1lLbX92c6jg=;
-        b=vK3jbzwSarzF1y2AFKgzxgTCdFYsuAQtA2UGYzYO5CaFbtKDx0gFltL+pBjtg/1WrT
-         dE4o6HiEpSBjv9mqE4VRf1OCgBaPXLBbnpfbuM7gTIE5BLnRpCd25BMpJmSC8zI1rrxh
-         Bu+P8Vt+8IJ8uGEFkAmZz0Fy+yuW81ds6NcZ73ZPCU/uW1fMLoKJfOPEFLXTk3MLx6lt
-         Eb781OX65ZEPEowqcFWbi8jgHBy+861SdyzCDb8e3dwXjA9hkUVAyUbGeYNTyNcxtEOy
-         FiwUnW6VgapVGkrJmru9FyC5u2Dhf0vAmXackkQMA406W9l/74MXIUlGxhRFeCmCKANP
-         5Www==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588446; x=1798193246;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QVdmhI9SmrUB1Hkz3+y0hXnsyWcZaMXp1lLbX92c6jg=;
-        b=eS+Aitg2/f2xXGCnQ0R/Mrenw+B9cpdep3bXeC8ZQYuyCwcewHK6QaUGFe1fVqruzM
-         jj/NqzjUjyT4DBHgACXoEx9uMQLr+GM1baSKBoI5R13Yt0IiF4NuQH6LzxOVofHpn6ug
-         Gd+jxvGfLDhtNzY40URLEq47pw7Svk1yKkeyldAUX4K9jRWwEc+A1FJ+kIFlME4H9Hpd
-         0hewWktpIsLUzKTjKAqETLVCHnJglnvSzKyowv+y1VTR/8htNBHa6NZTpPhw2GnTVxj0
-         P4nu3b6gzOvhKQQ1hzySe51uUYWtbEnrhhH5JrCHFWcWkzUe7HOZgxK36gM1+JGHkxXc
-         tKsQ==
-X-Forwarded-Encrypted: i=1; AL+hErEZwh9GZ5sBuXEy/Fw3/Po6gzdfAyr2yCRpIxvL4Q1hkBAkt2UjG/wIBdBvaQCeA3iP7Krk9UD0+cglfuE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwLalvGIbQ97wwIPidDZyLYdUzQmxiW+C3fmkpQ+2YuWo3aqns
-	Yrq0wDCOfu7YtEvajS8j4bZgNPH9hRW/fKYV0ji1YBQU0FkxuXLFfcCmlK9Vkw==
-X-Gm-Gg: AZFdTZdi0Y5jb+R9hhaF3bTL3pGl5NPbiZoNm5b3vDK9EqWAmNQFMAQBvq3GVf1plb8
-	fuciFA2wzGykEfYLd33j9RHl4fGUai44DVIk7vp/pXzWpvx1X/fRHKOEMB3J9w33Y4VVKIGnC4E
-	SHRpSJZK7Da3sg4nYwB9YJCNG/gVfpJ6mQXPg0CY3Cb0BmzNxiJKSYbfRSzxgzvZ84vOobJZ7/T
-	BkV97AIkNN+bgUvEYWNpvqN+MwXjOxxdotFMp6msCOUUnfx2zrqE13mqblguHInzNSbOi2qT7iU
-	B8z7mip0J+VszwdLWGPHlRq1ETH7Wzty6t9WX06EyhUZHHJrDybhuNa5Hwu9C5xow4wNBKSndfy
-	zKj2nSpJbeiMoTisNKOEU1p6V+1qYORvzEnh5TbafeCJm9ruA+zlKuiFO6fO2RktMGs/PFGwj+J
-	hD9/f/ZFPkC7wgyE1KY2m5u/uAvQtIMJ21o2ZOdQimAYQqNAjjff16mktXh2Q7ElpDdGZMh14Oa
-	suUWvJ4OUtTQeDUaroQqVIHlj8IRc4Srnmg5dvD238L0wvt+VyTR7aA3lJtLdawccZr/Ch/hiwA
-	nA6lwEmhNdJslFnubfQmjkXrVAqyleHmLgyuDKrg+eEEBAsLdDO1TlAWfFZX+/Nomf8hJMC8OQm
-	wm4IizUiUtny4s3mI
-X-Received: by 2002:a17:90b:4ecf:b0:3b5:32db:130 with SMTP id 98e67ed59e1d1-3b970007201mr2650047a91.13.1797588445977;
-        Fri, 18 Dec 2026 02:07:25 -0800 (PST)
-Received: from [10.11.17.178] ([165.85.203.123])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c51b354sm1894307a91.4.2026.12.18.02.07.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:07:25 -0800 (PST)
-Message-ID: <dacfc916-59c2-4078-b067-eae3d8d0d139@gmail.com>
-Date: Fri, 18 Dec 2026 18:07:19 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yn3j2zBg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C830E1F000D9;
+	Fri, 18 Dec 2026 10:07:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797588481;
+	bh=EdjkLj3ZfsWRKbJ4ZacGL/Fx0LRjstqSopiy1zh12DM=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Yn3j2zBg14/1qqz+y8vkFOrlkSWVstc/sTrRxHIqBtnS3vf/mlhKW25IzZgrBfiLf
+	 6DTh0HpQbusGNEHWKqWeK/zzpRiRtSIA7NPVQ591AbcleFRyg2KCIEpfjPVaOHeV7n
+	 vKG11pHq5xNcL2yYkGNgIOua2JvWyFLK22UU7HSvCKptOCkhSKNeKM4WSllch2VLER
+	 up+oGFb68lKSI/7/CF0O11QTj4XeKFNq5AS+AsdSvo/pxeSueRvIiXMKnxJpyYIGBE
+	 m72u3emGpR2k0HHy5YW9sYIXCzrDmY2khomtbBbgApOhz/YPUFwoN9oUhHJHBy4bUL
+	 qbO3pBSOsqWQQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,55 +49,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/6] media: amphion: Restore VPU setup after power loss
-To: "Ming Qian(OSS)" <ming.qian@oss.nxp.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil@kernel.org>,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>,
- linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
- <20261218-amphion-pm-v1-6-280413ab07de@oss.nxp.com>
- <95758186-21e6-4cba-a18e-7a16a67ba42f@gmail.com>
- <ayTp77KQfLzPFOYV@lsvm11u0000189.swis.ap-northeast-2.aws.nxp.com>
-Content-Language: en-US
-From: Chancel Liu <chancel.liu@gmail.com>
-In-Reply-To: <ayTp77KQfLzPFOYV@lsvm11u0000189.swis.ap-northeast-2.aws.nxp.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 01/10] tee: qcomtee: Validate all parameters for
+ TEE_OBJREF_NULL credentials
+From: Sumit Garg <sumit.garg@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>, 
+ Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
+ linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261211104200.3403178-2-lee@kernel.org>
+References: <20261211104200.3403178-1-lee@kernel.org>
+ <20261211104200.3403178-2-lee@kernel.org>
+Date: Fri, 18 Dec 2026 15:37:47 +0530
+Message-Id: <179758846734.13118.8308294436420697910.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=874; i=sumit.garg@kernel.org;
+ h=from:subject:message-id; bh=22qvUdt9ZFYsnG3xL1/D0JUSiI5WSScb7vl/iRPQIUU=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVWb/3Lg6wSDp5SWrLohttTuurWr742ex9WHnYjIPHM
+ cJHS1O/o5SFQYyLQVZMkSX167dp24T+1YZaneCBmcPKBDKEgYtTACZyUIDhvytjX+Pe9udZTLsc
+ WO7avfofuL/lycUo30k/9L4u7OM4t4/hn5LY7Ew16z02X+Ym1x0PPJXSMSN+fcEc9u9hOb/nbzp
+ TxwkA
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
->>> @@ -708,6 +726,7 @@ static int vpu_core_probe(struct platform_device *pdev)
->>>       pm_runtime_put_sync(dev);
->>>  err_runtime_disable:
->>>       pm_runtime_disable(dev);
->>> +     vpu_core_release_active_resources(core);
->>>
->>>       return ret;
->>>  }
->>> @@ -721,6 +740,7 @@ static void vpu_core_remove(struct platform_device *pdev)
->>>
->>>       vpu_core_remove_dbgfs_file(core);
->>>       pm_runtime_disable(dev);
->>
->> You can use devm_pm_runtime_enable() to simplify code in probe/remove.
->>
->> Regards,
->> Chancel Liu
->>
+> qcomtee_root_object_check() only rejects TEE_OBJREF_NULL on
+> QCOMTEE_ROOT_OP_REG_WITH_CREDENTIALS when num_params == 2 and the input
+> and output object references appear in params[0] and params[1]
+> respectively.  Because qcomtee_prepare_msg() groups parameters by type
+> regardless of slot order, user space can bypass the check by reordering
+> the parameters or appending an extra parameter and register as a
+> privileged QTEE client.
 > 
-> Thanks for the suggestion.
+> Scan all num_params entries and reject any input object reference with
+> id == TEE_OBJREF_NULL.
 > 
-> The probe/remove PM calls predate this patch.
-> And the new cleanup relies on runtime PM being disabled before it
-> releases the core resources. A direct conversion to
-> devm_pm_runtime_enable() would defer the disable until after .remove().
-> I'd prefer to handle the conversion separately so we can preserve that
-> ordering.
+> Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
+> Closes: https://sashiko.dev/#/bug/linux-c6fcee36-b47f-4110-a829-00e9a88dbc17
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-Indeed, it's another topic.
+Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 
-Regards,
-Chancel Liu
+-Sumit
 
+-- 
+Sumit Garg <sumit.garg@kernel.org>
