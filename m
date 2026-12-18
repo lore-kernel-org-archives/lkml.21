@@ -1,114 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597378;
-	b=pY8ANuoqewO8A7KidxwJLc/vX2WdMCfvy9uBMh3NmReZWuRvF8mKkv79ziqbTcJo29Wm
-	 5oNY8Xl6fBgerNq+l+3Miv8CX7Qtjlw2I5oLmojww79ObrrN+963oWNc2SdAl+esbqb4i
-	 YtBT4/YmSXYowX8W/0X9gVfaWvHU7cB4j8PcB0q3kzZfOcqr1FsHGOp8NRGTumGWHszcL
-	 93zQeRD5/Fmhc8GnwOBYDxDYPhC9KgtYXORbhzO6x0KWYP9cw0597foOrYnwN0eS/USut
-	 3+nW+PRhpkS+Niu+rHcoc0+W3RHjKBvoPMGZ4Jo3pxrUHWjPw+KSGB557Eak/zxk6yw==
+	t=1797597389;
+	b=JjlwJu3AEjPkoDUVZAKs0V4nQ9r4LOC9rpSn8bFb2b5L3oQ47vOpfNhxq4eV6suCxZbQ
+	 atIuOkKu7rQERBzfS4nmZzia/shMnP4McYU9DdBaV0Bg3EgiMq8IQ5jxLe7pDk43tnN5q
+	 vkFUyW5BiGfC7Js74lVM6NZlstwyj5tRmPhGYHBet+rYBOvqRaC58XJvefnLSAUH3d8F4
+	 qfXIgD3bUXVmqbBoBOaqj50/45f9wmT4vpuuNeseW5gqSBd/44g4GuEG9OdIwQMQjDB9f
+	 iJ1ouWIQNCDFNAzH8gWtk31EUUiY+RFw6U/eRvFhdqPzk/DKhNJXWzbVsPCueuRASHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597389;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=rUeOkPtktgWZllNODze8M6byIvMsptPSkoYUu4kSSgU=;
-	b=cjQWGxYSo7iTkfmy4/wkz7nZSfZtgThsEhGl6CMcxHH52oYSRXiuL4FWi4uWXtT3sUon
-	 XF7JRa1rHZP56zxuOeuJt3OWdltuYO0SyDBR1Xu57igP0jPGXqiftv505hZA+RnyYajA/
-	 6whgDSFGn9b3NiVLByl/CU2/tvQKd3HC5I+C/MLFxz1DJbQixkMVEacFF5qwaBlPm9kFX
-	 sG3eK8BZEt8FVFWY0kpWofyyllH12nHyg67YyFv7kcL93zPWxONzT3U3vNy9T5h2TEgcp
-	 as4J/SlSOdRXTojXe4oiF46EWj2w+GvZURjwzTNGJ7b1XUp/h5RTLUWPBtbdXVavqfA==
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=obKHIZKQegsR2DWCAN+Cv0O1ImGyAkPmARpwxET7Nq4=;
+	b=Uwj7WITAMcmr3bEVixEWe+eKSSC9vSN0xyouHpy1XyT8JqAcdl7/dcuycs9tcgaMUufT
+	 /ZqufaYljI+9Q+uigvCC6ogiI6c7Jsqn7VETSgbl3CqO8b88SM1lmZLGr3CxQhbsNn083
+	 GXT9XnE/3yhAxuslqc2tSVT+gq1Pdgna7old04vwJRnNNjIzgkeZDtfh+S98ZYyQA3It3
+	 0r2DacmoIXprNiGWVfNF2RE4Eztg/PFgR0Z/lvJ1wdB2/Sua7UiRhXZw6NnMHN9a2WOKY
+	 BXEg1brp4QQ0UFbJ39SekY4f+n2rxD1mgyjs8WTOI3GuSQfvBmIiemb0OmD91lI4Akg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XgLd9ksp;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T+uPF1tR;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MZsLdO6M;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SOQUL8AS;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A06606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:36:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A06606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08CFD606A68E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08CFD606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XgLd9ksp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T+uPF1tR
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBg4OF173459
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:36:17 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MZsLdO6M;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SOQUL8AS
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BICS3mq1633509
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:36:26 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	rUeOkPtktgWZllNODze8M6byIvMsptPSkoYUu4kSSgU=; b=XgLd9kspTgp+B6xO
-	fFz92Nde02KXfw7FQ2UcnyYwqnxOna+bpPzH/FQbj1A7RtMmFKPhWkixO6J7PeFW
-	Es2X0TQS+2bqCPGaLqQhjv4Cmg8rJt8LqHGEzznPfCOEK5+/Xbiiz4pe4ymIxfZf
-	EYmdKIqpb7WtJiZrAaibBii1rPLpzfW9X+pLSN3kyG5fenZBGJHtjjFejPolZ2Po
-	xfPQQjadnrQlSoEHeYfbHDAL59fIpzD/E93u88DOiaExfkUqZaW3wwYhTcs4mY3c
-	53iQt/9tpEEkDF1bNw7EciITmhkrf2tdKciv1736SAvK8Y8T7b/2HtmvlxGts/Ev
-	5bOakA==
+	obKHIZKQegsR2DWCAN+Cv0O1ImGyAkPmARpwxET7Nq4=; b=MZsLdO6MryIRw8lp
+	YawKAgtFluyJRdXdJBxtdjTPM/43BU6In6YxlHK6BO8bPYdtncn6mHrS4TPMxRB5
+	nEBtNF6SuMGoUeYRvXR6aUjoo+MdFfF1OW3w0Epzl4DyEOAUCm9XTKtJBudASmPN
+	/X7+baTX+uPCTHE9h26AwKqM90NBWch/6SfoVXJXr0fqW+J9GZBVtBUSNXudqQsV
+	6xmcN7Sh6cedJu2M/JWgiRbhKAsksKGBpPpz/AtAUI8YnyawMldZ+CH0x/C5eDxj
+	Zf9GxzliwHxsvrN9Zy6LseH9g5wSL79M8HgQKUcqKwsU5dsxlNCECWjjnnN9Euf0
+	jahfag==
 Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmj90vsv3-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn4v3r1d9-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:36:17 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b92ffca1d0so1727698a91.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:36:17 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:36:26 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b99151950fso914520a91.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:36:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797597377; x=1798202177; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797597385; x=1798202185; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rUeOkPtktgWZllNODze8M6byIvMsptPSkoYUu4kSSgU=;
-        b=T+uPF1tRmXLKgwo+DcOGKZzH5xImaK/2a1O8m0Pz+DNzoILwszGUopQ6ZfBf+8A51t
-         Cuc+WMvRX4uEvCFhYzloynGVD5IyB6J72xIXeUxLl7Bce8SkwcCM+Gu/Q61VNfcIfFZp
-         PCcadLOCMXnO1dVkkYXtiDFLouRuSsTBBd32Sv4j/4X2rP02Tw58sMCY15H3PhI6JAFD
-         QQVo/4YsXDltJKg+o1eDP8vCiBMpNJ553dhu8i5oaohFMjEBCtUiPsxT2AWp1y1lHSEN
-         dLWb+LCVIR+Sid9ZUZGAMn5voF1J6zoK9XGQl5wFIwNESt1mqHOvhpPfqjnSAQBTuNtO
-         Z98w==
+        bh=obKHIZKQegsR2DWCAN+Cv0O1ImGyAkPmARpwxET7Nq4=;
+        b=SOQUL8AS5VAzU6sfga1TMHne/LgQ3FaciZjPkNExUqHNHVTL8/OJM0j6mQz5dcwp33
+         h+wvOUEfhS0eSL7DJ0iOMrKkgY7La6zj37LlDKnVZZP/zwaT4mfEJhUSxfe5t5UO0aT/
+         q/w8dwcdoDnrsUutzc1h7CoRz8bO+66XhWXMzvaaSHkyEUfkILyq5rlwCOASLDru+XqF
+         bh0kwpZ9ILtu4iR1cPtU9iPqY7LpktZS8oSUaz1oMZTPPTlrdLdgSg3xKnbv7X1glm5I
+         n4gSqZb7BAq6Lnz0fzC6EwkBMjzjonclRJ5sQaF3qqIhvpjHbQWT9+Z9mGeIzzw9WIOp
+         1waw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797597377; x=1798202177;
+        d=1e100.net; s=20260707; t=1797597385; x=1798202185;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rUeOkPtktgWZllNODze8M6byIvMsptPSkoYUu4kSSgU=;
-        b=FGNXJDBVOCq6aKgL61Udzhlr7FDLdeBSgVtdjB3BPB61qf0Lct9l0JPzc1T/TdVWym
-         La5QHvX5AmAbtAS6x37iyui3oOUmTlpV+LO0J0DdmA2j8YlCberFV9tn8l3lUjyAiH9F
-         7wDZuTQTphsH4DSlNjeNms58g5l8e0YePr1WnmX0IlQFXTaclD35BFnnhxx7UbZVdx7G
-         Ozv7/ljuOIYvhXrn5SOK3/nFoRUMYK+tjB2oJ+lPXgvpWgNAqO0DveeV8QTYPV3ou1oR
-         LYWwDyGIWqdnPdH76sks5xKbJIFxTv9JRiPeqD6vIJ64MnIndpYFIZ5HrmARkf3sKP0f
-         559Q==
-X-Forwarded-Encrypted: i=1; AL+hErEtZGLCma9iwzdjyKlNQEdLtXzfwHyU1Pl9eMnapU3V1p9CEAC/YASVeO/7LEBli3i1PWP6KY7PXCzq8OA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdxAG8QI7FYIBrGigxstLL3CAXiUx87O6h4WKDxvgx/dt7oOh+
-	27VzzoSNlHUKFzjV/8ee6mUIZZZ2RQbBnNHOubiloHARJa6x/MIw2MioiywUjkDxcV8f6TBmNYo
-	4UJeppUmwhw/wamluKQXRA8fzUcRuX3CIhwldQ2bEQCv1lcMEiXTwddv+5IIF7uwAbw6ML0ZRmN
-	8=
-X-Gm-Gg: AZFdTZd44I0loGYkp1oj5y+s69CmwQbnXnRhCMbHcTqCqk56xlaRbWMVWiph/pPUGv/
-	FnZBpQhoLPeszWzJ3JnICm+kzXlHRSpyRwQMJ07rQGTCmD0flr8qigVGfDFQgz9bOT05m99WwxA
-	Q1VCLeq+lUz068U/eQ6qdV8Z2qFV9L4Pma/4H5pnKDAkrAUUvVT4mUVTNkLvPqmqXOV0yM9mWto
-	PbIxD/PJKb31wz+KT8vaubzBO71x7fF4Rx16wRr+YiqUS4FJJm65vHjmayB7+y9xUup+7YCyFpg
-	PiG8OEENLNkO/QfIrLuEFRrrlu+Eg8puKcF6Wi8kqDXNs295dPNhfHJLvkxRVmxK7etuB/Z+QX1
-	FKt7BmPPXxoLNCMMzu+hnrl6XkwbTXHYopmWwVF40WPtAZazeuYNtCGVWG90kL0c7DhnkvzqQcA
-	xUqM8wQyhcaUw=
-X-Received: by 2002:a17:90b:48d0:b0:3b4:393:452a with SMTP id 98e67ed59e1d1-3b9701fbfdamr3525428a91.23.1797597376753;
-        Fri, 18 Dec 2026 04:36:16 -0800 (PST)
-X-Received: by 2002:a17:90b:48d0:b0:3b4:393:452a with SMTP id 98e67ed59e1d1-3b9701fbfdamr3525384a91.23.1797597376140;
-        Fri, 18 Dec 2026 04:36:16 -0800 (PST)
+        bh=obKHIZKQegsR2DWCAN+Cv0O1ImGyAkPmARpwxET7Nq4=;
+        b=14l6I8+5wg1A9FVih5TeYc7EweH1dk8+GtJeFIRrofw+TYpvrz/d59GTl1aQMKVimG
+         OnQtL1UvAxbkozza5bMddRPSDDXrlj6Xj8d18K+V6WUWbNXiOfkDpKOje7F6w4hv3BNv
+         9nKrVY0KXAf4OjoeGM4JrLEDY1w+Bd/v6Z+pdrPcU2fzrhrN9AxGYvo7M0aLGD+1HE1A
+         IC9gsVUm+B1D3mMBPxeENi9e5SAcr2WaPOYHhzdYU/ZGOz/EXJjdlZ85N4clQEhQ+vVB
+         mSO+0WAJ4cLJtLtnBn1cYCuR213dHDEKMj6COCOjT8S47HtIbIOdOhMjGRgQFK/TYmKl
+         Id8g==
+X-Forwarded-Encrypted: i=1; AL+hErGP2MDcJUSmRVjzJgKOB7JLXSbqILi+Vutoy7sunyyYJFwVmt6dorxFfgNRHfBxh7JWp3+FXkErWhRlJYg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFennKqvFs8xu21LZIQAtLag24TqbRsy0oREy+tIl8FOVV6zCU9
+	bhT3FwX5c93Z1Eu0r+ox8eg2tLeuu7pXJiqMQjFb+xR64vE7iUHlarAiAZ1SoHSX9CEHBprd48f
+	wkWgJKlZ4sSvouFP53hyrDqmr6ba6ZwehgJ5TSDe8R12s7qoO0iCC+ejwRGmqCcsj/9M=
+X-Gm-Gg: AZFdTZdVNaU8Q/6y8zSPErBoTm29J9VZolP6ygMoyvc0YBj+RES7U/HvsX4jERpJ0kf
+	auMSgG+u8AOSHPovM1cE5uur9yY1xfxbPSwlxLImZmPidYPygt+ttDfUXU8PrEmUWuvupVCopj8
+	wP38GrBMhQNKKTBG1xB0CNDcJto83nau3kebB5F7Rtll/FqQoC6vx/ffpLooD77Qbs65WkP9dQb
+	ogzGDaQQzr4kFVhc621DdicyeHP7d9aRDvHj1hOUetYdTSBrg67whTfHLxjX3UiPuFQaTT/LsAy
+	1e6SxW2wyVAm51Zu4Z0hLCd8blvn2a3nTTQaH5O/ovCHUBVhCzdNprp2vmTGTJ+5RfsSJ7LykpL
+	BmiLbtrbbCY9TidFn1nz515Z3uki6YK1jnJzSDigGH4Cqh23J/2nzE05aYCyfwJks14i8MF1Rl4
+	NfGHQIBQiBTN8=
+X-Received: by 2002:a17:90b:1d45:b0:3b9:5ce0:fe90 with SMTP id 98e67ed59e1d1-3b98f6d52cfmr1794977a91.64.1797597385180;
+        Fri, 18 Dec 2026 04:36:25 -0800 (PST)
+X-Received: by 2002:a17:90b:1d45:b0:3b9:5ce0:fe90 with SMTP id 98e67ed59e1d1-3b98f6d52cfmr1794939a91.64.1797597384611;
+        Fri, 18 Dec 2026 04:36:24 -0800 (PST)
 Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d78dfsm21599067a91.5.2026.12.18.04.36.08
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d78dfsm21599067a91.5.2026.12.18.04.36.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:36:15 -0800 (PST)
+        Fri, 18 Dec 2026 04:36:24 -0800 (PST)
 From: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 18:05:38 +0530
-Subject: [PATCH v6 03/10] dt-bindings: display/msm: qcom,sm8650-dpu: Add
- Qualcomm Nord Soc
+Date: Fri, 18 Dec 2026 18:05:39 +0530
+Subject: [PATCH v6 04/10] dt-bindings: display/msm: Document Nord MDSS
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-nord-drv-dt-v6-3-ee40272a9c80@oss.qualcomm.com>
+Message-Id: <20261218-nord-drv-dt-v6-4-ee40272a9c80@oss.qualcomm.com>
 References: <20261218-nord-drv-dt-v6-0-ee40272a9c80@oss.qualcomm.com>
 In-Reply-To: <20261218-nord-drv-dt-v6-0-ee40272a9c80@oss.qualcomm.com>
 To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
@@ -144,68 +142,472 @@ Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
         Nabige Aala <nabige.aala@oss.qualcomm.com>,
         linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.16-dev-d5d98
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797597341; l=1033;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797597341; l=14987;
  i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
- bh=97GWNP4IQ7JtTDZlSHIiENcj1pqRVEarHw2QvPKT/b4=;
- b=vWZ0NdCD4rhYu1UVY7bJSMcJQHwT3IuVq+xs8xoP9oBp1u6NZ8OkUki0j3ubH25BPL/g3SlD6
- x1FUp4cOHhBD/OItgCgyoxLc4eEM7SKb1f9y9uB62jSGpi6BRM6aLxV
+ bh=O87scwkXJuAxfKtstGFi11I0QN7SfHAtVxepSWStC70=;
+ b=LgCA/AXHajLni2xTbVWwzAy1hSCRrBY8meQ/8R0aSjJ58QVL3dr0ZMuVvEuB0Cv9aUOWAMu/P
+ 2zGPGee1wQxAPPqxjH/7M5ElyqF5TAwi3OA8d8ETdM1D/Ylb9WD7+mM
 X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
  pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
-X-Proofpoint-ORIG-GUID: gh6i6Ghy6vNZERtpAX2OYEQd-E7dTDKO
-X-Proofpoint-GUID: gh6i6Ghy6vNZERtpAX2OYEQd-E7dTDKO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MCBTYWx0ZWRfX7QIONGmn+RGj
- xVzr3wZ5WaMTELTWXxvaf95+b/WR/CgYDueIz4nzM6UYe/OvTuAlR6UxeVO30RQiz88FPecbNL0
- AxKlEs1/74xCD1En2jIBHWsNWJi3/OCPwrQdHU+27ElraoDYcP6Z1kVAIawa+fdA4wG2tDHoVXh
- amNqMzGQ/6v49e8wdFNp+bpBdCpVnUsYv1z1DQT/dol/UBC9H1deHUZk/4qZ0qqoxhQbafWRxtR
- rrn42s5wQe2q9bKhz1MOdRXEnSsTdgs0+PAAV0oT2Jm8+biTqdvT8L9RPYou6M83NaQJO+cWdEt
- JbTLuk1ovxbC17kElY/Ae1Qhjza2whPaH0fGLoFNOCSlE3Jjfhu2UJzpzVi9Fce7pCsTkYKwnTu
- h7o8V9px49rqWPboIrYMCHlFIUUZV+V5Sb9/rK8YPYX1UM9hZX+sAO1qBoH+ISZDXxV/9XupuTv
- jJMHKiQ3kp/f+Om+9lQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MCBTYWx0ZWRfXxrQdbPk+nGxG
- Y2HQsB4gfNcylU/9u7F0nbVWFp5El6+oiKdgronD9SvhN2PeTRO4ndBYLWDPq9tWxvtNccEHgtF
- a1uRn6PV9wucDuoYtqTzN4Rj00UnJ7E=
-X-Authority-Analysis: v=2.4 cv=HpzjiETS c=1 sm=1 tr=0 ts=6b2528c1 cx=c_pps
+X-Proofpoint-ORIG-GUID: 3rr8xuTCYUq4P7FtBXU2wQUET-d2zESS
+X-Proofpoint-GUID: 3rr8xuTCYUq4P7FtBXU2wQUET-d2zESS
+X-Authority-Analysis: v=2.4 cv=dZYVTnXe c=1 sm=1 tr=0 ts=6b2528ca cx=c_pps
  a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=N1C_6yC1a-OohJVF11cA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=7d_QaK0HgB4quCyenD8A:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MCBTYWx0ZWRfX11wdKB25dhMN
+ cuvoTVA7RnLOIG3Ohl9kKDFh9vcgi2O9Ais47jEZeY8+8B1MZRhnMQTYnAIz5wDv84mMwVKbWOK
+ lB1CE8D0f3QwyB4zqqToyS7ANLJVmVbbtsNxj9EeWp4lbxm3E9DNlvfF+9h7KXmR6D5prM5Grl7
+ S/uDDP4uWaG77ilOyNrBFAZL0Q0HDfNTWlnUxAPW1notiTnA61Gzw9D7z/SZEmdLMG15dMhFZ4o
+ yzCF+qd3G95R49xC4rJsGEaXD0FOJFJsFEq77kcUmzVPcASrBpcpObnvpdwCVinswJKUMU2i6ht
+ izruc0VtqpzsRGVX7rjuczEE+Nmd7kQwBR2wtrZZcHr4cceQimjou2w/VPxlzVnRPJv20eh9CeR
+ ySm+ZfJPV4kFH9sCGmxZaEi2tHyQ/1v517IUcUmIc/Qnhxn9WlgRG24H2gbtGvKCrGiNNs9FyiD
+ DGjiKY7YmFkILSkmwLQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MCBTYWx0ZWRfX5kS9EB761KkH
+ DSZ5FQfvX7MyUxEFgHKeh935Hn/tSaSn+7Jom4bLPvLltKAETSpBKThFwh0SQnd+gpdBw7okE6B
+ dZW9VWKl0mUxF82rzcAtwndFzHPdTzk=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
- lowpriorityscore=0 suspectscore=0 spamscore=0 malwarescore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180050
+ priorityscore=1501 malwarescore=0 spamscore=0 bulkscore=0 suspectscore=0
+ lowpriorityscore=0 impostorscore=0 clxscore=1015 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180050
 
-Add DPU (v12.1) for Qualcomm Nord SoC which has noticeable
-differences against SM8750 (v12.0):
- - Added additional DSPP blocks
- - Added INTF_6-INTF_10 and removed INTF_1,INTF_2 and INTF_5
- - Added one more DP
+From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Nord has a new MDSS 12.1 revision with DPU 1499A and two independent,
+DP-only display interface controllers (no DSI), which no existing
+schema describes. Add a dedicated qcom,nord-mdss binding to document.
+
+Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ .../bindings/display/msm/qcom,nord-mdss.yaml       | 409 +++++++++++++++++++++
+ 1 file changed, 409 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml
-index fc19bedfbc0a..a77d3b887fa6 100644
---- a/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml
-@@ -19,6 +19,7 @@ properties:
-           - qcom,glymur-dpu
-           - qcom,kaanapali-dpu
-           - qcom,milos-dpu
-+          - qcom,nord-dpu
-           - qcom,sa8775p-dpu
-           - qcom,sm8650-dpu
-           - qcom,sm8750-dpu
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss.yaml
+new file mode 100644
+index 000000000000..db4379008c58
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss.yaml
+@@ -0,0 +1,409 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/msm/qcom,nord-mdss.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm Nord display subsystem (MDSS)
++
++maintainers:
++  - Mahadevan P <mahadevan.p@oss.qualcomm.com>
++
++description:
++  Nord display subsystem consists of MDSS (display controller), DPU 1499A
++  (display processing unit), and display interface controllers (DP only, no DSI).
++  This is MDSS 12.1, DP-only, with 2 independent DP controllers.
++
++$ref: /schemas/display/msm/mdss-common.yaml#
++
++properties:
++  compatible:
++    const: qcom,nord-mdss
++
++  clocks:
++    items:
++      - description: Display AHB
++      - description: Display hf AXI
++      - description: Display core
++
++  clock-names:
++    items:
++      - const: iface
++      - const: bus
++      - const: core
++
++  iommus:
++    maxItems: 1
++
++  interconnects:
++    items:
++      - description: Interconnect path from mdp0 port to the data bus
++      - description: Interconnect path from CPU to the reg bus
++
++  interconnect-names:
++    items:
++      - const: mdp0-mem
++      - const: cpu-cfg
++
++patternProperties:
++  "^display-controller@[0-9a-f]+$":
++    type: object
++    additionalProperties: true
++    properties:
++      compatible:
++        const: qcom,nord-dpu
++    required:
++      - compatible
++
++  "^displayport-controller@[0-9a-f]+$":
++    type: object
++    additionalProperties: true
++    properties:
++      compatible:
++        contains:
++          const: qcom,nord-dp
++    required:
++      - compatible
++
++  "^phy@[0-9a-f]+$":
++    type: object
++    additionalProperties: true
++    properties:
++      compatible:
++        const: qcom,nord-dp-phy
++    required:
++      - compatible
++
++required:
++  - compatible
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,nord-dispcc.h>
++    #include <dt-bindings/clock/qcom,nord-nwgcc.h>
++    #include <dt-bindings/clock/qcom,nord-tcsrcc.h>
++    #include <dt-bindings/interconnect/qcom,icc.h>
++    #include <dt-bindings/interconnect/qcom,nord-rpmh.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/power/qcom,rpmhpd.h>
++
++    display-subsystem@ae00000 {
++        compatible = "qcom,nord-mdss";
++        reg = <0x0ae00000 0x1000>;
++        reg-names = "mdss";
++
++        clocks = <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
++                 <&nwgcc NW_GCC_DISP_0_HF_AXI_CLK>,
++                 <&dispcc0 MDSS_DISP_CC_MDSS_MDP_CLK>;
++        clock-names = "iface", "bus", "core";
++
++        iommus = <&apps_smmu_1 0x3e0 0x2>;
++
++        interconnects = <&mmss_noc MASTER_MDP0 QCOM_ICC_TAG_ALWAYS
++                         &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
++                        <&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++                         &config_noc SLAVE_DISPLAY_CFG QCOM_ICC_TAG_ACTIVE_ONLY>;
++        interconnect-names = "mdp0-mem", "cpu-cfg";
++
++        interrupts = <GIC_SPI 930 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-controller;
++        #interrupt-cells = <1>;
++
++        power-domains = <&dispcc0 MDSS_DISP_CC_MDSS_CORE_GDSC>;
++        resets = <&dispcc0 MDSS_DISP_CC_MDSS_CORE_BCR>;
++
++        #address-cells = <1>;
++        #size-cells = <1>;
++        ranges;
++
++        display-controller@ae01000 {
++            compatible = "qcom,nord-dpu";
++            reg = <0x0ae01000 0x8f000>,
++                  <0x0aeb0000 0x3000>;
++            reg-names = "mdp", "vbif";
++
++            interrupt-parent = <&mdss>;
++            interrupts = <0>;
++
++            clocks = <&nwgcc NW_GCC_DISP_0_HF_AXI_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_MDP_LUT_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_MDP_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
++            clock-names = "nrt_bus", "iface", "lut", "core", "vsync";
++
++            assigned-clocks = <&dispcc0 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
++            assigned-clock-rates = <19200000>;
++
++            operating-points-v2 = <&mdp_opp_table>;
++            power-domains = <&rpmhpd RPMHPD_MMCX>;
++
++            ports {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                port@0 {
++                    reg = <0>;
++                    dpu_intf0_out: endpoint {
++                        remote-endpoint = <&mdss_dp0_in>;
++                    };
++                };
++
++                port@1 {
++                    reg = <1>;
++                    dpu_intf4_out: endpoint {
++                        remote-endpoint = <&mdss_dp1_in>;
++                    };
++                };
++            };
++
++            mdp_opp_table: opp-table {
++                compatible = "operating-points-v2";
++
++                opp-300000000 {
++                    opp-hz = /bits/ 64 <300000000>;
++                    required-opps = <&rpmhpd_opp_svs>;
++                };
++
++                opp-417000000 {
++                    opp-hz = /bits/ 64 <417000000>;
++                    required-opps = <&rpmhpd_opp_svs_l1>;
++                };
++
++                opp-532000000 {
++                    opp-hz = /bits/ 64 <532000000>;
++                    required-opps = <&rpmhpd_opp_nom>;
++                };
++
++                opp-650000000 {
++                    opp-hz = /bits/ 64 <650000000>;
++                    required-opps = <&rpmhpd_opp_turbo>;
++                };
++
++                opp-710000000 {
++                    opp-hz = /bits/ 64 <710000000>;
++                    required-opps = <&rpmhpd_opp_turbo_l1>;
++                };
++            };
++        };
++
++        displayport-controller@af54000 {
++            compatible = "qcom,nord-dp", "qcom,sa8775p-dp";
++
++            reg = <0xaf54000 0x200>,
++                  <0xaf54200 0x200>,
++                  <0xaf55000 0xc00>,
++                  <0xaf56000 0x400>,
++                  <0xaf57000 0x400>,
++                  <0xaf58000 0x400>,
++                  <0xaf59000 0x400>,
++                  <0xaf5a000 0x600>,
++                  <0xaf5b000 0x600>;
++
++            clocks = <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_AUX_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_LINK_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_LINK_INTF_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL0_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL1_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL2_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL3_CLK>;
++            clock-names = "core_iface", "core_aux",
++                          "ctrl_link", "ctrl_link_iface",
++                          "stream_pixel", "stream_1_pixel",
++                          "stream_2_pixel", "stream_3_pixel";
++
++            assigned-clocks = <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_LINK_CLK_SRC>,
++                              <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL0_CLK_SRC>,
++                              <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL1_CLK_SRC>,
++                              <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL2_CLK_SRC>,
++                              <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL3_CLK_SRC>;
++            assigned-clock-parents = <&dp0_phy 0>,
++                                     <&dp0_phy 1>,
++                                     <&dp0_phy 1>,
++                                     <&dp0_phy 1>,
++                                     <&dp0_phy 1>;
++
++            interrupt-parent = <&mdss>;
++            interrupts = <12>;
++
++            phys = <&dp0_phy>;
++            phy-names = "dp";
++
++            operating-points-v2 = <&dp_opp_table>;
++            power-domains = <&rpmhpd RPMHPD_MMCX>;
++
++            #sound-dai-cells = <0>;
++
++            ports {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                port@0 {
++                    reg = <0>;
++                    mdss_dp0_in: endpoint {
++                        remote-endpoint = <&dpu_intf0_out>;
++                    };
++                };
++
++                port@1 {
++                    reg = <1>;
++                    mdss_dp0_out: endpoint { };
++                };
++            };
++
++            dp_opp_table: opp-table {
++                compatible = "operating-points-v2";
++
++                opp-162000000 {
++                    opp-hz = /bits/ 64 <162000000>;
++                    required-opps = <&rpmhpd_opp_low_svs>;
++                };
++
++                opp-270000000 {
++                    opp-hz = /bits/ 64 <270000000>;
++                    required-opps = <&rpmhpd_opp_low_svs>;
++                };
++
++                opp-540000000 {
++                    opp-hz = /bits/ 64 <540000000>;
++                    required-opps = <&rpmhpd_opp_svs_l1>;
++                };
++
++                opp-810000000 {
++                    opp-hz = /bits/ 64 <810000000>;
++                    required-opps = <&rpmhpd_opp_nom>;
++                };
++            };
++        };
++
++        displayport-controller@af5c000 {
++            compatible = "qcom,nord-dp", "qcom,sa8775p-dp";
++
++            reg = <0xaf5c000 0x200>,
++                  <0xaf5c200 0x200>,
++                  <0xaf5d000 0xc00>,
++                  <0xaf5e000 0x400>,
++                  <0xaf5f000 0x400>,
++                  <0xaf60000 0x400>,
++                  <0xaf61000 0x400>,
++                  <0xaf62000 0x600>,
++                  <0xaf63000 0x600>;
++
++            clocks = <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_AUX_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_LINK_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_LINK_INTF_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL0_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL1_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL2_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL3_CLK>;
++            clock-names = "core_iface", "core_aux",
++                          "ctrl_link", "ctrl_link_iface",
++                          "stream_pixel", "stream_1_pixel",
++                          "stream_2_pixel", "stream_3_pixel";
++
++            assigned-clocks = <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_LINK_CLK_SRC>,
++                              <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL0_CLK_SRC>,
++                              <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL1_CLK_SRC>,
++                              <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL2_CLK_SRC>,
++                              <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL3_CLK_SRC>;
++            assigned-clock-parents = <&dp1_phy 0>,
++                                     <&dp1_phy 1>,
++                                     <&dp1_phy 1>,
++                                     <&dp1_phy 1>,
++                                     <&dp1_phy 1>;
++
++            interrupt-parent = <&mdss>;
++            interrupts = <13>;
++
++            phys = <&dp1_phy>;
++            phy-names = "dp";
++
++            operating-points-v2 = <&dp1_opp_table>;
++            power-domains = <&rpmhpd RPMHPD_MMCX>;
++
++            #sound-dai-cells = <0>;
++
++            ports {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                port@0 {
++                    reg = <0>;
++                    mdss_dp1_in: endpoint {
++                        remote-endpoint = <&dpu_intf4_out>;
++                    };
++                };
++
++                port@1 {
++                    reg = <1>;
++                    mdss_dp1_out: endpoint { };
++                };
++            };
++
++            dp1_opp_table: opp-table {
++                compatible = "operating-points-v2";
++
++                opp-162000000 {
++                    opp-hz = /bits/ 64 <162000000>;
++                    required-opps = <&rpmhpd_opp_low_svs>;
++                };
++
++                opp-270000000 {
++                    opp-hz = /bits/ 64 <270000000>;
++                    required-opps = <&rpmhpd_opp_low_svs>;
++                };
++
++                opp-540000000 {
++                    opp-hz = /bits/ 64 <540000000>;
++                    required-opps = <&rpmhpd_opp_svs_l1>;
++                };
++
++                opp-810000000 {
++                    opp-hz = /bits/ 64 <810000000>;
++                    required-opps = <&rpmhpd_opp_nom>;
++                };
++            };
++        };
++
++        dp0_phy: phy@afc3a00 {
++            compatible = "qcom,nord-dp-phy";
++
++            reg = <0xafc3a00 0x1d0>,
++                  <0xafc3200 0x128>,
++                  <0xafc3600 0x128>,
++                  <0xafc3000 0x200>;
++
++            clocks = <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_AUX_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
++                     <&tcsrcc TCSR_DP_TX_0_CLKREF_EN>;
++            clock-names = "aux", "cfg_ahb", "ref";
++
++            #clock-cells = <1>;
++            #phy-cells = <0>;
++
++            power-domains = <&rpmhpd RPMHPD_MX>;
++        };
++
++        dp1_phy: phy@afc6a00 {
++            compatible = "qcom,nord-dp-phy";
++
++            reg = <0xafc6a00 0x1d0>,
++                  <0xafc6200 0x128>,
++                  <0xafc6600 0x128>,
++                  <0xafc6000 0x200>;
++
++            clocks = <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_AUX_CLK>,
++                     <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
++                     <&tcsrcc TCSR_DP_TX_1_CLKREF_EN>;
++            clock-names = "aux", "cfg_ahb", "ref";
++
++            #clock-cells = <1>;
++            #phy-cells = <0>;
++
++            power-domains = <&rpmhpd RPMHPD_MX>;
++        };
++    };
 
 -- 
 2.34.1
