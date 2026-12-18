@@ -1,99 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587862;
-	b=Tl64R0LZ6Jl0LybNm6NEDVsV93i4RBceBP4ocVjB4G6LMFb9PGHDGEApeZrDDMbEg9FC
-	 PFww+4EWPZ7r/gIOo6wMh/7tPG0C0LUJLnxBtETBsEb/+t0HZhkj59sMfutdB/y996IqQ
-	 CeSvffdmu8TNwAi19jcmZvxItS23BtWOe3RiNL4KLPBMaJqFycIMbZrHw7en6em0SHZs6
-	 uQBY3KauqtXEhDRFVMqQzmPjvLlDKWmC1LAwCVyiNX5876uh/YeR/RcHu3DE3QqfqbEx9
-	 bYWzvaK1DAdB9oRow1wXNm2RgLFo0D1A/0nT3lAaVHufwjvHq+Mes/I7SlJd5ydP6sw==
+	t=1797587879;
+	b=oNjxU774fPRujtwN9DNel6LOb6rW894JvBcejUSlZzxIc+SjcoY8GKdAxlNs4xcS7KMs
+	 77UGK8X1PBeatyd/ARtfgywgCJcO7K55LQRhX1iQ2CdcKuCM34CtqaK74S4aJG+S+LGAj
+	 UcRDIvrnT6BFKWtfb7eblqmBHtAK5AYuMIIKBjIPckMYfilTWG0jHdO51sspQ3/VN13pr
+	 8i+5BctYWFfjJ9JPjtyuWwBInHGd8GsnfD/YjeyClOMs8HV+W5LGWFTn9rCmOO9auKJRc
+	 NWdi70JdYzXWlC0jpnguRoa4A14GyndWMiWQ1oH73Hzs2ttkLMIRghtACPNDsE8fvgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587862;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=od/4TNxcQuFmXUtH61L39MAHq0k8LtET1YiUmSnBzN8=;
-	b=TmQ45sVbcwQN0i6C3m0EFudkvkJVt5kapJ6nW6Wbfr5kg4MomBAmMN04J4QTALAbUllc
-	 7wsaVFd3/5GVUfBMuO3Fe8VWZN5xwBzC7w/1PbyueS3C6pF2/Te2DTTeJA5doFeqsDeJQ
-	 ro92qpAT2eigmPQLwFyCLgrzH3Pc3pNGyYDJKvYwsOVk8RAOnblCnz5KfvKZZSPuiOSGq
-	 3LmmzvET2AoKyyFUIhnYhRzlz7Gr8qIMoZOdAIxROwMF62M2IpbEnigMSBu86716UYvnK
-	 n22jd9ipLLdYzrdCDxgM2wZ2STFN0XCIv+mb9YC/slLiSWg+aHvd3pUuK6PsLyu+z+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587879;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Iv4yceXhpjLh11Pdyk72mzwXX8GAv8ECYAyoZjjlneU=;
+	b=o583dltcyTwGt5ZpuCymui1puDnCPIcx9TpiUrS3dkKtt+6ywJir4lKa2lCMufO2i8ox
+	 efrkKC7Si6wSzR+p7CGFhmwG8oWPB69WVlHsoX7SXbih+azWnrMcRc/k11WN+ocEOXPNd
+	 sxYBM8tcZd/tnZVt0WxzF/cQtKsi1YEZTO+JH6QDLWh6tw5LJ4vl5Sq+uesYRr1MDEGl2
+	 hBO0igHCiPqc0mNc0eDH471thvLapfgX0CSTCRwKB6185DRxioLOiRCSKxmTPGpjsaXOY
+	 h7qThQFqVMdWn+j4439ADkYeqFmkQwlwoXZWWHPNiKdcSWz3dFd+kpQHdAcJvEfUXeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OOTiPZmL;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P27M9uQL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=enGz6mRd;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4804B606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4804B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B95A606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:57:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B95A606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OOTiPZmL
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd999df950so12974235e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:57:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P27M9uQL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=enGz6mRd
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QXWv2638261
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:57:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Iv4yceXhpjLh11Pdyk72mz
+	wXX8GAv8ECYAyoZjjlneU=; b=P27M9uQL10UJ4r17ASCG/482ai+UiGyC4Yb3ch
+	vmrcbE+4YzoN336B8FxNTzqX55SwdQj/p/3+68yzTJ3fX9XFGXmBvQuKHLnkn/+m
+	vhJF0j2oRXHVRSbrq5E4xnQLpJXmc8W0/F5j49T5HbqIL+jR6e3pBpHPPE6PVvtu
+	ggl9vFH95uOjHT+xirxQHVjmiTbLt0wkxdBAWJwZovkxHF5RFLLEHivAQQY+/Cj8
+	zSCMrB8aHSl4q+UTazF5TizG7KiOM8nl1niPuAOIunt5uvqNw3W5NOXIBn0rA2sb
+	nf7c6X+eopxxhiqjwxZBG8YNv/r/gXCDv5y95ShxErb+a2mw==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp8830qr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:57:57 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b95f6de924so1951014a91.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:57:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797587861; x=1798192661; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=od/4TNxcQuFmXUtH61L39MAHq0k8LtET1YiUmSnBzN8=;
-        b=OOTiPZmLffVU6z1mxam5+k34PMxkiuw5iAZoWUO4ZkRsy1L14wqz4LkwIXh7UQayu2
-         uc7Mc8zetY8A3CRnn9hLGOxhoRdGbIv4s83JtJHy86unjhWtv6jNAtIOxNZupO3lt1vB
-         s8zM899VQkHb4d4raZtAs3fdM/YjH85uJS3RRVyGZ8+0wBY1MBzTXO4MIG5/CxHFNH38
-         LTY+esFpaF4Yj1PYWMGaT0G3nNbWCmeA/cnNItNTuhbwJ+J7JWUKRo4bvAmYBgT+jueq
-         yyhuViRhEOjN1YHkUlEKEVheJJNntrqdijtBo78vABeXfAEpKy3npeuANbN9PNfViO1O
-         GFUg==
+        d=oss.qualcomm.com; s=google; t=1797587876; x=1798192676; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Iv4yceXhpjLh11Pdyk72mzwXX8GAv8ECYAyoZjjlneU=;
+        b=enGz6mRd2wYT6tGUlU/A8Q8DJQD2/Ctg3BCv0GAyg/gqSs+CPDJpTUb5mWxqa27+3+
+         pl8TRBIsBqjeeg/ATn563JTncwTmmUccUm5v5ra9zHfgviyURXyhgh0xMsgHNNqBooRD
+         XNp34Gtg98OaWTr3VT3vLeIfYM3Hbw+1l2RED5KCA4gGdG+YNSUbkfSf060c6Qw9wj7+
+         sdshZEVAWYLm136+N1uxv5Jzy5eEC0jDxpHKyQmJf3FUBiPaoPcPcy7KV6tqpTkluDDi
+         TUVm1856PVaNjsq5WMcdHMwMt0SZx3Z06myny5lfq3hi573UGUyopt0xqkpODsFYw6ZA
+         eHUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797587861; x=1798192661;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=od/4TNxcQuFmXUtH61L39MAHq0k8LtET1YiUmSnBzN8=;
-        b=BtaIPQkEmwv7ObpgmOxXHGvkyL85aLhPeFx7vyH6DFYlvtT1m5Qy723XFGgNEQhJ6w
-         GydYXld0ts/IYixJSkwXsnbnYpsgEx4tbESo1Yf49OGS85GnUY1QposHFoJy/pETqzV7
-         9Pbyp0cS7tVDGh/bpX3GqVZ1hBa6GDBTe7abHR3S46nW/JTB+/jHwNdXMVBBu2QOd0Dp
-         PzWrDT4ykaBQpFi10nzbyaNC3qCxOGGRIATaRYwASbbv8cVcWj2N7oV9zp1HIH+lJmTJ
-         zlCvcXxgSC0ZqC4wFyBr0R+BU1QQMBdWUbx37UjWXR6xZzY10dygOJn+x3gWR60+WCHL
-         gWdA==
-X-Forwarded-Encrypted: i=1; AL+hErFj69AmrErWlOYNtdnSfIfop50hUHazYgZqNAtIQPW/r3FNsZfts38boj5IXJsxQb6XzWIJzVo4Jd/gHuk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDCZSk4XubhQIZuvy07yE66m8SGcl7exhGzRNLTINgHTK/G2k0
-	ZrUl1ujgKDOCSdrlSUacH2JMxtzAtDExKEwym945UvzcWpOkfuzFfMk+aL/mSFaqhZgC
-X-Gm-Gg: AZFdTZc/Lm5Vw99oxnBPnvKOV2YP6f3ruk9REJoAsylOteBtuwVooMgusWPflN7j5X/
-	u+PyyhelGrQH7XNvbqCBLBJovoIHKw+JiWqezC17+MF3JfpKY4j0aCI1y8REfjt8vUnaCLgBO7R
-	/81X0psV4VP6h0tv91PjLnGzou1C4O0jvSlQx5L36eZnGvVOLlyEdSnEAZLfC/XKjLLzrhkIEMn
-	/dOYV1oP94Mh/oSDhjOHHCPy3UZKJ/Q0IyIR2TF4b+wdNao2AYDPcbiNRbwocRePFMcqaBM5QA8
-	N3zdw8oEnHMVpGW418/z5vDxgI1MSrwJojDJAkmjgStJ8Gh/ZcT/kuv3mteVYKE7z/40Wr3iDjx
-	btfx8zHiV1ICSf74JNLeiV/tPxKUe/OOfCGi8BqY1Tt8/cRoCqC/gWxtUJrS6eImJfOd812q+35
-	59OcOwlXZ9IBygqqqN5Qiux2Jt4+cP5dk0LW0Urht5II91qvTfwVT4jGCJ13Znn4db9LQ91AvtS
-	GSpmVHSJJD0MPtqZ9jnaWSjC8P3A9Xxwm+VLyvAD4LQTaxhZD5PL8+ho3cVPzSblrFTktDEMnkM
-	p7cAdwXwchxgZs3KsIRRSxgEITXJui0WV0PD5bvGIRm7D7s3F+x8VKqNZrbBvDYwFduilq0Fll2
-	7VDzG5QAr
-X-Received: by 2002:a05:600c:1d07:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bd9e0dc30emr85246655e9.28.1797587860552;
-        Fri, 18 Dec 2026 01:57:40 -0800 (PST)
-Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm21599203f8f.44.2026.12.18.01.57.39
+        d=1e100.net; s=20260707; t=1797587876; x=1798192676;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Iv4yceXhpjLh11Pdyk72mzwXX8GAv8ECYAyoZjjlneU=;
+        b=jsnYfAXVdGc0jzVp99ccV4P6SKl/v6AbGp90Ct6t0LunYCzRnv398VVGDttrm0jU5q
+         QIXFrJT0gH0kS89wvb/jfj8BHL8F8YNfBGIAwAcWtn5ohb42c77ooF0TqJwuuFvuMlWw
+         ys6UkeOpI+lhPfvn5lBCI+Mmk5UnLR9UdzliTDOTZw+mTB/5qhHBd7+NSfsMagYdLP8q
+         a69ypM4M6eG5m5iicuyC72Q5HRPdZ57YBejdoBKmEjRT5odJdE65UFeo+lrUEjIU85QO
+         QUnWQhQTG48uXrGiQmhGpxgMcq8w8SKShyh41Jv95DxoF9B6RRVuMXnJvqHAefbMJZJJ
+         oKYg==
+X-Forwarded-Encrypted: i=1; AL+hErGoMV7Gxf/nR6+5Lq1yBLXFcwb15XaYvSg5VbXp9o0CcuZ6Hlz9l1DqZYqMt9PlysfAv5WAaITFEBx10Hc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQu4oRzvc2xYPBaSRgR/leu9XQu/3ShVOoE1wd4KFsnZ2lHQwV
+	mGp9seIk5/EmKlDeqk/IwtteKO6fi7T81Znia3720gAWRYVQllJotlq5PPC2cNYIB/Zk0i4t8RH
+	do3So4sY/EzjDIj2WHLd6P3cBQ6bBgqa8MLTnw/FO8MdIEBXtxdmx8kBP02ivaYc5eyc=
+X-Gm-Gg: AZFdTZfPvvF8Ytc9kbUW5jkSgQRg4m5JPDI6GK+VE1oT16FA8Dxr6dX+dj4jIEV10g6
+	n1LD92yiQYFD3G6slQElj9oVOiuZxr0OxN8e3z1USDsqxPu72JDP2tnJnrYPnbTSMtK9bRBUqDN
+	eU6Q1npULWWO/gEuBiMybdlfewhpzPnGsYRjm3ay7VMMwN53OGURtXoxnFY+gM5pxZTFR5jEJcR
+	z3xHVYCDgNqWwesOoGX0dJ5wDW7TaM16AQ/Fp/pp/hdcL/tQA3c7aHiorTWg7/9Fmd3jZakCZLp
+	JCs3npaX7LXVnrZugtvMcTYLvLF2zsLCQeY9kTOu+q+ao0/CrtjWN3JzUt4poR3wOa7Hekriddh
+	o6Sxt30VBTr3fxW784nbP7Nid2UE9pheNNaxKYKCkwOmZjZ2EMyHI3AX0eh/WyNqFwFnbNkwuJ9
+	pOSCR/MzIf7xkXAodg8g==
+X-Received: by 2002:a17:90b:4984:b0:3b0:d0c5:c110 with SMTP id 98e67ed59e1d1-3b98f6c7182mr1833503a91.56.1797587876497;
+        Fri, 18 Dec 2026 01:57:56 -0800 (PST)
+X-Received: by 2002:a17:90b:4984:b0:3b0:d0c5:c110 with SMTP id 98e67ed59e1d1-3b98f6c7182mr1833477a91.56.1797587876025;
+        Fri, 18 Dec 2026 01:57:56 -0800 (PST)
+Received: from hu-bvisredd-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4ccbsm20569323a91.8.2026.12.18.01.57.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:57:40 -0800 (PST)
-Message-ID: <2eaeb2a0716b3b6ccfc6147501503c8105b3c6b2.camel@amutable.com>
-Subject: Re: [PATCH] accel/ivpu: store the user id as a kuid_t
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Josef Bacik <josef@bacik.io>, Karol Wachowski
-	 <karol.wachowski@linux.intel.com>, Andrzej Kacprowski
-	 <andrzej.kacprowski@linux.intel.com>, Dawid Osuchowski
-	 <dawid.osuchowski@linux.intel.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Date: Fri, 18 Dec 2026 10:57:38 +0100
-In-Reply-To: <20261215-b4-ivpu-kuid-v1-1-5171ee0e741b@bacik.io>
-References: <20261215-b4-ivpu-kuid-v1-1-5171ee0e741b@bacik.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+        Fri, 18 Dec 2026 01:57:55 -0800 (PST)
+From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Subject: [PATCH v4 0/3] media: iris: Fix issues exposed during decoder seek
+Date: Fri, 18 Dec 2026 15:27:29 +0530
+Message-Id: <20261218-fix_dec_seek-v4-0-e05542fc5440@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,134 +115,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIkDJWsC/3XNwQ6CMAwG4FcxOzuydTDBk+9hDIGu06mAMiAaw
+ rs79KAxemnyp3+/jsxT68iz9WJkLQ3Ou6YOIV4uGB6Kek/cmZAZCNBSKMmtu+WGMPdEJw62yCD
+ RqoyzhIWTS0th/+S2u1f2fXkk7GZjbhyc75r2/vw3yLn3hx4kFxwtGSsQ9Ipo03gfXfvijE1VR
+ WGw+cMAb0NK8WVAMEAKk2JsUcnyj6E+DEi+DBUMrTFL08yQheKHMU3TA0nSYhdJAQAA
+X-Change-ID: 20261031-fix_dec_seek-2fa92563b495
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Vedang Nagar <quic_vnagar@quicinc.com>,
+        Hans Verkuil <hverkuil@kernel.org>,
+        Stefan Schmidt <stefan.schmidt@linaro.org>,
+        Hans Verkuil <hverkuil+cisco@kernel.org>,
+        Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>, stable@vger.kernel.org,
+        Shigeaki Asai <asai.6265@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797587870; l=1879;
+ i=busanna.reddy@oss.qualcomm.com; s=20260216; h=from:subject:message-id;
+ bh=mub8A3uXCuYEXYcYHH90Iv1Z35c75XleHFts4jpi7Fs=;
+ b=Avli4qBH354TuXsUx7/BUo/dn2NAByolM426LRJHPo2JIZ62pvbyr5Q2yeYNXVfpOuzr5xhtP
+ z1fsJ6uoYr0DbVSx1kUwG6jILNi5O/WO5GPEB8Fi4m2aDL1EforZKXb
+X-Developer-Key: i=busanna.reddy@oss.qualcomm.com; a=ed25519;
+ pk=9vmy9HahBKVAa+GBFj1yHVbz0ey/ucIs1hrlfx+qtok=
+X-Proofpoint-ORIG-GUID: syDoSC7yxM-sWHYhcvSL9EzcI6HGmSDS
+X-Authority-Analysis: v=2.4 cv=EuNHPicA c=1 sm=1 tr=0 ts=6b2503a5 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=YTwwowrdTAGqPhEV0NoA:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfX/QTvm8k8aY27
+ sNlk4F+jrsAmQCudO/ZY7wpgfqyr7Mr/Ez1XuI0Wc9rm4SzBl57Na0n8UO/mpSJyOoRXkidf+hR
+ vELRF2WGNNCD9A95R+7doxX63MQRBekJ4NC627B/e6gTf69OvY4F7GKvOjl36zHc6S4yCWQH7Tn
+ alReg5/44BbmLwBsxYZCDv4gMF2L8apBz0D5lHQLUuCZf/6+J0PVc/8rgzJfgBz2Pvs1FUbGIFS
+ nCmNmAaMOyitfCpsYiE0T9SHFzM9lS254wFcAQQH/KV26zXHe1vUK/uPLkx2bIopPyomxgLx/E6
+ Safkg+D9Pg1XaxT8tc+LY2yqOU18cLORlFoTZ6PDI0ZS3fWcn9H1auoL++rhSTeKO/0fb9vWc3Z
+ lpENoMB3V4PsnUgOeI/Yq52+SC5JePkdutEPdeQSQt8d6ldOrFtn/3DgWRAJyt8Q9HHiIz2Mu2h
+ F5e78kLFh+0OOu5s/5w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfX2Qas/Tt4csZy
+ PIJ1mM/BMx+9CfnSwp1kJ7n9LHeCUwaQQ6bYjcbTrKSvPPu2bJrkxsKj9s7Ayo4vd7V7KjlLhng
+ p6XjGHhhZ0Zx43zBFMB5NcV17BzxSK4=
+X-Proofpoint-GUID: syDoSC7yxM-sWHYhcvSL9EzcI6HGmSDS
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 adultscore=0 phishscore=0 clxscore=1015
+ lowpriorityscore=0 suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180039
 
-On Wed, 2026-12-16 at 15:18 -0500, Josef Bacik wrote:
-> ivpu_user_limits_get() stores the raw value of a kuid_t in a uid_t,
-> and
-> takes 0 for root.=C2=A0 If somebody makes kuid_t bigger, that cuts it off=
-,
-> and
-> other users could get the limits of root.
->=20
-> Use kuid_t and its helpers instead.=C2=A0 No functional change.
->=20
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+Several issues were identified while investigating decoder seek
+failures.
 
-LGTM, please feel free to add:
+A seek could trigger redundant port settings change events, incorrect
+buffer requirements for VP9 streams, and codec configuration being
+overwritten. Together these issues resulted in spurious resolution
+change notifications, firmware buffer count errors, and seek failures.
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+This series fixes the issues observed during decoder seek operations.
 
-Kind regards,
-Alex
+Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+---
+Changes in v4:
+- Updated patch #2 commit description (Bryan)
+- Updated patch #3 commit description (Deepa)
+- Collected Reviewed-by and Tested-by tags
+- Link to v3: https://patch.msgid.link/20261125-fix_dec_seek-v3-0-66c9889def2a@oss.qualcomm.com
 
-> ---
-> =C2=A0drivers/accel/ivpu/ivpu_drv.c | 16 ++++++++--------
-> =C2=A0drivers/accel/ivpu/ivpu_drv.h |=C2=A0 2 +-
-> =C2=A0drivers/accel/ivpu/ivpu_job.c |=C2=A0 2 +-
-> =C2=A03 files changed, 10 insertions(+), 10 deletions(-)
->=20
-> diff --git a/drivers/accel/ivpu/ivpu_drv.c
-> b/drivers/accel/ivpu/ivpu_drv.c
-> index 247ed6b2ff62a..f1bab656841a0 100644
-> --- a/drivers/accel/ivpu/ivpu_drv.c
-> +++ b/drivers/accel/ivpu/ivpu_drv.c
-> @@ -109,7 +109,7 @@ static int ivpu_ip_gen_init(struct ivpu_device
-> *vdev)
-> =C2=A0	return 0;
-> =C2=A0}
-> =C2=A0
-> -static struct ivpu_user_limits *ivpu_user_limits_alloc(struct
-> ivpu_device *vdev, uid_t uid)
-> +static struct ivpu_user_limits *ivpu_user_limits_alloc(struct
-> ivpu_device *vdev, kuid_t uid)
-> =C2=A0{
-> =C2=A0	struct ivpu_user_limits *limits;
-> =C2=A0
-> @@ -123,7 +123,7 @@ static struct ivpu_user_limits
-> *ivpu_user_limits_alloc(struct ivpu_device *vdev,
-> =C2=A0	limits->uid =3D uid;
-> =C2=A0
-> =C2=A0	/* Allow root user to allocate all contexts */
-> -	if (uid =3D=3D 0) {
-> +	if (uid_eq(uid, GLOBAL_ROOT_UID)) {
-> =C2=A0		limits->max_ctx_count =3D
-> ivpu_get_context_count(vdev);
-> =C2=A0		limits->max_db_count =3D
-> ivpu_get_doorbell_count(vdev);
-> =C2=A0	} else {
-> @@ -131,7 +131,7 @@ static struct ivpu_user_limits
-> *ivpu_user_limits_alloc(struct ivpu_device *vdev,
-> =C2=A0		limits->max_db_count =3D ivpu_get_doorbell_count(vdev)
-> / 2;
-> =C2=A0	}
-> =C2=A0
-> -	hash_add(vdev->user_limits, &limits->hash_node, uid);
-> +	hash_add(vdev->user_limits, &limits->hash_node,
-> __kuid_val(uid));
-> =C2=A0
-> =C2=A0	return limits;
-> =C2=A0}
-> @@ -139,15 +139,15 @@ static struct ivpu_user_limits
-> *ivpu_user_limits_alloc(struct ivpu_device *vdev,
-> =C2=A0static struct ivpu_user_limits *ivpu_user_limits_get(struct
-> ivpu_device *vdev)
-> =C2=A0{
-> =C2=A0	struct ivpu_user_limits *limits;
-> -	uid_t uid =3D current_uid().val;
-> +	kuid_t uid =3D current_uid();
-> =C2=A0
-> =C2=A0	guard(mutex)(&vdev->user_limits_lock);
-> =C2=A0
-> -	hash_for_each_possible(vdev->user_limits, limits, hash_node,
-> uid) {
-> -		if (limits->uid =3D=3D uid) {
-> +	hash_for_each_possible(vdev->user_limits, limits, hash_node,
-> __kuid_val(uid)) {
-> +		if (uid_eq(limits->uid, uid)) {
-> =C2=A0			if (kref_read(&limits->ref) >=3D limits-
-> >max_ctx_count) {
-> -				ivpu_dbg(vdev, IOCTL, "User %u
-> exceeded max ctx count %u\n", uid,
-> -					 limits->max_ctx_count);
-> +				ivpu_dbg(vdev, IOCTL, "User %u
-> exceeded max ctx count %u\n",
-> +					 from_kuid(&init_user_ns,
-> uid), limits->max_ctx_count);
-> =C2=A0				return ERR_PTR(-EMFILE);
-> =C2=A0			}
-> =C2=A0
-> diff --git a/drivers/accel/ivpu/ivpu_drv.h
-> b/drivers/accel/ivpu/ivpu_drv.h
-> index a713f3645bfd1..d3b7f5ee6d51b 100644
-> --- a/drivers/accel/ivpu/ivpu_drv.h
-> +++ b/drivers/accel/ivpu/ivpu_drv.h
-> @@ -131,7 +131,7 @@ struct ivpu_user_limits {
-> =C2=A0	struct kref ref;
-> =C2=A0	u32 max_ctx_count;
-> =C2=A0	u32 max_db_count;
-> -	u32 uid;
-> +	kuid_t uid;
-> =C2=A0	atomic_t db_count;
-> =C2=A0};
-> =C2=A0
-> diff --git a/drivers/accel/ivpu/ivpu_job.c
-> b/drivers/accel/ivpu/ivpu_job.c
-> index 3d1ba1aa7eeae..033ad13124571 100644
-> --- a/drivers/accel/ivpu/ivpu_job.c
-> +++ b/drivers/accel/ivpu/ivpu_job.c
-> @@ -219,7 +219,7 @@ static int ivpu_register_db(struct ivpu_file_priv
-> *file_priv, struct ivpu_cmdq *
-> =C2=A0
-> =C2=A0	if (atomic_inc_return(&limits->db_count) > limits-
-> >max_db_count) {
-> =C2=A0		ivpu_dbg(vdev, IOCTL, "Maximum number of %u
-> doorbells for uid %u reached\n",
-> -			 limits->max_db_count, limits->uid);
-> +			 limits->max_db_count,
-> from_kuid(&init_user_ns, limits->uid));
-> =C2=A0		ret =3D -EBUSY;
-> =C2=A0		goto err_dec_db_count;
-> =C2=A0	}
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261215-b4-ivpu-kuid-e67f2cf6b1d7
+Changes in v3:
+- Updated commit descriptions (Bryan)
+- Dropped HFI_PROP_TIER from the AV1 input config params
+- Link to v2: https://patch.msgid.link/20261110-fix_dec_seek-v2-0-210d8c4fc31b@oss.qualcomm.com
+
+Changes in v2:
+- Dropped the TIER_AV1 cap instead of removing the set callbacks. 
+- Link to v1: https://patch.msgid.link/20261031-fix_dec_seek-v1-0-cfedf0c267ee@oss.qualcomm.com
+
+---
+Vishnu Reddy (3):
+      media: iris: Skip redundant decoder input config params
+      media: iris: Skip redundant HFI_PROP_TIER updates
+      media: iris: Use firmware reported count for output buffers
+
+ drivers/media/platform/qcom/iris/iris_hfi_gen2.c         | 11 -----------
+ drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c |  8 ++++++--
+ drivers/media/platform/qcom/iris/iris_platform_common.h  |  1 -
+ drivers/media/platform/qcom/iris/iris_vpu_buffer.c       | 10 ++--------
+ 4 files changed, 8 insertions(+), 22 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261031-fix_dec_seek-2fa92563b495
+
+Best regards,
+--  
+Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+
