@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575206;
-	b=bw2VaqT/A15KFw2DFMEa5eJu7gtehClgbMT6ZyyXhO5j81GyJzV0jxTo17f6qIcqy/a5
-	 kTIOPLyVebkrfTyhJQDN+fkJYBg8Ovqd6OFJwXs77SCbdWNH4r67ez/U0javxfAJ06NiX
-	 zc7nEyIpuz8aKS79TcOCp+5m7eJ1VY0LYthn3x4PFkA3HdJLoP8K2ZQvKXAlBco2X57pg
-	 8zo4ogfVxvN6D0qWV7LB4RgQdnt7ajji74Ha1+nI6++bA6Z1sOxYhrIpBH8YPPwgHUBTH
-	 81Ef3K+18yGCSgXEWQd0GdZFFDNBagziBDoHgyssJlLmLJz/b3GKQMI0qLGVnXnKDOg==
+	t=1797575227;
+	b=EvPMddCDo5aurYYYh5HaBR8cpfG6oEAIzkvMpSRi5xbxnIa7kS04jo3rfqfn1LIInOO8
+	 0WbqXLoXyE9254PMrSp+a+DihI+rX2BtzvJRpZOqyFUpiJcSkyWHHuBg+S8FNphvoNatY
+	 tkY9RAGCe3cD96NJkGge0Y+iz+yt9Ofc4D7JP7mLshhJBXq2KFSt0SGIPon6n0z3z7krQ
+	 VzX+zqipiACkxXjyloTGRsS0/6epY2qx1AcGD++3s1U2fXzffWLX/pb2z5+mA898LRLeH
+	 ucDhzohI7Q+9XwGfhI0bDLtPTYBw+7VNVbLmbqw4JFeTE0OePEt6tq0ZnogmjXymUTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575206;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tlX/8hgszaCv8qk/pBrisPwkS23fsH4vKzv7dZxzrqk=;
-	b=NDzT3SbWM8ca7UssEbOhLPIvxwAf8febXbyu/HEvBGfbiq2h/mNtDqoc5hKrOWqlR1I7
-	 79xpVy5ooNCAvGWE/Qn1UE1pI+4RJdEj4TM7tuYVgxiuLUSfNALbkPDI6geJ6a/fXpQOt
-	 HoFQYTAWUkRRkWrNkilc4rVGgnAsPSaF8uWeTmI75z/pASgD2BeZbWCBElWTJ/L6JYQsx
-	 7cEGMcCZyiqoUBNB+vBoq+0P7WLLfR0SRrg+zSm9y41u38r+VcgYR/dzo5uZ4+W0v86hF
-	 pX6VvVFoKe0B6B05cwWfZACSdfrG3QT6y+dw2gTcANNRn7lzBn5PU0En5vkb/o1CTyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575227;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=1RvIwVPsrApspsOXwGCIJ4q6RWI1+mSnVpxfiAtDRek=;
+	b=tzQjyDxvXm0PFVfs4TccwOEYJljle0SmpDIWcB4E+qZJ6/jlxwaem1DzgikiGyCnq/gj
+	 q6mXcVRWp+QO3nNc4B4xJ96YqCgzbUOJ0TWtEJ4MxeAg3clydzIE44qyWzALaLErc7D59
+	 r+Fx1i9vEOB6ek0zB2iL5eIIN72YrCa6mUA+fw9/Gb4KHNCWBdBIgeiuzSNvm0lRBCea8
+	 XcYvzBx71UN4FbRJgjpNzmO7b2ffr2G8eb9LydZY46ouPo3+BudE2uOANq8W8dWiIb/ll
+	 GXTJFOpzBBYS4RtNJilQ4QZatuOlWrm9XPHH8f+8aye3O1QAsfalm4Ibo3IIwxw8sgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0Bh5KK7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QWs1Wz0R;
+	arc=none smtp.remote-ip=95.215.58.158
+Received: from mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF83606A31D;
-	Fri, 18 Dec 2026 06:26:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B2A606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:27:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47B2A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0Bh5KK7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A63BC1F000D9;
-	Fri, 18 Dec 2026 06:26:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797575206;
-	bh=tlX/8hgszaCv8qk/pBrisPwkS23fsH4vKzv7dZxzrqk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Q0Bh5KK78iWg5tnboRXD8URkZzUszYgo1NkpxFgOfjPcsc1fJV6QXk7K3lXGPv+xi
-	 E/su3bGogSblUMcH6MWoBSdt20zA8C7H7JnY2sI5e/1Peoy8PjkS93Zr5f3jAY076F
-	 OthV8HKAKCCnYGOdwmI1P27cnKEyQfjU4a4j0LL+ybCuwdNqUc3mEoploacaRWbqqN
-	 2W6BDZsYpdUlpT1molnxEy8h+07/zwY86xhg2Adtm76DB0196A52s4HARStnPChatY
-	 9XGkQfv12MslXXXtHFHLTn59odhBILkEGeo7JSfWBxapTFRjAT+j+c8bSCyqXHJVlg
-	 f3U4s76/E+WbQ==
-Date: Fri, 18 Dec 2026 07:26:43 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
-Cc: sakari.ailus@linux.intel.com, tarang.raval@siliconsignals.io, 
-	krzk+dt@kernel.org, Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>, 
-	Himanshu Bhavani <himanshu.bhavani@siliconsignals.io>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Hans Verkuil <hverkuil+cisco@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	Hans de Goede <johannes.goede@oss.qualcomm.com>, Cosmin Tanislav <demonsingur@gmail.com>, 
-	Kate Hsuan <hpa@redhat.com>, Hermes Wu <Hermes.wu@ite.com.tw>, 
-	Walter Werner Schneider <contact@schnwalter.eu>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Jai Luthra <jai.luthra@ideasonboard.com>, Miguel Vadillo <miguel.vadillo@intel.com>, 
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: media: i2c: Merge os05e10 into
- os05b10 bindings
-Message-ID: <20261218-esoteric-adept-degu-ea277f@quoll>
-References: <20261214105015.77205-1-bhavin.sharma@siliconsignals.io>
- <20261214105015.77205-2-bhavin.sharma@siliconsignals.io>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QWs1Wz0R
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=G1vZRlvb+QPOaykZbp6RW5BL5FbePI69txgTjiTdljs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797575224; v=1; x=1798180024;
+ b=QWs1Wz0Rwbut+wda83NzAMX67IaqzuvVmqRg7/bJo0igj0MMKWgYK/0Zy7X2AnbUKbHelQ9G
+ fss2IH70sRzGCCJy1idKAAhio8n0s5167fl1pdV8B3T/Y2Le73zaU3GIA1jM8/mWgThEjOG5/dr
+ AVkYV29xnFgGRmtV4Z5yqn40=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e4578bd1be627400;
+	Fri, 18 Dec 2026 06:27:03 +0000
+X-Mizu-Trace-ID: e4578bd1be627400
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2c18459f-8606-48a1-ab0c-027d5f6bf665@linux.dev>
+Date: Fri, 18 Dec 2026 14:26:53 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,31 +58,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214105015.77205-2-bhavin.sharma@siliconsignals.io>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] hung_task: honor the default kernel_sys_info mask
+To: Feng Tang <feng.tang@linux.alibaba.com>
+Cc: leon.hwang@linux.dev, akpm@linux-foundation.org, pmladek@suse.com,
+ zhujia.zj@bytedance.com, mhiramat@kernel.org, paulmck@kernel.org,
+ rostedt@goodmis.org, linux-kernel@vger.kernel.org
+References: <6d0d73fe-c201-4d8b-94a3-8b57b1372385@linux.dev>
+ <20261217032133.37751-1-lance.yang@linux.dev>
+ <aySFbxj-5ECyBsZI@U-2FWC9VHC-2323.local>
+Content-Language: en-US
+From: Lance Yang <lance.yang@linux.dev>
+In-Reply-To: <aySFbxj-5ECyBsZI@U-2FWC9VHC-2323.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 04:20:08PM +0530, Bhavin Sharma wrote:
-> From: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>
+
+
+On 2026/12/18 08:59, Feng Tang wrote:
+> On Thu, Dec 17, 2026 at 11:21:33AM +0800, Lance Yang wrote:
+>>
+>> How about a single sys_info_adjust(mask, extra, exclude) helper?
+>>
+>> void sys_info_adjust(unsigned long mask, unsigned long extra,
+>> 		     unsigned long exclude)
+>> {
+>> 	mask = mask ?: READ_ONCE(kernel_si_mask);
+>> 	__sys_info((mask | extra) & ~exclude);
+>> }
 > 
-> OS05E10 and OS05B10 share the same Device Tree binding
-> requirements and property structure.
-
-So maybe they are compatible?
-
+> This looks great to me, thanks
 > 
-> Signed-off-by: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>
-> Signed-off-by: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
-> ---
->  .../devicetree/bindings/media/i2c/ovti,os05b10.yaml | 13 ++++++++-----
->  1 file changed, 8 insertions(+), 5 deletions(-)
+> The funciton needs detailed description about the semantics, and
+> maybe the parameter 'mask' could be 'user_si_mask' to emphasize
+> that its a user-input value?
+
+Yeah, let's go with user_si_mask. The rest is up to you folks :)
+
+Thanks, Lance
+
+> - Feng
 > 
-
-A nit, subject: drop second/last, redundant "bindings". The
-"dt-bindings" prefix is already stating that these are bindings.
-See also:
-https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/bindings/submitting-patches.rst#L23
-
-Best regards,
-Krzysztof
+>>
+>> void sys_info(unsigned long mask)
+>> {
+>> 	sys_info_adjust(mask, 0, 0);
+>> }
+>>
+>> That way hung_task could use sys_info_adjust(mask, extra, 0) and watchdog
+>> could use sys_info_adjust(mask, 0, exclude).
+>>
+>> We could keep the existing semantics of sys_info() and leave __sys_info()
+>> static as well. wdyt?
+>>
+>> Cheers, Lance
 
