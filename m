@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576686;
-	b=uBPpeGauZ4RikTs6Uojum99MBT6aFkHpkDKdVTscXvwpcTQNZ/O+gcGYZXe4a9BSpxcb
-	 okNvEsAgfTu/vpht5ak5VA2YIecmohFOIMXP0mDmlAKd4Wb0nCL8yRUCtGKi2diNBFOgB
-	 j+m9q4mixkGRbOUSCcNVYZhtxy+PRiVbQ48D1tIGB5mfRWNO5Mkgdlb6c3mBXzfpvUHm0
-	 kvGwzCdnwvZCFCM3J52RtE5Wbb7Ad5MMkXH7l9bBk29n2dwMFk4NBHjLNwdzR750Tyupm
-	 fRBjZO/ok11/BJF5cU5INE3OuBncpwA2MLIx6z4F38oZU1Ux2a/bEI0jwHGK8WdcHuw==
+	t=1797576738;
+	b=1k14edTBdv4S2ZqMG/kwDGy8ImJQXy1ZpC7le09vcLL9X2dCKfOtQZkvfDFU/yZm8faL
+	 phiBYNW144DT6+4Yc9eoCHvUkxSHFNGbWhA8/0vN3w0sPRZX4di6ba02WdcZ+6v/5iCmq
+	 VMaYjFimWKJzcsIoSDoQRGQq95Gewnpnjjz/NtHi4By8gA1GYfcmX7RnRRwj2PqoEU+eL
+	 syZRtoVHbuxrvQ2LqzRstNRH/MqiHM3WU6J7ZBvTMLcdOiY4+hWC43wZfCdVZUVHXY4V9
+	 aQykJbX0mnUSMmbuf7rsXL7fwSe19UkzoouD/UOYvaUfvwgPnKFb0TOCLw7IfMSQxDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576738;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=G16XhcUGUmDy2fooXTz92zG97gkTB6qAvR6n9WU8iGo=;
-	b=5N1CaK8gkFZJ+qaM+xALE4prhmtz3qwwmPua1p/nVTwQPKnSmtlYzcevAIubXSBoI8BO
-	 3AbpIfs4U/J0ms4ibttT2ItffqxFjmUX95u6YxwwhgG+gi+lF8D+JHjI2EuafvqvWHDlB
-	 lFRG+u0NTjHSk1knzgOUii1aywbbnemi3REeF11HTyqkIno2vCkG+yry47Udqepbt9zI+
-	 +kN2Tb1WoLDFb4SbQSoWFjeyEeNr7EyNNHmJ896llf0HmDPaJ3buQS0Xwo2DJeFE7muFD
-	 lQ+VifL9Q7qODAFwSjHEfhkXG4GnOYfqxfTKa8380ZwGot+Sxx2rT4hPqGGwxYA8LNg==
+	bh=q+jb2pta1GVoe3GzOkVBJgpHqCd9tMWaVBAVR03my4g=;
+	b=x/bKO4z7eTNX4ql9Mb4jAJxXWsrb4VUiLDIzBcKCAsfSQJCw/EJgzWot3nvWc4sORBsD
+	 Kej2QSrnaJeyfZNhwQTfpZgT0lT27vjOlCgbAHe8pQ6U+kw0Meq11KCXssgOhnHV+upFo
+	 LtVolFaebOGMhxuG6Ew+FuC/pdck2dKerK0B5wADdkASrPtGOJfHbfTsbaxmCJ0xy9hNN
+	 NLaVFJr8F3js0YCe9mJMxx0opeNtbcUQUuOxUOsn+lKJtm9OMkglH89eSK66/YLzbB3sT
+	 z9pmooU7Y0lK4LKp1LA38DhWcXYDVaBaazDCv3EC1A8xRC6cKkwtigNwMRYtZMtqH/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="F/rUw0pT";
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cJbxXmNZ;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF69606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF69606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C0A606A331
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:52:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34C0A606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F/rUw0pT
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so39135ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:51:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cJbxXmNZ
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f146d5607aso49255ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:52:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797576685; x=1798181485; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797576737; x=1798181537; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=G16XhcUGUmDy2fooXTz92zG97gkTB6qAvR6n9WU8iGo=;
-        b=F/rUw0pTJ1zHbPqBn8sSpfNKMqTFjYfv+Qdypab4W8bCWyecO8Yfz9WEtlyvIWuukh
-         I+OnIO4XrQc92+TfeYjduyl7ohJKbzrVX4AnkCBmEqGCFUrI7p7lyy7qy820AH3oo+I3
-         AUuZge+0hhG2RvrMM/0yrIdUpZ6CtqySuD1H6vreOH4Zdf1IJ31jg1G0622Qv8vM4uC4
-         kPJgCmHvvtUXfBNcPSAf2vF9D0fKz3YDag84ha/D8iFwkjpLOsP3lWK1AUsRmftmktXa
-         VGKpuBk/gcYAxi7g0WrEiQzH68WMevAgvAdTQgn5ifXSGqpgA/cwVNEmFrwUa3/+Tx9p
-         jKVA==
+        bh=q+jb2pta1GVoe3GzOkVBJgpHqCd9tMWaVBAVR03my4g=;
+        b=cJbxXmNZoqBySpSKE1VzEv/Gr+i1c5zkYxhx206/AHhS2VFykc15JSdNjcnpwJivyk
+         cAXHMjbCKNh0HVhKRkMm9qhjjLQr9rr8/kQRxkxVqdyEh++yTjPDwWCKzOrlhcrw97CL
+         kNeU52XQIERaFT7+F/BCP0USS472qAuBJLNRKajBCf9qIiWkDYM9Gy5fMKWEJ/6zYBUY
+         sXur3tcFooP2aHh1j6OlrhUL2YFrTJdlMZ85vH02zoGnt1DhdGjiHG7lyHoKjv9Pww9k
+         n6Cw5xU6fkhEe36YozN6GJnz7DH1s9G7P5b/Mdq6lTfLafYgjMmdCfS4LkOApkb3Bor8
+         YKvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576685; x=1798181485;
+        d=1e100.net; s=20260707; t=1797576737; x=1798181537;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=G16XhcUGUmDy2fooXTz92zG97gkTB6qAvR6n9WU8iGo=;
-        b=k3h3yU0Dvyn1Ii2M636sSosJTANdiNurDBycjREV6Z0AOQxfpNz/iyfZjc8ntRDJu6
-         LVQ10Z0XPOFbZp/c4RxDthnp0fob9jnjqzCr6c77JMDMm2OJNraUOAKpN5Z3Y/ZsYJik
-         RLSToyKbiZS9Fg34IPivPMuDN2vjRQZwV2eEtBkejCPLKAbIcFZ4HbMlp43JCuwIf3uk
-         5t+zxQYkAhNLBsHI8omNUp5b5j/3UsABGcKiniMV4rP+qRUeOW4uQGNUuiumnZCYFFZm
-         pqDiA5Bs0wl4CcbPEk93C7cahat8BTKFxKR8oiCCUbwzXjvKVeGWDy/dRdB4JCkZTZ/E
-         8KyA==
-X-Gm-Message-State: AB4q+uGzbx64UV0xgp8eaT4AHf1kTKqFh/RS8D6W1ZXV5f+Y9v6ucPeh
-	WEXgPF9uKVBXkeJfabNOQn/zggQ4DqY+HTxMXjTmiCZ9fzHkAtzE8tc0gKelSs5c1A==
-X-Gm-Gg: AZFdTZe71dgS3sv43jdqmnj9ncZpoqn1WXCc3iZFbWV+PmCzWfcXgwwFAjGzKwh7HuU
-	pEAedIOjcnVvpFIJ8L9Ez3gw1AD8w0h279bi/lF3MU+ZbsrGnm80w45W4cvCFeV65jonCC+mCic
-	XwXLTZoQUqRo15+dakK+G2HOOUyCRMsv5CEuXKnFBtVqFae0dBl6kSD8JEI3v2IjYNjzEYlh5ra
-	RWbaTH9k5A1img/JTkjG41MOa+i3R2qHoUJzACjOkB/DHFUV8E4flnrn5bEU+5byYsqnRoHaK5I
-	I6sgYfYZSEMUcN2e0574Lj4pFnx58+p1SwhVTrHR1NgVJaITTwrpN17iTwdYDbtw0aDe0ggkZGS
-	oDq/ZLpSyE60fZ3NuVZ5dd7Kr6fhqu28KdQYn4CWHSfUDU22UWBdacwYuuY6q7VtOPRy/+e+2z3
-	ggi/0lthusayF1s6rWmPk07Yoa5jAFFg8/ZBSHNT1EDUJaJVp42WbKyMDhbbHMvsX2pZ37IGU7c
-	QRO/cn7nlbP3kFg79xEfbZWn43HfrQaBl0IM4R4KIVNfOs09TOPiJpAUAIFY0NxTlV/BmcLwsLf
-	xTHfGwfq/S268Mmt6Nb756khXlIp6j8HNBQ5AkPPsZU/nHGhFLoxR7Wgi6byXnJ3cRZZsHLuy0K
-	ENxdKzHYQx5BJ
-X-Received: by 2002:a17:903:1a4d:b0:2f5:4ba0:7faa with SMTP id d9443c01a7336-2f56d05263emr899325ad.31.1797576684308;
-        Thu, 17 Dec 2026 22:51:24 -0800 (PST)
+        bh=q+jb2pta1GVoe3GzOkVBJgpHqCd9tMWaVBAVR03my4g=;
+        b=JNNwxUF3f3IjP+AmB87ybX0m0aRM+qgAHK/B58TeKK8PRZ2fTfl5+QbYfCKK5Gmq+X
+         nAYcC7ArP5Ew6B/x3BH2HlEQ+cOoLa7B/DBJ6hh8MrtMe2JsLSINyG5uQUPif3piQVxL
+         keRaIidgqbozO+AxLHXJQULBtIF2F0ISBfXRLUdYq8dFFrAwX6S69CouxRdjJJP+Yd/g
+         VnO1eKpLLRVoxKmtTb2k7rcVIbY6hYdGsw3Usj2uOgkE9wcAFVCReD7ipmUqi6w2uqAZ
+         BgXElO6HXArYclWHYUUTnmTlDY2SR6z0z7JUw6H/tTElv3PBOlBfeaet8TO6Vs2elEGK
+         udIA==
+X-Gm-Message-State: AB4q+uHuZL5vJ46R+/gX+vPmF2eJOrJ6Z141u/mks+PcoanrUCXqfmak
+	d/9mkNEEg3goZ39h0dBkEZUIHkQokeuHzN0seQgKFx10xXweC6u53UtBIR7/PXODeQ==
+X-Gm-Gg: AZFdTZcClApZB8LvHmlsUB0vfgAbDiE8vx9GEyVh93ao4XbybdM6ZjZ5EcVKYujyELL
+	zq4+YSuK99Dcgr6LT9LA+Ih/wJ/r4IvMICHRUFZf8Pi3fTBlTQ221QaccRw+fbk+9fdAomEc5V4
+	TkV3fp/+SDq7lzaHgTS25VHL8sxT0IjNqg2brqX+FW7oG/TjMdKXqW6hZ8xJ5DtBY7XCmufngN0
+	z1VKAIfCc7nfkugJfftUjzIulwtbI5LZpNgx44+bjxmDIYNY7+keKJoBTYn+w3Mx2Po9aRg21Tt
+	IP6eNQvdRwXUrmWrxRM5h1FaLqs9ozzwcJPRmMsVjb6ySfO/QWB9211Bgwj0zEQ90EXYU7Ov/Oi
+	cSuAByD/ZPlX8khYXjIv4Afp0lD0G8hXpBPJ5hawG6h4usf34YhNQenWab+buh9IUSoQdsasdE4
+	wu2bNsvHHZTG73SSbZNt7MS8VMEE5EReP+QOyKrd3HAlnzDChn9Qpt/yA5xVONCCGubE3myrocF
+	+kwPwFfjN/yN34gI0KGnq+F8R0vZ50WJ4uIXkeKbNpB7tsaM3UJrh1F/o/XJO/G8GcrzkUxwhbl
+	9hp3jJ0VeaCj5sNqF7yJG+xhvMmsIbfP1C5tsHWRQ9vrjOKOZwhQRjTR0j5PFeKHORxwBSr8k0m
+	FuBbYAQXRz3sf
+X-Received: by 2002:a17:903:196b:b0:2f1:b8a0:2230 with SMTP id d9443c01a7336-2f56d023e1emr891455ad.28.1797576736918;
+        Thu, 17 Dec 2026 22:52:16 -0800 (PST)
 Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a2928esm88948045ad.12.2026.12.17.22.51.18
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc8213sm90527455ad.66.2026.12.17.22.52.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:51:23 -0800 (PST)
-Date: Fri, 18 Dec 2026 06:51:15 +0000
+        Thu, 17 Dec 2026 22:52:16 -0800 (PST)
+Date: Fri, 18 Dec 2026 06:52:07 +0000
 From: Pranjal Shrivastava <praan@google.com>
 To: David Matlack <dmatlack@google.com>
 Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
@@ -99,11 +99,11 @@ Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	Pratyush Yadav <pratyush@kernel.org>,
 	Samiullah Khawaja <skhawaja@google.com>,
 	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 08/18] selftests/liveupdate: Support a different
- command line for each kernel
-Message-ID: <ayTX4x36NN84tyFw@google.com>
+Subject: Re: [PATCH v2 09/18] selftests/liveupdate: Run tests in
+ subdirectories from run-vmtests.sh
+Message-ID: <ayTYF9vwUoVnH6BV@google.com>
 References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-9-dmatlack@google.com>
+ <20261214182938.3188494-10-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,77 +115,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214182938.3188494-9-dmatlack@google.com>
+In-Reply-To: <20261214182938.3188494-10-dmatlack@google.com>
 
-On Mon, Dec 14, 2026 at 06:29:27PM +0000, David Matlack wrote:
-> Add TEST_CMDLINE_STAGE1 and TEST_CMDLINE_STAGE2 to vmtest.sh test
-> definitions, which are only passed to the first and the kexec'd kernel
-> respectively.
+On Mon, Dec 14, 2026 at 06:29:28PM +0000, David Matlack wrote:
+> Make run-vmtests.sh also run every test defined by a
+> <dir>/<test>.vmtest.sh file, so that tests in subdirectories can be
+> added without changing the list of tests in run-vmtests.sh.
 > 
-> When either is set, vmtest.sh writes the kexec'd kernel's full command
-> line to /cmdline_stage2 in the first kernel's initrd, and init uses it
-> instead of the current command line. This lets tests check how the next
-> kernel handles preserved state that was set up under a different
-> configuration.
+> Replace slashes in test names with underscores when naming log files,
+> since such test names include the subdirectory.
 > 
 > Signed-off-by: David Matlack <dmatlack@google.com>
 > Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
-> ---
->  tools/testing/selftests/liveupdate/init.c    | 33 ++++++++++++++------
->  tools/testing/selftests/liveupdate/vmtest.sh | 26 ++++++++++++---
->  2 files changed, 46 insertions(+), 13 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/liveupdate/init.c b/tools/testing/selftests/liveupdate/init.c
-> index bcb401295801..45abf45c206c 100644
-> --- a/tools/testing/selftests/liveupdate/init.c
-> +++ b/tools/testing/selftests/liveupdate/init.c
-> @@ -21,6 +21,7 @@
->  #define TEST_BINARY "/test_binary"
->  #define TEST_ARGS "/test_args"
->  #define MAX_TEST_ARGS 32
-> +#define CMDLINE_STAGE2 "/cmdline_stage2"
->  
->  static int mount_filesystems(void)
->  {
-> @@ -50,21 +51,22 @@ static long kexec_file_load(int kernel_fd, int initrd_fd,
->  		       cmdline, flags);
->  }
->  
-> -static int kexec_load(void)
-> +/*
-> + * Read the kexec'd kernel's command line from CMDLINE_STAGE2 if it exists, or
-> + * reuse the current command line otherwise.
-> + */
-> +static int read_cmdline_stage2(char *cmdline, size_t size)
->  {
-> -	char cmdline[COMMAND_LINE_SIZE];
-> -	int kernel_fd, initrd_fd, err;
->  	ssize_t len;
->  	int fd;
->  
-> -	fd = open("/proc/cmdline", O_RDONLY);
-> -	if (fd < 0) {
-> -		fprintf(stderr, "INIT: Failed to read /proc/cmdline\n");
-> -
-> +	fd = open(CMDLINE_STAGE2, O_RDONLY);
-> +	if (fd < 0)
-> +		fd = open("/proc/cmdline", O_RDONLY);
-> +	if (fd < 0)
->  		return -1;
-> -	}
->  
-> -	len = read(fd, cmdline, sizeof(cmdline) - 1);
-> +	len = read(fd, cmdline, size - 1);
-
-Should we only fall back to /proc/cmdline when errno == ENOENT?
-Otherwise a real open() failure on CMDLINE_STAGE2 silently boots 
-stage 2 with stage 1's command line instead of failing?
-
-Also, to match the truncation fix planned for read_test_args(), let's 
-fail if the command line (plus " luo_stage=2") doesn't fit in the buffer
-instead of silently truncating it via read()/strncat().
-
-With those addressed:
 
 Reviewed-by: Pranjal Shrivastava <praan@google.com>
 
