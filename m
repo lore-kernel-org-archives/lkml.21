@@ -1,83 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561638;
-	b=iWOR2hueaZlxXV2y33de+JU5kA+u8zxrHP38rAc9V0iwYEstT073fxgS4QUsQCDjz8EU
-	 ylPnm52gyaL810GHqSMlU0aLoLwEvc8eW2GYjHHGTB3twrrB3Hk6XK/ETCSn6Lz0L3GXu
-	 jza6GaQs/bCcx1yHPEHeN2yI8gUzFfPgGxN5/puTzqEmlq7rO4y+wOQ6KyMbXNrdO2qn4
-	 zbO061ciYk9Epl6mHD6wReIHIYdAtuYYrV6Y2n69ysSM9iOVsz9LG0EQHMK38jsAfuJlg
-	 V42etnvzOgAxL+FeTcH6LLfHfwAu6mVpScckFAKk0P9RRl44AI/SiMMaZ1u8G0Z2LYQ==
+	t=1797561668;
+	b=cAvPjRPYnNOszJha7614ZnPsCI5p1F7MD1Comi2QThEnSp6DU0q+c6FJfMQ09hyWm+LA
+	 7pL2hIVj0NjCNyf6H4kpP6VnwUW0aZZfpx4jiaAV3euRfAc5TZDsQTI0REy0YxfqInlbU
+	 L9s5jCU7houg2m4XRgX0pHhH3/LLyre06/toarYtIX27b7Yz+H9KKmONP5vR1tFPUmvXk
+	 6m+ZjAA9QHDlnBJ0FX2sCb3YbFUkXFnbeSEi8jI6CxfIHm9uiWMeYkiaZyU2qyqnfd7dz
+	 Fj6gmi6zuCjhMQLQxcqsPBqDb2W0R/+LUItFwBItZTrnv/oxBcqlBX6z/RX3DWFU/DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561638;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=f8eFHUic9iencaceFGZQP+HqrRCm6rm2xZlMzOqRmXc=;
-	b=oh3YLReAhQMFbEgT1l9lTMj2Y1WRX1sE9+AA/ZEpeP5xETfet9w/M+SHEBUIXI4VFnOZ
-	 gQpoTLauQjPtaLEDV4s7/nfZk3NcesAB2BY4f3q0PeN4sKP7t7Mf1WU2oKXjrMw4b8T53
-	 YDwfz0NrWig8DTrM49oGl71QggWX7RfO7qe2pyCpOJBDIxD0daN8xUkpQFHkHsHFNWnw5
-	 ngy0KIpm3arJpLaNs12k6PbNKz8mqLdlK7OUzuaMPUB9cgy3n8xulZeN1LHY3VJ3JR6Mb
-	 TQ85C7f8NZ8Iji/UYc910Z7vUlsXBVezIBK5MFQReEuo5bgUHly463ptT3JnO/1rKhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561668;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=1RCciycrN4yR61XFheZogM0NSLykzhfb8LL16r1f/68=;
+	b=lS6t6VfyigDQuSvbOJQlbPuVjkxu0Lk0x4vHtdGwCgWb9AuGq/W8Bf1i/Jv8F/ghMk8V
+	 HJ5iaOipAW4PVjxzL7CzN8EJ34+hjRRJuWBAMXKl80hQb0s8IKoP6o3wRqOVKjVXFEily
+	 hU82ZxgqQ/P1C41hBW05km/X/qOKETvhoVQaS3z0z1aWNORP7Jr6eJNKcZtpYNsMSYgwv
+	 f/atv9y2brzpJa8r44CMPzJ9ZLnoXtUjANXUzCyEWnkGmXQ1/w7cAjNjMxIKiWxKFu5GT
+	 tEvTUxa3/QQ1KTfqrpu6cDWCM3Zav+q5Qw78euKmJniECrvaiV95DJkWkJQdshM65mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=LTcezGHU;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCB8E606A31D;
-	Fri, 18 Dec 2026 02:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCB8E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=hj-micro.com;
+	spf=pass smtp.mailfrom=hj-micro.com;
+	dkim=pass header.d=hj-micro.com header.i=@hj-micro.com header.a=rsa-sha256 header.s=default header.b=NMQhMKWV;
+	arc=none smtp.remote-ip=210.79.60.203
+Received: from mail-m60203.netease.com (mail-m60203.netease.com [210.79.60.203])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C9F606A32C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:41:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C9F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hj-micro.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hj-micro.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=LTcezGHU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=LTcezGHUQQt8gABMyCrhTOIxuOx2PmU0FsQMsgehEAHG4gSzcca6rX42PjojOZOVOMOGSnhCJoa+T
-	 ADLt8ArWt3xUreujE/ejPmzGPpciBcdr+NM6jYzqyE8QiunOzEMWI2nJDvpcPfRnqdzw79/zCuVnur
-	 g0aPjTeNuL7/FiOM=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b249d0b325-c1cc8;
-	Fri, 18 Dec 2026 10:40:12 +0800 (CST)
-X-RM-TRANSID:2ee86b249d0b325-c1cc8
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b249cf823b-cb957;
-	Fri, 18 Dec 2026 10:40:12 +0800 (CST)
-X-RM-TRANSID:2ee36b249cf823b-cb957
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Zhao Gongyi <zhaogongyi@bytedance.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	bpf@vger.kernel.org,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=hj-micro.com header.i=@hj-micro.com header.a=rsa-sha256 header.s=default header.b=NMQhMKWV
+Received: from 1clarkelill.hj-micro.com (unknown [122.224.241.34])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 715f2c3f9;
+	Fri, 18 Dec 2026 10:40:56 +0800 (GMT+08:00)
+From: Hongnan Li <clarke.li@hj-micro.com>
+To: ben.horgan@arm.com
+Cc: james.morse@arm.com,
+	andre.przywara@arm.com,
+	reinette.chatre@intel.com,
+	fenghuay@nvidia.com,
+	srivathsa.rao@oss.qualcomm.com,
+	jonathan.cameron@oss.qualcomm.com,
+	gshan@redhat.com,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3] vhost_net: make the XDP batch path drop bad TX packets like sendmsg()
-Date: Thu, 17 Dec 2026 18:39:52 -0800
-Message-ID: <20261218023952.23072-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+Subject: Re: [RFC PATCH] arm_mpam: Share error IRQ actions among MSCs
+Date: Fri, 18 Dec 2026 10:40:55 +0800
+Message-ID: <20261218024055.3550-1-clarke.li@hj-micro.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <c7b274b1-1fe9-487e-aacc-9aeafb2ee8e2@arm.com>
+References: <20261126020029.686144-1-clarke.li@hj-micro.com> <c7b274b1-1fe9-487e-aacc-9aeafb2ee8e2@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,64 +63,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2870624a309d6kunm38f3165b57fd1
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQkgdVkNJTUhITkNITEJLSVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUlVSUlPVUlPSlVIT1lXWRYaDxIVHRRZQVlPS0hVQk
+	JJTktVSktLVUpCS0JZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=NMQhMKWVakImIvbOiqQ4JjvHevRdsMOhRP3ceTIISjOElEBJxAlqzkqAo2pUQG8fksNFcw9rhbnou/SycWiVpsnBzVWTtxtWCfefcfbbucGz1dpuJ025qTZ9OS4fSAHAvp5AfE5lLft1RqQCBKzdQv1yW9agyCyqoO57CQzCA/U=; s=default; c=relaxed/relaxed; d=hj-micro.com; v=1;
+	bh=1RCciycrN4yR61XFheZogM0NSLykzhfb8LL16r1f/68=;
+	h=date:mime-version:subject:message-id:from;
 
-Commit dc9c9e72ff3b ("vhost_net: avoid tx queue stuck when sendmsg
-fails") made handle_tx_copy() drop a packet that tun rejects instead of
-retrying it forever, but not on the XDP batch path used with unlimited
-sndbuf. A packet that vhost_net_build_xdp() rejects with -EINVAL or
--EFAULT, e.g. one with a bad virtio-net header, is still retried forever
-there and the TX queue stalls.
+Hi Ben,
 
-Drop it there too. -ENOMEM is still retried later and -ENOSPC still
-takes the single packet path, as before.
+Thanks for the reply, and for keeping the list in Cc.
 
-Found by code review. Tested with a bad packet followed by a good one on
-/dev/vhost-net: the queue stalled before, both packets complete after.
+> Do you have an existing platform that shares an error interrupt with
+> more than 64 MSC?
 
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
-v3:
-- Target net-next and drop the Fixes tag (Paolo), refer to dc9c9e72ff3b
-  in the changelog instead (Michael).
-- Keep the -ENOMEM retry as before, so memory pressure no longer sends
-  more packets through sendmsg() (Michael, Paolo).
-- Drop unlikely() (David).
-- Drop Jiaming's Reviewed-by, as the -ENOMEM handling changed.
+Yes. Our arm64 server chip has 128 cache MSCs sharing one error
+interrupt in hardware. With the unmodified driver on a kernel
+based on v7.4-rc4, registration fails at the 65th MSC on the shared
+error interrupt:
 
-v2: https://lore.kernel.org/netdev/20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com/
-v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
+  mpam_msc.195: error -EBUSY: request_irq(58) ...
+  mpam_enable_once: Failed to register irqs: -16
+  mpam_disable: MPAM disabled due to Failed to enable.
 
-The issue was found with the help of an AI coding assistant.
+With a test-only workaround we can see all 128 MSCs attached to the
+same Linux IRQ in /proc/interrupts. So the >64 sharing is a real
+configuration for us, not a theoretical case.
 
- drivers/vhost/net.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> Have you looked into changing the oneshot mask to a reference count
+> and allowing more shared ONESHOT interrupts in general?
 
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 2adfe3678f76..2701f6c325b0 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -820,11 +820,15 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
- 			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
- 			if (!err) {
- 				goto done;
--			} else if (unlikely(err != -ENOSPC)) {
-+			} else if (err == -ENOMEM) {
- 				vhost_tx_batch(net, nvq, sock, &msg);
- 				vhost_discard_vq_desc(vq, 1, ndesc);
- 				vhost_net_enable_vq(net, vq);
- 				break;
-+			} else if (err != -ENOSPC) {
-+				/* Bad packet: drop it, as sendmsg() would. */
-+				pr_debug("Fail to build XDP buff: err %d\n", err);
-+				goto done;
- 			}
- 
- 			if (nvq->batched_xdp) {
+No, not yet. I will look into whether replacing the per-action oneshot
+mask with a reference count is workable, and in particular whether it
+can be done without changing the semantics for existing shared
+ONESHOT users, and report back before taking either approach further.
 
-base-commit: 69a014e502b42d2fcc3e5d2e2340b06bbf0f7ebc
--- 
-2.43.0
-
-
-
+Thanks,
+Hongnan
