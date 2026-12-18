@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598394;
-	b=dQw9tOzOnqqIF3vnPtgXLFp2XLN7rT0/f+nsg/70e72vqGVM3d3ZLFklqOAMhVYkjb3Z
-	 Fktm/x+SCNz40ey6EL5/K5W6vm2cQasZjEmEXDSYxN0MRTrZ6sMHBJbLQISLSnPP+v7a9
-	 PsBJu9z4cSIe/gGHRHupJSpOt+sogRtE343fOv4QDxoXiVSOqdmo+WbDpWfiZDuPiT9Tw
-	 KHxebx6mQfy23miT6t9EXUHnrDKqiTdwx57uonMFHZeCQMXoABX6l2movh10krY6eBBM2
-	 Muvih5kBYrONE/Uc0Vmp1eBEBnPqppSAUjApKGf3zf/zRX42g7a6dLC3e9WXq20GyQA==
+	t=1797598397;
+	b=mmcN4+htwJKcZ5LdC9vm/nWYVZpTKluzLTNQJ0O1/W+HZZV/cMCt3qGR4bAZZoQNSCrf
+	 H9i4k8Kx0kaQH6L03MKlhlDdiXSMm0K/S0VdyyI9AOIpCKCbCpoz++fjnI0TvazRLON4p
+	 XWnQY8b18uKBAzjgtsjhdJE0C5wo7sTTI0QIMyT2IXk3QGSQydDFNGUg3id3Rh7lAavsm
+	 mPHio2qRrB3axAUJG0MW9UlHM6dfLMye8+pB0FcxTR9H/XvpzuUWqXorDxWz6aHaY8O7r
+	 GawpWnDfm/QoHO1uJ1VyE7gFKGARHNow1efKL+B3XfiVPXqLgENBaLgjr9PQ+86WdQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598397;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=reayfvdQHT6XhwnkTTSAJPa0jlUq3JBRNOW2+e3Gz6E=;
-	b=tzxgQM/pyxIymxvKy95jkNfwSP+3SqGUGjgwSSQESVvER+04faDnJt+wXvkbP1VEdNzV
-	 FOJbO8viGL1bYZVeKCif6hvZHl3s+3TN0qMOgcXonryiRDXJHB49FVdqqt5/fNfH87EaC
-	 7pMwp3AbS/L0t947kfcPuuznt9zgDyuGEnjRPx6T7LRK6/yAv2XdoOhF3Y0XlQMyLAE3y
-	 OUpJrA+h93u+Z/ovFamlS43B+bNLf/24ZqoiRL5MSPZHQfPGYXdiJhn8eFDDfcJkUmPKc
-	 6PKGmuQisx4RUoLrqBvDNSnye/+APOZqCaie7BR7pKzZ3TRN5JQAo8uxGNzbosI3Plg==
+	bh=c8BSNo43mxXv6tkJ9S5wxgrNR2FgwsxwyBcgRL6zisY=;
+	b=kk9JwGcmMMWfWMq7nm0kbTwBzfBp5BZX2M/GoeTmFxhhcJeYhXIjqTjPtSrTDuHfqJ2w
+	 ZzMBPiWWvaLyLr2EOgfW9CH4DyWxVzH65CjugQN1Rzdr3lpp2b17cMJH4w9iv1HsnRABx
+	 yD55HCkwzdK1KqeyCCP3YFxZuLOMFUyKe7uNxjPJZFVNZ6950TnbhxhzEnmUEmF1nkcV1
+	 9xJ3evVxizUBDp/d5jilq6vtZydJNJZ9E8kVFEt0+Zh6gLlkJWRRtW53vGMeKUIaNJmRI
+	 4st3m40AZI+QK9JNO0R0X66CSoGmVQkvyRxQCLRqcwswHQ363/bHE7vjU/PwigfzRyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqjSZ+wn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="obSGm/v1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA8E606A6B8;
-	Fri, 18 Dec 2026 12:53:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7932360A2610;
+	Fri, 18 Dec 2026 12:53:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqjSZ+wn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AD6F1F000DD;
-	Fri, 18 Dec 2026 12:53:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obSGm/v1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB811F000DB;
+	Fri, 18 Dec 2026 12:53:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598393;
-	bh=reayfvdQHT6XhwnkTTSAJPa0jlUq3JBRNOW2+e3Gz6E=;
+	s=k20260515; t=1797598397;
+	bh=c8BSNo43mxXv6tkJ9S5wxgrNR2FgwsxwyBcgRL6zisY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WqjSZ+wnTTIo5EJM1BEM0VKl0lJyu4mli3C2ofZ1IqtJr5j+CkCs+C93AQwOef85S
-	 3dRgt1WWBaXtoTMHQfbnwE3GAYxAndIdurlCSPM2avtiu65VZDumBSQcytZ984i7O4
-	 TXcXo2cs3g0IpLlx9wdavifxwMKyidif+iPfJ7+Lbtm6h5IAKDeKIn4FzSylI3YEI+
-	 Vi64//S6H5y/sYnFmz/r2synOp32WR7gzFohccWTCbJKi0p/6OCqN2jowwy62UO+Y1
-	 FpP7hWp/aV6K7CfgvdFBtLCvB/pIrDyaV+46S0MQtQ2/WhJOKpyZSZY+WIj4pzTHx/
-	 Lz5pBb1ETf/Jw==
+	b=obSGm/v14sLnerecpNyUrrHgidb9fVR5P5kUHfwxuuZw+FqGXp/Hh1YyhuhGQftzv
+	 e+iSWlhMzb0Ljm4+S0dRNbjhK+Cq7dDjzJ/ZY2QO2ip+7Z4Ia5CxzzSHMA7/Ojh9Sy
+	 7GigxcXRUGd9uk4jLnIYOR3MA8d6aenQ/1wXCBcqASnBNOaskYXWOav/jFihPWtKAh
+	 ii/KoNcqcI0BKh6c96WwuBalRvPCFTUcNopLfid/hQcepAkBD3Nvpn7potG3AGGEPp
+	 vO7aeekeQ4gXjjZo4ZFiZir2GOroU5J8uEeUTFquFOx4kt81swU66vAMvf6TY18qcb
+	 PxVB7GbDVo1kg==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
+	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH stable 6.18 0/2] tcp: fix __reqsk_free link failure with CONFIG_INET=n
-Date: Fri, 18 Dec 2026 07:52:28 -0500
-Message-ID: <2026-12-17-1-daily-reply-0010@kernel.org>
+	Ye Weihua <yeweihua4@huawei.com>
+Subject: Re: [PATCH 6.6.y] ALSA: vmaster: Fix controls_rwsem deadlock in snd_ctl_add_followers()
+Date: Fri, 18 Dec 2026 07:52:31 -0500
+Message-ID: <2026-12-17-1-daily-reply-0013@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217011835.3171692-1-florian.fainelli@broadcom.com>
-References: <20261217011835.3171692-1-florian.fainelli@broadcom.com>
+In-Reply-To: <20261216002803.2850257-1-yeweihua4@huawei.com>
+References: <20261216002803.2850257-1-yeweihua4@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,9 +64,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH stable 6.18 0/2] tcp: fix __reqsk_free link failure with CONFIG_INET=n
+> [PATCH 6.6.y] ALSA: vmaster: Fix controls_rwsem deadlock in snd_ctl_add_followers()
 
-Queued the series for 6.18, thanks.
+Queued for 6.6, thanks.
 
 -- 
 Thanks,
