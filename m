@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797574826;
-	b=iwtlz2pkUmHU5GHxgrtNBAjstXOljKeQc3Mg2mDB7z+UlKnrMhWcLMz+adFREozSy8RP
-	 P91XlfAk4oQAqGYvydNiM88XfNfA5kdROp9amFCu8r/gENCO8zNlfr0iiHpGjTbtpRHxj
-	 eLaiewg6m3zr4fsVYUfyoQVe51qqZ8pym8/QUpFCmhaSaSSp1Ev79AF8wbP5gg/S90TCX
-	 HLVW/K+iXztbPsGEvFxX2tavEuxQBH0UQQOXsLiTJrO+ONriio/4CK5QbxEeNUnR8YIFi
-	 dV0F8LAqopFfe+VlOJFrvGqsxgPYQ7nFJAH1+AuPSzGGdS6jRPyCPfxQ6r/Wu2AA3mg==
+	t=1797574831;
+	b=ubaTujrvt+gpYrWF8NbiKBtzub0bRaZ4KAD1wnGdUvffd1kzjGD8J594DTSouSHOdV8M
+	 Y9r2O4TNpa8deIOVtQ2RFo8L9342MzwJWgDbNmrRn+YtiwB62xtZwv2Gme7kVbXpRjGNG
+	 W80MHc7cdKqsfXfrTprqEXngY8vqjTilax1XCvdR+UsBSQpPbfpNvuYBy5veEYN1tUkkb
+	 IEM9aQyBLJrLfoVQfbntHqpFcfrcOf3bo8RhkHK2LZTLEHL09IeuKwqFXGiExeRB+B8/o
+	 07egXCx1SUDLdZ+dt4fRK5W0ndfjHlSA3RUGjA1V66eCiQqqMkhnCEIOVlS9r+V/w7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797574826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574831;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GH0pcIWMtoDUqpAStSHjEzlbJmrppmpYQ6L9WFf0AmI=;
-	b=3hQhJn7ENFHxajz3Yg/QDXAzQhFh23UPZuXftFeEFjbVPxbTE2AZqOfL20tTNXIO1vPh
-	 5wQc5ivz4TTZAg7NVUUKVwT64ksPEO0gm7E5SSUoS36kMEHiyFQ8Oqm7YxXsp09zUFv/U
-	 BBZ3F+O/+8JDbT2M3d7bh5YBUkXKT8MxS8MY3vxFFm/Ypj7VIXjwQBwPaxTFtOhHxPBrP
-	 L+9VetfNsgtHTKQvC0jXZMOeeKQ7wxhzqAG02va89vBOyHn7Tm7A8VxY8W0npd2uB/Twv
-	 6gDdx1XGWLzmh1JLlMWijsvK8TBITPJ9MMt98unAK3OO3+5pH+KgNZWqZw548OdGPcA==
+	bh=Z3SofwncXnKoesQ+SOm3Dkvo7FQvlrBkM9kMYNEMAuE=;
+	b=ySucLqPsW1u7HQPe/Jm1mFTRFll3NGnGqrRQg2oChsFK/A/YJ46R+ukIb/CKbudOCpKV
+	 RI5mMv2+/7h8fAVSByEwlW1kmwxaIjZj7cufeJSTiRNEpi+b/klFA/Y4AaxwfzArn6t71
+	 vNHmPyITOQJ9IWzLsWyiau2AF5Qs1AMh1CUTkkwwslrCDWeeJ21T/lOyz3V1ZnOgMRWuG
+	 WumIpGbaP24Q9efEjLAB38l7UbRkBWoJt7YA94x/llip6TRJ/tgf3anWQKUwTJM0ygbnK
+	 BkobzuYGZvUFtsDPm8/fhndeGCih6G9pN9vEBWNpg1MkMpzKonwH49DT/tGaXkNiRfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KIlPoec4;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GWTwVS1F;
+	arc=none smtp.remote-ip=74.125.229.135
+Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B602606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:20:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B602606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820DA606A32C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:20:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 820DA606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KIlPoec4
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-389a8a5cb5bso227762eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:20:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GWTwVS1F
+Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-13985f8229aso1249229c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:20:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797574825; x=1798179625; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797574830; x=1798179630; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GH0pcIWMtoDUqpAStSHjEzlbJmrppmpYQ6L9WFf0AmI=;
-        b=KIlPoec40TkQoIdXfPZpgFbR0JaWJyOpmjUGAnd+fkj+x/VAoqIw7GB5JerKYd+lgk
-         slIj5H14tzmbRt4t42MX8tanbOUVsXbZIYZpXAEim1ag9ppr+EFhxe3XDa817DKlbOmJ
-         y2zs09Bea4/iNckn0msj0u8wtONIhqvaSfLkILzbEZk4aW7L0WMv5Aa/AamXAR1/F8nV
-         yfB6u1AIOFI8eLueuVScfWxA2bY1pRV4o1I5kn5nT8YQAQKa+MdveyspD6ADx6521RQe
-         QfmaKzBSkeQSJfztSCtFoWUJih5Yk755v9GivRmOtVIIMCwaR7wrN87+kYk5g1uohMYV
-         0CZA==
+        bh=Z3SofwncXnKoesQ+SOm3Dkvo7FQvlrBkM9kMYNEMAuE=;
+        b=GWTwVS1FHjv9GponW6s6AyPBxqwItrGMXjh2vw7TgAVmXzNWQhw6e0fuY+i9r7bWlA
+         nYQqmJm5L+VtQ4Am2w2rdQz6cN5tP8LM1fBbYipDW+WEPVbeu55qANh5u7YI77ZxX2gt
+         h5krgB6GzXgb9HMzOt8QEhB0XQpZenlBKplugUhhtXKz0d1R6+SPaT3Br9IqGqZ+YUJP
+         1vcjhMn7L7+0/fX0OSBfV2ZXfKhHf8Mb0Pl7nPjMP5TQJ4jFfjENwCtN0ZaZhg1XoEMG
+         pdMi/JZ0GTjD/Mutd1Wx9DvIJ4kW1amLfRhQsI8ugGT7jtmmkuAZWho7s3Ge5C5HS773
+         E3VQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797574825; x=1798179625;
+        d=1e100.net; s=20260707; t=1797574830; x=1798179630;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GH0pcIWMtoDUqpAStSHjEzlbJmrppmpYQ6L9WFf0AmI=;
-        b=GazdfoBO0AvTV49EKvIdUuyN7FDTJzvwThbq1v8KuG8Dsh00kBu6Epsf/eho5wkVOX
-         /BzttgIh+hcxSus00NbatgJAI+Lr45uFvXSB8mR0d88WRh1n3Dq5oRpuPctgoq4z/9qt
-         5P3zQPpsMFytbixFiP4Hqe+ByBqUotp7Rs3Ce2uGcyFSe9xGdU96BkULopmoveJRRzHl
-         bnT/xfh1zIagJhfFuTzqn3QbLlOAdveBpEMzmj4C7W0fkZtKr2oEr2NdjDaJED2p/XQq
-         HvsV5KKkQstHFymXIWOScDJ880OoA9sp2YUHC+S4cHEWgEkXbQYjQd5kOkKQPcgQuQtS
-         1KWw==
-X-Forwarded-Encrypted: i=1; AL+hErFTejZfFIFZEaz+oiiKbglpN4sqyyWRfiO1iBWNWgVFPZue+O26E6mhMF1luwi1WaO4pzqk0WQdDj5kmdY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBbQIc29BmKVWyBENrjyGWQAMGouYVCBft9yO4w416IVgM34Z1
-	lM7xzPmTtyqBRlWzQXX/t3/JR/hKYew9yH4cgLpDHdSctkzxMxYZQ7J1
-X-Gm-Gg: AZFdTZdVhhYd9eWzUwI/rFE5M6SHjGcbivUMPtrOMTQf8OT/ZWDyRo5md9mNO7+ZyWp
-	IZtNT93heqepwP7A47gNpKrAkUlhUi4KFF6PPEyQW2EuKA4BxC6npkkQyOlTqcO205GKtTHWcCi
-	qpXnXnlQXhV+Wl3hq4+j4vfTh6SMCNOwlGRp+Fekmm9Op9tCHo8lLQ09FkgIVIbZUx938dPKAGW
-	F8vxP6njmS5qoB9sVGfsGJlCwg9wS6AEHxKHD1e5Hkqs2OR7gZ2pbIXjkg9aKyK0tk86gG8PCeX
-	sIaFi4/s+P3Sl2IAS1470c5LK0S/aE4PNB3Ve0kOQzTsJIJdpFIL2dx0AtI5blw0hhbIadqCBud
-	YpEYV22KJAk3TqG2cJoSnmSQe2WL6IQSQ91wEOpu/M/V5Y6K8XLkUYqDy/6aeogsDmtoLnNZFv6
-	QyErGHrI4zjq+qMADQzIB2dbMj6KWYd7qjZX/PJ1XbEHj5pscPETRnAKmu386P8Gr5H1nUbHJN7
-	+VCi8TER7aJLoRD5SzsrRapFCTpdf4qOMgzAmLKRbuntFelAWpPMjzF5e0phKcYhxGKHSZWA7zn
-	KNotH24g2QiqVgLhPNVRrEJCDXHxNyZA6q+6uVuzcLDMqw==
-X-Received: by 2002:a05:693c:69d5:b0:384:6487:b155 with SMTP id 5a478bee46e88-38a726ab2fdmr4251731eec.29.1797574825346;
-        Thu, 17 Dec 2026 22:20:25 -0800 (PST)
+        bh=Z3SofwncXnKoesQ+SOm3Dkvo7FQvlrBkM9kMYNEMAuE=;
+        b=JEpFVl3Ir8uSlz+At/BRd4wlDfdd+XEwwm3wfabL5PHTBDM7ZIVVswA9yu91FSUK5D
+         jEW1g5vq5K4+oxdjHxRMoSDIS/BloWaFnw2vX7bia/aYfXp4uymlGWNRCzq1ChsanCtb
+         rTsyIcWlHSPeD9xMaqddh0NNNKBk5aHHMSKuPPA+TCoz4Rp0P7nVkutEn3R9+/mmqjHh
+         8ia1i+7vK4LU86K7BmJF79BcR2k45i+t9WVHE/kaUUIJgAM9Rf+b87KkDbZfyiTamyH4
+         ci96xdDNTfeKuw1C1ygyhxMs/VvaYECzVeRzsrSPWg9nJEmjsY8I1xdPJeDX4655XQYh
+         +lYA==
+X-Forwarded-Encrypted: i=1; AL+hErHvJ836hK8hCEMyJYgIG+55PxQdIQOuXGzhXWeLp7QsBLfKzQGo2ikoK/QR1JKE7KPoVPJkfDSnILyhvFE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnODIoPGMYqrxxFQEe+8JC3l1jk6Y3AHZhH1qTfcxaNVKKC3LB
+	BYXOprv56KGhoEEJCPCti1WW3i/5dhClbXTEPKRO0f7zvkG9aeuEuTaE
+X-Gm-Gg: AZFdTZdPXVeD00Y+O9Bn6STXl3Ut8sZyObuqZPeHA+p39NOSB1Lj6xt63xcGH5SdE9s
+	wWOhd2fdrqSBkzZNNIa+OPTsJNUz3immQoJ50HVV3VMJ7mToRgZTpwjHm4fiAw1+CqygQfhTKMT
+	TSvPo5fMgSxeG/Ox0R3puVelnt8meCsmqsHTVRIOF50Ct8dRFc1bmw6HVdbd/hQAMDxPA8bw9EJ
+	TViO1yIzGMV8X84qtNae1z8n1a8lOqBR1Xxw6OrYZ7SAm72MFw9/64/gnqSkaIuc2Pw2dPMW19n
+	/eyINIwFtFqcQXSstryP7BAlckgd+jWguvWtluTphNkZgjQYdwbZljNXThD66mhAojWUaBvQLtT
+	YCTLofKfwk80k6w9rcfA26pxkiIO+LU6VIvgr/Wh44SaaTSbTcpRjNI6JUIW5dVaJsLkj0XKXfH
+	JvNuDZW382yxil9fpzH4vlY+LG8DgVtZjMAzsd/H0wFLEpX9GwcpJsIRe5szZ9dBZM0r6uqhJAI
+	hbx8EoYHV9iFV+qK2umtASgJch5KUzUH9uNBPiI4U61C2STdI0ESVlCD8H2jFkpV4cnEuTOM26i
+	DAnp694F4fYrWSiH+j8cIQfb+N728g6qS6qPGD85VMiqXw==
+X-Received: by 2002:a05:7300:1484:b0:387:5be7:7a7 with SMTP id 5a478bee46e88-38a725c6f70mr5516362eec.12.1797574830455;
+        Thu, 17 Dec 2026 22:20:30 -0800 (PST)
 Received: from MS-A2.. ([38.71.27.225])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb30dsm25260699eec.5.2026.12.17.22.20.22
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb30dsm25260699eec.5.2026.12.17.22.20.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:20:25 -0800 (PST)
+        Thu, 17 Dec 2026 22:20:30 -0800 (PST)
 From: Li Ruijian <li.richking@gmail.com>
 To: Sebastian Reichel <sre@kernel.org>,
 	Linus Walleij <linusw@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Guenter Roeck <linux@roeck-us.net>,
 	linux-pm@vger.kernel.org,
 	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] fixp-arith: Avoid overflow in fixp_linear_interpolate()
-Date: Fri, 18 Dec 2026 14:20:02 +0800
-Message-ID: <20261218062003.2728167-2-li.richking@gmail.com>
+Subject: [PATCH v2 2/2] power: supply: core: Interpolate the last interval in power_supply_vbat2ri()
+Date: Fri, 18 Dec 2026 14:20:03 +0800
+Message-ID: <20261218062003.2728167-3-li.richking@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218062003.2728167-1-li.richking@gmail.com>
 References: <20261218062003.2728167-1-li.richking@gmail.com>
@@ -106,56 +106,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In fixp_linear_interpolate(), (y1 - y0) * (x - x0) is evaluated in
-32-bit int before dividing by (x1 - x0). Callers passing microvolts,
-microohms, ohms or millicentigrades can overflow int even when all
-endpoints and the interpolated result fit well within 32 bits:
+Commit 093d27bb6f2d ("power: supply: core: Fix boundary conditions in
+interpolation") fixed the descending lookup loop in
+power_supply_temp2resist_simple() and power_supply_ocv2cap_simple(),
+which stopped at table_len - 1 and clamped the entire final interval to
+the last row.
 
-- drivers/power/supply/power_supply_core.c: power_supply_vbat2ri()
-  overflows across 31 intervals in the 12 Samsung SDI battery resistance
-  tables (up to 2.19e10). At 3.775 V on the EB535151VU discharge table,
-  100000 * 25000 wraps and returns 169101 uOhm between endpoints of
-  205000 and 305000 uOhm.
-- drivers/hwmon/ntc_thermistor.c: get_temp_mc() overflows across 14
-  cold-temperature intervals in four NTC tables (ncpXXwb473, ncpXXwl333,
-  ncpXXwf104 and ncpXXwm474, up to 6.54e9). At 1715500 Ohm on
-  ncpXXwb473, (-35000 - -40000) * (1715500 - 2228000) wraps and returns
-  -36253 mC instead of -39677 mC.
+power_supply_vbat2ri() still has the same loop bound. Any voltage in
+(vbat2ri[table_len - 1].vbat_uv, vbat2ri[table_len - 2].vbat_uv],
+including the upper endpoint of the last segment, terminates at
+i = table_len - 1, sets high = low = table_len - 1 and returns the last
+row without interpolating. On the Samsung EB585157LU charging table,
+3.65 V returns 565000 uOhm instead of 534500 uOhm between 3.7 V
+(504000 uOhm) and 3.6 V (565000 uOhm).
 
-Widen the product to s64 and divide with div_s64(), which is already
-included via <linux/math64.h> and used by fixp_sin32_rad() in the same
-header.
+Search through table_len, clamp at both ends and keep using
+fixp_linear_interpolate().
 
-LLM tooling assisted with the treewide caller range audit, KUnit test
-sweep and patch drafting.
+LLM tooling assisted with the table audit, KUnit test sweep and patch
+drafting.
 
-Suggested-by: Linus Walleij <linusw@kernel.org>
-Fixes: 8d502ef682fd ("fixp-arith: add a linear interpolation function")
+Fixes: e9e7d165b4b0 ("power: supply: Support VBAT-to-Ri lookup tables")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Ruijian <li.richking@gmail.com>
 ---
 Changes in v2:
-- New patch fixing the 32-bit product overflow in <linux/fixp-arith.h>
-  as requested by Linus Walleij, also fixing cold-range overflow in
-  drivers/hwmon/ntc_thermistor.c.
+- Keep calling fixp_linear_interpolate() instead of open-coding 64-bit
+  interpolation locally (Linus Walleij).
 - Link to v1: https://lore.kernel.org/r/20261217105111.1325580-1-li.richking@gmail.com
 
- include/linux/fixp-arith.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/power/supply/power_supply_core.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/fixp-arith.h b/include/linux/fixp-arith.h
-index 4d4f4a7d4749..abb46b6da424 100644
---- a/include/linux/fixp-arith.h
-+++ b/include/linux/fixp-arith.h
-@@ -158,7 +158,7 @@ static inline int fixp_linear_interpolate(int x0, int y0, int x1, int y1, int x)
- 	if (x1 == x0 || x == x1)
- 		return y1;
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index 4e8657f06bd0..e250a989fe88 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -1214,17 +1214,21 @@ int power_supply_vbat2ri(struct power_supply_battery_info *info,
+ 			return info->factory_internal_resistance_uohm;
+ 	}
  
--	return y0 + ((y1 - y0) * (x - x0) / (x1 - x0));
-+	return y0 + div_s64((s64)(y1 - y0) * (x - x0), x1 - x0);
- }
+-	/* Break loop at table_len - 1 because that is the highest index */
+-	for (i = 0; i < table_len - 1; i++)
++	for (i = 0; i < table_len; i++)
+ 		if (vbat_uv > vbat2ri[i].vbat_uv)
+ 			break;
  
- #endif
+ 	/* The library function will deal with high == low */
+-	if ((i == 0) || (i == (table_len - 1)))
+-		high = i;
+-	else
++	if (i == 0) {
++		low = 0;
++		high = 0;
++	} else if (i == table_len) {
++		low = table_len - 1;
++		high = table_len - 1;
++	} else {
++		low = i;
+ 		high = i - 1;
+-	low = i;
++	}
+ 
+ 	return fixp_linear_interpolate(vbat2ri[low].vbat_uv,
+ 				       vbat2ri[low].ri_uohm,
 -- 
 2.43.0
 
