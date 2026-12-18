@@ -1,71 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611218;
-	b=gRPoz7qjXgQe8pJ22uPtovnXUPNlVJaWLL7QOvAYmnR0ctICrzSd87VIZXHLGSYr9Pi2
-	 TG2jtH3Nv/tkgBnCwxO/v5Vq7vabmMaAXuuTUEy4tpJZ+9Rf5xTZ0RL8PrxmMZXYf9Huh
-	 m8wRABhnmr2VW15cLzT9YEQ8yFB2q1N8xax7nxs4BDhArV6E1ZyI7Ox0iHRNpPgDqfs3/
-	 XHcFLwubaZkJElPxnckXjLAT/oHUX6sK/+Nt9d7Kw4vkYODpLOQfaVNlw9R24SFciibxg
-	 GdsbCzLjCwmfMcP1Vg0UIoW73iHaGRG7SA8TQd/4OxzDFB5eANWBkIfnbcEjmpcD5NQ==
+	t=1797611290;
+	b=ybDVunOaCKvW8D9lI6bVaIC+s9p0+BW972sJNqKQtLzRAIEnIH3Al68W0Igo9z790AKp
+	 PnJhyaLEb3OkUAY2yVGtdgdfPZCfXPMOeB6zyOVtRtt4ADbPkIP00U0cSGYcJyBHaYVvY
+	 M7r4Vj4rsEpgnfYtkt/6Q7YqvbW3vJD4DG5yT2eTFj/ro1n6dnarmdq6nmh+tjPz4LjfV
+	 D1LYH3p0DAqmfGqpslX5s934kEjIgtBSZu1W4fn2+yZpRvVfwBhpsFNJHGxvbd08ETq5M
+	 JzDKXvvnK859+tiwjc9uC2N/3Py3shqjMW0GRiGj+KlX6GM1iqcZv+g3vTqh92nYhgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611218;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=y3meNyx8v31GgO2djLiQMdzMMsEqDjLddjlQ94d11V4=;
-	b=gj+PbP9kH5aU7O1/EVO6BMvYc58qicLGiqodV2OPtCQjfGvgefxg0Li+CXaAbNMXg4t6
-	 eawN1DH9Xr5mbdLKkRfHKKcfElovSTcd+pQEwUI6TbqfUzW5BmMNAO8Ju6J5J8BvtACoh
-	 b604RmTvyi8WQ6yWeMOmBPA/gyohElR1sYRXs4/qJqYp1RIskwSRTO/nJsi3O9WIqx5RY
-	 UXqgfuGtZI9CyBpNQAOrC5ldf9/0G0fOjYzmwdJKPRNm5fOeApjBdf+BnRNo/Ts8hl7LS
-	 kT7r7BxLBVORVZD2waFLnkIuV1BDp6RaHWanIs6if7ucO+2l4rfuJlEyOKgtukYTG6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611290;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VZLhKZ+rxXgnCLHHfaYJ8/6TnKRqj8jZ3JOsp9xUGHE=;
+	b=LcKwB1/HStpqn/uig8M/7AV+HNRZB1KkHZqVQiOFNqHoEMLzhXPQ96q/ADR5LYQvCoKs
+	 wFpnWEWDyEGzZbQkOqduL8g/RZVy4Weufct+WnGGLUgu3q4pp8/yqYaIQcRtltV/Md0jO
+	 4dPFEHJZ0OFyTQBM9YnJUtK2LciYbhiXWt9LZNKco860yuclo1Cqdbk7nUzVEvhv5cSG/
+	 sxAB7PAJas2GatkbqaQxTvEA7l6tSvYuxXAZ2jhrKbKAf8tfLqpV/D6CJqYas9KKwq2ua
+	 QKeGrueTYG8OuvPKYlMx6kkh/Z5UHP3Jq7d/NhpxCWCHar2a2J+c6oP36INuOpwxWjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=EeNgWMp1;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2F3606A334
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE2F3606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=EeNgWMp1
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id eZS8xA8mTV16IeanIxLfCF; Fri, 18 Dec 2026 16:26:56 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id eanGxuyHMl0cZeanGxPd2C; Fri, 18 Dec 2026 16:26:54 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b255ecf
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=1XWaLZrsAAAA:8
- a=NAbL8h5mfgsfgVnp_xUA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=y3meNyx8v31GgO2djLiQMdzMMsEqDjLddjlQ94d11V4=; b=EeNgWMp1E8Y6
-	+Panki6utPsEWeJ0zWRBKg1UQ9JwbTLKwXwrMUkbwqFb9WV++QgtU+Pc59Aj+2WXw6bZoB/cdR39R
-	Y7Mz4dhHbpem2rPIsYPwLgWWdG8UlTaudtxPeJ/TDXfLBX6kux+gsDS2JYt0tTbgdhWrjSh6OdHSW
-	G6jAVk8Vtfefx5pd2UZY+NXgqLxaDyu2pin4535oTz4HKKgmV+qbePefZsOO/nwIBhfj1hh9JyQTo
-	mE8v0FsJmGrSK3UXfprmwmEBK0qNEK5fOsH4CqaLoGi1Fcsk975gi9LgPn33byRJb838rqUQ/mvBN
-	GJGS2y5DWaqCtpQU8FCufA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51596)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xeanF-00000000XFy-3zwj;
-	Fri, 18 Dec 2026 21:56:53 +0530
-Message-ID: <c46b5140-8cdb-468b-a365-894271ca3c78@roeck-us.net>
-Date: Fri, 18 Dec 2026 08:26:52 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7610606A680;
+	Fri, 18 Dec 2026 16:28:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7610606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xeZ6G-0000000045r-37CX;
+	Fri, 18 Dec 2026 16:28:03 +0000
+Date: Fri, 18 Dec 2026 16:27:59 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: dormancygrace@gmail.com
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	Joris Vaisvila <joey@tinyisr.com>, Felix Fietkau <nbd@nbd.name>,
+	Ahmed Naseef <naseefkm@gmail.com>
+Subject: Re: [PATCH net-next v7] net: phy: mediatek: support the MT7620
+ embedded PHYs
+Message-ID: <ayVfD8McndngyXNe@makrotopia.org>
+References: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,230 +63,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] hwmon: (fsp-3y) Mark pages as virtual and route all
- ops via set_page()
-To: Arthur Korn <akorn@google.com>
-Cc: =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
- =?UTF-8?B?VsOhY2xhdiBLdWJlcm7DoXQ=?= <kubernat@cesnet.cz>
-References: <cover.1797575971.git.akorn@google.com>
- <9379cf4ea5be5e777fb860a724445a9c13ebcad7.1797575972.git.akorn@google.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <9379cf4ea5be5e777fb860a724445a9c13ebcad7.1797575972.git.akorn@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xeanF-00000000XFy-3zwj
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51596
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfGlyNjjY1byhP8PdNpafYaiXEIeGpan/C6IUtuxl9aifmWgZ5GA5+gGHETOS68oRq7BX9zotYtjuaE1p+DMYklHzbg6nOXcoViDVPGaXa1fO7UwJ8b9/
- G4XDgtFWh0ubGSnpU5jcBIQh/nuDBqGfkn2Cno1kRQe6EXMaGFmBRFtpz+X8GqKFg3Lo3IeOeYa7Sgz/DnMCldt0SE3YnZup65viIAufJdrC3XM32Acbh3Qx
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com>
 
-Hi Arthur,
-
-On 12/17/26 23:01, Arthur Korn wrote:
-> fsp-3y maps logical pages to non-contiguous hardware PMBUS_PAGE values
-> (0x00, 0x10, 0x11, 0x20), caches the active page in fsp3y_data->page,
-> and waits 20 to 30 ms after switching pages in its own set_page() helper
-> because these PSUs return stale values during that settling window.
+On Fri, Dec 18, 2026 at 04:21:26PM +0000, Gleb Pesin via B4 Relay wrote:
+> From: Gleb Pesin <dormancygrace@gmail.com>
 > 
-> Mark all fsp3y_info pages with PMBUS_PAGE_VIRTUAL so pmbus_core does not
-> issue unmapped, undelayed PMBUS_PAGE writes via pmbus_set_page() behind
-> the driver's page cache. Also implement read_block_data, write_byte,
-> write_byte_data, and write_word_data wrappers that call set_page() first
-> so fallback paths in pmbus_core (such as fault clearing, STATUS_CML W1C,
-> and debugfs block reads) always select the mapped hardware page and
-> keep fsp3y_data->page synchronized.
+> The five Fast Ethernet PHYs in MT7620 share analog registers at
+> PHY address 1. Several tuning values differ between the MT7620A
+> and MT7620N packages. Select them using the Ralink SoC bus ID.
 > 
-> Translate -ENODATA from i2c_smbus_write_byte_data() in set_page() to
-> -EIO so a failed page switch cannot trigger the _pmbus_*() -ENODATA
-> fallback and execute the transfer on a stale page.
+> The switch sets GPC1.PHY_BASE to zero before resetting the PHYs,
+> so MDIO addresses 0 through 4 select the per-port tuning values.
 > 
-> Fixes: 1734b4135a62 ("hwmon: Add driver for fsp-3y PSUs and PDUs")
+> Serialize phy_package_init_once() and the shared tuning with the
+> package lock. The helper sets its flag before the register writes,
+> so a concurrent probe could otherwise start a port too early.
+> Keep the result in the package so that all probes sharing it see
+> the same MDIO error. Hold the bus lock across page selection,
+> tuning and page restoration. Program the per-port registers in
+> config_init() on each initialization.
 > 
-> This patch and commit message were drafted with assistance from Gemini.
+> Share the page accessors and module with MT7628. Keep its exact ID
+> match and initialization sequence. MT7620 has a separate model ID.
 > 
-> Signed-off-by: Arthur Korn <akorn@google.com>
-
-Fixes: should come just before Signed-off-by:. I guess that applies to
-all patches of the series.
-
-Other than that, I question the need for this, or at least part of it.
-It assumes that the functions are actually called and that paging is needed
-on them. Someone with access to the hardware will need to confirm.
-
-Thanks,
-Guenter
-
-> ---
->   drivers/hwmon/pmbus/fsp-3y.c | 68 ++++++++++++++++++++++++++++++++----
->   1 file changed, 62 insertions(+), 6 deletions(-)
+> The tuning values come from the Ralink initialization sequence used
+> by OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
 > 
-> diff --git a/drivers/hwmon/pmbus/fsp-3y.c b/drivers/hwmon/pmbus/fsp-3y.c
-> index acce713a1..27f1ecfae 100644
-> --- a/drivers/hwmon/pmbus/fsp-3y.c
-> +++ b/drivers/hwmon/pmbus/fsp-3y.c
-> @@ -86,7 +86,7 @@ static int set_page(struct i2c_client *client, int page_log)
->   	if (data->page != page_real) {
->   		rv = i2c_smbus_write_byte_data(client, PMBUS_PAGE, page_real);
->   		if (rv < 0)
-> -			return rv;
-> +			return rv == -ENODATA ? -EIO : rv;
->   
->   		data->page = page_real;
->   
-> @@ -169,6 +169,53 @@ static int fsp3y_read_word_data(struct i2c_client *client, int page, int phase,
->   	return rv;
->   }
->   
-> +static int fsp3y_read_block_data(struct i2c_client *client, int page, u8 reg,
-> +				 char *data_buf)
-> +{
-> +	int rv;
-> +
-> +	rv = set_page(client, page);
-> +	if (rv < 0)
-> +		return rv;
-> +
-> +	return pmbus_read_smbus_i2c_block_data(client, reg, data_buf);
-> +}
-> +
-> +static int fsp3y_write_byte(struct i2c_client *client, int page, u8 value)
-> +{
-> +	int rv;
-> +
-> +	rv = set_page(client, page);
-> +	if (rv < 0)
-> +		return rv;
-> +
-> +	return i2c_smbus_write_byte(client, value);
-> +}
-> +
-> +static int fsp3y_write_byte_data(struct i2c_client *client, int page, int reg,
-> +				 u8 byte)
-> +{
-> +	int rv;
-> +
-> +	rv = set_page(client, page);
-> +	if (rv < 0)
-> +		return rv;
-> +
-> +	return i2c_smbus_write_byte_data(client, reg, byte);
-> +}
-> +
-> +static int fsp3y_write_word_data(struct i2c_client *client, int page, int reg,
-> +				 u16 word)
-> +{
-> +	int rv;
-> +
-> +	rv = set_page(client, page);
-> +	if (rv < 0)
-> +		return rv;
-> +
-> +	return i2c_smbus_write_word_data(client, reg, word);
-> +}
-> +
->   static struct pmbus_driver_info fsp3y_info[] = {
->   	[ym2151e] = {
->   		.pages = 2,
-> @@ -177,26 +224,35 @@ static struct pmbus_driver_info fsp3y_info[] = {
->   			PMBUS_HAVE_PIN | PMBUS_HAVE_POUT  |
->   			PMBUS_HAVE_TEMP | PMBUS_HAVE_TEMP2 |
->   			PMBUS_HAVE_VIN | PMBUS_HAVE_IIN |
-> -			PMBUS_HAVE_FAN12,
-> +			PMBUS_HAVE_FAN12 | PMBUS_PAGE_VIRTUAL,
->   		.func[YM2151_PAGE_5VSB_LOG] =
-> -			PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT,
-> +			PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT | PMBUS_PAGE_VIRTUAL,
->   		.read_word_data = fsp3y_read_word_data,
->   		.read_byte_data = fsp3y_read_byte_data,
-> +		.read_block_data = fsp3y_read_block_data,
-> +		.write_byte = fsp3y_write_byte,
-> +		.write_byte_data = fsp3y_write_byte_data,
-> +		.write_word_data = fsp3y_write_word_data,
->   	},
->   	[yh5151e] = {
->   		.pages = 3,
->   		.func[YH5151E_PAGE_12V_LOG] =
->   			PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT |
->   			PMBUS_HAVE_POUT  |
-> -			PMBUS_HAVE_TEMP | PMBUS_HAVE_TEMP2 | PMBUS_HAVE_TEMP3,
-> +			PMBUS_HAVE_TEMP | PMBUS_HAVE_TEMP2 | PMBUS_HAVE_TEMP3 |
-> +			PMBUS_PAGE_VIRTUAL,
->   		.func[YH5151E_PAGE_5V_LOG] =
->   			PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT |
-> -			PMBUS_HAVE_POUT,
-> +			PMBUS_HAVE_POUT | PMBUS_PAGE_VIRTUAL,
->   		.func[YH5151E_PAGE_3V3_LOG] =
->   			PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT |
-> -			PMBUS_HAVE_POUT,
-> +			PMBUS_HAVE_POUT | PMBUS_PAGE_VIRTUAL,
->   		.read_word_data = fsp3y_read_word_data,
->   		.read_byte_data = fsp3y_read_byte_data,
-> +		.read_block_data = fsp3y_read_block_data,
-> +		.write_byte = fsp3y_write_byte,
-> +		.write_byte_data = fsp3y_write_byte_data,
-> +		.write_word_data = fsp3y_write_word_data,
->   	}
->   };
->   
+> Sashiko flagged the probe race in v6. I reproduced it in a host
+> test with two threads and stubbed MDIO operations. Pausing the
+> first probe before it locked the bus let the second succeed before
+> any shared writes. With this change, the second probe waited and
+> got the same result even when I injected an MDIO error.
+> 
+> OpenAI Codex (GPT-6) assisted with the implementation, tests and
+> changelog.
+> 
+> Link: https://lore.kernel.org/r/af1e2928-07e2-4963-a326-8254076cd265@lunn.ch
+> Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 
+Reviewed-by: Daniel Golle <daniel@makrotopia.org>
