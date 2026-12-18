@@ -1,98 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797569130;
-	b=gCE04A8FUwzGtjHq1jAfOvn8zSpXOek+J+Sf4w9V4mZ3X8AepRjatT9+TZXCQfxHv1I0
-	 pskFM+JGlEA1og+X96MlX35cuKQgcG7HjfXPfwGAo/cPBw2FFxN4jeWofWYFgI1NHcveK
-	 QCzAoxuQY8nK/lEsumvDKgsIFThzECcIl7RUfaYyFMc6V4veioLaCjjRVwKp96Uf4iqoQ
-	 z8Lgg5k8+XkN9uk0aIvw60F1uFmTyKvfh+ZqygF5z+7uQmThz952sIz4E5mcoT4Inm0/a
-	 x5ZrspkSX+KR3EP8JNP5Ju9Brw/iY4XoFVsmw7IdmudBKt4k5EfP4E3lv6z8W5S2lnw==
+	t=1797569444;
+	b=RQtT0SfuqB5ZAmB3KXzyArh4HSNKLtLwvuT8/Pw1kzQO7XvKkV5wfgk/cyBnh27EqBGX
+	 BQ86wDNbtPmaN+nJAosv9gSwWb28RccR1FaaDNcQhIXLM6YMES2g9m4LWtdcvGCq8Weuo
+	 pe8fE8v3dpuZckS0rU9ok5GlW/yNUFA2iPXW38TRAVOYyFVsggsx5d8livHWoonaoShrT
+	 DPoGetbO8TP+yebiY30CdK554n2Wppz1MIkSSpBkcvUCcpsfl8n+cKhLjp6q2uNj92JwD
+	 VFe3k0xDYmgeBjwgKRzffVMnbyl7+bc6xULIcTBztmy/Mm9R0SfXn94KL8Q53rDCI/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797569130;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=fPwSNjQVshAS+dEBl6TCP8YkcYkjNIWJ2sebHHj/5eI=;
-	b=Mz+4ycgo5zhyJKjAV2aJclST8i0KN+RJ1TAYw5OBMtH3afRw5PsHPpj4Qcm1H4RPTMOi
-	 5Dqevy9JgcheCipAGBaeaKF0Zfs+a/b1t57Vzm684G3tlAXfu+kgtJ2a6exkl2Yf8L0iQ
-	 n9Axala4pCE1D3NuRJIiBdLsz5rT16GgiefYkKOlpuTqizQdYDKvpiY8mNqrXHWOCTvEp
-	 4IN1nkKOe+zeSAW2IxIoko/0/0PQAoth4KGREoIj5MH5Cv3IS6/RcyraX6t6CneTiFHNh
-	 9jBoTU9UgW5xzTouk8zqIFp70VrZR0C+IUkT8UCyICgByx3o6cVHpI/gP5+SQ3FHQKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797569444;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=iTrcWaIT9w4W6AOFR481A0fpwbOJ5609ncA26FvMhBo=;
+	b=IOakqMaCSRjzOVoUrU2/r+7HVugFcV/0Utc6mfjXpa4pPZ6+d3JuGlibNZtbtm7l98oC
+	 wlEpBr84EsQ4rrot5uHLdbV5u/v2oemhoIQRtEuPenuYgzQKpgRfL+1Qjge1F1iKc8tqz
+	 uDgReVrYzzbyI+0sMMcN3pfOYW2i3FVj6QikZntXNkyr36Z8Tq2z1k+vFLI980CpFU6Ur
+	 SNo2T6ZvjadNZ2/xtaHGJT7zlj3wUPgDoaCzRivgqMfmAHcMtnUcd+FjnjvOU0yNr3/XT
+	 rxmKutnbXagmj9hqdKb/VJc2gjj3f1ovRH7K01QYRLj7kyN2lLEE7mNoQL9yOZgC/1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QPzH0wH1;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="eoodFCv/";
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC29606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:45:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEC29606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA41606A31D;
+	Fri, 18 Dec 2026 04:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA41606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QPzH0wH1
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI40UFG3179019;
-	Fri, 18 Dec 2026 04:45:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=fPwSNjQVshAS+dEBl
-	6TCP8YkcYkjNIWJ2sebHHj/5eI=; b=QPzH0wH1ui3NHApF+82dl5bAH0dQFgCPf
-	3xmHGk8PPxp29yHIILbGjrtb+T9oKnaBfonVtJDxiOEW7H0S9OU9g0WVgDPAvIDq
-	mrltG1jQBxFJtKk3Xgliqi0PpDJK6B2JJw0dLC/JVmuOsMVBaCyaCAHUDOjimyXS
-	zcIHDxWgQ+HyNje2KtZvFsUvNnIO9HixEpS1QfnSFhMlgXzpafXkSvPLNoxMBOuA
-	zu54bJ0LSTsHNfmMCe3pLrcc/7cCuR0+7IyPxljVNVYFgTFCAq2a0mVjz+0WEW+g
-	FBo7SWkXu1X7xPK3B9wFCy+xFVw/XtMuzjE39zeFp1U+x6oNHYkgw==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygg5hqa-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 04:45:05 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3ntfN1753455;
-	Fri, 18 Dec 2026 04:45:05 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvfgqqj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 04:45:05 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI4j42x1966798
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 04:45:04 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3025858063;
-	Fri, 18 Dec 2026 04:45:04 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2CA2258059;
-	Fri, 18 Dec 2026 04:44:58 +0000 (GMT)
-Received: from sapthagiri.in.ibm.com (unknown [9.111.0.180])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 04:44:57 +0000 (GMT)
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
-        Hari Bathini <hbathini@linux.ibm.com>
-Cc: Anushree Mathur <anushree.mathur@linux.ibm.com>,
-        Shivang Upadhyay <shivangu@linux.ibm.com>,
-        Jinjie Ruan <ruanjinjie@huawei.com>,
-        Srikar Dronamraju <srikar@linux.ibm.com>,
-        Dave Young <ruirui.yang@linux.dev>, linux-kernel@vger.kernel.org,
-        kexec@lists.infradead.org
-Subject: [PATCH v4 5/5] powerpc/kexec: Avoid reversing /cpus nodes in update_cpus_node()
-Date: Fri, 18 Dec 2026 10:12:07 +0530
-Message-ID: <20261218044203.685330-12-srikar@linux.ibm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261218044203.685330-7-srikar@linux.ibm.com>
-References: <20261218044203.685330-7-srikar@linux.ibm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eoodFCv/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=iT
+	rcWaIT9w4W6AOFR481A0fpwbOJ5609ncA26FvMhBo=; b=eoodFCv/PIDAdwmUkL
+	cuHBmeafBHWOnViPOymvGNv4SW/v+nXHNZY3mnH90sBQ5YsVAvRaeJSBUrSZGlsb
+	MI0Ul+EITT/kpt7bqr+MahxEj7LbONWjMcw3XXepMsyl5WGAHnGkt6lDZJNTdH0R
+	W19t/SjI6D8G8WvFpc2ga6Xoc=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBnt5GFuyRrIpMcMg--.13536S2;
+	Fri, 18 Dec 2026 12:50:14 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Ilya Dryomov <idryomov@gmail.com>
+Cc: Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH v2] ceph: validate split array counts in snap messages
+Date: Fri, 18 Dec 2026 12:50:13 +0800
+Message-ID: <20261218045013.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,335 +65,239 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: g4ydtVMlgywFyqqXz3mTpcMgFP5_fgQw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxNyBTYWx0ZWRfX1ggAFB2/Sy+O
- Wvv9QQUfuwf7AqiKnC2ssy+dWx1bcMPPL95lqUaF7F5oqsjsSvVa2jXUlyI2sSyGNA+nXQiRcSD
- d/0d3KQea1LeOM+ixpoiqjJFl4aQfuA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxNyBTYWx0ZWRfXyLHe80KF+m65
- Noo7OVk1N//9JBM53b3/ihpTlzVCt6wCspM9q0bDRZqShIFI+ogAejW3TLBgy5tHnv/DShAKNdX
- UbtL7293bJ72T3rE7Z6F4iV8rUJQW67BJJs4+dMX0k8fwLBLcfFf01EiZsFLeEOeYjJq8by7gZW
- DT96o2UIaHd4uDywIt/IOheTL/7LDnT5bdILUfp/kuRFa149/PXQybS3pgjRpzMreMLVZucpVRd
- vBCl8Nb2hldT0BiFvQNoKSNL05AFmvH+JmY/hqheA7k7ebSdRLC/sqG+dphRpMo+hZQJTGDcBhZ
- WN6K3jgvfbCUdW1QZcaw0x8ZIDOVJ9GscX+vP+QsVqSF2dIjeb/QwokcxiROoZMAXvaszrwBXEE
- yx7ptqSl6vs0SrkN4jNgQGSnMvHU1YSpCJ4kppTEDG0mAbw/iudAdEIRbshWrodzQQc1IO4tsnH
- MRuA6NzmVpnQ1xr/ghQ==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b24ba52 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=Yc4H-riGG7dm2d1iAFYA:9
-X-Proofpoint-GUID: eEJ-RMk9TWCJK6et9ep3ZuADZU7GdkEH
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180017
+X-CM-TRANSID:PygvCgBnt5GFuyRrIpMcMg--.13536S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JF4fWryrKr45uF4rJFy7KFg_yoWfAFWDpr
+	W5Ca4kGr4kJF4Igws2qF40gF9Yk3yrJFy2yry5JryxCan0gr1ftF1xK34UXa42krn2v34j
+	qr4jyFW3KF1jvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zibdb5UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gfzMmsku4f7xAAA3k
 
-During kexec_file_load (kexec -s) on 64-bit PowerPC platforms (both
-pseries and PowerNV), update_cpus_node() deletes all CPU subnodes under
-/cpus in the FDT and re-adds them sequentially from the live device
-tree. Because fdt_add_subnode() inserts each new subnode at the head of
-the parent's child list, rebuilding /cpus this way reverses the order of
-all CPU nodes in the FDT. Additionally, prior DLPAR CPU add/remove
-operations prepend newly attached CPU nodes to the head of the live
-device tree's /cpus child list, altering their relative order.
+struct ceph_mds_snap_head carries num_split_inos and num_split_realms
+followed by two arrays of __le64.  ceph_handle_snap() reads both counts
+into signed ints:
 
-On both PowerVM (pseries) and OPAL (PowerNV), firmware populates /cpus
-subnodes in ascending hardware CPU ID order at boot, and
-smp_setup_cpu_maps() assigns logical CPU numbers by walking /cpus in
-device-tree order. When the kexec/kdump kernel subsequently boots with
-a reversed or reordered FDT, logical CPU numbering and NUMA node
-assignments end up inverted or shifted. For example, on a 12-core
-(96-CPU) system across 3 NUMA nodes:
+	int num_split_inos, num_split_realms;
 
-At initial boot (and with this fix):
-  # lscpu | grep NUMA
-  NUMA node(s):                            3
-  NUMA node0 CPU(s):                       0-55
-  NUMA node2 CPU(s):                       56-63
-  NUMA node3 CPU(s):                       64-95
+	num_split_inos = le32_to_cpu(h->num_split_inos);
+	num_split_realms = le32_to_cpu(h->num_split_realms);
 
-With kexec -s before this fix:
-  # lscpu | grep NUMA
-  NUMA node(s):                            3
-  NUMA node0 CPU(s):                       40-95
-  NUMA node2 CPU(s):                       32-39
-  NUMA node3 CPU(s):                       0-31
+and both the SPLIT and the non-SPLIT branch skip the arrays with
 
-Move add_cpu_node_fdt() out of CONFIG_CRASH_HOTPLUG and reuse it in
-update_cpus_node() so subnodes are consistently named using
-kbasename(dn->full_name) and duplicate entries are skipped if already
-present. Collect the live /cpus CPU device nodes in update_cpus_node()
-retrying the count and collection walks if concurrent DLPAR operations
-add CPU nodes in between. Sort the collected nodes in descending order
-of their base hardware CPU ID ("ibm,ppc-interrupt-server#s" or "reg",
-falling back to U32_MAX if neither property is present, with the node
-name as a deterministic tie-breaker) and insert them into the FDT via
-add_cpu_node_fdt() so that fdt_add_subnode() places them in ascending
-order matching initial boot.
+	p += sizeof(u64) * num_split_inos;
+	p += sizeof(u64) * num_split_realms;
 
-Fixes: 40c753993e3a ("powerpc/kexec_file: Use current CPU info while setting up FDT")
-Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+before validating anything.  sizeof(u64) has type size_t, so on 64-bit
+a count with the top bit set, e.g. 0x80000000, is converted to
+0xffffffff80000000 before the multiplication.  The product is computed
+modulo 2^64 and the pointer is adjusted by 2^64 - 2^34, i.e. p moves
+back 16 GiB instead of forward.  On 32-bit builds the size_t
+multiplication can wrap as well; for example 0x20000000 * sizeof(u64)
+becomes 0 and p does not advance over the arrays at all.
+
+ceph_has_room() only checks end >= p and n <= end - p, so a pointer
+below the message passes: end - p is then a large positive value and
+ceph_update_snap_trace() decodes the first snap realm from
+front.iov_base + sizeof(*h) - 16 GiB.  Depending on the target address
+this faults, or silently decodes unrelated kernel memory as realm
+state and perturbs the client's snapshot bookkeeping.
+
+A malicious or compromised MDS can trigger this with a 24-byte
+unsolicited CEPH_MSG_CLIENT_SNAP (any op; split and trace_len are
+irrelevant) against any client that has a session with it.  The
+client does not need to do anything.
+
+Compute the combined size of both arrays with size_mul()/size_add(),
+which saturate on overflow, so negative counts and the 32-bit size_t
+multiplication wrap are rejected, and check it against the message
+before p is advanced.  This is the same style as the size_add()/
+size_mul() fix for the snapid array counts in ceph_update_snap_trace().
+
+Keep the existing error semantics of each branch:
+
+- SPLIT: arrays that do not fit already ended up at ceph_handle_snap()'s
+  bad label through the ceph_decode_need() for the realm info, so the
+  new check goes there too.  It runs before the split realm is looked
+  up, so no realm reference has to be dropped.
+
+- non-SPLIT: arrays that run past the end of the message used to make
+  ceph_update_snap_trace() fail on the first realm, which fences I/O,
+  tries to blocklist the client and makes ceph_handle_snap() close the
+  sessions.  Simply dropping the message here would let writes continue
+  with a possibly stale snapshot context.  Factor the fence/blocklist
+  code out of ceph_update_snap_trace() into ceph_snap_trace_fence_io()
+  and use it for this case as well, then set close_sessions so that the
+  existing cleanup closes the sessions after snap_rwsem and the stopping
+  blocker have been dropped.
+
+Verified by code inspection and by a standalone program that
+reproduces the 0x80000000 -> -16 GiB pointer adjustment; no KASAN
+runtime reproduction was performed.
+
+Fixes: 963b61eb041e ("ceph: snapshot management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
- arch/powerpc/kexec/core_64.c | 224 ++++++++++++++++++++++-------------
- 1 file changed, 140 insertions(+), 84 deletions(-)
 
-diff --git a/arch/powerpc/kexec/core_64.c b/arch/powerpc/kexec/core_64.c
-index 41468145d390..3b62c88dbb18 100644
---- a/arch/powerpc/kexec/core_64.c
-+++ b/arch/powerpc/kexec/core_64.c
-@@ -18,6 +18,7 @@
- #include <linux/hardirq.h>
- #include <linux/of.h>
- #include <linux/libfdt.h>
-+#include <linux/sort.h>
- 
- #include <asm/page.h>
- #include <asm/current.h>
-@@ -477,92 +478,8 @@ static int add_node_props(void *fdt, int node_offset, const struct device_node *
- 	}
- 	return ret;
+Changes in v2:
+- Non-SPLIT: a split array overrun now fences I/O, tries to blocklist
+  the client and closes the sessions, as a corrupted snap trace did
+  before, instead of only dropping the message (Alex Markuze).
+- Factor the fence/blocklist code out of ceph_update_snap_trace() so
+  both paths share it.
+- Do the bounds check in each branch, before p is advanced.
+- Add the 32-bit wrap example (0x20000000) to the commit message.
+
+v1: https://lore.kernel.org/r/20261210040643.20-1-shxzhaosr@163.com
+
+ fs/ceph/snap.c | 82 ++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 56 insertions(+), 26 deletions(-)
+
+diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+index 895968a..a73ffa2 100644
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -769,6 +769,40 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
+ 	doutc(cl, "%p %llx done\n", realm, realm->ino);
  }
--#endif /* CONFIG_KEXEC_FILE || CONFIG_CRASH_HOTPLUG */
  
--#ifdef CONFIG_KEXEC_FILE
--/**
-- * update_cpus_node - Update cpus node of flattened device tree using of_root
-- *                    device node.
-- * @fdt:              Flattened device tree of the kernel.
-- *
-- * Returns 0 on success, negative errno on error.
-- *
-- * Note: expecting no subnodes under /cpus/<node> with device_type == "cpu".
-- * If this changes, update this function to include them.
-- */
--int update_cpus_node(void *fdt)
--{
--	int prev_node_offset;
--	const char *device_type;
--	const struct fdt_property *prop;
--	struct device_node *cpus_node, *dn;
--	int cpus_offset, cpus_subnode_offset, ret = 0;
- 
--	cpus_offset = fdt_path_offset(fdt, "/cpus");
--	if (cpus_offset < 0 && cpus_offset != -FDT_ERR_NOTFOUND) {
--		pr_err("Malformed device tree: error reading /cpus node: %s\n",
--		       fdt_strerror(cpus_offset));
--		return cpus_offset;
--	}
--
--	prev_node_offset = cpus_offset;
--	/* Delete sub-nodes of /cpus node with device_type == "cpu" */
--	for (cpus_subnode_offset = fdt_first_subnode(fdt, cpus_offset); cpus_subnode_offset >= 0;) {
--		/* Ignore nodes that do not have a device_type property or device_type != "cpu" */
--		prop = fdt_get_property(fdt, cpus_subnode_offset, "device_type", NULL);
--		if (!prop || strcmp(prop->data, "cpu")) {
--			prev_node_offset = cpus_subnode_offset;
--			goto next_node;
--		}
--
--		ret = fdt_del_node(fdt, cpus_subnode_offset);
--		if (ret < 0) {
--			pr_err("Failed to delete a cpus sub-node: %s\n", fdt_strerror(ret));
--			return ret;
--		}
--next_node:
--		if (prev_node_offset == cpus_offset)
--			cpus_subnode_offset = fdt_first_subnode(fdt, cpus_offset);
--		else
--			cpus_subnode_offset = fdt_next_subnode(fdt, prev_node_offset);
--	}
--
--	cpus_node = of_find_node_by_path("/cpus");
--	/* Fail here to avoid kexec/kdump kernel boot hung */
--	if (!cpus_node) {
--		pr_err("No /cpus node found\n");
--		return -EINVAL;
--	}
--
--	/* Add all /cpus sub-nodes of device_type == "cpu" to FDT */
--	for_each_child_of_node(cpus_node, dn) {
--		/* Ignore device nodes that do not have a device_type property
--		 * or device_type != "cpu".
--		 */
--		device_type = of_get_property(dn, "device_type", NULL);
--		if (!device_type || strcmp(device_type, "cpu"))
--			continue;
--
--		cpus_subnode_offset = fdt_add_subnode(fdt, cpus_offset, dn->full_name);
--		if (cpus_subnode_offset < 0) {
--			pr_err("Unable to add %s subnode: %s\n", dn->full_name,
--			       fdt_strerror(cpus_subnode_offset));
--			ret = cpus_subnode_offset;
--			goto out;
--		}
--
--		ret = add_node_props(fdt, cpus_subnode_offset, dn);
--		if (ret < 0)
--			goto out;
--	}
--out:
--	of_node_put(cpus_node);
--	of_node_put(dn);
--	return ret;
--}
--#endif /* CONFIG_KEXEC_FILE */
--
--#ifdef CONFIG_CRASH_HOTPLUG
- /**
-  * add_cpu_node_fdt - Add the node of a CPU to the /cpus node of the FDT.
-  * @dn:		      Device node associated with the CPU core.
-@@ -608,7 +525,146 @@ static int add_cpu_node_fdt(struct device_node *dn, void *fdt)
- 
- 	return ret;
- }
-+#endif /* CONFIG_KEXEC_FILE || CONFIG_CRASH_HOTPLUG */
- 
-+#ifdef CONFIG_KEXEC_FILE
-+static u32 cpu_node_id(const struct device_node *dn)
-+{
-+	u32 id;
-+
-+	/*
-+	 * Each /cpus subnode represents a core whose interrupt servers
-+	 * (or reg) start at the core's base hardware thread ID.
-+	 */
-+	if (!of_property_read_u32(dn, "ibm,ppc-interrupt-server#s", &id))
-+		return id;
-+
-+	if (!of_property_read_u32(dn, "reg", &id))
-+		return id;
-+
-+	return U32_MAX;
-+}
-+
-+static int cpu_node_cmp(const void *a, const void *b)
-+{
-+	const struct device_node *dna = *(const struct device_node * const *)a;
-+	const struct device_node *dnb = *(const struct device_node * const *)b;
-+	u32 ida = cpu_node_id(dna);
-+	u32 idb = cpu_node_id(dnb);
-+
-+	/* Sort descending so fdt_add_subnode() produces ascending FDT order */
-+	if (ida < idb)
-+		return 1;
-+	if (ida > idb)
-+		return -1;
-+
-+	return strcmp(kbasename(dnb->full_name), kbasename(dna->full_name));
-+}
-+
-+/**
-+ * update_cpus_node - Update cpus node of flattened device tree using of_root
-+ *                    device node.
-+ * @fdt:              Flattened device tree of the kernel.
++/*
++ * When receiving a corrupted snap trace we don't know what
++ * exactly has happened in MDS side. And we shouldn't continue
++ * writing to OSD, which may corrupt the snapshot contents.
 + *
-+ * Returns 0 on success, negative errno on error.
++ * Just try to blocklist this kclient and then this kclient
++ * must be remounted to continue after the corrupted metadata
++ * fixed in the MDS side.
 + *
-+ * Note: expecting no subnodes under /cpus/<node> with device_type == "cpu".
-+ * If this changes, update this function to include them.
++ * Called with snap_rwsem held for write.  The caller is responsible
++ * for closing the MDS sessions once snap_rwsem has been released,
++ * since ceph_mdsc_close_sessions() takes snap_rwsem itself.
 + */
-+int update_cpus_node(void *fdt)
++static void ceph_snap_trace_fence_io(struct ceph_mds_client *mdsc,
++				     const char *caller, int err)
 +{
-+	int prev_node_offset;
-+	const struct fdt_property *prop;
-+	struct device_node *cpus_node, *dn, **cpu_nodes;
-+	int cpus_offset, cpus_subnode_offset, nr_cpus, i, ret = 0;
++	struct ceph_client *client = mdsc->fsc->client;
++	int ret;
 +
-+	cpus_offset = fdt_path_offset(fdt, "/cpus");
-+	if (cpus_offset < 0 && cpus_offset != -FDT_ERR_NOTFOUND) {
-+		pr_err("Malformed device tree: error reading /cpus node: %s\n",
-+		       fdt_strerror(cpus_offset));
-+		return cpus_offset;
-+	}
++	lockdep_assert_held_write(&mdsc->snap_rwsem);
 +
-+	prev_node_offset = cpus_offset;
-+	/* Delete sub-nodes of /cpus node with device_type == "cpu" */
-+	for (cpus_subnode_offset = fdt_first_subnode(fdt, cpus_offset); cpus_subnode_offset >= 0;) {
-+		/* Ignore nodes that do not have a device_type property or device_type != "cpu" */
-+		prop = fdt_get_property(fdt, cpus_subnode_offset, "device_type", NULL);
-+		if (!prop || strcmp(prop->data, "cpu")) {
-+			prev_node_offset = cpus_subnode_offset;
-+			goto next_node;
-+		}
++	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
++	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
++	if (ret)
++		pr_err_client(client, "failed to blocklist %s: %d\n",
++			      ceph_pr_addr(&client->msgr.inst.addr), ret);
 +
-+		ret = fdt_del_node(fdt, cpus_subnode_offset);
-+		if (ret < 0) {
-+			pr_err("Failed to delete a cpus sub-node: %s\n", fdt_strerror(ret));
-+			return ret;
-+		}
-+next_node:
-+		if (prev_node_offset == cpus_offset)
-+			cpus_subnode_offset = fdt_first_subnode(fdt, cpus_offset);
-+		else
-+			cpus_subnode_offset = fdt_next_subnode(fdt, prev_node_offset);
-+	}
-+
-+	cpus_node = of_find_node_by_path("/cpus");
-+	/* Fail here to avoid kexec/kdump kernel boot hung */
-+	if (!cpus_node) {
-+		pr_err("No /cpus node found\n");
-+		return -EINVAL;
-+	}
-+
-+retry:
-+	nr_cpus = 0;
-+	for_each_child_of_node(cpus_node, dn) {
-+		if (of_node_is_type(dn, "cpu"))
-+			nr_cpus++;
-+	}
-+
-+	cpu_nodes = kcalloc(nr_cpus, sizeof(*cpu_nodes), GFP_KERNEL);
-+	if (!cpu_nodes) {
-+		of_node_put(cpus_node);
-+		return -ENOMEM;
-+	}
-+
-+	i = 0;
-+	for_each_child_of_node(cpus_node, dn) {
-+		if (!of_node_is_type(dn, "cpu"))
-+			continue;
-+
-+		if (i >= nr_cpus) {
-+			of_node_put(dn);
-+			while (i > 0)
-+				of_node_put(cpu_nodes[--i]);
-+			kfree(cpu_nodes);
-+			goto retry;
-+		}
-+		cpu_nodes[i++] = of_node_get(dn);
-+	}
-+	/* Update nr_cpus in case nodes were detached between the two walks */
-+	nr_cpus = i;
-+
-+	/*
-+	 * Sort in descending hardware CPU ID order so fdt_add_subnode()
-+	 * inserts them into the FDT in ascending order, even after DLPAR
-+	 * add/remove operations have reordered of_root's child list.
-+	 */
-+	sort(cpu_nodes, nr_cpus, sizeof(*cpu_nodes), cpu_node_cmp, NULL);
-+	for (i = 0; i < nr_cpus; i++) {
-+		ret = add_cpu_node_fdt(cpu_nodes[i], fdt);
-+		if (ret < 0)
-+			break;
-+	}
-+
-+	for (i = 0; i < nr_cpus; i++)
-+		of_node_put(cpu_nodes[i]);
-+	kfree(cpu_nodes);
-+	of_node_put(cpus_node);
-+	return ret;
++	WARN(1, "[client.%lld] %s %s%sdo remount to continue%s",
++	     client->monc.auth->global_id, caller,
++	     ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
++	     ret ? "" : " was blocklisted, ",
++	     err == -EIO ? " after corrupted snaptrace is fixed" : "");
 +}
-+#endif /* CONFIG_KEXEC_FILE */
 +
-+#ifdef CONFIG_CRASH_HOTPLUG
- /**
-  * remove_cpu_node_fdt - Remove node of a CPU from the /cpus node of the FDT.
-  * @dn:			 Device node associated with the CPU core.
+ /*
+  * Parse and apply a snapblob "snap trace" from the MDS.  This specifies
+  * the snap realm parameters from a given realm and all of its ancestors,
+@@ -787,11 +821,9 @@ int ceph_update_snap_trace(struct ceph_mds_client *mdsc,
+ 	struct ceph_snap_realm *realm;
+ 	struct ceph_snap_realm *first_realm = NULL;
+ 	struct ceph_snap_realm *realm_to_rebuild = NULL;
+-	struct ceph_client *client = mdsc->fsc->client;
+ 	size_t snaps_len;
+ 	int rebuild_snapcs;
+ 	int err = -ENOMEM;
+-	int ret;
+ 	LIST_HEAD(dirty_realms);
+ 
+ 	lockdep_assert_held_write(&mdsc->snap_rwsem);
+@@ -911,27 +943,7 @@ fail:
+ 		ceph_put_snap_realm(mdsc, first_realm);
+ 	pr_err_client(cl, "error %d\n", err);
+ 
+-	/*
+-	 * When receiving a corrupted snap trace we don't know what
+-	 * exactly has happened in MDS side. And we shouldn't continue
+-	 * writing to OSD, which may corrupt the snapshot contents.
+-	 *
+-	 * Just try to blocklist this kclient and then this kclient
+-	 * must be remounted to continue after the corrupted metadata
+-	 * fixed in the MDS side.
+-	 */
+-	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
+-	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
+-	if (ret)
+-		pr_err_client(cl, "failed to blocklist %s: %d\n",
+-			      ceph_pr_addr(&client->msgr.inst.addr), ret);
+-
+-	WARN(1, "[client.%lld] %s %s%sdo remount to continue%s",
+-	     client->monc.auth->global_id, __func__,
+-	     ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
+-	     ret ? "" : " was blocklisted, ",
+-	     err == -EIO ? " after corrupted snaptrace is fixed" : "");
+-
++	ceph_snap_trace_fence_io(mdsc, __func__, err);
+ 	return err;
+ }
+ 
+@@ -1031,6 +1043,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	void *e = p + msg->front.iov_len;
+ 	struct ceph_mds_snap_head *h;
+ 	int num_split_inos, num_split_realms;
++	size_t split_len;
+ 	__le64 *split_inos = NULL, *split_realms = NULL;
+ 	int i;
+ 	int locked_rwsem = 0;
+@@ -1054,6 +1067,17 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
+ 	      ceph_snap_op_name(op), split, trace_len);
+ 
++	/*
++	 * The split inode and realm arrays follow the header.  The counts
++	 * are signed ints, so a value with the top bit set would move p
++	 * backwards when the arrays are skipped and defeat the end of
++	 * message checks in ceph_update_snap_trace().  size_mul() and
++	 * size_add() saturate on overflow, which also catches negative
++	 * counts.  Both branches below check this before advancing p.
++	 */
++	split_len = size_add(size_mul(num_split_inos, sizeof(u64)),
++			     size_mul(num_split_realms, sizeof(u64)));
++
+ 	down_write(&mdsc->snap_rwsem);
+ 	locked_rwsem = 1;
+ 
+@@ -1066,6 +1090,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 		 * (with caps) and child realms that belong to the new
+ 		 * child.
+ 		 */
++		ceph_decode_need(&p, e, split_len, bad);
+ 		split_inos = p;
+ 		p += sizeof(u64) * num_split_inos;
+ 		split_realms = p;
+@@ -1145,10 +1170,11 @@ skip_inode:
+ 		 *
+ 		 * Skip both lists just in case to ensure that 'p' is
+ 		 * positioned at the start of realm info, as expected by
+-		 * ceph_update_snap_trace().
++		 * ceph_update_snap_trace().  If the lists run past the end
++		 * of the message, treat it like a corrupted snap trace.
+ 		 */
+-		p += sizeof(u64) * num_split_inos;
+-		p += sizeof(u64) * num_split_realms;
++		ceph_decode_need(&p, e, split_len, bad_trace);
++		p += split_len;
+ 	}
+ 
+ 	/*
+@@ -1174,6 +1200,10 @@ skip_inode:
+ 	ceph_dec_mds_stopping_blocker(mdsc);
+ 	return;
+ 
++bad_trace:
++	/* same handling as a corrupted trace in ceph_update_snap_trace() */
++	ceph_snap_trace_fence_io(mdsc, __func__, -EIO);
++	close_sessions = true;
+ bad:
+ 	pr_err_client(cl, "corrupt snap message from mds%d\n", mds);
+ 	ceph_msg_dump(msg);
 -- 
-2.52.0
+2.53.0
 
