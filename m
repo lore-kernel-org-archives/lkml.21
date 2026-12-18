@@ -1,67 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618154;
-	b=uetFcsRAFFzdFDjtkyvSFmhScujNtYEyHOr+iFsIPKR7FlHEl4mJjdDnzkAHxLtyjsny
-	 Hn3irT3u6W2T3WoSk25NUNhYUZ3yq/mBZeZsL30a/qzQLSuqDobwl0AJ7d019lvpH1oHI
-	 0MSX0/MBgLdBMZm1NdULxHpIVQPcDO6Zjxm1itPZ5QXyRdPS9r6QP63n+RiD+0yxUPt+I
-	 92s/lvQebfhHGRZuypBZMKXwQLy4ki4HxLi8J2c9ruecjiZ2c2acjUh6tnXWeAyE039HG
-	 R2TPmvgMkX8bTKHJE9neWL6oxoPJEbOqcWDKiz7TaG905Bb1o5TzUotRs+RR4qY39YQ==
+	t=1797618268;
+	b=Elk3wfgcstjpEdRmM7Xa4CpP522cERUqPm7vk0WRr6CxpFm5RUh0rJEsZc3nD41Cvr12
+	 E6rbbv8EBJ5gzmrAc0+yQJEmGhmjWjGr//vkLifyU4uaEf08PyMwlLZrIRXn+IISAS+Xq
+	 1i9ra0XSZanhDqUIywT/mQFNesCSQj4r8EMyJimxi54CVxBgVb4tB8aZRr6/QqPu89Vfy
+	 dZL34NZDmmf+YO2k/6Y3CLfFn4dFYrv55Lev0DZeq5Xu6NoAjw58H9VzTQ80eK/OYnBDO
+	 kQwcYpe4RXdZ28N7HWtOk/bRpcO1VhgirPNk6lxr+VtK1pOFzWEg7z96Vhbt7W7hppA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618154;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=m5D4EZz2fAg5zrjKQ/p8lXuyTddMcJgashmjNhS1VZk=;
-	b=gZ3058yrRacdrTx5kM31eMmtFjl1fCqMNmL3AMVDTuHqlINYX7QL0rtzlMFdIZrVSvGL
-	 8Ypg6H0G9fYpf5G5d89KTAkSXejacHw+FWzrlT0JbNxgQOSDLy+a6FKtY55akY7m3LjUZ
-	 daTwRApMF3nLqXjyP8MtUuj1tQU+SPzUK/r4UeH8FHtbsH0OfjJRcN9WnsZgpA/j4DHeY
-	 8v4BsXK/dF5FoA6KDc2lvgpFxUB8qT33z1ytqWO5LQY6CZfxbCIs+ZwtnomeUyuQLWWcG
-	 hLkDo2WbhIe50p+15G1UjkSjYqma3sO2uuTq7V06KiHeeuno+Hx18seMsjZdnvjoeAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=e6NLxj5vgW0CwiPQf+9XPm84pJhty4WlYBIn0VMPAaY=;
+	b=dqVTjkIjh7RFVADWrSXb2TPN2wtj8Pe2YYPymZstaJvrgYbsht91dBbEFTF/yaFh9plG
+	 1uMgV7eH3bWxmezOqgH6RYsSf4q5/CCt2HF28Je2T9zhG3PIgYY3Ltd0WlfQUdk16wHLd
+	 XAXT2643YuEn7YwdaydjDxQXpfPQ19cZozqQxfPZtesKNIs0oK5HPuHCt5sDZbEedzy0+
+	 JkNnN6YMwMtByqK7mNbtWuent2XtMSWV0e1yzS/bQuNItTsOaQkiFbi/LKNCZJjEErP6V
+	 KCZCUteeK7GcKPclw3ZAVyUph//8ENDI45EptckoA11wAdVQ++Zw5dJTGDkiIMX/9PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N19Pk9am;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=yuzi.co;
+	spf=pass smtp.mailfrom=yuzifovich.name;
+	dkim=pass header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=e2u8uxxx;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF770606A32D;
-	Fri, 18 Dec 2026 18:22:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE64606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:24:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE64606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yuzi.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yuzifovich.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N19Pk9am
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166631F000DB;
-	Fri, 18 Dec 2026 18:22:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618154;
-	bh=m5D4EZz2fAg5zrjKQ/p8lXuyTddMcJgashmjNhS1VZk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=N19Pk9amuCFb9C8do/6ZuTQ1BkCpuEzwTt93kL1WKVM1CEaNkmxSGCfwg4mb2pJNe
-	 jVbG1c83vNvEO5zjnrFfySUDPpD+pi72+kbktC8lnhCHDPAiSA8T9DxSqpkwKLhPbJ
-	 /Mb9KLG1x0GRZuk8dly2GsYwNliCGt1WQnMGYfQeeZovPDy1HG2GdaaFg3Pq7lUfen
-	 Z7ab0/coVEImBKYO5QgqdBRKK9gF/hril506oeFn/8IDjGnaigJCtTqwmVHt3lAFOR
-	 Tn3n5b3D8xhZG8lR7nsD4ftEedKMuZQ6fzo0YxrtTO5bIk3FjYPi0pocyxEDwDbodp
-	 CSQgr44+HMG9A==
-Subject: Re: [PATCH net-next v10 1/4] net: dql: add completion coalescing for
- software interfaces
-From: netdev-bot+sashiko@kernel.org
-To: simon.schippers@tu-dortmund.de
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, j.koeppeler@tu-berlin.de,
- wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
- david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
- mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
- kernel-team@cloudflare.com
-Date: Fri, 18 Dec 2026 18:22:32 +0000
-Message-ID: <179761815264.3147.4673715442335717704@kernel.org>
-In-Reply-To: <20261214164113.34508-2-simon.schippers@tu-dortmund.de>
-References: <20261214164113.34508-2-simon.schippers@tu-dortmund.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=e2u8uxxx
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ebf0a48c3aso1322346f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:24:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=yuzi.co; s=google; t=1797618265; x=1798223065; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e6NLxj5vgW0CwiPQf+9XPm84pJhty4WlYBIn0VMPAaY=;
+        b=e2u8uxxx+rtLmyJHNw6EGe1P05YMxJeQf3YpjOMpj/2PIWGHvwAu+73JIG5eGVxvt1
+         dv625p6KUBjgUpaqfJLbtsybiMfH70fL40c/bRiu4z2LeQbbqQgkdNVFok7lclQGmUN4
+         w3kTYHZVyXC4Ywd0m49lJX7mjYiMshIJ1X9iI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797618265; x=1798223065;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e6NLxj5vgW0CwiPQf+9XPm84pJhty4WlYBIn0VMPAaY=;
+        b=mHqZ6/JcAZCk1Eucs+JJgk4tSt03FEoBNFR7F6CA9gTeazz8xaYgMeeyqq31IhH4iv
+         F0yu0xyXI81S7j/gN6sJvsb+eF9WtI+jDuWhqAMUrSw+L4MV4FDQ/iBEs+m5bBXFqrj+
+         bq99fwDa1kTVd7TcG/WbtblNx+ncVvvkQMSwSNvy7Fd7FiRShGSSJQ+dTymgeWHEOOAt
+         l6CY8t2LcFJZAPe3YCUo9mzGjtNomsp6/pAjV4F6tJO6LIcsK7RZQcKYbO+xB6q96FsD
+         bUsKEyX80Za7wQt3/5y4nQvyB7q/II6MKcBoAAig6XcnGa8RARSujOr7lIdO/Pzsn0I8
+         y0aA==
+X-Forwarded-Encrypted: i=1; AL+hErFzZQcV+rG2BXfA+ToYMCdXnD5CYI8eKefH5n2u/W8gKB66y/ZBxEF4IOtChWDb9Cdveb2Dx+Dhqeq7hkI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEN0f5/SNqlzndzcIcGwfmNI7M/99rrH7ffKj+GLk4dNixUqZl3
+	M3sVQ4+19knct2q46cVHymCUw0Rzh+pXa8CrWMzPMpW66Qpxf326CHppc9+Cu2eC42g=
+X-Gm-Gg: AZFdTZdA70y0JJ5/fBodSmZtZ2XyCI9llsU0Y/NOUyTjfwfbnloaKI+yo7XSUTOCxHX
+	WXJI+BelxJ/nVboRHAdEBNu5vWNQpelc3//pB+6fimSbUfdxrhMZfdQO0eT5A2xHsf8P83aY9ZA
+	nqhOCg2WUkyaM6InMU+q8Vrs/9iitrjwAe4nuQ60Dm0yC03hC9W8Njc+XU96uV9vd/aSURLvAMV
+	ZRkmEYXLsVCa3Cgue3kwTxHRmiNilbN00zuGBDwvKDJu+3R01bFKbAAv5sbf2LQHJYA8ZN+txYp
+	3GdGa0yJ1rxy1QNWV8vCOTsf5GataI9stVIKhIXP8K73d3vlQg+vSOypE3EKCioIcPaB1+rQpGK
+	ulCTRqIW0nDOTEFiqd2Y3pNyjKM9Ce4FyLdvEwe4+9659Hre0y5UN5ZEfp+YDXc7iLbv1Nzn+xL
+	Oa6yhcikihj68J3ghgCoLB/h4eut8kQWyuTCuw+xEIfYtisJvc7wRrpDCnqtt/Nx0m0DPv4Y6Ip
+	V7ASNXIMaq8we77l9OyPA0U+ye9JdAVdsukSdJQ+g0kpUMSAy7na2wdm1pWnpv3rgT/DRVt90ER
+	3wS2RdpZwQPvRP0ku9sZxZTfuZfD/ZP0aHuGw+Sx4xRDPcRtd6KCidl7XPSsKVAePRX74t+y9Ns
+	z3AkVzZiyWeMzbWzlWz2PkGBicG11+CmW95diSNSYIXr0uGKz8EoarHasX66XGd20t6r+ZFZM/y
+	XjEXF0FH4cfKYAkalmhZ6WYQWxNFSydcbFjPY6z95zs9I=
+X-Received: by 2002:a05:600c:3f0b:b0:4bc:23a9:d35e with SMTP id 5b1f17b1804b1-4bd9e0efa5amr95607805e9.10.1797618265061;
+        Fri, 18 Dec 2026 10:24:25 -0800 (PST)
+Received: from terra ([78.83.170.221])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2c30f5sm11211275e9.11.2026.12.18.10.24.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 10:24:24 -0800 (PST)
+From: Vadim Yuzifovich <vadim@yuzi.co>
+To: Thinh.Nguyen@synopsys.com,
+	gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	chenyou910331@gmail.com,
+	inochiama@gmail.com,
+	sophgo@lists.linux.dev
+Subject: [PATCH v5 0/5] usb: dwc2: gadget: descriptor DMA fixes for BNA
+Date: Fri, 18 Dec 2026 20:24:16 +0200
+Message-ID: <20261218182422.49650-1-vadim@yuzi.co>
+X-Mailer: git-send-email 2.56.1.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,188 +97,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On a Sophgo SG2002 (DWC_otg 4.20a) running as a composite gadget with
+descriptor DMA, a BNA on an isochronous OUT endpoint (UAC1) never
+recovers. The core holds the packet that met the BNA and raises BNA
+again and again. The Rx FIFO that all OUT endpoints share stays
+blocked, so EP0 and bulk OUT stall until the host resets the port.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Patches 1-3 are small fixes that patch 4 relies on. Patch 4 restarts the
+endpoint after a BNA. It drops the packets the core holds and builds the
+chain again. Patch 5 does the same drain when the endpoint is disabled.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Mainline turns gadget DMA off on these SoCs, so to try the series there:
 
-- [Medium] net: dql: __dql_completed_batched() hold path bounces
-  stall_thrs cacheline
-- [Low] net: dql: __dql_completed_batched() last_reap store races with
-  sysfs
+  --- a/drivers/usb/dwc2/params.c
+  +++ b/drivers/usb/dwc2/params.c
+  @@ static void dwc2_set_cv1800_params(struct dwc2_hsotg *hsotg)
+   	p->host_dma = false;
+  -	p->g_dma = false;
+  -	p->g_dma_desc = false;
 
---
+I tested exactly that on the SG2002: drivers/usb/dwc2 from usb-next at
+9357829ac604 with this series, the change above and test hooks that hold
+interrupts off or hold back the function's requests, in a 7.4-rc5
+kernel. UAC1 playback ran from the host throughout. The series applies
+unchanged to today's usb-next; the dwc2 commits since then do not touch
+the isochronous OUT paths.
 
-> diff --git a/lib/dynamic_queue_limits.c b/lib/dynamic_queue_limits.c
-> --- a/lib/dynamic_queue_limits.c
-> +++ b/lib/dynamic_queue_limits.c
-> @@ -187,6 +188,110 @@ void dql_completed(struct dql *dql, unsigned int count)
->  }
->  EXPORT_SYMBOL(dql_completed);
->  
-> +/* local_clock() is in ns.  Shifting by 10 (dividing by 1024) instead of
-> + * dividing by NSEC_PER_USEC (1000) is close enough for a coalescing window and
-> + * avoids a division, at the cost of a window ~2.4% longer than configured.
-> + */
-> +#define DQL_COAL_NS_TO_USECS_SHIFT	10
-> +
-> +/* Slow path of dql_completed_batched(), for a batch of @pending objects that
-> + * crossed a step of limit/16 to limit/8 objects or holds more than ->limit
-> + * objects
-> + */
-> +bool __dql_completed_batched(struct dql *dql, unsigned int pending)
-> +{
-> +	unsigned int usecs = READ_ONCE(dql->coal_usecs);
-> +	unsigned long now_j, last_reap;
-> +	unsigned short stall_thrs;
-> +	unsigned int now, shift;
-> +
-> +	if (!usecs)
-> +		goto flush;
-> +
-> +	/* Always flush more than ->limit, as the queue may be stopped */
-> +	now = local_clock() >> DQL_COAL_NS_TO_USECS_SHIFT;
-> +	if (now - dql->coal_last_flush < usecs && pending <= dql->limit)
-> +		goto hold;
-> +
-> +	dql->coal_last_flush = now;
-> +flush:
-> +	dql->coal_pending = 0;
-> +
-> +	/* dql_completed() reads ->num_queued, which is not reached through the
-> +	 * completed objects. Pairs with the write barrier with which the
-> +	 * producer publishes an object after dql_queued().
-> +	 */
-> +	smp_rmb();
-> +	dql_completed(dql, pending);
-> +
-> +	/* Check the window once per step of limit/16 to limit/8 objects,
-> +	 * which is often enough relative to the limit. Without a window the
-> +	 * step is 1, so that every object is flushed. With stall detection it
-> +	 * is 1 as well, so that every object takes this slow path and keeps
-> +	 * ->last_reap current. Each then reads the clock, so stall detection
-> +	 * makes completions slower. Setting stall_thrs, or coal_usecs to 0,
-> +	 * in sysfs also sets the shift to 0.
-> +	 */
-> +	if (!usecs || READ_ONCE(dql->stall_thrs))
-> +		shift = 0;
-> +	else
-> +		shift = fls(dql->limit >> 4);
-> +
-> +	/* An unchanged shift needs no store, and only storing a non-zero one
-> +	 * can undo a reset from sysfs.
-> +	 */
-> +	if (shift == READ_ONCE(dql->coal_step_shift))
-> +		return true;
-> +	WRITE_ONCE(dql->coal_step_shift, shift);
-> +	if (!shift)
-> +		return true;
-> +
-> +	/* sysfs may have changed a setting and reset the shift since the
-> +	 * settings were read, so read them again. Pairs with the smp_mb() in
-> +	 * the sysfs setters: either their reset comes after the store above,
-> +	 * or the new setting is seen here.
-> +	 */
-> +	smp_mb();
-> +	if (!READ_ONCE(dql->coal_usecs) || READ_ONCE(dql->stall_thrs))
-> +		WRITE_ONCE(dql->coal_step_shift, 0);
-> +
-> +	return true;
-> +
-> +hold:
-> +	/* With stall detection, which sets the shift to 0, keep last_reap
-> +	 * current for dql_check_stall(), once per jiffy. After a gap that
-> +	 * counts as a stall, flush instead so that it is detected. Without
-> +	 * stall detection, leave last_reap to bql_set_stall_thrs(), which
-> +	 * sets it when it enables stall detection.
-> +	 */
-> +	if (!READ_ONCE(dql->coal_step_shift)) {
-> +		now_j = jiffies;
-> +		stall_thrs = READ_ONCE(dql->last_reap) != now_j ?
-> +			     READ_ONCE(dql->stall_thrs) : 0;
-> +		if (unlikely(stall_thrs)) {
-> +			/* Read last_reap again after stall_thrs. Pairs with the
-> +			 * smp_wmb() in bql_set_stall_thrs().
-> +			 */
-> +			smp_rmb();
-> +			last_reap = READ_ONCE(dql->last_reap);
-> +			if (time_after_eq(now_j, last_reap + stall_thrs)) {
-> +				dql->coal_last_flush = now;
-> +				goto flush;
-> +			}
-> +			/* Enabling stall detection after jiffies was read
-> +			 * sets a later last_reap
-> +			 */
-> +			if (time_after(now_j, last_reap))
-> +				dql->last_reap = now_j;
-> +		}
-> +	}
-> +
-> +	dql->coal_pending = pending;
-> +
-> +	return false;
-> +}
-> +EXPORT_SYMBOL(__dql_completed_batched);
-> +
->  void dql_reset(struct dql *dql)
->  {
->  	/* Reset all dynamic values */
+- 100 rounds of holding back every request (empty queue), 200 interrupt
+  holds of 3 to 40 ms and 5 holds of 3 s. The stream came back at about
+  1009 completions/s after each. The host sent TEST UNIT READY and
+  GET_STATUS on EP0 throughout: 79787 and 47739, none failed, slowest
+  57 ms and 40 ms. 179 of the restarts came from the OUT token handler,
+  after a BNA seen with the endpoint still enabled.
+- 30 stream closes, 3 USB resets and 5 gadget unbinds while the endpoint
+  was stopped, and 15 unbinds with the restart's drain skipped, so that
+  ep_disable found the packet held and drained it. The gadget came back
+  each time.
+- 50 interrupt holds with the drain limited to 1 us: the drain hit the
+  limit 79 times, and the stream came back each time.
+In all, 1206 BNAs, 1061 restarts and 1113 drains. No drain took more
+than one packet or 46 us, and the core always wrote the packet it took.
 
-[Severity: Low]
-The store to dql->last_reap here is a plain unlocked write, while
-bql_set_stall_thrs() writes the same field from sysfs without any
-lock. The reads above use READ_ONCE(), so should this be WRITE_ONCE()
-too? KCSAN will report it otherwise.
+Chen-Yu tested v2 on a Milk-V Duo 256M and plans to run this version
+there in late January.
 
-There is also a check-then-write window between the second
-READ_ONCE(dql->last_reap) and this store. Suppose stall_thrs is already
-set, and this CPU reads now_j = T0 and is delayed before the store.
-Meanwhile sysfs clears stall_thrs and sets it again at T1 > T0, so
-bql_set_stall_thrs() writes last_reap = T1. This store then moves it
-back to T0. With stale bits left in dql->history, the next
-dql_check_stall() can then count a spurious stall in stall_cnt and
-stall_max.
+Known limits:
+- Only tested on one core. A completion that disables its own endpoint
+  during the restart's giveback is not handled.
+- The drain cannot see a packet the core has fetched descriptor 0 for
+  but not yet written back. If that happens just as the drain ends, the
+  write-back can land on the rebuilt chain, or at ep_disable the packet
+  stays held. I never saw it on the board.
+- A BNA seen while the endpoint still reads enabled is left to the next
+  BNA or OUT token interrupt.
+- Patch 4 no longer flushes the Rx FIFO at a BNA. It relies on the core
+  writing a held packet to descriptor 0 while the endpoint is disabled,
+  as the SG2002 does. I have no other core to check this on.
 
-This needs root, or the owning userns, toggling stall_thrs inside that
-window, and dql_check_stall() already has a similar plain store on the
-flush path, so it is minor. But the commit message says held-back
-completions only move last_reap forward, which this does not quite
-guarantee. Is that acceptable, or should this path and the setter be
-ordered against each other?
+Changes in v5, after Thinh's review and Sashiko's review of v4 [1]:
+- Patch 1 of v4 split into patches 1-5; changelogs trimmed.
+- Patch 2 of v4 (bulk and interrupt IN restart) left out. It works
+  around descriptors the core reads before the CPU's stores land, and
+  that needs its own look.
+- Isochronous OUT: the packets held at a BNA are dropped, not delivered
+  to the first request. That removes the held-packet wait, the second
+  chain build, the stopped/masked state, the drain retry and
+  disable_count, where most of Sashiko's findings were.
+- The drain uses a ktime deadline and read_poll_timeout_atomic(), and
+  wmb() orders the DOEPDMA write before descriptor 0 is made ready.
+- ep_disable drains an active endpoint that is not enabled, not on a
+  software flag.
+- OUT token handler: check EPENA before restarting.
 
-[Severity: Medium]
-When coal_usecs is set and stall_thrs is 0, does this hold path really
-stay off the enqueue cache line as the commit message says?
+[1] v4: https://lore.kernel.org/r/20261205130225.341741-1-vadim@yuzi.co
 
-With stall detection off, nothing updates dql->last_reap: this branch
-only writes it when stall_thrs is non-zero, and dql_check_stall()
-returns early on !stall_thrs. So once a jiffy has passed,
-READ_ONCE(dql->last_reap) != now_j is always true and every held-back
-completion goes on to READ_ONCE(dql->stall_thrs), which sits in the
-first cache line next to num_queued and is dirtied by dql_queued() on
-the producer CPU.
+An AI coding assistant (Claude) was used for debugging and for drafting
+the code and the changelogs. The tests ran on real hardware, and I have
+reviewed the patches.
 
-The branch is taken whenever coal_step_shift is 0. Besides stall
-detection, that is also the case whenever dql->limit < 16, since
-fls(dql->limit >> 4) is then 0. It also happens for up to one window
-after coal_usecs is enabled or stall_thrs is cleared, before the next
-flush recomputes the shift. For veth, which charges one unit per
-packet, a limit below 16 is common at low to moderate rates. In that
-case every completion takes the slow path and bounces that line between
-the producer and consumer CPUs.
+Vadim Yuzifovich (5):
+  usb: dwc2: gadget: write isochronous descriptor status in one store
+  usb: dwc2: gadget: skip per-frame completion on EPDISBLD for DDMA isoc
+    OUT
+  usb: dwc2: gadget: mark completed isoc OUT descriptors host busy
+  usb: dwc2: gadget: restart descriptor DMA isoc OUT endpoints after BNA
+  usb: dwc2: gadget: drain a disabled isoc OUT endpoint on ep_disable
 
-Nothing breaks, but it works against the cache line split this patch
-argues for. Would it make sense to keep the stall detection state in
-the completion cache line, or otherwise tell a zero shift caused by
-stall_thrs apart from one caused by a small limit? Then the hold path
-would not have to look at stall_thrs in the common case.
+ drivers/usb/dwc2/core.h   |   6 +
+ drivers/usb/dwc2/gadget.c | 235 ++++++++++++++++++++++++++++++++++----
+ 2 files changed, 218 insertions(+), 23 deletions(-)
 
+
+base-commit: e6fe05cfad675ef3c025519e6e5981f7273c6afe
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214164113.34508-1-simon.schippers%40tu-dortmund.de
+2.56.1.windows.1
+
