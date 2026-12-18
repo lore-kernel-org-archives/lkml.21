@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797568421;
-	b=yIIFFOwbad7fkRCa5jY+anI4n5GJu2VnN17VBEBqs9b2WVu2jX0AHN7ty2mYneVkGhL0
-	 79WWG48U36qcQZchDJlfkFzm42vLRAR1PrHz4x14RZO3qQR0bPGXIHTJfJzjxXaraHrFl
-	 Bs3rfLtq7bGxRo3YnZZc6d/IyZu6FFLZTuvZtZbA2WcSgukqMP29/miubZqGm4rJ3YamX
-	 y0x9rGWLAsb6ndUzHE53z+YQ2yRYcixhlo82wXeiekNs10/7q9IKca+cbrMDGo7HbNcf2
-	 9gtLpHYyQGf3gprzYhhFZU1VefDeHRFWlEmG9axLxJQzQsnL7Eqgrf9D6u4eSjWm9ng==
+	t=1797568427;
+	b=KekJlrqeYDwkMJ8rEr7Ehctp6ImdZdhEATLuRecMlZaYcM+BinuwQDcS6ygtJ02jZ2V3
+	 mRk3fofwCWLlDkUSnxhvaZKE2ZDW0PeJNhUJmihP5batvC4gIBxUNlMsFCHrrvKiRGGfl
+	 3Jiif3Fp0MTb5BGfx0UbM7TEBcK0vPSKGupcB+qCZT0KotsUwagbJ1XwYDffvgoSxFaHQ
+	 4pP27MSDjkIoj7XSFRREDzJBQhM1tbA3f4qA2zqk62dAYNlj8+CmGfyFHiPjISWDSBAwR
+	 0PkCgrG5fSWADeD1qME9/kR0U33jUlvdWD4MOjc9cJsRfou2OSqo78QoQ4AywLXvptg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797568421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797568427;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hkb/pynq8HowoMdtwNEY5tFPqV9zkO/knc20oDOXrSw=;
-	b=ThIJcZwstiFrZPimtxJbiT2/c3H50iO9B3T6kt4XrAca81eEC/tbokHEAEuMzGhj9P14
-	 aIGaJVF4slSWQo9jjBdrGtwdGd6KWXxcE20C9dZ/SnM4w6gMIpCjYKz8/FYBnNdV18fmd
-	 DowAqKnXELVw266osHYFsUAKbZQDq30+Hkcgn3iQoUWRizqySSTjlk/u//ga59MEgqpSE
-	 S6c0MibzEKEd5qhKiFFA6hQ5rGGKwpYkYhU7rDZKpIatBOs9TNnoC0dY7PKp/e+1sHw45
-	 pU5uzFOHiO2z/239yob1i0hjAcHmeQVWW+y0MKQZ4CoE2eL8XOMnMiKFnaGQgD12JVQ==
+	bh=f1SS4eEZr2X/c+DX7PFSWIU94tWODCTxvUJqEoCcM2c=;
+	b=GyK8mC4XjcH/BU1M7oyba9yEsHG/vUjrRgnXN7XFkRp8r0wPvy/Z0W/oTVmjrt2F9hXw
+	 utGg1C0ZGXnw6W4Kho9aI16hq/47kkJ+P2h1YiWQtybFcSh1Ac1X5EAI5CYkSfCKkG7Uz
+	 oTu5JHndaiu8SQn2nQaTCrfiOoUOQAxfkHPRPUTERb2bA7SXl2gtlUJNQzHhHfdo2T4RZ
+	 MdM5Nf8TVoCdxO99Wl15OeZdF3zU6uEYe/RUxo4wFcKGlXG/EwD8EhE+GK5iWDFOeFD2s
+	 SZHeCD0dkqvJ6J/4RjkNLX2ShceFAreuWMMUJgnEywVv17U4AVGGWUVhqFqXKebO1Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bRKB4E0q;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bnu4n7hv;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A3AC606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:33:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A3AC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E278606A331
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:33:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E278606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bRKB4E0q
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so11736295e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:33:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bnu4n7hv
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so8738075e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:33:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797568420; x=1798173220; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797568424; x=1798173224; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hkb/pynq8HowoMdtwNEY5tFPqV9zkO/knc20oDOXrSw=;
-        b=bRKB4E0qe/nGBrLMx61l5VXMailtAUJCiRin1RsA+Vn5yckBPdDowMdcpuAgN43nSF
-         0WrDzXOjdwj057BrGOdZCsC7Yf7sURQHvueMVov9ea83+pCirmjD8vYR6CMUMOilW9lM
-         bs38Ev37gUafse4LLOEpDbJ+FlR8FtoOyVgzIkt1j+UdKpWuGVbzL4dW9BX47/YIpsrm
-         wTRBZLs4OgdE1hEel/kNrFkyldZ2CsNBdy0K0NCwSoDaIQ4TDZT7z9Ywa+kNR0FZK+eH
-         v6ZmKAc+/me6HXXTvQH+uTx0WX51fXPCboQKiy1f3NceXXWqv2mLGaKqHbREMEbtdpH0
-         7QjA==
+        bh=f1SS4eEZr2X/c+DX7PFSWIU94tWODCTxvUJqEoCcM2c=;
+        b=bnu4n7hvjISMHueF2JB0eKsyoI0V0vME7LRDDGmfp6d6f8eu1/OjZqvkLKb4YBfdIv
+         xrzkPk9M9HZXlFr3jyI3jjiXTUKF6GVCVDluaqbgT6o/onKVkhJ5hM17949Po9i0Sotq
+         07Go9fvgpm+nAtnyyPvRmmFQ3nUfprePnZO4nIiXu8Mv7Pdaxc4K/7ow8W3A5t2nkA+D
+         XMclTAQUBO9tc0/vUHttqgYvqu92Hr4DyMk8V9HagXozmUz1xRqBX41U5TuzleDOtYoH
+         QI43zotZ6Gs+tgad6Ahv/N9ZxEo3b4lk9/yn04IrAHKyyXgNThCfJVRPfn18mO+7JNvD
+         psdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797568420; x=1798173220;
+        d=1e100.net; s=20260707; t=1797568424; x=1798173224;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hkb/pynq8HowoMdtwNEY5tFPqV9zkO/knc20oDOXrSw=;
-        b=2qHN68DKtn8BvlqgtrKxHQ6p7ZCIlnqr6L5O12KhTEHOqg5R1dPcCI32+iDUYVaeVW
-         +P30xK9zeVUbYXJRR7itK4N6Mvz+p+DvYEe1inaySaiF+B0CWegChMqND4ji4VgJey8i
-         DQNlmBlAKlQnVrk5OTV9+foyygSWa0iIJB7WghqAvIX/pnt+bnOY2JwejMa4AU4m92U2
-         YOfszkVk8g469ArA3M7RmztQxRAe+j7bdndXsmp2F6rx/dkqG09udeTmIJIS7t2snDXx
-         eJ86BgkQhIeS5EhrZOZSI2M8fR4FKtxXFaI+L981u2Fi4s18DJC6QIl0eNkxKsCD/W1s
-         qYaQ==
-X-Forwarded-Encrypted: i=1; AL+hErHlQNG0DpnsgrVct/RcZEQk1YoNF9qXtoK57rqYq0W3q/8liDTwiNgV/T4U8J3+DL30KktD/7EUR/Ib8IM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSHuAAPWtlwn20IV18oyU9gUyEwCvSgQbHCybYAxtV658p0BwV
-	aMtEuj7poIdxASur+ug5MpVU7cFeZP2Rh4SppLkZtctQlgQIupG0zWW9nJ3mkjNF1e0=
-X-Gm-Gg: AZFdTZewehYBIop75PvA5KCIcc1eRrIRVOFQ9PoV4ILak2SzolryafsN4EUSNT9gEO3
-	NyWo1mOeWyEzS89Erc4moYT194Rx/MNQ19hg3kyl40xGK5MemeS2QFPvEwuI+hAzKdFJG4potlZ
-	PMHtqw4aG8iYkLnFP2plhTSCac1j0Zi2lxjWxB/JSNUzqrV2QA4HX7fZm000NL3MVdgwwcJZg2r
-	Byc+fyI8aA45XyTe8/SdvrU+zdIPrxLBSKoPtqYBC8fy836n3JCaGOGmx/u1edH4+RvHxNxXF9N
-	xvDPosi0uxLtdaHUqgVu4ivF4OrYa4/8Awh0fHEtUBlqAzWagTj8cxjOOHTHTIcSMwL47LfqtI6
-	qNmy/t1w2v6MnsfqsWVP08mAcJKI1JjHq7qr64l5KyT2blDK5iklXDUOkcQF4PpZyS/LtkU35cb
-	lPTwdVm2OnsZp/9vwWF9YQGmrmSZrofFa1AvezZc0lPiTf31LVIDVe3Im2+3ywbQ5T6RSWWy5/6
-	/8SL3rOwyElrOAUy9HateIg3QR9kL1x0gRX0U6K48NFlTzBUrJHwQe+FsB/bgyDi20l8KhqOQNC
-	XcO/GYWD8g0yShCMTL9L7UFmlhJtiMdiKMML9WO9FPrMG/B2Y2jRwBgqpspOe1zB/uXwsyxHqiJ
-	kMAhgQYWIFGpkXodVnGH5E2Mc1y/lpXI95ESlNPTsRxlpBvqkibfhYdhYd7WwP4H2LGHO9+K+8q
-	uEfhJKtH2k5U2WKtKQwNa2XxKfKccMkG99KyeQEdK0OcbfXTEAYQOeRWJAUJxs6zmhw10criVyV
-	8UfBO4Z25/6HrRgFIsFaaxG2c09jTc=
-X-Received: by 2002:a05:600c:34d5:b0:4bd:803c:837 with SMTP id 5b1f17b1804b1-4bd9e0fde4emr67903575e9.17.1797568419475;
-        Thu, 17 Dec 2026 20:33:39 -0800 (PST)
+        bh=f1SS4eEZr2X/c+DX7PFSWIU94tWODCTxvUJqEoCcM2c=;
+        b=n/Et83I13IMMMxdQ58SG87y0CI7O5P6+ktcmOJHJgeLOcXe4ICUAmUfWoB09gJ5WBw
+         cd4XiBv+tl5wBMDrS2OMGc6B+TKDHFvKT11pvqFI5A7j8W01oUmdkHtuVjbQiTMzmH08
+         Az7PnxCK9lweQEVi+RCdfUeuhWHWDc6wLKaBGQVwt/LqnYCFl/DFNXevBxGQCKGPXzZM
+         fjcEMV0UKA2BBa/1sWQ/ojBs0QleZ/Ckqhae1Pgi0ENXSlu9nB9GTT7IuDE3MpP9Rzx3
+         FkOCvJNLEEzFr8wFi9ItF7TWNE4oWBnNCj9joEdPp1WPek6aBvFDeTXN8oFPdIXmLMFQ
+         QbJg==
+X-Forwarded-Encrypted: i=1; AL+hErESdx+sgcvYJCqgZUt4PCR54n0UUa3tAxDYmlNnhYeyZU+E++emFExo9o9/8YSTBjM/1OfMX3VDxEwHBqw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmHPh6NoMWvj2TLno0LsJMueCSMdmClElGC6UGndcFiztJk0qm
+	dEUKdPo1wV3dWerM0ENuY+zs8aNvnvs9E5twe2Hq7iaGGYZUxbdluOsTNfatT6Or3ro=
+X-Gm-Gg: AZFdTZdCHMfWN/KuhegmxxSDr8ll60LxeZK2MHY/nORzAvOuDDdxMYKEMemAJS9fz0C
+	/QCHPTyPkiBFZEgZYRuMjndo95bx5dCZw3Uo3CnszKrcuVIK6CuyhRBwFjgZPiW6L6vuqGQcku4
+	IWU//zsLQuxweybKFrt4863xpvby7VAKvLog7IhZGBXbuET796ib8Cg+7MTNR5yJabhdw2dYc5g
+	KMyKC309P8CjuO9pg6qXZfK1Ucwz/6Px5fthr2bjaRU9GHF7IiAtXiTHAtDUU5P37PMzb93De1i
+	o/hpshT7bFBIyBznreZySJRgqL7VZtd0XnEGhoisPx7ucgSxKN03lB6ICn7xdvDCBJz67013MiA
+	c23MgtXXbVX8gNQbH+zsMx/foFwp8t9oqAfksUNQMPwdQ0NzsSC12VLy4Oe4Q2ecJmLxTZWREkY
+	NnBMHVdkBDcF4F6Lmcp080cMdqRyTnlX0V3iP2VdIo+ZCTEdY4uSs45GMAYW6AkkZxpa8wL0z4k
+	D0Pa9z3VU6tVKxkTko/Rareyy6qf5T6QATx0drsCzM+Vm3Y5W+EvkfbeAD6E0htI3GcXM2sD6/d
+	s3JCHPKz5Ydh66FDvl5wIWBzsIKOm0DWX3aIlPB+GFMIEmRe2I0O3Br2oKGzoKoe14H0E+tUS1X
+	B98nT04kzjJbaDbq6VNE8gnzQldVvOcip2j9KBdXHur95LUHmneAk2oCW4YNMvkX2cEhpLF/Es9
+	XQDf0pW7bEfwMIg+DaDY0zLQCQM69QHQkVtwIfL9V8t5zc0mGnhOQMYkI18gAn86Iq/Zn5DT9nD
+	RlE4TnQCZfGDq4Q4/zAkKExkJCMUgI=
+X-Received: by 2002:a05:600c:4e15:b0:4bd:8449:790b with SMTP id 5b1f17b1804b1-4bd9e0efb50mr63432875e9.5.1797568424512;
+        Thu, 17 Dec 2026 20:33:44 -0800 (PST)
 Received: from fedora.tail7e968b.ts.net (host-79-0-11-79.business.telecomitalia.it. [79.0.11.79])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm16920381f8f.30.2026.12.17.20.33.38
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7dbb6sm250701045e9.1.2026.12.17.20.33.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 20:33:39 -0800 (PST)
+        Thu, 17 Dec 2026 20:33:44 -0800 (PST)
 From: Luis Di Vittorio <divittorioluis@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
 	linux-sound@vger.kernel.org,
-	Bruce zhao <zhaolei@awinic.com>,
-	Weidong Wang <wangweidong.a@awinic.com>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] ASoC: aw88395: Fix firmware bin header array overflow
-Date: Fri, 18 Dec 2026 05:33:38 +0100
-Message-ID: <20261218043338.53554-1-divittorioluis@gmail.com>
+Subject: [PATCH] ALSA: emux: Fix dangling SoundFont zone on GUS load failure
+Date: Fri, 18 Dec 2026 05:33:43 +0100
+Message-ID: <20261218043343.53670-1-divittorioluis@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -103,66 +101,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-aw_get_multi_bin_header() reads the firmware-controlled bin_num from the
-ACF blob and appends bin_num child headers to bin->header_info[].  The
-multi-bin header itself also consumes one slot via
-aw_get_single_bin_header(), so a multi-bin header needs 1 + bin_num free
-slots out of BIN_NUM_MAX (100).  A top-level bin_num of 100 therefore
-writes header_info[100] out of bounds, and a nested multi-bin header can
-exhaust slots already used by an outer header.
+load_guspatch() links the new zone into sf->zones in sf_zone_new(), then
+calls the sample_new callback.  If sample_new() fails, the error path calls
+sf_sample_delete() and kfree(zone) without unlinking the zone, so sf->zones
+retains a dangling pointer.  A later SNDRV_EMUX_IOCTL_RESET_SAMPLES or
+soundfont clear traverses the list and frees the zone again.
 
-Reject a multi-bin header when 1 + bin_num would exceed the remaining
-slots, and check the slot count before processing each child header.
+Unlink the zone from sf->zones before freeing it on the error path.
 
-The out-of-bounds write was reproduced with a QEMU kernel harness using a
-crafted ACF blob (trimmed log):
+The failure was reproduced with a QEMU kernel harness using an EMUX test
+device whose sample_new callback returns -EIO; slub_debug reports an
+object already free in snd_sf_clear() after RESET_SAMPLES.
 
-  UBSAN: array-index-out-of-bounds in aw88395_lib.c:182:19
-  index 100 is out of range for type 'bin_header_info [100]'
+This deterministic load-error path is distinct from commit 34e3e04b8a17
+("ALSA: emux: Fix UAF of soundfont zones at note-on") and CVE-2026-99990
+("ALSA: emux: Stop voices before freeing zones in all cases"); it still
+reproduces on 7.3.9.
 
-Fixes: 4345865b003b ("ASoC: codecs: ACF bin parsing and check library file for aw88395")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Cc: Weidong Wang <wangweidong.a@awinic.com>
-Cc: Bruce zhao <zhaolei@awinic.com>
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Luis Di Vittorio <divittorioluis@gmail.com>
 ---
 Testing notes (not part of the commit message):
-- Reproduced on a QEMU x86_64 7.3.9 kernel with an out-of-tree diagnostic
-  module calling aw88395_dev_cfg_load() on crafted ACF blobs; no physical
-  aw88395 hardware was available.
-- Repro sources are in repro/ and raw QEMU logs are in logs/.
- sound/soc/codecs/aw88395/aw88395_lib.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+- Reproduced on a QEMU x86_64 7.3.9 kernel with an out-of-tree EMUX test
+  device; no physical EMUX hardware was available.
+- Before the patch, SNDRV_EMUX_IOCTL_RESET_SAMPLES triggers slub_debug's
+  "Object already free" in snd_sf_clear().  After the patch LOAD_PATCH
+  returns -EIO, RESET_SAMPLES returns 0, and no warning is produced.
+- Trimmed raw log excerpt (logs/soundfont-before-fix.log):
+  [    0.645474] BUG kmalloc-part-06-192 (Tainted: G           OE      ): Object already free
+  [    0.645476] Allocated in sf_zone_new+0x4b/0x110 [snd_emux_synth] age=1 cpu=1 pid=148
+  [    0.645512] Freed in load_guspatch+0x7f1/0x870 [snd_emux_synth] age=1 cpu=1 pid=148
+  [    0.678888]  snd_sf_clear+0x4f/0xc0 [snd_emux_synth]
+ sound/synth/emux/soundfont.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/aw88395/aw88395_lib.c b/sound/soc/codecs/aw88395/aw88395_lib.c
-index 7d0cbd3..cdaf0cd 100644
---- a/sound/soc/codecs/aw88395/aw88395_lib.c
-+++ b/sound/soc/codecs/aw88395/aw88395_lib.c
-@@ -163,6 +163,11 @@ static int aw_parse_one_of_multi_bins(struct aw_device *aw_dev, unsigned int bin
- 	unsigned int bin_start_addr;
- 	unsigned int valid_data_len;
+diff --git a/sound/synth/emux/soundfont.c b/sound/synth/emux/soundfont.c
+index 42d1f33..7ce4167 100644
+--- a/sound/synth/emux/soundfont.c
++++ b/sound/synth/emux/soundfont.c
+@@ -321,6 +321,19 @@ sf_zone_new(struct snd_sf_list *sflist, struct snd_soundfont *sf)
+ 	return zp;
+ }
  
-+	if (bin->all_bin_parse_num >= BIN_NUM_MAX) {
-+		dev_err(aw_dev->dev, "too many bin headers\n");
-+		return -EINVAL;
-+	}
++static void
++sf_zone_delete(struct snd_soundfont *sf, struct snd_sf_zone *zp)
++{
++	struct snd_sf_zone **pp;
 +
- 	if (bin->info.len < sizeof(struct bin_header_info)) {
- 		dev_err(aw_dev->dev, "bin_header_info size[%d] overflow file size[%d]\n",
- 				(int)sizeof(struct bin_header_info), bin->info.len);
-@@ -193,6 +198,11 @@ static int aw_get_multi_bin_header(struct aw_device *aw_dev, struct aw_bin *bin)
- 	int ret;
- 
- 	bin_num = le32_to_cpup((void *)(bin->p_addr + VALID_DATA_ADDR_OFFSET));
-+	if (bin->all_bin_parse_num >= BIN_NUM_MAX ||
-+	    bin_num >= BIN_NUM_MAX - bin->all_bin_parse_num) {
-+		dev_err(aw_dev->dev, "invalid bin_num %u\n", bin_num);
-+		return -EINVAL;
++	for (pp = &sf->zones; *pp; pp = &(*pp)->next) {
++		if (*pp == zp) {
++			*pp = zp->next;
++			break;
++		}
 +	}
- 	if (bin->multi_bin_parse_num == 1)
- 		bin->header_info[bin->all_bin_parse_num].valid_data_addr =
- 							VALID_DATA_ADDR_OFFSET;
++	kfree(zp);
++}
+ 
+ /*
+  * increment sample counter
+@@ -1028,7 +1041,7 @@ load_guspatch(struct snd_card *card,
+ 			 data, count);
+ 		if (rc < 0) {
+ 			sf_sample_delete(sflist, sf, smp);
+-			kfree(zone);
++			sf_zone_delete(sf, zone);
+ 			return rc;
+ 		}
+ 		/* memory offset is updated after */
 -- 
 2.56.1
 
