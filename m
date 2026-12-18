@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615073;
-	b=pOjJ/gI7aX1plklAJ/iEQYWX7kU8St76T5bMqdYWhCQlLUwDYWaiXvc1/pLD8+/SiaOl
-	 pls3Qb8tlh0OwqMn23EdGpG0VJFImWgGkF/+q62GL0i7UBAyCY0UqRdPy1DHFDlWnPHKI
-	 Oy+Xln+PpHeg6RDx53Xfrfeenc5iigjy7bAxBTHsEe5RdSX9zM0GeOIMWHHEiI6ORggFJ
-	 vWa/hIjoTj3fsE0urGUp1erpHtg+lTdf9F5CHKRdexmTLMUYniSZVMGhM7OZ/ftwGkHOe
-	 qZaK1I0KfvLKtjuYHmchYBLFwBjrhDg40dqTRjFZL3hng+7XKQ8ng+75i5HD0+EedWQ==
+	t=1797615097;
+	b=p0Pp7iXZMTYFv71M/1t+/AA9G8tx2YdA/OvRPH2Jb4Qn0EOIVPKfNfrCEllXV4yFv7ln
+	 tJAtBxRLaoK0gB6/If8Gz+TxLeXDJ7yAd3LTxEyjCR/+MKi8ujVzfMyj99vXrqwC8flFi
+	 UqHNFCej+G6dQnU4wPaWBRAcL40bcwVbIYzTRlgWPHrP8QBiOqRBM/mfejkkXAuvcy5po
+	 A/reJII9+wt1SoxyDqy2UqwPyR6GB5fmqFkWwe50iDjv6IDzcOABoZNPaJ3JUBOoebT/S
+	 nstZsTW7fYOl6d6egpKOGl5Y/8S/CcGb+8X2sk56e4bES02E22iQYRVvQfp0a3Eke2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615097;
 	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
 	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
 	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
 	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=C43qXh3lzx8+Rsu6VrOlR4nNinNY7CEgEaSYxnX1sGs=;
-	b=fBj+V1p1UcZN3ae2k+CTd9L94z3dV+1PHmcwFuoBLG+J/w69TBxTZ//c7hElU2tjoRe3
-	 jFmpJb4pR5MB8edA+u9JY8h4VgPkv+UTpXnW59AWxyznG7y9e43zHUJelMQ/QFt1MzSbG
-	 Oc34Fmxvn6fkMSIqvhwILcg08/nC94j0CN/E4iAoM8fw2trqgGViki4F7GmOBKnCKW0dq
-	 TDJJwuhR4FGjSi+zfLDXKSNof1Z+kBbpNmPsf4qN3eFUUNkMjzIZvkZfo0JOHZGgHn1Pn
-	 ZsnEtJLIyXpakM+LwMCWqvjHb88OldiSPl/GRtfEhzktA7qGeDP/fFqJh3dQWwyd2pw==
+	bh=Y3C4kSM2X3/ySTqUhRag3vQTqPFLTpW16je7j46AyPo=;
+	b=QH7XRQoL7YCis6FgSH3wWd3HBF7+riP8gu7st7aSnJ3mdsy8FuFd4+z2TSedLZsXYchm
+	 Zm6ycogYjRO4Co/ozE9Ga0aDQdO7Uj0/rpKNeA+bOsRpzylsu1qD1CpPvs2rPWBwxLBqe
+	 LIoWi7PtH7+E3ouRn2jAJhIbgJfnLkRaYNuJHCsuob4CVZjFx0VYM9FFnb3984+KxjAzd
+	 XoleCCFW5+28xLiC1F9NGzatc0NKZEZOASBgIYMVOLS2F9796xufTqAeUoOU0BffOM1Fj
+	 wrwxxZbGd+Uh8f/v3P1WPhU3/alHFk4X18k8N2ZA1Ik1oywNddVJ7TlLAVsmWx5iIfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=m.fudan.edu.cn;
 	spf=pass smtp.mailfrom=m.fudan.edu.cn;
-	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=sfLMeCEr;
+	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=ToClmMYn;
 	arc=none smtp.remote-ip=18.194.254.142
 Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAC1606A32D;
-	Fri, 18 Dec 2026 17:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EAC1606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16B6606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:31:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F16B6606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=sfLMeCEr
+	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=ToClmMYn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
-	s=sorc2401; t=1797614987;
-	bh=C43qXh3lzx8+Rsu6VrOlR4nNinNY7CEgEaSYxnX1sGs=;
+	s=sorc2401; t=1797615081;
+	bh=Y3C4kSM2X3/ySTqUhRag3vQTqPFLTpW16je7j46AyPo=;
 	h=From:Mime-Version:Subject:Message-Id:Date:To;
-	b=sfLMeCErzH8hoRkmL3Dz3CXhqeIgZc+tclhkXy7IcWTIUImd0wf5GZXwv4C+X1Hf1
-	 9V99j/d92qctLRWAMouAaJAhnTZRnjPShSQCoOqha8prhbR9y4IavXVn3wrTLS4Uqg
-	 qPQ3r5vM3/rz3GpqF21xsgvLkgW15CkyImhbDv/c=
-X-QQ-mid: zesmtpgz5t1797614981tab513880
-X-QQ-Originating-IP: h4GStOtEl1PpgPi/pjsTB9x0ihhisOS/GZkbYoLaF0w=
-Received: from smtpclient.apple ( [202.120.234.212])
+	b=ToClmMYnky62biNwvvddsDWIGxqgu0blEt9JXk16Tyk1A0jfZXUcI3znpYoYc3ij4
+	 n8pSknAPrpFH5sVlctxuBHn5J0WJpHAgS3yThhGS/K+w2HynCb812ndlA0w9zNbfu5
+	 KJ8ZcG6HJNqCJU0dTo870n+T2P96Hok0DCeQZ+aM=
+X-QQ-mid: esmtpsz21t1797615076t51266574
+X-QQ-Originating-IP: NF1vGDVqk4UeL+aQTuVKZFY1gCMZg5oded7Mx9a43x4=
+Received: from smtpclient.apple ( [114.94.184.153])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 01:29:39 +0800 (CST)
+	id ; Sat, 19 Dec 2026 01:31:14 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4996251620753218960
+X-BIZMAIL-ID: 10383007860438208499
 From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
 Content-Type: text/plain;
 	charset=us-ascii
@@ -62,63 +62,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: [BUG] ocfs2/jbd2: null-ptr-deref in jbd2_journal_update_sb_errno() on
- mount failure
-Message-Id: <0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn>
-Date: Sat, 19 Dec 2026 01:29:28 +0800
-Cc: Heming Zhao <heming.zhao@suse.com>,
- ocfs2-devel@lists.linux.dev,
- linux-ext4@vger.kernel.org,
+Subject: [BUG] orangefs: slab-out-of-bounds read in debug_string_to_mask()
+Message-Id: <72E52CB0-6860-424B-9DEE-23BA39235F2B@m.fudan.edu.cn>
+Date: Sat, 19 Dec 2026 01:31:03 +0800
+Cc: Martin Brandenburg <martin@omnibond.com>,
+ devel@lists.orangefs.org,
  linux-kernel@vger.kernel.org
-To: Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>,
- Joseph Qi <joseph.qi@linux.alibaba.com>,
- Theodore Ts'o <tytso@mit.edu>,
- Jan Kara <jack@suse.cz>
+To: Mike Marshall <hubcap@omnibond.com>
 X-Mailer: Apple Mail (2.3864.700.51.1.1)
 X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: OPD0LeIz4IX2QMZ8QXpSwfk6/ohtY2d0xfHN7DUu6+Ig0Sier7mKJYtf
-	3wFkxttR+4f2kL/Z0bdCUe+ElFPnTrHhP1LDL1e6o/DDBHz4s8F4lseQJ+SsobtOC3WJ2Lf
-	FaAgWP90z7RLbCLO9yRcPu0P+PLGfg8hj+K0k13cMe99PvXmC16/kKb27j+f1gW5Q98Hvkx
-	DO9LI8t/AloGmlbk7GWGP4eyygzVUrJcqWz51vdc1TfxfKo/7TF0EAswSy0QS19NNvw7ggm
-	ou7ARvHWdQivniZOKCx0qUPYybGj57w5EGUapEWKcEG5klvvkHIqAGHixl4Aq/3P1erHXCR
-	z5o6AQf1+RuRcyBic8a6ylUP88xrrHXy6S9QZP7Sprb0c5jbhdfT+a3kpwAX/rYNH+O+LGo
-	c3yDLv6p8SHfu7HukHSYNN/QRAc3X3iwh3EE8gWkwveqZsRN6cm71NO/dRRAWxDQNEyftC9
-	mM13wEYvuBgK1EhVkNdkqYIeQfI45G9zLHuLr1q6hWL/4qi7nHwnePr+7f04+TzgOf/5BL5
-	tv1msOB9BgdmNPehkj91OL5yPAjVeZ72jKS71BBswD79ycJ3RWgmv8ybkCrCiloQ9/3d/bq
-	TpFNTIrSCZxtAmtG+2AjIMs4fROH2W4olAoKl2E9SMAifiA3+rxbkZMwWrrtZd60MPDCrHm
-	lPJwNEr+yNeaEybgcg3j/FaEcWdf9oeD8xA+WRrjAcYqw7l+cDR5hQM1LAESkN5rMQKHJL8
-	YlD+UC/duIf00L/wHNWQ6v+xQP8+U6ybwaS3brV5fkHeZLhJC458/tXJM7Fz/9ugJQfpfug
-	pHv+dPNK9zMvRdX5CtOk1PZ8yM4Ha8XLT1c/nLGuybuoSH0n1SxYJq/EqmwJx6YQ/IUkCYd
-	BzEkLi0zUxFfCi5SNlObD5l2Gd8zpXvM536ujwMIWnM3285yu25K0zQ3PbL3RIu8WLvqW4j
-	GyF63jFqQCZgvC5aWUwBFe2NDC0NCJ+Epq3UmHkJDxH2qdEei7iZJwZIuxhSsv6wZRQ2/t4
-	KYdVyE0g7jtczhJm8n8Q4OEHNyM4igVrxGpWCre+ZRUaUR6AkTU5npgvWBRM4=
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+Feedback-ID: esmtpsz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: MIAHdi1iQo+zKI1MFazFdDZYs4MRDq9fiRlUXBnCJk7yutujAYaVp5nS
+	YLTxCm7LMPlGDUEMrObDDvo0SaYgLQd747AMolmypiBTCLD5oxEKY+S1muQVTwEHdJJDWAQ
+	yHAXbxLSjsW9oRhsegSrprIqwi8cWtLdbNIUdajCKwS3V8eFAugbbke/K0gQaO5CpSbAOg3
+	yJ3HrB6UufdjYrIRDe/LURn6kXWZcp0QCmXrzerHejMI7XfIWXIve+CNz4F/SbRk/AYkZnm
+	hNBjG6KhGzWPuYVT81lJ1+BtUdDjjPadI9qMqZcN0gA/XeZG6/G1ELQWuoSvOi1kar3lbZY
+	V6EfgBFiucnR8R0yQzATV1vb11xVXsx8Q2GAe2OD/e1pqvnWsrvRsNJYGeJDrbNFor64eDz
+	0gtySeHoneNPHy1vH+tUZauIesv8WeI45kXIUtzLKEOWF3QkcHny/AmnUZyBX7JLeRSOmq8
+	3XBz9dMYKGm+uCSBhZ8xROpASIPTzyDuFQe4CjEZfVQSr5rdzwfgRd4uVQ3GsIV9Xo9zfdr
+	h7YdEy8MCgFXsFKsIOSM+FHdpgnAEWYdhF15UpSHeYet21H524eAv333349UCqTvvjJYHgu
+	I3eEdF+sv+uloE7i/II77Si9k4sVxqHnviK7mmRszijCuwfpcnFv9y6g8Zrfi4gGNt2rDBZ
+	xr+7P/KNGtW+Ylv5j41fakdzfxrjZIDbxatH8k4odxj0HvCZ+MxnuQBpAx6WDW38vAQJmOh
+	zl6UA6kRkKgUWhPFLFhk/VFUY3cAEBbIk0JuGhNlo7IxQgl4yYNxvfjGuXPvKRkJK8Vkh/3
+	ZlW74tpmARaN8qpLAJIhZqqYu5ntwe2PD67q4CR2vLL2Um/OH9SlQ16hVxD73P83/YscsTG
+	7cIkQY1qO3a5yb3l19/eW0qMzK88f3ODtkjCLRzhw+84uA91u9OT7sy6MRdvWYJGxO26VB5
+	BHKXY7pEDBkBeZzbKYVWg+d0jDkE5fxFTRtE3yaHuX5dZwFFWKmqktQsDhnqtqs6tCi8c3q
+	bnujQuj7EWS7sirksy9aY9zSQ/IBHMt+X87udOS3PMgK/QvfXI
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
 X-QQ-RECHKSPAM: 0
 
-Hi all,
+Hi Mike and Martin,
 
-Mounting a corrupted ocfs2 image hits a NULL pointer dereference in
-jbd2_journal_update_sb_errno() on next-20261217 (4ec6bc80cce1).
+Racing writes to the orangefs client debugfs file against client debug
+string updates via /dev/pvfs2-req ioctl triggers a slab-out-of-bounds
+read (and occasionally a GPF on a concurrent thread) in
+debug_string_to_mask() on next-20261217 (4ec6bc80cce1).
 
-When ocfs2_journal_load() fails with -EINVAL ("JBD2: Journal too short"
-/ "JBD2: journal reset failed"), the mount error path runs
-ocfs2_mount_volume -> ocfs2_journal_shutdown -> jbd2_journal_destroy ->
-jbd2_journal_abort -> jbd2_journal_update_sb_errno =
-(fs/jbd2/journal.c:2056),
-which attempts to lock a NULL journal->j_sb_buffer (write of size 8 at
-addr 0x0).
+In orangefs_debug_write -> debug_string_to_mask(), element_count is
+loaded from the global cdm_element_count and passed to do_c_mask(),
+which dereferences cdm_array[i].keyword at
+fs/orangefs/orangefs-debugfs.c:918. Concurrently, the ioctl path
+(orangefs_debugfs_new_client_string -> orangefs_prepare_cdm_array)
+reallocates cdm_array and updates cdm_element_count without
+synchronizing against debug_string_to_mask(), causing an 8-byte read
+past the end of the newly allocated 24-byte cdm_array.
 
-Preceding dmesg lines:
-  JBD2: Journal too short (blocks 65794-16384).
-  JBD2: journal reset failed
-  (poc,257,0):ocfs2_journal_load:1189 ERROR: Failed to load journal!
-  (poc,257,0):ocfs2_check_volume:2420 ERROR: ocfs2 journal load failed! =
--22
-  (poc,257,0):ocfs2_check_volume:2476 ERROR: status =3D -22
-  (poc,257,0):ocfs2_mount_volume:1795 ERROR: status =3D -22
-  Aborting journal on device loop0-27.
+Note that the interleaved GPF line in the log below comes from a
+concurrent racing thread.
 
 Tested on:
   linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
@@ -129,51 +119,71 @@ Config & reproducer:
 https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
 217.config
   =
-https://raw.githubusercontent.com/pghk13/poc/main/ocfs2-jbd2_journal_updat=
-e_sb_errno/repro.c
+https://raw.githubusercontent.com/pghk13/poc/main/orangefs-debug_string_to=
+_mask/repro.c
 
   gcc -O2 -pthread repro.c -o repro && ./repro
 
 KASAN report:
 
-BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno =
-(include/linux/instrumented.h:112 =
-include/asm-generic/bitops/instrumented-lock.h:57 =
-include/linux/buffer_head.h:481 include/linux/buffer_head.h:487 =
-fs/jbd2/journal.c:2056)
-Write of size 8 at addr 0000000000000000 by task poc/257
+BUG: KASAN: slab-out-of-bounds in debug_string_to_mask =
+(fs/orangefs/orangefs-debugfs.c:918 fs/orangefs/orangefs-debugfs.c:904)
+Read of size 8 at addr ff11000018274d18 by task poc/309
 
-CPU: 0 UID: 0 PID: 257 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
+CPU: 0 UID: 0 PID: 309 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
 PREEMPT(lazy)
 Call Trace:
 <TASK>
 dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-print_report (mm/kasan/report.c:485)
+print_address_description.constprop.0 (mm/kasan/report.c:378)
+print_report (mm/kasan/report.c:482)
 kasan_report (mm/kasan/report.c:595)
-kasan_check_range (mm/kasan/generic.c:194 mm/kasan/generic.c:200)
-__kasan_check_write (mm/kasan/shadow.c:37)
-jbd2_journal_update_sb_errno (include/linux/instrumented.h:112 =
-include/asm-generic/bitops/instrumented-lock.h:57 =
-include/linux/buffer_head.h:481 include/linux/buffer_head.h:487 =
-fs/jbd2/journal.c:2056)
-jbd2_journal_abort (fs/jbd2/journal.c:2628)
-jbd2_journal_destroy (fs/jbd2/journal.c:2179)
-ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
-ocfs2_mount_volume.isra.0 (fs/ocfs2/super.c:1817)
-ocfs2_fill_super (fs/ocfs2/super.c:1083)
-get_tree_bdev_flags (fs/super.c:2111)
-get_tree_bdev (fs/super.c:2134)
-ocfs2_get_tree (fs/ocfs2/super.c:1196)
-vfs_get_tree (fs/super.c:2171)
-fc_mount (fs/namespace.c:1295)
-do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
-path_mount (fs/namespace.c:4508)
-__x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 =
-fs/namespace.c:4725 fs/namespace.c:4725)
+__asan_report_load8_noabort (mm/kasan/report_generic.c:381)
+debug_string_to_mask (fs/orangefs/orangefs-debugfs.c:918 =
+fs/orangefs/orangefs-debugfs.c:904)
+orangefs_debug_write (fs/orangefs/orangefs-debugfs.c:480)
+full_proxy_write (fs/debugfs/file.c:389 (discriminator 4))
+vfs_write (fs/read_write.c:670)
+Oops: general protection fault, probably for non-canonical address =
+0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+ksys_write (fs/read_write.c:724)
+__x64_sys_write (fs/read_write.c:735 fs/read_write.c:732 =
+fs/read_write.c:732)
 </TASK>
+
+Allocated by task 333:
+ __kasan_kmalloc (mm/kasan/common.c:412 mm/kasan/common.c:429)
+ __kmalloc_noprof (include/linux/kasan.h:268 mm/slub.c:5601 =
+mm/slub.c:5626)
+ orangefs_prepare_cdm_array.constprop.0 (include/linux/slab.h:988 =
+include/linux/slab.h:1305 fs/orangefs/orangefs-debugfs.c:564)
+ orangefs_prepare_debugfs_help_string =
+(fs/orangefs/orangefs-debugfs.c:666)
+ orangefs_debugfs_new_client_string (fs/orangefs/orangefs-debugfs.c:989)
+ dispatch_ioctl_command (fs/orangefs/devorangefs-req.c:700)
+ orangefs_devreq_ioctl (fs/orangefs/devorangefs-req.c:719)
+ __x64_sys_ioctl (fs/ioctl.c:52 fs/ioctl.c:604 fs/ioctl.c:590 =
+fs/ioctl.c:590)
+
+The buggy address belongs to the object at ff11000018274d00
+which belongs to the cache kmalloc-part-04-32 of size 32
+The buggy address is located 0 bytes to the right of
+allocated 24-byte region [ff11000018274d00, ff11000018274d18)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 =
+index:0xff11000018274700 pfn:0x18274
+
+Memory state around the buggy address:
+ ff11000018274c00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ff11000018274c80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>ff11000018274d00: 00 00 00 fc fc fc fc fc fc fc fc fc fc fc fc fc
+                            ^
+ ff11000018274d80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ff11000018274e00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
 
 Note: this was found using automated testing with LLM assistance=20
 and manually verified on next-20261217.
 
-Thanks,
+Best regards,
 Kun Hu=
