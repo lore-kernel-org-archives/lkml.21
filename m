@@ -1,59 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618669;
-	b=tYiQdLsjmr5ihACnawuSvGskIfqN1ZVqwJF2E/lrModmEQRxiZy1MPJDQ2MwLFwvzz+5
-	 iXv+q/eoBeZRPR/q0twsMjaTpy5Ly6ntuxc5Rz9zdnNJmTGc37WsJafLAEWWk0mWMJnHV
-	 BYAhSpxBXW/sm/85VGYzMnLiQ9WhaNhfYFvc7vQXabGVIp4f6oRSak96YWwQ2k6l53HOb
-	 dIyqj4ypqQj8wHwQNiXdBAHd9pZYneEzZZKeCBf7q42UF9dddTxg0mjDvi+xvZv8GEsz7
-	 zEifkZD0M04i71DBX0kL+W/FKYokgMPJ09cKzMY1SI/MM/6YPUIjC0H+8zkQjJGF2lw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618669;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=Ort2rQChVplGVssbZtgUdglbXdKtCk/HyyqRVrfgte4=;
-	b=biQcgdynsdrxVU82iWDnKtmiBmk0LE9cd0j5VJ/V74SNch5TVkrXI5fko1g9C9bUZa9N
-	 N+wOElXqm1EmLxeTEEMRzI+vtRDnCIFtYrB7oWsmZryKLJ2xLxysEPs3jUhefnII8Rf+y
-	 WUtTJgmBUfikV246EkzKjD3vFh5IaE8YsKk/py5jGJ+RUGKg45xEArutUYGb1ZkP1W/u3
-	 eoQCTJd3KfH9QQorZSjg4Ulf3eiYRFsyIApa679QaVkJ+qI+RRikzh6TFYeDmOB1FSfFQ
-	 9ptxzg5cNe83RUrSzgoGeDkdfheFNSnSmrEZGXCamvjnR/ccps4qUqcIOPnOy9IeZwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fgVJJIw+;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797618673;
+	b=rQHjPvYAcBBIuXEYLAVOLxmYgThnmonBfQ07pwRCqS/ZVX3Igm7dvTefDaw2xg9Dd+gY
+	 7ra26iAN7grsH+PYMmOClo+EGDL49FPtMNRDaNnV8/0/qpLtraHoUX+VOlznwNqBT/DSo
+	 OrRrZH67LabB+J/TjbE1MiNiflJBJrHPerc3c5546hJJtV7e1VMFrjDiqEYEQWQLzTv6E
+	 d7KxnT5IDEj8CsGnphgZdM2C/GRpSGses8uV8OHGm5t2DhbkqePunjLBnv8893aEsgq9L
+	 fw1U/bZODDxkhcyE8cmi6RdrFHwtdkpgfaxTxhptdPUXg+mg5xLZSfLchELhuXH+BDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618673;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=V/aeNOG74fTayOdLXl+2aMZPFt7n2z4I+adXPmbrytM=;
+	b=TDIv2u+h3VRojo61rXjSm80+IeS8PfR5ijLPHmlrz2IknIJekhJevgwQ3ui1kyBFjgyY
+	 qCptyVeNmJH0vZhsbFdjIyuz/771XO4tTPpoWPueghsYmG8OPNmf8lfFaqFZW4K207OTV
+	 CVElwr+sYcOVSecMYQdKpGLfsEtJ5viM5mzVsSBHfxh8ZDM3IvvmxoRBtC42FattTJ7tb
+	 G1s72kiRoavvIT112fhcKSBAkoNRZ3x46QXrEuiY1F6aJbQV+Z1BshqZBirRTkhULzRyI
+	 o/38BXjWpOZhY8+mhQhiHLjbekGXMesL57tUDvzp5erBo6IgMkYaU7GKoZ9F8VZS0pA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Agho7Fgm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 062CF606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 062CF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE4F606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DE4F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fgVJJIw+
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id A4A994E41A28;
-	Fri, 18 Dec 2026 18:31:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 779256044E;
-	Fri, 18 Dec 2026 18:31:07 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E8E37103C1A89;
-	Fri, 18 Dec 2026 19:30:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797618661; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Ort2rQChVplGVssbZtgUdglbXdKtCk/HyyqRVrfgte4=;
-	b=fgVJJIw+WiAQtCSv2UX54bvlb4yi2zSihh8wuM/rRKE//EHDewqUPxINDU+msvynO3bMT5
-	/BG3OwybDhNeeeC09o/zUHibxLjKzmdIiS7mbJ8LE8hPo/Fk/FiZE77rIoMPltlhiRqPUv
-	4aHu/xK6WNHM4Mj6974TWK0xoU1aqcUoJOUcpYLXg2jwC1U1UbIrdzD/9GEs4wOuX1s0Lq
-	8P4Q/AnvPYA7WDkhwu0JgzQJsAr7FcBmvtaMCeQ1l9YQG07ScESYcuzSI8AUjhoiqnH/P5
-	F4VDCSph9l3GXAxVTFpitpSOCZIL8JKirFG3OFlQNtLXZqGU6Ui1rBa9cBqmug==
-From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:10 +0100
-Subject: [PATCH v8 21/42] drm/vkms: Introduce config for plane color range
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Agho7Fgm
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-844a8bf7e25so1347575a34.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:31:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797618671; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EcnIPoZJA7fjv3JKD57LLKTihixa39d1pTtvO9TFtTWdppjX3VjUyhdA/nPBxpO+MM
+         fksbk6LbV/Ao5jyWIcyqghWTw25IvfD2+i3vzmwbOInpOi3LtZZnxtHuQILS4I9Tkdt4
+         Z3ON+QEGmog6M5ty4gswBOzSkKxJ1t4CYRThRJgMfgiq+dz2D+QKTZyUmC6xW1ivsJp5
+         VRPrMHWi8BXQv1rS4JBSWmXFJeWDZTP+rtq3g5uCVVf5KJlg+bmVOkzmHkADKvBNLYV5
+         i47ZNM4oJmekzeylNqCsXlc5ifHdWcb9/q6MiK5s+LVfCZ947QCHLKSmtBFqAJQOsfgO
+         6Hmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=V/aeNOG74fTayOdLXl+2aMZPFt7n2z4I+adXPmbrytM=;
+        fh=Pkeoy68Qcolhiz/utKNLYsXOJ657qrb8wzREmOmfM/4=;
+        b=Jw/yH5ieBuHbdw8a32eao+1WiAEUdqKfVtO3IWcLu3RKuazMTSQ1RiIeuk+XCD2UdH
+         rtNT4A4HZ2UZEZWLvgUF3b796fjKFUDONN4vsZxJxDC3mJmcBu7mYUKdosMtMd5rd5ak
+         I5xA6DpZUijx1SashDk3/9hGyTWJRnUmmMsxQAZbdYGDGgr7mX7uRjOOF47SpwG2mTDh
+         rSYc6VQvKr6Rz5fq3r0+d84/HMKedkpr3wcE2ooJRfH+i5NB/6qivT9O3dbw5lgYDBlw
+         /9SPFnDn7gQFjYWna7UcjwpX4m0RDZAMRwdduYoW1O/VY1vEvKi4j9fXVp1jI+HAWvfJ
+         nnRg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797618671; x=1798223471; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=V/aeNOG74fTayOdLXl+2aMZPFt7n2z4I+adXPmbrytM=;
+        b=Agho7FgmvCeWDMBFEJrVYFuRxF6vfnOfki87hRho3j2zOqMU8DarmLHIianrq061Gw
+         FCR8/7KWcSh/0rVa/jxjnpjbwurg+BP5eFpII+k+//9d1C1dO0ETHRezfyX8bKOq2HIN
+         27XK97QsclgH+eea7QCNj66WNu+XGjAv4zFYw/WaacN9+uQZjvKjQmjgkdk8LxLK0nec
+         Zdw275ouJ7DPL/nj/LYs8yWgAsmdPSQ/wm2kG33vTQAW4nA63XvQTu3vcxA6zYR3RFQq
+         nJDVo/Jp33HZKEY2SbUbS8aoxrdj0z49cArKvAfhhDX+l88VyAJ96YrhiY4gF9UuMfkC
+         cJ+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797618671; x=1798223471;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V/aeNOG74fTayOdLXl+2aMZPFt7n2z4I+adXPmbrytM=;
+        b=ddZwqRyGtIBGuFTBY8j9E28HQ5Ioeh6f3PsFZ5APm1ZFNOSGBYn8PAldfUdbFsJSGm
+         /z2LZL2xj/lN4uk2vt4i3GQh7jcABOVcqf1mRWq4NGILavL8r6OKCk97Qbm3x5o6Qsqh
+         6m6nDbIgg9JP+6/0pDPVJtDDXWrz+tMJHWZjZ20WMp6Mn+SHeE6hrWfvu2TO9c7URX2R
+         HL8w2gw/SyZeI0/fKu46TjRCXERhZeYYxhuJVZ0cHykTjAXXF9/HzfvCf37N1/TL9uxJ
+         ++UcPO+n8gPTGitH7MB1xVdn/3N3yIJF20icBTLW1P+vYiLR4FwaukznHpzz+DmJXa3B
+         D5Cg==
+X-Forwarded-Encrypted: i=1; AL+hErHxcmX18JEW/wPVeIKjuuSdIwjNLwqqTp9zxc5s7i9DcHfcgvYEiWds/EfF/BMdBB24e1o7g+3iLbv2gfg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIGlUqFeAwxbbH4fmpEgSKmohxxC7u1g2n0YEL3xKRuy9tXB8Q
+	iBTAYeh75CbAmuYLJMFaz4E+olLKANyoIIAcVZeI+dLHUd5Zsl5F40/BQ29m1zD9z3ZR7pl0M95
+	njM8zmNS8XE9rjxpkCWZWsUtFGtwdv40=
+X-Gm-Gg: AZFdTZef4v3hNKoLC2mhfwv0urc63I7zG2w6TQXd53wvAqgYsRITfKdmIxmhvhLwJlw
+	8wRzQSOv122BIWLyLcH8wJPdlPDKALkkrbrvd9lJ3mtf/gjinvQv5K4Z1pbQub2bjyOYFbTVbNt
+	QHLIQ483neFP3eQUoa8oFFs4PiVJnLIRk0TcJX4c8/adoIhyGASZ4ZasAS5cvtxCz5B+BnFtZNm
+	ZeN75Hoous+H7aFXhDWAGVVr3pYp2XkTt97uqb6Bd1odUZh81rs6+wnRPKUmrnJMKmb64fhX4b/
+	Y783EGscHdEckiSAhz0PDcbtbKrbm3gCfQATzUfZol3237Gme2btWYNIvgxYfRlZYHWy1dTkjic
+	ko/uv38QSL+DfqiVqIF+j8PC7QOw2YSfBPXQhLKyvF0iUKcpo17bATGVV8jPgQp73aMYSSCCPFo
+	sdqygG9Y5BT5dBUU2f0s+f3wDrv4oA6oyFO8SoyLfg2Kjf9sVq
+X-Received: by 2002:a05:6808:670c:b0:539:e1c7:c04b with SMTP id
+ 5614622812f47-583c07c055fmr2413087b6e.51.1797618671221; Fri, 18 Dec 2026
+ 10:31:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,319 +105,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-21-009c1c59b71a@bootlin.com>
-References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
-In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
-To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, jose.exposito89@gmail.com, 
- Jonathan Corbet <corbet@lwn.net>, Oarora Etimis <oaroraetimis@gmail.com>, 
- Harry Wentland <harry.wentland@amd.com>, 
- Lucas De Marchi <demarchi@kernel.org>, 
- =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, 
- Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <nick.desaulniers+lkml@gmail.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
-Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Kory Maincent <kory.maincent@bootlin.com>, sebastian.wick@redhat.com, 
- victoria@system76.com, thomas.petazzoni@bootlin.com, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, markyacoub@google.com, 
- Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11338;
- i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=/TIPjt8gFxpAU4kCMTCMUzAVX7atKKwiT6U32NHKyBU=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs4Q1mgiACDktCc67xV4CUJbPzEMnp/tHhb7
- uXpD8vEDbOJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7OBsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOJYcA/+NC2UNMPtfPXJkY/YUoroAU+S5sjUd+V
- 07Xk4t4PQgbhmiCloxB6BPIG0KrGTLZoTdFs+NtscPdKrX5jkMESVN32S+mwSNT36Tgk2CxUq9d
- ndB8Q5TRp8jaQ0bxudVl5T+mriQkWtwxjy+DDUqT19ni/Vsl9Q9YJh0xCvmPId52s+zn05sgXsz
- xFXgn202QRlUW3APhNmIi3kJ7tyaiMNuVu2mDZqNOsRrUUGFI+4mAHLS/GSIkWVyJyNOu0stsJ/
- v3ygp3pUNkNyZxQqUUvdrEJiV8UxaqT63DzlinHzgUas9Es7i7mZRT1sPclpow9/FI3MPS5++QW
- f2R1ETZCCXImpfbKNrDaJ4Z9gkt0ziodW+aV3JTCXKmRz03K69TUJH+r2rjpsAVrrAUUW4VnnBw
- zGl5ZtWz8OeRdkE5njJrIx8m/JeOJhvz8F2bOBEjnXZgIVfeif3+6VQa5wnop+QI5KxZgM8/r2b
- nM5/yIWJR2BqMzKl3wdwdKc3ZhxkB/sxng7eJ2QmzZcckeNlF7IAPWSWIa2UChJr4KgJBgcsqXx
- JSTr7LthEBOnfj0r9hWWFGcO3u7a1BL2FvbNg09r7jdCf8OOVo/oRzDZcBXDAn3upl2Op4nhS3a
- QjrhWVJ+49EAn2PnmIB9IMIWa6AAEoI4qWJ8GYYn5si8MIHBRicE=
-X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
- fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com> <20261215064004.2133749-2-kyle.switch@motor-comm.com>
+In-Reply-To: <20261215064004.2133749-2-kyle.switch@motor-comm.com>
+From: David Yang <mmyangfl@gmail.com>
+Date: Sat, 19 Dec 2026 02:30:33 +0800
+X-Gm-Features: Aa3M54pKitRzdJTHmCfEJjFgqDNHcgigWNuvujPDkXNwf78GeF6qlt1GIeKbncI
+Message-ID: <CAAXyoMMfu+z21JwE4UNW4NXfjgerjxfhpnhP5yRa1+cD37q4dQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v19 1/6] net: dsa: motorcomm: initialize
+ dsa_switch based on chipid
+To: Kyle Switch <kyle.switch@motor-comm.com>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	david.laight.linux@gmail.com, ming.xu@motor-comm.com, 
+	xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, 
+	sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-VKMS driver supports all the color range on planes, but for testing it can
-be useful to only advertise few of them. This new configuration interface
-will allow configuring the color range per planes.
+On Tue, Dec 15, 2026 at 2:40=E2=80=AFPM Kyle Switch <kyle.switch@motor-comm=
+.com> wrote:
+> +static const struct yt92xx_series *yt92xx_series_lookup(u32 major)
+> +{
+> +       if (major =3D=3D YT9215_MAJOR || major =3D=3D YT9218_MAJOR)
+> +               return &yt92xx_series_table[YT92XX_MODE_YT921X];
+> +       else
+> +               return NULL;
+> +}
 
-Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
----
- drivers/gpu/drm/vkms/tests/vkms_config_test.c | 62 +++++++++++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_config.c            | 39 +++++++++++++++++
- drivers/gpu/drm/vkms/vkms_config.h            | 35 +++++++++++++++
- drivers/gpu/drm/vkms/vkms_plane.c             |  8 ++--
- 4 files changed, 140 insertions(+), 4 deletions(-)
+I'd rather do
 
-diff --git a/drivers/gpu/drm/vkms/tests/vkms_config_test.c b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
-index 9a36f07c3b3d..582f3e655ba6 100644
---- a/drivers/gpu/drm/vkms/tests/vkms_config_test.c
-+++ b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
-@@ -1,5 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0+
- 
-+#include <drm/drm_color_mgmt.h>
- #include <drm/drm_mode.h>
- #include <kunit/test.h>
- #include <linux/cleanup.h>
-@@ -659,6 +660,7 @@ static void vkms_config_test_valid_plane_color_encoding(struct kunit *test)
- 	}
- 
- 	/* Valid, no supported or color encoding */
-+	vkms_config_plane_set_supported_color_ranges(plane_cfg, 0);
- 	vkms_config_plane_set_supported_color_encodings(plane_cfg, 0);
- 	vkms_config_plane_set_default_color_encoding(plane_cfg, 0);
- 	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_color_encoding(config, plane_cfg));
-@@ -677,6 +679,65 @@ static void vkms_config_test_valid_plane_color_encoding(struct kunit *test)
- 	vkms_config_destroy(config);
- }
- 
-+static void vkms_config_test_valid_plane_color_range(struct kunit *test)
-+{
-+	struct vkms_config *config;
-+	struct vkms_config_plane *plane_cfg;
-+
-+	config = vkms_config_default_create(false, false, false, false);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
-+
-+	plane_cfg = get_first_plane(config);
-+
-+	/* Valid, all color range supported */
-+	vkms_config_plane_set_supported_color_ranges(plane_cfg,
-+						     BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
-+						     BIT(DRM_COLOR_YCBCR_FULL_RANGE));
-+	vkms_config_plane_set_default_color_range(plane_cfg, DRM_COLOR_YCBCR_FULL_RANGE);
-+	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_color_range(config, plane_cfg));
-+	scoped_guard(rcu) {
-+		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
-+	}
-+
-+	/* Invalid, default color range is not supported */
-+	vkms_config_plane_set_supported_color_ranges(plane_cfg,
-+						     BIT(DRM_COLOR_YCBCR_FULL_RANGE));
-+	vkms_config_plane_set_default_color_range(plane_cfg, DRM_COLOR_YCBCR_LIMITED_RANGE);
-+	KUNIT_EXPECT_FALSE(test, vkms_config_valid_plane_color_range(config, plane_cfg));
-+	scoped_guard(rcu) {
-+		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
-+	}
-+
-+	/*
-+	 * Invalid: supported color ranges cleared while color encodings are still
-+	 * set (both must be set, or none)
-+	 */
-+	vkms_config_plane_set_supported_color_ranges(plane_cfg, 0);
-+	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_color_range(config, plane_cfg));
-+	scoped_guard(rcu) {
-+		KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
-+	}
-+
-+	/* Valid, no supported or color range */
-+	vkms_config_plane_set_supported_color_encodings(plane_cfg, 0);
-+	vkms_config_plane_set_supported_color_ranges(plane_cfg, 0);
-+	vkms_config_plane_set_default_color_range(plane_cfg, 0);
-+	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_color_range(config, plane_cfg));
-+	scoped_guard(rcu) {
-+		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
-+	}
-+
-+	/* Valid, if no supported color range, default is ignored */
-+	vkms_config_plane_set_supported_color_ranges(plane_cfg, 0);
-+	vkms_config_plane_set_default_color_range(plane_cfg, DRM_COLOR_YCBCR_LIMITED_RANGE);
-+	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_color_range(config, plane_cfg));
-+	scoped_guard(rcu) {
-+		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
-+	}
-+
-+	vkms_config_destroy(config);
-+}
-+
- static void vkms_config_test_valid_plane_possible_crtcs(struct kunit *test)
- {
- 	struct vkms_config *config;
-@@ -1232,6 +1293,7 @@ static struct kunit_case vkms_config_test_cases[] = {
- 	KUNIT_CASE(vkms_config_test_valid_plane_type),
- 	KUNIT_CASE(vkms_config_test_valid_plane_rotations),
- 	KUNIT_CASE(vkms_config_test_valid_plane_color_encoding),
-+	KUNIT_CASE(vkms_config_test_valid_plane_color_range),
- 	KUNIT_CASE(vkms_config_test_valid_plane_possible_crtcs),
- 	KUNIT_CASE(vkms_config_test_invalid_crtc_number),
- 	KUNIT_CASE(vkms_config_test_invalid_encoder_number),
-diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
-index 931ddf500907..c007b99a6421 100644
---- a/drivers/gpu/drm/vkms/vkms_config.c
-+++ b/drivers/gpu/drm/vkms/vkms_config.c
-@@ -230,6 +230,25 @@ bool vkms_config_valid_plane_color_encoding(const struct vkms_config *config,
- }
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_valid_plane_color_encoding);
- 
-+VISIBLE_IF_KUNIT
-+bool vkms_config_valid_plane_color_range(const struct vkms_config *config,
-+					 const struct vkms_config_plane *plane_cfg)
-+{
-+	struct drm_device *dev = config->dev ? &config->dev->drm : NULL;
-+
-+	if (vkms_config_plane_get_supported_color_ranges(plane_cfg)) {
-+		if ((BIT(vkms_config_plane_get_default_color_range(plane_cfg)) &
-+		     vkms_config_plane_get_supported_color_ranges(plane_cfg)) !=
-+		    BIT(vkms_config_plane_get_default_color_range(plane_cfg))) {
-+			drm_info(dev, "Configured default color range is not supported by the plane\n");
-+			return false;
-+		}
-+	}
-+
-+	return true;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(vkms_config_valid_plane_color_range);
-+
- static bool valid_planes_for_crtc(const struct vkms_config *config,
- 				  struct vkms_config_crtc *crtc_cfg)
- {
-@@ -386,6 +405,7 @@ static bool valid_connector_possible_encoders(const struct vkms_config *config)
- 
- bool vkms_config_is_valid(const struct vkms_config *config)
- {
-+	struct drm_device *dev = config->dev ? &config->dev->drm : NULL;
- 	struct vkms_config_crtc *crtc_cfg;
- 	struct vkms_config_plane *plane_cfg;
- 
-@@ -395,6 +415,16 @@ bool vkms_config_is_valid(const struct vkms_config *config)
- 
- 		if (!vkms_config_valid_plane_color_encoding(config, plane_cfg))
- 			return false;
-+
-+		if (!vkms_config_valid_plane_color_range(config, plane_cfg))
-+			return false;
-+
-+		if ((vkms_config_plane_get_supported_color_encodings(plane_cfg) == 0) !=
-+		    (vkms_config_plane_get_supported_color_ranges(plane_cfg) == 0)) {
-+			drm_info(dev,
-+				 "Both supported color encodings and color ranges must be set, or none\n");
-+			return false;
-+		}
- 	}
- 
- 	if (!valid_plane_number(config))
-@@ -475,6 +505,12 @@ static int vkms_config_show(struct seq_file *m, void *data)
- 			seq_puts(m, "\n");
- 			seq_printf(m, "\tdefault color encoding=%s\n",
- 				   drm_get_color_encoding_name(vkms_config_plane_get_default_color_encoding(plane_cfg)));
-+			seq_puts(m, "\tsupported color ranges=");
-+			show_bitfield(m, vkms_config_plane_get_supported_color_ranges(plane_cfg),
-+				      drm_get_color_range_name);
-+			seq_puts(m, "\n");
-+			seq_printf(m, "\tdefault color range=%s\n",
-+				   drm_get_color_range_name(vkms_config_plane_get_default_color_range(plane_cfg)));
- 		}
- 
- 		vkms_config_for_each_crtc(vkmsdev->config, crtc_cfg) {
-@@ -532,6 +568,9 @@ struct vkms_config_plane __must_check *vkms_config_create_plane(struct vkms_conf
- 							BIT(DRM_COLOR_YCBCR_BT709) |
- 							BIT(DRM_COLOR_YCBCR_BT2020));
- 	vkms_config_plane_set_default_color_encoding(plane_cfg, DRM_COLOR_YCBCR_BT601);
-+	vkms_config_plane_set_supported_color_ranges(plane_cfg, BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
-+								BIT(DRM_COLOR_YCBCR_FULL_RANGE));
-+	vkms_config_plane_set_default_color_range(plane_cfg, DRM_COLOR_YCBCR_FULL_RANGE);
- 
- 	xa_init_flags(&plane_cfg->possible_crtcs, XA_FLAGS_ALLOC);
- 
-diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
-index 0b21fcdefc1c..2a6615eae499 100644
---- a/drivers/gpu/drm/vkms/vkms_config.h
-+++ b/drivers/gpu/drm/vkms/vkms_config.h
-@@ -64,6 +64,8 @@ struct vkms_config {
-  *         must be managed by other means.
-  * @default_color_encoding: Default color encoding that should be used by this plane
-  * @supported_color_encodings: Color encodings that this plane will support
-+ * @default_color_range: Default color range that should be used by this plane
-+ * @supported_color_ranges: Color ranges that this plane will support
-  */
- struct vkms_config_plane {
- 	struct list_head link;
-@@ -76,6 +78,8 @@ struct vkms_config_plane {
- 	unsigned int supported_rotations;
- 	enum drm_color_encoding default_color_encoding;
- 	unsigned int supported_color_encodings;
-+	enum drm_color_range default_color_range;
-+	unsigned int supported_color_ranges;
- 	struct xarray possible_crtcs;
- 	bool default_pipeline;
- 
-@@ -491,6 +495,37 @@ bool vkms_config_valid_plane_color_encoding(const struct vkms_config *config,
- 					    const struct vkms_config_plane *plane_cfg);
- #endif
- 
-+static inline enum drm_color_range
-+vkms_config_plane_get_default_color_range(const struct vkms_config_plane *plane_cfg)
-+{
-+	return plane_cfg->default_color_range;
-+}
-+
-+static inline void
-+vkms_config_plane_set_default_color_range(struct vkms_config_plane *plane_cfg,
-+					  enum drm_color_range default_color_range)
-+{
-+	plane_cfg->default_color_range = default_color_range;
-+}
-+
-+static inline unsigned int
-+vkms_config_plane_get_supported_color_ranges(const struct vkms_config_plane *plane_cfg)
-+{
-+	return plane_cfg->supported_color_ranges;
-+}
-+
-+static inline void
-+vkms_config_plane_set_supported_color_ranges(struct vkms_config_plane *plane_cfg,
-+					     unsigned int supported_color_ranges)
-+{
-+	plane_cfg->supported_color_ranges = supported_color_ranges;
-+}
-+
-+#if IS_ENABLED(CONFIG_KUNIT)
-+bool vkms_config_valid_plane_color_range(const struct vkms_config *config,
-+					 const struct vkms_config_plane *plane_cfg);
-+#endif
-+
- /**
-  * vkms_config_plane_set_name() - Set the plane name
-  * @plane_cfg: Plane to set the name to
-diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
-index 5935ea26b021..ce0c1a201ca1 100644
---- a/drivers/gpu/drm/vkms/vkms_plane.c
-+++ b/drivers/gpu/drm/vkms/vkms_plane.c
-@@ -282,13 +282,13 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
- 					   vkms_config_plane_get_default_rotation(plane_cfg),
- 					   vkms_config_plane_get_supported_rotations(plane_cfg));
- 
--	if (vkms_config_plane_get_supported_color_encodings(plane_cfg) != 0)
-+	if (vkms_config_plane_get_supported_color_encodings(plane_cfg) != 0 &&
-+	    vkms_config_plane_get_supported_color_ranges(plane_cfg) != 0)
- 		drm_plane_create_color_properties(&plane->base,
- 						  vkms_config_plane_get_supported_color_encodings(plane_cfg),
--						  BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
--						  BIT(DRM_COLOR_YCBCR_FULL_RANGE),
-+						  vkms_config_plane_get_supported_color_ranges(plane_cfg),
- 						  vkms_config_plane_get_default_color_encoding(plane_cfg),
--						  DRM_COLOR_YCBCR_FULL_RANGE);
-+						  vkms_config_plane_get_default_color_range(plane_cfg));
- 
- 	if (vkms_config_plane_get_default_pipeline(plane_cfg))
- 		vkms_initialize_colorops(&plane->base);
+struct yt921x_info {
+...
+    u8 extmode;
+    u8 series;
+...
+};
 
--- 
-2.56.0
+so you don't need to embed the lookup table in the code and eliminate
+series_lookup().
 
+> @@ -18,6 +18,7 @@
+>  #define  YT921X_SMI_READ                       YT921X_SMI_RW
+>
+>  #define YT921X_SWITCHID_NUM            4
+> +#define YT921X_AGEING_TIME_UNIT        5000U
+
+Is AGEING_TIME_UNIT related to SWITCHID_NUM? Better to group it with
+other constant macros.
