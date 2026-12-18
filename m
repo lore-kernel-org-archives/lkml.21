@@ -1,65 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797574972;
-	b=advkm1BtdUaNqkBXNz31XtB+5xyx/go3DP4AyIztWmYeE3KL9E2baFEs+tBb5pLu9RLx
-	 Qpcd8+vPmcUDHZf1lTLadwtbe0vmCMh1+4LfiC+Dt9+fCXC6Mli6xW1fffN6Z36HHnF/2
-	 GsCEUet/jVVfUH/cWHTPaLhC0jNwKdcGQwQ9meH68xwnQwiyJ67L9iP+TjOIK+eeiUvif
-	 6FNJ2ds3spFX2/X2+WjPmmpauN8d2WM+NyXSoize/MCCQjjPK6ZdMcKwstiGEN+r0EvvT
-	 ueE/j4bi4Q8U0Y6oy6Um5/+GhCFanh2ZCvzfzdd/czzCoC5F+RaoTKNMB6pBSelwhlg==
+	t=1797574977;
+	b=x5EvEcCiGfDVoBEhEzQC8QaUstYk14C6BId1DTFlvy+eqz95nP0bxT6DAm3rDbRZVP2l
+	 EziJKap4TKdh7qr0dhrsJ4IsNZRm2PSgYLp8z1syTzyaPGKei1zlX9jGjFoBi/yDalYiW
+	 lYzIMot8g2u5onjlCb36LOjhff6tuu7WELTNwJ2W4hTWSVepn2SOGUB1g6LPccWazlerR
+	 iNoVoj4ynnm30EzpzaW+gR3sXTpm6xK8abjiJhz4kmMQWu6KIXwrYHt2yDFii7ncn2bME
+	 CAevMmhOivGEc20+LGKz1NJ5S1Zps1S/B8zjRlRGLPhbCI74cNDpMMRWITQ8gXQj2yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797574972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574977;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Fn0HYvjl3QMNDB0B9TxrNYsK+BTTRi+XDpFXJ0estL0=;
-	b=S23vIR3rSzNz3r6o0ARmcVwjkVT5AxG1us/IfAWX0Da3izS+64XW5qPQdQJV6iJDTXco
-	 hR3a0k6ymlybz6G07ok963LyoC93YQnh5hM0i+0kswMpYJyXvl28ct+bgBCp1EF5Yo5+C
-	 yojXDwFePqoSON9QzVYkeDI03/Y6N4MVapQ09Z3lnyfTKCOA41Zam5ioOgMc6kD+bk01R
-	 7FqQw7HwISfj6JoBexbVZ57UbWv591UalWE4rNI+kPAHiv7Dm7qyAQAffY2uO/F/z7Xoj
-	 Hcwyf8lkk0EXxuU7xb1bIqfvEhIaSvm3MdRB2dgPxWkRlTPGpbPd5KJQivdwBA5qiWw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fkmlLKGeMD0W8Q1gWzQCZhajwNVSwePH+OgK3NP+Sbk=;
+	b=uc/l55+tatXFaXI6/LXKY39QdCRmAn/ZBkfczZCWdIzxLRxgn3skEE2QAg5PDH0sOqf+
+	 KBqgBT7NuMkkR+3cQ93cimjVjx0CqTXQCdhKMRjGPI0faX+VV1rvp7FLKJcRIi/yCSAun
+	 C4zuMxLqBl6XwjYEjeyLwbMjLc3b9lY9KOTMEj4KQ2mjnLUoRy0WEwyQZykJkux5z0BYp
+	 +oLUO0ub92tDZachQBU2soTcMmpcJRN8UbhsheJsp1XRv2/1U9oMzQIddj2vQ7f62OH+p
+	 IVOh5PkA7c+Q97lRtC7v7bloMaqkc+j6rpssUpr3kxS0XiXxGh3LOTDc/UdBRZdE54Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BPzKtAY4;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F5gV4PYx;
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E48F606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:22:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E48F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D60E4606A33C;
+	Fri, 18 Dec 2026 06:22:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D60E4606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BPzKtAY4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F5gV4PYx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797574972; x=1829110972;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=Fn0HYvjl3QMNDB0B9TxrNYsK+BTTRi+XDpFXJ0estL0=;
-  b=BPzKtAY4ChPbFLLF/vxiTtKd2Zx+ULfBzqqv68etQfRAmhCer5wNfkXi
-   7LRWzX9XXafgs/4B+xX0qXYZHhuKGbdKsozvFxtFknWHWjQ6DBPRFCdRv
-   pNQCi+muTO8yDHziIXC+pASKHsMQOAFRWFOCVHM8C16V9aIn3wfRWXVjQ
-   H3i892FY7QL/KkNCezrSxue9tDAhBbdkiBCBtVQX/vacpv5/AgUsIuvIe
-   Je2u0AOQ0BMrEwdgej/4RDv+a/urP7QOYrxKZZ7YJaDBvA7lScdkjdJBf
-   /+SfZR4FPAiVGrTPDA6Bu0klzPyMO9kl5sGAGcU0L6ijBTeKZTL+R+nBB
-   Q==;
-X-CSE-ConnectionGUID: ZtPlXIrKSJ6o67uJTzMW7w==
-X-CSE-MsgGUID: wf13NyO7QAWljCUkIODb5w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6629281"
+  t=1797574978; x=1829110978;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=fkmlLKGeMD0W8Q1gWzQCZhajwNVSwePH+OgK3NP+Sbk=;
+  b=F5gV4PYxQPh64XS1TqWZ3WU7FYacXIsCRCPFUHXu7QEm/aTNIHHj8rmr
+   NvI1F7zKhMuKfJedwK5SM00NLxlex28ziHZJ5/fjuWkRBb/iu7t14rTTx
+   ggTiQmWKzTX9AG6R8YmWVwW9ljBNlZNs4EMAu3gcyCcU0wJYWQMrkvXAI
+   3XaEoqSDJYnRbJBgrQB2DLDZ1PZfG4kSqf6crRIZq0Lygs5nUlotJRY7l
+   2/APaZnbBVEc9ax+rQQpja0OX9PUAoLbG16QaONP8c3sQuuTJs4Lpk7iG
+   afpDbf1fQhcrQC6vSjJE+QETXXQC8Ciu2D1oPqxfwJ80RJHTE9GxaZNQ8
+   g==;
+X-CSE-ConnectionGUID: iTM9m39tSbaSAPbUpAXvYw==
+X-CSE-MsgGUID: 6WguM3BMQ1CwBf9cqK5l4A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6629307"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6629281"
+   d="scan'208";a="6629307"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:22:51 -0800
-X-CSE-ConnectionGUID: xwH+qCVXTqm51Xd39gwMdQ==
-X-CSE-MsgGUID: gr05TWqGTker7HlAub+fkA==
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:22:57 -0800
+X-CSE-ConnectionGUID: qDPL25v8RESkSjOoDGw6Aw==
+X-CSE-MsgGUID: bi7oUfWdQ0icLhVydqrsYw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18066512"
+   d="scan'208";a="18066577"
 Received: from emr-371.sh.intel.com ([10.112.106.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:22:47 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:22:52 -0800
 From: Baoli Zhang <baoli.zhang@linux.intel.com>
 To: intel-xe@lists.freedesktop.org,
 	intel-gfx@lists.freedesktop.org
@@ -76,11 +77,14 @@ Cc: dri-devel@lists.freedesktop.org,
 	tzimmermann@suse.de,
 	airlied@gmail.com,
 	simona@ffwll.ch,
-	baoli.zhang@linux.intel.com
-Subject: [PATCH v2 0/5] drm/xe: Fix issues found by syzkaller in VM bind
-Date: Fri, 18 Dec 2026 14:22:38 +0800
-Message-ID: <20261218062243.106482-1-baoli.zhang@linux.intel.com>
+	baoli.zhang@linux.intel.com,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/5] drm/xe: Reject binding a VM-private BO into another VM
+Date: Fri, 18 Dec 2026 14:22:39 +0800
+Message-ID: <20261218062243.106482-2-baoli.zhang@linux.intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218062243.106482-1-baoli.zhang@linux.intel.com>
+References: <20261218062243.106482-1-baoli.zhang@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,90 +96,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-We have been running syzkaller against xe on an NVL-S machine
-(8086:d742), on an internal instance. It found five issues in the VM
-bind paths. Each one can be triggered by any process that can open the
-render node:
+Syzkaller hit a series of warnings when closing a DRM file:
 
-1. A BO created with a vm_id can be bound into another VM of the same
-   file, although the uAPI says it must only ever be bound to its VM.
-   Closing the file then destroys the VMA without holding the BO's
-   dma-resv, which warns in xe_vma_destroy(), drm_gpuva_unlink() and
-   drm_gpuvm_bo_destroy() and can race with other users of the BO.
-   Patch 1 rejects such a bind with -EINVAL. Cc stable.
+  WARNING: drivers/gpu/drm/xe/xe_bo.h:210 at xe_vma_destroy+0x727/0xd10 drivers/gpu/drm/xe/xe_vm.c:1271 [xe], CPU#4: syz.0.9641/58278
+  ...
+   xe_vm_close_and_put+0x821/0x1640 drivers/gpu/drm/xe/xe_vm.c:1967 [xe]
+   xe_file_close+0x249/0x350 [xe]
+  ...
+  WARNING: drivers/gpu/drm/drm_gpuvm.c:2143 at drm_gpuva_unlink+0x29b/0x390 drivers/gpu/drm/drm_gpuvm.c:2143 [drm_gpuvm], CPU#4: syz.0.9641/58278
+  WARNING: drivers/gpu/drm/drm_gpuvm.c:1661 at drm_gpuvm_bo_destroy+0x241/0x4d0 drivers/gpu/drm/drm_gpuvm.c:1661 [drm_gpuvm], CPU#4: syz.0.9641/58278
 
-2. user_fence_worker() warns when it cannot write the fence value, but
-   the address comes from user space and may be read-only or unmapped
-   by then. Patch 2 prints a debug message instead.
+A BO created with a vm_id shares the dma-resv of that VM, and the uAPI
+says such a BO must only ever be bound to that VM. But xe_vm_bind_ioctl()
+does not check this, so the BO can be bound into any other VM of the
+same file. The driver treats a BO with bo->vm set as private to the VM
+it is mapped in, and assumes the VM lock also covers the BO. For
+example, xe_vm_close_and_put() destroys such VMAs holding only the lock
+of the VM being closed. It then unlinks the VMA from the BO and updates
+the BO's VMA counts without holding the BO's dma-resv, which belongs to
+the other VM. Those updates can race with operations on the BO done
+under its own dma-resv, such as binds in the BO's VM or eviction.
 
-3. The size of a userptr bind is only checked against the size of the
-   VM, so a large one makes drm_gpusvm_get_pages() allocate more than
-   INT_MAX bytes, and kvmalloc() warns. Patch 3 adds
-   __GFP_NOWARN, the bind still fails with -ENOMEM.
+Fix this by rejecting the bind with -EINVAL when the BO is private to
+another VM.
 
-4. Unbinding a userptr that was never bound, in the same bind ioctl as
-   an operation that does update the page tables, hits the lockdep
-   assert in unbind_op_commit(), because unbind_op_prepare() skipped the
-   VMA and did not ask for the svm notifier_lock. Patch 4 only touches
-   the userptr state when the VMA was bound.
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+---
+ drivers/gpu/drm/xe/xe_vm.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-5. The same case with an external BO: unbind_op_commit() adds the bind
-   fences to the BO although unbind_op_prepare() reserved no slots for
-   them, and when the BO's dma-resv has no free slot this hits the
-   BUG_ON() in dma_resv_add_fence(). Patch 5 adds the fences only when
-   the VMA was bound. It depends on patch 4. Cc stable.
-
-The traces in the commit messages come from the syzkaller instance,
-which runs a v7.3-based kernel. The patches are on drm-xe-next.
-
-Testing, on the NVL-S machine, drm-xe-next 7f95ee3475af with KASAN and
-PROVE_LOCKING, without the series, with patches 1-4 and with all five:
-
-- A small reproducer for each issue (raw xe uAPI): without the series
-  each one gives the warnings above, and the private BO bind into the
-  other VM succeeds. With it there are no warnings, that bind fails
-  with -EINVAL and the huge userptr bind with -ENOMEM. The reproducer
-  for patch 5 fills the BO's dma-resv with vgem fences first: with
-  patches 1-4 it hits the BUG_ON(), with patch 5 it passes.
-- IGT (be3d4e258) xe_vm and xe_waitfence, and the userptr and basic
-  subtests of xe_exec_basic, xe_exec_fault_mode, xe_exec_compute_mode
-  and xe_exec_threads, 408 subtests: the same results in all three
-  cases (340 pass, 66 skip for multi-GPU or multi-queue, and
-  bind-array-enobufs and bind-array-conflict-error-inject fail in all,
-  as the kernel has no xe error injection).
-
-v2 is rebased on the current drm-xe-next (10281e97a95c), which doesn't
-touch any of the patches. I only build tested it there.
-
-No i915 code is touched. I can send the reproducers as IGT tests if
-that helps.
-
-Changes in v2:
-- Add patch 5.
-- Add Matthew's Reviewed-by to patches 1-4.
-- Rebase on the current drm-xe-next.
-
-v1: https://lore.kernel.org/intel-xe/20261211032536.115470-1-baoli.zhang@linux.intel.com/
-
-Thanks,
-Baoli
-
-Baoli Zhang (5):
-  drm/xe: Reject binding a VM-private BO into another VM
-  drm/xe/sync: Do not WARN when a user fence address is not writable
-  drm/gpusvm: Do not WARN when a user-sized pages array cannot be
-    allocated
-  drm/xe: Fix notifier_lock assert when unbinding a never bound userptr
-  drm/xe: Don't add fences to the BO of a never bound VMA on unbind
-
- drivers/gpu/drm/drm_gpusvm.c |  5 +++--
- drivers/gpu/drm/xe/xe_pt.c   | 17 +++++++++++++++--
- drivers/gpu/drm/xe/xe_sync.c |  2 +-
- drivers/gpu/drm/xe/xe_vm.c   |  6 ++++++
- 4 files changed, 25 insertions(+), 5 deletions(-)
-
-
-base-commit: 10281e97a95c8b2a345327e97541c82481686dc4
+diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+index c774804ca5567..d23874a403e7c 100644
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -4180,6 +4180,12 @@ int xe_vm_bind_ioctl(struct drm_device *dev, void *data, struct drm_file *file)
+ 		}
+ 		bos[i] = gem_to_xe_bo(gem_obj);
+ 
++		/* A BO created with a vm_id shares that VM's dma-resv */
++		if (XE_IOCTL_DBG(xe, bos[i]->vm && bos[i]->vm != vm)) {
++			err = -EINVAL;
++			goto put_obj;
++		}
++
+ 		err = xe_vm_bind_ioctl_validate_bo(xe, bos[i], addr, range,
+ 						   obj_offset, pat_index, op,
+ 						   bind_flags);
 -- 
 2.43.0
 
