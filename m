@@ -1,52 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575325;
-	b=tl7qarEUrUa4+huyn/fvLqn2GN7JFAiRBv0DBHPS+BD3oJ2ch+F6MuCGdNCTMN/tiSYb
-	 nFqV+Xfk+YCNNYxMgjK1LPHfOdpHgR7qFaTSi3+1UX6sphZGB52pvummvEoKhX4xDwavr
-	 p4Vk3PU7HIiaWR+pp4O3QgXyG2fk9mtelNo0T948q7zlyTR50YI/a/geocpzD+LKnqluK
-	 /NvJlkestGqP0H7HtfxQNrW+yB+FqhpClIWRATSEwUQok67+A+O81/debkypz2LasM5qK
-	 rKpr0L5UeyyrpeAESq87cSfz6WeJaDhjCmUgdr42Z+LSi9YOtrid4R8OZ+qH9H5D1wA==
+	t=1797575361;
+	b=3ZUmeXgjmGx9kp5ACoWeKv8MSEpTxIlvLZaZWLXnQI2IDHBxYxwCX61Qm8ZmvvtIhiSb
+	 8Yr909FwbcECysiMzkbbFhTz3JwKPeAc0tY1aowF8X1/E0UrOvOUp3r4zQl7O0w1TTasw
+	 KtqoDtcsLvKYwImMOkziTugUj/sH6wu4h+wrGqHUYw+VY6Z8AfE/z23iVkOI9nWDDKP1/
+	 uJ/qUP/6Deaj6IujeShLFwa0tI+rGXkv0Xuh68UFSs+YKal4RJ2edjVFdpAOZQbXKIG9L
+	 BsgxdMqc9V0pn9D+qTCkBf8/JrTFPc2qygz9ojNcPZuvSEtoJPkYKi0qFEyF1/COjYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575325;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZaBdRImSih9v8huvpBDiQWQHw00HDuiNdHhu4BAqchk=;
-	b=FSy3uXFUoItGPnvkFGnmAxWdV916tu4yY6oz/PetabfzpJmhWCN/UlW2Q+DW9WX9g+Lx
-	 ozUIDmA2/qp4roKDeuzX0ENfSQuczPPEvzLpG3kLp12c+e21nWdSBOZNLPgYtQ+w5UMBZ
-	 1nQeNoZsq9XTRLSHj6DBVh7Qhk4xj451xNq/RMGKE6gzMV+W8vv6m8qgfiI87yc9FZHOJ
-	 q61puJWgVIdr3IFpwr3fIlGZ9so6T8RIlpcxj0J1ohSecieNcQa7TEdoJNtflr44fMHdW
-	 ErJeHn1jQpVzbYf4tVqB06HV5HgDxQR76LbLqPWvVyCWLK+37fJ1QwqvEB2gvgEh8uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575361;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=e38bcV/w/AwZvuWKZhQPqB6wKJYw/FXOFyg6HgAq7Cc=;
+	b=MxLNp1G7jfrazRHwjARImYzIjap7exD/X86Z5o0bfhxFUD0z98oaZKYdojFGFIqpE/ke
+	 eM2+7PfahKV2nmLxLMwiriGECntOOaz712ONAw99F6denWHPbz6n/LJr7okvkEpHCQA40
+	 6WefrflbDJ5eTi+o7dxGZZaqeTxn41P77QDuLegrG1dO1OXzpndkqPLIJiLAE4oG0vxiH
+	 AfijJNfsaUFAO+eO8Xi0dJCD1ryQyeeBhOlAvnhWEMLNMf7bXU7jHzCC8FKacnpH/Hci+
+	 XCbFGmunAjpWtbQ08uX06MhtWMM+RClPhgSWdRkGMNJHd4RQ/se7OPajJwbtlnRnPqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Wesnbb3z;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Romh6Iz7;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67068606A32E;
-	Fri, 18 Dec 2026 06:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67068606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23183606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:29:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23183606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Wesnbb3z
-Received: from mail.ideasonboard.com (unknown [IPv6:2401:4900:1c31:3f3e:cf6e:7423:f24d:a1ef])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E671A7E1;
-	Fri, 18 Dec 2026 07:25:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797575153;
-	bh=XnLt1mW/W2s9VJguasm3M3Q2WecMt1jNa6/Ch+KR4xI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Wesnbb3z3Tjd3iQkawTWfBSMwDwh9ztXn26Lpw4EE4mp6LVS3n3y5Z79ieJ0K4Apk
-	 6CICVbt/egCU6otQBQjHspHNoim2urIxCPsRo25bqNJHcspaZdZt/AUZC3as5XG9de
-	 XXyJEH6pO9Q+lNpSjSNbkmAsZznK3ZRWcbrFcaw4=
-From: Jai Luthra <jai.luthra@ideasonboard.com>
-Date: Fri, 18 Dec 2026 11:56:26 +0530
-Subject: [PATCH v8 5/5] platform/raspberrypi: vchiq: Load bcm2835_isp
- driver from vchiq
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Romh6Iz7
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI40KJK3178850;
+	Fri, 18 Dec 2026 06:29:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=e38bcV/w/AwZvuWKZhQPqB6wKJYw/FXOFyg6HgAq7
+	Cc=; b=Romh6Iz7Cs+ULLLhziqEEpGYcmhqtLR7sJ2vpL7PzibpGS0RP8NZmc4i1
+	6jOj2mOHOrfVNo+xD11uTn5LMcd7iWpT57+d3G9E7gMd90hZPU9sFEe9t6HMoFZy
+	0ihZDXpFZDTkyF/6vXR33Jhrihmx41b0fpQff7S6gR18N9COFE9rFBm9HNiPCATU
+	UoabYHgANziagjOO4KSbtBTZpUTmTEaJLpk/IXfCeLhkuBFDcuLYw4aGXn9ubIWx
+	31dsLj6aNkdx/M2e/c/Tv8hNDj2U+ocT9mZS0Ew1cIbrvKGf4KDj2MlDpvsrzAxK
+	7lPdq1qtfwLtBVmbiUgX4VnKWPWIA==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygg6fxp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 06:29:07 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3nHPX3601452;
+	Fri, 18 Dec 2026 06:29:07 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmbh04b8g-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 06:29:07 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI6T66U31916688
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 06:29:06 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0137E58062;
+	Fri, 18 Dec 2026 06:29:06 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A0A5558063;
+	Fri, 18 Dec 2026 06:28:51 +0000 (GMT)
+Received: from sapthagiri.in.ibm.com (unknown [9.111.0.180])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 06:28:49 +0000 (GMT)
+From: Srikar Dronamraju <srikar@linux.ibm.com>
+To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Srikar Dronamraju <srikar@linux.ibm.com>,
+        Nysal Jan <nysal@linux.ibm.com>, Samir Mulani <samir@linux.ibm.com>,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH] pseries/hotplug: Improve CPU lookup during DLPAR operations
+Date: Fri, 18 Dec 2026 11:13:23 +0530
+Message-ID: <20261218054322.698886-2-srikar@linux.ibm.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,95 +97,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-b4-vchiq-isp-v8-5-0d3c6d1cefc5@ideasonboard.com>
-References: <20261218-b4-vchiq-isp-v8-0-0d3c6d1cefc5@ideasonboard.com>
-In-Reply-To: <20261218-b4-vchiq-isp-v8-0-0d3c6d1cefc5@ideasonboard.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>, 
- Tomasz Figa <tfiga@chromium.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Hans Verkuil <hans@jjverkuil.nl>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Kieran Bingham <kieran.bingham@ideasonboard.com>, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>, 
- Naushir Patuck <naush@raspberrypi.com>, Stefan Wahren <wahrenst@gmx.net>, 
- Paul Elder <paul.elder@ideasonboard.com>, 
- Jacopo Mondi <jacopo.mondi@ideasonboard.com>, linux-media@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Jai Luthra <jai.luthra@ideasonboard.com>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1952;
- i=jai.luthra@ideasonboard.com; h=from:subject:message-id;
- bh=icS9s0pHCKEtDxlcziYnn9X39oWoZsXyHI9cxEAW930=;
- b=owEBbQKS/ZANAwAKAUPekfkkmnFFAcsmYgBrJNJ2F1GH48Am6R1ZomEj8csqtu7GcV6rl0qGP
- GASNWTRtfSJAjMEAAEKAB0WIQRN4NgY5dV16NRar8VD3pH5JJpxRQUCayTSdgAKCRBD3pH5JJpx
- RQfhEACG6W2dtuf2PqSg4fn9qCRDHUJdhFyWcvJNovpYkxG7zwUjx2JodvtloVkY/oxX3hSlSFy
- StNxv5n5QGInl1NqbT5kErEGactp6jXKz/EntHspyKaOVFcUiPow6NHQnAKT6G29vMuMZMwfUBk
- 8S1y4F5CnqZq31ExedtMNyBbHwqquOaWaldLzHc2TdkQ0RKUfF9JA9u7QxTBZ84VVym0WZlvem8
- tvMxLMTW1IvPN5V/HejqLa9jffv8rsY+DG15I4kEV58Bsa7t5NYIsHPPGdP6DuRnZNiWeGMR9Bz
- 4Fcf07ckmYs6PMqMt2LFvGqROfqRPaBRbjJiIay7v/hjSC6My/UMpsVGcN1Wo1oZCzKTzVEKsST
- ysYYYOGmbw9Szdctvz71w7+4DlHXmMLaoYdHPDz+ysfwZOvWHVe4ZYQ8h1jB6F604btAikdyQyz
- xD9koax16v1SFP4edo483csHJ/4KSHcIZfbsF0X5jDvFhWiMk1J0t28rLqPF1sL5sHTzsvVHn+n
- p7vXJbow1da5XfqNWVsth4VdGl+mJXQ5InE4TSXcvA1tdTJ/lm7MYRGsm6flnr99+g+7cpcrzhd
- LSETmhSl7bUBbjsM6NDIlgoyd43yjq29M/Ile5nQUeD+bJfz8hJpL773989rMgWg+JNpQWCYAZS
- GNUW4utASNGAsJw==
-X-Developer-Key: i=jai.luthra@ideasonboard.com; a=openpgp;
- fpr=4DE0D818E5D575E8D45AAFC543DE91F9249A7145
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: bThmL38ie-edMV_p_-qSaEGgSzzuRRJC
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyMyBTYWx0ZWRfX3QpWHGpejhiR
+ DWjE21h6DStamgEUCvAKP6Kq2ft2UNX34VxB1XCh+maUed5OOzw/sNOcleSYEvPzBFD51LQupvT
+ jryQYVgBwjJE+I4sSMV9rbKZUaEF/gk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyMyBTYWx0ZWRfX83TTDR5aq+Qj
+ TIroqi47+LNQ1BRirJW2mTjj5bM7dZVLTAgJepN8g6gKJ5bssz65VwoIP6FE+jc8f6UO0TZb9IC
+ vQYK/xLpobTKW8wABaOUzDaz1CaEln8skBUUxBPNZ/8vzyqtpjGTGSgXTuf6V3N6unZ7b+REc1q
+ YotnXeFo5JEB4HPzvkCDF1AMysDd+dHkabGFXbGeOvcm/8UimR+xNc5Pf8W980wh8C/94BLEd4M
+ WTYB++1XcG06zu9oWgQ2VbHgYcqOLDfpxpC9654AvFVwV6Bmt8wyo1KnbnWaVpvMpLqkEwo8E4F
+ cd/OdE3phlAnKPzc21/mLFc4WghtWHJ6M8ICtGUnflnr4RWiVoKz9eXv97FIueKHopp2iaOrbnw
+ QTN/O/K3qn8IurL050FRvX7idX/msL5UjuNyDgnuEgE4sfX1TimWQbjE34Oevr/yFoSK5adkahN
+ KkuExRw8RlcNGHRryIQ==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b24d2b4 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=UV5bhbTNUGdSYW-q-x0A:9
+X-Proofpoint-GUID: TVDMYH5WiU2DW2fcOMyeO6uIJayMMf_b
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180023
 
-From: Naushir Patuck <naush@raspberrypi.com>
+In pseries DLPAR CPU add and remove paths, finds the logical CPU
+corresponding to each interrupt server by walking cpu_present_mask.
+Currently, the lookup starts from the beginning of the mask for every
+thread.
 
-Broadcom BCM2835 ISP driver is managed through the VCHIQ interface, so
-register it to the VCHIQ driver, similar to the audio and shared memory
-drivers.
+Avoid repeatedly searching from the beginning of cpu_present_mask.
+Remember the previously matched CPU and use it as the starting point
+for the next lookup. Use for_each_cpu_wrap() so that the entire
+cpu_present_mask is still searched if necessary.
 
-Signed-off-by: Naushir Patuck <naush@raspberrypi.com>
-Reviewed-by: Paul Elder <paul.elder@ideasonboard.com>
-Tested-by: Paul Elder <paul.elder@ideasonboard.com>
-Acked-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Signed-off-by: Jai Luthra <jai.luthra@ideasonboard.com>
+This reduces repeated traversal of cpu_present_mask while preserving
+the existing lookup semantics.
+
+Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
 ---
- drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c | 2 ++
- include/linux/raspberrypi/vchiq_arm.h                    | 1 +
- 2 files changed, 3 insertions(+)
+ arch/powerpc/platforms/pseries/hotplug-cpu.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c b/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
-index ec951ab19d67..f35b40bdd963 100644
---- a/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
-+++ b/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
-@@ -1415,6 +1415,7 @@ static int vchiq_probe(struct platform_device *pdev)
+diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+index 640f52b799ab..c9a35c10f4ab 100644
+--- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
++++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+@@ -300,6 +300,7 @@ static void pseries_remove_processor(struct device_node *np)
+ 	int len, nthreads, i;
+ 	const __be32 *intserv;
+ 	u32 thread;
++	int start_cpu = 0;
  
- 	mgmt->audio_dev = vchiq_device_register(&pdev->dev, "bcm2835-audio");
- 	mgmt->vcsm_cma_dev = vchiq_device_register(&pdev->dev, "vcsm-cma");
-+	mgmt->isp_dev = vchiq_device_register(&pdev->dev, "bcm2835-isp");
+ 	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
+ 	if (!intserv)
+@@ -310,9 +311,11 @@ static void pseries_remove_processor(struct device_node *np)
+ 	cpu_maps_update_begin();
+ 	for (i = 0; i < nthreads; i++) {
+ 		thread = be32_to_cpu(intserv[i]);
+-		for_each_present_cpu(cpu) {
++		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+ 			if (get_hard_smp_processor_id(cpu) != thread)
+ 				continue;
++
++			start_cpu = cpu + 1;
+ 			BUG_ON(cpu_online(cpu));
+ 			set_cpu_present(cpu, false);
+ 			set_hard_smp_processor_id(cpu, -1);
+@@ -334,6 +337,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
+ 	int len, nthreads, i;
+ 	const __be32 *intserv;
+ 	u32 thread;
++	int start_cpu = 0;
  
- 	return 0;
- }
-@@ -1423,6 +1424,7 @@ static void vchiq_remove(struct platform_device *pdev)
- {
- 	struct vchiq_drv_mgmt *mgmt = dev_get_drvdata(&pdev->dev);
+ 	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
+ 	if (!intserv)
+@@ -344,10 +348,11 @@ static int dlpar_offline_cpu(struct device_node *dn)
+ 	cpu_maps_update_begin();
+ 	for (i = 0; i < nthreads; i++) {
+ 		thread = be32_to_cpu(intserv[i]);
+-		for_each_present_cpu(cpu) {
++		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+ 			if (get_hard_smp_processor_id(cpu) != thread)
+ 				continue;
  
-+	vchiq_device_unregister(mgmt->isp_dev);
- 	vchiq_device_unregister(mgmt->vcsm_cma_dev);
- 	vchiq_device_unregister(mgmt->audio_dev);
- 	vchiq_debugfs_deinit();
-diff --git a/include/linux/raspberrypi/vchiq_arm.h b/include/linux/raspberrypi/vchiq_arm.h
-index d59837eaaa8c..ea1bd419e471 100644
---- a/include/linux/raspberrypi/vchiq_arm.h
-+++ b/include/linux/raspberrypi/vchiq_arm.h
-@@ -63,6 +63,7 @@ struct vchiq_drv_mgmt {
- 	 */
- 	struct vchiq_device *audio_dev;
- 	struct vchiq_device *vcsm_cma_dev;
-+	struct vchiq_device *isp_dev;
- };
++			start_cpu = cpu + 1;
+ 			if (!cpu_online(cpu))
+ 				break;
  
- struct user_service {
+@@ -390,6 +395,7 @@ static int dlpar_online_cpu(struct device_node *dn)
+ 	int len, nthreads, i;
+ 	const __be32 *intserv;
+ 	u32 thread;
++	int start_cpu = 0;
+ 
+ 	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
+ 	if (!intserv)
+@@ -400,10 +406,11 @@ static int dlpar_online_cpu(struct device_node *dn)
+ 	cpu_maps_update_begin();
+ 	for (i = 0; i < nthreads; i++) {
+ 		thread = be32_to_cpu(intserv[i]);
+-		for_each_present_cpu(cpu) {
++		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+ 			if (get_hard_smp_processor_id(cpu) != thread)
+ 				continue;
+ 
++			start_cpu = cpu + 1;
+ 			if (!topology_is_primary_thread(cpu)) {
+ 				if (cpu_smt_control != CPU_SMT_ENABLED)
+ 					break;
 
+base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
 -- 
-2.56.1
+2.52.0
 
