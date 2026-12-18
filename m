@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635535;
-	b=ZfXaLsxczJslbPw3XB6U/Z3M8Sqv3r9bUj88htp45TUmag0tsW00EVIL2/OldtJCYt/u
-	 A9aohvNc+Bs5wacuSmXJjHQyv2u1KDejXzHnK12ro9MUraIhh50skcpGZGlZYo1Uob7iG
-	 rBwbeHScuCYhvAEUFmiMi5BTHIIByENdGBO2gkq0AZnq3+nCVLDEmznjChkBqjor03t2F
-	 4nRxPEFBIOw3j0h0RkbWo+FWSv8yoaiWnN3PjqYF9ZQDKuZhjCLRmy8QD+O4Z0WqzIcqJ
-	 YthhhAsLzNhaU0OyAvaKOklK/mjw8FhTsMHljOTr1QUbiR2oOu4WVToRGQA1Nr/Wi4g==
+	t=1797635536;
+	b=OR0W6CrGovspwyCKyug5PKVzESSlwFhDS8Yxbb9dG3FO1WBNq1TwRKPvomELUz8r2o5H
+	 LStSfdVFVkQB6Q9Exy/abqeH7xXcLGFQiZNMQkUtXs6d1QnsbT9kCpIxB9Dv3/Qh/R5Xv
+	 wXajNaXwnJxSOlTozR0VhNEBNz06j5c/b0yYFy7CQ9Bqi+Z/fwE6LAwv0HJkP5EL/BspW
+	 zV9TkuemSycNl1k2Q781+QP5EOWaT9u8IzxyDdwe8/4t3L7HzwQGITUuw9ZR2hCxE0TcU
+	 K2YZO0Z1uJj/o+rWmlEhQBk5J4w76BmyRDfO/HhwlwwXweU1T+HgeWaEuDN69pVpRow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635536;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mJe5NSTiZ4xrQEFJowHJ3UJmfcbZ5YytUY5Tucs5VsQ=;
-	b=moOZpkvZNs8LzpeW99o4CEHxTbittK/+yPgxBEDSp7t4DXTQuGVp7NpoE16lbLIUBWgB
-	 OgQ8GvxuscUchXkpGkUT75oQybbG8EqZ2B8FZDMQaoKFQ9wulHzRSWpjeXuI3YbBmj3Ih
-	 ddWWUOoHWLqPNUT4FeSBL2ggpXEt4kZNF0VzGlPcqLoapVyLOFLS/rZE74GwsGpSryOAP
-	 CGqWkE+TJxyHwniIgwCrccJwKwDkOwM25w/dyMS3IQG6rbQOq8B1aem426dCTtEZgZzRh
-	 ood6UBtcphkEA4zBC6o1tFzHyQIGyDRHhG9oO2VVOv7HoG8Sh3PRaY6mIq1fj+mpptg==
+	bh=2vy0hAuOuCXW7SXva45QVyjMadwl3rY17mAXPApadt8=;
+	b=X1Oh2XrlSbUhakGXsBGw6Ie5yDT6wUItqC4NWPoVlQzsoeAfSKsDUOWkVpu9Pcrxxx43
+	 6OTiC88Y9Hwm3d3zQBJ1i+9lFFTvQfrtrWR/X+OdOggHJeVrNWfBovPBlLmrOCiSX6hCI
+	 yIyYjEBBz+B/HThTGg5TAy9IBrzTqS9HbmTwjoVn+2SHkU4LcoSfscuD/JdFbdpuslOds
+	 HEP8SoRtHX3hPnww9JOJaSm01AyqY0HTnBp6UGlKo9LuBfsLHoKywA890RtDQi/lXiVom
+	 9UP3MFS4KAN5MXWg4DCV4vXGzmsn0Q1SQYhGRRbSO64VfL9FIo3IAyJE0OnL8CY5sEA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bR/7wSXv";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhMinbsZ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0D8606A32D;
-	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B14606A69F;
+	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bR/7wSXv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhMinbsZ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635535;
-	b=uoKKTnYyA+nq33NBekDYYFvOSUbXvzyZyf9IxrcVT9Jobf7+UA0MgMacO7mw5vsr2Ttr
-	 JD77P37n9HIuI8NGGeHbGNgJz8WEb1TBFMUHsSRDKI1MSVXOs4tnHpGjKiQM7vxlg9/HB
-	 HCzZrrPJKFLbo4RCJ044OkLhfl8VuNmzWRAdHschfU1uyfgb1P4VY9gobffw6vJMAb/bn
-	 OVJl8aefPjW7GQOYoGkzHpUQuLF8anMvm1tFCAd13sCaYIRDQodUYObR4ePSDadwtHlb5
-	 XUkAzImk1bDh1WTl77VZX3QRTBICLRT92H4Wks2hBzJtMVRVmYrNnXDopU6CEP8baFw==
+	t=1797635536;
+	b=COio3bP0gYPgKls0QyNAFmrI9tvn3jAhsEoMZSpECQVpp389pJ6YwcntZ5BgKCGrbajI
+	 77hsq4pWDJbO3OWX0QCkoNr9EAjOpfSAa5P1xYSq9Fgoo+WIPNhbSn+ZS3qlRAz64wqM9
+	 I3U59ZN4gb9PbrSb1RMV2G7ddN1ni5pQMV46dMpf+c9dnnDWghaVzdLqoFs1X7e0TxX18
+	 nqhHcFN+bT/oLNV57xYD3kCTH0/3vz/tm3+Wo3fVDBqt0ZDFkK8R83krrhRpuwSxD+M4a
+	 /4tpPHGAVJu2mWWCsVAVrA6zdf+PFh5KYdN4AxTAfEZEBwi7NoABoUdcng8KerIOYWg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635535;
+	c=relaxed/relaxed; t=1797635536;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mJe5NSTiZ4xrQEFJowHJ3UJmfcbZ5YytUY5Tucs5VsQ=;
-	b=AhUiGuGQouEQcEzhA8wsINMoWsDP0rwTgALYc0MClRoWXHL8HZW0RwTWrLY9r44xNp2v
-	 5BzcvsVU+SjOYqVBMwRlXv708G/e+HoBW7LlY1iliPHwbjDX/kqOL8CPQy5XbAut0SEUK
-	 nwBfAbG3TW6j4PouKzwTFffpnX9mfHXtgJKhC9uJPRv+ps3li6X2ZBo9W3uNSZEDMvSwr
-	 UnIb76JngDUHGMgfy2m8jDJvS+uW7ocWljOdzAE6w5CIuYBMAU7jIOQ2LOv8SW3kt6fOx
-	 UK9Av/W+HMn4MtPpNJ3dreUThN2tPhsMaB4vRIhGepqkJ1R8z8KZaZqQ9z79g/dtgxA==
+	bh=2vy0hAuOuCXW7SXva45QVyjMadwl3rY17mAXPApadt8=;
+	b=KonT3HOWCsruU836fXXf0Y8xr1v+ZHK4HX9Bztxu5Z9pr6ByRiwZArV2KSkGcjh5GGXN
+	 /FPS9MLTuPjTfPXsO3nRtZ1rClv6XSxKaKCQE9hFrqqZTBqn6ac5Zxuhq5LtmeIxxxp2X
+	 GGnTox2VFJgtE1BCA64zKGxzDz7GJvTlwTyD0EqJJppXkminCVOyUUcU3QP5X93dwlXG5
+	 Y2MercDCorLADiUZCs7uMqLGHuVAkrwjdUnvB6xCCok2mxJIO8LNA4C00H/qdQq/SqwMC
+	 REdHAcyz4GCaKAwGoQtgPAwoxCnlOkltSJ0cCJ0C5Oe9gNTmsEFh6bmMO5AKRQHpc9w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 523071F000DA;
-	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 95E671F000DE;
+	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635535;
-	bh=mJe5NSTiZ4xrQEFJowHJ3UJmfcbZ5YytUY5Tucs5VsQ=;
+	s=k20260515; t=1797635536;
+	bh=2vy0hAuOuCXW7SXva45QVyjMadwl3rY17mAXPApadt8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bR/7wSXvwQ5NEK9wMotZZLBwnpSafInqYqihHzSO9sk5QIp4vrMtmxbjvyYgv0Hr2
-	 sdohzOqX6/721SuC5yBvmTp7SMSGtPAQpv4Dp6rOB6S6NOXgC1x1+SRdCK7ARHO3nF
-	 ptasNZSP/57ZGsDnDpAZyMP52nOTg/i0J16Tb9cl12cUtzQ2efsmGUf9YLDbyKBCo5
-	 HX+EeH1sS2Jgs8oNFos3WZNLc9DSPcQtFBWv9/DXFTJYZOKIL6oEzN1iQnjrNjLx4J
-	 q3NxiHlaHHxRP6tGtZE1jXXtoloozyA1w4Ey6GeECAcyoEdGbI0rSZtn9czKoocF8N
-	 tLCXC3ul/CHZw==
+	b=jhMinbsZIWfSfu88bXP/U4w/5TeyS4HQ8MV1hj+br/kAOxp2ht5ETDTfoWTiYZZh/
+	 nibFKFvj4sVLKFk1Nb5ABnoOvghdung2I4et1Xltl8Jtj+GPDUzDQdk6m7qrD59IUu
+	 xzVbQfoFk+RaJwBcH3IqNmwQi8bcCkP40YaS6vjgJ++1CXWZWZ9T/0/OV0M9l3pqWc
+	 /9bi+ICxrjM5RECoH23feRqUx/dagw0P+dgJbTgvJMOOmju+1Y5coc21Ze2wnGfcTi
+	 vLt3rqVxRf91hYdagoI5S7x4Yf+kaOFmFzkpgB62ueaxso/90LTd/+yG5WMsgkEX+7
+	 VJiD2Z68YnHeA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D386055536;
-	Fri, 18 Dec 2026 23:12:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D418B5554B;
+	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:27 +0200
-Subject: [PATCH v16 01/70] drm/msm/a5xx: power the GPU down again when its
- resume fails
+Date: Sat, 19 Dec 2026 01:11:31 +0200
+Subject: [PATCH v16 05/70] regulator: core: drop the supply event
+ forwarding when registration fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-1-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-5-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1431;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1476;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=oFtuHONseb+vHmrkAFdIPbuEjp3kM+17AGiNZ4TieN8=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2kmX7FdJzBxBQv1N6lNAn2/LWASv75R3R2D
- uzV9V/uWeKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pAAKCRCLPIo+Aiko
- 1Qt5CACJdh+eF9szepobQ7DaLYz5PDgvFD6ZbdkW3Y0Ct7bnHe7fEnz0QY/1UMH/2xnJth4n5y4
- gdgHR3HcnEsuILPyTjkXqzaRh/uCF9qGw6iYLf/64uchRvDg+uAfAZHDnPAU7DzzTjavRftlM8q
- iUDhfIpqsNIuLbDkWTZCfd0NVufZXqUe2dzjMk1UyadeohSjdDhVNKYkQKsEe+c0d+8E+Pae0ca
- /K74eqjpBcEdv0eLqBl3NglgdAyNOYm9poyT6LIQeeZqsPX/HX1dz1wPS4X/sVmJs3JX3Wf/Fsh
- s6xdSdPWLPE1M5c1UG7puwK+gCS4nekZTbPieaXjm6fqwsoA
+ bh=uWyssFfwPyE4ZNyjTAcmA/vwmbpaafpkMM3D2c5JCvI=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2mPvKlhTawFGp86wAph+fmKDzCZXB+lfLZB
+ n64A3vlpfuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pgAKCRCLPIo+Aiko
+ 1ULLB/9dIfDS1Wokd2J+S2cTbZOa53xGP7kMxaGkWRDNXt3J3fop9u+/woRiMI/G0p+r/lkGSTy
+ +DmjBIB1M0Chv6ywz9v/QnAPT3+Z+C6ynNoTkM3Wnxfmco1qJfhW7IBjhBrbwQ59W8Ov1fvtIXl
+ u2WO8ez5MbEoWT/2TZeBjgaQ4V+A8yDgvp0qNkFGH4qnnjkwm0ngUtyNxkk9/wlSv9cmevMaVgT
+ AgmusLpja5B/YMtXwyD0kJYAJMEtwasvHfTwDv3PLFvyk9twtubki9swpkzQWDaCE/nkAG1JupA
+ IEt96QU22SOa8j2JR+izzyOXLJGUCzHRw52BQX4TOwCP7qcj
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,49 +137,38 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-When the RBCCU or SP power domain does not come up, a5xx_pm_resume()
-returns an error with the core clocks and regulators still on. The
-runtime PM core then considers the GPU suspended and never calls the
-suspend callback, so they stay on for good.
+A regulator that needs its supply to set its constraints, such as one
+in bypass, resolves the supply early in regulator_register(), which
+also registers its event forwarding notifier on the supply. If setting
+the constraints then fails, the error path puts the supply but leaves
+the notifier on the supply's chain, and frees the regulator with it.
 
-Undo msm_gpu_pm_resume() on these errors.
+The chain then points into freed memory. The next regulator allocated
+at the same address and supplied by the same regulator - typically the
+dummy one - finds its notifier "already registered" and fails with
+-EEXIST, along with a warning from notifier_chain_register(); any
+forwarded event would touch the freed regulator.
 
-Fixes: 2401a0084614 ("drm/msm: gpu: Add support for the GPMU")
+Unregister the event forwarding before putting the supply.
+
+Fixes: 433e294c3c5b ("regulator: core: forward undervoltage events downstream by default")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/adreno/a5xx_gpu.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/regulator/core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-index 05a5f787d2aa..647628cc772e 100644
---- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-@@ -1412,16 +1412,23 @@ static int a5xx_pm_resume(struct msm_gpu *gpu)
- 		DRM_ERROR("%s: timeout waiting for RBCCU GDSC enable: %X\n",
- 			gpu->name,
- 			gpu_read(gpu, REG_A5XX_GPMU_RBCCU_PWR_CLK_STATUS));
--		return ret;
-+		goto err_suspend;
- 	}
- 
- 	/* Turn on the SP domain */
- 	gpu_write(gpu, REG_A5XX_GPMU_SP_POWER_CNTL, 0x778000);
- 	ret = spin_usecs(gpu, 20, REG_A5XX_GPMU_SP_PWR_CLK_STATUS,
- 		(1 << 20), (1 << 20));
--	if (ret)
-+	if (ret) {
- 		DRM_ERROR("%s: timeout waiting for SP GDSC enable\n",
- 			gpu->name);
-+		goto err_suspend;
-+	}
-+
-+	return 0;
-+
-+err_suspend:
-+	msm_gpu_pm_suspend(gpu);
- 
- 	return ret;
- }
+diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
+index 8b734c2d9c84..d65b75c48006 100644
+--- a/drivers/regulator/core.c
++++ b/drivers/regulator/core.c
+@@ -6392,6 +6392,7 @@ regulator_register(struct device *dev,
+ 	regulator_remove_coupling(rdev);
+ 	mutex_unlock(&regulator_list_mutex);
+ wash:
++	unregister_regulator_event_forwarding(rdev);
+ 	regulator_put(rdev->supply);
+ 	kfree(rdev->coupling_desc.coupled_rdevs);
+ 	mutex_lock(&regulator_list_mutex);
 
 -- 
 2.47.3
