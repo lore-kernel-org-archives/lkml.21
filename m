@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598404;
-	b=BzRr+gIJr1djX/P/ctEle8l2JmqU4osgg5p+LbcsNSVEnbg+rRzo/1UQBQz+a9jeDJb0
-	 Dxei76ME2OjCiMYfsViAH0rQyw3kUJQRSX2LGo6Y4zlhRSqKzVAHaTbPZdh59GU6251qZ
-	 7yG1IzvOsvmGt715QaHDfkf/sK/QweWQCkRtjvFx6/8N41YqYwnHBDjHbs7cA6sRCBvBw
-	 g+Kg6e5cBVPEh5166Qw0U5cD4c5tLiEORwqJ4i4IMz2Iaczt85oPCMYvTxcG8KcQR3sam
-	 FqH67UyPQ68AOhm5LCVf6FEL/0EWhld0oTl0O8WcovvJY2S0L2IMzRHVfLwF/wnu+Fg==
+	t=1797598410;
+	b=XtcLEwwLBQv8keeX6Bxj7vMth+GZKsG06NV2QnN54N3TMEYPbij8SuR5VneMMqsNWg7I
+	 u/HG2K3G/fhxgQ3CTaq06qiKJUyNMnsdU4MtWgeiAde4CZsnzozERl6s5VNkREu5tP0we
+	 Pzxj8/6ntWDeFki332bpcYQNFzZH/njsyogSI5Vsa/uf0PcNiO9mphKfXnUKvilSMzmVu
+	 efXH9ooH/zQezriHaYKw/6Bh+DCgg5xv0QFcjMqmLlIgRYaKVXrbywMD0OaNlPjPr24+/
+	 rs/Q7rQLaiTNa1VTShVsfMohBlG6vVN3rOCa8paHYHaeVXxXEdNHrJ3Gj2UfyZPWpMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598410;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gi47R1H47ErYxULOoDmn1aYeOX6agEr35lc9844SQ/g=;
-	b=CmpHmX0oo/j+6b+xz6NgDy13Uipo33u/7j0cfQVEbTsipgf6tjKaZi8Ir5CfYl9h4zoA
-	 VBcYBjK5lY+nWi7EigyfpJyVVobGoFrpY7jlfEOxPDRKLVLaBkc6PpYsEiH5CWHcIptqC
-	 NCvZLfoKa895pgUVhpnNmZsHsk0TfJ1uOgkD8ujrKjJ9KJ3Ed8kxkYfTddedwbi727kgn
-	 CgP87K1oveQJpC5KqtDDEY44mfixwhWXPAvb6MlV59bYD9obOd6a7HYtdOtOohZrAQ2JS
-	 AFojEvdcLPxm9mBT5IWXFFwN6eCe+8d204YccnUkR+cenkU13Ey+ZxHlGrcqQZJ0WVA==
+	bh=eH1i1L89e08Uz2bY/izWRRLsir5ZrsNPgskgmcca2ZI=;
+	b=eFTSJalhVlXGmLOv2+fcv85/spL07wvxX3da4YSve2pATgYUizmYzYFHT7ezjmelVnYF
+	 gGsGQBj2WHG7AOJ6vZY3zmfwi0CwHvCaGnDGIbuqr2JdbA8A4WxvZECFXzkcqcUfAeOqy
+	 1SDMSj1+bY+HFugTbi+fISNlldVy0kXxxEFgKZLdZHkADujYeH2LSD7DuwoprpoxUMtVQ
+	 DAnvrUcliVOC17mf9KU5VjfjvxbDf+OkWzHBYWqW0IDmgrjYVHfUm623t1kWkE3buiSOb
+	 T0vnrBewIq8tLrgHI7AsoD4A7Vw4XNLQjjeWTlxIPWXrvqYI5Wr7xl/VtLbmdVMxAlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4hioUV0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBWawTcW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50DCE606A6B9;
-	Fri, 18 Dec 2026 12:53:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AB4D60A261A;
+	Fri, 18 Dec 2026 12:53:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4hioUV0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4FC1F000DD;
-	Fri, 18 Dec 2026 12:53:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBWawTcW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07F21F000DB;
+	Fri, 18 Dec 2026 12:53:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598404;
-	bh=gi47R1H47ErYxULOoDmn1aYeOX6agEr35lc9844SQ/g=;
+	s=k20260515; t=1797598410;
+	bh=eH1i1L89e08Uz2bY/izWRRLsir5ZrsNPgskgmcca2ZI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I4hioUV0Dpj9JXF9NWjkwVs4lrIGhVhl4lPOmvhUkrCY/gqVM1+tR8PYRDENvByxP
-	 oKwOys16qUq2Y+UoeZn8EG1aFyNYOdgMe8OC1xQjwWX9LlISxxa3T0ybR547sQOCML
-	 oyrc6cPUaiPLo53RzB6w8kIZDxqudt1iIvvCwvn4IC7M/3Nd10/5fAI6b4+M7SEbHJ
-	 555fDLmGUZnS3+rR3rp351LizAd6wzm/ltAtPr5DTMtC/IRTuZCtnQzLM3yIU48Pg7
-	 KdWkT1cjYEXtN0Ux/+Dc+5VdIxOedYfKx/pFTpmDuFAjwvrE1UsjpqmW+RKWGpHGY3
-	 1RvdYxtYztnlw==
+	b=EBWawTcWSmnn+fOBKXW4Q4uzJMzJFDtI8rHKFkEy4ynzmRRydpn1N8VnT3lt0kbSr
+	 V1g3InCdZ8C7S69Wr4JSbCBQ4Kof2h6LPbbvB5LBGfhzIscDcrtTxxROBCHuPOuFel
+	 /02ESAl2J54yOHmTGecoCEhV1IU/r4gMlt69pWf/Q8UtsjUu992BcsiucNUBxhI9Xe
+	 D+EPTGgkW8lgDrnQ17euN2gutNo5OEwzGMMJyqXClp4QG59qAV9fcOf79dJDXoA/H/
+	 0iYwR2mbBKJm7WE2pX3wVqrhv28yWJCFAJ/XwtmCmiZJk1jQJ5cvSoNqzWLf9t1OUG
+	 TdayvtUMono8A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 6.12.y] mm/damon/core: do not update stat for core filter rejecting region
-Date: Fri, 18 Dec 2026 07:52:39 -0500
-Message-ID: <2026-12-17-1-daily-reply-0021@kernel.org>
+	Kuba Piecuch <jpiecuch@google.com>,
+	Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.12.y] sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling
+Date: Fri, 18 Dec 2026 07:52:44 -0500
+Message-ID: <2026-12-17-1-daily-reply-0026@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216150746.108099-1-sj@kernel.org>
-References: <20261216150746.108099-1-sj@kernel.org>
+In-Reply-To: <20261217164304.911435-1-jpiecuch@google.com>
+References: <20261217164304.911435-1-jpiecuch@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,10 +67,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.12.y] mm/damon/core: do not update stat for core filter rejecting region
+> [PATCH 6.12.y] sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling
 
-Queued for 6.12, thanks. I added the upstream commit line; the mail only
-carries the cherry-pick line.
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
