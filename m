@@ -1,94 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797612584;
-	b=mb6HZJydMH3pmHAm0y92sR/5hw0vEfxSyqY7ZjtF/ocAZGrmKTfocUJ/3VOlFZgbyIBM
-	 MNqL5qfH2xga61R1AhBX2U0jvQtxw+7W/ahtpyjyzjKUHz8JxhRGi/LZ1DB4WEMf19Oji
-	 eXQKpAayrGxG6RtRNAf4x8qiLPwaL8FOfohAo28FBwjvH19GkAu/5h2n0xMf/RSMgBfpF
-	 PCcpQgoxrxpCP4vtN18MfhI8B2LdL/DifTwmqKxAWemU1pb0JfsdlcH01tu9TBh+PrC8M
-	 URPIch9KesLGyVUrXgi/fSmfCxTraMhUcUIDXhYRkczk/Yz6iPNXQ79+s8OEw7RFllA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612584;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BX6aIj7QnHrM/scdC8ZmsOR+XjGXQRA6OgJMQJEMcnc=;
-	b=F3LviZG1d9ZOHqfiv1T/CXaEO0J1iyjnJF8EEjVK3uxm5fVZb95M91oaJl3tqYnBMSAy
-	 hW4P2PoddY9vSQZHIirvJDz9NwQzWVpjv3YfW9zlVYt315zROSF7tNHYWiDm3Y7ADLSPz
-	 abVXdZ3j9n3aacArDjQ+jCyYO2m5C6FtEPX9nldJwcIZLE72j9ShlzHFvSMovGCHxtNTV
-	 bDs9JINHda5mYBrxycWR5uIfvzUbyjgHHfI8/aHXOzOIZLTsA+D8hWnD2+0Jx8te9WV20
-	 r1L/q9zy+nht+rGYWkbhQ7jbU4bDn1jM2bKBV5rt2bGfWnLzx8LVIBN2q0gS38q4a6g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=O0g5MoFY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.43
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013043.outbound.protection.outlook.com [40.107.162.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797612594;
+	b=hHuiQ6CQsBeEDsdvHXA1B4UTkvBY1+u3U0JS2aIhG82aOSQCRFGHHAYAbjw5ZHm0v7WE
+	 kyyN/mYAwYCoKwfBQxTbtvvu4x0QuGq7uf8gLknuzcGlK6fjfvqejtoG3EsO35R5Fv189
+	 GUhNbtSFwbmLVL6k6kmf3SLLfYXLz/PK1DPPDRp0Mr7kbwrJiOZqBzFJfLxsks4fUnEot
+	 jP3qoz3rneKDp2o/YS2NK/EqBitZS8kC5Z7l6BM7rPZX6N9InIW0gRqmA2k6g671915bJ
+	 71UAQT8MXERhk+2dNzYNp4tTp+DJiQfmEF84xAeu0TMY+5cWtCm2Y0ANampJ+eGyZVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612594;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=PF2wsw8kfE2Jh0fTSuZMn9rslOIU5N3yMxYs/Au0V4g=;
+	b=ZNKKy+AqfNB1cAurEd2zL8havW7J2JXFJFX6N7PP27rfZG56uJFRGG0TaSz0RRwTc8A1
+	 /YFGeA3eN+wgeKo/jGY97RRLwxVuozHhTjl5q14IvMX1o6ML3VEY5RMoP7kbq1zUF3JaB
+	 f7SBlt0VLkU9ncycZpfUfkUpPLNtp7J6GV3gnknrOLph8jlqqTe21yhN2bBvlSmpHBj7/
+	 mFcAH+5w44EIRxKcnB+x1hBkdNApBxpA5mNLnN5KdKxkM28KYQrxpTgdLojv66j0eivVN
+	 NjOOAxuF+zXlKtd4TF0U40J/ExX6uXA6wUqrRAWVRR40Nin0LogzUMzseu4YwgBRALQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="IrvNc/xg";
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD20606A332
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FD20606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD73606A69F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:49:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD73606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=O0g5MoFY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MTevvs9t2QyHNNLNsmHNs8zxD1dSbsK5tihf2rMo5Jy4vQ0cwItC0JTKM8dpJs3RMB4Yg8sXRrTRv6CQtcee1M0iSgl5PO8i6CNUT7RcwTNoahGKWTniCBCRVnZfaWFnDbiUmoLb1YMzXK6NuXprK56xH453zSyYwyfJICmMmZ4+XQlLHKStsYcvOekY5uA9pk9J7BrioesIG1RxEfXPhBQ0lpY5Cm3aWjKaMevt5MHAuis7tuE4JIliYl5r9bFMj0h8Tv9RRAFaZZxtC2Xr3Zmgmve1vY9S6DKxv+wyyZ2u4qFESZuiwxpNiD1Lcf5O6kjiihzCRHHj0l3CoV8mDA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BX6aIj7QnHrM/scdC8ZmsOR+XjGXQRA6OgJMQJEMcnc=;
- b=PNfZgZUpzaaehc0ggOlkV1rYuMYzeUPFPZLWwDAEHi6XCNHumj01HH5AndGcGZoKtTn97aQd637aCWKEdXCcWTJ62hyv52zEQNludF82Qp4uQZCUrGDjl1CqR2ELpAfAjFYo45+3cbsZ57THje7O45KZcYSoqDYFh1KWI5nE6vH/pbxvRUxo16hLzCbS2nzFRQL53RIHTBKmkA6/tous7kME4RlkRnvNf9no06yKVObWdWLBLgkAUbx6kA69XWszcxalF5Ax5TnjT6gL+fkbFm0Z/R5yr/MdTrqr2jsFJs5O6NuY8DikbiXbIYwykuzkHnKCnuh+e6GnQTGIfnNy0g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BX6aIj7QnHrM/scdC8ZmsOR+XjGXQRA6OgJMQJEMcnc=;
- b=O0g5MoFY4+HQBiawfVJUH2WxsWvmzGCgEQM7aLf5l7y+LP/mAt3M/kG1R/w+t9GwYdBCufBwVgXATvnCnn8YIzGB6F9WRDtJUi8d9Gst6UKzeS7HySGP2tJKfypnaOznCXoIOtzvoFm5v0GGVHAZRdUVH5YbDrZxUFAMMJdxi6IUnrP6LA3GGyWoIilwZNercSVqL0Z8hNHkzD35O+xSdlv5Qa8A+Gu+ckK6XDgdvdftqF6J5A/HuqgmXn9MpzcRJql1zqtDOc5+fq5U1IKh3YSP0J4rt3GnrMUNQVn8ezIhHlAlSYc3Tt5rnXv6UVpqGxFbXbNICXK4hFWQmNIX7A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM8PR04MB7809.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 16:49:41 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 16:49:41 +0000
-Date: Fri, 18 Dec 2026 11:49:33 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Lakshay Piplani <lakshay.piplani@nxp.com>
-Cc: linux-kernel@vger.kernel.org, linux-i3c@lists.infradead.org,
-	alexandre.belloni@bootlin.com, broonie@kernel.org,
-	mfd@lists.linux.dev, lee@kernel.org, Frank.Li@nxp.com,
-	lgirdwood@gmail.com, vikash.bansal@nxp.com, priyanka.jain@nxp.com,
-	aman.kumarpandey@nxp.com
-Subject: Re: [PATCH v24 07/11] i3c: hub: Describe downstream ENTDAA devices
- to the parent
-Message-ID: <ayVkHefpOu3PTeiv@lizhi-Precision-Tower-5810>
-References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
- <20261218065004.3915317-8-lakshay.piplani@nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218065004.3915317-8-lakshay.piplani@nxp.com>
-X-ClientProxiedBy: PH7P221CA0037.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:33c::9) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=IrvNc/xg
+Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	by cmsmtp with ESMTPS
+	id eYV9x9oE1V16Ieb9VxLrq8; Fri, 18 Dec 2026 16:49:53 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id eb9UxYJYCdTimeb9VxwJu7; Fri, 18 Dec 2026 16:49:53 +0000
+X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b256431
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=z4Ol0WpqZPffjaY-HsUA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=PF2wsw8kfE2Jh0fTSuZMn9rslOIU5N3yMxYs/Au0V4g=; b=IrvNc/xgR/cX
+	R5Ok2wNr0b8MReuQixQ7zfhmPB8lhphjpTcq/opbwc16LLc3/Oo7wnI1E3i7zeUsMxivsPJ5gPBJX
+	emEelwgfzFuw1iaYNmigp5epJ+8Ohf2+4Wzc3/EwRvqZlVxFz9fxA70QZNTco320fzSLgA7S8qC7W
+	jvBzvamO2lRRfgqyYibJ/MklmC7Fak8ffe2rsF9fiROJYqg4JFVGqULGR9ZE5TKBJrTaRc2dN5ut1
+	+txiT28chq+S3PBBcx1/XRjQS2n35/6hFNMeI2Nj7hO4rpUngSjpBjRSd4rDWrV2PMC8NpBK5UzLv
+	L8yrtYeP6khtFPmFFBDzSw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33924)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xeb9U-00000000ifD-21fJ;
+	Fri, 18 Dec 2026 22:19:52 +0530
+Message-ID: <987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
+Date: Fri, 18 Dec 2026 08:49:50 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,151 +75,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM8PR04MB7809:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: a718fa3b-0c3d-4d52-822e-8a64c1211394
-request-id: ce8c0235-bf69-4d4e-f893-08df5d26e95f
-X-MS-Office365-Filtering-Correlation-Id: ce8c0235-bf69-4d4e-f893-08df5d26e95f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|19092799006|1800799024|376014|11063799006|56012099006|5023799004|4143699003|261009223027099003|22082099003|18002099003|261028144727099003|261021123027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Lq58Q3VXkqnTNuMYjR0eZpvmy0wwFuZSJhGkcswLvqQoQTzt+9u2doOBxeZ0F0P4P1LaLDQUV2diUve700tht+mxRrsSoN8NVt/eNG1mWcOG2f312wz3xtDvo0KmAGt1IWWLii30tX/bqii6lt0kN1r4eZJpDFxxtT/GFlZ5ctyr0ciVBmvh3mtTVcpdnpYF66EnahQTqFoNA71egkgSR77nI31jRAIM+zwJuvUeQnoOiEG7egtoHzPqM86PUW4Ner45KSMo1Oi7qvK6Pti/B0/g65obmAn/JxiQO84oq2cR/mJg2giKFzszYKcMoR/rgb5mU+NcIZjZp4y//gaBEMAviVUXlS0oWmj2ojV+T8h2XS1EdxTGBu9UdOxo1/agVnhJrwDi4+hbc732FzPKlNLp+kElBJE/iyHd4RHxBERhw1Yvxjo/kEQj3CyHy+mn7cLx4hb2HHCvIn7NXUqU3asuNqGcq6Ffao4rcAiRp+Fm6nK6sbkwBeoX5WVVXHbNmFkxO37+bkiR5018ycwkzE1UdNykBQWAoE2SE6vIq8lcCCoX3pCtmzAFDKbqmqEIRZcm2xfb1zN9+wuj+sfeffQ/GwRQJ9R3xCOQ+dMVN0mNHNDlnfn+n26suX4oex6gNdPXQozm1s4Ics9DBCnU4FpuXY2oCmAoT1lZ+x0inpg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(19092799006)(1800799024)(376014)(11063799006)(56012099006)(5023799004)(4143699003)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(261021123027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xXBDx/rEfF+ZZ+hoJIGjbz+VO1Q78yYvWeOc7dmxoOsFLvZMe/ExsoI0P5Zu?=
- =?us-ascii?Q?gBVPTyyNjE07eZfnYe3KuJdvrMuI1Y25M6HTlbSpEY2+V8naPc2AHOe38ccA?=
- =?us-ascii?Q?orfBzY5LhckkiPAsfyOmVBjv6IWS1KNvMpsTrIV7qVJWBPsH3BefD8qIhT4F?=
- =?us-ascii?Q?jMTQ60FfSHfRrCDg/rLbavZ9DSTttjdnXQNHkizW7JoV+zvJQoY1KpxtJUXy?=
- =?us-ascii?Q?mFfkUZFN219xDfdgfp1hB8aKpBM7YHHKNXas490W1oe3SgFll7MVwwFSM5bq?=
- =?us-ascii?Q?Gdoai3i0WnRczMuQczJTGIZBq7Vs9P5SGZ2D23OZ0aU6s+yztYmSXqW0284q?=
- =?us-ascii?Q?8yhACldTWe1KZerQCi09WwbrL0ExF9qGKv2uQEhZodTBVdYrCmcR+J96X8ez?=
- =?us-ascii?Q?udNWfIQ0TKblDdX0q27P/Ts2NzrbSZ5oTauRKSXwirhVO1P+80tCVAY+9FpA?=
- =?us-ascii?Q?HhoxMfiYmjQC5x+UdmokiRaspu/7lkS0rM4lFHvjtU+KpeSZL15AdX24wkG6?=
- =?us-ascii?Q?Eezbfoe+y87NRX5YPwS0cNKN8C6iaDvAg/MFIvkQJZJsi0EbVZ+/BdciIhVY?=
- =?us-ascii?Q?1+hvdllT9DgCp3hH2kBLmxgshZXzgPpwfn1vxWPrYzE/R6zKdXsmomxhalOb?=
- =?us-ascii?Q?sdBucQFvWSUfYUUWIKELPZSNJW3KJ+VLBUBoBhEyKVkEODkSmM+RpGPVk4J5?=
- =?us-ascii?Q?sbVFy04VxngjW6tIjiOnVjzb+Yib0aoYpW3eoWZnTGak71o7z9iNtQcIJLoZ?=
- =?us-ascii?Q?QF0fqeakxPgDWafoZIr2kZNSSr9fzjIdlj3FdvDkV41S3kvOHJ8/EGtTRTIR?=
- =?us-ascii?Q?A7rcKiuNSlhrGQaocbxjxdn7MMwfLiR/60Ga7SMlOr2i3cKz5UGpzQS87D8j?=
- =?us-ascii?Q?c+MBOG/k4PMYq9y9xr9z69w8RusgIJbIXLkm6vJr2ftnj2Tts6vUmseGDIrU?=
- =?us-ascii?Q?gHzhgQ07XYiTY0tzqMuxZbxEVVEnisxUMvSQgZIbeGgDmFYaIHy9698wIkcv?=
- =?us-ascii?Q?j/+5OzW1sGHvcGMr2Apib0hK02uHb8cHaNA8r/R/Wy7PEvKSnWZdaH9n/b+I?=
- =?us-ascii?Q?nDQMPKvGIvEq4hrWiTGopGmktxcc8F7nWuks5Bt4bVaTyPlLN2kTdl8W/Wro?=
- =?us-ascii?Q?nQLjr04bsICDHc3YyoC5oeIl+wHszlaJ7N2EinlUqCv5BU+PLWQBM+QbRNjR?=
- =?us-ascii?Q?OEnrLLtCG/ZWIBpODiN46/CBLktgSBMthC1B+PUumsk1xAYY28uMbao+dXKh?=
- =?us-ascii?Q?gnueMuQVVP23N8407/73P6xFiRF+sXgxLWzS9j/liyMciMTSm/AuTxHgkRDB?=
- =?us-ascii?Q?AOUN4DM5/aPTo4KAica8euTqOzXmNF5/Ucia5Ias9IlFwUg4BGG/nBC3UyWS?=
- =?us-ascii?Q?pfCylmxI9SggbSrSxuobXSsei1q4yxKZrQNAbI96uf/dflteFJs3OGjPWxJR?=
- =?us-ascii?Q?LkDSxEsKI02N0fyj90QP+oih6HYDzcjsfPDZLuqIh4lX3ANGrPN1rESOPAyk?=
- =?us-ascii?Q?rT9a+wH1nnK7NcEccdhqQ0vEI6ZpgjV2UEZOYKccElqgsgnZUKsjtiVlHuBK?=
- =?us-ascii?Q?FT3RZZe9Tof8Mtk5N50kq+4LqYyfceCGifoy5yV7IW3yQFpBTe9yWhh3wC21?=
- =?us-ascii?Q?yrNy2WNby0AW36Qe3ErW3MZayN1tk0yUWUdYqCGDETEPNs3FB+D7ihEiKcBz?=
- =?us-ascii?Q?Z8/IUqrwiRQENmoNDYDsQOUVvUXvdsojPEOE8W65gpprXVDDNtb2KsGTiznh?=
- =?us-ascii?Q?/CNsxgG/6SfB4Rvl+c7y5KnWFFgtz6ZwEpRnrRf4RCN0nf2ajXnN?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ce8c0235-bf69-4d4e-f893-08df5d26e95f
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:49:41.6390
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kyvvSapKcD1crWYxLQgzUYqvaPPDrOhIhulqLbkxBFzt+Ko0l46wv8f4C9VAVUH604MJ/UV+Y1o+vbflMza3E1OfVKctt5PQb7pQ1KVN3pet0LKEZlneRrZ/IcTPOKjX
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7809
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] hwmon: consumer interface
+To: Andreas Kemnade <andreas@kemnade.info>
+Cc: Michiel van Beers <michielvanbeers@gmail.com>,
+ Pablo Mazzini <pmazzini@gmail.com>, hrdl <git@hrdl.eu>, antoine@ayakael.net,
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
+ Jonathan Cameron <jic23@kernel.org>
+References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xeb9U-00000000ifD-21fJ
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:33924
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 8
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfOHLr6Umh0Sy/BhT4YtJLgUF5qjgp8vLszrCpMkZZe3wt6WuBJmY568Extz1nmjoyCQ6m5USMMG2NdWCLsegx+2krgHMnUlKyPmUFoODGfJojAr2PJ3f
+ Md9Xg8MkINraOtZUhFVvnb2KpFQlWY15nXsXYmJVviFDCh4QEUEwLiTF7E7VS2RtBpwHtWhNgmOTzXR8Jj6LbZCZ0YCiBR/BuezqsOpclOStF74xdB9MRZRm
 
-On Fri, Dec 18, 2026 at 12:20:00PM +0530, Lakshay Piplani wrote:
-> An ENTDAA device behind a hub is discovered and registered by the physical
-> parent controller, because i3c_hub_do_daa() forwards discovery there. Its
-> firmware node, however, is a child of a target-port bus, not of the parent
-> controller, so the parent never parses it. The parent therefore cannot
-> match the PID it reads during discovery, cannot apply the requested
-> "assigned-address" with SETNEWDA when that address is available, and
-> cannot associate the firmware node with the device it creates.
->
-> Describe those devices to the parent with
-> i3c_master_add_entdaa_boardinfo_locked(), from the same Device Tree scan
-> that reserves the other downstream addresses, so the parent recognizes the
-> device it is about to discover.
->
-> The description belongs to the parent and is kept for its whole lifetime.
-> It survives a later node in the scan failing and the hub being unbound, and
-> a subsequent probe of the same topology finds it by firmware node and
-> reuses it, which makes a partially failed scan and a rebind safe to retry.
->
-> A device the parent discovered before the hub was probed is already
-> registered without this description. Rediscovering it restores PID matching
-> and the preferred address, but not the firmware node, since only
-> i3c_master_register_new_i3c_devs() associates one, when it creates the
-> device. Probing the hub before the downstream buses are reachable, the
-> normal case, avoids this.
->
-> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-> ---
+Hi Andreas,
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+On 12/18/26 07:04, Andreas Kemnade wrote:
+> A bunch of patches pops up these days regarding EPD PMICs. These chips
+> usually also provide temperature information to tune the refresh of
+> EPDs.
+> Provide an interface to hwmon now, so everyone can build upon that.
+> That prevents people from creating iio duplicates or thermal zone wraps
+> like described in Documentation/devicetree/bindings/display/repaper.txt
+> To be useful this needs of course #hwmon-sensor-cells added at several
+> places.
 
->  drivers/i3c/hub.c | 34 ++++++++++++++++++++++++++++++++--
->  1 file changed, 32 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/i3c/hub.c b/drivers/i3c/hub.c
-> index d7b88ef8b654..dbed88456624 100644
-> --- a/drivers/i3c/hub.c
-> +++ b/drivers/i3c/hub.c
-> @@ -1350,6 +1350,23 @@ static int i3c_hub_reserve_dt_addr(struct i3c_hub *hub,
->   * controller is registered, so a node accepted here can still be rejected
->   * later, after earlier ports have been registered.
->   *
-> + * ENTDAA devices are also described to the parent controller so it can
-> + * recognize the PID, associate the firmware node, and apply any requested
-> + * "assigned-address" with SETNEWDA once the device has shown up, when that
-> + * address is still available and the command succeeds
-> + * (see i3c_master_add_entdaa_boardinfo_locked()).
-> + * That description belongs to the parent and is kept for its whole lifetime:
-> + * it survives a later node in this scan failing and the hub being unbound, and
-> + * a subsequent probe of the same topology finds it by firmware node and reuses
-> + * it, which makes a partially failed scan and a rebind safe to retry.
-> + *
-> + * Limitation: a device the parent discovered before the hub was probed is
-> + * already registered without this description. Rediscovering it restores PID
-> + * matching and the preferred address, but not the firmware node, since only
-> + * i3c_master_register_new_i3c_devs() associates one, when it creates the
-> + * device. Probing the hub before the downstream buses are reachable, the
-> + * normal case, avoids this.
-> + *
->   * Only the addresses firmware describes are protected.
->   *
->   * Return: 0 on success, or a negative error code.
-> @@ -1401,10 +1418,23 @@ int i3c_hub_reserve_parent_addrslots_from_dt(struct i3c_hub_controller *hubc,
->
->  		/*
->  		 * ENTDAA: the address is a preference, not a commitment, so
-> -		 * the slot stays free and nothing is reserved here.
-> +		 * the slot stays free. Hand the parent the description it
-> +		 * needs to recognize the device it will discover.
->  		 */
-> -		if (dt_dev.mode == I3C_HUB_DT_ENTDAA)
-> +		if (dt_dev.mode == I3C_HUB_DT_ENTDAA) {
-> +			struct fwnode_handle *fwnode = of_fwnode_handle(child);
-> +
-> +			ret = i3c_master_add_entdaa_boardinfo_locked(parent,
-> +								     fwnode);
-> +			if (ret) {
-> +				dev_err(&parent->dev,
-> +					"%pOF: cannot describe downstream ENTDAA device (%d)\n",
-> +					child, ret);
-> +				break;
-> +			}
-> +
->  			continue;
-> +		}
->
->  		ret = i3c_hub_reserve_dt_addr(hub, parent, child,
->  					      dt_dev.init_dyn_addr);
-> --
-> 2.25.1
->
+I keep thinking about this. I suspect it won't solve the problem that some
+people just prefer IIO. Those people will come up with other reasons to
+implement IIO drivers. I tried myself with a random driver, just asking an
+AI agent to give me reasons for implementing an IIO driver instead or in
+addition to a hwmon driver, and it gave me lots of compelling sounding
+arguments.
+
+I wonder it a better approach might be to finally implement a hwmon->iio bridge,
+similar to HWMON_C_REGISTER_TZ (i.e., add HWMON_C_REGISTER_IIO and, if provided,
+register the driver with the IIO subsystem). I never found the time to do that,
+but now it should be quite straightforward to implement (or, rather, ask some
+AI agent to do the work). Drivers with HWMON_C_REGISTER_IIO set could then simply
+access the data provided by the driver through the existing IIO in-kernel API.
+
+Would that work for your use case ?
+
+Copying the IIO subsystem mailing list and maintainer for thoughts/input.
+
+Thanks,
+Guenter
+
