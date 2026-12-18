@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591127;
-	b=UqdlbVxLg8zVfn2hFuVNV9DCY05vj8LPK1sGiRzugq0Kls9OqK7ubEbzaxfzRUtgGEiw
-	 4tic3Mwd8RhWKQKjOeokGlZ5wSLdCXYvekQKEQAVE2Tbl0bOvVcLTCLgc/PzSfEfZgvW6
-	 rVi2E+kEaDTi1MHQHYHgGG9SV/6DRnG8a83ryL0n+1dZ/FYp3Ok2CtcTf+edOxEsr7132
-	 lpNEUQzTexfgzfrDBLs2S89bT0m3MG3lId0E9T3G/sbhlGWEQ5Mtb+ifijzLiGEAZqjmV
-	 FMooQDxHsFjGJH7iaFcz4vzjoSY0TXNJA+g4wt9jEUNPGSCuJ+AnVEZ8xJ+G7GklsZg==
+	t=1797591134;
+	b=CPyduNQGX76HZo0KFbLo6NVU1VqU4cUbAlArq+Dm7sAvgsawJfJJtMYX3d3ZoMSNeB4H
+	 rB0ETzOw1ZlrMk9VFsSFUzwfxl/RSk/pJ9oSxWNrRVzjPtKdrlysi3S3BTiXBoWjipgkA
+	 nOWUf6jia5tAVffmSEEGWEbIBNiNjdkWK3Lvk35XtHdgKS4/yep5EfgDKUs2xSEJ5cuHy
+	 UB/zBSIxApuGeQzTHy208dacRacNMIQ7sULOr1BLnDod/r41jngQyND9kpYlXNK9frdwj
+	 n3k5Z9uecp94YrYI4jy8pEGoZ1t4ddFyAw2uN9V42YfifZ96CiZcFFhGpvE9vj9fNZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2M6HoHkTeVcJIWfMAzqJ94aeV/R3TSw3Z3JZl8kxSXI=;
-	b=zBsQCfXpLPUrj3MeZs0Rv5gXj1IStQR39QvzNKUKwv/mTWsnv6c75+7SC9/b6VAwfU0N
-	 tjpyOtnB2El4NhWa8fwtk7TucwsQ0+043y91TZ/tq3kopArKT6FaOk1uNZ9pAkPETGLqK
-	 Jn4Q4eCdwRwJyovriPu8T10bG2xEnjH+A7+8WleUyix1leVcJdVAT0BDs8Iebh/ifOOIW
-	 O1ouJ4pZyS5kl0ohic5Xb5I9IKOo9deVmofcX1v8RCb13OHLzewG0Rk8JK3tioMbi+ymb
-	 Al+P/54xwEtPZC2rWpgo/lVA0TgVIBUAQc/JlGWhbjDz9Pk6HmrLHZitj/COScVQpQg==
+	bh=uREsKIEDczdDVdj720bXK/T41S+3ar5PxkrrHsI/TEM=;
+	b=WsIF+tZMjNDpo7L2sGK8/7U5smCD0zekRZbBAGDqEZZOD9x5dwLj5HAnYrwQEOZsfPKF
+	 wBdfmO89j44KxQUAxpIBrlP34RkHbqHg4mEmoyjGYwhktV+xwo6FvX6N3xkt6XUXaT5Qk
+	 GewIa67IWhquKrd9cY2RT4jCU48nsGuAMWL8BHbWoMCItW9NKft1KnuTKPNpljx6QO4Yi
+	 PkVh5AlckITP+0u0/pve91pFmqwf6GlSOUJqRcOd5HjfQlJIaQJjEnrmZAPaUkyYfGZCy
+	 rF20jBbRnTK8Y4xRoJuZypC3Of6QAX793we3CRdgQYn1yu/j4osXxrFsnAWSol0c/9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aDtGGhiN;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fmDBLBnm;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A31606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:52:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A31606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F6FD606A6B2
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:52:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F6FD606A6B2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aDtGGhiN
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so326558f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:52:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fmDBLBnm
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so10650275e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:52:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797591125; x=1798195925; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797591133; x=1798195933; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=2M6HoHkTeVcJIWfMAzqJ94aeV/R3TSw3Z3JZl8kxSXI=;
-        b=aDtGGhiNb6m7YNwhLz7KvKXW8/HknGUNLudaY3LpysD+PQYU3axHiQUSaFVRfDBN81
-         DVvEqqb+xknlQtxMowYUFsxmqGlCg7eBq5ubJYBqtAvL1LV/41YdaemVR46lfg3up9/p
-         WM4bvLMAnafIgKU954NKkyujPjeWrfMBCq0G3wggCZqu5rCpCBuPcOOsgXbsxPtwFN0D
-         su1vgf50APPN8CaggGZ9CxICN1UlhS7UfbCalNDUMekdOQV6He5DHQVNEJPz7MIYmwca
-         rgunO+DG0WBXivrqOD/rhSC31nkewKTSsQ3skS/0UFD7bLas0j+BijHRUYuMcAmTQ3WP
-         pT5w==
+        bh=uREsKIEDczdDVdj720bXK/T41S+3ar5PxkrrHsI/TEM=;
+        b=fmDBLBnmNONyhRjNeiBVoi2bTz58BytpSlm/ph+mfMpxd+ajrVwMHIC8cX1Yj5qH3T
+         4zdi34qmE587A5TjQMNZH3qNX2eKPYRDqvXgtWuDtLavaV7IOa3exWMFC+qGUqNILWfk
+         N8td9ouoFfOMyfpI3fUQ0UwYQZ9CLrJvrpBTCLTWusUCzFPD+3jZHU+cUU2SxKY0UbB/
+         JP537hN5DWF8X6Vj9M7kMKklIGYyYfC+c1l+2wjAHgeKOjP9bSDNkOAI6Z6y7gD9yauX
+         dJvXkNMU173d6ISPupY2/uc4YXLmyBjIslXjDmSYCX/8Wwxf9zlGfZfeKaTxd/wetXCS
+         8nLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797591125; x=1798195925;
+        d=1e100.net; s=20260707; t=1797591133; x=1798195933;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2M6HoHkTeVcJIWfMAzqJ94aeV/R3TSw3Z3JZl8kxSXI=;
-        b=vDLd16zGTOsdCVPvDxOKVqhcUeGh2DGzXlpt2dMvrxhGD5q4emviyzfBnoG+hbFxIc
-         Z67YBLPTaDgjxvE7sZ9iB1WlmQZs4kJCCQSZXlC0UybM8hPAtX8Wc1L5d7TAPSz1Y27I
-         h1SpKfl8JVHdQ4RPDBGV62pNSN6VYUHZXqVdxM4L4k2Xd8iprknMsLtW8vtOv2ke7Oon
-         piW+zgzy8bDFCTiou0kfvwlzMOHdFeZ+tuVr9sZPd8EL2KkWefO4yab9I9LesM1XJNcK
-         OCqOuAdAF+xHYRubvXNPybt7YXxRY084FB4TWDY4keab35A3OxBr6SoaQfL+EDJsU6aw
-         W2rA==
-X-Forwarded-Encrypted: i=1; AL+hErFcqTkpImkf0Kq7e7LkI87xHNakrGLmzeCQBeKL5HMo7Xj+GAJ6wPZiBf5XHpgrILh8k/X+Tu7JdI8dzyk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmsBttnqNNoPMRwrnzX8Ehfab21QyioOW6N74vjCftqYWNWVeU
-	Re7Op4i+rY7u/8MMdPkRqnSlyh4CENntsv6BeIXtKrsrF/pY9lyAC7MB
-X-Gm-Gg: AZFdTZcTfRtMyiQYoEyuZrN4YBJhU16id5gFEOrS9MtpmlVrkeOKxIdF6Pb0vOfaUBF
-	LDrfRhJJ6KMnQ3SEToiUdX0cIq9LG8KFpxWsxtDp+aN2BirPkJIVVP10FIv66NO9k2qvknPZB2O
-	aSY8/W1gYP0LQ1+iG0ZumpCa4kaNb9w2LZXBD1pf8y7PCwZ4tErQ9gX0pjWfnezKh2+solQ0tWO
-	qRbjlOvUvB5H+mqUlonEQSOaE+0qtuM6D9CQ0rU7di3j2ACtccGZgoCTYkUcfReYHAJ4AJfuDBT
-	WqPZ47VCijSYRbxyeqo2e7/vDYhQPoHWeBTGFGPlrRBEwRhIzIguP8ZjTBTFqDOvgbN2qNzUYHr
-	bgPyy52O+QL8NMaXCHkaCgBQ5o+Pv5IZSVXpHSmtIXLSvpd4WXLUiyf/oTgx0q8YUakuqM5ZFIe
-	itD1GZWlsIYGjsuXwbrXpwsxhHZFEbSjM9zKQ3EiEubo5JQzESum5cSxqsI/8GwOmfC+nfd4OBt
-	hSKcMo7AFJivXfu3A7yrYhqzbFw+W++pySy+H6y/hEPPHYkOhpLYLS1i7hD/iPAoUOClrwyzS4m
-	XQwGO7gVanmtyx1UVtWepFFL5gFd0hKFLUjYXxfdiU9yhtd1ENP83MylPUV52fnMLZb/ItjGlIP
-	I9g==
-X-Received: by 2002:a05:6000:4a1a:b0:4e3:212b:2031 with SMTP id ffacd0b85a97d-4eb83cae112mr13118230f8f.10.1797591125107;
-        Fri, 18 Dec 2026 02:52:05 -0800 (PST)
+        bh=uREsKIEDczdDVdj720bXK/T41S+3ar5PxkrrHsI/TEM=;
+        b=xjaXvLaR+tmGeK+hrK0AS0Ke8i3VOOYUDOnVEQmofG2+918+kpEkoGO+tDhixBNvjj
+         QToCf2YSN8gNz1O7Fsq0JGe/cuXfAfBlc56tIjCbfiPx9JRV11aQlHLtPDPhxmKTTEcF
+         g0fQo1rTHiOTQ12Pm8XaViMxQfnDcGvIDJxDU2/GMYnfc9UdvB7pRBkxR0vety/StsvJ
+         egWt1Wsxffn9MI9a3VQGghjm4B1wQXdn9TRsfA5AQo8xMp5XWzW771ypUVaa2dHkhdGR
+         ssuwsm1pj1pSlZP/2WmBSjxb88G8iijIIT8O5qVDpiS7EwcPSLzXzBG16l9/6clQjCfh
+         A1wQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcFKNz9huLM7Tfku4Er1FUgl64C/ZsewQ4N0I/ra3FM3K2w+XntxZMDFXuLKgcbI07YQpQ4hP08hc6i1s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpixHLQs63c8mySrozFDzLrK2Lsgo1/f4zHW5qgTmXr1uAWOD+
+	hXVJx0Bsr0TgsBUuVVPiZQLjj2Rsjj82nWHmYgIQS/bo3YBqzBLNZAFO
+X-Gm-Gg: AZFdTZc5urfxEjbfHZpapyYa4SkGZ+jDSKjVllYl9s21JQmoJg+oCejyu+Cn6eVe7oT
+	uHAbA3KQYa4V0z+FZrljXvrfCkH22okke/Uc616AK6QhpC70ZaBqZ7dmefM/izKXyP3MDaJJpPX
+	Xsf5BykPqZCozSsZJOCezKOFvjJ78zhkIVooZ/FL+ecBfa9FXnyaIt3l2lmxABayXurvMBx+XcQ
+	JPi3JaeufAKR8z9wQz05+3c8aMfWNXGakrXJmXmja0edms0ribltOk6AErM1+MDimVkru3hMRCo
+	UkrsienexikX9zjFSOWKx5FRxLDr9YeqVL2UOBe22c4YuhTE1brVxwEQK+G2wSbbxp7fc/ea23x
+	wZN4xuS7pgwbNqhrEiMXN4MPt5NbP6TtLi/ZOLzRuurBe1qsp9T6a4bRKse/V+cbXtS5EgemCyy
+	9eZ3vqrlQfq2l0uqzLip8MwqNpntCT1wpWvDJkuWsECLwkzEvIA+37e6Voriqy++wms5ws5EPVZ
+	SkMUvVjM5e24ANVDCZK5ZaTAfWx3t4kg5crGHzZiSt0+nvLkR29pUn8RbvfGaZ44eqxjx3A/RxT
+	ppsnG5AO6n2j7ayIgfTamVARBK53dmZMkL7GNAGnO6gRHwQnHXNSuYABFdI1dQLb6v1IV9Y8Zs1
+	SQQ==
+X-Received: by 2002:a05:600c:4e08:b0:4bd:a137:ec20 with SMTP id 5b1f17b1804b1-4bda5f6a0f7mr25207265e9.26.1797591132725;
+        Fri, 18 Dec 2026 02:52:12 -0800 (PST)
 Received: from ingenieria31.oficinasStQ.local ([79.112.182.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm18174524f8f.31.2026.12.18.02.52.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm18174524f8f.31.2026.12.18.02.52.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:52:04 -0800 (PST)
+        Fri, 18 Dec 2026 02:52:12 -0800 (PST)
 From: =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -105,9 +105,9 @@ Cc: Francesco Valla <francesco@valla.it>,
 	linux-doc@vger.kernel.org,
 	linux-embedded@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 1/6] drm/clients: Kconfig: indent DRM_CLIENT_DEFAULT with tabs
-Date: Fri, 18 Dec 2026 11:51:55 +0100
-Message-Id: <20261218105200.1179158-2-maximpedraza@gmail.com>
+Subject: [PATCH v8 5/6] drm: docs: remove bootsplash from TODO
+Date: Fri, 18 Dec 2026 11:51:59 +0100
+Message-Id: <20261218105200.1179158-6-maximpedraza@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261218105200.1179158-1-maximpedraza@gmail.com>
 References: <20261218105200.1179158-1-maximpedraza@gmail.com>
@@ -123,38 +123,46 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The body of DRM_CLIENT_DEFAULT is indented with spaces, unlike every
-other entry in the file. Use tabs, so that the next client added to the
-list does not have to pick one or the other.
+From: Francesco Valla <francesco@valla.it>
 
-No functional change.
+Now that a splash client exists, remove the bootsplash task from the
+TODO list for the DRM subsystem.
 
+Signed-off-by: Francesco Valla <francesco@valla.it>
 Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
 Signed-off-by: Màxim Pedraza Padilla <maximpedraza@gmail.com>
 ---
- drivers/gpu/drm/clients/Kconfig | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ Documentation/gpu/todo.rst | 17 -----------------
+ 1 file changed, 17 deletions(-)
 
-diff --git a/drivers/gpu/drm/clients/Kconfig b/drivers/gpu/drm/clients/Kconfig
-index 6096c623d9d5..8d8bc37ec9f2 100644
---- a/drivers/gpu/drm/clients/Kconfig
-+++ b/drivers/gpu/drm/clients/Kconfig
-@@ -114,10 +114,10 @@ config DRM_CLIENT_DEFAULT_LOG
- endchoice
+diff --git a/Documentation/gpu/todo.rst b/Documentation/gpu/todo.rst
+index e6d36f8da086..5e987e18bfcd 100644
+--- a/Documentation/gpu/todo.rst
++++ b/Documentation/gpu/todo.rst
+@@ -756,23 +756,6 @@ See drivers/gpu/drm/amd/display/TODO for tasks.
  
- config DRM_CLIENT_DEFAULT
--       string
--       depends on DRM_CLIENT
--       default "fbdev" if DRM_CLIENT_DEFAULT_FBDEV
--       default "log" if DRM_CLIENT_DEFAULT_LOG
--       default ""
-+	string
-+	depends on DRM_CLIENT
-+	default "fbdev" if DRM_CLIENT_DEFAULT_FBDEV
-+	default "log" if DRM_CLIENT_DEFAULT_LOG
-+	default ""
+ Contact: Harry Wentland, Alex Deucher
  
- endmenu
+-Bootsplash
+-==========
+-
+-There is support in place now for writing internal DRM clients making it
+-possible to pick up the bootsplash work that was rejected because it was written
+-for fbdev.
+-
+-- [v6,8/8] drm/client: Hack: Add bootsplash example
+-  https://patchwork.freedesktop.org/patch/306579/
+-
+-- [RFC PATCH v2 00/13] Kernel based bootsplash
+-  https://lore.kernel.org/r/20171213194755.3409-1-mstaudt@suse.de
+-
+-Contact: Sam Ravnborg
+-
+-Level: Advanced
+-
+ Brightness handling on devices with multiple internal panels
+ ============================================================
+ 
 -- 
 2.39.5
 
