@@ -1,119 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797587173;
-	b=gthCqyWwtV0rJBZAc2feIiBN46IPlu5CEkrexeJ5H6V0ay6deAWe+AkRhrxfTnd1pMxz
-	 j3Q3yRO0h2PwGDGVVa3aOtfQa9Pv3rMGm3lXph1H6Gcs9ul2ALgecKk4W6bs+VtcUl/my
-	 sBw+2L3pSKpmvQt7f3ZSWuo3MSQzxgsB6g+L1/SFgz13pxDwV/8jYW5ueceo9Ar/Z8UWD
-	 guPjlxRm+nxqIK5ej8LIfDz7kK71n5yFqZCkzNXbtcDeQZbSLgTVWhoINe8Vtc2r/pPFJ
-	 MUatb9gvVul3E5zCTKBJ1W3Ruq3CSk2BK4Z5y+BUQkN8EkfR0FHavTdO8DI4p8LdcKw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587173;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=edK6WLsHKg96MuZzJDtGG01yFoZ9OQgEPpJkat/Uico=;
-	b=Zx09NEjmXZfSODUb5F48iXMC0guGFo51nRUFlYC0jKqzv3TvviCyAfdsHfRe3KmSBAsQ
-	 QE/PHylpPK6DGR4J0UcfuJklrkqUu46wMG2/btJKEKPjl6UDFk6bhXJCDir0eAag3YbjP
-	 VcZfNac1Ku1N7DmpDbYm22Hf1SHAZNmpp0xpcml+evzgx8zYm90HW/mrFaBFjjsN7o7FD
-	 /6PPmJUW6bHvHNzKMc33YuaMBd6slAXbOW8Pdxb2h+l1Zbr2vrqdi8IDzJPK4VVNKEzV1
-	 TZjS5W9O7HuyS2x9Iw+Z9iCKuOCWPC0vA2X4Dj8HrlL7TpjzyXxNmjVhZ4TZBArraMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=tCSWyfKR;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=OrpUV7rI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
-Received: from mx0b-00128a01.pphosted.com (mx0b-00128a01.pphosted.com [148.163.139.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797587225;
+	b=0m3fTM3E4qNQEHrKrzt/MEtoSwQezcuzN/mkHtZ0838qiQZxxYjDpoyojrjMKtiRpX25
+	 ZxmzNfpgNYFUxT9YIMATwdUpe6sNIpGkFkrq7iMkh3EA1kasxYgRtXiMksWhxOQIMxWzl
+	 AHgUXIke0yPFiUdehoVmALYW1gQC3TQDl5HBiOEaxeW5CnaPsPWoeMY1myRpRAKn7/gt+
+	 XV+dlCYLM31WrwNyrmH0jDYO6md7BvHpo++v2Xtk/JLF4M5nvG3aFf6mV3JZL+eUoEXdS
+	 QheYhUfjEdr+LBevfqSbeMFgHRich9Xm5oBYZ4W1845Zchi4OGca/lQEOZy2G4mF0Hg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587225;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1ZfC9PMtvhZj/uiP7K+WVZfrhUM/CfzC3Mu2n8XAVno=;
+	b=EHLCyxWq57asyrFiZo+1WoAGBXXRwSyyRtCXFR0sribIjJe63Ys0avnvotoAexnI1s2g
+	 7EPVVqmwVRk+aebH+6XFdSOixx1LPBlcCf4UZanccv3+6OG4d7VdsxORH7sKDU+YtUPtZ
+	 IS8OYsDSpJsal0tsImyFYXYUXllNzu9C8Rqr1BOQLBYdMKrTB4hOl6w2z11/0G5al0b4h
+	 ZXqACEKRG4Jttv8ISrp9BlJFeDsXgiN4V6Wy1llWhPvzekUdUcC9EUKLXCMFX7hadr4+/
+	 FcRMA0jW2iciV1HssWUlvK1qGs/fdPZvXTKQgTcE/Vbld7jc0UgvB6I5wRkPv0iarPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X8ADpvYD;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D871606A32D;
-	Fri, 18 Dec 2026 09:46:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D871606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E22606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56E22606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=tCSWyfKR;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=OrpUV7rI
-Received: from pps.filterd (m0375854.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Qs492157545;
-	Fri, 18 Dec 2026 04:45:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=edK6WLsHKg96MuZzJDtGG01yFoZ9OQgEPpJkat/Uico=; b=tCSWyfK
-	R74GYKoaZoiyR/WbtKV5hFGTJilLsKCuA+SbCLSs46M40K7phG8TQWi8fq7n3i5I
-	nUGOisLL3dUTUTCp3/mHZPuLSLrooiBakFBo9tbZAtGDBo+pm6KW2EQxavo040ug
-	cnUbw4wb76SwY2Bsvkz4nieIQPYlYpt3DS3LcRXE7S2GL5+aoup2cQWSS1IyL0ic
-	yyVWKR5ZDhAwYt0Pmb+PSIEQF6kVoov982wDC5IdNazsowzJz9KVNDSy1gZRZcjV
-	5mk1EhCVjY4F3OKSWOmoWPOSmLUw6I+qsy/0velfv5PUbHNVPyH9y3Jtn9KJXHZb
-	iSUZqoD0ciwMogQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=edK6W
-	LsHKg96MuZzJDtGG01yFoZ9OQgEPpJkat/Uico=; b=OrpUV7rIW9j03c6PHFUXT
-	IDOQ1fD4E+GAUgQArGde2TJkZvgV6HIh4bKEUd+PXWStPj6z08KHSVnVwcAnBO6v
-	1bD2P7D0ZXcm6BCSonex7J4DkSZ+0nWkcSqpO9GBJ2rJ7yb69jyyzmE/K11sP5CU
-	2BUYUh25WrRYVaOgBhyA9Ng67+bkrYU58ERliITLkOSKQVjVi2SLxbcEuJ5LW1lG
-	IfSYwaMws2g5naOWwa7NnPusIq31MzHGUv+xvhpZvzpSmCqUl9KEFL96Lr1q4JXt
-	338h90c5IC62jew77UrGdEhMHQif3VqVXBGEmqa9/x/NbxjWJAxvD5iIvlbaybL+
-	g==
-Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11011010.outbound.protection.outlook.com [52.101.57.10])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jmfqs51s0-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 04:45:28 -0500 (EST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=esaK4qgQYzIG/0fSpF+mHeupsw5sw7MtjzcJwWSb33mkG+WskYn5X1Bm5tB+WZko5wHYipaX059QbnOYvBrfToRsHoA8iqE8Mg8lxeJZNWiLUzriyw04Csw+GYzAtlULQ2Nxu2Wg7Lnr5Z/g1K+3V6i0lcI6YCnm7JDI4v32ryZukcaKAojwV3SG3lW7vnMdWKEaBQtIUfTy0dsl5O515H/mzxVIQ8zbhSEV69NaSvDodQY40C/K6ymINM2NLaH11BX+zzsnWeLBdndBKOeFLMVOd2BI3u5xP9CxJXbApAWMTRnXYXyD2mplicNeIscYRbU3gMx3/Jpkm0AOf1//cQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=edK6WLsHKg96MuZzJDtGG01yFoZ9OQgEPpJkat/Uico=;
- b=LE0RixlvfoblifVGLve2292rbXIPKFyFN6EQWm51DOHqF9WvqD0dWb/bO6EUoWGNyvvfCtFJjRIpVQnuKOeWETKb7BaAihUxHw35L0aOL1osSwl6lKxvewlU35XB5qi5VTWrW06SHoOwgUkip2LYODxMFycUeqC/5HenwQ+1G+dCNlhqPjy0ORTFFU0O7rYXW38hK8obzONbsT8hSQvjelP9VLKZ3k9nZbDz64P7+kgIbmOam4TTn8BeYfkIsdcnADpVKcUdZ/pNK49nXpgfRDeTeSDot4LQs0cBZt1x+Q+Go/24fs7jEzxT9Un17SVdokV8UF0ZXWdWkCTlB2mLSA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
- dkim=pass header.d=analog.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=analog.com;
-Received: from SJ0PR03MB5469.namprd03.prod.outlook.com (2603:10b6:a03:28a::17)
- by MN2PR03MB5101.namprd03.prod.outlook.com (2603:10b6:208:1b0::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 09:45:27 +0000
-Received: from SJ0PR03MB5469.namprd03.prod.outlook.com
- ([fe80::2a19:76b2:e731:8c5a]) by SJ0PR03MB5469.namprd03.prod.outlook.com
- ([fe80::2a19:76b2:e731:8c5a%5]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 09:45:26 +0000
-Date: Fri, 18 Dec 2026 09:45:19 +0000
-From: =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>
-To: Arthur Korn <akorn@google.com>
-Cc: Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] hwmon: (pmbus/core) Select page 0 before reading registers on probe
-Message-ID: <20261218094519.55dfb2eeabf4649a@analog.com>
-In-Reply-To: <a91e0e585c3162306a1f745c61643505100b8609.1797575972.git.akorn@google.com>
-References: <cover.1797575971.git.akorn@google.com>
- <a91e0e585c3162306a1f745c61643505100b8609.1797575972.git.akorn@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MR1PEPF0000EF53.FRAP264.PROD.OUTLOOK.COM
- (2603:10a6:508:1::759) To SJ0PR03MB5469.namprd03.prod.outlook.com
- (2603:10b6:a03:28a::17)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X8ADpvYD
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so272603f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:47:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797587224; x=1798192024; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1ZfC9PMtvhZj/uiP7K+WVZfrhUM/CfzC3Mu2n8XAVno=;
+        b=X8ADpvYDnpIIyJ98graYER/NQ6E2g+MS0URMtk0SxgHJYaxAHmJPmyx04uVToC6yhl
+         6gAhKECGz9a6azwqh8qgdnwbcHwRdBXDqprF4rI4W+IjGOEbFCXs5LnFsXgwa23Dvp9c
+         a5x6LxjsqW4OIqCqfZCUIPWBerTpsT4QTJLPuGAMQIgeHk+Oy4ECfD/TTa+bhTxECphv
+         uafDLjS2rrhCRCmMLbkOec071YpBRPZ0fal+Fzr10RmMNRHQNQPiVc0vzyMahC/N0BAl
+         Wvsi1oiHgkASP9fq0X/kwVpz5nBvEABCdzaEJmTZ6qVqJLq/Fy6NGSIwxK4x8pa65gAx
+         vBIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797587224; x=1798192024;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1ZfC9PMtvhZj/uiP7K+WVZfrhUM/CfzC3Mu2n8XAVno=;
+        b=fv/34ZvNjExOYDhZSRJU10Ut3MFUTO1VavGyL3qcey9IsZq9pYGu5vFfiu/xNCNPzn
+         EAbaEsU5UAaYPsU9pCo4pd6+j4hQUSbes0JKe2tjeLztK+iQnPxF9+46WyJHefW6OX6B
+         iY/kW2SNLhBbb43v0qE7FIA4sdpFsZlsrbv/Izp5X9skKzlEoUJ96BfuDqWDtePJF4vG
+         hPoopPSb3f0+xutgtWAK+d02DnW73Rin4gGY8VqT4EVg3ExFwPWluPsaGXZ8fWMYSGwm
+         jAwEjn+U8lAsRpuiZNnIry4Atk/i7OHozaa5Ki+VLtYtpoRipARXlRMcsp3t6CGawxLd
+         q6rQ==
+X-Forwarded-Encrypted: i=1; AL+hErG0qbjQEk7GmXb5vh9mFQWF53HQCcRGMwE9hugbZkOrV/AQ/AgW69yRvdR96FHC9nqtmWMA1Mdyt2ocNV4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmEEy3NUwykEiySXkiLQfzuW3IFh0682e+bXvpjpLMZ5e8DMLN
+	aaYHxDxfn/c87FOzahwNXQJu9T6twNCINwC+t2ZpbIld0cr5jWglaYx3
+X-Gm-Gg: AZFdTZfc7WW4Ds+FRicLdlqx/eWTyeGCjUlySR20jbKxqDhe5PInreTJdEkpQX1k8Dx
+	e9dx1Zvvq8/trKeTtoKlwzU+u87GqdCyr00LpGWkRtDIUJOzjpQ6vNam8GezjKOUZ31siZVwhmi
+	wFvBzdG9kwLhTZpL/pAIh52Jr6V8OEfvsgvZ6L8sjDmp09Vso00Pw41diRpJz7vPl+tvr9ENVxA
+	fJMMnG3rUDzQIUfGYy9aUcTT8+NfiokzplhbWvsLS8KotnHIncAGt0qbfIuCDjZLA+2xNNZ/Yw8
+	NpKksNRX3eLOfoeGyIE/iPAG85Us2TPhZPn94Ug80Mr8hwgFHu6x/S3L3n/jpTuOvNxq42RPzmS
+	/p1wOeRt17SKyNJwtvybOGNhD5pM6YXlCdOhMrBkah9R6QVCLlac7Rv4mFpxZ2rzqlJmTM5Es5A
+	GK3fT7xuTAEtLV86XuI9d9mEHnVP3UJsoKOdbqdkBKgqDdQQNhAs1tQ1f9dAK1HksAH39x80u0i
+	gW0O5DcM44I3hh1nI/OOG+DS119VA4g8161mf86NjGwEOiNHoVvjJkNWv9sXWGsjAxQ57da4TvM
+	j50Bj5eEmFF0vbSi/adYcGDTnJ3oFWP0zyFTymQTQdmiBO8Vby7yxxnqUUkh5mGmxVos9lUNhax
+	k6/EvCQim2+4=
+X-Received: by 2002:a05:6000:2582:b0:4b7:6dcb:e909 with SMTP id ffacd0b85a97d-4ec1d0dd6bbmr7962922f8f.8.1797587223589;
+        Fri, 18 Dec 2026 01:47:03 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb41f07ccdsm13754491f8f.3.2026.12.18.01.47.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 01:47:03 -0800 (PST)
+Date: Fri, 18 Dec 2026 09:46:57 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: kernel test robot <lkp@intel.com>
+Cc: "Theodore Ts'o" <tytso@mit.edu>, oe-kbuild-all@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: fs/ext4/namei-test.c:1796:1: warning: the frame size of 1344
+ bytes is larger than 1280 bytes
+Message-ID: <20261218094657.15a6a86f@pumpkin>
+In-Reply-To: <20261218154953.H56q2FIE-lkp@intel.com>
+References: <20261218154953.H56q2FIE-lkp@intel.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,220 +100,258 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR03MB5469:EE_|MN2PR03MB5101:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3f0872df-5a35-4c9f-e144-08df5ceba521
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|10067099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261009223027099003|261026121527099003|261102123227099003|261026140227099003|261028144727099003|6133799003|56012099006|11063799006|5023799004|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	W52pYYqfWuyU41N51F6P9DqxA8evK0GJADi9NekEVwbfCMHd8wHBaiboTac/EdSwRGcDNLRCLwsu1G4r5Igw7IGnCHgt2VsG8lenNXhbxTdfwryB+e3HqqP/E/Pv5qzZ4uzJX9XRmnxgSd0bqXb9Jcmvo6aHYQmEXx5ETrcW0Rv2V2oqj4iofVqB0Qk4lfBeSs0R7zI7XxAn/35TW5JdfKI8e0NtD1zsnXOI2so9GSdgQz7H2n9x5aDQwq+2fC9WgThInCmztZoQRe2K5R9n8CTwFSeTTBpihLbgnyF8soXeyuYmc0ML+H+3VFWtSMSe/PzldhscbcAX+r+B3tFFW048/7KB5sJ2iZJjuf6oQafGwmaIhFfU+F3huNQuPbND0jV+rHs7V7ro0vQ1Of+vGMOgTpToQ8EGW65FZTtANn40HAmHAX7EW/1h2687re2G2F3xWhLaOVU7itlqDBcvSzFeOBa9NWUwcvaZooZceNI19NGEE6LGOljVXuDh1dRW8/k2ucDaEK1Cja62JFl5wQrhbOlRriRT11y68bmu85HzGqczGDkafxShTs/Mah9VG+lrrJeygV1tSjsHUo1UDfe2ph+2JKNU06IK4hxtsvrA48mcWl37FxPi49EUuptyHPrFB8jZaN7RiDo+lVuBOEGMmCoVWI4jYpXMWXyWZc8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5469.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009223027099003)(261026121527099003)(261102123227099003)(261026140227099003)(261028144727099003)(6133799003)(56012099006)(11063799006)(5023799004)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?c2pSMDFvREFOR1E0aHZ2QnZIV01FajRUUTZHdVVka2lDQWZ2MDNQdXJzTGhL?=
- =?utf-8?B?TzhqV1VUa0pCelpLNGZrdmN1RzkwU2NJV0xKaXJWd2Nla0QxUWhFM3JWQ0lE?=
- =?utf-8?B?a3FkQ0NaRUlYWklSdkNud25QQ2ZXd04zTjc5L0tlcE1jTTV4UEdqRmdxUVQw?=
- =?utf-8?B?NHZKWm1tbTluMVBVd2t3dk5pNkZXWHNqa1J2dG1nUDdDdmI1Z0c5cjBDQ3Qw?=
- =?utf-8?B?cTlhTWhnM2pBN1k0OUdoUUFJekFmemRRTWEvT2dFQlBqL0tDMGdWQkJ1MTdD?=
- =?utf-8?B?OGRQZ2p1MmlIVGU4MDM4TkdELzY3Rm53dEpnazdCYWp5OHpEMHpmclRUanhz?=
- =?utf-8?B?YTRGSmIranpNbG96SzRMeGppS3VBTSsrRkFMNGhrM04wTW9qeDVBU3NFSlRW?=
- =?utf-8?B?NFM3MlZZV3dRMi9iSU41YlFIZTlsS1dJcDliT1lWSFZZMzdYYXRnMW1kV2lQ?=
- =?utf-8?B?TEJYRW1oV1VSanE4WG9TZFBzNm40dGFqdndHeUtoRjdEU0kxYlNtWWtONlpX?=
- =?utf-8?B?SExPTGIwSjZmQStaM05DYnpLT01Kd3NaczVLREhMTVpCbzNiVENGRWVweXJL?=
- =?utf-8?B?K1BnOEl2K3VvdXArVG5vbmlIQnN5Z2d2bHh4SUNWczhQa1FQK2VkN1p4eDJY?=
- =?utf-8?B?bE5wTTZhTzBuUURMSWh5ZmlsTERvZWc1SkJmUWFwQWlPNU5ISXJhZytIL3kz?=
- =?utf-8?B?aDY3N0pUVTlRT1l3eFQzVC9ETEhjbkE3Mm52emhtK040TkRhdmlQNmN6eXFK?=
- =?utf-8?B?QmVmWHZNakhONENjTjZ0Ykh4OU9pUjkxa3JqVDBVVWo1WURpcHpJOEVFekhm?=
- =?utf-8?B?MmN5dlRHVVcvK0RTYmhLMldSRGltNDZXak9kVlQxYWM0WFNGVE5zbSt0Z0NL?=
- =?utf-8?B?YmVCSHdoSk45M2pDZ0NwVEd2Qi8rZy9qbVJEMTl0c0tFMEErOGRTNFNzK1lG?=
- =?utf-8?B?R29vZzFlQW5BT2lGcTI0TzQ1b2tkZUVuT3FWQldBdXh5MEZDL3h3VktNVFlZ?=
- =?utf-8?B?L3orU1BuSVpISm9GSjVGUEdPWFk4MEVRSkMrL0piQW1MSjVmWFpGR3dvZVZ2?=
- =?utf-8?B?dEsrOWdES3IrUmJIa2JsSjkvUHYycWZaOWZ6K281dmpGRFhPQ1VaMGhmemZP?=
- =?utf-8?B?NGF0T3gwaStab3A1VXZ5OVlSZ1lJZkFXVDZodlNUREtiOTROQ2x0NDBDMURz?=
- =?utf-8?B?aExMYXp1bENKMEo5bkk2dVlsNm1oUG1TTGtsWVJOL1k1bHR4ZnMzOVYyL3lE?=
- =?utf-8?B?c2JhVTJtbmhtTm0yYmJRa0FUVzR0bzNRKzVSOXBXeXFHWE1OUE52SExGbkVO?=
- =?utf-8?B?ZU1zUWFiMkF4SmtrMjBJK0VrSVFReGFTbWhTaXlkTmJlNUpoSnUrLzA1eFNI?=
- =?utf-8?B?MFg4Tjd3YTMxWjRRQmJRTmJEV1A3bzlON0ZKdkErR0hGSEZMdVhRYmYraGZN?=
- =?utf-8?B?U1ErMjNRTWlnai8rZnpTZzFlYXFSSWZnRmQvQ3YxMEM4TmEyTUJUR1g5dkwr?=
- =?utf-8?B?OTlZVVgvQzliMHl1SnVEdFdhS085V2k4aG9EKzJBTk1IZGs4RktUYWkzRHN6?=
- =?utf-8?B?U3NIeUcxcHhGUVBoOUp4OUZkR05KUXEzYWNVZkRlMEdhc0NZTHU2WFA2N3Z3?=
- =?utf-8?B?dzZqMHlwSUorY0E1UXJLRWRGbmJndm92eFRidG1Vc040cHZDSGxoRVp3YlJM?=
- =?utf-8?B?K2w2WW5XUlVsM1gyblRXV3VDdno0QVhiYUVXaEVqWkd2WnNBQzhMcFVWcVF3?=
- =?utf-8?B?dlRZbXlJS2FQZEtlcitvRGVqU3hSSGZ3QTBTeFFCOXJ1cWNUTDRIRGJUa3BO?=
- =?utf-8?B?bFdqZTVYWm1CM1pMTlBsRE81eTlPRUJydHVBVFlzZGs0TnprMU4yTllZeTNh?=
- =?utf-8?B?djV6b1N2TGNMRE9hN0plMFZidEU2YjN6Sy85bEFZMlZxSUllbm1rek1RSVE5?=
- =?utf-8?B?RGk4Y3hyZi9JS1RyRXU0U3NaM0Z0aU1qbmFMSWE1ZElGd0ZnbXl2c1FXVnMz?=
- =?utf-8?B?aEZucUN5cXErK0cwTFZxajJNU3hlVHIwcmU1enJkRzErY0plMlBuMEhJQ21x?=
- =?utf-8?B?S0JCTGlldFN1WklSV2FWUTc2S1RyYXZJa2ErVlJrcVRseGRnb21NYkNXM28y?=
- =?utf-8?B?SXpVY2FYYVZZRHNpTjhJYzlSV1doY1JXZkV3OUcxQ3BuN1FNVG5rSTBxR1RP?=
- =?utf-8?B?bXZyN1pRUXJZeExIcE8yaXdpaG8wMTdrNGtGcTNPTXZFa25haXJOV3d4aXA3?=
- =?utf-8?B?Y293WnF0NlUxZUxxR0tVZE9UK1BwVzlEV1lGMXhDaGRDdGJybXRtNG9hdDFP?=
- =?utf-8?B?Z291MDJzeElhM2htQ0k4WkV0ZlplWG1md0NaL1hIckkwN2gwRERUZz09?=
-X-Exchange-RoutingPolicyChecked:
-	NdR2bBlehRw+Nwgp5PcUVdC0lcp8PxFtfSU6XjJhV3fY217n5HTwwweeDBRbgfsOlIy61RMblwj7aJLT85reBhpjLtSkAMxn1Lu3ja+7XO95v0v+KKoHcGXkeGUF1MFMWJ78MFvcqJqtobBHx2la5DqPgDb6n6PBNqmjw2ooRaY1FZYgo9hrwoek+3fjFk3P2vVssdKAIs+y2XpvkrrX/bR6eX/JuWre4Dlw7+m8OhSBdMhgfoxjJ7cwfCy+77uZ75eubiXFLznZzS4OUAc6umss6vEaW9wqka9Dl4hNqA53ztrtE/ppccPyALAJCMhC9WFmg/qvJbkqnNU2uGsPIw==
-X-OriginatorOrg: analog.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f0872df-5a35-4c9f-e144-08df5ceba521
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5469.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 09:45:26.8438
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Ym9v1faKnYRWOMwXqPX0aOprw5kgdqc5r02l2SkiWaDOSfwPPGcnYlrMLAxeHPDDOFchAlWeFImmHyKTEboVsg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR03MB5101
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzOCBTYWx0ZWRfX+2piugkvZtY8
- rw+E9bKquLAO8WIydVc6yVCpNiFYtKs6PRG0uQPrDBX/cQ3UCl4lUvp+a2bw3R18I+YOJsJz6eb
- AUTdyGP6nQGEoW1CKIxFztu//JSTlI3Us/Z5lgnCvWBKBZsMGriC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzOCBTYWx0ZWRfXyfidnXr7SQun
- c4IoLIwun/CW0qInv6kvtbwRrHu3dcQg6zK55OY2wlXA64maqtWgqDanhXgOWerugCsiNyxMRkT
- aVwT40xIrYglWMaby8nSxq7ZuoFj9COhjvcTp9RSTxZvTp6iRxoSjHZCil2BlKbpTXuHgbDhb9E
- 3pKz9KmFCbT2abdrdH4qPi7AXYT+Tgdjq9bzmfVFKCcn3TViK2YePDkOQgLE0EKEv/IjKrhrHRs
- jNKYodzL3cR9IPgAbXlPbB3paKamns/vNgZdhIabpZOV4Q3dYpH3hrSt13INUxavl2QcOFgFTxE
- SlyHaAY6doX6os//HoqydAh4KKx4NmSNPH4ut6Rj1QFK+dQgTgBqh55GLyukDniB0RL1BxRcThY
- KihXqECyDawE8wL6oEM3XfPBUoBcTNAA6fT9q/SjvsKilo+tMNiwPVus0vD0ggnaO+IUrix/wpF
- X14iHPAMx2p8IgbaCcw==
-X-Proofpoint-ORIG-GUID: hdGUzeCZMktVno9wdrj7Ov4A53D0qJb1
-X-Proofpoint-GUID: hdGUzeCZMktVno9wdrj7Ov4A53D0qJb1
-X-Authority-Analysis: v=2.4 cv=IfkSymqa c=1 sm=1 tr=0 ts=6b2500b8 cx=c_pps
- a=0NfeuCspy0HP0/thZ1bhnQ==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=iZSIUCweCk2Oy3QsdGPA:22
- a=1XWaLZrsAAAA:8 a=nujtSYP0kN8EtcI0qZUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0
- clxscore=1015 priorityscore=1501 phishscore=0 adultscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180038
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 07:01:49 +0000, Arthur Korn wrote:
-> pmbus_do_probe() initializes data->currpage to -1 and calls
-> pmbus_init_common(), which reads PMBUS_CAPABILITY, PMBUS_STATUS_WORD (or
-> PMBUS_STATUS_BYTE), PMBUS_WRITE_PROTECT, and PMBUS_REVISION directly
-> before pmbus_set_page() is ever invoked.
->
-> Per PMBus Part II section 11.10, each page may offer the full range of
-> PMBus commands, and manufacturers may also use additional pages for
-> vendor-specific registers. If firmware or a previous driver leaves a
-> device on a non-zero or vendor-specific page (for example 0x80), those
-> initial probe reads can fail (causing probe to return -ENODEV) or latch
-> PMBUS_WRITE_PROTECTED chip-wide from an unexpected page. Several chip
-> drivers (such as bel-pfe and pxe1610) already work around this by
-> writing PMBUS_PAGE = 0 before calling pmbus_do_probe().
->
-> Extract PMBUS_CAPABILITY / PEC detection into pmbus_init_pec() (also
-> ignoring 0xff, which is invalid per PMBus Part II Table 7 and matches
-> the PMBUS_REVISION check) and call pmbus_set_page(client, 0, 0xff) when
-> info->pages is non-zero right after it, before reading status, write
-> protect, or revision registers. Running after PEC detection ensures
-> chips that require PEC on SMBus writes do not reject PMBUS_PAGE with a
-> packet error (which pmbus_clear_cml_fault() does not clear). If a bogus
-> non-0xff byte on the prior page falsely enabled I2C_CLIENT_PEC and
-> pmbus_set_page() fails with -EBADMSG on readback, clear I2C_CLIENT_PEC
-> and retry pmbus_set_page(). Once pmbus_set_page() actually selects
-> page 0 (data->currpage == 0), re-run pmbus_init_pec() if I2C_CLIENT_PEC
-> is still clear and PMBUS_NO_CAPABILITY is unset, in case
-> PMBUS_CAPABILITY was unavailable or returned a bogus byte on the prior
-> page.
->
-> Using pmbus_set_page() ensures that:
-> - single-page devices without PMBUS_FORCE_PAGE_CHANGE are not issued a
->   PMBUS_PAGE write (avoiding NACK or STATUS_CML invalid-command faults),
-> - devices with PMBUS_PAGE_VIRTUAL on page 0 are left untouched, and
-> - drivers that discover info->pages later in ->identify() (such as
->   generic pmbus, which enters with info->pages == 0) are unaffected.
->
-> Other errors from this initial pmbus_set_page() call are ignored so that
-> devices with WRITE_PROTECT set to PB_WP_ALL (0x80, which disables all
-> writes except WRITE_PROTECT per PMBus Part II section 11.1) can still
-> reach pmbus_init_wp(); data->currpage remains -1 on failure, and an
-> unresponsive device still fails the status register check below.
->
-> This patch and commit message were drafted with assistance from Gemini.
->
-> Signed-off-by: Arthur Korn <akorn@google.com>
-> ---
->  drivers/hwmon/pmbus/pmbus_core.c | 42 ++++++++++++++++++++++++++------
->  1 file changed, 35 insertions(+), 7 deletions(-)
->
-> diff --git a/drivers/hwmon/pmbus/pmbus_core.c b/drivers/hwmon/pmbus/pmbus_core.c
-> index b7f2f0183..4289f21cc 100644
-> --- a/drivers/hwmon/pmbus/pmbus_core.c
-> +++ b/drivers/hwmon/pmbus/pmbus_core.c
-> @@ -3033,6 +3033,19 @@ static void pmbus_init_wp(struct i2c_client *client, struct pmbus_data *data)
->  	}
->  }
->  
-> +static void pmbus_init_pec(struct i2c_client *client)
-> +{
-> +	int ret;
-> +
-> +	pmbus_wait(client);
-> +	ret = i2c_smbus_read_byte_data(client, PMBUS_CAPABILITY);
-> +	pmbus_update_ts(client, 0);
-> +
-> +	if (ret >= 0 && ret != 0xff && (ret & PB_CAPABILITY_ERROR_CHECK) &&
-> +	    i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_PEC))
-> +		client->flags |= I2C_CLIENT_PEC;
-> +}
-> +
->  static int pmbus_init_common(struct i2c_client *client, struct pmbus_data *data,
->  			     struct pmbus_driver_info *info)
->  {
-> @@ -3046,15 +3059,30 @@ static int pmbus_init_common(struct i2c_client *client, struct pmbus_data *data,
->  	client->flags &= ~I2C_CLIENT_PEC;
->  
->  	/* Enable PEC if the controller and bus supports it */
-> -	if (!(data->flags & PMBUS_NO_CAPABILITY)) {
-> -		pmbus_wait(client);
-> -		ret = i2c_smbus_read_byte_data(client, PMBUS_CAPABILITY);
-> -		pmbus_update_ts(client, 0);
-> +	if (!(data->flags & PMBUS_NO_CAPABILITY))
-> +		pmbus_init_pec(client);
->  
-> -		if (ret >= 0 && (ret & PB_CAPABILITY_ERROR_CHECK)) {
-> -			if (i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_PEC))
-> -				client->flags |= I2C_CLIENT_PEC;
-> +	/*
-> +	 * Select page 0 before reading status, write protect, or revision
-> +	 * registers, as a device may be left on a non-zero or vendor-specific
-> +	 * page prior to probe. Do this after PEC detection so chips that
-> +	 * enforce PEC on writes do not reject PMBUS_PAGE with a packet error.
-> +	 * If a bogus non-0xff byte on the prior page falsely enabled PEC,
-> +	 * clear it on -EBADMSG and retry. Ignore other errors here (for
-> +	 * example if PB_WP_ALL is set before pmbus_init_wp() runs);
-> +	 * data->currpage remains -1 and an unresponsive device will still
-> +	 * fail the status register check below.
-> +	 */
-> +	if (info->pages) {
-> +		ret = pmbus_set_page(client, 0, 0xff);
-> +		if (ret == -EBADMSG && (client->flags & I2C_CLIENT_PEC)) {
-> +			client->flags &= ~I2C_CLIENT_PEC;
-> +			pmbus_set_page(client, 0, 0xff);
->  		}
-> +		if (!(data->flags & PMBUS_NO_CAPABILITY) &&
-> +		    !(client->flags & I2C_CLIENT_PEC) &&
-> +		    data->currpage == 0)
-> +			pmbus_init_pec(client);
+On Fri, 18 Dec 2026 15:56:55 +0800
+kernel test robot <lkp@intel.com> wrote:
 
-I wonder if the above retry could just be inside the error condition
-where we already know PEC was enabled. I may be missing something but it
-just seems we're duplicating checking the same conditions.
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+> head:   93204efc930bd7e1d6c4ac323e77b7d1bd856023
+> commit: b82144c319f92784f3ac2ee8c989cf8e265c64c8 ext4: add KUnit tests for fs/ext4/namei.c
+> date:   3 weeks ago
+> config: arm-allyesconfig (https://download.01.org/0day-ci/archive/20261218/20261218154953.H56q2FIE-lkp@intel.com/config)
+> compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218154953.H56q2FIE-lkp@intel.com/reproduce)
+> 
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Fixes: b82144c319f9 ("ext4: add KUnit tests for fs/ext4/namei.c")
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261218154953.H56q2FIE-lkp@intel.com/
+> 
+> All warnings (new ones prefixed by >>):
+> 
+>    fs/ext4/namei-test.c: In function 'test_namei_dx_index_level_growth_and_fallback':
+> >> fs/ext4/namei-test.c:1796:1: warning: the frame size of 1344 bytes is larger than 1280 bytes [-Wframe-larger-than=]  
+>     1796 | }
+>          | ^
 
-As for sashiko claim, seems sensible to me.
+It is something to do with stack bloat added by the kxSAN options.
+A normal x86-64 has a frame of 576 bytes, allmodconfig 1576.
+Marking all the functions noinline makes no difference so it must be
+somewhere in the function itself.
 
-- Nuno Sá
+David
 
->  	}
->  
->  	/*
-> -- 
-> 2.98.0.rc1.299.g237ac43ce3-goog
+> 
+> 
+> vim +1796 fs/ext4/namei-test.c
+> 
+>   1583	
+>   1584	/*
+>   1585	 * Test 10: HTree index level growth (splitting full dx_root into a 2-level
+>   1586	 * tree with indirect_levels == 1), max htree level -ENOSPC enforcement, and
+>   1587	 * corrupted dx_root fallback in __ext4_find_entry and __ext4_add_entry.
+>   1588	 */
+>   1589	static void test_namei_dx_index_level_growth_and_fallback(struct kunit *test)
+>   1590	{
+>   1591		struct namei_test_ctx *ctx = test->priv;
+>   1592		struct inode *root_dir = get_mock_inode(ctx, TEST_ROOT_INO);
+>   1593		struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
+>   1594		struct inode *file1 = get_mock_inode(ctx, TEST_FILE1_INO);
+>   1595		struct dentry parent_dentry, child_dentry;
+>   1596		struct buffer_head *bh0, *bh1, *found_bh;
+>   1597		struct dx_root *root;
+>   1598		struct ext4_dir_entry_2 *de = NULL;
+>   1599		unsigned int root_limit;
+>   1600		int i, err;
+>   1601	
+>   1602		ctx->es.s_feature_ro_compat |=
+>   1603			cpu_to_le32(EXT4_FEATURE_RO_COMPAT_METADATA_CSUM);
+>   1604	
+>   1605		KUNIT_ASSERT_EQ(test, ext4_init_new_dir(NULL, root_dir, dir), 0);
+>   1606		init_mock_dentry(&parent_dentry, NULL, "dir", dir, &ctx->sb);
+>   1607	
+>   1608		/* Set up a 1-level HTree where root->entries is completely full */
+>   1609		ext4_set_inode_flag(dir, EXT4_INODE_INDEX);
+>   1610		dir->i_size = 2 * TEST_BLK_SIZE;
+>   1611		bh0 = map_and_get_dir_bh(ctx, dir, 0);
+>   1612		bh1 = map_and_get_dir_bh(ctx, dir, 1);
+>   1613		KUNIT_ASSERT_NOT_NULL(test, bh0);
+>   1614		KUNIT_ASSERT_NOT_NULL(test, bh1);
+>   1615	
+>   1616		setup_valid_dx_root(dir, bh0);
+>   1617		root = (struct dx_root *)bh0->b_data;
+>   1618		root_limit = dx_root_limit(dir, sizeof(struct dx_root_info));
+>   1619		dx_set_limit(root->entries, root_limit);
+>   1620		dx_set_count(root->entries, root_limit);
+>   1621		/* Point every index entry at leaf block 1 in ascending hash order */
+>   1622		for (i = 0; i < root_limit; i++) {
+>   1623			if (i > 0)
+>   1624				dx_set_hash(root->entries + i, (u32)i * 0x02000000U);
+>   1625			dx_set_block(root->entries + i, 1);
+>   1626		}
+>   1627		ext4_dx_csum_set_test(dir, (struct ext4_dir_entry *)bh0->b_data);
+>   1628	
+>   1629		/* Fill leaf block 1 completely so adding one more entry splits it */
+>   1630		KUNIT_ASSERT_EQ(test,
+>   1631			ext4_init_dirblock(NULL, dir, bh1, TEST_ROOT_INO, NULL, 0), 0);
+>   1632		for (i = 0; i < 60; i++) {
+>   1633			char name[16];
+>   1634			struct qstr q;
+>   1635			struct ext4_filename fname;
+>   1636	
+>   1637			snprintf(name, sizeof(name), "leaf_%05d", i);
+>   1638			q.name = (const unsigned char *)name;
+>   1639			q.len = strlen(name);
+>   1640			KUNIT_ASSERT_EQ(test,
+>   1641				ext4_fname_setup_filename(dir, &q, 0, &fname), 0);
+>   1642			err = ext4_find_dest_de(dir, bh1, bh1->b_data,
+>   1643						TEST_BLK_SIZE -
+>   1644						sizeof(struct ext4_dir_entry_tail),
+>   1645						&fname, &de);
+>   1646			if (err == 0)
+>   1647				ext4_insert_dentry(dir, file1, de, TEST_BLK_SIZE,
+>   1648						   &fname);
+>   1649			ext4_fname_free_filename(&fname);
+>   1650			if (err == -ENOSPC)
+>   1651				break;
+>   1652		}
+>   1653		KUNIT_ASSERT_EQ(test, ext4_handle_dirty_dirblock(NULL, dir, bh1), 0);
+>   1654	
+>   1655		/*
+>   1656		 * Adding "trigger_split_entry" finds leaf block 1 full and root index
+>   1657		 * full (count == limit), triggering the add_level branch in
+>   1658		 * ext4_dx_add_entry (indirect_levels: 0 -> 1).
+>   1659		 */
+>   1660		init_mock_dentry(&child_dentry, &parent_dentry, "trigger_split_entry",
+>   1661				 file1, &ctx->sb);
+>   1662		err = ext4_add_entry_test(NULL, &child_dentry, file1);
+>   1663		KUNIT_ASSERT_EQ(test, err, 0);
+>   1664		KUNIT_EXPECT_EQ(test, root->info.indirect_levels, 1);
+>   1665		KUNIT_EXPECT_EQ(test, dx_get_count(root->entries), 1U);
+>   1666	
+>   1667		/* Verify the newly inserted entry can be found in the 2-level tree */
+>   1668		found_bh = ext4_find_entry_test(dir, &child_dentry.d_name, &de, NULL);
+>   1669		KUNIT_ASSERT_FALSE(test, IS_ERR_OR_NULL(found_bh));
+>   1670		brelse(found_bh);
+>   1671	
+>   1672		/*
+>   1673		 * Test interior dx_node split (!add_level in ext4_dx_add_entry) and
+>   1674		 * max htree level (-ENOSPC when levels == ext4_dir_htree_level(sb)):
+>   1675		 * Block 2 is the new interior dx_node created by the root split above.
+>   1676		 * Point all node_limit entries in block 2 to leaf block 1 and refill
+>   1677		 * leaf block 1 so the next insertion splits the interior dx_node.
+>   1678		 */
+>   1679		{
+>   1680			struct buffer_head *bh2 = map_and_get_dir_bh(ctx, dir, 2);
+>   1681			struct dx_node *node;
+>   1682			unsigned int node_limit = dx_node_limit(dir);
+>   1683	
+>   1684			KUNIT_ASSERT_NOT_NULL(test, bh2);
+>   1685			node = (struct dx_node *)bh2->b_data;
+>   1686			dx_set_limit(node->entries, node_limit);
+>   1687			dx_set_count(node->entries, node_limit);
+>   1688			for (i = 0; i < node_limit; i++) {
+>   1689				if (i > 0)
+>   1690					dx_set_hash(node->entries + i,
+>   1691						    (u32)i * 0x01000000U);
+>   1692				dx_set_block(node->entries + i, 1);
+>   1693			}
+>   1694			ext4_dx_csum_set_test(dir,
+>   1695					      (struct ext4_dir_entry *)bh2->b_data);
+>   1696	
+>   1697			/* Refill leaf block 1 to capacity */
+>   1698			for (i = 60; i < 120; i++) {
+>   1699				char name[16];
+>   1700				struct qstr q;
+>   1701				struct ext4_filename fname;
+>   1702	
+>   1703				snprintf(name, sizeof(name), "leaf_%05d", i);
+>   1704				q.name = (const unsigned char *)name;
+>   1705				q.len = strlen(name);
+>   1706				KUNIT_ASSERT_EQ(test,
+>   1707					ext4_fname_setup_filename(dir, &q, 0, &fname),
+>   1708					0);
+>   1709				err = ext4_find_dest_de(dir, bh1, bh1->b_data,
+>   1710							TEST_BLK_SIZE -
+>   1711							sizeof(struct ext4_dir_entry_tail),
+>   1712							&fname, &de);
+>   1713				if (err == 0)
+>   1714					ext4_insert_dentry(dir, file1, de,
+>   1715							   TEST_BLK_SIZE, &fname);
+>   1716				ext4_fname_free_filename(&fname);
+>   1717				if (err == -ENOSPC)
+>   1718					break;
+>   1719			}
+>   1720			KUNIT_ASSERT_EQ(test,
+>   1721					ext4_handle_dirty_dirblock(NULL, dir, bh1), 0);
+>   1722	
+>   1723			/*
+>   1724			 * First test max htree level check: if both root (level 0) and
+>   1725			 * interior node (level 1) are full when LARGEDIR is disabled
+>   1726			 * (max level 2), ext4_dx_add_entry returns -ENOSPC.
+>   1727			 */
+>   1728			dx_set_count(root->entries, root_limit);
+>   1729			for (i = 0; i < root_limit; i++) {
+>   1730				if (i > 0)
+>   1731					dx_set_hash(root->entries + i,
+>   1732						    (u32)i * 0x02000000U);
+>   1733				dx_set_block(root->entries + i, 2);
+>   1734			}
+>   1735			ext4_dx_csum_set_test(dir,
+>   1736					      (struct ext4_dir_entry *)bh0->b_data);
+>   1737			init_mock_dentry(&child_dentry, &parent_dentry,
+>   1738					 "max_level_enospc", file1, &ctx->sb);
+>   1739			KUNIT_EXPECT_EQ(test,
+>   1740					ext4_add_entry_test(NULL, &child_dentry, file1),
+>   1741					-ENOSPC);
+>   1742	
+>   1743			/*
+>   1744			 * Restore root count to 1 and insert again: now root has room
+>   1745			 * while interior node at block 2 is full, exercising the
+>   1746			 * !add_level interior node split in ext4_dx_add_entry.
+>   1747			 */
+>   1748			dx_set_count(root->entries, 1);
+>   1749			dx_set_block(root->entries + 0, 2);
+>   1750			ext4_dx_csum_set_test(dir,
+>   1751					      (struct ext4_dir_entry *)bh0->b_data);
+>   1752			init_mock_dentry(&child_dentry, &parent_dentry,
+>   1753					 "interior_node_split", file1, &ctx->sb);
+>   1754			KUNIT_ASSERT_EQ(test,
+>   1755					ext4_add_entry_test(NULL, &child_dentry, file1),
+>   1756					0);
+>   1757			KUNIT_EXPECT_EQ(test, root->info.indirect_levels, 1);
+>   1758			KUNIT_EXPECT_EQ(test, dx_get_count(root->entries), 2U);
+>   1759		}
+>   1760	
+>   1761		/*
+>   1762		 * Now test corrupted dx_root handling:
+>   1763		 * 1) With METADATA_CSUM enabled, __ext4_add_entry refuses to clear
+>   1764		 *    EXT4_INODE_INDEX and returns -EFSCORRUPTED.
+>   1765		 */
+>   1766		root->info.hash_version = 99;
+>   1767		ext4_dx_csum_set_test(dir, (struct ext4_dir_entry *)bh0->b_data);
+>   1768		init_mock_dentry(&child_dentry, &parent_dentry, "after_corrupt",
+>   1769				 file1, &ctx->sb);
+>   1770		KUNIT_EXPECT_EQ(test,
+>   1771				ext4_add_entry_test(NULL, &child_dentry, file1),
+>   1772				-EFSCORRUPTED);
+>   1773	
+>   1774		/*
+>   1775		 * 2) __ext4_find_entry falls back to linear block scan on
+>   1776		 *    ERR_BAD_DX_DIR and still finds "leaf_00000" in block 1!
+>   1777		 */
+>   1778		init_mock_dentry(&child_dentry, &parent_dentry, "leaf_00000",
+>   1779				 file1, &ctx->sb);
+>   1780		found_bh = ext4_find_entry_test(dir, &child_dentry.d_name, &de, NULL);
+>   1781		KUNIT_ASSERT_FALSE(test, IS_ERR_OR_NULL(found_bh));
+>   1782		KUNIT_EXPECT_EQ(test, le32_to_cpu(de->inode), TEST_FILE1_INO);
+>   1783		brelse(found_bh);
+>   1784	
+>   1785		/*
+>   1786		 * 3) Without METADATA_CSUM, __ext4_add_entry clears EXT4_INODE_INDEX
+>   1787		 *    on ERR_BAD_DX_DIR and falls back to linear append.
+>   1788		 */
+>   1789		ctx->es.s_feature_ro_compat &=
+>   1790			~cpu_to_le32(EXT4_FEATURE_RO_COMPAT_METADATA_CSUM);
+>   1791		init_mock_dentry(&child_dentry, &parent_dentry, "fallback_new_entry",
+>   1792				 file1, &ctx->sb);
+>   1793		KUNIT_EXPECT_EQ(test,
+>   1794				ext4_add_entry_test(NULL, &child_dentry, file1), 0);
+>   1795		KUNIT_EXPECT_FALSE(test, ext4_test_inode_flag(dir, EXT4_INODE_INDEX));
+> > 1796	}  
+>   1797	
+> 
 
