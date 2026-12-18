@@ -1,72 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583769;
-	b=hrshqhVM3xtjY14xl3tme3mQymyjQ+oGl/l0LkBCf50TH1KKGMpp6sXWV3/nteIrN3oO
-	 xYFORp8kuelkxUz4Kn3nDp/N7+jfw1EYoYiw2Y658UOLyaBDUNWdNKurh+M2VhOoLoBpw
-	 cXfXWgkUmdhuPP26j8b7Oxm6xr7zOrlyow79SM1Aliy09s81y2rOYJfFh6lv1l2UxmtQq
-	 0+8BQSAdE61Cgiyl+Y/khrfHBBRxanT3orSZss34lnfr4vCmV6H+/iVlwAXgGzL01b2jx
-	 5XKbt1Gw9sMSFNpykN3NyJrTa1fK3IIpZmNCKpjZOaYegVNXmV2lf3UTaE5PMOpo1ZQ==
+	t=1797583881;
+	b=roDREG449gDziubKpNeFbtBJEMw8DzZdAay2qg3Wwpfs7U8GkUNJt2hRIiD0dhhEBRyn
+	 z/ladHZoMtqxVk4Tr9+h9H9N3A2ABos2n07saa4k1ytGlORgCA286veSWSYzYLptqWBmv
+	 blAJGweP3HJ/nRaZmA3AT/bJIWWGCu4jlZ6oX7MhLgrXnYP7xB8X+wsrM2ACKntEr+1hw
+	 J73ORtNpyxWq2AxsbtVRJbQwKThl/QrJf6RJ6VQWpua2nHpGSaC941AY58BAH7hDXNErN
+	 itcZGKOmXel9wdi13jjGXmIPZxhNXCjq+LJ4E6EwjPTtZM9OZZPNdVJIzBmzLwwgKMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583769;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
-	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=OmDY5GWMV0ZKDAHgZYfdzhpx9AzoOe8u0L3Ec740Q/w=;
-	b=X8R+iZm7JdJiXGaY7l9wfvW1uYa7y0NOI5wH0vJTCkBaHj2w38BOh/7+Mwh0P6CnrSZ+
-	 gnhoiUe7acaEs5h4mWuMn25wPycYCm9xsacWkMGb51bDppEzqPF0Lrlq3R1v045GTEH+I
-	 SnZSjqMxjgCuSU42FAcve4IR6ujyaUe+Bi8cS3uKpUHFLpbWkknn7dnmz2L0XaOdhjq4g
-	 8V6EWTMwwU9TjFZKblcHUzioH0rPE6uloGVUIKwv/mK6QD0djFjEs9A3+UDxqhkumAFuz
-	 8IkFCqDV85Srbq1Wr285RiIib0ZXXrFFMqlfylSLTx0WDJgTkqafyWWU6ToDxLCqfcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583881;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=6N4a45a+iSp680jCJy3F9ilCT+IhjigcGD3YNZdp4q8=;
+	b=V015DTbFEaQckndcuf05qp8rLNZlhKvRT7hv7+AIo5XiA057s7f6gI8hdC2+LzanekkJ
+	 G6txcYeK9Vq2BZRoidICqF5zq41Pgxr63sM10kk4QXbuK2gsRMHSTx0KMYLSIpLXVgDa0
+	 zXewk7/V4tRIeb4qTq+QsNgbcH5uFsHTFB/y162SJerw/ZjuC0rvM9XY3i6Or6sfq3Kgn
+	 BnlgL05HRxlXrrDMnZ7KTvvnMH/ohgOpzbQWm9E8ldN4n7GhgWyQtEIgsYSD/Oezhsoku
+	 mASpf1+hUJW2zKYOHc+nrZYanpZjoHLsO9c5tXoHpoHwaYOHohR8O0S9UvzvIphibmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA7BE606A334;
-	Fri, 18 Dec 2026 08:49:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA7BE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdR4CEcZ;
+	arc=none smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30616606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30616606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdR4CEcZ
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c56afafd76so410363e87.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:51:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Message-ID:Date; bh=OmDY5GWMV0ZKDAHgZYfdzhpx9AzoOe8u0L3Ec740Q/w=;
-	b=1ev+ODUXZWICK6QoaKfAsGjGRI86EOsruR1wMntEltMIDrX3CNHa3ci44Vh5sF
-	3/HjvM5JRw5D3Y7RcXSjDEu+F6KSEDBwUfFFhjaSrKTAtVt8QZB9S+3K1kIrGUji
-	JTnkwsZBki+SXGV67bPBZwN8/+Wzps00O109XhkdYK2lQ=
-Received: from [127.0.0.1] (unknown [113.200.174.23])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDm7jOK8yRr_2cJAA--.7324S2;
-	Fri, 18 Dec 2026 16:49:15 +0800 (CST)
-From: XinCheng Wang <26031212453@stu.xidian.edu.cn>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-    "Martin K. Petersen" <mkp@kernel.org>
-Cc: John Garry <john.garry@linux.dev>,
-    Jason Yan <yanaijie@huawei.com>,
-    linux-scsi@vger.kernel.org,
-    stable@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Bin Yu <byu@xidian.edu.cn>,
-    Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH] scsi: libsas: Bound the host name copy in manufacturer
- information
-Message-ID: <179758374445.5948.6748716032853142323@stu.xidian.edu.cn>
-Date: Fri, 18 Dec 2026 16:49:04 +0800
-X-CM-TRANSID:BLQMCkDm7jOK8yRr_2cJAA--.7324S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uFW3uFW8ArWfWw18Xr1kZrb_yoW8Wr15pF
-	Z3GFy7WFy8tay8CwsrC3WxCrn5Aa18JFyUGay7Cw1F9ryxXryqyrWvkF18AFn8tF4I9FWU
-	AF4DtFW5u3W5AaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Gr
-	0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
-	rcIFxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GFyl42xK82IYc2Ij64vIr41l4I
-	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
-	xVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
-	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8I
-	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
-	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfU8xRhDUUUU
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAQULBWsj9gGIRwAAs6
+        d=gmail.com; s=20260707; t=1797583879; x=1798188679; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6N4a45a+iSp680jCJy3F9ilCT+IhjigcGD3YNZdp4q8=;
+        b=VdR4CEcZ7kAo+x4MxejE0VhnCb8uing4LUHyt83s8Bg9GYiBhTQbDOn2YuzEtSIegp
+         cKSGKLki8TZlnIbap7NMZEKsCWKx352+I9LRFWgN17UZulNVgSlYJIp+hG6otPXFVH9H
+         ydNpMMUyQhplVtULJCjYAIdHsAYHpmQ8X2ZmcY/WCtIK7Y4OhzgMdKDW5/tMPs4ee/Vq
+         gbbxuv8XUwSoMnopz0wIUEqVAeiPxY0LD33dPPNokclo766EcooeCrC35KwOkHYLQoAw
+         Y9F22iOyVqzBcUB7SCphOp2AEKwzvjI7dqVI1Swv6XAGf2H3jr/KxosNPBX1P3zaRnhI
+         Lotw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797583879; x=1798188679;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6N4a45a+iSp680jCJy3F9ilCT+IhjigcGD3YNZdp4q8=;
+        b=S85BeRQ8ds32Ul8Cnf8XFkFp/2aSMsPaDnyVJ2XXQJLynr98ZoI1F/uNocc75gQ5ez
+         rEzqPKpQ2O+7XsrvBvZu+mGyYePpDuKbpQ2BbSG930Y09+d+ic6iJlMIDFg4OUXTPvRj
+         jW7ErONjYwtZhyXeO/40hGyqlNtfT1ez5J0XpQpZdxHiPkTcNFXU28hsXlVjAYTPlzgn
+         jRFBzm3f86mHnx+EGaAeiiinGX1KFfvhnP5SjPaaTt/hwhxgReCyrVfURuumt0ExvzaI
+         ryxa0NAPTC2Kgm7Ii86cvohOGBtVXVzOnXVqtOs9iKn5ITejr5C5lvakEbN5+qY+zOtl
+         oiUw==
+X-Forwarded-Encrypted: i=1; AL+hErGnP16RVBdycTG58J9E8x7oP1xUlo03LPfu2FxiM56feMViL81ir4yX8fH3/4rHmr2DEwSLbeuNtqMC8/c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1pc/+rp8TiK6Q2f3nKWbvCYrPgiXDZ8ELiv97oTfw/KcDC8rm
+	JKdrWOI7QTRv6ofTH4Rd6IIVPWm9c0sHji7oGD0ljo8VHqyi4eOSTHVMEaB+j2M5
+X-Gm-Gg: AZFdTZdR3iNlvAetKJuNCytyVD6lSH/HS1DLQz7lRuWejalo2OI2DnUI7ww7ViIbHgG
+	CHqqjngZ7jhNhna9ex92SdlFHAVwYiZAH0ewYz1ufkdT3yMmaAvJaeUrAtoSEluJkB84ElTQs0n
+	7UJQMz6xw1lBAk1x16oMJZR1kzP8BGKv7xpEmcLFo5OvI0tBVVFo2j9O7HpqXrFJoIo4q7vzLW4
+	Q3hlsnnSI0U6h40UjhLqfgZE4Qd2nuzrxirk4T1Wl2GvD/yKEofjyBSA9PpV//4gJRh9gDspaCp
+	ei+zkibweAz4LCzByirB3vrnd15jcTFc+CtQ0l+TeRuYLSx5UFDzAAtWWQ3Qqm/2HKu4tEI23pt
+	V8ZJCQDBBMZUtwg/SpAHV7EsToPWmCmLjLmKBqkGR+WXaR+uISrTkWACuBYehertJNuy4dSuaa0
+	1fZ6SimXfSk6YhcpRTSz0kdu8bBowes3PDppZ1mnXNnINCxkDFqGh5LtM/JAauIwkETrXWwCv5C
+	BaFjwra6xkEtGr+RLgHw7Kf8G6ubGUuEX/thAFBg2iWSci58UkaxIVJVjszKWrV7bmF1wTQ1a/i
+	fwF6l1sEJNKwOeyx6G1O/Rjk1xqkuu2C0L7WVZ5kwDGW4bPqxmEdjVXQ/OjrBVKgzhwGfmNK0+t
+	tm07ASMl3aUFmlrWW0mk=
+X-Received: by 2002:a05:6512:2512:b0:5c3:9bae:199c with SMTP id 2adb3069b0e04-5c55ac90723mr985590e87.19.1797583879067;
+        Fri, 18 Dec 2026 00:51:19 -0800 (PST)
+Received: from gmail.com (78-71-189-157-no2450.tbcn.telia.com. [78.71.189.157])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040df08sm2307551e87.62.2026.12.18.00.51.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 00:51:17 -0800 (PST)
+Date: Fri, 18 Dec 2026 09:51:16 +0100
+From: Marcus Folkesson <marcus.folkesson@gmail.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: Michael Hennerich <michael.hennerich@analog.com>,
+	Bartosz Golaszewski <brgl@bgdev.pl>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v13 0/8] I2C Mux per channel bus speed
+Message-ID: <ayT0BLcnzMCeEt6T@gmail.com>
+References: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
+ <ayTwdT_tktKzde8a@shikoro>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,41 +102,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="PXx2tUkojDvVha8p"
+Content-Disposition: inline
+In-Reply-To: <ayTwdT_tktKzde8a@shikoro>
 
-The host manufacturer information response copies a fixed field width
-from the SCSI host template name. A shorter name does not provide that
-many readable bytes and KASAN reports a global out-of-bounds read.
 
-Copy only the string contents and zero-pad the remainder of the field.
-Keep the full field width for names that are at least that long.
+--PXx2tUkojDvVha8p
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Host SMP processing introduced the fixed-width copy from the host
-template name.
+On Fri, Dec 18, 2026 at 09:36:05AM +0100, Wolfram Sang wrote:
+>=20
+> > This patchset has been used and tested heavily the last months
+> > on a custom board based on a da850 (DaVinci) platform.
+>=20
+> I assume the drivers you changes (ltc and pca) have also been used in
+> this setup?
 
-Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: XinCheng Wang <26031212453@stu.xidian.edu.cn>
----
- drivers/scsi/libsas/sas_host_smp.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yes, but with more focus on pca as we decided to go for that one.
 
-diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
-index 2ecb8535634c1558b53772423daaec75fe6ee247..4bb390fc53c646c72bba4a0569176c02d0e78554 100644
---- a/drivers/scsi/libsas/sas_host_smp.c
-+++ b/drivers/scsi/libsas/sas_host_smp.c
-@@ -267,8 +267,8 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
- 
- 	case SMP_REPORT_MANUF_INFO:
- 		resp_data[2] = SMP_RESP_FUNC_ACC;
--		memcpy(resp_data + 12, shost->hostt->name,
--		       SAS_EXPANDER_VENDOR_ID_LEN);
-+		memcpy_and_pad(resp_data + 12, SAS_EXPANDER_VENDOR_ID_LEN,
-+			       shost->hostt->name, strlen(shost->hostt->name), 0);
- 		memcpy(resp_data + 20, "libsas virt phy",
- 		       SAS_EXPANDER_PRODUCT_ID_LEN);
- 		reslen = 64;
--- 
-2.34.1
+/Marcus
 
+
+--PXx2tUkojDvVha8p
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEBVGi6LZstU1kwSxliIBOb1ldUjIFAmsk8/8ACgkQiIBOb1ld
+UjJO9g//Yw2TeRRRKJcHZObpsa1krkiQEe+GdGG9Ov9j1bk9a5wE1x4bJ7NjGi5N
+6c0TVedrqzKb6608rTV5GAK4dQUrmgxTGLHyvkgVJVISaUql1/AM0DZ01DvgSd2s
+KyHJz+pzHcrZc1q/HOsxvqSk2hPrjin1+4SL6JH43OekUApKh4/xJSmwN/84rjtC
+yYzZUSOCp2WZG2OBcqOEO+2DeH+HAW8Ns4Hh9+yPuavKuaJjLAdWPniPPojI5Hst
+4KqNpc6kQFwTEXPGEYZiMJ4UrGgRNoDkG5jQVE/bfnmDQOGn9ahMU/U8m1kGobib
+tlDJhyswT3/WSwbCy1X57DxRPNzj4fERl4Wg7mAE/S7WzdOm3IAxC32Krkji2Tlq
+wvx5o3fyNL7KA3gd88pNM43wXesPvmYxOOPiPQHN4vBeO67QnycP0vXRIJkpwhyt
+C6kAScG7sSUXArRPvENoJsi71QVs35HBru5w3uAiUXguQYFlXWUSg0oWhtwKdXz+
+PG0cOVHNrB8aaUw/dR2UTEdpGoiif7e97wvqk9Czcp+FVZVRiF9Q1U++n2p5HXH6
+GhsTLmVNkKSo2ZRmlICmOAR6FGXe/JIXJGTeadUQLIH9susFEiPaXvsniWv69dpq
+NEkVzaGfaA/yZ7O/EBwuRpYLXUIOUrbqh3BpLRf6XZo8z4n8XzE=
+=E6TI
+-----END PGP SIGNATURE-----
+
+--PXx2tUkojDvVha8p--
