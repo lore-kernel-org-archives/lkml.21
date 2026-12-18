@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588023;
-	b=NeJ9zoUUDwTcZls2+f6umw3/yxF8lb27LMIAmt9i72TiW/7TPF1z+ugeB2sQ9eevbGL0
-	 PZIEjgJzOCGaM9F/8WGqKVirBBAoDGMq4tUawYOyUlrjSrDDmxduxj0L62oB9OHCjBXFH
-	 RiVNONBOltmazHDG745HaOdQfCGMbcX+zYBEPpHerb3xxLjOcP5uJOjPkPgyYWfVMGt/p
-	 IhWym+s5YpzTynM4nlKpvIuuLFjUBroQ/pZGGyqzFrHVh2W+x5gs/TuiOQ32h2f+PrCZR
-	 OCNsF17+4gqllNi3H2QBMgToeUlKmXHaJfY/6xNCqYHIzilV7/WWVYwP7g/fA+yj2tA==
+	t=1797588035;
+	b=i4ItX/plZxvuh4SBKA/YkYeNLjSvA2Lg1Fv5xtsQqc6NWBhODrnuDZNuB2/PN3MWKR7C
+	 K4yO6XOOH9xDX8JG4t+pRaQ4Y3fOL/vSZ2x2kp1XeSMb1U9in3toK3HahDLtMAEQw/xQj
+	 08szCV1Q4f3MsNaQZRoLqRTRq74GaAs8XHka4jsrf3Jmwg6h9Fwelrgpmk1WEZmCXyfI2
+	 HeW6IfM4WR9uVnFTpIO+vjHIVK7GbFoXM4SLeYEHGkrZGD7eYPavLrWD2RBrjwkpeQrfX
+	 14fSzKx9B+w2SRTgHzakbagsCksikbeWIESHnx34wsOeEG/lD1cp5snhDmR6cltDrvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588023;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=FFVmSplNQVmPa5GOc14vqInvZkyT/Upxr8zNSG5i018=;
-	b=k181aO7NwwTIVPXdpPF2n6oMsHZ5rIBgH19niojdLfY9yBxX41i+9KMBVplQwEp8mZ2p
-	 0o8lGRQWL3XIfEc8Gnri/7yjMyEoxr7XYk9CjK1LiGRlhcYUc5iW1+lFmlWgjJCHLyU8u
-	 +mQ3MdsVnmaz9b5tX1X4HilTLt0SaCSyDshDzHXOdPLhA4JxfeYUhrx8hqw+ugRqH83o/
-	 TNO0cancg5g/Y8yvX5EExgG5N57/E2o7RNs/HfkHlcVRnTGMGpFnI3eyzg3Irw/gEZZaI
-	 0vcCZqEZtDP8b4vpObZuhrDkJqVTcaOC5eJ+dOCdlbbYM50nDigyFtAi5qMEy2ab8+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588035;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=AvM7ctIvtmdCvPGi3Z8kcNUOR6zCHjeowheR2gNCptE=;
+	b=jazY+7P8jtDH++tFa+HAz7sgPQNYOCg59VOBjUSiUQWfOGTeb1ZwpzIV2VBNxDN4lfs6
+	 z6jJUmIW4Zmp/x9qbFmA8CTig8LkWFn+WBwollyqNbxJLMzNXiIWlO7tVwIQj1Zi5pbg4
+	 0gMxMqvmrgYBCEJe3aX+H1p8Jnb0p4jp6nwgrWiFFlBUyReWogMuY4M/8X/wLFxNCMZ6h
+	 HNX/UNLvoZJhNp3LH9OD1If2eNhWmCFX2Ww4lOo30t7mA9uhfjKGjhLy3zI1hvF858tv9
+	 yIW8NjTT7jTU/LeCKtFRYalcX9qDo8RB6CMs+tpKZM/N2/zU1gqvexSi8lmgXbd1Ijg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aEcvM7ng;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D3B606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D3B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B2kWecQO;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66B58606A32E;
+	Fri, 18 Dec 2026 10:00:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B58606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aEcvM7ng
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a32576da88so1019694f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:00:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797588020; x=1798192820; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=FFVmSplNQVmPa5GOc14vqInvZkyT/Upxr8zNSG5i018=;
-        b=aEcvM7ng4yv+ZDmuVAFoTx5iXYRxdzb0CPnSZf3eEStnFhvM/ASlBNO7435XNhfXav
-         jq6av0R/m+mPJ2CG28643kWW4SS/rMMEGMkZSsWbjnv8SNZTBHLULK9K/gsHWyTKK6S3
-         eddzlR0y9gVqJ6uHIAMW9Ec6B4C/dYZnUbAV3+4GHnRAtCRVZHkjzIqBgmzPwMC0vrL6
-         IdYjgmh7gdga+JEzYGPNxyVibp+SjWW/HH/6XB+AgRbE5145YFVqAZwZBBf/Hrxp4ImE
-         8Z6HAj60tkQIQZkwlEECg8C3cJBqNG99Cbr0Mlw/4qm4mtMFyENix+qJdDnb6KNG7TvO
-         YvUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588020; x=1798192820;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FFVmSplNQVmPa5GOc14vqInvZkyT/Upxr8zNSG5i018=;
-        b=qNJ1oDFRviUBOhVJFZWUnRHslUbKcYKLX0QqWkAQ9pZzWlA6899v2gGBZwuX3TZl0l
-         iU5XnKJTaQCHzug57zJMKcNH9G44nWkja3IHqJXCKCisSfyHryPrhWSQF54ydB+G/QmO
-         ARc6BnUfby2dbmEmn4nEoZ0XwXa44lBTIConHELBBfjRNwUfBK/8nomnmZsUgQWKgcL7
-         VmdAYyoIlADvSI+I0ZfGeRt1o0+NcBrSsonlHduUn8tbprI+++v6KPKf9TxWfs8KjkL9
-         K7fRf10yTl/4oEbPpE7MOdCTD/WdMJIDP2AJmD5hnYrYRPKOCsi27Y1+sn3OxCpXXadx
-         lBGA==
-X-Forwarded-Encrypted: i=1; AL+hErEPq/IwJ6gQUYokux4FSJSMY3gGO9IouCfeKaqO6uMdUfZiusL8ZJG4sXi5mSGBoKaKR4NhG64C+c2c4xM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrQkk2YQFY9FTtTEV8aT79x/NwlpgqSdGm36XXgCjilJuhjIFc
-	dyt1kKXh5pabA8OZH+PDfsq+YrIh2Ns6hCGpqD+h+wjovhhEEZkZ4CMjdnngMEsHV8gu
-X-Gm-Gg: AZFdTZfGU1zCfTavY5f7EMzHZW8E6jb+sRpnJtGvZN4E0rgv9ALl197psbewQh1TR8J
-	Fp9mv8VNmdLzBMYzmZipAiJVseqjVF/aHicn0e+BY8Z13VBie9TjrB/JaY1FPzh5SnvFPrPGHo3
-	f+mv6rknjrcABKfREPXB2uj6CiW49bvY1FtSBMgL/US6rJvvpVWKNUqnu23hlX8etY1kNTcwE4f
-	LpvY7b1FE3m+7bgpGf+yEFWg+cFWdjJcbXbS5JwjA9HFxji3NALGZtNJnRKzq3K3/FbXuHjDbN+
-	Z+SZsW8IE5rQUttJmOOkgoCGWe+TKZo8ek4zN4jOPIV763L9LHXfAJva3Ua3Ww6IiSifnxnTylh
-	w4la7TczGWOvozvwZwJrGUE6NIB8/VuYgpCzhHt42QVDbF3GvZX74uI29QDWoDXR81xVAyaFwU4
-	fGHB9mmiVcREu4WjoP8xEAjz7HMz1VihYqgOM3c4vHFBEIHAsdP9t6bJyRxmaRMjUAhoegPvfgr
-	x1Vt69ELBertCFOeVxZb99bzY2uuzW7JnkeUmYoOnChlO+vvPJ/VLSuhagmDBEoSYwu8/B3M6bx
-	O4Q4r8hXsAR1Z+oLLkLsF7YRIz4erevn6ENSjll3M6qgF79EpgaDcWezFv9rBKPz/tZYSpXVHcc
-	EkMzguVNy
-X-Received: by 2002:a05:6000:4a17:b0:49d:78ad:a2ec with SMTP id ffacd0b85a97d-4ec1cfe52a1mr8411530f8f.25.1797588019611;
-        Fri, 18 Dec 2026 02:00:19 -0800 (PST)
-Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm18604237f8f.32.2026.12.18.02.00.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:00:19 -0800 (PST)
-Message-ID: <45d7d2a7bcd402d0c17c5964537a039451acfd6b.camel@amutable.com>
-Subject: Re: [PATCH] smb: client: don't send the raw value of a kuid_t
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Josef Bacik <josef@bacik.io>, Paulo Alcantara <pc@manguebit.org>, Namjae
- Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N
-	 <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, Bharath SM
-	 <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org, 
-	samba-technical@lists.samba.org, linux-kernel@vger.kernel.org
-Date: Fri, 18 Dec 2026 11:00:17 +0100
-In-Reply-To: <20261215-b4-smb-sid-ids-v1-1-e9abf0b19f3e@bacik.io>
-References: <20261215-b4-smb-sid-ids-v1-1-e9abf0b19f3e@bacik.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B2kWecQO
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DB3CC143D;
+	Fri, 18 Dec 2026 02:00:31 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.81.85])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DF4F43F632;
+	Fri, 18 Dec 2026 02:00:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797588034; bh=HjE/44KH1zbo3TMFNaHY9HEQHCWahl0xA22j5+ckLok=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=B2kWecQObQPEE6UF+bzCT/SC1USpx7rNDUOS5hv+oZ7vEUDBNSCEDiUfeuGdHdOZ0
+	 D+r79lrEcw9rCSCGQSMxgxFesGlNZ8Bvw49lgOjHiMB3xMMl/N6Sl6GLdov8rYACRr
+	 4YtEwPh/lkq1u1B0ZVWSzR3/neRIJ4GYMXOQ96Xc=
+Message-ID: <47f7aa38-b828-4771-8fbd-1d6dc01b7ce9@arm.com>
+Date: Fri, 18 Dec 2026 10:00:30 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,91 +53,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH] fs/resctrl: Return unhandled monitor read errors
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
+ Tony Luck <tony.luck@intel.com>, Reinette Chatre <reinette.chatre@intel.com>
+Cc: x86@kernel.org, James Morse <james.morse@arm.com>,
+ Jonathan Corbet <corbet@lwn.net>, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org
+References: <20261218034833.71617-1-jiangtianfeng@linux.alibaba.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261218034833.71617-1-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, 2026-12-16 at 15:18 -0500, Josef Bacik wrote:
-> With idsfromsid, the client sends the fsuid and fsgid to the server
-> as
-> SIDs.=C2=A0 It uses the raw values of the kuid_t and kgid_t for that,
-> which
-> only happen to be the ids in the initial user namespace.
->=20
-> Use from_kuid_munged() and from_kgid_munged() instead.=C2=A0 No functiona=
-l
-> change.
->=20
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+Hi Jiangian,
 
-LGTM. Please feel free to add:
+On 18/12/2026 03:48, Jiangtian Feng wrote:
+> rdtgroup_mondata_show() handles EIO, EINVAL and ENOENT with special text,
+> but other negative errors fall through to printing rr.val as a numeric
+> value. For example, MPAM can return -EBUSY when a CSU counter remains
+> NRDY after its final read attempt, which would otherwise look like a
+> successful zero occupancy reading.
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Yes, there is some discussion around this in this thread [1].
 
-Kind regards,
-Alex
+[1] https://lore.kernel.org/linux-arm-kernel/1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com/
 
+> 
+> Return unhandled negative errors to userspace instead of printing rr.val.
+> The existing special errors and successful zero or nonzero values remain
+> unchanged.
+
+Reporting an unsanitized and unconsidered error code to the user from the architecture code is likely to inadvertently
+expose the internal workings of the architecture code to the user.
+
+It seems reasonable to me that instead an unknown error code could report "Error" and that -EBUSY, where the monitor
+should just be temporarily unavailable can report "Unavailable". The catch all for "Error" should just be thought of as
+a safety net and if there are other error codes that the architecture reports we should be deliberate in how we handle them.
+
+Thanks,
+
+Ben
+
+> 
+> Qoder, an AI coding assistant, identified the error-propagation gap and
+> helped prepare and validate this fix.
+> 
+> Fixes: 4d044c521a63b2cd394ea6e3547012032145e47e ("x86/resctrl: Abstract __rmid_read()")
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 > ---
-> =C2=A0fs/smb/client/cifsacl.c | 3 ++-
-> =C2=A0fs/smb/client/smb2pdu.c | 8 +++++---
-> =C2=A02 files changed, 7 insertions(+), 4 deletions(-)
->=20
-> diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-> index fd5a0b72f5746..d0f6a55c61cd0 100644
-> --- a/fs/smb/client/cifsacl.c
-> +++ b/fs/smb/client/cifsacl.c
-> @@ -1086,7 +1086,8 @@ unsigned int
-> setup_special_user_owner_ACE(struct smb_ace *pntace)
-> =C2=A0
-> =C2=A0	pntace->sid.sub_auth[0] =3D sid_unix_NFS_users.sub_auth[0];
-> =C2=A0	pntace->sid.sub_auth[1] =3D sid_unix_NFS_users.sub_auth[1];
-> -	pntace->sid.sub_auth[2] =3D cpu_to_le32(current_fsgid().val);
-> +	pntace->sid.sub_auth[2] =3D
-> +		cpu_to_le32(from_kgid_munged(&init_user_ns,
-> current_fsgid()));
-> =C2=A0
-> =C2=A0	/* size =3D 1 + 1 + 2 + 4 + 1 + 1 + 6 + (psid->num_subauth*4)
-> */
-> =C2=A0	pntace->size =3D cpu_to_le16(ace_size);
-> diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-> index 8d6c11099f6a1..ca9a8b25be96d 100644
-> --- a/fs/smb/client/smb2pdu.c
-> +++ b/fs/smb/client/smb2pdu.c
-> @@ -2767,6 +2767,8 @@ add_twarp_context(struct kvec *iov, unsigned
-> int *num_iovec, __u64 timewarp)
-> =C2=A0static void setup_owner_group_sids(char *buf)
-> =C2=A0{
-> =C2=A0	struct owner_group_sids *sids =3D (struct owner_group_sids
-> *)buf;
-> +	uid_t uid =3D from_kuid_munged(&init_user_ns,
-> current_fsuid());
-> +	gid_t gid =3D from_kgid_munged(&init_user_ns,
-> current_fsgid());
-> =C2=A0
-> =C2=A0	/* Populate the user ownership fields S-1-5-88-1 */
-> =C2=A0	sids->owner.Revision =3D 1;
-> @@ -2774,7 +2776,7 @@ static void setup_owner_group_sids(char *buf)
-> =C2=A0	sids->owner.Authority[5] =3D 5;
-> =C2=A0	sids->owner.SubAuthorities[0] =3D cpu_to_le32(88);
-> =C2=A0	sids->owner.SubAuthorities[1] =3D cpu_to_le32(1);
-> -	sids->owner.SubAuthorities[2] =3D
-> cpu_to_le32(current_fsuid().val);
-> +	sids->owner.SubAuthorities[2] =3D cpu_to_le32(uid);
-> =C2=A0
-> =C2=A0	/* Populate the group ownership fields S-1-5-88-2 */
-> =C2=A0	sids->group.Revision =3D 1;
-> @@ -2782,9 +2784,9 @@ static void setup_owner_group_sids(char *buf)
-> =C2=A0	sids->group.Authority[5] =3D 5;
-> =C2=A0	sids->group.SubAuthorities[0] =3D cpu_to_le32(88);
-> =C2=A0	sids->group.SubAuthorities[1] =3D cpu_to_le32(2);
-> -	sids->group.SubAuthorities[2] =3D
-> cpu_to_le32(current_fsgid().val);
-> +	sids->group.SubAuthorities[2] =3D cpu_to_le32(gid);
-> =C2=A0
-> -	cifs_dbg(FYI, "owner S-1-5-88-1-%d, group S-1-5-88-2-%d\n",
-> current_fsuid().val, current_fsgid().val);
-> +	cifs_dbg(FYI, "owner S-1-5-88-1-%d, group S-1-5-88-2-%d\n",
-> uid, gid);
-> =C2=A0}
-> =C2=A0
-> =C2=A0/* See MS-SMB2 2.2.13.2.2 and MS-DTYP 2.4.6 */
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261215-b4-smb-sid-ids-544f949a91c8
+>  Documentation/filesystems/resctrl.rst | 6 ++++++
+>  fs/resctrl/ctrlmondata.c              | 2 ++
+>  2 files changed, 8 insertions(+)
+> 
+> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
+> index 2750f2eabf70..b98bbddfe13f 100644
+> --- a/Documentation/filesystems/resctrl.rst
+> +++ b/Documentation/filesystems/resctrl.rst
+> @@ -644,6 +644,12 @@ When monitoring is enabled all MON groups will also contain:
+>  	each instance of an L3 cache. Each directory contains files for the enabled
+>  	L3 events (e.g. "llc_occupancy", "mbm_total_bytes", and "mbm_local_bytes").
+>  
+> +	A read can fail when the underlying counter cannot be read. The existing
+> +	"Error", "Unavailable", and "Unassigned" strings
+> +	retain their special meanings. Other negative errors are returned to the
+> +	caller instead of being formatted as numeric values, so a read failure can
+> +	be distinguished from a valid zero reading.
+> +
+>  	If telemetry monitoring is enabled, there will be a "mon_PERF_PKG_YY"
+>  	directory for each physical processor package. Each directory contains
+>  	files for the enabled telemetry events (e.g. "core_energy". "activity",
+> diff --git a/fs/resctrl/ctrlmondata.c b/fs/resctrl/ctrlmondata.c
+> index cafebdff70dc..80119e8c0cdf 100644
+> --- a/fs/resctrl/ctrlmondata.c
+> +++ b/fs/resctrl/ctrlmondata.c
+> @@ -765,6 +765,8 @@ int rdtgroup_mondata_show(struct seq_file *m, void *arg)
+>  		seq_puts(m, "Unavailable\n");
+>  	else if (rr.err == -ENOENT)
+>  		seq_puts(m, "Unassigned\n");
+> +	else if (rr.err)
+> +		ret = rr.err;
+>  	else if (evt->is_floating_point)>  		print_event_value(m, evt->binary_bits, rr.val);
+>  	else
+
