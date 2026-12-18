@@ -1,101 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.64
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797590719;
-	b=jpuAuF+TkCevnmH5xbiGfVK97tvDblgXE9uAYJ3iO5F5fjgBBIQf/TMxCBemtvjl9eoy
-	 bmmGGWrjCNhJn4KIbiorkc10ouTLBFS+ycftALJEZoig0anM7vtJC30F3cd6zLJcaL78K
-	 Xt6OuT+E02q2CWjsKbP6GabY7rTJ7Po/A77juZXIYzMtPaTmeL+kSW5Cwpk6yMyTZOGVX
-	 4c6MicXFSHFsXtAjflKw1lcBNCkJk1/KirmsrFa5OGkYfJ9/c9LjCKvWKo1StSX0fPPJQ
-	 7QBXu9RqfnckbXqbd/otUa4KpPvrpBTG3ciSdjcncMRfESxwXLzb7XJP/BsCD426dyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590719;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2A8zUZGwnYLLAMQAkxTxEdyZbkC1Th2dsNls3AhVlog=;
-	b=2ky1XeTp9J4o8E9OyYNr2U13VGwmC06xP4WQnu+xOlEwe1ZXXcA0rcQQ+S25c7BakwxC
-	 d5UgCFhEPpUUFouqFnl2rLaIMGDbqEqCfFw70io+UHdhfH9Cz1hHsjuPhlE3/j9vxSnYK
-	 oeef9n1QkD/vYp4ihYLlZsoyabXN0vlfRQlHywSdcqpV95AyV+HpKNxeIKf8aksvDgTdQ
-	 elZA0SIeXnrDPN92plzecs8TjusFfN/L6/cVRZ3nphnwTDwPTBuZtkOAYG+r0Zyu+Lb2o
-	 tXkjgZxrsv6G4XH8ELCSmqikfnEAMOBWixSZFwyBr07a0pYXIQzo8lgKGRJyNeJKYrg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ualJcQiH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.64
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010064.outbound.protection.outlook.com [52.101.46.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797590732;
+	b=rfXxZhLdPdPZ8f+MIbi1WDY+OZD6JCuZ3dqToD1EfzImdw6YEZxiMmECkXEoimsDCF6E
+	 1VRz8+P1iPoVUQTA8lStYVNQ+WgpSAsi/5JywP55+exzrD7+F3nZBtxxx5eTP2kWanU4j
+	 5QDt1RZNhxlECxvhV+jHW2K6X8mzC4tmGDwBP0E9I1MrIsC/cUUqKJ0GEdxF4tM00qZZZ
+	 eBIjxlztG5jtEpFOfCZV5WCbjOPSuyrTbtwubClht0EqxjWzCE5QvuPyNoHe3NFgNFL/L
+	 aXafC/V0VUcsODEOAdu41PZY+TvAos4upuW+ECVdyTcnNWiGMSe3aaagh+s3ZiGTgiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590732;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=S/R+w5073lDXxJdcQjswMJWlg/WL9tukcwFO6yF+aKc=;
+	b=fi2z3O6l1FvP1aYqM4e1NQqBxAkzUhGt6ZuxXth992DbNc49eSDwcCVOoA5L8jI4Mrel
+	 ObchhVyyAN4iHjINqGkFPe0B6uQvl6XArxWw0su+JAokyVU/9UNmM/1LxTJ4uCJqrpIxi
+	 C93iKHykIhKyYxxNQ+940BhTqN4jPp0eNGMqkF/la8FaPedJQ7J3rNlcjdqnUyZRFesAD
+	 C+ijo9Ue7buj7va1fZWelEmFxzpPAaRMcjRRzIrUKRsAJKi48J92rL9/veDzmI6a+j+jB
+	 d8/xVxf9S0w1FYDjYgAQPEqDWH+7vRZJgnCc0PfHpNFoi8CBRfK4vKuQd0svj9B1adQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=liJLJYZ4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dzOxH0Gc;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A181D606A331;
-	Fri, 18 Dec 2026 10:45:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A181D606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E7AD606A684
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:45:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E7AD606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ualJcQiH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=L/F2LhFT+bBY7ZzRWmK8sW5RWgGC7w0xRK3JRR9UsCBcOjV4C6yFh6R5IvvpnNUseV/LgvURZc2YAcLtkaHmSCN6zn0CMhUGkR26s3INu8vw0kOLhZp/AMiRRkB9AFbbQyghZCsXBJym8X6kfrZ7ieZZZQYbej1Vb265H/Wfj0x5vWB4WkIyoY/ZdXxZoooA7xKoJlVcO6uH9Cwvskpj57Bg9/+HzhEu+nAWEfHc/EDt5eYEgGfHOIrmvTvFn5FVPOP3+MY4YC46UQfLwO9d+OrJm1pJqnXx9ius2edZN1rxp4vpHS9lc43+OoH/zE83tSYgsgtwRSYCm0MzfIM9Sw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2A8zUZGwnYLLAMQAkxTxEdyZbkC1Th2dsNls3AhVlog=;
- b=eQ7n3gKtEhqRzJw8aenBwsg2yXpiivpy7dVAUN5apsIWoPQWPusPWqk2hHgkfAoULRBdyJr55ooT/ltqqVst8OBYtQW3YW0ucgtSQtn7zQarCi1Ht079qYujUmHSb59LBlCya13ao7SBoazxyIowX4BVGPjF0QcqlHaO5H/t9XSER+loiRlDrR89nQdupoalbzTp30Qh5jcJZFILM59c8CAI108/3ur0upR2WpPGxxf2ZN4kKAABFp/8TNvjuebKxpW1pIHhkwnsIzvFpaLpo4sCDUe1PYzh3jYe0YsF1S3Dfi04HiLJyDcO8ot0v7FCGVRr8cwbmKfsrvaxbYVtoA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2A8zUZGwnYLLAMQAkxTxEdyZbkC1Th2dsNls3AhVlog=;
- b=ualJcQiHOJFPQxagkrxBr1gbB7G62kkvFrtrT9XjO283oZglb9G4LMF2gh86axNQrQV9bqcQODWrRn5Uz6m6rKE9ssNVzjyUWeiu+gOScc9kn9RDxTi4uzR9iQi7/Byy8FDW+4qGqsI9oDtwXqYtOouVtfokDSeQ+KjUUx/MuW9gEXguW4/YO+AQ87T3QoYtaK83XggaAOy51yeWufApM5Vq3cLnNWcanOhSNK87zyF/sMesI6Gbnum41yf38cF4nNedNZ+liw/WDEnueCtfFcZzZd7pIdVy7P0VmmbUvwcvye3GuL5te1HjalbwCy7DhH4O1R+0658u6OmdMAbJSA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by IA6PR12MB835995.namprd12.prod.outlook.com (2603:10b6:208:600::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 10:45:15 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 10:45:15 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 19:45:12 +0900
-Message-Id: <DNNSQ4TWBST5.27N0F46CYYR8U@nvidia.com>
-Cc: "Miguel Ojeda" <ojeda@kernel.org>, <rust-for-linux@vger.kernel.org>,
- "Yury Norov" <yury.norov@gmail.com>, "Boqun Feng" <boqun@kernel.org>, "Gary
- Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
- "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- "Georgios Androutsopoulos" <georgeandrout13@gmail.com>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] rust: num: Enforce bit-width invariants in
- Bounded::default
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Aayush Khanna" <ayush25khanna@gmail.com>
-References: <20261217034809.97544-1-ayush25khanna@gmail.com>
-In-Reply-To: <20261217034809.97544-1-ayush25khanna@gmail.com>
-X-ClientProxiedBy: TY6P286CA0041.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:3b7::18) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=liJLJYZ4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dzOxH0Gc
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Psji1844289
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:45:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	S/R+w5073lDXxJdcQjswMJWlg/WL9tukcwFO6yF+aKc=; b=liJLJYZ4c1+5bjXL
+	xkz3EenEcSM2kz1Qfp6lEajaTXA28bUyTaCd9fxpaZdJU5C1NjsPe+x6OunhaICo
+	XZKv/PhfW5kEKr7dULI/tnUPGrKo3pAYBk0qMOAAjPLQmzZRR01S7qrQtAv7Eglr
+	lT7yOluLo7ThV/fLxvAfE7ri9wiYDA7Lo7h4nmk16+nHTrzmWRyYB68oU5rKYFLW
+	pl5YGgjJqgJSCioCq12D74bsowgd936ykybRuzauiwOBT7Pb9amLZdtNYLWLy3om
+	gYDT0ZFA2Y+QaFTKlmIDfRTWdRll8rvAm3/C3QPo6LtiQQtgFJh4PCSpGcoOzQH7
+	/Mv/jg==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp12qv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:45:30 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b960b7c547so1835633a91.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:45:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797590729; x=1798195529; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :from:content-language:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S/R+w5073lDXxJdcQjswMJWlg/WL9tukcwFO6yF+aKc=;
+        b=dzOxH0Gc4uWsT+LVcPl2tTxGFTOwVZERt46xY498LMn0Ey8g7xW3IGWvPU6SSOrgeO
+         cZSe6+wtxuwaau30YvcNzYHVicmd6jNQM9AQN6ganXfb3veYwpxUGWM+5jdjEg1EWuvO
+         aAsFTFV9gyfn8Q/Hq+TH6pHHHhh7YXY6/zscYWVuS2D8JEw8pfq2Q3Y0fMvbpAV4jaS4
+         PgTtgNG+NySaJc+zcY49hR9xm3Mz3m7XNfmzFKE+IGt2SObaUX+/H9ENHUC3uB2zNhqd
+         dloiuwruDAGK/b48suQvBt6at3hM0g6MQBI5BdOmJQ/hWZx0kfigTB89SWpEawkBYtSZ
+         zFHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797590729; x=1798195529;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :from:content-language:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S/R+w5073lDXxJdcQjswMJWlg/WL9tukcwFO6yF+aKc=;
+        b=IcYZOvDOtjQC6laAQTmTJ7EITGsALi+zEeqqBPbYeZ0SzQlTAiKK/qtBMJNsOD8UJq
+         RH50kBQ3//8nWA+0B7/XJsrno8KNCiBtZyM9W8zqtjuW/e8VTJ8KoIezY6C/biSKeH8h
+         4ZKE+k5mRpozj5vaYQXftvFDG3FqXcrsmlr98MgSlCkl9Uwc7GZ4pe91mNmIPbj4tT2g
+         IGCPywi4weXKWl84RMa0XkIgdmbdD15Fz6Isu1W7RG1CouUerqaiVKxkltTtUDQDoCz1
+         2QbnKv3EsApLSDip3hKJakq5zUWBZ8x/N7xsY0QLGvt8eSh7JSaFqy60eyUbC/SyBm1H
+         WuOQ==
+X-Forwarded-Encrypted: i=1; AL+hErGgQijZ3pxNrq9d8YO2m+CfCaFt/g3wqRgsZLiFAwkKLPckL0yEB9S3wyahAw9gctWsRV8MbaEBOCQIKoA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvEQTa0PCvolAMTQPWPzOUI6nX7YNLjZ1jbg65JxSvWbZDS3Pf
+	GoDJCUNMDj0bt9PtN/tzd3gTpIfr/GlBjKNcE8GQ1YI4u7AohI78KalAoOzincUt9Hf2VjQ8gGy
+	UHhx10s1j2QY1z1ffhuYgg+VV/7woQxusrJN10ZmYH1cyPXA3SKlRDHIq1/GPnYjQu48=
+X-Gm-Gg: AZFdTZeO+/W3LoAoc66Zd0H3IVJJjNALMs9XxMAKP/XkqAFjKfGhfFzT7iDJlmRYeNc
+	z943V8sgQifIicwypYLDUqElh7ezevnSwR1KPwcOOWFT9RQeSUwBRrtTRb3Jo8XkSoxQKY8Lep8
+	XYpU8VbYP3gsOyTgA4UTDp0vzPNaKMWqxFk6/fzMMFc74nvE5sETCyKtE0TdoIv+e2TyJG1S5yR
+	RNQQT+SYR4jef+pMcz3Bwdjk2ai67XcMK/h6Tsu60ko3hKu8WCdgrJu8/v2FCmuzk4QD1o06MQN
+	L+WB3RbY84upaP31FmFmkiLyUzhpJfNpTNq22Ut7PXhvN0IaBZSzIjR54J0OQEYDsvpbIhOFBRV
+	ik/i4e5YbPOM7q0OmbY0U24vcjrOpWUJkMZR1VPM0grNZLEqcfnEaGk7b4lnZsYOUw8DusE7M8o
+	tfiX4dc4yiUrw=
+X-Received: by 2002:a17:90b:35c2:b0:3b4:12a9:2dc with SMTP id 98e67ed59e1d1-3b96fe84cebmr3854955a91.8.1797590729062;
+        Fri, 18 Dec 2026 02:45:29 -0800 (PST)
+X-Received: by 2002:a17:90b:35c2:b0:3b4:12a9:2dc with SMTP id 98e67ed59e1d1-3b96fe84cebmr3854914a91.8.1797590728291;
+        Fri, 18 Dec 2026 02:45:28 -0800 (PST)
+Received: from [10.218.26.96] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db76246sm1448318a91.4.2026.12.18.02.45.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 02:45:27 -0800 (PST)
+Message-ID: <ca0d485f-8fa0-403f-ba72-ae9667788238@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 16:15:21 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,90 +116,302 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|IA6PR12MB835995:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1838f837-e2f0-46c6-3214-08df5cf3ffb6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|7416014|376014|18002099003|22082099003|10067099003|261021121427099003|261021135927099003|261009223027099003|261102123227099003|261022105027099003|261026140227099003|261028144727099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	/u8fJRTfsvYngJJVPbX0qYLBHwk3h8p8R3IC/jDILL6P7sVTiNFbbBLK+I6Cy25QIY4vNBX1aKsLgaANl8paE1/TMGqMK3NijUMCFUMQCGMnU7MOf6ac4c+uDse/ir+hSHkY/Nt/vJ3fXyOI7CG6NCL2EXVKrHb2+K4O1FMEx+O6SNpmImKUe4dGFR81p9X+88lJxhsj4ZZBuCesTdUXbwYxG1pBbSYxi9MTqSKnRT+8nY62yt5CErp1/3dlO7viHWT7hciG/Sh73lbCB2XxlqvLvjuI0Me6HXW+On2nfs1UkmOLYd05AfJMJaFAy7R5tIKBeuqdzBOutdP6wcufanirymfftdJ7ztAwrvjvDSxm44wjVGqIdowXKKtFTkVvSfl/xWWuJWXsgvlbSQZIbUzBZ/7pf2SW0DMOgUr6/7nPaIjJuWeiFziTihwYjXu4QTrKuHzVnspnoBxLki51QQn1C1netnCY0LY8Jfv828D40up9e7e3S24ccVW+KMvM+4bUSGYac98xm6EiWngqp8l2j7oKaSC9sgEc22j5vBP3sftD2qtrfhh2LJ4SgummKtFfu+55MpUXbKBprgDqm6DXzuTR95SwnzibPlRPxRS6QPXU433gfzn6dCvhtJiKrovaan0diKY4sAmotAvhUTsbf2Gv/rzeTbc5BWMhztc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021135927099003)(261009223027099003)(261102123227099003)(261022105027099003)(261026140227099003)(261028144727099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Z25BbXVQUWg5STlZRnNkYXBVTzNNZFJxZ2hzaHpIVldhYTI2c0EwczBDRFNj?=
- =?utf-8?B?Z2piYUxzdUJvM3pTWExBd0RQdHRVejVnZExleVliZUlMSjlXNTZhUWtoUUF4?=
- =?utf-8?B?NFBjUytWZ1A2NUpzM2RtUm9YbDZqdHBndW1Yd3Uya2l6UEJPOFZsdEpBa0Qy?=
- =?utf-8?B?aTgrQ281TDY4VDFWMloxQkZ1clF3YkthcjJHMVhPV25pNFRldk9jVjg4SWVE?=
- =?utf-8?B?M1hQMzE3VkVRbEcvTTdmVHZhUHhQaE04RU9yZSsyUi8vbXRnbjVYUzRrbmtJ?=
- =?utf-8?B?eTV6aXROUlVNMU5CQkJic3NyTitLdnFaT2ZZKzg3N2tCSnc0eUxTM1VHei9u?=
- =?utf-8?B?dzhLOXE2QldUQWUrcU1wbytxeGVUWWE3SVFVYzNzc1M3TFJuc0V6R1R5Kzha?=
- =?utf-8?B?TkNuNHE4azRUenpnSVFPUHZkOEQ0ZXd4MVQ5eG0valFtQitJTzZlejBNbzVa?=
- =?utf-8?B?eXNQSTJ6cFk3UVRsVnRSS3E5WmhZSFZucWxaaU40R1dRSWQwQTVsNEVkekR4?=
- =?utf-8?B?SFBKU3dqZlMrOE0rSDVaSXUzN1k2OEhqNEVSbGdnL2FQRXlLOTVKRVNzeXla?=
- =?utf-8?B?V3pjQm5FbUdMdVA2amtDS05peWZWRit3YVE0ODM1RzNaVktha0lSSDY5RklQ?=
- =?utf-8?B?S1dCZmFzMjg5WVVoYkVyQTIyQkRyeU04elgwVUdxckhSbWxibU8zRUJhZ2FP?=
- =?utf-8?B?cy81SmhEQlpwbkhvZFI4ZHhPdXZuc2FoOHNxNFQ5MThPUXliOUsxVnAzZkxV?=
- =?utf-8?B?eHd6bWdtVVM5WTByM3hDVU5BU0gvdGZzTHNOZ0FWQnh0eVN6c2dLOG1Jdkg0?=
- =?utf-8?B?Y0o1REEwVW1zWVNCdGFnSENmQU1HeDZ3aTlVM3dJT3dqaHF5NHArdkU3UlJl?=
- =?utf-8?B?YnYzeFdXQzRjSU1QMy9DWVB6eUZLWnEyQmtTTi9FVWJBY0RyWHRTVGlkYitT?=
- =?utf-8?B?T0xEZmo3OWk0QVluUWdPd2xNUGhtNFZ5bFY5Y01DL1FpNVdyNlJzb21LUllE?=
- =?utf-8?B?QVRvVmovSU1KenhKUkFHZXFFbFpZallYTnRwL2dtV0Q4ZzhnajdjZWVpS01S?=
- =?utf-8?B?ZUtjV2dGK3dJczNaVzcyZ1k1QkdJNExzZVkzRm8vU2tiNlN2MmhEcmlGVTlI?=
- =?utf-8?B?OEVvOXlSZ1luNlFOYWJBK2pJUXQvL1FsSUhYMkRwcnBKTnBiWjdBdG9qTkZQ?=
- =?utf-8?B?K2lCU2poeXlxWTY0RlRtWkNqbG9ncjNpb05nY05kalZoNG1kVEhZNzF0YnBX?=
- =?utf-8?B?UFowZFZlOXNYNC8xN3g1anM1c3YxWkJFY3JlNmkvY1FKdEh3QzF2QVFkYjg2?=
- =?utf-8?B?RjVYUGZTcG12Z3hlSFJBMXNtZS9zZ1g5ZHp1NUJXYUNEbzJ5dzRSeDA3aHBs?=
- =?utf-8?B?T2Y0YU95aWlGMmRycndzT20zVTNZYVhnSXBCUjdaQmhXOXlaejM3WGFxeGxQ?=
- =?utf-8?B?NlJyMWUvb3pJTW9HU3FlVHpMRlkxazZSQjF3RnJEK1ZUQStnU0FCSVAwayti?=
- =?utf-8?B?VERUa2FLREN1QlNENkZsNGdzTWxTS0RxTW1ja3NNVTBCcktGWkJFbVk0UTgr?=
- =?utf-8?B?cEtaRVpzanhJY0pQeXZXWHdFTWFwSDU3eFpBckNRRFNJMTQwN29GQ0JvVDgy?=
- =?utf-8?B?SmVwY3ZxYjlGWHBkQlhkcldmTDBEMEs0NmM4NTJtc1JwckZyQ0FvdjBiWksy?=
- =?utf-8?B?RmhFc2xFeDAraUxpVkwvVE1mNE9Bb0k1RE14VzBzQnpjeWZaK2pDWmQ4QzZV?=
- =?utf-8?B?Y2lCaWJVajZBWFRSdDVZR1VMdzdmNXBralFqWDJqdE4rYWQ4NUYvUHJmenVr?=
- =?utf-8?B?YVQ3UWVwNzROVmNmdzM0WFY2WWNuSnYyMHpYVngyYldlZGZrdCt6a21jeFcw?=
- =?utf-8?B?UTNiVG9SZithZzcvb3E4T3k0Y3M4TzVqMHY4Vkt6RXN2Ky9EdmVEd1hVUDZY?=
- =?utf-8?B?cEdFQlVpQTBzVWk5clNyNFg5SzV4NXQ0Q2hYWk5XNFdMVDVnbGpBUStiMEZO?=
- =?utf-8?B?TUthSTYzMUZPY2l3VGRHcVdNbXBrZXlxSk5sK1EvMUNUNVNHRzYzYXF4bExh?=
- =?utf-8?B?dFZmUE55Tks3dXF5RW8zUHM0bWxIWnBiMXNvT1NZZ3p0MlowSjA4S3k2UXpQ?=
- =?utf-8?B?Z2NNYjRMRURtSGxZL01UKzNDc0lybDRUc1o0THV1a1dmZm16NTJpMjZ0b3B0?=
- =?utf-8?B?Yy9mOWoya2pwR0twMnNseGhmV3pvT3Y5UTFlRzgyUkE2WlcrWmV1bU5yYU5X?=
- =?utf-8?B?djk3cm9vRFV1ZFBkRWczZkFZeW9KcjJpUHoxQmpQNnprOFhwbC94YlFsNldS?=
- =?utf-8?B?RVQ4dE1mNkpZc0piZERoUWRnenFkd3VNQkRJQy8zaG95TVVkSElWRHdsN2R3?=
- =?utf-8?Q?++jyVPterWkBXX92G58EAbyPwhdy4bnIUaYq94Pcad5W8?=
-X-MS-Exchange-AntiSpam-MessageData-1: bQ/cNwQBncQ+NQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1838f837-e2f0-46c6-3214-08df5cf3ffb6
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 10:45:14.8852
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7a9KvMwAwZdZ/t781nQhVS1KG1cnCVj8N18w0tbN+fTe5YH2Kw0+ghNeNyLOwRxtourBiMnRSM5rhookFdZNQw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA6PR12MB835995
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/6] tee: optee: Register TEE devices on the platform
+ bus
+To: Sumit Garg <sumit.garg@kernel.org>
+Cc: Eric Biggers <ebiggers@kernel.org>,
+        Bjorn Andersson
+ <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+        Neeraj Soni <neeraj.soni@oss.qualcomm.com>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+        Sumit Garg <sumit.garg@oss.qualcomm.com>,
+        Selvam Sathappan Periakaruppan <selvam.periakaruppan@oss.qualcomm.com>,
+        Basant Kumar <basantk@qti.qualcomm.com>, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org
+References: <20261111-ice-migrate-tee-svc-v2-0-29d19f6c92ab@oss.qualcomm.com>
+ <20261111-ice-migrate-tee-svc-v2-4-29d19f6c92ab@oss.qualcomm.com>
+ <179757968833.13118.764308325163513742.b4-review@b4>
+Content-Language: en-US
+From: Harshal Dev <harshal.dev@oss.qualcomm.com>
+Organization: Qualcomm
+In-Reply-To: <179757968833.13118.764308325163513742.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: VSIvon65w-jO8985IDd1PU4_rwsCaTm7
+X-Proofpoint-ORIG-GUID: VSIvon65w-jO8985IDd1PU4_rwsCaTm7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MiBTYWx0ZWRfX+0XBIoA3gHZM
+ dO6wkdfJNazfqvZ7P/p0aw6fYn0Q8WXCGUkHetB5BLWnTPLgfdr5saDzemcj3dlvLwlDZCBGdte
+ FObF48WNqmEspVtlOqWqE3/K+IeZeCi3sVNcYVIC3fH6eIc1oSI5FUBu/OKdlSWSCAWY8SBhXx0
+ THBgXSzuMPdvyZGAZSAYpaZ98zsObEVm+YyurQNyzo49HQqS+23HfIsPTKrFXrZVL7d0Cp3NEG/
+ eqa6SyFa7WLqihxQuGjFix02D0uv3QPqEwCZyACNmn0D1xsbs642oO5eqohmzmBHfQo+pYlop0h
+ RiJzZaa+TwcVhPg3EVN8eRmqrGXuKdWRai5eZd5tzd+qFnC7bKMh7gXgaQviJo8PFT0chXMOcAt
+ MgDwrBcRzG2wSGKPLQnDCdEGuuXS/2y5BxAnx0qw9IeMjRtsQHdGbTIvkJ4zWL9h6ZD5PeK9QSK
+ gKeDXIDSxTbEaiP4XPg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MiBTYWx0ZWRfXxJLwfwI5Nqna
+ XYQi6doYQx2ho7kn7n8BDfNdYKs31Zqfev/9XkoXnaMkUVpYmGOLXaIco4Cy2abuqBYLQt5IteK
+ CjUZKddF7SJBejCOfxNpNwXJ4UQMnLg=
+X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b250eca cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=I-NXzGQ5lGgM9EOJLe0A:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
+ impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180042
 
-On Thu Dec 17, 2026 at 12:48 PM JST, Aayush Khanna wrote:
-> Bounded<T, N> requires N > 0 and N <=3D T::BITS. __new() enforces both,
-> but the derived Default implementation sets the inner value directly
-> and skips them. Safe code can therefore build invalid values like
-> Bounded::<u8, 0>::default(), and dereferencing one can trigger an
-> arithmetic overflow panic or break the type invariants.
+Hi Sumit,
+
+On 18-12-2026 01:11 pm, Sumit Garg wrote:
+>> The Qualcomm Inline Crypto Engine (ICE) driver is an independent platform
+>> driver which polls on availability of a TEE interface (SCM driver) before
+>> checking if the ICE secure service is supported by QTEE by querying the
+>> qcom_scm_ice_available() API.
+>>
+>> The TEE subsystem currently does not provide any way to notify regarding
+>> the availability of a TEE interface, i.e. whether QCOMTEE or OPTEE have
+>> probed. And so when migrating to the TEE subsystem via an ICE TEE client
+>> driver, ICE needs to defer probe until the OPTEE ICE Pseudo TA becomes
+>> available on the TEE bus. This means that for OPTEE builds without the
+>> ICE PTA, the ICE driver would indefintely defer probe and the dependent
+>> UFS/SDHC storage driver will fail to come online.
+>>
+>> Add support for optionally registering the back-end TEE devices which
+>> represent a particular TEE (say OPTEE) on the platform bus via the
+>> tee_platform_device_register() API. This allows drivers which poll on
+>> TEE secure interface availability to be notified even if the TEE service
+>> itself is not supported.
+>>
+>> Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
+>>
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index 1d0896c4bc8f..b3458213848f 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -23017,6 +23017,7 @@ L:	linux-arm-msm@vger.kernel.org
+>>  L:	linux-crypto@vger.kernel.org
+>>  S:	Maintained
+>>  F:	drivers/firmware/qcom/qcom_ice_tee.c
+>> +F:	include/linux/firmware/qcom/qcom_ice_tee.h
+>>  
+>>  QUALCOMM INTERCONNECT BWMON DRIVER
+>>  M:	Krzysztof Kozlowski <krzk@kernel.org>
+>> diff --git a/drivers/firmware/qcom/qcom_ice_tee.c b/drivers/firmware/qcom/qcom_ice_tee.c
+>> index 694aa05847f0..39f7094439d9 100644
+>> --- a/drivers/firmware/qcom/qcom_ice_tee.c
+>> +++ b/drivers/firmware/qcom/qcom_ice_tee.c
+>> @@ -5,6 +5,7 @@
+>>  
+>>  #include <linux/kernel.h>
+>>  #include <linux/module.h>
+>> +#include <linux/platform_device.h>
+>>  #include <linux/slab.h>
+>>  #include <linux/tee_drv.h>
+>>  #include <linux/uuid.h>
+>> @@ -22,6 +23,9 @@
+>>  
+>>  #define TEE_NUM_PARAMS				4
+>>  
+>> +/* This represents the back-end OPTEE device */
+>> +static struct device *__teedev;
+>> +
+>>  struct qcom_ice_tee_private {
+>>  	struct device *dev;
+>>  	struct tee_context *ctx;
+>> @@ -281,6 +285,18 @@ static int qcom_ice_tee_import_key(struct device *dev,
+>>  					     lt_key, lt_key_size);
+>>  }
+>>  
+>> +bool qcom_ice_tee_is_available(void)
+>> +{
+>> +	/*
+>> +	 * Paired with smp_load_acquire() in qcom_ice_plat_probe().
+>> +	 *
+>> +	 * This marks the availability of the OPTEE interface informing the
+>> +	 * polling ICE driver that the platform supports a TEE.
+>> +	 */
+>> +	return !!smp_load_acquire(&__teedev);
+>> +}
+>> +EXPORT_SYMBOL_GPL(qcom_ice_tee_is_available);
+>> +
+>>  static bool qcom_ice_tee_has_wrapped_key_support(struct device *dev)
+>>  {
+>>  	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
+>> @@ -398,5 +414,30 @@ static struct tee_client_driver qcom_ice_tee_driver = {
+>>  
+>>  module_tee_client_driver(qcom_ice_tee_driver);
+>>  
+>> +static int qcom_ice_plat_probe(struct platform_device *pdev)
+>> +{
+>> +	/* Paired with smp_load_acquire() in qcom_ice_tee_is_available() */
+>> +	smp_store_release(&__teedev, &pdev->dev);
+>> +	return 0;
+>> +}
+>> +
+>> +static const struct platform_device_id qcom_ice_plat_id_table[] = {
+>> +	{
+>> +		.name = "optee",
+>> +	},
+>> +	{ }
+>> +};
+>> +MODULE_DEVICE_TABLE(platform, qcom_ice_plat_id_table);
+>> +
+>> +static struct platform_driver qcom_ice_plat_driver = {
+>> +	.probe = qcom_ice_plat_probe,
+>> +	.id_table = qcom_ice_plat_id_table,
+>> +	.driver = {
+>> +		.name = "qcom-ice-plat",
+>> +	},
+>> +};
+>> +
+>> +module_platform_driver(qcom_ice_plat_driver);
+>> +
+>>  MODULE_LICENSE("GPL");
+>>  MODULE_DESCRIPTION("Qualcomm ICE TEE driver");
+>> diff --git a/drivers/soc/qcom/Kconfig b/drivers/soc/qcom/Kconfig
+>> index 535c8619197b..8dc75c252f52 100644
+>> --- a/drivers/soc/qcom/Kconfig
+>> +++ b/drivers/soc/qcom/Kconfig
+>> @@ -296,6 +296,7 @@ endif
+>>  config QCOM_INLINE_CRYPTO_ENGINE
+>>  	tristate
+>>  	select QCOM_SCM
+>> +	select QCOM_ICE_TEE
+>>  
+>>  config QCOM_KRYO_L2_ACCESSORS
+>>  	bool
+>> diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
+>> index 452896b1858f..4844621b7497 100644
+>> --- a/drivers/soc/qcom/ice.c
+>> +++ b/drivers/soc/qcom/ice.c
+>> @@ -18,6 +18,7 @@
+>>  #include <linux/platform_device.h>
+>>  #include <linux/xarray.h>
+>>  
+>> +#include <linux/firmware/qcom/qcom_ice_tee.h>
+>>  #include <linux/firmware/qcom/qcom_scm.h>
+>>  
+>>  #include <soc/qcom/ice.h>
+>> @@ -132,7 +133,13 @@ static bool qcom_ice_tz_ops_registered(void)
+>>  
+>>  static bool qcom_ice_tz_is_available(void)
+>>  {
+>> -	return qcom_scm_is_available();
+>> +	/*
+>> +	 * Both back-ends should be available before we check for
+>> +	 * qcom_ice_tz_ops_registered(), otherwise we could pre-maturely
+>> +	 * assume that TZ does not provide any ICE secure interface.
+>> +	 */
+>> +	return (qcom_scm_is_available() & qcom_ice_tee_is_available());
+>> +
+>>  }
+>>  
+>>  static int qcom_ice_tz_invalidate_key(u32 index)
+>> diff --git a/drivers/tee/optee/ffa_abi.c b/drivers/tee/optee/ffa_abi.c
+>> index 702da7d98fbc..2c0065f3d9e4 100644
+>> --- a/drivers/tee/optee/ffa_abi.c
+>> +++ b/drivers/tee/optee/ffa_abi.c
+>> @@ -1177,6 +1177,14 @@ static int optee_ffa_probe(struct ffa_device *ffa_dev)
+>>  	if (rc)
+>>  		goto err_unregister_devices;
+>>  
+>> +	/*
+>> +	 * Device should only be visible on the platform bus once the
+>> +	 * child devices have already been enumerated on the TEE bus.
+>> +	 */
+>> +	rc = tee_platform_device_register(optee->teedev, "optee");
+>> +	if (rc)
+>> +		goto err_unregister_devices;
+>> +
+>>  	INIT_WORK(&optee->rpmb_scan_bus_work, optee_bus_scan_rpmb);
+>>  	optee->rpmb_intf.notifier_call = optee_rpmb_intf_rdev;
+>>  	blocking_notifier_chain_register(&optee_rpmb_intf_added,
+>> diff --git a/drivers/tee/optee/smc_abi.c b/drivers/tee/optee/smc_abi.c
+>> index 51624443359b..85ee76173982 100644
+>> --- a/drivers/tee/optee/smc_abi.c
+>> +++ b/drivers/tee/optee/smc_abi.c
+>> @@ -1920,6 +1920,14 @@ static int optee_probe(struct platform_device *pdev)
+>>  	if (rc)
+>>  		goto err_disable_shm_cache;
+>>  
+>> +	/*
+>> +	 * Device should only be visible on the platform bus once the
+>> +	 * child devices have already been enumerated on the TEE bus.
+>> +	 */
+>> +	rc = tee_platform_device_register(optee->teedev, "optee");
+>> +	if (rc)
+>> +		goto err_disable_shm_cache;
+>> +
+>>  	INIT_WORK(&optee->rpmb_scan_bus_work, optee_bus_scan_rpmb);
+>>  	optee->rpmb_intf.notifier_call = optee_rpmb_intf_rdev;
+>>  	blocking_notifier_chain_register(&optee_rpmb_intf_added,
+>> diff --git a/drivers/tee/tee_core.c b/drivers/tee/tee_core.c
+>> index 1aac50c7c1de..0d3c266b29c7 100644
+>> --- a/drivers/tee/tee_core.c
+>> +++ b/drivers/tee/tee_core.c
+>> @@ -10,6 +10,7 @@
+>>  #include <linux/fs.h>
+>>  #include <linux/idr.h>
+>>  #include <linux/module.h>
+>> +#include <linux/platform_device.h>
+>>  #include <linux/overflow.h>
+>>  #include <linux/slab.h>
+>>  #include <linux/tee_core.h>
+>> @@ -1225,6 +1226,26 @@ int tee_device_register(struct tee_device *teedev)
+>>  }
+>>  EXPORT_SYMBOL_GPL(tee_device_register);
+>>  
+>> +static void plat_tee_free(void *data)
+>> +{
+>> +	struct platform_device *plat_dev = data;
+>> +
+>> +	platform_device_unregister(plat_dev);
+>> +}
+>> +
+>> +int tee_platform_device_register(struct tee_device *teedev, const char *teename)
+> 
+> I agree with Eric here, registering a platform device from the TEE core just
+> to signal that a TEE driver has probed isn't the right abstraction. Also,
+> the OP-TEE SMC ABI platform driver is called "optee" too, so
+> platform_match() will match it against this device by name.
+> 
+> And this approach isn't FF-A ABI compatible at all.
+> 
+> The alternative you proposed with a reserved UUID device on the TEE bus is
+> also a hack, devices on the TEE bus are meant to represent services that
+> clients can open sessions with.
+> 
+> OP-TEE enumerates the PTA based devices synchronously from optee_probe(),
+> so once the OP-TEE device is bound, an ICE device missing on the TEE bus
+> means the ICE PTA isn't there.
+> 
+> I think you should rather expose an API from TEE core to check when the
+> TEE implementation device (in current case being OP-TEE) is available or
+> otherwise defer probe until it is.
+
+Ack. Thanks for this suggestion Sumit. I will try to add an API which checks
+for TEE devices registered with the TEE subsystem.
+
+> 
+> Also, the TEE core, OP-TEE and ICE driver changes should be separate
+> patches.
 >
-> Implement Default by calling __new() instead. Invalid bit widths are
-> then rejected at build time. The default value of the backing integer
-> is zero, which fits in any nonzero number of bits.
->
-> Fixes: 01e345e82ec3 ("rust: num: add Bounded integer wrapping type")
-> Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-> Closes: https://github.com/Rust-for-Linux/linux/issues/1280
-> Signed-off-by: Aayush Khanna <ayush25khanna@gmail.com>
 
-Added a
+Ack, will ensure I keep these commits separate.
 
-  Cc: stable@vger.kernel.org
+Regards,
+Harshal
+ 
+> -Sumit
+> 
 
-and pushed into `num-next`, thank you!
