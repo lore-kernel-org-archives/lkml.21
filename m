@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797614209;
-	b=0/0jh1xXZ8AA9/jdR2ZJAM0/XjfgWrjzUDqf++s7UIxHHIkgkghg6q2/fMRiMnyiAcUs
-	 wQCCYBPaiWR+hR8T4WdLqCW5/i6kuMehpzfCG+v2mtBnGR9UO77jpGCWsguMLqX3L3fcS
-	 J4IbHJ2kUAYBlMW18ws2BAgvv1t3Xfh8oz7i6cac+m5bSF2Zhf2uIS922Jr/0CPi9+7u0
-	 8+Pqe1HYxEz9+vNInRRdzxD3MG5wO5/Z7zb+x1aMSfPfUyp0wk+xvM+zqbFiOtqA25ZLW
-	 2eFHbSk+BRDYE2QxS71WMtCnk2bKwgvZtfEIwPVi4Q9E4SumJ5WBUdyiMIs6w/WSGiQ==
+	b=lmFvty7ab8VZQtb9VmJxc9DlhacFLpBG8YAiIIrwR4A+IHk3T4Lz4OeObKVpwrc9TCaB
+	 6x0NGk4CIBCY7HkdHWQla0YTK7ecEc2VC6284SIblSOpf0yE0mEBWUrmbJOzdXTsBdLWE
+	 2W4RimRQVqHokJ3EcdtJ+wKTl6yklsTX5nb6xSyABcOxV9YbBXeAHIlHbxfB7VT7+5gar
+	 ZkIPEzjpnP5phSITtKPjSeIZQw3lQamXYhi33Qc2qoEDYnhMp3OMNz0wWACmfRSYl2cO2
+	 7V+k6FV441uCpOnjlQuQ8J2qV4XPfOFnp3Ut0oiHJ2XIi13BJwOtzLRwuyhUOyPlBZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797614209;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nwxF8DutAiUPZPTKv9oIG5jCTJMlEf4oqNkOJO8Zo98=;
-	b=t8j4jm4eOLUz/Q0MeGE2p6WWHKdM+fmORKvse6867bw/gsLRFEJS+QgQHQ5w6FYzcAcl
-	 +Inf6RdAEDHxi24UBISnb181xBWpIVAZAj+69LKADYaerH6EOQILzh6RRaVmkgrqCuaj4
-	 QMePRA85bkKKKAp7IjTUICsfnGh8rxhG5xjTZKamTu43Bb+Glv/nDkfZaPl3JOkBo56SC
-	 GezK0fGdk5xOBudUqU9ncXy17uAfy/dGeT9UmEu3Z+DR6+8gjdkQEWpgIF5URdnmly6CC
-	 VzHCFPsSuqkhPrE6ONaconwl7v+51gfInRCXsIwSsG01DffSTZxRLfr1WvL+D/FwMtw==
+	bh=PHyWiWmNT1k2KZz23GNxuZR94k4Y4on+lP/AHLlYqhQ=;
+	b=phtAYktTJmKMJwzYTNrRDCh+SNcsddUEvM+s+KLRR8MOU6WpKdFvBC4yzAJ/LosX1IFl
+	 ntYzAHktaNMSqF4dSVnm4LbeuKNXI/keUJ61UD1YeCyJQkkHggKfoTiOsS4tl41gmQq+p
+	 3POmhTQap1Hz+0RODtUJ3PwIU0wEuDCl0Pd2Kp6hQAzEkZDkhIw1h1dDUsa3FtkTS4egj
+	 9Xc0QsOtpzgmagxgzOz0TlXJv6vlNbHLYgtKHAB3AIsofI+zGgchoDx3fbUyuJIK1SDxp
+	 UL6D4TP14+VfiZ33qcOS4Q4D6AUB5dbGX26WGJTScFL39nRt33t6R0Qi/qMVQKn+A6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=JCklPwV3;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Yn5w8fRZ;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFE8606A68A
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:16:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AFE8606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78B4606A693;
+	Fri, 18 Dec 2026 17:16:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D78B4606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=JCklPwV3
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Yn5w8fRZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797614206;
-	bh=nwxF8DutAiUPZPTKv9oIG5jCTJMlEf4oqNkOJO8Zo98=;
+	s=smtpout1; t=1797614207;
+	bh=PHyWiWmNT1k2KZz23GNxuZR94k4Y4on+lP/AHLlYqhQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=JCklPwV3Jp0JmzBWoK9g1zza8rCEKBh6Z8qqcDiOr1YIf7qAAhi4ceeLxNHjLfAn5
-	 xF/W4Fvey41hK1G5s2YCpxo9CXEMusmilfgLte5Emjy7Pnz3ow8aoziO0NlrIB1J+p
-	 pf15LwebIJS+x2AMcx8PKCP1OrFYOFtsRiH45QLpkF+LU7Db7sqvVHIC3gc6Nkt9uX
-	 7J5UNvbkwKPLoshUFcx/7aYJ75F7BVDTb6RW8M0GkX/SfG2TRZ7mNT9xFnfrEIkKlx
-	 OFz3S/Fw8COv7foBB9FIvVswesux5Jy9LKimMnT+5ESLLA/mVuzfpvctLRcjEqjsa5
-	 XuBq1gEd8X6Xw==
+	b=Yn5w8fRZcMZtyyPhylJZ+6zthJA/59h+PbuCzhGAfPCZnVpDL/ALrseLuYbe2B4C9
+	 oiR3Im3EPhwNDImzQ8B1a6rCnBcPPtuH+5VKri+O1CQpraOZG63S6ku93GbJ/jxYDG
+	 4FOQhNMqtJ8RphQnKVM9jQB9iy5CJ7zSvIRgxjsOJpGYl15TEMs5ztiGd+C9NOhXUm
+	 ddrZtcYoFqHrPgtmO9LQnVRxa/Bbz1dv3XtLmjAmqLzAs3J+lBDbbX8t4t3DBtVk8N
+	 XbGZIB3HEyhGzxqYVw7kiA1oOEc3qjayi9TYciatw0DlQTorJCak1ATUG87IgayKMZ
+	 GnDBIwj4TF1jA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ7y35MhzhKr;
-	Fri, 18 Dec 2026 12:16:46 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ7z0QCnzhty;
+	Fri, 18 Dec 2026 12:16:47 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v17 06/51] sched/deadline: Leave a sugov kthread out of a bandwidth move
-Date: Fri, 18 Dec 2026 12:15:58 -0500
-Message-ID: <6fd589ba7ae6f8ad45974bb3f4c934c799541091.1797611986.git.mathieu.desnoyers@efficios.com>
+	linux-kernel@vger.kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [RFC PATCH v17 11/51] selftests/sched: Skip the hotplug cases of deadline_bw_test under sched_ext
+Date: Fri, 18 Dec 2026 12:16:03 -0500
+Message-ID: <3e2d0be881acf42ffbfa908bfbec70c1214921a4.1797611986.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
@@ -68,67 +70,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a cpufreq driver does not support fast switching, a sugov kthread
-changes the CPU frequency for all other tasks. So it is a special
-SCHED_DEADLINE task. Its bandwidth of 1 ms every 10 ms is fake.
-Neither admission control nor a rebuild of the root domains'
-accounting counts it.
+The hotplug cases of deadline_bw_test take a CPU offline, or try to.
+A CPU offline ends a sched_ext scheduler that has no
+ops.cpu_offline(). hotplug_server skips under sched_ext, so that the
+test does not end the user's scheduler. But it only checks for a
+scheduler that runs all fair tasks. Its CPU offline would still end a
+scheduler that runs only some of them. This was found by reading.
 
-When a deadline task moves to another root domain,
-set_cpus_allowed_dl() takes its bandwidth from the source. A cpuset
-move first adds it to the destination, in cpuset_can_attach(). Neither
-skips a sugov kthread. So its move takes 10% of a CPU from a root
-domain that never counted it.
+Even a scheduler which is loaded again after the offline skews the
+counts of the hotplug cases. scx_simple is one: the kernel ends it at
+the offline, and the scx_simple loader loads it again. While a
+sched_ext scheduler is being enabled or disabled, the root domain
+counts two servers for each CPU: its fair server and its ext server.
+So fewer deadline tasks fit. The patch "selftests/sched: Test the root
+domain rebuild in deadline_bw_test" adds more hotplug cases later in
+this series. That patch was run with scx_simple loaded, but without
+this one. Two of its cases then measured the free bandwidth in such a
+window, and failed.
 
-When schedutil sets up a policy, it makes its new kthread
-SCHED_DEADLINE while the kthread is still on a CPU of kthreadd. Then
-it binds the kthread to the CPUs of the policy. With isolcpus=domain
-or a cpuset partition, these CPUs can all be in another root domain.
-If the driver sets dvfs_possible_from_any_cpu, the kthread is not
-bound. Root can then move it with sched_setaffinity() or a cpuset.
+Fix this by skipping all the hotplug cases while any sched_ext
+scheduler is loaded. The test cannot tell which callbacks the
+scheduler has. hotplug_server then no longer needs its own check.
 
-The root domain that loses the bandwidth would admit deadline tasks
-beyond its capacity. If it counts less than 10% of a CPU, its total_bw
-would wrap around. It would then refuse small deadline tasks with
-EBUSY, and admit large ones. It could also refuse a CPU offline. The
-destination of a cpuset move would refuse tasks that fit. The errors
-add up until the next rebuild.
+With the series, every case passed or skipped with scx_simple loaded,
+and scx_simple was still enabled at the end. scx_simple runs all fair
+tasks, so this run does not test a scheduler that runs only some.
 
-Fix this by returning false from dl_task_needs_bw_move() for a special
-entity. set_cpus_allowed_dl() and cpuset_can_attach() both call it.
-
-This was found by reading.
-
-Trees without commit 5dd74441cbf4 ("cgroup/cpuset: Reserve DL bandwidth
-only for root-domain moves") need the check in set_cpus_allowed_dl()
-and in cpuset_can_attach() instead. Before v6.5, the second check goes
-in task_can_attach().
-
-Fixes: 794a56ebd9a5 ("sched/cpufreq: Change the worker kthread to SCHED_DEADLINE")
+Fixes: 1b3e8ffb2f84 ("selftests/sched: Add a test of SCHED_DEADLINE bandwidth accounting")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../sched/deadline/deadline_bw_test.c         | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 1069e2c31320..616bfecce42b 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -3754,6 +3754,13 @@ static void set_cpus_allowed_dl(struct task_struct *p,
- bool dl_task_needs_bw_move(struct task_struct *p,
- 			   const struct cpumask *new_mask)
- {
-+	/*
-+	 * No root domain counts the bandwidth of a special entity:
-+	 * sched_dl_overflow() and dl_add_task_root_domain() leave it out.
-+	 */
-+	if (dl_entity_is_special(&p->dl))
-+		return false;
+diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+index e76ae748393a..f8685434e83e 100644
+--- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
++++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+@@ -33,7 +33,8 @@
+  * accounting, which clears what an earlier case left.
+  *
+  * The cases of hp_cases[] run after them, without P. They take CPUs
+- * offline. The test skips them if no CPU can go offline.
++ * offline. The test skips them if no CPU can go offline, or while a
++ * sched_ext scheduler is loaded.
+  *
+  * The server cases change the fair server of a CPU through debugfs, and
+  * the test then puts it back.
+@@ -4500,6 +4501,15 @@ static int reclaim_switched(void)
+ static const char *server_dir = "/sys/kernel/debug/sched/fair_server";
+ static uint64_t *server_found;	/* each server's runtime and period */
+ 
++/* Return 1 if a sched_ext scheduler is loaded, or 0. */
++static int ext_loaded(void)
++{
++	char buf[16];
 +
- 	guard(rcu)();
- 	return !cpumask_intersects(rcu_dereference_root_domain(task_rq(p)->rd)->span, new_mask);
- }
++	return !read_file("/sys/kernel/sched_ext/state", buf, sizeof(buf)) &&
++	       strncmp(buf, "disabled", 8);
++}
++
+ /* Return 1 if a sched_ext scheduler runs all fair tasks, or 0. */
+ static int ext_switched_all(void)
+ {
+@@ -5388,10 +5398,6 @@ static int hotplug_server(void)
+ {
+ 	int base, off10, off30;
+ 
+-	if (ext_switched_all()) {
+-		ksft_print_msg("a hotplug can end the sched_ext scheduler\n");
+-		return KSFT_SKIP;
+-	}
+ 	if (server_set(hp_cpu, SERVER_RUNTIME, SERVER_PERIOD)) {
+ 		ksft_print_msg("the fair server of CPU %d cannot be set\n", hp_cpu);
+ 		return KSFT_SKIP;
+@@ -6130,7 +6136,7 @@ int main(void)
+ {
+ 	char buf[64];
+ 	cpu_set_t set;
+-	int i;
++	int i, ext;
+ 
+ 	ksft_print_header();
+ 	if (geteuid())
+@@ -6167,11 +6173,18 @@ int main(void)
+ 	server_init();
+ 	run_p_cases();
+ 
+-	for (i = 1; i < ncpus && hp_cpu < 0; i++) {
++	/*
++	 * A CPU offline can end a sched_ext scheduler, whether it runs all
++	 * fair tasks or not. Leave the user's scheduler running.
++	 */
++	ext = ext_loaded();
++	for (i = 1; i < ncpus && hp_cpu < 0 && !ext; i++) {
+ 		if (cpu_hotpluggable(top_cpu(i)))
+ 			hp_cpu = top_cpu(i);
+ 	}
+-	if (hp_cpu < 0)
++	if (ext)
++		ksft_print_msg("a hotplug can end sched_ext: hotplug cases skipped\n");
++	else if (hp_cpu < 0)
+ 		ksft_print_msg("no CPU hotplug: hotplug cases skipped\n");
+ 	for (i = 0; i < N_HP_CASES; i++) {
+ 		if (hp_cpu < 0) {
 -- 
 2.47.3
 
