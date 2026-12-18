@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797614211;
-	b=Kj3ik6f/ZxGp5/9XxQubOwGQ73kER0btCFIkb4OfPRvfsvCKv0wdoL0dmYcJebSH5swU
-	 ekOz8eO6F/RDibOuSlofnnOTvCL9VPRGCn2wrWxqyWwKgTJT+0yjNr/fPUIXslewnbNbA
-	 VgjNPz3vYrz4MfuNDZpKdYMfarMkSKFBb+pb1blFRD83F6fGOqeRtKuiZVlm2kn/Qp7YD
-	 2zFZC39Hnl9HUGDzsDy+0lPKHm73DXEc/KYCgLC2C1LKn2QYn0gfDvkNhPEbxa/iOdQit
-	 lzlTpPIUs3AdykXjFnZ/7VRpk3BaFgFPjfvvSVAhXVRbHnm2sqSL/GXoYUXE+nlq44w==
+	b=R7YBrs/fCwUApOpKRA8TbnTxtiZtsIKIgRDZa2zH5pGMBnwt1koHsSHtdDNysNn6F/cf
+	 WA0+me7sJVcTGExMf94CC25+ckWw8e9Fd2LYIK+H1hz1Wb3Hy6keoZzNTyQIsKIhytRaW
+	 5+8MaRi7rPMJoLToGEleEYaswaoh7si6nOt/fDpww4nDkXFKi0DM1xKDPPjHmbq8V/7w9
+	 AAAXvmQc7QfoVBaEF/fdH4P3vyiBN3xrlsv2AMakM3jg2MHMd8KUD53Voic44VfdDTUtG
+	 ASSN0Sz/dfQNS4h0rlw0MegEDsrhWbMwLPFsvVyoFXkBAeC6aFkPqx4UT/aO5COyVEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797614211;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=z3I60Kyimeo8TXkHcgvs5l8T7bjiujkuE2n21dYiWfs=;
-	b=32tHpX/e9/Rdul4nqG9P0Zkfhw2Fmmjoa+9JD2HDcqHkf8TDIEHIhRJQdks/RgNyo8vQ
-	 cjKZPcO9qfanM5KosCf+GJ314pHxUbHpLDiz9N0YCrw5I/VlUvcNPE3v4kKz4c8chZSOZ
-	 TKvTvfM+zDT3i6zoqW0qT9qwYqH4cHrrB46GK7jzH3xXz3kE4IqE9doHR7GWTDgqMyE+j
-	 hgkUq9XrJlDl7e+ossucmX97bf4Us5zf+B+VlyXJu8SwjqnpPDJLxf7sk0dC4USXmSQTz
-	 wdKpPYy7F87BfzXpGXW+9BgBkTnMzISeAOl8pW90d9b5KC2CKT8BjOmrkVWwF/4t8PA==
+	bh=SGH5qH+VY7qa3qbiUsTqpU111mZr7mIzbJgoFTo/+a8=;
+	b=OwYMCaX80L4hjBXJmWaXNOgrMDMmyyjbmOSR59UWqjsOGG70bp5Ms+c9IIqBNaoN5OZ2
+	 ugp2SmE9pMdXzZmRvHNzKYTNFxkowwsU3yA0HnsoCf4LhvPPXwOvnE1QI9sJJx1doxq1d
+	 9iinllEV92MKeYMs2V0UTeUPVua6N56Ai8kzI/yE/NbQwgWqxWwcd38CqnRUwelbuQZNW
+	 gsMJyaV01gX24CvM+0dytrPgSnUyChkR8ve2K0AZOFxXqTFkXeYQ/35y34v47q9NBB75e
+	 doQb+r2w2pECX1hBHJOMyxmUfblIHaJRkew6uhzrCaeOxdQQ8Iqdglj52V3sANrb6dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gSTv3aJW;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Yyqi5uU+;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B861606A6BC
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:16:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B861606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC0B606A6AA;
+	Fri, 18 Dec 2026 17:16:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDC0B606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gSTv3aJW
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Yyqi5uU+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797614208;
-	bh=z3I60Kyimeo8TXkHcgvs5l8T7bjiujkuE2n21dYiWfs=;
+	s=smtpout1; t=1797614207;
+	bh=SGH5qH+VY7qa3qbiUsTqpU111mZr7mIzbJgoFTo/+a8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=gSTv3aJWGbxt7lQb9fvSkW2YkZ7bddywBgq2PKVkudZmQ5w31Ml/r9ECmreaoWazi
-	 hJhle7+C0I293tMb6BAfsEz7yXwKUHT2G3Ob0q8tK0ldWz41cpo8oqB7TLJhfzFB3N
-	 ZlOPFe1Rrbsrg/UiWlgyXkJt6Tzu3AR/7SvsPou4fGl1g420UuWQ0pb4erAIxbwFm8
-	 7Ce+6W7yBY6krXgH9REA1uoq+y6YbInq+qWOwYdV6rb+E9rPvb/8hXodd8pADEoN92
-	 OhFP7xDfiHONH4s3NJlkA9w24K49fYM39GUWXCTiQS6WDCJwgr3FbdopICvXkLWZmP
-	 aUR5EznwrlWQA==
+	b=Yyqi5uU+HcZnCoeu4PgLAnZF9uVV89MDy8M/5KGHCpuZ2nRBtdPa8O6HUAluf6qYD
+	 FPrSPbWyt4tRBEcK4bfFVpnYPnmEW7P4slJhk2eCQMlTd0nlWNlBxBLn2mqeIFxqGb
+	 w1j0VwEhgI++XN+MBdvwvtLmjlYfG959ihdABuNAn7HjnU6y0vb0zrIYEWRh7Q8ops
+	 k/RQttWwTllto726iPLnzLOlPlLEA+uWnx4TUO+e736QleNYYh65V54TU/blm5u1ui
+	 OXth39IbIsEJYFV2rQYeMuZCtW/oeULXc+JdJnFGdEYhHcXeZePHbAF0GkHHC1qrsp
+	 Wsd2+P9QDDipg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ803nV4zhv5;
-	Fri, 18 Dec 2026 12:16:48 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ7z3p38zhv1;
+	Fri, 18 Dec 2026 12:16:47 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v17 23/51] sched/deadline: Count a task in the root domain it runs in at a rebuild
-Date: Fri, 18 Dec 2026 12:16:15 -0500
-Message-ID: <95274d5c83796740964b7ef1131653828f6af492.1797611986.git.mathieu.desnoyers@efficios.com>
+	linux-kernel@vger.kernel.org,
+	longman@redhat.com,
+	ridong.chen@linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	cgroups@vger.kernel.org
+Subject: [RFC PATCH v17 15/51] sched: Make deadline policy changes wait for a cpuset attach
+Date: Fri, 18 Dec 2026 12:16:07 -0500
+Message-ID: <0860acff8769212aa43056c3af90c151ff30dd0c.1797611986.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
@@ -68,470 +74,187 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A rebuild of the sched domains counts each deadline task again. A
-sleeping task can still be on an offline CPU. So
-commit 318e18ed22e8 ("sched/deadline: Walk up cpuset hierarchy to
-decide root domain when hot-unplug") counts a task on the first active
-CPU of its cpuset. It assumes that this CPU is in the root domain the
-task runs in. It also assumes that there is one: a root domain that
-counts a deadline task keeps its last CPU. It calls BUG_ON() if not.
+__sched_setscheduler() takes cpuset_mutex for a change that involves
+SCHED_DEADLINE. Commit 710da3c8ea7d ("sched/core: Prevent race condition
+between cpuset and __sched_setscheduler()") made it take the cpuset
+lock. The lock keeps the cpuset code from changing the root domains
+while the deadline admission test runs.
 
-The Sashiko AI reviews of this series found three cases where this
-fails:
+But a cpuset attach drops cpuset_mutex between cpuset_can_attach() and
+cpuset_attach(). cpuset_can_attach() reserves room in the destination
+root domain for the deadline tasks it moves. cpuset_attach() then moves
+their bandwidth, relying on that reservation. A sched_setattr() can run
+in between.
 
- - With isolcpus=domain, the root cpuset also holds the isolated CPUs.
-   A task on housekeeping CPUs is counted in the default root domain
-   if the first active CPU of its cpuset is isolated.
- - Without admission control, an offline migration can move a
-   throttled task out of its mask, to another root domain.
- - Without admission control, sched_setaffinity() can confine a task
-   to isolated CPUs. The default root domain does not count it, so
-   these CPUs can all go offline. The rebuild would then hit its
-   BUG_ON().
+In this example, R is the root domain of the root cgroup. A process
+there has two deadline threads of 20% of a CPU each. Its thread T is
+not a deadline task. P is a partition root with one CPU and a root
+domain of its own. Task A, outside the process, moves the process into
+P. Task B makes T a deadline task of 30%:
 
-In the first two cases, the root domain that runs the task does not
-count it. It can admit deadline tasks beyond its capacity, and they
-would miss deadlines. The root domain that counts the task can refuse
-tasks that fit. The counts stay wrong after admission control is
-turned on again.
+  A                                    B
 
-Fix this by counting a task on an active CPU of its mask. After an
-offline migration out of its mask, count it where it is queued. Leave
-out a task with no active CPU, until a later rebuild, its offline
-migration or a cpuset attach counts it.
+  echo PID > P/cgroup.procs
+  cpuset_can_attach()
+    lock cpuset_mutex
+    cpuset_reserve_dl_bw()
+      P's total_bw += 2 x 20%
+      (T is not a deadline task)
+    unlock cpuset_mutex
+                                       sched_setattr(T, SCHED_DEADLINE)
+                                         lock cpuset_mutex
+                                         sched_dl_overflow()
+                                           R's total_bw += 30%
+                                         unlock cpuset_mutex
+  cpuset_attach()
+    lock cpuset_mutex
+    move T to P
+      set_cpus_allowed_dl(T)
+        R's total_bw -= 30%
+    unlock cpuset_mutex
 
-Proxy execution can queue a task blocked on a mutex on the CPU of the
-mutex owner, out of its mask. Count such a task on its mask. Test
-p->is_blocked, not blocked_on. A mutex unlock clears blocked_on before
-its wakeup takes p->pi_lock. So the rebuild, which holds that lock, can
-see no blocked_on on a task still queued on the CPU of the owner.
-p->is_blocked stays set until the wakeup, or until the task runs again
-on its own CPU.
+P has no room reserved for T, so no root domain counts T any more. In
+testing, P then admitted three tasks of 10% beyond its capacity.
+Deadline tasks that use all their runtime would then miss deadlines
+there.
 
-With isolcpus=domain, a mask can span the default root domain and
-another one. A rebuild adds the bandwidth with no test for room. So it
-keeps the task in the one that counted it, which the new dl_bw_def
-records. The CPU recorded cannot tell: it can change root domain
-during a rebuild.
+A deadline thread that leaves the class, or changes its bandwidth, in
+that window would leave P wrong too. P keeps the bandwidth reserved
+for the thread, which no longer matches it. P would then refuse tasks
+that fit, or admit too many.
 
-Two limits remain, both found by reading:
+Fix this by making these calls wait until no cpuset attach is in
+progress:
+ - sched_setattr() and sched_setscheduler() on a deadline task
+ - sched_setattr() that makes a task a deadline task
 
- - A task that a wakeup or a migration moves between these two root
-   domains during a rebuild stays counted in the old one, until its
-   next move or rebuild.
- - On cgroup v1 with sched_load_balance off, a mask can span more than
-   two root domains. dl_bw_def cannot tell them apart, so a rebuild can
-   count the task in one that did not admit it.
+They take cpuset_mutex with the new cpuset_lock_no_attach(). It waits
+on the count of attaches in progress, as cpuset_partition_write() and
+cpuset_hotplug_update_tasks() already do with wait_attach_done_lock().
+A policy change then comes before the attach and is part of its
+reservation, or comes after it.
 
-With CPUs 0 and 1 isolated by isolcpus=domain, rebuild_waking_keeps
-and hotplug_server_refused fail before this patch and pass with it.
-"selftests/sched: Test the root domain of a task in deadline_bw_test"
-adds these test cases.
+For user-space, these calls can now wait for any process that moves
+to another cpuset, or forks a child into one. The wait is for any
+attach, not only for an attach of the task, for these reasons:
+ - cpuset has one count of the attaches in progress.
+ - These calls already waited on cpuset_mutex, which both halves of an
+   attach take.
+ - A wait per task would need a mark on every task of the attach,
+   deadline task or not. That is more than a fix for stable should add.
 
-Fixes: 318e18ed22e8 ("sched/deadline: Walk up cpuset hierarchy to decide root domain when hot-unplug")
+A fatal signal ends the wait of a call that checks permissions, such
+as a system call, with -EINTR. The caller is then dying, so user-space
+never sees this error. Other signals stay pending, as they did while
+these calls slept on cpuset_mutex. The _nocheck() calls come from the
+kernel, and might not expect this error: they wait to the end. When
+no attach is in progress, the results of these calls are unchanged.
+
+With two threads of 30% and a T of 40%, P has no room for the three.
+The move and the sched_setattr() then no longer both succeed:
+ - If the sched_setattr() comes first, the move fails with EBUSY.
+ - If it comes after, sched_setattr() asks P for room, and fails with
+   EBUSY.
+
+Two cases of deadline_bw_test test this, one per configuration:
+move_became_deadline and move_became_deadline_no_room. Both fail
+without this patch. The patch "selftests/sched: Test cpuset moves in
+deadline_bw_test", later in this series, adds them.
+
+Fixes: 710da3c8ea7d ("sched/core: Prevent race condition between cpuset and __sched_setscheduler()")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
+Cc: stable@vger.kernel.org # 7.2.x and older: 75f7a25ec6bb: cgroup/cpuset: Prevent race between task attach and cpuset state change
 ---
- include/linux/sched.h   |   8 ++
- kernel/sched/deadline.c | 241 +++++++++++++++++++++++++++++++++-------
- 2 files changed, 206 insertions(+), 43 deletions(-)
+ include/linux/cpuset.h  |  2 ++
+ kernel/cgroup/cpuset.c  | 28 ++++++++++++++++++++++++++++
+ kernel/sched/syscalls.c | 14 +++++++++++++-
+ 3 files changed, 43 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 39c36fff489f..b1ec4f17b14a 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -760,6 +760,12 @@ struct sched_dl_entity {
- 	 * in progress reserved room for the bandwidth, or -1.
- 	 * cpuset_can_attach() sets it, and cpuset_attach_task() moves the
- 	 * bandwidth there.
-+	 *
-+	 * @dl_bw_def is true if def_root_domain counted the bandwidth when
-+	 * @dl_bw_cpu was recorded. A rebuild changes the root domains, and
-+	 * the CPU recorded can go offline. A rebuild then keeps the
-+	 * bandwidth on that side, in def_root_domain or not, if the task has
-+	 * an active CPU there.
- 	 */
- 	struct list_head		dl_departed_node;
- 	int				dl_bw_cpu;
-@@ -783,6 +789,8 @@ struct sched_dl_entity {
- 	 */
- 	struct sched_dl_entity *pi_se;
- #endif
-+	/* See @dl_bw_def in the comment above @dl_bw_cpu. */
-+	bool				dl_bw_def;
- };
+diff --git a/include/linux/cpuset.h b/include/linux/cpuset.h
+index db1cc2fc0324..49991657d8a9 100644
+--- a/include/linux/cpuset.h
++++ b/include/linux/cpuset.h
+@@ -73,6 +73,7 @@ extern void cpuset_init_smp(void);
+ extern void cpuset_force_rebuild(void);
+ extern void cpuset_update_active_cpus(void);
+ extern void cpuset_lock(void);
++extern int cpuset_lock_no_attach(bool killable);
+ extern void cpuset_unlock(void);
+ extern void lockdep_assert_cpuset_lock_held(void);
+ extern void cpuset_cpus_allowed_locked(struct task_struct *p, struct cpumask *mask);
+@@ -192,6 +193,7 @@ static inline void cpuset_update_active_cpus(void)
+ }
  
- #ifdef CONFIG_UCLAMP_TASK
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index e92c4e016466..d68e6f5ed884 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -274,14 +274,49 @@ static DEFINE_RAW_SPINLOCK(dl_departed_lock);
- static unsigned int dl_bw_gen;
+ static inline void cpuset_lock(void) { }
++static inline int cpuset_lock_no_attach(bool killable) { return 0; }
+ static inline void cpuset_unlock(void) { }
+ static inline void lockdep_assert_cpuset_lock_held(void) { }
  
- /*
-- * Give each departed task whose recorded CPU is not active another active
-- * CPU of the root domain that counts its bandwidth. If that root domain has
-- * no active CPU left, the clear drops the bandwidth. Call this before a
-- * rebuild of the sched domains, before the first CPU leaves its root domain.
-+ * Odd while the sched domains are being rebuilt: from before the first
-+ * CPU leaves its root domain until dl_clear_root_domains(). Meanwhile, the
-+ * root domain of the CPU recorded with a task may not be the one that
-+ * counts its bandwidth. The CPUs change root domains one by one. A
-+ * housekeeping CPU can be in def_root_domain for a while, and that root
-+ * domain also holds the CPUs isolated by isolcpus="domain". The new root
-+ * domains count no task yet.
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index fcece3ea24fe..6b20e8e61706 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -379,6 +379,34 @@ static void wait_attach_done_lock(void)
+ 	}
+ }
+ 
++/**
++ * cpuset_lock_no_attach - Acquire cpuset_mutex with no task attach in progress
++ * @killable: let a fatal signal end the wait for the attach
 + *
-+ * Changed under dl_departed_lock.
++ * A task attach drops cpuset_mutex between cpuset_can_attach() and
++ * cpuset_attach(). Use this to keep a change out of that window.
++ * Release cpuset_mutex with cpuset_unlock().
++ *
++ * Return: 0 with cpuset_mutex held, or -EINTR without it if @killable is
++ * set and a fatal signal ended the wait.
 + */
-+static unsigned int dl_bw_rebuild_seq;
-+
-+/* Return true while the sched domains are being rebuilt. */
-+static inline bool dl_bw_rebuilding(void)
++int cpuset_lock_no_attach(bool killable)
 +{
-+	return READ_ONCE(dl_bw_rebuild_seq) & 1;
++	if (!killable) {
++		wait_attach_done_lock();
++		return 0;
++	}
++	for (;;) {
++		mutex_lock(&cpuset_mutex);
++		if (!attach_ctx.in_progress)
++			return 0;
++		mutex_unlock(&cpuset_mutex);
++		if (wait_event_killable(cpuset_attach_wq,
++					attach_ctx.in_progress == 0))
++			return -EINTR;
++	}
 +}
 +
-+/* Return true if @cpu is in def_root_domain. */
-+static inline bool dl_cpu_in_def(int cpu)
-+{
-+	return rcu_access_pointer(cpu_rq(cpu)->rd) == &def_root_domain;
-+}
-+
-+/* Record @cpu with @dl_se: the root domain of @cpu counts its bandwidth. */
-+static inline void dl_record_bw_cpu(struct sched_dl_entity *dl_se, int cpu)
-+{
-+	WRITE_ONCE(dl_se->dl_bw_cpu, cpu);
-+	WRITE_ONCE(dl_se->dl_bw_def, dl_cpu_in_def(cpu));
-+}
-+
-+/*
-+ * Mark the start of a rebuild of the sched domains. Call it before the
-+ * first CPU leaves its root domain. dl_clear_root_domains() marks its end.
-+ *
-+ * Also give each departed task whose recorded CPU is not active another
-+ * active CPU of the root domain that counts its bandwidth. If that root
-+ * domain has no active CPU left, the clear drops the bandwidth.
-  *
-  * The runqueue of the recorded CPU still points to the root domain that
-- * counts the bandwidth. The rebuild then moves that CPU to def_root_domain,
-- * and dl_clear_root_domains() could not find the root domain from it.
-+ * counts the bandwidth. The rebuild then moves that CPU to
-+ * def_root_domain, and dl_clear_root_domains() could not find the root
-+ * domain from it.
-  */
- void dl_bw_rebuild_begin(void)
+ static inline void check_insane_mems_config(nodemask_t *nodes)
  {
-@@ -307,8 +342,9 @@ void dl_bw_rebuild_begin(void)
- 		rd = rcu_dereference_root_domain(cpu_rq(cpu)->rd);
- 		other = cpumask_any_and(rd->span, cpu_active_mask);
- 		if (other < nr_cpu_ids)
--			WRITE_ONCE(dl_se->dl_bw_cpu, other);
-+			dl_record_bw_cpu(dl_se, other);
- 	}
-+	WRITE_ONCE(dl_bw_rebuild_seq, dl_bw_rebuild_seq + 1);
- }
- 
- /*
-@@ -991,11 +1027,17 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
- 	 * The bandwidth of @p is counted in the root domain of the CPU
- 	 * recorded with it. That can differ from the root domain of @rq. An
- 	 * offline CPU joins the default root domain. @p may also have moved
--	 * to another cpuset while it was not running. If a rebuild dropped
--	 * the bandwidth, there is nothing to move: the next rebuild counts
--	 * it.
-+	 * to another cpuset while it was not running. If a rebuild left @p
-+	 * out, no root domain counts it, and the source has nothing to give
-+	 * back.
+ 	if (!cpusets_insane_config() &&
+diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+index 019b931f1325..0e01841d3a16 100644
+--- a/kernel/sched/syscalls.c
++++ b/kernel/sched/syscalls.c
+@@ -612,10 +612,22 @@ int __sched_setscheduler(struct task_struct *p,
+ 	 * the accounting. Take cpuset_mutex, or dl_accounting_mutex without
+ 	 * cpusets. Do not take them when pi is unset: the caller is
+ 	 * normalize_rt_tasks(), which holds tasklist_lock and cannot sleep.
 +	 *
-+	 * Move nothing while the sched domains are rebuilt: the root domain
-+	 * of later_rq is not final. The walk of the task list that follows
-+	 * counts @p: see dl_task_rebuild_cpu().
- 	 */
- 	scoped_guard (raw_spinlock, &dl_departed_lock) {
-+		if (dl_bw_rebuilding())
-+			break;
- 		if (p->dl.dl_bw_gen == dl_bw_gen) {
- 			struct rq *src_rq = cpu_rq(dl_task_root_domain_cpu(p));
- 
-@@ -1004,14 +1046,20 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
- 			__dl_sub(dl_b, p->dl.dl_bw,
- 				 cpumask_weight(rcu_dereference_root_domain(src_rq->rd)->span));
- 			raw_spin_unlock(&dl_b->lock);
--
--			dl_b = &rcu_dereference_root_domain(later_rq->rd)->dl_bw;
--			raw_spin_lock(&dl_b->lock);
--			__dl_add(dl_b, p->dl.dl_bw,
--				 cpumask_weight(rcu_dereference_root_domain(later_rq->rd)->span));
--			raw_spin_unlock(&dl_b->lock);
- 		}
--		p->dl.dl_bw_cpu = later_rq->cpu;
-+		/*
-+		 * Count the bandwidth in the root domain the task moves to,
-+		 * also for a task that a rebuild left out. A rebuild that
-+		 * reaches the task after this finds its dl_bw_gen current,
-+		 * and leaves it alone.
-+		 */
-+		dl_b = &rcu_dereference_root_domain(later_rq->rd)->dl_bw;
-+		raw_spin_lock(&dl_b->lock);
-+		__dl_add(dl_b, p->dl.dl_bw,
-+			 cpumask_weight(rcu_dereference_root_domain(later_rq->rd)->span));
-+		raw_spin_unlock(&dl_b->lock);
-+		dl_record_bw_cpu(&p->dl, later_rq->cpu);
-+		WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
- 	}
- 
- 	set_task_cpu(p, later_rq->cpu);
-@@ -3823,12 +3871,18 @@ static void set_cpus_allowed_dl(struct task_struct *p,
- 		 * wait for the attach to end. An execve() does not wait: on
- 		 * arm64 it can shrink task_cpu_possible_mask(), and leave
- 		 * that CPU out.
-+		 *
-+		 * Count a task that a rebuild left out, even if src_cpu is in
-+		 * the root domain of ctx->dl_bw_cpu: no root domain counts
-+		 * it. Such a task has an old dl_bw_gen. The caller holds
-+		 * cpuset_mutex: dl_bw_gen is stable.
- 		 */
- 		if (p->dl.dl_bw && !dl_entity_is_special(&p->dl) &&
- 		    cpu_active(ctx->dl_bw_cpu) &&
- 		    cpumask_test_cpu(ctx->dl_bw_cpu, ctx->new_mask) &&
--		    rcu_access_pointer(cpu_rq(src_cpu)->rd) !=
--		    rcu_access_pointer(cpu_rq(ctx->dl_bw_cpu)->rd)) {
-+		    (p->dl.dl_bw_gen != dl_bw_gen ||
-+		     rcu_access_pointer(cpu_rq(src_cpu)->rd) !=
-+		     rcu_access_pointer(cpu_rq(ctx->dl_bw_cpu)->rd))) {
- 			/*
- 			 * We now free resources of the root_domain we are
- 			 * migrating off. In the worst case, sched_setattr()
-@@ -3845,7 +3899,7 @@ static void set_cpus_allowed_dl(struct task_struct *p,
- 			}
- 
- 			/* Record the CPU the caller made room on. */
--			WRITE_ONCE(p->dl.dl_bw_cpu, ctx->dl_bw_cpu);
-+			dl_record_bw_cpu(&p->dl, ctx->dl_bw_cpu);
- 			WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
- 			ctx->dl_bw_moved = p->dl.dl_bw;
- 		}
-@@ -3880,9 +3934,16 @@ static int __dl_task_bw_move_cpu(struct task_struct *p,
- 	 * of a move to the top cpuset both hold the offline CPUs. For a
- 	 * task counted in the default root domain, they would intersect
- 	 * whenever a CPU is offline.
++	 * Wait for a task attach in progress. cpuset_can_attach() reserved
++	 * the bandwidth of the deadline tasks it saw, and cpuset_attach()
++	 * moves them. A task that enters or leaves the class, or changes its
++	 * bandwidth, in between would not match that reservation.
 +	 *
-+	 * Pick a CPU below for a task that a rebuild left out, where the
-+	 * attach reserves room. Do not return -1 for it: no root domain
-+	 * counts it. The root domain of the CPU recorded with it can still
-+	 * hold CPUs of @new_mask. Such a task has an old dl_bw_gen. The
-+	 * caller holds cpuset_mutex: dl_bw_gen is stable.
++	 * When @user is set, as for a system call, a fatal signal ends the
++	 * wait: the attach can be the move of any process. The _nocheck()
++	 * calls (@user unset) come from the kernel and might not expect
++	 * -EINTR, so they wait to the end.
  	 */
- 	cpu = dl_task_root_domain_cpu(p);
--	if (cpumask_intersects_and(rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span, new_mask,
-+	if (p->dl.dl_bw_gen == dl_bw_gen &&
-+	    cpumask_intersects_and(rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span, new_mask,
- 				   cpu_active_mask))
- 		return -1;
- 	/*
-@@ -3968,9 +4029,9 @@ void __init init_sched_dl_class(void)
- }
- 
- /*
-- * This function always returns a non-empty bitmap in @cpus. This is because
-- * if a root domain has reserved bandwidth for DL tasks, the DL bandwidth
-- * check will prevent CPU hotplug from deactivating all CPUs in that domain.
-+ * Put in @cpus the CPUs of the cpuset of @p. If the mask of @p holds only
-+ * CPUs isolated at boot, put the active isolated CPUs instead. @cpus is
-+ * then empty if all the CPUs isolated at boot are offline.
-  */
- static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cpus)
- {
-@@ -3991,26 +4052,105 @@ static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cp
- 			 * def_root_domain.
- 			 */
- 			cpumask_andnot(cpus, cpu_active_mask, hk_msk);
--			/*
--			 * These CPUs can all be offline while an isolated
--			 * partition keeps def_root_domain active. Take the
--			 * active CPUs of def_root_domain then.
--			 */
--			if (cpumask_empty(cpus))
--				cpumask_and(cpus, cpu_active_mask,
--					    def_root_domain.span);
- 			return;
- 		}
- 	}
- 
- 	/*
--	 * If a root domain holds a DL task, it must have active CPUs. So
--	 * active CPUs can always be found by walking up the task's cpuset
--	 * hierarchy up to the partition root.
-+	 * Take the CPUs of the task's cpuset. If none of them is active,
-+	 * take those of the closest ancestor that has one, up to the top
-+	 * cpuset. @cpus then holds an active CPU. But that ancestor can be
-+	 * outside the partition of @p, so its CPUs can be in another root
-+	 * domain.
- 	 */
- 	cpuset_cpus_allowed_locked(p, cpus);
- }
- 
-+/*
-+ * Return a CPU of the root domain where a rebuild of the accounting should
-+ * count the bandwidth of @p, or nr_cpu_ids if there is none. A task on
-+ * isolated CPUs that all went offline can have none. The cases below are
-+ * tested in order.
-+ *
-+ * Take the CPU @p is queued on if that CPU is active, and is the CPU
-+ * recorded or out of the mask of @p. Without admission control,
-+ * dl_task_offline_migration() can put a throttled task and its bandwidth
-+ * on any active CPU. The task runs there until it blocks. Inside a
-+ * rebuild, that move leaves the record on the CPU that went offline.
-+ * A task blocked on a mutex is the exception. Proxy execution can queue
-+ * such a task on the CPU of the mutex owner, out of its mask. Its
-+ * bandwidth does not move there. Test p->is_blocked, not blocked_on. A
-+ * mutex unlock clears blocked_on before its wakeup of @p takes the
-+ * pi_lock. A caller under the pi_lock can thus see no blocked_on on a
-+ * task still on the CPU of the owner. p->is_blocked stays set until that
-+ * wakeup, or until @p runs again on its own CPU.
-+ *
-+ * Else trust the mask of @p: a change of the cpusets sets the mask of
-+ * each task before its rebuild. The candidates are the active CPUs of the
-+ * mask. If there are none, they are the active CPUs that
-+ * dl_get_task_effective_cpus() returns. Take the CPU recorded only if it
-+ * is a candidate. A partition root can have taken it since it was
-+ * recorded.
-+ *
-+ * Among the candidates, keep the bandwidth on the side that dl_bw_def
-+ * records: in def_root_domain or not. A mask can hold CPUs of two root
-+ * domains: housekeeping CPUs and CPUs isolated by isolcpus="domain". A
-+ * rebuild adds the bandwidth with no test for room. The root domain of
-+ * the CPU recorded cannot tell the side: the root domains are new, and
-+ * that CPU can be offline. The CPUs isolated at boot cannot tell it
-+ * either: a CPU of an isolated partition is in def_root_domain too. Take
-+ * the first of these candidates that is on that side now:
-+ *  - the CPU @p is on;
-+ *  - the CPU recorded;
-+ *  - any candidate.
-+ *
-+ * With no candidate on that side, or no CPU recorded, take the CPU @p is
-+ * on if it is a candidate. Else take the first candidate, a housekeeping
-+ * one if there is one.
-+ */
-+static unsigned int dl_task_rebuild_cpu(struct task_struct *p)
-+{
-+	struct cpumask *msk = this_cpu_cpumask_var_ptr(local_cpu_mask_dl);
-+	/*
-+	 * Read the record once. The caller holds only the pi_lock. Under the
-+	 * rq lock of @p, the release of a task that died or left the class
-+	 * clears the record. It runs at the last schedule of a dead task, or
-+	 * later in the inactive timer.
-+	 */
-+	int recorded = READ_ONCE(p->dl.dl_bw_cpu);
-+	unsigned int cpu;
-+
-+	cpumask_and(msk, &p->cpus_mask, cpu_active_mask);
-+	cpu = task_cpu(p);
-+	if (cpu_active(cpu) && task_on_rq_queued(p) &&
-+	    !READ_ONCE(p->is_blocked) &&
-+	    (cpu == recorded || !cpumask_test_cpu(cpu, &p->cpus_mask)))
-+		return cpu;
-+	if (cpumask_empty(msk)) {
-+		dl_get_task_effective_cpus(p, msk);
-+		cpumask_and(msk, msk, cpu_active_mask);
-+	}
-+	if (recorded >= 0) {
-+		bool def = READ_ONCE(p->dl.dl_bw_def);
-+		unsigned int same;
-+
-+		if (cpumask_test_cpu(cpu, msk) && dl_cpu_in_def(cpu) == def)
-+			return cpu;
-+		if (cpumask_test_cpu(recorded, msk) && dl_cpu_in_def(recorded) == def)
-+			return recorded;
-+		for_each_cpu(same, msk) {
-+			if (dl_cpu_in_def(same) == def)
-+				return same;
-+		}
-+	}
-+	if (cpumask_test_cpu(cpu, msk))
-+		return cpu;
-+	cpu = cpumask_first_and(msk, housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
-+	if (cpu < nr_cpu_ids)
-+		return cpu;
-+	return cpumask_first(msk);
-+}
-+
- /*
-  * Add the bandwidth of deadline task @p to its root domain. The caller is
-  * dl_rebuild_rd_accounting(), under the locks it asserts.
-@@ -4021,7 +4161,6 @@ static void dl_add_task_root_domain(struct task_struct *p)
- 	struct rq *rq;
- 	struct dl_bw *dl_b;
- 	unsigned int cpu;
--	struct cpumask *msk;
- 
- 	raw_spin_lock_irqsave(&p->pi_lock, rf.flags);
- 	/*
-@@ -4037,12 +4176,20 @@ static void dl_add_task_root_domain(struct task_struct *p)
- 		return;
- 	}
- 
--	msk = this_cpu_cpumask_var_ptr(local_cpu_mask_dl);
--	dl_get_task_effective_cpus(p, msk);
--	cpu = cpumask_first_and(cpu_active_mask, msk);
--	BUG_ON(cpu >= nr_cpu_ids);
--
-+	cpu = dl_task_rebuild_cpu(p);
- 	raw_spin_lock(&dl_departed_lock);
-+	if (cpu >= nr_cpu_ids && list_empty(&p->dl.dl_departed_node)) {
-+		/*
-+		 * @p has no active CPU. Leave it out of this rebuild. Its
-+		 * dl_bw_gen stays old, so its release removes nothing. A later
-+		 * rebuild counts it again. A cpuset attach of @p and its
-+		 * offline migration to an active CPU count it too. A departed
-+		 * task is not left out: the code below counts it on the CPU
-+		 * recorded, if that CPU is active.
-+		 */
-+		goto unlock;
-+	}
-+
- 	/*
- 	 * Skip a task whose dl_bw_gen is current: its bandwidth is counted
- 	 * already, or released. This is the case of:
-@@ -4098,7 +4245,7 @@ static void dl_add_task_root_domain(struct task_struct *p)
- 	raw_spin_lock(&dl_b->lock);
- 	__dl_add(dl_b, p->dl.dl_bw, cpumask_weight(rcu_dereference_root_domain(rq->rd)->span));
- 	raw_spin_unlock(&dl_b->lock);
--	p->dl.dl_bw_cpu = cpu;
-+	dl_record_bw_cpu(&p->dl, cpu);
- 	WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
- unlock:
- 	raw_spin_unlock(&dl_departed_lock);
-@@ -4245,6 +4392,9 @@ static void dl_clear_root_domains(void)
- 
- 	guard(raw_spinlock_irqsave)(&dl_departed_lock);
- 	dl_bw_gen++;
-+	/* The root domains are final. End the rebuild of the sched domains. */
-+	WARN_ON_ONCE(!(dl_bw_rebuild_seq & 1));
-+	WRITE_ONCE(dl_bw_rebuild_seq, dl_bw_rebuild_seq + 1);
- 	for_each_possible_cpu(cpu) {
- 		if (!dl_bw_visited(cpu, cookie))
- 			dl_clear_root_domain(rcu_dereference_root_domain(cpu_rq(cpu)->rd));
-@@ -4278,6 +4428,11 @@ static void dl_clear_root_domains(void)
- 		raw_spin_lock(&dl_b->lock);
- 		__dl_add(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
- 		raw_spin_unlock(&dl_b->lock);
-+		/*
-+		 * The rebuild of the sched domains can have moved the CPU
-+		 * in or out of def_root_domain. Record dl_bw_def again.
-+		 */
-+		dl_record_bw_cpu(dl_se, cpu);
- 		WRITE_ONCE(dl_se->dl_bw_gen, dl_bw_gen);
- 	}
- }
-@@ -4710,7 +4865,7 @@ int sched_dl_overflow(struct task_struct *p, int policy,
- 			if (p->dl.dl_bw_cpu >= 0)
- 				dl_task_release_bw(p);
- 		}
--		p->dl.dl_bw_cpu = cpu;
-+		dl_record_bw_cpu(&p->dl, cpu);
- 		WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
+ 	if (pi && (dl_policy(policy) || dl_policy(p->policy))) {
++		retval = cpuset_lock_no_attach(user);
++		if (retval)
++			return retval;
+ 		dl_locked = true;
+-		cpuset_lock();
+ 		dl_accounting_lock();
  	}
  
 -- 
