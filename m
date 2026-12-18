@@ -1,85 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607602;
-	b=jVwl8KJjlLRT++OnkMS8kSDPYn1fgHx9CiSRJsmV4ExluwpzxzZwjC90XACG1+bRpPY8
-	 2/pF7vsxo7XmbHgHzVDvQ01h4abgLqaJTYWtVRlV2aGoUQlCSAop6LXSciEBMvb1m/65X
-	 N4BCQLhC3dQarY0eEnKw0IneIKDZ+fEqdwXqPxtpMU/tJ4FLDu1zjEIyf73Xs9kZtj49f
-	 BYm0TXmkAqqFhcyGwTn4P57TU/iPtf4NKzEXCjLgIs3m2T5rXFCBt44eEZlzkOwjWmtKC
-	 ERbbbgq1DGFVIqlBuBqBHz8jDz+x2I86MXZqUk1pgJxzyJDedwR5RZ25ZZm8I88B3lw==
+	t=1797607688;
+	b=S1+C04F5AafQKvE6UzI7W1TZsfHX3guJXHEe2Bi526Va/2o8gX79jdpwg/9ucpxTXsRV
+	 RflLMMXd1qrR9vkfYKyAhuJ1cEwRaQTpVLpVy7dp94gbZP+vBLObLwEABC+L6mABoBcyP
+	 xRVcC7POBdKW+y5NJ/4WM5CUP3zqMbvWssEqDX68UMVf3MgJ8ntq5eV6FN+C1KdTlCQeo
+	 14CBRxWzsUdTS930ZK9jE+5vImfNO9e7YHvcNk8S+Hx9+yoQJoLdj7Q8OYoPap6uiSY8O
+	 EAtXHcqew73BqkSFWNJK0GdJylmWswIio/ziBTSyGjwcQ/At2QN520k3+7H1iC8ZAvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607602;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
-	bh=0xuW1fZzmhf1fj/VTO+3kpkkQSPJ0+EgcKAm4fFQyFM=;
-	b=SV06OVDHEPxVctdRfJjdoZkBye2RMdDTynWRcMFwDccI5kBHEl1OOHoFfMmOgiSA/G87
-	 7fc88mlvI3ExHsQZkQXw2T+4CEEokrHAbJrUHESt9HSxVgcfyCCQGrI0CpbRPXZNFGwCZ
-	 rbqzyRgQ2kG4SYf5p4JqQz31yR6Vds+x20tENlVjT+u1wcSagE73JZ6t3qJV86sxurKT3
-	 Ejy9QnuDnPhanfPecRfiSlVNW1GAOsgRDOepq/CDjnRxLy4PKTVOji1euJ4UAQwFBhBbd
-	 kXycbMfFFV+HOa8tz5QADrLMRwlsQXMWIxj7XfWsmYftsFyDtLzWk1HxxsHnx5/Uk+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607688;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=0RrVif/gOW2+NiwJqwS/PROOUAUQ5T+DotVlMWMpIAk=;
+	b=nhH7wloL/K1vjT/1/3Xx2ISe8XzQHzbFq0uYjVrdLlWGqfQnxW6WrAxSXo9nRmNnoo1M
+	 nkJJtrk2vVjt6U374ALKsXhpuwboRpa0oow79JdAcZKCfvv/Jpdg5WyVVjYHEVu03QGWq
+	 dnuYAsjYCFbckZxL4CZHKDJOcCU4aLoFelQCqAs1LYWEjh/sHGAYfzBgIdx5VvRQWmjN/
+	 G0UqxP1AK2AwvRqzo29CPJXptXfl1hZD0fK7K35DCoEvLMevlAorPRzhWg+Cb6FaRyCZS
+	 qruyaft+/U2R4aU8Nenyx/dYcwiutxKG7nlwFwaPdchRWLExE9hrDJytwl1/9bQeaYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=AwhxnQup;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=A5PMY+So;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959EA606A685
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:26:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 959EA606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C95CB606A683;
+	Fri, 18 Dec 2026 15:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C95CB606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=AwhxnQup
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1f1so2243203a12.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:26:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797607600; x=1798212400; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=0xuW1fZzmhf1fj/VTO+3kpkkQSPJ0+EgcKAm4fFQyFM=;
-        b=AwhxnQupcC5nigCUtuvI2/c/Q8Ae+g8UHJrhS4Ak1QVu3cbpWpdUmATRYJ2Z8JWl1m
-         TGUMGiPPYWYAlVhSsWboL7JbRxv5Ocn7VfK7SJZIs5Xfy0m/JzLOZQvYqE8sAoNBRq/i
-         IWte8zglRRSGkWof0RIa590tYsdGc9LwQgcObCPw8YuW/hzI3N7Qg+drSJr3dfBffzYD
-         fblPQwnYVRH2i6tC/CaRBPVk14vua7MOpHSQgFLsFWffZTj/FfSp95aUilXPEoMQlUjF
-         DhIrSJPL51LMpNnvy3AXSXVRHArmyKZBqesdGlfbdyfC8rtKhVVFDeA2+dpEEi35ytBy
-         UCog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797607600; x=1798212400;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0xuW1fZzmhf1fj/VTO+3kpkkQSPJ0+EgcKAm4fFQyFM=;
-        b=x4U0QTyTOqLWcu+Rfl/5ehzKI+RWy26Tky9dfUC3OwlA1nWNO0sH1+WE/Zi2hFQSBQ
-         3QHQvFj+f2NHBcCpIk3guwoL9qBCDi702DgpMcVg0aoIoQUGoF9RSpxCdrgMszBC431k
-         +PHxSYatK2H8tvR+CDwiTPtN0ty85f25z4BC3ZkjzvNx1eVUNV1tfxEzqNod132zdUvh
-         kc6YirQPSgb/Uiz/B7uPkC6/XNUJoI9jEqkXxksmV/JxvJj5osV52kcYkfNfgStGk3+w
-         EGWto+uDyYHpYE/G2wSsCCJHQ4FDyZTTSTKzzQFWSuV3QB7CKPkw9nwd8q7t7PIRyzwh
-         hNWA==
-X-Forwarded-Encrypted: i=1; AL+hErFpsyBjjvibWy5i/UqVXSwEVAMniWmqs2Ld6I/E/bCP22htX6Lb+0TbAOssCClNGac57jdss8W8EjouFUo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHn2BXjmr2nMbbdUOSP4RmB1nFkiVOSk70fGoCw9pDEHNxbymni
-	lZN3ImClJa1KKZJbJawSHGskbHOUmGpDaQJ5c/r2wT1YU9JBgnaXC60udkTxTxJlaw==
-X-Gm-Gg: AZFdTZdSDzARqCRms0n+m42SDxb7rg4HAyoaVsWU/TnqC6EY0kfeZBhigi93rxMLhtj
-	74Nz6ofCSls5KHFCAuDEGOsU7jxYNSqnHERo83Dk9J3l4Aq0mjDCLuOksKKFkFSBJIBQO87sAUq
-	/I219ZxlpSlBgqL3crZK/pWMx+a+rIs92QTwwSlon9kg2dEuv0gS1yMdobQyI34/c+S3GQ+qh1T
-	uGhS/aFooagrIWpHL9xpAOQgZ5wTZlT8VtAw+spDK+LxaGzlCT+onUQXA0WCb61MVd7zUo9Cjd/
-	haOqqmZhP6hXK8stKhOKCJMgRxx2jg9KJBtjnEMOkYvn7/0V79DCOKNynPUtuNLvHLuD+t4CtMq
-	XbZapZEid2MIfyRAtwIepA6nm+MpeEEWY9ujqWGtBYZBMOrwuE7lvolVLFnxpjwhMxXYFUzw4I3
-	wKynnfOrK/rc7tD45tqc7jE1LPVOCF0DYbbPyhnveGPAQT2RkVcY5SwVOGccWMSGT1HTYf2KR5O
-	KI/wUzegdNIoR8HuxXM8eIY9hmogDN0hRi5+eTBQ4PIkGbG/h5oRj8ZmbgsgRL8KyDFi2byVPQG
-	RHHsqSSucUl3gTNTo8EBjoTRx5Dy55JB9/Ny7HIAsyn305WDrTC31snJ8MkJjEBR3THzgXsuZ7N
-	3wyXdAw==
-X-Received: by 2002:a05:6402:3553:b0:6ba:583e:8ca6 with SMTP id 4fb4d7f45d1cf-6cb3557c5b0mr3485070a12.30.1797607599893;
-        Fri, 18 Dec 2026 07:26:39 -0800 (PST)
-Received: from localhost ([2001:1b81:8ef:a200:250f:209f:fdf4:5c77])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650e7asm3959797a12.7.2026.12.18.07.26.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 07:26:39 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=A5PMY+So
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797607679;
+	bh=qrRVkJIRhVoFQOCk+h3CjGWeJ3hdBgbaIKPCZujtSjI=;
+	h=From:Date:Subject:To:Cc:From;
+	b=A5PMY+So/hcT/ABMnw4eLubA0Ac4v9lqvkG+VsdEPNWylZp7sGPPo1yL1mhfXVR/X
+	 wg/oyU8VMY6UaRFG3tc8t1hyDQA28b9+bYIAAxGGTLseUg92MUMbKS+NwVYDJRPvDv
+	 cvAOICUtZPo4eXj6QXeCEAETsbDBPUXKgUcVgZ+XCt6ZnmOT/dgBltvIHj8Reh7d6D
+	 MdYmvP8iuCezqZHR08SmXNIuzMnk9w6W/hgPc0HITi/LV6gF5JPfbbpLZx+8W1CMLQ
+	 aHO2xCaZ8jbi/FOU0+PivdDGPb24tjTS4qIj+sTcVzPo/6cg57wr04HPOu2oJSxwiP
+	 Oh17hiNVbmHOQ==
+Received: from johnny.home (unknown [100.64.1.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: aferraris)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E3E6A17E02F2;
+	Fri, 18 Dec 2026 16:27:58 +0100 (CET)
+From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+Date: Fri, 18 Dec 2026 16:27:53 +0100
+Subject: [PATCH] clk: mediatek: mt8196-topckgen: fix DSP parent clock name
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,46 +61,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 16:26:37 +0100
-Message-Id: <DNNYPM2C13TX.3E0XCQFPD1H5A@9elements.com>
-To: "Andrew Lunn" <andrew@lunn.ch>
-Cc: "Jean-Marie Verdun" <verdun@hpe.com>, "Nick Hawkins"
- <nick.hawkins@hpe.com>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Andrew Lunn"
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, "Heiner Kallweit" <hkallweit1@gmail.com>,
- "Po-Yu Chuang" <ratbert@faraday-tech.com>, "Marcello Sylvester Bauer"
- <marcello.bauer@9elements.com>, "Russell King" <linux@armlinux.org.uk>,
- "Tan Siewert" <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH net-next v4 4/6] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-X-Mailer: aerc 0.22.0
-References: <20261217-umac-v4-0-5b09ed224277@9elements.com>
- <20261217-umac-v4-4-5b09ed224277@9elements.com>
- <81851d45-b24d-4931-9d3f-b8a64665235b@lunn.ch>
-In-Reply-To: <81851d45-b24d-4931-9d3f-b8a64665235b@lunn.ch>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-fix-topckgen-osc-v1-1-8edb8192624b@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ML3bTMCt2S/ILk7PTUPN384mTdNKNUSxODRNOUFMMkJaC2gqJUoBq
+ wkdGxEH5xaVJWanIJyByl2loAG2cHT3QAAAA=
+X-Change-ID: 20261218-fix-topckgen-osc-f2e940a5dd1b
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Laura Nao <laura.nao@collabora.com>
+Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ kernel@collabora.com, Arnaud Ferraris <arnaud.ferraris@collabora.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1061;
+ i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
+ bh=qrRVkJIRhVoFQOCk+h3CjGWeJ3hdBgbaIKPCZujtSjI=;
+ b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrJVD+lKLXiqRgajhs54LoH20NxX8FlkQqRe1aJ
+ yzLvx9qTA2JAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCayVQ/gAKCRDT67WWa7mR
+ lnbzEACdQdLTyGEdmAxNnUujX8YoqVD4ruG23IKYsimMsUkzLqE3Jx1IGKLol85X4naXE2XZgCk
+ B/ml/e26/zp9d7B7/v3D0H3jVoi+s2hhNlYyyX8k39iBhB9LGf2Y/E5quZnjHdLhVe5S8VkeI3i
+ kjc9CisXcoq4DwuUx1Xow7EJxlxlGvAmxpPYYLGe6S43dGsAwOnvHv93neMdlgV9v7DD5pfUALV
+ VOiDqTEqLKdFsRvkC7KPVKRahYHanw8SpQHw86Xv0w03ptnjL6GUe7vG0RTLZHbEA9hR7aLsij4
+ ce8gQZ+UfGiQVe+aO4E2gRyWpQLYYqdMGvj5BWbaJeYpHrb3zUmzenZTZJskNLLTvmKadZEYdRp
+ DO+FUCsFN15vHLxzZyef9lI12m81hfHwvNq7EBIIpEqrC9WFLAlS43mIcWHT0lpwGrqiBqgFSQ1
+ XxY+D4V3HVOVcU0IrDYJUMsREfdvEUfpmRIBoNTau07kZMLcmeyAkbR0aKCbpNEwqmJ/i/C1REo
+ SLSy4OlOyXiikdooLnhHk4WDxS/8WdvtOZONc70fEh8WdXk2tkcqhW318MneqUlSC+LxLnRv0Qc
+ nPx0710J0cdYpO421TfeVI0wzdDPEIz2rwMwOL4QVf13u5JdbGZLLcdCPBFnpVINGd3UdL5KWFf
+ xBD+YNjHSpzLmwA==
+X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
+ fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
 
-On Fri Dec 18, 2026 at 11:01 AM CET, Andrew Lunn wrote:
->> +    ethernet@c0005000 {
->> +        compatible =3D "hpe,gxp-umac";
->> +        reg =3D <0xc0005000 0x100>;
->> +        interrupts =3D <11>;
->> +        resets =3D <&gxp_rst 7>;
->> +        nvmem-cells =3D <&mac1>;
->> +        nvmem-cell-names =3D "mac-address";
->> +        use-ncsi;
->
-> Shouldn't there be a fixed-link node here?
+The last entry in dsp_parents[] refer to a non-existent clock ("osc"),
+which only exists in downstream drivers as a fixed 1:1 divider of
+"ulposc". Fix this by directly using "ulposc" here.
 
-Yep, will add it.
+Fixes: 895ab0134d64 ("clk: mediatek: Add MT8196 topckgen clock support")
+Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+---
+ drivers/clk/mediatek/clk-mt8196-topckgen.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
->
-> 	Andrew=09
+diff --git a/drivers/clk/mediatek/clk-mt8196-topckgen.c b/drivers/clk/mediatek/clk-mt8196-topckgen.c
+index 6ace11ef6b69..a5436e97d793 100644
+--- a/drivers/clk/mediatek/clk-mt8196-topckgen.c
++++ b/drivers/clk/mediatek/clk-mt8196-topckgen.c
+@@ -382,7 +382,7 @@ static const char * const dsp_parents[] = {
+ 	"univpll_d6_d2",
+ 	"osc_d2",
+ 	"univpll_d5",
+-	"osc"
++	"ulposc"
+ };
+ 
+ static const char * const mfg_ref_parents[] = {
+
+---
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+change-id: 20261218-fix-topckgen-osc-f2e940a5dd1b
+
+Best regards,
+--  
+Arnaud Ferraris <arnaud.ferraris@collabora.com>
 
