@@ -1,112 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604986;
-	b=3oi7bDvsBFqqrNqVWpukq2j3H8rtx98xyriJMnZFB6q438BbAN0dZ6FgElP00nNWGZBq
-	 PCiwh220VMMY1oU/wKzKNSZphDJkhvlUucdNzeSXDs3dBGJDCE90c6cWOk73vVDuhll+m
-	 Z+KGZFIO8ZFFvl5xsWsLbN7hFuqCjPBhlAdI6z4gupX08BuGKSqmrxKnUONma10KvZhwK
-	 xjcDLoIV8ZhKODViAfKjYRuRPoK8oGKHkrXokX9VAR/7ySbIWb7SBsZRGEJ96lrLJlojz
-	 TUnducwYn5VDINmJCZSbto9vnu/NzWPW6v6sGD22QGh7wJ7DrsnsXj/JYZi9ZHEdYnw==
+	t=1797605005;
+	b=ZmnwG+qQ5tSpxfSx3FadD5zFsvAr19LM2Ma13J2DI398ZN2xC2+m5t89+qoWrZ/1oUtT
+	 4PtqMBGtR8QVB1xotJIfVHcJNf8X+iLVGHsoPdIeliJ0CApri4QS34k+navMpsY636Re+
+	 EgVej567/Xjp9GGvGEkNeG3XR6kElNFqefG3AGGMiMwK0hk4EhS3GdhSd2PLVnCy0OG6q
+	 R+XaxMJ3g3evGYuU8FAdDInhojioiHkavMckYYzuVXXNxc9MPfoQ5OkT52Kj0OuZf2aVP
+	 DfWK7B7+o2v9fJrQucgPtMfRT/OTDfZhks1aLv8caRlYBUF7Z5b23PkDdfPpyFPu4vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604986;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=3cy1SXld8CZVgSFeXGZjQxzAd4WB9QQYUXcKen5CSls=;
-	b=LoRTsUcn0Su+AzwYTDg/wMXoGN8/QfAz57N9l2Si8mvB05SopMA8SXhUwNWOnA6oVJz4
-	 oXkYDk1n7qNvMZhzG1GiZhjrf/FC0FkZVAe7pcXmLVpB2OXSq0cgOYoU+IO6Wm3Ykd1TE
-	 amqJKMHeNKMvQnz+Jh7IZGGKIrcEkYB6FAUinc9I/lxDndIZvOloQQXtYgQIwIxLG4jIC
-	 8gmSc+d3HTfRrYAlLAbfUelHMB9hRhY5TSWseMia8IZgW6KE4ne2ehhnBtLpc2bA8YonF
-	 6BHkBAUAU34KEK2ZPa+MpHdUt6BZzdQ6lp1Nzm2k7cJAHsdMD1FP+zN8W/E1Vy7Vvkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605005;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=icxR9oL2i1orLFoeGKWApTRLs7CfAUASbbSX9VN17Hk=;
+	b=QTkNFRub5NqUQ5c/LaLxDtJMq4TjnoprBXN0Go2bTYc0fZzktfvjKMo/8jVNSXntMUkj
+	 NF26VmVVQPg/SLb7Ofxhsf+VokNttDJwFoHaz2Owvo+py+ztfF89GoQoVK3ni6L8cRB44
+	 2ygOkZNBQSO4AVL1m2grcRxkuAlUnWATvugaLK0clS1G2GvMVY31d6B6VKdnX1C+eNIDN
+	 qBhnYiomNXHvCdEk49x62OJemg0id82AgFeDB9Odc0y2ksrQwrAwNFxF1toNITXbwBozr
+	 1LJwPoFwgXiQx3K5JuoHyLJXf6LKBVUdXeV/ZikF43tHFLVNdCGLA3NtFnuIwsluhSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="i1VqwC/d";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MM9snaIn;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Nf/pm5TA";
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24088606A332
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:43:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24088606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AF7606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:43:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47AF7606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i1VqwC/d;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MM9snaIn
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEbnoa4129507
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:43:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3cy1SXld8CZVgSFeXGZjQxzAd4WB9QQYUXcKen5CSls=; b=i1VqwC/d355Gylze
-	C3DYzROeuX5EI1erENMykpH7DPOD7U7jhtEKgY6+AsFKuFamyLhNWYjRuEqDJfbA
-	KGIQ2NqBjgofaVIjgKb6SPW5RgUXV97EEF4f1cs85870A5UuiiQ5oXcnUW8iXL8D
-	yJPSNPGzPpFKzG9hJ/Hm6S6MgU8ZPZulCJG7VDYv5uwPlbea4RqfyKG24p/OjSKA
-	zYuo+/Rs/vN1rRArChHfJykSB4pVjLawlxKHW3Wu8FnbNoJb9o80q9EyzYwCSEoI
-	w9H5LnCGZ+RPZl45K2tpqITzUefGg92K6D8+i9y2sDJfgidkZwd7Fwz6McDGZgZV
-	bHpKYA==
-Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea9ww9-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:43:05 +0000 (GMT)
-Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-9833e1390beso48587241.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:43:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nf/pm5TA
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33fb4680717so2785957eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:43:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797604983; x=1798209783; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3cy1SXld8CZVgSFeXGZjQxzAd4WB9QQYUXcKen5CSls=;
-        b=MM9snaIn00uzIVusCG3TVTXL84+waTa8APm65900/y+WOu5tCo1GHChUss2e6uTAMy
-         zphhecD6f/29feBGGeFJEbAxHMviAImB/Hz0VbxPkZXQb1uRkYo3GVELInVQaWXuYj/F
-         6taRZW6IeLWubb1xzpWG16wPcEcMG4u7ovTILjCMHFtSuAhCaGtD3b7T98I7+iAn2niA
-         agLCQIjLsJVIKbPBH5hrJ/CnNTlpDqiaom38iOe3/ZQ2YEt8aMHXtYMs7BLHE0evoIpw
-         G3R8LYELqNhfWyRUPgzVo+ke2S6ypDS/oMBvx68XF+GGvM3vivwuAtV2+PRiesqeXGPR
-         SNvw==
+        d=gmail.com; s=20260707; t=1797605004; x=1798209804; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=icxR9oL2i1orLFoeGKWApTRLs7CfAUASbbSX9VN17Hk=;
+        b=Nf/pm5TA9qOjzbYvBuj1z2YXMRMPUOTBb2pld9diUMUWfvB8NDZ87hhekO8PqWvy/m
+         SrVJKvxmYZABCoHi5SCSMLpG5mB+SINUlUbAVki/++TRZqYgnGIeUApouA6LWodLeaH0
+         aeK/CqYtdNSm605MA7IpffWW8UC58LYUcAxODT8Jhkst7jIRonUwiPRAaNDhUDvEER45
+         HsxVFlKCBfGeNONkueu0pc9y0GlT5thGbfqE1bm1SabxhSs8Qrm8xnDmeo0kiLXy+IdY
+         YX4xqq5QvcBhR+Y1FDIBw/6KQzL7ej4dbsjaHmmPbMsr3kKHn48MrWRusWBITMLGQ4ef
+         Vu+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797604983; x=1798209783;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3cy1SXld8CZVgSFeXGZjQxzAd4WB9QQYUXcKen5CSls=;
-        b=2fERi4sCWH/PrtycFQSExzmsuYJ8ep93T4xAqK5XdBRt4A7TXjVXbxJA+FmhQKn9pU
-         +pSBm1SZofDUTwcc2uDmSx+G4wXafd4+d+ulxHM30NvfJKT7eGneFHbh4yWI4QVrCAMc
-         cpwXlP/zNDB5kRz8hMeVWGYHe+eLkCMM0xV/2MfcK4dwq8RI+O9eJMmNTSHn555UeU+U
-         V5IuGiiKKxWiWNe286PbxZ7vyBedEPMw4gWbiVyiCsQmRMK5F5aHUXJ14QPrTNlEu5f4
-         XIhV12vlxtHxJMiOFJzLFnHAce5tIkVW5xFW55iQB55KXJ/tSggtjj+EZWrni6ERMZ+R
-         YEdg==
-X-Forwarded-Encrypted: i=1; AL+hErFNykcpI5CH0Pq+yvjf+jMfmKNMZLlRdmQnQLFw6XAi5d1hz6gdElm+fZ+R8Zf8pUIjPvR8zVOo9TvLOlo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGP7sxC4KZVS1886E5+C8E+DfxM6zOTGCQYgvf1m2AYn/gAlH/t
-	ZD+CCXXZyeMq9OW9Oml1s9p5xaexULfLAFtyi92lqD+YUx2uOfL20J/QqYfdRlg9H1zQpVmOSis
-	1JH4Wdu2EU3KCM7bCi2Mz0fIVdNu8UO+ZQ5vvHhboBx01Wk3W4OOe0D+z9HvzGHTmKNY=
-X-Gm-Gg: AZFdTZc7Lu/whYiMNhdVPYXBYFAdVkhYrhlL7YxjHDEgtDvU0p23495QaGwa1Ma+FGR
-	51fV69uveLkwcscrHY9SR4EVjh8/+CCWpnxkhLgLmSf9TL9mUOy/f8wnyPi0xH/UjEUW9XWJQ2F
-	okdtibrhUzZshJLDTWfS+Ldoe0BngKczDoiRUGh3mI5WRqv1cvQp4MXnH9eYPTs1RnRPkQbG625
-	wpw4RzwJ63eQlLBB1QSMSlFsUDYR3YJv2sw/uMmlHfF/1175lcweM2TLdt24uT9D/1tG6IFb9Rs
-	ea7a7BiQW92975VOPGyFHfD3t4i4JJzdnxvY/1LxC7mUFyAhGWOaxOwz3fwLtKAqLQneqHN1Wn7
-	1ZX6j7zC/X47qalgBpwa56yfT9Ighfsvs4kv3PZG+UU6nVtwO/niymBJx52Pi05vS8yswm/ZVph
-	QhZ6Z1TQ==
-X-Received: by 2002:a05:6123:420f:10b0:5f1:b04d:dfbc with SMTP id 71dfb90a1353d-5f1bfaa977emr2970794e0c.1.1797604983187;
-        Fri, 18 Dec 2026 06:43:03 -0800 (PST)
-X-Received: by 2002:a05:6123:420f:10b0:5f1:b04d:dfbc with SMTP id 71dfb90a1353d-5f1bfaa977emr2970774e0c.1.1797604982671;
-        Fri, 18 Dec 2026 06:43:02 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ed40aesm263042266b.65.2026.12.18.06.42.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 06:43:01 -0800 (PST)
-Message-ID: <8599090e-8c92-45ae-80ea-5ddaf90111e4@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 15:42:57 +0100
+        d=1e100.net; s=20260707; t=1797605004; x=1798209804;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=icxR9oL2i1orLFoeGKWApTRLs7CfAUASbbSX9VN17Hk=;
+        b=ncnkSDyq1hP76EnCROeYkysd52v/iabFzGNIHdM1GGejn1UyT5SqE8tFqQlO4ImCjG
+         Hsy6JliH4pWg/UQgp1p2h7M5FQyH7DMEC+ou4pt6le3AZCbPX2hxYEMsITvX40KXQaQx
+         VtjaILJZJZHClH33nI7W+xmmDb1r0Cj2D0XShLpfPld/Ql+7V6chxs7baVBROhIeYLbN
+         J1k794J4q97Gw52JEqcAcLvd9tc7L03KXBrgSnChh2y/7xzz09wCjf0S7OyofR38kgm9
+         V2FpNUKprp9c6TV4gEwvq+OOer6svaHBozDY38vY4aiIk3bN47it3s3YIAm/0joXlyin
+         DoDw==
+X-Forwarded-Encrypted: i=1; AL+hErGOxq3tQ6Vg3Q4RT6t0HHd+kFHkrJwZqjAl1lU7pqlKsNURHvJqm2C2GJDPILSZeQoaRnk5H7owYmLGxYU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEL/jWsvAg0mum58MfzgCEiKyVMaMquAH+L7Wn6u7FzgkrQ42Fz
+	17bZ5vfHaOWNCGS+OhS//zONUJ4dvtq8XHNRkTdpbOl3l3scKeTHn7gDdl594g==
+X-Gm-Gg: AZFdTZf9dJdoKKWWjhn2SAa3xsOULwdyHpSmw+qquG51pVPRWhv8d61XiBiSAtKTgNg
+	qeafr7SHTfYPrGzJgORNtvrtpAP0Dy+OfruSHBx8hP2RGa2/WU3e/Z1B01aQTVpg9+xSurXXk/T
+	zL4UE9mQoCeeBcrWzJ8K+gEHYlo7QVFBMOO24Pm9Hgrfeb28k60PlJs2m+ijeuNbKMLgb1Da1oZ
+	WM3HR0KoBsVm+OS5aNCQ9/m6EjtxEtEyZTyBeGyGa14IcTtX/QbQAn+OZMczQaHESaPIO7ai7ZA
+	k8QHT+iTGhHMuRlD1F73UMnahn/7xJkFjjFuf4WBiJmr6kslU4nXc2CwsHN08bkTcM3PEonANj/
+	pARgY4ROBNg8t5iIsRn12mMFHv5YrUKWWFzazPItcN7SmJ5z/XubtHtrd/kLNruvRdV1AQrUxU0
+	DhCoQ7LMyLII4lIC2Ofn83C4cquL8p7TMnFilGM/py299q3+iPD77twWEcewiFLh8n8U/Z+A3N1
+	7FAJj9c8Bk1u/oFTFsczo2k7QE4LweSdEaabf140dq6VUVyjUFfIwd/uBxB5+7NC27cuW0beBfr
+	ELrfK3g8etH/IE/uMapqpQw1CmmyZaW+HoWtwkulxEXwv2MYtOfReM19COzXiRD782o1z+r80g=
+	=
+X-Received: by 2002:a05:7300:6ca8:b0:386:b3aa:77f0 with SMTP id 5a478bee46e88-38a725efdd7mr6720996eec.18.1797605004122;
+        Fri, 18 Dec 2026 06:43:24 -0800 (PST)
+Received: from Black-Pearl.localdomain ([106.200.31.113])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a4d8e370csm36788756eec.24.2026.12.18.06.43.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 06:43:23 -0800 (PST)
+From: Charan Pedumuru <charan.pedumuru@gmail.com>
+Date: Fri, 18 Dec 2026 14:41:07 +0000
+Subject: [PATCH v6] dt-bindings: pwm: st,sti-pwm: convert to DT schema
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,93 +91,216 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: glymur: Fix missing SMMU stream IDs for
- ADSP
-To: Iranna Mundaganur <iranna.mundaganur@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Sairamreddy Bojja <sairamreddy.bojja@oss.qualcomm.com>
-References: <20260811-adsp-smmu-fix-v1-1-a596d284c455@oss.qualcomm.com>
- <40c85916-6694-4976-95be-6ce2a2f19732@oss.qualcomm.com>
- <6ae07fc4-fa79-4c05-9958-67154e850563@oss.qualcomm.com>
- <apWp5vxhRYozKQ7Q@baldur>
- <7a73d847-ee43-4a8f-9149-2471230e3969@oss.qualcomm.com>
- <a8de09fc-1703-42f6-8a45-20a31ac7d470@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <a8de09fc-1703-42f6-8a45-20a31ac7d470@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1OCBTYWx0ZWRfX+Elj+LCx7br/
- HQz/cvD+DBsLTkm3KZahpy4IQVHCAfdiTaWw9FbX9jV5rWjUUd5qbOJ2pj5hVyfRbvKuUeY3sOn
- XxLToJZsXpIkbv2YePixKlSCunn56nO4cqwVv+qa5ke2uQ+Pg+0CNKGLMNQ9PU9zV9sjXd6Hs2r
- fZSnq1eCIU/+YK4JLlcFNw9HfJGFRQoTLF1y/lF2GwQBr/X5Uq4/rMvjbViG+4Yv3XzjZh8fU0R
- fWxG1cDGz0JBPbRzeZtjWiTkJUI/74Z9gmrOpkuAiscXeIUOEd7eEhWJ7zxwr5RdAXou6yjX5Wn
- 34JyJHtDHXhAZq9GNLocfuM4opMphmeYkpPgv3JVc9qvR9UQLYJ0xlLhu3+P1r45SSKYURN6HR5
- 9zTECdlWP2k0A8yYOIWefrNZx5DSOhs92nfZu8Gcm2M1bB4GmhaHcrHpJL12ffTMj4VArvghf/1
- ZTK8tsCw5OXDaubNUSg==
-X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b254679 cx=c_pps
- a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=MAioL6xkPJsH6kv9ze8A:9 a=QEXdDO2ut3YA:10
- a=1WsBpfsz9X-RYQiigVTh:22
-X-Proofpoint-ORIG-GUID: pWwGffunswJUaplo1zpk2jWeUfbAkbRt
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1OCBTYWx0ZWRfX0xq/P5uYzcZt
- GCv0YS+tLGeh6bL+6HhmnGBYoKBBrSQNvc171RtnGV8P6SfbSRDIsFcbLRLOFBBvlVGAQvOVexb
- 0GCxw/2Km1ZRR94cdeE7UoLm8+Ax31s=
-X-Proofpoint-GUID: pWwGffunswJUaplo1zpk2jWeUfbAkbRt
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180058
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261218-st-pwm-v6-1-59852fded6cf@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAANGJWsC/23NQW7CMBAF0Ksgr+sqHseOzYp7IBbOeAyuGoLik
+ Bah3B2bSlEEXY2+9N+fO0s0REpsu7mzgaaYYn/OQX9sGJ7c+Ug8+pwZVKArLSRPI7/8dFwEcp4
+ 05iNZLl8GCvH3ObQ//OV0bb8Ix6JL4xTT2A+356dJlN7b6CS44LUyCGhsU1m3O3Yufn9i37EyO
+ sGamYVBZthY8KqxCglemVwxUAuTmTkk24ZgjAL7yur/WZ2ZVcY3Xrc+yDem1swuTJVvVgZoA6E
+ 0uGbzPD8Ag0bsD4oBAAA=
+X-Change-ID: 20260613-st-pwm-1feade6cfea3
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Charan Pedumuru <charan.pedumuru@gmail.com>
+X-Mailer: b4 0.16.0
 
-On 12/14/26 10:58 AM, Iranna Mundaganur wrote:
-> 
-> 
-> On 03-09-2026 09:47, Iranna Mundaganur wrote:
->>
->> On 31-08-2026 21:55, Bjorn Andersson wrote:
->>> On Fri, Aug 21, 2026 at 12:54:03PM +0530, Iranna Mundaganur wrote:
->>>> On 19-08-2026 17:16, Konrad Dybcio wrote:
->>>>> On 8/11/26 6:44 PM, Iranna Mundaganur wrote:
->>>>>> From: Sairamreddy Bojja <sairamreddy.bojja@oss.qualcomm.com>
->>>>>>
->>>>>> Add the missing SIDs for the LPASS eNPU masters to the ADSP
->>>>>> iommus list. These masters are exercised during audio record
->>>>>> use cases where Environmental Acoustic Intelligence (EAI)
->>>>>> models run on the eNPUs.
->>>>> Could you share a bit more details on how we can reproduce t his?
->>>> This use case is not enabled upstream yet, we validate it downstream with the
->>>> AudioReach application where EAI models run on eNPU0/eNPU1 and need memory
->>>> access from those masters.
->>>>
->>> Even more reason to provide a proper commit message, clearly describing
->>> the actual problem.
->>
->> We are discussing this with the team and will get this fixed in the next re-spin.
->> Thanks for the review, Bjorn/Konard
->>
->> Thanks,
->> Iranna
-> 
-> Drop this patch, as the required feature is not enabled in upstream.
+Convert STMicroelectronics STiH41x PWM/Capture controller binding
+to DT schema.
+Changes during conversion:
+- Fix compatible string from "st,pwm" to "st,sti-pwm" to match the
+  actual hardware variant naming convention used across STi bindings.
+- Drop pinctrl-names from the required list as pinctrl properties are
+  inherited and validated by the pinctrl schema.
 
-I think everyone would prefer an outcome where we get to the bottom
-of the issue and make sure this feature is enabled instead..
-especially since audio processing sounds quite desirable for an end
-user
+Signed-off-by: Charan Pedumuru <charan.pedumuru@gmail.com>
+---
+Changes in v6:
+- Change maintainer to "Uwe Kleine-König <ukleinek@kernel.org>"
+- Update "clock-names" binding to support both single and dual clock configurations.
+- Add "maxItems: 2" and use enum-based validation for "pwm" and "capture" clock names.
+- Link to v5: https://patch.msgid.link/20260629-st-pwm-v5-1-a93f2bfec38c@gmail.com
 
-Konrad
+Changes in v5:
+- Enforce stricter validation of the clock-names property.
+- Link to v4: https://patch.msgid.link/20260625-st-pwm-v4-1-958d7d6bdf39@gmail.com
+
+Changes in v4:
+- Fix compatible to "st,sti-pwm" in examples.
+- Modify subject line to point to the correct YAML file.
+- Link to v3: https://patch.msgid.link/20260625-st-pwm-v3-1-ace9bff88529@gmail.com
+
+Changes in v3:
+- Fix compatible to "st,sti-pwm".
+- Drop pinctrl-names from required.
+- Modify the commit message to explain the changes made.
+- Change maintainer to "Lee Jones <lee.jones@linaro.org>".
+- Link to v2: https://patch.msgid.link/20260618-st-pwm-v2-1-c792d5795ce2@gmail.com
+
+Changes in v2:
+- Add the missing interrupts to the required following the old binding.
+- Modify the commit message to explain the changes made.
+- Link to v1: https://patch.msgid.link/20260613-st-pwm-v1-1-458c2c89709a@gmail.com
+---
+ Documentation/devicetree/bindings/pwm/pwm-st.txt   | 43 ----------
+ .../devicetree/bindings/pwm/st,sti-pwm.yaml        | 92 ++++++++++++++++++++++
+ 2 files changed, 92 insertions(+), 43 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/pwm/pwm-st.txt b/Documentation/devicetree/bindings/pwm/pwm-st.txt
+deleted file mode 100644
+index 19fce774cafa..000000000000
+--- a/Documentation/devicetree/bindings/pwm/pwm-st.txt
++++ /dev/null
+@@ -1,43 +0,0 @@
+-STMicroelectronics PWM driver bindings
+---------------------------------------
+-
+-Required parameters:
+-- compatible :		"st,pwm"
+-- #pwm-cells : 		Number of cells used to specify a PWM. First cell
+-			specifies the per-chip index of the PWM to use and the
+-			second cell is the period in nanoseconds - fixed to 2
+-			for STiH41x.
+-- reg :			Physical base address and length of the controller's
+-			registers.
+-- pinctrl-names: 	Set to "default".
+-- pinctrl-0: 		List of phandles pointing to pin configuration nodes
+-			for PWM module.
+-			For Pinctrl properties, please refer to [1].
+-- clock-names: 		Valid entries are "pwm" and/or "capture".
+-- clocks: 		phandle of the clock used by the PWM module.
+-			For Clk properties, please refer to [2].
+-- interrupts:		IRQ for the Capture device
+-
+-Optional properties:
+-- st,pwm-num-chan:	Number of available PWM channels.  Default is 0.
+-- st,capture-num-chan:	Number of available Capture channels.  Default is 0.
+-
+-[1] Documentation/devicetree/bindings/pinctrl/pinctrl-bindings.txt
+-[2] Documentation/devicetree/bindings/clock/clock-bindings.txt
+-
+-Example:
+-
+-pwm1: pwm@fe510000 {
+-	compatible = "st,pwm";
+-	reg = <0xfe510000 0x68>;
+-	#pwm-cells = <2>;
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&pinctrl_pwm1_chan0_default
+-		     &pinctrl_pwm1_chan1_default
+-		     &pinctrl_pwm1_chan2_default
+-		     &pinctrl_pwm1_chan3_default>;
+-	clocks = <&clk_sysin>;
+-	clock-names = "pwm";
+-	st,pwm-num-chan = <4>;
+-	st,capture-num-chan = <2>;
+-};
+diff --git a/Documentation/devicetree/bindings/pwm/st,sti-pwm.yaml b/Documentation/devicetree/bindings/pwm/st,sti-pwm.yaml
+new file mode 100644
+index 000000000000..3ca999f0d5d5
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pwm/st,sti-pwm.yaml
+@@ -0,0 +1,92 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pwm/st,sti-pwm.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: STMicroelectronics STiH41x PWM/Capture controller
++
++maintainers:
++  - Uwe Kleine-König <ukleinek@kernel.org>
++
++description:
++  The STiH41x PWM controller supports both PWM output and input capture
++  functionality. It provides multiple PWM output channels for generating
++  variable duty-cycle waveforms, and multiple input capture channels for
++  measuring external signal periods and pulse widths. PWM output channels
++  and input capture channels are configured independently via
++  st,pwm-num-chan and st,capture-num-chan respectively.
++
++allOf:
++  - $ref: pwm.yaml#
++
++properties:
++  compatible:
++    const: st,sti-pwm
++
++  reg:
++    maxItems: 1
++
++  "#pwm-cells":
++    const: 2
++
++  pinctrl-names:
++    const: default
++
++  clock-names:
++    items:
++      enum: [pwm, capture]
++    minItems: 1
++    maxItems: 2
++
++  clocks:
++    minItems: 1
++    maxItems: 2
++
++  interrupts:
++    description: IRQ line for the capture device.
++    maxItems: 1
++
++  st,pwm-num-chan:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Number of available PWM output channels.
++    minimum: 0
++    maximum: 4
++    default: 0
++
++  st,capture-num-chan:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Number of available input capture channels.
++    minimum: 0
++    maximum: 4
++    default: 0
++
++required:
++  - reg
++  - compatible
++  - "#pwm-cells"
++  - clock-names
++  - clocks
++  - interrupts
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    pwm@fe510000 {
++        compatible = "st,sti-pwm";
++        reg = <0xfe510000 0x68>;
++        interrupts = <GIC_SPI 128 IRQ_TYPE_LEVEL_HIGH>;
++        #pwm-cells = <2>;
++        pinctrl-names = "default";
++        pinctrl-0 = <&pinctrl_pwm1_chan0_default
++                     &pinctrl_pwm1_chan1_default
++                     &pinctrl_pwm1_chan2_default
++                     &pinctrl_pwm1_chan3_default>;
++        clocks = <&clk_sysin>;
++        clock-names = "pwm";
++        st,pwm-num-chan = <4>;
++        st,capture-num-chan = <2>;
++    };
++...
+
+---
+base-commit: c425609d6ac4012c8bbf01ec2e10e801b1923a7b
+change-id: 20260613-st-pwm-1feade6cfea3
+
+Best regards,
+--  
+Charan Pedumuru <charan.pedumuru@gmail.com>
+
