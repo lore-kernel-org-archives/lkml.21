@@ -1,103 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575594;
-	b=V0meXbG/S5G/lMBjojrxnFdPWz1JOGz/jYB8+MER74rTPdOrmBoxGdkiIx56FFt+oBFd
-	 MvxkQpN4lVHaHj6vycLTTSRckC99VJ+K5uONsGZeiDXabeXObvRQsfhKhxlaypnQzTAIg
-	 O7AbMSxI8pJUG35va5shy8NEg8eT9FSRr+Mvjl9Ygl5iFJTQymqheWYb9XiyKhYrw+LA0
-	 AeQvFJmH52U07Lyc7Z8fwPO5Xvb7PGbYeZl+mcCHwF4/gDQLnKUSZ54T7yRYWwrZ1G4Pg
-	 rk6iSKtJGJoPAuEWsJSTesfdlr7aXSGKsVSBZ9KhbD+l/EaJl9fBlSmeJXRVhZt+i6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jdD6hiMa1kVC72yG7U1pPqEvqbqd4dIsOEwUmmtptaM=;
-	b=Tw3vw8W7iQjS3OrBV8oNZoEy7trAhr0PTcE5m+Ruy8CaYAZHIkzbkFnfwG+skdK14qsn
-	 ZdYccMl3TkrQ1JYdQ1BCbtWUD0Vy973gSh7zphfE8o6h5/AHS4nj1zj0y+7KaFv5LfZhN
-	 q8ZK7Wmxs61BKCwVyA1hFKQ3bpKbAAUTvUgg1tpjVzHcxvgf+5u8eshLpntsxJYVmOwwB
-	 I/5CzzOAIp3Ivw7eHpoomvcEA+S5QP8ruxEd2lvDCAb37a6jvgVqe4IlOriVe1IILhFDm
-	 GLF5z4hlvc45b695BfxtpfJI0iHrcumXMVYLkeA3gZ29CjK7oov84ady+brMVQqYWmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tle.id.au;
-	spf=none smtp.mailfrom=tle.id.au;
-	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=fIJ3TJCQ;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797575599;
+	b=3dkphgnrghwsyeXid6zvSP9bj3nT/03LItc8tffPmcP7pLikTnIxfDS4CORjOJVWOT2G
+	 mnIGMjdX95pBNK0J8H34rzXn8GvB6ROOcLDy7znRcODoyawqc5JNX538wCNf6vXvAfEbT
+	 O+70Iz7n7lTY5hdTO8i9ShGibjhvDACSvlGQT6D9R2lwdi2HfBpcGgrW9zPev0vMpFqNn
+	 tq4KvKbh8bUeDsBHuyrKH73zycrM8Ns1TsknFWwrvHf1ZsC2rFDkCIXgAEld5oWT4IfZZ
+	 0c7ssdsPg0OO0YvXZAY/iO8w+n+hCLVobBfBcaW3kwB1EP80DdIUqVTVfuf4uU/aQAQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575599;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QWTGjnUe72lbWKRZbE/PWZRW8Zo8gxxpIiIqs7p0VhA=;
+	b=T0FWDsFJJIzWDF3SOV9n1vd1bge4aqlRnpfhhOdjggW10qLYvdcypS0MPnhzwRdS+3lS
+	 b3MCChklcAj9PGsHEhckZ66jzUR2Fe79JJOk7zb9klP+BI7LSGaW2ssEc3qs7olPZJARl
+	 5sFfwzgTr4i/D9+5GTbdikMhLD5KF+H+lQPv80a3rPjmUUy0wOlt0DnImXgYcPaVOxeEO
+	 qFFNaz+7a8E7HJ8sYldbOXYsudmSwCQP5EfHlYR0imYQTL1GKnfjoUXf2z7dEwtLYHXgi
+	 yGxbkBkwmopBC9pazVC/uDGvJwS9TIkeA321tcSaMG9WwWMCApFMapjAxX5RiFhSo4A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0Kc3cox;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C27606A336;
+	Fri, 18 Dec 2026 06:33:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0Kc3cox
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797575598;
+	b=nwrxxs7pl+xtLbLgFL7GhieTBMq59sZuMQAxg071IxImfAwciE96334LLWzsRWGEiqA+
+	 HcQs4De8BQT28UozSIL4man+GnVAP2TzuMILX/dHeyDylBFbRkz1KQCbO/t4imMh/KmR3
+	 PSPIWTzxTPVEYa+xbQfFp8PJNYqeOsgpqN1e2b4vTkIr5MTtCAC+1uf4npUEH6CdgDEvb
+	 JGoAcCkL32Z1RbJQuiOqgmQ/LSNKmy18QaymkNs5S8JdTmlRQaMDtYqyB9dhTiQyHtiqe
+	 wFgSggshkWbPEonA1tUtTF9cjeErca4lXhtOtLIkJ2ffMz94HEtKOTUYjQfjxhvjZrw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797575598;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QWTGjnUe72lbWKRZbE/PWZRW8Zo8gxxpIiIqs7p0VhA=;
+	b=kXzebFdbWbWde+0bNSjf+wPpXn65fm+D6uPQbzE+dPw26nGPEDOgj4Ft7LOrNBFE8D3F
+	 tyWnWSBzSeFnFdfokL7yRLmp3KGSMckIPyLhH45cQj2TsdrKc45i0y2mqt56oDWzrviH0
+	 dD3CbhPX8dte9EZDKsYBPk5It+t9AmInciVdqKtrvord9nkvcPdS7AHpSLqQ4OhtfqrZ4
+	 9ukzIE4Ig2qcmfz8uBFOHMIvz/HwT/0wKsw4niADCDmm5Ezj1J1E986ZWTAEGYzl/EMVz
+	 CQApaRrMkgDtCadVrVgg82SKcXgS9YDtHQ9t7kjWBd8DCmSHmJR3nI3V1mqPY8w3pNg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF84C606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF84C606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=fIJ3TJCQ
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386ab9ab619so2686979eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:33:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797575593; x=1798180393; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jdD6hiMa1kVC72yG7U1pPqEvqbqd4dIsOEwUmmtptaM=;
-        b=fIJ3TJCQKmdtDvnmqEKIPLV8xWv7zJM+zGLKO3W4w5Mk67av19JmpMRTS8dHvyaeYT
-         yUL5bLZ6Q24NaOfYJmoWxum848C9DqnR+qhIRZ8f2ZpfI/Q3zIcb67SWAWvmEhYpwFTF
-         zh/bC3FtzWGGx7+uHYKBFi8AUvjV3xeld7Ru/VCcnvvuZNbrCYSrKBYe3i264QkRbWAZ
-         O+VhScg9FThJMv99+nu/io2oF6sBtFMzYlv+I0GZkF9I7s/c3w7Ock14FRH8GLoTMPh5
-         hM6ZQ7PXvicfYteABKZPqldvpq2BwY98DbR2EGGLuEeCp8soCCx5g9EHIzjAcowt/7IB
-         o8qQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797575593; x=1798180393;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jdD6hiMa1kVC72yG7U1pPqEvqbqd4dIsOEwUmmtptaM=;
-        b=tBQqJXt3dELpZdRmEl3JJMRDwpm3YXBpU6EH1q5iXM9b2rHOzt44iDpj3H4YEGvbqI
-         PTvwuGsOdSufViEmjjov9OM/aFhaUzeBXUmSg8JaYRmSA+DDL/Vspal8kSa8h7F8d45G
-         PWpPnShlh8Q2m4he/SrTPieg3qg7F7d3VzYlMYkoegT6lPGzC8txKNS5SjJZ2Dha6LK3
-         FqKACvFj6PRGSJX08Wtnv9fARLlCfqprAgHFxaI8GUkODMuSvfUpdmAHy+nFnPrvtf9m
-         gByeF05iDwernfeqwwZ1XGnd9nZFiN92RNEwhuA/COJTdVY58biFLtbVQ94u2f4Zuv7i
-         of4A==
-X-Forwarded-Encrypted: i=1; AL+hErGiWn77JDLQpB6R3puh+2b4PQde+gBoFOMSrTekwUbDqqb37NyOg9cLb+QNovII3+mUTQVfRcIA9ab/CFM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUGtuCKNrYRusjt4VRPw17BflQbVJtX43CffZ4idFyN0tMoR11
-	X97I9tZ4qOZ55kEDTapq+hdOBeeCJyKCmc4yNpa/5hIahQZ4hsdwkdfh8fg9kJXtZa4=
-X-Gm-Gg: AZFdTZe0FjnFLLVWa0e6ZZF9FEsByaf9Zd4+c0OBmfm5Qw3Sv8m0h5IlnnUe2GF2BVp
-	RoUvzatRa0W1mT2HvUSCnewoVl/RqABAMaDBfN6SaIbz4fC0SvQcJmZ5Vn4uDFieL6cv6mcqnEX
-	3txJs2SodvgqD7yQfobBrVGp1mIz4zR7d//fr+xOY0Qex+UqvVZHQErK8YjmAl7uFXRwmEAk/NF
-	MHrvrcln1EhaKmpzqQ3Qdy4dPeuvPGW4rOTZKH3gLrVUAs2i9D7XUKwnVWWzqdk8XZgNhfSiOTG
-	MOJx01EGhU+3IKhNAiMKV8n/mNOu5kOsJEWMpT0mcyIVlXsH26MG6SgpCErQuqsjOxqeSXvwGmy
-	rSyHfQ5O6mE8LX0A7IAOKr3jUlcwQrvatgwkM4t34uKQTjVa9utKX3S3NBpZidfoU9WAfXIDDIq
-	wg0hpwBB4sfoXbvCXfkrSv1IP4hE+Wm7+qPxJX1n+PZS9MdwB2imWDUp6+QcngghwB8xtN4UfrF
-	bjRRp48I38LelHBiR0jjZoU585DeKX5ZpEs71XysZplajvDngd6FHH9HO9I3ntEh++YepOICKS4
-	cQFCM9e9PRAUnzeSyd/HqRmmxw1BqVHdpJOZ0Ve41bUr8YSRpSJIupuK5imHSi2hL54mvV0Rvse
-	BnlU5YB+SbevalNyqIlbAokeNYdQBJEotsFK/K0+T2wD2QMte+Kt27DEEgVwjCbwkSen+b9sQRL
-	DD+z8USq6Xb9zi8NG6
-X-Received: by 2002:a05:7300:8c14:b0:386:548e:e533 with SMTP id 5a478bee46e88-38a7266bfcemr5555851eec.18.1797575592702;
-        Thu, 17 Dec 2026 22:33:12 -0800 (PST)
-Received: from MacBookPro.lan (2403-4800-34cf-9200-e193-61f7-97ff-4985.sta.dodo.net.au. [2403:4800:34cf:9200:e193:61f7:97ff:4985])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a30a7csm24857304eec.17.2026.12.17.22.33.07
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 22:33:12 -0800 (PST)
-From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>,
-	stable@vger.kernel.org
-Subject: [PATCH] powerpc/swsusp: Load restore_pblist through the right register
-Date: Fri, 18 Dec 2026 17:33:01 +1100
-Message-ID: <20261218063301.42146-1-8@tle.id.au>
-X-Mailer: git-send-email 2.50.1
+	by smtp.kernel.org (Postfix) with ESMTPS id DFAE91F000DE;
+	Fri, 18 Dec 2026 06:33:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797575598;
+	bh=QWTGjnUe72lbWKRZbE/PWZRW8Zo8gxxpIiIqs7p0VhA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=A0Kc3coxguTnxFNdicjlMsHIFmvaPhM+q58gbou0D8KOU04piewtIQUVViv7Pkj0K
+	 9jW+gWE7FQdm4qHvfYBm3wHOsLSlusx9GAJTdLhGn1PndX3tjTHGFp+llehjRx1QTB
+	 I5dtl+/xB+TojhmN8wM42sjNRlOo1tjebVf06Mx0WdFRi41betRbkZfhX5/v0q59s8
+	 Q+7s7eGftXNw1GtnVB+AXDWz3TGEEpIbiDkn/cicN5fFj09K58NQ1bQAgmnM2nxfAx
+	 pkVpTV/DvjP+SA3cKeUu3lXhfm5h5GDUqXEX2Fo9BR7QxlId9emQZZORfGdQ/ORQqs
+	 VgidAgZd6nUug==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6D3EC4962D;
+	Fri, 18 Dec 2026 06:33:17 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Fri, 18 Dec 2026 06:33:13 +0000
+Subject: [PATCH v2] serial: meson: Restore the port after hibernation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,71 +82,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-b4-meson-uart-pm-v2-1-9ce0b456dc23@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6DIBBFr2Jm3WkKCgVXvUfjAgTrJBUNWNLGe
+ PdSD9Dle8l/f4PkI/kEbbVB9JkSzaEAP1XQjyY8PJIrDPzCJeOsRtvg5NMc8GXiisuEVgmua9d
+ YdpVQZkv0A72P5L0rPFJa5/g5HjL72T+xzJChGZTSQrheSn0jk8/PDN2+719+W2uirQAAAA==
+X-Change-ID: 20261213-b4-meson-uart-pm-b85293d4b176
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ linux-serial@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4422; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=mizbMs62i/CIXQd/5kfGRUCbuo6ql884/vS6BBH61OA=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkql9eo8QllnPjh3XflzNzcA/pXz9zYn9uWba3mZbViT
+ fs047s3OkpZGMS4GGTFFFkmHNK4lbHk6l9/D/MHMHNYmUCGMHBxCsBEPM4w/A9d4748se25y2af
+ wDVtr446SvafY8o8/s0or+ZQ1IlWv/UM/4xURT1TPF9cCH7y18F79TXZM1a/2myu3724+64Wq1s
+ gIwsA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-swsusp_arch_resume() loads the address of restore_pblist into r11 and
-then reads the list head through r12:
+From: Igor Velkov <iav@iav.lv>
 
-	LOAD_REG_ADDR(r11, restore_pblist)
-	ld	r12,0(r12)
+meson_uart has no system sleep callbacks, so after resume from
+hibernation the UART registers stay as the kernel that loaded the
+image left them. On ODROID-HC4 that kernel does not open ttyAML0:
+AML_UART_CONTROL has RX_INT_EN and TX_INT_EN cleared, and
+AML_UART_MISC keeps an RX interrupt threshold of 15 bytes, which the
+driver never sets. The console prints, but input, SysRq included, is
+lost.
 
-r12 is not set at that point. It holds whatever its last user left in
-it, and what happens next depends on the build.
+Suspend and resume the ports with uart_suspend_port() and
+uart_resume_port(). With no_console_suspend the serial core resumes
+the console with set_termios() and start_rx() only, so add a
+start_rx(). For an open port it writes AML_UART_MISC with the values
+startup() uses, resets the RX FIFO and clears the error bits, as
+meson_uart_reset() does, to drop what was left from before the sleep,
+and enables the receiver and its interrupt. A closed port has no
+interrupt handler and is left alone. With no_console_suspend and
+start_rx() in place, the serial core also stops the console receiver
+on suspend.
 
-In a little-endian kernel with a distribution configuration it held the
-address of fw_suspend(), the last function called through a pointer
-before swsusp_arch_resume(). The start of that function's code is taken
-for the list head and the copy loop faults on it:
+Tested on the ODROID-HC4 console: input works after 5 of 5
+hibernation cycles with no_console_suspend and 3 of 3 without it,
+0 of 4 before. s2idle and deep pass, 3 of 3 each. Other ports were
+not tested.
 
-  BUG: Unable to handle kernel data access at 0x3842f4d03c4c0119
-  NIP [c000000000153870] copyloop+0x0/0x10
-  LR [c00000000033d690] resume_target_kernel+0x190/0x230
-
-0x3c4c0119 and 0x3842f4d0 are the addis/addi pair at fw_suspend()'s
-global entry point.
-
-In a big-endian ELFv2 kernel built from pseries_defconfig it was zero,
-and the load itself faults:
-
-  BUG: Kernel NULL pointer dereference on read at 0x00000000
-  NIP [c000000000144540] swsusp_arch_resume+0x10/0x20
-  LR [c00000000033d568] hibernation_restore+0x1b8/0x280
-
-In the same kernel built for ELFv1 it pointed at a zero word. The list
-was taken to be empty and nothing was copied back at all.
-
-Before the commit below both lines used r12. Read through r11.
-
-Tested in a QEMU pseries guest (TCG, POWER9, radix, XICS) on
-powerpc/next, v7.4-rc4 based, in those three builds: hibernate, power
-off, boot and resume. With this patch the copy loop runs to completion
-in all three. Resume as a whole still does not work on that
-configuration: it then stops at a tlbie that a radix guest may not
-execute, which is a separate, older problem.
-
-Fixes: dab3b8f4fd09 ("powerpc/64: asm use consistent global variable declaration and access")
-Cc: stable@vger.kernel.org # v6.1+
-Signed-off-by: Trung Lê <8@tle.id.au>
+Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- arch/powerpc/kernel/swsusp_asm64.S | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v2:
+- start_rx(): leave a closed port alone, it has no interrupt handler [1]
+- start_rx(): reset the RX FIFO and clear the error bits before enabling
+  the RX interrupt, to drop what was left from before the sleep [1]
+- Retested on the HC4 with v2, same results
+- Link to v1: https://lore.kernel.org/r/20261213-b4-meson-uart-pm-v1-1-af88955dc669@iav.lv
 
-diff --git a/arch/powerpc/kernel/swsusp_asm64.S b/arch/powerpc/kernel/swsusp_asm64.S
-index f645652c2654..d977cc44a6ce 100644
---- a/arch/powerpc/kernel/swsusp_asm64.S
-+++ b/arch/powerpc/kernel/swsusp_asm64.S
-@@ -140,7 +140,7 @@ END_FTR_SECTION_IFSET(CPU_FTR_ALTIVEC)
- 	sync
- 
- 	LOAD_REG_ADDR(r11, restore_pblist)
--	ld	r12,0(r12)
-+	ld	r12,0(r11)
- 
- 	cmpdi	r12,0
- 	beq-	nothing_to_copy
+[1] https://lore.kernel.org/r/sashiko-outbox-267213@kernel.org
+---
+ drivers/tty/serial/meson_uart.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
-base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
+diff --git a/drivers/tty/serial/meson_uart.c b/drivers/tty/serial/meson_uart.c
+index 03faa39de51a..05f3087c050e 100644
+--- a/drivers/tty/serial/meson_uart.c
++++ b/drivers/tty/serial/meson_uart.c
+@@ -122,6 +122,27 @@ static void meson_uart_stop_rx(struct uart_port *port)
+ 	writel(val, port->membase + AML_UART_CONTROL);
+ }
+ 
++static void meson_uart_start_rx(struct uart_port *port)
++{
++	u32 val;
++
++	/* A closed port has no handler for the RX interrupt */
++	if (!tty_port_initialized(&port->state->port))
++		return;
++
++	/* A hibernation restore leaves the IRQ thresholds of the boot stages */
++	writel(AML_UART_RECV_IRQ(1) | AML_UART_XMIT_IRQ(port->fifosize / 2),
++	       port->membase + AML_UART_MISC);
++
++	/* Drop the bytes and errors left from before the sleep */
++	val = readl(port->membase + AML_UART_CONTROL);
++	val &= ~(AML_UART_RX_RST | AML_UART_CLEAR_ERR);
++	writel(val | AML_UART_RX_RST | AML_UART_CLEAR_ERR,
++	       port->membase + AML_UART_CONTROL);
++	val |= AML_UART_RX_EN | AML_UART_RX_INT_EN;
++	writel(val, port->membase + AML_UART_CONTROL);
++}
++
+ static void meson_uart_shutdown(struct uart_port *port)
+ {
+ 	unsigned long flags;
+@@ -516,6 +537,7 @@ static const struct uart_ops meson_uart_ops = {
+ 	.start_tx	= meson_uart_start_tx,
+ 	.stop_tx	= meson_uart_stop_tx,
+ 	.stop_rx	= meson_uart_stop_rx,
++	.start_rx	= meson_uart_start_rx,
+ 	.startup	= meson_uart_startup,
+ 	.shutdown	= meson_uart_shutdown,
+ 	.set_termios	= meson_uart_set_termios,
+@@ -805,6 +827,23 @@ static void meson_uart_remove(struct platform_device *pdev)
+ 	uart_unregister_driver(uart_driver);
+ }
+ 
++static int meson_uart_suspend(struct device *dev)
++{
++	struct uart_port *port = dev_get_drvdata(dev);
++
++	return uart_suspend_port(meson_uart_current(port->private_data), port);
++}
++
++static int meson_uart_resume(struct device *dev)
++{
++	struct uart_port *port = dev_get_drvdata(dev);
++
++	return uart_resume_port(meson_uart_current(port->private_data), port);
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(meson_uart_pm_ops, meson_uart_suspend,
++				meson_uart_resume);
++
+ static struct meson_uart_data meson_g12a_uart_data = {
+ 	.has_xtal_div2 = true,
+ };
+@@ -846,6 +885,7 @@ static  struct platform_driver meson_uart_platform_driver = {
+ 	.driver		= {
+ 		.name		= "meson_uart",
+ 		.of_match_table	= meson_uart_dt_match,
++		.pm		= pm_sleep_ptr(&meson_uart_pm_ops),
+ 	},
+ };
+ 
+
+---
+base-commit: 9fad79584d4dfea535eb3c43a83d2ed639a6537f
+change-id: 20261213-b4-meson-uart-pm-b85293d4b176
+
+Best regards,
 -- 
-2.56.1
+Igor Velkov <iav@iav.lv>
+
 
