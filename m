@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628314;
-	b=CdlX4VUSv+ymVg1P8zxGA5Mk/G8kgRASMRry9YlvkQswub1c4y7RGYQNp7CgyweqbZRs
-	 +i5ZFrYUg3cAMMkLf+QwHcroHfUEbJv6MpEkjl/pGuhaYeg/XMRrt2aXU0QjnDEoQ9Tvo
-	 j/7Yrph6Wp+w4A4u02Bx1mmI7gwleZ5Ll1JhihW7sCMx96ADzRAi9Hexd+w6E1lupnf8Q
-	 fHXhgVLq23nTLL0Sd/59a+H58j6xtVxe3FyYTuQEuzOtrxlXtpnarDUXYORScjFkALwcL
-	 imcLGaMPUW6MjCM1Ua4jLumf2N1EUnEUhIux8oWFDNbfuo6ppLGzUyduYi4yAjfcoSg==
+	t=1797628316;
+	b=aQlBcNFGKWtz+l5dYE8TscY29VSFnlAZzLsPIuvjte7mgfwIisOP6bTP8LqSpwrQpAPX
+	 TCeZKuQSDPwoAMbJR8+Ne2l4NoQmpQZd/7p/H7Kybgd+ebqAOdgt0l2+HPqP2dMdGZmOV
+	 CpA5qwsRjJbLJW9h6R25eT+eJsTas0o8ui1x/FMCDqaLj70OPo3E33f2+fjiEgoZ26k4Y
+	 vL1AuP+QZ4MO/GSvyaWHuP7ntW27KXzzThpib4spFXt6ZDWZpcHZ3abx0cZXObKWNjDBo
+	 lamjbJGcYTOEUbuOv5+/Ezt4eYjWi+BoW9T8zdix76zYhQ8jAjEHzzDOTiPCLWMWsYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628316;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Kmycv9pvnwUJCyCXUCIl4UtMyoV5+6i38zbv4lbII1k=;
-	b=cb2MAO8VzHU2qfeMdzQ33Yfa9C6PQNQTWwYlvrglNqtgVqB9+/saX/0IU7LRKhcJYF5B
-	 jdtw/z7+oyWSI5L+hOQEF9A9z705yFUfCFdNFt9mBQKmZFSFrVmKRC6Vec94tMaK5L1SM
-	 q1EjTCcBgsvPL6mwDex/rERPBlnXgjhqZWAMgHAGP6W2C1vO+ZGI8lm1oZIWgXbRrGWPr
-	 UnlvFksLWahnx7GzMyUGEEgfV8oH+rudWgghUt2+4rS/x5SJdWLe+VOfbdMKDP8TPp4Pe
-	 ZeeTVjRaE1ATAX13oEqmXnjjCF9cUEUGvzp5MHh3ouqlHWKWHFVgrYvJu1EjLj2S2Vg==
+	bh=nlm/9LppKXi104OddjyseKtybFod5Uad7bKLV/Ta62k=;
+	b=f1DCFu/ispdkq6v5ze1R39NFX8Pl/vrpx3C+r7IL17UWq2jJFAO8Elw3dz7WzbspQZdE
+	 ygUy1VCPQKoys6okFdXj+LGKR+X5P617mkbj0TfZh2pvi0bzhh5jC0OBzimwy4VxRwGBH
+	 UruQUWLtElTIEgkAbmL1WFiX7+nzGA07Pi8DaMvvhagxm46TKX9oWVAW71XRDL53o+Z9W
+	 XQZR3ZjhuVl0CwJmuzsLdoKUrEBsBseNryMd0yXfNs3koMZXxE+rE/bdZmhoupAJTOIby
+	 mKSGNOfJiAlb+/AfJQ2P9FYor0R2bGLXAc/BOAO7xKLE6Pf7AXfCO1+iUiWFwDVJU3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=alsXU++N;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=tfrKuR+S;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A116606A68A
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:11:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A116606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E69606A6A1
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E69606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=alsXU++N
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=tfrKuR+S
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797628313;
-	bh=Kmycv9pvnwUJCyCXUCIl4UtMyoV5+6i38zbv4lbII1k=;
+	bh=nlm/9LppKXi104OddjyseKtybFod5Uad7bKLV/Ta62k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=alsXU++NKObF0bddgB3fHg8fhPb49Ogc6I3rNOUjnYn5z45N0o+xc4Ipe4QDUTz2c
-	 7FkbYlfZQvZpTQhlmDTub0oruuaEDaNC69ni588VVP9TRZdc1KlZo4ZwNJi2BfszUT
-	 SRUQ6/HFEYlUzLa1UANZw8SwDf2NnZldZTYZfZMDKTfmbdr9z4PVLSNMlOL6iz/85m
-	 8mx2Vbt+80hura6y8Vw9/uGyFqrIQWY4Pf03UbcsU0OeYCluWWOSOD36q8nuZNSetX
-	 jpb+nN56Bdj3cLRVJ3yKS7wKINKxVqMmBercQpPHk9EQM+UJQzeDQ4Z34stEqB3q/Q
-	 lMPHSbk79wH/w==
+	b=tfrKuR+SwTNxsMgcMx37K82XI81GgFLUlyZvr3TbMBX1tR7DdcHV2fBgRRnlCt7et
+	 0cmm6/EFQ1LeFBvIpCS+CbxhZ9in584cz/nZZxnEX13kEcQhLZ/Hi+GZeHBFBMlPFO
+	 HtkNrEEdnfqg1Yeb3y+Mz0S3rqoj5ROsx1SM86fOyCYYZNCueNd6A/cn+12DujwBwR
+	 012ezFCgg/jG15ZA8hBAby2ekCDCv9xgUjFsjraGjcioECvOCYvfPzPHdhalosFwVu
+	 gkJzbe9FqlUl89xR3YUUbMn2E6VItCGg48Q8CfWqWkPI9j/iZsfEJnOcKmJGnMrh6Y
+	 f7JtTkaA0ZlHQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrgMF3fvNzjLF;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrgMF4P0pzhTB;
 	Fri, 18 Dec 2026 16:11:53 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 04/14] sched/deadline: Start a period for a task that enters the class blocked
-Date: Fri, 18 Dec 2026 16:11:41 -0500
-Message-ID: <e5b999a1c234c0e93576136a410f15546d4340d1.1797623146.git.mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH 05/14] sched/deadline: Restore the owner's period at a deboost out of the class
+Date: Fri, 18 Dec 2026 16:11:42 -0500
+Message-ID: <3791cb92a910218087b8e2488b271332bb16e309.1797623146.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
@@ -68,203 +68,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit fb00aca47440 ("rtmutex: Turn the plist into an rb-tree") sorts
-the waiters of an rt_mutex by priority. For deadline tasks, "the one
-with the earliest deadline wins". A waiter takes the deadline of its
-task. A task that blocks by itself is running, so its deadline is a
-current one.
-
-A task can also enter the class while it waits on an rt_mutex. Another
-task can make it SCHED_DEADLINE with sched_setattr(). A priority
-inheritance boost can also put it in the class, if it owns another
-rt_mutex. switched_to_dl() does not set up a task that is not queued.
-Its wakeup does. But the chain walk that follows the change reads the
-deadline before that wakeup, and copies it into the waiter. A task new
-to the class has a deadline of 0.
-
-So the waiter goes before every other deadline waiter. It takes the
-rt_mutex first, whatever their deadlines. Those waiters can then miss
-their deadlines. It also boosts a deadline owner whose own deadline is
-earlier.
-
-Fix this by starting a new period while the task waits, as
-setup_new_dl_entity() does at an enqueue. The period uses the
-parameters the task runs on: its own, or its donor's when it is
-boosted. At the wakeup, update_dl_entity() then checks that period as
-for any wakeup. Two places start the period:
- - switched_to_dl(), for a task that waits on an rt_mutex, if its
-   deadline has passed.
- - rt_mutex_setprio(), with the new dl_boost_blocked(), when a blocked
-   task with no parameters of its own gets a new donor. This includes
-   the boost that puts it in the class. For a queued task, the enqueue
-   of the boost already does this.
-
-switched_to_dl() leaves one case alone. A task that comes back to the
-class keeps its deadline. v7.4-rc2 keeps it. The deadline series keeps
-it after the 0-lag time too: see "sched/deadline: Keep the deadline of
-a departed task". So a constrained task can come back past its
-deadline and before its next period. A new period would let it run
-before its next period. So, as dl_check_constrained_dl() does, leave it
-alone unless it is boosted. Its wakeup throttles it until its next
+A task that leaves SCHED_DEADLINE keeps its runtime and deadline, so
+that leaving the class and coming back gains nothing. Commit
+a649f237db18 ("sched,dl: Fix sched class hopping CBS hole") did this.
+The bandwidth of the task also stays in total_bw until its 0-lag time.
+At that time, inactive_task_timer() releases the bandwidth and clears
+the parameters of the task. It keeps the deadline and the start of the
 period.
 
-Its waiter then keeps the passed deadline, and sorts before the other
-deadline waiters. At an unlock, it is woken and throttled. The lock then
-stays free until its next period.
+Such a task can hold an rt_mutex. A deadline task that blocks on the
+lock before the task's 0-lag time boosts it back into the class. A deadline
+task that switches to SCHED_OTHER while boosted also stays in the
+class. Either way, the task still has deadline parameters of its own
+when the deboost takes it out of the class.
 
-The setattr_blocked_keeps_order and boost_blocked_keeps_order cases,
-added to deadline_bw_test later in this series, test this. Both fail on
-v7.4-rc2. On the deadline series, only boost_blocked_keeps_order fails
-without this patch. There, dl_check_blocked_params() already starts the
-period at sched_setattr(). The switched_to_dl() part still covers one
-case, found by reading. A task that left the class with a debt can be
-boosted back past its deadline, but before its 0-lag time. No test case
-covers it. reenter_pi_blocked_in_gap, in the deadline series,
-tests the constrained task left alone. The triage of the Sashiko AI
-review of an earlier version of this patch, in the deadline series,
-found the bug.
+A boosted task is not throttled. When it runs out of runtime,
+replenish_dl_entity() refills it from the donor's parameters. Its
+runtime and deadline are then the donor's. "sched/deadline: Restore
+the owner's period at a deboost in the class" saves the task's own
+values at this first refill. The boost is then "held" (dl_boost_held).
+At the deboost, dl_deboost() puts the values back.
 
-Fixes: fb00aca47440 ("rtmutex: Turn the plist into an rb-tree")
+dl_deboost() only runs for a task that stays in the class. At a deboost
+out of the class, switched_from_dl() calls task_non_contending(). It
+computes the 0-lag time from the donor's runtime and deadline, with the
+task's own dl_runtime and dl_period. The bandwidth then stays in
+total_bw too long, or would leave it too early. Until it leaves,
+sched_setattr() refuses new deadline tasks that would fit, with EBUSY.
+
+Fix this in switched_from_dl(), as dl_deboost() does:
+- After a held boost, dl_end_held_boost() puts back the saved deadline
+  and runtime. If the task's own period has ended, it starts the next
+  one instead.
+- A task with no parameters at the first refill has nothing saved. If
+  it got parameters later in the boost, start a period of its own. Its
+  0-lag time is then now.
+- A task that slept while boosted, after a refill, armed its inactive
+  timer from the donor's values. Cancel that timer, and compute the
+  0-lag time again from the task's own values.
+
+The task can leave the class this way with its own runtime used up.
+If it comes back before its own deadline, a check in
+enqueue_dl_entity() throttles it until its next period. The deadline
+series added that check. This patch adds that case to its comment.
+
+The Sashiko AI review of "sched/deadline: Reset the deadline and the
+runtime with the parameters", in the first series of deadline fixes,
+found this bug.
+
+Two cases of deadline_bw_test, added later in this series, test it:
+- deboost_out_asleep_after_refill: the owner sleeps when the boost
+  ends, and its own period has ended. Without this patch, its bandwidth
+  was still in total_bw after the boost ended, in every run.
+- deboost_out_after_donor_refill: the owner runs when the boost ends.
+  Its bandwidth must still be in total_bw right after the unlock. It
+  passes without this patch too.
+
+Fixes: 2d3d891d3344 ("sched/deadline: Add SCHED_DEADLINE inheritance logic")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/core.c     |  4 +++
- kernel/sched/deadline.c | 64 ++++++++++++++++++++++++++++++++++-------
- kernel/sched/sched.h    |  1 +
- 3 files changed, 59 insertions(+), 10 deletions(-)
+ kernel/sched/deadline.c | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index b0ab867dd7e6..8183dba872ee 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -8109,8 +8109,12 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
- 			if (!dl_prio(p->normal_prio) ||
- 			    (pi_task && dl_prio(pi_task->prio) &&
- 			     dl_entity_preempt(&pi_task->dl, &p->dl))) {
-+				struct sched_dl_entity *old_pi_se = p->dl.pi_se;
-+
- 				old_donor = dl_set_donor(&p->dl, pi_task);
- 				scope->flags |= ENQUEUE_REPLENISH;
-+				if (!scope->queued && p->dl.pi_se != old_pi_se)
-+					dl_boost_blocked(p);
- 			} else {
- 				old_donor = dl_deboost(&p->dl);
- 				/*
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 5a66739b6bcf..888f8c085279 100644
+index 888f8c085279..3fe940badb25 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -253,6 +253,12 @@ struct task_struct *dl_deboost(struct sched_dl_entity *dl_se)
- 	}
- 	return old_donor;
- }
+@@ -3533,7 +3533,8 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 	 * Such a task can wake up just before its deadline, when
+ 	 * update_dl_revised_wakeup() leaves it no runtime. It can also be
+ 	 * woken or requeued after sched_setattr() left it no runtime, or
+-	 * deboosted.
++	 * deboosted. It can also come back to the class with no runtime
++	 * left.
+ 	 */
+ 	if (!dl_server(dl_se) && !is_dl_boosted(dl_se) &&
+ 	    !dl_entity_is_special(dl_se) && dl_se->dl_runtime &&
+@@ -5437,6 +5438,19 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
+ 	 * it before task_non_contending(): a release there clears it too.
+ 	 */
+ 	bool boosted = !p->dl.dl_runtime;
++	bool held = dl_end_held_boost(&p->dl, false);
++	bool own_period = held || (p->dl.dl_runtime && p->dl.dl_donor_refill);
 +
-+/* Return true if @p waits on an rt_mutex. The caller holds its pi_lock. */
-+static inline bool dl_task_pi_blocked(struct task_struct *p)
-+{
-+	return p->pi_blocked_on;
-+}
- #else /* !CONFIG_RT_MUTEXES: */
- static inline struct sched_dl_entity *pi_of(struct sched_dl_entity *dl_se)
- {
-@@ -267,6 +273,11 @@ static inline bool is_dl_boosted(struct sched_dl_entity *dl_se)
- {
- 	return false;
- }
-+
-+static inline bool dl_task_pi_blocked(struct task_struct *p)
-+{
-+	return false;
-+}
- #endif /* !CONFIG_RT_MUTEXES */
++	/*
++	 * After a refill from the donor, the runtime and deadline are the
++	 * donor's. task_non_contending() would mix them with the task's own
++	 * dl_runtime and dl_period. So give the task values of its own first,
++	 * as dl_deboost() does. After a held boost, dl_end_held_boost() above
++	 * has put back the saved ones. A task with nothing saved starts a
++	 * period of its own. Its 0-lag time is then now.
++	 */
++	if (own_period && !held)
++		dl_start_own_period(&p->dl);
  
- static inline u8 dl_get_type(struct sched_dl_entity *dl_se, struct rq *rq)
-@@ -1588,6 +1599,30 @@ static inline void replenish_dl_new_period(struct sched_dl_entity *dl_se,
- 	trace_sched_dl_replenish_tp(dl_se, cpu_of(rq), dl_get_type(dl_se, rq));
- }
- 
-+#ifdef CONFIG_RT_MUTEXES
-+/*
-+ * Start a period from the new donor of @p, if @p has no reservation of its
-+ * own and waits on an rt_mutex. The enqueue does this for a queued task, in
-+ * replenish_dl_entity(). A blocked task is not enqueued, but the chain walk
-+ * copies its deadline into its waiter.
-+ *
-+ * Call it only when the donor changes. A new period changes the deadline,
-+ * so the chain walk finds the waiter out of date and goes on. In a ww_mutex
-+ * cycle, a new period at each step would never let the walk stop.
-+ *
-+ * The caller holds the rq lock and the pi_lock of @p, and has updated the
-+ * rq clock.
-+ */
-+void dl_boost_blocked(struct task_struct *p)
-+{
-+	struct sched_dl_entity *dl_se = &p->dl;
-+
-+	if (!dl_se->dl_deadline && !dl_se->dl_throttled &&
-+	    dl_task_pi_blocked(p))
-+		replenish_dl_new_period(dl_se, task_rq(p));
-+}
-+#endif
-+
- /*
-  * We are being explicitly informed that a new instance is starting,
-  * and this means that:
-@@ -5506,6 +5541,25 @@ static void switched_to_dl(struct rq *rq, struct task_struct *p)
- 	if (!task_on_rq_queued(p)) {
- 		add_rq_bw(&p->dl, &rq->dl);
- 
+ 	/*
+ 	 * task_non_contending() can start the "inactive timer" (if the 0-lag
+@@ -5471,6 +5485,18 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
+ 		if (p->dl.dl_non_contending)
+ 			sub_running_bw(&p->dl, &rq->dl);
+ 		sub_rq_bw(&p->dl, &rq->dl);
 +		/*
-+		 * The chain walk sorts the waiter of a task by its deadline,
-+		 * before the wakeup sets the task up. A task new to the class
-+		 * has a deadline of 0, which goes before every real one. So
-+		 * start a new period now for a task that waits on an
-+		 * rt_mutex, as setup_new_dl_entity() does at an enqueue.
-+		 *
-+		 * A task that comes back to the class keeps its deadline. For
-+		 * a constrained task, that deadline can have passed before its
-+		 * next period. As dl_check_constrained_dl() does, leave such a
-+		 * task alone unless it is boosted. Its wakeup throttles it
-+		 * until its next period.
++		 * If the task blocked while boosted, its inactive timer can be
++		 * armed from the donor's runtime and deadline. Cancel it, so
++		 * that the code below computes the 0-lag time again from the
++		 * values set above. If the timer handler is already running,
++		 * it releases the bandwidth.
 +		 */
-+		if (dl_task_pi_blocked(p) && !p->dl.dl_throttled &&
-+		    dl_time_before(p->dl.deadline, rq_clock(rq)) &&
-+		    (is_dl_boosted(&p->dl) ||
-+		     !dl_time_before(rq_clock(rq), dl_next_period(&p->dl))))
-+			replenish_dl_new_period(&p->dl, rq);
-+
- 		return;
- 	}
- 
-@@ -5839,16 +5893,6 @@ int sched_dl_overflow(struct task_struct *p, int policy,
- 	return err;
- }
- 
--/* Return true if @p waits on an rt_mutex. The caller holds its pi_lock. */
--static inline bool dl_task_pi_blocked(struct task_struct *p)
--{
--#ifdef CONFIG_RT_MUTEXES
--	return p->pi_blocked_on;
--#else
--	return false;
--#endif
--}
--
- #ifdef CONFIG_RT_MUTEXES
- /*
-  * A boosted task is refilled from its donor when its runtime is used up,
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 0e7a56f02620..be81de4eb9a7 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -444,6 +444,7 @@ static inline struct task_struct *dl_clear_donor(struct sched_dl_entity *dl_se)
- }
- 
- extern struct task_struct *dl_deboost(struct sched_dl_entity *dl_se);
-+extern void dl_boost_blocked(struct task_struct *p);
- 
- /*
-  * End the boost of @dl_se, and forget the deadline and runtime saved for
++		if (own_period && p->dl.dl_non_contending &&
++		    hrtimer_try_to_cancel(&p->dl.inactive_timer) == 1) {
++			p->dl.dl_non_contending = 0;
++			put_task_struct(p);
++		}
+ 		/*
+ 		 * Without an armed timer, nothing releases total_bw. Do as for
+ 		 * a queued task: arm the timer if the 0-lag time is ahead, or
 -- 
 2.47.3
 
