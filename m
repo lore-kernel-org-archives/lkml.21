@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614210;
-	b=4XdTzb4SBjp9jNfJUvfkyfyFeG6Eog9KmLgh/re2k6CJdcVJKcUOeX0iDQGD8JBuH/4G
-	 U1YpS9zZwpjHuJh5deoIgkUJbCeGylxLfiJr7Uca2wT90tqU/kc+Tc/qaQqnXUd0dfu0p
-	 ITvxshYTwMRF3ksQ7xi/AESCgHa6YFCM8jjB8ZoLnv0n9EbhqKjPog8fTf1AFfWRm1/AG
-	 b56hz3uxrq8Lj/f3rf2nRCR9CRGcaLdOz8u04vx8sjg2sG4oVN3XJ6AJih+ResJjE5X5t
-	 u8aX7ogXVieCFAvDZ6aZg05gNDyYEA3Qq4Mp7Wn1W+BuwQCIl9NZKZUVQrGAOwJMJhA==
+	t=1797614212;
+	b=Q833ar1jz0E6HUGZQG2WrF3n3R1VowqLeE0/QTtFKJbLHNVOGMBrEUfgOHhfHJ0w3RaX
+	 O7VFiIWuBvNXP1WZ4WfIoCFwFS7f5MDpMdcmVp91Apvs6LMrccYh4eDj3E4lu/czAxlP6
+	 hyG+YXEzm8YLshrgaGW5iAO7yIScyCT8LRYEv9jUxh++qJrIcfKKRNAhpoSV4XUt0UjM6
+	 rVVD8OSymH7w/fU5hclQYgrt80Xt75+FnUonexj8jBcBEo9nvEnbEp9pbyFt70ryjZBhL
+	 VhjztcCr+CNCV9EsfuBynhQc2435jSCP3ZIRIsPobA7rmof+voUUj+67fuWo3wwV0DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614212;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6n7XyvMo9pguRJGwCZ/59jUxTR/N2EIWbboyWekevDo=;
-	b=aep4ujgRmrhYnQPv23tkpU20523vMm6dniYSyqcH1RbgW/nS8ZJFuJ9oKmI+6INl2mu/
-	 m3+kMcdxBq6dsshG21R6xDSbJP+w8gxFve8Q6x/c9vSkV/A0zuUedB8rwLF/ULWWjhZPF
-	 bioaLAkLxhYv5/6im7lqnxdgbYmcO+K8BfvvBuJ8PoyJpNe8PzvrjveNJ4BgjvYyL6LdB
-	 tu+IoZtbTiuyXxM2jOlOe2EKCVZuFkYNJ/8ykEXIskZvcwOJ17nxk+x6IBSaxaY6qqONb
-	 kolt0zdgEeeYZBzDUuNRIYlo4TgxNnArHk8crMfo2GbtrJW4DXRgDJLbZvD15SyjF0A==
+	bh=tvyGh3WVVUVfsWPJM/GHCqPQEkRNuo1fQf9TNgVAVeM=;
+	b=xO2Hd1kiYmQeg2HwBbNwSmiyhWFoADhkn3u2glUq1JtV4Grcc/dnjhXptoe6z4HgXlh2
+	 UgNeHQ4nKhPGN/XjiQg4DRd7sU5bLRZfL64pcaMVMEv4IVC4hQ2MkZwivJDYobazD4LS1
+	 /cDuUYQghTjNN05uxDaNFA00JHFmM+PlUFuWZXn71MNQ+Vtfhd4z4p65TWR1yqHE9ZVpx
+	 Ev5GmU5Pars9cOiZxVKEzGp2dni4uD6fJ8fZDYJBrl/kUe/dN7Fvnbf4aDePvXcubhLta
+	 6lg0rdrrRPQwDk+bmqgZ3CcP/zf5sA8/FxsxOOr6ev3PFEmBOhiI9jIFWPM9deRCfTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=IYmrPRsj;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="IDK/qGrL";
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A2F606A6BE
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:16:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A2F606A6BE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E611C606A6A4
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:16:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E611C606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=IYmrPRsj
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=IDK/qGrL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797614208;
-	bh=6n7XyvMo9pguRJGwCZ/59jUxTR/N2EIWbboyWekevDo=;
+	s=smtpout1; t=1797614210;
+	bh=tvyGh3WVVUVfsWPJM/GHCqPQEkRNuo1fQf9TNgVAVeM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=IYmrPRsj7PYjeyVYWEdZDBC5Pl2nPrCSXEenm9TgvLZA6UCrOkN3kPU7C+MYyvt85
-	 g1jM3okXkad2GajhqAKGR7TCM9sMYZrjGAHQ4s5k4GuDm6UK5vuQxd8CHvATJQxZpf
-	 T7kjFtJkaRiXStYZTgpQK3ZHJM6IA8destfccV9eXZLw3nTYRDugmmUu426zEuIYRK
-	 0goF84E/DcXzTBEPr12LFqzR9WiOFTueZjAAWKnwuzzYk28NBRUftG61qQ7qwNjqLs
-	 UA7wK98q+QgCzz+5vJ3NDriN9/68c0fWuNKRzn+FWRNiYg6JxGyeMD0flSZUBwFkE+
-	 qSM5uVueDy1uw==
+	b=IDK/qGrLaixkyv1l9Qu3brw6BTbNCC4FGUSAJ5z71JlesR3rQiGYc6qbu2dgTrzoq
+	 nreDuXYHlNvupZE3m9L0o0+tju/MG/OmRYyychU0Ijz7/jSeTGSdmD7sXMV7uMLDXZ
+	 QBDkG9ISUfnfrlL+A4EP53oTlUUU4fexCj/De3e6m0ryeatAslKUQvmq+CfV5335G/
+	 DJ+r9UpiibkK3RKc56xRrfozra29LiyN2HXlq+FmqKdndgCiMPLnr76EhYgl+QG95+
+	 VNemtASJpki04/qBw0WtUvZh+tDGcfhzItwHqc6BNANbcMK4+W02u3LMwCbbTx7sg/
+	 akfx5YEBhyveQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ805M7Dzhv7;
-	Fri, 18 Dec 2026 12:16:48 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ825qxlzjKw;
+	Fri, 18 Dec 2026 12:16:50 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v17 25/51] sched/deadline: Keep a migration-disabled task on its CPU at an offline
-Date: Fri, 18 Dec 2026 12:16:17 -0500
-Message-ID: <bd12c4ba960fec8d0dc23cc29941a44e6595e682.1797611987.git.mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH v17 43/51] sched/deadline: Count a task that departs while a rebuild walks the tasks
+Date: Fri, 18 Dec 2026 12:16:35 -0500
+Message-ID: <f8bb041227ba79fc3ef126b6e9533a8e553caf81.1797611987.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
@@ -68,67 +68,247 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a CPU goes offline, its runqueue goes offline first. The CPU keeps
-running the tasks with migration disabled until they enable migration:
-the offline waits for rq->nr_pinned to drop to zero. A throttled
-deadline task is not queued, so the offline does not see it.
-dl_task_timer() moves such a task off an offline runqueue, with
-dl_task_offline_migration().
+A rebuild of the root domains' accounting first clears them. Then it
+walks the task list, and counts each deadline task. Since
+"sched/deadline: Keep departing bandwidth across a root domain
+rebuild", earlier in this series, the clear also puts back the
+departed tasks. These left SCHED_DEADLINE, or died, before their 0-lag
+time.
 
-Since commit af449901b84c ("sched: Add migrate_disable()"), a task can
-be preempted while migration is disabled. A deadline task can also be
-throttled there. dl_task_timer() then moves it too. Its cpus_ptr holds
-only the CPU going offline, so dl_task_offline_migration() finds no
-active CPU in it. It warns when admission control is on, and moves the
-task to any active CPU. set_task_cpu() warns too: a task with migration
-disabled must not move.
+The rebuild holds the locks that sched_setattr() takes to change a
+policy into or out of SCHED_DEADLINE. So no such change lands between
+the clear and the walk. But two departures take none of these locks.
+If one lands in that window, neither step counts the task:
+- A priority inheritance deboost, or sysrq-n, takes the task out of
+  the class. The walk skips it.
+- The task dies, and release_task() takes it off the task list. The
+  walk does not find it.
 
-The task then ends its migrate_disable() section on another CPU. From
-the code, migrate_enable() decrements nr_pinned of that CPU, not of the
-CPU going offline. So the offline waits forever.
+In this example, the deadline task T holds an rt_mutex. The deadline
+task W waits on it with a timeout, and boosts T. T is then switched to
+SCHED_OTHER, but the boost keeps it in the class. CPU 0 rebuilds the
+accounting after a write to cpuset.cpus.partition.
 
-A reproducer on PREEMPT_RT runs six deadline tasks that free pages in a
-loop. On PREEMPT_RT, the per-CPU page lists take spinlock_t locks, which
-disable migration. The reproducer takes the CPU of one task offline and
-back, in a loop. In each of two runs without this patch, both warnings
-fired and the offline hung. In each of two runs with it, neither warning
-fired and all offlines completed (about 280 per run).
+  CPU 0                                  CPU 1
+  -----                                  -----
+  dl_rebuild_rd_accounting()
+    dl_clear_root_domains()
+      clear total_bw
+      put back the departed tasks
+                                         W times out: remove_waiter()
+                                           rt_mutex_setprio(T)
+                                             switched_from_dl(T)
+                                               dl_task_depart(T)
+                                                 T joins the departed list
+    walk of the task list reaches T
+      T is out of the class: skip it
 
-Fix this by leaving such a task on its runqueue. It runs on that CPU
-until it enables migration. The offline then moves it, as it moves any
-other task. Its bandwidth follows the same path as that of a task that
-sleeps with migration disabled on that CPU.
+total_bw then misses the bandwidth of T until its 0-lag time. Meanwhile,
+sched_setattr() can admit tasks beyond the capacity of the root domain.
+Deadline tasks that use all their runtime would then miss deadlines.
 
-Fixes: af449901b84c ("sched: Add migrate_disable()")
+Fix this by counting such a task in dl_task_depart(), on the CPU the
+walk would pick, and by recording that CPU for the release. When no
+CPU of the task's mask is active, the walk reads its cpuset.
+dl_task_depart() then reads it with the helper of "cgroup/cpuset: Add
+cpuset_cpus_allowed_rcu()".
+
+This was found by reading the code, and by a Spin model. The case
+pi_deboost_during_rebuild of "selftests/sched: Test a deboost during a
+rebuild in deadline_bw_test" fails without this fix. It passes with
+the whole series.
+
+Fixes: f9a25f776d78 ("cpusets: Rebuild root domain deadline accounting information")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ kernel/sched/deadline.c | 100 +++++++++++++++++++++++++++++++++-------
+ 1 file changed, 84 insertions(+), 16 deletions(-)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 0e3bf4d1606a..312103a446d0 100644
+index 92de5add33ec..72632fc31d89 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -1738,11 +1738,13 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
- 		goto unlock;
- 	}
+@@ -215,6 +215,8 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap, u64 old_bw, u64 new_bw)
+ 	       cap_scale(dl_b->bw, cap) < dl_b->total_bw - old_bw + new_bw;
+ }
  
--	if (unlikely(!rq->online)) {
--		/*
--		 * If the runqueue is no longer available, migrate the
--		 * task elsewhere. This necessarily changes rq.
--		 */
++static unsigned int dl_task_count_cpu(struct task_struct *p);
++
+ /*
+  * A task that leaves SCHED_DEADLINE, or dies, before its 0-lag time keeps
+  * its bandwidth in total_bw until that time. Then the inactive timer
+@@ -254,14 +256,14 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap, u64 old_bw, u64 new_bw)
+  *
+  *  - The root domain has no active CPU left.
+  *  - The task leaves the class while the sched domains are rebuilt,
+- *    for example at the end of a boost. If it leaves after the clear,
+- *    the walk finds it out of the class. If it leaves before the clear,
+- *    and its recorded CPU is not active, the clear drops it:
+- *    dl_bw_rebuild_begin() ran before the task joined the list, so it
+- *    recorded no active CPU for it.
+- *  - The task dies while the rebuild runs, and is reaped before the walk
+- *    starts. The walk does not find it, and it was not dead yet when the
+- *    list was put back.
++ *    after dl_bw_rebuild_begin(), and its recorded CPU is not active.
++ *  - release_task() takes the task off the task list, and its last
++ *    schedule comes after the walk. The walk does not find the task, and
++ *    it was not on the departed list when the list was put back.
++ *
++ * A task can also depart after dl_clear_root_domains(), and before the
++ * walk reaches it. Priority inheritance can deboost it, or it can die.
++ * dl_task_depart() then counts it, as the walk would have.
+  *
+  * dl_departed_lock protects the list, dl_bw_gen, and the dl_bw_cpu and
+  * dl_bw_gen of each task. sched_dl_overflow() also writes the dl_bw_cpu
+@@ -427,6 +429,24 @@ bool dl_task_holds_bw(struct task_struct *p)
+ 	return dl_se_holds_bw(&p->dl);
+ }
+ 
++/*
++ * Add the bandwidth of @p to the root domain of @cpu, for a task that no
++ * root domain counts now. Record @cpu, and set the dl_bw_gen of @p to
++ * dl_bw_gen, so that the walk skips @p. The caller must hold
++ * dl_departed_lock.
++ */
++static void dl_task_count_bw(struct task_struct *p, int cpu)
++{
++	struct dl_bw *dl_b = dl_bw_of(cpu);
++
++	lockdep_assert_held(&dl_departed_lock);
++	raw_spin_lock(&dl_b->lock);
++	__dl_add(dl_b, p->dl.dl_bw, dl_bw_cpus(cpu));
++	raw_spin_unlock(&dl_b->lock);
++	dl_record_bw_cpu(&p->dl, cpu);
++	WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
++}
++
+ /*
+  * Put @p on dl_departed_list, so that a rebuild keeps its bandwidth. @p
+  * leaves SCHED_DEADLINE, or dies, before its 0-lag time. The root domain
+@@ -437,11 +457,24 @@ bool dl_task_holds_bw(struct task_struct *p)
+ static void dl_task_depart(struct task_struct *p)
+ {
+ 	struct sched_dl_entity *dl_se = &p->dl;
++	int cpu;
+ 
+ 	lockdep_assert_irqs_disabled();
+ 	guard(raw_spinlock)(&dl_departed_lock);
+ 	if (!list_empty(&dl_se->dl_departed_node) || dl_se->dl_bw_cpu < 0)
+ 		return;
 +	/*
-+	 * If the runqueue is no longer available, migrate the task elsewhere.
-+	 * This necessarily changes rq. Leave a task with migration disabled
-+	 * here: it runs on this CPU until it enables migration, and the
-+	 * offline waits for that.
++	 * Count @p now if it departs after dl_clear_root_domains(), before
++	 * the walk of the task list reaches it, as the walk would have. See
++	 * the comment above dl_departed_list. While the sched domains are
++	 * rebuilt, the clear has not run yet. It will find @p on the list,
++	 * so count nothing then.
 +	 */
-+	if (unlikely(!rq->online) && !is_migration_disabled(p)) {
- 		lockdep_unpin_lock(__rq_lockp(rq), rf.cookie);
- 		rq = dl_task_offline_migration(rq, p);
- 		rf.cookie = lockdep_pin_lock(__rq_lockp(rq));
++	if (dl_bw_move_blocked(p) && !dl_bw_rebuilding()) {
++		cpu = dl_task_count_cpu(p);
++		if (cpu < nr_cpu_ids)
++			dl_task_count_bw(p, cpu);
++	}
+ 	list_add(&dl_se->dl_departed_node, &dl_departed_list);
+ }
+ 
+@@ -4520,7 +4553,8 @@ void __init init_sched_dl_class(void)
+  * CPUs isolated at boot, put the active isolated CPUs instead. @cpus is
+  * then empty if all the CPUs isolated at boot are offline.
+  */
+-static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cpus)
++static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cpus,
++				       bool cpuset_locked)
+ {
+ 	const struct cpumask *hk_msk;
+ 
+@@ -4548,9 +4582,13 @@ static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cp
+ 	 * take those of the closest ancestor that has one, up to the top
+ 	 * cpuset. @cpus then holds an active CPU. But that ancestor can be
+ 	 * outside the partition of @p, so its CPUs can be in another root
+-	 * domain.
++	 * domain. Without cpuset_mutex, a change of the cpusets in
++	 * progress can make the CPUs stale.
+ 	 */
+-	cpuset_cpus_allowed_locked(p, cpus);
++	if (cpuset_locked)
++		cpuset_cpus_allowed_locked(p, cpus);
++	else
++		cpuset_cpus_allowed_rcu(p, cpus);
+ }
+ 
+ /*
+@@ -4594,13 +4632,16 @@ static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cp
+  * With no candidate on that side, or no CPU recorded, take the CPU @p is
+  * on if it is a candidate. Else take the first candidate, a housekeeping
+  * one if there is one.
++ *
++ * @cpuset_locked tells whether the caller holds cpuset_mutex, for the
++ * read of the cpuset when no CPU of the mask of @p is active.
+  */
+-static unsigned int dl_task_rebuild_cpu(struct task_struct *p)
++static unsigned int __dl_task_rebuild_cpu(struct task_struct *p, bool cpuset_locked)
+ {
+ 	struct cpumask *msk = this_cpu_cpumask_var_ptr(local_cpu_mask_dl);
+ 	/*
+-	 * Read the record once. The caller holds only the pi_lock. Under the
+-	 * rq lock of @p, the release of a task that died or left the class
++	 * Read the record once. Some callers do not hold the rq lock of @p.
++	 * Under that lock, the release of a task that died or left the class
+ 	 * clears the record. It runs at the last schedule of a dead task, or
+ 	 * later in the inactive timer.
+ 	 */
+@@ -4614,7 +4655,7 @@ static unsigned int dl_task_rebuild_cpu(struct task_struct *p)
+ 	    (cpu == recorded || !cpumask_test_cpu(cpu, &p->cpus_mask)))
+ 		return cpu;
+ 	if (cpumask_empty(msk)) {
+-		dl_get_task_effective_cpus(p, msk);
++		dl_get_task_effective_cpus(p, msk, cpuset_locked);
+ 		cpumask_and(msk, msk, cpu_active_mask);
+ 	}
+ 	if (recorded >= 0) {
+@@ -4638,6 +4679,31 @@ static unsigned int dl_task_rebuild_cpu(struct task_struct *p)
+ 	return cpumask_first(msk);
+ }
+ 
++static unsigned int dl_task_rebuild_cpu(struct task_struct *p)
++{
++	return __dl_task_rebuild_cpu(p, true);
++}
++
++/*
++ * Return the CPU on which the walk of the task list would count @p, for a
++ * task counted outside the walk. The callers hold raw spinlocks. They can
++ * take neither cpuset_mutex nor callback_lock, which sleeps on PREEMPT_RT.
++ * So read the cpuset of @p under RCU alone.
++ *
++ * While the walk runs, the rebuild holds cpuset_mutex, so the answer is
++ * that of the walk. A new child before cgroup_post_fork() is the
++ * exception: it is still in the top cpuset.
++ *
++ * Return nr_cpu_ids if neither the mask nor the cpuset of @p has an
++ * active CPU. This happens to a task on isolated CPUs that all went
++ * offline. The caller must disable interrupts: the mask is built in the
++ * per-CPU local_cpu_mask_dl.
++ */
++static unsigned int dl_task_count_cpu(struct task_struct *p)
++{
++	return __dl_task_rebuild_cpu(p, false);
++}
++
+ /*
+  * Add the bandwidth of deadline task @p to its root domain. The caller is
+  * dl_rebuild_rd_accounting(), under the locks it asserts.
+@@ -4687,7 +4753,9 @@ static void dl_add_task_root_domain(struct task_struct *p)
+ 	 *  - a departed task that priority inheritance boosted back into
+ 	 *    the class after the clear: the clear counted it too;
+ 	 *  - a task that died after the clear, whose bandwidth
+-	 *    dl_task_release_bw() released.
++	 *    dl_task_release_bw() released;
++	 *  - a task that departed before the walk reached it:
++	 *    dl_task_depart() counted it.
+ 	 */
+ 	if (p->dl.dl_bw_gen == dl_bw_gen)
+ 		goto unlock;
 -- 
 2.47.3
 
