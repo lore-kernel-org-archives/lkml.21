@@ -1,72 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613206;
-	b=zeAAqa7m7w+J+cY+r9MhJaoOhKk508wTFi9o4gFumKpvTtnR1qFf5mt2u5ksM84T3vs1
-	 4Q3Wl+ebdtNC+L+jZsN+Ui/G5uQy7kWT0xBheqL5Rp9vU5Uv3a0LiwIjJtsmzDvr46wIa
-	 /7qqF2vBJCSCxRh5z2AMtuKH9a1DWzQuUK+K8tE5oHRp0x3OcaoJ57hK9r3NLBRyoPnYW
-	 F6Oe2UvF64E+uErmNBVZcvFBCS8T9UKyw/sB6vaRiLT4vxro8IhH+aLSfFLJmHOtbKv0r
-	 +OcdhUIuRdK9WmWBaK5nIvgEMgZIK8zg07PqUoHnN3ncgNAvkyBxxqifSrJ/gbmDZrg==
+	t=1797613235;
+	b=2YSUgeaQdmCVU/HQ4dAjHt5TZj2HynaftWx8dc9G+CBRVBXnwzfP0kt8NBAkiIdo+MJu
+	 hjI25xquP9759WFb/XFgHaClhfTxdr32a4hP8d+Gg3bnR+RNDx4DKyPhBcyWRzoZio4ff
+	 iKMnPOUfJtR6H5oT3+0IarjNaeqzI/dUxnfOT+WloirrQ7qGvLSWeC+uthDelYcU+T6RS
+	 U7m6xljQmKwlV86W/WhaIHD38+vdQuIGLTxcA635WzmfdWPrP8XZllorX8xgutwP6djcG
+	 8l8sxagPTcl+FuwqUeaz4SkI7Jj9yKNN7giJAtq7k6HdugnhTdmMfGg1l/06jcPqPfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613206;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=N1oMlXecjGL0ro2bmz5S1RKMWboJC1+jLujM1U0AGRo=;
-	b=Xn2BTuZpF6PQ2DzaWXVFz7MASkCnf2uTF+wBv1C0GMzX/oc6I2QgHMk2B5p1k30JsRAG
-	 eB1wUCEsdOmP54hbfuAvgk9Yvze1moEXJiUdhudst6xEdZFySYEA6+3wYndRT/0qPiiYQ
-	 Q8G5nSnN8ZI1DPZPZaLU8HHDTFTrdFCYQMz5/mYWUfJNH5N0eaphTW61c8emPCTiCWVJJ
-	 ZVY9y2+SjFIiXKVuEK1Y7Qxoh4neC/NbcytZD/NMQZfFqH8JrpdJp4Z/5XvwDeRxMOtXp
-	 TQ+ztvfXo/9EC8xis1o2IMOm8gP1MjjfShyS/lnNmUKrhpISBgb9OooB1bilWM0PClQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613235;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MrY/r7RpacfgpAeTio2aapMYVGVNAyxqUV20I9m+0j0=;
+	b=qbO6GXcacbTVIQCqHeIv49flmfNXhOue1NRy2SVvuuI20sw/EZcO6FJO5qDMSmULCuto
+	 +juNuMvjXEg/R6fOlmSNubLtAOvYTNLvbBTHBbRWAcB8qk2i6ac6ZXrHLap1tXFgCDAQL
+	 sEBo4sR9WcGukfnQQH3hm408lAVrdzX0eUujSUBCU1joXvaSC4p47UHX9bxvQ+LsFwF1V
+	 AJ1HrAx051IbTGdAy+3E9R0HIGb7j7LD/u3z8qT3pYzyAF1pKCXtFIwZ60Ey5e2D24POT
+	 DX13EsA6KwOofa3wf4eNEYJyBAjPhbyZe7eMVyavBxQsPcegH8/ZmqtQ8/2y+D49fbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=V+eSpvGR;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hB41hDLv;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B1F606A680
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:00:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5B1F606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB15606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:00:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB15606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=V+eSpvGR
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hB41hDLv
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4e937c5bd4fso1875754b6e.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:00:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=N1oMlXecjGL0ro2bmz5S1RKMWboJC1+jLujM1U0AGRo=;
-  b=V+eSpvGRKya0VmcZ6JZkhMgK4NyC6OGMtImyVHqtZ1Kp2g9xIu1Nim84
-   X6oZj3qZHl5PxW2HgndpgS089THqDp8hqkz8Fl9MkOO/RuCTY6M8w8s2L
-   q/dwSI3jc4TQrCrsBXw+a9DrjuZkiIbn3TrkXaxkQRKb3ic5+pS4fB2bb
-   Y=;
-X-CSE-ConnectionGUID: ktjHF4XUREO4LGLpBQGCyA==
-X-CSE-MsgGUID: 8aQtupgmR/uqWuNnF3wkQA==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,113,1794870000"; 
-   d="scan'208";a="311257643"
-Received: from nr-lil-536.grid5000.fr (HELO gros-8.nancy.grid5000.fr) ([194.254.60.35])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 17:59:51 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: Valentin Schneider <vschneid@redhat.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org
-Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Subject: [PATCH v2 2/2] sched/topology: Claim sched_domain_shared by span weight
-Date: Fri, 18 Dec 2026 17:59:36 +0100
-Message-Id: <20261218165937.235056-2-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261218165937.235056-1-keisuke.nishimura@inria.fr>
-References: <20261218165937.235056-1-keisuke.nishimura@inria.fr>
+        d=google.com; s=20260707; t=1797613234; x=1798218034; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=MrY/r7RpacfgpAeTio2aapMYVGVNAyxqUV20I9m+0j0=;
+        b=hB41hDLvxd1e/kMZ00cKw2g+UlWD3P6/+BfD8CcdyAGU8bnRK1sgYbpNRAyntnB7xL
+         mFuUyns2wJHyXKiwUrfj9wibSg61o4AfN8X++nCKW3sTbKtxJDWYhtYh+9ekiAkuY4cm
+         vDjHCUlaAl3ryOZVJWQe7XgTpGzj94/wQ3Eba42Qlb0R/BbaYrGqH8YagOYOrgAxd6mb
+         VzHgQWI4zEiJX/dDDbL/WdxAOY+G2ZL99GG4mwsQTCW6JWJCecitTyJ+a9E34kGbkapX
+         DRk3EGl58g81tijv6WRTr3FvMU+/YqvFwcKkgcqNqZ1GiBc95vmv9PmtnSj+rQ1DT2q1
+         lGYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797613234; x=1798218034;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MrY/r7RpacfgpAeTio2aapMYVGVNAyxqUV20I9m+0j0=;
+        b=vR3dsR0On6e9IN5ITCpJdywmwGu9LegIYk785/mo82biWaBbZHZEMSJZbZVluBTZOs
+         /aGB86u+kX8v3417eaghZRqDUgd5XPZ4nwcGEaLOizMNb/NcBpjzAXUQr5S0qGiEvNrh
+         DOBZAz7gcSXpqGBTP7ZUyz38lH3Vsf02V3vcUMGqgZ1SAC3uKvM6y9ElpfhNynDPDoNo
+         tgeQqWPgM7l2Vmqimn5larRkLAO3cvV4mkIXnL6O9/FCYInhlRKGKyrF1idpJGDrz9nn
+         NMEVOO+dDKd8EZe25TBZkcEblVs9Q0Qc1HmNXgjz65wnw1YsLPy6mXu0Lqj/PUK3HKwd
+         t5fA==
+X-Forwarded-Encrypted: i=1; AL+hErHWEG3YsvTo0bLM95BLOC1tGlMJnUusHpRDiZwOQPAmZlgEOpZ+rnquB5e91lM9vu1+RjJHZEvxv9ddjmg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVwRlnuFmnRO2Zs9+VrIk4lI1spajBS8/uuwoN0lL7os7mUCie
+	fWPEC7B5JIlWznKLVvUTrC9y+lWPQQf0oFO9j4EZhoyF69F6M0nJIROc9tILHg8uG6Ry5obiR2r
+	fPwCKqH+f689kn7MdIHdA+NuPd14LivifDA==
+X-Received: from iola12.prod.google.com ([2002:a5d:980c:0:b0:9e3:2593:86f9])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:e82:b0:580:313b:1e44 with SMTP id 5614622812f47-58271b2a05cmr4411874b6e.37.1797613233830;
+ Fri, 18 Dec 2026 09:00:33 -0800 (PST)
+Date: Fri, 18 Dec 2026 17:00:32 +0000
+In-Reply-To: <20261218070619.2954249-1-qirui.001@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,128 +79,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261218070619.2954249-1-qirui.001@bytedance.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218170032.1260477-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2] ACPI: APEI: GHES: Cache EFI memory attributes
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Rui Qi <qirui.001@bytedance.com>
+Cc: rafael@kernel.org, catalin.marinas@arm.com, will@kernel.org, 
+	mark.rutland@arm.com, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
+	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, 
+	tony.luck@intel.com, guohanjun@huawei.com, mchehab@kernel.org, 
+	xueshuai@linux.alibaba.com, lenb@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-acpi@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Currently, init_sched_domain_shared() selects the first
-sched_domain_shared in the domain span that is either unclaimed
-or claimed with the same SD flag (SD_ASYM_CPUCAPACITY or SD_SHARE_LLC).
+Hey Rui,
 
-This allows nested domains with different spans to share the same
-sched_domain_shared when both claim it with SD_ASYM_CPUCAPACITY.
-Consider the following nested SD_ASYM_CPUCAPACITY_FULL domains:
+On Fri, 18 Dec 2026 15:06:19 +0800, Rui Qi wrote:
+>   - Drop the RISC-V hunk. arch_apei_get_mem_attribute() is not yet
+>     upstream on RISC-V (it comes from a separate "RISC-V: Enable ACPI
+>     APEI support" series still in flight); the 2-arg definition will
+>     travel with that series instead.
+>
+>   - Bound *end on the arm64 failed-EFI-lookup path at the current page
+>     end, (addr & PAGE_MASK) + PAGE_SIZE, instead of leaving it
+>     unwritten.
 
-CPU                                 0     1     2     3
-Capacity                           512   1024  1024  1024
-SD_ASYM_CPUCAPACITY_FULL (inner)   [---------]
-SD_ASYM_CPUCAPACITY_FULL (outer)   [---------------------]
+v2 looks good to me =E2=80=94 dropping the riscv hunk keeps it self-contain=
+ed on
+mainline, and bounding *end to `(addr & PAGE_MASK) + PAGE_SIZE` on arm64
+lookup failure handles 4K/16K/64K pages cleanly without the extra
+fallback check in ghes.c.
 
-          Current                         This patch
-Domain    alloc_flags         SDS         Span weight  SDS
-Inner     SD_ASYM_CPUCAPACITY  SDS[0]      2            SDS[0]
-Outer     SD_ASYM_CPUCAPACITY  SDS[0]      4            SDS[1]
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
 
-Use the span weight instead of the SD flag as the claim key.
-Neither caller claims SD_NUMA domains, and non-NUMA domains
-containing the same CPU are nested, so they have different weights
-whenever their spans differ.
-
-This issue was found through random testing. I used coding agents to
-help write this patch.
-
-Fixes: 9e005ed21152 ("sched/topology: Allow multiple domains to claim sched_domain_shared")
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
----
-v2:
-- Keep the note that the transient value lasts one window and self-heals
-  on the first tick.
----
- include/linux/sched/topology.h | 12 ++++++------
- kernel/sched/topology.c        | 15 +++++++--------
- 2 files changed, 13 insertions(+), 14 deletions(-)
-
-diff --git a/include/linux/sched/topology.h b/include/linux/sched/topology.h
-index f96812d71c51..53ad60a88aa1 100644
---- a/include/linux/sched/topology.h
-+++ b/include/linux/sched/topology.h
-@@ -70,17 +70,17 @@ struct sched_domain_shared {
- 	union {
- 		int	nr_idle_scan;
- 		/*
--		 * Used during allocation to claim the sched_domain_shared
--		 * object at multiple levels.
-+		 * Span weight used to claim this object during allocation.
-+		 * Distinct overlapping spans (non-NUMA) have different weights.
- 		 *
- 		 * Note: between build and the first periodic LB tick, which
- 		 * rewrites the union via update_idle_cpu_scan(), readers of
--		 * nr_idle_scan may observe the transient SD_* flag value as
--		 * the scan bound. The flag bits are small positive integers,
--		 * so the effect is just a slightly relaxed scan bound for one
-+		 * nr_idle_scan may observe the transient span weight as
-+		 * the scan bound. The span weight allows a full-domain scan,
-+		 * so the effect is a potentially relaxed scan bound for one
- 		 * window and self-heals on the first tick.
- 		 */
--		int	alloc_flags;
-+		int	alloc_weight;
- 	};
- #ifdef CONFIG_SCHED_CACHE
- 	unsigned long	util_avg;
-diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
-index c9f91da1462b..fe75a7876388 100644
---- a/kernel/sched/topology.c
-+++ b/kernel/sched/topology.c
-@@ -2954,7 +2954,7 @@ static void adjust_numa_imbalance(struct sched_domain *sd_llc)
- }
- 
- static void
--init_sched_domain_shared(struct s_data *d, struct sched_domain *sd, int flags)
-+init_sched_domain_shared(struct s_data *d, struct sched_domain *sd)
- {
- 	struct sched_domain_shared *sds = NULL;
- 	int cpu;
-@@ -2967,8 +2967,7 @@ init_sched_domain_shared(struct s_data *d, struct sched_domain *sd, int flags)
- 	 * load balancing.
- 	 *
- 	 * Find the first CPU in sched_domain_span(sd) with an
--	 * unclaimed domain (!alloc_flags) or where the alloc_flag
--	 * matches the requested flag (SD_* flag)
-+	 * unclaimed object (!alloc_weight) or one with the same span weight.
- 	 *
- 	 * If the domain only has single CPU, allow temporary overlap
- 	 * in allocation since the domains will be degenerated later.
-@@ -2976,9 +2975,9 @@ init_sched_domain_shared(struct s_data *d, struct sched_domain *sd, int flags)
- 	for_each_cpu(cpu, sched_domain_span(sd)) {
- 		sds = *per_cpu_ptr(d->sds, cpu);
- 
--		if (!sds->alloc_flags ||
--		    sds->alloc_flags == flags) {
--			sds->alloc_flags = flags;
-+		if (!sds->alloc_weight ||
-+		    sds->alloc_weight == sd->span_weight) {
-+			sds->alloc_weight = sd->span_weight;
- 			sd->shared = sds;
- 			break;
- 		}
-@@ -3035,7 +3034,7 @@ static bool claim_asym_sched_domain_shared(struct s_data *d, int cpu)
- 	if (!sd_asym || (sd_asym->flags & SD_NUMA))
- 		return false;
- 
--	init_sched_domain_shared(d, sd_asym, SD_ASYM_CPUCAPACITY);
-+	init_sched_domain_shared(d, sd_asym);
- 	return true;
- }
- 
-@@ -3196,7 +3195,7 @@ build_sched_domains(const struct cpumask *cpu_map, struct sched_domain_attr *att
- 			 * sd->shared and leaks the first reference.
- 			 */
- 			if (!sd->shared)
--				init_sched_domain_shared(&d, sd, SD_SHARE_LLC);
-+				init_sched_domain_shared(&d, sd);
- 
- 			/*
- 			 * In presence of higher domains, adjust the
--- 
-2.34.1
-
+Thanks,
+Priyank
