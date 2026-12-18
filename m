@@ -1,99 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797574161;
-	b=T0pNCW4ccDxQ8qZb5xXUBY48qbGSFIS8vxGVmOrGnWOI8bymv2F9Y/dHgGuW35ksIPf5
-	 r6PRlrk0a25X3+oD3BypvkCHPNIhw6ZHAvKyKeqwP70sOjrWn5wEodDK2wgKnE8CyVC04
-	 dNxp8UWqNR96DP0GMPpdjtU4mbFU7ebOhNlpZSaA3yvPiJQHmqJ7exi/k5gTcbbA6h+F2
-	 Ub7VnDgX3VhgIJLTgK5AvS58lEedJrMuAFeeOQRsYpa6aU9LyxervxWlsjtd7PSTl2Jbe
-	 wvM/8FgPbcfyR8NuU8UysEwODC8CN9O41VqLcuGvTqoOERbi3e/mvCh+HGwkPWF/SPA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797574161;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CkdoPS9g0zew456NnMZHHSAmnLPVKX+53xh0s6tKuWA=;
-	b=1HI2X2PDrys80ZNmS/ymmZmBstScwY+TCrb0pTRxbI6KrkqN1nRV65iL/LposxxKYf7m
-	 6V1fXmWrkZlG4lQtOzs49CUSofTNq2jrnr/IOvllwglJNw7QYMmQXFlAhD6U10JNlhPKC
-	 dbnS86dypfBAgs+eLj5ZV+1XkFLbGITlAxvPV9Rpop4qCkzPmCeMjhuXZDyK+mrwQ2CIy
-	 WzRv5mWCe0qU7JcBh8A9OLNb4y0uPHL1lDKZj30Z1bEwp/MNqtJV6SoURVO8xV5OyOZWi
-	 faCPGp3vW0hrYlIvsjZYX07rS4nJ8ZNMgm5lsOTsaEN8BQeh9j3xDqheeoTTmz/HFZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klMifZcf;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797574269;
+	b=Ucyr72NkKaKM51gvrP5F8/5096oeB/9aDwtJR6U3atESozGo11CabzKjTHhkI+9RFLB5
+	 AV0E9HBVjhCa4ly4f/XQ5uTzwYueHzysTzImNF0xH/Klz1hw/8AmEsiW348Vx1cec7ELv
+	 q8lKs/Ry5qceGCzfqrD0TG8lyh2b4CawXwjU0KLVPgLG3CCC0uRulTDhY+EuPh/b6/9vf
+	 lMzUpmfbvw8u+FP53lI+mpDgB6UImaxN2Gmq8gdnRmaYjHReIe1tQBEfRGpGaQQPyxvWm
+	 cuyYxiZlW2Q/ugJxFPDXk2UScU0TMwj//hdghL0QBteNWpGHng5nCXJ9X9MZ1eWQGvQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574269;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=70wMrBv2YZlBKFwsYcKo7nVQyQOfcavC0l9B1dg+Fps=;
+	b=N9eq7SD8JJPdouTpXRVuBZGXVz1yy7hq/Zi1/ZTH25YMoR5UeNA+s61vsJGAmnRBXJas
+	 pSKvUUuTmWCAUVnyXGp3tyQ+BT5lwbd6jurtRLVEaLBknkJ+8GtaPkUmyX0HeJqfea+23
+	 eZakTysoHwLxjkVwj+2AEcKCmnFx9DnmTYaqWrK5UUX2QZm2x3gIo/fnsTZOIVm2brDoA
+	 iUzwMl8tP2z0+IOrQLS2nXETIQrZr+fAqUC1OOKQqRxo5WEq0MqRRiBVW3HqQUBgT1+9h
+	 SPnV7Q8xuLx+fIy41rDkNM4T+h5ux+HRhN1xOrtFM2r3eX8Sbkd/uryldWVuHS3gzTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="kipkW/AU";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.13
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013013.outbound.protection.outlook.com [40.93.201.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EE8606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5EE8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844FD606A681;
+	Fri, 18 Dec 2026 06:11:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 844FD606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klMifZcf
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3874cf7625cso2187465eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:09:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797574160; x=1798178960; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CkdoPS9g0zew456NnMZHHSAmnLPVKX+53xh0s6tKuWA=;
-        b=klMifZcfyxyYcGD7E/fyrM/DlbtsSTAkqhaShJzvOR1lY/g0+EX1TPMfssoxi+G3yA
-         hENbZbUFR3dSHX6kG+uzx03r1akTewvciz7ftITuVztWHJ0sH9vsAhGQRVRNy+V74C1/
-         OZE47Bh474NRCI+dTnS7Ti1yyAiar8hUJEnWs9IfUvw+82F+HggR+fZKERWX+YR9GXAv
-         rcY4HP07Di9pMODFrUx2+vvD/hkSydR3qqC3RW14fiOWjOV8c+R3p8Z6ilhTKLNxE44d
-         Str6LXC86MBrSAO3GfqroYRKwE4NfuuUSb2El6Z3LLdBs31qHz60uXMP+Gk1am3rhHTG
-         N6/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797574160; x=1798178960;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CkdoPS9g0zew456NnMZHHSAmnLPVKX+53xh0s6tKuWA=;
-        b=bcq5WskMZnc5PxL2UsLh55iqZ2CxLqOgPMpgUgkjtohP26vO+LvWu1/qAbb/Jq2LM7
-         5+DNl2w/feBzHKaCAReZP00wlEPKxFikouPfvD8xsFUnaHlJ4dyiGedsBetPeBjWTW6s
-         dyKF4Rynwass57sTgZhbKrR58Xp5E2eCdz5Uex6EBftmMvyilMYCQDejjQLV2FRlZP8Z
-         K7LgSgEH//Dbv6SF1Tg4f+NCQC0SVJaJIZUdvyEd3rmjFHunc/GlCwcr4lnoRvdyDkOs
-         dS+cIR+sntaCPx2SLGIH/NbWgi2RojtOvyVYvbzhSbwiEE2R2kcwpvZwQhTCosHXP0hE
-         Bnhg==
-X-Forwarded-Encrypted: i=1; AL+hErFEugLj/n3eWztK4wRYnb2EL2fVfTGGRdIz3M0z+2AQjCQpvq+8KJGetZ52kFneRey36K7ylP6tXbnF4MA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFj5vG+UeZlUpc6WkpsG2s6ReCj0iteoE1tLAPDN7Fq9R6am2DC
-	QqCzCWXyaQyf/KVocS0vYV4Fel4ctwxk2dI7o94eZBF8dGhLY4UcOKCT
-X-Gm-Gg: AZFdTZeZ/N5sf7cyApHv6zpB0qGgg7Gqix3cNSq6jetksUNDtsNp+7VgY6PQAvIGs6L
-	LeW9/2Q6mfGXxv2+HhUi9QR4jf5BHDrVJWgRf6WarzDWWfNhL2woQ0Ra/Zq5gV+Ae4uwPdLtXPj
-	4h1i4qJmbvxv4mlG5eokeGEY1/uZqCCrzvWEVvc6pTnr/268URQ7U9ihNCB2Q6YIwnIuu1MWebv
-	VlpSVx1z/hiQkRq4c9hDO52diqOV9LIzSAGDARd4xWu/jRw1212WmF4N3t2cPo3MOUnQriOTTAO
-	dE8Y5+sTn+/4GySUHASWhcLWjYVBTD3f1orI9QBiWKvKDAYftoRE+16t0nHIL70JCWxqCtUAR/G
-	CidvifbDSeaEtcnS/y2PsYlPnN8wMTghDQ14Js9/oyv6BxnUAQjwGpHvxG0pG9xs9afMwcdnVoX
-	v302qun6xI5Lp5Baq+0QzmOLFstwIawhxTkpQ9pAbLSbnMs4KZss6QS7a/JHMAKZorwfBGj6Ls1
-	uCSptpEP0V1mIcDi9O7XSlAwVaUC3cNNibc0jJAXD1m7uOsrSe6m1MA09ER39zFBlBKiv9ctans
-	YwXmMEvHrg8Hrde9PfWw5vGldye7AWwP4Ssv6O0hiHinuJ1qBgEp/kAXjcd0QXUVIu+VJ70aKZ6
-	Vh9Ov
-X-Received: by 2002:a05:7300:a145:b0:387:4c40:b7a0 with SMTP id 5a478bee46e88-38a725b3710mr5270134eec.14.1797574159402;
-        Thu, 17 Dec 2026 22:09:19 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm28980265eec.13.2026.12.17.22.09.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:09:18 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Jakub Kicinski <kuba@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: oss-drivers@corigine.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH net] nfp: flower: fix qos_stats_work deadlock
-Date: Fri, 18 Dec 2026 14:09:09 +0800
-Message-Id: <20261218060909.55086-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kipkW/AU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fPVaFCFyHpep/Ip2ikfsWFZOphWiLOZl8UCvYSIFfa9vwN4GifE9/JqrPunRv+lycOP8j7n9femmQT04846BHQJBLVQB1/zmbH+M9S59hRQhe7HdYz9FWRXyoHaXh1DnILSYv9asklY28F5JHnFN/CdFjaVu8I0uzl21WsZW1nhamKT3lfvrFLY34hlkxvz/Fryzxp9YJTP15n32egUiYcHV2MDrMrsrUxC8CtppFSBvNWxZ9T3d5zeDv2H880OlAm7qhz7VwL1A+uAgu/aLykl8X15g4ZtiVcntJU+VoSdLTScf2Fyhb3kgKnadpzs0bW3ijh43Lwk71dEpWeSGFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=70wMrBv2YZlBKFwsYcKo7nVQyQOfcavC0l9B1dg+Fps=;
+ b=Z71YQSLP2Yv1mM9MKVykEmr0xIQ7Z2CdvhHyTef8a8Bc77F4oXlemS4jYIdvrKLflwYpYyKLiUg8Bmb/LCqztSe8rDfa18dIw4J8mS7JdY2wU/HdyWJEqnWD+GaN3SOB88mvFp27aHbMTi+P/i3GDMO3bc1GFqB9lw6mIEDOF0otp6Q3ToEbzXpMHUvfc4EXxTt9YNHFyn3HtRsvLgjjxnCaQmgrdsU2a+U5CibOcLfau40NVAgqr/K1KY5Z7IYRjXlDOwa2Gfxxb1FeYROydIfjmQAirV+pNFmWajQ9TTNcSGC3MAhUqVBYFF/LB4/2iRipTlJYYhF3pRvUb/Pfcg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=70wMrBv2YZlBKFwsYcKo7nVQyQOfcavC0l9B1dg+Fps=;
+ b=kipkW/AUxsjj4y4mfi3EVk9jwgC+xndDxqqtAN0aq+teDa5Kq95Oq/IhSEAv2g5zP4qs4S86qFY5CE0bU74pRsUV+m0VNECod62xWb1Hh7/x1Kem+JomMv0diMtXdAYgju62qhcL33ip52BbkPsekGt2FBRmY+mLQ9LicP/+8zw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DS6PR12MB534567.namprd12.prod.outlook.com (2603:10b6:8:498::17)
+ by IA0PR12MB8745.namprd12.prod.outlook.com (2603:10b6:208:48d::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Fri, 18 Dec
+ 2026 06:11:05 +0000
+Received: from DS6PR12MB534567.namprd12.prod.outlook.com
+ ([fe80::4b0a:a4e0:694f:c2de]) by DS6PR12MB534567.namprd12.prod.outlook.com
+ ([fe80::4b0a:a4e0:694f:c2de%3]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 06:11:04 +0000
+Message-ID: <a9862120-e5e3-4ddc-b281-5712a256ff4a@amd.com>
+Date: Fri, 18 Dec 2026 11:40:58 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 3/3] docs: amd-sbi: document TBAI trace-buffer ioctl
+To: Akshay Gupta <Akshay.Gupta@amd.com>, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org
+Cc: arnd@arndb.de, gregkh@linuxfoundation.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, linux@roeck-us.net,
+ naveenkrishna.chatradhi@amd.com, Anand.Umarji@amd.com
+References: <20261111054034.2453874-1-Akshay.Gupta@amd.com>
+ <20261111054034.2453874-4-Akshay.Gupta@amd.com>
+Content-Language: en-US
+From: "L k, Prathima" <prathima.Lk@amd.com>
+In-Reply-To: <20261111054034.2453874-4-Akshay.Gupta@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0179.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1af::11) To DS6PR12MB534567.namprd12.prod.outlook.com
+ (2603:10b6:8:498::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,90 +99,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS6PR12MB534567:EE_|IA0PR12MB8745:EE_
+X-MS-Office365-Filtering-Correlation-Id: d1025c94-460b-4e90-4cca-08df5ccdb2bc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|22082099003|18002099003|10067099003|261022113327099003|56012099006|261028144727099003|261021130227099003|261102123227099003|261021135927099003|261021121427099003|261026130827099003|261022105027099003|261026140227099003|261026121527099003|261021123027099003|261022075727099003|261022115727099003|6133799003|261009223027099003|4143699003|11063799006|5023799004|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	e2UrMqzmNhkQi8JZRKAfBKKRMpePm9ieNKRVEE30RHuXIyf0FxlxMfx/s/4SABHREfwMdZ798xPqJx9xbLcXJhLvB3DnNN3goi1RnMFwL4K2AAZdiBRoOmHicD08yWZR6Wrz8XnvxnHFFkxRJKkuHDBrJo9aOVl6NB32KRQv6QSaimjamLLkM59MVpgK4lRFYup+xn6ssi/U74+qWOOoWCAT8GweEz6XVBKxzqam0BJRhvGyDIHQhYbS655AMBcuglCSGQAdOSmBW/oMkfmV6/xpl96y3N8b/4/I2kPRrpCh8DkN456QkZroTg+bramdLIybDPp1KBCCK83MxNyTMCzp+HlwzZYAhY8HUSHJ2W8SSDZRIBxm/1vhJmcnPeLwk9K/ImABEbQZ6ineGRbMSfYcqzqV8mttgV9nP2FgexzVxLr0c/nAdLElE1lF0IW7CjmKQckqE/mJhfZ/V3pFMR3ojP+danPYHNHL37jTGOdLtqcYvaBpbJ48dzcdER53v2vV5EK2eBXNR07ZcHuNNaDY3TTsD+/vjasvpJ71YtRFyFBm4yGXTikuLvZjdcmeQtXSf6V6l3atXvj/+gBjdOO43B3cG89XHqgnjCVqzp63pmsQVgaXGrs9xnqSpQgJLeTJ7yGsPzjeaUWoDi9lOU7sEKl707NlMTwqYKee53Y=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS6PR12MB534567.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(22082099003)(18002099003)(10067099003)(261022113327099003)(56012099006)(261028144727099003)(261021130227099003)(261102123227099003)(261021135927099003)(261021121427099003)(261026130827099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021123027099003)(261022075727099003)(261022115727099003)(6133799003)(261009223027099003)(4143699003)(11063799006)(5023799004)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MVJBUFI2bGwxVGVKcjZTUktBWEFoWXkvc3RuNnMzNzgzYlRrMGFYUmdtOEk1?=
+ =?utf-8?B?VHhFN3d5eTI0MEx2OHc3Rmd1dVdVOVgxQzRuQzBKN3lEUnJlZmZmTExsV2FL?=
+ =?utf-8?B?enEzcFB5aGU0cnlLS3AzQ29UY3Z2OXp2c2U1OVNBeTFXSVF6aWlnL3VnaG90?=
+ =?utf-8?B?L24wT3RwbDFQTXg2KzRoSVBhaFpVUWtMVGdIQzM3aGcxcTJKQythREQzVGVw?=
+ =?utf-8?B?ZURKY3lPSEFPM0RjZmowOTJXZ20zMU1SblU5TWFxd2ZhTXhWZVRVZzluUkZT?=
+ =?utf-8?B?bnpCK01GUG1hMlkzVE1sSkRHc0RIYnNST3dJZmkwb3BNNElnRWVjSW5VVEdz?=
+ =?utf-8?B?dE1pVjFkTXBUdDB5NFJGUUt0aTl2eWxwODluNlllZitCMlNZVCthVkhlb2hV?=
+ =?utf-8?B?dmlZMUxnNjZmYlNJVzBNd2FraXFPSjFZSENINVZHOGJ5TGkweUluVzhxYk9V?=
+ =?utf-8?B?OFZYYXJIaTVjYWQ5NVgxaFhHL3JmbitKUmduSnIveXVkNWt5Q3NaVnF1c0hU?=
+ =?utf-8?B?Ti9zaGE4aHgzTmtoenArTFNqQ0Z2OU1PME9IYndPYmkvZ2VUQWpMMXZFb0NU?=
+ =?utf-8?B?UGVrcXFDM1VQdUVFbTIyYWRTMDhqSHBmalpkZTJQalN4eTUrTDcyemhIeGoz?=
+ =?utf-8?B?dEEvV3dWYVMzV2hCS0lpQi84YStUTzBwQVk3eWU1SUV0OFNtcjQ3NWxyL2VI?=
+ =?utf-8?B?M0U1dk96b0Z3b1ZOQlBKSmxtKzd2L0JnT09UUy9Remkwc09nMjFHMENpNjlo?=
+ =?utf-8?B?K3BUcDJNbzh2L1dBV2JBVi9qVlZuRHpXSHpkVGxwWDNOTjNWL2IyRUI2RjZi?=
+ =?utf-8?B?M3hQMTVnak9qei9vaExwQ01kblhPS3luMXg4QmZrcURpMlpaQ0ZyR1pRWWdD?=
+ =?utf-8?B?aUxPMzFyZ0NxZll6MCtveWwxWklmb1VxTDRsYm9tTjdxc3IreUNQT2pYY3cw?=
+ =?utf-8?B?amEvTU91TGZTY2FyOVpqSkRnQzE5SDdUNGFZdVNTSFlnQVArSTFHOW1FYzNO?=
+ =?utf-8?B?MVhMcXFCeDMvQWsrWGM2MjBkeTI2UTUwZmFGTnh2RWRnZ2R2V1lvVTJ0eXdl?=
+ =?utf-8?B?aDZDWng3MUVnY1gvVlBCWEczamg4T1czem5LczQ1dk8zaFIzbG12ZHdwQUYr?=
+ =?utf-8?B?ck8xRm0wamIwWXFpSTZGYURrM0pRTXlINnRSN1ZhTnJJS1dOVVMveklUMFgz?=
+ =?utf-8?B?YmNlTlJkbTU4NG53cmlvSE5memQzQnhRTzlSSjNYQ1Q3SHh5ZVlKcy9HcEtZ?=
+ =?utf-8?B?a0l1RGNtdHROSENzbjhGaXUwSm9RZ29MN1dRdmJTN1FjMFp3aDBmMzVITWVI?=
+ =?utf-8?B?YkhwVkZNSm15ZC8xZGZjTjdwTUFlc1crckNaUTBiTlNNME5DNFpPTktEQTVy?=
+ =?utf-8?B?RmVINGhzRGR2SjFYamt1SnIrMTdvbWtTUTJWQVhFaXlWRFB2T2xwRUhmSkxX?=
+ =?utf-8?B?eW1EM0dSSlJzMGEzV1UxZVYzTTVOb0VJVDlFQnMzMHlGT0xZWFY1UnVHbDI2?=
+ =?utf-8?B?VkdabWEzM2pFZXNWTXB1cnRpL1YySHY3WUxWdDJTdFpuclozcFMvTzdQajJJ?=
+ =?utf-8?B?MnZYSTdDSmp2SkRvWDhQQjVnakJzT0ppN0xqdXFxMzQ1dnp6elNidG9DYVov?=
+ =?utf-8?B?eTNOOHNycE5QVjVkejFvc09JcVlyR0Y3RFlRWktjTGpJTkRhWHEvTy9pU01E?=
+ =?utf-8?B?bFpjNTFCRXhVT1paUENpWGZyVm1zaE1RUkVTTm8waFIrYXcrMUEyc2E1Yzd0?=
+ =?utf-8?B?OFdLdldSV0pZWTFmMDFUa1hlUXRPNjErNi9qWFp1YVRZbW1aLzArYjFhK2lV?=
+ =?utf-8?B?VkdoZ2RFcjl1YTNUc2h6NHExUnpsQUdLQWhrd25FQWZmbEV3aHhkOHNLKzhy?=
+ =?utf-8?B?aDFzQmIraW8wYVlRVnRTakRiU29VQ1ZDcTNIbjI3Z3ZnSEt3T1JKc1k4WGE5?=
+ =?utf-8?B?MTMrZ3IxTGlWeFFQbUg4aEo2YlN6c0EwN0lwUUFlZHRwN0xQVlM3QlVvd1Mz?=
+ =?utf-8?B?ZE9iWDBZUUdBQ2NYaDZDbHJYNXZKU3pNM1NjN1RGVTIxaTNZOHpUOTl2Nzh6?=
+ =?utf-8?B?c1FxZWNZYzY2RWo4T2xiUktXbkFicWlEbTRXSXdQYncwdVNnZ3hncHJRM1Fz?=
+ =?utf-8?B?Z2NRNGVGbWJBTEU2MmdQTCtRR2pYT1Zob3dXREhyUXRpU0VYa3dKamFlL2Ju?=
+ =?utf-8?B?OUdEV3lKdmwyb29NcHVvV1F5MEFpRHQ2bVIxZlZoWFh2NjZSMmNWSTJqUFg0?=
+ =?utf-8?B?VVFsZ1JTU0N5ekFxYmw3STcreUhWbUU3eTRnd0hWU3UvS0ZjMHpFS0pMRGxn?=
+ =?utf-8?Q?3dtR5w23YxLfNjIO6r?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d1025c94-460b-4e90-4cca-08df5ccdb2bc
+X-MS-Exchange-CrossTenant-AuthSource: DS6PR12MB534567.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 06:11:04.8148
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yTVNMfCu5EigtKihbHmbmLMWJh0o+bNgUbqkSNXKhi5vnTqp+pffb5pTG8AboL8W
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8745
 
-nfp_flower_setup_meter_entry() holds fl_priv->meter_stats_lock while
-nfp_flower_del_meter_entry() calls
-cancel_delayed_work_sync(&priv->qos_stats_work). Since
-update_stats_cache() acquires fl_priv->meter_stats_lock (via
-nfp_flower_stats_meter_request_all()), this deadlocks if the work is
-running during deletion.
 
-Release meter_stats_lock before calling cancel_delayed_work_sync() (still
-needed because update_stats_cache() unconditionally re-arms itself), then
-re-arm qos_stats_work under meter_stats_lock if a concurrent addition
-incremented qos_rate_limiters in the interim.
+On 11-11-2026 11:10, Akshay Gupta wrote:
+> From: Prathima Lk <Prathima.Lk@amd.com>
+>
+> This change documents the SB-TSI Trace Buffer Acquire Interface (TBAI)
+> in the amd-sbi guide. It adds a prose section describing the shared
+> /dev/sbtsi-* node, the I3C-only requirement, the acquire and flush
+> operations, their return codes, and the serialization with register
+> access under the device lock.
+> It also adds the SBTBAI_IOCTL_CMD kernel-doc reference under Driver
+> IOCTLs and lists the ioctl define in the user-space usage list.
+> The documentation build was run locally to confirm the new section
+> and kernel-doc references render without warnings or errors.
+>
+> Signed-off-by: Prathima Lk <Prathima.Lk@amd.com>
+> Signed-off-by: Akshay Gupta <Akshay.Gupta@amd.com>
+> ---
+>   Documentation/misc-devices/amd-sbi.rst | 60 +++++++++++++++++++++++++-
+>   1 file changed, 59 insertions(+), 1 deletion(-)
+>
+> diff --git a/Documentation/misc-devices/amd-sbi.rst b/Documentation/misc-devices/amd-sbi.rst
+> index 648d743903b7..9cf7c003d00c 100644
+> --- a/Documentation/misc-devices/amd-sbi.rst
+> +++ b/Documentation/misc-devices/amd-sbi.rst
+> @@ -53,7 +53,7 @@ SBTSI device
+>   
+>   sbtsi driver under the drivers/misc/amd-sbi creates miscdevice
+>   /dev/sbtsi-* to let user space programs run APML TSI register transfer
+> -commands.
+> +and, on I3C targets, TBAI trace-buffer commands.
+>   
+>   The driver supports both I2C and I3C transports for SB-TSI targets.
+>   The transport is selected by the bus where the device is enumerated.
+> @@ -68,10 +68,64 @@ Misc device:
+>      crw-------    1 root     root       10, 116 Apr  2 05:22 /dev/sbtsi-4c
+>   
+>   
+> +Characteristics of the dev node:
+> + * Different xfer protocols are defined:
+> +     * TSI register xfer (SBTSI_IOCTL_REG_XFER_CMD)
+> +     * TBAI trace-buffer access (SBTBAI_IOCTL_CMD), I3C only
+> + * Requests from both ioctls are serialized under the same device lock.
+> +
+>   Access restrictions:
+>    * Only root user is allowed to open the file.
+>    * APML TSI Register transfer access is read-write.
+>   
+> +Trace Buffer Acquire Interface (TBAI)
+> +===========================================
+> +
+> +Trace Buffer Acquire Interface (TBAI) is defined in the Thermal
+> +Management (THM) block for the BMC(external controller) to access the
+> +Microprocessor's (MP) trace data, and the interface abstracts away the
+> +Trace buffer target address space for the trace buffer destination.
+> +
+> +Trace buffer target (TBT) refers to the on-die destination of a trace
+> +buffer entry.
+> +
+> +The Distributed Trace Buffer feature is to have a common debug tracing
+> +solution for all MPs, that is natively visible to the BMC (APML/MCTP).
+> +Each MP (bootcode and off-chip FW) puts trace logs into its local buffer
+> +and provides an interface called Debug Trace Buffer Acquire
+> +Interface using SB-TSI registers for the BMC to fetch the debug
+> +trace data through the THM out of band (OOB) I3C.
+> +
+> +TBAI is accessed with SBTBAI_IOCTL_CMD on the same /dev/sbtsi-* node
+> +as SBTSI_IOCTL_REG_XFER_CMD. It is only supported when the SB-TSI
+> +target is attached over I3C; on I2C the ioctl returns -EOPNOTSUPP.
+> +TBAI requests and TSI register transfers share the device lock, so
+> +they never interleave on the bus.
+> +
+> +Two operations are supported, selected by the command byte in the request:
+> + * Trace Buffer Acquire (0x31): read 1 to 32 DWORDs of trace data from a
+> +   given look-up-table (LUT) index and entry offset.
+> + * Trace Buffer Flush (0x32): reset the TBAI internal logic when the trace
+> +   buffer target does not respond. The 32-bit flush status (0xDEADBEEF)
+> +   is returned in the first DWORD of data_out, low byte first;
+> +   fw_ret_code is 0.
+> +
+> +The ioctl returns:
+> + * 0: the request completed. All requested DWORDs are valid in the
+> +   fixed data_out array of struct apml_tbai_msg.
+> + * -EPROTOTYPE: the trace buffer target reported an error. fw_ret_code
+> +   holds the AMD_SBI_TBAI_TBT_ERR* code and data_out is zeroed.
+> + * -EMSGSIZE: the device returned less data than requested. Nothing is
+> +   copied back to the message.
+> + * -EOPNOTSUPP: if the SB-TSI device is attached over I2C.
+> +
+> +After -EPROTOTYPE or -EMSGSIZE, issue a Trace Buffer Flush before
+> +retrying the acquire.
+> +
+> +reg_in[4] is the actual number of DWORDs to read, from 1 to
+> +AMD_SBI_MAX_TBAI_DWORDS. The driver handles the hardware encoding and
+> +splits requests larger than 8 DWORDs into multiple transactions.
+> +
+>   SBTSI hwmon interface
+>   =====================
+>   
+> @@ -126,6 +180,9 @@ Driver IOCTLs
+>   .. c:macro:: SBTSI_IOCTL_REG_XFER_CMD
+>   .. kernel-doc:: include/uapi/misc/amd-apml.h
+>      :doc: SBTSI_IOCTL_REG_XFER_CMD
+> +.. c:macro:: SBTBAI_IOCTL_CMD
+> +.. kernel-doc:: include/uapi/misc/amd-apml.h
+> +   :doc: SBTBAI_IOCTL_CMD
+>   
+>   User-space usage
+>   ================
+> @@ -166,6 +223,7 @@ The following IOCTLs are defined:
+>   ``#define SBRMI_IOCTL_MCAMSR_CMD	_IOWR(SB_BASE_IOCTL_NR, 2, struct apml_mcamsr_msg)``
+>   ``#define SBRMI_IOCTL_REG_XFER_CMD	_IOWR(SB_BASE_IOCTL_NR, 3, struct apml_reg_xfer_msg)``
+>   ``#define SBTSI_IOCTL_REG_XFER_CMD      _IOWR(SB_BASE_IOCTL_NR, 4, struct apml_tsi_xfer_msg)``
+> +``#define SBTBAI_IOCTL_CMD             _IOWR(SB_BASE_IOCTL_NR, 5, struct apml_tbai_msg)``
+>   
+>   
+>   User space C-APIs are made available by esmi_oob_library, hosted at
 
-Fixes: 26ff98d7dd20 ("nfp: add hash table to store meter table")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
- .../net/ethernet/netronome/nfp/flower/qos_conf.c   | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+Hi Greg,
 
-diff --git a/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c b/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
-index 111111111111..222222222222 100644
---- a/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
-+++ b/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
-@@ -599,7 +599,7 @@ nfp_flower_add_meter_entry(struct nfp_app *app, u32 meter_id)
- 	return meter_entry;
- }
- 
--static void nfp_flower_del_meter_entry(struct nfp_app *app, u32 meter_id)
-+static bool nfp_flower_del_meter_entry(struct nfp_app *app, u32 meter_id)
- {
- 	struct nfp_meter_entry *meter_entry = NULL;
- 	struct nfp_flower_priv *priv = app->priv;
-@@ -607,15 +607,14 @@ static void nfp_flower_del_meter_entry(struct nfp_app *app, u32 meter_id)
- 	meter_entry = rhashtable_lookup_fast(&priv->meter_table, &meter_id,
- 					     stats_meter_table_params);
- 	if (!meter_entry)
--		return;
-+		return false;
- 
- 	rhashtable_remove_fast(&priv->meter_table,
- 			       &meter_entry->ht_node,
- 			       stats_meter_table_params);
- 	kfree(meter_entry);
- 	priv->qos_rate_limiters--;
--	if (!priv->qos_rate_limiters)
--		cancel_delayed_work_sync(&priv->qos_stats_work);
-+	return !priv->qos_rate_limiters;
- }
- 
- int nfp_flower_setup_meter_entry(struct nfp_app *app,
-@@ -625,13 +624,14 @@ int nfp_flower_setup_meter_entry(struct nfp_app *app,
- {
- 	struct nfp_flower_priv *fl_priv = app->priv;
- 	struct nfp_meter_entry *meter_entry = NULL;
-+	bool cancel_stats = false;
- 	int err = 0;
- 
- 	mutex_lock(&fl_priv->meter_stats_lock);
- 
- 	switch (op) {
- 	case NFP_METER_DEL:
--		nfp_flower_del_meter_entry(app, meter_id);
-+		cancel_stats = nfp_flower_del_meter_entry(app, meter_id);
- 		goto exit_unlock;
- 	case NFP_METER_ADD:
- 		meter_entry = nfp_flower_add_meter_entry(app, meter_id);
-@@ -658,6 +658,15 @@ int nfp_flower_setup_meter_entry(struct nfp_app *app,
- 
- exit_unlock:
- 	mutex_unlock(&fl_priv->meter_stats_lock);
-+	if (cancel_stats) {
-+		cancel_delayed_work_sync(&fl_priv->qos_stats_work);
-+		mutex_lock(&fl_priv->meter_stats_lock);
-+		if (fl_priv->qos_rate_limiters)
-+			schedule_delayed_work(&fl_priv->qos_stats_work,
-+					      NFP_FL_QOS_UPDATE);
-+		mutex_unlock(&fl_priv->meter_stats_lock);
-+	}
-+
- 	return err;
- }
- 
--- 
-2.34.1
+Gentle ping on the series. Please let me know if any changes are needed.
+
+Thanks
 
