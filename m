@@ -1,53 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797552737;
-	b=v6D6LHh8jzlx/Rn+GDKR9Ksoq7mQkG3DysLoVEvmZKJOKWlGRyUSSIqYobo19UnBjQFA
-	 3S7C4RINCmfcloDlI5loYpWjxQZ5yjh9rU522xlVmxz7qP6xHoEt94bTdtiY0ICiOjbcU
-	 IYiN/jhbvyXcI7INCZo9bnowwglR1eHtL/wiRBAzL3Wv5vNcpphOnMEGCvLyUNy96i4gn
-	 MWdC7XCE4FM30v+YWCT9ORKMSpxuif6cCCuHTCv9NK4X1v/NrddWgeiOnGcyArvPMd0I2
-	 XApHelkHp9vrWYD5B38NBEgPzfcUZu5o9GylOdpoL6O/UnftlFiEWHNpQ6ew/D5Yhsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797552737;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5g7EEj4GAJlj48xFDPx+YwCD+tpH7Fk2goSJto2wMRo=;
-	b=PkL0+7M3CcbPjQE7Y7Dx+avcza6rJPxo6O7csdonGrZMY9QkI5K/csPCYDJ6VXLLtAiX
-	 A6IRxO4jmV/bwCZYpQUXntioIxVpCXMCjtMusiBs7Jr1gTuhy2szAzqEKq0EyPNvN7atn
-	 VbSQWQpX1ChIoQ2KDsMYvI5q9M4IvDNYcEJtMbqv4yIRmQQ2C8YBfiS6g0XUtaU7tc6E3
-	 t92ZHvgbi8laNcLzu4olEsqchergjmW1X1FRKlPaI9kXB6vgee1HhNmeLQDvWZIGjSaLm
-	 i0H5a+exMOT9uFUJiKVl06uDzZscil4nZKw8V/P5KDRiXftoZA8LiY1x8/8DNCTzcPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6P0f8mv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797553194;
+	b=oh+mP7TSFBYwwbWdj4oC+Om4DZQfUnbLXLWZH7LzJ0fiHoR9NJ9yiWfecy+nt5R5Niwv
+	 kkIdYFHVhzMC3huGcn2apRVMWJM2S7etBOdnYkA7AtIxOggCa/s0jCzXV9CRhsrdoaQ1H
+	 RC9OUUywXBcvfbbzRZFS9WLsG6gOD5XHCmYur/7o8rGlQ9h7K1B+XTMaW3Ks8QXdVccm3
+	 Uj/V/+ymyX+Rjr3oPvskoEpPy71XWJgDYsTuH/Y/TzzHLGciOvG7as4oGDCBu3LFec000
+	 w5r4o/eHfC07b9tE4CxF3c29dw7fkRJ5CoJvtVLR85me2roaja2XaRKrfuRImGaSEdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797553194;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
+	b=QLgJxvNxpnS79Pyvf90hA/xhuGMti2Sp0w+up4ZGNrjSnqbQ2fzXov8cMYzu8P03IwLE
+	 iB0dYyg1Lf8WZpX9MrTseJUdEqJ9fSvpDYNuyGn4z2ljDXWRzhSBHve83c3eWPlkVmO7p
+	 /K6QZPd+izIRkqXEeuv4YUbkZeEzXQ3Ee9IUWP1pvQiJnuREeDUP6oc97nPPc7K+Z2Eip
+	 sZ6puNncXaPvlQdaE6+iw2NRpnoMLZB9B4MRw8GOIGpZZzROlEf+iZh0zEHXJIUepdp2n
+	 xxFYAaYmFqsqM5qF8SQvELBTuzDQxTElxrvVdIiUFD1bgzEClkEf9lu6CPnmtAyibCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kjBb7OeS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49712606A336;
-	Fri, 18 Dec 2026 00:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C74606A32C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:19:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C74606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6P0f8mv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D876D1F000D9;
-	Fri, 18 Dec 2026 00:12:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552736;
-	bh=5g7EEj4GAJlj48xFDPx+YwCD+tpH7Fk2goSJto2wMRo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=E6P0f8mvDtOoz30+PDchHG32nxZxbWksUOLAhwBq6/B6rSEwXosrIrf9/rIEjxaqI
-	 93XrRpRvhRLbPoSY0kca6XGYWKB/laLy/KQtxuN+WvKv35hYdqVmal4u0c3jGnRpfH
-	 HRzRko/kfPMq8fvYxm4Vum4g23fSNk/+gKEjuYWxPhXfQZVsLTVy/wt07guhMdXgFx
-	 9GmkGZVcQTgBjP/UneJlGQha2BcSeJc0fJ7xZtwUQ7f7/9Po/QiIkYqsKt3rT8dBg6
-	 CMJZeVR1sZAz3wf9Q46YsqJV0d6ct+XgAcCW/HFlVjqo+qlINyvQ9oeH2fq00O5w3r
-	 fcUaaLW7bmtfA==
-Date: Fri, 18 Dec 2026 01:12:12 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Khalil Blaiech <kblaiech@nvidia.com>, Asmaa Mnebhi <asmaa@nvidia.com>, 
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] i2c: mlxbf: Avoid out-of-bounds read in
- mlxbf_i2c_smbus_write_data()
-Message-ID: <ayR6MLw71XWvPoWK@zenone.zhora.eu>
-References: <20261214181236.526590-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kjBb7OeS
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3bc7a073c26so6533481fa.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:19:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797553193; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rkzaG+uj7i13sNz1CHMnOeyQX3v6ic7rusAE3Q4FT3Av60875hJ51FT9/d7lfrd1UX
+         UunW2h5KNkCx/3uKAVqLciVxWAHCigZ8uFRDaaYyYM9Jts8svQEIuy647/S3V/2yRJ9k
+         MuGrFmX0gN7O2SWhSbrTM953bXkWpT5XbrCFK8/ja5IuCox9aJgkj2zgUxXpcbhlILmJ
+         9UnlVBMn6K7lUdCpB+V/m+xIUoklMOmIwSdctDUMlveWhlzUaKZ1At9V9Rj+KoTgy85K
+         lV0xYuKmHE038k8up+ztnw5t67Hi6xNLGsyPgGYVEsBuHAW9pJg8/jSSvApLyl9qnmO/
+         8xLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
+        fh=Qjs/yw/9jJfAuM/pIRuWMVD6gnReeiz6udMewYjxXqY=;
+        b=j66bWAEHVt7ias8WdMH6CCGsfNd85YKFI3oUasta1BoOZGuu1tUP9/84g9wehdZO4c
+         RpcE4/AXICxkwb9Gj1ewDR+Di9vCwQZBkDFIEqbMtN21tw8k6MZrU0+HJhMRLFQcLoHd
+         aSgAv6u3BUBEVlCRDQWBABavsSBxtyhwIEA2FBYx9GCYVvIZ8ls9JUlJzMS/zbTnduru
+         7LvpOnNjrZ1qWIcRYWxlNO9cn3IpdcdmMp2S6BHMKVwA/03L3ye4tSCq7P1jcRRPp++V
+         2C5xCFLQrEIKBzJSd+/avJ2Csie2ODj3AuxeC0P0r9rJbygAYuZGsDESDggj866ICsfq
+         ZgIA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797553193; x=1798157993; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
+        b=kjBb7OeSY0ONrgsRet6r9IAaj2UeKD4SckhHEWxIz7rNR/n0LYJk+ElElbeSYueb0A
+         0lYNgQiIuQdFYiAhhBL25sr0KOJDIpmvYbIb//uZkKa+YcG20xz58QfFvkMu/Rrl89RG
+         mdwjxgiMWSfmA+GmZwlev12gQHiS3ckQDnNbOq2c2BpxbOiHDJG4cyl9BD/fa0OkGp0a
+         Ghl0WY2bQFg9eJYeHAxT2XQ/nnJWlCbLd+N180qnBhYJVvXZUvQ8k5QscrO5YBiJd6qn
+         OyGei5Ua3qCAcUz5jdvHdOuglomhGinXNcSJQK44g5kKJy5+S3zzZHrnpHcX0Ezs3PHc
+         Te3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797553193; x=1798157993;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QFbzCniscavJoUlpcMLEfQh1a9JCIMZDDuDpwQy/xBM=;
+        b=qgoQrQo/T9WkhosdBZEX+3MkuFBktzaLEbmMSz6LMSGW7IgQl8x5K4CEfIU97N6LeY
+         tD3BVFQgv1WdG17eVgB47wDpVlLs7yo5nfF1jPYfsk2PNWeiKkq/OqzMoWk7+DpKmpx3
+         7sMrgn34QsPpZmHti+ELytL7W/zMneSua4JOOqaQ4ZLZxb103lNGD+eKU8CFCaHE0FKY
+         pgWCmmol1EX1UhPnvF69vD3Btr1a8GBWsln6hLKbsPaJ5h84p98rzikJvLJlc6f8R/+U
+         k+ALydrYZ6UnYGL00nliPhnqlm/TcRJZVQTp2b/OJcrensKlRrNCnuyUuHP+xnMp27ei
+         254A==
+X-Forwarded-Encrypted: i=1; AL+hErFOgaXq30c93+KoK3yAQ0Uk2ZbdkPRILFRvaaKDqzVBFT+pnco7WaGumoV2PFxLaQrc2Uw1p24MLK7SuEY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSn92gZ3T+hXfq6I6fFzethR0NpJ/9rw9s9V+oOr6N09fC3FgY
+	WA+gVOEMFENdjmT0+42ZnGJ9juTi1bVT9uXqaks93cF7h99ud5TNKCwj2IPtc+P1ywF0mdfiKv2
+	iNCH1monVC7W9y0fRjTyPJDBcC41vAwWs0g==
+X-Gm-Gg: AZFdTZeEt2aFOfIFLsO2DXDMiIIvWHmsPXGU20bnAUFi7ZfDIUSK810oJr8ALRQ78p9
+	1WSsE+8BNYK9W6S2hUrDKOa0hj/HyNDEnTkYnPM+cEGdzpVfMujUaKPJsQl9gS0ftzFI0nLrdX8
+	4/cEzw+nJOkX1zveYoYGyKxM6D30YUOOpKMcEJlYwovQdFFvvk+puXEJS7BRoYm3OkG1lw7ZgOX
+	QFhpJE+O8CiaB076w03pt9c7hWOh2WLjapifow6Lu5H+LRXVUWiPjWVndGi0bgO1aII/EkD3F8r
+	kFEgS9jLZdtgohuHHSikOkcro6xTLjjG15jhz3hDfn4+3ctRdflQ4wfSUDlkhIv4lhoa/TsgpVY
+	G3X3LRz1F0i1Qr/tGTPisn1wpcJtZAD2QIOovn8yqHSSd4FWlKDjh8fFQFo/2oC/OCF8boRsWM4
+	doHKSOOH5n2j3gPEXHS8KakEfcFB5Jb9Bv2W3Pun8F/BNkqxw=
+X-Received: by 2002:a05:6512:252a:b0:5c0:13f:9b6 with SMTP id
+ 2adb3069b0e04-5c55af1e6dfmr951616e87.54.1797553192409; Thu, 17 Dec 2026
+ 16:19:52 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,35 +105,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214181236.526590-1-irogers@google.com>
+References: <20260901193720.1066686-1-Frank.Li@oss.nxp.com>
+ <20260902-wonderful-tangible-warthog-d927f3@quoll> <apmmRsFTqSIxvfi3@SMW015318>
+In-Reply-To: <apmmRsFTqSIxvfi3@SMW015318>
+From: Fabio Estevam <festevam@gmail.com>
+Date: Thu, 17 Dec 2026 21:19:39 -0300
+X-Gm-Features: Aa3M54rr0d2V78Fidp90di-6MQGhRmTyuoKyOY-xG_fwDZnS8xoSH8u3xeeuhkc
+Message-ID: <CAOMZO5BZjMCGUyxxJ_jbV1Q+FR7MF7VepmxAixLCmszMcDH0-w@mail.gmail.com>
+Subject: Re: [PATCH 1/1] dt-bindings: clock: imx5: add assigned-clock* properties
+To: Frank Li <Frank.li@oss.nxp.com>, Marek Vasut <marek.vasut@mailbox.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	"open list:NXP i.MX CLOCK DRIVERS" <linux-clk@vger.kernel.org>, 
+	"open list:NXP i.MX CLOCK DRIVERS" <imx@lists.linux.dev>, 
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
+	"moderated list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT..." <linux-arm-kernel@lists.infradead.org>, 
+	open list <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ian,
+Hi Frank,
 
-On Mon, Dec 14, 2026 at 10:12:36AM -0800, Ian Rogers wrote:
-> mlxbf_i2c_smbus_write_data() rounds `length` up to a 4-byte boundary and
-> dereferences `*(u32 *)(data + offset)` directly. In
-> mlxbf_i2c_smbus_start_transaction(), the read path calls:
-> 
->     mlxbf_i2c_smbus_write_data(priv, (const u8 *)&addr, 1,
->                                MLXBF_I2C_MASTER_DATA_DESC_ADDR, true);
-> 
-> where `addr` is a 1-byte stack variable (`u8 addr`). Dereferencing it as
-> a `u32 *` performs a 3-byte out-of-bounds stack read (and an unaligned
-> 32-bit load) and leaks 3 adjacent stack bytes into the hardware data
-> descriptor register.
-> 
-> Zero-initialize `data32` and copy `min_t(size_t, sizeof(data32),
-> length - offset)` bytes per iteration with memcpy() instead, preserving
-> the exact byte layout passed to iowrite32be() on both little-endian and
-> big-endian hosts while zero-padding trailing bytes.
-> 
-> Fixes: b5b5b32081cd ("i2c: mlxbf: I2C SMBus driver for Mellanox BlueField SoC")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ian Rogers <irogers@google.com>
+[Resurrecting this old thread, as the dtbs_check warning is still present]
 
-pushed to i2c/i2c-fixes.
+On Thu, Sep 3, 2026 at 1:54=E2=80=AFPM Frank Li <Frank.li@oss.nxp.com> wrot=
+e:
 
-Thanks,
-Andi
+> > > Without explicit declarations this triggers a dtbs_check error:
+> > >   arch/arm/boot/dts/nxp/imx/imx53-m53menlo.dtb: ccm@53fd4000 (fsl,imx=
+53-ccm): 'assigned-clock-parents', 'assigned-clock-rates', 'assigned-clocks=
+' do not match any of the regexes: '^pinctrl-[0-9]+$'
+> > >
+> > > Assisted-by: Claude:claude-sonnet-4.6
+> > > Signed-off-by: Frank Li <Frank.Li@nxp.com>
+> >
+> > Then the DTS is wrong. If this device does not have a parent clock
+> > input, then assigning clock parents is wrong because it is either
+> > contradictory (you said no parents) or misplaced (clock consumer should
+> > set it).
+>
+> Make sense, CLKO may just use for debug to measure one of internal clock.
+>
+> The boards is too old, not sure if it is really used for some periphal.
+
+I'm adding Marek, who has access to this board and knows the hardware detai=
+ls.
