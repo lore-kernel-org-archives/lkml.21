@@ -1,79 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582249;
-	b=jUwLWA11sUO+ORThPS0wwFm1NgD+Xda/YLFx7kuJUHEs/CcRZU5VpO/xcrRXVobKNRcZ
-	 gyGw6gCZFpTv7stuS3fWUer6gxzg4vzHnOFBY2cwyzUOx846G1ImYOCySOuCHQR7++iEW
-	 Uy47b0Y86YYwpF4wsKrWJgJSryVUbaY5kYFMWfoxX9yDU/WDNkVSFK5p6rY4KaLRhnSy0
-	 BkBCqixD9f24hSHAbZ/Y83hPCBYTriGyi811xn7nPMLUsd1CYApTeYMXPq1r3UMRY8kUK
-	 04kzFOewZuE0NHvBC8YEoKoD7xT4KaxtxOzMCLzsXy+dS8a1+YbCF4rhoxtQK6qviXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582249;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Au2FUT/aq0R3hQoVx+GRzeTv2VnzG2GFc35biUnKnKs=;
-	b=WC6NhBYpwohkc1yRwq/IpLTkdHkygVnEFWPgw0CCoRZelzTdiyKE/1OuqhrBMF4G+R+V
-	 Wx2IoTvrRrYeVZq8kfuBWqIyJrt/C4yxmJzpOqwhYg7789BOmwTnY5C1OrBLl3SVJLaQ3
-	 5YAE2GQ6ekbk8EjHW4TsYrj6SwgODd2S9jYolDDYQRLlDwKUOreSjQEV1rr7I7pBnIuls
-	 f7mGgnfCchDHhb96WLiWkVZk1g281Wm01fs2F+3U77CtRzCG7CrpL8j5olrpzxKMDZIFr
-	 sKgRAp455A6JzxB5KmKVCvOB81mdG8W+HlPBRtMdBrMHefsr8hFlg/KDB5H7WhQg4Gg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OrxsNa17;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797582275;
+	b=zTKlZ5gjCn7X8M6UcTusBimle2SkvDtPGAf8faFGdFpet4xOcmzL26TzKHfdPsHSL93z
+	 49ZCoWEREYjcWGv3sQY62RNY668QzYIkPsP4HZ9wFaedAYA7pXj9zc3Dwbshd8WZ3vRpp
+	 yoHVu8iM+YdKHSmaMMxC+NE4MR44gmaujQGf/TN+uRJdNlt7yCXDV7qTgDXDnKYF0UMqF
+	 XmPn8n2FTFG4oEArhUa1cghCYqEYDKNuF1cHWfPnmoVcllL1zCdYaYSIJsCT2ujsrPT4+
+	 4mqivm9gEmYj2KZ8CnjJGLevCyq3clvU/XTS2Mvqpg2PmuEvJGrrWDHzB6WI5QRvTeA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582275;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QWsQdV10djPK0HCRn3fBJ3gQnmthWQrP0+p5jaGqa44=;
+	b=Bz/3KKD1oEfQj8ezmjVDkAgV5jZonZR7fJ0XWMCXJuh1/9RQ7jwIHgzvcOlcmrv6Ini9
+	 IIqpMSVLvDRtGSMPeh53EZoY/hUiC/sE55lYp73v6udCNxGtUJNklDoxx1foB6n+IFR4F
+	 D7NwL4XcVxYkdwKVRxh2YimFqDiVmbaIcbip+5WOVZ3rGilQV1MQioHbgEbB8iPlepkmq
+	 xbQUNRjh/KBb8SgSKkdbyKVMqFsmUGQaTZU4wwOeINcmCkdoCmiozd4wRilWQ3C9kAGcj
+	 dDXk7cfSGvITAXoyTkfWqPNIb+COa/67VzJ+rph9luzBb8V33wrJvpGES+TMWoLqHmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="IvKUODT/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WXSbj4fN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73068606A32E;
-	Fri, 18 Dec 2026 08:24:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73068606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4830606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:24:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4830606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OrxsNa17
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q9mZ2015425;
-	Fri, 18 Dec 2026 08:23:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=Au2FUT/aq0R
-	3hQoVx+GRzeTv2VnzG2GFc35biUnKnKs=; b=OrxsNa17JccrVVR8on0y7uSnN/a
-	O/88sAWar/LdcWBdlsxiiLnD8MgYCd02bs+IJtYiXCYChZ9cFUoHVeqIYeJw+a58
-	iQKqSsGTtg1tPvUAUCR5NC7KHk3lKK18+0luh7f7HpSkldBJEC5y9NW1YYMqLLIO
-	jXyz8midQcc4traDCMBfrL1HsNIjO/itpYMsbaQRoyrx5aSFWOyU0DEBsfAGHD+T
-	3KyMuGUELpHXN/nvnIxVfoda4W6b52tLo4RcM4v54nWB0p+J6c8YZvPNWI03LTAr
-	i1qccL889POeMTETMzcpQ8RuK8jVJq9HobL4Q4bsQ4hnv7eORyFZUoypy7g==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7aaq0p-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 08:23:51 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI8Nm4P2026570;
-	Fri, 18 Dec 2026 08:23:48 GMT
-Received: from hu-devc-hyd-u24-a.qualcomm.com (hu-jthomasp-hyd.qualcomm.com [10.147.253.101])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BI8Nlhl2026554
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 08:23:47 +0000 (GMT)
-Received: by hu-devc-hyd-u24-a.qualcomm.com (Postfix, from userid 4845913)
-	id A19B021CA7; Fri, 18 Dec 2026 13:53:47 +0530 (+0530)
-From: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
-To: gregkh@linuxfoundation.org, david@kernel.org, nkapron@google.com
-Cc: linux-usb@vger.kernel.org, linux-mm@kvack.org,
-        linux-kernel@vger.kernel.org, liam@infradead.org, vbabka@kernel.org,
-        peterz@infradead.org, prostitisgabriel@gmail.com,
-        Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
-Subject: [PATCH v2 1/2] mm: make mmput_async() available without MMU
-Date: Fri, 18 Dec 2026 13:53:39 +0530
-Message-ID: <20261218082340.3402819-2-jeff.pampackal@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218082340.3402819-1-jeff.pampackal@oss.qualcomm.com>
-References: <20261218082340.3402819-1-jeff.pampackal@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IvKUODT/;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WXSbj4fN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797582273;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QWsQdV10djPK0HCRn3fBJ3gQnmthWQrP0+p5jaGqa44=;
+	b=IvKUODT/P5URsuafzD/4i5D60KHErv0D/yhlLQflrmOxlbcxNGwr9KZf3zKtZaVv3zvLFD
+	rw6/jJ7K4M7dxMjpZAOEXcMFBwTnx+YkiLaltgab+jEYJrxoiGOP+nBZ5U5j58YK84IzZK
+	P51GZvtI6CfnaPUito8r9LNstbl3+68=
+Received: from mail-yx1-f72.google.com (mail-yx1-f72.google.com
+ [74.125.224.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-344-V7DaR3nmPtS3fcMaMHB4Ig-1; Fri, 18 Dec 2026 08:24:31 +0000
+X-MC-Unique: V7DaR3nmPtS3fcMaMHB4Ig-1
+X-Mimecast-MFC-AGG-ID: V7DaR3nmPtS3fcMaMHB4Ig_1797582271
+Received: by mail-yx1-f72.google.com with SMTP id 956f58d0204a3-68039e1fcceso640061d50.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:24:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797582271; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MzNUUq7Vp2rz500PPPP+59nBfOIKbjo0be2R5al6FpMZ7EbIc3k4Wg/byWH5cOUnLV
+         gOwPmJ3Xe8s38HGcUE/JrdQFXlIi9oaawE2XTp93ebq/h+NIyuwR2uYcDzwUyDv7qwOG
+         ZWcgNwxb9Nap/YzWFEFj5A+FWQeK6XmG613botr9bzD2idG2lb+cpU0+Iq0a8DS8MNid
+         Pp2rPw+aBic33VBJLzrYefabRfabCpHs5poi35W/HyyZklzx4bvoTjiEwHVqz2TCYH82
+         +1a9S0QHDZr/1ggWhuNHjRiZIRNajKgCbmE/kNe7YXQ3iZp03q9OhfDbmD+ntKn6v4/z
+         xkYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QWsQdV10djPK0HCRn3fBJ3gQnmthWQrP0+p5jaGqa44=;
+        fh=ttIFHAbdKoEUfdPOV9Ai47cFXyGE5U+1plQlyN8es/0=;
+        b=k31N0sNimI59uA4rXR9PItGC3wP3VVl4L2DBJnwixPYg0yU7VQxYHcz5XxQWJgRh9w
+         45k2OLwZWgYG/J7OEjdgsvPRBg1n/CuVKTdJ1IO1L/MUNDguqSWRAbHgdm3fAH+ToFq7
+         Z/NaChxRyNNOSLQgs4BehuDz9J6Tw7dAoq0fMBMgwzUaN7zO4r9RkdfN5SVwzvBFA1Ex
+         FVWsEHW5oVbjE7MWRlZdrxgvSLwLRfcpSc1CfWWXvBSMqR0mcI+b47hQu/+l/3aLdgZ4
+         ZKApEzoCXlTcJq8L52MBH0uOZfdLhfCznPFj8+KHKoANhMj2Re5ciZmxTVAtTTDsJmWD
+         GGKg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797582271; x=1798187071; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QWsQdV10djPK0HCRn3fBJ3gQnmthWQrP0+p5jaGqa44=;
+        b=WXSbj4fN3u1DYguoflx3TpjS4wH9S0OUf1voGsSGW7W5lRdW+9NVHEkN5lxnsKbsgW
+         y1bgi+smPVDT2uAaDoGHFVt7yGyZtr5/czz/QcGl27FaLIVx6SQx+2tLQowgEhEimyNL
+         S993fX1RKVVxJsHSGD83WJNu4Wvswthmio95uJU/HdFS0IM9VUfjqPbJJx7fPLzVnaBJ
+         akxl+SV+NRAVcDfboykzZ8hjXTlc0l1UIHq4gUn0wykEw+Eig0SncxKe0uPwH7Ag0fK1
+         e1K4s02mln3l99Wf9P+mIPQ5Cjs3cA8jQlO7pcSZGScsvoXbW25WHU33vbCw3ObDyGMb
+         5sBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797582271; x=1798187071;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QWsQdV10djPK0HCRn3fBJ3gQnmthWQrP0+p5jaGqa44=;
+        b=fCZ7KaJhec1qO5XaH4tbnSQFRrewZCnniDW4le/Jp7o9IukerfUy0ryH9MNnYvNQdB
+         vWNqHyIau7V7CDs8iuiv/t7gZsAlsMo9w1mbFN5nrOcrYTwwIuQpXJt+dJh2AL41L9ey
+         KCzPs6AN1sr+aRxGTrUaG+r4RWOcBRjF+OD9e7s/aV2PBtdgxMO4gy1tiPIwFUctlRMB
+         ckGNj6NanQ++tUvSvD9iRBJHke/hhka9B98fclx8xPq2x3NEJKr0uEscIbKRatYmaZV/
+         z2yMlI/lX0HLdGbYoSYWDtOsLtyRT9fDL44kj/D1tzA8vVXL/gPHQrRlSzr+0/KGOM+i
+         4Q+g==
+X-Forwarded-Encrypted: i=1; AL+hErGsuQKsOqTZ0va7VYt2P4cZrl4CHL9qvjBE9kGh3oGWRvsRDgCO0oay5tiT/THcb5e64FXZEJ6TWByB1jA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbxLmIOpCWsjQAnfswrvFsi/bzPBhTMFP6JPLdIPFxnNHSJYHU
+	Wsj4e0qsIlDo6GIGXvXk5xwvjG9U/d7PjF6awkh6P3foMTWVHV0LY4sSHeKhEiFSt1+yo40AZ3U
+	rV1p+xjo9aPXaudFlKsIwQlr3zbgV9gff9SEetFvDXbs/6P9CPJ/LA+t1XpCSjEl+wBs6rfvxI4
+	ElLYT4HZZGJM2w+owa3MnGPmuqv+0lPm9qc93C4GGn
+X-Gm-Gg: AZFdTZc8UfZOjqFFiFKp3wVVMtjLki/aZVbZT2mJ67EjDNMzVk5FFL3cWozJ8ySzfKN
+	iI+8dDiZFkQ53kkpBBy5zpo9jOMtfZwY7BEZmyuRp1jln2pqM5oiZvcidqCwxtyP6M9oY9DRmDI
+	vndbn8jzSYniLPzWHFOK2eGGNiJPYca2UfFZ++78sjU7+501Ux4rGX6FN3hlTaDOsdCW31ofOnE
+	hHNyWuNBxSaLZE1N5+rAsrNzkLb3ZEy1UIGq2xqhl3KKYvAmnroi2rmq7OqzVJrGjCXkw==
+X-Received: by 2002:a05:690e:204c:b0:67d:a27e:bc3b with SMTP id 956f58d0204a3-680b4f12a2fmr1817970d50.21.1797582271224;
+        Fri, 18 Dec 2026 00:24:31 -0800 (PST)
+X-Received: by 2002:a05:690e:204c:b0:67d:a27e:bc3b with SMTP id
+ 956f58d0204a3-680b4f12a2fmr1817966d50.21.1797582270647; Fri, 18 Dec 2026
+ 00:24:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,97 +125,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b24ed97 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8 a=mFpDiUaHuVjIO17bCSEA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX60zvi5S0yeLb
- +bu1nQSnE+PNZff1+FEP4U5MaCJ8ZSfeUkWkGwm82w3hBO80oDZTfmOboNxYUupPKMRMZQIgSYr
- Yoy8GgePL/CXCU3O1+GejBd/Sg2QGE0=
-X-Proofpoint-GUID: 2cgRqbjQ7JTYxMEIl7dSc-9KLpmhg0vm
-X-Proofpoint-ORIG-GUID: 2cgRqbjQ7JTYxMEIl7dSc-9KLpmhg0vm
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfXxomaMLa2TKPa
- FAle4nFHR/3qlr9BBD+41ywAcUDbptyDC6aaE6mGjUOgFnWDcG+P/ArefFpKXm18I78ofSbkqcF
- ztuuSY58TxlQhkQmCb2yHuR5mnEzEJozUc+kE4rb8xZgRzEQh8w7YbhDThmHJgkXv5lULXexcih
- EhySey6rU3AZgiAAoRLytCm/VY+J1mOEvn8t/2KUt8Ry3b5EXN2N9daXRwMngEonk436a6O8DKO
- FpliE3ZaHNJoUft9FxFuIRbCiQpg3Oj2i0aBH6UQm/CPiCfodBd0dejNANnGnL6cNLrcyipEdxj
- Rb3G02UBJ8SGMwf1gdg5Pj73wPxSFWHfAHVgYpJo622EHFl32cMxRzTznhZ8uyj96OlkD4hxsl4
- kQxwQOjzMM4GXhYYNUXhNDzYr0yy5n/AAmmosd/iwXdVjOJAjgTFnoDUuzzlzr7GMN2Z4qmH9On
- UcU8EftE7AnpaFtwQdQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180033
+References: <20261207-vduse-bounce-rollback-v1-1-df63be90b05a@bytedance.com>
+In-Reply-To: <20261207-vduse-bounce-rollback-v1-1-df63be90b05a@bytedance.com>
+From: Eugenio Perez Martin <eperezma@redhat.com>
+Date: Fri, 18 Dec 2026 09:23:54 +0100
+X-Gm-Features: Aa3M54qOab6nqpdzDqhooy6EY_Kp9lYgb8wO4096jmq7Ys3Otlxlm2nqUpdjFQE
+Message-ID: <CAJaqyWcw84hsT0OxdqPzHJdQcVdooqLDyN0HdhbJ612kVqEhYw@mail.gmail.com>
+Subject: Re: [PATCH] vduse: Roll back partial bounce mappings on allocation failure
+To: lixianming.19951001@bytedance.com
+Cc: mst@redhat.com, jasowangio@gmail.com, xuanzhuo@linux.alibaba.com, 
+	xieyongji@bytedance.com, virtualization@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, zhangtianci.1997@bytedance.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-mmput_async() is currently guarded by CONFIG_MMU or
-CONFIG_FUTEX_PRIVATE_HASH. Since CONFIG_FUTEX_PRIVATE_HASH
-depends on MMU, the function is unavailable on NOMMU
-configurations.
+On Mon, Dec 7, 2026 at 12:52=E2=80=AFPM lixianming via B4 Relay
+<devnull+lixianming.19951001.bytedance.com@kernel.org> wrote:
+>
+> From: lixianming <lixianming.19951001@bytedance.com>
+>
+> vduse_domain_map_bounce_page() registers each bounce slot as it goes.
+> If a later bounce page allocation fails, the caller frees the IOVA
+> while the previously registered slots retain their orig_phys values.
+> If these entries are still present at domain release, cleanup warns
+> and skips their reclamation.
+>
+> Unmap the registered prefix before returning -ENOMEM. Compute its
+> length from the starting IOVA and the slot where allocation failed.
+> Leave the bounce pages cached and let the caller free the IOVA.
+>
+> Codex assisted with comparing the upstream error path and drafting the
+> rollback and commit message.
+>
+> Fixes: 8c773d53fb7b ("vduse: Implement an MMU-based software IOTLB")
+> Signed-off-by: lixianming <lixianming.19951001@bytedance.com>
+> ---
+> Validation covered clean application to d849109353ab and a W=3D1 build
+> of drivers/vdpa/vdpa_user/iova_domain.o.
+> ---
+>  drivers/vdpa/vdpa_user/iova_domain.c | 11 ++++++++++-
+>  1 file changed, 10 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_use=
+r/iova_domain.c
+> index 8acd0672f..cb5d56d48 100644
+> --- a/drivers/vdpa/vdpa_user/iova_domain.c
+> +++ b/drivers/vdpa/vdpa_user/iova_domain.c
+> @@ -110,11 +110,15 @@ void vduse_domain_clear_map(struct vduse_iova_domai=
+n *domain,
+>         spin_unlock(&domain->iotlb_lock);
+>  }
+>
+> +static void vduse_domain_unmap_bounce_page(struct vduse_iova_domain *dom=
+ain,
+> +                                          u64 iova, u64 size);
+> +
 
-The asynchronous mm teardown mechanism uses async_put_work
-in struct mm_struct, which is available independently of
-CONFIG_MMU.
+Why not reorder the functions to avoid forward declarations?
 
-FunctionFS can be enabled on NOMMU configurations and needs
-mmput_async() to avoid synchronous memory teardown in its
-AIO completion worker.
+Other than that,
 
-Remove the configuration guards around the declaration and
-implementation so mmput_async() is available regardless of
-MMU support.
+Acked-by: Eugenio P=C3=A9rez <eperezma@redhat.com>
 
-Signed-off-by: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
----
- include/linux/sched/mm.h | 2 --
- kernel/fork.c            | 2 --
- 2 files changed, 4 deletions(-)
+Thanks!
 
-diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
-index d7c6a942aa7e..52be9c9127dd 100644
---- a/include/linux/sched/mm.h
-+++ b/include/linux/sched/mm.h
-@@ -140,12 +140,10 @@ static inline bool mmget_not_zero(struct mm_struct *mm)
- 
- /* mmput gets rid of the mappings and all user-space */
- extern void mmput(struct mm_struct *);
--#if defined(CONFIG_MMU) || defined(CONFIG_FUTEX_PRIVATE_HASH)
- /* same as above but performs the slow path from the async context. Can
-  * be called from the atomic context as well
-  */
- void mmput_async(struct mm_struct *);
--#endif
- 
- /* Grab a reference to a task's mm, if it is not already going away */
- extern struct mm_struct *get_task_mm(struct task_struct *task);
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 19c2cf8dd9ee..aa6a8115cd02 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -1200,7 +1200,6 @@ void mmput(struct mm_struct *mm)
- }
- EXPORT_SYMBOL_GPL(mmput);
- 
--#if defined(CONFIG_MMU) || defined(CONFIG_FUTEX_PRIVATE_HASH)
- static void mmput_async_fn(struct work_struct *work)
- {
- 	struct mm_struct *mm = container_of(work, struct mm_struct,
-@@ -1217,7 +1216,6 @@ void mmput_async(struct mm_struct *mm)
- 	}
- }
- EXPORT_SYMBOL_GPL(mmput_async);
--#endif
- 
- /**
-  * set_mm_exe_file - change a reference to the mm's executable file
--- 
-2.43.0
-
+>  static int vduse_domain_map_bounce_page(struct vduse_iova_domain *domain=
+,
+>                                          u64 iova, u64 size, u64 paddr)
+>  {
+>         struct vduse_bounce_map *map, *head_map;
+>         struct page *tmp_page;
+> +       u64 start =3D iova;
+>         u64 last =3D iova + size - 1;
+>
+>         while (iova <=3D last) {
+> @@ -136,7 +140,7 @@ static int vduse_domain_map_bounce_page(struct vduse_=
+iova_domain *domain,
+>                         if (!head_map->bounce_page) {
+>                                 tmp_page =3D alloc_page(GFP_ATOMIC | __GF=
+P_ZERO);
+>                                 if (!tmp_page)
+> -                                       return -ENOMEM;
+> +                                       goto err_unmap;
+>                                 if (cmpxchg(&head_map->bounce_page, NULL,=
+ tmp_page))
+>                                         __free_page(tmp_page);
+>                         }
+> @@ -147,6 +151,11 @@ static int vduse_domain_map_bounce_page(struct vduse=
+_iova_domain *domain,
+>                 iova +=3D BOUNCE_MAP_SIZE;
+>         }
+>         return 0;
+> +
+> +err_unmap:
+> +       if (iova !=3D start)
+> +               vduse_domain_unmap_bounce_page(domain, start, iova - star=
+t);
+> +       return -ENOMEM;
+>  }
+>
+>  static void vduse_domain_unmap_bounce_page(struct vduse_iova_domain *dom=
+ain,
+>
+> ---
+> base-commit: d849109353abbc32a3a10bbe65678b8f878fc099
+> change-id: 20261207-vduse-bounce-rollback-5aedaf3b7f19
+>
+> Best regards,
+> --
+> lixianming <lixianming.19951001@bytedance.com>
+>
+>
+>
