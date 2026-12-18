@@ -1,66 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797631177;
-	b=42ddXEQFSJ4BXzzkRqozpXnmIWyswq7dOEYitQY2vlcMJxnBcUCgi2r5Qm3zGsMHgAaL
-	 xAfPvEMQmd6KMACU7UjuwwQtk/mHfaPcUd24TbPd952EHwjnma5iHUeZ3VQ7i+424kcTU
-	 +TUgRkyIh26lHd2J5WqwhKLLa1c4WAzzuTkZxmQCd5nq7tf3D/h48KaI1VoI3dZpw+iXo
-	 vxMLbU42Z7MCTffeho7nS+Unc5BpuCH80kOtajmLEM/L6PFIRhaedCQLYN4AYshajy5Ak
-	 jMF2JCQ/n7m2Wp3gMIF250MSclfpgwWooWf8fEKx1LjTShPIUi2A/GIrQ2zaiALW0WA==
+	t=1797631211;
+	b=djIROnN8mod/saouaPrTPth7HHgguuOlvEOCa0joFT/sC3QXxjZcDFDW0n6grAcxYTiU
+	 gVJJQiizhXlwv0wQ4/JTf7mmWM4Vmb9FLs8u9jum3JTxlOqENdt8xysncyK/i7ip4y+iC
+	 uvsfpsZ6EAHadewVQP4Hii2keqtsOLqx/nTJrIncWfFbR+9Ao4vw4qRZo52zOLtxq3f3C
+	 THwdun2YBl4WW3jnr3bzn/03UyToAmAP4P4cTDlqZIV7m9tTuTsgdmsQgbo1chlfPNsU2
+	 PJ/jO7EvsfFIB46pAHQKFFGXKdziKxOB6nOFB3TGesTqbTvU+rzU+IvEHLuHLOy0h/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797631177;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hQG9jNRUIApSPpRtQVMW2CZb7MYvE/4tCpntvWVZB1E=;
-	b=e9FuTmMprjdjUuVXIGYEcA3fXPUd2Ds2qnH3Zhp5YwQV3VHMctYMVic2QWKoO+EDnCG1
-	 ei8gSdrELjBWCL03I9dXcP6RJhDusezJqz1ClPgMuJxcrnmU51b8dAZxy+fjkPn5wU17N
-	 BsNHEA/V6H3lSMmdsps65GcJUlO+rG1Dum2dyVDcW4Glv54gR6M7N0QksEYe08wCJNl+O
-	 VV81yDp3ech7TgPIYhgvANoDjPsNBVASN1laG7J0ZUIYOR2KT53kJ5Ggr4Egn5trSNBvV
-	 Yhhq+Y2lC0K9PNj54Vf1X2+0WAwN3DWCDtImDLYgvfzwL6WEZPyGQHSUGS4Uk3MAEfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797631211;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=zSyoUN3e9RFOC8TWjTbWVN6VqYIjKhsdrlp2GFG3aCs=;
+	b=OdDYKCV8tmdgV1Z2CPt5IFQf9RQjTd+0gomBTPsgTrC7PTr10Vswgt2W3135Kz/p3h9m
+	 DCyPbpS2v7TFcpvUoDW6Dnw2REgnEUEYU8bkgQGlPZ6ZQ7G2mKHPFSDPIe0ssy9MiVKYB
+	 +G3M8MjW0Rti1TEEcQ/KTr/xLFKP3GBhnuirLE2qHurEa7XPTBcq12a0eow9Sf2NaBgNp
+	 lRDTTXDxy42R+Fkc4+59UWbJ8hjEw3UPJiGJ0G9ksoXVR4rHPdnWq9AP0TXZ+bYghIHJD
+	 fcNKS9vjSdUmdWKhis9V3YyCmG/hWVy38mB/TwTuiNciu6JvmX0His7qk+jfjaBj9vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vY7zznn8;
-	arc=none smtp.remote-ip=91.218.175.11
-Received: from mta0.migadu.com (out-11.mta0.migadu.com [91.218.175.11])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=uH7FoUuU;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA3F606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:59:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA3F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB558606A32D;
+	Fri, 18 Dec 2026 22:00:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB558606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vY7zznn8
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=SSdQyDIWeMwSCLNsPPH5nATMpMb96qx8PZjq14QWgQY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797631174; v=1; x=1798235974;
- b=vY7zznn8Qs+aMM8OBAkZrqND/eRIcjwjwhraGugVxWRm2k/I216iU+s9VUr6ShdrgoHlX4Xt
- DAi3vFnY8UVLqIhNTCLKkBeFrUeqfoaMor3zG6o3Oii3/lmb4VakLjp9MjM8/5gIM0/haMxvn/y
- IxFZpO7TclYu0b0npNqIZ7eQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 086525977665678f;
-	Fri, 18 Dec 2026 21:59:33 +0000
-X-Mizu-Trace-ID: 086525977665678f
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 18 Dec 2026 13:59:31 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, 
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, Michal Hocko <mhocko@suse.com>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Subject: Re: [PATCH 11/13] mm/memcontrol: Walk processes with css_proc_iter
- in OOM scans
-Message-ID: <ayWr04dDn-If5FWL@linux.dev>
-References: <20261215205342.1042564-1-tj@kernel.org>
- <20261215205342.1042564-12-tj@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=uH7FoUuU
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jrhQm0GlBz8v1B;
+	Fri, 18 Dec 2026 23:00:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797631200;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zSyoUN3e9RFOC8TWjTbWVN6VqYIjKhsdrlp2GFG3aCs=;
+	b=uH7FoUuUAV2iE28BgBc8xHJG2B9DCPxIK/8ux5874nWdC1otsO6/z4sz3p0EmbFW3vBv1s
+	DuocXERbkqPXwGU1fbo15XpFKLCW9DZiVI2630yKfv+HuvsevtvmXPAP7FjDon4QpKJpxs
+	IPGyrP8jKb+4ll9yLi6PxwXeNb4aU97hc3sSyn9lp+izkuTDClHWCOOaaMdSLA5w8qlKJx
+	4bCmnURKZ/bTn39Zakgl0mTpFLMoF1Tl6zYoz9VtPAf93foRP5SEUefBOVHFMuEZ0SrHvb
+	NYPA+e8GJTOfekKyFbET7Z7Fxx5XF1Ag4bhmlkX0GWrLUBqtjC6aXcXHEVimhA==
+Message-ID: <a0a86cbb-dabf-4671-b80d-6f15ed46ed69@mailbox.org>
+Date: Fri, 18 Dec 2026 22:59:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,121 +62,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215205342.1042564-12-tj@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/3] phy: renesas: Add Renesas Multi-Protocol PHY
+ driver for R-Car X5H
+To: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
+ Phong Hoang <phong.hoang.wz@renesas.com>, Hai Pham
+ <hai.pham.ud@renesas.com>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ Arnd Bergmann <arnd@arndb.de>, Biju Das <biju.das.jz@bp.renesas.com>,
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Magnus Damm <magnus.damm@gmail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
+ Tam Nguyen <tam.nguyen.xa@renesas.com>,
+ Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+ Vinh Nguyen <vinh.nguyen.xz@renesas.com>, Vinod Koul <vkoul@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
+References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
+ <20261215184723.332083-3-marek.vasut+renesas@mailbox.org>
+ <793a85ae-d177-45ab-b27a-c9ef174ad8e1@app.fastmail.com>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <793a85ae-d177-45ab-b27a-c9ef174ad8e1@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: 231608cd2fabe7f5aa1
+X-MBO-RS-META: o5desi4xhbf548rnqh4x3o1thw9xp33b
 
-On Tue, Dec 15, 2026 at 10:53:40AM -1000, Tejun Heo wrote:
-> mem_cgroup_scan_tasks() walks the leaders in a memcg. A process whose leader
-> was left behind exiting by a migration is found in the memcg it left and not
-> in the one its threads are in. An OOM in the new memcg doesn't see it, and
-> one in the old memcg can pick it.
+On 12/18/26 2:58 PM, Geert Uytterhoeven wrote:
+
+Hello Geert,
+
+>> +struct mp_phy_priv {
+>> +	void __iomem *base;
+>> +	struct device *dev;
+>> +	struct dev_pm_domain_list *pd_list;
+>> +	struct reset_control *reset_core;
+>> +	struct reset_control_bulk_data reset_phy[MPPHY_NUM_CHANNELS];
+>> +	struct clk_bulk_data *clks;
+>> +	int num_clks;
+>> +	const struct firmware *fw;
+>> +	struct regmap *map;
+>> +	struct mp_phy_chan_priv chan[MPPHY_NUM_CHANNELS];
+>> +	u32 num_lanes[MPPHY_NUM_PCIE];
 > 
-> Walk the processes that belong to the memcg with css_proc_iter, and hand
-> each one's leader to the callback as before. The memcg an OOM victim's
-> process belongs to can differ from the victim's own if the victim is an
-> exited leader, so look up memory.oom.group and report task_memcg through the
-> process's css.
-> 
-> On cgroup1, the threads of a process can be moved to different memcgs one by
-> one. The scans found such a process in its leader's memcg and now find it in
-> the memcg of the thread which was moved last. Neither is right for a process
-> which is spread over memcgs, and the memory is charged to the memcg of
-> mm->owner either way.
-> 
-> Signed-off-by: Tejun Heo <tj@kernel.org>
-> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> Cc: Oleg Nesterov <oleg@redhat.com>
-> Cc: Michal Hocko <mhocko@suse.com>
-> Cc: Johannes Weiner <hannes@cmpxchg.org>
-> Cc: Roman Gushchin <roman.gushchin@linux.dev>
-> Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> Cc: Muchun Song <muchun.song@linux.dev>
-> Cc: Andrew Morton <akpm@linux-foundation.org>
+> num_lanes is only compared to literal numbers 2, 4, or 8, or divided
+> by two to get the number of pairs.
+> Perhaps replace it by num_pairs or num_lanepairs?
 
-One question below otherwise:
+It is called lanes with PCIe, so let's keep that.
 
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+As for the rest, whatever was still applicable is applied, thanks !
 
-> ---
->  mm/memcontrol.c | 32 ++++++++++++++++++++------------
->  1 file changed, 20 insertions(+), 12 deletions(-)
-> 
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index a05d9a8baa1b..f510c8b0b97a 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -1429,13 +1429,13 @@ static void invalidate_reclaim_iterators(struct mem_cgroup *dead_memcg)
->  /**
->   * mem_cgroup_scan_tasks - iterate over tasks of a memory cgroup hierarchy
->   * @memcg: hierarchy root
-> - * @fn: function to call for each task
-> + * @fn: function to call for the leader of each process
->   * @arg: argument passed to @fn
->   *
-> - * This function iterates over tasks attached to @memcg or to any of its
-> - * descendants and calls @fn for each task. If @fn returns a non-zero
-> - * value, the function breaks the iteration loop. Otherwise, it will iterate
-> - * over all tasks and return 0.
-> + * This function iterates over the processes which belong to @memcg or to any of
-> + * its descendants and calls @fn for the leader of each. If @fn returns a
-> + * non-zero value, the function breaks the iteration loop. Otherwise, it will
-> + * iterate over all processes and return 0.
->   *
->   * This function must not be called for the root memory cgroup.
->   */
-> @@ -1448,16 +1448,21 @@ void mem_cgroup_scan_tasks(struct mem_cgroup *memcg,
->  	BUG_ON(mem_cgroup_is_root(memcg));
->  
->  	for_each_mem_cgroup_tree(iter, memcg) {
-> -		struct css_task_iter it;
-> +		struct css_proc_iter it;
-> +		struct signal_struct *sig;
->  		struct task_struct *task;
->  
-> -		css_task_iter_start(&iter->css, CSS_TASK_ITER_PROCS, &it);
-> -		while (!ret && (task = css_task_iter_next(&it))) {
-> -			ret = fn(task, arg);
-> +		css_proc_iter_start(&iter->css, 0, &it);
-> +		while (!ret && (sig = css_proc_iter_next(&it))) {
-> +			task = signal_get_leader(sig);
-> +			if (task) {
-> +				ret = fn(task, arg);
-> +				put_task_struct(task);
-> +			}
->  			/* Avoid potential softlockup warning */
->  			cond_resched();
->  		}
-> -		css_task_iter_end(&it);
-> +		css_proc_iter_end(&it);
->  		if (ret) {
->  			mem_cgroup_iter_break(memcg, iter);
->  			break;
-> @@ -1842,8 +1847,10 @@ void mem_cgroup_print_oom_context(const struct mem_cgroup *memcg,
->  	} else
->  		pr_cont(",global_oom");
->  	if (p) {
-> +		struct css_set *cset = signal_css_set(p->signal);
-> +
->  		pr_cont(",task_memcg=");
-> -		pr_cont_cgroup_path(task_cgroup(p, memory_cgrp_id));
-> +		pr_cont_cgroup_path(cset->subsys[memory_cgrp_id]->cgroup);
->  	}
->  	rcu_read_unlock();
->  }
-> @@ -2023,7 +2030,8 @@ struct mem_cgroup *mem_cgroup_get_oom_group(struct task_struct *victim,
->  
->  	rcu_read_lock();
->  
-> -	memcg = mem_cgroup_from_task(victim);
-> +	/* @victim's own cgroup is not its process's if it's an exited leader */
-> +	memcg = mem_cgroup_from_css(signal_css_set(victim->signal)->subsys[memory_cgrp_id]);
+[...]
 
-Any reason we are not changing mem_cgroup_from_task() to do this?
-
->  	if (mem_cgroup_is_root(memcg))
->  		goto out;
->  
-> -- 
-> 2.56.1
-> 
+-- 
+Best regards,
+Marek Vasut
