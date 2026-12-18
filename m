@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797596812;
-	b=PV04G4bjrBEeLczntfLy3MTft9wZ0WbhJI9jStzieV8mz3x/my46JsTVYEMQvnkpeQu3
-	 ag1kZDKzsK46wBoYfBTxUU0u4pnVOh32sEQqdFPB8AInXaU4p9yf+F14CY3W010gszfmj
-	 EyY+Aizir/l/QNuhOy3GwrcxwJrMu54J+rNUxgtiVdi+SP3lGcPyFDmkihimwtsU9et3n
-	 gx6cbPmBqlHep0G3TTuDmL+VwwinIsil8qHQpHUuLNbHXr/Bz0AOmMft/PnsBcLJ93Y+N
-	 Vg7U3ny+k9DBk1rsDgp42kKySBK9SGkzbaRHSSE/iIZpeMiDfl+oKJ3XFOCFv/eQM9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596812;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=A9ThKA3kA9Ygn/Plz9Qhm0CIl6Mwvgv9jUIgYzV8SlI=;
-	b=0RhDG9xNB4NzlxeASBioRjZNqkcQZGUNu99umUQCzLen3SWHRsxtMVIew9pLT0JF3MfP
-	 sF3IjfI8anx76V5dFJo+ooFIjoEXtWODZeiLvDx1GmP3xqwWcJlsBiz8kXP22/PJQNx/o
-	 S0nozVRyVBIPknGJJkClAUhhB8jiOBMLUgQm/s09bLrDOOPEmcfikbKFqsC+9RjwD0+C1
-	 dDbzjJwX1XhA/aZXldtbZPbEK45+qi5mQ9hFrTMf4HjHDiP90z9RCHrHBbvgUMEsqh3up
-	 V1EVNkhkjJnWJi+Y79gktLm3HJNWFaimvCFhyzwhdvyYYshypW0UydDY40GJICXUBdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=FYilSZcP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.52
-Received: from sender-of-o52.zoho.in (sender-of-o52.zoho.in [103.117.158.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797596831;
+	b=F/XpaGlbdjV5TeMVwHGaojf0X4nE9uy9a5jTIhDZbDtqngHiOK4IRvNNF5tYE6sbBVY1
+	 UanhkzWMtNpcqyq+vbdFas0TJJE/b6q+u8gTyuHA5fxldHekhN2JVKzv4b84yGY6XdJ2P
+	 R4EnmLB/3PekjBE1UrWGDabC7DRcQvKkB3mUTA2FcM0k4NzgXE9E2iLslxJdj/0YyTmAE
+	 4R0dguWLH1qjQ210woDa5HxtFYPxD5rlj2w0F/jBdC6NmRfW/EAWBw/FgD6TV8AMkuM85
+	 JTMH1r+Zwh6Zn0QKDK1BHYbVxKFAiBV0oeqct9SFCFV2iD/4Tuds/G8HBvnrZyf1Qiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596831;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=b683GlmvF3QcTxSmPjCVEbJQ3cKADAivNVSsUDuAmck=;
+	b=fGbQTRu7XiFsSyQ5falI/bxxg0P58URJUxuX/C6Yd+kF25ABRsp/dwgcYpbrui2xx8HO
+	 MKVKtcU8tuQ95bUq+mxEY8nsd7/wqoRLOgqHVbRPvSolItiQXrwpgMzXHCLZRjnnKSBTb
+	 08RzUPYvZYI8K3/SLPMcxbjAItfX3WNnn+VgK2XJFbgedIdCEvYwWKQKlQr+6csPYMYpK
+	 t0DOlsNTQuA3kmcrC8P7wIUOB1wBOaIoZNHdbZbg4IcEsDh2WRdM5wnZaGmW0p4yLatGE
+	 V9/YV6MvgDe9OuxyH9M9oNGvC9eF6Uqorg5fDyuo1ty3q2f2TykNMISYlyjdveQk6UA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jpNhPhvb;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0A960783E6;
-	Fri, 18 Dec 2026 12:26:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E0A960783E6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39115606C96D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:27:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39115606C96D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=FYilSZcP
-ARC-Seal: i=1; a=rsa-sha256; t=1797596746; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=CLHJ9ngsZwMC51IQo+xvJFSr9+Do7bVFNkJ1EDhr+WxYPldVLQkprws7tGwkp5S52a8NGmrzv6+uJGsLRWoYI5nIywmhXe1LMW6CXRGArWsoSR4FXRNsN5z1V9v5Ex/u0Lxh8f8zm6pn7uimrn4TDP42t8ICpRltORmye4oAeX8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797596746; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=A9ThKA3kA9Ygn/Plz9Qhm0CIl6Mwvgv9jUIgYzV8SlI=; 
-	b=DGSS9vgAIc9m3CEOJ3ClOxl4ZPDGWGVytwVcuKGpk28KuTaPSWIpIXjGaW451q8c/uAfc17HWCfTtbAXygns+eAJQqJGOdiN6LnqUPDmlvjzSfUQjqZooKGuWuNU3ekr1AE/IwwyAcf7xy/mfDR85XYqAp7fQrsIwtl+8sa7H7k=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=FYilSZcP3kZ0fPVxvx8IvaepqfqpMI2+bvM4HAi8AQUo0NIdiXajEUyGtyBTMGnaAS+1A3Rwct4xdGY659CpJUQp1747gcR459/dtpO0ppWzrZM6pl7/Ox3j5XQBQqI0zJnBEGen/xAXVqiTR1c7ulEmGWR1G34e9vx69C0PMx8=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=A9ThKA3kA9Ygn/Plz9Qhm0CIl6Mwvgv9jUIgYzV8SlI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797596744471901.2562926517315;
-	Fri, 18 Dec 2026 17:55:44 +0530 (IST)
-From: Aditya Choudhury <mail@inferno0230.in>
-Date: Fri, 18 Dec 2026 12:25:15 +0000
-Subject: [PATCH v3 18/23] dt-bindings: crypto: qcom-qce: Document the
- Camano crypto engine
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jpNhPhvb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797596831; x=1829132831;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=qeOOH9plMlJdj+FdmAXCaLiSxCcrGoyCBo15qw6Bes0=;
+  b=jpNhPhvb72Dayx4KqAN7+EvhKer/XH1aDW01HAWq7RDb0nfYtQHz723m
+   bbyljylqvT+gqQm689M86TV4pWNVijJoiKXdTc6Dd3J2BXpwPMk0bg9a6
+   ORuUl047e21R9t6bn4SgJ7CaWPkUd/zSGBEiE7zqfmhrUisqWKb5jL+Z1
+   3dAOdG8kC68tMddZAsUJ+9SM2Sxb4kjb5PMWdbhdDYWGA6FmEjsiV+Wly
+   Sdgt1UEqs67m+cPmZbipNk4FZYV4KrNrtm0ZvZ1nUOBod9fG7zTGPmZdH
+   QOWntBQYfqCAivXKYuxj201Thrz2eGLP+UnsYJIIZM5xw3pVlnJeJqP+A
+   Q==;
+X-CSE-ConnectionGUID: ZjC20NvEQxeuI1pQEjl9NA==
+X-CSE-MsgGUID: D3Oaxl+QShWDY2B0AgnZHQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="185260"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="185260"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:27:10 -0800
+X-CSE-ConnectionGUID: qZ7tEstRSpagb1nxj4OgQw==
+X-CSE-MsgGUID: gbtgsMS3TwC+If90hs2E2w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17885653"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:27:08 -0800
+Date: Fri, 18 Dec 2026 14:27:06 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <thomas.weissschuh@linutronix.de>
+Cc: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Andrew Morton <akpm@linux-foundation.org>, printk@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] lib/vsprintf: Correctly format negative timespec64
+ seconds
+Message-ID: <ayUmmvjo96-SwYdE@ashevche-desk.local>
+References: <20261218-vsprintf-negative-time64-v1-1-8f84ce18302b@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,67 +83,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-sm7550-soc-id-v1-v3-18-33971f121835@inferno0230.in>
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
- linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
- linux-mmc@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Aditya Choudhury <mail@inferno0230.in>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261218-vsprintf-negative-time64-v1-1-8f84ce18302b@linutronix.de>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Document the crypto engine on the Camano platform.
+On Fri, Dec 18, 2026 at 12:51:57PM +0100, Thomas Weißschuh wrote:
+> struct timespec64 can contain negative seconds. Currently these are
+> formatted as their unsigned underflow equivalent.
+> 
+> According to the documentation:
+>     The %ptSp is equivalent to %lld.%09ld for the content of the
+>     struct timespec64.
+> 
+> Fix the formatting to print signed values.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
----
- Documentation/devicetree/bindings/crypto/qcom-qce.yaml | 1 +
- 1 file changed, 1 insertion(+)
+Or maybe just fix a documentation? Do we have real life examples of something
+went wrong so far?
 
-diff --git a/Documentation/devicetree/bindings/crypto/qcom-qce.yaml b/Documentation/devicetree/bindings/crypto/qcom-qce.yaml
-index 5a653757ee75..0fc467bd3e39 100644
---- a/Documentation/devicetree/bindings/crypto/qcom-qce.yaml
-+++ b/Documentation/devicetree/bindings/crypto/qcom-qce.yaml
-@@ -45,6 +45,7 @@ properties:
- 
-       - items:
-           - enum:
-+              - qcom,camano-qce
-               - qcom,eliza-qce
-               - qcom,glymur-qce
-               - qcom,kaanapali-qce
+> Also add a test.
+
+...
+
+>  	test("2019-01-04T15:32:23.011235813", "%ptS", &ts);
+>  	test("1546615943.011235813", "%ptSp", &ts);
+
+Needs a comment here to make sure that the below tests are all for negative
+time.
+
+> +	ts.tv_sec *= -1;
+> +
+> +	test("-1546615943.011235813", "%ptSp", &ts);
+>  }
+
+...
+
+> +	static const struct printf_spec default_dec_sign_spec = {
+> +		.base = 10,
+> +		.precision = -1,
+> +		.flags = SIGN,
+> +	};
+
+Isn't it the same as default_signed_dec_spec?
 
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
