@@ -1,79 +1,152 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.227.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589340;
-	b=LOx1SCrUHoydoRfOMeOya5Wus87SiIJqVmYpku0fOiy1cL1Tr4vHl/dMLSMGvfsgYFdB
-	 SLOlweYCKXeBOB5QcC4CyVTMWq/pdnj462OhhJ7WO20EocxhqKRFDNoypRR25K5JMG7ED
-	 91dOm+s+DgcofXPfHfxeqKDfhqbUQav5pAz1U+RtG5lji9wepjFBvf5UW4ea6ees15fyh
-	 riFm34+89VBiskl0Kz3BgfDNVMDJNu3xOPE04JUbEjhbwRSxbT1z03TwBNpa8y/N2f0QM
-	 TXJmRbAl6M2cvq9zmX39f2VF8tWDb3cFScOFJ2cWoBm1ZTBgkn1hs1xlAs+O6x8ag2A==
+	t=1797589357;
+	b=qiVjRVITSfuphSmsvobdwQOl7NkmMnoskQgDHW5VxRUs281Uy6urJDu1vsgaK6SYuzN2
+	 EIMsTx6bObebyE5Vv8omUivsGhvJZcirxy0bNy6hHU978cqSR4ZCqNhSTQ3cgueXJFmc7
+	 ssGUgMFXdQHLai7nEANcLYE/Br8nchYFuclC3ILTVnX0fSK+3T9Hbv70bXZJdqFFxSLOj
+	 7ltSPM38Czc+3VgRJtimdScCjZqSkpDF/8RaM325tnsKiviqeuEmfI4QW4HTUkrPqpF7r
+	 PFsN+JW6NMjrvTw/OaWdbIqLrHrVBQAFcN1eZAck1YxCzFlY2PO/b8L7D/AYFSe+VKA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589340;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=IKu7TxCJUeJMHPyqJ+XoWntHs9h/bQ0ito4juQqulFA=;
-	b=eIQfPyp7MG12O9lik6tK2egptrEKEAZ63YjNcjMB+QC/lp1VdPE5prjTArltaWmqVYQr
-	 Jf2GovYa/3Julxnyoikekgvx5YWqfRGhQZ5gVVsb66xiHotq9uUcXUl7jVmIycc/I4qmG
-	 oMQXFJzu+J0jGABfvYS1PCeWVvawT1Dmmu+4RDZiPoW6HcgiuyrFgk8uM7SdLmhWOCIe2
-	 UcFNdvraXe9MqXJ0EL3A7/m+N2fe+/Hw4fHNfHstmhg8WIIUtuRuy7Eu0m6WLkuEHbVNd
-	 6MwVXzJRT0gdvu5q7shV7xgQYq+sRF4IfXQaSLNKAi9ukz2R72q37p5H14OeQ/Q+sgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589357;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=I/N8xCC5U5j78CfdF727R007IapNfC3zilASMruf6WA=;
+	b=Y01ncTXhZhd2zEGXFSLJtG5b4nUfo8N54NTnDj4lwV5FSAzOQZA/9QUaRv/RN4hpFDUG
+	 LooKGTVIzIR7dRmVlmPP3Uvzx57kcNLFm6ogOPKfapEdg4UPoy33SmTNv9K62U0iw0YKd
+	 PIow3h9u7VlHDUyN68XdoyZUpoC28G78rT/vN7/lMgR7o7OZwvnAbsUMMLRbSGLt/4/gf
+	 zbksXbO+lL2BCgL9afM9cYI/gZijHq5xGl/Tcz8HLj0fAOIYKIu1vxMmw/ArKf5SSobOp
+	 yfI8vHkeIiMJbmKO3Fs6shlZcWJuFieqFMUFBG4QB3HwcRhcIB2hZo43Djke0etrd3A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSghAEK9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=siliconsignals.io;
+	spf=pass smtp.mailfrom=siliconsignals.io;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.227.131
+Received: from MA0PR01CU009.outbound.protection.outlook.com (mail-southindiaazon11020131.outbound.protection.outlook.com [52.101.227.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D34606A32D;
-	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSghAEK9
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797589340;
-	b=C6bZQIsxoMdbVxsgPS/MZ+3Dm3QyDKokOLw7dalJuDbeWB8v/OPcOkEgZPO6FQGcL/U5
-	 ipSWnY+mEAhGXjQtU8Wwi/Upd/54kwEt7kfGASADeWuPIz25eV8RRvR0x/8AAQvvPD6/T
-	 INWiteVrnE8/oiK7SCLBVRMjJwbwUfgzIS1kHiDdJlqmXXoBalqeZtwA4SsigYCboJAOQ
-	 4YhNU1KQY3NA4jw5X1JdEXEzAZ9vNDGCS3wfVum2CS2V+5rV13xzo6ETiHinY5xuDoB85
-	 efjEc6QWlWPMsb88EOVD++5RMtg3iJ4j1yii0bO47b2CA4ttkSGC/qAb2HaHqNwj/bw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797589340;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=IKu7TxCJUeJMHPyqJ+XoWntHs9h/bQ0ito4juQqulFA=;
-	b=jVBJNNQ4l53oJuTA3/MpnaYn54l1tTSRq7rnCruEQepseJuxsEBK99mxtFHkkSoU0Erh
-	 p/yqr06e93L7sh8MvibIPBYwCLb9RHI+vCxD2jMPnThpBsqh3aYYg+BCuYwCoSWwx9iHT
-	 0M/dmvd9zzYOIJVHUyFtTJmP/ga5A2MgdbF0xCzV9XxWfbDNTnpbAUyZA7NkOpYxHdYJ0
-	 ULYLvWLz6PE8W/tjT34pGZHmph55P/Ke7L5phKTYZUTucL7HkrvWU7LImgLYT2qcEhKb4
-	 XEuaQELi+pRAgWSqUcSJIbX2uIRB996tPIYicvtvKHwr6i6QyVY34tCCpA+H23AMlvQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DB0D81F000D9;
-	Fri, 18 Dec 2026 10:22:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589340;
-	bh=IKu7TxCJUeJMHPyqJ+XoWntHs9h/bQ0ito4juQqulFA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=kSghAEK9ATWKb/3K7kbVnyUBwLX3AkkhjqpmMARGMY3BWSn3sG2mdvvSrUFQS3D1J
-	 JYD7ExBg4DFZZRQWwaaTydWB5SvdmSeZgQ1w7+R2kgxnSKDEPELLgaQ8YLDKQh+We7
-	 I5T0wBddTbmdRqvnt8pL8AUZ2UgYfIahTX4D5AzCR3ne+Cf/eN8+/VrJEKzXR3eEXI
-	 l511kHwBYl7Rwj60bz9/7/DSii1Rz+5zhE3MAAUDqKk98hFWbAFhm/2cPr6NLNIfs2
-	 Z5F5i0ACwYkq2B5wbUwOlVVVbhuprYqaL8oGgwSdgDLtPuQYsTSd8mHkmV3r3uTedK
-	 gjQs37ILclNgA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6C0DC5522F;
-	Fri, 18 Dec 2026 10:22:19 +0000 (UTC)
-From: Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>
-Subject: [PATCH v3 0/3] regulator: Add Maxim MAX17135 E-paper PMIC driver
-Date: Fri, 18 Dec 2026 11:22:02 +0100
-Message-Id: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FAA5606A32D;
+	Fri, 18 Dec 2026 10:22:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FAA5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=siliconsignals.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siliconsignals.io
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wpuzeAKKFdtYOuyWa3TC+qaaBPDXeZrXfzv76gTwqa+qrrGBWyAifSi02bkxm5+Qm7FhE6tpin2Si9GeAuyNXNeK41QVH+yXVDyalE4P+NvChFwgTxBqM5Z7apnK1vNeeXyuATwRLraPtl+lxr2D5nXZicgMSibiznyK1xNy3MW0WEPhbil1xDHywV30TgU3Q/LSRrZRznEzcDYvn8oTpvI44Y0Ksijr8W3jxi0yfFthUotJvi9pG/fc2jSGWVSFuKDA5RyztxnJzUhOwICaxZ+SYSClAbdrJm2dA9IRrKFo4heSynyeg1RFiJr65fibGjp5gb1SOS6KnYsb2hHLIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=I/N8xCC5U5j78CfdF727R007IapNfC3zilASMruf6WA=;
+ b=zLAs/oo9MXWzYIGSZyeiV1G6WKd6ve0JZsYoiA4NseSg55xUKzw70jwaqCCG7gZ5OaqzllBQo+oe/Wnjn75Ymy5YBA4xnDrX2odjlZ3Za05d5tzgpfxegXSzp3P4Nj3jUcjLfML8EgDsX44zx9W8kNfxioEKA9xt/6ua6ywSqLX1GYBVbEqzqcpjhKQhPaB0f78g3PxpSzwC679SOK47KIbfhCvNHE9B5Tth7ld3IzCDuJZGrjjl0dM/Jf5iypyKY/tKxBra3AAmFVoM5w3w4FaNJiSm5B/ONWk3I/GZZRb4obLnUQu5fKQsfYvz0eUCRIt8SBEMWDuXuS82GOiIpg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=siliconsignals.io; dmarc=pass action=none
+ header.from=siliconsignals.io; dkim=pass header.d=siliconsignals.io; arc=none
+Received: from PNWP287MB5428.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:320::14)
+ by MA5P287MB4500.INDP287.PROD.OUTLOOK.COM (2603:1096:a01:193::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 10:22:33 +0000
+Received: from PNWP287MB5428.INDP287.PROD.OUTLOOK.COM
+ ([fe80::13c8:b6b8:e4e6:ddf3]) by PNWP287MB5428.INDP287.PROD.OUTLOOK.COM
+ ([fe80::13c8:b6b8:e4e6:ddf3%5]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 10:22:32 +0000
+From: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+CC: "sakari.ailus@linux.intel.com" <sakari.ailus@linux.intel.com>, Tarang
+ Raval <tarang.raval@siliconsignals.io>, "krzk+dt@kernel.org"
+	<krzk+dt@kernel.org>, Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>,
+	Himanshu Bhavani <himanshu.bhavani@siliconsignals.io>, Mauro Carvalho Chehab
+	<mchehab@kernel.org>, Rob Herring <robh@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>, Vladimir
+ Zapolskiy <vladimir.zapolskiy@linaro.org>, Hans de Goede
+	<johannes.goede@oss.qualcomm.com>, Cosmin Tanislav <demonsingur@gmail.com>,
+	Kate Hsuan <hpa@redhat.com>, Hermes Wu <Hermes.wu@ite.com.tw>, Walter Werner
+ Schneider <contact@schnwalter.eu>, Bartosz Golaszewski
+	<bartosz.golaszewski@oss.qualcomm.com>, "jai.luthra"
+	<jai.luthra@ideasonboard.com>, Miguel Vadillo <miguel.vadillo@intel.com>,
+	"linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 1/2] dt-bindings: media: i2c: Merge os05e10 into
+ os05b10 bindings
+Thread-Topic: [PATCH v3 1/2] dt-bindings: media: i2c: Merge os05e10 into
+ os05b10 bindings
+Thread-Index: AQHdi7kFIa7PkN8izkiTqgzY6BGuNLdiWg2AgABBiTk=
+Date: Fri, 18 Dec 2026 10:22:32 +0000
+Message-ID:
+ <PNWP287MB5428E7B1FD7DDA561228122BF25C2@PNWP287MB5428.INDP287.PROD.OUTLOOK.COM>
+References: <20261214105015.77205-1-bhavin.sharma@siliconsignals.io>
+ <20261214105015.77205-2-bhavin.sharma@siliconsignals.io>
+ <20261218-esoteric-adept-degu-ea277f@quoll>
+In-Reply-To: <20261218-esoteric-adept-degu-ea277f@quoll>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=siliconsignals.io;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PNWP287MB5428:EE_|MA5P287MB4500:EE_
+x-ms-office365-filtering-correlation-id: 4005b76f-5a49-4219-b6ef-08df5cf0d3bb
+x-ld-processed: 7ec5089e-a433-4bd1-a638-82ee62e21d37,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|38070700021|10067099003|261021121427099003|261022075727099003|261021123027099003|261026121527099003|261102123227099003|261009223027099003|56012099006|4143699003;
+x-microsoft-antispam-message-info:
+ Ie8k8/4FDwJTxCMSyxr+hk38+vinIIyv7NiDrNxp6+B4JUbYKwmijfRYceMEft7VANzk+rv0ZmoUlNjNBSTvInfvFfLLl+rYoSgcu9m572SlIrbiZWXbubURhiMmKw2Vv4TJOBVj66dr/U48emutPdiiC2RKim4DX30t7nEMDNHaR1aqesuFLqwnbsmvxfT0zBVV7bmkjeyUl+by0D0k2CyTZQywyzUtVMGj0lzMkjWhNKEsvu6g+liybgEqsYTaJqOepWMOWhlLrmVACemfC5uRU5nfgbS+l9ctYRwRv5Ud4OIxN6ipSFbNOAUBQLk12EC2ta/tj/DHrAwxFJDxPCvr1n3cbYEPTlLzR9errOeYZk4o0lIBLB3PT+uNLlqmPA5IvJT1YcKlHIoN07jb/Ck7tI6errdwdLBgaRHicPAxmK2fNSs0TiJWRuRJfUD9pnlm5InALvHoNDLAFj8pSU08zljXJ1WOgIYjP0ColgO1lnRxPB7hHWk7CJlQc/FDmqSkvofwcwZEiBVZWTNlNvDW8lAQbXAoP9fOM5eiQJEGbNEI/SvJZWjqU2QLbwMT+tWwUaL/IIacNA6Xyf0RlHnLFaj/Yi4D0h1/XqFPqmuuK9MzT3loPxWHU7H+3AzU6PB7NrAeZBwCJjc8IQsrHrEaoen2tPAtDl0Z8NbMn6M=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PNWP287MB5428.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(38070700021)(10067099003)(261021121427099003)(261022075727099003)(261021123027099003)(261026121527099003)(261102123227099003)(261009223027099003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?4+MyPsVmtRm/JTTjhFTMVLrG/2VCCmoszkdQp1L1UrgQ2D1wQs0D2AKZXX?=
+ =?iso-8859-1?Q?7oGyYIzK2w8E8j3HovhksSHQbieb5XFOFST4BsU5rZ71zcW0YW2EJZXOMy?=
+ =?iso-8859-1?Q?QjYa7B2wsEaYc/qRHSa0jYid86uoDRZuHWbomUY8zsDE3kBRN9gtHY9itb?=
+ =?iso-8859-1?Q?tkame8cdWBLKkFDLVRMiJdgltgkCq8svaI/6/nPJ3u3KKv/6Z/o0ccMEyp?=
+ =?iso-8859-1?Q?nOKEIFmD/Ztwh4sh+6J9v7Tu/1qOy6VEBtcMI2seSlyfiFNNqXq81rgyR8?=
+ =?iso-8859-1?Q?FgzMPUoz/5GPduA7DkKr8x0UdSxKCaL8WgpibaiiylVaLHS/szXdSsZn0O?=
+ =?iso-8859-1?Q?hAS/Z92qyn7ZubitmsDeeB0xjZJUbc6bWaz+JszjPbyF26GJRlLAuoX5CA?=
+ =?iso-8859-1?Q?0YV9aIQuo5IBbPxrb8gf/2dS9/rqLn19i8aUvKP0puXdE4pjR+ST7L4+W3?=
+ =?iso-8859-1?Q?8gojsWcXKkHdxk//Qp4aJuvwN9ZQ3gB34GUAMc/2hPslYatpYqelorLdrQ?=
+ =?iso-8859-1?Q?6o7LsLE0XGyd7Pfd2vMyHeilLYusJqkaE2sPXpQlNV3LDbmEjtD2ucgvuH?=
+ =?iso-8859-1?Q?vk++LKbB81L4mbH6DAmchCRyGtCPgZvQ+cp8PSS20DjTcpAjVMOEK6Kb0a?=
+ =?iso-8859-1?Q?nH10SWzcngNrHzgaGxNUCudNghAOyZo0AqBx7iWIc0x7WXCAYuQgwVWc6u?=
+ =?iso-8859-1?Q?9Q5ZqSVggEC+BQEjWlw0YarO6bzTH+V5/E3OCHXIohgyDakGWuvqljyezE?=
+ =?iso-8859-1?Q?YDwtP5tQNaiwZOyz5lf1zjAOY37NG38gjSh5AnJXyL1hDF64EbQMRYPEuu?=
+ =?iso-8859-1?Q?htkI1AMdo/yqiIHEUEY9xNEcz2tpy28kK4b+KT4zm80ygnmu8Em2/YbeXa?=
+ =?iso-8859-1?Q?2SQLUUoRlPQxwfieAln/WYml5uaEx4NWLj7oB14GhCclHUoAxE0hGpj3jX?=
+ =?iso-8859-1?Q?23R8otvQ0Q3Ivs9OZtMe05hA0BmLxF/ss2IlMZVAth7+hVJdbykkVxPOfD?=
+ =?iso-8859-1?Q?LV/rUqlxvH8hDdPs+A/a1s01deGIedtVeLcm3VS0705WWxQzW2V75a03aJ?=
+ =?iso-8859-1?Q?HGuoa3uOVL2wlZsZ6uMj9ii4w1VdsKBtCPy5VZpitKyCWDI28jQaC1nJlI?=
+ =?iso-8859-1?Q?4vmwd2Gv0YYJKCnYTE/m+JG8YI/+ekfjN+hXtwRhuVUHUuHEi6DClIhSjD?=
+ =?iso-8859-1?Q?JUbOTK/QuHsdoTJetep9MnrqA335J60yI1lt+hUhdF/6baK09SwqzYyjND?=
+ =?iso-8859-1?Q?8QgCbu9Nq/2mlTc2rX/7FQCFbVJINA92EnJDVthyPEFbvgh6FjtrFucB4c?=
+ =?iso-8859-1?Q?LpawrI10qnx5sDGfNsyDQEsHCe3+w/vtqUxF9qoaVNFeTO9rpt9Sl6CsW0?=
+ =?iso-8859-1?Q?nCUFFEvZ2l44uSaEl/jfAiNldhH6a0LtZ9R3ab4Teapmyxi7QXvi1R0E0k?=
+ =?iso-8859-1?Q?qlZWak2j6Hu98DgQov6MnMxdOtppWn4e+Wr4VM428nJXtlLGT6U9wmmYAM?=
+ =?iso-8859-1?Q?JpvpyZcp/QvP2AbSKNFofsha7bB982ut0Ra9TS+LAiy56FWxLkQSKHmxr1?=
+ =?iso-8859-1?Q?3MD3xovz/XHaSzhtCQJZKdMXcY8daa5+sHClHMhFe7ho5Dr+m+RSihnMMm?=
+ =?iso-8859-1?Q?BCfDCzEeUxd7X+21e4F22Ian7nxkIawrzJQ0ywM30OpW7x5O0S8YR94WMW?=
+ =?iso-8859-1?Q?9+mkd74Pd63dRS0VH0pAMledXM81Jo6Fy5QIS/5X7Smz208WkTWGjcg6+y?=
+ =?iso-8859-1?Q?DR4ierE/uZHH18HHf1ByxfWwObAx1nDb8IZafSajecGz8zFtg9piAR5Gk3?=
+ =?iso-8859-1?Q?kVlKhHIbBg=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,129 +156,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAEoJJWsC/22NzQ6DIBAGX8VwLg2giPbU92h64GdVmioNWGJjf
- PeCvXjoZZNJZr5dUQBvIaBLsSIP0QbrpgTlqUB6kFMP2JrEiBFW03TwKBcqaMkxgVarSnDWNR1
- K+stDZ5d96nb/cXirB+g599kYbJid/+y/Is3en9lIMcEKJNRKEMMFv/ajtM+zdiPKs5Edw/YQs
- hQ2pRamAlIZJY/htm1fb2wZnusAAAA=
-X-Change-ID: 20261202-max17135-0e9cb4752f8f
-To: Michiel van Beers <michielvanbeers@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
- Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589338; l=4796;
- i=michielvanbeers@gmail.com; s=20261107; h=from:subject:message-id;
- bh=oLywWkGSU/qF6PnhsxHooGA6nM7zaJn8Hrap3jF37vg=;
- b=FwbFWUwrSE7rJ72+3ryfWBwNkZh0Mm84Y4O020tUFO6uQKKR831EaksfJcdzOhuzlFqD6XspS
- vmZYJNCvTH6D71quRO3hAvYj7JyFAUZuHqby2RgvFij3pQXVCq6lMQg
-X-Developer-Key: i=michielvanbeers@gmail.com; a=ed25519;
- pk=C+lOje7u3+2x3o2NLMXrwz2veP2++eXfIi9MtYsUo4k=
-X-Endpoint-Received: by B4 Relay for michielvanbeers@gmail.com/20261107
- with auth_id=1444
-X-Original-From: Michiel van Beers <michielvanbeers@gmail.com>
-Reply-To: michielvanbeers@gmail.com
+X-OriginatorOrg: siliconsignals.io
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PNWP287MB5428.INDP287.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4005b76f-5a49-4219-b6ef-08df5cf0d3bb
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 10:22:32.3804
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 7ec5089e-a433-4bd1-a638-82ee62e21d37
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 1xpiqbZp/k5uSo9V+tjOqdGQlB2ZuwWA9i7tP+PEU3A81mMWg8BlnQzKXG1Gp2GPXhHNqN9DVz2c0BLbhnYSg0SBI9JORauZ0eBp6sYZLlE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA5P287MB4500
 
-This series adds support for the Maxim MAX17135, a power management IC
-for E-paper displays. It provides the source and gate driver rails, a
-VCOM amplifier and a temperature sensor. My use case is the Onyx Boox
-Leaf e-reader (SDM636). The board devicetree is not upstream yet.
-
-The layout follows the TPS65185, FP9931 and SY7636A drivers. Patch 1
-adds the binding, patch 2 the regulator driver and patch 3 the hwmon
-driver, which needs the header that patch 2 adds.
-
-The chip keeps VCOM and the sequencing delays in a non-volatile memory
-that survives only a few writes. The driver never writes it; both are
-only set through the volatile registers.
-
-Testing:
-- Onyx Boox Leaf, 7.2.y kernel (sdm660-mainline) with this series and
-  two local patches: devm_kzalloc() instead of devm_kzalloc_obj(), which
-  7.2 lacks, and a board specific supply and preset check. 14 display
-  updates, one of them after a suspend to idle and resume, all drew
-  correctly. The die temperature reads 22.5 to 25.5 degrees C.
-  With the v2 change: two more display updates, one of them after a
-  suspend to idle and resume, drew correctly, and VCOM kept its value.
-  With the v3 changes: 13 more display updates, one of them after a
-  suspend to idle and resume, drew correctly, and the registers read
-  the same as with v2.
-- dt_binding_check, arm64 build with W=1 and sparse, x86_64 build with
-  W=1 and CONFIG_OF disabled, htmldocs: no warnings.
-
-Not tested, as this board does not use them: switching with the EN and
-CEN GPIOs, an active-low power good GPIO, and setting VCOM and the
-delays from the devicetree. The board keeps the chip powered in suspend,
-so restoring the registers after a power loss is not tested either, nor
-is hibernation. The power good timeout and fault paths did not trigger.
-
-AI disclosure: I prepared this series with Claude Code (Anthropic,
-Claude Fable 5.2). It drafted the binding, the drivers and the commit
-messages from the datasheet and my requirements. The builds and tests
-above were run under my supervision; I checked the display in the
-hardware tests, reviewed every line, and take responsibility for the
-patches.
-
----
-Changes in v3:
-- Patch 1: separate vin-supply (IN) and vinn-supply (INN), and require
-  vdd-supply. Dropped Rob's Reviewed-by because of this change.
-- Patch 1: describe each sequencing delay.
-- Patch 2: leave EN and CEN as found at probe, and no longer switch the
-  rails off on unbind and at shutdown.
-- Patch 2: add a register cache. On resume, restore the registers and
-  the enables if the chip lost power, also after hibernation.
-- Patch 2: drop the VCOM calibration check; warn at probe instead.
-- Patch 2: do not report a power good timeout when the interrupt is
-  late, and follow the polarity of the power good GPIO.
-- Patch 2: switching off clears both the GPIO and the register bit.
-- Patch 2: clear the shutdown bit at probe.
-- Patch 2: only use single register transfers.
-- Patch 2: depend on GPIOLIB || COMPILE_TEST.
-- Patch 2: C++ style header comment.
-- Link to v2: https://patch.msgid.link/20261209-max17135-v2-0-83c7d4e04dba@gmail.com
-
-Changes in v2:
-- Patch 2: a voltage that the regulator core applies at registration no
-  longer counts as a chosen VCOM. The core does this when the chip's
-  value is outside a devicetree range. Whether the chip is calibrated is
-  now read once, before the regulator is registered. Reported by
-  sashiko-bot.
-- Patch 2: always restore DVR on resume.
-- Patch 1: collected Reviewed-by from Rob Herring.
-- Patch 3: collected Acked-by from Guenter Roeck.
-- Link to v1: https://patch.msgid.link/20261202-max17135-v1-0-beae6b70d575@gmail.com
-
----
-Michiel van Beers (3):
-      regulator: dt-bindings: Add Maxim MAX17135
-      regulator: Add Maxim MAX17135 driver
-      hwmon: Add Maxim MAX17135 temperature sensor driver
-
- .../bindings/regulator/maxim,max17135.yaml         | 173 +++++
- Documentation/hwmon/index.rst                      |   1 +
- Documentation/hwmon/max17135.rst                   |  37 ++
- MAINTAINERS                                        |  10 +
- drivers/hwmon/Kconfig                              |  11 +
- drivers/hwmon/Makefile                             |   1 +
- drivers/hwmon/max17135-hwmon.c                     | 135 ++++
- drivers/regulator/Kconfig                          |  15 +
- drivers/regulator/Makefile                         |   1 +
- drivers/regulator/max17135.c                       | 714 +++++++++++++++++++++
- include/linux/regulator/max17135.h                 |  18 +
- 11 files changed, 1116 insertions(+)
----
-base-commit: b19c571ddc0aa041ffc10e6f655e12c82fe3aff3
-change-id: 20261202-max17135-0e9cb4752f8f
-
-Best regards,
---  
-Michiel van Beers <michielvanbeers@gmail.com>
-
-
+Hi Krzysztof,=0A=
+ =0A=
+>On Mon, Dec 14, 2026 at 04:20:08PM +0530, Bhavin Sharma wrote:=0A=
+>> From: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>=0A=
+>>=0A=
+>> OS05E10 and OS05B10 share the same Device Tree binding=0A=
+>> requirements and property structure.=0A=
+>=0A=
+>So maybe they are compatible?=0A=
+ =0A=
+They are not compatible, the register settings differs ,Only the DT=0A=
+properties are identical. I will add this to the commit message and=0A=
+fix the subject in the next version.=0A=
+ =0A=
+>=0A=
+>>=0A=
+>> Signed-off-by: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>=0A=
+>> Signed-off-by: Bhavin Sharma <bhavin.sharma@siliconsignals.io>=0A=
+>> ---=0A=
+>>  .../devicetree/bindings/media/i2c/ovti,os05b10.yaml | 13 ++++++++-----=
+=0A=
+>>  1 file changed, 8 insertions(+), 5 deletions(-)=0A=
+>>=0A=
+>=0A=
+>A nit, subject: drop second/last, redundant "bindings". The=0A=
+>"dt-bindings" prefix is already stating that these are bindings.=0A=
+>See also:=0A=
+>https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/=
+bindings/submitting-patches.rst#L23=0A=
+>=0A=
+>Best regards,=0A=
+>Krzysztof=0A=
+ =0A=
+Best Regards,=0A=
+Bhavin=
