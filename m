@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581994;
-	b=qZ3AaN7i1A+BNiWxd7b2qHR4Vn1urnybxR2lGi6Cw68vvnIPux0HVfNzwzWEQ/akVP1e
-	 2IGUtQPY8ymvWmVLKmX7bNLYacCWRFc4qzYhZWfA8kr7aPGbzu4cLdeGAw+TDcehX4VFo
-	 SGeX3h2Hng0wnywvI9bdKlPl7TRIytdCMhYhiK5rHvKv1av2MCbjqcXU26HSYocQjWpVF
-	 UHOyvdslpldltiaSyw5Yy0E8/IWe3FRvKDj1HoJaJlWItdwo1i1TJDc44RcibKrZ5hqZj
-	 kerH/HmBdbqFcMv1aQgC+LFgzlg9rIkf/n1UCKy/afAT3M0MPvotvXt08k/fLn+Fgvw==
+	t=1797582000;
+	b=GxoyBHEuSiH6U04G1GUWqjIfs/X3rlUP48f5jlwf9zkVrygsP3KLl632BKHVWlcOt2Za
+	 fwB+qJJ9WD6g8hchaHIQFPcRLoYJUqOTUrrPDcAFyxhAczgmVKXnvR7cO/rmJgNSn7+Ah
+	 TsuMrNv3TUbkVnsGxlBBKkuHRt13KB324i7ZLV603/HbLDyiWCMWV6gePiQTh2057JGGx
+	 9me4eX7uATW59EzeN8Wji30nt2xwfsQhauMqe/Dn6OPufn2/f58rPdSakMH4Fd8H9nzAc
+	 xbdmsGMe0JMZxiWhTROYIKZTM0I98UsQEVQaYGVKL/9r28HwypYEuyGqPiHTVb2bFBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581994;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=V1MlxlPSAkn+gJwIo94O78K9GM3KpakAr0pqviXVZlw=;
-	b=p2mmZJ4Km+TgeBVTPwr2q3qBZVSYIvtxbSx6a8kn9H5GUj1amsj7SUOcE5x/PQK2fuxS
-	 DdCQdjjnPyDwbeEr1MgKCuip3mQFA6H0Ae1fg4o/4aa8uUKDBua7IOOe4zylKPh2fZ3Zl
-	 gibkR6MsAwDKrpExsBwvrj72KiBQRfJMNNdcx29K3chLqHIhK4zfOD2o9VeotYGINXlCe
-	 h4Wkzq/e7yKxvi3SfqiPSap3flc93w17cfyiUcvZNi6X5nEtCUf6pu5Rz3y/ywRgZdDyz
-	 MXy8ec2Nbuhdh1CvQGyAeLp4bS57U/Y4D48rMFDp3ETwYNE4utE4TuiXehqbjJeJvZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582000;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4avm5vT8/b9LqKluWdmkODjvQEeL53wrk/k/9cMCSPk=;
+	b=H6KYgTtyzzU3FEWlcpW6zlNrF9EqRxU0KHlByMF5FRS+MM4zLUbTLJT4wTE4dPZZ8l+q
+	 uT9+dqq5+UnSGFpv2IxLU6PwMnFls4k6wjA+noSYDD03pdJk8O68iUG8mFCKLvvCvnXu3
+	 /I/9nhDjCA8ZZ2SjApHQy/Fhxvm/dEy55D/jtPVmtkVxqUwSReYhJandDhG+ZelE7M0o6
+	 ofII9wiOtwA8r8pr42WWxI/DMGV6QtABrJyJTrU9wu/Ee0/ia9sfYV97tRNVA+s658Yoq
+	 YFnkxRvM+7A5W3m2UehR5w/R468+vRYOvs1JkRbIU1WfFJdkSj5cJAHDHnnTFHv0qVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q0dWH5Vu;
+	arc=none smtp.remote-ip=79.135.106.118
+Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7576606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:19:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7576606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-851f720d7afso1369155a34.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:19:53 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797581993; x=1798186793;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V1MlxlPSAkn+gJwIo94O78K9GM3KpakAr0pqviXVZlw=;
-        b=RzU9qsk7Er8s0RzhFLtbCEHJr8jJfWwdAYTlmPuzXqhGc8tdHTsDVoTovvFOwWirjF
-         8BHNOmWpq44Rgm5Y7cGUOB4TiIGvPb0W1TtrwpAF4rS7b8WOSvQqARJppXUxvPD6XxoH
-         PExuXu/4hhe65Iv1x7gCn1ljt6IYDbOgRVf5UG6d998sLVgNXjOx/cc0FlsPX0BN4lBC
-         VP9eYAOTMvdAIp5R0nHt4Wkcx197oeTnMQ3JqNEd6uVJJ9hkwjuaj17z5+UwmfjqdqSK
-         FBKwOqYNsAQW221XMsdp3X/GQPC8t6lNxB9EVqDT/6uTB8SfbaB3MlkJVr90I0MKl8r5
-         KEvw==
-X-Forwarded-Encrypted: i=1; AL+hErEfIBlHWuLTnltMxjhfKtB+3YDe9ZnQQs+OctXmJOWI5pVqGJH5AEXrS/pqC0GGyRrt5/iGRjT86QNRgYk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQ5DSMaZblRTzHL7rvOylA9RZug/JQCKeVVWCkTfyPsnfKNV24
-	arO9Zd8559Gm6MSMTFgdNlVSO/qIeiZrm9vSPNYf5NXHnUT/NGgJFDLJ9PAuAiTr2IyU9Yr3f+j
-	/zyA3J00el0InbUPOM0SrbhSmMjjGahFwBIafx4F6ccjbSKRMfRCxa04mDBg=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD38606A687
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:19:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BD38606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q0dWH5Vu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797581997; x=1797841197;
+	bh=4avm5vT8/b9LqKluWdmkODjvQEeL53wrk/k/9cMCSPk=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Q0dWH5VuUDx1BqVFaMAzCKQ7LA+n4Jmh1pfxid0VG5rNbJMYeB1TnwwGKFVOu+2j3
+	 QekjlHbi6J7hf+uqn7/bKW8+P09XT0Y/nkXosbH9h24H6uZEayunZB93cyWPy//Q3Z
+	 hfRXnrLfxNaJQ+kdxkUJ9+nwqt2zdBb27AcFkLW2uf1Tqv5Lv5CXE9sOq3uq4LW5x1
+	 rHs4qIJBzoV2KLyPmuTA/T+yymPVN8b8N1CbfDT44F5+lRsnWl5VVWqxhNZb4Iw0FA
+	 n/GtR6cpOJQqdPOeKRH43PzZtmx53NWL1cQmSZCHMpNk4YW+PeBzTl/JQBpRdRwyV0
+	 3yAWxIGqd46mQ==
+Date: Fri, 18 Dec 2026 08:19:52 +0000
+To: jimmie.lin@gmail.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH 5/6] arm64: dts: mediatek: add MT6835 SoC
+Message-ID: <16euj0M1XzkXdYNR4t6ozjX0xtlSXQLDYELFZj3JOQKjkNddw2SOk_KIL6Fd8j_kv4X_obPuDderOLUXFsmsQJS5Cle03Raaq60CdSpr4j0=@protonmail.com>
+In-Reply-To: <20261218-b4-mt6835-minimal-v1-5-3020a777e8e6@gmail.com>
+References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com> <20261218-b4-mt6835-minimal-v1-5-3020a777e8e6@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: ff44c113c9b045b83529da5f3c0f8fe73bd28c54
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,327 +64,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4fcb:b0:53b:1d13:dffd with SMTP id
- 5614622812f47-5826f2a54admr3480240b6e.7.1797581992879; Fri, 18 Dec 2026
- 00:19:52 -0800 (PST)
-Date: Fri, 18 Dec 2026 00:19:52 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b24eca8.4d0c2b3a.33b95a.00bf.GAE@google.com>
-Subject: [syzbot] [nbd?] possible deadlock in cgroup_attach_task_all
-From: syzbot <syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com>
-To: andrealmeid@igalia.com, axboe@kernel.dk, dave@stgolabs.net, 
-	dvhart@infradead.org, edumazet@google.com, josef@toxicpanda.com, 
-	kartikey406@gmail.com, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mingo@redhat.com, nbd@other.debian.org, 
-	peterz@infradead.org, syzkaller-bugs@googlegroups.com, tglx@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnul=
+l+jimmie.lin.gmail.com@kernel.org> wrote:
 
-syzbot found the following issue on:
+> From: Haipeng Lin <jimmie.lin@gmail.com>
+>=20
+> Add the initial devicetree for the MediaTek MT6835 (Dimensity 6300, also
+> sold as MT8755), an octa-core SoC with six Cortex-A55 and two Cortex-A76
+> cores in a single DynamIQ cluster.
+>=20
 
-HEAD commit:    d0d767939b4e Merge tag 'vfs-7.4-rc8.fixes' of git://git.ke..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=11ba146b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=60a43c1395495820
-dashboard link: https://syzkaller.appspot.com/bug?extid=95c9d8eea222a3da64f8
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=173f6b9b580000
+...
 
-The issue was bisected by AI to:
+> diff --git a/arch/arm64/boot/dts/mediatek/mt6835.dtsi b/arch/arm64/boot/d=
+ts/mediatek/mt6835.dtsi
+> new file mode 100644
+> index 000000000000..a3e57f5e4df7
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/mediatek/mt6835.dtsi
+> @@ -0,0 +1,426 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +/*
+> + * MediaTek MT6835 (Dimensity 6300, also sold as MT8755) SoC.
 
-commit 9280e6edf65662b6aafc8b704ad065b54c08b519
-Author: Deepanshu Kartikey <kartikey406@gmail.com>
-Date:   Sun Jun 21 23:52:55 2026 +0000
+Including every rebranding would make this comment grow over time.
+Drop.
 
-    nbd: don't warn when reclassifying a busy socket lock
+> + *
+> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
+> + */
+> +
+> +#include <dt-bindings/interrupt-controller/arm-gic.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +/ {
+> +=09compatible =3D "mediatek,mt6835";
+> +=09interrupt-parent =3D <&gic>;
+> +=09#address-cells =3D <2>;
+> +=09#size-cells =3D <2>;
+> +
+> +=09cpus {
+> +=09=09#address-cells =3D <1>;
+> +=09=09#size-cells =3D <0>;
+> +
+> +=09=09cpu0: cpu@0 {
+> +=09=09=09device_type =3D "cpu";
+> +=09=09=09compatible =3D "arm,cortex-a55";
+> +=09=09=09reg =3D <0x000>;
+> +=09=09=09enable-method =3D "psci";
+> +=09=09=09capacity-dmips-mhz =3D <383>;
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=613df856-c153-48fb-bd42-c551f6ce1fc8
+No dynamic-power-coefficient?
 
-AI-generated root cause summary:
-In drivers/block/nbd.c, nbd_reclassify_socket() silently skips reclassifying a
-user-supplied socket's lockdep class (leaving it in the generic sk_lock-AF_INET6
-class instead of sk_lock-AF_INET6-NBD) whenever sock_allow_reclassification(sk)
-returns false due to concurrent socket lock activity. Because nbd_add_socket()
-still attaches the unreclassified socket to the NBD device, NBD's block-reclaim
-lock chain (cgroup_threadgroup_rwsem -> fs_reclaim -> q_usage_counter ->
-elevator_lock -> set->srcu -> cmd->lock -> nsock->tx_lock -> sk_lock-AF_INET6)
-becomes linked in lockdep with the generic sk_lock-AF_INET6 -> cpu_hotplug_lock
-dependency from ipv6_flowlabel_opt(), forming a cycle with cpu_hotplug_lock ->
-cgroup_threadgroup_rwsem in cgroup_attach_lock().
+> +=09=09=09cpu-idle-states =3D <&cpu_off_l &cluster_off_l>;
+> +=09=09=09i-cache-size =3D <32768>;
+> +=09=09=09i-cache-line-size =3D <64>;
+> +=09=09=09i-cache-sets =3D <128>;
+> +=09=09=09d-cache-size =3D <32768>;
+> +=09=09=09d-cache-line-size =3D <64>;
+> +=09=09=09d-cache-sets =3D <128>;
+> +=09=09=09next-level-cache =3D <&l2_0>;
+> +=09=09=09performance-domains =3D <&performance 0>;
+> +=09=09=09#cooling-cells =3D <2>;
+> +
+> +=09=09=09l2_0: l2-cache {
+> +=09=09=09=09compatible =3D "cache";
+> +=09=09=09=09cache-level =3D <2>;
+> +=09=09=09=09cache-size =3D <131072>;
+> +=09=09=09=09cache-line-size =3D <64>;
+> +=09=09=09=09cache-sets =3D <512>;
+> +=09=09=09=09cache-unified;
+> +=09=09=09=09next-level-cache =3D <&l3_0>;
+> +=09=09=09};
+> +=09=09};
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=95c9d8eea222a3da64f8
+...
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com
+> +=09soc {
+> +=09=09compatible =3D "simple-bus";
+> +=09=09#address-cells =3D <2>;
+> +=09=09#size-cells =3D <2>;
+> +=09=09ranges;
+> +
+> +=09=09/*
+> +=09=09 * CPU DVFS is managed by the MCUPM firmware started by the
+> +=09=09 * bootloader; its frequency tables live in this SRAM.
+> +=09=09 */
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
+Isn't this obvious?
 
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-vhost-6037/6076 is trying to acquire lock:
-ffffffff8f602870 (cgroup_threadgroup_rwsem){++++}-{0:0}, at: cgroup_attach_task_all+0x2f/0xe0 kernel/cgroup/cgroup-v1.c:72
+> +=09=09performance: performance-controller@11bc10 {
+> +=09=09=09compatible =3D "mediatek,cpufreq-hw";
+> +=09=09=09reg =3D <0 0x0011bc10 0 0x120>, <0 0x0011bd30 0 0x120>;
+> +=09=09=09#performance-domain-cells =3D <1>;
+> +=09=09};
 
-but task is already holding lock:
-ffffffff8f44e730 (cpu_hotplug_lock){++++}-{0:0}, at: cgroup_attach_lock+0x15/0xa0 kernel/cgroup/cgroup.c:2575
+...
 
-which lock already depends on the new lock.
+> +=09=09/* Broadcast timer when CPUs enter idle states with local-timer-st=
+op. */
 
+Isn't this obvious?
 
-the existing dependency chain (in reverse order) is:
+> +=09=09systimer: timer@1c011000 {
+> +=09=09=09compatible =3D "mediatek,mt6835-timer", "mediatek,mt6765-timer"=
+;
+> +=09=09=09reg =3D <0 0x1c011000 0 0x1000>;
+> +=09=09=09interrupts =3D <GIC_SPI 249 IRQ_TYPE_LEVEL_HIGH 0>;
+> +=09=09=09clocks =3D <&clk13m>;
+> +=09=09};
+> +=09};
 
--> #8 (cpu_hotplug_lock){++++}-{0:0}:
-       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
-       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
-       cpus_read_lock+0x3d/0x160 kernel/cpu.c:490
-       static_key_enable+0x12/0x20 kernel/jump_label.c:222
-       tcp_enable_tx_delay+0x273/0x3c0 net/ipv4/tcp.c:3629
-       do_tcp_setsockopt+0x1357/0x1f70 net/ipv4/tcp.c:4181
-       do_sock_setsockopt+0x17c/0x1b0 net/socket.c:2397
-       __sys_setsockopt net/socket.c:2422 [inline]
-       __do_sys_setsockopt net/socket.c:2428 [inline]
-       __se_sys_setsockopt net/socket.c:2425 [inline]
-       __x64_sys_setsockopt+0x15d/0x1c0 net/socket.c:2425
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #7 (sk_lock-AF_INET6-NBD){+.+.}-{0:0}:
-       lock_sock_nested+0x41/0x120 net/core/sock.c:3914
-       lock_sock include/net/sock.h:1717 [inline]
-       inet_shutdown+0x6a/0x390 net/ipv4/af_inet.c:913
-       nbd_mark_nsock_dead+0x2cb/0x550 drivers/block/nbd.c:319
-       sock_shutdown+0x15e/0x260 drivers/block/nbd.c:420
-       nbd_clear_sock+0x24/0x170 drivers/block/nbd.c:1464
-       nbd_clear_sock_ioctl drivers/block/nbd.c:1617 [inline]
-       __nbd_ioctl drivers/block/nbd.c:1645 [inline]
-       nbd_ioctl+0x33c/0xe60 drivers/block/nbd.c:1705
-       blkdev_ioctl+0x5e6/0x750 block/ioctl.c:795
-       vfs_ioctl fs/ioctl.c:52 [inline]
-       __do_sys_ioctl fs/ioctl.c:598 [inline]
-       __se_sys_ioctl+0xff/0x170 fs/ioctl.c:584
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #6 (&nsock->tx_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
-       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
-       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
-       nbd_queue_rq+0x373/0xff0 drivers/block/nbd.c:1207
-       __blk_mq_issue_directly block/blk-mq.c:2718 [inline]
-       blk_mq_try_issue_directly+0x3f7/0x890 block/blk-mq.c:2778
-       blk_mq_submit_bio+0x2192/0x2f30 block/blk-mq.c:3242
-       __submit_bio_noacct_mq block/blk-core.c:755 [inline]
-       submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
-       bh_submit fs/buffer.c:1162 [inline]
-       block_read_full_folio+0x83a/0x8c0 fs/buffer.c:2386
-       filemap_read_folio+0x12c/0x3a0 mm/filemap.c:2549
-       do_read_cache_folio+0x2bf/0x560 mm/filemap.c:4189
-       read_mapping_folio include/linux/pagemap.h:1012 [inline]
-       read_part_sector+0xb8/0x2b0 block/partitions/core.c:724
-       adfspart_check_ICS+0xb1/0x960 block/partitions/acorn.c:357
-       check_partition block/partitions/core.c:143 [inline]
-       blk_add_partitions block/partitions/core.c:591 [inline]
-       bdev_disk_changed+0x83a/0x1b40 block/partitions/core.c:695
-       blkdev_get_whole+0x2fb/0x490 block/bdev.c:793
-       bdev_open+0x324/0xd00 block/bdev.c:1002
-       blkdev_open+0x47f/0x630 block/fops.c:682
-       do_dentry_open+0x841/0x1410 fs/open.c:1006
-       vfs_open_consume+0x4a/0x360 fs/open.c:1137
-       do_open fs/namei.c:4862 [inline]
-       path_openat+0x1701/0x2100 fs/namei.c:5027
-       do_file_open+0x23e/0x4a0 fs/namei.c:5056
-       do_sys_openat2+0x115/0x200 fs/open.c:1449
-       do_sys_open fs/open.c:1455 [inline]
-       __do_sys_openat fs/open.c:1471 [inline]
-       __se_sys_openat fs/open.c:1466 [inline]
-       __x64_sys_openat+0x138/0x170 fs/open.c:1466
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #5 (&cmd->lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
-       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
-       nbd_queue_rq+0xc1/0xff0 drivers/block/nbd.c:1199
-       __blk_mq_issue_directly block/blk-mq.c:2718 [inline]
-       blk_mq_try_issue_directly+0x3f7/0x890 block/blk-mq.c:2778
-       blk_mq_submit_bio+0x2192/0x2f30 block/blk-mq.c:3242
-       __submit_bio_noacct_mq block/blk-core.c:755 [inline]
-       submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
-       bh_submit fs/buffer.c:1162 [inline]
-       block_read_full_folio+0x83a/0x8c0 fs/buffer.c:2386
-       filemap_read_folio+0x12c/0x3a0 mm/filemap.c:2549
-       do_read_cache_folio+0x2bf/0x560 mm/filemap.c:4189
-       read_mapping_folio include/linux/pagemap.h:1012 [inline]
-       read_part_sector+0xb8/0x2b0 block/partitions/core.c:724
-       adfspart_check_ICS+0xb1/0x960 block/partitions/acorn.c:357
-       check_partition block/partitions/core.c:143 [inline]
-       blk_add_partitions block/partitions/core.c:591 [inline]
-       bdev_disk_changed+0x83a/0x1b40 block/partitions/core.c:695
-       blkdev_get_whole+0x2fb/0x490 block/bdev.c:793
-       bdev_open+0x324/0xd00 block/bdev.c:1002
-       blkdev_open+0x47f/0x630 block/fops.c:682
-       do_dentry_open+0x841/0x1410 fs/open.c:1006
-       vfs_open_consume+0x4a/0x360 fs/open.c:1137
-       do_open fs/namei.c:4862 [inline]
-       path_openat+0x1701/0x2100 fs/namei.c:5027
-       do_file_open+0x23e/0x4a0 fs/namei.c:5056
-       do_sys_openat2+0x115/0x200 fs/open.c:1449
-       do_sys_open fs/open.c:1455 [inline]
-       __do_sys_openat fs/open.c:1471 [inline]
-       __se_sys_openat fs/open.c:1466 [inline]
-       __x64_sys_openat+0x138/0x170 fs/open.c:1466
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #4 (set->srcu){.+.+}-{0:0}:
-       srcu_lock_sync include/linux/srcu.h:261 [inline]
-       __synchronize_srcu+0xca/0x2f0 kernel/rcu/srcutree.c:1662
-       elevator_switch+0x1e8/0x7b0 block/elevator.c:576
-       elevator_change+0x2fa/0x480 block/elevator.c:681
-       elevator_set_default+0x375/0x440 block/elevator.c:754
-       blk_register_queue+0x404/0x4f0 block/blk-sysfs.c:992
-       __add_disk+0x6b8/0xdb0 block/genhd.c:531
-       add_disk_fwnode+0x100/0x3a0 block/genhd.c:600
-       add_disk include/linux/blkdev.h:799 [inline]
-       nbd_dev_add+0x733/0xb60 drivers/block/nbd.c:2027
-       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
-       do_one_initcall+0x250/0x870 init/main.c:1432
-       do_initcall_level+0x10a/0x1a0 init/main.c:1494
-       do_initcalls+0x59/0xa0 init/main.c:1510
-       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
-       kernel_init+0x22/0x1d0 init/main.c:1635
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #3 (&q->elevator_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
-       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
-       elevator_change+0x1af/0x480 block/elevator.c:679
-       elv_iosched_store+0x50e/0x630 block/elevator.c:831
-       queue_attr_store+0x207/0x2b0 block/blk-sysfs.c:906
-       kernfs_fop_write_iter+0x420/0x610 fs/kernfs/file.c:352
-       new_sync_write fs/read_write.c:575 [inline]
-       vfs_write+0x61e/0xbb0 fs/read_write.c:667
-       ksys_write+0x156/0x270 fs/read_write.c:719
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #2 (&q->q_usage_counter(io)#49){++++}-{0:0}:
-       blk_alloc_queue+0x54c/0x690 block/blk-core.c:503
-       blk_mq_alloc_queue block/blk-mq.c:4471 [inline]
-       __blk_mq_alloc_disk+0x194/0x390 block/blk-mq.c:4518
-       nbd_dev_add+0x494/0xb60 drivers/block/nbd.c:1997
-       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
-       do_one_initcall+0x250/0x870 init/main.c:1432
-       do_initcall_level+0x10a/0x1a0 init/main.c:1494
-       do_initcalls+0x59/0xa0 init/main.c:1510
-       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
-       kernel_init+0x22/0x1d0 init/main.c:1635
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #1 (fs_reclaim){+.+.}-{0:0}:
-       __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
-       fs_reclaim_acquire+0x71/0x100 mm/page_alloc.c:4402
-       might_alloc include/linux/sched/mm.h:316 [inline]
-       slab_pre_alloc_hook mm/slub.c:4673 [inline]
-       slab_alloc_node mm/slub.c:5011 [inline]
-       __do_kmalloc_node mm/slub.c:5530 [inline]
-       __kvmalloc_node_noprof+0x134/0x8b0 mm/slub.c:7143
-       futex_hash_allocate+0x49d/0xea0 kernel/futex/core.c:1885
-       copy_process+0x285c/0x4390 kernel/fork.c:2442
-       kernel_clone+0x2d2/0x8d0 kernel/fork.c:2803
-       __ia32_sys_vfork+0xda/0x140 kernel/fork.c:2907
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (cgroup_threadgroup_rwsem){++++}-{0:0}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-       percpu_down_write+0x4f/0x330 kernel/locking/percpu-rwsem.c:232
-       cgroup_attach_task_all+0x2f/0xe0 kernel/cgroup/cgroup-v1.c:72
-       vhost_attach_cgroups_work+0x42/0x80 drivers/vhost/vhost.c:655
-       vhost_run_work_kthread_list+0x220/0x340 drivers/vhost/vhost.c:440
-       kthread+0x38b/0x470 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-other info that might help us debug this:
-
-Chain exists of:
-  cgroup_threadgroup_rwsem --> sk_lock-AF_INET6-NBD --> cpu_hotplug_lock
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  rlock(cpu_hotplug_lock);
-                               lock(sk_lock-AF_INET6-NBD);
-                               lock(cpu_hotplug_lock);
-  lock(cgroup_threadgroup_rwsem);
-
- *** DEADLOCK ***
-
-locks held by vhost-6037/6076: 2, on CPU#0:
- #0: ffffffff8f602418 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_lock include/linux/cgroup.h:490 [inline]
- #0: ffffffff8f602418 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_attach_task_all+0x26/0xe0 kernel/cgroup/cgroup-v1.c:71
- #1: ffffffff8f44e730 (cpu_hotplug_lock){++++}-{0:0}, at: cgroup_attach_lock+0x15/0xa0 kernel/cgroup/cgroup.c:2575
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 6076 Comm: vhost-6037 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- percpu_down_write+0x4f/0x330 kernel/locking/percpu-rwsem.c:232
- cgroup_attach_task_all+0x2f/0xe0 kernel/cgroup/cgroup-v1.c:72
- vhost_attach_cgroups_work+0x42/0x80 drivers/vhost/vhost.c:655
- vhost_run_work_kthread_list+0x220/0x340 drivers/vhost/vhost.c:440
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Best regards,
+Roman
