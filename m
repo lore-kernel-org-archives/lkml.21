@@ -1,147 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797579640;
-	b=Kwfssn/IMlBQHdHGITQZ7RDrHdrehnVxx7StOhoyVhSd4T3ynD4agnvmo0Rv/KA8nVeq
-	 XerAurgoM1L9yLjjDKdRbcqRKUTIiVQ7nWGupfSvG2aFzjNB73XgHB2t6X5Fmj8kjeW44
-	 iH05/CKOmy14iqJIk0iaDqJm1yJuhZAvi7DT0Oxoo7aODK1nRJlJlqCN8yxS2Bco5lYpM
-	 zwRfoqvifZcAP/kGknfHChL8pdriWoheWimK0XpXdJNCJIEn4D4Oozb4AEbCD2mGRPNl4
-	 e0VRsg99GEAQ4kvM/8ghmS/Ha/FJK6RKZYF71P1CEnVH7UVGa09YDCck/uyOkyCqLAg==
+	t=1797579646;
+	b=SnAdiQVHJ7vt+qc48oSHULr1kvgCa4l8lLpKT9hqzlC4UIurUYyHktmjULeDpc2sb9te
+	 VkJrgjYoDIczfxjsYp9g9CyDqLw7bdtjd6YF/pALsZFtB5MR0ownSkPzFUAUy9SMHaRJs
+	 PiPHScSuZNUv/JteaQqOQW1f0kID07gn4/db73BFzfcKAe8+YLafyAeSS/lL7zHUSsh0z
+	 BIFdX7btTwOm4Q8g305YTFtGBpD/p5eLy4ZiGvcbT9GpPjcbAz/DMvHS501phAOVUnP+v
+	 cBwB2cOuGIJUhJd4Y9Zvi5/sTvtEa7Vww7D3ahH5N24S0Pw6SrNjaY9X5J9zsdjg/sg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579640;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579646;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=kSt5J2gf0bLBwPKfMK1hWV6SaiKYiP69ZnJJxsB5xQk=;
-	b=X58msJJ5CB97VjpYWlxH3nSj/HahBTfWhEOzjkL8eWI7Fs/+3YzUSbeN02NGa6g4kior
-	 K/va7JDIKgQHSgstSOJMCnBxIR0/8XxhTxTB1JGN7G4TAa9vOBui0G/LFC/kaEhPAjhDg
-	 FZzvCAtw2YSEifmsotqQMpnwzxYVnhKSWfen/eNdFA+Ox2HZvLOQDTzBPflzx6E8jbt/M
-	 NRqoenZzB7th7WEtCeR7hsZziW4AnW2oZk1LMdiyzXgURMbzo5ylcSrps8Q3Pm3Z3p0vL
-	 38hfL/8LQLl9FiNtCkwrU6YcynyPFIm5i7EAsqp6x1wNv2Nv1DbElUuk5XLhr0PAdJg==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dHBTN4iOaysc4xEaIS/cxbYjwXDnZ/VntktRkyjhZ4c=;
+	b=oxz91/TxC7tCtRUQuVnrbKXwvag8tH2BLV7AZ25+JUdCtuvumqhIvpeqyu9n9bX5tvAc
+	 TgkzKbuyida0QjAqtsTJKA5jOBdlBOTU0/z/3Ftj79tW7WKtTE6sfYbSuFUFHnMQndEd9
+	 mQ09emxuoiKayGCjv2OOXPEsYMawI+IQATBORoIhPT6xn9dRycZM3K4Rj6acXT/tXnkXM
+	 AvkXbgqmVWkiqWxqMOygzqeBFeLNK2Z7x3u7+etvuo133D9OfUTvOXRUwpIT0IOcsj61a
+	 thG4ptbjimjeqmDefhymAWN1EnkqT6CQVxrF4S2ocgh5RdYZEDoanOaDTQaBeMw/DTw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SFxrCIBZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=TJQu4pjl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.10
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013010.outbound.protection.outlook.com [40.107.159.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13780606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:40:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13780606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1F3606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA1F3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SFxrCIBZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797579639; x=1829115639;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=kSt5J2gf0bLBwPKfMK1hWV6SaiKYiP69ZnJJxsB5xQk=;
-  b=SFxrCIBZbogd9e10gqxJ1JhpCU3bEEuaP9u8G2nSKdbPC+rge1LGm3TI
-   kyzAvD8RO7Yt1nW9DAfR+PYR5eYyM11fxA2YWA+Pz/AktbA1pjncW+lyv
-   EObdkD55+W4ozbAMdKKI+nNFPSYdvy9DBkp1jhN5W/w+/rGoSXI05YdJM
-   o4rhk7clFJlVnwFIq3vMh7W+gSdoW8QX8PHOGkP5P6urGKlQBxGdWcUN3
-   6GPuJE5bObs4TmxsmrviPzL7fBokI39aA4tt35doQVIZihqlO091yFL9+
-   eHDtjpSOaBuaMqJ4D5hAc1yz1jdLlssyFQ7vews5VIP3rIlOHFGyMkA8i
-   g==;
-X-CSE-ConnectionGUID: xOgeoCm6TTq1p3iXNUdj4w==
-X-CSE-MsgGUID: Cr8QfznJRPy/EpUURJsdUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6624743"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6624743"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:40:39 -0800
-X-CSE-ConnectionGUID: VCz/h6bTR/uaZ22e0zu2Fg==
-X-CSE-MsgGUID: Fob04ePGTy2mr2qX1egasA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17849420"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:40:38 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 23:40:37 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 23:40:37 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.25) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 23:40:36 -0800
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=TJQu4pjl
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qDXbGjqLBUI8cwSZdcEsBRrzNhBQ8uKxpcug/yprauZkIYgQZeYSHXyWYG1zO1Ew86UnDPw3uWHC5PfRaJy2uN3eMwXMJTRMqQWRI7gifUyZ4oLDz8kOjO9Y2QQZpwakMkb9Q8bai9U+HiEKm+3U2YejFBWPFDxnRR7G0AG01o3ytMzwDtDo2rjST+jPDMA0dJdR2zbgrC58CS38Rp/bmEwFJXoZqi74NLHXuJ7V1LzTQWHyLxzAIBx0Vg10FCto08im6jwRi0Hv5ZweCDWqxlh4A9bdll1RxVjxYUl9lTnPRPLxaEsb9uunwkxLxHXkyrAnrVU2+7BvKrgjV5HJ+w==
+ b=cmH+fn9LdXEBWlDI+N1GT4WNRthiQYZE1nkmbH96R+XWABK5RA455zk4uTDhcStxncgRP7ogVqoUC250MHlAMNtxIImSLDd3FW2Eob3w+X6IaqwShvbyuHsXRrLRsXQBG/NXyr2nC85xsPZm8G6wnsruW3jZRzyOOtVVg4LDr1TfEum1ASSsM5nB1+3Rqoh3l5fphlmUb6e+cDYt2nzpDKg07lTptjPGlDIY803buBJGh2lwvMREBKKAy+85JLdKzrxsU70dKd03aFZVSdtUBMJW9JHG3nHIdQGo2e94E4yhnm8LKRELv8sgVPHBSVgSiBwQZKgQ9BbrDwGevaN22Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kSt5J2gf0bLBwPKfMK1hWV6SaiKYiP69ZnJJxsB5xQk=;
- b=EZF5ikkxe23/uOtxSBC+jp8PdshXn4E34TIQ5Azm8x2lfUBRDKgr6Rcndrn++t/U8ZlJjqawrzvtaWamgKuqGMCnmn8Rl4tJ7TDo75BQZnPXQKALjQ/SSFb8kLkgzGpo1hIXNzKkqoql/baUonktbJFxf92NgYoRWRdedpe5IED2mQ8hz+7lDTt7DPak4NGb3OZ/HfypygrNZwYCv9twfAkrqKlWKU7pHjqHGV+OuvVD8mvJLLFgfP9cCmc+TY4qcaeQxR7H9OEoO2MkJPLPgtzu2ReTUBGoLrydYOeZFF0dM6kRRHCoiP5crYs5PxYdi4jGIAEhCSmysue19uVyZw==
+ bh=dHBTN4iOaysc4xEaIS/cxbYjwXDnZ/VntktRkyjhZ4c=;
+ b=W82kPZJRR9x1wJTYrZpJ6bZiwwt5xxtIAAem7zUZngeId7CFH7y+DoghZ5FvgCZvSPNd0YURNG6IJD+q7Iy/SoGbCmGc6zlDEO41jYIYWb1Pslb7E2mx1Qt0qHT+fkwmSGYajis+6hcyVo0PIqTfKo4iSToLCvaLut4HDRuOACB+Kc2owMI3I9229PscxIbeL8kKkS8S/7ON7sGGHqaJwp8ejj+2GaZai7ePYQICmoZ3sAU5JV452JNfrLQECs3PYlRzkYOC+6aaMEKqXcy9bdhOSdfi+7+pwHLv2M13oQVUxmtBV3XXampKyQZXmPW/yTaJBC+T0sOrzIQcbwIuOg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dHBTN4iOaysc4xEaIS/cxbYjwXDnZ/VntktRkyjhZ4c=;
+ b=TJQu4pjlz6IFksdZxal9ksFoENNNJxgXdy3tZcbldUfJsXsVwAKz93Vo9j8KOvF1GqY9msxJHsH8wGw8x3yPEhOez2IB+6XH/c/uPgzu/WcsJEsZwLpwzY5BPgJ0+M6wTK7S6w0dJRCF5+fyCY7Qz3Oczre4yN+kZcHMtkfGGON5yoa9zsM0fve002koqQtMrm3MXAdVlNE1ce2GQ37db6JncskDzbocSLdiYHuwgFOmwKTDYEgg61BcTl2uN+8Y4tagv9/niCVxCrfEHJVmFGN2gY6fWzVixy9TNwAITfNOweZeKR/g1pWhHoIehEL9CAh+3GOR92TqXKtO3UGHZw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH7PR11MB6005.namprd11.prod.outlook.com (2603:10b6:510:1e0::19)
- by BL4PR11MB8798.namprd11.prod.outlook.com (2603:10b6:208:5a6::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 07:40:32 +0000
-Received: from PH7PR11MB6005.namprd11.prod.outlook.com
- ([fe80::4f64:b0b5:4ed2:39ae]) by PH7PR11MB6005.namprd11.prod.outlook.com
- ([fe80::4f64:b0b5:4ed2:39ae%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
- 07:40:31 +0000
-Date: Fri, 18 Dec 2026 15:29:33 +0800
-From: Chen Yu <yu.c.chen@intel.com>
-To: Qais Yousef <qyousef@layalina.io>
-CC: Jirka Hladky <jhladky@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
-	Tim Chen <tim.c.chen@linux.intel.com>, Ingo Molnar <mingo@redhat.com>,
-	"Steven Rostedt" <rostedt@goodmis.org>, K Prateek Nayak
-	<kprateek.nayak@amd.com>, Vincent Guittot <vincent.guittot@linaro.org>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Madadi Vineeth Reddy
-	<vineethr@linux.ibm.com>, "Juri Lelli" <juri.lelli@redhat.com>, Dietmar
- Eggemann <dietmar.eggemann@arm.com>, Hillf Danton <hdanton@sina.com>, Joe
- Mario <jmario@redhat.com>, Jianyong Wu <jianyong.wu@outlook.com>, Yangyu Chen
-	<cyy@cyyself.name>, Tingyin Duan <tingyin.duan@gmail.com>, Vern Hao
-	<vernhao@tencent.com>, Vern Hao <haoxing990@gmail.com>, Adam Li
-	<adamli@os.amperecomputing.com>, Aaron Lu <ziqianlu@bytedance.com>, Josh Don
-	<joshdon@google.com>, Gavin Guo <gavinguo@igalia.com>, Libo Chen
-	<libchen@purestorage.com>, <linux-kernel@vger.kernel.org>, Philip Auld
-	<pauld@redhat.com>
-Subject: Re: [Patch v4 17/22] sched/cache: Avoid cache-aware scheduling for
- memory-heavy processes
-Message-ID: <ayTg3TEJpdnHFrcg@chenyu-dev>
-References: <cover.1775065312.git.tim.c.chen@linux.intel.com>
- <339bb2636c7306e17540268a9295a8e673b92804.1775065312.git.tim.c.chen@linux.intel.com>
- <20260409124642.GC3126523@noisy.programming.kicks-ass.net>
- <a2d7e7b2-5a4c-48bc-b567-61e3cbd17786@intel.com>
- <20260410092057.GG3126523@noisy.programming.kicks-ass.net>
- <CAE4VaGAZavgRWDf=ukaj_EJvOO52hTpAYKPe1JEtUE3E2q0y0w@mail.gmail.com>
- <ayHxcSaHvbidlrj8@aerith>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayHxcSaHvbidlrj8@aerith>
-X-ClientProxiedBy: SI6PR03CA0004.apcprd03.prod.outlook.com
- (2603:1096:4:285::16) To PH7PR11MB6005.namprd11.prod.outlook.com
- (2603:10b6:510:1e0::19)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by PA6PR04MB11885.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 07:40:42 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
+ 07:40:42 +0000
+From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+Date: Fri, 18 Dec 2026 15:36:01 +0800
+Subject: [PATCH v2 1/4] regmap: mmio: use cleanup API to simplify code
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-regmap-misc-v2-1-1ab2fc65b3ae@nxp.com>
+References: <20261218-regmap-misc-v2-0-1ab2fc65b3ae@nxp.com>
+In-Reply-To: <20261218-regmap-misc-v2-0-1ab2fc65b3ae@nxp.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
+ Peng Fan <peng.fan@nxp.com>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: SG2P153CA0045.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c6::14)
+ To AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -151,284 +94,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|PA6PR04MB11885:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR11MB6005:EE_|BL4PR11MB8798:EE_
-X-MS-Office365-Filtering-Correlation-Id: 16d584f7-db6c-49ea-6419-08df5cda3186
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+client-request-id: 865579f2-a88a-47e4-a9bb-0458794a9815
+request-id: 87553f54-2ced-4aa3-8cf4-08df5cda37bd
+X-MS-Office365-Filtering-Correlation-Id: 87553f54-2ced-4aa3-8cf4-08df5cda37bd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|11063799006|5023799004|56012099006|4143699003|261009223027099003|6133799003|3023799007|22082099003|18002099003|261022075727099003|261026140227099003|261021121427099003|261028144727099003|261021123027099003|261022105027099003|261026121527099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: tfS2Yx/d3yyGnQs91BAeJmwGtufPgx1ApYZ6DDNzNIq7AO9MVAonrX1JqVSTImhjhpN/DfAeHtJzIli9bCXBEQm1Y/sJDl3yU/J5VMA+VqaBafD+p2yDBYnmPEvFD5VfVULi7ysmO2mEtKzpMiuxyqCUIS1Xmubdh8fgSK16O5zPWFkrY4YAZ1ieib9ipn9THXtr0WKXzTSCy/cjDHKXaAaFSWNSP2XHsvYk0/lGt3GB1OEFX1opgRYAGm5BiLLz98fex8lH6SgE44VC6YSukMZ20+mYB/H+tre5nKjD2ujrmG4oA68BMCsU6j69S7iRqQHlOKYqyaa6QfkbbnhsZfWp+D3fcF6R+453odqqz3/5P3DqPkmUZEAWPcJ2MbMBTtW/th1/cPAKKwhR/kElMuHr7xbaFVaAToCTBaDXK5gWQ/DlrT0vD193kawPPki0tc/GFe7ukPTOtFLYoymWJjoR9Y1hP+gE/bVigeVwopTvW5IWbLAZ/HDdgENyS8qI5h3LyDbdqpS+l9O6G26ALHLDZsEQ+OFq1lJqpOaleWTVSAfpY5yr/d26mdE+G8aJj9JVV8JR3Ojb9jhCmd5vKEGA+KKvb0mqqr0R1YFHNGkp3OYdw6P2f3bZcDeQYV6F
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR11MB6005.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(11063799006)(5023799004)(56012099006)(4143699003)(261009223027099003)(6133799003)(3023799007)(22082099003)(18002099003)(261022075727099003)(261026140227099003)(261021121427099003)(261028144727099003)(261021123027099003)(261022105027099003)(261026121527099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|19092799006|366016|23010399003|376014|22082099003|18002099003|261102123227099003|10067099003|56012099006|261009223027099003|261021123027099003|261021121427099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	GsRbxsZVcfSm8qY9GQ3jC/FUz8xERV6DVDJdahh6UkKOQf6nVaIDDsPCtX/eaaTon7saXkTI1cHM7fqDkMUT0/lVbe+1rrC/WVOXUaVEJII1917LFT9Ecv3OnkevdeO37VNFDjI7QvwT4Trri/jdokLdkvLuWZ+/Df1eLTTtsCT2H9MHUlZmdr2uEGe7o4hpYCRquF7+6DPeU2NiUscToSB1OLpHOgTxKat1lCDtFJ/2JZNt37ci1YgjmesK+hZO2UhnP+zcPEqf2x6xvBCg+AZuPw3xEF+RqyCqSxlkpMS4DUq8mutoUFWP1SbcdXA35nSpJogEzUl9rsVaW2qTHVidgkl3f/gEeMJY5oPbwbh0A2QrpMxK+tQ2NvaYzt4Vc+oi1MdkgibpoVdY1S11dq3OTSMLEDStmabIa/O5ALm1fh2lYNbjtOT7KFN1EwjyvhY85BlztmIaXcCriBebju41eeVwJTgYWL/sIC+5CwnvNxyHhtw5mVv1WpR6ktylrQ+HDXQHQgOAxEx0oIPewca+KyOfNnUP+fe0xIIEjkNmlDgkFO/wxuKnR6Gr8yxH2LdBC1idbqmC1LLbTsHY03E8Om/Gb3a6titk5zk429oPXEnPpDyWGS4Td0UP5PBUpZzihKREjmVf52lM16JTdt6NVFOIEBIqg41H4F5RJW4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(366016)(23010399003)(376014)(22082099003)(18002099003)(261102123227099003)(10067099003)(56012099006)(261009223027099003)(261021123027099003)(261021121427099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VzhFR283T1huS3ZRK3FlaGF0TnZWbmVEczZPUjhlVFpxdy95Z2NoUmFVWnVQ?=
- =?utf-8?B?RnorSlJmR0JZU2M2dlQ5dDNUUjNORzZvM2FBTUd1NktJcGcrZzlZa1N5ZTRU?=
- =?utf-8?B?Q21qRnQzTWNSVlZwYUlYbTFaMElTSERlcmRDc0x4akRZTEdQSjgzZ2xJdGRj?=
- =?utf-8?B?S21KUzdLMGJ0WjloaGRlK1RNUlpmeFhuNDZZaTNnbjJtSkJGWHRORnMxeUZL?=
- =?utf-8?B?YVMzcWthN1RCZENPcmp1R2t3YU12UnRDcytXcVJ2VDYyVENYRTRaTVNmcUJw?=
- =?utf-8?B?dStXRDg1L0RvSGhaTUZTd3dJT3UxcCtIcFEyVEtQVGZ2VnlUR3grdm9xQUN4?=
- =?utf-8?B?aXVZZ0hqZzFTd1QwYWU0bElnRWtXNWxPNFZTWStRcmtuT1pvZU1JZHp4VW9Y?=
- =?utf-8?B?YmtyOW5Sdk1iZjNpdDg3ZzM2amZXSlh2V2tqS3pOWlA4VEMrdCtPTElxcms5?=
- =?utf-8?B?UTZCOFl4Qmp3bExtOXJJb2tVL1AxdThqWERXU0FuZ2FyNDBhSUNlSS9rSTZ6?=
- =?utf-8?B?QTA1OTNYdzhmMHNvWm5zeWl2Y1p4b1N4akhpSEd0MnE2Z2ZLNzM5UmhJREEy?=
- =?utf-8?B?WU5OV1RjNllDYXk2MlFwWUs4UGN3Z29ldlVaNFJRNkJEYjRQdTU3cUNCejcr?=
- =?utf-8?B?K0VYQis4bjBnczVYWjZ0citRSm9MTlF4bHpYbHlyVGE0Y3BqOEd4ZkdXVUht?=
- =?utf-8?B?RFdUMjdtR3pTSlNPb0hWLzd6Z3NQRDRSendwM1FhanZKbFFpSjlCR2lPOGQ1?=
- =?utf-8?B?NVFjdXBFYW9URFdKNGNDZXIwM0pSVm0wcHhOd1oxbHNKT0lHZ3VwclY2a2Qr?=
- =?utf-8?B?ZUYzUUlUejl1b01OZEFPSndWOHFWQ0Y1WXhLUWk1dHRiODhjVjVBWnpkSDNo?=
- =?utf-8?B?aitzbFVHVUR1TmVjLzJSYmdSdTZFYklTT0VCWlV3MWwzRmdwc3pUcHJRTFk1?=
- =?utf-8?B?eVdBQ2RSSUI0VjlCV0ZQUXZsYWVXWWI2L1dNWUVRbFgrdThrQ3VqUWd0YU1U?=
- =?utf-8?B?YnVYNUJReWNDNEpNelgwRk1rLzFpcjQ5elk2QkpRZlVYWEl3YU5Pa3lpRGsw?=
- =?utf-8?B?MTJMdm5EaGJpYVBidnVkd0RlcUxGYy9rVHY2VDkvczlPQVVaL0gwNmgvT1BI?=
- =?utf-8?B?UkI0ejNzeHR4ZWZTMjRTa1g4eS9CY29NdW83QzVZbW1LTXUvdURvajc5NFIy?=
- =?utf-8?B?cTdGcFdzSUhiK25jdGJUVGtxN3dCRm5GNWVPaFJSVEVQdFJCbnA3Q0ZqNFV6?=
- =?utf-8?B?RUZwRzh0dXNKdmduaWdxUHBWS3pPZFQwZXFBUFBkV29hTzJYNHROK01qSG1z?=
- =?utf-8?B?Q2xnWHJQcHhkRmNEaHZWdUovcjErZGh5OEtkUEdVcFZIR3czT0UyblJYMGFK?=
- =?utf-8?B?MUtIME16N2pKY1Z3QUxkQjd2Tlh1aHNHRjA4UndwZTRUZXZhSEt4Y3I0U0Zz?=
- =?utf-8?B?NlpCdjVoWHBHNnFQNDlIeFYvUGJmV2JZRUg0eDNaNFI1U3JpNHUvKzI3ekp3?=
- =?utf-8?B?aDBDdVBLVnBBT2JxcDc3N1hITXNjRVZyVkZ3V3BJZ3BrYXpLcTFXNEhEbEx3?=
- =?utf-8?B?NTdQQTNNZVpwdHNZTlcwTm5PTXhCNWM4M0tmcElnUEoxYUZGa3l0WDZjcVdV?=
- =?utf-8?B?dE5kUDlpb3FRdi81MUt5SGFwVWZqdHlFVkFQaitvcTlaSWJIOWZpZEtMTG04?=
- =?utf-8?B?VktmZ2J3c1A1c3h2Y08wMFEyd3ZPbTVsRzYwYys4NTBiZjlodXduemdWRi9O?=
- =?utf-8?B?SW5JdGY1TjBBcTZpcS9lbGpwL0VBUFpyVFh1cHRTVXpHNDBrcC9YM3phOVdk?=
- =?utf-8?B?dW5JYmlmaVZEeTRjQjJMVWIzekZkVEdpcnY0Um5LcUFsU1A5c3F5Y0ZsdjNv?=
- =?utf-8?B?NUowQmlrZzZyQXp6MzBiajBnL2QzUTI2aHNyTXQ0MUtFYzVPYURxNVU0SUZ1?=
- =?utf-8?B?TEhRYjhuOFgzaGVmMjE4ZTNDWHFwb2RwY0s3Y1VIMzBScFBvbmVMUkN3bytr?=
- =?utf-8?B?cDQ3OTVsVmZJNnk1Vk5LbFlhc3lId0VIQTFxRXpxa1NpdjNiTktTTHM2a1kv?=
- =?utf-8?B?VXlLY0NjNmxIUkZBd202c2huOGJMa0lva3dUb29VUzZjZzNleFpGczgwQzN1?=
- =?utf-8?B?bmJKdUpmcEFzSTgzNHZ6eWhRZW9TWG5iWjd2S2xnWHE1elY0UkV6YzBIYWIv?=
- =?utf-8?B?U0hQV2tDZmhrRS9RMWczMjd6M3JZcVF1R1NmN1c1WlJ6NTh5Z1RwZmlTVUYz?=
- =?utf-8?B?dUFIREpPMEkrK1hlYVVBRlZIQkdxVG9ZL3RGbW9ZZlAwMStKY0NSdElDamlL?=
- =?utf-8?B?emNXdi8zY2tpTWxrdWhhdzRBZkFNc28zRjk3STZ1cTBmSWpIekViZz09?=
-X-Exchange-RoutingPolicyChecked: SBN+C1UXt34olprtBiDrPxmZeFRsJ/Gk4yUCd/6qwyNthJWXeE7Xjch7+pTlonQQY9koLXqTaKpPn80gzfUPJOARgcbEzvMcw7jZj2RfOAS586hZexsYmMbmCO/Ji9Gjrj/chBiNas+XTwWlHSpNTXYdyYUK5VFHDDboitdX50/IWdLI63l8aJavxMOqRtrartIuDBj+TZsoHSswuC7L1XcUjV9SU4+5YItG5ZN1BUvJBLFIktqiOZtzHUe9F4USHryg68UA01nJpX427GuazYKymMExktv6pEpFuiMww8ZfpdKooMkk0vJtPkvLZFPtN5c6v6Wsi19sw5OR3A1UtQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 16d584f7-db6c-49ea-6419-08df5cda3186
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR11MB6005.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WGFCaGdLVlErMW1DcUREUFpoVTl4aHNaVE5ITlZEbGRwTzBYTUpEZVNsVDlv?=
+ =?utf-8?B?ZlBjQ2VTekU1eW0xWWg4MTQxSGQ4UHVFNXdXeWx2SWllOTg1cTdmRVZGL2lP?=
+ =?utf-8?B?UmZsL29Sd0hDSlFZdVl4YmtPb1VMejVhVXZyK3pqbGxLazRKcjFIQk9ML2do?=
+ =?utf-8?B?UFdkdFlSMHU2bVpMZEFQM0s3dmRVK0FRQThrKzQ4NFpRYlBHSWtGUE9TbXdr?=
+ =?utf-8?B?REo3RjF5OVZocCsvODVZK3BmQksxQk9XaGg1Ym9xMUg0RmQycDg5ektGZkV2?=
+ =?utf-8?B?SmE5dUNaS3dKSGRFMk1acEl1YlZXQlpscHgrb2E5Vk15bzUxRXlJdHdiSmVZ?=
+ =?utf-8?B?MlZYRUtoTW1EOVdBbUcxaUtYd3VBUndRSm1BRGdXa3l2bFV5MWd5VSsyRjJk?=
+ =?utf-8?B?azhQQ0NEaUY0V1krNzFiK0plODFyMWJuT2hFcmliM1p5SWVTUkZtZEpwYXFG?=
+ =?utf-8?B?eDRXRitWV1ZqZjFvOXpXZFVPS0JRRkZFRWY1RjlNRG9hT0JKa1dYb1FoVlpS?=
+ =?utf-8?B?cmJiazBOckRSTjhRdUV2RjRaNjRqU2FhOEpvbjRqOFZlSU1kSGt3bDVQakw5?=
+ =?utf-8?B?aW1rZXJyQ0MvSElFa1o4QllCbzBVeXUrcGFOd2UxN1ZSdUN1bVloaUtIb0xs?=
+ =?utf-8?B?OHFkL0FEcWhhSWR1VlR6eUZUa0hTUzFTOW5sL3pLZFpYSUwxVEo1NEFzMlBJ?=
+ =?utf-8?B?RG1lTUdGSUpaNkxIN25rTy9wZDJkNDJyYTNqRHRXTU02SU42NnFYSWRzdGt6?=
+ =?utf-8?B?NG1SQkYxdWFXS0lLS243blVmSlphbmFyVUU2SlQrK2VJVHB2ZG1BQ3IxeWlP?=
+ =?utf-8?B?L2VoclNyZEpnLzRWUGJtcVVtTDhmNXBLTFhXVUVMSmlMbVhyU1dPS0Y4d3Jr?=
+ =?utf-8?B?K3diaGNzQ2lyeG9WRkpMZk00ZFRidGNYbVh5RENGOUVrVm1hZlJ0aDIrU3I2?=
+ =?utf-8?B?YVdHbEZ6NzRRK3dQejNudVBCMGN5bUljZWpVK3lPcXNEMDZvOEpSYm1EenJl?=
+ =?utf-8?B?NE1xajZMOW85RW53WjlETnBNR0p2YVVvY1BQdlAram16dUJGdzBES205dVZB?=
+ =?utf-8?B?dFFSSDF4ZzI3bVhrZ3ZxSFhldnpYeEdNaDM1Szh3TUpTMFlCRTNrRUozNmcw?=
+ =?utf-8?B?QlV2aElEL1JZR2syYUdMV3FSekFXaStFNTJzekFXWUNTdFZYOGpCU1JaNmJi?=
+ =?utf-8?B?YUVkN1grMVV4N3Z4cDB6RThzVzM4Q25oK0Y5dnlneHFsK2Z5UzVYL0tLM1Y4?=
+ =?utf-8?B?dGxLM1NBS3N1eUhWNG52d3N1Zm84SThGZHVOWDBCWWNsSEhLdlA3SjNTZ01J?=
+ =?utf-8?B?QjQyazgySEFodmdhNXhTM0srNVYyUnVNdndrL0NGR2ZCTjBJM1MvL1QvUWt4?=
+ =?utf-8?B?SXJQNEFONUdmaVFQMXpyRkhpWGFqQVpmS09wLzZjM0JUbFZVTWZqNHZMN20w?=
+ =?utf-8?B?Z25nc2doQW5KYks3a1lhUDlvQ21TeVJ2MXhZRGxVck11Y3lrZndIcWZ5NFVR?=
+ =?utf-8?B?Vi9YME0xZWNacDlCTUs1TVdlOVVlb09FSytSM1FNV1pYT1Q0dW4yeUh4cFo5?=
+ =?utf-8?B?UmdwTGhyR1puY2xNSUh6VHpkaUlUWE9jTlFrNnE1YVlGa3dhcFZSMFpMZGhY?=
+ =?utf-8?B?cFVxME13a3VoN21uOU9seU1xMUVNTEo2TTBmdUYraXl0am8xN2R5UDYxKzZa?=
+ =?utf-8?B?ZHc5bUJqV0RJV084QUUyN29KZmZOUmtrZ0NiVHhPMlNFeUdwMlZWTDJwS2Qy?=
+ =?utf-8?B?S1U0QkNHMVRUbVl3QTdoOE56K0FKRm42Y3ZJOE4yYW9QakhEejNtbmV5YTBX?=
+ =?utf-8?B?bVIrNnFHbEpJalYrbHZuZnFRSHNtMUxBb004ZXdxcWEzN0lJZlcvVmxKNmFE?=
+ =?utf-8?B?eWZkYVZBWWhYMmUrQmtpamRNTmZ1VGkvVWdNSldJRFE4RjlOM1BEc3FCTGtL?=
+ =?utf-8?B?ZHFSUmhWVlJwUDRLR2xCREw2ZjFuSGlEanVrMXMxT0ZmcUI2ZDlGUENmUkRH?=
+ =?utf-8?B?VDlVQnNNSWROMmtNVVE2Zi9uT1B1UGdUeUY3bHRxc2hrRnBrKzF2U2Iwak9S?=
+ =?utf-8?B?TFhmSXgzSHptL3dmRHQ3WkxHN25VRUJ6ZG5qTXZOdU1YekNnZTgyQWt5d2ZO?=
+ =?utf-8?B?dnRWMDNPcEZ3RkRoYUVFWUtBTDNIakxtSEJXeU1yK0trVEdTa0l4allzMm9I?=
+ =?utf-8?B?RFlmVDM5SG03U1ZFQzVBMkk3WC90NVBXS0trMDh2bUFEN3pneUdHZS8yU2hG?=
+ =?utf-8?B?TVQ5aG5DcU8zVlc2UTBHZHY5cEJtRDBPeEJQZmYvVVNzaDliRXUrSmNGOTdT?=
+ =?utf-8?B?akJ4K1VkcklkbkxKOUxhd1ErenZLdHB5dGs1Z1ZvSmNlZW1sSGRlNUdrWVBM?=
+ =?utf-8?Q?mVmm0KZpm039N22Nvrr5FzP3NV0fBIGoKVPId?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 87553f54-2ced-4aa3-8cf4-08df5cda37bd
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:40:31.8869
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:40:41.9428
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 55xqp6DLc3RhcgK9MhXwA64LzRTF9kBPK9wOYhv8GwjRsqn0KcAx0yIu/Cx9BrlTo1sNz/2gpH6YNZJxGTi2KA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL4PR11MB8798
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: m/YkUrbCjn/o+RfK0m+NQxAAmYV5MDlnDo3S3T4/5J9tHxMUMXMjUbhXYiXiq/fKjbOYc4iCCPlWHnlfnZevjEhEHx/KGEQiGc2diSTJqUQZCW+L+guDN/DzcQSPipEg
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA6PR04MB11885
 
-Hi Qais,
+From: Peng Fan <peng.fan@nxp.com>
 
-On Wed, Dec 16, 2026 at 02:31:54AM +0000, Qais Yousef wrote:
-> > On Fri, Apr 10, 2026 at 11:30 AM Peter Zijlstra <peterz@infradead.org> wrote:
-> > >
-> > > On Fri, Apr 10, 2026 at 04:59:19PM +0800, Chen, Yu C wrote:
-> > >
-> > > > > This is pretty terrible. If you want LLC size, add it to the topology
-> > > > > information (and ideally integrate with RDT) and make proportional to
-> > > > > cpumask size, such that if someone cuts the domain in pieces, they get
-> > > > > proportional size etc.
-> > > > >
-> > > >
-> > > > If I understand correctly, do you mean the following:
-> > > >
-> > > > 1.Introduce a generic arch_get_llc_size() as a wrapper
-> > > >   around the existing get_cpu_cacheinfo_level(), which
-> > > >   returns the llc_size. Both the scheduler and RDT can
-> > > >   use arch_get_llc_size().
-> > >
-> > > The tie in with RDT was more to affect the return of
-> > > arch_get_llc_size(). Eg. when RDT takes away some ways for specific
-> > > tasks, then the total effective size gets reduced for generic use.
-> > >
-> > >
-> > > > 2. The sched domain stores llc_size in
-> > > >	sd->res_size = llc_size * sd_span / arch_llc_span,
-> > > >	and the cache_aware_scheduler uses sd->res_size for
-> > > >	the comparison.
-> > >
-> > > Just so.
-> > >
-> > > > We will adjust the code accordingly.
-> > >
-> > > Thanks.
-> > >
-> > > > > Also, if we have NUMA_BALANCING on, that can provide a much better
-> > > > > estimate for the actual size.
-> > > > >
-> > > > > Just using RSS seems like a very bad metric here.
-> > > > >
-> > > >
-> > > > Got it. Currently we lack accurate memory footprint metrics in
-> > > > the kernel. If we support user-provided hints in the future, we
-> > > > can leverage RDT llc_occupancy metrics(Is it legal to use
-> > > > RDT's metrics directly in the kernel? It would switch from
-> > > > MSR-read to MMIO read thus less overhead). For now, let me have
-> > > > a try how to leverage NUMA fault-in stats. If NUMA balancing
-> > > > is off, I need to think more on how to avoid over-aggregation for
-> > > > memory-intensive workloads.
-> > >
-> > > There is also things like this:
-> > >
-> > >   https://lkml.kernel.org/r/20260323095104.238982-1-bharata@amd.com
-> > >
-> > > But yeah, in an ideal world we could be looking at LLC cache hit/miss
-> > > information... streaming workloads would have very low hit rate.
-> > >
-> > > But yes, possible prctl() controls could help, create tools to disable
-> > > things per program etc.
-> 
-> (focusing on Peter's last reply here)
-> 
-> So I really don't like the heuristic based approach and think that userspace
-> must opt-in if they care; and they can already use perf to figure out what
-> tasks they care about can benefit from tagging to let us know we should keep
-> them within the same LLC (or whatever cache level).
->
+The regmap_mmio_context is allocated with a __free(kfree) scope so it
+is freed automatically on every error path. Remove the err_free label
+and its explicit kfree() call.
 
-Yes, user-provided hint is useful to make good decisions, and we are working
-on that[4]. That version aims to provide a generic helpers to allow different
-user space tool(including schedqos) to manipulate the tagging / parameters tuning.  
+return_ptr() transfers ownership of the context to the caller on
+success.
+
+The no-clock success path returns the context directly, so the
+scope-based cleanup frees it before the caller can use it. Use
+return_ptr() on this path as well to transfer ownership to the caller.
+
+No functional change.
+
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
+---
+ drivers/base/regmap/regmap-mmio.c | 25 ++++++++-----------------
+ 1 file changed, 8 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/base/regmap/regmap-mmio.c b/drivers/base/regmap/regmap-mmio.c
+index a7eeb9498cd2..a27fd28c4190 100644
+--- a/drivers/base/regmap/regmap-mmio.c
++++ b/drivers/base/regmap/regmap-mmio.c
+@@ -409,7 +409,6 @@ static struct regmap_mmio_context *regmap_mmio_gen_context(struct device *dev,
+ 					void __iomem *regs,
+ 					const struct regmap_config *config)
+ {
+-	struct regmap_mmio_context *ctx;
+ 	int min_stride;
+ 	int ret;
  
-> I got some LLM help to get me through the cookie management in schedqos [1].
-> Paired with my proposal on generic schedqos interface [2] it should be possible
-> now to do something like below to write a simple config file to describe what
-> tasks within a process (or across processes) should be grouped together to stay
-> within the same LLC. I just didn't do the kernel part which needs a patch on
-> top of [2]; I gave some ideas in LPC talk on possible methods to describe this
-> [3].
-> 
-> Tim, Chen, interested in doing the kernel plumbing to see how we can delegate
-> the annotation (hopfully fully) to userspace and relief the kernel from
-> heuristics management that will ping-pong and defer to userspace to pick their
-> trade-offs with clear mechanisms? Nothing prevents us from writing a daemon on
-> top of that to auto create configs; 
-
-Yes, we'd like to provide the choice for user space to decide whether to do aggregation
-and when to stop it, based on real-time statistics, either from the kernel (utilization,
-footprint) or from user space (perf). Meanwhile, the in-kernel strategy is also needed,
-as we gathered feedback during the past half year after cache-aware-scheduling was merged
-that end users might want to deploy cache-aware-scheduling without interfering with user
-space. It would be ideal if everything were transparent to the tenant.
-
-> I think it should be a simple run perf; run workload during activity of interest,
-> and figure out which tasks are working on the same data set and can benefit from
-> cache awareness and tag them.
->
-
-Yes, as we discussed previously, I was thinking that running perf c2c would be an option
-for finding the tasks that share data. The HITM events indicate writers and readers accessing
-the same cache line, and thus the same data set. So we can tag the writers and readers into
-the same group.
-
-Besides that, although we can run perf c2c in user space, I also found that there is ongoing
-work to leverage perf events directly in kernel space, without user space involved. DAMON's
-access-aware monitoring [5][6] seems to develop that now. Maybe Cache-Aware-Scheduling could
-also leverage that (I'm trying to study that part).
+@@ -430,7 +429,7 @@ static struct regmap_mmio_context *regmap_mmio_gen_context(struct device *dev,
+ 	if (config->use_relaxed_mmio && config->io_port)
+ 		return ERR_PTR(-EINVAL);
  
-> The top patch in schedqos has a hacky example using my rampup multiplier
-> proposal for easy testing the cookie is passed correctly. But a realistic one
-> might be something below (note you must define the global cookie iin
-> configs/global_cookies/$file.json)
-> 
-> 	{
-> 		"nginx": {
-> 			"qos": "QOS_USER_INTERACTIVE",
-> 			"local_cookies": [
-> 				{
-> 					"qos": "SCHED_QOS_DATA_DEP",
-> 					"name": "nginx_workers"
-> 				}
-> 			],
-> 			"cookie": {
-> 				"scope": "local",
-> 				"qos": "SCHED_QOS_DATA_DEP",
-> 				"name": "nginx_workers"
-> 			},
-> 			"thread_qos": {
-> 				"nginx-db*": {
-> 					"cookie": {
-> 						"scope": "global",
-> 						"qos": "SCHED_QOS_DATA_DEP",
-> 						"name": "nginx_postgres_cache"
-> 					}
-> 				}
-> 			}
-> 		},
-> 		"postgres": {
-> 			"qos": "QOS_USER_INTERACTIVE",
-> 			"cookie": {
-> 				"scope": "global",
-> 				"qos": "SCHED_QOS_DATA_DEP",
-> 				"name": "nginx_postgres_cache"
-> 			}
-> 		}
-> 	}
-> 
-> Note that after `sudo make install` and `sudo schedqos restart --daemon` the
-> new settings will apply. So you can iterate and test without having to restart
-> any workload. Simply update the configs and restart.
-> 
-> Also note that the description supports doing something similar to what you do
-> now which tag all tasks in a process with a cookie (which is what the example
-> above does by setting cookie in the "process" scope); but the smart way is to
-> use "thread_qos" to tag specific tasks that really benefit from locality and
-> avoid over committing. But the description is flexible so that the policy is
-> left to the users reaping the benefit or the broken pieces if they did it
-> wrong.
-> 
-> Would something like this help give the users what they need to solve their
-> problems? Once I have vetted this better (hopefully with your help to confirm
-> it works well) - I will add group support so that we can mirror cgroup and
-> allow custom policy based on groups which you mentioned in the past might be
-> important.
-> 
+-	ctx = kzalloc_obj(*ctx);
++	struct regmap_mmio_context *ctx __free(kfree) = kzalloc_obj(*ctx);
+ 	if (!ctx)
+ 		return ERR_PTR(-ENOMEM);
+ 
+@@ -482,8 +481,7 @@ static struct regmap_mmio_context *regmap_mmio_gen_context(struct device *dev,
+ 			}
+ 			break;
+ 		default:
+-			ret = -EINVAL;
+-			goto err_free;
++			return ERR_PTR(-EINVAL);
+ 		}
+ 		break;
+ 	case REGMAP_ENDIAN_BIG:
+@@ -520,36 +518,29 @@ static struct regmap_mmio_context *regmap_mmio_gen_context(struct device *dev,
+ 			}
+ 			break;
+ 		default:
+-			ret = -EINVAL;
+-			goto err_free;
++			return ERR_PTR(-EINVAL);
+ 		}
+ 		break;
+ 	default:
+-		ret = -EINVAL;
+-		goto err_free;
++		return ERR_PTR(-EINVAL);
+ 	}
+ 
+ 	if (clk_id == NULL)
+-		return ctx;
++		return_ptr(ctx);
+ 
+ 	ctx->clk = clk_get(dev, clk_id);
+ 	if (IS_ERR(ctx->clk)) {
+ 		ret = PTR_ERR(ctx->clk);
+-		goto err_free;
++		return ERR_PTR(ret);
+ 	}
+ 
+ 	ret = clk_prepare(ctx->clk);
+ 	if (ret < 0) {
+ 		clk_put(ctx->clk);
+-		goto err_free;
++		return ERR_PTR(ret);
+ 	}
+ 
+-	return ctx;
+-
+-err_free:
+-	kfree(ctx);
+-
+-	return ERR_PTR(ret);
++	return_ptr(ctx);
+ }
+ 
+ struct regmap *__regmap_init_mmio_clk(struct device *dev, const char *clk_id,
 
-I took a look at your current schedqos version at [1] and [2]. Generally, I
-agree that we can let schedqos group related tasks together. One question
-is about the cookie mechanism. In __setscheduler_sched_qos(), the cookie is
-provided by user space and set per task via:
-WRITE_ONCE(p->sched_qos.rampup_multiplier,
-	    (unsigned int)attr->sched_qos_value);  
+-- 
+2.51.0
 
-This raises a question we have discussed for a while: is it mandatory for
-user space to provide a specific cookie value? For a user-provided
-cookie value:
-
-1. It might not be universal in the system. Cache-Aware-Scheduling wants to
-   make this grouping mechanism generic. For users who are OK with deploying
-   "binaries that are executed from the shell and directly managed by the admin,"
-   letting the user provide the cookie is good. However, in some production
-   environments, it is hard to force the user to deploy "admin-only binaries."
-
-2. Even if the user is OK with deploying "admin-only binaries," the kernel has
-   to figure out which group of tasks share the same cookie. This looks like extra
-   sort/search/bind logic. So the issue is about how we can group tasks, cookie
-   tagging is just one method.
-
-   On the contrary, currently in the kernel we already have a "cookie" for every
-   task: struct sched_cache_group. It is globally allocated dynamically at runtime,
-   and a task can join/leave a sched_cache_group freely. That is to say, the address
-   of a sched_cache_group is naturally a "cookie," just like core scheduling. With
-   this in hand, schedqos can group tasks directly, for example, by prctl() or
-   sched_setattr() [7]:
-
-   /* task with pid_src joins the group of task with pid_dst */
-   prctl(PR_SCHED_CACHE, PR_SCHED_CACHE_SHARE_FROM, pid_dst, pid_src, PIDTYPE_PID);
-   so we don't need to deal with cookie in user space.
-
-   Is it donable in scheqos to "tag" two tasks together via their PIDs without "cookie"
-   involved?
-
-thanks,
-Chenyu
-
-> I am in the process of cleaning things up, updating docs and creating new alpha
-> release with the cookie support. Sharing this earlier to get the ball rolling
-> hopefully.
-> 
-> [1] https://github.com/qais-yousef/schedqos/commit/55a2242bafda019d3044eb1d50f5d745ff3f616d
-> [2] https://github.com/qais-yousef/linux/commit/078718223735abe7902435d5952f756c89462141
-> [3] https://lpc.events/event/20/contributions/2571/
-
-
-[4] https://github.com/chen-yu-surf/linux/tree/cache_aware_prctl_v2
-[5] https://lore.kernel.org/damon/20260910171623.6638-1-ravis.opensrc@gmail.com/
-[6] https://lpc.events/event/20/contributions/2453/attachments/2032/4744/damon_extension_beyond_interleaving_merged.pdf
-[7] https://github.com/chen-yu-surf/linux/commit/5705f6d73b0992a8eaa213c15e938e070fce5746
