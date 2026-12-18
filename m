@@ -1,65 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610731;
-	b=pUBiyipCxI/ECTvr+sVoJNgLHpqZFlVSjOJetZrBTLwVO6QgJppntlD9/BaTlztNUaDn
-	 ngw2m9T0yVNEePyeedrt76w5N0QwmyiM20xJBtmpbp6vKWfKtXLXY5jliMk2g0U4hzzPE
-	 tN/ulSQVj1tM+vPmjS2bUbQPjTw9RTfTHk2GNkbfwmvPrerKYJwe3EeCicI9/Sj3wwX2I
-	 2DXMR3cacQLhhx4CmJTDHCofH+hTifaGbl6nzb1XqroxLyHwVdNWeQ0XpoS8hgXlT3u0m
-	 CT/VcKdWXlglllFy7nw4adMwTWF0hlg2gTNJJ2ljxd6HmF2VbcxugNmaLsxJn2JojyA==
+	t=1797610730;
+	b=F7nrxXP/XUh89ZjaqQ0ITTNkWHq3qBBOA6WJ6evN2GkChoBA4f9xlVD5SX2QLEOlE34I
+	 ZeKQOFhLDo1Ym6RMf68t9rU9NjEKtBcADzh3/BaepMoB2d6eHcYxFlwiwC24MjvOT8bpN
+	 up+lD/gsnW3Nsyenq6GJBfQ5z/UB4OMY+jeRaLMfQI5CkL8MkAEXTLDGAtRAG+qc7Gj+F
+	 JXjh7/OhjAAGH8zSblGPSdR9dCZtIyI7ESpHdCQPDkYxtQML1B+oCwEY10vCl1qteiqqf
+	 3QHpfMydMdFs257WH4XqEid9T4NNQ80JbjBPk7Zci/fWUBmKBeZRNSWbEK1zpvcMvBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610731;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=K1bZQGFgcWt50l/IxzFgXPbNNVP0Rk4EESb3aTKLfJM=;
-	b=nvjrg7SbjXY09B1R3odma9+8h/qCQyYsd/tiR3Hzjgs/1ILDOdYOFaqB7886yX/W8igm
-	 vQhvdkpNm9PB2Q1H4xM1q6/Iwsc75Y2SpqYJLwROy6/rJC99OMTGnUYbJJTQDPg3mGdKU
-	 HW/KFZlw/DIMMVnE770WfPXcyvhwtEFQFOIcyFYWDcc6Ax8zYYC5uHE91u975eN/+AVes
-	 SZ88bMtsLpUSvdA2IHtC2LPYcB9q7Md6hLkQtEj10fEAxlIA49y4npAowY2mg8WJbuLVv
-	 h4ba5RDrcGDWseNlnDyv29SYydz2Wl0zbisF0qvAaN/NqkCuiW2o0d6CwBL9VE11RLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610730;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=beApOHNyZHR2OVlUq9kf8sjLSrhYlSv2/APEsMYHiZY=;
+	b=H4CFDfOZPoOlyk2JjaURC0KV3wggZCCRjJSGkIjb80WSjRW9xaJVwpwA4H1dgyPx7bb1
+	 nEtD4XD+8txkGtgmCil8zJjZ8rdbjGtMWc50k9IDmlgtAPZ4pjO9m1I3D9McduM0DrvZC
+	 Y5xO/thP+55skAGheaGlx7D/+tCMYQ8bcRc1xE+fdkF9r7OcyMRmhlqEDNTpfa8vCfVr8
+	 F6WA8de3MxSYYSCU5r19vYY6oHnwZX9nVRircWFf1WZDFSXH3AehcLMf70unpCDF5FA9T
+	 RY9Zy2iBKy9BB8qrZR+ciSB1dS/YMRJp9xlJXsAQsSGM2RJasvY+m9cYP0to6iMRdPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ckwx8XUH;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04F72606A681
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:18:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F72606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="fTxJ/18t";
+	arc=none smtp.remote-ip=209.85.210.198
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AB0606A332
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:18:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3AB0606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ckwx8XUH
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8B8F71476;
-	Fri, 18 Dec 2026 08:18:47 -0800 (PST)
-Received: from gentoo-vm (kajpuc01-mac-mini.manchester.arm.com [10.33.9.44])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4B7553F86F;
-	Fri, 18 Dec 2026 08:18:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797610730; bh=28DWTHZhJXktyPrvkyOzdc+jCl5th1gCw0Dr67g5fHk=;
-	h=From:To:Cc:Subject:Date:From;
-	b=ckwx8XUHEovBjtXNwL4BdDhbeH4nfHCYE9tOiwGSiNoMEW3LiFeNQs9pDS2aeMk3r
-	 qXxhWkGv8RGNB9pTSl3V6cOUBqZz8mq0x1UoNQiWViRVjTxxwjnfqxbAp9rFIrKKnW
-	 Mrf76bnl4XDrlDlSwNKrfXqaF4Foz2oPsiyr7JAU=
-From: Kajetan Puchalski <kajetan.puchalski@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Kajetan Puchalski <kajetan.puchalski@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2
-Date: Fri, 18 Dec 2026 16:16:20 +0000
-Message-ID: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fTxJ/18t
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e93df2e267so1138140b3a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:18:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797610729; x=1798215529; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=beApOHNyZHR2OVlUq9kf8sjLSrhYlSv2/APEsMYHiZY=;
+        b=fTxJ/18tDHHHw1C4lq/fQeponQt+k1mYueA/mt4rtbCse9SZrGaCYVYLnoTS+i3/bO
+         lt04WMTBuKo0k4YCQ9RxDY+cZtvqn9J13jn5ZsMEd48zKQZ/aFMMoOjRfxBcI4/G8uFt
+         9rELR+H8vNnnvMWr0x9M/uiH1FxmMJV37R6XHrdpt/AKCtvBxID5VGkehsmbtG6EWU5Y
+         +hjP286ccYdMCBLEoG5Q0QtwHa7t80O/BHvECbAhSbETm43KsVhUO/BIFUxxOFO9tp4b
+         xt62JqF2YAdK8GsgSe7OUjiYuU2E56luDJ4R1oefmEIphqXcr/iumMA4Ozx5OTFWx5oj
+         MBJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797610729; x=1798215529;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=beApOHNyZHR2OVlUq9kf8sjLSrhYlSv2/APEsMYHiZY=;
+        b=uK99lZuxeoyMxOZkidfzen8N9rVo+UY/GbaJvI9jqAQL7/9X0057WociQWh/O/hLwF
+         vMAvO6g898H/vrAWKkSwXPrK+ya0YbSD/+scxJPMWeKXtVpvp+gZsmZkhKgZgiLBoUpW
+         +cBX72vKCbTukGB3S/j7n/9MZ5ALgyeL60Vzn5oeajPKuH1g+Q/t1o/veTjPhEN7wxEi
+         NfJg/g2yi5NhCURChznJ4Lv2nN+ue2xPCnFZVfzZ9CzkILzMcdWJ5uctkORoXcBydCmu
+         1EegYxBToySchc2it7hdkmKelobaj8CZthKyfV1SWFGd32IO+MW7yM2sOEX8zPW5xgiH
+         Hf/Q==
+X-Forwarded-Encrypted: i=1; AL+hErEK39r7EhZutRMmOlXU+pJF0J3dIVxXY0JVjJzLYqaSYTnheeGwo+03xvbWH8Zta//g4bFFvntvQgffGt4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFd1xKHlS/fPq3LU+83+il02EGyG5QvFaFq1eG0J86uwXY4OKp9
+	NxP18t8J7etNiyabAvPIwL/JJbA4lGd5LmozdgwX07Itg2OW3rZa5KFJHOgfHtAAFIogFshGaa0
+	NloeUE25aZ+Ue3Si9LaY26nZscOZuzrwmLQ==
+X-Received: from pfbfd5.prod.google.com ([2002:a05:6a00:2e85:b0:8b5:d577:733d])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:a28:b0:8e1:fed0:8418 with SMTP id d2e1a72fcca58-8f20dbe524fmr4743163b3a.6.1797610728731;
+ Fri, 18 Dec 2026 08:18:48 -0800 (PST)
+Date: Fri, 18 Dec 2026 16:18:48 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,167 +75,497 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218161848.1123809-1-rathodpriyank@google.com>
+Subject: [PATCH] PCI/DPC: Handle containment triggered before port enumeration
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Cc: "Oliver O'Halloran" <oohall@gmail.com>, linux-kernel@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org
+Content-Type: text/plain; charset="UTF-8"
 
-Accesses to CPTR_EL2 are not RES0/RES1 sanitised, meaning that e.g. a
-guest writing to a field which should be RES0 due to a particular
-feature not being exposed by the host can observe the write taking
-effect as if the feature was exposed. Specifically, on a system with
-FEAT_AMUv1 implemented on the host but not exposed by KVM, the guest can
-still use CPTR_EL2.TAM and receive vEL2 traps of AMU register accesses
-instead of receiving injected undefined register exceptions.
+While DPC Trigger Status is Set, a Downstream Port holds its LTSSM in
+the Disabled state (PCIe r7.0 sec 7.9.14.4).  DPC interrupts are only
+generated when DPC is triggered while DPC Interrupt Enable is Set, and
+dpc_enable() clears DPC Interrupt Status.  If a port is already in DPC
+when Linux enumerates it, e.g. because firmware triggered DPC before
+handing control to the OS or because a previous failed dpc_reset_link()
+left the port in DPC before the port was removed and its parent bus
+rescanned, nothing ever logs or clears DPC Trigger Status, leaving the
+Link below the port disabled until reboot.
 
-Move CPTR_EL2 to sanitised regs, apply the correct RES0 and RES1 masks
-depending on the VHE layout, and apply the masks in the
-vcpu_[read|write]_sys_reg fast path to ensure correct guest behaviour.
+Handle pre-existing containment synchronously during device capability
+initialization, before scanning behind the bridge or binding port
+services:
 
-Fixes: e19d533126ac ("KVM: arm64: nv: Add trap description for CPTR_EL2")
-Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
+- In pci_dpc_init(), when the OS owns DPC on a Root Port or Switch
+  Downstream Port (host->native_dpc && !pcie_ports_disabled), disable
+  DPC triggering and interrupts until dpc_probe() binds so containment
+  cannot trigger without a handler installed.  If DPC Trigger Status is
+  Set, log the containment event (or handle Surprise Down on hot-plug
+  ports), wait until Data Link Layer Link Active and DPC RP Busy read
+  0b (leaving the port in DPC on timeout per PCIe r7.0 sec 6.2.11),
+  clear stale AER/Device Status and DPC Trigger Status, and wait for the
+  Link to retrain and satisfy reset timing (PCIe r7.0 sec 6.6.1 and
+  7.9.14.4) unless the Link is disabled or slot power is off.
+- For Surprise Down on a hot-plug port, avoid both stalling ~2 s in
+  pcie_wait_for_link() + pcie_failed_link_retrain() on empty slots and
+  missing present/reinserted cards (or racing pciehp_probe() ->
+  pcie_init() slot power-off) when returning immediately: check out-of-band
+  PCI_EXP_SLTSTA_PDS immediately when PCI_EXP_SLTCTL_IBPD_DISABLE is Set,
+  or wait 20 ms for the LTSSM to leave Disabled (where in-band presence
+  reads 1b regardless of occupancy, PCIe r7.0 Table 4-61) into Detect and
+  run a bounded 100 ms poll for PDS, Link Training, or DLLLA before
+  calling pcie_wait_for_link().
+- In pcie_failed_link_retrain(), bail out when pci_dpc_pending() is
+  true so pci_device_add() does not attempt doomed link retraining or
+  clear LBMS while DPC still holds the Link disabled before
+  pci_dpc_init() runs (if training genuinely fails after DPC clears,
+  pcie_wait_for_link() invokes pcie_failed_link_retrain()).
+- In pci_aer_init(), defer clearing AER and Device Status when
+  pci_dpc_pending() indicates that pci_dpc_init() will handle a
+  pre-existing containment event, so AER error details and Surprise Down
+  status are preserved for logging and surprise-removal detection and
+  cleared afterward (including on wait timeout).
+- Guard dpc_process_rp_pio_error() against a NULL pdev->subordinate
+  (since pci_dpc_init() runs before the subordinate bus is allocated),
+  and check both config read errors and PCI_POSSIBLE_ERROR() across
+  dpc_wait_rp_inactive() and the new pre-existing containment helpers.
+
+Releasing pre-existing containment during pci_dpc_init() rather than
+asynchronously in dpc_probe() avoids waking a threaded IRQ handler under
+forced IRQ threading, avoids racing with port runtime autosuspend or
+pciehp enumeration, allows both hot-plug (including power-controlled)
+and non-hot-plug ports to enumerate their downstream devices during the
+subsequent bridge scan, and avoids re-running pcie_do_recovery() on
+pcieport rebind after subordinate devices have already received
+pci_channel_io_perm_failure.
+
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 ---
+Notes:
+I verified this patch on both bare-metal hardware and QEMU q35:
 
-Since v1: https://lore.kernel.org/kvmarm/20261217164615.1019886-2-kajetan.puchalski@arm.com/
+1. Bare-metal x86_64 server with an isolated PCIe Root Port (supporting
+   RP Extensions, Software Trigger, AER, and Data Link Layer Link Active
+   Reporting) connected to a PCIe SATA AHCI endpoint:
+   - Pre-existing DPC containment: after unbinding and removing the
+     endpoint and unbinding the AER and DPC port service drivers, I
+     latched DPC containment via DPC Software Trigger (DPC Trigger
+     Status=1, DLLLA=0), armed DPC Trigger and Interrupt Enable, removed
+     the Root Port via sysfs, and triggered a PCI bus rescan. Without
+     this patch, the Root Port remains stuck in containment with the
+     link down, disables its memory bridge window as unused, and fails
+     to enumerate the downstream endpoint even after dpc_probe() binds.
+     With this patch, pci_dpc_init() logs the pre-existing containment
+     event, clears DPC Trigger Status, retrains the link (DLLLA=1),
+     reassigns the memory bridge window, and allows the downstream
+     endpoint to enumerate and bind ahci cleanly (0 warnings or MCEs).
+   - Pre-armed DPC Control without trigger: verified via
+     /sys/bus/pci_express/drivers_autoprobe=0 that pci_dpc_init() clears
+     pre-armed DPC Trigger and Interrupt Enable bits before dpc_probe()
+     binds.
 
-* Reworked RES mask construction to use the proper FEAT_MAP machinery
-* Included applying the mask in vcpu_read_sys_reg
+2. QEMU q35 (exact commit, CONFIG_PROVE_LOCKING=y,
+   CONFIG_DEBUG_ATOMIC_SLEEP=y) with an occupied Root Port (e1000e) and
+   an empty hot-plug Root Port using a pci_ops proxy emulating DPC with
+   RP Extensions and RP PIO Log Size 4:
+   - Pre-existing AER DLP and RP PIO + RP Busy drain: pci_aer_init()
+     defers clearing AER/Device Status; pci_dpc_init() logs the
+     preserved error safely with NULL pdev->subordinate, waits for
+     DLLLA=0 and RP Busy=0, clears AER/Device Status and DPC Trigger
+     Status, retrains the link, and enumerates e1000e cleanly.
+   - Pre-existing Surprise Down on an empty hot-plug slot (PDS=0, SURPDN
+     Set): clears SURPDN and DPC Trigger Status and exits via
+     dpc_wait_for_presence() (~129 ms) without stalling in
+     pcie_wait_for_link(true).
+   - RP Busy and DLLLA timeouts (~1000 ms): leaves DPC Trigger Status
+     Set per PCIe r7.0 sec 6.2.11 while still clearing deferred AER and
+     Device Status registers.
+   - Non-contained port with stale DPC Interrupt Status and pre-armed
+     DPC Control: clears both before dpc_probe() binds, with 0 warnings
+     or lockdep splats.
 
----
- arch/arm64/include/asm/kvm_arm.h  |  1 +
- arch/arm64/include/asm/kvm_host.h |  2 +-
- arch/arm64/kvm/config.c           | 35 +++++++++++++++++++++++++++++++
- arch/arm64/kvm/nested.c           |  4 ++++
- arch/arm64/kvm/sys_regs.c         |  4 +++-
- 5 files changed, 44 insertions(+), 2 deletions(-)
+Note on overlap: the two defensive guards in dpc_wait_rp_inactive() and
+dpc_process_rp_pio_error() overlap with my separate standalone patches
+("PCI/DPC: Avoid NULL pointer dereference if Root Port has no subordinate
+bus" and "PCI/DPC: Don't act on all-ones register reads when handling DPC
+events"); I am happy to rebase this patch on top of them if preferred.
 
-diff --git a/arch/arm64/include/asm/kvm_arm.h b/arch/arm64/include/asm/kvm_arm.h
-index ba0062849be9..6eea4da2ccd5 100644
---- a/arch/arm64/include/asm/kvm_arm.h
-+++ b/arch/arm64/include/asm/kvm_arm.h
-@@ -218,6 +218,7 @@
- 				 GENMASK(19, 14) |	\
- 				 BIT(11))
- 
-+#define CPTR_VHE_EL2_RES1	0
- #define CPTR_VHE_EL2_RES0	(GENMASK(63, 32) |	\
- 				 GENMASK(27, 26) |	\
- 				 GENMASK(23, 22) |	\
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 97332ffcb130..9e403a65246f 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -596,7 +596,6 @@ enum vcpu_sysreg {
- 
- 	/* EL2 registers */
- 	ACTLR_EL2,	/* Auxiliary Control Register (EL2) */
--	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
- 	HACR_EL2,	/* Hypervisor Auxiliary Control Register */
- 	TTBR0_EL2,	/* Translation Table Base Register 0 (EL2) */
- 	TTBR1_EL2,	/* Translation Table Base Register 1 (EL2) */
-@@ -624,6 +623,7 @@ enum vcpu_sysreg {
- 
- 	/* Anything from this can be RES0/RES1 sanitised */
- 	MARKER(__SANITISED_REG_START__),
-+	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
- 	SCTLR_EL2,	/* System Control Register (EL2) */
- 	TCR2_EL2,	/* Extended Translation Control Register (EL2) */
- 	SCTLR2_EL2,	/* System Control Register 2 (EL2) */
-diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
-index adaf26ab93b8..f7a07119e481 100644
---- a/arch/arm64/kvm/config.c
-+++ b/arch/arm64/kvm/config.c
-@@ -1295,6 +1295,33 @@ static const struct reg_bits_to_feat_map mdcr_el2_feat_map[] = {
- static const DECLARE_FEAT_MAP(mdcr_el2_desc, MDCR_EL2,
- 			      mdcr_el2_feat_map, FEAT_AA64EL2);
- 
-+static const struct reg_bits_to_feat_map vhe_cptr_el2_feat_map[] = {
-+	NEEDS_FEAT(CPTR_EL2_TCPAC | CPACR_EL1_FPEN, FEAT_AA64EL2),
-+	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
-+	NEEDS_FEAT(CPACR_EL1_E0POE, FEAT_S1POE),
-+	NEEDS_FEAT(CPACR_EL1_TTA, FEAT_TRC_SR),
-+	NEEDS_FEAT(CPACR_EL1_SMEN, FEAT_SME),
-+	NEEDS_FEAT(CPACR_EL1_ZEN, FEAT_SVE),
-+	FORCE_RES0(CPTR_VHE_EL2_RES0),
-+	FORCE_RES1(CPTR_VHE_EL2_RES1),
-+};
-+
-+static const DECLARE_FEAT_MAP(vhe_cptr_el2_desc, CPTR_VHE_EL2,
-+			      vhe_cptr_el2_feat_map, FEAT_AA64EL2);
-+
-+static const struct reg_bits_to_feat_map cptr_el2_feat_map[] = {
-+	NEEDS_FEAT(CPTR_EL2_TCPAC | CPTR_EL2_TFP, FEAT_AA64EL2),
-+	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
-+	NEEDS_FEAT(CPTR_EL2_TTA, FEAT_TRC_SR),
-+	NEEDS_FEAT_FLAG(CPTR_EL2_TSM, AS_RES1, FEAT_SME),
-+	NEEDS_FEAT_FLAG(CPTR_EL2_TZ, AS_RES1, FEAT_SVE),
-+	FORCE_RES0(CPTR_NVHE_EL2_RES0),
-+	FORCE_RES1(CPTR_NVHE_EL2_RES1),
-+};
-+
-+static const DECLARE_FEAT_MAP(cptr_el2_desc, CPTR_NVHE_EL2,
-+			      cptr_el2_feat_map, FEAT_AA64EL2);
-+
- static const struct reg_bits_to_feat_map vtcr_el2_feat_map[] = {
- 	NEEDS_FEAT(VTCR_EL2_HDBSS, FEAT_HDBSS),
- 	NEEDS_FEAT(VTCR_EL2_HAFT, FEAT_HAFT),
-@@ -1446,6 +1473,8 @@ void __init check_feature_map(void)
- 	check_reg_desc(&sctlr_el1_desc);
- 	check_reg_desc(&sctlr_el2_desc);
- 	check_reg_desc(&mdcr_el2_desc);
-+	check_reg_desc(&vhe_cptr_el2_desc);
-+	check_reg_desc(&cptr_el2_desc);
- 	check_reg_desc(&vtcr_el2_desc);
- 	check_reg_desc(&ich_hfgrtr_desc);
- 	check_reg_desc(&ich_hfgwtr_desc);
-@@ -1713,6 +1742,12 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg)
- 	case ICH_HFGITR_EL2:
- 		resx = compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
- 		break;
-+	case CPTR_EL2:
-+		if (kvm_has_feat(kvm, FEAT_E2H0))
-+			resx = compute_reg_resx_bits(kvm, &cptr_el2_desc, 0, 0);
-+		else
-+			resx = compute_reg_resx_bits(kvm, &vhe_cptr_el2_desc, 0, 0);
-+		break;
- 	default:
- 		WARN_ON_ONCE(1);
- 		resx = (typeof(resx)){};
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 4d83281a7a28..12c8b81e3f58 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -2112,6 +2112,10 @@ int kvm_init_nv_sysregs(struct kvm_vcpu *vcpu)
- 	resx = get_reg_fixed_bits(kvm, MDCR_EL2);
- 	set_sysreg_masks(kvm, MDCR_EL2, resx);
- 
-+	/* CPTR_EL2 */
-+	resx = get_reg_fixed_bits(kvm, CPTR_EL2);
-+	set_sysreg_masks(kvm, CPTR_EL2, resx);
-+
- 	/* CNTHCTL_EL2 */
- 	resx.res0 = GENMASK(63, 20);
- 	resx.res1 = 0;
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index c7d91138a6d4..93cddbd8166f 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -345,7 +345,8 @@ u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
- 			return val;
- 		case CPTR_EL2:
- 			if (cpus_have_final_cap(ARM64_HAS_NV2P1))
--				return read_sysreg_el1(SYS_CPACR);
-+				return kvm_vcpu_apply_reg_masks(
-+					vcpu, reg, read_sysreg_el1(SYS_CPACR));
- 			else
- 				return __vcpu_sys_reg(vcpu, reg);
- 		default:
-@@ -394,6 +395,7 @@ void vcpu_write_sys_reg(struct kvm_vcpu *vcpu, u64 val, enum vcpu_sysreg reg)
- 			write_sysreg_el1(val, SYS_CNTKCTL);
- 			break;
- 		case CPTR_EL2:
-+			val = kvm_vcpu_apply_reg_masks(vcpu, CPTR_EL2, val);
- 			write_sysreg_el1(val, SYS_CPACR);
- 			break;
- 		default:
--- 
-2.56.1
+ drivers/pci/pci.h      |   2 +
+ drivers/pci/pcie/aer.c |  13 ++-
+ drivers/pci/pcie/dpc.c | 253 ++++++++++++++++++++++++++++++++++++-----
+ drivers/pci/quirks.c   |   3 +-
+ 4 files changed, 241 insertions(+), 30 deletions(-)
 
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 063fd30c93f4..0d287b9807ff 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -964,6 +964,7 @@ struct rcec_ea {
+ void pci_save_dpc_state(struct pci_dev *dev);
+ void pci_restore_dpc_state(struct pci_dev *dev);
+ void pci_dpc_init(struct pci_dev *pdev);
++bool pci_dpc_pending(struct pci_dev *pdev);
+ void dpc_process_error(struct pci_dev *pdev);
+ pci_ers_result_t dpc_reset_link(struct pci_dev *pdev);
+ bool pci_dpc_recovered(struct pci_dev *pdev);
+@@ -972,6 +973,7 @@ unsigned int dpc_tlp_log_len(struct pci_dev *dev);
+ static inline void pci_save_dpc_state(struct pci_dev *dev) { }
+ static inline void pci_restore_dpc_state(struct pci_dev *dev) { }
+ static inline void pci_dpc_init(struct pci_dev *pdev) { }
++static inline bool pci_dpc_pending(struct pci_dev *pdev) { return false; }
+ static inline bool pci_dpc_recovered(struct pci_dev *pdev) { return false; }
+ #endif
+ 
+diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
+index 1973b6eba6b3..3c61ef80b111 100644
+--- a/drivers/pci/pcie/aer.c
++++ b/drivers/pci/pcie/aer.c
+@@ -401,6 +401,7 @@ void pci_restore_aer_state(struct pci_dev *dev)
+ 
+ void pci_aer_init(struct pci_dev *dev)
+ {
++	bool clear_status;
+ 	int n;
+ 
+ 	if (!pci_is_pcie(dev))
+@@ -415,6 +416,13 @@ void pci_aer_init(struct pci_dev *dev)
+ 	ratelimit_state_init(&dev->aer_info->nonfatal_ratelimit,
+ 			     DEFAULT_RATELIMIT_INTERVAL, DEFAULT_RATELIMIT_BURST);
+ 
++	/*
++	 * If OS-owned DPC is already triggered on this port, preserve AER
++	 * and Device Status registers so pci_dpc_init() can inspect and
++	 * clear them when releasing containment.
++	 */
++	clear_status = pcie_aer_is_native(dev) && !pci_dpc_pending(dev);
++
+ 	dev->aer_cap = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ERR);
+ 	if (!dev->aer_cap)
+ 		goto enable;
+@@ -438,9 +446,10 @@ void pci_aer_init(struct pci_dev *dev)
+ 					       dev->aer_cap + PCI_ERR_COR_MASK,
+ 					       PCI_ERR_COR_ADV_NFAT, 0);
+ 
+-	pci_aer_clear_status(dev);
++	if (clear_status)
++		pci_aer_clear_status(dev);
+ enable:
+-	if (pcie_aer_is_native(dev))
++	if (clear_status)
+ 		pcie_clear_device_status(dev);
+ 
+ 	if (pci_aer_available())
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index e030811a43c7..0e9af13ea82d 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -123,11 +123,14 @@ static int dpc_wait_rp_inactive(struct pci_dev *pdev)
+ 	u16 cap = pdev->dpc_cap, status;
+ 
+ 	pci_read_config_word(pdev, cap + PCI_EXP_DPC_STATUS, &status);
+-	while (status & PCI_EXP_DPC_RP_BUSY &&
+-					!time_after(jiffies, timeout)) {
++	while (!PCI_POSSIBLE_ERROR(status) &&
++	       (status & PCI_EXP_DPC_RP_BUSY) &&
++	       !time_after(jiffies, timeout)) {
+ 		msleep(10);
+ 		pci_read_config_word(pdev, cap + PCI_EXP_DPC_STATUS, &status);
+ 	}
++	if (PCI_POSSIBLE_ERROR(status))
++		return -ENODEV;
+ 	if (status & PCI_EXP_DPC_RP_BUSY) {
+ 		pci_warn(pdev, "root port still busy\n");
+ 		return -EBUSY;
+@@ -210,7 +213,7 @@ static void dpc_process_rp_pio_error(struct pci_dev *pdev)
+ 	pcie_read_tlp_log(pdev, cap + PCI_EXP_DPC_RP_PIO_HEADER_LOG,
+ 			  cap + PCI_EXP_DPC_RP_PIO_TLPPREFIX_LOG,
+ 			  dpc_tlp_log_len(pdev),
+-			  pdev->subordinate->flit_mode,
++			  pdev->subordinate && pdev->subordinate->flit_mode,
+ 			  &tlp_log);
+ 	pcie_print_tlp_log(pdev, &tlp_log, KERN_ERR, dev_fmt(""));
+ 
+@@ -409,44 +412,240 @@ static irqreturn_t dpc_irq(int irq, void *context)
+ 	return IRQ_HANDLED;
+ }
+ 
+-void pci_dpc_init(struct pci_dev *pdev)
++static bool pci_dpc_is_native(struct pci_dev *pdev)
+ {
+-	u16 cap;
++	struct pci_host_bridge *host = pci_find_host_bridge(pdev->bus);
++	int type = pci_pcie_type(pdev);
+ 
+-	pdev->dpc_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_DPC);
+-	if (!pdev->dpc_cap)
++	return (type == PCI_EXP_TYPE_ROOT_PORT ||
++		type == PCI_EXP_TYPE_DOWNSTREAM) &&
++	       host->native_dpc && !pcie_ports_disabled;
++}
++
++/**
++ * pci_dpc_pending - whether native DPC will handle a pre-existing trigger
++ * @pdev: PCI device
++ *
++ * Return: true if @pdev is a Downstream Port with OS-owned DPC whose DPC
++ * Trigger Status is Set.  Used during enumeration so pcie_failed_link_retrain()
++ * skips doomed retraining while DPC holds the Link disabled and pci_aer_init()
++ * preserves AER and Device Status registers until pci_dpc_init() logs and
++ * clears the containment event.
++ */
++bool pci_dpc_pending(struct pci_dev *pdev)
++{
++	u16 dpc, status;
++
++	if (!pci_dpc_is_native(pdev))
++		return false;
++
++	dpc = pdev->dpc_cap ?: pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_DPC);
++	if (!dpc)
++		return false;
++
++	if (pci_read_config_word(pdev, dpc + PCI_EXP_DPC_STATUS, &status) ||
++	    PCI_POSSIBLE_ERROR(status))
++		return false;
++
++	return status & PCI_EXP_DPC_STATUS_TRIGGER;
++}
++
++static bool dpc_wait_for_presence(struct pci_dev *pdev)
++{
++	unsigned long timeout;
++	u16 sltctl, sltsta, lnksta;
++
++	if (pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &sltctl) ||
++	    PCI_POSSIBLE_ERROR(sltctl))
++		return false;
++
++	/*
++	 * When In-Band PD Disable is Set, Presence Detect State reflects
++	 * out-of-band PRSNT# immediately (PCIe r7.0 sec 7.5.3.11).
++	 */
++	if (sltctl & PCI_EXP_SLTCTL_IBPD_DISABLE) {
++		if (pcie_capability_read_word(pdev, PCI_EXP_SLTSTA, &sltsta) ||
++		    PCI_POSSIBLE_ERROR(sltsta) ||
++		    pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta) ||
++		    PCI_POSSIBLE_ERROR(lnksta))
++			return false;
++
++		return (sltsta & PCI_EXP_SLTSTA_PDS) ||
++		       (lnksta & (PCI_EXP_LNKSTA_DLLLA | PCI_EXP_LNKSTA_LT));
++	}
++
++	/*
++	 * While DPC holds the LTSSM in Disabled, in-band presence detect
++	 * reads 1b regardless of slot occupancy, then drops to 0b in Detect
++	 * until Receiver Detection moves an occupied slot into Polling
++	 * (PCIe r7.0 Table 4-61).  Give the Port time to enter Detect so an
++	 * empty slot clears PDS, then poll long enough for Detect.Quiet
++	 * (12 ms +50%) and Detect.Active (up to 12 ms +50%) to detect a
++	 * present or reinserted device (PCIe r7.0 sec 4.2.7.1, 6.6.1).
++	 */
++	msleep(20);
++	timeout = jiffies + msecs_to_jiffies(100);
++
++	for (;;) {
++		if (pcie_capability_read_word(pdev, PCI_EXP_SLTSTA, &sltsta) ||
++		    PCI_POSSIBLE_ERROR(sltsta) ||
++		    pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta) ||
++		    PCI_POSSIBLE_ERROR(lnksta))
++			return false;
++
++		if ((sltsta & PCI_EXP_SLTSTA_PDS) ||
++		    (lnksta & (PCI_EXP_LNKSTA_DLLLA | PCI_EXP_LNKSTA_LT)))
++			return true;
++
++		if (time_after(jiffies, timeout))
++			return false;
++
++		msleep(20);
++	}
++}
++
++static void dpc_clear_pre_existing_containment(struct pci_dev *pdev)
++{
++	u16 cap = pdev->dpc_cap, status, ctl, lnkctl, sltctl;
++	bool surpdn;
++	u32 sltcap;
++
++	if (!pci_dpc_is_native(pdev))
+ 		return;
+ 
+-	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
+-	if (!(cap & PCI_EXP_DPC_CAP_RP_EXT))
++	/*
++	 * Disable DPC triggering and interrupts until dpc_probe() binds so
++	 * containment cannot trigger while no DPC handler is installed.
++	 */
++	if (pci_read_config_word(pdev, cap + PCI_EXP_DPC_CTL, &ctl) ||
++	    PCI_POSSIBLE_ERROR(ctl))
++		return;
++	if (ctl & (PCI_EXP_DPC_CTL_EN_MASK | PCI_EXP_DPC_CTL_INT_EN)) {
++		ctl &= ~(PCI_EXP_DPC_CTL_EN_MASK | PCI_EXP_DPC_CTL_INT_EN);
++		pci_write_config_word(pdev, cap + PCI_EXP_DPC_CTL, ctl);
++	}
++
++	if (pci_read_config_word(pdev, cap + PCI_EXP_DPC_STATUS, &status) ||
++	    PCI_POSSIBLE_ERROR(status))
++		return;
++
++	if (!(status & PCI_EXP_DPC_STATUS_TRIGGER)) {
++		if (status & PCI_EXP_DPC_STATUS_INTERRUPT)
++			pci_write_config_word(pdev, cap + PCI_EXP_DPC_STATUS,
++					      PCI_EXP_DPC_STATUS_INTERRUPT);
++		return;
++	}
++
++	pci_info(pdev, "port already in DPC, status:%#06x\n", status);
++
++	surpdn = dpc_is_surprise_removal(pdev);
++	if (!surpdn)
++		dpc_process_error(pdev);
++
++	if (status & PCI_EXP_DPC_STATUS_INTERRUPT)
++		pci_write_config_word(pdev, cap + PCI_EXP_DPC_STATUS,
++				      PCI_EXP_DPC_STATUS_INTERRUPT);
++
++	/*
++	 * PCIe r7.0 sec 6.2.11 requires leaving the port in DPC until
++	 * Data Link Layer Link Active and DPC RP Busy read 0b.
++	 */
++	if (!pcie_wait_for_link(pdev, false)) {
++		pci_err(pdev, "Data Link Layer Link Active not cleared in 1000 msec\n");
++		goto err_clear_aer;
++	}
++
++	if (pdev->dpc_rp_extensions && dpc_wait_rp_inactive(pdev))
++		goto err_clear_aer;
++
++	if (surpdn) {
++		pci_aer_raw_clear_status(pdev);
++		pci_clear_surpdn_errors(pdev);
++		if (pcie_aer_is_native(pdev))
++			pcie_clear_device_status(pdev);
++	} else if (pcie_aer_is_native(pdev)) {
++		pci_aer_clear_status(pdev);
++		pcie_clear_device_status(pdev);
++	}
++
++	pci_write_config_word(pdev, cap + PCI_EXP_DPC_STATUS,
++			      PCI_EXP_DPC_STATUS_TRIGGER);
++
++	/*
++	 * Wait for the Link to retrain and honor PCIe r7.0 sec 6.6.1 and
++	 * 7.9.14.4 reset timing before scanning the downstream bus, unless
++	 * the Link is disabled, slot power is off, or a hot-plug Surprise
++	 * Down left the slot empty.
++	 */
++	if (pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &lnkctl) ||
++	    PCI_POSSIBLE_ERROR(lnkctl) || (lnkctl & PCI_EXP_LNKCTL_LD))
++		return;
++
++	if (pcie_capability_read_dword(pdev, PCI_EXP_SLTCAP, &sltcap) ||
++	    PCI_POSSIBLE_ERROR(sltcap))
++		return;
++
++	if (sltcap & PCI_EXP_SLTCAP_PCP) {
++		if (pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &sltctl) ||
++		    PCI_POSSIBLE_ERROR(sltctl) ||
++		    (sltctl & PCI_EXP_SLTCTL_PCC))
++			return;
++	}
++
++	if (surpdn && !dpc_wait_for_presence(pdev))
++		return;
++
++	pcie_wait_for_link(pdev, true);
++	return;
++
++err_clear_aer:
++	if (pcie_aer_is_native(pdev)) {
++		pci_aer_clear_status(pdev);
++		pcie_clear_device_status(pdev);
++	}
++}
++
++static void dpc_init_rp_extensions(struct pci_dev *pdev)
++{
++	u16 cap, flags;
++
++	if (pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap) ||
++	    PCI_POSSIBLE_ERROR(cap) || !(cap & PCI_EXP_DPC_CAP_RP_EXT))
+ 		return;
+ 
+ 	pdev->dpc_rp_extensions = true;
+ 
+ 	/* Quirks may set dpc_rp_log_size if device or firmware is buggy */
+-	if (!pdev->dpc_rp_log_size) {
+-		u16 flags;
+-		int ret;
++	if (pdev->dpc_rp_log_size)
++		return;
+ 
+-		ret = pcie_capability_read_word(pdev, PCI_EXP_FLAGS, &flags);
+-		if (ret)
+-			return;
++	if (pcie_capability_read_word(pdev, PCI_EXP_FLAGS, &flags) ||
++	    PCI_POSSIBLE_ERROR(flags))
++		return;
+ 
+-		pdev->dpc_rp_log_size =
+-				FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE, cap);
+-		if (FIELD_GET(PCI_EXP_FLAGS_FLIT, flags))
+-			pdev->dpc_rp_log_size += FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE4,
+-							   cap) << 4;
+-
+-		if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG ||
+-		    pdev->dpc_rp_log_size > PCIE_STD_MAX_TLP_HEADERLOG + 1) {
+-			pci_err(pdev, "RP PIO log size %u is invalid\n",
+-				pdev->dpc_rp_log_size);
+-			pdev->dpc_rp_log_size = 0;
+-		}
++	pdev->dpc_rp_log_size = FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE, cap);
++	if (FIELD_GET(PCI_EXP_FLAGS_FLIT, flags))
++		pdev->dpc_rp_log_size += FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE4,
++						   cap) << 4;
++
++	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG ||
++	    pdev->dpc_rp_log_size > PCIE_STD_MAX_TLP_HEADERLOG + 1) {
++		pci_err(pdev, "RP PIO log size %u is invalid\n",
++			pdev->dpc_rp_log_size);
++		pdev->dpc_rp_log_size = 0;
+ 	}
+ }
+ 
++void pci_dpc_init(struct pci_dev *pdev)
++{
++	pdev->dpc_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_DPC);
++	if (!pdev->dpc_cap)
++		return;
++
++	dpc_init_rp_extensions(pdev);
++	dpc_clear_pre_existing_containment(pdev);
++}
++
+ static void dpc_enable(struct pcie_device *dev)
+ {
+ 	struct pci_dev *pdev = dev->port;
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index d48c86b0ea34..da3ec2eab569 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -100,7 +100,8 @@ int pcie_failed_link_retrain(struct pci_dev *dev)
+ 	int ret = -ENOTTY;
+ 
+ 	if (!pci_is_pcie(dev) || !pcie_downstream_port(dev) ||
+-	    !pcie_cap_has_lnkctl2(dev) || !dev->link_active_reporting)
++	    !pcie_cap_has_lnkctl2(dev) || !dev->link_active_reporting ||
++	    pci_dpc_pending(dev))
+ 		return ret;
+ 
+ 	speed_cap = pcie_get_speed_cap(dev);
+
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
