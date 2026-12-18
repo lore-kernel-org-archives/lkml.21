@@ -1,105 +1,153 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.7
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.27
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797621358;
-	b=PS9/AGpRTQfh0Bq8cZWypPdw8JYfFo1J8M5gYwZIrcSzro6pDv+PulYOSxM+LbP7fHSR
-	 JeB7RJy6pmF0kPoVz2OtjWuZVB0q2n3UpsGnUYby+A60T2CxQQoj8pRaFDJGwC3nklct3
-	 HXYEHX4ZpVQuCVQRQekQRUjUkhZ1ROYIqyIufJBrKBj8oBRqABHnw1BRjxGgNP1y51/Ke
-	 67lgMVpBe5e+7Dv3V7/35lW/dotQZI5gTpRq+jb0wLsmYZG8wJaM+LPBHRooCOL0qsXnG
-	 ukI0XEEMZ3ublvpPNpOPWSrvkUV/v0qkrb9muSO3R74FtoqE8fxc9vplse/hCSdN57w==
+	t=1797621355;
+	b=ib5VRqbejy/SchWADx1nPNFxFTdb7jri1Vkr+ugZpgVEsj7VuGRtWCFRyQDCtc8plSSl
+	 3+J97mCp1LCu34m9sJKVBCUnL9yvJY2yNPq0tphJAVRwLfd/kErfMt5iKxGW+Jtb7lcf7
+	 8tsjc7fsb/hGlZJnfPPaYaAiMmKkw4gB8UUZ3/kax3Y8UBLMDJssVr8LPIbpI1T0BtG7e
+	 o9wJLUATVO7efQapz0eBxvQcFN+/2BMAPSYPNa37QIvcpN9YQ/YUJg1nH7CmIiRC/T2za
+	 JyOzYpdC8wDpYD3ZVUGfUHLHKx/J39kLN7btCO9TiZX5uqL1z32uscw2UL/8TIvbOhw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621358;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621355;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=pY1G2B2MJbo+I5uMPW5wtZjMm+u1fqi3uD/DUMpUOfQ=;
-	b=E1X9E48vyz7jM2hk41GOAmonllYxQ5/8+qg+g4iTpKg0RCLy+Zg6pg2ouG/xUnAlSmrd
-	 df6qdoRhnzRoWPQ1XXzVrsx7B7zz+Mx8HXPrtcHFyNYoLDm2gn3RjwjqENfcl4S7iP8mO
-	 QawipW0K77hkCXI0nVJ+POjBKD6iLehBmaxWRdKsW9xwLJEWUE/GIDWsY+7huV/BZ+GLP
-	 tTrT2VTrv6vvxDc9cy1vk78q5BErttisuw9OUxvkMQIsTmunggTWH5jlDtdvjEPFb6Ji7
-	 Cx8jIgs2R4QYCqpbtPmeuo75fNuCtSvA6Jfe0omVJT50xEBlrHNP5oa4PwJ1AUsYUgA==
+	bh=GIsESwffcj7DngcPkQBzZCvZPG2O8Fe49P2jZYbDXok=;
+	b=PFTuYQTIVtYIDxaFM5XwzO5UviwLeh3095xHBRvM8SOx++A8llyEjKjkgjqeVYN1CU/0
+	 HgiJodRM2vqCw1e1SFP3byAUh3H25F+5RsadWc0dquKLFcJjW6p6awZ7vRkrGSd+1ECGA
+	 jnLAkDbQvrcE9bIVv4hGdZNxK/phNke1FB+5nrBXpucqw5ccmT6d3bvG2BCF7pJU7bjK8
+	 oq985wjDiViO4Gq4TBtonaSEbarazeh1lgoIAo307wHvga4gsAaf1l0wgEsbnTX2yBWBi
+	 ioJWScpei37w8WSykWMzTt5XzubqGsRqeXOlLaek18IBVXaf4vzp3qwmJGXORASUpYw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=altera.com;
-	spf=pass smtp.mailfrom=altera.com;
-	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=CAiOSGME;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.7
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012007.outbound.protection.outlook.com [52.101.53.7])
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=eyh3M3Ts;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.27
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011027.outbound.protection.outlook.com [40.107.74.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66FA5606A333;
-	Fri, 18 Dec 2026 19:15:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66FA5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2323606A339;
+	Fri, 18 Dec 2026 19:15:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2323606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=CAiOSGME
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=eyh3M3Ts
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cJwRza6kXvxd8xA37KJtlaAqveE6jtT5WdIH0RHrzvn9MJ/ssyY0FrBZMF7mscWI6JRV/CcPBwsc1djGeKd5EeB+8/XrceddRbE/3EdcGe2o6oC0UwMdvKo5PPH7TUYtYaPSGZpIHjEEKLJau4f4j3zknCNd9r650GZUQ7Qm9/otzLEat8F0oQQ+aulbmegxayOjUumBHxqFs66IZSIPRsRy1Cf5x4dTE9hmWCpQ4eGkzbl3EbSqGxyWDxXbrn4eRe6b5QpW+L2dQbEHuuNclmTvwlKxanhlvyQRX4wBIw6F8enMjhN5mCpeCBIi9s1ZwY1ngCt0LKMhp7kAnnaggQ==
+ b=Q+APBy44BbNOiQkgQ61PlgLD8GgOqNto0Qhkq4mCDHvGtb922I7lWm4S49YL2W73goWyvW+0Cab7HgTkC36/06rRloTUHrqesDsx7NUT03f63nFPZyoGG4kOQY+vAjsJFSW7h99liXdXMMMmHapAsI+JW115iRbKFtbcDfLJH1fG4QFqAz2+PvOvlwLRHyR4wGaGhEFBUc60CH+u86M03vqpuyLfdgYY2XAqVTzC9ejVJzjHCHYHHhdppLF4v1G3g+fmwsZHvngPrkG5oLhWVLQ12NicEeZSa41N0A9fNohAxrdx4RToktZSoCIMGKmrns0OAWMjunmbS+Vqua2Fnw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pY1G2B2MJbo+I5uMPW5wtZjMm+u1fqi3uD/DUMpUOfQ=;
- b=Sd92BGqHFaYXyq0FpXQcuLi9qPppW9kOohnXvyHX7ZZ0EE01vgdRQIZs0Ny0MtF6iK40CC+ECcj9RbjEL19NKGJLeXGB5xB0mEMHYHcGpvHNDeoSiV7ef+BRUQNdEJxnsqtpJcuf5vyjVYTG/Htb8Yk0rD45jFtL2URcIo/l8GswZhbdQup6inVT/cEEQITD4kwMbiUzY0FGOuxWsz1MAnrmAMV4vZQSYtQsqdEQq6uWnwSRj3dNVFHNTOI0dTOyingYZQ3kQEuFIW7X9Pr5KCnIe96Z+WFh30sxySxtKieIRTysGxDQYfuCKgNJVUcKKcXTepK0jqEoJyhE54n6+g==
+ bh=GIsESwffcj7DngcPkQBzZCvZPG2O8Fe49P2jZYbDXok=;
+ b=XJjVdvY9p5vU8o1KOyRXWmjX0lBz9QrrmqtAZZGuJlPwu/SDb6ftD8z+4ifiJkZzxVRx/qYpHnhnCpHtY22dHi4C+1pL+9/0F8NlmchnOhSRfGzAhE8JC2LIZAhp57gFFY4VGDNsu288mnSOOpwgCmW94x+i89Lh56SsscdEn1zrd603g3XgZnIk7SwWmAk38gQy9m6Saz8AOllam9yV71XJvOVefTiwG37wjf1FBuWq5XdF3d7db85tQriJGYybmUP7Ne0xCIPGnTq1rVf8fg/5AJzBnrOcIVsbyQzUcaIidhmSFeLkP96IgViCAtZd0qsVow3ESnWgQWllMCCV4g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
- dkim=pass header.d=altera.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
- s=selector2;
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pY1G2B2MJbo+I5uMPW5wtZjMm+u1fqi3uD/DUMpUOfQ=;
- b=CAiOSGMEKRPdjITExUUkEyoMGvYQOco+Jo4aMk54ACGnFAwq807ZNJNCaP2wetz/SGeOd+ThpbFP5AmA7tLob0xN56sbOGvTZCpzZo074vgjqjHFVduxbkmUelMWdx6dMXv+hYjd6X4xizl6xFogNJorHfEZhb2I3oAENjSWcrOGpz1vw67DctCarQU+Om092/cf67UIO2qfWbw6jfbBpDidgxv5KovFOQzZq43OudFhJ0qhxeFDR4ogIzVfHaYd5NjN3bRGvWboBiuxpwjPjEO2+bRhP/zBhn0VQ0mVHuzMgIsnR4DQNBP8sfEHkUp8pKHjFJHShIdUz368Op4Jhw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=altera.com;
-Received: from DS3PR03MB097838.namprd03.prod.outlook.com (2603:10b6:8:546::7)
- by CH8PR03MB289571.namprd03.prod.outlook.com (2603:10b6:610:32f::22) with
+ bh=GIsESwffcj7DngcPkQBzZCvZPG2O8Fe49P2jZYbDXok=;
+ b=eyh3M3TsgVw5QhQK1+S+/prbj1KYNd9Th4gYTvVZX9Tb4dM+EAxz2OMcGYD2xMAbIsWKB5TXWSDPUrWeWRWy3rft+DQTSkPkhhMpVZXdeY7uuTTpZLLxV6d0mRJwul2nW1PgdhWeaoJz1v3J+XfvIn3UqMA+nz1PAQLlG2T1s7U=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by TYYPR01MB13452.jpnprd01.prod.outlook.com (2603:1096:405:1c0::8) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 19:15:55 +0000
-Received: from DS3PR03MB097838.namprd03.prod.outlook.com
- ([fe80::fa39:2c18:c265:1d59]) by DS3PR03MB097838.namprd03.prod.outlook.com
- ([fe80::fa39:2c18:c265:1d59%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 19:15:55 +0000
-From: hang.suan.wang@altera.com
-To: Dinh Nguyen <dinguyen@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Olivia Mackall <olivia@selenic.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
-	linux-crypto@vger.kernel.org
-Cc: muhammad.nazim.amirul.nazle.asmade@altera.com,
-	tze.yee.ng@altera.com,
-	chee.nouk.phoon@altera.com,
-	genevieve.chan@altera.com,
-	adrian.ho.yin.ng@altera.com
-Subject: [PATCH v5 1/2] firmware: stratix10-svc: add FCS random-number command for Agilex 5
-Date: Fri, 18 Dec 2026 11:15:49 -0800
-Message-Id: <20261218191550.4181604-2-hang.suan.wang@altera.com>
-X-Mailer: git-send-email 2.19.0
-In-Reply-To: <20261218191550.4181604-1-hang.suan.wang@altera.com>
-References: <20261218191550.4181604-1-hang.suan.wang@altera.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MW4PR03CA0095.namprd03.prod.outlook.com
- (2603:10b6:303:b7::10) To DS3PR03MB097838.namprd03.prod.outlook.com
- (2603:10b6:8:546::7)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 19:15:51 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.018; Fri, 18 Dec 2026
+ 19:15:51 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: geert renesas <geert+renesas@glider.be>, "biju.das.au"
+	<biju.das.au@gmail.com>
+CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-serial@vger.kernel.org" <linux-serial@vger.kernel.org>, "magnus.damm"
+	<magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Stephen Boyd
+	<sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+	<jbrunet+clk@baylibre.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+Subject: RE: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
+Thread-Topic: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA
+ support
+Thread-Index: AQHdhnlFytJcWP6yPkWW2uIqpZmmz7diowYAgACXkfA=
+Date: Fri, 18 Dec 2026 19:15:50 +0000
+Message-ID:
+ <TYYPR01MB66033AC40F19AA6700D90901865C2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
+ <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com>
+ <183e9999-f798-4e45-b1e9-66c2de694a4e@app.fastmail.com>
+In-Reply-To: <183e9999-f798-4e45-b1e9-66c2de694a4e@app.fastmail.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYYPR01MB13452:EE_
+x-ms-office365-filtering-correlation-id: 15656741-e945-41a8-9d85-08df5d3b5440
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|18002099003|22082099003|38070700021|10067099003|261021121427099003|261009223027099003|261102123227099003|261102130727099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|261026121527099003|11063799006|5023799004|4143699003|56012099006|3023799007;
+x-microsoft-antispam-message-info:
+ 1ASVfcy+NN8E4ALXQV0MvCHYSsj6H5yxxSmMlvf1D+yPJ5o8M5CKMNrMQkpAlt15Vlp4ls+UN9KnW4qE7+KjHLDHKz+TrpnNeHNC3HCd8gjEXrgLaoLTrE2HNJ04ausVGLsqQxK2WZ7lZFTlq020EtHbltw4Q1FJ4VpCsnRW94OslXjbAq60xiRSD80lkUmHjqh05lEh3T164EKXMnqpzx+WKtyiJcc/KCgeeLfSG3ysWTxj+3zTj1N3fJLK+gvtSx3JRcxqAV/Y1O4Cm/bIEmYxB0tXGzDz6FizNtnOJP8RbrxieI4eE0wMJxbJEryqVM236PeMG6APMpGwuUr1x7w6bbw+t8MWDKseCDxEDzH1sHUVz3wyU1tXXE2Il43dMJUqVM2b9gYJux1Nmq5kdWuAG6YI8foGBAwhiUSWCbZJuqJNhIpMSiY/17HL7Xc+yWC/sRz5vUTRqL5JAlcB17OHy40SphjsPscq19UDZ14r97AlhQ3DhsSVbmF/yRvZab/wLKSzdS1AUWDNWYom/GfItEzXzvpdm3Q6Ea/QPRz6qcnBPd4Jm7lRywYkDzAEPNiN/M+/oo7krH/TpMo2NZ4kipFtxTrNLgbzCnyy8rWHCQrs5S04/IU0Zj2pieJ5B87DOgKdbptAaI33DT3zIyClDrs7lAS3spGZ5RPR4LwiRjvQvsZRflyDLBI19N9is6cqcbowrhR891vjR6e1yqmP41eiQ7eTablVxmahHzM=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261021121427099003)(261009223027099003)(261102123227099003)(261102130727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(261026121527099003)(11063799006)(5023799004)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?MT6k4aZ1Im4nPZmG7HfkqeU3tVij/pPL1pSOJlblZ0OiGUQGQ4fTB2iZIO/T?=
+ =?us-ascii?Q?mQFf4WsIrCJNhXHvn99f+Zk4877wyLvto03qHBkTrbVqsFfdNY8ZmLW64jTI?=
+ =?us-ascii?Q?Uts8iun5JU6hd2qCQH1PZr6K2RrwnOq6EBE6Lx4fpa5paJfO1IxSOOdILiyI?=
+ =?us-ascii?Q?WbVQo/ESnlrMK9Oy6njkRfDuIb6oJFyGGvdaI9mKc30jbmGOWms50Ksnknv/?=
+ =?us-ascii?Q?Hqq9NyEuCJyS0PnixsiG70WjUSKsOP+sVzAhDO+z6G8HvhK1IGxlkd/OCOxo?=
+ =?us-ascii?Q?k2V9CITSdmq8HbH7xlSuWsNeNdMKkQ4pl3hy/eeQKJnJv4Ihs97rpzhqakhq?=
+ =?us-ascii?Q?PG8Nn3ClwUBwKEXrld6Wnq9JBb7YENek2hijv3K4nKBbUiO2Fy2wgaz/6Isj?=
+ =?us-ascii?Q?gRzjoPrY6w6kF4V15ofS52FcT3jkK2xiIzPKqZYrf74vAJZU8qag+Tqlj+wc?=
+ =?us-ascii?Q?6RJ3Nq7CxmOfSAzgYgRXfh+EW2p9mGNx0PW4AmIqKUkjyODLUZMCueZW6oN3?=
+ =?us-ascii?Q?26eUZnVH3Gd0LsyXqJxOjcLn/V6q+ExRQoKSu+mn4aF1k1qlJaqcBvLBJIpu?=
+ =?us-ascii?Q?L4RNZll8szw3TqwarK9W+Jj+AY96smWOrOu+pgpq/hlNU3quhS8h4dcPBTQg?=
+ =?us-ascii?Q?x/ACx06rj4g6CTE+EwnOgb1fTX5q6zjC60QufcFu8JtjdO0L/yv2xF8D9cLC?=
+ =?us-ascii?Q?TgOzgYbRfYHu9uxFpaH1/BtzEwhdyPgwkjuWXT1kJ8Se/TpUP6KRoJdy+2v2?=
+ =?us-ascii?Q?Zj05c53aaIXnOiXTf7tV5aNGrRkwZHaBn9ttQThATicsvC2brWt77HSep77I?=
+ =?us-ascii?Q?f3ubqyrC1VpxR3kx+Xp77CpFJwULlF9JxGzuxkX9bPOb+ZJbI6nmDI7HhzQJ?=
+ =?us-ascii?Q?nXy5773fxY/OwRg/GEX33QAia9vpDhGe9ot8hmK50/crxKLz1c+a9EamAcHT?=
+ =?us-ascii?Q?QUfR+OABueAkEGda+bN86x7uZa68QuHXYZpA98T7YqwuppXFx2LBnh1YWztu?=
+ =?us-ascii?Q?2ZG4r64SR380eoYWxhHM6LFgbF2izG+YWPSexmU4SOXNP/L7+VFbrH4UgSgR?=
+ =?us-ascii?Q?3hIolZt3rcCuhJ2AX28ZtxSwSSPqOs6Y6yVZ35laZXAIijkOTT7/KxaiqaO7?=
+ =?us-ascii?Q?ujQW2/+XsdO6Tmjk7Ueb88DozrUMiZs7CMthh6GWdoChASyHMj6MOk7HGh6u?=
+ =?us-ascii?Q?5oXO2lursc2HAAapYmBxC3TYw5FQF/17MszqNOzjuq6FMawYdpMqMlldmGrT?=
+ =?us-ascii?Q?m0ajEaa5Bcv7tZ2FXgGl1jduii/0gaE1PqoHovnJG/Lxe6kx0v83Ywfvjdis?=
+ =?us-ascii?Q?tFm8wgoXX3CETAGU2bBEMDnC/nBBZI1vZ1xZJAeQVEJqcQ3A3PHpVKx/V3l5?=
+ =?us-ascii?Q?2XZ1vFDE7oA9WhrM/RYbYeAEBzmQMNeEgW4UNzRpnqYvWgPAwi0zmv8uNOt/?=
+ =?us-ascii?Q?r2ohdHNPvO3Z4UH9zqI91Jbt/SvJ0pnImCfzd/JUEmoSC01cWvn1SWMo4Rpn?=
+ =?us-ascii?Q?7QST8HRnpcSryi78JZs/skhB5bQycE0qZvdbOC8PTPF8RPzkc5FybunOrjvr?=
+ =?us-ascii?Q?Ts8Xl35zh9f8J+Cga02ZevSKZ5ZkzNnPB04bN05Ri+LgyWL8ue6cWKlPm9yv?=
+ =?us-ascii?Q?8TddtTt1pOcrHOd+8UMi7VSur4VZh1canr4YTCYFMWWr8Nq4U5OEz4Re5Qwn?=
+ =?us-ascii?Q?FflZNtB3mxOA542oySLLcYdmMMY5CQ83kV4FXotE2VXDUhD3gslHO85J2nIg?=
+ =?us-ascii?Q?f/tIh8fZ8g=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,184 +157,245 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS3PR03MB097838:EE_|CH8PR03MB289571:EE_
-X-MS-Office365-Filtering-Correlation-Id: dcafe91a-a8fd-4a10-0212-08df5d3b56a9
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|1800799024|23010399003|261009223027099003|11063799006|56012099006|6133799003|3023799007|55112099003|921020|22082099003|18002099003|261102123227099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	YjKb3Mzar/+JCvj0G/6uSuRD7JdXWKv7rddS69aNe/8QtdSSzSinL4jeTxHoSE6jPdGB5NI3Skes6hyCgub1AhpuOymF6AycK/Y677fLHBkXn4pBjdT9nCsWY9FuPkZ+tMSlfzq07aWfZAlmV6n9l0cMz9/DQ1gjC8zd8Dz+hLALzA4p2WR2K6V3QvZRq+CNNOfR9pt6qMJXJjJRiH/y/YAryeD7KE/Hiq/lU0eszhtz4WCHEvluUe6DHuITgIYjm94jMlLERXnatpMH1JOdn6y7rkeU+F2BQ0+K2/2DfWtfaCl0ZglZI8gfeQOIFrRjsFLEvG4RQnWWBvOlI3TDLMWxyh9/UQYV8+jPqWpHNT9WMI85/1O4xQEZ87Ow0gqoVlTZ3spl8SqF4VXeUnvpMzEi2nRW23KY11w/spBK22hXhd5jDDsx7fcjQ925XsNiF3qblNCZ0x4rTJF2CTBAKcG7jcNequ5eQrjV225OhZ01ovCP3yb/Hs4bP4sd3SCaVpSwGBsdwva9W/ERzu3/CMXiw0JK//Nv/ymxH1CWvbgH1xaVO1oQb0Zo6YOy+lHC3K7APuLclACeZOp9Iwkf4BJI7MFjV7nIRSjz6848U1uYfvq5HKLhMg2lwqVi1mKMgUeoWKFrXoWrSNBTcJDJvGwYMTh9AXICmS5DamtIPA25o2VXzzBUACamAXFrvsEwhTxA3XddhvNN70PF/y5u1g==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS3PR03MB097838.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(1800799024)(23010399003)(261009223027099003)(11063799006)(56012099006)(6133799003)(3023799007)(55112099003)(921020)(22082099003)(18002099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xFATKPO5dmQ8+JsZM79Byb2j596KE5gKE/EpYx2ac1WNv4G8UcSBisloN170?=
- =?us-ascii?Q?0IUDyXono5P8MYSaoCFNUY2nNsLNM7M5Jhb09VPcmxlzvlbb1LeU27jiesbw?=
- =?us-ascii?Q?/POMwUQyTFWaeV82z8i4SGkDrEW3QJ/otWk67KGqagvQvo2K2zMfpJPeCWMT?=
- =?us-ascii?Q?gdz9a3/Qyr0qZTSTTV0Bb4oYRj4eS+B9FiNOa1i73lAOM3yxmi0BIRupGv3D?=
- =?us-ascii?Q?Lg5+uo5jO0tgxMPd4hruQApFS6h0+ZeDyoDEyzdw/vIqwX0EGAfYG9VYNNfW?=
- =?us-ascii?Q?36luzlrnmJclyEg/uh5A90UxqYK9BMTAs4tDVdaxivH0E1PTktCkMvLB7XSt?=
- =?us-ascii?Q?yzmKQ/DMjy361Z7SazJcBoUwD1LjACt0oMQy1TnkwbYW/AxnEwc04XBhYMoU?=
- =?us-ascii?Q?GIQj7DUVJGpZ+xniuvTvCGnDBE/giEqp6pHY0GTajEXU+iHSCF+EIj3XfLXE?=
- =?us-ascii?Q?BiIh+mJPOEItWU0NlsiMvzVO8QnR+Jej9STawNBrNm5F1m0b26FHeEHJJm7G?=
- =?us-ascii?Q?e5EHO23yGq7WTANJAGzF72VSH02tP5TgACTdCo+K4lQkyLQtObWOfbYzl/LI?=
- =?us-ascii?Q?MeV2JIuYw386ljuJ+9wbwF3aDVDo28Qizd4Y09u+ncNdxXQHfWS7Urms4Kg5?=
- =?us-ascii?Q?1cddzccFr23UYVfjDmJ3ZLYo6SOgRLhK609ztOOPdi6jd9GhbZGM7SyzYCgR?=
- =?us-ascii?Q?zQeVMUsgjxMhOBsSR82a0jTpPJgalxhfGI9VZQ5Pa1Lm5s9fLmqUYihQtjPA?=
- =?us-ascii?Q?KdR6gR3m9caVOZDUCvzzA2THMTUBxbbmvr2O5seZUcFS8wTG4DuoeteFL0/k?=
- =?us-ascii?Q?rhFNTQKxG/OS8OAaPGRQBRRn+lH+53j5opoSiZIcuJouqEGUDOEiSxJMvg95?=
- =?us-ascii?Q?YUH0wWBKzfuDiJLnZQ7DFAAEGFjedXenpIlECYqzfKzbZqHVVAL0Ndlg0ujd?=
- =?us-ascii?Q?Gaf8EXBH438uVAjZ+l3mIbOsB4eUNM6/ur+BexVfszTBg2ebISfqW1dPtHk+?=
- =?us-ascii?Q?0v57g6+0RDzagiWWyNpidbLYfKRVUhOLxd45AzcphTSxAakhqaFxMGUOcoIb?=
- =?us-ascii?Q?m1XAHjZvumPgK4y+oG2TG27VCaLzgAG1RfiqOkIaAxq5ceMEczbw4hKkvsYo?=
- =?us-ascii?Q?MsRTfb9xZkBnPrEMbJ1S7AbP3PosIrfwZtQigUmCdC9NCeieJiOjXo96pnMI?=
- =?us-ascii?Q?ZqSjJ6UreHH1XjJkg5mtMk0Oy0O6StsJMtaZ/oZ/HQZjQIQfVtX6kFybivBF?=
- =?us-ascii?Q?e6qQIgCmPsZGDgDc8Uw+xRtycBtrPytXVCR9adajfnDDueDtvNzW47vak2XZ?=
- =?us-ascii?Q?tNChfVGO6/f078AFNlfv6pxQlwIor/shvTaYiwoC6QHUlrJUjCLx2snam7/B?=
- =?us-ascii?Q?L3R/LfhUDItjKLaUDGV6dM24C+eLEPd/VBwLm3cUzCnt6HpuEW3doN+asQyr?=
- =?us-ascii?Q?RtDHJ3V9Hx4Dhdz9zMzjD6HzATK7BXHPsR+d7kypqf7qob9/QfCBC0v0QSQH?=
- =?us-ascii?Q?utpC+nc4ptQOC35SHji8iFi/QcnN7Tipilz0cdC8XjzG7wbXiVmVwN+9P9ao?=
- =?us-ascii?Q?c544BV2pgAMK441rTJQguCvBwi00c4mlSWHfmYYl22oe+gHo1p/iSMdLps7z?=
- =?us-ascii?Q?fcKc/n2xEEes/RXY2KMNE4ls4psiZyJTFmZaPu6TVayGuM430O6fLeQmzTnH?=
- =?us-ascii?Q?z/xDRaLUiXVNStekY0vTXzVoULPJ12kDreFm8vLkifM+KhPxeee00SNUPWn1?=
- =?us-ascii?Q?GtQztrhjQUmfNUmJlAjxj5aX+SMzHWA=3D?=
-X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: dcafe91a-a8fd-4a10-0212-08df5d3b56a9
-X-MS-Exchange-CrossTenant-AuthSource: DS3PR03MB097838.namprd03.prod.outlook.com
+X-OriginatorOrg: bp.renesas.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 19:15:54.8958
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 15656741-e945-41a8-9d85-08df5d3b5440
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 19:15:50.6920
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: htGmHAy4a9H62j6W20uMRIoe1aHUZx+W7iPSI1bhu+MkcuO+ZhqYEA9MkJ8FYPYKBIEVXUf9rPX4Sw9eNSE469Udjym8XDZ+J3j6bjIUj9U=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR03MB289571
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: X2bi0RYRPakUfnHDANd6oTIqSt2whpKlnw7sMrGHvoTjugOtEnB9hwTT66GJbPQ7/TQZjzb9Aqar18B+EzgKay6cAxJ54yPwW4bQa5eLVs0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYYPR01MB13452
 
-From: Hang Suan Wang <hang.suan.wang@altera.com>
+Hi Geert,
 
-The Agilex 5 Secure Device Manager (SDM 1.5) exposes an FPGA Crypto
-Service (FCS) random-number primitive over the existing SIP SMC
-mailbox: a session-based interface, alongside SDOS encrypt/decrypt.
-The service layer has no command to drive it yet.
+Thanks for the feedback.
 
-Configure stratix10-svc about this interface so an in-kernel FCS client
-can use it:
+> -----Original Message-----
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
+> Sent: 18 December 2026 10:10
+> Subject: Re: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA su=
+pport
+>=20
+> Hi Biju,
+>=20
+> On Mon, Dec 7, 2026, at 19:32, Biju Das wrote:
+> > From: Biju Das <biju.das.jz@bp.renesas.com>
+> >
+> > Add clock and reset support for the Renesas RZ/T2N (R9A07G076) SoC,
+> > which uses the RZ/T2H-style block with its own register map.
+> >
+> > Add the r9a07g076-cgc-clma driver, with PLL0/1/3/4 and LOCO sources,
+> > PLL select muxes, the CA55 core dividers, the PCLK fixed-factor clocks
+> > and the SCI1 asynchronous clock mux. SCIEXTCLK is optional. If the
+> > board doesn't provide it, a 0 Hz fixed clock is registered so the mux
+> > still has all its parents.
+> >
+> > Only the SCI1 module clock is described for now. More can be added as
+> > the corresponding drivers are enabled.
+> >
+> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+>=20
+> Thanks for your patch!
+>=20
+> > --- /dev/null
+> > +++ b/drivers/clk/renesas/r9a07g076-cgc-clma.c
+>=20
+> > +enum clk_ids {
+> > +	/* Core Clock Outputs exported to DT */
+> > +	LAST_DT_CORE_CLK =3D R9A07G076_CLK_PCLKM,
+> > +
+> > +	/* External Input Clocks */
+> > +	CLK_EXTAL,
+> > +	CLK_SCIEXTCLK,
+> > +
+> > +	/* Internal Core Clocks */
+> > +	CLK_LOCO,
+> > +	CLK_PLL0,
+> > +	CLK_PLL1,
+> > +	CLK_PLL1D20,
+>=20
+> Please move below CLK_SEL_CLK_PLL4.
 
-  - add the asynchronous client command code
-    COMMAND_FCS_RANDOM_NUMBER_GEN_EXT
+OK.
 
-  - add the matching SIP SMC function IDs and
-    INTEL_SIP_SMC_ASYNC_FCS_RANDOM_NUMBER_EXT, with their register-usage
-    documentation
+>=20
+> > +	CLK_PLL3,
+> > +	CLK_PLL4,
+> > +	CLK_SEL_CLK_PLL0,
+> > +	CLK_SEL_CLK_PLL1,
+> > +	CLK_SEL_CLK_PLL3,
+> > +	CLK_SEL_CLK_PLL4,
+> > +	CLK_PLL4D32,
+> > +	CLK_PLL4D25,
+>=20
+> Please sort these two entries by divider.
 
-The transport is unchanged: Agilex 5 reuses the SIP SMC calling
-convention and async mailbox ABI the driver already implements, so no
-new transport mechanism is required.
+OK.
+>=20
+> > +	CLK_SCI1ASYNC,
+> > +
+> > +	/* Module Clocks */
+> > +	MOD_CLK_BASE,
+> > +};
+> > +
+> > +static const struct clk_div_table dtable_1_2[] =3D {
+> > +	{0, 2},
+> > +	{1, 1},
+> > +	{0, 0},
+> > +};
+> > +
+> > +/* Mux clock tables */
+> > +static const char * const sel_clk_pll0[] =3D { ".loco", ".pll0" };
+> > +static const char * const sel_clk_pll1[] =3D { ".loco", ".pll1" };
+> > +static const char * const sel_clk_pll3[] =3D { ".loco", ".pll3" };
+> > +static const char * const sel_clk_pll4[] =3D { ".loco", ".pll4" };
+> > +/* 75 MHz, 80 MHz, 96 MHz or the external SCIEXTCLK (up to 20 MHz) */
+> > +static const char * const sel_sciasync[] =3D {
+> > +	".pll4d32", ".pll1d20", ".pll4d25", "sciextclk"
+> > +};
+> > +
+> > +static const struct cpg_core_clk r9a07g076_core_clks[] __initconst =3D=
+ {
+> > +	/* External Clock Inputs */
+> > +	DEF_INPUT("extal", CLK_EXTAL),
+> > +	DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
+> > +
+> > +	/* Internal Core Clocks */
+> > +	DEF_RATE(".loco", CLK_LOCO, 240 * 1000),
+> > +	DEF_FIXED(".pll0", CLK_PLL0, CLK_EXTAL, 1, 48),
+> > +	DEF_FIXED(".pll1", CLK_PLL1, CLK_EXTAL, 1, 64),
+> > +	DEF_FIXED(".pll3", CLK_PLL3, CLK_EXTAL, 1, 40),
+> > +	DEF_FIXED(".pll4", CLK_PLL4, CLK_EXTAL, 1, 96),
+> > +
+> > +	DEF_MUX(".sel_clk_pll0", CLK_SEL_CLK_PLL0, SEL_PLL,
+> > +		sel_clk_pll0, ARRAY_SIZE(sel_clk_pll0), CLK_MUX_READ_ONLY),
+> > +	DEF_MUX(".sel_clk_pll1", CLK_SEL_CLK_PLL1, SEL_PLL,
+> > +		sel_clk_pll1, ARRAY_SIZE(sel_clk_pll1), CLK_MUX_READ_ONLY),
+> > +	DEF_MUX(".sel_clk_pll3", CLK_SEL_CLK_PLL3, SEL_PLL,
+> > +		sel_clk_pll3, ARRAY_SIZE(sel_clk_pll3), CLK_MUX_READ_ONLY),
+> > +	DEF_MUX(".sel_clk_pll4", CLK_SEL_CLK_PLL4, SEL_PLL,
+> > +		sel_clk_pll4, ARRAY_SIZE(sel_clk_pll4), CLK_MUX_READ_ONLY),
+> > +
+> > +	DEF_FIXED(".pll4d32", CLK_PLL4D32, CLK_SEL_CLK_PLL4, 32, 1),
+>=20
+> Please move below .pll4d25.
 
-COMMAND_FCS_RANDOM_NUMBER_GEN_EXT is dispatched as
-INTEL_SIP_SMC_ASYNC_FCS_RANDOM_NUMBER_EXT. The session ID and context
-ID are taken from the client message. The destination buffer is the
-physical address of the service-layer payload, and the payload length is
-the number of random bytes requested (4080 bytes at most). On completion
-the value returned in a2 is passed back to the client, as for the other
-asynchronous FCS commands.
+OK.
+>=20
+> > +	DEF_FIXED(".pll1d20", CLK_PLL1D20, CLK_SEL_CLK_PLL1, 20, 1),
+> > +	DEF_FIXED(".pll4d25", CLK_PLL4D25, CLK_SEL_CLK_PLL4, 25, 1),
+> > +
+> > +	DEF_MUX(".sci1async", CLK_SCI1ASYNC, SELSCI1ASYNC,
+> > +		sel_sciasync, ARRAY_SIZE(sel_sciasync), 0),
+> > +
+> > +	/* Core output clk */
+> > +	DEF_DIV("CA55C0", R9A07G076_CLK_CA55C0, CLK_SEL_CLK_PLL0, DIVCA55C0,
+> > +		dtable_1_2),
+> > +	DEF_DIV("CA55C1", R9A07G076_CLK_CA55C1, CLK_SEL_CLK_PLL0, DIVCA55C1,
+> > +		dtable_1_2),
+> > +	DEF_DIV("CA55S", R9A07G076_CLK_CA55S, CLK_SEL_CLK_PLL3, DIVCA55S,
+> > +		dtable_1_2),
+> > +	DEF_FIXED("PCLKAH", R9A07G076_CLK_PCLKAH, CLK_SEL_CLK_PLL1, 4, 1),
+> > +	DEF_FIXED("PCLKAM", R9A07G076_CLK_PCLKAM, CLK_SEL_CLK_PLL1, 8, 1),
+> > +	DEF_FIXED("PCLKAL", R9A07G076_CLK_PCLKAL, CLK_SEL_CLK_PLL1, 16, 1),
+> > +	DEF_FIXED("PCLKH", R9A07G076_CLK_PCLKH, CLK_SEL_CLK_PLL1, 8, 1),
+> > +	DEF_FIXED("PCLKM", R9A07G076_CLK_PCLKM, CLK_SEL_CLK_PLL1, 16, 1), };
+> > +
+> > +static const struct mssr_mod_clk r9a07g076_mod_clks[] __initconst =3D =
+{
+> > +	DEF_MOD("sci1fck", 9, CLK_SCI1ASYNC),
+>=20
+> "pclksci1"
 
-This is a prerequisite for the SoCFPGA FCS hw_random driver, the in-tree
-consumer of this command.
+Ok.
 
-Signed-off-by: Hang Suan Wang <hang.suan.wang@altera.com>
----
- drivers/firmware/stratix10-svc.c              |  8 +++++++
- include/linux/firmware/intel/stratix10-smc.h  | 24 +++++++++++++++++++
- .../firmware/intel/stratix10-svc-client.h     |  4 ++++
- 3 files changed, 36 insertions(+)
+>=20
+> > +};
+>=20
+> > --- a/drivers/clk/renesas/renesas-cpg-mssr.c
+> > +++ b/drivers/clk/renesas/renesas-cpg-mssr.c
+> > @@ -112,6 +112,25 @@ static const u16 mstpcr_for_rzt2h[] =3D {
+> >  	RZT2H_MSTPCR(1, 0x334), /* MSTPCRN */  };
+> >
+> > +static const u16 mstpcr_for_rzt2n[] =3D {
+> > +	RZT2H_MSTPCR(0, 0x300), /* MSTPCRA */
+> > +	RZT2H_MSTPCR(0, 0x304), /* MSTPCRB */
+> > +	RZT2H_MSTPCR(0, 0x308), /* MSTPCRC */
+> > +	RZT2H_MSTPCR(0, 0x30c), /* MSTPCRD */
+> > +	RZT2H_MSTPCR(0, 0x310), /* MSTPCRE */
+> > +	0,
+> > +	RZT2H_MSTPCR(1, 0x318), /* MSTPCRG */
+> > +	RZT2H_MSTPCR(0, 0x31c), /* MSTPCRH */
+> > +	RZT2H_MSTPCR(1, 0x320), /* MSTPCRI */
+> > +	RZT2H_MSTPCR(0, 0x324), /* MSTPCRJ */
+> > +	0,
+> > +	RZT2H_MSTPCR(0, 0x32c), /* MSTPCRL */
+> > +	RZT2H_MSTPCR(0, 0x330), /* MSTPCRM */
+> > +	RZT2H_MSTPCR(1, 0x334), /* MSTPCRN */
+> > +	RZT2H_MSTPCR(0, 0x338), /* MSTPCRO */
+> > +	RZT2H_MSTPCR(1, 0x33c), /* MSTPCRP */
+>=20
+> MSTPCRP is part of the first bank?
+>=20
+> I think this can just be merged with the existing mstpcr_for_rzt2h[].
 
-diff --git a/drivers/firmware/stratix10-svc.c b/drivers/firmware/stratix10-svc.c
-index 74127cd9384b..966f0e81eb1f 100644
---- a/drivers/firmware/stratix10-svc.c
-+++ b/drivers/firmware/stratix10-svc.c
-@@ -1661,6 +1661,13 @@ int stratix10_svc_async_send(struct stratix10_svc_chan *chan, void *msg,
- 		args.a0 = INTEL_SIP_SMC_ASYNC_FCS_CLOSE_CS_SESSION;
- 		args.a2 = p_msg->arg[0];
- 		break;
-+	case COMMAND_FCS_RANDOM_NUMBER_GEN_EXT:
-+		args.a0 = INTEL_SIP_SMC_ASYNC_FCS_RANDOM_NUMBER_EXT;
-+		args.a2 = p_msg->arg[0];
-+		args.a3 = p_msg->arg[1];
-+		args.a4 = svc_va_to_pa(ctrl, p_msg->payload);
-+		args.a5 = p_msg->payload_length;
-+		break;
- 	case COMMAND_FCS_SDOS_DATA_EXT:
- 		args.a0 = INTEL_SIP_SMC_ASYNC_FCS_CRYPTION_EXT;
- 		args.a2 = p_msg->arg[0];
-@@ -1775,6 +1782,7 @@ static int stratix10_svc_async_prepare_response(struct stratix10_svc_chan *chan,
- 	case COMMAND_RSU_NOTIFY:
- 		break;
- 	case COMMAND_FCS_CRYPTO_OPEN_SESSION:
-+	case COMMAND_FCS_RANDOM_NUMBER_GEN_EXT:
- 	case COMMAND_FCS_SDOS_DATA_EXT:
- 		data->kaddr1 = (void *)&handle->res.a2;
- 		break;
-diff --git a/include/linux/firmware/intel/stratix10-smc.h b/include/linux/firmware/intel/stratix10-smc.h
-index fb01116c1cb9..2ed5036fed27 100644
---- a/include/linux/firmware/intel/stratix10-smc.h
-+++ b/include/linux/firmware/intel/stratix10-smc.h
-@@ -669,6 +669,30 @@ INTEL_SIP_SMC_FAST_CALL_VAL(INTEL_SIP_SMC_FUNCID_FPGA_CONFIG_COMPLETED_WRITE)
- #define INTEL_SIP_SMC_FCS_GET_PROVISION_DATA \
- 	INTEL_SIP_SMC_STD_CALL_VAL(INTEL_SIP_SMC_FUNCID_FCS_GET_PROVISION_DATA)
- 
-+/**
-+ * Request INTEL_SIP_SMC_ASYNC_FCS_RANDOM_NUMBER_EXT
-+ *
-+ * Async call used to query the random number generated by the firmware.
-+ * The maximum random number is 4080 bytes.
-+ *
-+ * Call register usage:
-+ * a0 INTEL_SIP_SMC_ASYNC_FCS_RANDOM_NUMBER_EXT
-+ * a1 transaction job id
-+ * a2 session ID
-+ * a3 context ID
-+ * a4 buffer pointer for random data
-+ * a5 size of the requested random data
-+ * a6-a17 not used
-+ *
-+ * Return status:
-+ * a0 INTEL_SIP_SMC_STATUS_OK ,INTEL_SIP_SMC_STATUS_REJECTED
-+ * or INTEL_SIP_SMC_STATUS_BUSY
-+ * a1-a17 not used
-+ */
-+#define INTEL_SIP_SMC_ASYNC_FUNC_ID_FCS_RANDOM_NUMBER_EXT (0x12D)
-+#define INTEL_SIP_SMC_ASYNC_FCS_RANDOM_NUMBER_EXT \
-+	INTEL_SIP_SMC_ASYNC_VAL(INTEL_SIP_SMC_ASYNC_FUNC_ID_FCS_RANDOM_NUMBER_EXT)
-+
- /**
-  * Request INTEL_SIP_SMC_ASYNC_FCS_CRYPTION_EXT
-  * Async call to perform encryption/decryption
-diff --git a/include/linux/firmware/intel/stratix10-svc-client.h b/include/linux/firmware/intel/stratix10-svc-client.h
-index edd7953d5d08..8dacd1fb239b 100644
---- a/include/linux/firmware/intel/stratix10-svc-client.h
-+++ b/include/linux/firmware/intel/stratix10-svc-client.h
-@@ -128,6 +128,9 @@ struct stratix10_svc_chan;
-  * @COMMAND_FCS_CRYPTO_CLOSE_SESSION: close the crypto service session(s),
-  * return status is SVC_STATUS_OK or SVC_STATUS_ERROR
-  *
-+ * @COMMAND_FCS_RANDOM_NUMBER_GEN_EXT: extend random number generation,
-+ * return status is SVC_STATUS_OK or SVC_STATUS_ERROR
-+ *
-  * @COMMAND_FCS_SDOS_DATA_EXT: extend SDOS data encryption & decryption,
-  * return status is SVC_STATUS_OK or SVC_STATUS_ERROR
-  *
-@@ -202,6 +205,7 @@ enum stratix10_svc_command_code {
- 	/* for crypto service */
- 	COMMAND_FCS_CRYPTO_OPEN_SESSION = 50,
- 	COMMAND_FCS_CRYPTO_CLOSE_SESSION,
-+	COMMAND_FCS_RANDOM_NUMBER_GEN_EXT = 81,
- 	/* for extended SDOS encrypt/decrypt */
- 	COMMAND_FCS_SDOS_DATA_EXT = 82,
- 	/* for generic mailbox send command */
--- 
-2.19.0
+OK.
 
+
+>=20
+> > +};
+> > +
+> >  /*
+> >   * Standby Control Register offsets (RZ/A)
+> >   * Base address is FRQCR register
+> > @@ -146,7 +165,7 @@ static const u16 mrcr_for_rzt2h[] =3D {
+> >  	0x250,	/* MRCTLE */
+> >  	0x254,	/* Reserved */
+> >  	0x258,	/* Reserved */
+> > -	0x25C,	/* Reserved */
+> > +	0x25C,	/* MRCTLH: RZ/T2N only */
+> >  	0x260,	/* MRCTLI */
+>=20
+> Oops, (existing) MRCTLI is part of the second register bank.
+> So RZT2H_MSTPCR() must be extended for reset registers, and
+> cpg_mrcr_set_reset_state() needs to gain register bank handling.
+
+Will create separate patch for fixing this.
+
+>=20
+> >  	0x264,	/* Reserved */
+> >  	0x268,	/* Reserved */
+>=20
+> > @@ -1113,7 +1138,7 @@ static int cpg_mssr_suspend_noirq(struct device
+> > *dev)
+> >
+> >  		if (priv->reg_layout =3D=3D CLK_REG_LAYOUT_RZ_A)
+> >  			val =3D readb(priv->pub.base0 + priv->control_regs[reg]);
+> > -		else if (priv->reg_layout =3D=3D CLK_REG_LAYOUT_RZ_T2H)
+> > +		else if (cpg_is_rzt_layout(priv->reg_layout))
+>=20
+> You missed one (IMO unneeded) conversion in an earlier patch?
+
+Yes.
+>=20
+> >  			val =3D cpg_rzt2h_mstp_read(priv, priv->control_regs[reg]);
+> >  		else
+> >  			val =3D readl(priv->pub.base0 + priv->control_regs[reg]);
+>=20
+> > --- a/drivers/clk/renesas/renesas-cpg-mssr.h
+> > +++ b/drivers/clk/renesas/renesas-cpg-mssr.h
+> > @@ -117,6 +117,7 @@ enum clk_reg_layout {
+> >  	CLK_REG_LAYOUT_RZ_A,
+> >  	CLK_REG_LAYOUT_RCAR_GEN4,
+> >  	CLK_REG_LAYOUT_RZ_T2H,
+> > +	CLK_REG_LAYOUT_RZ_T2N,
+>=20
+> I don't think you need a new layout type.
+
+Agreed. Wil fix this in v2.
+
+Cheers,
+Biju
