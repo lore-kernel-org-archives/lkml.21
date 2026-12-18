@@ -1,87 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582599;
-	b=RcsIply1PQHu/gb4YWrfLWv9X72Ju6SDByzTpIjJp1XBZ5pGiCsMzU8hqjI0FbXrKyxP
-	 MXyXJqUr0sWpFWXxkWDxN2zPUYUI+S4snEoOTdjlbA5mJKaCqEDwDMLEHFs9XKSRPNZc8
-	 mdlyDVHfLikfZsRtx7fu76NB4JOEVSa78Dcwv0UEaqcvN+758rhHnjf0N3kbD3Z2Quu9w
-	 /1lLLCYHAV1OROWmcT8kaQlRC0ExYK56mTFNhtT7ek8ozawVnTpV0sZPfN8jG5ruGPG8x
-	 rVEckzLuHM5RXlxKWTgtPqJLfrgHOGHU8zP2QSNMvhAocRmAZGX992nyMbhv8vp2d1Q==
+	t=1797582600;
+	b=4UGsxnW1ig7NCFILx7Jnk5hXliJtzs2v+czBqGD2UF728XAAsGeS+saec8mRI+guV8hQ
+	 qoDzOYtA5nGbc1ev5GJpSW8oDmlH9MTdHcTud4KakwDqK+qq+mYL+QJgVdJ/dgzqTBZx7
+	 n9ITFEY+AUU/G63YXe2tQ96mmVuo6NCcResW3u/jvbuCHrErKUdKoYuSo+6EAGM8c3Zlr
+	 DFyfnsniVptS34Lrzsv0dBNFhsrXlW8bNJNF2XvNtD3fmUI1gLN/pRYHSMMxQOuUUMdUg
+	 AS+LVzDQYy88KXpYn5qTfeWXC4bEC6EKyXKD6ZJNaww+GQoQyyXiB+tiymmG/+HwJNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582600;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+W9Lrik9qxBU/ogaJ8+6fZ/HeTEmClGoCZyk/+7Ehc0=;
-	b=EO/9SsrzKc4zxOolmIi16F9Ip8vah7OXOGSACv4Fc8BJJVyBH6Hx7lK4GbmMQA24px1y
-	 I2aqiTOPPYBzEkDUDudFNY58es9pi2o8KCrBi2eMX71SIbN/lLrxBJV9Anuu2kF2vuGuV
-	 qX2yGGrpNp8GrqEktJmB8gL0w1XDYJSSJl6Zb1TURTihFeRZXmM0/Oqaovj3K1vUFuC4W
-	 b0O08wTrY5jbynAXQ/mEPtKSvI1o/p6ZX85RRgrBSaH7/9wklnUJ1puLy9cEExqRIdMj5
-	 Xk+zJoF5N24Ur07ZayurNSotDKRaE9la9ENDOdkux1DqVgd93JrDfp7D1jLtAyuhS1Q==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=8a+3M060atJF2whl7hivg/Z2C/TpkpaI9GF+beVeDMM=;
+	b=FTKDjZZW8zmQ9EMjvHJkQIC6z7+aa9Qv5cJIVxPWaL3XVlMH46CqiE8M2arywtKDr6w8
+	 OcrVdXubGo9liEqrLwcZXxcDKrVgDgN9IbSgn/6nvzzAF0CTdd6UZxnWFZ67oSkKkf57G
+	 B1qBe0p8XA8CsDMARnLiOBqm2KtvuCZcLrQP8Mty1/Q8TvMfDL5WzjqtAOJPNfkM89hbi
+	 W6NaWfj9AyG8mc/XLDnxNue85rv1vFp8P98PRzd4ADQSqgRQq84SsWtvJ1fbasjCJhee5
+	 R5HrcXgn1p8CPF1CIlWJvyMA0grvqWgc66YN1Rzyxxl7goqi594f6m+jN+SVxSXaKEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hWe6lrXc;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hNKuosVA;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C434606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:29:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C434606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74244606A32E;
+	Fri, 18 Dec 2026 08:29:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74244606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hWe6lrXc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hNKuosVA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797582598; x=1829118598;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+W9Lrik9qxBU/ogaJ8+6fZ/HeTEmClGoCZyk/+7Ehc0=;
-  b=hWe6lrXcfjRESBhEQIz7Woz5f8rZC5e1a4xS7XMAqN2i+YbxyQ311JCL
-   jh4JUsKe4Pgxgk83eHc39UcPqyt/6kxwejqRuV7EbCwiSa0zkn4I3QB2J
-   42E5p70cO2G1EGdzAvo+A0eUgx5y7ECJpvgTsHvF4YKh2nOQ0jq4HEePS
-   LPPo7X+qx0TaPxGooTqW5rQJE272fbjW5hlcL49dT19fZgEnXKF8RWGNW
-   ZhBcIMvJMQDm2ByJSOGB7O6IgPnCkJJL0uZcYcCK9+sYwvCTvjTx+Lfe7
-   GoZGtEuGGywawbPxdSPyunC36nj90IZbPJvsJkslpX0atDg1klDqDOhN0
-   g==;
-X-CSE-ConnectionGUID: /P5x6tcPRteq3pAD3JEyzw==
-X-CSE-MsgGUID: Fc1kx1q7TwOhRjwobewW8g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6776495"
+  t=1797582599; x=1829118599;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=XVas+ieyEFxnrf0xj3FvNGI1F/dcuXmdpCpQP3zE5As=;
+  b=hNKuosVAxQ16dt8IybD3J/TeGt7erHkIHA/5G1xbTXjFSt3u7fgz75EG
+   D1nJoZMjVixggUTNCowM5uSxqnVeadqM4Zr/FefWBiFLrgfEg/dE7XM6q
+   NYs/W38x7xVdepeIvhnDKDXS8JYGlOJGq3/9VuAutwU+XBgZJotAEW/oh
+   iHrZE3BPpYI7s6wQwATyaXNTNQ1bsU4wM/viYVeFCGIvZs8U72pHX40wn
+   rp/ax9R+Unl7luHBIdrKlnp1u3jBm5kYPFWBUVbDzEBg8+FVFkL+EZGdJ
+   10vayKc3Q9KcUbkRwld1arI7lwKjArFgogb6e1LrwJ07yhfE+akzn/47O
+   w==;
+X-CSE-ConnectionGUID: 3VJ/USo1TPiihjffzY+u7A==
+X-CSE-MsgGUID: EEy/XOiQRRyJ5uhfYb+7Ag==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="183507"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6776495"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:29:58 -0800
-X-CSE-ConnectionGUID: wjfWIuWYRrmXVzNwELbf7A==
-X-CSE-MsgGUID: 873a1OnSRlqkTLnl4QBydA==
+   d="scan'208";a="183507"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:29:58 -0800
+X-CSE-ConnectionGUID: 5KqOXCKFQ5KQaMHl8nBXeA==
+X-CSE-MsgGUID: fV0zy1+uTn+dDweXPMfbBg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17676238"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 18 Dec 2026 00:29:54 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeTLb-000000004Vt-2tjd;
-	Fri, 18 Dec 2026 08:29:51 +0000
-Date: Fri, 18 Dec 2026 09:28:52 +0100
-From: kernel test robot <lkp@intel.com>
-To: Giulio Benetti <giulio.benetti@benettiengineering.com>,
-	Boris Brezillon <bbrezillon@kernel.org>,
-	Rob Herring <robh@kernel.org>, Steven Price <steven.price@arm.com>,
-	=?iso-8859-1?Q?Adri=E1n?= Larumbe <adrian.larumbe@collabora.com>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Heiko Stuebner <heiko@sntech.de>, dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/panfrost: keep the GPU clock low while runtime
- suspended
-Message-ID: <20261218092310.LZcsAoyC-lkp@intel.com>
-References: <20261217215543.3502753-1-giulio.benetti@benettiengineering.com>
+   d="scan'208";a="19569440"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:29:56 -0800
+Date: Fri, 18 Dec 2026 16:29:52 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-input@vger.kernel.org,
+	yi1.lai@intel.com
+Subject: [ardb:x86-saferet-intr-fixup-v2] [x86]  cfdd485427:
+ stress-ng.sigsegv.ops_per_sec 2.4% regression
+Message-ID: <20261218161028.39b0e7ae-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,289 +79,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217215543.3502753-1-giulio.benetti@benettiengineering.com>
-
-Hi Giulio,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on drm-misc/drm-misc-next]
-[also build test ERROR on linus/master v7.4-rc7 next-20261217]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Giulio-Benetti/drm-panfrost-keep-the-GPU-clock-low-while-runtime-suspended/20261217-225543
-base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-patch link:    https://lore.kernel.org/r/20261217215543.3502753-1-giulio.benetti%40benettiengineering.com
-patch subject: [PATCH] drm/panfrost: keep the GPU clock low while runtime suspended
-config: alpha-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218092310.LZcsAoyC-lkp@intel.com/config)
-compiler: alpha-linux-gcc (GCC) 12.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218092310.LZcsAoyC-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218092310.LZcsAoyC-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   In file included from <command-line>:
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c: In function 'panfrost_devfreq_target':
->> drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                                          ^
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:22: note: in expansion of macro 'READ_ONCE'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                      ^~~~~~~~~
->> drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                                          ^
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:22: note: in expansion of macro 'READ_ONCE'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                      ^~~~~~~~~
->> drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                                          ^
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:22: note: in expansion of macro 'READ_ONCE'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                      ^~~~~~~~~
->> drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                                          ^
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:22: note: in expansion of macro 'READ_ONCE'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                      ^~~~~~~~~
->> drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                                          ^
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:22: note: in expansion of macro 'READ_ONCE'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                      ^~~~~~~~~
->> drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                                          ^
-   include/linux/compiler_types.h:626:27: note: in definition of macro '__unqual_scalar_typeof'
-     626 |                 _Generic((x),                                           \
-         |                           ^
-   include/asm-generic/rwonce.h:50:9: note: in expansion of macro '__READ_ONCE'
-      50 |         __READ_ONCE(x);                                                 \
-         |         ^~~~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:22: note: in expansion of macro 'READ_ONCE'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                      ^~~~~~~~~
-   In file included from arch/alpha/include/asm/rwonce.h:33,
-                    from include/linux/compiler.h:394,
-                    from include/linux/err.h:5,
-                    from include/linux/clk.h:12,
-                    from drivers/gpu/drm/panfrost/panfrost_devfreq.c:4:
->> drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                                          ^
-   include/asm-generic/rwonce.h:44:73: note: in definition of macro '__READ_ONCE'
-      44 | #define __READ_ONCE(x)  (*(const volatile __unqual_scalar_typeof(x) *)&(x))
-         |                                                                         ^
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:92:22: note: in expansion of macro 'READ_ONCE'
-      92 |         if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-         |                      ^~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:93:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      93 |                      READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-         |                                          ^
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:93:22: note: in expansion of macro 'READ_ONCE'
-      93 |                      READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-         |                      ^~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:93:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      93 |                      READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-         |                                          ^
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:93:22: note: in expansion of macro 'READ_ONCE'
-      93 |                      READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-         |                      ^~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:93:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      93 |                      READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-         |                                          ^
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:93:22: note: in expansion of macro 'READ_ONCE'
-      93 |                      READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-         |                      ^~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:93:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      93 |                      READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-         |                                          ^
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:93:22: note: in expansion of macro 'READ_ONCE'
-      93 |                      READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-         |                      ^~~~~~~~~
-   drivers/gpu/drm/panfrost/panfrost_devfreq.c:93:42: error: 'struct dev_pm_info' has no member named 'runtime_status'
-      93 |                      READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-         |                                          ^
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
 
 
-vim +92 drivers/gpu/drm/panfrost/panfrost_devfreq.c
+Hello,
 
-    71	
-    72	static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
-    73					   u32 flags)
-    74	{
-    75		struct panfrost_device *pfdev = dev_get_drvdata(dev);
-    76		struct dev_pm_opp *opp;
-    77		int err;
-    78	
-    79		opp = devfreq_recommended_opp(dev, freq, flags);
-    80		if (IS_ERR(opp))
-    81			return PTR_ERR(opp);
-    82		dev_pm_opp_put(opp);
-    83	
-    84		err = dev_pm_opp_set_rate(dev, *freq);
-    85		if (!err)
-    86			pfdev->pfdevfreq.current_frequency = *freq;
-    87	
-    88		/*
-    89		 * The rate is restored when the GPU is resumed, after its power domain
-    90		 * is switched on.
-    91		 */
-  > 92		if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-    93			     READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-    94			panfrost_devfreq_set_suspend_rate(pfdev);
-    95	
-    96		return err;
-    97	}
-    98	
+kernel test robot noticed a 2.4% regression of stress-ng.sigsegv.ops_per_sec on:
+
+
+commit: cfdd48542788faf0feeb5b347dba34d900cd6fcf ("x86: Use PIE codegen for the 64-bit KASLR kernel") https://git.kernel.org/cgit/linux/kernel/git/ardb/linux.git x86-saferet-intr-fixup-v2
+
+testcase: stress-ng
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 256G memory
+parameters:
+
+	nr_threads: 100%
+	testtime: 60s
+	test: sigsegv
+	cpufreq_governor: performance
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/20261218161028.39b0e7ae-lkp@intel.com
+
+
+Details are as below:
+-------------------------------------------------------------------------------------------------->
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261218/20261218161028.39b0e7ae-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
+  gcc-14/performance/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-spr-r02/sigsegv/stress-ng/60s
+
+commit: 
+  5d49846256 ("x86: Suppress all GOT indirections when PIE codegen is enabled")
+  cfdd485427 ("x86: Use PIE codegen for the 64-bit KASLR kernel")
+
+5d49846256548cfa cfdd48542788faf0feeb5b347db
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+ 4.397e+08            -2.4%  4.292e+08        stress-ng.sigsegv.ops
+   7346921            -2.4%    7173484        stress-ng.sigsegv.ops_per_sec
+    227.58           +12.9%     256.87        stress-ng.time.user_time
+
+
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
+
