@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614212;
-	b=m7CwaCaA8jwbFboUkFdtasPF0vWAE3mjLlVgA4fwl32UBOBgw8ApWYeU3NC8qECKk1Az
-	 3oUkN2g/adv9RBY8TLIw2/8t1d9441YWP5oK4fwy5PI+oYgN2MZzo3NDzjG7AEN6YZDDc
-	 qawHvr6kvRjG8rypo1p7mZdtY+5NhgWJy4Usqs/3DOUYt1FKxDJz3qnesD/7SIscJHh/E
-	 LhNq3/k7+iVWfvRWb63Dwvdm9jIMqR72rpF7FQH6HRb/Q5ZeeJ3n0rCEPcAEelOFeqbTN
-	 nEWo2XIIZPHOZwRlbH2c+/F+pf0a5i2Qu4fGaxEJEgaMiuK2AliLMe5ou9x0Wo9SPjA==
+	t=1797614213;
+	b=HEiw86HGv2fyKYWwMTjMz8zLm1snwsv10JbxGhtFXOr9RjuAQ3kIE7Hf91jqPOI7Og2y
+	 MaDHdZ6v+vMftuUcT24mf/HdvfF/8Iu7y5M+99xgYe966whTMvI+5mB6LAiVV2v3zv6B7
+	 tIjlVHf2Xy6P1XdFDqluFIJRYwNqZ6yOnQXlpsyAdHgCwkQJfqMTlvo9Pe4uuXfwVXC52
+	 ClmQHhGisUMgINdatarc3ZrNiP24FGQGVFWPXhe3tiT/3HbfYcHOPcU6+hkDvOiAa/Iy0
+	 uRYiHpzMOadMi80QC3AjOWmij7PWg7VV79t+Nql6fgxpdpOcUTlzzJX1ug83iPzQndw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614213;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/leyBYDE84M5lbW/PAmBR1UcSFXAFXGZSEM8BPh5MbQ=;
-	b=39TDjkl/N0w25Bq8ywt4XUPcVZKrsd80xMERIHy0oKoFubqKCJOvC1jMK0Xm1ZrBkKCt
-	 i4svmTHciqZIfjNyDb65h7a3SDEJXlyQSEMllmF/plloUIblX724A71hg+V4TAGscAOby
-	 uIUTlaP5vL/srRz54Tey181Zt9CwLBwwErNMfLsfZ7wZ/cHCYihB9Pt2JVCBx4SuvclFq
-	 Ly8o1F6NiMYC/R3sChtYvjtrm5Vsbu/aYQiUBbr8Le7AmWx6TfkRgXNO/jQP8F1TS8Wj8
-	 FYs1LiMwwFTxUPYN18imIygeUvrWmrJSdfy7tLMZby/ms/CsCws+XwPM4A81JxXNDTg==
+	bh=lj0m1KYJYWvuRXZpL/PaH31JdzXMhnXSu8mB81V9u8M=;
+	b=pAKV1ELyCbCF7eCDSLRfGOScLk+R7p6/KqVmdunXFQIpI7MwSLVRWNKNCLucWowTgUvm
+	 X34CsMc4mSKbKZHym1c9Ej1/HA5n0TnuSIFGh7Bt/7BHJURMMe5ABqONDDkpEamVbTb4F
+	 1CjV3iPXWt+y+h3EIOxXzX5vRs8NNT4B3ilh2CYQc+lg52CLADCDOe3ufHSSI5TcyjoE1
+	 z7F/T+udAlzAFYrCzV4oK3dgQIGJvgPSqv0zCjuJGx34a1vYfgDFNxXSidK8OhYQNUFSo
+	 8cjtzOLG7PKKZKAJHT3AQURo6avlo2d4dmhsK5uJK193tRx5R4gncLX9kwzCp35PmMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=qAUULbti;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=dVeCrjxl;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 922E360A2621
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:16:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 922E360A2621
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B063160A380A;
+	Fri, 18 Dec 2026 17:16:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B063160A380A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=qAUULbti
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=dVeCrjxl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797614210;
-	bh=/leyBYDE84M5lbW/PAmBR1UcSFXAFXGZSEM8BPh5MbQ=;
+	s=smtpout1; t=1797614211;
+	bh=lj0m1KYJYWvuRXZpL/PaH31JdzXMhnXSu8mB81V9u8M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=qAUULbtieQxmacxm0wUPeHfZIofvjATvznq0K2VRCxMdoJGirVzQ1ZQ3Jf/imXPBc
-	 CYTg/zKYwmeAsBNZsXzbujGePyMN0ONImt1CKs80mdmQzBVJEtAbZjz9lrDeXNmWph
-	 684bpQeBsPiqyEa/VY3zFMp9BKUJq/eVkwNhCaxmdDTNVjkh9oDFhIUGpXxzF67jrH
-	 icQY7Yzh95Dv/CeV7OzHuMUGxldRkg7DdfmcAhK+RQkpRvOv3s1K8xNpmGwaI+S1JD
-	 d0gr43MYXhGMYtv32NgnUcmNyIfMQYDTztfmrvTb4eFjCFUpi33DnHRNZCeu0/F8lO
-	 RuDxFQ992lF5g==
+	b=dVeCrjxlWgkEC1nEhW9+k+8X+M0MoUgUyiqLNtF7eA9LzhW7I3me4RZgIowU9MjQj
+	 43cvq1aBaNuIQBBiuUTBhkWRBcLj6QxOnIS/cLt5YB2pLJC0ePC2u1ILD/5y40sh2S
+	 W3sxN6VTzrdWNOdBIpE+RBhuMM6dc4ZjbaVpa7o0tron7tYmv98LO0P+3QTTR8Md1o
+	 foTNZpLdGIOHfIs6Rbs2I8619W/vn2a5FBvoYAqBrLt+gxaJLz1gL3V07aXCNOE+DK
+	 2zl572GBXGiUaPPHYJ2QLOO1/g23F+MQCn8IWI3uk8nvW/CXjMPbuMuUMkP1AFt82l
+	 ZVXM2PYdCQbFA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ821bYYzh66;
-	Fri, 18 Dec 2026 12:16:50 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ833R64zjHT;
+	Fri, 18 Dec 2026 12:16:51 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v17 38/51] sched/deadline: Add a flag to check the runtime at the next enqueue
-Date: Fri, 18 Dec 2026 12:16:30 -0500
-Message-ID: <f77bbf49c8450cb9ee5f2bfa042ee9facb169d0a.1797611987.git.mathieu.desnoyers@efficios.com>
+	linux-kernel@vger.kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [RFC PATCH v17 49/51] selftests/sched: Share the helpers of the deadline tests
+Date: Fri, 18 Dec 2026 12:16:41 -0500
+Message-ID: <2ce87890aecd3d97e291465f3b14d82cbb9c4a7d.1797611987.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
@@ -68,127 +70,478 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The later patch "sched/deadline: Keep the debt of a task across a
-change of parameters" applies new parameters to the period in progress
-at sched_setattr(). It leaves three kinds of task as they are:
-- A task with no period in progress: it is new to the class, or it
-  left the class and its old parameters were cleared.
-- A boosted task, which runs on the reservation of its donor.
-- A task that comes back to the class with the same parameters, before
-  its 0-lag time. It still has its old runtime and deadline.
+deadline_bw_test, deadline_rebuild_test and deadline_switch_test have
+copies of the same helpers. Move these to deadline_util.h:
+- now_ns(), thread_time_ns() and sleep_ns();
+- report();
+- read_file(), write_file() and enter().
 
-The runtime left and the deadline of these tasks were set before the
-change. They need the check that a wakeup does in update_dl_entity().
-A wakeup does that check, and so does an enqueue that brings the task
-into the class. A requeue inside the class does not, such as the one
-of sched_setattr() or of a deboost.
+deadline_rebuild_test uses thread_time_ns() in place of its own
+cpu_time_ns(). The other helpers stay in each test. The Makefile adds
+the header to LOCAL_HDRS, so that lib.mk rebuilds the tests when the
+header changes.
 
-So add the flag dl_new_params. The next enqueue of a task that is not
-boosted checks its runtime left and clears the flag. For a queued
-task, this is the requeue of sched_setattr() itself. A throttled task
-keeps the flag, and its replenishment checks its runtime left. A
-boosted task keeps the flag until its first enqueue after the deboost.
-
-The flag comes in its own patch, so that the later patch is smaller to
-review. Nothing sets the flag yet: no functional change.
+The Sashiko AI review of this series asked for this. No case changes.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 ---
- include/linux/sched.h   |  6 ++++++
- kernel/sched/deadline.c | 33 +++++++++++++++++++++++++++------
- 2 files changed, 33 insertions(+), 6 deletions(-)
+ .../testing/selftests/sched/deadline/Makefile |   2 +
+ .../sched/deadline/deadline_bw_test.c         |  86 +-------------
+ .../sched/deadline/deadline_rebuild_test.c    |  94 +---------------
+ .../sched/deadline/deadline_switch_test.c     |  36 +-----
+ .../selftests/sched/deadline/deadline_util.h  | 106 ++++++++++++++++++
+ 5 files changed, 116 insertions(+), 208 deletions(-)
+ create mode 100644 tools/testing/selftests/sched/deadline/deadline_util.h
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 8d42b125a5ba..1ca809cb40d6 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -711,6 +711,11 @@ struct sched_dl_entity {
- 	 * @dl_bw_oncpu tells if the this_bw of a runqueue counts the task's
- 	 * @dl_bw: add_rq_bw() and sub_rq_bw() set and clear it, under that
- 	 * runqueue's lock. Not for servers, which keep @dl_bw_attached.
-+	 *
-+	 * @dl_new_params tells that the runtime left still needs the check
-+	 * that a wakeup does, after sched_setattr(). The next enqueue does
-+	 * that check, or the replenishment of a throttled task. It stays
-+	 * set while the task is boosted.
- 	 */
- 	unsigned int			dl_throttled      : 1;
- 	unsigned int			dl_yielded        : 1;
-@@ -724,6 +729,7 @@ struct sched_dl_entity {
- 	unsigned int			dl_defer_idle     : 1;
- 	unsigned int			dl_bw_attached    : 1;
- 	unsigned int			dl_bw_oncpu       : 1;
-+	unsigned int			dl_new_params     : 1;
+diff --git a/tools/testing/selftests/sched/deadline/Makefile b/tools/testing/selftests/sched/deadline/Makefile
+index 15f1e96a21e6..a81aa97c6cc6 100644
+--- a/tools/testing/selftests/sched/deadline/Makefile
++++ b/tools/testing/selftests/sched/deadline/Makefile
+@@ -5,4 +5,6 @@ LDLIBS += -lpthread
  
- 	/*
- 	 * Bandwidth enforcement timer. Each -deadline task has its
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 2c1c1e308172..d8a9d76428b0 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -2969,8 +2969,9 @@ static void __dequeue_dl_entity(struct sched_dl_entity *dl_se)
- static void
- enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- {
--	WARN_ON_ONCE(on_dl_rq(dl_se));
-+	bool new_params = dl_se->dl_new_params;
+ TEST_GEN_PROGS := deadline_switch_test deadline_rebuild_test deadline_bw_test
  
-+	WARN_ON_ONCE(on_dl_rq(dl_se));
- 	update_stats_enqueue_dl(dl_rq_of_se(dl_se), dl_se, flags);
- 
- 	/*
-@@ -3008,6 +3009,15 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		return;
- 	}
- 
-+	/*
-+	 * Clear the flag: the code below checks the runtime left, as a
-+	 * wakeup does. A throttled task keeps the flag until its
-+	 * replenishment. A boosted task runs on its donor's reservation:
-+	 * keep the flag for its first enqueue after the deboost.
-+	 */
-+	if (!is_dl_boosted(dl_se))
-+		dl_se->dl_new_params = 0;
++LOCAL_HDRS += deadline_util.h
 +
- 	/*
- 	 * If this is a wakeup or a new instance, the scheduling
- 	 * parameters of the task might need updating. Otherwise,
-@@ -3018,12 +3028,22 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		update_dl_entity(dl_se);
- 	} else if (flags & ENQUEUE_REPLENISH) {
- 		replenish_dl_entity(dl_se);
--	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
- 		/*
--		 * Check the runtime left against the new parameters, as a
--		 * wakeup does. The task enters the class runnable. It may come
--		 * back before its deadline, with the runtime left from older
--		 * parameters.
-+		 * With new parameters, check the runtime left as a wakeup
-+		 * does. The replenishment above starts the next period at
-+		 * the start of the period that ended, plus the new
-+		 * dl_period. After a change to a shorter period, that start
-+		 * can be in the past. The task would then get a full runtime
-+		 * with a deadline close to now.
-+		 */
-+		if (new_params && !is_dl_boosted(dl_se))
-+			update_dl_entity(dl_se);
-+	} else if (((flags & ENQUEUE_CLASS) || new_params) &&
-+		   !is_dl_boosted(dl_se)) {
-+		/*
-+		 * Check the runtime left as a wakeup does. The task enters
-+		 * the class while it is runnable, or it has dl_new_params
-+		 * set. Its runtime left may come from older parameters.
- 		 */
- 		update_dl_entity(dl_se);
- 	} else if ((flags & ENQUEUE_MOVE) &&
-@@ -5406,6 +5426,7 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
- 	dl_se->dl_defer_running		= 0;
- 	dl_se->dl_defer_armed		= 0;
- 	dl_se->dl_bw_oncpu		= 0;
-+	dl_se->dl_new_params		= 0;
+ include ../../lib.mk
+diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+index 7e2d621f9733..bf90c96a7340 100644
+--- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
++++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+@@ -96,6 +96,8 @@
+ #define NSEC_PER_MSEC	1000000ULL
+ #define NSEC_PER_SEC	1000000000ULL
+ 
++#include "deadline_util.h"
++
+ /* The threads of probe() and hold() do nothing: a small stack will do. */
+ #define THREAD_STACK	(64 * 1024 > PTHREAD_STACK_MIN ? 64 * 1024 : PTHREAD_STACK_MIN)
+ 
+@@ -127,34 +129,6 @@ static int top_cpu(int n)
+ 	return online[ncpus - n];
  }
  
+-/*
+- * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
+- * clocks are always supported, and the pointer is valid.
+- */
+-static uint64_t now_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_MONOTONIC, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+-static uint64_t thread_time_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+-static void sleep_ns(uint64_t ns)
+-{
+-	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
+-
+-	while (nanosleep(&ts, &ts) && errno == EINTR)
+-		;
+-}
+-
+ static void spin_ns(uint64_t ns)
+ {
+ 	uint64_t end = thread_time_ns() + ns;
+@@ -308,52 +282,6 @@ static int set_other(pid_t tid)
+ 	return syscall(SYS_sched_setattr, tid, &attr, 0) ? -errno : 0;
+ }
+ 
+-static int write_file(const char *dir, const char *name, const char *val)
+-{
+-	char path[PATH_MAX];
+-	int fd, err = 0;
+-	ssize_t n;
+-
+-	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
+-		return -ENAMETOOLONG;
+-	fd = open(path, O_WRONLY);
+-	if (fd < 0)
+-		return -errno;
+-	n = write(fd, val, strlen(val));
+-	if (n < 0)
+-		err = -errno;
+-	else if (n != (ssize_t)strlen(val))
+-		err = -EIO;
+-	if (close(fd) && !err)
+-		err = -errno;
+-	return err;
+-}
+-
+-static int read_file(const char *path, char *buf, size_t len)
+-{
+-	int fd = open(path, O_RDONLY);
+-	ssize_t n;
+-
+-	if (fd < 0)
+-		return -1;
+-	do {
+-		n = read(fd, buf, len - 1);
+-	} while (n < 0 && errno == EINTR);
+-	close(fd);
+-	if (n < 0)
+-		return -1;
+-	buf[n] = 0;
+-	return 0;
+-}
+-
+-static int enter(const char *cg, pid_t pid)
+-{
+-	char buf[16];
+-
+-	snprintf(buf, sizeof(buf), "%d", pid);
+-	return write_file(cg, "cgroup.procs", buf);
+-}
+-
+ /* Return whether @list, words separated by blanks, holds the word @w. */
+ static int has_word(const char *list, const char *w)
+ {
+@@ -13806,16 +13734,6 @@ static int find_cgroup2(void)
+ 	return found ? 0 : -1;
+ }
+ 
+-static void report(const char *name, int ret)
+-{
+-	if (ret == KSFT_PASS)
+-		ksft_test_result_pass("%s\n", name);
+-	else if (ret == KSFT_SKIP)
+-		ksft_test_result_skip("%s\n", name);
+-	else
+-		ksft_test_result_fail("%s\n", name);
+-}
+-
+ /* sched_setaffinity() against sched_setattr(), with no P */
+ 
  /*
+diff --git a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
+index d3eeb3a940e3..4fdf1763d928 100644
+--- a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
++++ b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
+@@ -53,6 +53,8 @@
+ #define NSEC_PER_MSEC	1000000ULL
+ #define NSEC_PER_SEC	1000000000ULL
+ 
++#include "deadline_util.h"
++
+ struct dl_attr {
+ 	uint32_t size;
+ 	uint32_t sched_policy;
+@@ -88,26 +90,6 @@ static int set_other(pid_t pid)
+ 	return sched_setscheduler(pid, SCHED_OTHER, &sp) ? -errno : 0;
+ }
+ 
+-/*
+- * Return the CLOCK_MONOTONIC time in ns. clock_gettime() cannot fail: the
+- * clock is always supported, and the pointer is valid.
+- */
+-static uint64_t now_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_MONOTONIC, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+-static void sleep_ns(uint64_t ns)
+-{
+-	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
+-
+-	while (nanosleep(&ts, &ts) && errno == EINTR)
+-		;
+-}
+-
+ static void reap(pid_t pid)
+ {
+ 	int status;
+@@ -132,52 +114,6 @@ static void reap(pid_t pid)
+ 	}
+ }
+ 
+-static int write_file(const char *dir, const char *name, const char *val)
+-{
+-	char path[PATH_MAX];
+-	int fd, err = 0;
+-	ssize_t n;
+-
+-	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
+-		return -ENAMETOOLONG;
+-	fd = open(path, O_WRONLY);
+-	if (fd < 0)
+-		return -errno;
+-	n = write(fd, val, strlen(val));
+-	if (n < 0)
+-		err = -errno;
+-	else if (n != (ssize_t)strlen(val))
+-		err = -EIO;
+-	if (close(fd) && !err)
+-		err = -errno;
+-	return err;
+-}
+-
+-static int read_file(const char *path, char *buf, size_t len)
+-{
+-	int fd = open(path, O_RDONLY);
+-	ssize_t n;
+-
+-	if (fd < 0)
+-		return -1;
+-	do {
+-		n = read(fd, buf, len - 1);
+-	} while (n < 0 && errno == EINTR);
+-	close(fd);
+-	if (n < 0)
+-		return -1;
+-	buf[n] = 0;
+-	return 0;
+-}
+-
+-static int enter(const char *cg, pid_t pid)
+-{
+-	char buf[16];
+-
+-	snprintf(buf, sizeof(buf), "%d", pid);
+-	return write_file(cg, "cgroup.procs", buf);
+-}
+-
+ /* Make @cg a partition root of CPU @cpu alone. Return 0, or -1 on error. */
+ static int make_partition(const char *cg, int cpu)
+ {
+@@ -214,18 +150,6 @@ static void remove_partition(const char *cg)
+ 	}
+ }
+ 
+-/*
+- * Return the CPU time of the calling thread in ns. clock_gettime() cannot
+- * fail: the clock is always supported, and the pointer is valid.
+- */
+-static uint64_t cpu_time_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+ enum depart { DIES, SWITCHED_OUT };
+ 
+ /*
+@@ -271,8 +195,8 @@ static pid_t departing(const char *cg, enum depart how, int fd[2])
+ 			_exit(REFUSED);
+ 		if (err)
+ 			_exit(3);
+-		t0 = cpu_time_ns();
+-		while (cpu_time_ns() - t0 < 380 * NSEC_PER_MSEC)
++		t0 = thread_time_ns();
++		while (thread_time_ns() - t0 < 380 * NSEC_PER_MSEC)
+ 			;
+ 		if (how == DIES)
+ 			_exit(0);
+@@ -651,16 +575,6 @@ static int find_cgroup2(void)
+ 	return found ? 0 : -1;
+ }
+ 
+-static void report(const char *name, int ret)
+-{
+-	if (ret == KSFT_PASS)
+-		ksft_test_result_pass("%s\n", name);
+-	else if (ret == KSFT_SKIP)
+-		ksft_test_result_skip("%s\n", name);
+-	else
+-		ksft_test_result_fail("%s\n", name);
+-}
+-
+ int main(void)
+ {
+ 	char buf[256], path[PATH_MAX + 32];
+diff --git a/tools/testing/selftests/sched/deadline/deadline_switch_test.c b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
+index 40c7c6bafc2b..a544bee5af5a 100644
+--- a/tools/testing/selftests/sched/deadline/deadline_switch_test.c
++++ b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
+@@ -51,6 +51,8 @@
+ #define NSEC_PER_MSEC	1000000ULL
+ #define NSEC_PER_SEC	1000000000ULL
+ 
++#include "deadline_util.h"
++
+ struct dl_attr {
+ 	uint32_t size;
+ 	uint32_t sched_policy;
+@@ -70,22 +72,6 @@ struct shared {
+ 	uint64_t sleeps;	/* sleeps begun */
+ };
+ 
+-static uint64_t now_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_MONOTONIC, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+-static void sleep_ns(uint64_t ns)
+-{
+-	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
+-
+-	while (nanosleep(&ts, &ts) && errno == EINTR)
+-		;
+-}
+-
+ static void sleep_until(uint64_t t)
+ {
+ 	struct timespec ts = { .tv_sec = t / NSEC_PER_SEC, .tv_nsec = t % NSEC_PER_SEC };
+@@ -518,14 +504,6 @@ static sem_t owner_locked, owner_go;
+ static pid_t owner_tid;
+ static int owner_ms;		/* the owner's CPU time in its first period */
+ 
+-static uint64_t thread_time_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+ /*
+  * Wait on @s for at most @ms, retrying on signals. Return 0, or -1 on a
+  * timeout or an error.
+@@ -1081,16 +1059,6 @@ static int test_sysrq_running_owner(int normalized)
+ 	return ret;
+ }
+ 
+-static void report(const char *name, int ret)
+-{
+-	if (ret == KSFT_PASS)
+-		ksft_test_result_pass("%s\n", name);
+-	else if (ret == KSFT_SKIP)
+-		ksft_test_result_skip("%s\n", name);
+-	else
+-		ksft_test_result_fail("%s\n", name);
+-}
+-
+ int main(void)
+ {
+ 	int ret;
+diff --git a/tools/testing/selftests/sched/deadline/deadline_util.h b/tools/testing/selftests/sched/deadline/deadline_util.h
+new file mode 100644
+index 000000000000..489233a32cbd
+--- /dev/null
++++ b/tools/testing/selftests/sched/deadline/deadline_util.h
+@@ -0,0 +1,106 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* Helpers that the deadline selftests share. */
++#ifndef DEADLINE_UTIL_H
++#define DEADLINE_UTIL_H
++
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <string.h>
++#include <sys/types.h>
++#include <time.h>
++#include <unistd.h>
++
++#include "../../kselftest.h"
++
++#ifndef NSEC_PER_SEC
++#define NSEC_PER_SEC	1000000000ULL
++#endif
++
++/*
++ * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
++ * clocks are always supported, and the pointer is valid.
++ */
++static inline uint64_t now_ns(void)
++{
++	struct timespec ts;
++
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
++}
++
++static inline uint64_t thread_time_ns(void)
++{
++	struct timespec ts;
++
++	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
++	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
++}
++
++static inline void sleep_ns(uint64_t ns)
++{
++	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
++
++	while (nanosleep(&ts, &ts) && errno == EINTR)
++		;
++}
++
++static inline void report(const char *name, int ret)
++{
++	if (ret == KSFT_PASS)
++		ksft_test_result_pass("%s\n", name);
++	else if (ret == KSFT_SKIP)
++		ksft_test_result_skip("%s\n", name);
++	else
++		ksft_test_result_fail("%s\n", name);
++}
++
++static inline int read_file(const char *path, char *buf, size_t len)
++{
++	int fd = open(path, O_RDONLY);
++	ssize_t n;
++
++	if (fd < 0)
++		return -1;
++	do {
++		n = read(fd, buf, len - 1);
++	} while (n < 0 && errno == EINTR);
++	close(fd);
++	if (n < 0)
++		return -1;
++	buf[n] = 0;
++	return 0;
++}
++
++static inline int write_file(const char *dir, const char *name, const char *val)
++{
++	char path[PATH_MAX];
++	int fd, err = 0;
++	ssize_t n;
++
++	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
++		return -ENAMETOOLONG;
++	fd = open(path, O_WRONLY);
++	if (fd < 0)
++		return -errno;
++	n = write(fd, val, strlen(val));
++	if (n < 0)
++		err = -errno;
++	else if (n != (ssize_t)strlen(val))
++		err = -EIO;
++	if (close(fd) && !err)
++		err = -errno;
++	return err;
++}
++
++static inline int enter(const char *cg, pid_t pid)
++{
++	char buf[16];
++
++	snprintf(buf, sizeof(buf), "%d", pid);
++	return write_file(cg, "cgroup.procs", buf);
++}
++
++#endif /* DEADLINE_UTIL_H */
 -- 
 2.47.3
 
