@@ -1,76 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613764;
-	b=P2i9MyHDRVNhXuXGWfYHxvINFeE4Ca+TsJ1YVsAEBvfXnS0o07Cl4XrTCk2h+DzOcFig
-	 covUU1s7JJusXALPRIry33AFmrfFCzaK4wPjGbJBGzOoAc+BrGbJsm2Alr2iNC0S2HVMj
-	 517NwlKOsxPiQbnQE8QFCMeGDrdEBaxiPi7vZRDDVVbm+bTYdso6ExAI+BXdycmB80oD0
-	 fMnQKK2k5DOWykD6ULV05PZG3E3APsmYulNwCaiCSoFqrjMk04+huSEx7GZ4FIavb+5un
-	 UYlbapAoCHQ8r5rUnU/ddQ5kf4gfSfk+ZiWKW+MKAqtmcyK7hCFwc5sJ7KGQ5fTrBXA==
+	t=1797613819;
+	b=kgnOsw2hxrQJJh8zP/uxKDBw8T0q27HFY2fPVGXM+N6/tAX4BCIocuDYuv1S4w95VX18
+	 HKtFYy5yJK50zmhfaCcnhoHffW1GktwtkIYwVA05Fm+DEoG2Tffv9w5aA3YV0S9yrDt6G
+	 aKcS0Z/0lxSthtzC/l0A1pqy1cHSAoi05+jRbzZ5DzL/Xx/it3BY35nzuVxdQB66pR0og
+	 PQDWu9UZOxiajYp6L0FHfAUnyPqys2EIeOZqqKC7KoOI+bCsDlPjq8Q4Ebj64BpgMo1+V
+	 nw+g7di1lBjCdefA1Q8bCpYy5OPlGYLuZhG+d/hy9j3CaxnI0eJK2Kz+2NUaKpe1lJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613764;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=ZpbMzPrS0fm3cd3QIylngsU/OM/HUvS0rqvc3/lUb3M=;
-	b=EENM0LOZ7KBpRtM+V8w0GpBBlBoR8W6O9uAZCURW9apJURi+3mnAV0CVoRNW83c6Hq+W
-	 xbPNDuRhlXXhXSY3aTUUvRlTAeQNfxDdZbGjgYf7Fi/I7HTZU/IDk5elu93zZNYXKDXlO
-	 9EHf/aEDlZTsWbGjDoDjjku/oOLJpoaegI9vgE7+mitApJ1coVU1ct3vWaVYOw6V7+lLk
-	 upddRFwhpgVlOsnGWHSVl7avW+AcdOOPXf+Kfc57YOBlkt4yPyiWJKviLiEcPH4y3JV64
-	 Mc+y7C/2muDOjGm1KzFx5C98JIkooYLd8dIuoy3bo1v3SEH2t7DLCWzPj/GcqKqTJ4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613819;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4HiDRsUM1a709fbc0ocm/Z9MdCMB+RSrVnu0RjDS1Ug=;
+	b=XHCWRvuG2zcrbYRaKqsZGtLEVKHmyfCx/AQ8cddC9etZWW9r3GFQ0cU2ZV/xLaB7x5AU
+	 WVgq44Kd9LrPDtBGXIb8dwuT5roSECh+d05AaF2K8UbIz6msjqp4zA1h8w7u7P8O8XjBk
+	 dowz4b9+nUInshb+y2uw4mlKKAyXg/FDUvSwALKaIw+we2YlWD0EneMBBCCcKlK/4xjEf
+	 fwqYBIBqCxEPUNGvqTH08rko5+PZRmjQCrItarue10/wiZz0/wzh8X+TB6aWxPsV4Amk4
+	 Rgrl64yPb1GOFWb2Iy3jxgDXkpB1x+OJdrvf+Ps1XrlmCte0rpjR0khLo3DYM2HxpbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZwboQLY6;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1wfpVO2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA61606A681
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBA61606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D01606A33D;
+	Fri, 18 Dec 2026 17:10:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZwboQLY6
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 65CCAC026E9;
-	Fri, 18 Dec 2026 17:09:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 592E46044E;
-	Fri, 18 Dec 2026 17:09:21 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CBA62103C1ABE;
-	Fri, 18 Dec 2026 18:09:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797613756; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=ZpbMzPrS0fm3cd3QIylngsU/OM/HUvS0rqvc3/lUb3M=;
-	b=ZwboQLY6BjWR8YlOLmbjICjH8/HqDnvreWLVC9PjoTrm0NKnLt8UdJqzNJabkxElrWEM2q
-	Dlu3zm7c6oUbFlU+T5O/q8lFQohec2z9aUzGEFR/JXvD8tI0We6+KEC4/vMHc5j1eskr//
-	KRyu0TuYyEVZrGRjViK7PK+tEKuaVn7Gee1oebmKocoBVB26xqkKzwI+I54lkB4PWBkTBJ
-	rSuM7u7jbQAl9YhMhGBF2nwG8RfJF1SEJez7ElFE/VhY5CsT3oXJidw3ZJiAk6gdjTqPp+
-	DOOlbvx1JhP5zoNxaQACYpwUwH0sFUcps01H366pOi9TxmzhfGD4VSpmIPAAQg==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
-	gregory.clement@bootlin.com,
-	maxime.chevallier@bootlin.com,
-	thomas.richard@bootlin.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	George Cherian <gcherian@marvell.com>,
-	Sujeet Baranwal <sbaranwal@marvell.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v12 2/2] mailbox: marvell-mhu: add Marvell MHU driver
-Date: Fri, 18 Dec 2026 18:08:57 +0100
-Message-ID: <20261218170857.156953-2-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218170857.156953-1-paul.cercueil@bootlin.com>
-References: <20261218170857.156953-1-paul.cercueil@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1wfpVO2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A17351F000DB;
+	Fri, 18 Dec 2026 17:10:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797613819;
+	bh=4HiDRsUM1a709fbc0ocm/Z9MdCMB+RSrVnu0RjDS1Ug=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=b1wfpVO2EAcF0ShNB/u/BLW7nLvY8872Zm9De5myvRwfI6MQREuYzxrcpK+kOJa0s
+	 EVHVhYB/bHPncWzinrTFvJF+qBOB7NG3fhc4TIpsDHOqD4KNDSNCpbbUt+/exnynUO
+	 p5kxQJaHtOdcTQVzDiEdioq/fvCA1MufBiK+m0hBgiO6ilV8+E1NzRX7EdE3OmbOSe
+	 9uJdvYC+go4NUZoDthB3xh7WHM9FWxnOXC3+MGqtza4NhlfFNZUcV35yxqXCKYDPLF
+	 x5hG7FzBKnKfmu7Z8qmkFb8/zu1VwKamSqMdNhKle0ptV2gD1mxXFm1HeBEXEGF5Ya
+	 4/mAQS3S874bA==
+Date: Fri, 18 Dec 2026 17:10:07 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Wei Huang <wei.huang2@amd.com>
+Cc: <dmaengine@vger.kernel.org>, <vkoul@kernel.org>, <Frank.Li@kernel.org>,
+ <shuah@kernel.org>, <nathan.lynch@amd.com>, <mario.limonciello@amd.com>,
+ <Stephen.Bates@amd.com>, <tycho@kernel.org>,
+ <suravee.suthikulpanit@amd.com>, <rientjes@google.com>,
+ <John.Kariuki@amd.com>, <weixugc@google.com>, <bhelgaas@google.com>,
+ <Shyam.Iyer@dell.com>, <linux-kernel@vger.kernel.org>,
+ <linux-kselftest@vger.kernel.org>, <linux-pci@vger.kernel.org>
+Subject: Re: [PATCH v1 07/44] dmaengine: sdxi: implement synchronous admin
+ operations
+Message-ID: <20261218171007.7056a631@jic23-hlaptop>
+In-Reply-To: <20261119202321.1734355-8-wei.huang2@amd.com>
+References: <20261119202321.1734355-1-wei.huang2@amd.com>
+	<20261119202321.1734355-8-wei.huang2@amd.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,401 +66,207 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: George Cherian <gcherian@marvell.com>
+On Thu, 19 Nov 2026 14:22:43 -0600
+Wei Huang <wei.huang2@amd.com> wrote:
 
-Add support for Message Handling Units on Marvell OcteonTx and OcteonTx2
-platforms. The module uses mailbox controller interface to provide
-communication between SCP and AP using SCMI protocol over a single
-shared memory communication channel.
+> Move context start and stop submission out of existing context
+> management code into new admin management files, and build the final
+> AdminGrp helper layer on the existing submission queue and completion
+> queue. Implement AKey and RKey sync helpers as part of AdminGrp. To
+> support vendor modules that will be introduced later, a discovery
+> operations plus a generic exported descriptor path are also added.
+> 
+> Co-developed-by: Nathan Lynch <nathan.lynch@amd.com>
+> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
+> Signed-off-by: Wei Huang <wei.huang2@amd.com>
 
-Signed-off-by: George Cherian <gcherian@marvell.com>
-Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
-Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
+Feels like the code reorg could be trivially rolled into the precursor
+set without effecting tags given (as it is just a move) then reducing what
+we have here somewhat. 
 
-v12:
-- Restore calling enable_irq() / disable_irq(). Sashiko complains with
-  it, sashiko complains without it.
-- Improve IRQ tear-down. Disable the IRQ first, then call
-  synchronize_irq() to make sure any handler is done processing, and
-  finally ACK the IRQ just in case, so that it's not left in an active
-  state.
-- Add and use helper functions mrvl_mhu_irq_ack() and mrvl_mhu_flush().
-- Add a define for the bit 0 of the IRQ status register.
+If not, move in one patch, new stuff and refactors in another.
+This is complex to unwind as a reviewer.  Maybe worth pushing some
+of the rework back into that earlier series.  I appreciate however
+that you want to land that.  Assuming it missed this cycle though you
+have plenty of time to tidy up the two series.
 
-v11:
-- Don't dynamically enable_irq() / disable_irq(). Sashiko gets extremely
-  annoying with it and now that I found the register to disable IRQ
-  generation in the IP, I don't need these anymore.
-- Restore sending the ARBITRARY_VALUE, and ignore the content of the
-  mailbox register when receiving an alert.
-- Flush PCIe writes after disabling IRQs in mrvl_mhu_shutdown()
-- Make sure IRQ generation is disabled before requesting the PCI IRQ
+> ---
+>  drivers/dma/sdxi/Makefile  |   1 +
+>  drivers/dma/sdxi/admin.c   | 281 +++++++++++++++++++++++++++++++++++++
+>  drivers/dma/sdxi/admin.h   |  45 ++++++
+>  drivers/dma/sdxi/context.c | 136 +-----------------
+>  drivers/dma/sdxi/context.h |  13 --
+>  drivers/dma/sdxi/device.c  |  33 +++++
+>  drivers/dma/sdxi/dma.c     |  22 ++-
+>  drivers/dma/sdxi/pci.c     |  16 +++
+>  drivers/dma/sdxi/sdxi.h    |   8 ++
+>  9 files changed, 402 insertions(+), 153 deletions(-)
+>  create mode 100644 drivers/dma/sdxi/admin.c
+>  create mode 100644 drivers/dma/sdxi/admin.h
+> 
+> diff --git a/drivers/dma/sdxi/Makefile b/drivers/dma/sdxi/Makefile
+> index 3a1d36997b44..bddd1278096c 100644
+> --- a/drivers/dma/sdxi/Makefile
+> +++ b/drivers/dma/sdxi/Makefile
+> @@ -1,6 +1,7 @@
+>  # SPDX-License-Identifier: GPL-2.0
+>  obj-$(CONFIG_SDXI_CORE) += sdxi-core.o
+>  sdxi-core-y := \
+> +	admin.o       \
+>  	completion.o  \
+>  	context.o     \
+>  	descriptor.o  \
+> diff --git a/drivers/dma/sdxi/admin.c b/drivers/dma/sdxi/admin.c
+> new file mode 100644
+> index 000000000000..ed3890de8cc1
+> --- /dev/null
+> +++ b/drivers/dma/sdxi/admin.c
+> @@ -0,0 +1,281 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * SDXI administrative command submission.
+> + *
+> + * Copyright Advanced Micro Devices, Inc.
+> + */
+> +
+> +#include <linux/export.h>
+> +#include <linux/kernel.h>
+> +#include <linux/types.h>
+> +
+> +#include "admin.h"
+> +#include "completion.h"
+> +#include "descriptor.h"
+> +#include "ring.h"
+> +
+> +#define SDXI_ADMIN_DEFAULT_TIMEOUT_MS	5000U
+> +#define SDXI_ADMIN_DRAIN_TIMEOUT_MS	1000U
+> +
+> +static int sdxi_adm_submit(struct sdxi_cxt *adm,
+> +			   const struct sdxi_desc *descs, size_t nr_descs,
+> +			   unsigned int timeout_ms, u32 *cst_flags,
+> +			   bool interruptible)
+> +{
+> +	struct sdxi_ring_resv resv;
+> +	struct sdxi_completion comp;
+> +	struct sdxi_slot slot;
+> +	bool completed = false;
+> +	int wait_ret;
+> +	size_t i;
+> +	int ret;
+> +
+> +	if (!adm || !sdxi_cxt_is_admin(adm) || !adm->ring_state)
+> +		return -ENODEV;
+> +	if (!nr_descs)
+> +		return -EINVAL;
+> +
+> +	/* Keep reservations from becoming visible before they are populated. */
+> +	mutex_lock(&adm->sdxi->admin_lock);
 
-v10:
-- Use non-relaxed writeq() everywhere. Sashiko was complaining about the
-  other ones in v9.
-- Clean up register definitions. It should be much more readable now.
-- Actually read the mailbox in the SCP->AP0 direction, and pass a
-  pointer to the data read to mbox_chan_received_data().
-- Disable IRQ generation in the IP block too in mrvl_mhu_shutdown()
-- Write data pointer to mailbox instead of arbitrary value
-- Make sure the IRQ disable writeq() is flushed before the irq_enable()
+Near perfect place to use guard(). I guess maybe some later
+patch makes that harder though as I haven't read on yet.
 
-v9:
-- Use non-relaxed writeq() to clear remaining interrupt flags before
-  enabling IRQs
-- Drop DT match table. The PCI core does not use it for probing, and PCI
-  drivers don't need the DT alias.
-- Drop mrvl_mhu_driver.driver.name, since it's overwritten by PCI core
-- Move PCI ID table right above the struct pci_driver
 
-v8:
- - Depend on PCI_MSI instead of PCI
- - Clear any remaining interrupt bits before enabling IRQs
- - Do not register devm action for pci_free_irq_vectors(), as
-   pcim_enable_device() is used.
- - Set txpoll period to 5ms
+> +	if (adm->sdxi->admin_dead) {
+> +		ret = -EIO;
+> +		goto out_unlock;
+> +	}
+> +	ret = sdxi_cst_pool_get_wait(adm->cst_pool, &comp);
+> +	if (ret)
+> +		goto out_unlock;
+> +	ret = sdxi_ring_reserve(adm->ring_state, nr_descs, &resv);
+> +	if (ret) {
+> +		sdxi_cst_pool_put(adm->cst_pool, comp.cst_blk);
+> +		goto out_unlock;
+> +	}
+> +
+> +	for (i = 0; i < nr_descs; i++) {
 
-v7:
- - (ARM64 || COMPILE_TEST) && 64BIT -> ARM64 || (COMPILE_TEST && 64BIT)
- - Add "ARBITRARY_VALUE" macro for the arbitrary value written to the
-   mailbox
- - Add macros to define the register bases
- - Remove useless <include/acpi.h> include
- - Drop some newlines, enforce inverted christmas tree
- - Invert branch in IRQ handler to reduce nesting
- - Add call to pci_set_master(pdev)
- - Probe using "pci177d,a067" compatible string
+	for (size_t i = 0;
 
-v6:
- - Probe using the marvell,octeontx-mhu string
+> +		slot = sdxi_ring_resv_slot(&resv, i);
+> +		*sdxi_slot_desc(slot) = descs[i];
+> +		if (i + 1 == nr_descs)
+> +			sdxi_cxt_submit(adm, slot, &comp, SDXI_CXT_SUBMIT_KICK);
+> +		else
+> +			sdxi_cxt_submit(adm, slot, NULL, 0);
+> +	}
+> +
+> +	ret = sdxi_cst_blk_wait_timeout(comp.cst_blk, timeout_ms, interruptible);
+> +	if (ret == -ETIMEDOUT || ret == -ERESTARTSYS) {
+> +		/*
+> +		 * The descriptor can still access caller-owned DMA memory after
+> +		 * a timed or interrupted wait. Drain it before returning so the
+> +		 * caller can safely release any associated mappings.
+> +		 */
+> +		wait_ret = sdxi_cst_blk_wait_timeout(comp.cst_blk,
+> +						 SDXI_ADMIN_DRAIN_TIMEOUT_MS,
+> +						 false);
+> +		if (wait_ret == 0 || wait_ret == -EIO) {
+> +			completed = true;
+> +			if (cst_flags)
+> +				*cst_flags = sdxi_cst_blk_flags(comp.cst_blk);
+> +		}
+> +		if (wait_ret == -ETIMEDOUT) {
+> +			adm->sdxi->admin_dead = true;
+> +			dev_err(adm->sdxi->dev,
+> +				"admin command did not drain; quiescing function\n");
+> +			sdxi_dev_force_quiesce(adm->sdxi);
+> +		}
+> +	}
+> +	if (!ret || ret == -EIO) {
+> +		completed = true;
+> +		if (cst_flags)
+> +			*cst_flags = sdxi_cst_blk_flags(comp.cst_blk);
+> +	}
+> +	if (completed)
+> +		sdxi_cst_pool_put(adm->cst_pool, comp.cst_blk);
+> +	sdxi_ring_wake_up(adm->ring_state);
+> +
+> +out_unlock:
+> +	mutex_unlock(&adm->sdxi->admin_lock);
+> +	return ret;
+> +}
 
-v5:
- - Probe driver using the base compatible string
 
-v4:
- - Use readq / writeq instead of ioread64 / iowrite64, which aren't
-   available on every arch.
+> +
+> +int sdxi_adm_rkey_update_sync(struct sdxi_dev *sdxi, u16 rkey_start,
+> +			      u16 rkey_end, unsigned int timeout_ms,
+> +			      u32 *cst_flags)
+> +{
+> +	struct sdxi_desc descs[2] = {};
+> +	int ret;
+> +
+> +	if (!sdxi)
+> +		return -ENODEV;
+> +
+> +	ret = sdxi_encode_rkey_upd(&descs[0], &(const struct sdxi_rkey_upd) {
+> +			.rkey_start = rkey_start,
+> +			.rkey_end = rkey_end,
+> +		});
+> +	if (ret)
+> +		return ret;
 
-v3:
- - Request an interrupt vector of exactly 3 interrupts
- - Pass IRQF_NO_AUTOEN to devm_request_irq()
- - Invert success condition of mrvl_mhu_last_tx_done()
+This got called out by Tycho of the precursor. A load of these functions can't
+fail.  I guess that will fall out naturally when they get updated to return
+void.
 
-v2:
- - Add Kconfig dependency on PCI
- - Order includes properly
- - Remove duplicated macros
- - Pass a pointer to the "mhu" variable to mrvl_mhu_setup_irq(), instead
-   of getting it from drvdata. Then we don't even need to set drvdata.
- - Use devm functions unconditionally. This fixes an issue where
-   pci_free_irq_vectors() was called while IRQs were still in place.
-   It also allows to drop mrvl_mhu_remove().
- - Use pcim_iomap_region() instead of pcim_request_region() +
-   pcim_iomap().
- - Enable IRQ in .startup(), disable it in .shutdown().
- - ACK the IRQ after calling mbox_chan_received_data()
- - Fix register used for polling TX done
- - Clean up macros
----
- MAINTAINERS                   |   1 +
- drivers/mailbox/Kconfig       |  11 ++
- drivers/mailbox/Makefile      |   2 +
- drivers/mailbox/marvell_mhu.c | 233 ++++++++++++++++++++++++++++++++++
- 4 files changed, 247 insertions(+)
- create mode 100644 drivers/mailbox/marvell_mhu.c
+That will make this look more like the original code.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0d575f85283b..b4c2616d0ff5 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -16192,6 +16192,7 @@ M:	Sujeet Baranwal <sbaranwal@marvell.com>
- M:	George Cherian <gcherian@marvell.com>
- S:	Maintained
- F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
-+F:	drivers/mailbox/marvell_mhu.c
- 
- MARVELL MV643XX ETHERNET DRIVER
- M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
-index cd51b05b9ff3..0e88af5a20f8 100644
---- a/drivers/mailbox/Kconfig
-+++ b/drivers/mailbox/Kconfig
-@@ -218,6 +218,17 @@ config MAILBOX_TEST
- 	  Test client to help with testing new Controller driver
- 	  implementations.
- 
-+config MARVELL_MHU
-+	tristate "Marvell Message Handling Unit"
-+	depends on ARM64 || (COMPILE_TEST && 64BIT)
-+	depends on PCI_MSI && OF
-+	help
-+	  This driver adds support for Marvell MHU controller.
-+	  The MHU mailbox is used by SCMI for OcteonTX and OcteonTX2
-+	  to control various aspects of platform operation like cpufreq
-+	  or sensors. The controller supports single channel to SCP.
-+	  Say Y here to build this module. If unsure say N.
-+
- config POLARFIRE_SOC_MAILBOX
- 	tristate "PolarFire SoC (MPFS) Mailbox"
- 	depends on HAS_IOMEM
-diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
-index e6c69e331003..d93821ca05d5 100644
---- a/drivers/mailbox/Makefile
-+++ b/drivers/mailbox/Makefile
-@@ -52,6 +52,8 @@ obj-$(CONFIG_BCM_PDC_MBOX)	+= bcm-pdc-mailbox.o
- 
- obj-$(CONFIG_BCM_FLEXRM_MBOX)	+= bcm-flexrm-mailbox.o
- 
-+obj-$(CONFIG_MARVELL_MHU)	+= marvell_mhu.o
-+
- obj-$(CONFIG_POLARFIRE_SOC_MAILBOX)	+= mailbox-mpfs.o
- 
- obj-$(CONFIG_MCHP_SBI_IPC_MBOX)		+= mailbox-mchp-ipc-sbi.o
-diff --git a/drivers/mailbox/marvell_mhu.c b/drivers/mailbox/marvell_mhu.c
-new file mode 100644
-index 000000000000..55d76bf2f9fb
---- /dev/null
-+++ b/drivers/mailbox/marvell_mhu.c
-@@ -0,0 +1,233 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Marvell Message Handling Unit
-+ *
-+ * Copyright (c) 2023, 2026 Marvell
-+ */
-+
-+#define DRIVER_NAME	"marvell-mhu"
-+
-+#define pr_fmt(fmt)	DRIVER_NAME ": " fmt
-+
-+#include <linux/device/devres.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/mailbox_controller.h>
-+#include <linux/pci.h>
-+
-+#define XCP_IS_SCP		0x0
-+#define DEV_IS_AP0		0x2
-+#define SCP_TO_AP_INTERRUPT	2
-+#define INT_VECS		3
-+#define ARBITRARY_VALUE		0xff
-+
-+/* Device->XCP mailbox */
-+#define DEV_TO_XCP_MBOX			0xE1000
-+
-+/* Device->XCP Interrupt status register */
-+#define DEV_TO_XCP_MBOX_INT		0xE1C00
-+
-+/* XCP->Device mailbox */
-+#define XCP_TO_DEV_MBOX			0xD1000
-+
-+/* XCP->Device Interrupt status register */
-+#define XCP_TO_DEV_MBOX_INT		0xD1C00
-+
-+/* XCP->Device Interrupt Enable register */
-+#define XCP_TO_DEV_MBOX_INT_EN_W1S	0xD1C40
-+
-+/* XCP->Device Interrupt Disable register */
-+#define XCP_TO_DEV_MBOX_INT_EN_W1C	0xD1CC0
-+
-+#define MBOX_IRQ			BIT(0)
-+
-+struct mrvl_mhu {
-+	/* SCP link information */
-+	void __iomem *base; /* tx_reg, rx_reg */
-+	int irq;
-+	struct mbox_controller ctrl;
-+	struct mbox_chan chan;
-+};
-+
-+static inline u64 xcp_dev_reg_offset(u64 offt, u64 xcp, u64 dev)
-+{
-+	return offt | xcp << 36 | dev << 4;
-+}
-+
-+/* Get the register offset used for the AP0 (main processor) <-> SCP co-processor mailbox */
-+static inline u64 scp_ap0(u64 offt)
-+{
-+	return xcp_dev_reg_offset(offt, XCP_IS_SCP, DEV_IS_AP0);
-+}
-+
-+static inline void mrvl_mhu_flush(struct mrvl_mhu *mhu)
-+{
-+	/* Flush posted PCI writes with a readq() */
-+	readq(mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT));
-+}
-+
-+static void mrvl_mhu_irq_ack(struct mrvl_mhu *mhu)
-+{
-+	/* Clear any pending interrupt. */
-+	writeq(MBOX_IRQ, mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT));
-+	mrvl_mhu_flush(mhu);
-+}
-+
-+static irqreturn_t mrvl_mhu_rx_interrupt(int irq, void *p)
-+{
-+	struct mrvl_mhu *mhu = p;
-+	u64 val;
-+
-+	/* Read interrupt status register */
-+	val = readq(mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT));
-+	if (!(val & MBOX_IRQ))
-+		return IRQ_NONE;
-+
-+	/* Poke mbox */
-+	mbox_chan_received_data(&mhu->chan, NULL);
-+
-+	mrvl_mhu_irq_ack(mhu);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int mrvl_mhu_send_data(struct mbox_chan *chan, void *data)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	/* signal SCP */
-+	writeq(ARBITRARY_VALUE, mhu->base + scp_ap0(DEV_TO_XCP_MBOX));
-+
-+	return 0;
-+}
-+
-+static bool mrvl_mhu_last_tx_done(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	return !readq(mhu->base + scp_ap0(DEV_TO_XCP_MBOX_INT));
-+}
-+
-+static int mrvl_mhu_startup(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	mrvl_mhu_irq_ack(mhu);
-+	enable_irq(mhu->irq);
-+
-+	writeq(MBOX_IRQ, mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT_EN_W1S));
-+	mrvl_mhu_flush(mhu);
-+
-+	return 0;
-+}
-+
-+static void mrvl_mhu_irq_disable(struct mrvl_mhu *mhu)
-+{
-+	writeq(MBOX_IRQ, mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT_EN_W1C));
-+	mrvl_mhu_flush(mhu);
-+}
-+
-+static void mrvl_mhu_shutdown(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	mrvl_mhu_irq_disable(mhu);
-+	synchronize_irq(mhu->irq);
-+	mrvl_mhu_irq_ack(mhu);
-+
-+	disable_irq(mhu->irq);
-+}
-+
-+static const struct mbox_chan_ops mrvl_mhu_chan_ops = {
-+	.startup = mrvl_mhu_startup,
-+	.shutdown = mrvl_mhu_shutdown,
-+	.send_data = mrvl_mhu_send_data,
-+	.last_tx_done = mrvl_mhu_last_tx_done,
-+};
-+
-+static int mrvl_mhu_setup_irq(struct mrvl_mhu *mhu, struct pci_dev *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	int nvec;
-+
-+	/* Make sure IRQ generation is disabled */
-+	mrvl_mhu_irq_disable(mhu);
-+	mrvl_mhu_irq_ack(mhu);
-+
-+	nvec = pci_alloc_irq_vectors(pdev, INT_VECS, INT_VECS, PCI_IRQ_MSIX);
-+	if (nvec < 0)
-+		return nvec;
-+
-+	mhu->irq = pci_irq_vector(pdev, SCP_TO_AP_INTERRUPT);
-+	if (mhu->irq < 0)
-+		return mhu->irq;
-+
-+	return devm_request_irq(dev, mhu->irq, mrvl_mhu_rx_interrupt,
-+				IRQF_NO_AUTOEN, "mvl-mhu", mhu);
-+}
-+
-+static int mrvl_mhu_probe(struct pci_dev *pdev, const struct pci_device_id *id)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mrvl_mhu *mhu;
-+	int ret;
-+
-+	/* Only support PCI devices with a corresponding OF node. */
-+	if (!dev->of_node)
-+		return -ENODEV;
-+	if (!of_device_is_compatible(dev->of_node, "pci177d,a067"))
-+		return -EINVAL;
-+
-+	mhu = devm_kzalloc(dev, sizeof(*mhu), GFP_KERNEL);
-+	if (!mhu)
-+		return -ENOMEM;
-+
-+	mhu->chan = (struct mbox_chan) {
-+		.con_priv = mhu,
-+	};
-+
-+	mhu->ctrl = (struct mbox_controller){
-+		.chans = &mhu->chan,
-+		.num_chans = 1,
-+		.txdone_poll = true,
-+		.txpoll_period = 5,
-+		.ops = &mrvl_mhu_chan_ops,
-+		.dev = dev,
-+	};
-+
-+	ret = pcim_enable_device(pdev);
-+	if (ret)
-+		return ret;
-+
-+	pci_set_master(pdev);
-+
-+	mhu->base = pcim_iomap_region(pdev, 0, DRIVER_NAME);
-+	if (IS_ERR(mhu->base))
-+		return PTR_ERR(mhu->base);
-+
-+	/* Configure IRQ from SCP to AP */
-+	ret = mrvl_mhu_setup_irq(mhu, pdev);
-+	if (ret)
-+		return ret;
-+
-+	return devm_mbox_controller_register(dev, &mhu->ctrl);
-+}
-+
-+#define PCI_DEVICE_ID_CAVIUM_OCTEON_MHU	0xa067
-+static const struct pci_device_id mrvl_mhu_ids[] = {
-+	{ PCI_VDEVICE(CAVIUM, PCI_DEVICE_ID_CAVIUM_OCTEON_MHU) },
-+	{ 0 },
-+};
-+MODULE_DEVICE_TABLE(pci, mrvl_mhu_ids);
-+
-+static struct pci_driver mrvl_mhu_driver = {
-+	.name = DRIVER_NAME,
-+	.id_table = mrvl_mhu_ids,
-+	.probe = mrvl_mhu_probe,
-+};
-+module_pci_driver(mrvl_mhu_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Marvell Message Handling Unit");
-+MODULE_AUTHOR("Sujeet Baranwal <sbaranwal@marvell.com>");
-+MODULE_AUTHOR("George Cherian <gcherian@marvell.com>");
--- 
-2.47.3
+
+> +
+> +	ret = sdxi_encode_sync(&descs[1], &(const struct sdxi_sync) {
+> +			.filter = SDXI_SYNC_FLT_RKEY,
+> +			.key_start = rkey_start,
+> +			.key_end = rkey_end,
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	return sdxi_adm_submit(sdxi->admin_cxt, descs, ARRAY_SIZE(descs),
+> +			       timeout_ms, cst_flags, false);
+> +}
+
 
