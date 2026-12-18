@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610476;
-	b=0/Bbp2pr4curokFTdcFR2qzuo7w5mCiz02HAMwEQDajyNlnUn9I+ud/DfHZbVsnozoQi
-	 hsdmCFksGmsExYnWT7zhx4S3UGIiyfBHNbLfj2dL9sjVuZ6AuYkCy18zG7CWsTwZrnDEJ
-	 E10SDyDU7Pyem0eik585h45TgdGH3x6wVdz6GnEUavIerBWrkg7tGhg0zu3KFQJwxQ4RY
-	 CQaGoE7PdKLqqPIg99aPi2yhSlARvk8BdeQMwAJl5k6HaFXlKTndK2b4ofN0tgSEHITxI
-	 i27J45BuCBmbSmjPRf/VvP8T8wt5cfTXoX7tKtRJu37WCIBJcsxYZ2aSKh3qcT/bDOg==
+	t=1797610489;
+	b=T+KBot2uTv+MHrjfqIdVsdsea9LBt3sNqrtEmapMLTSIOwMNljvg24ccNxPdWqD7PmLG
+	 7QYoS387hIoooVra2B4+crtORfMTHdHNWTID6CQRbIpvB2stQ8SxtdvZ7ghM7g+LHBw5Q
+	 YA8swZ/FLOzFQA3eEYd1XxqqVNJPFBWpD4bmF0d1AHBaBKPgp4jW1mLqmDajh+drK5gZk
+	 BvGCuQnSxuVgyvdFUGuzMv3Ox1QERLlltT5w1O26q3fUbl+0B0wUp//JHtnT0870rJb2v
+	 apygXy98Z183s5xjp3R7xJrbWSLZSNZYF1vW08Al4rWyu6I7Xd76O8XZjZUse6Gvhfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610476;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZHduBXt0CUqtrCHFrlk6Phss6xZCqZYjq2Um6SRAdsc=;
-	b=LVbsQn19uUggBgB2E+HPVsMNfcORgaV6UDC9n/NuSoNLPCr0nFiy11Ws917qflXnTFEb
-	 jyYUfy5avOAVcNI/Uxvgr+h2M9TsxNKfzEMp1Mo1hqekEGYlzvs0YOCTVKK73kZP3gvLu
-	 ewIR2qGrZCt5yayX9K602Ic17SE+Rv4fjsNGwrTUir48157X1YPMsg5HCgsHkscve6aSV
-	 RtbGWcrkU8Nc3bgu84b9lSW1tU+b3DeLsdPAogsdnPGKiHfdjKwCPKViCkkRQQnuCuRfb
-	 nzoVY/QT/7jW9Rnxea/e5aeWxMyF2uqGVmzk5y0Opw9FfmtlFvbNz3udLMQwa+0OJHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610489;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Content-Language:Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
+	 X-PPP-Message-ID:X-Rspamd-Server:X-Rspamd-Queue-Id:X-Rspamd-Action:
+	 X-NC-CID;
+	bh=6pXUc8JKlj+m5PgWAGtDnCcFmCmKy8yoCvZMuGr/EnI=;
+	b=Cc74aWNCPPHOeJL31ByAdquoJIghUBTCAx22FOiyZ+JxBKkKtPVyozCWvh2ito8yDk9N
+	 qoCmGJXSwrHXa/gFz1s4uFOmfxrH/EM7bdimjFKj9RU0iUjBrE58ALXZjkUyRvFlQIXEO
+	 62fFy7k6nBJoSmG1SR8bgzDb/klqSXCdWglr81D6hFDGgYjY+oF22Zmyuid9DYMtrjfBj
+	 S+94fnX+VW36cNFfGP4xzeTkl23Rr9PxA9hjg6+T8Rr7L5Ev6eX3Zs+dOeUMBIA/iIAKU
+	 L3iG+uHtJQU/+AN1MKGKE754k4Pzppyin6O3XT3OjMm6GC1XJBCgy53faCcIs4yAxXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCZLqi5m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VzdOj6Pw;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29AF5606A32F;
-	Fri, 18 Dec 2026 16:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4ED3606A331
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:14:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4ED3606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCZLqi5m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F52D1F008B0;
-	Fri, 18 Dec 2026 16:14:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610475;
-	bh=ZHduBXt0CUqtrCHFrlk6Phss6xZCqZYjq2Um6SRAdsc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cCZLqi5mfdAu7UW9E+zvrM8qffSBRIIc/ZVcbCNXZgB+D7rICtU6W+X62mMMb2iqw
-	 2ROpUcds/dQyKsjWJgfAnT37QzWb1DFMW5vpzP/IRWgoqRFwWPQypOwE4PSa8vTKJj
-	 uzIHoB0RYx5bOMSIMRnsQWtshZq5h7NcccD7n4jc/mdMvAqIcpOldqVYHk+i2Fx3u/
-	 xSycmKaLfFJM2ltuckJIVJKBf9E29GbiYV6Z8DxPj9m3JOJLQo92jhWkoTJaZijaHQ
-	 uXqZ5ZQS89tHGkePhHjNj14ph/Aw+NsoNrNDegh281Atjp9bDzsQmwAiFo7YuL5AZT
-	 W8B5NckWaBZBg==
-Message-ID: <sashiko-outbox-278154@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 17/17] selftests/sched: Test that an offline CPU
- stays out of cpudl
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <9ff2acca6a37e252035ccd8421e0439745fbe821.1797608828.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
- <9ff2acca6a37e252035ccd8421e0439745fbe821.1797608828.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VzdOj6Pw
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jrXlj1G0Gz3yP8;
+	Fri, 18 Dec 2026 17:14:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797610449;
+	bh=6pXUc8JKlj+m5PgWAGtDnCcFmCmKy8yoCvZMuGr/EnI=;
+	h=Date:From:Subject:To:Cc:From;
+	b=VzdOj6PwhiSi4OY0SFdCX5PcED0RkJsmXziLQURwUzhwdy3pmDYfX5EQdOWtOy0Pq
+	 /pCsCn2kOHCyjD9YwGhCsG9bktCY9zPGEjxeKVprrucxRL0ab+OIGHjyer/TK/7zBd
+	 lUiVZeYT7GrXymT48Tie8iS3ppQbGFilOoFIbQUQdCcO9kHvWyGm9qCQ6yCznDgxu+
+	 CbDyV/ByRBaQXUc7Ves0L0Rc7IPRkFBFPh3Z0o9Y0zTCsrz+WgYnaVq82/2qBPHI7b
+	 +WXv03w/KH06gyAkiC3L5HHiIou0zmcuHifKFlrXKKJaGE5zEJNxh/HphAllbbzPI8
+	 yd7QCNzXo79EQ==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jrXlj0Pj9z3yJw;
+	Fri, 18 Dec 2026 17:14:09 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jrXlk6SYPz8sgw;
+	Fri, 18 Dec 2026 17:14:10 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id B12A05F9CB;
+	Fri, 18 Dec 2026 17:14:09 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <c18c2bfd-3a97-4abe-a098-c8bf105e9c7a@leemhuis.info>
+Date: Fri, 18 Dec 2026 17:14:08 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,61 +74,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:14:35 +0000
+User-Agent: Mozilla Thunderbird
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+Subject: brief and rough regression report post 7.4-rc7
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Linux kernel regressions list <regressions@lists.linux.dev>,
+ LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179761045013.2818921.4029983608219771860@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8401
+X-Rspamd-Queue-Id: B12A05F9CB
+X-Rspamd-Action: no action
+X-NC-CID: 3aa8mAy0lKVBLikZ+OBzcK2w7h03wIgrvAl3oYDYwQDvoHZbo5c=
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/sched: hotplug_dl_isolated() fails instead of skipping
-  on RT EPERM
---
+Hi Linus! Due to lack of resources and backing I these days cannot
+monitor regressions as closely as I used to and thus also often unable
+to prod where needed. But FWIW, here are a few unresolved 7.4
+regressions that have fixes available and felt worthwhile pointing out
+to you; most of the fixes are even in -next, but afaics not heading your
+way for -rc8 or final.
 
-commit ff790da8a949050d31b3e0ceaf79e3829006c860
-Author: Juri Lelli <juri.lelli@redhat.com>
+###
+# drm/msm/dp: SoC resets
+#
+https://lore.kernel.org/lkml/20261104072048.3486286-1-burke.cates@gmail.com/
 
-selftests/sched: Test that an offline CPU stays out of cpudl
+The report from 2026-11-04 (see above) contains a fix that recently
+appeared in next:
+190629f1cdcd98 ("drm/msm/dp: skip the link teardown after a failed
+enable") [next-20261207]
 
-This commit adds the hotplug_dl_isolated case to deadline_bw_test to verify
-that taking a CPU with a queued fair server offline and back online does not
-leave a stale entry in the default root domain's cpudl.
+I and the reporter asked for this to be mainlined this cycle, but we did
+not even get a reply from the maintainers.
 
-> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
-tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> index ffdd8918f1b08..d1fa05e34c226 100644
-> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 
-[ ... ]
+###
+# mtd: spi-nor: writes to a MX25U51245G are lost without any error
+#
+https://lore.kernel.org/lkml/20261209014028.233661-1-chengminglin@mxic.com.tw/
 
-> @@ -5417,6 +5418,243 @@ static int hotplug_server(void)
+Reported 9 days ago, a fix recently made it to next:
+https://patch.msgid.link/20261210102250.53510-1-paul.cercueil@bootlin.com/
+d5cc31c0bd0109 ("mtd: spi-nor: Ignore octal PP bits on < JESD216C")
+[next-20261215]
 
-[ ... ]
 
-> +static int hotplug_starved(void)
-> +{
-> +	atomic_int *st =3D HP_STATE;
-> +	int err =3D -1;
-> +	pid_t pid;
-> +
-> +	st[6] =3D 0;
-> +	pid =3D fork_child("the spinners of the CPU to take offline");
-> +	if (!pid) {
-> +		pthread_t t;
-> +
-> +		if (pthread_create(&t, NULL, fair_spinner, NULL) ||
-> +		    rr_on(hp_cpu, 1)) {
-> +			st[6] =3D -1;
-> +			_exit(KSFT_FAIL);
-> +		}
+###
+# bpf: verifier rejects XDP programs that v7.3 accepts
+#
+https://lore.kernel.org/regressions/20261214100104.4015511-1-aurelien.deroide@exoscale.ch/
 
-[Severity: Low]
-Should hotplug_dl_isolated() return KSFT_SKIP instead of KSFT_FAIL when
-rr_on() fails with -EPERM under CONFIG_RT_GROUP_SCHED?
+A fix is found in next since 20261105 and the maintainer stated: "We
+wait until bpf-next merged and then people who care about old kernel do
+backports themselves."
 
-When the test runs in a non-root cpu cgroup with zero RT runtime,
-__sched_setscheduler() rejects SCHED_RR with -EPERM while allowing
-SCHED_DEADLINE in dl_wake_cpu().  hotplug_starved() collapses -EPERM into
--1, so hotplug_dl_isolated() fails instead of skipping like server_client().
+https://patch.msgid.link/20261103234104.208239-2-alexei.starovoitov@gmail.com
+45d59681f3cc43 ("bpf: Keep the range of a packet pointer when a number
+>= 0 is added")
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797608828.gi=
-t.mathieu.desnoyers@efficios.com?part=3D17
+
+###
+# xhci: various problems (poweroff, webcam broken, hang); reported by
+# multiple people, affecting stable, too
+#
+https://lore.kernel.org/stable/323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net/
+https://lore.kernel.org/stable/CALwWL8V4ttU5127i8RnjnFcP9dAgSCFrEL1462pHq_P4nf8TRw@mail.gmail.com/
+https://lore.kernel.org/all/20261218014519.33726-1-jearil@gmail.com/
+https://lore.kernel.org/all/caba4f94-7995-4e11-898a-f282c76cda21@krc.cc/
+https://bugzilla.redhat.com/show_bug.cgi?id=2596433
+
+A revert is in next, but not in pending-fixes, so apparently scheduled
+to be merged in the next merge window.
+
+https://patch.msgid.link/20261215-usb-xhci-handoff-smi-v1-1-3588c433ee8f@amd.com
+ed33571be24683 ("Revert "usb: pci-quirks: always assert xHCI OS
+ownership"") [next-20261216]
+
+
+###
+# wifi: rtw89: wifi stopped working with an 5GHz AP
+#
+https://lore.kernel.org/linux-wireless/20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com/
+
+A fix is in -next since two days:
+
+https://patch.msgid.link/20261207071006.45778-1-pkshih@realtek.com
+2e57a53c00d87e ("wifi: rtw89: correct reported RX freq to prevent
+dropping by mac80211") [pending-fixes-20261216]
+
+###
+### WIP to get a fix mainlined
+###
+
+###
+# bluetooth: HSP/HFP profiles broken; various reports, affects stable,
+# too:
+#
+https://lore.kernel.org/all/20261216005717.114512-1-adreeve@gmail.com/
+https://lore.kernel.org/all/1796755965.e9e408db17dc@martontoth.dev/
+https://bugzilla.redhat.com/show_bug.cgi?id=2596766
+
+Paolo was trying to get all fixes upstream for 7.4, but those afaics
+missed this week -net pull and I have no idea if there will be a second
+PR with them:
+https://lore.kernel.org/all/24b3c354-8d55-4d8d-98e3-1ce91e572f55@redhat.com/
+https://lore.kernel.org/all/CABBYNZL7cPwFFrf2EMRpswTrKOzHwL8gn9+EmUVz1TGYxGUZQQ@mail.gmail.com/
+
+a87c215af86834 ("Bluetooth: hci_conn: Introduce
+HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE") [next-20261216]
+8ea8d85924c3b4 ("Bluetooth: btusb: Fix broken HFP over HCI data path for
+Intel controllers") [next-20261216]
++
+https://lore.kernel.org/all/20261215-fix_hfp_0a2a-v1-1-c9462f4592d7@oss.qualcomm.com/
+
+###
+
+FWIW, I know about a dozen more 7.4 regressions, many of which were
+reported in the past ~10 days. But only some have fixes, and most of
+them are still under review; and most seem to be about issues that
+hopefully are rare. For details, see:
+https://linux-regtracking.leemhuis.info/regzbot/mainline/
+
+Ciao, Thorsten
