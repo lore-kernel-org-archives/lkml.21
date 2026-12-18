@@ -1,96 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797618818;
-	b=C80cWZbUeqe9yzWVFHdPIsR05NarhdsEj4QxXRIp3dE70Zf+Van09Ee8LFZvaASqPWec
-	 c2qnqFeINaRrSzZmeYBAd3Q/ZgFSje9QeYwDnl4IYGjXEVlT4Kypy09t65sYtRF3Rijhe
-	 FKt7UR3p0r2yIuP8LvUrYDX72zhuCkOtOdv3IaApCUEbtmNLV8Z26Nm5YSWmRhEl2oNEa
-	 ot7Ndn5VRSerA45/+ievxOvO6LNGub8imQUsPzepAtGKu4HK5ucqW1Vw6n3PhQj3ggsUP
-	 XRawqbF4+FUlvwiyeqXyEXloVmwqsYTOekvE/JknG3hzBtVqZYH+Ley03Yx1TnUfcqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618818;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=EJGVDJS5GwdKAQmdDOQJzTHm0S+72k7SqOOUoSuDL/A=;
-	b=Ay/E5QJW7HW1dlSGf2cesvRvu4BTRMROF3ZdWVEnbdk6Ea0kZeW7I4RD97eXUJGgpjnf
-	 IPWkNclPoB9YjxGRWDuDeUDCGM+sM7OnpK6DCGrLyAJNuXdx2E6IbDzn4/kYKF9bx/Gxn
-	 t0jg/Acsef4w50m2Rp1MPFnkg03XobrJOGRcCZxTvNUtRQoW2wqyBwaElLdgwGRq3BN3z
-	 1N7r6G2iVKxjWudB5fvu35Bbf4CeN3IqZt2hQDvUDdohoyWhFxg52pz6BXzQZpKlpMd9R
-	 059VtXPlV9ePAY+15AJ7hWxdvNWMOsn5lTxkWq9l07MUT23cRDFCH/car4FrPA8s1tw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tCZ2T0G8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.36
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011036.outbound.protection.outlook.com [40.107.208.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5736C606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:33:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5736C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797618908;
+	b=QhZYn49NhoZbLYLYgT5bRww+UIyAH0HNJyBxFSJmcBahnblbOc8EjrPl7r9TrbALxnA8
+	 kOrHMlMRyOWY7pxvALl8Hedj9I1/3+uj89Ksx7OuimvPEO/iT3i6s5XBfGUaSo5Wr25Et
+	 dbDhqgdRsoqIus+QiLd77WoJZTt2Yc9ZDAQDUw89c2JbJLztlBb5FeRCm/T8uE3Yt4KAf
+	 PeVflfwSr/YRV683p54GMIgy3OFBrD9MrKVNVFL8/I4LPTLMyds6x1ncFANOyPVW+/9+U
+	 83sSz/zEmCs/P7F0FVh03U+QwqDx9/qOT7ZYWw4wmP18kFYPtwhXfQ3x0w3mJkWBVfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618908;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=B1ToPotZwBkLD69UgF+pjljUTRLO4mBiXbpSvGQRSWQ=;
+	b=1ersSPIoCMSVbElY+zngypPo1BUv3xrUH56r2qUnPEqTYSEzy9sskJ7wAatSqK3IkNsf
+	 Wvx7sPlAorj+/8AURxj6qG0zHi/rX38PYUpyayrv6lSiS78PGErJ5bV633fY9oLhPLty6
+	 210xiEvr/zjFF8djtmG5vdch8sB/BxZSh88m5e/+LYea4tur9Gp23Dwa7WF/znUhRaLtT
+	 vzRIYdwmFQo5dUX7S1rr7iMF5G+lsglt3ujIzb2ZKKxGCsUMYXSQdzKv1FsySn+4D5aDv
+	 irpvYw2tqp+T+soy20R+JbBIzD/MF2yXpxSNad8uomjlqHgYLwsQZReDGoMFson/NCA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=FPU+skrN;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 484E2606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:35:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 484E2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tCZ2T0G8
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PVtTczN/0szG4fe9JLOuE5rTKaZwQGn5m9AMkU2Eq3tOp2p3zvOyJxxyncKYaYH4RFNvKN85Y0bwhVytsTp1xpJsFEHwpFQ2wB03Rexh0jLCA5v6dlEyp3yEICWsrl55YXCW0ZO2R3YSoTRvmoLaCCjvcny/UXw1b44BrBxoG+1rgOUjk+APdJv1oHHMiDoCOaVYKfDfcUInK6LUIi1vciAEVKGMe4ZlGfSQCLrdqni0V6M4gtRKCciunTc+j06CpgfhAfXx054zdS4akUfCfC5hvhHcfSeHZh60s3QwYgJ0G6n1w6RGJRX4nea/ulv/mzoZrPvEaED2xubWMthXgw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EJGVDJS5GwdKAQmdDOQJzTHm0S+72k7SqOOUoSuDL/A=;
- b=A9ZIuyeePxEKde34dJbJLxb73KdstMeYfl2/UDCtP5YcT6aTP5I/sbb4oPPlooX4clOvhzUc8tgXXEU7dK/ha6dpHuMVkwoasRgyvGUagJEQnlbrhfTPysPk122woFBCBxwQeYGjqLOm0ylDg7ExV+f+BQPmfT77Z90qPD3AXqUENvNtub/O7mV9PyTDnt6Qw+R/+Tk8aOREGoe4+C0tyaGdLKCEfyDzzBT/fmzXS/boF7Qn776R3MlSfc4FjOH7z9wPzjiVqHLiEFXMuw/nfzmeWBPMvtSUmmQz0aMGLJ2TzLrYZzP2RNbgJK3mBYXaQXMff6jLVU4qAH7bkaXMiw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EJGVDJS5GwdKAQmdDOQJzTHm0S+72k7SqOOUoSuDL/A=;
- b=tCZ2T0G8PLuS78tZu6YlLNWTDKFVDwzTdy05IIeyI8FUHO/HMeLYQIigR5FXG/tf7rVQq1vgSNKfYb4hjsC4QCxPjzL8DZojZt0uCiRywiZN2R44wQ+d6KuajkmdrZxy83h5kIfamKK8gjoxk6+1iKZ/xWsx7u4dGNyAPYpqT4if8oUhiZPxUysCWeNFHdXdimw/ONZS3znlTxHZUirYWW57pC1555KXSURg4FVd6rNDHqNZfCPl33VPs47ZCJifTEHeLGgTZdWuclKNodFRcED6A1p7DTzBriPyONf/kucGlGLMAzMay2+g5vFYGOL70fhzFRGD69yJZhGzVkFBVQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by IA4PR12MB681454.namprd12.prod.outlook.com (2603:10b6:207:12a::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 18:33:35 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.013; Fri, 18 Dec 2026
- 18:33:34 +0000
-Date: Fri, 18 Dec 2026 19:33:20 +0100
-From: Andrea Righi <arighi@nvidia.com>
-To: Tejun Heo <tj@kernel.org>
-Cc: David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>,
-	Kuba Piecuch <jpiecuch@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	David Dai <david.dai@linux.dev>, sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RESEND sched_ext/for-7.5] sched_ext: Expose
- WF_CURRENT_CPU as SCX_WAKE_CURRENT_CPU
-Message-ID: <ayV8cJjkQoii-fnt@gpd4>
-References: <20261218174055.1964442-1-tj@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218174055.1964442-1-tj@kernel.org>
-X-ClientProxiedBy: MI3PEPF00004E9C.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::458) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=FPU+skrN
+Received: from localhost (unknown [4.194.122.162])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 07A7920B716E;
+	Fri, 18 Dec 2026 10:35:01 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 07A7920B716E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797618905;
+	bh=B1ToPotZwBkLD69UgF+pjljUTRLO4mBiXbpSvGQRSWQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=FPU+skrNc+fysmbS/m7z89RgG7mV3B665N1nzysHA5CsAnu5A4w4EwgqfUgaE19PS
+	 LeJRuCi+b4LKt17llhg6mvTPkUWSkWjPLN4xqCmhO6C27YhY/HQDo6WFFiV8QqOBmF
+	 bu6VrzddFX2MBFfTl5QOBDb8NN2Ji+oHZxAWQIMY=
+Date: Fri, 18 Dec 2026 10:34:58 -0800
+From: Jacob Pan <jacob.pan@linux.microsoft.com>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ linux-kernel@vger.kernel.org, Joerg Roedel <joro@8bytes.org>, Will Deacon
+ <will@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>, jroedel@suse.de,
+ mrathor@linux.microsoft.com, Zhang Yu <zhangyu1@linux.microsoft.com>,
+ jacob.pan@linux.microsoft.com
+Subject: Re: [PATCH] iommu/dma: Check deferred flush cap for DMA-FQ runtime
+ transition
+Message-ID: <20261218103458.00002351@linux.microsoft.com>
+In-Reply-To: <7ecde5a5-692d-4036-b738-db3ed84db910@arm.com>
+References: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
+	<f8ae550d-593f-4d9f-bfa5-d291208a399c@arm.com>
+	<20261217210926.000002aa@linux.microsoft.com>
+	<7ecde5a5-692d-4036-b738-db3ed84db910@arm.com>
+Organization: LSG
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,109 +69,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|IA4PR12MB681454:EE_
-X-MS-Office365-Filtering-Correlation-Id: c6466558-3f8c-4ac8-d689-08df5d356c53
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|11063799006|56012099006|6133799003|22082099003|18002099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	9bFMRWv6hyTEntufU90/6IR2+q8BLf6+NuE1H6pJSvUxyENT2iDYNGKzzIp1hSIcpY9LFMzHKjf83nEiFZDMoqH2jQPZQ9aRE3UNcWDre+x7vHTqWDEQJFj4A5gs4UPi/KFytGJaU0vVir7isGKs9+VFaMOih7PF7UmeBR5psdJ+2n/G0FalvI5zMQfZzRlgFT2LRLAucqwk6wS8ncyrceWMzQwYmM50pqKP2W1wcJPo3POGqHJmaFTnJ5cRUabIZIRB32f7Xez94SaS2SgK9KVgOcmAbSKrfZKeadUKiecVOehcldYo+56D0MhLdN+Se2XMZIttluUMjlQg8Qpvaw4nsBY6ZeVbZi5NwP+IDik8RZrZUKrhwJCdMY5GpRg+yM2mrUen1M7MvTUBImRJPhzl/82ixuh37Z2a854iKIRzEUmwzJrtJ/JjNHLoCFT1n2fWKd7jMdPjm8lZ3eCyMXPFIzMqKdPpOS65jJCeo+wNbpQn6F7Xhd3/cgyDrsHMfog7xC4tDNxzRSTKxZnstCxyABP99FLfJS82p96tZzhOoZU28Bsi47hmIa+dkd6gu1AQWO4UWpmBDSKBQ8Qt7vVQ9qRz8wZtxs20JcpGgGm4VUO9l9LdRRpVJJHEWupqLzTWtEq6C/LgdxbzoGwSGNH16lkUYNplP4AXqc9KtTE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?7K9sDTqv65yEyG14EewHLTU0RpCHMZEH/CD0thFZi//o/kUtJKMgKr8SFiBm?=
- =?us-ascii?Q?CyIcBOJCcVTX+/eZJNZnskQs9Psxs9hCKdS08bmViRfm2ZxrAjQ7aLzjiFpx?=
- =?us-ascii?Q?l43Qy9vES/vT6YRERr6UQx3Yo7sTq8Xi8AzEqoW7tx/ufjSECjr6oNzCE69R?=
- =?us-ascii?Q?ff7d9745Ze8a5dseL/1Dt6ffOjK6FTE4mVSHAdQCFcXe4jvoV151djrDTaCk?=
- =?us-ascii?Q?1ppxUudycpnqECugA5JKT3edMwSSSmZRyRdOk9zuRwmRII2jUyEsgeMG+OND?=
- =?us-ascii?Q?PAQk5kghgNdBlP8UKy8r3RgZDpliJWcsE9xV5m8fX2VugB89tKjo8mnrXtHz?=
- =?us-ascii?Q?tbwd8Ok7NCT932Tf3b8fGpR+vJ/kJzSs7oZ0AEKq0RAz5yLhSyo1/GfjJSzQ?=
- =?us-ascii?Q?SKM9n0EpFJ8KLzBAiex8J4ZFu0roIt8+OT1mkopYJ5mGTbRC6GBmikKgv6RY?=
- =?us-ascii?Q?rIz/rVRsZLKp+3drKPjSaLTC5rlkUG5zkpfvsgc2f5Wmtkt0TG75HcWkgeQe?=
- =?us-ascii?Q?G3VBa5FPMsmxHvIC1+IzuTiz3sr66a88gxu6UVM468MQtOUOUFYMR1xAQ4AM?=
- =?us-ascii?Q?xokMk6ybytLaeu3Foe/OhSl9TnRo/8+9i3J1AZ/a8vOx9bQoxGGbkxgSGKui?=
- =?us-ascii?Q?xnzaRWqww6whNRIEJkPKUr1u4ag69/4DZKi4wzu4QtTABw+xjzVZOHENq5bB?=
- =?us-ascii?Q?JVJJ+55VoDXvfLLnl51ASqiQ6d++U/CH+HWcsO5h9bBD3mGwQ0hzOW6n+aYX?=
- =?us-ascii?Q?HOOKyu5JHeSxvRRd9vzwbLIR5xv0+h993MfUdBFhFD+lAS9Q43LF/9cAp4hX?=
- =?us-ascii?Q?iKOcp9f8qqpePEPje7rTjnlc+eS+cPcj+lPMJd+8V+Msg4vhGHXLFDnzJWnv?=
- =?us-ascii?Q?60HT98GjAAVK7h1hLhO1I+UnenUvYeoUZsIK6rfyy7FzzgELwjCR5Lvz89q4?=
- =?us-ascii?Q?uc0NaPVMW2ZzHzzB6Tu/+c/Pz5fiv30pv0gPiDbTMwIiNz72QU1VxFb5am65?=
- =?us-ascii?Q?M5fbh5Sy+rLWJuyPQ/IFbQu+fF4esmkHK8z0Z1wjijspwT1xnXiZf+HM8CUH?=
- =?us-ascii?Q?0EDGb+4SVc5eQIFT33s8hHBm+9GNSOn0mvMPXGoWSejX+CMDVEQVz78FCC0O?=
- =?us-ascii?Q?obrRIPIxMZCQ3NVhrq/E+B4YHSlUAujRDGxleORtW2ELweBnHyE5PYWtb5xl?=
- =?us-ascii?Q?j3cE3hWHLGjae4DKZf7dc1CvbwVyOUvQPLxec1j+2errrLLSq2XwTmy/Hkuv?=
- =?us-ascii?Q?GPxqVEbPLALUKGaB2AUVt79WDdpJXJe1jniThX43w56YKgKmLqAkzJhx+H6r?=
- =?us-ascii?Q?dZFQF4QJi2DotUZPAvc5/ut8ymqaAE6eP0lXFA5/G9uFypmESkXF8lLh9gJR?=
- =?us-ascii?Q?NT1djSITgkSPuvZ/E3m3hVw44Y6REXx0Gyo/SoCs8jFoTaji9OFJQsZ1oC6S?=
- =?us-ascii?Q?dClwORxpgomhpWOTT+gZ1dbWsxd19GxnguU+Zrif8b5sCvglvSeRxUmoh2Pp?=
- =?us-ascii?Q?rwyp+FtxF9Q1O2K3AZUHoHVLN0J92F3wMq9VWRe0ukkMSJShSbba8Nc7iHh3?=
- =?us-ascii?Q?l/IjoCffd9Sfqq/tCbI1qNiAnMsjuTu8Ya7XNkQt9KuUAoMqkURpui8e6MdI?=
- =?us-ascii?Q?C6m+4EpFq0pko2N76Bl2cHyRsEQ8n2UgqaPDUqHxtGgQG2YQEIXjd06YaeeX?=
- =?us-ascii?Q?/vNUvvGs+YNbUbybvLmljU9Pn2Ahnf+7EGfjezIn4z6f2Yu0nVWVVWfptYe0?=
- =?us-ascii?Q?cc0T4RVqlA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c6466558-3f8c-4ac8-d689-08df5d356c53
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 18:33:34.7538
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: uPrAOq+9zeX3HXhr3j4r9RJWBUkvfmpJuJfH8kLDDQZX3jUz6mfpmeHTNWd1Svzj5L9wxGVgpQLWFjyu8Rpqqg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB681454
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Tejun,
+Hi Robin,
 
-On Fri, Dec 18, 2026 at 07:40:55AM -1000, Tejun Heo wrote:
-> BPF schedulers that want to keep the wakee on the waking CPU for
-> WF_CURRENT_CPU wakeups test the raw bit in the wake flags that
-> ops.select_cpu() and ops.select_cid() receive, because enum scx_wake_flags
-> doesn't expose it. 5d3b64b97096 ("sched/core: Renumber WF_MIGRATED and
-> WF_RQ_SELECTED consecutively") moved the bit from 0x40 to 0x20, which
-> silently turns those tests off.
+On Fri, 18 Dec 2026 13:06:47 +0000
+Robin Murphy <robin.murphy@arm.com> wrote:
+
+> On 2026-12-18 5:09 am, Jacob Pan wrote:
+> > Hi Robin,
+> > 
+> > On Tue, 15 Dec 2026 19:14:59 +0000
+> > Robin Murphy <robin.murphy@arm.com> wrote:
+> >   
+> >> On 2026-12-14 9:58 pm, Jacob Pan wrote:  
+> >>> For IOMMU drivers do not support IOMMU_CAP_DEFERRED_FLUSH, sysfs
+> >>> transition to DMA-FQ should be prohibited. Otherwise, it may cause
+> >>> null pointer dereference when flush queue is used w/o driver
+> >>> provided flush_iotlb_all(). One example is the hyperv pv iommu
+> >>> driver that implements hypercall based map/unmap ops without
+> >>> direct IOTLB flush control.
+> >>>
+> >>> Fixes: a4fdd9762272 ("iommu: Use flush queue capability")  
+> >>
+> >> Hmm, I'm struggling to see how that commit affected this path at
+> >> all? If anything this assumption might go all the way back to
+> >> 452e69b58c28...
+> >>  
+> > My thinking was that a4fdd9762272 could have addressed both init and
+> > sysfs path (missed), in that sense it is incomplete, thus "Fixes".
+> > 
+> > 452e69b58c28 introduced the special DMA to DMA-FQ shortcut
+> > transition but does not prevent identity to DMA-FQ transition. But
+> > this patch is trying to address all sysfs transitions to DMA-FQ.  
 > 
-> Add SCX_WAKE_CURRENT_CPU to enum scx_wake_flags so that schedulers can read
-> the value from BTF. On a kernel without the enumerator, the bit is 0x40.
+> Prior to 452e69b58c28, any sysfs transition required reallocating the 
+> default domain, so a request for DMA_FQ would just fall back to DMA
+> if the driver didn't understand DMA_FQ. At that point the original
+> check for flush_iotlb_all was long gone since it was implied by being
+> able to allocate a DMA_FQ domain, so AFAICS, in adding that code to
+> call init_fq() and rewrite the domain type *without* going through 
+> domain_alloc or otherwise consulting the driver, apparently I created 
+> this bug there and then. Oops, sorry!
 > 
-> Cc: Andrea Righi <arighi@nvidia.com>
-> Signed-off-by: Tejun Heo <tj@kernel.org>
+I will udpate the fixes tag. Thanks for the explanation.
 
-Looks good to me. Should we add:
-
-Fixes: 5d3b64b97096 ("sched/core: Renumber WF_MIGRATED and WF_RQ_SELECTED consecutively")
-
-That would help backports picking this up alongside the renumbering, so
-schedulers can discover the new value through BTF. Otherwise, a kernel
-could use 0x20 while still lacking the enumerator, making the suggested
-0x40 fallback incorrect.
-
-Other than that:
-
-Reviewed-by: Andrea Righi <arighi@nvidia.com>
-
-Thanks,
--Andrea
-
-> ---
->  kernel/sched/ext/internal.h | 1 +
->  1 file changed, 1 insertion(+)
+> >>> Signed-off-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+> >>> ---
+> >>>    drivers/iommu/dma-iommu.c | 11 ++++++++---
+> >>>    drivers/iommu/dma-iommu.h |  5 +++--
+> >>>    drivers/iommu/iommu.c     |  4 +++-
+> >>>    3 files changed, 14 insertions(+), 6 deletions(-)
+> >>>
+> >>> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> >>> index 78742aeba932..868f85d120f9 100644
+> >>> --- a/drivers/iommu/dma-iommu.c
+> >>> +++ b/drivers/iommu/dma-iommu.c
+> >>> @@ -86,6 +86,9 @@ struct iommu_dma_msi_cookie {
+> >>>    static DEFINE_STATIC_KEY_FALSE(iommu_deferred_attach_enabled);
+> >>>    bool iommu_dma_forcedac __read_mostly;
+> >>>    
+> >>> +static bool iommu_domain_supports_fq(struct device *dev,
+> >>> +				     struct iommu_domain
+> >>> *domain); +
+> >>>    static int __init iommu_dma_forcedac_setup(char *str)
+> >>>    {
+> >>>    	int ret = kstrtobool(str, &iommu_dma_forcedac);
+> >>> @@ -331,11 +334,14 @@ static int iommu_dma_init_fq_percpu(struct
+> >>> iommu_dma_cookie *cookie) }
+> >>>    
+> >>>    /* sysfs updates are serialised by the mutex of the group
+> >>> owning @domain */ -int iommu_dma_init_fq(struct iommu_domain
+> >>> *domain) +int iommu_dma_init_fq(struct iommu_domain *domain,
+> >>> struct device *dev) {
+> >>>    	struct iommu_dma_cookie *cookie = domain->iova_cookie;
+> >>>    	int rc;
+> >>>    
+> >>> +	if (!iommu_domain_supports_fq(dev, domain))  
+> >>
+> >> Just check domain->ops->flush_iotlb_all - that's the thing we
+> >> actually depend on, and it was always the intent that even if a
+> >> driver doesn't think flush queues are worthwhile by default, the
+> >> user would still be able to try them out via sysfs to check any
+> >> performance difference.  
+> > But some drivers could have ops->flush_iotlb_all but don't want to
+> > use it for certain devices. The cap check is per device,
+> > device_iommu_capable()
+> > 
+> > e.g. 53f8e9ad7653 for s390.
+> >   case IOMMU_CAP_DEFERRED_FLUSH:
+> > 		return zdev->pft != PCI_FUNC_TYPE_ISM;
+> >   
 > 
-> diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
-> index 9dde434e4365..01967c0edebd 100644
-> --- a/kernel/sched/ext/internal.h
-> +++ b/kernel/sched/ext/internal.h
-> @@ -1875,6 +1875,7 @@ enum scx_wake_flags {
->  	SCX_WAKE_FORK		= WF_FORK,
->  	SCX_WAKE_TTWU		= WF_TTWU,
->  	SCX_WAKE_SYNC		= WF_SYNC,
-> +	SCX_WAKE_CURRENT_CPU	= WF_CURRENT_CPU,
->  };
->  
->  enum scx_enq_flags {
-> -- 
-> 2.56.1
+> That is entirely the point I was getting at: since DMA_FQ was
+> decoupled from explicit driver support, CAP_DEFERRED_FLUSH only
+> indicates whether the driver knowingly implements optimisations that
+> are likely to make flush queues significantly beneficial to
+> performance, i.e. deferring the actual TLB maintenance work to
+> iotlb_sync rather than issuing it directly from unmap_pages and only
+> using iotlb_sync to wait for completion. Indeed that is free to be
+> per-device if the driver really thinks so. However, if a driver
+> implements domain_ops::flush_iotlb_all, it must work as expected,
+> irrespective of which devices may or may not be attached to that
+> domain, or the driver is just broken. Therefore, as long as the
+Apparently, this is not true on s390. According to the commit message,
+use flush_iotlb_all on s390 ISM device will render it in err state and
+unusable.
+
+Quote from53f8e9ad7653
+    ISM devices keep their DMA allocations static and only very rarely
+DMA unmap at all. For each IOTLB flush that occurs after unmap the ISM
+devices will however inspect the area of the IOVA space indicated by
+the flush. This means that for the global IOTLB flushes used by the
+flush queue mechanism the entire IOVA space would be inspected. In
+principle this would be fine, albeit potentially unnecessarily slow, it
+turns out however that ISM devices are sensitive to seeing IOVA
+addresses that are currently in use in the IOVA range being flushed.
+Seeing such in-use IOVA addresses will cause the ISM device to enter an
+error state and become unusable. 
+> callback is present then the functional dependency for DMA_FQ to work
+> is satisfied, so users should be able to choose it if they wish.
 > 
+> There's a big difference between the user telling us "I want to try 
+> this", and us telling them "we think this is good enough that you 
+> probably want it by default". The whole point of the sysfs interface
+> is to give the user fine-grained control to change things *away* from 
+> whatever our default choice was.
+understood this sysfs knob can override perf policy, but I dont think
+sysfs by design would let user to cause "device to enter an error state
+and become unusable", where the kernel knowingly blocks such case.
+
+This is not performance tuning knob for s390 ISM, maybe it is an abuse
+of the original intention?
+
+> Not to mention that that way it's also a trivial patch with no
+> potential empty-group race concern...
+> 
+> Thanks,
+> Robin.
+
