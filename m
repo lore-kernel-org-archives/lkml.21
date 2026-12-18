@@ -1,120 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797616473;
-	b=DEvgOLYsUkTqIOg4TLLGWuXq1mHVtkwPADMfrtYf1mqlrv73ws9lO+TgEfSMMold9MZC
-	 QBpsSwq07ZDa8MliALZs0ZMGbDB4LHeHdlhjvrTpe7Nh4baEZFxIBWyK712Z3J7ThoEo0
-	 HmIIEW6bGQWK60yp+20hdSh+L21yaTNd0iCPe7vp/svhqR6j33k1fVejcYYfVBcPYYuLd
-	 s/rrP8DrawAhlvFrUzovb5ViGLMohHVayMnFQ3FKEwij9fB6obip1SbZ3Td8Z3vlo2j0t
-	 Z8wQZyOy5kt0QyjEHofq0yaU7qTdRUDJjp6EOLBi5quTQHXhHPgjkEGGC3B0HISPmjw==
+	t=1797616490;
+	b=lTPqx2bzmPYJkHltw+SPHojy5EBleb2tFaq7tMfW+nVYA2Wq1Z4uTHxBmiOY3WSrnsTC
+	 i5qcl+HoReko1BScPF5JHbJlrxA3DB4Tvnr11tIWFgAoq0X/K+SCFPUhEwEwZ2XZFsPfT
+	 5HSteOFBnD0rwzT+U5AUC4R2Oj9dWPCNTMVNRPo1yE4D6MKwX4kHal+MHK4l3MNZkFi3L
+	 ktZ4HX2Q9cPIqijjXF87ktChxWv3+83BeA43N0riVZc/TxAmFqP9MS3mwwIIPSWLB+tcF
+	 AEAgPD3uJdVvm+cdwrynpUoWVCf9acbRjgsOZOhA8jPQmkoLoCC/Yzgq5dfhiCaVoyQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616473;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=R2yOVCcV/4PWS70yflw2f8gKvateHAeLFSx2vYX7bg4=;
-	b=lQvv44b4YYHnup/wcL/nKHPDnyc/lMQsvCWovUDPXMHHfzm1Hnd/63tLxYP6psXOQepd
-	 IfaoTq/G1TSAVRTdhF2zpDdh7dunS0UAZf5+nDiPrUhvfaNvIrvjn/LGXO8sPWti+ofuH
-	 c86m7htK30Pjc5u/3Y/AkSPIzD1ARHPJhgC/1iLFZ8DJpz3/tdnYh+9E2gqVSFH7epkB8
-	 4JhO/lHuhftUpun87dUttDT4YAcF9Yrw9Ny6O8KqQpgRSRXv92xCBYtYV2nbet4W6R45h
-	 uYyZKYNIdpaOsaQwbnAdi26KElzvcNPH0i+9ijT56Vwbf2rPnE0wt5108Z0ogSfJCaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616490;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cMp9u5AUe6EnFc8vAEPecc8/bhVaMolEiWE21M1ZRDQ=;
+	b=S2uHaO2RIfwKkgG6owH8YIYOEuZpVZZuBrFIybHsGBEhD2kVTGZ0vQfH4gCJydhnPxap
+	 21hler/dM1agXO69ojrWFmWu0PBVkcujhD/kOUPrMGlEPW1+YZf59EJkDtaY0kiih1n9o
+	 JXs2Y3hNJDtn4SoJmAGzP3a9YLwRLbC4eEv3lMzdvVwKKD9V2CY50s/zqtQ/gaHPTzI5B
+	 JacR5kT/1UQCzhUCssKcUUoC958vK43u+d4fEqoaUrZmXsgOBzRJzs+l1poTvNmXOMinK
+	 BKDohmCXkcv9WinyA3REXGL1rB1/+XjVEv78aYfBKcWvgl6VSTbPEfqTydU4BDvsIYw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VaSZbnNi;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BILHLsBD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=pDpr4x8k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.50
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011050.outbound.protection.outlook.com [40.107.74.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D63606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:54:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D63606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E06C0606A32D;
+	Fri, 18 Dec 2026 17:54:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E06C0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VaSZbnNi;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BILHLsBD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797616471;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=R2yOVCcV/4PWS70yflw2f8gKvateHAeLFSx2vYX7bg4=;
-	b=VaSZbnNi9nqzI2Eyzd0Ve0Xd/N733GpsmmFZSddWQ1uILtm7UDgAG0QBlvkPi4oe8yRb36
-	0Vz7yfrEIxi90SH6Ak7MG2+dvvZd+CWfgBNGIup6t+uzxSi9q6bUSA/ez6kSu9bJawDoC4
-	I/TT0FJwS5COFzqACMjcoI/demGXK8M=
-Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com
- [209.85.221.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-681-9VbGthYzOb6qSQrSG38GGw-1; Fri, 18 Dec 2026 17:54:30 +0000
-X-MC-Unique: 9VbGthYzOb6qSQrSG38GGw-1
-X-Mimecast-MFC-AGG-ID: 9VbGthYzOb6qSQrSG38GGw_1797616470
-Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f046bf6c42so2110251e0c.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:54:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797616470; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NAQAmQHEQXyw7zmv4Oskb/31Yu+nA5nRP7XqRX5MsIrOzeSrssfDjfPyfoSzz6qX+q
-         y9b17FliaUeGAyhSTMX1Vlc0Vfpof7Fdq1qFxoJ6UFuuecmWjWLKKvY1cFZfUir/eEdX
-         UG9hHkBaxS9G4oSLtV3Suq6+MlvhTQts1fH5pwDuG7/6jfsSzdxPulhklqR6wTClb/Mn
-         EmfuReWvHPdk7t9HzlQw2ZMUcEe96k2L15yRkS0+V5/Nqd17VGHNxJBXSHH+WgoIxR4/
-         aAuihJUqP+CCllNNAB87vuZbCoLSRtK0isHp4tTDbQgluB7KigB9G3WwBdgI6zOwHJGG
-         wwvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=R2yOVCcV/4PWS70yflw2f8gKvateHAeLFSx2vYX7bg4=;
-        fh=q9RgEpsZ5su3uCxxD06JSlDH3zA2bLpUxBTcJ4G6Sg4=;
-        b=f2FzOjxbRkBRuGOnxaVPLu1X1paIOaxmVfc1pgPEuZaHuJfiwDtRvvXZ8jSLvjbFW/
-         DKe4fPG8xZHATCFJgTCtccZTvsM/c2L6KbmNVSfyq2i5KjVRgDkfMhJrEYrHxqu0ww0o
-         JK+SxsT4Pnv9Scg8PsVXrh7/V/XuBpgBlzrxTcGLs8Mth1k643KvToZOIoHAInoIw+T3
-         8fFyLSCdYVonkvmlACU2sfto3ddTIQngx+KBL0llLVKM2RXuAtMZ8vvW7LanJVXhyxrW
-         0WX3DKC3ZFKu+Gq1eAehpf6QmN2gPaN5a0w0QRzGYFsUI+xtiyCEOtCLv7BoczWkvm30
-         sUQw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797616470; x=1798221270; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=R2yOVCcV/4PWS70yflw2f8gKvateHAeLFSx2vYX7bg4=;
-        b=BILHLsBDJDAhmc1LbiW17pbbX+wG9FTJrQFC/bT/RLMJE6bxgD89Q6aW1dJuk9TcST
-         hT/K86YSUbC4sQTmiGmIeybMmuWiWlGh+UDQhKPAtOO2YikqfR1Eiv5pwWh5UzCf2W45
-         VUut0DLFYz5SxvWyzGccSndB/zhjWRrOFEKJ7o4NPt61gRQ2MKGq9CzrsnTZeau8V1ln
-         Ya3Gja27HAWiIFIOWhdXpMt1FPcplF5R2+/Sj+YeqhwSFWVJriye+AjyPd1Ad9OvFyXd
-         ZH3ZXSLpvb3kwaen53m65kYqyKbR1iMEwnB6ts/wHY0YL5nQkuQL4o+k1zM50cgLRxZm
-         B6mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797616470; x=1798221270;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R2yOVCcV/4PWS70yflw2f8gKvateHAeLFSx2vYX7bg4=;
-        b=l+g6hN1LLCSldRxdi5kQukHXZUodlil/YSrxwp8lixSnq+nSjcLH/5MhkuO55MTF3j
-         WrtqqZ3mvyeKvytMxQqNawea2o1OL1E6+rJSSsb7AYvhDWpOFsQYv5PbveAt7mG3BzEb
-         iFqugAJO98JhsD47CPCGW937Qu8mOEoCZBJaiYVBnRAzkKqjx9zFttbHiSCm3abJH73x
-         mcoMBhCtuogKI5x26+Bo+n7IM9kI0Ofxtoz43efedc+qUar/c6Dmm8zcWT6hn6+vmTNp
-         pD2LnRx0QeoFgBSwJjr+gbgmFaeYsPy6BtqzcJk5zy1QFkXkjW9rbxdjyJ4Nm4/agkIZ
-         0Vlw==
-X-Forwarded-Encrypted: i=1; AL+hErHdAIU/C/OrcFCcxbdNTu2LqyJIC+OpJjRInDVGAuFfl+itkZRplc93sufTUxL7fdCfOq6EltBYuEJKhpw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRVjtALSwCaUVR3cKC5uCJv7mlPUxQ43wUEP5w4IWfxBDrIjt6
-	HrxiIVHl3D0TNKjUecCA1MxnSqs52vCSnE7i+H9PyT/2gtCSkitYULZF3+C8MOYwEhdz9eczTy5
-	JmrqxUu4aX3d0nA99tZNmJdUZlXhoJTLnbCWFrLyZNFVjmnK/PS+z7yEqgbw+E9r8whs3w4j9H9
-	aFv2GZydTsZEtT2QP7Q0ujmT4jH9GYVQoWCh1AyA/q
-X-Gm-Gg: AZFdTZfdGXpUViRgTJXPIle5AVUcYDqTjTMowdLPNVJxz/iUH80uniAkdWRJ9cSzJW0
-	eBh6n7m5qCIHx44Vvfl7xJXoTn+swq1Y4sD5w+fEbtVUrzNNPr0X4pJ6C8b6J62kfiBsgegze47
-	ESVS62N6VhpjfyhfKusAigD/CWIvNrczGXZtYgFwdiVQQMwgmPF8J+V7C6XFqZ6eiOB98=
-X-Received: by 2002:ac5:c98e:0:b0:5f1:c5e3:9ce2 with SMTP id 71dfb90a1353d-5f1c5e3c2f9mr2374773e0c.18.1797616469560;
-        Fri, 18 Dec 2026 09:54:29 -0800 (PST)
-X-Received: by 2002:ac5:c98e:0:b0:5f1:c5e3:9ce2 with SMTP id
- 71dfb90a1353d-5f1c5e3c2f9mr2374759e0c.18.1797616469040; Fri, 18 Dec 2026
- 09:54:29 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=pDpr4x8k
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wmjhMTZFu27PqUEr55KIyseKTMm3xpwFWANjN0glf3yFVQPxtW+OEj9BFMT6DMwGXp207BWSk/hQcOoCASZznm/X68IBdgcKc55oBKPPzqzuZ6y9kfk0BpPPnYnacGJsreomeXK+68Ia4CgiTSTAlySao58CNO7A+kP2E+qQm5DD3raJinXLigaY7ygyNINkUWDOKMVyVwt0aPvowgTiyEP/naI5tOz2pn3OywB/mSeH/Mtr+X5jK/l8OInomBYsakdg4u1QiKTC9ixzaKKlNKN8lwfDcSOMNw7rvO4cTQlsyCI/V3sOtDRcwVXy4FyJ5g7KaTsLkev84okSaFD91Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cMp9u5AUe6EnFc8vAEPecc8/bhVaMolEiWE21M1ZRDQ=;
+ b=JCvshDvGF3Qs/JlytnXG02EtXDOlw5YPkv1mngdFWMyq2n6Ft5f9gFBvL2rOB+C0hPGYdfl3BimisFBIqFM2xu16b0qLEeSAGU+FB2Sibo8ke00/L8LKznK+4u0PqcosM+uqcx0nfWIsh2xJ4aoodJwoSwLAzGxdFCmVlDKyOfg4BJ1watmNWcSVBBZ+1ZS+4i//HheATmhF+xaSwGlYfI0Pw8+mDh3tKldUJJruQr/6VDdi9Rbuv2AyjvIsL2ZJEYczQ1A+KQDD9uTJzroPOUKxI+HJFO0k7xw2YLJetIua6Q2YthIaTnmkcowHiXI+UmEGvxuAVZYbjW8qTQo8Ew==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=baylibre.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cMp9u5AUe6EnFc8vAEPecc8/bhVaMolEiWE21M1ZRDQ=;
+ b=pDpr4x8kLtDRilLVLabRjyWCFdJOTGxLbaxZ1aFxcasiYu9GWolqnlU/BMv6D5nP0SG2u5hizCUgRWgtZa1M/EBd7JPE4YAQsEU9G2BGFp0bi50UNqxEzggjtMat7VEbdKDK47MXpLJ0DtoOX+IZ64QSqJoSIGjuhO52msJgMR0=
+Received: from OS7PR01CA0010.jpnprd01.prod.outlook.com (2603:1096:604:251::13)
+ by TYWPR01MB8364.jpnprd01.prod.outlook.com (2603:1096:400:177::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
+ 2026 17:54:45 +0000
+Received: from OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:604:251:cafe::92) by OS7PR01CA0010.outlook.office365.com
+ (2603:1096:604:251::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 17:54:45 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
+Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
+ OS1PEPF0000D20E.mail.protection.outlook.com (10.167.240.37) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
+ via Frontend Transport; Fri, 18 Dec 2026 17:54:45 +0000
+Received: from ramesh-linux-pc.Home (unknown [10.24.8.149])
+	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id AEC95300028C;
+	Sat, 19 Dec 2026 02:54:40 +0900 (JST)
+From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+To: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: cosmin-gabriel.tanislav.xa@renesas.com,
+	linux-renesas-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	biju.das.jz@bp.renesas.com,
+	daniel.lezcano@kernel.org,
+	tglx@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	magnus.damm@gmail.com,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com
+Subject: Re: [PATCH 4/4] arm64: dts: renesas: r9a08g046l48-smarc: Enable MTU3a on PMOD
+Date: Fri, 18 Dec 2026 17:54:39 +0000
+Message-ID: <20261218175439.113285-1-ramesh.shanmugasundaram.vt@renesas.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <1b8366eb-b241-4c53-a72a-a0cf6bbee2f7@app.fastmail.com>
+References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com> <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com> <1b8366eb-b241-4c53-a72a-a0cf6bbee2f7@app.fastmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,176 +120,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796981894.git.yu.c.chen@intel.com> <81ac6cb001540d7041a471c3820cddbf96cfb4c4.1796981894.git.yu.c.chen@intel.com>
- <CAE4VaGBaBaZeTCfmMvW8Jm+8hAHnsiepJ33eOZ_Z+FQwNys7VQ@mail.gmail.com>
- <69e4ce56920ab98fbc3972c969bbc1f56eb9f0a8.camel@linux.intel.com>
- <7f22bdb2-1ea3-4dd4-aa48-648056bbd02e@linux.ibm.com> <CAE4VaGC8Ek3_k+pq1uUnjEOiDnv2SooeW3Cfb+CvNKO+2nezmA@mail.gmail.com>
- <ayKEhIygu79WYH5t@chenyu-dev> <e1cd8c93-0831-45ab-ac3b-5ca517f1cb51@linux.ibm.com>
- <ayPS74A51duCV52t@chenyu-dev> <CAE4VaGBNw4ZzGGbOv6BXJSRxwqMenh0U4hJWjsbCANJ6E5dMGw@mail.gmail.com>
- <ayVEYKSx7ZYzgVNi@chenyu-dev>
-In-Reply-To: <ayVEYKSx7ZYzgVNi@chenyu-dev>
-From: Jirka Hladky <jhladky@redhat.com>
-Date: Fri, 18 Dec 2026 18:54:15 +0100
-X-Gm-Features: Aa3M54qr9X_E_BfW4tzVVkCgoYPk9am8I2Xc0kt_lN5j0XQ2UIKBV6x5Rdf1-b0
-Message-ID: <CAE4VaGAW7Lu+gQHCQ4DMDUrPS4kLKeGiYmfWyQ=9HdPbFh2VJQ@mail.gmail.com>
-Subject: Re: [PATCH 6/6] sched/cache: Use the RSS as the footprint floor until
- the second NUMA sweep
-To: Chen Yu <yu.c.chen@intel.com>
-Cc: Shrikanth Hegde <sshegde@linux.ibm.com>, Tim Chen <tim.c.chen@linux.intel.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Juri Lelli <juri.lelli@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, linux-kernel@vger.kernel.org, 
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>, Jianyong Wu <wujianyong@hygon.cn>, 
-	Jemmy Wong <jemmywong512@gmail.com>, Phil Auld <pauld@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS1PEPF0000D20E:EE_|TYWPR01MB8364:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 49e165cd-56ad-4b90-978d-08df5d30003d
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|18002099003|22082099003|10067099003|261021121427099003|261102123227099003|261026121527099003|11063799006|4143699003|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	OwfLHK/JIeNbG1JgtTKfqXaKiDaZKgWO5MuxO6Ckz8BPgH3N4Lm6g9n1p1DmoQI3jBM6cTB/HqmtS0FNk/DbRq1eeE/zNC6XVXWZIyk33xU/3pzqmrIFfEBthffyrpMBx9qTZtsv6fL2itNc+cZG815fWAv7krRvG3cFNR9GYu5pX+Pdod4IvyFBzOkz694owEpcnV7yoGlAXTi3Gtk+W6HxzkrkY792fjOl+cxyNU/wom8VQuWDRAoE3loyTkATljFXHhId4OfSe2KtI3UQ3zT7E2nKyT0hK8L0RwtdUOxwUsVfQHXsGfqmLlc+WcRFDYZBu55oIr9MkyknPiMVQWp0lb0DWs1APZmqqSWF+o4hxbR4mPO4HPO+kxbAqH4ZgQpHhZ1hvj+v6x4WCtRHtbfJbRxJmTCOqxo+F82pzrN3XRlzIeCUImk6fxV+/UQdSVgjD8V9rHGd2G3+wEnW8+61OYh5yJ33Qp2Bmf+gML8jSI/PX+/Wi2WoVlIWZzzi5R3sAKmFBa05OS+UEJHDlhVI34qFYaAVvGNoOa4cIw/iFfeEmkrT4rEK0uQb3LynPRqNtB8bUWN+12/bhgxurKPdRQjfXDYbRx1jSS4OKSdTaFPBctMwaFtHwpbndEaEr6cPI6sYdOu6sspzoy7cGifijUD+Ng8szrWxxWunfpq8IPwBy/PXGETASdmQlQ3Iv0NtIotMZ74jdYL3I4JDXw==
+X-Forefront-Antispam-Report:
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261102123227099003)(261026121527099003)(11063799006)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	vbpLVjexsn364pYmwlvmvfQuPIBFPRp0+TsuzNURQFq++ajLbVNMlRsDBg6UmxwzCm2BgMJF5tCrXKZB9+TDCHJ6lVI1TlOY66yh0LdvUH8IQv0eJAsC4dXYCgO5njD4tj6/qsVLvojwkwFr429wrfmHwKRaAHotIFqYsVgNl0H8LG5PiKf2ks1c3f2G8J93ZgUpI3dl9ZWJwb6VCqLjT2/ToIE5BqF2+S8lFjecjUlQ6Sa/juG8n9QTgA4qHQlIdSJ5cBrkGyGBQ/7r/KsRC7xPyt5Yamr74lgxGPNHOi4LF7VqXRNU61myO1TVS3p5heSPS1A86kuS4SVOfKim36cITMNPFtbAxwgQ/Q9eyyKNL5m0oD6nT/PnychHTmY/5ZdAz8hixN6dtfydhlwRtWbD4gC6LHKZ1MsGG2F/AwfM7LFkKS6b5okiarIateP6
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 17:54:45.3111
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 49e165cd-56ad-4b90-978d-08df5d30003d
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWPR01MB8364
 
-Hi Chen Yu,
+Hi Geert,
 
-On Fri, Dec 18, 2026 at 3:45=E2=80=AFPM Chen Yu <yu.c.chen@intel.com> wrote=
-:
-> Good point. This could be another fix, would you mind if I
-> add the following patch with your authorship in next version?
+Thanks for the review.
+
+On Fri, Dec 18, 2026 at 05:55:59PM +0100, Geert Uytterhoeven wrote:
+>> + *  - GPIO8 (PK0): MTU4_IOC_A, PWM output
+>> + *  - GPIO13 (P84): MTU_CLK_C, counter external clock input
+>> + *  - GPIO10 (P85): MTU_CLK_D, counter external clock input
+>> + */
+>> +#define PMOD_MTU3		0
+>> +
+>> +#if (PMOD_MTU3 && (SW_SD2_EN || SW_DPI_EN || SW_GPIO8_CAN0_STB))
+>> +#error "PMOD_MTU3 requires SW_SD2_EN=0, SW_DPI_EN=0, and SW_GPIO8_CAN0_STB=0"
+>> +#endif
 >
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index a8f9602ad64f..426a9475d06d 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -11020,9 +11020,9 @@ static bool fits_llc_capacity(unsigned long util,=
- unsigned long max)
->          * threshold to accommodate more tasks.
->          */
->         if (cpu_smt_num_threads =3D=3D 1)
-> -               aggr_pct =3D (aggr_pct * 3 / 2);
-> +               return util * 100 * 2 < max * aggr_pct * 3;
->
-> -       return util * 100 < max * aggr_pct;
-> +       return util * 100 * cpu_smt_num_threads < max * aggr_pct * 2;
->  }
+> GPIO13 routing needs SW_GPIO_PMOD, too.
 
-Yes, please go ahead, thank you. Your version is also exact on SMT8
-(12.5%), where my sketch rounded down. For the commit message: an
-SMT4 LLC on the IC922 is two cores, so 50% allowed two busy threads
-per core, and one stress-ng sem instance loses 31% when its two
-threads share a core instead of using the two cores of the LLC. On the
-IC922, the patch equals overaggr_pct=3D25, which removed the core sharing
-at 4 instances and cut the loss at 8 instances from -15% to -5%.
+You are right. SW_GPIO_PMOD (SW_M2_DIS[4]) enables the level shifter
+for GPIO8, GPIO9, GPIO12 and GPIO13 on PMOD1, so GPIO8 (the PWM output)
+needs it too.
 
-  Signed-off-by: Jirka Hladky <jhladky@redhat.com>
-
-
-> This seems to be a trade-off. Jianyong is proposing to encourage NUMA
-> node aggregation[1], because on their platform the cross-node latency is
-> the bottleneck and NUMA locality is their first choice.
-
-Agreed, and I don't think the two conflict. Jianyong's series
-aggregates a group's threads starting from its preferred node and
-spills to the nearest node once that node is saturated. The sem
-processes are independent of each other: moving a whole process to
-node 8 keeps its two threads together with their memory, so no
-locality is lost. The open point for SMT4 is how saturation is
-counted: in cores, node 0 of the IC922 is full at 20 busy threads,
-which is exactly where our loss starts; in CPUs it looks full only at
-80.
-
-> On the other hand, you mentioned that nr_running_avg remains 1 for a
-> 2-thread sem due to the division by 2, and we lose 1 during each EWMA upd=
-ate.
-> I think adjusting the step a little bit during each EWMA update would
-> mitigate the lost-step issue, something like:
->
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 3047288661f8..a8f9602ad64f 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -2110,6 +2110,7 @@ static inline void update_avg_scale(u64 *avg, u64 s=
-ample)
->         int factor =3D per_cpu(sd_llc_size, raw_smp_processor_id());
->         s64 diff =3D sample - *avg;
->         u32 divisor;
-> +       s64 step;
->
->         /*
->          * Scale the divisor based on the number of CPUs contained
-> @@ -2120,7 +2121,11 @@ static inline void update_avg_scale(u64 *avg, u64 =
-sample)
->          * factor of EWMA in update_avg().
->          */
->         divisor =3D clamp_t(u32, (factor >> 2), 2, 8);
-> -       *avg +=3D div64_s64(diff, divisor);
-> +       step =3D div64_s64(diff, divisor);
-> +       if (!step && diff)
-> +               step =3D diff > 0 ? 1 : -1;
-> +
-> +       *avg +=3D step;
->  }
->
-> Each time we move at least 1 step closer to the latest number of active
-> threads, if the old value does not equal to the latest number.
-> So in the powerpc sem case, the nr_running_avg for each stress-ng
-> sem instance is 2, and it is refused by exceed_llc_nr() and aggregation
-> will be stopped. What do you think?
-
-Makes sense to me. The integer step (sample - avg) / d is 0 whenever
-the gap is smaller than d, so the average stops up to d-1 away from
-the real count. On the IC922 (d =3D 2) a 2-thread process stays at 1.
-On an LLC with 32 or more CPUs (d =3D 8), a 16-thread process climbing
-from 0 stays at 9, and one that drops from 16 to 2 busy threads also
-stays at 9. Your change removes both cases.
-
-On the IC922, 2 threads x 4 CPUs plus the 25% margin no longer fit an
-8-CPU LLC, so every 2-thread sem process should be refused. With every
-process refused (aggr_tolerance=3D0) we measured sem within about 5% of
-CAS off at N=3D16, with the threads spread like CAS off, so that is what
-I would expect here.
-
-Two side effects to keep in mind: on the IC922 almost no process with
-two or more busy threads will pass the thread check any more, which
-matches the small co-location gain we measured there (+5%); and on all
-platforms the check now sees the real thread count, so processes that
-were undercounted while climbing are refused more often, while
-processes that went idle are accepted sooner.
-
-We tested both diffs on the IC922 (RHEL 9 backport, on top of
-everything tested so far), stress-ng sem, CAS on vs off on the same
-boot, median of 3:
-
-   N  threads  before  with both diffs  CAS on placement node0/node8
-   4      8      +2%         -3%                 6/2
-   8     16     -15%         -6%                 9/7
-  10     20      -8%         -4%                11/9
-  16     32     -20%         -5%                20/12
-  20     40     -24%         -5%                29/11
-  40     80     -20%        -14%                72/8
-
-The threads now spread over both nodes like with CAS off, and up to
-N=3D20 the loss is at the aggr_tolerance=3D0 level we measured before
-(-5%). NAS MG class C stays neutral.
-
-N=3D40 depends on where the processes start: started on node 0, CAS on
-loses 16%; started on node 8, it gains 6%. Either way CAS moves about
-5 more threads to node 0. Tracing task_cache_work() shows two causes:
-
-1. The thread count is a snapshot of rq->curr over the scanned CPUs.
-   With the new step, one snapshot that misses the sibling (blocked
-   in sem_wait, preempted, or on a node outside the scan mask) drops
-   nr_running_avg from 2 to 1, so the process passes the check. That
-   happens in 4-13% of the samples, and every sem process gets a
-   preferred LLC at least once within 12 seconds.
-
-2. The refusal resets grp->cpu to -1, so each new choice runs with
-   curr_m_a_occ =3D 0 and the 2x hysteresis does not apply. With one
-   fully busy thread on each node the two LLC occupancies are about
-   equal, and the strict comparison in CPU order favours the first
-   LLC: cross-node choices go to node 0 5 to 10 times more often than
-   to node 8.
-
-Smoothing the sample (let it fall more slowly than it rises, or count
-the CPUs where the group has occupancy instead of rq->curr), and
-keeping the previous preferred LLC as the tie-breaker, would probably
-address both.
+In v2 I will add an SW_GPIO_PMOD macro, set to 1 by default, require
+it in this check, and document it in renesas-smarc2.dtsi next to the
+other Carrier-II switch macros.
 
 Thanks,
-Jirka
+Ramesh
