@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582427;
-	b=STv/y4m2sNKAUw0WsG8ztUgfjOwydrnGqWG4vILmYbLnKa2vRAT9DnzDakCnOHUrl+JQ
-	 mx3oCRVCTIcAESqiVQ573lZ3/pMvErXZgJTmJsXuueZWN+oODuaWm7KzDisCZB6IKDpnF
-	 UvHIvjZ1RzxdoBVNeJajkPoVH2A9JyW5yX+L9JMbGWHlyStDRAitHlT5O83wRXJbs9IdG
-	 apmm8c51+NS7uLTxHdTyGsnLf0JiSESQ/dqmZ26WJcT1YNgHpS5cx8A/x/2yQx1RdhmCd
-	 tl9Y/vpE3NkwqvOaGJj3WG4h3ImGjcUVd/ZhC3DEIE/QrKQiDvwP/WTTrybg+Kfi6AQ==
+	t=1797582442;
+	b=1dwO1H4gW5w1yG4JKdToYttmL96m8szT8pygGonas4tzkeYr2Dgh0001vnQnG49E2PBm
+	 GIVzDnJ3kJIbzAvEWYULA8xM31XezfKnkI1sL0R+2mddSU7O4sLFQsZq2lwo/WV2MFB9V
+	 XKaNOr1bFsN4lfs4CtMLJQJGTXb1uJGFvbAK4EcrEa4AAdi8JxtibUHbU/EXTHr1E6iXX
+	 QS6XQIIhVa89ITjlmwZ+CaT+HTkLPxrKngnypWSikaMXsZ1hD6JIUUOWwRcauyWO705SS
+	 4vs349z0y2shE+MFUOucUVl+YnbO5iYz6fUixXiJqjmjKfG6k9gAjXIpsZfYuF0NIcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582427;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=LI7xnZ9/OBkFbsZ+GVDOo0kvT3nLzAUDGRhEdZKieu0=;
-	b=poxEzY8AGCSxVsz+vTmOSriF8ftaxuy3sCO0Mgbrpz9jSGdbrEK8kco/5Dd+jelZPAnn
-	 4PQadP6xv28QJ8dv9nGoSYYz4uL8Po4CViwNTxYME2pRO83vky1W/SugO/sVpsL4v9NSG
-	 Q2k1l28tan7J2HgvPL67Cvyjf1Z1iRzJz4O13be+mQ7z0KZh2JKRsiJUhmIyOCP+WPcEp
-	 C9eur/SqX//+KQqM+gyqgfnA7gGbsrHLo0o69BOG1qrl9/6NrsXyspj+sZGM6AZV0S5/x
-	 7eoKOOVpcE1YsrGfqLzW1+Yq8JYv99mxKBrd+WX0waH8aAJlfAGh3Ni87OkWzfxEfSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582442;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eojaNJ0VwwhILEOxdtKbjTFMQbZqqsLr67X30nYgx64=;
+	b=L2X4yeO/Y9awJcBO2ZfaeCdvm2sMY4s0X35jY2DJXhQIbF+5b17rsbLH4Pc8Xg9IAdEH
+	 ZBcWC1qQO7S3nBnRHtOlk7iVT7LDrkXAcW4816n60lxGoooJD1PaDu3M/w+6MKGpw3Od/
+	 LTcEtsM3RbxCnsIUJW0goenj8sA06RE5rllkn9pblqo7U0clC5+JA+Xc6LNeeA1X0kDfy
+	 utYfJwSuEzRDSdJccNbv0YQo9CIEja3ZTGk4UDvl6ktbxCi6pU2Yi9xbxZmkjMWGq9urC
+	 Y1o76ClNMJTr5TMo8JJKHAEyRe5nDfygol+Ksul5RtQOcjFKkqv9dZcIpDi9z858T5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=minlexx.ru;
-	spf=none smtp.mailfrom=minlexx.ru;
-	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=y9EcfZwk;
-	arc=none smtp.remote-ip=31.31.198.150
-Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=HLmVtJoM;
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B672606A32E;
-	Fri, 18 Dec 2026 08:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B672606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD4B606A32D;
+	Fri, 18 Dec 2026 08:27:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD4B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=y9EcfZwk
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
-	s=dkim; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=LI7xnZ9/OBkFbsZ+GVDOo0kvT3nLzAUDGRhEdZKieu0=; b=y9EcfZwknnMTsvJUTGSUDxkdq4
-	LBIZzN+8zhOqndyci3jp0wPphesjknRrfQrsbBuxSyEzi8wQlL6PUcCHqJRFPVXuHib4SVToW/f3t
-	eDhEkWNWv5hs0seBYpmRiMEnDuf3LMvgNKzrLaxDC9zOzH9/OxV4aaBQSS5gwzl8OqIk=;
-Received: 
-	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(envelope-from <alexeymin@minlexx.ru>)
-	id 1xeTIk-00000000xt4-1e2P;
-	Fri, 18 Dec 2026 11:26:55 +0300
-From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-Date: Fri, 18 Dec 2026 11:24:59 +0300
-Subject: [PATCH 1/3] regulator: dt-bindings: qcom,pm8150l-lcdb: Add PM660L
- compatible
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=HLmVtJoM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797582439; x=1797841639;
+	bh=eojaNJ0VwwhILEOxdtKbjTFMQbZqqsLr67X30nYgx64=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=HLmVtJoMIMG2QClGJoc4XFhbVlMgAaJDcNSjyvpMaHxt/+c2Yufk4mOzzOxsJswOc
+	 6aXDbyY06T2XA/xbFlyXzTqErNLANLbWHxGXJUEqI5fkGodF8f+S6+rNg3suZXdqS4
+	 oCfgFuLdLD4U7sDF9izy4sEP1AVV+k/RWof7b1ph+AN90JHk5HgkaiR0eaqy4RWTIK
+	 0oIk3ZdQLL3zpPrCEdeor8yRzF29xR1FyK6XaaGtjFgBsNiLi6nqwO3Tu6DnSH7Wql
+	 qeiA7XHKnS2xWCZyAMd1UsS67oEsA7kvoSqKeUfJEXnmFbGirYdoJt7oYgNqAPyMSj
+	 zNrYTxJPbP/Pg==
+Date: Fri, 18 Dec 2026 08:27:14 +0000
+To: jimmie.lin@gmail.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH 3/6] watchdog: mediatek: add MT6835
+Message-ID: <9k136jz5WZWgJQJjqRXSYli8fUJPBhBUa8hQoGJ9Fq7VDga5jZj_3xCpCB4Whh8wBKoImKJeGfdty7FhvTtR3n46sO-gFDFvcgDneIJinzw=@protonmail.com>
+In-Reply-To: <20261218-b4-mt6835-minimal-v1-3-3020a777e8e6@gmail.com>
+References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com> <20261218-b4-mt6835-minimal-v1-3-3020a777e8e6@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 284f0a952811cc2b6a281073f10767394b66f374
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,69 +64,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-lcdb-pm660l-v1-1-8c4a50f55cc3@minlexx.ru>
-References: <20261218-lcdb-pm660l-v1-0-8c4a50f55cc3@minlexx.ru>
-In-Reply-To: <20261218-lcdb-pm660l-v1-0-8c4a50f55cc3@minlexx.ru>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Alexey Minnekhanov <alexeymin@minlexx.ru>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-PM660L contains the first generation of the LCDB block. Its boost
-converter is programmed in 50 mV steps, while the newer blocks found on
-PMI632, PM6150L and PM8150L use 25 mV steps, so PM660L cannot use the
-pm8150l-lcdb fallback.
+On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnul=
+l+jimmie.lin.gmail.com@kernel.org> wrote:
 
-Add a standalone qcom,pm660l-lcdb compatible and document the boost
-programming difference. Also list PM660L among the PMICs in the binding
-description.
+> From: Haipeng Lin <jimmie.lin@gmail.com>
+>
+> Add the compatible entry for the MediaTek MT6835 TOPRGU watchdog.
+>
+> MT6835 watchdog registers match MT6589 but the TOPRGU reset layout is
+> not known from the downstream GPL release, so no match data is provided
+> and no reset controller is registered.
 
-Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
----
- .../bindings/regulator/qcom,pm8150l-lcdb.yaml          | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+If you're referring to the downstream kernel here, please provide a Link:
+reference, since the cover letter is not included in the git history.
 
-diff --git a/Documentation/devicetree/bindings/regulator/qcom,pm8150l-lcdb.yaml b/Documentation/devicetree/bindings/regulator/qcom,pm8150l-lcdb.yaml
-index d3cba1aa0c2e..406a0dc92403 100644
---- a/Documentation/devicetree/bindings/regulator/qcom,pm8150l-lcdb.yaml
-+++ b/Documentation/devicetree/bindings/regulator/qcom,pm8150l-lcdb.yaml
-@@ -10,16 +10,22 @@ maintainers:
-   - Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
- 
- description:
--  LCDB is the LCD panel bias supply found on Qualcomm PMICs such as PMI632,
--  PM6150L and PM8150L. It consists of a boost converter feeding an LDO, which
--  provides the positive bias rail, and an inverting charge pump (NCP), which
--  provides the negative one. Both rails are switched together by a single
--  module enable.
-+  LCDB is the LCD panel bias supply found on Qualcomm PMICs such as PM660L,
-+  PMI632, PM6150L and PM8150L. It consists of a boost converter feeding an
-+  LDO, which provides the positive bias rail, and an inverting charge pump
-+  (NCP), which provides the negative one. Both rails are switched together by
-+  a single module enable.
-+
-+  PM660L uses the first generation of the LCDB block, whose boost converter is
-+  programmed in 50 mV steps. The newer PMICs use 25 mV steps and are not
-+  register compatible with it.
- 
- properties:
-   compatible:
-     oneOf:
--      - const: qcom,pm8150l-lcdb
-+      - enum:
-+          - qcom,pm660l-lcdb
-+          - qcom,pm8150l-lcdb
-       - items:
-           - enum:
-               - qcom,pm6150l-lcdb
+> The driver is needed to stop the Motorola Moto Pad (2026) from
+> resetting after boot as the bootloader on this device leaves the
+> watchdog running with a 31 s timeout.
 
--- 
-2.56.1
+Nearly every mediatek mobile bootloader does this. I don't think
+it's necessary to say this in the commit message.
 
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+> ---
+>  drivers/watchdog/mtk_wdt.c | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/watchdog/mtk_wdt.c b/drivers/watchdog/mtk_wdt.c
+> index 1630ab65d593..0703368bb1d1 100644
+> --- a/drivers/watchdog/mtk_wdt.c
+> +++ b/drivers/watchdog/mtk_wdt.c
+> @@ -595,6 +595,7 @@ static const struct of_device_id mtk_wdt_dt_ids[] =3D=
+ {
+>  =09{ .compatible =3D "mediatek,mt6589-wdt", .data =3D &mt6589_data },
+>  =09{ .compatible =3D "mediatek,mt6735-wdt", .data =3D &mt6735_data },
+>  =09{ .compatible =3D "mediatek,mt6795-wdt", .data =3D &mt6795_data },
+> +=09{ .compatible =3D "mediatek,mt6835-wdt" },
+>  =09{ .compatible =3D "mediatek,mt7986-wdt", .data =3D &mt7986_data },
+>  =09{ .compatible =3D "mediatek,mt7988-wdt", .data =3D &mt7988_data },
+>  =09{ .compatible =3D "mediatek,mt8167-wdt", .data =3D &mt8167_data },
+>
+
+The change looks fine to me though.
+
+Best regards,
+Roman
