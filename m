@@ -1,87 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601379;
-	b=NMXR7m+RH/80g6dtraLsXSjo1/Z0OExRbhgUk7bVXXfY0Obwb+vpmVWImwS8yxYbT/Cq
-	 GLRsKfNRDI82p8ghvZpDYTTJCgIEpOX7/wGaXQquDu9PY3f8v/w6RpZxCStYdO8IvFNkg
-	 glkQ+L8+/cXjy3bGGF4vkpFIlL4lRlJpNdPhGHQNw2Q2JmMF9FWirZChBkXOv4GyfgTxG
-	 cu+GPZ9NzyI1D1+YlfttV8pDRPAfSA7cZPJUOQWfRxNFsBDtH+4P4lcIJ4vwKHEjkNPs1
-	 i1ejv0lkcgs4hTRgMaBIMGFcdvTrepcyM/fEI3K/g5BT6NWxHCpagHxM5rni5lxVDUw==
+	t=1797601449;
+	b=sH29DEk6oca/47ww2ZO7KcZMPYl2qRzbSXBEkoEWLW7c4I64QsdFpTpmD80eVODEpgM2
+	 clkmasvtOI/SFIHV7xrZqR4ep9cjvY1cNa7mcubaDW5TfvTCcng5d10LeRi1gpQhlU1NA
+	 fulN54FxyvcZckddFsCB+guU19LsEzlFNaIcrOBiE3f6ihn4zERj1El6b/HaIUvnoOeFU
+	 qsapvZbdwGtLfcUh5Zk2jMsoBQh/qWZvWGe3kGi7T0pgpS7ud4pLOh6pxoA3g+wULK1KX
+	 VwS/k35o1G3KCbCnx+L/wZSgvXIJqSLB1qR2NBQBwHmWWHS50PFGOUQ9af0aj5Nouaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601449;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fJWIiwKixpI5namsUaw6Em/YEk5k7gU8F36MTHVSVpw=;
-	b=2xSOIvY2H/X5zh3hp3Ia9wKyuc0kkLC0BdN0fIIu9BwlS/nTPoaF7/dOldmsQU/oUb7m
-	 j8frwuLk/33W6C7R5wmEgLM6pKcVBiICYUYNXsWzLHqELqqnCuzr2C43BJeF/LHa3GAQf
-	 cHiX5tDpBdTboM1Y7gEFjX5t2qhjYEFzsCtRgsmBxc2eEu89/m5PCU1/ICw/kR+oAkF5W
-	 up/jpksTSwfDIW62f7UkxbYsi0uwIWSWHzu/XxHjaQbv0gTd/0AruyqT0oLq1+OMB83HY
-	 VPxDsfqK9nthJKCt7YC0eOyg7elqI5IMYDd0oZcwLWa+BkhQdtm7oFEZTpx7EbIrnTQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0ufHsNlmVATThYmY5M5SoiEIWUNaH3CxHKvPTCB7g5k=;
+	b=ynw2knWFNt83wAdfF5NhNW0wUU+pT8PBc+sCNYRV6ELKblnLbobDtVeBZjWDNqU4y3wi
+	 apvDuPIyhGpuVIdvS9UExXlJ83p8gMoaKOyiVAH/I7xfN84Yr1VF7yq6SDx3gBN78HV7r
+	 Nl4v/5hYa+qkUfuvg7b4VRyf66+FWtxYAfS2UO4MzQujjFv9PgdoZqCWLP/72SiimAMmP
+	 t1jcjNwG8rSef/HPU0qOpgrMyui7PacvL4fOVUKmJxDxNd/J5/3TbKxi0pAoyEiBlwRKA
+	 SnHDClNLytgPX7YrIuCpKIwf1Ad1ji5xGevIc7GpolxMHyDKNJuvHACCoKp4aaVzFPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lt5F6g+5;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iu6IFoGV;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DECF606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DECF606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3982606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3982606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lt5F6g+5
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso18228805e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:42:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iu6IFoGV
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd84544573so15208895e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:44:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797601378; x=1798206178; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fJWIiwKixpI5namsUaw6Em/YEk5k7gU8F36MTHVSVpw=;
-        b=Lt5F6g+5R1IKBVDmnppDKb+t2reOsF16O616C3945dh1scJv9qW8apKOFsxBKFlsjB
-         dIodhUtLgyGpj4AqGfRVbglF3eemtWqrW4IZuPxT0OXzvNwlzPQUTcrbkdAbSw1Q3S7b
-         FSvUtzcO4WuMr3KMbHa495dF9P48cuOIWhhtvdnKjFXnBdALy+oTIvN6U2CH7kRYsB22
-         XhwhJJnOPHBDAV9Y5791bTN0DQtyRuBRuMd4iQN1HGGsbqXTys+Jfw52dSVpZwvKqVUS
-         74it0gri1zWgir8OsCIWanpLVp6dMSnIX85ixfQk3Weh8BOEMK7/jeYPM4PbrzVePYzU
-         As+g==
+        d=gmail.com; s=20260707; t=1797601447; x=1798206247; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0ufHsNlmVATThYmY5M5SoiEIWUNaH3CxHKvPTCB7g5k=;
+        b=iu6IFoGVn989Rgey6Wi3FrmvZsjD4IlQSTgaNBWuUWGTQzx5hN0bcUZbYahV2qPPVz
+         Pjf89/MuErJi2+hrVp1mYDMPK8mgPmO3KisjJaJ7do/STE2Qh8wnkX4nP8IZcEGSWN5j
+         0yNpvea8EwFJUlP2hXegoiJvgULHHcUzpVMYUyhDUGOs4g1aynDpbM7yYfUskZqFPAzY
+         LGsbYhtB6dwXOLpvqWewYBu2hERUXB5yqTpj9WbLXzMrKY9WDgHZPGjrwJdjLe1wxt2U
+         faM/Rcnulqm5MdVLRRzALj/Nx6do0ZoMY3UBe3TON3KxVkkqi6c3+haJfPc++iGJg2Lw
+         weCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797601378; x=1798206178;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=fJWIiwKixpI5namsUaw6Em/YEk5k7gU8F36MTHVSVpw=;
-        b=W5jrAFM/AJ8TDNtivM4EB0f9qNhrIyNRWNdI8IvkRJDtzqY84lQHVPTvPEStzVOZp1
-         tRn5qPT0rFnVQFPWyreZzyWqGgIroml4cOzAgJ5HenbVcYXjL0BWpl0JHiE9eRsxzMo+
-         uF8RZnGLVjhcPSBxIrkeoT9qGE0sIBhEYcTXBBUJv3TD6VOiAnqbs8bgsXRACxKNNdhC
-         ZzyhZ/94LKUfIIPMmxGeo47m6+No/kVQMtsQWDsuwbp4CnK7kvD/dWAXZsVZH2qUjJca
-         MyshhlX01PezTk13g8PhGtucYxj02aCXlzi4rkukz11JW6WIWWS6uxAW4MdgzcUlaFgp
-         t2sg==
-X-Gm-Message-State: AB4q+uF9xbnwjpO9Th1uxmdiMKbssbQDzyQ6m9tz9ldR6JYnnkyGCgFi
-	O+rZAqzGgiHa7CNwWHWRaYaMZ65aDf5E4BRbNHYfcOoIneaxO9JK/k21
-X-Gm-Gg: AZFdTZdyjpysw6Daq85Itjdv4caNcA1xLTYR9nO9f8SDcbHcpOgiLyGTiabxPGXAhSC
-	sOat0GJN1co/Ou6DPoQH/2b80uLtRftAix9VnfKNjbwHTGv40hqSmA/I3W9D/C0KQn+CoA6S06Q
-	azi70VnUWy4hG7AoCHXQAPjtKQv9/my+qqoKUdf4PqO00nT507mbnsSJq9FTqgXDQVyh0ZDc5Jp
-	FF/Tvsgr9+FIwfPXmZsXI8tDS8a70nqSYp6JFvCz40doObN5zJmjwPXwNLh7PfKlGhO9ir2VBeD
-	nrwSiLlzP+Hkj7QM/4U6ejC4iIZ/nCV/XTPg4Hf1ouWIvJ5SoPdhQVh/IFp26HpGnJ0jKy7fgrJ
-	4mRsM3JA+IHhwYHW1K+8LPqPUcu8DRWpgShiZOr+Kxc2KdxQLeGNuelYkcqrAkS5x7C3RaHWHkL
-	Fm1bOBlHAJHvIV38h6awc54ydXDcfbxoSIu0co27x1H4WQ4peS6zDoMHyq0Bd+R3Pz7k6VkjX2f
-	PnFPf1kbQrQHTObpGqY+585nPWKtQLPSWvgUlrGCd6w61tTMHfr/yirrfNFnzS5HceX2ZXs3yVf
-	WW9lQo80O26ynSbwVrItEjB4TWjowwTQzzVoDnehnZdV/DbM2mRvr4Aang9625lG1DRVLDt8RIQ
-	hLe7wPICskf4=
-X-Received: by 2002:a05:600c:474a:b0:4bd:93ff:caad with SMTP id 5b1f17b1804b1-4bda5f73518mr36869435e9.33.1797601377978;
-        Fri, 18 Dec 2026 05:42:57 -0800 (PST)
-Received: from [127.0.1.1] ([2a00:23c4:a702:d301:ccf6:690b:d30c:896b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfe1070sm350790605e9.15.2026.12.18.05.42.57
+        d=1e100.net; s=20260707; t=1797601447; x=1798206247;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0ufHsNlmVATThYmY5M5SoiEIWUNaH3CxHKvPTCB7g5k=;
+        b=a8Dp9LqFcN13z7spd3NyuFH3gC1Dbifnd6dlVLkDAMl6tSGdgTX0Wh5K/P0dsf+1ca
+         aaB/ShKgz1h40ElhTb3Cz9lNrV6gxlEpSXhJ/wiKndESomN91lQOQwraBabO+O0mdNo3
+         4Ck+f0c9MUS5Y+yIAeoORzkrNN+IyIphDFzzt5J+R4xhhcguVYpz2Fd+BEcqtNk1xXw4
+         p4LtOEYEXj3X/0NppzbKBqmnvj4M9DOMrxRS0HqharCk7pcXS0uZgHzh6Idu5e5cH53B
+         Pu+jCBDAzg4TmvPxhC+3dI0QIYU+tmAYHhW44aansUMVi7+hlmQVbS+2JVnYqILRRp95
+         //Qg==
+X-Forwarded-Encrypted: i=1; AL+hErGySVBBuXancztADV3JUuYTt8TVJRr0lg4KcncDM6LEJlbcEdkdK6arJU2ENRUhc/gUMQJMiA41obVo4g8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNY2lyctrc+LsHSt0WEOZ+YQ5KBZ6kX+SlN3LYYrPSSbWPHVLG
+	g0s+uaN58WUj3fk7Mg1EIUIjSRay0yfCH5W+d7A4rOee2MY2+V5i2grqk/J9WtGKLh8=
+X-Gm-Gg: AZFdTZdgZFRlw9g5lXBK+K9lg0yxzwB6I0GRlfGyavwpPpJBOtM7Zx9y5vIOCXA+Tuv
+	ACL2Rx6ijtfdyc+/cAr/YIVGNcu95RRFNI/WMxV7qkbW20Ld/yqGiUq8jRLO0wgY92aChCaSxoM
+	W1nDdfWG69MM0cGSefkWjJL8tW4GjFG+8rIefMGSzrqP3UrRCclVzCuXOTWxoSk/bGUUs/mAxsp
+	o5+rpfPCsnO4MMIJ3OeAmR5IwyCyW9GND/jDAqWLyySPLhANWCUxfShdJyr1Uak/kZZwLi0BWBm
+	iyn/pIAI2i1G3JUsWn07jS1LuoRrWzbLI2ju56v12YED19C8jWtIZdzMcaip9xh84u51xsthYKt
+	wwxgn6vkR6y9mI/TRPNSmFFw0Ou1rpLGzleoFWa8/wadvmLyYmNVFbODgwj53O4Jo4DhvogdJt2
+	kJMhO4CuR7t3yc/zMYYAf7TROFt/nGC5+GIpmoaOAsk3m+DpwUB6gN7ZXIfg7WiQvPR5Iecw2iv
+	SxupMRzyL8wzi94vSpa3PFKZVjnnB154eVYnvJqONIYk1unvWolCFv2YEOAbYwZUjfLzK7X1oZH
+	KoG0s0yFUsKol2uJvCH1fkWyUuRcCuc/U3ZZ4NhyiIorIs/h8A==
+X-Received: by 2002:a05:600c:a00b:b0:4a2:d99:3171 with SMTP id 5b1f17b1804b1-4bd9e0cc284mr105132985e9.23.1797601447052;
+        Fri, 18 Dec 2026 05:44:07 -0800 (PST)
+Received: from pop-os.. ([89.28.56.173])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8970ebdesm269790125e9.2.2026.12.18.05.44.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:42:57 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-Date: Fri, 18 Dec 2026 13:42:49 +0000
-Subject: [PATCH v2] dt-bindings: serial: renesas,rsci: Document RZ/T2N
- support
+        Fri, 18 Dec 2026 05:44:06 -0800 (PST)
+From: Albu Victor-Marian <albu.victor.m@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: error27@gmail.com,
+	christian.gromm@microchip.com,
+	parthiban.veerasooran@microchip.com,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Albu Victor-Marian <albu.victor.m@gmail.com>
+Subject: [PATCH v3] staging: most: dim2: add missing Return: documentation
+Date: Fri, 18 Dec 2026 15:43:35 +0200
+Message-ID: <20261218134335.316295-1-albu.victor.m@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,92 +98,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-t2n_serial_bindings-v2-1-043164b3527a@bp.renesas.com>
-X-B4-Tracking: v=1; b=H4sIAFg4JWsC/4WNwQ6CMBAFf4X0bEm7QqWe/A9DSKELbKItaQnRE
- P7dwtGDHuclb2ZlEQNhZNdsZQEXiuRdAjhlrBuNG5CTTcxAgJIgSj6Da/aPeTQtOUtuiFxpaFU
- PpiwqwdJzCtjT67De68QjxdmH9xFZ5L7+9i2SCy50pc5SG6NNcWunPKDDaGLe+efe+C+4WF1JK
- G2HAr4F9bZtH12hTAH8AAAA
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, 
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601377; l=2354;
- i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=iEOJgMRV66l3skJr5ayFlrtxeQo2nQ0C9Xg04u/FyI4=;
- b=RvO/xXsf2pwQ4+gzSc55JQUlmp0o4b8Y19NgBCxT2/j57F/rBA0slstQ3h8j6kG5+GFqN9BhO
- 2WdrbPXxd7eAT13fv55rKzb3Jk2TTGB8W3siqwQdD0UJEfyqXwtQ8qy
-X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
- pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
+Content-Transfer-Encoding: 8bit
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+Add missing Return: descriptions to functions in dim2.c.
 
-Document the serial communication interface (RSCI) found on the Renesas
-RZ/T2N (R9A07G076) SoC.
-
-The RSCI IP on RZ/T2N is identical to that on the RZ/T2H (R9A09G077) and
-RZ/N2H (R9A09G087) SoCs. The only difference is that the PCLKSCIn clock
-source mux has an external clock input. Hence use the RZ/T2H compatible
-(renesas,r9a09g077-rsci) as a fallback.
-
-While at it, drop the redundant "# RZ/T2H" comment on the fallback
-compatible.
-
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+Signed-off-by: Albu Victor-Marian <albu.victor.m@gmail.com>
+Reviewed-by: Dan Carpenter <error27@gmail.com>
 ---
-The RZ/T2N (R9A07G076) SoC has an RSCI IP that is similar to the one on
-the RZ/T2H (R9A09G077) SoC. The difference is CPG mux lacks an external
-clock input for the serial clk(PCLKSCIn), this difference can be
-handled by cpg driver. Hence use RZ/T2H compatible as fallback.
----
+Changes in v3:
+- Add Reviewed-by tag from Dan Carpenter.
+- Rebase onto latest staging tree.
+
 Changes in v2:
-- Updated commit description
-- Used RZ/T2H compatible as fallback as IP's are identical and CPG
-  mux difference will be handled in cpg driver and dropped the
-  patch#2
-- Dropped Ack from Rob for binding patch as there are changes.
-- Link to v1: https://lore.kernel.org/r/20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com
----
-v2
-- Updated commit description
-- Used RZ/T2H compatible as fallback as IP's are identical and CPG
-  mux difference will be handled in cpg driver.
-- Dropped Ack from Rob as there are changes.
----
- Documentation/devicetree/bindings/serial/renesas,rsci.yaml | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+- Simplified the Return: descriptions.
 
-diff --git a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-index 85ebb3056066..b5a13700d5ad 100644
---- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-+++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-@@ -25,8 +25,10 @@ properties:
-           - const: renesas,r9a09g047-rsci
- 
-       - items:
--          - const: renesas,r9a09g087-rsci # RZ/N2H
--          - const: renesas,r9a09g077-rsci # RZ/T2H
-+          - enum:
-+              - renesas,r9a07g076-rsci # RZ/T2N
-+              - renesas,r9a09g087-rsci # RZ/N2H
-+          - const: renesas,r9a09g077-rsci
- 
-   reg:
-     maxItems: 1
+ drivers/staging/most/dim2/dim2.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261205-t2n_serial_bindings-692b6f2a5480
-
-Best regards,
--- 
-Biju Das <biju.das.jz@bp.renesas.com>
+diff --git a/drivers/staging/most/dim2/dim2.c b/drivers/staging/most/dim2/dim2.c
+index 0e2512d1663..34c0eb796c2 100644
+--- a/drivers/staging/most/dim2/dim2.c
++++ b/drivers/staging/most/dim2/dim2.c
+@@ -156,6 +156,8 @@ void dimcb_on_error(u8 error_id, const char *error_message)
+  * @hdm_ch: channel specific data
+  *
+  * Transfer a buffer from pending_list if the channel is ready
++ *
++ * Return: 0 on success, negative on failure.
+  */
+ static int try_start_dim_transfer(struct hdm_channel *hdm_ch)
+ {
+@@ -211,6 +213,8 @@ static int try_start_dim_transfer(struct hdm_channel *hdm_ch)
+  * @data: private data
+  *
+  * Wait for network status and deliver it to mostcore once it is received
++ *
++ * Return: 0 when the thread stops without error.
+  */
+ static int deliver_netinfo_thread(void *data)
+ {
+@@ -392,6 +396,9 @@ static irqreturn_t dim2_task_irq(int irq, void *_dev)
+  *
+  * Acknowledge the interrupt and service each initialized channel,
+  * if needed, in task context.
++ *
++ * Return: IRQ_WAKE_THREAD after acknowledging the interrupt and
++ * servicing each initialized channel.
+  */
+ static irqreturn_t dim2_ahb_isr(int irq, void *_dev)
+ {
+@@ -442,7 +449,9 @@ static void complete_all_mbos(struct list_head *head)
+  * @ccfg: structure that holds the configuration information
+  *
+  * Receives configuration information from mostcore and initialize
+- * the corresponding channel. Return 0 on success, negative on failure.
++ * the corresponding channel.
++ *
++ * Return: 0 on success, negative on failure.
+  */
+ static int configure_channel(struct most_interface *most_iface, int ch_idx,
+                             struct most_channel_config *ccfg)
+@@ -561,7 +570,9 @@ static int configure_channel(struct most_interface *most_iface, int ch_idx,
+  * @mbo: pointer to the buffer object
+  *
+  * Push the buffer into pending_list and try to transfer one buffer from
+- * pending_list. Return 0 on success, negative on failure.
++ * pending_list.
++ *
++ * Return: 0 on success, negative on failure.
+  */
+ static int enqueue(struct most_interface *most_iface, int ch_idx,
+                   struct mbo *mbo)
+@@ -637,7 +648,9 @@ static void request_netinfo(struct most_interface *most_iface, int ch_idx,
+  * @ch_idx: corresponding channel ID
+  *
+  * Destroy a channel and complete all the buffers in both started_list &
+- * pending_list. Return 0 on success, negative on failure.
++ * pending_list.
++ *
++ * Return: 0 on success, negative on failure.
+  */
+ static int poison_channel(struct most_interface *most_iface, int ch_idx)
+ {
+@@ -710,6 +723,8 @@ static struct {
+  *
+  * By success stores one of the CLK_{NUMBER}FS in the *val and returns 0,
+  * otherwise returns -EINVAL.
++ *
++ * Return: 0 on success, negative on failure.
+  */
+ static int get_dim2_clk_speed(const char *clock_speed, u8 *val)
+ {
+@@ -746,7 +761,8 @@ static void dim2_release(struct device *d)
+  * @pdev: platform device structure
+  *
+  * Register the dim2 interface with mostcore and initialize it.
+- * Return 0 on success, negative on failure.
++ *
++ * Return: 0 on success, negative on failure.
+  */
+ static int dim2_probe(struct platform_device *pdev)
+ {
+--
+2.54.0
 
