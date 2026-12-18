@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595136;
-	b=CqRUSwi6ovVSh0DuNBbO2mtGOtafkzJapVf7U/2vcO/bWuAgQO/hyETjCY3k75xtyCgF
-	 QqMGv9Pi2SuuLIwY94S29ivI6WuGFxIS69b6W/Ym2+f7YYUiqYjC7cxmAAiA4yy2LtK1g
-	 H3jML+WrFBra3817CFHf0O4HpG8Vp4PsMspzab/EGqQFytFNm4yKzdRUQEHbB/lDQWOyT
-	 dVnXPO624cdo2l/hJgW6WupwUXE9z6CEKucXJM8ci1ItUpFAnVLF+pJNV7BhsS9ltlCWw
-	 6+BcXnEMd73zhKUcmGG4uoaWt1fho2ac06nadjjYqd9FCuHiap9PJFHa+BRtLjr1dZg==
+	t=1797595148;
+	b=rXqbETlHZ10wT2HTltW1P6Cb6P/tM+IMWGEATNpi2cinPMLhew+Iu91t3X6wTZtUmyi5
+	 /V6KVcESVERcNEnIzWyHwbeJ8FKZYcZ/4forjrQVOn+OWECHSWQs2eMwK9vpwLQMKH6ge
+	 YjMlsX0SfUOxK8AV8FzpnJjqWDrWhE9lEytHPnphP3rD0w1lbAByoYyrgZRbXP1z116Ye
+	 fCkmv4QWeThmgCXx1PHWVruiYC889oHEqcTT2W/hSwQlqycBwnv9YUauscg4dbPG1h26L
+	 gpQnv3Eu9h4eUKEWshfYLUUn4ZV8viT84TfQ1rXl9LKlvW0mtdC+2Sr3lJv+eaJj/XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595136;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=UCAyYn6Ia22vN+mqwwevqm88xuZs6AkPCNa7YOEAgnE=;
-	b=YMSzv09ITQC4vstdZijIuQHTMBqPGDAbkOc2KRY+QgJR7lRVkqDh8m5X4mP2R8dmTfGj
-	 NMK8lNSKAB7j3QNEBTs0mjTVDB0xMp/sGRw+EFE3Y91h6dqN03gcywq93w93VtCDmVIv3
-	 fQsR241SrPQPrSHfHG0WYTCAlAB5eyoe/Hc9/4LvKXslbRSIIEdWbYz/S0kXA+zY7d25u
-	 kNS6dzI9m4InBguQLTknXBHnYeYBVCDFTUV6GwNMUsEF8+Ja3XVtLRg/wsoBdU/bh6vuR
-	 cHyT6rqsqjGt4ekBgVaRAAuKrLZiCQOqQj13+vtGITIemY0euLIj9Llkjn+GkEmOXNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595148;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2JecxgIMROBb0XkNYMvFTvfEePcycJpAzSEpbw+73eI=;
+	b=OC6XDMhPQCEVBR8/fkVCVsSqQFFStBsfktHJDLeF796i6yJZSw7cvc6eh5t4VSHfgWV3
+	 kVXldqY0LLO51VRUiMwIssASgGfphOjJfRhvkGv+qZgaIh4itbuRGKeQQdxzZD//2J7K2
+	 FEXud8JzL/GHOZrVfKIyuANO+s5q2x9s3qU3E5Lk3EdUr+5UJOotZuNNqnBwTsjef7oW2
+	 AriXUXbb/p5xlCupCJzRZD66m10Cutks0GLPDfgRO5AbCO4LlmDFu1VovXg7xtlStBFW0
+	 6O8Jy14jHef/y3dxOUjfC7RZy6Ipf7UOCaf6DR59hFxCBiMfA3Ak2TVuj9m3yoyqMXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jJVimPP4;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="cdc6c5s/";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE110606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE110606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0CB58606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CB58606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jJVimPP4
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cdc6c5s/
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 900F316F3
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:58:52 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 09BC63F632
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:58:54 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B6468143D;
+	Fri, 18 Dec 2026 03:59:04 -0800 (PST)
+Received: from e134344.cambridge.arm.com (e134344.arm.com [10.2.212.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id AB7D23F632;
+	Fri, 18 Dec 2026 03:59:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797595135; bh=7eTtgnUnnvb/VdYzYyR/3epzB1OGgmBaBKXPvLzChnU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=jJVimPP4kugSFMQs40cEcdjZ+F7MlMLnSy6cV0En2PkdV36x+IltIR7wilth86qoN
-	 8myGPzHQ2qeCZopooHPDPmK01GGFstFMv050gJOBxzNq2bnEah8eK8G055CiEnSmUw
-	 j762AOyXiAkBeCs8FjSE4j25hCuaMPTSxvgVn1J4=
-Date: Fri, 18 Dec 2026 11:58:34 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
-	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
-	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
-	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
-Subject: Re: [PATCH v6 5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
-Message-ID: <ayUf6gUYQ3f6jLoq@e142607>
-References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
- <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
+	t=1797595147; bh=L293haUQywL65znIyTiX5bhVWHCOCVqPwOQU7qFgPIM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=cdc6c5s/WSPGjod3sfwWRw4WSVwREY5aok/gMqsVFmdIdyOLOXa69/gqJSpW54mp6
+	 MiIkzR7URISBx8d4NimgOTeVXJXBG7xpkVaHc2s6ynuJyskpJDAmy6M4hqFYZFrAJq
+	 J2Xm/P4nZ1lhCOhRl2W97fpfIoQy3GVJfXwNi2t8=
+From: Ben Horgan <ben.horgan@arm.com>
+To: ben.horgan@arm.com
+Cc: tony.luck@intel.com,
+	reinette.chatre@intel.com,
+	x86@kernel.org,
+	Dave.Martin@arm.com,
+	james.morse@arm.com,
+	babu.moger@amd.com,
+	fustini@kernel.org,
+	fenghuay@nvidia.com,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH 0/2] arm,x86,fs/resctrl: Fix out of bounds access when using MPAM, CDP and mbm cntrs
+Date: Fri, 18 Dec 2026 11:58:53 +0000
+Message-ID: <20261218115855.2962497-1-ben.horgan@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,85 +66,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
 
-On Fri, Dec 18, 2026 at 07:32:45PM +0800, Cunyuan Liu wrote:
-> Add the Sky1 Mali GPU node with its registers, interrupts, clocks,
-> external reset and GPU power domain.
-> 
-> Keep the node disabled in the SoC file and enable it on Orion O6.
-> 
-> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Yet another problem caused by MPAM's emulation of CDP.  This time
+related to the number of mbm cntrs allocated. This is in a similar
+spirit to Jinjie's fs/resctrl: Fix some resctl bugs related to mpam [1].
 
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+The two patches belong together so I expect that it would be best for
+this to go via tip.
 
-Do you want me to include the patch if I push the rest of the series
-via drm-misc-next?
+The related sashiko bug[2] can't be hit as mbm_cntr_free_all() is not
+reachable from MPAM code.
 
+[1] https://lore.kernel.org/lkml/20261217080816.1253135-1-ruanjinjie@huawei.com/
+[2] https://sashiko.dev/#/bug/linux-c1dec21e-e8c9-4f9f-9d5c-8ce1a68cf9ee
 
-Best regards,
-Liviu
+Ben Horgan (2):
+  x86,fs/resctrl: Introduce resctrl_mon::max_num_mbm_cntrs
+  arm_mpam: resctrl: Configure resctrl_mon::max_num_mbm_cntrs
 
-> ---
->  arch/arm64/boot/dts/cix/sky1-orion-o6.dts |  4 ++++
->  arch/arm64/boot/dts/cix/sky1.dtsi         | 16 ++++++++++++++++
->  2 files changed, 20 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-> index e39c87774c12..853c9c6f202c 100644
-> --- a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-> +++ b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-> @@ -52,6 +52,10 @@ &fch_gpio3 {
->  	status = "okay";
->  };
->  
-> +&gpu {
-> +	status = "okay";
-> +};
-> +
->  &iomuxc {
->  	pinctrl-names = "default";
->  	pinctrl-0 = <&pinctrl_hog>;
-> diff --git a/arch/arm64/boot/dts/cix/sky1.dtsi b/arch/arm64/boot/dts/cix/sky1.dtsi
-> index 0a820f45feb9..d5d347964ad7 100644
-> --- a/arch/arm64/boot/dts/cix/sky1.dtsi
-> +++ b/arch/arm64/boot/dts/cix/sky1.dtsi
-> @@ -762,6 +762,22 @@ ppi_partition1: interrupt-partition-1 {
->  			};
->  		};
->  
-> +		gpu: gpu@15010000 {
-> +			compatible = "cix,sky1-mali", "arm,mali-valhall-csf";
-> +			reg = <0x0 0x15010000 0x0 0x480000>;
-> +			interrupts = <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
-> +			interrupt-names = "job", "mmu", "gpu";
-> +			clocks = <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
-> +				 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
-> +			clock-names = "core", "stacks";
-> +			resets = <&s5_syscon SKY1_GPU_RESET_N>;
-> +			power-domains = <&smc_devpd SKY1_PD_GPU>;
-> +
-> +			status = "disabled";
-> +		};
-> +
->  		s5_syscon: syscon@16000000 {
->  			compatible = "cix,sky1-s5-system-control", "syscon";
->  			reg = <0x0 0x16000000 0x0 0x1000>;
-> -- 
-> 2.53.0
-> 
+ arch/x86/kernel/cpu/resctrl/monitor.c | 1 +
+ drivers/resctrl/mpam_resctrl.c        | 6 ++++--
+ fs/resctrl/monitor.c                  | 2 +-
+ fs/resctrl/rdtgroup.c                 | 2 +-
+ include/linux/resctrl.h               | 2 ++
+ 5 files changed, 9 insertions(+), 4 deletions(-)
 
 -- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+2.43.0
+
