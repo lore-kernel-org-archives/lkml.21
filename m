@@ -1,120 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797563012;
-	b=irifjE21gQBeU7jrC3jURqhpomeZNvLwNeuSHpVXT4a2EIfiAJyoc+I7blLiQiPQ+aOq
-	 7RTv6BPY7Z/8vOKk5+kEVwY9gguI/psArDV0aDXM5TQ7if7wP3aSlgo0EnfFLLj5Qyvf9
-	 EUsqtrkL1tL6GQNkaTSxVn72f7DZxvxz5GIFIn44oDwYAmtqZaZV3/G1gDWJqx/QzMuev
-	 pSS3x/uPEVyRI7j8E2n47YoqOREqXPLXDEuq0xd74yPLkv2+deAqrqwoVc14lPvQRPynn
-	 UOgWeAclZRzzWvjP05eIDqGEEpUqqDtejfXiLydbaYp+fOBp8jJHOZSs/qFDk7Pg5tA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563012;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YB+k8d3bKz5PhC+eQPmVtQLOdP3EdpMdjCqk+ZOFmi0=;
-	b=afVJynS25w3W9WOdeuyEI3WMBOWY7ZR3IqNVdxxjdm2WoHc2/zolyNp3h9J3vn8O8+a/
-	 FrP7zMdOqy08olesUB3lcsPmNDDl8WeKqRkyvURQ8k8E7ZnVUrKmDrZVzIT0EramcYxmv
-	 n7VnheIInLTeYeRIPpI0X/YXHd4dCfneBCr/badov8P7frbASHIM9euOtEiBqRwOztTk2
-	 RqyP1MmDnPgXIWJ0jmwO7zkKNTFNAxsW+Bb+dp/8hx8kEsiMW+QlFr93J21v5hSbS7hio
-	 XLCYh6FOJGxY/DwwNYJO9Yn1foRBbNYNU+BlDCtWyE3GpqwfG1scIDXbIvpkEIEgn1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZujNfAT7;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mqHI4s1o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC3C606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:03:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCC3C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZujNfAT7;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mqHI4s1o
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797563010;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YB+k8d3bKz5PhC+eQPmVtQLOdP3EdpMdjCqk+ZOFmi0=;
-	b=ZujNfAT7eYDKD/fKDqxjsXH724H1hDz+80lb/baHgxiDbdKXZoRJHFvRXKAXPZiY73hPva
-	xQLN4FlS9RxeBArldBIQj6WAC1Fz4fLkDod2UhSGXnOaw1AAdJzucm6EeOYCzY96LmDb+V
-	iVXgNDMW/75nBr4IvOMhBIoz0Wk1LD4=
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com
- [209.85.222.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-518-xwUfdwjuNCicQbdQW7Hfvw-1; Fri, 18 Dec 2026 03:03:29 +0000
-X-MC-Unique: xwUfdwjuNCicQbdQW7Hfvw-1
-X-Mimecast-MFC-AGG-ID: xwUfdwjuNCicQbdQW7Hfvw_1797563009
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-9a18b54d56bso242871241.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:03:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797563009; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NwFJ4OJU9tUjIZFoXM8a1Ot6R/5CESHRNrnoiNKm9+EgvjEZrsTqHdIXr7mtFVLmVx
-         bmA0cw20a0h5QiIVeYjH7qVISkIcHBeQt8Gs5L/XoGhIM54DCiJvR6FE6sh5PorQhop8
-         YuylQxMUr5iSFMIgDst9zmTmLohrINQv0L3pidqDdiES8GejT7gHczOWCsQGscBgtSE0
-         ayHDued5oF+uHBDGx5+lYGj8fY1ywNz4L6w/FpGSrN1m4wB/xRSYX7Ah9gT2Mm22yKOP
-         2Ng361z8mj1p1m1yCr1Sq0iSMPJsYQmzNAZmfzGSEnGJzHuBo7p+wCm+x/dSNZoHdDHA
-         mawA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YB+k8d3bKz5PhC+eQPmVtQLOdP3EdpMdjCqk+ZOFmi0=;
-        fh=fBZ0ZTdWF3nkQiC79R6AVKyuacvvZKLC52z7jeOtsPU=;
-        b=sqZFWKOjBQAS12wZ5ZBFQ0SpsKtjOYNEmmswtL7RwwHK5Yieb1+nhEzI6Y67PnqNvU
-         2EoA6KvU9cAjVVVlghAAxUfKEcvnKiivS9urzrDTu11jYtuc+/jYvjev/V9RgOBSBBlD
-         i0U+kYK82g1JHDD5A97qlJ8XLarFo9/+ZdvrUUhj4U4kEz5frzndj13/j56IDF4N5eIT
-         0UqHecEN4PUck/9bZhdIphBuj9JicEZo3Hrv5yEfenaPzkVTBFgX5bo89i0vK3r3JGBh
-         iX/GQpF21m9X4RIdTHT2u54HcetpI6QMWYuTQy2x/2TxYjCYYO8XYjQu0I1t9jUXIIzH
-         zKng==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797563039;
+	b=uJztX7YUlq3H1ZeD86TdVZGpxy+CXZRhf7cSKLIrB4nua6552cNwhX6+bh42R2m2d9uq
+	 Pd3UCAWYrd2RUcqQY6zZNOWKQNIFJwfYsh0YW6KtRD8nz9YujhVc5KIJnSU5Q2n+slRdg
+	 cVoOVae6EaBXecEsd0cB1OHZPIPyagjZpM80IGA/LuQ9hWNHHFACPUolYqOl1fc5nzkoW
+	 AphGJQF+qd0O+vf3cfztFlMM/qIvRkhyGP/G8cz47UNW8f5DfzZAJJduoiaRI4efBCD7/
+	 /CNfGGKUUja9wLTi8WhssV3hVQ+YUTFp7+il34QM48sr2Se9RfKLUjd+9VIBpz1TYTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797563039;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Rlp3mVwach1RG1DV7AL96H2jKRzojSnoinYjgGDTZhI=;
+	b=q5UtY47HWY6h8Q1WGguReiYRn6asSOlOV3Xqc6FOaPjJaVdWz4UzzQ2YDVWap/aaarkt
+	 KNJK6T4Y0gEAFoBfs4P9zdi7CvkOHFbLYxZtF+aF13O94WC1rQC1j4RyuC1u2L0Rv7v1h
+	 O6qFUTG261sM+2UGPGYPkZdatWqqPV9i9krr5YorRVOLqv+3PAjJ4MvwVSbQIQvH6wAgA
+	 eMa6YcmBogL3jPeYCWhaPRIZERpl20mnWyOpwxGIkEUBq9K0fzmZ7awh2PwLZh3agJJbc
+	 rs8Txp8zV1OuLcxyIZP2akCV+pLN4/rQ0ekS+LB31gFtfeg/iDEG6KH535rCwAWiv9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D35F606A689;
+	Fri, 18 Dec 2026 03:03:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D35F606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797563009; x=1798167809; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YB+k8d3bKz5PhC+eQPmVtQLOdP3EdpMdjCqk+ZOFmi0=;
-        b=mqHI4s1oxPkt68YNlm8GiomYOPGnEg7h/xXCpSnzSgHPyp5Uo4H3qGXmA8BEEDI/kA
-         oniEi2vZRqGy+RUXBAlhIDv6GU9ks8Q874yEZta8nBXQK1Ug03N91SPbUBK9cRImLmeQ
-         CXmmSlzMyVoEiDs58cF02y585z03dSSeYfFMlrzkLQnf7QdsrxWrim1aAvzvYpy9CcJX
-         2E9HKWpQ0jGDOXWFGQC2+6vZBxSboYThS9klrSUERKzzFJkJ0TlEKg9DtmtozSWjm9V/
-         31M3FZHdO12kQ86cYw0dIacijHfIfZNFnt7mb+/3f7pPycp54IYim1GAB/PHDX5CTXy9
-         b8lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797563009; x=1798167809;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YB+k8d3bKz5PhC+eQPmVtQLOdP3EdpMdjCqk+ZOFmi0=;
-        b=PSAhsFNE8bY+s/kR8edjoIpcqUNxfl01VdmtOvLkBc1cv4UyavY2ue2aHgR88oUtRO
-         LkiEtWQtIImeD1/2+uJhxR96xYwhezIJI1qLCFcnUei5lkzuHIVncQZ/DdbOEvnUlcz1
-         FjJaWi8gD9KEvmCYKIu20BucO9Mg4LGyM5dnzS3Cs2lzWSKQTNL6NsM703crVUM8HanG
-         J74ARSBi74+lWNPsDgqxPSK7xpALmYf/h00YMH8IcwjHF6xyhuLe9QzIF4V9tOoZxTCl
-         2uK5n4F5e3qRcYDTrbOMua7mzHf7xUvHVninnL8v+fOLjdLdOAgfeqWUF2rRrASbTa8S
-         G76Q==
-X-Forwarded-Encrypted: i=1; AL+hErEPTh6RAjCQJoXwd87Khok8k2s2mpOSy1r7oZGqxlnYj1zHPKsebt+Iqc8bqcW+kIa+3ylUqWKbZSji1vg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECqRxQpJWOgZKjH06dbpIWqD+M9YMfpA9uVhbdrhQKm6xh3Irz
-	EFDtEuHxnivYzNBljzQARW8+fFrxfTHbNRryP9J0A8AUWwSatH/wGHqufoEWVUsYyoU/8Wr7uj9
-	cbHU9Yg7/IoKA3O4q/pDvcrl3ZRfHqJcZsshuwMJVS3yX92MROcMylfrgve0Tpod5Xz4QTW/DUn
-	jCTiaio3L2U5OjukKk9R+ijNyITWQcYRZixaHqRfQM
-X-Gm-Gg: AZFdTZfpMbZPn0AZPQ3HMK+dqYnD0EJmw7G/+oK6iG5qRdmXu7yGI4S4Gg8hWuoviLY
-	g10BYUQ8hpluW6hm4vJ/7i8IGQytKLGsn36vp37iWPsjkBe1v3wfsuqoXlq+5MI5mYpPwwTxeYV
-	t5m5t93HkQYpCFsLjcPL37Wp6eHc9fBMY2arNg/qMZ0TOIttfcsM7BVZrGp8u4FbpcZAE=
-X-Received: by 2002:a05:6122:3407:b0:5f1:9b67:9115 with SMTP id 71dfb90a1353d-5f1bfb8b060mr1720606e0c.20.1797563008622;
-        Thu, 17 Dec 2026 19:03:28 -0800 (PST)
-X-Received: by 2002:a05:6122:3407:b0:5f1:9b67:9115 with SMTP id
- 71dfb90a1353d-5f1bfb8b060mr1720601e0c.20.1797563008149; Thu, 17 Dec 2026
- 19:03:28 -0800 (PST)
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Rlp3mVwach
+	1RG1DV7AL96H2jKRzojSnoinYjgGDTZhI=; b=x5w1db17b8BD6/dCgZrThXUWKw
+	JJN9puHZwBUML7WmNsUWf4QUY5hc8L2E/0wViQ/htj7E3qQBil+ewhwKr90gly3G
+	dg5i9WGoPHHqspNgPZzVd2zFwKK+VcJKfnLJhC3kZkXccgUemNxJ3apdv2GcMebc
+	cMG955dSTZHYaoZks=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkA2PTKOoiRrL0AHAA--.14190S2;
+	Fri, 18 Dec 2026 11:03:42 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Florian Tobias Schandinat <FlorianSchandinat@gmx.de>,
+	Helge Deller <deller@gmx.de>
+Cc: linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH] fbdev: viafb: fix slab-out-of-bounds read in hw_bitblt_{1,2}()
+Date: Fri, 18 Dec 2026 11:03:41 +0800
+Message-Id: <20261218030341.198853-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,111 +58,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796981894.git.yu.c.chen@intel.com>
-In-Reply-To: <cover.1796981894.git.yu.c.chen@intel.com>
-From: Jirka Hladky <jhladky@redhat.com>
-Date: Fri, 18 Dec 2026 04:03:16 +0100
-X-Gm-Features: Aa3M54pYDtpZoVHauR_PyJNS8jkbWaCe5WN3_k7dxFq0jhlhYxae4dGE8n4DyDk
-Message-ID: <CAE4VaGCDoY8fU74NnPT=Wf-BkA7FiSUA=YRAgS1g_ssweWWLuA@mail.gmail.com>
-Subject: Re: [PATCH 0/6] sched/cache: Fixes for Cache-Aware Scheduling scan
- and footprint
-To: Chen Yu <yu.c.chen@intel.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Tim Chen <tim.c.chen@linux.intel.com>, Juri Lelli <juri.lelli@redhat.com>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, linux-kernel@vger.kernel.org, 
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>, Jemmy Wong <jemmywong512@gmail.com>, 
-	Phil Auld <pauld@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkA2PTKOoiRrL0AHAA--.14190S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGF4xKw1UWr4kCF18Gr45Wrg_yoWrCrWrpF
+	17KFWFkw1YyF1xWrs8Ka1vyr4Fya1fZFy2kF9akryF9F4fCF1furWjkFWUu34xG34Ivr1x
+	X34DC3y0gFWDWr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9ab7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGw
+	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8GwCF04k20xvY0x0EwIxGrwCFx2IqxV
+	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
+	6r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
+	WUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG
+	6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_Gr
+	UvcSsGvfC2KfnxnUUI43ZEXa7IU0wqXPUUUUU==
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgULBWsj9+FcJAAAsv
 
-Hi Chen Yu,
+In hw_bitblt_1() and hw_bitblt_2(), the byte count streamed from src_mem
+to VIA_MMIO_BLTBASE is computed as:
 
-On Fri, Dec 11, 2026 at 6:18=E2=80=AFPM Chen Yu <yu.c.chen@intel.com> wrote=
-:
->
-> This patch set is a series of fixes for the recently reported issue
-> with Cache-Aware Scheduling. It includes one active-thread calculation
-> fix and two memory-footprint fixes.
->
-> 1. Fix the scan of active threads in task_cache_work() (patch 1).
->
->    This fix greatly reduces the run-to-run variance when the number of
->    threads equals the number of CPUs in a LLC. Tested on an Intel server
->    with multiple LLCs, hackbench -g 1 --threads --pipe -s 100 -f 20, run
->    time normalized to the mean of the patched runs(the CoV has been
->    reduced a lot):
->
->                   before                    after
->      long run     0.96x - 9.35x (CoV 70%)   0.98x - 1.03x (CoV 3%)
->      short run    1.00x - 1.54x (CoV 16%)   0.95x - 1.03x (CoV 3%)
->
-> 2. Fix the footprint missing on exec reported by Jemmy Wong (patch 4).
->
-> 3. Fix the footprint calculation issue reported by Jirka Hladky when
->    running the NAS workload (patch 5 and patch 6).
->
-> Patch 2 and patch 3 prepare the footprint for these fixes and for the
-> prctl-based Cache-Aware Scheduling: the footprint shared by all threads
-> of the process is made atomic, and it is written once per NUMA
-> placement to keep the contention low. Although the footprint becomes atom=
-ic,
-> it is not written often. A task updates it from task_numa_placement() onl=
-y
-> after the NUMA scanner has finished a full sweep of the VMAs, so the writ=
-e
-> rate is bounded by both the NUMA balancing scan interval and the sweep ti=
-me.
-> Hackbench/redis tests on Intel servers with 4 LLCs per NUMA node show no
-> noticeable difference with/without atomic patch applied.
->
-> The patch series is applied on top of sched/core, based on commit
-> 5be296f11133 ("sched/numa: Only pick a fair task as a swap partner").
->
-> Thanks in advance for any comments, reviews, and testing of these patches=
-.
->
-> Chen Yu (2):
->   sched/cache: Make the cache group footprint atomic
->   sched/cache: Update the cache group footprint once per NUMA placement
->
-> Hang Zhengyang (1):
->   sched/cache: Update nr_running_avg before testing it in
->     task_cache_work()
->
-> Jemmy Wong (1):
->   sched/cache: Remove the task's footprint from the old group on exec
->
-> Tim Chen (2):
->   sched/cache: Account hint faults to the footprint as they arrive
->   sched/cache: Use the RSS as the footprint floor until the second NUMA
->     sweep
->
->  include/linux/sched.h |  16 ++-
->  kernel/sched/fair.c   | 252 ++++++++++++++++++++++++++++++++----------
->  2 files changed, 210 insertions(+), 58 deletions(-)
->
->
-> base-commit: 5be296f11133622dccca142e3261bffe19db1603
-> --
-> 2.25.1
->
->
+  tmp = (width * height * (op == VIA_BITBLT_MONO ? 1 : (dst_bpp >> 3)) +
+         3) >> 2;
 
-Tested on four x86 hosts (Xeon 8558 2S, Xeon 6740P 2S, Xeon 6960E+ 2S
-with Clearwater Forest E-cores, EPYC 9754 1S), comparing 7.4-rc6
-based kernels with and without the series, CAS on vs off on the same
-boot, 8 runs each. The NAS MG class C regressions with CAS on (up to
-67% slower without the series) are gone on all four hosts. MG class D
-with 16 threads improves clearly; whether a small residual remains is
-not settled yet. Also tested on a POWER9 IC922 as a RHEL 9 backport
-together with Shrikanth's cacheinfo series. Details are in the 6/6
-thread.
+For VIA_BITBLT_MONO (image->depth == 1), pixels are 1 bit each, not
+1 byte, with each scanline padded to a byte boundary
+(DIV_ROUND_UP(width, 8) bytes, as viafb uses the default scan_align of 1).
+Multiplying width * height by 1 therefore overestimates the source bitmap
+size by up to a factor of 8.  When fbcon draws text via bit_putcs() ->
+viafb_imageblit(), the loop reads past the 8192-byte info->pixmap.addr
+slab buffer:
 
-Tested-by: Jirka Hladky <jhladky@redhat.com>
+  BUG: KASAN: slab-out-of-bounds in hw_bitblt_1+0x750/0x760
+  Read of size 4 at addr ffff888102fa6000
+  Call Trace:
+   hw_bitblt_1 drivers/video/fbdev/via/accel.c:167 [viafb]
+   viafb_imageblit drivers/video/fbdev/via/viafbdev.c:750 [viafb]
+   bit_putcs_unaligned drivers/video/fbdev/core/bitblit.c:145
+   bit_putcs drivers/video/fbdev/core/bitblit.c:211
 
-Thanks,
-Jirka Hladky
-Red Hat
+In addition, because viafb leaves info->pixmap.buf_align at 1, src_mem
+need not be 4-byte aligned or padded to a 4-byte multiple at the end, so
+reading the final partial word as a full u32 can still read 1-3 bytes
+past the buffer end.
+
+Add a shared viafb_write_blt_data() helper for both hw_bitblt_1() and
+hw_bitblt_2() that calculates the exact byte size (DIV_ROUND_UP(width, 8)
+* height for VIA_BITBLT_MONO) and copies both full dwords and any trailing
+1-3 bytes safely with memcpy() into a zero-initialized u32 before calling
+writel().
+
+Found with syzkaller in QEMU.  Compile-tested on x86-64 with W=1; not
+runtime-tested on physical VIA hardware.
+
+Fixes: c3e256738431 ("viafb: 2D engine rewrite")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+---
+ drivers/video/fbdev/via/accel.c | 42 +++++++++++++++++++++++----------
+ 1 file changed, 30 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/video/fbdev/via/accel.c b/drivers/video/fbdev/via/accel.c
+index 1e04026f0..10ad915a0 100644
+--- a/drivers/video/fbdev/via/accel.c
++++ b/drivers/video/fbdev/via/accel.c
+@@ -36,12 +36,38 @@ static int viafb_set_bpp(void __iomem *engine, u8 bpp)
+ }
+ 
+ 
++static void viafb_write_blt_data(void __iomem *engine, const void *src_mem,
++				 u8 op, u32 width, u32 height, u8 dst_bpp)
++{
++	const u8 *src = src_mem;
++	u32 size, i;
++
++	if (op == VIA_BITBLT_MONO)
++		size = DIV_ROUND_UP(width, 8) * height;
++	else
++		size = width * height * (dst_bpp >> 3);
++
++	for (i = 0; i < size / 4; i++) {
++		u32 val;
++
++		memcpy(&val, src + i * 4, sizeof(val));
++		writel(val, engine + VIA_MMIO_BLTBASE);
++	}
++
++	if (size & 3) {
++		u32 tail = 0;
++
++		memcpy(&tail, src + (size & ~3U), size & 3);
++		writel(tail, engine + VIA_MMIO_BLTBASE);
++	}
++}
++
+ static int hw_bitblt_1(void __iomem *engine, u8 op, u32 width, u32 height,
+ 	u8 dst_bpp, u32 dst_addr, u32 dst_pitch, u32 dst_x, u32 dst_y,
+ 	u32 *src_mem, u32 src_addr, u32 src_pitch, u32 src_x, u32 src_y,
+ 	u32 fg_color, u32 bg_color, u8 fill_rop)
+ {
+-	u32 ge_cmd = 0, tmp, i;
++	u32 ge_cmd = 0, tmp;
+ 	int ret;
+ 
+ 	if (!op || op > 3) {
+@@ -160,11 +186,7 @@ static int hw_bitblt_1(void __iomem *engine, u8 op, u32 width, u32 height,
+ 	if (op == VIA_BITBLT_FILL || !src_mem)
+ 		return 0;
+ 
+-	tmp = (width * height * (op == VIA_BITBLT_MONO ? 1 : (dst_bpp >> 3)) +
+-		3) >> 2;
+-
+-	for (i = 0; i < tmp; i++)
+-		writel(src_mem[i], engine + VIA_MMIO_BLTBASE);
++	viafb_write_blt_data(engine, src_mem, op, width, height, dst_bpp);
+ 
+ 	return 0;
+ }
+@@ -174,7 +196,7 @@ static int hw_bitblt_2(void __iomem *engine, u8 op, u32 width, u32 height,
+ 	u32 *src_mem, u32 src_addr, u32 src_pitch, u32 src_x, u32 src_y,
+ 	u32 fg_color, u32 bg_color, u8 fill_rop)
+ {
+-	u32 ge_cmd = 0, tmp, i;
++	u32 ge_cmd = 0, tmp;
+ 	int ret;
+ 
+ 	if (!op || op > 3) {
+@@ -292,11 +314,7 @@ static int hw_bitblt_2(void __iomem *engine, u8 op, u32 width, u32 height,
+ 	if (op == VIA_BITBLT_FILL || !src_mem)
+ 		return 0;
+ 
+-	tmp = (width * height * (op == VIA_BITBLT_MONO ? 1 : (dst_bpp >> 3)) +
+-		3) >> 2;
+-
+-	for (i = 0; i < tmp; i++)
+-		writel(src_mem[i], engine + VIA_MMIO_BLTBASE);
++	viafb_write_blt_data(engine, src_mem, op, width, height, dst_bpp);
+ 
+ 	return 0;
+ }
+-- 
+2.34.1
+
