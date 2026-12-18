@@ -1,84 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601551;
-	b=ozAqFsSTRpFqIZX5q4Fc3I6FraHHjc1xvTdMgsDNpmV03s1jj/kcdnuepc0tRBH3SGzv
-	 hTiCt4f6foHTvQrasEn5I+xSUn3WHxaMwAqcAH2pHhgTws7HHNAEqNhA//UXKVLRkQY0Z
-	 V9jZHDPRjGZYJPFl7eMYG88azw8RlXMQj8iAAnI4pbyzT20qdF/L/FPQGXbgkx3wnbTAV
-	 yxA9sxuCXpBSVqrEA3kF1PcWZurO2aA6cdIjIuhtSJNKkRDXeX3sshyDh65++vhkpeJIn
-	 WdEn1SYe0rsd41FPB9HmcbhxqRGdK9jGGMbgrp94vN7lBUBWtnSx7n4X7y++DlDLm2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601551;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=35E48EyAgYdnWyz7NtGaS5EM+Rdm4+OKDB39w9oqaqk=;
-	b=wTM/xy5QFsw1qYLt7cN7Dv7sFdpHxUh2ItewTYak3XFSKuikU8kDyWp0AtiyxKcc83g6
-	 KT1z1vBcRmkNRdmCrqcYNQq4uWufdDQ2DG4YmzTvvddQz7HooZIDLRPyw+43jLDSEtMVv
-	 6cGDU1EvLPMHvU/77AuxIGjOlosN/lHN4jEwcjC1BOUvCEhwoTBXr4MmAH9CjvOthn9wa
-	 eCC/3uUTN92INQzXMRe+uDfctOrc6iz2KYdCAwJjEO3jbGHAsOitf0dYvjFkk58ijechT
-	 D+Li9KCtP4TjjIz2pVPWNFfOzOcRT02EbgOHxBb/4e95sFQD/ZxXNkJ3w4P6OtXIygw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ltCqisZ+;
-	arc=none smtp.remote-ip=44.245.243.92
-Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797601678;
+	b=ntukoE2OScGE4NrrmaZcpib1XrZEqgnBJ3BdgcEbaTSB6MgM56SHYNObC/rLX6Ku6Fh5
+	 lVKY7u3BN1X00jHu8yD7JlAVDKJoU7L13WMwZFku8nDD8d3upZu32BhA76Dmc7oOPk2eU
+	 1NTGPnPqTphJXAOrCEhs5zTPzxIIsd+JQ2Z6/DaErINz23jWVQjaBCuAK3Crqhrcu2Yb2
+	 1R2zgpqKSvksTUZXoMdhNaBmmDIoeRc/b0wHahTbTvSYyFEv4rfg5TdTXr9KYkcyjIfjR
+	 F/ZTLv6/5Ohn4lj3s1gPS63k+//bk6zuqW8soEEVQ1EQYuwEPwXMeaqdtpvTaa0RicQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601678;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=GzmOyLAJ0oo4rsEpTO8NVMINPEIsizTHd9r6L6t09B8=;
+	b=xB5/1bszIyDBzyKjK66hZcP+w6tOLjmGuLj963kDK9b2T213Di73RAWdh2sO46KjKPBP
+	 1AVfq1mbtwHHPgsL5YJp9gL1Q2dQNAWHnR/R4kG4fzpiaraOrfiim8OEqVGfItAN21ps5
+	 384HmwSeX+x2fjR0cdPDMzXCbNtKLWcVhokiayxKTxkCzVgIlQc7PT5ap0d6rtRXmoQ/n
+	 Bq/PVtbemgU6gBENLNkkQ0h03CFk2p5gw+V9SZ7z0xw7QcQxFILULuyRaw22+1mS3Obq4
+	 OLhYW57eViZesoOew4SM8ZKnRSJbREKBemq/O7d3lBneoayvYlFS2hv/daKL+xa77Mw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XTu/AxG5";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBFF606A32D;
-	Fri, 18 Dec 2026 13:45:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBFF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDF8606A32D;
+	Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ltCqisZ+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797601551; x=1829137551;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=35E48EyAgYdnWyz7NtGaS5EM+Rdm4+OKDB39w9oqaqk=;
-  b=ltCqisZ+Yol/tHgjdpTLOPlIcTJ52aGxRkk8KzVgfdGg2roFIzWR2uLB
-   10naMnHJ/x2O/dUJC/OFgJh+MqzvxoULTrEmz7hUF670WRwAjA0yN36m1
-   Qq5I8m0Mw2i+1pigvByTbrz8LgZSF7ca2i3BhFbV1K2Tuv+gxgJ6bA9EB
-   i4+428e+b9rvpFE2TFPCO6/yBNLyqedhzmFkPtWDlYdh+BWrwzdIOAjGy
-   tc9hK1ReAAYiYAL5E3yPIwMY/EqVEeE4k5fRbIram6v2OZvRBwLrRIbpT
-   /bMEkht6BeTtAn8PGhNCxvJreB4zgWYfcBQONTA+rYtgclbdUo1hI1IsR
-   g==;
-X-CSE-ConnectionGUID: 7wtU5S/iTxSgXmUMKkM2Sg==
-X-CSE-MsgGUID: m1Mf1mT4TJmWYagsW66i+g==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="36887594"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:45:48 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:17531]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.51.75:2525] with esmtp (Farcaster)
- id 64931a0f-5a8a-407e-b75e-a1c5fb6dab11; Fri, 18 Dec 2026 13:45:48 +0000 (UTC)
-X-Farcaster-Flow-ID: 64931a0f-5a8a-407e-b75e-a1c5fb6dab11
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Fri, 18 Dec 2026 13:45:48 +0000
-Received: from dev-dsk-sieberf-metal-1a-7543e84d.eu-west-1.amazon.com
- (172.19.116.227) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Fri, 18 Dec 2026
- 13:45:46 +0000
-From: Fernand Sieber <sieberf@amazon.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-CC: Lukas Wunner <lukas@wunner.de>, =?UTF-8?q?Ilpo=20J=C3=A4rvinen?=
-	<ilpo.jarvinen@linux.intel.com>, Shuai Xue <xueshuai@linux.alibaba.com>,
-	Priyank Rathod <rathodpriyank@google.com>, <linux-pci@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, "Hendrik
- Borghorst" <hborghor@amazon.de>, Fernand Sieber <sieberf@amazon.com>
-Subject: [PATCH v2 2/2] PCI: pciehp: Remove devices below a slot whose power control reads off
-Date: Fri, 18 Dec 2026 15:45:01 +0200
-Message-ID: <20261218134501.3198-3-sieberf@amazon.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218134501.3198-1-sieberf@amazon.com>
-References: <20261218134501.3198-1-sieberf@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTu/AxG5
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797601678;
+	b=w/NP00FhOY+7u0wOwXGbqrzojgAMWdYPkrOcFPwMg9/zUAZwULYBjS9K/RBAF6TFiQs+
+	 VD9FWV9l3d7BZUnRpuz9RM5rQl4mui+tuBSElqYCxzuxN4zfQqxZZhwtpVpG5T+pcz928
+	 VcWfz6e2KwEmauCaquOlNBw26o82Apmy69h7bS82Wi65WXTujkmNzIrHi2RwCLGgI8EqT
+	 RbsmFkMRgfZDKf5oAT4fplFLoRDFiUS/IWkw+3Xc8VUAp9X+wMJiC4zjxMaIXm9WvZomv
+	 yIumAx2nAicOoduUGw2ykPQDuXYwQCmkaA6aqvuluLlHHy36pppD4WqLYtj7CPCg7uA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797601678;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=GzmOyLAJ0oo4rsEpTO8NVMINPEIsizTHd9r6L6t09B8=;
+	b=eMNk9q5y71V3p5K0cuVmO3Yv8rngcD9wDho9fDyZJA1ski6nuLpEinPMZA6Lj1cbphoS
+	 xwZ624wsjcBKDqPPeA+IimJ+Gy9NJFiqeWZqecuDWiyFvgz36rYoEbAm7dce9ki050drw
+	 +3Uev62GMoQtuCOfQRpL5Z3w6xqxZhmNLFxwzB+BQBTj8slVZ66F3kx6BbSklrRzRj9Bt
+	 nR/8BlBUui6yZ3eqW0b+xwz3mSV7ewCbSH6+KixKIJm7wSIk155tvH+UIe/Zs2YyMT6bd
+	 Wam3viZlrqCjoWg3KBzvHGG29QtTsaPQFlITPOCnqI9J8Frw+JywYlwI6hW5WjhnW8w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9DB8E1F000DD;
+	Fri, 18 Dec 2026 13:47:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797601678;
+	bh=GzmOyLAJ0oo4rsEpTO8NVMINPEIsizTHd9r6L6t09B8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=XTu/AxG5jAKjtIdGgqRMhg2s8w8iPM/541D6YlCYjcWzKziIXSnL6GWHO0EvMzhu0
+	 kSO+fqeVyNYaJ+9anL7Yjqq2CIEO/VfFmoLp7/CtTtErR88oBGcpzNo8ejUu2txu6e
+	 BS4xDsYnDRzJdOsRqQUWdj9CbEpHhPqGqOS3Xq4PErP+LGW4AUEKq4MafH2zYBeITh
+	 lsI0egKzQsjD0c1Xiqv+WPV1JNf+OU3DDMQF2rOIFUv2iNabiNHemq5G3KKw6KspgX
+	 tVFOWC0yPKjExWMZdBch+EGMYkmmv2xPAXQ1ITA3U3bo9nkq7PaIKAc/CyR5G/c55h
+	 h+cHfcznvw68g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EB33A55307;
+	Fri, 18 Dec 2026 13:47:56 +0000 (UTC)
+From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
+Subject: [PATCH 00/20] (no cover subject)
+Date: Fri, 18 Dec 2026 13:47:51 +0000
+Message-Id: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,73 +83,169 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIc5JWsC/yXMQQqDMBBG4avIrB1oEijSq5Qu2uS3jmgMmSqCe
+ HdjXX6L9zZSZIHSo9ooYxGVKRaYuiLfveMXLKGY7M3ejTUNj9Ap8pJmTpIwSAS7JiA4671xjkq
+ YMlpZ/9Pn67LOnx7+d55o3w+aB3zedgAAAA==
+X-Change-ID: 20261218-meson-vpu-pipeline-38ded32cc133
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=5741;
+ i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
+ bh=k6Q00ULYotd9h5Sf1PzzTO7E9Sg6+j7LKiSBqoZJ/CU=;
+ b=DCbaY9mmg3q2f8yjEA28WdfU08u9GtNetS5o+cGJSLiYXAQLBR4heUl1VhdnqJzSNrt5txRYv
+ ujDbikJcIXHCF5t2VStMAwfqGEu9GcrcJJZFgKcXk0eskPGOatren/a
+X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
+ pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
+X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
+ auth_id=1920
+X-Original-From: Ao Xu <ao.xu@amlogic.com>
+Reply-To: ao.xu@amlogic.com
 
-__pciehp_disable_slot() returns early when Power Controller Control
-reads off, on the assumption that nothing is enumerated below a slot
-without power.  Power Controller Control only reflects the last value
-written, so the assumption fails when the platform hands over a
-populated slot with it set to off.  A removal request, whether from the
-Attention Button, sysfs or a presence or link change, then logs
-"Already disabled" and leaves the devices bound, and
-pciehp_disable_slot() still moves the slot to OFF_STATE.  The driver
-keeps a device that may be gone, and I/O to it doesn't complete.
+This series refactors the Amlogic Meson DRM driver to introduce a
+block-based VPU pipeline framework.
 
-Skip the early return while devices are enumerated below the slot, and
-remove them as for a slot that reads powered on.  The same applies to a
-port that no longer responds, whose Slot Control reads all ones, which
-decodes as power off.
+The existing driver handles VPU hardware configuration across several
+large source files, including meson_plane.c, meson_overlay.c,
+meson_viu.c and meson_vpp.c. Hardware-specific operations and SoC
+variations are spread across these files, making the driver increasingly
+difficult to maintain and extend to newer SoCs.
 
-Link: https://lore.kernel.org/all/20261217131140.84093-1-sieberf@amazon.com/
-Signed-off-by: Fernand Sieber <sieberf@amazon.com>
+The goal of this series is to separate hardware block implementations
+from pipeline management and SoC-specific hardware descriptions,
+while preserving the existing DRM atomic interfaces.
+
+Design overview
+
+The new framework introduces four main components:
+
+1. RDMA
+   The RDMA implementation is refactored to provide a more generic and
+   maintainable register update mechanism.
+
+   RDMA provides the register update mechanism used by the VPU pipeline
+   to synchronize hardware configuration changes with vblank.
+
+2. VPU blocks
+
+   Each hardware block is represented by a common descriptor and
+   operation interface.
+
+   Individual blocks implement their own initialization, atomic
+   checking, configuration, enable and disable operations.
+
+   The initial implementation covers OSD MIF, OSD AFBC, OSD scaler,
+   OSD blend, Video MIF, Video AFBC, Video scaler and VPP
+   preblend/postblend.
+
+3. VPU pipeline
+
+   A pipeline describes how hardware blocks are organized and
+   coordinated for a display pipeline.
+
+   The framework manages block initialization, pipeline state,
+   atomic checking and hardware updates.
+
+   Block configuration is performed according to the pipeline
+   topology, keeping the hardware programming sequence independent
+   of the DRM plane and CRTC implementations.
+
+4. SoC-specific descriptions
+
+   Hardware capabilities, register offsets and pipeline topology
+   are described through SoC-specific data structures.
+
+   This separates SoC variations from common block implementations
+   and provides a foundation for supporting additional Meson SoCs.
+
+DRM integration
+
+The final patches integrate the framework into the existing DRM driver.
+
+Plane atomic operations populate the pipeline state with framebuffer,
+source/destination geometry and blending information.
+
+The CRTC manages the pipeline state through its atomic state lifecycle
+and triggers pipeline atomic checking and hardware updates during
+atomic commits.
+
+The legacy plane and overlay hardware programming paths are replaced
+by the corresponding VPU block implementations.
+
+This refactoring aims to improve code organization, reduce
+SoC-specific conditionals in common hardware paths and make future
+hardware extensions easier to maintain.
+
+Comments and suggestions are welcome.
+
+Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
- drivers/pci/hotplug/pciehp_ctrl.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+Ao Xu (20):
+      dt-bindings: display: meson-vpu: allow RDMA interrupt
+      drm/meson: Add RDMA channel management
+      drm/meson: Add RDMA register buffer management
+      drm/meson: Add RDMA channel hardware configuration
+      arm64: dts: amlogic: add RDMA interrupt to VPU nodes
+      drm/meson: introduce VPU block definitions
+      drm/meson: introduce VPU pipeline definitions
+      drm/meson: add common VPU block definitions
+      drm/meson: introduce VPU pipeline framework
+      drm/meson: add OSD MIF block
+      drm/meson: add OSD AFBC block
+      drm/meson: add OSD scaler block
+      drm/meson: add OSD blend block
+      drm/meson: add video MIF block
+      drm/meson: add video AFBC block
+      drm/meson: add video scaler block
+      drm/meson: add VPP blend blocks
+      drm/meson: describe SoC-specific VPU pipelines
+      drm/meson: integrate VPU pipeline with planes
+      drm/meson: integrate VPU pipeline with CRTC
 
-diff --git a/drivers/pci/hotplug/pciehp_ctrl.c b/drivers/pci/hotplug/pciehp_ctrl.c
-index 7805f697a02ce..566759f220476 100644
---- a/drivers/pci/hotplug/pciehp_ctrl.c
-+++ b/drivers/pci/hotplug/pciehp_ctrl.c
-@@ -360,14 +360,26 @@ static int pciehp_enable_slot(struct controller *ctrl)
- 
- static int __pciehp_disable_slot(struct controller *ctrl, bool safe_removal)
- {
-+	struct pci_bus *parent = ctrl->pcie->port->subordinate;
- 	u8 getstatus = 0;
-+	bool empty;
- 
- 	if (POWER_CTRL(ctrl)) {
- 		pciehp_get_power_status(ctrl, &getstatus);
- 		if (!getstatus) {
--			ctrl_info(ctrl, "Slot(%s): Already disabled\n",
--				  slot_name(ctrl));
--			return -EINVAL;
-+			/*
-+			 * Power Controller Control only reflects the last
-+			 * write, so devices may still be enumerated below a
-+			 * slot that reads off.  Remove them nonetheless.
-+			 */
-+			down_read(&pci_bus_sem);
-+			empty = list_empty(&parent->devices);
-+			up_read(&pci_bus_sem);
-+			if (empty) {
-+				ctrl_info(ctrl, "Slot(%s): Already disabled\n",
-+					  slot_name(ctrl));
-+				return -EINVAL;
-+			}
- 		}
- 	}
- 
--- 
-2.47.3
+ .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
+ drivers/gpu/drm/meson/Makefile                     |  10 +-
+ drivers/gpu/drm/meson/blocks/meson_block_common.h  | 240 +++++++
+ drivers/gpu/drm/meson/blocks/meson_osd_afbc.c      | 426 ++++++++++++
+ drivers/gpu/drm/meson/blocks/meson_osd_blend.c     |  87 +++
+ drivers/gpu/drm/meson/blocks/meson_osd_mif.c       | 265 ++++++++
+ drivers/gpu/drm/meson/blocks/meson_osd_scaler.c    | 254 +++++++
+ drivers/gpu/drm/meson/blocks/meson_video_afbc.c    | 177 +++++
+ drivers/gpu/drm/meson/blocks/meson_video_mif.c     | 233 +++++++
+ drivers/gpu/drm/meson/blocks/meson_video_scaler.c  | 324 +++++++++
+ drivers/gpu/drm/meson/blocks/meson_vpp_blend.c     | 143 ++++
+ drivers/gpu/drm/meson/meson_block.h                | 135 ++++
+ drivers/gpu/drm/meson/meson_crtc.c                 | 736 ++++----------------
+ drivers/gpu/drm/meson/meson_crtc.h                 |  12 +
+ drivers/gpu/drm/meson/meson_drv.c                  |  98 +--
+ drivers/gpu/drm/meson/meson_drv.h                  | 104 +--
+ drivers/gpu/drm/meson/meson_overlay.c              | 738 ++-------------------
+ drivers/gpu/drm/meson/meson_pipeline.c             | 315 +++++++++
+ drivers/gpu/drm/meson/meson_pipeline.h             | 113 ++++
+ drivers/gpu/drm/meson/meson_plane.c                | 458 +++----------
+ drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++
+ drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
+ drivers/gpu/drm/meson/meson_viu.c                  |  97 ---
+ drivers/gpu/drm/meson/meson_vpu_data.c             | 202 ++++++
+ 26 files changed, 3906 insertions(+), 1915 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261218-meson-vpu-pipeline-38ded32cc133
 
+Best regards,
+--  
+Ao Xu <ao.xu@amlogic.com>
 
-
-
-Amazon Development Centre (South Africa) (Proprietary) Limited
-29 Gogosoa Street, Observatory, Cape Town, Western Cape, 7925, South Africa
-Registration Number: 2004 / 034463 / 07
 
