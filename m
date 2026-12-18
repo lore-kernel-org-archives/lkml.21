@@ -1,75 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609389;
-	b=HoissqmRvlOIvZFPugrYRfLjCuQxRD6ObxZcr0gV72tMjKdVNhrz9thRFFAnMlaTNcwY
-	 uld1VFxmDJTYjNFHXwJbNVCLTyRwi/iu/ONmuROZ8/uhDuKWIm1nswc13v0pO0+FMebWr
-	 1YGXgu7rnEs6iHBGTynL11T/KZV1QtAJaLotgSRof7XEd9W2z1T0aGbCN3SnAhU5eARiU
-	 1p2PLjIrCpiG4CwNXWa5NQ40NOUvzD69jIqG3tMjp1V13df0iatXB4Pc3X+xdVs95vabU
-	 QD7Um8v4lATN6SZ+gO29zc8lRXS+vUdLQRT1DknXUz1uEcbc9sk+ZMFzQXmEOqA0ogg==
+	t=1797609410;
+	b=0JUHtJyTsdmAXNNJ4y0P6c2DzRrpmpujb/e/x7odElil8WDiMPEVKo/qMqmOSCpLjaOq
+	 PvFXmHAsZNgL3gFWXHczmtRqleIBu66j5qSZsr4vJb1COrTqdX6thmK+GgfvV0erzWD45
+	 x2cNXJ3StL5xi4/bEnX6Czse5V+AgtET3Lu7ME55MMZ/Mk65NatwKvHFWEH/zE7pXTEG8
+	 dzkZt42cPLN+7skfmzs+vNeqssxWDsLrKQNQ/JFPteEOeGFJDOCvOMtghq0Kp5+yshvUC
+	 iuAVIcMjlLYKwledxAHJWVzddDLQOU4o4JA0TfFPGOLefXegeru81DDbWV8TSL6Zm+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609389;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JBtakhQqRHfwDGdxPzek/MciKW7mmNeBQxTpAlGyNuM=;
-	b=dMXnluI9uFRgxm7Q1LHCRVUk/wPcs95dkEyLHGyZ3BZM3DOvYHPcxWVxt271myfO/sOL
-	 m7o8YGKpkSEKM8pjClMmt76hAzatyYRrHVelAq7Qf9N4nXVx+QpIpjmTUj7scBIGfvAY1
-	 t7vkm+VE2ZvWeMFq2BPjrCsLnL0JL8WY0NkV0XFXp9o67MhSKb4AfX1JyeVnVrJbkC0O4
-	 a1JKC9PZJZPrvj6rq6F4OB9i7MgHZey92R48GY0AcGrzMvKlUq1r4wPqahJStw8EiVbSi
-	 pLXHczyUtlg9P08UsUk+pIZr7bOZPqTHLUgQED62O2RILK6nvkuCeVhH7CF+TeDgjwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609410;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=TVKNwvLLCnHCDuYYMps88oIAMKLoTQWv9w4i/pKUUwo=;
+	b=RCauypHjW8ioLjJlCKdpMEH7SjO3AAcFdd+WTvAPRg5XonkrFAodGhsa0Ba7tW57WYOx
+	 i1WSADd2cQD3mJQXMCM5P+0ypPd/tPjXJu0kYZxqqxxMS7q1WGTQ2EsH1lkdYwfBF/z/Z
+	 LeeT3ExnqwjdskfMZooNtY8MJXNdyA9wYsay9X8fvYr+RX9fN73QTi1WjWIi+Xog1Ytul
+	 QqxMs7UUh2WDag/DFqSOsfReVuX20DAYVGuXE7T+bdP7BHtkUB4MQlYGh/jZIE17SnK3V
+	 gxNF9Y9jqGCGJ5d+WYE6KH48wPYNH8zWjDWzKCAb+lJv2i8NsGucn6ewFwOXW3vILIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcbgQ7ma;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUbEn6y+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F78606A32D;
-	Fri, 18 Dec 2026 15:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA79606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:56:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcbgQ7ma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A7A1F000DB;
-	Fri, 18 Dec 2026 15:56:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUbEn6y+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 227F91F00AEA
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:56:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609389;
-	bh=JBtakhQqRHfwDGdxPzek/MciKW7mmNeBQxTpAlGyNuM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EcbgQ7maCMUytyjOk2R1GeOvq+lAcQ0A1Q1cawesUHQPCdY/QMGhTVuQz3OLmb4aJ
-	 pZbRKggTJdqq6vGeA3qhNdhZnYsEAYtfZQWsWrL0AflKbzzPaL9LijAiOg086yP5zE
-	 BiIOnbvm+Z2QMD4po7whtaY9Q+QYPL68BKzKKWd3XJz+j7FO7d9XCgPCCN7Y1yjs2S
-	 VQJRjG/74a8aMtGSjxni9XgQrK10OA9BQjT622795nMvOyrHb12VQ8Lf3QDmV58UZv
-	 tPuyk5OddgnOwp0GhHasyXGFn20afH0D68yKkLyvEYJjCfg6d6gczIVLHeNR7FXiJL
-	 7trhdGqR0VEpg==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xeaJm-0000000D3XR-38wA;
-	Fri, 18 Dec 2026 16:56:26 +0100
-Date: Fri, 18 Dec 2026 16:56:26 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Tzung-Bi Shih <tzungbi@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Message-ID: <ayVXqi8FBOhq6OvB@hovoldconsulting.com>
-References: <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
- <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
- <ayKqpChUiPuq5_1e@tzungbi-laptop>
- <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
- <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
- <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
- <ayOc2m3w74jJvnFE@hovoldconsulting.com>
- <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
- <ayVBwFveJMcD--Ws@hovoldconsulting.com>
- <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
+	s=k20260515; t=1797609410;
+	bh=TVKNwvLLCnHCDuYYMps88oIAMKLoTQWv9w4i/pKUUwo=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=cUbEn6y+nu8fb3aY7ThTy0UW+nHHhd+OsebcNXxKMinNMgcnFl48J5pFfJ/QsPJA5
+	 byjfyIrxRBrGeQscLKTQ6+nGemC57g5XuSI+T2ZhN0Fssm74dr85uK2faLqedKe6g9
+	 f4PwmxxaknnFyRG3eYFsY8tKbcp+o2o1lqSKUT3xkNReyYg3Zc1VxHcGJJG1UQgAWj
+	 CvJZXWKFirv0J9zKeoJz8FFj+HhuXXUZgdj8OFb/ebhdSWHuaXXk584CHI5i2lxp9K
+	 cQ5f6VF700pD/c89izMr/3Sgr9URECJX6isxWgUdaK50TCYvtPafo3XMugPExS2OdT
+	 EXhPCiHb/mRjw==
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c598d65ffddso49093166b.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:56:50 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEmwUUq8gHJhdEg/ucCa3vZ1n8EVS3fPbVacjTPfrLSPw25WD64zn+8689PgPYngdLHPf74fh3S30BdrWM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHd6mMBdY5O8TmziRMzZ96XmnvWNjNIE2KdKf3kM0wMeI/I1XRM
+	g+msQu7FZqP7m82Khrb4NS+uVjbSTDrRPW+6xpnA9bW18s6upT46a8PBy86/ns7Cip/6LCX/Ier
+	U1mzz4Lx/YRq1WJcwNxgjRhF9cabbXWQ=
+X-Received: by 2002:a17:906:9f87:b0:c55:8b99:e616 with SMTP id
+ a640c23a62f3a-c56bfc849fbmr208011066b.37.1797609409001; Fri, 18 Dec 2026
+ 07:56:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,129 +59,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
+References: <20261217141511.3973653-1-usama.arif@linux.dev>
+ <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
+ <e897bb93-3cdd-44a3-b4b5-a9be122b47e0@linux.dev> <CAO9r8zMa_GvsSAN=3_4RNt_FAnDLAbmYiAEkmf-Z2FnNj-XwCQ@mail.gmail.com>
+ <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev>
+In-Reply-To: <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Fri, 18 Dec 2026 07:56:36 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
+X-Gm-Features: Aa3M54r-jK-FlOUNp6MpMmBLbLgA-tFE7j6UCpef_FvUjqeOxMpxgVqNAx9b_Rk
+Message-ID: <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
+Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is enabled
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, kasong@tencent.com, 
+	shikemeng@huaweicloud.com, nphamcs@gmail.com, baoquan.he@linux.dev, 
+	baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org, 
+	chengming.zhou@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 18, 2026 at 04:15:18PM +0100, Danilo Krummrich wrote:
-> On Fri Dec 18, 2026 at 3:22 PM CET, Johan Hovold wrote:
-> > On Thu, Dec 17, 2026 at 01:24:05PM +0100, Danilo Krummrich wrote:
-> >> On Thu Dec 17, 2026 at 9:27 AM CET, Johan Hovold wrote:
-> >> > And it's not just about the implementation, it's also the implications
-> >> > for the driver model where random resources can now go away from
-> >> > underneath a driver that is still in use
-> >> 
-> >> There are no (new) implications for the driver model. The driver model's
-> >> lifetime contract is that device resources must not outlive driver unbind.
-> >> 
-> >> Class device implementations have to synchronize unregister() with the file
-> >> operations of the underlying cdev, such that drivers calling unregister() from
-> >> remove() (or via devres) can safely release their device resources once
-> >> unregister() returns.
-> >> 
-> >> IOW, we have to revoke the association of the underlying cdev and any open files
-> >> with the driver and drain in-flight callbacks to complete before releasing the
-> >> device resources.
-> >> 
-> >> Subsystems use different approaches for this. The most common ones are srcu or
-> >> rwsem and some flag; the revocable implementation makes this more convinient as
-> >> patch 3 demonstrates.
+> >>> zswap_pool_reached_full is transient, unlike the rest of the items we
+> >>> check here. It could be a sign that zswap is heavily used, and even if
+> >>> it goes below the limit it may hit it again soon, but it's all very
+> >>> hand wavy tbh.
+> >>>
+> >>
+> >> It's transient, but while it's set zswap_store() rejects every folio
+> >> until usage drops to the accept threshold, so those folios go to the
+> >> device at swapout, and shrink_worker writes back stored entries at the
+> >> same time. The flag can stay set after usage drops, but only until the
+> >> next store rechecks it. In a VM with the pool always full, a cgroup
+> >> writing 192M to swap needed 244 write requests with free-first and
+> >> 19,623 without this check. With a small pool that fills and drains,
+> >> the check removed a third to a half of the extra requests.
 > >
-> > No one is arguing about any of that.
-> 
-> Great! But then I don't see a reason we can't go ahead with this.
-
-Because it may not be the right tool for the job.
- 
-> >> In general the goal is to synchronize an asynchronous scope with driver unbind,
-> >> and not to revoke individual resources.
-> >> 
-> >> (However, there may also be a few cases where this can make sense on a subsystem
-> >> level. Patch 3 also provides an example for this with struct gpio_chip. AFAIK
-> >> there are (legitimate) cases where a gpio consumer has no lifetime relationship
-> >> with the gpio producer through the driver model.)
+> > But do we often hit the pool limit in practice? I wonder if we should
+> > just only check the shrinker.
 > >
-> > That's the concern, that this particular abstraction promotes the kind
-> > of thinking that this is about individual resources that should be
-> > allowed to go away at any point in time and leaving a crippled device
-> > behind.
-> 
-> I don't see a reason why anyone would need to do this if the subsystems already
-> provide the corresponding synchronization as discussed above.
-> 
-> If this would be a huge intrinsic motivation for drivers to do this kind of
-> stuff, then it would be an indicator that the synchronization of the
-> corresponding subsystem is insufficient.
-> 
-> Otherwise, this is nothing that drivers couldn't do today with e.g. SRCU+flag.
+>
+> Not often: on a given day about 0.4% of our zswap hosts hit it. But
+> the ones that do usually hit it thousands of times a day, across a mix
+> of workloads, and about half of their device swap writes happen while
+> the pool is full. They run with the shrinker off, so a shrinker-only
+> check would put those writes in nonfull clusters, which is what
+> 2ec6ad932675 avoids. That's the 244 vs 19,623 write requests case from
+> my last mail, so I'd rather keep it, but I can drop it if you feel
+> strongly.
 
-Perhaps they should not be doing that.
- 
-> Maybe picking a different name narrows the scope enough to make it clear that it
-> is a helper for class device implementations?
+Yeah let's keep it if we have data to back it up. I thought you just
+included that check for completeness.
 
-Yeah, that may be a way forward.
-
-> > GPIO and reset providers generally don't just go away unless root is
-> > unbinding the driver.
-> 
-> AFAIK there are hot-pluggable GPIO drivers (e.g. USB ones) and there are dynamic
-> GPIO aggregators, etc.
-> 
-> So, a GPIO provider can go away without root having to do anything.
-> 
-> Now, I don't know if it is possible or whether it makes sense to always enforce
-> that GPIO consumers are unbound before the corresponding producer completes
-> unbinding. If so, that'd of course be the better solution.
-
-We have device links that can be used to unbind consumers when their
-providers go away, regardless of how they are unbound.
-
-And that already happens for most cases on OF platforms today with
-fw_devlink.
-
-> > We can deal with that by telling people to go away when they complain
-> > that hitting themselves in the head hurt. And we can enforce that
-> > message by tainting the kernel when they do so anyway.
+> >>> I am generally not a big fan of this heuristic, but IIUC this is just
+> >>> temporary until vswap lands, so it's probably fine, as long as we come
+> >>> up with something reasonable and not too tailed for a specific
+> >>> situation.
+> >>
+> >> Yes, it's meant to hold until vswap. Once that lands, we won't need
+> >> this.
+> >>
+> >> Until then, hosts that only use zswap regress memory usage as soon as
+> >> they pick up 2ec6ad932675, for e.g. upgrading to 7.4 will result in
+> >> increased memory usage of ~180M without this patch within 2 hours
+> >> of running one of Meta's big workloads.
 > >
-> > We could even consider suppressing unbind attributes.
-> >
-> > And if we really want to spend time on this (when we at the moment are
-> > drowning in real issues that need fixing), then we should look into
-> > unbinding consumers when their resource providers go away.
-> >
-> >> > (just because someone is hell-bent on causing mayhem by unbinding random
-> >> > drivers through sysfs).
-> >> 
-> >> I'm not sure why you are framing this as if we only need this to protect sysfs
-> >> unbind; class device implementations don't know about the underlying bus of
-> >> their associated parent device. So, they have to be capable to deal with device
-> >> unbind e.g. caused by hot-unplug.
-> >
-> > Because this is largely driven by that. Module references used to be
-> > enough to prevent root from unbinding something that's in use. The sysfs
-> > unbind attribute added a backdoor without any safe net, and 15-20 years
-> > later this becomes something that's suddenly a big issue for a couple of
-> > developers.
-> 
-> It is not driven by this at all; remove sysfs unbind entirely and class device
-> implementations still need the exact same synchronization because the underlying
-> bus device might be hot-pluggable.
+> > I was gonna say let's revert 2ec6ad932675 instead, but apparently that
+> > fixes a regression from 9a42aed48421, so we'd need to revert both. Not
+> > sure how people would feel about that.
+>
+> Yes, as Alex said, reverting both wouldn't help zswap: before 9a42aed48421
+> every device was free-first, which is what 2ec6ad932675 gives non-synchronous
+> devices now, and it would bring back the zram mTHP swapout fallbacks
+> that 9a42aed48421 reduced. Reverting only 2ec6ad932675 brings back
+> Alexandre's regression for disk swap. zswap needs nonfull-first for
+> the folios it keeps, on a device that stays free-first for the ones it
+> writes.
 
-It sure seems to have been driven by that (gpio, reset) even if
-revocable started out as a way to solve the chardev issue (for misc
-devices because of an implementation detail with those).
+Yeah, it seems like we are stuck between a rock and a hard place, and
+the heuristic is probably the easiest way out of it. So I am not
+objecting to that.
 
-We generally don't have any consumers except chardev that stick around
-after hotpluggable resource providers go away. But any such consumer
-would be better to have unbound so that user space is notified, rather
-than keeping it around indefinitely in a broken state.
-
-> > Fixing this at the chardev level for the valid hotplug case may
-> > therefore be desirable
-> 
-> Did you see my reply in [1]?
-
-I only skimmed it. Will take a look again after the break.
-
-Johan
+I am curious though, when did all of this start? The swap table
+rework? Or were we always doing something similar and it's just that
+new workloads started hitting that problem?
