@@ -1,113 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602737;
-	b=obYueF+zuwNYjbwp/fyD1IgoQXu8KquTobo1BE6OdrrsmE1ir7lhDOezJVTZEjArVu2q
-	 RljJsDsIMmlWG7fwH6HEbMbsR/UAS5igZAFp3OVoaAAcnaT39JtkAoelbKCD9Lye002mE
-	 wrxlQDm99nXmgPI28+ddFO8t13NrVVK/R4gfTjGGZy79KsLm1vSE6o+lJPVrS/lrM9i1I
-	 l5As0e1dRzs+AM0AjYclVcT9L4T6/Qt9bHqFYhPyxCWwQ76qYwjqTPpb6hkP8ArzUQ8n/
-	 URAV4f/2AE0mKtjKaqk8vq5ZBUFwsOn9fqLulCCCXRCLsRE8h43YIa/PIqaqKDmVIVw==
+	t=1797602738;
+	b=j+wLttF47yx+1CXmW39zFH3yyD4VDGKcI79B6dB359mvOEmX5lkPoKvm+jOOrNPsLKhT
+	 r7Flc6VqF2VIZarpABXVvxiGxv1w/KkxLOpIrWAp1jzWIAR60+yDB7BRo6620GWrlukg5
+	 T6nBB1Dcuh0r3sw7MPJqMRRdQ6tubZiTySAzoab/cXxlH3oexokqSLg3kl8xWJwAS0rL4
+	 egCu8g4hDxrM5HR2FpIyDNPMBIMXP/Qq3gvRuhwwXyMLj3d/XkDheOtXeYKtclvfvv0Ac
+	 SuKkXLFa/uat3JJahes60IKH9yTaVYfO9kWVYiTzSn8NRleBXFJpvoVcteN1WS5sMEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602737;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Dy5R/yC+nfIdbu9yF66T+55VRUxMs0U4+XBex2bfxxc=;
-	b=iTFvenBmNdsu2yKs28qcxprLFWPAXKzFIXcVMluAsyrfdxxnigAalrXeBwBd6t3oz6Sf
-	 tspmY1eIN1GQdl3NoU/qsIHOewDmaC5jmAJDfc9bTWVhNmaatnR6Q+Iix3KOQOAF0o9HT
-	 5hYDh8ZEmRLXuMCR7vIxM906826GEpSRzehhZeJvx/GDsv52yPSaJNxJtsCNZvsqr8HYw
-	 Y6c5UP2vCR9ohvdSBlEW9BUjT6tip3YeoN5OIHj8pGKnzoDGOylKhY+ntGl+zb1AzeAJJ
-	 YF5LBWQ8cWluXjHTCUWeyGBGSvvaEsGZ/om1L6W3Bdu2yF20Sg0hu95hboXSA4vQNqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602738;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Subject:From:To:
+	 Cc:Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=sKILHskUcf0wBnvy5vaK1ekBLmjxcyq0xIz0bw2xdZ4=;
+	b=17KEHBNVsUBA6TPA3vmLW6i/x3LjX2M3Bq6+U6/ImVkpUJcKM5Eeu964wYaCfDBmk8iL
+	 QEKCG29ajDroIJaSXeOaQ6wT6+IGFmcWGyJJTxRzsSTeiL/cscewqFMkjY0KdvXHBq0QT
+	 pR0USUGskVlnjCVx5PdHvldDzpq8bhfem/nyF6NG5LAbH537Ri8/83yS+8BtdWIl401kL
+	 fBH3rAmaYzYUBSIk9pj9t41OgVumzTe5MlkvM2B+LlW/WUiMtoxFZR8828D6rGYMeoM3d
+	 TdRCdp4rUM4YnrpcyCsZDnM7LxGQ2Ut55X5ecVYHrnqjaRZMKPAzCkbUo19tgffA+7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="PStyCgy/";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OVyLh0c1;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.154
+Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43D1606A33E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B43D1606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PStyCgy/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OVyLh0c1
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfmf72454290
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:05:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Dy5R/yC+nfIdbu9yF66T+55VRUxMs0U4+XBex2bfxxc=; b=PStyCgy/c1IcPVIV
-	mREhoUcGz8VUvKzXcDUwnPzJB+HauZP9bJunTjtoh5Oo3cJi5GkHRpZp0pqn0jta
-	ff9l5ObYfz4iUQpdcw0uFS3Maj6Rm0Cxa8tV9e2rA8VgA8w4enMAZyN2KH1QsPOb
-	p+DMQUv9B1YtvMCNX1ZHdmjgARirIdtcpOMhdCL3/0XGxOuA1FS3C2ReNB1WxQex
-	5nwMBMs11QMGoFzv3tP9XpSgVBLyBlvrvHAkyBKiZWra+VCGlRZrX5yLcerT7ch6
-	jt1Lhx24fUOCkIG2/wSZKFPMiSEXp6m1qS7yYAPBdrdU6v3qwvFf0RWSqopKrheS
-	kvBO5A==
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp1v26-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:05:34 +0000 (GMT)
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-9a17e2694ffso609411241.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:05:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797602734; x=1798207534; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Dy5R/yC+nfIdbu9yF66T+55VRUxMs0U4+XBex2bfxxc=;
-        b=OVyLh0c1Jvo4hvnjz7B6fdcvMsajTPZ45gLDYLXDomOYz2cRlKk62Plsl8WQRpAH57
-         Ph/8uY9dMS4xu4VlMl6ILAQt5zlFOSbxrXWQYJKbB6Sw0Gcjm5bD04IcuZSax8SYTrab
-         VF7cmoMtS7uQ5HQMk16+9gAsO4ky68f/r7/xbts1GhDwcxu32rOX0xeYJrPbep7VtmDu
-         VbySM1Dhhx9p3xkHB1mrPR6B4X0oEK1lVaU8DnTKk4COE+j4lHBeBE5NNnQJyrDYqQYQ
-         oEkF/P8cRkAkURsGiPD5MD2Eujqifm/G6jqvGNxCGgURGsWON0kd2AHFlu2Vi56t45/6
-         TObA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602734; x=1798207534;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Dy5R/yC+nfIdbu9yF66T+55VRUxMs0U4+XBex2bfxxc=;
-        b=UzklW31++5YyOvsQsnm+PLogATfgQST7o052FbOUhrkGHY6I4Ui4570Gq2w9HZfQ56
-         ZqJuZlKnHgmNfOQPkoZmn1fPd4GDNR4rFjSz8voR+mduVoNxVPnyLIefmaSX/WH23sgY
-         X8YLloFCz58jgpBHWoUYw9Jvndvm04vt7NiRW5W4TAUzMYLRLaHSl0eu7Qx4cyzX2rrr
-         Dr/zm725m1dTk2DntYCkS6r4e7XjI9FnuRwCqU6BKDn9s3bPkoiTrTR46v0tgo3+pvw5
-         zqxC/8APoyP7OLS06mAQ0WbnmykxvG5JpcOVkRR549lFmdUGKCugDzjobbGcRlGCCozJ
-         e+Dw==
-X-Forwarded-Encrypted: i=1; AL+hErGlkGFfHrGzxcqwBKoK6QQsb8mqthZtK/FO19PV65hCxI1jE0VTYuRKteSvUE2KRvxyRPIxrbuIDYloI3Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfFITEZQy2hvMcrd/Ldn0GpjA0cFkzPC/44wllKm0AKcRzSA6s
-	+VIXXxSG+1fduw2tU8afYlzjgvrl28osVPRvlJLTkiOrOiGDB8lKB5LyrfQezdThreMnDdsg58A
-	dosgN0hycwuBooGimQmb7gRwSHEVMcrERlB0g497ong/4LMMmZYMzb+wA1msu9gVA9KCD4VzP5v
-	M=
-X-Gm-Gg: AZFdTZf4i8XQv76ElL7IbNNi4G/kmz6vKu/0p7aGQ1xvLlYqi+uHGGQKmv2COmPq2FB
-	CyTd2TU3Ig4vBWl5M9x119XuYGqKHMO2e+bT3jwjxKNOEA+bdfaHr+B2V5n3coqAOG8wU61Awdq
-	jlTVbyRUkB83vrk85xYxfYl+/jYN3PSzzAYA7rtBLKggVLS4NSN7PPwl5kZM+zkh0yaUMd/38+S
-	RjWcPwdjkqsWmWvBMUbPp/aXvHa5zEhcmmpTZoYct56wZsjh4Cb6IJ6v7wyvMw732Z0Lyibw1rg
-	SVBet9d9yiZBZn0Fcz/vvgyhQQIv5wYObXWbXq2Ke/gE3cgoqDNPN3Sw87cvdfGcoZNlz45sGso
-	ZtXjZKeKBzCVpqGcaRlAfnfF1/7Q8FVw/fg0dJwYrzBA+e8rn2ga9wor8kDpb6qIWQp/oQo4ScV
-	/fBXms7A8OipDFJOZyMjCn7eSFVNsFz6hHKpnUbb3ma18IluJmHuYJ3+TsZ/9jTZY/IiFHg/AT
-X-Received: by 2002:a05:6102:6a96:b0:7cc:2a1:42ed with SMTP id ada2fe7eead31-7dd8adead37mr12429137.1.1797602732163;
-        Fri, 18 Dec 2026 06:05:32 -0800 (PST)
-X-Received: by 2002:a05:6102:6a96:b0:7cc:2a1:42ed with SMTP id ada2fe7eead31-7dd8adead37mr12296137.1.1797602730789;
-        Fri, 18 Dec 2026 06:05:30 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de4a2dffsm20403041fa.20.2026.12.18.06.05.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:05:29 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 16:04:53 +0200
-Subject: [PATCH 6/8] media: ci: test iris on qrb2210-rb1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C15606A6A2;
+	Fri, 18 Dec 2026 14:05:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09C15606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.235])
+	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jrTt03GxhzsTxm;
+	Fri, 18 Dec 2026 22:04:24 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.157])
+	by mail.maildlp.com (Postfix) with ESMTP id 2759840562;
+	Fri, 18 Dec 2026 22:05:33 +0800 (CST)
+Received: from [10.204.63.22] (unknown [10.204.63.22])
+	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0DmlOCYPSVruSsbAA--.22175S2;
+	Fri, 18 Dec 2026 15:05:32 +0100 (CET)
+Message-ID: <4a90aeaab09ff623384a55d81d9f156d9f9b25e2.camel@huaweicloud.com>
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+To: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org,
+  kvm@vger.kernel.org, linux-doc@vger.kernel.org, jgg@ziepe.ca, 
+ david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+ rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, 
+ drdeeglaze@gmail.com, James.Bottomley@HansenPartnership.com, aik@amd.com, 
+ jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+ jic23@kernel.org,  alistair.francis@wdc.com, ankita@nvidia.com,
+ suzuki.poulose@arm.com,  kas@kernel.org, rick.p.edgecombe@intel.com,
+ elena.reshetova@intel.com,  dave.hansen@linux.intel.com,
+ sathyanarayanan.kuppuswamy@linux.intel.com,  peter.fang@intel.com,
+ jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+ aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+ sergii.dmytruk@3mdeb.com, linux-integrity@vger.kernel.org, GONG Ruiqi
+ <gongruiqi1@huawei.com>
+Date: Fri, 18 Dec 2026 15:05:09 +0100
+In-Reply-To: <20261113160838.2512652-1-jiri@resnulli.us>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,1234 +74,380 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-media-ci-base-v1-6-61d2f4bc3964@oss.qualcomm.com>
-References: <20261218-media-ci-base-v1-0-61d2f4bc3964@oss.qualcomm.com>
-In-Reply-To: <20261218-media-ci-base-v1-0-61d2f4bc3964@oss.qualcomm.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-        Valentine Burley <valentine.burley@collabora.com>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hans Verkuil <hverkuil@kernel.org>,
-        Stanimir Varbanov <stanimir.varbanov@linaro.org>,
-        Heiko Stuebner <heiko@sntech.de>
-Cc: Daniel Stone <daniels@collabora.com>, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org,
-        linux-rockchip@lists.infradead.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=58212;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=WrMs+c6Zp7+Nthv4PmCFyKHDNeOWKy6UALD2RpfES/A=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJT2X7Z0oDiMOwTvd+fdstlpHjy8xdEOTeuz/k
- Jwo2CqZ/EGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayU9lwAKCRCLPIo+Aiko
- 1TPHB/wLO0wnVkFE83x1U5RBud5i8e8FrSH9JOwTltMs7QCrqlvAMhlBQ6ukPLV7xlZA25unMUk
- TbdJWJCWBcWawuJEcMptItBAYbl2J1zyjM87Wg/H9pkQWIqyph7iIahnsi1af0azZWUmlwazFIy
- WjUqVh55V0ALAb0GCqL2/2e+GBfQAAdQR3UKCZeNLdAkCqVf++jylyaabGoAN3Im8+3gKK1k/sw
- Hgmahe0anOrSJBllrq4XZBHXRqieb1vWyou9IFYmbFq62tVYrMtGnyD+4vEnn7W0sCVbHLMSD7i
- EiLBxGuamIRvYtD7RmaAvYFRhWCZehy8MNZaxp3NK65iMwTl
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: nT42vmSNcLpUiE5s4Yz3gwCeFUxXOQNs
-X-Proofpoint-ORIG-GUID: nT42vmSNcLpUiE5s4Yz3gwCeFUxXOQNs
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NSBTYWx0ZWRfX/y70d3PaLV0t
- yBJNRZoVLLy6zrJf+BZkfXg266nKGCRYRBtT3jpMl5VbJN5x+tJDEQgxJwgl2R4uWuw67OKB+QY
- EpwV0v5uCjLUkaH3Grj4ds/2K7lVi8Szco5O6sC0MMVJBv/Pa+p/wkJmH1J8KhZ+IxeMvRcYM3W
- r/2+hoiiEy6FkVbpwqoU1eKdaCTxoYDW3N0DnzcvuRXQnv4a8DxsHPs4KyikCsBeZHJBXgYCrI/
- A9yBIdga6ijvj+lYup7lx0YuJmCQzve7a/Nz9xao7hsIQETT94Cwd0szzw7+U/A0D/kfhyNo9dX
- uvoKzbgHomirloPPmpOjCzY3XBvTx/j7b17PmFLyaolw5ySQFAVCYAM2hatu/qnI07tYLvwCXfv
- iLFHii5/J95GrHWC5h9k6wpM2u46wHC/MHlX1o9aaJU5MY5VVshbYdiMQseSpk48Dexq9HQGL5p
- GeWpR9/on57c6AgH86Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NSBTYWx0ZWRfX9QUDgp2zsTbt
- 4yFSXI2GW/PaCLzSYJgc+21Xx8nGIG/mMtlLx6qtUSiKc2qdvCbcogYFoIbgRDlxr//iOEfnHcd
- +Nym9o0YbTY5Dxnbb+RHvHySbaelr08=
-X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b253dae cx=c_pps
- a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=6jbKIeu7AAAA:8
- a=EUspDBNiAAAA:8 a=Ad_Npc9ODMD38g8iwsgA:9 a=QEXdDO2ut3YA:10
- a=TOPH6uDL9cOC6tEoww4z:22 a=-0VUF4iAjVmhXKmeMUOz:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
- impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180055
+X-CM-TRANSID:nRC2B0DmlOCYPSVruSsbAA--.22175S2
+X-Coremail-Antispam: 1UD129KBjvAXoW3ZFy7tw4UZFW5GF48ZF4kCrg_yoW8WF48uo
+	Z7Aw43u3929r17Ar4DCF1DAF15XFWDCFs7Jw4jqrn8Ga4aqFy5tayUXw1rZw12kF45KrWk
+	Ja48Jw4UGws7Xas5n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUY27kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
+	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
+	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF
+	7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26r4j6r4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
+	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
+	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07
+	j6a0PUUUUU=
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQARDWskqn1V-AAAss
 
-qcm2290 has an ar50lt core, which iris drives with either Gen1 or Gen2
-firmware. It uses the Gen2 image when one is installed and falls back to
-Gen1, so run both: a Gen1 job removes the Gen2 image before the decoder
-is first opened, and each generation has its own job and expectations.
+On Fri, 2026-11-13 at 17:08 +0100, Jiri Pirko wrote:
+> From: Jiri Pirko <jiri@nvidia.com>
+>=20
+> Linux has several attestation interfaces, each tied to one technology.
+> Extending a measurement takes device-specific flows for TPM, CCA, TDX
+> and SEV, none of them discoverable, and requesting a signed quote takes
+> another set, SPDM included. A new root of trust has no logical home
+> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
+> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
 
-The board is in Qualcomm's LAVA farm, which flashes a base image before
-booting the kernel, so lava-submit.sh passes the flasher image through.
-RB1 needs about 3.5 hours to decode the suites through one backend.
++ linux-integrity, Ruiqi
 
-The bootloader leaves a splash screen scanning out. With DRM_MSM and the
-QCM2290 display clock controller built as modules, which the CI rootfs
-never loads, nothing stops that scanout, clk_disable_unused gates
-gcc_disp_hf_axi_clk under the active MDP fetch, and memory-heavy work
-becomes 4-6x slower. Build both in, so that MDSS probes and resets the
-display block before the unused clocks are disabled.
+My first impression is that, while it is definitely nice to try to
+generalize different mechanisms in one model, this process adds a lot
+of complexity and makes the review more difficult.
 
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- drivers/media/ci/arm64.config                      |  16 +
- drivers/media/ci/build.sh                          |   1 +
- drivers/media/ci/hooks/qcom-iris.sh                |  10 +
- drivers/media/ci/lava-submit.sh                    |   9 +
- drivers/media/ci/suites/fluster-qcm2290-gen1.toml  |  13 +
- drivers/media/ci/suites/fluster-qcm2290-gen2.toml  |  13 +
- drivers/media/ci/test.yml                          |  55 +++
- .../xfails/qcom-iris-ar50lt-gen1-qcm2290-fails.txt | 473 +++++++++++++++++++++
- .../qcom-iris-ar50lt-gen1-qcm2290-flakes.txt       |  17 +
- .../xfails/qcom-iris-ar50lt-gen1-qcm2290-skips.txt |  14 +
- .../xfails/qcom-iris-ar50lt-gen2-qcm2290-fails.txt | 395 +++++++++++++++++
- .../qcom-iris-ar50lt-gen2-qcm2290-flakes.txt       |  17 +
- 12 files changed, 1033 insertions(+)
+I had a look at your full patch set, where you added a lot of logic
+in IMA. It is really hard to separate what is needed from what is not
+strictly necessary, like selecting the RoT in the IMA policy. Also,
+the IMA measurement list, its securityfs interface and the kexec
+carry-over move into the attestation journal, which is a significant
+change for IMA that deserves a separate discussion. For example,
+staging the measurements to user space is not supported with the
+attestation journal, so the measurement list can only grow.
 
-diff --git a/drivers/media/ci/arm64.config b/drivers/media/ci/arm64.config
-index 1e8947d93425..0f7074034bfa 100644
---- a/drivers/media/ci/arm64.config
-+++ b/drivers/media/ci/arm64.config
-@@ -32,6 +32,22 @@ CONFIG_PHY_QCOM_QMP_USB=y
- CONFIG_RESET_QCOM_PDC=y
- CONFIG_QCOM_LLCC=y
- 
-+# qrb2210-rb1
-+CONFIG_PHY_QCOM_QUSB2=y
-+CONFIG_TYPEC_TCPM=y
-+CONFIG_TYPEC_QCOM_PMIC=y
-+CONFIG_REGULATOR_QCOM_USB_VBUS=y
-+CONFIG_DRM_MSM=y
-+CONFIG_QCOM_OCMEM=y
-+CONFIG_QCM_DISPCC_2290=y
-+CONFIG_USB_USBNET=y
-+CONFIG_USB_RTL8152=y
-+CONFIG_USB_NET_AX88179_178A=y
-+CONFIG_USB_NET_AX8817X=y
-+CONFIG_USB_NET_SMSC95XX=y
-+CONFIG_USB_NET_CDCETHER=y
-+CONFIG_USB_NET_CDC_NCM=y
-+
- # sm8650-hdk
- CONFIG_SM_VIDEOCC_8550=y
- CONFIG_USB_CDC_COMPOSITE=y
-diff --git a/drivers/media/ci/build.sh b/drivers/media/ci/build.sh
-index ed497ac336ab..46bfd6bf7662 100755
---- a/drivers/media/ci/build.sh
-+++ b/drivers/media/ci/build.sh
-@@ -19,6 +19,7 @@ arm64)
-     DEFCONFIG="defconfig"
-     KERNEL_IMAGE_NAME="Image Image.gz"
-     DEVICE_TREES="arch/arm64/boot/dts/qcom/sm8350-hdk.dtb"
-+    DEVICE_TREES+=" arch/arm64/boot/dts/qcom/qrb2210-rb1.dtb"
-     DEVICE_TREES+=" arch/arm64/boot/dts/qcom/sm8650-hdk.dtb"
-     ;;
- arm)
-diff --git a/drivers/media/ci/hooks/qcom-iris.sh b/drivers/media/ci/hooks/qcom-iris.sh
-index 8407d60850ba..a6655b6dbe6e 100644
---- a/drivers/media/ci/hooks/qcom-iris.sh
-+++ b/drivers/media/ci/hooks/qcom-iris.sh
-@@ -16,4 +16,14 @@ driver_setup() {
-         [ -e "${fw}/vpu20_p4_sm8350.mbn.xz" ] || ln -s vpu20_p4.mbn.xz "${fw}/vpu20_p4_sm8350.mbn.xz"
-         ;;
-     esac
-+
-+    # On dual-generation SoCs iris uses the Gen2 image when present and falls
-+    # back to Gen1, so a Gen1 run removes the Gen2 image.
-+    if [ "${IRIS_FW_GEN:-}" = gen1 ]; then
-+        rm -f "${fw}"/ar50lt_p1_gen2_s6.mbn*
-+        if ls "${fw}"/ar50lt_p1_gen2_s6.mbn* 2>/dev/null; then
-+            echo "Gen2 firmware still present"
-+            exit 1
-+        fi
-+    fi
- }
-diff --git a/drivers/media/ci/lava-submit.sh b/drivers/media/ci/lava-submit.sh
-index 95d948f4b5bf..921a5f665576 100755
---- a/drivers/media/ci/lava-submit.sh
-+++ b/drivers/media/ci/lava-submit.sh
-@@ -48,6 +48,14 @@ tail -f results/lava.log &
- # making it easier to debug the job in case it fails.
- set -x
- 
-+FLASHER_ARGS=()
-+if [ -n "${FLASHER_IMAGE:-}" ]; then
-+	FLASHER_ARGS+=(
-+		--flasher-url-prefix="https://${FLASHER_BASE_PATH}"
-+		--flasher-image-name="${FLASHER_IMAGE}"
-+		)
-+fi
-+
- # List of optional overlays
- LAVA_EXTRA_OVERLAYS=()
- if [ -n "${LAVA_FIRMWARE:-}" ]; then
-@@ -94,6 +102,7 @@ lava-job-submitter \
- 	--jwt-file "${S3_JWT_FILE}" \
- 	--kernel-image-name "${KERNEL_IMAGE_NAME}" \
- 	--kernel-image-type "${KERNEL_IMAGE_TYPE}" \
-+	"${FLASHER_ARGS[@]}" \
- 	--visibility-group "${VISIBILITY_GROUP}" \
- 	--lava-tags "${LAVA_TAGS}" \
- 	--mesa-job-name "$CI_JOB_NAME" \
-diff --git a/drivers/media/ci/suites/fluster-qcm2290-gen1.toml b/drivers/media/ci/suites/fluster-qcm2290-gen1.toml
-new file mode 100644
-index 000000000000..163cf2b31bae
---- /dev/null
-+++ b/drivers/media/ci/suites/fluster-qcm2290-gen1.toml
-@@ -0,0 +1,13 @@
-+# deqp-runner fluster suite for iris on qcm2290 with Gen1 firmware.
-+
-+[[fluster]]
-+bin = "/fluster/fluster.py"
-+test_suites_dir = "/fluster/test_suites_ci"
-+decoders = [
-+    "GStreamer-H.264-V4L2",
-+    "GStreamer-H.265-V4L2",
-+    "FFmpeg-H.264-v4l2m2m",
-+    "FFmpeg-H.265-v4l2m2m",
-+    "GStreamer-VP9-V4L2",
-+    "FFmpeg-VP9-v4l2m2m",
-+]
-diff --git a/drivers/media/ci/suites/fluster-qcm2290-gen2.toml b/drivers/media/ci/suites/fluster-qcm2290-gen2.toml
-new file mode 100644
-index 000000000000..3ca31938fd64
---- /dev/null
-+++ b/drivers/media/ci/suites/fluster-qcm2290-gen2.toml
-@@ -0,0 +1,13 @@
-+# deqp-runner fluster suite for iris on qcm2290 with Gen2 firmware.
-+
-+[[fluster]]
-+bin = "/fluster/fluster.py"
-+test_suites_dir = "/fluster/test_suites_ci"
-+decoders = [
-+    "GStreamer-H.264-V4L2",
-+    "GStreamer-H.265-V4L2",
-+    "FFmpeg-H.264-v4l2m2m",
-+    "FFmpeg-H.265-v4l2m2m",
-+    "GStreamer-VP9-V4L2",
-+    "FFmpeg-VP9-v4l2m2m",
-+]
-diff --git a/drivers/media/ci/test.yml b/drivers/media/ci/test.yml
-index 07e879685754..4d7cc06b6723 100644
---- a/drivers/media/ci/test.yml
-+++ b/drivers/media/ci/test.yml
-@@ -85,6 +85,61 @@ iris:vpu20-p4-sm8350-ffmpeg:
-     - iris:vpu20-p4-sm8350
-     - .ffmpeg
- 
-+# Status: https://lava.infra.foundries.io/scheduler/device_type/qrb2210-rb1
-+.iris:qcm2290:
-+  extends:
-+    - .lava-fluster:arm64
-+  stage: iris
-+  # RB1 takes about 3.5 hours per backend.
-+  timeout: "4h"
-+  rules:
-+    - !reference [.scheduled_pipeline-rules, rules]
-+    - !reference [.qualcomm-farm-rules, rules]
-+    - when: manual
-+  variables:
-+    BOOT_METHOD: fastboot
-+    DEVICE_TYPE: qrb2210-rb1
-+    DRIVER_NAME: qcom-iris
-+    DTB: ${DEVICE_TYPE}
-+    FARM: qualcomm
-+    LAVA_TAGS: "mesa-ci"
-+    VISIBILITY_GROUP: "mesa-ci"
-+    FDO_CI_CONCURRENT: 1
-+    KERNEL_IMAGE_NAME: "Image.gz"
-+    KERNEL_IMAGE_TYPE: ""
-+    RUNNER_TAG: mesa-ci-x86-64-lava-qcom-rb1
-+    LAVA_FIRMWARE: qcom
-+    FLASHER_BASE_PATH: qli-prod-artifacts.qualcomm.com/qli-prd-foundri-lava-gh-artifacts/health-check
-+    FLASHER_IMAGE: rb1/rb1-image-fastboot.tar.gz
-+
-+iris:ar50lt-gen1-qcm2290:
-+  extends:
-+    - .iris:qcm2290
-+  variables:
-+    GPU_VERSION: ar50lt-gen1-qcm2290
-+    FLUSTER_SUITE: qcm2290-gen1
-+    FLUSTER_BACKEND: GStreamer
-+    IRIS_FW_GEN: gen1
-+
-+iris:ar50lt-gen2-qcm2290:
-+  extends:
-+    - .iris:qcm2290
-+  variables:
-+    GPU_VERSION: ar50lt-gen2-qcm2290
-+    FLUSTER_SUITE: qcm2290-gen2
-+    FLUSTER_BACKEND: GStreamer
-+    IRIS_FW_GEN: gen2
-+
-+iris:ar50lt-gen1-qcm2290-ffmpeg:
-+  extends:
-+    - iris:ar50lt-gen1-qcm2290
-+    - .ffmpeg
-+
-+iris:ar50lt-gen2-qcm2290-ffmpeg:
-+  extends:
-+    - iris:ar50lt-gen2-qcm2290
-+    - .ffmpeg
-+
- iris:vpu33-p4-sm8650:
-   extends:
-     - .use-debian/arm64_test-video
-diff --git a/drivers/media/ci/xfails/qcom-iris-ar50lt-gen1-qcm2290-fails.txt b/drivers/media/ci/xfails/qcom-iris-ar50lt-gen1-qcm2290-fails.txt
-new file mode 100644
-index 000000000000..a573ccacace4
---- /dev/null
-+++ b/drivers/media/ci/xfails/qcom-iris-ar50lt-gen1-qcm2290-fails.txt
-@@ -0,0 +1,473 @@
-+FFmpeg-H.264-v4l2m2m@CABREF3_Sand_D,Crash
-+FFmpeg-H.264-v4l2m2m@CAFI1_SVA_C,Crash
-+FFmpeg-H.264-v4l2m2m@CAMA1_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CAMA1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CAMA3_Sand_E,Crash
-+FFmpeg-H.264-v4l2m2m@CAMACI3_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CAMANL1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CAMANL2_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CAMANL3_Sand_E,Crash
-+FFmpeg-H.264-v4l2m2m@CAMASL3_Sony_B,Crash
-+FFmpeg-H.264-v4l2m2m@CAMP_MOT_MBAFF_L30,Crash
-+FFmpeg-H.264-v4l2m2m@CAMP_MOT_MBAFF_L31,Crash
-+FFmpeg-H.264-v4l2m2m@CANLMA2_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CANLMA3_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CAPA1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CAPAMA3_Sand_F,Crash
-+FFmpeg-H.264-v4l2m2m@CVCANLMA2_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CVFC1_Sony_C,Fail
-+FFmpeg-H.264-v4l2m2m@CVFI1_SVA_C,Crash
-+FFmpeg-H.264-v4l2m2m@CVFI1_Sony_D,Crash
-+FFmpeg-H.264-v4l2m2m@CVFI2_SVA_C,Crash
-+FFmpeg-H.264-v4l2m2m@CVFI2_Sony_H,Crash
-+FFmpeg-H.264-v4l2m2m@CVMA1_Sony_D,Crash
-+FFmpeg-H.264-v4l2m2m@CVMA1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CVMANL1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CVMANL2_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CVMAPAQP3_Sony_E,Crash
-+FFmpeg-H.264-v4l2m2m@CVMAQP2_Sony_G,Crash
-+FFmpeg-H.264-v4l2m2m@CVMAQP3_Sony_D,Crash
-+FFmpeg-H.264-v4l2m2m@CVMP_MOT_FLD_L30_B,Crash
-+FFmpeg-H.264-v4l2m2m@CVMP_MOT_FRM_L31_B,Crash
-+FFmpeg-H.264-v4l2m2m@CVNLFI1_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CVNLFI2_Sony_H,Crash
-+FFmpeg-H.264-v4l2m2m@CVPA1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@FI1_Sony_E,Crash
-+FFmpeg-H.264-v4l2m2m@FM1_BT_B,Crash
-+FFmpeg-H.264-v4l2m2m@FM2_SVA_C,Crash
-+FFmpeg-H.264-v4l2m2m@MR6_BT_B,Crash
-+FFmpeg-H.264-v4l2m2m@MR7_BT_B,Crash
-+FFmpeg-H.264-v4l2m2m@MR8_BT_B,Crash
-+FFmpeg-H.264-v4l2m2m@MR9_BT_B,Crash
-+FFmpeg-H.264-v4l2m2m@SP1_BT_A,Fail
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_1_B,Crash
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_2_B,Crash
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_3_B,Crash
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_PAFF_1r2,Crash
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_PAFF_2r,Crash
-+FFmpeg-H.264-v4l2m2m@cabac_mot_fld0_full,Crash
-+FFmpeg-H.264-v4l2m2m@cabac_mot_mbaff0_full,Crash
-+FFmpeg-H.264-v4l2m2m@cabac_mot_picaff0_full,Crash
-+FFmpeg-H.264-v4l2m2m@cama1_vtc_c,Crash
-+FFmpeg-H.264-v4l2m2m@cama2_vtc_b,Crash
-+FFmpeg-H.264-v4l2m2m@cama3_vtc_b,Crash
-+FFmpeg-H.264-v4l2m2m@cavlc_mot_fld0_full_B,Crash
-+FFmpeg-H.264-v4l2m2m@cavlc_mot_mbaff0_full_B,Crash
-+FFmpeg-H.264-v4l2m2m@cavlc_mot_picaff0_full_B,Crash
-+FFmpeg-H.264-v4l2m2m@sp2_bt_b,Fail
-+FFmpeg-H.265-v4l2m2m@AMP_A_Samsung_7,Crash
-+FFmpeg-H.265-v4l2m2m@AMP_B_Samsung_7,Crash
-+FFmpeg-H.265-v4l2m2m@CONFWIN_A_Sony_1,Fail
-+FFmpeg-H.265-v4l2m2m@DBLK_A_MAIN10_VIXS_4,Timeout
-+FFmpeg-H.265-v4l2m2m@INITQP_B_Main10_Sony_1,Timeout
-+FFmpeg-H.265-v4l2m2m@PICSIZE_A_Bossen_1,Crash
-+FFmpeg-H.265-v4l2m2m@PICSIZE_B_Bossen_1,Crash
-+FFmpeg-H.265-v4l2m2m@PICSIZE_C_Bossen_1,Crash
-+FFmpeg-H.265-v4l2m2m@PICSIZE_D_Bossen_1,Crash
-+FFmpeg-H.265-v4l2m2m@TSUNEQBD_A_MAIN10_Technicolor_2,Timeout
-+FFmpeg-H.265-v4l2m2m@TUSIZE_A_Samsung_1,Crash
-+FFmpeg-H.265-v4l2m2m@WPP_A_ericsson_MAIN10_2,Timeout
-+FFmpeg-H.265-v4l2m2m@WPP_B_ericsson_MAIN10_2,Timeout
-+FFmpeg-H.265-v4l2m2m@WPP_C_ericsson_MAIN10_2,Timeout
-+FFmpeg-H.265-v4l2m2m@WPP_D_ericsson_MAIN10_2,Crash
-+FFmpeg-H.265-v4l2m2m@WPP_D_ericsson_MAIN_2,Crash
-+FFmpeg-H.265-v4l2m2m@WPP_E_ericsson_MAIN10_2,Timeout
-+FFmpeg-H.265-v4l2m2m@WPP_F_ericsson_MAIN10_2,Timeout
-+FFmpeg-H.265-v4l2m2m@WP_A_MAIN10_Toshiba_3,Timeout
-+FFmpeg-H.265-v4l2m2m@WP_MAIN10_B_Toshiba_3,Timeout
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-05-resize.ivf,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-08-tile_1x8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-08-tile_1x8_frame_parallel.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-2-4-8.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-2.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-1.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-8.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-2.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-4-2-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-4.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-2-4-8-16.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-2.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-4.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-8-4-2-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-1.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-16.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-8.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-2.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-4.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-18-resize.ivf,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-22-svc_1280x720_1.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-22-svc_1280x720_3.ivf,Fail
-+FFmpeg-VP9-v4l2m2m@vp91-2-04-yuv422.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp91-2-04-yuv444.webm,Crash
-+GStreamer-H.264-V4L2@CABREF3_Sand_D,Crash
-+GStreamer-H.264-V4L2@CAFI1_SVA_C,Crash
-+GStreamer-H.264-V4L2@CAMA1_Sony_C,Crash
-+GStreamer-H.264-V4L2@CAMA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAMA3_Sand_E,Crash
-+GStreamer-H.264-V4L2@CAMACI3_Sony_C,Crash
-+GStreamer-H.264-V4L2@CAMANL1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAMANL2_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAMANL3_Sand_E,Crash
-+GStreamer-H.264-V4L2@CAMASL3_Sony_B,Crash
-+GStreamer-H.264-V4L2@CAMP_MOT_MBAFF_L30,Crash
-+GStreamer-H.264-V4L2@CAMP_MOT_MBAFF_L31,Crash
-+GStreamer-H.264-V4L2@CANLMA2_Sony_C,Crash
-+GStreamer-H.264-V4L2@CANLMA3_Sony_C,Crash
-+GStreamer-H.264-V4L2@CAPA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAPAMA3_Sand_F,Crash
-+GStreamer-H.264-V4L2@CVCANLMA2_Sony_C,Crash
-+GStreamer-H.264-V4L2@CVFI1_SVA_C,Crash
-+GStreamer-H.264-V4L2@CVFI1_Sony_D,Crash
-+GStreamer-H.264-V4L2@CVFI2_SVA_C,Crash
-+GStreamer-H.264-V4L2@CVFI2_Sony_H,Crash
-+GStreamer-H.264-V4L2@CVMA1_Sony_D,Crash
-+GStreamer-H.264-V4L2@CVMA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CVMANL1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CVMANL2_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CVMAPAQP3_Sony_E,Crash
-+GStreamer-H.264-V4L2@CVMAQP2_Sony_G,Crash
-+GStreamer-H.264-V4L2@CVMAQP3_Sony_D,Crash
-+GStreamer-H.264-V4L2@CVMP_MOT_FLD_L30_B,Crash
-+GStreamer-H.264-V4L2@CVMP_MOT_FRM_L31_B,Crash
-+GStreamer-H.264-V4L2@CVNLFI1_Sony_C,Crash
-+GStreamer-H.264-V4L2@CVNLFI2_Sony_H,Crash
-+GStreamer-H.264-V4L2@CVPA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@FI1_Sony_E,Crash
-+GStreamer-H.264-V4L2@FM1_BT_B,Crash
-+GStreamer-H.264-V4L2@FM1_FT_E,Crash
-+GStreamer-H.264-V4L2@FM2_SVA_C,Crash
-+GStreamer-H.264-V4L2@MR6_BT_B,Crash
-+GStreamer-H.264-V4L2@MR7_BT_B,Crash
-+GStreamer-H.264-V4L2@MR8_BT_B,Crash
-+GStreamer-H.264-V4L2@MR9_BT_B,Crash
-+GStreamer-H.264-V4L2@SP1_BT_A,Fail
-+GStreamer-H.264-V4L2@Sharp_MP_Field_1_B,Crash
-+GStreamer-H.264-V4L2@Sharp_MP_Field_2_B,Crash
-+GStreamer-H.264-V4L2@Sharp_MP_Field_3_B,Crash
-+GStreamer-H.264-V4L2@Sharp_MP_PAFF_1r2,Crash
-+GStreamer-H.264-V4L2@Sharp_MP_PAFF_2r,Crash
-+GStreamer-H.264-V4L2@cabac_mot_fld0_full,Crash
-+GStreamer-H.264-V4L2@cabac_mot_mbaff0_full,Crash
-+GStreamer-H.264-V4L2@cabac_mot_picaff0_full,Crash
-+GStreamer-H.264-V4L2@cama1_vtc_c,Crash
-+GStreamer-H.264-V4L2@cama2_vtc_b,Crash
-+GStreamer-H.264-V4L2@cama3_vtc_b,Crash
-+GStreamer-H.264-V4L2@cavlc_mot_fld0_full_B,Crash
-+GStreamer-H.264-V4L2@cavlc_mot_mbaff0_full_B,Crash
-+GStreamer-H.264-V4L2@cavlc_mot_picaff0_full_B,Crash
-+GStreamer-H.264-V4L2@sp2_bt_b,Fail
-+GStreamer-H.265-V4L2@AMP_A_Samsung_7,Crash
-+GStreamer-H.265-V4L2@AMP_B_Samsung_7,Crash
-+GStreamer-H.265-V4L2@AMP_D_Hisilicon_3,Timeout
-+GStreamer-H.265-V4L2@AMP_E_Hisilicon_3,Timeout
-+GStreamer-H.265-V4L2@AMP_F_Hisilicon_3,Timeout
-+GStreamer-H.265-V4L2@DBLK_A_MAIN10_VIXS_4,Timeout
-+GStreamer-H.265-V4L2@DELTAQP_A_BRCM_4,Timeout
-+GStreamer-H.265-V4L2@INITQP_B_Main10_Sony_1,Timeout
-+GStreamer-H.265-V4L2@MVDL1ZERO_A_docomo_4,Timeout
-+GStreamer-H.265-V4L2@PICSIZE_A_Bossen_1,Crash
-+GStreamer-H.265-V4L2@PICSIZE_B_Bossen_1,Crash
-+GStreamer-H.265-V4L2@PICSIZE_C_Bossen_1,Crash
-+GStreamer-H.265-V4L2@PICSIZE_D_Bossen_1,Crash
-+GStreamer-H.265-V4L2@SAODBLK_A_MainConcept_4,Timeout
-+GStreamer-H.265-V4L2@SAODBLK_B_MainConcept_4,Timeout
-+GStreamer-H.265-V4L2@TSUNEQBD_A_MAIN10_Technicolor_2,Timeout
-+GStreamer-H.265-V4L2@TUSIZE_A_Samsung_1,Crash
-+GStreamer-H.265-V4L2@WPP_A_ericsson_MAIN10_2,Timeout
-+GStreamer-H.265-V4L2@WPP_B_ericsson_MAIN10_2,Timeout
-+GStreamer-H.265-V4L2@WPP_C_ericsson_MAIN10_2,Timeout
-+GStreamer-H.265-V4L2@WPP_D_ericsson_MAIN10_2,Crash
-+GStreamer-H.265-V4L2@WPP_D_ericsson_MAIN_2,Crash
-+GStreamer-H.265-V4L2@WPP_E_ericsson_MAIN10_2,Timeout
-+GStreamer-H.265-V4L2@WPP_F_ericsson_MAIN10_2,Timeout
-+GStreamer-H.265-V4L2@WP_A_MAIN10_Toshiba_3,Timeout
-+GStreamer-H.265-V4L2@WP_MAIN10_B_Toshiba_3,Timeout
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-130x132.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-02-size-132x130.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-02-size-132x132.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-178x180.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-02-size-180x178.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-02-size-180x180.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-lf-1920x1080.webm,Timeout
-+GStreamer-VP9-V4L2@vp90-2-03-size-196x196.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-196x198.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-196x200.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-196x202.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-196x208.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-196x210.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-196x224.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-196x226.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-198x196.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-198x198.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-198x200.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-198x202.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-198x208.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-198x210.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-198x224.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-198x226.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-200x196.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-200x198.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-200x202.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-200x210.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-200x226.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-202x196.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-202x198.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-202x200.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-202x202.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-202x208.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-202x210.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-202x224.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-202x226.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-208x196.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-208x198.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-208x202.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-208x210.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-208x226.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-210x196.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-210x198.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-210x200.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-210x202.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-210x208.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-210x210.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-210x224.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-210x226.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-224x196.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-224x198.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-224x202.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-224x210.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-224x226.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-226x196.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-226x198.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-226x200.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-226x202.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-226x208.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-226x210.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-226x224.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-03-size-226x226.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-05-resize.ivf,Fail
-+GStreamer-VP9-V4L2@vp90-2-08-tile_1x8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-08-tile_1x8_frame_parallel.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-09-subpixel-00.ivf,Fail
-+GStreamer-VP9-V4L2@vp90-2-11-size-351x287.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-11-size-351x288.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-11-size-352x287.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-1-2-4-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-1-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-2-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-4-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-4-2-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-2-4-8-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-8-4-2-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-2-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-2-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-4-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-4-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-15-segkey_adpq.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-18-resize.ivf,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1280x720_5_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1280x720_7_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1920x1080_5_1-2.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1920x1080_5_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1920x1080_7_1-2.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1920x1080_7_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x180_5_1-2.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x180_5_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x180_7_1-2.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x180_7_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x240_5_1-2.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x240_5_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x240_7_1-2.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x240_7_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x360_5_1-2.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x360_5_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x360_7_1-2.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x360_7_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x480_5_1-2.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x480_5_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x480_7_1-2.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x480_7_3-4.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-22-svc_1280x720_1.webm,Timeout
-+GStreamer-VP9-V4L2@vp90-2-22-svc_1280x720_3.ivf,Fail
-+GStreamer-VP9-V4L2@vp91-2-04-yuv422.webm,Crash
-+GStreamer-VP9-V4L2@vp91-2-04-yuv444.webm,Crash
-diff --git a/drivers/media/ci/xfails/qcom-iris-ar50lt-gen1-qcm2290-flakes.txt b/drivers/media/ci/xfails/qcom-iris-ar50lt-gen1-qcm2290-flakes.txt
-new file mode 100644
-index 000000000000..2ad3ea833336
---- /dev/null
-+++ b/drivers/media/ci/xfails/qcom-iris-ar50lt-gen1-qcm2290-flakes.txt
-@@ -0,0 +1,17 @@
-+# Known-flaky tests on iris / ar50lt-gen1-qcm2290 (RB1, Gen1 firmware).
-+# One POSIX-extended regex per line, matched against "<decoder>@<vector>".
-+
-+FFmpeg-H.264-v4l2m2m@CABASTBR3_Sony_B
-+FFmpeg-H.264-v4l2m2m@FM1_FT_E
-+FFmpeg-H.265-v4l2m2m@RAP_B_Bossen_2
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-16\.webm
-+
-+# Results change from run to run in CI; not investigated yet.
-+^FFmpeg-H\.265-v4l2m2m@VPSSPSPPS_A_MainConcept_1$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-8\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-8\.webm$
-+^GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-4-1\.webm$
-+^GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-4-2\.webm$
-+^GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-4\.webm$
-+^GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-2-4\.webm$
-diff --git a/drivers/media/ci/xfails/qcom-iris-ar50lt-gen1-qcm2290-skips.txt b/drivers/media/ci/xfails/qcom-iris-ar50lt-gen1-qcm2290-skips.txt
-new file mode 100644
-index 000000000000..008a057cf29b
---- /dev/null
-+++ b/drivers/media/ci/xfails/qcom-iris-ar50lt-gen1-qcm2290-skips.txt
-@@ -0,0 +1,14 @@
-+# Tests skipped on iris / ar50lt-gen1-qcm2290. One POSIX-extended regex per line,
-+# matched against the full "<decoder>@<vector>" test name. '#' starts a comment.
-+#
-+# Only for vectors that break other tests (firmware crash, IOMMU fault, ...).
-+# A vector that just fails on its own belongs in -fails.txt instead.
-+
-+# These stall the firmware: under ffmpeg at once ("error in ftb done"), under
-+# GStreamer after it has reset its hardware ~250 times, when some later session
-+# stops getting replies. The driver then restarts the firmware, which fails
-+# whatever test is running at the time.
-+FFmpeg-H.265-v4l2m2m@TILES_A_Cisco_2
-+FFmpeg-H.265-v4l2m2m@TILES_B_Cisco_1
-+GStreamer-H.265-V4L2@TILES_A_Cisco_2
-+GStreamer-H.265-V4L2@TILES_B_Cisco_1
-diff --git a/drivers/media/ci/xfails/qcom-iris-ar50lt-gen2-qcm2290-fails.txt b/drivers/media/ci/xfails/qcom-iris-ar50lt-gen2-qcm2290-fails.txt
-new file mode 100644
-index 000000000000..31a214cfca2f
---- /dev/null
-+++ b/drivers/media/ci/xfails/qcom-iris-ar50lt-gen2-qcm2290-fails.txt
-@@ -0,0 +1,395 @@
-+FFmpeg-H.264-v4l2m2m@BA3_SVA_C,Crash
-+FFmpeg-H.264-v4l2m2m@CABREF3_Sand_D,Crash
-+FFmpeg-H.264-v4l2m2m@CAFI1_SVA_C,Crash
-+FFmpeg-H.264-v4l2m2m@CAMA1_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CAMA1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CAMA3_Sand_E,Crash
-+FFmpeg-H.264-v4l2m2m@CAMACI3_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CAMANL1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CAMANL2_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CAMANL3_Sand_E,Crash
-+FFmpeg-H.264-v4l2m2m@CAMASL3_Sony_B,Crash
-+FFmpeg-H.264-v4l2m2m@CAMP_MOT_MBAFF_L30,Crash
-+FFmpeg-H.264-v4l2m2m@CAMP_MOT_MBAFF_L31,Crash
-+FFmpeg-H.264-v4l2m2m@CANLMA2_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CANLMA3_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CAPA1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CAPAMA3_Sand_F,Crash
-+FFmpeg-H.264-v4l2m2m@CVCANLMA2_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CVFC1_Sony_C,Fail
-+FFmpeg-H.264-v4l2m2m@CVFI1_SVA_C,Crash
-+FFmpeg-H.264-v4l2m2m@CVFI1_Sony_D,Crash
-+FFmpeg-H.264-v4l2m2m@CVFI2_SVA_C,Crash
-+FFmpeg-H.264-v4l2m2m@CVFI2_Sony_H,Crash
-+FFmpeg-H.264-v4l2m2m@CVMA1_Sony_D,Crash
-+FFmpeg-H.264-v4l2m2m@CVMA1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CVMANL1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CVMANL2_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@CVMAPAQP3_Sony_E,Crash
-+FFmpeg-H.264-v4l2m2m@CVMAQP2_Sony_G,Crash
-+FFmpeg-H.264-v4l2m2m@CVMAQP3_Sony_D,Crash
-+FFmpeg-H.264-v4l2m2m@CVMP_MOT_FLD_L30_B,Crash
-+FFmpeg-H.264-v4l2m2m@CVMP_MOT_FRM_L31_B,Crash
-+FFmpeg-H.264-v4l2m2m@CVNLFI1_Sony_C,Crash
-+FFmpeg-H.264-v4l2m2m@CVNLFI2_Sony_H,Crash
-+FFmpeg-H.264-v4l2m2m@CVPA1_TOSHIBA_B,Crash
-+FFmpeg-H.264-v4l2m2m@FI1_Sony_E,Crash
-+FFmpeg-H.264-v4l2m2m@FM1_BT_B,Crash
-+FFmpeg-H.264-v4l2m2m@FM1_FT_E,Crash
-+FFmpeg-H.264-v4l2m2m@FM2_SVA_C,Crash
-+FFmpeg-H.264-v4l2m2m@MR6_BT_B,Crash
-+FFmpeg-H.264-v4l2m2m@MR7_BT_B,Crash
-+FFmpeg-H.264-v4l2m2m@MR8_BT_B,Crash
-+FFmpeg-H.264-v4l2m2m@MR9_BT_B,Crash
-+FFmpeg-H.264-v4l2m2m@SP1_BT_A,Crash
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_1_B,Crash
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_2_B,Crash
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_3_B,Crash
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_PAFF_1r2,Crash
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_PAFF_2r,Crash
-+FFmpeg-H.264-v4l2m2m@cabac_mot_fld0_full,Crash
-+FFmpeg-H.264-v4l2m2m@cabac_mot_mbaff0_full,Crash
-+FFmpeg-H.264-v4l2m2m@cabac_mot_picaff0_full,Crash
-+FFmpeg-H.264-v4l2m2m@cama1_vtc_c,Crash
-+FFmpeg-H.264-v4l2m2m@cama2_vtc_b,Crash
-+FFmpeg-H.264-v4l2m2m@cama3_vtc_b,Crash
-+FFmpeg-H.264-v4l2m2m@cavlc_mot_fld0_full_B,Crash
-+FFmpeg-H.264-v4l2m2m@cavlc_mot_mbaff0_full_B,Crash
-+FFmpeg-H.264-v4l2m2m@cavlc_mot_picaff0_full_B,Crash
-+FFmpeg-H.264-v4l2m2m@sp2_bt_b,Crash
-+FFmpeg-H.265-v4l2m2m@AMP_A_Samsung_7,Crash
-+FFmpeg-H.265-v4l2m2m@AMP_B_Samsung_7,Crash
-+FFmpeg-H.265-v4l2m2m@CONFWIN_A_Sony_1,Fail
-+FFmpeg-H.265-v4l2m2m@DBLK_A_MAIN10_VIXS_4,Crash
-+FFmpeg-H.265-v4l2m2m@INITQP_B_Main10_Sony_1,Timeout
-+FFmpeg-H.265-v4l2m2m@PICSIZE_A_Bossen_1,Crash
-+FFmpeg-H.265-v4l2m2m@PICSIZE_B_Bossen_1,Crash
-+FFmpeg-H.265-v4l2m2m@PICSIZE_C_Bossen_1,Crash
-+FFmpeg-H.265-v4l2m2m@PICSIZE_D_Bossen_1,Crash
-+FFmpeg-H.265-v4l2m2m@RAP_B_Bossen_2,Fail
-+FFmpeg-H.265-v4l2m2m@TILES_A_Cisco_2,Timeout
-+FFmpeg-H.265-v4l2m2m@TILES_B_Cisco_1,Timeout
-+FFmpeg-H.265-v4l2m2m@TSUNEQBD_A_MAIN10_Technicolor_2,Crash
-+FFmpeg-H.265-v4l2m2m@TUSIZE_A_Samsung_1,Crash
-+FFmpeg-H.265-v4l2m2m@WPP_A_ericsson_MAIN10_2,Crash
-+FFmpeg-H.265-v4l2m2m@WPP_B_ericsson_MAIN10_2,Crash
-+FFmpeg-H.265-v4l2m2m@WPP_C_ericsson_MAIN10_2,Crash
-+FFmpeg-H.265-v4l2m2m@WPP_D_ericsson_MAIN10_2,Crash
-+FFmpeg-H.265-v4l2m2m@WPP_D_ericsson_MAIN_2,Crash
-+FFmpeg-H.265-v4l2m2m@WPP_E_ericsson_MAIN10_2,Crash
-+FFmpeg-H.265-v4l2m2m@WPP_F_ericsson_MAIN10_2,Crash
-+FFmpeg-H.265-v4l2m2m@WP_A_MAIN10_Toshiba_3,Timeout
-+FFmpeg-H.265-v4l2m2m@WP_MAIN10_B_Toshiba_3,Timeout
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x08.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x10.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x18.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x32.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x34.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x64.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x66.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-05-resize.ivf,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-08-tile_1x8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-08-tile_1x8_frame_parallel.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-2-4-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-2.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-4.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-4.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-1.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-2.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-4-2-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-4.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-2-4-8-16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-4.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-2.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-4.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-8-4-2-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-2.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-2.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-4.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-16-intra-only.webm,Timeout
-+FFmpeg-VP9-v4l2m2m@vp90-2-18-resize.ivf,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-22-svc_1280x720_3.ivf,Fail
-+FFmpeg-VP9-v4l2m2m@vp91-2-04-yuv422.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp91-2-04-yuv444.webm,Crash
-+GStreamer-H.264-V4L2@BA3_SVA_C,Crash
-+GStreamer-H.264-V4L2@CABREF3_Sand_D,Crash
-+GStreamer-H.264-V4L2@CAFI1_SVA_C,Crash
-+GStreamer-H.264-V4L2@CAMA1_Sony_C,Crash
-+GStreamer-H.264-V4L2@CAMA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAMA3_Sand_E,Crash
-+GStreamer-H.264-V4L2@CAMACI3_Sony_C,Crash
-+GStreamer-H.264-V4L2@CAMANL1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAMANL2_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAMANL3_Sand_E,Crash
-+GStreamer-H.264-V4L2@CAMASL3_Sony_B,Crash
-+GStreamer-H.264-V4L2@CAMP_MOT_MBAFF_L30,Crash
-+GStreamer-H.264-V4L2@CAMP_MOT_MBAFF_L31,Crash
-+GStreamer-H.264-V4L2@CANLMA2_Sony_C,Crash
-+GStreamer-H.264-V4L2@CANLMA3_Sony_C,Crash
-+GStreamer-H.264-V4L2@CAPA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAPAMA3_Sand_F,Crash
-+GStreamer-H.264-V4L2@CVCANLMA2_Sony_C,Crash
-+GStreamer-H.264-V4L2@CVFI1_SVA_C,Crash
-+GStreamer-H.264-V4L2@CVFI1_Sony_D,Crash
-+GStreamer-H.264-V4L2@CVFI2_SVA_C,Crash
-+GStreamer-H.264-V4L2@CVFI2_Sony_H,Crash
-+GStreamer-H.264-V4L2@CVMA1_Sony_D,Crash
-+GStreamer-H.264-V4L2@CVMA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CVMANL1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CVMANL2_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CVMAPAQP3_Sony_E,Crash
-+GStreamer-H.264-V4L2@CVMAQP2_Sony_G,Crash
-+GStreamer-H.264-V4L2@CVMAQP3_Sony_D,Crash
-+GStreamer-H.264-V4L2@CVMP_MOT_FLD_L30_B,Crash
-+GStreamer-H.264-V4L2@CVMP_MOT_FRM_L31_B,Crash
-+GStreamer-H.264-V4L2@CVNLFI1_Sony_C,Crash
-+GStreamer-H.264-V4L2@CVNLFI2_Sony_H,Crash
-+GStreamer-H.264-V4L2@CVPA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@FI1_Sony_E,Crash
-+GStreamer-H.264-V4L2@FM1_BT_B,Crash
-+GStreamer-H.264-V4L2@FM1_FT_E,Crash
-+GStreamer-H.264-V4L2@FM2_SVA_C,Crash
-+GStreamer-H.264-V4L2@MR6_BT_B,Crash
-+GStreamer-H.264-V4L2@MR7_BT_B,Crash
-+GStreamer-H.264-V4L2@MR8_BT_B,Crash
-+GStreamer-H.264-V4L2@MR9_BT_B,Crash
-+GStreamer-H.264-V4L2@SP1_BT_A,Crash
-+GStreamer-H.264-V4L2@Sharp_MP_Field_1_B,Crash
-+GStreamer-H.264-V4L2@Sharp_MP_Field_2_B,Crash
-+GStreamer-H.264-V4L2@Sharp_MP_Field_3_B,Crash
-+GStreamer-H.264-V4L2@Sharp_MP_PAFF_1r2,Crash
-+GStreamer-H.264-V4L2@Sharp_MP_PAFF_2r,Crash
-+GStreamer-H.264-V4L2@cabac_mot_fld0_full,Crash
-+GStreamer-H.264-V4L2@cabac_mot_mbaff0_full,Crash
-+GStreamer-H.264-V4L2@cabac_mot_picaff0_full,Crash
-+GStreamer-H.264-V4L2@cama1_vtc_c,Crash
-+GStreamer-H.264-V4L2@cama2_vtc_b,Crash
-+GStreamer-H.264-V4L2@cama3_vtc_b,Crash
-+GStreamer-H.264-V4L2@cavlc_mot_fld0_full_B,Crash
-+GStreamer-H.264-V4L2@cavlc_mot_mbaff0_full_B,Crash
-+GStreamer-H.264-V4L2@cavlc_mot_picaff0_full_B,Crash
-+GStreamer-H.264-V4L2@sp2_bt_b,Crash
-+GStreamer-H.265-V4L2@AMP_A_Samsung_7,Crash
-+GStreamer-H.265-V4L2@AMP_B_Samsung_7,Crash
-+GStreamer-H.265-V4L2@AMP_D_Hisilicon_3,Crash
-+GStreamer-H.265-V4L2@AMP_E_Hisilicon_3,Crash
-+GStreamer-H.265-V4L2@AMP_F_Hisilicon_3,Crash
-+GStreamer-H.265-V4L2@DBLK_A_MAIN10_VIXS_4,Crash
-+GStreamer-H.265-V4L2@DELTAQP_A_BRCM_4,Timeout
-+GStreamer-H.265-V4L2@INITQP_B_Main10_Sony_1,Crash
-+GStreamer-H.265-V4L2@IPRED_A_docomo_2,Crash
-+GStreamer-H.265-V4L2@IPRED_C_Mitsubishi_3,Crash
-+GStreamer-H.265-V4L2@MVDL1ZERO_A_docomo_4,Timeout
-+GStreamer-H.265-V4L2@PICSIZE_A_Bossen_1,Crash
-+GStreamer-H.265-V4L2@PICSIZE_B_Bossen_1,Crash
-+GStreamer-H.265-V4L2@PICSIZE_C_Bossen_1,Crash
-+GStreamer-H.265-V4L2@PICSIZE_D_Bossen_1,Crash
-+GStreamer-H.265-V4L2@PPS_A_qualcomm_7,Crash
-+GStreamer-H.265-V4L2@RAP_B_Bossen_2,Crash
-+GStreamer-H.265-V4L2@RPS_F_docomo_2,Crash
-+GStreamer-H.265-V4L2@SAODBLK_A_MainConcept_4,Timeout
-+GStreamer-H.265-V4L2@SAODBLK_B_MainConcept_4,Timeout
-+GStreamer-H.265-V4L2@SAO_G_Canon_3,Crash
-+GStreamer-H.265-V4L2@SDH_A_Orange_4,Crash
-+GStreamer-H.265-V4L2@TILES_A_Cisco_2,Timeout
-+GStreamer-H.265-V4L2@TILES_B_Cisco_1,Timeout
-+GStreamer-H.265-V4L2@TSUNEQBD_A_MAIN10_Technicolor_2,Crash
-+GStreamer-H.265-V4L2@TUSIZE_A_Samsung_1,Crash
-+GStreamer-H.265-V4L2@VPSSPSPPS_A_MainConcept_1,Crash
-+GStreamer-H.265-V4L2@WPP_A_ericsson_MAIN10_2,Crash
-+GStreamer-H.265-V4L2@WPP_B_ericsson_MAIN10_2,Crash
-+GStreamer-H.265-V4L2@WPP_C_ericsson_MAIN10_2,Crash
-+GStreamer-H.265-V4L2@WPP_D_ericsson_MAIN10_2,Crash
-+GStreamer-H.265-V4L2@WPP_D_ericsson_MAIN_2,Crash
-+GStreamer-H.265-V4L2@WPP_E_ericsson_MAIN10_2,Crash
-+GStreamer-H.265-V4L2@WPP_F_ericsson_MAIN10_2,Crash
-+GStreamer-H.265-V4L2@WP_A_MAIN10_Toshiba_3,Crash
-+GStreamer-H.265-V4L2@WP_MAIN10_B_Toshiba_3,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-lf-1920x1080.webm,Timeout
-+GStreamer-VP9-V4L2@vp90-2-08-tile_1x8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-08-tile_1x8_frame_parallel.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-1-2-4-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-1-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-2-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-4-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-4-2-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-2-4-8-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-8-4-2-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-2-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-2-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-4-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-4-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-16-intra-only.webm,Timeout
-+GStreamer-VP9-V4L2@vp90-2-22-svc_1280x720_1.webm,Timeout
-+GStreamer-VP9-V4L2@vp90-2-22-svc_1280x720_3.ivf,Fail
-+GStreamer-VP9-V4L2@vp91-2-04-yuv422.webm,Crash
-+GStreamer-VP9-V4L2@vp91-2-04-yuv444.webm,Crash
-diff --git a/drivers/media/ci/xfails/qcom-iris-ar50lt-gen2-qcm2290-flakes.txt b/drivers/media/ci/xfails/qcom-iris-ar50lt-gen2-qcm2290-flakes.txt
-new file mode 100644
-index 000000000000..981c544ad0a4
---- /dev/null
-+++ b/drivers/media/ci/xfails/qcom-iris-ar50lt-gen2-qcm2290-flakes.txt
-@@ -0,0 +1,17 @@
-+# Known-flaky tests on iris / ar50lt-gen2-qcm2290 (RB1, Gen2 firmware).
-+# One POSIX-extended regex per line, matched against "<decoder>@<vector>".
-+
-+FFmpeg-H.265-v4l2m2m@AMP_[DE]_Hisilicon_3
-+FFmpeg-VP9-v4l2m2m@vp90-2-12-droppable_3\.ivf
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_5_3-4\.webm
-+
-+# Results change from run to run in CI; not investigated yet.
-+^FFmpeg-H\.265-v4l2m2m@VPSSPSPPS_A_MainConcept_1$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-1\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-1\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_7_3-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_5_3-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_7_3-4\.webm$
+I also understand your final goal of allowing users to get the
+evidence for attestation without having them understand the details
+of each RoT. However, I'm not convinced that all that code needs to be
+in the kernel.
 
--- 
-2.47.3
+First, a RoT needs to be registered very early, before IMA starts or
+in general before the first measurement arrives. Requiring the core
+to be built-in is not enough: the providers must be guaranteed to be
+registered before IMA initializes too (tdx-guest can still be a
+module). Currently, if the selected RoT is not registered yet, IMA
+initialization fails.
+
+I agree with the general idea that the RoT selection should be outside
+IMA, but the framework should be really minimal: it should encompass
+only the real RoTs, allow enumerating the PCRs and their banks, and
+offer the PCR read/extend primitives. For now, it is fine that IMA
+uses all the available RoTs without any selection, with the PCR
+mapped to each RoT's register (like the UEFI CC PCR to MR mapping,
+e.g. PCR 10 to RTMR2 on TDX). The ability of IMA to use all of them
+indistinctly should be the precondition to move on to the rest.
+
+IMA also requires PCR extends to stay fully synchronous and lean.
+They must never be queued (that would violate the measure before load
+paradigm), and nothing heavy should run in the measurement path: in
+your series, every measurement allocates and copies an event per
+subscriber while holding ima_extend_list_mutex.
+
+Unmapped TPM algorithms (those without an enum hash_algo) must be
+handled as well: currently, the core accepts only enum hash_algo
+values, so such banks cannot be described.
+
+The next step is the unified log. I understand the need to coordinate
+PCR extends on shared PCRs, so that the log can be verified. But
+coordination requires everyone to use the same interface, agree on the
+log format, etc. That removes a lot of the current flexibility, and
+every attestation solution probably already has its own mechanism to
+achieve the same goal.
+
+At first, I would aim instead at the much easier goal of maintaining
+an ordered list of the RoT/PCR #/digests extended. A way to do that
+without any change in user space could be to monitor PCR extends
+through /dev/tpm and record the arguments in a linked list (just a
+hint, we can discuss the method). This is feasible since the digests
+of TPM2_PCR_Extend cannot be encrypted, and TPM2_PCR_Event returns the
+per-bank digests in the response. For the other RoTs, PCR extends can
+be intercepted in a similar way, at their native interface.
+
+Each application can then still maintain its own event log, and a
+user space collector gathers the logs from the various sources and
+presents them in the right order to the requestor.
+
+I think only maintaining the ordered list of RoT/PCR #/digests extended
+should be in the kernel (along with an option to stage it to user
+space, like IMA does now), and the rest should be moved to user space.
+
+Thanks
+
+Roberto
+
+> This series adds a common attestation subsystem. Its goal is to support
+> platform, TEE and device roots of trust through one model, including
+> TPM2, TDX, SEV-SNP, Arm CCA, FIRME, Caliptra and PCI/TSM-backed
+> devices, so that a program extends a register or asks for evidence
+> without knowing the hardware behind it. This first series implements
+> the common subsystem and a TDX provider. The native TDX interfaces,
+> /dev/tdx_guest, tsm_report and tsm_mr, stay as they are.
+>=20
+> RFC v1 [1] posted this and CTLV as one patchset. For convenience, v2
+> splits it in two, and this series applies on top of the CTLV series,
+> posted alongside as
+>=20
+>   [PATCH RFC v2 00/15] ctlv: Add a schema-driven TLV uAPI for character d=
+evices
+>=20
+> Each attestation device has a node, /dev/attestation/attestationN,
+> that speaks CTLV: a request is checked against the family's schema and
+> executed at once, rather than assembled through several files. The
+> base family, ctlv-attestation, has what every provider shares, so a
+> tool written against it works with any provider. TDX's family,
+> ctlv-attestation-tdx, inherits it and adds no ops. It fills the base
+> family's extension points: device-get's info with the TD's MRCONFIGID,
+> MROWNER and MROWNERCONFIG, and evidence-vendor-format with the two TDX
+> Quote formats.
+>=20
+> The base family's ops, as ctlvgen --signatures prints them, with the
+> purpose of each:
+>=20
+>   # What the device supports, fixed for its life, and its family's fields=
+.
+>   device-get() ->
+>       { caps: { evidence?: { objects[16]: { id, class, formats[4]?,
+>                                             vendor-formats[4]?, max-lengt=
+h,
+>                                             challenge-lengths[8]?: { leng=
+th?,
+>                                                                      min-=
+length?,
+>                                                                      max-=
+length? } } },
+>                 mr?: { flags } }, info: device-info }
+>=20
+>   # Evidence: each object named, written to a blob the caller supplies,
+>   # a signed one made by the call over the challenge.
+>   evidence-get(challenge?, objects[16]: { id, data: out blob }) ->
+>       { results[16]: { format?, vendor-format?, length }, mr-generation? =
+}
+>=20
+>   # Describe every MR, or the one an ID names.
+>   mr-get(id?) -> { items[]: { id, mr-desc } }
+>=20
+>   # One MR's values, a digest per bank, and the MR generation they
+>   # reflect.
+>   mr-read(id) -> { mr-generation, mr-values[hash-algo]: mr-value }
+>=20
+>   # Extend banks of one MR by the caller's digests.
+>   mr-extend(id, mr-values[hash-algo]: mr-value) -> { mr-generation }
+>=20
+> An mr-desc is an MR's name, its banks, what it allows and its register
+> index, and an mr-value one bank's hash algorithm and digest. The
+> userspace ABI gives each op's request, reply, errors and access.
+>=20
+> On TDX, evidence-get returns the Quote over a 64-byte challenge,
+> labelled a legacy or a DICE one, and, where ACPI describes it, the
+> CCEL event log. The MRs are MRTD, which cannot be extended, and RTMR0
+> to RTMR3, all SHA-384. With ctlvctl from the CTLV series and
+> CTLV_SPEC_DIR pointing at Documentation/ctlv/specs, the simulator's
+> output, rewritten for a TD, its lengths left out:
+>=20
+>   # The device and its family chain.
+>   $ ctlvctl list
+>   attestation/attestation0        ctlv/ctlv-attestation/ctlv-attestation-=
+tdx
+>=20
+>   # What it supports.
+>   $ ctlvctl exec attestation/attestation0 device-get
+>   # device-get, 1 fragment, generation 0
+>     device-get caps
+>       device-get caps.evidence
+>         device-get caps.evidence.objects
+>           device-get caps.evidence.objects.id 0
+>           device-get caps.evidence.objects.class signed
+>           device-get caps.evidence.objects.vendor-formats quote
+>           device-get caps.evidence.objects.vendor-formats quote-dice
+>           device-get caps.evidence.objects.max-length 131048
+>           device-get caps.evidence.objects.challenge-lengths
+>             device-get caps.evidence.objects.challenge-lengths.length 64
+>         device-get caps.evidence.objects
+>           device-get caps.evidence.objects.id 1
+>           device-get caps.evidence.objects.class event-log
+>           device-get caps.evidence.objects.formats ccel
+>           device-get caps.evidence.objects.max-length ...
+>       device-get caps.mr
+>         device-get caps.mr.flags extend
+>     device-get info
+>       device-info.mrconfigid hex:0000000000000000000000000000000000000000=
+00000000000000000000000000000000000000000000000000000000
+>       device-info.mrowner hex:0000000000000000000000000000000000000000000=
+00000000000000000000000000000000000000000000000000000
+>       device-info.mrownerconfig hex:0000000000000000000000000000000000000=
+00000000000000000000000000000000000000000000000000000000000
+>=20
+>   # A Quote over a 64-byte nonce, written to quote.bin.
+>   $ nonce=3D$(openssl rand -hex 64)
+>   $ ctlvctl exec attestation/attestation0 evidence-get --json \
+>           '{"challenge":"hex:'"$nonce"'",
+>             "objects":[{"id":0,"data":{"file":"quote.bin"}}]}'
+>   # evidence-get, 1 fragment, generation 0
+>     mr-generation 0
+>     evidence-get results
+>       evidence-get results.vendor-format quote
+>       evidence-get results.length ...
+>=20
+>   # Every MR.
+>   $ ctlvctl exec attestation/attestation0 mr-get
+>   # mr-get, 1 fragment, generation 0
+>     mr-get items
+>       mr-get items.id 0
+>       mr-desc.name mrtd
+>       mr-desc.supported-hash-algorithms HASH_ALGO_SHA384
+>       mr-desc.caps 0
+>     mr-get items
+>       mr-get items.id 1
+>       mr-desc.name rtmr0
+>       mr-desc.supported-hash-algorithms HASH_ALGO_SHA384
+>       mr-desc.register-index 0
+>       mr-desc.caps extend
+>     ...
+>=20
+>   # The value of RTMR0, MR 1.
+>   $ ctlvctl exec attestation/attestation0 mr-read id=3D1
+>   # mr-read, 1 fragment, generation 0
+>     mr-generation 0
+>     mr-values
+>       mr-value.hash-algo HASH_ALGO_SHA384
+>       mr-value.data hex:b57a300eac0c9b8593bafbadee812f8915456913c28010dab=
+20d700446169bdd56e1af87ce94d66c8fd2d456b3e42826
+>=20
+>   # Extend RTMR3, MR 4, by a file's SHA-384 digest.
+>   $ digest=3D$(sha384sum app.img | cut -d' ' -f1)
+>   $ ctlvctl exec attestation/attestation0 mr-extend --json \
+>           '{"id":4,"mr-values":[{"hash-algo":"HASH_ALGO_SHA384",
+>                                  "data":"hex:'"$digest"'"}]}'
+>   # mr-extend, 1 fragment, generation 0
+>     mr-generation 1
+>=20
+> This series is the first part. The branch [2] has the whole work,
+> building on it: CTLV's events, the MR journal with IMA as its first
+> user, memfd and dma-buf evidence blobs, an mr-extend that hashes the
+> caller's data, evidence acceptance and device security, a simulation
+> provider, KUnit tests and selftests.
+>=20
+> The series adds 3480 lines:
+>=20
+>   attestation core, C               1340
+>   generated files                    770
+>   TDX provider, C                    470
+>   docs                               462
+>   family specifications              206
+>   ABI snapshots                      170
+>   registry, build                     62
+>=20
+> Changes since RFC v1, each patch listing its own:
+>=20
+> - Each evidence object has an ID, a class, signed or event-log, and
+>   the formats it may have: from evidence-format for a layout a
+>   standard defines, from evidence-vendor-format, whose values the
+>   device's family gives, for a vendor's. A signed object lists the
+>   challenge lengths it takes.
+> - evidence-get names objects by ID, may omit the challenge, and takes
+>   output blobs of any length, failing with the length one needs.
+> - TDX labels each Quote, returns the CCEL log, and leaves the
+>   TDREPORT to /dev/tdx_guest.
+> - The MR journal and its notifications are left out, until IMA uses
+>   the subsystem.
+> - mr-extend may extend some of an MR's banks, and every MR can be
+>   read.
+> - mr-get, a query, describes every MR or the one its optional id
+>   names, and mr-dump is gone.
+> - Attestation has its own class and /dev/attestation/ nodes, and the
+>   TDX provider is part of tdx-guest instead of a module of its own.
+> - The specs are written as op trees and records, with a comment on
+>   every item, and a userspace ABI document describes the family.
+>=20
+> The patches:
+>=20
+>   1      the base family's specification and generated files
+>   2      the userspace ABI
+>   3-5    the provider and instance core, the MRs, and the CTLV ops
+>   6      how to write a provider
+>   7      tdx-guest's native attestation service, for the provider
+>   8-9    the TDX family's specification and implementation
+>=20
+> Note to reviewers: the uAPI, in 1 and 2, and the provider API, in 3
+> and 6, matter most at this stage.
+>=20
+> [1] https://lore.kernel.org/all/20261015145053.3664509-1-jiri@resnulli.us=
+/
+> [2] https://github.com/jpirko/linux_mlxsw/commits/wip_attestation_all_2
+>=20
+> Jiri Pirko (9):
+>   attestation: Add the base family specification and generated files
+>   Documentation: attestation: Add userspace ABI
+>   attestation: Prepare provider and instance core
+>   attestation: Prepare measurement registers
+>   attestation: Add CTLV operation handling
+>   Documentation: attestation: Describe how to write a provider
+>   tdx-guest: Expose the native attestation service API
+>   attestation: Add the TDX family specification and generated files
+>   attestation: Add the TDX family implementation
+>=20
+>  .../ctlv/abi/ctlv-attestation-tdx.yaml        |  21 +
+>  Documentation/ctlv/abi/ctlv-attestation.yaml  | 147 +++++
+>  Documentation/ctlv/abi/families.registry.yaml |   2 +
+>  Documentation/ctlv/families.yaml              |   2 +
+>  Documentation/ctlv/generated-files.yaml       |  14 +
+>  .../ctlv/specs/ctlv-attestation-tdx.yaml      |  25 +
+>  .../ctlv/specs/ctlv-attestation.yaml          | 181 +++++++
+>  Documentation/driver-api/attestation.rst      |  99 ++++
+>  Documentation/driver-api/index.rst            |   1 +
+>  .../userspace-api/attestation-tdx.rst         |  59 +++
+>  Documentation/userspace-api/attestation.rst   | 294 ++++++++++
+>  Documentation/userspace-api/index.rst         |   1 +
+>  Documentation/virt/coco/tdx-guest.rst         |   8 +
+>  MAINTAINERS                                   |  13 +
+>  drivers/Kconfig                               |   2 +
+>  drivers/Makefile                              |   1 +
+>  drivers/attestation/Kconfig                   |  16 +
+>  drivers/attestation/Makefile                  |   5 +
+>  drivers/attestation/core/core.c               | 500 ++++++++++++++++++
+>  drivers/attestation/core/ctlv.c               | 499 +++++++++++++++++
+>  drivers/attestation/core/internal.h           |  34 ++
+>  drivers/attestation/core/mr.c                 |  64 +++
+>  .../generated/ctlv_attestation_gen.c          | 179 +++++++
+>  .../generated/ctlv_attestation_gen.h          | 204 +++++++
+>  drivers/virt/coco/tdx-guest/Kconfig           |   4 +-
+>  drivers/virt/coco/tdx-guest/Makefile          |   6 +
+>  drivers/virt/coco/tdx-guest/attestation.c     | 313 +++++++++++
+>  .../coco/tdx-guest/ctlv_attestation_tdx_gen.c |  65 +++
+>  .../coco/tdx-guest/ctlv_attestation_tdx_gen.h |  44 ++
+>  drivers/virt/coco/tdx-guest/internal.h        |  48 ++
+>  .../coco/tdx-guest/{tdx-guest.c =3D> main.c}    | 137 ++++-
+>  include/linux/attestation.h                   | 243 +++++++++
+>  include/uapi/ctlv/ctlv_attestation_gen.h      | 234 ++++++++
+>  include/uapi/ctlv/ctlv_attestation_tdx_gen.h  |  42 ++
+>  include/uapi/ctlv/ctlv_families_gen.h         |   2 +
+>  35 files changed, 3480 insertions(+), 29 deletions(-)
+>  create mode 100644 Documentation/ctlv/abi/ctlv-attestation-tdx.yaml
+>  create mode 100644 Documentation/ctlv/abi/ctlv-attestation.yaml
+>  create mode 100644 Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
+>  create mode 100644 Documentation/ctlv/specs/ctlv-attestation.yaml
+>  create mode 100644 Documentation/driver-api/attestation.rst
+>  create mode 100644 Documentation/userspace-api/attestation-tdx.rst
+>  create mode 100644 Documentation/userspace-api/attestation.rst
+>  create mode 100644 drivers/attestation/Kconfig
+>  create mode 100644 drivers/attestation/Makefile
+>  create mode 100644 drivers/attestation/core/core.c
+>  create mode 100644 drivers/attestation/core/ctlv.c
+>  create mode 100644 drivers/attestation/core/internal.h
+>  create mode 100644 drivers/attestation/core/mr.c
+>  create mode 100644 drivers/attestation/generated/ctlv_attestation_gen.c
+>  create mode 100644 drivers/attestation/generated/ctlv_attestation_gen.h
+>  create mode 100644 drivers/virt/coco/tdx-guest/attestation.c
+>  create mode 100644 drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.=
+c
+>  create mode 100644 drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.=
+h
+>  create mode 100644 drivers/virt/coco/tdx-guest/internal.h
+>  rename drivers/virt/coco/tdx-guest/{tdx-guest.c =3D> main.c} (79%)
+>  create mode 100644 include/linux/attestation.h
+>  create mode 100644 include/uapi/ctlv/ctlv_attestation_gen.h
+>  create mode 100644 include/uapi/ctlv/ctlv_attestation_tdx_gen.h
+>=20
 
