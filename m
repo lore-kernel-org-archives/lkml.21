@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797619111;
-	b=WJ0ns4bKgVmBWqp3iq7F7miaYMkii3Jf2Kt8CyLXpLX/YyvpHbQP0DS2qK3vySU+5eD0
-	 MMh9dTa0/+H7qpi+ZFt3DqmvMEd56x6STf0jAcDBIniB+HxegzonjcTpSiQVqRWO/uC+z
-	 LRmjIq88sjdvSkg+c0ODCQTHaRLZVtjQccoFT/+OtxcEK7h9DdubPcOJYy36fA2KZnGvK
-	 Xo6ciZPJXLRKLyFJtaZyWGzG8TOJPGz5vA6mHbKBMjISAxIh1I8cqfUEZnIhrK0rAHwSC
-	 JGQX3kOatXqcYPrKeQeIB/kp1ELtXzWyKEU7jusfwzMG+rMFeIA68tgOlhumhS559Eg==
+	b=a3ju9a5uHvA5+1cahfe1NY7xYuekqjeg8K/HoBE2SJ0fUNy0t8LQWGkZ0ZoDgY5r3LNB
+	 xsex0oyrHA8dRWZ+lsbFFeUDcUXS7awqePidb/YHT2aph3mAosH9/LyvOMIhAWv95wV+2
+	 X+rOxKDJx6HvQAV+eIuNF8RYKDwsM2t1meTm3dvJrA1RNrM7drlqGAGQ/WxvW1/Rv6srt
+	 2pxxvdwTFhWgh0l2omwD2QpPgKbkgvdAsJc8R8ChrDInBrtbknn/n68HusUGRZecma6fl
+	 DQk3U2V/40AXjxsdmd9PSJ1bmmDuMM+yUid+wbsyYjDiCfVAjmz8d9bHEJfEzy7c/xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797619111;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lc7Lkpe0on68rHCvl/PB9ZJQksBUXE58Q7+VFWEWu3I=;
-	b=jCU8mPGsgz+qpAc+VGusrTOEWaCuEKqGwZrofx5H3NNHMh75suR7oKoLc6l17VQSIncZ
-	 2pf/XjM8IqbkKRcDD0KuGYqWleg7EXxxiCyGzFAVH91/TJ+NnRjsi1JjGsMGT0JjFT4jt
-	 2EzGX820K8e6lqi5fLhiiaKFWPbwkM6hDREJmsiRsftOA/xNsDOwCeGMYewv1vVbwKrr3
-	 DFd0CygrUKht+lvsFt5bd1LW8oQLCB6SmIsfx5gmm4jeLRJKf7wwRhGsO+w9pAhlm2H7f
-	 7jaIE/3+g45+dTnT27O/dHesBtUqnjaEQZK6ZHl9a4cgst3YsEQsgmNoQysWiP50SxA==
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=rHdDLqFYhbp8sHhfj0UKcwGezCZYANxufV8xEhIdylw=;
+	b=zR0CgydaM+9QlXQrpXzmfA8+lgfDimPlnGVZ2gIL5uAa06D7SQk86B6Pn9VeszQXAEoN
+	 AcZvylvOaK63PLSH22U5QF+DdUEBWWusVqDOpA+ja3p96j47i+3+aL14e2TQ7amkCnr69
+	 +cJB8TKio1lgMAGw/zEaqqweAzBg3luIXRfqYkmo4ztzJvnV99tkDkZb/9txqBEpnf+B9
+	 aMAJ1zTG0ZoyPTJV+wCfWmulmUyUL2cZZ1qX5A39CKL6GKkyDIjDSRJJ/4B+KlwUhpMfY
+	 ihVbfF72QmkmkezicrgBwUPLZvD6y7myr7RyngbuApqrKqWa5VPEyNekpTdy42joZUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEsUIFWK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EgdevHMj;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6960606A332;
-	Fri, 18 Dec 2026 18:38:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9873606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:38:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9873606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEsUIFWK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0391F000DD;
-	Fri, 18 Dec 2026 18:38:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619110;
-	bh=lc7Lkpe0on68rHCvl/PB9ZJQksBUXE58Q7+VFWEWu3I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OEsUIFWKxo+kZYXsYwFqxu7lA4jevktEz7mxdYE3LaP7fpB3Yf1PWly/axfODpqy1
-	 Xp8EPMzEW85rAIvkDfYTj6Eybt5++1SCA7v9dBRPllCZimfqSMdNNIXkm/vuCxyOic
-	 HMjpscsDX+vhjFCVwCKtYZxNwwfSXi+vPuQQImHGvpx0vYN9bKBEu2xuh8L2M99AAy
-	 HnbHW1EqduxzYRc2rB61p5KvOAe50Nmc1/7eAzdqAZqRZd8doPEDb2Rx7q/96ChPb1
-	 wx5amYf+6hZDKvp9+69b/wK3tWPuQVMWCZ/tmfrJWfHQRVJ0X1rQXhFRjuUaPFJUsU
-	 f9TEhqccIGw4g==
-Date: Fri, 18 Dec 2026 18:38:25 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: light: st_uvis25: allocate trigger before
- request_irq
-Message-ID: <20261218183825.09645ace@jic23-hlaptop>
-In-Reply-To: <20261213-b191-v2-v2-1-85c9c515dbcc@stu.pku.edu.cn>
-References: <20261213-b191-v2-v2-1-85c9c515dbcc@stu.pku.edu.cn>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EgdevHMj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797619109;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rHdDLqFYhbp8sHhfj0UKcwGezCZYANxufV8xEhIdylw=;
+	b=EgdevHMjHkN624z6aLUl1EWVVzWSN0z6Pmll1L2e+m7LleStc4jOhan/G9A8wqxoOlU3ev
+	IvLIk8dy/Q6xTjDuOXwXvEeCWTyi2VbUUNhmGdFPAsc7YweZr+k8ehAi41CV8VEBxJaCqz
+	HFo2fJpaPKm70OrqFqEbR+ctrQj4KP4=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-369-iy_4jwXJNsOsnks8ZxZlOg-1; Fri,
+ 18 Dec 2026 18:38:24 +0000
+X-MC-Unique: iy_4jwXJNsOsnks8ZxZlOg-1
+X-Mimecast-MFC-AGG-ID: iy_4jwXJNsOsnks8ZxZlOg_1797619103
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6418D19560B2;
+	Fri, 18 Dec 2026 18:38:23 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A751B180034D;
+	Fri, 18 Dec 2026 18:38:21 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org
+Cc: stable@vger.kernel.org,
+	Sean Christopherson <seanjc@google.com>
+Subject: [PATCH v3 1/6] KVM: x86: allow handle_exit_irqoff to return EXIT_FASTPATH_*
+Date: Fri, 18 Dec 2026 19:38:13 +0100
+Message-ID: <20261218183818.345789-2-pbonzini@redhat.com>
+In-Reply-To: <20261218183818.345789-1-pbonzini@redhat.com>
+References: <20261218183818.345789-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,73 +79,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On Sun, 13 Dec 2026 16:21:42 +0800
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
+Let handle_exit_irqoff() pass what it did to vcpu_enter_guest() and/or
+handle_exit().  This will be needed to trigger async page fault handling,
+and to suppress reflection of APF #PF exceptions, once vcpu->arch
+will no longer have a host_apf_flags field.
 
-> The interrupt thread can run as soon as request_threaded_irq() returns
-> and dereferences hw->trig, which is allocated later.  Allocate the
-> trigger first.
-> 
-> Fixes: 3025c8688c1e ("iio: light: add support for UVIS25 sensor")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org
+Reviewed-by: Sean Christopherson <seanjc@google.com>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Link: https://patch.msgid.link/20261105164531.313849-5-pbonzini@redhat.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+---
+ arch/x86/include/asm/kvm_host.h | 2 +-
+ arch/x86/kvm/svm/svm.c          | 4 +++-
+ arch/x86/kvm/vmx/main.c         | 6 ++++--
+ arch/x86/kvm/x86.c              | 3 ++-
+ 4 files changed, 10 insertions(+), 5 deletions(-)
 
-Similar to other patches, have you verified if this is a spurious
-interrupt only case?  The driver does some stuff that looks like it
-might be resetting state before this (sadly I can't find a working link
-to the datasheet).  
+diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
+index 1ee4b127004d..b8f169d64b25 100644
+--- a/arch/x86/include/asm/kvm_host.h
++++ b/arch/x86/include/asm/kvm_host.h
+@@ -1680,7 +1680,7 @@ struct kvm_x86_ops {
+ 			       struct x86_instruction_info *info,
+ 			       enum x86_intercept_stage stage,
+ 			       struct x86_exception *exception);
+-	void (*handle_exit_irqoff)(struct kvm_vcpu *vcpu);
++	fastpath_t (*handle_exit_irqoff)(struct kvm_vcpu *vcpu);
+ 
+ 	void (*update_cpu_dirty_logging)(struct kvm_vcpu *vcpu, bool enable);
+ 
+diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+index 86af99909a08..cd4fc9f49857 100644
+--- a/arch/x86/kvm/svm/svm.c
++++ b/arch/x86/kvm/svm/svm.c
+@@ -5087,7 +5087,7 @@ static int svm_check_intercept(struct kvm_vcpu *vcpu,
+ 	return ret;
+ }
+ 
+-static void svm_handle_exit_irqoff(struct kvm_vcpu *vcpu)
++static fastpath_t svm_handle_exit_irqoff(struct kvm_vcpu *vcpu)
+ {
+ 	switch (to_svm(vcpu)->vmcb->control.exit_code) {
+ 	case SVM_EXIT_EXCP_BASE + MC_VECTOR:
+@@ -5099,6 +5099,8 @@ static void svm_handle_exit_irqoff(struct kvm_vcpu *vcpu)
+ 	default:
+ 		break;
+ 	}
++
++	return EXIT_FASTPATH_NONE;
+ }
+ 
+ static void svm_setup_mce(struct kvm_vcpu *vcpu)
+diff --git a/arch/x86/kvm/vmx/main.c b/arch/x86/kvm/vmx/main.c
+index d75170a6199e..6c86cf535083 100644
+--- a/arch/x86/kvm/vmx/main.c
++++ b/arch/x86/kvm/vmx/main.c
+@@ -941,10 +941,10 @@ static void handle_external_interrupt_irqoff(struct kvm_vcpu *vcpu,
+ 	vcpu->arch.at_instruction_boundary = true;
+ }
+ 
+-static void vt_handle_exit_irqoff(struct kvm_vcpu *vcpu)
++static fastpath_t vt_handle_exit_irqoff(struct kvm_vcpu *vcpu)
+ {
+ 	if (to_vt(vcpu)->emulation_required)
+-		return;
++		return EXIT_FASTPATH_NONE;
+ 
+ 	switch (vt_get_exit_reason(vcpu).basic) {
+ 	case EXIT_REASON_EXTERNAL_INTERRUPT:
+@@ -959,6 +959,8 @@ static void vt_handle_exit_irqoff(struct kvm_vcpu *vcpu)
+ 	default:
+ 		break;
+ 	}
++
++	return EXIT_FASTPATH_NONE;
+ }
+ 
+ static int vt_handle_exit(struct kvm_vcpu *vcpu,
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index e066146e2306..bef2b2ccc009 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
+@@ -8515,7 +8515,8 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
+ 	if (vcpu->arch.xfd_no_write_intercept)
+ 		fpu_sync_guest_vmexit_xfd_state();
+ 
+-	kvm_x86_call(handle_exit_irqoff)(vcpu);
++	if (exit_fastpath == EXIT_FASTPATH_NONE)
++		exit_fastpath = kvm_x86_call(handle_exit_irqoff)(vcpu);
+ 
+ 	if (vcpu->arch.guest_fpu.xfd_err)
+ 		wrmsrq(MSR_IA32_XFD_ERR, 0);
+-- 
+2.56.1
 
-As with the others, I'm fine with tidying this up as an ordering
-improvement / hardening of the driver, but perhaps not as a fix.
-
-Jonathan
-
-
-> ---
-> Allocate the trigger before requesting the IRQ.
-> ---
->  drivers/iio/light/st_uvis25_core.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/iio/light/st_uvis25_core.c b/drivers/iio/light/st_uvis25_core.c
-> index 94d5261b2663..d9d0ff5d09dc 100644
-> --- a/drivers/iio/light/st_uvis25_core.c
-> +++ b/drivers/iio/light/st_uvis25_core.c
-> @@ -192,13 +192,6 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
->  	if (err < 0)
->  		return err;
->  
-> -	err = devm_request_threaded_irq(dev, hw->irq, NULL,
-> -					st_uvis25_trigger_handler_thread,
-> -					irq_type | IRQF_ONESHOT,
-> -					iio_dev->name, hw);
-> -	if (err)
-> -		return err;
-> -
->  	hw->trig = devm_iio_trigger_alloc(dev, "%s-trigger",
->  					  iio_dev->name);
->  	if (!hw->trig)
-> @@ -206,6 +199,13 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
->  
->  	iio_trigger_set_drvdata(hw->trig, iio_dev);
->  
-> +	err = devm_request_threaded_irq(dev, hw->irq, NULL,
-> +					st_uvis25_trigger_handler_thread,
-> +					irq_type | IRQF_ONESHOT,
-> +					iio_dev->name, hw);
-> +	if (err)
-> +		return err;
-> +
->  	return devm_iio_trigger_register(dev, hw->trig);
->  }
->  
-> 
-> ---
-> base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-> change-id: 20261212-b191-v2-9835ae361537
-> 
-> Best regards,
 
