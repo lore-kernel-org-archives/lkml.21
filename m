@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.122
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797560654;
-	b=eior5vXQd65Lk5VYB/yK3KMpYi93VzCGWl3G1GL0ooetJOa1piC7BKV53VSiujCaSJ6O
-	 Ygs5bGClOIXnUZGWqPCmXJ+VsTTPnZe4BBapB4pQ3Hqixs846AFl7L/i7+xLVTxKM6pHO
-	 YAQ8I7REWK5BeUI5wT4N5t5V0Ls1CWdQ2785HFNEuBSzy640Pf/n5fFytupQVE0qgIIPD
-	 1HHP7T0topw38BRchXuxUOIc0uNPLP6OiJjrJJg+bB6xaD5tnxiYGSyHRzbwo5uqB7spF
-	 GSPwwGZmxFB/zKsrOQEwU82g+cjZkWEbSjNh8DDwLsZGqyRMfr9mjvWX7oJszcgGFKA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560654;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ypWF7e3ATCsO8kSRbmYtaJ+b5eSWJbOtsV2HlGoMaCk=;
-	b=GlT7LC+QfP/IhRuO32sUUQ0mdMUzcC5X6iCAu+H6JuIXFj2Kl2cE2v8hkDgQFTiAqQv3
-	 +R85Rih0gFmgnwPP778gWPeOaUw0yUymAAN45fQggU+E9AwY4rymSwj8J4Asfi9uj7+a7
-	 pNtMSkQVocOZCj4dH1AUnRyPeG/SMOMOAQmGNJF+RuZxW8NakbC5s4PO70npgMKSM4fyC
-	 4TxBIF/95UQE2e6nYyTrdbW+t9rWWvA8y/UCfurD9V+gFxs77JTZ0oW954lHcvobAKup9
-	 umKdHpluYdQuw2AfUT70HpdB904j/RRNyXKVbUXdyoNUVHveVeVvASwGn/wY98zSprw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=CftHXHsJ;
-	arc=none smtp.remote-ip=115.124.28.122
-Received: from out28-122.mail.aliyun.com (out28-122.mail.aliyun.com [115.124.28.122])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797560650;
+	b=U71IsjqyaAc6tLvLdLA1NIk6Fzisj23OUjolq0aYULyEd/8q2gCKkrdH/fNufzfLsUPg
+	 DrANXJNqVJNbX5qjEvQ4xk7/fOgLRIw5E06tvC6XK65BONeqbhaEUMEjHq6LDyG5b5/6o
+	 /SK8AsYRzahYYZbMapcyQ0IxcSIeSCVQgCU8cxRgp+eLBd8S9oMm3zashdvQL2D7+1zVI
+	 JJOGGd9meCEnDgd/yAVntubLZAgtwbyVSySBAL6VIclce/33N7jK9aFi6BP7ZMq0Y05wl
+	 h7MAk6g/x+ltFOjoR1+dD6gZwqP3cv3TQhrzs+GXwkKtbvkANSbfoNlk3Uu++XsPBkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560650;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JRKFOocVSfcJDKOks3ro+SNISiAjT4t6gAmVccGlit8=;
+	b=OM7LuHkRGw/yFleZcLWXL2lhDBeQ9qnljgeQ23SdSyI0saV2vyrJmHrp3virbadUv+jQ
+	 JIha4fPbGdbu65qNWMlVtTMy57j4yDAyEMbP+kpcVuTiIonMi7mP30HI8FMrZaTr4jlWZ
+	 Yc0iHmMPtvNgLmzXj8od0aK5dm7vW3lllZP+S1l8nD5rFYO2cvM1hZvcgIortcb00bJMK
+	 FxsLEkxjriLkyk/yUbUzZRiUvBK/XMN0rvsow1TPM6F+xUELn1OFr7tY+OmB+Jl/c+D5E
+	 PEbHUk2xUU5CiLln6Tg6XG1Zq5XH406CcuqfLS3fqauxc6OphgWdWniXAism9gfTUUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aEOas/vG";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39496606A32F;
+	Fri, 18 Dec 2026 02:24:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEOas/vG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797560649;
+	b=lFLQtftTbUv19DEGM7iSIKrYeiH/T1gNlVaDYowS9UgHSuUhZLbprspjTmbxQ1nKDEvV
+	 vqKE64nSmDQfN/ULG3G4l/Z5+CJLXNFQqcQ7GXlfeGR1GDNdopuor0685GP6++j+TaiEz
+	 H//r26k2UWjIoC2AC3FP1bXDVMhZ1T5OoQWnv4sg9MGWR45o+oD7B2Ai7q5m5n94z1A8T
+	 BGqZl7SjY+ANf7vQOFXUDaVvi6pAHx/bYPvMAxO6a1J5vuktel01ZTbQhUeAmhGtErSoQ
+	 eTZGQYX8jteERW9obCSFNF5dJ/xr4zHYdUclDLoCNOkOVglSpIkA86owP3qUl6zeFcw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797560649;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JRKFOocVSfcJDKOks3ro+SNISiAjT4t6gAmVccGlit8=;
+	b=JqEDMNao7f4rQVHLw7BUL7Zb3Dc7eWRPocPJkMdCcnYu2qFlwdJ6UT3y4Q+10OFuX/6Z
+	 RCQb8mfWgaM96PZ1eP3pGns+xZmJZ/Z+KaoYlucoe33GuwD8wKN0D7yB1O58OKcS/2Z7c
+	 JeOLi0aF0eQwTV/7Z+gNVeIAOnvvdB5h0QUF9huVPHYNT0Yrm4bY2lUL0EZ2XkYgVIFwJ
+	 aQsw7/rKEAAmA36MF2uuYObwNm1ksR0u+CXudxwO01XNlPb2tahb9nz9OAPd9hCiUVIfc
+	 5NBpbDa6n3TZpb43c0u6WC6QRL95Ld5qcrPqlgNKy+saB797Ppk5qtR4wU1Lu8qEtNQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A2F606A6A6;
-	Fri, 18 Dec 2026 02:24:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A2F606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=CftHXHsJ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797560645; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=ypWF7e3ATCsO8kSRbmYtaJ+b5eSWJbOtsV2HlGoMaCk=;
-	b=CftHXHsJpCt0CEsfmkhbgv34S55SNbpHRbiNnRd1AjETc566f5N/HugkAQ1RlZS6bbBra+j1sEa6HAFA0a3OWfnGQ9boNYIQ8n9/asJQBRtwqR+8lpqrdwu8nlB+nWgDI5U4Qt5QU4LZ7YASYJ3cJfwrusUA+VWwFbpdoXOyqQc=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1095912|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00213071-0.000846236-0.997023;FP=1907242273467428089|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kQaDYUP_1797560643;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQaDYUP_1797560643 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 10:24:04 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: Andreas Larsson <andreas@gaisler.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: greth: keep the TX rollback inside the descriptor ring
-Date: Fri, 18 Dec 2026 10:24:03 +0800
-Message-ID: <20261218022403.136060-1-guozh23@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 159C81F000DB;
+	Fri, 18 Dec 2026 02:24:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797560649;
+	bh=JRKFOocVSfcJDKOks3ro+SNISiAjT4t6gAmVccGlit8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aEOas/vGyLtW32yQ21EeInIhZHr/buLYBZlzHHW1j/hVTmA4vLy/+eDBDPSO7Yzo9
+	 YBXSinlyfnm8f7nDDfPAT8nAmZPQN3+b3RcHpwru5P/XtCkhZei9hbdJ4VXAE4ilt2
+	 0LEE7W2kJPFPAgvl6PpqN6HCJo2uDJL3oO52/JuP2hyj77I1vabjTV6v3xXAf8XVnM
+	 9ZpPY7mbw+sVX3YMb4p4Vj8yJMrLXGhpm9v85hlJGJ2hn59U8hzHLzHzoonHsNRVUB
+	 nOz4PvOMWzX5Txfjj6QxuBnc/n9sSZHIhd6IeYxZiuqNh5F7aC3C/LvVm3RPLZaxu7
+	 ygveX+HEZG0eg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 933F44228E;
+	Fri, 18 Dec 2026 02:24:08 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Date: Fri, 18 Dec 2026 02:24:04 +0000
+Subject: [PATCH v6 1/2] dt-bindings: thermal: amlogic: Add A9 thermal
+ bindings
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,56 +83,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-a9-thermal-v6-1-7e7896eff6c7@amlogic.com>
+References: <20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com>
+In-Reply-To: <20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com>
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797560646; l=1127;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=Y8e9QwMEkNm+I8Ugx+tdktreJd/FPjVjHhzjpv82ZBc=;
+ b=XtIBWUGmkqufnqzEdQOajTv7gjSsIfHeYMMIPiwTBGxlNzzIwinEYZx/pgXi52vxV3k3u+V1R
+ PaSJewLwFbcA9gWKudAnHJ7JfWgFxHkRjGcIfJi83NjaCSAndD4df4z
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Reply-To: xianwei.zhao@amlogic.com
+Content-Transfer-Encoding: 7bit
 
-When a fragment cannot be mapped for DMA, greth_start_xmit_gbit() has to
-unmap what it mapped so far.  It walks from tx_next towards curr_tx, the
-descriptor it stopped at, but adds the loop counter to the ring index
-instead of masking it:
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
-        for (i = 0; greth->tx_next + i != curr_tx; i++) {
-                bdp = greth->tx_bd_base + greth->tx_next + i;
+Document the thermal controller compatibles for the Amlogic A9 SoC.
 
-tx_next and curr_tx are indices into a 128 entry ring, so a transmit
-whose fragments wrap around the end has curr_tx numerically below
-tx_next.  The sum then runs past the end of the descriptor array without
-ever being equal to curr_tx: dma_unmap_single() gets addresses read from
-beyond the array, and greth_write_bd() clears status words there.
-
-Walk the ring with NEXT_TX(), like the rest of the driver, so that the
-rollback stops at curr_tx and stays inside the array.
-
-A userspace copy of the rollback loop, given tx_next = 120 and curr_tx = 5,
-walks past the 128 entry descriptor array and is reported by
-AddressSanitizer:
-
-  ERROR: AddressSanitizer: heap-buffer-overflow
-  READ of size 4
-  4 bytes to the right of 1024-byte region
-
-Fixes: d4c41139df6e ("net: Add Aeroflex Gaisler 10/100/1G Ethernet MAC driver")
-Cc: stable@vger.kernel.org
-Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
 ---
- drivers/net/ethernet/aeroflex/greth.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/aeroflex/greth.c b/drivers/net/ethernet/aeroflex/greth.c
-index a593adc16c78..550c32f28c19 100644
---- a/drivers/net/ethernet/aeroflex/greth.c
-+++ b/drivers/net/ethernet/aeroflex/greth.c
-@@ -564,8 +564,8 @@ greth_start_xmit_gbit(struct sk_buff *skb, struct net_device *dev)
+diff --git a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+index e72cb39ac635..11f00c4e34fa 100644
+--- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
++++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+@@ -23,6 +23,7 @@ properties:
+           - const: amlogic,g12a-thermal
+       - enum:
+           - amlogic,a1-cpu-thermal
++          - amlogic,a9-thermal
+           - amlogic,t7-thermal
  
- frag_map_error:
- 	/* Unmap SKB mappings that succeeded and disable descriptor */
--	for (i = 0; greth->tx_next + i != curr_tx; i++) {
--		bdp = greth->tx_bd_base + greth->tx_next + i;
-+	for (i = greth->tx_next; i != curr_tx; i = NEXT_TX(i)) {
-+		bdp = greth->tx_bd_base + i;
- 		dma_unmap_single(greth->dev,
- 				 greth_read_bd(&bdp->addr),
- 				 greth_read_bd(&bdp->stat) & GRETH_BD_LEN,
+   reg:
+@@ -84,7 +85,9 @@ allOf:
+       properties:
+         compatible:
+           contains:
+-            const: amlogic,t7-thermal
++            enum:
++              - amlogic,a9-thermal
++              - amlogic,t7-thermal
+     then:
+       properties:
+         clocks:
+
 -- 
-2.50.1
+2.52.0
+
 
