@@ -1,112 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599824;
-	b=f3ptwdXzlXxy46F+xs6LYOkCuJh9GsKoiZ6TKLAoC4e9eu4QD5g4O063wn8aPKVJskwM
-	 2FHF83nSK7QN2Hh7Mpx75d973YzH4Wk3SgbOJmQ1wOe6MOaWv3D9OVUF3CTQ2GjfDqGFJ
-	 JZWgoRncOm/lTg+oV1hsvU1yphfGtOJBLapWRVx7jz3tghhlZOUbt4M0+bkPZX3ws7VQI
-	 MLsduAUZKxZnTTcGvrtficSNMMkuAtAcpnPJVfPRjDysYCaCaCWIHGjDZX1DcuOMXTh5P
-	 QVVUC9GKDrpq6oHNTbONKpdTlmhHNFwOHGlP91h96gZwz3yKUamq39K9VNxw2FKMUig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599824;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=;
-	b=Ul7lhI+PPmprPXkGyIw/m8iraZ+tKXpmP5rVUNO753JCelYo5d2ixFsA8BTTSq2VD9pi
-	 sczZX8G7Svb3KbmsgvYtam87nepxpBOy/1ZbWNt2arw/KO2G5j8AKCIi7bM3IPOIpKiFZ
-	 DQbNByEdDMIaADC8lxREhbHn+qo9q53mVHuQ9ad9XWuuq0PGQWPgI15pPReHzbqHqrq/j
-	 xSsyFMO1K4b3ErtqRJqsirGdnSvJ6n8hXSo4yRdyX9WPjUk5EbKUQmjUZMjzc1wUkbpBD
-	 wtI7ly47Av8liiYR3zLGoxBQT+mJXpwGlj7ypErsrS7qVrIPTWXfRn2QoHj00BdlPXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DW2E7Ufj;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ds1PeqzX;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.125.188.122
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797599900;
+	b=facUsZCs1avJp2WaoI2fJmBzvVlyVtkBSDFfeRGjIi/FlLmfPErfhsml3UfQ0A3+TbhQ
+	 cRB3ZWfLmjK9SQaeVOtLk0Akl7NYF3B/sSWeXpANiQK1ERzPsDH56MoEn+GIyhZnRv1yf
+	 obYz1jdD0kpf3lM2x/5i9DlAJc4906Tm8l5BPTZzuPE9aR9lvliR7Q3PzO+9low2Nybrn
+	 S4oUMeDxflGWrZ4ByCIu7yUPhwtDQMzDrezYURujFDZlGd4rfIwpIPaKdXH1lflzUwOf8
+	 i5I2ro0zds3nLJTrNEVXGTpkcc0fueaCjFsoW1IMLUC0TH0kntk5bM9xeab6Tqq2rfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599900;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
+	b=N8+Do36xjPQyyqVtFoChNAZNsgvvW2V/EjpFvaLIWuPQhu5tcBB19RtQcxhc0tSZyukY
+	 wVVFl27B11FekPU6kas50LLzsfHql2ddVHMRRVYapDKAMPryKNq941HxvuUi3YDsHnwUy
+	 m6bt7j0d0e1AsEKH1XtO4GA7IVHtnbKsbskZW3Q5pUG8w4v8L1+eGrRIypI7X7sPMVIo1
+	 sp9MIBxjtzI5BSWhf95aVkSfN/lVTKDAHte+g4lacA0dNUUgUrLX9fDQ/fsf5vlv4bJCl
+	 ipqKzXcGceYEUFmj9DZczlmkJaNIcoO6gN9SBaNgheMKWir48FB/eFbVelSPr+FssyQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=YjIZoeYp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C62606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:17:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4C62606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C334606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:18:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C334606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DW2E7Ufj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ds1PeqzX
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBflW33460769
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:17:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=; b=DW2E7UfjW5Las4I/
-	HTCUkvFr576TXAXD1cQ1bpwwg6uC4inM3wkrScM3fhofJscM9DU1wFFn2rwuv11h
-	rs1v04pQBstgDAzHXU9mEvx6VFGO6sw8zc8FcAdIjnqjkW6/kEnpr84HTnLLTpL6
-	7+V049q8DafDCvXkD4vOLFDMTQNKXGkNjcTPBeDwKPNmhmR6V3FqxihgxjS4bNMo
-	KMWwsTCQkuzDG7R/zwJtJYvVCWW/8qviKUBuSoCKlPWmCykPPBpDoIf1EJZxgCuz
-	ds2KpYAWa2lj5z3DzqP1TWiOBucgKn9glavMDAbBkiLWigU/f3/Dg2D3L3p7jq7v
-	uOqV8Q==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfb9n1h-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:17:02 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5c9e0f047a6so133906e0c.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:17:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797599822; x=1798204622; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=;
-        b=ds1PeqzXNzoc7B7K99T3+wSE4W7OoIIebUjLh49kKUAcH5BX/DiVHXhAu3nPkV/MIA
-         l/nj9wDr5FzkFRNxVibL3FP0Yr4JlViNCMKDZPwsV2Me2IsDFslcsQMeYVxLkOxEtTCM
-         VLwflfs+0V1+qblxHEeBlM83lMxKc1+t+rZ/YbXaUYh4oBFljIsI48y3PEExVEIGX+1Q
-         NY/bF2BPC7xVjakfGSa71gb5wnKDAaGIeWPQWnc9BHusHjyjl2Z82bfoQ9ET0sRrNtpW
-         OWbtkOWBecgznMkSZXd7jq3Y9Funxq5Yowd4TE7kQqmN1LqhBDsPyeTxiuS/NccJDiPk
-         boUA==
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=YjIZoeYp
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id D9570401FF
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:18:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797599898;
+	bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type;
+	b=YjIZoeYpzzn04g7c0vesBoDxQ/UW09iRvjp8qqnxB+LWyNev4bGmBwqSWZglsatYs
+	 5JuAFKAEfyuNO0d9n/1PF2hibxYMh8aHZMIF3tSNIEUWg01CwarDNJrNp/BG+Rp/jV
+	 CPcV2qlRjC4rjywkHsfzqqPQw6ROBbYo50U3I0rlocoE+DkH1c63e9pBl69v1ILh/U
+	 ZZSaO4ATZF/e8SzVn21xFb5OYO2dZ5C4SmRjovrpWyOVkm2a2pAwN5oDBG0pqSSG4N
+	 kDFOgWe0xyD+ZOKspcD9tKB3JBe6eJdxjOZAoxwOJYQ2Y59Z+gUf1ntnO0ROngjKO3
+	 HCfpax8tzgSnfEun7EFyyhBc7UFB3cV7bMxB/4oiWV74NRmEGarYSSp///EFbOl2Wo
+	 bBy/ZUb2XIDG92/yR9h/xGevc0TYKj/M0rNvr8SnwS3O6Y4SYNN6tGwngHZ5uqeoPo
+	 qdGHSvX4i8SlBweGsL19+zp06StQ54T81kXFU4n4pMQYechTF3mz/ZnMH6qKjLp+o2
+	 l0nEOJcuAhAugF1UJyJ3LHVmH2LZQjV75O5bviu+Dij/DDBoufPiUp0QTAOjtT4G4o
+	 b0jpyd6p73bbcgrDNmRxyKyJ3sXWAUwaxf4JKei2EzBrfA0KcRvtOW6R5s/Nt9mNK5
+	 mAq/EX164zr2GEnxEr7CBXkY=
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so3037154eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:18:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797599897; cv=none;
+        d=google.com; s=arc-20260327;
+        b=H0AA1R7sUdR+tDJgOP/MAdH0XhJ0y2yL9svjd6Vq/7V4nA9vpGDMjwg0spySDY1vm3
+         FkldkqCT18o8Q4PM66MeGhxm7dSuWvR5/y/0nOBRh3O0bTCUO5bkj0pe5DuFkUm/p3t8
+         jUhqEc+XJZHiyiTBWtJ1u2qY6T3TscBQ96e/7KfUXNzO5cOFW80VwORFQLa0Mq7afU5c
+         /08LtkXADOPCHMmSagdD3r2Ai/9uuR6Ye6RZKMytv4S6C7hVr/7+yAOTYYCprlMIoITc
+         PFecNqITv/wnJn+dVvGeQfCP/0YRmp9UyjnVWPiNO74dP3phxDcMjHngqlbJZTRQD9io
+         T92w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version;
+        bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
+        fh=NXll3UmGrOGS/aipdXqEn6Yhyf0/vBRHtKYMLb8rc1o=;
+        b=KWVhT37O1p1y/9uxKYJLfsr+b/cN+6rw7SAGZ2wO39OWVMIKqO5rES2SBRzodDeAZL
+         wYlKEJYuaDfrCE95djN6higohxTbt9IUd0CNWfdFSIOC9ue8Gip42FkTKrsWuYeFUiBb
+         dvRs3WBeTRmX/B2pxhCHEZ/mSYpoRFWS0NO5Ex3hlrI6KJUSgYz9anQ1OuiYHbY8vhtG
+         xXA5f5duLPYo60njKgERBjycSOERycsJmZaZo7BvoiHEk+vyQY5ByeE9Cm36iX7yyJAn
+         UMlKT1ALn9Mp+vLYgq2JUB/t7+984NFrtdZMMDOrrkHF24zIe9xI5qxKciXmN+mt8T1A
+         uULA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797599822; x=1798204622;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=;
-        b=Q+m+hSEBLe094kgTH+j2oeDtLmONAuY/Vwb4vjo8MeAb6rxKPOXVdNgjWE9nQgEvFm
-         wBxbhzkEqmHvE/spIIRrMJxJcx0GZnANx+GW6anYPZcTpDjWrWQ3u5r+C9qq/wKfkec4
-         wusAKoXXzKBeb0D5qF2/a7Eo+d6nsSqre7W/ayIGHP0klJckgZJqDf2jiM8L8SAlIBoq
-         u/uDtvvlZGKk5Dxi8/Crhu1mtw06Jad0qLpvDGJ6Sr6QxorBmWW4VlanfGduhyyWAiEm
-         3uBPoAT+k/HFI0cAUEb3nEypzn0uW3Rzx+fvVT+4U8rL6eogv5zqdhy+Igm8rANJRVIi
-         o9hQ==
-X-Forwarded-Encrypted: i=1; AL+hErEABboIHhCxDBNdcp8V+/qDrVWWsqMamUbPu/ohfW7bZo0sI60qgaocjBgnouTUKBDj9fwFGat5WZGlBGs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmBOxecZY/LafRxjqkXh3VvOZt2vgZ9UBAxF9SnBuTbB5KVwaW
-	M6X347YIU39MId8n2OLo/d9EcdOeNNSv0KEwpOMgvFTa+ECjA53Djuauayk4uo37mjvTpts1FkG
-	36F7DLPE+damr6oJS0gkh2vb/v0/FxPsWRXrFeQapqP3BRZ2TyLXf6hd58qYp+BnJC0U=
-X-Gm-Gg: AZFdTZcVqt69zOxEHTDJ0RKvReqMpdLpCFEpqtlnBe0FCSTWiRzKbIqP3LtzPcq1cnH
-	NzqJspPYLACA5pnE5tx8HPqnsdWJoSZX7f44SJtj517iGObfdRTtzA8uR2UAupuPY6q84CO4yhT
-	/K/O3jlmqGfJ3S+iN/NHPT1CMaTp0Id6pXwwLqqVZsVLVAyJwdgoF2aTjpVaGGNtWfet+z5ODse
-	OfkuDvXAQIDLgT4+W4YB73EKyjblsTQvL3WsQZ93eAcjKTqjOrOTg3QOstX8gmQdOsvcBnoHfPQ
-	mfY/9itpejosptxQkKs25zVyAljsKJ8YHgXLCK7vWd55rWVw4DB596evMbCwXs9zJyeJLC61gho
-	iV45K+0+frH+bMlOpxg73bMkGeNFlPacDVa4C5kBXGjkbxnMnzXFMlx+d/vlys3o/Jul7IGwW1F
-	lXliYpvw==
-X-Received: by 2002:a05:6122:e01a:20b0:5f1:cb96:9a1c with SMTP id 71dfb90a1353d-5f1cb969cd2mr633012e0c.2.1797599822076;
-        Fri, 18 Dec 2026 05:17:02 -0800 (PST)
-X-Received: by 2002:a05:6122:e01a:20b0:5f1:cb96:9a1c with SMTP id 71dfb90a1353d-5f1cb969cd2mr632942e0c.2.1797599821507;
-        Fri, 18 Dec 2026 05:17:01 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecefe1sm262393666b.54.2026.12.18.05.16.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:17:00 -0800 (PST)
-Message-ID: <abb0f816-c827-4734-92d6-40fe7b28558b@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 14:16:56 +0100
+        d=1e100.net; s=20260707; t=1797599897; x=1798204697;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
+        b=e9jpWPO1058Tvm/0q5q5L5BbLyx4sFhMAni09esVORDXZkGf58ZVSvVkM15zopylZj
+         uJLvqjChlgk3uEYhksM7FwtV99+xW+KdmzypFpn8MYVsMDFSwpHHrn8G8dxqECrBB1h5
+         C3uq9GPaU0gqeJOoPKUABoM5dbe6d5m/EqSmYII6CxI90bLrQu7rt5XgleiCD375tvfw
+         kKRyMTzunHoq3v5WZOnoqVsz/VxP9HIrhH6d0jVzMDkzV06ET+v8mnhaQmGJvQ9ZhWZI
+         RoBDUyr5xZIhjebMsIVONJZObUEd2uTOhc0oe02gHk/ndKCIRcCzGGo1a/pipcggAUbb
+         ozvg==
+X-Forwarded-Encrypted: i=1; AL+hErGVOQ3uCLfITQjoKVlUs/b2ATwaUQYTc566B8DIG8aNe0zecQ14l0jGJy3ll2CbCMjUp1UYbWLcMDGit5U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEK19XTg5tNWqy9u9Kb+l4UbxyBfpKn6IviJL3rOmtMGw8Ofryg
+	QkRMri/bGW3/V978hqvNKU1rhSVkIQk8lhuy98/xy04UZL/q9nrmo9UFn/ZVMIxQl0JwWOQzStd
+	c3Ix8DpmUZlKk1p/HyZFfgCfR7E+sZgEyoCPyO1D6oWCCPCfdIySHDCsDY5zpXvAXe3EjSXDeEa
+	Nzo0zwn21OGe8XsNtij2sCLr7hn28HEN5iADY8Y47jP9/rRZnLjliGtL9T
+X-Gm-Gg: AZFdTZc9jTZ0+7mjR8mMPkJnXwmG801Cr8TGXimqEe+ZChveleXX9DCxFgMBp6dOhd+
+	FT3a4nC3CcmMhwkdoKHxE4cMFAfAxRd8xMBJ3nDGoRzskGpD+zkIZsDKM8Woa31YN3tYJu6/Xxk
+	L4SZgkiWEIzzdOtsZ24zkD9By+DiDM76i71KFm160sNevuEo5OooPcRzYsHjOICFUg4W+4AZ3kS
+	eMEFDn95v3YWdiS4wCzfGOM2+H8GiDa/QEzWrSe5PVo9NpynZjJtz9Rg5FKdMmV3+5qLdxbp6gM
+	yaJF76ZAwnlxpm1ddaqZGYYNyUmyYlCtdAaZc5ropwaSH124nP/fl3b1eUw7YIyxD7ZOxOyxoG1
+	gcnZX
+X-Received: by 2002:a05:701b:464e:10b0:1b6:233a:65 with SMTP id a92af1059eb24-1bc08bcaa1fmr5055359c88.14.1797599897106;
+        Fri, 18 Dec 2026 05:18:17 -0800 (PST)
+X-Received: by 2002:a05:701b:464e:10b0:1b6:233a:65 with SMTP id
+ a92af1059eb24-1bc08bcaa1fmr5055335c88.14.1797599896600; Fri, 18 Dec 2026
+ 05:18:16 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,113 +118,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 22/23] arm64: dts: qcom: Add initial Camano dtsi
-To: Aditya Choudhury <mail@inferno0230.in>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-        Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Jassi Brar <jassisinghbrar@gmail.com>,
-        Srinivas Kandagatla
- <srini@kernel.org>,
-        Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>,
-        Robert Marko <robimarko@gmail.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Krzysztof Kozlowski
- <krzk@kernel.org>,
-        Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-        linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-        linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-        linux-mmc@vger.kernel.org
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-22-33971f121835@inferno0230.in>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-22-33971f121835@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: WT2vjZJpwbVqHZ8v8dRUkGlOCRbR-j6H
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX06aD6FN6Fg6u
- FbO2gGk9tGEtyb0locIsz6JPo4GDXeoOyaDUhH6BxoEuF1wucCTWCsw6wAkDaj5TTtUlBvoMeFa
- kdmeGmHF0+nP/iqmPqFlqXheLOqUTQ4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfXw/HxX2OVzq6Y
- NnEpk5K6vMZjBWTZ/9XT2dpehOWN7kCyki3pw3pWgbsRmELKGcGVRIAARld0kNvPZBPLEf5oIJn
- a0vA2FPSWKS4LooVNTZqgJg8xQuSgOb42qLECIx5EmRbVAln38DtIIuHoOQKoTSxTrw7c3vqBnh
- y+uhbG/c1751uNb8/oY6YoioCdYhgDXJsFKEtNGljr3S4dj6pE/lscZANDkOCd3My/GFhaggWfM
- 9FLjWm1HXdKSOCqWEpEzj9cvjXJJ8lSiVa9NHDCtdfDLJlm3E5QLdq+arBfzcdU7Erhw0rvJPYr
- wxCTSPDFTP9QKiVFuTnLk7Fn4x+PZuh90KL7C675ijz5YNneEJHMQVhuUNYnfRQ/9P/QL0lY2Rp
- tucuHIbLk6VOvXGdZBDmbzVzqE74b5Y8IMQuM3JC6WT3sMIEFxlTsKnVifXtTcflx7vAlSetrIw
- XrUhYbMDnwv7LX6Gn2g==
-X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b25324e cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=qMWoSTNsDcoQiBdHuD8A:9 a=QEXdDO2ut3YA:10
- a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-ORIG-GUID: WT2vjZJpwbVqHZ8v8dRUkGlOCRbR-j6H
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180052
+References: <20261209143152.1367868-1-poros@redhat.com> <20261209143152.1367868-2-poros@redhat.com>
+In-Reply-To: <20261209143152.1367868-2-poros@redhat.com>
+From: Aaron Ma <aaron.ma@canonical.com>
+Date: Fri, 18 Dec 2026 21:18:04 +0800
+X-Gm-Features: Aa3M54rF443CxrAYC9Gc_KwT-W7ta0RwHgmjWz9PKQ9FCawH2cqwVjtRr12GOZM
+Message-ID: <CAJ6xRxWzvrpP4UzePG76rkKC62=wVEoj=YRQzBjJ-BxQCsd6aw@mail.gmail.com>
+Subject: Re: [PATCH net v3 01/10] ice: replay UDP tunnel ports after a core or
+ global reset
+To: Petr Oros <poros@redhat.com>
+Cc: netdev@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Henry Tieman <henry.w.tieman@intel.com>, 
+	Anirudh Venkataramanan <anirudh.venkataramanan@intel.com>, 
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>, Jesse Brandeburg <jbrandeb@kernel.org>, 
+	Preethi Banala <preethi.banala@intel.com>, Kiran Patil <kiran.patil@intel.com>, 
+	Dan Nowlin <dan.nowlin@intel.com>, Stephen Hemminger <stephen@networkplumber.org>, 
+	intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org, 
+	bpf@vger.kernel.org, Alexander Nowlin <alexander.nowlin@intel.com>, 
+	Ivan Vecera <ivecera@redhat.com>, Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/18/26 1:25 PM, Aditya Choudhury wrote:
-> Add a devicetree description for the Camano SoC.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+On Wed, Dec 9, 2026 at 10:32=E2=80=AFPM Petr Oros <poros@redhat.com> wrote:
+>
+> A CORER, GLOBR or EMPR reloads the DDP package in ice_rebuild() and
+> ice_init_pkg_hints() clears hw->tnl, so every offloaded VXLAN and GENEVE
+> port is gone from both the boost TCAM and the driver table. The
+> udp_tunnel_nic core is never told about it and still considers the ports
+> programmed, so the Rx tunnel offloads silently stop working after the
+> reset. With VXLAN port 4789 offloaded, 64 flows that differ only in the
+> inner headers are spread over all six Rx queues of the test port by
+> RSS, after a CORER they all land in a single queue, the same as without
+> the port. Removing the port later trips the WARN_ON() in
+> ice_destroy_tunnel() because its table entry is no longer valid:
+>
+>   WARNING: ice_flex_pipe.c:524 at ice_udp_tunnel_unset_port+0x56/0x280 [i=
+ce]
+>   ice 0000:04:00.3 enp4s0f3np3: Error removing UDP tunnel - -5
+>   ice 0000:04:00.3 enp4s0f3np3: UDP tunnel port sync failed port 4789 typ=
+e vxlan: -5
+>
+> Call udp_tunnel_nic_reset_ntf() once the main VSI is rebuilt so the core
+> programs the ports again. A PF reset keeps the package and the table, so
+> it is left alone, and so is a PF that fell back to Safe Mode because the
+> package reload failed.
+>
+> Take rtnl_lock around the call, as i40e_rebuild() does. It keeps the
+> udp_tunnel_nic state of the netdev from being freed by a concurrent
+> unregistration, and kernels before commit 1ead7501094c ("udp_tunnel:
+> remove rtnl_lock dependency") need it for the port table as well.
+> The netdev is looked up only once RTNL is held, because it can be
+> unregistered and released while the rebuild waits for the lock.
+>
+> i40e fixed the same problem in commit 1f190d936948 ("i40e: Reprogram
+> port offloads after reset").
+>
+> Fixes: a4e82a81f573 ("ice: Add support for tunnel offloads")
+> Signed-off-by: Petr Oros <poros@redhat.com>
 > ---
-
-[...]
-
-> +		tsens0: thermal-sensor@c271000 {
-> +			compatible = "qcom,camano-tsens", "qcom,tsens-v2";
-> +			reg = <0 0x0c271000 0 0x1000>,
-> +			      <0 0x0c222000 0 0x1000>;
-> +			interrupts = <GIC_SPI 506 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 640 IRQ_TYPE_LEVEL_HIGH 0>;
-
-Sashiko suggests we should wire these up to the wakeup-capable
-PDC interrupts: 26 for tsens0 uplow and 27 for tsens1 uplow
-
-> +			interrupt-names = "uplow", "critical";
-> +			#thermal-sensor-cells = <1>;
-> +			#qcom,sensors = <16>;
-> +		};
+> v3:
+> - take rtnl_lock around udp_tunnel_nic_reset_ntf(). It protects the
+>   udp_tunnel_nic state against a concurrent unregistration of the
+>   netdev, and kernels before commit 1ead7501094c ("udp_tunnel: remove
+>   rtnl_lock dependency") require it
+> - look the netdev up only once RTNL is held, it can be unregistered
+>   and released while the rebuild waits for the lock
+> - skip the replay when the PF is in Safe Mode
+> - commit message updated to match
+> - dropped the Tested-by and Reviewed-by tags because the code changed
+>
+> v2: https://lore.kernel.org/all/20261207102028.1027184-2-poros@redhat.com=
+/
+> v1: https://lore.kernel.org/all/20261002130752.2597259-2-poros@redhat.com=
+/
+> ---
+>  drivers/net/ethernet/intel/ice/ice_main.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+>
+> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
+rnet/intel/ice/ice_main.c
+> index 9644b25e793557..536251abb84e05 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+> @@ -7802,6 +7802,19 @@ static void ice_rebuild(struct ice_pf *pf, enum ic=
+e_reset_req reset_type)
+>         if (vsi && vsi->netdev)
+>                 netif_device_attach(vsi->netdev);
+>
+> +       if (vsi && reset_type !=3D ICE_RESET_PFR && !ice_is_safe_mode(pf)=
+) {
+> +               struct net_device *netdev;
 > +
-> +		tsens1: thermal-sensor@c272000 {
-> +			compatible = "qcom,camano-tsens", "qcom,tsens-v2";
-> +			reg = <0 0x0c272000 0 0x1000>,
-> +			      <0 0x0c223000 0 0x1000>;
+> +               /* The netdev can be unregistered while this waits for RT=
+NL,
+> +                * so look it up only once the lock is held.
+> +                */
+> +               rtnl_lock();
+> +               netdev =3D vsi->netdev;
+> +               if (netdev)
+> +                       udp_tunnel_nic_reset_ntf(netdev);
+> +               rtnl_unlock();
+> +       }
+> +
 
-Please use '0x0' instead of '0' for reg
+Hi Petr,
 
-With that:
+your patch and mine overlap =E2=80=94 Przemek suggested we agree on one cal=
+l
+site for all reset types.
+May I ask to carry the replay in my series:
+my v4 in that thread reworks the same spot in ice_rebuild(), and
+the rework needs it =E2=80=94 the replay has to run right after the package
+section, before the PF VSI rebuild.
+I will split it into a new patch in v5.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+https://lore.kernel.org/all/20261208080908.109246-1-aaron.ma@canonical.com/
 
-Konrad
+Resend as text mode only, sorry.
+
+Thanks,
+Aaron
+
+>         ice_update_pf_netdev_link(pf);
+>
+>         /* tell the firmware we are up */
+> --
+> 2.56.1
+>
