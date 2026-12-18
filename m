@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797612487;
-	b=XF1QS9uTZfg+JC1zFwp/zwgbYlEiJcnTCd79RIrxeduTdXrgE8pQcRPeZJMddpTMUGUV
-	 C1PHt+TM6TOOq1ytHWBUcU1a0k1OlKbUOEH/67gJ8fCXX4EXIWBXVk8RKBYxG+GB6Tq48
-	 5SmlgsChSCRrhj1yiybELnf+uIh8UFJ/Sn8M6ufD2eICCYtDzp0WZ/UupqVMJZWP/p6uA
-	 ei5xq8KBGrWK6MeQo0l3fP5i9GApIfQaBslyMSipEC+VBoszFGWGelCVDtC6cxbuz4wEb
-	 dXGJEkZpuyiLZ57gJI+Xv13okYVlSq/c1nycKsUt+f/8DdR3RHBcES6dka5DP/CmKjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612487;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797612538;
+	b=gyMLb+ssY9oYLaiif2BO0OC0TCO7vlP4hFqUnff9LdY9r23FBmtw3eHT35mxJ1ao/1tT
+	 4OWALzdnhjU4IZwfp7iwWOEMGqBrAolAYg2trN9aXCzQfHTly99ewPIFIgE7Rj6krGygs
+	 5sCT1bHyIYu5dSTpcncwFUL6pS5cEWXoKSF4JOuy4qs54eM1JFRTPFAgXA5RjUIlPPoX8
+	 xz+Ptf29SGIwxXnn3kQKszGuYeoxgQ9oRE7UgnlXhG5844Dkk8LJUoMAORTaYUEB95tPo
+	 gzD7TQx2BoFZ+97dDTO+wpOtZ7PpRWIJn4JDcGPHWiHfAj9iohK/nWaxAdjtH+vWreA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612538;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1ZdDg28vPIEqmIkXjNjNRLJtAIEGXH4qv9ekXQjsRR0=;
-	b=tzpPKhSbZu6c2TXmGI8hD/XfrWEq/knupe+R31jG0Tt2h/05weeakiUflNRDjYbTI3UB
-	 GPO1YvZukmjYH7ARgKXDLdCVKRNzP65S1W9/UNx8//RHOjt0iz6UNfGHDgogECt6ZGy9j
-	 e8ztXqp1K8QxXp1O4TZcmWohF6TkXCqYdC8hD2/bFQFlTMhL47r4GuzOQnmkcWmdF5UIF
-	 CphcoOMkyxPmRUFnmTZykfKW34QuTnBZIEwHKDI2sBghm3CjB2uaafvHqag7m0hvXUOf9
-	 0Nuq5Rr9CUrtjvbh6/CoG+8AAWPqcCIZF+h/1xpc8ysAWS6X+UfpEG3QgQUlYBjPC8Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kUwtv4SU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7Es0rbY0Gjj59pkeAujvXf4Lp7HoHBSxl2XNU8kYKZI=;
+	b=cYitKpzvNHJCYbmgir8g5JDpt3sSOfhp1M8NdeW2jFUznmXtGym84QBJqyu4ywjhRi2L
+	 ECo7XpZeGCUy1qkOqBvleNdTQ7lxeizc4O8QPqYy33WB4YkmZm6l0BnLYPb7VeRCuBINX
+	 wx+DtQuLuru6i42M+8NjgzcHCShyAcq+sH+ZkD2o0f0MSpk9vkIJ/ytHvgSquy6HkGm0O
+	 KUtBYGUgtaAvwwylIFii429LvA8uJfGlJspfXkf5IcQdO3xOJx46u6+Jc0bVWliU3qFd5
+	 QhcjRLeZO3mG1Q6FsZfa5a4hNUp+NnYLv218L4qBRZm28gkGEpvqO4PoKVdCOS/Iuig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXkHI7Ud;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA5A606A68B
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:48:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FA5A606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E82A1606A68A
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E82A1606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kUwtv4SU
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-560369c1dbbso28721cf.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:48:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797612485; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kX8Y5tObfT4zLhri3uXvsBfBhZEwfJRB48iyXm3pggQ0Q7l6922V0/qAMmJzJtDZ2V
-         BUeXsyqJplxJqKvPf8nXopHUab8EN9BuJkORjpHESBVJYaQBJYq+Mp8D/tMOehmJHEuH
-         VXBd7tyloGAyBHYAd6YFVQ2/zCkCXNSZ+ECdMGazGMjZVVGU3Yl7LI3b1r3NLhNNmK/w
-         /dpS+x9NiGo+TaM5yAf9SUZQ6roUmcEG+c6WtfLgyarNJhyorBWToIfw70z9dPCc6qEr
-         bnH/7ZSTahqzw88csF1hklUikZjIjpF9ppgKtHfshA0Qc1LVdfVbrwhLDYnzuLzrmIVn
-         x3Cg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1ZdDg28vPIEqmIkXjNjNRLJtAIEGXH4qv9ekXQjsRR0=;
-        fh=XB7bNCb0oNEtdq1nw1NZxIkX/ErdR7jJVaPOa2wqxHw=;
-        b=atNhyjBS/vskPkQ1gstAYBTyPPeTbk0SkWgCKviKC28u5JE1E1Xf28uUAbfu8HdOSk
-         pTrMbyit/qSGBiZlGn6mNE3IhNG6U72xLZdviPIN3XECy8czK8lKY9uMFaz5dg43RCjb
-         lKmjZ0XEB3tNmdAMxmIYSYYrjRfoyNb2M32o9Yc6DsJ30+KdQLUGBIPyUujWm5pzeHu7
-         UiIKEhg291RiZAl0Q10qvULsdCt1eSR5A3gbZzhZMIvx6pMzrTxjgfRd8/GB+hdUph9c
-         3284f/7BOvCI8e82UiQn1c326l9b1fLi9KXqcg9V2TkLPiRjFWyGQnBbgqoYo9zFyOP1
-         MlJw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXkHI7Ud
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5cd9b3131so264631c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:48:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797612485; x=1798217285; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1ZdDg28vPIEqmIkXjNjNRLJtAIEGXH4qv9ekXQjsRR0=;
-        b=kUwtv4SUMM5tO6Tlm8ogqwA2N3Fy8UwYL2xzgDg8uYXj9XYfUtfOTzNVkpa/MWco3H
-         SXm+8G+fT/hGbaiLp5hSEM0MIygDEU9eU2ecpTxw3YOy9hWRZyw7GB8b7IBi/Yc3Y2xt
-         YGRHTeI353hCFsWgofNOcm9Dvth47G+cxqsMUxHvCpikogypr66oXgOkZNRK3ZxPjLpw
-         Wdh7lkGhzz5tG+FPwkLrT0htARF0ILtr1NV6gB35fliMRu2nB7Oh+2DvsVtMtsNPPVqx
-         icTN+myqkL71/5xwogOKoL/QKjTfhhHYxoqkVAMhv3DCPAIje2B+4o0B23A2bnboezHC
-         WJuw==
+        d=gmail.com; s=20260707; t=1797612536; x=1798217336; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7Es0rbY0Gjj59pkeAujvXf4Lp7HoHBSxl2XNU8kYKZI=;
+        b=GXkHI7UdFrVzPTEg6uPfSdUGWhIHek2jArWsFPgq343x/XF6CdsUeSasKyBz/KWvF1
+         26LlEZmNDNUuGDXSprAL+2ecI8DA/SNjg9jqgl2fUsGpR7VnSv1ijkyn4Tnx4ZF3BjyP
+         9E4iySJQ/3t9sGMbokS2gG8aRVGDTzhyWzRCSGF363Lx1sqS3kpPsKGhYWT4Y1Zl8qxb
+         CVDOrXmKq1w7+2uvN3hVrXH2sOBtujHwxQUEDWjIVUoEgrmbRfpNiDFq18mWm9+EChXl
+         xxWoEVfI+qU2TRHTrE/9j5pm4G39ooJQDqht1rMuM2RqeqL8rbr9Dz5Rmqkj4t6sYZGQ
+         jKFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612485; x=1798217285;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1ZdDg28vPIEqmIkXjNjNRLJtAIEGXH4qv9ekXQjsRR0=;
-        b=z/YvWYJJMdSOpFMYeFgVAxZiyHFwHzwGDsjFEKCP1WFZ6BfjbIfM9HJyOIjb8BKDLB
-         69zOASxpMZYdW5xk2Vu5FF0/Dajstt/OiIebdoKeypix9fDGkx9wlyNwasZMkSz3zkPk
-         k4DPC2aRsJ6bVhtuzVgq+PbWuKs2C1HFUq8qan4ZCLLvE+04IapuCGeq2B5xP0jfPji7
-         rEi+dl8bGL3JzQKk86etNZAyCi1ug15oJtI/abjkw8eKN2mO5htXXCEX/D6xMJgHbdj0
-         UdrAfaTg5mp7ONFRiRTfGR2cUMvLYhkEhf0hQmS9NPwhFbpR6M+p49pWi81+Z2oscQt6
-         56iA==
-X-Forwarded-Encrypted: i=1; AL+hErGEzOHdOLl/vIcOT4Z1CF8KWAmCttWOuJd9nXrZqkLy3v2vbUnyoyOH4QpZWQg8WDIxdl3sMeAdXFBw1SU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8E5xvUn98J3zsXL58CBbmy3sGY1qfVXhMz/VEubeblaomxN1t
-	oRFSB+0LWpigCVqMOhWIR/JrvdJNTkFMqe6mZYIrDpBcKSPuCQprtttcr8XK0z1N54eKHPqGfoy
-	tGLATyWZV0EnLSu2lQydi3XZ/AGpxYwsK+vVbLc8zEcohBCuAERdgVoTkmtk=
-X-Gm-Gg: AZFdTZelCM4adsHWlTs5TT2KzVDdkrCbYveUO9gGcoWvIPxIN8EHmAfjzfMY/8Nfv0r
-	zGBPwhtprTm+ghnkVaaYGtqnNt9qSoZrdGcdpcFA1X5hLifTogbI8G76T2+kc6ZE14Cq/UPqE+t
-	BRPJpHmvwosQLuF90edMKIIlS5aJf87we9uUxFP5CzPdk8V9QIARMCg+x9zQlAMhsrlYkkJHnWP
-	FVE59FaE28e+lWRrHVFjVNA5lVlgJKYqyqfu2PPtP0y2hI6IwctHsUtthpObt7X9/RdV65pYW4M
-	NRU6S0BmhnoN+AS3KTBtNeDwf+qacGPuK0AEsHzk0CRcWRJ2FfiaolKFGwoW9EbkEVMpVbHyksn
-	vh/gyx2ZOhW3Z8NAtKSjvgfZarnK0vkVAkcm+PBjv8bPfwMF9PBEVpdtKaHqW2LcTWP2eVuLC8a
-	Nwy9V16zP9/vo9uJwtwrqI2hJWPM2I27mOtInP5w==
-X-Received: by 2002:a05:622a:4290:b0:560:52fe:19fb with SMTP id
- d75a77b69052e-560672094a3mr415191cf.11.1797612484860; Fri, 18 Dec 2026
- 08:48:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797612536; x=1798217336;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7Es0rbY0Gjj59pkeAujvXf4Lp7HoHBSxl2XNU8kYKZI=;
+        b=zTThnEW+0n3C4kmHZCKQj+na9ewbQzLrC9UxHwjEILoSsYqrtzDdara79i2FKOttyL
+         x66KOcsJs+HacjAUkTi/md7XsoGqY9pnE6L0ZYf32v0w9bKPPs+8UhoVmAlTRmCFwIbo
+         EjfOQ7Lv7oolbbHyIrVmUIVYC8E1hT6DUUSEQYK4GT3+GxxIcYQO40WJMI8ghnCNzuUw
+         HMkwP67KH4U/8iR2PVlZ6O7Cox5GDEub8SFQpCmS1EZH3B9Nd4WHxdfAZDRD1+49lwxj
+         f4kTMV6q3RIAU/CSXwtqwuTF3FHZJfuy9lklmDcewGqXrt9wm61OuBlpdYJd+b5QUDkd
+         A+NA==
+X-Forwarded-Encrypted: i=1; AL+hErG1ifyU1Klif8vdEeYu49N6YAWytJbsQnOSVVw5MO4Bp0S2kdcEGCL+IqSifjMYZ8i63PUTT8IRc/OncII=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqzNeFh2raQY57Lao67tP82q6501kEwsn88Y2oLNGvC51187Wa
+	bEvfCxYZJbRiKVd0Vf3wsvojm0EFEK5DIspUK287uugXwas+6sJuPYxM
+X-Gm-Gg: AZFdTZeuu6nwuorA3uOIE2Zcwje4A5jNGPU+Us1Y5iQKjESbtGXRJS/Nly2R22boFQ/
+	0GMNrW7KKku2sm9IR2H73GMcPZmhkCnS9pJVwYKBP51AYWCZV8hFO/hEiUKcSF/Iey0ahk3skbC
+	UbQd/62qAZfVYGGKsAW3ZGUDueur9BxjVrSrefKPoz3P/cZcEHO5KAIOUrf6BUkdeBOTzmHtRtX
+	vBrQib9fh+NxYSeRJykIYPEe2jiZYLDDhwADfbtxryC9Jf2AgRYVYbxLLUQ1QRFR0sq1t+yxDSg
+	EprCGaCnNvoJoZpLcxMFdRmP7qNWi8suPMIctFQ05ssH9Y/Txd9uKftfeLGeT0GFE3ntqlizauj
+	nm/CfmBWNXIdEAm04x1c/BuDvS8D4uRM0nGnhYYkFlGGzTrT+LbnpKq3XErRv636KdWZkKnjur1
+	NGz1062RQtx4N6wEWpMDUyEUCLKLPsGp4wZhBjV/WrYrHOaJZrpekqkqxy8V5WmPmBfj06fI2zh
+	gXwaMCuVohy6DMkg8fL9a6sX31br3E8gVZo2j5UQ1gs974KBhaYwuKOmZOVE7EnMdy58I999X3/
+	qq526GTNBaarzwat8GWOWcz79MhV7QT9733v5UzsPrUTH0Mg1y3s+az3zM0j/ORTpzEJsA==
+X-Received: by 2002:a05:701a:cb9c:10b0:13c:f65c:d5b5 with SMTP id a92af1059eb24-1c071b88908mr371793c88.3.1797612535778;
+        Fri, 18 Dec 2026 08:48:55 -0800 (PST)
+Received: from fedora ([2401:4900:978e:b7c:76:a7a7:63c:3020])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bee8bfe156sm6025218c88.10.2026.12.18.08.48.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:48:55 -0800 (PST)
+From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
+X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Divya Koppera <divya.koppera@microchip.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+Subject: [PATCH net] net: phy: microchip_rds_ptp: fix skb leak and unbalanced skb_push() on RX
+Date: Fri, 18 Dec 2026 22:17:44 +0530
+Message-ID: <20261218164744.59977-1-K.Prabhakarr84@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,204 +105,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217164853.3671152-1-surenb@google.com> <20261217164853.3671152-2-surenb@google.com>
- <CAL41Mv52xadbbau_h14Bf0Ffkm63ahqCGLiRUVM8aawiVAP38A@mail.gmail.com>
-In-Reply-To: <CAL41Mv52xadbbau_h14Bf0Ffkm63ahqCGLiRUVM8aawiVAP38A@mail.gmail.com>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Fri, 18 Dec 2026 08:47:52 -0800
-X-Gm-Features: Aa3M54rmMyexoBR61VY8UjKJ19ra9cLnFa2GDkI___WMA1IibKaSP9UIX3Wq9og
-Message-ID: <CAJuCfpE3Bn9bVfmONS7PHLuHup6Q89kPG+zGpFmUsfQtidqbpg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] mm/percpu: move need_pcpuobj_ext() and clean up
- obj_exts ifdefs
-To: Abhishek Bapat <abhishekbapat@google.com>
-Cc: akpm@linux-foundation.org, david@kernel.org, hao.ge@linux.dev, 
-	dennis@kernel.org, souravpanda@google.com, tatashin@google.com, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 8:55=E2=80=AFPM Abhishek Bapat <abhishekbapat@googl=
-e.com> wrote:
->
-> On Thu, Dec 17, 2026 at 8:49=E2=80=AFAM Suren Baghdasaryan <surenb@google=
-.com> wrote:
-> >
-> > need_pcpuobj_ext() has no users outside of mm/percpu.c, so move it
-> > there from mm/percpu-internal.h.
-> >
-> > While at it, wrap obj_exts initialization, allocation and freeing into
-> > helpers with stubs for !NEED_PCPUOBJ_EXT, to remove the ifdefs from
-> > pcpu_alloc_first_chunk(), pcpu_alloc_chunk() and pcpu_free_chunk().
-> >
-> > No functional change intended.
-> >
-> > Signed-off-by: Suren Baghdasaryan <surenb@google.com>
->
-> Reviewed-by: Abhishek Bapat <abhishekbapat@google.com>
->
-> Thank you for putting this together!
+In mchp_rds_ptp_rxtstamp(), skb_defer_rx_timestamp() may pass a packet
+that ptp_classify_raw() classified as PTP, but for which
+ptp_parse_header() returns NULL (for example, a valid short Ethernet
+frame whose PTP header is truncated, as ptp_classify_raw() only inspects
+the initial PTP header bytes without checking sizeof(struct ptp_header)).
 
-Thanks!
+This triggers two coupled bugs on the RX error path:
 
->
-> > ---
-> >  mm/percpu-internal.h |  9 ------
-> >  mm/percpu.c          | 68 +++++++++++++++++++++++++++++++++-----------
-> >  2 files changed, 51 insertions(+), 26 deletions(-)
-> >
-> > diff --git a/mm/percpu-internal.h b/mm/percpu-internal.h
-> > index 8cbe039bf847..c9cb948f13f5 100644
-> > --- a/mm/percpu-internal.h
-> > +++ b/mm/percpu-internal.h
-> > @@ -87,15 +87,6 @@ struct pcpu_chunk {
-> >         unsigned long           populated[];    /* populated bitmap */
-> >  };
-> >
-> > -static inline bool need_pcpuobj_ext(void)
-> > -{
-> > -       if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
-> > -               return true;
-> > -       if (!mem_cgroup_kmem_disabled())
-> > -               return true;
-> > -       return false;
-> > -}
-> > -
-> >  extern spinlock_t pcpu_lock;
-> >
-> >  extern struct list_head *pcpu_chunk_lists;
-> > diff --git a/mm/percpu.c b/mm/percpu.c
-> > index 9cae47e985b6..3a42265a79bf 100644
-> > --- a/mm/percpu.c
-> > +++ b/mm/percpu.c
-> > @@ -1301,6 +1301,53 @@ static void pcpu_init_md_blocks(struct pcpu_chun=
-k *chunk)
-> >                 pcpu_init_md_block(md_block, PCPU_BITMAP_BLOCK_BITS);
-> >  }
-> >
-> > +#ifdef NEED_PCPUOBJ_EXT
-> > +static inline bool need_pcpuobj_ext(void)
-> > +{
-> > +       if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
-> > +               return true;
-> > +       if (!mem_cgroup_kmem_disabled())
-> > +               return true;
-> > +       return false;
-> > +}
-> > +
-> > +static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk)
-> > +{
-> > +       chunk->obj_exts =3D NULL;
-> > +}
-> > +
-> > +static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t g=
-fp)
-> > +{
-> > +       chunk->obj_exts =3D
-> > +               pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
-> > +                               sizeof(struct pcpuobj_ext), gfp);
-> > +
-> > +       return chunk->obj_exts;
-> > +}
-> > +
-> > +static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
-> > +{
-> > +       pcpu_mem_free(chunk->obj_exts);
-> > +}
-> > +
-> > +#else /* NEED_PCPUOBJ_EXT */
-> > +
-> > +static inline bool need_pcpuobj_ext(void)
-> > +{
-> > +       return false;
-> > +}
-> > +
-> > +static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk) {}
-> > +
-> > +static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t g=
-fp)
-> > +{
-> > +       return false;
-> > +}
-> > +
-> > +static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk) {}
-> > +
-> > +#endif /* NEED_PCPUOBJ_EXT */
-> > +
-> >  /**
-> >   * pcpu_alloc_first_chunk - creates chunks that serve the first chunk
-> >   * @tmp_addr: the start of the region served
-> > @@ -1351,10 +1398,8 @@ static struct pcpu_chunk * __init pcpu_alloc_fir=
-st_chunk(unsigned long tmp_addr,
-> >
-> >         alloc_size =3D pcpu_chunk_nr_blocks(chunk) * sizeof(chunk->md_b=
-locks[0]);
-> >         chunk->md_blocks =3D memblock_alloc_or_panic(alloc_size, SMP_CA=
-CHE_BYTES);
-> > -#ifdef NEED_PCPUOBJ_EXT
-> >         /* first chunk is free to use */
-> > -       chunk->obj_exts =3D NULL;
-> > -#endif
-> > +       init_pcpuobj_ext(chunk);
-> >         pcpu_init_md_blocks(chunk);
-> >
-> >         /* manage populated page bitmap */
-> > @@ -1422,15 +1467,8 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t=
- gfp)
-> >         if (!chunk->md_blocks)
-> >                 goto md_blocks_fail;
-> >
-> > -#ifdef NEED_PCPUOBJ_EXT
-> > -       if (need_pcpuobj_ext()) {
-> > -               chunk->obj_exts =3D
-> > -                       pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
-> > -                                       sizeof(struct pcpuobj_ext), gfp=
-);
-> > -               if (!chunk->obj_exts)
-> > -                       goto objcg_fail;
-> > -       }
-> > -#endif
-> > +       if (need_pcpuobj_ext() && !alloc_pcpuobj_ext(chunk, gfp))
-> > +               goto objcg_fail;
->
-> Optional nit: fold need_pcpuobj_ext() into alloc_pcpuobj_ext(),
-> returning true when obj_exts is not needed. That drops the
-> !NEED_PCPUOBJ_EXT stub for need_pcpuobj_ext(). It also avoids a no-op
-> stub that returns false and simplifies this check to just
-> !alloc_pcpuobj_ext(chunk, gfp).
+1. mchp_rds_ptp_get_sig_rx() pushes ETH_HLEN before calling
+   ptp_classify_raw(), but returns false without calling
+   skb_pull_inline(skb, ETH_HLEN) if ptp_classify_raw() returns
+   PTP_CLASS_NONE or ptp_parse_header() returns NULL, leaving skb->data
+   shifted by ETH_HLEN.
 
-Hmm. Yeah but returning a successful allocation when it was skipped
-(not needed) is logically a bit weird. Also I like the way
-need_pcpuobj_ext() combines all the conditions that require
-pcpobj_ext, so let's keep it in one place.
+2. mchp_rds_ptp_match_rx_skb() returns early when
+   mchp_rds_ptp_get_sig_rx() fails without freeing, queuing, or
+   delivering the skb, while mchp_rds_ptp_rxtstamp() unconditionally
+   returns true to skb_defer_rx_timestamp(). As a result, the skb is
+   leaked.
 
->
-> >
-> >         pcpu_init_md_blocks(chunk);
-> >
-> > @@ -1439,10 +1477,8 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t=
- gfp)
-> >
-> >         return chunk;
-> >
-> > -#ifdef NEED_PCPUOBJ_EXT
-> >  objcg_fail:
-> >         pcpu_mem_free(chunk->md_blocks);
-> > -#endif
-> >  md_blocks_fail:
-> >         pcpu_mem_free(chunk->bound_map);
-> >  bound_map_fail:
-> > @@ -1457,9 +1493,7 @@ static void pcpu_free_chunk(struct pcpu_chunk *ch=
-unk)
-> >  {
-> >         if (!chunk)
-> >                 return;
-> > -#ifdef NEED_PCPUOBJ_EXT
-> > -       pcpu_mem_free(chunk->obj_exts);
-> > -#endif
-> > +       free_pcpuobj_ext(chunk);
-> >         pcpu_mem_free(chunk->md_blocks);
-> >         pcpu_mem_free(chunk->bound_map);
-> >         pcpu_mem_free(chunk->alloc_map);
-> > --
-> > 2.98.0.rc1.278.g4ba0cf19fe-goog
-> >
+Fix both issues by pulling ETH_HLEN immediately after ptp_classify_raw()
+in mchp_rds_ptp_get_sig_rx() (ptp_parse_header() operates relative to
+skb_mac_header(skb) and skb->data + skb->len), and calling
+mchp_rds_ptp_get_sig_rx() in mchp_rds_ptp_rxtstamp() so it returns false
+with skb->data intact on parse failure before passing the parsed
+sequence ID to mchp_rds_ptp_match_rx_skb().
+
+Fixes: fa51199c5f34 ("net: phy: microchip_rds_ptp : Add rds ptp library for Microchip phys")
+Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+---
+Testing note:
+- Compile-tested on x86_64 with W=1 and sparse (C=2) across
+  CONFIG_MICROCHIP_PHY_RDS_PTP={y,m,n}.
+- Runtime-tested in virtme-ng using a mock MDIO/PHY harness calling
+  mchp_rds_ptp_probe(), skb_defer_rx_timestamp(), and
+  mchp_rds_ptp_handle_interrupt() with truncated and valid L2/VLAN/
+  IPv4/IPv6 PTP skbs (verified A/B before and after the fix).
+- Not tested on physical Microchip RDS PTP PHY hardware.
+ drivers/net/phy/microchip_rds_ptp.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/net/phy/microchip_rds_ptp.c b/drivers/net/phy/microchip_rds_ptp.c
+index e1bd879c4..8828b0dec 100644
+--- a/drivers/net/phy/microchip_rds_ptp.c
++++ b/drivers/net/phy/microchip_rds_ptp.c
+@@ -351,6 +351,7 @@ static bool mchp_rds_ptp_get_sig_rx(struct sk_buff *skb, u16 *sig)
+ 
+ 	skb_push(skb, ETH_HLEN);
+ 	type = ptp_classify_raw(skb);
++	skb_pull_inline(skb, ETH_HLEN);
+ 	if (type == PTP_CLASS_NONE)
+ 		return false;
+ 
+@@ -358,8 +359,6 @@ static bool mchp_rds_ptp_get_sig_rx(struct sk_buff *skb, u16 *sig)
+ 	if (!ptp_header)
+ 		return false;
+ 
+-	skb_pull_inline(skb, ETH_HLEN);
+-
+ 	*sig = (__force u16)(ntohs(ptp_header->sequence_id));
+ 
+ 	return true;
+@@ -416,15 +415,11 @@ static void mchp_rds_ptp_match_rx_ts(struct mchp_rds_ptp_clock *clock,
+ }
+ 
+ static void mchp_rds_ptp_match_rx_skb(struct mchp_rds_ptp_clock *clock,
+-				      struct sk_buff *skb)
++				      struct sk_buff *skb, u16 skb_sig)
+ {
+ 	struct mchp_rds_ptp_rx_ts *rx_ts, *tmp, *rx_ts_var = NULL;
+ 	struct skb_shared_hwtstamps *shhwtstamps;
+ 	unsigned long flags;
+-	u16 skb_sig;
+-
+-	if (!mchp_rds_ptp_get_sig_rx(skb, &skb_sig))
+-		return;
+ 
+ 	/* Iterate over all RX timestamps and match it with the received skbs */
+ 	spin_lock_irqsave(&clock->rx_ts_lock, flags);
+@@ -457,6 +452,7 @@ static bool mchp_rds_ptp_rxtstamp(struct mii_timestamper *mii_ts,
+ 	struct mchp_rds_ptp_clock *clock = container_of(mii_ts,
+ 						      struct mchp_rds_ptp_clock,
+ 						      mii_ts);
++	u16 skb_sig;
+ 
+ 	if (clock->rx_filter == HWTSTAMP_FILTER_NONE ||
+ 	    type == PTP_CLASS_NONE)
+@@ -465,13 +461,16 @@ static bool mchp_rds_ptp_rxtstamp(struct mii_timestamper *mii_ts,
+ 	if ((type & clock->version) == 0 || (type & clock->layer) == 0)
+ 		return false;
+ 
++	if (!mchp_rds_ptp_get_sig_rx(skb, &skb_sig))
++		return false;
++
+ 	/* Here if match occurs skb is sent to application, If not skb is added
+ 	 * to queue and sending skb to application will get handled when
+ 	 * interrupt occurs i.e., it get handles in interrupt handler. By
+ 	 * any means skb will reach the application so we should not return
+ 	 * false here if skb doesn't matches.
+ 	 */
+-	mchp_rds_ptp_match_rx_skb(clock, skb);
++	mchp_rds_ptp_match_rx_skb(clock, skb, skb_sig);
+ 
+ 	return true;
+ }
+-- 
+2.56.1
+
