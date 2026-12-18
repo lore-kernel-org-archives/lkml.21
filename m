@@ -1,45 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588508;
-	b=dqCzYk0B57SgpaRmhgqj48c66kwT4/EMgBZdffZzF8I1/jSOW5LZUtreqmIkYAmRv89A
-	 fSwuswhdFShHAKRQ3RV9ws8NzLv0oHdcWBRkqkL+r0cAw6G73FHpUFl2HLET/l3SVaEgP
-	 0b/h+mHn2v+T31TlxAAUHfB51pWx3jWYcJAz+k2zZOdWFVAeqzaWp24cgTZKnszcTncEc
-	 qV3Jv5T6gJxuZ3syCOIuDgX6+cr1lpDrc91ijFiSeD5xhBteYaMPSo9qmi51euB/v6+64
-	 LYNmbbt2WdI3ljQNptHWbCV1o+Zer/h+aaM1/mBBXOHjfYjVa2LuwzhkibjBl9KXkyA==
+	t=1797588553;
+	b=0ujt++JGT99GFYu70hVWtG7kuS7AnooLdz2LJyyXF0rEiybx9d2aRAUYBFA5710vjUdq
+	 wEeFBCPoLUb88nL4A2WzuQu1g6ylJaeY7P2EmQoXLuKKnc2zlwvFIC/5FaGeJ9VDZIbCu
+	 jIiCj0qxOIOdD75bdPA17i2G7Ccbh0Rg/w0kVDg1L1rNQC3B3jsg5bEuQVAKTuwxvMlml
+	 YJc6ytoTOcVjhS7/sotbWQbSLMg0Lmd5c8J8chwXN/tZRH1TwgsJ0zAfuka5sSHqTWd+V
+	 uel9gg8XW0TDQi82oSQ4JkylR06rMyiI1M+KuqMshKEFnqTyMW7oKiwMh30qNbBPrHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588508;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=zC0Go8pwZozak1vvhHiyYgkxWIDnjuxe5UcbXQW1t6Y=;
-	b=WWj9pu3ZRx7fq5f4KA+BRniW6s9KBs1vWpFmUT9w7OieCq/pz2MnbKi0XOcjacUQD14W
-	 XIgC9F+8CMqjIJLb4zt0esGLCoEOMW7nv7Br4Nwln3dedZ+YPvks7o1631pnEUf3ZoyHB
-	 cm7RjnmO7XeG/hhgJXWnHxEp8upjq4smdEX8UwkBeh+/FDm36IorJEsesI80eOGTn0+wH
-	 BQud6Nbr1ifyYnVevfxF77ReyJTsEJByBEPnQtH7xsGjOJYi7/vwmeMsFM21LenblLmah
-	 Y5zREhhnVdQe1eLnqMS37DjXwrJneO+ktXpDCek37uISKuY2bmUl4SqsXcXLE+adzsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588553;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
+	bh=9Fm+avDdbHpW7Et0I/Fhy3PWIP/3p1jZqS2O5DcGo6U=;
+	b=uNvc5DGn6GiIixgWFmoOYNViPj+eKEfBIKeByzEUaYORNWVofe057eTLo0DppZIKIc/9
+	 jQfVIf8rtw7118GsxeawyN1MAHuAFkBurkG4U14XFsV6ACan7LbAyFqsWl4IknD+QrLfv
+	 rAkuNI2+t/Qy/50aaCHPcdkWpIWerU9zFmioWqyN6jC5Lrlp1CNypUyU+Y8Fx/UYYpgK2
+	 E5vnTK0Lfs4PvKhLptFeq9FER/32tMkl0clRSLrYbwvBTHJpLqGPr0FCAW0HxuJYPlcuO
+	 TwIiB8ooMs1F2ZSpvmlvxI+xi41bbXt3vXa6JvTrkuU4X1h2PhhPrBlGoiwXhXoyrYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NynPRTZi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mwvKdBYZ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8A6606A33E;
-	Fri, 18 Dec 2026 10:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3327606A336;
+	Fri, 18 Dec 2026 10:09:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3327606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NynPRTZi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058271F000DB;
-	Fri, 18 Dec 2026 10:08:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797588508;
-	bh=zC0Go8pwZozak1vvhHiyYgkxWIDnjuxe5UcbXQW1t6Y=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=NynPRTZivjPuDNaURoCm64uMq8e4gylyaCStsLH0rjgy0vPUnk1HvGne0T5RC1vVU
-	 DJ7NoWmksGwmpMP14R0eJd27+lsb8h+kv7JraypY/BOWKpUa73qX7k1BjE4WVB821b
-	 pwQqfmf8YoGYsnbrPLxM2WQXmszPWhUxVy7ZbxkrFyr3ew4eGsDwIhRPBaQD0H3pBC
-	 7jzA3fOe0v5Q8KJEwyjsxAbxWe+kfITBB6zB3WbEpE33clSTIFIc9zuwwFmPSarbiu
-	 JaXjlCBhD5/TLvorKqT94WNzEy/N9AX1gycJFSoXuuhjgehoYsQee8GrhzaCcK2273
-	 DYKrB1cSU2zTw==
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mwvKdBYZ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 2969C4E41A14;
+	Fri, 18 Dec 2026 10:09:10 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DF69C6054E;
+	Fri, 18 Dec 2026 10:09:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5154D103C10BC;
+	Fri, 18 Dec 2026 11:09:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797588548; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=9Fm+avDdbHpW7Et0I/Fhy3PWIP/3p1jZqS2O5DcGo6U=;
+	b=mwvKdBYZ4e5BamAoonbyUGEkbIMmKHYSAkp/MyOl4wKDNUWyUblnIjmGa7NBGcl015M7rt
+	ZbBY3qIuem+PaTksC5pU7/tfMEG2NEN1749yQQQ8Ktm5J5VlcPaOg4jkTB2v5+n45OcOKA
+	xVey0CdRh4MvXhMpSebCKUKGZw7HZk4BnptmxhHz/0Gi4CLCGVBMbKGJA5eIQis4yk7Lzr
+	7tfY/QlKQ2VMua8nBXj94aQH/W679Bk7PWHdpFffNzYr2yz6IfTtnnBKiCnHD9GE7CTfNh
+	PHUvbBI+4RcqbTAEc/G7VD8JLsRhy1onY7vt2fjgpz8jl5DAroDNc8djhfeZXg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,72 +61,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 10/10] tee: optee: Check tee_shm_get_va() errors in
- handle_rpc_func_rpmb_frames()
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
- Ulf Hansson <ulfh@kernel.org>, op-tee@lists.trustedfirmware.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261211104200.3403178-11-lee@kernel.org>
-References: <20261211104200.3403178-1-lee@kernel.org>
- <20261211104200.3403178-11-lee@kernel.org>
-Date: Fri, 18 Dec 2026 15:37:47 +0530
-Message-Id: <179758846735.13118.17313476777215895741.b4-review@b4>
+Subject: Re: [PATCH 5/7] rust: drm: add bridge consumer abstractions
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Albert Esteve <aesteve@redhat.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Igor Korotin <igor.korotin@linux.dev>, rust-for-linux@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, mripard@kernel.org, 
+ luca.ceresoli@bootlin.com
+In-Reply-To: <20261216-drm_bridge_bindings-v1-5-6d6239c260c0@redhat.com>
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-5-6d6239c260c0@redhat.com>
+Date: Fri, 18 Dec 2026 11:08:56 +0100
+Message-Id: <179758853675.846452.16436137284901992024.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1875; i=sumit.garg@kernel.org;
- h=from:subject:message-id; bh=xAEwx4vVSOcOPh6di8P/wJUqFZXoqxMauhNUhOxEJdQ=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVWf8pX64skFws66Ch+iUsJafSTDsp56jCTqH6Pw6Bp
- ufs9ld3lLIwiHExyIopsqR+/TZtm9C/2lCrEzwwc1iZQIYwcHEKwERufmD4XxrmEzr/XcRuxT0H
- O+MkQ1p+miVKtVQ9Ovd/6qE9V8qqnjAyNJgb6ioY3UzY4eIS9nzjS8afF+VTFqgkM1g92PzFYt8
- 1NgA=
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+X-Last-TLS-Session-Version: TLSv1.3
 
-> handle_rpc_func_rpmb_frames() passes the pointers returned by
-> tee_shm_get_va() directly to rpmb_route_frames() without checking
-> IS_ERR().  If an RPC parameter carries an invalid shared memory offset
-> or NULL shm, an error pointer is dereferenced.
-> 
-> Check IS_ERR(p0) and IS_ERR(p1) and return TEEC_ERROR_BAD_PARAMETERS,
-> matching handle_rpc_func_rpmb_probe_next().
-> 
-> Fixes: f0c8431568ee ("optee: probe RPMB device using RPMB subsystem")
-> Closes: https://sashiko.dev/#/bug/linux-29ab5659-1ca8-483f-b1fc-1515c3e50068
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+Hello Albert,
+
+> Add a Rust abstraction for the DRM bridge subsystem, covering
+> the consumer side of the bridge API.
 >
-> diff --git a/drivers/tee/optee/rpc.c b/drivers/tee/optee/rpc.c
-> index b0ed4cb49452..4e06ac9250bf 100644
-> --- a/drivers/tee/optee/rpc.c
-> +++ b/drivers/tee/optee/rpc.c
-> @@ -393,6 +393,10 @@ static void handle_rpc_func_rpmb_frames(struct tee_context *ctx,
->  			    params[0].u.memref.shm_offs);
->  	p1 = tee_shm_get_va(params[1].u.memref.shm,
->  			    params[1].u.memref.shm_offs);
-> +	if (IS_ERR(p0) || IS_ERR(p1)) {
-> +		arg->ret = TEEC_ERROR_BAD_PARAMETERS;
-> +		goto out;
-> +	}
->  	if (rpmb_route_frames(rdev, p0, params[0].u.memref.size, p1,
->  			      params[1].u.memref.size)) {
->  		arg->ret = TEEC_ERROR_BAD_PARAMETERS;
-> diff --git a/drivers/tee/tee_shm.c b/drivers/tee/tee_shm.c
-> index 0ed23fdbc39f..9ae7670a3c48 100644
-> --- a/drivers/tee/tee_shm.c
-> +++ b/drivers/tee/tee_shm.c
-> @@ -639,7 +639,7 @@ EXPORT_SYMBOL_GPL(tee_shm_free);
->   */
->  void *tee_shm_get_va(struct tee_shm *shm, size_t offs)
->  {
-> -	if (!shm->kaddr)
+> `Bridge` wraps a reference-counted `struct drm_bridge` and
+> implements `AlwaysRefCounted`. It exposes consumer-side
+> operations (attaching the bridge to an encoder chain,
+> filling connector modes, and reading EDID data and notifying
+> hot plug detection status) and provides the `from_of_node()`
+> associated method for looking up a registered bridge by
+> device tree node.
+>
+> `AttachFlags` wraps `enum drm_bridge_attach_flags` and allows
+> combining the flags passed to `attach()`.
+>
+> Since `of_drm_find_and_get_bridge()` is a static inline stub
+> when `CONFIG_OF` is disabled, add a C helper so that it is
+> always callable from Rust bindings.
+>
+> Following patches will handle the producer side.
+>
+> Signed-off-by: Albert Esteve <aesteve@redhat.com>
 
-This is a TEE core change which isn't covered in the commit message. It
-also fixes the NULL shm dereference in handle_rpc_func_rpmb_probe_next()
-and other tee_shm_get_va() callers, so I would rather split it out as a
-separate fix.
+...
 
--Sumit
+> +/// Flags for [`Bridge::attach`].
+> +#[derive(Clone, Copy)]
+> +pub struct AttachFlags(bindings::drm_bridge_attach_flags);
+> +
+> +impl AttachFlags {
+> +    /// When this flag is set the bridge shall not create a drm_connector.
+> +    pub const NO_CONNECTOR: Self =
+> +        Self(bindings::drm_bridge_attach_flags_DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+> +}
+
+Just a wild thought here...
+
+Maintaining the non-DRM_BRIDGE_ATTACH_NO_CONNECTOR variant is annoying, and
+getting rid of it is a painful work. So I wonder whether the bridge rust
+side addition would be an opportunity to enforce
+DRM_BRIDGE_ATTACH_NO_CONNECTOR for all bridges using rust.
+
+That would be an incentive to migrate drivers to a
+DRM_BRIDGE_ATTACH_NO_CONNECTOR-only implementation (or a disincentive to
+write rust bridge drivers?).
+
+Luca
 
 -- 
-Sumit Garg <sumit.garg@kernel.org>
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
