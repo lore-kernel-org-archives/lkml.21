@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614333;
-	b=o2flfBhDs2XnGh57Aqqg3KvjE5ku5sS5MWyCYnpNTPPPO22tEyoRlY16re58k3Jp/cju
-	 tHRsLh5PhoRSH8/jT8YsJmjFMV2s6utmO5m5WYLmkMdXBJ/rSX848IPBmq6UjJG5S9Oqf
-	 Zy9V0ogRzYWqU1wBhlOw1CylwgDCmKhXg0dDtPDgK7ORml/GBXk91FmbfBePcZn0Oa2+z
-	 W9b4dE39FSI3pfMC3GDqMHvn/+fE4940wv2GeScpn90QuDvv6qFh6cvj7V1MjNtlDhmLu
-	 QIKmsKpPr4zKE9Z/AYSgvbtIP1WzfYVfgeEHWlrEwcg0qSn7SXIkyFoF7Xf3W8onApA==
+	t=1797614424;
+	b=uAoju2KxVLwgEZfXQ45QdG17PFr2KpExOqoLRCWwR6PeBQOAgIvCX44KOcU+8LitKLbN
+	 GqNd6qHYy1GxAPdKTTPgixwOl2+S8oNku05ye/8KTuSXGsXWFdCR/XUzUhu+Mv8Fh9QXI
+	 zcwjWtJ7/hdN7GTNUJXiOXvyDfLxMGFtHjOShQu+X2kkP9IJU934WE3he71VEOq/o1Zds
+	 0QmxVz4VqNe9ft5TM4UJhr4nYoqtAs+YCnyyQyM3gL95TSUV2J6cyg7O2kjxZYVaen1nX
+	 s1WiqDV/YScCfW9qTc9AUuOTochctPGxmz2hDxpcRL+fkMaA/wHIb6oJwMNSKcus/HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614333;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=+rqYrWlzPmwpCzUpWSRObwtUS/fl7WD+/v12Lp6S3Bc=;
-	b=x1tkX1dEWZoyGiK7EDj6jTv5gytyqbJ6xEZ7DurG/WZNxyLjBVoG5hV1j6LRhd5JdfDe
-	 WDGpJlJiMnk63BBFIRWwx7yM2pHp5dfNafUaAr9COo+Vt0IP2aV6XwvbZAFPg0Sza9/+b
-	 H5EnnMV2h6N7vI4mumni1hhvPr1ovVcIJrQqEMSqorRqqkdqXC8950AmhbypqEVkNNZ3I
-	 oofgH3GXfTFj+2dypHLeTPvCC+8dvG/KXzZAx8VFhjQPQSXM8uBCq+/UegJVj8p92fw15
-	 UacMci0sLelYLb1QfnfdBsIuAaiagzE6dEK2Pj8+6OgRpoEaWbaPZKpOMS7g1D5lIXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614424;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=6MiICVoOjXbBMUIMxlzvLq2B2XfwCf70B2sh8E9d26o=;
+	b=SD/dnuf688IC0xvwyDU4bdYY7XonmXgCgxXKMtTrK+iO5SXF9BFYO0R6FjC7U0j+5Ls2
+	 ce9s0SuQVNf9hqVwb8ofS7gb5xaX8gJ3GG3zOxpeOe+jwcjkkP+TsvGHZlvHGpyPJAv8J
+	 ISLQbCN2ATj09PHzaZ7eo/sFsyF+lKbGctM3BU0Oe/1jXJs3PxtmYkm1igfGlNnhRW3Ee
+	 2chO+jUPQP9QmLSZykPeR6SrwL852M7/OrlIeIFBNAMZbQN3wudKzvavwRXAxlQqzuz16
+	 rOH9/VZSzUdxF0wWUs65zC7eHvkp94es8NFiaJWxTQlUSV+Btf78RbTNUze2ER4KsGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivh6z8eb;
-	arc=none smtp.remote-ip=74.125.229.136
-Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DshQykBU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFBF606AF0B
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:18:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CFBF606AF0B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19294606A32D;
+	Fri, 18 Dec 2026 17:20:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivh6z8eb
-Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1379d236149so712330c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:18:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797614331; x=1798219131; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+rqYrWlzPmwpCzUpWSRObwtUS/fl7WD+/v12Lp6S3Bc=;
-        b=ivh6z8ebc1J2fNOO3GswMI7gBAT9Y2aLDcKg2rDObRuZ131m0xJK74cv8qn2SDG5a1
-         0LosG4K9FaoCZRqA2C6E+fkwQtc5SAXSH5r4x4kKmI/BRVlC0RcBK9F6xT7x0z13s2Dl
-         bBibLforrbdmDa9yQWZ3ZnIbKMAHgLvWnzvwUwYPb4O2EcBmYzjLK0r6X14otM6FlTpS
-         ojzipxjYf6wzw/LKDDgvb+ZMzUHQEsiv8DBBypj9EGXW0h4stDBKqsNAlDR5dbKaHUbc
-         mhmdQ3Cc2Z3fEP6V5wmJCGM0Nrba9Ur2B+GId26211xJz2l+Tbcm2kituAp4E65wmIRI
-         4uPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797614331; x=1798219131;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=+rqYrWlzPmwpCzUpWSRObwtUS/fl7WD+/v12Lp6S3Bc=;
-        b=hF6Z2JdctIQBXdkak0QF8y1zZV57mVrI3DfYuI61mxFVOA3o2+daUR0TVgPjrtpPZe
-         X8wf/wrj0cT65OuDrkHyys53gd4VEotJi7tZruZ8UNHBKVnK8NPoPIDCGVgbRK/jh7yR
-         Q9k9CIzMKX4rF9bm8bASeGqB4qXUBlt8pP1kjfdLVYgrMVD+DzxxsAwbLgmZ6Hggdg0W
-         q2oL0p121qAUrDH049mrDZ+SoK4N+ue0cbpF3XyGa95ck8skZRnbDBjvsyCN3d6wL1Kd
-         6fRPd7ghfjngK3W66neASMkCdj/xJfwOU79q5XBK8IQBoOK3bvwp105379uBI4PoG1Fx
-         ywCg==
-X-Forwarded-Encrypted: i=1; AL+hErGsEOsEGsoArUGicHMPQlYknPrumA4ExcXfDDtk4EF4AXeS7nNv1idPlLeXKtofJBvUKjOmwAemz61hAWE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEx8UMPznn9bOQ07gD6b3PRM1YH38IlB6CyIO1CyXDU1H0l/1n
-	bafo3XqB6oGCjNs5+94Y9WynRDg2RnD4bG1AStIWM7PloLPjK2Gl4sVh
-X-Gm-Gg: AZFdTZd3VSVPjv38oaxMDgjACgN6xZAeADuHQUVMrlr4YF7UU+lyhe9ysyLerjKfxut
-	CZvMgDRfux5P3LiRgcSdlXaD5gL5gwLhQRrBFKeFswQzTu3QYa7kqnWbv1UFyu3tSiB2v7lkNxl
-	GtgkEbaaJkQXLTR/FEWcxJU/b8t8Khd8UlbkFOoDgw0nXTWYtKoZJpwwyPveig+0BJT8ehGIs63
-	hsqMopgbGiMO8ZKOx8xi/b76DHbuxtfD9o5dC2APiTXgmSMMj7TSxkaKHSEFdI6nJTPPLLnW8iH
-	8ipJaXYDn9Yg4SigvCusGTMOrt/2l0HVhLiKIfmss9DfsOPMz850WxPXg+KjeQ/LnSohTkpskeT
-	zTAKH0+zzf+EmiKAMX145bVSp1cjT1HtzQI7snYpRCzVAJgzRqINAtws5WpvucWK2bBsLJd37F7
-	/iVJqj5Z0Hnv/WjgRRBZOfvfGL9Efij0eLyRarO7hc7KajksesZ9ywzPgH4oOxb1lOeZP4+EJpI
-	bOcMjqge4vWJXzN3EC89Ef3gQ/r/0QKJghbiVYhxt5Ukgttlu7PpRKJBIcFI8xWMBXzCMpzadut
-	NpQGnJjzNrf6RTi1ggpcim+Ub1zZrvhFgWiPLZPB/3Ol
-X-Received: by 2002:a05:701b:464e:10b0:1b6:233a:65 with SMTP id a92af1059eb24-1bc08bcaa1fmr5674561c88.14.1797614331009;
-        Fri, 18 Dec 2026 09:18:51 -0800 (PST)
-Received: from localhost ([2a03:2880:9ff:74::])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78418aec6sm28396878c88.4.2026.12.18.09.18.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:18:50 -0800 (PST)
-Date: Fri, 18 Dec 2026 09:18:46 -0800
-From: Stanislav Fomichev <sdf.kernel@gmail.com>
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
-	kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
-	edumazet@kernel.org, shuah@kernel.org, bjorn@kernel.org,
-	sdf@fomichev.me, maciej.fijalkowski@intel.com,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v3 0/4] selftests: replace iperf with kperf and
- add RR
-Message-ID: <ayVq9lTz4UPfH7Zf@devvm16445.scu0.facebook.com>
-References: <20261209172046.715934-1-sdf.kernel@gmail.com>
- <willemb.1e0237b31d9e9@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DshQykBU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 999AC1F000DB;
+	Fri, 18 Dec 2026 17:20:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797614423;
+	bh=6MiICVoOjXbBMUIMxlzvLq2B2XfwCf70B2sh8E9d26o=;
+	h=From:To:Cc:Subject:Date;
+	b=DshQykBUF4vL45TxS5NotHW/0rQfLIJWYKZ9tSI+B6Ak+6T+joXpGTXCMsc48e0ii
+	 D6/ThBi0WahexwjnbeKlvfNPdE3ZupXqabMLw608tJkEicEDMYWomXI2jTyaia/qJ0
+	 nmtBzfinR1hc6FpkuX5dlQKSzQ92DzJdfywolEhocYZyt13Oum09jeztRG9c+18EEm
+	 D4H7BLkxYvUFsfytrc7P9rC05fqfK54HwFtuZv9FQrXeOlbQAjgaHAeGIZkCEOHjCC
+	 fSkNnrDVbltDsztsLJQYc6HK64i6yI5rfFYrWbuHO7fAwwf6sCD9Dj2e/V4OY9hdlk
+	 +TQaBf2mVBSag==
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL 00/21 for v7.5] v7.5
+Date: Fri, 18 Dec 2026 18:18:44 +0100
+Message-ID: <20261218-vfs-v75-0b0253d279f9@brauner>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,105 +58,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4210; i=brauner@kernel.org; h=from:subject:message-id; bh=6MiICVoOjXbBMUIMxlzvLq2B2XfwCf70B2sh8E9d26o=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWsI8C9mS5TbiTpHaChJWj88IbglKte9oyiT8 HtuaWiRoPWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrCAAKCRCOsFbVPuyx LfuEEACxGpen+ZtjL4zg7trbLbqeB5N4fBWPmC/MLTdB2xRvarFqLXHa0Z7OGvMWf6Lp+R6JRGb L1D0Om1C6CV05XU6n7s5wUBqqqEo2ZnlTX7URFo2Xab7Ly0KSGwsFw/px9rVAqtu1SI3NnGmURh hdeuyz+0gNt5zOzaONCRS1xx020cTHwFzkrn1Qh0hGf/+3XF5rsDcVLxlDrJVg7nNAtrDJq5X2a qRqZECDIOnUPzPV22SSgsdC48QFffBt5rXwfd2okJrHe7E5Tpnjm4YnylOBKMv3BeikZQXvb4WQ Sqb41vdw1YS7r8qz1X3ELTVSqV1KeIEzbCzWgUlXX+gVjdb2u6TSPP/lIpZnmbPOA5dVij0rKN6 Cg1jteVmS1lpj7gomH8Sub+5k9tYxQNFwim822j5gLtzk8yZBoGUGGvavT2G8ZuOfeW4MronST0 5Z9C+WyuFkk3wRSzsrhEkI+EWaP6ER1yytuXYXiTLXRzci2uBCu+mrlG2saAFaFBO4BWVRfEE5I Q2yNRdLZwL31TGLIm/6ibMcVETUMVBFasw7GtCRdbqoQjoTcGyZmaJk9IR8MYUG9GLoRzleQHgI 391TwLx8pQaTJdBbbNMNUnj28tuOWHydBF9GRMEZq+oEM+4LB3V+epzRYTt3Eiqs0euEk/Owb3n ZIpMIxs12C
+ F58UQ==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <willemb.1e0237b31d9e9@google.com>
 
-On 12/16, Willem de Bruijn wrote:
-> Stanislav Fomichev wrote:
-> > From: Stanislav Fomichev <sdf@fomichev.me>
-> > 
-> > Recently added iperf throughput runs (918696-924166) have not been stable:
-> > 
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":99.60508305201279}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":90.65816851430006}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.02795621872379}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":98.78863365714747}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.38157195808748}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":93.64137239021106}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":101.73578035463773}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":78.15304223077422}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.79536587818043}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":91.48843017237692}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":75.27885187718259}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.5323033205535}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.04284599832805}
-> > 
-> > Compared to kperf devmem:
-> > 
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.588}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.606}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.54}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.552}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.561}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.616}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.532}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.62}
-> > 
-> > This is most likely due to --pin-off we are doing with kperf. So replace
-> > iperf with kperf (add regular and zerocopy variants).
-> > 
-> > At the same time, add closed loop RR stats to estimate the amount PPS
-> > we can take (so I can follow up with open loop RR).
-> > 
-> > v3:
-> > - rebase on net-next, pass sw_test rather than nsim_test to
-> >   NetDrvEpEnv in rr.py and stream.py, as commit 4a8b57fed52a
-> >   ("selftests: drv-net: rename nsim_test to sw_test") renamed it
-> >   (Willem)
-> > - add Björn's Reviewed-by
-> > 
-> > v2:
-> > - fix the ruff UP045 warnings (Willem)
-> > - send with matching From and Signed-off-by addresses (Willem)
-> > - say that the first value kperf reports for each metric is kept, rather
-> >   than the values of the first flow (Sashiko)
-> > 
-> > Stanislav Fomichev (4):
-> >   selftests: drv-net: kperf: support request-response tests
-> >   selftests: drv-net: add a closed-loop request-response test
-> >   selftests: drv-net: add a kperf stream test
-> >   selftests: drv-net: remove the iperf performance test
-> > 
-> >  .../selftests/drivers/net/lib/py/kperf.py     | 33 ++++++++++++-
-> >  .../selftests/drivers/net/perf/Makefile       |  3 +-
-> >  .../selftests/drivers/net/perf/iperf.py       | 23 ---------
-> >  .../testing/selftests/drivers/net/perf/rr.py  | 47 +++++++++++++++++++
-> >  .../selftests/drivers/net/perf/stream.py      | 40 ++++++++++++++++
-> >  5 files changed, 120 insertions(+), 26 deletions(-)
-> >  delete mode 100755 tools/testing/selftests/drivers/net/perf/iperf.py
-> >  create mode 100755 tools/testing/selftests/drivers/net/perf/rr.py
-> >  create mode 100755 tools/testing/selftests/drivers/net/perf/stream.py
-> > 
-> > -- 
-> > 2.53.1-Meta
-> > 
-> 
-> How serious are the Sashiko Medium findings. Fix in v4, fix separately,
-> or safe to ignore? In particular zerocopy test while falling back onto
-> copy when prereqs are not met.
-> 
-> 1. Patch 2/4 (rr.py): _report() passes optional KperfResult RR fields
-> (defaulting to None) directly to ksft_metric(), so a parse miss silently
-> passes with eight null metrics and no kperf log dump. Please validate the
-> expected RR metrics before calling ksft_metric().
+Hey Linus,
 
-Let's deal with this one when it happens? Maybe, presumably, this is
-for the failed kperf runs?
+This is the batch of pull requests for the v7.5 merge window!
 
-> 2. Patch 3/4 (stream.py): tcp.zerocopy passes --zerocopy-rx without
-> configuring the can_map_frag() prerequisites (tcp-data-split,
-> hds-thresh=0, rx-gro-hw/MTU) or checking mapped pages, and ran slower
-> than copy in v2 NIPA. Please either configure/verify those prerequisites
-> (skipping when unsupported) or drop the zerocopy variant until the
-> follow-up setup/kernel fix is ready.
+There are no dependencies on other trees this time. But a few of the
+pull requests conflict with each other in trivial ways. I've put them in
+the order I'd merge them in and the conflict section of each one says
+which earlier pull request it conflicts with. The vfs directory and the
+kernfs pull requests also share two kernfs commits.
 
-Yes, it does currently run slower, I will follow up with fixing the env
-(and then we'll track perf to make sure it does not regress, or maybe
-add % mapped parsing as well, not sure yet). (and there is that pp
-issue I think you should be aware about)
+This cycle was quite busy.
+
+The biggest chunk is procfs. Removing a /proc entry waits until every
+call into the entry has returned and that includes the copy to and from
+userspace. So readers and writers could hold up remove_proc_entry() for
+as long as they wanted by faulting on their buffer, often while the
+caller held RTNL or some other lock.
+
+procfs now owns the data path the same way kernfs does and the code of
+an entry never accesses userspace memory while the entry is pinned. That
+meant converting nearly every procfs entry in the tree and on the way we
+found a lot of old bugs in /proc handlers. The procfs fixes from the
+-rc4 pull request that you wanted to leave for the merge window are in
+there as well.
+
+The lookup pull request contains the work to refuse files on pseudo
+filesystems as backing files. loop took any regular file that
+implements ->read_iter() as a backing file, including files in procfs
+and sysfs. And since the loop worker runs with kernel credentials
+anyone with access to a loop device could get around the capable()
+checks in a lot of sysfs ->store() methods.
+
+All pseudo filesystems now raise SB_I_PSEUDO and loop, zloop, the nvme
+and scsi targets, fuse passthrough, the usb mass storage gadget, erofs
+and acct(2) refuse files on them. overlayfs doesn't accept pseudo
+filesystems as upper layers anymore either.
+
+Filesystems don't set SB_RDONLY after errors anymore. Doing that from
+whatever context ran into the error and without holding s_umount broke
+freezing. Instead, there's a generic emergency read-only state that the
+VFS enforces. On top of that there's work from Josef so a single stuck
+mount or unmount can't take sync(2), drop_caches and friends down with
+it anymore, and we take freeze protection in a bunch of places that
+didn't.
+
+Your readdir series to copy directory entries out after the directory
+lock has been dropped is in here together with the follow-up work we
+discussed. Listing big directories is 8-21% faster now.
+
+There's a new simple api that allows to create a directory and opens it
+in one go so userspace doesn't have to race between mkdir() and open()
+anymore.
+
+Unmounting doesn't wait for an expedited RCU grace period anymore when
+nothing else holds the mounts. On a 64 CPU VM that grace period was half
+of the time a mount and umount pair takes. And a lookup can't get to
+what a mount covered anymore when the name it was mounted on is removed
+in another mount namespace.
+
+pidfds gain PIDFD_GET_EXE, PIDFD_GET_CWD and PIDFD_GET_ROOT ioctls, and
+pidfd_getfd(), process_madvise() and process_mrelease() now require the
+target to be visible in the caller's pid namespace. A task that dropped
+CAP_SETFCAP can't get around the CAP_SETFCAP rule for mapping uid 0 in a
+user namespace through setns() or ptrace anymore.
+
+netfs replaces folio_queue with bvecq, a chain of bio_vec arrays that
+network filesystems can use to assemble whole messages. It also
+contains a set of cifs fixes for cache=strict which lost data since the
+switch to netfslib.
+
+kernfs gets rid of the stalls that cgroup mkdir and rmdir ran into
+under load. And in the cred pull request Josef moved all the "same
+user" checks between two tasks into one place.
+
+The oom killer doesn't kill a process through its vfork() child anymore
+and Landlock's TSYNC doesn't take exec_update_lock anymore either.
+
+Smaller items include the removal of omfs, O_TMPFILE for FAT, direct
+I/O reads in iomap that are up to 12% faster, a fix for stalls in
+writeback of dying cgroups, a fix so kdump doesn't panic on a machine
+check while copying the memory of the crashed kernel, a memory ordering
+fix for the lockless file lookup, and the usual pile of misc changes and
+fixes.
+
+Thanks!
+Christian
