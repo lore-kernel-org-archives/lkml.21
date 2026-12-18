@@ -1,65 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617695;
-	b=re+uyAfZIXdAasCXVqZQmKy84ca3+4nrwoRwcof0SDLOd2lX8is/v61iAkWVN1gALopt
-	 qArSI+NrT3UqYJ7qgN7ybRIfpoopSZD24VXCX9sZPHsL7FDv4bMhtnXJ6foLtA+Z6R9ly
-	 RYwGlv1UrrACpNxmu7+kceXGFhFNQ1YU/K2/7OtIJZc0yYIy0FJIj+gf2vz8jdbgfQgO2
-	 yM40MXsxDWN7pph48X5D3PNM+LhDCF5OY2wU1iN7pbMJmDghKOklIeLvTFCgqEbCQoPQk
-	 sHYGbebH/Udz6gvmuVNcDRDMB1050w2PPzCRjclAfEFBswIRU2HsX7fSINmV8PwxM1A==
+	t=1797617690;
+	b=sEPlYxTL3VEr+kTUZgFgoxapy+oscucsA+MmNxUAxKEwjKMHtPZPpmFvOePxJGIDaWD3
+	 px6pgu3HDR4WmhzoX+CRg1MRbuL3SUovtJabSmwy2ytAio+LkqKqH51kNrF9dJLXc4NXm
+	 ajJ3OCvfCYNDMKV7bz2H/CMwxUeyIaEiPRtNCpWrNlFYhArmOJwrrRf+bWZkXJi/yvUAB
+	 AoEEuO8ZGp+yKi0YF/wCcYrNIArRtL/vpT2H7PEMua2C0KF7mh90wyBVW3L29JuGVREsP
+	 RGsZpgelGaQ1RuYNEcndGT/LuG6Za1z8O14Yv1iRPm1DoscMqB56bZWE5jSOaykzrFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617695;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=jdiwv6bur7tF1eW8Af/Relb4RB42VHUZ83CqF9kRCAI=;
-	b=H+1kTMloC0/GsmXIBFSQDil6wW9l9dUL7e5knLdVUWBRwdXFmli0mV3d0WHTAaqh0+JL
-	 oFuPbdT/PjUEvRJKJLH4xDNoDnXGfMAF/AyjOe67TrVIruq290QxCsT/LUdgOp9gDFb75
-	 wtvFwOQdYGM0v/sadksbgaow/whx+KEYIwqTt0LJNNY3hshR3ipYpiSsgAjiJkFKLCZnu
-	 wal+p3UjapxphTz+iQiHLHOIR865lwva0doIA0JD3LaEmtQW7zqo2EIIDPatv8VgpvSUY
-	 sccbyFNFFhFEe9wuKdIsx5iN4mic6K1vgZ9XIb6KDSUx+m9Zz+2QNNEjhlqExhFYy6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617690;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=5mZeaThEnbqpXgeHvlg6AVbrWs04AliLugIDCwVu6Ac=;
+	b=BRBI+YhBbY3x+ymW0mzaMuue54qdmcaUDc03mrecRlhX9bN0vZ842bomBBTLViT+T0PX
+	 s2l3fvS040KEBRulFJcKip0BL3QXA/r/ic5l/zCkVAPnMBMwaYnm9SPvxjHNRGTQM+yYk
+	 sidpF4GkKEX8H5PAySuPsGVx1FX/VJjYwwc4b6ds229ipO35dXhNN8yEjb4DtaWYJcIMG
+	 dyEuMzuQX+//rYdrx8/5XFxTGnxBHuS9/t3WlerrH/0aaf9oSlaGCrAIpsSzY4L0sjjCn
+	 a5THKpD4urqwgEP97K7Z+LAsT1V3s/P8GZdD/WqzoQFda9Xilwa8I2xAgxCT1qS6eYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=r0PGcNqK;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4D6D2606A685
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:14:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6D2606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bJirgPdx;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33CE4606A332;
+	Fri, 18 Dec 2026 18:14:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33CE4606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=r0PGcNqK
-Received: from localhost (unknown [4.194.122.136])
-	by linux.microsoft.com (Postfix) with ESMTPSA id A43DB20B716D;
-	Fri, 18 Dec 2026 10:14:49 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com A43DB20B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797617694;
-	bh=jdiwv6bur7tF1eW8Af/Relb4RB42VHUZ83CqF9kRCAI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=r0PGcNqKta4ZmKOtg0SgW9cHxRn3z/bYMkTvHmxE4sb+PIUmcn8Rig7+BdI2g8mlO
-	 Q0mJpe9sBWYfT1rjVXVykLNWeItAXucTrHLPgnfOPAyXbYUzLnyqVAqjqh88trI6sH
-	 ZRE7JzIfIgKsUCjvbQ5appYgEwqTMhIIWPfldhYY=
-Date: Fri, 18 Dec 2026 10:14:45 -0800
-From: Jacob Pan <jacob.pan@linux.microsoft.com>
-To: John Garry <john.garry@arm.com>
-Cc: "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>, Joerg
- Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Jason Gunthorpe
- <jgg@nvidia.com>, jroedel@suse.de, mrathor@linux.microsoft.com, Zhang Yu
- <zhangyu1@linux.microsoft.com>, jacob.pan@linux.microsoft.com
-Subject: Re: [PATCH] iommu/dma: Check deferred flush cap for DMA-FQ runtime
- transition
-Message-ID: <20261218101445.00007ec6@linux.microsoft.com>
-In-Reply-To: <11c8a7d3-a9a2-4eb4-8ef9-dbfe25353b84@arm.com>
-References: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
-	<8b743f47-180f-4d0d-8402-46a3cba2d586@arm.com>
-	<20261217212702.00001695@linux.microsoft.com>
-	<11c8a7d3-a9a2-4eb4-8ef9-dbfe25353b84@arm.com>
-Organization: LSG
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bJirgPdx
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D257716F3;
+	Fri, 18 Dec 2026 10:14:46 -0800 (PST)
+Received: from [10.57.1.203] (unknown [10.57.1.203])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 60AD53F628;
+	Fri, 18 Dec 2026 10:14:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797617689; bh=/IiLhk6bcUndTok1SqBgq96UgRWAMGe0GZdLQ92jYIQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=bJirgPdxymOK7+DGQ/v3pCG+zROlH+rcz+3jnqAcyt4aQCx9ND84nIroEe/b1GJEd
+	 cJyw+P6yMxMhq33gRzBQu5cxjtw9mRACFTrXwmsuqPW8vREAS/fNUMsz0a5aiDNf0H
+	 GGX8lG7FWIzOHTyQbkBQ9YQu3iA7PYgsLzessdVc=
+Message-ID: <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
+Date: Fri, 18 Dec 2026 18:14:43 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,157 +53,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/20 v4] Improving latency of short slice tasks
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: qyousef@layalina.io, christian.loehle@arm.com, sched-ext@lists.linux.dev,
+ changwoo@igalia.com, arighi@nvidia.com, tj@kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kprateek.nayak@amd.com, vschneid@redhat.com, mgorman@suse.de,
+ bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
+ juri.lelli@redhat.com, peterz@infradead.org, pierre.gondois@arm.com,
+ sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
+ elif.topuz@arm.com, qiliang.yuan@linux.dev, mingo@redhat.com,
+ rafael@kernel.org, void@manifault.com
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi John,
+Hi Vincent,
 
-On Fri, 18 Dec 2026 10:50:57 +0000
-John Garry <john.garry@arm.com> wrote:
+On 12/11/26 14:10, Vincent Guittot wrote:
+> This is another round of scheduling latency improvements which fix
+> some remaining corner cases and start to fix somes cases when multi
+> short slice tasks are running simultaneously on the system.
+> 
 
-> On 12/18/26 05:27, Jacob Pan wrote:
-> > Hi John,
-> > 
-> > On Wed, 16 Dec 2026 08:08:59 +0000
-> > John Garry <john.garry@arm.com> wrote:
-> >   
-> >> On 12/14/26 21:58, Jacob Pan wrote:  
-> >>>    	return -EINVAL;
-> >>>    }
-> >>> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-> >>> index b486b8bbd1fc..15fb580609ad 100644
-> >>> --- a/drivers/iommu/iommu.c
-> >>> +++ b/drivers/iommu/iommu.c
-> >>> @@ -3277,7 +3277,9 @@ static ssize_t iommu_group_store_type(struct
-> >>> iommu_group *group, /* We can bring up a flush queue without
-> >>> tearing down the domain. */ if (req_type == IOMMU_DOMAIN_DMA_FQ &&
-> >>>    	    group->default_domain->type == IOMMU_DOMAIN_DMA) {
-> >>> -		ret = iommu_dma_init_fq(group->default_domain);
-> >>> +		gdev = list_first_entry(&group->devices,
-> >>> +					struct group_device,
-> >>> list);  
-> >>
-> >> There is a later check for no devices in the group when we don't do
-> >> this special transistion:
-> >>
-> >> /* Otherwise, ensure that device exists and no driver is bound. */
-> >> if (list_empty(&group->devices) || group->owner_cnt) {
-> >>
-> >> Please check that.  
-> > I am not following. The check above for the shortcut transition is
-> > reached only if the list is not empty. Because under the same group
-> > mutex, default_domain gets cleared when the list is empty.
-> > 
-> > Maybe I missed your point?  
-> 
-> ok, if it is guaranteed that the group is not empty for this case
-> then no problem. I was just pointing out that the later list_empty()
-> implies that the group may be empty.
-> 
-> However, please note that I could create an artificial crash on
-> mainline with the following change:
-> 
-> -------8<-------
-> static ssize_t iommu_group_store_type(struct iommu_group group,
-> const char buf, size_t count)
-> {
-> @@ -3272,6 +3273,7 @@ static ssize_t iommu_group_store_type(struct 
-> iommu_group group,
-> req_type = 0;
-> 	else
-> 		return -EINVAL;
-> 
-> +	msleep(10000);
-> +
-> 	mutex_lock(&group->mutex);
-> 	/* We can bring up a flush queue without tearing down the
-> domain. / ------->8-------  
-> 
-> # cat /sys/kernel/iommu_groups/6/type
-> DMA
-> # ls -l /sys/kernel/iommu_groups/6/devices
-> total 0
-> lrwxrwxrwx 1 root root 0 Dec 18 10:45 0000:00:1f.0 -> 
-> ../../../../devices/platform/40000000.pci/pci0000:00/0000:00:1f.0
-> # echo "DMA-FQ" > /sys/kernel/iommu_groups/6/type &
-> # echo 1 > /sys/bus/pci/devices/0000:00:1f.0/remove
-> [ 661.430578] sd 0:0:0:0: [sda] Stopping disk
-> [ 758.779835] Unable to handle kernel NULL pointer dereference at 
-> virtual address 0000000000000000
-> 
-> ...
-> 
-> [ 758.783514] Call trace:
-> [ 758.783575] iommu_group_store_type+0x17c/0x238 (P)
-> [ 758.783699] iommu_group_attr_store+0x24/0x38
-> [ 758.783850] sysfs_kf_write+0x7c/0x94
-> [ 758.783984] kernfs_fop_write_iter+0x134/0x1e8
-> [ 758.784120] vfs_write+0x294/0x43c
-> [ 758.784240] ksys_write+0x70/0x108
-> [ 758.784368] __arm64_sys_write+0x18/0x24
-> [ 758.784497] invoke_syscall+0x54/0x108
-> [ 758.784657] el0_svc_common.constprop.0+0x40/0xe0
-> [ 758.784824] do_el0_svc+0x1c/0x28
-> [ 758.784984] el0_svc+0x38/0x1d0
-> [ 758.785102] el0t_64_sync_handler+0xa0/0xe4
-> [ 758.785233] el0t_64_sync+0x198/0x19c
-> [ 758.785385] Code: 97dc85dd aa1603e0 941b8dd9 f9405260 (b9400001)
-> [ 758.785472] ---[ end trace 0000000000000000 ]---
-> 
-> Maybe we need something like this:
-> 
-> -------8<-------
-> 
-> commit de54289e4a7e5b8e382b0eeecb0aef41ef780a1c (HEAD)
-> Author: John Garry <john.garry@arm.com>
-> Date:   Fri Dec 18 10:35:08 2026 +0000
-> 
->      iommu: check group->default_domain under lock in 
-> iommu_group_store_type()
-> 
->      The group->default_domain is not checked under the group mutex in
->      iommu_group_store_type(). Then we deference the
-> group->default_domain under the lock.
-> 
->      If all devices are removed after checking the default_domain
-> initially, then it becomes NULL and we get a NULL deref.
-> 
->      Move the check to under the group lock.
-> 
-> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-> index 5b2986210239..af2cd2725c80 100644
-> --- a/drivers/iommu/iommu.c
-> +++ b/drivers/iommu/iommu.c
-> @@ -3260,7 +3260,7 @@ static ssize_t iommu_group_store_type(struct 
-> iommu_group *group,
->          if (!capable(CAP_SYS_ADMIN) || !capable(CAP_SYS_RAWIO))
->                  return -EACCES;
-> 
-> -       if (WARN_ON(!group) || !group->default_domain)
-> +       if (WARN_ON(!group))
->                  return -EINVAL;
-> 
->          if (sysfs_streq(buf, "identity"))
-> @@ -3276,6 +3276,10 @@ static ssize_t iommu_group_store_type(struct 
-> iommu_group *group,
->          msleep(200000);
-> 
->          mutex_lock(&group->mutex);
-> +       if (!group->default_domain) {
-> +               ret = -EINVAL;
-> +               goto out_unlock;
-> +       }
-looks good to me, moving the default_domain check inside the mutex will
-fix the race with deinit.
 
-This is a separate bug fix patch, right?
+I'm back with some test results (power, wakeup latency, from
+the 1st platform and I hope 2nd dev will be ready for v5).
 
->          /* We can bring up a flush queue without tearing down the 
-> domain. */
->          if (req_type == IOMMU_DOMAIN_DMA_FQ &&
->              group->default_domain->type == IOMMU_DOMAIN_DMA) {
-> ------->8-------  
-> 
-> Thanks,
-> John
+The patch set looks promising.
 
+Short summary
+-------------
+
+You remember we've been using the LISA camera workload [1] back ~2016,
+in the early days of EAS. We used rt-app to simulate an Android camera
+application. The threads wake each other up as work moves through the
+simulated camera pipeline.
+
+I revisited that workload on a ROCK 5B+ (RK3588) to see how mainline
+(tip/sched/core) EEVDF handles short slice requests and what the
+placement series adds.
+For all 90 runs I used an adapted version of camera-short.json, the
+six-second profile. I changed the slice for 4 of the 57 threads
+and left the other 53 at the 2800 us default.
+
+   * Mainline EEVDF already gave a large reduction in wakeup latency.
+     For the 4 threads, p95 fell from 2585 us at the default to
+     748 us at 500 us (-71%) and 380 us at 100 us (-85%).
+
+   * With the series, p95 for those threads fell a further 31% at
+     500 us (517 us) and 23% at 100 us (292 us) compared with
+     mainline at the same slice.
+
+   * The series had little effect on mean board power above idle
+     at matched slices. The difference from mainline was +0.2 mW
+     at 500 us and +1.7 mW at 100 us. On both kernels, shorter
+     slices drew slightly more power on average than the default.
+
+   * Across all 57 threads, shorter slices helped on both kernels.
+     Mainline still had lower overall p95 at 100 us (1339 us vs
+     1528 us). The series also showed more migrations at every
+     matched setting, including the default.
+
+Test setup
+----------
+
+   mainline   225ee624ae3a (7.4.0-rc6+) (tip/sched/core)
+   series     a7ef530b4f0c (20 commits on top of tip/sched/core)
+              sched/fair: Take slice into account in EAS
+
+Both kernels used EAS and schedutil with the same local DT overlay.
+The four Cortex-A55 CPUs had capacity 298 and the four Cortex-A76
+CPUs had capacity 1024. The dynamic-power-coefficient values were
+150 and 576 respectively. I left base_slice_ns at 2800000.
+
+I ran rt-app with SCHED_OTHER and no CPU pinning. In my copy of
+camera-short.json I fixed the calibration at 137 ns, gave DisplaySync
+its own timer and renamed the second p3 phase in ev2 to p4 so the
+JSON parser would keep both phases.
+(If someone would like to reproduce this on Rock5b+, I have some
+patches sent to LKML to better calibrate CPUs capacity and EM.)
+
+About 150 ms after starting rt-app, I read each thread's attributes
+with sched_getattr() and changed only sched_runtime, in ns, with
+sched_setattr() for SensorService, CameraData, ispout_2 and
+DisplaySync. I checked the resulting slices and nice values on all
+57 threads. The default runs made no sched_setattr() calls.
+
+I ran ten experiments per kernel, with one 6-second run per setting in
+each experiment. I randomized the order and reversed it in the next
+block.
+I swept 6 settings with the series first, then retested the default,
+500 us and 100 us on sched/core. Each kernel had one boot, so the
+cross-kernel comparisons also include any boot or time effects.
+
+Wakeup latency
+--------------
+
+I measured the interval from sched_wakeup to the next sched_switch
+that scheduled the thread in. This includes workload startup. For
+each group I pooled wakeups within a run, took the nearest-rank p95
+and averaged the ten run p95s. The groups are the four tuned threads,
+the remaining 53 and all 57. All times are in us, arithmetic mean
+of 10 independent runs.
+
+   Kernel     Slice     Four   Other 53   All 57   Neg/run   dP (mW)
+   --------   -----   ------   --------   ------   -------   -------
+   sched/core  2800   2584.9     1558.9   1669.1      71.3     506.2
+                500    747.9     1463.6   1401.4      13.9     518.6
+                100    380.0     1434.4   1339.1      19.9     514.8
+
+   series      2800   2699.0     1826.7   1924.5      80.9     503.6
+               2000    868.3     1766.6   1691.5      13.2     521.4
+               1000    880.2     1725.7   1648.5      12.7     520.9
+                500    517.2     1674.4   1574.6      11.7     518.8
+                250    366.0     1655.5   1545.2      15.3     523.4
+                100    291.9     1643.6   1527.7      19.2     516.4
+
+Neg/run counts timed rt-app jobs reporting negative slack per run.
+All of these were in SensorService. This is a synthetic workload and
+the count cannot be interpreted as dropped camera frames.
+
+The dP is board input power above idle, measured with an power meter
+at about 100 Hz. With the series, the paired change at 100 us versus
+default was +12.8 mW (95% t interval across ten blocks, -2.3 to +28.0 mW).
+
+On both kernels, 500 us and 100 us reduced p95 for the four threads
+and for the whole workload in all ten blocks relative to default.
+With the series, 100 us gave the lowest group p95, while 500 us gave
+the fewest negative-slack jobs.
+
+The pooled p95 hides a fair amount of variation. Here are the per-task
+p95s with the series, in us, arithmetic mean of 10 independent runs.
+
+   Task              2800 us     500 us     100 us
+   ---------------   -------    -------    -------
+   SensorService      2223.5       19.4       19.2
+   CameraData         4143.2       71.7       51.2
+   ispout_2           3761.9     1771.2     1345.4
+   DisplaySync        1616.1      888.5      533.7
+
+Placement and migrations
+------------------------
+
+With the series, most waits over 1 ms for the four threads occurred
+when the target was a busy A55. I inferred busy/idle from the last
+sched_switch on the target CPU at wakeup. I counted wakeups followed
+by migration before switch-in separately.
+
+   Target at wakeup       Waits > 1 ms across ten runs
+                          2800 us     500 us     100 us
+   ------------------     -------    -------    -------
+   A55 idle                   199          6          5
+   A55 busy                  3581        855        639
+   A76 idle                    15          2          0
+   A76 busy                   390        102         47
+   Moved before run             1        118         39
+   Total                     4186       1083        730
+   All wakeups              32814      35524      35466
+
+Looking at all 57 threads, the difference in migration counts between
+kernels was already visible at the default slice. These are mean
+sched_migrate_task counts per run and the A55 share of task runtime.
+
+                   Migrations/run          A55 runtime (%)
+   Slice (us)    mainline    series      mainline    series
+   ----------    --------   -------      --------    ------
+         2800      6721.1   11642.5          71.5      78.0
+          500      6817.5   11974.9          71.8      77.8
+          100      6686.9   11892.5          72.2      78.4
+
+My next test would be to repeat these three settings on the same
+kernel with PUSH_FAIR enabled and disabled, and separate migrations
+while runnable from those associated with wakeup placement.
+
+Would you expect the push path to account for much of the difference
+at the default slice? Is there a particular placement decision in
+the series that would be useful to trace alongside sched_migrate_task?
+
+Regards,
+Lukasz
+
+[1] 
+https://github.com/ARM-software/lisa/tree/bb5ff50d0ff5f5e3620634dc3342103dcfa1d6d2/external/workload-automation/wa/workloads/rt_app/use_cases
