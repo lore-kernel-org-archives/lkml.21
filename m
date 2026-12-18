@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618464;
-	b=jGsBgwPNnnFovr5vIFeeA45d6MXsl6FforEKUxETPeFOmLEnC8k7XRo4aLYi0lBES1vG
-	 jLZ0uu4x1j2NS45zKNqnQjstxWcTIdpnGheb3XpZt9Amr3mJuguXoRFqTQrSr2TW6dCqe
-	 8SoV5RqyNBVrEHJbkAqZ/TCeY+CF4fv8VXzkvb3adpCep35GANdtrrYW1MO5yI8QwyMOg
-	 YzdSJCJhFTSwkHB6gAnVgXKYNo+bfj3C2u4Z9O6+Wp3h2WUAxg6s8/00fXGTjuI3yOs6Q
-	 D01AT7UBKBE5pdK15LxUJU64en6lqG7Zc3+b+hD5xuuPZDVPrJ99i7pFM9iBggwbfbg==
+	t=1797618470;
+	b=NQnTXIZFXJxjONHchRu0Go/g52KVaTVLYhePIZN13KpMD0PTlJhNCiYdbaM7PnQB4sfh
+	 yfcCoa893G5qcZVgFJsKJ6Ooy2KQYiypUHL7fLLSufiv8JHh+UrYS/9GsZAK7fFlv+Ram
+	 U/85REH5ukrAviNs7igGQpbO7lwDteqnOpYv1fCFTefJj08BDCw/uJXBPe6lDhu46JYOA
+	 p1/M3gl7VGyfXZz+S/YqvI/sURF7HVRfa4at4lfB4byJu6XlWOtrKGViy8PnLdPKKdDN6
+	 zY2EIlr6XaSvRVFJIDrSwXPyDJ5Oc3vE+2Ow/Z4ucrmVF3UUVEe+ik1WnGP3f6IPiYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618464;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8lkrFEo2qPdToFU4i46gQS+sqTVJynl4Daww5u+cWhk=;
-	b=YdSbRVK5nH+E8pu7DO46KuWA9LUWftRQ/VKw6hWm7dE5Pz5WDPOrjCfM/RDset22LFF5
-	 l/lCZbpFu1jd2iao0qJ38QG16EmHfF1eBXdbBq0THvujpgEWPb0iXl8agLHrl7wpBQH+D
-	 oLWI/zqTL7mhWssA9/SNhykQTVaw86/+y3cqvTswTDyrm07cxBYTbZuuiSyMp1aaekUiv
-	 vSSSCD5IQJgwDrW1Gsqux9iuapHzvokzQF5TZGw2Gl/NajInNfJeshTJJLE4aDu1RuX5V
-	 J89kVw3fw0WrtXQMuaITWnoSjFVC05gaNhw7pSPUScdPIuRSKriNHmtlGPV3WNzFEkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618470;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WDdsTxgKJGi23RQf9ZdsKF2ySbCxUufDBkGvEDUd2cE=;
+	b=jScZBI1lz+3bULnNhq2KqBX50QT2xaFoYTfjL5XlYUupl+xQIHCdBd18elDjK9ovsYOj
+	 rVKHwylzHi+bcEniUmaGNnDLyTTyNqbdsGhkHy4FAClEURCjTW1gLFlRCryXvtJ2VmicG
+	 n1uzU3pYM8K33mj3CNQyzTj8EgDiG4/QGshorG3Dx5ybPoBuIwiDDXGnTWgBoS3a94miz
+	 Bx0R6pw0zBgshuM3rr/rahJZJc/zokE14pbvS/FfFoUsWUNQS/+fx+5XLGeKVMP0ccNqi
+	 HurKkp0lnbGnfhjs02+2zZFCTrB6CISgEdynLj6carwH7SNphEmnaCsLTAg4jb8mK0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9T2aLz5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="iz/Mkjxm";
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A9C606A32D;
-	Fri, 18 Dec 2026 18:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E814B606A33C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:27:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E814B606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9T2aLz5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31FBC1F000D9;
-	Fri, 18 Dec 2026 18:27:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618464;
-	bh=8lkrFEo2qPdToFU4i46gQS+sqTVJynl4Daww5u+cWhk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N9T2aLz50TkxJl/b29gE6WZb/ESKfQvtm/IqVivvrJcYovSH1buFxx7Ku1xjZFrGB
-	 uMo14bRonpMnfbKX1k4cxkXJOO9fPRZvwGTpzUMotBnbM2mmu415Y/F228pcTN8Ey0
-	 V5CDJcIL8CP1CwyX+hzGZ3RLJLgp9jnNYeKrrugU48J7VFI//9RbhD0B1VyeJLulH4
-	 sbDu94R8XPjFnz4YqnfvMz3gK3tb6OTpu+Y6FMme+EqPg0+Nz9ZCaz2W7u6gfM4mJs
-	 JdVgGSCdqqgeNA751ULx257cq0+l6Chi4ODSUWJ6x6lbwAUXeb/jS6ddfnuVLrNs/Q
-	 /DwA6n8qGccqw==
-Date: Fri, 18 Dec 2026 10:27:43 -0800
-From: Kees Cook <kees@kernel.org>
-To: Partha Satapathy <partha.satapathy@oracle.com>
-Cc: linux-mm@kvack.org, x86@kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
-	dave.hansen@linux.intel.com, luto@kernel.org, peterz@infradead.org
-Subject: Re: Question: can normal mmap placement leave a small grow-down
- stack gap?
-Message-ID: <1797502807.8af8a46f8b4c23db@kernel.org>
-References: <20260818105655.798233-1-partha.satapathy@oracle.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iz/Mkjxm
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd652c0385bso1644699a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:27:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797618469; x=1798223269; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WDdsTxgKJGi23RQf9ZdsKF2ySbCxUufDBkGvEDUd2cE=;
+        b=iz/MkjxmylSfZxDfICFT7166lIUyAuFO4vLf65dGaNZtIx6MPmCPKDO1HtcGUQicaX
+         vhWKHlu6TimpZgfbjuDq4pTMPrYyicsuYh0DetuZ352vhRVM6yL9VRn2CC6esG0eJo1/
+         2ZDm7+lqUme8N6etok/Jem1FgFerQR+TE1Ov2EJCvOVQI++AbJbX/v/aKz3v+gMb2h2k
+         cAxFc/VzXa5AKXpJ6s/6BQWKlRxQHuI96tQ1RSd5QSqOVghxL/NVmNEP74Cy0t4PGIC0
+         r/jOnNmXnLx9xzkEzJtaRdYkqaNQdH71ey//Vz0U+UtKNbfz6huxA4Aawv0wfmSPbxiN
+         et/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797618469; x=1798223269;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WDdsTxgKJGi23RQf9ZdsKF2ySbCxUufDBkGvEDUd2cE=;
+        b=0aZFOwF4/E051Dfo46hYXr/x2C9K16og5I9rsBJIDXCwaLOvwlpFYDdKVykOq3ogb1
+         zYNvPyALFQemK7VKEZMSRGrkeC/I/BvIYTNI6WJglR/iyD6VqepsBVqUMsmaeCU+arOE
+         VSImDFfMOy5UaQTx8z3YawezE+RyldS/juYjgfE1wc2VrmLR3lbiK1DLAdKlAuXxfN3P
+         4cVgdSOGLMyQd1n1mFkOpume/oijNwHra5ERKSwWKXczdV8+i8JchSwlzb1/vS3ZL8AZ
+         SL/TQ+ZNLUObvJevozj2Cgqo4wlRUGdInXKFFSoYX4h5RKYTATpdaa944+Wte8sD1n6n
+         ntgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFCdqjC3tE7YsgsdMyXtDGzYpKd8AoOkT6Tw7e4l/iena/iPNWgvT5UCLG3h6jo0aUZf6zegMoXwLJIHLU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF95xmNYX0R65oegihhMzgL+iIP48N8HApj3JF/vu4sfQqAjhJW
+	eSO74cPqxndnDloGJNSBmD9jsao/vTbqC3MQTjSWjxxtEerBOo+Kvj+ZqahYpdlX+CkNBUiwHGS
+	eQGZxoPM26/zMuvoKHgYtCNsFvqqytyJJCg==
+X-Received: from pgfz19-n2.prod.google.com ([2002:a05:6a02:84d3:20b0:cd8:c321:70])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a21:8210:b0:3fa:cfec:227d with SMTP id adf61e73a8af0-429e89a81d3mr6197529637.57.1797618469121;
+ Fri, 18 Dec 2026 10:27:49 -0800 (PST)
+Date: Fri, 18 Dec 2026 18:27:48 +0000
+In-Reply-To: <20261217-b4-pci-link-up-timeout-v2-2-4a120cfcc83f@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,50 +79,47 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260818105655.798233-1-partha.satapathy@oracle.com>
+Mime-Version: 1.0
+References: <20261217-b4-pci-link-up-timeout-v2-0-4a120cfcc83f@amd.com> <20261217-b4-pci-link-up-timeout-v2-2-4a120cfcc83f@amd.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218182748.2253381-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2 2/3] PCI: Allow quirks to extend the link-up wait after reset
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Brett Creeley <brett.creeley@amd.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Yishai Hadas <yishaih@nvidia.com>, Shameer Kolothum <skolothumtho@nvidia.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Lukas Wunner <lukas@wunner.de>, 
+	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Eric Joyner <eric.joyner@amd.com>, 
+	"Nikhil P. Rao" <nikhil.rao@amd.com>, netdev@vger.kernel.org, kvm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Aug 18, 2026 at 10:56:55AM +0000, Partha Satapathy wrote:
->   1. With the settings above, should the ordinary mmap(NULL, ...) /
->      get_unmapped_area() path exclude the effective guard-gap region below a
->      VM_GROWSDOWN main-stack VMA?
+Hey Brett,
 
-Yes. The top-down search and its bottom-up fallback both stay below
-vm_start_gap(), and an address hint has to, too. v5.15 did the same.
+A few things I noticed in patch 2/3:
 
->   2. Are there known mmap-layout, exec, ELF-loader, or personality paths that
->      could produce a library VMA substantially less than the 1 MiB guard gap
->      below [stack] without an explicit fixed mapping or address hint?
+1. Checking `active && !use_lt && pdev->link_up_delay` directly inside
+   pcie_wait_for_link_status() also affects pcie_retrain_link(pdev, false)
+   (for instance via pcie_set_target_speed(..., false) in
+   pcie_failed_link_retrain()), stretching normal retrain timeouts from
+   1s to 20s per call (40-60s across clamp/restore). Keeping this scoped
+   to the post-reset link wait path (pcie_wait_for_link_delay()) avoids
+   that.
 
-I don't know of any, and your addresses look like a fixed mapping to me.
-With a 32 MiB stack limit, the top-down search can't go above
-0x7ffbfdf00000. That's TASK_SIZE minus the limit, the 16 GiB of stack
-randomization, and the guard gap (see mmap_base()). Your librt ends at
-0x7ffc2e5fb000, 775 MiB higher. MAP_FIXED, MAP_FIXED_NOREPLACE, and
-mremap() with MREMAP_FIXED don't look at the guard gap, so I'd search for
-whatever uses one of those.
+2. In pci_bridge_wait_for_secondary_bus(), the early `if (!delay) return 0;=
+`
+   after pci_bus_max_d3cold_delay() will bypass pcie_wait_for_link_delay()
+   (and link_up_delay) completely if a child device sets d3cold_delay to 0
+   (e.g. via ACPI _DSM). Also, on timeout the pci_info() message still
+   prints `delay` (d3cold_delay) rather than the actual link-up timeout.
 
-And yes, that's why the stack can't grow there: expand_downwards() keeps
-the guard gap free, too.
+3. Since pcie_wait_for_link_status() is already being touched, it doesn't
+   check PCI_POSSIBLE_ERROR(lnksta) =E2=80=94 if the Downstream Port itself
+   reads 0xffff, PCI_EXP_LNKSTA_DLLLA is set and `active && !use_lt`
+   will immediately return 0.
 
->   3. Can you suggest a small self-contained testcase that repeatedly execs a
->      dynamically linked program with RLIMIT_STACK=32 MiB and detects whether
->      normal loader/library mappings can be placed unusually close to [stack]?
-
-This prints the start of [stack] and the end of the mapping below it, for
-a new process each time:
-
-  ulimit -s 32768
-  while :; do
-    awk '/\[stack\]/ { split($1, a, "-"); print a[1], prev }
-         { split($1, b, "-"); prev = b[2] }' /proc/self/maps
-  done
-
-In 20,000 runs on a v7.3 kernel, the two were never closer than 1.5 GiB.
-
--Kees
-
--- 
-Kees Cook
+Thanks,
+Priyank
