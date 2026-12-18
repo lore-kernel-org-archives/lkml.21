@@ -1,113 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797554414;
-	b=BQI3qP1q8RgQDi9SfMyAaqY0oOHaj7Ek5SNb7OSP3EPHrpTMJo3NR1EmbNNKVhRX2jAq
-	 FZLsaqj6GPJkGuF2ZjDJJKRqMP4g2rs1y+zKEGFLQ628M3YaffAQ9hcNt1RRFlu3ux3ZZ
-	 sZC+0Gkij4QMuXXg1oM8TliqPDFgRNPbFjFE7Cd46mD2DGbCt1CpXMmHetA9H8uYJJznp
-	 PSSxkDWxWwJPp4mXULxUSwooL8lxgprjHR/0jeok2oSZ7JPa1WCNSdN8OfsVDx9ymuSte
-	 MrxJ5ip7s9hMRZzR+wPs33E15kicJu9DQa9QWSqvRZVSyq1ulF/OffyN8+AssGIe+fg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797554414;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797554441;
+	b=BpsDgOaNsE2X8ElbOTh95t+ZOALJ2JCqjqFnzhWOridqKMJCLQzO1kZ31jMyLUJVqUvS
+	 dmLQaa4AQmK9loKDpQgp7Iz+r4GQoIF8cfWmWzz8mau6u9R0eaACAzH4iT38J9MBYOfLi
+	 sVWY05Y307qrMPeSmCLg+P8WWuURwENrsPMDuxjJGB6hvuf4RoW/5ozhPgZKgMsltb4fv
+	 OWVOmO+C83O4N8pil3WQrSp2m8irZvfKuoVLunk0ikOCmxmlS5elcS7ILtp0GW1tjOlX4
+	 Re6GUX6HGhC/8ccDjKLx2SuwNj+kjR7wnFmum0Ap068M3uqXrdHGzR2P2gDMQBpGqpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554441;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xDcQfO+CSziT+/BFh8DxHKElvmYeQJF1DH0J3x7lYTA=;
-	b=ijqCuzJ4RNzKCCS0wX0DkcmsyIuVaHu2IPMAHDgpIsaX7SvucXrc2sypQe8DrK/Mp/GM
-	 65MXDI1Wsy0b916wFAQt9mTqjJhv4Q2a1R4s5ef6r1n1DMJPfD/VHL2tKi9y+Dha0W9kv
-	 kedJlCSIBqWiNZG19X9q4BDBhSgbL6YLajAupAdeoi9arZIEE3kAPpg9y2IYxIm12zIjp
-	 P8njbE+jKJ91HFJ1yNOSMaXeii/b5r5gSKykkuR6ptPVa1sJUWNcFJWgTqNbuWPo5EYrN
-	 eZfp/t5SAcsKV//95AId8gRO+H+1xFzVhGWqS6dHcg9UfgRMr749b567if1pMdvBjBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wFPL4JGR;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=x9ZdzkhkydtggFiNMIzDTHL7lZawBddvFEXdjmbneBE=;
+	b=XaWjrx1zBOApI4Xkv6O7DgVx+w/GWVX+A+EN5d1dO8BMQpU+E3SdZzIERMrj57cajY7X
+	 M8TTFtNihr+fONOufS99HWLemjC1Rk7LGFJNfydts4b47R0K8mSoZcfAjs6C42l8Mza39
+	 48xJT4lrOOvGIlTWGpLXFHyy8EHvmkUk05vZkoYbF6N+Blyt7BpPTV/Urv10HTaY3xf5m
+	 GKT+9fDaz6BE3WRNgBLnJhRYAVfe2ySyoP7XJyidbhjviDK2BAXuDvCavZd+X5TvtKkAG
+	 mclSBfbuwsHzarOC9n3uUkmxfQ6qqkYxk6ehlnJHtffZ74BSEWKIBU5Lp/QFITY39iw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iLyautss;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54AE9606A323
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:40:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54AE9606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A689B606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:40:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A689B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wFPL4JGR
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so802414c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:40:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iLyautss
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso615951a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:40:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797554440; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Zgg4kJJ47sx5TGIkDe9SuaXFFM8SZeSFuMMY0ZnkVG13sGMXVhDRxyBvo+ScMk0jDO
+         it/YLbQAaEbulzJwXTegWy36CDhZzNpWZx5coEdYwPzR4PA6ggM8Un/SohEVTQb1xXdV
+         TBtt2LXJ+CPfoDW2qu1Ja7mCTSHhy/n5nAr/6FaT+JxRSRM39lRDxhxSyxTeg07ETsF2
+         tiuklhVw2FVHL8+LtqiEdLLo8KgwuHS3i3vdotH/GqIr+neCxizZGWG/GteJ+M5SBC7X
+         TZSXeVxI9/Z1owQoiOIdPOmf2j+mpn6tWxCmUGaVb6HVuVMgU7XFNwjx1xhZ+lrn704a
+         gEaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=x9ZdzkhkydtggFiNMIzDTHL7lZawBddvFEXdjmbneBE=;
+        fh=M0/ikKLat0u/9tLB7wVqwtZRyt+LrGjJ346Q+wykOpg=;
+        b=piBOqv3RkUScruCf86tFtYwtpZehu42QJVgIWsEHrGMfij0A8VfhW4ntqkGxWsHoZD
+         aJNRCnw4FzBicn4O5HdNcObwtDNl5ujUwBeV011UICmS2TwQPeB/reG6suOfMqZ5j0uU
+         oaZwfd9rBhV/uYbFwDUVYMmXkeoaWizZ/oZ6QdkZpSVnKILQQgs1YNfrZ7yS8FCDQK6z
+         2ICVrPufZsAssfhhVj1DrxBf2Y32sJAFuG1Zv+hDB6BylVChIiLCU+b08GwShomeVGF2
+         ru2VFKIV0GMhtqC9trkjrQYm2QzqMCp5oUjUifDfIPTkh22ypyg7TK4ePibqjMIaFJUQ
+         1eew==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797554412; x=1798159212; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xDcQfO+CSziT+/BFh8DxHKElvmYeQJF1DH0J3x7lYTA=;
-        b=wFPL4JGRV//kSGtN0Ef5PqTvUNwkB6CgeP6a9m48Wg5X4Rq+AXpTXiFCMcqpgGF4uL
-         oRg8BRLd4Z7dhnBNH14d/a08RCRR2gOh1rc2nSrIZZ/UMCE7qr/4JjniIb64qkuwiY6a
-         MbWkl0GulQgPrY6Ef9gkMhAbUeR6NnQlr2ig/yqbd5MDj8N+KoPnXMPn6vPuOk7SwgCM
-         HwRJHOMbTT3bqTQMKOldxpp/kqVsVbH83Afp2yqX3JmBUy/yw8ZjkOwdiXApmv1OwiE4
-         4awjBgW7zuTe8b5VakCUerOLlb8FIZPO2tRNE6kac3kzhKMUft+A3p3mGZaY/22XUdp0
-         f9dQ==
+        d=baylibre.com; s=google; t=1797554440; x=1798159240; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x9ZdzkhkydtggFiNMIzDTHL7lZawBddvFEXdjmbneBE=;
+        b=iLyautssvP2ly9owkw7VNWffar8tg5dIXM1P0T5OTLKeTD0YkwNm6BAGBwY0QHPaAH
+         7fCl0Hliavh48ruW8bCu8GYxTkSHjLxGGW4OOADqYEReiqxUlM+2XVIxp2G0RxFTCkgz
+         gx5mhKb11DCmZbEFkMt2nn3401H83UhzfbhiwJjt83kflXabiqBIPTr1gp6Osbq8zgeP
+         Ezz8KW5CknNYIaNV3ORHudzQJCjJ6T7rAVbxX4p5QJY7BtomCx5DJgV7b5ObGfczUekC
+         RhKiUFUHh9Cf87Rlo4ZNYzrYsRYq0f9D8xzz6jYstjmU3sv/EVkbmyRg/8L1w3hXh44W
+         wRUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797554412; x=1798159212;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xDcQfO+CSziT+/BFh8DxHKElvmYeQJF1DH0J3x7lYTA=;
-        b=T2aBTytjPHTjSmKYSAgMT4/cRigxHb9kKXjFlZlCvhz6NeWRPqzhttMqxw/zLuxgsJ
-         M+pbAvkrw/vwfpDRke5FN6ZZbcWcvsT1RhI9p36iW20emP5209E7CMbnt5ReEC1vhuqf
-         +VT4hVy3X9327uXJ91u66pqmm8JAuSGfR8KRnGQRdt8MN/J46TU6BQpDo2JI2RPiHfCx
-         qLkPhtKlcnyuyYn1chcy230Jhz02uFYnbIgnggRJ8/3LdtjTDfO3ZWs75kdu6bIvz9hV
-         i43RjSO0CsWJOzJ1UzNpJi9uUmdEmdoZ3i9hYdlmjYl3vvpdRZTYxLNq6ufbJPcU2d6I
-         P0HQ==
-X-Forwarded-Encrypted: i=1; AL+hErGNgJ1Y5FIexBEA9F30cuRKwYCrzdqAZqBcU9Kk6B4NFW1U1qhDqOtKOXmPkMBXUrhYRQcflJyiIqG3bvs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuBI/SW9GqbpyIAd95qWqr25MC0q+tupfvFe41dTfkuKYIH6tD
-	S25OliVe+zNoWd3da6AIfs1jHvrV77trLEqKz9Q2OZ9iU/Nv+BOo25cg
-X-Gm-Gg: AZFdTZfFABz+dEbaGzvYecj8KrkgE8vcsmhbEMuv4fJGUHVLWp/3yjpOZZbd7nDnXJh
-	5+IXt1y3oFzv5sc5TODNDhuvLbIr8j60mu6LSw94dQzWHDFcLa/FywqkUiZyYDBJ4QRscLEcW0C
-	56JsoZzv/VBsNbwYIMyV3Pmt/RI3v7RQgp4L2jo0KYCoNzR0/2ZeIVsIVhKiM99kFsKApJP1g+B
-	OoiLDV6lKQlBBBwO0JAyeUxhlsxVqBP/a+wd3CIBQeoRL7LN1PlPyEKqjtNPyNKHjyAOdt4haFU
-	E3SbaE09oiURcB5OecqaD5lOpwQ4T5I9vGXcd51+smg81dAt3HfMRFu2HxS/fNEKJ8ApzyiLsAi
-	O3Ne0iKPBUYD9/Nli/1uPpLUndjdzguQDDeOyLghjptVz/ZonkNePhUPjMa5V2bzfAV9yJV7y5z
-	zoYji8trqHgSvPT2aSa5CwvrpKR9KTF3rCpp4ad6GxCZxUG5qtw2IFLnuxwXNl2l2op/F2vplif
-	DgBOcRZl60/zuO096uopYP+ZyB2F7fUhuAcNhYxkypf2nhgNwyp5sGF9BQNZSmRiJ8SHfB+h6EC
-	1qteQs+iGhcs1VNv6qzX2SORU6A3Tmi7NdYfRKsM7oEdxEPK4uCzsAUaggxu/j0C/q0DWLbzqVm
-	lVnD9zYDqJY74
-X-Received: by 2002:a05:701a:cbc5:20b0:1b7:721e:ebd0 with SMTP id a92af1059eb24-1be982da6d3mr350964c88.16.1797554412099;
-        Thu, 17 Dec 2026 16:40:12 -0800 (PST)
-Received: from localhost.localdomain ([2001:5a8:68e:7200:d0a3:fed2:3d8c:ad82])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bc19604856sm7058506c88.15.2026.12.17.16.40.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 16:40:11 -0800 (PST)
-From: Kyle Stanfield <kylesonfon@gmail.com>
-To: FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	netdev@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Cc: Andrew Lunn <andrew@lunn.ch>,
-	Trevor Gross <tmgross@umich.edu>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	linux-kernel@vger.kernel.org,
-	Kyle Stanfield <kylesonfon@gmail.com>
-Subject: [PATCH net-next v2] rust: net: phy: mark trivial C wrappers as inline
-Date: Thu, 17 Dec 2026 16:38:16 -0800
-Message-ID: <20261218003816.72696-1-kylesonfon@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        d=1e100.net; s=20260707; t=1797554440; x=1798159240;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=x9ZdzkhkydtggFiNMIzDTHL7lZawBddvFEXdjmbneBE=;
+        b=J36Eb3VdqSIuO3scR+83af6IEqzXN6tP0+4OX02OGOZuKkalqOG4D3oJmmborYrKDN
+         nJV8t2rQHUv5K3SI0K/NOD9pi2BaUvSPtbR6mOIn1o9QrjsRsia/wxnX+m2gvRWHBnNi
+         aIrryF1DPeKl3fEkSuqZWSVDL8QINbtTVYHdWHGBimEzaRoietA1ZNcsHAFuwnsVlspn
+         XT1OMW99kXNNbBbTstAwu6dpyj+Ya8E27vPxj3XA/xDcXuCwmIfzuOD9zp01eRDl9SS/
+         FHJ2DYimc0g0LYD7WJuFFsX18Y+a1H1y+CuR+vBP0JZFdJwzQm+2Bic4OtrMpi4zjiKB
+         uTlA==
+X-Forwarded-Encrypted: i=1; AL+hErGJlJXhsTaPHYuvw67T7yIOImm7uRY08JtiwyPBMmdJIO6hwMWo+m6YDVQ2K9ayT5oKlrN+NcP3dgaHYpA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+5U4oBpCzrj082BZ158BV2jk8V+EuUB26HFcpuS/5Sg4W6GID
+	njv8+X6GPIBStCl5rg6RAPGoAE8yZ64Rd/QgtXLuXUG2DG/J1fdzOHx+5rCjCrW0FosQ4a4NtvZ
+	VmN69Lf1mcWK4vupOzkCeqM7fDBHdXuFLXIPhVCdUkg==
+X-Gm-Gg: AZFdTZeOqOi65Qdz34x3vOtVeUHHZgAg2mtgKcahfdRzym0xJg/+RQAHco+44Ao6TJM
+	TIiZLwiov6X0RNFfAZ2qrGb8f1OBpMd8DNpRRLEQzbxbgMJeuMgoC1bTDEHT9rfySLDNxRSX1J2
+	ZEIoQM0nWzLfPHoygnrQ10+zDA0oOOS1+IoPwp+xvOfJ9SJFgzQ0UCHNp47uyIjx6vl8miXR2Uk
+	QdVw+jVmeIxEu7xeZLPfJweXGODyGiLQKIzxDF+JoN/dWKsDVtraVOKOOfQAJn37D1Q9rva6Sj4
+	4l+1XW96Y6EdU7lFCheCWl47NtdPRJtxY+RBN1imFeVX6rv3haJhRpD2eEcf7YEQNrTOY779e9A
+	+tEDUCAq7y+fQ7KvTLOQFHLaQeNJ81t8yt0hUg9jcnjkUxTz8rgN9DPdzdoU7B2QXqwt1byPXGc
+	VTqg==
+X-Received: by 2002:a17:90b:4fc4:b0:3b9:47df:639 with SMTP id
+ 98e67ed59e1d1-3b97013dd36mr2915084a91.11.1797554439803; Thu, 17 Dec 2026
+ 16:40:39 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,210 +104,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217-mt8196-smmu-wrapper-v2-0-d96223b83c43@baylibre.com>
+ <20261217-mt8196-smmu-wrapper-v2-2-d96223b83c43@baylibre.com> <sashiko-outbox-276411@kernel.org>
+In-Reply-To: <sashiko-outbox-276411@kernel.org>
+From: Alexandre Mergnat <amergnat@baylibre.com>
+Date: Fri, 18 Dec 2026 01:40:26 +0100
+X-Gm-Features: Aa3M54oz9Yo8uJRnOc-nkGtDWV181SUz7P3eKDFwgq-rFRgd5zV_kQA_GK_DvO0
+Message-ID: <CAFGrd9p8GNWs=-_5mZszRfm4QX_FrwQ9GAbQEDAPDOihAnOg=Q@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] irqchip: Add MediaTek SMMU wrapper driver
+To: sashiko-bot@kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-When building with CONFIG_RUST_PHYLIB_ABSTRACTIONS=y, the following
-trivial C wrapper functions in phy.rs and phy/reg.rs are emitted in
-vmlinux:
+Hi,
 
-  T <kernel::net::phy::Device>::read_paged
-  T <kernel::net::phy::Device>::resolve_aneg_linkmode
-  T <kernel::net::phy::Device>::genphy_soft_reset
-  T <kernel::net::phy::Device>::init_hw
-  T <kernel::net::phy::Device>::start_aneg
-  T <kernel::net::phy::Device>::genphy_resume
-  T <kernel::net::phy::Device>::genphy_suspend
-  T <kernel::net::phy::Device>::genphy_update_link
-  T <kernel::net::phy::Device>::genphy_read_lpa
-  T <kernel::net::phy::Device>::genphy_read_abilities
-  T <kernel::net::phy::Registration as core::ops::drop::Drop>::drop
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::write
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read_status
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::write
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read_status
+On Thu, Dec 17 2026 at 23:49, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can the posted writel_relaxed() to MTK_SMMU_WP_IRQ_DIS in
+> mtk_smmu_wp_irq_unmask() drop an early SMMU interrupt?
+>
+> wp->base is Device-nGnRE on arm64, so writes are posted relative to
+> smmu->base.  arm_smmu_setup_irqs() unmasks the wrapper IRQ and immediately
+> enables SMMU interrupts via arm_smmu_write_reg_sync(); if an interrupt
+> arrives before the posted unmask lands, IRQ_DIS drops it before latching.
 
-These methods are simple wrappers around C phylib / mdiobus functions.
-Mark them #[inline] so callers invoke the C function directly.
+Right. The unmask done by request_irq() is followed by the IRQ_CTRL
+write to the SMMU, which can reach the SMMU first, and a source that
+fires while it is masked is lost. v3 reads IRQ_DIS back after the
+write in irq_mask() and irq_unmask(), as the driver already does for
+IRQ_ACK.
 
-In Rust, each crate is a separate compilation unit. When compiling
-a crate, rustc generates metadata (`.rmeta` files) describing
-the crate's public interface for downstream crates.
+> [Severity: Medium]
+> Should this fallback path also mask BIT(src) in MTK_SMMU_WP_IRQ_DIS before
+> acknowledging the unmapped source?
 
-Without `#[inline]`, non-generic functions are compiled into
-standalone symbols in vmlinux in case a downstream crate
-calls them without inlining. Marking them `#[inline]` places
-their function bodies in the crate metadata, so callers in
-other crates can inline them directly during compilation,
-without involving the linker or emitting wrapper symbols in
-vmlinux.
+No change here. The probe masks every source, and the core unmasks only
+the sources that are requested, so a source without a mapping stays
+masked and is never latched. It can only fire if IRQ_DIS is back at its
+reset value after a power-off of the wrapper, which is the next point.
 
-For C readers, Rust's `#[inline]` here is analogous to
-defining a `static inline` wrapper in a header file instead
-of a `.c` file with a forward declaration.
+> [Severity: High]
+> Will wrapper state be lost across system suspend when the required
+> MT8196_POWER_DOMAIN_MM_INFRA1 power domain powers off?
 
-After this change, none of these symbols are emitted when running
-`nm vmlinux | grep ' _R' | rustfilt | grep 'net::phy'`.
+This is known and stated in the cover letter. On the board I test with,
+the boot firmware holds a vote that keeps MM_INFRA1 on, and the wrapper
+and SMMU registers are unchanged after s2idle. If the domain did go
+off, the SMMU would lose its configuration too: arm-smmu-v3 has no
+suspend support yet, so restoring the wrapper alone would not bring the
+interrupts back. For the same reason, runtime PM in the wrapper would
+not let the domain go off while the SMMU in it has none.
 
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://github.com/Rust-for-Linux/linux/issues/1145
-Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
----
-Changes in v2:
-- Clarify in the commit message how Rust's `#[inline]` compares to a
-  C `static inline` header definition, as suggested by Andrew Lunn.
-  Thanks to Andrew, Alice, and Miguel for the review and explanation.
-- Link to v1: https://lore.kernel.org/netdev/20261213001621.353-1-kylesonfon@gmail.com/
+A resume_noirq callback that restores the wrapper registers belongs
+with the arm-smmu-v3 sleep support [1].
 
- rust/kernel/net/phy.rs     | 11 +++++++++++
- rust/kernel/net/phy/reg.rs |  6 ++++++
- 2 files changed, 17 insertions(+)
+[1] https://lore.kernel.org/all/20260929034510.2023173-1-praan@google.com/
 
-diff --git a/rust/kernel/net/phy.rs b/rust/kernel/net/phy.rs
-index c4e7b1d6c..fd795a0b0 100644
---- a/rust/kernel/net/phy.rs
-+++ b/rust/kernel/net/phy.rs
-@@ -189,6 +189,7 @@ pub fn write<R: reg::Register>(&mut self, reg: R, val: u16) -> Result {
-     }
- 
-     /// Reads a paged register.
-+    #[inline]
-     pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -199,6 +200,7 @@ pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
-     }
- 
-     /// Resolves the advertisements into PHY settings.
-+    #[inline]
-     pub fn resolve_aneg_linkmode(&mut self) {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -207,6 +209,7 @@ pub fn resolve_aneg_linkmode(&mut self) {
-     }
- 
-     /// Executes software reset the PHY via `BMCR_RESET` bit.
-+    #[inline]
-     pub fn genphy_soft_reset(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -215,6 +218,7 @@ pub fn genphy_soft_reset(&mut self) -> Result {
-     }
- 
-     /// Initializes the PHY.
-+    #[inline]
-     pub fn init_hw(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -223,6 +227,7 @@ pub fn init_hw(&mut self) -> Result {
-     }
- 
-     /// Starts auto-negotiation.
-+    #[inline]
-     pub fn start_aneg(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -231,6 +236,7 @@ pub fn start_aneg(&mut self) -> Result {
-     }
- 
-     /// Resumes the PHY via `BMCR_PDOWN` bit.
-+    #[inline]
-     pub fn genphy_resume(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -239,6 +245,7 @@ pub fn genphy_resume(&mut self) -> Result {
-     }
- 
-     /// Suspends the PHY via `BMCR_PDOWN` bit.
-+    #[inline]
-     pub fn genphy_suspend(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -252,6 +259,7 @@ pub fn genphy_read_status<R: reg::Register>(&mut self) -> Result<u16> {
-     }
- 
-     /// Updates the link status.
-+    #[inline]
-     pub fn genphy_update_link(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -260,6 +268,7 @@ pub fn genphy_update_link(&mut self) -> Result {
-     }
- 
-     /// Reads link partner ability.
-+    #[inline]
-     pub fn genphy_read_lpa(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -268,6 +277,7 @@ pub fn genphy_read_lpa(&mut self) -> Result {
-     }
- 
-     /// Reads PHY abilities.
-+    #[inline]
-     pub fn genphy_read_abilities(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -669,6 +679,7 @@ pub fn register(
- }
- 
- impl Drop for Registration {
-+    #[inline]
-     fn drop(&mut self) {
-         // SAFETY: The type invariants guarantee that `self.drivers` is valid.
-         // So it's just an FFI call.
-diff --git a/rust/kernel/net/phy/reg.rs b/rust/kernel/net/phy/reg.rs
-index 80e22c264..2469e05a8 100644
---- a/rust/kernel/net/phy/reg.rs
-+++ b/rust/kernel/net/phy/reg.rs
-@@ -104,6 +104,7 @@ pub const fn vendor_specific<const N: u8>() -> Self {
- impl private::Sealed for C22 {}
- 
- impl Register for C22 {
-+    #[inline]
-     fn read(&self, dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -116,6 +117,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
-         Ok(ret as u16)
-     }
- 
-+    #[inline]
-     fn write(&self, dev: &mut Device, val: u16) -> Result {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -126,6 +128,7 @@ fn write(&self, dev: &mut Device, val: u16) -> Result {
-         })
-     }
- 
-+    #[inline]
-     fn read_status(dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -196,6 +199,7 @@ pub fn new(devad: Mmd, regnum: u16) -> Self {
- impl private::Sealed for C45 {}
- 
- impl Register for C45 {
-+    #[inline]
-     fn read(&self, dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -206,6 +210,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
-         Ok(ret as u16)
-     }
- 
-+    #[inline]
-     fn write(&self, dev: &mut Device, val: u16) -> Result {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -215,6 +220,7 @@ fn write(&self, dev: &mut Device, val: u16) -> Result {
-         })
-     }
- 
-+    #[inline]
-     fn read_status(dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
--- 
-2.54.0 (Apple Git-157)
-
+Thanks,
+Alexandre
