@@ -1,102 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797574364;
-	b=HCzDFrONBecOOiCa2tDKyN1sTqIPrzfgXLDSOgl9b2o0OgJqyDdOeBk/BwYj4gLsaL5k
-	 u0SOXRMeDQvnlavICpy27QkuY8xNn3G8Qfm0fZqteO7bNQRwMx/BRHj+RQfNg1ZyEDpSe
-	 5LSGyyN4yei+qK851XejSb8cdL1I8kaYUOWZ+bltiqKPZDcS4Lq9YIvK72UKXT0msDUqt
-	 03VLIURktc93D0r8r/YT5ZG5JvO4sXo5BUM1XN4x9j7EYsUkQbkMBE4Xhyy/kzEk0rkru
-	 O/Z+NEkS0UJiCo8uJP0Aj226Uf0lzDe/1stdD6laLwee6YcwCesl5J8J52eA+HPDs5w==
+	t=1797574465;
+	b=BbmwySGV3RKLSoCU0/S6ccETLd3ctUYChlGlkmZq4tCBQKEyMzNcava3LCZoCzxGTrMG
+	 ZVM9uK0HemBab1wE+TiBBlt4rvHkXFAqio1gC6+M6xWJtI8yqeeAzX2Z8Dvfl91VLzthW
+	 dszxbdrsr1CceiHsdm7vMlTeW6NisGPq/qb89KFZDzZSsdlDlaLqM4ze/ZHFjI3BKvKL7
+	 0nscpUkTjmfCrkuQGFF6OpWm2nHunAT4hYlLXgsl3OEykUl79pc0f1ADC+8tHFf6mBzkF
+	 L9OAVqQniqkN2GY+Epu6A60f7G5hMtHUNA1Wpygp0cLiWSISzdcvAWZg3KdKtd8m1Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797574364;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=IZOaTjOTKTbM5wNMWrgIdeSsrVZK9YKX4FRL7ynVP9I=;
-	b=sIJmB2JavlQmGOatw1sdrZErT/9gf9uB17HH6mx43aMMuvetEg7yAA6XQaI12GOcgdRa
-	 umQxKdX1FPAiyFMK47Wr6XpcfDbszHZK1lJjQjnE1Q5dgjnW4r0wFeDwM/rMtZpWXRLKw
-	 WtcS+Wi/3cTHWMH7X0/x/FK36iSFc4Jh89tJ6zLoJb6OaitSJT/ijfN3iPwRL5F1v8kk9
-	 zq+1ZkSK7kFsCR0R1vHObZMW2JV+S7+yu1Id4Ai8bnn9L/kSOW49Ftm+XxA/zh/GxdL6S
-	 1d+3u3cVwziby5DpdgBEagVoTHDR3bI04GE4nlQHR455KP1XnhwQwArNIvuj9zO4GEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574465;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
+	bh=hvApROYnFLxBaG/9GnaYJWZw39nqlOCOEiYrQOnAU+0=;
+	b=t/hFXv89/U4ivWtcQqI88CBsZaOjeKwMtBB/D9DxtHqjGjPALRdfx1I1bWa2YGyrFQhq
+	 HAhMMyT9wcs/YTr0z2InYLZuJxzWok3NdmUA10VcoJK/HL3C8+e36f3by7tTvm7S5fw4u
+	 SWJxRQPQSWwgq1kVm1ZVuf5e0AHrg4eJbFYlTlSFueul1KNUNca6oRjIXhB/h39r3WXBp
+	 hLa6jORjCNo1eynk0eI4Kx2b4lK1kJiBRYkg+4aov2uyfegYi4UzFkUt/EmICCDql9oIz
+	 WaN2bxXj2vt2YPjTEtTU3wbZUqM6VestV6w09ssnxMg8Zocv44QOYEnyby3aXI0inZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="iCW0T/bs";
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gCKK6m6m;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA90606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:12:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FA90606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D88606A32E;
+	Fri, 18 Dec 2026 06:14:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D88606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iCW0T/bs
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so1544714a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:12:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797574363; x=1798179163; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IZOaTjOTKTbM5wNMWrgIdeSsrVZK9YKX4FRL7ynVP9I=;
-        b=iCW0T/bssVvN8Xl9ljTM5dLHP6doTlD1FEdiTxByZgGCjJsz2kSGdGWkgyOU4BCfw7
-         djxZuZKdMj3to+dPXtE0akz5tqrdW4S+5mQuvfMISYf0UZLqSLde347GwqJhmYFc8IQ9
-         4KEd1wCN1WyA2YgowrgvJUHt7OpF0NGoGrQkrVYKEJDohbnrNuFhgRLAHqn1Ig+0A1Zm
-         pimv91aegCWFtF3JoNXGf5Y2z+CR7KiJb7zXPmm/HwmFZkIReqNWkHs1a8OPlv4/1LZE
-         OwSG/vOnJrf+ay8ifct9U00ZLCIEsLnbdV3OGFP+b16+HKd8P0nsiH4GSaUCmu+rtEMz
-         KTsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797574363; x=1798179163;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IZOaTjOTKTbM5wNMWrgIdeSsrVZK9YKX4FRL7ynVP9I=;
-        b=WXKg812UEh/1oSUR1A/mveByUkSZmm7nV71vGQaSOQO/FmeuQtYPFYly4GCX16qMS+
-         w1TTvXX4h9WXvymgeiC0XgfbKPKYkxXa25ur9mM3Fp/Ml/ERey5lNEY5tYjjzqDwwA2V
-         ROWIWXwSNA9d6wkpWHlT+6IfwJy79sst5Qew9yJKqMYzabC3AikmREEg7nfiY+19TAnT
-         PeSvj/h1N7dxzScgY3N+9ctE/+qE5Gzhz1ZHaVBbNwFQvOBpHsLd9f0a3OphUkaqFQgO
-         iYoKdsoZy3aiNSA9Gw/b7cKcM4fvXlomFS93iQLEu2HSXnI9OKxYFlldj5uW1ackZDh+
-         hssw==
-X-Forwarded-Encrypted: i=1; AL+hErFCddrh0JUwEiGtvtvoM8zGfHE4jXuqT7CHcdO/bcc7lmDTxcni3IGa1h1ITCmX3Ar6CSpIRwektUv2fKs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHasrB/HGHQHrxCB0ugvE+AYF3vS7GpkxjJW7TcffyT2qgktJyO
-	X9XMN73vJ9gT9wllj6KjtkmbIYc+Qx0ejOm7JIsr6qjOveU03Lgn1URt
-X-Gm-Gg: AZFdTZcg6h25+k/JTYfg3UgP81tOz5iacVLyMjqhY+TJr5zxRMXT+Ag+tZN/UFwAdrb
-	j7qQJaFnIaPg105KHe35izz0OsCj7UmrSfkReNzUUTuLtm6+BClspP1oyvdxPqPDuLmNAMH/D1Q
-	u+FbM3IS1Eg31TFvCv5660C4ewl5tRcfdEkpOZ6P5jogHDy568QFMOIUuz8azM18/TqbCjiS7KU
-	qdbypZX/wSzXkBJaHnift1R6hYDaYVFvoNhjIRfaXOQppatbmNtba58DxxC8/8LjZfhNYacFCvr
-	5qyQy9cR7ozAmx2wa4kjDIO2OPCMwhmqt6gR8ExU+q/ndGrKh/+EdsJY/7lljE1YINGM17YsVfj
-	BaubclYKrV4eknN9k6raNGb425/x6yfjL9Fiji4zZr/y/DX+KqrRz7y6XrEckRmjzSUjpdfdZqw
-	hMoyBnPknkBQdw+b57MWr76Z01j+H4kUOvLgDX8efMeef6L5n6hJBaavjQwIQL9tHT45FYm4uRA
-	XVVEhfJWms3c7NuVChlrPTEtv5ANVTWyGzJe6Dp6QtILUowRdh9nBGmtRYwDy5JoSSkHADg/NGv
-	vHhn2YcQNmOrfTicfID/WJoBEMJL6MHW5oZTd3sCyyu2zeHil9Dvs0bZmGIixvbp9c9glkC6kQx
-	JxP3vIJDDxEZW4skiuIUFeCaDB/t38Byw
-X-Received: by 2002:a17:90b:4c89:b0:3b5:728d:2d18 with SMTP id 98e67ed59e1d1-3b96f55add6mr3484043a91.2.1797574363384;
-        Thu, 17 Dec 2026 22:12:43 -0800 (PST)
-Received: from localhost.localdomain (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc6a8esm88293435ad.61.2026.12.17.22.12.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:12:42 -0800 (PST)
-Sender: Eric Yun Lin Chiang <ericchiangq@gmail.com>
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Takahiro.Kuwano@infineon.com
-Cc: pratyush@kernel.org,
-	mwalle@kernel.org,
-	miquel.raynal@bootlin.com,
-	tudor.ambarus@linaro.org,
-	linux-kernel@vger.kernel.org,
-	richard@nod.at,
-	vigneshr@ti.com,
-	linux-mtd@lists.infradead.org
-Subject: RE: [PATCH v2 2/3] mtd: spi-nor: sfdp: parse the SCCR multi-chip map after the SCCR map
-Date: Fri, 18 Dec 2026 14:12:06 +0800
-Message-ID: <20261218061206.4187429-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <MA9PR03MB6724380FC65E6C221F7C5F452C935C2@MA9PR03MB672438.eurprd03.prod.outlook.com>
-References: <20261217-b4-spinor-dice-v2-v2-0-c3c9f1ade589@gmail.com> <20261217-b4-spinor-dice-v2-v2-2-c3c9f1ade589@gmail.com> <MA9PR03MB6724380FC65E6C221F7C5F452C935C2@MA9PR03MB672438.eurprd03.prod.outlook.com>
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gCKK6m6m
+X-UUID: 42121846faaa11f1a7aecdb2598be72c-20261218
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=hvApROYnFLxBaG/9GnaYJWZw39nqlOCOEiYrQOnAU+0=;
+	b=gCKK6m6m041Dw/srcKHOJvzM/K+3kLo4jr6iD7TCbo54x2C97VH41ptROveGZbWe5r1xDgoY+HkQ6eAWZ+yGpct8qMIPeW/7xJYu2/wOJP7oqWdRYGiaKA+QFmnRoQHVYFK0dSCZw5L0HAMSGIFMJGn/BszpExelZdmArjJW3kY=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:faca52c8-c1e2-479f-bf97-2d2579670080,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:d36851b,CLOUDID:20742a74-2229-4bc4-b823-906f261a24de,B
+	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 42121846faaa11f1a7aecdb2598be72c-20261218
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw02.mediatek.com
+	(envelope-from <chunfeng.yun@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 867731578; Fri, 18 Dec 2026 14:14:18 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 18 Dec 2026 14:14:17 +0800
+Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Fri, 18 Dec 2026 14:14:16 +0800
+From: Chunfeng Yun <chunfeng.yun@mediatek.com>
+To: Mika Westerberg <westeri@kernel.org>
+CC: Andreas Noever <andreas.noever@gmail.com>, Konrad Dybcio
+	<konrad.dybcio@oss.qualcomm.com>, Sven Peter <sven@kernel.org>, Yehezkel
+ Bernat <YehezkelShB@gmail.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, <linux-kernel@vger.kernel.org>,
+	<linux-usb@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-mediatek@lists.infradead.org>, Chunfeng Yun
+	<chunfeng.yun@mediatek.com>
+Subject: [PATCH v5 00/11] thunderbolt: Add platform NHI driver and modularize PCIe NHI
+Date: Fri, 18 Dec 2026 14:13:36 +0800
+Message-ID: <20261218061406.2269472-1-chunfeng.yun@mediatek.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,42 +86,165 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 
-On Fri, Dec 18, 2026 at 02:50:42AM +0000, Takahiro Kuwano wrote:
-> I think the change like below can address the case SCCR map comes later
-> than SCCM MC map, doesn't it?
+Historically, the USB4 / Thunderbolt subsystem has had a hard dependency
+on PCI, bundling the core framework, the PCIe-attached Native Host
+Interface (NHI) driver (pci.c), and the Intel Connection Manager (icm.c)
+into a single module (thunderbolt.ko).
 
-Yes. I ran it on the KUnit setup I used for this series (S25 and S28
-1 Gb tables with the multi-chip map listed before the SCCR map): both
-dice keep their offsets, on x86_64 and ARM32. I'll use it in v3 with
-your Suggested-by.
+Modern ARM64 SoCs (such as MediaTek MT8901 / MT8992) integrate the USB4
+host router and NHI directly as a memory-mapped platform device described
+via ACPI ("ACPI0015"). Furthermore, embedded and SoC-based platforms
+often lack PCIe-attached host routers and do not require Intel ICM
+support, making a mandatory PCI dependency and bundled PCIe code
+undesirable.
 
-The same run also covered a multi-chip map without a usable SCCR map
-(none, or one shorter than 22 DWORDs). With your change alone,
-vreg_offset[0] is never written and the driver sent Read Any Register
-to 0x6b6b6b6f (the slab poison plus the CFR3 offset). So v3 adds one
-step after the parameter loop: if no SCCR map was parsed, drop the die
-information (n_dice 0, vreg_offset NULL).
+This series:
+1. Refactors and encapsulates internal subsystem interfaces (interrupt
+   handling, router device type checks, bus walks, and teardown).
+2. Decouples PCIe NHI and Intel ICM support from the core framework into
+   an opt-in module (thunderbolt_pci.ko).
+3. Makes struct tb_nhi_ops optional for simple drivers.
+4. Switches non-MSI-X interrupts to a threaded IRQ to support
+   level-triggered interrupts without interrupt storms.
+5. Introduces a standalone platform NHI driver (thunderbolt_platform.ko).
 
-> Even if SCCR map is missing, should we collect SCCR MC info anyway so that
-> vendor/chip fixup can just fill the vreg_offset[0]?
+Overview of Changes
+===================
 
-No, I don't think so. The per-die loops in spansion.c
-(sr_ready_and_clear, quad_enable_volatile, octal_dtr_en/dis,
-get_page_size) all start at vreg_offset[0], and the guard
-(!n_dice || !vreg_offset) can't tell an unfilled [0]. With [0] set to
-0 in the test, get_page_size read 0x000004 on all three tables
-(S25 and S28 1 Gb, S25 2 Gb). Table 9 of the S25HS02GT datasheet lists
-0x000004 as CFR3N, the non-volatile copy; CFR3V is at 0x800004. The
-quad enable and octal DTR paths would then write to the non-volatile
-addresses; I didn't run those. The only fixup that sets [0] today,
-s25fs256t_post_sfdp_fixup(), allocates its own one-entry array, so a
-future part can do the same. None of the 60 public SFDP dumps I have
-has a multi-chip map without an SCCR map.
+1. Subsystem Interface Encapsulation (Patches 1-7)
+   In preparation for modularizing PCIe NHI support, several internal
+   abstractions are cleaned up to avoid leaking core internals across
+   module boundaries:
+   - Patch 1 renames core ring and NHI symbols to use standard tb_/tb_ring_
+     prefixes.
+   - Patch 2 internalizes non-MSI-X interrupt request and work handling
+     into nhi.c, allowing nhi_isr(), nhi_interrupt_work(), and
+     nhi_disable_interrupts() to become static, and drops the
+     .init_interrupts callback from struct tb_nhi_ops.
+   - Patch 3 encapsulates router device type checking within switch.c by
+     moving tb_is_switch() and tb_to_switch() out-of-line, making
+     tb_switch_type static to switch.c, and introducing
+     tb_switch_has_children(), which also accounts for connected XDomains
+     to avoid prematurely powering down controllers during peer-to-peer
+     networking.
+   - Patch 4 walks the router subtree directly for rpm_complete in icm.c
+     via tb_switch_for_each_port() and tb_port_has_remote(). This
+     eliminates the global bus_for_each_dev() walk, drops the tb_bus_type
+     dependency from icm.c, and allows moving tb_bus_type from the public
+     include/linux/thunderbolt.h to the private tb.h header.
+   - Patch 5 consolidates domain and NHI teardown into tb_nhi_remove(),
+     making nhi_shutdown() static, balancing runtime PM references, and
+     moving pm_runtime_allow() into pci.c.
+   - Patch 6 moves Intel ICM mailbox functions and their command/mode
+     enums into icm.c as static functions (icm_nhi_mailbox_cmd/mode),
+     keeping nhi.h clean.
+   - Patch 7 decouples ICM probing from the NHI core by introducing an
+     optional .select_cm() hook in struct tb_nhi_ops.
 
-I'm dropping 1/3: as you said, you don't have 2 Gb parts whose SFDP
-describes a single die. For 3/3 I'll move the check after SFDP
-parsing, into spi_nor_late_init_params(), and turn off die erase when
-the dice don't split the flash evenly. So v3 will have two patches.
+2. Modularizing PCIe NHI & Making Ops Optional (Patches 8-9)
+   - Patch 8 drops the hard "depends on PCI" from CONFIG_USB4, adds
+     CONFIG_USB4_PCI (defaulting to USB4) to build PCIe NHI and ICM as
+     thunderbolt_pci.ko, and exports the minimal set of remaining APIs.
+     The "start_icm" module parameter is preserved in the core module
+     as tb_start_icm to maintain backward compatibility with existing
+     boot command lines, and <linux/export.h> is included across all
+     exporting files.
+   - Patch 9 makes struct tb_nhi_ops completely optional by introducing
+     the TB_NHI_HAS_OP() helper macro and dropping the mandatory
+     "if (!nhi->ops)" check in tb_nhi_probe(), allowing platform drivers
+     to operate without an ops table.
 
-Eric
+3. Threaded Interrupt Support (Patch 10)
+   - Patch 10 switches non-MSI-X interrupt handling to a threaded IRQ
+     using devm_request_threaded_irq() with IRQF_ONESHOT. This keeps the
+     interrupt line masked at the controller until the handler clears the
+     ring status, preventing interrupt storms on level-triggered GIC
+     interrupts used by platform controllers, while eliminating
+     interrupt_work from struct tb_nhi.
+
+4. Platform NHI Driver (Patch 11)
+   - Patch 11 introduces CONFIG_USB4_PLATFORM (thunderbolt_platform.ko),
+     adding support for memory-mapped USB4 NHIs via ACPI ("ACPI0015").
+   - Supports an optional dedicated wakeup interrupt from an always-on
+     power domain (registered via dev_pm_set_dedicated_wake_irq()).
+   - Uses device_init_wakeup() to properly manage wakeup source lifecycle
+     and avoid leaking wakeup objects on error and remove.
+
+Differences since v4
+====================
+- Not include Patch 1, 12-14 in v4, since they are already picked up.
+- In Patch 3: Made tb_switch_type static to switch.c and removed its
+  declaration from tb.h; added XDomain checking in check_for_device() /
+  tb_switch_has_children() to prevent premature controller power-down
+  during peer-to-peer networking; used container_of_const() in
+  tb_switch_uevent().
+- In Patch 4: Replaced the global bus_for_each_dev() walk in icm.c with
+  a direct router subtree walk, dropping the tb_bus_type dependency from
+  icm.c and moving tb_bus_type from include/linux/thunderbolt.h to tb.h
+  without exporting any new domain helpers.
+- In Patch 5: Balanced pm_runtime_get_sync() with pm_runtime_put_noidle()
+  in tb_nhi_remove(), moved pm_runtime_allow() from tb_nhi_probe() into
+  nhi_pci_probe(), and added device_wakeup_disable().
+- In Patch 6: Moved enum nhi_mailbox_cmd and enum nhi_fw_mode into icm.c,
+  and renamed mailbox functions to icm_nhi_mailbox_cmd/mode().
+- In Patch 8: Retained start_icm in the core module via tb_start_icm
+  for ABI backward compatibility, and included <linux/export.h> across
+  all exporting files per scripts/misc-check. If enable thunderbolt_pci.ko,
+  it will be auto loaded when modprobe thunderbolt.ko
+- Added Patch 10: Switched non-MSI-X interrupts to a threaded IRQ using
+  devm_request_threaded_irq() with IRQF_ONESHOT, eliminating interrupt
+  storms on level-triggered interrupts.
+- In Patch 11: Used device_init_wakeup(dev, false) on teardown and error
+  paths to prevent leaking wakeup sources, handled runtime PM safely,
+  and ordered after the threaded IRQ patch.
+
+Testing
+=======
+This series has been tested on MediaTek ARM64 SoC platforms with an
+integrated platform USB4 NHI, verifying:
+- Cold boot, device discovery, and tunnel allocation (PCIe, USB3).
+- System/runtime suspend and wake-on-connect/disconnect/remote wakeup.
+- Link training across wakeups with dual-retimer topologies.
+- Concurrent sysfs deauthorization during disconnect events (verifying
+  absence of WARN_ON splats).
+- Modular builds with CONFIG_USB4=m, CONFIG_USB4_PCI=m, and
+  CONFIG_USB4_PLATFORM=m, as well as built-in configurations.
+
+Chunfeng Yun (9):
+  thunderbolt: Prefix NHI core symbols with tb_ and tb_ring_
+  thunderbolt: Internalize non-MSI-X interrupt request and work in NHI
+    core
+  thunderbolt: Encapsulate router device type checks in switch.c
+  thunderbolt: Walk router subtree for rpm_complete
+  thunderbolt: Consolidate domain and NHI teardown into tb_nhi_remove()
+  thunderbolt: Move ICM mailbox functions to icm.c
+  thunderbolt: Make nhi->ops optional
+  thunderbolt: Switch non-MSI-X interrupt to threaded IRQ
+  thunderbolt: Add platform NHI driver
+
+Konrad Dybcio (2):
+  thunderbolt: Decouple ICM probe from NHI core via .select_cm hook
+  thunderbolt: Make PCIe NHI support opt-in
+
+ drivers/thunderbolt/Kconfig    |  22 +++-
+ drivers/thunderbolt/Makefile   |  10 +-
+ drivers/thunderbolt/ctl.c      |   7 +-
+ drivers/thunderbolt/domain.c   |  16 ++-
+ drivers/thunderbolt/icm.c      | 113 +++++++++++++++++----
+ drivers/thunderbolt/nhi.c      | 177 ++++++++++++++-------------------
+ drivers/thunderbolt/nhi.h      |  36 ++-----
+ drivers/thunderbolt/pci.c      | 128 ++++++++----------------
+ drivers/thunderbolt/platform.c | 154 ++++++++++++++++++++++++++++
+ drivers/thunderbolt/switch.c   |  55 +++++++++-
+ drivers/thunderbolt/tb.h       |  19 +---
+ drivers/thunderbolt/tunnel.c   |   2 +
+ drivers/thunderbolt/xdomain.c  |   6 ++
+ include/linux/thunderbolt.h    |   8 +-
+ 14 files changed, 487 insertions(+), 266 deletions(-)
+ create mode 100644 drivers/thunderbolt/platform.c
+
+-- 
+2.45.2
