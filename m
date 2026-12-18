@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607068;
-	b=nPE02p6mb/nnJzxuuce/Qmm5QFWFrRZ15Xg6kRU96Rrcz4hlkOT1sAXdWPo1GNvo1QoA
-	 Hc3AJ3mliOdTaeh+WZ79MXzaAHPZTD+jkwIeJ/vsdgX3BKYItiHxM2AnIZiSmgQzEMWhA
-	 M7jxQ5e3rTfxoxbAKHJRQQcBtNoMfr+ivyEiR54hQsoR3Y6p1m26UeNw6y5dGLo8qyZTf
-	 AZRCfaLkeKvELytR7YqvRTjCWX2orj7QGEjzPGGCuezZVrGJifgrgndlkWim9t+VN01lt
-	 NApsgOudmZMOL/NVwAykL4D+RNloKmKg5FdDYjY5sY4UUxa1lzUQ7Hzgq9TH0eAvHjg==
+	t=1797607140;
+	b=EJ2i0J23zsCovk+/PxC76iuuqzDdS5ewtejmrkZMYxyY80xtaYe5VldCZjSyo2eCo8dQ
+	 wcHPvS0BG2gwThHeIUDcxp7ZiMsM/PFzICRPO1WALFIk+16Di7h/3UpK1seSR1MqCFCFq
+	 4iPaxhDiemPRLqYAE1LUpw9ile9hKUtQiDANIHZjiCe9wyJCkXszxa8S6UtT72ht2qviV
+	 SanF29MwU6kzw7ID9FZCIScZnRFnSuX9TICeeGx8FV//LFYrffd+oaiEeZostjw+jeBvs
+	 fxMTW43ykOye/6n9NB6pVPHhvllzYpFMWPwoOict5L77obHs8zw34MlOaW3zBJK559w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607068;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=841VEaHzqpcUPe+A2CQJuaJvkd5tcGe8FrELiYbN6wQ=;
-	b=GW9xa1134i3N067lRrgy9mbqG3M2yj1LYXAHUcR77s5/G5U/fCmkbrusJ/6Fm7SzzqcA
-	 u9haGaxSTHN//CNSheS7UyJde8uqwS3G4J8DysJvqVd3YEzyfQ+lZWTUBitnRY0pO9Z+X
-	 4g+yNbqv8NmnaOXHcogvJ45Su3Dn3j5HOFcTEpvh/0HP7pf/JAjHCK1kz3qaUNd0nat8g
-	 PsjQAXNh9pW8bcPdolvUrsBYw7RIS3HqLvjCcquaUmpVhGSgYrk+kMHG2wt9qzV1Q1zn7
-	 a3Sl2pGFvUayskOY08a46yxSDsrQEpTrxIjwMnGi05/ivx3kDfoNJU1gjmpLuJ7aftA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607140;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=E3rV10q4ynzlkndlkntI/8uCyQncK2H8OtG/HsQlGZg=;
+	b=sIUo2dEX8rlSV8qbb4f646d7LJsarBZ0cZqaFRKY2UraHDadlMeqV3+MDRszYQHzS3J5
+	 m8737DwuiGEyMmURClwtThUavB0jth8f2ZFY4BzwF9yIAw/tI+rnJEmihAAwIIfwWrsqw
+	 zeRcoYyNAdC+0HcIsQ4XCHY+b8wfWPKoJhes8JgsYAUo5+Nh7JPy9E8eOttuMof+iWz07
+	 Dugum5HWSlNy4xM3z3pPAyg4zpZDje18XeHVjXpCu/ASNpcUYwe+LdA1/P9HvCWscULst
+	 m2stDei1rdVDFIXhUWRjmYsO1bzHbXaxXZcnzqR/l2/XQEUQc1UmmO+OI55FM2jMUrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=CxBhgBQf;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clzvd7Ib;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800A0606A697;
-	Fri, 18 Dec 2026 15:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 800A0606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 671AA606A6A6;
+	Fri, 18 Dec 2026 15:19:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=CxBhgBQf
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jrWVN54YCz5B7RP;
-	Fri, 18 Dec 2026 23:17:32 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797607052;
-	bh=841VEaHzqpcUPe+A2CQJuaJvkd5tcGe8FrELiYbN6wQ=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=CxBhgBQfQC/eNut/I0pwYq0TJtw9YL93es5j7Yq7BMddhdK5gJC47/OxhkEovwKRS
-	 lcAcSA/s0cDWC6VmwRctMuMt9O1GxbTRB7qWI9nKT0G02m/+QV+HSTFYNiQcW9nPBp
-	 vn/u9LJfxw3CDmCNYVVlqsOYNBX40myaUkhn9YmK5pzfatcnEYKlLRnbgODmFoI4HA
-	 6X7+LJ1M01+b68EiJy9Lmbbu9phHvy7dlVesDP24UzWc0xIC2BttaQ10pUcV1XMlF/
-	 /X65VEFBHnmA0HtRhqzPHVlg/EL0NJUFHtm3jupfn7RbTVyn+wj7U3zj60iNq5u1Hb
-	 hF/pbJpW1NkPg==
-Received: from xaxapp05.zte.com.cn ([10.99.98.109])
-	by mse-fl2.zte.com.cn with SMTP id 6BIFHVxI097474;
-	Fri, 18 Dec 2026 23:17:31 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp05[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Fri, 18 Dec 2026 23:17:35 +0800 (CST)
-X-Zmail-TransId: 2afc6b254e8fd5d-8df28
-X-Mailer: Zmail v1.0
-Message-ID: <20261218231735130D7a-smU4DkmCPBskBHpJQ@zte.com.cn>
-In-Reply-To: <202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn>
-References: 202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn
-Date: Fri, 18 Dec 2026 23:17:35 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clzvd7Ib
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92DA41F000DE;
+	Fri, 18 Dec 2026 15:18:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797607140;
+	bh=E3rV10q4ynzlkndlkntI/8uCyQncK2H8OtG/HsQlGZg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=clzvd7Ibx5hXcD+8VXRtxSwwDUuvcx9ErwWK0htBcPbxFJWeNoGONVVMwajzIh/MD
+	 KL3O1L31+U84i+rUIvWkLVLGDygXqpN1hveS3gOswyCFvzQqIscIJHIAOERp54cnUZ
+	 IBEURrGLX4Vna0U8sqK4Qz6P0aulLvXUDV3Hf6coBDctx3xSkmlktK4eLFHntivv91
+	 MU0bkYZZS2dtt24MNijUXo/QjH/3YI5UN1bOvrlpseAtb/9Od/KCyH8ULmazqSG9qD
+	 iBucYCRLF+hPWkHNI9sWCEBB9R0Ehh2v5o18m/onFKyz5sZ1u5L0dfGLicrw+K0Bhe
+	 hdcxT318kdk8A==
+Date: Fri, 18 Dec 2026 07:18:59 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Vikas Gupta <vikas.gupta@broadcom.com>
+Cc: netdev-bot+sashiko@kernel.org, davem@davemloft.net, edumazet@google.com,
+ pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
+ vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
+ dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
+Subject: Re: [PATCH net-next v12 05/10] bnge: add ethtool support to manage
+ RSS contexts
+Message-ID: <20261218071859.5672865a@kernel.org>
+In-Reply-To: <CAHLZf_vRgPf-ExvHNa7nh8KVLeSTv-ErDFv66XsCQt+rZ_CGXw@mail.gmail.com>
+References: <20261201132011.2705569-6-vikas.gupta@broadcom.com>
+	<179648197746.3146.17151739096735720714@kernel.org>
+	<CAHLZf_vRgPf-ExvHNa7nh8KVLeSTv-ErDFv66XsCQt+rZ_CGXw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,30 +64,100 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <tom.leiming@gmail.com>
-Cc: <axboe@kernel.dk>, <linux-block@vger.kernel.org>, <shuah@kernel.org>,
-        <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSCAwLzJdIHVibGs6IGNhbmNlbCBjb21tYW5kcyBsZWZ0IHBlbmRpbmcgZHVyaW5nIHJlY292ZXJ5?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BIFHVxI097474
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Fri, 18 Dec 2026 23:17:32 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B254E8C.000/4jrWVN54YCz5B7RP
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ming,
+On Sun, 6 Dec 2026 14:08:54 +0530 Vikas Gupta wrote:
+> > > +void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd)
+> > > +{ =20
+> >
+> > [ ... ]
+> > =20
+> > > +     if (resize) {
+> > > +             if (ethtool_rxfh_ctxs_can_resize(bd->netdev, tbl_size))=
+ {
+> > > +                     dev_warn(bd->dev,
+> > > +                              "RSS contexts cannot be resized to %u =
+entries\n",
+> > > +                              tbl_size);
+> > > +                     return;
+> > > +             }
+> > > +             ethtool_rxfh_ctxs_resize(bd->netdev, tbl_size);
+> > > +     }
+> > > +
+> > > +     mutex_lock(&bd->netdev->ethtool->rss_lock);
+> > > +     xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
+> > > +             if (!ctx->indir_user_size)
+> > > +                     bnge_set_dflt_rss_indir_tbl(bd, ctx);
+> > > +     }
+> > > +     mutex_unlock(&bd->netdev->ethtool->rss_lock);
+> > >  } =20
+> >
+> > [Severity: Medium]
+> > Will user space get a stale indirection table in the RSS notification
+> > here?
+> >
+> > ethtool_rxfh_ctxs_resize() sends ETHTOOL_MSG_RSS_NTF for every context
+> > before it returns. At that point each table has only been resized in
+> > place:
+> >
+> > net/ethtool/common.c:ethtool_rxfh_ctxs_resize() {
+> >     ...
+> >         xa_for_each(&dev->ethtool->rss_ctx, context, ctx) {
+> >                 ethtool_rxfh_resize(ethtool_rxfh_context_indir(ctx),
+> >                                     ctx->indir_size, new_indir_size);
+> >                 ctx->indir_size =3D new_indir_size;
+> >         }
+> >         mutex_unlock(&dev->ethtool->rss_lock);
+> >
+> >         xa_for_each(&dev->ethtool->rss_ctx, context, ctx)
+> >                 ethtool_rss_notify(dev, ETHTOOL_MSG_RSS_NTF, context);
+> > }
+> >
+> > rss_prepare_ctx() copies ethtool_rxfh_context_indir(ctx) into the messa=
+ge
+> > when it is built. So listeners receive the table as spread over the old
+> > ring count.
+> >
+> > The loop after the resize then rewrites the default-table contexts with
+> > ethtool_rxfh_indir_default(i, bd->rx_nr_rings) and sends no further
+> > notification. bnge_hwrm_realloc_rss_ctx_vnic() programs the hardware fr=
+om
+> > the refilled table, so the last RSS_NTF matches neither the context sta=
+te
+> > nor the device.
+> >
+> > For example, if RX rings drop from 100 to 60, the table shrinks from 12=
+8 to
+> > 64 entries. The notified table holds entries 0..63 of the i % 100 sprea=
+d,
+> > and entries 60..63 name RX queues that no longer exist.
+> >
+> > bnge_reserve_rings() already follows the opposite order for context 0:
+> >
+> >         /* Notify only now, so the notification reports the new ring co=
+unt
+> >          * and the reset indirection table.
+> >          */
+> >         if (indir_lost)
+> >                 ethtool_rxfh_indir_lost(bd->netdev);
+> >
+> > A related case: when the ring count changes but the table size does not,
+> > no resize happens. The default contexts are then rewritten without any
+> > notification.
+> >
+> > Would it work to refill the default contexts under rss_lock before call=
+ing
+> > ethtool_rxfh_ctxs_resize()? The other option is to send a fresh RSS_NTF
+> > after the refill. =20
+>=20
+> This isn't something the driver should handle =E2=80=94 it belongs in the=
+ generic/core
+>  layer rather than in individual drivers.
 
-I saw your series:
-
-https://lore.kernel.org/linux-block/cover.1797567835.git.tom.leiming@gmail.com/
-
-It supersedes this two-patch follow-up, so I won't be sending a v2.
-Thanks for keeping the selftest as patch 5 and keeping the attribution.
-
-Thanks,
-Shao
+Why do you touch the indirection tables of additional contexts in the
+first place? This looks wrong. They can only be correct or lost (latter
+only on fatal / "should never happen" device error).=20
+The driver should never mess with the indirection tables of extra
+contexts.
