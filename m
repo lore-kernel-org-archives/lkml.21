@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584531;
-	b=Uihv251iVC7OnXI23h5fUbKILFzZ//IZkQHlK+xO5/ssQypKHWTkFbLD5iMn7+fW7dy6
-	 ukv9NwC5ZeAPJEObizdMm3AH0vYzQ+8M+2WI+o/X08ujpvWuNZ1Vmm6oE/24fuHCRA7qY
-	 ctI2AyOatC9X4bkUOp9wPwElmNnz91kem+9Ez5PVQX3uJxjXA/q+jhn6AYc1cdfyLjVpD
-	 +zQLH2pVgu0iZRH1R+j+d4rVBS+w2QQ54SeGHkL8HuUvkP7Xhq42fclqFftY6bgT4hEF2
-	 w/h+dYlpLmwQNMpc3BGvY5y2fcrNkWqmENEYbJyokLs2AdCwcriFHGwf++kYBKrvE+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584531;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=I8Oo6IA0SUHQqHhM5EGcqSNWakct0n8wRPXLMR2ownw=;
-	b=HwOO+nB+xR8PUkMf18EYKLsUFpCCrEAmm0fMTql+rvF1oWadZWt87NwDmzkxyqX5D4/w
-	 ++KQ8MaggJbP/9y614nU6BB/yT9H5XibyxVuFvPguq7FqJuos3AdZczZRHg9Wq9QkPK2t
-	 7jKJHhUS8ZZ2GOVhOthL5j8BUfhQcCdQBac+EVF1QomuNt8RpEsHUoHEtYq++CdmiqJRz
-	 cYQ8T+vPAWzOPFZYsQlqlrJsf5X8O0OMVgIikNuXhBA146YiqG5zToLLHoh0c8Np4+J4w
-	 YeX9/eETZwzX1QVeD3FQ/BElCXCRUO7N1UtE+0L+3BiSxS1gw/ONMScBL1X1fwWrzMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmdLZqko;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797584575;
+	b=YYuwypPj5HNGWz/9jWTy1Fjx59+8kC6GtcUeoliBB3LVJKgI18qg1qAnb7JQFVXSaRCn
+	 alIjsU5bZ6//rbVEWqzN5gNSV3ejdYJlKVIv27IQ/lWc6OMj0IhS2b1hLJPlc+DPfMlGX
+	 QKVjmOB4v2UFbXI/Dqbxt/RZc+EvWn4EfkerP1rCr4csztzFLehod50ioBPGnXIV0ex8q
+	 ETC5b7KR+xsN/VYaFBq/DN70r3bK8D3dsEs4wEnlEUI5PUO6UgTJergAHYVrEBvrx79+v
+	 eRPqnwPZKlCnW/uCRxEng4mvAgdHNYuNTSK9DGCH/iakfS+N2lzPe3PQn/SVc0+Mjsw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584575;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=W6ZWef1f09geKMRDXsTaBfiXSwdD9z4vN99gr/Bd+Jg=;
+	b=3QRkJlZxclLJP6iZ/rJQnnjvXMI0WDv7PAoMPyRaoKm6/rU0kBEJGnq+MnFTdPdMMMYf
+	 Zo6H85B/40LIHh8+hxKa16JO0ZMo/HPY/FFulUMfyoNcmyALZEnqrZbMtM94jCNcCnYy+
+	 rleTexGDtXw1bbHt/XJ+M1yAjyEu4DXgv7UdfWMtUbsImWqIZLTQPGmxFmPn72RHMsPEr
+	 hoLoXznDE99RfvzK2bW7ug5pkJG6eRnXdWN7RpvvWJQYK3kK2zNpBQVWYXU8of3h4IiwN
+	 zoii33h+SpHx33YYpNpi0b7QBWTneirGkZQ+H44eMxN9mhvRVltk+Pd4MXJbGQj+jUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JafamE+/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A64606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:02:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D88C606A32D;
+	Fri, 18 Dec 2026 09:02:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmdLZqko
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 008901F000DA;
-	Fri, 18 Dec 2026 09:02:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JafamE+/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797584574;
+	b=v1VkvN6xFB3mEZ4pPCRT4/wQoT5/MMpnKzRBWq/QEpkPibq8C+IQzsKeeOYWooZyCpCc
+	 rbCPG2j2PXakZWpu5un2MvSAG8zTr5QsDN6MVImhw+ttkfWfV6Puwv402oD0T8zjAxUWs
+	 mv2lm5g2V4wQyH4jeYn0JruuI2NgNL/sHQVrkRJWITU9146/of1T/tPoS5siwx8hDF806
+	 oXPhyUsCJ2QJiQe9AP27FZdRn1b7jHZi++jJRkomoWwkFaqURNr+/wMZJhNXyWkzJNrod
+	 22wVf3RCwVHyhWglyRQddxS74+r5PjHb/DeUgQ6h7xXSzrWm6zHvi3etWz+OJoxHnsg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797584574;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=W6ZWef1f09geKMRDXsTaBfiXSwdD9z4vN99gr/Bd+Jg=;
+	b=MP/hfgPGYEMWeCAFc+NS0AFeKKpSz00G7XtqRJu1XkKkavhyZMUt1CWb5xhX5ZbB85Rp
+	 rOM6cV488SiHJpY/fweM00KKI3NiAG4aNW+DJ6tGiNj3Nxo368d2u2VlLJLzm80m16Lpw
+	 SC/xrocHNNEt4b0cqgcDmjRyI5STb3bsewPqOVvuN7s3kyI92z8HflcyTdZCla8RyWzvJ
+	 Bk78fX1xqJuSx/KCsRcG8ddmocRQe1cNTM9p3WDyGh9+Nz+rdNIFBU9jvce+TcQpBA1zH
+	 BNdV/VaigSFYfBMLpNhKAppbfcmvj+NlE+CBpOy2wWUwsfDqzQBtdr7eqt8ZqavqE4w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 43E871F000D9;
+	Fri, 18 Dec 2026 09:02:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584531;
-	bh=I8Oo6IA0SUHQqHhM5EGcqSNWakct0n8wRPXLMR2ownw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=UmdLZqko+BYh9ppjgbBJMlBJkHr7rycwB9xKuCdW8JXfguG8Yltuo+VOrrLuV7uDu
-	 v+a5x8jqbNrpRFIsXwlcaizB6KNx3SPigfdi9qn4RlxfJ/nP/+K7I9HeS26xOgJsDk
-	 oLKyW1KO50dKHEXcZAYn3IA3X6wpzDOUT5Gv4THV8soTjNKV8VogWIFWWV1HbUSJsn
-	 Xt7iaeYUhc/z8FmNMGu7SHnRMF4LzzO75qZRSg8B0xr7v05nKPNzUjnqVzFWm5eFPY
-	 2dXso9DPjua0Yen5Hzk9qBpr33O1bFf6CIZItX9+5TWRNiUfCWqzveRivjtzOIHJ30
-	 KSfADBcMufVmw==
-From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 10:01:41 +0100
-Subject: [PATCH v15 9/9] drm/vkms: Add driver-specific plane property for
- testing
+	s=k20260515; t=1797584574;
+	bh=W6ZWef1f09geKMRDXsTaBfiXSwdD9z4vN99gr/Bd+Jg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=JafamE+/gcVeGn/b+PJI0weAOpopF5gzouqtPFfiN+7rjbFpSTp/FoutDqJcLnjcW
+	 yr2srjOzxVP6rkTGMb4s0EEbqpzYlr63pVbiceRe9JljkAlw3Gpw8xD8CGDUONPNqG
+	 8JDWgCHuW3LFOhwk0GJqypVwT0MxQwxdRhIeQ+SZ1pMWNAd1kAcXDKPV2fExRc+PCp
+	 CP3sp0CCj/IsmyGe2w2KUL7gEKj4ugHYBmoX2rSLhP1Sx1WlW0n4GlVppApV3HnnyF
+	 gGQXTbmjgBL0jmQvdZTybgy+kPiXg4M9O+vWXX3RyJhqektkdPxbwH9HCQ9QvG8cY4
+	 STsHBDge2tb6Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C489C50A14;
+	Fri, 18 Dec 2026 09:02:53 +0000 (UTC)
+From: lixianming via B4 Relay <devnull+lixianming.19951001.bytedance.com@kernel.org>
+Date: Fri, 18 Dec 2026 17:01:45 +0800
+Subject: [PATCH v2] vduse: Roll back partial bounce mappings on allocation
+ failure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,226 +84,130 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-reset-state-flag-v15-9-3e176d137240@kernel.org>
-References: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
-In-Reply-To: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Melissa Wen <melissa.srw@gmail.com>
-Cc: Daniel Stone <daniels@collabora.com>, 
- Harry Wentland <harry.wentland@amd.com>, 
- Jocelyn Falempe <jfalempe@redhat.com>, 
- =?utf-8?q?Jonas_=C3=85dahl?= <jadahl@redhat.com>, 
- =?utf-8?q?Michel_D=C3=A4nzer?= <mdaenzer@redhat.com>, 
- Pekka Paalanen <pekka.paalanen@collabora.com>, 
- Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, 
- Victoria Brekenfeld <victoria@system76.com>, 
- Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
- Oarora Etimis <oaroraetimis@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6691; i=mripard@kernel.org;
- h=from:subject:message-id; bh=7IrYpX0emiz8TfjAVaU8Rh/JzDFdGNdXYFINrcRZKU8=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkq34qfhHZn+WqyLOW6NW9tQtz8z51zJ7/5N+HDw6ayf
- YJPVD8odkxlYRDmZJAVU2R5IhN2enn74ioH+5U/YOawMoEMYeDiFICJSMsy1tedLVm+4h0HxzM7
- Ru0DghN/J2SaMNjsEbKbdWznw7j0QzKaqy8X8HVIzH/lxHv/UsX+S4z1YZd/OfT+WlZ5/oq0jdM
- idgW79+9/pXYaxCxq5f4rXBi5vZZxmfaigoaqdXv01jqVSDwCAA==
-X-Developer-Key: i=mripard@kernel.org; a=openpgp;
- fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
+Message-Id: <20261218-vduse-bounce-rollback-v2-1-a8b6fba38669@bytedance.com>
+X-B4-Tracking: v=1; b=H4sIAHn2JGsC/4WOQQ6DIBBFr9Kw7jSAUWNXvUfjAnAstBYaQKIx3
+ r1gD9Dln3n/5W8koDcYyPW0EY/JBONsDvx8IkoL+0AwQ86EU94wTltIwxwQpJutQvBumqRQL6g
+ FDmKsZDuyjuTux+NolsN77385zPKJKhZZIaQoGi+s0uWUtAsRJmPnBSwuEcq/cNqE6Px6DEys+
+ P5tSQwYDGNTSeyopLW4yTXmeRm6KPcm/b7vXy7nBn34AAAA
+X-Change-ID: 20261207-vduse-bounce-rollback-5aedaf3b7f19
+To: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com
+Cc: xuanzhuo@linux.alibaba.com, xieyongji@bytedance.com, 
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ zhangtianci.1997@bytedance.com, 
+ lixianming <lixianming.19951001@bytedance.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797584573; l=3362;
+ i=lixianming.19951001@bytedance.com; s=vduse-b4;
+ h=from:subject:message-id;
+ bh=UO0/nY3aUvXhmPwwvQyvgKuXKGYERYzAD88ZPvni90A=;
+ b=C5fuCdALkXHaM6XnGT26fas9664LPTlVP55Zh5itWg4qdH4OWFqo4mwT9PXJ8DRHUJgvZhMTX
+ 3BptTCaRs9lCOWmS/CkRdeV2BLcKkaLoVKRwXgFnFRsfsOsmrj4+QDM
+X-Developer-Key: i=lixianming.19951001@bytedance.com; a=ed25519;
+ pk=ne6n3n46ZykOkCn0cwAjdILh+xAH3iUfqS3LxrHcs7k=
+X-Endpoint-Received: by B4 Relay for
+ lixianming.19951001@bytedance.com/vduse-b4 with auth_id=1777
+X-Original-From: lixianming <lixianming.19951001@bytedance.com>
+Reply-To: lixianming.19951001@bytedance.com
+Content-Transfer-Encoding: 8bit
 
-The DRM_MODE_ATOMIC_RESET flag allows userspace to reset all object
-states to their defaults before applying new property values. Testing
-that this mechanism works correctly requires a property that the test
-can set to a non-default value and then verify is properly reset.
+From: lixianming <lixianming.19951001@bytedance.com>
 
-Using a standard property for this is problematic: compositors like
-Mutter enumerate and track all known properties, making it difficult
-to isolate the reset behavior from the compositor's own property
-management.
+vduse_domain_map_bounce_page() registers each bounce slot as it goes.
+If a later bounce page allocation fails, the caller frees the IOVA
+while the previously registered slots retain their orig_phys values.
+If these entries are still present at domain release, cleanup warns
+and skips their reclamation.
 
-Add a "vkms-test-do-not-use-in-prod" range property to vkms planes.
-The property is stored in vkms_plane_state, duplicated across state
-copies, and initialized from its registered default in
-atomic_create_state via drm_object_property_get_default_value().
+Unmap the registered prefix before returning -ENOMEM. Compute its
+length from the starting IOVA and the slot where allocation failed.
+Leave the bounce pages cached and let the caller free the IOVA.
 
-Reviewed-by: Daniel Stone <daniels@collabora.com>
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
-Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
-Signed-off-by: Maxime Ripard <mripard@kernel.org>
+Codex assisted with comparing the upstream error path and drafting the
+rollback and commit message.
+
+Fixes: 8c773d53fb7b ("vduse: Implement an MMU-based software IOTLB")
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Signed-off-by: lixianming <lixianming.19951001@bytedance.com>
 ---
- drivers/gpu/drm/vkms/vkms_drv.h   |  3 ++
- drivers/gpu/drm/vkms/vkms_plane.c | 63 +++++++++++++++++++++++++++++++++++++--
- 2 files changed, 64 insertions(+), 2 deletions(-)
+Changes in v2:
+- Move vduse_domain_unmap_bounce_page() before its caller to avoid
+  a forward declaration.
+- Add the Acked-by from Eugenio Pérez.
+- Link to v1: https://patch.msgid.link/20261207-vduse-bounce-rollback-v1-1-df63be90b05a@bytedance.com
+---
+ drivers/vdpa/vdpa_user/iova_domain.c | 32 +++++++++++++++++++-------------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
-index 2df905159abd..60581ffda477 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.h
-+++ b/drivers/gpu/drm/vkms/vkms_drv.h
-@@ -144,20 +144,23 @@ struct conversion_matrix {
-  * @base: base plane state
-  * @frame_info: data required for composing computation
-  * @pixel_read_line: function to read a pixel line in this plane. The creator of a
-  *		     struct vkms_plane_state must ensure that this pointer is valid
-  * @conversion_matrix: matrix used for yuv formats to convert to rgb
-+ * @vkms_test_do_not_use_value: driver-specific property for testing only
-  */
- struct vkms_plane_state {
- 	struct drm_shadow_plane_state base;
- 	struct vkms_frame_info frame_info;
- 	pixel_read_line_t pixel_read_line;
- 	struct conversion_matrix conversion_matrix;
-+	unsigned int vkms_test_do_not_use_value;
- };
- 
- struct vkms_plane {
- 	struct drm_plane base;
-+	struct drm_property *vkms_test_do_not_use_property;
- };
- 
- /**
-  * struct vkms_color_lut - Driver specific color LUT representation
-  * @x: LUT x-values, must be non-decreasing and may be non-uniformly spaced.
-diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
-index fd3d34dcf0fe..42513cb462ac 100644
---- a/drivers/gpu/drm/vkms/vkms_plane.c
-+++ b/drivers/gpu/drm/vkms/vkms_plane.c
-@@ -9,14 +9,18 @@
- #include <drm/drm_colorop.h>
- #include <drm/drm_fourcc.h>
- #include <drm/drm_gem_atomic_helper.h>
- #include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_print.h>
-+#include <drm/drm_property.h>
- 
- #include "vkms_drv.h"
- #include "vkms_formats.h"
- 
-+#define to_vkms_plane(target) \
-+	container_of_const(target, struct vkms_plane, base)
-+
- static const u32 vkms_formats[] = {
- 	DRM_FORMAT_ARGB8888,
- 	DRM_FORMAT_ABGR8888,
- 	DRM_FORMAT_BGRA8888,
- 	DRM_FORMAT_RGBA8888,
-@@ -52,16 +56,19 @@ static const u32 vkms_formats[] = {
- };
- 
- static struct drm_plane_state *
- vkms_plane_duplicate_state(struct drm_plane *plane)
- {
-+	struct vkms_plane_state *old_state = to_vkms_plane_state(plane->state);
- 	struct vkms_plane_state *vkms_state;
- 
- 	vkms_state = kzalloc_obj(*vkms_state);
- 	if (!vkms_state)
- 		return NULL;
- 
-+	vkms_state->vkms_test_do_not_use_value = old_state->vkms_test_do_not_use_value;
-+
- 	__drm_gem_duplicate_shadow_plane_state(plane, &vkms_state->base);
- 
- 	return &vkms_state->base.base;
+diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
+index 8acd0672f..3b04d6e82 100644
+--- a/drivers/vdpa/vdpa_user/iova_domain.c
++++ b/drivers/vdpa/vdpa_user/iova_domain.c
+@@ -110,11 +110,25 @@ void vduse_domain_clear_map(struct vduse_iova_domain *domain,
+ 	spin_unlock(&domain->iotlb_lock);
  }
  
-@@ -83,28 +90,69 @@ static void vkms_plane_destroy_state(struct drm_plane *plane,
- 	kfree(vkms_state);
- }
- 
- static struct drm_plane_state *vkms_plane_create_state(struct drm_plane *plane)
++static void vduse_domain_unmap_bounce_page(struct vduse_iova_domain *domain,
++					   u64 iova, u64 size)
++{
++	struct vduse_bounce_map *map;
++	u64 last = iova + size - 1;
++
++	while (iova <= last) {
++		map = &domain->bounce_maps[iova >> BOUNCE_MAP_SHIFT];
++		map->orig_phys = INVALID_PHYS_ADDR;
++		iova += BOUNCE_MAP_SIZE;
++	}
++}
++
+ static int vduse_domain_map_bounce_page(struct vduse_iova_domain *domain,
+ 					 u64 iova, u64 size, u64 paddr)
  {
-+	struct vkms_plane *vkms_plane = to_vkms_plane(plane);
- 	struct vkms_plane_state *vkms_state;
-+	u64 val;
+ 	struct vduse_bounce_map *map, *head_map;
+ 	struct page *tmp_page;
++	u64 start = iova;
+ 	u64 last = iova + size - 1;
  
- 	vkms_state = kzalloc_obj(*vkms_state);
- 	if (!vkms_state) {
- 		DRM_ERROR("Cannot allocate vkms_plane_state\n");
- 		return ERR_PTR(-ENOMEM);
+ 	while (iova <= last) {
+@@ -136,7 +150,7 @@ static int vduse_domain_map_bounce_page(struct vduse_iova_domain *domain,
+ 			if (!head_map->bounce_page) {
+ 				tmp_page = alloc_page(GFP_ATOMIC | __GFP_ZERO);
+ 				if (!tmp_page)
+-					return -ENOMEM;
++					goto err_unmap;
+ 				if (cmpxchg(&head_map->bounce_page, NULL, tmp_page))
+ 					__free_page(tmp_page);
+ 			}
+@@ -147,19 +161,11 @@ static int vduse_domain_map_bounce_page(struct vduse_iova_domain *domain,
+ 		iova += BOUNCE_MAP_SIZE;
  	}
+ 	return 0;
+-}
+-
+-static void vduse_domain_unmap_bounce_page(struct vduse_iova_domain *domain,
+-					   u64 iova, u64 size)
+-{
+-	struct vduse_bounce_map *map;
+-	u64 last = iova + size - 1;
  
- 	__drm_gem_shadow_plane_state_init(plane, &vkms_state->base);
- 
-+	if (!drm_object_property_get_default_value(&plane->base,
-+						   vkms_plane->vkms_test_do_not_use_property,
-+						   &val))
-+		vkms_state->vkms_test_do_not_use_value = val;
-+
- 	return &(&vkms_state->base)->base;
+-	while (iova <= last) {
+-		map = &domain->bounce_maps[iova >> BOUNCE_MAP_SHIFT];
+-		map->orig_phys = INVALID_PHYS_ADDR;
+-		iova += BOUNCE_MAP_SIZE;
+-	}
++err_unmap:
++	if (iova != start)
++		vduse_domain_unmap_bounce_page(domain, start, iova - start);
++	return -ENOMEM;
  }
  
-+static int vkms_plane_atomic_set_property(struct drm_plane *plane,
-+					  struct drm_plane_state *state,
-+					  struct drm_property *property,
-+					  uint64_t val)
-+{
-+	struct vkms_plane *vkms_plane = to_vkms_plane(plane);
-+	struct vkms_plane_state *vkms_state = to_vkms_plane_state(state);
-+
-+	if (property == vkms_plane->vkms_test_do_not_use_property) {
-+		vkms_state->vkms_test_do_not_use_value = val;
-+		return 0;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static int vkms_plane_atomic_get_property(struct drm_plane *plane,
-+					  const struct drm_plane_state *state,
-+					  struct drm_property *property,
-+					  uint64_t *val)
-+{
-+	const struct vkms_plane_state *vkms_state = to_vkms_plane_state(state);
-+	const struct vkms_plane *vkms_plane = to_vkms_plane(plane);
-+
-+	if (property == vkms_plane->vkms_test_do_not_use_property) {
-+		*val = vkms_state->vkms_test_do_not_use_value;
-+		return 0;
-+	}
-+
-+	return -EINVAL;
-+}
-+
- static const struct drm_plane_funcs vkms_plane_funcs = {
- 	.update_plane		= drm_atomic_helper_update_plane,
- 	.disable_plane		= drm_atomic_helper_disable_plane,
--	.atomic_create_state = vkms_plane_create_state,
--	.atomic_duplicate_state = vkms_plane_duplicate_state,
-+	.atomic_set_property	= vkms_plane_atomic_set_property,
-+	.atomic_get_property	= vkms_plane_atomic_get_property,
-+	.atomic_create_state	= vkms_plane_create_state,
-+	.atomic_duplicate_state	= vkms_plane_duplicate_state,
- 	.atomic_destroy_state	= vkms_plane_destroy_state,
- };
- 
- static void vkms_plane_atomic_update(struct drm_plane *plane,
- 				     struct drm_atomic_commit *state)
-@@ -281,10 +329,21 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
- 					  BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
- 					  BIT(DRM_COLOR_YCBCR_FULL_RANGE),
- 					  DRM_COLOR_YCBCR_BT601,
- 					  DRM_COLOR_YCBCR_FULL_RANGE);
- 
-+	plane->vkms_test_do_not_use_property =
-+		drm_property_create_range(dev, 0,
-+					  "vkms-test-do-not-use-in-prod",
-+					  0, U32_MAX);
-+	if (!plane->vkms_test_do_not_use_property)
-+		return ERR_PTR(-ENOMEM);
-+
-+	drm_object_attach_property(&plane->base.base,
-+				   plane->vkms_test_do_not_use_property,
-+				   0);
-+
- 	if (vkms_config_plane_get_default_pipeline(plane_cfg))
- 		vkms_initialize_colorops(&plane->base);
- 
- 	return plane;
- }
+ static unsigned int offset_in_bounce_page(dma_addr_t addr)
 
--- 
-2.56.1
+---
+base-commit: d849109353abbc32a3a10bbe65678b8f878fc099
+change-id: 20261207-vduse-bounce-rollback-5aedaf3b7f19
+
+Best regards,
+--  
+lixianming <lixianming.19951001@bytedance.com>
+
 
