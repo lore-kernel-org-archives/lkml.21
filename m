@@ -1,67 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797603192;
-	b=cPWouk2JRN848Up4xwZeThKnUc4bZQjfF9oz+vLe1jCc5YBpKS/zUzAEIxkGBzkaNihn
-	 UwN6aXLNooMQunEZnM+FUiXSowLrkp4d3I2K5v65CY2uUXR8mRuC+Dhm9g6yb6oL19a2J
-	 qeKCNNXb1WE1H/0YSJL+bTBazz/EL6uFX759M81nBiOSEVMybHaQIiJzkWXQwYyj1bhiK
-	 a0LEaqjKQiJ0UESfIbaDBvbvTUBffbfC68B+mQQ4UutIJ+gWTMga+tpV63mDN0+c5UDT7
-	 3wPX4wx2dFankMgfuIAc7TO6TiYSYRlityvRigKyoxyo90Z86rWfrRLeQkmzW4PhhFg==
+	b=1xoEEQfNWssimTovmER7xJTrnDvvqCze+I54EI/nElZLYNmXbuu8YCh2oEND3dajBD86
+	 iVllpYAC/zabui5NS9DVS6u5DowBsR22ynaTYqRAY16lmF3WRhDXlfnO0hLa/vsL+O+q8
+	 2Czrls1VxFXf00bI0OhsvfMILsfyF/72FP5EHPscOPtQRf7Vok7BhsAAs5Z3A6IBjaUTx
+	 lOucSNLQRu43JUt21DCXllUmNpPc0IAeb+0/kFck8o0ew3piYn4G714IlgmKmof0J4Us+
+	 wlFLaHw4djG2welJge9//bwARxNnqPLjMm4Eax2pIc5Fe+L0DVCaWiR1/RSDKCb6Tdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797603192;
 	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
-	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=ucooENPhYQ/GWB6u9rFFxu+ib/S0t3HeXZ+90CIKmtc=;
-	b=uzAr7PA6ENXsYK8G/DU+gGa6JCptfwvucEZ+Do2WXcUnNxip5tryL+PzZ+JA36PPJVJS
-	 BxT/V23nJJ3Ghhnd+YRrVmQX41YJOCul+75+5/TAV1p7n/yrPljpuPkGBlXNZRiH41itA
-	 6sLrGB+13gs51GCCMC+mORAkOLpfEygKRoFT+tmonj7m/PcjLZIJDfAVUjNKXJ5Uc4g4u
-	 KTd2Bat5eGIdHEnEoKxTN6b/uLHHoTgUTAduE0vB27Q9N/+OEZPg128E4tigUFAnDp7XG
-	 e73dTRvDX6DJ6R1adHD88kY+fruJx0op+XNnqQS2swFF8bhp0MQtg3ukN2zlw4g3m0w==
+	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=f3oQ5MjaWnw4jsLgt0XXVbc8SoDkl6zfj4miGXY91vI=;
+	b=R59mIQ2ZTxQfWq7CdBPkSjFUEPn8+hW+dnWd/vnk95pG7H/ygrlPOjorxks5q3xnRx13
+	 MoaHK/K/FbGarn3YLoQvciQDZ7usV7Div5VDejcqLpwyyhXJGfNCDaNuNaPSlnlvushjV
+	 73O3WOGWlhcBSs/H5Y5RYaZc/ICrMIeFWnzPAaY/c3OrgvwkNSp2ZO58Z/dOWvkJCr5Y/
+	 73tWpSukdoTSOl9ZOXMfUE8hgGLZ4r4vNBRkszBx0ncA7T8BsJHi4zRh96R040osatSP+
+	 Cn3Bk4oPr26cBSjKLAvy2VdQky6sVNuRTWGxbNVwsIqSpHTyXAu2StQvTy0pFvNyR7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=xs4all.nl;
 	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=ZyixUBsC;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=jJOC3doy;
 	arc=none smtp.remote-ip=195.121.94.167
 Received: from ewsoutbound.kpnmail.nl (unknown [195.121.94.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FBD606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 740CA606A686
 	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:13:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73FBD606A680
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 740CA606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=ZyixUBsC
-X-KPN-MessageId: 219f9b28-faed-11f1-a69b-005056abbe64
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=jJOC3doy
+X-KPN-MessageId: 229cd066-faed-11f1-a69b-005056abbe64
 Received: from smtp.kpnmail.nl (unknown [10.31.155.37])
 	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 219f9b28-faed-11f1-a69b-005056abbe64;
-	Fri, 18 Dec 2026 15:13:00 +0100 (CET)
+	id 229cd066-faed-11f1-a69b-005056abbe64;
+	Fri, 18 Dec 2026 15:13:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xs4all.nl; s=xs4all01;
-	h=to:content-type:mime-version:message-id:date:subject:from;
-	bh=ucooENPhYQ/GWB6u9rFFxu+ib/S0t3HeXZ+90CIKmtc=;
-	b=ZyixUBsCf4/+ySyZunR3xlqxZ58oWHnC0b8GYI795s3EtxkFnszshxuLyRUKzzwcwP4fTRhHiGW13
-	 Zgjdz0522FJC8BprIoMEIKEpmP4dCJlxjV4cO+NNlXT3vuN+ZQH9D0AYcA9oQmKbiJXrIRPkBAVJsK
-	 /vvoiY3WkgLfi0ManlrCHxUO+7m998X/dr/OXJUcTCM2gRwGLtvCn8Pafr796Z6vxu+4C1aMXIfxZR
-	 Z7bYyA0duI+davbXTiXZeri/FhK1D0YZPgSQyghDWtBqnW6vHGk4Xi/ITO0i73i49kKwS3DaH3v9yf
-	 xUEfOMVTgH4HJ1sZxxV+tRV/5TA0TVA==
-X-KPN-MID: 33|Wimih5hTrTIRCK5lKPkaQ7PrFuT+UqUGqT6Ku9BnR0blFlcnpaMlZZSmYNJgfwv
- zIs+lIZA/YL4ezQRehXOhzlfi/sHgvPsg8bji1l+7+g0=
+	h=to:message-id:content-type:mime-version:subject:date:from;
+	bh=f3oQ5MjaWnw4jsLgt0XXVbc8SoDkl6zfj4miGXY91vI=;
+	b=jJOC3doySkxMxDtm/w083SeemvOE1HdHhXycPcnZs7vzhpeA7MbORKXWOeeTgiP4626Sqx29RmFAC
+	 slrqshxWpopz+sgLhvDnKRhKlgtmnmZISbnPDxgM2OEIMfh8x6r5XSMWuW3XZ/zdYL5CUTtALU4DBY
+	 0ACl+B2VAbOiZnYCpQpDS7zeVBDCUbdAowhbVz3R3NwHnQzP7vRKlFCUnoiXgwA1Y52kiYs2uBviRP
+	 jKCCk8xhb4eIFkVRy4qnrupCxPMrCzWmRNYtAb7ngdF3I3ZXclZhCI221lA6Xgy937vIyKcsgrC8lN
+	 u1VEJ4U2AvGEBNkfqE5B15CMOQ+ZZ3A==
+X-KPN-MID: 33|YV6R0H0rD7IoDKIXujhNzlKJ3ts5yyU+RlNCpFIn9X08aqVu8I8l+8ER4kqi+Pg
+ TFd3jG//74DFjJG0A1X+EwbWQBUz8Bc2GWXwmnR765f0=
 X-KPN-VerifiedSender: Yes
-X-CMASSUN: 33|56sR+h5Sq1wSaO9xB8nCPFjsmRgpkea0KwoW8FK1T165M8TUXcPtMCInVnBbQ1i
- +2+8VpNMm1nlUog+IiuKXww==
+X-CMASSUN: 33|cz8HUZOd4RngGsNxwIuD7tKKkasyiAhsg+Z/GLLOpQjCi1Nk3/d+I2Uca14AiJn
+ RFec52OUTC4ZKNzm4oyGyow==
 Received: from [192.168.122.1] (unknown [178.226.154.85])
 	by smtp.xs4all.nl (Halon) with ESMTPSA
-	id 1f153642-faed-11f1-af15-005056ab1411;
-	Fri, 18 Dec 2026 15:13:00 +0100 (CET)
+	id 227c5e3e-faed-11f1-af15-005056ab1411;
+	Fri, 18 Dec 2026 15:13:02 +0100 (CET)
 From: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
-Subject: [PATCH v3 0/3] selftests: add option to print the time spent per
- test
-Date: Fri, 18 Dec 2026 15:12:26 +0100
-Message-Id: <20261218-kselftest-run-timer-v3-0-f3d43a5087c9@xs4all.nl>
+Date: Fri, 18 Dec 2026 15:12:27 +0100
+Subject: [PATCH v3 1/3] selftests: pass the timeout override to tests run
+ in a netns
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,12 +71,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23NwQ6CMAyA4VchOzuzdQKDk+9hPAwosjiH2eaCI
- by7g8REE45/036diUen0ZM6m4nDqL0ebQpxyEg7KHtDqrvUBBgUnPOS3j2aPqAP1L0sDfqBjna
- 9UG0ueJEDknT5dNjraVMv19SD9mF07+1J5Ov068ldL3LKaC6UFLKBroDmPPmTMuZoDVm9CD8Gs
- H0DklHJtFIxJUr2ZyzL8gGJDAbH+gAAAA==
-X-Change-ID: 20261117-kselftest-run-timer-df3ac531652e
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261218-kselftest-run-timer-v3-1-f3d43a5087c9@xs4all.nl>
+References: <20261218-kselftest-run-timer-v3-0-f3d43a5087c9@xs4all.nl>
+In-Reply-To: <20261218-kselftest-run-timer-v3-0-f3d43a5087c9@xs4all.nl>
 To: Shuah Khan <shuah@kernel.org>, David Ahern <dsahern@kernel.org>, 
  "David S. Miller" <davem@davemloft.net>, 
  Hangbin Liu <hangbin.liu@linux.dev>, 
@@ -87,49 +84,37 @@ Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
  Hangbin Liu <hangbin.liu@linux.dev>
 X-Mailer: b4 0.17-dev
 
-For CI/CD purposes it is useful to know how much time each selftest
-took to complete, for instance, to know which suites to run for a
-quick-fail diagnostic, or what percentage of tests you can expect to
-complete on a paricular --override-timeout value.
+When run_kselftest.sh is invoked with -n, each test is run by in_netns()
+in a new bash process, which sources runner.sh again and then calls
+run_one(). Sourcing runner.sh resets its global settings, which is why
+in_netns() explicitly passes on logfile. kselftest_override_timeout is
+not passed on, so -o/--override-timeout is silently ignored for tests
+that are run in a network namespace and they use the timeout from their
+settings file or the default instead.
 
-Add a -T/--timed option to run_kselftest.sh. When it is set, run_one()
-prints a KTAP diagnostic line with the elapsed wall-clock time just
-before the result line of each test that is actually run, e.g.:
+Pass kselftest_override_timeout to the netns shell as well.
 
-      # selftests: timers: nanosleep
-      # time: 12.34s
-      ok 3 selftests: timers: nanosleep
-
-The other patch of runner.sh fixes a bug when using --netns in
-run_kselftest.sh.
-
+Fixes: 9d0b4ad82d61 ("kselftest/runner.sh: add netns support")
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Reviewed-by: Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
 Signed-off-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
 ---
-Changes in v3:
-- Add fix of a reintroduced bug where runner output may appear on the same
-  line as interrupted test output, magling it so that it isn't in
-  parsable KTAP format.
-- Link to v2: https://lore.kernel.org/r/20261120-kselftest-run-timer-v2-0-9802690a370b@xs4all.nl
+ tools/testing/selftests/kselftest/runner.sh | 1 +
+ 1 file changed, 1 insertion(+)
 
-Changes in v2:
-- Dropped convention change from the series (as Shuah requested)
-- Link to v1: https://lore.kernel.org/r/20261118-kselftest-run-timer-v1-0-53a838b2d62b@xs4all.nl
+diff --git a/tools/testing/selftests/kselftest/runner.sh b/tools/testing/selftests/kselftest/runner.sh
+index 45fb8ec38493..bbb2e61f323c 100644
+--- a/tools/testing/selftests/kselftest/runner.sh
++++ b/tools/testing/selftests/kselftest/runner.sh
+@@ -169,6 +169,7 @@ in_netns()
+ 		BASE_DIR=$BASE_DIR
+ 		source $BASE_DIR/kselftest/runner.sh
+ 		logfile=$logfile
++		kselftest_override_timeout=$kselftest_override_timeout
+ 		run_one $DIR $TEST
+ 	EOF
+ }
 
----
-Jori Koolstra (CIQ) (3):
-      selftests: pass the timeout override to tests run in a netns
-      selftests: add option to print the time spent per test
-      selftests: terminate the test output before a timeout result
-
- tools/testing/selftests/kselftest/runner.sh | 27 +++++++++++++++++++++++++++
- tools/testing/selftests/run_kselftest.sh    |  8 ++++++++
- 2 files changed, 35 insertions(+)
----
-base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-change-id: 20261117-kselftest-run-timer-df3ac531652e
-
-Best regards,
---  
-Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
+-- 
+2.56.1
 
