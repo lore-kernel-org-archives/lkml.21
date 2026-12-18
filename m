@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588825;
-	b=piZICk8bM2J06k5OsEuZPjda/k6hALNTlTsFcFqeWeqZlgjbgf74XkxybDKk6GmMtIcG
-	 kBJ+Ets9ZnzeSpdSa2RgtGZbthiDrNvbsPbckeqVy28+s7LGSUutO7EF8jzFQ30NU9gpO
-	 zi6Dqpm28/qPk8yN0NHDsiwcWg4Gmp2p0xrfg1qJ1hjxNb947mZ1H48EjrlqzmLTwamhV
-	 kY0307xntxqc0npUk3qIfDVnXuBsMgFtTgUQOrXYreCKKWdtgrF36cBzbTAPClBscO6kO
-	 WlyvBGmDBZLenftq4UHNuwXI5Z8M+lp1Koq+S8GGIsMmGOm53yPQDCmDEBLDIlWFh0A==
+	t=1797588822;
+	b=J6s/6KMkWU6RPeOYa1U/dzAns2A9VgQ3zPk1AXNI3zhTK6NQ+D2YBvE9aAMkzjDughyv
+	 pkifCuhWO69B3rDAWOxm4yH+aK65CcAc7jBpdccKacF/+z+5MUGfe/BJfX6D9ahSQfxYs
+	 jV+0HX70sfvtKbkjgtIdGJSrpK82bsDYgB5a6SY2UEg1gHfe08exDXtIw2XuHIkR2gDO/
+	 611BLzW2lXmKw+HuZXT+qT5BsejCMiiAEBg1iw2xxYmJBAlassW7WzpDbihQrSyH75sRs
+	 s2uD0OSnLvOll1FBpDZuFNB7OBOfZNekDEqyW88G08ulQ1ww02iq3kabxPgMWtz/XRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588822;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Message-ID:MIME-Version:Content-Type:X-Change-ID:
 	 Content-Transfer-Encoding;
-	bh=2ggZxYhka6f4aH8h66f38bRJ6exwTYKDyQbjKaRVNI0=;
-	b=SWRnq5icD7uuQShUR9RqFbCwSGVJZarENcR2dpYo3F0VN5wdbw4nVQFdXc7e7NRyDnFh
-	 8s8xku+vXvzcvOd2HPpRAo1unm9VWH6dsuNpGGhDt/P2hfx3U23vVPMF+IApYYNfUZX9z
-	 IPx9C/E53jwwkp946gPpBAa9Vmh5tpbNQe596mRtzuIRrV24jKWXicOxoGr/KTyk9UohV
-	 qJpFZYQrb+3xlzpymVatc+D8doYtinpgfIaYmeHzn/6fIW3004dpn9nRwVzzpVj4woRGe
-	 qzjgKyw1C7YqX6PwTFhQ4CxZB5MsdD0++xgcplaN6FY8IGlN+NFeikbnXkKAaHLCYtw==
+	bh=ycpj4RfwkMT7JFqM1xlbihp4x1DQd1PfRN6VVyVncpg=;
+	b=29pymGVRdJ/6Z9lVOnW45IvtAipM7b9fyiBbkWYSLbWKT4lKB6rcEl94wCH6g1BOrygW
+	 +8rVNCOTSX7Lg/SXfLUUwLVK59VOYFIrEAdbHPpT3ZDCr7j4K4CiNWAb2Ei2L7QqZdO8J
+	 yT8wuneGSrQ80qqqxTxWNJvsoDOzTFhZqFYKt/VRGw73QKGysb+UUVAaL2wcTYHfiU9xo
+	 TTHyS2MCAB/NCMcWP/CwQCvLC2abVKQCDWMB9ia2+tfn7WCBwtNIKJKWOoEg04gEfZXYO
+	 sHEXCkO9Hw454IUVH309qEie+uST9FC0n1I4P0UOSAJrKAPKzQJajXhICU1t621r/Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UcCg2FTB;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5phrLa73;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pP4SI7zq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sFA+BOjl;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5076606A6A5;
-	Fri, 18 Dec 2026 10:13:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5076606A6A5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956D7606A32D;
+	Fri, 18 Dec 2026 10:13:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 956D7606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UcCg2FTB;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5phrLa73
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pP4SI7zq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sFA+BOjl
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797588823;
+	s=2020; t=1797588817;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2ggZxYhka6f4aH8h66f38bRJ6exwTYKDyQbjKaRVNI0=;
-	b=UcCg2FTBaAhR9PToUGsQ9+jK/9xc94OZZtuypBnKCL3S2ons/nMhWvCXt6gv0IJ0FPQs2/
-	A3JWxKp8nmFQfirvl7Cv+gCCvtSuqKR7HHCGwVS3PWJrR9ooalAL9EFj4EhvgmbnB7SpNd
-	GFFIqCuqkdE/PIDsvL6/v+VnSK0ZSQw925TlD/7Wi+jwylFbAzgNQNRlGKJSjmLAnFfUza
-	16ctQImLKNLKCwCdQXe5ss32pT8vWTg/C/p+BWiMuI2rKi4gdtf26E9WYZlHJJRGRZ6ql5
-	1fr+Y+xTrlS/tk0lWmXKMo1L1s0Tz7qH9J3Y4JfAu3Fv8y9LccOC83D/5wTmew==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=ycpj4RfwkMT7JFqM1xlbihp4x1DQd1PfRN6VVyVncpg=;
+	b=pP4SI7zq91pFHJJdqV+oJNg3gffy/PqwV4APBtQS6+0kQu70xlKBCrKYMl0+ZkCk51KN3q
+	nUr2/L7BijYWW9fVWULIZhAnHnTkijUDVr8pae6rmjo7rD80n3Mz2crpy7l7gnDRrHnGmp
+	lwEi83ph8wBjFuSiYSbfOl7bTPZoJSWX0lZKxE+e878cx4E399AHT5x/lJLIC7ZYeAqHSH
+	wlBu5jEO+j9/f/GmkU95xSKnefrtZf1ftiXC1arvMYBEVJEUJeHwP4xqjPoBzEbk4RPj7W
+	ilLnf2ur/SgMN/UbZpFKsYrnU0IaCJ9pVlajIKiC2YZuXa7fxA1/K5qJkIpAHQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797588823;
+	s=2020e; t=1797588817;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2ggZxYhka6f4aH8h66f38bRJ6exwTYKDyQbjKaRVNI0=;
-	b=5phrLa73LAFWZWCMTmRMVWaTrasQ4yo8ePlQvwU3qwSlNnTf/JmHbWU514BbSIHikWJvvI
-	vXyxHf7oXXgMSCBA==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=ycpj4RfwkMT7JFqM1xlbihp4x1DQd1PfRN6VVyVncpg=;
+	b=sFA+BOjl9MHpsI2l2X6P5PwTBpnZ2b61FsxY2bfHjJL91OKSoFMmmTgBdd0X1LaVmLfZM3
+	vYAMT1NQ8Gm7SSBA==
 To: linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org,
 	rcu@vger.kernel.org,
@@ -95,11 +93,9 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Qais Yousef <qyousef@layalina.io>,
 	John Ogness <john.ogness@linutronix.de>,
 	Matteo Martelli <matteo.martelli@codethink.co.uk>
-Subject: [PATCH v8 5/6] Documentation/sched: Add fairserver to sched-deadline
-Date: Fri, 18 Dec 2026 11:13:30 +0100
-Message-ID: <20261218-sched_dl-v8-5-f0eef46f2941@linutronix.de>
-In-Reply-To: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
-References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+Subject: [PATCH v8 0/6] sched: RT throttling cleanup and a bit of documentation
+Date: Fri, 18 Dec 2026 11:13:25 +0100
+Message-ID: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,104 +106,159 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261110-sched_dl-a9727787112f
 Content-Transfer-Encoding: quoted-printable
 
-The fair_server ensures the fair-class gets CPU run-time and throttles
-even the rt-class if needed. Add this bit of wisdom and the recently
-added sysfs knobs for configutiation.
+People used to disable the RT throttling mechanism by writing -1 to
+/proc/sys/kernel/sched_rt_runtime_us. Since v6.12 they can still do this
+but they don't disable RT throttling anymore. Instead this throttling
+mechanism has been taken over by the fair_server which can be configured
+via debugfs.
+This is not really documented but a hint appeared a few cycles later in
+Documentation/scheduler/sched-rt-group.rst. This can be found once you
+know what you are looking for because this document describes the RT
+group scheduling (CONFIG_RT_GROUP_SCHED). The fair_server is used even
+without it.
+The then there is global DL resource control which also shares this
+file proc file (which is stuck if CONFIG_RT_GROUP_SCHED is enabled).
 
-This patch was created with LLM assistance. Juri Lelli and Matteo
-Martelli extended parts of the document.
+This little series:
+- Marks CONFIG_RT_GROUP_SCHED as broken because I was not allowed to
+  remove it.
+
+- I tried to correct/ update documentation while at it. I added the -doc
+  folks on Cc so they are aware. I can drop them in the next posting, I
+  expect that this gets routed via the sched/-tip.
+
+- The DL admission knobs stay where they are for now and so do the fair
+  server knobs. With the upcoming HCBS there might a different
+  requirement to configure things so it is seems better not to make any
+  final decisions just now.
+
+v6=E2=80=A6v7: https://patch.msgid.link/20261211-sched_dl-v6-0-0ccc98cd8c98=
+@linutronix.de
+  - Docs slightly updated as suggested by Juri and Matteo.
+  - The interfaces changes have been dropped. PeterZ fears that with the
+    HCBS changes we might need different knobs so it makes no sense to
+    finalise the current ones now. So everything sysfs related has been
+    dropped.
+
+v5=E2=80=A6v6: https://patch.msgid.link/20261209-sched_dl-v5-0-2a3fa8558f35=
+@linutronix.de
+  - #2 admission control
+   - The sysfs parameters (period+runtime) are saved as int instead u64.
+     This simplifies much. Including unlocked reads and so on.
+   - sched_dl_try_boundary() uses a pointer as parameter so it can be
+     distiguished between an paramter which is updated and omitted.
+   - sysfs init is skipped for !CONFIG_SYSFS. Sashiko complains that the
+     kobj are allocated on per-CPU and added to rq and not allocated
+     at runtime and miss a release callback. Given that the rq is never
+     released I don't see why the kobj should be allocated at runtime.
+     The kobj adds 64bytes per-runqueue. If we don't want to increase
+     size of runqueue, I could make a separate structure but I don't
+     think that this changes much. Also I don't think that it makes
+     sense to relase it during CPU shutdown.
+   - Sashiko complains that the sysfs interface does not verify RT_GROUP
+     budget (which is marked broken). Do want that? It also complains
+     about the rollback in the RT_GROUP case which I am not to worried
+     about because we want to remove it=E2=80=A6
+   - The proc parsing is using a temp struct ctl_table to make everyone
+     happy again.
+  - Fair server sysfs
+   - Sashiko complains about 64bit variables (runtime+period) read
+     lockless which can be updated at the same time. I see this less of
+     a problem because those values are written to sysfs only and the
+     user issued the update. So it is not an unexpected update leading
+     to this. If this is considered imporant, I could add a seqcount to
+     cover this on 32bit.
+  - The docs were updated a bit.
+
+v4=E2=80=A6v5: https://patch.msgid.link/20261123-sched_dl-v4-0-d523e4d960d3=
+@linutronix.de
+  - Rewrite the warning in case the old proc interface is still used
+  - The proc and sysfs values are now the same.
+  - The section numbers have been removed and the reference to those
+    numbers has been replaced with reference macros.
+  - Add Documentation/ABI/testing/sysfs-kernel-sched for newly added
+    sysfs files.
+  - Rebased on top of tip/sched/core
+
+v3=E2=80=A6v4: https://patch.msgid.link/20261113-sched_dl-v3-0-a76ffa1cdeee=
+@linutronix.de
+  - Drop the cpu_active() verification for DL admission control updates.
+    Mathieu is working on getting it to work so I preserve it and don't
+    touch it.
+
+  - Drop the RCU-torture changes. Joel is reworking it so it no longer
+    needs to disable the RT-throttling (or the fair_server now).
+
+  - The proc/ sysctl knobs are not removed. Update to the sysctl
+    interface are mirror to the sysfs admission control but not the
+    other way around. An update to the sysctl interface without
+    CONFIG_RT_GROUP_SCHED enabled will print a warning.
+    LTP was complaining about the removal. On the other hand it was just
+    complaining that writting -2 to runtime resulted in EBADF instead
+    EINVAL. So=E2=80=A6
+
+v2=E2=80=A6v3: https://patch.msgid.link/20261110-sched_dl-v2-0-cc9399f7aeb1=
+@linutronix.de
+  - Corrected in wording sched-rt-group.rst (Pointed out by Randy)
+  - RCU-torture now disables the fair_server from its boost-thread. The
+    code expects the CPU to be active which is after the CPU-hotplug
+    notifier is run. An alternative would be to not start the
+    fair_server (in the RCU-torture built-in case).
+  - sched_dl_try_boundary() has now a private mutex to perform the
+    update. sashiko complains that the values are read outside of
+    sched_domains_mutex and written back while it is held, making it
+    possible to write stale period/ runtime values back.
+  - proper u64 casting for NSEC_PER_USEC multiplication.
+  - sysfs_dl_runtime is not static and accessed in
+    dl_bandwidth_enabled(). This was missed earlier.
+    The remaining sysctl_sched_rt_{runtime|period} are now also hidden
+    behind CONFIG_RT_GROUP_SCHED.
+
+v1=E2=80=A6v2: https://lore.kernel.org/all/20261105164724.yxONBd03@linutron=
+ix.de/
+  - Tejun and PeterZ asked for marking CONFIG_RT_GROUP_SCHED broken
+    first.
+  - Everything after patch #1 that got queued up.
+
+RFC=E2=80=A6v1: https://lore.kernel.org/all/20261023161348.t3lpPLQZ@linutro=
+nix.de/
+  - Try to remove RT-GROUP-sched after figuring out that it is useless.
 
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
 ---
- Documentation/scheduler/sched-deadline.rst | 45 ++++++++++++++++++++++++++=
-+++-
- 1 file changed, 44 insertions(+), 1 deletion(-)
+Changes in v8:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v7: https://patch.msgid.link/20261214-sched_dl-v7-0-7f8335bb9521@=
+linutronix.de
 
-diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/sch=
-eduler/sched-deadline.rst
-index 4d72a58f1d16b..9ee844d370089 100644
---- a/Documentation/scheduler/sched-deadline.rst
-+++ b/Documentation/scheduler/sched-deadline.rst
-@@ -559,7 +559,9 @@ Bandwidth management
-  level.
-=20
-  A main difference between deadline bandwidth management and RT-throttling
-- is that -deadline tasks have bandwidth on their own (while -rt ones don't=
-!),
-+ is that -deadline tasks have bandwidth on their own (while -rt tasks don'=
-t:
-+ they are throttled by RT group scheduling, if enabled, or by the fair ser=
-ver,
-+ see below),
-  and thus we don't need a higher level throttling mechanism to enforce the
-  desired bandwidth. In other words, this means that interface parameters a=
-re
-  only used at admission control time (i.e., when the user calls
-@@ -591,6 +593,38 @@ System wide settings
-  be thus free of oversubscribing the system up to any arbitrary level.
-  This is done by writing -1 in /proc/sys/kernel/sched_rt_runtime_us.
-=20
-+.. _fair_server_settings:
-+
-+Fair server settings
-+--------------------
-+
-+ The fair server ensures that fair-class tasks (SCHED_OTHER) are not starv=
-ed
-+ and can be scheduled even when tasks in the RT scheduling class
-+ (SCHED_FIFO and SCHED_RR) are consuming all CPU time. It replaces the
-+ legacy RT throttling mechanism, which was configured through the procfs
-+ interface.
-+
-+ The fair server executes fair-class tasks through a deadline-scheduling
-+ server with a runtime budget. It guarantees that the configured runtime
-+ is provided within the interval defined by period.
-+
-+ Both values are specified in nanoseconds and can be configured on a
-+ per-CPU basis through /sys/kernel/debug/sched/fair_server/cpuX/. Setting
-+ runtime to 0 disables the fair server on the corresponding CPU.
-+
-+ By default, the runtime is 50 ms and the period is 1000 ms. This reserves
-+ 5% of a CPU's time for fair-class tasks when they are runnable. Real-time
-+ tasks can use up to the remaining 95%. The reserved runtime is shared by
-+ fair-class tasks on that CPU; it is not a 50 ms guarantee for each
-+ individual task.
-+
-+ The fair server runs in deferred mode: time that fair-class tasks get on =
-their
-+ own (and idle time) is counted against its runtime, and the server only r=
-uns
-+ when fair-class tasks have been starved long enough that the remaining ru=
-ntime
-+ barely fits before the end of the period. Until then, and whenever no
-+ fair-class task is runnable, real-time tasks run unthrottled; they can us=
-e the
-+ whole CPU if nothing else needs it.
-+
- Task interface
- --------------
-=20
-@@ -648,6 +682,15 @@ Default behavior
-  Finally, notice that in order not to jeopardize the admission control a
-  -deadline task cannot fork.
-=20
-+ In addition to SCHED_DEADLINE tasks, the system can run real-time tasks u=
-sing
-+ SCHED_FIFO or SCHED_RR, and normal tasks using SCHED_OTHER. SCHED_DEADLINE
-+ tasks have higher scheduling priority than real-time tasks, SCHED_FIFO and
-+ SCHED_RR tasks are scheduled according to their priorities, and SCHED_OTH=
-ER
-+ tasks have the lowest priority.
-+
-+ The fair server helps ensure that SCHED_OTHER tasks receive CPU time when
-+ real-time tasks are runnable. It enforces a per-CPU runtime for fair-class
-+ tasks and throttles real-time tasks when necessary.
-=20
- Behavior of sched_yield()
- -------------------------
+---
+Sebastian Andrzej Siewior (6):
+      sched: Mark RT_GROUP_SCHED broken
+      sched: Issue a warning for sysctl sched_rt_runtime_us on !RT_GROUP_SC=
+HED
+      Documentation/sched: Drop the section enumeration in sched-deadline
+      Documentation/sched: Update SCHED_DL admission control
+      Documentation/sched: Add fairserver to sched-deadline
+      Documentation/sched: Replace wrong reference to CPU affinity
 
---=20
-2.55.0
+ Documentation/scheduler/sched-deadline.rst | 197 +++++++++++++++++--------=
+----
+ Documentation/scheduler/sched-rt-group.rst |   7 +-
+ init/Kconfig                               |   2 +-
+ kernel/sched/features.h                    |   2 +
+ kernel/sched/rt.c                          |  23 ++--
+ kernel/sched/sched.h                       |  19 +--
+ 6 files changed, 148 insertions(+), 102 deletions(-)
+---
+base-commit: 225ee624ae3a8f070d51f99429a895faa3de765c
+change-id: 20261110-sched_dl-a9727787112f
+
+Best regards,
+--=20=20
+Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
