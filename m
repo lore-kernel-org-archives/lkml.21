@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797601217;
-	b=cNjhOKgiRbdYvtPXa+kKxvc8mkZOQFsKTaCAxz3AYaO/ej4n7KW5YyRpB9DNWOdUDM5C
-	 hEEfJPYcpQnzj2paRswN5ITD4lrc2es/yzFAA8hrwQFPAxwqVGmoFKSt1pioVvUcg8KyI
-	 IBbZnNgorBPqLgRnhlz87jzhdXi82357V/hMubkP64YKo14SVzRhuhGXf91SkJ/NUj4d5
-	 +w5DnQXT48PPOGuduTridM8CsXrzeJrIRx7aCpqzXWhbtbRxc/D94mAIQY0yYyxznXMsv
-	 wuMVeY/X2nwFSaI8bowMRWqBhqfTCIJsHpjIsYlqFejnuLGNi/BaP7BGjIZBvqVAzZg==
+	b=yNlWMVIgpw2BgzWrTwVTCxpjK41P51YcW3HkReyK3We+7jyu1PxQOaO107Q3I4vlD0s1
+	 cqFVB7hYyvdKZpNxiCbgONfYYtYyx+sYWzi04LkHGoZAHmEg2ukKY2mjtLAzLZf5FzAHB
+	 yRbeweVbUsJzhGKvpakngs8n2qBWfI49+IDp4kA5BT0mc6a1KpyXzWNvC1ppkawaZaHp9
+	 YJ3+jT8+RUnlZ/JHqSp/e+4zZA/O7m+llhhzf6+YZNAmAHLO4WKUIsQCl9i31QJosMeZT
+	 f4vbHs6YzEzIV3prKNtHpJy+K4TXxRQAhvBj7x4E3hvcSav99+fCReXLLKKMIBGYiQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797601217;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=OFu5YxAtqq627tz/h05AoK0+XE3vzrxtVia+gD5MJ6s=;
-	b=Pb6rsdw60KoNM/bZkxVvi7J/8g/73+cIBCaA1GGGO2ZTL+BFVAHluKKXQmii7iEiyqVb
-	 7xaS8iaNxANAwCOzKEpXhLcIpt5d+rSM+MKVY7fHHjn1ov3L/v9WGWLbOiOxrqtBQ6ndb
-	 Gh+9aDaU2/027QELxbzldY6T1Y2qkt7wyWeX6wTRh624dLi4fZUiCwguQXTV/UP38wL3g
-	 3zRUihaj5sOWE4WYj7tT/b2FXPkJuOmpb12Ias51fkMlfO8x9MyUi1g0FxQg1AI1UOAg2
-	 YP3r6vq57LIeBaHIiaM0aGN1NN5gh9G4EB+huwzeeDNHtb+qOeVh+CgEnVoDkm2dYcw==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DgkBc9s0hR5kfl2cvIl+Gvy9tVHgcEAFDBuhFBWc1L8=;
+	b=yS06qSS9KBXwu/F+AbxNTPtZeItCAPLkr3kU0b69TKJqv1NwiWz2OKKgzY3k705/pEEo
+	 lBaxiTFpa6z5mJpCbQzi/neKcKZ03EmHM1DE46GH+U74wl8Ci7Uk73usgQiD/TfO6zEwn
+	 KBPS/XhBGtfmhsMW0Px4zE6e9G3n34bRo0/zvua4fPR8X6r5bjB333G1Q60ZyHhpCZZW+
+	 Aw7gWM04z9JuOjOK0vJ0ky5l/JTMSUz7BEeg3MWfMspBOZUcDYqIwtlctotDMP1D730NN
+	 xkC9kPqX2mcAybCgcKrRuxnXyxX5Owvy+sAXXrztJ3LbDLU2I5nOvKdk2juStH2EdoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0E1jgQYK;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpqUFuaX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3263D606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3263D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC8CE606A6A2;
+	Fri, 18 Dec 2026 13:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0E1jgQYK
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c559930c761so278596566b.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:40:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797601216; x=1798206016; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OFu5YxAtqq627tz/h05AoK0+XE3vzrxtVia+gD5MJ6s=;
-        b=0E1jgQYKrnn9NGItp0qJBA+n6w01yTJuAQ9PA+vIvuUghd2OAZBSaz5fPmPHF81T6U
-         fGQoWURP5qbsjDWD7WF9w0f5nlEiHNZ20rSNjC14uYI+e2GckYGBl4VbDKUZzYXCUEY1
-         Jev3bjiU9z4lpJziezF2UfurV8f8yodCKjpr90sTShNEv8cb6kAHVl6oUsOGt7W3q340
-         gjypRK67DX1cvKtCgg2/9EEtaUuJrpwdO5E0xg3620Xo/l1G0XvjInCdCib+daCdHOm3
-         z2ScKRlhG89EgUiGMQSov3WhGfVaL36+xEgEFIOn310EpoKzFJu1F1C+OlF7mmQ5MmK/
-         Q97Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797601216; x=1798206016;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OFu5YxAtqq627tz/h05AoK0+XE3vzrxtVia+gD5MJ6s=;
-        b=1J/kSpecCI/qTMVn/tZeYopd2Ii4CWKRVRtjs/kNzhvb7aNmshjIBa/pili3Q9kSzY
-         qyDNsZPe9Ft5ZCbawMQfYdjROANwqhPewuEar8mZSINgLH4Nlcsxv8tuxI2NCmCHa3gH
-         PLvQw4vFLKJYcpqXUghIQr8tTnqCxGIgnUu+8tydhW+QwkdMn4x7ZrXoRwAAPcPvzOLZ
-         dateJNVfErNgPkGqMYXYYl/bsiowdSNrYYSouU+VnxwLMabjjm6Y3Y1e4HDnT/FhH53h
-         d1lArlBwaHF5l8oQSGz1LYmSR5ZfT15KlSzQ+QIxOIVoeYTpkuId9Kt0JV4el8bz90gM
-         V9eQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJbpcgZkarLcCIWjmjeswWQJGmbgno1GVK0tsVxd92o86PNcoabTtd583JM35nuwCgjYC8jyc4vrwpmSo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJeZiXa7PaOjR0A1ltEHjoA29ckVQOsVXP2toRpXE88+j2Mlr3
-	KadPQwMYZ+hc+kymO4xrs/xf2OUipizLIb9e9Z5RIIEI5pKm8x2BYKoU
-X-Gm-Gg: AZFdTZdkTjaxZVj4qDjhNrp7iwD0MOuC3WWhR+pysfs63n44lVqh8e6NnJosYjy3Ysu
-	EdxWykMJTlxSGWTGv53H4YhDu1eN+M0T8l48okKUFGFT7lVdar9K5iWolxlcGSVEeQZhZwmCtMj
-	DnDHM85f1caXWQZyX09iqfa+DY4NbgI3znYxa6u47+Zji9CZAPf0MbobaYJswx6dZ5mYjZ8RkE+
-	0HjGfLiHVdV6UB/su+LhffGRLQSQBUd0EdbcE2a3v55OCiOHS0FJBJHO2WqQo+XKX+Ro+yBQOMi
-	S0rztVwHWAiz2g1U4BP3jNxDvFWPyeMTqvbiIJyU4FWeWu3ljKFVKUx5jq9gmU6nrRlSkxrHEsP
-	rrquYz5bMDp3Ln29CGymmLvjsvo+zZr6L5tn4p67ccxUEOILUHYwMnGreyJQ6kvqDqgcnleceri
-	lFsPA+7WzzhjSKfgdeGTeNWRFDpPAFCoyQtrMjcoH+kZ7ty0GvZcYszG5T/NVHTBUoG5jy9/zy1
-	oWqCo4ZgOz4sO77YJabm0oFdrq4/yn83hnBL5D0MK91C7uISfI8HhqWr3r/13VrWF1fW3Q0T7Z9
-	ZGj4NhaHJUU+MCnFrf7W7hZg1adhmXp8YED2ib0JrqwFLjhc4DgTi7eOut6MX0E9cw10HnH0HLd
-	HJyrOsjkm5A==
-X-Received: by 2002:a17:907:2d11:b0:c55:27be:5f34 with SMTP id a640c23a62f3a-c56a379f150mr418315766b.47.1797601215625;
-        Fri, 18 Dec 2026 05:40:15 -0800 (PST)
-Received: from crispy-cucumber.local ([79.133.247.80])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecf0absm262451866b.57.2026.12.18.05.40.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:40:15 -0800 (PST)
-From: Erikas Bitovtas <erikas99876@gmail.com>
-Date: Fri, 18 Dec 2026 15:40:07 +0200
-Subject: [PATCH v2 2/2] arm64: dts: qcom: sc7180: Add GPI DMA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpqUFuaX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC4D1F000DB;
+	Fri, 18 Dec 2026 13:40:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797601217;
+	bh=DgkBc9s0hR5kfl2cvIl+Gvy9tVHgcEAFDBuhFBWc1L8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fpqUFuaX2DUW7mPJuTJlC/Vg2mQTFdi138vMLtV4k5BtxA7q568j919mxQbrY3Rzw
+	 wUcTw0AMG8tSg+Z5p725zNiwaBZ0kUyGXQrp0UZaic1z92FZNnY64OGqTKYK5qrzrk
+	 fNa8zTTxrQTLvHf9yLZg//wOYEoH/gxaivz7JyLi3v4XRa/aUfquDdgafLUBwNsAdv
+	 WWg53TW23KD8vPx7rV9N6Q+OD00AdMXEHAIgGrthBJHHcsOWqlHYJ2sRZtmT9AQnNZ
+	 uDrZ+48RzMVjhaWgoWDQGMHtO0qSm1i8ll23qLpEQP391vCvQQ/dASZ4d2ciqXa8qJ
+	 FochCNNyry4bw==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: Stuart Clark <stuclar@meta.com>,
+	Richard Patel <ripatel@wii.dev>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Mina Almasry <almasrymina@google.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	kernel-team@meta.com,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
+	David Wei <dw@davidwei.uk>,
+	Tao Cui <cuitao@kylinos.cn>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net-next v3 03/15] page_pool: Let memory providers take back net_iovs
+Date: Fri, 18 Dec 2026 14:38:28 +0100
+Message-ID: <20261218133846.1145413-4-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218133846.1145413-1-bjorn@kernel.org>
+References: <20261218133846.1145413-1-bjorn@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,298 +105,202 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-sc7180-gpi-dma-v2-2-60700ae295c5@gmail.com>
-References: <20261218-sc7180-gpi-dma-v2-0-60700ae295c5@gmail.com>
-In-Reply-To: <20261218-sc7180-gpi-dma-v2-0-60700ae295c5@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, cros-qcom-dts-watchers@chromium.org, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Erikas Bitovtas <xerikasxx@gmail.com>, 
- Vitalii Skorkin <nikroks@mainlining.org>
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Vitalii Skorkin <nikroks@mainlining.org>
+Currently, a provider learns of the last put of a net_iov only through
+its release hook, which takes the net_iov out of its page pool. The
+AF_XDP provider later in this series must see that put, as it returns
+a chunk to userspace only once the device is done with it too.
 
-Add support for GPI DMA on SC7180. This SoC uses the same GPI DMA as
-SM6350.
+Let a provider mark a net_iov so that its last put goes to the
+provider's new hand_off() instead of the page pool cache. It may
+decline, never runs in hard IRQ context, and for a pool of an AF_XDP
+memory provider runs in the one context that uses the queue's buffers.
+The net_iovs that a pool still caches when it goes away reach the
+release hook instead.
 
-Signed-off-by: Vitalii Skorkin <nikroks@mainlining.org>
-Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
+Let a provider also count net_iovs off their page pool and back on in
+bulk, keeping their page pool info, so that net_iovs in userspace pin
+no pool.
+
+Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
- arch/arm64/boot/dts/qcom/sc7180.dtsi | 99 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
+Changes in v3:
+- The kernel-doc of struct net_iov describes mp_hand_off and mp_state
+  (Sashiko).
+- Rename XDP-only to AF_XDP memory provider, see Mina's review of v2
+  02/15.
 
-diff --git a/arch/arm64/boot/dts/qcom/sc7180.dtsi b/arch/arm64/boot/dts/qcom/sc7180.dtsi
-index 29e345a6a13f..3019e5f53e91 100644
---- a/arch/arm64/boot/dts/qcom/sc7180.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc7180.dtsi
-@@ -12,6 +12,7 @@
- #include <dt-bindings/clock/qcom,lpasscorecc-sc7180.h>
- #include <dt-bindings/clock/qcom,rpmh.h>
- #include <dt-bindings/clock/qcom,videocc-sc7180.h>
-+#include <dt-bindings/dma/qcom-gpi.h>
- #include <dt-bindings/firmware/qcom,scm.h>
- #include <dt-bindings/interconnect/qcom,icc.h>
- #include <dt-bindings/interconnect/qcom,osm-l3.h>
-@@ -881,6 +882,25 @@ opp-384000000 {
- 			};
- 		};
- 
-+		gpi_dma0: dma-controller@800000  {
-+			compatible = "qcom,sc7180-gpi-dma", "qcom,sm6350-gpi-dma";
-+			reg = <0 0x00800000 0 0x60000>;
-+			interrupts = <GIC_SPI 244 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 245 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 246 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 249 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 250 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 252 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 253 IRQ_TYPE_LEVEL_HIGH>;
-+			dma-channels = <10>;
-+			dma-channel-mask = <0x1f>;
-+			iommus = <&apps_smmu 0x56 0x0>;
-+			#dma-cells = <3>;
-+		};
-+
- 		qupv3_id_0: geniqup@8c0000 {
- 			compatible = "qcom,geni-se-qup";
- 			reg = <0 0x008c0000 0 0x6000>;
-@@ -908,6 +928,9 @@ i2c0: i2c@880000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 0 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 0 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -928,6 +951,9 @@ spi0: spi@880000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_0 0 &qup_virt SLAVE_QUP_CORE_0 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_0 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma0 0 0 QCOM_GPI_SPI>,
-+				       <&gpi_dma0 1 0 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -962,6 +988,9 @@ i2c1: i2c@884000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 1 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 1 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -982,6 +1011,9 @@ spi1: spi@884000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_0 0 &qup_virt SLAVE_QUP_CORE_0 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_0 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma0 0 1 QCOM_GPI_SPI>,
-+				       <&gpi_dma0 1 1 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1016,6 +1048,9 @@ i2c2: i2c@888000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 2 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 2 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1052,6 +1087,9 @@ i2c3: i2c@88c000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 3 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 3 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1072,6 +1110,9 @@ spi3: spi@88c000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_0 0 &qup_virt SLAVE_QUP_CORE_0 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_0 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma0 0 3 QCOM_GPI_SPI>,
-+				       <&gpi_dma0 1 3 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1106,6 +1147,9 @@ i2c4: i2c@890000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 4 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 4 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1142,6 +1186,9 @@ i2c5: i2c@894000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 5 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 5 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1162,6 +1209,9 @@ spi5: spi@894000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_0 0 &qup_virt SLAVE_QUP_CORE_0 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_0 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma0 0 5 QCOM_GPI_SPI>,
-+				       <&gpi_dma0 1 5 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1182,6 +1232,25 @@ uart5: serial@894000 {
- 			};
- 		};
- 
-+		gpi_dma1: dma-controller@a00000 {
-+			compatible = "qcom,sc7180-gpi-dma", "qcom,sm6350-gpi-dma";
-+			reg = <0 0x00a00000 0 0x60000>;
-+			interrupts = <GIC_SPI 645 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 646 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 647 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 648 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 649 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 650 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 651 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 652 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 653 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 654 IRQ_TYPE_LEVEL_HIGH>;
-+			dma-channels = <10>;
-+			dma-channel-mask = <0x3f>;
-+			iommus = <&apps_smmu 0x4d6 0x0>;
-+			#dma-cells = <3>;
-+		};
-+
- 		qupv3_id_1: geniqup@ac0000 {
- 			compatible = "qcom,geni-se-qup";
- 			reg = <0 0x00ac0000 0 0x6000>;
-@@ -1209,6 +1278,9 @@ i2c6: i2c@a80000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 0 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 0 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1229,6 +1301,9 @@ spi6: spi@a80000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_1 0 &qup_virt SLAVE_QUP_CORE_1 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_1 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma1 0 0 QCOM_GPI_SPI>,
-+				       <&gpi_dma1 1 0 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1263,6 +1338,9 @@ i2c7: i2c@a84000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 1 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 1 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1299,6 +1377,9 @@ i2c8: i2c@a88000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 2 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 2 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1319,6 +1400,9 @@ spi8: spi@a88000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_1 0 &qup_virt SLAVE_QUP_CORE_1 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_1 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma1 0 2 QCOM_GPI_SPI>,
-+				       <&gpi_dma1 1 2 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1353,6 +1437,9 @@ i2c9: i2c@a8c000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 3 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 3 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1389,6 +1476,9 @@ i2c10: i2c@a90000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 4 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 4 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1409,6 +1499,9 @@ spi10: spi@a90000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_1 0 &qup_virt SLAVE_QUP_CORE_1 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_1 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma1 0 4 QCOM_GPI_SPI>,
-+				       <&gpi_dma1 1 4 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1443,6 +1536,9 @@ i2c11: i2c@a94000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 5 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 5 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1463,6 +1559,9 @@ spi11: spi@a94000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_1 0 &qup_virt SLAVE_QUP_CORE_1 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_1 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma1 0 5 QCOM_GPI_SPI>,
-+				       <&gpi_dma1 1 5 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
+ include/net/netmem.h                    | 16 +++++++
+ include/net/page_pool/memory_provider.h |  3 ++
+ net/core/page_pool.c                    | 55 ++++++++++++++++++++++++-
+ 3 files changed, 72 insertions(+), 2 deletions(-)
 
+diff --git a/include/net/netmem.h b/include/net/netmem.h
+index 2cdfdd8fd6e6..90c62bad9146 100644
+--- a/include/net/netmem.h
++++ b/include/net/netmem.h
+@@ -97,10 +97,15 @@ enum net_iov_type {
+  * @owner:	the net_iov_area this net_iov belongs to, if any.
+  * @type:	the type of the memory.  Different types of net_iovs are
+  *		supported.
++ * @mp_hand_off: the memory provider takes the net_iov back at its last
++ *		put, see netmem_mp_hand_off().
++ * @mp_state:	state of the memory provider.
+  */
+ struct net_iov {
+ 	struct netmem_desc desc;
+ 	enum net_iov_type type;
++	u8 mp_hand_off;
++	u8 mp_state;
+ 	struct net_iov_area *owner;
+ };
+ 
+@@ -128,6 +133,8 @@ static inline void net_iov_init(struct net_iov *niov,
+ {
+ 	niov->owner = owner;
+ 	niov->type = type;
++	niov->mp_hand_off = 0;
++	niov->mp_state = 0;
+ }
+ 
+ /* netmem */
+@@ -190,6 +197,15 @@ static inline struct net_iov *netmem_to_net_iov(netmem_ref netmem)
+ 	return NULL;
+ }
+ 
++/* A provider takes the netmem back at its last put, see
++ * &memory_provider_ops.hand_off. Never true for pages.
++ */
++static inline bool netmem_mp_hand_off(netmem_ref netmem)
++{
++	return netmem_is_net_iov(netmem) &&
++	       netmem_to_net_iov(netmem)->mp_hand_off;
++}
++
+ static inline netmem_ref net_iov_to_netmem(struct net_iov *niov)
+ {
+ 	return (__force netmem_ref)((unsigned long)niov | NET_IOV);
+diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_pool/memory_provider.h
+index bceb5f7740e2..7ae173751f5e 100644
+--- a/include/net/page_pool/memory_provider.h
++++ b/include/net/page_pool/memory_provider.h
+@@ -22,6 +22,7 @@ struct sk_buff;
+ struct memory_provider_ops {
+ 	netmem_ref (*alloc_netmems)(struct page_pool *pool, gfp_t gfp);
+ 	bool (*release_netmem)(struct page_pool *pool, netmem_ref netmem);
++	bool (*hand_off)(struct page_pool *pool, netmem_ref netmem);
+ 	int (*init)(struct page_pool *pool);
+ 	void (*destroy)(struct page_pool *pool);
+ 	int (*nl_fill)(void *mp_priv, struct sk_buff *rsp,
+@@ -32,6 +33,8 @@ struct memory_provider_ops {
+ bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr);
+ void net_mp_niov_set_page_pool(struct page_pool *pool, struct net_iov *niov);
+ void net_mp_niov_clear_page_pool(struct net_iov *niov);
++void net_mp_release_page_pool(struct page_pool *pool, u32 nr);
++void net_mp_hold_page_pool(struct page_pool *pool, u32 nr);
+ 
+ int netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
+ 		      const struct pp_memory_provider_params *p,
+diff --git a/net/core/page_pool.c b/net/core/page_pool.c
+index 1624c3f4f93d..78a1873db406 100644
+--- a/net/core/page_pool.c
++++ b/net/core/page_pool.c
+@@ -836,6 +836,15 @@ static bool __page_pool_page_can_be_recycled(netmem_ref netmem)
+ 	return likely(page_ref_count(page) == 1 && !page_is_pfmemalloc(page));
+ }
+ 
++/* A memory provider takes back a free net_iov it marked, see
++ * &memory_provider_ops.hand_off
++ */
++static bool page_pool_hand_off(struct page_pool *pool, netmem_ref netmem)
++{
++	return unlikely(netmem_mp_hand_off(netmem)) &&
++	       pool->mp_ops->hand_off(pool, netmem);
++}
++
+ /* If the page refcnt == 1, this will try to recycle the page.
+  * If pool->dma_sync is set, we'll try to sync the DMA area for
+  * the configured size min(dma_sync_size, pool->max_len).
+@@ -848,6 +857,10 @@ __page_pool_put_page(struct page_pool *pool, netmem_ref netmem,
+ {
+ 	lockdep_assert_no_hardirq();
+ 
++	/* The provider takes the net_iovs it marked */
++	if (page_pool_hand_off(pool, netmem))
++		return 0;
++
+ 	/* This allocator is optimized for the XDP mode that uses
+ 	 * one-frame-per-page, but have fallbacks that act like the
+ 	 * regular page allocator APIs.
+@@ -1047,6 +1060,9 @@ static netmem_ref page_pool_drain_frag(struct page_pool *pool,
+ 	if (likely(page_pool_unref_netmem(netmem, drain_count)))
+ 		return 0;
+ 
++	if (page_pool_hand_off(pool, netmem))
++		return 0;
++
+ 	if (__page_pool_page_can_be_recycled(netmem)) {
+ 		page_pool_dma_sync_for_device(pool, netmem, -1);
+ 		return netmem;
+@@ -1063,7 +1079,8 @@ static void page_pool_free_frag(struct page_pool *pool)
+ 
+ 	pool->frag_page = 0;
+ 
+-	if (!netmem || page_pool_unref_netmem(netmem, drain_count))
++	if (!netmem || page_pool_unref_netmem(netmem, drain_count) ||
++	    page_pool_hand_off(pool, netmem))
+ 		return;
+ 
+ 	page_pool_return_netmem(pool, netmem);
+@@ -1347,7 +1364,8 @@ bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr)
+ }
+ 
+ /* Associate a niov with a page pool. Should follow with a matching
+- * net_mp_niov_clear_page_pool()
++ * net_mp_niov_clear_page_pool(), or net_mp_release_page_pool() for a niov
++ * that its provider takes back, see &memory_provider_ops.hand_off
+  */
+ void net_mp_niov_set_page_pool(struct page_pool *pool, struct net_iov *niov)
+ {
+@@ -1368,3 +1386,36 @@ void net_mp_niov_clear_page_pool(struct net_iov *niov)
+ 
+ 	page_pool_clear_pp_info(netmem);
+ }
++
++/**
++ * net_mp_release_page_pool() - account niovs that left their page pool
++ * @pool: page pool that the niovs were taken from
++ * @nr: number of niovs
++ *
++ * Accounts @nr free niovs that only the provider holds, as a hand-off
++ * leaves them, as released from @pool, as page_pool_return_netmem() would,
++ * without calling the provider. They keep their page pool info: the
++ * provider gives them to a page pool again with net_mp_niov_set_page_pool(),
++ * or to @pool with net_mp_hold_page_pool(). Not traced per niov.
++ *
++ * @pool may go away at once, as the niovs may have been its last.
++ */
++void net_mp_release_page_pool(struct page_pool *pool, u32 nr)
++{
++	atomic_add(nr, &pool->pages_state_release_cnt);
++}
++
++/**
++ * net_mp_hold_page_pool() - account niovs that their page pool takes again
++ * @pool: page pool whose info the niovs still have
++ * @nr: number of niovs
++ *
++ * Accounts @nr niovs that net_mp_release_page_pool() released from @pool as
++ * held by @pool again, as net_mp_niov_set_page_pool() would. Called where
++ * @pool allocates, from &memory_provider_ops.alloc_netmems. Not traced per
++ * niov.
++ */
++void net_mp_hold_page_pool(struct page_pool *pool, u32 nr)
++{
++	pool->pages_state_hold_cnt += nr;
++}
 -- 
-2.56.1
+2.53.1
 
