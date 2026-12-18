@@ -1,112 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593484;
-	b=nRynlPfF2pcyofRC8gYamcxexveOBLmRWfWHvLqxzYMVRTydyNv1lZXkdLJYkvKgSNBt
-	 roSlUnFZXzpSJk6CO7xA+LkwtxI2UmvbHQXfJOaRXLfo9YUHHrHj61qM7XWLlchILC4iG
-	 jDTv91odkzkYmE/zyE7g+0lGdqWSF1rn+gSHC7kd6zmWcbZFZ5EKXs181+g2B+3ipelPV
-	 E8vw0ohQS4dRFcgLHH6LIUxFGfSO3BjiBCEJs3HSuV9XnvJrdnMxoXXq28RHQ+9/s7pVH
-	 SdURgGArMzJ4/ggj+B9YL2kE55M+soGmQiQBztbQBe46fdcB25GZHL6g83lvNzXJkeQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593484;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=6uLLxCIxChZSNezhDBj1R9D0FNGC5OKggVAKAxALfvs=;
-	b=nN15Imtuq4+xWiRUYujepBMbh/KDdHIQHWmAWcOOrhcFANU+7dqdMXdq7c9FjfrGP0+n
-	 1rt4aEX5BobKc4gnEAY99nrQprbbhkdTaM73OQF5LAxdani1oMTlZXZfCVR0zeUWJyN+L
-	 ORDlMD6Gf9xxnuQwGbs/rZsZTO4Y7mZM3TqZi05t7l4sUsxR3i2MQSSEGvgT12fF4jGW0
-	 PdoqkqxE5BKQOTaVEi6R0icxtukhAs7QEMJcUj8Ub7ye3qTKTs3JQSQ1doNy5UbxuYXiY
-	 MTsY147/Z7G4gWUDc8XKTSTbIjTaop0mZveKTDUdSw1/i0oKGAFtA3uydaS6YYej9NA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TC2QxiqE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hhTSbJKQ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797593498;
+	b=nwwMOVxY8zWR6JJIh51xN31X6NpV5gAw9qVPn3yCySDhdJ5xzphlVUq34fNDTMlMd0XU
+	 y67EujP5Av80Mb/ISxXNZWZW9f3bolGJlPoDzRxsllYYc6wY83q5ry+pxWLegZ0tRidNJ
+	 sFnxhPUTOnEvfgLEKFWaCVIGpztmxUnfBrjjcgPJ1A/VQFdHu7Rl45JYEBrfw9gvsThfI
+	 u1PbPf4xvRk9diWFTULZlwngMhmAp4VSH20dMJQH7+VMUFMtM4GpIxRf6rLBBc/C+7Fi+
+	 KMpbBQ3TIgQEK9752fJ8Y3bVL/ergWHrdioMQy8G8c4AeDP3eVpd9upF+lP7IxrY8oQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593498;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=bajSCc5GFMZ/xkn/4tAAjZMm9ZO+XWGYmx+f4W6qXjY=;
+	b=PJ6NFFijBeFJZohXNiqWQ78rZaG2vCkNFoOiHZTdIWopmveCsgaEQA+cO3TPSrfbvTD5
+	 vnBWElfGC5C5RU0/QSYXinacyUW2IzgNON1J0GuGsTq+JtwSjh320lBu45JvyeQHhW/ya
+	 giL3TClmOTUSAQUX1r3hvPvfjoIBwLE6ZHGPHC85xdUo1aGnw4NCEGEoqdg4Xfbk9g1+M
+	 eJPoMQJyPiGzsttV1li75QGIBNM88tU9C701i9/bKPVwNypHDcP7zmyEthamG59LB8Sd4
+	 MHiUCWl85Ea3c7f6YP+dQMsqhHdJEhXh6z/GKNLEO+ISV42VSWgz7etZk9hqijrbsxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=p4I+pSAd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.45
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010045.outbound.protection.outlook.com [52.101.229.45])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4C6606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:31:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F4C6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2216C606A32D;
+	Fri, 18 Dec 2026 11:31:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2216C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TC2QxiqE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hhTSbJKQ
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIA4piY3006539
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:31:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6uLLxCIxChZSNezhDBj1R9D0FNGC5OKggVAKAxALfvs=; b=TC2QxiqENDrRt+uP
-	NS4Qm1vmkeGvHqJzCk4TFk5dOJT+XtcqNrbIeA7Fj7gbmJSKNf28ytRiHY5k6KRt
-	4SvH+CJf/bhH7BKlFtZ+uIniq3kAya1cwHbA+Lrf4DaDsyLIFIB9k7VP00ix+PWg
-	Mr8mynUyDbzaa1jaNGbS1JoFZU0RfQfiuguyyb6h1LVwoVLzvlC9Ux8EHthUjWhq
-	eXbsQbiKaTMzzxINEGhdRGV6kxUMHQC3JRU4HllT/wKPKEGh6wjc8uWXSB5rIwZV
-	8bQCQnu3sOx5FaN7RuzMTJlwrnpQV1JMd0o8YYcjZGApsmHLpHBY42+wlStQt9c3
-	mtYdxg==
-Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn2ryg9vj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:31:22 +0000 (GMT)
-Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f17b5dea10so92430e0c.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:31:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797593482; x=1798198282; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6uLLxCIxChZSNezhDBj1R9D0FNGC5OKggVAKAxALfvs=;
-        b=hhTSbJKQfRSpVkpFi1+YZVbrjtTWRZsdEYowyC6SeoRHhvsZaWOUKPLjQbM4gy4ken
-         cOFFGNgovy6JEz55k3amaHY3w4SjdIsBzdNHX1tFIC+3rwC0Rr9SABN1vcF5DzGAYQaj
-         EpWQj2nyApK6KdVsYhJBEvSjR9aQOpqb2lrk/VJDMF6AlRokQhi0Fhrwxl12w9fOZnA4
-         MVknc7JmDVl8/B2iX32YpDSgZEH8/nFT4baWYnZ0QIbR6wtTpumT8L2ArNUE+pQqEGwJ
-         FabXS9wM5m/kaBAdgJiOBrzMdetgcffxsePzIHkZOiQFHU3z/i49z/evXA7FHE5M5kQ7
-         xMuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797593482; x=1798198282;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6uLLxCIxChZSNezhDBj1R9D0FNGC5OKggVAKAxALfvs=;
-        b=gmI51i33HsZ1ujAZpBaIag8BegE/uxY531ofugP84z2dfr0BWmKWfqCgsIOPmKXQi2
-         JWmdAwhinzXrZq1cOyVgdVMcg5tzxeTAAhopT8c9h3MB/H6IJfZYSXckVo7vyUv0onLo
-         T3mIDEQel2d4V7Kb2mIJeq0b7OXvrEuk9Th/08vVuMcYDQ42lDKjJczCaXnGhvyJKbPY
-         9GFjxw+uzaOiE2jhxy/VYg4pHNd/jgJWUb7p5AQ88BdGCpKRNx6tUXm+gxV2sW340xvc
-         0310HLUAeOSXYkfDyUW7lc+7ZLSSe65Vk5nlEDw/Gq9OJdMPwzt6d9ySW2+Qhsb4/5vP
-         vDLw==
-X-Forwarded-Encrypted: i=1; AL+hErFsFeVA0XO6FH4I6GIPclF8fyrb/0FMYBMFjTHrvi7hxQ6bb91DmMfkca5Q06B4VPn3VXB3cI/fDxYf6uI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlGj45OWvEKi57k4agcV3tGI0uwwYi/iMBtGy7Xut69IfPTexU
-	4OXSgMsmBLUoLEOszB+5uebv+izesFczfhgY9HcjpL16bPmIwt6L4Iyb1iTvoCPnGtlkNqzL9MC
-	0O2VIoghJbqb4wAsTT9UUWGpyDOXFPcqDILID+/IqmXYC/oTWkCl0yaQzxctSU5CPkAE=
-X-Gm-Gg: AZFdTZfOd4XOFNdSEDBK8l4oX8i38JCmIjZhQeA+Ai+PAOYEtDzXxm8o84Z73dSiPK6
-	8JC+6xSmCawXtHCtGwnQpbB6MJWhnrnDjM/xXzQQa8Eh0O9MabxJGcGiCExOWlFd70zzIQ06duQ
-	Z/S8fS+ElVcPJq31XUdB/p03LYFKDlfeYvfcFKvnbCS/tXLKQCfro2SMSXGowD7tP2tsITHqDar
-	90/bF7N32AynhJ77oWIQAgu7o0nhPks/R7ft0iQpgAfyoRbWkCWlVi3/sXcUR9cdZULTzCG9ur/
-	GLakzw7GGWnNY9BN5r3W3QFr0WTRSAjD4rzVByuBXyTfZFN7stPD/zeHimQhdByt3y/ZspOFJ9Q
-	rhJpaQmCyW6r99u9iekTk2eWib4vBmyZuv/UHbSGyVIw2KTIFQpgh9MDFrZx4inMGNSFsRiuYgc
-	oxiQYkyA==
-X-Received: by 2002:a05:6122:e004:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1bfb8ed05mr2633570e0c.5.1797593481723;
-        Fri, 18 Dec 2026 03:31:21 -0800 (PST)
-X-Received: by 2002:a05:6122:e004:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1bfb8ed05mr2633550e0c.5.1797593481165;
-        Fri, 18 Dec 2026 03:31:21 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e90815sm256837766b.17.2026.12.18.03.31.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 03:31:20 -0800 (PST)
-Message-ID: <d7945d4c-650f-4e99-bd18-86f0dc7b3fe7@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 12:31:18 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=p4I+pSAd
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iZoM171xoWjYk4PgneiuomIfmrO7oAhOuJITVpmkj6Gfq7cy71VoW0wBlQ55VgFYK0ILztV1C205hvWfLh+23czRGAK/vleg/CwiXeSwRQw4qPa4nei5An3m6WWGcM6WJuFz+NDeEUwRBJ+KHTCVgqbdvigwZUnY7ndvEz/tW+rP2zqAW9vxI7ko11q8V2f9ZUVz/PeciQ2Oo2vph9i2BMclj1C0KWLxqfB8zJuLthHl9batbiieDP7DFILmAt/yUmYp5B/8j/9a0RomGnAv09jxhIt9FSJPtn9qV/L8D4SRMHLvwREP7BP7eK+hAEtgF26ih4tGoTCMfGev2XZ+/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bajSCc5GFMZ/xkn/4tAAjZMm9ZO+XWGYmx+f4W6qXjY=;
+ b=FfF8TMYSnxFixWGaDBs7Na00lr1fHfyw9bswUZ1GWkWqG3xUy86IeXj99Np4i62u2mUqfr487QIIX6jmeXtT9mSZroi12lq6XPIDr95cQkXCC7IEDMjxX048o7F9jD0SNiwdfwQvxnFcDP3LTUs3jUcQ4EHxxv3Ei8WEIFlbGaJjgb1hIPPCnWxg+M06bAdtSyD9+9k3Y/AtW7urS+U/NMuB8mCEBgKDwJZvF0pD+wHYheT3nJTRBPN1/fQ4OFWCHqdGJ48gyKFT3I1fTndA0mRRdZBsYltH7YJLRZ8I4BxWe/sLzpo8S0kCUr8tqMoVUVHDPG/OSgSjYLtqMQjGsg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bajSCc5GFMZ/xkn/4tAAjZMm9ZO+XWGYmx+f4W6qXjY=;
+ b=p4I+pSAdNOJ9bKdkdb4PsPFdfPVAoFIMlqGrg5vIOPERBSulGcIrAc4ltSbWj9UXQ7xvqy7VVVGZjIeSwRGgfF8kzpss8xOoOzYwJAHcHOAMD8uL3ITQKviNWnekaSwPddl+X9wXjpNtGbrh6C0qpIzoWPXzpLRuUZBE9Kdn96A=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15) by OS3PR01MB7238.jpnprd01.prod.outlook.com
+ (2603:1096:604:11f::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
+ 2026 11:31:30 +0000
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 11:31:30 +0000
+From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+To: tomm.merciai@gmail.com,
+	prabhakar.mahadev-lad.rj@bp.renesas.com
+Cc: linux-renesas-soc@vger.kernel.org,
+	biju.das.jz@bp.renesas.com,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v11 00/13] drm: renesas: rz-du: Add RZ/G3E support
+Date: Fri, 18 Dec 2026 12:30:14 +0100
+Message-ID: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+X-Mailer: git-send-email 2.54.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: PAZP264CA0240.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:238::15) To OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,69 +110,253 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/11] media: iris: add SC7180 support
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Philipp Zabel <p.zabel@pengutronix.de>,
-        Robert Ijtsma <robertijtsma@gmail.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261218-iris-sc7180-v1-0-2600d5dd35b2@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261218-iris-sc7180-v1-0-2600d5dd35b2@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 7IsvgDbT8NwAwjhP9uxfcafPNvDudbgl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfX9aJSi1UUp210
- Y2Y7HyN8+J9hmzxthSJztUJFDoc0SVJ+ZPfg/R1RfkQEVBm438eataYSrsW1egfeCBS186ytfZT
- HOY1JnKw2jhohyt13GOVNO8yuHL45kgfozdw6O0rCRLrJyj48CNMWWSQC+gtrOSgAhbO1F+CxQV
- C6xY5U4OTcQr+JNaD4jdSqGP1gibUhcZCD4xN6b7Em69dViIuhWpl4+nVSgbGZs4bVOtuK6MKeP
- TfchENlyXB4k4a667JQrHaqVPY9cl4ONUEnMvFycYi46rYmXoVRrDkZp2PmDqj333bDw8DGcos4
- JC5YgXB9TUNym5X+NEXC7v9ZtvebFcqCPRKlNTUv4i5bhslsjh1p9WE+yxXdsqPQr7udtXQlpMD
- 1NK885CaXed1mPsDID9Y5OUst+eIp3Th+wVqUtFeIqySRqrAeK/vBiDwwvM+EBDQeu2tYtK3cg6
- n6wlmZyEa1o29EU2r1Q==
-X-Proofpoint-ORIG-GUID: 7IsvgDbT8NwAwjhP9uxfcafPNvDudbgl
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfXzn3hnWZvAgh/
- JVQrDcFbRutYW2Zh9IebnUqnjdaBrXiKpkJT6yjH6ETLdvgj5Em+oYJqAhAme89XE5yzcTowchw
- J5e27pOt3bDf8ex7wNDZSamLyQgeTCg=
-X-Authority-Analysis: v=2.4 cv=B+EsQ+tM c=1 sm=1 tr=0 ts=6b25198a cx=c_pps
- a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=ZWXULbhTZP1F6FOqTKIA:9 a=QEXdDO2ut3YA:10 a=tNoRWFLymzeba-QzToBc:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 phishscore=0 lowpriorityscore=0 impostorscore=0
- spamscore=0 clxscore=1015 priorityscore=1501 adultscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180045
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|OS3PR01MB7238:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5cb68b89-f81e-4d0a-1870-08df5cfa75fb
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|376014|52116014|366016|23010399003|11063799006|5023799004|10067099003|260925022911599003|260925021911599003|260925021311599003|261009223027099003|56012099006|3023799007|261022075727099003|261021123027099003|261021121427099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261102123227099003|6133799003|18002099003|38350700014;
+X-Microsoft-Antispam-Message-Info:
+	JbdVxwdx/tKs+hLnH3imAkk2gXPwyMIH5cyqqtIfD/l4KX/DVX+GxHsXjUsgYGTYZWRq4gCfUq6J8qgO/hKosBATC3YPay6IRQMfGUn//CfBEBSlB4tF5ih4+Zv5H06WtELIC57oT08ILfw1uWdQZU2nPVoe2v/kzqylIODDZZqtw7YKreAL8RKQRBNdtmp28uQ9daNeYMK9zB1a3lfY3eb5YPZiqIu8U8hiQQb4GdD+23WxVdqV6eIp6ybBh3Dk5m2srJe7ouOrM+VJOiojNkrd2k8eNbU238oX661n+8YPx09Nw8vhzZTyXjUIKV/R4TmG3YS3m3+l0m04++DC0UQOr1T7kfraQ4Jwk9VJ+KzdjYgvSnQrlg3FpC0GrL8TjmCOUMCG/kOFbi2UhLaOETXyHYxGdPnQWJySVP3a6TSEwdLaPTa6jIzue7BBt/u0wLSCa1E9NWBCLg8unDHMlpk9/MO0zV8bbZRpF1j7GcaMuoljJEsTj1d6wTztrOj8mIxNSRVs+yuJ38X0+wRtVbv1n8XX4jkVQCSaVrhv5kf31DMGzlAIaDC4qI0UsjpQdyRoajja2VZPaWUg8uh/wKO9MxaaL5/O9Ul2WYbCIKJM+6ZI/g1tJkVhFQxmhL1mlmdp/LrqpgjcA4L/M4gdRSaDlgD6N7DcB/nsMJM0MpA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(52116014)(366016)(23010399003)(11063799006)(5023799004)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261009223027099003)(56012099006)(3023799007)(261022075727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261102123227099003)(6133799003)(18002099003)(38350700014);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?wajumpz2JgDMxAxgtb2xsMbu244Bzr/yW3Y0SRQwBKhq1dA1OaMHdNddHdCH?=
+ =?us-ascii?Q?aLxzVgtnQQm0N6bQ8iEZY56DJgU6lqMTF2nsEOhFBlycq64lNBQKXN2f0YNa?=
+ =?us-ascii?Q?WhlJdWTGJ6/2D7HtU/mvo/+zyfNMkTMfjdYjO6azgaZVf6jC1v8mNmTVFuP/?=
+ =?us-ascii?Q?G0zSmLv7Sf81WjqErq9oA2biSkJ8AYKVEX5k0rLGcbKSAXsXpi2K10apbBr8?=
+ =?us-ascii?Q?s8PMKiXCu4tRyhjGomyPj5k4Q5YRppaniNH8Y2FC7cKk3PX7r2eVrItIYbM1?=
+ =?us-ascii?Q?bnzOUrKK5IqCY87eWaHGeMNJDPt2MwJiiXKa3zr0xWaxD6UfjqhjjL3yUITf?=
+ =?us-ascii?Q?sFb7tI3gxXEl94QT+E370bAFlU165fwyvHJNSgleAiXTYmiBWII1CiA5N3EC?=
+ =?us-ascii?Q?xWRW1UBxS3sVYN41mIZBKWylgk8X6Ei5PXmjJqdOOXeaYwmmKPy0ZYk+JxTz?=
+ =?us-ascii?Q?7oS+8gTHkvuHw3e3UnQQBhFGGRATKMFHtyta0t7duWa+hj7QtwGjx9w3VLeR?=
+ =?us-ascii?Q?R3vlT4LUaLsoR2BsB8cDzJROzoYcWgOKxmt/aKwoZ2ISJhvwk2ly8GWguHrY?=
+ =?us-ascii?Q?ty6tEzxfWKVauN1vHmUuBJaA1roxLtwSvLO4FkU9w1SDLHoHhcX+TyeZwrqq?=
+ =?us-ascii?Q?2ty7jKqq7LzzDyupPtWGWf1BLNnHIhe902JDnh4di/Kin557G0pQFe+Mps5c?=
+ =?us-ascii?Q?At4JbvL+tu53wCvtXFMphLvWwp2JIvM5E8jmjZljgJRGbnwfWOe/YPlFqhG9?=
+ =?us-ascii?Q?5xYHEiaIHE2Qmsv8h+UDmXiqDKV/55RlyYLvWDnQ+NkSX+4rLoCA7TQUcBzr?=
+ =?us-ascii?Q?YTcTzjR4TEAck0EGXz/fhOK64uY5XuD5a3Z6ASm+Mqzf9vb9468GW6wKb0ud?=
+ =?us-ascii?Q?cW8Jy+0hZnEB6++kgts8luXFkGPW0LrgZ9YRBLx+KZUTq4rMWeOkQCSaKul7?=
+ =?us-ascii?Q?lQ2YGErtxz+pIJ63fGKLIo+UMR4IkYEv/9tmN1B5q8zrDPF2YdXp0NRpjCIM?=
+ =?us-ascii?Q?dapTN8YXDYtX4nl8Fhbt+LmnyOAshipv8sKiprBs/3GkgrweUwUvurilmqXr?=
+ =?us-ascii?Q?jg8WqL/iz8pfDwApfWdfLOHv18QS+3D0wIOvzgoBkY3IXr9miCeAYie/FAE0?=
+ =?us-ascii?Q?Z7T8oL8tLOGVKTVebG99CDD1E/Bped/MO9aH+cv0t5a6VPksH1k0qBHhRqNP?=
+ =?us-ascii?Q?BdIkXefevK7EvCanFO+P+6gpcyOiVob2I1yBNBmd6ULNGbYwxVgMSSOnzFzj?=
+ =?us-ascii?Q?wAkoCnFo2cArR8IzHvQ3fjV6ZADBWNsYRtsnYSdHQQ2xMdYjV+znOe7NG5Ck?=
+ =?us-ascii?Q?8Dh6EYsO6ZSHIJMCYdfZkzyTkls26pRG2vbM1xa8rAPm4g9LDev/snhN8I33?=
+ =?us-ascii?Q?R+qyqVExO7x5BL8sFQghnUyE9tAOzlHznV1QCz4K4nFY44aQ9milhtO7vHCx?=
+ =?us-ascii?Q?teH9Da5GDXjbeqq7ujRM1XDDgv5M81OjT63J3zauKMRanjf9+py8hUbO+eqL?=
+ =?us-ascii?Q?ea8MYxWTLa8PK2JlEfeRGGyZdBO+razRKcjRPRJurC9boNBJlxz7htKg29mR?=
+ =?us-ascii?Q?1gDVDkvQY73ltPPs5R/e8G3YS8WjRyaWLyAD5r6PqzD3SBOlx8/ipB9oQjat?=
+ =?us-ascii?Q?7WgvhSpI1r8ux8VN9glXnPsSpfh83dujMFJfbfOQsferKA6aneE9VDlkJnSh?=
+ =?us-ascii?Q?Skjx21KenO6WSWSO6GUsksuEgDkICwDWYaODbQjuQu6wytWic8OoHYFcUCTT?=
+ =?us-ascii?Q?7lcEJki91bD3DMkiUzX2c28Eny89YXDa6xzQpfmrRMQqvorkzAsK?=
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5cb68b89-f81e-4d0a-1870-08df5cfa75fb
+X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 11:31:30.2151
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dDhOczwrU1m69pnGDiq9cbHFrE2exr9G5sqakIgIkMauMXyI5NV2t2Lsm2zUgubsvsDaTravTSfs63iXOzhUS5m6XKdxco3EcUpxpyY4Fs2sC+P7NCL7SxugnSjBi0Hj
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB7238
 
-On 12/18/26 12:26 PM, Dmitry Baryshkov wrote:
-> The SC7180 (and QCS615, which uses it as a fallback) video core is an
-> AR50, so far handled by the venus driver. Add it to iris: VPU ops for
-> the AR50 register layout, platform data for the HFI 4xx firmware
-> (qcom/venus-5.4/venus.mbn), and booting that firmware without TrustZone,
-> which the trogdor Chromebooks need. Venus stops probing these devices
-> when iris is enabled.
+Dear All,
 
-[...]
+This patch series adds DU/DRM support for the 2 Display Units (DUs) interface
+found on the Renesas RZ/G3E SoC.
 
-> On SDM845 (RB3, with the DNM patches) the series was tested with both
-> the venus-5.2 firmware (VIDEO.VE.5.2-00023) and a venus-5.4 one
-> (VIDEO.VE.5.4-00064), which the RB3 boots fine. v4l2-compliance passes
-> on both the decoder and the encoder with either firmware:
+RZ/G3E SoC has 2 LCD controller (LCDC0 and LCDC1), both are composed
+of Frame Compression Processor (FCPVD), Video Signal Processor (VSPD),
+and Display Unit (DU).
 
-If that's any useful, my sdm845 phone uses 5.2:
+LCDC0 is connected to LVDS (single or dual channel) and DSI.
+LCDC1 is connected to LVDS (single ch), DSI, and GPIO (Parallel I/F).
 
-QC_IMAGE_VERSION_STRING=VIDEO.VE.5.2-00051-PROD-1
+RZ/G3E has two DU instances, described as separate DT nodes. To expose
+them as a single DRM device (one CRTC per DU, as R-Car DU does), the
+driver uses the component framework without a virtual master node.
 
-Konrad
+The first available DU instance is the master and creates the DRM
+device, the others bind to it as components. If only one DU instance
+is available, it creates the DRM device directly at probe time, as on
+single-DU SoCs, which are unaffected.
+
+This avoids adding a virtual master node "display-subsystem" node to the DT.
+
+Kind regards,
+Tommaso
+
+v10->v11:
+ - PATCH 01/13: Moved to the top of the series and added Fixes tag.
+ - PATCH 02/13: New patch.
+ - PATCH 04/13: Replaces "drm: renesas: rz-du: vsp: Keep the planes in the
+   VSP". Keep rzg2l_du_vsp_get_drm_plane() and match the VSP as well as
+   the plane index.
+ - PATCH 05/13: Renamed rzg2l_du_encoder.dev to rcdu and kept the
+   initialization order of rcdu->dev and rcdu->info in probe.
+ - PATCH 06/13: Documented the drm_vblank_init() move in the commit body.
+ - PATCH 07/13: Use rcdu->index instead of renc->dev->index.
+ - PATCH 08/13: Improved comments. Use rcdu->index.
+ - PATCH 09/13: Allocate rzg2l_du_device only with the DRM device and map
+   the registers in rzg2l_du_instance_init(). Store the DRM device as
+   driver data. Reworked commit body.
+ - PATCH 10/13: Adapted to the changes in PATCH 09/13.
+ - PATCH 11/13: Dropped is_master from rzg2l_du_device. Added
+   rzg2l_du_is_master() to find the master from DT on probe and remove.
+ - Improved cover letter.
+
+v9->v10:
+ - Rebased on top of next-20261112 + [1].
+ - Dropped the "renesas,r9a09g047-display-subsystem" virtual node and its
+   bindings. The first available DU instance now acts as component master
+   and creates the DRM device.
+ - PATCH 01/12: Collected KKozlowski tag.
+ - PATCH 03/12: Rebased on top of [1]. Kept rzg2l_du_device as platform
+   drvdata.
+ - PATCH 05/12: Dropped rzg2l_du_modeset_init(), call the helpers from probe.
+ - PATCH 08/12, 09/12, 10/12: New patches.
+ - PATCH 11/12: Dropped rzg2l_du_subsystem.c and the separate DU instance
+   platform driver. Reworked commit body.
+ - PATCH 12/12: Removed display-subsystem node and du*_ports labels.
+ - Improved cover letter.
+
+v8->v9:
+ - Rebased on top of next-20261022
+ - PATCH 1/10: Step back to v5 -> 2 du model du0 and du1. + added refusal of
+   port3 for others SoCs and adjusted order and ports description.
+   v5: https://lore.kernel.org/all/ca022fdbba5236c36e0cb3095db4c31e8e0cb1b8.1770996493.git.tommaso.merciai.xr@bp.renesas.com/
+ - PATCH 3/10: Dropped the vsp_pipe bounds check in rzg2l_du_crtc_create() and the
+   now unused num_planes field, aligning with rcar_du_crtc_create().
+ - PATCH 9/10: Added newly architetture support creating an ad hoc component
+   driver for RZ/G3E display subsystem that embed the 2 du instances
+   into single drm device.
+ - PATCH 10/10: Split du into du0 and du1 node and added newly
+   display_subsystem node.
+ - Improved cover letter.
+
+v7->v8:
+ - Rebased on top of next-20260827 + [1].
+ - Improved cover letter.
+ - Modelled using ports/port instead of port/ep.
+ - PATCH 01/9: Add RZ/G3E support on top of [1] using R-Car like architecture,
+   improved commit msg and commit body.
+ - PATCH 08/9: Use R-Car like architecture for RZ/G3E and added
+   mode_clock_min, mode_clock_max for parallel output, improved commit msg
+   and commit body.
+
+v6->v7:
+ - Rebased on top of next-20260605
+ - Splitted the original series into smaller chunks for easy review and easy
+   merging. The original series is available here:
+   http://lore.kernel.org/all/cover.1775636898.git.tommaso.merciai.xr@bp.renesas.com/
+ - PATCH 01/13: Collected LPinchart tag. Removed wrong fixes tag.
+ - PATCH 02/13: Rebased on top of [1]. Use single DRM device aggregating
+   both DU instances (1 DU dt node), modelling single port for each DU0,
+   DU1 and multiple endpoints for outputs.
+ - PATCH 12/13: Removed feature flag usage, rebased on top of T2H/N2H LCDC series [1]
+   Reworked commit body as now outputs routing is based on endpoint id
+   instead of port number. Fixed rzg2l_du_r9a09g047_info instead of
+   rzg2l_du_r9a09g047_du_info.
+   Added bump of RZG2L_DU_MAX_CRTCS and RZG2L_DU_MAX_VSPS to 2.
+
+v5->v6:
+ - Rebased on top of next-20260406
+ - PATCH 1: Fixed rzv2h_cpg_plldsi_smux_clk_register() removed u8 width, mask
+   variables and replaced with direct use of smux.width and clk_div_mask(smux.width).
+ - PATCH 9: New patch.
+ - PATCH 10: Extend patternProperties from "^port@[0-1]$" to "^port@[0-3]$" and
+   explicitly disable port@2 and port@3 for existing SoCs that do not expose
+   them. Reworked ports numbering + improved/fixed ports descriptions in the
+   bindings documentation. Improved commit body.
+ - PATCH 15: Aligned ports numbering with the bindings changes.
+ - PATCH 20: Update ports numbering accordingly to the latest DT bindings.
+
+v4->v5:
+ - Rebased on top of next-20260211
+ - PATCH 9: Dropped renesas,id property.
+ - PATCH 10: Collected tag.
+ - PATCH 14: Fixed RG2L_DU_FEATURE_SMUX2_DSI_CLK to RZG2L_DU_FEATURE_SMUX2_DSI_CLK
+             Added features field documentation.
+ - PATCH 19: Rename du0_out_dsi0 into du0_out_dsi.
+             Rename du1_out_dsi0 into du1_out_dsi.
+             Drop renesas,id entry from DU nodes.
+ - PATCH 20: Use DU0 -> DSI instead of DU1 -> DSI.
+
+v3->v4:
+ - Rebased on top of next-20260130
+ - PATCH 1: Fixed build error: https://lore.kernel.org/oe-kbuild-all/202601311423.gWtJuxiU-lkp@intel.com/
+
+v2->v3:
+ - PATCH 1: Added missing defines for duty num/den.
+
+v1->v2:
+ - Rebased on top of next-20260129.
+ - PATCH 1: Added rzv2h_cpg_plldsi_smux_{get,set}_duty_cycle clock
+   operations to allow the DRM driver to query and configure the
+   appropriate clock path based on the required output duty cycle.
+   Updated commit message accordingly.
+ - PATCH 2-5: Collected tags.
+ - PATCH 6: Moved clk_ids to match enum order.
+ - PATCH 7: Collected GUytterhoeven tag. Fixed "dsi_0_vclk2" position
+   to match order.
+ - PATCH 8: Collected GUytterhoeven tag.
+ - PATCH 9: Use single compatible string instead of multiple compatible
+   strings for the two DU instances, leveraging a 'renesas,id' property
+   to differentiate between DU0 and DU1. Updated commit message.
+ - PATCH 10: Removed oneOf from clocks property, which is not sufficient
+   to differentiate between RZ/G3E, RZ/V2H(P) and RZ/G2L. Use the already
+   existing vclk instead of vclk1 for RZ/G3E DSI bindings. Updated allOf.
+ - PATCH 14: Instead of using clk-provider API to select the right parent
+   clock, just set the correct duty cycle based on the output. Updated
+   commit message accordingly.
+ - PATCH 15-16: Collected tags.
+ - PATCH 17: Squashed fcpvd0 and fcpvd1 patches into a single patch.
+   Collected tags.
+ - PATCH 18: Squashed vspd0 and vspd1 patches into a single patch.
+   Collected tags.
+ - PATCH 19: Reworked DU nodes to use single compatible. Use vclk instead
+   of vclk1 for DSI Node and set to the right position.
+ - PATCH 20: Fixed: dsi, du and adv7535 are part of the R9A09G047E57
+   SMARC SoM board then add entries in the rzg3e-smarc-som.dtsi instead
+   of using the r9a09g047e57-smarc-du1-adv7535.dtsi.
+
+Tommaso Merciai (13):
+  drm: renesas: rz-du: Count all registered encoders for the possible
+    clones
+  drm: renesas: rz-du: vsp: Fix error path of
+    rzg2l_du_vsp_get_drm_plane()
+  dt-bindings: display: renesas,rzg2l-du: Add support for RZ/G3E SoC
+  drm: renesas: rz-du: vsp: Match the VSP when looking up the primary
+    plane
+  drm: renesas: rz-du: Reference the DRM device by pointer
+  drm: renesas: rz-du: Split the mode setting initialization
+  drm: renesas: rz-du: Make the CRTC index relative to the DRM device
+  drm: renesas: rz-du: Share the encoder of an output driven by several
+    DUs
+  drm: renesas: rz-du: Separate the DU instance from the DRM device
+  drm: renesas: rz-du: Move the DRM device initialization to helpers
+  drm: renesas: rz-du: Support several DU instances in one DRM device
+  drm: renesas: rz-du: Add RZ/G3E (R9A09G047) DU support
+  arm64: dts: renesas: r9a09g047: Add DU{0,1} nodes
+
+ .../bindings/display/renesas,rzg2l-du.yaml    |  28 +-
+ arch/arm64/boot/dts/renesas/r9a09g047.dtsi    |  74 +++++
+ drivers/gpu/drm/renesas/rz-du/rzg2l_du_crtc.c |   2 +-
+ drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c  | 296 ++++++++++++++----
+ drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h  |  12 +-
+ .../gpu/drm/renesas/rz-du/rzg2l_du_encoder.c  |  24 +-
+ .../gpu/drm/renesas/rz-du/rzg2l_du_encoder.h  |   1 +
+ drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c  |  44 ++-
+ drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.h  |   4 +-
+ drivers/gpu/drm/renesas/rz-du/rzg2l_du_vsp.c  |  15 +-
+ 10 files changed, 410 insertions(+), 90 deletions(-)
+
+-- 
+2.54.0
+
