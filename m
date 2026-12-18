@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576845;
-	b=luNORavl/PDuDPDNC4d2BXlHc6VKVGtVXGCQtkpKZbuBPwOexG2eOI5r2tRNr+1OjczY
-	 B+2LffMaaqgu85yqArMlPvWPCpQPq49tW9PWiE0WRErrpVX0mHvgPLxvnKjYZBaoSVZxz
-	 9vLmYMRO0YD+0emf9Ym8d6J+p3cr8s3o8f2zF7D3smW//L4bpLI2ha3tpxPPLsd8Ud56q
-	 +YShpoGBYLDpOlvIQDqydf4uMmqWNXx6z4ON8/8MtQXenIc4d/fyZIm4A+I86NxLtqXFy
-	 nVX8qz6JWh5G6j3YOQuJMl3rlGVxtCK6Ay9lP9wBznF9wOsQ+Bt38kV5to+wKFhBY0w==
+	t=1797576891;
+	b=XGwGUCbFSALl8sK8DY4DuWD9ZglM/tKK/q3uSOGsbHoB4CuwaC0VtFBnQHWOvjtwIwS8
+	 /jfHz3/JPQKpnUfZKfaqSO0PoCGl4P+U6LwbejK7TsXhIVDHAcZ5+ng3A6BD1DEOwqqB7
+	 T8TYylF2R0n3o/zMxjlCK7Dd1gmnTXG1WvF+1lIdc0M3WruffdoLlPH+prGbtWf4JX6br
+	 S5G4H7zArHfAVABGxa7NO6Di0k4zUw1QQwEvVw4oYyI7JngnxwpuaQGKCHN6WThCUuKx3
+	 3+0ngzXOERM9xiH7Ryld+Pt0pm8cLQodFD6oMTF0Ju7h0so2AXQ8BJTRX5yTap2UH9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576891;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zFTp+CPMsIss6lTPNvAHkLML9VuhGC2onUBQUKaAvGk=;
-	b=KOW4maeWwV25uS/8fqFI0hQYZ0e5Pxbu1lodLOx1jSCUsCtAWF0DKRnjfaizV6p5qQ04
-	 P/d7amm/BCnp2NoJV9CDTXfEO4HTaVhw+3aU2DBmAnBUsDPhjIZIgXvEY3oGDP+qKPLm+
-	 L5cuKwOEFDAMRt3YrnV8AWvHuoSZfIzi+kye6ou4Si7ZqgM9r8EwdTb/H/lwfmiibbyMQ
-	 4bDjLTjgb1KFqhV8bGpqh5alEjcF7gcuMygP2Uc79G1SCDt9ZkBWvFxKRIPlrv6+rwbOW
-	 x1O9iyoiAcAK9Ge2knkrBB/AcK+yRgQRtMN2j9p6mlLnYRs7xvJYx0xAkZDoU1U5xOw==
+	bh=Pz/5mNNt1sjabV+5gcsefC/+OTN8JGyDrZwpt498N7w=;
+	b=k9cXdfWh8/gIgF3ZStXHX7tHdAInxysgyqelTaP9TXHLoNhultlY1byA5MfGd3P6r/5P
+	 ggNkWDXb74iDB5kbZVuFuRNen0tKMFdBBhnuYVIAnUpSPp4xIsXDj70c0ufjF2vaC0XrH
+	 mpb6HtLQZ47Qd+TSNACyPRHU7/o3D1DknKY4QiW9SgBOIpfv1vf0FKzxPYgPmJD1VKW/a
+	 dR+GesQ5Z4t1/lKHJW/Jg0hlWlYCJdZaLDkwkUrDSoML6DqFtu81FyhN/wZKCCxP+yu9f
+	 jlC+sDx9F6jAGMbajreQ9knXxN4PnZFOM5EGu6Q3c6PlS38sxPVpAb48oJ9LgWH6Zpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W1nCM3/3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBQvClCR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F91C606A32D;
-	Fri, 18 Dec 2026 06:54:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A6CB606A32E;
+	Fri, 18 Dec 2026 06:54:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1nCM3/3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6F71F000D9;
-	Fri, 18 Dec 2026 06:54:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBQvClCR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AD8A1F000DA;
+	Fri, 18 Dec 2026 06:54:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797576845;
-	bh=zFTp+CPMsIss6lTPNvAHkLML9VuhGC2onUBQUKaAvGk=;
+	s=k20260515; t=1797576890;
+	bh=Pz/5mNNt1sjabV+5gcsefC/+OTN8JGyDrZwpt498N7w=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=W1nCM3/3KtgbayjBPfIBDtMXNBDVipZoamBV2iA97xMK1C7NwJqtBO4w9ODK2xFsN
-	 RFeQQXdO6NBDd+OjWlwGHyCsnhxiZWeFX53FCB6pbwT2EAdTI4Wd1stYK5hby54NDs
-	 CcTf8lfSyknJ511Yw6RSrJXRV1bpKhse/4qOY9261U/2UPGq6sliOSe3qsyTmn3mdV
-	 wGDupae/6uAVlBJcVX92z7m7nuSjrBwqxE9WaSGrzB7uxRltdMxdcyAx834cwnaYsN
-	 or2+/8OFiw2AM8+ClBlnaI+ugVgL1uuhRu229PAcLIz7PmhxLRqaoqj4FHYE21z0FP
-	 aoApIcEUe3l9w==
-Date: Fri, 18 Dec 2026 07:54:01 +0100
+	b=DBQvClCRhWsP54jKW4rfWRhms5W+9wy0ULHweCmpxyKjuO310UduTF8mixY1e8Sq2
+	 PjDy79jhxRnwP8b8dBsvAVienTZiqSCY8B6bAKSRVmdXWtQ4CUVMlroTl2Mo5YYmJn
+	 L8bBJmlzQtHXjoQipRBdfUcMMbKzRyDTZo2vC9uv9YJJpUNZt3tUVDLzNOtRj7neHP
+	 OjCq77FUEoIHSZXpW2q6KZs3gXyVbSLqovaB772ncPA0GCHwIXAhbXyFnxCuuxMh4u
+	 2MAgs6Jnv71ksYqQJ8lEw81sSi3zv7yHaKz3QmrxvgZn4w4e6kkhRtGfDW+m2ClYNg
+	 M+LYnG4p9bULA==
+Date: Fri, 18 Dec 2026 07:54:47 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jiaxin Yu <jiaxin.yu@mediatek.com>, 
-	Shane Chien <shane.chien@mediatek.com>, Chen-Yu Tsai <wenst@chromium.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	bui duc phuc <phucduc.bui@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
-	David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>
-Subject: Re: [PATCH v3 07/16] ASoC: dt-bindings: nxp,tfa9865: Add TFA9873 and
- TFA9874
-Message-ID: <20261218-spectacular-dove-of-refinement-8c8e19@quoll>
+Cc: Mark Brown <broonie@kernel.org>, devicetree@vger.kernel.org, 
+	Shane Chien <shane.chien@mediatek.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Chen-Yu Tsai <wenst@chromium.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Stephan Gerhold <stephan@gerhold.net>, linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+	bui duc phuc <phucduc.bui@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-mediatek@lists.infradead.org, 
+	Rob Herring <robh@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Takashi Iwai <tiwai@suse.com>, phone-devel@vger.kernel.org, 
+	Jiaxin Yu <jiaxin.yu@mediatek.com>, linux-sound@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>, 
+	Jaroslav Kysela <perex@perex.cz>
+Subject: Re: [PATCH v3 05/16] ASoC: dt-bindings: Add MediaTek MT6983 AFE
+Message-ID: <20261218-terrific-effective-reindeer-e076ad@quoll>
 References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
- <20261217-aries-audio-v3-7-d756b6ec56c3@yahoo.com>
+ <20261217-aries-audio-v3-5-d756b6ec56c3@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,37 +68,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217-aries-audio-v3-7-d756b6ec56c3@yahoo.com>
+In-Reply-To: <20261217-aries-audio-v3-5-d756b6ec56c3@yahoo.com>
 
-On Thu, Dec 17, 2026 at 02:30:16AM +0530, Venkat Yadlapati wrote:
->  description:
-> -  The TFA9865 is a mono class-D speaker amplifier with an integrated boost
-> -  converter and voltage/current sensing. It is controlled over I2C and
-> -  receives audio over I2S/TDM.
-> +  The TFA9865, TFA9873 and TFA9874 are mono class-D speaker amplifiers with
-> +  an integrated boost converter and voltage/current sensing, and no on-chip
-> +  DSP. They are controlled over I2C and receive audio over I2S/TDM. The
-> +  board specific settings of the TFA9873 and TFA9874 come from an NXP
-> +  container file.
->  
->  allOf:
->    - $ref: dai-common.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: nxp,tfa9865
-> +    then:
-> +      properties:
-> +        firmware-name: false
 
-Please move entire allOf to the bottom, before
-additional/unevaluatedProperties.
-
-With this fixed:
+On Thu, 17 Dec 2026 02:30:14 +0530, Venkat Yadlapati wrote:
+> The AFE of the MT6983 (Dimensity 9000) is close to the MT8192 one, but
+> it has no audiosys reset, its bus DCM isn't controlled in infracfg, it
+> has no infracfg audio clocks, and it has an audio SRAM for its capture
+> buffers.
+> 
+> Its clock list is the MT8192 one without the two infracfg clocks in the
+> middle of it (aud_infra_clk and aud_infra_26m_clk), so describe it in
+> its own schema rather than as a variant of the MT8192 one. The clock
+> names are kept from MT8192, as the AFE driver is shared with it. The
+> audio SRAM is referenced with the generic sram property.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  .../bindings/sound/mediatek,mt6983-audio.yaml      | 288 +++++++++++++++++++++
+>  1 file changed, 288 insertions(+)
+> 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
