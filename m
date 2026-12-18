@@ -1,109 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611174;
-	b=HMzpv2+YpGgih6PaRLJ2Z2DO6h6ICrNS6ZzIx7Kq50ILedUmBP+fmnbNEJisWVl7+Mhi
-	 kR09lMV7ng/qtp+pGvIxxXiEYd6WK5Q6g0sPE3PM9KYd/EvYhzsk0jTIWtB7S7K28xtqe
-	 mb/2QDBEpfLD2JTrcvKNhPxUQvXJiek0Cx+ExWegDfII0Npfg8zW6jv0lm5Z0BMVvI2qe
-	 8lQMWe2+TUDukT/pfMshEfeTI7NnNuUwsAP6gZW4acysbMrp+pVVpmSl60R2PGl3QSvMG
-	 LWcU5OZVo+Bj3m6dSxd6K5KePNA2HKK8ZLOPraWsNQa5MSa9cYXnPkUqpURFadmi2OA==
+	t=1797611191;
+	b=KZ0PjLiBAFJd2/uO9s7/w7Z0l6L7hZad6vS1T+nFeeBVmtqsQXBfD/edYEBwMCTU6OKc
+	 k2sWkFjsCrdS3hZ12u4GqjLKO8xxkxHSXjmHuQFi3UloLMo9BFmwlhS/mJPv1PdVjUPWL
+	 ccJEHm/SceVA86HEAPzY4NvyVWODz9xwl/xqfl2EVAg14WOTBWwlJz8NrZdbMw2+b5Jkl
+	 ir+/99cxaO89FipHoqQi6yPNvZoLnHA/ZM9vXIfBavMdj6epabl9/om1Pr3NeJV65X1ti
+	 EqvwpiLyatO1Il2yepvAZ8tg/LeSGO1t/kebLTZQytce9IO4HUeG5nZfACAsII28sUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611174;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UaknXzyRgWK9mSUoAF9j+HngEq6GFjVjxP7KzIammDQ=;
-	b=Djvws1FQvXeC4rSkVMkLgXi1OIAHZ1zCyre/5Q3lBETJnSQ3IYRplCjRqy5Y311EKJ28
-	 kK4mrLba8q1zCW1gkHnAxQ1EqcdE6pEA8oFVP0RLuBJPc6PlGW7xDCOMs2TGAKjp2bpFX
-	 m/6E2sYAEXf0ooK5HAX8mKE0v+EuMcABf1wfLi94FHd0e2bBw2dEpOB5g4qDnmv/RAkDx
-	 SB1kQ1eHLFZtdq6evG1mDTWartgADsV+tTADum+ZIEBkL5g2l5WsrYf8dwSgG5Bt4Njw/
-	 eR9+JcXekMQI0JYuw0UZAQ8SxrRZaroq+CPzKWF2FyNUnQwFPuveRjhNOsP/xs73/eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611191;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=B49xyXpvVevqsZLdFQaENZ7oYXackv9G5tB3J8MLFkE=;
+	b=VQagwh5XdZfmaVATJbyG8y6I9Cyn654pmksJdP5i6jVIGQ/rOLlAaS1tfqZEUtTuE0kn
+	 t0COs3IV4XJ+BxF4Efq0VurNE8dDrSwyOMcxi2O6jpaR9Dqe9XToktlfrOzaG85+0Hdnd
+	 199XNPWHczPF7h0aQtfzWTd0+leIixkdfpmjvOaXgaCBZf+U5TZjBbdQ8m/3h4OOBnKMQ
+	 bE8IiEGcW2Kpd6fIQK0eZwN54rNmx/PH8CzcuSddbHyMvC+rKsWCVsGhP1cEHKBVYmM9q
+	 Ixuh7j7hoMdMeTzRZ+BX5jzYhnNyuqh70panqVJ7gMWvzFsOFGmFWxvSUyrDNFT3vnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hTMPfcdQ;
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04BF606A6A6
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:26:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D04BF606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Lg6E1c6r;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84AD1606A33B;
+	Fri, 18 Dec 2026 16:26:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84AD1606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hTMPfcdQ
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3bca49451cdso11470361fa.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:26:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797611166; x=1798215966; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UaknXzyRgWK9mSUoAF9j+HngEq6GFjVjxP7KzIammDQ=;
-        b=hTMPfcdQXssaB7r6eofvBa+isSJTL+iYc/Ds3kwTKfNAlp9AWjpDJ2J9OlyrtGmwXI
-         8U4+5N8W/LroiLHc7QsOX7mLcOZmcGJI58kDfOzTPWv6QtQaDO85nh9ga2r2r3L96wy0
-         WrpHQcX2jIpoE9lBdPdGUV02y/HS5x+mxU8bNdLmO7MMfzqF4RyStBCi7dPriXVPJ/Xn
-         3MhQfmDGy8sDz1MyFQ4Mezi62pvFXWcaHJmrVo9nXTTtwv/sWU4H41CXZOQKBHPBIfUA
-         SRnci0GA8lsvqN4cktuaAgH9b0x9A3gfuvju76lKXDsS+B1N++rKW3+Ukw1Iqy5TvQ+t
-         56Ow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797611166; x=1798215966;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UaknXzyRgWK9mSUoAF9j+HngEq6GFjVjxP7KzIammDQ=;
-        b=mxhT/9jfylc8jtjGUbMFtk06TCLESavsTylIQdsxV/0oGTZ6YXrFGd+jN5CcI7eK/7
-         GRw4ZiiDXpR/roIhZC1sYjCpc7gI31maDonKaZwjZi1rkHeTS37m7MBXkdifYOGXj0X4
-         loY9S9DNsvJApXC2WP5cqAI9i3mzIO7Zm1RhEoWMHgUikjSxCI7Kiop9tVbN6iJD0IYj
-         IraVMeAW0+Vs85q+aVNF7dv7npXr1aLU7AjiayOBc/n2elpLpdZyJdf3xkL8d8Nc36jQ
-         vD5De2YjYBghF76ajJpdU/HhcLKZO+hMtqc/vq2ZdDk2T44l8+4wFIiAnLNyWRY0HdxR
-         v0EQ==
-X-Forwarded-Encrypted: i=1; AL+hErH1B8V0tCQERv18bPzwVt6/sPm4y3ITnCKNhMoxY+8YFpO9yMKZt0lfvJZrbLrgDFjrekJArI7sXcFftfM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEH1i4/J87xHXt1lfZcSIpFNTH4Xk9j+xoDWprhIIrD4yBm8QWO
-	2/i5TYrF/TE7F9378WXhIYzuqAvtPtDEbxFiUFVYxYsKvRs5fJnhYyuG
-X-Gm-Gg: AZFdTZdLmAdou6BJu8sIvysGSBX7OYE/FSsVI0DuFtjKUTmdYbLETGcfhKYzCvFS5hX
-	m6DFOayHGCgti7M0e3sJl7c1Z4GLJsMTIDorfW++4ymtndeORrr0va2u1ZswYONWgm1Esi5sNkq
-	fo2eNRusywct01LjbaS5hohOOxUr2Q4ccWaRqjNYpAhK6zCOTblG7wgJHwczb1Jk94Nzjz66HTj
-	ycLTQGxUyTx8f0hgUQfEOHYKrASRBmZnpjAliOgX4JfUTC6qaIcXAO6UYgyrmb3VhkUQK0+nPRT
-	Q/09qlk29r7HRyn/FEGpYN4NEr7iV+usHYMXx/dz4NjCGJFdqDDRDYP++4RSJpdHnQcBPDdHdtE
-	M/rqDNVzkjSWaSD1LN2KP1oGMFwObS2sZFMWJgKVgLxgYxJAtxgdUuk0u9W/w3PrFhiBwHIxIVZ
-	rJzwV2Pr/OOaKTlmXBmBs94R0AJXc/RM+6xUg5Wiyyl4jWrtxK+4yga+YkGCwOizTmS+8MiM91B
-	8XYD2PUEUvZamW+rqI63A6gQqy9um183pXDQY6CGaaFDdZ1td6qSJLXz5oLRMWN6BEeWruBdcpZ
-	np2Y9nKdhjrYnIskoyj8AQtvOIEAVvmMfLa6v1zi2e1qL5V0jGpK4kdxatVcSzoUG7wzbbob6cF
-	W+0xBsWOJH2lLoj6MFVNsyqTkGm5B5Ho=
-X-Received: by 2002:a05:651c:3135:b0:3ac:a2b0:ac56 with SMTP id 38308e7fff4ca-3bcdf897114mr8122541fa.29.1797611166042;
-        Fri, 18 Dec 2026 08:26:06 -0800 (PST)
-Received: from xeon ([188.163.112.69])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bb82c1183bsm12371331fa.24.2026.12.18.08.26.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:26:05 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v12 12/13] dt-bindings: display: tegra: Document 8-bit CPU parallel interface
-Date: Fri, 18 Dec 2026 18:25:06 +0200
-Message-ID: <20261218162507.144870-13-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218162507.144870-1-clamor95@gmail.com>
-References: <20261218162507.144870-1-clamor95@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Lg6E1c6r
+Received: from [192.168.1.200] (unknown [182.70.187.165])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 67CF320B716D;
+	Fri, 18 Dec 2026 08:26:20 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 67CF320B716D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797611184;
+	bh=B49xyXpvVevqsZLdFQaENZ7oYXackv9G5tB3J8MLFkE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Lg6E1c6rIHjKr8j3qeeMWtfF/4Vq/JRrB+JjaCCFjnJMASSbSYK6M1I3o9J3x6rlJ
+	 X9uIjdxWOcPKO7vGWSXFydEo8WSoOK513Z9ofUnfR1HlCnumOlaVRfKOGyc3bv2a4b
+	 jDVjGIyuqZi3COm8qba7lXDv/fyME1xbRkal1tT0=
+Message-ID: <93b9f942-2d5b-414b-82ed-973cbebce681@linux.microsoft.com>
+Date: Fri, 18 Dec 2026 21:56:17 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,155 +53,243 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 1/2] hv_netvsc: delete the NAPIs of the channels a
+ lower count drops
+To: Julius Bairaktaris <julius@bairaktaris.de>, netdev@vger.kernel.org,
+ linux-hyperv@vger.kernel.org
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ ernis@linux.microsoft.com, stephen@networkplumber.org,
+ linux-kernel@vger.kernel.org
+References: <20261218155018.993217-1-julius@bairaktaris.de>
+ <20261218155018.993217-2-julius@bairaktaris.de>
+Content-Language: en-US
+From: Aditya Garg <gargaditya@linux.microsoft.com>
+In-Reply-To: <20261218155018.993217-2-julius@bairaktaris.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Document 8-bit CPU parallel MIPI DBI Type B interface provided by
-Tegra20/30 SoCs display controller.
+On 18-12-2026 21:20, Julius Bairaktaris wrote:
+> rndis_filter_device_add() adds a NAPI for every channel it asks the host
+> for and fills the RSS indirection table for that count. The count is
+> lowered afterwards in three places, and none of them deletes the NAPIs
+> above the new count:
+> 
+> - rndis_set_subchannel() takes the number of sub channels the host
+>    granted, which can be lower than the number requested;
+> - netvsc_detach() sets it to 1 when it cancels a pending subchan_work;
+> - the fallback in netvsc_attach() sets it to 1.
+> 
+> netvsc_device_remove() deletes only num_chn NAPIs, so the others stay on
+> the napi_list of the net_device after the netvsc_device that holds them
+> is freed. The next netif_napi_add() for the device walks that list.
+> 
+> When the host grants fewer sub channels, the indirection table also keeps
+> entries for queues that do not exist, and rndis_set_subchannel() sends it
+> to the host.
+> 
+> Add netvsc_drop_channels(), which lowers num_chn and deletes the NAPIs
+> above the new count, and use it wherever num_chn is lowered, so that
+> num_chn is the number of NAPIs added on every path. Fill the indirection
+> table in rndis_set_subchannel() once the count is final; until then it
+> is all zeros, which points every entry at the primary channel.
+> 
+> Fixes: 8195b1396ec8 ("hv_netvsc: fix deadlock on hotplug")
+> Fixes: 3ffe64f1a641 ("hv_netvsc: split sub-channel setup into async and sync")
+> Fixes: 7b2ee50c0cd5 ("hv_netvsc: common detach logic")
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> ---
+> v2: new (Sashiko on v1: NAPIs above the granted count never deleted).
+> 
+>   drivers/net/hyperv/hyperv_net.h   |  1 +
+>   drivers/net/hyperv/netvsc.c       | 26 +++++++++++++++++++++-----
+>   drivers/net/hyperv/netvsc_drv.c   |  4 ++--
+>   drivers/net/hyperv/rndis_filter.c | 19 ++++++++++---------
+>   4 files changed, 34 insertions(+), 16 deletions(-)
+> 
+> diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
+> index 4841367fdab2f..c6033c4a8fb64 100644
+> --- a/drivers/net/hyperv/hyperv_net.h
+> +++ b/drivers/net/hyperv/hyperv_net.h
+> @@ -226,6 +226,7 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+>   					const struct netvsc_device_info *info);
+>   int netvsc_alloc_recv_comp_ring(struct netvsc_device *net_device, u32 q_idx);
+>   void netvsc_device_remove(struct hv_device *device);
+> +void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn);
+>   int netvsc_send(struct net_device *net,
+>   		struct hv_netvsc_packet *packet,
+>   		struct rndis_message *rndis_msg,
+> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+> index fc6548b16c91e..a9d7afce4a753 100644
+> --- a/drivers/net/hyperv/netvsc.c
+> +++ b/drivers/net/hyperv/netvsc.c
+> @@ -93,6 +93,25 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
+>   	return 0;
+>   }
+>   
+> +/**
+> + * netvsc_drop_channels - lower the channel count of a netvsc device
+> + * @nvdev: the netvsc device
+> + * @num_chn: the new channel count, at most @nvdev->num_chn
+> + *
+> + * rndis_filter_device_add() added a NAPI for every channel it asked the host
+> + * for, and netvsc_device_remove() deletes only num_chn of them, so delete the
+> + * NAPIs of the channels dropped here. They must not be enabled.
+> + */
+> +void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn)
+> +{
+> +	u32 i;
+> +
+> +	for (i = num_chn; i < nvdev->num_chn; i++)
+> +		netif_napi_del(&nvdev->chan_table[i].napi);
+> +
+> +	nvdev->num_chn = num_chn;
+> +}
+> +
+>   /* Worker to setup sub channels on initial setup
+>    * Initial hotplug event occurs in softirq context
+>    * and can't wait for channels.
+> @@ -102,7 +121,7 @@ static void netvsc_subchan_work(struct work_struct *w)
+>   	struct netvsc_device *nvdev =
+>   		container_of(w, struct netvsc_device, subchan_work);
+>   	struct rndis_device *rdev;
+> -	int i, ret;
+> +	int ret;
+>   
+>   	/* Avoid deadlock with device removal already under RTNL */
+>   	if (!rtnl_trylock()) {
+> @@ -117,11 +136,8 @@ static void netvsc_subchan_work(struct work_struct *w)
+>   			netif_device_attach(rdev->ndev);
+>   		} else {
+>   			/* fallback to only primary channel */
+> -			for (i = 1; i < nvdev->num_chn; i++)
+> -				netif_napi_del(&nvdev->chan_table[i].napi);
+> -
+> +			netvsc_drop_channels(nvdev, 1);
+>   			nvdev->max_chn = 1;
+> -			nvdev->num_chn = 1;
+>   		}
+>   	}
+>   
+> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
+> index 1d43c73fd73f1..beaa67c0c9194 100644
+> --- a/drivers/net/hyperv/netvsc_drv.c
+> +++ b/drivers/net/hyperv/netvsc_drv.c
+> @@ -985,7 +985,7 @@ static int netvsc_detach(struct net_device *ndev,
+>   
+>   	/* Don't try continuing to try and setup sub channels */
+>   	if (cancel_work_sync(&nvdev->subchan_work))
+> -		nvdev->num_chn = 1;
+> +		netvsc_drop_channels(nvdev, 1);
+>   
+>   	netvsc_xdp_set(ndev, NULL, NULL, nvdev);
+>   
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
- .../display/tegra/nvidia,tegra20-dbi.yaml     | 97 +++++++++++++++++++
- .../display/tegra/nvidia,tegra20-dc.yaml      | 15 +++
- 2 files changed, 112 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+Hi Julius, Thank you for the fix.
+I have two comments on this netvsc_detach() hunk.
 
-diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
-new file mode 100644
-index 0000000000000..e657c9eb3b744
---- /dev/null
-+++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
-@@ -0,0 +1,97 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/tegra/nvidia,tegra20-dbi.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Nvidia Tegra Display Controller based MIPI DBI Type B interface
-+
-+maintainers:
-+  - Svyatoslav Ryhel <clamor95@gmail.com>
-+
-+description: The display controller in Tegra20/30 SoCs features an
-+  8-bit SPI interface that closely resembles the MIPI DBI Type B
-+  protocol and is referred to as '8-bit CPU'. Each display controller
-+  provides two such interfaces, which can be used to send MIPI DCS
-+  commands to initialize and control the panel while image data is
-+  transmitted via 16/18/24-line RGB.
-+
-+properties:
-+  nvidia,interface:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description:
-+      Number of DBI interface used, 0 - primary, 1 - secondary. If
-+      property is not set, primary will be used.
-+    enum: [ 0, 1 ]
-+
-+  panel:
-+    type: object
-+    description: Node of supported panel driven by the bridge.
-+
-+  ports:
-+    $ref: /schemas/graph.yaml#/properties/ports
-+
-+    properties:
-+      port@0:
-+        $ref: /schemas/graph.yaml#/properties/port
-+        description: Video port for RGB input.
-+
-+      port@1:
-+        $ref: /schemas/graph.yaml#/properties/port
-+        description: Video port for DBI output (panel or connector).
-+
-+    required:
-+      - port@0
-+      - port@1
-+
-+required:
-+  - panel
-+  - ports
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    dbi {
-+        nvidia,interface = <0>;
-+
-+        panel {
-+            compatible = "hit,tx10d07vm0baa";
-+
-+            reset-gpios = <&gpio 175 GPIO_ACTIVE_LOW>;
-+
-+            avci-supply = <&vcc_2v8_lcd>;
-+            iovcc-supply = <&iovcc_1v8_lcd>;
-+
-+            backlight = <&backlight>;
-+
-+            port {
-+                panel_input: endpoint {
-+                    remote-endpoint = <&bridge_output>;
-+                };
-+            };
-+        };
-+
-+        ports {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            port@0 {
-+                reg = <0>;
-+
-+                endpoint {
-+                    remote-endpoint = <&dpi_output>;
-+                };
-+            };
-+
-+            port@1 {
-+                reg = <1>;
-+
-+                bridge_output: endpoint {
-+                    remote-endpoint = <&panel_input>;
-+                };
-+            };
-+        };
-+    };
-diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-index 77ed36ae881f8..f0609624e2fd9 100644
---- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-+++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-@@ -76,6 +76,9 @@ properties:
-     $ref: /schemas/types.yaml#/definitions/phandle-array
-     description: A list of phandles of outputs that this display controller can drive.
- 
-+  dbi:
-+    $ref: /schemas/display/tegra/nvidia,tegra20-dbi.yaml#
-+
-   rgb:
-     description: Each display controller node has a child node that represents the
-       RGB output associated with the controller.
-@@ -170,6 +173,18 @@ allOf:
-             - const: wind
-             - const: wint
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - nvidia,tegra114-dc
-+              - nvidia,tegra124-dc
-+              - nvidia,tegra210-dc
-+    then:
-+      properties:
-+        dbi: false
-+
- additionalProperties: false
- 
- required:
--- 
-2.53.0
+1) cancel_work_sync() can return false here. If netvsc_subchan_work()
+    is already running, it fails rtnl_trylock() because the caller of
+    netvsc_detach() holds RTNL, and if the cancel comes before its
+    schedule_work() requeue, that requeue is dropped and nothing was
+    pending. num_chn then stays at N with the sub channel NAPIs never
+    enabled. Since netvsc_device_add() points every chan_table[i].channel
+    at the primary channel, if the device is up,netvsc_wait_until_empty()
+    calls napi_synchronize() on their NAPIs and waits forever with RTNL
+    held.
+
+2) netvsc_xdp_set(ndev, NULL, ...) runs after num_chn is lowered to 1.
+    If an XDP program was attached while subchan_work was still pending,
+    netvsc_xdp_set() took num_chn - 1 extra references and installed it
+    on all N channels, but the detach puts it only once, so N-1
+    references leak.
+
+After cancel_work_sync() the worker is not running, and
+rndis_set_subchannel() and the fallbacks all leave open_chn >= num_chn,
+so open_chn < num_chn means sub channel setup never ran. Something like
+this covers both cases:
+
+	/* Don't try continuing to try and setup sub channels */
+	cancel_work_sync(&nvdev->subchan_work);
+
+	netvsc_xdp_set(ndev, NULL, NULL, nvdev);
+
+	/*
+	 * cancel_work_sync() returns false if the work was running but
+	 * failed rtnl_trylock(), so check whether the sub channels were
+	 * opened instead. Drop them after netvsc_xdp_set(), which puts
+	 * one program reference per channel.
+	 */
+	if (atomic_read(&nvdev->open_chn) < nvdev->num_chn) \
+		netvsc_drop_channels(nvdev, 1);
+
+Thanks,
+Aditya
+
+> @@ -1034,8 +1034,8 @@ static int netvsc_attach(struct net_device *ndev,
+>   
+>   		/* if unavailable, just proceed with one queue */
+>   		if (ret) {
+> +			netvsc_drop_channels(nvdev, 1);
+>   			nvdev->max_chn = 1;
+> -			nvdev->num_chn = 1;
+>   		}
+>   	}
+>   
+> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+> index 9622513275069..b42eaf44188c8 100644
+> --- a/drivers/net/hyperv/rndis_filter.c
+> +++ b/drivers/net/hyperv/rndis_filter.c
+> @@ -1290,6 +1290,7 @@ int rndis_set_subchannel(struct net_device *ndev,
+>   	struct net_device_context *ndev_ctx = netdev_priv(ndev);
+>   	struct hv_device *hv_dev = ndev_ctx->device_ctx;
+>   	struct rndis_device *rdev = nvdev->extension;
+> +	u32 num_subchn;
+>   	int i, ret;
+>   
+>   	ASSERT_RTNL();
+> @@ -1318,12 +1319,12 @@ int rndis_set_subchannel(struct net_device *ndev,
+>   	}
+>   
+>   	/* Check that number of allocated sub channel is within the expected range */
+> -	if (init_packet->msg.v5_msg.subchn_comp.num_subchannels > nvdev->num_chn - 1) {
+> +	num_subchn = init_packet->msg.v5_msg.subchn_comp.num_subchannels;
+> +	if (num_subchn > nvdev->num_chn - 1) {
+>   		netdev_err(ndev, "invalid number of allocated sub channel\n");
+>   		return -EINVAL;
+>   	}
+> -	nvdev->num_chn = 1 +
+> -		init_packet->msg.v5_msg.subchn_comp.num_subchannels;
+> +	netvsc_drop_channels(nvdev, 1 + num_subchn);
+>   
+>   	/* wait for all sub channels to open */
+>   	wait_event(nvdev->subchan_open,
+> @@ -1332,6 +1333,12 @@ int rndis_set_subchannel(struct net_device *ndev,
+>   	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
+>   		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
+>   
+> +	if (!netif_is_rxfh_configured(ndev)) {
+> +		for (i = 0; i < ndev_ctx->rx_table_sz; i++)
+> +			ndev_ctx->rx_table[i] =
+> +				ethtool_rxfh_indir_default(i, nvdev->num_chn);
+> +	}
+> +
+>   	/* ignore failures from setting rss parameters, still have channels */
+>   	if (dev_info)
+>   		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
+> @@ -1570,12 +1577,6 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
+>   	/* We will use the given number of channels if available. */
+>   	net_device->num_chn = min(net_device->max_chn, device_info->num_chn);
+>   
+> -	if (!netif_is_rxfh_configured(net)) {
+> -		for (i = 0; i < ndc->rx_table_sz; i++)
+> -			ndc->rx_table[i] = ethtool_rxfh_indir_default(
+> -						i, net_device->num_chn);
+> -	}
+> -
+>   	atomic_set(&net_device->open_chn, 1);
+>   	vmbus_set_sc_create_callback(dev->channel, netvsc_sc_open);
+>   
 
