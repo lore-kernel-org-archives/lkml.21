@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598712;
-	b=al6WrEgfHUU9KjMgtoJi2qOVJYfEVCZ7MWyoAe68cTAAuLy4l6yuZMQW9Ac8HcXSuPiN
-	 cZhUq535OyNbSjLlgDTaSRHvb75A1O/w2N/x6a59n5Dhc9J1plJdxS9ivP2NOUwp1gTWI
-	 yeznnB3KCv4kFWfS78ie2Uil7EWIg7da8hg4FmJIMVp+crytasd4i6GV8Ts+Lh+Ht7TRp
-	 IO47YjsxdcwrPe2OP4RlCRy/scyxvFzHCsD3ebu1HlNv+f54LL++qNIg8oi/Wj+ZYxJrM
-	 NN37dm6udpXqwGg+8JHjITr1wh763AZrC4l67DaIC7odTR1gYaD+JU9jq2BiR34s1UA==
+	t=1797598716;
+	b=FCUmvbpcY46Sa8/nXBc+h0a+xCjPOw1xwvhuFNiod96OlgGRA+CfLJne8p7/XYsC+6QL
+	 6wc5pdW5Rho3kfCLOLJI1LBIxTqMnfEonpAaxCWKUgpzjw19GTSPiDq+qRBjp3UGuUst3
+	 2YrAkK76LMHG0ZfuvSpfFaD2e9QjApUYBDhgjY/VW5AKkiCiOdjX6GzX1Wm0RUWF2TjjN
+	 GdRx+YJ2qh8B4NxXzEc2HbH0gZyZK1P4Av8bYzsS3mVekZpDNMKvi4eElxLFRX6E3Duq8
+	 I2joLe/odPtOBn7xLQN8DIfvAwK8rXxCmQy3uXa6rHSSVsfY5FzwYO3Mphlc/vBlo+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598716;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/+koXHcGUuzjf8dnt92N0PZnPJMYlRZhWGjMePKQeQk=;
-	b=W1k2HYhHloESoGTNmbJ20KXTo3FXSg/Wst2bd3BuBM5H8BvpZSe2M/Gt7gXaWCMJ7rKs
-	 1dLHuDqFg8+2+Gzt2c8yYwpV1VeQtkqdqkqJaKrSo1z4dfYSSLH2rNn90cp1CQ4qHN1ZO
-	 mKuYIdpkUWHHgLWmpQuAE6l2TxYmbx621CndA22vLWAIUaVJWiGOjibnRbwgs53LbBo3u
-	 IuyOpZVHh5BgAw/RWSEmYqbxADV23lMa7wSTjHmqbrMSVYVSQML5UWiFMKVFCFM6DezHn
-	 x4lZN95ryra4wAQ3YnO6v+JoCjRLwfvSC9Q+wSpm6Uul3CIU3Bqc/KsFt4dwp7lEidg==
+	bh=fmScAaugBbBbIrhQGgW+4OvA91p5uIXPYgvICJ6aICw=;
+	b=spyGaC48IrqF5ipTRgErfXIzx8gwwaOeo2JHalD8ObZ7mnMl1/jPuW9eeZ8vgCoyRwWC
+	 +F9Zmnlu5EZ8LA65PqocwtZjujRGjn/Bh/a4tXtmfFAtnsFHjUE4cuwT6XlSXNl02f3Kp
+	 QF317lYWdT40Vy+UapjjF/fWriAxZ8/4Q69qy1JCX/vymLhu47n2kfMYrHmT4w6E7NN8o
+	 knshlHLmQf5icYt6GgZ+wh/MKv9Q8anbI4YDMzMMwhKCZ2lfaUh2GfaE0XijW97pEx60N
+	 1F1z4RvsGUvJMPECGvypEYIfJUCIWTlnbRudViWLJrka21QKmHp2XR/75Z9IJv5xXYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaqSjIpE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CX3S6I2n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD9E60A3817;
-	Fri, 18 Dec 2026 12:58:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A452606A69C;
+	Fri, 18 Dec 2026 12:58:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaqSjIpE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E5101F00AC4;
-	Fri, 18 Dec 2026 12:58:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CX3S6I2n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620551F000E7;
+	Fri, 18 Dec 2026 12:58:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598712;
-	bh=/+koXHcGUuzjf8dnt92N0PZnPJMYlRZhWGjMePKQeQk=;
+	s=k20260515; t=1797598716;
+	bh=fmScAaugBbBbIrhQGgW+4OvA91p5uIXPYgvICJ6aICw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ZaqSjIpEi/nL2Uoq1R+CG5/4tUVRYtRxcKnlccCIHljJRL/9ez7GFxcWNYuA9fa9I
-	 NlvhQT8j+2141ggI0STctU/W7rTSs/W0uorxIbLLA6FqE7VPwypnl3Pcf2JsdYvnBw
-	 7TNHi33l1GOAiBX4CUyf12Au8G4rNf9aSnIYYy0m9C9t8zr/3qOp1na4cK1AbuYvCp
-	 xeYpy+QICtrVUTPBH6Rjbr9YkAFREJcyO+78sFFHAe/3PFi9rfaZOdCYFcDg3OGRO9
-	 qchWknlaWIn1W6vEvAhjgxTw8LpsSWbsr2eArrGNBz79vtikU0cdJlFTg9p3x1iHVs
-	 DErOzuns5Fy3A==
+	b=CX3S6I2nGp5V6M6Fy/7wIflI4U4S/a/ew8IDq6TFft32fLjrJ8cer9JwzsI8TRyEe
+	 mLfbVk/A04KEFxACjghcdpoFK2RXh6d3qM3STL16q6uRhucLd8W/fy+KV2vDn7nViV
+	 saMo0R10YpRnQOjgoyAkWc1R64d4ZYsrj1GKAD+uBiKU0hDdWQDp6xELg27tuRZFNP
+	 6wOwQYtAZ5DszBYMzDxQIGc3pM6bGro6evHyzYTsLA+rJQE+RMt7hm9Keqx4huiu3z
+	 hha9WDMxaXs/yUMDKmwvkvCBpU2Gi7JhoDAll1uTudEXB3mmZg69PSTvaOgyMqAk6A
+	 YErks8WmU3sUg==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 18 Dec 2026 07:58:12 -0500
-Subject: [PATCH v4 07/13] nfsd: don't requeue a callback that
- rpc_call_async() has released
+Date: Fri, 18 Dec 2026 07:58:16 -0500
+Subject: [PATCH v4 11/13] nfsd: recall a timestamp delegation before its
+ holder's plain time set
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-delegts-wt-v4-7-850eb03f1667@kernel.org>
+Message-Id: <20261218-delegts-wt-v4-11-850eb03f1667@kernel.org>
 References: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
 In-Reply-To: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -64,149 +64,246 @@ To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>,
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5570; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=aVB2ku2vSErLYLitNtBS4RXJRR3qdc66U8R8Xxr3OuY=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJS3uSvod/hjjYASfKa2u05ASM3DwOHWsOMXjH
- RPTFXdJtEGJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUt7gAKCRAADmhBGVaC
- FeBaD/9fnB5zyBp8H9+3r57NYSj6eiyZ3efM28xNfJuFgHwobrZsivpVfNr2p22KD7N06kMhjPV
- 8rxCL2etaXB4qAyuDTD9O5JyK3mTT5RvCsy5XqwSmGpylnSE+xIPATamk33eAd3lTr04Y1GelXv
- mMwUvdOrwQZS2cz2yyj4/lpW6QTuNfmtqgbsJy6DPTSXRwQKqhvCcyQC9zuXPxsTuZxcq4URnOh
- 6qeW8UqeXLMUIoHXV7JWAaON7ivDl8FuI68sHb4888zZVGmkxhZDbnh9Ez9gyad6Hhj0fGqDShB
- fqw2gXAyL1rPfY1LLgEShxN7bxvKVMfQvcE698P58Ehx1ItNpSSeNUxBL0BRwibiN8FlaA4Rqdc
- 0mzc8/hz3Tb8eECxCYSZaAm6S+kTZSnOeUgO7doM1DLnjkgIJNfqO8lCQNgGr63OUCRKPgkCxo0
- TUdKohD70eZv4zduZfBonYOSwm8AdnfntlYujbyTY++KN8D7UDe/TG0F1DXKBZXY92br3wRGzj6
- yPPBQACb1iQzWcLl4DtoqNPCjljE/C4exn1XISgrkgg1yR0qCalN/2mYLtHGFljWgQkdZvm5LtO
- WM0APPkjmfVzAeyVgcK+p2QL7YuzNh+7TkU05qTB1+bM4isIg+xV0XJ09dInukroeVsfDG/lisA
- wNJ7XZQh7SYgMVw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9756; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=Hvge6KJXJ4QK4Vk8zwK1M9WzA2q9cDJZrwJm6bw/UQI=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJS3vceCYSK1CQhSqlla26m9Mi5HlS/rcOWDF3
+ YRlSL1Um9iJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUt7wAKCRAADmhBGVaC
+ FWwsD/4jDWB7p7NkfXYrMcbzq1ZVb7TFJhmibLHiEpGaMHt8pXhG5EghqCv/EwZKbCmwtxf1fYI
+ Qr9nfszkOOG9u5XAmDxYwv+7CkMrQbh+g0ngVGNRs16Eqt9w/tjiDK4zys/KGiT/OUk6PO15+fK
+ +ATd3tnXbi70Ay48WhHVyUtTQ0SsT5wv4lB8j2sFV3pB8qnw5YokSzZA/USjy7HaVdKm6tIzVFs
+ McjbsAq14QYGPRGLmwR2o4dvQbVUTZ3prtHMKz3+b4Dtw1HzwZWncd82Xma9SM3PNb6kQO2ALtV
+ 30cgczdhofMPFlXIVVCYkKbSsrSioak1ysenZGY0ykCHTlAgBTcWE6X0yYsui4316R+Z70R/uWq
+ MkAKVXrDm/0T9wBpD/WBVqC6H4QMjKbsEQ8Gb4r3HdYWUBB7ExLqh3uLOpERm9cV7wYyJVvssW3
+ F1aMVumSWUZWMyItv+nOCQRD0a6/9BZuOh7JE+eBkY1Z8KLJv3NuS0aaWEKeyssByT2zDZGDdJC
+ xi4IdBJfCXd6poehDQulblyFyOG5uEq2P5Q8WEp9hyKd8KMS/QBE3WTY6oCVZ42cMMQb3Ug2E3E
+ 0e5qPkF3XSmtRkDzmGtch122L/TFlh2QGDaW+xDYob5AWS66kuv6rORts2Bh2xuHm//AC9UHF0Y
+ 44SojUV/XQZK+Bw==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-When rpc_call_async() fails, nfsd4_run_cb_work() sets
-NFSD4_CALLBACK_REQUEUE and queues the callback to run again. The only
-way rpc_call_async() can fail, though, is when rpc_new_task() can't
-allocate an rpc_task, and rpc_new_task() calls the ->rpc_release op
-before it returns. That allocation can really fail: in a workqueue
-worker it is made with __GFP_NORETRY, and the mempool fallback uses
-GFP_NOWAIT.
+A plain SETATTR of time_access or time_modify, by the holder of a
+timestamp delegation (e.g. root running touch -d on a file it doesn't
+own), can move a time back or forward. The Linux client takes the new
+time into its own copy only once it processes the reply, so a CB_GETATTR
+answered before that carries the older time. Holder times are vetted
+against the grant-time values, which the stale time is later than, so it
+is applied over the set and undoes it. A SETATTR of delegated times sent
+before the reply arrives does the same. NFSD can't tell when the holder
+has taken the reply: the backchannel has no order with the fore channel,
+and a SETATTR of delegated times can be on another slot.
 
-For a normal callback, ->rpc_release is nfsd4_cb_release(). It finds
-REQUEUE clear, so it destroys the callback: it releases the slot,
-clears NFSD4_CALLBACK_RUNNING and calls cb_ops->release(), which for
-most callbacks puts the reference that kept the owning object (such as
-the delegation) alive. nfsd4_run_cb_work() then queues the callback
-again anyway. It runs again without RUNNING and without that
-reference, which can be a use-after-free and a second ->release(), and
-because RUNNING is clear, a new callback of the same kind can start
-while the old one still runs. For the CB_NULL probe,
-nfsd4_cb_probe_release() puts the cl_cb_inflight count, and the
-requeued probe puts it again when it completes. The count is then off
-by one, so nfsd4_shutdown_callback() can stop waiting too early or
-wait forever.
+The holder's own SETATTR doesn't break its lease, since
+nfsd_breaker_owns_lease() lets it through. So recall the delegation from
+nfsd4_setattr() before the set, as a conflicting access would. The
+holder returns the delegation, sending its times with DELEGRETURN. As
+nfsd_setattr() does for another client's delegation, wait up to 30ms for
+the return, and then make the set, which applies with no delegation
+left. If the return doesn't come in time, return NFS4ERR_DELAY, and the
+holder retries the set once it has returned the delegation.
+cb_getattr_update_times() already drops CB_GETATTR times once the
+delegation is unhashed, and a SETATTR of delegated times sent after the
+return fails on its stateid. The recall sets fi_had_conflict, as any
+recall does, so no new delegation can be granted on the file before the
+retry. A set to the server's time is recalled the same way: a CB_GETATTR
+answered before it carries a time that the set replaced, which vetting
+can also accept.
 
-Add an NFSD4_CALLBACK_NO_TASK flag. nfsd4_run_cb_work() sets it before
-it calls rpc_call_async(), and the ->rpc_call_done ops clear it. A task
-that rpc_call_async() creates always runs ->rpc_call_done before
-->rpc_release, so NO_TASK is still set at release time only if no task
-was created. In that case nfsd4_cb_release() sets REQUEUE and queues
-the callback, which keeps RUNNING and the reference and skips
-->prepare on the next run, as the requeue was meant to do. Other
-completion and restart paths do not change, because ->rpc_call_done
-clears NO_TASK before it does anything else.
+Recall only once the checks nfsd_setattr() makes for the times pass, so
+that a set that would fail, such as an explicit time from a user who
+doesn't own the file, recalls nothing. Don't recall for a SETATTR that
+also sets delegated times: those need the delegation, so a retry after
+the return could never succeed. Once the recall has been sent, a retried
+SETATTR doesn't send another: dl_time is set, and the laundromat revokes
+the delegation if it isn't returned. Check for a lease on the file,
+without locking, before anything else, so that a plain time set on a
+file without one costs no more than before.
 
-The probe can't use the flag: RUNNING keeps every other callback to one
-instance at a time, but more than one probe can be in flight on
-cl_cb_null, and an older probe's release could take a newer one's flag.
-The probe's release does nothing but put the inflight count, though, so
-when rpc_call_async() fails for a probe, nfsd4_run_cb_work() sends it
-again with nfsd4_run_cb(), under a new count.
+The Linux client sends a plain time set while it holds a timestamp
+delegation only when the caller doesn't own the file. It applies an
+owner's set to its own copy of the times. So the cost of the recall, and
+of the DELAY retry when the return takes longer than the wait, falls
+mainly on root restoring other users' files, as tar or rsync -a do.
 
-Fixes: ff383e8f94402 ("nfsd: handle errors from rpc_call_async()")
+Fixes: 6ae30d6eb26b ("nfsd: add support for delegated timestamps")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfsd/nfs4callback.c | 35 +++++++++++++++++++++++++++++------
- fs/nfsd/state.h        |  1 +
- 2 files changed, 30 insertions(+), 6 deletions(-)
+ fs/nfsd/nfs4proc.c  | 40 +++++++++++++++++++++++++++++++
+ fs/nfsd/nfs4state.c | 69 ++++++++++++++++++++++++++++++++++++++++++++++++++---
+ fs/nfsd/state.h     |  2 ++
+ 3 files changed, 108 insertions(+), 3 deletions(-)
 
-diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
-index ac65ba4c4b7d..24e89c3c2c6a 100644
---- a/fs/nfsd/nfs4callback.c
-+++ b/fs/nfsd/nfs4callback.c
-@@ -1687,6 +1687,7 @@ static void nfsd4_cb_done(struct rpc_task *task, void *calldata)
- 	struct nfs4_client *clp = cb->cb_clp;
- 
- 	trace_nfsd_cb_rpc_done(clp);
-+	clear_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags);
- 
- 	if (!clp->cl_minorversion) {
- 		/*
-@@ -1735,6 +1736,9 @@ static void nfsd4_cb_release(void *calldata)
- 
- 	trace_nfsd_cb_rpc_release(cb->cb_clp);
- 
-+	/* No task was created, so ->prepare has run but nothing was sent */
-+	if (test_and_clear_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags))
-+		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
- 	if (test_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags))
- 		nfsd4_queue_cb(cb);
- 	else
-@@ -1859,7 +1863,7 @@ nfsd4_run_cb_work(struct work_struct *work)
- 		container_of(work, struct nfsd4_callback, cb_work);
- 	struct nfs4_client *clp = cb->cb_clp;
- 	struct rpc_clnt *clnt;
--	int flags, ret;
-+	int flags;
- 
- 	trace_nfsd_cb_start(clp);
- 
-@@ -1895,12 +1899,31 @@ nfsd4_run_cb_work(struct work_struct *work)
- 
- 	cb->cb_msg.rpc_cred = clp->cl_cb_cred;
- 	flags = clp->cl_minorversion ? RPC_TASK_NOCONNECT : RPC_TASK_SOFTCONN;
--	ret = rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
--			     cb->cb_ops ? &nfsd4_cb_ops : &nfsd4_cb_probe_ops, cb);
--	if (ret != 0) {
--		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
--		nfsd4_queue_cb(cb);
-+	/*
-+	 * rpc_call_async() fails only when it can't allocate an rpc_task,
-+	 * and it calls ->rpc_release before it returns.
-+	 *
-+	 * The probe's ->rpc_release only ends its inflight count, so send
-+	 * the probe again under a new one. More than one probe can be in
-+	 * flight on cl_cb_null, so it can't use NO_TASK: an older probe's
-+	 * release could take a newer probe's flag.
-+	 */
-+	if (!cb->cb_ops) {
-+		if (rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
-+				   &nfsd4_cb_probe_ops, cb))
-+			nfsd4_run_cb(cb);
-+		return;
- 	}
-+	/*
-+	 * Every task that is created runs ->rpc_call_done before
-+	 * ->rpc_release, and that clears NO_TASK. A release that still
-+	 * sees NO_TASK requeues the callback, so there's nothing left to
-+	 * do here when the call fails. RUNNING keeps a callback with ops
-+	 * to one instance at a time, so its flag is its own.
-+	 */
-+	set_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags);
-+	rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
-+		       &nfsd4_cb_ops, cb);
+diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
+index 67c2d50df319..286c29b6f86d 100644
+--- a/fs/nfsd/nfs4proc.c
++++ b/fs/nfsd/nfs4proc.c
+@@ -1429,6 +1429,27 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
+ 	return nfserrno(host_err);
  }
  
- void nfsd4_init_cb(struct nfsd4_callback *cb, struct nfs4_client *clp,
++/*
++ * Would nfsd_setattr() let the caller set the times in @valid? The same
++ * checks, made before a time set recalls the caller's own delegation, so
++ * that a set that will fail doesn't recall it.
++ */
++static bool nfsd4_may_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
++				unsigned int valid)
++{
++	int accmode = NFSD_MAY_SATTR | NFSD_MAY_OWNER_OVERRIDE;
++
++	/* An explicit time takes ownership, as setattr_prepare() checks */
++	if (valid & (ATTR_ATIME_SET | ATTR_MTIME_SET)) {
++		if (!inode_owner_or_capable(&nop_mnt_idmap,
++					    d_inode(fhp->fh_dentry)))
++			return false;
++	} else {
++		accmode |= NFSD_MAY_WRITE;
++	}
++	return fh_verify(rqstp, fhp, 0, accmode) == nfs_ok;
++}
++
+ static __be32
+ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	      union nfsd4_op_u *u)
+@@ -1521,6 +1542,25 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 					   setattr->sa_acl, &attrs);
+ 		if (status)
+ 			goto out;
++		/*
++		 * A holder's copies of its delegated times stay stale until
++		 * it takes this reply, so have it return the delegation
++		 * before setting them. Not when the request also sets
++		 * delegated times: they need the delegation, so a retry
++		 * after the return could never succeed. As nfsd_setattr()
++		 * does for another client's delegation, wait briefly for
++		 * the return, so that a prompt holder needn't retry.
++		 */
++		if (!deleg_bits &&
++		    (setattr->sa_iattr.ia_valid & (ATTR_ATIME | ATTR_MTIME)) &&
++		    nfsd4_deleg_present(inode) &&
++		    nfsd4_may_set_times(rqstp, &cstate->current_fh,
++					setattr->sa_iattr.ia_valid) &&
++		    nfsd4_recall_own_deleg_times(cstate->clp, inode) &&
++		    !nfsd_wait_for_delegreturn(rqstp, inode)) {
++			status = nfserr_jukebox;
++			goto out;
++		}
+ 		save_no_wcc = cstate->current_fh.fh_no_wcc;
+ 		cstate->current_fh.fh_no_wcc = true;
+ 		status = nfsd_setattr(rqstp, &cstate->current_fh, &attrs, NULL);
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index 92c6e535a084..e3c22a6e01c9 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -1727,7 +1727,7 @@ unhash_delegation_locked(struct nfs4_delegation *dp, unsigned short statusmask)
+ 		atomic_inc(&dp->dl_stid.sc_client->cl_admin_revoked);
+ 
+ 	/* Ensure that deleg break won't try to requeue it */
+-	++dp->dl_time;
++	WRITE_ONCE(dp->dl_time, dp->dl_time + 1);
+ 	spin_lock(&fp->fi_lock);
+ 	list_del_init(&dp->dl_perclnt);
+ 	dp->dl_stid.sc_client->cl_deleg_count--;
+@@ -6559,7 +6559,13 @@ nfs4_share_conflict(struct svc_fh *current_fh, unsigned int deny_type)
+ 	return ret;
+ }
+ 
+-static bool nfsd4_deleg_present(const struct inode *inode)
++/**
++ * nfsd4_deleg_present - check without locking for leases on a file
++ * @inode: the file
++ *
++ * Return: true if @inode may have a lease, such as a delegation's.
++ */
++bool nfsd4_deleg_present(const struct inode *inode)
+ {
+ 	struct file_lock_context *ctx = locks_inode_context(inode);
+ 
+@@ -6665,7 +6671,7 @@ static bool nfsd4_cb_recall_prepare(struct nfsd4_callback *cb)
+ 	 */
+ 	spin_lock(&nn->deleg_lock);
+ 	if (delegation_hashed(dp) && dp->dl_time == 0) {
+-		dp->dl_time = ktime_get_boottime_seconds();
++		WRITE_ONCE(dp->dl_time, ktime_get_boottime_seconds());
+ 		list_add_tail(&dp->dl_recall_lru, &nn->del_recall_lru);
+ 	}
+ 	spin_unlock(&nn->deleg_lock);
+@@ -6799,6 +6805,63 @@ nfsd_break_deleg_cb(struct file_lease *fl)
+ 	return false;
+ }
+ 
++/**
++ * nfsd4_recall_own_deleg_times - recall a client's own timestamp delegation
++ * @clp: the client sending a plain SETATTR of time_access or time_modify
++ * @inode: the file whose times the SETATTR sets
++ *
++ * A plain time set, by the holder of a timestamp delegation (e.g. root
++ * running touch -d), can move a time back or forward. The holder takes
++ * the new time into its own copy only once it processes the reply, so its
++ * times from a CB_GETATTR answered before that, or from a SETATTR of
++ * delegated times sent before it, are older. Vetting against the
++ * grant-time values can accept them, and they would undo the set.
++ *
++ * The holder's own SETATTR doesn't break its lease, so recall the
++ * delegation here, as a conflicting access would. The caller waits
++ * briefly for the return and then makes the set, or returns
++ * NFS4ERR_DELAY, and the holder retries the set once it has returned the
++ * delegation. Its DELEGRETURN applies its times before the set, and once
++ * the delegation is unhashed, no holder time is applied. The caller must
++ * first check that the set is permitted, so that a request that would
++ * fail recalls nothing.
++ *
++ * Return: true if @clp holds a timestamp delegation on @inode, which is
++ * now being recalled.
++ */
++bool nfsd4_recall_own_deleg_times(struct nfs4_client *clp, struct inode *inode)
++{
++	struct file_lock_context *ctx = locks_inode_context(inode);
++	struct nfs4_delegation *dp;
++	struct file_lease *fl;
++	bool found = false;
++
++	if (!clp || !ctx)
++		return false;
++	spin_lock(&ctx->flc_lock);
++	for_each_file_lock(fl, &ctx->flc_lease) {
++		if (fl->fl_lmops != &nfsd_lease_mng_ops)
++			continue;
++		dp = fl->c.flc_owner;
++		if (dp->dl_stid.sc_client != clp ||
++		    !deleg_attrs_deleg(dp->dl_type))
++			continue;
++		/*
++		 * As __break_lease() does, under flc_lock. Once a recall has
++		 * been sent, dl_time is set and the laundromat revokes the
++		 * delegation if it isn't returned, so a retried SETATTR
++		 * needn't send another. Until then, as when the backchannel
++		 * was down, a retry sends it again.
++		 */
++		if (!READ_ONCE(dp->dl_time))
++			nfsd_break_deleg_cb(fl);
++		found = true;
++		break;
++	}
++	spin_unlock(&ctx->flc_lock);
++	return found;
++}
++
+ /**
+  * nfsd_breaker_owns_lease - Check if lease conflict was resolved
+  * @fl: Lock state to check
 diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 093be3223200..746ad0e1e740 100644
+index 07aec28a8b49..d33a2a9a58f1 100644
 --- a/fs/nfsd/state.h
 +++ b/fs/nfsd/state.h
-@@ -107,6 +107,7 @@ struct nfsd4_callback {
- #define NFSD4_CALLBACK_RUNNING		(0)
- #define NFSD4_CALLBACK_WAKE		(1)
- #define NFSD4_CALLBACK_REQUEUE		(2)
-+#define NFSD4_CALLBACK_NO_TASK		(3)
- 	unsigned long cb_flags;
- 	const struct nfsd4_callback_ops *cb_ops;
- 	struct work_struct cb_work;
+@@ -387,6 +387,8 @@ static inline bool deleg_attrs_deleg(u32 dl_type)
+ 
+ bool nfsd4_vet_deleg_time(struct timespec64 *cb, const struct timespec64 *orig,
+ 			  const struct timespec64 *now);
++bool nfsd4_deleg_present(const struct inode *inode);
++bool nfsd4_recall_own_deleg_times(struct nfs4_client *clp, struct inode *inode);
+ 
+ #define cb_to_delegation(cb) \
+ 	container_of(cb, struct nfs4_delegation, dl_recall)
 
 -- 
 2.56.1
