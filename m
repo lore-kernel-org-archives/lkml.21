@@ -1,71 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609418;
-	b=cb6fCH9lMFq7Wk0JcqxK9xdnJ0dS8fLhS6gRqR9KqfL4qQyEVZCCD4LdV7MPvglcXILw
-	 Ox+x2ev+jGwx1I4B6XF+mt4hTrtnFb5+SEAveMiD49Uha6tRFncVnrVdC9UeXRslFZa5u
-	 lklw8ZtUAqn4/yzMlnt4EjbHiTBwTstS9wmkIEj1AIY42B9hpA68w0PunxsP/ANGC5AoQ
-	 4ZwWsawATdZNKwJeUT2kY4SE6UxnKThFRFVkmZWeT+iUYfH7TGNxXGKRXN92cHmTSfY/4
-	 HQ57071OiRRcAQ6sMh3iFNFDrNmSV7Ij6tpVDMA+FPG9daaHryqGd3l3ZmrEtj/nHrw==
+	t=1797609419;
+	b=D5LSWj4ED5H9HfwGeAzfXeGTFjy2lo5mUPhpoLXQBXh019PZ5Mj4ecO8YRO5EgQpQ9u1
+	 P8VM9pFrbFCgopP9jBu0CHDU/52RDUz6KdNr9E55r57n20v8Ye5leBRQAx0nD5XDdschl
+	 ivak3p9zJh2MUK312mM+kUpt6qqlxIbat1b5+VhMeXaG1YQMT5U5q3iPjY94w4CeGnbA8
+	 z4pBt4kbtIoE79iGKh5/5os1MavS130iHBQVLkH95bRfyeugAPMamv/43+har5MsqpdRV
+	 czY7J4Qgg4+4FdNU7qnZYOPVo6WwrLDXELUeezknkhf5qziXTsIYxVndCVqqy1O8kkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609418;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=wdzUF2bvRQdH8h3rLxkiWXDBLcvW8p3S7ON8bWjD4Lo=;
-	b=Brhp6OFTES1Z7H40/CK9f44Mc81QyK6KsaNyz/F0p/ih4NpvnukKn7KHI/94051N6WVT
-	 lh2T9zP1gPXY4xdiJgtt+r0W+ulxUR6F69LQJnusNmrizkqLr8DLheg0MVPKk5b5Ic4y6
-	 7f4bblQYQPT5oRRhSXgk5RI2ZcZIeCF4SgOYoQCJAacwHAUFF7XHIYAPvuLR7E+6Bira6
-	 3Nxcvxz9Ja5sbszXfQpqqGIUL1cc1qPGKPeDLEOJvTelO6czZiiIfPlE+tkrba9sitSXd
-	 +K2j9GVDar3knvEfoRh2U0AUyaXZtCgBgaHa5Mi3f+mtllHLiRfvfB7En+hYKbcNdrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609419;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=DURD3Fjh7IU+dT5oAvRnFJvTwAGCCxkpvgNyj3/mb+8=;
+	b=duzTfeXiN1KwUZKBjnkr5TwMTMUHg4PCry9M0COS2RJnxPQ8z5icyq7OxIBTYJ3Jw29J
+	 fEktdkgWiEk0Mugfn1g336jum0UTYisFOpZJMGzFgT6sngQ5j2uchGZaJz9+S02wQmAvR
+	 xg1GFIrEMZnrDPmf5c0Iypx9pb+1itTYrnDIK4lsRPduzfA3HAGpgOwLYRJQSCohIS+5Y
+	 xLnm9AsxJNakfD8NffhVGrZKPepS6CybP9A4MKmtzFaIPd9QKR4vm8XdtvZJJd0kl1kfM
+	 gEfzZVfNgNBvpRRZPesThjeVqt6ARf2JC6rMlHIF480bHRhpUULt1lNZxe7LHL4PIdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=VOXoQ4bX;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HIMOmNM1;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E01606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:56:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E01606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF70A606A32D;
+	Fri, 18 Dec 2026 15:56:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF70A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=VOXoQ4bX
-Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
-	by cmsmtp with ESMTPS
-	id eXZ6xM8K4AR1ieaKBx4WZ7; Fri, 18 Dec 2026 15:56:51 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id eaKAxNCP52M28eaKBx98rK; Fri, 18 Dec 2026 15:56:51 +0000
-X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b2557c3
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=1XWaLZrsAAAA:8
- a=zvS-vDQw6cb3qTly-o8A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=wdzUF2bvRQdH8h3rLxkiWXDBLcvW8p3S7ON8bWjD4Lo=; b=VOXoQ4bXIcqL
-	B+nEMLZDikT3zEL5yo1dgCMO7HFqwumFEXTaEH4S6iOGIoonObCU8JO811ruKVWWFo1+m8nQ0kXIH
-	clJ391alLxJEKt39WwrjY7xXpgzlMoTtcPoqvSmN21oTv8E1rmTJgRBqSGDt5blDb8XTFOogbNV8L
-	3pPc1ZUSvgMdtDWoDW5dd4SF5mDWspXepCk1BPBs0ve/1l57G7kapy0AIO1KSUzetNnWqdZWC+zdS
-	afyAHGC1m0pcQXSvJ54wiQbl46kHexsUkDlDdJ3NhdYtrh64Xsr1UIyz0E/dDBa79EmbOXQB+8qMH
-	QPVcX5HbIBAgqz5KsHP9Kw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:59428)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xeaKA-00000000Jhj-2Ml3;
-	Fri, 18 Dec 2026 21:26:50 +0530
-Message-ID: <8b1669c5-e85d-414d-852f-17132ee6e7b0@roeck-us.net>
-Date: Fri, 18 Dec 2026 07:56:49 -0800
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HIMOmNM1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=DU
+	RD3Fjh7IU+dT5oAvRnFJvTwAGCCxkpvgNyj3/mb+8=; b=HIMOmNM1kFCXz0hJL+
+	nz5wmQBNaAtqEMpk3fEtAX7JFuBLF124PZnzMlBYaQViWg0rDROuBTu8H6PGdAdC
+	KaWWWG6YA7WceZI9TKMf/bxG3bROHFWNA+Qo9vX8Ky5jA+mkzlw7DckIzG+UHfIw
+	FUwKun9nHoCZy1pvXTlvX2qag=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDHq3VgVyVrShd1Mg--.28873S2;
+	Fri, 18 Dec 2026 23:55:13 +0800 (CST)
+From: Jinyu Tang <tjytimi@163.com>
+To: Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Andrew Jones <andrew.jones@oss.qualcomm.com>,
+	Yong-Xuan Wang <yongxuan.wang@sifive.com>,
+	Nutty Liu <nutty.liu@hotmail.com>,
+	Gong Shuai <gong.shuai@sanechips.com.cn>,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jinyu Tang <tjytimi@163.com>
+Subject: [PATCH] KVM: riscv: Preserve lower-level G-stage tables on huge-page mappings
+Date: Fri, 18 Dec 2026 23:55:07 +0800
+Message-ID: <20261218155507.1136314-1-tjytimi@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,213 +73,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] hwmon: (pmbus/core) Select page 0 before reading
- registers on probe
-To: Arthur Korn <akorn@google.com>
-Cc: =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1797575971.git.akorn@google.com>
- <a91e0e585c3162306a1f745c61643505100b8609.1797575972.git.akorn@google.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <a91e0e585c3162306a1f745c61643505100b8609.1797575972.git.akorn@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xeaKA-00000000Jhj-2Ml3
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:59428
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDdLp2FTFsGWO8zPdTUPKWqboyV+lfFrA08Aeg6TXNirJFJRrG/aud7868uj7HEEIwayaBH9FvPdgV8eWMn8/sJjfmFi3B3JXbifznX9mT8IFr3Yo4uS
- VDYQENZzoBUfdYNYjn3kAOO0Fp/TtsO00qGQgYVk2XJgaH4HAo9VY8Nf5S7r95yMQdfqDhHW7kuAjsyBz5G6FOiBXzll/13yonumxB2Qsn/KF4qUB5AJdA/S
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgDHq3VgVyVrShd1Mg--.28873S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXw4kCrW8Cw1xuF4fJrWxCrg_yoWrZr1xpF
+	srGFy5Crs5tFnakr1aq39rurySkws5W34UAry7Ca45ZrsxKFyvvws5WasFyFy5GrykXay2
+	vFZIqryDurWrtwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0ziYFAPUUUUU=
+X-CM-SenderInfo: xwm13xlpl6il2tof0z/xtbC8gESimslV2Gx5gAA3E
 
-Hi Arthur,
+RISC-V KVM can overwrite an existing G-stage table entry when installing
+a huge leaf mapping. If the target huge range already has lower-level
+page tables, kvm_riscv_gstage_set_pte() can replace the non-leaf entry
+with a leaf PTE, disconnecting and leaking the lower-level page tables.
 
-On 12/17/26 23:01, Arthur Korn wrote:
-> pmbus_do_probe() initializes data->currpage to -1 and calls
-> pmbus_init_common(), which reads PMBUS_CAPABILITY, PMBUS_STATUS_WORD (or
-> PMBUS_STATUS_BYTE), PMBUS_WRITE_PROTECT, and PMBUS_REVISION directly
-> before pmbus_set_page() is ever invoked.
-> 
-> Per PMBus Part II section 11.10, each page may offer the full range of
-> PMBus commands, and manufacturers may also use additional pages for
-> vendor-specific registers. If firmware or a previous driver leaves a
-> device on a non-zero or vendor-specific page (for example 0x80), those
-> initial probe reads can fail (causing probe to return -ENODEV) or latch
-> PMBUS_WRITE_PROTECTED chip-wide from an unexpected page. Several chip
-> drivers (such as bel-pfe and pxe1610) already work around this by
-> writing PMBUS_PAGE = 0 before calling pmbus_do_probe().
-> 
-> Extract PMBUS_CAPABILITY / PEC detection into pmbus_init_pec() (also
-> ignoring 0xff, which is invalid per PMBus Part II Table 7 and matches
-> the PMBUS_REVISION check) and call pmbus_set_page(client, 0, 0xff) when
-> info->pages is non-zero right after it, before reading status, write
-> protect, or revision registers. Running after PEC detection ensures
-> chips that require PEC on SMBus writes do not reject PMBUS_PAGE with a
-> packet error (which pmbus_clear_cml_fault() does not clear). If a bogus
-> non-0xff byte on the prior page falsely enabled I2C_CLIENT_PEC and
-> pmbus_set_page() fails with -EBADMSG on readback, clear I2C_CLIENT_PEC
-> and retry pmbus_set_page(). Once pmbus_set_page() actually selects
-> page 0 (data->currpage == 0), re-run pmbus_init_pec() if I2C_CLIENT_PEC
-> is still clear and PMBUS_NO_CAPABILITY is unset, in case
-> PMBUS_CAPABILITY was unavailable or returned a bogus byte on the prior
-> page.
-> 
-> Using pmbus_set_page() ensures that:
-> - single-page devices without PMBUS_FORCE_PAGE_CHANGE are not issued a
->    PMBUS_PAGE write (avoiding NACK or STATUS_CML invalid-command faults),
-> - devices with PMBUS_PAGE_VIRTUAL on page 0 are left untouched, and
-> - drivers that discover info->pages later in ->identify() (such as
->    generic pmbus, which enters with info->pages == 0) are unaffected.
-> 
-> Other errors from this initial pmbus_set_page() call are ignored so that
-> devices with WRITE_PROTECT set to PB_WP_ALL (0x80, which disables all
-> writes except WRITE_PROTECT per PMBus Part II section 11.1) can still
-> reach pmbus_init_wp(); data->currpage remains -1 on failure, and an
-> unresponsive device still fails the status register check below.
-> 
-> This patch and commit message were drafted with assistance from Gemini.
-> 
-> Signed-off-by: Arthur Korn <akorn@google.com>
-> ---
->   drivers/hwmon/pmbus/pmbus_core.c | 42 ++++++++++++++++++++++++++------
->   1 file changed, 35 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/hwmon/pmbus/pmbus_core.c b/drivers/hwmon/pmbus/pmbus_core.c
-> index b7f2f0183..4289f21cc 100644
-> --- a/drivers/hwmon/pmbus/pmbus_core.c
-> +++ b/drivers/hwmon/pmbus/pmbus_core.c
-> @@ -3033,6 +3033,19 @@ static void pmbus_init_wp(struct i2c_client *client, struct pmbus_data *data)
->   	}
->   }
->   
-> +static void pmbus_init_pec(struct i2c_client *client)
-> +{
-> +	int ret;
-> +
-> +	pmbus_wait(client);
-> +	ret = i2c_smbus_read_byte_data(client, PMBUS_CAPABILITY);
-> +	pmbus_update_ts(client, 0);
-> +
-> +	if (ret >= 0 && ret != 0xff && (ret & PB_CAPABILITY_ERROR_CHECK) &&
-> +	    i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_PEC))
-> +		client->flags |= I2C_CLIENT_PEC;
-> +}
+For THP-backed memory, transparent_hugepage_adjust() also rewrites the
+fault GPA to the PMD base. If a PMD mapping was split for dirty logging
+and dirty logging is later disabled, a fault above the PMD base looks up
+and updates the wrong 4K entry because aligning the GPA drops the 4K
+offset before the G-stage lookup. As a result, the faulting 4K entry can
+remain write-protected, causing the vCPU to repeatedly fault on the same
+instruction. Aligning the GPA there is unnecessary because
+kvm_riscv_gstage_map_page() already aligns out_map->addr to page_size.
 
-I understand the reasoning for the added ret != 0xff (though that should really
-be a separate patch), but ...
+Keep the original fault GPA in transparent_hugepage_adjust() and bound
+kvm_riscv_gstage_map_page() to the level reached by
+kvm_riscv_gstage_get_leaf(), advancing hpa to the sub-page offset. For a
+1G range this tries 2M at an empty PMD entry before falling back to 4K
+where a PTE table is already present.
 
-> +
->   static int pmbus_init_common(struct i2c_client *client, struct pmbus_data *data,
->   			     struct pmbus_driver_info *info)
->   {
-> @@ -3046,15 +3059,30 @@ static int pmbus_init_common(struct i2c_client *client, struct pmbus_data *data,
->   	client->flags &= ~I2C_CLIENT_PEC;
->   
->   	/* Enable PEC if the controller and bus supports it */
-> -	if (!(data->flags & PMBUS_NO_CAPABILITY)) {
-> -		pmbus_wait(client);
-> -		ret = i2c_smbus_read_byte_data(client, PMBUS_CAPABILITY);
-> -		pmbus_update_ts(client, 0);
-> +	if (!(data->flags & PMBUS_NO_CAPABILITY))
-> +		pmbus_init_pec(client);
->   
-> -		if (ret >= 0 && (ret & PB_CAPABILITY_ERROR_CHECK)) {
-> -			if (i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_PEC))
-> -				client->flags |= I2C_CLIENT_PEC;
-> +	/*
-> +	 * Select page 0 before reading status, write protect, or revision
-> +	 * registers, as a device may be left on a non-zero or vendor-specific
-> +	 * page prior to probe. Do this after PEC detection so chips that
-> +	 * enforce PEC on writes do not reject PMBUS_PAGE with a packet error.
-> +	 * If a bogus non-0xff byte on the prior page falsely enabled PEC,
-> +	 * clear it on -EBADMSG and retry. Ignore other errors here (for
-> +	 * example if PB_WP_ALL is set before pmbus_init_wp() runs);
-> +	 * data->currpage remains -1 and an unresponsive device will still
-> +	 * fail the status register check below.
-> +	 */
-> +	if (info->pages) {
+Suggested-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: 9d05c1fee837 ("RISC-V: KVM: Implement stage2 page table programming")
+Fixes: 6ad36f39a769 ("RISC-V: KVM: Split huge pages during fault handling for dirty logging")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jinyu Tang <tjytimi@163.com>
+---
+This combines and reworks the remaining two G-stage huge-page fixes
+(patches 1/5 and 2/5) from the earlier KVM_PRE_FAULT_MEMORY series [1],
+whose patches 3/5 through 5/5 have already been merged:
+  - Combine both fixes into one commit and bound the mapping level to
+    ptep_level in kvm_riscv_gstage_map_page(), trying 2M before 4K for
+    1G ranges instead of falling straight back to 4K on -EEXIST (Anup).
 
-I think this should be "info->pages > 1 || (data->flags & PMBUS_FORCE_PAGE_CHANGE)"
-to limit the scope. Even then I would suggest to read the page first and check
-if it is != 0 before changing it.
+[1] https://lore.kernel.org/r/20260815102833.864330-1-jinyu.tang@linux.dev
 
-> +		ret = pmbus_set_page(client, 0, 0xff);
-> +		if (ret == -EBADMSG && (client->flags & I2C_CLIENT_PEC)) {
-> +			client->flags &= ~I2C_CLIENT_PEC;
-> +			pmbus_set_page(client, 0, 0xff);
->   		}
-> +		if (!(data->flags & PMBUS_NO_CAPABILITY) &&
-> +		    !(client->flags & I2C_CLIENT_PEC) &&
-> +		    data->currpage == 0)
-> +			pmbus_init_pec(client);
+ arch/riscv/kvm/gstage.c | 16 ++++++++++++++++
+ arch/riscv/kvm/mmu.c    |  5 ++---
+ 2 files changed, 18 insertions(+), 3 deletions(-)
 
-I'll want to see evidence that this is necessary, given the extra
-complexity. It requires that a multi-page chip does not support
-PMBUS_CAPABILITY (or uses it for some other command) on the selected
-page, which is highly unlikely. I am all for defensive coding, but
-there should be a reason to do so.
+diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+index 8aba426a3290..728044177252 100644
+--- a/arch/riscv/kvm/gstage.c
++++ b/arch/riscv/kvm/gstage.c
+@@ -233,6 +233,7 @@ int kvm_riscv_gstage_map_page(struct kvm_gstage *gstage,
+ 			      struct kvm_gstage_mapping *out_map)
+ {
+ 	bool found_leaf;
++	unsigned long leaf_size;
+ 	u32 ptep_level;
+ 	pgprot_t prot;
+ 	pte_t *ptep;
+@@ -309,6 +310,21 @@ int kvm_riscv_gstage_map_page(struct kvm_gstage *gstage,
+ 		}
+ 	}
+ 
++	/*
++	 * If lower-level page tables already exist, map at ptep_level to avoid
++	 * overwriting them in kvm_riscv_gstage_set_pte(). For example, for a
++	 * 1G range, map 2M at an empty PMD entry or 4K at an empty PTE entry.
++	 */
++	if (unlikely(ptep_level < out_map->level)) {
++		ret = gstage_level_to_page_size(gstage, ptep_level, &leaf_size);
++		if (ret)
++			return ret;
++
++		out_map->level = ptep_level;
++		out_map->addr = ALIGN_DOWN(gpa, leaf_size);
++		hpa += out_map->addr - ALIGN_DOWN(gpa, page_size);
++	}
++
+ 	out_map->pte = pfn_pte(PFN_DOWN(hpa), prot);
+ 	out_map->pte = pte_mkdirty(out_map->pte);
+ 
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index c2a151974166..10b4229e6e06 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -485,7 +485,7 @@ static int get_hva_mapping_size(struct kvm *kvm,
+ static unsigned long transparent_hugepage_adjust(struct kvm *kvm,
+ 						 struct kvm_memory_slot *memslot,
+ 						 unsigned long hva,
+-						 kvm_pfn_t *hfnp, gpa_t *gpa)
++						 kvm_pfn_t *hfnp)
+ {
+ 	kvm_pfn_t hfn = *hfnp;
+ 
+@@ -501,7 +501,6 @@ static unsigned long transparent_hugepage_adjust(struct kvm *kvm,
+ 		if (sz < PMD_SIZE)
+ 			return sz;
+ 
+-		*gpa &= PMD_MASK;
+ 		hfn &= ~(PTRS_PER_PMD - 1);
+ 		*hfnp = hfn;
+ 
+@@ -727,7 +726,7 @@ int kvm_riscv_mmu_map(struct kvm_vcpu *vcpu, struct kvm_memory_slot *memslot,
+ 	 * so do not promote them through the THP helper.
+ 	 */
+ 	if (!logging && !is_hugetlb && vma_pagesize == PAGE_SIZE)
+-		vma_pagesize = transparent_hugepage_adjust(kvm, memslot, hva, &hfn, &gpa);
++		vma_pagesize = transparent_hugepage_adjust(kvm, memslot, hva, &hfn);
+ 
+ 	if (writable) {
+ 		mark_page_dirty_in_slot(kvm, memslot, gfn);
 
-Also, it will be executed, for example, if a single-page chip with no
-PEC support does not support the page command (which is likely).
-
-Thanks,
-Guenter
+base-commit: 8511a85fc7949d54d01f724982d7ff669499607b
+-- 
+2.43.0
 
