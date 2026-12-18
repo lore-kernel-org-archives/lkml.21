@@ -1,89 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797558281;
-	b=QUa7Hb7UO2RP2XPQ03zQbOEs7uO2+6orH/ljWaqh0hR0rpmdTeIPVB6UH8nmA+xjpHkI
-	 G3V23HgiAuRkhamBgBw0Zddk5x0ZN/iFF0dfOzEc/hPLUUU99igb68Lo/m2Lwg7ZTGRof
-	 n2/frRaKwEz+VPMEvOA1UC/NTbm0DoIu5CbI1FickOR6I2daaXeuByCUyH+D9nX64+ngL
-	 Bs19X6dEdfAkrN2EGol0w4vheAMZWsK64fG/iFU/xrqnz1unBtl50hL1/qqbAfvB2Vrqf
-	 YpJqHQxdMQeomyMLebzr4rWXTFBxVR2ogZvq1XEeq4mPyOB83uUgRp2JJZjTAdiKFBA==
+	t=1797558290;
+	b=0y/LuFUn9jYz3mUqXIp04v5ZBQLRHvIwwyWW7E4oeJh7/ORkH789MTnaj9zRHaOnyXDW
+	 qXDuQiESFemBAz7L5Drk+JvUc/Q9MbH8K+1TivT5HDA0msbihxKsoO3lHrDTZkEnncy5W
+	 wwX+nkEEy7oQBr3aWkmuCHmEcVzEgq1RXm2LtgUkPrYLqjlkcRMBTVaEi9M35mpTrPsj7
+	 Z/ohJdpPujui5ioJ4HQVCjn256xZrw2w3N+pCzdTrAtbDLxtuuM22zBdErry6bj4STC8J
+	 2W7YQ9u7HiWY+GamKSF0rQqkS6lcw7TmmqtkKvvVHhiu62OfLsI++VINOxmsg+5/uYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797558281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=HvB3V0HZCOYH+PGKC5ESSxf7UwMbzBxCE1fPglt8LfY=;
-	b=G69iE+1J3QYnSeXsrP1vM+Vsa7TCWTSK8t/9f+BMr73ZGOZS+OrEkA0ol+VbNZkc1ESG
-	 xGq7Yy54wVGEDAUWxPfadvfNinLaGUqV1A32yODkvUAur4Cp3E3k6KpNam7lFFesYOrbc
-	 KiIcMEBqZhhS2RHYvEA4FBIOYQIVUIMPmBljBRrUpOmHgXAu7bnXGuOhfBkcB6LntMpoM
-	 0hRccuHMlYBVyXwYgD6olhnBQ/Kem7z6vNVacyuy15WOlMRX+pJzRjUqfKHed87PvQewQ
-	 YJLbt3zohf2Og9EyWNYf0UNyGQS7C/7RwLPTB8gLFEsuua38QjOhSbznkOtb824r94g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558290;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=pmcN5/KT2+8Se5E66l/cnHQh3ZEtj53DajlMjYQkdEg=;
+	b=gnE7XRlg4ICMiIEkT3lnOXEtPpu0p0DuOT4xFRwbOdPHCKI4OTAXW2YEV7g/0W69PcLx
+	 LSk2Imw3qiMscQvCHdMu9GDwqtMNIsDmHpTiccKiukBMajLlUJ6iInaNs10YyTEFRvUt4
+	 kekUwL13LWbaFODI51Qdb0OD+ptDsJSkqDmvU31LDIjZ2lcu5jwG3gjAPLrsUUFmdv4z4
+	 fLzuw0Z/8WnwJBm/1NxQ2yS1bahPcr0a6VVjm0di4plFUzrGLtoaM+7ME5uy4KfySD6d5
+	 hMf6TVmd+D2xk9wIeL/8eVXHDcmQrWjQuy70vXPpGbQzJ7smc3UZe9hLD2OpRKRzDYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=docker.com;
-	spf=pass smtp.mailfrom=docker.com;
-	dkim=pass header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=vRLkPxU3;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaRw0wXS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5ED606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:44:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB5ED606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=docker.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F240606A32C;
+	Fri, 18 Dec 2026 01:44:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=vRLkPxU3
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso692355f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:44:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=docker.com; s=google; t=1797558279; x=1798163079; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HvB3V0HZCOYH+PGKC5ESSxf7UwMbzBxCE1fPglt8LfY=;
-        b=vRLkPxU3wwULrLdOwEhjwRVKsYFPkoElD0Hq+6brSBjo7yTqVm19oYUZ50LMKJvW+H
-         mNKU8lJonMh/wb9sD2DXoYW46/Rko6DvpdZw88ZWepU/hRWWgoh0HQuZaAwL75OJ6NMA
-         udloldJwZKOH0Afp53blO5DiYlr0Ih/Oa2H1ulQ/so6n127COkVaMpN/B0aKJzMEdWfM
-         fHLxZwu1bMR8hBYrnA4oAbwoEHzWh6r3pzCt/sq1ewIaQqZt5gEOxh/dm0u7Uxq3Xj8g
-         0RczvXMne1EAMrHEvurzZHbejW4ZtLrO359ubq0AGFnK1Fh+riEbKiqDQzurRnARz7/n
-         zjDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797558279; x=1798163079;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HvB3V0HZCOYH+PGKC5ESSxf7UwMbzBxCE1fPglt8LfY=;
-        b=zXnITYSAaNkNyxGvQdb/+o7EzZ5ZUm1lRztS0quXLXvvhfkCt6aJz26lJR19ikMTI/
-         nsxZjvfL43aEARUswQ9NAwfAfsITjwuxxPjtM2ZLlkZiQyhiS5ybG/wqjJbFjF4Wv5im
-         wMhkI2lz3L4uRS7uXwvTU4lVhukrOreoP8Iagu/Fmuj/ZVCAyIjdWzSj6+mvU9yK6Hcw
-         ZYuI4eLcsGwjMOtS1TKSBPpoxOQ0erEla1E2TiP4kJsvlIqtyUC/q28taXKVaISWYfms
-         bvEfevBm/J/bdDUyYrhxaUX8UPEtYK+Qy140QNyDDJCfy5Q7is6U2uH8/iGJ85tDjIvc
-         HwDw==
-X-Gm-Message-State: AB4q+uFjzD652YMvfj8RmRSN7ueS0LGBJBCVFIqHMJaTRpGyToVzTGAc
-	YNjKaUqeOeB5Kiy9NUT8ghZ9KYQua6z8yKuj2cnGBNIEV2ljGneApAQlf0kXeMkPdXk=
-X-Gm-Gg: AZFdTZfhVPg6zgZkeNCk68QF9t7d149iezq0/LIy4d7oBNetJZ2AtpWsA9ZLa8zjQDP
-	Gal9Tl2CYM4FSUSEEqyGLTRluNT2l9BVKWwG/hWnXQUPKCWPhh8DZMgoWeQARe/WuduEl/LC2wj
-	EHLIijXB+WTaoazMeip/qqCsv5MNelp8isQBIcP21Uwi+s3rv+vj8DY/wAJkiPS78sKpDZfun40
-	IfnnpMaAiSj/OKeOdswuF1/EExXYJ5alaA4TH5iAiBS41WDUuhoKvSSS2XCMMjpOv4cDsfi5tuV
-	eEz+RnyecGbgOu4uTd/KdIrraVQ8fJ1FhPogdcHwGhRXDnVqidPp+rwgPMmJY6xUdmkBgwxjkp2
-	2PGv/OrgvT8a9+sW4/U+l0L/dO0cf0B7RWj/iL92GAY0T9W7am0H6T35BH8jZ7Q18n0G/EFlvek
-	nZSXsK/eILgPnUGLity/Z69OiAMdZ9SbgXhX1ZkZKIluLVixJG2w1gDgWCMOtCbeae7P1hYBPrb
-	LhBug+uzAdx1aPNnaFwbWlusRdw16WKfpx00W0T98kqwI6C4Sk07X98sVfN7xNUx0RO1iitzZKC
-	tG5Qe9eXwiaO6c2yObXZrWsium3hXyGgFABq0Nd5Xm41lpm6HfC2rlEaMXENvP+xR8yfANbwijX
-	xxE+cRONaWI2FmMR+01Ph+pgwBKyNDfgP+JHq
-X-Received: by 2002:a5d:5d88:0:b0:4aa:2bf2:4d98 with SMTP id ffacd0b85a97d-4ec1de58264mr5980324f8f.29.1797558279253;
-        Thu, 17 Dec 2026 17:44:39 -0800 (PST)
-Received: from F7R9GP321C.fritz.box ([2a02:8108:8388:6600:7df8:2c87:5eca:25ae])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb41f07ccdsm11622283f8f.3.2026.12.17.17.44.36
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 17:44:38 -0800 (PST)
-From: Gao Xiang <xiang.gao@docker.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: LKML <linux-kernel@vger.kernel.org>,
-	Gao Xiang <xiang.gao@docker.com>
-Subject: [PATCH] erofs: avoid size truncation in erofs_readdir()
-Date: Fri, 18 Dec 2026 02:44:34 +0100
-Message-ID: <20261218014434.13003-1-xiang.gao@docker.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaRw0wXS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CA101F000DD;
+	Fri, 18 Dec 2026 01:44:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797558289;
+	bh=pmcN5/KT2+8Se5E66l/cnHQh3ZEtj53DajlMjYQkdEg=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=gaRw0wXS2KtuHh5IsXZb/JMSvgp5PnRIRIfAahGbUS7kszV2VAaWGiiGkpmbCazix
+	 ej8EYAvADVFP1cFYiQ5BIeExvcY2RCEqyis8AICfR90wuQAM7AyOJ8BBn5mpHcMyAq
+	 5va6Bb8Y6U8mg1sb4MvsWoIrF96KZ4ULvZviEfPIH1aRHSxVUrAIL6FwnYYtgHy8VV
+	 h55PMQKiWmhnzGa+NTuWrfJxBiWWCKG/ofK9jT9hO0OszZE56ogIAk8LCPpak2q7ln
+	 gNR62tWd25u5fz7uE5IodppAOZedEyxLWgzVzWh9btAOoFKuOrRlOhBzXCugyYJzpg
+	 uwiI+DJSD757g==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,30 +49,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] kbuild: modinst: Strip .llvm_bb_addr_map on
+ INSTALL_MOD_STRIP=1
+From: Nathan Chancellor <nathan@kernel.org>
+To: Yabin Cui <yabinc@google.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ Rong Xu <xur@google.com>, Han Shen <shenhan@google.com>, 
+ Nick Desaulniers <ndesaulniers@google.com>, linux-kbuild@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261201230228.579036-1-yabinc@google.com>
+References: <20261201230228.579036-1-yabinc@google.com>
+Date: Thu, 17 Dec 2026 18:44:43 -0700
+Message-Id: <179755828322.4067779.8617843133254409620.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6327; i=nathan@kernel.org;
+ h=from:subject:message-id; bh=jkBD1OLRZGl8Jj54X/CeL3oKYdI0yGvb44zYfI0vcjo=;
+ b=owGbwMvMwCUmm602sfCA1DTG02pJDNkqE7jnFh3V22lfvkBC1yPlcSJT31nfgMt3NV95T53zh
+ HVx4JKKjlIWBjEuBlkxRZbqx6rHDQ3nnGW8cWoSzBxWJpAhDFycAjCRs0KMDMufr/vnu1/h6I7j
+ /9r1I/af2SR9mm3iZ65zlyeEiLu0+DczMkyI2l113zQsZ+0O+zdHX3j/0q1U4lzI0fr2BrdCdN6
+ pCWwA
+X-Developer-Key: i=nathan@kernel.org; a=openpgp;
+ fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
 
-Use erofs_off_t for the comparison so that erofs_readdir() advances
-to the next block boundary.
+Hi Yabin,
 
-Fixes: 5b5c96c63d5b ("erofs: simplify readdir operation")
-Signed-off-by: Gao Xiang <xiang.gao@docker.com>
----
- fs/erofs/dir.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+At a high level, this changelog reads very verbose to me. I think there
+are many details in here that could be condensed or eliminated
+altogether.
 
-diff --git a/fs/erofs/dir.c b/fs/erofs/dir.c
-index a39489fe7df2..df04c3796538 100644
---- a/fs/erofs/dir.c
-+++ b/fs/erofs/dir.c
-@@ -98,7 +98,7 @@ static int erofs_readdir(struct file *f, struct dir_context *ctx)
- 			break;
- 		}
- 
--		maxsize = min_t(unsigned int, dir->i_size - dbstart, bsz);
-+		maxsize = min_t(erofs_off_t, dir->i_size - dbstart, bsz);
- 		/* search dirents at the arbitrary position */
- 		if (initial) {
- 			initial = false;
+On 2026-12-01 23:02 +0000, Yabin Cui wrote:
+> When CONFIG_PROPELLER_CLANG is enabled without
+> CLANG_PROPELLER_PROFILE_PREFIX, Clang and LLD emit non-SHF_ALLOC
+> .llvm_bb_addr_map metadata sections (along with .rela.llvm_bb_addr_map
+> relocation sections and, on arm64, associated $d mapping symbols in
+> .symtab) into loadable .ko modules.
+> 
+> These sections must remain in the unstripped build-tree .ko files so
+> offline tools such as llvm-propeller can generate profiles from them,
+> but they are unused at runtime and inflate installed modules when
+> INSTALL_MOD_STRIP=1 is passed to modules_install because --strip-debug
+> only removes standard debug sections. For example, across 405 stripped
+> arm64 modules in a 6.18 kernel build, leaving .llvm_bb_addr_map, its
+> relocations, and associated $d mapping symbols behind adds ~4.2 MB
+> (~5.7%) uncompressed.
+> 
+> Append --remove-section=.llvm_bb_addr_map to the default strip options
+> in scripts/Makefile.modinst when INSTALL_MOD_STRIP=1 and
+> CONFIG_PROPELLER_CLANG is enabled. Stripping inside cmd_strip runs
+> before cmd_sign and module compression, preserving appended module
+> signatures and compressed outputs while leaving custom
+> INSTALL_MOD_STRIP values unchanged.
+
+For example, I think these three paragraphs could be slimmed down to
+something like
+
+  A special metadata section, .llvm_bb_addr_map, is emitted by the
+  toolchain when building a Propeller instrumented kernel (along with a
+  corresponding relocation section and on arm64, mapping symbols in
+  .symtab). This section is needed by tools like llvm-propeller to
+  generate profiles from .ko files but it is not used at runtime. On
+  one sample arm64 build, this costs ~4.2 MB (~5.7%) of uncompressed
+  space.
+
+  Strip .llvm_bb_addr_map from modules by default to reclaim this space.
+
+without losing much information?
+
+> Both llvm-strip and GNU strip support --remove-section=<name>, remove
+> all .llvm_bb_addr_map sections along with their .rela.llvm_bb_addr_map
+> relocations and associated symbol table entries, and exit cleanly
+> without warnings when .llvm_bb_addr_map is absent (for example, when
+> building with CLANG_PROPELLER_PROFILE_PREFIX).
+
+I don't think this paragraph is worth including in the changelog. That
+said, if '--remove-section' can be provided with a section that does not
+exist, why not just do this unconditionally, rather than checking that
+CONFIG_PROPELLER_CLANG is enabled?
+
+> Update the INSTALL_MOD_STRIP descriptions in scripts/Makefile.modinst,
+> Documentation/kbuild/kbuild.rst, and Documentation/kbuild/makefiles.rst
+> accordingly.
+
+Same thing here.
+
+> Verified with out-of-tree LLVM=1 builds and modules_install on x86_64
+> (both llvm-strip and GNU strip 2.47) and arm64 (non-LTO and ThinLTO)
+> with CONFIG_DEBUG_INFO=y and CONFIG_MODULE_SIG_ALL=y:
+> - Unstripped build-tree .ko files retain .debug_*, .llvm_bb_addr_map,
+>   and .rela.llvm_bb_addr_map.
+> - Installed .ko files with INSTALL_MOD_STRIP=1 and
+>   CONFIG_PROPELLER_CLANG=y strip all of those sections (and associated
+>   arm64 $d symbols) while keeping valid PKCS#7 appended signatures
+>   (unsigned prime_numbers.ko shrinks from 8384 to 7608 bytes on x86_64
+>   and from 9168 to 8376 bytes on arm64, matching CONFIG_PROPELLER_CLANG=n
+>   installed sizes).
+> - CONFIG_PROPELLER_CLANG=n passes only --strip-debug, and custom
+>   INSTALL_MOD_STRIP=--strip-unneeded overrides the defaults.
+
+I don't think this needs to be in the changelog but it would be fine
+below the '---' as additional information.
+
+> The patch, documentation updates, changelog, and build/strip
+> verification were prepared with assistance from Gemini based on the
+> problem description and proposed fix.
+> 
+> Fixes: d5dc95836147 ("kbuild: Add Propeller configuration for kernel build")
+> Signed-off-by: Yabin Cui <yabinc@google.com>
+> ---
+>  Documentation/kbuild/kbuild.rst    | 6 ++++--
+>  Documentation/kbuild/makefiles.rst | 7 ++++---
+>  scripts/Makefile.modinst           | 8 ++++++--
+>  3 files changed, 14 insertions(+), 7 deletions(-)
+> 
+> diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuild.rst
+> index e71a692a559a..6fd22b0af069 100644
+> --- a/Documentation/kbuild/kbuild.rst
+> +++ b/Documentation/kbuild/kbuild.rst
+> @@ -270,8 +270,10 @@ INSTALL_MOD_STRIP
+>  -----------------
+>  INSTALL_MOD_STRIP, if defined, will cause modules to be
+>  stripped after they are installed.  If INSTALL_MOD_STRIP is '1', then
+> -the default option --strip-debug will be used.  Otherwise,
+> -INSTALL_MOD_STRIP value will be used as the options to the strip command.
+> +the default option --strip-debug will be used (along with
+> +--remove-section=.llvm_bb_addr_map when CONFIG_PROPELLER_CLANG is
+> +enabled).  Otherwise, INSTALL_MOD_STRIP value will be used as the
+> +options to the strip command.
+>  
+>  INSTALL_HDR_PATH
+>  ----------------
+> diff --git a/Documentation/kbuild/makefiles.rst b/Documentation/kbuild/makefiles.rst
+> index 535d30eef59a..69c8a8da6544 100644
+> --- a/Documentation/kbuild/makefiles.rst
+> +++ b/Documentation/kbuild/makefiles.rst
+> @@ -1686,9 +1686,10 @@ INSTALL_MOD_PATH, MODLIB
+>  INSTALL_MOD_STRIP
+>    If this variable is specified, it will cause modules to be stripped
+>    after they are installed.  If INSTALL_MOD_STRIP is "1", then the
+> -  default option --strip-debug will be used.  Otherwise, the
+> -  INSTALL_MOD_STRIP value will be used as the option(s) to the strip
+> -  command.
+> +  default option --strip-debug will be used (along with
+> +  --remove-section=.llvm_bb_addr_map when CONFIG_PROPELLER_CLANG is
+> +  enabled).  Otherwise, the INSTALL_MOD_STRIP value will be used as
+> +  the option(s) to the strip command.
+
+Sigh, why do we have the same documentation in two different locations?
+:( Obviously not your problem but this still feels unnecessarily
+specific. Just saying
+
+  If INSTALL_MOD_STRIP is "1", debug sections and the Propeller metadata
+  section (.llvm_bb_addr_map) are stripped.
+
+should be enough, it does not matter how they are removed.
+
 -- 
-2.54.0 (Apple Git-157)
+Cheers,
+Nathan
 
