@@ -1,116 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582736;
-	b=RdEb6/hVDHFkGaoSbQ0xzegRe0+cQRohiO34Ky5OJ3JqBd4E37DZAiCyypr91GEbhBgi
-	 3JmeDsr9LlEs3O+8riOpO8SGLOabeI8mzXkoij/xA3Q88wmsUSD3mhRlQdvPtiQAqoRTj
-	 fgmA0naROyJflsXUT1Y+uWUydNe7RnP1RaldV4h1tFbyN4tttZwVEwi7QZ0ZftVwI4P90
-	 84U1QnqsvdUe6TQBHPTbTZ8XD5LDuSZVr8y1JREb651MBLJDAdhnezWBW6JYa+9MkIwMY
-	 LdGMC9IHbsMSuBiGcbcJF6xWUZoTCsXHxiW96r4tVEMVyJq9nt78uXmx2cwrQHIJDNw==
+	t=1797582743;
+	b=oxSopiWClpNg4knDP5K2BlRhguGtlMmD3rydf7AWAETJ6QqcBHYtQPpPHudzir0po+6h
+	 oaWzhd8zGrkrJgFdeSzdIKEEsPVX+5/S5j2/OAgC5u4u+pBD9AgiSy/HwshpLs6TocBvv
+	 nJ+sV8oSMlZ9+XABrISz443m1EAf1HO2yYNnF211S6hBIcGOHIG6m3MTrmdpduUYZWwDa
+	 cValHKDiJOkwKH2vSYQ60zj9pXaOGf+UrfhRTh/eD/1AjOkeeagi3gam6IlxbKMMuzTbV
+	 pJFlJLOsBM2Zqjd7KlbwP59xZovvmcXNaATyqRTSrg9s0FecGfJ3QJMijQPVUMr73JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582736;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
-	bh=tn3FVqKe/yKIhv5/FqLZTILdsmjosLVe5Z0M3qQD2pc=;
-	b=Ahkq+lzNDiFn1ihcBpS67X8npBbY3aVioYTVzUAwd/ZG9r3XcLypgMLaiO3mZo+fvHbP
-	 d0SR8kXfpA0hcPbS5RqwR9ijYRlj7nCvwlo9bYY26s1VX558wn4KnoZ6PntOsSHnV4EuO
-	 SQ3muhYSnTRJDZuswDPcaqb1sVr9AtOG5KB9Hz9uV69F1akqN/iyF5kCwz5vHCa9/VJLj
-	 59zBn6BfhoO9N0cNQJ3EDoO+B2v61An+tARWG7RIccekATIP3daS/mUs8VI56EWYJATId
-	 VGiYE/kS/+1r93vci0XXDgBRGnkaBduyVU/8GRd86jlW2gDwmSwSlkQYCOKkoAvmPGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582743;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=DUzlZG2lfFAGYXAkTTMHiH9E2pY3+DLUR5wQ4DmqH5k=;
+	b=ZGeky4UfiJywcuo6LQ0+JL+KTrixffxduEY5hioMFMkQa8YrKr+9kHx2jMdEv9waVgGm
+	 BPULhcflV8wyg9boDI450AmTs7VhPnWnoCSkph/DfGm3cUZYTBrnX+4ujL7YldfeMcXVp
+	 dQ4vW8V22fpqt5d8qZpCH5hQNNqdjYRa+fVPp987TGZLEhD+QXsLdaHEUY0+XMvDaSYS+
+	 QT7PW3AG9o+OdHKQZFTQd5c3FgsK69LRXXCGKvuGN3Zp9wFAH1+tKJSHrpoYnKSepdVTO
+	 1So+/0M5HZoL0w4yXfgWfxxQXHfxixG8aXWH7MJublQLl6CNEDX2gDUYsL9AQZA57bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XaoPSyw3;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aZ3UsNpY;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C3YTHc9O;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B17C3606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:32:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B17C3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA91606A680
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:32:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CA91606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XaoPSyw3
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so1658005a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:32:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aZ3UsNpY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C3YTHc9O
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PuEW3125119
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:32:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	DUzlZG2lfFAGYXAkTTMHiH9E2pY3+DLUR5wQ4DmqH5k=; b=aZ3UsNpYIcxf46lH
+	cGM+hmgBumWz2UpMgexO1ixBXnMU/GwkSMZ1VxHGxowB0YPMhbnzxlCvDczDYOpZ
+	uiyyictOQVVKvKh8v+GCigaE42ieySWKWmKb6DT4uCwRtTzsnCB0+DVfKEZzBlWV
+	OLkLF7pX7YifX8vAUZRly2GwQ98mCjCIfCZr9gupx1SIw0UG7MHO4sY864afIw3C
+	A+XfQQJWFrRxhwGJqm8G8V8i6p1VzF3Ey5F0DVZgxZRIDNkP0X6slG56hXTKjTSo
+	gpqBRyL4I9CXa9wBS+JdGTCOmREb8SvsPmrKpyEymkJTknxZkezXxBAh6YgL7LM+
+	IygNtA==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea8g8m-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:32:22 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55dc507006bso3532631cf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:32:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797582735; x=1798187535; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tn3FVqKe/yKIhv5/FqLZTILdsmjosLVe5Z0M3qQD2pc=;
-        b=XaoPSyw3fioIwsF9rMTQqJ6+a8dwCQsnngjuFtibRi/mFCkzxT3eRh0FHZk/tIncq8
-         2SuM72Tl+zWnHo5MsRy9XzDkvF4M37n+fLLYcL98AJTZebftawc0FEN2uVLoXJNgFo/q
-         2VnNr1L+wcAnQWY2NLByfF6idyuKe9RWa6eSvOdtlzPvubKUM42guZobBZifwA3kl9RV
-         o+GFVvoza5oOQiXpC2vjKKQ4kTH7ibwFpaAo9p9MUoQ7C65b8rCd5D3AqtcQuaw8CFKI
-         ZBzwoz+TFhBWAvPsf+yqMdNgc7p+d/tI0k6s/L9YNT5IulrDsZDAppRPKpO9kfD3o7Gl
-         ecKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797582735; x=1798187535;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797582742; x=1798187542; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tn3FVqKe/yKIhv5/FqLZTILdsmjosLVe5Z0M3qQD2pc=;
-        b=fDO/3dZsIH+rQC3kNufByDYyajvUac4JU2gM5CfMrqW6bZWyCKtkyz85o/U91SBrOU
-         okS4aWW19zXGRFyMEXLxt2hNvFljaXdQq5LkJF1Xw9f6ahttYr+KzdUOOaLvg68i79LN
-         V6bcR0SbqEqYM7pRVKAf+/7BaYkblOIZ+K7lx5toEeXOUcI1pg8PJP1cm72UEOIRfHIA
-         Bm5oiZS+X4a8jj2F6MiQiCuQRQsBsn+uFsyeRwACBkURmaJnc7nch7lZEsVnjE9lGX7+
-         JrVRC+M3aei/GCTfZFGf4vCtf9+WVSwbYo4VC9KBEWJTr9Fxek7g0vgCvlAa1r56qo6v
-         koBA==
-X-Forwarded-Encrypted: i=1; AL+hErEnl0Ei65JfUV/M+Ui8A5wEfeNkJQ2374gyEccgPGFj6dCnKTP4LVmgVyA6+wINmAh3oDtLZbjaGAiV7ow=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGec7j9Quv4RH0lDvYdlSTapGgvU+dbENqxWHj3cHQPRlGIuw8m
-	pIkCwBsm5PZO53C5wVoEwANK1mmGJ1BCc8TyvbjcbRspr1cryGNREHg3
-X-Gm-Gg: AZFdTZfgLaJFYd5nDIwjZ0pW6bGBHG0j7mdBgeiVuluC5AK/JUO2+HlQlSTutfMRLMJ
-	6k6WscLVtzwUMUtBVyhjHv1fo4glsOZYeb5s42gdsoEyqTvRF0Lda2/UvxFZyIcUzFoqpqj5Xi0
-	GWqMGLvGleutT0eBnM58kyw4002MBgexVQNT22/olulCi8w7PceLYIxSp4D4cpcSYBBT/WPhJ1+
-	v0mPNUsEQYlIQxobW8U+4YVBp7W7dXv2MWTFmaSOeSn8cxljZ68Taj7kY49/H1fey7ZPK0KHXe1
-	SR97uJm+0s3AxVdNH2UgBI7Eky9+UL33gWeSZqGVKiN80hyB1LqglZYKBwu2DW5cbHVKEwNdq9/
-	N4xl8gC00pWj8t2eDHxcdHlHw270Cwe8wNem5MGp/ODyDKBIR405X+Mls3MaBLdXsLh5jZxD7g8
-	Q84w+sb543YWWV5qvVq09+A6d1YRjKAa8KKic4KkmCo3UMeUrJuVJyZup3Tn5aJLSk7e5JODvP7
-	oteQ7LbsZNQJq4FzKNJJ0qOJW4TS3pniKzsl+6kmV6yuDo7cOG355uruEGCzkaSeqMzpnmnwgKo
-	pA/Avjjx4xkhqrdsVJCGGVxn64TnxbFUSp57C17xDDocI5nEy6pkqFaH84FOxhpqVNt0FoDFE0o
-	8MAx+fz3E0aWi0WERo/sZ1gFdpiy6zDuF3uxTYlDZ5fYzenY=
-X-Received: by 2002:a17:90a:f16:b0:3b9:85c5:9ad9 with SMTP id 98e67ed59e1d1-3b985c59b2bmr1736510a91.25.1797582734710;
-        Fri, 18 Dec 2026 00:32:14 -0800 (PST)
-Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d7715sm20085767a91.3.2026.12.18.00.31.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:32:14 -0800 (PST)
-From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Carlos Llamas <cmllamas@google.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
-	Paul Moore <paul@paul-moore.com>,
-	Wedson Almeida Filho <wedsonaf@gmail.com>
-Cc: Matt Gilbride <mattgilbride@google.com>,
-	linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 3/3] rust_binder: report EPROTO for transaction-stack protocol errors
-Date: Fri, 18 Dec 2026 16:29:36 +0800
-Message-ID: <20261218-binder-batch3-2-functional-v1-20261212-v3-3-512a2b726c6b@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218-binder-batch3-2-functional-v1-20261212-v3-0-512a2b726c6b@gmail.com>
-References: <20261218-binder-batch3-2-functional-v1-20261212-v3-0-512a2b726c6b@gmail.com>
+        bh=DUzlZG2lfFAGYXAkTTMHiH9E2pY3+DLUR5wQ4DmqH5k=;
+        b=C3YTHc9ODcGc3h3k/ee5jVe/1sMY+W9q9FvhzYeLQBzRjz+7LTHq4Z/LB1tmRR4AQt
+         HlgzLotG6pEziJ1xzTlNcLs5icbzmIPFvZgEU/oydayxWtFr2DP3aA+k0EOlcB6/c7Wj
+         PODTJz2lIKUA11FfQsxqsE7nZ2xaUwXR6ixEVL2gz+cUUJgASv2nEHZdR35fsEZq9v7I
+         xo5L6Cnpb5QyUraxumZguDqAv3nV4+gwiomS4W8cayECBgkSnOVByuvMxO3DAGkls4/H
+         344/IvgVuMpBXOn2yhLaamJHm5AXj1pZ3aLEV7jNrFQYzmldtN7jeB0ejdkO9M/JAjNH
+         Q83Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797582742; x=1798187542;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DUzlZG2lfFAGYXAkTTMHiH9E2pY3+DLUR5wQ4DmqH5k=;
+        b=EnnrCyC48uQ8kgkB1P7T8kHoFjmtb+Lkkp/+xlBMLnPb/hsFX25kOsyaqZkfC0MYDI
+         aTUjUd4wJv6WK3toAAILRJYu+tnAM9WyFWnvdxsyPtkd3yJRjCtpOYlICHVDNZVQxufN
+         pkG6WNYCpqZSPk9onchm1GVHD0fGkk/+5PsDGWfUCqpF964CyqCrUZbBE509QmnCx8fI
+         LHT6ZRnSnJT2dMLBu6CLJEWOWUpqnD6uYgfuWj1vzlR4uKAYdbjlNgBwhhAXRvdx+2Oc
+         xrT8zZ4GwpKBYicZ3KtrLYdTr2MMBEFKFLwfYTJHxZQ7Biqjkph0dvAte6amkrCuIXVb
+         ZaFg==
+X-Gm-Message-State: AB4q+uFn8OmpsZeFo6pbAmqjX6aLikS/AkcALOj8ZxQL09ejjEwnuztY
+	XaH/tRX8A+2N3P4hoPYnDrkKn/8dggsQoTJFmz9aFloUQll+odDyRfYq/xc8xHmunHRifCrb9Gi
+	Tbz8gmlaNfIbUqjMUXWrfy8oHbgpS/qtL3Rsc2Y3GVMlnGhL2hgBLEqoYDnuV0IazpLc=
+X-Gm-Gg: AZFdTZeiPpjXK2GFl92nP+YXNqXih+Srja6ff0tkfgq9eAiO4AuHbVO8LHcTVDJYT7T
+	/teSb667frNV2p47LeDHYjqbNYuL44gEeJBfdAx70eVZ4Ax9T8lu3+mlZQahnoBF5EeIpm+UEFj
+	IZMgwHKZ9WY0dy5uqsb5DWcnsK35tsb4lkgz4RF2hcNpJYnCOaF4gjq2GA8umc3WRmxyBU2PQdQ
+	jm47/7D9pRDfEryhdzRvBnup/tmbzbDUIvmEK+BIOhj4B7ZLJhTXytzVbQlof5lz8mx4yJw6XCW
+	i25bMpiWiI3tVlWhfYs/B4HmAuWzUJYiH2zAssddS4MGfI+rbhlJaMNAurLWOhuUkg1/8QWh0Ll
+	cyx21JXLUldRBVMQmaeINX+U/pOaNqMe62ypLHEUd18yP/FLEz6o4YkPpiR6gcZe/f6774Sl4wW
+	8DLplxBg==
+X-Received: by 2002:a05:622a:ea0a:10b0:55d:3123:cc62 with SMTP id d75a77b69052e-5605085ff11mr72796071cf.1.1797582741873;
+        Fri, 18 Dec 2026 00:32:21 -0800 (PST)
+X-Received: by 2002:a05:622a:ea0a:10b0:55d:3123:cc62 with SMTP id d75a77b69052e-5605085ff11mr72795751cf.1.1797582741262;
+        Fri, 18 Dec 2026 00:32:21 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670f16683sm242908566b.87.2026.12.18.00.32.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 00:32:20 -0800 (PST)
+Message-ID: <3b149e5e-d96f-46dc-a8ff-b8ecb3850089@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 09:32:18 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,72 +114,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.15.2
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: venus: drop platforms handled by the iris driver
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+References: <20261218-iris-drop-venus-v1-1-539945572c50@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261218-iris-drop-venus-v1-1-539945572c50@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX8Z40TnFofsXP
+ Fyxks2nxDeO76rSAsWLqxC6sZrhBiE+vAjSgsfHPpcvTbFVFog6tayxQ+VIZ8lDL73akk8ZjyfI
+ Aubo1xOa5X2Eh+eXmt1azIkLcFVvDnGP7DINoRh4wDXtDpRcJM0N/FD9aj3aT32SqaIuTQfHoJm
+ IrmI0mcdYAz8aYhr/HjlLTyTCojIpOxYPPY3bmyX6bCITfkISicFPMvNSl0wH+h+hyUC0kNchoy
+ YtWFF1ZY7A7jXgx8elipIY4C75+SO51dLkkjwqiNiS/K/IyiMsg9X59TF2J3aSL/5eIMtOtcPeB
+ csSj6pZRR7E75T+nEGXX0rgIa2w9RbrzI7WhMbA7HLeAnOVmzMWq9YxiYImPp430dqQgSoClEma
+ kKE6L6AlPZ/c/jQe6uXf03H+i7TeMDdeOlbElVdm0NywbwGhXnucGN3gWCaOX/lQna/cx+7ELxX
+ 5gmlKGck1GBD3mn8pzg==
+X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b24ef96 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=WPkHJBhtddNFyTL0300A:9 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-ORIG-GUID: jihxz7t5Mo7Uf9UAaxiUcn3YeAEmU-zV
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX9mR5U5Acqe+1
+ a2W2SjFzi3YxtsRBZpVywKjBadMYLItDZlb2aS3Vb80NkNLlBF+T5II3r5+ZKhQKyW7WqqkCJ1z
+ 2pCWVyPDsKGNuhPWTlEvnsGefYJrqxc=
+X-Proofpoint-GUID: jihxz7t5Mo7Uf9UAaxiUcn3YeAEmU-zV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
+ lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180033
 
-Rust Binder reports EINVAL when a reply has no matching transaction or
-when a synchronous transaction encounters an inconsistent transaction
-stack. C Binder reports EPROTO for these protocol violations, which is
-visible through BINDER_GET_EXTENDED_ERROR.
+On 12/18/26 1:03 AM, Dmitry Baryshkov wrote:
+> SM8250 and SC7280 (Iris 2.x, HFI 6xx) and QCM2290 (AR50_LITE) are
+> supported by the iris driver, the venus driver binds to them only if
+> iris is disabled. Keeping them in venus means keeping a large set of
+> special cases for the HFI 6xx and AR50_LITE cores, which are not used
+> by any other platform: separate register layouts and reset sequences,
+> platform buffer size calculations, UBWC configuration and the minimum
+> firmware version check.
 
-Use EPROTO for the corresponding stack checks in
-pop_transaction_to_reply(), top_of_transaction_stack(),
-transaction_inner() and reply_inner().
+Sashiko demands some more removals
 
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Cc: stable@vger.kernel.org
-Acked-by: Carlos Llamas <cmllamas@google.com>
-Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
----
- drivers/android/binder/thread.rs | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
-index 71cad241acb4..141a65a11856 100644
---- a/drivers/android/binder/thread.rs
-+++ b/drivers/android/binder/thread.rs
-@@ -367,10 +367,10 @@ fn push_work_deferred(&mut self, work: DLArc<dyn DeliverToRead>) {
-     ///
-     /// The `thread` parameter should be the thread containing this `ThreadInner`.
-     fn pop_transaction_to_reply(&mut self, thread: &Thread) -> Result<DArc<Transaction>> {
--        let transaction = self.current_transaction.take().ok_or(EINVAL)?;
-+        let transaction = self.current_transaction.take().ok_or(EPROTO)?;
-         if core::ptr::eq(thread, transaction.from.as_ref()) {
-             self.current_transaction = Some(transaction);
--            return Err(EINVAL);
-+            return Err(EPROTO);
-         }
-         // Find a new current transaction for this thread.
-         self.current_transaction = transaction.find_from(thread).cloned();
-@@ -1271,7 +1271,7 @@ fn top_of_transaction_stack(&self) -> Result<Option<DArc<Transaction>>> {
-         if let Some(cur) = &inner.current_transaction {
-             if core::ptr::eq(self, cur.from.as_ref()) {
-                 pr_warn_ratelimited!("got new transaction with bad transaction stack\n");
--                return Err(EINVAL);
-+                return Err(EPROTO);
-             }
-             Ok(Some(cur.clone()))
-         } else {
-@@ -1405,7 +1405,7 @@ fn transaction_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResu
-             let mut inner = self.inner.lock();
-             if !transaction.is_stacked_on(&inner.current_transaction) {
-                 binder_debug!(UserError, "got new transaction with bad transaction stack");
--                return Err(EINVAL.into());
-+                return Err(EPROTO.into());
-             }
-             inner.current_transaction = Some(transaction.clone_arc());
-             // We push the completion as a deferred work so that we wait for the reply before
-@@ -1439,7 +1439,7 @@ fn reply_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResult {
-                 UserError,
-                 "got reply transaction with bad transaction stack"
-             );
--            return Err(EINVAL.into());
-+            return Err(EPROTO.into());
-         }
- 
-         info.to_tid = orig.from.id;
-
--- 
-2.43.0
-
+Konrad
