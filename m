@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575301;
-	b=d9c1ptSGvee/9J0WZF+pSiUVBGqmn/9jC6mL/IQqypzbNNpnauwY6i+1UgKBXxokcWMc
-	 5PeRohPhS0PRS2+En0wEDS8zgVDcuf8LC9Q/GLJz8ysekVdn/G2OSI1wpTNvwcHBbP0nP
-	 ya7szXqLCcXBHvDDL5+JbV5sFxa0vMhTMarmOtiDci70RcUkqjXnHWy9pODCdd/Y/MKQs
-	 /hmr39tewxTH6EbB6R+gP/b2cS009UtidA0B2WtLVjzv1E7nlgmqOjsQvZInLo6qa9W/e
-	 epaC472gt88wkEgPwEdj1mXhxxY3YjKMOE4zNXObgynEjyVPkGjrkMoi9L67nC9x+ow==
+	t=1797575307;
+	b=IglrAkPFKSKmlbzyCj7ZUszeXD9bIBpO/U9RKp4NTsz5lh0jPki1yixepBaE9h7eoVtz
+	 dVyOGYaGOGmylXYGgyw/O8sA5VXjoJnNtW2AqkvedUm8rYaYNriIYYz+vAdJQhVmftELq
+	 OlF+E+vFs9jR/Nf2/dQQEYaKqt91AKwEIwoeGuQ2yhh4d9N8mh35dlOb5kmOhFMA/UIPM
+	 dCWZF/V4lcCtlT6sl8zMaDn5ILPzUT9tm2I7vrMiLnkf8C1S6g6iBTkhr598PqlgQ1pLL
+	 tpELeXrvSCAAEGAkSqb410qZDyFV+eTs4T0imE8FtKtK/o9dhJ03AOexLihK1QzMW7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575307;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0CjYwCCrO8oxMi+M4s7HCHGEzvFi7FmKUK5WBs4GNMw=;
-	b=1eG0Djyz2eMMAw5stDux7d+sTsBUB+c9gJJjnJBVL0EiVljJ83+XHuZ2wGenwTvVWNib
-	 Dk5FDWUYp1z1C2Gy8ku0tVWqrd97AazU0lJKfKdIXg2P+D77qYe0DuPY9FqsveMARDjgK
-	 xP9N9EWh+3mZ5GDctIQsD7EIHLkYy2Iu3lqnQtOJi/HV4Qk/I4Qd7hobojSN9PRP4Jk+7
-	 mCz9B2/6pMpsgObRbwl5uzMGhHdq4Hdnqu94SGJzPzcwpR+CZR+b+gHwjk6ZUVJqhSUXS
-	 KwBX3cNyCpnVkWRBpuofx7FjUbyznuyU8aeOTqtr5i+NSGKe3IhaAnvxjQI+7TueZGA==
+	bh=lRVa1tbpr/3yWs+tcS4b1K6/zOmt4v9go18FqJgkTqM=;
+	b=BstJvP1fhae0VUWLbHysK+6TmB/rPoL0+BKjslB9M2G3kpOXY2rVO33e/Z6T3kKK8hYd
+	 iULORlAMALt7SkiN1GADufDF7ONcoPyCzFzOZZjGC7oXo6esd17Dcbzl8BZ5uvu2DeW1g
+	 +rX5WUM7pFMkWPIvew45oWKtXHA+xjt+kUPfAEj4SwECM1NGUtzhpdJIuIXqzwOGR5OXQ
+	 W22jAQO8VGvIwT16HZConegJ+FJYApkrRE0MaYlRAnoxLNq66OKGbFO+tML856usa7RAB
+	 qkHAIuOElxKDQSR0sDnKffi1qx2FTbcjkH9b8Lq9nqr7A5m4R+k5//GOiFgbT1p97Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=M3foMgSt;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=i71HByHL;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 586A5606A32F;
-	Fri, 18 Dec 2026 06:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 586A5606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86781606A332;
+	Fri, 18 Dec 2026 06:28:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86781606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=M3foMgSt
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=i71HByHL
 Received: from mail.ideasonboard.com (unknown [IPv6:2401:4900:1c31:3f3e:cf6e:7423:f24d:a1ef])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9C765B2D;
-	Fri, 18 Dec 2026 07:25:28 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 543EA7E1;
+	Fri, 18 Dec 2026 07:25:34 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797575129;
-	bh=yPifVUJvVnyeglDpkd/3aygW5RW7ZeYtIXSIzeNJEm0=;
+	s=mail; t=1797575134;
+	bh=nR24QtMrFCToP1LI3xlT+Qs0M0UlWsO9Tn9q7oyh1OI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=M3foMgStIbg43tPqGegv7B3uA/Pvk/ixV2oEdmBnqAIpfCJilJT6tRSnExUgK1Y1J
-	 WGtVLAtuvZCfGvgtz2lV2XaiyIfaep98txflvmwQPqkIhHSbUTqJwqlkXBmLavNv1W
-	 na3sqdI/2dwBiTjKKcGZ0OlsTynPEYFm/psHe0Aw=
+	b=i71HByHLXZq9Vb7J95QNO5tF4ZgD//bO7KbB3OmWbie33kQQm3+ajp/RmUvL59qZk
+	 Gj0z4Td+e5slty32ZC2XeKuX9Sm7+TM/53I5v2Ezg4g0B0rRwmsF7/6keUruJ+YOWX
+	 ow4J8kqDMmGTbSrvdfKvNhVGdFeN9qDswGJ8zLXY=
 From: Jai Luthra <jai.luthra@ideasonboard.com>
-Date: Fri, 18 Dec 2026 11:56:22 +0530
-Subject: [PATCH v8 1/5] media: videobuf2-core: Move type check out of
- vb2_core_expbuf()
+Date: Fri, 18 Dec 2026 11:56:23 +0530
+Subject: [PATCH v8 2/5] media: videobuf2: Allow exporting of a struct
+ dmabuf
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-b4-vchiq-isp-v8-1-0d3c6d1cefc5@ideasonboard.com>
+Message-Id: <20261218-b4-vchiq-isp-v8-2-0d3c6d1cefc5@ideasonboard.com>
 References: <20261218-b4-vchiq-isp-v8-0-0d3c6d1cefc5@ideasonboard.com>
 In-Reply-To: <20261218-b4-vchiq-isp-v8-0-0d3c6d1cefc5@ideasonboard.com>
 To: Florian Fainelli <florian.fainelli@broadcom.com>, 
@@ -79,136 +79,166 @@ Cc: Hans Verkuil <hans@jjverkuil.nl>,
  Hans Verkuil <hverkuil+cisco@kernel.org>, 
  Sakari Ailus <sakari.ailus@linux.intel.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4673;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4966;
  i=jai.luthra@ideasonboard.com; h=from:subject:message-id;
- bh=yPifVUJvVnyeglDpkd/3aygW5RW7ZeYtIXSIzeNJEm0=;
- b=owEBbQKS/ZANAwAKAUPekfkkmnFFAcsmYgBrJNJybml5DhadHqy+2S4hEvD/Ed0wzqGMRFgp5
- Viaevv7InGJAjMEAAEKAB0WIQRN4NgY5dV16NRar8VD3pH5JJpxRQUCayTScgAKCRBD3pH5JJpx
- Ram2EACz2WoV269WGE3IrgsY5rHMvCcXyo3KJ2bEu9yiYWSoSojY1OARdc8qnmUNJ6jE2cuTCSn
- z+oDWCCV+zwJcFOcgiAmUddh/+8x8oqBeSF5h5vlI3O8TFnzVNybmowPnf68WSiwC7vfDh+0TYh
- zP6bVJ694tkjXo2Qm+35/f8QNeebwR/YDv4uGQups3QNJ16IjkwyF9dtHb1uwOMejarIQbL9O4K
- zHNY6rfYpsVPxaCPMNDiednDf0a89aovHiEqCqkiAGgRkUB2ngr0zNZjc/kIDCU8N+7Vbs0aJ8G
- YlOqrBS6K0nRmAwTlMKFnAhKfP0NfPt7T/rYt/zJ3LthJZkYFXhZfAMbf6P1eJl247rUBVbNL/g
- IFH+o9ImsWVOkH422oelyTAwrRl/G84OdpL0kK00EzBAienMZZovEj7Fyq4g6aIsJXemovffqt7
- qlnc3W8EwZkwX6Kq818Byoi+VB3qE87gZQ3FHbDDTji66dy1W9RLXMFJSaVr6Zo38dwJOTbtYiE
- JV69HNY5v+7RG94hITGSpSPjduHTafzWug+wQsYX6785GSBCMWQgAhePV5esbDu/hxIKp59a8/r
- H+XsRF4vC3bD8zp8b04D6A6M5BWI8UHdPnFmdY4Lr8zjqovwJ+MStBwBC+vFAl8FcIccDbRxf2S
- oDy1oLQ7d8evSvA==
+ bh=73HGcbqAiYTY9g5MJcWQPoTmyshki7XI68lkgW7PmJA=;
+ b=owEBbQKS/ZANAwAKAUPekfkkmnFFAcsmYgBrJNJzBymTbnhMzCsupnOV2QuzHbqZYJKlEVaC5
+ iWO6tgUJ96JAjMEAAEKAB0WIQRN4NgY5dV16NRar8VD3pH5JJpxRQUCayTScwAKCRBD3pH5JJpx
+ RcmkD/90PJBzKdR3ZrvOh/LF9zj3Y46Jd6vPZrZmGXbAixs/cS3avXA2dm6ELotTLsJI7f7oBod
+ anW4uLzyyLleeWpmk9KpZ+Z1VCpMZO5xAFIUmfgJDnQQvVCEtmMmhfbE649BTtIamA4VRFZCsx7
+ BmQiU+VLgdm3wmXvW3PkECNHEBQFm6ot9bGpTM7b7mA4belyyxer0L+gmO+Pkw5iOG6FHfK9wfx
+ NMV4bC+oFCwA0HqiTRqrCEJfhORKutaVJ8JWqftAKSDo3KJQEaLRcwwV8qRp0FsEfkiz2GK6Eqp
+ kSnJg56tLtueOIAe4pAHxuaMGtxWA3iCguy+m8RSvzEhKfQHzMkbYO/fXSs4Ifjr5sJauYHQLM1
+ 6zp9H8cHmc2nMDIjYjX9RWw6mGRLqldY660UNQEAD9ZXoIAfDk5afsp3dX1aZWVUEQqiZpX1IIm
+ 2B8MIpFwXM5aPIJeUcJwuYtbbWTjD7LoeInCdS9/gtM+gDGrlsy4/wbJzjjq/L+HXEBkvRCpyi+
+ Sg4GJ7Uk4O2rpAH5tbBxLN9VxOLEkF49L/ilV/FHv8e+9KrsU8XujEUoChcwwXCvHuYoXRwc5Q6
+ 1OnJ3CVsVpV6xa2xl+joErkzkb/ZgzF/mYtDLSsE5s4WeCJE/V+5rQzQwxxTXv54/EjmroUXq86
+ 5RxHCj7PW666LdQ==
 X-Developer-Key: i=jai.luthra@ideasonboard.com; a=openpgp;
  fpr=4DE0D818E5D575E8D45AAFC543DE91F9249A7145
 
-vb2_core_expbuf() takes the type of the exportbuffer as an argument and
-checks if it matches the type of the vb2 queue. Move that check to the
-caller (vb2_expbuf).
+From: Dave Stevenson <dave.stevenson@raspberrypi.com>
 
-There is only one other user of this, which is dvb-core, where the check
-was anyway redundant as it passed the vb2 queue type instead. So update
-it too.
+videobuf2 only allowed exporting a dmabuf as a file descriptor,
+but there are instances where having the struct dma_buf is
+useful within the kernel.
 
-Suggested-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Link: https://lore.kernel.org/all/20260910150454.GP1892234%40killaraus.ideasonboard.com
-Reviewed-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Split the current implementation into two, one step which
+exports a struct dma_buf, and the second which converts that
+into an fd.
+
+Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
 Reviewed-by: Paul Elder <paul.elder@ideasonboard.com>
 Tested-by: Paul Elder <paul.elder@ideasonboard.com>
+Reviewed-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Acked-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Acked-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Jai Luthra <jai.luthra@ideasonboard.com>
 ---
- drivers/media/common/videobuf2/videobuf2-core.c | 9 ++-------
- drivers/media/common/videobuf2/videobuf2-v4l2.c | 8 ++++++--
- drivers/media/dvb-core/dvb_vb2.c                | 3 +--
- include/media/videobuf2-core.h                  | 5 ++---
- 4 files changed, 11 insertions(+), 14 deletions(-)
+Changes in v6:
+- None
+Changes in v5:
+- Update documentation of return type to only ERR_PTR and not NULL
+Changes in v4:
+- Return a pointer to struct dmabuf instead of passing it as a double
+  pointer argument and returning an int for errors (Laurent)
+- Document the return type (Paul)
+---
+ drivers/media/common/videobuf2/videobuf2-core.c | 45 ++++++++++++++++---------
+ include/media/videobuf2-core.h                  | 16 +++++++++
+ 2 files changed, 45 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index b0a6084f1757..5e318165659f 100644
+index 5e318165659f..7b99d39d7cb1 100644
 --- a/drivers/media/common/videobuf2/videobuf2-core.c
 +++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -2419,8 +2419,8 @@ static int __find_plane_by_offset(struct vb2_queue *q, unsigned long offset,
+@@ -2419,50 +2419,63 @@ static int __find_plane_by_offset(struct vb2_queue *q, unsigned long offset,
  	return 0;
  }
  
--int vb2_core_expbuf(struct vb2_queue *q, int *fd, unsigned int type,
--		    struct vb2_buffer *vb, unsigned int plane, unsigned int flags)
-+int vb2_core_expbuf(struct vb2_queue *q, int *fd, struct vb2_buffer *vb,
-+		    unsigned int plane, unsigned int flags)
+-int vb2_core_expbuf(struct vb2_queue *q, int *fd, struct vb2_buffer *vb,
+-		    unsigned int plane, unsigned int flags)
++struct dma_buf *vb2_core_expbuf_dmabuf(struct vb2_queue *q,
++				       struct vb2_buffer *vb,
++				       unsigned int plane, unsigned int flags)
  {
  	struct vb2_plane *vb_plane;
- 	int ret;
-@@ -2441,11 +2441,6 @@ int vb2_core_expbuf(struct vb2_queue *q, int *fd, unsigned int type,
- 		return -EINVAL;
+-	int ret;
+-	struct dma_buf *dbuf;
++	struct dma_buf *dmabuf;
+ 
+ 	if (q->memory != VB2_MEMORY_MMAP) {
+ 		dprintk(q, 1, "queue is not currently set up for mmap\n");
+-		return -EINVAL;
++		return ERR_PTR(-EINVAL);
  	}
  
--	if (type != q->type) {
--		dprintk(q, 1, "invalid buffer type\n");
+ 	if (!q->mem_ops->get_dmabuf) {
+ 		dprintk(q, 1, "queue does not support DMA buffer exporting\n");
 -		return -EINVAL;
--	}
--
++		return ERR_PTR(-EINVAL);
+ 	}
+ 
+ 	if (flags & ~(O_CLOEXEC | O_ACCMODE)) {
+-		dprintk(q, 1, "queue does support only O_CLOEXEC and access mode flags\n");
+-		return -EINVAL;
++		dprintk(q, 1, "queue supports only O_CLOEXEC and access mode flags\n");
++		return ERR_PTR(-EINVAL);
+ 	}
+ 
  	if (plane >= vb->num_planes) {
  		dprintk(q, 1, "buffer plane out of range\n");
- 		return -EINVAL;
-diff --git a/drivers/media/common/videobuf2/videobuf2-v4l2.c b/drivers/media/common/videobuf2/videobuf2-v4l2.c
-index 5a1ee5eb9c0f..aee1a9244a7b 100644
---- a/drivers/media/common/videobuf2/videobuf2-v4l2.c
-+++ b/drivers/media/common/videobuf2/videobuf2-v4l2.c
-@@ -877,14 +877,18 @@ int vb2_expbuf(struct vb2_queue *q, struct v4l2_exportbuffer *eb)
- {
- 	struct vb2_buffer *vb;
+-		return -EINVAL;
++		return ERR_PTR(-EINVAL);
+ 	}
  
-+	if (eb->type != q->type) {
-+		dprintk(q, 1, "invalid buffer type\n");
-+		return -EINVAL;
-+	}
+ 	if (vb2_fileio_is_active(q)) {
+ 		dprintk(q, 1, "expbuf: file io in progress\n");
+-		return -EBUSY;
++		return ERR_PTR(-EBUSY);
+ 	}
+ 
+ 	vb_plane = &vb->planes[plane];
+ 
+-	dbuf = call_ptr_memop(get_dmabuf,
+-			      vb,
+-			      vb_plane->mem_priv,
+-			      flags & O_ACCMODE);
+-	if (IS_ERR_OR_NULL(dbuf)) {
++	dmabuf = call_ptr_memop(get_dmabuf, vb, vb_plane->mem_priv,
++				flags & O_ACCMODE);
++	if (IS_ERR_OR_NULL(dmabuf)) {
+ 		dprintk(q, 1, "failed to export buffer %d, plane %d\n",
+ 			vb->index, plane);
+-		return -EINVAL;
++		if (!dmabuf)
++			dmabuf = ERR_PTR(-EINVAL);
+ 	}
+ 
++	return dmabuf;
++}
++EXPORT_SYMBOL_GPL(vb2_core_expbuf_dmabuf);
 +
- 	vb = vb2_get_buffer(q, eb->index);
- 	if (!vb) {
- 		dprintk(q, 1, "can't find the requested buffer %u\n", eb->index);
- 		return -EINVAL;
- 	}
- 
--	return vb2_core_expbuf(q, &eb->fd, eb->type, vb,
--				eb->plane, eb->flags);
-+	return vb2_core_expbuf(q, &eb->fd, vb, eb->plane, eb->flags);
- }
- EXPORT_SYMBOL_GPL(vb2_expbuf);
- 
-diff --git a/drivers/media/dvb-core/dvb_vb2.c b/drivers/media/dvb-core/dvb_vb2.c
-index 672b0efdca21..fe7a6554b30e 100644
---- a/drivers/media/dvb-core/dvb_vb2.c
-+++ b/drivers/media/dvb-core/dvb_vb2.c
-@@ -357,8 +357,7 @@ int dvb_vb2_expbuf(struct dvb_vb2_ctx *ctx, struct dmx_exportbuffer *exp)
- 		return -EINVAL;
- 	}
- 
--	ret = vb2_core_expbuf(&ctx->vb_q, &exp->fd, q->type, vb2,
--			      0, exp->flags);
-+	ret = vb2_core_expbuf(&ctx->vb_q, &exp->fd, vb2, 0, exp->flags);
- 	if (ret) {
- 		dprintk(1, "[%s] index=%d errno=%d\n", ctx->name,
- 			exp->index, ret);
++int vb2_core_expbuf(struct vb2_queue *q, int *fd, struct vb2_buffer *vb,
++		    unsigned int plane, unsigned int flags)
++{
++	struct dma_buf *dbuf;
++	int ret;
++
++	dbuf = vb2_core_expbuf_dmabuf(q, vb, plane, flags);
++	if (IS_ERR(dbuf))
++		return PTR_ERR(dbuf);
++
+ 	ret = dma_buf_fd(dbuf, flags & ~O_ACCMODE);
+ 	if (ret < 0) {
+ 		dprintk(q, 3, "buffer %d, plane %d failed to export (%d)\n",
 diff --git a/include/media/videobuf2-core.h b/include/media/videobuf2-core.h
-index 4b4f4c15c53a..feda638d0064 100644
+index feda638d0064..45bfe8a2a12a 100644
 --- a/include/media/videobuf2-core.h
 +++ b/include/media/videobuf2-core.h
-@@ -959,7 +959,6 @@ int vb2_core_streamoff(struct vb2_queue *q, unsigned int type);
-  * @q:		pointer to &struct vb2_queue with videobuf2 queue.
-  * @fd:		pointer to the file descriptor associated with DMABUF
-  *		(set by driver).
-- * @type:	buffer type.
-  * @vb:		pointer to struct &vb2_buffer.
-  * @plane:	index of the plane to be exported, 0 for single plane queues
-  * @flags:	file flags for newly created file, as defined at
-@@ -973,8 +972,8 @@ int vb2_core_streamoff(struct vb2_queue *q, unsigned int type);
-  *
-  * Return: returns zero on success; an error code otherwise.
+@@ -954,6 +954,22 @@ int vb2_core_streamon(struct vb2_queue *q, unsigned int type);
   */
--int vb2_core_expbuf(struct vb2_queue *q, int *fd, unsigned int type,
--		    struct vb2_buffer *vb, unsigned int plane, unsigned int flags);
-+int vb2_core_expbuf(struct vb2_queue *q, int *fd, struct vb2_buffer *vb,
-+		    unsigned int plane, unsigned int flags);
+ int vb2_core_streamoff(struct vb2_queue *q, unsigned int type);
  
++/**
++ * vb2_core_expbuf_dmabuf() - Export a buffer as a dma_buf structure
++ * @q:		pointer to &struct vb2_queue with videobuf2 queue
++ * @vb:		pointer to &struct vb2_buffer
++ * @plane:	index of the plane to be exported, 0 for single plane queues
++ * @flags:	file flags for newly created file, as defined at
++ *		include/uapi/asm-generic/fcntl.h.
++ *		Currently, the only used flag is %O_CLOEXEC.
++ *		is supported, refer to manual of open syscall for more details.
++ *
++ * Return: returns a pointer to &struct dma_buf on success; an ERR_PTR otherwise.
++ */
++struct dma_buf *vb2_core_expbuf_dmabuf(struct vb2_queue *q,
++				       struct vb2_buffer *vb,
++				       unsigned int plane, unsigned int flags);
++
  /**
-  * vb2_core_queue_init() - initialize a videobuf2 queue
+  * vb2_core_expbuf() - Export a buffer as a file descriptor.
+  * @q:		pointer to &struct vb2_queue with videobuf2 queue.
 
 -- 
 2.56.1
