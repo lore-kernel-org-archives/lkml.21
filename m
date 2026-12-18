@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584224;
-	b=Xzf3RcsVmtv+5Y4VBT0P6503MCVZlYVfOIwd4RSJkU09Sc6BHMZP+e9VHCj9Ktwf2tZQ
-	 GudiCuxRdiyjzC0n2lsUKxbSTuNSk9UFFTBg9oVbThXAle1EOSXMRdy4mach3lge3sUY3
-	 mridEPqEGrKGIe55bmLsfOGRrZh3q9FGWjb2FzvG537K/ga1Uijnid+BwXL+dS77uG4wj
-	 rqbXrvznKpXsY4Os42Bxb16dFVYsOkxqjeHZzf5mgindlrnbTAH+8XENf+kzNAcWyFqL8
-	 ZXGMCa7T2n7fStjqg6Tb/3K+hx9ZfB/I+7kLFv1DMpu//4Cwv6edhlhgTDSW/ic+yug==
+	t=1797584240;
+	b=U17CdkMCdDRJB703wsvMI1APJjQIEViXPaO8aHxV4am5yGaCUuufw49//pHfQbtdsURv
+	 2uZRwa5Zwsv5yubYt5RNslZDHYTTOVmnuQTT9J3XTIUBz8Am/o+w1nJdxB0zshog+i5Bz
+	 8Bnzmv2OsAKp3q3kpa62GRaztAg8asTpC7si2vdfU5O7sWtkcCNLoyPaf0KqPUDGCKiE9
+	 iwRbc7FulR+bQgvDDeXoc/xU8DMAxPzx91isFmGQXElaK2+OkgIkid1gjto13Nx4P79C8
+	 qYt9la7N8vSe3++Kq8rv0ahW286d4tOI9s41G6GZDX/pQoXxf9a919Ft90hPqa/MQaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584224;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LCxc8adwutbuMlpGCIg4Y0S+GvuX5QPQTRzQscOtm7o=;
-	b=ItZ9lGUJhMDmbsP8wCoCBa/xTTE4zh2/zpoWbpaWn3wDDLJsxBTEUW3Tdlv/ORhke+Ir
-	 87d5Hd+MBul7Px9ZBoKjm9F+mH70omSTIvkG5NOqZBPcwwAUX9R9T3evHPIFLcmrtRotx
-	 eXreg+/9CmmIVyb6XIj9ijIakagUeImbVyVpNMlLiLxm3HaBHqUpJDCnobxtJzL25ke8x
-	 YELNp6uiDIX2/GxvYwJiNCseCDm6JLcrKwwhhimMH4XrjQob6eBQsA24Wbg510q6Qjc7B
-	 VsA7cg9XMUZSRCOHCCchVChRWNjgoRXThgZEVq1Fv8prP8AbBYoGsE8nwRoth6mQvCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584240;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=t1qim3p2zg0CEOA5NmjlTRiOyW6VUfAV1uF81KN70gY=;
+	b=z0UfzT1fTOTxRJidKwe7cgVaoWKZEcE1Z1wununQ3ylO190zzz0ob5R5yxq6yRHHwczC
+	 0oKm0XBA9NyWv2OOhJeorWKU4z0sBU0KWpp0c3v1l/m49fC55AkogZ5cnmMlLvVLvfRyT
+	 Mb8eDx9twFKpyOE2wtJVFSf5AIySoKuTbWK/ihaLu/d+Ykbt3UM2He6FvbpWTU8SlK+TN
+	 u8XV99ZMQRIOSFPw/x+p9sU4ZDwz0f+KBj5+N+hrjZIMfHBu7HyEw7iB2LbeXfXAmJOjW
+	 FBAJfFN88bIBudFCWmOsVBToZ/UdlcI9zYoOTMtMtVEqelxp94W0ojYPbW5rA2V/7OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=PUP4UXsW;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZkEc7Ku;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E322860A263F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E322860A263F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40600606A331;
+	Fri, 18 Dec 2026 08:57:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=PUP4UXsW
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so749641a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:57:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797584223; x=1798189023; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LCxc8adwutbuMlpGCIg4Y0S+GvuX5QPQTRzQscOtm7o=;
-        b=PUP4UXsWUcvBMl0cr+oU8K3xfbpyShklXuloXFU9XN/wrcwg9PRl46w1U68zRFUQwy
-         yC/FSOb7xkMyeGqXv67m2UZPRIP8oQhyzOMykdRltBujZwb/ECEEl3c6GWxJKxolJoSq
-         jTWAYINSA8mJ0ppZs9TWC9aL7KjYh2/jF4i0Ugr4cAcFrd7eAJhFgBgcgUxlXPJmKyj3
-         dyk31OE6xUKz2daxwak8XnZjhDqKZ8VGHuADFfDEw6mJTaCa2DSh072EPWAL0Ymyuksk
-         2JqTOigwE9/CNve6u2lz+zk5yOJ5P2/HE8roaewO+oJTNnU+jOB+RgS/FPXU0stISQAc
-         C6sA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797584223; x=1798189023;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LCxc8adwutbuMlpGCIg4Y0S+GvuX5QPQTRzQscOtm7o=;
-        b=NOEzj+B826wbfyiJHgmc0TE2g/2zKiCTvugO/bt4+ojORSXejGq0G7CoomXoeKSBd3
-         enDlo2YyIkcG7n5HBwHkJPpZ/fBctIvyEo/sVlBXcgiz4uSa7JYPtAlKsrJB1ARxJqF9
-         IhiRaT1+AOTGWMnaBgfn3DJl6WRvD1uGfMVdIa/Bg8f8L/Tw2M10Kv2XZmr2lh+N1/FT
-         J54f8WD/kphCB8KnY47g26eyInKtFg2NX8QkNKlWwBJui4OnmI2xXU2o2OhU3LMK7w6A
-         KlA0zcq/2xCR7vsFCnHgBulZRHtASnAR63xrDPKmrxR16Anoa2woE//8BF9FA4HaGOCV
-         jVtA==
-X-Forwarded-Encrypted: i=1; AL+hErFGfIyZtXKVaFK97YNhwjg4kO4z8kBljO7r8sO73xXZs9/MnVMhkls2qAcbnWWWBVzKQFebijp2KKzFNfM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlr0/wyzpkd2pbkudsO9pWgbnvVr6dDC2AkvVLxhPCn4c7++Ts
-	mM158/gjvDzvikv7t4kziGC69E0eERIxko79QERQPxgP6RE8BsfKc9cKGd2XOHBDwdc=
-X-Gm-Gg: AZFdTZfWHdtDdxdZ1t7irZCX1/Y0IZ2wQm5M/EdkT51dvAToWMqAOyrXnOFVr2/BKzv
-	faITdExFHEp/3tQ8k1xocCTILdexpGQLHlxO+gD/528Wlc0C/s0aWJrGbLSY1ksm2iL6xz/qSe/
-	XERzJgwOuEXebT6Oc3ufmmPBZdddjwWcYB/fQEaA/VQViN3+/rTlYJeFLUCbUcXRp0V341L9Ybj
-	PpQSclnoacwe5aWuLfgfzXZdMQ9hbQqSUvF7jXf3SdkyOfAl2DNgJSNvwlncfQamRSKtycn0SAB
-	B5sVd3BBei2vmNDJPj9vR8VdcIFeE912+3ivALJ3sTUznQj4OPIdG13o9JAvEzdsp6pI4IybPoe
-	3vrUtHo5Ua8X818gmLvYZ/yIa+R6BveKNzQcu4rCRcX5lUD3GXjPMzP5UMDbR3/6+xVaKX+jKfy
-	tWCFUVVm/3CsrTE9DzwxVfDMZtXVqaHltj1TPifJ4DtH+2ZILCTqausV2MvM4IPpOkH9utaY0ze
-	RPSb9+WBH6spmtcUIM8+4Bi9eCpnTQOfUWViB+1ZN4gp+VPKToJEA2En5LnxdPNkr4vtYvgqjGn
-	GjnKhPdZ7AzL5FNek3ueRagk2b6n8ra/FZF+dYOECOwg1VmR6mr/vzbbpExCYytT3hbrqXwo1Sm
-	E8b2coooXACB9gAsU4g3N+DzL7R3cfpts7QdGuilV57T9gaz3q3FASmhR
-X-Received: by 2002:a05:6a20:4305:b0:424:d3d7:11cc with SMTP id adf61e73a8af0-42b441eb1f9mr1331956637.20.1797584223493;
-        Fri, 18 Dec 2026 00:57:03 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8fdd5sm8023304a12.26.2026.12.18.00.57.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:57:03 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Jacky Chou <jacky_chou@aspeedtech.com>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 08/13] net: ftgmac100: Remove obsolete ndo_poll_controller
-Date: Fri, 18 Dec 2026 08:56:51 +0000
-Message-ID: <20261218085656.3904602-9-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <20261218085656.3904602-1-william@wkennington.com>
-References: <20261218085656.3904602-1-william@wkennington.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZkEc7Ku
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99AD81F000D9;
+	Fri, 18 Dec 2026 08:57:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797584239;
+	bh=t1qim3p2zg0CEOA5NmjlTRiOyW6VUfAV1uF81KN70gY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=oZkEc7KuWC5CocVj7apJB068LzFw7wFRxtBJMYoLzNhuQnigs1ps2XN9x7ebibEYI
+	 0BgC2vu11uUESZB9Fogkf8auUCrkUOsE4CDjk01YUkkfQne/SQ1MLpGVudURYRAJj6
+	 v6zATxihTpU2yC21/W5dfUziF8Gl4GkMpyFZvMWsoJkYSkCjIUuP7UlYwSj4BfnNdJ
+	 2mpj6nsMCcBjwoeOIXoxFZX5cvLyOY5LeDkJ7inDWLrPHK4Rg5k+prfcEwLaVucsbH
+	 stzfGKhicpTxvhFe1uWP08KsvVq1HabvGv0SteJqqc5BZep2+/vlD3SFXQETfIlWpe
+	 7/0PKnkT1YrVA==
+Message-ID: <11e83692-3742-4285-92a9-9d53238a5ce8@kernel.org>
+Date: Fri, 18 Dec 2026 09:57:07 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,79 +51,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
+ memory
+To: Wandun Chen <chenwandun1@gmail.com>
+Cc: vbabka@kernel.org, rostedt@goodmis.org, hannes@cmpxchg.org,
+ akpm@linux-foundation.org, ljs@kernel.org, bigeasy@linutronix.de,
+ clrkwllms@kernel.org, hughd@google.com, Alexander.Krabler@kuka.com,
+ liam@infradead.org, rppt@kernel.org, mhocko@suse.com, mingo@redhat.com,
+ peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org,
+ dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, surenb@google.com,
+ brendan.jackman@linux.dev, ziy@nvidia.com, matthew.brost@intel.com,
+ joshua.hahnjy@gmail.com, byungchul@sk.com, gourry@gourry.net,
+ apopple@nvidia.com, shakeel.butt@linux.dev, pfalcato@suse.de,
+ jannh@google.com, riel@surriel.com, harry@kernel.org, lance.yang@linux.dev,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev
+References: <20261216041725.3378564-1-chenwandun1@gmail.com>
+ <54060580-ec54-41e9-a89e-5c63afdc5fd4@kernel.org>
+ <aySOW6bAP9rbm1X_@PC-Lenovo>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <aySOW6bAP9rbm1X_@PC-Lenovo>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-netpoll_poll_dev() already drives all registered NAPI instances via
-poll_napi() (which serializes against napi_disable() through
-NAPI_STATE_NPSVC). Implementing .ndo_poll_controller by calling
-ftgmac100_interrupt() directly is obsolete for NAPI drivers and can
-invoke the interrupt handler outside normal IRQ serialization while
-also ignoring budget == 0 semantics.
+On 12/18/26 03:13, Wandun Chen wrote:
+> On Thu, Dec 17, 2026 at 03:32:04PM +0100, David Hildenbrand (Arm) wrote:
+>> On 12/16/26 05:17, Wandun Chen wrote:
+>>> From: Wandun Chen <chenwandun@lixiang.com>
+>>>
+>>> Real-time applications mlock memory to avoid page faults. If compaction
+>>> installs a migration entry in a locked VMA, a task accessing the page
+>>> can still fault and wait for migration without priority inheritance.
+>>> Alexander Krabler reported stalls of up to 1.1 ms during compaction on
+>>> PREEMPT_RT [1].
+>>>
+>>> Even with compact_unevictable_allowed=0 (the default on PREEMPT_RT),
+>>> compaction can still install migration entries in locked VMAs and
+>>> cause latency spikes on RT kernels. This can happen in the following
+>>> cases.
+>>>
+>>> 1. The mlock LRU batch sets PG_unevictable after PG_mlocked. Isolation,                                                                                                                  
+>>>    which checks only PG_unevictable, can select a folio in that window. 
+>>> 2. Even if compaction also checks PG_mlocked at isolation time, mlock can
+>>>    still set it after the folio has been isolated.
+>>> 3. A partial munlock() can clear PG_mlocked on a large folio while some
+>>>    pages remain mapped in a locked VMA.
+>>>
+>>> The series is organized as follows:
+>>> Patch 1: adds a per-task context so the migration code can detect
+>>>          when the current task is running compaction.
+>>>
+>>> Patch 2: makes compaction skip mlocked folios and check for locked
+>>>          VMAs under the page table lock before installing migration
+>>> 	 entries.
+>>>
+>>> Patch 3: makes the mlock walk wait for migration entries it encounters
+>>>          when compact_unevictable_allowed is 0.
+>>
+>> Why is this so complicated? For try_to_unmap() we already have we already have
+>> TTU_IGNORE_MLOCK to decide whether to refuse unmapping in mlocked VMAs (and to
+>> restore a missed mlock while at it).
+> 
+> Thanks for the review, and happy holidays, David :)
+> 
+> If I understand you correctly, this is basically what I did in v2 [1].
+> 
+> I passed the migration reason to migrate_folio_unmap() to check
+> whether the migration was initiated by compaction. If so, and
+> compact_unevictable_allowed was set to 0, I passed TTU_RESPECT_MLOCK
+> to try_to_migrate() to prevent installing migration entries in
+> mlocked VMAs.
+> 
+> However, after some further analysis, I realized that this approach
+> didn't cover the split path in migrate_pages_batch().
+> 
+> migrate_pages_batch() may call try_split_folio() to split a large
+> folio. For a mapped anonymous folio, the split path also calls
+> try_to_migrate() via unmap_folio(). At this point, we can still
+> check whether the VMA is mlocked in try_to_migrate_one(), but we
+> have no way to tell whether the split was initiated by compaction
+> based on the existing arguments.
+> 
+> I was reluctant to pass the migration reason all the way down
+> through the generic folio splitting APIs, as this would couple
+> them to migration-specific details. That's why I introduced a
+> per-task compaction context in patch 1 of this series (the
+> approach I took in v3 may not be ideal either).
 
-Remove ftgmac100_poll_controller() and .ndo_poll_controller, convert
-the RX loop in ftgmac100_poll() from do-while to while, and guard
-need_mac_restart on budget > 0 so netpoll's budget == 0 calls only
-clean TX completions without polling RX or restarting the MAC.
+Then we should look into a way on how to do this cleanly I think. It should be a
+migrate reason.
 
-Fixes: 030d9828703e ("ftgmac100: Add netpoll support")
-Signed-off-by: William A. Kennington III <william@wkennington.com>
----
- drivers/net/ethernet/faraday/ftgmac100.c | 22 +++++-----------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
+Maybe we can derive that from the context somehow, or forward it in a different way.
 
-diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index 0801fade5ec29..41b6a5e5e4dc6 100644
---- a/drivers/net/ethernet/faraday/ftgmac100.c
-+++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -1320,15 +1320,17 @@ static int ftgmac100_poll(struct napi_struct *napi, int budget)
- 		ftgmac100_tx_complete(priv);
- 
- 	/* Handle RX packets */
--	do {
-+	while (work_done < budget) {
- 		more = ftgmac100_rx_packet(priv, &work_done);
--	} while (more && work_done < budget);
-+		if (!more)
-+			break;
-+	}
- 
- 
- 	/* The interrupt is telling us to kick the MAC back to life
- 	 * after an RX overflow
- 	 */
--	if (unlikely(priv->need_mac_restart)) {
-+	if (budget && unlikely(priv->need_mac_restart)) {
- 		ftgmac100_start_hw(priv);
- 		priv->need_mac_restart = false;
- 
-@@ -1725,17 +1727,6 @@ static int ftgmac100_set_features(struct net_device *netdev,
- 	return 0;
- }
- 
--#ifdef CONFIG_NET_POLL_CONTROLLER
--static void ftgmac100_poll_controller(struct net_device *netdev)
--{
--	unsigned long flags;
--
--	local_irq_save(flags);
--	ftgmac100_interrupt(netdev->irq, netdev);
--	local_irq_restore(flags);
--}
--#endif
--
- static const struct net_device_ops ftgmac100_netdev_ops = {
- 	.ndo_open		= ftgmac100_open,
- 	.ndo_stop		= ftgmac100_stop,
-@@ -1746,9 +1737,6 @@ static const struct net_device_ops ftgmac100_netdev_ops = {
- 	.ndo_tx_timeout		= ftgmac100_tx_timeout,
- 	.ndo_set_rx_mode	= ftgmac100_set_rx_mode,
- 	.ndo_set_features	= ftgmac100_set_features,
--#ifdef CONFIG_NET_POLL_CONTROLLER
--	.ndo_poll_controller	= ftgmac100_poll_controller,
--#endif
- 	.ndo_vlan_rx_add_vid	= ncsi_vlan_rx_add_vid,
- 	.ndo_vlan_rx_kill_vid	= ncsi_vlan_rx_kill_vid,
- };
+But IMHO handling it like try_to_unmap() is the clean approach.
+
 -- 
-2.98.0.rc1.299.g237ac43ce3-goog
+Cheers,
 
+David
