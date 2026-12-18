@@ -1,80 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797619054;
-	b=UmT0Rah8yOTfsz5sGUuKGBQtciEz//zZZ1C10YLl9BenMC5ltJxYOwUi1gXLU9dXfe9l
-	 Kj3vJoUlebtUxyRvsubLZUSOGiKLOIXlktUdySpFvuVKA7FULxHADcDZ5H7bTY81D9OFQ
-	 6BW3Z/NXYkZ4x70xdHVTkWJN+GmoIX3Mz5tpXRM+AOVAuvnjvVs0Z+2wfas6vltb1W8EF
-	 ajJY/qVD8uyzEqSWe7xd8OXVxCfvvQs2f844JWrW42PJOC4rZAAxS5QgsgbBG/AexMnWw
-	 jiZXj2S5Fy73+PTRbjRwIt2z4Su7nFio7hzcuG81x/GB0cF9CsQP0zt2lvBvsNuHgBg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619054;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=EJdPLkXkdSE0qbZ6moiOyeiYRe62iwbl39BwZQzFksY=;
-	b=hKw1pYMpSs7fv2wfvo/ss44h35QsIB0C/fRvxZsfoYfbrh3Y05PBFQUm6wrnzwONl1af
-	 D0t3eiKr2VTSflyiRqd1EEUU/J8oQPKKUXKKWq2wvUMRPcBoICh94xymEELIS9eIGxwLv
-	 bEcZWsCCZmFmmLg2NRgexSMdnAYZkEZ0/eLaHcflC3HbTmnhTJ1QCwCfcvfbNTu0XSIzt
-	 rBZiahWALQbEFUlvTGKaydH+2F4wpVxrIyC9u7q/802IrvpgvINWC6hYu52nFZF4OWfYj
-	 rUQ+3VwGR3Z1QBFRplXAPRddNRmZIt+wnIuX/B7aQVCeOLF2bFN09sG2+zYnM5TdPPQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWg90tQX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797619062;
+	b=1KHLy92JP0HombWiciXZAoUyx8+/sZdurp1ybFXbRH++BMVEz5yULlHjKQ9sXHElKGIa
+	 8in5n9lmt1uqCgPjWkXPzcGpYEe2sUyG72VYLBK6peBOI2JCG2h25Q1YY3G7RA2/gZSeG
+	 0yhXouq6OeNyDeWreSGjdWFcPT0nClo+Wk/sGSVgOtIQRhtGq2La2HV/pvnOT7jYM4VOa
+	 cu5R1u5Z3uKNrYnpspAsIGS1PgPwrcPgryBCBRzikGysOqj2mk74gqwxOFtuADRgqHMe7
+	 Z8CqpkwvyCBfuq9KmhyPh4eRgKtyA1YinmFCgcbu5y1UzVMEsb6H+1ghawr0ZG7gOtg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619062;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=cdzS0V4rm+/Zjwl2OtkQjHf2yEhxiiNNWsaUMQ4MDQ8=;
+	b=EK/cprAunB4nVVuDp8PurYyJNz1St04u35QiIU19EN/9WvyS/C+Yi7HnDV5W+KVqEyWZ
+	 7wJg92axlE5EKHOMTQrNemjQBVS9tIvlnafvTok4VpdRm6IkyfkUgFKqjg1t/IWxJr4vN
+	 5axKHQjM1DxntuKBGqLMvxPVZND38pPcR9hqx16s6VGS9e8u/qRsYV7p9NomqME/dJj6k
+	 XNSebT0E5kpQXXNuT5QkgGBXaaNx5WSQT9a8xFxQcX0NLTnr/+OK3C/zgCUCgPkQxY38y
+	 uZKdBW64Q+RJk8EyoZHb8Uovye55IEzJ4vsLEulC29zI0uj6QDf1Mooz9cfDn1K+lBg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=viWYHcrv;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C5E3606A32D;
-	Fri, 18 Dec 2026 18:37:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4378606A336;
+	Fri, 18 Dec 2026 18:37:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4378606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWg90tQX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797619054;
-	b=tpAd/k4mBnUrOmSU9VWyEzPiYbXtg9vLiCrE5BOdT35J4rdcPKZysFBEVq8nPHUmXpqz
-	 CLh4OebSRTrEs/nFju7db3bxlylgf7NsxJoqwmtW7KSlRVXjQsmnqE8URybLgBm7+aBt9
-	 W6WkvdaWb7iy8giDdgxnWCt76TLdliO5ctRgR6w8Np6HU7HGVw6hGu/xII+UHsx1KwFgw
-	 Cvulkf7xHOWW3YFE89za9YxpsTDT/RhwLqTHwJEj+xJ8TlImF4P3fMkt9pUUI5hzUn/O8
-	 bq1Pc5VkpLv1z/H8ub02FOpmyL1ruvpuhVDOcw8yBK0rRyiYuyklCXPX2Hv7bbWyqQg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797619054;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=EJdPLkXkdSE0qbZ6moiOyeiYRe62iwbl39BwZQzFksY=;
-	b=RtDpDZbAG0uxUy6TqqPv6ImrUquXgtKAdL5pc63+LkXfHS7Ueg3NrGovYJN0YUO3iq7F
-	 QMlBXLMdMIs5jlcZEvxovtXrYuMzPXYKEaMBXdNOyf0cFKqFNzhKvkKfbTdcljaYh8fiq
-	 eE5tLaQe14AX/ElR/xZzP83lE0EUenxU/ZDWyliQYvHP/0ZoNZs8ee033/dZ/Y9W1sCIt
-	 TO71mHjfuNAyjmBmQdd5hD75fEGT9c8+AO29D+ff8ClzuH2sisfS0SnlosXX4Ymco4KZo
-	 CwgesGlpO5D+ddzjApZfmr+7VR469PMIyaMrPMON1Wo0ZuX95cYNvdOjzVOQd8V+9+g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 973C51F000D9;
-	Fri, 18 Dec 2026 18:37:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619054;
-	bh=EJdPLkXkdSE0qbZ6moiOyeiYRe62iwbl39BwZQzFksY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=iWg90tQX1FajPzzR0zrV19ezD6vwnqozLKzoariqwb19TQcMZIz7/HPLM53a+oH+/
-	 5qo7pdnCXBbyRVcSB/wnnEdeSHDwisQGYeO8gSZ8X0T7vCLRSkOVH/pMKBdpUiZysp
-	 zlEmSK9LKgUUy9EQE/ZHz+Ed0RTN3hMDtAz7z3N70hvSFSZ46nHnHsGAYc5UAd7//G
-	 Wr3SEb8F6EkSm70zpVgZD2RftFCO8cgasiBHkba4xmScd3WDuF/TY8rmTFLADWzFgC
-	 ZAfHbX8JUgfB3+qx5ijJvcYvBEAgasGLlZu7zL9u62FCeLo9DDJwuwnjKyuy87yADf
-	 4OYh9en2jeffg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E4DFF55464;
-	Fri, 18 Dec 2026 18:37:32 +0000 (UTC)
-From: Roland Dreier via B4 Relay <devnull+rolanddreier.rivian.com@kernel.org>
-Subject: [PATCH v3 0/3] dmaengine: dw-axi-dmac: Fix LLP search, error
- reporting, and error dump
-Date: Fri, 18 Dec 2026 18:37:17 +0000
-Message-Id: <20261218-dw-axi-fixes-v3-0-0ef4bc58e0d7@rivian.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=viWYHcrv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=cdzS0V4rm+/Zjwl2OtkQjHf2yEhxiiNNWsaUMQ4MDQ8=; b=viWYHcrvRirYrwXy/zCw2wxDnK
+	52VoAIql9In82mDFivZBDFxot7ArteELcDmalsPq0SZaXoSFlN9BoTaAgZSR9mBe65k+vT5aMFZJo
+	ONTT845XHWHpN7pGIs5KFPeOB5L77bG/MHjLUZKisfpL4TC4kxIzUU+1++hfYWN6KMxc=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xecpk-005wr0-K0; Fri, 18 Dec 2026 19:37:36 +0100
+Date: Fri, 18 Dec 2026 19:37:36 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Leon Romanovsky <leon@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@suse.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, dmitry.torokhov@gmail.com
+Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <eaab10e5-77ae-4d27-a1fc-87116999009b@lunn.ch>
+References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
+ <20261217-driver-attach-legacy-v1-2-64c90fd93600@nvidia.com>
+ <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org>
+ <20261217185243.GD32164@unreal>
+ <DNNB8M70HSA3.1VKO6I24X9EQV@kernel.org>
+ <20261218072916.GH32164@unreal>
+ <DNNW2Y07E8KZ.3VU1W4S1V707Q@kernel.org>
+ <cb1894a0-804b-43d1-a1cc-981b89208840@lunn.ch>
+ <DNO26HJM78MB.2XEED3NM3E44I@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,68 +74,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAF19JWsC/3WNzQ6CMBAGX8X0bE1/oFBPvofx0NJF1kQwLVYM4
- d1t8WA08TjZb2ZnEsAjBLLfzMRDxIBDn0BuN6TpTH8Gii4xEUwozpii7kHNhLTFCQItWqaUqZy
- uBCNJuXlYD8k4nt4c7vYCzZgbedFhGAf/XP9Fnnd/0pFTRqWVXENRKqflwWNE0++a4UpyO4qPL
- Xj9Y4tkG2NLWxpgWtdf9rIsLwbQn8D5AAAA
-X-Change-ID: 20261006-dw-axi-fixes-4f066a7d9720
-To: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, 
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>
-Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Roland Dreier <rolanddreier@rivian.com>, Frank Li <Frank.Li@nxp.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797619052; l=1717;
- i=rolanddreier@rivian.com; s=20260814; h=from:subject:message-id;
- bh=RwKIdU3IKzzvpIm1YjQ7WYvMBtBOwhyPk4AJ/ah0+yY=;
- b=Iqrinocv/TkRCzGCaJabcx4fW/5+gnqXun84EC1WlvEhlrZuLr8FAP6XiVIPLRURETbSgmNej
- C3KG+HNhgN8AGzEDWlFvNv7JZ2UlACUi7jnARV252RX8hTaEM4a547i
-X-Developer-Key: i=rolanddreier@rivian.com; a=ed25519;
- pk=C7SBXsDIlarq7BpINqyDL67XV/AGNqNt09NCCpFcExk=
-X-Endpoint-Received: by B4 Relay for rolanddreier@rivian.com/20260814 with
- auth_id=952
-X-Original-From: Roland Dreier <rolanddreier@rivian.com>
-Reply-To: rolanddreier@rivian.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNO26HJM78MB.2XEED3NM3E44I@kernel.org>
 
-Jia Wang fixed an out-of-bounds read in the LLI dump in commit
-e6b49f8016ee ("dmaengine: dw-axi-dmac: Fix LLI dump out-of-bounds access").
-The first patch is the same fix for the cyclic LLP search.
+> What does it take for your tooling to properly work? Is it enough if a patch
+> series applies to your tree?
 
-Patch 2 reports errors through tx_result for non-cyclic transfers so
-memcpy clients can tell when a copy failed partway through. Patch 3
-adds the error type and channel registers to the log and limits LLI
-dumps to descriptor and programming errors.
+Base the series on net-next, and use the correct tag in the Subject:
 
-Signed-off-by: Roland Dreier <rolanddreier@rivian.com>
----
-Changes in v3:
-- In patch 2, only update tx_result for non-cyclic transfers. As
-  Sashiko pointed out, a cyclic period callback can still be reading
-  the result when the error interrupt arrives.
-  https://patch.msgid.link/sashiko-outbox-276605@kernel.org
-- Link to v2: https://patch.msgid.link/20261218-dw-axi-fixes-v2-0-aab5b5ae0998@rivian.com
+https://www.kernel.org/doc/html/latest/process/maintainer-netdev.html
 
-Changes in v2:
-- Rebase on dmaengine/next as requested by Vinod. Use vchan_chan_dev()
-  in the error log to match the current driver.
-- Carry Frank Li's Reviewed-by on all three patches.
-- Link to v1: https://patch.msgid.link/20261006-dw-axi-fixes-v1-0-3b319e456d93@rivian.com
+It will then get picked up and run.
+ 
+> If so, I think we could split out a prerequisite series that has only the
+> relevant driver-core and phy changes and subsequently merge it with an immutable
+> branch?
 
----
-Roland Dreier (3):
-      dmaengine: dw-axi-dmac: Bound the cyclic LLP search to the descriptor
-      dmaengine: dw-axi-dmac: Report failed transfers in the descriptor result
-      dmaengine: dw-axi-dmac: Decode errors in the transfer failure log
+That could work, but it would be more normal to merge the core now,
+and then all the other parts in the next cycle.
 
- drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 59 +++++++++++++++++++++++---
- 1 file changed, 53 insertions(+), 6 deletions(-)
----
-base-commit: f09bbc0b0bf9dd8cb3145f2d6d4f7a26130f32e0
-change-id: 20261006-dw-axi-fixes-4f066a7d9720
+> I'd drop device_driver_attach_unrestricted() and probably go with something
+> along the lines of Leon's original patch in [1]. I could also imagine a
+> device_driver_attach_locked() helper, which would allow phylib to use
+> device_trylock() before checking whether a driver is already bound and hold the
+> device lock throughout the fallback attachment.
+> 
+> [1] https://lore.kernel.org/driver-core/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
 
-Best regards,
---  
-Roland Dreier <rolanddreier@rivian.com>
+The first version was broken in that it returned EPROBE_DEFER, when we
+are not in probe context. So that part will need some reworking. It
+can block on a lock, but it cannot fail, there is no recovery path.
 
-
+    Andrew
