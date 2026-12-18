@@ -1,95 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797568664;
-	b=EdjOZRmuSxnvilsr769RcsS++o8ZDDFfzVC0Ab71elg1TdXVLux0yTVejgdWLlie+PHu
-	 uP81ERiUsezpPKttTY1yCZrybZ7iOf1EaSh0v924cMuPMOaK+lxlb3mOzSUh2TavLgK6l
-	 TfnUaIrPg6JfTbRjanW3+MdW3rce4GPVyIt+T8iwjqXC8IZxSRTmFvgrPwURxm+ArkG+w
-	 YMtTMjX15jrDirp55bfRf/1niqCfDIFf8HkYZd8JCmL49mMiM8OfItkKjz56sTutEfvky
-	 AZXlq3xbDonbQ7MhSgLQ9wDMx7EyygnQznS7Xj3EzlvKNMEX4JtqakoHBciOki2s2tQ==
+	t=1797569059;
+	b=j/dW0eUrK1Ce6KSaCfFS5tgeFWsP/7f4JKp82OUrwgpIPKCCKOcxPaSNsZ8xkTzHoHDV
+	 u5eOIVOwwGfDfWkZRBxOJ+ij3HI6AOzmv2j2Xyp3FqViXaBs2CWAS+veB45Qccaz7HGF2
+	 kAucJnuoWZqKTyiYXZowHGvlhzdtOOhG2GyCNKhm1i89bzDp1LBdl6bWqm0EkZN5xLVNM
+	 0OlbRobdUfCdglAKmeZCzLK0XovGBmFCVSf/wwPoEeJhgHRc5nXn7ZiOkks+uKWYbXrin
+	 ChSCjWm5Vi7ngWgXnXu1M+5ULR7JvWy9QsvlJPQ6NegozTDbaFxbbCWgKcBIMKbt2cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797568664;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Q3vx3nFHE5negqfJ3QgpAcB/mdDjRBMKUUcdrIsn4Rs=;
-	b=cjyPN3S2Yi67C2lNb8LAEFZHnm3dsRA8IO8kSfjDleZlae/O+Cki47wugH2g4Qcg9fzP
-	 UZ2r5jnMA5i1BHJCUaDvCBJRitRabPwEO2P+m6LuZr8M1zXZbsqpWAIwPjYUGcnnYaJBs
-	 XWkAW9ofEsMe1p/2F0pBYKmiR4+T/ZUTfGaB6gyuCBsOhc1+7qW0bn+LClY71Hf5gJHbX
-	 BMWJNjEpwsGJGID5gsn2m4CZrfGIQWsRyCpl/womN+XTjnW2rP8j69rWOdYVO9Cup+IA8
-	 Jm6HYlw9t2k3/T9a/fweJvsi6fGaXDRkc1ef1BVRGz+o8mSO+7YJlh5IPcAjuZV7qdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797569059;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding;
+	bh=wGWWBuLh5cuNKVkpETUNc0cgdflcly5JK3n9MqgVfUM=;
+	b=r0bUJoXgYzgLdquGjBD5VD8HA5BlUbvucUVvcr8kqLIeJZ2sbnePTevlQLBssAZnTUZ8
+	 BNotW+dseMwuXKCqy9tbqhxZjTbNmkP2tvS4bkE0gyatBpXjAQmaYLYQwzvIsd1GGK1EF
+	 7c8Ei2a40mUm7OfAk1oYcTsXinrWDqVpZbksyWiKxMiQF1n6FNvL4BT+MTAvon249vVpv
+	 79APknoz1lnk5Mlw7zLGVQiCar+e9jBkyH3/ZbgqSdCkJJNHIZg28n3ej7SBPTeFfzv4g
+	 Rpc4s1w9NJlya3XvKfQFkHB/RtMwONERkIblc+FvEcQrrWQ7yZynmhMFUnp/2vvJGeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Jimzpp3S;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=flapping.org;
+	spf=pass smtp.mailfrom=flapping.org;
+	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=DTFgHVzv;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EnZVg385;
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35041606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:37:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35041606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677CC606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:44:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 677CC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Jimzpp3S
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a2dca7d39so2366839eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:37:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797568663; x=1798173463; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Q3vx3nFHE5negqfJ3QgpAcB/mdDjRBMKUUcdrIsn4Rs=;
-        b=Jimzpp3SxUZzk3ro3gMoJ+N871AUWgbBBOQ7IKoOvrly3xfLz04evozYA3ryBiWM5t
-         vr/+9gE6vf5RPqr/ErAJW7dpWui9YqfPivdleNSgOtSPwEh+rzgNr4UteNsNP0NHfZEW
-         kQgL9TlwXWtiYMPAqWTYmNrhRidaaW5TrmsrzVSmjQQQxTwhBGrMU9zBtxuLKfC988Ov
-         TtkqvR6bM8pscj6xmzJI7BZYbmVJkkQfE2hwqs54u6raVieDuwK9E1hZkSSFPUKejpgX
-         Wtv0sJtUbAHK7S3Qze/RlwRuWeplo5Nofhtv/4s/D2Xlr+PLFBmutEhSm2u9qhAGcVW7
-         E9jQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797568663; x=1798173463;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q3vx3nFHE5negqfJ3QgpAcB/mdDjRBMKUUcdrIsn4Rs=;
-        b=LMmLtvPGuTK5G+V/57okWBx2vw+IJPHlOeq6TcOlmh7kjulqgjYhGakwNLUAlsWyXj
-         3NsXVcot5vdBQ0CSzUvKORDufahIOK8y4wUaedkLUx0eLkpD7elX+oFBF3GUCbzTVf0W
-         dAHeR6VtTvUJsH2NnxJYhMgyqKMvYlNXmEiXqBsWr4xt/V4CkBn/uFErllWreJMZ2jf4
-         Zs9BmIezFZLpZaLUEJ10eyHJtRYUsmNYB9r2iwg+Jo7pvlrHQihH7NDIBBewH1DNQN2F
-         5H5mEOEbOf7fhco78CaaRh3hx1h3pUC51inbVPY5kYP4c6ZZEje9utb0BrvZgjDFmn66
-         UPQw==
-X-Forwarded-Encrypted: i=1; AL+hErElzQNroRxmf2LjmQod8LC16ltNaHCfUglZKOFyJeyR9TgRhj3FtLWTPWcgsrwXx+VD2Yy8sfnL9QYkOCg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4ZVYBZwW1jjU0UQZiBlK3Ax7U/hpgkclZ1uZ+nb7kQVTHXJMV
-	41Iz+E4z7fST2tZNa7UXCTWbFerfp0qwgn5VxGXbpt2kR6AP9ciWuwc73odBs9Qe3FE=
-X-Gm-Gg: AZFdTZe0aMjxAXHJZljXkxhVsApNWf8sBg641sG2WIw06icDnKuKmyumIS06ItTl1gW
-	1tPrCnX1uvCOSZKufXyVXBDx/BMGJ67P0doU8RAN8ryZHrW/djPsW62h25D3H+aZMAlb6FuUjKg
-	xnB4F93GDcJFwGg7b1R1qYsUzQ6xlwZwOD0IWlbvWsK7Ghb+hDc/sASA3uYopjf53HuOyvOkIL4
-	KYkecCtNEw3cALLEqma73J7tDti7OLUcA/T5XbrXo2rUgRLYQOQaCruCYpllGsOv5L3/+uuu9bK
-	bjHj/fRXQnsdBu/lOEEc6sFhZGhtG79CGSGoiggb/fZBW/NSLUJWXWSQ/3M400Kgnzs0QaQLL/i
-	7tMUj6wyGACwlLUaZMCMzKxq5B6/YPAvLXI8mtNCBrnJxGcL3j8LfIJBeAZ1vtIwwvp6MT6C5wR
-	IhYOUaNL38FtYLUMJhje0Lj762d+uBukrgfLluyXr2C/M/9jYnlz/2tHOfo6/rwzm/WVCCCMvUB
-	gfih2PrD4iUsmIlkrY5H5TwhuhUW3qJHp5NRN6j2aUcP83xGYKOUBtk/qZ5O6jByQqDCXR0vg6Z
-	kkqeYgfEAl+uwQd6V8WTQZDhsZiw/h/nws0I9kDvWaab+61+bw4MfMSpbMKKMAEB9E3klqBr
-X-Received: by 2002:a05:7300:80d0:b0:387:717a:9086 with SMTP id 5a478bee46e88-38a725f0702mr5303171eec.21.1797568662792;
-        Thu, 17 Dec 2026 20:37:42 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a60b81sm27440189eec.22.2026.12.17.20.37.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 20:37:42 -0800 (PST)
-Date: Fri, 18 Dec 2026 10:07:39 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Ananthu C V <ananthu.cv@oss.qualcomm.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] cpufreq: Handle tables with only boost frequencies
-Message-ID: <ayS4kzgzM8RNwxg5@vireshk-B250M-D3H>
-References: <20260929-schedutil-boost-frequency-handling-v3-2-68de169498c7@oss.qualcomm.com>
- <20261218020803.3984944-1-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=DTFgHVzv;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EnZVg385
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id C4AE21400259
+	for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:44:17 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Thu, 17 Dec 2026 23:44:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797569057;
+	 x=1797655457; bh=wGWWBuLh5cuNKVkpETUNc0cgdflcly5JK3n9MqgVfUM=; b=
+	DTFgHVzvuk1tHP7HOxLagIaSDRByHvZJRNSJ8U0sed+cAAtRaAfs/d4xZKMYckq3
+	WAtwd/HkxiqermzlKE2NpNNpmqxjDUFtdKrpDOSX2GEg734jfXihJ+uQi7u56TBp
+	KKw/LzXQuUljIubXla/rVRmCfMgzkm3AjEkpAOrB9ywR83soe4y+C+gHjsEH35jW
+	+9/HkwPIceXH8wwng92LPZ/KnSvRgYrVhPJ4C0uHJ9vB/0DzprMrYJ84hSUo0b13
+	je4ZpZfdYbIrl8sPwJkqjNYLKIm+ZxxaHtnYp/R3yZxmdeeDzTcG3z+WEQzov3DB
+	sErxqs0BgkRUnFCOSC75Uw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797569057; x=
+	1797655457; bh=wGWWBuLh5cuNKVkpETUNc0cgdflcly5JK3n9MqgVfUM=; b=E
+	nZVg385X0h18tGc93tRT/wuZfoMwpRfo8eVxhrGXcqLJk4xmiuSaIIPVO5yZp6SA
+	epIj4k47LyzXoCC75IG2kCUV1Ixu2xESh7if16nk5PY2aQWgoqckmltaYxgVX+NG
+	R3PtFk2rKZiCKQua87wIEKNZuPVz8yqdHm4UV0COH9GDGBhkJlhSO7h3fXrAw+wg
+	uHPuZsFnT+YsP4AYYOlicjUkJEGWWPxVujuSkQ2eqEAu7EFkoMet6f4IhvvzZyLw
+	3vY87NCxaxbxCSt9TP2bNbtkGuJMQh5d6/5goNBt5m7IbZvFVbNkvmzHawpgZBr5
+	/xzA1DYRBRyIGlDiwYkUw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797569057; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:IsVrDY684VubShw0lGGVvvFIxA8qXVdjAXdTpd7dFe6C6wY
+	oN950UOA7rSa04JQwoTn0reOPvbM9amNEmGZgEihLKftOqxVfslyA+pO3ep0CKOE
+	B/aCCs2NIYA3CC7kIC9yHwjaq/uYjsCOEOloY/0ESFag9DfmP3RJd+6kIq02ePQU
+	6yv7iQXnBxuQkDy09wpAN6nYoonwXZZcCQnowH2qekOuP88nWwAbfvzTZGDE7vx8
+	cdzAYChi9qz7CVd4R2bRK2grEJ0QB5YcQkql0jciqKY6Ys7+BVqp2DspzajWAzly
+	ev0M19y0Xb50Yf+5WSOLHMD4eSAaf5mQ1ke1Evg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:bQulomwtPa0FhTMxNhZX12fecP7VjBjpT4QALQNTLv8=:wGWWBuLh5cuNKVkpETUNc0cgdflcly5JK3n9MqgVfUM=;
+X-ME-Sender: <xms:ILoka8ctESCYMMOgbgfAD26hIbluYf3wuZB92hfEZO2aWlwE5uuWpQ>
+    <xme:ILoka-xt1iu9aqPiqZ1R1bXRTEnyhEIdjBY1PnhI45SPTMB9XHoY6eQGYmflNyV5t
+    4_k8K6_sBJ5utOq6r5ZxA1d7f5puxgDcBvlXK8wqQNMyaZfQnOOePQ>
+X-ME-Received: <xmr:ILoka2YEQaca0qA0oSK0dDMltNpe0Sz2D0DpmK5HI10eH7gOR5LxtGEy6CIKtSP1NuZooGG-2Tl-JskwWixowol7>
+X-ME-Proxy-Cause: dmFkZTGnJWpiu8Lwc+XGS31S+cKn63rAshtueKfKer7pAG/OXoLHUPGweZMEaCmYheUEi+
+    icr2k9ismsKyF7uY4ABVM14GbRQoUV5dZSSIB17nEWf6us77BMloYppXaemlyY2+P57b4l
+    vqZb1pdj5H5FSzCXh1oUQVBeGjiMJe2aa3IL9My8b18Nkigvh2CnU+wg8qtOK+652VJof9
+    7WwzB72r595RA6MuVZ6kN0iawfahLq/LsOHTzoF2w8NVWf5AmrOxdMrwW6LsJmczUWm1cp
+    L6r7jGNiWgkdK7deaM3Xv+2ud+uqDQjmdzEzUudAueo/J0xW8jz511rd241Nhc6xKnVoWJ
+    Pv9tx9r5BoxCsmhilAg9/XB6xjE7BpLXpEgyGfgjD3QGXtcCMjt/oEOp3qGO50JKQYlAyh
+    4jzJ5BIAWwzriqmprJk0vm/F93kojFizw7M2B5y5/I0v8uqBwZYp99PU/KgJT70Dt9ZBmj
+    UjS8j8ZGQYtkxJ3U3xUUe84s6HlKW12njghtwdysNr8EXHJhXn0M7rfVJhqUg4s32tRsgz
+    pAXO+j5ffHyTWD3Dy9gapV9oS71zP2eP5zrC3PfXS/pHKMZbbx8Ko/wUUMNaInO7BAE6oH
+    eDiRKs3XMxnCH5RbnjEqnEJ9W/0JIlyLS/AruzPbWVrpet7+3th5fcJRpIJg
+X-ME-Proxy: <xmx:ILoka8LP9ErtM8PUi9XRUZdD17XVPR1Wk3fz5aQ4zlJKYse4uElgUQ>
+    <xmx:ILoka91cGTPV37oWf6f_meVjqEMV_eCMKBRO5GxNa0QMoZq4cAaNrg>
+    <xmx:ILokawLJ9cnql28xbP3RfUpAgc3F-nsc1Zj5ayvzt5l-_xgldBI3UA>
+    <xmx:ILoka5NXhTOqZA_2fFNJI40F74y3ApJ-15ffI90-DLTRgFKXx_rmag>
+    <xmx:Iboka_OtW9bKwN548PLzZBevEQXn_u70ntsCuCuEE5CjZIqXHP59GDbE>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 23:44:11 -0500 (EST)
+Date: Fri, 18 Dec 2026 13:44:07 +0900 (JST)
+Message-Id: <20261218.134407.2952675269963059.tomo@flapping.org>
+To: kylesonfon@gmail.com
+Cc: fujita.tomonori@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ojeda@kernel.org,
+ netdev@vger.kernel.org, rust-for-linux@vger.kernel.org, andrew@lunn.ch,
+ tmgross@umich.edu, willemb@google.com, horms@kernel.org, boqun@kernel.org,
+ gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+ a.hindborg@kernel.org, aliceryhl@google.com, dakr@kernel.org,
+ daniel.almeida@collabora.com, tamird@kernel.org, acourbot@nvidia.com,
+ work@onurozkan.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v2] rust: net: phy: mark trivial C wrappers as
+ inline
+From: FUJITA Tomonori <tomo@flapping.org>
+In-Reply-To: <20261218003816.72696-1-kylesonfon@gmail.com>
+References: <20261218003816.72696-1-kylesonfon@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,38 +130,21 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218020803.3984944-1-jiangtianfeng@linux.alibaba.com>
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-On 18-12-26, 10:08, Jiangtian Feng wrote:
-> cpufreq_frequency_table_cpuinfo() skips boost entries when boost is
-> disabled.  If every valid entry is a boost frequency, min_freq remains ~0,
-> max_freq remains 0 and the helper returns -EINVAL.
-> 
-> A fresh policy starts with its local boost flag clear and validates the
-> table before the final boost synchronization.  Normal fresh online of an
-> all-boost table therefore fails before QoS initialization even when global
-> boost is enabled.
-> 
-> If an enabled all-boost policy is nevertheless constructed, a dynamic
-> disable also exposes inconsistent rollback: policy_set_boost() restores
-> policy->boost_enabled after the error, but the cpuinfo range written by the
-> failed helper is not restored.  The policy can therefore remain
-> boost-enabled with cpuinfo.min_freq set to ~0.  This dynamic state issue
-> currently has synthetic-state evidence; normal fresh online fails earlier.
-> 
-> Track the minimum and maximum across all valid entries and use them only if
-> boost filtering removed every valid entry.  Empty and all-invalid tables
-> still fail, and mixed tables do not use the fallback.
-> 
-> This is an RFC because the disable semantics for an all-boost table need
-> confirmation.
+On Thu, 17 Dec 2026 16:38:16 -0800
+Kyle Stanfield <kylesonfon@gmail.com> wrote:
 
-Why will you ever have an all boost table ?
+> When building with CONFIG_RUST_PHYLIB_ABSTRACTIONS=y, the following
+> trivial C wrapper functions in phy.rs and phy/reg.rs are emitted in
+> vmlinux:
 
-[Also please don't post news patches as an reply to other threads].
+[...]
 
--- 
-viresh
+> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> Link: https://github.com/Rust-for-Linux/linux/issues/1145
+> Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
+
+Reviewed-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
