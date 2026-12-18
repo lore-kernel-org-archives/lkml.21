@@ -1,89 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586734;
-	b=Z1irsJPPIdoVceDecZLQ7gbHY7/crKjOooND7LfQ9vedZvp2IAkGhuVBc3IJwbuNva2o
-	 dADyQuMlKxchpmx0DWBVmGX0bBXYQdzTp47ivmxOU6/BKM89WpRvUip1wG17yYZUaBQIH
-	 wrHI+dV6I4Ik3gnVgvraopOg5sr7fF6wb14+4LbU86cf46TubTs2Yk/CHRe0phf7daQWT
-	 0XKSgELZXyjHuZYuSuZVY80q3AYDkalEuhQjqIAaKRBEjyUaMp4QY84x4Vv9BYdyoaMRl
-	 tkdY/PAWCii6uJcGclA8gb53UwwbJHy0eJrjkaAthPTmgNe3icgJocF5cp8JBuzrncQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586734;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797586749;
+	b=4OLHJVK+VmGuvJq+2sypJAC7XH9W71qjYKdA8uR+XFRGUqCmM/cXko15Zgk76fKHF3s6
+	 A7tjSdaHc6zFVNpQFxAQUxQy3eCGhVGfTRVp6dIM1xjRjjHDQkdJXYdODFV/9atsXk/R2
+	 uLCfoHJHfmCvDnpHL01Rbo8/c6ISAiqaYKzLdw1HLDZbu2mJj+nGNGufFbPd96hbq0USU
+	 Iy44C74K1VyyvFCsf2DxLfgN+Z8oj4aAQ3nE0sD7Fh7iiO0hzbow6fREtJEfRPtO5QSWZ
+	 W5Xfh2jmF4+usTqriYqGSMnZh1Xzcf8Wl9u1N4r9Xs0PBsnpEfltBwpmKcPKocnnOOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586749;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=;
-	b=ynwG7+aDnqYNWYk6/3L6A6+D2TQeFTR5v2WNVV6py2wTh8cnCa6BrobEfKr81iCopnR7
-	 Rcqsh7T2IwrQVyoIJ2m5hcDutyfZCwCaQ1Fgaa4BQmA6Ne+VhvNnhHD1QGaw9Ttn/Zysq
-	 3TUoeTuJWZxxGLvUUxRD45zbDliyC6OVeh9OaM/JFZWHsaQQooBjPadu9oKDIVX9+s6KK
-	 M+ngCuBbpl/uRNNzIkJIO2IAcZ+jhnomfhu7Tjjp9kM02FNaOCsb8vqEkL7QRS6aolJq2
-	 N8iCy0CyUNAp+go7dNNXr32E5l4Ak6QJVfZAfSyPuQwihMUUvJsjXcRmi5SA9GVQIqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qqdd00rV;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=aLNw2VvDUCLZq++UUDap4snICkqui0mIrbeg636ap5U=;
+	b=GUINs0+SXLaUtyqrcJFEdZQ302H9Y8YcQoiPF+4NcX0QGjA6AEGu/GTfWzvHtLATmnOr
+	 YdJkJSRVj5lPMUPjQQSpt/jxFeRhLaqbXGI0zu4QdLQBrK2OcD0r2SiWUglnS6/yxAU8Z
+	 ApZyn7Gt1lWI0AP4Q38Bws1UOVSKv/y3AthCUsXJc/vmEiDd42ErkI3IiB9z0Cad6LhI2
+	 aTONabu0qN4y1OgCrTmJLYAe8qzxt36IEb/dnZ7R6Epo+OLr6j/P4R5kVYdEiYBwBO6g+
+	 RKDwrFUgpjlwjpxopQYQ62AdnE8DZr2wvyUK0EMJOWwD1DL/t75IdyatJnnDegM99Ng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=aqXuoBXv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B85E606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:38:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B85E606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B3B606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:39:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B3B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qqdd00rV
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so10220925e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:38:54 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=aqXuoBXv
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c560b2eaa55so248524566b.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:39:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797586747; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Cn3ldKHMRv8LI17PLGQuJ/62GnObWHTV52RMrKXmC6hiR0+cu9vMnYeQ8R+23WeBWT
+         kG1HwzB94i//CJYV8dnD6mohQFESTthDKWsITaP4WejVHn/7AdRfHoxX6K0SS9+qOL9g
+         TheMvPPFdnyXbPD4n23FPx/IzjwEkTKArYpkWOjjMcHvcPi5YjQsXDImV72jz60dki9E
+         hM74P2gYMbxVEDrO7WFlXzaQp3VOCJdrYhr25kLdNtdBfTuL1IcT/T2Gkj/1QEMlExMA
+         XNc5mGm8wWjck9XnJP+42I4oDFjo/mRiFXhiEEmoKYgXqPZLeui5NLg/F+F1udxOUfkS
+         37RQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=aLNw2VvDUCLZq++UUDap4snICkqui0mIrbeg636ap5U=;
+        fh=ICPZQLUAEZ7pObW37WUAHJfelLARN1U6nM+VvCBA4k4=;
+        b=LV4dVMc4FpW590AG7RaqWIOlJZWvIIcMZEN3ghagUK0eYnfpCJumzYngFpavA1+Ryc
+         4ZAP36kVMS5Lxa/JTu+iJjOyLaotR/kx2kancMkA+Bd9bvS2KJG7SkqCjteo6u/28a1n
+         qcJ1MC7efR12dMqL7HLK/9whMoUJOjal1gt8wBpnxOthjmWfVwJnHZRv/KietJX2H+fa
+         qzVmE5zYP9VRwGKt6RhfXXBOhWyjx98zOWl00qCtKdd29oNZqAapXAE72cKB5nuuaUiU
+         oU/Ps2tUD1iI9MnjxVVJ6PekH7Y5k5UBP2qfsvLXRFFRhPqlKtp5k++jDpHzH6LD5q5N
+         gpxA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797586733; x=1798191533; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=;
-        b=Qqdd00rVsaXnvySwEiWuk33jiEWXfYU2dJAng8TSUJbcc1pL4WPs1rPxVSZR13tQ+m
-         IQ03Gjg82iLOZQdypzn2vz8/infPGMvOUCfT46g1q2pW38t9lQtunYIyUaLgJNQ1oG/f
-         vp6Hgn8b1Foju9F9B2pFhicOCZkcaKycWSVOt7hkknasisWRDdCExSDyLcU0bbk1KaKD
-         gjYlJE8nYKYGUM0qhHpao3HFhol6toVkBB7LIH04UFmU+i5auYr9HAnoXcHYEsm93CIw
-         /Vjrr2tcDxoTthV43zHDo2ayZtQcujasx8yp5jkiTB78XXSWV407HEePh8B5CREW6C/x
-         Mb8g==
+        d=ionos.com; s=google; t=1797586747; x=1798191547; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aLNw2VvDUCLZq++UUDap4snICkqui0mIrbeg636ap5U=;
+        b=aqXuoBXvBlDXfyQn7XD/mdALM/9BG4ZV57ALbY+b3FNK57pCtfmVYxCu66Oh30ELkm
+         g8FM31BZMzen3I2JRLkf8hSoXp/bjT20okgX0yIxqGS7j/u7r5gInj3Ak2rdn7Vlp5S9
+         GxEGplfEsfcHhsEVtrhLgNvJNdfISh4Zhwh5XEs1Ik1JzNQF3Z2sxeFRfF3bbkZz3QPD
+         p7B72r7o7brX2Cr491C+gdUOAWxZyKmx3ir+ksWTO+oQ4UFFtSOGI85trDt/fzBZfzP9
+         EP3FcrpxB/c7In1KBfzExiranVQuSh66uaFspCUb8K41qUmg9XLrS9TRgsAmuVjiTNwp
+         69vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797586733; x=1798191533;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=;
-        b=g5EpQj7OXCWiVBtNHr7HgCowiMLqWccAmJcHrYJ6SvW4dvuzybsgDeW3vwjt5a96kT
-         h6WqUArci0mNm8DmzIwHrMfSBCewgYq0uZWXC6rpGd3GrO2ruMU7P1bwrpKYv3XUTmSg
-         a6XJ7KSyY1ImHTQPI6G7CzTlUIjw+phGb4RZiHMK4HyXVdnBqv8gkdeXiyuuv/g/vo3o
-         IdWjc+jaXX1XrC7rS2BvSv5EUep4H5kOJzMRqcOGMTZLKMHO8Uk7G56+16qQHZVl52JA
-         K53oprl9D9aZBtjSzk16rWIVUEDAQYl0Efq2X3HQvJNFGqI4hJnX//fPVraRf8U8glU1
-         xlaQ==
-X-Forwarded-Encrypted: i=1; AL+hErHv71H8WNwZLRziECI1eRDHsl8gUps49Hk0tI/UOFOiMpUTvIfR4bSKJKe3c1TZu5u65SC5fxHlzlpkMlo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtuC6iP+vPTvtD/ecUifoYJx0ERgJveFrtcxZZdIb4a2Mz0+Ar
-	/c+PFV6/piq9K8gRmvzohs061b+tSHbIsMbtb9SW48imaa19CaBNSBoBreMbuZXfJFtVO6lb+54
-	m/p6O0w4=
-X-Gm-Gg: AZFdTZdBDrX++ImjhnyKoYwCi3eWxLIuoiDBKgdO09/0Y8neYCRf6BpxRni1sfM2ECq
-	YqeW/L5rHb9onXN6Q1hCVozZ2PFhnHZKeNDecznSBwsPrsYurw3lBvlfKOz0ECOXDGjnAsZopqh
-	AW+KtYzXAMUbpAl78xbu2+SVcxtPhV7auW9q5bVDIy8J04D4PrlP8q+E2N7cgnsjfNE3pYFn3LM
-	/8bueLDY95ctJ/FdLFr+FBm88A9l6CXV4shbeKxU5Jl28KJg0u7Bu642E6yBIyGFFgR0lx0N0uL
-	rsL3y0DnqKYqhV+Q6LmsSSflwFs+3IZF2Ga3RaIqJdwbpAc8mTsx0NAvdWDRTkBe/iNGJnGARp0
-	908pkGOtqwVE2+W6DKw3XAPJAE+thwjX7lNodDftsmGwjtjkzY4nkm0MmWbDNF2Pzfn1P7IE314
-	KqXp75HgFPRmJt3D7mqZD//lo+bPGY7ss3ybSL1lnFgFjQ/fSOrWPsdzAj9DFNwisw42n5zikqV
-	LTUTNbqa0SRMGt/U9VNoH5t9DQJuzOIJN4jPRJ32xf0fH/RhYjY7MTX/Vcifaone7NLpu/wOP+H
-	go8Ezl8i6+q08DvYsMm+YjHkMt1A1mjDUXpScujl4B7vCMbDLq7MhWfl+iIj
-X-Received: by 2002:a05:600c:83c8:b0:4bd:83a7:2ff4 with SMTP id 5b1f17b1804b1-4bd9e0efe8emr75484255e9.11.1797586732792;
-        Fri, 18 Dec 2026 01:38:52 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8c775a68sm282535875e9.9.2026.12.18.01.38.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 01:38:52 -0800 (PST)
-Message-ID: <ac7bddf8-e57c-4e2a-a4e5-0d7db5906520@linaro.org>
-Date: Fri, 18 Dec 2026 11:38:50 +0200
+        d=1e100.net; s=20260707; t=1797586747; x=1798191547;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aLNw2VvDUCLZq++UUDap4snICkqui0mIrbeg636ap5U=;
+        b=fdrjCMzoXCIzvyNk5TvqGeMNZ2+PF2WtXxCjwDVqNTUf0wkxsmtvu/DyKwuHeCvx+H
+         CB3k/vUIXFMhxvY7mYo008rsqP+rmx7KlMkJxw/+j9lHfHssdT+B8QrETv8/2grd36Dj
+         jU4is6As/oP5xKcRGEvkK3XBKcaq78BsM+FkiEa4fn6Z7FK4mSXHnB+7GpvcokgjpscK
+         /VnNRCzXJJCoo61eplH3ZaSivIZCySkdmZgqA9HamL7AJrYz+wntU69KdMzw4c2zJTZD
+         kQYYm/zkX0/VTXrGJshazvB8wQxjWa9WcNoNwsTDBxDYM+jFrLAVsnHFvIEILNuzvb6h
+         a/3Q==
+X-Forwarded-Encrypted: i=1; AL+hErFJ4o9bqiJHmQMktx6EU18GMqqxYuabX8dP6EGxk3hIjtIN8GJWXWWDEfeqS5UQiQy4C89YSCz3RxaZ9uQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8kGHcVp4LlgYWcKDIhzbEvNEGpTDKHJiW9TMHnGmEBczzORAq
+	6znNRegYstVV+JzPrloQ/xtgtttEtvIX/PROlhClKphoW7iw2HMhrjTK3xpMmhQFvmcL+KF5H87
+	YwVY1CRkvrkgZ67S3Q0zCpfk21H8rfGwNUyIItFTO5w==
+X-Gm-Gg: AZFdTZf2ggUOosFFZtkm8QDf+NL7L/2jbGSqJ3dM+kjkCPODKMWgbq/eq+dBq9MLSOi
+	lxWmm0nKki1Mi9E/3LniL1ihp0v0VF/52OSe764OI9kIW2Re/06lexBhpxfUo1pntEs85soOecP
+	gCVYDVP287xoU/7XCHGKjJRt5EpHs4WqOOTKiF82W0XGdxPFzqL9gQRP4R7UE/ZRWuizSdcBAZw
+	YIPkq7x0sSNSQC1T6okU/hrTdrNH1cLcdePLEwPDlUv/kzJ9w7KmExaKmdCbHIwdMPZW1SrQVq4
+	LxPKopJ5/WkAqmW22fXX2IdE6vsHkjt8+Ztaw/UGR4uW3HzOTD6V0epr2z1+lB2zeNJg9zqg0+q
+	+1YZ1OVwfMnw9ysnAZALUqOfHMw2ubY5C6fU8HpCucFIUemjLdSsrEyvQOaaNIUM157CjELYlDj
+	EYq5+kkk8vkEI=
+X-Received: by 2002:a17:907:96aa:b0:c50:f1c5:f815 with SMTP id
+ a640c23a62f3a-c56a35c82c2mr309090666b.31.1797586746975; Fri, 18 Dec 2026
+ 01:39:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,55 +105,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 7/7] thermal/drivers/samsung: acpm-tmu: honour low if
- unpolled
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
- <20261215-b4-acpm-tmu-irq-storm-v4-7-46402d9fa4d8@linaro.org>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-7-46402d9fa4d8@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261217165956.2732454-1-max.kellermann@ionos.com> <aeda22c6-94f6-4cfe-b544-c0c60b43711a@clyso.com>
+In-Reply-To: <aeda22c6-94f6-4cfe-b544-c0c60b43711a@clyso.com>
+From: Max Kellermann <max.kellermann@ionos.com>
+Date: Fri, 18 Dec 2026 10:38:56 +0100
+X-Gm-Features: Aa3M54rn1P6w34x6ETEfliL3nJ4S2aCtBQWo4hl9RXeHx3IF9AO9fzjYOGGW-0s
+Message-ID: <CAKPOu+_Atc25OkOrE8qQFrxgezDGybPobp-+xkX8X+e1Dmhn4g@mail.gmail.com>
+Subject: Re: [PATCH v4 00/43] ceph: fix a split deadlock and the handling of
+ corrupt snap messages
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: idryomov@gmail.com, amarkuze@redhat.com, ceph-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Thanks Xiubo - meanwhile I have found that a few of the patches are
+incomplete, and I will post v5 later today.
+
+On Fri, Dec 18, 2026 at 5:44=E2=80=AFAM Xiubo Li <xiubo.li@clyso.com> wrote=
+:
+>
+> Hi Max,
+>
+> Thanks for the series.
+>
+> On Thu, Dec 17, 2026 at 05:59:12PM +0100, Max Kellermann wrote:
+>  > Every patch builds with W=3D1 and lockdep, but the races have not been
+>  > exercised at runtime.
+>
+> I ran the series on ceph-client testing 52117d176e39 with KASAN and
+> lockdep, against a vstart cluster with 3 active MDS ranks and 2
+> standbys, injecting delays, corrupt snap messages and failures with
+> test-only hooks.  It applies cleanly and builds with W=3D1 without
+> warnings.
+>
+> All the v3 tests pass on v4 unchanged: regular snapshots, the SPLIT vs
+> I_NEW deadlock and its retry paths, late replies, and every corrupt snap
+> message case.  The new parts work as well: a cap IMPORT that arrives
+> after the teardown is now dropped (the KASAN use-after-free I hit on v3
+> is gone); an async create whose session is torn down fails with EIO and
+> adds no cap, where the base adds the cap to the dead session;
+> recover_session=3Dclean and an MDS failover still work, and lockdep
+> reports nothing.
+>
+> No problems found.
+>
+> Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+> Tested-by: Xiubo Li <xiubo.li@clyso.com>
+>
+> Thanks
+> Xiubo
 
 
-> Arm FALL[0] only if low >= 0 and the zone is not polled
-> (next.unpolled = !thermal_zone_is_polled(tz)). Store fall_low inside
-> struct acpm_tmu_hw_state (-INT_MAX while parked) so the rollback path in
-> acpm_tmu_update_thresholds() keeps it synchronized with the programmed
-> hysteresis. Keep FALL[0] parked otherwise, which leaves behaviour under
-> load unchanged.
 
-With the rollback gone (see my reply to the previous patch), I'd
-update sensor->hw from next even when an IPC fails. The core has
-already recorded the new window by then, and the IRQ filter should
-compare against it: otherwise a failed set_interrupt_enable() after
-FALL[0] was armed leaves fall_low at -INT_MAX in the cache, and the
-cooling that FALL[0] then reports gets dropped.
+--=20
+Max Kellermann
+Principal Architect
+Hosting Technology
 
-> - Earlier next-20261202 draft with counters added: 5 of 5 cool-downs
->   restored the window 1 K below FALL[0], and user-space thresholds gave
->   12-16 TMU interrupts/s while the zone stayed at 44-46 °C (1079 of
->   1090 were dropped FALL[0]), each costing one READ_TEMP.
-Correctness beats silence :). It's probably acceptable. An alternative
-is to have a driver "soft poll". While unpolled with low >= 0, a delayed
-worker calls thermal_zone_device_update() every P ms instead of arming
-FALL[0]. Do you think it is worth it?
-
-Cheers,
-ta
+cm4all | Im Mediapark 6a | 50670 K=C3=B6ln | Germany
+General information about the company can be found here:
+https://www.cm4all.com/impressum
+A member of the IONOS Group
