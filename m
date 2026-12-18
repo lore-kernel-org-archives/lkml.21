@@ -1,73 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605664;
-	b=UudsSccke2IZagl9Kinznebl8HbqzWN8D+xdnBpu7+WBrCtknUoPJqj7hjDFxAaEvydO
-	 j54jCUwtXKCuwznjFlIpHNiRrLWMx9rasXvD7RrVuPGUJXXujNXTKrc2GK4TGGhFqKaF7
-	 3DBNyBPLPGz/fVYwd++8vYKmQtZoriziUVJkfSIoucLCVrumTJy6I2gmNuuZztpDisc/H
-	 1tVAZe3PXTQiC63arIE8Lfp+/kB2xvtYiAhuIAOnLKBLq0DZ51dbCwElf3TnAGCFEu0cS
-	 1z6Ng5GhydpvgE1s6mfK2C3ia8T4tDQBsFjWJtwwDI6WU8yV5sJ/pqDsgHsmo3C/e6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605664;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=hSd57w6T/AuPyYrD96ogNnkgDGK6WZuvZgjKhUT9G4s=;
-	b=c/EQRxsYzMevbk3vnxP1HyhkxacTuTF1Lc/J/IPkNU9fjBcmlwQUZ3xWMT+Q9Gile6qv
-	 32CtVMDxXQa8hmbWKKDFl98eCL7JOzVfzy3e24L7TF9XvWHiGN67k8WKxnlM/JBpDsmsl
-	 wI535hYFx0cAgRc5MT0ItIfzGk1zHqUAVgDYobRxYZNl+nuEtTnWA4QB/QdOISPA7U53+
-	 13ezMF2BKqF3tpfuzYtw0oW0mpujxnE2t1AJxapG5rhsvIo9yY/0ehdJtiWz7O6phhdES
-	 09a0O59yVaLpymUL6z9iYaUmjR//JvzgO0CPtOHv1MFa3OPJonTGcxhIXhb3b4+FaCg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MWjaBtj8;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=aovcJaa9;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.165
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797605715;
+	b=ibXIXO8rthA5slperZ4wpJDdJWWr0VwkhQiF0rnDnxLoGOWbaUOLmwqdQ6jtuH8OZcIT
+	 zJcyNFXsbhlZk3GSIiso9b1weaiF4XorkJ04ew6g6pyrP0M4McdV3PhxsaLGVF86CQN44
+	 NAyxEP6fWXHcPaxJ3l0UhQU+TI5/y6xheUUU4dXD0+Z8jY8lLdzt/uZZ/unN1jBOPCD6T
+	 aZDzNX3JX9SkF869n3f9lQ0B1TGWwxG0k68ibJtqq0MIjNQBIYy+pRj9UUs8VUeSMGgdJ
+	 3bE1Fmy0n2iUMqEZg/LIH1cRnULPFjEWyfh8tb2rC32aEft2xPbK2KSOEQrdq33YVVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605715;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:
+	 Subject:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
+	b=tYWamkf5ddOu7SKnwidRPmvjLb1FP5XIVRTXb0WQvoHo12QngssNK/SwVLRRpmAVzec+
+	 mi/fub9TpNg8RBhW29DS1YqZT1WyI+VoyeBp18w9czzCZFthClSwg3CSW0xUvyoFKPpps
+	 6T64FG/DEp4/yJD9U5Og7pzvPFnEJbEfukXrEM9pterRGyBeeZEBASHj+ArM4MrschmWY
+	 7jwL7nLYr/ZkJU+d0XAPzt/5GIxYKaW6ZLM17/xxZmliD/6MMwNX9MEmcV4pHyC64kLfD
+	 yMF98/Gu3O53j7GO1PX9U9eCC/rfA6k/2UFJhvc608zP3cuyjboxjOOqNX0sqOpWN2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vortex2d.net;
+	spf=none smtp.mailfrom=vortex2d.net;
+	dkim=pass header.d=vortex2d.net header.i=@vortex2d.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b="s6Z4/RjC";
+	dkim=pass header.d=vortex2d.net header.i=@vortex2d.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=72Y4pBdf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.165
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.165])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59785606A32E;
-	Fri, 18 Dec 2026 14:54:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59785606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EFF606A32D;
+	Fri, 18 Dec 2026 14:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EFF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vortex2d.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=vortex2d.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MWjaBtj8;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=aovcJaa9
-Date: Fri, 18 Dec 2026 15:54:21 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797605662;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hSd57w6T/AuPyYrD96ogNnkgDGK6WZuvZgjKhUT9G4s=;
-	b=MWjaBtj86mmgLgQlyEkfTc4PO7xbAg/5ykw3pVV+4+dNvv6sWkGXhPiDpgLgjLDaNrxe7J
-	5t4Grk34OP6ZnJXmHbEcblyiQDSMtBcAm8bQBuIl5BCmqa27oVpuwx5mVl5Ay61n88pEMf
-	DXzEZmZ/bfE4YF6MK0Srxtdp3qIlCBngMkG5Zd+0w8LzHN/maFMv2yF6lbU+Asx+Q98LYM
-	8MO1FaEQTZsJTFRi460OYSdf9VuC+dYRO6C9FyJ6lQE1N1fkc/o3eYQXVPj9tr8SVW+vyP
-	3lJwWII/56rkki+iCzBfAUO6fcqYHmJqZSHMVh5qmELcuFlrgIhzDbzzIXcxOA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797605662;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hSd57w6T/AuPyYrD96ogNnkgDGK6WZuvZgjKhUT9G4s=;
-	b=aovcJaa9LlPbV6IvFFSSi3/tgBbNtIUKew5zizK5cBWNPJFDHsC8uxzhWzGBHc6iUfrPlR
-	m+EnFE/DbmmuKBAA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com,
-	will@kernel.org, boqun@kernel.org, longman@redhat.com,
-	rostedt@goodmis.org, clrkwllms@kernel.org, dvhart@infradead.org,
-	dave@stgolabs.net, andrealmeid@igalia.com, shuah@kernel.org,
-	juri.lelli@redhat.com, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v4 8/8] selftests/futex: Test a chain walk past a moved
- top waiter
-Message-ID: <20261218145421.oHV5-o07@linutronix.de>
-References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
- <20261217184253.949709-9-mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key, unprotected) header.d=vortex2d.net header.i=@vortex2d.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=s6Z4/RjC;
+	dkim=pass header.d=vortex2d.net header.i=@vortex2d.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=72Y4pBdf
+ARC-Seal: i=1; a=rsa-sha256; t=1797605698; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=DrydpsHUxxvD71TOn3+I8YHkzi16KyJf+77SbWIqgmErLr1MMevRexvZ4IjSdxEh0i
+    xXfwUPTrrpf+dikEp80Vp/r4SIVvFxxs3npMK4BDWaFqoTRig1mwu+bjA2/XrakUlE2U
+    ARFfpc4DwlBlaND+HI3z2H18e7AwFqtIAU3es2l4o4Uzau6wstc86c+crgWxQCo0uJxD
+    xh6iYLkH3FGao2kNqZhd48TDz/ddnOZpSN9L5YzKNVAALLycmi5Y9aBVfRrqm7877axD
+    wIX+GkQpWMZUw2+/nv5NiEuStBV7Q5i0rq5/SWubhYHX9QOBNhoaiZbdTxpGDd4KzndS
+    uKiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797605698;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:Subject:References:Cc:To:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
+    b=QOvLD1cQ0tBLT9HtvU1DYWxTmlB9rUu2OYVs+soiyKZ3ZYY7canJoumysAn64wShLV
+    QpRTXcg+ZL2LPhRkBJzHtTFarhgochucYdVkRCfkP1Lk3oo2JuUaG6WCua9Z9VU1TFsh
+    ooLcR1E7VvpxBImDNGsYhFc3qoYE+sj+qEP9w8jK9RWy6osX/747cjiQOY2rJCO441/B
+    XGRhHZ4QSM/Yh7GOOk9V64KYH6mtQCxv9N9cgWx/DoFcF4cl2jScH7BxvZpCiV5xd7Bs
+    BJG26plS+liNbqV8gk3hGurLywDg0Gp3hhG7L0aGO5v2181TmBSyg6r+DuBYgpTaSAUK
+    Lx3Q==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797605698;
+    s=strato-dkim-0002; d=vortex2d.net;
+    h=In-Reply-To:From:Subject:References:Cc:To:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
+    b=s6Z4/RjC6GFCXNtLKGpOgb181AvpiebsSM2d+JBs9q/MC7yy52zFLAMtoXALgjNhNp
+    tswwBgiKIF5I56v9XBwRo7f5QWq2wFRwDSHodo7fAqmJNiRhXm3SoaKSm9nPwgPNvWV3
+    c5jqlFU8i94ojj9F7mmr+6h6BKFVJwRo/Eizg5nRqFOoi6/vpaOPs2yTVm36rjWwPB/g
+    GwUqNVq3V/GygFtTCb/PIhrwUvrOher9lpXiiCvDwYi3cmofFXXhcAfO4ViuXVMc8y1Y
+    7qQmsAAU8c2fs4ZE9MJsaYyUyRqlv8bNwuacWPuSFY4FnQWS4qnntAFTjDG/Sfg/TvY5
+    t3gA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797605698;
+    s=strato-dkim-0003; d=vortex2d.net;
+    h=In-Reply-To:From:Subject:References:Cc:To:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
+    b=72Y4pBdfqJ6hlLFD0l/Ny17KoUQ8HuypQpm3jQ4wtUCXEbHNhbsTZ5lyHtQ8tmpplE
+    G3tYjXj8lhdaQBxQM/Cg==
+X-RZG-AUTH: ":KCIAfEW8afYfW22Wbx5CTDge+cEQ0plyV0FK1n4HUbQb+vMND0T1zpfAPCyYwzLn9YOYU+U="
+Received: from [10.0.0.2]
+    by smtp.strato.de (RZmta 55.6.3 DYNA|AUTH)
+    with ESMTPSA id kb373b2BIEsvtGR
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Fri, 18 Dec 2026 15:54:57 +0100 (CET)
+Message-ID: <b1a0be4d-5c20-4eb0-845f-95c897edb102@vortex2d.net>
+Date: Fri, 18 Dec 2026 15:54:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,29 +95,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261217184253.949709-9-mathieu.desnoyers@efficios.com>
+User-Agent: Mozilla Thunderbird
+To: devnull+frederic.aime.gmail.com@kernel.org
+Cc: corentin.chary@gmail.com, denis.benato@linux.dev,
+ frederic.aime@gmail.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com,
+ linux-kernel@vger.kernel.org, luke@ljones.dev,
+ platform-driver-x86@vger.kernel.org
+References: <20261123-proart-thermal-policy-v1-1-396374f9e1d8@gmail.com>
+Subject: Re: [PATCH] platform/asus: asus-wmi: Detect Vivobook thermal policy
+ without presence bit
+From: David Dietrich <d.dietrich@vortex2d.net>
+Content-Language: en-US
+In-Reply-To: <20261123-proart-thermal-policy-v1-1-396374f9e1d8@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-17 13:42:51 [-0500], Mathieu Desnoyers wrote:
-> Add two cases to futex_lock_pi_inherit. In both, the top waiter of an
-> owner changes to a waiter on another lock of that owner. Every owner up
-> the chain must then run at the priority of that waiter. The comments
-> above the cases give the scenarios.
-> 
-> - top_waiter_moves uses a chain of two owners. Another thread sets the
->   top waiter of the first owner to SCHED_OTHER.
-> - top_waiter_moves_timeout uses a chain of three owners. The top waiter
->   of the first owner times out. The top waiter changes at the second
->   owner.
-> 
-> Both cases need "locking/rtmutex: Do not stop the chain walk at an owner
-> whose top waiter changed". Without it, both cases fail with and without
-> PREEMPT_RT. The last owner of the chain then stays at SCHED_FIFO 50.
-> With it, both cases pass.
-> 
-> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Hi Frédéric,
 
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+I independently encountered the same firmware issue on my ASUS ZenBook 
+Pro Duo UX582LR (BIOS UX582LR.305).
 
-Sebastian
+The DSTS response for device 0x00110019 is 0x00060000 in balanced mode, 
+with the USER and BIOS bits set but the PRESENCE bit missing.
+
+I tested your patch on Linux 6.18.68 (Gentoo), backported without 
+functional changes.
+
+The patch successfully registers all three platform profiles. Switching 
+between balanced and performance through KDE Plasma works correctly, and 
+the fans dynamically adjust their speed.
+
+This confirms that the issue also affects the UX582LR and is not limited 
+to the H7604JV.
+
+Tested-by: David Dietrich <d.dietrich@vortex2d.net> 
+<mailto:d.dietrich@vortex2d.net>
+
+Best regards,
+David Dietrich
+
+
