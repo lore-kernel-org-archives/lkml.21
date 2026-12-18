@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559334;
-	b=R5Ix+uNMjXV1yjFtd7bnv5jq730yJheCmEB9e+OtvmwyfjgQy5HwqYgb+4+jUBlBZCg6
-	 +rMMj6MePgkj82cEVkax/H1T0W2UvMim2ZY7UVzNLEwVZP2nsQkOXCqf0Nq3E4kGf+Mam
-	 a6seZMVrXjsrb/na02RfpdWSVxxod0gUZ5fhIN+/dk6IHoBlEu+ZQcWveN62nq9/ai169
-	 i00qWb0ImZO/t4+TwzQYVIERmF66QrUnWOq8OfStLnR0KGWJc5XzZ58pVfsFsHKAkFs2O
-	 i4zfzxB3h+EAFloL2gR55qwY83iDQHzvC1n8zHcFCi2Sck/p3gJvZCMspKNtN/iTIuQ==
+	t=1797559424;
+	b=PHTeh2pO7GAbtuDupXB+dCoiQWNa5NsheOK8tVs+UBO8wPJCkxwZAlANu1H/3cf6l6xw
+	 F/WGXeZu6bfRUzNLQh/D0CjqRK9EmYxOC5mvKcUTUXeET2+3ZDp2x+Sq99Riydp7ma2LP
+	 qGOAN/OWjFlNdyHFEKD+PRLNz4EF5rAqAt7uOCeMPoUekcdrvnfJMwwbgIKqXHVS8ENy4
+	 2UnochibeTTw6GyTpiqnJXVhlgUm6PeYsNzgXhptDX528bjzYUHS9dRtoJdu6LJncJxri
+	 SDSONN29C0576ycobZeCiDr9XtDogQjFAJsMgG9Nm53QD7znEbpeLOdyI0m7N8atPzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559334;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559424;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uLpA85/b4skX/ta4kQrWHArk7kRTSCYHRMUMDBcPLBM=;
-	b=k9HnBVZpHBdQ94gVzMpQHatKWkXsmUQLgHHIUvHL56zTeZXvM+xALO1UJNdqQCcpL/nf
-	 bcVfNAN1rKRiaMZBhRPYBOvUwnPvwXk3XAFmhNSioixkiiFEj/G91vW+9VdNGf1fF3YxN
-	 vWH0fqY4fyJlybBIP+LX9ya3yAT0oBTjNKkn9s2qdJQpYQx+7RWJBpRyZ6JVTOt1DSJ3k
-	 +YZGR9qeD4sYbSZLLN9BfywrqZ4BHbdPrRBHZgfEf32AhM6epX51uGMc4VCxQE5T8d6nB
-	 gN18Bvb/0uMClSVS8VC2rsfSEXT2t6j78Atru/If5wrU6s5n9gcqYK8fqK0ovaaW1RA==
+	bh=RmknXehJ/X0WI+xAu0gSOdWP0z45PdatoFp0n3Ogewc=;
+	b=Q2crtz85nysRggXJIgg4ZMHW1AM0Agu1OLcGx2wvqNCryyFX4KaDtU2D1HTJ2gxxnJd4
+	 Ip0OkMnxB5zyI9Oh6Zet5TT3VrtZiUJkGitJ1qMVn7wiGb5eKXa1ynlVM9gSkBkasMn/a
+	 y8DZabETlWr+HmWTcYTfsITDG0G8xCVolS2ToFop0HQDqJNrPkzC0xuCd3S9hgVEG4/4k
+	 yKFmWMF8azBynixF4fngrdN3rYwSHyRJP3ehT1kyKscPNqEfTH84zULuW9tWXVZGKikEV
+	 q7Q7A6fUXD98JRDcsE0JD1cNmtwekjxvOOqIASGZWAwnygPVbXLwXm6wl0LoQbQyTKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OU5BKAfb;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=yG9UdlWK;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Pweke7XK;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC458606A6A5
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:02:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC458606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C59BF606A690
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C59BF606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OU5BKAfb
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so913312f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:02:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797559332; x=1798164132; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uLpA85/b4skX/ta4kQrWHArk7kRTSCYHRMUMDBcPLBM=;
-        b=OU5BKAfbODYFu8TTVi4i4pQ/gyuOOVaP4euMSpDU8a0sRKQ0LeFHYaW94hy/VuHiN2
-         f5HurHKVzd2atfAUFreXXii/zqR2ccFVzBfX/ZQeD+24il0MMPxSrPc9KLJZEff9082V
-         65UzjKB6zWZAPaLtNiWV7lxnsnPC3lRtlacFr4a0ph6kW9WKV9iESFLm2q90axmKL4kM
-         T6T1lyXqczu4RCeLrGsJbVSQDQICrfOwLQQMCqpYqkPfy+aPfsFtpNBmGIG+NC9roPN+
-         2mDz4PQM7MD0lCyYpjpwC0CV0KHpKnWcy23LcvJk88L6J1jgpztIKjFOjrZNpOQW6Dg6
-         oxig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797559332; x=1798164132;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uLpA85/b4skX/ta4kQrWHArk7kRTSCYHRMUMDBcPLBM=;
-        b=SxRP7DewYlPFP/ugArjBGW5lDT5T8chLaWxSOMVzn9imm09ALVSawExDTWK6lAYt7W
-         7BNIYIlVqGHf98ZNSI0njbEOxNyXSiWGOtd8tjMt/eSa6jJzeXBkS6oXBYwdPaJ57/q3
-         Qdd15aL21op4ldhJPiNFjbaALvGsNQnfCtyvrvkmJUWopLxBjLFR+GKjzRTu4V2XMo8p
-         JLeWho65sU8tSk89s/QKODGdr2+9AQqGQKleOUaf45GJk7aW+4w9hmKVjYq5O8d5cglE
-         +uHKQiiLPdS4lKPvInx9AzCDsQLhxJH4TatSCQKtXkbNQG9JX/Ilco22kUXLVAPhCfQJ
-         AiqQ==
-X-Forwarded-Encrypted: i=1; AL+hErFXKLiW1NF3Rs4QbtKfuuJziGKKmg7+mNWCWOfjERDTgDejfekkbr+NtO9+/w4hvYoct8Rr+nYBFKCTiyw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFR/ySYLVJXcMgOONb7VYQXxdYTSLOa0ia5EUJ5CeIf5wIvYvb+
-	EyOQpziIfn1tkiPoWBuinEi4JqEZIYF5SE8Ci1Ug3jR2nkIloy9lC/u1kCmjtZ3j6gc=
-X-Gm-Gg: AZFdTZd8D3bMb8i40TH4XN5HjZrBkI1JAN/wqCTX8slBI8cF1vfVoSaDqxZOKpyTaON
-	sZC2VYdccmDMePJRHMyOf41WarEtdQROd9VAuOfDgZyg4LSExTUwMVcLgk5G8xqy1htIK0fl2e7
-	I88UdgF6Ty9zrqcpi0EzoQhK3jiKjy5w7sBCvilN9Y48MGALlPhkMX1wjtvFdC3nH23SBTQYQfs
-	4tEjEaxbyYFoz+/bVUXfHXDVizPErWWZF231KFyNtGynlOAON20eauBpLWMFUQjBJgw7Swrd8O7
-	K2ZcIhFY6LZHhfnumYFWONEw6a/hR4GMuIw2P0YiXAF3y62gN3JaodKHr7wEsDmYXTxJxJJFusN
-	6WuVm6HS4lJhXCrkV4/oBCDu7/A1a28ZjudSBqmaJYhUdt9scF7ploeCgzpfbOZiUSP2bMV1hKn
-	6FlMZePWp49AQz27luGqvriQQMOWWQmjCGCUgaP3+skLAB2/TC3BS2bwfEWZ29FGTLwq8wCBSxe
-	vQFq7wOIi7HXRs0gXR1ff02xz8SGCJGExNpHKCM5fWITd6asp9aF9nbXfB23ExgW+ElgQHYwGO0
-	brDOLWDIaqmRRFLbOwb10vZ0EvWlCCAdl5evXBDOxgvNZ1ZTS7KdqbUzbu5iRmEUG0loBYpGctk
-	UA1JDJXPZr2NII/hZFH+l7Ox9wuAJuEhqxL5ghU8OvEuoM2Ii4OiIDkk8DenKIb22z5uzMlaYrz
-	9bosYjrNE=
-X-Received: by 2002:a05:600c:3ba7:b0:4bb:6687:5394 with SMTP id 5b1f17b1804b1-4bd9e0b0e2dmr60719995e9.9.1797559332088;
-        Thu, 17 Dec 2026 18:02:12 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28d98sm83603645ad.19.2026.12.17.18.02.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 18:02:11 -0800 (PST)
-Message-ID: <47161558-3330-43fd-ba43-a41c57db507c@clyso.com>
-Date: Fri, 18 Dec 2026 03:02:07 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=yG9UdlWK;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Pweke7XK
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797559419;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RmknXehJ/X0WI+xAu0gSOdWP0z45PdatoFp0n3Ogewc=;
+	b=yG9UdlWKM9zBH6vDGh8nkz6RfpSjNQg5aRifBUitI6AmybGFMzG6Jvj+BVQnibL8e52PnP
+	oxluflT5lI2HpnQ7CNc+riAYLeYdfsenIWLMJIn0I0GyIrZTt0CNo1CVwc3lRrGMAmLsw6
+	bmgtfkNlDj+5awmWYp/vOO7mtdMoAHz6nb/hUOw1Sc/8q9s/4FaTMUJXlSVVFrw82w33eL
+	lpAYWqCF72T8GmUf8WG8ht3WtZyJqefplm6VEwOiEVSGVI5dg/0nKFL95ansYIPEjZYibs
+	GiC2rG0DNn7AJe8wQQYtPWtY2I6ofpIWs5+4KL4pb/YCaDj/v8lYTzenwyxOnA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797559419;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RmknXehJ/X0WI+xAu0gSOdWP0z45PdatoFp0n3Ogewc=;
+	b=Pweke7XKJFQh+UXNbn6zVjK7Ws8rPNV0+tgSh4Llsz8ONqKe90uK7fK5x19yZjIa++AmF/
+	r+TeWZxUxONkcfAw==
+To: Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Ingo Molnar <mingo@redhat.com>
+Cc: Thomas Gleixner <tglx@linutronix.de>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Christian Ludloff <ludloff@gmail.com>,
+	John Ogness <john.ogness@linutronix.de>,
+	x86@kernel.org,
+	x86-cpuid@lists.linux.dev,
+	LKML <linux-kernel@vger.kernel.org>,
+	"Ahmed S. Darwish" <darwi@linutronix.de>
+Subject: [PATCH v1 01/11] x86/cpuid: Parse CPUID(0x80000000)
+Date: Fri, 18 Dec 2026 03:03:18 +0100
+Message-ID: <20261218020328.438216-2-darwi@linutronix.de>
+In-Reply-To: <20261218020328.438216-1-darwi@linutronix.de>
+References: <20261218020328.438216-1-darwi@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,72 +83,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/25] libceph: EC direct reads, pool migration and EC
- pools over zones
-To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
- Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
-References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Alex,
+Parse CPUID(0x80000000).
 
-Thanks for the series.  I rebased it onto the current ceph-client
-testing branch (52117d176e39) and tested it against a vstart cluster
-built from ceph main (0689d850668, which has the pool migration
-series): 6 OSDs, EC 2+1 and 4+2 pools with ec_optimizations and
-split_reads, a replicated pool, CephFS and krbd, on a KASAN kernel.
-One problem, in 21/25 (split sparse reads all fail on current
-testing, with a fix), and two rebase conflicts, in 12/25 and 20/25: I
-replied to those patches.  What I tested, all on the series plus the
-change suggested in my reply to 21/25:
+Verify the CPUID output since legacy Intel machines without an extended
+range just repeat the contents of the highest standard leaf.
 
-- Data checks on CephFS (EC 2+1, EC 4+2, replicated; buffered,
-   O_DIRECT, 4K reads; read_from_replica=balance): no bad data; direct
-   and split reads both taken (442 direct, 432 split in one run).
-- krbd image with an EC 2+1 data pool (read_from_replica=balance):
-   fio crc32c verify and O_DIRECT reads of 4K to 4M; 20482 direct and
-   3641 split reads, the image reads the same with 1M O_DIRECT and 4K
-   buffered reads.
-- krbd on an EC 2+1 pool: 64K O_DIRECT readers against full-stripe
-   writers for 30s, 3251 reads, no torn read; split reads that saw a
-   version mismatch went to the primary.
-- Killing readers (SIGKILL) while their split sub-reads wait on a
-   stopped OSD: the cancel path of the split ran 20 times (one
-   sub-read cancelled, one already completed each time), the split was
-   released, no hung task, no KASAN report.
-- osd_request_timeout with a stopped OSD: reads fail with ETIMEDOUT,
-   later reads are fine.  umount -f while split sub-reads wait on a
-   stopped OSD: the readers get errors, no KASAN report.
-- OSDs killed and restarted under readers: 21011 split reads, 915
-   sub-reads got EAGAIN and their reads went to the primary, no bad
-   data.
-- 9/25: with one OSD down (noout) the 2+1 pool gets primary-first
-   pg_temps ([NONE,x,y] with the primary not on shard 0).  Writes and
-   reads of objects in those PGs work with the series; with
-   is_primaryfirst_pg_temp() made to return false, a write to such a PG
-   stays stuck until the OSD comes back (more than 10 minutes here).
-- Pool migration of a replicated rbd pool to an EC 2+1 pool with
-   ec_optimizations, with a krbd image mapped (read_from_replica=balance)
-   and a writer (write + read back) and a reader running through the
-   migration: 423 writes, 82609 reads, no bad data; 24 migration
-   redirects, each resent; the watch moved to the new pool, a resize
-   after the migration reached the mapping, and the whole image matches
-   the expected content afterwards.  A client without the series is
-   refused by the monitors while require_min_compat_client is vampire.
-- A client without the series (testing as is) still works against a
-   cluster with the stretch_zones osdmap flag and EC pools with
-   ec_optimizations and split_reads: the same CephFS and krbd data
-   checks pass.
-- rmmod of rbd/ceph/libceph after the runs: no KASAN report, no
-   "objects remaining" from the libceph slab caches.
+Such verification is similar to what is done at x86 kernel/head_32.S and
+x86 kernel/cpu/common.c.
 
-Thanks,
-Xiubo
+Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
+Link: https://patch.msgid.link/d4fcfd91-cc92-4b3c-9dd2-56ecd754cecc@citrix.com
+---
+ arch/x86/include/asm/cpuid/types.h |  4 ++++
+ arch/x86/kernel/cpu/cpuid_parser.c | 20 ++++++++++++++++++++
+ arch/x86/kernel/cpu/cpuid_parser.h |  1 +
+ 3 files changed, 25 insertions(+)
+
+diff --git a/arch/x86/include/asm/cpuid/types.h b/arch/x86/include/asm/cpuid/types.h
+index 3d0e611c97ba..c020fb8fed59 100644
+--- a/arch/x86/include/asm/cpuid/types.h
++++ b/arch/x86/include/asm/cpuid/types.h
+@@ -36,7 +36,10 @@ enum cpuid_regs_idx {
+ #define CPUID_RANGE_MAX(idx)	(CPUID_RANGE(idx) + 0xffff)
+ 
+ #define CPUID_BASE_START	0x00000000
++#define CPUID_EXT_START		0x80000000
++
+ #define CPUID_BASE_END		CPUID_RANGE_MAX(CPUID_BASE_START)
++#define CPUID_EXT_END		CPUID_RANGE_MAX(CPUID_EXT_START)
+ 
+ /*
+  * Types for CPUID(0x2) parsing:
+@@ -203,6 +206,7 @@ struct cpuid_leaves {
+ 	/*		Leaf		Subleaf number (or max number of subleaves) */
+ 	CPUID_LEAF   (	0x0,		0  );
+ 	CPUID_LEAF   (	0x1,		0  );
++	CPUID_LEAF   (  0x80000000,	0  );
+ };
+ 
+ /*
+diff --git a/arch/x86/kernel/cpu/cpuid_parser.c b/arch/x86/kernel/cpu/cpuid_parser.c
+index dcf8fffbfb88..75545cbcdabe 100644
+--- a/arch/x86/kernel/cpu/cpuid_parser.c
++++ b/arch/x86/kernel/cpu/cpuid_parser.c
+@@ -37,6 +37,23 @@ static void cpuid_read_generic(const struct cpuid_parse_entry *e, const struct c
+ 		cpuid_read_subleaf(e->leaf, e->subleaf + i, regs);
+ }
+ 
++static void cpuid_read_0x80000000(const struct cpuid_parse_entry *e, const struct cpuid_output *output)
++{
++	struct leaf_0x80000000_0 *el0 = (struct leaf_0x80000000_0 *)output->regs;
++
++	cpuid_read_subleaf(e->leaf, e->subleaf, el0);
++
++	/*
++	 * Protect against Intel 32-bit CPUs lacking an extended CPUID range.  A
++	 * CPUID(0x80000000) query on such machines will repeat the output of the
++	 * highest standard CPUID leaf instead.
++	 */
++	if (CPUID_RANGE(el0->max_ext_leaf) != CPUID_EXT_START)
++		return;
++
++	output->info->nr_entries = 1;
++}
++
+ /*
+  * CPUID parser table:
+  */
+@@ -51,10 +68,12 @@ static const struct cpuid_parse_entry cpuid_parse_entries[] = {
+ 
+ static unsigned int cpuid_range_max_leaf(const struct cpuid_table *t, unsigned int range)
+ {
++	const struct leaf_0x80000000_0 *el0 = __cpuid_table_subleaf(t, 0x80000000, 0);
+ 	const struct leaf_0x0_0 *l0 = __cpuid_table_subleaf(t, 0x0, 0);
+ 
+ 	switch (range) {
+ 	case CPUID_BASE_START:	return l0  ?  l0->max_std_leaf : 0;
++	case CPUID_EXT_START:	return el0 ? el0->max_ext_leaf : 0;
+ 	default:		return 0;
+ 	}
+ }
+@@ -109,6 +128,7 @@ static void cpuid_fill_table(struct cpuid_table *t, const struct cpuid_parse_ent
+ 		unsigned int end;
+ 	} ranges[] = {
+ 		{ CPUID_BASE_START, CPUID_BASE_END },
++		{ CPUID_EXT_START,  CPUID_EXT_END  },
+ 	};
+ 
+ 	for (unsigned int i = 0; i < ARRAY_SIZE(ranges); i++)
+diff --git a/arch/x86/kernel/cpu/cpuid_parser.h b/arch/x86/kernel/cpu/cpuid_parser.h
+index 3d8337323958..3e3d8d8f0f87 100644
+--- a/arch/x86/kernel/cpu/cpuid_parser.h
++++ b/arch/x86/kernel/cpu/cpuid_parser.h
+@@ -116,5 +116,6 @@ struct cpuid_parse_entry {
+ 	/*			Leaf		Subleaf		Reader function */		\
+ 	CPUID_PARSE_ENTRY   (	0x0,		0,		generic			),	\
+ 	CPUID_PARSE_ENTRY   (	0x1,		0,		generic			),	\
++	CPUID_PARSE_ENTRY   (	0x80000000,	0,		0x80000000		),	\
+ 
+ #endif /* _ARCH_X86_CPUID_PARSER_H */
+-- 
+2.56.1
+
