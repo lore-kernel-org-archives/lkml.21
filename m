@@ -1,45 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580018;
-	b=IITFoSxAnb6QEXaSKbLDtaXiLk3l4FqpSe+9Old7trj/2Y5gE6CNn32zp/QJsMlSA7ae
-	 +yW3V7QI+jxS+7qByIiUToz8BttucQ3p7IcGLY4Ztc7LaYw8yNi9A2aS2Ikibt/xOCJhg
-	 ISLI6CWmNeBGeiR5G0UMVoo9t8vuVNnqkaETucu4lh1ETozhO0oUU033IHpgsIIwd6ZFL
-	 vd7Er9jCnbvQmJo5rKca5vrgf3j/5upJamcO3PUiAi2NUyz5RAsBVmvM7NS+nYRwI7ohl
-	 FYMEGNXYwX9dv9K4fNH1QXhvKFpGU32RZ5Ppt9kQBf2mPJ0XZn9AfzRW+pQYqtrrtpw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580018;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Yi4iJzmbrnbSAZ/ldq8fc4GsE4Qkemy/v1GnKf8oyfs=;
-	b=IsmRgcN7bbYGacpLQLIx8PN0VgvxdU/hGMkdbfNVZyXW7XMsDz9U/rDqYDNwjWR/X5Le
-	 bwKxnkyeGYf/oakR4PwwCnQmjB/Vb+CZpy6wTljPwTjyf7W4Wj+fzvGp+LmfBHw7BhWwF
-	 TfETZt/49LqBom0dkYQ4zYYp/ETuh4xuHK7YxaafxIe7M0Vkn1ZhsQE+rX0Wkd6h+/6DX
-	 LduRaocuHW7imjX56ROpm7Ah+DZTHFUe5A7MfCpWv9q+L44ff81p9DONKzcjGYhwwhGzq
-	 bpDkKlvNWKuAIxlezf5K7iJABwEddWhXw9Dbau4ZwLYb/l/2MpJ5GVnxztDPPeE57Ew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Om1Qf99w;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797580014;
+	b=pDWM2W3y4ONBo3OF9WxTI6NLs/miW5Bnft+RS55fbZxyGNDIEhLq4WPVQOTeF2j67jJw
+	 kr/34vAtfkEH0yAYjlLXq1lQ06WvIH+B03wDN66bQ6YxO0VORn0GULARQp1JGHeyNCy0w
+	 4uKYfSB3yg8aLrLr/7rDTcTZRkbURCKVwXLAADDmqsmLs1oaVH+eyXULMOc+pUt1xCBrk
+	 bneuUYOzZrDw26AsKnoQnOEm4dWtsTdPsvSRofSQEqTyRvczSAyC8UZfnEpX/eLCpGXV4
+	 M9PEa42uXzpDf7OkEEkzLjxpKijsVHBAUKy69E8G9ONyVqUZbd/fsqq8AjagMnUr1wQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580014;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=Jz/nKg3tR7gCD8svjbvHkoIT+vsRIAswELSAKlniui0=;
+	b=U8xwRa9FcRUc9GZqcinD2WWJU6s3p9qHW1XKJu4H/w2OswKgUOkPlmMo2K7IZDFAoaDo
+	 a3LNTg857ef1ERUHIxKgFNLHT6NpOEnZCV+T53aY10JlpGt0geSBpXTJ6CyJJw1onbyXw
+	 KBvXsAI/3d1SDbufoaxz+I1Tyu0umag/R8nyxqhH9ER9f6sKurE7eWlp9Va2NIG5zX0D4
+	 KiewixAPvwXcdltBl39PgmlaC+yXZgrvO+zVwlo6KERUC/EUtmkJ6jUe4m3RZ/bQ4q1O8
+	 Xw5hQaenTouOmYy9yQcImf9EsDR0M7dDZfDqYyanbSpQpIZnr2WcUon2s2UQdXhy2Gg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b="gB4f+/+o";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB05606A680
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:46:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 392C6606A33C;
+	Fri, 18 Dec 2026 07:46:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 392C6606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Om1Qf99w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 231CF1F000D9;
-	Fri, 18 Dec 2026 07:46:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797580018;
-	bh=Yi4iJzmbrnbSAZ/ldq8fc4GsE4Qkemy/v1GnKf8oyfs=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Om1Qf99wCTI6OqedJnaSwshsPXD9388G7r1VZc2O/AKBHhX8HqFqz2A/HcguHZj8e
-	 jwmLcjgPlYabj6NgujE1V6zX2M3i8Qu6fBSxSn8PIgrk7pZHWuDDYx0hZaSzTmq+Sf
-	 q6QlB7OLTPHNbitY//xgwVOPQ52uc9Vb0dqqqECHI6rJJZjaNtdDVJjgGU5YzOHdYA
-	 iKg2GPhR/5V/KqLYSa63evtwWSjwRn9kXIX1XFRtx72l6d//fYt6eLb+fB9OrtmEBg
-	 ZV8B0afYg7n/sIKyos//GIwnFFC0AEYUjJ2gFK8I2XECv6OxUKZnh/+hVztpqlDD8T
-	 7nm76JiA3LaHQ==
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=gB4f+/+o
+ARC-Seal: i=1; a=rsa-sha256; t=1797579999; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=RveOXQUi2hk1Rhu2wLHzKQrCiKQ+KqyvYXdOAj/S7Ja9O3aJ0YuWlRCMp2BHks/59syVvDrqx358BspWEDY8tRr91ZrmXsaAsCIwGhg3J3Bm4RSP0rI2v7yXMsPpIvpvBur7vibaS93f8YODnSG9VGxpydE5/+aToEP6t6b1ep4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797579999; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Jz/nKg3tR7gCD8svjbvHkoIT+vsRIAswELSAKlniui0=; 
+	b=Xkbb0M9oNWE3WqVy66F5azntAuSOWGFkED/c43Ucs2m8EJeLf2sk9R7fd4GH5pH/tglMsYGYxS8/vCks2X9N6Nf+V+wtmpPmuVhJFlTeHIJoLTC3s1MnutUh5T8tI8lpLGB6iBrPSVSldhLIVz3mIXF5Y1qHYnZethiTBkZYBQY=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=gB4f+/+oVibpSjR8LtElcLu9xZhcVDbgrkE/skp2m//CHACFTMKviHIspALVnNermKNNVDAh3uS4K6FvtEVNYGzm+fp+cC1GbX2dv51JRNost6aBNpmCmb49Jk/EbdOvRKwjlzxAGsbjJXFyyzN1K/KKIbeSOcCfV6O81uZNleI=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=Jz/nKg3tR7gCD8svjbvHkoIT+vsRIAswELSAKlniui0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797579997577151.96947423259155;
+	Fri, 18 Dec 2026 13:16:37 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Subject: [PATCH v3 0/2] pinctrl: qcom: Add Camano TLMM support
+Date: Fri, 18 Dec 2026 07:46:29 +0000
+Message-Id: <20261218-camano-pinctrl-v3-0-46dcecd71d78@inferno0230.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,39 +62,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] tee: optee: release the supplicant when its device
- file is closed
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
- Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, 
- op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261115-optee-supp-close-v1-1-4e0b14f3a97c@gmail.com>
-References: <20261115-optee-supp-close-v1-1-4e0b14f3a97c@gmail.com>
-Date: Fri, 18 Dec 2026 13:16:52 +0530
-Message-Id: <179758001228.13118.16175137213317397575.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=512; i=sumit.garg@kernel.org;
- h=from:subject:message-id; bh=kkWtScXUD7WHwgz/ayT2xrqJkZh+YeSUa9mu2jCEMaE=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVnrzfYqT24t9LX6eseUFW3/+/y0j+/tPVeF5BNNsXe
- /FbVbHGHaUsDGJcDLJiiiypX79N2yb0rzbU6gQPzBxWJpAhDFycAjARA2WGf4rPOPcZZXau2jLD
- VvFMy5kJOx8c7I2U6jCMrn9gNtHajpnhf9acmo+ZjNPP3bj+oefYkv3PXA9caj9/antj8I4Fofp
- W3/gB
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NzQrCMBAE4FeRnI0kG5uKJ99DPORnY1c0LUktS
+ um721S8KHgcmPlmZBkTYWb71cgSDpSpjXNQ6xVzjYln5OTnzECAliAld+ZmYss7iq5PVy78Lvg
+ Kjbfg2TzqEgZ6LODx9M75bi/o+qKURkO5b9NzeRxk6X3w7Tc+SC54qJUDoW1dVepAMWCKrQAlN
+ hRZeRjgvwGzYa2rAVBLo+2PMU3TC/BsyJsHAQAA
+X-Change-ID: 20261211-camano-pinctrl-0d8fd5eadb2d
+To: Konrad Dybcio <konradybcio@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-> optee_supp_release() runs only on the context's last reference, which
-> RPC shared memory can hold. If tee-supplicant exits during an RPC, the
-> next request waits forever and a new tee-supplicant gets -EBUSY.
-> 
-> Detach the supplicant in .close_context instead.
-> 
-> Fixes: 217e0250cccb ("tee: use reference counting for tee_context")
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Add the Top Level Mode Multiplexer binding and pinctrl driver for the
+Qualcomm Camano SoC (e.g. SM7550).
 
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Tested on the OnePlus Nord CE 4.
 
--Sumit
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+Changes in v3:
+- Rename the uim1_*_mir_a/b functions to uim1_*_mira/b, matching the
+  other mirror suffixes (Sashiko)
+- Konrad, I dropped your Reviewed-by from the driver because of the
+  rename, please take another look
+- Link to v2: https://patch.msgid.link/20261214-camano-pinctrl-v2-0-bbc722e61a6b@inferno0230.in
 
--- 
-Sumit Garg <sumit.garg@kernel.org>
+Changes in v2:
+- Add the gp_mn, gp_pdm_mira, gp_pdm_mirb, grfc and rffe functions
+  (Konrad)
+- Link to v1: https://patch.msgid.link/20261214-camano-pinctrl-v1-0-f73c206b7553@inferno0230.in
+
+---
+Aditya Choudhury (2):
+      dt-bindings: pinctrl: document the Camano Top Level Mode Multiplexer
+      pinctrl: qcom: Add Camano pinctrl driver
+
+ .../bindings/pinctrl/qcom,camano-tlmm.yaml         |  131 ++
+ drivers/pinctrl/qcom/Kconfig.msm                   |    9 +
+ drivers/pinctrl/qcom/Makefile                      |    1 +
+ drivers/pinctrl/qcom/pinctrl-camano.c              | 1495 ++++++++++++++++++++
+ 4 files changed, 1636 insertions(+)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261211-camano-pinctrl-0d8fd5eadb2d
+
+Best regards,
+--  
+Aditya Choudhury <mail@inferno0230.in>
+
