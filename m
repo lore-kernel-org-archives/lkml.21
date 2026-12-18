@@ -1,96 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613571;
-	b=WUxCm2K9qN7pFpLbj5zXlng6iikAZmzJCsGRSrgtIcrHJCLHjHLJ9wU8NdierykuAqiQ
-	 X/oYIIUSdIuMJ3dS+os1IigoaIrT7gYEYig4lMBM2N/vjh/Cmi5I/t/BO+j5QeXRt5cP3
-	 SGfekCLdLaIBGTjDpK1FhSYeIhNo0Sx3Y792w/PQ2YfswMkbBC8khE3808pnLCBZpbBkF
-	 aHylmjqDfXUuhVZvMmDniz+H5hYeRniXbqMpA84mawUR4tCorPFZJ2IUEfmPfn35tEt0Y
-	 WfRvMeWlL+W59B64dWoLVkGahqCCinOdOmEeQ3/uBVeAnQDts+cl6N2s+4sndtq9o2w==
+	t=1797613659;
+	b=cll5WdJhWbussB8uMvonL/GITTkBv7Sh92vNYPzNocbKpW0hU2aYqngFFJQjESOMj7Tx
+	 4CSAMjgii33F3VWXNtj3npiWKHwYvTpS48/lek7WQyhwuBckBmlEhNGEK2itHIAuLYw1u
+	 WH6RJ/FHODSCTgvGHPPuQJPeNiOvDlXu7KYKdCpgdFzAkdnH5t/In8FcbOsowcSRJWfJ5
+	 iQr0jOtA0bVUGTMqhd6u6IjWZLveVq++VozJov7HvjCcEbNqKbvI4OP7AH/5O5+xAUbc7
+	 UeyrBlP7zEiht0IGzquRlZMImM6jWBPTOMMpPOwwOBZRhmbg6uoLkrQygNuCTk+iYgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=fJh9jPBYlV/kgku2zZOJJGQX6mKQWPTQUk0/WZTWVF8=;
-	b=A2KtePxtMa7tpg6j/ZnHAobksytFsMToFxC9rTGC47jjr8IhCkaoWpn+8DCEK6Hxeece
-	 sbNJV5LolyJoXRJYF3kzLxCRE7r/W6rnIyyq4FOSd66QVM0ZfkZ/aNA/XTRXrgGdVONa8
-	 CKpuIKtVVbgibxD8JowXgkcX6LZEShaMLR3XBMdhjgglrBf527ko/x9SZLDtezkIDN73F
-	 dzR9htUZmNQB40LK+0uVjhWuL5JawWF2p7OzJyDFWnYs7rQoRjmOTv0qrlExRkLGHf4l2
-	 fF/mvHBGPoij4iVCD/GeUTGPrCfwfZbqvv5LbFicrQVJMJYcTZebTF9KfqmFP6uFYQA==
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
+	b=JniBewuqnP4bTHJAsESuAx7+UIL2roa1M+uv/fc6nU2nCx8HDQN7OVNpaTEx/Hymqv0a
+	 8hd7E7/1mV8sysqVM/j9VFtbA8jseIZh08+1k0bv1p6Q+GQQOqDiVpmYlthZsrh5FO/+s
+	 FOcUu0E7U35LD7whZvHYE5WF6wmst2TmtkRp/vY7RNhOQU0V3pzOxEXndI/9tQkQ/5Mom
+	 rKyk7Rgveo+LDKuYtSLWE260LOjiTxZx3T1JQpq9miwow7FGbUScuJOc9WCCboN2Epp2r
+	 FTcKEBQ/n7j6JepGzfjd3BJrrdteqVTDCNJP1RTvEa1u65k1wFsNr0ZF7NX2vCRGTWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="Anwq/v5t";
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RYkNLLj7;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3819606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:06:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3819606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553EB606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:07:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553EB606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Anwq/v5t
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso3022216c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:06:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RYkNLLj7
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c56b64846dbso207712366b.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:07:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797613569; x=1798218369; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fJh9jPBYlV/kgku2zZOJJGQX6mKQWPTQUk0/WZTWVF8=;
-        b=Anwq/v5tfXbtliYfWmBbu78aMOK6FVO6DWM+lJrDZbV+/EAr5zyPYOuyoMKTi8n/gF
-         tYDpnTQm5p3wVxtD0H5evaSC1QcU74NEE1QLFzrYXyczlVMGxuyi10cSE8beC/2Qf0xT
-         5XdARAtbDf2pWofYG5bnzy84XaaOjnWiSbTlk=
+        d=baylibre.com; s=google; t=1797613657; x=1798218457; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
+        b=RYkNLLj7/ewL6yu0wI0LYrUDjUBNVr6C/KHIWb7vfUa3yqlQeae20gMKiGF/aCRyQ/
+         U+yuW4LS5kmtcMnbDtMhCLq454edSlDmXQcFtK7kxxGjPWHa35lt1ojDZNJrXhkxLxmN
+         ew6J8JSp4VBCzpFWL5Q28f6XFv9/4msJjReBKThyfU3Ulktbl7HVsoXiFnAfC0N8PJcz
+         0kUHAHP/ZASePHTw3x8rJWzeK0bgqMgNIJCjrz04BQyIKKNvbu6nxb3Z9qEuSDDGnV3Y
+         VMWhOddFEMR/XJpyNGYcPKC+VBhQ02UHLtteCc+hGKIeIcMTigW0AFMishirt0j5uCyY
+         57lQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613569; x=1798218369;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fJh9jPBYlV/kgku2zZOJJGQX6mKQWPTQUk0/WZTWVF8=;
-        b=GSys1KgY5ppiuYk8bls4TAZXbowEyKctbCfCbB68vntnWgc7d0TBj/lZE+zmuucc8b
-         9hBiP7FaNQqaKtu8DLS98nyCYhdqCkzJgCbVYblxbmN2DfFZHxiqF5/Vep6uD4AA2NFL
-         0WQsvnlsvebqdytuoWFiHmju1iUGSkGy6+XfoC3qsQT8JYYaCjz391hYnNNwp2Zoza2M
-         M1voaE4qoCWGTivByUIfzMlP7NOoO37aR7BJgc6dYjnZQ1v4Ez2il/R8Hb0r6VuuOGW5
-         NCOQPsBFpO8dBJCosjYeKq4Zf9r+bnS69xDdM9UOo397dbdBF5CBGJZbWT7G1BzqOFPo
-         vRNw==
-X-Forwarded-Encrypted: i=1; AL+hErGCRuU7y0F1WmvlxD06cECej+SdUFG+ae4rPKdu/1KJt7kCfacR1lnAPv0YD2WNfIy631rOdynvHwaZ82c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDjY8t4SDn9rIJKTujM5QVvI6xozcr1UDll06ZM+MEz/76Pjnr
-	h+BdSDqxvCxxIo/FhyaqSQCsj94ynbv0ciBPS8veG56t/n2uMPwah9q5zxnkV3rPBw==
-X-Gm-Gg: AZFdTZd7syTf5NKTxIIlU+sXvDjSJE3XguhZtxBKICq/cmG3g5OiOjbqiaxkdcRnYDZ
-	bjLpQ6fCw1mgIBEcdgpMxjWvBo9iX+eEdFRAkn8EOX9Kpnz37eoamrm0CxFXwfkEyrNCpbBaW1x
-	9FH/x+oNljQ8nZH6TTEtbwHq/kuEGaXYdONmuOO5xaNXVw6FDd/ol6uYk4zz1I8ffwXC42MCStI
-	uO3c2msKNPMBSUGxRyi928BzqND4s9tl5Qo0snZsq5I8YfnZ5cVm9TRF1wGs+mZclAR1inoUBbR
-	b2C5/oTTmsV5EbEAnzGPKuRaU9XMWN+NjNse+DXo38+OHpdhtnMGOjIbdQLTUcN8A1MiPEuUeyq
-	O4jkPLSfFfEXgI38zZ6FGNXyVbMN0qTT2nyx3//OT3jdPT4my2mJO8DvLPndNE13hYar2a7GdMY
-	PkXxA/srm/4Jbz1NIXwvDWhXRX76zjismdzGj1GldhlQ9In0HvrUWxp/lYX7qovfpv01DiAFbzs
-	D/ED9FuNaQAZff8XLd1V4Cu2GSb0fw4Eteh9dib9GsWTxPN5wgveKNup0uGH7cyWG8yROqFG/nx
-	MjFOvkvJ7bQCfp3/9HQ3qCczFQkK9MYy5FmfAYz3YouUG+gKdVNd29S/0/OCEXzBtwkkvrf6IK0
-	0bbQU1KBrsr2hGg==
-X-Received: by 2002:a05:7023:c9d0:10b0:1bb:8e57:ef0d with SMTP id a92af1059eb24-1bc0a40ceb9mr6027305c88.8.1797613568977;
-        Fri, 18 Dec 2026 09:06:08 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:e8a:679b:13ee:ac57])
-        by smtp.gmail.com with UTF8SMTPSA id a92af1059eb24-1b7841bdb5csm27383161c88.9.2026.12.18.09.06.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 09:06:08 -0800 (PST)
-Date: Fri, 18 Dec 2026 09:06:06 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Douglas Anderson <dianders@chromium.org>,
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com,
-	google-soc@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] MAINTAINERS: add google-soc mailing list
-Message-ID: <ayVn_tMn2vUQ8Z0C@google.com>
-References: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
+        d=1e100.net; s=20260707; t=1797613657; x=1798218457;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
+        b=NTVfNtr9RuqmBQDqrpXpd3H6esHRfxNxSwbQ376QEhPLNzEyoUtNZzPbo4gzm8qWbm
+         MvOH+XRhRhQ4chB7AcWJgf6MmwdQ5pfKejjevoTE7Kq4Vu6/9yJR7M/zevPNszCltG1Y
+         mp7JC4C4RO3p3jzqsFkHKbVhID5en5Yz7N6TwShdTPUgsMjZfaTLmH/0SGrdY+YUFpSC
+         9Y42gv0NJOqkF/heuhU7KSSICDVGZNvHFTXayU8CK6IR6IL3Fw/XUjbGXzJ7cMTOzbW1
+         JQ12QE75eQksuXlis8Ckljj9H3zGH7LY0LKUk+bnHuS7YEeCFsAnXWFLguBQkPoXOrEQ
+         n/Zw==
+X-Forwarded-Encrypted: i=1; AL+hErECr3nxpqtwKUCRoJlEecfXcYbDDscDXGoe/xhB+lohC2HVqh2dcS6lnxIQ8VVk/uinjjq+TSnYUQ7jyp4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFl74jSb4KD+1jUYqW8KSx+nHj1vCAxWEtK7cgo6fs+EesFIbre
+	lnm+mBTuSxmdxUG1RuAQ9qB6UhOalAAIIoo75fw+0wrg9Qjv/NMjHeNjydNcdWv8kgU=
+X-Gm-Gg: AZFdTZfOp032i827wKhUPuU+Ul8gFBLSmD23QQ8X++frWVw9BCKKUde9Sn52ZmKUnxN
+	SNygsdSvCRDhgOyNCSTLyVq9Ea77o06qhg6ks1YkkJB7wjasXqZk+Fw75H/9j0RefHocxHbXRch
+	FSJBIN8LmdRsjpx9BOQCRcgeKjNS/BuQW36K60XUBtSuli8ajkZfmY3zNuBRwa53S0/N9S/ZB/H
+	7AzCkVAQMKgZuY/0DF0al0SBr8RI/Zmh0dYXPBeEIwfSFqxUj3h1wlktQNwIOXsBeWN1kpq5gQx
+	JrGDFBfvqj4V+l+QSXz0nRc28tgqDIMfCFZYv95ogORiTBsOlGiBN0/YBmvIC5ahDdAIbI0V7fk
+	lxwlr/rrXHbxnVF83L7FZ8JwRtynfQtoccI1Txe10fWDub+lmjSW2F9+F8gy7iCHRD4bDIyr6Ll
+	2xuYMJBM0IxiHYDNjUZTw7tImKvnVf4s6kqjbiv2QQFBn+ZJK9Sd2wQElQ4LYDLuK6lPKBuYO/9
+	7fRfnwMW1N4QCUD4nYt6jxCkrhO6DzBIFlHQj7llL34bkYp86oYV6eWi7wR+Pq8xiKJjMqyrCsS
+	9XORXf5BaWb5F4P3L1sedinPmRtlxjToASxFOR0DtPzvj5CwKJaYWV9s0171iY0I68zTjJ+0oW4
+	6NfQw2EykSmKcFAfEtQ4p7eptUaZl0dfzZfG2hA==
+X-Received: by 2002:a17:907:b411:b0:c57:4fd0:69d4 with SMTP id a640c23a62f3a-c5991481757mr37633366b.18.1797613656661;
+        Fri, 18 Dec 2026 09:07:36 -0800 (PST)
+Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm22683388f8f.4.2026.12.18.09.07.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 09:07:35 -0800 (PST)
+Date: Fri, 18 Dec 2026 18:07:33 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Han Gao <gaohan@iscas.ac.cn>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+	Chao Wei <chao.wei@sophgo.com>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Richard Cochran <richardcochran@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org, 
+	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>, 
+	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>, netdev@vger.kernel.org
+Subject: Re: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
+ timer driver
+Message-ID: <ayVnvmKMc9WG-sTw@monoceros>
+References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
+ <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,62 +111,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="cfu7qlys4bwye75e"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
+In-Reply-To: <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
 
-On Fri, Dec 18, 2026 at 03:46:45PM +0000, André Draszik wrote:
-> A dedicated mailing list for Google Tensor SoC development is now
-> available at google-soc@lists.linux.dev, archived at
-> https://lore.kernel.org/google-soc.
-> 
-> Add google-soc@lists.linux.dev to the GOOGLE TENSOR SoC SUPPORT entry
-> alongside the existing lists.
-> 
-> Signed-off-by: André Draszik <andre.draszik@linaro.org>
-> ---
->  MAINTAINERS | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 08f70fe7acaa..409e4e1b0fe7 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -11595,6 +11595,7 @@ GOOGLE TENSOR SoC SUPPORT
->  M:	Peter Griffin <peter.griffin@linaro.org>
->  R:	André Draszik <andre.draszik@linaro.org>
->  R:	Tudor Ambarus <tudor.ambarus@linaro.org>
-> +L:	google-soc@lists.linux.dev
->  L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
->  L:	linux-samsung-soc@vger.kernel.org
 
-Since we'll have two soc lists (Samsung and Google), does that mean it
-doesn't really matter if Google SoC stuff all goes to both, even though
-there's a pretty distinct line between "Tensor built on Samsung designs"
-and "Tensor built on Google designs" SoCs (and therefore drivers, DTs,
-etc)?
+--cfu7qlys4bwye75e
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
+ timer driver
+MIME-Version: 1.0
 
-As a developer of "Google SoC" stuff, I don't care -- I probably want to
-see both. But I wonder if a developer/maintainer of "Samsung SoC" stuff
-would think differently about the non-Samsung-Tensor work.
+Hello,
 
-Or maybe I'm thinking too hard. Information overload is the default, and
-everyone always has to apply their own filtering (manual or automated)
-regardless.
+On Wed, Dec 16, 2026 at 08:45:36PM +0800, Han Gao wrote:
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/platform_device.h>
 
-If we did care though, I suppose we'd want to split the MAINTAINERS
-entries.
+<linux/platform_device.h> provides of_device_id.
+<linux/mod_devicetable.h> provides many more *_device_id that you don't
+need in this driver and thus introduces unneeded and unwanted build
+dependencies. Please drop <linux/mod_devicetable.h>.
 
-Brian
+> [...]
+> +static struct platform_driver sg2042_timer_driver = {
+> +	.probe = sg2042_timer_probe,
+> +	.driver = {
+> +		.name = "sg2042-timer",
+> +		.of_match_table = sg2042_timer_of_match,
+> +		.suppress_bind_attrs = true,
 
->  S:	Maintained
-> 
-> ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261218-google-soc-list-dd95a929a40f
-> 
-> Best regards,
-> --  
-> André Draszik <andre.draszik@linaro.org>
-> 
+Is it usual for timer drivers to have .suppress_bind_attrs = true? If
+not, a comment why this is needed would be awesome.
+
+> +	},
+> +};
+> +builtin_platform_driver(sg2042_timer_driver);
+
+Best regards
+Uwe
+
+--cfu7qlys4bwye75e
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmslaFEACgkQj4D7WH0S
+/k7XGgf/dNfLN8YnRSmzFlm3nooyNkIa8qrieG4SmX+jpjl0Ho/Wkmc/eo9sF9BL
+rM2bsdmUgU33fT0B976RLXq5nolDf3TNuUKQ5mnuzrN/KrUWe2rR6bG7K8yATFzq
+nYfwmUCqpgnbrIrTFwbby8EaeNH2EcgWF4z1OZ4aYLCGkfds5UayVCLSdqvVV+Vs
+81l8+Ub6iqVpcAiNQYzrWp/2HBdVaxIEcyxPEv1Q7Jl9oWFAE+OCL05rTWn7j+fF
+dFY7QIvXGMJAjJCh9qO+fPftE3rs99xlTJkdLyfvlmdtuBtjX6r8aFPjLk/xsi4n
+aZgXueXN0oN6r5X7qx7ijiPk5/iEtg==
+=bQit
+-----END PGP SIGNATURE-----
+
+--cfu7qlys4bwye75e--
