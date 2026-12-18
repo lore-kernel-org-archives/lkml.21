@@ -1,84 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797574468;
-	b=RsLULe997VhvIGxw3nqsEtI1cyBNNZRNCtzF1nKztfKb3D/hQLuJwyxDNG7+telXYQFL
-	 cODsEXmioMcHbgLZWojSA9+mDhsx+vl3Hr+gRlQk0xQnpQmA7+tRbzc8fASPyz/iexX3c
-	 gG7wm/HJf0qu6v//85hW0mNWb4uTGbl5U3jAbezGEUewCNa86bVH2nqTePV4BfZecKHvu
-	 jp9BoBK5vk3WBrqvy31yQ1M10pITxCXkGFNskjwDWE83ydUUF9z7ijeP1MRYGkGf+wr4k
-	 oBcz81RXHrx2AKCEUu6wuTe9KL2teE9qsqr784vsi9H6K+OiIB0RllgfCoFdhWTG0Vg==
+	t=1797574494;
+	b=fgrFqJ/rL4eNuOejrXESALU0YuEzZenY1zJPSR+QACfrgQHUEcirlF7kzqwWoRSHZvrD
+	 AaZRrKU9ioT+EgT88yuBv3Pq5HTaNyts29GfTkNkDfBj9N75uq3nsFuCwr27VafhnNj9+
+	 cvvlRu4f0LIUL6qoM9JVucjvgDVbEBgEpVGd1Ie2xGrFq4EvyOO8ncEotCfir2c0ADuQ8
+	 tdpyBezMauJNpfScEq3F5oN0GxKE4oWfBEkuyUSL9OsTyK2RCQ3Dp0agIdOa/Yih/0vvI
+	 b9QaguhFBAKT1is3fKYYX0ZkIs7VYgv54bxrAjxelqaOSJq+6qL6gQMAzrl7THSK28w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797574468;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=ykE8mv4JBI3+BXGu57YDD71vTRsYGLxV+Pu0KJTXwnI=;
-	b=KqRJ1qjl8f/+VYqP1Uq3vKmt9x+oGBCQTCNA4VI8bkFMazvDJdwfJAdPitL9fIYFlFjD
-	 WqgJkLuDnuGq6HhRbFT1LKtvL7o24jb5pUFOmwblwB+V/fA0fcHt/GWQTDO7bidUjlD5x
-	 FzSnfWTX8ITxsDRj5LxyJB2y0TekKBPezF2WjzUGvQOzoEzEjL8Q/RqHS8Us6+evUtple
-	 3v8kmstCoa5n1jRQt7PWpj5IeNivpNMFWTvEFdM7kF68pFuDEM5+KNe6sACD7kN75kmEv
-	 lG001PaR6yrUhKE6skUkn6rbqJcfEhT5PeKEZPNgo+swhz2Avv8DFTzaQquox88kiIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574494;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Uz5uTk44cX/uB/6cO8S+sRWtiOvwKL59Samg3sJhIDA=;
+	b=mIqoqPsm6kjUe4EGAmJ1OjOygBnpR/csFeMlzp6ZSqVl2qhNIJ1lPnypSq5ZAj/Jsbuv
+	 ADULxVQC/RdeeJ5+j5McPxD+mnyJcOLPz+IU/aYOxQEHgp5kF+mFpPxByywd2rLBcHinZ
+	 o+bPdhLu40DdrLL6DH1RCHIbGUu1ZVkatWpwI9X8TwBBwRwE0G9J2vRITB8iRlDo4GppV
+	 lqyIaQShje1rTkhFORvyxlRWlpDSiMeB0tlHfvz0F7di3KnYfSbHnRqD/u2HZqjEZH4gb
+	 DP7bXPBU4jY7sjfbwtqlQC/SGfwH0qih9jGdRdty/yha95n8+nUFbunf5e4Is5VMCDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=nR+xXet9;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fRlDbqrk;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF23606A33B;
-	Fri, 18 Dec 2026 06:14:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF23606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 410B1606A31D;
+	Fri, 18 Dec 2026 06:14:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 410B1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=nR+xXet9
-X-UUID: 45248096faaa11f1a7aecdb2598be72c-20261218
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=ykE8mv4JBI3+BXGu57YDD71vTRsYGLxV+Pu0KJTXwnI=;
-	b=nR+xXet9ob1RtOYkX8PgBWUnCLTElDSEZaGaHBHHRp3G7pXxGO2JLJQ8XV1vptx9es9e9oE7KEzlnvt8fE7/YVI1jUlvaxIh8StI5rpWDZ3V9uNmCHSMC1n1Jq3zVlnpG+adhxv2knTvMiAP83kLc2FFbyrpRM8RmB6xbNA6BqA=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:141dcf46-a288-4b92-9ead-d172116e909e,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:40407ad4-0044-43bb-a2c6-bc47c0fbb17f,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 45248096faaa11f1a7aecdb2598be72c-20261218
-Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw02.mediatek.com
-	(envelope-from <chunfeng.yun@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1311966980; Fri, 18 Dec 2026 14:14:23 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 18 Dec 2026 14:14:22 +0800
-Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Fri, 18 Dec 2026 14:14:21 +0800
-From: Chunfeng Yun <chunfeng.yun@mediatek.com>
-To: Mika Westerberg <westeri@kernel.org>
-CC: Andreas Noever <andreas.noever@gmail.com>, Konrad Dybcio
-	<konrad.dybcio@oss.qualcomm.com>, Sven Peter <sven@kernel.org>, Yehezkel
- Bernat <YehezkelShB@gmail.com>, Matthias Brugger <matthias.bgg@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, <linux-kernel@vger.kernel.org>,
-	<linux-usb@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-mediatek@lists.infradead.org>, Chunfeng Yun
-	<chunfeng.yun@mediatek.com>
-Subject: [PATCH v5 06/11] thunderbolt: Move ICM mailbox functions to icm.c
-Date: Fri, 18 Dec 2026 14:13:42 +0800
-Message-ID: <20261218061406.2269472-7-chunfeng.yun@mediatek.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218061406.2269472-1-chunfeng.yun@mediatek.com>
-References: <20261218061406.2269472-1-chunfeng.yun@mediatek.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fRlDbqrk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797574493; x=1829110493;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=Uz5uTk44cX/uB/6cO8S+sRWtiOvwKL59Samg3sJhIDA=;
+  b=fRlDbqrkl6IN25cyMJix7Sc6AZ0ArQ8FyzE+RYaviS4bVWmVTqk7qD7J
+   X3RZjPh+3onkqP5v4BUy/tQfJ+gNHO0OvakTyfBBtQPXmAe2hpwM+Ix8/
+   mXW3y+G+B9osSV/Ck61tiei3f4gI393ukqJQmLg4+K9T2ex//Gzuskf6/
+   UlM0qIS6X5/6QCQnqAWI6M3BvibTMSTA/rePIT2qnGnwzhYxpjf14Fv4Q
+   X5GcMP7+hy0XSfe+Ag1Nq1UVga1h+BSBWXkhluowf16b3RD9VNNxCctD1
+   5+iPARpyTjN9o2E3+wKwoGl52bioxzkMACieEI8PbJALUDZ54hzlFrRIa
+   w==;
+X-CSE-ConnectionGUID: MsQQ1X5jR7qjf9X5ADet6w==
+X-CSE-MsgGUID: Hr2/MhMsSjmLubzALuaesg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6728009"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6728009"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:14:52 -0800
+X-CSE-ConnectionGUID: LlQ9/M/fRxeGkZ4CyaAYMQ==
+X-CSE-MsgGUID: /kpVv1/6SPWCge/BsQ3zrw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17819549"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:14:49 -0800
+Message-ID: <e6e24f8f-0bb8-42f0-91c6-7da23edfc0f7@linux.intel.com>
+Date: Fri, 18 Dec 2026 14:14:44 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,313 +72,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] perf/core: Keep the file filter count in sync with the
+ list
+To: Yue Sun <samsun1006219@gmail.com>, peterz@infradead.org,
+ mingo@redhat.com, acme@kernel.org, namhyung@kernel.org
+Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mark.rutland@arm.com, alexander.shishkin@linux.intel.com, jolsa@kernel.org,
+ irogers@google.com, adrian.hunter@intel.com, james.clark@linaro.org
+References: <CAEkJfYPj0S_X0YRwFy0JmeM+GBAk=tGfVJ9hKFL5wTfy4TpEiw@mail.gmail.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <CAEkJfYPj0S_X0YRwFy0JmeM+GBAk=tGfVJ9hKFL5wTfy4TpEiw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-In preparation for modularizing PCIe NHI and ICM support as a separate
-driver, clean up internal helper functions so that they do not need to
-be exported:
+The changes look good to me, but it seems Sashiko failed to apply this
+patch and then review. Please rebase the patch and trigger sashiko's review.
+Thanks.
 
-nhi_mailbox_cmd(), nhi_mailbox_mode(), and their associated command and
-mode enums are only used by the Intel firmware Connection Manager (icm.c)
-to exchange mailbox commands with firmware running on Intel PCIe NHIs.
-
-Move both functions along with enum nhi_mailbox_cmd and enum nhi_fw_mode
-into icm.c, make the functions static, and rename them to
-icm_nhi_mailbox_cmd() and icm_nhi_mailbox_mode() to match the namespace
-and keep them completely private to icm.c.
-
-Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
----
-v5:
-  - move both enum nhi_mailbox_cmd and enum nhi_fw_mode into icm.c;
-  - add prefix icm_ for nhi_mailbox_cmd and nhi_mailbox_mode;
-  - update commit message;
-
-v4: drop &nhi->interrupt_work init which moved into the patch 03/14 in this series
-v3: fix a indent
-v2: new patch
----
- drivers/thunderbolt/icm.c | 93 +++++++++++++++++++++++++++++++++++----
- drivers/thunderbolt/nhi.c | 60 -------------------------
- drivers/thunderbolt/nhi.h | 18 --------
- 3 files changed, 84 insertions(+), 87 deletions(-)
-
-diff --git a/drivers/thunderbolt/icm.c b/drivers/thunderbolt/icm.c
-index d6801d8b669b..0f7a7fb86c53 100644
---- a/drivers/thunderbolt/icm.c
-+++ b/drivers/thunderbolt/icm.c
-@@ -45,6 +45,23 @@
- #define ICM_RETRIES			3
- #define ICM_APPROVE_TIMEOUT		10000	/* ms */
- #define ICM_MAX_LINK			4
-+#define ICM_MAILBOX_TIMEOUT		500 /* ms */
-+
-+enum nhi_fw_mode {
-+	NHI_FW_SAFE_MODE,
-+	NHI_FW_AUTH_MODE,
-+	NHI_FW_EP_MODE,
-+	NHI_FW_CM_MODE,
-+};
-+
-+enum nhi_mailbox_cmd {
-+	NHI_MAILBOX_SAVE_DEVS = 0x05,
-+	NHI_MAILBOX_DISCONNECT_PCIE_PATHS = 0x06,
-+	NHI_MAILBOX_DRV_UNLOADS = 0x07,
-+	NHI_MAILBOX_DISCONNECT_PA = 0x10,
-+	NHI_MAILBOX_DISCONNECT_PB = 0x11,
-+	NHI_MAILBOX_ALLOW_ALL_DEVS = 0x23,
-+};
- 
- static bool start_icm;
- module_param(start_icm, bool, 0444);
-@@ -269,6 +286,64 @@ static int pcie2cio_write(struct icm *icm, enum tb_cfg_space cs,
- 	return pci2cio_wait_completion(icm, 5000);
- }
- 
-+/**
-+ * icm_nhi_mailbox_cmd() - Send a command through NHI mailbox
-+ * @nhi: Pointer to the NHI structure
-+ * @cmd: Command to send
-+ * @data: Data to be sent with the command
-+ *
-+ * Sends mailbox command to the firmware running on NHI.
-+ *
-+ * Return: %0 on success, negative errno otherwise.
-+ */
-+static int icm_nhi_mailbox_cmd(struct tb_nhi *nhi, enum nhi_mailbox_cmd cmd, u32 data)
-+{
-+	ktime_t timeout;
-+	u32 val;
-+
-+	iowrite32(data, nhi->iobase + REG_INMAIL_DATA);
-+
-+	val = ioread32(nhi->iobase + REG_INMAIL_CMD);
-+	val &= ~(REG_INMAIL_CMD_MASK | REG_INMAIL_ERROR);
-+	val |= REG_INMAIL_OP_REQUEST | cmd;
-+	iowrite32(val, nhi->iobase + REG_INMAIL_CMD);
-+
-+	timeout = ktime_add_ms(ktime_get(), ICM_MAILBOX_TIMEOUT);
-+	do {
-+		val = ioread32(nhi->iobase + REG_INMAIL_CMD);
-+		if (!(val & REG_INMAIL_OP_REQUEST))
-+			break;
-+		usleep_range(10, 20);
-+	} while (ktime_before(ktime_get(), timeout));
-+
-+	if (val & REG_INMAIL_OP_REQUEST)
-+		return -ETIMEDOUT;
-+	if (val & REG_INMAIL_ERROR)
-+		return -EIO;
-+
-+	return 0;
-+}
-+
-+/**
-+ * icm_nhi_mailbox_mode() - Return current firmware operation mode
-+ * @nhi: Pointer to the NHI structure
-+ *
-+ * The function reads current firmware operation mode using NHI mailbox
-+ * registers and returns it to the caller.
-+ *
-+ * Return: &enum nhi_fw_mode.
-+ */
-+static enum nhi_fw_mode icm_nhi_mailbox_mode(struct tb_nhi *nhi)
-+{
-+	u32 val;
-+
-+	val = ioread32(nhi->iobase + REG_OUTMAIL_CMD);
-+	val &= REG_OUTMAIL_CMD_OPMODE_MASK;
-+	val >>= REG_OUTMAIL_CMD_OPMODE_SHIFT;
-+
-+	return (enum nhi_fw_mode)val;
-+}
-+
- static bool icm_match(const struct tb_cfg_request *req,
- 		      const struct ctl_pkg *pkg)
- {
-@@ -470,7 +545,7 @@ static int icm_fr_get_route(struct tb *tb, u8 link, u8 depth, u64 *route)
- 
- static void icm_fr_save_devices(struct tb *tb)
- {
--	nhi_mailbox_cmd(tb->nhi, NHI_MAILBOX_SAVE_DEVS, 0);
-+	icm_nhi_mailbox_cmd(tb->nhi, NHI_MAILBOX_SAVE_DEVS, 0);
- }
- 
- static int
-@@ -628,9 +703,9 @@ static int icm_fr_disconnect_xdomain_paths(struct tb *tb, struct tb_xdomain *xd,
- 	else
- 		cmd = NHI_MAILBOX_DISCONNECT_PB;
- 
--	nhi_mailbox_cmd(tb->nhi, cmd, 1);
-+	icm_nhi_mailbox_cmd(tb->nhi, cmd, 1);
- 	usleep_range(10, 50);
--	nhi_mailbox_cmd(tb->nhi, cmd, 2);
-+	icm_nhi_mailbox_cmd(tb->nhi, cmd, 2);
- 
- 	icm_xdomain_activated(xd, false);
- 	return 0;
-@@ -1524,7 +1599,7 @@ static int icm_ar_get_mode(struct tb *tb)
- 		return -ENODEV;
- 	}
- 
--	return nhi_mailbox_mode(nhi);
-+	return icm_nhi_mailbox_mode(nhi);
- }
- 
- static int
-@@ -1976,7 +2051,7 @@ static int icm_firmware_init(struct tb *tb)
- 
- 		case NHI_FW_CM_MODE:
- 			/* Ask ICM to accept all Thunderbolt devices */
--			nhi_mailbox_cmd(nhi, NHI_MAILBOX_ALLOW_ALL_DEVS, 0);
-+			icm_nhi_mailbox_cmd(nhi, NHI_MAILBOX_ALLOW_ALL_DEVS, 0);
- 			break;
- 
- 		default:
-@@ -2043,7 +2118,7 @@ static int icm_suspend(struct tb *tb)
- 	if (icm->save_devices)
- 		icm->save_devices(tb);
- 
--	nhi_mailbox_cmd(tb->nhi, NHI_MAILBOX_DRV_UNLOADS, 0);
-+	icm_nhi_mailbox_cmd(tb->nhi, NHI_MAILBOX_DRV_UNLOADS, 0);
- 	return 0;
- }
- 
-@@ -2164,7 +2239,7 @@ static void icm_complete(struct tb *tb)
- 
- static int icm_runtime_suspend(struct tb *tb)
- {
--	nhi_mailbox_cmd(tb->nhi, NHI_MAILBOX_DRV_UNLOADS, 0);
-+	icm_nhi_mailbox_cmd(tb->nhi, NHI_MAILBOX_DRV_UNLOADS, 0);
- 	return 0;
- }
- 
-@@ -2230,14 +2305,14 @@ static void icm_stop(struct tb *tb)
- 	cancel_delayed_work(&icm->rescan_work);
- 	tb_switch_remove(tb->root_switch);
- 	tb->root_switch = NULL;
--	nhi_mailbox_cmd(tb->nhi, NHI_MAILBOX_DRV_UNLOADS, 0);
-+	icm_nhi_mailbox_cmd(tb->nhi, NHI_MAILBOX_DRV_UNLOADS, 0);
- 	kfree(icm->last_nvm_auth);
- 	icm->last_nvm_auth = NULL;
- }
- 
- static int icm_disconnect_pcie_paths(struct tb *tb)
- {
--	return nhi_mailbox_cmd(tb->nhi, NHI_MAILBOX_DISCONNECT_PCIE_PATHS, 0);
-+	return icm_nhi_mailbox_cmd(tb->nhi, NHI_MAILBOX_DISCONNECT_PCIE_PATHS, 0);
- }
- 
- static void icm_usb4_switch_nvm_auth_complete(void *data)
-diff --git a/drivers/thunderbolt/nhi.c b/drivers/thunderbolt/nhi.c
-index 8e6f75eb1b5e..8db1b6511532 100644
---- a/drivers/thunderbolt/nhi.c
-+++ b/drivers/thunderbolt/nhi.c
-@@ -35,8 +35,6 @@
-  */
- #define RING_E2E_RESERVED_HOPID	RING_FIRST_USABLE_HOPID
- 
--#define NHI_MAILBOX_TIMEOUT	500 /* ms */
--
- static bool host_reset = true;
- module_param(host_reset, bool, 0444);
- MODULE_PARM_DESC(host_reset, "reset USB4 host router (default: true)");
-@@ -964,64 +962,6 @@ int tb_ring_throttling(struct tb_ring *ring, unsigned int interval_nsec)
- }
- EXPORT_SYMBOL_GPL(tb_ring_throttling);
- 
--/**
-- * nhi_mailbox_cmd() - Send a command through NHI mailbox
-- * @nhi: Pointer to the NHI structure
-- * @cmd: Command to send
-- * @data: Data to be send with the command
-- *
-- * Sends mailbox command to the firmware running on NHI.
-- *
-- * Return: %0 on success, negative errno otherwise.
-- */
--int nhi_mailbox_cmd(struct tb_nhi *nhi, enum nhi_mailbox_cmd cmd, u32 data)
--{
--	ktime_t timeout;
--	u32 val;
--
--	iowrite32(data, nhi->iobase + REG_INMAIL_DATA);
--
--	val = ioread32(nhi->iobase + REG_INMAIL_CMD);
--	val &= ~(REG_INMAIL_CMD_MASK | REG_INMAIL_ERROR);
--	val |= REG_INMAIL_OP_REQUEST | cmd;
--	iowrite32(val, nhi->iobase + REG_INMAIL_CMD);
--
--	timeout = ktime_add_ms(ktime_get(), NHI_MAILBOX_TIMEOUT);
--	do {
--		val = ioread32(nhi->iobase + REG_INMAIL_CMD);
--		if (!(val & REG_INMAIL_OP_REQUEST))
--			break;
--		usleep_range(10, 20);
--	} while (ktime_before(ktime_get(), timeout));
--
--	if (val & REG_INMAIL_OP_REQUEST)
--		return -ETIMEDOUT;
--	if (val & REG_INMAIL_ERROR)
--		return -EIO;
--
--	return 0;
--}
--
--/**
-- * nhi_mailbox_mode() - Return current firmware operation mode
-- * @nhi: Pointer to the NHI structure
-- *
-- * The function reads current firmware operation mode using NHI mailbox
-- * registers and returns it to the caller.
-- *
-- * Return: &enum nhi_fw_mode.
-- */
--enum nhi_fw_mode nhi_mailbox_mode(struct tb_nhi *nhi)
--{
--	u32 val;
--
--	val = ioread32(nhi->iobase + REG_OUTMAIL_CMD);
--	val &= REG_OUTMAIL_CMD_OPMODE_MASK;
--	val >>= REG_OUTMAIL_CMD_OPMODE_SHIFT;
--
--	return (enum nhi_fw_mode)val;
--}
--
- static void nhi_interrupt_work(struct work_struct *work)
- {
- 	struct tb_nhi *nhi = container_of(work, typeof(*nhi), interrupt_work);
-diff --git a/drivers/thunderbolt/nhi.h b/drivers/thunderbolt/nhi.h
-index 9aa167321cfe..1d5fa0922d98 100644
---- a/drivers/thunderbolt/nhi.h
-+++ b/drivers/thunderbolt/nhi.h
-@@ -11,24 +11,6 @@
- 
- #include <linux/thunderbolt.h>
- 
--enum nhi_fw_mode {
--	NHI_FW_SAFE_MODE,
--	NHI_FW_AUTH_MODE,
--	NHI_FW_EP_MODE,
--	NHI_FW_CM_MODE,
--};
--
--enum nhi_mailbox_cmd {
--	NHI_MAILBOX_SAVE_DEVS = 0x05,
--	NHI_MAILBOX_DISCONNECT_PCIE_PATHS = 0x06,
--	NHI_MAILBOX_DRV_UNLOADS = 0x07,
--	NHI_MAILBOX_DISCONNECT_PA = 0x10,
--	NHI_MAILBOX_DISCONNECT_PB = 0x11,
--	NHI_MAILBOX_ALLOW_ALL_DEVS = 0x23,
--};
--
--int nhi_mailbox_cmd(struct tb_nhi *nhi, enum nhi_mailbox_cmd cmd, u32 data);
--enum nhi_fw_mode nhi_mailbox_mode(struct tb_nhi *nhi);
- irqreturn_t tb_ring_msix(int irq, void *data);
- int tb_nhi_probe(struct tb_nhi *nhi);
- void tb_nhi_remove(struct tb_nhi *nhi, bool reset);
--- 
-2.45.2
-
+On 12/16/2026 9:52 PM, Yue Sun wrote:
+> A failed address filter replacement leaves the old list in place but
+> resets nr_file_filters to zero. Successful replacements can also
+> accumulate counts from earlier lists. The count determines whether
+> applying a filter needs to acquire the task's mm.
+>
+> Count file filters in a local variable. Publish the count together
+> with the new list after parsing and PMU validation succeed. Clear
+> the count when freeing the active list.
+>
+> AI-assisted review identified the mismatch. A host-side test of the
+> extracted parser and list operations confirmed the old behavior.
+> All 19 cases passed with the fix under both Clang 18 and GCC 11.
+> Hardware PMU integration was not tested.
+>
+> Fixes: 6ce77bfd6ced ("perf/core: Allow kernel filters on CPU events")
+> Signed-off-by: Yue Sun <samsun1006219@gmail.com>
+> ---
+> AI tools helped review filter replacement and draft the change and
+> commit message. Codex also reran the host tests and rebuilt
+> kernel/events/core.o with Clang 18 and W=1.
+>
+>  kernel/events/core.c | 35 +++++++++++++++++------------------
+>  1 file changed, 17 insertions(+), 18 deletions(-)
+>
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 0b015a868df6..9b0eabd8fd20 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -12064,7 +12064,8 @@ static void free_filters_list(struct list_head *filters)
+>   * Free existing address filters and optionally install new ones
+>   */
+>  static void perf_addr_filters_splice(struct perf_event *event,
+> -				     struct list_head *head)
+> +				     struct list_head *head,
+> +				     unsigned int nr_file_filters)
+>  {
+>  	unsigned long flags;
+>  	LIST_HEAD(list);
+> @@ -12081,6 +12082,7 @@ static void perf_addr_filters_splice(struct
+> perf_event *event,
+>  	list_splice_init(&event->addr_filters.list, &list);
+>  	if (head)
+>  		list_splice(head, &event->addr_filters.list);
+> +	event->addr_filters.nr_file_filters = nr_file_filters;
+>
+>  	raw_spin_unlock_irqrestore(&event->addr_filters.lock, flags);
+>
+> @@ -12095,7 +12097,7 @@ static void perf_free_addr_filters(struct
+> perf_event *event)
+>  	if (list_empty(&event->addr_filters.list))
+>  		return;
+>
+> -	perf_addr_filters_splice(event, NULL);
+> +	perf_addr_filters_splice(event, NULL, 0);
+>  }
+>
+>  /*
+> @@ -12231,7 +12233,8 @@ static const match_table_t if_tokens = {
+>   */
+>  static int
+>  perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+> -			     struct list_head *filters)
+> +			     struct list_head *filters,
+> +			     unsigned int *nr_file_filters)
+>  {
+>  	struct perf_addr_filter *filter = NULL;
+>  	char *start, *orig, *filename = NULL;
+> @@ -12358,7 +12361,7 @@ perf_event_parse_addr_filter(struct perf_event
+> *event, char *fstr,
+>  					     ->i_mode))
+>  					goto fail;
+>
+> -				event->addr_filters.nr_file_filters++;
+> +				(*nr_file_filters)++;
+>  			}
+>
+>  			/* ready to consume more filters */
+> @@ -12389,6 +12392,7 @@ perf_event_parse_addr_filter(struct perf_event
+> *event, char *fstr,
+>  static int
+>  perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
+>  {
+> +	unsigned int nr_file_filters = 0;
+>  	LIST_HEAD(filters);
+>  	int ret;
+>
+> @@ -12401,29 +12405,24 @@ perf_event_set_addr_filter(struct perf_event
+> *event, char *filter_str)
+>  	if (WARN_ON_ONCE(event->parent))
+>  		return -EINVAL;
+>
+> -	ret = perf_event_parse_addr_filter(event, filter_str, &filters);
+> +	ret = perf_event_parse_addr_filter(event, filter_str, &filters,
+> +					   &nr_file_filters);
+>  	if (ret)
+> -		goto fail_clear_files;
+> +		return ret;
+>
+>  	ret = event->pmu->addr_filters_validate(&filters);
+> -	if (ret)
+> -		goto fail_free_filters;
+> +	if (ret) {
+> +		free_filters_list(&filters);
+> +		return ret;
+> +	}
+>
+>  	/* remove existing filters, if any */
+> -	perf_addr_filters_splice(event, &filters);
+> +	perf_addr_filters_splice(event, &filters, nr_file_filters);
+>
+>  	/* install new filters */
+>  	perf_event_for_each_child(event, perf_event_addr_filters_apply);
+>
+> -	return ret;
+> -
+> -fail_free_filters:
+> -	free_filters_list(&filters);
+> -
+> -fail_clear_files:
+> -	event->addr_filters.nr_file_filters = 0;
+> -
+> -	return ret;
+> +	return 0;
+>  }
+>
+>  static int perf_event_set_filter(struct perf_event *event, void __user *arg)
+>
+> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
