@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797571851;
-	b=d4g0ebgcYsDsCVWjakqFfWdVKbgbiA91MFCac1o2wBE2cmqdNsz9i33vjAOPVRM7t0Xa
-	 EvYTub7WlAE7Q1aIPo0p7VWKWVjy+Xd9uyV5PrM7TT7R1lB1KlkUaCFShdNm/VG58Rxfo
-	 CGxfh0T/s0OqTqXvJyGE0wMnjaYB4ISsygABtyJj2HRrQoBXNiAg/1egQb9pnoB7hJwRq
-	 szq9Z7vnLtTKy3od/JP73CKacdnXEpf94MA2ynPwdoE7/aMA6nCz0ykNAujoEhisyLsYL
-	 r1G+2SwRW0r/aioTAi+9CqrxDsYa7T83wCACawuUXkLRDM3Mtr3kpYUO5UcJNj+VdTg==
+	t=1797571856;
+	b=kQfWmqaGLHpjuoacdfPN2KQUdBfcYXDYdDSN69BK5F5Q+CMRskyV3OP0dbIJQHp7d8lG
+	 fAEm/Mo44Arrt5ZpO5rgWS6E/UefshIUXegQNEXfCKm5ykr7K/nR7WfBgCuBfcK5S3iSN
+	 v2gkL+c2zIdy27k81IOIliYgyRIHfR1brk+fvpn6KxPRxZOhzqWnGkEXFkz41XEj0fKOL
+	 i/PjNGyegBnM6kGE66j+NOq6G7xsdrTxP98eHpXYUu/p/dcJmdFRaYg21garOODndQckz
+	 ub75SMhpZbDlnpreCOkR+DSYG1YFNK2AHQkjSJYPgSH5HAQDGgzyPiyVljzAP0Ad2MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797571851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797571856;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:From:To:Cc:Subject;
-	bh=mdPDz/cJXcS5WfoynxgNwLo91ZKMjAk7ZIUsChTN1CA=;
-	b=s6j4Tvh5hg+3zw1CZh4q/ULBv6hd1PDY5v7wFHKV+rsfT/5hEIrMbNs9RS96ipMDvkc3
-	 i/PpnRva6J5EQJOWcHV/r4MmX33vziRQmK6Sf6AfzyW2orImUhDF3Z8S9pbWZyGfqJPdI
-	 n+iQMc0SL5q01cx0N5bxitWe4NNewk6UpGkj5g6y+Yb8wHQnI1yA3zquQHlMCAHSuE6kJ
-	 g3kMcx0FotI0H4/laSEv2wDwfffJx6duIp2p4CdhIWYcr3R8cUP9zjAbUBCyxlLWlXMP2
-	 X9dw/AuqlnbBfdbhSrpM/Yht1aeFxzFXH2K1Ey5yqktpUHGCNaw5ZiIyO6ppb4vJivQ==
+	bh=QFX+YcXj6zdGrIEtyZkYSbnceU4+YiUnY9X8Bdr8bk4=;
+	b=pI/mrqg08imcWoTn4Aasft1imL3JePl387R9KhN0ScLCHjrfViTEMwryMz2uSdsyAJTq
+	 deO7lwVtmT/lIHyA/3q+5fJPr5nxYLCkad/vvQvnRK14t1J/0olRGVBA8pGK1p33RO/2S
+	 iNIbqA+kvQfC5W/NaMKKeE273dh7M5J5/M8uejcxzNT45IxHy88xyY7AbdxqiSFwEpT9B
+	 Wgt3qz9L3awKuOLAuR+HN1mQz37XvVtyd90hl2wqYB9+8DBEMg2Y3VeF2eDnHrKHe4hlc
+	 TkqkqjnOo1wEtCEnz8PKgf8BdytREopLkUoLfh3fM7eCEAUeeYX45QtGIcN6++Cd93g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=paul-moore.com;
 	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=SgZjFcnp;
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=IJoO5o00;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7114F606A32C
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:30:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7114F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74136606A32C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:30:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74136606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=SgZjFcnp
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94f7bb4890dso135242185a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:30:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=IJoO5o00
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-56026665960so20162191cf.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:30:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1797571850; x=1798176650; darn=vger.kernel.org;
+        d=paul-moore.com; s=google; t=1797571854; x=1798176654; darn=vger.kernel.org;
         h=subject:cc:to:from:message-id:date:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mdPDz/cJXcS5WfoynxgNwLo91ZKMjAk7ZIUsChTN1CA=;
-        b=SgZjFcnp4A051vC5m8tHJ2VbeIz0p+uJSEo7+zfBnzSAkLeZ4w8TlTwsocLqL8cfSj
-         uNdmUAUrXMRSRhq3UOXKrNbzw7dwsvinxL0tcaWdTGVnKTuit8t9rJfKkNZG8pmCAdTT
-         21F5fAMok0uWD9FYn7qSnJgtcLcJT+f3APLsVn8svvELh5KnuSOHstRB0j9JlmvvGy8Y
-         loyqyZouE4pHoiSxcks5oUgQh6qm4+5s6P6bC7nIe7SQuGzVV60ySv+IJCbrskB+41T1
-         YC/O6VaGvtXBt5PPSdKL+ZCuzNZg/Ljpf6hwKJfsiMdduptVQzluhjKGyUU2OC4/hz39
-         BWFg==
+        bh=QFX+YcXj6zdGrIEtyZkYSbnceU4+YiUnY9X8Bdr8bk4=;
+        b=IJoO5o00IBxqdN7dNyKGPinMFmDFZ6OkPo3HjA2Satu/Sb9AwH6SdGoXUEENFpMxdm
+         4GtseuUzlMkMkWWjdKgyOBi9xLfRVM/4Sh+QwjTjwu81FGjO4DZzAfRGrG+YFztwRX7U
+         knSlLM1uz0rXz9xCOgxeAStTnoXBgohaIr1h4JMmvKkTEKIy8CqQ6uYHImx+4roA5KDm
+         0x3mKzMeUjnkktghQe8ZR9wyi6D7CS9za/SI5Kma6nSu88v2Vtlgm0jClPd7gC1+WeXa
+         wbDg5WrSt0qqoN3Zb9Ixjhe6xJToOoNmMptS/POVXo9mFIfoz4lqBN6qeBBe0AK2X3Qu
+         Bd4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797571850; x=1798176650;
+        d=1e100.net; s=20260707; t=1797571854; x=1798176654;
         h=subject:cc:to:from:message-id:date:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mdPDz/cJXcS5WfoynxgNwLo91ZKMjAk7ZIUsChTN1CA=;
-        b=tPMj4sOyAVHMZkzSS6+/oCSbZkYFeNbOd40T5uCsEoCcqCJYIeWCU1oneXL2NmsPH8
-         vdOaFkZYMITwkvZekXU6DdnSgA7k8c6nkbQlBOmk8DlOTECubQzb+8k2YkgbYl5mToDA
-         BuFnP7oqPweCBgEdKjQLuVKq1B5vzidU/uZpWPYpYd3n3Vf1tqBLZ2Rmjn3SNguYPL2n
-         VZAnF5C7hI8Q3rTdS2kwJOUPbVAs0zVHh3Rl4iDVJusXB7QmeIfmr2b16jadh5eMIEEJ
-         /Izq9jG/NVK+112sTyyrTQfQzEpeYVDZpLbNtW0IEnwzv5cBc3H6zBdoyQigamRpDe1D
-         76zg==
-X-Forwarded-Encrypted: i=1; AL+hErGimElsH6US+9SHq3hlp4tmHfEZeSXQ8qs6SONxhkDD6InFP7vppEW769g+XLmZWARST84xaem0G9V5pbw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGis1mdjJIqjABIXKaK154jTp5Rc1lX4z1Co1hwTUrdzhefjwA4
-	KO15K5Ogz695P74m/A15wCweLQGHc0Um0eS7y4dijhqwO+sfrd1gIXx3vq9fQh19k76pSHYaOtH
-	4zgx8uA==
-X-Gm-Gg: AZFdTZcHIXRWfAiEsNAVOV7SI49zPlKnbV+ylanQGDS1pmnN8EXZPAC9K5NdBzmNsQn
-	xjBS3mR/6ZoPxHK4UMef3xAsIZQnKOEyhvzDqM2EOzilWIt3eCSZFxylwO/dNYGKvAb5Yv3OCI+
-	Q2LU6OzUUAWf2dp3TGyEAcFuB2KcDk8haGamNduzjP7UjeiLcXsoa7EjAu/1fJmHrwGDqZyxKfE
-	0Ab3wZlThSpBYq70dknV6yBrmcsmCxVIVXhqFFZYfCLqZZU6tzx8nIOIVR6YE7ne4XEyMZenhaY
-	ESvcqHQtc23pHmFrQGrRrn8M3QFTSB/W56VoFuLSbxuem438SXJqR9JODh0DLHO7iinOJyRJdnR
-	oPKSLT21//v77hTc8uzONRDNanOWyDLu4ejgZCsnY11ti7KtL4oTPMyee1Q2YpFUPzPYWShvXCM
-	sqeyUfu1S0QdVDU4uP86eHsBxpsgFbOJZXB1thxqCf5ZajD8LBhziKEEOmEpuJXnfLX2gSWpmbs
-	5BMWEP+TSZ9eZNJMbdOvUUTEUgZmv+W8R8Pxk/XPyOMUUaoSLmRUluEbsJzloNdLUfbNaJMiBwa
-	wUEj5WmPiiMEwSC9560nmFG9PIwo2bYw3Tj7T0bQ2Gh44EdWNqRxIvgbi+sxwCeVoFuRgUJrvUM
-	gxUC4aVAbKV7VYbN1dp07nWCVTbO3lA3qsHs+06xf++vuL3Muk9FVvfRrcvLuiH+AFiTV4U56pZ
-	Frb+HVr/JtLPs=
-X-Received: by 2002:a05:620a:c44:b0:94d:3f5a:f95 with SMTP id af79cd13be357-94f12ba03b1mr771788985a.53.1797571850320;
-        Thu, 17 Dec 2026 21:30:50 -0800 (PST)
+        bh=QFX+YcXj6zdGrIEtyZkYSbnceU4+YiUnY9X8Bdr8bk4=;
+        b=Td5+Wl6tMiQIW1V8rxVeNb5GvGRnu8M8qgpaNLkf13jHZqj7SWmZl35psWbre4vNzY
+         jW++GZDDxNrxuLdpKhgfdBOtadpPRPuqp3gUBG+y1f0xEkLHQdGsyeoNwwieMW5PZ+Cp
+         GjJ/kKBmwgnsw+BKEWJb1YqRB1o0U9PuU8OudTEGZq705KHr6jjZWUQy9h+zpuPqEJ3O
+         RTXV4XO2XT6i/7UqVzU7wfTbRv1JaYhOQpOiFDfdmjfB+Q+6yUF4AX/bypKzvl456hqK
+         wXy+Ncb4W8EOK3+fLvx77Tpf/LA6GtL/HCwTi13+Nr0g0pZHqoNhXv+RBzNGXbY2t/5j
+         mZ5g==
+X-Forwarded-Encrypted: i=1; AL+hErFwIX3kP1BebIl2dzxHVnMoB9PnQMHUW/OWzqAbv2Qhkaszgng7HTikZSfhM1uflwQwzdCk/t8OO2Jwp7Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDCLsIx3LcrEEDYw6LYlDo8nPZr713iA/Xkz+hWsi3gPQEVyOq
+	HwYyxzz30/71qdsGe4GhrQSds0DXJGN7rwD2ZVfLegYURbGUTPJDcoKNSLjdDKMMkthCfbeAvd/
+	zUWxIoQ==
+X-Gm-Gg: AZFdTZcZZiQXuou76YZg9pJMQJcQOToGAgFZC7ynfvh0VngRzx7BZvU6Mb4rMWgO7UO
+	aLDdRsiqnXq0mAjYyHrNs5V+fYAr3p1Esals4N9XnxABeIH4IcjC6O0vs6KECOH+jN3jSLOtSie
+	VGExUodd27XiDVHUE0c5uOiNh84r9IdY7DEa5XR2yzD11Eev2gtOfUMlZne73dpHckB6Ez+Sw/n
+	xkhcj5DvgIwz4br0c0PrLPwTO0QUqu52ZDnz8OB0TzAN0suPeFosKTRKWJVleg98hcnBbwz+osK
+	gS1AKj727b3CXpKx7I9/AtLXuSoK1GiMQID6Sa1oU9o2RMvpfaAfZNtytBHC3GAPveBuqAt+G4H
+	npjyh00TSA5omJeCnhNzcv/VwvQ35XTuplKJTyNKJdwAjAy4F16AsbBDoeQluQcY29bwM4O9XE6
+	keSroGelT0XI7f4ctvE03liubak2HV3JnthKljuupyqj0lM3PYY2yJiqWRa7x+1ovi6twqk+asd
+	fHxqQOcw11JFmL8jn/9i0yCGiqq1+H0Krhx0JlofBNCyudsmPiy0ZQTHdr4rEBDBQDCvp46l/Uw
+	lqeqLnM03fqy8vk5HsLHAM431qFEngvTDGXb0yTu3CL8xFEqICx/o8DrJhydHTUiuXt+BeCmWHD
+	fTU4em5u0TEXv6xvBcZzULMufOP46lhxyPkHUkjpvRLH8O0OgQji5ckdUvHN+PEWFr7wuPbn9Zm
+	g21qH8j61F9oNg
+X-Received: by 2002:a05:622a:313:b0:560:2505:b12c with SMTP id d75a77b69052e-560508e272fmr67897281cf.4.1797571854375;
+        Thu, 17 Dec 2026 21:30:54 -0800 (PST)
 Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3aa7f91dsm576469385a.2.2026.12.17.21.30.48
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e086ad4sm62535061cf.8.2026.12.17.21.30.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 21:30:48 -0800 (PST)
-Date: Fri, 18 Dec 2026 00:30:48 -0500
-Message-ID: <6952721a2cfdebaaf667caab7f19dc82@paul-moore.com>
+        Thu, 17 Dec 2026 21:30:53 -0800 (PST)
+Date: Fri, 18 Dec 2026 00:30:53 -0500
+Message-ID: <ec0057a32056bd232a327a1635ef16c5@paul-moore.com>
 From: Paul Moore <paul@paul-moore.com>
 To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: audit@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] audit/audit-pr-20261217
+Cc: linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] lsm/lsm-pr-20261217
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,39 +95,39 @@ Precedence: list
 
 Linus,
 
-Six audit patches for the Linux v7.5 merge window:
+Six LSM framework patches for the Linux v7.5 merge window:
 
-- Retain file paths for descriptor PATH records
+- Add an LSM hook for introspective /proc/self/mem FOLL_FORCE access
 
-The fchown() syscall and other audit_file() callers did not record the
-pathname even though file->f_path was available.  Fix this by taking a
-refrence to the pathname when it is passed into the audit code, dropping
-it once the pathname has been logged into the audit record.
+On systems configured with PROC_MEM_FORCE_ALWAYS, a process writing to
+/proc/self/mem bypassed security_ptrace_access_check(), allowing
+FOLL_FORCE writes to overwrite read-only executable code without EXECMEM,
+EXECMOD, or PTRACE permissions.  This pull request contains patches to
+refactor the /proc/$pid/mem code to store additional state, add a new
+LSM hook, and provide a SELinux implementation requiring process/ptrace
+permission for FOLL_FORCE access.
 
-- Compact the audit_names and audit_context structures
+- Initialize the security blob for statically defined initial namespaces
 
-Reorder fields in the audit_names and audit_context structs, and change
-the file capabilities version from an integer to a s16 to reduce alignment
-padding.  This shrinks audit_context from 928 to 880 bytes on x86_64 with
-SELinux enabled, keeping it within the 1kb kmalloc class.  Even after
-adding struct path to audit_names (see above), the audit_context struct
-still fits into the 1kb class.
+The statically initialized initial namespaces bypassed __ns_common_init(),
+leaving their security blob pointer set to NULL.  Add an
+ns_common_init_security() helper called at the end of the LSM
+initialization code to allocate their security blobs and run the
+namespace_init hook, ensuring it is available for LSMs which require
+per-namespace state.
 
-- Add missing syscalls to the audit signal syscall class
+- Always call the namespace_free callback in security_namespace_free()
 
-Include pidfd_send_signal(), rt_sigqueueinfo(), and rt_tgsigqueueinfo()
-in the syscall signal class so target process information is properly logged
-for audit rules matching on the signal syscall class.
+This ensures that LSMs without per-namespace state still have their
+namespace_free callbacks executed when a namespace is destroyed.  While
+this is a change in behavior from the initial submission, it is consistent
+with the behavior of other, similar LSM hooks.
 
-- Use rcu_access_pointer() to for fsnotice NULL pointer checks
+- Remove unused lockdown audit code
 
-Use rcu_access_pointer() to silence a KCSAN error when checking an inode's
-i_fsnotify_marks field in handle_one() and handle_path().
-
-- Annotate the lockless read of the audit control lock owner
-
-Use READ_ONCE() and WRITE_ONCE() to quite KCSAN warnings when accessing
-the audit control lock owner information.
+Drop the LSM_AUDIT_DATA_LOCKDOWN code from the common LSM audit functions,
+which have been unused since the SELinux lockdown implementation was
+removed.
 
 Paul
 
@@ -138,38 +138,45 @@ The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/audit.git
-    tags/audit-pr-20261217
+  https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm.git
+    tags/lsm-pr-20261217
 
-for you to fetch changes up to ab8541ae9f34ad9254bad4cc9b7d611efe550e60:
+for you to fetch changes up to 187dd79656e22da60ca449d4c420ee23fe81e95e:
 
-  audit: use rcu_access_pointer() to test inode->i_fsnotify_marks
-    (2026-12-08 22:08:48 -0500)
+  lsm: remove unused lockdown audit data (2026-12-09 20:45:37 -0500)
 
 ----------------------------------------------------------------
-audit/stable-7.5 PR 20261217
+lsm/stable-7.5 PR 20261217
 ----------------------------------------------------------------
 
-Babanpreet Singh (1):
-      audit: annotate the lockless read of the audit control lock owner
+Cai Xinchen (1):
+      lsm: remove unused lockdown audit data
 
-Christian Göttsche (3):
-      audit: compact name entries and context fields
-      audit: return the collected entry from __audit_inode()
-      audit: retain file paths for descriptor PATH records
+Christian Brauner (1):
+      lsm: always call the namespace_free callback in
+         security_namespace_free()
 
-Jeffrey Bencteux (1):
-      audit: add missing syscalls to signal class
+Jann Horn (3):
+      proc: refactor /proc/$pid/mem to use struct as private_data
+      proc: query LSMs for introspective mem access (if
+         PROC_MEM_FORCE_ALWAYS)
+      selinux: require PROCESS__PTRACE for FOLL_FORCE introspection
 
-Jiayi Zhang (1):
-      audit: use rcu_access_pointer() to test inode->i_fsnotify_marks
+Stephen Smalley (1):
+      lsm,nscommon: initialize the security blob for the initial
+         namespaces
 
- include/asm-generic/audit_signal.h |    3 ++
- include/linux/audit.h              |    6 +++--
- kernel/audit.c                     |    6 ++---
- kernel/audit.h                     |   16 ++++++-------
- kernel/auditsc.c                   |   34 +++++++++++++++++++++--------
- 5 files changed, 43 insertions(+), 22 deletions(-)
+ fs/proc/base.c                |   43 ++++++++++++++++++++++++++---
+ include/linux/lsm_audit.h     |    2 -
+ include/linux/lsm_hook_defs.h |    1 
+ include/linux/ns_common.h     |    3 ++
+ include/linux/security.h      |    7 ++++
+ kernel/nscommon.c             |   49 ++++++++++++++++++++++++++++++++++
+ security/lsm_audit.c          |    4 --
+ security/lsm_init.c           |    4 ++
+ security/security.c           |   28 +++++++++++++++++--
+ security/selinux/hooks.c      |   31 +++++++++++++++++++++
+ 10 files changed, 158 insertions(+), 14 deletions(-)
 
 --
 paul-moore.com
