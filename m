@@ -1,66 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.168
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603193;
-	b=X/JsysBVPK6ZsjY/TaTApYKGdwWXDgqZL+t/ZgLoOp2KnWD5bjW2bMfmXatmyY9tSxdv
-	 F0HUQ848Ye575rp+67RjArXBO4Lsncu2sD4lIpTRJlC+UuN3w1tsydeaqyvotcUykM+E9
-	 QPOvVvvsQckXtnH6hvmsIobRKu1xVaV941xHfclk9xhWo7yigyiEoL865T6i8VPa/h20W
-	 ynrC1riNSckPJbTu99lZw7q9SJt0WHa2dMnFqsSD0s/Z7Euq+iOcUX9WrZeFkfHH/rDuY
-	 lXpMwznGDM1nNWAopcwqO7XSDUhulI6G+SFr+UU8ZZAEuqkRq9FlZHSxXrRfGluvM7g==
+	t=1797603195;
+	b=iPmn4oGoJ9kR7Fjjwh9dMNdFf54MymTQRcBk4OHogELqh/Wn1y30CNG9kSsbn8PdsmHg
+	 JkFm4Pd+Z7YxLs769NBUq+bKmFZ0iFEqyvgvmT8UbV13l3JGCW4pr1mNAiqZpZqHEwwt1
+	 /gzRRskwFVLfMiWbXAr5xgI00BHUENFCWc7ccSYwQQRbdTfEZkhNMIHNKhd1y+KBMrFi3
+	 2/HvjeGJTtzAYKOnvcQF4lvF7hc3fw8Iv8SGsOI07zp+MQJTYnXuWr4DwuFbKjMlTu7cw
+	 X7u8iT3kIb8YChXq/lAOegN0zESXI5bReGyNmauMxTepSvkfdamt+tWqlzVfrB80nbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603193;
-	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
-	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=B+ncKokncnu9nEwxFQ3BQbY8Uwnnrl3JpeT5Oogc2/Y=;
-	b=tvePZwCJfLLcwqzhjMfpFWKTKHNJzJdRlGhtnhG0hZh+H78Nqi2PhkgZzrQRXkeiZNwx
-	 IRRy6m+i2XzN4AcWSFh/RGMqvTtpUb8PQFzjIJL6nZODLgJZgFI6JIEF3o3ndyZOrp761
-	 lkFp8+u9A96C4HLHSDH2uTTcEvKjcX28ZaFOd6a9+ES5k6PY6m5I6jFkeucnI3aI5aiIt
-	 9d+fvlLzU5Hs6neGP2HkKraE5gcG0fgjrz6GRK6TMlSCuh9sNQ8FVi3fxXVqbwSBLiRzn
-	 AnKgAfAfNdVLSj03z5HTGNk+/i1b7N4xahYPh1Jmj7hhtAzF3Fg/1uocPu8JfJLsi/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603195;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5379CRQJx8I15aivicNrF0oYqHlT2w74jNzhiFSUHZA=;
+	b=Mw2tj67z0FLmMLwSA+V9b9hMblXIanTqNoJwfmKtOsltH9NLFn4JapXQW3VnqFNYJc4G
+	 ndE+4qXciZ5YjfIDf/cjUXQGdxSvBY4WstxsqZjOuyXs8GPTfPkYuCef6iV8J/tWTnj0U
+	 4/58b6QMrLBFs2QVcTF7UOXbPeTYMaQ/+1/SPtdnNWwrMqnVnraDHGXkK5Xlj/zpbfIa6
+	 Hms2UOGSMus4hEvfTWrPbLeyN6+nWYQ7CkfERhiRpQy//0LT0aHnt3cBuhhi0ShnJulhA
+	 tT1jJpnCCW7y0lKxmZWub2a4eGrDdUP/4JBvBq1UKXHKX3JG+Sl34Rw5T+IaJ8wrTTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=q48lJEeC;
-	arc=none smtp.remote-ip=195.121.94.168
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qffb44E1;
+	arc=none smtp.remote-ip=91.218.175.223
+Received: from mta0.migadu.com (out-223.mta0.migadu.com [91.218.175.223])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336B8606A68E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:13:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 336B8606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870EA606A6AD
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:13:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870EA606A6AD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=q48lJEeC
-X-KPN-MessageId: 248902fe-faed-11f1-b8d4-005056aba152
-Received: from smtp.kpnmail.nl (unknown [10.31.155.37])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 248902fe-faed-11f1-b8d4-005056aba152;
-	Fri, 18 Dec 2026 15:13:05 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=to:message-id:content-type:mime-version:subject:date:from;
-	bh=B+ncKokncnu9nEwxFQ3BQbY8Uwnnrl3JpeT5Oogc2/Y=;
-	b=q48lJEeCCffY5Q5bpuDS6lrDlu6gcCDtdx5SpVACy5XHD+EmhZYbph4gevmekvRpAynQjX1aPVx7d
-	 BCS17k9NMHkBVUmV0Fa1s0gxsEPg20nEzcovM9izD4KbiMn1x6v9v3y3flFo3P2Rg9FyYBV9nnmaV/
-	 nSMtvpUlm9DOokVrlFT0zPT3pEfKQ3wUE6y49IWpVpV3ljoV3j5+GT3TLC4DPJS2yjnbfmJMIANbfF
-	 x5p7cfvADUOdgo8IV0RGgWu9l6zKFtpxAa44eapjtHDwSDTNDvRwxtkgbNT7lpa6M4qlp/QEwNcLpQ
-	 Q01YNwR3kEMojlquZIdwgSbFFkuC5RA==
-X-KPN-MID: 33|MFD5Yv4vRI92bMIIhf9L9BkplEE0aHcm5gTgHYl5KeVoAgNfJcnjoYl7UAhsP+l
- dEqI1I28GZCoYGiRVs42Q6VLrvrc7VTztF3/nVmOKhyc=
-X-KPN-VerifiedSender: Yes
-X-CMASSUN: 33|TxoCXJfXq9JoKJ+3c6FTU2ykHVqtSPT3XEzm/n7c5mdYj0X7XhFdkaexxPrPhN5
- 45IEGTxQmzDSQs2kW/Nhw1w==
-Received: from [192.168.122.1] (unknown [178.226.154.85])
-	by smtp.xs4all.nl (Halon) with ESMTPSA
-	id 2464cbb7-faed-11f1-af15-005056ab1411;
-	Fri, 18 Dec 2026 15:13:05 +0100 (CET)
-From: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
-Date: Fri, 18 Dec 2026 15:12:29 +0100
-Subject: [PATCH v3 3/3] selftests: terminate the test output before a
- timeout result
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qffb44E1
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PzuoZhu6Eoqymm75/Wmyv8NSmRksFQncwoKiOhcjjSQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797603192; v=1; x=1798207992;
+ b=qffb44E1hnPOS6XCxLH/LTGzCnELPAu7dy+Nzdn0y+kkWxKU6L4+ZrE/RRsPSxLgOmGeBQZ6
+ szZypIW/QzJ+lONgicLbMxSrFpxuQCvAauIkybnSf7m7rbMyXPho9ALsm8fdUDbZWoRq6v/lpLy
+ cmlO2dMnLkp/beskJ31FYWBY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id eeb0d77c7b19c278;
+	Fri, 18 Dec 2026 14:13:12 +0000
+X-Mizu-Trace-ID: eeb0d77c7b19c278
+X-Migadu-Flow: FLOW_OUT
+From: Denis Benato <denis.benato@linux.dev>
+To: linux-kernel@vger.kernel.org
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	kernel@lists.opengamingcollective.org,
+	"Benjamin Tissoires" <bentiss@kernel.org>,
+	"Jiri Kosina" <jikos@kernel.org>,
+	"Luke D . Jones" <luke@ljones.dev>,
+	"Mateusz Schwartz" <matthew.schwartz@linux.dev>,
+	"Denis Benato" <benato.denis96@gmail.com>,
+	"Jonathan LoBue" <jlobue10@gmail.com>,
+	"Khamunetri Clark" <khamunetriclark@gmail.com>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	"Joshua Leivenzon" <hacker1024@users.sourceforge.net>,
+	"Nathan Chancellor" <nathan@kernel.org>,
+	=?UTF-8?q?Rebecca=20Mara=20M=C3=BCller?= <rebecca.mara@posteo.de>,
+	"Ivan Levchenko" <me@livan.pro>,
+	"Corentin Chary" <corentin.chary@gmail.com>,
+	"Hans de Goede" <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Denis Benato <denis.benato@linux.dev>
+Subject: [PATCH v20 17/20] HID: asus: document ROG XG Mobile sysfs attributes
+Date: Fri, 18 Dec 2026 14:11:56 +0000
+Message-ID: <20261218141159.123734-18-denis.benato@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218141159.123734-1-denis.benato@linux.dev>
+References: <20261218141159.123734-1-denis.benato@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,66 +83,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-kselftest-run-timer-v3-3-f3d43a5087c9@xs4all.nl>
-References: <20261218-kselftest-run-timer-v3-0-f3d43a5087c9@xs4all.nl>
-In-Reply-To: <20261218-kselftest-run-timer-v3-0-f3d43a5087c9@xs4all.nl>
-To: Shuah Khan <shuah@kernel.org>, David Ahern <dsahern@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, 
- Hangbin Liu <hangbin.liu@linux.dev>, 
- =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re?= <ricardo@marliere.net>
-Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-When a test times out it is killed, possibly in the middle of printing
-a line. The result line is then appended to that unterminated line and
-ends up inside a diagnostic line, where a KTAP parser doesn't see it:
+The driver publishes the station's model, serial, mainboard identifier,
+part number, firmware version and hardware generation as read-only
+sysfs files. Document each file: when it is created, what a read
+returns, and when that read is an empty line.
 
-  # test outputnot ok 3 selftests: timers: nsleep-lat # TIMEOUT 45 seconds
-
-Commit d187801d1a46 ("kselftest/runner: Print new line in print of
-timeout log") avoided this by printing an extra "#" line before the
-result of a timed out test, but that line was dropped when run_one()
-was converted to the ktap helpers.
-
-Print the "#" line again. Do so before the time spent on the test is
-printed, so that with -T/--timed it isn't the "# time:" line that gets
-appended to the test output instead, and that line stays right above
-the result line:
-
-  # test output#
-  # time: 45.01s
-  not ok 3 selftests: timers: nsleep-lat # TIMEOUT 45 seconds
-
-Write the "#" line to $logfile, as that is where the test output goes
-when per-test logging is used.
-
-Fixes: 2964f6b816c2 ("selftests: Use ktap helpers for runner.sh")
-Signed-off-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
+Signed-off-by: Denis Benato <denis.benato@linux.dev>
 ---
- tools/testing/selftests/kselftest/runner.sh | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../ABI/testing/sysfs-driver-hid-asus         | 95 +++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-hid-asus
 
-diff --git a/tools/testing/selftests/kselftest/runner.sh b/tools/testing/selftests/kselftest/runner.sh
-index e4d05c7bfcd4..09e80d03cf52 100644
---- a/tools/testing/selftests/kselftest/runner.sh
-+++ b/tools/testing/selftests/kselftest/runner.sh
-@@ -158,6 +158,12 @@ run_one()
- 			tap_prefix >&4) 3>&1) |
- 			(read xs; exit $xs)) 4>>"$logfile"
- 		rc=$?
-+		# A test that timed out may have been killed in the middle of
-+		# printing a line. Terminate it, so that what is printed next
-+		# doesn't end up on that line.
-+		if [ "$rc" -eq "$timeout_rc" ]; then
-+			echo "#" >> "$logfile"
-+		fi
- 		if [ -n "$per_test_timing" ]; then
- 			elapsed=$(($(uptime_cs) - start))
- 			ktap_print_msg "$(printf 'time: %d.%02ds' \
-
+diff --git a/Documentation/ABI/testing/sysfs-driver-hid-asus b/Documentation/ABI/testing/sysfs-driver-hid-asus
+new file mode 100644
+index 000000000000..30e0d17d4cec
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-driver-hid-asus
+@@ -0,0 +1,95 @@
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_model
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Model of the connected ASUS ROG XG Mobile station, as
++		reported by the station. An example is "GC33Y".
++
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The value is one line and is never empty while the file
++		exists.
++
++		Access: Read only
++		Valid values: a single line of text
++
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_serial
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Serial number of the connected ASUS ROG XG Mobile station,
++		as reported by the station.
++
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The read is an empty line when the station did not report a
++		serial number.
++
++		Access: Read only
++		Valid values: a single line of text
++
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_mainboard
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Mainboard identifier of the connected ASUS ROG XG Mobile
++		station, as reported by the station.
++
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The read is an empty line when the station did not report a
++		mainboard identifier.
++
++		Access: Read only
++		Valid values: a single line of text
++
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_part_number
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Part number of the connected ASUS ROG XG Mobile station, as
++		reported by the station.
++
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The read is an empty line when the station did not report a
++		part number.
++
++		Access: Read only
++		Valid values: a single line of text
++
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_firmware_version
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Firmware version of the connected ASUS ROG XG Mobile
++		station, as reported by the station.
++
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The read is an empty line when the version query failed or
++		the station did not report a firmware version.
++
++		Access: Read only
++		Valid values: a single line of text
++
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_generation
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Hardware generation of the connected ASUS ROG XG Mobile
++		station, as reported by the station.
++
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The read is an empty line when the version query failed or
++		the station did not report a generation.
++
++		Access: Read only
++		Valid values: a single line of text
 -- 
-2.56.1
+2.47.3
 
